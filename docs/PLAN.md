@@ -27,7 +27,7 @@ An app where a fan can look up a sports person and see who they are, which teams
 
 ## 4. Proposed approach
 - **Two layers of content.**
-  - *Featured athletes*: a reviewed set (proposed 300 for the first version) built by a pipeline, bundled with the app, usable offline, with checked facts, checked social handles and a full timeline. Same model as Word of the World.
+  - *Featured athletes*: a reviewed set (proposed 300 for the first version) built by a pipeline, bundled with the app, usable offline, with checked facts, checked social handles and a full timeline.
   - *Everyone else*: live lookup from Wikidata and Wikipedia when the user searches, shown with a label that the data is unreviewed.
 - **No server.** The app talks to Wikidata, Wikipedia and YouTube feeds directly; the featured pack is published through GitHub Pages. Running cost $0.
 - **No runtime AI.** Facts come from sources, never generated on the phone.
