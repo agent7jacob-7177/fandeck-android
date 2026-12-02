@@ -309,4 +309,29 @@ class TimelineBuilderTest {
             val dates = entries.map { it.date }
             assertEquals(dates.sorted(), dates)
         }
+
+    @Test
+    fun spellThatStartsAndEndsInTheSameYearStillHasItsLeftEntry() {
+        val athlete =
+            Athlete(
+                id = "Q1",
+                name = "A",
+                sport = "soccer",
+                reviewed = false,
+                teams =
+                    listOf(
+                        TeamSpell(
+                            teamId = "Q10",
+                            teamName = "Olympic team",
+                            kind = TeamKind.YOUTH,
+                            start = pd("2008"),
+                            end = pd("2008"),
+                        ),
+                    ),
+            )
+
+        val kinds = TimelineBuilder.build(athlete).map { it.kind }
+
+        assertEquals(listOf(TimelineKind.JOINED, TimelineKind.LEFT), kinds)
+    }
 }

@@ -54,7 +54,7 @@ object TimelineBuilder {
             .filter { it.end != null }
             .filterNot { spell ->
                 a.teams.any { other ->
-                    other.teamId == spell.teamId && other.start != null && other.start.year == spell.end!!.year
+                    other !== spell && other.teamId == spell.teamId && other.start?.year == spell.end!!.year
                 }
             }.map {
                 TimelineEntry(it.end!!, TimelineKind.LEFT, it.teamName, it.kind)
