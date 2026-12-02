@@ -219,4 +219,24 @@ class YouTubeFeedTest {
             assertTrue(result.isFailure)
             client.close()
         }
+
+    @Test
+    fun brokenFeedKeepsTheEntriesReadBeforeTheBreak() {
+        val xml =
+            "<feed><entry><yt:videoId>abc123</yt:videoId><title>First</title>" +
+                "<published>2026-01-01T00:00:00+00:00</published></entry><entry><title>Second"
+
+        val videos = YouTubeFeedParser.parse(xml)
+
+        assertEquals(listOf("abc123"), videos.map { it.id })
+    }
+
+    @Test
+    fun feedWithADoctypeIsRefusedWithoutThrowing() {
+        val xml =
+            "<?xml version=\"1.0\"?><!DOCTYPE feed [<!ENTITY x SYSTEM \"file:///etc/hostname\">]>" +
+                "<feed><entry><yt:videoId>abc123</yt:videoId><title>&x;</title></entry></feed>"
+
+        assertEquals(emptyList<Video>(), YouTubeFeedParser.parse(xml))
+    }
 }

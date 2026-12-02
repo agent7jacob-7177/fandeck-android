@@ -2,7 +2,10 @@ package com.code7.fandeck.data.feed
 
 import com.code7.fandeck.data.wikidata.WikimediaClient
 import org.xml.sax.InputSource
+import org.xml.sax.SAXException
 import org.xml.sax.helpers.DefaultHandler
+import java.io.IOException
+import javax.xml.parsers.ParserConfigurationException
 import javax.xml.parsers.SAXParserFactory
 
 /**
@@ -122,11 +125,12 @@ object YouTubeFeedParser {
      */
     fun parse(xml: String): List<Video> {
         if (xml.isEmpty()) return emptyList()
+        val handler = FeedHandler()
         return try {
             val factory = SAXParserFactory.newInstance()
             factory.isNamespaceAware = false
+            hardenAgainstExternalEntities(factory)
             val parser = factory.newSAXParser()
-            val handler = FeedHandler()
             val inputSource = InputSource(java.io.StringReader(xml))
             parser.parse(
                 inputSource,
@@ -190,9 +194,40 @@ object YouTubeFeedParser {
                 },
             )
             handler.result
-        } catch (_: Exception) {
-            // Malformed XML: return whatever entries parsed so far, or empty list.
+        } catch (_: SAXException) {
+            handler.result
+        } catch (_: IOException) {
+            handler.result
+        } catch (_: ParserConfigurationException) {
             emptyList()
+        }
+    }
+
+    /**
+     * A feed never needs a DOCTYPE or external entities. Not every parser knows these switches
+     * (Android's does not resolve external entities at all), so an unknown one is skipped.
+     */
+    private fun hardenAgainstExternalEntities(factory: SAXParserFactory) {
+        val switches =
+            mapOf(
+                "http://apache.org/xml/features/disallow-doctype-decl" to true,
+                "http://xml.org/sax/features/external-general-entities" to false,
+                "http://xml.org/sax/features/external-parameter-entities" to false,
+            )
+        switches.forEach { (feature, value) -> setFeatureIfKnown(factory, feature, value) }
+    }
+
+    private fun setFeatureIfKnown(
+        factory: SAXParserFactory,
+        feature: String,
+        value: Boolean,
+    ) {
+        try {
+            factory.setFeature(feature, value)
+        } catch (_: SAXException) {
+            return
+        } catch (_: ParserConfigurationException) {
+            return
         }
     }
 }
