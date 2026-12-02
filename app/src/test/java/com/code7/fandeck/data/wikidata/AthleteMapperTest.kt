@@ -301,4 +301,33 @@ class AthleteMapperTest {
     fun `a time value with precision 7 gives no date`() {
         assertNull(birth("+1900-00-00T00:00:00Z", 7))
     }
+
+    @Test
+    fun `photoFileName prefers the preferred P18 value`() {
+        val name = "Virat Kohli during the India vs Aus 4th Test match at Narendra Modi Stadium on 09 March 2023.jpg"
+        assertEquals(name, AthleteMapper.photoFileName(entityOf("Q213854")))
+        assertEquals(
+            "LeBron James (51959977144) (cropped2).jpg",
+            AthleteMapper.photoFileName(entityOf("Q36159")),
+        )
+    }
+
+    @Test
+    fun `photoFileName is null without a usable P18`() {
+        assertNull(AthleteMapper.photoFileName(obj("{}")))
+        assertNull(
+            AthleteMapper.photoFileName(
+                obj("""{"claims":{"P18":[{"rank":"normal","mainsnak":{"snaktype":"somevalue"}}]}}"""),
+            ),
+        )
+        val blank = """{"claims":{"P18":[{"mainsnak":{"snaktype":"value","datavalue":{"value":""}}}]}}"""
+        assertNull(AthleteMapper.photoFileName(obj(blank)))
+    }
+
+    @Test
+    fun `wikipediaTitle is the enwiki sitelink title`() {
+        assertEquals("Virat Kohli", AthleteMapper.wikipediaTitle(entityOf("Q213854")))
+        assertNull(AthleteMapper.wikipediaTitle(obj("""{"sitelinks":{}}""")))
+        assertNull(AthleteMapper.wikipediaTitle(obj("""{"sitelinks":{"enwiki":{"title":""}}}""")))
+    }
 }
