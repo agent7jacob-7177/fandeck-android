@@ -18,6 +18,7 @@ import kotlinx.serialization.json.JsonPrimitive
  * Maps a Wikidata entity to an [Athlete] (docs/DATA_FORMAT.md section 7).
  * Port of `tools/content/wikidata_map.py`. Pure and total: a missing or wrongly typed field is absent.
  */
+@Suppress("TooManyFunctions")
 object AthleteMapper {
     private const val WIKIPEDIA_BASE = "https://en.wikipedia.org/wiki/"
     private const val WIKIDATA_BASE = "https://www.wikidata.org/wiki/"
@@ -58,6 +59,26 @@ object AthleteMapper {
         }
         return seen.toList()
     }
+
+    /** The Commons file name of the first usable `P18` image statement, or null. */
+    fun photoFileName(entity: JsonObject): String? =
+        Claims
+            .statements(entity, "P18")
+            .firstNotNullOfOrNull {
+                (
+                    Claims.value(
+                        it.mainsnak(),
+                    ) as? JsonPrimitive
+                )?.takeIf(JsonPrimitive::isString)?.content
+            }?.takeIf { it.isNotBlank() }
+
+    /** The title of the `enwiki` sitelink, or null. */
+    fun wikipediaTitle(entity: JsonObject): String? =
+        entity
+            .obj("sitelinks")
+            ?.obj("enwiki")
+            ?.string("title")
+            ?.takeIf { it.isNotEmpty() }
 
     fun teamKind(label: String): TeamKind =
         when {
