@@ -3,6 +3,7 @@ package com.code7.fandeck.data.wikidata
 import com.code7.fandeck.data.model.Photo
 import io.ktor.client.request.get
 import kotlinx.coroutines.CancellationException
+import kotlinx.serialization.SerializationException
 import kotlinx.serialization.json.Json
 import kotlinx.serialization.json.JsonArray
 import kotlinx.serialization.json.JsonObject
@@ -42,7 +43,7 @@ class CommonsApi(
         val result = client.get(COMMONS_API, params)
         return result
             .getOrNull()
-            ?.let { json.parseToJsonElement(it).jsonObject }
+            ?.let { parseObject(it) }
             ?.let { it["query"] as? JsonObject }
             ?.let { it["pages"] as? JsonObject }
             ?.run {
@@ -52,4 +53,11 @@ class CommonsApi(
             ?.let { it.firstOrNull() as? JsonObject }
             ?.let { AthleteMapper.photoFromImageInfo(it) }
     }
+
+    private fun parseObject(body: String): JsonObject? =
+        try {
+            json.parseToJsonElement(body) as? JsonObject
+        } catch (_: SerializationException) {
+            null
+        }
 }

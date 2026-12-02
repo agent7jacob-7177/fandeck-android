@@ -94,4 +94,11 @@ class CommonsApiTest {
             assertNull(api.photo("  "))
             assertEquals(0, calls.get())
         }
+
+    @Test
+    fun `a body that is not a JSON object returns null without throwing`() =
+        runTest(testDispatcher) {
+            assertNull(client(MockEngine { respond("<html>not json</html>") }).photo("x.jpg"))
+            assertNull(client(MockEngine { respond("[]") }).photo("x.jpg"))
+        }
 }
