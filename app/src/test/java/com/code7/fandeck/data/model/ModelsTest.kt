@@ -178,26 +178,26 @@ class ModelsTest {
 
     @Test
     fun teamKindSerializes() {
-        assertEquals("\"club\"", json.encodeToString(TeamKindSerializer, TeamKind.CLUB))
-        assertEquals("\"national\"", json.encodeToString(TeamKindSerializer, TeamKind.NATIONAL))
-        assertEquals("\"youth\"", json.encodeToString(TeamKindSerializer, TeamKind.YOUTH))
+        assertEquals("\"club\"", json.encodeToString(TeamKind.serializer(), TeamKind.CLUB))
+        assertEquals("\"national\"", json.encodeToString(TeamKind.serializer(), TeamKind.NATIONAL))
+        assertEquals("\"youth\"", json.encodeToString(TeamKind.serializer(), TeamKind.YOUTH))
     }
 
     @Test
     fun eventKindSerializes() {
-        assertEquals("\"debut\"", json.encodeToString(EventKindSerializer, EventKind.DEBUT))
-        assertEquals("\"milestone\"", json.encodeToString(EventKindSerializer, EventKind.MILESTONE))
-        assertEquals("\"record\"", json.encodeToString(EventKindSerializer, EventKind.RECORD))
-        assertEquals("\"injury\"", json.encodeToString(EventKindSerializer, EventKind.INJURY))
-        assertEquals("\"retirement\"", json.encodeToString(EventKindSerializer, EventKind.RETIREMENT))
-        assertEquals("\"other\"", json.encodeToString(EventKindSerializer, EventKind.OTHER))
+        assertEquals("\"debut\"", json.encodeToString(EventKind.serializer(), EventKind.DEBUT))
+        assertEquals("\"milestone\"", json.encodeToString(EventKind.serializer(), EventKind.MILESTONE))
+        assertEquals("\"record\"", json.encodeToString(EventKind.serializer(), EventKind.RECORD))
+        assertEquals("\"injury\"", json.encodeToString(EventKind.serializer(), EventKind.INJURY))
+        assertEquals("\"retirement\"", json.encodeToString(EventKind.serializer(), EventKind.RETIREMENT))
+        assertEquals("\"other\"", json.encodeToString(EventKind.serializer(), EventKind.OTHER))
     }
 
     @Test
     fun reviewStatusSerializes() {
-        assertEquals("\"draft\"", json.encodeToString(ReviewStatusSerializer, ReviewStatus.DRAFT))
-        assertEquals("\"checked\"", json.encodeToString(ReviewStatusSerializer, ReviewStatus.CHECKED))
-        assertEquals("\"approved\"", json.encodeToString(ReviewStatusSerializer, ReviewStatus.APPROVED))
+        assertEquals("\"draft\"", json.encodeToString(ReviewStatus.serializer(), ReviewStatus.DRAFT))
+        assertEquals("\"checked\"", json.encodeToString(ReviewStatus.serializer(), ReviewStatus.CHECKED))
+        assertEquals("\"approved\"", json.encodeToString(ReviewStatus.serializer(), ReviewStatus.APPROVED))
     }
 
     @Test

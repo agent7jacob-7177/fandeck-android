@@ -1,13 +1,7 @@
 package com.code7.fandeck.data.model
 
-import kotlinx.serialization.KSerializer
 import kotlinx.serialization.SerialName
 import kotlinx.serialization.Serializable
-import kotlinx.serialization.descriptors.SerialDescriptor
-import kotlinx.serialization.descriptors.buildClassSerialDescriptor
-import kotlinx.serialization.descriptors.element
-import kotlinx.serialization.encoding.Decoder
-import kotlinx.serialization.encoding.Encoder
 
 @Serializable
 data class ContentIndex(
@@ -138,7 +132,7 @@ data class Photo(
     @SerialName("licence")
     val licence: String,
     @SerialName("licence_url")
-    val licenceUrl: String,
+    val licenceUrl: String? = null,
 )
 
 @Serializable
@@ -217,7 +211,7 @@ data class Review(
     val flags: List<String> = emptyList(),
 )
 
-@Serializable(with = TeamKindSerializer::class)
+@Serializable
 enum class TeamKind {
     @SerialName("club")
     CLUB,
@@ -229,34 +223,7 @@ enum class TeamKind {
     YOUTH,
 }
 
-object TeamKindSerializer : KSerializer<TeamKind> {
-    override val descriptor: SerialDescriptor = buildClassSerialDescriptor("TeamKind")
-
-    override fun serialize(
-        encoder: Encoder,
-        value: TeamKind,
-    ) {
-        val str =
-            when (value) {
-                TeamKind.CLUB -> "club"
-                TeamKind.NATIONAL -> "national"
-                TeamKind.YOUTH -> "youth"
-            }
-        encoder.encodeString(str)
-    }
-
-    override fun deserialize(decoder: Decoder): TeamKind {
-        val str = decoder.decodeString()
-        return when (str) {
-            "club" -> TeamKind.CLUB
-            "national" -> TeamKind.NATIONAL
-            "youth" -> TeamKind.YOUTH
-            else -> throw IllegalArgumentException("Unknown TeamKind: $str")
-        }
-    }
-}
-
-@Serializable(with = EventKindSerializer::class)
+@Serializable
 enum class EventKind {
     @SerialName("debut")
     DEBUT,
@@ -277,40 +244,7 @@ enum class EventKind {
     OTHER,
 }
 
-object EventKindSerializer : KSerializer<EventKind> {
-    override val descriptor: SerialDescriptor = buildClassSerialDescriptor("EventKind")
-
-    override fun serialize(
-        encoder: Encoder,
-        value: EventKind,
-    ) {
-        val str =
-            when (value) {
-                EventKind.DEBUT -> "debut"
-                EventKind.MILESTONE -> "milestone"
-                EventKind.RECORD -> "record"
-                EventKind.INJURY -> "injury"
-                EventKind.RETIREMENT -> "retirement"
-                EventKind.OTHER -> "other"
-            }
-        encoder.encodeString(str)
-    }
-
-    override fun deserialize(decoder: Decoder): EventKind {
-        val str = decoder.decodeString()
-        return when (str) {
-            "debut" -> EventKind.DEBUT
-            "milestone" -> EventKind.MILESTONE
-            "record" -> EventKind.RECORD
-            "injury" -> EventKind.INJURY
-            "retirement" -> EventKind.RETIREMENT
-            "other" -> EventKind.OTHER
-            else -> throw IllegalArgumentException("Unknown EventKind: $str")
-        }
-    }
-}
-
-@Serializable(with = ReviewStatusSerializer::class)
+@Serializable
 enum class ReviewStatus {
     @SerialName("draft")
     DRAFT,
@@ -320,31 +254,4 @@ enum class ReviewStatus {
 
     @SerialName("approved")
     APPROVED,
-}
-
-object ReviewStatusSerializer : KSerializer<ReviewStatus> {
-    override val descriptor: SerialDescriptor = buildClassSerialDescriptor("ReviewStatus")
-
-    override fun serialize(
-        encoder: Encoder,
-        value: ReviewStatus,
-    ) {
-        val str =
-            when (value) {
-                ReviewStatus.DRAFT -> "draft"
-                ReviewStatus.CHECKED -> "checked"
-                ReviewStatus.APPROVED -> "approved"
-            }
-        encoder.encodeString(str)
-    }
-
-    override fun deserialize(decoder: Decoder): ReviewStatus {
-        val str = decoder.decodeString()
-        return when (str) {
-            "draft" -> ReviewStatus.DRAFT
-            "checked" -> ReviewStatus.CHECKED
-            "approved" -> ReviewStatus.APPROVED
-            else -> throw IllegalArgumentException("Unknown ReviewStatus: $str")
-        }
-    }
 }
