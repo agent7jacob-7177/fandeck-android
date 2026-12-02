@@ -186,7 +186,13 @@ Entries sort by date, oldest first. A year-only date sorts before a fuller date 
 | `intro` | Wikipedia REST summary of the English sitelink |
 
 - All property and item ids in this table were checked against wikidata.org on 2026-12-01.
-- Use only statements whose rank is not deprecated. When a property has a preferred-rank statement, use only the preferred ones.
+- Statements with deprecated rank, and statements with no value, are never used.
+- For the history properties `P54` (teams), `P166` (awards) and `P413` (positions), use every remaining statement. Wikidata marks the current team as preferred, so keeping only preferred statements would drop the whole career (Lionel Messi is the fixture for this).
+- For every other property, use only the preferred statements when there are any, otherwise all.
+- A referenced item with no English label is left out (a team, award, position, place or country).
+- Awards that are identical in name and year are listed once.
+- `photo.url` is the 640-pixel-wide thumbnail from Commons, not the original file.
+- The reference implementation is `tools/content/wikidata_map.py`. For the recorded fixtures in `app/src/test/resources/fixtures/`, the app's mapper must produce exactly the Athlete in `expected/athlete_<qid>.json`.
 - `kind` for a team is decided from its English label, because team items use a different class per sport (checked: Argentina national football team, India national cricket team). Test in this order: `youth` when the label matches `under-\d+` or `\bU-?\d{2}\b` (case-insensitive); `national` when it contains the word `national`; otherwise `club`.
 - Live results always have `reviewed: false`, empty `facts` and empty `events`.
 

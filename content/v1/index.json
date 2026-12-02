@@ -1,0 +1,69 @@
+{
+  "schema_version": 1,
+  "generated_at": "2026-12-01T00:00:00Z",
+  "sports": [
+    {
+      "id": "soccer",
+      "name": "Soccer",
+      "wikidata_sport_qids": [
+        "Q2736"
+      ],
+      "position_label": "Position",
+      "team_stat_keys": [
+        {
+          "key": "appearances",
+          "label": "Apps"
+        },
+        {
+          "key": "goals",
+          "label": "Goals"
+        }
+      ],
+      "card_stat_keys": [
+        "appearances",
+        "goals"
+      ]
+    },
+    {
+      "id": "cricket",
+      "name": "Cricket",
+      "wikidata_sport_qids": [
+        "Q5375"
+      ],
+      "position_label": "Role",
+      "team_stat_keys": [],
+      "card_stat_keys": []
+    },
+    {
+      "id": "baseball",
+      "name": "Baseball",
+      "wikidata_sport_qids": [
+        "Q5369"
+      ],
+      "position_label": "Position",
+      "team_stat_keys": [],
+      "card_stat_keys": []
+    },
+    {
+      "id": "basketball",
+      "name": "Basketball",
+      "wikidata_sport_qids": [
+        "Q5372"
+      ],
+      "position_label": "Position",
+      "team_stat_keys": [],
+      "card_stat_keys": []
+    },
+    {
+      "id": "american_football",
+      "name": "American football",
+      "wikidata_sport_qids": [
+        "Q41323"
+      ],
+      "position_label": "Position",
+      "team_stat_keys": [],
+      "card_stat_keys": []
+    }
+  ],
+  "packs": []
+}
