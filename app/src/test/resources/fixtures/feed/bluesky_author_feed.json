@@ -1,0 +1,71 @@
+{
+ "feed": [
+  {
+   "post": {
+    "uri": "at://did:plc:otheraccount000000000000/app.bsky.feed.post/3kpost000001",
+    "cid": "bafyreiexamplecid000000000000000000000000000000000000000001",
+    "author": {
+     "did": "did:plc:otheraccount000000000000",
+     "handle": "someone-else.bsky.social",
+     "displayName": "Display Name"
+    },
+    "record": {
+     "$type": "app.bsky.feed.post",
+     "createdAt": "2026-12-01T18:43:50.940Z",
+     "text": "Post text 1"
+    },
+    "replyCount": 1,
+    "repostCount": 2,
+    "likeCount": 10,
+    "indexedAt": "2026-12-01T18:43:51.551Z"
+   },
+   "reason": {
+    "$type": "app.bsky.feed.defs#reasonRepost"
+   }
+  },
+  {
+   "post": {
+    "uri": "at://did:plc:athleteaccount0000000000/app.bsky.feed.post/3kpost000002",
+    "cid": "bafyreiexamplecid000000000000000000000000000000000000000002",
+    "author": {
+     "did": "did:plc:athleteaccount0000000000",
+     "handle": "athlete.bsky.social",
+     "displayName": "Display Name"
+    },
+    "record": {
+     "$type": "app.bsky.feed.post",
+     "createdAt": "2026-11-28T17:58:10.156Z",
+     "text": "Post text 2"
+    },
+    "replyCount": 2,
+    "repostCount": 4,
+    "likeCount": 20,
+    "indexedAt": "2026-11-28T17:58:10.343Z"
+   }
+  },
+  {
+   "post": {
+    "uri": "at://did:plc:otheraccount000000000000/app.bsky.feed.post/3kpost000003",
+    "cid": "bafyreiexamplecid000000000000000000000000000000000000000003",
+    "author": {
+     "did": "did:plc:otheraccount000000000000",
+     "handle": "someone-else.bsky.social",
+     "displayName": "Display Name"
+    },
+    "record": {
+     "$type": "app.bsky.feed.post",
+     "createdAt": "2026-11-27T00:52:08.709Z",
+     "text": "Post text 3"
+    },
+    "replyCount": 3,
+    "repostCount": 6,
+    "likeCount": 30,
+    "indexedAt": "2026-11-27T00:52:09.147Z"
+   },
+   "reason": {
+    "$type": "app.bsky.feed.defs#reasonRepost"
+   }
+  }
+ ],
+ "cursor": "cursor-value"
+}
