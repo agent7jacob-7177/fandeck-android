@@ -12,6 +12,7 @@ Recorded by `tools/content/record_fixtures.py` on 2026-12-01. Tests never use th
 | `expected/athlete_<qid>.json` | The Athlete the mapper must produce from the four files above |
 | `index.json`, `soccer/pack.json` | A three-athlete pack with placeholder facts |
 | `feed/youtube_channel.xml` | A channel feed, real structure, placeholder titles |
+| `feed/bluesky_author_feed.json` | An author feed, real structure, placeholder accounts and text. The first item is a repost of someone else's post |
 
 Athletes: Lionel Messi (Q615), Virat Kohli (Q213854), LeBron James (Q36159), Megan Rapinoe (Q260725), Sunil Chhetri (Q561004).
 
