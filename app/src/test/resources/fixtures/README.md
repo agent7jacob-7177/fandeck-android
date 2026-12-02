@@ -1,0 +1,23 @@
+# Test fixtures
+
+Recorded by `tools/content/record_fixtures.py` on 2026-12-01. Tests never use the network.
+
+| Path | What |
+|---|---|
+| `wikidata/entity_<qid>.json` | `wbgetentities` response, trimmed to the properties the mapper reads, references removed |
+| `wikidata/labels_<qid>.json` | English labels of the items that entity refers to |
+| `wikidata/search_kohli.json` | Athlete search response |
+| `wikipedia/summary_<qid>.json` | English Wikipedia REST summary (title, extract, URLs) |
+| `commons/imageinfo_<qid>.json` | Commons `imageinfo` with `extmetadata` for the athlete's photo |
+| `expected/athlete_<qid>.json` | The Athlete the mapper must produce from the four files above |
+| `index.json`, `soccer/pack.json` | A three-athlete pack with placeholder facts |
+| `feed/youtube_channel.xml` | A channel feed, real structure, placeholder titles |
+
+Athletes: Lionel Messi (Q615), Virat Kohli (Q213854), LeBron James (Q36159), Megan Rapinoe (Q260725), Sunil Chhetri (Q561004).
+
+Licences: Wikidata data is CC0. Wikipedia extracts are CC BY-SA 4.0, from the article named in each file's `content_urls`. Commons metadata names each photo's author and licence; no image files are stored here.
+
+Cases worth knowing:
+- Messi's current team is the only preferred-rank `P54` statement. A mapper that keeps only preferred statements loses his whole career.
+- Kohli's photo has a licence outside the allowed list, so his expected Athlete has no photo.
+- Kohli and LeBron have no team stats because their sports define no stat keys.

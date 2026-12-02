@@ -70,3 +70,27 @@ jobs:
             app/build/reports/
             app/build/outputs/roborazzi/
           if-no-files-found: warn
+
+  content:
+    name: content
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: read
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v7
+
+      - name: Set up Python
+        uses: actions/setup-python@v6
+        with:
+          python-version: '3.12'
+
+      - name: Install dependencies
+        run: pip install pytest
+
+      - name: Run pytest
+        run: python -m pytest tools -q
+
+      - name: Bundled index matches the published index
+        run: cmp content/v1/index.json app/src/main/assets/content/index.json
