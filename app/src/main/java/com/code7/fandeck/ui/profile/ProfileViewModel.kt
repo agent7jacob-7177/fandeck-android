@@ -108,17 +108,11 @@ class ProfileViewModel(
         )
     }
 
-    private fun years(spell: TeamSpell): String {
-        val start =
-            spell.start
-                ?.year
-                ?.toString()
-                .orEmpty()
-        val end =
-            spell.end
-                ?.year
-                ?.toString()
-                .orEmpty()
-        return "$start–$end"
-    }
+    private fun years(spell: TeamSpell): String = teamYears(spell.start?.year, spell.end?.year)
 }
+
+/** "2004–2021", "2023–" while the spell is open, "–2021" when only the end is known, "" when neither is. */
+internal fun teamYears(
+    start: Int?,
+    end: Int?,
+): String = if (start == null && end == null) "" else "${start ?: ""}–${end ?: ""}"
