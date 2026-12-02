@@ -1,0 +1,151 @@
+package com.code7.fandeck.ui.search
+
+import com.code7.fandeck.ui.RepositoryHarness
+import com.code7.fandeck.ui.until
+import kotlinx.coroutines.CompletableDeferred
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.ExperimentalCoroutinesApi
+import kotlinx.coroutines.flow.MutableStateFlow
+import kotlinx.coroutines.test.advanceTimeBy
+import kotlinx.coroutines.test.resetMain
+import kotlinx.coroutines.test.runCurrent
+import kotlinx.coroutines.test.runTest
+import kotlinx.coroutines.test.setMain
+import org.junit.After
+import org.junit.Assert.assertEquals
+import org.junit.Assert.assertTrue
+import org.junit.Before
+import org.junit.Test
+import org.junit.runner.RunWith
+import org.robolectric.RobolectricTestRunner
+import org.robolectric.annotation.Config
+
+/** Uses a real [com.code7.fandeck.data.athlete.AthleteRepository] over MockEngine and the recorded fixtures. */
+@OptIn(ExperimentalCoroutinesApi::class)
+@RunWith(RobolectricTestRunner::class)
+@Config(sdk = [35])
+class SearchViewModelTest {
+    private val harness = RepositoryHarness()
+    private val ready = MutableStateFlow(true)
+
+    @Before
+    fun setUp() = Dispatchers.setMain(harness.dispatcher)
+
+    @After
+    fun tearDown() {
+        Dispatchers.resetMain()
+        harness.close()
+    }
+
+    private fun test(block: suspend kotlinx.coroutines.test.TestScope.(SearchViewModel) -> Unit) =
+        runTest(harness.dispatcher) {
+            harness.content.load()
+            block(SearchViewModel(harness.repository, ready))
+        }
+
+    @Test
+    fun `no request before 400 ms and a search after`() =
+        test { vm ->
+            vm.onTermChange("Messi")
+            assertEquals("Messi", vm.state.value.term)
+            advanceTimeBy(399)
+            runCurrent()
+            assertEquals(0, harness.requests.get())
+            assertEquals(SearchUiState.Status.Idle, vm.state.value.status)
+            advanceTimeBy(1)
+            runCurrent()
+            assertEquals(SearchUiState.Status.Loading, vm.state.value.status)
+            until { vm.state.value.status is SearchUiState.Status.Results }
+            assertTrue(harness.requests.get() > 0)
+        }
+
+    @Test
+    fun `blank term is idle without a request`() =
+        test { vm ->
+            vm.onTermChange("   ")
+            advanceTimeBy(1000)
+            runCurrent()
+            assertEquals(SearchUiState.Status.Idle, vm.state.value.status)
+            assertEquals(0, harness.requests.get())
+        }
+
+    @Test
+    fun `clearing the term cancels a pending search`() =
+        test { vm ->
+            vm.onTermChange("Messi")
+            advanceTimeBy(200)
+            vm.onTermChange("")
+            advanceTimeBy(1000)
+            runCurrent()
+            assertEquals(SearchUiState.Status.Idle, vm.state.value.status)
+            assertEquals(0, harness.requests.get())
+        }
+
+    @Test
+    fun `results list featured matches first`() =
+        test { vm ->
+            vm.onTermChange("Messi")
+            advanceTimeBy(400)
+            until { vm.state.value.status is SearchUiState.Status.Results }
+            val hits = (vm.state.value.status as SearchUiState.Status.Results).hits
+            assertEquals("Q615", hits.first().id)
+            assertEquals("Lionel Messi", hits.first().label)
+        }
+
+    @Test
+    fun `no hits is empty`() =
+        test { vm ->
+            harness.emptySearch = true
+            vm.onTermChange("zzz")
+            advanceTimeBy(400)
+            until { vm.state.value.status == SearchUiState.Status.Empty }
+        }
+
+    @Test
+    fun `error then retry`() =
+        test { vm ->
+            harness.down = true
+            vm.onTermChange("zzz")
+            advanceTimeBy(400)
+            until { vm.state.value.status == SearchUiState.Status.Error }
+            harness.down = false
+            harness.emptySearch = true
+            vm.retry()
+            until { vm.state.value.status == SearchUiState.Status.Empty }
+            assertEquals("zzz", vm.state.value.term)
+        }
+
+    @Test
+    fun `a slow older search never overwrites a newer one`() =
+        test { vm ->
+            val gate = CompletableDeferred<Unit>()
+            harness.searchHook = { term -> if ("slowterm" in term) gate.await() }
+            vm.onTermChange("slowterm")
+            advanceTimeBy(400)
+            until { harness.requests.get() > 0 }
+            vm.onTermChange("Messi")
+            advanceTimeBy(400)
+            until { vm.state.value.status is SearchUiState.Status.Results }
+            gate.complete(Unit)
+            repeat(20) {
+                runCurrent()
+                Thread.sleep(10)
+            }
+            assertEquals("Messi", vm.state.value.term)
+            val hits = (vm.state.value.status as SearchUiState.Status.Results).hits
+            assertEquals("Q615", hits.first().id)
+        }
+
+    @Test
+    fun `nothing starts before ready`() =
+        test { vm ->
+            ready.value = false
+            vm.onTermChange("Messi")
+            advanceTimeBy(2000)
+            runCurrent()
+            assertEquals(0, harness.requests.get())
+            assertEquals(SearchUiState.Status.Loading, vm.state.value.status)
+            ready.value = true
+            until { vm.state.value.status is SearchUiState.Status.Results }
+        }
+}

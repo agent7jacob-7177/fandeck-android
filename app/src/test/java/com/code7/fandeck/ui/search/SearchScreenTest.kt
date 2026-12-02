@@ -1,0 +1,94 @@
+package com.code7.fandeck.ui.search
+
+import android.content.Context
+import androidx.compose.ui.test.assertIsDisplayed
+import androidx.compose.ui.test.hasText
+import androidx.compose.ui.test.junit4.v2.createComposeRule
+import androidx.compose.ui.test.onNodeWithContentDescription
+import androidx.compose.ui.test.onNodeWithText
+import androidx.compose.ui.test.performClick
+import androidx.test.core.app.ApplicationProvider
+import com.code7.fandeck.R
+import com.code7.fandeck.data.wikidata.SearchHit
+import com.code7.fandeck.ui.theme.FanDeckTheme
+import org.junit.Assert.assertEquals
+import org.junit.Rule
+import org.junit.Test
+import org.junit.runner.RunWith
+import org.robolectric.RobolectricTestRunner
+import org.robolectric.annotation.Config
+
+@RunWith(RobolectricTestRunner::class)
+@Config(sdk = [35])
+class SearchScreenTest {
+    @get:Rule
+    val rule = createComposeRule()
+
+    private val context = ApplicationProvider.getApplicationContext<Context>()
+
+    private fun show(
+        state: SearchUiState,
+        onTermChange: (String) -> Unit = {},
+        onRetry: () -> Unit = {},
+        onHit: (String) -> Unit = {},
+    ) = rule.setContent { FanDeckTheme { SearchContent(state, onTermChange, onRetry, onHit) } }
+
+    @Test
+    fun `idle shows the hint`() {
+        show(SearchUiState())
+        rule.onNodeWithText(context.getString(R.string.search_hint)).assertIsDisplayed()
+        rule.onNodeWithText(context.getString(R.string.search_label)).assertIsDisplayed()
+    }
+
+    @Test
+    fun `loading shows progress text`() {
+        show(SearchUiState("a", SearchUiState.Status.Loading))
+        rule.onNodeWithText(context.getString(R.string.search_loading)).assertIsDisplayed()
+    }
+
+    @Test
+    fun `empty shows no athletes found`() {
+        show(SearchUiState("a", SearchUiState.Status.Empty))
+        rule.onNodeWithText("No athletes found").assertIsDisplayed()
+    }
+
+    @Test
+    fun `error shows message and retry calls back`() {
+        var retries = 0
+        show(SearchUiState("a", SearchUiState.Status.Error), onRetry = { retries++ })
+        rule.onNodeWithText(context.getString(R.string.search_error)).assertIsDisplayed()
+        rule.onNodeWithText(context.getString(R.string.search_retry)).performClick()
+        assertEquals(1, retries)
+    }
+
+    @Test
+    fun `hits show name and description and a click reports the id`() {
+        var opened: String? = null
+        val hits = listOf(SearchHit("Q1", "First Athlete", "a footballer"), SearchHit("Q2", "Second Athlete", null))
+        show(SearchUiState("ath", SearchUiState.Status.Results(hits)), onHit = { opened = it })
+        rule.onNodeWithText("a footballer").assertIsDisplayed()
+        rule.onNodeWithText("Second Athlete").assertIsDisplayed()
+        rule.onNodeWithText("First Athlete").performClick()
+        assertEquals("Q1", opened)
+    }
+
+    @Test
+    fun `clear button empties the term and is hidden for an empty term`() {
+        var term: String? = null
+        show(SearchUiState("abc"), onTermChange = { term = it })
+        rule.onNodeWithContentDescription(context.getString(R.string.search_clear)).performClick()
+        assertEquals("", term)
+    }
+
+    @Test
+    fun `no clear button without a term`() {
+        show(SearchUiState())
+        assertEquals(
+            0,
+            rule
+                .onAllNodes(hasText(context.getString(R.string.search_clear)))
+                .fetchSemanticsNodes()
+                .size,
+        )
+    }
+}
