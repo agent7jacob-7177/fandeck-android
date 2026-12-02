@@ -135,6 +135,12 @@ dependencies {
     testImplementation(platform(libs.androidx.compose.bom))
     testImplementation(libs.androidx.compose.ui.test.junit4)
 
+    // Used by the data layer tests from phase 1 on
+    testImplementation(libs.kotlinx.coroutines.test)
+    testImplementation(libs.turbine)
+    testImplementation(libs.ktor.client.mock)
+    testImplementation(libs.androidx.room.testing)
+
     // Test Ext JUnit
     testImplementation(libs.androidx.test.ext.junit)
 
