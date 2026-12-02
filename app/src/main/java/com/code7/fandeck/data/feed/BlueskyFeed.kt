@@ -1,10 +1,12 @@
 package com.code7.fandeck.data.feed
 
 import com.code7.fandeck.data.wikidata.WikimediaClient
-import kotlinx.serialization.SerialName
-import kotlinx.serialization.Serializable
+import kotlinx.serialization.SerializationException
 import kotlinx.serialization.json.Json
-import kotlinx.serialization.json.jsonObject
+import kotlinx.serialization.json.JsonArray
+import kotlinx.serialization.json.JsonObject
+import kotlinx.serialization.json.JsonPrimitive
+import kotlinx.serialization.json.intOrNull
 
 /**
  * A single post from a Bluesky author feed.
@@ -19,90 +21,50 @@ data class Post(
 /**
  * Parser for the Bluesky `app.bsky.feed.getAuthorFeed` response body.
  *
- * @param body raw JSON string from the API
- * @param handle the author handle to filter by (lowercase comparison)
- * @param json Json instance for parsing
- * @return list of [Post] items, never null; empty list on invalid input
+ * Each item is read on its own, so one item with an unexpected shape never drops the others.
+ * Reposts (items with a `reason`) and posts by another account are left out. Never throws.
  */
 object BlueskyFeedParser {
-    @Suppress("ReturnCount")
     fun parse(
         body: String,
         handle: String,
         json: Json,
     ): List<Post> {
-        val element = runCatching { json.parseToJsonElement(body) }.getOrNull() ?: return emptyList()
-        val feedArray =
-            element.jsonObject["feed"]?.let {
-                runCatching { json.decodeFromJsonElement<List<FeedItem>>(it) }.getOrNull()
-            } ?: return emptyList()
-
-        return feedArray.mapNotNull { item ->
-            // Skip reposts (items with a reason member)
-            if (item.reason != null) {
-                return@mapNotNull null
+        val root =
+            try {
+                json.parseToJsonElement(body) as? JsonObject
+            } catch (_: SerializationException) {
+                null
             }
+        val feed = root?.get("feed") as? JsonArray ?: return emptyList()
+        return feed.mapNotNull { item -> (item as? JsonObject)?.let { toPost(it, handle) } }
+    }
 
-            val post = item.post ?: return@mapNotNull null
-
-            // Skip items missing uri
-            val uri = post.uri ?: return@mapNotNull null
-
-            val author = post.author ?: return@mapNotNull null
-
-            // Skip if author handle doesn't match (case-insensitive)
-            if (!author.handle.equals(handle, ignoreCase = true)) {
-                return@mapNotNull null
-            }
-
-            val record = post.record ?: return@mapNotNull null
-            val text = record.text ?: return@mapNotNull null
-
-            val rkey = uri.substringAfterLast("/")
-            val postUrl = "https://bsky.app/profile/${author.handle}/post/$rkey"
-
+    private fun toPost(
+        item: JsonObject,
+        handle: String,
+    ): Post? {
+        val post = item["post"] as? JsonObject
+        val author = (post?.get("author") as? JsonObject)?.string("handle")
+        val record = post?.get("record") as? JsonObject
+        val uri = post?.string("uri")
+        val text = record?.string("text")
+        val own = "reason" !in item && author.equals(handle, ignoreCase = true)
+        val complete = author != null && uri != null && text != null
+        return if (own && complete) {
             Post(
-                url = postUrl,
-                text = text,
-                createdAt = record.createdAt,
-                likeCount = post.likeCount ?: 0,
+                url = "https://bsky.app/profile/$author/post/${uri.orEmpty().substringAfterLast('/')}",
+                text = text.orEmpty(),
+                createdAt = record?.string("createdAt").orEmpty(),
+                likeCount = (post["likeCount"] as? JsonPrimitive)?.intOrNull ?: 0,
             )
+        } else {
+            null
         }
     }
+
+    private fun JsonObject.string(key: String): String? = (this[key] as? JsonPrimitive)?.takeIf { it.isString }?.content
 }
-
-@Serializable
-private data class FeedItem(
-    val post: FeedPost?,
-    val reason: Reason?,
-)
-
-@Serializable
-@Suppress("ConstructorParameterNaming")
-private data class Reason(
-    val `$type`: String,
-)
-
-@Serializable
-private data class FeedPost(
-    val uri: String?,
-    val author: FeedAuthor?,
-    val record: FeedRecord?,
-    @SerialName("likeCount")
-    val likeCount: Int? = 0,
-)
-
-@Serializable
-private data class FeedAuthor(
-    val handle: String,
-)
-
-@Serializable
-private data class FeedRecord(
-    val text: String?,
-    @SerialName("createdAt")
-    val createdAt: String,
-)
 
 /**
  * Fetches the latest posts from a Bluesky author's public feed.
@@ -114,6 +76,10 @@ class BlueskyFeed(
     private val client: WikimediaClient,
     private val json: Json,
 ) {
+    private companion object {
+        const val FEED_URL = "https://public.api.bsky.app/xrpc/app.bsky.feed.getAuthorFeed"
+    }
+
     /**
      * Fetch the latest posts from the given handle.
      *
@@ -125,32 +91,11 @@ class BlueskyFeed(
         handle: String,
         limit: Int = 20,
     ): Result<List<Post>> {
-        val trimmed = handle.trim()
-        val normalized = if (trimmed.startsWith("@")) trimmed.substring(1) else trimmed
-
-        // Validate handle
-        if (normalized.isBlank()) {
-            return Result.failure(IllegalArgumentException("Handle is blank"))
+        val actor = handle.trim().removePrefix("@")
+        if (actor.isBlank() || actor.any { it == ' ' || it == '/' }) {
+            return Result.failure(IllegalArgumentException("Not a Bluesky handle: $handle"))
         }
-        if (normalized.contains(' ')) {
-            return Result.failure(IllegalArgumentException("Handle contains a space"))
-        }
-        if (normalized.contains('/')) {
-            return Result.failure(IllegalArgumentException("Handle contains a slash"))
-        }
-
-        val params =
-            mapOf(
-                "actor" to normalized,
-                "limit" to limit.toString(),
-                "filter" to "posts_no_replies",
-            )
-
-        val url = "https://public.api.bsky.app/xrpc/app.bsky.feed.getAuthorFeed"
-        val bodyResult = client.get(url, params)
-
-        return bodyResult.mapCatching { responseBody ->
-            BlueskyFeedParser.parse(responseBody, normalized, json)
-        }
+        val params = mapOf("actor" to actor, "limit" to limit.toString(), "filter" to "posts_no_replies")
+        return client.get(FEED_URL, params).map { body -> BlueskyFeedParser.parse(body, actor, json) }
     }
 }

@@ -3,6 +3,7 @@ package com.code7.fandeck.data.feed
 import io.ktor.client.engine.mock.MockEngine
 import io.ktor.client.engine.mock.respond
 import io.ktor.http.HttpStatusCode
+import kotlinx.coroutines.test.StandardTestDispatcher
 import kotlinx.coroutines.test.runTest
 import kotlinx.serialization.json.Json
 import org.junit.Assert.assertEquals
@@ -101,17 +102,17 @@ class BlueskyFeedTest {
     @Test
     fun latestWithFixtureReturnsOnePost() =
         runTest {
-            val requestCaptured = mutableListOf<Any>()
+            val requestCaptured = mutableListOf<String>()
             val engine =
                 MockEngine { req ->
-                    requestCaptured.add(req)
+                    requestCaptured.add(req.url.toString())
                     respond(fixtureBody)
                 }
             val client =
                 com.code7.fandeck.data.wikidata.WikimediaClient(
                     engine,
                     "1.0",
-                    kotlinx.coroutines.test.TestDispatcher(),
+                    StandardTestDispatcher(testScheduler),
                 )
             val feed = BlueskyFeed(client, json)
 
@@ -125,9 +126,7 @@ class BlueskyFeedTest {
                 assertEquals(20, posts[0].likeCount)
 
                 assertEquals(1, requestCaptured.size)
-                val req = requestCaptured[0]
-                // Verify the request URL contains the expected parameters by checking the request toString
-                val url = req.toString()
+                val url = requestCaptured[0]
                 assertTrue("Request should contain actor parameter", url.contains("actor=athlete.bsky.social"))
                 assertTrue("Request should contain limit parameter", url.contains("limit=20"))
                 assertTrue("Request should contain filter parameter", url.contains("filter=posts_no_replies"))
@@ -144,7 +143,7 @@ class BlueskyFeedTest {
                 com.code7.fandeck.data.wikidata.WikimediaClient(
                     engine,
                     "1.0",
-                    kotlinx.coroutines.test.TestDispatcher(),
+                    StandardTestDispatcher(testScheduler),
                 )
             val feed = BlueskyFeed(client, json)
 
@@ -165,7 +164,7 @@ class BlueskyFeedTest {
                 com.code7.fandeck.data.wikidata.WikimediaClient(
                     engine,
                     "1.0",
-                    kotlinx.coroutines.test.TestDispatcher(),
+                    StandardTestDispatcher(testScheduler),
                 )
             val feed = BlueskyFeed(client, json)
 
@@ -186,7 +185,7 @@ class BlueskyFeedTest {
                 com.code7.fandeck.data.wikidata.WikimediaClient(
                     engine,
                     "1.0",
-                    kotlinx.coroutines.test.TestDispatcher(),
+                    StandardTestDispatcher(testScheduler),
                 )
             val feed = BlueskyFeed(client, json)
 
@@ -210,7 +209,7 @@ class BlueskyFeedTest {
                 com.code7.fandeck.data.wikidata.WikimediaClient(
                     engine,
                     "1.0",
-                    kotlinx.coroutines.test.TestDispatcher(),
+                    StandardTestDispatcher(testScheduler),
                 )
             val feed = BlueskyFeed(client, json)
 
@@ -230,7 +229,7 @@ class BlueskyFeedTest {
                 com.code7.fandeck.data.wikidata.WikimediaClient(
                     engine,
                     "1.0",
-                    kotlinx.coroutines.test.TestDispatcher(),
+                    StandardTestDispatcher(testScheduler),
                 )
             val feed = BlueskyFeed(client, json)
 
@@ -241,4 +240,35 @@ class BlueskyFeedTest {
                 client.close()
             }
         }
+
+    @Test
+    fun oneMalformedItemDoesNotDropTheOthers() {
+        val body =
+            """
+            {"feed":[
+              {"post":"not an object"},
+              {"post":{"uri":"at://did:plc:a/app.bsky.feed.post/3kgood","author":{"handle":"athlete.bsky.social"},
+                       "record":{"text":"Kept"}}},
+              {"post":{"uri":"at://did:plc:a/app.bsky.feed.post/3kbad","author":{"handle":"athlete.bsky.social"},
+                       "record":{"text":42},"likeCount":"many"}}
+            ]}
+            """.trimIndent()
+
+        val posts = BlueskyFeedParser.parse(body, "athlete.bsky.social", Json)
+
+        assertEquals(listOf("Kept"), posts.map { it.text })
+        assertEquals("", posts[0].createdAt)
+        assertEquals(0, posts[0].likeCount)
+    }
+
+    @Test
+    fun bodyThatIsAJsonArrayGivesEmptyListWithoutThrowing() {
+        assertEquals(emptyList<Post>(), BlueskyFeedParser.parse("[]", "athlete.bsky.social", json))
+    }
+
+    @Test
+    fun parsingDoesNotDependOnLenientJsonSettings() {
+        val posts = BlueskyFeedParser.parse(fixtureBody, "athlete.bsky.social", Json)
+        assertEquals(1, posts.size)
+    }
 }
