@@ -2,9 +2,17 @@ package com.code7.fandeck.data.content
 
 import com.code7.fandeck.data.model.ContentIndex
 import com.code7.fandeck.data.model.Pack
+import com.code7.fandeck.data.model.PackRef
 import com.code7.fandeck.data.wikidata.WikimediaClient
 import kotlinx.coroutines.CancellationException
 import kotlinx.serialization.json.Json
+
+/** What one update run changed, and whether any step failed. */
+data class UpdateResult(
+    val indexUpdated: Boolean,
+    val packsUpdated: List<String>,
+    val failed: Boolean,
+)
 
 /**
  * Downloads the latest content index and packs from the published server.
@@ -22,15 +30,6 @@ class ContentUpdater(
     companion object {
         const val DEFAULT_BASE_URL = "https://agent7jacob-7177.github.io/fandeck-android/content/v1/"
     }
-
-    /**
-     * Result of an update cycle.
-     */
-    data class UpdateResult(
-        val indexUpdated: Boolean,
-        val packsUpdated: List<String>,
-        val failed: Boolean,
-    )
 
     /**
      * Download the index and any newer packs.
@@ -61,15 +60,12 @@ class ContentUpdater(
             }
         }
 
-        // Step c: install the index after packs, but only if it differs from installed
-        val installedIndex = content.index.value
-        if (remoteIndex != installedIndex) {
+        // Step c: the index goes in last, and only when every newer pack went in. An index that
+        // runs ahead of its packs would describe content the app does not have; the next run retries.
+        if (!failed && remoteIndex != content.index.value) {
             indexUpdated = content.installIndex(indexText)
-            if (indexUpdated != true) {
-                failed = true
-            }
+            failed = !indexUpdated
         }
-
         return UpdateResult(indexUpdated, packsUpdated, failed)
     }
 
@@ -92,7 +88,7 @@ class ContentUpdater(
      *
      * @return a result indicating whether the pack was installed and whether any step failed.
      */
-    private suspend fun downloadAndInstallPack(packRef: com.code7.fandeck.data.model.PackRef): PackInstallResult {
+    private suspend fun downloadAndInstallPack(packRef: PackRef): PackInstallResult {
         val packText = downloadText("$baseUrl${packRef.path}")
         val pack = packText?.let { parseOrNull<Pack>(it) }
         if (pack == null || pack.athletes.isEmpty()) {

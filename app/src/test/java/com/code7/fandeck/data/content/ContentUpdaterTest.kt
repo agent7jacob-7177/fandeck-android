@@ -357,15 +357,15 @@ class ContentUpdaterTest {
                     }
                 }
 
+            val indexBefore = content.index.value
             val updater = newUpdater(engine, content)
             val result = updater.update()
 
             assertTrue("failed should be true", result.failed)
             assertTrue("packsUpdated should be empty", result.packsUpdated.isEmpty())
-            // Index install may succeed or fail depending on whether the index text differs
-            // from installed. Since indexV2 differs from the installed index, installIndex is called.
-            // The index text is valid, so indexUpdated should be true.
-            assertTrue("indexUpdated should be true", result.indexUpdated)
+            // The index must not run ahead of a pack that failed to install.
+            assertFalse("indexUpdated should be false", result.indexUpdated)
+            assertEquals(indexBefore, content.index.value)
             assertEquals(1, content.packs.value["soccer"]?.packVersion)
             assertEquals(listOf("index.json", "soccer/pack.json"), requestedPaths)
         }
