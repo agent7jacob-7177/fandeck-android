@@ -42,6 +42,7 @@ object AthleteMapper {
     private val youth = Regex("""under-\d+|\bU-?\d{2}\b""", RegexOption.IGNORE_CASE)
     private val national = Regex("""\bnational\b""", RegexOption.IGNORE_CASE)
     private val tag = Regex("<[^>]+>")
+
     // No inline (?U) flag: Android's regex engine rejects it and the app crashes when this object loads.
     // The explicit class matches Unicode spaces (no-break space included) on both the JVM and Android.
     private val whitespace = Regex("""[\s\p{Z}\u0085]+""")
