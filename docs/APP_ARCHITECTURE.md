@@ -1,0 +1,49 @@
+# App architecture (contract)
+
+Package root: `com.code7.fandeck` (source in `app/src/main/java/com/code7/fandeck/`). Data shapes are in [DATA_FORMAT.md](DATA_FORMAT.md); models mirror it exactly.
+
+This file covers wiring, the data layer and the rules every task follows. The screen-by-screen contract is added here when the screens phase starts.
+
+## Rules for every task
+- A task owns the files named in its brief and touches no others. If it needs something else, it finishes as blocked and says what.
+- Only the dependencies task edits `gradle/libs.versions.toml` and `app/build.gradle.kts`.
+- Only the navigation task edits `ui/navigation/FanDeckNavHost.kt`.
+- Each feature keeps its strings in its own file, `res/values/strings_<feature>.xml`. Nothing is appended to `strings.xml`. No hard-coded UI text.
+- Each feature keeps its screenshot tests in its own file, `<Feature>ScreenshotTest.kt`.
+- Every icon button has a `contentDescription` and a touch target of at least 48dp.
+- No sport-specific code. Anything that differs by sport comes from `SportConfig` (the `sports` list in `index.json`).
+- No URL, e-mail address or contact detail that the brief did not supply.
+- Tests never use the network. HTTP is tested with Ktor's `MockEngine` and recorded fixture files under `app/src/test/resources/fixtures/`.
+- Acceptance gate, same as CI: the Gradle command in `.github/workflows/ci.yml`, run from the repo root.
+
+## Wiring
+- `FanDeckApp : Application` creates one `AppContainer` (manual DI, no Hilt). Activities and ViewModels reach it through `(application as FanDeckApp).container`.
+- ViewModels are created by factories in `ui/AppViewModelFactory.kt` that take what they need from the container. A ViewModel never builds its own repository.
+- Repositories expose `Flow` or `StateFlow` and take their IO dispatcher as a constructor parameter (tests pass a `StandardTestDispatcher`).
+- `AppContainer` exposes a `ready: StateFlow<Boolean>` that turns true once the bundled index and packs are loaded. Screens show a loading state until then.
+
+## Data layer
+
+| File | Type | Notes |
+|---|---|---|
+| `data/model/Models.kt` | `@Serializable` data classes `ContentIndex, SportConfig, StatKey, PackRef, Pack, Athlete, Text, Photo, TeamSpell, Award, Fact, Event, Links, Review` | Snake_case JSON through `@SerialName`. Lists default to empty, optional values to `null` |
+| `data/model/PartialDate.kt` | `@JvmInline value class PartialDate(val value: String)` with `year: Int`, `month: Int?`, `day: Int?`, `Comparable` | Parses the three forms; a year-only date sorts before a fuller date in the same year. Serialised as the plain string. `PartialDate.parseOrNull(String)` |
+| `data/content/ContentSource.kt` | `fun interface ContentSource { suspend fun read(path: String): String }`; `AssetContentSource(context)`; `FileContentSource(dir)` | Paths are relative to the content root, e.g. `index.json`, `soccer/pack.json` |
+| `data/content/ContentRepository.kt` | `class ContentRepository(bundled: ContentSource, cacheDir: File, json: Json, io: CoroutineDispatcher)` | `val index: StateFlow<ContentIndex?>`, `val packs: StateFlow<Map<String, Pack>>` keyed by sport id; `suspend fun load()` (cached file when valid and newer than bundled, else bundled); `suspend fun installIndex(raw: String): Boolean`; `suspend fun installPack(sport: String, raw: String): Boolean` (parse, require a higher `pack_version` and a non-empty list, write atomically, emit); `fun featured(id: String): Athlete?` |
+| `data/content/ContentUpdater.kt` | Ktor client | GET the published `index.json` with `If-None-Match`, then each pack whose `pack_version` is higher than the installed one. ETags in DataStore. Never throws to the UI |
+| `data/wikidata/WikimediaClient.kt` | Ktor client wrapper | Sets the User-Agent, keeps at most 3 requests in flight, retries once on 429 or 503 after `Retry-After` |
+| `data/wikidata/WikidataApi.kt` | `suspend fun search(term: String, limit: Int = 20): List<SearchHit>`; `suspend fun entities(ids: List<String>): Map<String, JsonObject>` | `SearchHit(id, label, description)`. `entities` batches by 50 |
+| `data/wikidata/AthleteMapper.kt` | `fun map(entity: JsonObject, labels: Map<String, String>, sports: List<SportConfig>): Athlete`; `fun referencedIds(entity: JsonObject): Set<String>` | Pure functions, no IO. Implements section 7 of DATA_FORMAT.md, including rank handling and the team `kind` rule |
+| `data/wikidata/WikipediaApi.kt` | `suspend fun summary(title: String): Text?` | English Wikipedia REST summary |
+| `data/wikidata/CommonsApi.kt` | `suspend fun photo(fileName: String): Photo?` | `imageinfo` with `extmetadata`; returns `null` unless credit, licence and page URL are present and the licence is allowed |
+| `data/athlete/AthleteRepository.kt` | `class AthleteRepository(content: ContentRepository, wikidata: WikidataApi, wikipedia: WikipediaApi, commons: CommonsApi, cache: AthleteCacheDao, clock: Clock, io: CoroutineDispatcher)` | `suspend fun athlete(id: String): Result<Athlete>`: featured pack first, then a cache entry younger than 7 days, then live. `suspend fun search(term: String): Result<List<SearchHit>>` puts featured matches first |
+| `data/user/` | Room `FanDeckDatabase` with `favorites(athlete_id PK, name, sport, added_at)` and `athlete_cache(athlete_id PK, json, fetched_at)`; `UserDao`, `AthleteCacheDao`, `UserRepository` | `favorites: Flow<List<Favorite>>`, `toggleFavorite(athlete)`. Schema exported to `app/schemas` |
+| `data/settings/SettingsRepository.kt` | DataStore Preferences | `themeMode: Flow<ThemeMode>` (`SYSTEM, LIGHT, DARK`) and its setter |
+| `domain/TimelineBuilder.kt` | `object TimelineBuilder { fun build(athlete: Athlete): List<TimelineEntry> }` | Implements section 6 of DATA_FORMAT.md. `TimelineEntry(date: PartialDate, kind: TimelineKind, text: TimelineText)`; texts are built from string resources in the UI layer, not here |
+| `domain/CardStats.kt` | `fun cardStats(athlete: Athlete, sport: SportConfig): List<Pair<StatKey, Int>>` | Sums `card_stat_keys` over `club` spells; leaves out keys with no value anywhere |
+| `data/feed/YouTubeFeed.kt` | `suspend fun latest(channelId: String): Result<List<Video>>` | Parses the channel's public feed XML. `Video(id, title, published, thumbnailUrl)` |
+| `data/feed/BlueskyFeed.kt` | `suspend fun latest(handle: String): Result<List<Post>>` | Public author feed, no key |
+
+## Test fixtures
+- `app/src/test/resources/fixtures/index.json` and `fixtures/soccer/pack.json`: a three-athlete pack.
+- `fixtures/wikidata/`: recorded `wbgetentities` and search responses for the mapper and API tests. A brief that needs a new recording names the athlete and the request.

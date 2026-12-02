@@ -1,0 +1,199 @@
+# Data format (contract)
+
+Every tool and every app task reads and writes these shapes. Change this file first, in its own PR, before changing any of them.
+
+One athlete has the same shape whether it comes from a reviewed pack or from a live lookup. Only `reviewed` and the review fields differ.
+
+## 1. Files
+
+| Path | Written by | Read by |
+|---|---|---|
+| `content/v1/index.json` | `tools/content/build_pack.py` | app (`ContentIndexRepository`), GitHub Pages |
+| `content/v1/<sport>/pack.json` | `tools/content/build_pack.py` | app (`PackRepository`), GitHub Pages |
+| `content/athletes/<sport>/<qid>.json` | pipeline tools (fetch, draft, review) | `validate.py`, `build_pack.py` |
+| `content/lists/<sport>.csv` | list curation | pipeline tools |
+| `app/src/main/assets/content/index.json` | copied from `content/v1/index.json` | app, as the bundled seed |
+| `app/src/main/assets/content/<sport>/pack.json` | copied from `content/v1/<sport>/pack.json` | app, as the bundled seed |
+
+Published base URL: `https://agent7jacob-7177.github.io/fandeck-android/content/v1/`.
+
+JSON is UTF-8, snake_case keys, no trailing commas. Unknown keys are ignored by the app (`ignoreUnknownKeys = true`), so adding an optional field is not a breaking change. Removing or renaming a field needs a new `schema_version` and a new `v2` directory.
+
+## 2. Values used everywhere
+
+- **QID**: a Wikidata id as a string, `"Q615"`. Athlete ids and team ids are QIDs.
+- **Partial date**: a string in one of three forms, `"2004"`, `"2004-07"` or `"2004-07-01"`. Never pad a missing month or day with `01`. Wikidata's precision decides the form: precision 9 gives a year, 10 a month, 11 a day.
+- **Sport id**: lower-case ASCII with underscores. Known ids: `soccer`, `cricket`, `baseball`, `basketball`, `american_football`, and `other` for everything else.
+- **Missing value**: `null` or the key left out. Never an empty string, never `"unknown"`.
+
+## 3. `index.json`
+
+```json
+{
+  "schema_version": 1,
+  "generated_at": "2026-12-01T00:00:00Z",
+  "sports": [
+    {
+      "id": "soccer",
+      "name": "Soccer",
+      "wikidata_sport_qids": ["Q2736"],
+      "position_label": "Position",
+      "team_stat_keys": [
+        {"key": "appearances", "label": "Apps"},
+        {"key": "goals", "label": "Goals"}
+      ],
+      "card_stat_keys": ["appearances", "goals"]
+    }
+  ],
+  "packs": [
+    {"sport": "soccer", "pack_version": 1, "count": 300, "path": "soccer/pack.json"}
+  ]
+}
+```
+
+- `sports` is the per-sport config. Adding a sport means adding one entry here and one pack. The app has no sport-specific code.
+- `wikidata_sport_qids` maps a live athlete's sport statement (`P641`) to a sport id. An athlete whose sport matches no entry gets sport `other`, which has no stat keys.
+- `team_stat_keys` are the numbers shown next to a team in the team list and timeline. `card_stat_keys` are the keys summed over all senior club teams for the sports card. Both may be empty.
+- A sport may be listed in `sports` with no entry in `packs`: live lookup then works for it and Home shows no featured row.
+
+## 4. `pack.json`
+
+```json
+{
+  "schema_version": 1,
+  "pack_version": 1,
+  "sport": "soccer",
+  "generated_at": "2026-12-01T00:00:00Z",
+  "licence": "CC BY-SA 4.0",
+  "athletes": [ { "...": "Athlete, section 5" } ]
+}
+```
+
+- `pack_version` is an integer that only goes up. The app installs a downloaded pack only if its `pack_version` is higher than the one it has and `athletes` is not empty.
+- Every athlete in a pack has `reviewed: true` and `review.status` equal to `approved`.
+
+## 5. Athlete
+
+| Field | Type | Required | Notes |
+|---|---|---|---|
+| `id` | QID | yes | |
+| `name` | string | yes | English label |
+| `description` | string | no | One line, e.g. "Argentine footballer (born 1987)" |
+| `sport` | sport id | yes | |
+| `reviewed` | boolean | yes | `true` only inside a pack |
+| `birth_date` | partial date | no | |
+| `death_date` | partial date | no | |
+| `birth_place` | string | no | |
+| `countries` | array of string | yes, may be empty | Country names of citizenship or sporting nationality |
+| `positions` | array of string | yes, may be empty | |
+| `height_cm` | integer | no | |
+| `intro` | Text | no | First paragraph from Wikipedia |
+| `photo` | Photo | no | |
+| `teams` | array of TeamSpell | yes, may be empty | Sorted by `start`, undated last |
+| `awards` | array of Award | yes, may be empty | |
+| `facts` | array of Fact | yes, may be empty | Pack only. At least 3 in a pack |
+| `events` | array of Event | yes, may be empty | Pack only. Career moments that are not a team change or an award |
+| `links` | Links | yes | All members optional |
+| `sources` | array of URL string | yes | Every `source_url` used in this athlete appears here |
+| `review` | Review | pack only | |
+
+**Text**: `{"text": "...", "source_url": "https://en.wikipedia.org/wiki/...", "licence": "CC BY-SA 4.0"}`
+
+**Photo**
+
+```json
+{
+  "url": "https://upload.wikimedia.org/...",
+  "page_url": "https://commons.wikimedia.org/wiki/File:...",
+  "credit": "Jane Doe",
+  "licence": "CC BY-SA 4.0",
+  "licence_url": "https://creativecommons.org/licenses/by-sa/4.0/"
+}
+```
+
+A photo is used only when `credit`, `licence` and `page_url` are all present and the licence is public domain, CC0, CC BY or CC BY-SA (any version). Anything else, including fair-use and non-commercial licences, means `photo` is `null`. Team and league logos are never used.
+
+**TeamSpell**
+
+```json
+{
+  "team_id": "Q7156",
+  "team_name": "FC Barcelona",
+  "kind": "club",
+  "start": "2004",
+  "end": "2021",
+  "loan": false,
+  "stats": {"appearances": 520, "goals": 474}
+}
+```
+
+- `kind` is one of `club`, `national`, `youth`. National under-age teams are `youth`.
+- `end` missing with `start` present means the athlete is still there.
+- `stats` keys are the sport's `team_stat_keys`. Leave out keys with no value.
+
+**Award**: `{"name": "Ballon d'Or", "year": "2009"}`. `year` is a partial date and optional.
+
+**Fact**: `{"text": "...", "source_url": "https://..."}`. One sentence or two, a statement the source makes.
+
+**Event**: `{"date": "2022-12-18", "kind": "milestone", "text": "...", "source_url": "https://..."}`. `kind` is one of `debut`, `milestone`, `record`, `injury`, `retirement`, `other`.
+
+**Links**
+
+```json
+{
+  "wikipedia": "https://en.wikipedia.org/wiki/Lionel_Messi",
+  "official_site": null,
+  "x": "handle",
+  "instagram": "handle",
+  "facebook": "handle",
+  "youtube_channel_id": "UC...",
+  "bluesky": "name.bsky.social"
+}
+```
+
+Handles are stored without `@` and without a URL. In a pack, every handle has been checked to belong to the athlete personally. A foundation, club or fan account is not the athlete's account and is left out.
+
+**Review**: `{"status": "approved", "checked_by": "model name", "approved_by": "who approved what", "flags": []}`. `status` is `draft`, `checked` or `approved`.
+
+## 6. Timeline (derived, not stored)
+
+The app builds the timeline from one athlete. Each entry has a partial date, a kind and a text:
+
+1. birth, from `birth_date`;
+2. one "joined" entry per TeamSpell with a `start`;
+3. one "left" entry per TeamSpell with an `end`, except when another spell at the same team starts in the same year;
+4. one entry per Award with a `year`;
+5. every Event;
+6. death, from `death_date`.
+
+Entries sort by date, oldest first. A year-only date sorts before a fuller date in the same year. Entries with the same date keep the order of the list above. Entries without a date are left out of the timeline and stay visible in the team and award lists.
+
+## 7. Live lookup mapping (Wikidata to Athlete)
+
+| Athlete field | Wikidata |
+|---|---|
+| `name`, `description` | English label and description |
+| `sport` | `P641`, mapped through `wikidata_sport_qids` |
+| `birth_date`, `death_date` | `P569`, `P570` with their precision |
+| `birth_place` | label of `P19` |
+| `countries` | labels of `P1532` (country for sport) if present, else `P27` |
+| `positions` | labels of `P413` |
+| `height_cm` | `P2048`, converted to centimetres |
+| `teams` | `P54`, qualifiers `P580` start, `P582` end, `P1350` appearances, `P1351` goals; `loan` when qualifier `P1642` is loan (`Q2914547`) |
+| `awards` | `P166`, qualifier `P585` |
+| `links` | `P2002` X, `P2003` Instagram, `P2013` Facebook, `P2397` YouTube channel, `P12361` Bluesky handle, `P856` official website, English Wikipedia sitelink |
+| `photo` | `P18`, then Commons `imageinfo` with `extmetadata` for credit and licence |
+| `intro` | Wikipedia REST summary of the English sitelink |
+
+- All property and item ids in this table were checked against wikidata.org on 2026-12-01.
+- Use only statements whose rank is not deprecated. When a property has a preferred-rank statement, use only the preferred ones.
+- `kind` for a team is decided from its English label, because team items use a different class per sport (checked: Argentina national football team, India national cricket team). Test in this order: `youth` when the label matches `under-\d+` or `\bU-?\d{2}\b` (case-insensitive); `national` when it contains the word `national`; otherwise `club`.
+- Live results always have `reviewed: false`, empty `facts` and empty `events`.
+
+## 8. Request rules for Wikimedia
+
+- Every request sends `User-Agent: FanDeck/<versionName> (https://github.com/agent7jacob-7177/fandeck-android)`.
+- At most 3 requests in flight. On `429` or `503`, wait for `Retry-After` (5 seconds if absent) and retry once.
+- Search: `action=query&list=search&srsearch=<term> haswbstatement:P31=Q5 haswbstatement:P641` on `www.wikidata.org/w/api.php`.
+- Entities: `action=wbgetentities`, at most 50 ids per call. Team, place, country, position and award labels are fetched in one batched call per athlete.
+- A fetched athlete is cached on the device for 7 days.
