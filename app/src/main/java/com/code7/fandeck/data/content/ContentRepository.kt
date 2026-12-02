@@ -1,16 +1,16 @@
 package com.code7.fandeck.data.content
 
+import com.code7.fandeck.data.model.Athlete
 import com.code7.fandeck.data.model.ContentIndex
 import com.code7.fandeck.data.model.Pack
 import com.code7.fandeck.data.model.PackRef
+import com.code7.fandeck.data.model.SportConfig
 import kotlinx.coroutines.CoroutineDispatcher
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.withContext
+import kotlinx.serialization.SerializationException
 import kotlinx.serialization.json.Json
-import kotlinx.serialization.json.JsonElement
-import kotlinx.serialization.json.encodeToJsonElement
-import kotlinx.serialization.json.jsonPrimitive
 import java.io.File
 import java.io.IOException
 
@@ -34,8 +34,7 @@ class ContentRepository(
      */
     suspend fun load() =
         withContext(io) {
-            val indexJson = loadIndexJson()
-            val contentIndex = json.decodeFromString<ContentIndex>(indexJson)
+            val contentIndex = loadIndex() ?: return@withContext
             _index.value = contentIndex
 
             val packsMap = mutableMapOf<String, Pack>()
@@ -61,16 +60,9 @@ class ContentRepository(
                     return@withContext false
                 }
 
-            try {
-                val tmpFile = File(cacheDir, "index.json.tmp")
-                val destFile = File(cacheDir, "index.json")
-                tmpFile.writeJson(parsed, json)
-                tmpFile.renameTo(destFile)
-                _index.value = parsed
-                return@withContext true
-            } catch (_: Exception) {
-                return@withContext false
-            }
+            if (!writeAtomically(File(cacheDir, "index.json"), raw)) return@withContext false
+            _index.value = parsed
+            true
         }
 
     /**
@@ -97,12 +89,7 @@ class ContentRepository(
                 return@withContext false
             }
 
-            val sportDir = File(cacheDir, sport)
-            sportDir.mkdirs()
-            val tmpFile = File(sportDir, "pack.json.tmp")
-            val destFile = File(sportDir, "pack.json")
-            tmpFile.writeJson(parsed, json)
-            tmpFile.renameTo(destFile)
+            if (!writeAtomically(File(File(cacheDir, sport), "pack.json"), raw)) return@withContext false
 
             val newPacks = _packs.value.toMutableMap()
             newPacks[sport] = parsed
@@ -113,7 +100,7 @@ class ContentRepository(
     /**
      * Find a featured athlete by id across all loaded packs.
      */
-    fun featured(id: String): com.code7.fandeck.data.model.Athlete? {
+    fun featured(id: String): Athlete? {
         for (pack in _packs.value.values) {
             for (athlete in pack.athletes) {
                 if (athlete.id == id) return athlete
@@ -125,26 +112,48 @@ class ContentRepository(
     /**
      * Get the SportConfig for a sport id from the loaded index.
      */
-    fun sport(id: String): com.code7.fandeck.data.model.SportConfig? {
+    fun sport(id: String): SportConfig? {
         val idx = _index.value ?: return null
         return idx.sports.find { it.id == id }
     }
 
     // ── Internal helpers ──
 
-    private suspend fun loadIndexJson(): String {
-        val cachedFile = File(cacheDir, "index.json")
-        if (cachedFile.exists()) {
-            try {
-                val cachedText = cachedFile.readText()
-                json.decodeFromString<ContentIndex>(cachedText)
-                return cachedText
-            } catch (_: Exception) {
-                // Fall through to bundled
-            }
-        }
-        return bundled.read("index.json")
+    /** The cached index when it parses, else the bundled one; null when neither can be read. */
+    private suspend fun loadIndex(): ContentIndex? {
+        val cached = parseOrNull<ContentIndex>(readOrNull { File(cacheDir, "index.json").readText() })
+        return cached ?: parseOrNull<ContentIndex>(readOrNull { bundled.read("index.json") })
     }
+
+    private suspend fun readOrNull(read: suspend () -> String): String? =
+        try {
+            read()
+        } catch (_: IOException) {
+            null
+        }
+
+    private inline fun <reified T> parseOrNull(text: String?): T? =
+        try {
+            text?.let { json.decodeFromString<T>(it) }
+        } catch (_: SerializationException) {
+            null
+        } catch (_: IllegalArgumentException) {
+            null
+        }
+
+    /** Writes the downloaded text as it came, so fields this version does not know are kept. */
+    private fun writeAtomically(
+        target: File,
+        text: String,
+    ): Boolean =
+        try {
+            target.parentFile?.mkdirs()
+            val tmp = File(target.parentFile, target.name + ".tmp")
+            tmp.writeText(text)
+            tmp.renameTo(target)
+        } catch (_: IOException) {
+            false
+        }
 
     private suspend fun loadPack(packRef: PackRef): Pack? {
         val sportDir = File(cacheDir, packRef.sport)
@@ -200,20 +209,4 @@ class ContentRepository(
             }
         }
     }
-}
-
-/**
- * Write a serializable object as JSON to a file atomically.
- */
-private fun File.writeJson(
-    value: Any,
-    json: Json,
-) {
-    val element =
-        when (value) {
-            is ContentIndex -> json.encodeToJsonElement(value)
-            is Pack -> json.encodeToJsonElement(value)
-            else -> throw IllegalArgumentException("Unsupported type: ${value::class}")
-        }
-    writeText(json.encodeToString(JsonElement.serializer(), element))
 }

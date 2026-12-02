@@ -465,4 +465,56 @@ class ContentRepositoryTest {
                 assertTrue("exception message should contain path", e.message?.contains("nonexistent.txt") == true)
             }
         }
+
+    @Test
+    fun `load() leaves the index empty and does not throw when nothing can be read`() =
+        runTest {
+            val repo = newRepository()
+            repo.load()
+
+            assertEquals(null, repo.index.value)
+            assertEquals(emptyMap<String, Any>(), repo.packs.value)
+        }
+
+    @Test
+    fun `load() does not throw when the bundled index is corrupt`() =
+        runTest {
+            bundledSource.put("index.json", "{")
+
+            val repo = newRepository()
+            repo.load()
+
+            assertEquals(null, repo.index.value)
+        }
+
+    @Test
+    fun `installPack keeps fields this version does not know`() =
+        runTest {
+            bundledSource.put("index.json", loadIndex())
+            val repo = newRepository()
+            repo.load()
+            val raw = loadSoccerPack().replaceFirst("{", "{\"future_field\": 7,")
+
+            assertEquals(true, repo.installPack("soccer", raw))
+
+            assertEquals(raw, File(File(cacheDir, "soccer"), "pack.json").readText())
+        }
+
+    @Test
+    fun `installIndex creates the cache directory when it is missing`() =
+        runTest {
+            val missing = File(cacheDir, "not-there-yet")
+            val repo = newRepository(cacheDir = missing)
+
+            assertEquals(true, repo.installIndex(loadIndex()))
+
+            assertEquals(
+                5,
+                newRepository(cacheDir = missing)
+                    .also { it.load() }
+                    .index.value
+                    ?.sports
+                    ?.size,
+            )
+        }
 }
