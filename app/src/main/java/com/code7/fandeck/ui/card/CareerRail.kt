@@ -1,0 +1,341 @@
+package com.code7.fandeck.ui.card
+
+import androidx.compose.animation.animateColorAsState
+import androidx.compose.animation.core.Animatable
+import androidx.compose.animation.core.EaseOut
+import androidx.compose.animation.core.snap
+import androidx.compose.animation.core.tween
+import androidx.compose.foundation.Canvas
+import androidx.compose.foundation.background
+import androidx.compose.foundation.border
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.BoxWithConstraints
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.heightIn
+import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.selection.selectable
+import androidx.compose.foundation.selection.selectableGroup
+import androidx.compose.foundation.shape.CircleShape
+import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.foundation.verticalScroll
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.Text
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.key
+import androidx.compose.runtime.remember
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
+import androidx.compose.ui.draw.drawBehind
+import androidx.compose.ui.draw.drawWithContent
+import androidx.compose.ui.geometry.Offset
+import androidx.compose.ui.geometry.Size
+import androidx.compose.ui.graphics.BlendMode
+import androidx.compose.ui.graphics.Brush
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.CompositingStrategy
+import androidx.compose.ui.graphics.drawscope.scale
+import androidx.compose.ui.graphics.graphicsLayer
+import androidx.compose.ui.graphics.vector.PathParser
+import androidx.compose.ui.res.pluralStringResource
+import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.semantics.clearAndSetSemantics
+import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.heading
+import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.text.AnnotatedString
+import androidx.compose.ui.text.TextStyle
+import androidx.compose.ui.text.buildAnnotatedString
+import androidx.compose.ui.text.font.FontFamily
+import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.style.TextOverflow
+import androidx.compose.ui.text.withStyle
+import androidx.compose.ui.unit.TextUnit
+import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.em
+import androidx.compose.ui.unit.sp
+import com.code7.fandeck.R
+import com.code7.fandeck.data.model.TeamKind
+import com.code7.fandeck.domain.RailRow
+import com.code7.fandeck.ui.theme.FanDeckTheme
+import com.code7.fandeck.ui.theme.TableTokens
+import com.code7.fandeck.ui.theme.rememberReduceMotion
+
+private val JoinCount = Regex(""" \+\d+$""")
+
+private val LineX = 37.dp
+private val TitleSize = 9.5.sp
+private val TextSize = 9.sp
+private val CountSize = 8.sp
+private val TagSize = 7.5.sp
+
+internal object RailSpec {
+    /** Delay between one row's entrance and the next. */
+    const val STAGGER_MILLIS = 70
+    const val ROW_IN_MILLIS = 450
+    const val SELECT_MILLIS = 300
+
+    /** The rail is opaque down to this fraction of its height, then fades out. */
+    const val FADE_START = 0.82f
+    const val LINE_GREEN_STOP = 0.4f
+    const val LINE_END_ALPHA = 0.2f
+
+    // The suffixes `railRows` puts on a label; the rail styles them apart from the team name.
+    const val LOAN_SUFFIX = " (loan)"
+    const val STAR_VIEWPORT = 24f
+}
+
+private val RowShape = RoundedCornerShape(9.dp)
+
+private val StarPath =
+    PathParser()
+        .parsePathString(
+            "M12 2.5l2.9 6 6.6.8-4.9 4.6 1.3 6.6L12 17.3l-5.9 3.2 1.3-6.6L2.5 9.3l6.6-.8z",
+        ).toPath()
+
+/**
+ * The career rail beside the maximised card (`.rail` in `docs/design/table/main.html`): one row
+ * per year, joined by a vertical line. Tapping a row reports its year; the caller owns the
+ * selection. The rail lies on the dimmed table, so it uses the dark colours in both themes.
+ *
+ * It scrolls within the height it is given and fades out at the bottom. Rows slide in one after
+ * another, starting after [startDelayMillis]; with reduce motion they are there at once.
+ */
+@Composable
+fun CareerRail(
+    rows: List<RailRow>,
+    selectedYear: Int?,
+    onSelectYear: (Int) -> Unit,
+    modifier: Modifier = Modifier,
+    startDelayMillis: Int = 0,
+) {
+    val reduceMotion = rememberReduceMotion()
+    FanDeckTheme(darkTheme = true) {
+        BoxWithConstraints(modifier = modifier.fadeOutBottom()) {
+            // Room to scroll the last row up out of the faded area.
+            val tail = if (constraints.hasBoundedHeight) maxHeight * (1f - RailSpec.FADE_START) else 0.dp
+            Column {
+                Text(
+                    text = stringResource(R.string.rail_title).uppercase(),
+                    modifier = Modifier.padding(start = 6.dp, top = 2.dp, bottom = 6.dp).semantics { heading() },
+                    color = MaterialTheme.colorScheme.primary,
+                    style = sansStyle(TitleSize).copy(letterSpacing = 0.16.em),
+                )
+                Column(modifier = Modifier.verticalScroll(rememberScrollState())) {
+                    Column(modifier = Modifier.fillMaxWidth().railLine().selectableGroup()) {
+                        rows.forEachIndexed { index, row ->
+                            key(row.year) {
+                                RailItem(
+                                    row = row,
+                                    selected = row.year == selectedYear,
+                                    onClick = { onSelectYear(row.year) },
+                                    reduceMotion = reduceMotion,
+                                    delayMillis = startDelayMillis + index * RailSpec.STAGGER_MILLIS,
+                                )
+                            }
+                        }
+                    }
+                    Spacer(Modifier.height(tail))
+                }
+            }
+        }
+    }
+}
+
+@Composable
+private fun RailItem(
+    row: RailRow,
+    selected: Boolean,
+    onClick: () -> Unit,
+    reduceMotion: Boolean,
+    delayMillis: Int,
+) {
+    val entrance = remember { Animatable(if (reduceMotion) 1f else 0f) }
+    LaunchedEffect(reduceMotion) {
+        if (reduceMotion) {
+            entrance.snapTo(1f)
+        } else {
+            entrance.animateTo(1f, tween(RailSpec.ROW_IN_MILLIS, delayMillis, EaseOut))
+        }
+    }
+    val colors = MaterialTheme.colorScheme
+    val pill by animateColorAsState(
+        targetValue = if (selected) colors.tertiary else colors.tertiary.copy(alpha = 0f),
+        animationSpec = if (reduceMotion) snap() else tween(RailSpec.SELECT_MILLIS, easing = EaseOut),
+        label = "railPill",
+    )
+    // A senior team row carries the team's label; otherwise a year with awards is an award row.
+    val senior = row.teamKind == TeamKind.CLUB || row.teamKind == TeamKind.NATIONAL
+    val born = row.label.startsWith("Born · ")
+    val awardRow = !senior && !born && row.awardCount > 0
+
+    Row(
+        modifier =
+            Modifier
+                .fillMaxWidth()
+                .graphicsLayer {
+                    alpha = entrance.value
+                    translationX = (1f - entrance.value) * 24.dp.toPx()
+                }.clip(RowShape)
+                .background(pill)
+                .selectable(selected = selected, role = Role.Tab, onClick = onClick)
+                .heightIn(min = 48.dp)
+                .padding(start = 2.dp, top = 3.dp, end = 4.dp, bottom = 3.dp),
+        horizontalArrangement = Arrangement.spacedBy(2.dp),
+        verticalAlignment = Alignment.CenterVertically,
+    ) {
+        Text(
+            text = row.year.toString(),
+            modifier = Modifier.width(30.dp),
+            color = if (selected) colors.onTertiary else colors.onSurfaceVariant,
+            style = monoStyle(TextSize),
+        )
+        Box(modifier = Modifier.width(14.dp), contentAlignment = Alignment.CenterStart) {
+            if (awardRow) {
+                Star(if (selected) colors.onTertiary else colors.tertiary, Modifier.size(12.dp))
+            } else {
+                Dot(row.teamKind, born)
+            }
+        }
+        Column(modifier = Modifier.weight(1f)) {
+            Label(row, selected, awardRow)
+            if (!awardRow && row.awardCount > 0) {
+                StarCount(row.awardCount, if (selected) colors.onTertiary else colors.tertiary)
+            }
+        }
+    }
+}
+
+@Composable
+private fun Label(
+    row: RailRow,
+    selected: Boolean,
+    awardRow: Boolean,
+) {
+    val colors = MaterialTheme.colorScheme
+    val color =
+        when {
+            selected -> colors.onTertiary
+            awardRow -> colors.onTertiaryContainer
+            else -> colors.onSurface
+        }
+    val name = row.label.removeSuffix(RailSpec.LOAN_SUFFIX)
+    val count = JoinCount.find(name)?.value.orEmpty()
+    val tag = monoStyle(TagSize).toSpanStyle()
+    val loan = stringResource(R.string.rail_loan)
+    val text: AnnotatedString =
+        buildAnnotatedString {
+            append(name.removeSuffix(count))
+            withStyle(tag.copy(color = if (selected) colors.onTertiary else colors.tertiary)) { append(count) }
+            if (row.loan) {
+                append(" ")
+                withStyle(tag.copy(color = if (selected) colors.onTertiary else colors.primary)) { append(loan) }
+            }
+        }
+    Text(
+        text = text,
+        color = color,
+        style = sansStyle(TextSize).copy(lineHeight = 1.2.em),
+        maxLines = 2,
+        overflow = TextOverflow.Ellipsis,
+    )
+}
+
+/** The year's dot: filled for national and youth teams, a ring otherwise. */
+@Composable
+private fun Dot(
+    kind: TeamKind?,
+    born: Boolean,
+) {
+    val colors = MaterialTheme.colorScheme
+    val filled = !born && (kind == TeamKind.NATIONAL || kind == TeamKind.YOUTH)
+    val ring =
+        when {
+            born -> colors.onSurface
+            filled -> colors.onPrimaryContainer
+            else -> colors.primary
+        }
+    Box(
+        modifier =
+            Modifier
+                .size(10.dp)
+                .background(if (filled) ring else colors.background, CircleShape)
+                .border(2.dp, ring, CircleShape),
+    )
+}
+
+@Composable
+private fun StarCount(
+    count: Int,
+    color: Color,
+) {
+    val description = pluralStringResource(R.plurals.rail_award_count, count, count)
+    Row(
+        modifier = Modifier.padding(top = 1.dp).clearAndSetSemantics { contentDescription = description },
+        horizontalArrangement = Arrangement.spacedBy(2.dp),
+        verticalAlignment = Alignment.CenterVertically,
+    ) {
+        Star(color, Modifier.size(8.dp))
+        Text(text = count.toString(), color = color, style = monoStyle(CountSize))
+    }
+}
+
+@Composable
+private fun Star(
+    color: Color,
+    modifier: Modifier,
+) {
+    Canvas(modifier) {
+        scale(size.width / RailSpec.STAR_VIEWPORT, pivot = Offset.Zero) { drawPath(StarPath, color) }
+    }
+}
+
+/** The vertical line behind the dots, amber at the top running into green. */
+@Composable
+private fun Modifier.railLine(): Modifier {
+    val amber = MaterialTheme.colorScheme.tertiary
+    val green = MaterialTheme.colorScheme.primary
+    return drawBehind {
+        val top = 6.dp.toPx()
+        if (size.height <= top) return@drawBehind
+        drawRect(
+            brush =
+                Brush.verticalGradient(
+                    0f to amber,
+                    RailSpec.LINE_GREEN_STOP to green,
+                    1f to green.copy(alpha = RailSpec.LINE_END_ALPHA),
+                    startY = top,
+                    endY = size.height,
+                ),
+            topLeft = Offset(LineX.toPx(), top),
+            size = Size(2.dp.toPx(), size.height - top),
+        )
+    }
+}
+
+private fun Modifier.fadeOutBottom(): Modifier =
+    graphicsLayer { compositingStrategy = CompositingStrategy.Offscreen }
+        .drawWithContent {
+            drawContent()
+            drawRect(
+                brush = Brush.verticalGradient(RailSpec.FADE_START to Color.Black, 1f to Color.Transparent),
+                blendMode = BlendMode.DstIn,
+            )
+        }
+
+private fun sansStyle(size: TextUnit) =
+    TextStyle(fontFamily = TableTokens.CardFont, fontWeight = FontWeight.Black, fontSize = size)
+
+private fun monoStyle(size: TextUnit) =
+    TextStyle(fontFamily = FontFamily.Monospace, fontWeight = FontWeight.Bold, fontSize = size)
