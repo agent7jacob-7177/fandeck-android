@@ -170,8 +170,46 @@
       "year": "2013"
     }
   ],
-  "facts": [],
-  "events": [],
+  "facts": [
+    {
+      "text": "Johan Cruyff won the Ballon d'Or three times, in 1971, 1973, and 1974.",
+      "source_url": "https://en.wikipedia.org/wiki/Johan_Cruyff"
+    },
+    {
+      "text": "Cruyff was a proponent of the football philosophy known as Total Football.",
+      "source_url": "https://en.wikipedia.org/wiki/Johan_Cruyff"
+    },
+    {
+      "text": "Cruyff was voted European Player of the Century in 1999.",
+      "source_url": "https://en.wikipedia.org/wiki/Johan_Cruyff"
+    }
+  ],
+  "events": [
+    {
+      "date": "1964-11-15",
+      "kind": "debut",
+      "text": "Cruyff made his first team debut for Ajax Amsterdam against GVAV Groningen.",
+      "source_url": "https://en.wikipedia.org/wiki/Johan_Cruyff"
+    },
+    {
+      "date": "1973",
+      "kind": "other",
+      "text": "Cruyff transferred to FC Barcelona for a world record fee of 6 million guilders.",
+      "source_url": "https://en.wikipedia.org/wiki/Johan_Cruyff"
+    },
+    {
+      "date": "1978",
+      "kind": "retirement",
+      "text": "Cruyff retired from international football after a kidnapping attempt.",
+      "source_url": "https://en.wikipedia.org/wiki/Johan_Cruyff"
+    },
+    {
+      "date": "1984",
+      "kind": "retirement",
+      "text": "Cruyff retired from playing professional football.",
+      "source_url": "https://en.wikipedia.org/wiki/Johan_Cruyff"
+    }
+  ],
   "links": {
     "wikipedia": "https://en.wikipedia.org/wiki/Johan_Cruyff",
     "official_site": "http://www.johancruyff.com/",
@@ -185,6 +223,55 @@
   ],
   "review": {
     "status": "draft",
-    "flags": []
+    "flags": [],
+    "evidence": [
+      {
+        "type": "fact",
+        "text": "Johan Cruyff won the Ballon d'Or three times, in 1971, 1973, and 1974.",
+        "quote": "he won the Ballon d'Or three times, in 1971, 1973, and 1974."
+      },
+      {
+        "type": "fact",
+        "text": "Cruyff was a proponent of the football philosophy known as Total Football.",
+        "quote": "Cruyff was a proponent of the football philosophy known as Total Football, developed by Rinus Michels, both as a player and a manager."
+      },
+      {
+        "type": "fact",
+        "text": "He received the Golden Ball as player of the tournament at the 1974 FIFA World Cup.",
+        "quote": "nonetheless, he received the Golden Ball as player of the tournament.",
+        "rejected": true
+      },
+      {
+        "type": "fact",
+        "text": "Cruyff was voted European Player of the Century in 1999.",
+        "quote": "In 1999, Cruyff was voted European Player of the Century in an election held by the International Federation of Football History & Statistics"
+      },
+      {
+        "type": "event",
+        "text": "Cruyff made his first team debut for Ajax Amsterdam against GVAV Groningen.",
+        "quote": "Cruyff made his first team debut on 15 November 1964 for Ajax Amsterdam in a 1–3 defeat against GVAV Groningen"
+      },
+      {
+        "type": "event",
+        "text": "Cruyff led the Netherlands to the 1974 FIFA World Cup final and won the Golden Ball.",
+        "quote": "With three goals and three assists, Cruyff led the Netherlands to the final, where they lost to West Germany; nonetheless, he received the Golden Ball as player of the tournament.",
+        "rejected": true
+      },
+      {
+        "type": "event",
+        "text": "Cruyff transferred to FC Barcelona for a world record fee of 6 million guilders.",
+        "quote": "In mid-1973, Cruyff was sold to FC Barcelona for 6 million guilders (approx. US$2 million) in a world record transfer fee."
+      },
+      {
+        "type": "event",
+        "text": "Cruyff retired from international football after a kidnapping attempt.",
+        "quote": "Cruyff refused to play in the 1978 FIFA World Cup after a kidnapping attempt targeting him and his family in their Barcelona home led to his retirement from international football."
+      },
+      {
+        "type": "event",
+        "text": "Cruyff retired from playing professional football.",
+        "quote": "After retiring from playing in 1984, Cruyff became a highly successful manager of Ajax and Barcelona"
+      }
+    ]
   }
 }

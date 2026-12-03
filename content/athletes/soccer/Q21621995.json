@@ -141,8 +141,28 @@
       "name": "European Golden Shoe"
     }
   ],
-  "facts": [],
-  "events": [],
+  "facts": [
+    {
+      "text": "Kylian Mbappé is the all-time top goalscorer for both Paris Saint-Germain and the France national team.",
+      "source_url": "https://en.wikipedia.org/wiki/Kylian_Mbapp%C3%A9"
+    },
+    {
+      "text": "Mbappé is the highest goalscorer in FIFA World Cup history with 22 goals.",
+      "source_url": "https://en.wikipedia.org/wiki/Kylian_Mbapp%C3%A9"
+    },
+    {
+      "text": "He became the first player to win the FIFA World Cup Golden Boot twice.",
+      "source_url": "https://en.wikipedia.org/wiki/Kylian_Mbapp%C3%A9"
+    }
+  ],
+  "events": [
+    {
+      "date": "2024-08-14",
+      "kind": "debut",
+      "text": "Mbappé made his debut for Real Madrid in the UEFA Super Cup, scoring the second goal in a 2–0 win.",
+      "source_url": "https://en.wikipedia.org/wiki/Kylian_Mbapp%C3%A9"
+    }
+  ],
   "links": {
     "wikipedia": "https://en.wikipedia.org/wiki/Kylian_Mbapp%C3%A9",
     "official_site": "https://kylianmbappe.com/",
@@ -158,6 +178,58 @@
   ],
   "review": {
     "status": "draft",
-    "flags": []
+    "flags": [],
+    "evidence": [
+      {
+        "type": "fact",
+        "text": "Kylian Mbappé is the all-time top goalscorer for both Paris Saint-Germain and the France national team.",
+        "quote": "being the all-time top goalscorer for Paris Saint-Germain (256) and the France national team (67)"
+      },
+      {
+        "type": "fact",
+        "text": "Mbappé is the highest goalscorer in FIFA World Cup history with 22 goals.",
+        "quote": "He is also the highest goalscorer at the FIFA World Cup (22)"
+      },
+      {
+        "type": "fact",
+        "text": "He became the first player to win the FIFA World Cup Golden Boot twice.",
+        "quote": "He was awarded the Golden Boot as the top scorer at the World Cup for the second consecutive time, becoming the first player to win the award twice"
+      },
+      {
+        "type": "fact",
+        "text": "Mbappé is the second-most-expensive player in football history, behind Neymar.",
+        "quote": "making him the second-most-expensive player in the world",
+        "rejected": true
+      },
+      {
+        "type": "event",
+        "text": "Mbappé made his first-team debut for Monaco, becoming the club's youngest-ever first-team player.",
+        "quote": "He made his first-team debut on 2 December, in a 1–1 draw against Caen in Ligue 1. The 16-year-old Mbappé became Monaco's youngest-ever first-team player",
+        "rejected": true
+      },
+      {
+        "type": "event",
+        "text": "Mbappé scored in the World Cup final, becoming the second teenager after Pelé to score in a World Cup final and win the tournament.",
+        "quote": "On 15 July, Mbappé scored a goal in the World Cup final as France defeated Croatia 4–2. He became the second teenager, after Pelé, to score in a World Cup final",
+        "rejected": true
+      },
+      {
+        "type": "event",
+        "text": "Mbappé scored a hat-trick in the World Cup final, setting the record for most goals scored in World Cup finals.",
+        "quote": "During the World Cup final on 18 December 2022, Mbappé became the second player in history to score a hat-trick in a World Cup final... Having scored a goal in the 2018 final, Mbappé also became the top goalscorer in World Cup finals, with four goals",
+        "rejected": true
+      },
+      {
+        "type": "event",
+        "text": "Mbappé made his debut for Real Madrid in the UEFA Super Cup, scoring the second goal in a 2–0 win.",
+        "quote": "Mbappé made his debut for Real Madrid on 14 August 2024 in the 2024 UEFA Super Cup against Atalanta, scoring the second goal of a 2–0 win"
+      },
+      {
+        "type": "event",
+        "text": "Mbappé made his 100th international appearance for France, scoring two goals in a win over Iraq.",
+        "quote": "On 22 June, Mbappé made his 100th international appearance for France, scoring two goals in a 3–0 win over Iraq",
+        "rejected": true
+      }
+    ]
   }
 }

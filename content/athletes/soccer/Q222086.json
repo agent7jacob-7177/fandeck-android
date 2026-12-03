@@ -80,8 +80,44 @@
       "year": "2022"
     }
   ],
-  "facts": [],
-  "events": [],
+  "facts": [
+    {
+      "text": "Mia Hamm is widely considered one of the best and most influential female soccer players of all time.",
+      "source_url": "https://en.wikipedia.org/wiki/Mia_Hamm"
+    },
+    {
+      "text": "As of March 2026, Hamm ranks third on the list of most international goals scored by players of any gender.",
+      "source_url": "https://en.wikipedia.org/wiki/Mia_Hamm"
+    },
+    {
+      "text": "Hamm scored her 100th international goal on September 18, 1998, in a friendly match against Russia.",
+      "source_url": "https://en.wikipedia.org/wiki/Mia_Hamm"
+    },
+    {
+      "text": "Hamm is a co-owner of the professional soccer clubs Los Angeles FC and Angel City FC.",
+      "source_url": "https://en.wikipedia.org/wiki/Mia_Hamm"
+    }
+  ],
+  "events": [
+    {
+      "date": "1987",
+      "kind": "debut",
+      "text": "Mia Hamm made her debut for the United States women's national soccer team at the age of 15 at the U.S. Olympic Festival.",
+      "source_url": "https://en.wikipedia.org/wiki/Mia_Hamm"
+    },
+    {
+      "date": "1999-05-22",
+      "kind": "record",
+      "text": "Hamm broke the all-time international goal record with her 108th goal in a game against Brazil.",
+      "source_url": "https://en.wikipedia.org/wiki/Mia_Hamm"
+    },
+    {
+      "date": "2004-05-14",
+      "kind": "retirement",
+      "text": "Hamm announced that she would retire after the 2004 Summer Olympics in Athens.",
+      "source_url": "https://en.wikipedia.org/wiki/Mia_Hamm"
+    }
+  ],
   "links": {
     "wikipedia": "https://en.wikipedia.org/wiki/Mia_Hamm",
     "official_site": "http://www.miafoundation.org/",
@@ -94,6 +130,61 @@
   ],
   "review": {
     "status": "draft",
-    "flags": []
+    "flags": [],
+    "evidence": [
+      {
+        "type": "fact",
+        "text": "Mia Hamm is widely considered one of the best and most influential female soccer players of all time.",
+        "quote": "Hailed as a soccer icon, she is widely considered one of the best and most influential female players of all time."
+      },
+      {
+        "type": "fact",
+        "text": "As of March 2026, Hamm ranks third on the list of most international goals scored by players of any gender.",
+        "quote": "As of March 2026, Hamm ranks third on the list of most international goals scored, by players of any gender."
+      },
+      {
+        "type": "fact",
+        "text": "Hamm was the first woman inducted into the World Football Hall of Fame.",
+        "quote": "She was the first woman inducted into the World Football Hall of Fame.",
+        "rejected": true
+      },
+      {
+        "type": "fact",
+        "text": "Hamm scored her 100th international goal on September 18, 1998, in a friendly match against Russia.",
+        "quote": "On September 18, she scored her 100th international goal in a friendly match against Russia in Rochester, New York."
+      },
+      {
+        "type": "fact",
+        "text": "Hamm is a co-owner of the professional soccer clubs Los Angeles FC and Angel City FC.",
+        "quote": "Hamm is a co-owner of the professional soccer clubs Los Angeles FC and Angel City FC."
+      },
+      {
+        "type": "event",
+        "text": "Mia Hamm made her debut for the United States women's national soccer team at the age of 15 at the U.S. Olympic Festival.",
+        "quote": "Hamm made her debut for the United States women's national soccer team at the age of 15 at the 1987 U.S. Olympic Festival."
+      },
+      {
+        "type": "event",
+        "text": "Hamm scored the game-winning goal in the U.S. victory over Sweden during the inaugural FIFA Women's World Cup.",
+        "quote": "During the team's first match of the tournament, Hamm scored the game-winning goal as the U.S. achieved a 3–2 victory over Sweden.",
+        "rejected": true
+      },
+      {
+        "type": "event",
+        "text": "Hamm played despite injuries and was carried off on a stretcher in the final minute as the U.S. won the Olympic gold medal against China.",
+        "quote": "Hamm played despite having foot and groin injuries, and was carried off on a stretcher in the final minute. The U.S. achieved a 2–1 victory witnessed by 76,481 fans",
+        "rejected": true
+      },
+      {
+        "type": "event",
+        "text": "Hamm broke the all-time international goal record with her 108th goal in a game against Brazil.",
+        "quote": "On May 22, 1999, Hamm broke the all-time international goal record with her 108th goal in a game against Brazil in Orlando, Florida."
+      },
+      {
+        "type": "event",
+        "text": "Hamm announced that she would retire after the 2004 Summer Olympics in Athens.",
+        "quote": "On May 14, 2004, Hamm announced that she would retire after the 2004 Summer Olympics in Athens."
+      }
+    ]
   }
 }

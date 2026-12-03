@@ -98,8 +98,34 @@
     }
   ],
   "awards": [],
-  "facts": [],
-  "events": [],
+  "facts": [
+    {
+      "text": "Christian Pulisic is the all-time American top goalscorer and assist provider in the European top five leagues and the UEFA Champions League.",
+      "source_url": "https://en.wikipedia.org/wiki/Christian_Pulisic"
+    },
+    {
+      "text": "He became the youngest player ever to captain the United States national team at age 20.",
+      "source_url": "https://en.wikipedia.org/wiki/Christian_Pulisic"
+    },
+    {
+      "text": "Pulisic is tied with Landon Donovan for the record of four U.S. Player of the Year awards.",
+      "source_url": "https://en.wikipedia.org/wiki/Christian_Pulisic"
+    }
+  ],
+  "events": [
+    {
+      "date": "2016-01-30",
+      "kind": "debut",
+      "text": "Pulisic made his Bundesliga debut for Borussia Dortmund coming on as a substitute in a 2–0 win against Ingolstadt.",
+      "source_url": "https://en.wikipedia.org/wiki/Christian_Pulisic"
+    },
+    {
+      "date": "2019-08-11",
+      "kind": "debut",
+      "text": "Pulisic made his Premier League debut for Chelsea in a 4–0 defeat to Manchester United.",
+      "source_url": "https://en.wikipedia.org/wiki/Christian_Pulisic"
+    }
+  ],
   "links": {
     "wikipedia": "https://en.wikipedia.org/wiki/Christian_Pulisic",
     "x": "cpulisic_10",
@@ -113,6 +139,57 @@
   ],
   "review": {
     "status": "draft",
-    "flags": []
+    "flags": [],
+    "evidence": [
+      {
+        "type": "fact",
+        "text": "Christian Pulisic is the all-time American top goalscorer and assist provider in the European top five leagues and the UEFA Champions League.",
+        "quote": "He is both the all-time American top goalscorer and assist provider in the European top five leagues and the UEFA Champions League."
+      },
+      {
+        "type": "fact",
+        "text": "Pulisic is regarded as one of the best North American players of all time and is nicknamed 'Captain America'.",
+        "quote": "Regarded as one of the best North American players of all time, he is nicknamed 'Captain America' and known for his dribbling, directness, and playmaking.",
+        "rejected": true
+      },
+      {
+        "type": "fact",
+        "text": "He became the youngest player ever to captain the United States national team at age 20.",
+        "quote": "He became the youngest player ever to captain the United States national team at age 20."
+      },
+      {
+        "type": "fact",
+        "text": "Pulisic is tied with Landon Donovan for the record of four U.S. Player of the Year awards.",
+        "quote": "Individually, he is tied with Landon Donovan for the record of four U.S. Player of the Year awards"
+      },
+      {
+        "type": "event",
+        "text": "Pulisic made his Bundesliga debut for Borussia Dortmund coming on as a substitute in a 2–0 win against Ingolstadt.",
+        "quote": "He made his Bundesliga debut in a 2–0 win against Ingolstadt on January 30, 2016, coming on as a second-half substitute for Adrián Ramos."
+      },
+      {
+        "type": "event",
+        "text": "Pulisic made his Premier League debut for Chelsea in a 4–0 defeat to Manchester United.",
+        "quote": "On August 11, 2019, Pulisic made his Premier League debut for Chelsea in a 4–0 defeat to Manchester United."
+      },
+      {
+        "type": "event",
+        "text": "Pulisic won the UEFA Champions League with Chelsea, becoming the first American to play in a Champions League final.",
+        "quote": "On May 29, 2021, Pulisic won his first Champions League after Chelsea won 1–0 against Manchester City in the final at the Estádio do Dragão in Porto, becoming the first American to play in a UEFA Champions League Final",
+        "rejected": true
+      },
+      {
+        "type": "event",
+        "text": "Pulisic made his Serie A debut for AC Milan and scored, becoming the first American to score in three of Europe's Top five leagues.",
+        "quote": "On August 21, Pulisic made his Serie A debut for Milan, scoring the club's second goal 2–0 win against Bologna, which in turn, made him the first American to score a goal in three of Europe's Top five leagues.",
+        "rejected": true
+      },
+      {
+        "type": "event",
+        "text": "Pulisic sustained a fractured leg during the round of 16 defeat against Belgium at the 2026 FIFA World Cup.",
+        "quote": "Afterward, he sustained a fractured leg during the round of 16 defeat and elimination against Belgium, sidelining him for several weeks.",
+        "rejected": true
+      }
+    ]
   }
 }

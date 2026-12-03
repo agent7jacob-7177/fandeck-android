@@ -155,8 +155,44 @@
       "year": "1975-04-01"
     }
   ],
-  "facts": [],
-  "events": [],
+  "facts": [
+    {
+      "text": "Pelé is the only player to have won three FIFA World Cup titles.",
+      "source_url": "https://en.wikipedia.org/wiki/Pel%C3%A9"
+    },
+    {
+      "text": "He was named Athlete of the Century by the International Olympic Committee in 1999.",
+      "source_url": "https://en.wikipedia.org/wiki/Pel%C3%A9"
+    },
+    {
+      "text": "Pelé scored his 1,000th goal in all competitions on 19 November 1969.",
+      "source_url": "https://en.wikipedia.org/wiki/Pel%C3%A9"
+    },
+    {
+      "text": "He held the record as Brazil's national team's top goalscorer for over fifty years.",
+      "source_url": "https://en.wikipedia.org/wiki/Pel%C3%A9"
+    }
+  ],
+  "events": [
+    {
+      "date": "1956-09-07",
+      "kind": "debut",
+      "text": "Pelé made his senior team debut for Santos against Corinthians de Santo André.",
+      "source_url": "https://en.wikipedia.org/wiki/Pel%C3%A9"
+    },
+    {
+      "date": "1958-06-29",
+      "kind": "milestone",
+      "text": "Pelé scored two goals as Brazil defeated Sweden 5–2 in the World Cup final.",
+      "source_url": "https://en.wikipedia.org/wiki/Pel%C3%A9"
+    },
+    {
+      "date": "1975-06-15",
+      "kind": "debut",
+      "text": "Pelé made his debut for the New York Cosmos against the Dallas Tornado.",
+      "source_url": "https://en.wikipedia.org/wiki/Pel%C3%A9"
+    }
+  ],
   "links": {
     "wikipedia": "https://en.wikipedia.org/wiki/Pel%C3%A9",
     "official_site": "https://www.pele10.org",
@@ -171,6 +207,55 @@
   ],
   "review": {
     "status": "draft",
-    "flags": []
+    "flags": [],
+    "evidence": [
+      {
+        "type": "fact",
+        "text": "Pelé is the only player to have won three FIFA World Cup titles.",
+        "quote": "During his international career, he won three FIFA World Cup titles – in 1958, 1962, and 1970 – becoming the only player to do so"
+      },
+      {
+        "type": "fact",
+        "text": "He was named Athlete of the Century by the International Olympic Committee in 1999.",
+        "quote": "In 1999, he was named Athlete of the Century by the International Olympic Committee"
+      },
+      {
+        "type": "fact",
+        "text": "Pelé scored his 1,000th goal in all competitions on 19 November 1969.",
+        "quote": "On 19 November 1969, Pelé scored his 1,000th goal in all competitions, in what was a highly anticipated moment in Brazil."
+      },
+      {
+        "type": "fact",
+        "text": "He held the record as Brazil's national team's top goalscorer for over fifty years.",
+        "quote": "With 77 goals in 92 games for Brazil, Pelé held the record as the national team's top goalscorer for over fifty years."
+      },
+      {
+        "type": "event",
+        "text": "Pelé made his senior team debut for Santos against Corinthians de Santo André.",
+        "quote": "He made his senior team debut on 7 September 1956 at the age of 15 against Corinthians de Santo André"
+      },
+      {
+        "type": "event",
+        "text": "Pelé scored two goals as Brazil defeated Sweden 5–2 in the World Cup final.",
+        "quote": "On 29 June 1958, Pelé scored two goals as Brazil defeated Sweden 5–2 in the final."
+      },
+      {
+        "type": "event",
+        "text": "Pelé scored his 1,000th career goal from a penalty kick against Vasco da Gama.",
+        "quote": "The goal, dubbed O Milésimo, \"The Thousandth\", occurred when Pelé scored from a penalty kick against Vasco da Gama at the Maracanã Stadium.",
+        "rejected": true
+      },
+      {
+        "type": "event",
+        "text": "Pelé made his debut for the New York Cosmos against the Dallas Tornado.",
+        "quote": "Pelé made his debut for the Cosmos on 15 June 1975 against the Dallas Tornado at Downing Stadium, scoring one goal in a 2–2 draw."
+      },
+      {
+        "type": "event",
+        "text": "Pelé finished his official playing career after leading the Cosmos to a Soccer Bowl title.",
+        "quote": "Pelé finished his official playing career on 28 August, after leading the Cosmos to their second Soccer Bowl title with a 2–1 win over the Seattle Sounders.",
+        "rejected": true
+      }
+    ]
   }
 }

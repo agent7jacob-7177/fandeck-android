@@ -110,8 +110,28 @@
     }
   ],
   "awards": [],
-  "facts": [],
-  "events": [],
+  "facts": [
+    {
+      "text": "Bukayo Saka was born on 5 September 2001 in Ealing, London, to Yoruba Nigerian parents.",
+      "source_url": "https://en.wikipedia.org/wiki/Bukayo_Saka"
+    },
+    {
+      "text": "Saka is a practising Christian who reads the Bible every night.",
+      "source_url": "https://en.wikipedia.org/wiki/Bukayo_Saka"
+    },
+    {
+      "text": "Saka launched his own range of peri-peri sauce named 'PERi-PERi Saka' at Nando's in March 2024.",
+      "source_url": "https://en.wikipedia.org/wiki/Bukayo_Saka"
+    }
+  ],
+  "events": [
+    {
+      "date": "2018-11-29",
+      "kind": "debut",
+      "text": "Saka made his first-team debut for Arsenal in a UEFA Europa League match against Vorskla Poltava.",
+      "source_url": "https://en.wikipedia.org/wiki/Bukayo_Saka"
+    }
+  ],
   "links": {
     "wikipedia": "https://en.wikipedia.org/wiki/Bukayo_Saka",
     "x": "BukayoSaka87",
@@ -125,6 +145,58 @@
   ],
   "review": {
     "status": "draft",
-    "flags": []
+    "flags": [],
+    "evidence": [
+      {
+        "type": "fact",
+        "text": "Bukayo Saka was born on 5 September 2001 in Ealing, London, to Yoruba Nigerian parents.",
+        "quote": "Bukayo Ayoyinka Temidayo Moses Saka was born on 5 September 2001 in Ealing, London, to Yoruba Nigerian parents, Adenike and Yomi Saka"
+      },
+      {
+        "type": "fact",
+        "text": "Saka has spent his entire first-team club career with Arsenal, winning the Premier League, an FA Cup, and three FA Community Shields.",
+        "quote": "Saka has spent the entirety of his first-team club career with Arsenal, where he has won the Premier League, an FA Cup and three FA Community Shields",
+        "rejected": true
+      },
+      {
+        "type": "fact",
+        "text": "Saka is a practising Christian who reads the Bible every night.",
+        "quote": "Saka is a practising Christian and has said that he reads the Bible every night."
+      },
+      {
+        "type": "fact",
+        "text": "Saka launched his own range of peri-peri sauce named 'PERi-PERi Saka' at Nando's in March 2024.",
+        "quote": "In March 2024, Saka launched his own range of peri-peri sauce named \"PERi-PERi Saka\" at the Nando's restaurant chain."
+      },
+      {
+        "type": "event",
+        "text": "Saka made his first-team debut for Arsenal in a UEFA Europa League match against Vorskla Poltava.",
+        "quote": "On 29 November 2018, Saka made his first-team debut for Arsenal in their UEFA Europa League match against Vorskla Poltava"
+      },
+      {
+        "type": "event",
+        "text": "Saka made his international debut for the England senior team in a 3–0 victory over Wales.",
+        "quote": "On 1 October, Saka was called up to the England senior squad for the first time, and made his international debut as one of the starters in a 3–0 victory over Wales.",
+        "rejected": true
+      },
+      {
+        "type": "event",
+        "text": "Saka received the Men's Young Player of the Year award at the 2023 London Football Awards.",
+        "quote": "On 13 March 2023, Saka received the Men's Young Player of the Year award at the 2023 London Football Awards.",
+        "rejected": true
+      },
+      {
+        "type": "event",
+        "text": "Saka scored a hat-trick in the 3rd place play-off against France, securing England's third place finish at the World Cup.",
+        "quote": "On 18 July, during the 3rd place play-off between against France, Saka scored a hat-trick to secure England's third place finish in a 6–4 win",
+        "rejected": true
+      },
+      {
+        "type": "event",
+        "text": "Saka won his first Premier League title after Manchester City failed to beat Bournemouth.",
+        "quote": "On the following day, Saka won his first Premier League title after Manchester City failed to beat Bournemouth, handing Arsenal their first Premier League title in 22 years.",
+        "rejected": true
+      }
+    ]
   }
 }

@@ -173,7 +173,32 @@
     }
   ],
   "facts": [],
-  "events": [],
+  "events": [
+    {
+      "date": "1988",
+      "kind": "debut",
+      "text": "Weah signed for French club Monaco, marking his move to European football.",
+      "source_url": "https://en.wikipedia.org/wiki/George_Weah"
+    },
+    {
+      "date": "1995",
+      "kind": "milestone",
+      "text": "Weah won the Ballon d'Or, FIFA World Player of the Year, and Onze d'Or.",
+      "source_url": "https://en.wikipedia.org/wiki/George_Weah"
+    },
+    {
+      "date": "2000-01-11",
+      "kind": "debut",
+      "text": "Weah joined Chelsea on loan from AC Milan.",
+      "source_url": "https://en.wikipedia.org/wiki/George_Weah"
+    },
+    {
+      "date": "2003",
+      "kind": "retirement",
+      "text": "Weah ended his professional football career while playing for Al Jazira.",
+      "source_url": "https://en.wikipedia.org/wiki/George_Weah"
+    }
+  ],
   "links": {
     "wikipedia": "https://en.wikipedia.org/wiki/George_Weah",
     "x": "GeorgeWeahOff",
@@ -186,6 +211,60 @@
   ],
   "review": {
     "status": "draft",
-    "flags": []
+    "flags": [
+      "fewer_than_3_facts"
+    ],
+    "evidence": [
+      {
+        "type": "fact",
+        "text": "George Weah is the only African player to win both the Ballon d'Or and FIFA World Player of the Year awards.",
+        "quote": "He is the only African Ballon d'Or and FIFA World Player of the Year winner in history, winning both awards in 1995.",
+        "rejected": true
+      },
+      {
+        "type": "fact",
+        "text": "Weah served as the 25th president of Liberia from 2018 to 2024.",
+        "quote": "George Manneh Oppong Weah ... served as the 25th president of Liberia from 2018 to 2024.",
+        "rejected": true
+      },
+      {
+        "type": "fact",
+        "text": "Weah was the top scorer of the 1994–95 UEFA Champions League while playing for Paris Saint-Germain.",
+        "quote": "He also became the top scorer of the 1994–95 UEFA Champions League.",
+        "rejected": true
+      },
+      {
+        "type": "fact",
+        "text": "Weah is considered one of the greatest strikers ever and was described by FIFA as a precursor to modern multi-functional strikers.",
+        "quote": "Weah was described by FIFA as 'the precursor of the multi-functional strikers of today'.",
+        "rejected": true
+      },
+      {
+        "type": "event",
+        "text": "Weah signed for French club Monaco, marking his move to European football.",
+        "quote": "Arsène Wenger brought him to Europe, signing him for Monaco in 1988."
+      },
+      {
+        "type": "event",
+        "text": "Weah won the Ballon d'Or, FIFA World Player of the Year, and Onze d'Or.",
+        "quote": "in 1995 Weah was the recipient of several individual awards: he won the Ballon d'Or, the Onze d'Or, and was named FIFA World Player of the Year"
+      },
+      {
+        "type": "event",
+        "text": "Weah joined Chelsea on loan from AC Milan.",
+        "quote": "Weah signed for English Premier League club Chelsea on loan from Milan on 11 January 2000"
+      },
+      {
+        "type": "event",
+        "text": "Weah ended his professional football career while playing for Al Jazira.",
+        "quote": "He ended his career with Al Jazira in 2003."
+      },
+      {
+        "type": "event",
+        "text": "Weah was sworn in as the President of Liberia.",
+        "quote": "Weah was sworn in on 22 January 2018.",
+        "rejected": true
+      }
+    ]
   }
 }

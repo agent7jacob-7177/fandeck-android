@@ -163,8 +163,46 @@
       "year": "2020"
     }
   ],
-  "facts": [],
-  "events": [],
+  "facts": [
+    {
+      "text": "Lucy Bronze has won a total of five UEFA Women's Champions League titles.",
+      "source_url": "https://en.wikipedia.org/wiki/Lucy_Bronze"
+    },
+    {
+      "text": "She was the first English footballer to win the UEFA Women's Player of the Year Award.",
+      "source_url": "https://en.wikipedia.org/wiki/Lucy_Bronze"
+    },
+    {
+      "text": "She scored an iconic winning goal from outside the penalty area against Norway during the 2015 World Cup.",
+      "source_url": "https://en.wikipedia.org/wiki/Lucy_Bronze"
+    }
+  ],
+  "events": [
+    {
+      "date": "2007",
+      "kind": "debut",
+      "text": "Bronze joined the Sunderland senior team upon turning 16.",
+      "source_url": "https://en.wikipedia.org/wiki/Lucy_Bronze"
+    },
+    {
+      "date": "2009",
+      "kind": "milestone",
+      "text": "She became the first British player to win an NCAA Cup while playing for North Carolina.",
+      "source_url": "https://en.wikipedia.org/wiki/Lucy_Bronze"
+    },
+    {
+      "date": "2019",
+      "kind": "record",
+      "text": "Bronze won the inaugural Globe Soccer Award for the Women's Best Player.",
+      "source_url": "https://en.wikipedia.org/wiki/Lucy_Bronze"
+    },
+    {
+      "date": "2024-07-17",
+      "kind": "debut",
+      "text": "Bronze signed a two-year contract with Chelsea.",
+      "source_url": "https://en.wikipedia.org/wiki/Lucy_Bronze"
+    }
+  ],
   "links": {
     "wikipedia": "https://en.wikipedia.org/wiki/Lucy_Bronze",
     "x": "LucyBronze",
@@ -179,6 +217,61 @@
   ],
   "review": {
     "status": "draft",
-    "flags": []
+    "flags": [],
+    "evidence": [
+      {
+        "type": "fact",
+        "text": "Lucy Bronze has won a total of five UEFA Women's Champions League titles.",
+        "quote": "Bronze has won a total of five Champions League titles, three with Lyon and two with Barcelona"
+      },
+      {
+        "type": "fact",
+        "text": "She was the first English footballer to win the UEFA Women's Player of the Year Award.",
+        "quote": "In 2019, she became the first English footballer to win the UEFA Women's Player of the Year Award"
+      },
+      {
+        "type": "fact",
+        "text": "Bronze is regarded as one of the best players in women's football, with her coach Phil Neville calling her the best in the world.",
+        "quote": "She is regarded as one of the best players in women's football, with her then coach Phil Neville claiming she was undoubtedly the 'best player in the world'.",
+        "rejected": true
+      },
+      {
+        "type": "fact",
+        "text": "She scored an iconic winning goal from outside the penalty area against Norway during the 2015 World Cup.",
+        "quote": "In the knock-out game against Norway, she scored an iconic winning goal from outside the penalty area as England came from behind to win 2–1"
+      },
+      {
+        "type": "fact",
+        "text": "Bronze became the first English player to win five European cups while playing for Barcelona.",
+        "quote": "In achieving this, Bronze became the first English player to win five European cups.",
+        "rejected": true
+      },
+      {
+        "type": "event",
+        "text": "Bronze joined the Sunderland senior team upon turning 16.",
+        "quote": "Bronze joined the Sunderland senior team when she turned 16 in 2007."
+      },
+      {
+        "type": "event",
+        "text": "She became the first British player to win an NCAA Cup while playing for North Carolina.",
+        "quote": "in December 2009, became the first British player to win an NCAA Cup after having assisted for the crucial goal in the semi-final and making an important clearance in the final."
+      },
+      {
+        "type": "event",
+        "text": "Bronze scored the winning goal against Norway in the 2015 World Cup quarter-final.",
+        "quote": "In the knock-out game against Norway, she scored an iconic winning goal from outside the penalty area as England came from behind to win 2–1",
+        "rejected": true
+      },
+      {
+        "type": "event",
+        "text": "Bronze won the inaugural Globe Soccer Award for the Women's Best Player.",
+        "quote": "In 2019, she became the first English footballer to win the UEFA Women's Player of the Year Award, and won the inaugural Globe Soccer Award for the Women's Best Player."
+      },
+      {
+        "type": "event",
+        "text": "Bronze signed a two-year contract with Chelsea.",
+        "quote": "On 17 July 2024, it was announced that Bronze had signed a two-year contract with Chelsea"
+      }
+    ]
   }
 }

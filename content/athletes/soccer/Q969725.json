@@ -196,8 +196,28 @@
       "year": "2026"
     }
   ],
-  "facts": [],
-  "events": [],
+  "facts": [
+    {
+      "text": "Harry Kane is the all-time top goalscorer for both Tottenham Hotspur and the England national team.",
+      "source_url": "https://en.wikipedia.org/wiki/Harry_Kane"
+    },
+    {
+      "text": "Kane holds the record for the most goals scored by an English player in the UEFA Champions League.",
+      "source_url": "https://en.wikipedia.org/wiki/Harry_Kane"
+    },
+    {
+      "text": "He is England's most-capped male player with 127 appearances.",
+      "source_url": "https://en.wikipedia.org/wiki/Harry_Kane"
+    }
+  ],
+  "events": [
+    {
+      "date": "2017-12-23",
+      "kind": "record",
+      "text": "Kane equalled Alan Shearer's record of 36 Premier League goals in a calendar year.",
+      "source_url": "https://en.wikipedia.org/wiki/Harry_Kane"
+    }
+  ],
   "links": {
     "wikipedia": "https://en.wikipedia.org/wiki/Harry_Kane",
     "x": "HKane",
@@ -211,6 +231,58 @@
   ],
   "review": {
     "status": "draft",
-    "flags": []
+    "flags": [],
+    "evidence": [
+      {
+        "type": "fact",
+        "text": "Harry Kane is the all-time top goalscorer for both Tottenham Hotspur and the England national team.",
+        "quote": "being Tottenham Hotspur's all-time top goalscorer (280), England's all-time top goalscorer (93)"
+      },
+      {
+        "type": "fact",
+        "text": "Kane holds the record for the most goals scored by an English player in the UEFA Champions League.",
+        "quote": "the highest-scoring English player in the UEFA Champions League (58)"
+      },
+      {
+        "type": "fact",
+        "text": "He is England's most-capped male player with 127 appearances.",
+        "quote": "Kane is also England's most-capped male player (127)."
+      },
+      {
+        "type": "fact",
+        "text": "Kane became the most expensive signing in Bundesliga history when he joined Bayern Munich in 2023.",
+        "quote": "In 22023, Kane became the most expensive signing in Bundesliga history as he joined Bayern Munich in a transfer worth €110 million.",
+        "rejected": true
+      },
+      {
+        "type": "event",
+        "text": "Kane made his first-team debut for Leyton Orient, coming on as a substitute in a draw against Rochdale.",
+        "quote": "He made his first-team debut for Orient on 15 January, coming on as a substitute for Scott McGleish in the 73rd minute of a 1–1 draw away to Rochdale.",
+        "rejected": true
+      },
+      {
+        "type": "event",
+        "text": "Kane captained Tottenham for the first time in a match against Burnley.",
+        "quote": "On 5 April, Kane captained Tottenham for the first time in a 0–0 draw with Burnley at Turf Moor.",
+        "rejected": true
+      },
+      {
+        "type": "event",
+        "text": "Kane equalled Alan Shearer's record of 36 Premier League goals in a calendar year.",
+        "quote": "On 23 December 2017, Kane equalled Alan Shearer's record of 36 Premier League goals in a calendar year, having scored a hat-trick in a 0–3 away win to Burnley."
+      },
+      {
+        "type": "event",
+        "text": "Kane played in the UEFA Champions League final, where Tottenham lost to Liverpool.",
+        "quote": "He did, however, return for the Champions League final on 1 June, although his selection after his injury became a subject of debate as Tottenham lost 2–0 to Liverpool.",
+        "rejected": true
+      },
+      {
+        "type": "event",
+        "text": "Kane scored the first hat-trick in Europa Conference League history against Mura.",
+        "quote": "On 30 September, in the second match of the group stage, he scored a hat-trick in 20 minutes against Mura after coming on as a substitute to win 5–1. This was the first hat-trick ever scored in the Europa Conference League",
+        "rejected": true
+      }
+    ]
   }
 }

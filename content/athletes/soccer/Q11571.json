@@ -396,8 +396,52 @@
       "year": "2010"
     }
   ],
-  "facts": [],
-  "events": [],
+  "facts": [
+    {
+      "text": "Cristiano Ronaldo is the top goalscorer in the history of professional football with over 980 official senior career goals.",
+      "source_url": "https://en.wikipedia.org/wiki/Cristiano_Ronaldo"
+    },
+    {
+      "text": "Ronaldo is the only player to have scored 100 goals with four different clubs.",
+      "source_url": "https://en.wikipedia.org/wiki/Cristiano_Ronaldo"
+    },
+    {
+      "text": "Ronaldo is the first player to win the UEFA Champions League five times.",
+      "source_url": "https://en.wikipedia.org/wiki/Cristiano_Ronaldo"
+    }
+  ],
+  "events": [
+    {
+      "date": "2003-08-16",
+      "kind": "debut",
+      "text": "Ronaldo made his debut for Manchester United as a substitute in a 4–0 win over Bolton Wanderers.",
+      "source_url": "https://en.wikipedia.org/wiki/Cristiano_Ronaldo"
+    },
+    {
+      "date": "2009",
+      "kind": "milestone",
+      "text": "Ronaldo transferred to Real Madrid for a world-record fee at the time.",
+      "source_url": "https://en.wikipedia.org/wiki/Cristiano_Ronaldo"
+    },
+    {
+      "date": "2016-07-10",
+      "kind": "milestone",
+      "text": "Ronaldo led Portugal to victory at UEFA Euro 2016, their first major trophy.",
+      "source_url": "https://en.wikipedia.org/wiki/Cristiano_Ronaldo"
+    },
+    {
+      "date": "2021-05-19",
+      "kind": "milestone",
+      "text": "Ronaldo became the first player to win every major domestic trophy in England, Spain, and Italy.",
+      "source_url": "https://en.wikipedia.org/wiki/Cristiano_Ronaldo"
+    },
+    {
+      "date": "2026-11",
+      "kind": "retirement",
+      "text": "Ronaldo announced his retirement from international football.",
+      "source_url": "https://en.wikipedia.org/wiki/Cristiano_Ronaldo"
+    }
+  ],
   "links": {
     "wikipedia": "https://en.wikipedia.org/wiki/Cristiano_Ronaldo",
     "official_site": "https://cristianoronaldo.com",
@@ -413,6 +457,54 @@
   ],
   "review": {
     "status": "draft",
-    "flags": []
+    "flags": [],
+    "evidence": [
+      {
+        "type": "fact",
+        "text": "Cristiano Ronaldo is the top goalscorer in the history of professional football with over 980 official senior career goals.",
+        "quote": "He has made over 1,300 professional career appearances, the most by an outfield player, and has scored over 980 official senior career goals for club and country, making him the top goalscorer in the history of the sport."
+      },
+      {
+        "type": "fact",
+        "text": "Ronaldo is the only player to have scored 100 goals with four different clubs.",
+        "quote": "He is the only player to have scored 100 goals with four different clubs and to finish as the top scorer in four different domestic leagues."
+      },
+      {
+        "type": "fact",
+        "text": "Ronaldo holds the record for the most international appearances by a male player with 234 caps.",
+        "quote": "He holds the records for most international appearances (234), most men's international goals (146), and most international victories (141).",
+        "rejected": true
+      },
+      {
+        "type": "fact",
+        "text": "Ronaldo is the first player to win the UEFA Champions League five times.",
+        "quote": "In the final on 26 May, Madrid defeated Liverpool 3–1, winning Ronaldo his fifth Champions League title, the first player to do so."
+      },
+      {
+        "type": "event",
+        "text": "Ronaldo made his debut for Manchester United as a substitute in a 4–0 win over Bolton Wanderers.",
+        "quote": "Ronaldo made his debut for United as a substitute in a 4–0 win over Bolton Wanderers in the Premier League on 16 August 2003."
+      },
+      {
+        "type": "event",
+        "text": "Ronaldo transferred to Real Madrid for a world-record fee at the time.",
+        "quote": "In 2009, Ronaldo transferred to Real Madrid for £80 million, a world record transfer fee at the time."
+      },
+      {
+        "type": "event",
+        "text": "Ronaldo led Portugal to victory at UEFA Euro 2016, their first major trophy.",
+        "quote": "In 2016, Ronaldo led Portugal to their first-ever trophy at the UEFA Euro 2016"
+      },
+      {
+        "type": "event",
+        "text": "Ronaldo became the first player to win every major domestic trophy in England, Spain, and Italy.",
+        "quote": "With Juventus's victory in the 2021 Coppa Italia Final on 19 May, Ronaldo became the first player in history to win every major domestic trophy in England, Spain and Italy."
+      },
+      {
+        "type": "event",
+        "text": "Ronaldo announced his retirement from international football.",
+        "quote": "His career with Portugal ended in November 2026, when he announced his retirement from international football."
+      }
+    ]
   }
 }

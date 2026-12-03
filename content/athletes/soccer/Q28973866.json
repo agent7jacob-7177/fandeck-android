@@ -111,8 +111,34 @@
     }
   ],
   "awards": [],
-  "facts": [],
-  "events": [],
+  "facts": [
+    {
+      "text": "He was named The Best FIFA Men's Player in 2024.",
+      "source_url": "https://en.wikipedia.org/wiki/Vin%C3%ADcius_J%C3%BAnior"
+    },
+    {
+      "text": "Vinícius Júnior became the youngest player to score in two Champions League finals.",
+      "source_url": "https://en.wikipedia.org/wiki/Vin%C3%ADcius_J%C3%BAnior"
+    },
+    {
+      "text": "He founded the Instituto Vini Jr. to help alleviate educational inequality in Brazil.",
+      "source_url": "https://en.wikipedia.org/wiki/Vin%C3%ADcius_J%C3%BAnior"
+    }
+  ],
+  "events": [
+    {
+      "date": "2017-05-13",
+      "kind": "debut",
+      "text": "Vinícius made his senior debut for Flamengo as a substitute in a draw against Atlético Mineiro.",
+      "source_url": "https://en.wikipedia.org/wiki/Vin%C3%ADcius_J%C3%BAnior"
+    },
+    {
+      "date": "2025-01-22",
+      "kind": "milestone",
+      "text": "Vinícius scored his 100th and 101st goals for Real Madrid against Red Bull Salzburg.",
+      "source_url": "https://en.wikipedia.org/wiki/Vin%C3%ADcius_J%C3%BAnior"
+    }
+  ],
   "links": {
     "wikipedia": "https://en.wikipedia.org/wiki/Vin%C3%ADcius_J%C3%BAnior",
     "x": "vinijr",
@@ -127,6 +153,57 @@
   ],
   "review": {
     "status": "draft",
-    "flags": []
+    "flags": [],
+    "evidence": [
+      {
+        "type": "fact",
+        "text": "Vinícius Júnior is a Brazilian professional footballer who plays as a forward for Real Madrid and the Brazil national team.",
+        "quote": "Vinícius José Paixão de Oliveira Júnior ... is a Brazilian professional footballer who plays as a forward for La Liga club Real Madrid and the Brazil national team.",
+        "rejected": true
+      },
+      {
+        "type": "fact",
+        "text": "He was named The Best FIFA Men's Player in 2024.",
+        "quote": "Vinícius was included in the FIFPRO World 11 in 2023 and 2024, and was named The Best FIFA Men's Player in 2024."
+      },
+      {
+        "type": "fact",
+        "text": "Vinícius Júnior became the youngest player to score in two Champions League finals.",
+        "quote": "Aged 23 years and 325 days, he became the youngest player to score in two Champions League finals, beating Lionel Messi's record by thirteen days."
+      },
+      {
+        "type": "fact",
+        "text": "He founded the Instituto Vini Jr. to help alleviate educational inequality in Brazil.",
+        "quote": "In 2021, Vinícius founded the Instituto Vini Jr., an organisation to facilitate access to school for Brazilian children and teenagers from disadvantaged neighbourhoods, aiming to help alleviate educational inequality in Brazil."
+      },
+      {
+        "type": "event",
+        "text": "Vinícius made his senior debut for Flamengo as a substitute in a draw against Atlético Mineiro.",
+        "quote": "Vinícius debuted for Flamengo on 13 May 2017 as an 82nd-minute substitute in a Brazilian Série A 1–1 draw against Atlético Mineiro."
+      },
+      {
+        "type": "event",
+        "text": "Vinícius made his debut for Real Madrid in a goalless draw against Atlético Madrid.",
+        "quote": "He made his debut on 29 September, coming in as an 87th-minute substitute in a goalless draw against Atlético Madrid.",
+        "rejected": true
+      },
+      {
+        "type": "event",
+        "text": "Vinícius scored the winning goal in the Champions League final to secure Real Madrid's 14th title.",
+        "quote": "On 28 May, he scored the only goal in a 1–0 win over Liverpool in the Champions League final to clinch Madrid their record 14th UEFA Champions League title.",
+        "rejected": true
+      },
+      {
+        "type": "event",
+        "text": "Vinícius scored in the Champions League final, becoming the youngest player to score in two finals.",
+        "quote": "On 1 June, Vinícius scored in Real Madrid's 2–0 win over Borussia Dortmund in the 2024 UEFA Champions League Final... he became the youngest player to score in two Champions League finals, beating Lionel Messi's record by thirteen days.",
+        "rejected": true
+      },
+      {
+        "type": "event",
+        "text": "Vinícius scored his 100th and 101st goals for Real Madrid against Red Bull Salzburg.",
+        "quote": "On 22 January 2025, Vinícius scored his 100th and 101st goals for Real Madrid in a 5–1 Champions League win over Red Bull Salzburg, becoming the 23rd player to achieve this feat for the club."
+      }
+    ]
   }
 }

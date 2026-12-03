@@ -353,8 +353,50 @@
       "year": "2026"
     }
   ],
-  "facts": [],
-  "events": [],
+  "facts": [
+    {
+      "text": "Lionel Messi is an Argentine professional footballer who captains Inter Miami.",
+      "source_url": "https://en.wikipedia.org/wiki/Lionel_Messi"
+    },
+    {
+      "text": "Messi has won eight Ballons d'Or during his career.",
+      "source_url": "https://en.wikipedia.org/wiki/Lionel_Messi"
+    },
+    {
+      "text": "Messi is the all-time leading goalscorer for the Argentina national team with 126 goals.",
+      "source_url": "https://en.wikipedia.org/wiki/Lionel_Messi"
+    },
+    {
+      "text": "Messi scored a record 91 goals in all competitions during the calendar year 2012.",
+      "source_url": "https://en.wikipedia.org/wiki/Lionel_Messi"
+    }
+  ],
+  "events": [
+    {
+      "date": "2004-10-16",
+      "kind": "debut",
+      "text": "Messi made his La Liga debut for Barcelona at age 17.",
+      "source_url": "https://en.wikipedia.org/wiki/Lionel_Messi"
+    },
+    {
+      "date": "2012",
+      "kind": "record",
+      "text": "Messi scored a record 91 goals in all competitions throughout the calendar year 2012.",
+      "source_url": "https://en.wikipedia.org/wiki/Lionel_Messi"
+    },
+    {
+      "date": "2022-12",
+      "kind": "milestone",
+      "text": "Messi led Argentina to victory at the 2022 World Cup, scoring twice in the final against France.",
+      "source_url": "https://en.wikipedia.org/wiki/Lionel_Messi"
+    },
+    {
+      "date": "2025-10",
+      "kind": "record",
+      "text": "Messi surpassed Ferenc Puskás for the most career assists of all time with 405 assists.",
+      "source_url": "https://en.wikipedia.org/wiki/Lionel_Messi"
+    }
+  ],
   "links": {
     "wikipedia": "https://en.wikipedia.org/wiki/Lionel_Messi",
     "official_site": "https://messi.com",
@@ -370,6 +412,54 @@
   ],
   "review": {
     "status": "draft",
-    "flags": []
+    "flags": [],
+    "evidence": [
+      {
+        "type": "fact",
+        "text": "Lionel Messi is an Argentine professional footballer who captains Inter Miami.",
+        "quote": "Lionel Andrés \"Leo\" Messi (born 24 June 1987) is an Argentine professional footballer who plays as a forward for and captains the Major League Soccer club Inter Miami."
+      },
+      {
+        "type": "fact",
+        "text": "Messi has won eight Ballons d'Or during his career.",
+        "quote": "During his career, he has set numerous records for individual accolades won, including eight Ballons d'Or"
+      },
+      {
+        "type": "fact",
+        "text": "Messi is the all-time leading goalscorer for the Argentina national team with 126 goals.",
+        "quote": "Messi is the all-time leading goalscorer (126) and most-capped player (208) of the Argentina national team."
+      },
+      {
+        "type": "fact",
+        "text": "Messi scored a record 91 goals in all competitions during the calendar year 2012.",
+        "quote": "Messi scored a record 91 goals in all competitions for Barcelona and Argentina throughout 2012."
+      },
+      {
+        "type": "event",
+        "text": "Messi made his La Liga debut for Barcelona at age 17.",
+        "quote": "He made his La Liga debut for Barcelona on 16 October 2004, at 17 years old."
+      },
+      {
+        "type": "event",
+        "text": "Messi led Argentina to win the gold medal at the 2008 Summer Olympics.",
+        "quote": "Several years after his senior debut in 2005, he won the gold medal at the 2008 Summer Olympics.",
+        "rejected": true
+      },
+      {
+        "type": "event",
+        "text": "Messi scored a record 91 goals in all competitions throughout the calendar year 2012.",
+        "quote": "Messi scored a record 91 goals in all competitions for Barcelona and Argentina throughout 2012."
+      },
+      {
+        "type": "event",
+        "text": "Messi led Argentina to victory at the 2022 World Cup, scoring twice in the final against France.",
+        "quote": "At the 2022 FIFA World Cup, Messi led Argentina to their first World Cup victory in 36 years, scoring twice in the final to defeat France."
+      },
+      {
+        "type": "event",
+        "text": "Messi surpassed Ferenc Puskás for the most career assists of all time with 405 assists.",
+        "quote": "In October 2025, he signed a contract extension with Miami through 2028. During the Eastern Conference final against New York City FC in the 2025 MLS Cup playoffs, an assist from Messi brought his total career assists to 405, which saw him surpass Ferenc Puskás for the most career assists of all time."
+      }
+    ]
   }
 }

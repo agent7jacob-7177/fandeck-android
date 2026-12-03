@@ -180,8 +180,36 @@
       "year": "2017"
     }
   ],
-  "facts": [],
-  "events": [],
+  "facts": [
+    {
+      "text": "Sam Kerr is the all-time leading Australian international scorer with 76 goals.",
+      "source_url": "https://en.wikipedia.org/wiki/Sam_Kerr"
+    },
+    {
+      "text": "She is the only female soccer player to have won the Golden Boot in three different leagues across three different continents.",
+      "source_url": "https://en.wikipedia.org/wiki/Sam_Kerr"
+    }
+  ],
+  "events": [
+    {
+      "date": "2009",
+      "kind": "debut",
+      "text": "Kerr made her international debut for Australia at age 15 in a friendly against Italy.",
+      "source_url": "https://en.wikipedia.org/wiki/Sam_Kerr"
+    },
+    {
+      "date": "2019",
+      "kind": "milestone",
+      "text": "Kerr became the first Australian player to score a hat-trick at a FIFA World Cup tournament.",
+      "source_url": "https://en.wikipedia.org/wiki/Sam_Kerr"
+    },
+    {
+      "date": "2024-01-07",
+      "kind": "injury",
+      "text": "Kerr suffered an anterior cruciate ligament injury during a training camp in Morocco.",
+      "source_url": "https://en.wikipedia.org/wiki/Sam_Kerr"
+    }
+  ],
   "links": {
     "wikipedia": "https://en.wikipedia.org/wiki/Sam_Kerr",
     "x": "samkerr1",
@@ -194,6 +222,53 @@
   ],
   "review": {
     "status": "draft",
-    "flags": []
+    "flags": [
+      "fewer_than_3_facts"
+    ],
+    "evidence": [
+      {
+        "type": "fact",
+        "text": "Sam Kerr is the all-time leading Australian international scorer with 76 goals.",
+        "quote": "Kerr is the all-time leading Australian international scorer, with 76 international goals"
+      },
+      {
+        "type": "fact",
+        "text": "She is the only female soccer player to have won the Golden Boot in three different leagues across three different continents.",
+        "quote": "She is the only female soccer player to have won the Golden Boot in three different leagues and on three different continents"
+      },
+      {
+        "type": "fact",
+        "text": "Kerr became the first player in NWSL history to reach 80 career regular season goals while playing for Gotham FC.",
+        "quote": "She is the first player in NWSL history to reach that milestone.",
+        "rejected": true
+      },
+      {
+        "type": "event",
+        "text": "Kerr made her international debut for Australia at age 15 in a friendly against Italy.",
+        "quote": "In February 2009, at the age of 15, Kerr made her international debut for Australia's senior national team in Canberra as a 76th minute substitute in a friendly against Italy"
+      },
+      {
+        "type": "event",
+        "text": "Kerr became the first Australian player to score a hat-trick at a FIFA World Cup tournament.",
+        "quote": "During the 2019 World Cup, she became the first Australian player to score a hat-trick at a World Cup tournament."
+      },
+      {
+        "type": "event",
+        "text": "Kerr scored a goal in the bronze medal match to become the all-time top scorer for the Matildas, surpassing Lisa De Vanna.",
+        "quote": "In the bronze medal match against the United States, she scored a goal in a 4–3 defeat, to become the all-time top scorer for the Matildas, surpassing Lisa De Vanna, with 48 goals.",
+        "rejected": true
+      },
+      {
+        "type": "event",
+        "text": "Kerr suffered an anterior cruciate ligament injury during a training camp in Morocco.",
+        "quote": "On 7 January 2024, Chelsea confirmed that Kerr had suffered an anterior cruciate ligament injury (ACL injury) during a warm weather training camp in Morocco"
+      },
+      {
+        "type": "event",
+        "text": "Kerr scored her 116th goal for Chelsea in her final game, leaving as joint record goalscorer for the women's team.",
+        "quote": "The goal — her 116th for Chelsea — meant she would leave as joint record goalscorer for the women's team (alongside Fran Kirby).",
+        "rejected": true
+      }
+    ]
   }
 }

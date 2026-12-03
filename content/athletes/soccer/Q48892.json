@@ -218,8 +218,38 @@
       "year": "2011"
     }
   ],
-  "facts": [],
-  "events": [],
+  "facts": [
+    {
+      "text": "Didier Drogba is the all-time top scorer and former captain of the Ivory Coast national team.",
+      "source_url": "https://en.wikipedia.org/wiki/Didier_Drogba"
+    },
+    {
+      "text": "Drogba is Chelsea's all-time top foreign goalscorer.",
+      "source_url": "https://en.wikipedia.org/wiki/Didier_Drogba"
+    },
+    {
+      "text": "Drogba scored 10 goals in 10 finals, earning the nickname 'ultimate big game player'.",
+      "source_url": "https://en.wikipedia.org/wiki/Didier_Drogba"
+    },
+    {
+      "text": "Drogba was named African Footballer of the Year in 2006 and 2009.",
+      "source_url": "https://en.wikipedia.org/wiki/Didier_Drogba"
+    }
+  ],
+  "events": [
+    {
+      "date": "2002",
+      "kind": "debut",
+      "text": "Drogba made his debut for the Ivory Coast national team.",
+      "source_url": "https://en.wikipedia.org/wiki/Didier_Drogba"
+    },
+    {
+      "date": "2015-05-24",
+      "kind": "retirement",
+      "text": "Drogba announced that his final game for Chelsea would be the last as a Chelsea player.",
+      "source_url": "https://en.wikipedia.org/wiki/Didier_Drogba"
+    }
+  ],
   "links": {
     "wikipedia": "https://en.wikipedia.org/wiki/Didier_Drogba",
     "official_site": "http://www.didierdrogba.com",
@@ -234,6 +264,56 @@
   ],
   "review": {
     "status": "draft",
-    "flags": []
+    "flags": [],
+    "evidence": [
+      {
+        "type": "fact",
+        "text": "Didier Drogba is the all-time top scorer and former captain of the Ivory Coast national team.",
+        "quote": "He is the all-time top scorer and former captain of the Ivory Coast national team."
+      },
+      {
+        "type": "fact",
+        "text": "Drogba is Chelsea's all-time top foreign goalscorer.",
+        "quote": "he is the club’s all-time top foreign goalscorer and their fourth-highest goalscorer of all time."
+      },
+      {
+        "type": "fact",
+        "text": "Drogba scored 10 goals in 10 finals, earning the nickname 'ultimate big game player'.",
+        "quote": "With a record of scoring 10 goals in 10 finals, Drogba has been called the \"ultimate big game player\"."
+      },
+      {
+        "type": "fact",
+        "text": "Drogba was named African Footballer of the Year in 2006 and 2009.",
+        "quote": "Drogba was named the African Footballer of the Year twice in 2006 and 2009."
+      },
+      {
+        "type": "event",
+        "text": "Drogba made his debut for the Ivory Coast national team.",
+        "quote": "Drogba made his debut for Ivory Coast in 2002"
+      },
+      {
+        "type": "event",
+        "text": "Drogba became the captain of the Ivory Coast national team.",
+        "quote": "He became the captain in 2006.",
+        "rejected": true
+      },
+      {
+        "type": "event",
+        "text": "Drogba scored the equalizer and winning penalty to win the UEFA Champions League with Chelsea.",
+        "quote": "In the Champions League final against Bayern Munich on 19 May 2012... he scored the winning penalty to give Chelsea their first Champions League trophy.",
+        "rejected": true
+      },
+      {
+        "type": "event",
+        "text": "Drogba made his 350th appearance for Chelsea against Manchester United.",
+        "quote": "Five days later... Drogba started against Manchester United at Old Trafford, making his 350th appearance for the club.",
+        "rejected": true
+      },
+      {
+        "type": "event",
+        "text": "Drogba announced that his final game for Chelsea would be the last as a Chelsea player.",
+        "quote": "On 24 May 2015, Drogba announced that Chelsea's final game of the season against Sunderland would be his last as a Chelsea player."
+      }
+    ]
   }
 }

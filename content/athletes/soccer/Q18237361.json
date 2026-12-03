@@ -103,8 +103,42 @@
       "year": "2019"
     }
   ],
-  "facts": [],
-  "events": [],
+  "facts": [
+    {
+      "text": "Alisson was the most expensive goalkeeper transfer in history when he joined Liverpool in 2018.",
+      "source_url": "https://en.wikipedia.org/wiki/Alisson_Becker"
+    },
+    {
+      "text": "Alisson was appointed as a goodwill ambassador by the World Health Organization in May 2019.",
+      "source_url": "https://en.wikipedia.org/wiki/Alisson_Becker"
+    }
+  ],
+  "events": [
+    {
+      "date": "2013-02-17",
+      "kind": "debut",
+      "text": "Alisson made his senior debut for Internacional in a Campeonato Gaúcho match against Cruzeiro-RS.",
+      "source_url": "https://en.wikipedia.org/wiki/Alisson_Becker"
+    },
+    {
+      "date": "2019-06-01",
+      "kind": "milestone",
+      "text": "Alisson kept a clean sheet as Liverpool defeated Tottenham Hotspur 2–0 to win the UEFA Champions League.",
+      "source_url": "https://en.wikipedia.org/wiki/Alisson_Becker"
+    },
+    {
+      "date": "2021-05-16",
+      "kind": "milestone",
+      "text": "Alisson scored a dramatic late header to secure a 2–1 victory against West Bromwich Albion.",
+      "source_url": "https://en.wikipedia.org/wiki/Alisson_Becker"
+    },
+    {
+      "date": "2024-10-05",
+      "kind": "injury",
+      "text": "Alisson went off injured in the 79th minute during a match against Crystal Palace, sidelining him for two months.",
+      "source_url": "https://en.wikipedia.org/wiki/Alisson_Becker"
+    }
+  ],
   "links": {
     "wikipedia": "https://en.wikipedia.org/wiki/Alisson_Becker",
     "x": "Alissonbecker"
@@ -116,6 +150,58 @@
   ],
   "review": {
     "status": "draft",
-    "flags": []
+    "flags": [
+      "fewer_than_3_facts"
+    ],
+    "evidence": [
+      {
+        "type": "fact",
+        "text": "Alisson Becker is a Brazilian professional footballer who plays as a goalkeeper for Liverpool and the Brazil national team.",
+        "quote": "Álisson Ramsés Becker ... is a Brazilian professional footballer who plays as a goalkeeper for Premier League club Liverpool and the Brazil national team.",
+        "rejected": true
+      },
+      {
+        "type": "fact",
+        "text": "Alisson was the most expensive goalkeeper transfer in history when he joined Liverpool in 2018.",
+        "quote": "In July 2018, Liverpool signed Alisson for a fee of £66.8 million (€72.5 million), the most expensive goalkeeper transfer at that time."
+      },
+      {
+        "type": "fact",
+        "text": "Alisson scored the first goal by a goalkeeper in Liverpool's 129-year history during a match against West Bromwich Albion.",
+        "quote": "This was the first goal scored by a keeper in competitive match in Liverpool's 129-year history, and Alisson became the sixth goalkeeper to score in the Premier League.",
+        "rejected": true
+      },
+      {
+        "type": "fact",
+        "text": "Alisson was appointed as a goodwill ambassador by the World Health Organization in May 2019.",
+        "quote": "In May 2019, he was appointed a goodwill ambassador by the World Health Organization (WHO)."
+      },
+      {
+        "type": "event",
+        "text": "Alisson made his senior debut for Internacional in a Campeonato Gaúcho match against Cruzeiro-RS.",
+        "quote": "making his senior debut on 17 February 2013, starting in a 1–1 away draw against Cruzeiro-RS in the Campeonato Gaúcho championship."
+      },
+      {
+        "type": "event",
+        "text": "Alisson made his debut for Liverpool, keeping a clean sheet in a 4–0 win over West Ham United.",
+        "quote": "Alisson made his debut for Liverpool on 12 August, keeping a clean sheet in a 4–0 win over West Ham United.",
+        "rejected": true
+      },
+      {
+        "type": "event",
+        "text": "Alisson kept a clean sheet as Liverpool defeated Tottenham Hotspur 2–0 to win the UEFA Champions League.",
+        "quote": "In the final on 1 June 2019, Alisson kept a clean sheet for Liverpool as they defeated Tottenham Hotspur 2–0, making eight saves in the process, to win his first trophy with the club."
+      },
+      {
+        "type": "event",
+        "text": "Alisson scored a dramatic late header to secure a 2–1 victory against West Bromwich Albion.",
+        "quote": "On 16 May 2021, Alisson scored a dramatic late winner in a 2–1 victory against West Bromwich Albion."
+      },
+      {
+        "type": "event",
+        "text": "Alisson went off injured in the 79th minute during a match against Crystal Palace, sidelining him for two months.",
+        "quote": "On 5 October 2024, he went off injured in the 79th minute during the club's 1–0 away win against Crystal Palace sidelining him for two months."
+      }
+    ]
   }
 }
