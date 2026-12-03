@@ -113,3 +113,43 @@ Also fixed: public repo, MIT code licence, Android phone and tablet, English onl
 
 ## 10. Working order
 Phases 0 to 4 run without a stop between them, with short progress updates. Work stops for Jacob at: the featured athlete list and sample profiles (phase 2), the card design (phase 3), and before phase 5 (release). Each phase's tasks are created when the phase before it closes.
+
+## 11. Table redesign (Jacob, 2026-12-02)
+Design: [docs/design/table/](design/table/) (`main.html` is the visual spec: open it in a browser, `main.html?only=N` shows screen N; `board.jpg` and `flow.mp4` are renders of it). Build tasks: [docs/design/table/BUILD_TASKS.md](design/table/BUILD_TASKS.md).
+
+Home becomes a table of featured cards on felt (dark) or linen (light), in the app's existing palette (`ui/theme/Theme.kt`). The mockups use real data only: the five recorded fixture athletes plus Haaland, Kane, Kerr, Saka, Putellas, Salah, Son and Mbappé, mapped with `tools/content/wikidata_map.py` on 2026-12-02. The bundled pack in `app/src/main/assets/content/` was still empty. Photos are the Commons photos the mapper accepted, shown with their credit. Sunil Chhetri has no licensed photo, so his card shows initials.
+
+### Jacob's inputs and how the design meets them
+
+| # | Input | Design (screen in `main.html`) | New or existing |
+|---|---|---|---|
+| 1 | First page draws on cards lying on a table | Home is a felt table under a soft overhead light, with tilted cards and real shadows (1, 2) | New, replaces the "Coming soon" Home |
+| 2 | Preload a set of cards lying randomly | 10 cards (phone) dealt from a deck to jittered slots with a random tilt; the deck at the bottom deals again (1, 2) | New |
+| 3 | Search at top right | 48dp search button in the top bar; results arrive as cards, and the live Wikidata row stays below them, labelled unreviewed (3) | Existing search (debounce, featured first) with new result cards |
+| 4 | A card opened from search falls back onto the table when closed | Close turns the card back, shrinks it, drops it into a free slot with a small overshoot and a glow (7) | New |
+| 5 | The selected card comes closer and maximises | Lift: the card straightens, grows to full size and its shadow spreads; the table dims and blurs (4) | New |
+| 6 | Cards load randomly at first | First launch (no interests yet) picks at random (1) | New |
+| 7 | Learn interests and use them to pick the table | On-device weights for sport, team, country and position from opens, pins and dwell time. Each deal is mostly matched cards plus 2 marked Wildcard; a "Why these?" sheet shows the weights, with Reset there and in Settings (10, 11) | New |
+| 8 | Show a timeline of career items at the side when a card is selected | A career rail beside the maximised card: one row per year from `TimelineBuilder`, with team joins, loan tags and awards grouped per year as a star count (5) | New UI over existing `TimelineBuilder` |
+| 9 | Timeline items can be selected to show details | Tapping a year highlights the row and turns the card to that year (6) | New |
+| 10 | The card itself shows details, with a photo and stats from that time | Year face: the club spell that contains the year (whole-spell apps and goals), the national team, and the awards dated that year. The front keeps the one licensed photo; the year face has no photo (6) | New |
+| 11 | A pinned card gets update notifications when stats change | Hold to pin, with a sheet that offers alerts (off by default) and the Android 13 permission prompt. A daily check sends a notification and puts a badge on the card (8, 9) | New; pins build on the existing `favorites` table |
+
+### Data limits the design keeps to
+- **Stats "from that time"** are per club spell (`TeamSpell.stats`: Wikidata `P54` with `P1350`/`P1351`), not per season. The year face says "whole spell". Only soccer has stat keys. Cricket, baseball, basketball and American football year faces show the team, the years and the awards, with no numbers.
+- **One photo per athlete** (`P18`, licensed per DATA_FORMAT section 5). There are no era photos, and the year face is typographic. Some photos show kit crests; the app never draws a team or league logo itself.
+- **There is no league field.** Jacob's example "more Premier League forwards" can't be built from the data model. The deal uses sport, team, country and position, so the hint reads "Forwards · England · Tottenham Hotspur F.C.". Adding leagues would mean changing DATA_FORMAT.md (league of each team item) and isn't proposed.
+- **Interests stay on the device**: a Room table of weights, with no server, no account and no runtime AI. Reset is in the sheet and in Settings.
+- **Pinned updates**: one WorkManager job a day, with a network constraint. It sends one batched `wbgetentities` call (50 ids or fewer) for all pinned athletes, maps them with `AthleteMapper`, compares teams, apps, goals and awards with the saved snapshot, and notifies on any change. Alerts are opt-in per pin and need `POST_NOTIFICATIONS` on Android 13+. It runs through `WikimediaClient` (User-Agent, 3 requests in flight at most).
+- **Award labels come from Wikidata as they are.** Some are vague ("gold medal", "title of honor" on Salah). The rail only counts them; the year face lists them. See decision 7.
+
+### Open decisions (recommendation first)
+1. **Theme.** *Recommend: follow the system setting, using dark felt and daylight linen (screen 12), with the existing theme setting as the override.* The alternative is dark-only, which keeps the "card room" mood but ignores the setting that already exists.
+2. **Cards per deal.** *Recommend 10 on phones and 16 on tablets, with 2 wildcards per deal (20%) and no slider.* Pinned cards count toward the 10.
+3. **Which athletes a deal can draw.** *Recommend reviewed pack athletes only.* Live (unreviewed) athletes can be opened, put on the table and pinned, but are never dealt.
+4. **Pins and favourites.** *Recommend that pins replace the planned Favourites screen (PLAN screen 8).* The `favorites` table gains `notify` and a stats snapshot in one Room migration. Cap pins at 20 so the daily check stays one request.
+5. **Notification default.** *Recommend off, with opt-in per pin* (screen 8). Pinning works without the permission.
+6. **The rail's year grouping.** *Recommend one row per year* (screen 5). Messi has 58 awards, and one row per award would bury the club moves.
+7. **Vague award labels.** *Recommend adding a pack-review rule that drops or renames vague award labels*, kept in `review.flags`. Live athletes show them as they are.
+8. **Card font.** *Recommend bundling Lato (OFL) in Black and Regular, subset to Latin*, as used in the mockups. Its APK size isn't measured yet, and the foundation task measures it. The alternative is the system font with no new asset.
+9. **Share.** *Recommend that the share button on the maximised card exports the face being shown (today or a year) as an image*, which covers PLAN screen 7.
