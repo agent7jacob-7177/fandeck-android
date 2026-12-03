@@ -38,6 +38,7 @@ class AppContainerTest {
         for (c in listOf(first, second)) {
             c.athleteRepository
             c.userRepository
+            c.interestRepository
             c.settingsRepository
             c.youTubeFeed
             c.blueskyFeed
