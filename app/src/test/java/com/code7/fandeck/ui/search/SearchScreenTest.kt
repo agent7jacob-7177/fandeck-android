@@ -31,7 +31,10 @@ class SearchScreenTest {
         onTermChange: (String) -> Unit = {},
         onRetry: () -> Unit = {},
         onHit: (String) -> Unit = {},
-    ) = rule.setContent { FanDeckTheme { SearchContent(state, onTermChange, onRetry, onHit) } }
+    ) {
+        rule.setContent { FanDeckTheme { SearchContent(state, onTermChange, onRetry, onHit) } }
+        rule.waitForIdle()
+    }
 
     @Test
     fun `idle shows the hint`() {
@@ -65,7 +68,7 @@ class SearchScreenTest {
     fun `hits show name and description and a click reports the id`() {
         var opened: String? = null
         val hits = listOf(SearchHit("Q1", "First Athlete", "a footballer"), SearchHit("Q2", "Second Athlete", null))
-        show(SearchUiState("ath", SearchUiState.Status.Results(hits)), onHit = { opened = it })
+        show(SearchUiState("ath", SearchUiState.Status.Results(hits, emptySet())), onHit = { opened = it })
         rule.onNodeWithText("a footballer").assertIsDisplayed()
         rule.onNodeWithText("Second Athlete").assertIsDisplayed()
         rule.onNodeWithText("First Athlete").performClick()
@@ -87,6 +90,67 @@ class SearchScreenTest {
             0,
             rule
                 .onAllNodes(hasText(context.getString(R.string.search_clear)))
+                .fetchSemanticsNodes()
+                .size,
+        )
+    }
+
+    @Test
+    fun `results with featured show featured heading`() {
+        val hits =
+            listOf(
+                SearchHit("Q1", "Featured Athlete", "a footballer"),
+                SearchHit("Q3", "Live Athlete", "a cricketer"),
+            )
+        show(SearchUiState("ath", SearchUiState.Status.Results(hits, setOf("Q1"))))
+        rule.onNodeWithText(context.getString(R.string.search_featured)).assertIsDisplayed()
+    }
+
+    @Test
+    fun `results with live hits show live heading`() {
+        val hits =
+            listOf(
+                SearchHit("Q1", "Featured Athlete", "a footballer"),
+                SearchHit("Q3", "Live Athlete", "a cricketer"),
+            )
+        show(SearchUiState("ath", SearchUiState.Status.Results(hits, setOf("Q1"))))
+        rule.waitForIdle()
+        // Verify live heading is displayed
+        val liveNodes =
+            rule
+                .onAllNodes(
+                    hasText(context.getString(R.string.search_live), ignoreCase = false),
+                ).fetchSemanticsNodes()
+        assertEquals(1, liveNodes.size)
+    }
+
+    @Test
+    fun `results with only featured do not show live heading`() {
+        val hits =
+            listOf(
+                SearchHit("Q1", "Featured Athlete", "a footballer"),
+            )
+        show(SearchUiState("ath", SearchUiState.Status.Results(hits, setOf("Q1"))))
+        assertEquals(
+            0,
+            rule
+                .onAllNodes(hasText(context.getString(R.string.search_live)))
+                .fetchSemanticsNodes()
+                .size,
+        )
+    }
+
+    @Test
+    fun `results with only live do not show featured heading`() {
+        val hits =
+            listOf(
+                SearchHit("Q3", "Live Athlete", "a cricketer"),
+            )
+        show(SearchUiState("ath", SearchUiState.Status.Results(hits, emptySet())))
+        assertEquals(
+            0,
+            rule
+                .onAllNodes(hasText(context.getString(R.string.search_featured)))
                 .fetchSemanticsNodes()
                 .size,
         )

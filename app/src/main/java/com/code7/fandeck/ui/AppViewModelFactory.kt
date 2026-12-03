@@ -18,7 +18,7 @@ object AppViewModelFactory {
         viewModelFactory {
             initializer {
                 val container = container()
-                SearchViewModel(container.athleteRepository, container.ready)
+                SearchViewModel(container.athleteRepository, container.ready, container.contentRepository)
             }
         }
 
