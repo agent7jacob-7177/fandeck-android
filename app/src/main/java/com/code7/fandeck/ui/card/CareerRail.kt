@@ -227,19 +227,9 @@ private fun Label(
             else -> colors.onSurface
         }
     val loan = stringResource(R.string.rail_loan)
-    val loanSuffix = stringResource(R.string.rail_loan_suffix)
-
-    // Extract the +n count and loan suffix from the label
-    val idx = row.label.indexOf(" +")
-    val extraCount =
-        if (idx >= 0 && idx + 2 < row.label.length) {
-            val rest = row.label.substring(idx + 2)
-            if (rest.all { it.isDigit() }) "+$rest" else ""
-        } else {
-            ""
-        }
-    val hasLoanSuffix = row.label.contains(loanSuffix)
-    val baseLabel = row.label.removeSuffix(extraCount).removeSuffix(loanSuffix)
+    val baseLabel = railLabelText(row)
+    val extraCount = if (row.extraTeams > 0) stringResource(R.string.rail_extra_teams_suffix, row.extraTeams) else ""
+    val hasLoanSuffix = row.loan
 
     val text: AnnotatedString =
         buildAnnotatedString {
@@ -360,3 +350,24 @@ private fun sansStyle(size: TextUnit) =
 
 private fun monoStyle(size: TextUnit) =
     TextStyle(fontFamily = FontFamily.Monospace, fontWeight = FontWeight.Bold, fontSize = size)
+
+/** The row's text: the UI adds "Born", "Left" and the award count so they can be translated. */
+@Composable
+private fun railLabelText(row: RailRow): String =
+    when {
+        row.type == RailRowType.BIRTH -> {
+            stringResource(R.string.rail_born_prefix) + row.label
+        }
+
+        row.type == RailRowType.LEFT -> {
+            stringResource(R.string.rail_left_prefix) + row.label
+        }
+
+        row.type == RailRowType.AWARD && row.awardCount > 1 -> {
+            pluralStringResource(R.plurals.rail_award_count, row.awardCount, row.awardCount)
+        }
+
+        else -> {
+            row.label
+        }
+    }

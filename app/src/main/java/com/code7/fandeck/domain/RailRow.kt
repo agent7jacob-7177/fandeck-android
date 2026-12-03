@@ -27,6 +27,8 @@ data class RailRow(
     val awardCount: Int = 0,
     val type: RailRowType = RailRowType.CLUB,
     val loan: Boolean = false,
+    /** Other distinct teams joined in the same year, shown as "+n". */
+    val extraTeams: Int = 0,
 )
 
 /**
@@ -53,8 +55,8 @@ data class RowLabelResult(
  * 2. First senior team joined (CLUB or NATIONAL) with +n for additional joins and loan flag
  * 3. Youth team name if only youth teams joined that year
  * 4. Award name when exactly one award exists that year
- * 5. "n awards" when multiple awards exist that year
- * 6. "Left X" when leaving a team
+ * 5. Empty label with awardCount when several awards exist that year (the UI formats it)
+ * 6. The team left, as a LEFT row (the UI adds "Left")
  */
 fun railRows(entries: List<TimelineEntry>): List<RailRow> {
     val byYear = entries.groupBy { it.date.year }
@@ -103,6 +105,14 @@ fun railRows(entries: List<TimelineEntry>): List<RailRow> {
             awardCount = awards.size,
             type = result.type,
             loan = result.loan,
+            extraTeams =
+                if (result.type == RailRowType.CLUB ||
+                    result.type == RailRowType.NATIONAL
+                ) {
+                    maxOf(extraCount, 0)
+                } else {
+                    0
+                },
         )
     }
 }
@@ -140,17 +150,15 @@ private fun buildBirthRow(input: RowInput): RowLabelResult {
 private fun buildClubRow(input: RowInput): RowLabelResult {
     val first = input.clubJoined.first()
     val subject = first.subject ?: return RowLabelResult("", RailRowType.CLUB, false)
-    val extra = if (input.extraCount > 0) " +${input.extraCount}" else ""
     val isLoan = subject in input.ctx.loanTeams || first.loan
-    return RowLabelResult("$subject$extra", RailRowType.CLUB, isLoan)
+    return RowLabelResult(subject, RailRowType.CLUB, isLoan)
 }
 
 private fun buildNationalRow(input: RowInput): RowLabelResult {
     val first = input.nationalJoined.first()
     val subject = first.subject ?: return RowLabelResult("", RailRowType.NATIONAL, false)
-    val extra = if (input.extraCount > 0) " +${input.extraCount}" else ""
     val isLoan = subject in input.ctx.loanTeams || first.loan
-    return RowLabelResult("$subject$extra", RailRowType.NATIONAL, isLoan)
+    return RowLabelResult(subject, RailRowType.NATIONAL, isLoan)
 }
 
 private fun buildYouthRow(input: RowInput): RowLabelResult {
@@ -160,16 +168,20 @@ private fun buildYouthRow(input: RowInput): RowLabelResult {
 }
 
 private fun buildAwardRow(input: RowInput): RowLabelResult {
+    // One award shows its name; for several the UI formats awardCount (label stays empty).
     val label =
         if (input.awards.size == 1) {
-            input.awards.first().subject!!
+            input.awards
+                .first()
+                .subject
+                .orEmpty()
         } else {
-            "${input.awards.size} awards"
+            ""
         }
     return RowLabelResult(label, RailRowType.AWARD, false)
 }
 
 private fun buildLeftRow(input: RowInput): RowLabelResult {
     val subject = input.left.first().subject ?: ""
-    return RowLabelResult("Left $subject", RailRowType.LEFT, false)
+    return RowLabelResult(subject, RailRowType.LEFT, false)
 }

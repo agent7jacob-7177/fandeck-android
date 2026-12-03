@@ -37,7 +37,7 @@ class RailRowsTest {
             val row2009 = rows.find { it.year == 2009 }
             // 2009: no senior team joined, 10 awards
             assertEquals(10, row2009!!.awardCount)
-            assertEquals("10 awards", row2009.label)
+            assertEquals("", row2009.label) // the UI formats "10 awards"
             assertEquals(RailRowType.AWARD, row2009.type)
         }
 
@@ -74,7 +74,8 @@ class RailRowsTest {
             // FC Barcelona Atlètic joined, FC Barcelona joined
             assertEquals(0, row2004!!.awardCount)
             // First senior team joined in 2004 is FC Barcelona Atlètic, +2 extra teams
-            assertEquals("FC Barcelona Atlètic +2", row2004.label)
+            assertEquals("FC Barcelona Atlètic", row2004.label)
+            assertEquals(2, row2004.extraTeams)
             assertEquals(RailRowType.CLUB, row2004.type)
         }
 
@@ -188,7 +189,8 @@ class RailRowsTest {
 
             val row2010 = rows.find { it.year == 2010 }
             // 3 distinct teams joined in 2010; first shown, +2 extra
-            assertEquals("TeamA +2", row2010!!.label)
+            assertEquals("TeamA", row2010!!.label)
+            assertEquals(2, row2010.extraTeams)
             assertEquals(RailRowType.CLUB, row2010.type)
         }
 
@@ -248,7 +250,8 @@ class RailRowsTest {
             val rows = railRows(entries)
 
             val row2015 = rows.find { it.year == 2015 }
-            assertEquals("Left TeamX", row2015!!.label)
+            assertEquals("TeamX", row2015!!.label)
+            assertEquals(RailRowType.LEFT, row2015.type)
             assertEquals(RailRowType.LEFT, row2015.type)
         }
 
@@ -404,7 +407,8 @@ class RailRowsTest {
 
             val row2010 = rows.find { it.year == 2010 }
             // Senior takes priority over youth
-            assertEquals("SeniorClub +1", row2010!!.label)
+            assertEquals("SeniorClub", row2010!!.label)
+            assertEquals(1, row2010.extraTeams)
             assertEquals(RailRowType.CLUB, row2010.type)
         }
 }
