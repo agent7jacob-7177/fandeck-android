@@ -92,11 +92,24 @@ class TableViewModelTest {
 
     private fun test(
         athletes: List<Athlete> = reviewed + unreviewed,
+        cardCount: Int = TableViewModel.PHONE_CARDS,
+        live: suspend (String) -> Athlete? = { null },
         block: suspend TestScope.(TableViewModel) -> Unit,
     ) = runTest(dispatcher) {
         val content = content(athletes)
         content.load()
-        block(TableViewModel(content, user, interests, Dealer(Random(1)), ready, random = Random(2)))
+        block(
+            TableViewModel(
+                content,
+                user,
+                interests,
+                Dealer(Random(1)),
+                ready,
+                cardCount = cardCount,
+                random = Random(2),
+                live = live,
+            ),
+        )
     }
 
     private fun TableViewModel.dealt() = state.value as TableUiState.Dealt
@@ -232,5 +245,96 @@ class TableViewModelTest {
     fun `tablets deal sixteen`() {
         assertEquals(TableViewModel.PHONE_CARDS, TableViewModel.cardCount(411))
         assertEquals(TableViewModel.TABLET_CARDS, TableViewModel.cardCount(600))
+    }
+
+    @Test
+    fun `a card put down from the overlay goes into a free slot and the deal stays`() =
+        test { vm ->
+            ready.value = true
+            val deal = dealtNumber(vm, 1)
+            val outsider = unreviewed[0]
+
+            vm.putDown(outsider)
+            until { vm.dealt().cards.size == 11 }
+            val after = vm.dealt()
+            assertEquals(deal.cards, after.cards.take(10))
+            assertEquals(10, after.dealtCount)
+            assertEquals(outsider, after.cards.last().athlete)
+            assertEquals(1, after.cards.last().landings)
+            assertEquals(deal.number, after.number)
+        }
+
+    @Test
+    fun `a card that was on the table lands back in its place`() =
+        test { vm ->
+            ready.value = true
+            val deal = dealtNumber(vm, 1)
+            val target = deal.cards[4].athlete
+
+            vm.putDown(target)
+            until { vm.dealt().cards[4].landings == 1 }
+            vm.putDown(target)
+            until { vm.dealt().cards[4].landings == 2 }
+            assertEquals(deal.cards.map { it.athlete }, vm.dealt().cards.map { it.athlete })
+        }
+
+    @Test
+    fun `on a full table the card takes the place of the last card neither pinned nor put down`() =
+        test(cardCount = 12) { vm ->
+            ready.value = true
+            val deal = dealtNumber(vm, 1)
+            assertEquals(12, deal.cards.size) // 4 full rows of 3
+            user.pin(deal.cards[11].athlete, notify = false)
+
+            vm.putDown(unreviewed[0])
+            until { vm.dealt().cards.any { it.athlete == unreviewed[0] } }
+            var cards = vm.dealt().cards
+            assertEquals(12, cards.size)
+            assertEquals(unreviewed[0], cards[10].athlete)
+            assertEquals(deal.cards[11].athlete, cards[11].athlete)
+
+            vm.putDown(unreviewed[1])
+            until { vm.dealt().cards.any { it.athlete == unreviewed[1] } }
+            cards = vm.dealt().cards
+            assertEquals(unreviewed[0], cards[10].athlete)
+            assertEquals(unreviewed[1], cards[9].athlete)
+
+            vm.dealAgain()
+            assertTrue(dealtNumber(vm, 2).cards.none { it.landings > 0 })
+        }
+
+    @Test
+    fun `nothing is put down before the first deal`() =
+        test { vm ->
+            vm.putDown(reviewed[0])
+            testScheduler.advanceUntilIdle()
+            assertEquals(TableUiState.Loading, vm.state.value)
+        }
+
+    @Test
+    fun `a pinned athlete outside the pack is fetched and lies on the table`() =
+        test(live = { id -> unreviewed.firstOrNull { it.id == id } }) { vm ->
+            user.pin(unreviewed[1], notify = false)
+            user.pin(Athlete(id = "Q404", name = "Gone", sport = "soccer", reviewed = false), notify = false)
+            ready.value = true
+            val deal = dealtNumber(vm, 1)
+            until { vm.dealt().cards.count { it.pinned } == 1 }
+
+            assertEquals(TableViewModel.PHONE_CARDS, deal.cards.size)
+            assertEquals(unreviewed[1], deal.cards.first().athlete)
+            assertTrue(
+                vm
+                    .dealt()
+                    .cards
+                    .first()
+                    .pinned,
+            )
+            assertEquals(1, deal.cards.count { !it.athlete.reviewed })
+        }
+
+    @Test
+    fun `columns follow the screen width`() {
+        assertEquals(3, TableViewModel.columns(411))
+        assertEquals(4, TableViewModel.columns(600))
     }
 }

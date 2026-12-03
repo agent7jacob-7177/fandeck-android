@@ -8,6 +8,7 @@ import com.code7.fandeck.AppContainer
 import com.code7.fandeck.FanDeckApp
 import com.code7.fandeck.data.user.InterestRepository
 import com.code7.fandeck.domain.table.Dealer
+import com.code7.fandeck.ui.card.CardOverlayViewModel
 import com.code7.fandeck.ui.profile.ProfileViewModel
 import com.code7.fandeck.ui.search.SearchViewModel
 import com.code7.fandeck.ui.table.TableViewModel
@@ -56,6 +57,23 @@ object AppViewModelFactory {
                     dealer = Dealer(),
                     ready = container.ready,
                     cardCount = TableViewModel.cardCount(app.resources.configuration.smallestScreenWidthDp),
+                    // Pinned athletes outside the reviewed pack still lie on the table.
+                    live = { id -> container.athleteRepository.athlete(id).getOrNull() },
+                    columns = TableViewModel.columns(app.resources.configuration.smallestScreenWidthDp),
+                )
+            }
+        }
+
+    /** The card lifted over the table (featured pack first, then cached or live). */
+    fun cardOverlay(): ViewModelProvider.Factory =
+        viewModelFactory {
+            initializer {
+                val container = container()
+                CardOverlayViewModel(
+                    loadAthlete = { id -> container.athleteRepository.athlete(id).getOrNull() },
+                    sport = container.contentRepository::sport,
+                    user = container.userRepository,
+                    interests = InterestRepository(container.database.interestDao(), io = Dispatchers.IO),
                 )
             }
         }
