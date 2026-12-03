@@ -1,0 +1,879 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Soccer Review</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; background: #f8f9fa; padding: 24px; }
+  h1 { margin-bottom: 8px; font-size: 24px; }
+  .summary { margin-bottom: 24px; color: #666; font-size: 14px; }
+  .summary span { margin-right: 16px; }
+  .summary .badge { display: inline-block; padding: 2px 8px; border-radius: 10px; color: #fff; font-size: 12px; }
+  .card { background: #fff; border: 1px solid #dee2e6; border-radius: 8px; padding: 16px; margin-bottom: 16px; }
+  .card-header { display: flex; align-items: center; gap: 12px; margin-bottom: 8px; }
+  .card-photo { width: 64px; height: 64px; border-radius: 50%; object-fit: cover; background: #e9ecef; }
+  .card-name { font-size: 18px; font-weight: 600; }
+  .card-desc { color: #666; font-size: 13px; }
+  .card-status { display: inline-block; padding: 2px 8px; border-radius: 10px; color: #fff; font-size: 11px; margin-left: 8px; }
+  .section { margin: 8px 0; font-size: 14px; }
+  .section h3 { font-size: 14px; font-weight: 600; margin-bottom: 4px; color: #495057; }
+  .fact { margin: 4px 0; padding: 4px 8px; background: #f8f9fa; border-left: 3px solid #0d6efd; border-radius: 3px; font-size: 13px; }
+  .fact a { color: #0d6efd; text-decoration: none; }
+  .flag { color: #dc3545; font-size: 12px; margin: 2px 0; }
+  .team { margin: 2px 0; font-size: 13px; }
+  .award { margin: 2px 0; font-size: 13px; }
+  .approved { color: #198754; font-size: 12px; }
+  .checked { color: #0d6efd; font-size: 12px; }
+</style>
+</head>
+<body>
+<h1>Soccer Review</h1>
+<div class="summary">
+  <span>Total: 60</span>
+  <span><span class="badge" style="background:#0d6efd">checked</span> 60</span>
+</div>
+<div class="card">
+  <div class="card-header">
+    <img class="card-photo" src="https://upload.wikimedia.org/wikipedia/commons/3/39/Birgit_Prinz_20180519_%28cropped%29.jpg" alt="Birgit Prinz" title="El Loko">
+    <div>
+      <span class="card-name">Birgit Prinz</span>
+      <span class="card-status" style="background:#0d6efd">checked</span>
+    </div>
+  </div>
+  <div class="card-desc">German footballer (born 1977)</div>
+  <div class="section"><h3>Teams</h3><div class="team">FSV Frankfurt(19931998) [appearances: 57, goals: 45]</div><div class="team">Germany women&#x27;s national football team(19942011) [appearances: 214, goals: 128]</div><div class="team">1. FFC Frankfurt(19982011)</div><div class="team">Carolina Courage(20022003) [appearances: 35, goals: 23]</div><div class="team">TSG 1899 Hoffenheim(20122013) [appearances: 3, goals: 1]</div></div>
+  <div class="section"><h3>Awards</h3><div class="award">Silbernes Lorbeerblatt</div><div class="award">Hessian Order of Merit at ribbon (2007-11-08)</div><div class="award">FIFA World Player of the Year (2003)</div></div>
+  <div class="section"><h3>Facts</h3><div class="fact">Birgit Prinz is a German former footballer who won two FIFA Women&#x27;s World Cups and was named FIFA World Player of the Year three times. <a href="https://en.wikipedia.org/wiki/Birgit_Prinz">[src]</a></div><div class="fact">Prinz is the second all-time leading goalscorer in FIFA Women&#x27;s World Cup history with 14 goals. <a href="https://en.wikipedia.org/wiki/Birgit_Prinz">[src]</a></div><div class="fact">Prinz holds the record for the most caps and goals for the German national team. <a href="https://en.wikipedia.org/wiki/Birgit_Prinz">[src]</a></div></div>
+  <div class="flag">Flag: vague_award_dropped: Female football player of the year (2001)</div>
+  <div class="checked">Checked by claude-sonnet (agent7)</div>
+</div><div class="card">
+  <div class="card-header">
+    <img class="card-photo" src="https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d6/Lamine_Yamal_Argentina_v_Spain_19_July_2026-214_%28new_cropped%29.jpg/960px-Lamine_Yamal_Argentina_v_Spain_19_July_2026-214_%28new_cropped%29.jpg" alt="Lamine Yamal" title="Bryan Berlin">
+    <div>
+      <span class="card-name">Lamine Yamal</span>
+      <span class="card-status" style="background:#0d6efd">checked</span>
+    </div>
+  </div>
+  <div class="card-desc">Spanish association football player (born 2007)</div>
+  <div class="section"><h3>Teams</h3><div class="team">FC Barcelona Juvenil A(20142023)</div><div class="team">Spain national under-15 association football team(20212021) [appearances: 6, goals: 3]</div><div class="team">Spain national under-16 association football team(2021-09-212021-11-26) [appearances: 4, goals: 1]</div><div class="team">Spain national under-15 association football team(2022-02-012022-05-05) [appearances: 6, goals: 2]</div><div class="team">Spain national under-17 association football team(2022-10-162023-05-30) [appearances: 10, goals: 8]</div><div class="team">Spain national under-19 football team(2022-10-252022-10-25) [appearances: 1, goals: 0]</div><div class="team">FC Barcelona Atlètic(20232023) [appearances: 1, goals: 0]</div><div class="team">FC Barcelona(2023-07-01present) [appearances: 109, goals: 37]</div><div class="team">Spain men&#x27;s national football team(2023-09-08present) [appearances: 37, goals: 11]</div></div>
+  <div class="section"><h3>Awards</h3><div class="award">La Liga Player of the Month (2024-09)</div><div class="award">Kopa Trophy (2024)</div><div class="award">La Liga Player of the Month (2025-11)</div><div class="award">La Liga Player of the Month (2025-12)</div><div class="award">Kopa Trophy (2025)</div><div class="award">Kopa Trophy (2026)</div></div>
+  <div class="section"><h3>Facts</h3><div class="fact">He is the youngest player to win both the FIFA World Cup and the UEFA European Championship. <a href="https://en.wikipedia.org/wiki/Lamine_Yamal">[src]</a></div><div class="fact">Yamal became the youngest player in the history of Europe&#x27;s top five leagues to reach 50 goals. <a href="https://en.wikipedia.org/wiki/Lamine_Yamal">[src]</a></div><div class="fact">In 2023, Yamal became the youngest player to represent Spain&#x27;s senior team, at age 16. <a href="https://en.wikipedia.org/wiki/Lamine_Yamal">[src]</a></div><div class="fact">In 2024, Yamal became the youngest player to score in the UEFA European Championship. <a href="https://en.wikipedia.org/wiki/Lamine_Yamal">[src]</a></div></div>
+  
+  <div class="checked">Checked by claude-sonnet (agent7)</div>
+</div><div class="card">
+  <div class="card-header">
+    <img class="card-photo" src="https://thumb.wikimedia.org/wikipedia/commons/thumb/2/26/Cristiano_Ronaldo_Croatia_v_Portugal_2_July_2026-075_%28cropped%29.jpg/960px-Cristiano_Ronaldo_Croatia_v_Portugal_2_July_2026-075_%28cropped%29.jpg" alt="Cristiano Ronaldo" title="Bryan Berlin">
+    <div>
+      <span class="card-name">Cristiano Ronaldo</span>
+      <span class="card-status" style="background:#0d6efd">checked</span>
+    </div>
+  </div>
+  <div class="card-desc">Portuguese association football player (born 1985)</div>
+  <div class="section"><h3>Teams</h3><div class="team">CF Andorinha(19921995)</div><div class="team">C.D. Nacional(19951997)</div><div class="team">Sporting C.P. Youth and Academy(19972002)</div><div class="team">Portugal national under-17 football team(20012002) [appearances: 7, goals: 5]</div><div class="team">Portugal national under-15 football team(20012001) [appearances: 9, goals: 7]</div><div class="team">Sporting CP(20022003) [appearances: 25, goals: 3]</div><div class="team">Portugal national under-21 football team(20022003) [appearances: 10, goals: 3]</div><div class="team">Manchester United F.C.(20032009) [appearances: 196, goals: 84]</div><div class="team">Portugal men&#x27;s national football team(20032026) [appearances: 234, goals: 146]</div><div class="team">Portugal national under-20 football team(20032003) [appearances: 5, goals: 1]</div><div class="team">Portugal Olympic football team(20042004) [appearances: 3, goals: 2]</div><div class="team">Real Madrid Club de Fútbol(20092018) [appearances: 292, goals: 311]</div><div class="team">Juventus FC(20182021-08-26) [appearances: 98, goals: 81]</div><div class="team">Manchester United F.C.(2021-08-272022-11-22) [appearances: 40, goals: 19]</div><div class="team">Al-Nassr(2023-01present) [appearances: 117, goals: 110]</div></div>
+  <div class="section"><h3>Awards</h3><div class="award">Ballon d&#x27;Or (2008)</div><div class="award">FIFA Ballon d&#x27;Or (2013)</div><div class="award">FIFA Ballon d&#x27;Or (2014)</div><div class="award">UEFA Team of the Year (2004)</div><div class="award">PFA Team of the Year (2005)</div><div class="award">Bravo Award (2004)</div><div class="award">Premier League Player of the Month (2006-11)</div><div class="award">Premier League Player of the Month (2006-12)</div><div class="award">PFA Players&#x27; Player of the Year (2006)</div><div class="award">Sir Matt Busby Player of the Year (2006)</div><div class="award">PFA Team of the Year (2006)</div><div class="award">Footballer of the Year in England (2006)</div><div class="award">PFA Young Player of the Year (2006)</div><div class="award">Premier League Player of the Season (2006)</div><div class="award">FWA Footballer of the Year (2006)</div><div class="award">UEFA Club Footballer of the Year (2007)</div><div class="award">Premier League Player of the Season (2007)</div><div class="award">FWA Footballer of the Year (2007)</div><div class="award">Sir Matt Busby Player of the Year (2007)</div><div class="award">PFA Players&#x27; Player of the Year (2007)</div><div class="award">PFA Team of the Year (2007)</div><div class="award">Premier League Golden Boot (2007)</div><div class="award">Footballer of the Year in England (2007)</div><div class="award">UEFA Team of the Year (2007)</div><div class="award">European Golden Shoe (2008)</div><div class="award">PFA Team of the Year (2008)</div><div class="award">Onze d&#x27;Or (2008)</div><div class="award">UEFA Team of the Year (2008)</div><div class="award">FIFA World Player of the Year (2008)</div><div class="award">Premier League Player of the Month (2008-01)</div><div class="award">Premier League Player of the Month (2008-03)</div><div class="award">FIFA Puskás Award (2009)</div><div class="award">UEFA Team of the Year (2009)</div><div class="award">UEFA Team of the Year (2010)</div><div class="award">Pichichi Trophy (2011)</div><div class="award">European Golden Shoe (2011)</div><div class="award">Trofeo Alfredo Di Stéfano (2011)</div><div class="award">UEFA Team of the Year (2011)</div><div class="award">UEFA Team of the Year (2012)</div><div class="award">La Liga Player of the Month (2013-11)</div><div class="award">Best International Athlete ESPY Award (2014)</div><div class="award">Pichichi Trophy (2014)</div><div class="award">UEFA Men&#x27;s Player of the Year Award (2014)</div><div class="award">Commander of the Order of Merit of Portugal</div><div class="award">Grand Officer of the Order of Prince Henry</div><div class="award">Officer of the Order of Prince Henry</div><div class="award">Medal of Merit of the Order of the Immaculate Conception of Vila Viçosa</div><div class="award">UEFA Men&#x27;s Player of the Year Award (2016)</div><div class="award">UEFA Men&#x27;s Player of the Year Award (2017)</div><div class="award">Prémio Arco-íris (2010)</div></div>
+  <div class="section"><h3>Facts</h3><div class="fact">Ronaldo has made the most professional career appearances of any outfield player. <a href="https://en.wikipedia.org/wiki/Cristiano_Ronaldo">[src]</a></div><div class="fact">Ronaldo is the only player to have scored 100 goals with four different clubs. <a href="https://en.wikipedia.org/wiki/Cristiano_Ronaldo">[src]</a></div><div class="fact">Ronaldo is the first player to win the UEFA Champions League five times. <a href="https://en.wikipedia.org/wiki/Cristiano_Ronaldo">[src]</a></div></div>
+  
+  <div class="checked">Checked by claude-sonnet (agent7)</div>
+</div><div class="card">
+  <div class="card-header">
+    <img class="card-photo" src="https://upload.wikimedia.org/wikipedia/commons/5/5e/Pele_con_brasil_%28cropped%29.jpg" alt="Pelé" title="Unknown authorUnknown author">
+    <div>
+      <span class="card-name">Pelé</span>
+      <span class="card-status" style="background:#0d6efd">checked</span>
+    </div>
+  </div>
+  <div class="card-desc">Brazilian footballer (1940–2022)</div>
+  <div class="section"><h3>Teams</h3><div class="team">Bauru Atlético Clube(19531956)</div><div class="team">Santos F.C.(19561974) [appearances: 659, goals: 643]</div><div class="team">Brazil men&#x27;s national football team(19571971) [appearances: 92, goals: 77]</div><div class="team">New York Cosmos(19751977) [appearances: 65, goals: 111]</div></div>
+  <div class="section"><h3>Awards</h3><div class="award">Honorary Knight Commander of the Order of the British Empire (1997)</div><div class="award">Order of Rio Branco (1967)</div><div class="award">honorary citizen of Baltimore (1973-05-30)</div><div class="award">Distinguished Guest of Mexico City (2009)</div><div class="award">Llaves de la Ciudad de Mexico (2009)</div><div class="award">BBC World Sport Star of the Year (1970)</div><div class="award">South American Footballer of the Year (1973)</div><div class="award">Ballon d&#x27;Or Dream Team (2020)</div><div class="award">FWA Tribute Award (2018)</div><div class="award">Laureus Lifetime Achievement Award (2000)</div><div class="award">BBC Sports Personality of the Year Lifetime Achievement Award (2005)</div><div class="award">FIFA Order of Merit (1984)</div><div class="award">FIFA Player of the Century (2000)</div><div class="award">Silver Olympic Order (2016)</div><div class="award">FIFA Presidential Award (2007)</div><div class="award">Knight of the Legion of Honour (1963)</div><div class="award">Marca Leyenda (1997)</div><div class="award">World Cup Golden Ball (1970)</div><div class="award">Officer of the Order of Ouissam Alaouite (1975-04-01)</div></div>
+  <div class="section"><h3>Facts</h3><div class="fact">Pelé is the only player to have won three FIFA World Cup titles. <a href="https://en.wikipedia.org/wiki/Pel%C3%A9">[src]</a></div><div class="fact">He was named Athlete of the Century by the International Olympic Committee in 1999. <a href="https://en.wikipedia.org/wiki/Pel%C3%A9">[src]</a></div><div class="fact">Pelé scored his 1,000th goal in all competitions on 19 November 1969. <a href="https://en.wikipedia.org/wiki/Pel%C3%A9">[src]</a></div><div class="fact">He held the record as Brazil&#x27;s national team&#x27;s top goalscorer for over fifty years. <a href="https://en.wikipedia.org/wiki/Pel%C3%A9">[src]</a></div></div>
+  <div class="flag">Flag: vague_award_dropped: National Order of Merit (1991)</div>
+  <div class="checked">Checked by claude-sonnet (agent7)</div>
+</div><div class="card">
+  <div class="card-header">
+    <img class="card-photo" src="https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0d/20141015_-_PSG-Lyon_-_0662.jpg/960px-20141015_-_PSG-Lyon_-_0662.jpg" alt="Ada Hegerberg" title="Pierre-Yves Beaudouin">
+    <div>
+      <span class="card-name">Ada Hegerberg</span>
+      <span class="card-status" style="background:#0d6efd">checked</span>
+    </div>
+  </div>
+  <div class="card-desc">Norwegian footballer</div>
+  <div class="section"><h3>Teams</h3><div class="team">Kolbotn Fotball(20102011) [appearances: 30, goals: 15]</div><div class="team">Norway women&#x27;s national football team(2011present)</div><div class="team">Kolbotn IL(20112011) [appearances: 20, goals: 12]</div><div class="team">Stabæk Fotball Kvinner(20122012) [appearances: 18, goals: 24]</div><div class="team">1. FFC Turbine Potsdam(20132014) [appearances: 25, goals: 11]</div><div class="team">OL Lyonnes(2014present)</div></div>
+  <div class="section"><h3>Awards</h3><div class="award">Aftenposten Gold Medal (2016)</div><div class="award">Norwegian Sportsperson of the Year (2016)</div><div class="award">UEFA Women&#x27;s Player of the Year Award (2016)</div><div class="award">Ballon d&#x27;Or Féminin (2018)</div><div class="award">BBC Women&#x27;s Footballer of the Year (2017)</div></div>
+  <div class="section"><h3>Facts</h3><div class="fact">She was the first-ever recipient of the Ballon d&#x27;Or Féminin in 2018. <a href="https://en.wikipedia.org/wiki/Ada_Hegerberg">[src]</a></div><div class="fact">Hegerberg holds the record for the most goals in a UEFA Women&#x27;s Champions League season with 15 goals. <a href="https://en.wikipedia.org/wiki/Ada_Hegerberg">[src]</a></div><div class="fact">She ended her five-year exile from the Norwegian national team in March 2022. <a href="https://en.wikipedia.org/wiki/Ada_Hegerberg">[src]</a></div></div>
+  
+  <div class="checked">Checked by claude-sonnet (agent7)</div>
+</div><div class="card">
+  <div class="card-header">
+    <img class="card-photo" src="https://upload.wikimedia.org/wikipedia/commons/5/5d/20160604_AUT_NED_8876_%28cropped%29.jpg" alt="Virgil van Dijk" title="Ailura">
+    <div>
+      <span class="card-name">Virgil van Dijk</span>
+      <span class="card-status" style="background:#0d6efd">checked</span>
+    </div>
+  </div>
+  <div class="card-desc">Dutch association football player (born 1991)</div>
+  <div class="section"><h3>Teams</h3><div class="team">FC Groningen(20112013) [appearances: 62, goals: 7]</div><div class="team">Netherlands national under-19 football team(20112011) [appearances: 1, goals: 0]</div><div class="team">Netherlands national under-21 football team(20112013) [appearances: 3, goals: 0]</div><div class="team">Celtic F.C.(20132015) [appearances: 76, goals: 9]</div><div class="team">Netherlands national association football team(2015present) [appearances: 100, goals: 14]</div><div class="team">Southampton F.C.(20152018) [appearances: 67, goals: 4]</div><div class="team">Liverpool F.C.(2018present) [appearances: 278, goals: 27]</div></div>
+  <div class="section"><h3>Awards</h3><div class="award">UEFA Men&#x27;s Player of the Year Award (2019)</div></div>
+  <div class="section"><h3>Facts</h3><div class="fact">Van Dijk is the only defender to win the UEFA Men&#x27;s Player of the Year Award. <a href="https://en.wikipedia.org/wiki/Virgil_van_Dijk">[src]</a></div><div class="fact">He helped end Liverpool&#x27;s 30-year league title drought by winning the 2019–20 Premier League. <a href="https://en.wikipedia.org/wiki/Virgil_van_Dijk">[src]</a></div><div class="fact">Liverpool signed Van Dijk in January 2018 for £75 million, a then-world-record transfer fee for a defender. <a href="https://en.wikipedia.org/wiki/Virgil_van_Dijk">[src]</a></div></div>
+  
+  <div class="checked">Checked by claude-sonnet (agent7)</div>
+</div><div class="card">
+  <div class="card-header">
+    <img class="card-photo" src="https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a6/Mohamed_Salah_Argentina_v_Egypt_7_July_2026-163_%28cropped%29.jpg/960px-Mohamed_Salah_Argentina_v_Egypt_7_July_2026-163_%28cropped%29.jpg" alt="Mohamed Salah" title="Bryan Berlin">
+    <div>
+      <span class="card-name">Mohamed Salah</span>
+      <span class="card-status" style="background:#0d6efd">checked</span>
+    </div>
+  </div>
+  <div class="card-desc">Egyptian association football player (born 1992)</div>
+  <div class="section"><h3>Teams</h3><div class="team">Al Mokawloon Al Arab SC(20102012) [appearances: 37, goals: 11]</div><div class="team">Egypt men&#x27;s national football team(2011present) [appearances: 115, goals: 67]</div><div class="team">FC Basel(20122014) [appearances: 47, goals: 9]</div><div class="team">Chelsea F.C.(20142015) [appearances: 13, goals: 2]</div><div class="team">ACF Fiorentina(2015-02-022015-06-30) [appearances: 16, goals: 6]</div><div class="team">AS Roma(2015-08-062016) [appearances: 34, goals: 14]</div><div class="team">AS Roma(20162017) [appearances: 31, goals: 15]</div><div class="team">Liverpool F.C.(20172026-06) [appearances: 315, goals: 191]</div><div class="team">Trabzonspor(2026-08-06present) [appearances: 0, goals: 0]</div></div>
+  <div class="section"><h3>Awards</h3><div class="award">Onze d&#x27;Or (2018)</div><div class="award">FIFA Puskás Award (2018)</div><div class="award">The Best FIFA Men&#x27;s Player (2018)</div><div class="award">African Footballer of the Year (2017)</div><div class="award">BBC African Footballer of the Year (2018)</div><div class="award">PFA Players&#x27; Player of the Year (2018)</div><div class="award">Premier League Golden Boot (2018)</div><div class="award">honorary citizen of the Chechen Republic (2018-06-23)</div><div class="award">CAF Team of the Year (2016)</div><div class="award">Premier League Player of the Month (2017-11)</div><div class="award">BBC Goal of the Month (2017-12)</div><div class="award">FWA Footballer of the Year (2018)</div><div class="award">Premier League Player of the Season (2018)</div><div class="award">PFA Team of the Year (2018)</div><div class="award">Premier League Golden Boot (2019)</div><div class="award">Premier League Golden Boot (2022)</div><div class="award">Premier League Golden Boot (2025)</div></div>
+  <div class="section"><h3>Facts</h3><div class="fact">Mohamed Salah is the all-time top foreign goalscorer in the Premier League. <a href="https://en.wikipedia.org/wiki/Mohamed_Salah">[src]</a></div><div class="fact">Salah set a record of 32 goals in a 38-game Premier League season. <a href="https://en.wikipedia.org/wiki/Mohamed_Salah">[src]</a></div><div class="fact">Salah won the PFA Players&#x27; Player of the Year award for a record third time. <a href="https://en.wikipedia.org/wiki/Mohamed_Salah">[src]</a></div></div>
+  <div class="flag">Flag: vague_award_dropped: title of honor (2018)</div><div class="flag">Flag: vague_award_dropped: gold medal (2012)</div><div class="flag">Flag: vague_award_dropped: gold medal (2013)</div><div class="flag">Flag: vague_award_dropped: gold medal (2018)</div><div class="flag">Flag: vague_award_dropped: gold medal (2019)</div><div class="flag">Flag: vague_award_dropped: gold medal (2021)</div><div class="flag">Flag: vague_award_dropped: gold medal (2023)</div><div class="flag">Flag: vague_award_dropped: gold medal (2024)</div><div class="flag">Flag: vague_award_dropped: silver medal (2017)</div><div class="flag">Flag: vague_award_dropped: silver medal (2022)</div><div class="flag">Flag: vague_award_dropped: title of honor (2017)</div><div class="flag">Flag: vague_award_dropped: title of honor (2022)</div><div class="flag">Flag: vague_award_dropped: title of honor (2025)</div><div class="flag">Flag: vague_award_dropped: title of honor (2024)</div>
+  <div class="checked">Checked by claude-sonnet (agent7)</div>
+</div><div class="card">
+  <div class="card-header">
+    <img class="card-photo" src="https://upload.wikimedia.org/wikipedia/commons/7/7c/Johan_Cruyff_in_trainingspak_Nederlands_Elftal_%2C_kop.jpg" alt="Johan Cruyff" title="Nationaal Archief">
+    <div>
+      <span class="card-name">Johan Cruyff</span>
+      <span class="card-status" style="background:#0d6efd">checked</span>
+    </div>
+  </div>
+  <div class="card-desc">Dutch footballer and manager (1947–2016)</div>
+  <div class="section"><h3>Teams</h3><div class="team">AFC Ajax(19641973) [appearances: 240, goals: 190]</div><div class="team">Netherlands national association football team(19661977) [appearances: 48, goals: 33]</div><div class="team">FC Barcelona(19731978) [appearances: 143, goals: 48]</div><div class="team">Catalonia national football team(19731976) [appearances: 2, goals: 0]</div><div class="team">Los Angeles Aztecs(19791979) [appearances: 23, goals: 13]</div><div class="team">Washington Diplomats(19801981) [appearances: 30, goals: 12]</div><div class="team">Levante UD(19811981) [appearances: 10, goals: 2]</div><div class="team">AFC Ajax(19811983) [appearances: 36, goals: 14]</div><div class="team">Feyenoord Rotterdam(19831984) [appearances: 33, goals: 11]</div></div>
+  <div class="section"><h3>Awards</h3><div class="award">Saint George&#x27;s Cross (2006)</div><div class="award">Ballon d&#x27;Or (1971)</div><div class="award">Gold Medal of the City of Barcelona for Cultural, Scientific, Civic or Sports Merit (2016)</div><div class="award">Dutch Footballer of the Year (1968)</div><div class="award">Dutch Sportsman of the year (1973)</div><div class="award">Don Balón Award (1977)</div><div class="award">Knight of the Order of Orange-Nassau</div><div class="award">UEFA President&#x27;s Award (2013)</div></div>
+  <div class="section"><h3>Facts</h3><div class="fact">Johan Cruyff won the Ballon d&#x27;Or three times, in 1971, 1973, and 1974. <a href="https://en.wikipedia.org/wiki/Johan_Cruyff">[src]</a></div><div class="fact">Cruyff was a proponent of the football philosophy known as Total Football. <a href="https://en.wikipedia.org/wiki/Johan_Cruyff">[src]</a></div><div class="fact">Cruyff was voted European Player of the Century in 1999. <a href="https://en.wikipedia.org/wiki/Johan_Cruyff">[src]</a></div></div>
+  
+  <div class="checked">Checked by claude-sonnet (agent7)</div>
+</div><div class="card">
+  <div class="card-header">
+    <img class="card-photo" src="https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7d/George_Weah_in_2019_%28cropped%29_mod-2.jpg/960px-George_Weah_in_2019_%28cropped%29_mod-2.jpg" alt="George Weah" title="File:George Weah in 2019 (cropped).jpg: U.S. Embassy in Monrovia, Liberia derivative work: Boros.i">
+    <div>
+      <span class="card-name">George Weah</span>
+      <span class="card-status" style="background:#0d6efd">checked</span>
+    </div>
+  </div>
+  <div class="card-desc">President of Liberia from 2018 to 2024 (born 1966)</div>
+  <div class="section"><h3>Teams</h3><div class="team">Young Survivors(19811984)</div><div class="team">Bong Range United(19841985)</div><div class="team">Mighty Barrolle(19851986)</div><div class="team">Invincible Eleven(19861987)</div><div class="team">Liberia men&#x27;s national football team(19862003) [appearances: 75, goals: 18]</div><div class="team">Tonnerre Yaoundé(19871988)</div><div class="team">AS Monaco FC(19881992) [appearances: 103, goals: 47]</div><div class="team">Paris Saint-Germain FC(19921995) [appearances: 96, goals: 32]</div><div class="team">AC Milan(19952000) [appearances: 114, goals: 46]</div><div class="team">Chelsea F.C.(20002000) [appearances: 11, goals: 3]</div><div class="team">Manchester City F.C.(20002000) [appearances: 7, goals: 1]</div><div class="team">Olympique de Marseille(20002001) [appearances: 19, goals: 5]</div><div class="team">Al Jazira Club(20012003)</div></div>
+  <div class="section"><h3>Awards</h3><div class="award">Ballon d&#x27;Or</div><div class="award">Arthur Ashe Courage Award</div></div>
+  <div class="section"><h3>Facts</h3><div class="fact">Weah is the first African former professional footballer to become a head of state. <a href="https://en.wikipedia.org/wiki/George_Weah">[src]</a></div><div class="fact">Weah was named FIFA World Player of the Year and won the Ballon d&#x27;Or in 1995, the first player to win these awards while representing an African country internationally. <a href="https://en.wikipedia.org/wiki/George_Weah">[src]</a></div><div class="fact">Weah served as the 25th president of Liberia from 2018 to 2024. <a href="https://en.wikipedia.org/wiki/George_Weah">[src]</a></div></div>
+  
+  <div class="checked">Checked by claude-sonnet (agent7)</div>
+</div><div class="card">
+  <div class="card-header">
+    <img class="card-photo" src="https://upload.wikimedia.org/wikipedia/commons/5/53/Xavi_13981129001173637176666027076571.jpg" alt="Xavi Hernández" title="Mehdi Zare">
+    <div>
+      <span class="card-name">Xavi Hernández</span>
+      <span class="card-status" style="background:#0d6efd">checked</span>
+    </div>
+  </div>
+  <div class="card-desc">Spanish footballer and manager</div>
+  <div class="section"><h3>Teams</h3><div class="team">FC Barcelona Atlètic(19972000) [appearances: 61, goals: 3]</div><div class="team">Spain national under-18 football team(19971998) [appearances: 10, goals: 0]</div><div class="team">Spain national under-17 association football team(19971997) [appearances: 10, goals: 2]</div><div class="team">Catalonia national football team(19982014) [appearances: 12, goals: 2]</div><div class="team">Spain national under-21 association football team(19982001) [appearances: 25, goals: 7]</div><div class="team">FC Barcelona(19982015) [appearances: 505, goals: 58]</div><div class="team">Spain national under-20 football team(19991999) [appearances: 6, goals: 2]</div><div class="team">Spain men&#x27;s national football team(20002014) [appearances: 133, goals: 13]</div><div class="team">Spain national under-23 football team(20002000) [appearances: 6, goals: 2]</div><div class="team">Al Sadd Sports Club(20152019-05) [appearances: 82, goals: 21]</div></div>
+  <div class="section"><h3>Awards</h3><div class="award">Princess of Asturias Award for Sports (2012)</div><div class="award">Knight Grand Cross of the Order of Sports Merit</div><div class="award">Gold Medal of the Royal Order of Sports Merit</div></div>
+  <div class="section"><h3>Facts</h3><div class="fact">He is the all-time Spanish top assist provider in the UEFA Champions League with 30 assists. <a href="https://en.wikipedia.org/wiki/Xavi_(footballer,_born_1980)">[src]</a></div><div class="fact">Xavi made his 767th and final appearance for Barcelona in the 2015 Champions League final. <a href="https://en.wikipedia.org/wiki/Xavi_(footballer,_born_1980)">[src]</a></div><div class="fact">He was the first player to register assists in two separate European Championship finals. <a href="https://en.wikipedia.org/wiki/Xavi_(footballer,_born_1980)">[src]</a></div></div>
+  
+  <div class="checked">Checked by claude-sonnet (agent7)</div>
+</div><div class="card">
+  <div class="card-header">
+    <img class="card-photo" src="https://upload.wikimedia.org/wikipedia/commons/4/48/Argentina_celebrando_copa_%28cropped%29.jpg" alt="Diego Maradona" title="Unknown authorUnknown author">
+    <div>
+      <span class="card-name">Diego Maradona</span>
+      <span class="card-status" style="background:#0d6efd">checked</span>
+    </div>
+  </div>
+  <div class="card-desc">Argentine football player and manager (1960–2020)</div>
+  <div class="section"><h3>Teams</h3><div class="team">Argentinos Juniors(19691976)</div><div class="team">Argentinos Juniors(19761981) [appearances: 166, goals: 116]</div><div class="team">Argentina national under-20 football team(19771979) [appearances: 24, goals: 13]</div><div class="team">Argentina national football team(19771994) [appearances: 91, goals: 34]</div><div class="team">Boca Juniors(19811982) [appearances: 40, goals: 28]</div><div class="team">FC Barcelona(19821984) [appearances: 36, goals: 22]</div><div class="team">SSC Napoli(19841991) [appearances: 188, goals: 81]</div><div class="team">Sevilla FC(19921993) [appearances: 26, goals: 5]</div><div class="team">Newell&#x27;s Old Boys(19931994) [appearances: 5, goals: 0]</div><div class="team">Boca Juniors(19951997) [appearances: 30, goals: 7]</div></div>
+  <div class="section"><h3>Awards</h3><div class="award">World Cup Golden Ball (1986)</div><div class="award">L&#x27;Équipe Champion of Champions (1986)</div><div class="award">FIFA Player of the Century (2000)</div><div class="award">diamond Konex award (1990)</div></div>
+  <div class="section"><h3>Facts</h3><div class="fact">Maradona was named one of the two winners of the FIFA Player of the Century award in 2000, alongside Pelé. <a href="https://en.wikipedia.org/wiki/Diego_Maradona">[src]</a></div><div class="fact">Maradona captained Argentina to victory at the 1986 World Cup, winning the Golden Ball as the tournament&#x27;s best player. <a href="https://en.wikipedia.org/wiki/Diego_Maradona">[src]</a></div><div class="fact">Maradona struggled with drug addiction, receiving a 15-month suspension in 1991 after testing positive for cocaine. <a href="https://en.wikipedia.org/wiki/Diego_Maradona">[src]</a></div></div>
+  
+  <div class="checked">Checked by claude-sonnet (agent7)</div>
+</div><div class="card">
+  <div class="card-header">
+    <img class="card-photo" src="https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f4/Asisat_Oshoala_2019_Champions_League.jpg/960px-Asisat_Oshoala_2019_Champions_League.jpg" alt="Asisat Oshoala" title="Steffen Prößdorf">
+    <div>
+      <span class="card-name">Asisat Oshoala</span>
+      <span class="card-status" style="background:#0d6efd">checked</span>
+    </div>
+  </div>
+  <div class="card-desc">Nigerian association football player</div>
+  <div class="section"><h3>Teams</h3><div class="team">FC Robo(20092013)</div><div class="team">Nigeria women&#x27;s national under-20 football team(20122014) [appearances: 13, goals: 7]</div><div class="team">Rivers Angels F.C.(20132015) [goals: 6]</div><div class="team">Nigeria women&#x27;s national football team(2013present) [appearances: 17, goals: 11]</div><div class="team">Liverpool F.C. Women(20152015) [appearances: 12, goals: 3]</div><div class="team">Arsenal W.F.C.(20162016) [appearances: 11, goals: 2]</div><div class="team">Dalian Quanjian F.C.(20172018) [appearances: 20, goals: 23]</div><div class="team">FC Barcelona Femení(20192024) [appearances: 32, goals: 33]</div><div class="team">Bay FC(2024present)</div></div>
+  <div class="section"><h3>Awards</h3><div class="award">OkayAfrica 100 Women (2018)</div><div class="award">African Women Footballer of the Year (2014)</div><div class="award">Order of the Niger (2014)</div><div class="award">African Women Footballer of the Year (2016)</div><div class="award">African Women Footballer of the Year (2017)</div><div class="award">African Women Footballer of the Year (2019)</div><div class="award">African Women Footballer of the Year (2022)</div><div class="award">World Cup Golden Ball (2014)</div><div class="award">World Cup Golden Boot (2014)</div><div class="award">Pichichi Trophy (2021)</div><div class="award">Ballon d&#x27;Or Féminin (2022)</div></div>
+  <div class="section"><h3>Facts</h3><div class="fact">She has won the African Women&#x27;s Footballer of the Year award a record six times. <a href="https://en.wikipedia.org/wiki/Asisat_Oshoala">[src]</a></div><div class="fact">Oshoala became the first African player to score a goal in a UEFA Women&#x27;s Champions League final in 2019. <a href="https://en.wikipedia.org/wiki/Asisat_Oshoala">[src]</a></div><div class="fact">During her time at Barcelona, Oshoala scored 117 goals in 162 appearances, becoming the club&#x27;s fourth-highest goalscorer. <a href="https://en.wikipedia.org/wiki/Asisat_Oshoala">[src]</a></div></div>
+  <div class="flag">Flag: vague_award_dropped: gold medal (2019)</div><div class="flag">Flag: vague_award_dropped: gold medal (2021)</div><div class="flag">Flag: vague_award_dropped: gold medal (2022)</div><div class="flag">Flag: vague_award_dropped: gold medal (2023)</div><div class="flag">Flag: vague_award_dropped: gold medal (2020)</div><div class="flag">Flag: vague_award_dropped: gold medal (2015)</div><div class="flag">Flag: vague_award_dropped: gold medal (2017)</div><div class="flag">Flag: vague_award_dropped: gold medal (2018)</div><div class="flag">Flag: vague_award_dropped: gold medal (2025)</div><div class="flag">Flag: vague_award_dropped: title of honor (2023)</div><div class="flag">Flag: vague_award_dropped: title of honor (2022)</div><div class="flag">Flag: vague_award_dropped: title of honor (2024)</div>
+  <div class="checked">Checked by claude-sonnet (agent7)</div>
+</div><div class="card">
+  <div class="card-header">
+    <img class="card-photo" src="https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4f/Alisson_Becker_Brazil_V_Morocco_13_June_2026-117_%28cropped%29.jpg/960px-Alisson_Becker_Brazil_V_Morocco_13_June_2026-117_%28cropped%29.jpg" alt="Alisson Becker" title="Bryan Berlin">
+    <div>
+      <span class="card-name">Alisson Becker</span>
+      <span class="card-status" style="background:#0d6efd">checked</span>
+    </div>
+  </div>
+  <div class="card-desc">Brazilian association football player</div>
+  <div class="section"><h3>Teams</h3><div class="team">Brazil national under-17 football team(20092009) [appearances: 3, goals: 0]</div><div class="team">S.C. Internacional(20132016) [appearances: 44, goals: 0]</div><div class="team">Brazil national under-20 football team(20132013) [appearances: 5, goals: 0]</div><div class="team">Brazil men&#x27;s national football team(2015present) [appearances: 83, goals: 0]</div><div class="team">AS Roma(20162018) [appearances: 37, goals: 0]</div><div class="team">Liverpool F.C.(2018present) [appearances: 261, goals: 1]</div></div>
+  <div class="section"><h3>Awards</h3><div class="award">The Best FIFA Goalkeeper (2019)</div></div>
+  <div class="section"><h3>Facts</h3><div class="fact">Liverpool signed Alisson in July 2018 for £66.8 million, the most expensive goalkeeper transfer at that time. <a href="https://en.wikipedia.org/wiki/Alisson_Becker">[src]</a></div><div class="fact">Alisson was appointed as a goodwill ambassador by the World Health Organization in May 2019. <a href="https://en.wikipedia.org/wiki/Alisson_Becker">[src]</a></div><div class="fact">In 2019, Alisson was named The Best FIFA Goalkeeper and received the inaugural Yashin Trophy. <a href="https://en.wikipedia.org/wiki/Alisson_Becker">[src]</a></div></div>
+  
+  <div class="checked">Checked by claude-sonnet (agent7)</div>
+</div><div class="card">
+  <div class="card-header">
+    <img class="card-photo" src="https://upload.wikimedia.org/wikipedia/commons/f/f3/Zinedine_Zidane_by_Tasnim_03.jpg" alt="Zinedine Zidane" title="Hadi Abyar">
+    <div>
+      <span class="card-name">Zinedine Zidane</span>
+      <span class="card-status" style="background:#0d6efd">checked</span>
+    </div>
+  </div>
+  <div class="card-desc">French association football player and coach</div>
+  <div class="section"><h3>Teams</h3><div class="team">France national under-16 association football team(19871988)</div><div class="team">France national under-17 association football team(19881989) [appearances: 4, goals: 1]</div><div class="team">AS Cannes(19891992) [appearances: 61, goals: 6]</div><div class="team">France national under-18 association football team(19891990) [appearances: 6, goals: 0]</div><div class="team">France national under-21 association football team(19901994) [appearances: 20, goals: 3]</div><div class="team">FC Girondins de Bordeaux(19921996) [appearances: 139, goals: 28]</div><div class="team">France men&#x27;s national association football team(19942006) [appearances: 108, goals: 31]</div><div class="team">France B national football team(19951995)</div><div class="team">Juventus FC(19962001) [appearances: 151, goals: 24]</div><div class="team">Real Madrid Club de Fútbol(20012006) [appearances: 155, goals: 37]</div></div>
+  <div class="section"><h3>Awards</h3><div class="award">Officer of the Legion of Honour (2008-12-31)</div><div class="award">World Cup Golden Ball (2006-07-10)</div><div class="award">Ballon d&#x27;Or (1998)</div><div class="award">FIFA World Player of the Year (1998)</div><div class="award">FIFA World Player of the Year (2000)</div><div class="award">FIFA World Player of the Year (2003)</div><div class="award">L&#x27;Équipe Champion of Champions (1998)</div><div class="award">Knight of the Legion of Honour (1998-07-24)</div></div>
+  <div class="section"><h3>Facts</h3><div class="fact">Zidane was named FIFA World Player of the Year in 1998, 2000, and 2003. <a href="https://en.wikipedia.org/wiki/Zinedine_Zidane">[src]</a></div><div class="fact">Zidane scored a left-foot volleyed winner in the 2002 Champions League final. <a href="https://en.wikipedia.org/wiki/Zinedine_Zidane">[src]</a></div><div class="fact">Zidane became the first and only coach to win the Champions League three consecutive times. <a href="https://en.wikipedia.org/wiki/Zinedine_Zidane">[src]</a></div><div class="fact">Zidane was sent off in the 2006 World Cup final for headbutting Marco Materazzi. <a href="https://en.wikipedia.org/wiki/Zinedine_Zidane">[src]</a></div></div>
+  
+  <div class="checked">Checked by claude-sonnet (agent7)</div>
+</div><div class="card">
+  <div class="card-header">
+    <img class="card-photo" src="https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5d/Rodri_France_v_Spain_7.24.26-096.jpg/960px-Rodri_France_v_Spain_7.24.26-096.jpg" alt="Rodri" title="Bryan Berlin">
+    <div>
+      <span class="card-name">Rodri</span>
+      <span class="card-status" style="background:#0d6efd">checked</span>
+    </div>
+  </div>
+  <div class="card-desc">Spanish association football player (born 1996)</div>
+  <div class="section"><h3>Teams</h3><div class="team">CF Rayo Majadahonda(20062007)</div><div class="team">Atlético Madrid Juvenil(20072013)</div><div class="team">Spain national under-16 association football team(20122012) [appearances: 2, goals: 0]</div><div class="team">Villarreal CF Youth(20132015)</div><div class="team">Villarreal CF B(20152015) [appearances: 39, goals: 1]</div><div class="team">Villarreal CF(20152018) [appearances: 63, goals: 1]</div><div class="team">Spain national under-19 football team(20152015) [appearances: 8, goals: 0]</div><div class="team">Spain national under-21 association football team(20172017) [appearances: 6, goals: 1]</div><div class="team">Atlético Madrid(20182019) [appearances: 34, goals: 3]</div><div class="team">Spain men&#x27;s national football team(2018-03-23present) [appearances: 74, goals: 5]</div><div class="team">Manchester City F.C.(20192026-08) [appearances: 196, goals: 23]</div><div class="team">FC Barcelona(2026-08present) [appearances: 7, goals: 0]</div></div>
+  <div class="section"><h3>Awards</h3><div class="award">Ballon d&#x27;Or (2024-10-28)</div></div>
+  <div class="section"><h3>Facts</h3><div class="fact">He is one of only eleven players in history to have won the FIFA World Cup, UEFA Champions League, and Ballon d&#x27;Or. <a href="https://en.wikipedia.org/wiki/Rodri">[src]</a></div><div class="fact">Rodri won the 2024 Ballon d&#x27;Or, becoming the first defensive midfielder since Lothar Matthäus in 1990 to receive the award. <a href="https://en.wikipedia.org/wiki/Rodri">[src]</a></div><div class="fact">Rodri scored the only goal in the 2023 UEFA Champions League final against Inter Milan. <a href="https://en.wikipedia.org/wiki/Rodri">[src]</a></div></div>
+  
+  <div class="checked">Checked by claude-sonnet (agent7)</div>
+</div><div class="card">
+  <div class="card-header">
+    <img class="card-photo" src="https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e9/Lautaro_Martinez_Argentina_v_Spain_19_July_2026-049_%28cropped%29.jpg/960px-Lautaro_Martinez_Argentina_v_Spain_19_July_2026-049_%28cropped%29.jpg" alt="Lautaro Martínez" title="Bryan Berlin">
+    <div>
+      <span class="card-name">Lautaro Martínez</span>
+      <span class="card-status" style="background:#0d6efd">checked</span>
+    </div>
+  </div>
+  <div class="card-desc">Argentine association football player (born 1997)</div>
+  <div class="section"><h3>Teams</h3><div class="team">Racing Club(20152018) [appearances: 48, goals: 22]</div><div class="team">Argentina national under-20 football team(20162017) [appearances: 11, goals: 7]</div><div class="team">Argentina national football team(2018present) [appearances: 87, goals: 42]</div><div class="team">Inter Milan(2018present) [appearances: 272, goals: 136]</div></div>
+  
+  <div class="section"><h3>Facts</h3><div class="fact">Martínez became the first player in Serie A history to score 4 goals as a substitute. <a href="https://en.wikipedia.org/wiki/Lautaro_Mart%C3%ADnez">[src]</a></div><div class="fact">Martínez was Serie A&#x27;s top scorer in the 2023–24 and 2025–26 seasons. <a href="https://en.wikipedia.org/wiki/Lautaro_Mart%C3%ADnez">[src]</a></div><div class="fact">Martínez won the Golden Boot as top scorer of the 2024 Copa América and scored the winner in the final. <a href="https://en.wikipedia.org/wiki/Lautaro_Mart%C3%ADnez">[src]</a></div></div>
+  
+  <div class="checked">Checked by claude-sonnet (agent7)</div>
+</div><div class="card">
+  <div class="card-header">
+    <img class="card-photo" src="https://thumb.wikimedia.org/wikipedia/commons/thumb/9/95/Kylian_Mbappe_France_v_Senegal_16_June_2026-391_%28cropped%29.jpg/960px-Kylian_Mbappe_France_v_Senegal_16_June_2026-391_%28cropped%29.jpg" alt="Kylian Mbappé" title="Bryan Berlin">
+    <div>
+      <span class="card-name">Kylian Mbappé</span>
+      <span class="card-status" style="background:#0d6efd">checked</span>
+    </div>
+  </div>
+  <div class="card-desc">French footballer (born 1998)</div>
+  <div class="section"><h3>Teams</h3><div class="team">France national under-17 association football team(20142014) [appearances: 2, goals: 0]</div><div class="team">AS Monaco FC II(20152016) [appearances: 12, goals: 4]</div><div class="team">AS Monaco FC(20152018) [appearances: 41, goals: 16]</div><div class="team">France national under-19 association football team(20162016) [appearances: 11, goals: 7]</div><div class="team">Paris Saint-Germain FC(20172018) [appearances: 27, goals: 13]</div><div class="team">France men&#x27;s national association football team(2017present) [appearances: 107, goals: 67]</div><div class="team">Paris Saint-Germain FC(20182024) [appearances: 178, goals: 162]</div><div class="team">Real Madrid Club de Fútbol(2024present) [appearances: 79, goals: 70]</div></div>
+  <div class="section"><h3>Awards</h3><div class="award">Knight of the Legion of Honour (2018-12-31)</div><div class="award">Golden Boy (2017)</div><div class="award">Kopa Trophy</div><div class="award">European Golden Shoe</div></div>
+  <div class="section"><h3>Facts</h3><div class="fact">Mbappé is the all-time top goalscorer for both Paris Saint-Germain and the France national team. <a href="https://en.wikipedia.org/wiki/Kylian_Mbapp%C3%A9">[src]</a></div><div class="fact">Mbappé is the highest goalscorer in FIFA World Cup history. <a href="https://en.wikipedia.org/wiki/Kylian_Mbapp%C3%A9">[src]</a></div><div class="fact">He became the first player to win the FIFA World Cup Golden Boot twice. <a href="https://en.wikipedia.org/wiki/Kylian_Mbapp%C3%A9">[src]</a></div></div>
+  <div class="flag">Flag: vague_award_dropped: Best Young Player Award (2018-07-15)</div>
+  <div class="checked">Checked by claude-sonnet (agent7)</div>
+</div><div class="card">
+  <div class="card-header">
+    <img class="card-photo" src="https://thumb.wikimedia.org/wikipedia/commons/thumb/8/88/Mia_Hamm_2010_cropped.jpg/960px-Mia_Hamm_2010_cropped.jpg" alt="Mia Hamm" title="Rob Poetsch on Flickr; cropped by Blackcat">
+    <div>
+      <span class="card-name">Mia Hamm</span>
+      <span class="card-status" style="background:#0d6efd">checked</span>
+    </div>
+  </div>
+  <div class="card-desc">American soccer player</div>
+  <div class="section"><h3>Teams</h3><div class="team">United States women&#x27;s national soccer team(19872004) [appearances: 275, goals: 158]</div><div class="team">Washington Freedom(20012003) [appearances: 49, goals: 25]</div><div class="team">magicJack(20012003) [appearances: 49, goals: 25]</div><div class="team">North Carolina Tar Heels women&#x27;s soccer</div></div>
+  <div class="section"><h3>Awards</h3><div class="award">Honda Sports Award for Soccer (1994)</div><div class="award">National Women&#x27;s Hall of Fame (2022)</div></div>
+  <div class="section"><h3>Facts</h3><div class="fact">As of March 2026, Hamm ranks third on the list of most international goals scored by players of any gender. <a href="https://en.wikipedia.org/wiki/Mia_Hamm">[src]</a></div><div class="fact">Hamm was the first woman inducted into the World Football Hall of Fame. <a href="https://en.wikipedia.org/wiki/Mia_Hamm">[src]</a></div><div class="fact">Hamm scored her 158th international goal, setting the record for most international goals scored by a player of any gender at the time. <a href="https://en.wikipedia.org/wiki/Mia_Hamm">[src]</a></div></div>
+  
+  <div class="checked">Checked by claude-sonnet (agent7)</div>
+</div><div class="card">
+  <div class="card-header">
+    <img class="card-photo" src="https://thumb.wikimedia.org/wikipedia/commons/thumb/7/71/Christian_Pulisic_USMNT_v_Belgium_Mar_28_2026-73_%28cropped%29.jpg/960px-Christian_Pulisic_USMNT_v_Belgium_Mar_28_2026-73_%28cropped%29.jpg" alt="Christian Pulisic" title="Bryan Berlin">
+    <div>
+      <span class="card-name">Christian Pulisic</span>
+      <span class="card-status" style="background:#0d6efd">checked</span>
+    </div>
+  </div>
+  <div class="card-desc">American soccer player (born 1998)</div>
+  <div class="section"><h3>Teams</h3><div class="team">United States men&#x27;s national under-17 association football team(20132015) [appearances: 34, goals: 20]</div><div class="team">United States men&#x27;s national soccer team(2016present) [appearances: 90, goals: 33]</div><div class="team">Borussia Dortmund(20162019-01-02) [appearances: 81, goals: 10]</div><div class="team">Chelsea F.C.(2019-01-022023-07-11) [appearances: 98, goals: 20]</div><div class="team">Borussia Dortmund(2019-01-032019-06-30) [appearances: 9, goals: 3]</div><div class="team">AC Milan(2023-07-12present) [appearances: 103, goals: 32]</div></div>
+  
+  <div class="section"><h3>Facts</h3><div class="fact">He became the youngest player ever to captain the United States national team at age 20. <a href="https://en.wikipedia.org/wiki/Christian_Pulisic">[src]</a></div><div class="fact">Pulisic shares with Landon Donovan the record of four U.S. Player of the Year awards. <a href="https://en.wikipedia.org/wiki/Christian_Pulisic">[src]</a></div><div class="fact">Pulisic became the first American to play in a UEFA Champions League final. <a href="https://en.wikipedia.org/wiki/Christian_Pulisic">[src]</a></div></div>
+  
+  <div class="checked">Checked by claude-sonnet (agent7)</div>
+</div><div class="card">
+  <div class="card-header">
+    <img class="card-photo" src="https://upload.wikimedia.org/wikipedia/commons/6/67/NC_Courage_vs_Orlando_Pride_%28Jun_2024%29_073_%28cropped%29.jpg" alt="Marta" title="Hameltion">
+    <div>
+      <span class="card-name">Marta</span>
+      <span class="card-status" style="background:#0d6efd">checked</span>
+    </div>
+  </div>
+  <div class="card-desc">Brazilian footballer (born 1986)</div>
+  <div class="section"><h3>Teams</h3><div class="team">CR Vasco da Gama(20002002) [appearances: 16, goals: 4]</div><div class="team">Santa Cruz Futebol Clube(20022004) [appearances: 38, goals: 16]</div><div class="team">Brazil women&#x27;s national football team(20022024)</div><div class="team">Umeå IK(20042008) [appearances: 103, goals: 111]</div><div class="team">Los Angeles Sol(20092009) [appearances: 19, goals: 10]</div><div class="team">Santos FC(20092010) [appearances: 14, goals: 26]</div><div class="team">Santos FC(20092009) [appearances: 14, goals: 26]</div><div class="team">FC Gold Pride(20102010) [appearances: 24, goals: 19]</div><div class="team">Santos FC(20112011) [appearances: 12, goals: 13]</div><div class="team">Western New York Flash(20112011) [appearances: 14, goals: 10]</div><div class="team">Tyresö FF(20122014) [appearances: 35, goals: 24]</div><div class="team">FC Rosengård(20142017)</div><div class="team">Orlando Pride(2017-04-07present)</div><div class="team">Umeå IK</div><div class="team">Santos F.C.</div></div>
+  
+  <div class="section"><h3>Facts</h3><div class="fact">She holds the record for the most career goals in the Women&#x27;s World Cup with 17 goals. <a href="https://en.wikipedia.org/wiki/Marta_(footballer)">[src]</a></div><div class="fact">Marta is the first footballer of any gender to score at five World Cups and at five consecutive Olympic Games. <a href="https://en.wikipedia.org/wiki/Marta_(footballer)">[src]</a></div><div class="fact">She was appointed by the Secretary-General of the United Nations as a Sustainable Development Goals advocate in 2019. <a href="https://en.wikipedia.org/wiki/Marta_(footballer)">[src]</a></div><div class="fact">Marta is nicknamed &#x27;Rainha&#x27;, which means &#x27;Queen&#x27;, in Brazil. <a href="https://en.wikipedia.org/wiki/Marta_(footballer)">[src]</a></div></div>
+  
+  <div class="checked">Checked by claude-sonnet (agent7)</div>
+</div><div class="card">
+  <div class="card-header">
+    <img class="card-photo" src="https://upload.wikimedia.org/wikipedia/commons/9/9a/Homare_Sawa_in_2011.JPG" alt="Homare Sawa" title="The original uploader was Thewomensgame at English Wikipedia.">
+    <div>
+      <span class="card-name">Homare Sawa</span>
+      <span class="card-status" style="background:#0d6efd">checked</span>
+    </div>
+  </div>
+  <div class="card-desc">Japanese footballer (born 1978)</div>
+  <div class="section"><h3>Teams</h3><div class="team">Nippon TV Tokyo Verdy Beleza(19911998) [appearances: 136, goals: 79]</div><div class="team">Japan women&#x27;s national football team(19932015) [appearances: 204, goals: 83]</div><div class="team">Denver Diamonds(19992000)</div><div class="team">Atlanta Beat(20012003) [appearances: 55, goals: 13]</div><div class="team">Nippon TV Tokyo Verdy Beleza(20042010) [appearances: 85, goals: 47]</div><div class="team">Washington Freedom(20092010) [appearances: 41, goals: 6]</div><div class="team">INAC Kobe Leonessa(20112015) [appearances: 94, goals: 12]</div></div>
+  <div class="section"><h3>Awards</h3><div class="award">Kikuchi Kan Prize (2011)</div></div>
+  <div class="section"><h3>Facts</h3><div class="fact">Homare Sawa was the first Asian person of any gender to receive a major year-end individual football award. <a href="https://en.wikipedia.org/wiki/Homare_Sawa">[src]</a></div><div class="fact">Sawa holds the record for the most appearances and goals for the Japan national team. <a href="https://en.wikipedia.org/wiki/Homare_Sawa">[src]</a></div><div class="fact">Sawa made her club debut in 1991 at the age of 12. <a href="https://en.wikipedia.org/wiki/Homare_Sawa">[src]</a></div></div>
+  
+  <div class="checked">Checked by claude-sonnet (agent7)</div>
+</div><div class="card">
+  <div class="card-header">
+    <img class="card-photo" src="https://upload.wikimedia.org/wikipedia/commons/6/62/Abby_Wambach_at_White_House_01.jpg" alt="Abby Wambach" title="White House">
+    <div>
+      <span class="card-name">Abby Wambach</span>
+      <span class="card-status" style="background:#0d6efd">checked</span>
+    </div>
+  </div>
+  <div class="card-desc">American soccer player (born 1980)</div>
+  <div class="section"><h3>Teams</h3><div class="team">United States women&#x27;s national soccer team(20012015) [appearances: 255, goals: 184]</div><div class="team">Washington Freedom(20022003) [appearances: 37, goals: 23]</div><div class="team">magicJack(20022004)</div><div class="team">Washington Freedom(20092010) [appearances: 39, goals: 21]</div><div class="team">magicJack(20112011) [appearances: 11, goals: 9]</div><div class="team">Western New York Flash(20132014) [appearances: 29, goals: 17]</div><div class="team">Seattle Reign FC(20152015) [appearances: 0, goals: 0]</div><div class="team">Florida Gators women&#x27;s soccer</div></div>
+  <div class="section"><h3>Awards</h3><div class="award">National Women&#x27;s Soccer League Best XI (2013)</div><div class="award">National Women&#x27;s Soccer League Player of the Week (2013)</div><div class="award">Associated Press Athlete of the Year (2011)</div></div>
+  <div class="section"><h3>Facts</h3><div class="fact">Wambach scored 184 international goals. <a href="https://en.wikipedia.org/wiki/Abby_Wambach">[src]</a></div><div class="fact">Wambach won the FIFA Women&#x27;s World Cup with the U.S. team in 2015. <a href="https://en.wikipedia.org/wiki/Abby_Wambach">[src]</a></div><div class="fact">She is a six-time winner of the U.S. Soccer Athlete of the Year award. <a href="https://en.wikipedia.org/wiki/Abby_Wambach">[src]</a></div><div class="fact">Wambach is known for scoring goals using diving headers. <a href="https://en.wikipedia.org/wiki/Abby_Wambach">[src]</a></div></div>
+  <div class="flag">Flag: vague_award_dropped: 2015 FIFA Women&#x27;s World Cup</div>
+  <div class="checked">Checked by claude-sonnet (agent7)</div>
+</div><div class="card">
+  <div class="card-header">
+    <img class="card-photo" src="https://thumb.wikimedia.org/wikipedia/commons/thumb/6/68/Lewes_FC_Women_1_Manchester_Utd_Women_3_FAC_QF_19_03_2023-1715_%2852759744281%29.jpg/960px-Lewes_FC_Women_1_Manchester_Utd_Women_3_FAC_QF_19_03_2023-1715_%2852759744281%29.jpg" alt="Mary Earps" title="James Boyes from UK">
+    <div>
+      <span class="card-name">Mary Earps</span>
+      <span class="card-status" style="background:#0d6efd">checked</span>
+    </div>
+  </div>
+  <div class="card-desc">English footballer (born 1993)</div>
+  <div class="section"><h3>Teams</h3><div class="team">Leicester City F.C.(20092010)</div><div class="team">Nottingham Forest Women F.C.(20102011)</div><div class="team">Doncaster Rovers Belles L.F.C.(20112012)</div><div class="team">Birmingham City F.C.(20132014)</div><div class="team">Bristol City W.F.C.(20142015)</div><div class="team">Reading F.C.(20162018)</div><div class="team">VfL Wolfsburg(20182019)</div><div class="team">Manchester United W.F.C.(20192024)</div></div>
+  
+  <div class="section"><h3>Facts</h3><div class="fact">She received the Golden Glove award for best goalkeeper of the 2023 FIFA Women&#x27;s World Cup. <a href="https://en.wikipedia.org/wiki/Mary_Earps">[src]</a></div><div class="fact">Earps kept 14 league clean sheets during the 2022–23 Women&#x27;s Super League season, setting a new WSL record. <a href="https://en.wikipedia.org/wiki/Mary_Earps">[src]</a></div><div class="fact">She was appointed Member of the Order of the British Empire (MBE) in the 2024 New Year Honours. <a href="https://en.wikipedia.org/wiki/Mary_Earps">[src]</a></div></div>
+  <div class="flag">Flag: no_club_stats</div>
+  <div class="checked">Checked by claude-sonnet (agent7)</div>
+</div><div class="card">
+  <div class="card-header">
+    <img class="card-photo" src="https://upload.wikimedia.org/wikipedia/commons/3/34/Victor-osimhen-nigeria-2024-3-4.jpg" alt="Victor Osimhen" title="Fédération Guinéenne Football">
+    <div>
+      <span class="card-name">Victor Osimhen</span>
+      <span class="card-status" style="background:#0d6efd">checked</span>
+    </div>
+  </div>
+  <div class="card-desc">Nigerian footballer (born 1998)</div>
+  <div class="section"><h3>Teams</h3><div class="team">Nigeria men&#x27;s national football team(2017present) [appearances: 51, goals: 35]</div><div class="team">VfL Wolfsburg(20172019) [appearances: 14, goals: 0]</div><div class="team">Royal Charleroi S.C.(20182019) [appearances: 25, goals: 12]</div><div class="team">Lille OSC(20192020) [appearances: 27, goals: 13]</div><div class="team">SSC Napoli(2020-09-012025-07-31) [appearances: 108, goals: 65]</div><div class="team">Galatasaray S.K.(2024-09-022025-06-30) [appearances: 30, goals: 26]</div><div class="team">Galatasaray S.K.(2025-07-31present) [appearances: 24, goals: 19]</div></div>
+  <div class="section"><h3>Awards</h3><div class="award">African Footballer of the Year (2022)</div><div class="award">World Cup Golden Boot (2015)</div></div>
+  <div class="section"><h3>Facts</h3><div class="fact">Osimhen finished a season as Serie A&#x27;s top scorer with 26 goals, a record high for an African player. <a href="https://en.wikipedia.org/wiki/Victor_Osimhen">[src]</a></div><div class="fact">Osimhen became the first Nigerian to finish in the top ten of the Ballon d&#x27;Or award. <a href="https://en.wikipedia.org/wiki/Victor_Osimhen">[src]</a></div><div class="fact">Osimhen was named African Footballer of the Year at the 2023 CAF Awards, the first Nigerian to receive the honour since Nwankwo Kanu in 1999. <a href="https://en.wikipedia.org/wiki/Victor_Osimhen">[src]</a></div></div>
+  <div class="flag">Flag: vague_award_dropped: gold medal (2022)</div><div class="flag">Flag: vague_award_dropped: gold medal (2019)</div><div class="flag">Flag: vague_award_dropped: gold medal (2024)</div><div class="flag">Flag: vague_award_dropped: gold medal (2015)</div><div class="flag">Flag: vague_award_dropped: silver medal (2023)</div><div class="flag">Flag: vague_award_dropped: bronze medal (2019)</div><div class="flag">Flag: vague_award_dropped: bronze medal (2025)</div><div class="flag">Flag: vague_award_dropped: title of honor</div><div class="flag">Flag: vague_award_dropped: title of honor (2015)</div><div class="flag">Flag: vague_award_dropped: title of honor (2023)</div><div class="flag">Flag: vague_award_dropped: title of honor (2022)</div><div class="flag">Flag: vague_award_dropped: title of honor (2024)</div>
+  <div class="checked">Checked by claude-sonnet (agent7)</div>
+</div><div class="card">
+  <div class="card-header">
+    <img class="card-photo" src="https://upload.wikimedia.org/wikipedia/commons/b/b5/Christine_Sinclair_2016_%283x4_cropped%29.jpg" alt="Christine Sinclair" title="Robin Glover">
+    <div>
+      <span class="card-name">Christine Sinclair</span>
+      <span class="card-status" style="background:#0d6efd">checked</span>
+    </div>
+  </div>
+  <div class="card-desc">Canadian association football player</div>
+  <div class="section"><h3>Teams</h3><div class="team">Canada women&#x27;s national soccer team(20002023) [appearances: 319, goals: 190]</div><div class="team">Portland Pilots women&#x27;s soccer(20012005) [appearances: 94, goals: 110]</div><div class="team">Vancouver Whitecaps(20012002) [appearances: 10, goals: 9]</div><div class="team">Canada women&#x27;s national under-20 soccer team(20012002) [appearances: 19, goals: 27]</div><div class="team">Vancouver Whitecaps(20062008) [appearances: 21, goals: 10]</div><div class="team">FC Gold Pride(20092010) [appearances: 40, goals: 16]</div><div class="team">Western New York Flash(20112012) [appearances: 15, goals: 10]</div><div class="team">Portland Thorns FC(2013-01-112024) [appearances: 218, goals: 75]</div></div>
+  <div class="section"><h3>Awards</h3><div class="award">National Women&#x27;s Soccer League Player of the Month (2013-04)</div><div class="award">Canada&#x27;s Walk of Fame (2013)</div><div class="award">Bobbie Rosenfeld Award</div><div class="award">Honda Sports Award for Soccer (2006)</div><div class="award">Officer of the Order of Canada</div></div>
+  <div class="section"><h3>Facts</h3><div class="fact">Christine Sinclair is the world&#x27;s all-time leader for international goals scored by men or women, with 190 goals. <a href="https://en.wikipedia.org/wiki/Christine_Sinclair">[src]</a></div><div class="fact">She is one of four players to score at five FIFA Women&#x27;s World Cup editions. <a href="https://en.wikipedia.org/wiki/Christine_Sinclair">[src]</a></div><div class="fact">She was the first soccer player to receive the Lou Marsh Trophy as Canada&#x27;s athlete of the year. <a href="https://en.wikipedia.org/wiki/Christine_Sinclair">[src]</a></div></div>
+  
+  <div class="checked">Checked by claude-sonnet (agent7)</div>
+</div><div class="card">
+  <div class="card-header">
+    <img class="card-photo" src="https://thumb.wikimedia.org/wikipedia/commons/thumb/5/56/Achraf_Hakimi_Morocco_v_Norway_7_June_2026-16.jpg/960px-Achraf_Hakimi_Morocco_v_Norway_7_June_2026-16.jpg" alt="Achraf Hakimi" title="Bryan Berlin">
+    <div>
+      <span class="card-name">Achraf Hakimi</span>
+      <span class="card-status" style="background:#0d6efd">checked</span>
+    </div>
+  </div>
+  <div class="card-desc">Moroccan-Spanish footballer (born 1998)</div>
+  <div class="section"><h3>Teams</h3><div class="team">Real Madrid Castilla(20162017) [appearances: 28, goals: 1]</div><div class="team">Morocco national under-21 football team(2016-062024) [appearances: 8, goals: 2]</div><div class="team">Morocco men&#x27;s national football team(2016-10present) [appearances: 102, goals: 12]</div><div class="team">Real Madrid Club de Fútbol(20172020) [appearances: 9, goals: 2]</div><div class="team">Borussia Dortmund(20182020) [appearances: 54, goals: 7]</div><div class="team">Inter Milan(20202021) [appearances: 37, goals: 7]</div><div class="team">Paris Saint-Germain FC(2021present) [appearances: 133, goals: 19]</div></div>
+  <div class="section"><h3>Awards</h3><div class="award">Officer of the Order of the Throne (2022-12-20)</div></div>
+  <div class="section"><h3>Facts</h3><div class="fact">Hakimi became the most decorated African footballer in history by surpassing the trophy totals of Samuel Eto&#x27;o and Yaya Touré. <a href="https://en.wikipedia.org/wiki/Achraf_Hakimi">[src]</a></div><div class="fact">In 2026, Hakimi became the first Moroccan player to win the African Player of the Year award twice. <a href="https://en.wikipedia.org/wiki/Achraf_Hakimi">[src]</a></div><div class="fact">Hakimi holds the record for the most World Cup appearances by an African player. <a href="https://en.wikipedia.org/wiki/Achraf_Hakimi">[src]</a></div></div>
+  
+  <div class="checked">Checked by claude-sonnet (agent7)</div>
+</div><div class="card">
+  <div class="card-header">
+    <img class="card-photo" src="https://thumb.wikimedia.org/wikipedia/commons/thumb/e/ea/Takefusa_Kubo.jpg/960px-Takefusa_Kubo.jpg" alt="Takefusa Kubo" title="Ali Mohammed Mahdi">
+    <div>
+      <span class="card-name">Takefusa Kubo</span>
+      <span class="card-status" style="background:#0d6efd">checked</span>
+    </div>
+  </div>
+  <div class="card-desc">Japanese association football player</div>
+  <div class="section"><h3>Teams</h3><div class="team">FC Tokyo(20162019) [appearances: 19, goals: 4]</div><div class="team">Yokohama F. Marinos(2018-08-152019-01-31) [appearances: 5, goals: 1]</div><div class="team">Japan men&#x27;s national football team(2019present) [appearances: 54, goals: 7]</div><div class="team">Real Madrid Club de Fútbol(2019-07-012022-07-19) [appearances: 0, goals: 0]</div><div class="team">RCD Mallorca(2019-08-222020-07-20) [appearances: 35, goals: 4]</div><div class="team">Villarreal CF(2020-08-102021-01-07) [appearances: 13, goals: 0]</div><div class="team">Getafe CF(2021-01-082021-06-30) [appearances: 18, goals: 1]</div><div class="team">RCD Mallorca(2021-08-112022-06-30) [appearances: 28, goals: 1]</div><div class="team">Real Sociedad(2022-07-19present) [appearances: 130, goals: 23]</div></div>
+  
+  <div class="section"><h3>Facts</h3><div class="fact">In the 2012–13 season, Kubo was top goalscorer in his league with 74 goals in 30 games. <a href="https://en.wikipedia.org/wiki/Takefusa_Kubo">[src]</a></div><div class="fact">In July 2022, Kubo became the first Japanese player to sign with Real Sociedad. <a href="https://en.wikipedia.org/wiki/Takefusa_Kubo">[src]</a></div><div class="fact">Kubo became the youngest Japanese player to play a match in Europe&#x27;s top four leagues, at 18 years, 2 months and 28 days. <a href="https://en.wikipedia.org/wiki/Takefusa_Kubo">[src]</a></div></div>
+  
+  <div class="checked">Checked by claude-sonnet (agent7)</div>
+</div><div class="card">
+  <div class="card-header">
+    <img class="card-photo" src="https://upload.wikimedia.org/wikipedia/commons/a/a3/25th_Laureus_World_Sports_Awards_-_Red_Carpet_-_Aitana_Bonmat%C3%AD_-_240422_193345-2_%28cropped%29.jpg" alt="Aitana Bonmatí" title="Barcex">
+    <div>
+      <span class="card-name">Aitana Bonmatí</span>
+      <span class="card-status" style="background:#0d6efd">checked</span>
+    </div>
+  </div>
+  <div class="card-desc">Spanish football player</div>
+  <div class="section"><h3>Teams</h3><div class="team">Club Deportiu Ribes(20052009)</div><div class="team">CF Cubelles(20102012)</div><div class="team">FC Barcelona(20122014)</div><div class="team">Spain women&#x27;s national under-17 association football team(20132015) [appearances: 17, goals: 4]</div><div class="team">FC Barcelona B(20142016)</div><div class="team">Spain women&#x27;s national under-19 association football team(20152017) [appearances: 16, goals: 6]</div><div class="team">FC Barcelona Femení(2016present) [appearances: 168, goals: 52]</div><div class="team">Catalonia women&#x27;s national football team(2016present) [appearances: 2, goals: 1]</div><div class="team">Spain women&#x27;s national under-20 association football team(20162018) [appearances: 9, goals: 2]</div><div class="team">Spain women&#x27;s national association football team(2017present) [appearances: 54, goals: 19]</div></div>
+  <div class="section"><h3>Awards</h3><div class="award">UEFA Women&#x27;s Player of the Year Award (2023)</div><div class="award">Ballon d&#x27;Or Féminin (2023)</div><div class="award">BBC 100 Women (2023)</div><div class="award">The Best FIFA Women&#x27;s Player (2023)</div><div class="award">Catalan Sportsman/Sportswoman of the Year (2023)</div><div class="award">Laureus World Sports Award for Sportswoman of the Year (2024)</div><div class="award">Ballon d&#x27;Or (2024)</div><div class="award">Saint George&#x27;s Cross (2024)</div><div class="award">Most influential women in Catalonia (2025)</div><div class="award">Ballon d&#x27;Or Féminin (2025)</div><div class="award">Joan B. Cendrós International Award (2023)</div></div>
+  <div class="section"><h3>Facts</h3><div class="fact">Bonmatí is the first player to win the Ballon d&#x27;Or Féminin three times, and three times in a row (2023–2025). <a href="https://en.wikipedia.org/wiki/Aitana_Bonmat%C3%AD">[src]</a></div><div class="fact">Bonmatí had the most decorated season of any footballer ever during the 2022–23 campaign. <a href="https://en.wikipedia.org/wiki/Aitana_Bonmat%C3%AD">[src]</a></div><div class="fact">She was the first footballer to win the Laureus World Sports Award for Sportswoman of the Year. <a href="https://en.wikipedia.org/wiki/Aitana_Bonmat%C3%AD">[src]</a></div></div>
+  <div class="flag">Flag: vague_award_renamed: List of most influential women in Catalonia (2025) -&gt; Most influential women in Catalonia</div>
+  <div class="checked">Checked by claude-sonnet (agent7)</div>
+</div><div class="card">
+  <div class="card-header">
+    <img class="card-photo" src="https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f0/Erling_Braut_Haaland_Norway.jpg/960px-Erling_Braut_Haaland_Norway.jpg" alt="Erling Haaland" title="Jahrenvisuals">
+    <div>
+      <span class="card-name">Erling Haaland</span>
+      <span class="card-status" style="background:#0d6efd">checked</span>
+    </div>
+  </div>
+  <div class="card-desc">Norwegian footballer (born 2000)</div>
+  <div class="section"><h3>Teams</h3><div class="team">Bryne FK(20162017) [appearances: 16, goals: 0]</div><div class="team">Molde FK(20172019) [appearances: 39, goals: 14]</div><div class="team">Norway national under-21 association football team(2018-09-112018-10-16) [appearances: 3, goals: 0]</div><div class="team">FC Red Bull Salzburg(20192020) [appearances: 16, goals: 17]</div><div class="team">Norway national under-20 association football team(2019-03-232019-05-30) [appearances: 5, goals: 11]</div><div class="team">Norway men&#x27;s national association football team(2019-09-05present) [appearances: 59, goals: 65]</div><div class="team">Borussia Dortmund(20202022) [appearances: 67, goals: 62]</div><div class="team">Manchester City F.C.(2022present) [appearances: 138, goals: 118]</div></div>
+  <div class="section"><h3>Awards</h3><div class="award">Kniksen&#x27;s Honorary Award (2020)</div><div class="award">Golden Boy (2020)</div><div class="award">Aftenposten Gold Medal (2020)</div><div class="award">DFB-Pokal</div><div class="award">Norwegian Sportsperson of the Year (2020)</div><div class="award">Golden Boy</div><div class="award">FWA Footballer of the Year (2023)</div><div class="award">BBC Sports Personality of the Year Award (2023)</div><div class="award">Gullballen (2023)</div><div class="award">Onze d&#x27;Or</div><div class="award">Norwegian Sportsperson of the Year (2025)</div><div class="award">European Golden Shoe</div></div>
+  <div class="section"><h3>Facts</h3><div class="fact">Haaland is the only player to win the awards for Premier League Young Player and Player of the Season in the same season. <a href="https://en.wikipedia.org/wiki/Erling_Haaland">[src]</a></div><div class="fact">Haaland is Norway&#x27;s all-time top goalscorer. <a href="https://en.wikipedia.org/wiki/Erling_Haaland">[src]</a></div><div class="fact">Haaland scored a record nine goals in a single match at the 2019 FIFA U-20 World Cup. <a href="https://en.wikipedia.org/wiki/Erling_Haaland">[src]</a></div></div>
+  <div class="flag">Flag: vague_award_dropped: FIFPRO</div>
+  <div class="checked">Checked by claude-sonnet (agent7)</div>
+</div><div class="card">
+  <div class="card-header">
+    <img class="card-photo" src="https://thumb.wikimedia.org/wikipedia/commons/thumb/1/10/Vin%C3%ADcius_J%C3%BAnior_Brazil_V_Morocco_13_June_2026-207_%28cropped%29.jpg/960px-Vin%C3%ADcius_J%C3%BAnior_Brazil_V_Morocco_13_June_2026-207_%28cropped%29.jpg" alt="Vinícius Júnior" title="Bryan Berlin">
+    <div>
+      <span class="card-name">Vinícius Júnior</span>
+      <span class="card-status" style="background:#0d6efd">checked</span>
+    </div>
+  </div>
+  <div class="card-desc">Brazilian association football player (born 2000)</div>
+  <div class="section"><h3>Teams</h3><div class="team">Brazil national under-15 football team(20152016) [appearances: 10, goals: 7]</div><div class="team">Brazil national under-17 football team(20162017) [appearances: 19, goals: 17]</div><div class="team">Clube de Regatas do Flamengo(20172018) [appearances: 50, goals: 11]</div><div class="team">Real Madrid Club de Fútbol(2018present) [appearances: 250, goals: 78]</div><div class="team">Real Madrid Castilla(20182018) [appearances: 5, goals: 4]</div><div class="team">Brazil national under-20 football team(20182019) [appearances: 4, goals: 0]</div><div class="team">Brazil men&#x27;s national football team(2019present) [appearances: 57, goals: 14]</div></div>
+  
+  <div class="section"><h3>Facts</h3><div class="fact">Vinícius Júnior was named The Best FIFA Men&#x27;s Player in 2024. <a href="https://en.wikipedia.org/wiki/Vin%C3%ADcius_J%C3%BAnior">[src]</a></div><div class="fact">Vinícius Júnior became the youngest player to score in two Champions League finals. <a href="https://en.wikipedia.org/wiki/Vin%C3%ADcius_J%C3%BAnior">[src]</a></div><div class="fact">He founded the Instituto Vini Jr. to help alleviate educational inequality in Brazil. <a href="https://en.wikipedia.org/wiki/Vin%C3%ADcius_J%C3%BAnior">[src]</a></div></div>
+  
+  <div class="checked">Checked by claude-sonnet (agent7)</div>
+</div><div class="card">
+  <div class="card-header">
+    <img class="card-photo" src="https://upload.wikimedia.org/wikipedia/commons/5/5d/NC_Courage_vs_Portland_Thorns_%28Apr_2024%29_145_%28Smith%29.jpg" alt="Sophia Wilson" title="Hameltion">
+    <div>
+      <span class="card-name">Sophia Wilson</span>
+      <span class="card-status" style="background:#0d6efd">checked</span>
+    </div>
+  </div>
+  <div class="card-desc">American soccer player</div>
+  <div class="section"><h3>Teams</h3><div class="team">Portland Thorns FC(2020present) [appearances: 62, goals: 30]</div><div class="team">Stanford Cardinal women&#x27;s soccer [appearances: 34, goals: 24]</div><div class="team">United States women&#x27;s national soccer team [goals: 14]</div></div>
+  <div class="section"><h3>Awards</h3><div class="award">National Women&#x27;s Soccer League Most Valuable Player (2022)</div><div class="award">U.S. Soccer Athlete of the Year (2022)</div><div class="award">National Women&#x27;s Soccer League Best XI</div></div>
+  <div class="section"><h3>Facts</h3><div class="fact">Wilson was the first overall pick in the 2020 NWSL College Draft by the Portland Thorns FC. <a href="https://en.wikipedia.org/wiki/Sophia_Wilson">[src]</a></div><div class="fact">She received the NWSL Golden Boot award as the league&#x27;s top scorer in 2023. <a href="https://en.wikipedia.org/wiki/Sophia_Wilson">[src]</a></div><div class="fact">Wilson scored three goals at the 2024 Paris Olympics, helping the United States win the gold medal. <a href="https://en.wikipedia.org/wiki/Sophia_Wilson">[src]</a></div><div class="fact">In 2026, Wilson set a league record for the number of seasons with 10 or more goals. <a href="https://en.wikipedia.org/wiki/Sophia_Wilson">[src]</a></div></div>
+  
+  <div class="checked">Checked by claude-sonnet (agent7)</div>
+</div><div class="card">
+  <div class="card-header">
+    <img class="card-photo" src="https://thumb.wikimedia.org/wikipedia/commons/thumb/4/40/Kevin_De_Bruyne_USMNT_v_Belgium_Mar_28_2026-64_%28cropped%29.jpg/960px-Kevin_De_Bruyne_USMNT_v_Belgium_Mar_28_2026-64_%28cropped%29.jpg" alt="Kevin De Bruyne" title="Bryan Berlin">
+    <div>
+      <span class="card-name">Kevin De Bruyne</span>
+      <span class="card-status" style="background:#0d6efd">checked</span>
+    </div>
+  </div>
+  <div class="card-desc">Belgian association football player (born 1991)</div>
+  <div class="section"><h3>Teams</h3><div class="team">Belgium national under-19 football team(20092009) [appearances: 10, goals: 1]</div><div class="team">Belgium men&#x27;s national football team(2010present) [appearances: 127, goals: 40]</div><div class="team">Belgium national under-21 football team(20112011) [appearances: 2, goals: 0]</div><div class="team">SV Werder Bremen(20122013) [appearances: 33, goals: 10]</div><div class="team">Chelsea F.C.(20122014) [appearances: 3, goals: 0]</div><div class="team">VfL Wolfsburg(20142015) [appearances: 52, goals: 13]</div><div class="team">Manchester City F.C.(20152025) [appearances: 285, goals: 72]</div><div class="team">SSC Napoli(2025present) [appearances: 24, goals: 8]</div></div>
+  <div class="section"><h3>Awards</h3><div class="award">German Footballer of the Year (2014)</div></div>
+  <div class="section"><h3>Facts</h3><div class="fact">De Bruyne joined Manchester City in 2015 for a then-club record fee of £54 million. <a href="https://en.wikipedia.org/wiki/Kevin_De_Bruyne">[src]</a></div><div class="fact">De Bruyne won the UEFA Champions League and six Premier League titles with Manchester City. <a href="https://en.wikipedia.org/wiki/Kevin_De_Bruyne">[src]</a></div><div class="fact">De Bruyne won the inaugural Premier League Playmaker of the Season award. <a href="https://en.wikipedia.org/wiki/Kevin_De_Bruyne">[src]</a></div><div class="fact">De Bruyne became the first player to reach 20 assists in a single season in two of Europe&#x27;s top five leagues. <a href="https://en.wikipedia.org/wiki/Kevin_De_Bruyne">[src]</a></div></div>
+  
+  <div class="checked">Checked by claude-sonnet (agent7)</div>
+</div><div class="card">
+  <div class="card-header">
+    <img class="card-photo" src="https://upload.wikimedia.org/wikipedia/commons/0/0a/Sports_Festival_2025_-_4_%28cropped%29.jpg" alt="Ronaldinho" title="Nuță Lucian">
+    <div>
+      <span class="card-name">Ronaldinho</span>
+      <span class="card-status" style="background:#0d6efd">checked</span>
+    </div>
+  </div>
+  <div class="card-desc">Brazilian associaton fooball player (born 1980)</div>
+  <div class="section"><h3>Teams</h3><div class="team">Brazil national under-17 football team(1997-091997-09) [appearances: 6, goals: 2]</div><div class="team">Grêmio FBPA(1998-012001-06) [appearances: 89, goals: 47]</div><div class="team">Brazil national under-20 football team(1999-041999-04) [appearances: 5, goals: 3]</div><div class="team">Brazil men&#x27;s national football team(1999-062013-04) [appearances: 97, goals: 33]</div><div class="team">Brazil national under-23 football team(2000-012008-08) [appearances: 17, goals: 2]</div><div class="team">Paris Saint-Germain FC(2001-072003-07) [appearances: 55, goals: 17]</div><div class="team">FC Barcelona(2003-072008-07) [appearances: 145, goals: 70]</div><div class="team">AC Milan(2008-072010-12) [appearances: 76, goals: 20]</div><div class="team">Clube de Regatas do Flamengo(2011-012012-05) [appearances: 56, goals: 23]</div><div class="team">Clube Atlético Mineiro(2012-062014-09) [appearances: 58, goals: 20]</div><div class="team">Querétaro F.C.(2014-092015-07) [appearances: 25, goals: 8]</div><div class="team">Fluminense F.C.(2015-072015-09) [appearances: 7, goals: 0]</div><div class="team">S.C. Ravenna Sport(2026present) [appearances: 0, goals: 0]</div><div class="team">Brazil national under-15 football team [appearances: 5, goals: 8]</div></div>
+  <div class="section"><h3>Awards</h3><div class="award">Ballon d&#x27;Or (2005)</div><div class="award">South American Footballer of the Year (2013)</div><div class="award">FIFA World Player of the Year (2004)</div><div class="award">Prêmio Machado de Assis (2011)</div></div>
+  <div class="section"><h3>Facts</h3><div class="fact">Ronaldinho is the only player in history to have won a FIFA World Cup, a Copa América, a FIFA Confederations Cup, a UEFA Champions League, a Copa Libertadores and a Ballon d&#x27;Or. <a href="https://en.wikipedia.org/wiki/Ronaldinho">[src]</a></div><div class="fact">He shares the record for the most goals in FIFA Confederations Cup history with Mexican striker Cuauhtémoc Blanco. <a href="https://en.wikipedia.org/wiki/Ronaldinho">[src]</a></div><div class="fact">Ronaldinho was named by Pelé in the FIFA 100 list of the world&#x27;s greatest living players in 2004. <a href="https://en.wikipedia.org/wiki/Ronaldinho">[src]</a></div></div>
+  
+  <div class="checked">Checked by claude-sonnet (agent7)</div>
+</div><div class="card">
+  <div class="card-header">
+    <img class="card-photo" src="https://upload.wikimedia.org/wikipedia/commons/d/df/Eng_Women_0_Czech_Rep_0_11_10_2022-38_%2852426566646%29_%28cropped%29.jpg" alt="Lauren James" title="James Boyes from UK">
+    <div>
+      <span class="card-name">Lauren James</span>
+      <span class="card-status" style="background:#0d6efd">checked</span>
+    </div>
+  </div>
+  <div class="card-desc">English association football player</div>
+  <div class="section"><h3>Teams</h3><div class="team">Arsenal F.C.(20172018)</div><div class="team">Manchester United W.F.C.(2018present)</div></div>
+  
+  <div class="section"><h3>Facts</h3><div class="fact">Lauren James is the sister of professional footballer Reece James. <a href="https://en.wikipedia.org/wiki/Lauren_James">[src]</a></div><div class="fact">Lauren James scored her first WSL hat-trick in a 5–1 victory against Liverpool. <a href="https://en.wikipedia.org/wiki/Lauren_James">[src]</a></div><div class="fact">Lauren James scored the first goal in Chelsea&#x27;s victory over Manchester United in the 2025–26 Women&#x27;s League Cup final. <a href="https://en.wikipedia.org/wiki/Lauren_James">[src]</a></div></div>
+  <div class="flag">Flag: no_club_stats</div>
+  <div class="checked">Checked by claude-sonnet (agent7)</div>
+</div><div class="card">
+  <div class="card-header">
+    <img class="card-photo" src="https://thumb.wikimedia.org/wikipedia/commons/thumb/a/ac/Andr%C3%A9s_Iniesta_Argentina_v_Spain_19_July_2026-034_%28cropped%29.jpg/960px-Andr%C3%A9s_Iniesta_Argentina_v_Spain_19_July_2026-034_%28cropped%29.jpg" alt="Andrés Iniesta" title="Bryan Berlin">
+    <div>
+      <span class="card-name">Andrés Iniesta</span>
+      <span class="card-status" style="background:#0d6efd">checked</span>
+    </div>
+  </div>
+  <div class="card-desc">Spanish footballer and manager</div>
+  <div class="section"><h3>Teams</h3><div class="team">Spain national under-15 association football team(20002000) [appearances: 2, goals: 0]</div><div class="team">Spain national under-16 association football team(20002001) [appearances: 7, goals: 1]</div><div class="team">FC Barcelona Atlètic(20012003) [appearances: 54, goals: 5]</div><div class="team">Spain national under-17 association football team(20012001) [appearances: 4, goals: 0]</div><div class="team">Spain national under-19 football team(20012002) [appearances: 7, goals: 1]</div><div class="team">FC Barcelona(20022018) [appearances: 442, goals: 35]</div><div class="team">Spain national under-20 football team(20032003) [appearances: 7, goals: 3]</div><div class="team">Spain national under-21 association football team(20032006) [appearances: 18, goals: 6]</div><div class="team">Catalonia national football team(20042004) [appearances: 1, goals: 0]</div><div class="team">Spain men&#x27;s national football team(20062018) [appearances: 131, goals: 13]</div><div class="team">Vissel Kobe(20182023-07) [appearances: 114, goals: 21]</div><div class="team">Emirates Club(2023-082024) [appearances: 20, goals: 5]</div></div>
+  <div class="section"><h3>Awards</h3><div class="award">Gold Medal of the Royal Order of Sports Merit</div></div>
+  <div class="section"><h3>Facts</h3><div class="fact">Iniesta is the only footballer to win the Man of the Match award in a World Cup final, a European Championship final, and a UEFA Champions League final. <a href="https://en.wikipedia.org/wiki/Andr%C3%A9s_Iniesta">[src]</a></div><div class="fact">Iniesta won 33 trophies with Barcelona, including nine La Liga titles and four Champions League titles. <a href="https://en.wikipedia.org/wiki/Andr%C3%A9s_Iniesta">[src]</a></div><div class="fact">Iniesta scored the winning goal against the Netherlands in the 2010 FIFA World Cup final. <a href="https://en.wikipedia.org/wiki/Andr%C3%A9s_Iniesta">[src]</a></div></div>
+  
+  <div class="checked">Checked by claude-sonnet (agent7)</div>
+</div><div class="card">
+  <div class="card-header">
+    <img class="card-photo" src="https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d8/Son_Heung-min_NYCFC_v_LAFC_17_October_2026-057.jpg/960px-Son_Heung-min_NYCFC_v_LAFC_17_October_2026-057.jpg" alt="Son Heung-min" title="Bryan Berlin">
+    <div>
+      <span class="card-name">Son Heung-min</span>
+      <span class="card-status" style="background:#0d6efd">checked</span>
+    </div>
+  </div>
+  <div class="card-desc">South Korean association football player (born 1992)</div>
+  <div class="section"><h3>Teams</h3><div class="team">South Korea national under-17 football team(20082009) [appearances: 18, goals: 7]</div><div class="team">Hamburger SV(20102013) [appearances: 73, goals: 20]</div><div class="team">South Korea men&#x27;s national football team(2010present) [appearances: 144, goals: 56]</div><div class="team">Bayer 04 Leverkusen(20132015) [appearances: 62, goals: 21]</div><div class="team">Tottenham Hotspur F.C.(20152025-08) [appearances: 333, goals: 127]</div><div class="team">Los Angeles FC(2025-08present) [appearances: 23, goals: 9]</div></div>
+  
+  <div class="section"><h3>Facts</h3><div class="fact">Son Heung-min is the top Asian goalscorer in both Premier League and UEFA Champions League history. <a href="https://en.wikipedia.org/wiki/Son_Heung-min">[src]</a></div><div class="fact">Son Heung-min is the record goalscorer and appearance holder for the South Korea national team. <a href="https://en.wikipedia.org/wiki/Son_Heung-min">[src]</a></div><div class="fact">In the 2021–22 season, Son jointly won the Premier League Golden Boot with 23 goals, becoming the first Asian player to win it. <a href="https://en.wikipedia.org/wiki/Son_Heung-min">[src]</a></div></div>
+  
+  <div class="checked">Checked by claude-sonnet (agent7)</div>
+</div><div class="card">
+  <div class="card-header">
+    <img class="card-photo" src="https://upload.wikimedia.org/wikipedia/commons/5/56/Franz_Beckenbauer_%281975%29.jpg" alt="Franz Beckenbauer" title="Panini Group">
+    <div>
+      <span class="card-name">Franz Beckenbauer</span>
+      <span class="card-status" style="background:#0d6efd">checked</span>
+    </div>
+  </div>
+  <div class="card-desc">German sports official and association football player (1945–2024)</div>
+  <div class="section"><h3>Teams</h3><div class="team">Germany national under-18 football team(19641964) [appearances: 3, goals: 3]</div><div class="team">FC Bayern Munich(19651977) [appearances: 439, goals: 64]</div><div class="team">Germany men&#x27;s national association football team(19651977) [appearances: 103, goals: 14]</div><div class="team">Germany national football B team(19651965) [appearances: 2, goals: 0]</div><div class="team">New York Cosmos(19771980) [appearances: 80, goals: 17]</div><div class="team">Hamburger SV(19801982) [appearances: 28, goals: 0]</div><div class="team">New York Cosmos(19831983) [appearances: 25, goals: 2]</div></div>
+  <div class="section"><h3>Awards</h3><div class="award">German Footballer of the Year (1966)</div><div class="award">Bavarian Order of Merit</div><div class="award">Order of Merit of North Rhine-Westphalia (2009)</div><div class="award">Silbernes Lorbeerblatt</div><div class="award">Bayerische Verfassungsmedaille in Gold</div><div class="award">Commander&#x27;s Cross of the Order of Merit of the Federal Republic of Germany (2006)</div><div class="award">Golden Honorary Ring of the City of Munich</div><div class="award">Cross of Merit First Class of the Lower Saxony Order of Merit (2008-01-26)</div><div class="award">Steiger Award</div><div class="award">Cross of the Order of Merit of the Federal Republic of Germany (1976)</div><div class="award">Ballon d&#x27;Or</div><div class="award">Bayerische Verfassungsmedaille (2012)</div><div class="award">Bravo Otto (1974)</div><div class="award">BigBrotherAwards (2005)</div><div class="award">Germany&#x27;s Sports Hall of Fame</div><div class="award">German Footballer of the Year (1976)</div><div class="award">German Footballer of the Year (1974)</div><div class="award">German Footballer of the Year (1968)</div><div class="award">honorary golden medal of the state capital Munich</div><div class="award">Askania Lifetime Achievement Award (2023)</div><div class="award">UEFA President&#x27;s Award (2012)</div><div class="award">German Football Hall of Fame (2018)</div></div>
+  <div class="section"><h3>Facts</h3><div class="fact">He is one of only three men to have won the FIFA World Cup as both a player and a manager. <a href="https://en.wikipedia.org/wiki/Franz_Beckenbauer">[src]</a></div><div class="fact">Beckenbauer is credited with revolutionizing the sweeper role by combining defensive duties with an offensive presence. <a href="https://en.wikipedia.org/wiki/Franz_Beckenbauer">[src]</a></div><div class="fact">He was the first captain to lift the World Cup, European Championship, and European Cup at the international and club levels. <a href="https://en.wikipedia.org/wiki/Franz_Beckenbauer">[src]</a></div></div>
+  
+  <div class="checked">Checked by claude-sonnet (agent7)</div>
+</div><div class="card">
+  <div class="card-header">
+    <img class="card-photo" src="https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b9/Thierry_Henry_%2851649035951%29_%28cropped%29.jpg/960px-Thierry_Henry_%2851649035951%29_%28cropped%29.jpg" alt="Thierry Henry" title="Web Summit">
+    <div>
+      <span class="card-name">Thierry Henry</span>
+      <span class="card-status" style="background:#0d6efd">checked</span>
+    </div>
+  </div>
+  <div class="card-desc">French association football player and manager</div>
+  <div class="section"><h3>Teams</h3><div class="team">France national under-16 association football team(19931994)</div><div class="team">AS Monaco FC(19941999) [appearances: 105, goals: 20]</div><div class="team">France national under-17 association football team(19941995) [appearances: 11, goals: 10]</div><div class="team">France national under-18 association football team(19951996) [appearances: 13, goals: 6]</div><div class="team">France national under-19 association football team(19961997) [appearances: 9, goals: 5]</div><div class="team">France national under-20 association football team(19971998) [appearances: 11, goals: 7]</div><div class="team">France national under-21 association football team(19971999) [appearances: 6, goals: 1]</div><div class="team">France men&#x27;s national association football team(19972010) [appearances: 123, goals: 51]</div><div class="team">Juventus FC(19991999) [appearances: 16, goals: 3]</div><div class="team">Arsenal F.C.(1999-08-032007) [appearances: 377, goals: 228]</div><div class="team">FC Barcelona(20072010) [appearances: 80, goals: 35]</div><div class="team">Red Bull New York(20102014) [appearances: 122, goals: 51]</div><div class="team">Arsenal F.C.(2012-01-062012-02-15) [appearances: 4, goals: 1]</div></div>
+  <div class="section"><h3>Awards</h3><div class="award">Knight of the Legion of Honour (1998-07-24)</div><div class="award">European Golden Shoe (2004)</div><div class="award">Premier League Player of the Season (2004)</div><div class="award">Premier League Golden Boot (2002)</div><div class="award">PFA Players&#x27; Player of the Year (2003)</div><div class="award">FWA Footballer of the Year (2003)</div><div class="award">Premier League Hall of Fame (2021)</div><div class="award">BBC Sports Personality of the Year Lifetime Achievement Award (2025)</div></div>
+  <div class="section"><h3>Facts</h3><div class="fact">Henry is Arsenal&#x27;s all-time leading scorer with 228 goals. <a href="https://en.wikipedia.org/wiki/Thierry_Henry">[src]</a></div><div class="fact">He was a key part of Barcelona&#x27;s historic treble win in the 2008–09 season. <a href="https://en.wikipedia.org/wiki/Thierry_Henry">[src]</a></div><div class="fact">Henry became France&#x27;s record goalscorer in 2007, a record he held until 2022. <a href="https://en.wikipedia.org/wiki/Thierry_Henry">[src]</a></div></div>
+  
+  <div class="checked">Checked by claude-sonnet (agent7)</div>
+</div><div class="card">
+  <div class="card-header">
+    <img class="card-photo" src="https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f2/Premios_Goya_2026_-_Alexia_Putellas_%28cropped%29.jpg/960px-Premios_Goya_2026_-_Alexia_Putellas_%28cropped%29.jpg" alt="Alexia Putellas" title="Pedro J Pacheco">
+    <div>
+      <span class="card-name">Alexia Putellas</span>
+      <span class="card-status" style="background:#0d6efd">checked</span>
+    </div>
+  </div>
+  <div class="card-desc">Spanish footballer (born 1994)</div>
+  <div class="section"><h3>Teams</h3><div class="team">CE Sabadell(20012005)</div><div class="team">FC Barcelona Femení(20052006)</div><div class="team">RCD Espanyol Femenino(20062008)</div><div class="team">RCD Espanyol Femenino(20082010)</div><div class="team">Spain women&#x27;s national under-17 association football team(20092011)</div><div class="team">RCD Espanyol Femenino(20102011) [appearances: 24, goals: 3]</div><div class="team">Levante UD Women(20112012) [appearances: 34, goals: 15]</div><div class="team">Spain women&#x27;s national under-19 association football team(20112013) [appearances: 20, goals: 13]</div><div class="team">FC Barcelona Femení(20122026) [appearances: 355, goals: 151]</div><div class="team">Spain women&#x27;s national association football team(20132026) [appearances: 91, goals: 21]</div><div class="team">Catalonia women&#x27;s national football team(20142026) [appearances: 3, goals: 1]</div><div class="team">London City Lionesses(2026present) [appearances: 7, goals: 3]</div></div>
+  <div class="section"><h3>Awards</h3><div class="award">UEFA Women&#x27;s Player of the Year Award (2021)</div><div class="award">Ballon d&#x27;Or Féminin (2021)</div><div class="award">The Best FIFA Women&#x27;s Player (2021)</div><div class="award">Saint George&#x27;s Cross (2021)</div><div class="award">UEFA Women&#x27;s Player of the Year Award (2022)</div><div class="award">Ballon d&#x27;Or Féminin (2022)</div><div class="award">Catalan Sportsman/Sportswoman of the Year (2021)</div><div class="award">The Best FIFA Women&#x27;s Player (2022)</div><div class="award">Most influential women in Catalonia (2025)</div><div class="award">Ballon d&#x27;Or Féminin (2026)</div></div>
+  <div class="section"><h3>Facts</h3><div class="fact">Putellas is the first player to win the UEFA Women&#x27;s Player of the Year, Ballon d&#x27;Or Féminin, and The Best FIFA Women&#x27;s Player in the same year. <a href="https://en.wikipedia.org/wiki/Alexia_Putellas">[src]</a></div><div class="fact">Putellas is Barcelona&#x27;s all-time top goalscorer. <a href="https://en.wikipedia.org/wiki/Alexia_Putellas">[src]</a></div><div class="fact">On 1 July 2022, Putellas became the first player to reach 100 caps with the Spain national team. <a href="https://en.wikipedia.org/wiki/Alexia_Putellas">[src]</a></div></div>
+  <div class="flag">Flag: vague_award_renamed: List of most influential women in Catalonia (2025) -&gt; Most influential women in Catalonia</div>
+  <div class="checked">Checked by claude-sonnet (agent7)</div>
+</div><div class="card">
+  <div class="card-header">
+    <img class="card-photo" src="https://upload.wikimedia.org/wikipedia/commons/4/4a/Paolo_Maldini_press_conference_in_Tehran_%28cropped%29.jpg" alt="Paolo Maldini" title="Foad Ashtari">
+    <div>
+      <span class="card-name">Paolo Maldini</span>
+      <span class="card-status" style="background:#0d6efd">checked</span>
+    </div>
+  </div>
+  <div class="card-desc">Italian association football player (born 1968)</div>
+  <div class="section"><h3>Teams</h3><div class="team">AC Milan(19852009) [appearances: 647]</div><div class="team">Italy national under-21 football team(19861988) [appearances: 12, goals: 5]</div><div class="team">Italy men&#x27;s national association football team(1988present) [appearances: 126, goals: 7]</div></div>
+  <div class="section"><h3>Awards</h3><div class="award">Bravo Award (1989)</div><div class="award">Knight of the Order of Merit of the Italian Republic (1991-09-30)</div><div class="award">Officer of the Order of Merit of the Italian Republic (2000-07-12)</div><div class="award">FIFA World Cup Dream Team (2002)</div><div class="award">UEFA Team of the Year (2003)</div><div class="award">UEFA President&#x27;s Award (2003)</div><div class="award">Ballon d&#x27;Or Dream Team (2020)</div></div>
+  <div class="section"><h3>Facts</h3><div class="fact">Paolo Maldini spent his entire professional playing career with AC Milan, retiring in 2009 at the age of 41. <a href="https://en.wikipedia.org/wiki/Paolo_Maldini">[src]</a></div><div class="fact">He held the record for the most appearances in Serie A with 647 matches until Gianluigi Buffon surpassed him in 2020. <a href="https://en.wikipedia.org/wiki/Paolo_Maldini">[src]</a></div><div class="fact">He was the first defender to win World Soccer magazine&#x27;s annual World Player of the Year Award. <a href="https://en.wikipedia.org/wiki/Paolo_Maldini">[src]</a></div></div>
+  
+  <div class="checked">Checked by claude-sonnet (agent7)</div>
+</div><div class="card">
+  <div class="card-header">
+    <img class="card-photo" src="https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7c/Didier_Drogba_%282019%29_%28cropped%29.jpg/960px-Didier_Drogba_%282019%29_%28cropped%29.jpg" alt="Didier Drogba" title="Y.Leclercq©">
+    <div>
+      <span class="card-name">Didier Drogba</span>
+      <span class="card-status" style="background:#0d6efd">checked</span>
+    </div>
+  </div>
+  <div class="card-desc">Ivorian and French association football player</div>
+  <div class="section"><h3>Teams</h3><div class="team">Levallois SC(1993-07-011997-07-01)</div><div class="team">Le Mans F.C.(19982002) [appearances: 64, goals: 12]</div><div class="team">En Avant de Guingamp(20022003) [appearances: 45, goals: 20]</div><div class="team">Ivory Coast men&#x27;s national football team(20022014) [appearances: 104, goals: 65]</div><div class="team">Olympique de Marseille(20032004) [appearances: 35, goals: 19]</div><div class="team">Chelsea F.C.(20042012) [appearances: 226, goals: 100]</div><div class="team">Shanghai Shenhua F.C.(20122013) [appearances: 11, goals: 8]</div><div class="team">Galatasaray S.K.(20132014) [appearances: 37, goals: 15]</div><div class="team">Chelsea F.C.(2014-07-252015-07-27) [appearances: 28, goals: 4]</div><div class="team">CF Montréal(2015-07-272016-12-31) [appearances: 39, goals: 24]</div><div class="team">Phoenix Rising FC(20172018-11) [appearances: 26, goals: 17]</div></div>
+  <div class="section"><h3>Awards</h3><div class="award">UEFA President&#x27;s Award (2020)</div><div class="award">Premier League Golden Boot (2007)</div><div class="award">Golden Foot (2013)</div><div class="award">Premier League Hall of Fame (2022)</div><div class="award">Premier League Golden Boot (2010)</div></div>
+  <div class="section"><h3>Facts</h3><div class="fact">Didier Drogba is the all-time top scorer and former captain of the Ivory Coast national team. <a href="https://en.wikipedia.org/wiki/Didier_Drogba">[src]</a></div><div class="fact">Drogba is Chelsea&#x27;s all-time top foreign goalscorer. <a href="https://en.wikipedia.org/wiki/Didier_Drogba">[src]</a></div><div class="fact">Drogba scored 10 goals in 10 finals, earning the nickname &#x27;ultimate big game player&#x27;. <a href="https://en.wikipedia.org/wiki/Didier_Drogba">[src]</a></div><div class="fact">Drogba was named African Footballer of the Year in 2006 and 2009. <a href="https://en.wikipedia.org/wiki/Didier_Drogba">[src]</a></div></div>
+  <div class="flag">Flag: vague_award_dropped: title of honor (2006)</div><div class="flag">Flag: vague_award_dropped: title of honor (2009)</div><div class="flag">Flag: vague_award_dropped: gold medal (2012)</div><div class="flag">Flag: vague_award_dropped: gold medal (2004)</div><div class="flag">Flag: vague_award_dropped: gold medal (2005)</div><div class="flag">Flag: vague_award_dropped: gold medal (2009)</div><div class="flag">Flag: vague_award_dropped: gold medal (2014)</div><div class="flag">Flag: vague_award_dropped: gold medal (2006)</div><div class="flag">Flag: vague_award_dropped: gold medal (2008)</div><div class="flag">Flag: vague_award_dropped: gold medal (2011)</div>
+  <div class="checked">Checked by claude-sonnet (agent7)</div>
+</div><div class="card">
+  <div class="card-header">
+    <img class="card-photo" src="https://thumb.wikimedia.org/wikipedia/commons/thumb/4/45/Brann_-_Bar%C3%A7a_Femen%C3%AD_CG3A5733_%28cropped%29.jpg/960px-Brann_-_Bar%C3%A7a_Femen%C3%AD_CG3A5733_%28cropped%29.jpg" alt="Caroline Graham Hansen" title="MichaelEmilio">
+    <div>
+      <span class="card-name">Caroline Graham Hansen</span>
+      <span class="card-status" style="background:#0d6efd">checked</span>
+    </div>
+  </div>
+  <div class="card-desc">Norwegian footballer</div>
+  <div class="section"><h3>Teams</h3><div class="team">Norway women&#x27;s national under-16 football team(20092010) [appearances: 11, goals: 5]</div><div class="team">Norway women&#x27;s national under-15 football team(20092010) [appearances: 3, goals: 0]</div><div class="team">Stabæk Fotball Kvinner(20102013) [appearances: 71, goals: 32]</div><div class="team">Norway women&#x27;s national under-17 football team(20102011) [appearances: 5, goals: 1]</div><div class="team">Norway women&#x27;s national football team(2011present) [appearances: 87, goals: 38]</div><div class="team">Norway women&#x27;s national under-19 association football team(20112012) [appearances: 14, goals: 5]</div><div class="team">Norway women&#x27;s national under-20 football team(20122012) [appearances: 7, goals: 3]</div><div class="team">Tyresö FF(20132013) [appearances: 7, goals: 3]</div><div class="team">Stabæk Fotball Kvinner(2014-012014-06) [appearances: 9, goals: 2]</div><div class="team">VfL Wolfsburg(2014-072019) [appearances: 88, goals: 29]</div><div class="team">FC Barcelona Femení(20192026) [appearances: 37, goals: 15]</div></div>
+  <div class="section"><h3>Awards</h3><div class="award">Gullballen (2023)</div></div>
+  <div class="section"><h3>Facts</h3><div class="fact">Hansen is the first Norwegian, in both women&#x27;s and men&#x27;s football, to sign for FC Barcelona. <a href="https://en.wikipedia.org/wiki/Caroline_Graham_Hansen">[src]</a></div><div class="fact">Hansen&#x27;s goal in the 2021 UEFA Women&#x27;s Champions League final made it 4–0 against Chelsea, the largest margin of victory in any single-legged UWCL final. <a href="https://en.wikipedia.org/wiki/Caroline_Graham_Hansen">[src]</a></div><div class="fact">In 2021, Hansen started the first competitive match ever played by a women&#x27;s team at the Camp Nou. <a href="https://en.wikipedia.org/wiki/Caroline_Graham_Hansen">[src]</a></div></div>
+  
+  <div class="checked">Checked by claude-sonnet (agent7)</div>
+</div><div class="card">
+  <div class="card-header">
+    <img class="card-photo" src="https://thumb.wikimedia.org/wikipedia/commons/thumb/7/74/051119SMcC0014.jpg/960px-051119SMcC0014.jpg" alt="Ronaldo" title="Web Summit">
+    <div>
+      <span class="card-name">Ronaldo</span>
+      <span class="card-status" style="background:#0d6efd">checked</span>
+    </div>
+  </div>
+  <div class="card-desc">Brazilian association football player (born 1976)</div>
+  <div class="section"><h3>Teams</h3><div class="team">Cruzeiro E.C.(19931994) [appearances: 14, goals: 12]</div><div class="team">Brazil national under-17 football team(19931993) [appearances: 7, goals: 5]</div><div class="team">PSV Eindhoven(19941996) [appearances: 46, goals: 42]</div><div class="team">Brazil men&#x27;s national football team(19942011) [appearances: 98, goals: 62]</div><div class="team">FC Barcelona(19961997) [appearances: 37, goals: 34]</div><div class="team">Brazil national under-23 football team(19961996) [appearances: 8, goals: 6]</div><div class="team">Brazil national under-23 football team(19961996) [appearances: 6, goals: 5]</div><div class="team">Inter Milan(19972002) [appearances: 68, goals: 49]</div><div class="team">Real Madrid Club de Fútbol(20022007) [appearances: 177, goals: 104]</div><div class="team">AC Milan(20072008) [appearances: 20, goals: 9]</div><div class="team">S.C. Corinthians Paulista(20092011) [appearances: 69, goals: 35]</div></div>
+  <div class="section"><h3>Awards</h3><div class="award">World Cup Golden Ball (1998)</div><div class="award">Ballon d&#x27;Or (1997)</div><div class="award">FIFA World Player of the Year (1996)</div><div class="award">European Golden Shoe (1997)</div><div class="award">Bravo Award (1997)</div><div class="award">Pichichi Trophy (1997)</div><div class="award">UEFA Club Footballer of the Year (1998)</div><div class="award">BBC World Sport Star of the Year (2002)</div><div class="award">Golden Foot (2006)</div><div class="award">Italian Football Hall of Fame (2015)</div><div class="award">Ballon d&#x27;Or Dream Team (2020)</div></div>
+  <div class="section"><h3>Facts</h3><div class="fact">Ronaldo scored 62 goals in 98 matches for Brazil. <a href="https://en.wikipedia.org/wiki/Ronaldo_(Brazilian_footballer)">[src]</a></div><div class="fact">He never won the UEFA Champions League during his club career. <a href="https://en.wikipedia.org/wiki/Ronaldo_(Brazilian_footballer)">[src]</a></div><div class="fact">Ronaldo received the 1997 Ballon d&#x27;Or at age 21. <a href="https://en.wikipedia.org/wiki/Ronaldo_(Brazilian_footballer)">[src]</a></div></div>
+  
+  <div class="checked">Checked by claude-sonnet (agent7)</div>
+</div><div class="card">
+  <div class="card-header">
+    
+    <div>
+      <span class="card-name">Sunil Chhetri</span>
+      <span class="card-status" style="background:#0d6efd">checked</span>
+    </div>
+  </div>
+  <div class="card-desc">Indian football player</div>
+  <div class="section"><h3>Teams</h3><div class="team">Mohun Bagan AC(20022005) [appearances: 20, goals: 10]</div><div class="team">JCT FC(20052008) [appearances: 48, goals: 22]</div><div class="team">India men&#x27;s national football team(2005present)</div><div class="team">East Bengal Club(20082009) [appearances: 14, goals: 11]</div><div class="team">Dempo S.C.(20092010) [appearances: 13, goals: 9]</div><div class="team">Sporting Kansas City(20102010) [appearances: 0, goals: 0]</div><div class="team">Prayag United S.C.(20112011) [appearances: 27, goals: 18]</div><div class="team">Mohun Bagan AC(20112012) [appearances: 14, goals: 10]</div><div class="team">Sporting CP B(20122013) [appearances: 3, goals: 0]</div><div class="team">Churchill Brothers S.C.(20132013) [appearances: 8, goals: 4]</div><div class="team">Bengaluru FC(20132015) [appearances: 140, goals: 58]</div><div class="team">Mumbai City FC(20152015) [appearances: 11, goals: 7]</div><div class="team">Bengaluru FC(20162016) [appearances: 12, goals: 5]</div><div class="team">Mumbai City FC(2016present)</div></div>
+  <div class="section"><h3>Awards</h3><div class="award">Arjuna Award (2011)</div><div class="award">Padma Shri in Sports (2019)</div><div class="award">Major Dhyan Chand Khel Ratna Award in Sports and Games (2021)</div></div>
+  <div class="section"><h3>Facts</h3><div class="fact">Sunil Chhetri is the all-time top scorer in Indian Super League history. <a href="https://en.wikipedia.org/wiki/Sunil_Chhetri">[src]</a></div><div class="fact">In 2021, Chhetri became the first footballer to receive the Khel Ratna Award, India&#x27;s highest sporting honour. <a href="https://en.wikipedia.org/wiki/Sunil_Chhetri">[src]</a></div><div class="fact">In December 2024, Chhetri became the oldest player to score an Indian Super League hat-trick. <a href="https://en.wikipedia.org/wiki/Sunil_Chhetri">[src]</a></div></div>
+  <div class="flag">Flag: no_photo</div>
+  <div class="checked">Checked by claude-sonnet (agent7)</div>
+</div><div class="card">
+  <div class="card-header">
+    <img class="card-photo" src="https://upload.wikimedia.org/wikipedia/commons/b/ba/GAE_-_Ajax_-_52788309814_%28Mohammed_Kudus%29.jpg" alt="Mohammed Kudus" title="Carlo Bruil Fotografie">
+    <div>
+      <span class="card-name">Mohammed Kudus</span>
+      <span class="card-status" style="background:#0d6efd">checked</span>
+    </div>
+  </div>
+  <div class="card-desc">Ghanaian association football player</div>
+  <div class="section"><h3>Teams</h3><div class="team">Ghana national under-17 football team(20172017) [appearances: 4, goals: 1]</div><div class="team">Ghana national under-20 football team(20182019) [appearances: 3, goals: 0]</div><div class="team">FC Nordsjælland(2018-08-022020-07-31) [appearances: 51, goals: 14]</div><div class="team">Ghana men&#x27;s national football team(2019-11-14present) [appearances: 46, goals: 13]</div><div class="team">AFC Ajax(2020-07-312023-08-27) [appearances: 65, goals: 17]</div><div class="team">West Ham United F.C.(2023-08-272025-07) [appearances: 65, goals: 13]</div><div class="team">Tottenham Hotspur F.C.(2025-07present) [appearances: 23, goals: 2]</div></div>
+  
+  <div class="section"><h3>Facts</h3><div class="fact">Kudus began his professional career at Nordsjælland after coming through the Right to Dream Academy. <a href="https://en.wikipedia.org/wiki/Mohammed_Kudus">[src]</a></div><div class="fact">He joined Tottenham Hotspur from West Ham United in 2025 for a fee of £55m. <a href="https://en.wikipedia.org/wiki/Mohammed_Kudus">[src]</a></div><div class="fact">Kudus scored the decisive goal against Comoros in October 2025 that sealed Ghana&#x27;s place at the 2026 FIFA World Cup. <a href="https://en.wikipedia.org/wiki/Mohammed_Kudus">[src]</a></div></div>
+  
+  <div class="checked">Checked by claude-sonnet (agent7)</div>
+</div><div class="card">
+  <div class="card-header">
+    <img class="card-photo" src="https://thumb.wikimedia.org/wikipedia/commons/thumb/8/87/2023-07-03_Fussball%2C_Frauen%2C_Deutsche_Nationalmannschaft%2C_Media_Day_1DX_6658_by_Stepro-2.jpg/960px-2023-07-03_Fussball%2C_Frauen%2C_Deutsche_Nationalmannschaft%2C_Media_Day_1DX_6658_by_Stepro-2.jpg" alt="Lena Oberdorf" title="Steffen Prößdorf">
+    <div>
+      <span class="card-name">Lena Oberdorf</span>
+      <span class="card-status" style="background:#0d6efd">checked</span>
+    </div>
+  </div>
+  <div class="card-desc">association football player (2001-)</div>
+  <div class="section"><h3>Teams</h3><div class="team">SGS Essen</div><div class="team">Germany women&#x27;s national football team</div></div>
+  
+  <div class="section"><h3>Facts</h3><div class="fact">She is a versatile player capable of playing as a centre-back, left-back, defensive midfielder, or central midfielder. <a href="https://en.wikipedia.org/wiki/Lena_Oberdorf">[src]</a></div><div class="fact">Oberdorf&#x27;s transfer to Bayern Munich made her the most expensive female German footballer in history. <a href="https://en.wikipedia.org/wiki/Lena_Oberdorf">[src]</a></div><div class="fact">Oberdorf became the youngest German World Cup player at age 17 years, five months and 20 days. <a href="https://en.wikipedia.org/wiki/Lena_Oberdorf">[src]</a></div></div>
+  <div class="flag">Flag: no_club_stats</div>
+  <div class="checked">Checked by claude-sonnet (agent7)</div>
+</div><div class="card">
+  <div class="card-header">
+    <img class="card-photo" src="https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c5/Khadija_Shaw.jpg/960px-Khadija_Shaw.jpg" alt="Khadija Shaw" title="Dianaatflourish">
+    <div>
+      <span class="card-name">Khadija Shaw</span>
+      <span class="card-status" style="background:#0d6efd">checked</span>
+    </div>
+  </div>
+  <div class="card-desc">Jamaican association football player</div>
+  <div class="section"><h3>Teams</h3><div class="team">Jamaica women&#x27;s national association football team(2015present)</div><div class="team">Tennessee Lady Volunteers soccer(20172018)</div><div class="team">Girondins de Bordeaux(20192021)</div><div class="team">Manchester City W.F.C.(2021present)</div></div>
+  <div class="section"><h3>Awards</h3><div class="award">The Guardian Footballer of the Year (2018)</div></div>
+  <div class="section"><h3>Facts</h3><div class="fact">Shaw is the all-time top goalscorer for both Manchester City and the Jamaica women&#x27;s national team. <a href="https://en.wikipedia.org/wiki/Khadija_Shaw">[src]</a></div><div class="fact">In March 2023, Shaw became Manchester City&#x27;s highest-scoring women&#x27;s player in a single season. <a href="https://en.wikipedia.org/wiki/Khadija_Shaw">[src]</a></div><div class="fact">Shaw was named SEC Offensive Player of the Year as a senior at Tennessee in 2018. <a href="https://en.wikipedia.org/wiki/Khadija_Shaw">[src]</a></div></div>
+  <div class="flag">Flag: no_club_stats</div>
+  <div class="checked">Checked by claude-sonnet (agent7)</div>
+</div><div class="card">
+  <div class="card-header">
+    <img class="card-photo" src="https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2f/Bukayo_Saka_England_v_Ghana_23_June_2026-057_%28cropped%29.jpg/960px-Bukayo_Saka_England_v_Ghana_23_June_2026-057_%28cropped%29.jpg" alt="Bukayo Saka" title="Bryan Berlin">
+    <div>
+      <span class="card-name">Bukayo Saka</span>
+      <span class="card-status" style="background:#0d6efd">checked</span>
+    </div>
+  </div>
+  <div class="card-desc">English footballer (born 2001)</div>
+  <div class="section"><h3>Teams</h3><div class="team">England national under-16 association football team(20162017) [appearances: 6, goals: 1]</div><div class="team">England national under-17 association football team(20172018) [appearances: 9, goals: 1]</div><div class="team">Arsenal F.C.(2018present) [appearances: 232, goals: 63]</div><div class="team">England national under-18 association football team(20182018) [appearances: 5, goals: 1]</div><div class="team">England national under-19 association football team(20182019) [appearances: 10, goals: 4]</div><div class="team">England national under-21 association football team(20202020) [appearances: 1, goals: 0]</div><div class="team">England men&#x27;s national association football team(2020present) [appearances: 59, goals: 19]</div></div>
+  
+  <div class="section"><h3>Facts</h3><div class="fact">Saka was named Arsenal&#x27;s Player of the Season following both the 2020–21 and 2021–22 seasons. <a href="https://en.wikipedia.org/wiki/Bukayo_Saka">[src]</a></div><div class="fact">Saka was named PFA Young Player of the Year for the 2022–23 season. <a href="https://en.wikipedia.org/wiki/Bukayo_Saka">[src]</a></div><div class="fact">Saka is the second youngest player, after Nicolas Anelka, to score 10 Premier League goals for Arsenal. <a href="https://en.wikipedia.org/wiki/Bukayo_Saka">[src]</a></div></div>
+  
+  <div class="checked">Checked by claude-sonnet (agent7)</div>
+</div><div class="card">
+  <div class="card-header">
+    <img class="card-photo" src="https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c8/Leo_Messi_Argentina_v_Egypt_7_July_2026-1.jpg/960px-Leo_Messi_Argentina_v_Egypt_7_July_2026-1.jpg" alt="Lionel Messi" title="Bryan Berlin">
+    <div>
+      <span class="card-name">Lionel Messi</span>
+      <span class="card-status" style="background:#0d6efd">checked</span>
+    </div>
+  </div>
+  <div class="card-desc">Argentine association football player (born 1987)</div>
+  <div class="section"><h3>Teams</h3><div class="team">FC Barcelona C(20032004) [appearances: 10, goals: 5]</div><div class="team">FC Barcelona Atlètic(20042005) [appearances: 22, goals: 6]</div><div class="team">FC Barcelona(20042021) [appearances: 520, goals: 474]</div><div class="team">Argentina national under-20 football team(20042005) [appearances: 18, goals: 14]</div><div class="team">Argentina national football team(20052026) [appearances: 208, goals: 126]</div><div class="team">Argentina national under-23 football team(20082008) [appearances: 5, goals: 2]</div><div class="team">Paris Saint-Germain FC(2021-082023-06-30) [appearances: 58, goals: 22]</div><div class="team">Inter Miami CF(2023-07-15present) [appearances: 72, goals: 68]</div></div>
+  <div class="section"><h3>Awards</h3><div class="award">World Cup Golden Ball (2014-07-13)</div><div class="award">FIFA Ballon d&#x27;Or (2010)</div><div class="award">Ballon d&#x27;Or (2009)</div><div class="award">FIFA World Player of the Year (2009)</div><div class="award">European Golden Shoe (2010)</div><div class="award">Onze d&#x27;Or (2009)</div><div class="award">Trofeo Alfredo Di Stéfano (2009)</div><div class="award">Footballer of the Year of Argentina (2005)</div><div class="award">Pichichi Trophy (2010)</div><div class="award">L&#x27;Équipe Champion of Champions (2011)</div><div class="award">Best International Athlete ESPY Award (2012)</div><div class="award">Saint George&#x27;s Cross (2019)</div><div class="award">Laureus World Sports Award for Sportsman of the Year (2020)</div><div class="award">Golden Boy (2005)</div><div class="award">Bravo Award (2007)</div><div class="award">Premios Protagonistas (2008)</div><div class="award">Ballon d&#x27;Or Dream Team (2020)</div><div class="award">The Best FIFA Men&#x27;s Player (2019)</div><div class="award">UEFA Club Footballer of the Year (2009)</div><div class="award">UEFA Men&#x27;s Player of the Year Award (2011)</div><div class="award">UEFA Team of the Year (2008)</div><div class="award">La Liga Player of the Month (2016-01)</div><div class="award">Marca Leyenda (2009)</div><div class="award">Don Balón Award (2007)</div><div class="award">Trofeo EFE (2007)</div><div class="award">FIFA FIFPro World XI (2007)</div><div class="award">diamond Konex award (2020)</div><div class="award">Premi Barça Jugadors (2016)</div><div class="award">UEFA Team of the Year (2015-11)</div><div class="award">UEFA Team of the Year (2017-11)</div><div class="award">IFFHS World&#x27;s Best Player (2021)</div><div class="award">IFFHS World&#x27;s Best Player</div><div class="award">El País King of European Soccer (2009)</div><div class="award">The Guardian 100 Best Footballers in the World (2012)</div><div class="award">IFFHS World Team (2017)</div><div class="award">IFFHS World Team</div><div class="award">IFFHS World&#x27;s Best Playmaker (2015)</div><div class="award">IFFHS World&#x27;s Best Top Division Goal Scorer (2012)</div><div class="award">IFFHS World&#x27;s Best Playmaker (2021)</div><div class="award">IFFHS World&#x27;s Best Playmaker</div><div class="award">IFFHS World&#x27;s Best Top Division Goal Scorer</div><div class="award">IFFHS World&#x27;s Best Top Goal Scorer (2012)</div><div class="award">IFFHS World&#x27;s Best International Goal Scorer (2011)</div><div class="award">Olimpia Award (2011)</div><div class="award">Trofeo Gol Televisión (2010-01)</div><div class="award">Trofeo Aldo Rovira (2010)</div><div class="award">Mastercard All-Star Team (2014)</div><div class="award">Presidential Medal of Freedom (2025-01-04)</div><div class="award">Princess of Asturias Award for Sports (2026)</div><div class="award">Honorary Doctorate of University of Buenos Aires (2026)</div></div>
+  <div class="section"><h3>Facts</h3><div class="fact">Messi has won eight Ballons d&#x27;Or during his career. <a href="https://en.wikipedia.org/wiki/Lionel_Messi">[src]</a></div><div class="fact">Messi is the all-time leading goalscorer for the Argentina national team. <a href="https://en.wikipedia.org/wiki/Lionel_Messi">[src]</a></div><div class="fact">Messi was the first player in history to win the European Golden Shoe three times. <a href="https://en.wikipedia.org/wiki/Lionel_Messi">[src]</a></div></div>
+  <div class="flag">Flag: vague_award_dropped: Globe Soccer Awards (2015)</div><div class="flag">Flag: vague_award_dropped: FIFA U-20 World Cup awards (2005)</div><div class="flag">Flag: vague_award_dropped: LFP Awards (2009)</div><div class="flag">Flag: vague_award_dropped: World Soccer Award (2009)</div><div class="flag">Flag: vague_award_dropped: UEFA Club Football Awards (2009)</div><div class="flag">Flag: vague_award_dropped: UEFA Club Football Awards (2020)</div><div class="flag">Flag: vague_award_dropped: UEFA Club Football Awards (2015)</div><div class="flag">Flag: vague_award_dropped: FIFPRO (2006)</div>
+  <div class="checked">Checked by claude-sonnet (agent7)</div>
+</div><div class="card">
+  <div class="card-header">
+    
+    <div>
+      <span class="card-name">Salma Paralluelo</span>
+      <span class="card-status" style="background:#0d6efd">checked</span>
+    </div>
+  </div>
+  <div class="card-desc">Spanish association football player</div>
+  <div class="section"><h3>Teams</h3><div class="team">Villarreal CF(2019-09-182022-07) [appearances: 37, goals: 23]</div><div class="team">Playas de Castellon(2020-01-012022-07)</div><div class="team">FC Barcelona Femení(20222026) [appearances: 131, goals: 72]</div><div class="team">Spain women&#x27;s national association football team(2022-11-11present) [appearances: 1, goals: 3]</div><div class="team">OL Lyonnes(2026present)</div><div class="team">Spain women&#x27;s national under-17 association football team</div><div class="team">Spain women&#x27;s national under-19 association football team</div><div class="team">Spain women&#x27;s national under-20 association football team</div></div>
+  <div class="section"><h3>Awards</h3><div class="award">Dearest Son of Zaragoza City (2023)</div></div>
+  <div class="section"><h3>Facts</h3><div class="fact">Salma Paralluelo is the first player to have won all three FIFA World Cups (U-17, U-20, and Senior). <a href="https://en.wikipedia.org/wiki/Salma_Paralluelo">[src]</a></div><div class="fact">She won four trophies with FC Barcelona during the 2023–24 season, becoming the club&#x27;s top goalscorer in all competitions. <a href="https://en.wikipedia.org/wiki/Salma_Paralluelo">[src]</a></div><div class="fact">Paralluelo won the 2018 UEFA Under-17 Championship and the 2018 FIFA U-17 World Cup. <a href="https://en.wikipedia.org/wiki/Salma_Paralluelo">[src]</a></div></div>
+  <div class="flag">Flag: no_photo</div>
+  <div class="checked">Checked by claude-sonnet (agent7)</div>
+</div><div class="card">
+  <div class="card-header">
+    <img class="card-photo" src="https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5e/Jude_Bellingham_England_v_Ghana_23_June_2026-061_%28second_cropped%29.jpg/960px-Jude_Bellingham_England_v_Ghana_23_June_2026-061_%28second_cropped%29.jpg" alt="Jude Bellingham" title="Bryan Berlin">
+    <div>
+      <span class="card-name">Jude Bellingham</span>
+      <span class="card-status" style="background:#0d6efd">checked</span>
+    </div>
+  </div>
+  <div class="card-desc">English footballer (born 2003)</div>
+  <div class="section"><h3>Teams</h3><div class="team">England national under-16 association football team(20182019) [appearances: 11, goals: 4]</div><div class="team">Birmingham City F.C.(20192020) [appearances: 41, goals: 4]</div><div class="team">England national under-17 association football team(2019-09-062019-09-10) [appearances: 3, goals: 2]</div><div class="team">Borussia Dortmund(20202023) [appearances: 92, goals: 12]</div><div class="team">England national under-21 association football team(2020-09-042020-10-13) [appearances: 4, goals: 1]</div><div class="team">England men&#x27;s national association football team(2020-11-12present) [appearances: 60, goals: 14]</div><div class="team">Real Madrid Club de Fútbol(2023present) [appearances: 95, goals: 37]</div></div>
+  <div class="section"><h3>Awards</h3><div class="award">Kopa Trophy</div></div>
+  <div class="section"><h3>Facts</h3><div class="fact">Bellingham became the youngest first-team player in Birmingham City&#x27;s history when he made his senior debut in August 2019 at the age of 16. <a href="https://en.wikipedia.org/wiki/Jude_Bellingham">[src]</a></div><div class="fact">Bellingham signed for Real Madrid in 2023 for €103 million. <a href="https://en.wikipedia.org/wiki/Jude_Bellingham">[src]</a></div><div class="fact">Bellingham is England&#x27;s all-time highest goal-scorer in a single World Cup tournament, having scored seven goals at the 2026 World Cup. <a href="https://en.wikipedia.org/wiki/Jude_Bellingham">[src]</a></div></div>
+  
+  <div class="checked">Checked by claude-sonnet (agent7)</div>
+</div><div class="card">
+  <div class="card-header">
+    <img class="card-photo" src="https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1c/Pedri_France_v_Spain_7.24.26-245.jpg/960px-Pedri_France_v_Spain_7.24.26-245.jpg" alt="Pedri" title="Bryan Berlin">
+    <div>
+      <span class="card-name">Pedri</span>
+      <span class="card-status" style="background:#0d6efd">checked</span>
+    </div>
+  </div>
+  <div class="card-desc">Spanish association football player</div>
+  <div class="section"><h3>Teams</h3><div class="team">UD Tegueste(20132015)</div><div class="team">CD Laguna de Tenerife(20152018)</div><div class="team">UD Las Palmas(20182019)</div><div class="team">UD Las Palmas(20192020) [appearances: 36, goals: 4]</div><div class="team">Spain national under-17 association football team(20192019) [appearances: 5, goals: 0]</div><div class="team">Spain national under-18 football team(20192019) [appearances: 2, goals: 1]</div><div class="team">FC Barcelona(2020present) [appearances: 173, goals: 23]</div><div class="team">Spain national under-19 football team(20202020) [appearances: 1, goals: 0]</div><div class="team">Spain national under-21 association football team(20202020) [appearances: 4, goals: 0]</div><div class="team">Spain national under-23 football team(20212021) [appearances: 7, goals: 0]</div><div class="team">Spain men&#x27;s national football team(2021-03-25present) [appearances: 53, goals: 6]</div></div>
+  <div class="section"><h3>Awards</h3><div class="award">Kopa Trophy</div></div>
+  <div class="section"><h3>Facts</h3><div class="fact">Pedri was rejected by Real Madrid in 2018 after a trial where he was told he was not at their level. <a href="https://en.wikipedia.org/wiki/Pedri">[src]</a></div><div class="fact">Pedri won the Golden Boy and Kopa Trophy in 2021, recognizing him as one of the best young players in the world. <a href="https://en.wikipedia.org/wiki/Pedri">[src]</a></div><div class="fact">Pedri was named Young Player of the Tournament at Euro 2020. <a href="https://en.wikipedia.org/wiki/Pedri">[src]</a></div></div>
+  
+  <div class="checked">Checked by claude-sonnet (agent7)</div>
+</div><div class="card">
+  <div class="card-header">
+    <img class="card-photo" src="https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e3/Lucy_Bronze_%282019%29_%28cropped%29.jpg/960px-Lucy_Bronze_%282019%29_%28cropped%29.jpg" alt="Lucy Bronze" title="James Boyes from UK">
+    <div>
+      <span class="card-name">Lucy Bronze</span>
+      <span class="card-status" style="background:#0d6efd">checked</span>
+    </div>
+  </div>
+  <div class="card-desc">English footballer (born 1991)</div>
+  <div class="section"><h3>Teams</h3><div class="team">Sunderland A.F.C. Women(20072010)</div><div class="team">England women&#x27;s national under-17 association football team(20082008) [appearances: 6, goals: 0]</div><div class="team">England women&#x27;s national under-19 association football team(20092010) [appearances: 20, goals: 0]</div><div class="team">Everton F.C. Women(20102012) [appearances: 24, goals: 3]</div><div class="team">England women&#x27;s national under-20 football team(20102010) [appearances: 3, goals: 0]</div><div class="team">England women&#x27;s national under-23 association football team(20102013)</div><div class="team">Liverpool F.C. Women(20122014) [appearances: 28, goals: 3]</div><div class="team">England women&#x27;s national football team(2013present)</div><div class="team">Manchester City W.F.C.(20142017)</div><div class="team">OL Lyonnes(20172020)</div><div class="team">Manchester City W.F.C.(20202022)</div><div class="team">FC Barcelona(20222024-06-30)</div></div>
+  <div class="section"><h3>Awards</h3><div class="award">BBC Women&#x27;s Footballer of the Year (2018)</div><div class="award">BBC Women&#x27;s Footballer of the Year (2020)</div><div class="award">The Best FIFA Women&#x27;s Player (2020)</div></div>
+  <div class="section"><h3>Facts</h3><div class="fact">Bronze won five Champions League titles, three with Lyon and two with Barcelona. <a href="https://en.wikipedia.org/wiki/Lucy_Bronze">[src]</a></div><div class="fact">She was the first English footballer to win the UEFA Women&#x27;s Player of the Year Award. <a href="https://en.wikipedia.org/wiki/Lucy_Bronze">[src]</a></div><div class="fact">Bronze scored the winning goal from outside the penalty area against Norway at the 2015 World Cup. <a href="https://en.wikipedia.org/wiki/Lucy_Bronze">[src]</a></div></div>
+  
+  <div class="checked">Checked by claude-sonnet (agent7)</div>
+</div><div class="card">
+  <div class="card-header">
+    <img class="card-photo" src="https://thumb.wikimedia.org/wikipedia/commons/thumb/5/54/Gianluigi_Buffon_%2831784615942%29_%28cropped%29.jpg/960px-Gianluigi_Buffon_%2831784615942%29_%28cropped%29.jpg" alt="Gianluigi Buffon" title="Original: Doha Stadium Plus Qatar from Doha, Qatar Derivative work: Alza08 Author:">
+    <div>
+      <span class="card-name">Gianluigi Buffon</span>
+      <span class="card-status" style="background:#0d6efd">checked</span>
+    </div>
+  </div>
+  <div class="card-desc">former Italian footballer (born 1978)</div>
+  <div class="section"><h3>Teams</h3><div class="team">Italy national under-16 football team(19931994) [appearances: 3, goals: 0]</div><div class="team">Italy national under-18 football team(19941995) [appearances: 3, goals: 0]</div><div class="team">Parma Calcio 1913(19952001) [appearances: 169, goals: 0]</div><div class="team">Italy national under-17 football team(19951995) [appearances: 3, goals: 0]</div><div class="team">Italy national under-21 football team(19951997) [appearances: 11, goals: 0]</div><div class="team">Italy men&#x27;s national association football team(19972018) [appearances: 176, goals: 0]</div><div class="team">Italy national under-23 football team(19971997) [appearances: 4, goals: 1]</div><div class="team">Juventus FC(20012018) [appearances: 509, goals: 0]</div><div class="team">Paris Saint-Germain FC(20182019-06) [appearances: 17, goals: 0]</div><div class="team">Juventus FC(2019-07-042021-06) [appearances: 17, goals: 0]</div><div class="team">Parma Calcio 1913(2021-062023-08) [appearances: 43, goals: 0]</div></div>
+  <div class="section"><h3>Awards</h3><div class="award">Adidas Golden Ball (2017)</div><div class="award">Officer of the Order of Merit of the Italian Republic (2006-12-12)</div><div class="award">Bravo Award (1999)</div><div class="award">Serie A Goalkeeper of the Year (1999)</div><div class="award">UEFA Club Footballer of the Year (2003)</div><div class="award">Best European Goalkeeper (2003)</div><div class="award">IFFHS World&#x27;s Best Goalkeeper (2003)</div><div class="award">Golden Foot (2016)</div><div class="award">UEFA President&#x27;s Award (2024)</div></div>
+  <div class="section"><h3>Facts</h3><div class="fact">Buffon holds the record for the most appearances in Serie A. <a href="https://en.wikipedia.org/wiki/Gianluigi_Buffon">[src]</a></div><div class="fact">He is the most capped goalkeeper of all time with 176 international caps. <a href="https://en.wikipedia.org/wiki/Gianluigi_Buffon">[src]</a></div><div class="fact">Buffon was the first goalkeeper to win the Serie A Footballer of the Year award. <a href="https://en.wikipedia.org/wiki/Gianluigi_Buffon">[src]</a></div><div class="fact">He is the only goalkeeper to win the UEFA Club Footballer of the Year award. <a href="https://en.wikipedia.org/wiki/Gianluigi_Buffon">[src]</a></div></div>
+  
+  <div class="checked">Checked by claude-sonnet (agent7)</div>
+</div><div class="card">
+  <div class="card-header">
+    <img class="card-photo" src="https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a4/Thibaut_Courtois_Belgium_v_USA_6_July_2026-076_%28cropped%29.jpg/960px-Thibaut_Courtois_Belgium_v_USA_6_July_2026-076_%28cropped%29.jpg" alt="Thibaut Courtois" title="Bryan Berlin">
+    <div>
+      <span class="card-name">Thibaut Courtois</span>
+      <span class="card-status" style="background:#0d6efd">checked</span>
+    </div>
+  </div>
+  <div class="card-desc">Belgian association football player (born 1992)</div>
+  <div class="section"><h3>Teams</h3><div class="team">Belgium national under-18 football team(20092010) [appearances: 4, goals: 0]</div><div class="team">K.R.C. Genk(20092011-06-30) [appearances: 41, goals: 0]</div><div class="team">Atlético Madrid(20112014) [appearances: 111, goals: 0]</div><div class="team">Chelsea F.C.(20112018-08) [appearances: 126, goals: 0]</div><div class="team">Belgium men&#x27;s national football team(2011-11-15present) [appearances: 115, goals: 0]</div><div class="team">Real Madrid Club de Fútbol(2018-08present) [appearances: 240, goals: 0]</div></div>
+  <div class="section"><h3>Awards</h3><div class="award">Belgian Sportsman of the year (2014)</div><div class="award">Premier League Golden Glove (2017)</div><div class="award">The Best FIFA Goalkeeper (2018)</div></div>
+  <div class="section"><h3>Facts</h3><div class="fact">Courtois won the Golden Glove at the 2018 FIFA World Cup, helping Belgium finish third. <a href="https://en.wikipedia.org/wiki/Thibaut_Courtois">[src]</a></div><div class="fact">In 2018, Courtois became the most expensive goalkeeper signed by a La Liga club. <a href="https://en.wikipedia.org/wiki/Thibaut_Courtois">[src]</a></div><div class="fact">Courtois won the Ricardo Zamora Trophy in the 2013–14 season for conceding the fewest goals. <a href="https://en.wikipedia.org/wiki/Thibaut_Courtois">[src]</a></div></div>
+  
+  <div class="checked">Checked by claude-sonnet (agent7)</div>
+</div><div class="card">
+  <div class="card-header">
+    <img class="card-photo" src="https://upload.wikimedia.org/wikipedia/commons/c/c4/Chelsea_FC_Women_v_Everton_FC_Women%2C_12_September_2021_%2810%29_%28cropped%29.jpg" alt="Sam Kerr" title="Katie Chan">
+    <div>
+      <span class="card-name">Sam Kerr</span>
+      <span class="card-status" style="background:#0d6efd">checked</span>
+    </div>
+  </div>
+  <div class="card-desc">Australian soccer player</div>
+  <div class="section"><h3>Teams</h3><div class="team">Perth Glory FC(20082011) [appearances: 22, goals: 5]</div><div class="team">Australia women&#x27;s national under-17 association football team(20082009) [appearances: 11, goals: 4]</div><div class="team">Australia women&#x27;s national association football team(2009present) [appearances: 88, goals: 42]</div><div class="team">Sydney FC(20122013) [appearances: 12, goals: 9]</div><div class="team">Western New York Flash(20132013) [appearances: 19, goals: 6]</div><div class="team">Sydney FC(20132014) [appearances: 12, goals: 4]</div><div class="team">Western New York Flash(20142014) [appearances: 20, goals: 9]</div><div class="team">Perth Glory FC(20142019) [appearances: 49, goals: 52]</div><div class="team">Gotham FC(20152017) [appearances: 40, goals: 28]</div><div class="team">Chicago Stars FC(20182019-12-31) [appearances: 43, goals: 35]</div><div class="team">Chelsea F.C. Women(2020-01-012026) [appearances: 20, goals: 13]</div></div>
+  <div class="section"><h3>Awards</h3><div class="award">National Women&#x27;s Soccer League Most Valuable Player (2019)</div><div class="award">National Women&#x27;s Soccer League Most Valuable Player (2017)</div><div class="award">National Women&#x27;s Soccer League Golden Boot (2019)</div><div class="award">National Women&#x27;s Soccer League Golden Boot (2018)</div><div class="award">National Women&#x27;s Soccer League Golden Boot (2017)</div></div>
+  <div class="section"><h3>Facts</h3><div class="fact">Kerr is the all-time leading Australian international scorer. <a href="https://en.wikipedia.org/wiki/Sam_Kerr">[src]</a></div><div class="fact">She is the only female soccer player to have won the Golden Boot in three different leagues across three different continents. <a href="https://en.wikipedia.org/wiki/Sam_Kerr">[src]</a></div><div class="fact">In 2019, Kerr became the first player to be named NWSL Most Valuable Player twice. <a href="https://en.wikipedia.org/wiki/Sam_Kerr">[src]</a></div></div>
+  
+  <div class="checked">Checked by claude-sonnet (agent7)</div>
+</div><div class="card">
+  <div class="card-header">
+    <img class="card-photo" src="https://thumb.wikimedia.org/wikipedia/commons/thumb/7/70/Florian_Wirtz_Ecuador_v_Germany_25_June_2026-181_%28cropped%29.jpg/960px-Florian_Wirtz_Ecuador_v_Germany_25_June_2026-181_%28cropped%29.jpg" alt="Florian Wirtz" title="Bryan Berlin">
+    <div>
+      <span class="card-name">Florian Wirtz</span>
+      <span class="card-status" style="background:#0d6efd">checked</span>
+    </div>
+  </div>
+  <div class="card-desc">German association football player (born 2003)</div>
+  <div class="section"><h3>Teams</h3><div class="team">Germany national under-15 football team(20182018) [appearances: 1, goals: 0]</div><div class="team">Germany national under-16 football team(20182019) [appearances: 5, goals: 0]</div><div class="team">Germany national under-17 association football team(20192020) [appearances: 4, goals: 0]</div><div class="team">Bayer 04 Leverkusen(20202025) [appearances: 140, goals: 35]</div><div class="team">Germany national under-21 football team(20202021) [appearances: 6, goals: 2]</div><div class="team">Germany men&#x27;s national association football team(2021present) [appearances: 48, goals: 12]</div><div class="team">Liverpool F.C.(2025present) [appearances: 39, goals: 5]</div></div>
+  
+  <div class="section"><h3>Facts</h3><div class="fact">Wirtz joined Liverpool in June 2025 for a fee that set a new Premier League transfer record. <a href="https://en.wikipedia.org/wiki/Florian_Wirtz">[src]</a></div><div class="fact">He became the youngest goalscorer in Bundesliga history at the age of 17 years and 34 days. <a href="https://en.wikipedia.org/wiki/Florian_Wirtz">[src]</a></div><div class="fact">Wirtz scored his first senior goal for Germany seven seconds into a friendly match against France. <a href="https://en.wikipedia.org/wiki/Florian_Wirtz">[src]</a></div></div>
+  
+  <div class="checked">Checked by claude-sonnet (agent7)</div>
+</div><div class="card">
+  <div class="card-header">
+    <img class="card-photo" src="https://thumb.wikimedia.org/wikipedia/commons/thumb/4/44/Jamal_Musiala_Ecuador_v_Germany_25_June_2026-174_%28cropped%29.jpg/960px-Jamal_Musiala_Ecuador_v_Germany_25_June_2026-174_%28cropped%29.jpg" alt="Jamal Musiala" title="Bryan Berlin">
+    <div>
+      <span class="card-name">Jamal Musiala</span>
+      <span class="card-status" style="background:#0d6efd">checked</span>
+    </div>
+  </div>
+  <div class="card-desc">German footballer (born 2003)</div>
+  <div class="section"><h3>Teams</h3><div class="team">England national under-15 association football team(20162017) [appearances: 3, goals: 4]</div><div class="team">England national under-16 association football team(20182019) [appearances: 5, goals: 2]</div><div class="team">Germany national under-16 football team(20182018) [appearances: 2, goals: 0]</div><div class="team">England national under-17 association football team(20192020) [appearances: 9, goals: 2]</div><div class="team">FC Bayern Munich II(20202020) [appearances: 10, goals: 2]</div><div class="team">England national under-21 association football team(20202020) [appearances: 2, goals: 1]</div><div class="team">FC Bayern Munich(2020present) [appearances: 154, goals: 48]</div><div class="team">Germany men&#x27;s national association football team(2021present) [appearances: 42, goals: 9]</div></div>
+  
+  <div class="section"><h3>Facts</h3><div class="fact">Musiala was the joint winner of the Golden Boot at Euro 2024 with three goals. <a href="https://en.wikipedia.org/wiki/Jamal_Musiala">[src]</a></div><div class="fact">In September 2020, Musiala became Bayern Munich&#x27;s youngest Bundesliga goalscorer, aged 17 years and 205 days. <a href="https://en.wikipedia.org/wiki/Jamal_Musiala">[src]</a></div><div class="fact">Musiala scored his first career hat-trick in October 2024, in a 4–0 DFB-Pokal win over Mainz. <a href="https://en.wikipedia.org/wiki/Jamal_Musiala">[src]</a></div></div>
+  
+  <div class="checked">Checked by claude-sonnet (agent7)</div>
+</div><div class="card">
+  <div class="card-header">
+    <img class="card-photo" src="https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a3/Harry_Kane_England_v_Ghana_23_June_2026-219_%28cropped%29.jpg/960px-Harry_Kane_England_v_Ghana_23_June_2026-219_%28cropped%29.jpg" alt="Harry Kane" title="Bryan Berlin">
+    <div>
+      <span class="card-name">Harry Kane</span>
+      <span class="card-status" style="background:#0d6efd">checked</span>
+    </div>
+  </div>
+  <div class="card-desc">English association football player (born 1993)</div>
+  <div class="section"><h3>Teams</h3><div class="team">Arsenal F.C. Under-21s and Academy(20022002)</div><div class="team">Tottenham Hotspur F.C. Reserves and Academy(20042009)</div><div class="team">Watford F.C. Under-23s(20042004)</div><div class="team">Tottenham Hotspur F.C.(20092023) [appearances: 317, goals: 213]</div><div class="team">England national under-17 association football team(20102010) [appearances: 6, goals: 2]</div><div class="team">England national under-19 association football team(20102012) [appearances: 14, goals: 6]</div><div class="team">Leyton Orient F.C.(20112011) [appearances: 18, goals: 5]</div><div class="team">Millwall F.C.(2012-012012-05) [appearances: 22, goals: 7]</div><div class="team">Norwich City F.C.(2012-082013) [appearances: 3, goals: 0]</div><div class="team">Leicester City F.C.(20132013) [appearances: 13, goals: 2]</div><div class="team">England national under-20 association football team(20132013) [appearances: 3, goals: 1]</div><div class="team">England national under-21 association football team(20132015) [appearances: 14, goals: 8]</div><div class="team">England men&#x27;s national association football team(2015present) [appearances: 125, goals: 91]</div><div class="team">FC Bayern Munich(2023present) [appearances: 99, goals: 101]</div></div>
+  <div class="section"><h3>Awards</h3><div class="award">Member of the Order of the British Empire</div><div class="award">European Golden Shoe</div><div class="award">Ballon d&#x27;Or (2026)</div></div>
+  <div class="section"><h3>Facts</h3><div class="fact">Harry Kane is the all-time top goalscorer for both Tottenham Hotspur and the England national team. <a href="https://en.wikipedia.org/wiki/Harry_Kane">[src]</a></div><div class="fact">Kane is the highest-scoring English player in the UEFA Champions League. <a href="https://en.wikipedia.org/wiki/Harry_Kane">[src]</a></div><div class="fact">Kane is England&#x27;s most-capped male player. <a href="https://en.wikipedia.org/wiki/Harry_Kane">[src]</a></div></div>
+  
+  <div class="checked">Checked by claude-sonnet (agent7)</div>
+</div><div class="card">
+  <div class="card-header">
+    <img class="card-photo" src="https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d3/Trinity_Rodman_%28cropped%29.jpg/960px-Trinity_Rodman_%28cropped%29.jpg" alt="Trinity Rodman" title="S. Davis">
+    <div>
+      <span class="card-name">Trinity Rodman</span>
+      <span class="card-status" style="background:#0d6efd">checked</span>
+    </div>
+  </div>
+  <div class="card-desc">American soccer player</div>
+  <div class="section"><h3>Teams</h3><div class="team">United States women&#x27;s national under-17 soccer team(20172018)</div><div class="team">United States women&#x27;s national under-20 association football team(20192020)</div><div class="team">Washington State Cougars women&#x27;s soccer(20202020) [appearances: 0, goals: 0]</div><div class="team">Washington Spirit(2021present)</div><div class="team">United States women&#x27;s national soccer team(2022present)</div></div>
+  <div class="section"><h3>Awards</h3><div class="award">National Women&#x27;s Soccer League Rookie of the Year (2021)</div></div>
+  <div class="section"><h3>Facts</h3><div class="fact">In January 2026, Rodman signed a three-year contract with the Washington Spirit that reportedly made her the highest-paid female player in the world. <a href="https://en.wikipedia.org/wiki/Trinity_Rodman">[src]</a></div><div class="fact">At age 18, Rodman became the youngest player drafted in NWSL history, going second overall to the Washington Spirit in 2021. <a href="https://en.wikipedia.org/wiki/Trinity_Rodman">[src]</a></div><div class="fact">Rodman scored three goals at the 2024 Paris Olympics, where the United States won gold. <a href="https://en.wikipedia.org/wiki/Trinity_Rodman">[src]</a></div></div>
+  
+  <div class="checked">Checked by claude-sonnet (agent7)</div>
+</div>
+</body>
+</html>
