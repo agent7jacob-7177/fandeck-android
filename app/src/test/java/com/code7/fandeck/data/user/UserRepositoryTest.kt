@@ -4,11 +4,17 @@ import android.content.Context
 import androidx.room.Room
 import androidx.test.core.app.ApplicationProvider
 import com.code7.fandeck.data.model.Athlete
+import com.code7.fandeck.data.model.Award
+import com.code7.fandeck.data.model.PartialDate
+import com.code7.fandeck.data.model.TeamKind
+import com.code7.fandeck.data.model.TeamSpell
+import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.flow.take
 import kotlinx.coroutines.test.runTest
 import org.junit.After
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
+import org.junit.Assert.assertNull
 import org.junit.Assert.assertTrue
 import org.junit.Before
 import org.junit.Test
@@ -145,5 +151,110 @@ class UserRepositoryTest {
             userDao.favorites().take(1).collect { favs = it }
             assertEquals(1, favs.size)
             assertEquals("Q1", favs[0].athleteId)
+        }
+
+    private fun athlete(
+        id: String,
+        name: String = "Athlete $id",
+    ) = Athlete(id = id, name = name, sport = "soccer", reviewed = false)
+
+    @Test
+    fun pinStoresNotifyAndStartsWithoutSnapshotSlotOrBadge() =
+        runTest {
+            assertTrue(repo.pin(athlete("Q1"), notify = true))
+            assertEquals(
+                Pin("Q1", "Athlete Q1", "soccer", 0, notify = true, snapshot = null, slot = null, badge = null),
+                repo.pins.first().single(),
+            )
+        }
+
+    @Test
+    fun toggleFavoritePinsWithAlertsOff() =
+        runTest {
+            repo.toggleFavorite(athlete("Q1"))
+            assertFalse(
+                repo.pins
+                    .first()
+                    .single()
+                    .notify,
+            )
+        }
+
+    @Test
+    fun pinningAgainChangesNotifyAndKeepsTheRest() =
+        runTest {
+            val snapshot =
+                PinSnapshot(
+                    teams = listOf(TeamSpell("Q7156", "FC Barcelona", TeamKind.CLUB, stats = mapOf("apps" to 520))),
+                    awards = listOf(Award("Ballon d'Or", PartialDate("2009"))),
+                )
+            repo.pin(athlete("Q1"), notify = false)
+            repo.setSlot("Q1", 4)
+            repo.setBadge("Q1", "New award")
+            repo.setSnapshot("Q1", snapshot)
+
+            assertTrue(repo.pin(athlete("Q1", "Renamed"), notify = true))
+
+            assertEquals(
+                Pin("Q1", "Renamed", "soccer", 0, notify = true, snapshot = snapshot, slot = 4, badge = "New award"),
+                repo.pins.first().single(),
+            )
+        }
+
+    @Test
+    fun slotAndBadgeCanBeCleared() =
+        runTest {
+            repo.pin(athlete("Q1"), notify = false)
+            repo.setSlot("Q1", 2)
+            repo.setBadge("Q1", "New")
+            repo.setSlot("Q1", null)
+            repo.setBadge("Q1", null)
+            val pin = repo.pins.first().single()
+            assertNull(pin.slot)
+            assertNull(pin.badge)
+        }
+
+    @Test
+    fun settersIgnoreUnpinnedAthletes() =
+        runTest {
+            repo.setSlot("Q9", 1)
+            repo.setBadge("Q9", "New")
+            repo.setSnapshot("Q9", PinSnapshot())
+            assertTrue(repo.pins.first().isEmpty())
+        }
+
+    @Test
+    fun unpinRemovesOnlyThatPin() =
+        runTest {
+            repo.pin(athlete("Q1"), notify = false)
+            repo.pin(athlete("Q2"), notify = false)
+            repo.unpin("Q1")
+            assertEquals(listOf("Q2"), repo.pins.first().map { it.athleteId })
+        }
+
+    @Test
+    fun pinsAreCappedButExistingPinsCanStillChange() =
+        runTest {
+            repeat(UserRepository.MAX_PINS) { assertTrue(repo.pin(athlete("Q$it"), notify = false)) }
+
+            assertFalse(repo.pin(athlete("Q100"), notify = false))
+            assertTrue(repo.pin(athlete("Q0"), notify = true))
+            assertEquals(20, repo.pins.first().size)
+
+            repo.unpin("Q1")
+            assertTrue(repo.pin(athlete("Q100"), notify = false))
+        }
+
+    @Test
+    fun unreadableSnapshotReadsAsNone() =
+        runTest {
+            repo.pin(athlete("Q1"), notify = true)
+            userDao.setSnapshot("Q1", "not json")
+            assertNull(
+                repo.pins
+                    .first()
+                    .single()
+                    .snapshot,
+            )
         }
 }
