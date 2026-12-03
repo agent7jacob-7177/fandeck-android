@@ -6,6 +6,7 @@ import androidx.room.Entity
 import androidx.room.Insert
 import androidx.room.OnConflictStrategy
 import androidx.room.Query
+import androidx.room.Transaction
 import androidx.room.TypeConverter
 import androidx.room.TypeConverters
 import kotlinx.coroutines.flow.Flow
@@ -54,4 +55,29 @@ interface InterestDao {
 
     @Query("DELETE FROM interests")
     suspend fun clear()
+
+    /**
+     * Read-decay-write in a single transaction.
+     *
+     * For each [keys], loads the existing interest (if any) and writes back a new
+     * interest with [newWeight] and the current [nowMs]. This ensures two concurrent
+     * signals cannot lose each other's updates.
+     */
+    @Transaction
+    suspend fun accumulate(
+        key: String,
+        kind: InterestKind,
+        newWeight: Double,
+        nowMs: Long,
+    ) {
+        val existing = get(key, kind)
+        val updated =
+            Interest(
+                key = key,
+                kind = kind,
+                weight = (existing?.weight ?: 0.0) + newWeight,
+                updatedAt = nowMs,
+            )
+        put(updated)
+    }
 }

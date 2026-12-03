@@ -40,7 +40,12 @@ interface PinDao {
     @Query("SELECT COUNT(*) FROM favorites")
     suspend fun count(): Int
 
-    @Query("UPDATE favorites SET name = :name, sport = :sport, notify = :notify WHERE athlete_id = :id")
+    /** Turning notify on drops the old snapshot. SQLite reads `notify` here as it was before the update. */
+    @Query(
+        "UPDATE favorites SET name = :name, sport = :sport, " +
+            "snapshot = CASE WHEN notify = 0 AND :notify = 1 THEN NULL ELSE snapshot END, " +
+            "notify = :notify WHERE athlete_id = :id",
+    )
     suspend fun updatePin(
         id: String,
         name: String,
@@ -85,7 +90,8 @@ interface UserDao : PinDao {
     suspend fun remove(id: String)
 
     /**
-     * Adds the row, or updates an existing one without losing its snapshot, slot, badge or date.
+     * Adds the row, or updates an existing one without losing its slot, badge or date.
+     * The snapshot is kept too, except when notify turns on.
      * Returns false, changing nothing, when the row is new and there are already [max] rows.
      */
     @Transaction
