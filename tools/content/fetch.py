@@ -21,7 +21,14 @@ from pathlib import Path
 # Constants
 # ---------------------------------------------------------------------------
 
-UA = "FanDeckContentTools/0.1 (https://github.com/agent7jacob-7177/fandeck-android)"
+def _version_name() -> str:
+    """versionName from app/build.gradle.kts, for the User-Agent DATA_FORMAT.md asks for."""
+    gradle = Path(__file__).resolve().parents[2] / "app" / "build.gradle.kts"
+    match = re.search(r'versionName\s*=\s*"([^"]+)"', gradle.read_text()) if gradle.exists() else None
+    return match.group(1) if match else "dev"
+
+
+UA = f"FanDeck/{_version_name()} (https://github.com/agent7jacob-7177/fandeck-android)"
 WD = "https://www.wikidata.org/w/api.php"
 COMMONS = "https://commons.wikimedia.org/w/api.php"
 WIKIPEDIA = "https://en.wikipedia.org/api/rest_v1/page/summary/"
@@ -32,7 +39,9 @@ CACHE_DIR = BASE / "content" / ".cache"
 ATHLETES_DIR = BASE / "content" / "athletes"
 LISTS_DIR = BASE / "content" / "lists"
 
-semaphore = None  # lazily initialised in main()
+# At most 3 requests in flight across all threads (DATA_FORMAT.md).
+semaphore = threading.Semaphore(MAX_IN_FLIGHT)
+BATCH = 50  # wbgetentities limit
 
 
 # ---------------------------------------------------------------------------
@@ -55,26 +64,19 @@ def _request(url: str) -> str:
 
 
 def _get(url: str, params: dict | None = None) -> str:
-    """GET with retry logic and a semaphore for concurrency control."""
-    global semaphore
-    if semaphore is None:
-        semaphore = threading.Semaphore(MAX_IN_FLIGHT)
-
-    while True:
+    """GET with the shared in-flight limit; on 429/503 wait Retry-After (5 s if absent) and retry once."""
+    for attempt in range(2):
         with semaphore:
-            req = urllib.request.Request(
-                _url(url, params), headers={"User-Agent": UA}
-            )
+            req = urllib.request.Request(_url(url, params), headers={"User-Agent": UA})
             try:
                 with urllib.request.urlopen(req, timeout=120) as resp:
-                    body = resp.read().decode("utf-8")
+                    return resp.read().decode("utf-8")
             except urllib.error.HTTPError as exc:
-                if exc.code in (429, 503):
-                    wait = float(exc.headers.get("Retry-After", 5))
-                    time.sleep(wait)
-                    continue
-                raise
-            return body
+                if exc.code not in (429, 503) or attempt == 1:
+                    raise
+                wait = float(exc.headers.get("Retry-After") or 5)
+        time.sleep(wait)
+    raise RuntimeError("unreachable")
 
 
 # ---------------------------------------------------------------------------
@@ -108,70 +110,68 @@ def _cache_put(prefix: str, key: str, body: str) -> None:
 # ---------------------------------------------------------------------------
 
 
+def _entity_key(qid: str) -> str:
+    return f"entity_{qid}"
+
+
+def fetch_entities(qids: list[str]) -> dict[str, dict]:
+    """Full entities (labels, claims, enwiki sitelink) by QID, cached one file per QID, fetched 50 at a time."""
+    out: dict[str, dict] = {}
+    missing = []
+    for qid in dict.fromkeys(qids):
+        cached = _cache_get("wikidata", _entity_key(qid))
+        if cached:
+            out[qid] = json.loads(cached)
+        else:
+            missing.append(qid)
+    for start in range(0, len(missing), BATCH):
+        batch = missing[start : start + BATCH]
+        body = _get(WD, {
+            "action": "wbgetentities",
+            "ids": "|".join(batch),
+            "props": "labels|descriptions|claims|sitelinks",
+            "languages": "en",
+            "sitefilter": "enwiki",
+            "format": "json",
+        })
+        for qid, entity in json.loads(body).get("entities", {}).items():
+            if "missing" in entity:
+                continue
+            _cache_put("wikidata", _entity_key(qid), json.dumps(entity, ensure_ascii=False))
+            out[qid] = entity
+    return out
+
+
 def fetch_entity(qid: str) -> dict:
-    """Fetch a single Wikidata entity; cache raw response."""
-    cached = _cache_get("wikidata", f"entity_{qid}")
-    if cached:
-        return json.loads(cached)
-    body = _get(WD, {
-        "action": "wbgetentities",
-        "ids": qid,
-        "props": "labels|descriptions|claims|sitelinks",
-        "languages": "en",
-        "sitefilter": "enwiki",
-        "format": "json",
-    })
-    _cache_put("wikidata", f"entity_{qid}", body)
-    return json.loads(body)
+    """One entity (the entity object, not the API envelope)."""
+    return fetch_entities([qid]).get(qid, {})
 
 
-def fetch_entities_batch(qids: list[str]) -> dict:
-    """Fetch up to 50 entities in one call."""
-    if not qids:
-        return {}
-    cached = _cache_get("wikidata", f"entities_batch")
-    if cached:
-        return json.loads(cached)
-    body = _get(WD, {
-        "action": "wbgetentities",
-        "ids": "|".join(qids),
-        "props": "labels|descriptions|claims|sitelinks",
-        "languages": "en",
-        "sitefilter": "enwiki",
-        "format": "json",
-    })
-    _cache_put("wikidata", "entities_batch", body)
-    return json.loads(body)
+def fetch_labels(qids: list[str]) -> dict[str, str]:
+    """English labels by QID, cached one file per QID, fetched 50 at a time."""
+    out: dict[str, str] = {}
+    missing = []
+    for qid in dict.fromkeys(qids):
+        cached = _cache_get("labels", qid)
+        if cached is not None:
+            if cached:
+                out[qid] = cached
+        else:
+            missing.append(qid)
+    for start in range(0, len(missing), BATCH):
+        batch = missing[start : start + BATCH]
+        body = _get(WD, {"action": "wbgetentities", "ids": "|".join(batch), "props": "labels", "languages": "en", "format": "json"})
+        entities = json.loads(body).get("entities", {})
+        for qid in batch:
+            label = entities.get(qid, {}).get("labels", {}).get("en", {}).get("value", "")
+            _cache_put("labels", qid, label)
+            if label:
+                out[qid] = label
+    return out
 
 
-def fetch_labels_batch(qids: list[str]) -> dict[str, str]:
-    """Fetch English labels for up to 50 QIDs; return {qid: label}."""
-    if not qids:
-        return {}
-    # Build a unique cache key for this set of QIDs
-    key = "labels_" + "_".join(sorted(qids))
-    cached = _cache_get("wikidata", key)
-    if cached:
-        data = json.loads(cached)
-        return {
-            k: v["labels"]["en"]["value"]
-            for k, v in data["entities"].items()
-            if "en" in v.get("labels", {})
-        }
-    body = _get(WD, {
-        "action": "wbgetentities",
-        "ids": "|".join(qids),
-        "props": "labels",
-        "languages": "en",
-        "format": "json",
-    })
-    _cache_put("wikidata", key, body)
-    data = json.loads(body)
-    return {
-        k: v["labels"]["en"]["value"]
-        for k, v in data["entities"].items()
-        if "en" in v.get("labels", {})
-    }
+# Kept for callers of the first version.
+fetch_labels_batch = fetch_labels
 
 
 def fetch_imageinfo(file_name: str) -> dict:
@@ -205,21 +205,19 @@ def fetch_summary(title: str) -> dict:
 
 
 def fetch_article_text(title: str) -> str:
-    """Fetch the plain-text Wikipedia article (extracttext API)."""
-    encoded = urllib.parse.quote(title.replace(" ", "_"), safe="")
-    url = (
-        "https://en.wikipedia.org/w/api.php?action=query&"
-        "prop=revisions&rvprop=content&rvslots=main&"
-        "format=json&titles=" + encoded
-    )
-    body = _get(url)
-    data = json.loads(body)
-    pages = data.get("query", {}).get("pages", {})
-    for page in pages.values():
-        revs = page.get("revisions", [])
-        if revs:
-            return revs[0].get("*", "")
-    return ""
+    """The article as plain text (TextExtracts), so P4 can check fact sentences verbatim; cached."""
+    key = "article_" + title.replace(" ", "_").replace("/", "_")
+    cached = _cache_get("wikipedia", key)
+    if cached is not None:
+        return cached
+    body = _get("https://en.wikipedia.org/w/api.php", {
+        "action": "query", "prop": "extracts", "explaintext": 1, "redirects": 1,
+        "format": "json", "formatversion": 2, "titles": title,
+    })
+    pages = json.loads(body).get("query", {}).get("pages", [])
+    text = pages[0].get("extract", "") if pages else ""
+    _cache_put("wikipedia", key, text)
+    return text
 
 
 # ---------------------------------------------------------------------------
@@ -479,6 +477,8 @@ def photo_from_imageinfo(info: dict | None) -> dict | None:
     )
     page_url = info.get("descriptionurl")
     url = info.get("thumburl") or info.get("url")
+    if url:
+        url = url.split("?", 1)[0]  # drop Commons' utm_* tracking parameters
     if not (licence and credit and page_url and url):
         return None
     if not ALLOWED_LICENCE.match(licence):
@@ -543,7 +543,7 @@ def fetch_athlete(qid: str, sports: list[dict]) -> dict:
     """Fetch a single athlete, map, review, write, and cache article."""
     entity = fetch_entity(qid)
     refs = _referenced_ids(entity)
-    labels = fetch_labels_batch(refs)
+    labels = fetch_labels(refs)
     title = entity.get("sitelinks", {}).get("enwiki", {}).get("title")
     summary = fetch_summary(title) if title else None
     intro = intro_from_summary(summary) if summary else None
@@ -561,7 +561,7 @@ def fetch_athlete(qid: str, sports: list[dict]) -> dict:
             if photo:
                 break
     athlete = map_athlete(entity, labels, sports, intro=intro, photo=photo)
-    flags = _review_flags(athlete, sports[0] if sports else None)
+    flags = _review_flags(athlete, _sport_for(entity, sports)[1])
     write_athlete(athlete, flags, athlete["sport"], qid)
     # Cache the Wikipedia article text
     if title:
@@ -585,96 +585,28 @@ def _referenced_ids(entity: dict) -> list[str]:
 
 
 def pipeline(sport_csv: str = "soccer.csv") -> None:
-    """Run the full fetch pipeline for one sport CSV."""
-    semaphore = threading.Semaphore(MAX_IN_FLIGHT)
-
+    """Draft athlete files for every row of content/lists/<sport_csv> (P2 of the featured pack)."""
     index = json.loads((BASE / "content/v1/index.json").read_text())
     sports = index["sports"]
-
-    rows = []
     with open(LISTS_DIR / sport_csv, newline="", encoding="utf-8") as f:
-        for row in csv.DictReader(f):
-            rows.append(row)
+        qids = [row["qid"] for row in csv.DictReader(f)]
 
-    qids = [r["qid"] for r in rows]
+    entities = fetch_entities(qids)  # warms the per-QID cache in batches of 50
+    fetch_labels([ref for qid in qids for ref in _referenced_ids(entities.get(qid, {}))])
 
-    # Fetch all entities
-    entities: dict[str, dict] = {}
-    for start in range(0, len(qids), 50):
-        batch = qids[start : start + 50]
-        data = fetch_entities_batch(batch)
-        entities.update(data.get("entities", {}))
-
-    # Fetch all Wikipedia summaries
-    titles = [
-        e.get("sitelinks", {}).get("enwiki", {}).get("title")
-        for e in entities.values()
-        if e.get("sitelinks", {}).get("enwiki")
-    ]
-    for title in titles:
-        fetch_summary(title)
-
-    # Fetch image info for entities that have P18
-    for qid, entity in entities.items():
-        for st in statements(entity, "P18"):
-            fname = _value(st["mainsnak"])
-            if fname:
-                fetch_imageinfo(fname)
-                break
-
-    # Fetch all referenced labels
-    all_refs: dict[str, None] = {}
-    for entity in entities.values():
-        for prop in LABEL_PROPS:
-            for st in statements(entity, prop):
-                item = _item_id(st["mainsnak"])
-                if item:
-                    all_refs.setdefault(item)
-    if all_refs:
-        for start in range(0, len(all_refs), 50):
-            batch = list(all_refs.keys())[start : start + 50]
-            fetch_labels_batch(batch)
-
-    # Process each row
+    missing = [qid for qid in qids if qid not in entities]
     flagged = 0
-    for row in rows:
-        qid = row["qid"]
-        entity = entities.get(qid, {})
-        refs = _referenced_ids(entity)
-        labels = {
-            k: v["labels"]["en"]["value"]
-            for k, v in fetch_entities_batch(refs).get("entities", {}).items()
-            if "en" in v.get("labels", {})
-        }
-        title = entity.get("sitelinks", {}).get("enwiki", {}).get("title")
-        summary = fetch_summary(title) if title else None
-        intro = intro_from_summary(summary) if summary else None
-        photo = None
-        for st in statements(entity, "P18"):
-            fname = _value(st["mainsnak"])
-            if fname:
-                info = fetch_imageinfo(fname)
-                pages = info.get("query", {}).get("pages", {})
-                for page in pages.values():
-                    images = page.get("imageinfo") or []
-                    if images:
-                        photo = photo_from_imageinfo(images[0])
-                        break
-                if photo:
-                    break
-        athlete = map_athlete(entity, labels, sports, intro=intro, photo=photo)
-        flags = _review_flags(athlete, sports[0] if sports else None)
-        write_athlete(athlete, flags, athlete["sport"], qid)
-        if title:
-            article_text = fetch_article_text(title)
-            articles_dir = CACHE_DIR / "articles"
-            articles_dir.mkdir(parents=True, exist_ok=True)
-            (articles_dir / f"{qid}.txt").write_text(article_text, encoding="utf-8")
-        if flags:
-            flagged += 1
+    with ThreadPoolExecutor(max_workers=MAX_IN_FLIGHT) as pool:
+        futures = {pool.submit(fetch_athlete, qid, sports): qid for qid in qids if qid in entities}
+        for future in as_completed(futures):
+            athlete = future.result()
+            if _review_flags(athlete, _sport_for(entities[futures[future]], sports)[1]):
+                flagged += 1
 
-    print(f"Total athletes: {len(rows)}")
+    print(f"Total athletes: {len(qids) - len(missing)}")
     print(f"Flagged athletes: {flagged}")
+    if missing:
+        print("Missing on Wikidata: " + ", ".join(missing))
 
 
 if __name__ == "__main__":
