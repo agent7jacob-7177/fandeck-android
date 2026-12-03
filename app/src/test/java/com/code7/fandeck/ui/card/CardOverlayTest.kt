@@ -4,14 +4,18 @@ import android.content.Context
 import android.graphics.Bitmap
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.ui.platform.LocalInspectionMode
+import androidx.compose.ui.semantics.SemanticsActions
 import androidx.compose.ui.test.assertHeightIsAtLeast
+import androidx.compose.ui.test.assertIsOff
 import androidx.compose.ui.test.assertWidthIsAtLeast
 import androidx.compose.ui.test.hasClickAction
 import androidx.compose.ui.test.hasContentDescription
+import androidx.compose.ui.test.isToggleable
 import androidx.compose.ui.test.junit4.v2.createComposeRule
 import androidx.compose.ui.test.onNodeWithContentDescription
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
+import androidx.compose.ui.test.performSemanticsAction
 import androidx.compose.ui.unit.dp
 import androidx.room.Room
 import androidx.test.core.app.ApplicationProvider
@@ -197,7 +201,10 @@ class CardOverlayTest {
         waitForText("Tap a year to turn the card to it")
 
         composeTestRule.onNodeWithContentDescription("Pin card").performClick()
-        waitFor { composeTestRule.onAllNodes(hasContentDescription("Unpin card")).fetchSemanticsNodes().isNotEmpty() }
+        composeTestRule.onNodeWithText("Pin Sunil Chhetri").assertExists()
+        composeTestRule.onNode(isToggleable()).assertIsOff()
+        composeTestRule.onNodeWithText("Pin to table").performClick()
+        waitFor { composeTestRule.onAllNodes(hasContentDescription("Pin options")).fetchSemanticsNodes().isNotEmpty() }
         assertTrue(runBlocking { user.pins.first() }.any { it.athleteId == "Q561004" })
 
         composeTestRule.onNodeWithContentDescription("Close card").performClick()
@@ -216,5 +223,19 @@ class CardOverlayTest {
         composeTestRule.onNodeWithContentDescription("Close card").performClick()
         waitFor { overlay.state.value == CardOverlayUiState.Closed }
         assertEquals(3, cards().size)
+    }
+
+    @Test
+    fun holdingATableCardOpensItsPinSheetAndAPinnedOneCanBeUnpinned() {
+        waitForTable(3)
+        composeTestRule.onNode(tableCard("Sunil Chhetri")).performSemanticsAction(SemanticsActions.OnLongClick)
+        composeTestRule.onNodeWithText("Pin to table").performClick()
+        waitFor { cards().single { it.athlete.id == "Q561004" }.pinned }
+        assertEquals(CardOverlayUiState.Closed, overlay.state.value)
+
+        composeTestRule.onNode(tableCard("Sunil Chhetri")).performSemanticsAction(SemanticsActions.OnLongClick)
+        composeTestRule.onNodeWithText("Sunil Chhetri is pinned").assertExists()
+        composeTestRule.onNodeWithText("Unpin card").performClick()
+        waitFor { cards().none { it.pinned } }
     }
 }

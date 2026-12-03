@@ -10,6 +10,7 @@ import androidx.work.testing.WorkManagerTestInitHelper
 import com.code7.fandeck.FanDeckApp
 import com.code7.fandeck.data.model.Athlete
 import com.code7.fandeck.data.user.Pin
+import com.code7.fandeck.data.user.PinSnapshot
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.flow.flowOf
 import kotlinx.coroutines.runBlocking
@@ -53,6 +54,24 @@ class PinnedStatsScheduleTest {
     fun cancelledWhenNoAlertIsLeft() {
         follow(listOf(pin(true)), listOf(pin(false)))
         assertEquals(WorkInfo.State.CANCELLED, jobs().single().state)
+    }
+
+    private fun baselines() = workManager.getWorkInfosForUniqueWork(PinnedStatsSchedule.BASELINE_WORK_NAME).get()
+
+    @Test
+    fun turningAlertsOnEnqueuesAOneOffBaselineRun() {
+        follow(listOf(pin(false)))
+        assertEquals(0, baselines().size)
+        follow(listOf(pin(false)), listOf(pin(true)), listOf(pin(true)))
+        val run = baselines().single()
+        assertEquals(NetworkType.CONNECTED, run.constraints.requiredNetworkType)
+        assertEquals(null, run.periodicityInfo)
+    }
+
+    @Test
+    fun aPinThatHasItsSnapshotNeedsNoBaselineRun() {
+        follow(listOf(pin(true).copy(snapshot = PinSnapshot())))
+        assertEquals(0, baselines().size)
     }
 
     @Test

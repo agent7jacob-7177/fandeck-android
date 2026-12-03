@@ -5,6 +5,7 @@ import androidx.lifecycle.viewModelScope
 import com.code7.fandeck.data.model.Athlete
 import com.code7.fandeck.data.model.SportConfig
 import com.code7.fandeck.data.user.InterestRepository
+import com.code7.fandeck.data.user.Pin
 import com.code7.fandeck.data.user.Signal
 import com.code7.fandeck.data.user.UserRepository
 import com.code7.fandeck.domain.RailRow
@@ -16,6 +17,7 @@ import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.combine
+import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
@@ -51,8 +53,9 @@ sealed interface CardOverlayUiState {
 
 /**
  * The lifted card (`main.html` screens 4–7): opens an athlete, turns the card to a rail year and
- * back, pins it, and closes it. Opening clears the card's badge and records an open signal; a card
- * that stays open for [dwellMillis] also records a dwell signal, once per opening.
+ * back, and closes it. It also saves the pin sheet's choices, for this card or one held on the
+ * table. Opening clears the card's badge and records an open signal; a card that stays open for
+ * [dwellMillis] also records a dwell signal, once per opening.
  *
  * [loadAthlete] returns the athlete (featured pack first, then live) or null when it can't be had.
  */
@@ -66,6 +69,9 @@ class CardOverlayViewModel(
     private val card = MutableStateFlow<CardOverlayUiState>(CardOverlayUiState.Closed)
     private var opening: Job? = null
     private var dwell: Job? = null
+
+    /** Every pin, for the pin sheet. */
+    val pins: StateFlow<List<Pin>> = user.pins.stateIn(viewModelScope, SharingStarted.Eagerly, emptyList())
 
     val state: StateFlow<CardOverlayUiState> =
         combine(card, user.pins) { card, pins ->
@@ -108,17 +114,26 @@ class CardOverlayViewModel(
     /** "Back to today": turns the card back to its front. */
     fun backToToday() = updateOpen { it.copy(year = null) }
 
-    /** Pins the open card, or unpins it. A new pin is an interest signal. */
-    fun togglePin() {
-        val open = card.value as? CardOverlayUiState.Open ?: return
-        val athlete = open.athlete
+    /**
+     * Pins [athlete] with alerts [notify], or changes them on an existing pin. A new pin is an
+     * interest signal. Calls [onFull], saving nothing, when no more cards can be pinned.
+     */
+    fun pin(
+        athlete: Athlete,
+        notify: Boolean,
+        onFull: () -> Unit,
+    ) {
         viewModelScope.launch {
-            if (state.value.let { it is CardOverlayUiState.Open && it.pinned }) {
-                user.unpin(athlete.id)
-            } else if (user.pin(athlete, notify = false)) {
-                interests.record(athlete, Signal.PIN)
+            val new = user.pins.first().none { it.athleteId == athlete.id }
+            when {
+                !user.pin(athlete, notify) -> onFull()
+                new -> interests.record(athlete, Signal.PIN)
             }
         }
+    }
+
+    fun unpin(athleteId: String) {
+        viewModelScope.launch { user.unpin(athleteId) }
     }
 
     /**
