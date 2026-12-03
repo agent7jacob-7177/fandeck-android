@@ -5,6 +5,7 @@ import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.test.junit4.v2.createComposeRule
 import androidx.compose.ui.test.onRoot
 import androidx.compose.ui.unit.Density
+import com.code7.fandeck.data.model.Athlete
 import com.code7.fandeck.data.wikidata.SearchHit
 import com.code7.fandeck.ui.theme.FanDeckTheme
 import com.github.takahirom.roborazzi.captureRoboImage
@@ -23,19 +24,62 @@ class SearchScreenshotTest {
     val composeTestRule = createComposeRule()
 
     @Test
-    fun resultsLight() = render("search_results_light", darkTheme = false, fontScale = 1f)
+    fun resultsLight() =
+        render(
+            name = "search_results_light",
+            darkTheme = false,
+            fontScale = 1f,
+            featuredIds = emptySet(),
+        )
 
     @Test
-    fun resultsDark() = render("search_results_dark", darkTheme = true, fontScale = 1f)
+    fun resultsDark() =
+        render(
+            name = "search_results_dark",
+            darkTheme = true,
+            fontScale = 1f,
+            featuredIds = emptySet(),
+        )
 
     @Test
-    fun resultsFontScale2() = render("search_results_font2", darkTheme = false, fontScale = 2f)
+    fun resultsFontScale2() =
+        render(
+            name = "search_results_font2",
+            darkTheme = false,
+            fontScale = 2f,
+            featuredIds = emptySet(),
+        )
+
+    @Test
+    fun resultsWithFeaturedLight() =
+        render(
+            name = "search_results_featured_light",
+            darkTheme = false,
+            fontScale = 1f,
+            featuredIds = setOf("Q1", "Q2"),
+        )
+
+    @Test
+    fun resultsWithFeaturedDark() =
+        render(
+            name = "search_results_featured_dark",
+            darkTheme = true,
+            fontScale = 1f,
+            featuredIds = setOf("Q1", "Q2"),
+        )
 
     private fun render(
         name: String,
         darkTheme: Boolean,
         fontScale: Float,
+        featuredIds: Set<String>,
     ) {
+        val hits =
+            listOf(
+                SearchHit("Q1", "First Athlete", "a footballer"),
+                SearchHit("Q2", "Second Athlete", null),
+                SearchHit("Q3", "Third Athlete", "a cricketer"),
+            )
         composeTestRule.setContent {
             val density = LocalDensity.current
             CompositionLocalProvider(LocalDensity provides Density(density.density, fontScale)) {
@@ -43,12 +87,7 @@ class SearchScreenshotTest {
                     SearchContent(
                         SearchUiState(
                             "ath",
-                            SearchUiState.Status.Results(
-                                listOf(
-                                    SearchHit("Q1", "First Athlete", "a footballer"),
-                                    SearchHit("Q2", "Second Athlete", null),
-                                ),
-                            ),
+                            SearchUiState.Status.Results(hits, featuredIds),
                         ),
                         {},
                         {},
