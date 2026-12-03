@@ -241,21 +241,43 @@ class CardOverlayViewModelTest {
         }
 
     @Test
-    fun `the pin button pins the card, records a pin, and unpins it`() =
+    fun `a pin is saved and recorded once, its alerts change, and it unpins`() =
         test { vm ->
             vm.open(messi.id)
             assertFalse(opened(vm).pinned)
 
-            vm.togglePin()
+            vm.pin(messi, notify = false) { error("not full") }
             waitFor { vm.open().pinned }
-            val pin = runBlocking { user.pins.first() }.single()
-            assertEquals(messi.id, pin.athleteId)
-            assertFalse(pin.notify)
+            assertFalse(
+                vm.pins.value
+                    .single()
+                    .notify,
+            )
             weightIs(4.0) // open 1 + pin 3
 
-            vm.togglePin()
+            vm.pin(messi, notify = true) { error("not full") }
+            waitFor {
+                vm.pins.value
+                    .single()
+                    .notify
+            }
+            weightIs(4.0) // changing the alerts is not a new pin
+
+            vm.unpin(messi.id)
             waitFor { !vm.open().pinned }
             assertTrue(runBlocking { user.pins.first() }.isEmpty())
+        }
+
+    @Test
+    fun `a pin over the limit is refused`() =
+        test { vm ->
+            runBlocking {
+                repeat(UserRepository.MAX_PINS) { user.pin(messi.copy(id = "Q$it-other"), notify = false) }
+            }
+            var full = false
+            vm.pin(messi, notify = false) { full = true }
+            waitFor { full }
+            assertTrue(runBlocking { user.pins.first() }.none { it.athleteId == messi.id })
         }
 
     @Test

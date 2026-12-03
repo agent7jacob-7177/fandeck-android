@@ -6,9 +6,12 @@ import androidx.compose.animation.core.Animatable
 import androidx.compose.animation.core.CubicBezierEasing
 import androidx.compose.animation.core.LinearEasing
 import androidx.compose.animation.core.tween
+import androidx.compose.foundation.LocalIndication
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
+import androidx.compose.foundation.combinedClickable
+import androidx.compose.foundation.interaction.MutableInteractionSource
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.BoxWithConstraints
@@ -30,6 +33,7 @@ import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.derivedStateOf
 import androidx.compose.runtime.getValue
@@ -37,6 +41,7 @@ import androidx.compose.runtime.key
 import androidx.compose.runtime.mutableStateMapOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -57,6 +62,8 @@ import androidx.compose.ui.layout.onGloballyPositioned
 import androidx.compose.ui.layout.positionInRoot
 import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.platform.LocalDensity
+import androidx.compose.ui.platform.LocalViewConfiguration
+import androidx.compose.ui.platform.ViewConfiguration
 import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.CollectionInfo
@@ -87,6 +94,7 @@ import androidx.compose.ui.unit.toSize
 import androidx.compose.ui.util.lerp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.code7.fandeck.R
+import com.code7.fandeck.data.model.Athlete
 import com.code7.fandeck.domain.table.CardPlacement
 import com.code7.fandeck.domain.table.LayoutConfig
 import com.code7.fandeck.domain.table.layoutTable
@@ -365,6 +373,7 @@ internal object TableGeometry {
  * The table with the card overlay over it. Tapping a card lifts it from its spot; closing the
  * overlay puts the card down on the table ([TableViewModel.putDown]). A card opened elsewhere
  * (search, a deep link) is lifted with [CardOverlayViewModel.open] and lands on the table too.
+ * Holding a table card, or the overlay's pin button, opens the pin sheet.
  */
 @Composable
 fun TableScreen(
@@ -386,40 +395,61 @@ fun TableScreen(
             CardOverlayUiState.Closed -> null
         }
     val closingId = (overlay as? CardOverlayUiState.Open)?.takeIf { it.closing }?.athlete?.id
-    CardOverlay(
-        state = overlay,
-        actions =
-            CardOverlayActions(
-                selectYear = overlayViewModel::selectYear,
-                backToToday = overlayViewModel::backToToday,
-                close = { overlayViewModel.close()?.let(viewModel::putDown) },
-                togglePin = overlayViewModel::togglePin,
-                dropped = {
-                    origin = null
-                    overlayViewModel.dropped()
-                },
-            ),
-        modifier = modifier,
-        origin = origin,
-        target = closingId?.let { spots[it] },
-        reduceMotion = reduceMotion,
-    ) { covered ->
-        TableContent(
-            state = state,
-            onSearch = onSearch,
-            onDealAgain = viewModel::dealAgain,
-            onCardClick = { id ->
-                if (overlay == CardOverlayUiState.Closed) {
-                    origin = spots[id]
-                    overlayViewModel.open(id)
-                }
-            },
-            onDismissNotice = viewModel::dismissNotice,
-            onKeepSlot = viewModel::keepSlot,
+    var pinId by rememberSaveable { mutableStateOf<String?>(null) }
+    val pinRequest = rememberPinRequest(pinId, state, overlayViewModel)
+    val pinActions = PinSheetActions(overlayViewModel::pin, overlayViewModel::unpin) { pinId = null }
+    PinSheetHost(request = pinRequest, actions = pinActions, modifier = modifier) {
+        CardOverlay(
+            state = overlay,
+            actions =
+                CardOverlayActions(
+                    selectYear = overlayViewModel::selectYear,
+                    backToToday = overlayViewModel::backToToday,
+                    close = { overlayViewModel.close()?.let(viewModel::putDown) },
+                    pin = { pinId = (overlay as? CardOverlayUiState.Open)?.athlete?.id },
+                    dropped = {
+                        origin = null
+                        overlayViewModel.dropped()
+                    },
+                ),
+            origin = origin,
+            target = closingId?.let { spots[it] },
             reduceMotion = reduceMotion,
-            overlay = TableOverlayLink(topBar = !covered, liftedId = liftedId) { id, spot -> spots[id] = spot },
-        )
+        ) { covered ->
+            TableContent(
+                state = state,
+                onSearch = onSearch,
+                onDealAgain = viewModel::dealAgain,
+                onCardClick = { id ->
+                    if (overlay == CardOverlayUiState.Closed) {
+                        origin = spots[id]
+                        overlayViewModel.open(id)
+                    }
+                },
+                onDismissNotice = viewModel::dismissNotice,
+                onCardHold = { id -> if (overlay == CardOverlayUiState.Closed) pinId = id },
+                onKeepSlot = viewModel::keepSlot,
+                reduceMotion = reduceMotion,
+                overlay = TableOverlayLink(topBar = !covered, liftedId = liftedId) { id, spot -> spots[id] = spot },
+            )
+        }
     }
+}
+
+/** The pin sheet for athlete [id], as the table or the lifted card shows them; null for no sheet. */
+@Composable
+private fun rememberPinRequest(
+    id: String?,
+    table: TableUiState,
+    overlayViewModel: CardOverlayViewModel,
+): PinRequest? {
+    val overlay by overlayViewModel.state.collectAsStateWithLifecycle()
+    val pins by overlayViewModel.pins.collectAsStateWithLifecycle()
+    val athlete =
+        (table as? TableUiState.Dealt)?.cards?.firstOrNull { it.athlete.id == id }?.athlete
+            ?: (overlay as? CardOverlayUiState.Open)?.athlete?.takeIf { it.id == id }
+    val pin = pins.firstOrNull { it.athleteId == id }
+    return athlete?.let { PinRequest(it, pinned = pin != null, notify = pin?.notify == true) }
 }
 
 /**
@@ -447,6 +477,7 @@ fun TableContent(
     onKeepSlot: (String, Int) -> Unit = { _, _ -> },
     reduceMotion: Boolean = rememberReduceMotion(),
     overlay: TableOverlayLink = TableOverlayLink(),
+    onCardHold: (String) -> Unit = {},
 ) {
     val darkTheme = MaterialTheme.colorScheme.background.luminance() < TableSpec.DARK_LUMINANCE
     Box(modifier = modifier.fillMaxSize()) {
@@ -468,7 +499,15 @@ fun TableContent(
                         state = state,
                         size = width to height,
                         reduceMotion = reduceMotion,
-                        actions = TableActions(onDealAgain, onCardClick, onDismissNotice, onKeepSlot, overlay),
+                        actions =
+                            TableActions(
+                                onDealAgain,
+                                onCardClick,
+                                onCardHold,
+                                onDismissNotice,
+                                onKeepSlot,
+                                overlay,
+                            ),
                     )
                 }
             }
@@ -480,6 +519,7 @@ fun TableContent(
 private class TableActions(
     val dealAgain: () -> Unit,
     val cardClick: (String) -> Unit,
+    val cardHold: (String) -> Unit,
     val dismissNotice: () -> Unit,
     val keepSlot: (String, Int) -> Unit,
     val overlay: TableOverlayLink,
@@ -557,6 +597,15 @@ private fun CardList(
     val listLabel = stringResource(R.string.table_cards)
     val dealAgainLabel = stringResource(R.string.table_deal_again)
     val pickUp = stringResource(R.string.table_pick_up)
+    val pinLabel = stringResource(R.string.pin_hold_action)
+    // A card is held for longer than the system's long press before the pin sheet opens.
+    val system = LocalViewConfiguration.current
+    val holding =
+        remember(system) {
+            object : ViewConfiguration by system {
+                override val longPressTimeoutMillis: Long = PinSpec.HOLD_MILLIS
+            }
+        }
     Box(
         Modifier.fillMaxSize().semantics {
             paneTitle = listLabel
@@ -573,31 +622,48 @@ private fun CardList(
     ) {
         state.cards.zip(boxes).forEachIndexed { index, (card, box) ->
             key(state.number, card.athlete.id) {
-                FlyingCard(
-                    card = card,
-                    box = box,
-                    cardWidth = cardWidth,
-                    from = (deck.first - box.x) to (deck.second - box.y),
-                    order = flights[card.athlete.id],
-                    lifted = card.athlete.id == actions.overlay.liftedId,
-                    reduceMotion = reduceMotion,
-                    modifier =
-                        Modifier
-                            .offset(box.x.dp, box.y.dp)
-                            .onGloballyPositioned {
-                                actions.overlay.onCardSpot(
-                                    card.athlete.id,
-                                    CardSpot(Rect(it.positionInRoot(), it.size.toSize()), box.rotation),
-                                )
-                            }.semantics {
-                                traversalIndex = index.toFloat()
-                                collectionItemInfo = CollectionItemInfo(index, 1, 0, 1)
-                            }.clickable(onClickLabel = pickUp) { actions.cardClick(card.athlete.id) },
-                )
+                val presses = remember { MutableInteractionSource() }
+                CompositionLocalProvider(LocalViewConfiguration provides holding) {
+                    FlyingCard(
+                        card = card,
+                        box = box,
+                        cardWidth = cardWidth,
+                        from = (deck.first - box.x) to (deck.second - box.y),
+                        order = flights[card.athlete.id],
+                        lifted = card.athlete.id == actions.overlay.liftedId,
+                        reduceMotion = reduceMotion,
+                        modifier =
+                            Modifier
+                                .tableSlot(card.athlete.id, box, index, actions.overlay)
+                                .holdRing(presses, reduceMotion)
+                                .combinedClickable(
+                                    interactionSource = presses,
+                                    indication = LocalIndication.current,
+                                    onClickLabel = pickUp,
+                                    onLongClickLabel = pinLabel,
+                                    onLongClick = { actions.cardHold(card.athlete.id) },
+                                ) { actions.cardClick(card.athlete.id) },
+                    )
+                }
             }
         }
     }
 }
+
+/** A card's place on the table: where it lies, its turn in deal order, and its spot for the overlay. */
+private fun Modifier.tableSlot(
+    id: String,
+    box: CardBox,
+    index: Int,
+    overlay: TableOverlayLink,
+): Modifier =
+    offset(box.x.dp, box.y.dp)
+        .onGloballyPositioned {
+            overlay.onCardSpot(id, CardSpot(Rect(it.positionInRoot(), it.size.toSize()), box.rotation))
+        }.semantics {
+            traversalIndex = index.toFloat()
+            collectionItemInfo = CollectionItemInfo(index, 1, 0, 1)
+        }
 
 /**
  * One card: it flies from the deck ([from] is the deck's offset from its resting place) and

@@ -92,7 +92,7 @@ class CardOverlayActions(
     val selectYear: (Int) -> Unit,
     val backToToday: () -> Unit,
     val close: () -> Unit,
-    val togglePin: () -> Unit,
+    val pin: () -> Unit,
     val dropped: () -> Unit,
     val share: () -> Unit = {},
 )
@@ -573,9 +573,9 @@ private fun TopControls(
         Spacer(Modifier.weight(1f))
         RoundButton(
             icon = PinIcon,
-            label = stringResource(if (pinned) R.string.overlay_unpin else R.string.overlay_pin),
+            label = stringResource(if (pinned) R.string.pin_options else R.string.overlay_pin),
             on = pinned,
-            onClick = actions.togglePin,
+            onClick = actions.pin,
         )
         if (shareEnabled) {
             RoundButton(
