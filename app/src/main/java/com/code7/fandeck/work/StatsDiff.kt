@@ -1,0 +1,92 @@
+package com.code7.fandeck.work
+
+import com.code7.fandeck.data.model.Award
+import com.code7.fandeck.data.model.TeamSpell
+import com.code7.fandeck.data.user.PinSnapshot
+
+/** One stat of a spell now; [delta] is null when the old snapshot had no value. */
+data class StatValue(
+    val key: String,
+    val value: Int,
+    val delta: Int?,
+) {
+    val changed: Boolean get() = delta != 0
+}
+
+sealed interface StatsChange {
+    data class TeamAdded(
+        val teamName: String,
+    ) : StatsChange
+
+    data class StatsChanged(
+        val teamName: String,
+        val stats: List<StatValue>,
+    ) : StatsChange
+
+    data class AwardAdded(
+        val award: Award,
+    ) : StatsChange
+}
+
+/**
+ * What is new in a snapshot. Pure.
+ *
+ * Only additions and new stat values count. Removed teams, awards and stats, and corrected dates, are
+ * Wikidata housekeeping and are not reported.
+ */
+object StatsDiff {
+    fun diff(
+        old: PinSnapshot,
+        new: PinSnapshot,
+    ): List<StatsChange> = teamChanges(old.teams, new.teams) + awardChanges(old.awards, new.awards)
+
+    private fun teamChanges(
+        old: List<TeamSpell>,
+        new: List<TeamSpell>,
+    ): List<StatsChange> {
+        val before = old.groupBy { it.teamId }
+        return new.groupBy { it.teamId }.flatMap { (teamId, spells) ->
+            pair(before[teamId].orEmpty(), spells).mapNotNull { (was, now) ->
+                if (was == null) StatsChange.TeamAdded(now.teamName) else statChange(was, now)
+            }
+        }
+    }
+
+    // Spells of one team: same start date first, then the rest in order (a corrected start is the same spell).
+    private fun pair(
+        old: List<TeamSpell>,
+        new: List<TeamSpell>,
+    ): List<Pair<TeamSpell?, TeamSpell>> {
+        val left = old.toMutableList()
+        val sameStart =
+            new.map { spell ->
+                left.firstOrNull { it.start == spell.start }?.also { left.remove(it) }
+            }
+        return new.mapIndexed { i, spell -> (sameStart[i] ?: left.removeFirstOrNull()) to spell }
+    }
+
+    private fun statChange(
+        old: TeamSpell,
+        new: TeamSpell,
+    ): StatsChange? {
+        val stats = new.stats.map { (key, value) -> StatValue(key, value, old.stats[key]?.let { value - it }) }
+        return if (stats.any { it.changed }) StatsChange.StatsChanged(new.teamName, stats) else null
+    }
+
+    // Counted by name, so a year added to or corrected on a known award is not a new award.
+    private fun awardChanges(
+        old: List<Award>,
+        new: List<Award>,
+    ): List<StatsChange> {
+        val before = old.groupBy { it.name }
+        return new.groupBy { it.name }.flatMap { (name, awards) ->
+            val known = before[name].orEmpty()
+            val extra = (awards.size - known.size).coerceAtLeast(0)
+            // Name the ones whose year was not there before.
+            awards
+                .sortedBy { award -> known.any { it.year == award.year } }
+                .take(extra)
+                .map { StatsChange.AwardAdded(it) }
+        }
+    }
+}

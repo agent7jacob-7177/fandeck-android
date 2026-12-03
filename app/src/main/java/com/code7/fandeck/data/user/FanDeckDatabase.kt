@@ -12,6 +12,9 @@ import androidx.room.PrimaryKey
 import androidx.room.Query
 import androidx.room.Room
 import androidx.room.RoomDatabase
+import androidx.room.Transaction
+import androidx.room.migration.Migration
+import androidx.sqlite.db.SupportSQLiteDatabase
 import kotlinx.coroutines.flow.Flow
 
 @Entity(tableName = "favorites")
@@ -23,10 +26,54 @@ data class Favorite(
     val sport: String,
     @ColumnInfo(name = "added_at")
     val addedAt: Long,
+    @ColumnInfo(defaultValue = "0")
+    val notify: Boolean = false,
+    /** JSON of [PinSnapshot]; null until the first stats check. */
+    val snapshot: String? = null,
+    /** Table position; null when the card has none yet. */
+    val slot: Int? = null,
+    val badge: String? = null,
 )
 
+/** Queries on the pin columns of `favorites`. */
+interface PinDao {
+    @Query("SELECT COUNT(*) FROM favorites")
+    suspend fun count(): Int
+
+    /** Turning notify on drops the old snapshot. SQLite reads `notify` here as it was before the update. */
+    @Query(
+        "UPDATE favorites SET name = :name, sport = :sport, " +
+            "snapshot = CASE WHEN notify = 0 AND :notify = 1 THEN NULL ELSE snapshot END, " +
+            "notify = :notify WHERE athlete_id = :id",
+    )
+    suspend fun updatePin(
+        id: String,
+        name: String,
+        sport: String,
+        notify: Boolean,
+    )
+
+    @Query("UPDATE favorites SET slot = :slot WHERE athlete_id = :id")
+    suspend fun setSlot(
+        id: String,
+        slot: Int?,
+    )
+
+    @Query("UPDATE favorites SET badge = :badge WHERE athlete_id = :id")
+    suspend fun setBadge(
+        id: String,
+        badge: String?,
+    )
+
+    @Query("UPDATE favorites SET snapshot = :snapshot WHERE athlete_id = :id")
+    suspend fun setSnapshot(
+        id: String,
+        snapshot: String?,
+    )
+}
+
 @Dao
-interface UserDao {
+interface UserDao : PinDao {
     @Query("SELECT * FROM favorites ORDER BY added_at DESC")
     fun favorites(): Flow<List<Favorite>>
 
@@ -41,6 +88,25 @@ interface UserDao {
 
     @Query("DELETE FROM favorites WHERE athlete_id = :id")
     suspend fun remove(id: String)
+
+    /**
+     * Adds the row, or updates an existing one without losing its slot, badge or date.
+     * The snapshot is kept too, except when notify turns on.
+     * Returns false, changing nothing, when the row is new and there are already [max] rows.
+     */
+    @Transaction
+    suspend fun pin(
+        favorite: Favorite,
+        max: Int,
+    ): Boolean {
+        val pinned = isFavorite(favorite.athleteId)
+        val fits = pinned || count() < max
+        when {
+            pinned -> updatePin(favorite.athleteId, favorite.name, favorite.sport, favorite.notify)
+            fits -> add(favorite)
+        }
+        return fits
+    }
 }
 
 @Entity(tableName = "athlete_cache")
@@ -66,8 +132,8 @@ interface AthleteCacheDao {
 }
 
 @Database(
-    entities = [Favorite::class, CachedAthlete::class],
-    version = 1,
+    entities = [Favorite::class, CachedAthlete::class, Interest::class],
+    version = 2,
     exportSchema = true,
 )
 abstract class FanDeckDatabase : RoomDatabase() {
@@ -75,7 +141,23 @@ abstract class FanDeckDatabase : RoomDatabase() {
 
     abstract fun athleteCacheDao(): AthleteCacheDao
 
+    abstract fun interestDao(): InterestDao
+
     companion object {
+        val MIGRATION_1_2 =
+            object : Migration(1, 2) {
+                override fun migrate(db: SupportSQLiteDatabase) {
+                    db.execSQL("ALTER TABLE `favorites` ADD COLUMN `notify` INTEGER NOT NULL DEFAULT 0")
+                    db.execSQL("ALTER TABLE `favorites` ADD COLUMN `snapshot` TEXT")
+                    db.execSQL("ALTER TABLE `favorites` ADD COLUMN `slot` INTEGER")
+                    db.execSQL("ALTER TABLE `favorites` ADD COLUMN `badge` TEXT")
+                    db.execSQL(
+                        "CREATE TABLE IF NOT EXISTS `interests` (`key` TEXT NOT NULL, `kind` TEXT NOT NULL, " +
+                            "`weight` REAL NOT NULL, `updated_at` INTEGER NOT NULL, PRIMARY KEY(`key`, `kind`))",
+                    )
+                }
+            }
+
         @Volatile
         private var instance: FanDeckDatabase? = null
 
@@ -88,7 +170,8 @@ abstract class FanDeckDatabase : RoomDatabase() {
                                 context.applicationContext,
                                 FanDeckDatabase::class.java,
                                 "fandeck.db",
-                            ).build()
+                            ).addMigrations(MIGRATION_1_2)
+                            .build()
                     instance = db
                     db
                 }

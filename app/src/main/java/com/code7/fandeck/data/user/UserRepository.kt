@@ -1,27 +1,116 @@
 package com.code7.fandeck.data.user
 
 import com.code7.fandeck.data.model.Athlete
+import com.code7.fandeck.data.model.Award
+import com.code7.fandeck.data.model.TeamSpell
 import kotlinx.coroutines.flow.Flow
+import kotlinx.coroutines.flow.map
+import kotlinx.serialization.SerialName
+import kotlinx.serialization.Serializable
+import kotlinx.serialization.SerializationException
+import kotlinx.serialization.json.Json
+
+/** What the daily stats check compares against. */
+@Serializable
+data class PinSnapshot(
+    @SerialName("teams")
+    val teams: List<TeamSpell> = emptyList(),
+    @SerialName("awards")
+    val awards: List<Award> = emptyList(),
+)
+
+data class Pin(
+    val athleteId: String,
+    val name: String,
+    val sport: String,
+    val addedAt: Long,
+    val notify: Boolean,
+    val snapshot: PinSnapshot?,
+    val slot: Int?,
+    val badge: String?,
+)
 
 class UserRepository(
     private val dao: UserDao,
     private val now: () -> Long = { System.currentTimeMillis() },
 ) {
+    private val json = Json { ignoreUnknownKeys = true }
+
     val favorites: Flow<List<Favorite>> = dao.favorites()
+
+    /** Every favourite is a pin; newest first. */
+    val pins: Flow<List<Pin>> = favorites.map { rows -> rows.map { it.toPin() } }
 
     suspend fun toggleFavorite(athlete: Athlete): Boolean {
         if (dao.isFavorite(athlete.id)) {
             dao.remove(athlete.id)
             return false
         }
-        dao.add(
-            Favorite(
-                athleteId = athlete.id,
-                name = athlete.name,
-                sport = athlete.sport,
-                addedAt = now(),
-            ),
-        )
+        dao.add(favorite(athlete, notify = false))
         return true
+    }
+
+    /**
+     * Pins the athlete, or changes [notify] on an existing pin.
+     * Turning [notify] on clears the saved snapshot, so the next stats check only saves a new one.
+     * Returns false when [MAX_PINS] other athletes are already pinned.
+     */
+    suspend fun pin(
+        athlete: Athlete,
+        notify: Boolean,
+    ): Boolean = dao.pin(favorite(athlete, notify), MAX_PINS)
+
+    suspend fun unpin(id: String) = dao.remove(id)
+
+    /** A null [slot] frees the position. Does nothing when [id] is not pinned. */
+    suspend fun setSlot(
+        id: String,
+        slot: Int?,
+    ) = dao.setSlot(id, slot)
+
+    /** A null [text] clears the badge. Does nothing when [id] is not pinned. */
+    suspend fun setBadge(
+        id: String,
+        text: String?,
+    ) = dao.setBadge(id, text)
+
+    suspend fun setSnapshot(
+        id: String,
+        snapshot: PinSnapshot,
+    ) = dao.setSnapshot(id, json.encodeToString(PinSnapshot.serializer(), snapshot))
+
+    private fun favorite(
+        athlete: Athlete,
+        notify: Boolean,
+    ) = Favorite(
+        athleteId = athlete.id,
+        name = athlete.name,
+        sport = athlete.sport,
+        addedAt = now(),
+        notify = notify,
+    )
+
+    private fun Favorite.toPin() =
+        Pin(
+            athleteId = athleteId,
+            name = name,
+            sport = sport,
+            addedAt = addedAt,
+            notify = notify,
+            snapshot = snapshot?.let(::decodeSnapshot),
+            slot = slot,
+            badge = badge,
+        )
+
+    // An unreadable snapshot counts as none, so the next check saves a fresh one.
+    private fun decodeSnapshot(raw: String): PinSnapshot? =
+        try {
+            json.decodeFromString(PinSnapshot.serializer(), raw)
+        } catch (_: SerializationException) {
+            null
+        }
+
+    companion object {
+        const val MAX_PINS = 20
     }
 }
