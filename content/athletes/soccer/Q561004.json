@@ -2,7 +2,7 @@
   "id": "Q561004",
   "name": "Sunil Chhetri",
   "sport": "soccer",
-  "reviewed": false,
+  "reviewed": true,
   "description": "Indian football player",
   "birth_date": "1984-08-03",
   "birth_place": "Secunderabad",
@@ -244,7 +244,7 @@
     "https://en.wikipedia.org/wiki/Sunil_Chhetri"
   ],
   "review": {
-    "status": "checked",
+    "status": "approved",
     "flags": [
       "no_photo"
     ],
@@ -304,6 +304,7 @@
         "quote": "On 7 December 2024, Chhetri scored a hat-trick against Kerala Blasters, breaking Bartholomew Ogbeche's record to become the oldest player to score an Indian Super League hat-trick."
       }
     ],
-    "checked_by": "claude-sonnet (agent7)"
+    "checked_by": "claude-sonnet (agent7)",
+    "approved_by": "jacob"
   }
 }

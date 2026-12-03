@@ -2,7 +2,7 @@
   "id": "Q97760769",
   "name": "Trinity Rodman",
   "sport": "soccer",
-  "reviewed": false,
+  "reviewed": true,
   "description": "American soccer player",
   "birth_date": "2002-05-20",
   "birth_place": "Newport Beach",
@@ -118,7 +118,7 @@
     "https://commons.wikimedia.org/wiki/File:Trinity_Rodman_(cropped).jpg"
   ],
   "review": {
-    "status": "checked",
+    "status": "approved",
     "flags": [],
     "evidence": [
       {
@@ -172,6 +172,7 @@
         "quote": "She scored three goals at the 2024 Paris Olympics, where the United States won gold."
       }
     ],
-    "checked_by": "claude-sonnet (agent7)"
+    "checked_by": "claude-sonnet (agent7)",
+    "approved_by": "jacob"
   }
 }

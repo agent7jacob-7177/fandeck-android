@@ -2,7 +2,7 @@
   "id": "Q6698219",
   "name": "Lucy Bronze",
   "sport": "soccer",
-  "reviewed": false,
+  "reviewed": true,
   "description": "English footballer (born 1991)",
   "birth_date": "1991-10-28",
   "birth_place": "Berwick-upon-Tweed",
@@ -204,7 +204,7 @@
     "https://commons.wikimedia.org/wiki/File:Lucy_Bronze_(2019)_(cropped).jpg"
   ],
   "review": {
-    "status": "checked",
+    "status": "approved",
     "flags": [],
     "evidence": [
       {
@@ -265,6 +265,7 @@
         "reason": "plain transfer/signing, already in teams"
       }
     ],
-    "checked_by": "claude-sonnet (agent7)"
+    "checked_by": "claude-sonnet (agent7)",
+    "approved_by": "jacob"
   }
 }

@@ -2,7 +2,7 @@
   "id": "Q4457",
   "name": "Franz Beckenbauer",
   "sport": "soccer",
-  "reviewed": false,
+  "reviewed": true,
   "description": "German sports official and association football player (1945–2024)",
   "birth_date": "1945-09-11",
   "death_date": "2024-01-07",
@@ -235,7 +235,7 @@
     "https://commons.wikimedia.org/wiki/File:Franz_Beckenbauer_(1975).jpg"
   ],
   "review": {
-    "status": "checked",
+    "status": "approved",
     "flags": [],
     "evidence": [
       {
@@ -289,6 +289,7 @@
         "reason": "death is not a retirement; death_date already holds it"
       }
     ],
-    "checked_by": "claude-sonnet (agent7)"
+    "checked_by": "claude-sonnet (agent7)",
+    "approved_by": "jacob"
   }
 }

@@ -2,7 +2,7 @@
   "id": "Q28967995",
   "name": "Erling Haaland",
   "sport": "soccer",
-  "reviewed": false,
+  "reviewed": true,
   "description": "Norwegian footballer (born 2000)",
   "birth_date": "2000-07-21",
   "birth_place": "Leeds",
@@ -202,7 +202,7 @@
     "https://commons.wikimedia.org/wiki/File:Erling_Braut_Haaland_Norway.jpg"
   ],
   "review": {
-    "status": "checked",
+    "status": "approved",
     "flags": [
       "vague_award_dropped: FIFPRO"
     ],
@@ -260,6 +260,7 @@
         "rejected": true
       }
     ],
-    "checked_by": "claude-sonnet (agent7)"
+    "checked_by": "claude-sonnet (agent7)",
+    "approved_by": "jacob"
   }
 }

@@ -2,7 +2,7 @@
   "id": "Q233112",
   "name": "Abby Wambach",
   "sport": "soccer",
-  "reviewed": false,
+  "reviewed": true,
   "description": "American soccer player (born 1980)",
   "birth_date": "1980-06-02",
   "birth_place": "Rochester",
@@ -167,7 +167,7 @@
     "https://commons.wikimedia.org/wiki/File:Abby_Wambach_at_White_House_01.jpg"
   ],
   "review": {
-    "status": "checked",
+    "status": "approved",
     "flags": [
       "vague_award_dropped: 2015 FIFA Women's World Cup"
     ],
@@ -222,6 +222,7 @@
         "rejected": true
       }
     ],
-    "checked_by": "claude-sonnet (agent7)"
+    "checked_by": "claude-sonnet (agent7)",
+    "approved_by": "jacob"
   }
 }

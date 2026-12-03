@@ -2,7 +2,7 @@
   "id": "Q222086",
   "name": "Mia Hamm",
   "sport": "soccer",
-  "reviewed": false,
+  "reviewed": true,
   "description": "American soccer player",
   "birth_date": "1972-03-17",
   "birth_place": "Selma",
@@ -125,7 +125,7 @@
     "https://commons.wikimedia.org/wiki/File:Mia_Hamm_2010_cropped.jpg"
   ],
   "review": {
-    "status": "checked",
+    "status": "approved",
     "flags": [],
     "evidence": [
       {
@@ -198,6 +198,7 @@
         "quote": "During the tour, Hamm scored her 158th international goal, setting the record for most international goals scored by a player of any gender."
       }
     ],
-    "checked_by": "claude-sonnet (agent7)"
+    "checked_by": "claude-sonnet (agent7)",
+    "approved_by": "jacob"
   }
 }

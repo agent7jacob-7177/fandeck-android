@@ -2,7 +2,7 @@
   "id": "Q29074804",
   "name": "Sophia Wilson",
   "sport": "soccer",
-  "reviewed": false,
+  "reviewed": true,
   "description": "American soccer player",
   "birth_date": "2000-08-10",
   "birth_place": "Windsor",
@@ -125,7 +125,7 @@
     "https://commons.wikimedia.org/wiki/File:NC_Courage_vs_Portland_Thorns_(Apr_2024)_145_(Smith).jpg"
   ],
   "review": {
-    "status": "checked",
+    "status": "approved",
     "flags": [],
     "evidence": [
       {
@@ -183,6 +183,7 @@
         "reason": "duplicates another item (Paris 2024 fact)"
       }
     ],
-    "checked_by": "claude-sonnet (agent7)"
+    "checked_by": "claude-sonnet (agent7)",
+    "approved_by": "jacob"
   }
 }
