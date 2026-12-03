@@ -178,11 +178,15 @@
   ],
   "facts": [
     {
-      "text": "Andrés Iniesta is widely regarded as one of the greatest midfielders of all time.",
+      "text": "Iniesta is the only footballer to win the Man of the Match award in a World Cup final, a European Championship final, and a UEFA Champions League final.",
       "source_url": "https://en.wikipedia.org/wiki/Andr%C3%A9s_Iniesta"
     },
     {
-      "text": "Iniesta is the only footballer to win the Man of the Match award in a World Cup final, a European Championship final, and a UEFA Champions League final.",
+      "text": "Iniesta won 33 trophies with Barcelona, including nine La Liga titles and four Champions League titles.",
+      "source_url": "https://en.wikipedia.org/wiki/Andr%C3%A9s_Iniesta"
+    },
+    {
+      "text": "Iniesta scored the winning goal against the Netherlands in the 2010 FIFA World Cup final.",
       "source_url": "https://en.wikipedia.org/wiki/Andr%C3%A9s_Iniesta"
     }
   ],
@@ -214,15 +218,15 @@
     "https://commons.wikimedia.org/wiki/File:Andr%C3%A9s_Iniesta_Argentina_v_Spain_19_July_2026-034_(cropped).jpg"
   ],
   "review": {
-    "status": "draft",
-    "flags": [
-      "fewer_than_3_facts"
-    ],
+    "status": "checked",
+    "flags": [],
     "evidence": [
       {
         "type": "fact",
         "text": "Andrés Iniesta is widely regarded as one of the greatest midfielders of all time.",
-        "quote": "Widely regarded as one of the greatest midfielders of all time"
+        "quote": "Widely regarded as one of the greatest midfielders of all time",
+        "rejected": true,
+        "reason": "subjective praise"
       },
       {
         "type": "fact",
@@ -262,7 +266,18 @@
         "type": "event",
         "text": "Iniesta announced his retirement from professional football.",
         "quote": "On 7 October 2024, Iniesta announced his retirement from professional football."
+      },
+      {
+        "type": "fact",
+        "text": "Iniesta won 33 trophies with Barcelona, including nine La Liga titles and four Champions League titles.",
+        "quote": "In total, Iniesta won 33 trophies with Barça, which include nine La Liga titles and four Champions League titles, making him the most decorated Spanish footballer of all time."
+      },
+      {
+        "type": "fact",
+        "text": "Iniesta scored the winning goal against the Netherlands in the 2010 FIFA World Cup final.",
+        "quote": "Iniesta was also a key member of the victorious Spanish team at the 2010 FIFA World Cup; he scored the winning goal in the final against the Netherlands, for which he was named the Man of the Match, and was selected to the tournament's All-Star Team."
       }
-    ]
+    ],
+    "checked_by": "claude-sonnet (agent7)"
   }
 }

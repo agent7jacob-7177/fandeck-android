@@ -136,11 +136,15 @@
   "awards": [],
   "facts": [
     {
-      "text": "Kubo is a left-footed player who is commonly deployed as a right winger.",
+      "text": "In the 2012–13 season, Kubo was top goalscorer in his league with 74 goals in 30 games.",
       "source_url": "https://en.wikipedia.org/wiki/Takefusa_Kubo"
     },
     {
-      "text": "Kubo speaks Spanish fluently and is proficient in conversational English.",
+      "text": "In July 2022, Kubo became the first Japanese player to sign with Real Sociedad.",
+      "source_url": "https://en.wikipedia.org/wiki/Takefusa_Kubo"
+    },
+    {
+      "text": "Kubo became the youngest Japanese player to play a match in Europe's top four leagues, at 18 years, 2 months and 28 days.",
       "source_url": "https://en.wikipedia.org/wiki/Takefusa_Kubo"
     }
   ],
@@ -149,12 +153,6 @@
       "date": "2017-04-15",
       "kind": "record",
       "text": "Kubo became the youngest player to score in the J.League at 15 years and 10 months.",
-      "source_url": "https://en.wikipedia.org/wiki/Takefusa_Kubo"
-    },
-    {
-      "date": "2022-07-19",
-      "kind": "debut",
-      "text": "Kubo joined Real Sociedad on a permanent deal.",
       "source_url": "https://en.wikipedia.org/wiki/Takefusa_Kubo"
     },
     {
@@ -174,10 +172,8 @@
     "https://commons.wikimedia.org/wiki/File:Takefusa_Kubo.jpg"
   ],
   "review": {
-    "status": "draft",
-    "flags": [
-      "fewer_than_3_facts"
-    ],
+    "status": "checked",
+    "flags": [],
     "evidence": [
       {
         "type": "fact",
@@ -194,12 +190,16 @@
       {
         "type": "fact",
         "text": "Kubo is a left-footed player who is commonly deployed as a right winger.",
-        "quote": "Kubo is a left-footed attacking player most commonly deployed as a right winger"
+        "quote": "Kubo is a left-footed attacking player most commonly deployed as a right winger",
+        "rejected": true,
+        "reason": "trivial/present-tense position"
       },
       {
         "type": "fact",
         "text": "Kubo speaks Spanish fluently and is proficient in conversational English.",
-        "quote": "Kubo speaks Spanish fluently, and is also proficient in conversational English."
+        "quote": "Kubo speaks Spanish fluently, and is also proficient in conversational English.",
+        "rejected": true,
+        "reason": "trivial"
       },
       {
         "type": "event",
@@ -221,13 +221,31 @@
       {
         "type": "event",
         "text": "Kubo joined Real Sociedad on a permanent deal.",
-        "quote": "On 19 July 2022, Kubo joined Real Sociedad on a permanent deal, becoming the first Japanese player to sign with the club."
+        "quote": "On 19 July 2022, Kubo joined Real Sociedad on a permanent deal, becoming the first Japanese player to sign with the club.",
+        "rejected": true,
+        "reason": "plain transfer/signing, already in teams; kept as a fact"
       },
       {
         "type": "event",
         "text": "Kubo won the Copa del Rey with Real Sociedad, coming off the bench in the final.",
         "quote": "On 18 April 2026 Kubo came off the bench in the 88th minute as Real Sociedad beat Atletico Madrid on penalties to win the Copa del Rey."
+      },
+      {
+        "type": "fact",
+        "text": "In the 2012–13 season, Kubo was top goalscorer in his league with 74 goals in 30 games.",
+        "quote": "During his first full season (2012–13), he was top goalscorer in the league with 74 goals in 30 games."
+      },
+      {
+        "type": "fact",
+        "text": "In July 2022, Kubo became the first Japanese player to sign with Real Sociedad.",
+        "quote": "On 19 July 2022, Kubo joined Real Sociedad on a permanent deal, becoming the first Japanese player to sign with the club."
+      },
+      {
+        "type": "fact",
+        "text": "Kubo became the youngest Japanese player to play a match in Europe's top four leagues, at 18 years, 2 months and 28 days.",
+        "quote": "He became the youngest Japanese player in the Top 4 European leagues history that has played in a match with a record of 18 years, 2 months, and 28 days."
       }
-    ]
+    ],
+    "checked_by": "claude-sonnet (agent7)"
   }
 }

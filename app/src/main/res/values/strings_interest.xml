@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+  <!-- "Dealt for you" banner (screen 10). -->
+  <string name="interest_banner_title">Dealt for you</string>
+  <plurals name="interest_banner_wildcards">
+    <item quantity="one">+%d wildcard</item>
+    <item quantity="other">+%d wildcards</item>
+  </plurals>
+  <string name="interest_banner_why">Why these?</string>
+  <!-- "Why these cards?" sheet (screen 11). -->
+  <string name="interest_sheet_title">Why these cards?</string>
+  <string name="interest_sheet_subtitle">Learned on this phone from the cards you open, pin and linger on. Nothing leaves the phone.</string>
+  <string name="interest_sheet_close">Close</string>
+  <string name="interest_sheet_done">Done</string>
+  <string name="interest_reset">Reset interests</string>
+  <string name="interest_kind_sport">sport</string>
+  <string name="interest_kind_team">team</string>
+  <string name="interest_kind_country">country</string>
+  <string name="interest_kind_position">position</string>
+  <!-- Read for a weight bar: its size against the strongest interest. -->
+  <string name="interest_share">%d%%</string>
+  <string name="interest_mix_label">Each deal</string>
+  <string name="interest_mix_for_you">%d for you</string>
+  <plurals name="interest_mix_wildcards">
+    <item quantity="one">%d wildcard</item>
+    <item quantity="other">%d wildcards</item>
+  </plurals>
+  <!-- The table's overflow menu (until there is a Settings screen). -->
+  <string name="interest_overflow">More options</string>
+</resources>

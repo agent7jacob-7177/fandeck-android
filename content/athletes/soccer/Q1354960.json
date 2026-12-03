@@ -193,62 +193,6 @@
       "year": "2018"
     },
     {
-      "name": "title of honor",
-      "year": "2018"
-    },
-    {
-      "name": "gold medal",
-      "year": "2012"
-    },
-    {
-      "name": "gold medal",
-      "year": "2013"
-    },
-    {
-      "name": "gold medal",
-      "year": "2018"
-    },
-    {
-      "name": "gold medal",
-      "year": "2019"
-    },
-    {
-      "name": "gold medal",
-      "year": "2021"
-    },
-    {
-      "name": "gold medal",
-      "year": "2023"
-    },
-    {
-      "name": "gold medal",
-      "year": "2024"
-    },
-    {
-      "name": "silver medal",
-      "year": "2017"
-    },
-    {
-      "name": "silver medal",
-      "year": "2022"
-    },
-    {
-      "name": "title of honor",
-      "year": "2017"
-    },
-    {
-      "name": "title of honor",
-      "year": "2022"
-    },
-    {
-      "name": "title of honor",
-      "year": "2025"
-    },
-    {
-      "name": "title of honor",
-      "year": "2024"
-    },
-    {
       "name": "Premier League Golden Boot",
       "year": "2019"
     },
@@ -267,15 +211,11 @@
       "source_url": "https://en.wikipedia.org/wiki/Mohamed_Salah"
     },
     {
-      "text": "Salah holds the record for the most goals scored in a 38-game Premier League season with 32 goals.",
+      "text": "Salah set a record of 32 goals in a 38-game Premier League season.",
       "source_url": "https://en.wikipedia.org/wiki/Mohamed_Salah"
     },
     {
-      "text": "Mohamed Salah is widely regarded as one of the greatest African players of all time.",
-      "source_url": "https://en.wikipedia.org/wiki/Mohamed_Salah"
-    },
-    {
-      "text": "Salah became Liverpool's all-time top goalscorer in the Premier League in 2023.",
+      "text": "Salah won the PFA Players' Player of the Year award for a record third time.",
       "source_url": "https://en.wikipedia.org/wiki/Mohamed_Salah"
     }
   ],
@@ -288,7 +228,7 @@
     },
     {
       "date": "2023",
-      "kind": "milestone",
+      "kind": "record",
       "text": "Salah became Liverpool's all-time top goalscorer in the Premier League.",
       "source_url": "https://en.wikipedia.org/wiki/Mohamed_Salah"
     }
@@ -305,8 +245,23 @@
     "https://commons.wikimedia.org/wiki/File:Mohamed_Salah_Argentina_v_Egypt_7_July_2026-163_(cropped).jpg"
   ],
   "review": {
-    "status": "draft",
-    "flags": [],
+    "status": "checked",
+    "flags": [
+      "vague_award_dropped: title of honor (2018)",
+      "vague_award_dropped: gold medal (2012)",
+      "vague_award_dropped: gold medal (2013)",
+      "vague_award_dropped: gold medal (2018)",
+      "vague_award_dropped: gold medal (2019)",
+      "vague_award_dropped: gold medal (2021)",
+      "vague_award_dropped: gold medal (2023)",
+      "vague_award_dropped: gold medal (2024)",
+      "vague_award_dropped: silver medal (2017)",
+      "vague_award_dropped: silver medal (2022)",
+      "vague_award_dropped: title of honor (2017)",
+      "vague_award_dropped: title of honor (2022)",
+      "vague_award_dropped: title of honor (2025)",
+      "vague_award_dropped: title of honor (2024)"
+    ],
     "evidence": [
       {
         "type": "fact",
@@ -315,18 +270,22 @@
       },
       {
         "type": "fact",
-        "text": "Salah holds the record for the most goals scored in a 38-game Premier League season with 32 goals.",
+        "text": "Salah set a record of 32 goals in a 38-game Premier League season.",
         "quote": "he set the record for most Premier League goals scored (32) in a 38-game season"
       },
       {
         "type": "fact",
         "text": "Mohamed Salah is widely regarded as one of the greatest African players of all time.",
-        "quote": "He is widely regarded as one of the best players of his generation and one of the greatest African players of all time."
+        "quote": "He is widely regarded as one of the best players of his generation and one of the greatest African players of all time.",
+        "rejected": true,
+        "reason": "subjective praise"
       },
       {
         "type": "fact",
         "text": "Salah became Liverpool's all-time top goalscorer in the Premier League in 2023.",
-        "quote": "In 2023, Salah became Liverpool's all-time top goalscorer in the history of the Premier League"
+        "quote": "In 2023, Salah became Liverpool's all-time top goalscorer in the history of the Premier League",
+        "rejected": true,
+        "reason": "duplicates another item (2023 event)"
       },
       {
         "type": "event",
@@ -355,7 +314,13 @@
         "type": "event",
         "text": "Salah became Liverpool's all-time top goalscorer in the Premier League.",
         "quote": "In 2023, Salah became Liverpool's all-time top goalscorer in the history of the Premier League"
+      },
+      {
+        "type": "fact",
+        "text": "Salah won the PFA Players' Player of the Year award for a record third time.",
+        "quote": "For his performances during the season, he won the PFA Players' Player of the Year award for a record-breaking third time."
       }
-    ]
+    ],
+    "checked_by": "claude-sonnet (agent7)"
   }
 }

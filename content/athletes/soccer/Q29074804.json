@@ -72,10 +72,6 @@
   ],
   "facts": [
     {
-      "text": "Sophia Wilson was born on August 10, 2000, and is an American professional soccer player who plays as a forward.",
-      "source_url": "https://en.wikipedia.org/wiki/Sophia_Wilson"
-    },
-    {
       "text": "Wilson was the first overall pick in the 2020 NWSL College Draft by the Portland Thorns FC.",
       "source_url": "https://en.wikipedia.org/wiki/Sophia_Wilson"
     },
@@ -116,12 +112,6 @@
       "kind": "milestone",
       "text": "Wilson scored her first professional hat-trick in a 4–1 victory against the Kansas City Current.",
       "source_url": "https://en.wikipedia.org/wiki/Sophia_Wilson"
-    },
-    {
-      "date": "2024",
-      "kind": "milestone",
-      "text": "Wilson scored three goals at the 2024 Paris Olympics, contributing to the USWNT's gold medal victory.",
-      "source_url": "https://en.wikipedia.org/wiki/Sophia_Wilson"
     }
   ],
   "links": {
@@ -135,13 +125,15 @@
     "https://commons.wikimedia.org/wiki/File:NC_Courage_vs_Portland_Thorns_(Apr_2024)_145_(Smith).jpg"
   ],
   "review": {
-    "status": "draft",
+    "status": "checked",
     "flags": [],
     "evidence": [
       {
         "type": "fact",
         "text": "Sophia Wilson was born on August 10, 2000, and is an American professional soccer player who plays as a forward.",
-        "quote": "Sophia Olivia Wilson (née Smith; born August 10, 2000) is an American professional soccer player who plays as a forward for Portland Thorns FC of the National Women's Soccer League (NWSL) and the United States national team."
+        "quote": "Sophia Olivia Wilson (née Smith; born August 10, 2000) is an American professional soccer player who plays as a forward for Portland Thorns FC of the National Women's Soccer League (NWSL) and the United States national team.",
+        "rejected": true,
+        "reason": "present-tense club/role claim, no date; birth date already on card"
       },
       {
         "type": "fact",
@@ -186,8 +178,11 @@
       {
         "type": "event",
         "text": "Wilson scored three goals at the 2024 Paris Olympics, contributing to the USWNT's gold medal victory.",
-        "quote": "She scored three goals at the 2024 Paris Olympics, where the United States women's national team (USWNT) won gold."
+        "quote": "She scored three goals at the 2024 Paris Olympics, where the United States women's national team (USWNT) won gold.",
+        "rejected": true,
+        "reason": "duplicates another item (Paris 2024 fact)"
       }
-    ]
+    ],
+    "checked_by": "claude-sonnet (agent7)"
   }
 }

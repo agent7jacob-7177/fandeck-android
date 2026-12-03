@@ -103,10 +103,6 @@
       "year": "1973"
     },
     {
-      "name": "National Order of Merit",
-      "year": "1991"
-    },
-    {
       "name": "Ballon d'Or Dream Team",
       "year": "2020"
     },
@@ -206,8 +202,10 @@
     "https://commons.wikimedia.org/wiki/File:Pele_con_brasil_(cropped).jpg"
   ],
   "review": {
-    "status": "draft",
-    "flags": [],
+    "status": "checked",
+    "flags": [
+      "vague_award_dropped: National Order of Merit (1991)"
+    ],
     "evidence": [
       {
         "type": "fact",
@@ -256,6 +254,7 @@
         "quote": "Pelé finished his official playing career on 28 August, after leading the Cosmos to their second Soccer Bowl title with a 2–1 win over the Seattle Sounders.",
         "rejected": true
       }
-    ]
+    ],
+    "checked_by": "claude-sonnet (agent7)"
   }
 }

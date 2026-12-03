@@ -190,10 +190,6 @@
   "awards": [],
   "facts": [
     {
-      "text": "Marta is regarded by many as the greatest female footballer of all time.",
-      "source_url": "https://en.wikipedia.org/wiki/Marta_(footballer)"
-    },
-    {
       "text": "She holds the record for the most career goals in the Women's World Cup with 17 goals.",
       "source_url": "https://en.wikipedia.org/wiki/Marta_(footballer)"
     },
@@ -215,18 +211,6 @@
       "date": "2000",
       "kind": "debut",
       "text": "Marta started her professional career at Vasco da Gama.",
-      "source_url": "https://en.wikipedia.org/wiki/Marta_(footballer)"
-    },
-    {
-      "date": "2007",
-      "kind": "milestone",
-      "text": "Marta won both the Golden Ball and the Golden Boot awards at the Women's World Cup.",
-      "source_url": "https://en.wikipedia.org/wiki/Marta_(footballer)"
-    },
-    {
-      "date": "2019-06-20",
-      "kind": "record",
-      "text": "Marta became the first player, male or female, to score at five FIFA World Cup tournaments.",
       "source_url": "https://en.wikipedia.org/wiki/Marta_(footballer)"
     },
     {
@@ -252,13 +236,15 @@
     "https://commons.wikimedia.org/wiki/File:NC_Courage_vs_Orlando_Pride_(Jun_2024)_073_(cropped).jpg"
   ],
   "review": {
-    "status": "draft",
+    "status": "checked",
     "flags": [],
     "evidence": [
       {
         "type": "fact",
         "text": "Marta is regarded by many as the greatest female footballer of all time.",
-        "quote": "Regarded by many as the greatest female footballer of all time"
+        "quote": "Regarded by many as the greatest female footballer of all time",
+        "rejected": true,
+        "reason": "subjective praise"
       },
       {
         "type": "fact",
@@ -288,12 +274,16 @@
       {
         "type": "event",
         "text": "Marta won both the Golden Ball and the Golden Boot awards at the Women's World Cup.",
-        "quote": "won both the Golden Ball and the Golden Boot awards at the 2007 Women's World Cup"
+        "quote": "won both the Golden Ball and the Golden Boot awards at the 2007 Women's World Cup",
+        "rejected": true,
+        "reason": "award-only event"
       },
       {
         "type": "event",
         "text": "Marta became the first player, male or female, to score at five FIFA World Cup tournaments.",
-        "quote": "During the 2019 FIFA Women's World Cup, she became the first player, male or female, to score at five FIFA World Cup tournaments"
+        "quote": "During the 2019 FIFA Women's World Cup, she became the first player, male or female, to score at five FIFA World Cup tournaments",
+        "rejected": true,
+        "reason": "duplicates another item (five World Cups fact; no date in quote)"
       },
       {
         "type": "event",
@@ -305,6 +295,7 @@
         "text": "Marta won her first NWSL Championship with Orlando Pride.",
         "quote": "Marta won the first NWSL titles of her career with Orlando Pride in 2024, clinching both the NWSL Shield during the regular season and then the NWSL Championship with a 1–0 victory over Washington Spirit, on 23 November 2024."
       }
-    ]
+    ],
+    "checked_by": "claude-sonnet (agent7)"
   }
 }

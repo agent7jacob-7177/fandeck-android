@@ -161,10 +161,6 @@
   ],
   "facts": [
     {
-      "text": "Xavi Hernández is widely regarded as one of the greatest midfielders of all time.",
-      "source_url": "https://en.wikipedia.org/wiki/Xavi_(footballer,_born_1980)"
-    },
-    {
       "text": "He is the all-time Spanish top assist provider in the UEFA Champions League with 30 assists.",
       "source_url": "https://en.wikipedia.org/wiki/Xavi_(footballer,_born_1980)"
     },
@@ -206,7 +202,7 @@
   "links": {
     "wikipedia": "https://en.wikipedia.org/wiki/Xavi_(footballer,_born_1980)",
     "instagram": "xavi",
-    "facebook": "Xaviiherrnandez6"
+    "facebook": null
   },
   "sources": [
     "https://www.wikidata.org/wiki/Q17500",
@@ -214,13 +210,15 @@
     "https://commons.wikimedia.org/wiki/File:Xavi_13981129001173637176666027076571.jpg"
   ],
   "review": {
-    "status": "draft",
+    "status": "checked",
     "flags": [],
     "evidence": [
       {
         "type": "fact",
         "text": "Xavi Hernández is widely regarded as one of the greatest midfielders of all time.",
-        "quote": "Widely regarded as one of the greatest midfielders of all time"
+        "quote": "Widely regarded as one of the greatest midfielders of all time",
+        "rejected": true,
+        "reason": "subjective praise"
       },
       {
         "type": "fact",
@@ -263,6 +261,7 @@
         "text": "Xavi returned to Barcelona as manager, replacing Ronald Koeman.",
         "quote": "On 6 November 2021, Xavi returned to his former club Barcelona as the new manager replacing Ronald Koeman"
       }
-    ]
+    ],
+    "checked_by": "claude-sonnet (agent7)"
   }
 }

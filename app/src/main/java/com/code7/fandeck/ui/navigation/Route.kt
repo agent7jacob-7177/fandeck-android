@@ -10,6 +10,7 @@ sealed interface Route {
     @Serializable
     data object Search : Route
 
+    /** The table with card [id] lifted: where links to a card (a notification tap) go. */
     @Serializable
     data class Profile(
         val id: String,

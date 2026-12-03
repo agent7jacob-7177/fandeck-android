@@ -102,10 +102,6 @@
   "awards": [],
   "facts": [
     {
-      "text": "Mary Earps is an English professional footballer who plays as a goalkeeper for London City Lionesses.",
-      "source_url": "https://en.wikipedia.org/wiki/Mary_Earps"
-    },
-    {
       "text": "She received the Golden Glove award for best goalkeeper of the 2023 FIFA Women's World Cup.",
       "source_url": "https://en.wikipedia.org/wiki/Mary_Earps"
     },
@@ -150,7 +146,7 @@
     "https://commons.wikimedia.org/wiki/File:Lewes_FC_Women_1_Manchester_Utd_Women_3_FAC_QF_19_03_2023-1715_(52759744281).jpg"
   ],
   "review": {
-    "status": "draft",
+    "status": "checked",
     "flags": [
       "no_club_stats"
     ],
@@ -158,7 +154,9 @@
       {
         "type": "fact",
         "text": "Mary Earps is an English professional footballer who plays as a goalkeeper for London City Lionesses.",
-        "quote": "Mary Alexandra Earps (born 7 March 1993) is an English professional footballer who plays as a goalkeeper for Women's Super League club London City Lionesses."
+        "quote": "Mary Alexandra Earps (born 7 March 1993) is an English professional footballer who plays as a goalkeeper for Women's Super League club London City Lionesses.",
+        "rejected": true,
+        "reason": "present-tense club/role claim, no date"
       },
       {
         "type": "fact",
@@ -202,6 +200,7 @@
         "text": "Earps opened a football pitch named in her honour in Nottingham.",
         "quote": "On 24 February 2026, she opened a football pitch named in her honour in her home town of Nottingham."
       }
-    ]
+    ],
+    "checked_by": "claude-sonnet (agent7)"
   }
 }

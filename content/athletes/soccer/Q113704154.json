@@ -158,10 +158,6 @@
   ],
   "facts": [
     {
-      "text": "Lamine Yamal is a Spanish professional footballer who plays as a right winger for Barcelona and the Spain national team.",
-      "source_url": "https://en.wikipedia.org/wiki/Lamine_Yamal"
-    },
-    {
       "text": "He is the youngest player to win both the FIFA World Cup and the UEFA European Championship.",
       "source_url": "https://en.wikipedia.org/wiki/Lamine_Yamal"
     },
@@ -170,7 +166,11 @@
       "source_url": "https://en.wikipedia.org/wiki/Lamine_Yamal"
     },
     {
-      "text": "He is a left-footed forward known for his dribbling, passing, and accurate crosses with the outside of his foot.",
+      "text": "In 2023, Yamal became the youngest player to represent Spain's senior team, at age 16.",
+      "source_url": "https://en.wikipedia.org/wiki/Lamine_Yamal"
+    },
+    {
+      "text": "In 2024, Yamal became the youngest player to score in the UEFA European Championship.",
       "source_url": "https://en.wikipedia.org/wiki/Lamine_Yamal"
     }
   ],
@@ -185,13 +185,15 @@
     "https://commons.wikimedia.org/wiki/File:Lamine_Yamal_Argentina_v_Spain_19_July_2026-214_(new_cropped).jpg"
   ],
   "review": {
-    "status": "draft",
+    "status": "checked",
     "flags": [],
     "evidence": [
       {
         "type": "fact",
         "text": "Lamine Yamal is a Spanish professional footballer who plays as a right winger for Barcelona and the Spain national team.",
-        "quote": "Lamine Yamal Nasraoui Ebana (born 13 July 2007) is a Spanish professional footballer who plays as a right winger for the La Liga club Barcelona and the Spain national team."
+        "quote": "Lamine Yamal Nasraoui Ebana (born 13 July 2007) is a Spanish professional footballer who plays as a right winger for the La Liga club Barcelona and the Spain national team.",
+        "rejected": true,
+        "reason": "present-tense club/role claim, no date"
       },
       {
         "type": "fact",
@@ -206,7 +208,9 @@
       {
         "type": "fact",
         "text": "He is a left-footed forward known for his dribbling, passing, and accurate crosses with the outside of his foot.",
-        "quote": "A left-footed forward known for his dribbling, passing and chance-creating abilities, Yamal most often plays as a winger, primarily on the right flank."
+        "quote": "A left-footed forward known for his dribbling, passing and chance-creating abilities, Yamal most often plays as a winger, primarily on the right flank.",
+        "rejected": true,
+        "reason": "subjective praise/style description"
       },
       {
         "type": "event",
@@ -237,7 +241,18 @@
         "text": "Yamal suffered a torn hamstring, which sidelined him for the remainder of the 2025–26 season.",
         "quote": "In late April, he suffered a torn hamstring, which sidelined him for the rest of the 2025–26 season.",
         "rejected": true
+      },
+      {
+        "type": "fact",
+        "text": "In 2023, Yamal became the youngest player to represent Spain's senior team, at age 16.",
+        "quote": "Yamal has represented Spain internationally at various youth levels and made his debut for the senior team in 2023, becoming the youngest player to represent the country at age 16."
+      },
+      {
+        "type": "fact",
+        "text": "In 2024, Yamal became the youngest player to score in the UEFA European Championship.",
+        "quote": "In 2024, he became the youngest player to score in the UEFA European Championship, earning the Young Player Award as Spain achieved their fourth title."
       }
-    ]
+    ],
+    "checked_by": "claude-sonnet (agent7)"
   }
 }

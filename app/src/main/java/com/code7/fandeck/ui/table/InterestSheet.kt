@@ -1,0 +1,450 @@
+@file:Suppress("TooManyFunctions") // one small composable per part of the banner and the sheet
+
+package com.code7.fandeck.ui.table
+
+import androidx.activity.compose.BackHandler
+import androidx.compose.animation.core.Animatable
+import androidx.compose.animation.core.tween
+import androidx.compose.foundation.BorderStroke
+import androidx.compose.foundation.background
+import androidx.compose.foundation.border
+import androidx.compose.foundation.clickable
+import androidx.compose.foundation.gestures.detectTapGestures
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.fillMaxHeight
+import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.heightIn
+import androidx.compose.foundation.layout.navigationBarsPadding
+import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.statusBarsPadding
+import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.shape.CircleShape
+import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.foundation.verticalScroll
+import androidx.compose.material3.Button
+import androidx.compose.material3.Icon
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.OutlinedButton
+import androidx.compose.material3.Text
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.remember
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.blur
+import androidx.compose.ui.draw.clip
+import androidx.compose.ui.graphics.Brush
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.SolidColor
+import androidx.compose.ui.graphics.TransformOrigin
+import androidx.compose.ui.graphics.compositeOver
+import androidx.compose.ui.graphics.graphicsLayer
+import androidx.compose.ui.graphics.luminance
+import androidx.compose.ui.graphics.vector.ImageVector
+import androidx.compose.ui.graphics.vector.PathParser
+import androidx.compose.ui.input.pointer.pointerInput
+import androidx.compose.ui.res.pluralStringResource
+import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.semantics.clearAndSetSemantics
+import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.heading
+import androidx.compose.ui.semantics.onClick
+import androidx.compose.ui.semantics.paneTitle
+import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.text.TextStyle
+import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.style.TextOverflow
+import androidx.compose.ui.unit.TextUnit
+import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
+import com.code7.fandeck.R
+import com.code7.fandeck.data.user.Interest
+import com.code7.fandeck.data.user.InterestKind
+import com.code7.fandeck.ui.theme.TableTokens
+import kotlin.math.roundToInt
+
+/** One learned interest as shown: [share] is its weight against the strongest one (0 to 1). */
+data class InterestRow(
+    val label: String,
+    val kind: InterestKind,
+    val share: Float,
+)
+
+/** How many interests the sheet draws bars for, and how many the banner names. */
+private object InterestCounts {
+    const val SHEET_ROWS = 5
+    const val BANNER_CHIPS = 3
+}
+
+/**
+ * The strongest interests (as many as the sheet draws), heaviest first. A sport is stored by id, so [sportName]
+ * gives its name; other keys are already names. Labels start with a capital.
+ */
+fun interestRows(
+    weights: List<Interest>,
+    sportName: (String) -> String?,
+): List<InterestRow> {
+    val strongest =
+        weights
+            .filter { it.weight > 0.0 }
+            .sortedWith(compareByDescending<Interest> { it.weight }.thenBy { it.kind }.thenBy { it.key })
+            .take(InterestCounts.SHEET_ROWS)
+    val top = strongest.firstOrNull()?.weight ?: return emptyList()
+    return strongest.map { interest ->
+        val name = if (interest.kind == InterestKind.SPORT) sportName(interest.key) else null
+        InterestRow(
+            label = (name ?: interest.key).replaceFirstChar { it.uppercase() },
+            kind = interest.kind,
+            share = (interest.weight / top).toFloat(),
+        )
+    }
+}
+
+/** Sizes and timings of the banner and the sheet (`main.html` screens 10 and 11). */
+private object InterestSpec {
+    const val BANNER_FILL_DARK = 0.82f
+    const val BANNER_FILL_LIGHT = 0.88f
+    const val BANNER_LINE = 0.3f
+    const val CHIP_FILL = 0.16f
+    const val SCRIM_ALPHA = 0.55f
+    const val SHEET_TINT = 0.06f
+    const val TRACK_ALPHA = 0.1f
+    const val DARK_LUMINANCE = 0.5f
+    const val PERCENT = 100
+    const val GROW_MILLIS = 700
+    const val GROW_STAGGER_MILLIS = 120
+    val Blur = 6.dp
+    val Touch = 48.dp
+    val LabelWidth = 132.dp
+    val BarHeight = 8.dp
+}
+
+/**
+ * "Dealt for you" over a personalised deal (`.foryou`): the top three interests, how
+ * many of the cards are [wildcards], and the way into the sheet.
+ */
+@Composable
+fun DealtForYouBanner(
+    rows: List<InterestRow>,
+    wildcards: Int,
+    onWhy: () -> Unit,
+    modifier: Modifier = Modifier,
+) {
+    val colors = MaterialTheme.colorScheme
+    val dark = isDark()
+    val shape = RoundedCornerShape(16.dp)
+    val fill =
+        if (dark) {
+            colors.background.copy(alpha = InterestSpec.BANNER_FILL_DARK)
+        } else {
+            Color.White.copy(alpha = InterestSpec.BANNER_FILL_LIGHT)
+        }
+    Column(
+        modifier
+            .fillMaxWidth()
+            .background(fill, shape)
+            .border(1.dp, colors.tertiary.copy(alpha = InterestSpec.BANNER_LINE), shape)
+            // A tap on the banner must not pick up a card under it.
+            .pointerInput(Unit) { detectTapGestures {} }
+            .padding(start = 12.dp, end = 4.dp, bottom = 9.dp),
+    ) {
+        Row(verticalAlignment = Alignment.CenterVertically) {
+            Icon(SparkIcon, contentDescription = null, modifier = Modifier.size(14.dp), tint = colors.tertiary)
+            Text(
+                text = stringResource(R.string.interest_banner_title),
+                modifier = Modifier.padding(start = 6.dp),
+                style = InterestText.Banner,
+                color = colors.onSurface,
+            )
+            Box(Modifier.weight(1f).padding(start = 8.dp)) {
+                if (wildcards > 0) {
+                    Chip(
+                        pluralStringResource(R.plurals.interest_banner_wildcards, wildcards, wildcards),
+                        wildcard = true,
+                    )
+                }
+            }
+            Box(
+                Modifier.heightIn(min = InterestSpec.Touch).clickable(role = Role.Button, onClick = onWhy),
+                contentAlignment = Alignment.Center,
+            ) {
+                Text(
+                    text = stringResource(R.string.interest_banner_why),
+                    modifier = Modifier.padding(horizontal = 8.dp),
+                    style = InterestText.Why,
+                    color = colors.primary,
+                )
+            }
+        }
+        Row(horizontalArrangement = Arrangement.spacedBy(5.dp)) {
+            rows.take(InterestCounts.BANNER_CHIPS).forEach {
+                Chip(it.label, wildcard = false, modifier = Modifier.weight(1f, fill = false))
+            }
+        }
+    }
+}
+
+@Composable
+private fun Chip(
+    text: String,
+    wildcard: Boolean,
+    modifier: Modifier = Modifier,
+    style: TextStyle = InterestText.Chip,
+) {
+    val colors = MaterialTheme.colorScheme
+    val dark = isDark()
+    val (fill, ink) =
+        when {
+            wildcard && dark -> colors.onTertiary to colors.onTertiaryContainer
+            wildcard -> colors.tertiaryContainer to colors.onTertiaryContainer
+            dark -> colors.primary.copy(alpha = InterestSpec.CHIP_FILL) to colors.onPrimaryContainer
+            else -> colors.primaryContainer to colors.onPrimaryContainer
+        }
+    Text(
+        text = text,
+        modifier = modifier.background(fill, RoundedCornerShape(10.dp)).padding(horizontal = 8.dp, vertical = 3.dp),
+        style = style,
+        color = ink,
+        maxLines = 1,
+        overflow = TextOverflow.Ellipsis,
+    )
+}
+
+/** What the sheet shows: the learned [rows] and the mix of each deal. */
+data class InterestSheetState(
+    val rows: List<InterestRow>,
+    val forYou: Int,
+    val wildcards: Int,
+)
+
+/**
+ * [content] with the "Why these cards?" sheet over it while [state] is set. [content] is dimmed,
+ * blurred (API 31+) and hidden from TalkBack while the sheet is up.
+ */
+@Composable
+fun InterestSheetHost(
+    state: InterestSheetState?,
+    onReset: () -> Unit,
+    onDismiss: () -> Unit,
+    reduceMotion: Boolean,
+    modifier: Modifier = Modifier,
+    content: @Composable () -> Unit,
+) {
+    Box(modifier.fillMaxSize()) {
+        Box(if (state != null) Modifier.blur(InterestSpec.Blur).clearAndSetSemantics {} else Modifier) { content() }
+        if (state != null) {
+            BackHandler(onBack = onDismiss)
+            Scrim(onDismiss)
+            InterestSheet(
+                state = state,
+                onReset = {
+                    onReset()
+                    onDismiss()
+                },
+                onDone = onDismiss,
+                reduceMotion = reduceMotion,
+                modifier = Modifier.align(Alignment.BottomCenter).statusBarsPadding(),
+            )
+        }
+    }
+}
+
+@Composable
+private fun Scrim(onDismiss: () -> Unit) {
+    val label = stringResource(R.string.interest_sheet_close)
+    Box(
+        Modifier
+            .fillMaxSize()
+            .background(Color.Black.copy(alpha = InterestSpec.SCRIM_ALPHA))
+            .pointerInput(onDismiss) { detectTapGestures { onDismiss() } }
+            .semantics {
+                onClick(label) {
+                    onDismiss()
+                    true
+                }
+            },
+    )
+}
+
+@Composable
+private fun InterestSheet(
+    state: InterestSheetState,
+    onReset: () -> Unit,
+    onDone: () -> Unit,
+    reduceMotion: Boolean,
+    modifier: Modifier = Modifier,
+) {
+    val colors = MaterialTheme.colorScheme
+    val title = stringResource(R.string.interest_sheet_title)
+    Column(
+        modifier
+            .fillMaxWidth()
+            .background(
+                colors.onSurface.copy(alpha = InterestSpec.SHEET_TINT).compositeOver(colors.surface),
+                RoundedCornerShape(topStart = 26.dp, topEnd = 26.dp),
+            )
+            // Taps on the sheet's own background must not reach the scrim.
+            .pointerInput(Unit) { detectTapGestures {} }
+            .semantics { paneTitle = title }
+            .navigationBarsPadding()
+            .verticalScroll(rememberScrollState())
+            .padding(start = 20.dp, top = 10.dp, end = 20.dp, bottom = 26.dp),
+    ) {
+        Box(Modifier.align(Alignment.CenterHorizontally).size(36.dp, 4.dp).background(colors.outline, CircleShape))
+        Spacer(Modifier.height(14.dp))
+        Text(title, Modifier.semantics { heading() }, style = InterestText.Title, color = colors.onSurface)
+        Text(
+            text = stringResource(R.string.interest_sheet_subtitle),
+            modifier = Modifier.padding(top = 4.dp, bottom = 14.dp),
+            style = InterestText.Subtitle,
+            color = colors.onSurfaceVariant,
+        )
+        state.rows.forEachIndexed { index, row -> WeightBar(row, index, reduceMotion) }
+        Mix(state.forYou, state.wildcards)
+        Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween) {
+            OutlinedButton(
+                onClick = onReset,
+                modifier = Modifier.heightIn(min = InterestSpec.Touch),
+                border = BorderStroke(1.dp, colors.outline),
+            ) {
+                Text(
+                    stringResource(R.string.interest_reset),
+                    style = InterestText.Button,
+                    color = colors.onSurface,
+                )
+            }
+            Spacer(Modifier.width(10.dp))
+            Button(onClick = onDone, modifier = Modifier.heightIn(min = InterestSpec.Touch)) {
+                Text(stringResource(R.string.interest_sheet_done), style = InterestText.Button)
+            }
+        }
+    }
+}
+
+/** One interest: its name and kind, and a bar that grows to its share (`.ib`). */
+@Composable
+private fun WeightBar(
+    row: InterestRow,
+    index: Int,
+    reduceMotion: Boolean,
+) {
+    val colors = MaterialTheme.colorScheme
+    val grow = remember { Animatable(if (reduceMotion) 1f else 0f) }
+    LaunchedEffect(grow) {
+        grow.animateTo(1f, tween(InterestSpec.GROW_MILLIS, delayMillis = index * InterestSpec.GROW_STAGGER_MILLIS))
+    }
+    val kind =
+        stringResource(
+            when (row.kind) {
+                InterestKind.SPORT -> R.string.interest_kind_sport
+                InterestKind.TEAM -> R.string.interest_kind_team
+                InterestKind.COUNTRY -> R.string.interest_kind_country
+                InterestKind.POSITION -> R.string.interest_kind_position
+            },
+        )
+    val percent = stringResource(R.string.interest_share, (row.share * InterestSpec.PERCENT).roundToInt())
+    Row(
+        Modifier.fillMaxWidth().padding(vertical = 4.5.dp).semantics(mergeDescendants = true) {},
+        horizontalArrangement = Arrangement.spacedBy(10.dp),
+        verticalAlignment = Alignment.CenterVertically,
+    ) {
+        Column(Modifier.width(InterestSpec.LabelWidth)) {
+            Text(
+                row.label,
+                style = InterestText.Label,
+                color = colors.onSurface,
+                maxLines = 1,
+                overflow = TextOverflow.Ellipsis,
+            )
+            Text(kind, style = InterestText.Kind, color = colors.onSurfaceVariant)
+        }
+        // The bar says nothing by itself; TalkBack reads its share as a percentage.
+        Box(
+            Modifier
+                .weight(1f)
+                .height(InterestSpec.BarHeight)
+                .clip(CircleShape)
+                .background(colors.onSurface.copy(alpha = InterestSpec.TRACK_ALPHA))
+                .semantics { contentDescription = percent },
+        ) {
+            Box(
+                Modifier
+                    .fillMaxWidth(row.share)
+                    .fillMaxHeight()
+                    .graphicsLayer {
+                        scaleX = grow.value
+                        transformOrigin = TransformOrigin(0f, 0f)
+                    }.background(Brush.horizontalGradient(listOf(colors.primary, colors.tertiary)), CircleShape),
+            )
+        }
+    }
+}
+
+/** "Each deal: 8 for you, 2 wildcards" (`.mix`). */
+@Composable
+private fun Mix(
+    forYou: Int,
+    wildcards: Int,
+) {
+    Row(
+        Modifier.padding(top = 14.dp, bottom = 16.dp).semantics(mergeDescendants = true) {},
+        horizontalArrangement = Arrangement.spacedBy(8.dp),
+        verticalAlignment = Alignment.CenterVertically,
+    ) {
+        Text(
+            stringResource(R.string.interest_mix_label),
+            style = InterestText.Subtitle,
+            color = MaterialTheme.colorScheme.onSurfaceVariant,
+        )
+        Chip(stringResource(R.string.interest_mix_for_you, forYou), wildcard = false, style = InterestText.Mix)
+        Chip(
+            pluralStringResource(R.plurals.interest_mix_wildcards, wildcards, wildcards),
+            wildcard = true,
+            style = InterestText.Mix,
+        )
+    }
+}
+
+@Composable
+private fun isDark(): Boolean = MaterialTheme.colorScheme.background.luminance() < InterestSpec.DARK_LUMINANCE
+
+/** The banner's and the sheet's type sizes. */
+private object InterestText {
+    val Title = black(17.sp)
+    val Banner = black(12.5.sp)
+    val Why = black(11.5.sp)
+    val Button = black(13.sp)
+    val Label = black(12.sp)
+    val Chip = black(10.5.sp)
+    val Mix = black(11.sp)
+    val Subtitle = regular(12.sp)
+    val Kind = regular(10.sp)
+
+    private fun black(size: TextUnit) = of(size, FontWeight.Black)
+
+    private fun regular(size: TextUnit) = of(size, FontWeight.Normal)
+
+    private fun of(
+        size: TextUnit,
+        weight: FontWeight,
+    ) = TextStyle(fontFamily = TableTokens.CardFont, fontSize = size, fontWeight = weight)
+}
+
+/** The mockup's four-point spark. */
+private val SparkIcon: ImageVector by lazy {
+    ImageVector
+        .Builder(defaultWidth = 24.dp, defaultHeight = 24.dp, viewportWidth = 24f, viewportHeight = 24f)
+        .addPath(
+            pathData = PathParser().parsePathString("M12 2l2 7 7 3-7 3-2 7-2-7-7-3 7-3z").toNodes(),
+            fill = SolidColor(Color.Black),
+        ).build()
+}

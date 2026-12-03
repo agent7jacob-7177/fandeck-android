@@ -112,10 +112,6 @@
   "awards": [],
   "facts": [
     {
-      "text": "Mohammed Kudus was born on 2 August 2000.",
-      "source_url": "https://en.wikipedia.org/wiki/Mohammed_Kudus"
-    },
-    {
       "text": "Kudus began his professional career at Nordsjælland after coming through the Right to Dream Academy.",
       "source_url": "https://en.wikipedia.org/wiki/Mohammed_Kudus"
     },
@@ -124,7 +120,7 @@
       "source_url": "https://en.wikipedia.org/wiki/Mohammed_Kudus"
     },
     {
-      "text": "He is a Muslim who hails from Nima in Accra, Ghana.",
+      "text": "Kudus scored the decisive goal against Comoros in October 2025 that sealed Ghana's place at the 2026 FIFA World Cup.",
       "source_url": "https://en.wikipedia.org/wiki/Mohammed_Kudus"
     }
   ],
@@ -160,13 +156,15 @@
     "https://commons.wikimedia.org/wiki/File:GAE_-_Ajax_-_52788309814_(Mohammed_Kudus).jpg"
   ],
   "review": {
-    "status": "draft",
+    "status": "checked",
     "flags": [],
     "evidence": [
       {
         "type": "fact",
         "text": "Mohammed Kudus was born on 2 August 2000.",
-        "quote": "Mohammed Kudus (born 2 August 2000)"
+        "quote": "Mohammed Kudus (born 2 August 2000)",
+        "rejected": true,
+        "reason": "trivial (birth date)"
       },
       {
         "type": "fact",
@@ -187,7 +185,9 @@
       {
         "type": "fact",
         "text": "He is a Muslim who hails from Nima in Accra, Ghana.",
-        "quote": "Kudus hails from Nima in Accra, Ghana, and is a Muslim."
+        "quote": "Kudus hails from Nima in Accra, Ghana, and is a Muslim.",
+        "rejected": true,
+        "reason": "trivial; religion"
       },
       {
         "type": "event",
@@ -215,7 +215,13 @@
         "type": "event",
         "text": "Kudus was ruled out with a thigh injury sustained against Sunderland.",
         "quote": "On 8 January 2026, it was announced Kudus has been ruled out with a thigh injury, until after the international break in March, which he picked up against Sunderland."
+      },
+      {
+        "type": "fact",
+        "text": "Kudus scored the decisive goal against Comoros in October 2025 that sealed Ghana's place at the 2026 FIFA World Cup.",
+        "quote": "On 12 October 2025, Kudus scored the decisive goal in a 1–0 victory over Comoros in the final matchday of Group I, sealing his nation's place at the 2026 FIFA World Cup as group winners."
       }
-    ]
+    ],
+    "checked_by": "claude-sonnet (agent7)"
   }
 }

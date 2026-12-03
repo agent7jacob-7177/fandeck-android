@@ -29,7 +29,10 @@ import androidx.compose.foundation.layout.systemBars
 import androidx.compose.foundation.layout.windowInsetsPadding
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.material3.DropdownMenu
+import androidx.compose.material3.DropdownMenuItem
 import androidx.compose.material3.Icon
+import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -374,6 +377,7 @@ internal object TableGeometry {
  * overlay puts the card down on the table ([TableViewModel.putDown]). A card opened elsewhere
  * (search, a deep link) is lifted with [CardOverlayViewModel.open] and lands on the table too.
  * Holding a table card, or the overlay's pin button, opens the pin sheet.
+ * [liftFrom] is where a card opened elsewhere lay, when that is known.
  */
 @Composable
 fun TableScreen(
@@ -382,6 +386,7 @@ fun TableScreen(
     onSearch: () -> Unit,
     modifier: Modifier = Modifier,
     reduceMotion: Boolean = rememberReduceMotion(),
+    liftFrom: CardSpot? = null,
 ) {
     val state by viewModel.state.collectAsStateWithLifecycle()
     val overlay by overlayViewModel.state.collectAsStateWithLifecycle()
@@ -398,43 +403,60 @@ fun TableScreen(
     var pinId by rememberSaveable { mutableStateOf<String?>(null) }
     val pinRequest = rememberPinRequest(pinId, state, overlayViewModel)
     val pinActions = PinSheetActions(overlayViewModel::pin, overlayViewModel::unpin) { pinId = null }
-    PinSheetHost(request = pinRequest, actions = pinActions, modifier = modifier) {
-        CardOverlay(
-            state = overlay,
-            actions =
-                CardOverlayActions(
-                    selectYear = overlayViewModel::selectYear,
-                    backToToday = overlayViewModel::backToToday,
-                    close = { overlayViewModel.close()?.let(viewModel::putDown) },
-                    pin = { pinId = (overlay as? CardOverlayUiState.Open)?.athlete?.id },
-                    dropped = {
-                        origin = null
-                        overlayViewModel.dropped()
-                    },
-                ),
-            origin = origin,
-            target = closingId?.let { spots[it] },
-            reduceMotion = reduceMotion,
-        ) { covered ->
-            TableContent(
-                state = state,
-                onSearch = onSearch,
-                onDealAgain = viewModel::dealAgain,
-                onCardClick = { id ->
-                    if (overlay == CardOverlayUiState.Closed) {
-                        origin = spots[id]
-                        overlayViewModel.open(id)
-                    }
-                },
-                onDismissNotice = viewModel::dismissNotice,
-                onCardHold = { id -> if (overlay == CardOverlayUiState.Closed) pinId = id },
-                onKeepSlot = viewModel::keepSlot,
+    var why by rememberSaveable { mutableStateOf(false) }
+    val sheet = interestSheet(state).takeIf { why }
+    InterestSheetHost(sheet, viewModel::resetInterests, { why = false }, reduceMotion, modifier) {
+        PinSheetHost(request = pinRequest, actions = pinActions) {
+            CardOverlay(
+                state = overlay,
+                actions =
+                    CardOverlayActions(
+                        selectYear = overlayViewModel::selectYear,
+                        backToToday = overlayViewModel::backToToday,
+                        close = { overlayViewModel.close()?.let(viewModel::putDown) },
+                        pin = { pinId = (overlay as? CardOverlayUiState.Open)?.athlete?.id },
+                        dropped = {
+                            origin = null
+                            overlayViewModel.dropped()
+                        },
+                    ),
+                origin = origin ?: liftFrom,
+                target = closingId?.let { spots[it] },
                 reduceMotion = reduceMotion,
-                overlay = TableOverlayLink(topBar = !covered, liftedId = liftedId) { id, spot -> spots[id] = spot },
-            )
+            ) { covered ->
+                TableContent(
+                    state = state,
+                    onSearch = onSearch,
+                    onDealAgain = viewModel::dealAgain,
+                    onCardClick = { id ->
+                        if (overlay == CardOverlayUiState.Closed) {
+                            origin = spots[id]
+                            overlayViewModel.open(id)
+                        }
+                    },
+                    onDismissNotice = viewModel::dismissNotice,
+                    onCardHold = { id -> if (overlay == CardOverlayUiState.Closed) pinId = id },
+                    onKeepSlot = viewModel::keepSlot,
+                    interestActions = TableInterestActions({ why = true }, viewModel::resetInterests),
+                    reduceMotion = reduceMotion,
+                    overlay = TableOverlayLink(topBar = !covered, liftedId = liftedId) { id, spot -> spots[id] = spot },
+                )
+            }
         }
     }
 }
+
+/** The "Why these cards?" sheet for the table's deal; null when there is nothing learned to show. */
+private fun interestSheet(state: TableUiState): InterestSheetState? =
+    (state as? TableUiState.Dealt)
+        ?.takeIf { it.interests.isNotEmpty() }
+        ?.let { InterestSheetState(it.interests, it.forYou, TableViewModel.WILDCARDS) }
+
+/** The banner's "Why these?" and the overflow's "Reset interests". */
+class TableInterestActions(
+    val why: () -> Unit = {},
+    val reset: () -> Unit = {},
+)
 
 /** The pin sheet for athlete [id], as the table or the lifted card shows them; null for no sheet. */
 @Composable
@@ -478,6 +500,7 @@ fun TableContent(
     reduceMotion: Boolean = rememberReduceMotion(),
     overlay: TableOverlayLink = TableOverlayLink(),
     onCardHold: (String) -> Unit = {},
+    interestActions: TableInterestActions = TableInterestActions(),
 ) {
     val darkTheme = MaterialTheme.colorScheme.background.luminance() < TableSpec.DARK_LUMINANCE
     Box(modifier = modifier.fillMaxSize()) {
@@ -512,7 +535,26 @@ fun TableContent(
                 }
             }
         }
-        if (overlay.topBar) TopBar(onSearch = onSearch, modifier = Modifier.fillMaxWidth())
+        if (overlay.topBar) {
+            val dealt = state as? TableUiState.Dealt
+            if (dealt != null && dealt.personalised && dealt.interests.isNotEmpty()) {
+                DealtForYouBanner(
+                    rows = dealt.interests,
+                    wildcards = dealt.cards.count { it.wildcard },
+                    onWhy = interestActions.why,
+                    modifier =
+                        Modifier
+                            .statusBarsPadding()
+                            .padding(start = 12.dp, top = TableSpec.TOP_BAR.dp, end = 12.dp),
+                )
+            }
+            TopBar(
+                onSearch = onSearch,
+                onResetInterests = interestActions.reset,
+                canReset = dealt?.interests?.isNotEmpty() == true,
+                modifier = Modifier.fillMaxWidth(),
+            )
+        }
     }
 }
 
@@ -841,6 +883,8 @@ private fun TableSurface(
 @Composable
 private fun TopBar(
     onSearch: () -> Unit,
+    onResetInterests: () -> Unit,
+    canReset: Boolean,
     modifier: Modifier = Modifier,
 ) {
     val colors = MaterialTheme.colorScheme
@@ -848,7 +892,7 @@ private fun TopBar(
     val fade = Brush.verticalGradient(listOf(colors.background.copy(alpha = TableSpec.HEADER_ALPHA), Color.Transparent))
     Box(modifier.background(fade).statusBarsPadding()) {
         Row(
-            modifier = Modifier.fillMaxWidth().height(TableSpec.TOP_BAR.dp).padding(start = 20.dp, end = 8.dp),
+            modifier = Modifier.fillMaxWidth().height(TableSpec.TOP_BAR.dp).padding(start = 20.dp, end = 4.dp),
             verticalAlignment = Alignment.CenterVertically,
         ) {
             Text(
@@ -881,8 +925,53 @@ private fun TopBar(
                     tint = colors.onBackground,
                 )
             }
+            Overflow(onResetInterests, canReset)
         }
     }
+}
+
+/** The overflow menu: "Reset interests" lives here until there is a Settings screen. */
+@Composable
+private fun Overflow(
+    onResetInterests: () -> Unit,
+    canReset: Boolean,
+) {
+    var open by remember { mutableStateOf(false) }
+    Box {
+        IconButton(onClick = { open = true }) {
+            Icon(
+                imageVector = OverflowIcon,
+                contentDescription = stringResource(R.string.interest_overflow),
+                modifier = Modifier.size(22.dp),
+                tint = MaterialTheme.colorScheme.onBackground,
+            )
+        }
+        DropdownMenu(expanded = open, onDismissRequest = { open = false }) {
+            DropdownMenuItem(
+                text = { Text(stringResource(R.string.interest_reset)) },
+                enabled = canReset,
+                onClick = {
+                    open = false
+                    onResetInterests()
+                },
+            )
+        }
+    }
+}
+
+/** Three dots, one over the other. */
+private val OverflowIcon: ImageVector by lazy {
+    ImageVector
+        .Builder(defaultWidth = 24.dp, defaultHeight = 24.dp, viewportWidth = 24f, viewportHeight = 24f)
+        .addPath(
+            pathData =
+                PathParser()
+                    .parsePathString(
+                        "M12 3.5a2 2 0 1 0 0 4a2 2 0 1 0 0-4zM12 10a2 2 0 1 0 0 4a2 2 0 1 0 0-4z" +
+                            "M12 16.5a2 2 0 1 0 0 4a2 2 0 1 0 0-4z",
+                    ).toNodes(),
+            fill = SolidColor(Color.Black),
+        ).build()
 }
 
 /** The deck at the bottom edge (`.deck`): five backs, mostly below the screen; tap to deal again. */

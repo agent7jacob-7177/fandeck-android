@@ -146,6 +146,25 @@ class TableViewModelTest {
         }
 
     @Test
+    fun `reset clears the weights and the next deal is random`() =
+        test { vm ->
+            interests.record(reviewed[0], Signal.OPEN)
+            ready.value = true
+            val first = dealtNumber(vm, 1)
+            assertTrue(first.personalised)
+            until { vm.dealt().interests.isNotEmpty() }
+
+            vm.resetInterests()
+            until { vm.dealt().interests.isEmpty() }
+            assertTrue(interests.weights.first().isEmpty())
+
+            vm.dealAgain()
+            val next = dealtNumber(vm, 2)
+            assertEquals(false, next.personalised)
+            assertEquals(TableNotice.RANDOM_DEAL, next.notice)
+        }
+
+    @Test
     fun `dealing again keeps the pins and deals them first`() =
         test { vm ->
             user.pin(reviewed[3], notify = false)

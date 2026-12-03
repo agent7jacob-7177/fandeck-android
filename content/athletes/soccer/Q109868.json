@@ -86,10 +86,6 @@
   ],
   "awards": [
     {
-      "name": "Female football player of the year",
-      "year": "2001"
-    },
-    {
       "name": "Silbernes Lorbeerblatt"
     },
     {
@@ -108,10 +104,6 @@
     },
     {
       "text": "Prinz is the second all-time leading goalscorer in FIFA Women's World Cup history with 14 goals.",
-      "source_url": "https://en.wikipedia.org/wiki/Birgit_Prinz"
-    },
-    {
-      "text": "She currently works as a sport psychologist for TSG 1899 Hoffenheim's men's and women's teams.",
       "source_url": "https://en.wikipedia.org/wiki/Birgit_Prinz"
     },
     {
@@ -155,8 +147,10 @@
     "https://commons.wikimedia.org/wiki/File:Birgit_Prinz_20180519_(cropped).jpg"
   ],
   "review": {
-    "status": "draft",
-    "flags": [],
+    "status": "checked",
+    "flags": [
+      "vague_award_dropped: Female football player of the year (2001)"
+    ],
     "evidence": [
       {
         "type": "fact",
@@ -171,7 +165,9 @@
       {
         "type": "fact",
         "text": "She currently works as a sport psychologist for TSG 1899 Hoffenheim's men's and women's teams.",
-        "quote": "She currently works as a sport psychologist for the men's and women's teams of Bundesliga club TSG 1899 Hoffenheim."
+        "quote": "She currently works as a sport psychologist for the men's and women's teams of Bundesliga club TSG 1899 Hoffenheim.",
+        "rejected": true,
+        "reason": "present-tense club/role claim, no date (\"currently works\")"
       },
       {
         "type": "fact",
@@ -198,6 +194,7 @@
         "text": "Prinz announced the end of her active playing career.",
         "quote": "In 2011, she announced the end of her active career."
       }
-    ]
+    ],
+    "checked_by": "claude-sonnet (agent7)"
   }
 }

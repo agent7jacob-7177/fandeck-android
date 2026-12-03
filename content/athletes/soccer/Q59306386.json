@@ -112,15 +112,15 @@
   "awards": [],
   "facts": [
     {
-      "text": "Bukayo Saka was born on 5 September 2001 in Ealing, London, to Yoruba Nigerian parents.",
+      "text": "Saka was named Arsenal's Player of the Season following both the 2020–21 and 2021–22 seasons.",
       "source_url": "https://en.wikipedia.org/wiki/Bukayo_Saka"
     },
     {
-      "text": "Saka is a practising Christian who reads the Bible every night.",
+      "text": "Saka was named PFA Young Player of the Year for the 2022–23 season.",
       "source_url": "https://en.wikipedia.org/wiki/Bukayo_Saka"
     },
     {
-      "text": "Saka launched his own range of peri-peri sauce named 'PERi-PERi Saka' at Nando's in March 2024.",
+      "text": "Saka is the second youngest player, after Nicolas Anelka, to score 10 Premier League goals for Arsenal.",
       "source_url": "https://en.wikipedia.org/wiki/Bukayo_Saka"
     }
   ],
@@ -144,13 +144,15 @@
     "https://commons.wikimedia.org/wiki/File:Bukayo_Saka_England_v_Ghana_23_June_2026-057_(cropped).jpg"
   ],
   "review": {
-    "status": "draft",
+    "status": "checked",
     "flags": [],
     "evidence": [
       {
         "type": "fact",
         "text": "Bukayo Saka was born on 5 September 2001 in Ealing, London, to Yoruba Nigerian parents.",
-        "quote": "Bukayo Ayoyinka Temidayo Moses Saka was born on 5 September 2001 in Ealing, London, to Yoruba Nigerian parents, Adenike and Yomi Saka"
+        "quote": "Bukayo Ayoyinka Temidayo Moses Saka was born on 5 September 2001 in Ealing, London, to Yoruba Nigerian parents, Adenike and Yomi Saka",
+        "rejected": true,
+        "reason": "trivial (birth data)"
       },
       {
         "type": "fact",
@@ -161,12 +163,16 @@
       {
         "type": "fact",
         "text": "Saka is a practising Christian who reads the Bible every night.",
-        "quote": "Saka is a practising Christian and has said that he reads the Bible every night."
+        "quote": "Saka is a practising Christian and has said that he reads the Bible every night.",
+        "rejected": true,
+        "reason": "trivial; religion"
       },
       {
         "type": "fact",
         "text": "Saka launched his own range of peri-peri sauce named 'PERi-PERi Saka' at Nando's in March 2024.",
-        "quote": "In March 2024, Saka launched his own range of peri-peri sauce named \"PERi-PERi Saka\" at the Nando's restaurant chain."
+        "quote": "In March 2024, Saka launched his own range of peri-peri sauce named \"PERi-PERi Saka\" at the Nando's restaurant chain.",
+        "rejected": true,
+        "reason": "trivial"
       },
       {
         "type": "event",
@@ -196,7 +202,23 @@
         "text": "Saka won his first Premier League title after Manchester City failed to beat Bournemouth.",
         "quote": "On the following day, Saka won his first Premier League title after Manchester City failed to beat Bournemouth, handing Arsenal their first Premier League title in 22 years.",
         "rejected": true
+      },
+      {
+        "type": "fact",
+        "text": "Saka was named Arsenal's Player of the Season following both the 2020–21 and 2021–22 seasons.",
+        "quote": "Following both the 2020–21 and 2021–22 seasons, he was named as Arsenal's Player of the Season."
+      },
+      {
+        "type": "fact",
+        "text": "Saka was named PFA Young Player of the Year for the 2022–23 season.",
+        "quote": "Saka was named the PFA Young Player of the Year for the 2022–23 season."
+      },
+      {
+        "type": "fact",
+        "text": "Saka is the second youngest player, after Nicolas Anelka, to score 10 Premier League goals for Arsenal.",
+        "quote": "In doing so, Saka became the second youngest player, after Nicolas Anelka, to score 10 Premier League goals for Arsenal."
       }
-    ]
+    ],
+    "checked_by": "claude-sonnet (agent7)"
   }
 }

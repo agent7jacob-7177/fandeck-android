@@ -124,16 +124,13 @@
       "year": "2013"
     },
     {
-      "name": "2015 FIFA Women's World Cup"
-    },
-    {
       "name": "Associated Press Athlete of the Year",
       "year": "2011"
     }
   ],
   "facts": [
     {
-      "text": "Abby Wambach scored 184 international goals, ranking second on the all-time list for any gender.",
+      "text": "Wambach scored 184 international goals.",
       "source_url": "https://en.wikipedia.org/wiki/Abby_Wambach"
     },
     {
@@ -170,12 +167,14 @@
     "https://commons.wikimedia.org/wiki/File:Abby_Wambach_at_White_House_01.jpg"
   ],
   "review": {
-    "status": "draft",
-    "flags": [],
+    "status": "checked",
+    "flags": [
+      "vague_award_dropped: 2015 FIFA Women's World Cup"
+    ],
     "evidence": [
       {
         "type": "fact",
-        "text": "Abby Wambach scored 184 international goals, ranking second on the all-time list for any gender.",
+        "text": "Wambach scored 184 international goals.",
         "quote": "With 184 international goals, she ranks second on the all-time list of international goals scored by players of any gender."
       },
       {
@@ -222,6 +221,7 @@
         "quote": "On August 19, in a match against Costa Rica, Wambach scored her 184th international goal. She would hold the record for most international goals by a player of any gender until Christine Sinclair surpassed her in 2020.",
         "rejected": true
       }
-    ]
+    ],
+    "checked_by": "claude-sonnet (agent7)"
   }
 }

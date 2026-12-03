@@ -100,15 +100,15 @@
   "awards": [],
   "facts": [
     {
-      "text": "Christian Pulisic is the all-time American top goalscorer and assist provider in the European top five leagues and the UEFA Champions League.",
-      "source_url": "https://en.wikipedia.org/wiki/Christian_Pulisic"
-    },
-    {
       "text": "He became the youngest player ever to captain the United States national team at age 20.",
       "source_url": "https://en.wikipedia.org/wiki/Christian_Pulisic"
     },
     {
-      "text": "Pulisic is tied with Landon Donovan for the record of four U.S. Player of the Year awards.",
+      "text": "Pulisic shares with Landon Donovan the record of four U.S. Player of the Year awards.",
+      "source_url": "https://en.wikipedia.org/wiki/Christian_Pulisic"
+    },
+    {
+      "text": "Pulisic became the first American to play in a UEFA Champions League final.",
       "source_url": "https://en.wikipedia.org/wiki/Christian_Pulisic"
     }
   ],
@@ -138,13 +138,15 @@
     "https://commons.wikimedia.org/wiki/File:Christian_Pulisic_USMNT_v_Belgium_Mar_28_2026-73_(cropped).jpg"
   ],
   "review": {
-    "status": "draft",
+    "status": "checked",
     "flags": [],
     "evidence": [
       {
         "type": "fact",
         "text": "Christian Pulisic is the all-time American top goalscorer and assist provider in the European top five leagues and the UEFA Champions League.",
-        "quote": "He is both the all-time American top goalscorer and assist provider in the European top five leagues and the UEFA Champions League."
+        "quote": "He is both the all-time American top goalscorer and assist provider in the European top five leagues and the UEFA Champions League.",
+        "rejected": true,
+        "reason": "present-tense ranking among active players, no date"
       },
       {
         "type": "fact",
@@ -159,7 +161,7 @@
       },
       {
         "type": "fact",
-        "text": "Pulisic is tied with Landon Donovan for the record of four U.S. Player of the Year awards.",
+        "text": "Pulisic shares with Landon Donovan the record of four U.S. Player of the Year awards.",
         "quote": "Individually, he is tied with Landon Donovan for the record of four U.S. Player of the Year awards"
       },
       {
@@ -189,7 +191,13 @@
         "text": "Pulisic sustained a fractured leg during the round of 16 defeat against Belgium at the 2026 FIFA World Cup.",
         "quote": "Afterward, he sustained a fractured leg during the round of 16 defeat and elimination against Belgium, sidelining him for several weeks.",
         "rejected": true
+      },
+      {
+        "type": "fact",
+        "text": "Pulisic became the first American to play in a UEFA Champions League final.",
+        "quote": "He won the 2020–21 UEFA Champions League, where he became the first American to play in a Champions League final."
       }
-    ]
+    ],
+    "checked_by": "claude-sonnet (agent7)"
   }
 }

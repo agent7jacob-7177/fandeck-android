@@ -44,15 +44,15 @@
   "awards": [],
   "facts": [
     {
-      "text": "Lena Oberdorf is a German professional footballer who plays as a midfielder for Bayern Munich.",
-      "source_url": "https://en.wikipedia.org/wiki/Lena_Oberdorf"
-    },
-    {
       "text": "She is a versatile player capable of playing as a centre-back, left-back, defensive midfielder, or central midfielder.",
       "source_url": "https://en.wikipedia.org/wiki/Lena_Oberdorf"
     },
     {
       "text": "Oberdorf's transfer to Bayern Munich made her the most expensive female German footballer in history.",
+      "source_url": "https://en.wikipedia.org/wiki/Lena_Oberdorf"
+    },
+    {
+      "text": "Oberdorf became the youngest German World Cup player at age 17 years, five months and 20 days.",
       "source_url": "https://en.wikipedia.org/wiki/Lena_Oberdorf"
     }
   ],
@@ -60,19 +60,13 @@
     {
       "date": "2014-10-28",
       "kind": "debut",
-      "text": "Oberdorf made her U-15 national team debut at the age of twelve.",
+      "text": "Oberdorf made her national team debut at the age of twelve.",
       "source_url": "https://en.wikipedia.org/wiki/Lena_Oberdorf"
     },
     {
       "date": "2019-04-06",
       "kind": "debut",
       "text": "She made her senior German national team debut in a friendly against Sweden.",
-      "source_url": "https://en.wikipedia.org/wiki/Lena_Oberdorf"
-    },
-    {
-      "date": "2024-02-15",
-      "kind": "other",
-      "text": "Bayern Munich announced the signing of Oberdorf, who was set to join in the summer of 2024.",
       "source_url": "https://en.wikipedia.org/wiki/Lena_Oberdorf"
     },
     {
@@ -98,7 +92,7 @@
     "https://commons.wikimedia.org/wiki/File:2023-07-03_Fussball,_Frauen,_Deutsche_Nationalmannschaft,_Media_Day_1DX_6658_by_Stepro-2.jpg"
   ],
   "review": {
-    "status": "draft",
+    "status": "checked",
     "flags": [
       "no_club_stats"
     ],
@@ -106,7 +100,9 @@
       {
         "type": "fact",
         "text": "Lena Oberdorf is a German professional footballer who plays as a midfielder for Bayern Munich.",
-        "quote": "Lena Sophie Oberdorf (born 19 December 2001) is a German professional footballer who plays as a midfielder for Bundesliga club Bayern Munich."
+        "quote": "Lena Sophie Oberdorf (born 19 December 2001) is a German professional footballer who plays as a midfielder for Bundesliga club Bayern Munich.",
+        "rejected": true,
+        "reason": "present-tense club/role claim, no date"
       },
       {
         "type": "fact",
@@ -126,7 +122,7 @@
       },
       {
         "type": "event",
-        "text": "Oberdorf made her U-15 national team debut at the age of twelve.",
+        "text": "Oberdorf made her national team debut at the age of twelve.",
         "quote": "Oberdorf made her national team debut on 28 October 2014 at the age of twelve."
       },
       {
@@ -137,7 +133,9 @@
       {
         "type": "event",
         "text": "Bayern Munich announced the signing of Oberdorf, who was set to join in the summer of 2024.",
-        "quote": "On 15 February 2024, Bayern Munich announced the signing of Oberdorf, starting from summer that year until 2028."
+        "quote": "On 15 February 2024, Bayern Munich announced the signing of Oberdorf, starting from summer that year until 2028.",
+        "rejected": true,
+        "reason": "plain transfer/signing, already in teams"
       },
       {
         "type": "event",
@@ -148,7 +146,13 @@
         "type": "event",
         "text": "She sustained a cruciate ligament tear in her right knee during a match against FC Köln.",
         "quote": "A month later, on 19 October 2025, she sustained another cruciate ligament tear in her right knee in a match against FC Köln."
+      },
+      {
+        "type": "fact",
+        "text": "Oberdorf became the youngest German World Cup player at age 17 years, five months and 20 days.",
+        "quote": "When she came on as a substitute in the first round match against China, she became the youngest German World Cup player at age 17 years, five months, and 20 days – a record that Birgit Prinz had previously held."
       }
-    ]
+    ],
+    "checked_by": "claude-sonnet (agent7)"
   }
 }

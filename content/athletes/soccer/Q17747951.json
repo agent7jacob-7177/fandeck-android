@@ -140,22 +140,6 @@
       "year": "2014"
     },
     {
-      "name": "gold medal",
-      "year": "2019"
-    },
-    {
-      "name": "gold medal",
-      "year": "2021"
-    },
-    {
-      "name": "gold medal",
-      "year": "2022"
-    },
-    {
-      "name": "gold medal",
-      "year": "2023"
-    },
-    {
       "name": "African Women Footballer of the Year",
       "year": "2016"
     },
@@ -170,38 +154,6 @@
     {
       "name": "African Women Footballer of the Year",
       "year": "2022"
-    },
-    {
-      "name": "gold medal",
-      "year": "2020"
-    },
-    {
-      "name": "gold medal",
-      "year": "2015"
-    },
-    {
-      "name": "gold medal",
-      "year": "2017"
-    },
-    {
-      "name": "gold medal",
-      "year": "2018"
-    },
-    {
-      "name": "gold medal",
-      "year": "2025"
-    },
-    {
-      "name": "title of honor",
-      "year": "2023"
-    },
-    {
-      "name": "title of honor",
-      "year": "2022"
-    },
-    {
-      "name": "title of honor",
-      "year": "2024"
     },
     {
       "name": "World Cup Golden Ball",
@@ -222,10 +174,6 @@
   ],
   "facts": [
     {
-      "text": "Asisat Oshoala is a Nigerian professional footballer who plays as a striker for Al Hilal and the Nigeria national team.",
-      "source_url": "https://en.wikipedia.org/wiki/Asisat_Oshoala"
-    },
-    {
       "text": "She has won the African Women's Footballer of the Year award a record six times.",
       "source_url": "https://en.wikipedia.org/wiki/Asisat_Oshoala"
     },
@@ -234,25 +182,15 @@
       "source_url": "https://en.wikipedia.org/wiki/Asisat_Oshoala"
     },
     {
-      "text": "She is the fourth-highest goalscorer in FC Barcelona's history with 117 goals.",
-      "source_url": "https://en.wikipedia.org/wiki/Asisat_Oshoala"
-    },
-    {
-      "text": "Oshoala is the first African female footballer to reach one million Instagram followers.",
+      "text": "During her time at Barcelona, Oshoala scored 117 goals in 162 appearances, becoming the club's fourth-highest goalscorer.",
       "source_url": "https://en.wikipedia.org/wiki/Asisat_Oshoala"
     }
   ],
   "events": [
     {
       "date": "2015-01-23",
-      "kind": "debut",
-      "text": "Oshoala became the first African player to compete in England's Women's Super League by joining Liverpool.",
-      "source_url": "https://en.wikipedia.org/wiki/Asisat_Oshoala"
-    },
-    {
-      "date": "2024-02-01",
-      "kind": "debut",
-      "text": "Oshoala joined Bay FC and scored the only goal in her debut match against Angel City.",
+      "kind": "milestone",
+      "text": "Oshoala joined Liverpool, becoming the first African player to compete in England's Women's Super League.",
       "source_url": "https://en.wikipedia.org/wiki/Asisat_Oshoala"
     }
   ],
@@ -260,7 +198,7 @@
     "wikipedia": "https://en.wikipedia.org/wiki/Asisat_Oshoala",
     "x": "AsisatOshoala",
     "instagram": "asisat_oshoala",
-    "facebook": "asisat.oshoala.2025"
+    "facebook": null
   },
   "sources": [
     "https://www.wikidata.org/wiki/Q17747951",
@@ -268,13 +206,28 @@
     "https://commons.wikimedia.org/wiki/File:Asisat_Oshoala_2019_Champions_League.jpg"
   ],
   "review": {
-    "status": "draft",
-    "flags": [],
+    "status": "checked",
+    "flags": [
+      "vague_award_dropped: gold medal (2019)",
+      "vague_award_dropped: gold medal (2021)",
+      "vague_award_dropped: gold medal (2022)",
+      "vague_award_dropped: gold medal (2023)",
+      "vague_award_dropped: gold medal (2020)",
+      "vague_award_dropped: gold medal (2015)",
+      "vague_award_dropped: gold medal (2017)",
+      "vague_award_dropped: gold medal (2018)",
+      "vague_award_dropped: gold medal (2025)",
+      "vague_award_dropped: title of honor (2023)",
+      "vague_award_dropped: title of honor (2022)",
+      "vague_award_dropped: title of honor (2024)"
+    ],
     "evidence": [
       {
         "type": "fact",
         "text": "Asisat Oshoala is a Nigerian professional footballer who plays as a striker for Al Hilal and the Nigeria national team.",
-        "quote": "Asisat Lamina Oshoala (born 9 October 1994) is a Nigerian professional footballer who plays as a striker for Saudi Women's Premier League club Al Hilal and the Nigeria national team."
+        "quote": "Asisat Lamina Oshoala (born 9 October 1994) is a Nigerian professional footballer who plays as a striker for Saudi Women's Premier League club Al Hilal and the Nigeria national team.",
+        "rejected": true,
+        "reason": "present-tense club/role claim, no date"
       },
       {
         "type": "fact",
@@ -288,17 +241,19 @@
       },
       {
         "type": "fact",
-        "text": "She is the fourth-highest goalscorer in FC Barcelona's history with 117 goals.",
+        "text": "During her time at Barcelona, Oshoala scored 117 goals in 162 appearances, becoming the club's fourth-highest goalscorer.",
         "quote": "During her time at Barcelona, Oshoala made 162 appearances and scored 117 goals, becoming the fourth-highest goalscorer in the club's history."
       },
       {
         "type": "fact",
         "text": "Oshoala is the first African female footballer to reach one million Instagram followers.",
-        "quote": "In July 2023, after her performance against Australia in the 2023 FIFA Women's World Cup, Oshoala became the first African female footballer with a million followers on Instagram."
+        "quote": "In July 2023, after her performance against Australia in the 2023 FIFA Women's World Cup, Oshoala became the first African female footballer with a million followers on Instagram.",
+        "rejected": true,
+        "reason": "trivial"
       },
       {
         "type": "event",
-        "text": "Oshoala became the first African player to compete in England's Women's Super League by joining Liverpool.",
+        "text": "Oshoala joined Liverpool, becoming the first African player to compete in England's Women's Super League.",
         "quote": "On 23 January 2015, Oshoala became the first African player to compete in England's Women's Super League, when she joined Liverpool."
       },
       {
@@ -322,8 +277,11 @@
       {
         "type": "event",
         "text": "Oshoala joined Bay FC and scored the only goal in her debut match against Angel City.",
-        "quote": "On 1 February 2024, it was announced that Oshoala had joined the U.S. football club Bay FC. In her debut match, Oshoala scored the only goal in Bay FC's 1–0 victory over Angel City."
+        "quote": "On 1 February 2024, it was announced that Oshoala had joined the U.S. football club Bay FC. In her debut match, Oshoala scored the only goal in Bay FC's 1–0 victory over Angel City.",
+        "rejected": true,
+        "reason": "2024-02-01 is the announcement date, not the debut"
       }
-    ]
+    ],
+    "checked_by": "claude-sonnet (agent7)"
   }
 }
