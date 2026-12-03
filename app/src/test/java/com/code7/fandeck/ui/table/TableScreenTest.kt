@@ -13,6 +13,7 @@ import androidx.compose.ui.test.onNodeWithContentDescription
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performSemanticsAction
+import androidx.compose.ui.test.performTouchInput
 import com.code7.fandeck.ui.theme.FanDeckTheme
 import org.junit.Assert.assertEquals
 import org.junit.Rule
@@ -31,6 +32,7 @@ class TableScreenTest {
     private var deals = 0
     private var dismissed = 0
     private val clicked = mutableListOf<String>()
+    private val held = mutableListOf<String>()
     private val kept = mutableListOf<Pair<String, Int>>()
 
     private fun show(
@@ -47,6 +49,7 @@ class TableScreenTest {
                     onDismissNotice = { dismissed++ },
                     onKeepSlot = { id, slot -> kept += id to slot },
                     reduceMotion = reduceMotion,
+                    onCardHold = { held += it },
                 )
             }
         }
@@ -105,6 +108,26 @@ class TableScreenTest {
         composeTestRule.onNodeWithContentDescription("Search athletes").performClick()
         assertEquals(listOf("Q2"), clicked)
         assertEquals(1, searches)
+    }
+
+    @Test
+    fun `a card is held for 600 ms to pin it, and a shorter press picks it up`() {
+        show(dealt())
+        val card = composeTestRule.onNodeWithContentDescription("Megan Rapinoe, wing half, United States")
+        composeTestRule.mainClock.autoAdvance = false
+        card.performTouchInput { down(center) }
+        composeTestRule.mainClock.advanceTimeBy(500L)
+        card.performTouchInput { up() }
+        composeTestRule.mainClock.advanceTimeBy(500L)
+        assertEquals(listOf("Q2"), clicked)
+        assertEquals(emptyList<String>(), held)
+
+        card.performTouchInput { down(center) }
+        composeTestRule.mainClock.advanceTimeBy(700L)
+        assertEquals(listOf("Q2"), held)
+        card.performTouchInput { up() }
+        composeTestRule.mainClock.advanceTimeBy(500L)
+        assertEquals(listOf("Q2"), clicked)
     }
 
     @Test

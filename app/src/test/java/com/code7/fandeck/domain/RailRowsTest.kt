@@ -37,7 +37,8 @@ class RailRowsTest {
             val row2009 = rows.find { it.year == 2009 }
             // 2009: no senior team joined, 10 awards
             assertEquals(10, row2009!!.awardCount)
-            assertEquals("10 awards", row2009.label)
+            assertEquals("", row2009.label) // the UI formats "10 awards"
+            assertEquals(RailRowType.AWARD, row2009.type)
         }
 
     @Test
@@ -51,12 +52,13 @@ class RailRowsTest {
 
             val row1987 = rows.find { it.year == 1987 }
             assertEquals(0, row1987!!.awardCount)
-            assertEquals("Born · Rosario", row1987.label)
+            assertEquals("Rosario", row1987.label)
+            assertEquals(RailRowType.BIRTH, row1987.type)
 
             val row2003 = rows.find { it.year == 2003 }
             assertEquals(0, row2003!!.awardCount)
             assertEquals("FC Barcelona C", row2003.label)
-            assertEquals(TeamKind.CLUB, row2003.teamKind)
+            assertEquals(RailRowType.CLUB, row2003.type)
         }
 
     @Test
@@ -71,8 +73,10 @@ class RailRowsTest {
             val row2004 = rows.find { it.year == 2004 }
             // FC Barcelona Atlètic joined, FC Barcelona joined
             assertEquals(0, row2004!!.awardCount)
-            // First senior team joined in 2004 is FC Barcelona Atlètic
+            // First senior team joined in 2004 is FC Barcelona Atlètic, +2 extra teams
             assertEquals("FC Barcelona Atlètic", row2004.label)
+            assertEquals(2, row2004.extraTeams)
+            assertEquals(RailRowType.CLUB, row2004.type)
         }
 
     @Test
@@ -88,7 +92,7 @@ class RailRowsTest {
             assertEquals(3, row2005!!.awardCount)
             // Footballer of Year Argentina + Golden Boy + FIFA U-20 World Cup awards
             assertEquals("Argentina national football team", row2005.label)
-            assertEquals(TeamKind.NATIONAL, row2005.teamKind)
+            assertEquals(RailRowType.NATIONAL, row2005.type)
         }
 
     @Test
@@ -139,9 +143,86 @@ class RailRowsTest {
             val rows = railRows(entries)
 
             val row2010 = rows.find { it.year == 2010 }
-            assertEquals("TeamA +1 (loan)", row2010!!.label)
-            assertEquals(TeamKind.CLUB, row2010.teamKind)
-            assertEquals(true, row2010.loan)
+            assertEquals("TeamA", row2010!!.label)
+            assertEquals(RailRowType.CLUB, row2010.type)
+            assertEquals(false, row2010.loan)
+        }
+
+    @Test
+    fun multipleTeamsSameYearDistinctCount() =
+        runTest {
+            val athlete =
+                Athlete(
+                    id = "Q1",
+                    name = "Test",
+                    sport = "soccer",
+                    reviewed = false,
+                    birthDate = pd("1990"),
+                    birthPlace = "Place",
+                    teams =
+                        listOf(
+                            TeamSpell(
+                                teamId = "Q10",
+                                teamName = "TeamA",
+                                kind = TeamKind.CLUB,
+                                start = pd("2010"),
+                                end = pd("2012"),
+                            ),
+                            TeamSpell(
+                                teamId = "Q11",
+                                teamName = "TeamB",
+                                kind = TeamKind.CLUB,
+                                start = pd("2010"),
+                                end = pd("2012"),
+                            ),
+                            TeamSpell(
+                                teamId = "Q12",
+                                teamName = "TeamC",
+                                kind = TeamKind.CLUB,
+                                start = pd("2010"),
+                            ),
+                        ),
+                )
+
+            val entries = TimelineBuilder.build(athlete)
+            val rows = railRows(entries)
+
+            val row2010 = rows.find { it.year == 2010 }
+            // 3 distinct teams joined in 2010; first shown, +2 extra
+            assertEquals("TeamA", row2010!!.label)
+            assertEquals(2, row2010.extraTeams)
+            assertEquals(RailRowType.CLUB, row2010.type)
+        }
+
+    @Test
+    fun youthOnlyYearShowsYouthTeam() =
+        runTest {
+            val athlete =
+                Athlete(
+                    id = "Q1",
+                    name = "Test",
+                    sport = "soccer",
+                    reviewed = false,
+                    birthDate = pd("1990"),
+                    birthPlace = "Place",
+                    teams =
+                        listOf(
+                            TeamSpell(
+                                teamId = "Q10",
+                                teamName = "Argentina U23",
+                                kind = TeamKind.YOUTH,
+                                start = pd("2008"),
+                            ),
+                        ),
+                )
+
+            val entries = TimelineBuilder.build(athlete)
+            val rows = railRows(entries)
+
+            val row2008 = rows.find { it.year == 2008 }
+            // Youth-only year: show youth team name, not blank
+            assertEquals("Argentina U23", row2008!!.label)
+            assertEquals(RailRowType.YOUTH, row2008.type)
         }
 
     @Test
@@ -169,7 +250,9 @@ class RailRowsTest {
             val rows = railRows(entries)
 
             val row2015 = rows.find { it.year == 2015 }
-            assertEquals("Left TeamX", row2015!!.label)
+            assertEquals("TeamX", row2015!!.label)
+            assertEquals(RailRowType.LEFT, row2015.type)
+            assertEquals(RailRowType.LEFT, row2015.type)
         }
 
     @Test
@@ -201,6 +284,132 @@ class RailRowsTest {
             val entries = TimelineBuilder.build(athlete)
             val rows = railRows(entries)
             assertEquals(0, rows.size)
+        }
+
+    @Test
+    fun birthPlaceOnlyInLabel() =
+        runTest {
+            val athlete =
+                Athlete(
+                    id = "Q1",
+                    name = "Test",
+                    sport = "soccer",
+                    reviewed = false,
+                    birthDate = pd("1990-01-15"),
+                    birthPlace = "Rosario",
+                    teams = emptyList(),
+                    awards = emptyList(),
+                )
+
+            val entries = TimelineBuilder.build(athlete)
+            val rows = railRows(entries)
+
+            val row1990 = rows.find { it.year == 1990 }
+            assertEquals("Rosario", row1990!!.label)
+            assertEquals(RailRowType.BIRTH, row1990.type)
+        }
+
+    @Test
+    fun singleAwardShowsName() =
+        runTest {
+            val athlete =
+                Athlete(
+                    id = "Q1",
+                    name = "Test",
+                    sport = "soccer",
+                    reviewed = false,
+                    teams =
+                        listOf(
+                            TeamSpell(
+                                teamId = "Q10",
+                                teamName = "TeamA",
+                                kind = TeamKind.CLUB,
+                                start = pd("2010"),
+                            ),
+                        ),
+                    awards =
+                        listOf(
+                            Award(name = "Player of the Year", year = pd("2015")),
+                        ),
+                )
+
+            val entries = TimelineBuilder.build(athlete)
+            val rows = railRows(entries)
+
+            val row2015 = rows.find { it.year == 2015 }
+            assertEquals("Player of the Year", row2015!!.label)
+            assertEquals(RailRowType.AWARD, row2015.type)
+            assertEquals(1, row2015.awardCount)
+        }
+
+    @Test
+    fun loanFlagOnLoanTeam() =
+        runTest {
+            val athlete =
+                Athlete(
+                    id = "Q1",
+                    name = "Test",
+                    sport = "soccer",
+                    reviewed = false,
+                    birthDate = pd("1990"),
+                    birthPlace = "Place",
+                    teams =
+                        listOf(
+                            TeamSpell(
+                                teamId = "Q10",
+                                teamName = "LoanTeam",
+                                kind = TeamKind.CLUB,
+                                start = pd("2015"),
+                                loan = true,
+                            ),
+                        ),
+                )
+
+            val entries = TimelineBuilder.build(athlete)
+            val rows = railRows(entries)
+
+            val row2015 = rows.find { it.year == 2015 }
+            assertEquals("LoanTeam", row2015!!.label)
+            assertEquals(RailRowType.CLUB, row2015.type)
+            assertEquals(true, row2015.loan)
+        }
+
+    @Test
+    fun mixedYouthAndSeniorShowsSenior() =
+        runTest {
+            val athlete =
+                Athlete(
+                    id = "Q1",
+                    name = "Test",
+                    sport = "soccer",
+                    reviewed = false,
+                    birthDate = pd("1990"),
+                    birthPlace = "Place",
+                    teams =
+                        listOf(
+                            TeamSpell(
+                                teamId = "Q10",
+                                teamName = "SeniorClub",
+                                kind = TeamKind.CLUB,
+                                start = pd("2010"),
+                            ),
+                            TeamSpell(
+                                teamId = "Q11",
+                                teamName = "YouthTeam",
+                                kind = TeamKind.YOUTH,
+                                start = pd("2010"),
+                            ),
+                        ),
+                )
+
+            val entries = TimelineBuilder.build(athlete)
+            val rows = railRows(entries)
+
+            val row2010 = rows.find { it.year == 2010 }
+            // Senior takes priority over youth
+            assertEquals("SeniorClub", row2010!!.label)
+            assertEquals(1, row2010.extraTeams)
+            assertEquals(RailRowType.CLUB, row2010.type)
         }
 }
 

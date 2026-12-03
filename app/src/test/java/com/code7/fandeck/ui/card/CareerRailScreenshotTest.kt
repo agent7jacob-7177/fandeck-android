@@ -26,8 +26,8 @@ import androidx.compose.ui.test.performScrollTo
 import androidx.compose.ui.unit.dp
 import androidx.test.core.app.ApplicationProvider
 import com.code7.fandeck.data.model.Athlete
-import com.code7.fandeck.data.model.TeamKind
 import com.code7.fandeck.domain.RailRow
+import com.code7.fandeck.domain.RailRowType
 import com.code7.fandeck.domain.TimelineBuilder
 import com.code7.fandeck.domain.railRows
 import com.code7.fandeck.ui.theme.FanDeckTheme
@@ -59,10 +59,17 @@ class CareerRailScreenshotTest {
 
     private val sample =
         listOf(
-            RailRow(year = 2001, label = "Born · Town"),
-            RailRow(year = 2019, label = "Home Club +1 (loan)", awardCount = 3, teamKind = TeamKind.CLUB, loan = true),
-            RailRow(year = 2020, label = "National Side", teamKind = TeamKind.NATIONAL),
-            RailRow(year = 2021, label = "Cup", awardCount = 1),
+            RailRow(year = 2001, label = "Town", type = RailRowType.BIRTH),
+            RailRow(
+                year = 2019,
+                label = "Home Club",
+                awardCount = 3,
+                extraTeams = 1,
+                type = RailRowType.CLUB,
+                loan = true,
+            ),
+            RailRow(year = 2020, label = "National Side", type = RailRowType.NATIONAL),
+            RailRow(year = 2021, label = "Cup", awardCount = 1, type = RailRowType.AWARD),
         )
 
     @Test

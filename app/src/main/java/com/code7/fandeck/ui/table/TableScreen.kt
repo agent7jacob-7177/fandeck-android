@@ -1,12 +1,17 @@
+@file:Suppress("TooManyFunctions") // one small composable per part of the table keeps each function short
+
 package com.code7.fandeck.ui.table
 
 import androidx.compose.animation.core.Animatable
 import androidx.compose.animation.core.CubicBezierEasing
 import androidx.compose.animation.core.LinearEasing
 import androidx.compose.animation.core.tween
+import androidx.compose.foundation.LocalIndication
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
+import androidx.compose.foundation.combinedClickable
+import androidx.compose.foundation.interaction.MutableInteractionSource
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.BoxWithConstraints
@@ -28,16 +33,23 @@ import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.derivedStateOf
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.key
+import androidx.compose.runtime.mutableStateMapOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.drawBehind
+import androidx.compose.ui.geometry.CornerRadius
+import androidx.compose.ui.geometry.Offset
+import androidx.compose.ui.geometry.Rect
+import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.SolidColor
@@ -46,8 +58,12 @@ import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.graphics.luminance
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.graphics.vector.PathParser
+import androidx.compose.ui.layout.onGloballyPositioned
+import androidx.compose.ui.layout.positionInRoot
 import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.platform.LocalDensity
+import androidx.compose.ui.platform.LocalViewConfiguration
+import androidx.compose.ui.platform.ViewConfiguration
 import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.CollectionInfo
@@ -74,12 +90,19 @@ import androidx.compose.ui.text.withStyle
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import androidx.compose.ui.unit.toSize
 import androidx.compose.ui.util.lerp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.code7.fandeck.R
+import com.code7.fandeck.data.model.Athlete
 import com.code7.fandeck.domain.table.CardPlacement
 import com.code7.fandeck.domain.table.LayoutConfig
 import com.code7.fandeck.domain.table.layoutTable
+import com.code7.fandeck.ui.card.CardOverlay
+import com.code7.fandeck.ui.card.CardOverlayActions
+import com.code7.fandeck.ui.card.CardOverlayUiState
+import com.code7.fandeck.ui.card.CardOverlayViewModel
+import com.code7.fandeck.ui.card.CardSpot
 import com.code7.fandeck.ui.theme.FanDeckTheme
 import com.code7.fandeck.ui.theme.TableColorStop
 import com.code7.fandeck.ui.theme.TableSurfaceSpec
@@ -89,7 +112,9 @@ import com.code7.fandeck.ui.theme.radialBrush
 import com.code7.fandeck.ui.theme.rememberReduceMotion
 import com.code7.fandeck.ui.theme.tableShadow
 import kotlinx.coroutines.delay
+import kotlinx.coroutines.launch
 import kotlin.math.ceil
+import kotlin.math.hypot
 
 // Theme.kt colours that the deck keeps the same in both themes (as in TableCard.kt).
 private val DeepGreen = Color(0xFF005138) // dark primaryContainer
@@ -143,6 +168,25 @@ internal object TableSpec {
     const val TIP_LINE = 0.14f
     const val DARK_LUMINANCE = 0.5f
     const val GLOW_END = 0.7f // the lamp glow is transparent from 70%
+
+    // `.card.landed`: a card put back from the overlay shows as the big card lands (1.4s after the
+    // close), overshoots (1.04, .97 at 25%, 1.01 at 55%, 1) over .9s, then glows from 1.9s for 2s.
+    const val LAND_DELAY_MILLIS = 1400
+    const val LAND_MILLIS = 900
+    const val LAND_FADE_MILLIS = 300
+    const val LAND_START_SCALE = 1.04f
+    const val LAND_DIP_SCALE = 0.97f
+    const val LAND_RISE_SCALE = 1.01f
+    const val LAND_DIP_AT = 0.25f
+    const val LAND_RISE_AT = 0.55f
+    const val GLOW_DELAY_MILLIS = 1900
+    const val GLOW_MILLIS = 2000
+    const val GLOW_PEAK_AT = 0.3f
+    const val GLOW_REST = 0.45f
+    const val GLOW_ALPHA = 0.55f
+    const val GLOW_STOP = 0.7f
+    const val GLOW_SPREAD = 10f
+    const val GLOW_CORNER = 16f
 }
 
 /** Where one card rests: top left corner in the table area, tilt, and the layout slot. */
@@ -182,32 +226,34 @@ internal object TableGeometry {
         return minOf(byHeight, byWidth).coerceAtLeast(1f)
     }
 
-    private fun rows(
+    fun rows(
         count: Int,
         area: TableArea,
     ): Int = ceil(count.coerceAtLeast(1) / area.columns.toFloat()).toInt()
 
     /**
      * Places the dealt [cards] with `layoutTable`. A pinned card goes back to its saved slot, and one
-     * that rested on the table in the last deal ([kept]) keeps its exact spot and tilt.
+     * that rested on the table in the last deal ([kept]) keeps its exact spot and tilt. [count] is
+     * every card on the table, put-down ones included: it sets the rows, and so the card size.
      */
     fun boxes(
         cards: List<TableCardUi>,
         seed: Long,
         area: TableArea,
         kept: Map<String, CardBox>,
+        count: Int = cards.size,
     ): List<CardBox> {
         if (cards.isEmpty() || area.width <= 0f || area.height <= 0f) return emptyList()
         val pinnedSlots =
             cards
                 .withIndex()
                 .filter { (_, card) -> card.pinned }
-                .mapNotNull { (index, card) -> pinnedSlot(card, kept, area, cards.size)?.let { index to it } }
+                .mapNotNull { (index, card) -> pinnedSlot(card, kept, area, count)?.let { index to it } }
                 .toMap()
-        val cardWidth = cardWidth(cards.size, area)
+        val cardWidth = cardWidth(count, area)
         val columnWidth = area.width / area.columns
         val placements: Map<Int, CardPlacement> =
-            layoutTable(cards.size, area.width, area.height, seed, pinnedSlots, LayoutConfig(area.tablet))
+            layoutTable(count, area.width, area.height, seed, pinnedSlots, LayoutConfig(area.tablet))
                 .associateBy { it.index }
         return cards.mapIndexed { index, card ->
             kept[card.athlete.id]?.takeIf { card.pinned } ?: placements.getValue(index).let {
@@ -256,6 +302,65 @@ internal object TableGeometry {
             lerp(TableSpec.LAND_SCALE, 1f, (t - TableSpec.TRAVEL_END) / (1f - TableSpec.TRAVEL_END))
         }
 
+    /**
+     * Boxes for the cards put down after the deal ([extras]), one free slot each: a pinned card's
+     * saved slot when it is free, else the free slot nearest the middle of the table (as in screen
+     * 7). `layoutTable` places each one with every other card held in its slot, so nothing moves.
+     */
+    fun landingBoxes(
+        dealt: List<CardBox>,
+        extras: List<TableCardUi>,
+        seed: Long,
+        area: TableArea,
+    ): List<CardBox> {
+        if (extras.isEmpty() || area.width <= 0f || area.height <= 0f) return emptyList()
+        val total = dealt.size + extras.size
+        val cardWidth = cardWidth(total, area)
+        val columnWidth = area.width / area.columns
+        val rows = rows(total, area)
+        val boxes = dealt.toMutableList()
+        extras.forEach { card ->
+            val taken = boxes.mapTo(mutableSetOf()) { it.column to it.row }
+            val slot = freeSlot(card.slot, taken, rows, area.columns)
+            val index = boxes.size
+            val held = boxes.mapIndexed { i, box -> i to (box.column to box.row) }.toMap() + (index to slot)
+            val placement =
+                layoutTable(total, area.width, area.height, seed, held, LayoutConfig(area.tablet))
+                    .first { it.index == index }
+            boxes +=
+                CardBox(
+                    placement.x + (columnWidth - cardWidth) / 2,
+                    placement.y,
+                    placement.rotation,
+                    slot.first,
+                    slot.second,
+                )
+        }
+        return boxes.drop(dealt.size)
+    }
+
+    /** The free (column, row) for a card; below the grid when all [rows] are taken. */
+    fun freeSlot(
+        saved: Int?,
+        taken: Set<Pair<Int, Int>>,
+        rows: Int,
+        columns: Int,
+    ): Pair<Int, Int> {
+        val savedSlot = saved?.takeIf { it >= 0 }?.let { it % columns to it / columns }
+        if (savedSlot != null && savedSlot.second < rows && savedSlot !in taken) return savedSlot
+        val middle = (columns - 1) / 2f to (rows - 1) / 2f
+        val free =
+            (0 until rows)
+                .flatMap { row -> (0 until columns).map { column -> column to row } }
+                .filter { it !in taken }
+                .minByOrNull { (column, row) ->
+                    (column - middle.first) * (column - middle.first) + (row - middle.second) * (row - middle.second)
+                }
+        return free ?: generateSequence(rows) { it + 1 }
+            .map { row -> columns / 2 to row }
+            .first { it !in taken }
+    }
+
     /** `@keyframes flipin`: face down until 55%, then over onto the face. */
     fun flipAngle(t: Float): Float {
         if (t <= TableSpec.FLIP_START) return TableSpec.HALF_TURN
@@ -264,24 +369,98 @@ internal object TableGeometry {
     }
 }
 
+/**
+ * The table with the card overlay over it. Tapping a card lifts it from its spot; closing the
+ * overlay puts the card down on the table ([TableViewModel.putDown]). A card opened elsewhere
+ * (search, a deep link) is lifted with [CardOverlayViewModel.open] and lands on the table too.
+ * Holding a table card, or the overlay's pin button, opens the pin sheet.
+ */
 @Composable
 fun TableScreen(
     viewModel: TableViewModel,
+    overlayViewModel: CardOverlayViewModel,
     onSearch: () -> Unit,
     modifier: Modifier = Modifier,
-    onCardClick: (String) -> Unit = {},
+    reduceMotion: Boolean = rememberReduceMotion(),
 ) {
     val state by viewModel.state.collectAsStateWithLifecycle()
-    TableContent(
-        state = state,
-        onSearch = onSearch,
-        onDealAgain = viewModel::dealAgain,
-        onCardClick = onCardClick,
-        onDismissNotice = viewModel::dismissNotice,
-        onKeepSlot = viewModel::keepSlot,
-        modifier = modifier,
-    )
+    val overlay by overlayViewModel.state.collectAsStateWithLifecycle()
+    val spots = remember { mutableStateMapOf<String, CardSpot>() }
+    var origin by remember { mutableStateOf<CardSpot?>(null) }
+    val liftedId =
+        when (val card = overlay) {
+            is CardOverlayUiState.Open -> card.athlete.id.takeUnless { card.closing }
+            is CardOverlayUiState.Loading -> card.id
+            is CardOverlayUiState.Failed -> card.id
+            CardOverlayUiState.Closed -> null
+        }
+    val closingId = (overlay as? CardOverlayUiState.Open)?.takeIf { it.closing }?.athlete?.id
+    var pinId by rememberSaveable { mutableStateOf<String?>(null) }
+    val pinRequest = rememberPinRequest(pinId, state, overlayViewModel)
+    val pinActions = PinSheetActions(overlayViewModel::pin, overlayViewModel::unpin) { pinId = null }
+    PinSheetHost(request = pinRequest, actions = pinActions, modifier = modifier) {
+        CardOverlay(
+            state = overlay,
+            actions =
+                CardOverlayActions(
+                    selectYear = overlayViewModel::selectYear,
+                    backToToday = overlayViewModel::backToToday,
+                    close = { overlayViewModel.close()?.let(viewModel::putDown) },
+                    pin = { pinId = (overlay as? CardOverlayUiState.Open)?.athlete?.id },
+                    dropped = {
+                        origin = null
+                        overlayViewModel.dropped()
+                    },
+                ),
+            origin = origin,
+            target = closingId?.let { spots[it] },
+            reduceMotion = reduceMotion,
+        ) { covered ->
+            TableContent(
+                state = state,
+                onSearch = onSearch,
+                onDealAgain = viewModel::dealAgain,
+                onCardClick = { id ->
+                    if (overlay == CardOverlayUiState.Closed) {
+                        origin = spots[id]
+                        overlayViewModel.open(id)
+                    }
+                },
+                onDismissNotice = viewModel::dismissNotice,
+                onCardHold = { id -> if (overlay == CardOverlayUiState.Closed) pinId = id },
+                onKeepSlot = viewModel::keepSlot,
+                reduceMotion = reduceMotion,
+                overlay = TableOverlayLink(topBar = !covered, liftedId = liftedId) { id, spot -> spots[id] = spot },
+            )
+        }
+    }
 }
+
+/** The pin sheet for athlete [id], as the table or the lifted card shows them; null for no sheet. */
+@Composable
+private fun rememberPinRequest(
+    id: String?,
+    table: TableUiState,
+    overlayViewModel: CardOverlayViewModel,
+): PinRequest? {
+    val overlay by overlayViewModel.state.collectAsStateWithLifecycle()
+    val pins by overlayViewModel.pins.collectAsStateWithLifecycle()
+    val athlete =
+        (table as? TableUiState.Dealt)?.cards?.firstOrNull { it.athlete.id == id }?.athlete
+            ?: (overlay as? CardOverlayUiState.Open)?.athlete?.takeIf { it.id == id }
+    val pin = pins.firstOrNull { it.athleteId == id }
+    return athlete?.let { PinRequest(it, pinned = pin != null, notify = pin?.notify == true) }
+}
+
+/**
+ * What the table shares with the card overlay: whether to show its [topBar] (the overlay has its
+ * own), which card is lifted off it ([liftedId], drawn as a gap), and each card's spot.
+ */
+class TableOverlayLink(
+    val topBar: Boolean = true,
+    val liftedId: String? = null,
+    val onCardSpot: (String, CardSpot) -> Unit = { _, _ -> },
+)
 
 /**
  * The card table (`main.html` screens 1 and 2): felt or linen under the lamp, the top bar, the
@@ -297,6 +476,8 @@ fun TableContent(
     modifier: Modifier = Modifier,
     onKeepSlot: (String, Int) -> Unit = { _, _ -> },
     reduceMotion: Boolean = rememberReduceMotion(),
+    overlay: TableOverlayLink = TableOverlayLink(),
+    onCardHold: (String) -> Unit = {},
 ) {
     val darkTheme = MaterialTheme.colorScheme.background.luminance() < TableSpec.DARK_LUMINANCE
     Box(modifier = modifier.fillMaxSize()) {
@@ -318,20 +499,30 @@ fun TableContent(
                         state = state,
                         size = width to height,
                         reduceMotion = reduceMotion,
-                        actions = TableActions(onDealAgain, onCardClick, onDismissNotice, onKeepSlot),
+                        actions =
+                            TableActions(
+                                onDealAgain,
+                                onCardClick,
+                                onCardHold,
+                                onDismissNotice,
+                                onKeepSlot,
+                                overlay,
+                            ),
                     )
                 }
             }
         }
-        TopBar(onSearch = onSearch, modifier = Modifier.fillMaxWidth())
+        if (overlay.topBar) TopBar(onSearch = onSearch, modifier = Modifier.fillMaxWidth())
     }
 }
 
 private class TableActions(
     val dealAgain: () -> Unit,
     val cardClick: (String) -> Unit,
+    val cardHold: (String) -> Unit,
     val dismissNotice: () -> Unit,
     val keepSlot: (String, Int) -> Unit,
+    val overlay: TableOverlayLink,
 )
 
 @Composable
@@ -346,19 +537,27 @@ private fun DealtTable(
     val area = TableArea(width, height, tablet)
     // Pinned cards resting on the table: they stay put when the deck deals again.
     val resting = remember { mutableMapOf<String, CardBox>() }
-    val dealt =
-        remember(state.number, area) {
-            val pinnedIds = state.cards.filter { it.pinned }.mapTo(mutableSetOf()) { it.athlete.id }
+    val dealtCards = state.cards.take(state.dealtCount)
+    // Laid out for every card on the table: a card put down into a new row resizes the rest.
+    val total = state.cards.size
+    val deal =
+        remember(state.number, area, TableGeometry.rows(total, area)) {
+            val pinnedIds = dealtCards.filter { it.pinned }.mapTo(mutableSetOf()) { it.athlete.id }
             val kept = resting.filterKeys { it in pinnedIds }
-            val boxes = TableGeometry.boxes(state.cards, state.seed, area, kept)
+            val boxes = TableGeometry.boxes(dealtCards, state.seed, area, kept, total)
             resting.clear()
             DealLayout(boxes, stayed = kept.keys)
         }
+    // Cards put down from the overlay since the deal, each in a free slot; the dealt cards stay put.
+    val extras = state.cards.drop(state.dealtCount)
+    val extraIds = extras.map { it.athlete.id }
+    val landed = remember(deal, extraIds) { TableGeometry.landingBoxes(deal.boxes, extras, state.seed, area) }
+    val dealt = DealLayout(deal.boxes + landed, deal.stayed)
     state.cards.zip(dealt.boxes).forEach { (card, box) -> if (card.pinned) resting[card.athlete.id] = box }
-    LaunchedEffect(state.number, dealt) {
-        state.cards.zip(dealt.boxes).forEach { (card, box) ->
-            if (card.pinned && card.slot == null) actions.keepSlot(card.athlete.id, TableGeometry.slot(box, area))
-        }
+    // A card pinned without a slot (dealt, put down, or pinned on the overlay) saves the one it lies in.
+    val unsaved = state.cards.zip(dealt.boxes).filter { (card, _) -> card.pinned && card.slot == null }
+    LaunchedEffect(state.number, unsaved) {
+        unsaved.forEach { (card, box) -> actions.keepSlot(card.athlete.id, TableGeometry.slot(box, area)) }
     }
     val cardWidth = TableGeometry.cardWidth(state.cards.size, area)
     val deckTop = height - TableSpec.DECK_STRIP
@@ -368,8 +567,14 @@ private fun DealtTable(
         onDealAgain = actions.dealAgain,
         modifier = Modifier.offset(deckLeft.dp, deckTop.dp),
     )
-    val flights = TableGeometry.flightOrder(state.cards, dealt.stayed, animate = !reduceMotion)
-    CardList(state, dealt.boxes, flights, cardWidth, deckLeft to deckTop, actions)
+    val flights =
+        TableGeometry.flightOrder(
+            // A card put down from the overlay lands from above; it does not fly from the deck.
+            state.cards.filter { it.landings == 0 },
+            dealt.stayed,
+            animate = !reduceMotion,
+        )
+    CardList(state, dealt.boxes, flights, cardWidth, deckLeft to deckTop, actions, reduceMotion)
     val settle = if (flights.isEmpty()) 0L else (flights.size - 1L) * TableSpec.STAGGER_MILLIS + TableSpec.DEAL_MILLIS
     Notice(state, settle, actions.dismissNotice)
 }
@@ -387,10 +592,20 @@ private fun CardList(
     cardWidth: Float,
     deck: Pair<Float, Float>,
     actions: TableActions,
+    reduceMotion: Boolean,
 ) {
     val listLabel = stringResource(R.string.table_cards)
     val dealAgainLabel = stringResource(R.string.table_deal_again)
     val pickUp = stringResource(R.string.table_pick_up)
+    val pinLabel = stringResource(R.string.pin_hold_action)
+    // A card is held for longer than the system's long press before the pin sheet opens.
+    val system = LocalViewConfiguration.current
+    val holding =
+        remember(system) {
+            object : ViewConfiguration by system {
+                override val longPressTimeoutMillis: Long = PinSpec.HOLD_MILLIS
+            }
+        }
     Box(
         Modifier.fillMaxSize().semantics {
             paneTitle = listLabel
@@ -407,28 +622,54 @@ private fun CardList(
     ) {
         state.cards.zip(boxes).forEachIndexed { index, (card, box) ->
             key(state.number, card.athlete.id) {
-                FlyingCard(
-                    card = card,
-                    box = box,
-                    cardWidth = cardWidth,
-                    from = (deck.first - box.x) to (deck.second - box.y),
-                    order = flights[card.athlete.id],
-                    modifier =
-                        Modifier
-                            .offset(box.x.dp, box.y.dp)
-                            .semantics {
-                                traversalIndex = index.toFloat()
-                                collectionItemInfo = CollectionItemInfo(index, 1, 0, 1)
-                            }.clickable(onClickLabel = pickUp) { actions.cardClick(card.athlete.id) },
-                )
+                val presses = remember { MutableInteractionSource() }
+                CompositionLocalProvider(LocalViewConfiguration provides holding) {
+                    FlyingCard(
+                        card = card,
+                        box = box,
+                        cardWidth = cardWidth,
+                        from = (deck.first - box.x) to (deck.second - box.y),
+                        order = flights[card.athlete.id],
+                        lifted = card.athlete.id == actions.overlay.liftedId,
+                        reduceMotion = reduceMotion,
+                        modifier =
+                            Modifier
+                                .tableSlot(card.athlete.id, box, index, actions.overlay)
+                                .holdRing(presses, reduceMotion)
+                                .combinedClickable(
+                                    interactionSource = presses,
+                                    indication = LocalIndication.current,
+                                    onClickLabel = pickUp,
+                                    onLongClickLabel = pinLabel,
+                                    onLongClick = { actions.cardHold(card.athlete.id) },
+                                ) { actions.cardClick(card.athlete.id) },
+                    )
+                }
             }
         }
     }
 }
 
+/** A card's place on the table: where it lies, its turn in deal order, and its spot for the overlay. */
+private fun Modifier.tableSlot(
+    id: String,
+    box: CardBox,
+    index: Int,
+    overlay: TableOverlayLink,
+): Modifier =
+    offset(box.x.dp, box.y.dp)
+        .onGloballyPositioned {
+            overlay.onCardSpot(id, CardSpot(Rect(it.positionInRoot(), it.size.toSize()), box.rotation))
+        }.semantics {
+            traversalIndex = index.toFloat()
+            collectionItemInfo = CollectionItemInfo(index, 1, 0, 1)
+        }
+
 /**
  * One card: it flies from the deck ([from] is the deck's offset from its resting place) and
  * flips as it lands, starting [order] staggers after the first. A null [order] rests at once.
+ * While [lifted] the card is up in the overlay and leaves a gap; each landing from the overlay
+ * plays `.card.landed` (overshoot, then a glow that stays).
  */
 @Composable
 private fun FlyingCard(
@@ -437,8 +678,11 @@ private fun FlyingCard(
     cardWidth: Float,
     from: Pair<Float, Float>,
     order: Int?,
+    lifted: Boolean,
+    reduceMotion: Boolean,
     modifier: Modifier = Modifier,
 ) {
+    val landing = rememberLanding(card.landings, reduceMotion)
     val time = remember { Animatable(if (order == null) 1f else 0f) }
     LaunchedEffect(time) {
         if (order != null) {
@@ -451,20 +695,22 @@ private fun FlyingCard(
     val showBack by remember { derivedStateOf { TableGeometry.flipAngle(time.value) > TableSpec.QUARTER_TURN } }
     val density = LocalDensity.current
     Box(
-        modifier.graphicsLayer {
-            val t = time.value
-            val travel = TableSpec.FlightEasing.transform((t / TableSpec.TRAVEL_END).coerceIn(0f, 1f))
-            val px = density.density
-            translationX = lerp(from.first, 0f, travel) * px
-            translationY = lerp(from.second, 0f, travel) * px
-            rotationZ = lerp(0f, box.rotation, travel)
-            val scale = TableGeometry.scale(t)
-            scaleX = scale
-            scaleY = scale
-            alpha = (t / TableSpec.FADE_END).coerceIn(0f, 1f)
-            rotationY = TableGeometry.flipAngle(t)
-            cameraDistance = TableSpec.CAMERA_DISTANCE * px
-        },
+        modifier
+            .graphicsLayer {
+                val t = time.value
+                val travel = TableSpec.FlightEasing.transform((t / TableSpec.TRAVEL_END).coerceIn(0f, 1f))
+                val px = density.density
+                translationX = lerp(from.first, 0f, travel) * px
+                translationY = lerp(from.second, 0f, travel) * px
+                rotationZ = lerp(0f, box.rotation, travel)
+                val land = landing.time.value
+                val scale = TableGeometry.scale(t) * LandingKeyframes.landScale(land)
+                scaleX = scale
+                scaleY = scale
+                alpha = if (lifted) 0f else (t / TableSpec.FADE_END).coerceIn(0f, 1f) * LandingKeyframes.landAlpha(land)
+                rotationY = TableGeometry.flipAngle(t)
+                cameraDistance = TableSpec.CAMERA_DISTANCE * px
+            }.landingGlow(landing.glow),
     ) {
         if (showBack) {
             // Turned once more so the back's letter reads the right way round mid-flip.
@@ -474,6 +720,93 @@ private fun FlyingCard(
         }
     }
 }
+
+/** `.card.landed` and its glow, as functions of keyframe time (0 to 1). */
+internal object LandingKeyframes {
+    /** `@keyframes landed`, scale: 1.04, .97 at 25%, 1.01 at 55%, then 1. */
+    fun landScale(t: Float): Float =
+        when {
+            t < TableSpec.LAND_DIP_AT -> {
+                lerp(TableSpec.LAND_START_SCALE, TableSpec.LAND_DIP_SCALE, t / TableSpec.LAND_DIP_AT)
+            }
+
+            t < TableSpec.LAND_RISE_AT -> {
+                val part = (t - TableSpec.LAND_DIP_AT) / (TableSpec.LAND_RISE_AT - TableSpec.LAND_DIP_AT)
+                lerp(TableSpec.LAND_DIP_SCALE, TableSpec.LAND_RISE_SCALE, part)
+            }
+
+            else -> {
+                lerp(TableSpec.LAND_RISE_SCALE, 1f, (t - TableSpec.LAND_RISE_AT) / (1f - TableSpec.LAND_RISE_AT))
+            }
+        }
+
+    /** `@keyframes landed`, opacity: in by 25%. */
+    fun landAlpha(t: Float): Float = (t / TableSpec.LAND_DIP_AT).coerceIn(0f, 1f)
+
+    /** `@keyframes glow`: up to full at 30%, then down to .45, where it stays. */
+    fun glow(t: Float): Float =
+        if (t < TableSpec.GLOW_PEAK_AT) {
+            t / TableSpec.GLOW_PEAK_AT
+        } else {
+            lerp(1f, TableSpec.GLOW_REST, (t - TableSpec.GLOW_PEAK_AT) / (1f - TableSpec.GLOW_PEAK_AT))
+        }
+}
+
+/** A card's landing from the overlay: [time] runs `@keyframes landed`, [glow] the glow's opacity. */
+private class Landing(
+    val time: Animatable<Float, *>,
+    val glow: Animatable<Float, *>,
+)
+
+/** Plays the landing each time [landings] goes up; a card that never landed rests with no glow. */
+@Composable
+private fun rememberLanding(
+    landings: Int,
+    reduceMotion: Boolean,
+): Landing {
+    val landing = remember(landings) { Landing(Animatable(if (landings > 0) 0f else 1f), Animatable(0f)) }
+    LaunchedEffect(landing) {
+        if (landings == 0) return@LaunchedEffect
+        if (reduceMotion) {
+            // Reduce motion: the card fades into place, with its glow at rest.
+            launch { landing.glow.animateTo(TableSpec.GLOW_REST, tween(TableSpec.LAND_FADE_MILLIS)) }
+            landing.time.animateTo(1f, tween(TableSpec.LAND_FADE_MILLIS, easing = LinearEasing))
+            return@LaunchedEffect
+        }
+        launch {
+            landing.glow.animateTo(1f, tween(TableSpec.GLOW_MILLIS, TableSpec.GLOW_DELAY_MILLIS, LinearEasing))
+        }
+        landing.time.animateTo(1f, tween(TableSpec.LAND_MILLIS, TableSpec.LAND_DELAY_MILLIS, LinearEasing))
+    }
+    return landing
+}
+
+/**
+ * `.card.landed:before`: an amber glow 10dp round the card, under it. [glow] is the keyframe time,
+ * or with reduce motion the glow's level itself.
+ */
+private fun Modifier.landingGlow(glow: Animatable<Float, *>): Modifier =
+    drawBehind {
+        val value = glow.value
+        if (value <= 0f) return@drawBehind
+        val level = if (glow.targetValue == TableSpec.GLOW_REST) value else LandingKeyframes.glow(value)
+        val spread = TableSpec.GLOW_SPREAD * density
+        val glowSize = Size(size.width + 2 * spread, size.height + 2 * spread)
+        val brush =
+            Brush.radialGradient(
+                0f to TableTokens.FoilBright.copy(alpha = TableSpec.GLOW_ALPHA),
+                TableSpec.GLOW_STOP to Color.Transparent,
+                center = center,
+                radius = hypot(glowSize.width, glowSize.height) / 2,
+            )
+        drawRoundRect(
+            brush = brush,
+            topLeft = Offset(-spread, -spread),
+            size = glowSize,
+            cornerRadius = CornerRadius(TableSpec.GLOW_CORNER * density),
+            alpha = level,
+        )
+    }
 
 /** The felt or linen, the lamp's warm glow and the edge vignette (`.felt`, `.lamp`). */
 @Composable
