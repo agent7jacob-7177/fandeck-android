@@ -339,7 +339,7 @@ def test_approve_athletes_approved_not_double_approved(tmp_content):
 def test_build_pack_creates_pack_json(tmp_content):
     """build_pack should create pack.json in content/v1/."""
     _patch_paths(tmp_content)
-    result = bp.build_pack("soccer", approve=False)
+    result = bp.build_pack("soccer", approve=True)
 
     # Verify pack.json was created
     pack_path = tmp_content["v1_dir"] / "soccer" / "pack.json"
@@ -557,7 +557,7 @@ def test_review_html_shows_checked_by():
 def test_build_pack_result_has_all_fields(tmp_content):
     """build_pack result should contain all expected fields."""
     _patch_paths(tmp_content)
-    result = bp.build_pack("soccer", approve=False)
+    result = bp.build_pack("soccer", approve=True)
 
     assert "sport" in result
     assert "total" in result
@@ -566,3 +566,17 @@ def test_build_pack_result_has_all_fields(tmp_content):
     assert result["sport"] == "soccer"
     assert result["total"] == 3
     assert result["approved"] == 2
+
+
+def test_checked_athletes_go_on_the_review_page_but_not_in_a_pack(tmp_content):
+    """A pack holds approved athletes only; checked ones wait on the review page."""
+    _patch_paths(tmp_content)
+    result = bp.build_pack("soccer", approve=False)
+    pack_path = tmp_content["v1_dir"] / "soccer" / "pack.json"
+    if result["approved"]:
+        pack = json.loads(pack_path.read_text())
+        assert all(a["review"]["status"] == "approved" and a["reviewed"] is True for a in pack["athletes"])
+    else:
+        assert not pack_path.exists()
+    review = next(Path(tmp_content["v1_dir"]).parent.rglob("soccer.html")).read_text()
+    assert "Bob" in review and "Carol" in review

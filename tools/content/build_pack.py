@@ -362,24 +362,23 @@ def build_pack(sport: str, approve: bool = False) -> dict:
     all_athletes = _load_all_athletes(sport)
     result["total"] = len(all_athletes)
 
-    # Filter for checked/approved
-    approved_athletes = _filter_reviewed(all_athletes, ["checked", "approved"])
-    result["approved"] = len(approved_athletes)
-
-    if not approved_athletes:
-        print(f"No checked/approved athletes found for {sport}")
-        return result
-
-    # Generate review HTML
-    review_path = _generate_review_html(sport, approved_athletes)
-    print(f"Review page: {review_path}")
-
     if approve:
         n = approve_athletes(sport)
         print(f"Approved {n} athlete(s)")
-        # Reload now-approved athletes
-        approved_athletes = _filter_reviewed(_load_all_athletes(sport), ["checked", "approved"])
-        result["approved"] = len(approved_athletes)
+        all_athletes = _load_all_athletes(sport)
+
+    # The review page shows everything checked or approved; only approved athletes go in a pack
+    # (DATA_FORMAT: a pack holds reviewed=true, review.status=approved athletes only).
+    review_athletes = _filter_reviewed(all_athletes, ["checked", "approved"])
+    if review_athletes:
+        review_path = _generate_review_html(sport, review_athletes)
+        print(f"Review page: {review_path}")
+
+    approved_athletes = [a for a in _filter_reviewed(all_athletes, ["approved"]) if a.get("reviewed") is True]
+    result["approved"] = len(approved_athletes)
+    if not approved_athletes:
+        print(f"No approved athletes for {sport}; pack not built (review the page, then rerun with --approve)")
+        return result
 
     # Build pack.json
     generated_at = datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
