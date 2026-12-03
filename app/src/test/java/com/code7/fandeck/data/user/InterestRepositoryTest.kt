@@ -354,4 +354,18 @@ class InterestRepositoryTest {
             val interest = dao.get("cricket", InterestKind.SPORT)
             assertEquals(1.0, interest!!.weight, 0.001)
         }
+
+    @Test
+    fun weightsDecayByElapsedTimeNotWallClock() =
+        runTest {
+            // A real clock (ms since 1970) must not decay a fresh weight to zero (agent07 review fix).
+            var clock = 1_796_000_000_000L
+            val real = InterestRepository(dao, { clock }, StandardTestDispatcher())
+            real.record(athlete(), Signal.OPEN)
+            val fresh = real.weights.first().first { it.kind == InterestKind.SPORT }
+            assertEquals(1.0, fresh.weight, 0.001)
+            clock += InterestRepository.HALF_LIFE_MS
+            val later = real.weights.first().first { it.kind == InterestKind.SPORT }
+            assertEquals(0.5, later.weight, 0.001)
+        }
 }

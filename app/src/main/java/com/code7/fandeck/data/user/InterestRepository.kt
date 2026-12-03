@@ -39,7 +39,7 @@ class InterestRepository(
     /** Exposed weights as a Flow, with decay applied. */
     val weights: Flow<List<Interest>> =
         dao.all().map { raw ->
-            raw.map { it.decayed(now()) }
+            raw.map { it.decayed(now() - it.updatedAt) }
         }
 
     /**
@@ -92,7 +92,7 @@ class InterestRepository(
      */
     suspend fun score(athlete: Athlete): List<InterestScore> {
         val raw = dao.all().first()
-        val currentWeights = raw.map { it.decayed(now()) }
+        val currentWeights = raw.map { it.decayed(now() - it.updatedAt) }
         return score(athlete, currentWeights)
     }
 

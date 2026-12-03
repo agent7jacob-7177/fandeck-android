@@ -8,4 +8,21 @@
   <string name="table_card_description_part">%1$s, %2$s</string>
   <string name="table_card_description_pinned">pinned</string>
   <string name="table_card_description_wildcard">wildcard</string>
+  <!-- Table screen (Home). -->
+  <!-- The logo is split so the second half can be drawn in amber: "Fan" + "Deck". -->
+  <string name="table_logo_start" translatable="false">Fan</string>
+  <string name="table_logo_end" translatable="false">Deck</string>
+  <string name="table_search">Search athletes</string>
+  <string name="table_deal_again">Deal again</string>
+  <string name="table_cards">Cards on the table</string>
+  <string name="table_pick_up">Pick up</string>
+  <plurals name="table_dealt_random">
+    <item quantity="one">Dealt %d card at random</item>
+    <item quantity="other">Dealt %d cards at random</item>
+  </plurals>
+  <string name="table_dealt_random_hint">Tap one to pick it up</string>
+  <!-- The words in <b> are drawn in amber. -->
+  <string name="table_tip">&lt;b>Tap&lt;/b> to pick up · &lt;b>hold&lt;/b> to pin · &lt;b>deck&lt;/b> deals again</string>
+  <string name="table_dismiss">Dismiss</string>
+  <string name="table_empty">No cards to deal yet</string>
 </resources>
