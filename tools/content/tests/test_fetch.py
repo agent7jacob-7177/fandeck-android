@@ -302,7 +302,7 @@ def test_entities_cached_per_qid_not_per_call(tmp_path, monkeypatch):
     """Regression: every batch after the first used to get the first batch's cached reply."""
     import json as _json
 
-    monkeypatch.setattr(fetch, "CACHE_DIR", tmp_path)
+    monkeypatch.setattr(fh, "CACHE_DIR", tmp_path)
     calls = []
 
     def fake_get(url, params=None):
@@ -310,15 +310,15 @@ def test_entities_cached_per_qid_not_per_call(tmp_path, monkeypatch):
         calls.append(ids)
         return _json.dumps({"entities": {q: {"id": q, "labels": {"en": {"value": "name " + q}}} for q in ids}})
 
-    monkeypatch.setattr(fetch, "_get", fake_get)
-    first = fetch.fetch_entities([f"Q{i}" for i in range(1, 61)])
+    monkeypatch.setattr(fh, "_get", fake_get)
+    first = fh.fetch_entities([f"Q{i}" for i in range(1, 61)])
     assert [len(c) for c in calls] == [50, 10]
     assert first["Q60"]["labels"]["en"]["value"] == "name Q60"
-    second = fetch.fetch_entities(["Q7", "Q99"])
+    second = fh.fetch_entities(["Q7", "Q99"])
     assert calls[-1] == ["Q99"]
     assert second["Q7"]["id"] == "Q7" and second["Q99"]["id"] == "Q99"
-    assert fetch.fetch_labels(["Q5", "Q61"]) == {"Q5": "name Q5", "Q61": "name Q61"}
+    assert fh.fetch_labels(["Q5", "Q61"]) == {"Q5": "name Q5", "Q61": "name Q61"}
 
 
 def test_user_agent_follows_data_format():
-    assert fetch.UA.startswith("FanDeck/") and fetch.UA.endswith("(https://github.com/agent7jacob-7177/fandeck-android)")
+    assert fh.UA.startswith("FanDeck/") and fh.UA.endswith("(https://github.com/agent7jacob-7177/fandeck-android)")
