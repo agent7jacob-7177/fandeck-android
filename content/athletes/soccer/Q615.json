@@ -2,7 +2,7 @@
   "id": "Q615",
   "name": "Lionel Messi",
   "sport": "soccer",
-  "reviewed": false,
+  "reviewed": true,
   "description": "Argentine association football player (born 1987)",
   "birth_date": "1987-06-24",
   "birth_place": "Rosario",
@@ -375,7 +375,7 @@
     "https://commons.wikimedia.org/wiki/File:Leo_Messi_Argentina_v_Egypt_7_July_2026-1.jpg"
   ],
   "review": {
-    "status": "checked",
+    "status": "approved",
     "flags": [
       "vague_award_dropped: Globe Soccer Awards (2015)",
       "vague_award_dropped: FIFA U-20 World Cup awards (2005)",
@@ -443,6 +443,7 @@
         "quote": "With 60 goals in all competitions, including 46 goals in La Liga, he finished the campaign as league top scorer in Spain and Europe for the second consecutive year, becoming the first player in history to win the European Golden Shoe three times."
       }
     ],
-    "checked_by": "claude-sonnet (agent7)"
+    "checked_by": "claude-sonnet (agent7)",
+    "approved_by": "jacob"
   }
 }

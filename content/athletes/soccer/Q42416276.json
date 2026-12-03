@@ -2,7 +2,7 @@
   "id": "Q42416276",
   "name": "Lauren James",
   "sport": "soccer",
-  "reviewed": false,
+  "reviewed": true,
   "description": "English association football player",
   "birth_date": "2001-09-29",
   "birth_place": "London",
@@ -70,7 +70,7 @@
     "https://commons.wikimedia.org/wiki/File:Eng_Women_0_Czech_Rep_0_11_10_2022-38_(52426566646)_(cropped).jpg"
   ],
   "review": {
-    "status": "checked",
+    "status": "approved",
     "flags": [
       "no_club_stats"
     ],
@@ -121,6 +121,7 @@
         "rejected": true
       }
     ],
-    "checked_by": "claude-sonnet (agent7)"
+    "checked_by": "claude-sonnet (agent7)",
+    "approved_by": "jacob"
   }
 }

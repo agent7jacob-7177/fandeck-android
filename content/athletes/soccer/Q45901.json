@@ -2,7 +2,7 @@
   "id": "Q45901",
   "name": "Thierry Henry",
   "sport": "soccer",
-  "reviewed": false,
+  "reviewed": true,
   "description": "French association football player and manager",
   "birth_date": "1977-08-17",
   "birth_place": "Les Ulis",
@@ -248,7 +248,7 @@
     "https://commons.wikimedia.org/wiki/File:Thierry_Henry_(51649035951)_(cropped).jpg"
   ],
   "review": {
-    "status": "checked",
+    "status": "approved",
     "flags": [],
     "evidence": [
       {
@@ -305,6 +305,7 @@
         "rejected": true
       }
     ],
-    "checked_by": "claude-sonnet (agent7)"
+    "checked_by": "claude-sonnet (agent7)",
+    "approved_by": "jacob"
   }
 }

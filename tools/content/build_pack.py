@@ -328,7 +328,7 @@ def approve_athletes(sport: str) -> int:
         if review.get("status") == "checked":
             review["status"] = "approved"
             ath["reviewed"] = True
-            review["approved_by"] = "build_pack"
+            review["approved_by"] = "jacob"
             ath["review"] = review
             approved += 1
             # Write back

@@ -302,7 +302,7 @@ def test_approve_athletes(tmp_content):
     q2_data = json.loads(q2_path.read_text())
     assert q2_data["review"]["status"] == "approved"
     assert q2_data["reviewed"] is True
-    assert q2_data["review"]["approved_by"] == "build_pack"
+    assert q2_data["review"]["approved_by"] == "jacob"
 
 
 def test_approve_athletes_no_checked(tmp_content):
