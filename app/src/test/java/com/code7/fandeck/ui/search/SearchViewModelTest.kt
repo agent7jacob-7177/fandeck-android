@@ -40,7 +40,7 @@ class SearchViewModelTest {
     private fun test(block: suspend kotlinx.coroutines.test.TestScope.(SearchViewModel) -> Unit) =
         runTest(harness.dispatcher) {
             harness.content.load()
-            block(SearchViewModel(harness.repository, ready))
+            block(SearchViewModel(harness.repository, ready, harness.content))
         }
 
     @Test
@@ -147,5 +147,16 @@ class SearchViewModelTest {
             assertEquals(SearchUiState.Status.Loading, vm.state.value.status)
             ready.value = true
             until { vm.state.value.status is SearchUiState.Status.Results }
+        }
+
+    @Test
+    fun `results include featured ids`() =
+        test { vm ->
+            vm.onTermChange("Messi")
+            advanceTimeBy(400)
+            until { vm.state.value.status is SearchUiState.Status.Results }
+            val results = vm.state.value.status as SearchUiState.Status.Results
+            assertTrue(results.featuredIds.isNotEmpty())
+            assertTrue("Q615" in results.featuredIds)
         }
 }

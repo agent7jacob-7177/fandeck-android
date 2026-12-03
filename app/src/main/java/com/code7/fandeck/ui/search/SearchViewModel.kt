@@ -3,6 +3,7 @@ package com.code7.fandeck.ui.search
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.code7.fandeck.data.athlete.AthleteRepository
+import com.code7.fandeck.data.content.ContentRepository
 import com.code7.fandeck.data.wikidata.SearchHit
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.delay
@@ -24,6 +25,7 @@ data class SearchUiState(
 
         data class Results(
             val hits: List<SearchHit>,
+            val featuredIds: Set<String> = emptySet(),
         ) : Status
 
         data object Empty : Status
@@ -35,6 +37,7 @@ data class SearchUiState(
 class SearchViewModel(
     private val repository: AthleteRepository,
     private val ready: StateFlow<Boolean>,
+    private val content: ContentRepository? = null,
 ) : ViewModel() {
     private val _state = MutableStateFlow(SearchUiState())
     val state: StateFlow<SearchUiState> = _state.asStateFlow()
@@ -66,7 +69,30 @@ class SearchViewModel(
                 val status =
                     result.fold(
                         onSuccess = { hits ->
-                            if (hits.isEmpty()) SearchUiState.Status.Empty else SearchUiState.Status.Results(hits)
+                            val featuredIds =
+                                if (content != null) {
+                                    val c = content
+                                    c.packs.value.values
+                                        .flatMap { it.athletes }
+                                        .filter { it.name.contains(query, ignoreCase = true) }
+                                        .map { it.id }
+                                        .toSet()
+                                } else {
+                                    emptySet()
+                                }
+                            val filtered =
+                                if (featuredIds.isNotEmpty()) {
+                                    hits.filter { it.id in featuredIds } + hits.filter { it.id !in featuredIds }
+                                } else {
+                                    hits
+                                }
+                            val finalStatus =
+                                if (filtered.isEmpty()) {
+                                    SearchUiState.Status.Empty
+                                } else {
+                                    SearchUiState.Status.Results(filtered, featuredIds)
+                                }
+                            finalStatus
                         },
                         onFailure = { SearchUiState.Status.Error },
                     )
