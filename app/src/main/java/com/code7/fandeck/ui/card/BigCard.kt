@@ -1,0 +1,472 @@
+@file:Suppress("TooManyFunctions") // one small composable per part of the card keeps each function short
+
+package com.code7.fandeck.ui.card
+
+import androidx.compose.animation.Crossfade
+import androidx.compose.animation.core.CubicBezierEasing
+import androidx.compose.animation.core.animateFloatAsState
+import androidx.compose.animation.core.tween
+import androidx.compose.foundation.background
+import androidx.compose.foundation.clickable
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.heightIn
+import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.shape.CircleShape
+import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.Text
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.derivedStateOf
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.BiasAlignment
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
+import androidx.compose.ui.graphics.Brush
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.graphicsLayer
+import androidx.compose.ui.graphics.luminance
+import androidx.compose.ui.layout.ContentScale
+import androidx.compose.ui.platform.LocalConfiguration
+import androidx.compose.ui.platform.LocalDensity
+import androidx.compose.ui.platform.LocalUriHandler
+import androidx.compose.ui.platform.UriHandler
+import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.text.TextStyle
+import androidx.compose.ui.text.font.FontStyle
+import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.style.TextAlign
+import androidx.compose.ui.text.style.TextOverflow
+import androidx.compose.ui.unit.Dp
+import androidx.compose.ui.unit.TextUnit
+import androidx.compose.ui.unit.dp
+import coil3.compose.AsyncImage
+import com.code7.fandeck.R
+import com.code7.fandeck.data.model.Athlete
+import com.code7.fandeck.data.model.PartialDate
+import com.code7.fandeck.data.model.Photo
+import com.code7.fandeck.data.model.SportConfig
+import com.code7.fandeck.data.model.StatKey
+import com.code7.fandeck.data.model.TeamKind
+import com.code7.fandeck.data.model.TeamSpell
+import com.code7.fandeck.domain.cardStats
+import com.code7.fandeck.domain.yearFace
+import com.code7.fandeck.ui.table.initials
+import com.code7.fandeck.ui.theme.TableTokens
+import com.code7.fandeck.ui.theme.rememberReduceMotion
+import com.code7.fandeck.ui.theme.tableShadow
+import java.time.DateTimeException
+import java.time.LocalDate
+import java.time.format.DateTimeFormatter
+import java.util.Locale
+import kotlin.math.PI
+import kotlin.math.abs
+import kotlin.math.sin
+
+/** Theme.kt colours that the mockup keeps the same in both themes, so MaterialTheme can't supply them. */
+internal object CardColors {
+    val PitchGreen = Color(0xFF0B6B4B) // light primary
+    val DeepGreen = Color(0xFF005138) // dark primaryContainer
+    val NightGreen = Color(0xFF003826) // dark onPrimary
+    val MintInk = Color(0xFFB5F2D3) // dark onPrimaryContainer
+    val PaleInk = Color(0xFFE0E4DF) // dark onSurface
+    val DimInk = Color(0xFFC0C9C1) // dark onSurfaceVariant
+}
+
+/** Size of the card at rest (`.bigcard`). The lift scales the whole card. */
+object BigCardSize {
+    val Width = 206.dp
+    val Height = 292.dp
+}
+
+internal val BigCardShape = RoundedCornerShape(14.dp)
+
+/** Sizes and timings from `.bf` and `@keyframes turn` in `main.html`; CSS px are dp. */
+private object Front {
+    const val FLIP_MILLIS = 1000
+    const val CROSSFADE_MILLIS = 300
+    const val HALF_TURN = 180f
+    const val QUARTER_TURN = 90f
+    const val FLIP_SWELL = 0.06f
+    const val CAMERA_DISTANCE = 12f
+    const val DARK_LUMINANCE = 0.5f
+    const val CREDIT_SCRIM_ALPHA = 0.7f
+    val FoilPadding = 7.dp
+    val StockInset = 5.dp
+    val StockShape = RoundedCornerShape(10.dp)
+    val PhotoHeight = 150.dp
+    val PhotoShape = RoundedCornerShape(8.dp)
+    val TagShape = RoundedCornerShape(8.dp)
+    val TouchTarget = 48.dp
+    val FlipEasing = CubicBezierEasing(0.4f, 0.1f, 0.2f, 1f)
+
+    /** `background-position: 50% 14%`. */
+    val PhotoAlignment = BiasAlignment(horizontalBias = 0f, verticalBias = -0.72f)
+}
+
+/**
+ * The maximised card (`.bigcard`). It shows the front while [year] is null and turns to that year's
+ * face otherwise; with [reduceMotion] the two faces crossfade instead of turning.
+ *
+ * Like the table card, its text is artwork and ignores the system font scale, so that the lift can
+ * scale the card as one piece. Only the visible face is composed, so TalkBack never reads the other.
+ */
+@Composable
+fun BigCard(
+    athlete: Athlete,
+    sport: SportConfig?,
+    year: Int?,
+    modifier: Modifier = Modifier,
+    elevation: Dp = TableTokens.RestElevation,
+    reduceMotion: Boolean = rememberReduceMotion(),
+) {
+    val darkTheme = MaterialTheme.colorScheme.background.luminance() < Front.DARK_LUMINANCE
+    val shadow = Modifier.tableShadow(elevation, TableTokens.surface(darkTheme).cardShadow, BigCardShape)
+    val card = Modifier.size(BigCardSize.Width, BigCardSize.Height)
+
+    @Composable
+    fun Face(shownYear: Int?) {
+        if (shownYear == null) {
+            CardFront(athlete, sport)
+        } else {
+            val face = remember(athlete, sport, shownYear) { yearFace(athlete, sport, shownYear) }
+            YearFaceCard(athlete.name, shownYear, face, sport, athlete.birthDate != null)
+        }
+    }
+
+    if (reduceMotion) {
+        Crossfade(
+            targetState = year,
+            modifier = modifier.then(card).then(shadow),
+            animationSpec = tween(Front.CROSSFADE_MILLIS),
+            label = "cardFace",
+        ) { Face(it) }
+        return
+    }
+
+    // The year face keeps its year while the card turns back to the front.
+    val lastYear = remember(athlete.id) { mutableStateOf(year) }
+    if (year != null) lastYear.value = year
+    val rotation =
+        animateFloatAsState(
+            targetValue = if (year == null) 0f else Front.HALF_TURN,
+            animationSpec = tween(Front.FLIP_MILLIS, easing = Front.FlipEasing),
+            label = "cardFlip",
+        )
+    val showBack by remember { derivedStateOf { rotation.value > Front.QUARTER_TURN } }
+    Box(
+        modifier
+            .then(card)
+            .graphicsLayer {
+                val angle = rotation.value
+                rotationY = angle
+                val swell = 1f + Front.FLIP_SWELL * abs(sin(angle * PI / Front.HALF_TURN)).toFloat()
+                scaleX = swell
+                scaleY = swell
+                cameraDistance = Front.CAMERA_DISTANCE * density
+            }.then(shadow),
+    ) {
+        if (showBack) {
+            // Turned a second half so that it reads the right way round.
+            Box(Modifier.graphicsLayer { rotationY = Front.HALF_TURN }) { Face(lastYear.value) }
+        } else {
+            Face(null)
+        }
+    }
+}
+
+@Composable
+private fun CardFront(
+    athlete: Athlete,
+    sport: SportConfig?,
+) {
+    Box(
+        Modifier
+            .fillMaxSize()
+            .background(TableTokens.FoilBrush, BigCardShape)
+            .padding(Front.StockInset)
+            .background(TableTokens.StockBrush, Front.StockShape)
+            .padding(Front.FoilPadding - Front.StockInset),
+    ) {
+        Column(Modifier.fillMaxSize()) {
+            // Gives up height only when long names and lines would push the rest off the card.
+            PhotoPanel(athlete, sport?.name, Modifier.weight(1f, fill = false))
+            Identity(athlete)
+            CareerTotals(cardStats(athlete, sport))
+            CurrentClub(athlete)
+        }
+    }
+}
+
+/** The photo over an initials monogram, with the sport tag and the attribution the licence asks for. */
+@Composable
+private fun PhotoPanel(
+    athlete: Athlete,
+    sportName: String?,
+    modifier: Modifier = Modifier,
+) {
+    Box(
+        modifier
+            .fillMaxWidth()
+            .height(Front.PhotoHeight)
+            .clip(Front.PhotoShape)
+            .background(Brush.verticalGradient(listOf(CardColors.DeepGreen, CardColors.NightGreen))),
+    ) {
+        Text(
+            text = initials(athlete.name),
+            modifier = Modifier.align(Alignment.Center),
+            style = bigCardText(44.dp, FontWeight.Black),
+            color = CardColors.MintInk,
+        )
+        athlete.photo?.let { photo ->
+            AsyncImage(
+                model = photo.url,
+                contentDescription = stringResource(R.string.card_photo_description, athlete.name),
+                modifier = Modifier.fillMaxSize(),
+                alignment = Front.PhotoAlignment,
+                contentScale = ContentScale.Crop,
+            )
+            Credit(photo, Modifier.align(Alignment.BottomStart))
+        }
+        if (sportName != null) {
+            Text(
+                text = sportName.uppercase(Locale.ROOT),
+                modifier =
+                    Modifier
+                        .padding(6.dp)
+                        .background(CardColors.DeepGreen, Front.TagShape)
+                        .padding(horizontal = 6.dp, vertical = 3.dp),
+                style = bigCardText(7.dp, FontWeight.Black, spacing = 1.dp),
+                color = CardColors.MintInk,
+            )
+        }
+    }
+}
+
+/**
+ * Author and licence, never cut short. The whole strip, at least 48dp tall, opens the photo's file
+ * page, which also carries the licence text.
+ */
+@Composable
+private fun Credit(
+    photo: Photo,
+    modifier: Modifier = Modifier,
+) {
+    val uriHandler = LocalUriHandler.current
+    Box(
+        modifier =
+            modifier
+                .fillMaxWidth()
+                .heightIn(min = Front.TouchTarget)
+                .clickable(
+                    onClickLabel = stringResource(R.string.card_photo_open),
+                    role = Role.Button,
+                ) { uriHandler.openSafely(photo.pageUrl) },
+        contentAlignment = Alignment.BottomStart,
+    ) {
+        Text(
+            text = stringResource(R.string.card_photo_credit, photo.credit, photo.licence),
+            modifier =
+                Modifier
+                    .fillMaxWidth()
+                    .background(
+                        Brush.verticalGradient(
+                            listOf(Color.Transparent, Color.Black.copy(alpha = Front.CREDIT_SCRIM_ALPHA)),
+                        ),
+                    ).padding(start = 6.dp, top = 10.dp, end = 6.dp, bottom = 3.dp),
+            style = bigCardText(6.4.dp),
+            color = Color.White,
+        )
+    }
+}
+
+/** A device with nothing that can show a web page must not crash the app. */
+private fun UriHandler.openSafely(url: String) {
+    // Compose reports "no activity for this link" as IllegalArgumentException.
+    runCatching { openUri(url) }.onFailure { if (it !is IllegalArgumentException) throw it }
+}
+
+/** Name, positions and countries, and the born line. */
+@Composable
+private fun Identity(athlete: Athlete) {
+    val side = Modifier.padding(horizontal = 4.dp)
+    Text(
+        text = athlete.name.uppercase(Locale.ROOT),
+        modifier = side.padding(top = 9.dp),
+        style = bigCardText(18.dp, FontWeight.Black),
+        color = TableTokens.CardInk,
+        maxLines = 2,
+        overflow = TextOverflow.Ellipsis,
+    )
+    val places =
+        athlete.positions.map { position -> position.replaceFirstChar { it.titlecase(Locale.ROOT) } } +
+            athlete.countries
+    joined(places)?.let {
+        Text(
+            text = it,
+            modifier = side.padding(top = 4.dp),
+            style = bigCardText(8.6.dp, FontWeight.Black),
+            color = CardColors.PitchGreen,
+            maxLines = 2,
+            overflow = TextOverflow.Ellipsis,
+        )
+    }
+    bornLine(athlete)?.let {
+        Text(
+            text = it,
+            modifier = side.padding(top = 2.dp),
+            style = bigCardText(8.2.dp),
+            color = TableTokens.CardInkSecondary,
+            maxLines = 2,
+            overflow = TextOverflow.Ellipsis,
+        )
+    }
+}
+
+@Composable
+private fun CareerTotals(stats: List<Pair<StatKey, Int>>) {
+    if (stats.isEmpty()) return
+    Row(
+        modifier = Modifier.fillMaxWidth().padding(start = 4.dp, top = 7.dp, end = 4.dp),
+        horizontalArrangement = Arrangement.spacedBy(16.dp),
+        verticalAlignment = Alignment.Bottom,
+    ) {
+        stats.forEach { (key, value) ->
+            Column {
+                Text(
+                    text = value.toString(),
+                    style = bigCardText(23.dp, FontWeight.Black),
+                    color = CardColors.PitchGreen,
+                )
+                Text(
+                    text = key.label.uppercase(Locale.ROOT),
+                    style = bigCardText(7.dp, FontWeight.Black, spacing = 0.8.dp),
+                    color = TableTokens.CardInkSecondary,
+                )
+            }
+        }
+        Text(
+            text = stringResource(R.string.card_club_career),
+            modifier = Modifier.weight(1f),
+            style =
+                bigCardText(7.4.dp).copy(
+                    fontStyle = FontStyle.Italic,
+                    textAlign = TextAlign.End,
+                ),
+            color = TableTokens.CardInkSecondary,
+        )
+    }
+}
+
+/** The open club spell that started last; nothing for an athlete who has died. */
+internal fun currentClub(athlete: Athlete): TeamSpell? {
+    if (athlete.deathDate != null) return null
+    return athlete.teams
+        .filter { it.kind == TeamKind.CLUB && it.start != null && it.end == null }
+        .maxByOrNull { checkNotNull(it.start) }
+}
+
+@Composable
+private fun CurrentClub(athlete: Athlete) {
+    val spell = currentClub(athlete) ?: return
+    val start = spell.start ?: return
+    Row(
+        modifier = Modifier.padding(start = 6.dp, top = 7.dp, end = 4.dp),
+        verticalAlignment = Alignment.CenterVertically,
+        horizontalArrangement = Arrangement.spacedBy(5.dp),
+    ) {
+        Box(
+            Modifier
+                .size(10.dp)
+                .background(CardColors.MintInk, CircleShape)
+                .padding(2.dp)
+                .background(CardColors.PitchGreen, CircleShape),
+        )
+        Column {
+            Text(
+                text = stringResource(R.string.card_now, spell.teamName),
+                style = bigCardText(8.2.dp, FontWeight.Black),
+                color = TableTokens.CardInk,
+                maxLines = 1,
+                overflow = TextOverflow.Ellipsis,
+            )
+            Text(
+                text = stringResource(R.string.card_since, formatDate(start, currentLocale())),
+                style = bigCardText(8.2.dp),
+                color = TableTokens.CardInkSecondary,
+                maxLines = 1,
+            )
+        }
+    }
+}
+
+@Composable
+private fun currentLocale(): Locale = LocalConfiguration.current.locales[0]
+
+/** "24 Jun 1987", "Jun 1987" or "1987", as precise as the date is. */
+internal fun formatDate(
+    date: PartialDate,
+    locale: Locale,
+): String {
+    val month = date.month ?: return date.year.toString()
+    val day = date.day
+    return try {
+        val pattern = if (day == null) "MMM yyyy" else "d MMM yyyy"
+        DateTimeFormatter.ofPattern(pattern, locale).format(LocalDate.of(date.year, month, day ?: 1))
+    } catch (_: DateTimeException) {
+        // PartialDate allows day 31 in any month; show such a date as it was written.
+        date.value
+    }
+}
+
+/** "Born 24 Jun 1987, Rosario · 169 cm", leaving out what is unknown. */
+@Composable
+private fun bornLine(athlete: Athlete): String? {
+    val date = athlete.birthDate?.let { formatDate(it, currentLocale()) }
+    val place = athlete.birthPlace
+    val born =
+        when {
+            date != null && place != null -> stringResource(R.string.card_born_date_place, date, place)
+            date != null -> stringResource(R.string.card_born_date, date)
+            place != null -> stringResource(R.string.card_born_place, place)
+            else -> null
+        }
+    val height = athlete.heightCm?.let { stringResource(R.string.card_height, it) }
+    return joined(listOfNotNull(born, height))
+}
+
+@Composable
+internal fun joined(parts: List<String>): String? {
+    var line = parts.firstOrNull() ?: return null
+    for (part in parts.drop(1)) {
+        line = stringResource(R.string.card_join, line, part)
+    }
+    return line
+}
+
+/** A size in dp as text units, so the system font scale does not change it. */
+@Composable
+private fun Dp.fixed(): TextUnit = with(LocalDensity.current) { toSp() }
+
+@Composable
+internal fun bigCardText(
+    size: Dp,
+    weight: FontWeight = FontWeight.Normal,
+    spacing: Dp = 0.dp,
+): TextStyle =
+    TextStyle(
+        fontFamily = TableTokens.CardFont,
+        fontWeight = weight,
+        fontSize = size.fixed(),
+        letterSpacing = spacing.fixed(),
+    )

@@ -1,0 +1,228 @@
+package com.code7.fandeck.ui.card
+
+import android.graphics.Bitmap
+import android.graphics.Canvas
+import android.graphics.Paint
+import androidx.compose.foundation.background
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.padding
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.CompositionLocalProvider
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.setValue
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.LocalInspectionMode
+import androidx.compose.ui.platform.LocalUriHandler
+import androidx.compose.ui.platform.UriHandler
+import androidx.compose.ui.platform.testTag
+import androidx.compose.ui.test.assertHeightIsAtLeast
+import androidx.compose.ui.test.hasClickAction
+import androidx.compose.ui.test.hasText
+import androidx.compose.ui.test.junit4.v2.createComposeRule
+import androidx.compose.ui.test.onNodeWithTag
+import androidx.compose.ui.test.onNodeWithText
+import androidx.compose.ui.test.performClick
+import androidx.compose.ui.unit.dp
+import coil3.annotation.ExperimentalCoilApi
+import coil3.asImage
+import coil3.compose.AsyncImagePreviewHandler
+import coil3.compose.LocalAsyncImagePreviewHandler
+import com.code7.fandeck.data.model.Athlete
+import com.code7.fandeck.data.model.ContentIndex
+import com.code7.fandeck.data.model.PartialDate
+import com.code7.fandeck.data.model.TeamKind
+import com.code7.fandeck.data.model.TeamSpell
+import com.code7.fandeck.ui.theme.FanDeckTheme
+import com.code7.fandeck.ui.theme.TableTokens
+import com.code7.fandeck.ui.theme.brush
+import com.github.takahirom.roborazzi.captureRoboImage
+import kotlinx.serialization.json.Json
+import org.junit.Assert.assertEquals
+import org.junit.Assert.assertNull
+import org.junit.Rule
+import org.junit.Test
+import org.junit.runner.RunWith
+import org.robolectric.RobolectricTestRunner
+import org.robolectric.annotation.Config
+import org.robolectric.annotation.GraphicsMode
+import java.util.Locale
+
+@RunWith(RobolectricTestRunner::class)
+@GraphicsMode(GraphicsMode.Mode.NATIVE)
+@Config(sdk = [35], qualifiers = "w411dp-h891dp-xxhdpi")
+class BigCardScreenshotTest {
+    @get:Rule
+    val composeTestRule = createComposeRule()
+
+    private val json = Json { ignoreUnknownKeys = true }
+    private val sports = json.decodeFromString<ContentIndex>(fixture("index.json")).sports
+    private val messi = athlete("Q615")
+    private val lebron = athlete("Q36159")
+
+    @Test
+    fun messiFrontLight() = golden("messi_front_light", darkTheme = false) { Card(messi, null) }
+
+    @Test
+    fun messiFrontDark() = golden("messi_front_dark", darkTheme = true) { Card(messi, null) }
+
+    @Test
+    fun messi2009Light() = golden("messi_2009_light", darkTheme = false) { Card(messi, 2009) }
+
+    @Test
+    fun messi2009Dark() = golden("messi_2009_dark", darkTheme = true) { Card(messi, 2009) }
+
+    @Test
+    fun lebronFrontLight() = golden("lebron_front_light", darkTheme = false) { Card(lebron, null) }
+
+    @Test
+    fun lebronFrontDark() = golden("lebron_front_dark", darkTheme = true) { Card(lebron, null) }
+
+    @Test
+    fun lebron2009Dark() = golden("lebron_2009_dark", darkTheme = true) { Card(lebron, 2009) }
+
+    @Test
+    fun noPhotoLight() = golden("no_photo_light", darkTheme = false) { Card(messi.copy(photo = null), null) }
+
+    /** Two-line name, positions and born line: the photo shrinks and the current club stays on the card. */
+    @Test
+    fun longTextLight() =
+        golden("long_text_light", darkTheme = false) {
+            Card(
+                messi.copy(
+                    name = "Maximiliano Alexander Featherstonehaugh",
+                    positions = listOf("attacking midfielder", "second striker", "wing half"),
+                    birthPlace = "San Fernando del Valle de Catamarca",
+                ),
+                null,
+            )
+        }
+
+    @Test
+    fun flipTurnsToTheYearAndBack() = flips(reduceMotion = false)
+
+    @Test
+    fun reduceMotionCrossfadesToTheYearAndBack() = flips(reduceMotion = true)
+
+    private fun flips(reduceMotion: Boolean) {
+        var year by mutableStateOf<Int?>(null)
+        composeTestRule.setContent { BigCard(messi, sport(messi), year, reduceMotion = reduceMotion) }
+        composeTestRule.onNodeWithText("club career").assertExists()
+        year = 2009
+        composeTestRule.onNodeWithText("turned 22 that year").assertExists()
+        composeTestRule.onNodeWithText("club career").assertDoesNotExist()
+        composeTestRule.onNodeWithText("+5 more").assertExists()
+        year = null
+        composeTestRule.onNodeWithText("club career").assertExists()
+        composeTestRule.onNodeWithText("turned 22 that year").assertDoesNotExist()
+    }
+
+    @Test
+    fun creditShowsAuthorAndLicenceAndOpensTheFilePage() {
+        val opened = mutableListOf<String>()
+        val handler =
+            object : UriHandler {
+                override fun openUri(uri: String) {
+                    opened += uri
+                }
+            }
+        composeTestRule.setContent {
+            CompositionLocalProvider(LocalUriHandler provides handler) { BigCard(messi, sport(messi), null) }
+        }
+        composeTestRule
+            .onNode(hasText("Photo: Bryan Berlin · CC BY-SA 4.0") and hasClickAction())
+            .assertHeightIsAtLeast(48.dp)
+            .performClick()
+        assertEquals(listOf(checkNotNull(messi.photo).pageUrl), opened)
+    }
+
+    @Test
+    fun aLinkWithNoAppToOpenItDoesNotCrash() {
+        val handler =
+            object : UriHandler {
+                override fun openUri(uri: String): Unit = throw IllegalArgumentException("no activity")
+            }
+        composeTestRule.setContent {
+            CompositionLocalProvider(LocalUriHandler provides handler) { BigCard(messi, sport(messi), null) }
+        }
+        composeTestRule.onNode(hasClickAction()).performClick()
+        composeTestRule.onNodeWithText("club career").assertExists()
+    }
+
+    @Test
+    fun noBirthDateClaimsNoAge() {
+        composeTestRule.setContent { BigCard(messi.copy(birthDate = null), sport(messi), 2009) }
+        composeTestRule.onNodeWithText("turned", substring = true).assertDoesNotExist()
+    }
+
+    @Test
+    fun currentClubIsTheLatestOpenClubSpell() {
+        assertEquals("Inter Miami CF", currentClub(messi)?.teamName)
+        val loan = TeamSpell("Q1", "Loan Club", TeamKind.CLUB, start = PartialDate("2025"), loan = true)
+        assertEquals("Loan Club", currentClub(messi.copy(teams = messi.teams + loan))?.teamName)
+        assertNull(currentClub(messi.copy(deathDate = PartialDate("2030"))))
+        assertNull(currentClub(messi.copy(teams = emptyList())))
+    }
+
+    @Test
+    fun datesKeepTheirPrecision() {
+        assertEquals("24 Jun 1987", formatDate(PartialDate("1987-06-24"), Locale.UK))
+        assertEquals("Jun 1987", formatDate(PartialDate("1987-06"), Locale.UK))
+        assertEquals("1987", formatDate(PartialDate("1987"), Locale.UK))
+        assertEquals("1987-02-31", formatDate(PartialDate("1987-02-31"), Locale.UK))
+    }
+
+    private fun fixture(path: String): String =
+        checkNotNull(javaClass.classLoader?.getResource("fixtures/$path")).readText()
+
+    private fun athlete(id: String): Athlete = json.decodeFromString(fixture("expected/athlete_$id.json"))
+
+    private fun sport(athlete: Athlete) = sports.first { it.id == athlete.sport }
+
+    @Composable
+    private fun Card(
+        athlete: Athlete,
+        year: Int?,
+    ) = BigCard(athlete, sport(athlete), year, reduceMotion = false)
+
+    /** A stand-in photo in three bands, so the golden shows the crop. Nothing is fetched. */
+    private fun testPhoto(): Bitmap {
+        val bitmap = Bitmap.createBitmap(200, 300, Bitmap.Config.ARGB_8888)
+        val canvas = Canvas(bitmap)
+        val paint = Paint()
+        listOf(android.graphics.Color.RED, android.graphics.Color.GRAY, android.graphics.Color.BLUE)
+            .forEachIndexed { band, color ->
+                paint.color = color
+                canvas.drawRect(0f, band * 100f, 200f, (band + 1) * 100f, paint)
+            }
+        return bitmap
+    }
+
+    @OptIn(ExperimentalCoilApi::class)
+    private fun golden(
+        name: String,
+        darkTheme: Boolean,
+        card: @Composable () -> Unit,
+    ) {
+        val image = testPhoto().asImage()
+        composeTestRule.setContent {
+            CompositionLocalProvider(
+                LocalInspectionMode provides true,
+                LocalAsyncImagePreviewHandler provides AsyncImagePreviewHandler { image },
+            ) {
+                FanDeckTheme(darkTheme = darkTheme) {
+                    Box(
+                        Modifier
+                            .testTag("table")
+                            .background(TableTokens.surface(darkTheme).brush())
+                            .padding(24.dp),
+                    ) {
+                        card()
+                    }
+                }
+            }
+        }
+        composeTestRule.waitForIdle()
+        composeTestRule.onNodeWithTag("table").captureRoboImage("src/test/screenshots/big_card_$name.png")
+    }
+}
