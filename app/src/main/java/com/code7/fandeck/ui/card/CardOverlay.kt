@@ -1,0 +1,795 @@
+@file:Suppress("TooManyFunctions") // one small composable per part of the overlay keeps each function short
+
+package com.code7.fandeck.ui.card
+
+import android.os.Build
+import androidx.activity.compose.BackHandler
+import androidx.compose.animation.AnimatedVisibility
+import androidx.compose.animation.core.Animatable
+import androidx.compose.animation.core.CubicBezierEasing
+import androidx.compose.animation.core.LinearEasing
+import androidx.compose.animation.core.tween
+import androidx.compose.animation.fadeIn
+import androidx.compose.animation.fadeOut
+import androidx.compose.foundation.background
+import androidx.compose.foundation.border
+import androidx.compose.foundation.clickable
+import androidx.compose.foundation.gestures.detectTapGestures
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.BoxWithConstraints
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.WindowInsets
+import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.offset
+import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.systemBars
+import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.layout.windowInsetsPadding
+import androidx.compose.foundation.shape.CircleShape
+import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.material3.CircularProgressIndicator
+import androidx.compose.material3.Icon
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.Text
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.Stable
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.rememberUpdatedState
+import androidx.compose.runtime.setValue
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.blur
+import androidx.compose.ui.geometry.Offset
+import androidx.compose.ui.geometry.Rect
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.SolidColor
+import androidx.compose.ui.graphics.StrokeCap
+import androidx.compose.ui.graphics.graphicsLayer
+import androidx.compose.ui.graphics.vector.ImageVector
+import androidx.compose.ui.graphics.vector.PathParser
+import androidx.compose.ui.input.pointer.pointerInput
+import androidx.compose.ui.layout.onGloballyPositioned
+import androidx.compose.ui.layout.positionInRoot
+import androidx.compose.ui.platform.LocalDensity
+import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.semantics.clearAndSetSemantics
+import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.paneTitle
+import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.semantics.traversalIndex
+import androidx.compose.ui.text.TextStyle
+import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.style.TextAlign
+import androidx.compose.ui.unit.Dp
+import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
+import androidx.compose.ui.util.lerp
+import com.code7.fandeck.R
+import com.code7.fandeck.ui.theme.FanDeckTheme
+import com.code7.fandeck.ui.theme.TableTokens
+import com.code7.fandeck.ui.theme.rememberReduceMotion
+import kotlinx.coroutines.delay
+
+/**
+ * Where a card lies on the table: its bounds in root pixels before its tilt, and the tilt in
+ * degrees. The overlay lifts a card from its spot and drops it back onto one.
+ */
+data class CardSpot(
+    val bounds: Rect,
+    val rotation: Float,
+)
+
+/** What the overlay's controls do. [dropped] is called once a closed card has landed on the table. */
+class CardOverlayActions(
+    val selectYear: (Int) -> Unit,
+    val backToToday: () -> Unit,
+    val close: () -> Unit,
+    val pin: () -> Unit,
+    val dropped: () -> Unit,
+    val share: () -> Unit = {},
+)
+
+/** Sizes and timings from `main.html` screens 4–7 (`.lift`, `.toleft`, `.rail`, `.drop`); CSS px are dp. */
+internal object OverlaySpec {
+    // `.lift`: from the card's spot to the middle, straightened and scaled to 1.45.
+    const val LIFT_MILLIS = 1600
+    const val LIFT_SCALE = 1.45f
+    val LiftRise = 4.dp
+    val LiftEasing = CubicBezierEasing(0.2f, 0.75f, 0.2f, 1f)
+
+    // Lifted from search: the mockup's start pose, relative to the lifted pose.
+    val SearchOffsetX = (-37).dp
+    val SearchOffsetY = (-130).dp
+    const val SEARCH_ROTATION = -5f
+    const val SEARCH_SCALE = 0.62f
+
+    // `.toleft`: the card slides to the left edge at its rest size, below the bar.
+    const val SLIDE_MILLIS = 1000
+    val SlideEasing = CubicBezierEasing(0.3f, 0.8f, 0.3f, 1f)
+    val RestLeft = 12.dp
+    val RestTop = 88.dp
+
+    // `.rail` and the rows' entrance (agent07: rows start once the card has slid left).
+    val RailStart = 226.dp
+    val RailTop = 72.dp
+    val RailEnd = 6.dp
+    val RailBottom = 20.dp
+    const val RAIL_DELAY_MILLIS = 1000
+
+    // `.cbar`: three round buttons; 44px in the mockup, 48dp touch targets here.
+    val BarTop = 4.dp
+    val BarSide = 6.dp
+    val BarGap = 6.dp
+    val Button = 48.dp
+    val Glyph = 22.dp
+    const val BUTTON_FILL = 0.10f
+    const val BUTTON_LINE = 0.14f
+
+    // `.backto` and `.tapnote`, under the card.
+    val BackLeft = 26.dp
+    val BackTop = 394.dp
+    val BackWidth = 178.dp
+    val BackHeight = 48.dp
+    val BackGlyph = 16.dp
+    const val BACK_FILL = 0.7f
+    const val BACK_LINE = 0.5f
+    val NoteTop = 398.dp
+    const val NOTE_FADE_MILLIS = 500
+
+    // Table blur and scrim (`.blurhold`, `.scrim`): in at .2s over .6s; out at 1.5s over .7s.
+    val Blur = 6.dp
+    const val SCRIM_ALPHA = 0.62f
+    const val DIM_DELAY_MILLIS = 200
+    const val DIM_MILLIS = 600
+    const val UNDIM_DELAY_MILLIS = 1500L
+    const val UNDIM_MILLIS = 700
+    const val FADE_MILLIS = 300
+
+    // `.drop`: 1.5s; the card reaches its spot at 70% and fades out by 82%.
+    const val DROP_MILLIS = 1500
+    const val DROP_TRAVEL_END = 0.7f
+    const val DROP_FADE_END = 0.82f
+    val DropEasing = CubicBezierEasing(0.5f, 0f, 0.6f, 1f)
+
+    // Shadow: `drop-shadow(0 30px 40px)` lifted, `(0 22px 26px)` at rest, `(0 4px 5px)` landing.
+    val LiftElevation = 30.dp
+    val RestElevation = 22.dp
+    val LandElevation = 4.dp
+
+    /** TalkBack reads the bar, the card, the rail, then "Back to today". */
+    const val BACK_ORDER = 3f
+
+    // `.toast.t7`.
+    const val TOAST_DELAY_MILLIS = 400L
+    const val TOAST_MILLIS = 4_000L
+    val ToastBottom = 76.dp
+    const val TOAST_FILL = 0.86f
+    const val TOAST_LINE = 0.35f
+}
+
+/** How far the card has got: lifting, sliding left, resting beside the rail, or dropping. */
+internal enum class Stage { LIFT, SLIDE, REST, DROP }
+
+/** Centre (px, in the overlay's area), scale and tilt of the big card. */
+internal data class Pose(
+    val x: Float,
+    val y: Float,
+    val scale: Float,
+    val rotation: Float,
+) {
+    fun lerpTo(
+        other: Pose,
+        t: Float,
+    ) = Pose(lerp(x, other.x, t), lerp(y, other.y, t), lerp(scale, other.scale, t), lerp(rotation, other.rotation, t))
+}
+
+/** The card's poses in an area of [width] × [height] px. */
+internal class OverlayGeometry(
+    val width: Float,
+    val height: Float,
+    private val density: Float,
+) {
+    private val cardWidth = BigCardSize.Width.value * density
+    private val cardHeight = BigCardSize.Height.value * density
+
+    /** In the middle, at 1.45 or as large as fits. */
+    val lift: Pose
+        get() {
+            val margin = OverlaySpec.RestLeft.value * density * 2
+            val fit = minOf((width - margin) / cardWidth, (height - margin) / cardHeight)
+            val scale = minOf(OverlaySpec.LIFT_SCALE, fit).coerceAtLeast(1f)
+            return Pose(width / 2, height / 2 - OverlaySpec.LiftRise.value * density, scale, 0f)
+        }
+
+    /** Beside the rail, at rest size. */
+    val rest: Pose
+        get() =
+            Pose(
+                OverlaySpec.RestLeft.value * density + cardWidth / 2,
+                OverlaySpec.RestTop.value * density + cardHeight / 2,
+                1f,
+                0f,
+            )
+
+    /** Where a card from search starts its lift (its spot is on another screen). */
+    val fromSearch: Pose
+        get() =
+            lift.let {
+                Pose(
+                    it.x + OverlaySpec.SearchOffsetX.value * density,
+                    it.y + OverlaySpec.SearchOffsetY.value * density,
+                    OverlaySpec.SEARCH_SCALE,
+                    OverlaySpec.SEARCH_ROTATION,
+                )
+            }
+
+    /** A table card's [spot], seen from an area whose top left corner is at [areaOrigin] in the root. */
+    fun pose(
+        spot: CardSpot,
+        areaOrigin: Offset,
+    ) = Pose(
+        spot.bounds.center.x - areaOrigin.x,
+        spot.bounds.center.y - areaOrigin.y,
+        spot.bounds.width / cardWidth,
+        spot.rotation,
+    )
+}
+
+/** The drop's travel (0 to 1) at time [t] of the drop. */
+internal fun dropTravel(t: Float): Float =
+    OverlaySpec.DropEasing.transform((t / OverlaySpec.DROP_TRAVEL_END).coerceIn(0f, 1f))
+
+/** The dropping card's opacity: whole until it lands, then gone by 82%. */
+internal fun dropAlpha(t: Float): Float {
+    val fade = (t - OverlaySpec.DROP_TRAVEL_END) / (OverlaySpec.DROP_FADE_END - OverlaySpec.DROP_TRAVEL_END)
+    return 1f - OverlaySpec.DropEasing.transform(fade.coerceIn(0f, 1f))
+}
+
+/**
+ * The card lifted off the table (`main.html` screens 4–7) over the [table], which it blurs
+ * (API 31+) and dims while a card is up. The card lifts from [origin] (or, when null, from where
+ * the search results lie) to the middle, then slides left as the career rail fills in. Tapping a
+ * year turns the card; closing turns it back and drops it onto [target], its spot on the table.
+ * With [reduceMotion] the card and the dim fade in and out instead.
+ *
+ * [table] is told whether it is covered, so it can hide its top bar and keep TalkBack off it.
+ */
+@Composable
+fun CardOverlay(
+    state: CardOverlayUiState,
+    actions: CardOverlayActions,
+    modifier: Modifier = Modifier,
+    origin: CardSpot? = null,
+    target: CardSpot? = null,
+    reduceMotion: Boolean = rememberReduceMotion(),
+    shareEnabled: Boolean = CardOverlayViewModel.SHARE_ENABLED,
+    table: @Composable (covered: Boolean) -> Unit,
+) {
+    val open = state !is CardOverlayUiState.Closed
+    val closing = (state as? CardOverlayUiState.Open)?.closing == true
+    val currentActions by rememberUpdatedState(actions)
+    var landedName by remember { mutableStateOf<String?>(null) }
+    val dim =
+        rememberDim(state, reduceMotion) { name ->
+            landedName = name
+            currentActions.dropped()
+        }
+    BackHandler(enabled = open && !closing) { currentActions.close() }
+
+    Box(modifier.fillMaxSize()) {
+        val blur = OverlaySpec.Blur * dim.value
+        Box(
+            Modifier
+                .fillMaxSize()
+                .then(
+                    if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S &&
+                        blur > 0.dp
+                    ) {
+                        Modifier.blur(blur)
+                    } else {
+                        Modifier
+                    },
+                ).then(if (open) Modifier.clearAndSetSemantics {} else Modifier),
+        ) { table(open) }
+        if (open || dim.value > 0f) Scrim(dim.value, tappable = open && !closing, onTap = { currentActions.close() })
+        // The lifted card and its controls use the dark colours in both themes: they lie on the dimmed table.
+        FanDeckTheme(darkTheme = true) {
+            when (state) {
+                CardOverlayUiState.Closed -> {
+                    Unit
+                }
+
+                is CardOverlayUiState.Loading -> {
+                    Waiting(failed = false, onClose = { currentActions.close() })
+                }
+
+                is CardOverlayUiState.Failed -> {
+                    Waiting(failed = true, onClose = { currentActions.close() })
+                }
+
+                is CardOverlayUiState.Open -> {
+                    Lifted(state, currentActions, Placement(origin, target), reduceMotion, shareEnabled)
+                }
+            }
+            LandedToast(landedName, onDone = { landedName = null })
+        }
+    }
+}
+
+/**
+ * The table's blur and dim (0 to 1): in as a card opens; out once a closing card has landed, after
+ * which [onLanded] gets the athlete's name.
+ */
+@Composable
+private fun rememberDim(
+    state: CardOverlayUiState,
+    reduceMotion: Boolean,
+    onLanded: (String) -> Unit,
+): Animatable<Float, *> {
+    val open = state !is CardOverlayUiState.Closed
+    val closingName = (state as? CardOverlayUiState.Open)?.takeIf { it.closing }?.athlete?.name
+    val landed by rememberUpdatedState(onLanded)
+    val dim = remember { Animatable(0f) }
+    LaunchedEffect(open, closingName) {
+        when {
+            closingName != null -> {
+                if (!reduceMotion) delay(OverlaySpec.UNDIM_DELAY_MILLIS)
+                dim.animateTo(0f, tween(if (reduceMotion) OverlaySpec.FADE_MILLIS else OverlaySpec.UNDIM_MILLIS))
+                landed(closingName)
+            }
+
+            open -> {
+                val delayMillis = if (reduceMotion) 0 else OverlaySpec.DIM_DELAY_MILLIS
+                dim.animateTo(1f, tween(OverlaySpec.DIM_MILLIS, delayMillis = delayMillis))
+            }
+
+            else -> {
+                dim.animateTo(0f, tween(OverlaySpec.FADE_MILLIS))
+            }
+        }
+    }
+    return dim
+}
+
+/** Where the card comes from and where it goes back to. */
+private class Placement(
+    val origin: CardSpot?,
+    val target: CardSpot?,
+)
+
+@Composable
+private fun Scrim(
+    alpha: Float,
+    tappable: Boolean,
+    onTap: () -> Unit,
+) {
+    Box(
+        Modifier
+            .fillMaxSize()
+            .background(TableTokens.FeltEdge.copy(alpha = OverlaySpec.SCRIM_ALPHA * alpha))
+            .then(
+                // Swallows taps so the table under it can't be used; a tap on the scrim puts the card down.
+                if (tappable) Modifier.pointerInput(Unit) { detectTapGestures { onTap() } } else Modifier,
+            ),
+    )
+}
+
+@Stable
+private class CardMotion(
+    start: Stage,
+) {
+    var stage by mutableStateOf(start)
+    val time = Animatable(0f)
+    var dropFrom by mutableStateOf<Pose?>(null)
+    val fade = Animatable(0f)
+
+    fun pose(
+        geometry: OverlayGeometry,
+        origin: Pose,
+        target: Pose?,
+    ): Pose {
+        val t = time.value
+        return when (stage) {
+            Stage.LIFT -> origin.lerpTo(geometry.lift, t)
+            Stage.SLIDE -> geometry.lift.lerpTo(geometry.rest, t)
+            Stage.REST -> geometry.rest
+            Stage.DROP -> (dropFrom ?: geometry.rest).let { from -> from.lerpTo(target ?: from, dropTravel(t)) }
+        }
+    }
+
+    fun elevation(): Dp {
+        val t = time.value
+        return when (stage) {
+            Stage.LIFT -> {
+                androidx.compose.ui.unit
+                    .lerp(TableTokens.RestElevation, OverlaySpec.LiftElevation, t)
+            }
+
+            Stage.SLIDE -> {
+                androidx.compose.ui.unit
+                    .lerp(OverlaySpec.LiftElevation, OverlaySpec.RestElevation, t)
+            }
+
+            Stage.REST -> {
+                OverlaySpec.RestElevation
+            }
+
+            Stage.DROP -> {
+                androidx.compose.ui.unit.lerp(
+                    OverlaySpec.RestElevation,
+                    OverlaySpec.LandElevation,
+                    dropTravel(t),
+                )
+            }
+        }
+    }
+}
+
+@Composable
+private fun Lifted(
+    state: CardOverlayUiState.Open,
+    actions: CardOverlayActions,
+    placement: Placement,
+    reduceMotion: Boolean,
+    shareEnabled: Boolean,
+) {
+    var areaOrigin by remember { mutableStateOf(Offset.Zero) }
+    BoxWithConstraints(
+        Modifier
+            .fillMaxSize()
+            .windowInsetsPadding(WindowInsets.systemBars)
+            .onGloballyPositioned { areaOrigin = it.positionInRoot() }
+            .semantics { paneTitle = state.athlete.name },
+    ) {
+        val density = LocalDensity.current.density
+        val geometry = OverlayGeometry(constraints.maxWidth.toFloat(), constraints.maxHeight.toFloat(), density)
+        val motion = remember(state.athlete.id) { CardMotion(if (reduceMotion) Stage.REST else Stage.LIFT) }
+        val origin = placement.origin?.let { geometry.pose(it, areaOrigin) } ?: geometry.fromSearch
+        val target = placement.target?.let { geometry.pose(it, areaOrigin) }
+        CardMotionEffects(motion, state, reduceMotion) { motion.pose(geometry, origin, target) }
+
+        val resting = motion.stage == Stage.REST && !state.closing
+        LiftedCard(state, motion, reduceMotion, hasTarget = target != null) { motion.pose(geometry, origin, target) }
+        if (!state.closing && motion.stage >= Stage.SLIDE) {
+            CareerRail(
+                rows = state.rows,
+                selectedYear = state.year,
+                onSelectYear = actions.selectYear,
+                modifier =
+                    Modifier
+                        .fillMaxSize()
+                        .padding(
+                            start = OverlaySpec.RailStart,
+                            top = OverlaySpec.RailTop,
+                            end = OverlaySpec.RailEnd,
+                            bottom = OverlaySpec.RailBottom,
+                        ).semantics { traversalIndex = OverlaySpec.BACK_ORDER - 1f },
+                startDelayMillis = if (reduceMotion) 0 else OverlaySpec.RAIL_DELAY_MILLIS,
+            )
+        }
+        if (!state.closing) {
+            TopControls(
+                pinned = state.pinned,
+                shareEnabled = shareEnabled,
+                actions = actions,
+                modifier = Modifier.semantics { traversalIndex = 0f },
+            )
+        }
+        UnderCard(year = state.year, visible = resting, onBackToToday = actions.backToToday)
+    }
+}
+
+/** Runs the lift and slide when a card opens, and the drop (or the fade) when it closes. */
+@Composable
+private fun CardMotionEffects(
+    motion: CardMotion,
+    state: CardOverlayUiState.Open,
+    reduceMotion: Boolean,
+    currentPose: () -> Pose,
+) {
+    LaunchedEffect(motion) {
+        if (reduceMotion) {
+            motion.fade.animateTo(1f, tween(OverlaySpec.FADE_MILLIS))
+            return@LaunchedEffect
+        }
+        motion.fade.snapTo(1f)
+        motion.time.animateTo(1f, tween(OverlaySpec.LIFT_MILLIS, easing = OverlaySpec.LiftEasing))
+        motion.stage = Stage.SLIDE
+        motion.time.snapTo(0f)
+        motion.time.animateTo(1f, tween(OverlaySpec.SLIDE_MILLIS, easing = OverlaySpec.SlideEasing))
+        motion.stage = Stage.REST
+    }
+    LaunchedEffect(motion, state.closing) {
+        if (!state.closing) return@LaunchedEffect
+        if (reduceMotion) {
+            motion.fade.animateTo(0f, tween(OverlaySpec.FADE_MILLIS))
+            return@LaunchedEffect
+        }
+        motion.dropFrom = currentPose()
+        motion.stage = Stage.DROP
+        motion.time.snapTo(0f)
+        motion.time.animateTo(1f, tween(OverlaySpec.DROP_MILLIS, easing = LinearEasing))
+    }
+}
+
+@Composable
+private fun LiftedCard(
+    state: CardOverlayUiState.Open,
+    motion: CardMotion,
+    reduceMotion: Boolean,
+    hasTarget: Boolean,
+    pose: () -> Pose,
+) {
+    BigCard(
+        athlete = state.athlete,
+        sport = state.sport,
+        year = state.year,
+        elevation = motion.elevation(),
+        reduceMotion = reduceMotion,
+        modifier =
+            Modifier
+                .semantics { traversalIndex = OverlaySpec.BACK_ORDER - 2f }
+                .graphicsLayer {
+                    val p = pose()
+                    translationX = p.x - size.width / 2
+                    translationY = p.y - size.height / 2
+                    scaleX = p.scale
+                    scaleY = p.scale
+                    rotationZ = p.rotation
+                    alpha =
+                        when {
+                            motion.stage != Stage.DROP -> motion.fade.value
+                            hasTarget -> dropAlpha(motion.time.value)
+                            else -> 1f - motion.time.value // nowhere to land: it fades where it is
+                        }
+                },
+    )
+}
+
+/** Close on the left; pin and (behind a flag) share on the right (`.cbar`). */
+@Composable
+private fun TopControls(
+    pinned: Boolean,
+    shareEnabled: Boolean,
+    actions: CardOverlayActions,
+    modifier: Modifier = Modifier,
+) {
+    Row(
+        modifier =
+            modifier
+                .fillMaxWidth()
+                .padding(start = OverlaySpec.BarSide, end = OverlaySpec.BarSide, top = OverlaySpec.BarTop),
+        horizontalArrangement = Arrangement.spacedBy(OverlaySpec.BarGap),
+    ) {
+        RoundButton(CloseIcon, stringResource(R.string.overlay_close), on = false, onClick = actions.close)
+        Spacer(Modifier.weight(1f))
+        RoundButton(
+            icon = PinIcon,
+            label = stringResource(if (pinned) R.string.pin_options else R.string.overlay_pin),
+            on = pinned,
+            onClick = actions.pin,
+        )
+        if (shareEnabled) {
+            RoundButton(
+                ShareIcon,
+                stringResource(R.string.overlay_share),
+                on = false,
+                onClick = actions.share,
+            )
+        }
+    }
+}
+
+/** `.iconbtn.sm`, amber when [on] (`.iconbtn.on`). */
+@Composable
+private fun RoundButton(
+    icon: ImageVector,
+    label: String,
+    on: Boolean,
+    onClick: () -> Unit,
+) {
+    val ink = MaterialTheme.colorScheme.onBackground
+    Box(
+        modifier =
+            Modifier
+                .size(OverlaySpec.Button)
+                .background(if (on) TableTokens.FoilBright else ink.copy(alpha = OverlaySpec.BUTTON_FILL), CircleShape)
+                .border(1.dp, ink.copy(alpha = if (on) 0f else OverlaySpec.BUTTON_LINE), CircleShape)
+                .clickable(role = Role.Button, onClick = onClick)
+                .semantics { contentDescription = label },
+        contentAlignment = Alignment.Center,
+    ) {
+        Icon(
+            imageVector = icon,
+            contentDescription = null,
+            modifier = Modifier.size(OverlaySpec.Glyph),
+            tint = if (on) TableTokens.WildcardInk else ink,
+        )
+    }
+}
+
+/** Under the resting card: the hint (`.tapnote`) on the front, "Back to today" (`.backto`) on a year face. */
+@Composable
+private fun UnderCard(
+    year: Int?,
+    visible: Boolean,
+    onBackToToday: () -> Unit,
+) {
+    val fade = tween<Float>(OverlaySpec.NOTE_FADE_MILLIS)
+    AnimatedVisibility(
+        visible = visible && year == null,
+        enter = fadeIn(fade),
+        exit = fadeOut(fade),
+        modifier = Modifier.offset(OverlaySpec.RestLeft, OverlaySpec.NoteTop).width(BigCardSize.Width),
+    ) {
+        Text(
+            text = stringResource(R.string.overlay_tap_year),
+            style =
+                TextStyle(
+                    fontFamily = TableTokens.CardFont,
+                    fontWeight = FontWeight.Bold,
+                    fontSize = 11.sp,
+                    lineHeight = 15.4.sp,
+                ),
+            color = MaterialTheme.colorScheme.onSurfaceVariant,
+            textAlign = TextAlign.Center,
+        )
+    }
+    AnimatedVisibility(
+        visible = visible && year != null,
+        enter = fadeIn(fade),
+        exit = fadeOut(fade),
+        modifier =
+            Modifier
+                .offset(OverlaySpec.BackLeft, OverlaySpec.BackTop)
+                .semantics { traversalIndex = OverlaySpec.BACK_ORDER },
+    ) {
+        BackToToday(onBackToToday)
+    }
+}
+
+@Composable
+private fun BackToToday(onClick: () -> Unit) {
+    val shape = RoundedCornerShape(OverlaySpec.BackHeight / 2)
+    val amber = MaterialTheme.colorScheme.tertiary
+    Row(
+        modifier =
+            Modifier
+                .size(OverlaySpec.BackWidth, OverlaySpec.BackHeight)
+                .background(MaterialTheme.colorScheme.background.copy(alpha = OverlaySpec.BACK_FILL), shape)
+                .border(1.dp, amber.copy(alpha = OverlaySpec.BACK_LINE), shape)
+                .clickable(role = Role.Button, onClick = onClick),
+        horizontalArrangement = Arrangement.spacedBy(7.dp, Alignment.CenterHorizontally),
+        verticalAlignment = Alignment.CenterVertically,
+    ) {
+        Icon(TurnIcon, contentDescription = null, modifier = Modifier.size(OverlaySpec.BackGlyph), tint = amber)
+        Text(
+            text = stringResource(R.string.overlay_back_to_today),
+            style = TextStyle(fontFamily = TableTokens.CardFont, fontWeight = FontWeight.Black, fontSize = 12.sp),
+            color = amber,
+        )
+    }
+}
+
+/** While a live athlete loads, or when it could not be: a spinner or a note, and the close button. */
+@Composable
+private fun Waiting(
+    failed: Boolean,
+    onClose: () -> Unit,
+) {
+    Box(Modifier.fillMaxSize().windowInsetsPadding(WindowInsets.systemBars)) {
+        Row(Modifier.padding(start = OverlaySpec.BarSide, top = OverlaySpec.BarTop)) {
+            RoundButton(CloseIcon, stringResource(R.string.overlay_close), on = false, onClick = onClose)
+        }
+        if (failed) {
+            Text(
+                text = stringResource(R.string.overlay_failed),
+                modifier = Modifier.align(Alignment.Center).padding(24.dp),
+                style = MaterialTheme.typography.titleMedium,
+                color = MaterialTheme.colorScheme.onBackground,
+                textAlign = TextAlign.Center,
+            )
+        } else {
+            val label = stringResource(R.string.overlay_loading)
+            CircularProgressIndicator(
+                modifier = Modifier.align(Alignment.Center).semantics { contentDescription = label },
+                color = MaterialTheme.colorScheme.tertiary,
+            )
+        }
+    }
+}
+
+/** "Name is back on the table" (`.toast.t7`), shortly after the card has landed. */
+@Composable
+private fun LandedToast(
+    name: String?,
+    onDone: () -> Unit,
+) {
+    var shown by remember(name) { mutableStateOf(false) }
+    val done by rememberUpdatedState(onDone)
+    LaunchedEffect(name) {
+        if (name == null) return@LaunchedEffect
+        delay(OverlaySpec.TOAST_DELAY_MILLIS)
+        shown = true
+        delay(OverlaySpec.TOAST_MILLIS)
+        done()
+    }
+    if (name == null || !shown) return
+    val colors = MaterialTheme.colorScheme
+    val shape = RoundedCornerShape(22.dp)
+    Box(
+        Modifier.fillMaxSize().windowInsetsPadding(WindowInsets.systemBars),
+        contentAlignment = Alignment.BottomCenter,
+    ) {
+        Text(
+            text = stringResource(R.string.overlay_back_on_table, name),
+            modifier =
+                Modifier
+                    .padding(bottom = OverlaySpec.ToastBottom)
+                    .background(colors.background.copy(alpha = OverlaySpec.TOAST_FILL), shape)
+                    .border(1.dp, colors.tertiary.copy(alpha = OverlaySpec.TOAST_LINE), shape)
+                    .padding(horizontal = 16.dp, vertical = 9.dp),
+            style = TextStyle(fontFamily = TableTokens.CardFont, fontWeight = FontWeight.Black, fontSize = 12.5.sp),
+            color = colors.onBackground,
+            textAlign = TextAlign.Center,
+        )
+    }
+}
+
+private fun icon(block: ImageVector.Builder.() -> ImageVector.Builder): ImageVector =
+    ImageVector
+        .Builder(defaultWidth = 24.dp, defaultHeight = 24.dp, viewportWidth = 24f, viewportHeight = 24f)
+        .block()
+        .build()
+
+private fun path(data: String) = PathParser().parsePathString(data).toNodes()
+
+private val CloseIcon: ImageVector by lazy {
+    icon {
+        addPath(
+            path("M6 6l12 12M18 6 6 18"),
+            stroke = SolidColor(Color.Black),
+            strokeLineWidth = 2.4f,
+            strokeLineCap = StrokeCap.Round,
+        )
+    }
+}
+
+private val PinIcon: ImageVector by lazy {
+    icon { addPath(path("M9 3h6l-1 6 3 3v2h-4v6l-1 1-1-1v-6H7v-2l3-3z"), fill = SolidColor(Color.Black)) }
+}
+
+private val ShareIcon: ImageVector by lazy {
+    icon {
+        addPath(
+            // The three dots of `.cbar`'s share glyph.
+            path(
+                "M8.6 12a2.6 2.6 0 1 1-5.2 0a2.6 2.6 0 1 1 5.2 0z" +
+                    "M20.6 6a2.6 2.6 0 1 1-5.2 0a2.6 2.6 0 1 1 5.2 0z" +
+                    "M20.6 18a2.6 2.6 0 1 1-5.2 0a2.6 2.6 0 1 1 5.2 0z",
+            ),
+            fill = SolidColor(Color.Black),
+        )
+        addPath(path("M8 11l8-4M8 13l8 4"), stroke = SolidColor(Color.Black), strokeLineWidth = 1.8f)
+    }
+}
+
+/** `.backto`'s two turning arrows. */
+private val TurnIcon: ImageVector by lazy {
+    icon {
+        addPath(
+            path("M4 12a8 8 0 0 1 14-5.3M20 12a8 8 0 0 1-14 5.3M18 3v4h-4M6 21v-4h4"),
+            stroke = SolidColor(Color.Black),
+            strokeLineWidth = 2.2f,
+            strokeLineCap = StrokeCap.Round,
+        )
+    }
+}
