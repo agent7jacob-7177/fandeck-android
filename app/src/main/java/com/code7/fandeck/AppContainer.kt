@@ -11,6 +11,7 @@ import com.code7.fandeck.data.feed.BlueskyFeed
 import com.code7.fandeck.data.feed.YouTubeFeed
 import com.code7.fandeck.data.settings.SettingsRepository
 import com.code7.fandeck.data.user.FanDeckDatabase
+import com.code7.fandeck.data.user.InterestRepository
 import com.code7.fandeck.data.user.UserRepository
 import com.code7.fandeck.data.wikidata.CommonsApi
 import com.code7.fandeck.data.wikidata.WikidataApi
@@ -58,6 +59,10 @@ class AppContainer(
     val database: FanDeckDatabase by lazy { FanDeckDatabase.create(context) }
 
     val userRepository: UserRepository by lazy { UserRepository(database.userDao()) }
+
+    val interestRepository: InterestRepository by lazy {
+        InterestRepository(database.interestDao(), io = Dispatchers.IO)
+    }
 
     val settingsRepository: SettingsRepository by lazy {
         SettingsRepository(context.applicationContext.settingsDataStore)

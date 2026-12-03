@@ -1,0 +1,204 @@
+package com.code7.fandeck.ui.navigation
+
+import android.content.Context
+import android.os.Looper
+import androidx.compose.runtime.CompositionLocalProvider
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.setValue
+import androidx.compose.ui.platform.LocalInspectionMode
+import androidx.compose.ui.test.hasClickAction
+import androidx.compose.ui.test.hasContentDescription
+import androidx.compose.ui.test.hasSetTextAction
+import androidx.compose.ui.test.hasText
+import androidx.compose.ui.test.junit4.v2.createComposeRule
+import androidx.compose.ui.test.performClick
+import androidx.compose.ui.test.performTextInput
+import androidx.lifecycle.viewmodel.initializer
+import androidx.lifecycle.viewmodel.viewModelFactory
+import androidx.room.Room
+import androidx.test.core.app.ApplicationProvider
+import com.code7.fandeck.data.user.FanDeckDatabase
+import com.code7.fandeck.data.user.InterestRepository
+import com.code7.fandeck.data.user.UserRepository
+import com.code7.fandeck.domain.table.Dealer
+import com.code7.fandeck.ui.RepositoryHarness
+import com.code7.fandeck.ui.card.CardOverlayUiState
+import com.code7.fandeck.ui.card.CardOverlayViewModel
+import com.code7.fandeck.ui.search.SearchViewModel
+import com.code7.fandeck.ui.table.TableUiState
+import com.code7.fandeck.ui.table.TableViewModel
+import com.code7.fandeck.ui.theme.FanDeckTheme
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.ExperimentalCoroutinesApi
+import kotlinx.coroutines.flow.MutableStateFlow
+import kotlinx.coroutines.runBlocking
+import kotlinx.coroutines.test.UnconfinedTestDispatcher
+import org.junit.After
+import org.junit.Assert.assertEquals
+import org.junit.Before
+import org.junit.Rule
+import org.junit.Test
+import org.junit.runner.RunWith
+import org.robolectric.RobolectricTestRunner
+import org.robolectric.Shadows.shadowOf
+import org.robolectric.annotation.Config
+import java.time.Duration
+import java.util.Random
+
+/** The real nav host over the fixture pack and recorded responses. Nothing uses the network. */
+@OptIn(ExperimentalCoroutinesApi::class)
+@RunWith(RobolectricTestRunner::class)
+@Config(sdk = [35], qualifiers = "w411dp-h891dp")
+class NavHostTest {
+    @get:Rule
+    val rule = createComposeRule()
+
+    private val context = ApplicationProvider.getApplicationContext<Context>()
+    private val harness = RepositoryHarness(UnconfinedTestDispatcher())
+    private val db =
+        Room.inMemoryDatabaseBuilder(context, FanDeckDatabase::class.java).allowMainThreadQueries().build()
+    private val user = UserRepository(db.userDao())
+    private val interests = InterestRepository(db.interestDao(), io = Dispatchers.IO)
+    private val ready = MutableStateFlow(true)
+    private var linked by mutableStateOf<String?>(null)
+    private lateinit var table: TableViewModel
+    private lateinit var overlay: CardOverlayViewModel
+
+    @Before
+    fun setUp() {
+        runBlocking { harness.content.load() }
+    }
+
+    @After
+    fun tearDown() {
+        db.close()
+        harness.close()
+    }
+
+    private fun show(link: String? = null) {
+        linked = link
+        val factories =
+            NavFactories(
+                table =
+                    viewModelFactory {
+                        initializer {
+                            TableViewModel(
+                                harness.content,
+                                user,
+                                interests,
+                                Dealer(Random(1)),
+                                ready,
+                                random = Random(2),
+                            ).also { table = it }
+                        }
+                    },
+                overlay =
+                    viewModelFactory {
+                        initializer {
+                            CardOverlayViewModel(
+                                loadAthlete = { harness.repository.athlete(it).getOrNull() },
+                                sport = harness.content::sport,
+                                user = user,
+                                interests = interests,
+                            ).also { overlay = it }
+                        }
+                    },
+                search =
+                    viewModelFactory {
+                        initializer { SearchViewModel(harness.repository, ready, harness.content) }
+                    },
+            )
+        rule.setContent {
+            CompositionLocalProvider(LocalInspectionMode provides true) {
+                FanDeckTheme(darkTheme = true) {
+                    FanDeckNavHost(linkedCardId = linked, onLinkHandled = { linked = null }, factories = factories)
+                }
+            }
+        }
+    }
+
+    /** Idles compose and the main looper (search debounces on it) until [condition] holds. */
+    private fun waitFor(condition: () -> Boolean) {
+        repeat(500) {
+            shadowOf(Looper.getMainLooper()).idleFor(Duration.ofMillis(20))
+            rule.waitForIdle()
+            if (condition()) return
+            Thread.sleep(10)
+        }
+        check(condition()) { "condition not reached" }
+    }
+
+    private fun count(matcher: androidx.compose.ui.test.SemanticsMatcher) =
+        rule.onAllNodes(matcher).fetchSemanticsNodes().size
+
+    private fun cards() = (table.state.value as? TableUiState.Dealt)?.cards.orEmpty()
+
+    private fun card(name: String) = hasContentDescription(name, substring = true) and hasClickAction()
+
+    private fun openId() = (overlay.state.value as? CardOverlayUiState.Open)?.athlete?.id
+
+    private fun waitForLifted(id: String) {
+        waitFor { openId() == id && count(hasText("Tap a year to turn the card to it")) > 0 }
+    }
+
+    private fun close() {
+        rule.onNode(hasContentDescription("Close card")).performClick()
+        waitFor { overlay.state.value == CardOverlayUiState.Closed }
+    }
+
+    @Test
+    fun searchOpenCloseLeavesTheCardOnTheTable() {
+        show()
+        waitFor { cards().size == 3 }
+        rule.onNode(hasContentDescription("Search athletes")).performClick()
+        rule.onNode(hasSetTextAction()).performTextInput("messi")
+        // The table has left the screen and the one Messi card is the search result.
+        waitFor { count(card("Sunil Chhetri")) == 0 && count(card("Lionel Messi")) == 1 }
+        rule.onNode(card("Lionel Messi")).performClick()
+
+        waitForLifted("Q615")
+        close()
+
+        assertEquals(1, cards().single { it.athlete.id == "Q615" }.landings)
+        rule.onNode(card("Lionel Messi")).assertExists()
+        rule.onNode(hasSetTextAction()).assertDoesNotExist()
+    }
+
+    @Test
+    fun aLinkOpensTheTableWithThatCardLiftedAndClosingPutsItDown() {
+        show(link = "Q36159")
+        waitForLifted("Q36159")
+        assertEquals(null, linked)
+
+        close()
+
+        waitFor { cards().any { it.athlete.id == "Q36159" } }
+        rule.onNode(card("LeBron James")).assertExists()
+    }
+
+    @Test
+    fun aLinkReplacesTheCardThatIsUp() {
+        show()
+        waitFor { cards().size == 3 }
+        rule.onNode(card("Sunil Chhetri")).performClick()
+        waitForLifted("Q561004")
+
+        rule.runOnIdle { linked = "Q36159" }
+
+        waitForLifted("Q36159")
+        assertEquals(1, cards().single { it.athlete.id == "Q561004" }.landings)
+    }
+
+    @Test
+    fun aLinkedCardClosedBeforeTheDealStillLandsOnTheTable() {
+        ready.value = false
+        show(link = "Q36159")
+        waitForLifted("Q36159")
+        close()
+
+        ready.value = true
+
+        waitFor { cards().any { it.athlete.id == "Q36159" } }
+    }
+}
