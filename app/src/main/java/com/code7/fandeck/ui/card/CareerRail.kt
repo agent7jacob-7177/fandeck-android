@@ -70,13 +70,11 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.em
 import androidx.compose.ui.unit.sp
 import com.code7.fandeck.R
-import com.code7.fandeck.data.model.TeamKind
 import com.code7.fandeck.domain.RailRow
+import com.code7.fandeck.domain.RailRowType
 import com.code7.fandeck.ui.theme.FanDeckTheme
 import com.code7.fandeck.ui.theme.TableTokens
 import com.code7.fandeck.ui.theme.rememberReduceMotion
-
-private val JoinCount = Regex(""" \+\d+$""")
 
 private val LineX = 37.dp
 private val TitleSize = 9.5.sp
@@ -95,8 +93,6 @@ internal object RailSpec {
     const val LINE_GREEN_STOP = 0.4f
     const val LINE_END_ALPHA = 0.2f
 
-    // The suffixes `railRows` puts on a label; the rail styles them apart from the team name.
-    const val LOAN_SUFFIX = " (loan)"
     const val STAR_VIEWPORT = 24f
 }
 
@@ -179,10 +175,10 @@ private fun RailItem(
         animationSpec = if (reduceMotion) snap() else tween(RailSpec.SELECT_MILLIS, easing = EaseOut),
         label = "railPill",
     )
-    // A senior team row carries the team's label; otherwise a year with awards is an award row.
-    val senior = row.teamKind == TeamKind.CLUB || row.teamKind == TeamKind.NATIONAL
-    val born = row.label.startsWith("Born · ")
-    val awardRow = !senior && !born && row.awardCount > 0
+
+    val isAward = row.type == RailRowType.AWARD
+    val isBorn = row.type == RailRowType.BIRTH
+    val isYouth = row.type == RailRowType.YOUTH
 
     Row(
         modifier =
@@ -207,15 +203,15 @@ private fun RailItem(
             style = monoStyle(TextSize),
         )
         Box(modifier = Modifier.width(14.dp), contentAlignment = Alignment.CenterStart) {
-            if (awardRow) {
+            if (isAward) {
                 Star(if (selected) colors.onTertiary else colors.tertiary, Modifier.size(12.dp))
             } else {
-                Dot(row.teamKind, born)
+                Dot(row.type, isBorn, isYouth)
             }
         }
         Column(modifier = Modifier.weight(1f)) {
-            Label(row, selected, awardRow)
-            if (!awardRow && row.awardCount > 0) {
+            Label(row, selected, isAward)
+            if (!isAward && row.awardCount > 0) {
                 StarCount(row.awardCount, if (selected) colors.onTertiary else colors.tertiary)
             }
         }
@@ -243,17 +239,28 @@ private fun Label(
             awardRow -> colors.onTertiaryContainer
             else -> colors.onSurface
         }
-    val name = row.label.removeSuffix(RailSpec.LOAN_SUFFIX)
-    val count = JoinCount.find(name)?.value.orEmpty()
-    val tag = monoStyle(TagSize).toSpanStyle()
     val loan = stringResource(R.string.rail_loan)
+    val baseLabel = railLabelText(row)
+    val extraCount = if (row.extraTeams > 0) stringResource(R.string.rail_extra_teams_suffix, row.extraTeams) else ""
+    val hasLoanSuffix = row.loan
+
     val text: AnnotatedString =
         buildAnnotatedString {
-            append(name.removeSuffix(count))
-            withStyle(tag.copy(color = if (selected) colors.onTertiary else colors.tertiary)) { append(count) }
-            if (row.loan) {
+            append(baseLabel)
+            if (extraCount.isNotEmpty()) {
+                withStyle(
+                    monoStyle(TagSize).copy(color = if (selected) colors.onTertiary else colors.tertiary).toSpanStyle(),
+                ) {
+                    append(extraCount)
+                }
+            }
+            if (row.loan && hasLoanSuffix) {
                 append(" ")
-                withStyle(tag.copy(color = if (selected) colors.onTertiary else colors.primary)) { append(loan) }
+                withStyle(
+                    monoStyle(TagSize).copy(color = if (selected) colors.onTertiary else colors.primary).toSpanStyle(),
+                ) {
+                    append(loan)
+                }
             }
         }
     Text(
@@ -265,17 +272,21 @@ private fun Label(
     )
 }
 
-/** The year's dot: filled for national and youth teams, a ring otherwise. */
+/**
+ * The year's dot: filled for national and youth teams, a ring otherwise.
+ * Birth rows get a solid dot with onSurface color.
+ */
 @Composable
 private fun Dot(
-    kind: TeamKind?,
-    born: Boolean,
+    type: RailRowType,
+    isBorn: Boolean,
+    isYouth: Boolean,
 ) {
     val colors = MaterialTheme.colorScheme
-    val filled = !born && (kind == TeamKind.NATIONAL || kind == TeamKind.YOUTH)
+    val filled = !isBorn && (type == RailRowType.NATIONAL || isYouth)
     val ring =
         when {
-            born -> colors.onSurface
+            isBorn -> colors.onSurface
             filled -> colors.onPrimaryContainer
             else -> colors.primary
         }
@@ -352,3 +363,24 @@ private fun sansStyle(size: TextUnit) =
 
 private fun monoStyle(size: TextUnit) =
     TextStyle(fontFamily = FontFamily.Monospace, fontWeight = FontWeight.Bold, fontSize = size)
+
+/** The row's text: the UI adds "Born", "Left" and the award count so they can be translated. */
+@Composable
+private fun railLabelText(row: RailRow): String =
+    when {
+        row.type == RailRowType.BIRTH -> {
+            stringResource(R.string.rail_born_prefix) + row.label
+        }
+
+        row.type == RailRowType.LEFT -> {
+            stringResource(R.string.rail_left_prefix) + row.label
+        }
+
+        row.type == RailRowType.AWARD && row.awardCount > 1 -> {
+            pluralStringResource(R.plurals.rail_award_count, row.awardCount, row.awardCount)
+        }
+
+        else -> {
+            row.label
+        }
+    }
