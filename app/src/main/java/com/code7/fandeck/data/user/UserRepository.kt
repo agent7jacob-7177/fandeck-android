@@ -52,6 +52,7 @@ class UserRepository(
 
     /**
      * Pins the athlete, or changes [notify] on an existing pin.
+     * Turning [notify] on clears the saved snapshot, so the next stats check only saves a new one.
      * Returns false when [MAX_PINS] other athletes are already pinned.
      */
     suspend fun pin(

@@ -16,10 +16,14 @@ import com.code7.fandeck.data.wikidata.CommonsApi
 import com.code7.fandeck.data.wikidata.WikidataApi
 import com.code7.fandeck.data.wikidata.WikimediaClient
 import com.code7.fandeck.data.wikidata.WikipediaApi
+import com.code7.fandeck.work.PinnedStatsSchedule
 import io.ktor.client.engine.okhttp.OkHttp
+import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.SupervisorJob
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
+import kotlinx.coroutines.launch
 import kotlinx.serialization.json.Json
 import java.io.File
 
@@ -29,6 +33,7 @@ private val Context.settingsDataStore: DataStore<Preferences> by preferencesData
 class AppContainer(
     private val context: Context,
 ) {
+    private val scope = CoroutineScope(SupervisorJob() + Dispatchers.IO)
     private val _ready = MutableStateFlow(false)
 
     /** True once the bundled index and packs are loaded. */
@@ -93,7 +98,15 @@ class AppContainer(
 
     /** Loads the bundled content, then marks the container ready (also when nothing could be loaded). */
     suspend fun start() {
+        schedulePinnedStats()
         contentRepository.load()
         _ready.value = true
+    }
+
+    /** Keeps the daily stats check scheduled exactly while a pin has alerts on. */
+    private fun schedulePinnedStats() {
+        // Null where WorkManager is not initialised (JVM tests); the database is then left unopened.
+        val workManager = PinnedStatsSchedule.workManagerOrNull(context) ?: return
+        scope.launch { PinnedStatsSchedule.follow(userRepository.pins, workManager) }
     }
 }
