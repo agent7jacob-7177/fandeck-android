@@ -29,7 +29,7 @@ FIX = ROOT / "app/src/test/resources/fixtures"
 def _quotes_support_claims(request, monkeypatch):
     """Most tests are about extraction; the support check is stubbed unless a test opts out."""
     if "real_support_check" not in request.keywords:
-        monkeypatch.setattr(df, "_supported", lambda text, quote, date=None: True)
+        monkeypatch.setattr(df, "_supported", lambda text, quote, date=None, name=None: True)
 
 def _load_athlete(qid: str) -> dict:
     """Load an athlete JSON from the athletes directory."""
@@ -506,7 +506,7 @@ def test_unsupported_claims_are_dropped():
         ],
         "events": [],
     })
-    answers = iter([extraction, "NO", "YES"])
+    answers = iter([extraction, '{"supported": false}', "YES"])
     with patch("draft_facts._llm_call", side_effect=lambda prompt: next(answers)):
         result = df.draft_for_athlete(athlete, article)
     assert [f["text"] for f in result["facts"]] == ["She scored 10 goals."]

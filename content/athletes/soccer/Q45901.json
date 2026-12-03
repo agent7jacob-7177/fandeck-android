@@ -214,8 +214,44 @@
       "year": "2025"
     }
   ],
-  "facts": [],
-  "events": [],
+  "facts": [
+    {
+      "text": "Thierry Henry is widely regarded as one of the greatest players in Premier League history.",
+      "source_url": "https://en.wikipedia.org/wiki/Thierry_Henry"
+    },
+    {
+      "text": "Henry was Arsenal's all-time leading scorer with 228 goals.",
+      "source_url": "https://en.wikipedia.org/wiki/Thierry_Henry"
+    },
+    {
+      "text": "He was a key part of Barcelona's historic treble win in the 2008–09 season.",
+      "source_url": "https://en.wikipedia.org/wiki/Thierry_Henry"
+    },
+    {
+      "text": "Henry became France's record goalscorer in 2007, a record he held until 2022.",
+      "source_url": "https://en.wikipedia.org/wiki/Thierry_Henry"
+    }
+  ],
+  "events": [
+    {
+      "date": "1999-08-03",
+      "kind": "other",
+      "text": "Henry transferred from Juventus to Arsenal for an estimated fee of £11 million.",
+      "source_url": "https://en.wikipedia.org/wiki/Thierry_Henry"
+    },
+    {
+      "date": "2005-10-17",
+      "kind": "milestone",
+      "text": "Henry became Arsenal's all-time top goalscorer, breaking Ian Wright's record.",
+      "source_url": "https://en.wikipedia.org/wiki/Thierry_Henry"
+    },
+    {
+      "date": "2007-06-25",
+      "kind": "other",
+      "text": "Henry was transferred to Barcelona for €24 million.",
+      "source_url": "https://en.wikipedia.org/wiki/Thierry_Henry"
+    }
+  ],
   "links": {
     "wikipedia": "https://en.wikipedia.org/wiki/Thierry_Henry",
     "x": "ThierryHenry",
@@ -229,6 +265,55 @@
   ],
   "review": {
     "status": "draft",
-    "flags": []
+    "flags": [],
+    "evidence": [
+      {
+        "type": "fact",
+        "text": "Thierry Henry is widely regarded as one of the greatest players in Premier League history.",
+        "quote": "Widely regarded as one of the greatest players in Premier League history"
+      },
+      {
+        "type": "fact",
+        "text": "Henry was Arsenal's all-time leading scorer with 228 goals.",
+        "quote": "Arsenal's all-time leading scorer with 228 goals"
+      },
+      {
+        "type": "fact",
+        "text": "He was a key part of Barcelona's historic treble win in the 2008–09 season.",
+        "quote": "In 2008–09, he was a key part of the club's historic treble when they won La Liga, the Copa del Rey, and UEFA Champions League"
+      },
+      {
+        "type": "fact",
+        "text": "Henry became France's record goalscorer in 2007, a record he held until 2022.",
+        "quote": "In 2007, he became his country's record goalscorer, a record he held until 2022"
+      },
+      {
+        "type": "event",
+        "text": "Thierry Henry made his professional debut for Monaco against Nice.",
+        "quote": "made his professional debut on 31 August 1994, in a 2–0 loss against Nice",
+        "rejected": true
+      },
+      {
+        "type": "event",
+        "text": "Henry transferred from Juventus to Arsenal for an estimated fee of £11 million.",
+        "quote": "Henry transferred from Juventus on 3 August 1999 to Arsenal for an estimated fee of £11 million"
+      },
+      {
+        "type": "event",
+        "text": "Henry became Arsenal's all-time top goalscorer, breaking Ian Wright's record.",
+        "quote": "On 17 October 2005, Henry became the club's top goalscorer of all time; two goals against Sparta Prague in the Champions League meant he broke Ian Wright's record of 185 goals"
+      },
+      {
+        "type": "event",
+        "text": "Henry was transferred to Barcelona for €24 million.",
+        "quote": "On 25 June 2007, in an unexpected turn of events, Henry was transferred to Barcelona for €24 million"
+      },
+      {
+        "type": "event",
+        "text": "Henry announced his retirement as a player.",
+        "quote": "On 16 December, he announced his retirement as a player and stated that he would begin working for Sky Sports as a pundit",
+        "rejected": true
+      }
+    ]
   }
 }

@@ -127,8 +127,30 @@
       "year": "2014"
     }
   ],
-  "facts": [],
-  "events": [],
+  "facts": [
+    {
+      "text": "De Bruyne joined Manchester City in 2015 for a then-club record fee of £54 million.",
+      "source_url": "https://en.wikipedia.org/wiki/Kevin_De_Bruyne"
+    },
+    {
+      "text": "He has won six Premier League titles and the UEFA Champions League with Manchester City.",
+      "source_url": "https://en.wikipedia.org/wiki/Kevin_De_Bruyne"
+    }
+  ],
+  "events": [
+    {
+      "date": "2015-08-30",
+      "kind": "milestone",
+      "text": "Manchester City announced the arrival of De Bruyne on a six-year contract for a reported club-record fee.",
+      "source_url": "https://en.wikipedia.org/wiki/Kevin_De_Bruyne"
+    },
+    {
+      "date": "2025-06-12",
+      "kind": "other",
+      "text": "Serie A club Napoli announced the signing of De Bruyne on a free transfer.",
+      "source_url": "https://en.wikipedia.org/wiki/Kevin_De_Bruyne"
+    }
+  ],
   "links": {
     "wikipedia": "https://en.wikipedia.org/wiki/Kevin_De_Bruyne",
     "x": "KevinDeBruyne",
@@ -142,6 +164,60 @@
   ],
   "review": {
     "status": "draft",
-    "flags": []
+    "flags": [
+      "fewer_than_3_facts"
+    ],
+    "evidence": [
+      {
+        "type": "fact",
+        "text": "Kevin De Bruyne is a Belgian professional footballer who plays as an attacking midfielder for Napoli and the Belgium national team.",
+        "quote": "Kevin De Bruyne ... is a Belgian professional footballer who plays as an attacking midfielder for Serie A club Napoli and the Belgium national team.",
+        "rejected": true
+      },
+      {
+        "type": "fact",
+        "text": "De Bruyne joined Manchester City in 2015 for a then-club record fee of £54 million.",
+        "quote": "In the summer of 2015, De Bruyne joined Manchester City for a then-club record £54 million."
+      },
+      {
+        "type": "fact",
+        "text": "He has won six Premier League titles and the UEFA Champions League with Manchester City.",
+        "quote": "Making 422 appearances for the club, he won the UEFA Champions League, six Premier League titles, five League Cups, and two FA Cups."
+      },
+      {
+        "type": "fact",
+        "text": "De Bruyne scored in a 5–1 victory over New Zealand in the 2026 World Cup, becoming the oldest Belgian player to score at a World Cup.",
+        "quote": "On 26 June, he scored in a 5–1 victory over New Zealand, becoming the oldest Belgian player to score at a World Cup at 34 years and 363 days",
+        "rejected": true
+      },
+      {
+        "type": "event",
+        "text": "Manchester City announced the arrival of De Bruyne on a six-year contract for a reported club-record fee.",
+        "quote": "On 30 August 2015, Manchester City announced the arrival of De Bruyne on a six-year contract, for a reported club-record fee of £55 million (€75 million)"
+      },
+      {
+        "type": "event",
+        "text": "De Bruyne assisted the winning goal in a 1–0 win over Southampton, taking Manchester City's total points tally to 100.",
+        "quote": "On 13 May, on the final day of the season, De Bruyne assisted Gabriel Jesus' winning goal in a 1–0 win over Southampton, which took champions City's total points tally to 100.",
+        "rejected": true
+      },
+      {
+        "type": "event",
+        "text": "De Bruyne registered his 20th league assist, equaling Thierry Henry's record for the most assists in a Premier League season.",
+        "quote": "De Bruyne scored two goals and registered his 20th league assist, which equalled Thierry Henry's record for the most assists in a season",
+        "rejected": true
+      },
+      {
+        "type": "event",
+        "text": "De Bruyne played 36 minutes in the Champions League final before suffering a hamstring injury, as Manchester City completed their continental treble.",
+        "quote": "On 10 June, he played only 36 minutes in his second Champions League final, as he suffered a hamstring injury and was replaced by Phil Foden. However, Manchester City eventually won 1–0 against Inter Milan, which completed their continental treble.",
+        "rejected": true
+      },
+      {
+        "type": "event",
+        "text": "Serie A club Napoli announced the signing of De Bruyne on a free transfer.",
+        "quote": "On 12 June 2025, Serie A club Napoli announced the signing of De Bruyne on a free transfer."
+      }
+    ]
   }
 }

@@ -131,8 +131,32 @@
       "year": "2011"
     }
   ],
-  "facts": [],
-  "events": [],
+  "facts": [
+    {
+      "text": "Abby Wambach scored 184 international goals, ranking second on the all-time list for any gender.",
+      "source_url": "https://en.wikipedia.org/wiki/Abby_Wambach"
+    },
+    {
+      "text": "Wambach won the FIFA Women's World Cup with the U.S. team in 2015.",
+      "source_url": "https://en.wikipedia.org/wiki/Abby_Wambach"
+    },
+    {
+      "text": "She is a six-time winner of the U.S. Soccer Athlete of the Year award.",
+      "source_url": "https://en.wikipedia.org/wiki/Abby_Wambach"
+    },
+    {
+      "text": "Wambach is known for scoring goals using diving headers.",
+      "source_url": "https://en.wikipedia.org/wiki/Abby_Wambach"
+    }
+  ],
+  "events": [
+    {
+      "date": "2009-07-19",
+      "kind": "milestone",
+      "text": "Wambach scored her 100th international goal in a friendly match against Canada in Rochester.",
+      "source_url": "https://en.wikipedia.org/wiki/Abby_Wambach"
+    }
+  ],
   "links": {
     "wikipedia": "https://en.wikipedia.org/wiki/Abby_Wambach",
     "official_site": "http://abbywambach.com",
@@ -147,6 +171,57 @@
   ],
   "review": {
     "status": "draft",
-    "flags": []
+    "flags": [],
+    "evidence": [
+      {
+        "type": "fact",
+        "text": "Abby Wambach scored 184 international goals, ranking second on the all-time list for any gender.",
+        "quote": "With 184 international goals, she ranks second on the all-time list of international goals scored by players of any gender."
+      },
+      {
+        "type": "fact",
+        "text": "Wambach won the FIFA Women's World Cup with the U.S. team in 2015.",
+        "quote": "Wambach competed in four editions of the FIFA Women's World Cup, winning the tournament in 2015."
+      },
+      {
+        "type": "fact",
+        "text": "She is a six-time winner of the U.S. Soccer Athlete of the Year award.",
+        "quote": "Wambach is a six-time winner of the U.S. Soccer Athlete of the Year award"
+      },
+      {
+        "type": "fact",
+        "text": "Wambach is known for scoring goals using diving headers.",
+        "quote": "Wambach is known for scoring goals with diving headers."
+      },
+      {
+        "type": "event",
+        "text": "Wambach played her final international match against China in New Orleans, ending her career.",
+        "quote": "Wambach retired in 2015, playing her last game on December 16 in New Orleans as part of the United States' 10-game Victory Tour following its win at the 2015 FIFA Women's World Cup.",
+        "rejected": true
+      },
+      {
+        "type": "event",
+        "text": "Wambach scored a last-minute equalizer against Brazil in the World Cup quarterfinals, setting a record for the latest goal in a World Cup match.",
+        "quote": "During a quarterfinal match against Brazil at the 2011 FIFA Women's World Cup, Wambach scored a last-minute equalizer goal from a precise cross from Megan Rapinoe... The goal set a record for the latest goal ever scored in a World Cup match",
+        "rejected": true
+      },
+      {
+        "type": "event",
+        "text": "Wambach scored her 100th international goal in a friendly match against Canada in Rochester.",
+        "quote": "Wambach scored her 100th international goal during a friendly match against Canada in her hometown of Rochester on July 19, 2009"
+      },
+      {
+        "type": "event",
+        "text": "Wambach suffered fractures to her tibia and fibula after a collision during an exhibition match against Brazil.",
+        "quote": "On July 16, during an exhibition match against Brazil in California, Wambach collided with Brazilian defender Andréia Rosa... X-rays at a local hospital revealed fractures to her tibia and fibula.",
+        "rejected": true
+      },
+      {
+        "type": "event",
+        "text": "Wambach scored her 184th international goal, becoming the all-time leading international goalscorer for any gender.",
+        "quote": "On August 19, in a match against Costa Rica, Wambach scored her 184th international goal. She would hold the record for most international goals by a player of any gender until Christine Sinclair surpassed her in 2020.",
+        "rejected": true
+      }
+    ]
   }
 }

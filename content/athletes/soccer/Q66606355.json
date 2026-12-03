@@ -153,8 +153,28 @@
       "name": "Kopa Trophy"
     }
   ],
-  "facts": [],
-  "events": [],
+  "facts": [
+    {
+      "text": "Pedri is a Spanish professional footballer who plays as a midfielder for Barcelona and the Spain national team.",
+      "source_url": "https://en.wikipedia.org/wiki/Pedri"
+    },
+    {
+      "text": "Pedri was rejected by Real Madrid in 2018 after a trial where he was told he was not at their level.",
+      "source_url": "https://en.wikipedia.org/wiki/Pedri"
+    },
+    {
+      "text": "Pedri won the Golden Boy and Kopa Trophy in 2021, recognizing him as one of the best young players in the world.",
+      "source_url": "https://en.wikipedia.org/wiki/Pedri"
+    }
+  ],
+  "events": [
+    {
+      "date": "2019-08-18",
+      "kind": "debut",
+      "text": "Pedri made his professional debut for Las Palmas in a 1-0 loss against Huesca.",
+      "source_url": "https://en.wikipedia.org/wiki/Pedri"
+    }
+  ],
   "links": {
     "wikipedia": "https://en.wikipedia.org/wiki/Pedri",
     "official_site": "https://pedrigonzalez8.com",
@@ -169,6 +189,58 @@
   ],
   "review": {
     "status": "draft",
-    "flags": []
+    "flags": [],
+    "evidence": [
+      {
+        "type": "fact",
+        "text": "Pedri is a Spanish professional footballer who plays as a midfielder for Barcelona and the Spain national team.",
+        "quote": "Pedro González López (born 25 November 2002), more commonly known as Pedri, is a Spanish professional footballer who plays as a midfielder for La Liga club Barcelona and the Spain national team."
+      },
+      {
+        "type": "fact",
+        "text": "Pedri was rejected by Real Madrid in 2018 after a trial where he was told he was not at their level.",
+        "quote": "Pedri was rejected by Real Madrid after a trial in 2018, where he was told he was not at their level."
+      },
+      {
+        "type": "fact",
+        "text": "Pedri won the Golden Boy and Kopa Trophy in 2021, recognizing him as one of the best young players in the world.",
+        "quote": "he also won the Golden Boy and Kopa Trophy in 2021, presented to the best young player in the world."
+      },
+      {
+        "type": "fact",
+        "text": "Pedri helped Spain win the 2026 FIFA World Cup, defeating Argentina in the final.",
+        "quote": "At the 2026 World Cup, he helped Spain win their second world title.",
+        "rejected": true
+      },
+      {
+        "type": "event",
+        "text": "Pedri made his professional debut for Las Palmas in a 1-0 loss against Huesca.",
+        "quote": "Pedri made his professional debut on 18 August 2019, aged only 16, by starting in a 1–0 home loss against Huesca in the Segunda División."
+      },
+      {
+        "type": "event",
+        "text": "Pedri became the youngest player ever to represent Spain at the European Championships.",
+        "quote": "On 14 June, he became the youngest player ever to represent Spain at the European Championships, when he started in the 0–0 draw against Sweden at the age of 18 years, 6 months, and 18 days",
+        "rejected": true
+      },
+      {
+        "type": "event",
+        "text": "Pedri won the Golden Boy award for being the best player in European football under the age of 21.",
+        "quote": "On 22 November, Pedri won the Golden Boy award presented by Tuttosport for being the best player in European football under the age of 21.",
+        "rejected": true
+      },
+      {
+        "type": "event",
+        "text": "Pedri suffered a hamstring injury during the Europa League quarter-final against Frankfurt.",
+        "quote": "Later that year, on 14 April, Pedri picked up a hamstring injury during Barcelona's second legged quarter-final Europa League clash with Frankfurt",
+        "rejected": true
+      },
+      {
+        "type": "event",
+        "text": "Pedri came on as a substitute in the 2026 World Cup final as Spain defeated Argentina to win the title.",
+        "quote": "Pedri later came on as a substitute in the final, as Spain defeated Argentina 1–0 after extra time to win the title.",
+        "rejected": true
+      }
+    ]
   }
 }

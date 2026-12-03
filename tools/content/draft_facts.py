@@ -64,16 +64,19 @@ def _llm_call(prompt: str) -> str:
 
 
 VERIFY_PROMPT = (
-    "Claim: {text}\nQuote: {quote}\n\n"
-    "Is every detail of the claim (who, what, numbers, and the date {date}) stated in the quote itself, "
-    "without outside knowledge? Answer only YES or NO."
+    "The quote comes from the Wikipedia article about {name}; \"he\", \"she\" or a surname in it refer to {name}.\n"
+    "Claim: {text}\nQuote: {quote}\nDate given for the claim: {date}\n\n"
+    "Does the quote alone state everything in the claim (what happened, any numbers, and the date if one is given)? "
+    "Ignore wording differences. Return JSON: {{\"supported\": true}} or {{\"supported\": false}}."
 )
+_VERDICT = re.compile(r"\b(true|false|yes|no)\b", re.IGNORECASE)
 
 
-def _supported(text: str, quote: str, date: str | None = None) -> bool:
+def _supported(text: str, quote: str, date: str | None = None, name: str = "the athlete") -> bool:
     """Second pass: the local model must confirm the quote alone supports the claim."""
-    answer = _llm_call(VERIFY_PROMPT.format(text=text, quote=quote, date=date or "(none)"))
-    return answer.strip().upper().startswith("YES")
+    answer = _llm_call(VERIFY_PROMPT.format(name=name, text=text, quote=quote, date=date or "(none)"))
+    match = _VERDICT.search(answer)
+    return bool(match) and match.group(1).lower() in ("true", "yes")
 
 
 def _year_in_quote(date: str, quote: str) -> bool:
@@ -185,7 +188,7 @@ def draft_for_athlete(athlete: dict, article: str) -> dict:
         facts, events = [], []
     for fact in facts:
         quote = fact.get("quote", "")
-        if quote and _quote_matches(quote, article) and _supported(fact.get("text", ""), quote):
+        if quote and _quote_matches(quote, article) and _supported(fact.get("text", ""), quote, name=athlete.get("name") or "the athlete"):
             kept_facts.append({
                 "text": fact["text"],
                 "source_url": source_url,
@@ -204,7 +207,7 @@ def draft_for_athlete(athlete: dict, article: str) -> dict:
             and quote
             and _quote_matches(quote, article)
             and _year_in_quote(date, quote)
-            and _supported(event.get("text", ""), quote, date)
+            and _supported(event.get("text", ""), quote, date, name=athlete.get("name") or "the athlete")
         ):
             event_out = {
                 "date": event.get("date"),

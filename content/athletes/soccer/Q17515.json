@@ -163,8 +163,44 @@
       "year": "1990"
     }
   ],
-  "facts": [],
-  "events": [],
+  "facts": [
+    {
+      "text": "Diego Maradona was an Argentine professional football player and manager widely regarded as one of the greatest players of all time.",
+      "source_url": "https://en.wikipedia.org/wiki/Diego_Maradona"
+    },
+    {
+      "text": "Maradona was named one of the two winners of the FIFA Player of the Century award in 2000, alongside Pelé.",
+      "source_url": "https://en.wikipedia.org/wiki/Diego_Maradona"
+    },
+    {
+      "text": "Maradona captained Argentina to victory at the 1986 World Cup, winning the Golden Ball as the tournament's best player.",
+      "source_url": "https://en.wikipedia.org/wiki/Diego_Maradona"
+    },
+    {
+      "text": "Maradona struggled with drug addiction, receiving a 15-month suspension in 1991 after testing positive for cocaine.",
+      "source_url": "https://en.wikipedia.org/wiki/Diego_Maradona"
+    }
+  ],
+  "events": [
+    {
+      "date": "1976-10-20",
+      "kind": "debut",
+      "text": "Maradona made his professional debut for Argentinos Juniors, becoming the youngest player in the history of the Argentine Primera División.",
+      "source_url": "https://en.wikipedia.org/wiki/Diego_Maradona"
+    },
+    {
+      "date": "1982",
+      "kind": "record",
+      "text": "Maradona transferred to Barcelona for a then-world record fee of £5 million.",
+      "source_url": "https://en.wikipedia.org/wiki/Diego_Maradona"
+    },
+    {
+      "date": "1997",
+      "kind": "retirement",
+      "text": "Maradona retired from professional football while playing for Boca Juniors.",
+      "source_url": "https://en.wikipedia.org/wiki/Diego_Maradona"
+    }
+  ],
   "links": {
     "wikipedia": "https://en.wikipedia.org/wiki/Diego_Maradona",
     "instagram": "maradona"
@@ -176,6 +212,55 @@
   ],
   "review": {
     "status": "draft",
-    "flags": []
+    "flags": [],
+    "evidence": [
+      {
+        "type": "fact",
+        "text": "Diego Maradona was an Argentine professional football player and manager widely regarded as one of the greatest players of all time.",
+        "quote": "Diego Armando Maradona (30 October 1960 – 25 November 2020) was an Argentine professional football player and manager. Widely regarded as one of the greatest players of all time"
+      },
+      {
+        "type": "fact",
+        "text": "Maradona was named one of the two winners of the FIFA Player of the Century award in 2000, alongside Pelé.",
+        "quote": "he was named one of the two winners of the FIFA Player of the Century award in 2000, alongside Pelé."
+      },
+      {
+        "type": "fact",
+        "text": "Maradona captained Argentina to victory at the 1986 World Cup, winning the Golden Ball as the tournament's best player.",
+        "quote": "he captained the senior team to victory at the 1986 World Cup in Mexico, scoring five goals, providing five assists and winning the Golden Ball as the tournament's best player."
+      },
+      {
+        "type": "fact",
+        "text": "Maradona struggled with drug addiction, receiving a 15-month suspension in 1991 after testing positive for cocaine.",
+        "quote": "He received a 15-month suspension in 1991 after testing positive for cocaine"
+      },
+      {
+        "type": "event",
+        "text": "Maradona made his professional debut for Argentinos Juniors, becoming the youngest player in the history of the Argentine Primera División.",
+        "quote": "On 20 October 1976, Maradona made his professional debut for Argentinos Juniors, ten days before his 16th birthday. He became the youngest player in the history of the Argentine Primera División"
+      },
+      {
+        "type": "event",
+        "text": "Maradona transferred to Barcelona for a then-world record fee of £5 million.",
+        "quote": "In 1982, Maradona transferred to Barcelona for a then-world record fee of £5 million ($7.6 million)."
+      },
+      {
+        "type": "event",
+        "text": "Maradona scored the 'Hand of God' goal and the 'Goal of the Century' in Argentina's 2–1 quarter-final victory against England.",
+        "quote": "In the quarter-final against England, he scored both goals in a 2–1 victory. The first, known as the 'Hand of God', was scored illegally with his hand, while the second followed a solo run from inside his own half and was later voted the 'Goal of the Century'.",
+        "rejected": true
+      },
+      {
+        "type": "event",
+        "text": "Maradona captained Argentina to the final of the 1990 World Cup, where they lost to West Germany.",
+        "quote": "Maradona captained Argentina again at the 1990 World Cup, where they lost in the final.",
+        "rejected": true
+      },
+      {
+        "type": "event",
+        "text": "Maradona retired from professional football while playing for Boca Juniors.",
+        "quote": "he returned to Boca Juniors, where he retired in 1997."
+      }
+    ]
   }
 }

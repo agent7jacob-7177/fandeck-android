@@ -170,8 +170,38 @@
       "name": "European Golden Shoe"
     }
   ],
-  "facts": [],
-  "events": [],
+  "facts": [
+    {
+      "text": "Erling Haaland is a Norwegian professional footballer who plays as a striker for Manchester City and the Norway national team.",
+      "source_url": "https://en.wikipedia.org/wiki/Erling_Haaland"
+    },
+    {
+      "text": "Haaland is the only player to win the awards for Premier League Young Player and Player of the Season in the same season.",
+      "source_url": "https://en.wikipedia.org/wiki/Erling_Haaland"
+    },
+    {
+      "text": "Haaland is Norway's all-time top goalscorer, having scored over 60 goals for the senior national team.",
+      "source_url": "https://en.wikipedia.org/wiki/Erling_Haaland"
+    },
+    {
+      "text": "Haaland scored a record nine goals in a single match at the 2019 FIFA U-20 World Cup.",
+      "source_url": "https://en.wikipedia.org/wiki/Erling_Haaland"
+    }
+  ],
+  "events": [
+    {
+      "date": "2019-07-20",
+      "kind": "milestone",
+      "text": "Haaland scored a record nine goals in a single match at the 2019 FIFA U-20 World Cup.",
+      "source_url": "https://en.wikipedia.org/wiki/Erling_Haaland"
+    },
+    {
+      "date": "2019",
+      "kind": "debut",
+      "text": "Haaland made his senior international debut for Norway.",
+      "source_url": "https://en.wikipedia.org/wiki/Erling_Haaland"
+    }
+  ],
   "links": {
     "wikipedia": "https://en.wikipedia.org/wiki/Erling_Haaland",
     "x": "ErlingHaaland",
@@ -186,6 +216,56 @@
   ],
   "review": {
     "status": "draft",
-    "flags": []
+    "flags": [],
+    "evidence": [
+      {
+        "type": "fact",
+        "text": "Erling Haaland is a Norwegian professional footballer who plays as a striker for Manchester City and the Norway national team.",
+        "quote": "Erling Braut Haaland (born 21 July 2000) is a Norwegian professional footballer who plays as a striker for Premier League club Manchester City and the Norway national team."
+      },
+      {
+        "type": "fact",
+        "text": "Haaland is the only player to win the awards for Premier League Young Player and Player of the Season in the same season.",
+        "quote": "He is the only player to win the awards for Premier League Young Player and Player of the Season in the same season."
+      },
+      {
+        "type": "fact",
+        "text": "Haaland is Norway's all-time top goalscorer, having scored over 60 goals for the senior national team.",
+        "quote": "He made his senior international debut for Norway in 2019, and has since scored over 60 goals, making him Norway's all-time top goalscorer."
+      },
+      {
+        "type": "fact",
+        "text": "Haaland scored a record nine goals in a single match at the 2019 FIFA U-20 World Cup.",
+        "quote": "Haaland represented Norway at the youth level, winning the Golden Boot at the 2019 FIFA U-20 World Cup, where he scored a record nine goals in a single match."
+      },
+      {
+        "type": "event",
+        "text": "Haaland scored a record nine goals in a single match at the 2019 FIFA U-20 World Cup.",
+        "quote": "Haaland represented Norway at the youth level, winning the Golden Boot at the 2019 FIFA U-20 World Cup, where he scored a record nine goals in a single match."
+      },
+      {
+        "type": "event",
+        "text": "Haaland made his senior international debut for Norway.",
+        "quote": "He made his senior international debut for Norway in 2019, and has since scored over 60 goals, making him Norway's all-time top goalscorer."
+      },
+      {
+        "type": "event",
+        "text": "Haaland helped Manchester City win the Champions League final against Inter Milan, achieving a continental treble.",
+        "quote": "He then played another 90 minutes in the following week's Champions League final against Inter Milan. Despite Haaland struggling to have a large impact on the match, City would win 1–0 to earn a maiden Champions League title and achieve only the second-ever continental treble by an English side.",
+        "rejected": true
+      },
+      {
+        "type": "event",
+        "text": "Haaland scored his 300th career goal in a FIFA Club World Cup match against Juventus.",
+        "quote": "On 26 June, Haaland scored his 300th career goal in a 5–2 win over Juventus in a FIFA Club World Cup group stage match.",
+        "rejected": true
+      },
+      {
+        "type": "event",
+        "text": "Haaland became the fastest player to reach 100 goals in the Premier League, achieving the milestone in 111 appearances.",
+        "quote": "On 2 December, Haaland became the fastest player to reach 100 goals in the Premier League, scoring in a 5–4 away win over Fulham. He achieved the milestone in just 111 appearances, surpassing Alan Shearer's 1995 record set after 124 matches.",
+        "rejected": true
+      }
+    ]
   }
 }

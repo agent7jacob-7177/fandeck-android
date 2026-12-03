@@ -194,8 +194,40 @@
       "year": "2018"
     }
   ],
-  "facts": [],
-  "events": [],
+  "facts": [
+    {
+      "text": "He is one of only three men to have won the FIFA World Cup as both a player and a manager.",
+      "source_url": "https://en.wikipedia.org/wiki/Franz_Beckenbauer"
+    },
+    {
+      "text": "Beckenbauer is credited with revolutionizing the sweeper role by combining defensive duties with an offensive presence.",
+      "source_url": "https://en.wikipedia.org/wiki/Franz_Beckenbauer"
+    },
+    {
+      "text": "He was the first captain to lift the World Cup, European Championship, and European Cup at the international and club levels.",
+      "source_url": "https://en.wikipedia.org/wiki/Franz_Beckenbauer"
+    }
+  ],
+  "events": [
+    {
+      "date": "1964-06-06",
+      "kind": "debut",
+      "text": "Beckenbauer made his debut with Bayern Munich in a Bundesliga promotion play-off match against FC St. Pauli.",
+      "source_url": "https://en.wikipedia.org/wiki/Franz_Beckenbauer"
+    },
+    {
+      "date": "1977",
+      "kind": "other",
+      "text": "Beckenbauer retired from international football at the age of 31 following his move to the New York Cosmos.",
+      "source_url": "https://en.wikipedia.org/wiki/Franz_Beckenbauer"
+    },
+    {
+      "date": "2024-01-07",
+      "kind": "retirement",
+      "text": "Franz Beckenbauer died at the age of 78 due to natural causes.",
+      "source_url": "https://en.wikipedia.org/wiki/Franz_Beckenbauer"
+    }
+  ],
   "links": {
     "wikipedia": "https://en.wikipedia.org/wiki/Franz_Beckenbauer",
     "official_site": "http://www.franzbeckenbauer.de/",
@@ -210,6 +242,56 @@
   ],
   "review": {
     "status": "draft",
-    "flags": []
+    "flags": [],
+    "evidence": [
+      {
+        "type": "fact",
+        "text": "Franz Beckenbauer is widely regarded as one of the greatest and most influential football players of all time.",
+        "quote": "Nicknamed der Kaiser ('the Emperor'), he is widely regarded as one of the greatest and most influential players of all time.",
+        "rejected": true
+      },
+      {
+        "type": "fact",
+        "text": "He is one of only three men to have won the FIFA World Cup as both a player and a manager.",
+        "quote": "He is one of three men, along with Brazil's Mário Zagallo and France's Didier Deschamps, to have won the World Cup as a player and as a manager"
+      },
+      {
+        "type": "fact",
+        "text": "Beckenbauer is credited with revolutionizing the sweeper role by combining defensive duties with an offensive presence.",
+        "quote": "He is credited with revolutionising the role of a sweeper in football, combining defensive responsibilities with an offensive presence."
+      },
+      {
+        "type": "fact",
+        "text": "He was the first captain to lift the World Cup, European Championship, and European Cup at the international and club levels.",
+        "quote": "He was the first captain to lift the World Cup and European Championship at the international level and the European Cup at the club level."
+      },
+      {
+        "type": "event",
+        "text": "Beckenbauer made his debut with Bayern Munich in a Bundesliga promotion play-off match against FC St. Pauli.",
+        "quote": "Beckenbauer made his debut with Bayern in a Bundesliga promotion play-off match on the left wing against FC St. Pauli on 6 June 1964."
+      },
+      {
+        "type": "event",
+        "text": "Beckenbauer captained West Germany to victory in the FIFA World Cup, becoming the first captain to lift the new FIFA World Cup Trophy.",
+        "quote": "Beckenbauer became the first captain to lift the new FIFA World Cup Trophy after Brazil had retained the Jules Rimet Trophy in 1970.",
+        "rejected": true
+      },
+      {
+        "type": "event",
+        "text": "Beckenbauer retired from international football at the age of 31 following his move to the New York Cosmos.",
+        "quote": "Beckenbauer retired from international football in 1977, at the age of 31, following his move to New York Cosmos."
+      },
+      {
+        "type": "event",
+        "text": "Beckenbauer managed the German national team to victory in the FIFA World Cup, becoming one of only three men to win the title as both player and manager.",
+        "quote": "In 1990, before the German reunification, Beckenbauer managed the last Germany national football team without East German players in a World Cup, winning the final 1–0, against Argentina",
+        "rejected": true
+      },
+      {
+        "type": "event",
+        "text": "Franz Beckenbauer died at the age of 78 due to natural causes.",
+        "quote": "Beckenbauer died on 7 January 2024, at the age of 78, due to natural causes as announced by his family in a note sent to Deutsche Presse-Agentur."
+      }
+    ]
   }
 }

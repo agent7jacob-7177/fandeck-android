@@ -261,8 +261,38 @@
       "year": "2025"
     }
   ],
-  "facts": [],
-  "events": [],
+  "facts": [
+    {
+      "text": "Mohamed Salah is the all-time top foreign goalscorer in the Premier League.",
+      "source_url": "https://en.wikipedia.org/wiki/Mohamed_Salah"
+    },
+    {
+      "text": "Salah holds the record for the most goals scored in a 38-game Premier League season with 32 goals.",
+      "source_url": "https://en.wikipedia.org/wiki/Mohamed_Salah"
+    },
+    {
+      "text": "Mohamed Salah is widely regarded as one of the greatest African players of all time.",
+      "source_url": "https://en.wikipedia.org/wiki/Mohamed_Salah"
+    },
+    {
+      "text": "Salah became Liverpool's all-time top goalscorer in the Premier League in 2023.",
+      "source_url": "https://en.wikipedia.org/wiki/Mohamed_Salah"
+    }
+  ],
+  "events": [
+    {
+      "date": "2010-05-03",
+      "kind": "debut",
+      "text": "Salah made his first-team debut for Al Mokawloon in the Egyptian Premier League.",
+      "source_url": "https://en.wikipedia.org/wiki/Mohamed_Salah"
+    },
+    {
+      "date": "2023",
+      "kind": "milestone",
+      "text": "Salah became Liverpool's all-time top goalscorer in the Premier League.",
+      "source_url": "https://en.wikipedia.org/wiki/Mohamed_Salah"
+    }
+  ],
   "links": {
     "wikipedia": "https://en.wikipedia.org/wiki/Mohamed_Salah",
     "x": "MoSalah",
@@ -276,6 +306,56 @@
   ],
   "review": {
     "status": "draft",
-    "flags": []
+    "flags": [],
+    "evidence": [
+      {
+        "type": "fact",
+        "text": "Mohamed Salah is the all-time top foreign goalscorer in the Premier League.",
+        "quote": "he is the all-time top foreign goalscorer in the Premier League"
+      },
+      {
+        "type": "fact",
+        "text": "Salah holds the record for the most goals scored in a 38-game Premier League season with 32 goals.",
+        "quote": "he set the record for most Premier League goals scored (32) in a 38-game season"
+      },
+      {
+        "type": "fact",
+        "text": "Mohamed Salah is widely regarded as one of the greatest African players of all time.",
+        "quote": "He is widely regarded as one of the best players of his generation and one of the greatest African players of all time."
+      },
+      {
+        "type": "fact",
+        "text": "Salah became Liverpool's all-time top goalscorer in the Premier League in 2023.",
+        "quote": "In 2023, Salah became Liverpool's all-time top goalscorer in the history of the Premier League"
+      },
+      {
+        "type": "event",
+        "text": "Salah made his first-team debut for Al Mokawloon in the Egyptian Premier League.",
+        "quote": "Salah made his first-team debut on 3 May 2010 in the Egyptian Premier League"
+      },
+      {
+        "type": "event",
+        "text": "Salah scored on his Premier League debut for Liverpool against Watford.",
+        "quote": "scored on his Premier League debut against Watford in a 3–3 away draw on 12 August",
+        "rejected": true
+      },
+      {
+        "type": "event",
+        "text": "Salah broke the record for most goals in a 38-game Premier League season.",
+        "quote": "He would then become the Premier League's all-time goalscorer for a 38-game season, registering his 32nd league goal",
+        "rejected": true
+      },
+      {
+        "type": "event",
+        "text": "Salah injured his left shoulder in the Champions League final against Real Madrid.",
+        "quote": "Salah injured his left shoulder in the 30th minute after a challenge by Madrid defender Sergio Ramos",
+        "rejected": true
+      },
+      {
+        "type": "event",
+        "text": "Salah became Liverpool's all-time top goalscorer in the Premier League.",
+        "quote": "In 2023, Salah became Liverpool's all-time top goalscorer in the history of the Premier League"
+      }
+    ]
   }
 }

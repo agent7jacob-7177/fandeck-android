@@ -176,8 +176,30 @@
       "name": "Gold Medal of the Royal Order of Sports Merit"
     }
   ],
-  "facts": [],
-  "events": [],
+  "facts": [
+    {
+      "text": "Andrés Iniesta is widely regarded as one of the greatest midfielders of all time.",
+      "source_url": "https://en.wikipedia.org/wiki/Andr%C3%A9s_Iniesta"
+    },
+    {
+      "text": "Iniesta is the only footballer to win the Man of the Match award in a World Cup final, a European Championship final, and a UEFA Champions League final.",
+      "source_url": "https://en.wikipedia.org/wiki/Andr%C3%A9s_Iniesta"
+    }
+  ],
+  "events": [
+    {
+      "date": "2002-10-29",
+      "kind": "debut",
+      "text": "Iniesta made his first-team debut for Barcelona in a 1–0 away win against Club Brugge.",
+      "source_url": "https://en.wikipedia.org/wiki/Andr%C3%A9s_Iniesta"
+    },
+    {
+      "date": "2024-10-07",
+      "kind": "retirement",
+      "text": "Iniesta announced his retirement from professional football.",
+      "source_url": "https://en.wikipedia.org/wiki/Andr%C3%A9s_Iniesta"
+    }
+  ],
   "links": {
     "wikipedia": "https://en.wikipedia.org/wiki/Andr%C3%A9s_Iniesta",
     "official_site": "https://www.andresiniesta.es",
@@ -193,6 +215,54 @@
   ],
   "review": {
     "status": "draft",
-    "flags": []
+    "flags": [
+      "fewer_than_3_facts"
+    ],
+    "evidence": [
+      {
+        "type": "fact",
+        "text": "Andrés Iniesta is widely regarded as one of the greatest midfielders of all time.",
+        "quote": "Widely regarded as one of the greatest midfielders of all time"
+      },
+      {
+        "type": "fact",
+        "text": "Iniesta is the most decorated Spanish footballer of all time with 33 trophies won at Barcelona.",
+        "quote": "making him the most decorated Spanish footballer of all time",
+        "rejected": true
+      },
+      {
+        "type": "fact",
+        "text": "He scored the winning goal in the 2010 FIFA World Cup final against the Netherlands.",
+        "quote": "he scored the winning goal in the final against the Netherlands",
+        "rejected": true
+      },
+      {
+        "type": "fact",
+        "text": "Iniesta is the only footballer to win the Man of the Match award in a World Cup final, a European Championship final, and a UEFA Champions League final.",
+        "quote": "He is also the only footballer in history to win the Man of the Match award in a World Cup final, a European Championship final, and a UEFA Champions League final."
+      },
+      {
+        "type": "event",
+        "text": "Iniesta made his first-team debut for Barcelona in a 1–0 away win against Club Brugge.",
+        "quote": "On 29 October 2002, he made his first team debut in a 1–0 away win against Club Brugge in the UEFA Champions League group stage."
+      },
+      {
+        "type": "event",
+        "text": "Iniesta scored the winning goal in the 2010 FIFA World Cup final, securing Spain's first World Cup title.",
+        "quote": "During the final, he scored the winning goal in the 116th minute of a 1–0 win against Netherlands.",
+        "rejected": true
+      },
+      {
+        "type": "event",
+        "text": "Iniesta made his final appearance for Barcelona in a 1–0 home victory over Real Sociedad.",
+        "quote": "He made his 674th and final appearance for Barcelona on 20 May, in the final league match of the season, a 1–0 home victory over Real Sociedad",
+        "rejected": true
+      },
+      {
+        "type": "event",
+        "text": "Iniesta announced his retirement from professional football.",
+        "quote": "On 7 October 2024, Iniesta announced his retirement from professional football."
+      }
+    ]
   }
 }

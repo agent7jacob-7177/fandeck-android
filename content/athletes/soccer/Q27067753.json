@@ -134,8 +134,36 @@
     }
   ],
   "awards": [],
-  "facts": [],
-  "events": [],
+  "facts": [
+    {
+      "text": "Kubo is a left-footed player who is commonly deployed as a right winger.",
+      "source_url": "https://en.wikipedia.org/wiki/Takefusa_Kubo"
+    },
+    {
+      "text": "Kubo speaks Spanish fluently and is proficient in conversational English.",
+      "source_url": "https://en.wikipedia.org/wiki/Takefusa_Kubo"
+    }
+  ],
+  "events": [
+    {
+      "date": "2017-04-15",
+      "kind": "record",
+      "text": "Kubo became the youngest player to score in the J.League at 15 years and 10 months.",
+      "source_url": "https://en.wikipedia.org/wiki/Takefusa_Kubo"
+    },
+    {
+      "date": "2022-07-19",
+      "kind": "debut",
+      "text": "Kubo joined Real Sociedad on a permanent deal.",
+      "source_url": "https://en.wikipedia.org/wiki/Takefusa_Kubo"
+    },
+    {
+      "date": "2026-04-18",
+      "kind": "milestone",
+      "text": "Kubo won the Copa del Rey with Real Sociedad, coming off the bench in the final.",
+      "source_url": "https://en.wikipedia.org/wiki/Takefusa_Kubo"
+    }
+  ],
   "links": {
     "wikipedia": "https://en.wikipedia.org/wiki/Takefusa_Kubo",
     "instagram": "takefusa.kubo"
@@ -147,6 +175,59 @@
   ],
   "review": {
     "status": "draft",
-    "flags": []
+    "flags": [
+      "fewer_than_3_facts"
+    ],
+    "evidence": [
+      {
+        "type": "fact",
+        "text": "Takefusa Kubo is a Japanese professional footballer who plays as a right winger for Real Sociedad and the Japan national team.",
+        "quote": "Takefusa Kubo ... is a Japanese professional footballer who plays as a right winger for La Liga club Real Sociedad and the Japan national team.",
+        "rejected": true
+      },
+      {
+        "type": "fact",
+        "text": "Kubo was nicknamed 'Japanese Messi' due to his technical ability.",
+        "quote": "He has been dubbed 'Japanese Messi' by Japanese football fans because of his technical ability.",
+        "rejected": true
+      },
+      {
+        "type": "fact",
+        "text": "Kubo is a left-footed player who is commonly deployed as a right winger.",
+        "quote": "Kubo is a left-footed attacking player most commonly deployed as a right winger"
+      },
+      {
+        "type": "fact",
+        "text": "Kubo speaks Spanish fluently and is proficient in conversational English.",
+        "quote": "Kubo speaks Spanish fluently, and is also proficient in conversational English."
+      },
+      {
+        "type": "event",
+        "text": "Kubo made his professional debut for FC Tokyo in the J.League, setting a record at age 15.",
+        "quote": "On 5 November, he made his formal debut for the reserve team in the J3 League as a halftime sub for match against AC Nagano Parceiro. He made his professional debut at the J.League record of 15 years, five months and one day.",
+        "rejected": true
+      },
+      {
+        "type": "event",
+        "text": "Kubo became the youngest player to score in the J.League at 15 years and 10 months.",
+        "quote": "On 15 April 2017 Kubo became the youngest player to score in the J.League at 15 years, ten months in a 1–0 win over Cerezo Osaka U-23."
+      },
+      {
+        "type": "event",
+        "text": "Kubo made his La Liga debut for Mallorca against Valencia.",
+        "quote": "On 1 September, he made his La Liga debut, playing 15 minutes in a 2–0 loss to Valencia.",
+        "rejected": true
+      },
+      {
+        "type": "event",
+        "text": "Kubo joined Real Sociedad on a permanent deal.",
+        "quote": "On 19 July 2022, Kubo joined Real Sociedad on a permanent deal, becoming the first Japanese player to sign with the club."
+      },
+      {
+        "type": "event",
+        "text": "Kubo won the Copa del Rey with Real Sociedad, coming off the bench in the final.",
+        "quote": "On 18 April 2026 Kubo came off the bench in the 88th minute as Real Sociedad beat Atletico Madrid on penalties to win the Copa del Rey."
+      }
+    ]
   }
 }

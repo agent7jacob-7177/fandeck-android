@@ -166,8 +166,28 @@
       "year": "2024-10-28"
     }
   ],
-  "facts": [],
-  "events": [],
+  "facts": [
+    {
+      "text": "Rodri is a Spanish professional footballer who captains the Spain national team and plays as a defensive midfielder for Barcelona.",
+      "source_url": "https://en.wikipedia.org/wiki/Rodri"
+    },
+    {
+      "text": "He is one of only eleven players in history to have won the FIFA World Cup, UEFA Champions League, and Ballon d'Or.",
+      "source_url": "https://en.wikipedia.org/wiki/Rodri"
+    },
+    {
+      "text": "Rodri won the 2024 Ballon d'Or, becoming the first defensive midfielder since Lothar Matthäus in 1990 to receive the award.",
+      "source_url": "https://en.wikipedia.org/wiki/Rodri"
+    }
+  ],
+  "events": [
+    {
+      "date": "2015-12-17",
+      "kind": "debut",
+      "text": "Rodri made his first-team debut for Villarreal in a Copa del Rey match against SD Huesca.",
+      "source_url": "https://en.wikipedia.org/wiki/Rodri"
+    }
+  ],
   "links": {
     "wikipedia": "https://en.wikipedia.org/wiki/Rodri"
   },
@@ -178,6 +198,52 @@
   ],
   "review": {
     "status": "draft",
-    "flags": []
+    "flags": [],
+    "evidence": [
+      {
+        "type": "fact",
+        "text": "Rodri is a Spanish professional footballer who captains the Spain national team and plays as a defensive midfielder for Barcelona.",
+        "quote": "Rodrigo Hernández Cascante (born 22 June 1996), known as Rodrigo or simply Rodri, is a Spanish professional footballer who plays as a defensive midfielder for La Liga club Barcelona and captains the Spain national team."
+      },
+      {
+        "type": "fact",
+        "text": "He is one of only eleven players in history to have won the FIFA World Cup, UEFA Champions League, and Ballon d'Or.",
+        "quote": "He is one of eleven players to have won the FIFA World Cup, UEFA Champions League, and Ballon d'Or in their career."
+      },
+      {
+        "type": "fact",
+        "text": "Rodri won the 2024 Ballon d'Or, becoming the first defensive midfielder since Lothar Matthäus in 1990 to receive the award.",
+        "quote": "Combining his international success with City's achievements, Rodri won the 2024 Ballon d'Or, becoming the first defensive midfielder since Lothar Matthäus in 1990 to receive the award"
+      },
+      {
+        "type": "event",
+        "text": "Rodri made his first-team debut for Villarreal in a Copa del Rey match against SD Huesca.",
+        "quote": "Rodri made his first-team debut on 17 December 2015, starting in a 2–0 home win against SD Huesca for that season's Copa del Rey."
+      },
+      {
+        "type": "event",
+        "text": "Manchester City signed Rodri for £62.6 million, a then-record fee for a Spanish player.",
+        "quote": "On 3 July 2019, Manchester City met the terms of Rodri's £62.6 million release clause, enabling him to buy out the remainder of his contract with Atlético and leave the club.",
+        "rejected": true
+      },
+      {
+        "type": "event",
+        "text": "Rodri scored the only goal in the Champions League final against Inter Milan, securing Manchester City's first title in the competition.",
+        "quote": "On 10 June, he scored the only goal in the Champions League final against Inter Milan, securing City's win for their first title in the competition, and completing the continental treble.",
+        "rejected": true
+      },
+      {
+        "type": "event",
+        "text": "Rodri and Álvaro Morata were charged under Article 11 of UEFA for chanting 'Gibraltar is Spanish' during celebrations.",
+        "quote": "After an investigation was opened on 19 July, Rodri and Morata were formally charged under Article 11 of UEFA on 23 July.",
+        "rejected": true
+      },
+      {
+        "type": "event",
+        "text": "At the 2026 World Cup, Rodri set a record for most passes completed in a single tournament with 747 passes.",
+        "quote": "completing more passes than any other player – a 747 out of 799 attempted (over 93 passes per match) – with a 93% passing accuracy, a record for a single tournament, since statistics began to be collected in 1966",
+        "rejected": true
+      }
+    ]
   }
 }

@@ -79,8 +79,30 @@
       "year": "2021"
     }
   ],
-  "facts": [],
-  "events": [],
+  "facts": [
+    {
+      "text": "Trinity Rodman is an American professional soccer player who plays as a forward for the Washington Spirit and the United States national team.",
+      "source_url": "https://en.wikipedia.org/wiki/Trinity_Rodman"
+    },
+    {
+      "text": "In January 2026, Rodman signed a three-year contract with the Washington Spirit that reportedly made her the highest-paid female player in the world.",
+      "source_url": "https://en.wikipedia.org/wiki/Trinity_Rodman"
+    }
+  ],
+  "events": [
+    {
+      "date": "2021-04-10",
+      "kind": "debut",
+      "text": "Trinity Rodman made her professional debut for the Washington Spirit, scoring a goal within five minutes of being subbed on against the North Carolina Courage.",
+      "source_url": "https://en.wikipedia.org/wiki/Trinity_Rodman"
+    },
+    {
+      "date": "2022-02-17",
+      "kind": "debut",
+      "text": "Rodman made her senior debut for the United States national team in a match against the Czech Republic.",
+      "source_url": "https://en.wikipedia.org/wiki/Trinity_Rodman"
+    }
+  ],
   "links": {
     "wikipedia": "https://en.wikipedia.org/wiki/Trinity_Rodman",
     "x": "trinity_rodman",
@@ -93,6 +115,48 @@
   ],
   "review": {
     "status": "draft",
-    "flags": []
+    "flags": [
+      "fewer_than_3_facts"
+    ],
+    "evidence": [
+      {
+        "type": "fact",
+        "text": "Trinity Rodman is an American professional soccer player who plays as a forward for the Washington Spirit and the United States national team.",
+        "quote": "Trinity Rain Moyer-Rodman (born May 20, 2002) is an American professional soccer player who plays as a forward for the Washington Spirit of the National Women's Soccer League (NWSL) and the United States national team."
+      },
+      {
+        "type": "fact",
+        "text": "In January 2026, Rodman signed a three-year contract with the Washington Spirit that reportedly made her the highest-paid female player in the world.",
+        "quote": "On January 22, 2026, it was reported that the Washington Spirit had re-signed Rodman on a three-year contract, with an annual salary of over $2 million, reportedly making her \"the highest-paid player in league history and the highest-paid female player in the world\"."
+      },
+      {
+        "type": "fact",
+        "text": "Rodman is the youngest player in United States women's national team history to score a brace.",
+        "quote": "Named Woman of the Match, Rodman is the youngest player to score a brace in team history.",
+        "rejected": true
+      },
+      {
+        "type": "event",
+        "text": "Trinity Rodman made her professional debut for the Washington Spirit, scoring a goal within five minutes of being subbed on against the North Carolina Courage.",
+        "quote": "Rodman made her professional debut on April 10, 2021, scoring a goal within five minutes of being subbed on against the North Carolina Courage in the 2021 NWSL Challenge Cup group stage."
+      },
+      {
+        "type": "event",
+        "text": "Rodman made her senior debut for the United States national team in a match against the Czech Republic.",
+        "quote": "She made her national team debut on February 17, 2022, in a 0–0 draw with Czech Republic at the tournament"
+      },
+      {
+        "type": "event",
+        "text": "Rodman scored in extra time against Japan to help the United States advance to the semifinals of the 2024 Paris Olympics.",
+        "quote": "After scoring two goals in the group stage, she scored in extra time in the first knockout game against Japan on August 3 to advance to the semifinals.",
+        "rejected": true
+      },
+      {
+        "type": "event",
+        "text": "Rodman started in the gold medal game at the 2024 Paris Olympics, which the United States won against Brazil.",
+        "quote": "She started in the gold medal game against Brazil, which the United States won 1–0 on a goal from Mallory Swanson.",
+        "rejected": true
+      }
+    ]
   }
 }

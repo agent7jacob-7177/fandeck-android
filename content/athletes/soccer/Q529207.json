@@ -205,7 +205,20 @@
       "year": "2020"
     }
   ],
-  "facts": [],
+  "facts": [
+    {
+      "text": "Ronaldo is widely regarded as one of the greatest players of all time.",
+      "source_url": "https://en.wikipedia.org/wiki/Ronaldo_(Brazilian_footballer)"
+    },
+    {
+      "text": "He is the third-highest goalscorer for the Brazilian national team.",
+      "source_url": "https://en.wikipedia.org/wiki/Ronaldo_(Brazilian_footballer)"
+    },
+    {
+      "text": "He never won the UEFA Champions League during his club career.",
+      "source_url": "https://en.wikipedia.org/wiki/Ronaldo_(Brazilian_footballer)"
+    }
+  ],
   "events": [],
   "links": {
     "wikipedia": "https://en.wikipedia.org/wiki/Ronaldo_(Brazilian_footballer)",
@@ -220,6 +233,53 @@
   ],
   "review": {
     "status": "draft",
-    "flags": []
+    "flags": [],
+    "evidence": [
+      {
+        "type": "fact",
+        "text": "Ronaldo is widely regarded as one of the greatest players of all time.",
+        "quote": "he is widely regarded as one of the greatest players of all time."
+      },
+      {
+        "type": "fact",
+        "text": "He is the third-highest goalscorer for the Brazilian national team.",
+        "quote": "scoring 62 goals and is the third-highest goalscorer for his national team."
+      },
+      {
+        "type": "fact",
+        "text": "Ronaldo was the youngest recipient of the FIFA World Player of the Year award at age 20.",
+        "quote": "making him the youngest recipient of the award.",
+        "rejected": true
+      },
+      {
+        "type": "fact",
+        "text": "He never won the UEFA Champions League during his club career.",
+        "quote": "Ronaldo never won the UEFA Champions League in his club career."
+      },
+      {
+        "type": "event",
+        "text": "Ronaldo made his professional debut for Cruzeiro against Caldense.",
+        "quote": "Ronaldo made his professional debut on 25 May 1993 against Caldense in the Minas Gerais State Championship.",
+        "rejected": true
+      },
+      {
+        "type": "event",
+        "text": "Ronaldo scored a memorable goal against Compostela that was replayed 160 times on Spanish television.",
+        "quote": "Arguably, Ronaldo's most memorable Barcelona goal was scored at Compostela on 11 October 1996",
+        "rejected": true
+      },
+      {
+        "type": "event",
+        "text": "Ronaldo ruptured a tendon in his knee during a match against Lecce.",
+        "quote": "on 21 November 1999, during a Serie A match against Lecce, Ronaldo felt his knee buckle and was forced to limp off the field.",
+        "rejected": true
+      },
+      {
+        "type": "event",
+        "text": "Ronaldo announced his retirement from football after 18 years.",
+        "quote": "In an emotional press conference on 14 February, he cited pain and hypothyroidism as the reasons for his premature retirement.",
+        "rejected": true
+      }
+    ]
   }
 }
