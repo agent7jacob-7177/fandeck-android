@@ -1,15 +1,20 @@
 package com.code7.fandeck.ui.search
 
+import android.content.res.Configuration
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.safeDrawingPadding
 import androidx.compose.foundation.lazy.LazyColumn
+import androidx.compose.foundation.lazy.LazyRow
 import androidx.compose.foundation.lazy.items
 import androidx.compose.material3.Button
 import androidx.compose.material3.CircularProgressIndicator
@@ -27,11 +32,20 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.SolidColor
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.graphics.vector.PathParser
+import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.code7.fandeck.R
 import com.code7.fandeck.data.wikidata.SearchHit
+import com.code7.fandeck.ui.table.TableCard
+
+/** Fraction of screen width used for the card row area. */
+private const val SCREENWIDTHFRACTION = 0.9f
+
+/** Horizontal padding gap between the card row and the screen edges. */
+private val paddingCardGap = 32.dp
 
 @Composable
 fun SearchScreen(
@@ -93,7 +107,10 @@ private fun StatusContent(
         }
 
         SearchUiState.Status.Loading -> {
-            Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(16.dp)) {
+            Row(
+                verticalAlignment = Alignment.CenterVertically,
+                horizontalArrangement = Arrangement.spacedBy(16.dp),
+            ) {
                 CircularProgressIndicator()
                 Text(stringResource(R.string.search_loading), style = MaterialTheme.typography.bodyLarge)
             }
@@ -111,11 +128,75 @@ private fun StatusContent(
         }
 
         is SearchUiState.Status.Results -> {
-            LazyColumn(modifier = Modifier.fillMaxSize()) {
-                items(status.hits, key = { it.id }) { hit -> HitRow(hit, onHitClick) }
+            ResultsContent(status, onHitClick)
+        }
+    }
+}
+
+@Composable
+private fun ResultsContent(
+    status: SearchUiState.Status.Results,
+    onHitClick: (String) -> Unit,
+) {
+    val featuredHits = status.hits.filter { it.id in status.featuredIds }
+    val liveHits = status.hits.filter { it.id !in status.featuredIds }
+    val cardWidth =
+        LocalConfiguration.current.let { conf ->
+            val screenWidth = (conf.screenWidthDp.dp * SCREENWIDTHFRACTION).value
+            val availableWidth = screenWidth - paddingCardGap.value
+            val count = featuredHits.size.coerceAtLeast(1)
+            (availableWidth / count).dp
+        }
+
+    Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+        if (featuredHits.isNotEmpty()) {
+            Text(
+                text = stringResource(R.string.search_featured),
+                style = MaterialTheme.typography.titleMedium,
+            )
+            LazyRow(
+                modifier = Modifier.fillMaxWidth(),
+                horizontalArrangement = Arrangement.spacedBy(8.dp),
+            ) {
+                items(featuredHits, key = { it.id }) { hit ->
+                    Box(
+                        modifier = Modifier.clickable { onHitClick(hit.id) },
+                    ) {
+                        TableCard(
+                            athlete = hit.toAthlete(),
+                            width = cardWidth,
+                        )
+                    }
+                }
+            }
+        }
+        if (liveHits.isNotEmpty()) {
+            Text(
+                text = stringResource(R.string.search_live),
+                style = MaterialTheme.typography.titleMedium,
+            )
+            LazyColumn(modifier = Modifier.fillMaxWidth()) {
+                items(liveHits, key = { it.id }) { hit -> HitRow(hit, onHitClick) }
             }
         }
     }
+}
+
+/** Convert a lightweight [SearchHit] into a minimal [Athlete] for [TableCard]. */
+private fun SearchHit.toAthlete(): com.code7.fandeck.data.model.Athlete {
+    val parts = label.split(' ').filter { it.isNotBlank() }
+    val firstName = parts.firstOrNull().orEmpty()
+    val lastName = parts.lastOrNull().takeIf { it != firstName }.orEmpty()
+    val displayName = if (lastName.isNotBlank()) "$firstName $lastName" else firstName
+    return com.code7.fandeck.data.model.Athlete(
+        id = id,
+        name = displayName.ifBlank { label },
+        description = description,
+        sport = "other",
+        reviewed = id in emptySet<String>(),
+        countries = emptyList(),
+        positions = emptyList(),
+    )
 }
 
 @Composable
