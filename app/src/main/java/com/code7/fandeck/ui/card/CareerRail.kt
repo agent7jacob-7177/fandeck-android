@@ -1,3 +1,5 @@
+@file:Suppress("TooManyFunctions") // one small composable per part of the rail keeps each function short
+
 package com.code7.fandeck.ui.card
 
 import androidx.compose.animation.animateColorAsState
@@ -20,6 +22,8 @@ import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.relocation.BringIntoViewRequester
+import androidx.compose.foundation.relocation.bringIntoViewRequester
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.selection.selectable
 import androidx.compose.foundation.selection.selectableGroup
@@ -187,7 +191,8 @@ private fun RailItem(
                 .graphicsLayer {
                     alpha = entrance.value
                     translationX = (1f - entrance.value) * 24.dp.toPx()
-                }.clip(RowShape)
+                }.scrolledToIfSelected(selected)
+                .clip(RowShape)
                 .background(pill)
                 .selectable(selected = selected, role = Role.Tab, onClick = onClick)
                 .heightIn(min = 48.dp)
@@ -215,6 +220,14 @@ private fun RailItem(
             }
         }
     }
+}
+
+/** A rail that opens on a selected year scrolls to that row (the overlay keeps the year on reopening). */
+@Composable
+private fun Modifier.scrolledToIfSelected(selected: Boolean): Modifier {
+    val requester = remember { BringIntoViewRequester() }
+    LaunchedEffect(Unit) { if (selected) requester.bringIntoView() }
+    return bringIntoViewRequester(requester)
 }
 
 @Composable

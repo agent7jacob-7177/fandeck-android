@@ -81,4 +81,58 @@ class TableGeometryTest {
         assertTrue(TableGeometry.boxes(emptyList(), 1L, phone, emptyMap()).isEmpty())
         assertTrue(TableGeometry.boxes(TableSamples.cards(), 1L, phone.copy(height = 0f), emptyMap()).isEmpty())
     }
+
+    @Test
+    fun `a card put down goes into the free slot nearest the middle, and nothing else moves`() {
+        val dealt = TableGeometry.boxes(TableSamples.cards(10), 3L, phone, emptyMap())
+        val taken = dealt.map { it.column to it.row }.toSet()
+        val extras =
+            TableSamples.athletes
+                .drop(
+                    10,
+                ).take(2)
+                .map { TableCardUi(it, false, false, null, null, landings = 1) }
+
+        val landed = TableGeometry.landingBoxes(dealt, extras, 3L, phone)
+        assertEquals(2, landed.size)
+        val slots = landed.map { it.column to it.row }
+        assertTrue(slots.none { it in taken })
+        assertEquals(2, slots.toSet().size)
+        // 4 rows of 3: the free slot nearest the middle comes first.
+        val middle = 1f to 1.5f
+        val distances =
+            slots.map { (c, r) -> (c - middle.first) * (c - middle.first) + (r - middle.second) * (r - middle.second) }
+        assertTrue(distances[0] <= distances[1])
+        landed.forEach {
+            assertTrue(it.y >= TableSpec.TOP_CLEAR)
+            assertTrue(it.rotation in -8f..8f)
+        }
+        assertEquals(dealt, TableGeometry.boxes(TableSamples.cards(10), 3L, phone, emptyMap()))
+        assertTrue(TableGeometry.landingBoxes(dealt, emptyList(), 3L, phone).isEmpty())
+    }
+
+    @Test
+    fun `a free slot prefers a pinned card's saved slot, and goes below a full grid`() {
+        val taken = setOf(0 to 0, 1 to 0, 2 to 0, 0 to 1, 2 to 1)
+        assertEquals(1 to 1, TableGeometry.freeSlot(null, taken, rows = 2, columns = 3))
+        assertEquals(1 to 1, TableGeometry.freeSlot(0, taken, rows = 2, columns = 3)) // saved slot is taken
+        assertEquals(1 to 1, TableGeometry.freeSlot(9, taken, rows = 2, columns = 3)) // past the last row
+        assertEquals(2 to 2, TableGeometry.freeSlot(8, taken, rows = 3, columns = 3))
+        val full = taken + (1 to 1)
+        assertEquals(1 to 2, TableGeometry.freeSlot(null, full, rows = 2, columns = 3))
+        assertEquals(1 to 3, TableGeometry.freeSlot(null, full + (1 to 2), rows = 2, columns = 3))
+    }
+
+    @Test
+    fun `the landing keyframes`() {
+        assertEquals(1.04f, LandingKeyframes.landScale(0f), 1e-4f)
+        assertEquals(0.97f, LandingKeyframes.landScale(0.25f), 1e-4f)
+        assertEquals(1.01f, LandingKeyframes.landScale(0.55f), 1e-4f)
+        assertEquals(1f, LandingKeyframes.landScale(1f), 1e-4f)
+        assertEquals(0f, LandingKeyframes.landAlpha(0f), 1e-4f)
+        assertEquals(1f, LandingKeyframes.landAlpha(0.25f), 1e-4f)
+        assertEquals(0f, LandingKeyframes.glow(0f), 1e-4f)
+        assertEquals(1f, LandingKeyframes.glow(0.3f), 1e-4f)
+        assertEquals(0.45f, LandingKeyframes.glow(1f), 1e-4f)
+    }
 }

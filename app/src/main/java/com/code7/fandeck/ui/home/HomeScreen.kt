@@ -4,6 +4,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.lifecycle.viewmodel.compose.viewModel
 import com.code7.fandeck.ui.AppViewModelFactory
+import com.code7.fandeck.ui.card.CardOverlayViewModel
 import com.code7.fandeck.ui.table.TableScreen
 import com.code7.fandeck.ui.table.TableViewModel
 
@@ -17,5 +18,6 @@ fun HomeScreen(
     onSearch: () -> Unit = {},
 ) {
     val viewModel: TableViewModel = viewModel(factory = AppViewModelFactory.table())
-    TableScreen(viewModel = viewModel, onSearch = onSearch, modifier = modifier)
+    val overlayViewModel: CardOverlayViewModel = viewModel(factory = AppViewModelFactory.cardOverlay())
+    TableScreen(viewModel = viewModel, overlayViewModel = overlayViewModel, onSearch = onSearch, modifier = modifier)
 }
