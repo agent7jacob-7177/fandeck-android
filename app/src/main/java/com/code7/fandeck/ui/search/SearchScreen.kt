@@ -26,19 +26,27 @@ import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.geometry.Rect
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.SolidColor
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.graphics.vector.PathParser
+import androidx.compose.ui.layout.onGloballyPositioned
+import androidx.compose.ui.layout.positionInRoot
 import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.toSize
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.code7.fandeck.R
 import com.code7.fandeck.data.wikidata.SearchHit
+import com.code7.fandeck.ui.card.CardSpot
 import com.code7.fandeck.ui.table.TableCard
 
 /** Fraction of screen width used for the card row area. */
@@ -50,16 +58,18 @@ private val paddingCardGap = 32.dp
 @Composable
 fun SearchScreen(
     viewModel: SearchViewModel,
-    onOpenProfile: (String) -> Unit,
+    onOpenCard: (String) -> Unit,
     modifier: Modifier = Modifier,
+    onCardSpot: (CardSpot) -> Unit = {},
 ) {
     val state by viewModel.state.collectAsStateWithLifecycle()
     SearchContent(
         state = state,
         onTermChange = viewModel::onTermChange,
         onRetry = viewModel::retry,
-        onHitClick = onOpenProfile,
+        onHitClick = onOpenCard,
         modifier = modifier,
+        onCardSpot = onCardSpot,
     )
 }
 
@@ -70,6 +80,7 @@ fun SearchContent(
     onRetry: () -> Unit,
     onHitClick: (String) -> Unit,
     modifier: Modifier = Modifier,
+    onCardSpot: (CardSpot) -> Unit = {},
 ) {
     Surface(modifier = modifier.fillMaxSize(), color = MaterialTheme.colorScheme.background) {
         Column(
@@ -90,7 +101,7 @@ fun SearchContent(
                 },
                 modifier = Modifier.fillMaxWidth(),
             )
-            StatusContent(state.status, onRetry, onHitClick)
+            StatusContent(state.status, onRetry, onHitClick, onCardSpot)
         }
     }
 }
@@ -100,6 +111,7 @@ private fun StatusContent(
     status: SearchUiState.Status,
     onRetry: () -> Unit,
     onHitClick: (String) -> Unit,
+    onCardSpot: (CardSpot) -> Unit,
 ) {
     when (status) {
         SearchUiState.Status.Idle -> {
@@ -128,7 +140,7 @@ private fun StatusContent(
         }
 
         is SearchUiState.Status.Results -> {
-            ResultsContent(status, onHitClick)
+            ResultsContent(status, onHitClick, onCardSpot)
         }
     }
 }
@@ -137,6 +149,7 @@ private fun StatusContent(
 private fun ResultsContent(
     status: SearchUiState.Status.Results,
     onHitClick: (String) -> Unit,
+    onCardSpot: (CardSpot) -> Unit,
 ) {
     val featuredHits = status.hits.filter { it.id in status.featuredIds }
     val liveHits = status.hits.filter { it.id !in status.featuredIds }
@@ -159,8 +172,16 @@ private fun ResultsContent(
                 horizontalArrangement = Arrangement.spacedBy(8.dp),
             ) {
                 items(featuredHits, key = { it.id }) { hit ->
+                    var spot by remember { mutableStateOf<CardSpot?>(null) }
                     Box(
-                        modifier = Modifier.clickable { onHitClick(hit.id) },
+                        modifier =
+                            Modifier
+                                .onGloballyPositioned {
+                                    spot = CardSpot(Rect(it.positionInRoot(), it.size.toSize()), rotation = 0f)
+                                }.clickable {
+                                    spot?.let(onCardSpot)
+                                    onHitClick(hit.id)
+                                },
                     ) {
                         TableCard(
                             athlete = hit.toAthlete(),

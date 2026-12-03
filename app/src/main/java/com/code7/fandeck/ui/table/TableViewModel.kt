@@ -141,11 +141,13 @@ class TableViewModel(
     /**
      * Puts [athlete]'s card down after the overlay closes. A card already on the table lands back
      * in its place. Another goes into a free slot of the table's grid (sized for [cardCount]); when the grid is full it
-     * takes the place of the last card that is neither pinned nor put down. Nothing happens before
-     * the first deal.
+     * takes the place of the last card that is neither pinned nor put down. A card put down while
+     * a deal is being made waits for it; with no table to lie on, nothing happens.
      */
     fun putDown(athlete: Athlete) {
         viewModelScope.launch {
+            // A linked card can be closed before the first deal is on the table.
+            dealing?.join()
             val pinned = user.pins.first().mapTo(mutableSetOf()) { it.athleteId }
             table.update { table ->
                 if (table is Table.Dealt) Table.Dealt(table.deal.putDown(athlete, pinned)) else table

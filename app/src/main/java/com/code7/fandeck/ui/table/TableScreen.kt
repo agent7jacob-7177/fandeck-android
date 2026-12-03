@@ -374,6 +374,7 @@ internal object TableGeometry {
  * overlay puts the card down on the table ([TableViewModel.putDown]). A card opened elsewhere
  * (search, a deep link) is lifted with [CardOverlayViewModel.open] and lands on the table too.
  * Holding a table card, or the overlay's pin button, opens the pin sheet.
+ * [liftFrom] is where a card opened elsewhere lay, when that is known.
  */
 @Composable
 fun TableScreen(
@@ -382,6 +383,7 @@ fun TableScreen(
     onSearch: () -> Unit,
     modifier: Modifier = Modifier,
     reduceMotion: Boolean = rememberReduceMotion(),
+    liftFrom: CardSpot? = null,
 ) {
     val state by viewModel.state.collectAsStateWithLifecycle()
     val overlay by overlayViewModel.state.collectAsStateWithLifecycle()
@@ -412,7 +414,7 @@ fun TableScreen(
                         overlayViewModel.dropped()
                     },
                 ),
-            origin = origin,
+            origin = origin ?: liftFrom,
             target = closingId?.let { spots[it] },
             reduceMotion = reduceMotion,
         ) { covered ->
