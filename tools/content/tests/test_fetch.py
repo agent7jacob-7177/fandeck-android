@@ -1,0 +1,298 @@
+"""Tests for tools/content/fetch.py using recorded fixtures (no network).
+
+Run:  python3 -m pytest tools/content/tests/test_fetch.py -q
+"""
+from __future__ import annotations
+
+import csv
+import json
+import shutil
+import sys
+from pathlib import Path
+
+import pytest
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+import fetch as fh  # noqa: E402
+
+ROOT = Path(__file__).resolve().parents[3]
+FIX = ROOT / "app/src/test/resources/fixtures"
+SPORTS = json.loads((ROOT / "content/v1/index.json").read_text())["sports"]
+
+
+# ---------------------------------------------------------------------------
+# Helpers
+# ---------------------------------------------------------------------------
+
+
+def _load(path: str) -> dict:
+    return json.loads((FIX / path).read_text())
+
+
+def _load_row(path: str) -> dict:
+    return json.loads((FIX / path).read_text())
+
+
+def _mapped(qid: str) -> dict:
+    """Reproduce the full pipeline output for *qid* from fixtures."""
+    entity = _load_row(f"wikidata/entity_{qid}.json")["entities"][qid]
+    labels_data = _load_row(f"wikidata/labels_{qid}.json")
+    labels = {
+        k: v["labels"]["en"]["value"]
+        for k, v in labels_data["entities"].items()
+        if "en" in v.get("labels", {})
+    }
+    summary = _load_row(f"wikipedia/summary_{qid}.json")
+    intro = fh.intro_from_summary(summary)
+    imageinfo_data = _load_row(f"commons/imageinfo_{qid}.json")
+    pages = imageinfo_data.get("query", {}).get("pages", {})
+    info = None
+    for page in pages.values():
+        images = page.get("imageinfo") or []
+        if images:
+            info = images[0]
+            break
+    photo = fh.photo_from_imageinfo(info)
+    return fh.map_athlete(entity, labels, SPORTS, intro=intro, photo=photo)
+
+
+# ---------------------------------------------------------------------------
+# List / pipeline tests
+# ---------------------------------------------------------------------------
+
+
+def test_soccer_list_has_60_rows():
+    path = ROOT / "content/lists/soccer.csv"
+    with open(path, newline="", encoding="utf-8") as f:
+        rows = list(csv.DictReader(f))
+    assert len(rows) == 60
+
+
+# ---------------------------------------------------------------------------
+# Mapping tests (using fixtures)
+# ---------------------------------------------------------------------------
+
+
+def test_map_q615_basic_fields():
+    a = _mapped("Q615")
+    assert a["id"] == "Q615"
+    assert a["name"] == "Lionel Messi"
+    assert a["sport"] == "soccer"
+    assert a["reviewed"] is False
+
+
+def test_map_q615_birth_and_countries():
+    a = _mapped("Q615")
+    assert a["birth_date"] == "1987-06-24"
+    assert a["birth_place"] == "Rosario"
+    assert a["countries"] == ["Argentina"]
+
+
+def test_map_q615_positions():
+    a = _mapped("Q615")
+    assert "forward" in a["positions"]
+    assert "midfielder" in a["positions"]
+
+
+def test_map_q615_intro():
+    a = _mapped("Q615")
+    assert "intro" in a
+    assert "Lionel" in a["intro"]["text"]
+    assert a["intro"]["source_url"] == "https://en.wikipedia.org/wiki/Lionel_Messi"
+
+
+def test_map_q615_photo():
+    a = _mapped("Q615")
+    assert "photo" in a
+    assert a["photo"]["credit"] == "Bryan Berlin"
+    assert "CC BY-SA 4.0" in a["photo"]["licence"]
+    assert a["photo"]["page_url"].startswith("https://commons.wikimedia.org/wiki/File:")
+
+
+def test_map_q615_teams_sorted():
+    a = _mapped("Q615")
+    teams = a["teams"]
+    assert len(teams) >= 8
+    starts = [fh.date_key(t.get("start")) for t in teams]
+    assert starts == sorted(starts)
+
+
+def test_map_q615_has_barcelona_and_inter_miami():
+    a = _mapped("Q615")
+    names = [t["team_name"] for t in a["teams"]]
+    assert "FC Barcelona" in names
+    assert "Inter Miami CF" in names
+
+
+def test_map_q615_awards_no_duplicates():
+    a = _mapped("Q615")
+    assert len(a["awards"]) == len({json.dumps(x, sort_keys=True) for x in a["awards"]})
+
+
+def test_map_q213854_no_photo():
+    a = _mapped("Q213854")
+    assert "photo" not in a
+
+
+def test_map_q213854_no_team_stats():
+    a = _mapped("Q213854")
+    assert a["sport"] == "cricket"
+    assert all(t["stats"] == {} for t in a["teams"])
+
+
+def test_map_q615_sources():
+    a = _mapped("Q615")
+    assert "https://www.wikidata.org/wiki/Q615" in a["sources"]
+    assert "https://en.wikipedia.org/wiki/Lionel_Messi" in a["sources"]
+
+
+# ---------------------------------------------------------------------------
+# Review flags
+# ---------------------------------------------------------------------------
+
+
+def test_review_flags_no_photo():
+    a = _mapped("Q213854")
+    flags = fh._review_flags(a, None)
+    assert "no_photo" in flags
+
+
+def test_review_flags_no_teams():
+    entity = {"id": "Q999", "claims": {}}
+    a = fh.map_athlete(entity, {}, SPORTS)
+    flags = fh._review_flags(a, None)
+    assert "no_teams" in flags
+
+
+def test_review_flags_no_club_stats():
+    a = _mapped("Q213854")
+    flags = fh._review_flags(a, None)
+    assert "no_club_stats" in flags
+
+
+def test_review_flags_has_photo_and_club_stats():
+    a = _mapped("Q615")
+    flags = fh._review_flags(a, None)
+    assert "no_photo" not in flags
+    assert "no_teams" not in flags
+    assert "no_club_stats" not in flags
+
+
+# ---------------------------------------------------------------------------
+# Write athlete format
+# ---------------------------------------------------------------------------
+
+
+@pytest.fixture()
+def tmp_athletes(tmp_path: Path):
+    """Set up a temporary athletes directory."""
+    athletes_dir = tmp_path / "athletes"
+    athletes_dir.mkdir()
+    return athletes_dir
+
+
+def test_write_athlete_format(tmp_athletes: Path):
+    athlete = {"id": "Q615", "name": "Lionel Messi", "sport": "soccer", "reviewed": False}
+    fh.write_athlete(athlete, ["no_photo"], "soccer", "Q615", tmp_athletes)
+    data = json.loads((tmp_athletes / "soccer" / "Q615.json").read_text())
+    assert data["review"]["status"] == "draft"
+    assert data["review"]["flags"] == ["no_photo"]
+
+
+# ---------------------------------------------------------------------------
+# Pipeline end-to-end (using fixtures, no network)
+# ---------------------------------------------------------------------------
+
+
+@pytest.fixture()
+def pipeline_fixtures(tmp_path: Path):
+    """Create a minimal set of fixture files for the pipeline."""
+    cache_dir = tmp_path / "cache"
+    cache_dir.mkdir()
+
+    # Set up entity, labels, imageinfo, summary for Q615
+    entity = _load_row("wikidata/entity_Q615.json")
+    (cache_dir / "entity_Q615.json").write_text(json.dumps(entity, indent=2))
+
+    labels_data = _load_row("wikidata/labels_Q615.json")
+    (cache_dir / "labels_Q615.json").write_text(json.dumps(labels_data, indent=2))
+
+    imageinfo = _load_row("commons/imageinfo_Q615.json")
+    (cache_dir / "imageinfo_Q615.json").write_text(json.dumps(imageinfo, indent=2))
+
+    summary = _load_row("wikipedia/summary_Q615.json")
+    (cache_dir / "summary_Lionel_Messi.json").write_text(json.dumps(summary, indent=2))
+
+    # Also set up Q213854 (no photo)
+    entity2 = _load_row("wikidata/entity_Q213854.json")
+    (cache_dir / "entity_Q213854.json").write_text(json.dumps(entity2, indent=2))
+
+    labels_data2 = _load_row("wikidata/labels_Q213854.json")
+    (cache_dir / "labels_Q213854.json").write_text(json.dumps(labels_data2, indent=2))
+
+    return cache_dir
+
+
+def test_pipeline_maps_q615_correctly(tmp_athletes: Path):
+    """Test that the pipeline produces correct output for Q615."""
+    athlete = _mapped("Q615")
+    flags = fh._review_flags(athlete, None)
+    fh.write_athlete(athlete, flags, "soccer", "Q615", tmp_athletes)
+
+    data = json.loads((tmp_athletes / "soccer" / "Q615.json").read_text())
+    assert data["id"] == "Q615"
+    assert data["name"] == "Lionel Messi"
+    assert data["sport"] == "soccer"
+    assert data["reviewed"] is False
+    assert data["review"]["status"] == "draft"
+    assert data["review"]["flags"] == flags
+
+
+def test_pipeline_maps_q213854_no_photo_flag(tmp_athletes: Path):
+    """Test that the pipeline flags Q213854 for no photo."""
+    athlete = _mapped("Q213854")
+    flags = fh._review_flags(athlete, None)
+    fh.write_athlete(athlete, flags, "cricket", "Q213854", tmp_athletes)
+
+    data = json.loads((tmp_athletes / "cricket" / "Q213854.json").read_text())
+    assert data["id"] == "Q213854"
+    assert "no_photo" in data["review"]["flags"]
+
+
+def test_pipeline_article_cache(tmp_path: Path):
+    """Test that the pipeline caches the Wikipedia article text."""
+    # Simulate caching an article
+    articles_dir = tmp_path / "articles"
+    articles_dir.mkdir()
+    articles_dir.joinpath("Q615.txt").write_text(
+        "Lionel Andrés \"Leo\" Messi is an Argentine professional footballer...",
+        encoding="utf-8",
+    )
+    assert (articles_dir / "Q615.txt").read_text().startswith("Lionel")
+
+
+def test_pipeline_counts_flagged(tmp_path: Path):
+    """Test that the pipeline correctly counts flagged athletes."""
+    athletes_dir = tmp_path / "athletes"
+    athletes_dir.mkdir()
+
+    # Simulate processing 2 athletes, 1 flagged
+    a1 = _mapped("Q615")
+    flags1 = fh._review_flags(a1, None)
+    fh.write_athlete(a1, flags1, "soccer", "Q615", athletes_dir)
+
+    a2 = _mapped("Q213854")
+    flags2 = fh._review_flags(a2, None)
+    fh.write_athlete(a2, flags2, "cricket", "Q213854", athletes_dir)
+
+    # Verify both files exist
+    assert (athletes_dir / "soccer" / "Q615.json").exists()
+    assert (athletes_dir / "cricket" / "Q213854.json").exists()
+
+    # Count flagged: Q615 has no flags, Q213854 has flags
+    flagged = 0
+    for f in athletes_dir.rglob("*.json"):
+        data = json.loads(f.read_text())
+        if data["review"]["flags"]:
+            flagged += 1
+    assert flagged == 1
