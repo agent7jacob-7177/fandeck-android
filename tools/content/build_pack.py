@@ -1,0 +1,460 @@
+#!/usr/bin/env python3
+"""Build a sport pack from checked/approved athletes.
+
+Reads athlete drafts from content/athletes/<sport>/, filters those with
+review.status in (checked, approved), writes pack.json and index.json,
+copies them into app/src/main/assets/content/, generates a review HTML
+page, and optionally approves athletes.
+
+Usage:
+    python3 tools/content/build_pack.py              # build soccer pack
+    python3 tools/content/build_pack.py --sport cricket
+    python3 tools/content/build_pack.py --approve     # approve all checked athletes
+    python3 tools/content/build_pack.py --sport soccer --approve
+"""
+from __future__ import annotations
+
+import argparse
+import html
+import json
+import re
+import subprocess
+import sys
+import urllib.parse
+from datetime import datetime, timezone
+from pathlib import Path
+
+# ---------------------------------------------------------------------------
+# Paths
+# ---------------------------------------------------------------------------
+
+BASE = Path(__file__).resolve().parents[2]
+ATHLETES_DIR = BASE / "content" / "athletes"
+V1_DIR = BASE / "content" / "v1"
+INDEX_PATH = V1_DIR / "index.json"
+ASSETS_DIR = BASE / "app" / "src" / "main" / "assets" / "content"
+REVIEW_DIR = BASE / "content" / "review"
+VALIDATE_PATH = Path(__file__).resolve().parent / "validate.py"
+
+
+# ---------------------------------------------------------------------------
+# Helpers
+# ---------------------------------------------------------------------------
+
+
+def _load_json(path: Path) -> dict:
+    """Read and parse a JSON file."""
+    return json.loads(path.read_text(encoding="utf-8"))
+
+
+def _write_json(path: Path, data: dict) -> None:
+    """Write data as pretty-printed JSON."""
+    path.parent.mkdir(parents=True, exist_ok=True)
+    path.write_text(json.dumps(data, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
+
+
+def _load_all_athletes(sport: str) -> list[dict]:
+    """Load all athlete JSON files for a sport."""
+    sport_dir = ATHLETES_DIR / sport
+    if not sport_dir.exists():
+        return []
+    athletes = []
+    for json_file in sorted(sport_dir.glob("*.json")):
+        try:
+            data = json.loads(json_file.read_text(encoding="utf-8"))
+            athletes.append(data)
+        except (json.JSONDecodeError, OSError):
+            continue
+    return athletes
+
+
+def _filter_reviewed(athletes: list[dict], statuses: list[str]) -> list[dict]:
+    """Return athletes whose review.status is in the given statuses."""
+    result = []
+    for ath in athletes:
+        review = ath.get("review")
+        if isinstance(review, dict) and review.get("status") in statuses:
+            result.append(ath)
+    return result
+
+
+def _bump_pack_version(index: dict, sport: str) -> int:
+    """Increment pack_version for a sport; create entry if missing."""
+    for pack in index.get("packs", []):
+        if pack.get("sport") == sport:
+            pack["pack_version"] = pack.get("pack_version", 0) + 1
+            return pack["pack_version"]
+    # Add new pack entry
+    index.setdefault("packs", [])
+    index["packs"].append({
+        "sport": sport,
+        "pack_version": 1,
+        "count": 0,
+        "path": f"{sport}/pack.json",
+    })
+    return 1
+
+
+def _copy_to_assets(src: Path, dst: Path) -> None:
+    """Copy a file to the assets directory, preserving directory structure."""
+    dst.parent.mkdir(parents=True, exist_ok=True)
+    dst.write_text(src.read_text(encoding="utf-8"), encoding="utf-8")
+
+
+def _run_validate() -> bool:
+    """Run validate.py; return True if it passes."""
+    result = subprocess.run(
+        [sys.executable, str(VALIDATE_PATH)],
+        cwd=str(BASE),
+        capture_output=True,
+        text=True,
+    )
+    if result.returncode == 0:
+        print(result.stdout.strip())
+        return True
+    print(result.stderr.strip())
+    return False
+
+
+# ---------------------------------------------------------------------------
+# HTML review page generation
+# ---------------------------------------------------------------------------
+
+
+def _generate_review_html(sport: str, athletes: list[dict]) -> Path:
+    """Generate an HTML review page for a sport."""
+    REVIEW_DIR.mkdir(parents=True, exist_ok=True)
+    path = REVIEW_DIR / f"{sport}.html"
+
+    # Build sport name from index
+    index = _load_json(INDEX_PATH)
+    sport_name = sport
+    for s in index.get("sports", []):
+        if s.get("id") == sport:
+            sport_name = s.get("name", sport)
+            break
+
+    cards = []
+    for ath in athletes:
+        card = _build_card(ath)
+        cards.append(card)
+
+    html_content = _render_review_html(sport_name, athletes, cards)
+    path.write_text(html_content, encoding="utf-8")
+    return path
+
+
+def _build_card(ath: dict) -> dict:
+    """Build a card data structure for an athlete."""
+    review = ath.get("review") or {}
+    return {
+        "id": ath.get("id", ""),
+        "name": ath.get("name", ""),
+        "description": ath.get("description"),
+        "sport": ath.get("sport", ""),
+        "reviewed": ath.get("reviewed", False),
+        "review_status": review.get("status", "draft"),
+        "review_flags": review.get("flags", []),
+        "checked_by": review.get("checked_by"),
+        "approved_by": review.get("approved_by"),
+        "photo": ath.get("photo"),
+        "birth_date": ath.get("birth_date"),
+        "birth_place": ath.get("birth_place"),
+        "countries": ath.get("countries") or [],
+        "positions": ath.get("positions") or [],
+        "height_cm": ath.get("height_cm"),
+        "intro": ath.get("intro"),
+        "teams": ath.get("teams") or [],
+        "awards": ath.get("awards") or [],
+        "facts": ath.get("facts") or [],
+        "events": ath.get("events") or [],
+        "links": ath.get("links") or {},
+        "sources": ath.get("sources") or [],
+    }
+
+
+def _render_review_html(sport_name: str, athletes: list[dict], cards: list[dict]) -> str:
+    """Render the full HTML review page."""
+    status_colors = {
+        "draft": "#6c757d",
+        "checked": "#0d6efd",
+        "approved": "#198754",
+    }
+
+    # Count by status
+    counts = {"draft": 0, "checked": 0, "approved": 0}
+    for c in cards:
+        st = c["review_status"]
+        if st in counts:
+            counts[st] += 1
+
+    cards_html = ""
+    for card in cards:
+        cards_html += _render_card(card, status_colors)
+
+    return f"""<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{sport_name} Review</title>
+<style>
+  * {{ box-sizing: border-box; margin: 0; padding: 0; }}
+  body {{ font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; background: #f8f9fa; padding: 24px; }}
+  h1 {{ margin-bottom: 8px; font-size: 24px; }}
+  .summary {{ margin-bottom: 24px; color: #666; font-size: 14px; }}
+  .summary span {{ margin-right: 16px; }}
+  .summary .badge {{ display: inline-block; padding: 2px 8px; border-radius: 10px; color: #fff; font-size: 12px; }}
+  .card {{ background: #fff; border: 1px solid #dee2e6; border-radius: 8px; padding: 16px; margin-bottom: 16px; }}
+  .card-header {{ display: flex; align-items: center; gap: 12px; margin-bottom: 8px; }}
+  .card-photo {{ width: 64px; height: 64px; border-radius: 50%; object-fit: cover; background: #e9ecef; }}
+  .card-name {{ font-size: 18px; font-weight: 600; }}
+  .card-desc {{ color: #666; font-size: 13px; }}
+  .card-status {{ display: inline-block; padding: 2px 8px; border-radius: 10px; color: #fff; font-size: 11px; margin-left: 8px; }}
+  .section {{ margin: 8px 0; font-size: 14px; }}
+  .section h3 {{ font-size: 14px; font-weight: 600; margin-bottom: 4px; color: #495057; }}
+  .fact {{ margin: 4px 0; padding: 4px 8px; background: #f8f9fa; border-left: 3px solid #0d6efd; border-radius: 3px; font-size: 13px; }}
+  .fact a {{ color: #0d6efd; text-decoration: none; }}
+  .flag {{ color: #dc3545; font-size: 12px; margin: 2px 0; }}
+  .team {{ margin: 2px 0; font-size: 13px; }}
+  .award {{ margin: 2px 0; font-size: 13px; }}
+  .approved {{ color: #198754; font-size: 12px; }}
+  .checked {{ color: #0d6efd; font-size: 12px; }}
+</style>
+</head>
+<body>
+<h1>{_esc(sport_name)} Review</h1>
+<div class="summary">
+  <span>Total: {len(cards)}</span>
+  {''.join(f'<span><span class="badge" style="background:{status_colors[s]}">{_esc(s)}</span> {_esc(str(c))}</span>' for s, c in counts.items() if c)}
+</div>
+{cards_html}
+</body>
+</html>"""
+
+
+def _render_card(card: dict, status_colors: dict) -> str:
+    """Render a single athlete card."""
+    photo_html = ""
+    if card.get("photo"):
+        photo = card["photo"]
+        photo_html = f'<img class="card-photo" src="{_esc(photo.get("url", ""))}" alt="{_esc(card["name"])}" title="{_esc(photo.get("credit", ""))}">'
+
+    status = card["review_status"]
+    color = status_colors.get(status, "#6c757d")
+    status_html = f'<span class="card-status" style="background:{color}">{_esc(status)}</span>'
+
+    desc_html = f'<div class="card-desc">{_esc(card.get("description", ""))}</div>' if card.get("description") else ""
+
+    # Teams
+    teams_html = ""
+    for t in card.get("teams", []):
+        parts = [_esc(t.get("team_name", ""))]
+        if t.get("start"):
+            parts.append(f"({_esc(t['start'])}")
+            parts.append(_esc(t.get("end", "present")) + ")")
+        stats = t.get("stats")
+        if stats:
+            parts.append(f" [{', '.join(f'{k}: {v}' for k, v in stats.items())}]")
+        teams_html += f'<div class="team">{"".join(parts)}</div>'
+
+    # Awards
+    awards_html = ""
+    for a in card.get("awards", []):
+        part = _esc(a.get("name", ""))
+        if a.get("year"):
+            part += f" ({_esc(a['year'])})"
+        awards_html += f'<div class="award">{part}</div>'
+
+    # Facts
+    facts_html = ""
+    for f in card.get("facts", []):
+        text = _esc(f.get("text", ""))
+        src = f.get("source_url")
+        if src:
+            text += f' <a href="{_esc(src)}">[src]</a>'
+        facts_html += f'<div class="fact">{text}</div>'
+
+    # Flags
+    flags_html = ""
+    for flag in card.get("review_flags", []):
+        flags_html += f'<div class="flag">Flag: {_esc(flag)}</div>'
+
+    # Approved by
+    approved_html = ""
+    if card.get("approved_by"):
+        approved_html = f'<div class="approved">Approved by {_esc(card["approved_by"])}</div>'
+    elif card.get("checked_by"):
+        approved_html = f'<div class="checked">Checked by {_esc(card["checked_by"])}</div>'
+
+    return f"""<div class="card">
+  <div class="card-header">
+    {photo_html}
+    <div>
+      <span class="card-name">{_esc(card["name"])}</span>
+      {status_html}
+    </div>
+  </div>
+  {desc_html}
+  {teams_html and '<div class="section"><h3>Teams</h3>' + teams_html + '</div>'}
+  {awards_html and '<div class="section"><h3>Awards</h3>' + awards_html + '</div>'}
+  {facts_html and '<div class="section"><h3>Facts</h3>' + facts_html + '</div>'}
+  {flags_html}
+  {approved_html}
+</div>"""
+
+
+def _esc(text: str) -> str:
+    """HTML-escape a string."""
+    if not text:
+        return ""
+    return html.escape(str(text), quote=True)
+
+
+# ---------------------------------------------------------------------------
+# Approve
+# ---------------------------------------------------------------------------
+
+
+def approve_athletes(sport: str) -> int:
+    """Set review.status=approved, reviewed=true, approved_by for checked athletes.
+
+    Returns the number of athletes approved.
+    """
+    athletes = _load_all_athletes(sport)
+    approved = 0
+    for ath in athletes:
+        review = ath.get("review") or {}
+        if review.get("status") == "checked":
+            review["status"] = "approved"
+            ath["reviewed"] = True
+            review["approved_by"] = "build_pack"
+            ath["review"] = review
+            approved += 1
+            # Write back
+            qid = ath["id"]
+            ath_path = ATHLETES_DIR / sport / f"{qid}.json"
+            if ath_path.exists():
+                _write_json(ath_path, ath)
+    return approved
+
+
+# ---------------------------------------------------------------------------
+# Build
+# ---------------------------------------------------------------------------
+
+
+def build_pack(sport: str, approve: bool = False) -> dict:
+    """Build a pack for the given sport.
+
+    Returns a dict with summary info.
+    """
+    result = {
+        "sport": sport,
+        "total": 0,
+        "approved": 0,
+        "pack_version": 0,
+        "copy_success": False,
+        "validate_ok": False,
+    }
+
+    # Load all athletes
+    all_athletes = _load_all_athletes(sport)
+    result["total"] = len(all_athletes)
+
+    # Filter for checked/approved
+    approved_athletes = _filter_reviewed(all_athletes, ["checked", "approved"])
+    result["approved"] = len(approved_athletes)
+
+    if not approved_athletes:
+        print(f"No checked/approved athletes found for {sport}")
+        return result
+
+    # Generate review HTML
+    review_path = _generate_review_html(sport, approved_athletes)
+    print(f"Review page: {review_path}")
+
+    if approve:
+        n = approve_athletes(sport)
+        print(f"Approved {n} athlete(s)")
+        # Reload now-approved athletes
+        approved_athletes = _filter_reviewed(_load_all_athletes(sport), ["checked", "approved"])
+        result["approved"] = len(approved_athletes)
+
+    # Build pack.json
+    generated_at = datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
+    pack_data = {
+        "schema_version": 1,
+        "pack_version": 0,  # will be bumped in index
+        "sport": sport,
+        "generated_at": generated_at,
+        "licence": "CC BY-SA 4.0",
+        "athletes": approved_athletes,
+    }
+
+    # Load and update index.json
+    index = _load_json(INDEX_PATH)
+    new_version = _bump_pack_version(index, sport)
+    pack_data["pack_version"] = new_version
+
+    # Update count in index
+    for pack in index.get("packs", []):
+        if pack.get("sport") == sport:
+            pack["count"] = len(approved_athletes)
+            break
+
+    # Write pack.json
+    pack_path = V1_DIR / sport / "pack.json"
+    _write_json(pack_path, pack_data)
+    print(f"Wrote {pack_path}")
+
+    # Write updated index.json
+    _write_json(INDEX_PATH, index)
+    print(f"Updated {INDEX_PATH}")
+
+    # Copy to assets
+    _copy_to_assets(pack_path, ASSETS_DIR / sport / "pack.json")
+    _copy_to_assets(INDEX_PATH, ASSETS_DIR / "index.json")
+    print(f"Copied to app/src/main/assets/content/")
+
+    result["pack_version"] = new_version
+    result["copy_success"] = True
+
+    # Run validate
+    if _run_validate():
+        result["validate_ok"] = True
+        print("Validation passed")
+    else:
+        print("Validation failed")
+
+    return result
+
+
+# ---------------------------------------------------------------------------
+# CLI
+# ---------------------------------------------------------------------------
+
+
+def main() -> None:
+    parser = argparse.ArgumentParser(description="Build a FanDeck sport pack")
+    parser.add_argument(
+        "--sport",
+        default="soccer",
+        help="Sport id to build (default: soccer)",
+    )
+    parser.add_argument(
+        "--approve",
+        action="store_true",
+        help="Approve all checked athletes before building",
+    )
+    args = parser.parse_args()
+
+    result = build_pack(args.sport, approve=args.approve)
+    print(json.dumps(result, indent=2))
+
+    if not result["validate_ok"]:
+        sys.exit(1)
+
+
+if __name__ == "__main__":
+    main()
