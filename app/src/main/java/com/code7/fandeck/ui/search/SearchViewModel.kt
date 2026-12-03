@@ -74,9 +74,10 @@ class SearchViewModel(
                                     val c = content
                                     c.packs.value.values
                                         .flatMap { it.athletes }
-                                        .filter { it.name.contains(query, ignoreCase = true) }
                                         .map { it.id }
                                         .toSet()
+                                        // A hit is featured when it is in a curated pack (by id, not by name).
+                                        .intersect(hits.map { it.id }.toSet())
                                 } else {
                                     emptySet()
                                 }
