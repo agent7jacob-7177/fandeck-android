@@ -188,7 +188,7 @@ class UserRepositoryTest {
                     teams = listOf(TeamSpell("Q7156", "FC Barcelona", TeamKind.CLUB, stats = mapOf("apps" to 520))),
                     awards = listOf(Award("Ballon d'Or", PartialDate("2009"))),
                 )
-            repo.pin(athlete("Q1"), notify = false)
+            repo.pin(athlete("Q1"), notify = true)
             repo.setSlot("Q1", 4)
             repo.setBadge("Q1", "New award")
             repo.setSnapshot("Q1", snapshot)
@@ -198,6 +198,30 @@ class UserRepositoryTest {
             assertEquals(
                 Pin("Q1", "Renamed", "soccer", 0, notify = true, snapshot = snapshot, slot = 4, badge = "New award"),
                 repo.pins.first().single(),
+            )
+        }
+
+    @Test
+    fun turningNotifyOnClearsTheSnapshot() =
+        runTest {
+            repo.pin(athlete("Q1"), notify = true)
+            repo.setSnapshot("Q1", PinSnapshot())
+
+            repo.pin(athlete("Q1"), notify = false)
+            assertEquals(
+                PinSnapshot(),
+                repo.pins
+                    .first()
+                    .single()
+                    .snapshot,
+            )
+
+            repo.pin(athlete("Q1"), notify = true)
+            assertNull(
+                repo.pins
+                    .first()
+                    .single()
+                    .snapshot,
             )
         }
 
