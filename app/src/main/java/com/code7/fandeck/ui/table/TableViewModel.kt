@@ -4,6 +4,7 @@ import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.code7.fandeck.data.content.ContentRepository
 import com.code7.fandeck.data.model.Athlete
+import com.code7.fandeck.data.user.Interest
 import com.code7.fandeck.data.user.InterestRepository
 import com.code7.fandeck.data.user.Pin
 import com.code7.fandeck.data.user.UserRepository
@@ -53,6 +54,9 @@ sealed interface TableUiState {
      * A deal on the table. [number] counts deals (it keys the deal animation) and [seed] places
      * the cards with `layoutTable`. The first [dealtCount] cards were dealt; the rest were put
      * down from the overlay since, each into a free slot.
+     *
+     * [personalised] is true when the deal had interests to go on. [interests] are the strongest
+     * ones as they are now, and [forYou] is how many cards of a deal are not wildcards.
      */
     data class Dealt(
         val number: Int,
@@ -60,6 +64,9 @@ sealed interface TableUiState {
         val cards: List<TableCardUi>,
         val notice: TableNotice?,
         val dealtCount: Int = cards.size,
+        val personalised: Boolean = false,
+        val interests: List<InterestRow> = emptyList(),
+        val forYou: Int = TableViewModel.PHONE_CARDS - TableViewModel.WILDCARDS,
     ) : TableUiState
 }
 
@@ -95,6 +102,7 @@ class TableViewModel(
         val cards: List<Card>,
         val notice: TableNotice?,
         val dealtCount: Int = cards.size,
+        val personalised: Boolean = false,
     )
 
     private sealed interface Table {
@@ -111,11 +119,11 @@ class TableViewModel(
     private var dealing: Job? = null
 
     val state: StateFlow<TableUiState> =
-        combine(table, user.pins) { table, pins ->
+        combine(table, user.pins, interests.weights) { table, pins, weights ->
             when (table) {
                 Table.Loading -> TableUiState.Loading
                 Table.Empty -> TableUiState.Empty
-                is Table.Dealt -> table.deal.toUi(pins.associateBy { it.athleteId })
+                is Table.Dealt -> table.deal.toUi(pins.associateBy { it.athleteId }, weights)
             }
         }.stateIn(viewModelScope, SharingStarted.Eagerly, TableUiState.Loading)
 
@@ -131,6 +139,11 @@ class TableViewModel(
     fun dealAgain() {
         if (dealing?.isActive == true) return
         dealing = viewModelScope.launch { deal() }
+    }
+
+    /** Forgets every learned interest. The cards stay; the next deal is random. */
+    fun resetInterests() {
+        viewModelScope.launch { interests.reset() }
     }
 
     /** Hides the toast or the tip. */
@@ -217,29 +230,35 @@ class TableViewModel(
                     seed = random.nextLong(),
                     cards = livePins.map { Card(it, wildcard = false) } + dealt.map { Card(it.athlete, it.wildcard) },
                     notice = notice,
+                    personalised = weights.isNotEmpty(),
                 ),
             )
     }
 
-    private fun Deal.toUi(pins: Map<String, Pin>) =
-        TableUiState.Dealt(
-            number = number,
-            seed = seed,
-            cards =
-                cards.map { card ->
-                    val pin = pins[card.athlete.id]
-                    TableCardUi(
-                        card.athlete,
-                        card.wildcard,
-                        pinned = pin != null,
-                        badge = pin?.badge,
-                        slot = pin?.slot,
-                        landings = card.landings,
-                    )
-                },
-            notice = notice,
-            dealtCount = dealtCount,
-        )
+    private fun Deal.toUi(
+        pins: Map<String, Pin>,
+        weights: List<Interest>,
+    ) = TableUiState.Dealt(
+        number = number,
+        seed = seed,
+        cards =
+            cards.map { card ->
+                val pin = pins[card.athlete.id]
+                TableCardUi(
+                    card.athlete,
+                    card.wildcard,
+                    pinned = pin != null,
+                    badge = pin?.badge,
+                    slot = pin?.slot,
+                    landings = card.landings,
+                )
+            },
+        notice = notice,
+        dealtCount = dealtCount,
+        personalised = personalised,
+        interests = interestRows(weights) { content.sport(it)?.name },
+        forYou = cardCount - WILDCARDS,
+    )
 
     companion object {
         /** Cards per deal on phones and on tablets (PLAN.md section 11, decision 2). */
