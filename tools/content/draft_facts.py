@@ -29,7 +29,13 @@ CACHE_DIR = BASE / "content" / ".cache"
 ARTICLES_DIR = CACHE_DIR / "articles"
 ATHLETES_DIR = BASE / "content" / "athletes"
 LISTS_DIR = BASE / "content" / "lists"
-LLM_URL = "http://localhost:8336/v1"
+import os
+
+LLM_URL = os.environ.get("FANDECK_LLM_URL", "http://localhost:8336/v1")
+# The lead and early sections hold the facts we want; long articles would crowd the context window.
+ARTICLE_CHARS = 30000
+EVENT_KINDS = {"debut", "milestone", "record", "injury", "retirement", "other"}
+DATE = re.compile(r"^\d{4}(-\d{2}(-\d{2})?)?$")
 
 
 # ---------------------------------------------------------------------------
@@ -45,15 +51,34 @@ def _llm_call(prompt: str) -> str:
             {"role": "system", "content": "You are a sports researcher. Return only valid JSON."},
             {"role": "user", "content": prompt},
         ],
-        "temperature": 0.7,
+        "temperature": 0.2,
         "max_tokens": 2000,
         "stream": False,
+        "chat_template_kwargs": {"enable_thinking": False},
     }).encode("utf-8")
     req = urllib.request.Request(url, data=body, headers={
         "Content-Type": "application/json",
     })
-    with urllib.request.urlopen(req, timeout=120) as resp:
+    with urllib.request.urlopen(req, timeout=600) as resp:
         return json.loads(resp.read().decode("utf-8"))["choices"][0]["message"]["content"]
+
+
+VERIFY_PROMPT = (
+    "Claim: {text}\nQuote: {quote}\n\n"
+    "Is every detail of the claim (who, what, numbers, and the date {date}) stated in the quote itself, "
+    "without outside knowledge? Answer only YES or NO."
+)
+
+
+def _supported(text: str, quote: str, date: str | None = None) -> bool:
+    """Second pass: the local model must confirm the quote alone supports the claim."""
+    answer = _llm_call(VERIFY_PROMPT.format(text=text, quote=quote, date=date or "(none)"))
+    return answer.strip().upper().startswith("YES")
+
+
+def _year_in_quote(date: str, quote: str) -> bool:
+    """An event's year must be written in its quote (dates the model inferred from context are not kept)."""
+    return date[:4] in quote
 
 
 def _extract_json(text: str) -> str:
@@ -142,7 +167,7 @@ def draft_for_athlete(athlete: dict, article: str) -> dict:
         f'    {{"date": "YYYY-MM-DD or YYYY or null", "kind": "debut|milestone|record|injury|retirement|other", "text": "event description", "quote": "exact quote from the article"}}\n'
         f"  ]\n"
         f"}}\n\n"
-        f"Article:\n{article}"
+        f"Article:\n{article[:ARTICLE_CHARS]}"
     )
 
     raw = _llm_call(prompt)
@@ -154,12 +179,16 @@ def draft_for_athlete(athlete: dict, article: str) -> dict:
     kept_events = []
     evidence = []
 
+    source_url = (athlete.get("links") or {}).get("wikipedia") or (athlete.get("intro") or {}).get("source_url")
+    if not source_url:
+        # Every fact needs the article it came from (DATA_FORMAT 4); without one keep nothing.
+        facts, events = [], []
     for fact in facts:
         quote = fact.get("quote", "")
-        if quote and _quote_matches(quote, article):
+        if quote and _quote_matches(quote, article) and _supported(fact.get("text", ""), quote):
             kept_facts.append({
                 "text": fact["text"],
-                "source_url": athlete.get("links", {}).get("wikipedia", athlete.get("sources", [None])[0] if athlete.get("sources") else None),
+                "source_url": source_url,
             })
             evidence.append({"type": "fact", "text": fact["text"], "quote": quote})
         else:
@@ -167,12 +196,21 @@ def draft_for_athlete(athlete: dict, article: str) -> dict:
 
     for event in events:
         quote = event.get("quote", "")
-        if quote and _quote_matches(quote, article):
+        date = event.get("date")
+        date = str(date) if date is not None else None
+        valid = bool(date and DATE.match(date)) and event.get("kind", "other") in EVENT_KINDS
+        if (
+            valid
+            and quote
+            and _quote_matches(quote, article)
+            and _year_in_quote(date, quote)
+            and _supported(event.get("text", ""), quote, date)
+        ):
             event_out = {
                 "date": event.get("date"),
                 "kind": event.get("kind", "other"),
                 "text": event["text"],
-                "source_url": athlete.get("links", {}).get("wikipedia", athlete.get("sources", [None])[0] if athlete.get("sources") else None),
+                "source_url": source_url,
             }
             kept_events.append(event_out)
             evidence.append({"type": "event", "text": event["text"], "quote": quote})
@@ -181,10 +219,15 @@ def draft_for_athlete(athlete: dict, article: str) -> dict:
 
     athlete["facts"] = kept_facts
     athlete["events"] = kept_events
-    athlete["review"]["flags"] = athlete.get("review", {}).get("flags", [])
+    athlete.setdefault("review", {})
+    athlete["review"]["flags"] = [f for f in athlete["review"].get("flags", []) if f != "fewer_than_3_facts"]
+    if not source_url:
+        athlete["review"]["flags"].append("no_wikipedia_source")
     if len(kept_facts) < 3:
         athlete["review"]["flags"].append("fewer_than_3_facts")
     athlete["review"]["evidence"] = evidence
+    if source_url and source_url not in athlete.setdefault("sources", []):
+        athlete["sources"].append(source_url)
     return athlete
 
 

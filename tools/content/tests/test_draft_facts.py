@@ -24,6 +24,13 @@ FIX = ROOT / "app/src/test/resources/fixtures"
 # ---------------------------------------------------------------------------
 
 
+
+@pytest.fixture(autouse=True)
+def _quotes_support_claims(request, monkeypatch):
+    """Most tests are about extraction; the support check is stubbed unless a test opts out."""
+    if "real_support_check" not in request.keywords:
+        monkeypatch.setattr(df, "_supported", lambda text, quote, date=None: True)
+
 def _load_athlete(qid: str) -> dict:
     """Load an athlete JSON from the athletes directory."""
     path = ROOT / "content/athletes/soccer" / f"{qid}.json"
@@ -172,7 +179,7 @@ def test_draft_keeps_valid_facts():
             {"text": "Messi is a forward.", "quote": "This quote does not exist in the article."},
         ],
         "events": [
-            {"date": None, "kind": "milestone", "text": "Joined Inter Miami", "quote": "He plays as a forward for Inter Miami."},
+            {"date": "1987", "kind": "other", "text": "Born in Rosario", "quote": "Lionel Messi was born in Rosario, Argentina in 1987."},
         ],
     })
 
@@ -425,10 +432,11 @@ def test_draft_all_rejected():
 
 
 def test_draft_with_no_sources():
-    """Facts should still be written even if athlete has no sources."""
+    """Without a Wikipedia URL nothing is kept and the athlete is flagged."""
     athlete = _load_athlete("Q615")
     athlete["sources"] = []
     athlete["links"] = {}
+    athlete.pop("intro", None)
     article = "Lionel Messi is a great player."
 
     mock_response = json.dumps({
@@ -439,12 +447,12 @@ def test_draft_with_no_sources():
     with patch("draft_facts._llm_call", return_value=mock_response):
         result = df.draft_for_athlete(athlete, article)
 
-    assert len(result["facts"]) == 1
-    assert result["facts"][0]["source_url"] is None
+    assert result["facts"] == []
+    assert "no_wikipedia_source" in result["review"]["flags"]
 
 
 def test_draft_with_no_wikipedia_link():
-    """source_url should fall back to the first source."""
+    """source_url falls back to the intro's Wikipedia URL."""
     athlete = _load_athlete("Q615")
     athlete["links"] = {}
     article = "Lionel Messi is a great player."
@@ -458,4 +466,47 @@ def test_draft_with_no_wikipedia_link():
         result = df.draft_for_athlete(athlete, article)
 
     assert len(result["facts"]) == 1
-    assert result["facts"][0]["source_url"] == "https://www.wikidata.org/wiki/Q615"
+    assert result["facts"][0]["source_url"] == "https://en.wikipedia.org/wiki/Lionel_Messi"
+
+
+def test_event_with_bad_date_or_kind_is_rejected():
+    athlete = _load_athlete("Q615")
+    article = "He made his debut in 2004. He retired."
+    mock_response = json.dumps({
+        "facts": [],
+        "events": [
+            {"date": "2004", "kind": "debut", "text": "Debut.", "quote": "He made his debut in 2004."},
+            {"date": "2005", "kind": "debut", "text": "Debut again.", "quote": "He made his debut in 2004."},
+            {"date": None, "kind": "retirement", "text": "Retired.", "quote": "He retired."},
+            {"date": "2004", "kind": "transfer", "text": "Moved.", "quote": "He made his debut in 2004."},
+        ],
+    })
+    with patch("draft_facts._llm_call", return_value=mock_response):
+        result = df.draft_for_athlete(athlete, article)
+    assert [e["text"] for e in result["events"]] == ["Debut."]
+
+
+def test_rerun_does_not_duplicate_flags():
+    athlete = _load_athlete("Q615")
+    mock_response = json.dumps({"facts": [], "events": []})
+    with patch("draft_facts._llm_call", return_value=mock_response):
+        df.draft_for_athlete(athlete, "x")
+        result = df.draft_for_athlete(athlete, "x")
+    assert result["review"]["flags"].count("fewer_than_3_facts") == 1
+
+
+@pytest.mark.real_support_check
+def test_unsupported_claims_are_dropped():
+    athlete = _load_athlete("Q615")
+    article = "The U.S. defeated Norway 2-1 to win the World Cup in 1991. She scored 10 goals."
+    extraction = json.dumps({
+        "facts": [
+            {"text": "She scored the winning goal in the final.", "quote": "The U.S. defeated Norway 2-1 to win the World Cup in 1991."},
+            {"text": "She scored 10 goals.", "quote": "She scored 10 goals."},
+        ],
+        "events": [],
+    })
+    answers = iter([extraction, "NO", "YES"])
+    with patch("draft_facts._llm_call", side_effect=lambda prompt: next(answers)):
+        result = df.draft_for_athlete(athlete, article)
+    assert [f["text"] for f in result["facts"]] == ["She scored 10 goals."]
