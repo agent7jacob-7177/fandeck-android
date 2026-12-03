@@ -82,19 +82,15 @@
   ],
   "facts": [
     {
-      "text": "Mia Hamm is widely considered one of the best and most influential female soccer players of all time.",
-      "source_url": "https://en.wikipedia.org/wiki/Mia_Hamm"
-    },
-    {
       "text": "As of March 2026, Hamm ranks third on the list of most international goals scored by players of any gender.",
       "source_url": "https://en.wikipedia.org/wiki/Mia_Hamm"
     },
     {
-      "text": "Hamm scored her 100th international goal on September 18, 1998, in a friendly match against Russia.",
+      "text": "Hamm was the first woman inducted into the World Football Hall of Fame.",
       "source_url": "https://en.wikipedia.org/wiki/Mia_Hamm"
     },
     {
-      "text": "Hamm is a co-owner of the professional soccer clubs Los Angeles FC and Angel City FC.",
+      "text": "Hamm scored her 158th international goal, setting the record for most international goals scored by a player of any gender at the time.",
       "source_url": "https://en.wikipedia.org/wiki/Mia_Hamm"
     }
   ],
@@ -120,7 +116,7 @@
   ],
   "links": {
     "wikipedia": "https://en.wikipedia.org/wiki/Mia_Hamm",
-    "official_site": "http://www.miafoundation.org/",
+    "official_site": null,
     "x": "MiaHamm"
   },
   "sources": [
@@ -129,13 +125,15 @@
     "https://commons.wikimedia.org/wiki/File:Mia_Hamm_2010_cropped.jpg"
   ],
   "review": {
-    "status": "draft",
+    "status": "checked",
     "flags": [],
     "evidence": [
       {
         "type": "fact",
         "text": "Mia Hamm is widely considered one of the best and most influential female soccer players of all time.",
-        "quote": "Hailed as a soccer icon, she is widely considered one of the best and most influential female players of all time."
+        "quote": "Hailed as a soccer icon, she is widely considered one of the best and most influential female players of all time.",
+        "rejected": true,
+        "reason": "subjective praise"
       },
       {
         "type": "fact",
@@ -151,12 +149,16 @@
       {
         "type": "fact",
         "text": "Hamm scored her 100th international goal on September 18, 1998, in a friendly match against Russia.",
-        "quote": "On September 18, she scored her 100th international goal in a friendly match against Russia in Rochester, New York."
+        "quote": "On September 18, she scored her 100th international goal in a friendly match against Russia in Rochester, New York.",
+        "rejected": true,
+        "reason": "year 1998 is not in the quote"
       },
       {
         "type": "fact",
         "text": "Hamm is a co-owner of the professional soccer clubs Los Angeles FC and Angel City FC.",
-        "quote": "Hamm is a co-owner of the professional soccer clubs Los Angeles FC and Angel City FC."
+        "quote": "Hamm is a co-owner of the professional soccer clubs Los Angeles FC and Angel City FC.",
+        "rejected": true,
+        "reason": "present-tense ownership, no date"
       },
       {
         "type": "event",
@@ -184,7 +186,18 @@
         "type": "event",
         "text": "Hamm announced that she would retire after the 2004 Summer Olympics in Athens.",
         "quote": "On May 14, 2004, Hamm announced that she would retire after the 2004 Summer Olympics in Athens."
+      },
+      {
+        "type": "fact",
+        "text": "Hamm was the first woman inducted into the World Football Hall of Fame.",
+        "quote": "Hamm was inducted into the National Soccer Hall of Fame, Alabama Sports Hall of Fame, Texas Sports Hall of Fame, and North Carolina Soccer Hall of Fame, and was the first woman inducted into the World Football Hall of Fame."
+      },
+      {
+        "type": "fact",
+        "text": "Hamm scored her 158th international goal, setting the record for most international goals scored by a player of any gender at the time.",
+        "quote": "During the tour, Hamm scored her 158th international goal, setting the record for most international goals scored by a player of any gender."
       }
-    ]
+    ],
+    "checked_by": "claude-sonnet (agent7)"
   }
 }

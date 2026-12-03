@@ -116,15 +116,11 @@
   ],
   "facts": [
     {
-      "text": "Jude Bellingham is an English professional footballer who plays as an attacking midfielder for Real Madrid and the England national team.",
-      "source_url": "https://en.wikipedia.org/wiki/Jude_Bellingham"
-    },
-    {
       "text": "Bellingham became the youngest first-team player in Birmingham City's history when he made his senior debut in August 2019 at the age of 16.",
       "source_url": "https://en.wikipedia.org/wiki/Jude_Bellingham"
     },
     {
-      "text": "He signed for Real Madrid in 2023 for a base transfer fee of €103 million.",
+      "text": "Bellingham signed for Real Madrid in 2023 for €103 million.",
       "source_url": "https://en.wikipedia.org/wiki/Jude_Bellingham"
     },
     {
@@ -152,22 +148,24 @@
     "https://commons.wikimedia.org/wiki/File:Jude_Bellingham_England_v_Ghana_23_June_2026-061_(second_cropped).jpg"
   ],
   "review": {
-    "status": "draft",
+    "status": "checked",
     "flags": [],
     "evidence": [
       {
         "type": "fact",
         "text": "Jude Bellingham is an English professional footballer who plays as an attacking midfielder for Real Madrid and the England national team.",
-        "quote": "Jude Victor William Bellingham (born 29 June 2003) is an English professional footballer who plays as an attacking midfielder for La Liga club Real Madrid and the England national team."
+        "quote": "Jude Victor William Bellingham (born 29 June 2003) is an English professional footballer who plays as an attacking midfielder for La Liga club Real Madrid and the England national team.",
+        "rejected": true,
+        "reason": "present-tense club/role claim, no date"
       },
       {
         "type": "fact",
         "text": "Bellingham became the youngest first-team player in Birmingham City's history when he made his senior debut in August 2019 at the age of 16.",
-        "quote": "On 6 August, when he started the EFL Cup first round visit to Portsmouth, Bellingham became the youngest first-team player in Birmingham City's history, at 16 years and 38 days."
+        "quote": "Bellingham joined Birmingham City as an under-8, became the club's youngest first-team player when he made his senior debut in August 2019 at the age of 16, and played regularly during the 2019–20 season."
       },
       {
         "type": "fact",
-        "text": "He signed for Real Madrid in 2023 for a base transfer fee of €103 million.",
+        "text": "Bellingham signed for Real Madrid in 2023 for €103 million.",
         "quote": "Bellingham signed for Real Madrid in 2023 for €103 million."
       },
       {
@@ -204,6 +202,7 @@
         "quote": "On 18 July, during the third-place match against France, Bellingham scored in a 6–4 victory to bring his total to seven goals for the tournament, making his tally the outright most ever by an England player in a single World Cup edition.",
         "rejected": true
       }
-    ]
+    ],
+    "checked_by": "claude-sonnet (agent7)"
   }
 }

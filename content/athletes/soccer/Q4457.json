@@ -217,14 +217,8 @@
     },
     {
       "date": "1977",
-      "kind": "other",
-      "text": "Beckenbauer retired from international football at the age of 31 following his move to the New York Cosmos.",
-      "source_url": "https://en.wikipedia.org/wiki/Franz_Beckenbauer"
-    },
-    {
-      "date": "2024-01-07",
       "kind": "retirement",
-      "text": "Franz Beckenbauer died at the age of 78 due to natural causes.",
+      "text": "Beckenbauer retired from international football at the age of 31 following his move to the New York Cosmos.",
       "source_url": "https://en.wikipedia.org/wiki/Franz_Beckenbauer"
     }
   ],
@@ -241,7 +235,7 @@
     "https://commons.wikimedia.org/wiki/File:Franz_Beckenbauer_(1975).jpg"
   ],
   "review": {
-    "status": "draft",
+    "status": "checked",
     "flags": [],
     "evidence": [
       {
@@ -290,8 +284,11 @@
       {
         "type": "event",
         "text": "Franz Beckenbauer died at the age of 78 due to natural causes.",
-        "quote": "Beckenbauer died on 7 January 2024, at the age of 78, due to natural causes as announced by his family in a note sent to Deutsche Presse-Agentur."
+        "quote": "Beckenbauer died on 7 January 2024, at the age of 78, due to natural causes as announced by his family in a note sent to Deutsche Presse-Agentur.",
+        "rejected": true,
+        "reason": "death is not a retirement; death_date already holds it"
       }
-    ]
+    ],
+    "checked_by": "claude-sonnet (agent7)"
   }
 }

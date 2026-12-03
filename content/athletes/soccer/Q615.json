@@ -229,40 +229,12 @@
       "year": "2007"
     },
     {
-      "name": "Globe Soccer Awards",
-      "year": "2015"
-    },
-    {
       "name": "diamond Konex award",
       "year": "2020"
     },
     {
-      "name": "FIFA U-20 World Cup awards",
-      "year": "2005"
-    },
-    {
       "name": "Premi Barça Jugadors",
       "year": "2016"
-    },
-    {
-      "name": "LFP Awards",
-      "year": "2009"
-    },
-    {
-      "name": "World Soccer Award",
-      "year": "2009"
-    },
-    {
-      "name": "UEFA Club Football Awards",
-      "year": "2009"
-    },
-    {
-      "name": "UEFA Club Football Awards",
-      "year": "2020"
-    },
-    {
-      "name": "UEFA Club Football Awards",
-      "year": "2015"
     },
     {
       "name": "UEFA Team of the Year",
@@ -271,10 +243,6 @@
     {
       "name": "UEFA Team of the Year",
       "year": "2017-11"
-    },
-    {
-      "name": "FIFPRO",
-      "year": "2006"
     },
     {
       "name": "IFFHS World's Best Player",
@@ -355,19 +323,15 @@
   ],
   "facts": [
     {
-      "text": "Lionel Messi is an Argentine professional footballer who captains Inter Miami.",
-      "source_url": "https://en.wikipedia.org/wiki/Lionel_Messi"
-    },
-    {
       "text": "Messi has won eight Ballons d'Or during his career.",
       "source_url": "https://en.wikipedia.org/wiki/Lionel_Messi"
     },
     {
-      "text": "Messi is the all-time leading goalscorer for the Argentina national team with 126 goals.",
+      "text": "Messi is the all-time leading goalscorer for the Argentina national team.",
       "source_url": "https://en.wikipedia.org/wiki/Lionel_Messi"
     },
     {
-      "text": "Messi scored a record 91 goals in all competitions during the calendar year 2012.",
+      "text": "Messi was the first player in history to win the European Golden Shoe three times.",
       "source_url": "https://en.wikipedia.org/wiki/Lionel_Messi"
     }
   ],
@@ -385,13 +349,13 @@
       "source_url": "https://en.wikipedia.org/wiki/Lionel_Messi"
     },
     {
-      "date": "2022-12",
+      "date": "2022",
       "kind": "milestone",
       "text": "Messi led Argentina to victory at the 2022 World Cup, scoring twice in the final against France.",
       "source_url": "https://en.wikipedia.org/wiki/Lionel_Messi"
     },
     {
-      "date": "2025-10",
+      "date": "2025",
       "kind": "record",
       "text": "Messi surpassed Ferenc Puskás for the most career assists of all time with 405 assists.",
       "source_url": "https://en.wikipedia.org/wiki/Lionel_Messi"
@@ -400,7 +364,7 @@
   "links": {
     "wikipedia": "https://en.wikipedia.org/wiki/Lionel_Messi",
     "official_site": "https://messi.com",
-    "x": "fundacionmessi",
+    "x": null,
     "instagram": "leomessi",
     "facebook": "LeoMessi",
     "youtube_channel_id": "UCmkNr8WQC7zAC5TnYDI0wQw"
@@ -411,13 +375,24 @@
     "https://commons.wikimedia.org/wiki/File:Leo_Messi_Argentina_v_Egypt_7_July_2026-1.jpg"
   ],
   "review": {
-    "status": "draft",
-    "flags": [],
+    "status": "checked",
+    "flags": [
+      "vague_award_dropped: Globe Soccer Awards (2015)",
+      "vague_award_dropped: FIFA U-20 World Cup awards (2005)",
+      "vague_award_dropped: LFP Awards (2009)",
+      "vague_award_dropped: World Soccer Award (2009)",
+      "vague_award_dropped: UEFA Club Football Awards (2009)",
+      "vague_award_dropped: UEFA Club Football Awards (2020)",
+      "vague_award_dropped: UEFA Club Football Awards (2015)",
+      "vague_award_dropped: FIFPRO (2006)"
+    ],
     "evidence": [
       {
         "type": "fact",
         "text": "Lionel Messi is an Argentine professional footballer who captains Inter Miami.",
-        "quote": "Lionel Andrés \"Leo\" Messi (born 24 June 1987) is an Argentine professional footballer who plays as a forward for and captains the Major League Soccer club Inter Miami."
+        "quote": "Lionel Andrés \"Leo\" Messi (born 24 June 1987) is an Argentine professional footballer who plays as a forward for and captains the Major League Soccer club Inter Miami.",
+        "rejected": true,
+        "reason": "present-tense club/role claim, no date"
       },
       {
         "type": "fact",
@@ -426,13 +401,15 @@
       },
       {
         "type": "fact",
-        "text": "Messi is the all-time leading goalscorer for the Argentina national team with 126 goals.",
+        "text": "Messi is the all-time leading goalscorer for the Argentina national team.",
         "quote": "Messi is the all-time leading goalscorer (126) and most-capped player (208) of the Argentina national team."
       },
       {
         "type": "fact",
         "text": "Messi scored a record 91 goals in all competitions during the calendar year 2012.",
-        "quote": "Messi scored a record 91 goals in all competitions for Barcelona and Argentina throughout 2012."
+        "quote": "Messi scored a record 91 goals in all competitions for Barcelona and Argentina throughout 2012.",
+        "rejected": true,
+        "reason": "duplicates another item (2012 record event)"
       },
       {
         "type": "event",
@@ -459,7 +436,13 @@
         "type": "event",
         "text": "Messi surpassed Ferenc Puskás for the most career assists of all time with 405 assists.",
         "quote": "In October 2025, he signed a contract extension with Miami through 2028. During the Eastern Conference final against New York City FC in the 2025 MLS Cup playoffs, an assist from Messi brought his total career assists to 405, which saw him surpass Ferenc Puskás for the most career assists of all time."
+      },
+      {
+        "type": "fact",
+        "text": "Messi was the first player in history to win the European Golden Shoe three times.",
+        "quote": "With 60 goals in all competitions, including 46 goals in La Liga, he finished the campaign as league top scorer in Spain and Europe for the second consecutive year, becoming the first player in history to win the European Golden Shoe three times."
       }
-    ]
+    ],
+    "checked_by": "claude-sonnet (agent7)"
   }
 }

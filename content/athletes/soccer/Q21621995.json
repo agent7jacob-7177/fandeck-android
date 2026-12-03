@@ -127,10 +127,6 @@
       "year": "2018-12-31"
     },
     {
-      "name": "Best Young Player Award",
-      "year": "2018-07-15"
-    },
-    {
       "name": "Golden Boy",
       "year": "2017"
     },
@@ -143,11 +139,11 @@
   ],
   "facts": [
     {
-      "text": "Kylian Mbappé is the all-time top goalscorer for both Paris Saint-Germain and the France national team.",
+      "text": "Mbappé is the all-time top goalscorer for both Paris Saint-Germain and the France national team.",
       "source_url": "https://en.wikipedia.org/wiki/Kylian_Mbapp%C3%A9"
     },
     {
-      "text": "Mbappé is the highest goalscorer in FIFA World Cup history with 22 goals.",
+      "text": "Mbappé is the highest goalscorer in FIFA World Cup history.",
       "source_url": "https://en.wikipedia.org/wiki/Kylian_Mbapp%C3%A9"
     },
     {
@@ -177,17 +173,19 @@
     "https://commons.wikimedia.org/wiki/File:Kylian_Mbappe_France_v_Senegal_16_June_2026-391_(cropped).jpg"
   ],
   "review": {
-    "status": "draft",
-    "flags": [],
+    "status": "checked",
+    "flags": [
+      "vague_award_dropped: Best Young Player Award (2018-07-15)"
+    ],
     "evidence": [
       {
         "type": "fact",
-        "text": "Kylian Mbappé is the all-time top goalscorer for both Paris Saint-Germain and the France national team.",
+        "text": "Mbappé is the all-time top goalscorer for both Paris Saint-Germain and the France national team.",
         "quote": "being the all-time top goalscorer for Paris Saint-Germain (256) and the France national team (67)"
       },
       {
         "type": "fact",
-        "text": "Mbappé is the highest goalscorer in FIFA World Cup history with 22 goals.",
+        "text": "Mbappé is the highest goalscorer in FIFA World Cup history.",
         "quote": "He is also the highest goalscorer at the FIFA World Cup (22)"
       },
       {
@@ -230,6 +228,7 @@
         "quote": "On 22 June, Mbappé made his 100th international appearance for France, scoring two goals in a 3–0 win over Iraq",
         "rejected": true
       }
-    ]
+    ],
+    "checked_by": "claude-sonnet (agent7)"
   }
 }

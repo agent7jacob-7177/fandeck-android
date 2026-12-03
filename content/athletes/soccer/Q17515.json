@@ -165,10 +165,6 @@
   ],
   "facts": [
     {
-      "text": "Diego Maradona was an Argentine professional football player and manager widely regarded as one of the greatest players of all time.",
-      "source_url": "https://en.wikipedia.org/wiki/Diego_Maradona"
-    },
-    {
       "text": "Maradona was named one of the two winners of the FIFA Player of the Century award in 2000, alongside Pelé.",
       "source_url": "https://en.wikipedia.org/wiki/Diego_Maradona"
     },
@@ -211,13 +207,15 @@
     "https://commons.wikimedia.org/wiki/File:Argentina_celebrando_copa_(cropped).jpg"
   ],
   "review": {
-    "status": "draft",
+    "status": "checked",
     "flags": [],
     "evidence": [
       {
         "type": "fact",
         "text": "Diego Maradona was an Argentine professional football player and manager widely regarded as one of the greatest players of all time.",
-        "quote": "Diego Armando Maradona (30 October 1960 – 25 November 2020) was an Argentine professional football player and manager. Widely regarded as one of the greatest players of all time"
+        "quote": "Diego Armando Maradona (30 October 1960 – 25 November 2020) was an Argentine professional football player and manager. Widely regarded as one of the greatest players of all time",
+        "rejected": true,
+        "reason": "subjective praise"
       },
       {
         "type": "fact",
@@ -261,6 +259,7 @@
         "text": "Maradona retired from professional football while playing for Boca Juniors.",
         "quote": "he returned to Boca Juniors, where he retired in 1997."
       }
-    ]
+    ],
+    "checked_by": "claude-sonnet (agent7)"
   }
 }

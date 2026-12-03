@@ -109,7 +109,7 @@
       "source_url": "https://en.wikipedia.org/wiki/Salma_Paralluelo"
     },
     {
-      "text": "Paralluelo announced an indefinite break from football in October 2024 due to physical and mental fatigue.",
+      "text": "Paralluelo won the 2018 UEFA Under-17 Championship and the 2018 FIFA U-17 World Cup.",
       "source_url": "https://en.wikipedia.org/wiki/Salma_Paralluelo"
     }
   ],
@@ -149,7 +149,7 @@
     "https://en.wikipedia.org/wiki/Salma_Paralluelo"
   ],
   "review": {
-    "status": "draft",
+    "status": "checked",
     "flags": [
       "no_photo"
     ],
@@ -173,7 +173,9 @@
       {
         "type": "fact",
         "text": "Paralluelo announced an indefinite break from football in October 2024 due to physical and mental fatigue.",
-        "quote": "In October 2024, she announced that she would take an indefinite break from football due to physical and mental fatigue."
+        "quote": "In October 2024, she announced that she would take an indefinite break from football due to physical and mental fatigue.",
+        "rejected": true,
+        "reason": "duplicates another item (2024 break event)"
       },
       {
         "type": "event",
@@ -200,7 +202,13 @@
         "type": "event",
         "text": "Paralluelo took an indefinite break from football due to fatigue.",
         "quote": "In October 2024, she announced that she would take an indefinite break from football due to physical and mental fatigue."
+      },
+      {
+        "type": "fact",
+        "text": "Paralluelo won the 2018 UEFA Under-17 Championship and the 2018 FIFA U-17 World Cup.",
+        "quote": "Paralluelo won the 2018 UEFA Under-17 Championship and the 2018 FIFA U-17 World Cup."
       }
-    ]
+    ],
+    "checked_by": "claude-sonnet (agent7)"
   }
 }

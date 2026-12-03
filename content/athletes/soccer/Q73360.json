@@ -113,23 +113,15 @@
   ],
   "facts": [
     {
-      "text": "Thibaut Courtois is a Belgian professional footballer who plays as a goalkeeper for Real Madrid and the Belgium national team.",
-      "source_url": "https://en.wikipedia.org/wiki/Thibaut_Courtois"
-    },
-    {
-      "text": "Courtois is regarded as one of the greatest goalkeepers of all time.",
-      "source_url": "https://en.wikipedia.org/wiki/Thibaut_Courtois"
-    },
-    {
       "text": "Courtois won the Golden Glove at the 2018 FIFA World Cup, helping Belgium finish third.",
       "source_url": "https://en.wikipedia.org/wiki/Thibaut_Courtois"
     },
     {
-      "text": "Courtois has earned over 110 caps for the Belgium national team.",
+      "text": "In 2018, Courtois became the most expensive goalkeeper signed by a La Liga club.",
       "source_url": "https://en.wikipedia.org/wiki/Thibaut_Courtois"
     },
     {
-      "text": "Courtois is the most expensive goalkeeper signed by a La Liga club.",
+      "text": "Courtois won the Ricardo Zamora Trophy in the 2013–14 season for conceding the fewest goals.",
       "source_url": "https://en.wikipedia.org/wiki/Thibaut_Courtois"
     }
   ],
@@ -138,12 +130,6 @@
       "date": "2011",
       "kind": "debut",
       "text": "Courtois made his senior international debut for Belgium, becoming their youngest senior international goalkeeper.",
-      "source_url": "https://en.wikipedia.org/wiki/Thibaut_Courtois"
-    },
-    {
-      "date": "2018-08-08",
-      "kind": "other",
-      "text": "Real Madrid announced the signing of Courtois from Chelsea.",
       "source_url": "https://en.wikipedia.org/wiki/Thibaut_Courtois"
     }
   ],
@@ -161,18 +147,22 @@
     "https://commons.wikimedia.org/wiki/File:Thibaut_Courtois_Belgium_v_USA_6_July_2026-076_(cropped).jpg"
   ],
   "review": {
-    "status": "draft",
+    "status": "checked",
     "flags": [],
     "evidence": [
       {
         "type": "fact",
         "text": "Thibaut Courtois is a Belgian professional footballer who plays as a goalkeeper for Real Madrid and the Belgium national team.",
-        "quote": "Thibaut Nicolas Marc Courtois (born 11 May 1992) is a Belgian professional footballer who plays as a goalkeeper for La Liga club Real Madrid and the Belgium national team."
+        "quote": "Thibaut Nicolas Marc Courtois (born 11 May 1992) is a Belgian professional footballer who plays as a goalkeeper for La Liga club Real Madrid and the Belgium national team.",
+        "rejected": true,
+        "reason": "present-tense club/role claim, no date"
       },
       {
         "type": "fact",
         "text": "Courtois is regarded as one of the greatest goalkeepers of all time.",
-        "quote": "He is regarded as one of the greatest goalkeepers of all time."
+        "quote": "He is regarded as one of the greatest goalkeepers of all time.",
+        "rejected": true,
+        "reason": "subjective praise"
       },
       {
         "type": "fact",
@@ -182,11 +172,13 @@
       {
         "type": "fact",
         "text": "Courtois has earned over 110 caps for the Belgium national team.",
-        "quote": "He has since earned over 110 caps, ranking seventh-highest in appearances for the national team, while appearing in six major tournaments."
+        "quote": "He has since earned over 110 caps, ranking seventh-highest in appearances for the national team, while appearing in six major tournaments.",
+        "rejected": true,
+        "reason": "running total with no date removed (caps)"
       },
       {
         "type": "fact",
-        "text": "Courtois is the most expensive goalkeeper signed by a La Liga club.",
+        "text": "In 2018, Courtois became the most expensive goalkeeper signed by a La Liga club.",
         "quote": "In 2018, Courtois signed for Real Madrid in a deal worth a reported £35 million (€38.8 million), becoming the most expensive goalkeeper signed by a La Liga club"
       },
       {
@@ -203,7 +195,9 @@
       {
         "type": "event",
         "text": "Real Madrid announced the signing of Courtois from Chelsea.",
-        "quote": "On 8 August 2018, Real Madrid announced that they had signed Courtois on a six-year contract."
+        "quote": "On 8 August 2018, Real Madrid announced that they had signed Courtois on a six-year contract.",
+        "rejected": true,
+        "reason": "plain transfer/signing, already in teams"
       },
       {
         "type": "event",
@@ -216,7 +210,13 @@
         "text": "Courtois reached his 150th La Liga victory with Real Madrid.",
         "quote": "On 14 February 2026, Courtois reached his 150th La Liga victory with the club in a 4–1 win over Real Sociedad.",
         "rejected": true
+      },
+      {
+        "type": "fact",
+        "text": "Courtois won the Ricardo Zamora Trophy in the 2013–14 season for conceding the fewest goals.",
+        "quote": "By conceding the fewest goals in a substantial number of matches during the 2013–14 season, Courtois won the Ricardo Zamora Trophy and made an important contribution to Atlético's 2013–14 La Liga title, their first since 1996."
       }
-    ]
+    ],
+    "checked_by": "claude-sonnet (agent7)"
   }
 }

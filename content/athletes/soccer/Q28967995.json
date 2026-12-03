@@ -138,9 +138,6 @@
       "name": "DFB-Pokal"
     },
     {
-      "name": "FIFPRO"
-    },
-    {
       "name": "Norwegian Sportsperson of the Year",
       "year": "2020"
     },
@@ -172,15 +169,11 @@
   ],
   "facts": [
     {
-      "text": "Erling Haaland is a Norwegian professional footballer who plays as a striker for Manchester City and the Norway national team.",
-      "source_url": "https://en.wikipedia.org/wiki/Erling_Haaland"
-    },
-    {
       "text": "Haaland is the only player to win the awards for Premier League Young Player and Player of the Season in the same season.",
       "source_url": "https://en.wikipedia.org/wiki/Erling_Haaland"
     },
     {
-      "text": "Haaland is Norway's all-time top goalscorer, having scored over 60 goals for the senior national team.",
+      "text": "Haaland is Norway's all-time top goalscorer.",
       "source_url": "https://en.wikipedia.org/wiki/Erling_Haaland"
     },
     {
@@ -189,12 +182,6 @@
     }
   ],
   "events": [
-    {
-      "date": "2019-07-20",
-      "kind": "milestone",
-      "text": "Haaland scored a record nine goals in a single match at the 2019 FIFA U-20 World Cup.",
-      "source_url": "https://en.wikipedia.org/wiki/Erling_Haaland"
-    },
     {
       "date": "2019",
       "kind": "debut",
@@ -215,13 +202,17 @@
     "https://commons.wikimedia.org/wiki/File:Erling_Braut_Haaland_Norway.jpg"
   ],
   "review": {
-    "status": "draft",
-    "flags": [],
+    "status": "checked",
+    "flags": [
+      "vague_award_dropped: FIFPRO"
+    ],
     "evidence": [
       {
         "type": "fact",
         "text": "Erling Haaland is a Norwegian professional footballer who plays as a striker for Manchester City and the Norway national team.",
-        "quote": "Erling Braut Haaland (born 21 July 2000) is a Norwegian professional footballer who plays as a striker for Premier League club Manchester City and the Norway national team."
+        "quote": "Erling Braut Haaland (born 21 July 2000) is a Norwegian professional footballer who plays as a striker for Premier League club Manchester City and the Norway national team.",
+        "rejected": true,
+        "reason": "present-tense club/role claim, no date"
       },
       {
         "type": "fact",
@@ -230,7 +221,7 @@
       },
       {
         "type": "fact",
-        "text": "Haaland is Norway's all-time top goalscorer, having scored over 60 goals for the senior national team.",
+        "text": "Haaland is Norway's all-time top goalscorer.",
         "quote": "He made his senior international debut for Norway in 2019, and has since scored over 60 goals, making him Norway's all-time top goalscorer."
       },
       {
@@ -241,7 +232,9 @@
       {
         "type": "event",
         "text": "Haaland scored a record nine goals in a single match at the 2019 FIFA U-20 World Cup.",
-        "quote": "Haaland represented Norway at the youth level, winning the Golden Boot at the 2019 FIFA U-20 World Cup, where he scored a record nine goals in a single match."
+        "quote": "Haaland represented Norway at the youth level, winning the Golden Boot at the 2019 FIFA U-20 World Cup, where he scored a record nine goals in a single match.",
+        "rejected": true,
+        "reason": "date 2019-07-20 not in quote; duplicates the U-20 fact"
       },
       {
         "type": "event",
@@ -266,6 +259,7 @@
         "quote": "On 2 December, Haaland became the fastest player to reach 100 goals in the Premier League, scoring in a 5–4 away win over Fulham. He achieved the milestone in just 111 appearances, surpassing Alan Shearer's 1995 record set after 124 matches.",
         "rejected": true
       }
-    ]
+    ],
+    "checked_by": "claude-sonnet (agent7)"
   }
 }

@@ -76,19 +76,15 @@
   "awards": [],
   "facts": [
     {
-      "text": "Lautaro Martínez is the captain of Inter Milan and plays as a striker for the Argentina national team.",
-      "source_url": "https://en.wikipedia.org/wiki/Lautaro_Mart%C3%ADnez"
-    },
-    {
-      "text": "Martínez is widely regarded as one of the best strikers in the world due to his work rate, clinical finishing, and tactical ability.",
-      "source_url": "https://en.wikipedia.org/wiki/Lautaro_Mart%C3%ADnez"
-    },
-    {
       "text": "Martínez became the first player in Serie A history to score 4 goals as a substitute.",
       "source_url": "https://en.wikipedia.org/wiki/Lautaro_Mart%C3%ADnez"
     },
     {
-      "text": "He is Inter Milan's third highest all-time top goalscorer.",
+      "text": "Martínez was Serie A's top scorer in the 2023–24 and 2025–26 seasons.",
+      "source_url": "https://en.wikipedia.org/wiki/Lautaro_Mart%C3%ADnez"
+    },
+    {
+      "text": "Martínez won the Golden Boot as top scorer of the 2024 Copa América and scored the winner in the final.",
       "source_url": "https://en.wikipedia.org/wiki/Lautaro_Mart%C3%ADnez"
     }
   ],
@@ -97,12 +93,6 @@
       "date": "2015-11-01",
       "kind": "debut",
       "text": "Martínez made his league debut for Racing Club, coming on as a substitute in a 3–0 win over Crucero del Norte.",
-      "source_url": "https://en.wikipedia.org/wiki/Lautaro_Mart%C3%ADnez"
-    },
-    {
-      "date": "2018-07-04",
-      "kind": "other",
-      "text": "Martínez joined Inter Milan for a reported fee of €22.7 million.",
       "source_url": "https://en.wikipedia.org/wiki/Lautaro_Mart%C3%ADnez"
     }
   ],
@@ -116,18 +106,22 @@
     "https://commons.wikimedia.org/wiki/File:Lautaro_Martinez_Argentina_v_Spain_19_July_2026-049_(cropped).jpg"
   ],
   "review": {
-    "status": "draft",
+    "status": "checked",
     "flags": [],
     "evidence": [
       {
         "type": "fact",
         "text": "Lautaro Martínez is the captain of Inter Milan and plays as a striker for the Argentina national team.",
-        "quote": "is an Argentine professional footballer who plays as a striker for Serie A club Inter Milan, which he captains, and the Argentina national team."
+        "quote": "is an Argentine professional footballer who plays as a striker for Serie A club Inter Milan, which he captains, and the Argentina national team.",
+        "rejected": true,
+        "reason": "present-tense club/role claim, no date"
       },
       {
         "type": "fact",
         "text": "Martínez is widely regarded as one of the best strikers in the world due to his work rate, clinical finishing, and tactical ability.",
-        "quote": "Known for his work rate, clinical finishing, and tactical ability, he is widely regarded as one of the best strikers in the world."
+        "quote": "Known for his work rate, clinical finishing, and tactical ability, he is widely regarded as one of the best strikers in the world.",
+        "rejected": true,
+        "reason": "subjective praise"
       },
       {
         "type": "fact",
@@ -143,7 +137,9 @@
       {
         "type": "fact",
         "text": "He is Inter Milan's third highest all-time top goalscorer.",
-        "quote": "Martínez currently ranks as Inter's third highest all-time top goalscorer."
+        "quote": "Martínez currently ranks as Inter's third highest all-time top goalscorer.",
+        "rejected": true,
+        "reason": "\"currently ranks\""
       },
       {
         "type": "event",
@@ -153,7 +149,9 @@
       {
         "type": "event",
         "text": "Martínez joined Inter Milan for a reported fee of €22.7 million.",
-        "quote": "Martínez joined Inter on 4 July 2018 for a reported fee of €22.7 million and he signed a five-year contract with the club."
+        "quote": "Martínez joined Inter on 4 July 2018 for a reported fee of €22.7 million and he signed a five-year contract with the club.",
+        "rejected": true,
+        "reason": "plain transfer/signing, already in teams"
       },
       {
         "type": "event",
@@ -172,7 +170,18 @@
         "text": "Martínez scored the decisive goal in the 2026 FIFA World Cup semi-final against England, sending Argentina to their second straight World Cup final.",
         "quote": "On 15 July, Martínez scored the decisive second goal in stoppage time during Argentina's 2–1 semi-final triumph over England, sending his team into a second straight World Cup final.",
         "rejected": true
+      },
+      {
+        "type": "fact",
+        "text": "Martínez was Serie A's top scorer in the 2023–24 and 2025–26 seasons.",
+        "quote": "He also finished as the league's top scorer in the 2023–24 and 2025–26 seasons."
+      },
+      {
+        "type": "fact",
+        "text": "Martínez won the Golden Boot as top scorer of the 2024 Copa América and scored the winner in the final.",
+        "quote": "He made his senior international debut in 2018 and has won the 2021 Copa América, 2022 FIFA World Cup, and the 2024 Copa América, winning the Golden Boot as top scorer of the latter and scoring the winner in the final."
       }
-    ]
+    ],
+    "checked_by": "claude-sonnet (agent7)"
   }
 }

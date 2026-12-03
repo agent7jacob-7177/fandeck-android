@@ -216,11 +216,7 @@
   ],
   "facts": [
     {
-      "text": "Thierry Henry is widely regarded as one of the greatest players in Premier League history.",
-      "source_url": "https://en.wikipedia.org/wiki/Thierry_Henry"
-    },
-    {
-      "text": "Henry was Arsenal's all-time leading scorer with 228 goals.",
+      "text": "Henry is Arsenal's all-time leading scorer with 228 goals.",
       "source_url": "https://en.wikipedia.org/wiki/Thierry_Henry"
     },
     {
@@ -234,21 +230,9 @@
   ],
   "events": [
     {
-      "date": "1999-08-03",
-      "kind": "other",
-      "text": "Henry transferred from Juventus to Arsenal for an estimated fee of £11 million.",
-      "source_url": "https://en.wikipedia.org/wiki/Thierry_Henry"
-    },
-    {
       "date": "2005-10-17",
       "kind": "milestone",
       "text": "Henry became Arsenal's all-time top goalscorer, breaking Ian Wright's record.",
-      "source_url": "https://en.wikipedia.org/wiki/Thierry_Henry"
-    },
-    {
-      "date": "2007-06-25",
-      "kind": "other",
-      "text": "Henry was transferred to Barcelona for €24 million.",
       "source_url": "https://en.wikipedia.org/wiki/Thierry_Henry"
     }
   ],
@@ -264,17 +248,19 @@
     "https://commons.wikimedia.org/wiki/File:Thierry_Henry_(51649035951)_(cropped).jpg"
   ],
   "review": {
-    "status": "draft",
+    "status": "checked",
     "flags": [],
     "evidence": [
       {
         "type": "fact",
         "text": "Thierry Henry is widely regarded as one of the greatest players in Premier League history.",
-        "quote": "Widely regarded as one of the greatest players in Premier League history"
+        "quote": "Widely regarded as one of the greatest players in Premier League history",
+        "rejected": true,
+        "reason": "subjective praise"
       },
       {
         "type": "fact",
-        "text": "Henry was Arsenal's all-time leading scorer with 228 goals.",
+        "text": "Henry is Arsenal's all-time leading scorer with 228 goals.",
         "quote": "Arsenal's all-time leading scorer with 228 goals"
       },
       {
@@ -296,7 +282,9 @@
       {
         "type": "event",
         "text": "Henry transferred from Juventus to Arsenal for an estimated fee of £11 million.",
-        "quote": "Henry transferred from Juventus on 3 August 1999 to Arsenal for an estimated fee of £11 million"
+        "quote": "Henry transferred from Juventus on 3 August 1999 to Arsenal for an estimated fee of £11 million",
+        "rejected": true,
+        "reason": "plain transfer/signing, already in teams"
       },
       {
         "type": "event",
@@ -306,7 +294,9 @@
       {
         "type": "event",
         "text": "Henry was transferred to Barcelona for €24 million.",
-        "quote": "On 25 June 2007, in an unexpected turn of events, Henry was transferred to Barcelona for €24 million"
+        "quote": "On 25 June 2007, in an unexpected turn of events, Henry was transferred to Barcelona for €24 million",
+        "rejected": true,
+        "reason": "plain transfer/signing, already in teams"
       },
       {
         "type": "event",
@@ -314,6 +304,7 @@
         "quote": "On 16 December, he announced his retirement as a player and stated that he would begin working for Sky Sports as a pundit",
         "rejected": true
       }
-    ]
+    ],
+    "checked_by": "claude-sonnet (agent7)"
   }
 }

@@ -165,7 +165,7 @@
   ],
   "facts": [
     {
-      "text": "Lucy Bronze has won a total of five UEFA Women's Champions League titles.",
+      "text": "Bronze won five Champions League titles, three with Lyon and two with Barcelona.",
       "source_url": "https://en.wikipedia.org/wiki/Lucy_Bronze"
     },
     {
@@ -173,33 +173,21 @@
       "source_url": "https://en.wikipedia.org/wiki/Lucy_Bronze"
     },
     {
-      "text": "She scored an iconic winning goal from outside the penalty area against Norway during the 2015 World Cup.",
+      "text": "Bronze scored the winning goal from outside the penalty area against Norway at the 2015 World Cup.",
       "source_url": "https://en.wikipedia.org/wiki/Lucy_Bronze"
     }
   ],
   "events": [
     {
-      "date": "2007",
-      "kind": "debut",
-      "text": "Bronze joined the Sunderland senior team upon turning 16.",
-      "source_url": "https://en.wikipedia.org/wiki/Lucy_Bronze"
-    },
-    {
-      "date": "2009",
+      "date": "2009-12",
       "kind": "milestone",
       "text": "She became the first British player to win an NCAA Cup while playing for North Carolina.",
       "source_url": "https://en.wikipedia.org/wiki/Lucy_Bronze"
     },
     {
       "date": "2019",
-      "kind": "record",
+      "kind": "milestone",
       "text": "Bronze won the inaugural Globe Soccer Award for the Women's Best Player.",
-      "source_url": "https://en.wikipedia.org/wiki/Lucy_Bronze"
-    },
-    {
-      "date": "2024-07-17",
-      "kind": "debut",
-      "text": "Bronze signed a two-year contract with Chelsea.",
       "source_url": "https://en.wikipedia.org/wiki/Lucy_Bronze"
     }
   ],
@@ -216,12 +204,12 @@
     "https://commons.wikimedia.org/wiki/File:Lucy_Bronze_(2019)_(cropped).jpg"
   ],
   "review": {
-    "status": "draft",
+    "status": "checked",
     "flags": [],
     "evidence": [
       {
         "type": "fact",
-        "text": "Lucy Bronze has won a total of five UEFA Women's Champions League titles.",
+        "text": "Bronze won five Champions League titles, three with Lyon and two with Barcelona.",
         "quote": "Bronze has won a total of five Champions League titles, three with Lyon and two with Barcelona"
       },
       {
@@ -237,7 +225,7 @@
       },
       {
         "type": "fact",
-        "text": "She scored an iconic winning goal from outside the penalty area against Norway during the 2015 World Cup.",
+        "text": "Bronze scored the winning goal from outside the penalty area against Norway at the 2015 World Cup.",
         "quote": "In the knock-out game against Norway, she scored an iconic winning goal from outside the penalty area as England came from behind to win 2–1"
       },
       {
@@ -249,7 +237,9 @@
       {
         "type": "event",
         "text": "Bronze joined the Sunderland senior team upon turning 16.",
-        "quote": "Bronze joined the Sunderland senior team when she turned 16 in 2007."
+        "quote": "Bronze joined the Sunderland senior team when she turned 16 in 2007.",
+        "rejected": true,
+        "reason": "plain transfer/signing, already in teams"
       },
       {
         "type": "event",
@@ -270,8 +260,11 @@
       {
         "type": "event",
         "text": "Bronze signed a two-year contract with Chelsea.",
-        "quote": "On 17 July 2024, it was announced that Bronze had signed a two-year contract with Chelsea"
+        "quote": "On 17 July 2024, it was announced that Bronze had signed a two-year contract with Chelsea",
+        "rejected": true,
+        "reason": "plain transfer/signing, already in teams"
       }
-    ]
+    ],
+    "checked_by": "claude-sonnet (agent7)"
   }
 }

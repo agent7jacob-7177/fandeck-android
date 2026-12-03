@@ -182,11 +182,15 @@
   ],
   "facts": [
     {
-      "text": "Sam Kerr is the all-time leading Australian international scorer with 76 goals.",
+      "text": "Kerr is the all-time leading Australian international scorer.",
       "source_url": "https://en.wikipedia.org/wiki/Sam_Kerr"
     },
     {
       "text": "She is the only female soccer player to have won the Golden Boot in three different leagues across three different continents.",
+      "source_url": "https://en.wikipedia.org/wiki/Sam_Kerr"
+    },
+    {
+      "text": "In 2019, Kerr became the first player to be named NWSL Most Valuable Player twice.",
       "source_url": "https://en.wikipedia.org/wiki/Sam_Kerr"
     }
   ],
@@ -221,14 +225,12 @@
     "https://commons.wikimedia.org/wiki/File:Chelsea_FC_Women_v_Everton_FC_Women,_12_September_2021_(10)_(cropped).jpg"
   ],
   "review": {
-    "status": "draft",
-    "flags": [
-      "fewer_than_3_facts"
-    ],
+    "status": "checked",
+    "flags": [],
     "evidence": [
       {
         "type": "fact",
-        "text": "Sam Kerr is the all-time leading Australian international scorer with 76 goals.",
+        "text": "Kerr is the all-time leading Australian international scorer.",
         "quote": "Kerr is the all-time leading Australian international scorer, with 76 international goals"
       },
       {
@@ -268,7 +270,13 @@
         "text": "Kerr scored her 116th goal for Chelsea in her final game, leaving as joint record goalscorer for the women's team.",
         "quote": "The goal — her 116th for Chelsea — meant she would leave as joint record goalscorer for the women's team (alongside Fran Kirby).",
         "rejected": true
+      },
+      {
+        "type": "fact",
+        "text": "In 2019, Kerr became the first player to be named NWSL Most Valuable Player twice.",
+        "quote": "Several days prior to the championship game, Kerr was named the 2019 NWSL MVP, becoming the first NWSL player to ever receive the award twice, and the only to win it while playing for two different teams."
       }
-    ]
+    ],
+    "checked_by": "claude-sonnet (agent7)"
   }
 }

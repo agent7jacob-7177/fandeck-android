@@ -199,10 +199,6 @@
   ],
   "facts": [
     {
-      "text": "Gianluigi Buffon is widely regarded as one of the greatest goalkeepers of all time.",
-      "source_url": "https://en.wikipedia.org/wiki/Gianluigi_Buffon"
-    },
-    {
       "text": "Buffon holds the record for the most appearances in Serie A.",
       "source_url": "https://en.wikipedia.org/wiki/Gianluigi_Buffon"
     },
@@ -222,7 +218,7 @@
   "events": [
     {
       "date": "2001",
-      "kind": "milestone",
+      "kind": "record",
       "text": "Buffon joined Juventus for a world-record fee for a goalkeeper at the time.",
       "source_url": "https://en.wikipedia.org/wiki/Gianluigi_Buffon"
     },
@@ -230,12 +226,6 @@
       "date": "2006",
       "kind": "milestone",
       "text": "Buffon was the starting goalkeeper for Italy when they won the World Cup.",
-      "source_url": "https://en.wikipedia.org/wiki/Gianluigi_Buffon"
-    },
-    {
-      "date": "2018",
-      "kind": "other",
-      "text": "Buffon signed with Paris Saint-Germain at the age of 40.",
       "source_url": "https://en.wikipedia.org/wiki/Gianluigi_Buffon"
     },
     {
@@ -259,13 +249,15 @@
     "https://commons.wikimedia.org/wiki/File:Gianluigi_Buffon_(31784615942)_(cropped).jpg"
   ],
   "review": {
-    "status": "draft",
+    "status": "checked",
     "flags": [],
     "evidence": [
       {
         "type": "fact",
         "text": "Gianluigi Buffon is widely regarded as one of the greatest goalkeepers of all time.",
-        "quote": "Widely regarded as one of the greatest goalkeepers of all time"
+        "quote": "Widely regarded as one of the greatest goalkeepers of all time",
+        "rejected": true,
+        "reason": "subjective praise"
       },
       {
         "type": "fact",
@@ -306,13 +298,16 @@
       {
         "type": "event",
         "text": "Buffon signed with Paris Saint-Germain at the age of 40.",
-        "quote": "Buffon signed with French club Paris Saint-Germain at the age of 40 in 2018"
+        "quote": "Buffon signed with French club Paris Saint-Germain at the age of 40 in 2018",
+        "rejected": true,
+        "reason": "plain transfer/signing, already in teams"
       },
       {
         "type": "event",
         "text": "Buffon announced his retirement from football at the age of 45.",
         "quote": "announcing his retirement from football in 2023 at the age of 45"
       }
-    ]
+    ],
+    "checked_by": "claude-sonnet (agent7)"
   }
 }

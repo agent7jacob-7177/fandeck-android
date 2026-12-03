@@ -155,15 +155,15 @@
   ],
   "facts": [
     {
-      "text": "Pedri is a Spanish professional footballer who plays as a midfielder for Barcelona and the Spain national team.",
-      "source_url": "https://en.wikipedia.org/wiki/Pedri"
-    },
-    {
       "text": "Pedri was rejected by Real Madrid in 2018 after a trial where he was told he was not at their level.",
       "source_url": "https://en.wikipedia.org/wiki/Pedri"
     },
     {
       "text": "Pedri won the Golden Boy and Kopa Trophy in 2021, recognizing him as one of the best young players in the world.",
+      "source_url": "https://en.wikipedia.org/wiki/Pedri"
+    },
+    {
+      "text": "Pedri was named Young Player of the Tournament at Euro 2020.",
       "source_url": "https://en.wikipedia.org/wiki/Pedri"
     }
   ],
@@ -188,13 +188,15 @@
     "https://commons.wikimedia.org/wiki/File:Pedri_France_v_Spain_7.24.26-245.jpg"
   ],
   "review": {
-    "status": "draft",
+    "status": "checked",
     "flags": [],
     "evidence": [
       {
         "type": "fact",
         "text": "Pedri is a Spanish professional footballer who plays as a midfielder for Barcelona and the Spain national team.",
-        "quote": "Pedro González López (born 25 November 2002), more commonly known as Pedri, is a Spanish professional footballer who plays as a midfielder for La Liga club Barcelona and the Spain national team."
+        "quote": "Pedro González López (born 25 November 2002), more commonly known as Pedri, is a Spanish professional footballer who plays as a midfielder for La Liga club Barcelona and the Spain national team.",
+        "rejected": true,
+        "reason": "present-tense club/role claim, no date"
       },
       {
         "type": "fact",
@@ -240,7 +242,13 @@
         "text": "Pedri came on as a substitute in the 2026 World Cup final as Spain defeated Argentina to win the title.",
         "quote": "Pedri later came on as a substitute in the final, as Spain defeated Argentina 1–0 after extra time to win the title.",
         "rejected": true
+      },
+      {
+        "type": "fact",
+        "text": "Pedri was named Young Player of the Tournament at Euro 2020.",
+        "quote": "He made his debut for the senior national team in 2021 and has represented his country at two FIFA World Cups (2022 and 2026) and two UEFA European Championships (2020 and 2024), was named the Young Player of the Tournament at Euro 2020 and played an integral role in Spain's victory at Euro 2024."
       }
-    ]
+    ],
+    "checked_by": "claude-sonnet (agent7)"
   }
 }

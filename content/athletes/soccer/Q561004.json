@@ -200,19 +200,19 @@
       "source_url": "https://en.wikipedia.org/wiki/Sunil_Chhetri"
     },
     {
-      "text": "Chhetri is the first footballer to receive the Khel Ratna Award.",
+      "text": "In 2021, Chhetri became the first footballer to receive the Khel Ratna Award, India's highest sporting honour.",
       "source_url": "https://en.wikipedia.org/wiki/Sunil_Chhetri"
     },
     {
-      "text": "He speaks five languages fluently: English, Hindi, Nepali, Bengali, and Kannada.",
+      "text": "In December 2024, Chhetri became the oldest player to score an Indian Super League hat-trick.",
       "source_url": "https://en.wikipedia.org/wiki/Sunil_Chhetri"
     }
   ],
   "events": [
     {
       "date": "2010-03-24",
-      "kind": "debut",
-      "text": "Chhetri signed for Kansas City Wizards, becoming the first Indian to play in Major League Soccer.",
+      "kind": "milestone",
+      "text": "Chhetri signed for Kansas City Wizards, becoming the first Indian to play in MLS.",
       "source_url": "https://en.wikipedia.org/wiki/Sunil_Chhetri"
     },
     {
@@ -222,7 +222,7 @@
       "source_url": "https://en.wikipedia.org/wiki/Sunil_Chhetri"
     },
     {
-      "date": "2024-06-06",
+      "date": "2024-06",
       "kind": "retirement",
       "text": "Chhetri played his last match for India against Kuwait, announcing his retirement from international football.",
       "source_url": "https://en.wikipedia.org/wiki/Sunil_Chhetri"
@@ -244,7 +244,7 @@
     "https://en.wikipedia.org/wiki/Sunil_Chhetri"
   ],
   "review": {
-    "status": "draft",
+    "status": "checked",
     "flags": [
       "no_photo"
     ],
@@ -262,13 +262,15 @@
       },
       {
         "type": "fact",
-        "text": "Chhetri is the first footballer to receive the Khel Ratna Award.",
-        "quote": "became the first footballer to receive the award"
+        "text": "In 2021, Chhetri became the first footballer to receive the Khel Ratna Award, India's highest sporting honour.",
+        "quote": "In 2021, he received the Khel Ratna Award, India's highest sporting honor and became the first footballer to receive the award."
       },
       {
         "type": "fact",
         "text": "He speaks five languages fluently: English, Hindi, Nepali, Bengali, and Kannada.",
-        "quote": "Chhetri speaks five languages fluently: English, Hindi, Nepali, Bengali and Kannada."
+        "quote": "Chhetri speaks five languages fluently: English, Hindi, Nepali, Bengali and Kannada.",
+        "rejected": true,
+        "reason": "trivial"
       },
       {
         "type": "event",
@@ -278,7 +280,7 @@
       },
       {
         "type": "event",
-        "text": "Chhetri signed for Kansas City Wizards, becoming the first Indian to play in Major League Soccer.",
+        "text": "Chhetri signed for Kansas City Wizards, becoming the first Indian to play in MLS.",
         "quote": "He then formally signed for the team on 24 March 2010, becoming just the third Indian to play outside of South Asia and the first Indian to play in MLS."
       },
       {
@@ -295,7 +297,13 @@
         "type": "event",
         "text": "Chhetri came out of international retirement to help the national team.",
         "quote": "On 6 March 2025 though, it was announced that Chhetri had come out of international retirement to help the national team."
+      },
+      {
+        "type": "fact",
+        "text": "In December 2024, Chhetri became the oldest player to score an Indian Super League hat-trick.",
+        "quote": "On 7 December 2024, Chhetri scored a hat-trick against Kerala Blasters, breaking Bartholomew Ogbeche's record to become the oldest player to score an Indian Super League hat-trick."
       }
-    ]
+    ],
+    "checked_by": "claude-sonnet (agent7)"
   }
 }

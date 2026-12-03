@@ -133,24 +133,19 @@
       "source_url": "https://en.wikipedia.org/wiki/Kevin_De_Bruyne"
     },
     {
-      "text": "He has won six Premier League titles and the UEFA Champions League with Manchester City.",
-      "source_url": "https://en.wikipedia.org/wiki/Kevin_De_Bruyne"
-    }
-  ],
-  "events": [
-    {
-      "date": "2015-08-30",
-      "kind": "milestone",
-      "text": "Manchester City announced the arrival of De Bruyne on a six-year contract for a reported club-record fee.",
+      "text": "De Bruyne won the UEFA Champions League and six Premier League titles with Manchester City.",
       "source_url": "https://en.wikipedia.org/wiki/Kevin_De_Bruyne"
     },
     {
-      "date": "2025-06-12",
-      "kind": "other",
-      "text": "Serie A club Napoli announced the signing of De Bruyne on a free transfer.",
+      "text": "De Bruyne won the inaugural Premier League Playmaker of the Season award.",
+      "source_url": "https://en.wikipedia.org/wiki/Kevin_De_Bruyne"
+    },
+    {
+      "text": "De Bruyne became the first player to reach 20 assists in a single season in two of Europe's top five leagues.",
       "source_url": "https://en.wikipedia.org/wiki/Kevin_De_Bruyne"
     }
   ],
+  "events": [],
   "links": {
     "wikipedia": "https://en.wikipedia.org/wiki/Kevin_De_Bruyne",
     "x": "KevinDeBruyne",
@@ -163,10 +158,8 @@
     "https://commons.wikimedia.org/wiki/File:Kevin_De_Bruyne_USMNT_v_Belgium_Mar_28_2026-64_(cropped).jpg"
   ],
   "review": {
-    "status": "draft",
-    "flags": [
-      "fewer_than_3_facts"
-    ],
+    "status": "checked",
+    "flags": [],
     "evidence": [
       {
         "type": "fact",
@@ -181,7 +174,7 @@
       },
       {
         "type": "fact",
-        "text": "He has won six Premier League titles and the UEFA Champions League with Manchester City.",
+        "text": "De Bruyne won the UEFA Champions League and six Premier League titles with Manchester City.",
         "quote": "Making 422 appearances for the club, he won the UEFA Champions League, six Premier League titles, five League Cups, and two FA Cups."
       },
       {
@@ -193,7 +186,9 @@
       {
         "type": "event",
         "text": "Manchester City announced the arrival of De Bruyne on a six-year contract for a reported club-record fee.",
-        "quote": "On 30 August 2015, Manchester City announced the arrival of De Bruyne on a six-year contract, for a reported club-record fee of £55 million (€75 million)"
+        "quote": "On 30 August 2015, Manchester City announced the arrival of De Bruyne on a six-year contract, for a reported club-record fee of £55 million (€75 million)",
+        "rejected": true,
+        "reason": "duplicates another item the signing fact (and gives a different fee)"
       },
       {
         "type": "event",
@@ -216,8 +211,21 @@
       {
         "type": "event",
         "text": "Serie A club Napoli announced the signing of De Bruyne on a free transfer.",
-        "quote": "On 12 June 2025, Serie A club Napoli announced the signing of De Bruyne on a free transfer."
+        "quote": "On 12 June 2025, Serie A club Napoli announced the signing of De Bruyne on a free transfer.",
+        "rejected": true,
+        "reason": "plain transfer/signing, already in teams"
+      },
+      {
+        "type": "fact",
+        "text": "De Bruyne won the inaugural Premier League Playmaker of the Season award.",
+        "quote": "For his 16 assists registered across the league season, De Bruyne won the inaugural Premier League Playmaker of the Season award."
+      },
+      {
+        "type": "fact",
+        "text": "De Bruyne became the first player to reach 20 assists in a single season in two of Europe's top five leagues.",
+        "quote": "In addition he became the first player in history to reach 20 assists in a single season in two of Europe's top five leagues."
       }
-    ]
+    ],
+    "checked_by": "claude-sonnet (agent7)"
   }
 }
