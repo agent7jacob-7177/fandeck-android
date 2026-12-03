@@ -60,7 +60,14 @@ class CareerRailScreenshotTest {
     private val sample =
         listOf(
             RailRow(year = 2001, label = "Town", type = RailRowType.BIRTH),
-            RailRow(year = 2019, label = "Home Club +1", awardCount = 3, type = RailRowType.CLUB, loan = true),
+            RailRow(
+                year = 2019,
+                label = "Home Club",
+                awardCount = 3,
+                extraTeams = 1,
+                type = RailRowType.CLUB,
+                loan = true,
+            ),
             RailRow(year = 2020, label = "National Side", type = RailRowType.NATIONAL),
             RailRow(year = 2021, label = "Cup", awardCount = 1, type = RailRowType.AWARD),
         )
@@ -97,7 +104,7 @@ class CareerRailScreenshotTest {
         composeTestRule.setContent { CareerRail(sample, null, {}, Modifier.size(WIDTH, HEIGHT)) }
 
         composeTestRule.onNodeWithContentDescription("3 awards", useUnmergedTree = true).assertExists()
-        composeTestRule.onNodeWithText("Home Club +1").assertExists()
+        composeTestRule.onNodeWithText("Home Club +1 loan").assertExists()
     }
 
     @Test
