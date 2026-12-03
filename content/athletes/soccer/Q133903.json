@@ -117,19 +117,15 @@
   ],
   "facts": [
     {
-      "text": "Virgil van Dijk is a Dutch professional footballer who plays as a centre-back and captains both Liverpool and the Netherlands national team.",
-      "source_url": "https://en.wikipedia.org/wiki/Virgil_van_Dijk"
-    },
-    {
-      "text": "He is widely regarded as one of the best defenders of his generation and one of the greatest defenders in Premier League history.",
-      "source_url": "https://en.wikipedia.org/wiki/Virgil_van_Dijk"
-    },
-    {
       "text": "Van Dijk is the only defender to win the UEFA Men's Player of the Year Award.",
       "source_url": "https://en.wikipedia.org/wiki/Virgil_van_Dijk"
     },
     {
       "text": "He helped end Liverpool's 30-year league title drought by winning the 2019–20 Premier League.",
+      "source_url": "https://en.wikipedia.org/wiki/Virgil_van_Dijk"
+    },
+    {
+      "text": "Liverpool signed Van Dijk in January 2018 for £75 million, a then-world-record transfer fee for a defender.",
       "source_url": "https://en.wikipedia.org/wiki/Virgil_van_Dijk"
     }
   ],
@@ -142,7 +138,7 @@
     },
     {
       "date": "2025-11-17",
-      "kind": "milestone",
+      "kind": "record",
       "text": "Van Dijk captained the Netherlands for the 72nd time, surpassing Frank de Boer's previous record.",
       "source_url": "https://en.wikipedia.org/wiki/Virgil_van_Dijk"
     },
@@ -164,18 +160,22 @@
     "https://commons.wikimedia.org/wiki/File:20160604_AUT_NED_8876_(cropped).jpg"
   ],
   "review": {
-    "status": "draft",
+    "status": "checked",
     "flags": [],
     "evidence": [
       {
         "type": "fact",
         "text": "Virgil van Dijk is a Dutch professional footballer who plays as a centre-back and captains both Liverpool and the Netherlands national team.",
-        "quote": "is a Dutch professional footballer who plays as a centre-back for and captains both Premier League club Liverpool and the Netherlands national team."
+        "quote": "is a Dutch professional footballer who plays as a centre-back for and captains both Premier League club Liverpool and the Netherlands national team.",
+        "rejected": true,
+        "reason": "present-tense club/role claim, no date"
       },
       {
         "type": "fact",
         "text": "He is widely regarded as one of the best defenders of his generation and one of the greatest defenders in Premier League history.",
-        "quote": "Widely regarded as one of the best defenders of his generation and one of the greatest defenders in Premier League history"
+        "quote": "Widely regarded as one of the best defenders of his generation and one of the greatest defenders in Premier League history",
+        "rejected": true,
+        "reason": "subjective praise"
       },
       {
         "type": "fact",
@@ -213,7 +213,13 @@
         "type": "event",
         "text": "Van Dijk earned his 100th international cap, becoming only the 11th Dutchman to achieve this feat.",
         "quote": "On 4 October 2026, Van Dijk earned his 100th international cap, after captaining the Netherlands in a UEFA Nations League win over Serbia. In doing so, he became only the 11th Dutchman to earn over 100 caps."
+      },
+      {
+        "type": "fact",
+        "text": "Liverpool signed Van Dijk in January 2018 for £75 million, a then-world-record transfer fee for a defender.",
+        "quote": "In 2015, he joined Southampton before signing for Liverpool in January 2018 for £75 million, a then-world-record transfer fee for a defender."
       }
-    ]
+    ],
+    "checked_by": "claude-sonnet (agent7)"
   }
 }

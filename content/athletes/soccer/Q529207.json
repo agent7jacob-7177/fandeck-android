@@ -207,15 +207,15 @@
   ],
   "facts": [
     {
-      "text": "Ronaldo is widely regarded as one of the greatest players of all time.",
-      "source_url": "https://en.wikipedia.org/wiki/Ronaldo_(Brazilian_footballer)"
-    },
-    {
-      "text": "He is the third-highest goalscorer for the Brazilian national team.",
+      "text": "Ronaldo scored 62 goals in 98 matches for Brazil.",
       "source_url": "https://en.wikipedia.org/wiki/Ronaldo_(Brazilian_footballer)"
     },
     {
       "text": "He never won the UEFA Champions League during his club career.",
+      "source_url": "https://en.wikipedia.org/wiki/Ronaldo_(Brazilian_footballer)"
+    },
+    {
+      "text": "Ronaldo received the 1997 Ballon d'Or at age 21.",
       "source_url": "https://en.wikipedia.org/wiki/Ronaldo_(Brazilian_footballer)"
     }
   ],
@@ -232,18 +232,20 @@
     "https://commons.wikimedia.org/wiki/File:051119SMcC0014.jpg"
   ],
   "review": {
-    "status": "draft",
+    "status": "checked",
     "flags": [],
     "evidence": [
       {
         "type": "fact",
         "text": "Ronaldo is widely regarded as one of the greatest players of all time.",
-        "quote": "he is widely regarded as one of the greatest players of all time."
+        "quote": "he is widely regarded as one of the greatest players of all time.",
+        "rejected": true,
+        "reason": "subjective praise"
       },
       {
         "type": "fact",
-        "text": "He is the third-highest goalscorer for the Brazilian national team.",
-        "quote": "scoring 62 goals and is the third-highest goalscorer for his national team."
+        "text": "Ronaldo scored 62 goals in 98 matches for Brazil.",
+        "quote": "Ronaldo played for Brazil in 98 matches, scoring 62 goals and is the third-highest goalscorer for his national team."
       },
       {
         "type": "fact",
@@ -279,7 +281,13 @@
         "text": "Ronaldo announced his retirement from football after 18 years.",
         "quote": "In an emotional press conference on 14 February, he cited pain and hypothyroidism as the reasons for his premature retirement.",
         "rejected": true
+      },
+      {
+        "type": "fact",
+        "text": "Ronaldo received the 1997 Ballon d'Or at age 21.",
+        "quote": "At 21, he received the 1997 Ballon d'Or and remains the youngest recipient of the award."
       }
-    ]
+    ],
+    "checked_by": "claude-sonnet (agent7)"
   }
 }

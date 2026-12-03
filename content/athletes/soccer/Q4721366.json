@@ -190,7 +190,7 @@
       "year": "2022"
     },
     {
-      "name": "List of most influential women in Catalonia",
+      "name": "Most influential women in Catalonia",
       "year": "2025"
     },
     {
@@ -200,19 +200,15 @@
   ],
   "facts": [
     {
-      "text": "Alexia Putellas is widely regarded as one of the greatest female footballers of all time.",
-      "source_url": "https://en.wikipedia.org/wiki/Alexia_Putellas"
-    },
-    {
       "text": "Putellas is the first player to win the UEFA Women's Player of the Year, Ballon d'Or Féminin, and The Best FIFA Women's Player in the same year.",
       "source_url": "https://en.wikipedia.org/wiki/Alexia_Putellas"
     },
     {
-      "text": "Putellas is Barcelona's all-time top goalscorer with 232 goals.",
+      "text": "Putellas is Barcelona's all-time top goalscorer.",
       "source_url": "https://en.wikipedia.org/wiki/Alexia_Putellas"
     },
     {
-      "text": "Putellas suffered an ACL injury in July 2022 while training with the Spain national team.",
+      "text": "On 1 July 2022, Putellas became the first player to reach 100 caps with the Spain national team.",
       "source_url": "https://en.wikipedia.org/wiki/Alexia_Putellas"
     }
   ],
@@ -254,13 +250,17 @@
     "https://commons.wikimedia.org/wiki/File:Premios_Goya_2026_-_Alexia_Putellas_(cropped).jpg"
   ],
   "review": {
-    "status": "draft",
-    "flags": [],
+    "status": "checked",
+    "flags": [
+      "vague_award_renamed: List of most influential women in Catalonia (2025) -> Most influential women in Catalonia"
+    ],
     "evidence": [
       {
         "type": "fact",
         "text": "Alexia Putellas is widely regarded as one of the greatest female footballers of all time.",
-        "quote": "She has won all the major club awards and most of the individual awards available to a European player, and is widely regarded as one of the greatest female footballers of all time."
+        "quote": "She has won all the major club awards and most of the individual awards available to a European player, and is widely regarded as one of the greatest female footballers of all time.",
+        "rejected": true,
+        "reason": "subjective praise"
       },
       {
         "type": "fact",
@@ -269,13 +269,15 @@
       },
       {
         "type": "fact",
-        "text": "Putellas is Barcelona's all-time top goalscorer with 232 goals.",
+        "text": "Putellas is Barcelona's all-time top goalscorer.",
         "quote": "Putellas is Barcelona's all-time top goalscorer with 232 goals, and is their second most-capped player with 508 appearances."
       },
       {
         "type": "fact",
         "text": "Putellas suffered an ACL injury in July 2022 while training with the Spain national team.",
-        "quote": "On 5 July 2022, Putellas suffered an ACL injury while training with the Spain national team before the 2022 UEFA Women's Euro."
+        "quote": "On 5 July 2022, Putellas suffered an ACL injury while training with the Spain national team before the 2022 UEFA Women's Euro.",
+        "rejected": true,
+        "reason": "duplicates another item (2022 injury event)"
       },
       {
         "type": "event",
@@ -302,7 +304,13 @@
         "type": "event",
         "text": "Putellas entered the pitch in the 90th minute of the UEFA Women's Champions League final, helping Barcelona secure a 3-2 comeback victory against Wolfsburg.",
         "quote": "In Barcelona's final match of the season, the 2023 UEFA Women's Champions League final against Wolfsburg in Eindhoven, Putellas entered the pitch in the 90th minute and played out the nine minutes of stoppage time in their 3–2 comeback victory."
+      },
+      {
+        "type": "fact",
+        "text": "On 1 July 2022, Putellas became the first player to reach 100 caps with the Spain national team.",
+        "quote": "On 1 July 2022, she became the first player to reach 100 caps with the national team, achieving this in a friendly match against Italy."
       }
-    ]
+    ],
+    "checked_by": "claude-sonnet (agent7)"
   }
 }

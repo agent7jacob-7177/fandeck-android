@@ -69,15 +69,15 @@
   ],
   "facts": [
     {
-      "text": "Khadija Shaw is the all-time top goalscorer for both Manchester City and the Jamaica women's national team.",
+      "text": "Shaw is the all-time top goalscorer for both Manchester City and the Jamaica women's national team.",
       "source_url": "https://en.wikipedia.org/wiki/Khadija_Shaw"
     },
     {
-      "text": "Shaw was awarded the CONCACAF Player of the Year in 2022.",
+      "text": "In March 2023, Shaw became Manchester City's highest-scoring women's player in a single season.",
       "source_url": "https://en.wikipedia.org/wiki/Khadija_Shaw"
     },
     {
-      "text": "Shaw is the captain of the Jamaica women's national team.",
+      "text": "Shaw was named SEC Offensive Player of the Year as a senior at Tennessee in 2018.",
       "source_url": "https://en.wikipedia.org/wiki/Khadija_Shaw"
     }
   ],
@@ -122,14 +122,14 @@
     "https://commons.wikimedia.org/wiki/File:Khadija_Shaw.jpg"
   ],
   "review": {
-    "status": "draft",
+    "status": "checked",
     "flags": [
       "no_club_stats"
     ],
     "evidence": [
       {
         "type": "fact",
-        "text": "Khadija Shaw is the all-time top goalscorer for both Manchester City and the Jamaica women's national team.",
+        "text": "Shaw is the all-time top goalscorer for both Manchester City and the Jamaica women's national team.",
         "quote": "she is Manchester City's all-time top goalscorer, Jamaica's all-time top goalscorer"
       },
       {
@@ -141,12 +141,16 @@
       {
         "type": "fact",
         "text": "Shaw was awarded the CONCACAF Player of the Year in 2022.",
-        "quote": "was awarded CONCACAF Player of the Year in 2022"
+        "quote": "was awarded CONCACAF Player of the Year in 2022",
+        "rejected": true,
+        "reason": "duplicates another item (2023 event)"
       },
       {
         "type": "fact",
         "text": "Shaw is the captain of the Jamaica women's national team.",
-        "quote": "captains the Jamaica women's national team"
+        "quote": "captains the Jamaica women's national team",
+        "rejected": true,
+        "reason": "present-tense club/role claim, no date (captaincy)"
       },
       {
         "type": "event",
@@ -172,7 +176,18 @@
         "type": "event",
         "text": "Shaw became the first Manchester City player to reach over 100 goals.",
         "quote": "On 14 December 2025, she scored four goals in a 6–1 victory over Aston Villa, becoming the first Manchester City player to reach over 100 goals."
+      },
+      {
+        "type": "fact",
+        "text": "In March 2023, Shaw became Manchester City's highest-scoring women's player in a single season.",
+        "quote": "On 12 March 2023, Shaw scored a brace in a 2–1 win over Brighton & Hove Albion taking her tally to 26 goals in 22 games with seven WSL games to go, becoming Manchester City's highest-scoring women's player in a single season and breaking Nikita Parris' record of 24 goals in the 2018–19 season."
+      },
+      {
+        "type": "fact",
+        "text": "Shaw was named SEC Offensive Player of the Year as a senior at Tennessee in 2018.",
+        "quote": "She was named to the All-SEC first team in both her seasons with Tennessee and was awarded SEC Offensive Player of the Year as a senior in 2018."
       }
-    ]
+    ],
+    "checked_by": "claude-sonnet (agent7)"
   }
 }

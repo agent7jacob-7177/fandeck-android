@@ -162,10 +162,6 @@
       "year": "2020"
     },
     {
-      "name": "title of honor",
-      "year": "2006"
-    },
-    {
       "name": "Premier League Golden Boot",
       "year": "2007"
     },
@@ -178,44 +174,8 @@
       "year": "2022"
     },
     {
-      "name": "title of honor",
-      "year": "2009"
-    },
-    {
       "name": "Premier League Golden Boot",
       "year": "2010"
-    },
-    {
-      "name": "gold medal",
-      "year": "2012"
-    },
-    {
-      "name": "gold medal",
-      "year": "2004"
-    },
-    {
-      "name": "gold medal",
-      "year": "2005"
-    },
-    {
-      "name": "gold medal",
-      "year": "2009"
-    },
-    {
-      "name": "gold medal",
-      "year": "2014"
-    },
-    {
-      "name": "gold medal",
-      "year": "2006"
-    },
-    {
-      "name": "gold medal",
-      "year": "2008"
-    },
-    {
-      "name": "gold medal",
-      "year": "2011"
     }
   ],
   "facts": [
@@ -245,8 +205,8 @@
     },
     {
       "date": "2015-05-24",
-      "kind": "retirement",
-      "text": "Drogba announced that his final game for Chelsea would be the last as a Chelsea player.",
+      "kind": "other",
+      "text": "Drogba announced that Chelsea's final game of the season against Sunderland would be his last as a Chelsea player.",
       "source_url": "https://en.wikipedia.org/wiki/Didier_Drogba"
     }
   ],
@@ -255,7 +215,7 @@
     "official_site": "http://www.didierdrogba.com",
     "x": "didierdrogba",
     "instagram": "didierdrogba",
-    "facebook": "didier.drogba.71216141"
+    "facebook": null
   },
   "sources": [
     "https://www.wikidata.org/wiki/Q48892",
@@ -263,8 +223,19 @@
     "https://commons.wikimedia.org/wiki/File:Didier_Drogba_(2019)_(cropped).jpg"
   ],
   "review": {
-    "status": "draft",
-    "flags": [],
+    "status": "checked",
+    "flags": [
+      "vague_award_dropped: title of honor (2006)",
+      "vague_award_dropped: title of honor (2009)",
+      "vague_award_dropped: gold medal (2012)",
+      "vague_award_dropped: gold medal (2004)",
+      "vague_award_dropped: gold medal (2005)",
+      "vague_award_dropped: gold medal (2009)",
+      "vague_award_dropped: gold medal (2014)",
+      "vague_award_dropped: gold medal (2006)",
+      "vague_award_dropped: gold medal (2008)",
+      "vague_award_dropped: gold medal (2011)"
+    ],
     "evidence": [
       {
         "type": "fact",
@@ -311,9 +282,10 @@
       },
       {
         "type": "event",
-        "text": "Drogba announced that his final game for Chelsea would be the last as a Chelsea player.",
+        "text": "Drogba announced that Chelsea's final game of the season against Sunderland would be his last as a Chelsea player.",
         "quote": "On 24 May 2015, Drogba announced that Chelsea's final game of the season against Sunderland would be his last as a Chelsea player."
       }
-    ]
+    ],
+    "checked_by": "claude-sonnet (agent7)"
   }
 }

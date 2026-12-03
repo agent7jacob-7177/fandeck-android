@@ -108,7 +108,7 @@
       "source_url": "https://en.wikipedia.org/wiki/Son_Heung-min"
     },
     {
-      "text": "Son Heung-min is widely regarded as the greatest Asian player of all time.",
+      "text": "In the 2021–22 season, Son jointly won the Premier League Golden Boot with 23 goals, becoming the first Asian player to win it.",
       "source_url": "https://en.wikipedia.org/wiki/Son_Heung-min"
     }
   ],
@@ -125,7 +125,7 @@
     "https://commons.wikimedia.org/wiki/File:Son_Heung-min_NYCFC_v_LAFC_17_October_2026-057.jpg"
   ],
   "review": {
-    "status": "draft",
+    "status": "checked",
     "flags": [],
     "evidence": [
       {
@@ -147,7 +147,9 @@
       {
         "type": "fact",
         "text": "Son Heung-min is widely regarded as the greatest Asian player of all time.",
-        "quote": "is widely regarded as the greatest Asian player of all time"
+        "quote": "is widely regarded as the greatest Asian player of all time",
+        "rejected": true,
+        "reason": "subjective praise"
       },
       {
         "type": "event",
@@ -178,7 +180,13 @@
         "text": "Son lifted the UEFA Europa League trophy, winning his first major honour with Tottenham.",
         "quote": "On 21 May, Son lifted the UEFA Europa League trophy after playing as a substitute at the 2025 UEFA Europa League final which ended in a 1–0 win over Manchester United.",
         "rejected": true
+      },
+      {
+        "type": "fact",
+        "text": "In the 2021–22 season, Son jointly won the Premier League Golden Boot with 23 goals, becoming the first Asian player to win it.",
+        "quote": "In the 2021–22 season, he jointly won the Premier League Golden Boot award with 23 goals, becoming the first Asian player to win it."
       }
-    ]
+    ],
+    "checked_by": "claude-sonnet (agent7)"
   }
 }

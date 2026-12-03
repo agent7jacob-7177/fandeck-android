@@ -118,19 +118,11 @@
   ],
   "facts": [
     {
-      "text": "Achraf Hakimi is a professional footballer who plays as a right-back for Paris Saint-Germain and captains the Morocco national team.",
-      "source_url": "https://en.wikipedia.org/wiki/Achraf_Hakimi"
-    },
-    {
-      "text": "He is the African player with the most European titles and is widely regarded as one of the best right-backs of all time.",
-      "source_url": "https://en.wikipedia.org/wiki/Achraf_Hakimi"
-    },
-    {
       "text": "Hakimi became the most decorated African footballer in history by surpassing the trophy totals of Samuel Eto'o and Yaya Touré.",
       "source_url": "https://en.wikipedia.org/wiki/Achraf_Hakimi"
     },
     {
-      "text": "He is the first Moroccan player to win the African Player of the Year award twice.",
+      "text": "In 2026, Hakimi became the first Moroccan player to win the African Player of the Year award twice.",
       "source_url": "https://en.wikipedia.org/wiki/Achraf_Hakimi"
     },
     {
@@ -150,7 +142,7 @@
     "wikipedia": "https://en.wikipedia.org/wiki/Achraf_Hakimi",
     "x": "AchrafHakimi",
     "instagram": "achrafhakimi",
-    "facebook": "AchrafHakimi2"
+    "facebook": null
   },
   "sources": [
     "https://www.wikidata.org/wiki/Q26932598",
@@ -158,18 +150,22 @@
     "https://commons.wikimedia.org/wiki/File:Achraf_Hakimi_Morocco_v_Norway_7_June_2026-16.jpg"
   ],
   "review": {
-    "status": "draft",
+    "status": "checked",
     "flags": [],
     "evidence": [
       {
         "type": "fact",
         "text": "Achraf Hakimi is a professional footballer who plays as a right-back for Paris Saint-Germain and captains the Morocco national team.",
-        "quote": "is a professional footballer who plays as a right-back for Ligue 1 club Paris Saint-Germain. Born in Spain, he plays for and captains the Morocco national team."
+        "quote": "is a professional footballer who plays as a right-back for Ligue 1 club Paris Saint-Germain. Born in Spain, he plays for and captains the Morocco national team.",
+        "rejected": true,
+        "reason": "present-tense club/role claim, no date"
       },
       {
         "type": "fact",
         "text": "He is the African player with the most European titles and is widely regarded as one of the best right-backs of all time.",
-        "quote": "is widely regarded as one of the best right-backs of all time, and is the African player with the most European titles."
+        "quote": "is widely regarded as one of the best right-backs of all time, and is the African player with the most European titles.",
+        "rejected": true,
+        "reason": "overlaps the most-decorated fact; partly opinion"
       },
       {
         "type": "fact",
@@ -178,8 +174,8 @@
       },
       {
         "type": "fact",
-        "text": "He is the first Moroccan player to win the African Player of the Year award twice.",
-        "quote": "becoming the first Moroccan player to win the award twice."
+        "text": "In 2026, Hakimi became the first Moroccan player to win the African Player of the Year award twice.",
+        "quote": "In 2026, he won the African Player of the Year award for a second consecutive year, becoming the first Moroccan player to win the award twice."
       },
       {
         "type": "fact",
@@ -215,6 +211,7 @@
         "quote": "On 29 June, he earned his 100th international cap for Morocco in their Round of 32 victory over the Netherlands, becoming only the second Moroccan player to reach the milestone after Noureddine Naybet.",
         "rejected": true
       }
-    ]
+    ],
+    "checked_by": "claude-sonnet (agent7)"
   }
 }

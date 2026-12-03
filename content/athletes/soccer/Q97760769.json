@@ -81,11 +81,15 @@
   ],
   "facts": [
     {
-      "text": "Trinity Rodman is an American professional soccer player who plays as a forward for the Washington Spirit and the United States national team.",
+      "text": "In January 2026, Rodman signed a three-year contract with the Washington Spirit that reportedly made her the highest-paid female player in the world.",
       "source_url": "https://en.wikipedia.org/wiki/Trinity_Rodman"
     },
     {
-      "text": "In January 2026, Rodman signed a three-year contract with the Washington Spirit that reportedly made her the highest-paid female player in the world.",
+      "text": "At age 18, Rodman became the youngest player drafted in NWSL history, going second overall to the Washington Spirit in 2021.",
+      "source_url": "https://en.wikipedia.org/wiki/Trinity_Rodman"
+    },
+    {
+      "text": "Rodman scored three goals at the 2024 Paris Olympics, where the United States won gold.",
       "source_url": "https://en.wikipedia.org/wiki/Trinity_Rodman"
     }
   ],
@@ -114,15 +118,15 @@
     "https://commons.wikimedia.org/wiki/File:Trinity_Rodman_(cropped).jpg"
   ],
   "review": {
-    "status": "draft",
-    "flags": [
-      "fewer_than_3_facts"
-    ],
+    "status": "checked",
+    "flags": [],
     "evidence": [
       {
         "type": "fact",
         "text": "Trinity Rodman is an American professional soccer player who plays as a forward for the Washington Spirit and the United States national team.",
-        "quote": "Trinity Rain Moyer-Rodman (born May 20, 2002) is an American professional soccer player who plays as a forward for the Washington Spirit of the National Women's Soccer League (NWSL) and the United States national team."
+        "quote": "Trinity Rain Moyer-Rodman (born May 20, 2002) is an American professional soccer player who plays as a forward for the Washington Spirit of the National Women's Soccer League (NWSL) and the United States national team.",
+        "rejected": true,
+        "reason": "present-tense club/role claim, no date"
       },
       {
         "type": "fact",
@@ -156,7 +160,18 @@
         "text": "Rodman started in the gold medal game at the 2024 Paris Olympics, which the United States won against Brazil.",
         "quote": "She started in the gold medal game against Brazil, which the United States won 1–0 on a goal from Mallory Swanson.",
         "rejected": true
+      },
+      {
+        "type": "fact",
+        "text": "At age 18, Rodman became the youngest player drafted in NWSL history, going second overall to the Washington Spirit in 2021.",
+        "quote": "At age 18, Rodman became the youngest player to be drafted in NWSL history when the Washington Spirit selected her as their first draft pick (second overall) at the 2021 NWSL College Draft."
+      },
+      {
+        "type": "fact",
+        "text": "Rodman scored three goals at the 2024 Paris Olympics, where the United States won gold.",
+        "quote": "She scored three goals at the 2024 Paris Olympics, where the United States won gold."
       }
-    ]
+    ],
+    "checked_by": "claude-sonnet (agent7)"
   }
 }

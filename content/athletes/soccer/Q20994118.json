@@ -168,15 +168,15 @@
   ],
   "facts": [
     {
-      "text": "Rodri is a Spanish professional footballer who captains the Spain national team and plays as a defensive midfielder for Barcelona.",
-      "source_url": "https://en.wikipedia.org/wiki/Rodri"
-    },
-    {
       "text": "He is one of only eleven players in history to have won the FIFA World Cup, UEFA Champions League, and Ballon d'Or.",
       "source_url": "https://en.wikipedia.org/wiki/Rodri"
     },
     {
       "text": "Rodri won the 2024 Ballon d'Or, becoming the first defensive midfielder since Lothar Matthäus in 1990 to receive the award.",
+      "source_url": "https://en.wikipedia.org/wiki/Rodri"
+    },
+    {
+      "text": "Rodri scored the only goal in the 2023 UEFA Champions League final against Inter Milan.",
       "source_url": "https://en.wikipedia.org/wiki/Rodri"
     }
   ],
@@ -197,13 +197,15 @@
     "https://commons.wikimedia.org/wiki/File:Rodri_France_v_Spain_7.24.26-096.jpg"
   ],
   "review": {
-    "status": "draft",
+    "status": "checked",
     "flags": [],
     "evidence": [
       {
         "type": "fact",
         "text": "Rodri is a Spanish professional footballer who captains the Spain national team and plays as a defensive midfielder for Barcelona.",
-        "quote": "Rodrigo Hernández Cascante (born 22 June 1996), known as Rodrigo or simply Rodri, is a Spanish professional footballer who plays as a defensive midfielder for La Liga club Barcelona and captains the Spain national team."
+        "quote": "Rodrigo Hernández Cascante (born 22 June 1996), known as Rodrigo or simply Rodri, is a Spanish professional footballer who plays as a defensive midfielder for La Liga club Barcelona and captains the Spain national team.",
+        "rejected": true,
+        "reason": "present-tense club/role claim, no date"
       },
       {
         "type": "fact",
@@ -243,7 +245,13 @@
         "text": "At the 2026 World Cup, Rodri set a record for most passes completed in a single tournament with 747 passes.",
         "quote": "completing more passes than any other player – a 747 out of 799 attempted (over 93 passes per match) – with a 93% passing accuracy, a record for a single tournament, since statistics began to be collected in 1966",
         "rejected": true
+      },
+      {
+        "type": "fact",
+        "text": "Rodri scored the only goal in the 2023 UEFA Champions League final against Inter Milan.",
+        "quote": "Rodri scored the only goal in the 2023 UEFA Champions League final against Inter Milan, as City won their first Champions League title; he was awarded the UEFA Champions League Player of the Season."
       }
-    ]
+    ],
+    "checked_by": "claude-sonnet (agent7)"
   }
 }

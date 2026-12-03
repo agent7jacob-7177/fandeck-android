@@ -172,26 +172,21 @@
       "name": "Arthur Ashe Courage Award"
     }
   ],
-  "facts": [],
+  "facts": [
+    {
+      "text": "Weah is the first African former professional footballer to become a head of state.",
+      "source_url": "https://en.wikipedia.org/wiki/George_Weah"
+    },
+    {
+      "text": "Weah was named FIFA World Player of the Year and won the Ballon d'Or in 1995, the first player to win these awards while representing an African country internationally.",
+      "source_url": "https://en.wikipedia.org/wiki/George_Weah"
+    },
+    {
+      "text": "Weah served as the 25th president of Liberia from 2018 to 2024.",
+      "source_url": "https://en.wikipedia.org/wiki/George_Weah"
+    }
+  ],
   "events": [
-    {
-      "date": "1988",
-      "kind": "debut",
-      "text": "Weah signed for French club Monaco, marking his move to European football.",
-      "source_url": "https://en.wikipedia.org/wiki/George_Weah"
-    },
-    {
-      "date": "1995",
-      "kind": "milestone",
-      "text": "Weah won the Ballon d'Or, FIFA World Player of the Year, and Onze d'Or.",
-      "source_url": "https://en.wikipedia.org/wiki/George_Weah"
-    },
-    {
-      "date": "2000-01-11",
-      "kind": "debut",
-      "text": "Weah joined Chelsea on loan from AC Milan.",
-      "source_url": "https://en.wikipedia.org/wiki/George_Weah"
-    },
     {
       "date": "2003",
       "kind": "retirement",
@@ -210,10 +205,8 @@
     "https://commons.wikimedia.org/wiki/File:George_Weah_in_2019_(cropped)_mod-2.jpg"
   ],
   "review": {
-    "status": "draft",
-    "flags": [
-      "fewer_than_3_facts"
-    ],
+    "status": "checked",
+    "flags": [],
     "evidence": [
       {
         "type": "fact",
@@ -242,17 +235,23 @@
       {
         "type": "event",
         "text": "Weah signed for French club Monaco, marking his move to European football.",
-        "quote": "Arsène Wenger brought him to Europe, signing him for Monaco in 1988."
+        "quote": "Arsène Wenger brought him to Europe, signing him for Monaco in 1988.",
+        "rejected": true,
+        "reason": "plain transfer/signing, already in teams"
       },
       {
         "type": "event",
         "text": "Weah won the Ballon d'Or, FIFA World Player of the Year, and Onze d'Or.",
-        "quote": "in 1995 Weah was the recipient of several individual awards: he won the Ballon d'Or, the Onze d'Or, and was named FIFA World Player of the Year"
+        "quote": "in 1995 Weah was the recipient of several individual awards: he won the Ballon d'Or, the Onze d'Or, and was named FIFA World Player of the Year",
+        "rejected": true,
+        "reason": "award-only event"
       },
       {
         "type": "event",
         "text": "Weah joined Chelsea on loan from AC Milan.",
-        "quote": "Weah signed for English Premier League club Chelsea on loan from Milan on 11 January 2000"
+        "quote": "Weah signed for English Premier League club Chelsea on loan from Milan on 11 January 2000",
+        "rejected": true,
+        "reason": "plain transfer/signing, already in teams (loan)"
       },
       {
         "type": "event",
@@ -264,7 +263,23 @@
         "text": "Weah was sworn in as the President of Liberia.",
         "quote": "Weah was sworn in on 22 January 2018.",
         "rejected": true
+      },
+      {
+        "type": "fact",
+        "text": "Weah is the first African former professional footballer to become a head of state.",
+        "quote": "Weah is the first African former professional footballer to become a head of state, and the only African Ballon d'Or and FIFA World Player of the Year winner in history, winning both awards in 1995."
+      },
+      {
+        "type": "fact",
+        "text": "Weah was named FIFA World Player of the Year and won the Ballon d'Or in 1995, the first player to win these awards while representing an African country internationally.",
+        "quote": "Widely regarded as one of the greatest African players of all time, Weah was named FIFA World Player of the Year and won the Ballon d'Or in 1995, becoming the first and only player to win these awards while representing an African country internationally."
+      },
+      {
+        "type": "fact",
+        "text": "Weah served as the 25th president of Liberia from 2018 to 2024.",
+        "quote": "George Manneh Oppong Weah (born 1 October 1966) is a Liberian politician and former professional footballer who served as the 25th president of Liberia from 2018 to 2024."
       }
-    ]
+    ],
+    "checked_by": "claude-sonnet (agent7)"
   }
 }

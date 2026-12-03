@@ -167,15 +167,15 @@
   ],
   "facts": [
     {
-      "text": "She is widely regarded as one of the best wingers in the world.",
-      "source_url": "https://en.wikipedia.org/wiki/Caroline_Graham_Hansen"
-    },
-    {
       "text": "Hansen is the first Norwegian, in both women's and men's football, to sign for FC Barcelona.",
       "source_url": "https://en.wikipedia.org/wiki/Caroline_Graham_Hansen"
     },
     {
       "text": "Hansen's goal in the 2021 UEFA Women's Champions League final made it 4–0 against Chelsea, the largest margin of victory in any single-legged UWCL final.",
+      "source_url": "https://en.wikipedia.org/wiki/Caroline_Graham_Hansen"
+    },
+    {
+      "text": "In 2021, Hansen started the first competitive match ever played by a women's team at the Camp Nou.",
       "source_url": "https://en.wikipedia.org/wiki/Caroline_Graham_Hansen"
     }
   ],
@@ -184,18 +184,6 @@
       "date": "2011",
       "kind": "debut",
       "text": "Caroline Graham Hansen made her senior debut for the Norway national team against Belgium.",
-      "source_url": "https://en.wikipedia.org/wiki/Caroline_Graham_Hansen"
-    },
-    {
-      "date": "2019-05-20",
-      "kind": "milestone",
-      "text": "Caroline Graham Hansen signed with FC Barcelona, becoming the first Norwegian to join the club.",
-      "source_url": "https://en.wikipedia.org/wiki/Caroline_Graham_Hansen"
-    },
-    {
-      "date": "2021",
-      "kind": "milestone",
-      "text": "Hansen assisted the first-ever goal scored by a woman at the Camp Nou stadium.",
       "source_url": "https://en.wikipedia.org/wiki/Caroline_Graham_Hansen"
     }
   ],
@@ -211,7 +199,7 @@
     "https://commons.wikimedia.org/wiki/File:Brann_-_Bar%C3%A7a_Femen%C3%AD_CG3A5733_(cropped).jpg"
   ],
   "review": {
-    "status": "draft",
+    "status": "checked",
     "flags": [],
     "evidence": [
       {
@@ -223,7 +211,9 @@
       {
         "type": "fact",
         "text": "She is widely regarded as one of the best wingers in the world.",
-        "quote": "Hansen is widely regarded as one of the best wingers in the world for her performances for both club and country."
+        "quote": "Hansen is widely regarded as one of the best wingers in the world for her performances for both club and country.",
+        "rejected": true,
+        "reason": "subjective praise"
       },
       {
         "type": "fact",
@@ -255,7 +245,9 @@
       {
         "type": "event",
         "text": "Caroline Graham Hansen signed with FC Barcelona, becoming the first Norwegian to join the club.",
-        "quote": "On 20 May 2019, it was announced Hansen had signed with FC Barcelona on a two-year contract, becoming the first Norwegian (both in women's and men's football) to sign for the blaugrana club."
+        "quote": "On 20 May 2019, it was announced Hansen had signed with FC Barcelona on a two-year contract, becoming the first Norwegian (both in women's and men's football) to sign for the blaugrana club.",
+        "rejected": true,
+        "reason": "duplicates another item (first Norwegian fact)"
       },
       {
         "type": "event",
@@ -266,8 +258,16 @@
       {
         "type": "event",
         "text": "Hansen assisted the first-ever goal scored by a woman at the Camp Nou stadium.",
-        "quote": "In 2021, Hansen started the first competitive match ever played by a women's team at the Camp Nou. In that match, she assisted Alexia Putellas from a corner, the first ever goal scored by a woman at the stadium."
+        "quote": "In 2021, Hansen started the first competitive match ever played by a women's team at the Camp Nou. In that match, she assisted Alexia Putellas from a corner, the first ever goal scored by a woman at the stadium.",
+        "rejected": true,
+        "reason": "duplicates the Camp Nou fact"
+      },
+      {
+        "type": "fact",
+        "text": "In 2021, Hansen started the first competitive match ever played by a women's team at the Camp Nou.",
+        "quote": "In 2021, Hansen started the first competitive match ever played by a women's team at the Camp Nou."
       }
-    ]
+    ],
+    "checked_by": "claude-sonnet (agent7)"
   }
 }

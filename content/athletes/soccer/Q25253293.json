@@ -114,82 +114,25 @@
       "year": "2022"
     },
     {
-      "name": "gold medal",
-      "year": "2022"
-    },
-    {
-      "name": "gold medal",
-      "year": "2019"
-    },
-    {
-      "name": "gold medal",
-      "year": "2024"
-    },
-    {
-      "name": "gold medal",
-      "year": "2015"
-    },
-    {
-      "name": "silver medal",
-      "year": "2023"
-    },
-    {
-      "name": "bronze medal",
-      "year": "2019"
-    },
-    {
-      "name": "bronze medal",
-      "year": "2025"
-    },
-    {
-      "name": "title of honor"
-    },
-    {
-      "name": "title of honor",
-      "year": "2015"
-    },
-    {
       "name": "World Cup Golden Boot",
       "year": "2015"
-    },
-    {
-      "name": "title of honor",
-      "year": "2023"
-    },
-    {
-      "name": "title of honor",
-      "year": "2022"
-    },
-    {
-      "name": "title of honor",
-      "year": "2024"
     }
   ],
   "facts": [
     {
-      "text": "Victor Osimhen is a Nigerian professional footballer who plays as a striker for Galatasaray and serves as the vice-captain of the Nigeria national team.",
-      "source_url": "https://en.wikipedia.org/wiki/Victor_Osimhen"
-    },
-    {
-      "text": "Osimhen holds the record for the most goals scored by an African player in a single Serie A season with 26 goals.",
-      "source_url": "https://en.wikipedia.org/wiki/Victor_Osimhen"
-    },
-    {
-      "text": "He is the second all-time highest goalscorer for the Nigeria national team.",
+      "text": "Osimhen finished a season as Serie A's top scorer with 26 goals, a record high for an African player.",
       "source_url": "https://en.wikipedia.org/wiki/Victor_Osimhen"
     },
     {
       "text": "Osimhen became the first Nigerian to finish in the top ten of the Ballon d'Or award.",
       "source_url": "https://en.wikipedia.org/wiki/Victor_Osimhen"
+    },
+    {
+      "text": "Osimhen was named African Footballer of the Year at the 2023 CAF Awards, the first Nigerian to receive the honour since Nwankwo Kanu in 1999.",
+      "source_url": "https://en.wikipedia.org/wiki/Victor_Osimhen"
     }
   ],
   "events": [
-    {
-      "date": "2020-07-31",
-      "kind": "other",
-      "text": "Napoli announced the signing of Osimhen for a club-record fee of €70 million potentially rising to €80 million.",
-      "source_url": "https://en.wikipedia.org/wiki/Victor_Osimhen"
-    },
     {
       "date": "2026-01-24",
       "kind": "milestone",
@@ -208,23 +151,40 @@
     "https://commons.wikimedia.org/wiki/File:Victor-osimhen-nigeria-2024-3-4.jpg"
   ],
   "review": {
-    "status": "draft",
-    "flags": [],
+    "status": "checked",
+    "flags": [
+      "vague_award_dropped: gold medal (2022)",
+      "vague_award_dropped: gold medal (2019)",
+      "vague_award_dropped: gold medal (2024)",
+      "vague_award_dropped: gold medal (2015)",
+      "vague_award_dropped: silver medal (2023)",
+      "vague_award_dropped: bronze medal (2019)",
+      "vague_award_dropped: bronze medal (2025)",
+      "vague_award_dropped: title of honor",
+      "vague_award_dropped: title of honor (2015)",
+      "vague_award_dropped: title of honor (2023)",
+      "vague_award_dropped: title of honor (2022)",
+      "vague_award_dropped: title of honor (2024)"
+    ],
     "evidence": [
       {
         "type": "fact",
         "text": "Victor Osimhen is a Nigerian professional footballer who plays as a striker for Galatasaray and serves as the vice-captain of the Nigeria national team.",
-        "quote": "Victor James Osimhen (born 29 December 1998) is a Nigerian professional footballer who plays as a striker for Süper Lig club Galatasaray and is the vice-captain of the Nigeria national team."
+        "quote": "Victor James Osimhen (born 29 December 1998) is a Nigerian professional footballer who plays as a striker for Süper Lig club Galatasaray and is the vice-captain of the Nigeria national team.",
+        "rejected": true,
+        "reason": "present-tense club/role claim, no date"
       },
       {
         "type": "fact",
-        "text": "Osimhen holds the record for the most goals scored by an African player in a single Serie A season with 26 goals.",
+        "text": "Osimhen finished a season as Serie A's top scorer with 26 goals, a record high for an African player.",
         "quote": "he finished as the league's top scorer with 26 goals, a record-high for an African player"
       },
       {
         "type": "fact",
         "text": "He is the second all-time highest goalscorer for the Nigeria national team.",
-        "quote": "He is currently the second all-time highest goalscorer of the Nigeria national team."
+        "quote": "He is currently the second all-time highest goalscorer of the Nigeria national team.",
+        "rejected": true,
+        "reason": "\"currently\""
       },
       {
         "type": "fact",
@@ -240,7 +200,9 @@
       {
         "type": "event",
         "text": "Napoli announced the signing of Osimhen for a club-record fee of €70 million potentially rising to €80 million.",
-        "quote": "On 31 July 2020, Serie A club Napoli announced the signing of Osimhen, for a club-record fee of €70 million potentially rising to €80 million with add-ons"
+        "quote": "On 31 July 2020, Serie A club Napoli announced the signing of Osimhen, for a club-record fee of €70 million potentially rising to €80 million with add-ons",
+        "rejected": true,
+        "reason": "plain transfer/signing, already in teams"
       },
       {
         "type": "event",
@@ -258,7 +220,13 @@
         "type": "event",
         "text": "Osimhen became the fastest player in Galatasaray history to reach 50 goals, achieving the milestone in just 59 appearances.",
         "quote": "On 24 January 2026, Osimhen became the fastest player in Galatasaray history to reach 50 goals, achieving the milestone in just 59 appearances"
+      },
+      {
+        "type": "fact",
+        "text": "Osimhen was named African Footballer of the Year at the 2023 CAF Awards, the first Nigerian to receive the honour since Nwankwo Kanu in 1999.",
+        "quote": "He was also named the African Footballer of the Year at the 2023 CAF Awards, the first Nigerian to receive this honour since Nwankwo Kanu in 1999."
       }
-    ]
+    ],
+    "checked_by": "claude-sonnet (agent7)"
   }
 }
