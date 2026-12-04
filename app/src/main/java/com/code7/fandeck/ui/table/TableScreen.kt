@@ -65,6 +65,7 @@ import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.graphics.luminance
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.graphics.vector.PathParser
+import androidx.compose.ui.layout.SubcomposeLayout
 import androidx.compose.ui.layout.onGloballyPositioned
 import androidx.compose.ui.layout.onSizeChanged
 import androidx.compose.ui.layout.positionInRoot
@@ -136,7 +137,13 @@ private val NightGreen = Color(0xFF003826) // dark onPrimary
 internal object TableSpec {
     // The bands `layoutTable` keeps clear, and its slot geometry (domain/table/TableLayout.kt).
     const val TOP_CLEAR = 56f
-    const val DECK_STRIP = 66f
+    const val DECK_STRIP = LayoutConfig.DECK_STRIP
+
+    // The notes over the deck: their bottom edge above the table's, and the felt kept between the
+    // note and the last row of cards (task 426).
+    const val TOAST_BOTTOM = 76f
+    const val TIP_BOTTOM = 72f
+    const val NOTE_GAP = 8f
     const val OVERLAP_MARGIN = 1.14f
     const val JITTER = 12f
     const val CARD_ASPECT = 136f / 98f
@@ -236,11 +243,15 @@ internal data class CardBox(
     val row: Int,
 )
 
-/** The table area in dp, and the number of grid [columns] it is laid out on. */
+/**
+ * The table area in dp, and the number of grid [columns] it is laid out on. [bottom] is the band
+ * at the bottom no card lies in: the deck strip, or up to the top of a note over the deck (task 426).
+ */
 internal data class TableArea(
     val width: Float,
     val height: Float,
     val columns: Int,
+    val bottom: Float = TableSpec.DECK_STRIP,
 )
 
 /** Where the dealt cards go, and how they move as they are dealt. */
@@ -251,7 +262,7 @@ internal object TableGeometry {
         area: TableArea,
     ): Float {
         val rows = rows(count, area)
-        val usable = area.height - TableSpec.TOP_CLEAR - TableSpec.DECK_STRIP
+        val usable = area.height - TableSpec.TOP_CLEAR - area.bottom
         val byHeight = usable / (rows * TableSpec.OVERLAP_MARGIN) / TableSpec.CARD_ASPECT
         // Neighbours jittered towards each other may overlap by up to one jitter (12dp, about 14%
         // of a phone card), as rows may by the overlap margin.
@@ -271,11 +282,12 @@ internal object TableGeometry {
         height: Float,
         count: Int,
         fontScale: Float = 1f,
+        bottom: Float = TableSpec.DECK_STRIP,
     ): Int {
         val minCard = TableSpec.MIN_CARD_WIDTH * fontScale.coerceAtLeast(1f)
         val fit = (width / (minCard + TableSpec.JITTER)).toInt()
         if (fit < TableSpec.PHONE_COLUMNS) return TableSpec.MIN_COLUMNS
-        return (TableSpec.PHONE_COLUMNS..fit).maxBy { cardWidth(count, TableArea(width, height, it)) }
+        return (TableSpec.PHONE_COLUMNS..fit).maxBy { cardWidth(count, TableArea(width, height, it, bottom)) }
     }
 
     /**
@@ -292,7 +304,7 @@ internal object TableGeometry {
         area: TableArea,
     ): Float {
         val rows = rows(count, area)
-        val usable = area.height - TableSpec.TOP_CLEAR - TableSpec.DECK_STRIP
+        val usable = area.height - TableSpec.TOP_CLEAR - area.bottom
         val slot = usable / rows
         val pitch = minOf(slot, cardWidth * TableSpec.CARD_ASPECT * TableSpec.ROW_PITCH)
         val top = (usable - rows * pitch + (pitch - cardWidth * TableSpec.CARD_ASPECT * TableSpec.OVERLAP_MARGIN)) / 2
@@ -348,7 +360,7 @@ internal object TableGeometry {
         val cardWidth = cardWidth(count, area)
         val columnWidth = area.width / area.columns
         val placements: Map<Int, CardPlacement> =
-            layoutTable(count, area.width, area.height, seed, pinnedSlots, LayoutConfig(area.columns))
+            layoutTable(count, area.width, area.height, seed, pinnedSlots, LayoutConfig(area.columns), area.bottom)
                 .associateBy { it.index }
         return cards.mapIndexed { index, card ->
             kept[card.athlete.id]?.takeIf { card.pinned } ?: placements.getValue(index).let {
@@ -421,7 +433,7 @@ internal object TableGeometry {
             val index = boxes.size
             val held = boxes.mapIndexed { i, box -> i to (box.column to box.row) }.toMap() + (index to slot)
             val placement =
-                layoutTable(total, area.width, area.height, seed, held, LayoutConfig(area.columns))
+                layoutTable(total, area.width, area.height, seed, held, LayoutConfig(area.columns), area.bottom)
                     .first { it.index == index }
             boxes +=
                 CardBox(
@@ -768,6 +780,15 @@ private class GridLink(
     val columns: (Int) -> Unit,
 )
 
+/** What [DealtTable] lays out first: the deal's note, measured but not drawn, then the table. */
+private enum class NoteSlot { MEASURE, TABLE }
+
+/**
+ * The dealt table. The deal's note (the toast or the tip) lies over the deck, so it is measured
+ * first and the cards are laid out above it (task 426): no card lies under the note, whatever the
+ * width, the font scale or the banner. The room is kept until the next deal, so putting the note
+ * away moves no card.
+ */
 @Composable
 private fun DealtTable(
     state: TableUiState.Dealt,
@@ -775,15 +796,55 @@ private fun DealtTable(
     reduceMotion: Boolean,
     actions: TableActions,
 ) {
+    val note = remember(state.number) { state.notice }
+    SubcomposeLayout { constraints ->
+        val loose = constraints.copy(minWidth = 0, minHeight = 0)
+        val noteHeight =
+            note
+                ?.let { notice ->
+                    subcompose(NoteSlot.MEASURE) {
+                        // Measured only: never placed, and never read by TalkBack.
+                        FanDeckTheme(darkTheme = true) {
+                            NotePill(notice, state.cards.size, Modifier.clearAndSetSemantics {})
+                        }
+                    }.maxOfOrNull { it.measure(loose).height }
+                }?.toDp()
+                ?.value ?: 0f
+        val bottom =
+            note?.let { maxOf(TableSpec.DECK_STRIP, noteBottom(it) + noteHeight + TableSpec.NOTE_GAP) }
+                ?: TableSpec.DECK_STRIP
+        val table =
+            subcompose(NoteSlot.TABLE) {
+                Box(Modifier.fillMaxSize()) { DealtCards(state, size, bottom, reduceMotion, actions) }
+            }.map { it.measure(constraints) }
+        layout(constraints.maxWidth, constraints.maxHeight) { table.forEach { it.place(0, 0) } }
+    }
+}
+
+/** How far above the table's bottom edge [notice]'s note lies (its bottom edge), in dp. */
+private fun noteBottom(notice: TableNotice): Float =
+    when (notice) {
+        TableNotice.RANDOM_DEAL -> TableSpec.TOAST_BOTTOM
+        TableNotice.TIP -> TableSpec.TIP_BOTTOM
+    }
+
+@Composable
+private fun DealtCards(
+    state: TableUiState.Dealt,
+    size: Pair<Float, Float>,
+    bottom: Float,
+    reduceMotion: Boolean,
+    actions: TableActions,
+) {
     val (width, height) = size
     // Sized from the window (task 419). Chosen for the deal, so a card put down never reflows the grid.
     val fontScale = LocalDensity.current.fontScale
     val columns =
-        remember(width, height, state.dealtCount, fontScale) {
-            TableGeometry.columns(width, height, state.dealtCount, fontScale)
+        remember(width, height, bottom, state.dealtCount, fontScale) {
+            TableGeometry.columns(width, height, state.dealtCount, fontScale, bottom)
         }
     LaunchedEffect(columns) { actions.grid.columns(columns) }
-    val area = TableArea(width, height, columns)
+    val area = TableArea(width, height, columns, bottom)
     // Pinned cards resting on the table: they stay put when the deck deals again.
     val resting = remember { mutableMapOf<String, CardBox>() }
     val dealtCards = state.cards.take(state.dealtCount)
@@ -1266,23 +1327,27 @@ private fun Notice(
         Box(Modifier.fillMaxSize()) {
             val dismiss = stringResource(R.string.table_dismiss)
             val tap = Modifier.clickable(onClickLabel = dismiss, onClick = onDismiss)
-            when (notice) {
-                TableNotice.RANDOM_DEAL -> {
-                    Notes.RandomDealToast(
-                        state.cards.size,
-                        tap,
-                        Modifier.align(Alignment.BottomCenter).padding(bottom = 76.dp),
-                    )
-                }
-
-                TableNotice.TIP -> {
-                    Notes.Tip(
-                        tap,
-                        Modifier.align(Alignment.BottomCenter).padding(start = 16.dp, end = 16.dp, bottom = 72.dp),
-                    )
-                }
-            }
+            NotePill(
+                notice,
+                state.cards.size,
+                Modifier.align(Alignment.BottomCenter).padding(bottom = noteBottom(notice).dp),
+                tap,
+            )
         }
+    }
+}
+
+/** [notice]'s note as it lies over the deck; [DealtTable] also measures it to keep its room clear. */
+@Composable
+private fun NotePill(
+    notice: TableNotice,
+    count: Int,
+    modifier: Modifier,
+    tap: Modifier = Modifier,
+) {
+    when (notice) {
+        TableNotice.RANDOM_DEAL -> Notes.RandomDealToast(count, tap, modifier)
+        TableNotice.TIP -> Notes.Tip(tap, modifier.padding(horizontal = 16.dp))
     }
 }
 
