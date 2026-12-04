@@ -225,11 +225,67 @@ object TableTokens {
         )
 }
 
-/** The felt or linen gradient, drawn over [TableTokens.SurfaceEllipse]. */
-fun TableSurfaceSpec.brush(): Brush = stops.radialBrush(TableTokens.SurfaceEllipse)
+/**
+ * A radial gradient may have three colour stops at most, counting the ones the renderer adds at 0
+ * and 1 when the stops do not reach them. With four, drawing the table segfaults the process of an
+ * API 35 emulator that renders with SwiftShader, as CI does.
+ */
+private object RadialLimit {
+    private const val MAX_STOPS = 3
 
-/** A radial gradient of these stops stretched to [ellipse] of the area it fills. */
+    /** Refuses a gradient over the limit. The renderer pads it to 0 and 1, so those count too. */
+    fun require(fractions: List<Float>) {
+        val padded = fractions.size + (if (fractions.first() > 0f) 1 else 0) + (if (fractions.last() < 1f) 1 else 0)
+        kotlin.require(padded <= MAX_STOPS) { "Too many stops for a radial gradient: $padded" }
+    }
+}
+
+/** One radial gradient of [stops] over [ellipse]. */
+internal data class GradientLayer(
+    val ellipse: EllipseFractions,
+    val stops: List<TableColorStop>,
+)
+
+/**
+ * [TableSurfaceSpec.stops] over [TableTokens.SurfaceEllipse] as two gradients within the limit of
+ * [RadialLimit], to be drawn one over the other. The first has the ellipse shrunk to end at the
+ * next to last stop, and holds that colour outside it. The second is clear up to there and then
+ * fades the last colour in. Together they give the colours of one gradient of all the stops.
+ */
+internal fun TableSurfaceSpec.gradientLayers(): List<GradientLayer> {
+    val full = TableTokens.SurfaceEllipse
+    val edge = stops.last()
+    val clear = edge.color.copy(alpha = 0f)
+    val join = stops[stops.lastIndex - 1].fraction
+    val inner = full.copy(radiusX = full.radiusX * join, radiusY = full.radiusY * join)
+    return listOf(
+        GradientLayer(inner, stops.dropLast(1).map { TableColorStop(it.fraction / join, it.color) }),
+        GradientLayer(full, listOf(TableColorStop(0f, clear), TableColorStop(join, clear), edge)),
+    )
+}
+
+/** The felt or linen gradient, drawn over [TableTokens.SurfaceEllipse]. */
+fun Modifier.tableGradient(surface: TableSurfaceSpec): Modifier =
+    surface.gradientLayers().fold(this) { modifier, layer ->
+        modifier.background(layer.stops.radialBrush(layer.ellipse))
+    }
+
+/**
+ * [Brush.radialGradient] within [RadialLimit], for a circle placed in pixels. Every radial gradient
+ * is made here or by [radialBrush].
+ */
+internal fun circleBrush(
+    vararg stops: Pair<Float, Color>,
+    center: Offset,
+    radius: Float,
+): Brush {
+    RadialLimit.require(stops.map { it.first })
+    return Brush.radialGradient(*stops, center = center, radius = radius)
+}
+
+/** A radial gradient of these stops, within [RadialLimit], stretched to [ellipse] of the area it fills. */
 fun List<TableColorStop>.radialBrush(ellipse: EllipseFractions): Brush {
+    RadialLimit.require(map { it.fraction })
     val stops = this
     return object : ShaderBrush() {
         override fun createShader(size: Size): Shader {
@@ -294,7 +350,7 @@ internal fun TableTokensSample(
     Box(
         modifier =
             modifier
-                .background(surface.brush()),
+                .tableGradient(surface),
         contentAlignment = Alignment.Center,
     ) {
         Row(horizontalArrangement = Arrangement.spacedBy(24.dp)) {

@@ -38,7 +38,7 @@ import com.code7.fandeck.data.model.TeamSpell
 import com.code7.fandeck.domain.yearFace
 import com.code7.fandeck.ui.theme.FanDeckTheme
 import com.code7.fandeck.ui.theme.TableTokens
-import com.code7.fandeck.ui.theme.brush
+import com.code7.fandeck.ui.theme.tableGradient
 import com.github.takahirom.roborazzi.captureRoboImage
 import kotlinx.serialization.json.Json
 import org.junit.Assert.assertEquals
@@ -243,7 +243,7 @@ class BigCardScreenshotTest {
                     Box(
                         Modifier
                             .testTag("table")
-                            .background(TableTokens.surface(darkTheme).brush())
+                            .tableGradient(TableTokens.surface(darkTheme))
                             .padding(24.dp),
                     ) {
                         card()

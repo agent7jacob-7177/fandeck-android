@@ -114,9 +114,10 @@ import com.code7.fandeck.ui.theme.FanDeckTheme
 import com.code7.fandeck.ui.theme.TableColorStop
 import com.code7.fandeck.ui.theme.TableSurfaceSpec
 import com.code7.fandeck.ui.theme.TableTokens
-import com.code7.fandeck.ui.theme.brush
+import com.code7.fandeck.ui.theme.circleBrush
 import com.code7.fandeck.ui.theme.radialBrush
 import com.code7.fandeck.ui.theme.rememberReduceMotion
+import com.code7.fandeck.ui.theme.tableGradient
 import com.code7.fandeck.ui.theme.tableShadow
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
@@ -910,7 +911,7 @@ private fun Modifier.landingGlow(glow: Animatable<Float, *>): Modifier =
         val spread = TableSpec.GLOW_SPREAD * density
         val glowSize = Size(size.width + 2 * spread, size.height + 2 * spread)
         val brush =
-            Brush.radialGradient(
+            circleBrush(
                 0f to TableTokens.FoilBright.copy(alpha = TableSpec.GLOW_ALPHA),
                 TableSpec.GLOW_STOP to Color.Transparent,
                 center = center,
@@ -946,7 +947,7 @@ private fun TableSurface(
         }
     Box(
         modifier
-            .background(surface.brush())
+            .tableGradient(surface)
             .drawBehind {
                 drawRect(glow)
                 drawRect(vignette)

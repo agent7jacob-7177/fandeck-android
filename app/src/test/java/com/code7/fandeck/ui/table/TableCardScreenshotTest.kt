@@ -24,7 +24,7 @@ import com.code7.fandeck.data.model.Athlete
 import com.code7.fandeck.data.model.Photo
 import com.code7.fandeck.ui.theme.FanDeckTheme
 import com.code7.fandeck.ui.theme.TableTokens
-import com.code7.fandeck.ui.theme.brush
+import com.code7.fandeck.ui.theme.tableGradient
 import com.github.takahirom.roborazzi.captureRoboImage
 import org.junit.Assert.assertEquals
 import org.junit.Rule
@@ -156,7 +156,7 @@ class TableCardScreenshotTest {
                         modifier =
                             Modifier
                                 .testTag("table")
-                                .background(TableTokens.surface(darkTheme).brush())
+                                .tableGradient(TableTokens.surface(darkTheme))
                                 .padding(20.dp),
                         horizontalArrangement = Arrangement.spacedBy(24.dp),
                     ) {
