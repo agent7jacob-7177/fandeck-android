@@ -393,4 +393,34 @@ class TableLayoutTest {
         assertEquals(1 to 2, placements.single { it.index == 3 }.let { it.column to it.row })
         assertTrue(placements.all { it.row <= 3 })
     }
+
+    /** Task 426: a note over the deck widens the band kept clear at the bottom; the rows shrink to fit above it. */
+    @Test
+    fun aWiderBottomBandKeepsEveryRowAboveIt() {
+        val count = 10
+        val columns = 4
+        val bottomClear = 200f
+        val placements =
+            layoutTable(count, 320f, 640f, seed = 7L, config = LayoutConfig(columns), bottomClear = bottomClear)
+        val rows = (count + columns - 1) / columns
+        val slot = (640f - TOP_BAR - bottomClear) / rows
+        val cardHeight = slot / OVERLAP_MARGIN
+        placements.forEach {
+            assertTrue(
+                "row ${it.row} ends at ${it.y + cardHeight}",
+                it.y + cardHeight <= 640f - bottomClear + MAX_JITTER_DP,
+            )
+        }
+        assertEquals(
+            layoutTable(count, 320f, 640f, seed = 7L, config = LayoutConfig(columns)),
+            layoutTable(
+                count,
+                320f,
+                640f,
+                seed = 7L,
+                config = LayoutConfig(columns),
+                bottomClear = LayoutConfig.DECK_STRIP,
+            ),
+        )
+    }
 }

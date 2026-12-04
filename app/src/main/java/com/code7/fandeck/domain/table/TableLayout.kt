@@ -3,7 +3,6 @@ package com.code7.fandeck.domain.table
 /** Layout constants: bars clear (dp); 14% overlap; jitter (dp) and tilt (deg). */
 private object L {
     const val TOP_BAR_DP = 56f
-    const val BOTTOM_STRIP_DP = 66f
     const val OVERLAP_MARGIN = 1.14f
     const val MAX_JITTER = 12f
     const val MAX_ROTATION = 8f
@@ -46,6 +45,9 @@ data class LayoutConfig(
 
     companion object {
         const val DEFAULT_COLUMNS = 3
+
+        /** The deck strip at the bottom of the table, in dp, which `layoutTable` keeps clear by default. */
+        const val DECK_STRIP = 66f
     }
 }
 
@@ -57,11 +59,13 @@ data class LayoutConfig(
  * @param height total layout height in dp.
  * @param seed deterministic seed for the pseudo-random jitter/rotation.
  * @param pinnedSlots map from card index to (column, row) to force placement.
+ * @param bottomClear the band at the bottom kept clear, in dp: the deck strip (66 dp) by default,
+ * more when a note lies above the deck (task 426), so no card lies under it.
  * @return a list of [CardPlacement] sorted by z (back to front), then column, then row.
  *
  * The layout uses a column-based grid:
  * - [LayoutConfig.columns] columns (3 by default; the table screen passes its own).
- * - Top bar and bottom deck strip (66 dp) are kept clear.
+ * - Top bar and the bottom band ([bottomClear], at least the 66 dp deck strip) are kept clear.
  * - Each slot gets +/-12 dp jitter in x/y and +/-8 deg tilt.
  * - Overlap between cards stays under 14 % of card height.
  * - Pinned slots are respected exactly.
@@ -73,13 +77,15 @@ fun layoutTable(
     seed: Long = 0L,
     pinnedSlots: Map<Int, Pair<Int, Int>> = emptyMap(),
     config: LayoutConfig = LayoutConfig(),
+    bottomClear: Float = LayoutConfig.DECK_STRIP,
 ): List<CardPlacement> {
     require(count >= 0) { "count must be non-negative" }
+    require(bottomClear >= 0) { "bottomClear must not be negative" }
     require(width > 0) { "width must be positive" }
     require(height > 0) { "height must be positive" }
 
     val columnCount = config.columns
-    val usableHeight = height - L.TOP_BAR_DP - L.BOTTOM_STRIP_DP
+    val usableHeight = height - L.TOP_BAR_DP - bottomClear
     val cardHeight = computeCardHeight(count, columnCount, usableHeight)
     val slotHeight = cardHeight * L.OVERLAP_MARGIN
 

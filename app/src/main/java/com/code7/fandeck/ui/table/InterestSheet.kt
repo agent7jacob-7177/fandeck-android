@@ -12,6 +12,7 @@ import androidx.compose.foundation.clickable
 import androidx.compose.foundation.gestures.detectTapGestures
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.Row
@@ -53,6 +54,7 @@ import androidx.compose.ui.graphics.luminance
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.graphics.vector.PathParser
 import androidx.compose.ui.input.pointer.pointerInput
+import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.Role
@@ -64,6 +66,7 @@ import androidx.compose.ui.semantics.paneTitle
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.rememberTextMeasurer
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.TextUnit
 import androidx.compose.ui.unit.dp
@@ -128,6 +131,13 @@ internal object InterestSpec {
     const val GROW_STAGGER_MILLIS = 120
     val Blur = 6.dp
     val Touch = 48.dp
+    val ChipPadding = 8.dp
+
+    /**
+     * The banner's title row without its two texts: start padding 12, spark 14 and its gap 6, the
+     * chip's gap 8, "Why these?"'s padding 16 and the hide button 48.
+     */
+    val TitleRowFixed = 104.dp
     val LabelWidth = 132.dp
     val BarHeight = 8.dp
 }
@@ -147,15 +157,63 @@ fun DealtForYouBanner(
 ) {
     val colors = MaterialTheme.colorScheme
     val dark = isDark()
-    val shape = RoundedCornerShape(16.dp)
     val fill =
         if (dark) {
             colors.background.copy(alpha = InterestSpec.BANNER_FILL_DARK)
         } else {
             Color.White.copy(alpha = InterestSpec.BANNER_FILL_LIGHT)
         }
+    val wildcardText =
+        if (wildcards > 0) pluralStringResource(R.plurals.interest_banner_wildcards, wildcards, wildcards) else null
+    val title = stringResource(R.string.interest_banner_title)
+    val why = stringResource(R.string.interest_banner_why)
+    val measurer = rememberTextMeasurer()
+    val density = LocalDensity.current
+    BoxWithConstraints(modifier.fillMaxWidth()) {
+        // The wildcards chip sits beside the title when it fits there whole; otherwise (large text,
+        // a narrow screen) it leads the chips below rather than being cut to "+2 …" (task 426).
+        val chipBeside =
+            wildcardText != null &&
+                with(density) {
+                    val width = { text: String, style: TextStyle ->
+                        measurer
+                            .measure(text, style, maxLines = 1, softWrap = false)
+                            .size.width
+                            .toDp()
+                    }
+                    width(wildcardText, InterestText.Chip) + InterestSpec.ChipPadding * 2 <=
+                        maxWidth - InterestSpec.TitleRowFixed - width(title, InterestText.Banner) -
+                        width(why, InterestText.Why)
+                }
+        BannerContent(
+            rows = rows,
+            title = title,
+            why = why,
+            wildcards = wildcardText,
+            chipBeside = chipBeside,
+            onWhy = onWhy,
+            onHide = onHide,
+            fill = fill,
+        )
+    }
+}
+
+@Suppress("LongParameterList") // the banner's parts, measured by DealtForYouBanner
+@Composable
+private fun BannerContent(
+    rows: List<InterestRow>,
+    title: String,
+    why: String,
+    wildcards: String?,
+    chipBeside: Boolean,
+    onWhy: () -> Unit,
+    onHide: () -> Unit,
+    fill: Color,
+) {
+    val colors = MaterialTheme.colorScheme
+    val shape = RoundedCornerShape(16.dp)
     Column(
-        modifier
+        Modifier
             .fillMaxWidth()
             .background(fill, shape)
             .border(1.dp, colors.tertiary.copy(alpha = InterestSpec.BANNER_LINE), shape)
@@ -168,25 +226,20 @@ fun DealtForYouBanner(
         Row(verticalAlignment = Alignment.CenterVertically) {
             Icon(SparkIcon, contentDescription = null, modifier = Modifier.size(14.dp), tint = colors.tertiary)
             Text(
-                text = stringResource(R.string.interest_banner_title),
+                text = title,
                 modifier = Modifier.padding(start = 6.dp),
                 style = InterestText.Banner,
                 color = colors.onSurface,
             )
             Box(Modifier.weight(1f).padding(start = 8.dp)) {
-                if (wildcards > 0) {
-                    Chip(
-                        pluralStringResource(R.plurals.interest_banner_wildcards, wildcards, wildcards),
-                        wildcard = true,
-                    )
-                }
+                if (wildcards != null && chipBeside) Chip(wildcards, wildcard = true)
             }
             Box(
                 Modifier.heightIn(min = InterestSpec.Touch).clickable(role = Role.Button, onClick = onWhy),
                 contentAlignment = Alignment.Center,
             ) {
                 Text(
-                    text = stringResource(R.string.interest_banner_why),
+                    text = why,
                     modifier = Modifier.padding(horizontal = 8.dp),
                     style = InterestText.Why,
                     color = colors.primary,
@@ -199,6 +252,7 @@ fun DealtForYouBanner(
             horizontalArrangement = Arrangement.spacedBy(5.dp),
             verticalArrangement = Arrangement.spacedBy(4.dp),
         ) {
+            if (wildcards != null && !chipBeside) Chip(wildcards, wildcard = true)
             rows.take(InterestCounts.BANNER_CHIPS).forEach { Chip(it.label, wildcard = false) }
         }
     }
@@ -242,7 +296,10 @@ private fun Chip(
         }
     Text(
         text = text,
-        modifier = modifier.background(fill, RoundedCornerShape(10.dp)).padding(horizontal = 8.dp, vertical = 3.dp),
+        modifier =
+            modifier
+                .background(fill, RoundedCornerShape(10.dp))
+                .padding(horizontal = InterestSpec.ChipPadding, vertical = 3.dp),
         style = style,
         color = ink,
         maxLines = 1,

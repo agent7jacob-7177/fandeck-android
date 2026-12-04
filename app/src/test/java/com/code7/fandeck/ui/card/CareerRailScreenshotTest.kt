@@ -50,13 +50,15 @@ class CareerRailScreenshotTest {
     @get:Rule
     val composeTestRule = createComposeRule()
 
-    private val messi: List<RailRow> by lazy {
-        val raw =
-            javaClass.classLoader!!
-                .getResource("fixtures/expected/athlete_Q615.json")!!
-                .readText()
+    private val messi: List<RailRow> by lazy { rowsOf("fixtures/expected/athlete_Q615.json") }
+
+    /** Ada Hegerberg from the bundled pack: her 2021 event has kind `other` (task 427). */
+    private val hegerberg: List<RailRow> by lazy { rowsOf("fixtures/pack/athlete_Q129118.json") }
+
+    private fun rowsOf(path: String): List<RailRow> {
+        val raw = javaClass.classLoader!!.getResource(path)!!.readText()
         val athlete = Json { ignoreUnknownKeys = true }.decodeFromString(Athlete.serializer(), raw)
-        railRows(TimelineBuilder.build(athlete))
+        return railRows(TimelineBuilder.build(athlete))
     }
 
     private val sample =
@@ -72,7 +74,8 @@ class CareerRailScreenshotTest {
                 type = RailRowType.CLUB,
                 loan = true,
             ),
-            RailRow(year = 2001, label = "Town", type = RailRowType.BIRTH),
+            RailRow(year = 2010, label = "", type = RailRowType.EVENT, events = listOf("Came back after an injury.")),
+            RailRow(year = 2001, label = "", type = RailRowType.DEATH),
         )
 
     @Test
@@ -84,6 +87,32 @@ class CareerRailScreenshotTest {
     /** A selected team row with a join count, a loan tag and a star count. */
     @Test
     fun selectedLoanRow() = golden("loan_selected", sample, selected = 2019)
+
+    @Test
+    fun hegerbergEventsHaveText() = golden("hegerberg_events", hegerberg, selected = null)
+
+    /** Task 427: every event is drawn with its text, whatever its kind; the birth is not a row. */
+    @Test
+    fun everyEventIsShownWithItsText() {
+        composeTestRule.setContent { CareerRail(hegerberg, null, {}, Modifier.size(WIDTH, HEIGHT)) }
+
+        listOf(
+            "Hegerberg made her comeback for Lyon after 21 months on the sideline.",
+            "She made her senior debut for the Norway national team in a match against Northern Ireland.",
+            "Hegerberg made her debut for the club Kolbotn.",
+        ).forEach { text ->
+            composeTestRule.onNodeWithText(text, useUnmergedTree = true).performScrollTo().assertIsDisplayed()
+        }
+        composeTestRule.onNodeWithText("1995").assertDoesNotExist()
+        composeTestRule.onNodeWithText("Born", substring = true, useUnmergedTree = true).assertDoesNotExist()
+    }
+
+    @Test
+    fun aDeathRowSaysDied() {
+        composeTestRule.setContent { CareerRail(sample, null, {}, Modifier.size(WIDTH, HEIGHT)) }
+
+        composeTestRule.onNodeWithText("Died", useUnmergedTree = true).assertExists()
+    }
 
     @Test
     fun tappingARowSelectsItsYear() {

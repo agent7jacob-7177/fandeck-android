@@ -113,7 +113,7 @@ class CardOverlayA11yScreenshotTest {
             "CAREER",
             // Most recent year first (task 417), so TalkBack walks the rail as it is drawn.
             "2009",
-            "1987",
+            "2003",
         )
     }
 

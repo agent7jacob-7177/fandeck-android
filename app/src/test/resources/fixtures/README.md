@@ -11,6 +11,7 @@ Recorded by `tools/content/record_fixtures.py` on 2026-12-01. Tests never use th
 | `commons/imageinfo_<qid>.json` | Commons `imageinfo` with `extmetadata` for the athlete's photo |
 | `expected/athlete_<qid>.json` | The Athlete the mapper must produce from the four files above |
 | `index.json`, `soccer/pack.json` | A three-athlete pack with placeholder facts |
+| `pack/athlete_Q129118.json` | Ada Hegerberg, copied unchanged from the bundled soccer pack v1. Her 2021 event has kind `other` and is the only entry that year (task 427) |
 | `feed/youtube_channel.xml` | A channel feed, real structure, placeholder titles |
 | `feed/bluesky_author_feed.json` | An author feed, real structure, placeholder accounts and text. The first item is a repost of someone else's post |
 
