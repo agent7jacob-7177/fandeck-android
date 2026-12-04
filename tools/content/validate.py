@@ -15,6 +15,18 @@ import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from wikidata_map import (  # noqa: E402
+    ARCHAIC_POSITIONS,
+    NUMBER,
+    POSITIONS,
+    REPEAT,
+    TAG,
+    UNKNOWN_AUTHOR,
+    club_stem,
+    photo_url_problem,
+    same_club,
+)
 ALLOWED_LICENCE = re.compile(
     r"^(CC BY(-SA)? \d(\.\d)?( [a-z-]+)?|CC0( \d\.\d)?|Public domain|PD.*)$",
     re.IGNORECASE,
@@ -217,11 +229,75 @@ def _validate_athlete(athlete: dict, path: str | Path) -> list[str]:
     return problems
 
 
+# ── Pack data rules (DATA_FORMAT section 5, "Pack data rules") ──────────────
+
+
+def _pack_data_problems(athlete: dict, path: str | Path) -> list[str]:
+    """Positions, photo and club-spell rules that hold for every athlete in a pack."""
+    problems: list[str] = []
+    sport = athlete.get("sport", "")
+
+    positions = athlete.get("positions")
+    if isinstance(positions, list):
+        groups = POSITIONS.get(sport)
+        archaic = ARCHAIC_POSITIONS.get(sport, {})
+        if len(set(positions)) != len(positions):
+            problems.append(f"{path}: positions repeat a value {positions}")
+        for position in positions:
+            if not isinstance(position, str):
+                continue
+            if NUMBER.match(position.strip()):
+                problems.append(f"{path}: position '{position}' is a number, not a position")
+            elif position.lower() in archaic:
+                problems.append(f"{path}: position '{position}' is archaic (use '{archaic[position.lower()]}')")
+            elif groups is not None and position not in groups:
+                problems.append(f"{path}: position '{position}' is not in the {sport} position vocabulary")
+        if groups:
+            for i, position in enumerate(positions):
+                group = groups.get(position)
+                if group in positions[:i]:
+                    problems.append(f"{path}: position '{position}' must come before its group '{group}'")
+
+    photo = athlete.get("photo")
+    if isinstance(photo, dict):
+        credit = photo.get("credit")
+        if isinstance(credit, str):
+            if TAG.search(credit):
+                problems.append(f"{path}: photo.credit contains HTML")
+            if REPEAT.fullmatch(credit):
+                problems.append(f"{path}: photo.credit repeats itself ('{credit}'; use it once, or '{UNKNOWN_AUTHOR}')")
+            if credit != " ".join(credit.split()):
+                problems.append(f"{path}: photo.credit has stray whitespace")
+        url = photo.get("url")
+        if isinstance(url, str):
+            problem = photo_url_problem(url)
+            if problem:
+                problems.append(f"{path}: photo.url {problem}: {url}")
+
+    teams = athlete.get("teams")
+    if isinstance(teams, list):
+        spells = [t for t in teams if isinstance(t, dict)]
+        for i, a in enumerate(spells):
+            for b in spells[i + 1:]:
+                if same_club(a, b):
+                    problems.append(
+                        f"{path}: club spells '{a.get('team_name')}' ({a.get('team_id')}) and "
+                        f"'{b.get('team_name')}' ({b.get('team_id')}) are one club "
+                        f"(stem '{club_stem(a.get('team_name', ''))}', spells touch); merge them"
+                    )
+    return problems
+
+
 # ── Pack validation ─────────────────────────────────────────────────────────
 
 
-def _validate_pack(pack: dict, path: str | Path) -> list[str]:
-    """Return problems for one pack.json."""
+def _validate_pack(pack: dict, path: str | Path, data_rules: bool = True) -> list[str]:
+    """Return problems for one pack.json.
+
+    `data_rules` adds the pack data rules (positions, photo credit and URL, same-club spells). Every
+    published pack must pass them; only the app's test fixture pack, which keeps raw Wikidata values on
+    purpose, is checked without them.
+    """
     problems: list[str] = []
 
     for field in ("schema_version", "pack_version", "sport", "generated_at", "licence", "athletes"):
@@ -259,6 +335,8 @@ def _validate_pack(pack: dict, path: str | Path) -> list[str]:
 
             # Run full athlete validation
             problems.extend(_validate_athlete(ath, apath))
+            if data_rules:
+                problems.extend(_pack_data_problems(ath, apath))
 
     return problems
 

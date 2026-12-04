@@ -580,3 +580,50 @@ def test_checked_athletes_go_on_the_review_page_but_not_in_a_pack(tmp_content):
         assert not pack_path.exists()
     review = next(Path(tmp_content["v1_dir"]).parent.rglob("soccer.html")).read_text()
     assert "Bob" in review and "Carol" in review
+
+
+# ---------------------------------------------------------------------------
+# Pack data rules (task 425)
+# ---------------------------------------------------------------------------
+
+
+def test_build_pack_normalises_and_writes_back_drafts(tmp_content):
+    """Approved athletes get the pack data rules in the pack and in their draft file."""
+    _patch_paths(tmp_content)
+    path = tmp_content["athletes_dir"] / "Q3.json"
+    carol = json.loads(path.read_text())
+    carol["positions"] = ["wing half", "forward", "winger"]
+    carol["photo"] = {
+        "url": "https://upload.wikimedia.org/wikipedia/commons/5/5e/Pele.jpg",
+        "page_url": "https://commons.wikimedia.org/wiki/File:Pele.jpg",
+        "credit": "Unknown authorUnknown author",
+        "licence": "Public domain",
+    }
+    carol["teams"] = [
+        {"team_id": "Q10", "team_name": "Kolbotn Fotball", "kind": "club", "loan": False, "start": "2010", "end": "2011", "stats": {"appearances": 30}},
+        {"team_id": "Q11", "team_name": "Kolbotn IL", "kind": "club", "loan": False, "start": "2011", "end": "2011", "stats": {"appearances": 20}},
+    ]
+    path.write_text(json.dumps(carol), encoding="utf-8")
+
+    result = bp.build_pack("soccer", approve=False)
+
+    pack = json.loads((tmp_content["v1_dir"] / "soccer" / "pack.json").read_text())
+    packed = next(a for a in pack["athletes"] if a["id"] == "Q3")
+    assert packed["positions"] == ["winger", "forward"]
+    assert packed["photo"]["credit"] == "Unknown author"
+    assert [t["team_name"] for t in packed["teams"]] == ["Kolbotn Fotball"]
+    assert packed["teams"][0]["stats"] == {"appearances": 30}
+    assert json.loads(path.read_text()) == packed
+    lines = result["normalised"]["Carol (Q3)"]
+    assert any("positions" in line for line in lines)
+    assert any("Kolbotn IL" in line for line in lines)
+    assert any("credit" in line for line in lines)
+
+
+def test_build_pack_leaves_clean_drafts_alone(tmp_content):
+    _patch_paths(tmp_content)
+    path = tmp_content["athletes_dir"] / "Q3.json"
+    before = path.read_text()
+    result = bp.build_pack("soccer", approve=False)
+    assert result["normalised"] == {}
+    assert path.read_text() == before

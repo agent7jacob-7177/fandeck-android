@@ -775,12 +775,16 @@ def test_event_sources_coverage_bad():
 
 
 def test_validate_all_on_real_pack():
-    """The recorded fixture pack should pass validation."""
+    """The recorded fixture pack should pass validation.
+
+    Without the pack data rules: the app's tests rely on its raw Wikidata values (Megan Rapinoe's
+    "wing half", Commons URLs with their query string). `test_published_pack_passes_data_rules` covers them.
+    """
     pack_path = ROOT / "app" / "src" / "test" / "resources" / "fixtures" / "soccer" / "pack.json"
     if not pack_path.exists():
         pytest.skip("fixture pack.json not found")
     pack = json.loads(pack_path.read_text(encoding="utf-8"))
-    problems = v._validate_pack(pack, "fixtures/soccer/pack.json")
+    problems = v._validate_pack(pack, "fixtures/soccer/pack.json", data_rules=False)
     assert problems == [], f"Unexpected problems: {problems}"
 
 
@@ -897,3 +901,131 @@ def test_award_year_partial_date():
 def test_root_is_repo_root():
     """Verify ROOT points to the repo root (parent of tools/content)."""
     assert v.ROOT == Path(__file__).resolve().parents[3]
+
+
+# ── Pack data rules (task 425) ──────────────────────────────────────────────
+
+
+def _pack_with(**fields):
+    athlete = {
+        "id": "Q1",
+        "name": "Test",
+        "sport": "soccer",
+        "reviewed": True,
+        "countries": [],
+        "positions": ["forward"],
+        "teams": [],
+        "awards": [],
+        "facts": [{"text": f"Fact {i}", "source_url": "https://example.com"} for i in range(3)],
+        "sources": ["https://example.com"],
+        "links": {},
+        "review": {"status": "approved", "checked_by": "x", "approved_by": "y", "flags": []},
+    }
+    athlete.update(fields)
+    return {
+        "schema_version": 1,
+        "pack_version": 2,
+        "sport": "soccer",
+        "generated_at": "2026-12-04T00:00:00Z",
+        "licence": "CC BY-SA 4.0",
+        "athletes": [athlete],
+    }
+
+
+PHOTO = {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1c/P.jpg/960px-P.jpg",
+    "page_url": "https://commons.wikimedia.org/wiki/File:P.jpg",
+    "credit": "Bryan Berlin",
+    "licence": "CC BY-SA 4.0",
+}
+
+
+def test_pack_data_rules_good():
+    pack = _pack_with(
+        positions=["attacking midfielder", "midfielder"],
+        photo=PHOTO,
+        teams=[
+            {"team_id": "Q2", "team_name": "Kolbotn Fotball", "kind": "club", "loan": False, "start": "2010", "end": "2011"},
+            {"team_id": "Q3", "team_name": "Kolbotn IL", "kind": "club", "loan": False, "start": "2013", "end": "2014"},
+        ],
+    )
+    assert v._validate_pack(pack, "p.json") == []
+
+
+def test_pack_archaic_first_position_bad():
+    problems = v._validate_pack(_pack_with(positions=["wing half", "forward"]), "p.json")
+    assert any("'wing half' is archaic" in p for p in problems)
+    problems = v._validate_pack(_pack_with(positions=["centerhalf"]), "p.json")
+    assert any("'centerhalf' is archaic" in p for p in problems)
+
+
+def test_pack_number_position_bad():
+    problems = v._validate_pack(_pack_with(positions=["10"]), "p.json")
+    assert any("'10' is a number" in p for p in problems)
+    problems = v._validate_pack(_pack_with(sport="cricket", positions=["10"]), "p.json")
+    assert any("'10' is a number" in p for p in problems)
+
+
+def test_pack_position_outside_vocabulary_or_out_of_order_bad():
+    problems = v._validate_pack(_pack_with(positions=["inside left"]), "p.json")
+    assert any("not in the soccer position vocabulary" in p for p in problems)
+    problems = v._validate_pack(_pack_with(positions=["defender", "sweeper"]), "p.json")
+    assert any("'sweeper' must come before its group 'defender'" in p for p in problems)
+    problems = v._validate_pack(_pack_with(positions=["forward", "forward"]), "p.json")
+    assert any("repeat" in p for p in problems)
+
+
+def test_pack_sport_without_vocabulary_keeps_its_labels():
+    assert v._validate_pack(_pack_with(sport="cricket", positions=["batter", "wicket-keeper"]), "p.json") == []
+
+
+def test_pack_credit_repeating_itself_bad():
+    for credit in ("Unknown authorUnknown author", "Bryan Berlin Bryan Berlin"):
+        problems = v._validate_pack(_pack_with(photo={**PHOTO, "credit": credit}), "p.json")
+        assert any("repeats itself" in p for p in problems), credit
+    problems = v._validate_pack(_pack_with(photo={**PHOTO, "credit": "<a href='x'>Ailura</a>"}), "p.json")
+    assert any("contains HTML" in p for p in problems)
+
+
+def test_pack_photo_url_must_be_960_step_or_original():
+    for url in (
+        "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1c/P.jpg/640px-P.jpg",
+        "https://upload.wikimedia.org/wikipedia/commons/1/1c/P.jpg?utm_source=commons.wikimedia.org",
+        "https://example.com/P.jpg",
+    ):
+        problems = v._validate_pack(_pack_with(photo={**PHOTO, "url": url}), "p.json")
+        assert any("photo.url" in p for p in problems), url
+    original = {**PHOTO, "url": "https://upload.wikimedia.org/wikipedia/commons/1/1c/P.jpg"}
+    assert v._validate_pack(_pack_with(photo=original), "p.json") == []
+
+
+def test_pack_same_club_spells_that_touch_bad():
+    teams = [
+        {"team_id": "Q2", "team_name": "Kolbotn Fotball", "kind": "club", "loan": False, "start": "2010", "end": "2011"},
+        {"team_id": "Q3", "team_name": "Kolbotn IL", "kind": "club", "loan": False, "start": "2011", "end": "2011"},
+    ]
+    problems = v._validate_pack(_pack_with(teams=teams), "p.json")
+    assert any("are one club" in p and "kolbotn" in p for p in problems)
+    undated = [teams[0], {"team_id": "Q3", "team_name": "Kolbotn IL", "kind": "club", "loan": False}]
+    assert any("are one club" in p for p in v._validate_pack(_pack_with(teams=undated), "p.json"))
+
+
+def test_pack_data_rules_apply_to_packs_only():
+    athlete = _pack_with(positions=["wing half"])["athletes"][0]
+    assert v._validate_athlete(athlete, "draft.json") == []
+
+
+def test_published_pack_passes_data_rules():
+    pack = json.loads((ROOT / "content" / "v1" / "soccer" / "pack.json").read_text(encoding="utf-8"))
+    assert pack["pack_version"] >= 2
+    assert v._validate_pack(pack, "content/v1/soccer/pack.json") == []
+    for athlete in pack["athletes"]:
+        first = athlete["positions"][0] if athlete["positions"] else None
+        assert first not in ("wing half", "centerhalf", "10"), athlete["name"]
+
+
+def test_bundled_pack_is_byte_identical_to_published():
+    assets = ROOT / "app" / "src" / "main" / "assets" / "content"
+    v1 = ROOT / "content" / "v1"
+    assert (assets / "index.json").read_bytes() == (v1 / "index.json").read_bytes()
+    assert (assets / "soccer" / "pack.json").read_bytes() == (v1 / "soccer" / "pack.json").read_bytes()

@@ -36,6 +36,9 @@ ASSETS_DIR = BASE / "app" / "src" / "main" / "assets" / "content"
 REVIEW_DIR = BASE / "content" / "review"
 VALIDATE_PATH = Path(__file__).resolve().parent / "validate.py"
 
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from wikidata_map import normalise_for_pack  # noqa: E402
+
 
 # ---------------------------------------------------------------------------
 # Helpers
@@ -340,6 +343,50 @@ def approve_athletes(sport: str) -> int:
 
 
 # ---------------------------------------------------------------------------
+# Normalise
+# ---------------------------------------------------------------------------
+
+
+def _describe_changes(before: dict, after: dict) -> list[str]:
+    """Readable lines for what normalisation changed in one athlete."""
+    lines = []
+    if before.get("positions") != after.get("positions"):
+        lines.append(f"positions {before.get('positions')} -> {after.get('positions')}")
+    if before.get("teams") != after.get("teams"):
+        kept = {t["team_id"] for t in after.get("teams", [])}
+        for team in before.get("teams", []):
+            if team["team_id"] not in kept:
+                lines.append(f"merged club spell {team['team_name']} ({team['team_id']}) into a same-club spell")
+        for team in after.get("teams", []):
+            if team not in before.get("teams", []):
+                lines.append(f"club spell {team['team_name']} is now {team.get('start')}-{team.get('end', 'now')}")
+    if (before.get("photo") or {}).get("credit") != (after.get("photo") or {}).get("credit"):
+        lines.append(f"photo credit {before['photo'].get('credit')!r} -> {after['photo'].get('credit')!r}")
+    if (before.get("photo") or {}).get("url") != (after.get("photo") or {}).get("url"):
+        lines.append(f"photo url {before['photo'].get('url')} -> {after['photo'].get('url')}")
+    return lines
+
+
+def normalise_athletes(sport: str, athletes: list[dict], write: bool = True) -> dict[str, list[str]]:
+    """Apply the pack data rules (DATA_FORMAT section 5) to each athlete in place.
+
+    Changed drafts are written back to content/athletes/<sport>/, so drafts and pack agree.
+    Returns {"Name (QID)": [change, ...]} for the athletes that changed.
+    """
+    changes: dict[str, list[str]] = {}
+    for i, ath in enumerate(athletes):
+        after = normalise_for_pack(ath)
+        if after == ath:
+            continue
+        changes[f"{ath.get('name')} ({ath.get('id')})"] = _describe_changes(ath, after)
+        athletes[i] = after
+        path = ATHLETES_DIR / sport / f"{ath['id']}.json"
+        if write and path.exists():
+            _write_json(path, after)
+    return changes
+
+
+# ---------------------------------------------------------------------------
 # Build
 # ---------------------------------------------------------------------------
 
@@ -356,6 +403,7 @@ def build_pack(sport: str, approve: bool = False) -> dict:
         "pack_version": 0,
         "copy_success": False,
         "validate_ok": False,
+        "normalised": {},
     }
 
     # Load all athletes
@@ -375,6 +423,10 @@ def build_pack(sport: str, approve: bool = False) -> dict:
         print(f"Review page: {review_path}")
 
     approved_athletes = [a for a in _filter_reviewed(all_athletes, ["approved"]) if a.get("reviewed") is True]
+    changes = normalise_athletes(sport, approved_athletes)
+    result["normalised"] = changes
+    for name, lines in changes.items():
+        print(f"Normalised {name}: " + "; ".join(lines))
     result["approved"] = len(approved_athletes)
     if not approved_athletes:
         print(f"No approved athletes for {sport}; pack not built (review the page, then rerun with --approve)")
