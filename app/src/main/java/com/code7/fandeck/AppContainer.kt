@@ -4,11 +4,13 @@ import android.content.Context
 import androidx.datastore.core.DataStore
 import androidx.datastore.preferences.core.Preferences
 import androidx.datastore.preferences.preferencesDataStore
+import coil3.ImageLoader
 import com.code7.fandeck.data.athlete.AthleteRepository
 import com.code7.fandeck.data.content.AssetContentSource
 import com.code7.fandeck.data.content.ContentRepository
 import com.code7.fandeck.data.feed.BlueskyFeed
 import com.code7.fandeck.data.feed.YouTubeFeed
+import com.code7.fandeck.data.image.PhotoImageLoader
 import com.code7.fandeck.data.settings.SettingsRepository
 import com.code7.fandeck.data.user.FanDeckDatabase
 import com.code7.fandeck.data.user.InterestRepository
@@ -17,6 +19,7 @@ import com.code7.fandeck.data.wikidata.CommonsApi
 import com.code7.fandeck.data.wikidata.WikidataApi
 import com.code7.fandeck.data.wikidata.WikimediaClient
 import com.code7.fandeck.data.wikidata.WikipediaApi
+import com.code7.fandeck.data.wikidata.fanDeckUserAgent
 import com.code7.fandeck.work.PinnedStatsSchedule
 import io.ktor.client.engine.okhttp.OkHttp
 import kotlinx.coroutines.CoroutineScope
@@ -68,15 +71,20 @@ class AppContainer(
         SettingsRepository(context.applicationContext.settingsDataStore)
     }
 
-    val wikimediaClient: WikimediaClient by lazy {
-        val version =
-            try {
-                context.packageManager.getPackageInfo(context.packageName, 0).versionName
-            } catch (_: android.content.pm.PackageManager.NameNotFoundException) {
-                null
-            }
-        WikimediaClient(OkHttp.create(), version ?: "0", Dispatchers.IO)
+    private val versionName: String by lazy {
+        try {
+            context.packageManager.getPackageInfo(context.packageName, 0).versionName
+        } catch (_: android.content.pm.PackageManager.NameNotFoundException) {
+            null
+        } ?: "0"
     }
+
+    val wikimediaClient: WikimediaClient by lazy {
+        WikimediaClient(OkHttp.create(), versionName, Dispatchers.IO)
+    }
+
+    /** Coil's loader for athlete photos: the FanDeck User-Agent and a disk cache. */
+    val imageLoader: ImageLoader by lazy { PhotoImageLoader.create(context, fanDeckUserAgent(versionName)) }
 
     val wikidataApi: WikidataApi by lazy { WikidataApi(wikimediaClient, json) }
 

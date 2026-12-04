@@ -141,6 +141,7 @@ dependencies {
     testImplementation(libs.androidx.work.testing)
     testImplementation(libs.turbine)
     testImplementation(libs.ktor.client.mock)
+    testImplementation(libs.okhttp.mockwebserver3)
     testImplementation(libs.androidx.room.testing)
 
     // Test Ext JUnit
