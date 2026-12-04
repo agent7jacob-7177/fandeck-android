@@ -6,12 +6,17 @@ import com.code7.fandeck.data.model.TeamKind
  * The semantic type of a career-rail row, driving the dot/star glyph and CSS class.
  */
 enum class RailRowType {
-    BIRTH,
     CLUB,
     NATIONAL,
     YOUTH,
     AWARD,
     LEFT,
+
+    /** A year whose only entries are career events (task 427): the events are the row's text. */
+    EVENT,
+
+    /** The year of death, when nothing else happened that year (the UI writes "Died"). */
+    DEATH,
 }
 
 /**
@@ -29,6 +34,8 @@ data class RailRow(
     val loan: Boolean = false,
     /** Other distinct teams joined in the same year, shown as "+n". */
     val extraTeams: Int = 0,
+    /** The text of every event that year, whatever its kind, in date order (task 427). */
+    val events: List<String> = emptyList(),
 )
 
 /**
@@ -51,22 +58,30 @@ data class RowLabelResult(
  * Builds one rail row per year from timeline entries, the most recent year first (task 417: the
  * rail reads from today back to the start of the career; the timeline itself stays oldest first).
  *
+ * The birth is not a rail row (task 427): the card face already says where and when the athlete
+ * was born, and the rail is the career.
+ *
+ * Every event's text is kept in [RailRow.events], whatever the event's kind, so no event is
+ * dropped and no row is drawn without text.
+ *
  * Label priority (in order):
- * 1. Birth place (from BIRTH kind)
- * 2. First senior team joined (CLUB or NATIONAL) with +n for additional joins and loan flag
- * 3. Youth team name if only youth teams joined that year
- * 4. Award name when exactly one award exists that year
- * 5. Empty label with awardCount when several awards exist that year (the UI formats it)
- * 6. The team left, as a LEFT row (the UI adds "Left")
+ * 1. First senior team joined (NATIONAL, then CLUB) with +n for additional joins and loan flag
+ * 2. Youth team name if only youth teams joined that year
+ * 3. Award name when exactly one award exists that year
+ * 4. Empty label with awardCount when several awards exist that year (the UI formats it)
+ * 5. The team left, as a LEFT row (the UI adds "Left")
+ * 6. An EVENT row with an empty label when the year has only events (the UI shows [RailRow.events])
+ * 7. A DEATH row (the UI writes "Died")
  */
 fun railRows(entries: List<TimelineEntry>): List<RailRow> {
-    val byYear = entries.groupBy { it.date.year }
+    val byYear = entries.filter { it.kind != TimelineKind.BIRTH }.groupBy { it.date.year }
     val years = byYear.keys.sortedDescending()
 
     return years.map { year ->
         val yearEntries = byYear.getValue(year)
         val awards = yearEntries.filter { it.kind == TimelineKind.AWARD }
-        val births = yearEntries.filter { it.kind == TimelineKind.BIRTH }
+        val events = yearEntries.filter { it.kind == TimelineKind.EVENT }.mapNotNull { it.subject }
+        val died = yearEntries.any { it.kind == TimelineKind.DEATH }
         val joined = yearEntries.filter { it.kind == TimelineKind.JOINED }
         val left = yearEntries.filter { it.kind == TimelineKind.LEFT }
         val youthJoined = joined.filter { it.teamKind == TeamKind.YOUTH }
@@ -89,7 +104,8 @@ fun railRows(entries: List<TimelineEntry>): List<RailRow> {
         val result =
             buildRowLabel(
                 RowInput(
-                    births = births,
+                    events = events,
+                    died = died,
                     clubJoined = clubJoined,
                     nationalJoined = nationalJoined,
                     youthJoined = youthJoined,
@@ -114,12 +130,14 @@ fun railRows(entries: List<TimelineEntry>): List<RailRow> {
                 } else {
                     0
                 },
+            events = events,
         )
     }
 }
 
 private data class RowInput(
-    val births: List<TimelineEntry>,
+    val events: List<String>,
+    val died: Boolean,
     val clubJoined: List<TimelineEntry>,
     val nationalJoined: List<TimelineEntry>,
     val youthJoined: List<TimelineEntry>,
@@ -132,20 +150,16 @@ private data class RowInput(
 private fun buildRowLabel(input: RowInput): RowLabelResult {
     val result =
         when {
-            input.births.isNotEmpty() -> buildBirthRow(input)
             input.nationalJoined.isNotEmpty() -> buildNationalRow(input)
             input.clubJoined.isNotEmpty() -> buildClubRow(input)
             input.youthJoined.isNotEmpty() -> buildYouthRow(input)
             input.awards.isNotEmpty() -> buildAwardRow(input)
             input.left.isNotEmpty() -> buildLeftRow(input)
+            input.events.isNotEmpty() -> RowLabelResult("", RailRowType.EVENT, false)
+            input.died -> RowLabelResult("", RailRowType.DEATH, false)
             else -> RowLabelResult("", RailRowType.CLUB, false)
         }
     return result
-}
-
-private fun buildBirthRow(input: RowInput): RowLabelResult {
-    val place = input.births.first().subject ?: ""
-    return RowLabelResult(place, RailRowType.BIRTH, false)
 }
 
 private fun buildClubRow(input: RowInput): RowLabelResult {

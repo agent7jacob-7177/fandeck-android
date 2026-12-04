@@ -132,8 +132,8 @@ class CardOverlayViewModelTest {
             assertNull(open.year)
             assertTrue(open.pinned)
             // Most recent year first (task 417), back to the birth year.
-            assertEquals(2026, open.rows.first().year)
-            assertEquals(1987, open.rows.last().year)
+            // Most recent year first (task 417), back to the first career year (no birth row, task 427).
+            assertEquals(2003, open.rows.last().year)
             assertTrue(open.rows.any { it.year == 2009 })
             waitFor {
                 runBlocking {

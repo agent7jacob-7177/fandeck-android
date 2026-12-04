@@ -230,8 +230,6 @@ private fun RailItem(
     )
 
     val isAward = row.type == RailRowType.AWARD
-    val isBorn = row.type == RailRowType.BIRTH
-    val isYouth = row.type == RailRowType.YOUTH
 
     Row(
         modifier =
@@ -261,11 +259,13 @@ private fun RailItem(
             if (isAward) {
                 Star(if (selected) colors.onTertiary else colors.tertiary, Modifier.size(12.dp))
             } else {
-                Dot(row.type, isBorn, isYouth)
+                Dot(row.type)
             }
         }
         Column(modifier = Modifier.weight(1f)) {
-            Label(row, selected, isAward)
+            val label = railLabelText(row)
+            if (label.isNotEmpty()) Label(row, label, selected, isAward)
+            row.events.forEach { event -> EventText(event, selected, alone = label.isEmpty()) }
             if (!isAward && row.awardCount > 0) {
                 StarCount(row.awardCount, if (selected) colors.onTertiary else colors.tertiary)
             }
@@ -276,6 +276,7 @@ private fun RailItem(
 @Composable
 private fun Label(
     row: RailRow,
+    baseLabel: String,
     selected: Boolean,
     awardRow: Boolean,
 ) {
@@ -287,7 +288,6 @@ private fun Label(
             else -> colors.onSurface
         }
     val loan = stringResource(R.string.rail_loan)
-    val baseLabel = railLabelText(row)
     val extraCount = if (row.extraTeams > 0) stringResource(R.string.rail_extra_teams_suffix, row.extraTeams) else ""
     val hasLoanSuffix = row.loan
 
@@ -320,20 +320,47 @@ private fun Label(
 }
 
 /**
- * The year's dot: filled for national and youth teams, a ring otherwise.
- * Birth rows get a solid dot with onSurface color.
+ * One event's text (task 427), whatever its kind, in full: the rail scrolls, so it is never cut.
+ * [alone] when the year has nothing but events, so the event reads as the row's label.
  */
 @Composable
-private fun Dot(
-    type: RailRowType,
-    isBorn: Boolean,
-    isYouth: Boolean,
+private fun EventText(
+    text: String,
+    selected: Boolean,
+    alone: Boolean,
 ) {
     val colors = MaterialTheme.colorScheme
-    val filled = !isBorn && (type == RailRowType.NATIONAL || isYouth)
+    Text(
+        text = text,
+        modifier = Modifier.padding(top = 1.dp),
+        color =
+            when {
+                selected -> colors.onTertiary
+                alone -> colors.onSurface
+                else -> colors.onSurfaceVariant
+            },
+        style =
+            TextStyle(
+                fontFamily = TableTokens.CardFont,
+                fontWeight = FontWeight.Normal,
+                fontSize = TextSize,
+                lineHeight = 1.2.em,
+            ),
+    )
+}
+
+/**
+ * The year's dot: filled for national and youth teams, a ring otherwise.
+ * Event and death rows get a ring in the text colour.
+ */
+@Composable
+private fun Dot(type: RailRowType) {
+    val colors = MaterialTheme.colorScheme
+    val filled = type == RailRowType.NATIONAL || type == RailRowType.YOUTH
+    val plain = type == RailRowType.EVENT || type == RailRowType.DEATH
     val ring =
         when {
-            isBorn -> colors.onSurface
+            plain -> colors.onSurface
             filled -> colors.onPrimaryContainer
             else -> colors.primary
         }
@@ -413,12 +440,15 @@ private fun sansStyle(size: TextUnit) =
 private fun monoStyle(size: TextUnit) =
     TextStyle(fontFamily = FontFamily.Monospace, fontWeight = FontWeight.Bold, fontSize = size)
 
-/** The row's text: the UI adds "Born", "Left" and the award count so they can be translated. */
+/**
+ * The row's text: the UI adds "Left", "Died" and the award count so they can be translated. Empty
+ * for a row of events only, whose events are its text.
+ */
 @Composable
 private fun railLabelText(row: RailRow): String =
     when {
-        row.type == RailRowType.BIRTH -> {
-            stringResource(R.string.rail_born_prefix) + row.label
+        row.type == RailRowType.DEATH -> {
+            stringResource(R.string.rail_died)
         }
 
         row.type == RailRowType.LEFT -> {

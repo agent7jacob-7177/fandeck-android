@@ -2,6 +2,7 @@ package com.code7.fandeck.domain
 
 import com.code7.fandeck.data.model.Athlete
 import com.code7.fandeck.data.model.Award
+import com.code7.fandeck.data.model.EventKind
 import com.code7.fandeck.data.model.PartialDate
 import com.code7.fandeck.data.model.SportConfig
 import com.code7.fandeck.data.model.StatKey
@@ -25,7 +26,7 @@ class RailRowsTest {
 
     private fun pd(text: String) = PartialDate.parseOrNull(text)!!
 
-    /** Task 417: the rail runs from the most recent year back to the birth year. */
+    /** Task 417: the rail runs from the most recent year back to the start of the career. */
     @Test
     fun rowsRunFromTheMostRecentYearBack() {
         val raw = readResource("fixtures/expected/athlete_Q615.json")
@@ -35,8 +36,8 @@ class RailRowsTest {
 
         assertEquals(years.sortedDescending(), years)
         assertEquals(years.distinct(), years)
-        assertEquals(1987, years.last())
-        assertEquals(RailRowType.BIRTH, railRows(TimelineBuilder.build(athlete)).last().type)
+        // Task 427: the birth (1987, Rosario) is on the card face, not in the CAREER rail.
+        assertEquals(2003, years.last())
     }
 
     @Test
@@ -56,7 +57,7 @@ class RailRowsTest {
         }
 
     @Test
-    fun messi2003RailRowsBirthAndYouth() =
+    fun messi2003RailRowsYouthAndNoBirthRow() =
         runTest {
             val raw = readResource("fixtures/expected/athlete_Q615.json")
             val athlete = json.decodeFromString(Athlete.serializer(), raw)
@@ -64,10 +65,7 @@ class RailRowsTest {
             val entries = TimelineBuilder.build(athlete)
             val rows = railRows(entries)
 
-            val row1987 = rows.find { it.year == 1987 }
-            assertEquals(0, row1987!!.awardCount)
-            assertEquals("Rosario", row1987.label)
-            assertEquals(RailRowType.BIRTH, row1987.type)
+            assertNull(rows.find { it.year == 1987 })
 
             val row2003 = rows.find { it.year == 2003 }
             assertEquals(0, row2003!!.awardCount)
@@ -301,7 +299,7 @@ class RailRowsTest {
         }
 
     @Test
-    fun birthPlaceOnlyInLabel() =
+    fun birthIsNotARailRow() =
         runTest {
             val athlete =
                 Athlete(
@@ -318,10 +316,47 @@ class RailRowsTest {
             val entries = TimelineBuilder.build(athlete)
             val rows = railRows(entries)
 
-            val row1990 = rows.find { it.year == 1990 }
-            assertEquals("Rosario", row1990!!.label)
-            assertEquals(RailRowType.BIRTH, row1990.type)
+            assertEquals(emptyList<RailRow>(), rows)
         }
+
+    /**
+     * Task 427: Ada Hegerberg's 2021 comeback for Lyon (event kind `other`, from the bundled pack)
+     * is the only entry that year and was drawn with no text.
+     */
+    @Test
+    fun everyEventKeepsItsTextWhateverItsKind() {
+        val raw = readResource("fixtures/pack/athlete_Q129118.json")
+        val athlete = json.decodeFromString(Athlete.serializer(), raw)
+        val rows = railRows(TimelineBuilder.build(athlete))
+
+        val comeback = athlete.events.single { it.kind == EventKind.OTHER }
+        val row2021 = rows.single { it.year == 2021 }
+        assertEquals(RailRowType.EVENT, row2021.type)
+        assertEquals(listOf(comeback.text), row2021.events)
+
+        // Events in a year with a team change are kept beside the team, not dropped.
+        assertEquals(athlete.events.map { it.text }, rows.flatMap { it.events }.reversed())
+        assertEquals(RailRowType.CLUB, rows.single { it.year == 2010 }.type)
+        assertEquals(1, rows.single { it.year == 2010 }.events.size)
+        assertNull(rows.find { it.year == 1995 })
+    }
+
+    @Test
+    fun aYearOfDeathAloneIsADeathRow() {
+        val athlete =
+            Athlete(
+                id = "Q1",
+                name = "Test",
+                sport = "soccer",
+                reviewed = false,
+                birthDate = pd("1940-10-23"),
+                deathDate = pd("2022-12-29"),
+            )
+
+        val rows = railRows(TimelineBuilder.build(athlete))
+
+        assertEquals(listOf(RailRow(year = 2022, label = "", type = RailRowType.DEATH)), rows)
+    }
 
     @Test
     fun singleAwardShowsName() =
