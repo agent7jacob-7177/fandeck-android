@@ -71,6 +71,26 @@ class TableScreenshotTest {
             darkTheme = true,
         )
 
+    /** Task 419: the review's 2560x1600 tablet in landscape lays out more columns of bigger cards. */
+    @Test
+    @Config(qualifiers = "sw800dp-w1280dp-h800dp-land-xhdpi")
+    fun tabletLandscape() =
+        render(
+            "tablet_landscape_dark",
+            TableUiState.Dealt(number = 1, seed = 3L, cards = TableSamples.cards(count = 16), notice = null),
+            darkTheme = true,
+        )
+
+    /** Task 419: a 320dp phone keeps three columns of readable cards. */
+    @Test
+    @Config(qualifiers = "w320dp-h568dp-xhdpi")
+    fun narrowPhone() = render("narrow_light", firstDeal.copy(notice = null), darkTheme = false)
+
+    /** Task 419: with large text the cards stay big, on three columns. */
+    @Test
+    @Config(fontScale = 1.3f)
+    fun largeText() = render("large_text_light", firstDeal.copy(notice = null), darkTheme = false)
+
     @Test
     fun emptyDark() = render("empty_dark", TableUiState.Empty, darkTheme = true)
 

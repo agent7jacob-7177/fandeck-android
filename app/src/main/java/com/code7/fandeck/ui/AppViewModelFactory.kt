@@ -41,6 +41,8 @@ object AppViewModelFactory {
                     // Pinned athletes outside the reviewed pack still lie on the table.
                     live = { id -> container.athleteRepository.athlete(id).getOrNull() },
                     columns = TableViewModel.columns(app.resources.configuration.smallestScreenWidthDp),
+                    bannerHidden = container.settingsRepository.dealtForYouHidden,
+                    saveBannerHidden = container.settingsRepository::setDealtForYouHidden,
                 )
             }
         }

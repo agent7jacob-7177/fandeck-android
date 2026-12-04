@@ -1,9 +1,7 @@
 package com.code7.fandeck.domain.table
 
-/** Layout constants: 3 columns on phones, 4 on tablets; bars clear (dp); 14% overlap; jitter (dp) and tilt (deg). */
+/** Layout constants: bars clear (dp); 14% overlap; jitter (dp) and tilt (deg). */
 private object L {
-    const val MOBILE_COLUMNS = 3
-    const val TABLET_COLUMNS = 4
     const val TOP_BAR_DP = 56f
     const val BOTTOM_STRIP_DP = 66f
     const val OVERLAP_MARGIN = 1.14f
@@ -34,13 +32,22 @@ data class CardPlacement(
 )
 
 /**
- * The number of columns used for the table layout.
+ * The grid the table is laid out on.
  *
- * @param tablet true when the device width is large enough for 4 columns.
+ * @param columns the number of columns; the screen picks it from the window (task 419): 4 on
+ * typical phones, 3 on narrow ones or with large text, more on tablets.
  */
 data class LayoutConfig(
-    val tablet: Boolean = false,
-)
+    val columns: Int = DEFAULT_COLUMNS,
+) {
+    init {
+        require(columns > 0) { "columns must be positive" }
+    }
+
+    companion object {
+        const val DEFAULT_COLUMNS = 3
+    }
+}
 
 /**
  * Layout a set of cards onto a grid-based table with jitter and tilt.
@@ -53,7 +60,7 @@ data class LayoutConfig(
  * @return a list of [CardPlacement] sorted by z (back to front), then column, then row.
  *
  * The layout uses a column-based grid:
- * - Mobile: 3 columns, Tablet: 4 columns.
+ * - [LayoutConfig.columns] columns (3 by default; the table screen passes its own).
  * - Top bar and bottom deck strip (66 dp) are kept clear.
  * - Each slot gets +/-12 dp jitter in x/y and +/-8 deg tilt.
  * - Overlap between cards stays under 14 % of card height.
@@ -71,7 +78,7 @@ fun layoutTable(
     require(width > 0) { "width must be positive" }
     require(height > 0) { "height must be positive" }
 
-    val columnCount = if (config.tablet) L.TABLET_COLUMNS else L.MOBILE_COLUMNS
+    val columnCount = config.columns
     val usableHeight = height - L.TOP_BAR_DP - L.BOTTOM_STRIP_DP
     val cardHeight = computeCardHeight(count, columnCount, usableHeight)
     val slotHeight = cardHeight * L.OVERLAP_MARGIN
@@ -135,7 +142,8 @@ private fun buildGrid(
  * [count] slots filled row by row, as evenly as the rows allow, as in `main.html` screen 1: ten
  * cards on three columns lie 3, 3, 2, 2, never 3, 3, 3 and a lone card. A row that is not full
  * spreads its cards across the table (two of three take the outer columns), which leaves its gap
- * in the middle, where a card put down from the overlay lands.
+ * in the middle, where a card put down from the overlay lands. On four columns, the short rows
+ * leave their gap on alternate sides.
  */
 internal fun evenSlots(
     count: Int,
@@ -147,7 +155,11 @@ internal fun evenSlots(
     val extra = count % rows
     return (0 until rows).flatMap { row ->
         val inRow = base + if (row < extra) 1 else 0
-        spread(inRow, columnCount).map { col -> col to row }
+        // An uneven spread (three of four) is mirrored on every other row, so the short rows'
+        // gaps do not line up into one empty column (task 419).
+        val columns = spread(inRow, columnCount)
+        val mirror = row % 2 == 0 && columns != columns.map { columnCount - 1 - it }.reversed()
+        (if (mirror) columns.map { columnCount - 1 - it }.sorted() else columns).map { col -> col to row }
     }
 }
 

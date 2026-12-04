@@ -45,13 +45,13 @@ This file covers wiring, the data layer and the rules every task follows. The sc
 | `data/feed/BlueskyFeed.kt` | `suspend fun latest(handle: String): Result<List<Post>>` | Public author feed, no key. Reposts of other accounts are left out. `Post(url, text, createdAt, likeCount)` |
 
 ## Screens (table redesign)
-The card table of PLAN.md section 11 (`docs/design/table/`). `ProfileScreen` and `ProfileViewModel` are gone: a card opens over the table instead. Routes: `Route.Home` (the table), `Route.Search`, and `Route.Profile(id)`, which shows the table with card `id` lifted (links, such as a notification tap). `FanDeckNavHost` creates `TableViewModel` and `CardOverlayViewModel` once for the whole host, outside the destinations, so a card opened from search or a link lies over the same table and lands back on it. Each screen has a ViewModel-backed entry point and a stateless composable that tests drive directly.
+The card table of PLAN.md section 11 (`docs/design/table/`). `ProfileScreen` and `ProfileViewModel` are gone: a card opens over the table instead. Routes: `Route.Home` (the table) and `Route.Profile(id)`, which shows the table with card `id` lifted (links, such as a notification tap). Search is not a route: it opens as an overlay over the blurred table (`TableScreen(search = …)`, task 420), a card opened from it lifts over search, and back or putting that card down closes it. `FanDeckNavHost` creates `TableViewModel` and `CardOverlayViewModel` once for the whole host, outside the destinations, so a card opened from search or a link lies over the same table and lands back on it. Each screen has a ViewModel-backed entry point and a stateless composable that tests drive directly.
 
 | Screen | ViewModel | State |
 |---|---|---|
 | `ui/table/TableScreen.kt` (`TableContent`) | `TableViewModel(content, user, interests, dealer, ready)`: deals reviewed pack athletes, pins first; `dealAgain()`, `putDown(athlete)`, `resetInterests()` | `TableUiState`: `Loading`, `Empty`, `Dealt(number, seed, cards, notice, …)` |
 | `ui/card/CardOverlay.kt` | `CardOverlayViewModel(loadAthlete, sport, user, interests)`, shared by the table and search: `open(id)`, `selectYear`, `backToToday`, `pin`, `unpin`, `close()`, `dropped()` | `CardOverlayUiState`: `Closed`, `Loading`, `Failed`, `Open(athlete, sport, rows, year, pinned, closing)` |
-| `ui/search/SearchScreen.kt` (`SearchContent`) | `SearchViewModel(repository, ready, content)`; 400 ms debounce, newer term cancels older search, `retry()` | `SearchUiState(term, status)`, `status`: `Idle`, `Loading`, `Results(hits, featuredIds, athletes)`, `Empty`, `Error` |
+| `ui/search/SearchScreen.kt` (`SearchContent`, drawn over the table) | `SearchViewModel(repository, ready, content)`; 400 ms debounce, newer term cancels older search, `retry()` | `SearchUiState(term, status)`, `status`: `Idle`, `Loading`, `Results(hits, featuredIds, athletes)`, `Empty`, `Error` |
 
 The pin sheet (`ui/table/PinSheet.kt`) and the "Why these cards?" sheet (`ui/table/InterestSheet.kt`) are hosts that wrap a screen; holding a card on the table or in search opens the pin sheet, and the overlay's ViewModel saves the pin.
 

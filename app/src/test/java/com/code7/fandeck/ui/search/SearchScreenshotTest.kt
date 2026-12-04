@@ -2,11 +2,17 @@ package com.code7.fandeck.ui.search
 
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.ui.platform.LocalDensity
+import androidx.compose.ui.platform.LocalInspectionMode
 import androidx.compose.ui.test.junit4.v2.createComposeRule
 import androidx.compose.ui.test.onRoot
 import androidx.compose.ui.unit.Density
+import coil3.annotation.ExperimentalCoilApi
+import coil3.asImage
+import coil3.compose.AsyncImagePreviewHandler
+import coil3.compose.LocalAsyncImagePreviewHandler
 import com.code7.fandeck.data.model.Athlete
 import com.code7.fandeck.data.wikidata.SearchHit
+import com.code7.fandeck.ui.table.TableSamples
 import com.code7.fandeck.ui.theme.FanDeckTheme
 import com.github.takahirom.roborazzi.captureRoboImage
 import org.junit.Rule
@@ -68,6 +74,18 @@ class SearchScreenshotTest {
             featuredIds = setOf("Q1", "Q2"),
         )
 
+    /** Review 338: on a tablet the featured cards keep their size and tilt; they do not fill the screen. */
+    @Test
+    @Config(qualifiers = "sw800dp-w1280dp-h800dp-land-xhdpi")
+    fun resultsWithFeaturedTablet() =
+        render(
+            name = "search_results_featured_tablet",
+            darkTheme = true,
+            fontScale = 1f,
+            featuredIds = setOf("Q1"),
+        )
+
+    @OptIn(ExperimentalCoilApi::class)
     private fun render(
         name: String,
         darkTheme: Boolean,
@@ -80,19 +98,26 @@ class SearchScreenshotTest {
                 SearchHit("Q2", "Second Athlete", null),
                 SearchHit("Q3", "Third Athlete", "a cricketer"),
             )
+        val image = TableSamples.photo().asImage()
         composeTestRule.setContent {
             val density = LocalDensity.current
-            CompositionLocalProvider(LocalDensity provides Density(density.density, fontScale)) {
+            CompositionLocalProvider(
+                LocalDensity provides Density(density.density, fontScale),
+                LocalInspectionMode provides true,
+                LocalAsyncImagePreviewHandler provides AsyncImagePreviewHandler { image },
+            ) {
                 FanDeckTheme(darkTheme = darkTheme) {
-                    SearchContent(
-                        SearchUiState(
-                            "ath",
-                            SearchUiState.Status.Results(hits, featuredIds),
-                        ),
-                        {},
-                        {},
-                        {},
-                    )
+                    OverTable {
+                        SearchContent(
+                            SearchUiState(
+                                "ath",
+                                SearchUiState.Status.Results(hits, featuredIds),
+                            ),
+                            {},
+                            {},
+                            {},
+                        )
+                    }
                 }
             }
         }

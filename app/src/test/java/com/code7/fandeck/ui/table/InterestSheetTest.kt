@@ -1,6 +1,12 @@
 package com.code7.fandeck.ui.table
 
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.setValue
+import androidx.compose.ui.test.assertHasClickAction
+import androidx.compose.ui.test.assertIsEnabled
 import androidx.compose.ui.test.assertIsNotEnabled
+import androidx.compose.ui.test.getBoundsInRoot
 import androidx.compose.ui.test.junit4.v2.createComposeRule
 import androidx.compose.ui.test.onNodeWithContentDescription
 import androidx.compose.ui.test.onNodeWithText
@@ -9,6 +15,7 @@ import com.code7.fandeck.data.user.Interest
 import com.code7.fandeck.data.user.InterestKind
 import com.code7.fandeck.ui.theme.FanDeckTheme
 import org.junit.Assert.assertEquals
+import org.junit.Assert.assertTrue
 import org.junit.Rule
 import org.junit.Test
 import org.junit.runner.RunWith
@@ -93,13 +100,60 @@ class InterestSheetTest {
         composeTestRule.onNodeWithText("Reset interests").assertIsNotEnabled()
     }
 
+    @Test
+    fun theBannerHidesAndTheOverflowBringsItBack() {
+        val calls = mutableListOf<String>()
+        val actions =
+            TableInterestActions(why = { calls += "why" }, hide = { calls += "hide" }, show = {
+                calls +=
+                    "show"
+            })
+        var state by mutableStateOf(InterestSamples.dealt())
+        table({ state }, actions)
+        composeTestRule.onNodeWithContentDescription("Hide Dealt for you").assertHasClickAction().performClick()
+        assertEquals(listOf("hide"), calls)
+        // While the banner shows, the overflow has nothing to bring back.
+        composeTestRule.onNodeWithContentDescription("More options").performClick()
+        composeTestRule.onNodeWithText("Show Dealt for you").assertDoesNotExist()
+        composeTestRule.onNodeWithText("Why these cards?").performClick()
+        assertEquals(listOf("hide", "why"), calls)
+
+        state = state.copy(bannerHidden = true)
+        composeTestRule.onNodeWithText("Dealt for you").assertDoesNotExist()
+        composeTestRule.onNodeWithContentDescription("More options").performClick()
+        composeTestRule.onNodeWithText("Why these cards?").assertIsEnabled()
+        composeTestRule.onNodeWithText("Show Dealt for you").performClick()
+        assertEquals(listOf("hide", "why", "show"), calls)
+    }
+
+    @Test
+    fun aHiddenBannerGivesItsRoomBackToTheCards() {
+        var state by mutableStateOf(InterestSamples.dealt())
+        table({ state })
+        val first =
+            TableSamples
+                .cards()
+                .first()
+                .athlete.name
+        val shown = composeTestRule.onNodeWithContentDescription(first, substring = true).getBoundsInRoot().top
+        state = state.copy(bannerHidden = true)
+        composeTestRule.waitForIdle()
+        val hidden = composeTestRule.onNodeWithContentDescription(first, substring = true).getBoundsInRoot().top
+        assertTrue("cards move up: $shown -> $hidden", hidden < shown)
+    }
+
     private fun table(
         state: TableUiState,
+        actions: TableInterestActions = TableInterestActions(),
+    ) = table({ state }, actions)
+
+    private fun table(
+        state: () -> TableUiState,
         actions: TableInterestActions = TableInterestActions(),
     ) = composeTestRule.setContent {
         FanDeckTheme {
             TableContent(
-                state = state,
+                state = state(),
                 onSearch = {},
                 onDealAgain = {},
                 onCardClick = {},

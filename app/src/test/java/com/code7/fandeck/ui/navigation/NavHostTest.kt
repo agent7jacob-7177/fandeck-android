@@ -2,6 +2,8 @@ package com.code7.fandeck.ui.navigation
 
 import android.content.Context
 import android.os.Looper
+import androidx.activity.OnBackPressedDispatcher
+import androidx.activity.compose.LocalOnBackPressedDispatcherOwner
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -64,6 +66,8 @@ class NavHostTest {
     private var linked by mutableStateOf<String?>(null)
     private lateinit var table: TableViewModel
     private lateinit var overlay: CardOverlayViewModel
+    private lateinit var search: SearchViewModel
+    private var back: OnBackPressedDispatcher? = null
 
     @Before
     fun setUp() {
@@ -106,10 +110,11 @@ class NavHostTest {
                     },
                 search =
                     viewModelFactory {
-                        initializer { SearchViewModel(harness.repository, ready, harness.content) }
+                        initializer { SearchViewModel(harness.repository, ready, harness.content).also { search = it } }
                     },
             )
         rule.setContent {
+            back = LocalOnBackPressedDispatcherOwner.current?.onBackPressedDispatcher
             CompositionLocalProvider(LocalInspectionMode provides true) {
                 FanDeckTheme(darkTheme = true) {
                     FanDeckNavHost(linkedCardId = linked, onLinkHandled = { linked = null }, factories = factories)
@@ -153,12 +158,15 @@ class NavHostTest {
         waitFor { cards().size == 3 }
         rule.onNode(hasContentDescription("Search athletes")).performClick()
         rule.onNode(hasSetTextAction()).performTextInput("messi")
-        // The table has left the screen and the one Messi card is the search result.
+        // The table lies blurred under search, out of TalkBack's reach; the one Messi card is the result.
         waitFor { count(card("Sunil Chhetri")) == 0 && count(card("Lionel Messi")) == 1 }
         rule.onNode(card("Lionel Messi")).performClick()
 
         waitForLifted("Q615")
+        // Search stays open under the lifted card (review 338): its term is only cleared when it closes.
+        assertEquals("messi", search.state.value.term)
         close()
+        assertEquals("", search.state.value.term)
 
         assertEquals(1, cards().single { it.athlete.id == "Q615" }.landings)
         rule.onNode(card("Lionel Messi")).assertExists()
@@ -200,5 +208,30 @@ class NavHostTest {
         ready.value = true
 
         waitFor { cards().any { it.athlete.id == "Q36159" } }
+    }
+
+    @Test
+    fun searchOpensOverTheTableAndBackClosesIt() {
+        show()
+        waitFor { cards().size == 3 }
+        rule.onNode(hasContentDescription("Search athletes")).performClick()
+        rule.onNode(hasSetTextAction()).assertExists()
+        // The table's own bar is gone under the overlay; its search button is not reachable.
+        assertEquals(0, count(hasContentDescription("Search athletes") and hasClickAction() and !hasSetTextAction()))
+
+        rule.runOnIdle { checkNotNull(back).onBackPressed() }
+
+        waitFor { count(hasSetTextAction()) == 0 }
+        rule.onNode(card("Sunil Chhetri")).assertExists()
+    }
+
+    @Test
+    fun theBarsArrowClosesSearch() {
+        show()
+        waitFor { cards().size == 3 }
+        rule.onNode(hasContentDescription("Search athletes")).performClick()
+        rule.onNode(hasClickAction() and hasContentDescription("Close search")).performClick()
+        waitFor { count(hasSetTextAction()) == 0 }
+        rule.onNode(card("Sunil Chhetri")).assertExists()
     }
 }

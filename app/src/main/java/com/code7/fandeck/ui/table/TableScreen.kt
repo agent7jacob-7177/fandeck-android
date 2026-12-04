@@ -2,6 +2,7 @@
 
 package com.code7.fandeck.ui.table
 
+import android.os.Build
 import androidx.compose.animation.core.Animatable
 import androidx.compose.animation.core.CubicBezierEasing
 import androidx.compose.animation.core.LinearEasing
@@ -50,6 +51,7 @@ import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.blur
 import androidx.compose.ui.draw.drawBehind
 import androidx.compose.ui.geometry.CornerRadius
 import androidx.compose.ui.geometry.Offset
@@ -66,7 +68,6 @@ import androidx.compose.ui.graphics.vector.PathParser
 import androidx.compose.ui.layout.onGloballyPositioned
 import androidx.compose.ui.layout.onSizeChanged
 import androidx.compose.ui.layout.positionInRoot
-import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.LocalViewConfiguration
 import androidx.compose.ui.platform.ViewConfiguration
@@ -141,7 +142,19 @@ internal object TableSpec {
     const val CARD_ASPECT = 136f / 98f
 
     /** Tablets: cards stop growing at this width (dp), so a big screen shows a table, not posters. */
-    const val MAX_CARD_WIDTH = 140f
+    const val MAX_CARD_WIDTH = 180f
+
+    /**
+     * The narrowest card the table deals at the default font size (dp; the mockup's card is 98):
+     * four columns need a 336dp table, so 360dp phones get four and 320dp ones three (task 419).
+     * Card text ignores the font scale, so with large text this grows by the font scale instead.
+     */
+    const val MIN_CARD_WIDTH = 72f
+    const val MIN_COLUMNS = 3
+
+    /** Rows of width-bound cards close up to this many card heights apart (a 30% gap for the names). */
+    const val ROW_PITCH = 1.3f
+    const val PHONE_COLUMNS = 4
 
     const val TOP_BAR = 52
     const val DEAL_MILLIS = 850
@@ -209,6 +222,9 @@ internal object TableSpec {
     const val GLOW_STOP = 0.7f
     const val GLOW_SPREAD = 10f
     const val GLOW_CORNER = 16f
+
+    /** `.blurhold`: the table under search is blurred by 6dp. */
+    const val SEARCH_BLUR = 6
 }
 
 /** Where one card rests: top left corner in the table area, tilt, and the layout slot. */
@@ -220,19 +236,12 @@ internal data class CardBox(
     val row: Int,
 )
 
-/** The table area in dp, and whether it is laid out with the tablet's four columns. */
+/** The table area in dp, and the number of grid [columns] it is laid out on. */
 internal data class TableArea(
     val width: Float,
     val height: Float,
-    val tablet: Boolean,
-) {
-    val columns: Int get() = if (tablet) TABLET_COLUMNS else PHONE_COLUMNS
-
-    private companion object {
-        const val PHONE_COLUMNS = 3
-        const val TABLET_COLUMNS = 4
-    }
-}
+    val columns: Int,
+)
 
 /** Where the dealt cards go, and how they move as they are dealt. */
 internal object TableGeometry {
@@ -244,8 +253,51 @@ internal object TableGeometry {
         val rows = rows(count, area)
         val usable = area.height - TableSpec.TOP_CLEAR - TableSpec.DECK_STRIP
         val byHeight = usable / (rows * TableSpec.OVERLAP_MARGIN) / TableSpec.CARD_ASPECT
-        val byWidth = area.width / area.columns - 2 * TableSpec.JITTER
+        // Neighbours jittered towards each other may overlap by up to one jitter (12dp, about 14%
+        // of a phone card), as rows may by the overlap margin.
+        val byWidth = area.width / area.columns - TableSpec.JITTER
         return minOf(byHeight, byWidth, TableSpec.MAX_CARD_WIDTH).coerceAtLeast(1f)
+    }
+
+    /**
+     * The columns for [count] cards on a [width] by [height] table, from the window and not a
+     * phone constant (task 419): as many as keep each card at least [TableSpec.MIN_CARD_WIDTH]
+     * (grown by a large [fontScale]) wide, but no fewer than three. From four up, the count that
+     * gives the biggest cards wins, the fewest columns on a tie: four on a phone, more on a
+     * landscape tablet, where four would leave small cards and wide gaps.
+     */
+    fun columns(
+        width: Float,
+        height: Float,
+        count: Int,
+        fontScale: Float = 1f,
+    ): Int {
+        val minCard = TableSpec.MIN_CARD_WIDTH * fontScale.coerceAtLeast(1f)
+        val fit = (width / (minCard + TableSpec.JITTER)).toInt()
+        if (fit < TableSpec.PHONE_COLUMNS) return TableSpec.MIN_COLUMNS
+        return (TableSpec.PHONE_COLUMNS..fit).maxBy { cardWidth(count, TableArea(width, height, it)) }
+    }
+
+    /**
+     * The top of a card that `layoutTable` put at [y] in [row]. When the width sets the card size
+     * (a phone's four columns), the rows' slots are taller than the cards: the rows then close up
+     * to [TableSpec.ROW_PITCH] card heights and the block sits in the middle of the table, rather
+     * than spreading over it with bands of empty felt. When the height sets it, nothing moves.
+     */
+    private fun rowTop(
+        y: Float,
+        row: Int,
+        count: Int,
+        cardWidth: Float,
+        area: TableArea,
+    ): Float {
+        val rows = rows(count, area)
+        val usable = area.height - TableSpec.TOP_CLEAR - TableSpec.DECK_STRIP
+        val slot = usable / rows
+        val pitch = minOf(slot, cardWidth * TableSpec.CARD_ASPECT * TableSpec.ROW_PITCH)
+        val top = (usable - rows * pitch + (pitch - cardWidth * TableSpec.CARD_ASPECT * TableSpec.OVERLAP_MARGIN)) / 2
+        val jitter = y - (TableSpec.TOP_CLEAR + row * slot)
+        return TableSpec.TOP_CLEAR + top.coerceAtLeast(0f) + row * pitch + jitter
     }
 
     /**
@@ -296,12 +348,12 @@ internal object TableGeometry {
         val cardWidth = cardWidth(count, area)
         val columnWidth = area.width / area.columns
         val placements: Map<Int, CardPlacement> =
-            layoutTable(count, area.width, area.height, seed, pinnedSlots, LayoutConfig(area.tablet))
+            layoutTable(count, area.width, area.height, seed, pinnedSlots, LayoutConfig(area.columns))
                 .associateBy { it.index }
         return cards.mapIndexed { index, card ->
             kept[card.athlete.id]?.takeIf { card.pinned } ?: placements.getValue(index).let {
                 val x = insideEdges(it.x + (columnWidth - cardWidth) / 2, it.rotation, cardWidth, area)
-                CardBox(x, it.y, it.rotation, it.column, it.row)
+                CardBox(x, rowTop(it.y, it.row, count, cardWidth, area), it.rotation, it.column, it.row)
             }
         }
     }
@@ -369,12 +421,12 @@ internal object TableGeometry {
             val index = boxes.size
             val held = boxes.mapIndexed { i, box -> i to (box.column to box.row) }.toMap() + (index to slot)
             val placement =
-                layoutTable(total, area.width, area.height, seed, held, LayoutConfig(area.tablet))
+                layoutTable(total, area.width, area.height, seed, held, LayoutConfig(area.columns))
                     .first { it.index == index }
             boxes +=
                 CardBox(
                     insideEdges(placement.x + (columnWidth - cardWidth) / 2, placement.rotation, cardWidth, area),
-                    placement.y,
+                    rowTop(placement.y, placement.row, total, cardWidth, area),
                     placement.rotation,
                     slot.first,
                     slot.second,
@@ -418,7 +470,10 @@ internal object TableGeometry {
  * overlay puts the card down on the table ([TableViewModel.putDown]). A card opened elsewhere
  * (search, a deep link) is lifted with [CardOverlayViewModel.open] and lands on the table too.
  * Holding a table card, or the overlay's pin button, opens the pin sheet.
- * [liftFrom] is where a card opened elsewhere lay, when that is known.
+ *
+ * While [search] is set, it is drawn over the table, which blurs and drops its top bar (task 420);
+ * a card opened from it lifts over search, and closing that card puts it down and calls
+ * [onSearchDone], so the card is seen to land on the table.
  */
 @Composable
 fun TableScreen(
@@ -427,19 +482,14 @@ fun TableScreen(
     onSearch: () -> Unit,
     modifier: Modifier = Modifier,
     reduceMotion: Boolean = rememberReduceMotion(),
-    liftFrom: CardSpot? = null,
+    search: (@Composable (SearchLayer) -> Unit)? = null,
+    onSearchDone: () -> Unit = {},
 ) {
     val state by viewModel.state.collectAsStateWithLifecycle()
     val overlay by overlayViewModel.state.collectAsStateWithLifecycle()
     val spots = remember { mutableStateMapOf<String, CardSpot>() }
     var origin by remember { mutableStateOf<CardSpot?>(null) }
-    val liftedId =
-        when (val card = overlay) {
-            is CardOverlayUiState.Open -> card.athlete.id.takeUnless { card.closing }
-            is CardOverlayUiState.Loading -> card.id
-            is CardOverlayUiState.Failed -> card.id
-            CardOverlayUiState.Closed -> null
-        }
+    val liftedId = liftedId(overlay)
     val closingId = (overlay as? CardOverlayUiState.Open)?.takeIf { it.closing }?.athlete?.id
     var pinId by rememberSaveable { mutableStateOf<String?>(null) }
     val pinRequest = rememberPinRequest(pinId, state, overlayViewModel)
@@ -451,21 +501,21 @@ fun TableScreen(
             CardOverlay(
                 state = overlay,
                 actions =
-                    CardOverlayActions(
-                        selectYear = overlayViewModel::selectYear,
-                        backToToday = overlayViewModel::backToToday,
-                        close = { overlayViewModel.close()?.let(viewModel::putDown) },
-                        pin = { pinId = (overlay as? CardOverlayUiState.Open)?.athlete?.id },
-                        dropped = {
-                            origin = null
-                            overlayViewModel.dropped()
+                    overlayActions(
+                        overlayViewModel,
+                        close = {
+                            overlayViewModel.close()?.let(viewModel::putDown)
+                            if (search != null) onSearchDone()
                         },
-                    ),
-                origin = origin ?: liftFrom,
+                        pin = { pinId = (overlay as? CardOverlayUiState.Open)?.athlete?.id },
+                    ) { origin = null },
+                origin = origin,
                 target = closingId?.let { spots[it] },
                 reduceMotion = reduceMotion,
             ) { covered ->
+                val searching = search != null
                 TableContent(
+                    modifier = if (searching) Modifier.underSearch() else Modifier,
                     state = state,
                     onSearch = onSearch,
                     onDealAgain = viewModel::dealAgain,
@@ -478,14 +528,72 @@ fun TableScreen(
                     onDismissNotice = viewModel::dismissNotice,
                     onCardHold = { id -> if (overlay == CardOverlayUiState.Closed) pinId = id },
                     onKeepSlot = viewModel::keepSlot,
-                    interestActions = TableInterestActions({ why = true }, viewModel::resetInterests),
+                    onColumns = { viewModel.columns = it },
+                    interestActions = interestActions(viewModel) { why = true },
                     reduceMotion = reduceMotion,
-                    overlay = TableOverlayLink(topBar = !covered, liftedId = liftedId) { id, spot -> spots[id] = spot },
+                    overlay = TableOverlayLink(!covered && !searching, liftedId) { id, spot -> spots[id] = spot },
+                )
+                search?.invoke(
+                    SearchLayer(covered) { id, spot ->
+                        origin = spot
+                        overlayViewModel.open(id)
+                    },
                 )
             }
         }
     }
 }
+
+/** The banner's and the overflow's actions on [viewModel]; [why] opens the sheet. */
+private fun interestActions(
+    viewModel: TableViewModel,
+    why: () -> Unit,
+) = TableInterestActions(
+    why = why,
+    reset = viewModel::resetInterests,
+    hide = { viewModel.setBannerHidden(true) },
+    show = { viewModel.setBannerHidden(false) },
+)
+
+/** The card that is up off the table, and so drawn there as a gap; null when none is. */
+private fun liftedId(overlay: CardOverlayUiState): String? =
+    when (overlay) {
+        is CardOverlayUiState.Open -> overlay.athlete.id.takeUnless { overlay.closing }
+        is CardOverlayUiState.Loading -> overlay.id
+        is CardOverlayUiState.Failed -> overlay.id
+        CardOverlayUiState.Closed -> null
+    }
+
+/** The overlay's actions: [close] puts the card down, [pin] opens the pin sheet, [dropped] follows the landing. */
+private fun overlayActions(
+    overlayViewModel: CardOverlayViewModel,
+    close: () -> Unit,
+    pin: () -> Unit,
+    dropped: () -> Unit,
+) = CardOverlayActions(
+    selectYear = overlayViewModel::selectYear,
+    backToToday = overlayViewModel::backToToday,
+    close = close,
+    pin = pin,
+    dropped = {
+        dropped()
+        overlayViewModel.dropped()
+    },
+)
+
+/**
+ * What the table gives the search drawn over it: whether a card is [covered] it (back then puts
+ * the card down, not search away), and [openCard], which lifts a result from where it lay.
+ */
+class SearchLayer(
+    val covered: Boolean,
+    val openCard: (id: String, from: CardSpot?) -> Unit,
+)
+
+/** The table under search (`.blurhold`): blurred where the platform can (API 31+), and hidden from TalkBack. */
+internal fun Modifier.underSearch(): Modifier =
+    then(if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) Modifier.blur(TableSpec.SEARCH_BLUR.dp) else Modifier)
+        .clearAndSetSemantics {}
 
 /** The "Why these cards?" sheet for the table's deal; null when there is nothing learned to show. */
 private fun interestSheet(state: TableUiState): InterestSheetState? =
@@ -493,10 +601,15 @@ private fun interestSheet(state: TableUiState): InterestSheetState? =
         ?.takeIf { it.interests.isNotEmpty() }
         ?.let { InterestSheetState(it.interests, it.forYou, TableViewModel.WILDCARDS) }
 
-/** The banner's "Why these?" and the overflow's "Reset interests". */
+/**
+ * The banner's "Why these?" (also in the overflow) and the overflow's "Reset interests"; [hide]
+ * puts the banner away and [show], in the overflow while it is hidden, brings it back (task 418).
+ */
 class TableInterestActions(
     val why: () -> Unit = {},
     val reset: () -> Unit = {},
+    val hide: () -> Unit = {},
+    val show: () -> Unit = {},
 )
 
 /** The pin sheet for athlete [id], as the table or the lifted card shows them; null for no sheet. */
@@ -542,12 +655,13 @@ fun TableContent(
     overlay: TableOverlayLink = TableOverlayLink(),
     onCardHold: (String) -> Unit = {},
     interestActions: TableInterestActions = TableInterestActions(),
+    onColumns: (Int) -> Unit = {},
 ) {
     val darkTheme = MaterialTheme.colorScheme.background.luminance() < TableSpec.DARK_LUMINANCE
     val dealt = state as? TableUiState.Dealt
-    val banner = dealt != null && dealt.personalised && dealt.interests.isNotEmpty()
+    val banner = dealt?.banner == true
     // The cards lie below the banner, as in screen 10. Kept while the overlay hides the banner, so
-    // the cards do not move under a lifted card.
+    // the cards do not move under a lifted card; a banner the user hid gives its room back.
     var bannerHeight by remember { mutableFloatStateOf(0f) }
     val bannerClear = if (banner) (bannerHeight + TableSpec.BANNER_GAP).dp else 0.dp
     Box(modifier = modifier.fillMaxSize()) {
@@ -577,7 +691,7 @@ fun TableContent(
                                 onCardClick,
                                 onCardHold,
                                 onDismissNotice,
-                                onKeepSlot,
+                                GridLink(onKeepSlot, onColumns),
                                 overlay,
                             ),
                     )
@@ -585,21 +699,29 @@ fun TableContent(
             }
         }
         if (overlay.topBar) {
-            val canReset = dealt?.interests?.isNotEmpty() == true
-            TableBars(dealt?.takeIf { banner }, canReset, onSearch, interestActions) { bannerHeight = it }
+            val learned = dealt?.interests?.isNotEmpty() == true
+            val hidden = dealt?.personalised == true && dealt.bannerHidden
+            val menu = OverflowState(canReset = learned, canShowBanner = learned && hidden)
+            TableBars(dealt?.takeIf { banner }, menu, onSearch, interestActions) { bannerHeight = it }
         }
     }
 }
 
+/** What the overflow offers: "Why these cards?" and "Reset interests", and "Show Dealt for you". */
+private data class OverflowState(
+    val canReset: Boolean,
+    val canShowBanner: Boolean,
+)
+
 /**
  * The top bar, and under it the "Dealt for you" banner when [forYou] is a personalised deal.
- * [canReset] enables the overflow's "Reset interests".
+ * [menu] says what the overflow offers.
  * [onBannerHeight] gets the banner's height in dp, so the cards can lie below it.
  */
 @Composable
 private fun TableBars(
     forYou: TableUiState.Dealt?,
-    canReset: Boolean,
+    menu: OverflowState,
     onSearch: () -> Unit,
     interestActions: TableInterestActions,
     onBannerHeight: (Float) -> Unit,
@@ -610,6 +732,7 @@ private fun TableBars(
             rows = forYou.interests,
             wildcards = forYou.cards.count { it.wildcard },
             onWhy = interestActions.why,
+            onHide = interestActions.hide,
             modifier =
                 Modifier
                     .semantics { traversalIndex = TableSpec.BANNER_ORDER }
@@ -620,8 +743,8 @@ private fun TableBars(
     }
     TopBar(
         onSearch = onSearch,
-        onResetInterests = interestActions.reset,
-        canReset = canReset,
+        interestActions = interestActions,
+        menu = menu,
         modifier =
             Modifier.fillMaxWidth().semantics {
                 isTraversalGroup = true
@@ -635,8 +758,14 @@ private class TableActions(
     val cardClick: (String) -> Unit,
     val cardHold: (String) -> Unit,
     val dismissNotice: () -> Unit,
-    val keepSlot: (String, Int) -> Unit,
+    val grid: GridLink,
     val overlay: TableOverlayLink,
+)
+
+/** What the table tells its ViewModel about the grid: a pinned card's slot, and the column count. */
+private class GridLink(
+    val keepSlot: (String, Int) -> Unit,
+    val columns: (Int) -> Unit,
 )
 
 @Composable
@@ -647,8 +776,14 @@ private fun DealtTable(
     actions: TableActions,
 ) {
     val (width, height) = size
-    val tablet = LocalConfiguration.current.smallestScreenWidthDp >= TableViewModel.TABLET_MIN_WIDTH_DP
-    val area = TableArea(width, height, tablet)
+    // Sized from the window (task 419). Chosen for the deal, so a card put down never reflows the grid.
+    val fontScale = LocalDensity.current.fontScale
+    val columns =
+        remember(width, height, state.dealtCount, fontScale) {
+            TableGeometry.columns(width, height, state.dealtCount, fontScale)
+        }
+    LaunchedEffect(columns) { actions.grid.columns(columns) }
+    val area = TableArea(width, height, columns)
     // Pinned cards resting on the table: they stay put when the deck deals again.
     val resting = remember { mutableMapOf<String, CardBox>() }
     val dealtCards = state.cards.take(state.dealtCount)
@@ -671,7 +806,7 @@ private fun DealtTable(
     // A card pinned without a slot (dealt, put down, or pinned on the overlay) saves the one it lies in.
     val unsaved = state.cards.zip(dealt.boxes).filter { (card, _) -> card.pinned && card.slot == null }
     LaunchedEffect(state.number, unsaved) {
-        unsaved.forEach { (card, box) -> actions.keepSlot(card.athlete.id, TableGeometry.slot(box, area)) }
+        unsaved.forEach { (card, box) -> actions.grid.keepSlot(card.athlete.id, TableGeometry.slot(box, area)) }
     }
     val cardWidth = TableGeometry.cardWidth(state.cards.size, area)
     val deckTop = height - TableSpec.DECK_STRIP
@@ -959,8 +1094,8 @@ private fun TableSurface(
 @Composable
 private fun TopBar(
     onSearch: () -> Unit,
-    onResetInterests: () -> Unit,
-    canReset: Boolean,
+    interestActions: TableInterestActions,
+    menu: OverflowState,
     modifier: Modifier = Modifier,
 ) {
     val colors = MaterialTheme.colorScheme
@@ -1001,16 +1136,20 @@ private fun TopBar(
                     tint = colors.onBackground,
                 )
             }
-            Overflow(onResetInterests, canReset)
+            Overflow(interestActions, menu)
         }
     }
 }
 
-/** The overflow menu: "Reset interests" lives here until there is a Settings screen. */
+/**
+ * The overflow menu, which stands in for Settings until there is one: "Why these cards?" (the
+ * sheet, also while the banner is hidden), "Show Dealt for you" once it is hidden, and "Reset
+ * interests".
+ */
 @Composable
 private fun Overflow(
-    onResetInterests: () -> Unit,
-    canReset: Boolean,
+    actions: TableInterestActions,
+    menu: OverflowState,
 ) {
     var open by remember { mutableStateOf(false) }
     Box {
@@ -1023,14 +1162,19 @@ private fun Overflow(
             )
         }
         DropdownMenu(expanded = open, onDismissRequest = { open = false }) {
-            DropdownMenuItem(
-                text = { Text(stringResource(R.string.interest_reset)) },
-                enabled = canReset,
-                onClick = {
-                    open = false
-                    onResetInterests()
-                },
-            )
+            val item: @Composable (Int, Boolean, () -> Unit) -> Unit = { text, enabled, action ->
+                DropdownMenuItem(
+                    text = { Text(stringResource(text)) },
+                    enabled = enabled,
+                    onClick = {
+                        open = false
+                        action()
+                    },
+                )
+            }
+            item(R.string.interest_overflow_why, menu.canReset, actions.why)
+            if (menu.canShowBanner) item(R.string.interest_banner_show, true, actions.show)
+            item(R.string.interest_reset, menu.canReset, actions.reset)
         }
     }
 }

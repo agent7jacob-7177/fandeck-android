@@ -10,11 +10,13 @@ import com.code7.fandeck.data.user.Pin
 import com.code7.fandeck.data.user.UserRepository
 import com.code7.fandeck.domain.table.Dealer
 import kotlinx.coroutines.Job
+import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.first
+import kotlinx.coroutines.flow.flowOf
 import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
@@ -57,6 +59,7 @@ sealed interface TableUiState {
      *
      * [personalised] is true when the deal had interests to go on. [interests] are the strongest
      * ones as they are now, and [forYou] is how many cards of a deal are not wildcards.
+     * [bannerHidden] is true when the user has hidden the "Dealt for you" banner.
      */
     data class Dealt(
         val number: Int,
@@ -67,7 +70,11 @@ sealed interface TableUiState {
         val personalised: Boolean = false,
         val interests: List<InterestRow> = emptyList(),
         val forYou: Int = TableViewModel.PHONE_CARDS - TableViewModel.WILDCARDS,
-    ) : TableUiState
+        val bannerHidden: Boolean = false,
+    ) : TableUiState {
+        /** Whether the table shows the "Dealt for you" banner: a personalised deal it is not hidden on. */
+        val banner: Boolean get() = personalised && interests.isNotEmpty() && !bannerHidden
+    }
 }
 
 /**
@@ -77,7 +84,11 @@ sealed interface TableUiState {
  * A pinned athlete outside the reviewed pack is not dealt (decision 3) but still lies on the
  * table: [live] fetches it (the app passes `AthleteRepository.athlete`).
  *
- * [columns] is the table's column count; [putDown] uses it to tell whether a free slot is left.
+ * [columns] is the table's column count until the screen reports the one it laid out
+ * (it sets [columns]); [putDown] uses it to tell whether a free slot is left.
+ *
+ * [bannerHidden] is the stored choice to hide the "Dealt for you" banner, and [saveBannerHidden]
+ * stores a new one (the app passes `SettingsRepository`; task 418).
  */
 class TableViewModel(
     private val content: ContentRepository,
@@ -88,8 +99,21 @@ class TableViewModel(
     private val cardCount: Int = PHONE_CARDS,
     private val random: Random = Random(),
     private val live: suspend (String) -> Athlete? = { null },
-    private val columns: Int = PHONE_COLUMNS,
+    columns: Int = PHONE_COLUMNS,
+    bannerHidden: Flow<Boolean> = flowOf(false),
+    private val saveBannerHidden: suspend (Boolean) -> Unit = {},
 ) : ViewModel() {
+    /** The table's column count; the table screen sets the one it picked from the window (task 419). */
+    var columns: Int = columns
+        set(value) {
+            if (value > 0) field = value
+        }
+
+    /** Hides the "Dealt for you" banner, or with false brings it back; the choice is kept. */
+    fun setBannerHidden(hidden: Boolean) {
+        viewModelScope.launch { saveBannerHidden(hidden) }
+    }
+
     private data class Card(
         val athlete: Athlete,
         val wildcard: Boolean,
@@ -119,11 +143,23 @@ class TableViewModel(
     private var dealing: Job? = null
 
     val state: StateFlow<TableUiState> =
-        combine(table, user.pins, interests.weights) { table, pins, weights ->
+        combine(table, user.pins, interests.weights, bannerHidden) { table, pins, weights, hidden ->
             when (table) {
-                Table.Loading -> TableUiState.Loading
-                Table.Empty -> TableUiState.Empty
-                is Table.Dealt -> table.deal.toUi(pins.associateBy { it.athleteId }, weights)
+                Table.Loading -> {
+                    TableUiState.Loading
+                }
+
+                Table.Empty -> {
+                    TableUiState.Empty
+                }
+
+                is Table.Dealt -> {
+                    table.deal
+                        .toUi(
+                            pins.associateBy { it.athleteId },
+                            weights,
+                        ).copy(bannerHidden = hidden)
+                }
             }
         }.stateIn(viewModelScope, SharingStarted.Eagerly, TableUiState.Loading)
 
@@ -278,18 +314,18 @@ class TableViewModel(
         const val TABLET_CARDS = 16
         const val WILDCARDS = 2
         const val TABLET_MIN_WIDTH_DP = 600
-        const val PHONE_COLUMNS = 3
-        const val TABLET_COLUMNS = 4
+        const val PHONE_COLUMNS = 4
+        const val NARROW_COLUMNS = 3
 
-        /** Columns of the table grid, as `layoutTable` lays it out (T4). */
+        /** Phones at least this wide (dp) lay the table out in four columns (task 419). */
+        const val FOUR_COLUMN_MIN_WIDTH_DP = 336
+
+        /**
+         * A first guess at the table's columns before the screen sets [columns]:
+         * four, or three on a phone narrower than [FOUR_COLUMN_MIN_WIDTH_DP].
+         */
         fun columns(smallestWidthDp: Int): Int =
-            if (smallestWidthDp >=
-                TABLET_MIN_WIDTH_DP
-            ) {
-                TABLET_COLUMNS
-            } else {
-                PHONE_COLUMNS
-            }
+            if (smallestWidthDp < FOUR_COLUMN_MIN_WIDTH_DP) NARROW_COLUMNS else PHONE_COLUMNS
 
         fun cardCount(smallestWidthDp: Int): Int =
             if (smallestWidthDp >=

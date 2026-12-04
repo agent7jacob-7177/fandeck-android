@@ -75,4 +75,15 @@ class SettingsRepositoryTest {
             val mode = repository.themeMode.first()
             assertEquals(ThemeMode.SYSTEM, mode)
         }
+
+    @Test
+    fun dealtForYouShowsUntilHiddenAndComesBack() =
+        runTest {
+            val repository = createRepository(createDataStore())
+            assertEquals(false, repository.dealtForYouHidden.first())
+            repository.setDealtForYouHidden(true)
+            assertEquals(true, repository.dealtForYouHidden.first())
+            repository.setDealtForYouHidden(false)
+            assertEquals(false, repository.dealtForYouHidden.first())
+        }
 }
