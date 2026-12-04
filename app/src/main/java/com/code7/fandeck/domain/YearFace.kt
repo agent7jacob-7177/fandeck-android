@@ -29,56 +29,39 @@ data class YearFace(
 /**
  * Builds the year face model for an athlete in a given year.
  *
- * - [clubSpell] is the club spell containing the year (most appearances if several).
+ * - [clubSpell] is the club spell containing the year; with several, the one with the most
+ *   appearances (`P1350`, the `appearances` stat key of DATA_FORMAT.md), then the first listed.
  * - [nationalSpell] is the national spell containing the year.
  * - [awards] are awards dated that year.
  * - [ageTurned] is the age the athlete turned that year.
- * - Stats keys come from [sport]'s [SportConfig.teamStatKeys] and are empty for sports without stats.
+ * - Stats keys come from [sport]'s [SportConfig.teamStatKeys] and are empty for sports without stats,
+ *   or for a sport the config does not list (a live athlete of sport `other`): such a year still
+ *   shows the teams the athlete played for that year.
  */
 fun yearFace(
     athlete: com.code7.fandeck.data.model.Athlete,
     sport: SportConfig?,
     year: Int,
 ): YearFace {
-    val clubSpell = findClubSpell(athlete.teams, year, sport)
-    val nationalSpell = findNationalSpell(athlete.teams, year, sport)
+    val statKeys = sport?.teamStatKeys.orEmpty().mapTo(mutableSetOf()) { it.key }
+    val clubSpell =
+        athlete.teams
+            .filter { it.kind == TeamKind.CLUB && containsYear(it, year) }
+            // maxBy keeps the first of equal spells, so the order of the data breaks ties.
+            .maxByOrNull { it.stats[APPEARANCES] ?: 0 }
+            ?.let { buildSpell(it, statKeys) }
+    val nationalSpell =
+        athlete.teams
+            .lastOrNull { it.kind == TeamKind.NATIONAL && containsYear(it, year) }
+            ?.let { buildSpell(it, statKeys) }
     val awards = awardsForYear(athlete.awards, year)
     val ageTurned = calculateAgeTurned(athlete.birthDate, year)
 
     return YearFace(clubSpell, nationalSpell, awards, ageTurned)
 }
 
-private fun findClubSpell(
-    teams: List<TeamSpell>,
-    year: Int,
-    sport: SportConfig?,
-): YearFaceSpell? =
-    if (sport == null || teams.none { it.kind == TeamKind.CLUB && containsYear(it, year) }) {
-        null
-    } else {
-        val clubSpells = teams.filter { it.kind == TeamKind.CLUB && containsYear(it, year) }
-        val statKeys = sport.teamStatKeys.map { it.key }.toSet()
-        val sorted =
-            clubSpells.sortedByDescending { spell ->
-                statKeys.sumOf { key -> spell.stats[key] ?: 0 }
-            }
-        val best = sorted.first()
-        buildSpell(best, statKeys)
-    }
-
-private fun findNationalSpell(
-    teams: List<TeamSpell>,
-    year: Int,
-    sport: SportConfig?,
-): YearFaceSpell? =
-    if (sport == null || teams.none { it.kind == TeamKind.NATIONAL && containsYear(it, year) }) {
-        null
-    } else {
-        val nationalSpells = teams.filter { it.kind == TeamKind.NATIONAL && containsYear(it, year) }
-        val statKeys = sport.teamStatKeys.map { it.key }.toSet()
-        val best = nationalSpells.last()
-        buildSpell(best, statKeys)
-    }
+/** The stat key for appearances (`P1350`) in DATA_FORMAT.md; the same for every sport that has stats. */
+private const val APPEARANCES = "appearances"
 
 private fun buildSpell(
     spell: TeamSpell,

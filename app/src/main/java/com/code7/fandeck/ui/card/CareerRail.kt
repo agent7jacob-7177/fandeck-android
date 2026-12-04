@@ -51,13 +51,14 @@ import androidx.compose.ui.graphics.CompositingStrategy
 import androidx.compose.ui.graphics.drawscope.scale
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.graphics.vector.PathParser
+import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.clearAndSetSemantics
-import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.semantics.text
 import androidx.compose.ui.text.AnnotatedString
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.buildAnnotatedString
@@ -65,6 +66,7 @@ import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.text.withStyle
+import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.TextUnit
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.em
@@ -77,6 +79,9 @@ import com.code7.fandeck.ui.theme.TableTokens
 import com.code7.fandeck.ui.theme.rememberReduceMotion
 
 private val LineX = 37.dp
+
+/** The year column at font scale 1; it grows with the font scale. */
+private val YearWidth = 30.dp
 private val TitleSize = 9.5.sp
 private val TextSize = 9.sp
 private val CountSize = 8.sp
@@ -133,11 +138,14 @@ fun CareerRail(
                     style = sansStyle(TitleSize).copy(letterSpacing = 0.16.em),
                 )
                 Column(modifier = Modifier.verticalScroll(rememberScrollState())) {
-                    Column(modifier = Modifier.fillMaxWidth().railLine().selectableGroup()) {
+                    // The year column grows with the font scale, and the line moves with it.
+                    val yearWidth = YearWidth * LocalDensity.current.fontScale.coerceAtLeast(1f)
+                    Column(modifier = Modifier.fillMaxWidth().railLine(yearWidth).selectableGroup()) {
                         rows.forEachIndexed { index, row ->
                             key(row.year) {
                                 RailItem(
                                     row = row,
+                                    yearWidth = yearWidth,
                                     selected = row.year == selectedYear,
                                     onClick = { onSelectYear(row.year) },
                                     reduceMotion = reduceMotion,
@@ -156,6 +164,7 @@ fun CareerRail(
 @Composable
 private fun RailItem(
     row: RailRow,
+    yearWidth: Dp,
     selected: Boolean,
     onClick: () -> Unit,
     reduceMotion: Boolean,
@@ -198,7 +207,10 @@ private fun RailItem(
     ) {
         Text(
             text = row.year.toString(),
-            modifier = Modifier.width(30.dp),
+            // Never broken over two lines: large text widens the column (and moves the line).
+            modifier = Modifier.width(yearWidth),
+            maxLines = 1,
+            softWrap = false,
             color = if (selected) colors.onTertiary else colors.onSurfaceVariant,
             style = monoStyle(TextSize),
         )
@@ -306,7 +318,9 @@ private fun StarCount(
 ) {
     val description = pluralStringResource(R.plurals.rail_award_count, count, count)
     Row(
-        modifier = Modifier.padding(top = 1.dp).clearAndSetSemantics { contentDescription = description },
+        // As text, not a content description: the row merges it with the year and the label, and
+        // TalkBack reads a merged content description instead of the text ("3 awards" alone).
+        modifier = Modifier.padding(top = 1.dp).clearAndSetSemantics { text = AnnotatedString(description) },
         horizontalArrangement = Arrangement.spacedBy(2.dp),
         verticalAlignment = Alignment.CenterVertically,
     ) {
@@ -327,7 +341,7 @@ private fun Star(
 
 /** The vertical line behind the dots, amber at the top running into green. */
 @Composable
-private fun Modifier.railLine(): Modifier {
+private fun Modifier.railLine(yearWidth: Dp): Modifier {
     val amber = MaterialTheme.colorScheme.tertiary
     val green = MaterialTheme.colorScheme.primary
     return drawBehind {
@@ -342,7 +356,7 @@ private fun Modifier.railLine(): Modifier {
                     startY = top,
                     endY = size.height,
                 ),
-            topLeft = Offset(LineX.toPx(), top),
+            topLeft = Offset((LineX + yearWidth - YearWidth).toPx(), top),
             size = Size(2.dp.toPx(), size.height - top),
         )
     }

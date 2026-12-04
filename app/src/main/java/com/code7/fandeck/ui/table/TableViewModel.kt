@@ -230,7 +230,10 @@ class TableViewModel(
                 Deal(
                     number = (previous?.number ?: 0) + 1,
                     seed = random.nextLong(),
-                    cards = livePins.map { Card(it, wildcard = false) } + dealt.map { Card(it.athlete, it.wildcard) },
+                    cards =
+                        livePins.map { Card(it, wildcard = false) } +
+                            // A deal with no interests to go on is all random: no card is a wildcard.
+                            dealt.map { Card(it.athlete, wildcard = it.wildcard && weights.isNotEmpty()) },
                     notice = notice,
                     personalised = weights.isNotEmpty(),
                 ),
@@ -258,9 +261,16 @@ class TableViewModel(
         notice = notice,
         dealtCount = dealtCount,
         personalised = personalised,
-        interests = interestRows(weights) { content.sport(it)?.name },
+        interests = interestRows(weights, withSports = sportCount() > 1) { content.sport(it)?.name },
         forYou = cardCount - WILDCARDS,
     )
+
+    /** How many sports the packs have athletes for: while it is one, interests leave sport out. */
+    private fun sportCount(): Int =
+        content.packs.value.values
+            .flatMap { it.athletes }
+            .mapTo(mutableSetOf()) { it.sport }
+            .size
 
     companion object {
         /** Cards per deal on phones and on tablets (PLAN.md section 11, decision 2). */

@@ -41,6 +41,8 @@ import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.derivedStateOf
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.key
+import androidx.compose.runtime.mutableFloatStateOf
+import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateMapOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
@@ -62,6 +64,7 @@ import androidx.compose.ui.graphics.luminance
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.graphics.vector.PathParser
 import androidx.compose.ui.layout.onGloballyPositioned
+import androidx.compose.ui.layout.onSizeChanged
 import androidx.compose.ui.layout.positionInRoot
 import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.platform.LocalDensity
@@ -78,6 +81,7 @@ import androidx.compose.ui.semantics.collectionInfo
 import androidx.compose.ui.semantics.collectionItemInfo
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.customActions
+import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.isTraversalGroup
 import androidx.compose.ui.semantics.paneTitle
 import androidx.compose.ui.semantics.semantics
@@ -116,8 +120,11 @@ import com.code7.fandeck.ui.theme.rememberReduceMotion
 import com.code7.fandeck.ui.theme.tableShadow
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
+import kotlin.math.abs
 import kotlin.math.ceil
+import kotlin.math.cos
 import kotlin.math.hypot
+import kotlin.math.sin
 
 // Theme.kt colours that the deck keeps the same in both themes (as in TableCard.kt).
 private val DeepGreen = Color(0xFF005138) // dark primaryContainer
@@ -131,6 +138,9 @@ internal object TableSpec {
     const val OVERLAP_MARGIN = 1.14f
     const val JITTER = 12f
     const val CARD_ASPECT = 136f / 98f
+
+    /** Tablets: cards stop growing at this width (dp), so a big screen shows a table, not posters. */
+    const val MAX_CARD_WIDTH = 140f
 
     const val TOP_BAR = 52
     const val DEAL_MILLIS = 850
@@ -171,6 +181,14 @@ internal object TableSpec {
     const val TIP_LINE = 0.14f
     const val DARK_LUMINANCE = 0.5f
     const val GLOW_END = 0.7f // the lamp glow is transparent from 70%
+
+    // TalkBack reads the top bar, then the "Dealt for you" banner, then the cards, then the deck.
+
+    /** Added to the banner's height: with the 4dp TOP_CLEAR already leaves under the bar, 8dp above the first row. */
+    const val BANNER_GAP = 4f
+    const val BAR_ORDER = -2f
+    const val BANNER_ORDER = -1f
+    const val DECK_ORDER = 1f
 
     // `.card.landed`: a card put back from the overlay shows as the big card lands (1.4s after the
     // close), overshoots (1.04, .97 at 25%, 1.01 at 55%, 1) over .9s, then glows from 1.9s for 2s.
@@ -226,7 +244,28 @@ internal object TableGeometry {
         val usable = area.height - TableSpec.TOP_CLEAR - TableSpec.DECK_STRIP
         val byHeight = usable / (rows * TableSpec.OVERLAP_MARGIN) / TableSpec.CARD_ASPECT
         val byWidth = area.width / area.columns - 2 * TableSpec.JITTER
-        return minOf(byHeight, byWidth).coerceAtLeast(1f)
+        return minOf(byHeight, byWidth, TableSpec.MAX_CARD_WIDTH).coerceAtLeast(1f)
+    }
+
+    /**
+     * The left edge for a card of [cardWidth] centred in its column at [x], moved in just enough
+     * that the card, tilted by [rotation] degrees, stays inside the table's side edges.
+     */
+    fun insideEdges(
+        x: Float,
+        rotation: Float,
+        cardWidth: Float,
+        area: TableArea,
+    ): Float {
+        val angle = Math.toRadians(rotation.toDouble())
+        val cardHeight = cardWidth * TableSpec.CARD_ASPECT
+        val halfWidth = (cardWidth / 2 * abs(cos(angle)) + cardHeight / 2 * abs(sin(angle))).toFloat()
+        val center = x + cardWidth / 2
+        val low = halfWidth
+        val high = area.width - halfWidth
+        // A table narrower than one tilted card: keep it centred rather than throw.
+        val clamped = if (low <= high) center.coerceIn(low, high) else area.width / 2
+        return clamped - cardWidth / 2
     }
 
     fun rows(
@@ -260,7 +299,8 @@ internal object TableGeometry {
                 .associateBy { it.index }
         return cards.mapIndexed { index, card ->
             kept[card.athlete.id]?.takeIf { card.pinned } ?: placements.getValue(index).let {
-                CardBox(it.x + (columnWidth - cardWidth) / 2, it.y, it.rotation, it.column, it.row)
+                val x = insideEdges(it.x + (columnWidth - cardWidth) / 2, it.rotation, cardWidth, area)
+                CardBox(x, it.y, it.rotation, it.column, it.row)
             }
         }
     }
@@ -332,7 +372,7 @@ internal object TableGeometry {
                     .first { it.index == index }
             boxes +=
                 CardBox(
-                    placement.x + (columnWidth - cardWidth) / 2,
+                    insideEdges(placement.x + (columnWidth - cardWidth) / 2, placement.rotation, cardWidth, area),
                     placement.y,
                     placement.rotation,
                     slot.first,
@@ -503,9 +543,17 @@ fun TableContent(
     interestActions: TableInterestActions = TableInterestActions(),
 ) {
     val darkTheme = MaterialTheme.colorScheme.background.luminance() < TableSpec.DARK_LUMINANCE
+    val dealt = state as? TableUiState.Dealt
+    val banner = dealt != null && dealt.personalised && dealt.interests.isNotEmpty()
+    // The cards lie below the banner, as in screen 10. Kept while the overlay hides the banner, so
+    // the cards do not move under a lifted card.
+    var bannerHeight by remember { mutableFloatStateOf(0f) }
+    val bannerClear = if (banner) (bannerHeight + TableSpec.BANNER_GAP).dp else 0.dp
     Box(modifier = modifier.fillMaxSize()) {
         TableSurface(TableTokens.surface(darkTheme), Modifier.fillMaxSize())
-        BoxWithConstraints(Modifier.fillMaxSize().windowInsetsPadding(WindowInsets.systemBars)) {
+        BoxWithConstraints(
+            Modifier.fillMaxSize().windowInsetsPadding(WindowInsets.systemBars).padding(top = bannerClear),
+        ) {
             val width = maxWidth.value
             val height = maxHeight.value
             when (state) {
@@ -536,26 +584,49 @@ fun TableContent(
             }
         }
         if (overlay.topBar) {
-            val dealt = state as? TableUiState.Dealt
-            if (dealt != null && dealt.personalised && dealt.interests.isNotEmpty()) {
-                DealtForYouBanner(
-                    rows = dealt.interests,
-                    wildcards = dealt.cards.count { it.wildcard },
-                    onWhy = interestActions.why,
-                    modifier =
-                        Modifier
-                            .statusBarsPadding()
-                            .padding(start = 12.dp, top = TableSpec.TOP_BAR.dp, end = 12.dp),
-                )
-            }
-            TopBar(
-                onSearch = onSearch,
-                onResetInterests = interestActions.reset,
-                canReset = dealt?.interests?.isNotEmpty() == true,
-                modifier = Modifier.fillMaxWidth(),
-            )
+            val canReset = dealt?.interests?.isNotEmpty() == true
+            TableBars(dealt?.takeIf { banner }, canReset, onSearch, interestActions) { bannerHeight = it }
         }
     }
+}
+
+/**
+ * The top bar, and under it the "Dealt for you" banner when [forYou] is a personalised deal.
+ * [canReset] enables the overflow's "Reset interests".
+ * [onBannerHeight] gets the banner's height in dp, so the cards can lie below it.
+ */
+@Composable
+private fun TableBars(
+    forYou: TableUiState.Dealt?,
+    canReset: Boolean,
+    onSearch: () -> Unit,
+    interestActions: TableInterestActions,
+    onBannerHeight: (Float) -> Unit,
+) {
+    if (forYou != null) {
+        val density = LocalDensity.current
+        DealtForYouBanner(
+            rows = forYou.interests,
+            wildcards = forYou.cards.count { it.wildcard },
+            onWhy = interestActions.why,
+            modifier =
+                Modifier
+                    .semantics { traversalIndex = TableSpec.BANNER_ORDER }
+                    .statusBarsPadding()
+                    .padding(start = 12.dp, top = TableSpec.TOP_BAR.dp, end = 12.dp)
+                    .onSizeChanged { onBannerHeight(with(density) { it.height.toDp().value }) },
+        )
+    }
+    TopBar(
+        onSearch = onSearch,
+        onResetInterests = interestActions.reset,
+        canReset = canReset,
+        modifier =
+            Modifier.fillMaxWidth().semantics {
+                isTraversalGroup = true
+                traversalIndex = TableSpec.BAR_ORDER
+            },
+    )
 }
 
 private class TableActions(
@@ -607,14 +678,18 @@ private fun DealtTable(
     Deck(
         cardWidth = cardWidth.dp,
         onDealAgain = actions.dealAgain,
-        modifier = Modifier.offset(deckLeft.dp, deckTop.dp),
+        modifier = Modifier.offset(deckLeft.dp, deckTop.dp).semantics { traversalIndex = TableSpec.DECK_ORDER },
     )
+    // A deal flies from the deck once: coming back to the table (from search) shows it at rest.
+    var played by rememberSaveable { mutableIntStateOf(0) }
+    val fresh = remember(state.number) { state.number > played }
+    LaunchedEffect(state.number) { played = maxOf(played, state.number) }
     val flights =
         TableGeometry.flightOrder(
             // A card put down from the overlay lands from above; it does not fly from the deck.
             state.cards.filter { it.landings == 0 },
             dealt.stayed,
-            animate = !reduceMotion,
+            animate = !reduceMotion && fresh,
         )
     CardList(state, dealt.boxes, flights, cardWidth, deckLeft to deckTop, actions, reduceMotion)
     val settle = if (flights.isEmpty()) 0L else (flights.size - 1L) * TableSpec.STAGGER_MILLIS + TableSpec.DEAL_MILLIS
@@ -903,7 +978,7 @@ private fun TopBar(
                             SpanStyle(color = colors.tertiary),
                         ) { append(stringResource(R.string.table_logo_end)) }
                     },
-                modifier = Modifier.weight(1f),
+                modifier = Modifier.weight(1f).semantics { heading() },
                 style = TextStyle(fontFamily = TableTokens.CardFont, fontWeight = FontWeight.Black, fontSize = 22.sp),
                 color = colors.onBackground,
             )

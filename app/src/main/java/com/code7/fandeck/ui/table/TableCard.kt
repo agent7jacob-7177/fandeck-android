@@ -163,7 +163,7 @@ fun TableCard(
     badge: String? = null,
 ) {
     val em = width / Css.EM_PER_WIDTH
-    val description = cardDescription(athlete, pinned, wildcard)
+    val description = cardDescription(athlete, pinned, wildcard, badge)
     Box(
         modifier =
             modifier
@@ -455,12 +455,13 @@ private fun metaLine(athlete: Athlete): String? {
     }
 }
 
-/** "Name, position, country[, pinned][, wildcard]"; a missing position or country is left out. */
+/** "Name, position, country[, pinned][, wildcard][, badge]"; a missing position or country is left out. */
 @Composable
 private fun cardDescription(
     athlete: Athlete,
     pinned: Boolean,
     wildcard: Boolean,
+    badge: String?,
 ): String {
     val parts =
         listOfNotNull(
@@ -469,6 +470,8 @@ private fun cardDescription(
             athlete.countries.firstOrNull(),
             if (pinned) stringResource(R.string.table_card_description_pinned) else null,
             if (wildcard) stringResource(R.string.table_card_description_wildcard) else null,
+            // The badge is what changed since the card was last opened ("+3 goals"): read it too.
+            badge,
         )
     var description = parts.first()
     for (part in parts.drop(1)) {

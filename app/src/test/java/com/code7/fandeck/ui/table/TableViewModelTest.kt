@@ -10,6 +10,7 @@ import com.code7.fandeck.data.model.ContentIndex
 import com.code7.fandeck.data.model.Pack
 import com.code7.fandeck.data.model.PackRef
 import com.code7.fandeck.data.user.FanDeckDatabase
+import com.code7.fandeck.data.user.InterestKind
 import com.code7.fandeck.data.user.InterestRepository
 import com.code7.fandeck.data.user.Signal
 import com.code7.fandeck.data.user.UserRepository
@@ -140,7 +141,8 @@ class TableViewModelTest {
                     .size,
             )
             assertTrue(deal.cards.all { it.athlete.reviewed })
-            assertEquals(TableViewModel.WILDCARDS, deal.cards.count { it.wildcard })
+            // A random deal has nothing to be wild against: no card is tagged Wildcard.
+            assertEquals(0, deal.cards.count { it.wildcard })
             assertTrue(deal.cards.none { it.pinned })
             assertEquals(TableNotice.RANDOM_DEAL, deal.notice)
         }
@@ -152,6 +154,7 @@ class TableViewModelTest {
             ready.value = true
             val first = dealtNumber(vm, 1)
             assertTrue(first.personalised)
+            assertEquals(TableViewModel.WILDCARDS, first.cards.count { it.wildcard })
             until { vm.dealt().interests.isNotEmpty() }
 
             vm.resetInterests()
@@ -161,7 +164,28 @@ class TableViewModelTest {
             vm.dealAgain()
             val next = dealtNumber(vm, 2)
             assertEquals(false, next.personalised)
+            assertEquals(0, next.cards.count { it.wildcard })
             assertEquals(TableNotice.RANDOM_DEAL, next.notice)
+        }
+
+    @Test
+    fun `while the catalogue has one sport, interests leave sport out`() =
+        test { vm ->
+            interests.record(reviewed[0], Signal.PIN)
+            ready.value = true
+            dealtNumber(vm, 1)
+            until { vm.dealt().interests.isNotEmpty() }
+            assertTrue(vm.dealt().interests.none { it.kind == InterestKind.SPORT })
+        }
+
+    @Test
+    fun `with two sports in the catalogue, interests show the sport`() =
+        test(athletes = reviewed + reviewed[1].copy(id = "Q99", sport = "cricket")) { vm ->
+            interests.record(reviewed[0], Signal.PIN)
+            ready.value = true
+            dealtNumber(vm, 1)
+            until { vm.dealt().interests.isNotEmpty() }
+            assertTrue(vm.dealt().interests.any { it.kind == InterestKind.SPORT })
         }
 
     @Test

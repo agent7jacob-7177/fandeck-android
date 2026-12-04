@@ -735,7 +735,7 @@ class YearFaceTest {
         }
 
     @Test
-    fun yearFaceNullSportReturnsNullSpells() =
+    fun yearFaceNullSportStillShowsTheTeamWithNoStats() =
         runTest {
             val athlete =
                 Athlete(
@@ -759,7 +759,9 @@ class YearFaceTest {
 
             val face = yearFace(athlete, null, 2012)
 
-            assertNull(face.clubSpell)
+            // A sport missing from the config still shows the year's team (agent07, T9 review), without numbers.
+            assertEquals("TeamX", face.clubSpell?.teamName)
+            assertEquals(emptyMap<String, Int>(), face.clubSpell?.stats)
             assertNull(face.nationalSpell)
             assertEquals(22, face.ageTurned)
         }

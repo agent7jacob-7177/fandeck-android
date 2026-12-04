@@ -3,6 +3,7 @@ package com.code7.fandeck.ui.card
 import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
+import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -12,9 +13,15 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.geometry.Offset
@@ -23,6 +30,8 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.drawscope.scale
 import androidx.compose.ui.graphics.vector.PathParser
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
@@ -81,7 +90,10 @@ internal fun YearFaceCard(
         val statKeys = sport?.teamStatKeys.orEmpty()
         face.clubSpell?.let { Club(it, statKeys) }
         face.nationalSpell?.let { National(it, statKeys) }
-        if (face.awards.isNotEmpty()) Awards(year, face.awards.map { it.name })
+        if (face.awards.isNotEmpty()) {
+            // Takes what is left of the card and scrolls once every award is shown.
+            Awards(year, face.awards.map { it.name }, Modifier.weight(1f, fill = false))
+        }
     }
 }
 
@@ -112,7 +124,8 @@ private fun Header(
                 Text(
                     text = stringResource(R.string.card_age_turned, age),
                     style = bigCardText(8.dp),
-                    color = CardColors.DimInk,
+                    // Mint, not DimInk: DimInk is under 4.5:1 on the top of the green.
+                    color = CardColors.MintInk,
                 )
             }
         }
@@ -126,7 +139,7 @@ private fun Rule(modifier: Modifier = Modifier) {
 }
 
 @Composable
-private fun years(spell: YearFaceSpell): String {
+internal fun spellYears(spell: YearFaceSpell): String {
     val end = spell.endYear
     return when (end) {
         null -> stringResource(R.string.card_years_open, spell.startYear)
@@ -144,7 +157,7 @@ private fun Club(
     val stats = statKeys.mapNotNull { key -> spell.stats[key.key]?.let { key to it } }
     Column(Modifier.padding(top = 7.dp)) {
         OneLine(spell.teamName, 13.dp, CardColors.PaleInk, FontWeight.Black)
-        val years = years(spell)
+        val years = spellYears(spell)
         Text(
             // "Whole spell" warns that the numbers are not the year's own, so it needs numbers.
             text = if (stats.isEmpty()) years else stringResource(R.string.card_whole_spell, years),
@@ -157,7 +170,8 @@ private fun Club(
                 horizontalArrangement = Arrangement.spacedBy(18.dp),
             ) {
                 stats.forEach { (key, value) ->
-                    Column {
+                    // Read as one: "520, APPS".
+                    Column(Modifier.semantics(mergeDescendants = true) {}) {
                         Text(
                             text = value.toString(),
                             style = bigCardText(22.dp, FontWeight.Black),
@@ -180,7 +194,7 @@ private fun National(
     spell: YearFaceSpell,
     statKeys: List<StatKey>,
 ) {
-    val parts = mutableListOf(years(spell))
+    val parts = mutableListOf(spellYears(spell))
     for (key in statKeys) {
         val value = spell.stats[key.key] ?: continue
         parts += stringResource(R.string.card_stat_inline, value, key.label.lowercase(Locale.ROOT))
@@ -191,47 +205,67 @@ private fun National(
     }
 }
 
+/**
+ * The awards dated [year]: the first few by name, then "+n more", which shows them all (the list
+ * then scrolls inside the card) and turns into "Show fewer".
+ */
 @Composable
 private fun Awards(
     year: Int,
     names: List<String>,
+    modifier: Modifier = Modifier,
 ) {
-    Rule(Modifier.padding(top = 7.dp))
-    Row(
-        modifier = Modifier.fillMaxWidth().padding(top = 6.dp, bottom = 3.dp),
-        horizontalArrangement = Arrangement.SpaceBetween,
-    ) {
-        Text(
-            text = stringResource(R.string.card_awards_in, year).uppercase(Locale.ROOT),
-            style = bigCardText(7.4.dp, FontWeight.Black, spacing = 0.9.dp),
-            color = TableTokens.FoilBright,
-        )
-        Text(
-            text = names.size.toString(),
-            modifier =
-                Modifier
-                    .background(TableTokens.FoilBright, RoundedCornerShape(7.dp))
-                    .padding(horizontal = 5.dp),
-            style = bigCardText(7.4.dp, FontWeight.Black),
-            color = TableTokens.WildcardInk,
-        )
-    }
-    names.take(Year.AWARDS_SHOWN).forEach { name ->
+    var expanded by remember(year, names) { mutableStateOf(false) }
+    Column(modifier.verticalScroll(rememberScrollState())) {
+        Rule(Modifier.padding(top = 7.dp))
         Row(
-            horizontalArrangement = Arrangement.spacedBy(5.dp),
-            verticalAlignment = Alignment.CenterVertically,
+            modifier = Modifier.fillMaxWidth().padding(top = 6.dp, bottom = 3.dp),
+            horizontalArrangement = Arrangement.SpaceBetween,
         ) {
-            Star(8.dp)
-            OneLine(name, 8.3.dp, CardColors.PaleInk)
+            Text(
+                text = stringResource(R.string.card_awards_in, year).uppercase(Locale.ROOT),
+                style = bigCardText(7.4.dp, FontWeight.Black, spacing = 0.9.dp),
+                color = TableTokens.FoilBright,
+            )
+            Text(
+                text = names.size.toString(),
+                modifier =
+                    Modifier
+                        .background(TableTokens.FoilBright, RoundedCornerShape(7.dp))
+                        .padding(horizontal = 5.dp),
+                style = bigCardText(7.4.dp, FontWeight.Black),
+                color = TableTokens.WildcardInk,
+            )
         }
-    }
-    if (names.size > Year.AWARDS_SHOWN) {
-        Text(
-            text = stringResource(R.string.card_awards_more, names.size - Year.AWARDS_SHOWN),
-            modifier = Modifier.padding(start = 13.dp),
-            style = bigCardText(8.3.dp, FontWeight.Black),
-            color = CardColors.MintInk,
-        )
+        val shown = if (expanded) names else names.take(Year.AWARDS_SHOWN)
+        shown.forEach { name ->
+            Row(
+                horizontalArrangement = Arrangement.spacedBy(5.dp),
+                verticalAlignment = Alignment.CenterVertically,
+            ) {
+                Star(8.dp)
+                OneLine(name, 8.3.dp, CardColors.PaleInk)
+            }
+        }
+        if (names.size > Year.AWARDS_SHOWN) {
+            val more = stringResource(R.string.card_awards_more_action)
+            Text(
+                text =
+                    if (expanded) {
+                        stringResource(R.string.card_awards_fewer)
+                    } else {
+                        stringResource(R.string.card_awards_more, names.size - Year.AWARDS_SHOWN)
+                    },
+                modifier =
+                    Modifier
+                        // The touch target grows to 48dp round this short line (Compose's minimum touch size).
+                        .clickable(onClickLabel = more.takeUnless { expanded }, role = Role.Button) {
+                            expanded = !expanded
+                        }.padding(start = 13.dp, top = 2.dp, end = 8.dp, bottom = 2.dp),
+                style = bigCardText(8.3.dp, FontWeight.Black),
+                color = CardColors.MintInk,
+            )
+        }
     }
 }
 

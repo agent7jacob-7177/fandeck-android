@@ -18,6 +18,7 @@ import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.wrapContentHeight
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.MaterialTheme
@@ -42,10 +43,13 @@ import androidx.compose.ui.platform.LocalUriHandler
 import androidx.compose.ui.platform.UriHandler
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.semantics.clearAndSetSemantics
+import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.font.FontStyle
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
+import androidx.compose.ui.text.style.TextDecoration
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.TextUnit
@@ -92,7 +96,7 @@ object BigCardSize {
 internal val BigCardShape = RoundedCornerShape(14.dp)
 
 /** Sizes and timings from `.bf` and `@keyframes turn` in `main.html`; CSS px are dp. */
-private object Front {
+internal object Front {
     const val FLIP_MILLIS = 1000
     const val CROSSFADE_MILLIS = 300
     const val HALF_TURN = 180f
@@ -101,6 +105,9 @@ private object Front {
     const val CAMERA_DISTANCE = 12f
     const val DARK_LUMINANCE = 0.5f
     const val CREDIT_SCRIM_ALPHA = 0.7f
+
+    /** The credit's fade is at full strength from here down, behind the text. */
+    const val CREDIT_FADE_END = 0.45f
     val FoilPadding = 7.dp
     val StockInset = 5.dp
     val StockShape = RoundedCornerShape(10.dp)
@@ -119,7 +126,9 @@ private object Front {
  * face otherwise; with [reduceMotion] the two faces crossfade instead of turning.
  *
  * Like the table card, its text is artwork and ignores the system font scale, so that the lift can
- * scale the card as one piece. Only the visible face is composed, so TalkBack never reads the other.
+ * scale the card as one piece. From [ReadableCard.LARGE_TEXT_SCALE] on, each face is shown as scrolling text
+ * that follows the font scale instead. Only the visible face is composed, so TalkBack never reads
+ * the other.
  */
 @Composable
 fun BigCard(
@@ -134,13 +143,28 @@ fun BigCard(
     val shadow = Modifier.tableShadow(elevation, TableTokens.surface(darkTheme).cardShadow, BigCardShape)
     val card = Modifier.size(BigCardSize.Width, BigCardSize.Height)
 
+    // With large text asked for, each face is shown as text that follows the font scale instead.
+    val readable = largeText()
+
     @Composable
     fun Face(shownYear: Int?) {
-        if (shownYear == null) {
-            CardFront(athlete, sport)
-        } else {
-            val face = remember(athlete, sport, shownYear) { yearFace(athlete, sport, shownYear) }
-            YearFaceCard(athlete.name, shownYear, face, sport, athlete.birthDate != null)
+        when {
+            shownYear == null && readable -> {
+                ReadableFront(athlete, sport)
+            }
+
+            shownYear == null -> {
+                CardFront(athlete, sport)
+            }
+
+            else -> {
+                val face = remember(athlete, sport, shownYear) { yearFace(athlete, sport, shownYear) }
+                if (readable) {
+                    ReadableYear(athlete.name, shownYear, face, sport, athlete.birthDate != null)
+                } else {
+                    YearFaceCard(athlete.name, shownYear, face, sport, athlete.birthDate != null)
+                }
+            }
         }
     }
 
@@ -224,7 +248,8 @@ private fun PhotoPanel(
     ) {
         Text(
             text = initials(athlete.name),
-            modifier = Modifier.align(Alignment.Center),
+            // Decoration: the name is read from the card below it.
+            modifier = Modifier.align(Alignment.Center).clearAndSetSemantics {},
             style = bigCardText(44.dp, FontWeight.Black),
             color = CardColors.MintInk,
         )
@@ -254,8 +279,9 @@ private fun PhotoPanel(
 }
 
 /**
- * Author and licence, never cut short. The whole strip, at least 48dp tall, opens the photo's file
- * page, which also carries the licence text.
+ * Author and licence, never cut short, over a dark fade. The author opens the photo's file page;
+ * the licence opens its legal code when the photo has a licence link (CC BY and BY-SA ask for
+ * one). Each link is at least 48dp tall.
  */
 @Composable
 private fun Credit(
@@ -263,28 +289,54 @@ private fun Credit(
     modifier: Modifier = Modifier,
 ) {
     val uriHandler = LocalUriHandler.current
-    Box(
+    val style = bigCardText(6.4.dp)
+    val link =
+        Modifier
+            .heightIn(min = Front.TouchTarget)
+            .wrapContentHeight(Alignment.Bottom)
+            .padding(top = 10.dp, bottom = 3.dp)
+    Row(
         modifier =
             modifier
                 .fillMaxWidth()
-                .heightIn(min = Front.TouchTarget)
-                .clickable(
-                    onClickLabel = stringResource(R.string.card_photo_open),
-                    role = Role.Button,
-                ) { uriHandler.openSafely(photo.pageUrl) },
-        contentAlignment = Alignment.BottomStart,
+                .background(
+                    Brush.verticalGradient(
+                        0f to Color.Transparent,
+                        Front.CREDIT_FADE_END to Color.Black.copy(alpha = Front.CREDIT_SCRIM_ALPHA),
+                    ),
+                ).padding(horizontal = 6.dp),
+        verticalAlignment = Alignment.Bottom,
     ) {
         Text(
-            text = stringResource(R.string.card_photo_credit, photo.credit, photo.licence),
+            text = stringResource(R.string.card_photo_by, photo.credit),
             modifier =
                 Modifier
-                    .fillMaxWidth()
-                    .background(
-                        Brush.verticalGradient(
-                            listOf(Color.Transparent, Color.Black.copy(alpha = Front.CREDIT_SCRIM_ALPHA)),
-                        ),
-                    ).padding(start = 6.dp, top = 10.dp, end = 6.dp, bottom = 3.dp),
-            style = bigCardText(6.4.dp),
+                    .weight(1f, fill = false)
+                    .clickable(onClickLabel = stringResource(R.string.card_photo_open), role = Role.Button) {
+                        uriHandler.openSafely(photo.pageUrl)
+                    }.then(link),
+            style = style,
+            color = Color.White,
+        )
+        Text(
+            text = stringResource(R.string.card_photo_separator),
+            modifier = Modifier.padding(horizontal = 3.dp, vertical = 3.dp).clearAndSetSemantics {},
+            style = style,
+            color = Color.White,
+        )
+        val licenceUrl = photo.licenceUrl
+        Text(
+            text = photo.licence,
+            modifier =
+                if (licenceUrl == null) {
+                    Modifier.padding(vertical = 3.dp)
+                } else {
+                    Modifier
+                        .clickable(onClickLabel = stringResource(R.string.card_licence_open), role = Role.Button) {
+                            uriHandler.openSafely(licenceUrl)
+                        }.then(link)
+                },
+            style = if (licenceUrl == null) style else style.copy(textDecoration = TextDecoration.Underline),
             color = Color.White,
         )
     }
@@ -342,7 +394,8 @@ private fun CareerTotals(stats: List<Pair<StatKey, Int>>) {
         verticalAlignment = Alignment.Bottom,
     ) {
         stats.forEach { (key, value) ->
-            Column {
+            // Read as one: "682, APPS".
+            Column(Modifier.semantics(mergeDescendants = true) {}) {
                 Text(
                     text = value.toString(),
                     style = bigCardText(23.dp, FontWeight.Black),
@@ -411,7 +464,7 @@ private fun CurrentClub(athlete: Athlete) {
 }
 
 @Composable
-private fun currentLocale(): Locale = LocalConfiguration.current.locales[0]
+internal fun currentLocale(): Locale = LocalConfiguration.current.locales[0]
 
 /** "24 Jun 1987", "Jun 1987" or "1987", as precise as the date is. */
 internal fun formatDate(
@@ -431,7 +484,7 @@ internal fun formatDate(
 
 /** "Born 24 Jun 1987, Rosario · 169 cm", leaving out what is unknown. */
 @Composable
-private fun bornLine(athlete: Athlete): String? {
+internal fun bornLine(athlete: Athlete): String? {
     val date = athlete.birthDate?.let { formatDate(it, currentLocale()) }
     val place = athlete.birthPlace
     val born =
