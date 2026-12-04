@@ -15,6 +15,10 @@ import kotlinx.coroutines.sync.Semaphore
 import kotlinx.coroutines.sync.withPermit
 import kotlinx.coroutines.withContext
 
+/** The User-Agent every request to Wikimedia carries, the API's and the photos' (DATA_FORMAT.md section 8). */
+fun fanDeckUserAgent(versionName: String): String =
+    "FanDeck/$versionName (https://github.com/agent7jacob-7177/fandeck-android)"
+
 /**
  * HTTP GET wrapper for Wikimedia services (see docs/DATA_FORMAT.md section 8).
  *
@@ -92,7 +96,7 @@ class WikimediaClient(
     ): HttpResponse =
         httpClient.get(url) {
             params.forEach { (key, value) -> parameter(key, value) }
-            header(HttpHeaders.UserAgent, "FanDeck/$versionName (https://github.com/agent7jacob-7177/fandeck-android)")
+            header(HttpHeaders.UserAgent, fanDeckUserAgent(versionName))
         }
 
     /** Reads `Retry-After` as seconds: 5 when absent or not a number, capped at 30 and never negative. */

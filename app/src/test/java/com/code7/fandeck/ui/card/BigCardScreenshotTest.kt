@@ -10,6 +10,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalInspectionMode
@@ -26,10 +27,14 @@ import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performScrollTo
 import androidx.compose.ui.unit.dp
+import coil3.ImageLoader
 import coil3.annotation.ExperimentalCoilApi
 import coil3.asImage
+import coil3.compose.AsyncImagePainter
 import coil3.compose.AsyncImagePreviewHandler
 import coil3.compose.LocalAsyncImagePreviewHandler
+import coil3.request.ErrorResult
+import coil3.request.ImageRequest
 import com.code7.fandeck.data.model.Athlete
 import com.code7.fandeck.data.model.ContentIndex
 import com.code7.fandeck.data.model.PartialDate
@@ -130,7 +135,9 @@ class BigCardScreenshotTest {
                 }
             }
         composeTestRule.setContent {
-            CompositionLocalProvider(LocalUriHandler provides handler) { BigCard(messi, sport(messi), null) }
+            CompositionLocalProvider(LocalUriHandler provides handler) {
+                PhotoLoads { BigCard(messi, sport(messi), null) }
+            }
         }
         composeTestRule
             .onNode(hasText("Photo: Bryan Berlin") and hasClickAction())
@@ -144,11 +151,54 @@ class BigCardScreenshotTest {
         assertEquals(listOf(photo.pageUrl, checkNotNull(photo.licenceUrl)), opened)
     }
 
+    /** Over the initials (still loading, or the photo failed) the credit would credit nothing (task 291). */
+    @OptIn(ExperimentalCoilApi::class)
+    @Test
+    fun theCreditShowsOnlyOnceThePhotoHasLoaded() {
+        composeTestRule.setContent {
+            CompositionLocalProvider(
+                LocalInspectionMode provides true,
+                LocalAsyncImagePreviewHandler provides
+                    object : AsyncImagePreviewHandler {
+                        override suspend fun handle(
+                            imageLoader: ImageLoader,
+                            request: ImageRequest,
+                        ) = AsyncImagePainter.State.Error(
+                            null,
+                            ErrorResult(null, request, IllegalStateException("403")),
+                        )
+                    },
+            ) {
+                BigCard(messi, sport(messi), null)
+            }
+        }
+        composeTestRule.onNodeWithText("Photo: Bryan Berlin").assertDoesNotExist()
+        composeTestRule.onNodeWithText("CC BY-SA 4.0").assertDoesNotExist()
+    }
+
+    @Test
+    fun theCreditShowsWithTheLoadedPhoto() {
+        composeTestRule.setContent { PhotoLoads { BigCard(messi, sport(messi), null) } }
+        composeTestRule.onNodeWithText("Photo: Bryan Berlin").assertExists()
+    }
+
+    /** Coil's preview path: the photo "loads" at once from a drawn bitmap, with no network. */
+    @OptIn(ExperimentalCoilApi::class)
+    @Composable
+    private fun PhotoLoads(content: @Composable () -> Unit) {
+        val image = remember { testPhoto().asImage() }
+        CompositionLocalProvider(
+            LocalInspectionMode provides true,
+            LocalAsyncImagePreviewHandler provides AsyncImagePreviewHandler { image },
+            content = content,
+        )
+    }
+
     /** A licence with no link (a public domain mark, say) is plain text. */
     @Test
     fun aLicenceWithNoLinkIsNotALink() {
         val photo = checkNotNull(messi.photo).copy(licenceUrl = null)
-        composeTestRule.setContent { BigCard(messi.copy(photo = photo), sport(messi), null) }
+        composeTestRule.setContent { PhotoLoads { BigCard(messi.copy(photo = photo), sport(messi), null) } }
         composeTestRule.onNode(hasText("CC BY-SA 4.0") and hasClickAction()).assertDoesNotExist()
         composeTestRule.onNodeWithText("CC BY-SA 4.0").assertExists()
     }
@@ -172,7 +222,9 @@ class BigCardScreenshotTest {
                 override fun openUri(uri: String): Unit = throw IllegalArgumentException("no activity")
             }
         composeTestRule.setContent {
-            CompositionLocalProvider(LocalUriHandler provides handler) { BigCard(messi, sport(messi), null) }
+            CompositionLocalProvider(LocalUriHandler provides handler) {
+                PhotoLoads { BigCard(messi, sport(messi), null) }
+            }
         }
         composeTestRule.onAllNodes(hasClickAction()).onFirst().performClick()
         composeTestRule.onNodeWithText("club career").assertExists()

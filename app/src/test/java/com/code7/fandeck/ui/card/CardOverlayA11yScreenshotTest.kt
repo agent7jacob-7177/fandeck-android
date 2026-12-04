@@ -111,8 +111,9 @@ class CardOverlayA11yScreenshotTest {
             "Now · Inter Miami CF",
             "Tap a year",
             "CAREER",
-            "1987",
+            // Most recent year first (task 417), so TalkBack walks the rail as it is drawn.
             "2009",
+            "1987",
         )
     }
 

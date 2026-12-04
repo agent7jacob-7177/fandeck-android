@@ -25,6 +25,20 @@ class RailRowsTest {
 
     private fun pd(text: String) = PartialDate.parseOrNull(text)!!
 
+    /** Task 417: the rail runs from the most recent year back to the birth year. */
+    @Test
+    fun rowsRunFromTheMostRecentYearBack() {
+        val raw = readResource("fixtures/expected/athlete_Q615.json")
+        val athlete = json.decodeFromString(Athlete.serializer(), raw)
+
+        val years = railRows(TimelineBuilder.build(athlete)).map { it.year }
+
+        assertEquals(years.sortedDescending(), years)
+        assertEquals(years.distinct(), years)
+        assertEquals(1987, years.last())
+        assertEquals(RailRowType.BIRTH, railRows(TimelineBuilder.build(athlete)).last().type)
+    }
+
     @Test
     fun messi2009RailRows() =
         runTest {

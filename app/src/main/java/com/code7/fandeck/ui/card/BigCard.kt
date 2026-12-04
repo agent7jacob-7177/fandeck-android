@@ -28,6 +28,7 @@ import androidx.compose.runtime.derivedStateOf
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.BiasAlignment
 import androidx.compose.ui.Modifier
@@ -55,6 +56,7 @@ import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.TextUnit
 import androidx.compose.ui.unit.dp
 import coil3.compose.AsyncImage
+import coil3.compose.AsyncImagePainter
 import com.code7.fandeck.R
 import com.code7.fandeck.data.model.Athlete
 import com.code7.fandeck.data.model.PartialDate
@@ -254,14 +256,17 @@ private fun PhotoPanel(
             color = CardColors.MintInk,
         )
         athlete.photo?.let { photo ->
+            // The credit belongs to the photo: over the initials (loading, failed) it would credit nothing.
+            var loaded by remember(photo.url) { mutableStateOf(false) }
             AsyncImage(
                 model = photo.url,
                 contentDescription = stringResource(R.string.card_photo_description, athlete.name),
                 modifier = Modifier.fillMaxSize(),
                 alignment = Front.PhotoAlignment,
                 contentScale = ContentScale.Crop,
+                onState = { loaded = it is AsyncImagePainter.State.Success },
             )
-            Credit(photo, Modifier.align(Alignment.BottomStart))
+            if (loaded) Credit(photo, Modifier.align(Alignment.BottomStart))
         }
         if (sportName != null) {
             Text(

@@ -10,6 +10,7 @@ import androidx.compose.animation.core.tween
 import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
+import androidx.compose.foundation.interaction.DragInteraction
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.BoxWithConstraints
@@ -22,8 +23,6 @@ import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
-import androidx.compose.foundation.relocation.BringIntoViewRequester
-import androidx.compose.foundation.relocation.bringIntoViewRequester
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.selection.selectable
 import androidx.compose.foundation.selection.selectableGroup
@@ -36,7 +35,11 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.key
+import androidx.compose.runtime.mutableStateMapOf
+import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
+import androidx.compose.runtime.snapshotFlow
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
@@ -51,6 +54,8 @@ import androidx.compose.ui.graphics.CompositingStrategy
 import androidx.compose.ui.graphics.drawscope.scale
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.graphics.vector.PathParser
+import androidx.compose.ui.layout.onPlaced
+import androidx.compose.ui.layout.positionInParent
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
@@ -77,6 +82,8 @@ import com.code7.fandeck.domain.RailRowType
 import com.code7.fandeck.ui.theme.FanDeckTheme
 import com.code7.fandeck.ui.theme.TableTokens
 import com.code7.fandeck.ui.theme.rememberReduceMotion
+import kotlinx.coroutines.flow.first
+import kotlin.math.roundToInt
 
 private val LineX = 37.dp
 
@@ -126,6 +133,24 @@ fun CareerRail(
     startDelayMillis: Int = 0,
 ) {
     val reduceMotion = rememberReduceMotion()
+    val scroll = rememberScrollState()
+    // A rail that opens on a selected year (the overlay keeps the year on reopening) keeps that
+    // row at the top, not half a row below a clipped one (newer years are above it), while rows
+    // above it settle, until the reader drags the rail or picks another year.
+    val openingYear = remember { selectedYear }
+    var followOpeningYear by remember { mutableStateOf(openingYear != null) }
+    if (selectedYear != openingYear) followOpeningYear = false
+    LaunchedEffect(scroll) {
+        scroll.interactionSource.interactions.first { it is DragInteraction.Start }
+        followOpeningYear = false
+    }
+    // Where each row sits in the rail. The scroll is re-applied as the rail's height settles, and
+    // when the rail cannot scroll that far (an early year) it stops on a row's top edge instead.
+    val rowTops = remember { mutableStateMapOf<Int, Int>() }
+    LaunchedEffect(scroll) {
+        snapshotFlow { if (followOpeningYear) openingScroll(rowTops, openingYear, scroll.maxValue) else null }
+            .collect { target -> if (target != null && scroll.value != target) scroll.scrollTo(target) }
+    }
     FanDeckTheme(darkTheme = true) {
         BoxWithConstraints(modifier = modifier.fadeOutBottom()) {
             // Room to scroll the last row up out of the faded area.
@@ -137,7 +162,7 @@ fun CareerRail(
                     color = MaterialTheme.colorScheme.primary,
                     style = sansStyle(TitleSize).copy(letterSpacing = 0.16.em),
                 )
-                Column(modifier = Modifier.verticalScroll(rememberScrollState())) {
+                Column(modifier = Modifier.verticalScroll(scroll)) {
                     // The year column grows with the font scale, and the line moves with it.
                     val yearWidth = YearWidth * LocalDensity.current.fontScale.coerceAtLeast(1f)
                     Column(modifier = Modifier.fillMaxWidth().railLine(yearWidth).selectableGroup()) {
@@ -145,6 +170,11 @@ fun CareerRail(
                             key(row.year) {
                                 RailItem(
                                     row = row,
+                                    modifier =
+                                        Modifier.onPlaced {
+                                            rowTops[row.year] =
+                                                it.positionInParent().y.roundToInt()
+                                        },
                                     yearWidth = yearWidth,
                                     selected = row.year == selectedYear,
                                     onClick = { onSelectYear(row.year) },
@@ -161,9 +191,23 @@ fun CareerRail(
     }
 }
 
+/**
+ * The scroll that puts [year]'s row at the top of the rail, or, when the rail cannot scroll that
+ * far ([maxScroll]), the last row top before it, so the top row is never cut in half.
+ */
+internal fun openingScroll(
+    rowTops: Map<Int, Int>,
+    year: Int?,
+    maxScroll: Int,
+): Int? {
+    val top = year?.let(rowTops::get)
+    return top?.let { rowTops.values.filter { it <= minOf(top, maxScroll) }.maxOrNull() ?: 0 }
+}
+
 @Composable
 private fun RailItem(
     row: RailRow,
+    modifier: Modifier,
     yearWidth: Dp,
     selected: Boolean,
     onClick: () -> Unit,
@@ -191,13 +235,12 @@ private fun RailItem(
 
     Row(
         modifier =
-            Modifier
+            modifier
                 .fillMaxWidth()
                 .graphicsLayer {
                     alpha = entrance.value
                     translationX = (1f - entrance.value) * 24.dp.toPx()
-                }.scrolledToIfSelected(selected)
-                .clip(RowShape)
+                }.clip(RowShape)
                 .background(pill)
                 .selectable(selected = selected, role = Role.Tab, onClick = onClick)
                 .heightIn(min = 48.dp)
@@ -228,14 +271,6 @@ private fun RailItem(
             }
         }
     }
-}
-
-/** A rail that opens on a selected year scrolls to that row (the overlay keeps the year on reopening). */
-@Composable
-private fun Modifier.scrolledToIfSelected(selected: Boolean): Modifier {
-    val requester = remember { BringIntoViewRequester() }
-    LaunchedEffect(Unit) { if (selected) requester.bringIntoView() }
-    return bringIntoViewRequester(requester)
 }
 
 @Composable
