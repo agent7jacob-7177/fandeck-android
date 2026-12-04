@@ -7,6 +7,7 @@ import androidx.compose.ui.test.SemanticsMatcher
 import androidx.compose.ui.test.assertIsDisplayed
 import androidx.compose.ui.test.hasClickAction
 import androidx.compose.ui.test.hasContentDescription
+import androidx.compose.ui.test.junit4.StateRestorationTester
 import androidx.compose.ui.test.junit4.v2.createComposeRule
 import androidx.compose.ui.test.onAllNodesWithText
 import androidx.compose.ui.test.onNodeWithContentDescription
@@ -143,6 +144,38 @@ class TableScreenTest {
         assertEquals(1, dismissed)
     }
 
+    /**
+     * Back from search the table is composed again from its saved state: the deal lies at rest
+     * at once, with its tip, instead of flying from the deck again (agent07, T17 review).
+     */
+    @Test
+    fun `coming back to the table does not deal the cards again`() {
+        val tip = "Tap to pick up · hold to pin · deck deals again"
+        composeTestRule.mainClock.autoAdvance = false
+        val restoration = StateRestorationTester(composeTestRule)
+        restoration.setContent {
+            FanDeckTheme(darkTheme = true) {
+                TableContent(
+                    state = dealt(notice = TableNotice.TIP),
+                    onSearch = {},
+                    onDealAgain = {},
+                    onCardClick = {},
+                    onDismissNotice = {},
+                    reduceMotion = false,
+                )
+            }
+        }
+        composeTestRule.mainClock.advanceTimeBy(FRAME)
+        // A fresh deal: the tip waits for the cards to land.
+        composeTestRule.onAllNodesWithText(tip).assertCountEquals(0)
+        composeTestRule.mainClock.advanceTimeBy(5_000L)
+        composeTestRule.onNodeWithText(tip).assertExists()
+
+        restoration.emulateSavedInstanceStateRestore()
+        composeTestRule.mainClock.advanceTimeBy(FRAME)
+        composeTestRule.onNodeWithText(tip).assertExists()
+    }
+
     @Test
     fun `the tip shows for a returning user and hides on tap`() {
         show(dealt(notice = TableNotice.TIP))
@@ -165,4 +198,8 @@ class TableScreenTest {
 
     private fun androidx.compose.ui.test.SemanticsNodeInteractionCollection.assertCountEquals(n: Int) =
         assertEquals(n, fetchSemanticsNodes().size)
+
+    private companion object {
+        const val FRAME = 16L
+    }
 }

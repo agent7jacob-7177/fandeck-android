@@ -4,6 +4,7 @@ import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.code7.fandeck.data.athlete.AthleteRepository
 import com.code7.fandeck.data.content.ContentRepository
+import com.code7.fandeck.data.model.Athlete
 import com.code7.fandeck.data.wikidata.SearchHit
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.delay
@@ -23,9 +24,11 @@ data class SearchUiState(
 
         data object Loading : Status
 
+        /** [athletes] are the featured hits' pack athletes, so their cards match the table's. */
         data class Results(
             val hits: List<SearchHit>,
             val featuredIds: Set<String> = emptySet(),
+            val athletes: Map<String, Athlete> = emptyMap(),
         ) : Status
 
         data object Empty : Status
@@ -91,7 +94,16 @@ class SearchViewModel(
                                 if (filtered.isEmpty()) {
                                     SearchUiState.Status.Empty
                                 } else {
-                                    SearchUiState.Status.Results(filtered, featuredIds)
+                                    val athletes =
+                                        content
+                                            ?.packs
+                                            ?.value
+                                            ?.values
+                                            ?.flatMap { it.athletes }
+                                            ?.filter { it.id in featuredIds }
+                                            ?.associateBy { it.id }
+                                            .orEmpty()
+                                    SearchUiState.Status.Results(filtered, featuredIds, athletes)
                                 }
                             finalStatus
                         },

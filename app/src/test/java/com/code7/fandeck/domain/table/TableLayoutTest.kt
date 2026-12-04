@@ -68,8 +68,8 @@ class TableLayoutTest {
         val result = layoutTable(1, WIDTH, HEIGHT, seed = 0L)
         assertEquals(1, result.size)
         assertEquals(0, result[0].index)
-        // Single card should be in column 0, row 0
-        assertEquals(0, result[0].column)
+        // A lone card lies in the middle of the first row.
+        assertEquals(1, result[0].column)
         assertEquals(0, result[0].row)
     }
 
@@ -332,5 +332,50 @@ class TableLayoutTest {
         for (seed in 0L until 50L) {
             layoutTable(10, 360f, 800f, seed = seed).filter { it.row == 0 }.forEach { assertTrue(it.y >= 56f) }
         }
+    }
+
+    // -------------------------------------------------------------------
+    // Even rows (agent07, T11 review): no lone card on the last row
+    // -------------------------------------------------------------------
+
+    private fun rowCounts(
+        count: Int,
+        tablet: Boolean = false,
+    ): List<Int> =
+        layoutTable(count, WIDTH, HEIGHT, seed = 1L, config = LayoutConfig(tablet))
+            .groupingBy { it.row }
+            .eachCount()
+            .toSortedMap()
+            .values
+            .toList()
+
+    @Test
+    fun rowsFillAsEvenlyAsTheyCan() {
+        assertEquals(listOf(3, 3, 2, 2), rowCounts(10))
+        assertEquals(listOf(3, 3, 3, 2), rowCounts(11))
+        assertEquals(listOf(3, 3, 3), rowCounts(9))
+        assertEquals(listOf(4, 4, 4, 4), rowCounts(16, tablet = true))
+        assertEquals(listOf(4, 3, 3), rowCounts(10, tablet = true))
+    }
+
+    @Test
+    fun aRowThatIsNotFullLeavesItsGapInTheMiddle() {
+        // As in main.html screen 1: rows three and four hold the outer columns.
+        assertEquals(
+            listOf(0 to 0, 1 to 0, 2 to 0, 0 to 1, 1 to 1, 2 to 1, 0 to 2, 2 to 2, 0 to 3, 2 to 3),
+            evenSlots(10, 3),
+        )
+        assertEquals(listOf(0 to 0, 3 to 0), evenSlots(2, 4))
+        assertEquals(emptyList<Pair<Int, Int>>(), evenSlots(0, 3))
+    }
+
+    @Test
+    fun cardsFillTheEvenSlotsThatPinnedCardsLeave() {
+        // The pinned card takes the middle of row 2, which the even layout leaves free.
+        val placements = layoutTable(10, WIDTH, HEIGHT, seed = 1L, pinnedSlots = mapOf(3 to (1 to 2)))
+        val slots = placements.map { it.column to it.row }
+        assertEquals(slots.size, slots.toSet().size)
+        assertEquals(1 to 2, placements.single { it.index == 3 }.let { it.column to it.row })
+        assertTrue(placements.all { it.row <= 3 })
     }
 }

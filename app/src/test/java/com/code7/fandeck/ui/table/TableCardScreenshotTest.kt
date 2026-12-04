@@ -89,11 +89,14 @@ class TableCardScreenshotTest {
         }
 
     @Test
-    fun descriptionListsPinnedAndWildcard() {
+    fun descriptionListsPinnedWildcardAndBadge() {
         composeTestRule.setContent {
             TableCard(noPhoto, WIDTH, pinned = true, wildcard = true, badge = "+2 goals")
         }
-        composeTestRule.onNodeWithContentDescription("Sunil Chhetri, forward, India, pinned, wildcard").assertExists()
+        composeTestRule
+            .onNodeWithContentDescription(
+                "Sunil Chhetri, forward, India, pinned, wildcard, +2 goals",
+            ).assertExists()
     }
 
     @Test

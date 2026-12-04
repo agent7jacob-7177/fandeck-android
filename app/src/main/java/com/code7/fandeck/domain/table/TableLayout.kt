@@ -94,7 +94,10 @@ private fun computeCardHeight(
     return usableHeight / (cardsPerColumn * L.OVERLAP_MARGIN)
 }
 
-/** Build the column-row grid and assign card indices. */
+/**
+ * Build the column-row grid and assign card indices. Pinned cards take their slots; the others
+ * fill the [evenSlots] left over, in deal order.
+ */
 private fun buildGrid(
     count: Int,
     columnCount: Int,
@@ -112,52 +115,52 @@ private fun buildGrid(
         }
     }
 
-    // Fill remaining cards into the grid in round-robin fashion
-    val nextRow = mutableMapOf<Int, Int>()
-    for (col in 0 until columnCount) {
-        nextRow[col] = 0
-    }
-
-    var cardIdx = 0
-    while (cardIdx < count) {
-        if (cardIdx in pinnedSlots.keys) {
-            cardIdx++
-            continue
+    // Never share a slot with a pinned card (agent07 review fix). The even slots left over always
+    // number at least the unpinned cards; rows below them are only a safety net.
+    val placed = grid.values.flatten().toSet()
+    val rows = (count + columnCount - 1) / columnCount
+    val below =
+        generateSequence(rows) { it + 1 }.flatMap { row ->
+            (0 until columnCount).asSequence().map { col -> col to row }
         }
-        val targetCol = findLeastLoadedColumn(grid, nextRow, columnCount)
-        var row = nextRow.getValue(targetCol)
-        // Never share a slot with a pinned card (agent07 review fix).
-        while (grid.containsKey(targetCol to row)) row++
-        grid.getOrPut(targetCol to row) { mutableListOf() }.add(cardIdx)
-        nextRow[targetCol] = row + 1
-        cardIdx++
+    val free = (evenSlots(count, columnCount).asSequence() + below).filter { it !in grid }.iterator()
+    for (cardIdx in 0 until count) {
+        if (cardIdx !in placed) grid.getOrPut(free.next()) { mutableListOf() }.add(cardIdx)
     }
 
     return grid
 }
 
-/** Find the column with the fewest assigned cards. */
-@Suppress("UNUSED_PARAMETER")
-private fun findLeastLoadedColumn(
-    grid: MutableMap<Pair<Int, Int>, MutableList<Int>>,
-    nextRow: MutableMap<Int, Int>,
+/**
+ * [count] slots filled row by row, as evenly as the rows allow, as in `main.html` screen 1: ten
+ * cards on three columns lie 3, 3, 2, 2, never 3, 3, 3 and a lone card. A row that is not full
+ * spreads its cards across the table (two of three take the outer columns), which leaves its gap
+ * in the middle, where a card put down from the overlay lands.
+ */
+internal fun evenSlots(
+    count: Int,
     columnCount: Int,
-): Int {
-    val counts = IntArray(columnCount)
-    for ((slot, indices) in grid) {
-        val col = slot.first
-        counts[col] += indices.size
+): List<Pair<Int, Int>> {
+    if (count <= 0) return emptyList()
+    val rows = (count + columnCount - 1) / columnCount
+    val base = count / rows
+    val extra = count % rows
+    return (0 until rows).flatMap { row ->
+        val inRow = base + if (row < extra) 1 else 0
+        spread(inRow, columnCount).map { col -> col to row }
     }
-    var minCol = 0
-    var minCount = counts[0]
-    for (col in 1 until columnCount) {
-        if (counts[col] < minCount) {
-            minCount = counts[col]
-            minCol = col
-        }
-    }
-    return minCol
 }
+
+/** [k] columns of [columnCount], spread from the left edge to the right one; a single card sits in the middle. */
+private fun spread(
+    k: Int,
+    columnCount: Int,
+): List<Int> =
+    when {
+        k >= columnCount -> (0 until columnCount).toList()
+        k == 1 -> listOf((columnCount - 1) / 2)
+        else -> (0 until k).map { j -> kotlin.math.round(j * (columnCount - 1) / (k - 1f)).toInt() }
+    }
 
 /** Generate [CardPlacement] objects with jitter and rotation. */
 private fun generatePlacements(

@@ -20,9 +20,11 @@ import androidx.compose.ui.test.assertHeightIsAtLeast
 import androidx.compose.ui.test.hasClickAction
 import androidx.compose.ui.test.hasText
 import androidx.compose.ui.test.junit4.v2.createComposeRule
+import androidx.compose.ui.test.onFirst
 import androidx.compose.ui.test.onNodeWithTag
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
+import androidx.compose.ui.test.performScrollTo
 import androidx.compose.ui.unit.dp
 import coil3.annotation.ExperimentalCoilApi
 import coil3.asImage
@@ -33,6 +35,7 @@ import com.code7.fandeck.data.model.ContentIndex
 import com.code7.fandeck.data.model.PartialDate
 import com.code7.fandeck.data.model.TeamKind
 import com.code7.fandeck.data.model.TeamSpell
+import com.code7.fandeck.domain.yearFace
 import com.code7.fandeck.ui.theme.FanDeckTheme
 import com.code7.fandeck.ui.theme.TableTokens
 import com.code7.fandeck.ui.theme.tableGradient
@@ -118,7 +121,7 @@ class BigCardScreenshotTest {
     }
 
     @Test
-    fun creditShowsAuthorAndLicenceAndOpensTheFilePage() {
+    fun creditOpensTheFilePageAndTheLicence() {
         val opened = mutableListOf<String>()
         val handler =
             object : UriHandler {
@@ -130,10 +133,36 @@ class BigCardScreenshotTest {
             CompositionLocalProvider(LocalUriHandler provides handler) { BigCard(messi, sport(messi), null) }
         }
         composeTestRule
-            .onNode(hasText("Photo: Bryan Berlin · CC BY-SA 4.0") and hasClickAction())
+            .onNode(hasText("Photo: Bryan Berlin") and hasClickAction())
             .assertHeightIsAtLeast(48.dp)
             .performClick()
-        assertEquals(listOf(checkNotNull(messi.photo).pageUrl), opened)
+        composeTestRule
+            .onNode(hasText("CC BY-SA 4.0") and hasClickAction())
+            .assertHeightIsAtLeast(48.dp)
+            .performClick()
+        val photo = checkNotNull(messi.photo)
+        assertEquals(listOf(photo.pageUrl, checkNotNull(photo.licenceUrl)), opened)
+    }
+
+    /** A licence with no link (a public domain mark, say) is plain text. */
+    @Test
+    fun aLicenceWithNoLinkIsNotALink() {
+        val photo = checkNotNull(messi.photo).copy(licenceUrl = null)
+        composeTestRule.setContent { BigCard(messi.copy(photo = photo), sport(messi), null) }
+        composeTestRule.onNode(hasText("CC BY-SA 4.0") and hasClickAction()).assertDoesNotExist()
+        composeTestRule.onNodeWithText("CC BY-SA 4.0").assertExists()
+    }
+
+    @Test
+    fun moreAwardsShowsThemAllAndBack() {
+        composeTestRule.setContent { BigCard(messi, sport(messi), 2009, reduceMotion = true) }
+        composeTestRule.onNodeWithText("Show fewer").assertDoesNotExist()
+        composeTestRule.onNodeWithText("+5 more").performClick()
+        val face = yearFace(messi, sport(messi), 2009)
+        face.awards.forEach { composeTestRule.onNodeWithText(it.name, useUnmergedTree = true).assertExists() }
+        // Ten awards fill the card: the list scrolls to "Show fewer".
+        composeTestRule.onNodeWithText("Show fewer").performScrollTo().performClick()
+        composeTestRule.onNodeWithText("+5 more").assertExists()
     }
 
     @Test
@@ -145,7 +174,7 @@ class BigCardScreenshotTest {
         composeTestRule.setContent {
             CompositionLocalProvider(LocalUriHandler provides handler) { BigCard(messi, sport(messi), null) }
         }
-        composeTestRule.onNode(hasClickAction()).performClick()
+        composeTestRule.onAllNodes(hasClickAction()).onFirst().performClick()
         composeTestRule.onNodeWithText("club career").assertExists()
     }
 

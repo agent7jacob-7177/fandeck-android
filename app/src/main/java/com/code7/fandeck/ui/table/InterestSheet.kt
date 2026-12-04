@@ -13,6 +13,7 @@ import androidx.compose.foundation.gestures.detectTapGestures
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxHeight
@@ -86,16 +87,18 @@ private object InterestCounts {
 }
 
 /**
- * The strongest interests (as many as the sheet draws), heaviest first. A sport is stored by id, so [sportName]
+ * The strongest interests (as many as the sheet draws), heaviest first. Sports are left out unless
+ * [withSports] (a catalogue of one sport says nothing by them). A sport is stored by id, so [sportName]
  * gives its name; other keys are already names. Labels start with a capital.
  */
 fun interestRows(
     weights: List<Interest>,
+    withSports: Boolean = true,
     sportName: (String) -> String?,
 ): List<InterestRow> {
     val strongest =
         weights
-            .filter { it.weight > 0.0 }
+            .filter { it.weight > 0.0 && (withSports || it.kind != InterestKind.SPORT) }
             .sortedWith(compareByDescending<Interest> { it.weight }.thenBy { it.kind }.thenBy { it.key })
             .take(InterestCounts.SHEET_ROWS)
     val top = strongest.firstOrNull()?.weight ?: return emptyList()
@@ -110,7 +113,7 @@ fun interestRows(
 }
 
 /** Sizes and timings of the banner and the sheet (`main.html` screens 10 and 11). */
-private object InterestSpec {
+internal object InterestSpec {
     const val BANNER_FILL_DARK = 0.82f
     const val BANNER_FILL_LIGHT = 0.88f
     const val BANNER_LINE = 0.3f
@@ -155,6 +158,8 @@ fun DealtForYouBanner(
             .border(1.dp, colors.tertiary.copy(alpha = InterestSpec.BANNER_LINE), shape)
             // A tap on the banner must not pick up a card under it.
             .pointerInput(Unit) { detectTapGestures {} }
+            // TalkBack reads the title, wildcards and chips as one line; "Why these?" stays its own button.
+            .semantics(mergeDescendants = true) {}
             .padding(start = 12.dp, end = 4.dp, bottom = 9.dp),
     ) {
         Row(verticalAlignment = Alignment.CenterVertically) {
@@ -185,10 +190,12 @@ fun DealtForYouBanner(
                 )
             }
         }
-        Row(horizontalArrangement = Arrangement.spacedBy(5.dp)) {
-            rows.take(InterestCounts.BANNER_CHIPS).forEach {
-                Chip(it.label, wildcard = false, modifier = Modifier.weight(1f, fill = false))
-            }
+        // Chips that do not fit on one line (long names, large text) go on to the next.
+        FlowRow(
+            horizontalArrangement = Arrangement.spacedBy(5.dp),
+            verticalArrangement = Arrangement.spacedBy(4.dp),
+        ) {
+            rows.take(InterestCounts.BANNER_CHIPS).forEach { Chip(it.label, wildcard = false) }
         }
     }
 }
@@ -310,7 +317,12 @@ private fun InterestSheet(
         )
         state.rows.forEachIndexed { index, row -> WeightBar(row, index, reduceMotion) }
         Mix(state.forYou, state.wildcards)
-        Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween) {
+        // Large text puts Done under Reset rather than squeezing it.
+        FlowRow(
+            Modifier.fillMaxWidth(),
+            horizontalArrangement = Arrangement.SpaceBetween,
+            verticalArrangement = Arrangement.spacedBy(8.dp),
+        ) {
             OutlinedButton(
                 onClick = onReset,
                 modifier = Modifier.heightIn(min = InterestSpec.Touch),
@@ -322,7 +334,6 @@ private fun InterestSheet(
                     color = colors.onSurface,
                 )
             }
-            Spacer(Modifier.width(10.dp))
             Button(onClick = onDone, modifier = Modifier.heightIn(min = InterestSpec.Touch)) {
                 Text(stringResource(R.string.interest_sheet_done), style = InterestText.Button)
             }
@@ -352,8 +363,11 @@ private fun WeightBar(
             },
         )
     val percent = stringResource(R.string.interest_share, (row.share * InterestSpec.PERCENT).roundToInt())
+    // One stop for TalkBack: "Forward, position, 92%". A merged row would carry the bar's
+    // percentage as its content description, which TalkBack reads instead of the label.
+    val description = stringResource(R.string.interest_row_description, row.label, kind, percent)
     Row(
-        Modifier.fillMaxWidth().padding(vertical = 4.5.dp).semantics(mergeDescendants = true) {},
+        Modifier.fillMaxWidth().padding(vertical = 4.5.dp).clearAndSetSemantics { contentDescription = description },
         horizontalArrangement = Arrangement.spacedBy(10.dp),
         verticalAlignment = Alignment.CenterVertically,
     ) {
@@ -367,14 +381,13 @@ private fun WeightBar(
             )
             Text(kind, style = InterestText.Kind, color = colors.onSurfaceVariant)
         }
-        // The bar says nothing by itself; TalkBack reads its share as a percentage.
+        // The bar says nothing by itself; the row's description reads its share as a percentage.
         Box(
             Modifier
                 .weight(1f)
                 .height(InterestSpec.BarHeight)
                 .clip(CircleShape)
-                .background(colors.onSurface.copy(alpha = InterestSpec.TRACK_ALPHA))
-                .semantics { contentDescription = percent },
+                .background(colors.onSurface.copy(alpha = InterestSpec.TRACK_ALPHA)),
         ) {
             Box(
                 Modifier
@@ -395,10 +408,11 @@ private fun Mix(
     forYou: Int,
     wildcards: Int,
 ) {
-    Row(
+    FlowRow(
         Modifier.padding(top = 14.dp, bottom = 16.dp).semantics(mergeDescendants = true) {},
         horizontalArrangement = Arrangement.spacedBy(8.dp),
-        verticalAlignment = Alignment.CenterVertically,
+        verticalArrangement = Arrangement.spacedBy(6.dp),
+        itemVerticalAlignment = Alignment.CenterVertically,
     ) {
         Text(
             stringResource(R.string.interest_mix_label),

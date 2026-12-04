@@ -2,8 +2,11 @@
 <resources>
   <!-- The big card, front and year face. -->
   <string name="card_photo_description">Photo of %1$s</string>
-  <string name="card_photo_credit">Photo: %1$s · %2$s</string>
+  <string name="card_photo_by">Photo: %1$s</string>
+  <!-- Between the photo's author and its licence. -->
+  <string name="card_photo_separator">·</string>
   <string name="card_photo_open">Open the photo\'s file page</string>
+  <string name="card_licence_open">Open the licence</string>
   <!-- Separator between positions and countries, and between the born line's parts. -->
   <string name="card_join">%1$s · %2$s</string>
   <string name="card_born_date">Born %1$s</string>
@@ -21,4 +24,9 @@
   <string name="card_stat_inline">%1$d %2$s</string>
   <string name="card_awards_in">Awards in %1$d</string>
   <string name="card_awards_more">+%1$d more</string>
+  <string name="card_awards_fewer">Show fewer</string>
+  <string name="card_awards_more_action">Show all awards</string>
+  <!-- Large text: "Awards in 2009: 10". -->
+  <string name="card_awards_count">%1$s: %2$d</string>
+  <string name="card_club_career_totals">Club career: %1$s</string>
 </resources>

@@ -11,6 +11,11 @@
   <string name="pin_sheet_unpin">Unpin card</string>
   <string name="pin_sheet_close">Close pin sheet</string>
   <string name="pin_sheet_denied">Alerts stay off because FanDeck may not send notifications. You can still pin the card, and allow notifications in system settings.</string>
+  <!-- Alerts can't be sent: the sheet says why and links to the system's notification settings. -->
+  <string name="pin_sheet_blocked_app">Notifications are off for FanDeck in system settings, so alerts can\'t be sent.</string>
+  <string name="pin_sheet_blocked_channel">Pinned cards notifications are off in system settings, so alerts can\'t be sent.</string>
+  <string name="pin_sheet_blocked_permission">FanDeck may no longer send notifications, so alerts are off until you allow them in system settings.</string>
+  <string name="pin_sheet_open_settings">Open notification settings</string>
   <string name="pin_sheet_full">You can pin up to %1$d cards. Unpin one first.</string>
   <!-- The overlay's pin button on a pinned card, and the hold action on a table card. -->
   <string name="pin_options">Pin options</string>

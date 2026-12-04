@@ -3,6 +3,9 @@ package com.code7.fandeck.ui.table
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertTrue
 import org.junit.Test
+import kotlin.math.abs
+import kotlin.math.cos
+import kotlin.math.sin
 
 class TableGeometryTest {
     private val phone = TableArea(width = 411f, height = 891f, tablet = false)
@@ -134,5 +137,34 @@ class TableGeometryTest {
         assertEquals(0f, LandingKeyframes.glow(0f), 1e-4f)
         assertEquals(1f, LandingKeyframes.glow(0.3f), 1e-4f)
         assertEquals(0.45f, LandingKeyframes.glow(1f), 1e-4f)
+    }
+
+    @Test
+    fun `tilted cards stay inside the side edges`() {
+        // The CI emulator's width, and a wide phone where cards fill their columns.
+        listOf(TableArea(320f, 568f, tablet = false), phone, TableArea(360f, 700f, tablet = false)).forEach { area ->
+            (0L until 40L).forEach { seed ->
+                val width = TableGeometry.cardWidth(10, area)
+                val height = width * TableSpec.CARD_ASPECT
+                TableGeometry.boxes(TableSamples.cards(), seed, area, emptyMap()).forEach { box ->
+                    val angle = Math.toRadians(box.rotation.toDouble())
+                    val half = width / 2 * cos(angle) + height / 2 * abs(sin(angle))
+                    val center = box.x + width / 2
+                    assertTrue("seed $seed: $box", center - half >= -EDGE && center + half <= area.width + EDGE)
+                }
+            }
+        }
+    }
+
+    @Test
+    fun `cards stop growing on tablets`() {
+        val big = TableArea(width = 1280f, height = 1800f, tablet = true)
+        assertEquals(TableSpec.MAX_CARD_WIDTH, TableGeometry.cardWidth(16, big), 1e-3f)
+        // A table narrower than a tilted card keeps it centred.
+        assertEquals(0f, TableGeometry.insideEdges(30f, 8f, 100f, TableArea(100f, 400f, tablet = false)), 1e-3f)
+    }
+
+    private companion object {
+        const val EDGE = 0.01
     }
 }

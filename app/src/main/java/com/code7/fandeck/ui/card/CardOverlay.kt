@@ -18,6 +18,7 @@ import androidx.compose.foundation.gestures.detectTapGestures
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.BoxWithConstraints
+import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.WindowInsets
@@ -26,6 +27,7 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.offset
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.sizeIn
 import androidx.compose.foundation.layout.systemBars
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.layout.windowInsetsPadding
@@ -69,6 +71,7 @@ import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.Dp
+import androidx.compose.ui.unit.DpOffset
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.compose.ui.util.lerp
@@ -144,13 +147,26 @@ internal object OverlaySpec {
     val NoteTop = 398.dp
     const val NOTE_FADE_MILLIS = 500
 
-    // Table blur and scrim (`.blurhold`, `.scrim`): in at .2s over .6s; out at 1.5s over .7s.
+    // Large text (see ReadableCard.LARGE_TEXT_SCALE): the card rests on top, the rail below it across the screen.
+    val StackTop = 60.dp
+    val StackGap = 8.dp
+    val StackUnder = 68.dp
+
+    // Table blur and scrim (`.blurhold`, `.scrim`): in at .2s over .6s. The mockup clears them at
+    // 1.5s over .7s, so the table could not be used for 2.2s after a close (agent07, T12 review);
+    // they clear from the moment the card lands (70% of the drop) over .5s, usable after 1.55s.
     val Blur = 6.dp
-    const val SCRIM_ALPHA = 0.62f
     const val DIM_DELAY_MILLIS = 200
     const val DIM_MILLIS = 600
-    const val UNDIM_DELAY_MILLIS = 1500L
-    const val UNDIM_MILLIS = 700
+    const val UNDIM_DELAY_MILLIS = 1050L
+    const val UNDIM_MILLIS = 500
+
+    /**
+     * The scrim is the felt's edge colour (`TableTokens.FeltEdge`). The mockup's 62% leaves the
+     * rail's grey text at 3.1:1 where the rail lies over a blurred white card or the linen; at 75%
+     * every rail colour reads at 4.8:1 or more over white (T18 contrast pass, `ContrastTest`).
+     */
+    const val SCRIM_ALPHA = 0.75f
     const val FADE_MILLIS = 300
 
     // `.drop`: 1.5s; the card reaches its spot at 70% and fades out by 82%.
@@ -164,8 +180,9 @@ internal object OverlaySpec {
     val RestElevation = 22.dp
     val LandElevation = 4.dp
 
-    /** TalkBack reads the bar, the card, the rail, then "Back to today". */
+    /** TalkBack reads the bar, the card, the "Tap a year" note, the rail, then "Back to today". */
     const val BACK_ORDER = 3f
+    const val NOTE_ORDER = 1.5f
 
     // `.toast.t7`.
     const val TOAST_DELAY_MILLIS = 400L
@@ -191,11 +208,58 @@ internal data class Pose(
     ) = Pose(lerp(x, other.x, t), lerp(y, other.y, t), lerp(scale, other.scale, t), lerp(rotation, other.rotation, t))
 }
 
-/** The card's poses in an area of [width] × [height] px. */
+/**
+ * Where the resting card (its top left corner), the note or "Back to today" under it, and the
+ * rail go: side by side as in the mockup, or, for large text, stacked: the card on top in the
+ * middle and the rail across the screen under it, where its text has room to grow.
+ */
+internal class RestLayout(
+    val card: DpOffset,
+    val note: DpOffset,
+    val back: DpOffset,
+    val rail: PaddingValues,
+)
+
+internal fun restLayout(
+    width: Dp,
+    stacked: Boolean,
+): RestLayout {
+    if (!stacked) {
+        return RestLayout(
+            card = DpOffset(OverlaySpec.RestLeft, OverlaySpec.RestTop),
+            note = DpOffset(OverlaySpec.RestLeft, OverlaySpec.NoteTop),
+            back = DpOffset(OverlaySpec.BackLeft, OverlaySpec.BackTop),
+            rail =
+                PaddingValues(
+                    OverlaySpec.RailStart,
+                    OverlaySpec.RailTop,
+                    OverlaySpec.RailEnd,
+                    OverlaySpec.RailBottom,
+                ),
+        )
+    }
+    val left = ((width - BigCardSize.Width) / 2).coerceAtLeast(0.dp)
+    val under = OverlaySpec.StackTop + BigCardSize.Height + OverlaySpec.StackGap
+    return RestLayout(
+        card = DpOffset(left, OverlaySpec.StackTop),
+        note = DpOffset(left, under),
+        back = DpOffset(left + (BigCardSize.Width - OverlaySpec.BackWidth) / 2, under),
+        rail =
+            PaddingValues(
+                start = OverlaySpec.RestLeft,
+                top = under + OverlaySpec.StackUnder,
+                end = OverlaySpec.RestLeft,
+                bottom = OverlaySpec.RailBottom,
+            ),
+    )
+}
+
+/** The card's poses in an area of [width] × [height] px; at rest its top left corner is at [restAt] (dp). */
 internal class OverlayGeometry(
     val width: Float,
     val height: Float,
     private val density: Float,
+    private val restAt: DpOffset = DpOffset(OverlaySpec.RestLeft, OverlaySpec.RestTop),
 ) {
     private val cardWidth = BigCardSize.Width.value * density
     private val cardHeight = BigCardSize.Height.value * density
@@ -209,12 +273,12 @@ internal class OverlayGeometry(
             return Pose(width / 2, height / 2 - OverlaySpec.LiftRise.value * density, scale, 0f)
         }
 
-    /** Beside the rail, at rest size. */
+    /** Beside the rail (or above it), at rest size. */
     val rest: Pose
         get() =
             Pose(
-                OverlaySpec.RestLeft.value * density + cardWidth / 2,
-                OverlaySpec.RestTop.value * density + cardHeight / 2,
+                restAt.x.value * density + cardWidth / 2,
+                restAt.y.value * density + cardHeight / 2,
                 1f,
                 0f,
             )
@@ -450,7 +514,10 @@ private fun Lifted(
             .semantics { paneTitle = state.athlete.name },
     ) {
         val density = LocalDensity.current.density
-        val geometry = OverlayGeometry(constraints.maxWidth.toFloat(), constraints.maxHeight.toFloat(), density)
+        // Large text: the rail's words need more width than the side of the card leaves.
+        val layout = restLayout(maxWidth, stacked = largeText())
+        val geometry =
+            OverlayGeometry(constraints.maxWidth.toFloat(), constraints.maxHeight.toFloat(), density, layout.card)
         val motion = remember(state.athlete.id) { CardMotion(if (reduceMotion) Stage.REST else Stage.LIFT) }
         val origin = placement.origin?.let { geometry.pose(it, areaOrigin) } ?: geometry.fromSearch
         val target = placement.target?.let { geometry.pose(it, areaOrigin) }
@@ -466,12 +533,8 @@ private fun Lifted(
                 modifier =
                     Modifier
                         .fillMaxSize()
-                        .padding(
-                            start = OverlaySpec.RailStart,
-                            top = OverlaySpec.RailTop,
-                            end = OverlaySpec.RailEnd,
-                            bottom = OverlaySpec.RailBottom,
-                        ).semantics { traversalIndex = OverlaySpec.BACK_ORDER - 1f },
+                        .padding(layout.rail)
+                        .semantics { traversalIndex = OverlaySpec.BACK_ORDER - 1f },
                 startDelayMillis = if (reduceMotion) 0 else OverlaySpec.RAIL_DELAY_MILLIS,
             )
         }
@@ -483,7 +546,7 @@ private fun Lifted(
                 modifier = Modifier.semantics { traversalIndex = 0f },
             )
         }
-        UnderCard(year = state.year, visible = resting, onBackToToday = actions.backToToday)
+        UnderCard(year = state.year, visible = resting, layout = layout, onBackToToday = actions.backToToday)
     }
 }
 
@@ -621,6 +684,7 @@ private fun RoundButton(
 private fun UnderCard(
     year: Int?,
     visible: Boolean,
+    layout: RestLayout,
     onBackToToday: () -> Unit,
 ) {
     val fade = tween<Float>(OverlaySpec.NOTE_FADE_MILLIS)
@@ -628,7 +692,11 @@ private fun UnderCard(
         visible = visible && year == null,
         enter = fadeIn(fade),
         exit = fadeOut(fade),
-        modifier = Modifier.offset(OverlaySpec.RestLeft, OverlaySpec.NoteTop).width(BigCardSize.Width),
+        modifier =
+            Modifier
+                .offset(layout.note.x, layout.note.y)
+                .width(BigCardSize.Width)
+                .semantics { traversalIndex = OverlaySpec.NOTE_ORDER },
     ) {
         Text(
             text = stringResource(R.string.overlay_tap_year),
@@ -649,7 +717,7 @@ private fun UnderCard(
         exit = fadeOut(fade),
         modifier =
             Modifier
-                .offset(OverlaySpec.BackLeft, OverlaySpec.BackTop)
+                .offset(layout.back.x, layout.back.y)
                 .semantics { traversalIndex = OverlaySpec.BACK_ORDER },
     ) {
         BackToToday(onBackToToday)
@@ -663,10 +731,12 @@ private fun BackToToday(onClick: () -> Unit) {
     Row(
         modifier =
             Modifier
-                .size(OverlaySpec.BackWidth, OverlaySpec.BackHeight)
+                // At least the mockup's size; larger text makes it grow rather than spill.
+                .sizeIn(minWidth = OverlaySpec.BackWidth, minHeight = OverlaySpec.BackHeight)
                 .background(MaterialTheme.colorScheme.background.copy(alpha = OverlaySpec.BACK_FILL), shape)
                 .border(1.dp, amber.copy(alpha = OverlaySpec.BACK_LINE), shape)
-                .clickable(role = Role.Button, onClick = onClick),
+                .clickable(role = Role.Button, onClick = onClick)
+                .padding(horizontal = 14.dp),
         horizontalArrangement = Arrangement.spacedBy(7.dp, Alignment.CenterHorizontally),
         verticalAlignment = Alignment.CenterVertically,
     ) {

@@ -8,6 +8,7 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.lifecycle.ViewModelProvider
+import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.viewmodel.compose.viewModel
 import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
@@ -56,6 +57,7 @@ fun FanDeckNavHost(
         composable<Route.Home> { tableScreen() }
         composable<Route.Search> { searchEntry ->
             val search: SearchViewModel = viewModel(factory = factories.search)
+            val pins by overlay.pins.collectAsStateWithLifecycle()
             SearchScreen(
                 viewModel = search,
                 onOpenCard = { id ->
@@ -66,6 +68,10 @@ fun FanDeckNavHost(
                     }
                 },
                 onCardSpot = { spot -> searchSpot = spot },
+                // Holding a result card pins it, as on the table.
+                pins = pins,
+                onPin = overlay::pin,
+                onUnpin = overlay::unpin,
             )
         }
         composable<Route.Profile> { entry ->

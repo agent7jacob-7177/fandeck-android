@@ -1,9 +1,12 @@
 package com.code7.fandeck.ui.table
 
 import android.Manifest
+import android.content.ActivityNotFoundException
 import android.content.Context
+import android.content.Intent
 import android.content.pm.PackageManager
 import android.os.Build
+import android.provider.Settings
 import androidx.activity.compose.BackHandler
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
@@ -17,6 +20,7 @@ import androidx.compose.foundation.interaction.collectIsPressedAsState
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.ColumnScope
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
@@ -45,6 +49,7 @@ import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
@@ -74,11 +79,14 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.compose.ui.util.lerp
 import androidx.compose.ui.zIndex
+import androidx.core.app.NotificationManagerCompat
 import androidx.core.content.ContextCompat
+import androidx.lifecycle.compose.LifecycleResumeEffect
 import com.code7.fandeck.R
 import com.code7.fandeck.data.model.Athlete
 import com.code7.fandeck.data.user.UserRepository
 import com.code7.fandeck.ui.theme.TableTokens
+import com.code7.fandeck.work.PinnedNotifier
 import kotlinx.coroutines.launch
 
 /** Sizes and timings of the hold ring and the sheet (`main.html` screen 8). */
@@ -150,6 +158,13 @@ fun PinSheetHost(
             notify = granted
             if (!granted) say(denied)
         }
+    // Read again on each resume: the user may come back from the system's notification settings.
+    var resumes by remember { mutableIntStateOf(0) }
+    LifecycleResumeEffect(Unit) {
+        resumes++
+        onPauseOrDispose {}
+    }
+    val block = remember(request, resumes) { request?.let { alertsBlock(context, wanted = it.notify) } }
     Box(modifier.fillMaxSize()) {
         Box(if (request != null) Modifier.clearAndSetSemantics {} else Modifier) { content() }
         if (request != null) {
@@ -162,6 +177,8 @@ fun PinSheetHost(
                 PinSheet(
                     request = request,
                     notify = notify,
+                    block = block,
+                    onOpenSettings = { openNotificationSettings(context, block) },
                     onNotifyChange = { on ->
                         if (on && needsPermission(context)) {
                             permission.launch(Manifest.permission.POST_NOTIFICATIONS)
@@ -170,7 +187,8 @@ fun PinSheetHost(
                         }
                     },
                     onConfirm = {
-                        actions.pin(request.athlete, notify) { say(full) }
+                        // While alerts are blocked the switch can't be used, so the saved choice stays.
+                        actions.pin(request.athlete, if (block != null) request.notify else notify) { say(full) }
                         actions.dismiss()
                     },
                     onUnpin = {
@@ -180,6 +198,56 @@ fun PinSheetHost(
                 )
             }
         }
+    }
+}
+
+/** Why alerts can't reach the user. */
+internal enum class AlertsBlock {
+    /** Notifications are off for the whole app. */
+    APP,
+
+    /** The "Pinned cards" channel is off. */
+    CHANNEL,
+
+    /** Alerts were on, and the notification permission was taken back since (API 33+). */
+    PERMISSION,
+}
+
+/**
+ * What stops alerts for a pin, or null when nothing does. A missing permission only counts when
+ * alerts were [wanted]; otherwise turning the switch on asks for it.
+ */
+internal fun alertsBlock(
+    context: Context,
+    wanted: Boolean,
+): AlertsBlock? {
+    val manager = NotificationManagerCompat.from(context)
+    val channel = manager.getNotificationChannelCompat(PinnedNotifier.CHANNEL_ID)
+    return when {
+        needsPermission(context) -> AlertsBlock.PERMISSION.takeIf { wanted }
+        !manager.areNotificationsEnabled() -> AlertsBlock.APP
+        channel?.importance == NotificationManagerCompat.IMPORTANCE_NONE -> AlertsBlock.CHANNEL
+        else -> null
+    }
+}
+
+/** The system's notification settings for the app, or for the "Pinned cards" channel when that is what is off. */
+private fun openNotificationSettings(
+    context: Context,
+    block: AlertsBlock?,
+) {
+    val intent =
+        if (block == AlertsBlock.CHANNEL) {
+            Intent(Settings.ACTION_CHANNEL_NOTIFICATION_SETTINGS)
+                .putExtra(Settings.EXTRA_CHANNEL_ID, PinnedNotifier.CHANNEL_ID)
+        } else {
+            Intent(Settings.ACTION_APP_NOTIFICATION_SETTINGS)
+        }.putExtra(Settings.EXTRA_APP_PACKAGE, context.packageName)
+    // A device with no settings screen for this must not crash the app.
+    try {
+        context.startActivity(intent)
+    } catch (_: ActivityNotFoundException) {
+        Unit
     }
 }
 
@@ -211,6 +279,8 @@ private fun Scrim(onDismiss: () -> Unit) {
 private fun PinSheet(
     request: PinRequest,
     notify: Boolean,
+    block: AlertsBlock?,
+    onOpenSettings: () -> Unit,
     onNotifyChange: (Boolean) -> Unit,
     onConfirm: () -> Unit,
     onUnpin: () -> Unit,
@@ -239,7 +309,8 @@ private fun PinSheet(
         Box(Modifier.size(PinSpec.GrabWidth, PinSpec.GrabHeight).background(colors.outline, CircleShape))
         Spacer(Modifier.height(14.dp))
         Heading(request.athlete, title)
-        AlertSwitch(notify, onNotifyChange)
+        AlertSwitch(notify && block == null, onNotifyChange, enabled = block == null)
+        if (block != null) Blocked(block, onOpenSettings)
         Button(onClick = onConfirm, modifier = Modifier.fillMaxWidth().heightIn(min = PinSpec.CtaHeight)) {
             Text(
                 text = stringResource(if (request.pinned) R.string.pin_sheet_save else R.string.pin_sheet_pin),
@@ -284,6 +355,7 @@ private fun Heading(
 private fun AlertSwitch(
     checked: Boolean,
     onCheckedChange: (Boolean) -> Unit,
+    enabled: Boolean = true,
 ) {
     val colors = MaterialTheme.colorScheme
     Row(
@@ -292,7 +364,7 @@ private fun AlertSwitch(
                 .padding(top = 18.dp, bottom = 16.dp)
                 .fillMaxWidth()
                 .background(colors.onSurface.copy(alpha = PinSpec.SHEET_TINT), RoundedCornerShape(PinSpec.CornerRow))
-                .toggleable(value = checked, role = Role.Switch, onValueChange = onCheckedChange)
+                .toggleable(value = checked, enabled = enabled, role = Role.Switch, onValueChange = onCheckedChange)
                 .padding(12.dp),
         horizontalArrangement = Arrangement.spacedBy(12.dp),
         verticalAlignment = Alignment.CenterVertically,
@@ -313,6 +385,7 @@ private fun AlertSwitch(
         Switch(
             checked = checked,
             onCheckedChange = null,
+            enabled = enabled,
             colors =
                 SwitchDefaults.colors(
                     checkedThumbColor = colors.onPrimary,
@@ -322,6 +395,33 @@ private fun AlertSwitch(
                     uncheckedBorderColor = colors.outline,
                 ),
         )
+    }
+}
+
+/** Alerts are off in the system: says so, with a way to the settings that turn them back on. */
+@Composable
+private fun ColumnScope.Blocked(
+    block: AlertsBlock,
+    onOpenSettings: () -> Unit,
+) {
+    Text(
+        text =
+            stringResource(
+                when (block) {
+                    AlertsBlock.APP -> R.string.pin_sheet_blocked_app
+                    AlertsBlock.CHANNEL -> R.string.pin_sheet_blocked_channel
+                    AlertsBlock.PERMISSION -> R.string.pin_sheet_blocked_permission
+                },
+            ),
+        modifier = Modifier.fillMaxWidth().padding(bottom = 4.dp),
+        style = SheetText.Detail,
+        color = MaterialTheme.colorScheme.onSurface,
+    )
+    TextButton(
+        onClick = onOpenSettings,
+        modifier = Modifier.align(Alignment.Start).padding(bottom = 10.dp).heightIn(min = PinSpec.Touch),
+    ) {
+        Text(stringResource(R.string.pin_sheet_open_settings), style = SheetText.Link)
     }
 }
 

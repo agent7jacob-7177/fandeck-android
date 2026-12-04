@@ -18,7 +18,6 @@ import androidx.compose.ui.test.assertIsSelected
 import androidx.compose.ui.test.assertLeftPositionInRootIsEqualTo
 import androidx.compose.ui.test.getUnclippedBoundsInRoot
 import androidx.compose.ui.test.junit4.v2.createComposeRule
-import androidx.compose.ui.test.onNodeWithContentDescription
 import androidx.compose.ui.test.onNodeWithTag
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
@@ -103,7 +102,7 @@ class CareerRailScreenshotTest {
     fun starCountIsReadAsAwards() {
         composeTestRule.setContent { CareerRail(sample, null, {}, Modifier.size(WIDTH, HEIGHT)) }
 
-        composeTestRule.onNodeWithContentDescription("3 awards", useUnmergedTree = true).assertExists()
+        composeTestRule.onNodeWithText("3 awards", useUnmergedTree = true).assertExists()
         composeTestRule.onNodeWithText("Home Club +1 loan").assertExists()
     }
 

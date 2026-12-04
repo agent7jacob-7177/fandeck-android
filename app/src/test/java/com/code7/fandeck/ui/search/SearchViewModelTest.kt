@@ -159,4 +159,15 @@ class SearchViewModelTest {
             assertTrue(results.featuredIds.isNotEmpty())
             assertTrue("Q615" in results.featuredIds)
         }
+
+    @Test
+    fun `featured results carry their pack athletes, so the cards match the table`() =
+        test { vm ->
+            vm.onTermChange("Messi")
+            advanceTimeBy(400)
+            until { vm.state.value.status is SearchUiState.Status.Results }
+            val results = vm.state.value.status as SearchUiState.Status.Results
+            assertEquals(results.featuredIds, results.athletes.keys)
+            assertEquals(harness.content.featured("Q615"), results.athletes["Q615"])
+        }
 }

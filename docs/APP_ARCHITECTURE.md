@@ -44,13 +44,16 @@ This file covers wiring, the data layer and the rules every task follows. The sc
 | `data/feed/YouTubeFeed.kt` | `suspend fun latest(channelId: String): Result<List<Video>>` | Parses the channel's public feed XML. `Video(id, title, published, thumbnailUrl)` |
 | `data/feed/BlueskyFeed.kt` | `suspend fun latest(handle: String): Result<List<Post>>` | Public author feed, no key. Reposts of other accounts are left out. `Post(url, text, createdAt, likeCount)` |
 
-## Screens (data-phase proof)
-Plain screens that prove search and profile work on real data; the designed screens replace them later. Routes: `Route.Home`, `Route.Search`, `Route.Profile(id)`. Each screen has a ViewModel-backed entry point and a stateless `...Content` composable that tests drive directly.
+## Screens (table redesign)
+The card table of PLAN.md section 11 (`docs/design/table/`). `ProfileScreen` and `ProfileViewModel` are gone: a card opens over the table instead. Routes: `Route.Home` (the table), `Route.Search`, and `Route.Profile(id)`, which shows the table with card `id` lifted (links, such as a notification tap). `FanDeckNavHost` creates `TableViewModel` and `CardOverlayViewModel` once for the whole host, outside the destinations, so a card opened from search or a link lies over the same table and lands back on it. Each screen has a ViewModel-backed entry point and a stateless composable that tests drive directly.
 
 | Screen | ViewModel | State |
 |---|---|---|
-| `ui/search/SearchScreen.kt` | `SearchViewModel(repository, ready)`; 400 ms debounce, newer term cancels older search, `retry()` | `SearchUiState(term, status)`, `status`: `Idle`, `Loading`, `Results(hits)`, `Empty`, `Error` |
-| `ui/profile/ProfileScreen.kt` | `ProfileViewModel(id, repository, ready, sports)`; `retry()` | `ProfileUiState`: `Loading`, `Loaded(profile: ProfileUi)`, `Error(notFound)` |
+| `ui/table/TableScreen.kt` (`TableContent`) | `TableViewModel(content, user, interests, dealer, ready)`: deals reviewed pack athletes, pins first; `dealAgain()`, `putDown(athlete)`, `resetInterests()` | `TableUiState`: `Loading`, `Empty`, `Dealt(number, seed, cards, notice, …)` |
+| `ui/card/CardOverlay.kt` | `CardOverlayViewModel(loadAthlete, sport, user, interests)`, shared by the table and search: `open(id)`, `selectYear`, `backToToday`, `pin`, `unpin`, `close()`, `dropped()` | `CardOverlayUiState`: `Closed`, `Loading`, `Failed`, `Open(athlete, sport, rows, year, pinned, closing)` |
+| `ui/search/SearchScreen.kt` (`SearchContent`) | `SearchViewModel(repository, ready, content)`; 400 ms debounce, newer term cancels older search, `retry()` | `SearchUiState(term, status)`, `status`: `Idle`, `Loading`, `Results(hits, featuredIds, athletes)`, `Empty`, `Error` |
+
+The pin sheet (`ui/table/PinSheet.kt`) and the "Why these cards?" sheet (`ui/table/InterestSheet.kt`) are hosts that wrap a screen; holding a card on the table or in search opens the pin sheet, and the overlay's ViewModel saves the pin.
 
 ## Test fixtures
 - `app/src/test/resources/fixtures/index.json` and `fixtures/soccer/pack.json`: a three-athlete pack.

@@ -2,6 +2,9 @@ package com.code7.fandeck.ui.table
 
 import android.Manifest
 import android.app.Application
+import android.app.NotificationChannel
+import android.app.NotificationManager
+import android.provider.Settings
 import androidx.activity.compose.LocalActivityResultRegistryOwner
 import androidx.activity.result.ActivityResultRegistry
 import androidx.activity.result.ActivityResultRegistryOwner
@@ -10,6 +13,8 @@ import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
+import androidx.compose.ui.test.assertIsEnabled
+import androidx.compose.ui.test.assertIsNotEnabled
 import androidx.compose.ui.test.assertIsOff
 import androidx.compose.ui.test.assertIsOn
 import androidx.compose.ui.test.isToggleable
@@ -19,6 +24,7 @@ import androidx.compose.ui.test.performClick
 import androidx.core.app.ActivityOptionsCompat
 import androidx.test.core.app.ApplicationProvider
 import com.code7.fandeck.ui.theme.FanDeckTheme
+import com.code7.fandeck.work.PinnedNotifier
 import org.junit.Assert.assertEquals
 import org.junit.Rule
 import org.junit.Test
@@ -26,6 +32,13 @@ import org.junit.runner.RunWith
 import org.robolectric.RobolectricTestRunner
 import org.robolectric.Shadows.shadowOf
 import org.robolectric.annotation.Config
+
+private object Blocked {
+    const val APP = "Notifications are off for FanDeck in system settings, so alerts can't be sent."
+    const val CHANNEL = "Pinned cards notifications are off in system settings, so alerts can't be sent."
+    const val PERMISSION =
+        "FanDeck may no longer send notifications, so alerts are off until you allow them in system settings."
+}
 
 private const val DENIED =
     "Alerts stay off because FanDeck may not send notifications. " +
@@ -137,6 +150,7 @@ class PinSheetTest {
 
     @Test
     fun `a pinned card shows its alerts, saves them and unpins`() {
+        grant()
         show(isPinned = true, notify = true)
         composeTestRule.onNodeWithText("Erling Haaland is pinned").assertExists()
         alerts().assertIsOn()
@@ -148,6 +162,58 @@ class PinSheetTest {
         click("Unpin card")
         assertEquals(listOf(athlete.id), unpinned)
     }
+
+    @Test
+    fun `alerts turned off for the app show as blocked, with a way to the settings`() {
+        grant()
+        notifications().setNotificationsEnabled(false)
+        show(isPinned = true, notify = true)
+        alerts().assertIsOff().assertIsNotEnabled()
+        composeTestRule.onNodeWithText(Blocked.APP).assertExists()
+        click("Open notification settings")
+        val intent = shadowOf(app()).nextStartedActivity
+        assertEquals(Settings.ACTION_APP_NOTIFICATION_SETTINGS, intent.action)
+        assertEquals(app().packageName, intent.getStringExtra(Settings.EXTRA_APP_PACKAGE))
+        // Saving keeps the alert choice: the switch could not be used.
+        click("Save")
+        assertEquals(listOf(true), pinned)
+    }
+
+    @Test
+    fun `the Pinned cards channel turned off shows as blocked and opens the channel's settings`() {
+        grant()
+        app().getSystemService(NotificationManager::class.java).createNotificationChannel(
+            NotificationChannel(PinnedNotifier.CHANNEL_ID, "Pinned cards", NotificationManager.IMPORTANCE_NONE),
+        )
+        show()
+        alerts().assertIsOff().assertIsNotEnabled()
+        composeTestRule.onNodeWithText(Blocked.CHANNEL).assertExists()
+        click("Open notification settings")
+        val intent = shadowOf(app()).nextStartedActivity
+        assertEquals(Settings.ACTION_CHANNEL_NOTIFICATION_SETTINGS, intent.action)
+        assertEquals(PinnedNotifier.CHANNEL_ID, intent.getStringExtra(Settings.EXTRA_CHANNEL_ID))
+    }
+
+    @Test
+    fun `a permission taken back since alerts were turned on shows them as blocked`() {
+        show(isPinned = true, notify = true)
+        alerts().assertIsOff().assertIsNotEnabled()
+        composeTestRule.onNodeWithText(Blocked.PERMISSION).assertExists()
+        assertEquals(emptyList<String>(), asked)
+    }
+
+    @Test
+    fun `a missing permission is no block until alerts are wanted`() {
+        show()
+        alerts().assertIsEnabled()
+        composeTestRule.onNodeWithText("Open notification settings").assertDoesNotExist()
+    }
+
+    private fun app() = ApplicationProvider.getApplicationContext<Application>()
+
+    private fun grant() = shadowOf(app()).grantPermissions(Manifest.permission.POST_NOTIFICATIONS)
+
+    private fun notifications() = shadowOf(app().getSystemService(NotificationManager::class.java))
 
     @Test
     fun `a full table says so`() {
