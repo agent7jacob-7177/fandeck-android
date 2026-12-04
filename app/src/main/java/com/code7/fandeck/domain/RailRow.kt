@@ -48,7 +48,8 @@ data class RowLabelResult(
 )
 
 /**
- * Builds one rail row per year from timeline entries.
+ * Builds one rail row per year from timeline entries, the most recent year first (task 417: the
+ * rail reads from today back to the start of the career; the timeline itself stays oldest first).
  *
  * Label priority (in order):
  * 1. Birth place (from BIRTH kind)
@@ -60,7 +61,7 @@ data class RowLabelResult(
  */
 fun railRows(entries: List<TimelineEntry>): List<RailRow> {
     val byYear = entries.groupBy { it.date.year }
-    val years = byYear.keys.sorted()
+    val years = byYear.keys.sortedDescending()
 
     return years.map { year ->
         val yearEntries = byYear.getValue(year)

@@ -1,5 +1,6 @@
 package com.code7.fandeck.ui
 
+import androidx.compose.ui.geometry.Rect
 import androidx.compose.ui.semantics.SemanticsActions
 import androidx.compose.ui.semantics.SemanticsNode
 import androidx.compose.ui.semantics.SemanticsProperties
@@ -43,7 +44,9 @@ object A11yChecks {
                 return
             }
             describe(node)?.let { (text, named) ->
-                val touch = node.touchBoundsInRoot
+                // Scrolled out of view: no size. touchBoundsInRoot alone can keep a strip of a row
+                // that is fully above a scroll viewport (the rail opened on an early year, task 417).
+                val touch = if (node.boundsInRoot.isEmpty) Rect.Zero else node.touchBoundsInRoot
                 stops += Stop(text, isActionable(node), touch.width / density, touch.height / density, named)
             }
             node.children

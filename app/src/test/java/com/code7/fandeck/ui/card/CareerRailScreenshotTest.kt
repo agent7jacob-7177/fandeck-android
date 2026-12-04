@@ -13,6 +13,7 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.test.assertIsDisplayed
+import androidx.compose.ui.test.assertIsNotDisplayed
 import androidx.compose.ui.test.assertIsNotSelected
 import androidx.compose.ui.test.assertIsSelected
 import androidx.compose.ui.test.assertLeftPositionInRootIsEqualTo
@@ -32,6 +33,8 @@ import com.code7.fandeck.domain.railRows
 import com.code7.fandeck.ui.theme.FanDeckTheme
 import com.github.takahirom.roborazzi.captureRoboImage
 import kotlinx.serialization.json.Json
+import org.junit.Assert.assertEquals
+import org.junit.Assert.assertNull
 import org.junit.Assert.assertTrue
 import org.junit.Rule
 import org.junit.Test
@@ -57,8 +60,10 @@ class CareerRailScreenshotTest {
     }
 
     private val sample =
+        // Most recent year first, as railRows gives them (task 417).
         listOf(
-            RailRow(year = 2001, label = "Town", type = RailRowType.BIRTH),
+            RailRow(year = 2021, label = "Cup", awardCount = 1, type = RailRowType.AWARD),
+            RailRow(year = 2020, label = "National Side", type = RailRowType.NATIONAL),
             RailRow(
                 year = 2019,
                 label = "Home Club",
@@ -67,8 +72,7 @@ class CareerRailScreenshotTest {
                 type = RailRowType.CLUB,
                 loan = true,
             ),
-            RailRow(year = 2020, label = "National Side", type = RailRowType.NATIONAL),
-            RailRow(year = 2021, label = "Cup", awardCount = 1, type = RailRowType.AWARD),
+            RailRow(year = 2001, label = "Town", type = RailRowType.BIRTH),
         )
 
     @Test
@@ -86,7 +90,12 @@ class CareerRailScreenshotTest {
         var selected by mutableStateOf<Int?>(null)
         composeTestRule.setContent { CareerRail(messi, selected, { selected = it }, Modifier.size(WIDTH, HEIGHT)) }
 
-        composeTestRule.onNodeWithText("2009").assertIsNotSelected().performClick()
+        // Newest first (task 417): 2009 is below the fold of a rail this short.
+        composeTestRule
+            .onNodeWithText("2009")
+            .performScrollTo()
+            .assertIsNotSelected()
+            .performClick()
 
         composeTestRule.onNodeWithText("2009").assertIsSelected()
     }
@@ -96,6 +105,28 @@ class CareerRailScreenshotTest {
         composeTestRule.setContent { CareerRail(messi, null, {}, Modifier.size(WIDTH, HEIGHT)) }
 
         composeTestRule.onNodeWithText(messi.last().year.toString()).performScrollTo().assertIsDisplayed()
+    }
+
+    /** Reopened on a year, the rail starts with that row at the top; newer years are above it. */
+    @Test
+    fun opensWithTheSelectedYearAtTheTop() {
+        composeTestRule.setContent { CareerRail(messi, 2012, {}, Modifier.size(WIDTH, HEIGHT)) }
+
+        val rail = composeTestRule.onNodeWithText("CAREER").getUnclippedBoundsInRoot()
+        val row = composeTestRule.onNodeWithText("2012").assertIsDisplayed().getUnclippedBoundsInRoot()
+        assertTrue("2012 at ${row.top}, title ends at ${rail.bottom}", row.top - rail.bottom < 12.dp)
+        composeTestRule.onNodeWithText("2026").assertIsNotDisplayed()
+    }
+
+    @Test
+    fun openingScrollPutsTheYearAtTheTopOrStopsOnARowEdge() {
+        val tops = mapOf(2021 to 0, 2020 to 48, 2019 to 96, 2001 to 144)
+        assertEquals(96, openingScroll(tops, 2019, maxScroll = 500))
+        // The rail cannot scroll that far: the last row edge that fits, never half a row.
+        assertEquals(48, openingScroll(tops, 2001, maxScroll = 70))
+        assertEquals(0, openingScroll(tops, 2020, maxScroll = 0))
+        assertNull(openingScroll(tops, null, maxScroll = 500))
+        assertNull(openingScroll(tops, 1999, maxScroll = 500))
     }
 
     @Test
@@ -113,8 +144,9 @@ class CareerRailScreenshotTest {
 
         composeTestRule.mainClock.advanceTimeBy(RailSpec.STAGGER_MILLIS * 2L)
 
-        assertTrue(left("2001") < left("2019"))
-        assertTrue(left("2019") < left("2021"))
+        // The most recent year, at the top, comes in first.
+        assertTrue(left("2021") < left("2020"))
+        assertTrue(left("2020") < left("2019"))
     }
 
     @Test
