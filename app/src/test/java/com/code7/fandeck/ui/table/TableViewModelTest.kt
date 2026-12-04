@@ -377,7 +377,9 @@ class TableViewModelTest {
 
     @Test
     fun `columns follow the screen width`() {
-        assertEquals(3, TableViewModel.columns(411))
+        assertEquals(4, TableViewModel.columns(411))
+        assertEquals(4, TableViewModel.columns(360))
+        assertEquals(3, TableViewModel.columns(320))
         assertEquals(4, TableViewModel.columns(600))
     }
 }

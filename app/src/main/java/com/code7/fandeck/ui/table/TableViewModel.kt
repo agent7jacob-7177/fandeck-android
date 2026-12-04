@@ -77,7 +77,8 @@ sealed interface TableUiState {
  * A pinned athlete outside the reviewed pack is not dealt (decision 3) but still lies on the
  * table: [live] fetches it (the app passes `AthleteRepository.athlete`).
  *
- * [columns] is the table's column count; [putDown] uses it to tell whether a free slot is left.
+ * [columns] is the table's column count until the screen reports the one it laid out
+ * ([setColumns]); [putDown] uses it to tell whether a free slot is left.
  */
 class TableViewModel(
     private val content: ContentRepository,
@@ -88,8 +89,15 @@ class TableViewModel(
     private val cardCount: Int = PHONE_CARDS,
     private val random: Random = Random(),
     private val live: suspend (String) -> Athlete? = { null },
-    private val columns: Int = PHONE_COLUMNS,
+    columns: Int = PHONE_COLUMNS,
 ) : ViewModel() {
+    private var columns = columns
+
+    /** The column count the table screen picked from the window (task 419). */
+    fun setColumns(columns: Int) {
+        if (columns > 0) this.columns = columns
+    }
+
     private data class Card(
         val athlete: Athlete,
         val wildcard: Boolean,
@@ -278,18 +286,18 @@ class TableViewModel(
         const val TABLET_CARDS = 16
         const val WILDCARDS = 2
         const val TABLET_MIN_WIDTH_DP = 600
-        const val PHONE_COLUMNS = 3
-        const val TABLET_COLUMNS = 4
+        const val PHONE_COLUMNS = 4
+        const val NARROW_COLUMNS = 3
 
-        /** Columns of the table grid, as `layoutTable` lays it out (T4). */
+        /** Phones at least this wide (dp) lay the table out in four columns (task 419). */
+        const val FOUR_COLUMN_MIN_WIDTH_DP = 336
+
+        /**
+         * A first guess at the table's columns before the screen reports them ([setColumns]):
+         * four, or three on a phone narrower than [FOUR_COLUMN_MIN_WIDTH_DP].
+         */
         fun columns(smallestWidthDp: Int): Int =
-            if (smallestWidthDp >=
-                TABLET_MIN_WIDTH_DP
-            ) {
-                TABLET_COLUMNS
-            } else {
-                PHONE_COLUMNS
-            }
+            if (smallestWidthDp < FOUR_COLUMN_MIN_WIDTH_DP) NARROW_COLUMNS else PHONE_COLUMNS
 
         fun cardCount(smallestWidthDp: Int): Int =
             if (smallestWidthDp >=

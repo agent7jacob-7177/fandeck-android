@@ -1,5 +1,7 @@
 package com.code7.fandeck.ui.table
 
+import com.code7.fandeck.domain.table.LayoutConfig
+import com.code7.fandeck.domain.table.layoutTable
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertTrue
 import org.junit.Test
@@ -8,13 +10,14 @@ import kotlin.math.cos
 import kotlin.math.sin
 
 class TableGeometryTest {
-    private val phone = TableArea(width = 411f, height = 891f, tablet = false)
-    private val tablet = TableArea(width = 800f, height = 1280f, tablet = true)
+    private val phone = TableArea(width = 411f, height = 891f, columns = 4)
+    private val tablet = TableArea(width = 800f, height = 1280f, columns = 4)
+    private val landscape = TableArea(width = 1280f, height = 776f, columns = 6)
 
     @Test
     fun `cards fit their column and the space between the bars`() {
         val width = TableGeometry.cardWidth(10, phone)
-        assertTrue(width <= phone.width / 3 - 24f)
+        assertTrue(width <= phone.width / 4 - 12f)
         val height = width * TableSpec.CARD_ASPECT
         val boxes = TableGeometry.boxes(TableSamples.cards(), 1L, phone, emptyMap())
         assertEquals(10, boxes.size)
@@ -101,8 +104,8 @@ class TableGeometryTest {
         val slots = landed.map { it.column to it.row }
         assertTrue(slots.none { it in taken })
         assertEquals(2, slots.toSet().size)
-        // 4 rows of 3: the free slot nearest the middle comes first.
-        val middle = 1f to 1.5f
+        // 3 rows of 4: the free slot nearest the middle comes first.
+        val middle = 1.5f to 1f
         val distances =
             slots.map { (c, r) -> (c - middle.first) * (c - middle.first) + (r - middle.second) * (r - middle.second) }
         assertTrue(distances[0] <= distances[1])
@@ -142,7 +145,8 @@ class TableGeometryTest {
     @Test
     fun `tilted cards stay inside the side edges`() {
         // The CI emulator's width, and a wide phone where cards fill their columns.
-        listOf(TableArea(320f, 568f, tablet = false), phone, TableArea(360f, 700f, tablet = false)).forEach { area ->
+        val areas = listOf(TableArea(320f, 568f, columns = 3), phone, TableArea(360f, 700f, columns = 4), landscape)
+        areas.forEach { area ->
             (0L until 40L).forEach { seed ->
                 val width = TableGeometry.cardWidth(10, area)
                 val height = width * TableSpec.CARD_ASPECT
@@ -158,10 +162,71 @@ class TableGeometryTest {
 
     @Test
     fun `cards stop growing on tablets`() {
-        val big = TableArea(width = 1280f, height = 1800f, tablet = true)
+        val big = TableArea(width = 1280f, height = 1800f, columns = 4)
         assertEquals(TableSpec.MAX_CARD_WIDTH, TableGeometry.cardWidth(16, big), 1e-3f)
         // A table narrower than a tilted card keeps it centred.
-        assertEquals(0f, TableGeometry.insideEdges(30f, 8f, 100f, TableArea(100f, 400f, tablet = false)), 1e-3f)
+        assertEquals(0f, TableGeometry.insideEdges(30f, 8f, 100f, TableArea(100f, 400f, columns = 4)), 1e-3f)
+    }
+
+    @Test
+    fun `phones lay out four columns, narrow phones and large text three (task 419)`() {
+        assertEquals(4, TableGeometry.columns(411f, 820f, 10))
+        assertEquals(4, TableGeometry.columns(360f, 700f, 10))
+        assertEquals(3, TableGeometry.columns(320f, 500f, 10))
+        assertEquals(3, TableGeometry.columns(411f, 820f, 10, fontScale = 1.3f))
+        assertEquals(3, TableGeometry.columns(360f, 700f, 10, fontScale = 1.15f))
+        assertEquals(4, TableGeometry.columns(411f, 820f, 10, fontScale = 0.85f))
+        // Every phone card stays at least the readable minimum.
+        listOf(336f, 360f, 411f, 480f).forEach { width ->
+            val area = TableArea(width, 800f, TableGeometry.columns(width, 800f, 10))
+            assertTrue("$width", TableGeometry.cardWidth(10, area) >= TableSpec.MIN_CARD_WIDTH)
+        }
+    }
+
+    @Test
+    fun `tablets size the grid from the window, not a phone constant (review 338)`() {
+        // The review's 2560x1600 tablet: four columns would leave small cards and wide gaps.
+        val columns = TableGeometry.columns(landscape.width, landscape.height, 16)
+        assertTrue(columns > 4)
+        val wide = TableGeometry.cardWidth(16, landscape.copy(columns = columns))
+        assertTrue(wide > TableGeometry.cardWidth(16, landscape.copy(columns = 4)) * 1.2f)
+        // Portrait: four columns already fill the width with big cards.
+        val portrait = TableGeometry.columns(tablet.width, tablet.height, 16)
+        assertEquals(4, portrait)
+        assertTrue(TableGeometry.cardWidth(16, tablet) > 160f)
+    }
+
+    @Test
+    fun `width-bound rows close up in the middle of the table, height-bound ones do not move`() {
+        val boxes = TableGeometry.boxes(TableSamples.cards(), 1L, phone, emptyMap())
+        val height = TableGeometry.cardWidth(10, phone) * TableSpec.CARD_ASPECT
+        val tops =
+            boxes
+                .groupBy { it.row }
+                .toSortedMap()
+                .values
+                .map { row -> row.minOf { it.y } }
+        // Rows are about 1.3 card heights apart (give or take two jitters), not a third of the table.
+        tops.zipWithNext().forEach { (a, b) -> assertEquals(height * TableSpec.ROW_PITCH, b - a, 2 * TableSpec.JITTER) }
+        // The block is centred: as much felt above the first row as below the last.
+        val above = tops.first() - TableSpec.TOP_CLEAR
+        val below = phone.height - TableSpec.DECK_STRIP - (boxes.maxOf { it.y } + height)
+        assertEquals(above, below, 3 * TableSpec.JITTER)
+        // The CI emulator's 320dp table is height-bound: rows keep the slots layoutTable gives them.
+        val narrow = TableArea(320f, 568f, columns = 3)
+        val placements =
+            layoutTable(
+                10,
+                320f,
+                568f,
+                1L,
+                config =
+                    com.code7.fandeck.domain.table
+                        .LayoutConfig(3),
+            ).associateBy { it.index }
+        TableGeometry.boxes(TableSamples.cards(), 1L, narrow, emptyMap()).forEachIndexed { i, box ->
+            assertEquals(placements.getValue(i).y, box.y, 1e-3f)
+        }
     }
 
     private companion object {

@@ -210,7 +210,7 @@ class TableLayoutTest {
 
     @Test
     fun mobileLayoutHas3Columns() {
-        val result = layoutTable(30, WIDTH, HEIGHT, seed = 0L, config = LayoutConfig(tablet = false))
+        val result = layoutTable(30, WIDTH, HEIGHT, seed = 0L, config = LayoutConfig(columns = 3))
         for (card in result) {
             assertTrue("Mobile card ${card.index} should be in 0..2 columns", card.column in 0..2)
         }
@@ -218,7 +218,7 @@ class TableLayoutTest {
 
     @Test
     fun tabletLayoutHas4Columns() {
-        val result = layoutTable(40, WIDTH, HEIGHT, seed = 0L, config = LayoutConfig(tablet = true))
+        val result = layoutTable(40, WIDTH, HEIGHT, seed = 0L, config = LayoutConfig(columns = 4))
         for (card in result) {
             assertTrue("Tablet card ${card.index} should be in 0..3 columns", card.column in 0..3)
         }
@@ -315,8 +315,23 @@ class TableLayoutTest {
 
     @Test
     fun layoutConfigDefaults() {
-        val config = LayoutConfig()
-        assertEquals(false, config.tablet)
+        assertEquals(3, LayoutConfig().columns)
+    }
+
+    @Test(expected = IllegalArgumentException::class)
+    fun layoutConfigNeedsAColumn() {
+        LayoutConfig(columns = 0)
+    }
+
+    @Test
+    fun fourColumnPhoneRowsFillEvenly() {
+        // Task 419: ten cards on four columns lie 4, 3, 3, with each short row missing an inner column.
+        assertEquals(listOf(4, 3, 3), rowCounts(10, columns = 4))
+        assertEquals(listOf(0 to 1, 2 to 1, 3 to 1), evenSlots(10, 4).filter { it.second == 1 })
+        // ...and the next short row leaves its gap on the other side, so no column runs empty.
+        assertEquals(listOf(0 to 2, 1 to 2, 3 to 2), evenSlots(10, 4).filter { it.second == 2 })
+        val six = layoutTable(16, WIDTH, HEIGHT, seed = 1L, config = LayoutConfig(columns = 6))
+        assertTrue(six.all { it.column in 0..5 })
     }
 
     @Test
@@ -340,9 +355,9 @@ class TableLayoutTest {
 
     private fun rowCounts(
         count: Int,
-        tablet: Boolean = false,
+        columns: Int = 3,
     ): List<Int> =
-        layoutTable(count, WIDTH, HEIGHT, seed = 1L, config = LayoutConfig(tablet))
+        layoutTable(count, WIDTH, HEIGHT, seed = 1L, config = LayoutConfig(columns))
             .groupingBy { it.row }
             .eachCount()
             .toSortedMap()
@@ -354,8 +369,8 @@ class TableLayoutTest {
         assertEquals(listOf(3, 3, 2, 2), rowCounts(10))
         assertEquals(listOf(3, 3, 3, 2), rowCounts(11))
         assertEquals(listOf(3, 3, 3), rowCounts(9))
-        assertEquals(listOf(4, 4, 4, 4), rowCounts(16, tablet = true))
-        assertEquals(listOf(4, 3, 3), rowCounts(10, tablet = true))
+        assertEquals(listOf(4, 4, 4, 4), rowCounts(16, columns = 4))
+        assertEquals(listOf(4, 3, 3), rowCounts(10, columns = 4))
     }
 
     @Test

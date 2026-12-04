@@ -66,7 +66,6 @@ import androidx.compose.ui.graphics.vector.PathParser
 import androidx.compose.ui.layout.onGloballyPositioned
 import androidx.compose.ui.layout.onSizeChanged
 import androidx.compose.ui.layout.positionInRoot
-import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.LocalViewConfiguration
 import androidx.compose.ui.platform.ViewConfiguration
@@ -141,7 +140,19 @@ internal object TableSpec {
     const val CARD_ASPECT = 136f / 98f
 
     /** Tablets: cards stop growing at this width (dp), so a big screen shows a table, not posters. */
-    const val MAX_CARD_WIDTH = 140f
+    const val MAX_CARD_WIDTH = 180f
+
+    /**
+     * The narrowest card the table deals at the default font size (dp; the mockup's card is 98):
+     * four columns need a 336dp table, so 360dp phones get four and 320dp ones three (task 419).
+     * Card text ignores the font scale, so with large text this grows by the font scale instead.
+     */
+    const val MIN_CARD_WIDTH = 72f
+    const val MIN_COLUMNS = 3
+
+    /** Rows of width-bound cards close up to this many card heights apart (a 30% gap for the names). */
+    const val ROW_PITCH = 1.3f
+    const val PHONE_COLUMNS = 4
 
     const val TOP_BAR = 52
     const val DEAL_MILLIS = 850
@@ -220,19 +231,12 @@ internal data class CardBox(
     val row: Int,
 )
 
-/** The table area in dp, and whether it is laid out with the tablet's four columns. */
+/** The table area in dp, and the number of grid [columns] it is laid out on. */
 internal data class TableArea(
     val width: Float,
     val height: Float,
-    val tablet: Boolean,
-) {
-    val columns: Int get() = if (tablet) TABLET_COLUMNS else PHONE_COLUMNS
-
-    private companion object {
-        const val PHONE_COLUMNS = 3
-        const val TABLET_COLUMNS = 4
-    }
-}
+    val columns: Int,
+)
 
 /** Where the dealt cards go, and how they move as they are dealt. */
 internal object TableGeometry {
@@ -244,8 +248,51 @@ internal object TableGeometry {
         val rows = rows(count, area)
         val usable = area.height - TableSpec.TOP_CLEAR - TableSpec.DECK_STRIP
         val byHeight = usable / (rows * TableSpec.OVERLAP_MARGIN) / TableSpec.CARD_ASPECT
-        val byWidth = area.width / area.columns - 2 * TableSpec.JITTER
+        // Neighbours jittered towards each other may overlap by up to one jitter (12dp, about 14%
+        // of a phone card), as rows may by the overlap margin.
+        val byWidth = area.width / area.columns - TableSpec.JITTER
         return minOf(byHeight, byWidth, TableSpec.MAX_CARD_WIDTH).coerceAtLeast(1f)
+    }
+
+    /**
+     * The columns for [count] cards on a [width] by [height] table, from the window and not a
+     * phone constant (task 419): as many as keep each card at least [TableSpec.MIN_CARD_WIDTH]
+     * (grown by a large [fontScale]) wide, but no fewer than three. From four up, the count that
+     * gives the biggest cards wins, the fewest columns on a tie: four on a phone, more on a
+     * landscape tablet, where four would leave small cards and wide gaps.
+     */
+    fun columns(
+        width: Float,
+        height: Float,
+        count: Int,
+        fontScale: Float = 1f,
+    ): Int {
+        val minCard = TableSpec.MIN_CARD_WIDTH * fontScale.coerceAtLeast(1f)
+        val fit = (width / (minCard + TableSpec.JITTER)).toInt()
+        if (fit < TableSpec.PHONE_COLUMNS) return TableSpec.MIN_COLUMNS
+        return (TableSpec.PHONE_COLUMNS..fit).maxBy { cardWidth(count, TableArea(width, height, it)) }
+    }
+
+    /**
+     * The top of a card that `layoutTable` put at [y] in [row]. When the width sets the card size
+     * (a phone's four columns), the rows' slots are taller than the cards: the rows then close up
+     * to [TableSpec.ROW_PITCH] card heights and the block sits in the middle of the table, rather
+     * than spreading over it with bands of empty felt. When the height sets it, nothing moves.
+     */
+    private fun rowTop(
+        y: Float,
+        row: Int,
+        count: Int,
+        cardWidth: Float,
+        area: TableArea,
+    ): Float {
+        val rows = rows(count, area)
+        val usable = area.height - TableSpec.TOP_CLEAR - TableSpec.DECK_STRIP
+        val slot = usable / rows
+        val pitch = minOf(slot, cardWidth * TableSpec.CARD_ASPECT * TableSpec.ROW_PITCH)
+        val top = (usable - rows * pitch + (pitch - cardWidth * TableSpec.CARD_ASPECT * TableSpec.OVERLAP_MARGIN)) / 2
+        val jitter = y - (TableSpec.TOP_CLEAR + row * slot)
+        return TableSpec.TOP_CLEAR + top.coerceAtLeast(0f) + row * pitch + jitter
     }
 
     /**
@@ -296,12 +343,12 @@ internal object TableGeometry {
         val cardWidth = cardWidth(count, area)
         val columnWidth = area.width / area.columns
         val placements: Map<Int, CardPlacement> =
-            layoutTable(count, area.width, area.height, seed, pinnedSlots, LayoutConfig(area.tablet))
+            layoutTable(count, area.width, area.height, seed, pinnedSlots, LayoutConfig(area.columns))
                 .associateBy { it.index }
         return cards.mapIndexed { index, card ->
             kept[card.athlete.id]?.takeIf { card.pinned } ?: placements.getValue(index).let {
                 val x = insideEdges(it.x + (columnWidth - cardWidth) / 2, it.rotation, cardWidth, area)
-                CardBox(x, it.y, it.rotation, it.column, it.row)
+                CardBox(x, rowTop(it.y, it.row, count, cardWidth, area), it.rotation, it.column, it.row)
             }
         }
     }
@@ -369,12 +416,12 @@ internal object TableGeometry {
             val index = boxes.size
             val held = boxes.mapIndexed { i, box -> i to (box.column to box.row) }.toMap() + (index to slot)
             val placement =
-                layoutTable(total, area.width, area.height, seed, held, LayoutConfig(area.tablet))
+                layoutTable(total, area.width, area.height, seed, held, LayoutConfig(area.columns))
                     .first { it.index == index }
             boxes +=
                 CardBox(
                     insideEdges(placement.x + (columnWidth - cardWidth) / 2, placement.rotation, cardWidth, area),
-                    placement.y,
+                    rowTop(placement.y, placement.row, total, cardWidth, area),
                     placement.rotation,
                     slot.first,
                     slot.second,
@@ -478,6 +525,7 @@ fun TableScreen(
                     onDismissNotice = viewModel::dismissNotice,
                     onCardHold = { id -> if (overlay == CardOverlayUiState.Closed) pinId = id },
                     onKeepSlot = viewModel::keepSlot,
+                    onColumns = viewModel::setColumns,
                     interestActions = TableInterestActions({ why = true }, viewModel::resetInterests),
                     reduceMotion = reduceMotion,
                     overlay = TableOverlayLink(topBar = !covered, liftedId = liftedId) { id, spot -> spots[id] = spot },
@@ -542,6 +590,7 @@ fun TableContent(
     overlay: TableOverlayLink = TableOverlayLink(),
     onCardHold: (String) -> Unit = {},
     interestActions: TableInterestActions = TableInterestActions(),
+    onColumns: (Int) -> Unit = {},
 ) {
     val darkTheme = MaterialTheme.colorScheme.background.luminance() < TableSpec.DARK_LUMINANCE
     val dealt = state as? TableUiState.Dealt
@@ -577,7 +626,7 @@ fun TableContent(
                                 onCardClick,
                                 onCardHold,
                                 onDismissNotice,
-                                onKeepSlot,
+                                GridLink(onKeepSlot, onColumns),
                                 overlay,
                             ),
                     )
@@ -635,8 +684,14 @@ private class TableActions(
     val cardClick: (String) -> Unit,
     val cardHold: (String) -> Unit,
     val dismissNotice: () -> Unit,
-    val keepSlot: (String, Int) -> Unit,
+    val grid: GridLink,
     val overlay: TableOverlayLink,
+)
+
+/** What the table tells its ViewModel about the grid: a pinned card's slot, and the column count. */
+private class GridLink(
+    val keepSlot: (String, Int) -> Unit,
+    val columns: (Int) -> Unit,
 )
 
 @Composable
@@ -647,8 +702,14 @@ private fun DealtTable(
     actions: TableActions,
 ) {
     val (width, height) = size
-    val tablet = LocalConfiguration.current.smallestScreenWidthDp >= TableViewModel.TABLET_MIN_WIDTH_DP
-    val area = TableArea(width, height, tablet)
+    // Sized from the window (task 419). Chosen for the deal, so a card put down never reflows the grid.
+    val fontScale = LocalDensity.current.fontScale
+    val columns =
+        remember(width, height, state.dealtCount, fontScale) {
+            TableGeometry.columns(width, height, state.dealtCount, fontScale)
+        }
+    LaunchedEffect(columns) { actions.grid.columns(columns) }
+    val area = TableArea(width, height, columns)
     // Pinned cards resting on the table: they stay put when the deck deals again.
     val resting = remember { mutableMapOf<String, CardBox>() }
     val dealtCards = state.cards.take(state.dealtCount)
@@ -671,7 +732,7 @@ private fun DealtTable(
     // A card pinned without a slot (dealt, put down, or pinned on the overlay) saves the one it lies in.
     val unsaved = state.cards.zip(dealt.boxes).filter { (card, _) -> card.pinned && card.slot == null }
     LaunchedEffect(state.number, unsaved) {
-        unsaved.forEach { (card, box) -> actions.keepSlot(card.athlete.id, TableGeometry.slot(box, area)) }
+        unsaved.forEach { (card, box) -> actions.grid.keepSlot(card.athlete.id, TableGeometry.slot(box, area)) }
     }
     val cardWidth = TableGeometry.cardWidth(state.cards.size, area)
     val deckTop = height - TableSpec.DECK_STRIP
