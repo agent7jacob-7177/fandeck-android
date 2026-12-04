@@ -55,6 +55,7 @@ import com.code7.fandeck.data.model.Athlete
 import com.code7.fandeck.ui.theme.EllipseFractions
 import com.code7.fandeck.ui.theme.TableColorStop
 import com.code7.fandeck.ui.theme.TableTokens
+import com.code7.fandeck.ui.theme.circleBrush
 import com.code7.fandeck.ui.theme.radialBrush
 import com.code7.fandeck.ui.theme.tableShadow
 import java.util.Locale
@@ -383,7 +384,7 @@ private object Overlays {
                         // radial-gradient(circle at 35% 30%, ...) out to the farthest corner.
                         val center = Offset(size.width * Css.PIN_LIGHT_X, size.height * Css.PIN_LIGHT_Y)
                         drawCircle(
-                            Brush.radialGradient(
+                            circleBrush(
                                 0f to TableTokens.FoilShine,
                                 Css.PIN_MID_STOP to TableTokens.FoilBright,
                                 1f to DeepAmber,
