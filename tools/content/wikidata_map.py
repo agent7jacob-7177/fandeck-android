@@ -6,6 +6,7 @@ recorded fixtures; `app/src/test/resources/fixtures/expected/` holds this module
 from __future__ import annotations
 
 import re
+import unicodedata
 from urllib.parse import quote
 
 PROP_STATS = {"appearances": "P1350", "goals": "P1351"}
@@ -270,7 +271,7 @@ def photo_from_imageinfo(info: dict | None) -> dict | None:
         return None
     meta = info.get("extmetadata", {})
     licence = (meta.get("LicenseShortName", {}).get("value") or "").strip()
-    credit = " ".join(TAG.sub("", meta.get("Artist", {}).get("value") or "").split())
+    credit = clean_credit(meta.get("Artist", {}).get("value"))
     page_url = info.get("descriptionurl")
     url = info.get("thumburl") or info.get("url")
     if not (licence and credit and page_url and url) or not ALLOWED_LICENCE.match(licence):
@@ -290,3 +291,225 @@ def intro_from_summary(summary: dict | None) -> dict | None:
     if not url:
         return None
     return {"text": summary["extract"], "source_url": url, "licence": "CC BY-SA 4.0"}
+
+
+# ---------------------------------------------------------------------------
+# Pack normalisation (DATA_FORMAT section 5, "Pack data rules"). Applied by build_pack.py to every
+# athlete that goes into a pack; checked by validate.py. Live lookups (section 7) are not changed.
+# ---------------------------------------------------------------------------
+
+# Position vocabulary per sport id. A sport without an entry keeps its Wikidata labels, minus numbers.
+# Each value is the group the position belongs to (None for a group itself).
+POSITIONS: dict[str, dict[str, str | None]] = {
+    "soccer": {
+        "goalkeeper": None,
+        "defender": None,
+        "centre-back": "defender",
+        "full-back": "defender",
+        "wing-back": "defender",
+        "sweeper": "defender",
+        "midfielder": None,
+        "defensive midfielder": "midfielder",
+        "central midfielder": "midfielder",
+        "attacking midfielder": "midfielder",
+        "forward": None,
+        "winger": "forward",
+        "centre-forward": "forward",
+        "striker": "forward",
+    },
+}
+
+# Wikidata labels that name a vocabulary position in other words.
+POSITION_ALIASES: dict[str, dict[str, str]] = {
+    "soccer": {
+        "10": "attacking midfielder",  # Q23806, the number ten, used as a position for a playmaker
+        "number 10": "attacking midfielder",
+        "playmaker": "attacking midfielder",
+        "center-back": "centre-back",
+        "centre back": "centre-back",
+        "center back": "centre-back",
+        "central defender": "centre-back",
+        "fullback": "full-back",
+        "full back": "full-back",
+        "wingback": "wing-back",
+        "libero": "sweeper",
+        "center forward": "centre-forward",
+        "centre forward": "centre-forward",
+        "center-forward": "centre-forward",
+    },
+}
+
+# Archaic positions (the 2-3-5 era) and the modern position used only when no modern one is listed.
+ARCHAIC_POSITIONS: dict[str, dict[str, str]] = {
+    "soccer": {
+        "wing half": "midfielder",  # Q8025128, a subclass of midfielder on Wikidata
+        "centerhalf": "midfielder",  # Q1109563, the 2-3-5 centre half (de: Mittelläufer), a half-back
+        "half-back": "midfielder",
+        "inside forward": "forward",
+        "outside forward": "winger",
+    },
+}
+
+NUMBER = re.compile(r"^\d+$")
+
+
+def normalise_positions(positions: list[str], sport: str) -> list[str]:
+    """Positions in the sport's vocabulary, most specific first.
+
+    1. Aliases map to their vocabulary position ("10" -> "attacking midfielder").
+    2. Archaic positions are dropped when a modern one is listed, else replaced by their modern position.
+    3. Bare numbers are dropped (a sport without a vocabulary keeps its other labels).
+    4. Duplicates are dropped; a position is moved just before its group ("sweeper" before "defender").
+       Otherwise the Wikidata order is kept.
+    """
+    aliases = POSITION_ALIASES.get(sport, {})
+    archaic = ARCHAIC_POSITIONS.get(sport, {})
+    groups = POSITIONS.get(sport, {})
+    modern: list[str] = []
+    fallback: list[str] = []
+    for label in positions:
+        key = " ".join(label.split()).lower()
+        key = aliases.get(key, key)
+        if key in archaic:
+            fallback.append(archaic[key])
+        elif not NUMBER.match(key):
+            modern.append(key)
+    chosen = list(dict.fromkeys(modern or fallback))
+    out: list[str] = []
+    for position in chosen:
+        if position in out:
+            continue
+        out += [c for c in chosen if groups.get(c) == position and c not in out]
+        out.append(position)
+    return out
+
+
+# Words that only say "club" or "football" in a club's name; removed to find the club's stem.
+CLUB_WORDS = {
+    "fc", "cf", "afc", "sc", "ac", "il", "if", "ik", "fk", "bk", "sk",
+    "club", "clube", "football", "fotball", "fotboll", "fussball", "futbol", "futebol", "calcio",
+}
+
+
+def club_stem(name: str) -> str:
+    """Lower-case name without accents, dots and CLUB_WORDS: "Kolbotn Fotball" and "Kolbotn IL" -> "kolbotn"."""
+    plain = unicodedata.normalize("NFKD", name).encode("ascii", "ignore").decode().lower().replace(".", "")
+    words = re.split(r"[^a-z0-9]+", plain)
+    return " ".join(w for w in words if w and w not in CLUB_WORDS)
+
+
+def _years(spell: dict) -> tuple[int, int] | None:
+    start, end = spell.get("start"), spell.get("end")
+    if not start and not end:
+        return None
+    first = int((start or end)[:4])
+    last = int(end[:4]) if end else (9999 if start else first)
+    return first, last
+
+
+def spells_touch(a: dict, b: dict) -> bool:
+    """True when the spells share a year (an end year equal to a start year counts), or either is undated."""
+    ya, yb = _years(a), _years(b)
+    if ya is None or yb is None:
+        return True
+    return ya[0] <= yb[1] and yb[0] <= ya[1]
+
+
+def same_club(a: dict, b: dict) -> bool:
+    """Two club spells at different Wikidata items that are one club: same stem and the spells touch."""
+    return (
+        a.get("kind") == "club"
+        and b.get("kind") == "club"
+        and a.get("team_id") != b.get("team_id")
+        and club_stem(a.get("team_name", "")) == club_stem(b.get("team_name", ""))
+        and spells_touch(a, b)
+    )
+
+
+def _merge_spells(a: dict, b: dict) -> dict:
+    """One spell from two: the dated, earlier-starting spell (then the one with more appearances) keeps
+    its team, kind and loan; dates span both; each stat takes the larger value, never the sum, because
+    the two items usually describe the same seasons."""
+    def rank(s: dict) -> tuple:
+        return (_years(s) is None, date_key(s.get("start")), -(s.get("stats") or {}).get("appearances", 0))
+
+    keep, other = sorted((a, b), key=rank)
+    merged = dict(keep)
+    dated = [s for s in (a, b) if _years(s) is not None]
+    starts = [s["start"] for s in dated if s.get("start")]
+    if starts:
+        merged["start"] = min(starts, key=date_key)
+    if any(s.get("start") and not s.get("end") for s in dated):
+        merged.pop("end", None)
+    else:
+        ends = [s["end"] for s in dated if s.get("end")]
+        if ends:
+            merged["end"] = max(ends, key=date_key)
+    stats = dict(keep.get("stats") or {})
+    for key, value in (other.get("stats") or {}).items():
+        stats[key] = max(stats.get(key, value), value)
+    merged["stats"] = stats
+    return merged
+
+
+def merge_same_club(teams: list[dict]) -> list[dict]:
+    """Merge every pair of spells for which `same_club` holds, then sort by start, undated last."""
+    out = [dict(t) for t in teams]
+    merged = True
+    while merged:
+        merged = False
+        for i, a in enumerate(out):
+            j = next((j for j in range(i + 1, len(out)) if same_club(a, out[j])), None)
+            if j is not None:
+                out[i] = _merge_spells(a, out[j])
+                del out[j]
+                merged = True
+                break
+    return sorted(out, key=lambda t: date_key(t.get("start")))
+
+
+HIDDEN = re.compile(r"<(\w+)\b[^>]*\bstyle=\"[^\"]*display:\s*none[^\"]*\"[^>]*>.*?</\1>", re.IGNORECASE | re.DOTALL)
+REPEAT = re.compile(r"(.{3,}?)(?:\s*\1)+")
+UNKNOWN_AUTHOR = "Unknown author"
+
+
+def clean_credit(credit: str | None) -> str | None:
+    """Plain-text credit: hidden elements and tags removed, whitespace collapsed, a text repeated back to back
+    kept once ("Unknown authorUnknown author" -> "Unknown author"). None when nothing is left."""
+    text = " ".join(TAG.sub("", HIDDEN.sub("", credit or "")).split())
+    match = REPEAT.fullmatch(text)
+    if match:
+        text = match.group(1).strip()
+    return text or None
+
+
+# Commons serves thumbnails only at standard widths and answers 400 to others, 640 included
+# (checked 2026-12-04). For iiurlwidth=640 it returns the 960 step, or the original when the file is narrower.
+THUMB_WIDTH = 960
+THUMB_URL = re.compile(r"^https://(upload|thumb)\.wikimedia\.org/wikipedia/commons/thumb/\w/\w\w/[^/?]+/(\d+)px-[^/?]+$")
+ORIGINAL_URL = re.compile(r"^https://upload\.wikimedia\.org/wikipedia/commons/\w/\w\w/[^/?]+$")
+
+
+def photo_url_problem(url: str) -> str | None:
+    """Why a pack photo URL is not the thumbnail Commons serves for a 640 request, or None when it is."""
+    thumb = THUMB_URL.match(url)
+    if thumb:
+        width = int(thumb.group(2))
+        return None if width == THUMB_WIDTH else f"thumbnail width {width}px is not the {THUMB_WIDTH}px step"
+    if ORIGINAL_URL.match(url):
+        return None
+    return "not a Commons upload URL without a query string"
+
+
+def normalise_for_pack(athlete: dict) -> dict:
+    """A copy of the athlete with positions, club spells and photo credit normalised for a pack."""
+    out = dict(athlete)
+    out["positions"] = normalise_positions(athlete.get("positions") or [], athlete.get("sport", ""))
+    out["teams"] = merge_same_club(athlete.get("teams") or [])
+    photo = athlete.get("photo")
+    if photo:
+        photo = dict(photo)
+        photo["url"] = photo["url"].split("?", 1)[0]
+        photo["credit"] = clean_credit(photo.get("credit")) or UNKNOWN_AUTHOR
+        out["photo"] = photo
+    return out

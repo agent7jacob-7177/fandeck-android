@@ -104,3 +104,122 @@ def test_fixture_pack_is_reviewed_and_sourced():
         assert athlete["reviewed"] is True and athlete["review"]["status"] == "approved"
         assert len(athlete["facts"]) >= 3
         assert all(f["source_url"] in athlete["sources"] for f in athlete["facts"])
+
+
+# ── Pack normalisation (task 425) ───────────────────────────────────────────
+
+
+def test_archaic_position_dropped_when_a_modern_one_is_listed():
+    assert wm.normalise_positions(["wing half", "forward"], "soccer") == ["forward"]
+    assert wm.normalise_positions(["wing half", "forward", "midfielder"], "soccer") == ["forward", "midfielder"]
+
+
+def test_archaic_position_alone_becomes_its_modern_position():
+    assert wm.normalise_positions(["centerhalf"], "soccer") == ["midfielder"]
+    assert wm.normalise_positions(["wing half"], "soccer") == ["midfielder"]
+
+
+def test_number_ten_is_attacking_midfielder_and_other_numbers_are_dropped():
+    assert wm.normalise_positions(["10"], "soccer") == ["attacking midfielder"]
+    assert wm.normalise_positions(["7", "winger"], "soccer") == ["winger"]
+    assert wm.normalise_positions(["10", "batter"], "cricket") == ["batter"]
+
+
+def test_specific_position_comes_before_its_group_and_duplicates_go():
+    assert wm.normalise_positions(["wing half", "forward", "winger"], "soccer") == ["winger", "forward"]
+    assert wm.normalise_positions(["defender", "sweeper"], "soccer") == ["sweeper", "defender"]
+    assert wm.normalise_positions(["Midfielder", "10", "attacking midfielder"], "soccer") == [
+        "attacking midfielder",
+        "midfielder",
+    ]
+    assert wm.normalise_positions(["forward", "midfielder"], "soccer") == ["forward", "midfielder"]
+
+
+def test_aliases_map_to_vocabulary():
+    assert wm.normalise_positions(["center-back", "fullback"], "soccer") == ["centre-back", "full-back"]
+
+
+def test_credit_hidden_duplicate_is_removed():
+    raw = 'Unknown author<span style="display: none;">Unknown author</span>'
+    assert wm.clean_credit(raw) == "Unknown author"
+    assert wm.clean_credit("Unknown authorUnknown author") == "Unknown author"
+    assert wm.clean_credit("Bryan Berlin Bryan Berlin") == "Bryan Berlin"
+    assert wm.clean_credit('<a href="//commons.wikimedia.org/wiki/User:Ailura">Ailura</a>') == "Ailura"
+    assert wm.clean_credit("Rob Poetsch on Flickr; cropped by Blackcat") == "Rob Poetsch on Flickr; cropped by Blackcat"
+    assert wm.clean_credit("<span></span>") is None
+
+
+def test_photo_from_imageinfo_does_not_repeat_hidden_credit():
+    info = {
+        "descriptionurl": "https://commons.wikimedia.org/wiki/File:Pele.jpg",
+        "thumburl": "https://upload.wikimedia.org/wikipedia/commons/5/5e/Pele.jpg",
+        "extmetadata": {
+            "Artist": {"value": 'Unknown author<span style="display: none;">Unknown author</span>'},
+            "LicenseShortName": {"value": "Public domain"},
+        },
+    }
+    assert wm.photo_from_imageinfo(info)["credit"] == "Unknown author"
+
+
+def _spell(team_id, name, start=None, end=None, **stats):
+    spell = {"team_id": team_id, "team_name": name, "kind": "club", "loan": False, "stats": stats}
+    if start:
+        spell["start"] = start
+    if end:
+        spell["end"] = end
+    return spell
+
+
+def test_club_stem_drops_club_words_accents_and_dots():
+    assert wm.club_stem("Kolbotn Fotball") == wm.club_stem("Kolbotn IL") == "kolbotn"
+    assert wm.club_stem("Santos FC") == wm.club_stem("Santos F.C.") == "santos"
+    assert wm.club_stem("Umeå IK") == "umea"
+    assert wm.club_stem("FC Barcelona C") != wm.club_stem("FC Barcelona")
+    assert wm.club_stem("Real Madrid Castilla") != wm.club_stem("Real Madrid Club de Fútbol")
+
+
+def test_same_club_items_whose_spells_touch_are_merged():
+    teams = [
+        _spell("Q3289333", "Kolbotn Fotball", "2010", "2011", appearances=30, goals=15),
+        {**_spell("Q751994", "Norway women's national football team", "2011"), "kind": "national"},
+        _spell("Q1779098", "Kolbotn IL", "2011", "2011", appearances=20, goals=12),
+        _spell("Q1368012", "Stabæk Fotball Kvinner", "2012", "2012"),
+    ]
+    merged = wm.merge_same_club(teams)
+    kolbotn = [t for t in merged if wm.club_stem(t["team_name"]) == "kolbotn"]
+    assert kolbotn == [_spell("Q3289333", "Kolbotn Fotball", "2010", "2011", appearances=30, goals=15)]
+    assert len(merged) == 3
+
+
+def test_undated_duplicate_merges_into_dated_spell_and_open_end_wins():
+    merged = wm.merge_same_club([
+        _spell("Q20792292", "Umeå IK", "2004", "2008", appearances=103),
+        _spell("Q1856774", "Umeå IK"),
+    ])
+    assert merged == [_spell("Q20792292", "Umeå IK", "2004", "2008", appearances=103)]
+    merged = wm.merge_same_club([_spell("Q1", "Kolbotn IL", "2015"), _spell("Q2", "Kolbotn Fotball", "2010", "2015")])
+    assert merged == [{**_spell("Q2", "Kolbotn Fotball", "2010"), "stats": {}}]
+
+
+def test_spells_that_do_not_touch_or_share_an_item_stay_apart():
+    apart = [_spell("Q1", "Santos FC", "2009", "2010"), _spell("Q2", "Santos F.C.", "2011", "2011")]
+    assert wm.merge_same_club(apart) == apart
+    same_item = [_spell("Q1", "Santos FC", "2009", "2010"), _spell("Q1", "Santos FC", "2009", "2009")]
+    assert wm.merge_same_club(same_item) == same_item
+    reserve = [_spell("Q1", "FC Barcelona C", "2003", "2004"), _spell("Q2", "FC Barcelona", "2004", "2021")]
+    assert wm.merge_same_club(reserve) == reserve
+
+
+def test_photo_url_rule_accepts_960_step_and_originals_only():
+    base = "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1c/Pedri.jpg/"
+    assert wm.photo_url_problem(base + "960px-Pedri.jpg") is None
+    assert wm.photo_url_problem("https://upload.wikimedia.org/wikipedia/commons/3/39/Birgit_Prinz.jpg") is None
+    assert "640px" in wm.photo_url_problem(base + "640px-Pedri.jpg")
+    assert wm.photo_url_problem("https://upload.wikimedia.org/wikipedia/commons/3/39/B.jpg?utm_source=x")
+    assert wm.photo_url_problem("https://example.com/b.jpg")
+
+
+def test_normalise_for_pack_is_idempotent_on_the_published_pack():
+    pack = json.loads((ROOT / "content/v1/soccer/pack.json").read_text())
+    for athlete in pack["athletes"]:
+        assert wm.normalise_for_pack(athlete) == athlete, athlete["name"]
