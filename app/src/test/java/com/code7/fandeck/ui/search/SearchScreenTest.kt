@@ -40,7 +40,7 @@ class SearchScreenTest {
     fun `idle shows the hint`() {
         show(SearchUiState())
         rule.onNodeWithText(context.getString(R.string.search_hint)).assertIsDisplayed()
-        rule.onNodeWithText(context.getString(R.string.search_label)).assertIsDisplayed()
+        rule.onNodeWithContentDescription(context.getString(R.string.search_label)).assertIsDisplayed()
     }
 
     @Test
@@ -103,7 +103,7 @@ class SearchScreenTest {
                 SearchHit("Q3", "Live Athlete", "a cricketer"),
             )
         show(SearchUiState("ath", SearchUiState.Status.Results(hits, setOf("Q1"))))
-        rule.onNodeWithText(context.getString(R.string.search_featured)).assertIsDisplayed()
+        rule.onNodeWithText(context.getString(R.string.search_featured, 1).uppercase()).assertIsDisplayed()
     }
 
     @Test
@@ -119,7 +119,7 @@ class SearchScreenTest {
         val liveNodes =
             rule
                 .onAllNodes(
-                    hasText(context.getString(R.string.search_live), ignoreCase = false),
+                    hasText(context.getString(R.string.search_live).uppercase(), ignoreCase = false),
                 ).fetchSemanticsNodes()
         assertEquals(1, liveNodes.size)
     }
@@ -134,7 +134,7 @@ class SearchScreenTest {
         assertEquals(
             0,
             rule
-                .onAllNodes(hasText(context.getString(R.string.search_live)))
+                .onAllNodes(hasText(context.getString(R.string.search_live).uppercase()))
                 .fetchSemanticsNodes()
                 .size,
         )
@@ -150,9 +150,36 @@ class SearchScreenTest {
         assertEquals(
             0,
             rule
-                .onAllNodes(hasText(context.getString(R.string.search_featured)))
+                .onAllNodes(hasText("FEATURED", substring = true))
                 .fetchSemanticsNodes()
                 .size,
         )
+    }
+
+    @Test
+    fun `a live result has an initials avatar and the unreviewed tag`() {
+        val hits = listOf(SearchHit("Q3", "Smriti Mandhana", "Indian cricketer"))
+        show(SearchUiState("sm", SearchUiState.Status.Results(hits, emptySet())))
+        rule.onNodeWithText("SM", useUnmergedTree = true).assertExists()
+        rule.onNodeWithText("UNREVIEWED").assertIsDisplayed()
+    }
+
+    @Test
+    fun `initials take the first and last words`() {
+        assertEquals("SM", initials("Smriti Mandhana"))
+        assertEquals("SH", initials("Son  Heung-min"))
+        assertEquals("P", initials("Pelé"))
+        assertEquals("LM", initials("Lionel Andrés Messi"))
+        assertEquals("", initials(" "))
+    }
+
+    @Test
+    fun `the arrow closes search`() {
+        var closed = 0
+        rule.setContent {
+            FanDeckTheme { SearchContent(SearchUiState(), {}, {}, {}, onClose = { closed++ }) }
+        }
+        rule.onNodeWithContentDescription(context.getString(R.string.search_close)).performClick()
+        assertEquals(1, closed)
     }
 }

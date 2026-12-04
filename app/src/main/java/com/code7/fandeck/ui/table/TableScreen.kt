@@ -2,6 +2,7 @@
 
 package com.code7.fandeck.ui.table
 
+import android.os.Build
 import androidx.compose.animation.core.Animatable
 import androidx.compose.animation.core.CubicBezierEasing
 import androidx.compose.animation.core.LinearEasing
@@ -50,6 +51,7 @@ import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.blur
 import androidx.compose.ui.draw.drawBehind
 import androidx.compose.ui.geometry.CornerRadius
 import androidx.compose.ui.geometry.Offset
@@ -220,6 +222,9 @@ internal object TableSpec {
     const val GLOW_STOP = 0.7f
     const val GLOW_SPREAD = 10f
     const val GLOW_CORNER = 16f
+
+    /** `.blurhold`: the table under search is blurred by 6dp. */
+    const val SEARCH_BLUR = 6
 }
 
 /** Where one card rests: top left corner in the table area, tilt, and the layout slot. */
@@ -465,7 +470,10 @@ internal object TableGeometry {
  * overlay puts the card down on the table ([TableViewModel.putDown]). A card opened elsewhere
  * (search, a deep link) is lifted with [CardOverlayViewModel.open] and lands on the table too.
  * Holding a table card, or the overlay's pin button, opens the pin sheet.
- * [liftFrom] is where a card opened elsewhere lay, when that is known.
+ *
+ * While [search] is set, it is drawn over the table, which blurs and drops its top bar (task 420);
+ * a card opened from it lifts over search, and closing that card puts it down and calls
+ * [onSearchDone], so the card is seen to land on the table.
  */
 @Composable
 fun TableScreen(
@@ -474,19 +482,14 @@ fun TableScreen(
     onSearch: () -> Unit,
     modifier: Modifier = Modifier,
     reduceMotion: Boolean = rememberReduceMotion(),
-    liftFrom: CardSpot? = null,
+    search: (@Composable (SearchLayer) -> Unit)? = null,
+    onSearchDone: () -> Unit = {},
 ) {
     val state by viewModel.state.collectAsStateWithLifecycle()
     val overlay by overlayViewModel.state.collectAsStateWithLifecycle()
     val spots = remember { mutableStateMapOf<String, CardSpot>() }
     var origin by remember { mutableStateOf<CardSpot?>(null) }
-    val liftedId =
-        when (val card = overlay) {
-            is CardOverlayUiState.Open -> card.athlete.id.takeUnless { card.closing }
-            is CardOverlayUiState.Loading -> card.id
-            is CardOverlayUiState.Failed -> card.id
-            CardOverlayUiState.Closed -> null
-        }
+    val liftedId = liftedId(overlay)
     val closingId = (overlay as? CardOverlayUiState.Open)?.takeIf { it.closing }?.athlete?.id
     var pinId by rememberSaveable { mutableStateOf<String?>(null) }
     val pinRequest = rememberPinRequest(pinId, state, overlayViewModel)
@@ -498,21 +501,21 @@ fun TableScreen(
             CardOverlay(
                 state = overlay,
                 actions =
-                    CardOverlayActions(
-                        selectYear = overlayViewModel::selectYear,
-                        backToToday = overlayViewModel::backToToday,
-                        close = { overlayViewModel.close()?.let(viewModel::putDown) },
-                        pin = { pinId = (overlay as? CardOverlayUiState.Open)?.athlete?.id },
-                        dropped = {
-                            origin = null
-                            overlayViewModel.dropped()
+                    overlayActions(
+                        overlayViewModel,
+                        close = {
+                            overlayViewModel.close()?.let(viewModel::putDown)
+                            if (search != null) onSearchDone()
                         },
-                    ),
-                origin = origin ?: liftFrom,
+                        pin = { pinId = (overlay as? CardOverlayUiState.Open)?.athlete?.id },
+                    ) { origin = null },
+                origin = origin,
                 target = closingId?.let { spots[it] },
                 reduceMotion = reduceMotion,
             ) { covered ->
+                val searching = search != null
                 TableContent(
+                    modifier = if (searching) Modifier.underSearch() else Modifier,
                     state = state,
                     onSearch = onSearch,
                     onDealAgain = viewModel::dealAgain,
@@ -528,7 +531,13 @@ fun TableScreen(
                     onColumns = { viewModel.columns = it },
                     interestActions = interestActions(viewModel) { why = true },
                     reduceMotion = reduceMotion,
-                    overlay = TableOverlayLink(topBar = !covered, liftedId = liftedId) { id, spot -> spots[id] = spot },
+                    overlay = TableOverlayLink(!covered && !searching, liftedId) { id, spot -> spots[id] = spot },
+                )
+                search?.invoke(
+                    SearchLayer(covered) { id, spot ->
+                        origin = spot
+                        overlayViewModel.open(id)
+                    },
                 )
             }
         }
@@ -545,6 +554,46 @@ private fun interestActions(
     hide = { viewModel.setBannerHidden(true) },
     show = { viewModel.setBannerHidden(false) },
 )
+
+/** The card that is up off the table, and so drawn there as a gap; null when none is. */
+private fun liftedId(overlay: CardOverlayUiState): String? =
+    when (overlay) {
+        is CardOverlayUiState.Open -> overlay.athlete.id.takeUnless { overlay.closing }
+        is CardOverlayUiState.Loading -> overlay.id
+        is CardOverlayUiState.Failed -> overlay.id
+        CardOverlayUiState.Closed -> null
+    }
+
+/** The overlay's actions: [close] puts the card down, [pin] opens the pin sheet, [dropped] follows the landing. */
+private fun overlayActions(
+    overlayViewModel: CardOverlayViewModel,
+    close: () -> Unit,
+    pin: () -> Unit,
+    dropped: () -> Unit,
+) = CardOverlayActions(
+    selectYear = overlayViewModel::selectYear,
+    backToToday = overlayViewModel::backToToday,
+    close = close,
+    pin = pin,
+    dropped = {
+        dropped()
+        overlayViewModel.dropped()
+    },
+)
+
+/**
+ * What the table gives the search drawn over it: whether a card is [covered] it (back then puts
+ * the card down, not search away), and [openCard], which lifts a result from where it lay.
+ */
+class SearchLayer(
+    val covered: Boolean,
+    val openCard: (id: String, from: CardSpot?) -> Unit,
+)
+
+/** The table under search (`.blurhold`): blurred where the platform can (API 31+), and hidden from TalkBack. */
+internal fun Modifier.underSearch(): Modifier =
+    then(if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) Modifier.blur(TableSpec.SEARCH_BLUR.dp) else Modifier)
+        .clearAndSetSemantics {}
 
 /** The "Why these cards?" sheet for the table's deal; null when there is nothing learned to show. */
 private fun interestSheet(state: TableUiState): InterestSheetState? =

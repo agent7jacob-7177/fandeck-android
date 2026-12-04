@@ -73,9 +73,10 @@ class SearchA11yScreenshotTest {
         show(darkTheme = true)
         val walk = composeTestRule.assertNamedTargets().record("search")
         walk.assertReadsInOrder(
+            "Close search",
             "Search athletes",
             "Clear search",
-            "Featured athletes",
+            "Featured · 2",
             // The card reads what the table's card reads: name, position, country.
             "Erling Haaland, forward, Norway",
             "Megan Rapinoe, wing half, United States",
@@ -106,7 +107,7 @@ class SearchA11yScreenshotTest {
                 LocalAsyncImagePreviewHandler provides AsyncImagePreviewHandler { image },
             ) {
                 FanDeckTheme(darkTheme = darkTheme) {
-                    SearchContent(results, {}, {}, {}, onCardHold = onHold)
+                    OverTable { SearchContent(results, {}, {}, {}, onCardHold = onHold) }
                 }
             }
         }

@@ -7,6 +7,11 @@
     <string name="search_empty">No athletes found</string>
     <string name="search_error">Search failed. Check your connection and try again.</string>
     <string name="search_retry">Retry</string>
-    <string name="search_featured">Featured athletes</string>
+    <!-- The section label over the featured cards: "Featured · 2" (shown in capitals). -->
+    <string name="search_featured">Featured · %d</string>
     <string name="search_live">Live results</string>
+    <!-- The search bar's back arrow (task 420). -->
+    <string name="search_close">Close search</string>
+    <!-- The tag on a live result: it is not from the reviewed pack. -->
+    <string name="search_unreviewed">Unreviewed</string>
 </resources>
