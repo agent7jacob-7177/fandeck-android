@@ -2,6 +2,7 @@ package com.code7.fandeck.data.settings
 
 import androidx.datastore.core.DataStore
 import androidx.datastore.preferences.core.Preferences
+import androidx.datastore.preferences.core.booleanPreferencesKey
 import androidx.datastore.preferences.core.edit
 import androidx.datastore.preferences.core.stringPreferencesKey
 import kotlinx.coroutines.flow.Flow
@@ -19,6 +20,17 @@ class SettingsRepository(
 ) {
     companion object {
         private val THEME_MODE_KEY = stringPreferencesKey("theme_mode")
+        private val DEALT_FOR_YOU_HIDDEN_KEY = booleanPreferencesKey("dealt_for_you_hidden")
+    }
+
+    /** True once the user has hidden the table's "Dealt for you" banner (task 418); false by default. */
+    val dealtForYouHidden: Flow<Boolean> =
+        dataStore.data
+            .map { preferences -> preferences[DEALT_FOR_YOU_HIDDEN_KEY] ?: false }
+            .onEmpty { emit(false) }
+
+    suspend fun setDealtForYouHidden(hidden: Boolean) {
+        dataStore.edit { preferences -> preferences[DEALT_FOR_YOU_HIDDEN_KEY] = hidden }
     }
 
     val themeMode: Flow<ThemeMode> =

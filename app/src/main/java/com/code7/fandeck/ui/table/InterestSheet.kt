@@ -45,6 +45,7 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.SolidColor
+import androidx.compose.ui.graphics.StrokeCap
 import androidx.compose.ui.graphics.TransformOrigin
 import androidx.compose.ui.graphics.compositeOver
 import androidx.compose.ui.graphics.graphicsLayer
@@ -133,7 +134,8 @@ internal object InterestSpec {
 
 /**
  * "Dealt for you" over a personalised deal (`.foryou`): the top three interests, how
- * many of the cards are [wildcards], and the way into the sheet.
+ * many of the cards are [wildcards], the way into the sheet, and [onHide], which puts the banner
+ * away (task 418; the table's overflow menu brings it back).
  */
 @Composable
 fun DealtForYouBanner(
@@ -141,6 +143,7 @@ fun DealtForYouBanner(
     wildcards: Int,
     onWhy: () -> Unit,
     modifier: Modifier = Modifier,
+    onHide: () -> Unit = {},
 ) {
     val colors = MaterialTheme.colorScheme
     val dark = isDark()
@@ -160,7 +163,7 @@ fun DealtForYouBanner(
             .pointerInput(Unit) { detectTapGestures {} }
             // TalkBack reads the title, wildcards and chips as one line; "Why these?" stays its own button.
             .semantics(mergeDescendants = true) {}
-            .padding(start = 12.dp, end = 4.dp, bottom = 9.dp),
+            .padding(start = 12.dp, end = 0.dp, bottom = 9.dp),
     ) {
         Row(verticalAlignment = Alignment.CenterVertically) {
             Icon(SparkIcon, contentDescription = null, modifier = Modifier.size(14.dp), tint = colors.tertiary)
@@ -189,6 +192,7 @@ fun DealtForYouBanner(
                     color = colors.primary,
                 )
             }
+            HideButton(onHide)
         }
         // Chips that do not fit on one line (long names, large text) go on to the next.
         FlowRow(
@@ -197,6 +201,26 @@ fun DealtForYouBanner(
         ) {
             rows.take(InterestCounts.BANNER_CHIPS).forEach { Chip(it.label, wildcard = false) }
         }
+    }
+}
+
+/** The banner's cross (task 418), with a 48dp target. */
+@Composable
+private fun HideButton(onHide: () -> Unit) {
+    val label = stringResource(R.string.interest_banner_hide)
+    Box(
+        Modifier
+            .size(InterestSpec.Touch)
+            .clickable(role = Role.Button, onClick = onHide)
+            .semantics { contentDescription = label },
+        contentAlignment = Alignment.Center,
+    ) {
+        Icon(
+            CloseIcon,
+            contentDescription = null,
+            modifier = Modifier.size(16.dp),
+            tint = MaterialTheme.colorScheme.onSurfaceVariant,
+        )
     }
 }
 
@@ -460,5 +484,17 @@ private val SparkIcon: ImageVector by lazy {
         .addPath(
             pathData = PathParser().parsePathString("M12 2l2 7 7 3-7 3-2 7-2-7-7-3 7-3z").toNodes(),
             fill = SolidColor(Color.Black),
+        ).build()
+}
+
+/** A thin cross: hides the banner. */
+private val CloseIcon: ImageVector by lazy {
+    ImageVector
+        .Builder(defaultWidth = 24.dp, defaultHeight = 24.dp, viewportWidth = 24f, viewportHeight = 24f)
+        .addPath(
+            pathData = PathParser().parsePathString("M6 6L18 18M18 6L6 18").toNodes(),
+            stroke = SolidColor(Color.Black),
+            strokeLineWidth = 2.4f,
+            strokeLineCap = StrokeCap.Round,
         ).build()
 }

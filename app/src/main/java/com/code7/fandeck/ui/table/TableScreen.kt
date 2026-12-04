@@ -525,8 +525,8 @@ fun TableScreen(
                     onDismissNotice = viewModel::dismissNotice,
                     onCardHold = { id -> if (overlay == CardOverlayUiState.Closed) pinId = id },
                     onKeepSlot = viewModel::keepSlot,
-                    onColumns = viewModel::setColumns,
-                    interestActions = TableInterestActions({ why = true }, viewModel::resetInterests),
+                    onColumns = { viewModel.columns = it },
+                    interestActions = interestActions(viewModel) { why = true },
                     reduceMotion = reduceMotion,
                     overlay = TableOverlayLink(topBar = !covered, liftedId = liftedId) { id, spot -> spots[id] = spot },
                 )
@@ -535,16 +535,32 @@ fun TableScreen(
     }
 }
 
+/** The banner's and the overflow's actions on [viewModel]; [why] opens the sheet. */
+private fun interestActions(
+    viewModel: TableViewModel,
+    why: () -> Unit,
+) = TableInterestActions(
+    why = why,
+    reset = viewModel::resetInterests,
+    hide = { viewModel.setBannerHidden(true) },
+    show = { viewModel.setBannerHidden(false) },
+)
+
 /** The "Why these cards?" sheet for the table's deal; null when there is nothing learned to show. */
 private fun interestSheet(state: TableUiState): InterestSheetState? =
     (state as? TableUiState.Dealt)
         ?.takeIf { it.interests.isNotEmpty() }
         ?.let { InterestSheetState(it.interests, it.forYou, TableViewModel.WILDCARDS) }
 
-/** The banner's "Why these?" and the overflow's "Reset interests". */
+/**
+ * The banner's "Why these?" (also in the overflow) and the overflow's "Reset interests"; [hide]
+ * puts the banner away and [show], in the overflow while it is hidden, brings it back (task 418).
+ */
 class TableInterestActions(
     val why: () -> Unit = {},
     val reset: () -> Unit = {},
+    val hide: () -> Unit = {},
+    val show: () -> Unit = {},
 )
 
 /** The pin sheet for athlete [id], as the table or the lifted card shows them; null for no sheet. */
@@ -594,9 +610,9 @@ fun TableContent(
 ) {
     val darkTheme = MaterialTheme.colorScheme.background.luminance() < TableSpec.DARK_LUMINANCE
     val dealt = state as? TableUiState.Dealt
-    val banner = dealt != null && dealt.personalised && dealt.interests.isNotEmpty()
+    val banner = dealt?.banner == true
     // The cards lie below the banner, as in screen 10. Kept while the overlay hides the banner, so
-    // the cards do not move under a lifted card.
+    // the cards do not move under a lifted card; a banner the user hid gives its room back.
     var bannerHeight by remember { mutableFloatStateOf(0f) }
     val bannerClear = if (banner) (bannerHeight + TableSpec.BANNER_GAP).dp else 0.dp
     Box(modifier = modifier.fillMaxSize()) {
@@ -634,21 +650,29 @@ fun TableContent(
             }
         }
         if (overlay.topBar) {
-            val canReset = dealt?.interests?.isNotEmpty() == true
-            TableBars(dealt?.takeIf { banner }, canReset, onSearch, interestActions) { bannerHeight = it }
+            val learned = dealt?.interests?.isNotEmpty() == true
+            val hidden = dealt?.personalised == true && dealt.bannerHidden
+            val menu = OverflowState(canReset = learned, canShowBanner = learned && hidden)
+            TableBars(dealt?.takeIf { banner }, menu, onSearch, interestActions) { bannerHeight = it }
         }
     }
 }
 
+/** What the overflow offers: "Why these cards?" and "Reset interests", and "Show Dealt for you". */
+private data class OverflowState(
+    val canReset: Boolean,
+    val canShowBanner: Boolean,
+)
+
 /**
  * The top bar, and under it the "Dealt for you" banner when [forYou] is a personalised deal.
- * [canReset] enables the overflow's "Reset interests".
+ * [menu] says what the overflow offers.
  * [onBannerHeight] gets the banner's height in dp, so the cards can lie below it.
  */
 @Composable
 private fun TableBars(
     forYou: TableUiState.Dealt?,
-    canReset: Boolean,
+    menu: OverflowState,
     onSearch: () -> Unit,
     interestActions: TableInterestActions,
     onBannerHeight: (Float) -> Unit,
@@ -659,6 +683,7 @@ private fun TableBars(
             rows = forYou.interests,
             wildcards = forYou.cards.count { it.wildcard },
             onWhy = interestActions.why,
+            onHide = interestActions.hide,
             modifier =
                 Modifier
                     .semantics { traversalIndex = TableSpec.BANNER_ORDER }
@@ -669,8 +694,8 @@ private fun TableBars(
     }
     TopBar(
         onSearch = onSearch,
-        onResetInterests = interestActions.reset,
-        canReset = canReset,
+        interestActions = interestActions,
+        menu = menu,
         modifier =
             Modifier.fillMaxWidth().semantics {
                 isTraversalGroup = true
@@ -1020,8 +1045,8 @@ private fun TableSurface(
 @Composable
 private fun TopBar(
     onSearch: () -> Unit,
-    onResetInterests: () -> Unit,
-    canReset: Boolean,
+    interestActions: TableInterestActions,
+    menu: OverflowState,
     modifier: Modifier = Modifier,
 ) {
     val colors = MaterialTheme.colorScheme
@@ -1062,16 +1087,20 @@ private fun TopBar(
                     tint = colors.onBackground,
                 )
             }
-            Overflow(onResetInterests, canReset)
+            Overflow(interestActions, menu)
         }
     }
 }
 
-/** The overflow menu: "Reset interests" lives here until there is a Settings screen. */
+/**
+ * The overflow menu, which stands in for Settings until there is one: "Why these cards?" (the
+ * sheet, also while the banner is hidden), "Show Dealt for you" once it is hidden, and "Reset
+ * interests".
+ */
 @Composable
 private fun Overflow(
-    onResetInterests: () -> Unit,
-    canReset: Boolean,
+    actions: TableInterestActions,
+    menu: OverflowState,
 ) {
     var open by remember { mutableStateOf(false) }
     Box {
@@ -1084,14 +1113,19 @@ private fun Overflow(
             )
         }
         DropdownMenu(expanded = open, onDismissRequest = { open = false }) {
-            DropdownMenuItem(
-                text = { Text(stringResource(R.string.interest_reset)) },
-                enabled = canReset,
-                onClick = {
-                    open = false
-                    onResetInterests()
-                },
-            )
+            val item: @Composable (Int, Boolean, () -> Unit) -> Unit = { text, enabled, action ->
+                DropdownMenuItem(
+                    text = { Text(stringResource(text)) },
+                    enabled = enabled,
+                    onClick = {
+                        open = false
+                        action()
+                    },
+                )
+            }
+            item(R.string.interest_overflow_why, menu.canReset, actions.why)
+            if (menu.canShowBanner) item(R.string.interest_banner_show, true, actions.show)
+            item(R.string.interest_reset, menu.canReset, actions.reset)
         }
     }
 }

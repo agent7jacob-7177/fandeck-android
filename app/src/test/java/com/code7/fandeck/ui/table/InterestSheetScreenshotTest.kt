@@ -31,6 +31,10 @@ class InterestSheetScreenshotTest {
     @Test
     fun bannerLight() = render("banner_light", darkTheme = false, sheet = false)
 
+    /** Task 418: the banner hidden, its room given back to the cards. */
+    @Test
+    fun bannerHiddenDark() = render("banner_hidden_dark", darkTheme = true, sheet = false, hidden = true)
+
     @Test
     fun sheetDark() = render("sheet_dark", darkTheme = true, sheet = true)
 
@@ -42,6 +46,7 @@ class InterestSheetScreenshotTest {
         name: String,
         darkTheme: Boolean,
         sheet: Boolean,
+        hidden: Boolean = false,
     ) {
         val image = TableSamples.photo().asImage()
         composeTestRule.mainClock.autoAdvance = false
@@ -58,7 +63,7 @@ class InterestSheetScreenshotTest {
                         reduceMotion = true,
                     ) {
                         TableContent(
-                            state = InterestSamples.dealt(),
+                            state = InterestSamples.dealt().copy(bannerHidden = hidden),
                             onSearch = {},
                             onDealAgain = {},
                             onCardClick = {},

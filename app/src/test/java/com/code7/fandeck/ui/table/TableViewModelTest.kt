@@ -95,6 +95,7 @@ class TableViewModelTest {
         athletes: List<Athlete> = reviewed + unreviewed,
         cardCount: Int = TableViewModel.PHONE_CARDS,
         live: suspend (String) -> Athlete? = { null },
+        bannerHidden: MutableStateFlow<Boolean> = MutableStateFlow(false),
         block: suspend TestScope.(TableViewModel) -> Unit,
     ) = runTest(dispatcher) {
         val content = content(athletes)
@@ -109,6 +110,8 @@ class TableViewModelTest {
                 cardCount = cardCount,
                 random = Random(2),
                 live = live,
+                bannerHidden = bannerHidden,
+                saveBannerHidden = { bannerHidden.value = it },
             ),
         )
     }
@@ -381,5 +384,24 @@ class TableViewModelTest {
         assertEquals(4, TableViewModel.columns(360))
         assertEquals(3, TableViewModel.columns(320))
         assertEquals(4, TableViewModel.columns(600))
+    }
+
+    @Test
+    fun `the Dealt for you banner hides, stays hidden for new deals, and comes back`() {
+        val hidden = MutableStateFlow(false)
+        test(bannerHidden = hidden) { vm ->
+            interests.record(reviewed[1], Signal.PIN)
+            ready.value = true
+            val deal = dealtNumber(vm, 1)
+            assertTrue(deal.banner)
+            vm.setBannerHidden(true)
+            until { vm.dealt().bannerHidden }
+            assertTrue(hidden.value)
+            assertTrue(!vm.dealt().banner)
+            vm.dealAgain()
+            assertTrue(dealtNumber(vm, 2).bannerHidden)
+            vm.setBannerHidden(false)
+            until { vm.dealt().banner }
+        }
     }
 }
