@@ -17,6 +17,8 @@ One athlete has the same shape whether it comes from a reviewed pack or from a l
 
 Published base URL: `https://agent7jacob-7177.github.io/fandeck-android/content/v1/`.
 
+Publishing: `.github/workflows/pages.yml` deploys `content/v1/` (and nothing else) to GitHub Pages on every push to `main` that changes it. To ship a pack update, rebuild with `build_pack.py`, bump `pack_version`, copy it into `app/src/main/assets/content/` as the bundled seed, and merge.
+
 JSON is UTF-8, snake_case keys, no trailing commas. Unknown keys are ignored by the app (`ignoreUnknownKeys = true`), so adding an optional field is not a breaking change. Removing or renaming a field needs a new `schema_version` and a new `v2` directory.
 
 ## 2. Values used everywhere
