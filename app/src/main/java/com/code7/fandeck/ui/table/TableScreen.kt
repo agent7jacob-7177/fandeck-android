@@ -333,6 +333,33 @@ internal object TableGeometry {
         return clamped - cardWidth / 2
     }
 
+    /**
+     * The top left corner nearest ([x], [y]) at which a card of [cardWidth], turned by [rotation]
+     * degrees, lies wholly on the table: clear of the top bar and of the deck strip (or the note
+     * over it), and inside the side edges (task 421).
+     */
+    fun keepInside(
+        x: Float,
+        y: Float,
+        rotation: Float,
+        cardWidth: Float,
+        area: TableArea,
+    ): Pair<Float, Float> {
+        val cardHeight = cardWidth * TableSpec.CARD_ASPECT
+        val (halfWidth, halfHeight) = turnedHalfSize(cardWidth, cardHeight, rotation)
+        val centerX = clampCentre(x + cardWidth / 2, halfWidth, area.width - halfWidth)
+        val centerY =
+            clampCentre(y + cardHeight / 2, TableSpec.TOP_CLEAR + halfHeight, area.height - area.bottom - halfHeight)
+        return centerX - cardWidth / 2 to centerY - cardHeight / 2
+    }
+
+    /** [center] kept between [low] and [high]; halfway between them on a table too small for the card. */
+    private fun clampCentre(
+        center: Float,
+        low: Float,
+        high: Float,
+    ): Float = if (low <= high) center.coerceIn(low, high) else (low + high) / 2
+
     fun rows(
         count: Int,
         area: TableArea,
@@ -888,10 +915,18 @@ private fun DealtCards(
             dealt.stayed,
             animate = !reduceMotion && fresh,
         )
-    CardList(state, dealt.boxes, flights, cardWidth, deckLeft to deckTop, actions, reduceMotion)
+    val moved = rememberMovedCards(state.number)
+    CardList(state, dealt.boxes, flights, CardDrag(cardWidth, area, moved), deckLeft to deckTop, actions, reduceMotion)
     val settle = if (flights.isEmpty()) 0L else (flights.size - 1L) * TableSpec.STAGGER_MILLIS + TableSpec.DEAL_MILLIS
     Notice(state, settle, actions.dismissNotice)
 }
+
+/** What a card needs to be dragged about the table and drawn where it was left (task 421). */
+private class CardDrag(
+    val cardWidth: Float,
+    val area: TableArea,
+    val moved: MovedCards,
+)
 
 private data class DealLayout(
     val boxes: List<CardBox>,
@@ -903,7 +938,7 @@ private fun CardList(
     state: TableUiState.Dealt,
     boxes: List<CardBox>,
     flights: Map<String, Int>,
-    cardWidth: Float,
+    drag: CardDrag,
     deck: Pair<Float, Float>,
     actions: TableActions,
     reduceMotion: Boolean,
@@ -934,21 +969,24 @@ private fun CardList(
                 )
         },
     ) {
-        state.cards.zip(boxes).forEachIndexed { index, (card, box) ->
+        state.cards.zip(boxes).forEachIndexed { index, (card, dealtBox) ->
             key(state.number, card.athlete.id) {
                 val presses = remember { MutableInteractionSource() }
+                val id = card.athlete.id
+                val box = drag.moved.shown(id, dealtBox, drag.cardWidth, drag.area)
                 CompositionLocalProvider(LocalViewConfiguration provides holding) {
                     FlyingCard(
                         card = card,
                         box = box,
-                        cardWidth = cardWidth,
+                        cardWidth = drag.cardWidth,
                         from = (deck.first - box.x) to (deck.second - box.y),
-                        order = flights[card.athlete.id],
-                        lifted = card.athlete.id == actions.overlay.liftedId,
+                        order = flights[id],
+                        lifted = id == actions.overlay.liftedId,
                         reduceMotion = reduceMotion,
                         modifier =
                             Modifier
-                                .tableSlot(card.athlete.id, box, index, actions.overlay)
+                                .tableSlot(id, box, index, actions.overlay)
+                                .dragAround(id, dealtBox, drag.cardWidth, drag.area, drag.moved)
                                 .holdRing(presses, reduceMotion)
                                 .combinedClickable(
                                     interactionSource = presses,
