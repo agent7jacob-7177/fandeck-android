@@ -223,3 +223,36 @@ def test_normalise_for_pack_is_idempotent_on_the_published_pack():
     pack = json.loads((ROOT / "content/v1/soccer/pack.json").read_text())
     for athlete in pack["athletes"]:
         assert wm.normalise_for_pack(athlete) == athlete, athlete["name"]
+
+
+RULES = json.loads(
+    (Path(__file__).resolve().parents[3] / "app/src/test/resources/fixtures/rules/data_rules.json").read_text("utf-8")
+)
+
+
+def test_rule_tables_match_the_fixture_the_app_is_tested_with():
+    assert wm.POSITIONS == RULES["positions"]
+    assert wm.POSITION_ALIASES == RULES["aliases"]
+    assert wm.ARCHAIC_POSITIONS == RULES["archaic"]
+
+
+def test_shared_position_cases():
+    for case in RULES["position_cases"]:
+        assert wm.normalise_positions(case["in"], case["sport"]) == case["out"], case
+
+
+def test_shared_credit_cases():
+    for case in RULES["credit_cases"]:
+        assert wm.credit_from_artist(case["in"]) == case["out"], case
+
+
+def test_fetch_uses_the_shared_credit_rules():
+    import fetch
+
+    assert fetch.credit_from_artist is wm.credit_from_artist
+    info = {
+        "url": "https://upload.wikimedia.org/wikipedia/commons/a/aa/A.jpg",
+        "descriptionurl": "https://commons.wikimedia.org/wiki/File:A.jpg",
+        "extmetadata": {"LicenseShortName": {"value": "CC0"}, "Artist": {"value": "Unknown authorUnknown author"}},
+    }
+    assert fetch.photo_from_imageinfo(info)["credit"] == "Unknown author"

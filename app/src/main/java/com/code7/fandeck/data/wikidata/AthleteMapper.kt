@@ -41,11 +41,6 @@ object AthleteMapper {
 
     private val youth = Regex("""under-\d+|\bU-?\d{2}\b""", RegexOption.IGNORE_CASE)
     private val national = Regex("""\bnational\b""", RegexOption.IGNORE_CASE)
-    private val tag = Regex("<[^>]+>")
-
-    // No inline (?U) flag: Android's regex engine rejects it and the app crashes when this object loads.
-    // The explicit class matches Unicode spaces (no-break space included) on both the JVM and Android.
-    private val whitespace = Regex("""[\s\p{Z}\u0085]+""")
     private val allowedLicence =
         Regex(
             """^(CC BY(-SA)? \d(\.\d)?( [a-z-]+)?|CC0( \d\.\d)?|Public domain|PD.*)$""",
@@ -121,7 +116,8 @@ object AthleteMapper {
             deathDate = firstDate(entity, "P570"),
             birthPlace = Career.labelsOf(entity, "P19", labels).firstOrNull(),
             countries = Career.labelsOf(entity, "P1532", labels).ifEmpty { Career.labelsOf(entity, "P27", labels) },
-            positions = Career.labelsOf(entity, "P413", labels),
+            positions =
+                DataRules.normalisePositions(Career.labelsOf(entity, "P413", labels), sport?.id ?: "other"),
             heightCm = Career.heightCm(entity)?.takeIf { it != 0 },
             intro = intro,
             photo = photo,
@@ -132,6 +128,13 @@ object AthleteMapper {
         )
     }
 
+    /** The data rules again, for an athlete cached by a version that kept the raw values. */
+    fun applyDataRules(athlete: Athlete): Athlete =
+        athlete.copy(
+            positions = DataRules.normalisePositions(athlete.positions, athlete.sport),
+            photo = athlete.photo?.let { it.copy(credit = DataRules.credit(it.credit) ?: DataRules.UNKNOWN_AUTHOR) },
+        )
+
     /** Commons `imageinfo` (with `extmetadata` and a thumb URL) to [Photo], or null when not usable. */
     fun photoFromImageInfo(info: JsonObject?): Photo? {
         val meta = info?.obj("extmetadata")
@@ -141,12 +144,7 @@ object AthleteMapper {
                 ?.string("value")
                 ?.trim()
                 .orEmpty()
-        val credit =
-            tag
-                .replace(meta?.obj("Artist")?.string("value").orEmpty(), "")
-                .split(whitespace)
-                .filter { it.isNotEmpty() }
-                .joinToString(" ")
+        val credit = DataRules.credit(meta?.obj("Artist")?.string("value")).orEmpty()
         val pageUrl = info?.string("descriptionurl").orEmpty()
         val url = info?.string("thumburl").orEmpty().ifEmpty { info?.string("url").orEmpty() }
         val usable =

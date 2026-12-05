@@ -9,6 +9,7 @@ from __future__ import annotations
 import csv
 import json
 import re
+import sys
 import threading
 import time
 import urllib.error
@@ -16,6 +17,9 @@ import urllib.parse
 import urllib.request
 from concurrent.futures import ThreadPoolExecutor, as_completed
 from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from wikidata_map import credit_from_artist  # noqa: E402
 
 # ---------------------------------------------------------------------------
 # Constants
@@ -472,9 +476,7 @@ def photo_from_imageinfo(info: dict | None) -> dict | None:
         return None
     meta = info.get("extmetadata", {})
     licence = (meta.get("LicenseShortName", {}).get("value") or "").strip()
-    credit = " ".join(
-        TAG.sub("", meta.get("Artist", {}).get("value") or "").split()
-    )
+    credit = credit_from_artist(meta.get("Artist", {}).get("value"))
     page_url = info.get("descriptionurl")
     url = info.get("thumburl") or info.get("url")
     if url:

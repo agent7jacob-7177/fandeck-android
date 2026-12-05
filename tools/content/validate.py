@@ -20,6 +20,8 @@ from wikidata_map import (  # noqa: E402
     ARCHAIC_POSITIONS,
     NUMBER,
     POSITIONS,
+    EMPTY_AUTHOR,
+    FILE_PREFIX,
     REPEAT,
     TAG,
     UNKNOWN_AUTHOR,
@@ -266,6 +268,8 @@ def _pack_data_problems(athlete: dict, path: str | Path) -> list[str]:
                 problems.append(f"{path}: photo.credit contains HTML")
             if REPEAT.fullmatch(credit):
                 problems.append(f"{path}: photo.credit repeats itself ('{credit}'; use it once, or '{UNKNOWN_AUTHOR}')")
+            if FILE_PREFIX.search(credit) or EMPTY_AUTHOR.search(credit):
+                problems.append(f"{path}: photo.credit has Commons page text left in it ('{credit}')")
             if credit != " ".join(credit.split()):
                 problems.append(f"{path}: photo.credit has stray whitespace")
         url = photo.get("url")

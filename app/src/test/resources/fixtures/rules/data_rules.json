@@ -1,0 +1,265 @@
+{
+  "positions": {
+    "soccer": {
+      "goalkeeper": null,
+      "defender": null,
+      "centre-back": "defender",
+      "full-back": "defender",
+      "wing-back": "defender",
+      "sweeper": "defender",
+      "midfielder": null,
+      "defensive midfielder": "midfielder",
+      "central midfielder": "midfielder",
+      "attacking midfielder": "midfielder",
+      "forward": null,
+      "winger": "forward",
+      "centre-forward": "forward",
+      "striker": "forward"
+    }
+  },
+  "aliases": {
+    "soccer": {
+      "10": "attacking midfielder",
+      "number 10": "attacking midfielder",
+      "playmaker": "attacking midfielder",
+      "center-back": "centre-back",
+      "centre back": "centre-back",
+      "center back": "centre-back",
+      "central defender": "centre-back",
+      "fullback": "full-back",
+      "full back": "full-back",
+      "wingback": "wing-back",
+      "libero": "sweeper",
+      "center forward": "centre-forward",
+      "centre forward": "centre-forward",
+      "center-forward": "centre-forward"
+    }
+  },
+  "archaic": {
+    "soccer": {
+      "wing half": "midfielder",
+      "centerhalf": "midfielder",
+      "half-back": "midfielder",
+      "inside forward": "forward",
+      "outside forward": "winger"
+    }
+  },
+  "position_cases": [
+    {
+      "sport": "soccer",
+      "in": [
+        "wing half",
+        "forward"
+      ],
+      "out": [
+        "forward"
+      ]
+    },
+    {
+      "sport": "soccer",
+      "in": [
+        "wing half",
+        "midfielder"
+      ],
+      "out": [
+        "midfielder"
+      ]
+    },
+    {
+      "sport": "soccer",
+      "in": [
+        "centerhalf"
+      ],
+      "out": [
+        "midfielder"
+      ]
+    },
+    {
+      "sport": "soccer",
+      "in": [
+        "inside forward"
+      ],
+      "out": [
+        "forward"
+      ]
+    },
+    {
+      "sport": "soccer",
+      "in": [
+        "outside forward"
+      ],
+      "out": [
+        "winger"
+      ]
+    },
+    {
+      "sport": "soccer",
+      "in": [
+        "half-back",
+        "wing half"
+      ],
+      "out": [
+        "midfielder"
+      ]
+    },
+    {
+      "sport": "soccer",
+      "in": [
+        "10"
+      ],
+      "out": [
+        "attacking midfielder"
+      ]
+    },
+    {
+      "sport": "soccer",
+      "in": [
+        "7",
+        "winger"
+      ],
+      "out": [
+        "winger"
+      ]
+    },
+    {
+      "sport": "soccer",
+      "in": [
+        "wing half",
+        "forward",
+        "winger"
+      ],
+      "out": [
+        "winger",
+        "forward"
+      ]
+    },
+    {
+      "sport": "soccer",
+      "in": [
+        "defender",
+        "sweeper"
+      ],
+      "out": [
+        "sweeper",
+        "defender"
+      ]
+    },
+    {
+      "sport": "soccer",
+      "in": [
+        "Midfielder",
+        "10",
+        "attacking midfielder"
+      ],
+      "out": [
+        "attacking midfielder",
+        "midfielder"
+      ]
+    },
+    {
+      "sport": "soccer",
+      "in": [
+        "center-back",
+        "fullback"
+      ],
+      "out": [
+        "centre-back",
+        "full-back"
+      ]
+    },
+    {
+      "sport": "soccer",
+      "in": [
+        "  Centre   Back "
+      ],
+      "out": [
+        "centre-back"
+      ]
+    },
+    {
+      "sport": "soccer",
+      "in": [],
+      "out": []
+    },
+    {
+      "sport": "cricket",
+      "in": [
+        "10",
+        "batter"
+      ],
+      "out": [
+        "batter"
+      ]
+    },
+    {
+      "sport": "basketball",
+      "in": [
+        "power forward",
+        "point guard",
+        "power forward"
+      ],
+      "out": [
+        "power forward",
+        "point guard"
+      ]
+    }
+  ],
+  "credit_cases": [
+    {
+      "in": "<span>Unknown author</span><span style=\"display: none;\">Unknown author</span>",
+      "out": "Unknown author"
+    },
+    {
+      "in": "Unknown authorUnknown author",
+      "out": "Unknown author"
+    },
+    {
+      "in": "Bryan Berlin Bryan Berlin",
+      "out": "Bryan Berlin"
+    },
+    {
+      "in": "<a href=\"//commons.wikimedia.org/wiki/User:Ailura\">Ailura</a>",
+      "out": "Ailura"
+    },
+    {
+      "in": "<b>Jane</b>\n  Doe",
+      "out": "Jane Doe"
+    },
+    {
+      "in": "Rob Poetsch on Flickr; cropped by Blackcat",
+      "out": "Rob Poetsch on Flickr; cropped by Blackcat"
+    },
+    {
+      "in": "Original: Doha Stadium Plus Qatar from Doha, Qatar Derivative work: Alza08 Author:",
+      "out": "Original: Doha Stadium Plus Qatar from Doha, Qatar Derivative work: Alza08"
+    },
+    {
+      "in": "File:George Weah in 2019 (cropped).jpg: U.S. Embassy in Monrovia, Liberia derivative work: Boros.i",
+      "out": "U.S. Embassy in Monrovia, Liberia derivative work: Boros.i"
+    },
+    {
+      "in": "Author: Jane Doe",
+      "out": "Author: Jane Doe"
+    },
+    {
+      "in": "<span></span>",
+      "out": "Unknown author"
+    },
+    {
+      "in": "Author:",
+      "out": "Unknown author"
+    },
+    {
+      "in": "<div style=\"display:none\">x</div>",
+      "out": "Unknown author"
+    },
+    {
+      "in": "",
+      "out": null
+    },
+    {
+      "in": "   ",
+      "out": null
+    }
+  ]
+}

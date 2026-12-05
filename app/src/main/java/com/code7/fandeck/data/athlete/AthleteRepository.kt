@@ -103,7 +103,7 @@ class AthleteRepository(
 
     private fun decode(entry: CachedAthlete): Athlete? =
         attempt {
-            json.decodeFromString(Athlete.serializer(), entry.json)
+            AthleteMapper.applyDataRules(json.decodeFromString(Athlete.serializer(), entry.json))
         }.getOrNull()
 
     @Suppress("TooGenericExceptionCaught")

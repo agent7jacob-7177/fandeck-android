@@ -588,7 +588,7 @@ def test_checked_athletes_go_on_the_review_page_but_not_in_a_pack(tmp_content):
 
 
 def test_build_pack_normalises_and_writes_back_drafts(tmp_content):
-    """Approved athletes get the pack data rules in the pack and in their draft file."""
+    """Approved athletes get the pack data rules in the pack, their draft file and the review page."""
     _patch_paths(tmp_content)
     path = tmp_content["athletes_dir"] / "Q3.json"
     carol = json.loads(path.read_text())
@@ -618,6 +618,9 @@ def test_build_pack_normalises_and_writes_back_drafts(tmp_content):
     assert any("positions" in line for line in lines)
     assert any("Kolbotn IL" in line for line in lines)
     assert any("credit" in line for line in lines)
+    review = (bp.REVIEW_DIR / "soccer.html").read_text(encoding="utf-8")
+    assert 'title="Unknown author"' in review
+    assert "Unknown authorUnknown author" not in review
 
 
 def test_build_pack_leaves_clean_drafts_alone(tmp_content):
