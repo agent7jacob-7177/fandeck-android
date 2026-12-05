@@ -718,6 +718,7 @@ fun TableContent(
             interestActions,
             reduceMotion,
             modifier,
+            offline,
         )
     }
 }
@@ -731,6 +732,7 @@ private fun TableLayers(
     interestActions: TableInterestActions,
     reduceMotion: Boolean,
     modifier: Modifier,
+    offline: Boolean = false,
 ) {
     val overlay = actions.overlay
     val darkTheme = MaterialTheme.colorScheme.background.luminance() < TableSpec.DARK_LUMINANCE
