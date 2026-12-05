@@ -13,6 +13,8 @@ import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.CoroutineDispatcher
 import kotlinx.coroutines.withContext
 import kotlinx.serialization.json.Json
+import java.text.Normalizer
+import java.util.Locale
 
 /** Wikidata has no item with this [id]. */
 class AthleteNotFound(
@@ -36,6 +38,7 @@ class AthleteRepository(
 ) {
     private companion object {
         const val FRESH_MS = 7L * 24 * 60 * 60 * 1000
+        val MARKS = Regex("\\p{M}+")
     }
 
     suspend fun athlete(id: String): Result<Athlete> =
@@ -54,24 +57,32 @@ class AthleteRepository(
             if (cachedAthlete != null) Result.success(cachedAthlete) else live
         }
 
+    /** Featured matches first, then the live hits; fails when the live search does (see [searchFeatured]). */
     suspend fun search(term: String): Result<List<SearchHit>> =
         withContext(io) {
             val trimmed = term.trim()
             if (trimmed.isEmpty()) return@withContext Result.success(emptyList())
-            val featured =
-                content.packs.value.values
-                    .flatMap { it.athletes }
-                    .filter { it.name.contains(trimmed, ignoreCase = true) }
-                    .map { SearchHit(it.id, it.name, it.description) }
-            val live = attempt { wikidata.search(trimmed).getOrThrow() }
-            live.fold(
-                onSuccess = { hits ->
-                    val known = featured.map { it.id }.toSet()
-                    Result.success(featured + hits.filter { it.id !in known })
-                },
-                onFailure = { if (featured.isNotEmpty()) Result.success(featured) else Result.failure(it) },
-            )
+            val featured = searchFeatured(trimmed)
+            attempt { wikidata.search(trimmed).getOrThrow() }.map { hits ->
+                val known = featured.map { it.id }.toSet()
+                featured + hits.filter { it.id !in known }
+            }
         }
+
+    /** The pack athletes whose name contains [term], ignoring case and accents. No network. */
+    fun searchFeatured(term: String): List<SearchHit> {
+        val wanted = fold(term.trim())
+        if (wanted.isEmpty()) return emptyList()
+        return content.packs.value.values
+            .flatMap { it.athletes }
+            .filter { fold(it.name).contains(wanted) }
+            .distinctBy { it.id }
+            .map { SearchHit(it.id, it.name, it.description) }
+    }
+
+    /** "Pelé" and "pele" compare equal. */
+    private fun fold(text: String): String =
+        Normalizer.normalize(text, Normalizer.Form.NFD).replace(MARKS, "").lowercase(Locale.ROOT)
 
     private suspend fun fetchLive(id: String): Athlete {
         val entity = wikidata.entities(listOf(id)).getOrThrow()[id] ?: throw AthleteNotFound(id)
@@ -92,7 +103,7 @@ class AthleteRepository(
 
     private fun decode(entry: CachedAthlete): Athlete? =
         attempt {
-            json.decodeFromString(Athlete.serializer(), entry.json)
+            AthleteMapper.applyDataRules(json.decodeFromString(Athlete.serializer(), entry.json))
         }.getOrNull()
 
     @Suppress("TooGenericExceptionCaught")

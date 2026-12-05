@@ -415,18 +415,19 @@ def build_pack(sport: str, approve: bool = False) -> dict:
         print(f"Approved {n} athlete(s)")
         all_athletes = _load_all_athletes(sport)
 
-    # The review page shows everything checked or approved; only approved athletes go in a pack
-    # (DATA_FORMAT: a pack holds reviewed=true, review.status=approved athletes only).
-    review_athletes = _filter_reviewed(all_athletes, ["checked", "approved"])
-    if review_athletes:
-        review_path = _generate_review_html(sport, review_athletes)
-        print(f"Review page: {review_path}")
-
     approved_athletes = [a for a in _filter_reviewed(all_athletes, ["approved"]) if a.get("reviewed") is True]
     changes = normalise_athletes(sport, approved_athletes)
     result["normalised"] = changes
     for name, lines in changes.items():
         print(f"Normalised {name}: " + "; ".join(lines))
+    # The review page shows everything checked or approved; only approved athletes go in a pack
+    # (DATA_FORMAT: a pack holds reviewed=true, review.status=approved athletes only). It is written
+    # after normalising, from the drafts as they are now, so it matches the pack.
+    review_athletes = _filter_reviewed(_load_all_athletes(sport), ["checked", "approved"])
+    if review_athletes:
+        review_path = _generate_review_html(sport, review_athletes)
+        print(f"Review page: {review_path}")
+
     result["approved"] = len(approved_athletes)
     if not approved_athletes:
         print(f"No approved athletes for {sport}; pack not built (review the page, then rerun with --approve)")

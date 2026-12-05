@@ -170,4 +170,27 @@ class SearchViewModelTest {
             assertEquals(results.featuredIds, results.athletes.keys)
             assertEquals(harness.content.featured("Q615"), results.athletes["Q615"])
         }
+
+    @Test
+    fun `offline, a pack athlete is still found, ignoring accents and case`() =
+        test { vm ->
+            harness.down = true
+            vm.onTermChange("MÉSSI")
+            advanceTimeBy(400)
+            until { vm.state.value.status is SearchUiState.Status.Results }
+            val results = vm.state.value.status as SearchUiState.Status.Results
+            assertTrue(results.offline)
+            assertEquals(listOf("Q615"), results.hits.map { it.id })
+            assertEquals(setOf("Q615"), results.featuredIds)
+            assertEquals(harness.content.featured("Q615"), results.athletes["Q615"])
+        }
+
+    @Test
+    fun `online results are not marked offline`() =
+        test { vm ->
+            vm.onTermChange("Messi")
+            advanceTimeBy(400)
+            until { vm.state.value.status is SearchUiState.Status.Results }
+            assertEquals(false, (vm.state.value.status as SearchUiState.Status.Results).offline)
+        }
 }

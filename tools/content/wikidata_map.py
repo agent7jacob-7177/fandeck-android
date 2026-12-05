@@ -239,7 +239,7 @@ def map_athlete(
     if places:
         athlete["birth_place"] = places[0]
     athlete["countries"] = _labels(entity, "P1532", labels) or _labels(entity, "P27", labels)
-    athlete["positions"] = _labels(entity, "P413", labels)
+    athlete["positions"] = normalise_positions(_labels(entity, "P413", labels), sport_id)
     height = _height_cm(entity)
     if height:
         athlete["height_cm"] = height
@@ -271,7 +271,7 @@ def photo_from_imageinfo(info: dict | None) -> dict | None:
         return None
     meta = info.get("extmetadata", {})
     licence = (meta.get("LicenseShortName", {}).get("value") or "").strip()
-    credit = clean_credit(meta.get("Artist", {}).get("value"))
+    credit = credit_from_artist(meta.get("Artist", {}).get("value"))
     page_url = info.get("descriptionurl")
     url = info.get("thumburl") or info.get("url")
     if not (licence and credit and page_url and url) or not ALLOWED_LICENCE.match(licence):
@@ -295,7 +295,9 @@ def intro_from_summary(summary: dict | None) -> dict | None:
 
 # ---------------------------------------------------------------------------
 # Pack normalisation (DATA_FORMAT section 5, "Pack data rules"). Applied by build_pack.py to every
-# athlete that goes into a pack; checked by validate.py. Live lookups (section 7) are not changed.
+# athlete that goes into a pack; checked by validate.py. Live lookups (section 7) use the position
+# and credit rules too; the app's port is `data/wikidata/DataRules.kt`, and both are tested against
+# app/src/test/resources/fixtures/rules/data_rules.json.
 # ---------------------------------------------------------------------------
 
 # Position vocabulary per sport id. A sport without an entry keeps its Wikidata labels, minus numbers.
@@ -471,16 +473,28 @@ def merge_same_club(teams: list[dict]) -> list[dict]:
 HIDDEN = re.compile(r"<(\w+)\b[^>]*\bstyle=\"[^\"]*display:\s*none[^\"]*\"[^>]*>.*?</\1>", re.IGNORECASE | re.DOTALL)
 REPEAT = re.compile(r"(.{3,}?)(?:\s*\1)+")
 UNKNOWN_AUTHOR = "Unknown author"
+# Commons page furniture left in some Artist values: a leading "File:Name.jpg:" and an "Author:" with no name.
+FILE_PREFIX = re.compile(r"^(?:File:.+?\.(?:jpe?g|png|gif|tiff?|svg|webp):\s*)+", re.IGNORECASE)
+EMPTY_AUTHOR = re.compile(r"(?:(?:^|\s+)Author:)+$", re.IGNORECASE)
 
 
 def clean_credit(credit: str | None) -> str | None:
-    """Plain-text credit: hidden elements and tags removed, whitespace collapsed, a text repeated back to back
-    kept once ("Unknown authorUnknown author" -> "Unknown author"). None when nothing is left."""
+    """Plain-text credit: hidden elements and tags removed, whitespace collapsed, a leading file name and a
+    trailing empty "Author:" removed, a text repeated back to back kept once ("Unknown authorUnknown author" -> "Unknown author"). None when nothing is left."""
     text = " ".join(TAG.sub("", HIDDEN.sub("", credit or "")).split())
+    text = EMPTY_AUTHOR.sub("", FILE_PREFIX.sub("", text)).strip()
     match = REPEAT.fullmatch(text)
     if match:
         text = match.group(1).strip()
     return text or None
+
+
+def credit_from_artist(artist: str | None) -> str | None:
+    """The credit for a Commons `Artist` value: None when there is none (the photo is then not used),
+    "Unknown author" when there is one but nothing readable is left of it."""
+    if not (artist or "").strip():
+        return None
+    return clean_credit(artist) or UNKNOWN_AUTHOR
 
 
 # Commons serves thumbnails only at standard widths and answers 400 to others, 640 included

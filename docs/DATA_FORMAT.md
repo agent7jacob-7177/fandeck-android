@@ -159,14 +159,14 @@ Handles are stored without `@` and without a URL. In a pack, every handle has be
 
 ### Pack data rules
 
-`build_pack.py` applies these to every athlete it puts in a pack (`wikidata_map.normalise_for_pack`) and writes the result back to the draft; `validate.py` fails a pack that breaks one. Live lookups (section 7) keep Wikidata's values.
+`build_pack.py` applies these to every athlete it puts in a pack (`wikidata_map.normalise_for_pack`) and writes the result back to the draft; `validate.py` fails a pack that breaks one. Live lookups (section 7) apply the position and photo credit rules too, but not the URL or same-club ones.
 
 - **Positions** use the sport's vocabulary in `wikidata_map.POSITIONS`. Soccer: goalkeeper; defender, centre-back, full-back, wing-back, sweeper; midfielder, defensive midfielder, central midfielder, attacking midfielder; forward, winger, centre-forward, striker. A sport with no vocabulary keeps its labels.
   1. An alias becomes its vocabulary position: `10` (Wikidata uses the number ten, `Q23806`) is attacking midfielder, `center-back` is centre-back.
   2. An archaic position (`wing half`, `centerhalf`, `half-back`, `inside forward`, `outside forward`) is dropped when a modern one is listed, otherwise replaced by its modern position (wing half and centerhalf, the 2-3-5 half-backs, by midfielder).
   3. A bare number is never a position. Duplicates go.
   4. A position comes just before its group (sweeper before defender, winger before forward, attacking midfielder before midfielder); otherwise Wikidata's order is kept.
-- **Photo credit** is plain text, said once. Text Commons hides (`display: none`) is removed with the tags, and a credit that repeats itself back to back is kept once ("Unknown authorUnknown author" is "Unknown author"). A photo whose credit is empty after that gets "Unknown author".
+- **Photo credit** is plain text, said once. Text Commons hides (`display: none`) is removed with the tags, and a credit that repeats itself back to back is kept once ("Unknown authorUnknown author" is "Unknown author"). A leading file name ("File:Name.jpg:") and a trailing "Author:" with no name are removed. A photo whose credit is empty after that gets "Unknown author"; a file with no author value at all still has no credit.
 - **Photo URL** has no query string and is either the 960-pixel Commons thumbnail or the original file (see `photo.url` in section 7).
 - **Same club, two items.** Two `club` spells with different `team_id` are one club when their names have the same stem and the spells touch. The stem is the name in lower case without accents, dots and the words FC, CF, AFC, SC, AC, IL, IF, IK, FK, BK, SK, club, clube, football, fotball, fotboll, fussball, futbol, futebol, calcio ("Kolbotn Fotball" and "Kolbotn IL" are both "kolbotn"; "FC Barcelona C" stays apart from "FC Barcelona"). Spells touch when they share a year (an end year equal to the other's start year counts) or when one has no dates. They merge into one spell: the dated, earlier-starting one (then the one with more appearances) keeps its team, kind and loan; dates span both, an open end staying open; each stat takes the larger of the two values, not the sum, because the two items usually describe the same seasons.
 
@@ -192,7 +192,7 @@ Entries sort by date, oldest first. A year-only date sorts before a fuller date 
 | `birth_date`, `death_date` | `P569`, `P570` with their precision |
 | `birth_place` | label of `P19` |
 | `countries` | labels of `P1532` (country for sport) if present, else `P27` |
-| `positions` | labels of `P413` |
+| `positions` | labels of `P413`, then the position rules of section 5 |
 | `height_cm` | `P2048`, converted to centimetres |
 | `teams` | `P54`, qualifiers `P580` start, `P582` end, `P1350` appearances, `P1351` goals; `loan` when qualifier `P1642` is loan (`Q2914547`) |
 | `awards` | `P166`, qualifier `P585` |
@@ -207,6 +207,7 @@ Entries sort by date, oldest first. A year-only date sorts before a fuller date 
 - A referenced item with no English label is left out (a team, award, position, place or country).
 - Awards that are identical in name and year are listed once.
 - `photo.url` is the `thumburl` Commons returns for `iiurlwidth=640`, without its query string. Commons serves thumbnails only at standard widths and answers 400 to any other width, 640 included (its 400 page says to use the standard thumbnail sizes), so for a 640 request it returns the 960-pixel step, or the original file when that is narrower than 960 pixels. Never build a `640px-` URL by hand.
+- The photo credit follows the credit rule of section 5. The app's port of both rules is `data/wikidata/DataRules.kt`, tested with the Python original against `fixtures/rules/data_rules.json`.
 - The reference implementation is `tools/content/wikidata_map.py`. For the recorded fixtures in `app/src/test/resources/fixtures/`, the app's mapper must produce exactly the Athlete in `expected/athlete_<qid>.json`.
 - `kind` for a team is decided from its English label, because team items use a different class per sport (checked: Argentina national football team, India national cricket team). Test in this order: `youth` when the label matches `under-\d+` or `\bU-?\d{2}\b` (case-insensitive); `national` when it contains the word `national`; otherwise `club`.
 - Live results always have `reviewed: false`, empty `facts` and empty `events`.

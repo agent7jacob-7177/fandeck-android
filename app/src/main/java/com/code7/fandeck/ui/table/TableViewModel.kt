@@ -17,6 +17,7 @@ import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.flow.flowOf
+import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
@@ -89,6 +90,8 @@ sealed interface TableUiState {
  *
  * [bannerHidden] is the stored choice to hide the "Dealt for you" banner, and [saveBannerHidden]
  * stores a new one (the app passes `SettingsRepository`; task 418).
+ *
+ * [online] says whether there is a network; [offline] drives the table's note (task 428).
  */
 class TableViewModel(
     private val content: ContentRepository,
@@ -102,7 +105,11 @@ class TableViewModel(
     columns: Int = PHONE_COLUMNS,
     bannerHidden: Flow<Boolean> = flowOf(false),
     private val saveBannerHidden: suspend (Boolean) -> Unit = {},
+    online: Flow<Boolean> = flowOf(true),
 ) : ViewModel() {
+    val offline: StateFlow<Boolean> =
+        online.map { !it }.stateIn(viewModelScope, SharingStarted.WhileSubscribed(), false)
+
     /** The table's column count; the table screen sets the one it picked from the window (task 419). */
     var columns: Int = columns
         set(value) {
