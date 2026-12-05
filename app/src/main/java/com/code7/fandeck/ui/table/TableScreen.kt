@@ -335,6 +335,33 @@ internal object TableGeometry {
         return clamped - cardWidth / 2
     }
 
+    /**
+     * The top left corner nearest ([x], [y]) at which a card of [cardWidth], turned by [rotation]
+     * degrees, lies wholly on the table: clear of the top bar and of the deck strip (or the note
+     * over it), and inside the side edges (task 421).
+     */
+    fun keepInside(
+        x: Float,
+        y: Float,
+        rotation: Float,
+        cardWidth: Float,
+        area: TableArea,
+    ): Pair<Float, Float> {
+        val cardHeight = cardWidth * TableSpec.CARD_ASPECT
+        val (halfWidth, halfHeight) = turnedHalfSize(cardWidth, cardHeight, rotation)
+        val centerX = clampCentre(x + cardWidth / 2, halfWidth, area.width - halfWidth)
+        val centerY =
+            clampCentre(y + cardHeight / 2, TableSpec.TOP_CLEAR + halfHeight, area.height - area.bottom - halfHeight)
+        return centerX - cardWidth / 2 to centerY - cardHeight / 2
+    }
+
+    /** [center] kept between [low] and [high]; halfway between them on a table too small for the card. */
+    private fun clampCentre(
+        center: Float,
+        low: Float,
+        high: Float,
+    ): Float = if (low <= high) center.coerceIn(low, high) else (low + high) / 2
+
     fun rows(
         count: Int,
         area: TableArea,
@@ -526,9 +553,9 @@ fun TableScreen(
                 target = closingId?.let { spots[it] },
                 reduceMotion = reduceMotion,
             ) { covered ->
-                val searching = search != null
+                val inView = !covered && search == null // the top bar shows and the cards drift (task 422)
                 TableContent(
-                    modifier = if (searching) Modifier.underSearch() else Modifier,
+                    modifier = if (search != null) Modifier.underSearch() else Modifier,
                     state = state,
                     offline = viewModel.offline.collectAsStateWithLifecycle().value,
                     onSearch = onSearch,
@@ -545,7 +572,7 @@ fun TableScreen(
                     onColumns = { viewModel.columns = it },
                     interestActions = interestActions(viewModel) { why = true },
                     reduceMotion = reduceMotion,
-                    overlay = TableOverlayLink(!covered && !searching, liftedId) { id, spot -> spots[id] = spot },
+                    overlay = TableOverlayLink(inView, liftedId, drift = inView) { id, spot -> spots[id] = spot },
                 )
                 search?.invoke(
                     SearchLayer(covered) { id, spot ->
@@ -644,11 +671,14 @@ private fun rememberPinRequest(
 
 /**
  * What the table shares with the card overlay: whether to show its [topBar] (the overlay has its
- * own), which card is lifted off it ([liftedId], drawn as a gap), and each card's spot.
+ * own), which card is lifted off it ([liftedId], drawn as a gap), and each card's spot. [drift]
+ * lets the cards drift with the phone (task 422): only while the table is in view, as the sensor
+ * is listened to only then.
  */
 class TableOverlayLink(
     val topBar: Boolean = true,
     val liftedId: String? = null,
+    val drift: Boolean = false,
     val onCardSpot: (String, CardSpot) -> Unit = { _, _ -> },
 )
 
@@ -672,6 +702,39 @@ fun TableContent(
     onColumns: (Int) -> Unit = {},
     offline: Boolean = false,
 ) {
+    val tilt = rememberTableTilt(enabled = overlay.drift && !reduceMotion)
+    CompositionLocalProvider(LocalTableTilt provides tilt) {
+        TableLayers(
+            state,
+            TableActions(
+                onDealAgain,
+                onCardClick,
+                onCardHold,
+                onDismissNotice,
+                GridLink(onKeepSlot, onColumns),
+                overlay,
+            ),
+            onSearch,
+            interestActions,
+            reduceMotion,
+            modifier,
+            offline,
+        )
+    }
+}
+
+/** The surface, the dealt table over it, and the top bar with the banner over both. */
+@Composable
+private fun TableLayers(
+    state: TableUiState,
+    actions: TableActions,
+    onSearch: () -> Unit,
+    interestActions: TableInterestActions,
+    reduceMotion: Boolean,
+    modifier: Modifier,
+    offline: Boolean = false,
+) {
+    val overlay = actions.overlay
     val darkTheme = MaterialTheme.colorScheme.background.luminance() < TableSpec.DARK_LUMINANCE
     val dealt = state as? TableUiState.Dealt
     val banner = dealt?.banner == true
@@ -696,20 +759,7 @@ fun TableContent(
                 }
 
                 is TableUiState.Dealt -> {
-                    DealtTable(
-                        state = state,
-                        size = width to height,
-                        reduceMotion = reduceMotion,
-                        actions =
-                            TableActions(
-                                onDealAgain,
-                                onCardClick,
-                                onCardHold,
-                                onDismissNotice,
-                                GridLink(onKeepSlot, onColumns),
-                                overlay,
-                            ),
-                    )
+                    DealtTable(state = state, size = width to height, reduceMotion = reduceMotion, actions = actions)
                 }
             }
         }
@@ -919,10 +969,18 @@ private fun DealtCards(
             dealt.stayed,
             animate = !reduceMotion && fresh,
         )
-    CardList(state, dealt.boxes, flights, cardWidth, deckLeft to deckTop, actions, reduceMotion)
+    val moved = rememberMovedCards(state.number)
+    CardList(state, dealt.boxes, flights, CardDrag(cardWidth, area, moved), deckLeft to deckTop, actions, reduceMotion)
     val settle = if (flights.isEmpty()) 0L else (flights.size - 1L) * TableSpec.STAGGER_MILLIS + TableSpec.DEAL_MILLIS
     Notice(state, settle, actions.dismissNotice)
 }
+
+/** What a card needs to be dragged about the table and drawn where it was left (task 421). */
+private class CardDrag(
+    val cardWidth: Float,
+    val area: TableArea,
+    val moved: MovedCards,
+)
 
 private data class DealLayout(
     val boxes: List<CardBox>,
@@ -934,7 +992,7 @@ private fun CardList(
     state: TableUiState.Dealt,
     boxes: List<CardBox>,
     flights: Map<String, Int>,
-    cardWidth: Float,
+    drag: CardDrag,
     deck: Pair<Float, Float>,
     actions: TableActions,
     reduceMotion: Boolean,
@@ -965,21 +1023,24 @@ private fun CardList(
                 )
         },
     ) {
-        state.cards.zip(boxes).forEachIndexed { index, (card, box) ->
+        state.cards.zip(boxes).forEachIndexed { index, (card, dealtBox) ->
             key(state.number, card.athlete.id) {
                 val presses = remember { MutableInteractionSource() }
+                val id = card.athlete.id
+                val box = drag.moved.shown(id, dealtBox, drag.cardWidth, drag.area)
                 CompositionLocalProvider(LocalViewConfiguration provides holding) {
                     FlyingCard(
                         card = card,
                         box = box,
-                        cardWidth = cardWidth,
+                        cardWidth = drag.cardWidth,
                         from = (deck.first - box.x) to (deck.second - box.y),
-                        order = flights[card.athlete.id],
-                        lifted = card.athlete.id == actions.overlay.liftedId,
+                        order = flights[id],
+                        lifted = id == actions.overlay.liftedId,
                         reduceMotion = reduceMotion,
                         modifier =
                             Modifier
-                                .tableSlot(card.athlete.id, box, index, actions.overlay)
+                                .tableSlot(id, box, index, actions.overlay)
+                                .dragAround(id, dealtBox, drag.cardWidth, drag.area, drag.moved)
                                 .holdRing(presses, reduceMotion)
                                 .combinedClickable(
                                     interactionSource = presses,
@@ -1039,15 +1100,19 @@ private fun FlyingCard(
     }
     val showBack by remember { derivedStateOf { TableGeometry.flipAngle(time.value) > TableSpec.QUARTER_TURN } }
     val density = LocalDensity.current
+    val tilt = LocalTableTilt.current
+    val depth = remember(card.athlete.id) { cardDepth(card.athlete.id) }
     Box(
         modifier
             .graphicsLayer {
                 val t = time.value
                 val travel = TableSpec.FlightEasing.transform((t / TableSpec.TRAVEL_END).coerceIn(0f, 1f))
                 val px = density.density
-                translationX = lerp(from.first, 0f, travel) * px
-                translationY = lerp(from.second, 0f, travel) * px
-                rotationZ = lerp(0f, box.rotation, travel)
+                // Read here, in the draw phase: the phone's movement redraws the cards, it does not recompose them.
+                val drift = cardDrift(tilt.value, depth)
+                translationX = (lerp(from.first, 0f, travel) + drift.x) * px
+                translationY = (lerp(from.second, 0f, travel) + drift.y) * px
+                rotationZ = lerp(0f, box.rotation, travel) + drift.rotation
                 val land = landing.time.value
                 val scale = TableGeometry.scale(t) * LandingKeyframes.landScale(land)
                 scaleX = scale
@@ -1061,7 +1126,14 @@ private fun FlyingCard(
             // Turned once more so the back's letter reads the right way round mid-flip.
             TableCardBack(cardWidth.dp, Modifier.graphicsLayer { rotationY = TableSpec.HALF_TURN })
         } else {
-            TableCard(card.athlete, cardWidth.dp, pinned = card.pinned, wildcard = card.wildcard, badge = card.badge)
+            TableCard(
+                card.athlete,
+                cardWidth.dp,
+                pinned = card.pinned,
+                wildcard = card.wildcard,
+                badge = card.badge,
+                textScale = tableCardTextScale(density.fontScale),
+            )
         }
     }
 }

@@ -2,7 +2,9 @@ package com.code7.fandeck.ui.card
 
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
+import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.rememberScrollState
@@ -17,6 +19,7 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.TextStyle
+import androidx.compose.ui.text.font.FontStyle
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.TextUnit
 import androidx.compose.ui.unit.dp
@@ -50,7 +53,15 @@ private object Readable {
     val Year = style(28.sp, FontWeight.Black)
     val Body = style(13.sp, FontWeight.Normal)
     val Strong = style(13.sp, FontWeight.Black)
+    val Stat = style(20.sp, FontWeight.Black)
+    val Label = style(10.sp, FontWeight.Black)
     val Gap = 6.dp
+    val Margin = 7.dp
+    val Side = 4.dp
+    val StatGap = 14.dp
+
+    /** The front's photo band: enough for a face, and room left for the name and numbers at font scale 2. */
+    val PhotoHeight = 72.dp
 
     private fun style(
         size: TextUnit,
@@ -59,45 +70,83 @@ private object Readable {
 }
 
 /**
- * The front's facts as text that follows the font scale, in the card's frame, scrolling when they
- * do not fit. No photo, so no credit line.
+ * The front for large text (task 429): the photo, with its credit, in a band across the top, and
+ * under it the facts as text that follows the font scale. What a glance at the card is for comes
+ * first and stays in view at font scale 2: the name and the club-career numbers. The current club,
+ * positions and countries, the born line and the height follow, scrolling inside the card's
+ * margin, so no line sits on the card's edge.
  */
 @Composable
 internal fun ReadableFront(
     athlete: Athlete,
     sport: SportConfig?,
 ) {
-    ReadableFrame(
+    Column(
         Modifier
+            .fillMaxSize()
             .background(TableTokens.FoilBrush, BigCardShape)
             .padding(5.dp)
-            .background(TableTokens.StockBrush, BigCardShape),
+            .background(TableTokens.StockBrush, BigCardShape)
+            .padding(Readable.Margin),
     ) {
-        Text(
-            athlete.name,
-            Modifier.semantics { heading() },
-            style = Readable.Title,
-            color = TableTokens.CardInk,
-        )
-        val places =
-            athlete.positions.map { position -> position.replaceFirstChar { it.titlecase(Locale.ROOT) } } +
-                athlete.countries
-        joined(places)?.let { Line(it, CardColors.PitchGreen, Readable.Strong) }
-        bornLine(athlete)?.let { Line(it, TableTokens.CardInkSecondary) }
-        sport?.name?.let { Line(it, TableTokens.CardInkSecondary) }
-        val totals = statLine(cardStats(athlete, sport))
-        if (totals != null) Line(stringResource(R.string.card_club_career_totals, totals), TableTokens.CardInk)
-        val club = currentClub(athlete)
-        val start = club?.start
-        if (club != null && start != null) {
-            Line(stringResource(R.string.card_now, club.teamName), TableTokens.CardInk, Readable.Strong)
+        PhotoPanel(athlete, sport?.name, height = Readable.PhotoHeight)
+        Column(
+            Modifier
+                .weight(1f)
+                .verticalScroll(rememberScrollState())
+                .padding(horizontal = Readable.Side),
+        ) {
             Text(
-                stringResource(R.string.card_since, formatDate(start, currentLocale())),
-                style = Readable.Body,
-                color = TableTokens.CardInkSecondary,
+                athlete.name,
+                Modifier.padding(top = Readable.Gap).semantics { heading() },
+                style = Readable.Title,
+                color = TableTokens.CardInk,
             )
+            ReadableTotals(cardStats(athlete, sport))
+            ReadableNow(athlete)
+            val places =
+                athlete.positions.map { position -> position.replaceFirstChar { it.titlecase(Locale.ROOT) } } +
+                    athlete.countries
+            joined(places)?.let { Line(it, CardColors.PitchGreen, Readable.Strong) }
+            bornText(athlete)?.let { Line(it, TableTokens.CardInkSecondary) }
+            athlete.heightCm?.let { Line(stringResource(R.string.card_height, it), TableTokens.CardInkSecondary) }
         }
     }
+}
+
+/** The club-career numbers, big, each read as one ("682, APPS"), then "club career". */
+@Composable
+private fun ReadableTotals(stats: List<Pair<StatKey, Int>>) {
+    if (stats.isEmpty()) return
+    FlowRow(
+        Modifier.padding(top = Readable.Gap),
+        horizontalArrangement = Arrangement.spacedBy(Readable.StatGap),
+    ) {
+        stats.forEach { (key, value) ->
+            Column(Modifier.semantics(mergeDescendants = true) {}) {
+                Text(value.toString(), style = Readable.Stat, color = CardColors.PitchGreen)
+                Text(key.label.uppercase(Locale.ROOT), style = Readable.Label, color = TableTokens.CardInkSecondary)
+            }
+        }
+    }
+    Text(
+        stringResource(R.string.card_club_career),
+        style = Readable.Body.copy(fontStyle = FontStyle.Italic),
+        color = TableTokens.CardInkSecondary,
+    )
+}
+
+/** "Now · Inter Miami CF", "since 15 Jul 2023"; nothing without a current club. */
+@Composable
+private fun ReadableNow(athlete: Athlete) {
+    val club = currentClub(athlete) ?: return
+    val start = club.start ?: return
+    Line(stringResource(R.string.card_now, club.teamName), TableTokens.CardInk, Readable.Strong)
+    Text(
+        stringResource(R.string.card_since, formatDate(start, currentLocale())),
+        style = Readable.Body,
+        color = TableTokens.CardInkSecondary,
+    )
 }
 
 /** The year face's facts as text that follows the font scale, every award listed. */
@@ -179,8 +228,9 @@ private fun ReadableFrame(
     Column(
         frame
             .fillMaxSize()
-            .verticalScroll(rememberScrollState())
-            .padding(12.dp),
+            // The margin is outside the scroll, so a line never sits on the card's edge (task 429).
+            .padding(12.dp)
+            .verticalScroll(rememberScrollState()),
     ) {
         content()
     }

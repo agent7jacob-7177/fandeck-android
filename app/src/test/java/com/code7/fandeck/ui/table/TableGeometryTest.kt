@@ -143,6 +143,26 @@ class TableGeometryTest {
     }
 
     @Test
+    fun `a dragged card is kept on the table, clear of the top bar and the deck (task 421)`() {
+        val width = 90f
+        val height = width * TableSpec.CARD_ASPECT
+        val area = phone.copy(bottom = 120f)
+        assertEquals(30f to 300f, TableGeometry.keepInside(30f, 300f, 0f, width, area))
+        assertEquals(0f to TableSpec.TOP_CLEAR, TableGeometry.keepInside(-500f, -500f, 0f, width, area))
+        val (x, y) = TableGeometry.keepInside(5_000f, 5_000f, 0f, width, area)
+        assertEquals(area.width - width, x, 0.01f)
+        assertEquals(area.height - 120f - height, y, 0.01f)
+        // A tilted card's corners stay inside too.
+        val (tx, ty) = TableGeometry.keepInside(-500f, -500f, 8f, width, area)
+        val (halfWidth, halfHeight) = turnedHalfSize(width, height, 8f)
+        assertEquals(halfWidth, tx + width / 2, 0.01f)
+        assertEquals(TableSpec.TOP_CLEAR + halfHeight, ty + height / 2, 0.01f)
+        // A table smaller than the card: it is centred, not thrown.
+        val tiny = TableArea(width = 50f, height = 100f, columns = 3)
+        assertEquals(25f - width / 2, TableGeometry.keepInside(0f, 0f, 0f, width, tiny).first, 0.01f)
+    }
+
+    @Test
     fun `tilted cards stay inside the side edges`() {
         // The CI emulator's width, and a wide phone where cards fill their columns.
         val areas = listOf(TableArea(320f, 568f, columns = 3), phone, TableArea(360f, 700f, columns = 4), landscape)

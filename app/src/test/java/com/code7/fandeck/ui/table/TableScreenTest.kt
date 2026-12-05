@@ -1,10 +1,16 @@
 package com.code7.fandeck.ui.table
 
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.setValue
+import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.semantics.SemanticsActions
 import androidx.compose.ui.semantics.SemanticsProperties
 import androidx.compose.ui.semantics.getOrNull
 import androidx.compose.ui.test.SemanticsMatcher
 import androidx.compose.ui.test.assertIsDisplayed
+import androidx.compose.ui.test.click
+import androidx.compose.ui.test.getUnclippedBoundsInRoot
 import androidx.compose.ui.test.hasClickAction
 import androidx.compose.ui.test.hasContentDescription
 import androidx.compose.ui.test.junit4.StateRestorationTester
@@ -12,11 +18,15 @@ import androidx.compose.ui.test.junit4.v2.createComposeRule
 import androidx.compose.ui.test.onAllNodesWithText
 import androidx.compose.ui.test.onNodeWithContentDescription
 import androidx.compose.ui.test.onNodeWithText
+import androidx.compose.ui.test.onRoot
 import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performSemanticsAction
 import androidx.compose.ui.test.performTouchInput
+import androidx.compose.ui.test.swipe
+import androidx.compose.ui.unit.DpRect
 import com.code7.fandeck.ui.theme.FanDeckTheme
 import org.junit.Assert.assertEquals
+import org.junit.Assert.assertTrue
 import org.junit.Rule
 import org.junit.Test
 import org.junit.runner.RunWith
@@ -191,9 +201,92 @@ class TableScreenTest {
     }
 
     @Test
+    fun `a card dragged across the table stays where it is left, on top, and is not picked up (task 421)`() {
+        show(dealt())
+        val rapinoe = composeTestRule.onNodeWithContentDescription("Megan Rapinoe, wing half, United States")
+        val kane = composeTestRule.onNodeWithContentDescription("Harry Kane, forward, England")
+        val target = kane.getUnclippedBoundsInRoot()
+        val start = rapinoe.getUnclippedBoundsInRoot()
+        rapinoe.performTouchInput {
+            swipe(center, center + Offset((target.left - start.left).toPx(), (target.top - start.top).toPx()), 400L)
+        }
+        composeTestRule.waitForIdle()
+        val moved = rapinoe.getUnclippedBoundsInRoot()
+        assertEquals(target.left.value, moved.left.value, 2f)
+        assertEquals(target.top.value, moved.top.value, 2f)
+        assertEquals(emptyList<String>(), clicked)
+        assertEquals(emptyList<String>(), held)
+        // Rapinoe now lies over Kane: a tap there picks her up, and a tap still works after a drag.
+        composeTestRule.onRoot().performTouchInput { click(moved.center()) }
+        assertEquals(listOf("Q2"), clicked)
+    }
+
+    @Test
+    fun `a card dragged off the table stops at its edge (task 421)`() {
+        show(dealt())
+        val card = composeTestRule.onNodeWithContentDescription("Megan Rapinoe, wing half, United States")
+        card.performTouchInput { swipe(center, center + Offset(-5_000f, -5_000f), 300L) }
+        composeTestRule.waitForIdle()
+        val bounds = card.getUnclippedBoundsInRoot()
+        assertTrue("left ${bounds.left}", bounds.left.value >= -1f)
+        val root = composeTestRule.onRoot().getUnclippedBoundsInRoot()
+        card.performTouchInput { swipe(center, center + Offset(5_000f, 5_000f), 300L) }
+        composeTestRule.waitForIdle()
+        val far = card.getUnclippedBoundsInRoot()
+        assertTrue("right ${far.right}", far.right.value <= root.right.value + 1f)
+        assertTrue("bottom ${far.bottom}", far.bottom.value <= root.bottom.value - TableSpec.DECK_STRIP + 1f)
+    }
+
+    @Test
+    fun `dragged cards go back to their places at the next deal, and keep them until then (task 421)`() {
+        var state by mutableStateOf<TableUiState>(dealt())
+        val restoration = StateRestorationTester(composeTestRule)
+        restoration.setContent {
+            FanDeckTheme(darkTheme = true) {
+                TableContent(state, {}, {}, {}, {}, reduceMotion = true)
+            }
+        }
+        val card = composeTestRule.onNodeWithContentDescription("Megan Rapinoe, wing half, United States")
+        val dealtAt = card.getUnclippedBoundsInRoot()
+        card.performTouchInput { swipe(center, center + Offset(0f, 200f), 300L) }
+        composeTestRule.waitForIdle()
+        val movedTo = card.getUnclippedBoundsInRoot()
+        assertTrue(movedTo.top > dealtAt.top)
+
+        restoration.emulateSavedInstanceStateRestore()
+        composeTestRule.waitForIdle()
+        assertEquals(movedTo, card.getUnclippedBoundsInRoot())
+
+        state = (state as TableUiState.Dealt).copy(number = 2)
+        composeTestRule.waitForIdle()
+        assertEquals(dealtAt, card.getUnclippedBoundsInRoot())
+    }
+
+    @Test
+    fun `cards keep their deal order for TalkBack after a drag (task 421)`() {
+        show(dealt())
+        composeTestRule
+            .onNodeWithContentDescription("Erling Haaland, forward, Norway")
+            .performTouchInput { swipe(center, center + Offset(150f, 300f), 300L) }
+        composeTestRule.waitForIdle()
+        val first =
+            composeTestRule
+                .onAllNodes(SemanticsMatcher.keyIsDefined(SemanticsProperties.CollectionItemInfo))
+                .fetchSemanticsNodes()
+                .minBy { it.config[SemanticsProperties.TraversalIndex] }
+        assertEquals("Erling Haaland, forward, Norway", first.config[SemanticsProperties.ContentDescription].single())
+    }
+
+    @Test
     fun `empty table says so`() {
         show(TableUiState.Empty)
         composeTestRule.onNodeWithText("No cards to deal yet").assertIsDisplayed()
+    }
+
+    /** The centre of a rect in dp, in px for touch input. */
+    private fun DpRect.center(): Offset {
+        val density = composeTestRule.density.density
+        return Offset((left.value + right.value) / 2 * density, (top.value + bottom.value) / 2 * density)
     }
 
     private fun androidx.compose.ui.test.SemanticsNodeInteractionCollection.assertCountEquals(n: Int) =

@@ -234,17 +234,21 @@ private fun CardFront(
     }
 }
 
-/** The photo over an initials monogram, with the sport tag and the attribution the licence asks for. */
+/**
+ * The photo over an initials monogram, with the sport tag and the attribution the licence asks for.
+ * The large-text face shows it [height] tall (task 429).
+ */
 @Composable
-private fun PhotoPanel(
+internal fun PhotoPanel(
     athlete: Athlete,
     sportName: String?,
     modifier: Modifier = Modifier,
+    height: Dp = Front.PhotoHeight,
 ) {
     Box(
         modifier
             .fillMaxWidth()
-            .height(Front.PhotoHeight)
+            .height(height)
             .clip(Front.PhotoShape)
             .background(Brush.verticalGradient(listOf(CardColors.DeepGreen, CardColors.NightGreen))),
     ) {
@@ -489,18 +493,20 @@ internal fun formatDate(
 
 /** "Born 24 Jun 1987, Rosario · 169 cm", leaving out what is unknown. */
 @Composable
-internal fun bornLine(athlete: Athlete): String? {
+internal fun bornLine(athlete: Athlete): String? =
+    joined(listOfNotNull(bornText(athlete), athlete.heightCm?.let { stringResource(R.string.card_height, it) }))
+
+/** "Born 24 Jun 1987, Rosario", leaving out what is unknown. */
+@Composable
+internal fun bornText(athlete: Athlete): String? {
     val date = athlete.birthDate?.let { formatDate(it, currentLocale()) }
     val place = athlete.birthPlace
-    val born =
-        when {
-            date != null && place != null -> stringResource(R.string.card_born_date_place, date, place)
-            date != null -> stringResource(R.string.card_born_date, date)
-            place != null -> stringResource(R.string.card_born_place, place)
-            else -> null
-        }
-    val height = athlete.heightCm?.let { stringResource(R.string.card_height, it) }
-    return joined(listOfNotNull(born, height))
+    return when {
+        date != null && place != null -> stringResource(R.string.card_born_date_place, date, place)
+        date != null -> stringResource(R.string.card_born_date, date)
+        place != null -> stringResource(R.string.card_born_place, place)
+        else -> null
+    }
 }
 
 @Composable
