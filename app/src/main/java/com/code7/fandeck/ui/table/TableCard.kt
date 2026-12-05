@@ -83,6 +83,15 @@ private object Css {
     const val STRIPE_PERIOD_PX = 12.726f // 9px measured across the stripes, along the x axis
     const val STRIPE_PX = 2f
     const val PHOTO_HEIGHT = 8.5f
+
+    /** Not CSS: the most a table card's text grows with the font scale (task 429). */
+    const val MAX_TEXT_SCALE = 1.3f
+
+    /**
+     * The name's two lines and the meta line, with their margins, at text scale 1: the photo
+     * gives up this much (em) for each step of text scale over 1.
+     */
+    const val TEXT_HEIGHT = 3.1f
     const val PHOTO_CORNER = 0.36f
     const val INITIALS = 3f
     const val INITIALS_SPACING = 0.06f
@@ -152,6 +161,8 @@ private val PinIcon: ImageVector by lazy {
  *
  * Everything scales from [width]; the CSS `em` is a tenth of it. Text is part of the card's
  * artwork, so it ignores the system font scale; the content description carries it to TalkBack.
+ * [textScale] grows the name and the "position · country" line on their own (the table passes
+ * [tableCardTextScale], task 429), and the photo gives up the room they need.
  * The pin head and [badge] hang over the card's edge, so parents must not clip it.
  */
 @Composable
@@ -162,6 +173,7 @@ fun TableCard(
     pinned: Boolean = false,
     wildcard: Boolean = false,
     badge: String? = null,
+    textScale: Float = 1f,
 ) {
     val em = width / Css.EM_PER_WIDTH
     val description = cardDescription(athlete, pinned, wildcard, badge)
@@ -176,7 +188,12 @@ fun TableCard(
                 .fillMaxSize()
                 .background(TableTokens.FoilBrush, TableTokens.CardShape),
         ) {
-            CardStock(athlete, em, Modifier.padding(TableTokens.foilInset(width)))
+            CardStock(
+                athlete,
+                em,
+                textScale.coerceIn(1f, Css.MAX_TEXT_SCALE),
+                Modifier.padding(TableTokens.foilInset(width)),
+            )
         }
         if (wildcard) with(Overlays) { WildcardLabel(em) }
         if (pinned) with(Overlays) { PinHead(em) }
@@ -223,10 +240,18 @@ private fun Modifier.cardOutline(width: Dp): Modifier {
         .tableShadow(TableTokens.RestElevation, TableTokens.surface(darkTheme).cardShadow, TableTokens.CardShape)
 }
 
+/**
+ * How much a table card's name and meta line grow at the system [fontScale] (task 429): with it,
+ * up to [Css.MAX_TEXT_SCALE]. Beyond that a name would no longer fit two lines of a phone card; the
+ * lifted card's large-text face shows the rest.
+ */
+fun tableCardTextScale(fontScale: Float): Float = fontScale.coerceIn(1f, Css.MAX_TEXT_SCALE)
+
 @Composable
 private fun CardStock(
     athlete: Athlete,
     em: Dp,
+    textScale: Float,
     modifier: Modifier = Modifier,
 ) {
     Column(
@@ -235,8 +260,8 @@ private fun CardStock(
                 .fillMaxSize()
                 .background(TableTokens.StockBrush, TableTokens.StockShape),
     ) {
-        Artwork.Portrait(athlete, em)
-        val nameSize = em * Css.NAME
+        Artwork.Portrait(athlete, em, em * (Css.PHOTO_HEIGHT - Css.TEXT_HEIGHT * (textScale - 1f)))
+        val nameSize = em * Css.NAME * textScale
         Text(
             text = athlete.name.uppercase(Locale.ROOT),
             modifier =
@@ -256,7 +281,7 @@ private fun CardStock(
         )
         val meta = metaLine(athlete)
         if (meta != null) {
-            val metaSize = em * Css.META
+            val metaSize = em * Css.META * textScale
             Text(
                 text = meta,
                 modifier =
@@ -299,12 +324,13 @@ private object Artwork {
     fun Portrait(
         athlete: Athlete,
         em: Dp,
+        height: Dp,
     ) {
         Box(
             modifier =
                 Modifier
                     .fillMaxWidth()
-                    .height(em * Css.PHOTO_HEIGHT)
+                    .height(height)
                     .clip(RoundedCornerShape(em * Css.PHOTO_CORNER))
                     .background(MonogramBrush)
                     .drawBehind { drawPitchMarks(em.toPx()) },

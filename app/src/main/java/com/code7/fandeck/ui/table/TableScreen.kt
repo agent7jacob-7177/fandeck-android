@@ -1093,7 +1093,14 @@ private fun FlyingCard(
             // Turned once more so the back's letter reads the right way round mid-flip.
             TableCardBack(cardWidth.dp, Modifier.graphicsLayer { rotationY = TableSpec.HALF_TURN })
         } else {
-            TableCard(card.athlete, cardWidth.dp, pinned = card.pinned, wildcard = card.wildcard, badge = card.badge)
+            TableCard(
+                card.athlete,
+                cardWidth.dp,
+                pinned = card.pinned,
+                wildcard = card.wildcard,
+                badge = card.badge,
+                textScale = tableCardTextScale(density.fontScale),
+            )
         }
     }
 }
