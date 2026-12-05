@@ -205,11 +205,19 @@ fun SearchContent(
             ) {
                 SearchBar(state.term, onTermChange, onClose, focus)
                 LazyColumn(
-                    modifier = Modifier.fillMaxWidth().weight(1f),
+                    // Only as tall as its content, so Retry follows it, or stays above the keyboard.
+                    modifier = Modifier.fillMaxWidth().weight(1f, fill = false),
                     contentPadding = PaddingValues(top = 12.dp, bottom = 16.dp),
                 ) {
-                    status(state.status, onRetry, CardActions(onHitClick, onCardSpot, onCardHold))
+                    status(state.status, CardActions(onHitClick, onCardSpot, onCardHold))
                     item { Box(Modifier.navigationBarsPadding()) }
+                }
+                // Outside the list: in landscape the keyboard leaves it too little room to show a button.
+                if (state.status == SearchUiState.Status.Error) {
+                    Button(
+                        onClick = onRetry,
+                        modifier = Modifier.navigationBarsPadding().padding(start = 22.dp, bottom = 4.dp),
+                    ) { Text(stringResource(R.string.search_retry)) }
                 }
             }
         }
@@ -306,7 +314,6 @@ private class CardActions(
 
 private fun LazyListScope.status(
     status: SearchUiState.Status,
-    onRetry: () -> Unit,
     actions: CardActions,
 ) {
     when (status) {
@@ -336,12 +343,7 @@ private fun LazyListScope.status(
         }
 
         SearchUiState.Status.Error -> {
-            item {
-                Column(Modifier.padding(horizontal = 22.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
-                    Message(R.string.search_error, Modifier)
-                    Button(onClick = onRetry) { Text(stringResource(R.string.search_retry)) }
-                }
-            }
+            item { Message(R.string.search_error) }
         }
 
         is SearchUiState.Status.Results -> {
@@ -384,6 +386,7 @@ private fun LazyListScope.results(
         item { SectionLabel(stringResource(R.string.search_live)) }
         items(live, key = { it.id }) { hit -> HitRow(hit, actions.open) }
     }
+    if (status.offline) item { Message(R.string.search_offline) }
 }
 
 /** `.sl`: a small mint label in capitals. */

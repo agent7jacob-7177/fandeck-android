@@ -1,12 +1,15 @@
 package com.code7.fandeck.ui.search
 
 import android.content.Context
+import androidx.compose.foundation.layout.height
+import androidx.compose.ui.Modifier
 import androidx.compose.ui.test.assertIsDisplayed
 import androidx.compose.ui.test.hasText
 import androidx.compose.ui.test.junit4.v2.createComposeRule
 import androidx.compose.ui.test.onNodeWithContentDescription
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
+import androidx.compose.ui.unit.dp
 import androidx.test.core.app.ApplicationProvider
 import com.code7.fandeck.R
 import com.code7.fandeck.data.wikidata.SearchHit
@@ -181,5 +184,23 @@ class SearchScreenTest {
         }
         rule.onNodeWithContentDescription(context.getString(R.string.search_close)).performClick()
         assertEquals(1, closed)
+    }
+
+    @Test
+    fun `offline results say live results need a connection`() {
+        val hits = listOf(SearchHit("Q1", "First Athlete", "a footballer"))
+        show(SearchUiState("first", SearchUiState.Status.Results(hits, setOf("Q1"), offline = true)))
+        rule.onNodeWithText(context.getString(R.string.search_offline)).assertIsDisplayed()
+    }
+
+    /** A landscape phone with the keyboard up leaves about this much; Retry must still show. */
+    @Test
+    fun `retry stays in view when there is little height`() {
+        rule.setContent {
+            FanDeckTheme {
+                SearchContent(SearchUiState("a", SearchUiState.Status.Error), {}, {}, {}, Modifier.height(140.dp))
+            }
+        }
+        rule.onNodeWithText(context.getString(R.string.search_retry)).assertIsDisplayed()
     }
 }

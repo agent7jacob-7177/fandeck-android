@@ -24,11 +24,15 @@ data class SearchUiState(
 
         data object Loading : Status
 
-        /** [athletes] are the featured hits' pack athletes, so their cards match the table's. */
+        /**
+         * [athletes] are the featured hits' pack athletes, so their cards match the table's.
+         * [offline]: the live search failed, and these are the bundled matches only.
+         */
         data class Results(
             val hits: List<SearchHit>,
             val featuredIds: Set<String> = emptySet(),
             val athletes: Map<String, Athlete> = emptyMap(),
+            val offline: Boolean = false,
         ) : Status
 
         data object Empty : Status
@@ -68,49 +72,35 @@ class SearchViewModel(
                 if (debounce) delay(DEBOUNCE_MS)
                 _state.update { it.copy(status = SearchUiState.Status.Loading) }
                 ready.first { it }
-                val result = repository.search(query)
                 val status =
-                    result.fold(
-                        onSuccess = { hits ->
-                            val featuredIds =
-                                if (content != null) {
-                                    val c = content
-                                    c.packs.value.values
-                                        .flatMap { it.athletes }
-                                        .map { it.id }
-                                        .toSet()
-                                        // A hit is featured when it is in a curated pack (by id, not by name).
-                                        .intersect(hits.map { it.id }.toSet())
-                                } else {
-                                    emptySet()
-                                }
-                            val filtered =
-                                if (featuredIds.isNotEmpty()) {
-                                    hits.filter { it.id in featuredIds } + hits.filter { it.id !in featuredIds }
-                                } else {
-                                    hits
-                                }
-                            val finalStatus =
-                                if (filtered.isEmpty()) {
-                                    SearchUiState.Status.Empty
-                                } else {
-                                    val athletes =
-                                        content
-                                            ?.packs
-                                            ?.value
-                                            ?.values
-                                            ?.flatMap { it.athletes }
-                                            ?.filter { it.id in featuredIds }
-                                            ?.associateBy { it.id }
-                                            .orEmpty()
-                                    SearchUiState.Status.Results(filtered, featuredIds, athletes)
-                                }
-                            finalStatus
+                    repository.search(query).fold(
+                        onSuccess = { hits -> if (hits.isEmpty()) SearchUiState.Status.Empty else results(hits) },
+                        onFailure = {
+                            val local = repository.searchFeatured(query)
+                            if (local.isEmpty()) SearchUiState.Status.Error else results(local, offline = true)
                         },
-                        onFailure = { SearchUiState.Status.Error },
                     )
                 _state.update { it.copy(status = status) }
             }
+    }
+
+    /** [hits] with those in a curated pack (by id, not by name) first, as featured. */
+    private fun results(
+        hits: List<SearchHit>,
+        offline: Boolean = false,
+    ): SearchUiState.Status.Results {
+        val ids = hits.mapTo(mutableSetOf()) { it.id }
+        val athletes =
+            content
+                ?.packs
+                ?.value
+                ?.values
+                ?.flatMap { it.athletes }
+                ?.filter { it.id in ids }
+                ?.associateBy { it.id }
+                .orEmpty()
+        val (featured, live) = hits.partition { it.id in athletes }
+        return SearchUiState.Status.Results(featured + live, athletes.keys.toSet(), athletes, offline)
     }
 
     private companion object {

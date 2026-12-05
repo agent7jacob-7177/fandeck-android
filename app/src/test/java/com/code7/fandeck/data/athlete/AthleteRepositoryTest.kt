@@ -272,10 +272,14 @@ class AthleteRepositoryTest {
         }
 
     @Test
-    fun `failing search with a featured match succeeds with it`() =
+    fun `failing search fails, and the featured match is found without the network`() =
         test {
             searchDown = true
-            assertEquals(listOf("Q615"), repo.search("messi").getOrThrow().map { it.id })
+            assertTrue(repo.search("messi").isFailure)
+            val before = requests.get()
+            assertEquals(listOf("Q615"), repo.searchFeatured(" Messí ").map { it.id })
+            assertEquals(emptyList<Any>(), repo.searchFeatured("  "))
+            assertEquals(before, requests.get())
         }
 
     @Test

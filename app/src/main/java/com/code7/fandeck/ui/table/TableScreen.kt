@@ -77,6 +77,7 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.CollectionInfo
 import androidx.compose.ui.semantics.CollectionItemInfo
 import androidx.compose.ui.semantics.CustomAccessibilityAction
+import androidx.compose.ui.semantics.LiveRegionMode
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.semantics.collectionInfo
@@ -85,6 +86,7 @@ import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.customActions
 import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.isTraversalGroup
+import androidx.compose.ui.semantics.liveRegion
 import androidx.compose.ui.semantics.paneTitle
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.semantics.traversalIndex
@@ -532,11 +534,10 @@ fun TableScreen(
     val closingId = (overlay as? CardOverlayUiState.Open)?.takeIf { it.closing }?.athlete?.id
     var pinId by rememberSaveable { mutableStateOf<String?>(null) }
     val pinRequest = rememberPinRequest(pinId, state, overlayViewModel)
-    val pinActions = PinSheetActions(overlayViewModel::pin, overlayViewModel::unpin) { pinId = null }
     var why by rememberSaveable { mutableStateOf(false) }
     val sheet = interestSheet(state).takeIf { why }
     InterestSheetHost(sheet, viewModel::resetInterests, { why = false }, reduceMotion, modifier) {
-        PinSheetHost(request = pinRequest, actions = pinActions) {
+        PinSheetHost(pinRequest, PinSheetActions(overlayViewModel::pin, overlayViewModel::unpin) { pinId = null }) {
             CardOverlay(
                 state = overlay,
                 actions =
@@ -556,6 +557,7 @@ fun TableScreen(
                 TableContent(
                     modifier = if (search != null) Modifier.underSearch() else Modifier,
                     state = state,
+                    offline = viewModel.offline.collectAsStateWithLifecycle().value,
                     onSearch = onSearch,
                     onDealAgain = viewModel::dealAgain,
                     onCardClick = { id ->
@@ -698,6 +700,7 @@ fun TableContent(
     onCardHold: (String) -> Unit = {},
     interestActions: TableInterestActions = TableInterestActions(),
     onColumns: (Int) -> Unit = {},
+    offline: Boolean = false,
 ) {
     val tilt = rememberTableTilt(enabled = overlay.drift && !reduceMotion)
     CompositionLocalProvider(LocalTableTilt provides tilt) {
@@ -758,6 +761,7 @@ private fun TableLayers(
                 }
             }
         }
+        if (offline && overlay.topBar) OfflineNote(Modifier.align(Alignment.BottomStart))
         if (overlay.topBar) {
             val learned = dealt?.interests?.isNotEmpty() == true
             val hidden = dealt?.personalised == true && dealt.bannerHidden
@@ -765,6 +769,33 @@ private fun TableLayers(
             TableBars(dealt?.takeIf { banner }, menu, onSearch, interestActions) { bannerHeight = it }
         }
     }
+}
+
+/**
+ * The offline note (task 428): a small chip in the corner beside the deck, in the band no card
+ * lies in, so it moves nothing on the table.
+ */
+@Composable
+private fun OfflineNote(modifier: Modifier = Modifier) {
+    val colors = MaterialTheme.colorScheme
+    val description = stringResource(R.string.table_offline_description)
+    Text(
+        text = stringResource(R.string.table_offline),
+        modifier =
+            modifier
+                .windowInsetsPadding(WindowInsets.systemBars)
+                .padding(start = 12.dp, bottom = 12.dp)
+                .background(colors.surface.copy(alpha = TableSpec.NOTICE_FILL), CircleShape)
+                .border(1.dp, colors.onSurface.copy(alpha = TableSpec.BUTTON_LINE_DARK), CircleShape)
+                .padding(horizontal = 12.dp, vertical = 4.dp)
+                .semantics {
+                    contentDescription = description
+                    liveRegion = LiveRegionMode.Polite
+                },
+        style = TextStyle(fontFamily = TableTokens.CardFont, fontWeight = FontWeight.Bold, fontSize = 12.sp),
+        color = colors.onSurface,
+        maxLines = 1,
+    )
 }
 
 /** What the overflow offers: "Why these cards?" and "Reset interests", and "Show Dealt for you". */

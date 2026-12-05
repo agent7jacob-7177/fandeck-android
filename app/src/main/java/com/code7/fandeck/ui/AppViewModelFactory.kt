@@ -43,6 +43,7 @@ object AppViewModelFactory {
                     columns = TableViewModel.columns(app.resources.configuration.smallestScreenWidthDp),
                     bannerHidden = container.settingsRepository.dealtForYouHidden,
                     saveBannerHidden = container.settingsRepository::setDealtForYouHidden,
+                    online = container.online,
                 )
             }
         }
