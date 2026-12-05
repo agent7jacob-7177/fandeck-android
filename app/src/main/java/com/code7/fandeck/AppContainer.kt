@@ -11,6 +11,7 @@ import com.code7.fandeck.data.content.ContentRepository
 import com.code7.fandeck.data.feed.BlueskyFeed
 import com.code7.fandeck.data.feed.YouTubeFeed
 import com.code7.fandeck.data.image.PhotoImageLoader
+import com.code7.fandeck.data.net.onlineFlow
 import com.code7.fandeck.data.settings.SettingsRepository
 import com.code7.fandeck.data.user.FanDeckDatabase
 import com.code7.fandeck.data.user.InterestRepository
@@ -25,6 +26,7 @@ import io.ktor.client.engine.okhttp.OkHttp
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.SupervisorJob
+import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.launch
@@ -85,6 +87,9 @@ class AppContainer(
 
     /** Coil's loader for athlete photos: the FanDeck User-Agent and a disk cache. */
     val imageLoader: ImageLoader by lazy { PhotoImageLoader.create(context, fanDeckUserAgent(versionName)) }
+
+    /** Whether the device has a working network, for the table's offline note. */
+    val online: Flow<Boolean> by lazy { onlineFlow(context.applicationContext) }
 
     val wikidataApi: WikidataApi by lazy { WikidataApi(wikimediaClient, json) }
 
