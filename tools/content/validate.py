@@ -527,8 +527,37 @@ def validate_all() -> list[str]:
     return problems
 
 
-def main() -> None:
+def validate_extra_file(path: str, v1_dir: Path | None = None) -> list[str]:
+    """Problems with an extra pack file that the index does not list yet (DATA_FORMAT 4a).
+
+    `path` is relative to content/v1/, e.g. `soccer/wc2026.json`. Used before `build_pack.py
+    --register-extra` lists the pack; once listed, validate_all() checks it through the index.
+    """
+    file = (v1_dir or ROOT / "content" / "v1") / path
+    if not file.exists():
+        return [f"{path}: does not exist"]
+    try:
+        pack = json.loads(file.read_text(encoding="utf-8"))
+    except json.JSONDecodeError as exc:
+        return [f"{path}: invalid JSON – {exc}"]
+    if not isinstance(pack, dict):
+        return [f"{path}: must be a JSON object"]
+    problems = _validate_pack(pack, path, extra=True)
+    if isinstance(pack.get("athletes"), list) and not pack["athletes"]:
+        problems.append(f"{path}: athletes must not be empty")
+    return problems
+
+
+def main(argv: list[str] | None = None) -> None:
+    import argparse
+
+    parser = argparse.ArgumentParser(description="Validate FanDeck content files")
+    parser.add_argument("--extra", action="append", default=[], metavar="PATH",
+                        help="also validate this unlisted extra pack file under content/v1/ (repeatable)")
+    args = parser.parse_args(argv)
     problems = validate_all()
+    for path in args.extra:
+        problems.extend(validate_extra_file(path))
     if problems:
         for p in problems:
             print(f"FAIL: {p}", file=sys.stderr)

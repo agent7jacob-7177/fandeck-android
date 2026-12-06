@@ -30,3 +30,23 @@ python3 tools/content/wc2026_squads.py check            # 48 teams, counts, one 
                                                         # and live Wikidata: P31=Q5, P106 footballer or P641 football
 python3 tools/content/wc2026_squads.py check --offline  # skip the Wikidata calls
 ```
+
+### The pack built from it (task 535)
+
+Drafts live apart from the featured pack's, in `content/athletes/soccer-wc2026/<qid>.json`, so a player who is in both lists keeps his reviewed featured file. The pipeline is the featured pack's, with list and directory parameters:
+
+```
+python3 tools/content/fetch.py --list wc2026.csv --out-dir soccer-wc2026 --skip-existing
+FANDECK_LLM_URL=http://localhost:8336/v1 python3 tools/content/draft_facts.py \
+    --list wc2026.csv --athletes-dir soccer-wc2026 --skip-drafted     # or --qids-file SHARD per model host
+python3 tools/content/check_extra.py --list wc2026.csv --athletes-dir soccer-wc2026 \
+    --report content/review/wc2026_check --today YYYY-MM-DD
+python3 tools/content/build_pack.py --build-extra soccer/wc2026.json --athletes-dir soccer-wc2026 \
+    --list wc2026.csv --pack-id soccer-wc2026 --title "World Cup 2026" --strip-evidence
+python3 tools/content/validate.py --extra soccer/wc2026.json
+```
+
+- `--skip-existing` never re-fetches a player who already has a draft (a re-fetch would wipe drafted facts); `--skip-drafted` resumes drafting.
+- `check_extra.py` is the machine fact check (rules in its docstring). It sets `review.status` to `checked`, keeps `reviewed: false`, writes `team` and `squad_number` from this list, and writes `content/review/wc2026_check.{json,md}`: every kept item with its quote, every dropped item with the reason, the flags, and a 10% spot-check sample spread over the teams.
+- `--strip-evidence` keeps the drafting quotes out of the downloaded pack; they stay in the drafts and the check report.
+- Listing the pack in `content/v1/index.json` (`build_pack.py --register-extra`) is the publish step (task 538), after the spot check sets `reviewed: true` / `approved` on the cards it read.

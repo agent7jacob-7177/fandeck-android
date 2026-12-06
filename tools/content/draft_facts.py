@@ -14,9 +14,13 @@ Usage:
 from __future__ import annotations
 
 import argparse
+import csv
 import json
+import os
 import re
 import sys
+import time
+import urllib.error
 import urllib.request
 from pathlib import Path
 
@@ -29,9 +33,12 @@ CACHE_DIR = BASE / "content" / ".cache"
 ARTICLES_DIR = CACHE_DIR / "articles"
 ATHLETES_DIR = BASE / "content" / "athletes"
 LISTS_DIR = BASE / "content" / "lists"
-import os
 
 LLM_URL = os.environ.get("FANDECK_LLM_URL", "http://localhost:8336/v1")
+# How long to keep retrying an unreachable or failing model server (it can be paused for a while by
+# another job on the host) before giving up on one call.
+LLM_RETRY_SECONDS = float(os.environ.get("FANDECK_LLM_RETRY_SECONDS", "1800"))
+LLM_RETRY_WAIT = 20.0
 # The lead and early sections hold the facts we want; long articles would crowd the context window.
 ARTICLE_CHARS = 30000
 EVENT_KINDS = {"debut", "milestone", "record", "injury", "retirement", "other"}
@@ -43,6 +50,21 @@ DATE = re.compile(r"^\d{4}(-\d{2}(-\d{2})?)?$")
 # ---------------------------------------------------------------------------
 
 def _llm_call(prompt: str) -> str:
+    """Send *prompt* to the model, retrying endpoint errors for up to LLM_RETRY_SECONDS."""
+    deadline = time.monotonic() + LLM_RETRY_SECONDS
+    while True:
+        try:
+            return _llm_request(prompt)
+        except (urllib.error.URLError, ConnectionError, TimeoutError) as exc:
+            if isinstance(exc, urllib.error.HTTPError) and exc.code < 500:
+                raise
+            if time.monotonic() + LLM_RETRY_WAIT > deadline:
+                raise
+            print(f"model endpoint error ({exc}); retrying in {LLM_RETRY_WAIT:.0f} s", file=sys.stderr)
+            time.sleep(LLM_RETRY_WAIT)
+
+
+def _llm_request(prompt: str) -> str:
     """Send *prompt* to the local OpenAI-compatible endpoint and return the raw response text."""
     url = LLM_URL.rstrip("/") + "/chat/completions"
     body = json.dumps({
@@ -160,7 +182,10 @@ def draft_for_athlete(athlete: dict, article: str) -> dict:
     name = athlete["name"]
     prompt = (
         f"Research the soccer athlete {name} (QID: {qid}). "
-        f"Write 3-5 facts and up to 5 events based ONLY on the article text below.\n\n"
+        f"Write 3-5 facts and up to 5 events based ONLY on the article text below.\n"
+        f"Prefer dated career facts (debuts, transfers with their year, titles won, records with the year). "
+        f"Do not write opinions or praise (\"one of the best\", \"widely regarded\"), and do not write "
+        f"present-tense claims about the current club or role, because they go out of date.\n\n"
         f"Return exactly this JSON structure:\n"
         f"{{\n"
         f'  "facts": [\n'
@@ -234,8 +259,19 @@ def draft_for_athlete(athlete: dict, article: str) -> dict:
     return athlete
 
 
-def run(qids: list[str] | None = None, limit: int | None = None) -> dict:
+def run(
+    qids: list[str] | None = None,
+    limit: int | None = None,
+    list_csv: str = "soccer.csv",
+    athletes_dir: str = "soccer",
+    skip_drafted: bool = False,
+) -> dict:
     """Process athletes and write draft facts/events.
+
+    `list_csv` is the list under content/lists/ used when `qids` is None, and `athletes_dir` the
+    directory under content/athletes/ holding the drafts (an extra pack keeps its own, e.g.
+    `soccer-wc2026`). `skip_drafted` leaves athletes that already carry `review.evidence` alone, so
+    an interrupted run resumes where it stopped.
 
     Returns a dict with summary counts.
     """
@@ -250,9 +286,9 @@ def run(qids: list[str] | None = None, limit: int | None = None) -> dict:
 
     # Load qid list
     if qids is None:
-        csv_path = LISTS_DIR / "soccer.csv"
+        csv_path = LISTS_DIR / list_csv
         with open(csv_path, newline="", encoding="utf-8") as f:
-            qids = [row["qid"] for row in __import__("csv").DictReader(f)]
+            qids = list(dict.fromkeys(row["qid"] for row in csv.DictReader(f)))
 
     if limit is not None:
         qids = qids[:limit]
@@ -263,6 +299,7 @@ def run(qids: list[str] | None = None, limit: int | None = None) -> dict:
         "with_facts": 0,
         "fewer_than_3": 0,
         "errors": 0,
+        "skipped_drafted": 0,
     }
 
     for qid in qids:
@@ -271,13 +308,21 @@ def run(qids: list[str] | None = None, limit: int | None = None) -> dict:
             continue
         results["with_article"] += 1
 
-        athlete = _read_athlete(qid, "soccer")
+        athlete = _read_athlete(qid, athletes_dir)
         if athlete is None:
+            continue
+        if skip_drafted and "evidence" in (athlete.get("review") or {}):
+            results["skipped_drafted"] += 1
             continue
 
         try:
+            started = time.monotonic()
             athlete = draft_for_athlete(athlete, article)
-            _write_athlete(athlete, "soccer", qid)
+            if os.environ.get("FANDECK_LLM_NAME"):
+                athlete["review"]["drafted_by"] = os.environ["FANDECK_LLM_NAME"]
+            _write_athlete(athlete, athletes_dir, qid)
+            print(f"{qid} {len(athlete['facts'])} facts {len(athlete['events'])} events "
+                  f"{time.monotonic() - started:.1f}s", flush=True)
 
             if len(athlete["facts"]) >= 3:
                 results["with_facts"] += 1
@@ -292,6 +337,8 @@ def run(qids: list[str] | None = None, limit: int | None = None) -> dict:
     print(f"With 3+ facts: {results['with_facts']}")
     print(f"Fewer than 3 facts: {results['fewer_than_3']}")
     print(f"Errors: {results['errors']}")
+    if results["skipped_drafted"]:
+        print(f"Skipped (already drafted): {results['skipped_drafted']}")
     return results
 
 
@@ -299,11 +346,20 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser(description="Draft facts and events for athletes")
     parser.add_argument("--only", help="Process only the athlete with this QID")
     parser.add_argument("--limit", type=int, help="Limit processing to N athletes from the list")
+    parser.add_argument("--list", default="soccer.csv", help="CSV under content/lists/ (default soccer.csv)")
+    parser.add_argument("--athletes-dir", default="soccer",
+                        help="directory under content/athletes/ with the drafts (default soccer)")
+    parser.add_argument("--qids-file", help="file with one QID per line (a shard); overrides --list")
+    parser.add_argument("--skip-drafted", action="store_true",
+                        help="skip athletes whose draft already has review.evidence (resume a run)")
     args = parser.parse_args()
 
     if args.only:
         qids = [args.only]
+    elif args.qids_file:
+        qids = [q.strip() for q in Path(args.qids_file).read_text(encoding="utf-8").split() if q.strip()]
     else:
         qids = None
 
-    run(qids=qids, limit=args.limit)
+    run(qids=qids, limit=args.limit, list_csv=args.list, athletes_dir=args.athletes_dir,
+        skip_drafted=args.skip_drafted)
