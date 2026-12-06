@@ -271,3 +271,15 @@ def test_register_extra_pack_refuses_an_empty_pack(tmp_v1):
     path.write_text(json.dumps(pack), encoding="utf-8")
     with pytest.raises(ValueError):
         bp.register_extra_pack("soccer/wc2026.json", "soccer-wc2026", "World Cup 2026")
+
+
+def test_partial_dates_follow_the_app_parser():
+    """A season ("2022-23") or a padded-less month made the whole extra pack unreadable in the app (task 538)."""
+    import validate
+
+    assert validate._ok_date("2015")
+    assert validate._ok_date("2015-06")
+    assert validate._ok_date("2015-06-30")
+    assert not validate._ok_date("2022-23")
+    assert not validate._ok_date("2015-6")
+    assert not validate._ok_date("2015-02-30")
