@@ -2,7 +2,7 @@
   "id": "Q74548",
   "name": "Chris Wood",
   "sport": "soccer",
-  "reviewed": false,
+  "reviewed": true,
   "description": "New Zealand association football player",
   "birth_date": "1991-12-07",
   "birth_place": "Auckland",
@@ -265,7 +265,7 @@
   "awards": [],
   "facts": [
     {
-      "text": "Wood scored 27 goals in the 2016–17 Championship season, making him the top scorer that year.",
+      "text": "Wood became the top scorer in the 2016–17 season, with 27 goals.",
       "source_url": "https://en.wikipedia.org/wiki/Chris_Wood_(footballer,_born_1991)"
     }
   ],
@@ -273,7 +273,7 @@
     {
       "date": "2006",
       "kind": "debut",
-      "text": "Wood scored on his senior debut for Cambridge in the NRFL Division 2 at age 14.",
+      "text": "Wood scored on his debut for Cambridge in the NRFL Division 2, aged just 14.",
       "source_url": "https://en.wikipedia.org/wiki/Chris_Wood_(footballer,_born_1991)"
     },
     {
@@ -292,7 +292,7 @@
     "https://commons.wikimedia.org/wiki/File:Chris_Wood_(cropped).jpg"
   ],
   "review": {
-    "status": "checked",
+    "status": "approved",
     "flags": [
       "fewer_than_3_facts"
     ],
@@ -317,8 +317,10 @@
       },
       {
         "type": "fact",
-        "text": "Wood scored 27 goals in the 2016–17 Championship season, making him the top scorer that year.",
-        "quote": "he became the top scorer in the 2016–17 season, with 27 goals"
+        "text": "Wood became the top scorer in the 2016–17 season, with 27 goals.",
+        "quote": "he became the top scorer in the 2016–17 season, with 27 goals",
+        "fixed_from": "Wood scored 27 goals in the 2016–17 Championship season, making him the top scorer that year.",
+        "fix_reason": "spot check (task 536): quote does not name the Championship"
       },
       {
         "type": "fact",
@@ -328,8 +330,10 @@
       },
       {
         "type": "event",
-        "text": "Wood scored on his senior debut for Cambridge in the NRFL Division 2 at age 14.",
-        "quote": "scoring on his debut in the NRFL Division 2 in 2006 aged just 14"
+        "text": "Wood scored on his debut for Cambridge in the NRFL Division 2, aged just 14.",
+        "quote": "scoring on his debut in the NRFL Division 2 in 2006 aged just 14",
+        "fixed_from": "Wood scored on his senior debut for Cambridge in the NRFL Division 2 at age 14.",
+        "fix_reason": "spot check (task 536): quote says 'debut', not senior"
       },
       {
         "type": "event",
@@ -357,7 +361,8 @@
       }
     ],
     "drafted_by": "qwen3.6-35b-a3b (agent07)",
-    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check",
+    "approved_by": "Opus spot check, task 536"
   },
   "team": "New Zealand",
   "squad_number": 9

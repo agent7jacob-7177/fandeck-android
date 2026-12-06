@@ -2,7 +2,7 @@
   "id": "Q61721648",
   "name": "Kristian Thorstvedt",
   "sport": "soccer",
-  "reviewed": false,
+  "reviewed": true,
   "description": "Norwegian footballer (born 1999)",
   "birth_date": "1999-03-13",
   "birth_place": "Stavanger",
@@ -42,7 +42,7 @@
       "source_url": "https://en.wikipedia.org/wiki/Kristian_Thorstvedt"
     },
     {
-      "text": "Thorstvedt won the Norwegian First Division Young Player of the Season award in 2018.",
+      "text": "Thorstvedt was awarded young player of the season in the 2018 1. divisjon.",
       "source_url": "https://en.wikipedia.org/wiki/Kristian_Thorstvedt"
     },
     {
@@ -71,7 +71,7 @@
     "https://commons.wikimedia.org/wiki/File:Kristian_Thorstvedt_France_v_Norway_26_June_26-015.jpg"
   ],
   "review": {
-    "status": "checked",
+    "status": "approved",
     "flags": [
       "no_club_stats",
       "club_not_in_teams",
@@ -92,8 +92,10 @@
       },
       {
         "type": "fact",
-        "text": "Thorstvedt won the Norwegian First Division Young Player of the Season award in 2018.",
-        "quote": "He was awarded young player of the season in the 2018 1. divisjon."
+        "text": "Thorstvedt was awarded young player of the season in the 2018 1. divisjon.",
+        "quote": "He was awarded young player of the season in the 2018 1. divisjon.",
+        "fixed_from": "Thorstvedt won the Norwegian First Division Young Player of the Season award in 2018.",
+        "fix_reason": "spot check (task 536): quote says '1. divisjon', not Norwegian First Division"
       },
       {
         "type": "fact",
@@ -136,7 +138,8 @@
       }
     ],
     "drafted_by": "qwen3.6-35b-a3b (agent7)",
-    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check",
+    "approved_by": "Opus spot check, task 536"
   },
   "team": "Norway",
   "squad_number": 18

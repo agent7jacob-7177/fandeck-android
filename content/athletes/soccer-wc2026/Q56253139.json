@@ -2,7 +2,7 @@
   "id": "Q56253139",
   "name": "Tsuyoshi Watanabe",
   "sport": "soccer",
-  "reviewed": false,
+  "reviewed": true,
   "description": "Japanese association football player",
   "birth_date": "1997-02-05",
   "birth_place": "Saitama Prefecture",
@@ -108,7 +108,7 @@
   "events": [
     {
       "date": "2018",
-      "kind": "debut",
+      "kind": "other",
       "text": "Watanabe joined J1 League club FC Tokyo.",
       "source_url": "https://en.wikipedia.org/wiki/Tsuyoshi_Watanabe"
     },
@@ -135,7 +135,7 @@
     "https://en.wikipedia.org/wiki/Tsuyoshi_Watanabe"
   ],
   "review": {
-    "status": "checked",
+    "status": "approved",
     "flags": [
       "no_photo"
     ],
@@ -172,7 +172,9 @@
       {
         "type": "event",
         "text": "Watanabe joined J1 League club FC Tokyo.",
-        "quote": "Watanabe joined J1 League club FC Tokyo in 2018."
+        "quote": "Watanabe joined J1 League club FC Tokyo in 2018.",
+        "fixed_from": "Watanabe joined J1 League club FC Tokyo.",
+        "fix_reason": "spot check (task 536): joining a club is not a debut"
       },
       {
         "type": "event",
@@ -198,7 +200,8 @@
       }
     ],
     "drafted_by": "qwen3.6-35b-a3b (agent7)",
-    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check",
+    "approved_by": "Opus spot check, task 536"
   },
   "team": "Japan",
   "squad_number": 16

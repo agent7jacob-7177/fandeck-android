@@ -2,7 +2,7 @@
   "id": "Q462503",
   "name": "Tommy Smith",
   "sport": "soccer",
-  "reviewed": false,
+  "reviewed": true,
   "description": "New Zealand footballer",
   "birth_date": "1990-03-31",
   "birth_place": "Macclesfield",
@@ -142,13 +142,13 @@
       "source_url": "https://en.wikipedia.org/wiki/Tommy_Smith_(footballer,_born_1990)"
     },
     {
-      "text": "Smith became the youngest captain in New Zealand's history after leading the team against El Salvador on 23 May 2012.",
+      "text": "Smith became the youngest captain in All Whites history after leading the team against El Salvador on 23 May 2012.",
       "source_url": "https://en.wikipedia.org/wiki/Tommy_Smith_(footballer,_born_1990)"
     }
   ],
   "events": [
     {
-      "date": "2010-08-15",
+      "date": "2010",
       "kind": "milestone",
       "text": "Smith scored his first professional goal for Ipswich in a 3–1 win against Middlesbrough.",
       "source_url": "https://en.wikipedia.org/wiki/Tommy_Smith_(footballer,_born_1990)"
@@ -163,7 +163,7 @@
     "https://commons.wikimedia.org/wiki/File:Tommy_Smith_-_It_8.jpg"
   ],
   "review": {
-    "status": "checked",
+    "status": "approved",
     "flags": [
       "record_claim",
       "club_not_in_teams"
@@ -192,8 +192,10 @@
       },
       {
         "type": "fact",
-        "text": "Smith became the youngest captain in New Zealand's history after leading the team against El Salvador on 23 May 2012.",
-        "quote": "Smith became the youngest captain in All Whites history after leading the team in a 2–2 draw versus El Salvador on 23 May 2012."
+        "text": "Smith became the youngest captain in All Whites history after leading the team against El Salvador on 23 May 2012.",
+        "quote": "Smith became the youngest captain in All Whites history after leading the team in a 2–2 draw versus El Salvador on 23 May 2012.",
+        "fixed_from": "Smith became the youngest captain in New Zealand's history after leading the team against El Salvador on 23 May 2012.",
+        "fix_reason": "spot check (task 536): quote says 'All Whites', not New Zealand"
       },
       {
         "type": "event",
@@ -210,7 +212,9 @@
       {
         "type": "event",
         "text": "Smith scored his first professional goal for Ipswich in a 3–1 win against Middlesbrough.",
-        "quote": "Smith scored his first professional goal for Ipswich away against Middlesbrough in the first game of the 2010–11 Championship season, which Ipswich won 3–1."
+        "quote": "Smith scored his first professional goal for Ipswich away against Middlesbrough in the first game of the 2010–11 Championship season, which Ipswich won 3–1.",
+        "fixed_from": "Smith scored his first professional goal for Ipswich in a 3–1 win against Middlesbrough.",
+        "fix_reason": "spot check (task 536): quote gives no day/month; first game of the 2010–11 season places it in 2010"
       },
       {
         "type": "event",
@@ -226,7 +230,8 @@
       }
     ],
     "drafted_by": "qwen3.6-35b-a3b (agent07)",
-    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check",
+    "approved_by": "Opus spot check, task 536"
   },
   "team": "New Zealand",
   "squad_number": 26

@@ -2,7 +2,7 @@
   "id": "Q27306208",
   "name": "Christian Fassnacht",
   "sport": "soccer",
-  "reviewed": false,
+  "reviewed": true,
   "description": "Swiss footballer (born 1993)",
   "birth_date": "1993-11-11",
   "birth_place": "Zurich",
@@ -111,12 +111,6 @@
   ],
   "events": [
     {
-      "date": "2017-06-10",
-      "kind": "milestone",
-      "text": "Fassnacht was part of the Young Boys squad that won the 2017–18 Swiss Super League, their first league title in 32 years.",
-      "source_url": "https://en.wikipedia.org/wiki/Christian_Fassnacht"
-    },
-    {
       "date": "2019-10-03",
       "kind": "milestone",
       "text": "Fassnacht scored a late goal to give Young Boys a 2–1 home win over Rangers in the Europa League group stage.",
@@ -145,7 +139,7 @@
     "https://commons.wikimedia.org/wiki/File:Christian_Fassnacht_(cropped).jpg"
   ],
   "review": {
-    "status": "checked",
+    "status": "approved",
     "flags": [
       "no_club_stats",
       "fewer_than_3_facts",
@@ -179,7 +173,9 @@
       {
         "type": "event",
         "text": "Fassnacht was part of the Young Boys squad that won the 2017–18 Swiss Super League, their first league title in 32 years.",
-        "quote": "Fassnacht was part of the Young Boys squad that won the 2017–18 Swiss Super League, their first league title in 32 years."
+        "quote": "Fassnacht was part of the Young Boys squad that won the 2017–18 Swiss Super League, their first league title in 32 years.",
+        "rejected": true,
+        "reason": "spot check (task 536): quote gives no date, season wording does not place it in a calendar year"
       },
       {
         "type": "event",
@@ -205,7 +201,8 @@
       }
     ],
     "drafted_by": "qwen3.6-35b-a3b (agent07)",
-    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check",
+    "approved_by": "Opus spot check, task 536"
   },
   "team": "Switzerland",
   "squad_number": 16

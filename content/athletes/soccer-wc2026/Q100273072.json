@@ -2,7 +2,7 @@
   "id": "Q100273072",
   "name": "Zineddine Belaïd",
   "sport": "soccer",
-  "reviewed": false,
+  "reviewed": true,
   "description": "Algerian footballer",
   "birth_date": "1999-03-20",
   "birth_place": "Thénia",
@@ -29,11 +29,7 @@
   "awards": [],
   "facts": [
     {
-      "text": "Belaïd scored his first professional goal on 30 October 2019 against JS Saoura.",
-      "source_url": "https://en.wikipedia.org/wiki/Zineddine_Bela%C3%AFd"
-    },
-    {
-      "text": "He won the 2022–23 CAF Confederation Cup with USM Alger.",
+      "text": "Belaïd scored the first goal of his career on 30 October 2019 against JS Saoura.",
       "source_url": "https://en.wikipedia.org/wiki/Zineddine_Bela%C3%AFd"
     },
     {
@@ -82,7 +78,7 @@
     "https://commons.wikimedia.org/wiki/File:Zineddine_Bela%C3%AFd_-_20240326_(cropped).jpg"
   ],
   "review": {
-    "status": "checked",
+    "status": "approved",
     "flags": [
       "no_teams",
       "club_not_in_teams",
@@ -104,13 +100,17 @@
       },
       {
         "type": "fact",
-        "text": "Belaïd scored his first professional goal on 30 October 2019 against JS Saoura.",
-        "quote": "on 30 October 2019, Belaid scored the first goal in his football career against JS Saoura"
+        "text": "Belaïd scored the first goal of his career on 30 October 2019 against JS Saoura.",
+        "quote": "on 30 October 2019, Belaid scored the first goal in his football career against JS Saoura",
+        "fixed_from": "Belaïd scored his first professional goal on 30 October 2019 against JS Saoura.",
+        "fix_reason": "spot check (task 536): quote says 'first goal in his football career', not 'professional'"
       },
       {
         "type": "fact",
         "text": "He won the 2022–23 CAF Confederation Cup with USM Alger.",
-        "quote": "On 3 June 2023, Belaïd won the first title in his football career by winning the 2022–23 CAF Confederation Cup"
+        "quote": "On 3 June 2023, Belaïd won the first title in his football career by winning the 2022–23 CAF Confederation Cup",
+        "rejected": true,
+        "reason": "spot check (task 536): same title as event 3 (dated)"
       },
       {
         "type": "fact",
@@ -144,7 +144,8 @@
       }
     ],
     "drafted_by": "qwen3.6-35b-a3b (agent07)",
-    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check",
+    "approved_by": "Opus spot check, task 536"
   },
   "team": "Algeria",
   "squad_number": 5

@@ -2,7 +2,7 @@
   "id": "Q21590318",
   "name": "Alban Lafont",
   "sport": "soccer",
-  "reviewed": false,
+  "reviewed": true,
   "description": "French-Ivorian footballer (born 1999)",
   "birth_date": "1999-01-23",
   "birth_place": "Ouagadougou",
@@ -101,7 +101,7 @@
   "awards": [],
   "facts": [
     {
-      "text": "Lafont became the youngest goalkeeper ever to play in Ligue 1 at the age of 16 years and 310 days.",
+      "text": "Lafont became the youngest goalkeeper at the time to play in Ligue 1, at the age of 16 years and 310 days.",
       "source_url": "https://en.wikipedia.org/wiki/Alban_Lafont"
     },
     {
@@ -109,7 +109,7 @@
       "source_url": "https://en.wikipedia.org/wiki/Alban_Lafont"
     },
     {
-      "text": "Nantes made Lafont's loan deal permanent on 26 May 2021 by triggering a €7 million option to buy.",
+      "text": "Nantes made Lafont's deal permanent on 26 May 2021 by triggering a €7 million option to buy.",
       "source_url": "https://en.wikipedia.org/wiki/Alban_Lafont"
     }
   ],
@@ -136,7 +136,7 @@
     "https://commons.wikimedia.org/wiki/File:Alban_Lafont_Cote_D%27Ivoire_v_Ecuador_14_June_2026-76.jpg"
   ],
   "review": {
-    "status": "checked",
+    "status": "approved",
     "flags": [
       "no_club_stats",
       "record_claim",
@@ -151,8 +151,10 @@
       },
       {
         "type": "fact",
-        "text": "Lafont became the youngest goalkeeper ever to play in Ligue 1 at the age of 16 years and 310 days.",
-        "quote": "Upon doing so, he became the youngest ever goalkeeper to play in Ligue 1 at the age of 16 years and 310 days"
+        "text": "Lafont became the youngest goalkeeper at the time to play in Ligue 1, at the age of 16 years and 310 days.",
+        "quote": "Upon doing so, he became the youngest ever goalkeeper to play in Ligue 1 at the age of 16 years and 310 days",
+        "fixed_from": "Lafont became the youngest goalkeeper ever to play in Ligue 1 at the age of 16 years and 310 days.",
+        "fix_reason": "spot check (task 536): undated youngest record; anchor as at-the-time"
       },
       {
         "type": "fact",
@@ -161,8 +163,10 @@
       },
       {
         "type": "fact",
-        "text": "Nantes made Lafont's loan deal permanent on 26 May 2021 by triggering a €7 million option to buy.",
-        "quote": "On 26 May 2021, Nantes made Lafont's deal a permanent one, triggering his €7 million option to buy clause."
+        "text": "Nantes made Lafont's deal permanent on 26 May 2021 by triggering a €7 million option to buy.",
+        "quote": "On 26 May 2021, Nantes made Lafont's deal a permanent one, triggering his €7 million option to buy clause.",
+        "fixed_from": "Nantes made Lafont's loan deal permanent on 26 May 2021 by triggering a €7 million option to buy.",
+        "fix_reason": "spot check (task 536): quote says 'deal', not 'loan deal'"
       },
       {
         "type": "fact",
@@ -201,7 +205,8 @@
       }
     ],
     "drafted_by": "qwen3.6-35b-a3b (agent07)",
-    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check",
+    "approved_by": "Opus spot check, task 536"
   },
   "team": "Ivory Coast",
   "squad_number": 23

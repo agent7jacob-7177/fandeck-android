@@ -2,7 +2,7 @@
   "id": "Q26255578",
   "name": "Diogo Costa",
   "sport": "soccer",
-  "reviewed": false,
+  "reviewed": true,
   "description": "Portuguese footballer (born 1999)",
   "birth_date": "1999-09-19",
   "birth_place": "Rothrist",
@@ -136,11 +136,11 @@
   "awards": [],
   "facts": [
     {
-      "text": "He won the UEFA Youth League with Porto in 2019.",
+      "text": "Costa won the UEFA Youth League in 2019.",
       "source_url": "https://en.wikipedia.org/wiki/Diogo_Costa"
     },
     {
-      "text": "Costa holds the Primeira Liga record for most clean sheets in a single season with 21, achieved in the 2025–26 campaign.",
+      "text": "Costa set the league record for most clean sheets in a single season, with 21 in the 2025–26 campaign.",
       "source_url": "https://en.wikipedia.org/wiki/Diogo_Costa"
     }
   ],
@@ -154,7 +154,7 @@
     {
       "date": "2019-09-25",
       "kind": "debut",
-      "text": "He made his first-team debut for Porto in the Taça da Liga, keeping a clean sheet against Santa Clara.",
+      "text": "He made his first-team debut in the Taça da Liga, keeping a clean sheet in a 1–0 win over Santa Clara.",
       "source_url": "https://en.wikipedia.org/wiki/Diogo_Costa"
     }
   ],
@@ -168,7 +168,7 @@
     "https://commons.wikimedia.org/wiki/File:Diogo_Costa_Croatia_v_Portugal_2_July_2026-188_(cropped).jpg"
   ],
   "review": {
-    "status": "checked",
+    "status": "approved",
     "flags": [
       "fewer_than_3_facts",
       "record_claim"
@@ -182,13 +182,17 @@
       },
       {
         "type": "fact",
-        "text": "He won the UEFA Youth League with Porto in 2019.",
-        "quote": "Costa won the UEFA Youth League in 2019."
+        "text": "Costa won the UEFA Youth League in 2019.",
+        "quote": "Costa won the UEFA Youth League in 2019.",
+        "fixed_from": "He won the UEFA Youth League with Porto in 2019.",
+        "fix_reason": "spot check (task 536): quote does not name Porto"
       },
       {
         "type": "fact",
-        "text": "Costa holds the Primeira Liga record for most clean sheets in a single season with 21, achieved in the 2025–26 campaign.",
-        "quote": "holds the league record for most clean sheets in a single season, with 21 in the 2025–26 campaign."
+        "text": "Costa set the league record for most clean sheets in a single season, with 21 in the 2025–26 campaign.",
+        "quote": "holds the league record for most clean sheets in a single season, with 21 in the 2025–26 campaign.",
+        "fixed_from": "Costa holds the Primeira Liga record for most clean sheets in a single season with 21, achieved in the 2025–26 campaign.",
+        "fix_reason": "spot check (task 536): 'holds the record' present tense; Primeira Liga not in quote"
       },
       {
         "type": "fact",
@@ -209,8 +213,10 @@
       },
       {
         "type": "event",
-        "text": "He made his first-team debut for Porto in the Taça da Liga, keeping a clean sheet against Santa Clara.",
-        "quote": "On 25 September 2019, Costa made his first-team debut in the opening group match of the Taça da Liga, keeping a clean sheet in a 1–0 home victory over Santa Clara."
+        "text": "He made his first-team debut in the Taça da Liga, keeping a clean sheet in a 1–0 win over Santa Clara.",
+        "quote": "On 25 September 2019, Costa made his first-team debut in the opening group match of the Taça da Liga, keeping a clean sheet in a 1–0 home victory over Santa Clara.",
+        "fixed_from": "He made his first-team debut for Porto in the Taça da Liga, keeping a clean sheet against Santa Clara.",
+        "fix_reason": "spot check (task 536): quote does not name Porto; teams list has only Porto B in 2019"
       },
       {
         "type": "event",
@@ -232,7 +238,8 @@
       }
     ],
     "drafted_by": "qwen3.6-35b-a3b (agent7)",
-    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check",
+    "approved_by": "Opus spot check, task 536"
   },
   "team": "Portugal",
   "squad_number": 1

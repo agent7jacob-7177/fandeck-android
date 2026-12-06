@@ -2,7 +2,7 @@
   "id": "Q85040729",
   "name": "Aimar Sher",
   "sport": "soccer",
-  "reviewed": false,
+  "reviewed": true,
   "description": "Swedish footballer",
   "birth_date": "2002-12-20",
   "birth_place": "Iraq",
@@ -81,7 +81,7 @@
     "https://commons.wikimedia.org/wiki/File:GAE_-_FC_Groningen_-_52878021366_(cropped).jpg"
   ],
   "review": {
-    "status": "checked",
+    "status": "approved",
     "flags": [
       "no_club_stats",
       "fewer_than_3_facts",
@@ -142,7 +142,8 @@
       }
     ],
     "drafted_by": "qwen3.6-35b-a3b (agent7)",
-    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check",
+    "approved_by": "Opus spot check, task 536"
   },
   "team": "Iraq",
   "squad_number": 20

@@ -2,7 +2,7 @@
   "id": "Q23559699",
   "name": "Waldemar Anton",
   "sport": "soccer",
-  "reviewed": false,
+  "reviewed": true,
   "description": "German-Uzbek footballer (born 1996)",
   "birth_date": "1996-07-20",
   "birth_place": "Olmaliq",
@@ -65,10 +65,6 @@
     {
       "text": "Anton transferred to Borussia Dortmund on 8 July 2024 for a reported fee of €22.5m.",
       "source_url": "https://en.wikipedia.org/wiki/Waldemar_Anton"
-    },
-    {
-      "text": "Anton made his senior international debut for Germany on 23 March 2024 against France.",
-      "source_url": "https://en.wikipedia.org/wiki/Waldemar_Anton"
     }
   ],
   "events": [
@@ -95,7 +91,7 @@
     "https://commons.wikimedia.org/wiki/File:Waldemar_Anton_Ecuador_v_Germany_25_June_2026-062.jpg"
   ],
   "review": {
-    "status": "checked",
+    "status": "approved",
     "flags": [
       "no_club_stats",
       "fewer_than_3_facts",
@@ -122,7 +118,9 @@
       {
         "type": "fact",
         "text": "Anton made his senior international debut for Germany on 23 March 2024 against France.",
-        "quote": "He made his debut on 23 March 2024 in a 2–0 away win over France"
+        "quote": "He made his debut on 23 March 2024 in a 2–0 away win over France",
+        "rejected": true,
+        "reason": "spot check (task 536): same as event 0"
       },
       {
         "type": "fact",
@@ -161,7 +159,8 @@
       }
     ],
     "drafted_by": "qwen3.6-35b-a3b (agent07)",
-    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check",
+    "approved_by": "Opus spot check, task 536"
   },
   "team": "Germany",
   "squad_number": 3

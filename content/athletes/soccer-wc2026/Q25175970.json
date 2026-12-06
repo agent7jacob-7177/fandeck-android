@@ -2,7 +2,7 @@
   "id": "Q25175970",
   "name": "Gabriel Magalhães",
   "sport": "soccer",
-  "reviewed": false,
+  "reviewed": true,
   "description": "Brazilian footballer (born 1997)",
   "birth_date": "1997-12-19",
   "birth_place": "Medellín",
@@ -149,19 +149,19 @@
     {
       "date": "2017",
       "kind": "other",
-      "text": "Gabriel was part of the Avaí team that won promotion to Brasileiro Série A.",
+      "text": "Gabriel was part of the team that won promotion to Brasileiro Série A.",
       "source_url": "https://en.wikipedia.org/wiki/Gabriel_Magalh%C3%A3es"
     },
     {
       "date": "2023-09-09",
       "kind": "debut",
-      "text": "Gabriel debuted for the Brazil senior national team in a 5–1 win against Bolivia.",
+      "text": "Gabriel made his debut in a 5–1 win against Bolivia.",
       "source_url": "https://en.wikipedia.org/wiki/Gabriel_Magalh%C3%A3es"
     },
     {
       "date": "2026-05-30",
       "kind": "other",
-      "text": "Gabriel missed the decisive penalty in the UEFA Champions League final shootout against Paris Saint-Germain.",
+      "text": "Gabriel missed the decisive penalty in the shootout of the final against Paris Saint-Germain.",
       "source_url": "https://en.wikipedia.org/wiki/Gabriel_Magalh%C3%A3es"
     }
   ],
@@ -175,7 +175,7 @@
     "https://commons.wikimedia.org/wiki/File:Gabriel_Magalhaes_Brazil_V_Morocco_13_June_2026-132_(cropped).jpg"
   ],
   "review": {
-    "status": "checked",
+    "status": "approved",
     "flags": [],
     "evidence": [
       {
@@ -201,8 +201,10 @@
       },
       {
         "type": "event",
-        "text": "Gabriel was part of the Avaí team that won promotion to Brasileiro Série A.",
-        "quote": "He went on to be part of the team that won promotion to Brasileiro Série A in 2017."
+        "text": "Gabriel was part of the team that won promotion to Brasileiro Série A.",
+        "quote": "He went on to be part of the team that won promotion to Brasileiro Série A in 2017.",
+        "fixed_from": "Gabriel was part of the Avaí team that won promotion to Brasileiro Série A.",
+        "fix_reason": "spot check (task 536): quote says 'the team'; teams list has Avaí, Lille and Troyes in 2017"
       },
       {
         "type": "event",
@@ -219,17 +221,22 @@
       },
       {
         "type": "event",
-        "text": "Gabriel debuted for the Brazil senior national team in a 5–1 win against Bolivia.",
-        "quote": "On 9 September 2023, Gabriel debuted in a 5–1 win against Bolivia during the same tournament, where he was later substituted off for Roger Ibañez in the 84th minute due to injury concerns."
+        "text": "Gabriel made his debut in a 5–1 win against Bolivia.",
+        "quote": "On 9 September 2023, Gabriel debuted in a 5–1 win against Bolivia during the same tournament, where he was later substituted off for Roger Ibañez in the 84th minute due to injury concerns.",
+        "fixed_from": "Gabriel debuted for the Brazil senior national team in a 5–1 win against Bolivia.",
+        "fix_reason": "spot check (task 536): quote does not say Brazil senior national team"
       },
       {
         "type": "event",
-        "text": "Gabriel missed the decisive penalty in the UEFA Champions League final shootout against Paris Saint-Germain.",
-        "quote": "In the final against Paris Saint-Germain on 30 May 2026, he missed the decisive penalty in the shootout as Arsenal were defeated."
+        "text": "Gabriel missed the decisive penalty in the shootout of the final against Paris Saint-Germain.",
+        "quote": "In the final against Paris Saint-Germain on 30 May 2026, he missed the decisive penalty in the shootout as Arsenal were defeated.",
+        "fixed_from": "Gabriel missed the decisive penalty in the UEFA Champions League final shootout against Paris Saint-Germain.",
+        "fix_reason": "spot check (task 536): quote does not name the UEFA Champions League"
       }
     ],
     "drafted_by": "qwen3.6-35b-a3b (agent07)",
-    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check",
+    "approved_by": "Opus spot check, task 536"
   },
   "team": "Brazil",
   "squad_number": 3

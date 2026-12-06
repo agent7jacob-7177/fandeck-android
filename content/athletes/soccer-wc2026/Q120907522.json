@@ -2,7 +2,7 @@
   "id": "Q120907522",
   "name": "Petar Sučić",
   "sport": "soccer",
-  "reviewed": false,
+  "reviewed": true,
   "description": "Croatian footballer (born 2003)",
   "birth_date": "2003-10-25",
   "birth_place": "Livno",
@@ -27,12 +27,7 @@
   },
   "teams": [],
   "awards": [],
-  "facts": [
-    {
-      "text": "Sučić holds the record for the highest speed ever recorded by a Croatian player, reaching an estimated 36.8 km/h.",
-      "source_url": "https://en.wikipedia.org/wiki/Petar_Su%C4%8Di%C4%87"
-    }
-  ],
+  "facts": [],
   "events": [
     {
       "date": "2023-07-15",
@@ -43,7 +38,7 @@
     {
       "date": "2024-09-05",
       "kind": "debut",
-      "text": "Sučić made his senior debut for the Croatia national team against Portugal.",
+      "text": "Sučić debuted against Portugal.",
       "source_url": "https://en.wikipedia.org/wiki/Petar_Su%C4%8Di%C4%87"
     },
     {
@@ -62,7 +57,7 @@
     "https://commons.wikimedia.org/wiki/File:Petar_Sucic_Croatia_v_Portugal_2_July_2026-190_(cropped).jpg"
   ],
   "review": {
-    "status": "checked",
+    "status": "approved",
     "flags": [
       "no_teams",
       "fewer_than_3_facts",
@@ -86,7 +81,9 @@
       {
         "type": "fact",
         "text": "Sučić holds the record for the highest speed ever recorded by a Croatian player, reaching an estimated 36.8 km/h.",
-        "quote": "Sučić recorded Croatia's highest-ever player speed, running up to an estimated 36.8 km/h (22 mph)"
+        "quote": "Sučić recorded Croatia's highest-ever player speed, running up to an estimated 36.8 km/h (22 mph)",
+        "rejected": true,
+        "reason": "spot check (task 536): 'holds the record' for Croatia's highest player speed: no date in quote"
       },
       {
         "type": "fact",
@@ -107,8 +104,10 @@
       },
       {
         "type": "event",
-        "text": "Sučić made his senior debut for the Croatia national team against Portugal.",
-        "quote": "He debuted on 5 September 2024 against Portugal"
+        "text": "Sučić debuted against Portugal.",
+        "quote": "He debuted on 5 September 2024 against Portugal",
+        "fixed_from": "Sučić made his senior debut for the Croatia national team against Portugal.",
+        "fix_reason": "spot check (task 536): quote says only 'debuted', not 'senior debut for the Croatia national team'"
       },
       {
         "type": "event",
@@ -123,7 +122,8 @@
       }
     ],
     "drafted_by": "qwen3.6-35b-a3b (agent7)",
-    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check",
+    "approved_by": "Opus spot check, task 536"
   },
   "team": "Croatia",
   "squad_number": 17

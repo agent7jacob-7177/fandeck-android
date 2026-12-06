@@ -2,7 +2,7 @@
   "id": "Q104530871",
   "name": "Sphephelo Sithole",
   "sport": "soccer",
-  "reviewed": false,
+  "reviewed": true,
   "description": "South African association football player",
   "birth_date": "1999-03-03",
   "birth_place": "Durban",
@@ -72,7 +72,7 @@
     "https://en.wikipedia.org/wiki/Sphephelo_Sithole"
   ],
   "review": {
-    "status": "checked",
+    "status": "approved",
     "flags": [
       "no_photo",
       "no_club_stats",
@@ -125,7 +125,8 @@
       }
     ],
     "drafted_by": "qwen3.6-35b-a3b (agent07)",
-    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check",
+    "approved_by": "Opus spot check, task 536"
   },
   "team": "South Africa",
   "squad_number": 13

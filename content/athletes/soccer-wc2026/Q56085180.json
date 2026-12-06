@@ -2,7 +2,7 @@
   "id": "Q56085180",
   "name": "Jonathan David",
   "sport": "soccer",
-  "reviewed": false,
+  "reviewed": true,
   "description": "American born Canadian soccer player",
   "birth_date": "2000-01-14",
   "birth_place": "Brooklyn",
@@ -113,7 +113,7 @@
     "https://commons.wikimedia.org/wiki/File:Jonathan_David_Canada_v_Qatar_18_June_2026-242_(cropped).jpg"
   ],
   "review": {
-    "status": "checked",
+    "status": "approved",
     "flags": [
       "record_claim"
     ],
@@ -177,7 +177,8 @@
       }
     ],
     "drafted_by": "qwen3.6-35b-a3b (agent07)",
-    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check",
+    "approved_by": "Opus spot check, task 536"
   },
   "team": "Canada",
   "squad_number": 10

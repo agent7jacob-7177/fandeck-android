@@ -2,7 +2,7 @@
   "id": "Q20963029",
   "name": "Logan Rogerson",
   "sport": "soccer",
-  "reviewed": false,
+  "reviewed": true,
   "description": "New Zealand footballer",
   "birth_date": "1998-05-28",
   "birth_place": "Hamilton",
@@ -117,7 +117,7 @@
     },
     {
       "date": "2026",
-      "kind": "record",
+      "kind": "milestone",
       "text": "Rogerson played the final 18 minutes of the 2026 A-League Men grand final as Auckland FC defeated Sydney FC 1–0 to win the championship.",
       "source_url": "https://en.wikipedia.org/wiki/Logan_Rogerson"
     }
@@ -131,7 +131,7 @@
     "https://commons.wikimedia.org/wiki/File:Logan_Rogerson.jpg"
   ],
   "review": {
-    "status": "checked",
+    "status": "approved",
     "flags": [
       "fewer_than_3_facts",
       "record_claim",
@@ -191,11 +191,14 @@
       {
         "type": "event",
         "text": "Rogerson played the final 18 minutes of the 2026 A-League Men grand final as Auckland FC defeated Sydney FC 1–0 to win the championship.",
-        "quote": "Rogerson played the final 18 minutes of the 2026 A-League Men grand final after replacing Lachlan Brook, as Auckland FC defeated Sydney FC 1–0 to become the first New Zealand club to win the A-League Men Championship."
+        "quote": "Rogerson played the final 18 minutes of the 2026 A-League Men grand final after replacing Lachlan Brook, as Auckland FC defeated Sydney FC 1–0 to become the first New Zealand club to win the A-League Men Championship.",
+        "fixed_from": "Rogerson played the final 18 minutes of the 2026 A-League Men grand final as Auckland FC defeated Sydney FC 1–0 to win the championship.",
+        "fix_reason": "spot check (task 536): winning a final is a milestone, not a record"
       }
     ],
     "drafted_by": "qwen3.6-35b-a3b (agent07)",
-    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check",
+    "approved_by": "Opus spot check, task 536"
   },
   "team": "New Zealand",
   "squad_number": 7

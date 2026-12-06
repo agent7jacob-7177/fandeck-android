@@ -2,7 +2,7 @@
   "id": "Q27310755",
   "name": "Kai Havertz",
   "sport": "soccer",
-  "reviewed": false,
+  "reviewed": true,
   "description": "German association football player (born 1999)",
   "birth_date": "1999-06-11",
   "birth_place": "Aachen",
@@ -113,15 +113,11 @@
   "awards": [],
   "facts": [
     {
-      "text": "Havertz holds the record for being the youngest player to reach 50 and 100 league appearances in the German top flight.",
-      "source_url": "https://en.wikipedia.org/wiki/Kai_Havertz"
-    },
-    {
       "text": "In September 2026, Havertz became the highest scoring German in Premier League history.",
       "source_url": "https://en.wikipedia.org/wiki/Kai_Havertz"
     },
     {
-      "text": "Havertz scored in two Champions League finals for two different clubs, Chelsea and Arsenal.",
+      "text": "Havertz scored in the Champions League final against PSG, becoming the first German to score in two Champions League finals.",
       "source_url": "https://en.wikipedia.org/wiki/Kai_Havertz"
     }
   ],
@@ -129,7 +125,7 @@
     {
       "date": "2016-10-15",
       "kind": "debut",
-      "text": "Havertz made his senior debut for Bayer Leverkusen in the Bundesliga.",
+      "text": "Havertz made his debut for Bayer Leverkusen in a Bundesliga loss to Werder Bremen.",
       "source_url": "https://en.wikipedia.org/wiki/Kai_Havertz"
     },
     {
@@ -140,8 +136,8 @@
     },
     {
       "date": "2026-11-01",
-      "kind": "record",
-      "text": "Havertz broke the record for most Premier League goals by a German player with his 46th goal.",
+      "kind": "milestone",
+      "text": "Havertz scored his 46th Premier League goal in a 1–0 away win over Liverpool.",
       "source_url": "https://en.wikipedia.org/wiki/Kai_Havertz"
     }
   ],
@@ -158,7 +154,7 @@
     "https://commons.wikimedia.org/wiki/File:Kai_Havertz_Ecuador_v_Germany_25_June_2026-118.jpg"
   ],
   "review": {
-    "status": "checked",
+    "status": "approved",
     "flags": [
       "record_claim"
     ],
@@ -172,7 +168,9 @@
       {
         "type": "fact",
         "text": "Havertz holds the record for being the youngest player to reach 50 and 100 league appearances in the German top flight.",
-        "quote": "Havertz holds the record for being the youngest player to reach 50 and 100 league appearances in the German top flight."
+        "quote": "Havertz holds the record for being the youngest player to reach 50 and 100 league appearances in the German top flight.",
+        "rejected": true,
+        "reason": "spot check (task 536): 'holds the record', no date"
       },
       {
         "type": "fact",
@@ -188,13 +186,17 @@
       },
       {
         "type": "fact",
-        "text": "Havertz scored in two Champions League finals for two different clubs, Chelsea and Arsenal.",
-        "quote": "Havertz scored in the Champions League final against PSG, becoming the first German ever to score in two Champions League finals as well as the third player in football history after Cristiano Ronaldo and Mario Mandžukić to score in two Champions League finals for two different clubs."
+        "text": "Havertz scored in the Champions League final against PSG, becoming the first German to score in two Champions League finals.",
+        "quote": "Havertz scored in the Champions League final against PSG, becoming the first German ever to score in two Champions League finals as well as the third player in football history after Cristiano Ronaldo and Mario Mandžukić to score in two Champions League finals for two different clubs.",
+        "fixed_from": "Havertz scored in two Champions League finals for two different clubs, Chelsea and Arsenal.",
+        "fix_reason": "spot check (task 536): quote does not name Chelsea and Arsenal"
       },
       {
         "type": "event",
-        "text": "Havertz made his senior debut for Bayer Leverkusen in the Bundesliga.",
-        "quote": "Havertz made his debut for Bayer Leverkusen on 15 October 2016, coming on as a second-half substitute for Charles Aránguiz in a 2–1 Bundesliga loss to Werder Bremen."
+        "text": "Havertz made his debut for Bayer Leverkusen in a Bundesliga loss to Werder Bremen.",
+        "quote": "Havertz made his debut for Bayer Leverkusen on 15 October 2016, coming on as a second-half substitute for Charles Aránguiz in a 2–1 Bundesliga loss to Werder Bremen.",
+        "fixed_from": "Havertz made his senior debut for Bayer Leverkusen in the Bundesliga.",
+        "fix_reason": "spot check (task 536): 'senior' not in quote"
       },
       {
         "type": "event",
@@ -216,12 +218,15 @@
       },
       {
         "type": "event",
-        "text": "Havertz broke the record for most Premier League goals by a German player with his 46th goal.",
-        "quote": "On 1 November 2026, Havertz would break the record, scoring his 46th Premier League goal in a 1–0 away win over Liverpool, marking Arsenal’s first win at Anfield in 14 years."
+        "text": "Havertz scored his 46th Premier League goal in a 1–0 away win over Liverpool.",
+        "quote": "On 1 November 2026, Havertz would break the record, scoring his 46th Premier League goal in a 1–0 away win over Liverpool, marking Arsenal’s first win at Anfield in 14 years.",
+        "fixed_from": "Havertz broke the record for most Premier League goals by a German player with his 46th goal.",
+        "fix_reason": "spot check (task 536): quote says only 'would break the record'; which record is not stated"
       }
     ],
     "drafted_by": "qwen3.6-35b-a3b (agent7)",
-    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check",
+    "approved_by": "Opus spot check, task 536"
   },
   "team": "Germany",
   "squad_number": 7

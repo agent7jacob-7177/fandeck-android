@@ -2,7 +2,7 @@
   "id": "Q16499882",
   "name": "Leroy Sané",
   "sport": "soccer",
-  "reviewed": false,
+  "reviewed": true,
   "description": "German association football player",
   "birth_date": "1996-01-11",
   "birth_place": "Essen",
@@ -112,10 +112,6 @@
   "awards": [],
   "facts": [
     {
-      "text": "He became the first and only German player to win the PFA Young Player of the Year award.",
-      "source_url": "https://en.wikipedia.org/wiki/Leroy_San%C3%A9"
-    },
-    {
       "text": "Sané joined Manchester City in 2016 for an initial fee of £37 million.",
       "source_url": "https://en.wikipedia.org/wiki/Leroy_San%C3%A9"
     }
@@ -140,7 +136,7 @@
     "https://commons.wikimedia.org/wiki/File:Leroy_San%C3%A9_Galatasaray_20261123_(3)_(cropped).JPG"
   ],
   "review": {
-    "status": "checked",
+    "status": "approved",
     "flags": [
       "fewer_than_3_facts",
       "record_claim",
@@ -156,7 +152,9 @@
       {
         "type": "fact",
         "text": "He became the first and only German player to win the PFA Young Player of the Year award.",
-        "quote": "becoming the first and so far only German player to win the award"
+        "quote": "becoming the first and so far only German player to win the award",
+        "rejected": true,
+        "reason": "spot check (task 536): quote does not name the award and gives no date"
       },
       {
         "type": "fact",
@@ -207,7 +205,8 @@
       }
     ],
     "drafted_by": "qwen3.6-35b-a3b (agent07)",
-    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check",
+    "approved_by": "Opus spot check, task 536"
   },
   "team": "Germany",
   "squad_number": 19

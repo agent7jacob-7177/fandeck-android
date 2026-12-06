@@ -2,7 +2,7 @@
   "id": "Q20860081",
   "name": "Tomáš Souček",
   "sport": "soccer",
-  "reviewed": false,
+  "reviewed": true,
   "description": "Czech association football player (born 1995)",
   "birth_date": "1995-02-27",
   "birth_place": "Havlíčkův Brod",
@@ -111,10 +111,6 @@
     {
       "text": "Souček won the Czech First League and Czech Cup twice while playing for Slavia Prague between 2014 and 2020.",
       "source_url": "https://en.wikipedia.org/wiki/Tom%C3%A1%C5%A1_Sou%C4%8Dek"
-    },
-    {
-      "text": "Souček was named Czech Footballer of the Year four times, equalling Pavel Nedvěd's record.",
-      "source_url": "https://en.wikipedia.org/wiki/Tom%C3%A1%C5%A1_Sou%C4%8Dek"
     }
   ],
   "events": [
@@ -127,7 +123,7 @@
     {
       "date": "2023-06-07",
       "kind": "milestone",
-      "text": "Souček played in the UEFA Europa Conference League final, which West Ham won.",
+      "text": "Souček played in the 2023 UEFA Europa Conference League final against Fiorentina in Prague.",
       "source_url": "https://en.wikipedia.org/wiki/Tom%C3%A1%C5%A1_Sou%C4%8Dek"
     },
     {
@@ -152,7 +148,7 @@
     "https://commons.wikimedia.org/wiki/File:Tom%C3%A1%C5%A1_Sou%C4%8Dek,_Czech_Rp.-Montenegro_EURO_2020_QR_10-06-2019.jpg"
   ],
   "review": {
-    "status": "checked",
+    "status": "approved",
     "flags": [
       "fewer_than_3_facts",
       "record_claim"
@@ -179,7 +175,9 @@
       {
         "type": "fact",
         "text": "Souček was named Czech Footballer of the Year four times, equalling Pavel Nedvěd's record.",
-        "quote": "named Czech Footballer of the Year for the fourth time, equalling Pavel Nedvěd's record"
+        "quote": "named Czech Footballer of the Year for the fourth time, equalling Pavel Nedvěd's record",
+        "rejected": true,
+        "reason": "spot check (task 536): fourth Footballer of the Year / equalling record: quote gives no date"
       },
       {
         "type": "event",
@@ -195,8 +193,10 @@
       },
       {
         "type": "event",
-        "text": "Souček played in the UEFA Europa Conference League final, which West Ham won.",
-        "quote": "On 7 June 2023, Souček played in the 2023 UEFA Europa Conference League final, against Fiorentina in Prague."
+        "text": "Souček played in the 2023 UEFA Europa Conference League final against Fiorentina in Prague.",
+        "quote": "On 7 June 2023, Souček played in the 2023 UEFA Europa Conference League final, against Fiorentina in Prague.",
+        "fixed_from": "Souček played in the UEFA Europa Conference League final, which West Ham won.",
+        "fix_reason": "spot check (task 536): quote does not say West Ham won the final"
       },
       {
         "type": "event",
@@ -210,7 +210,8 @@
       }
     ],
     "drafted_by": "qwen3.6-35b-a3b (agent07)",
-    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check",
+    "approved_by": "Opus spot check, task 536"
   },
   "team": "Czech Republic",
   "squad_number": 22

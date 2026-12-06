@@ -2,7 +2,7 @@
   "id": "Q483837",
   "name": "Luka Modrić",
   "sport": "soccer",
-  "reviewed": false,
+  "reviewed": true,
   "description": "Croatian footballer (born 1985)",
   "birth_date": "1985-09-09",
   "birth_place": "Zadar",
@@ -166,7 +166,7 @@
   ],
   "facts": [
     {
-      "text": "Luka Modrić began his professional career with Dinamo Zagreb in 2003 after being loaned to Zrinjski Mostar.",
+      "text": "Modrić began his career with Dinamo Zagreb in 2003, intermittently on loan to Zrinjski Mostar and Inter Zaprešić.",
       "source_url": "https://en.wikipedia.org/wiki/Luka_Modri%C4%87"
     },
     {
@@ -184,13 +184,7 @@
   ],
   "events": [
     {
-      "date": "2003",
-      "kind": "debut",
-      "text": "Modrić began his career with Dinamo Zagreb, starting with a loan to Zrinjski Mostar.",
-      "source_url": "https://en.wikipedia.org/wiki/Luka_Modri%C4%87"
-    },
-    {
-      "date": "2012-08-29",
+      "date": "2012",
       "kind": "debut",
       "text": "Modrić made his Real Madrid debut against Barcelona in the Supercopa de España final.",
       "source_url": "https://en.wikipedia.org/wiki/Luka_Modri%C4%87"
@@ -208,15 +202,17 @@
     "https://commons.wikimedia.org/wiki/File:Luka_Modric_Croatia_v_Portugal_2_July_2026-055.jpg"
   ],
   "review": {
-    "status": "checked",
+    "status": "approved",
     "flags": [
       "record_claim"
     ],
     "evidence": [
       {
         "type": "fact",
-        "text": "Luka Modrić began his professional career with Dinamo Zagreb in 2003 after being loaned to Zrinjski Mostar.",
-        "quote": "Modrić began his career with Croatian club Dinamo Zagreb from 2003 to 2008 – intermittently on loan to Zrinjski Mostar and Inter Zaprešić"
+        "text": "Modrić began his career with Dinamo Zagreb in 2003, intermittently on loan to Zrinjski Mostar and Inter Zaprešić.",
+        "quote": "Modrić began his career with Croatian club Dinamo Zagreb from 2003 to 2008 – intermittently on loan to Zrinjski Mostar and Inter Zaprešić",
+        "fixed_from": "Luka Modrić began his professional career with Dinamo Zagreb in 2003 after being loaned to Zrinjski Mostar.",
+        "fix_reason": "spot check (task 536): 'professional' not in quote; loans were during the Dinamo spell, not before"
       },
       {
         "type": "fact",
@@ -242,7 +238,9 @@
       {
         "type": "event",
         "text": "Modrić began his career with Dinamo Zagreb, starting with a loan to Zrinjski Mostar.",
-        "quote": "Modrić began his career with Croatian club Dinamo Zagreb from 2003 to 2008 – intermittently on loan to Zrinjski Mostar"
+        "quote": "Modrić began his career with Croatian club Dinamo Zagreb from 2003 to 2008 – intermittently on loan to Zrinjski Mostar",
+        "rejected": true,
+        "reason": "spot check (task 536): same as fact 0; not a debut"
       },
       {
         "type": "event",
@@ -253,7 +251,9 @@
       {
         "type": "event",
         "text": "Modrić made his Real Madrid debut against Barcelona in the Supercopa de España final.",
-        "quote": "Two days later, he made his Real Madrid debut against Barcelona in the second leg final of the 2012 Supercopa de España"
+        "quote": "Two days later, he made his Real Madrid debut against Barcelona in the second leg final of the 2012 Supercopa de España",
+        "fixed_from": "Modrić made his Real Madrid debut against Barcelona in the Supercopa de España final.",
+        "fix_reason": "spot check (task 536): quote says 'two days later' without its own full date; year from 2012 Supercopa"
       },
       {
         "type": "event",
@@ -269,7 +269,8 @@
       }
     ],
     "drafted_by": "qwen3.6-35b-a3b (agent07)",
-    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check",
+    "approved_by": "Opus spot check, task 536"
   },
   "team": "Croatia",
   "squad_number": 10

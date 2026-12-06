@@ -2,7 +2,7 @@
   "id": "Q781683",
   "name": "Gatito Fernández",
   "sport": "soccer",
-  "reviewed": false,
+  "reviewed": true,
   "description": "Paraguayan association football player",
   "birth_date": "1988-03-29",
   "birth_place": "Asunción",
@@ -138,11 +138,7 @@
       "source_url": "https://en.wikipedia.org/wiki/Gatito_Fern%C3%A1ndez"
     },
     {
-      "text": "During his time at Botafogo, he played 222 matches, becoming the fifth goalkeeper with the most games in the club's history.",
-      "source_url": "https://en.wikipedia.org/wiki/Gatito_Fern%C3%A1ndez"
-    },
-    {
-      "text": "He won the Copa Libertadores and Campeonato Brasileiro Série A with Botafogo in 2024.",
+      "text": "He won the Copa Libertadores and the Campeonato Brasileiro Série A in 2024.",
       "source_url": "https://en.wikipedia.org/wiki/Gatito_Fern%C3%A1ndez"
     }
   ],
@@ -163,7 +159,7 @@
     "https://commons.wikimedia.org/wiki/File:Gatito_Fernandez_France_v_Paraguay_4_July_2026-013.jpg"
   ],
   "review": {
-    "status": "checked",
+    "status": "approved",
     "flags": [
       "record_claim"
     ],
@@ -181,12 +177,16 @@
       {
         "type": "fact",
         "text": "During his time at Botafogo, he played 222 matches, becoming the fifth goalkeeper with the most games in the club's history.",
-        "quote": "during his time at the Rio de Janeiro club, he played 222 matches, becoming the fifth goalkeeper with the most games in Botafogo's history."
+        "quote": "during his time at the Rio de Janeiro club, he played 222 matches, becoming the fifth goalkeeper with the most games in Botafogo's history.",
+        "rejected": true,
+        "reason": "spot check (task 536): 222 matches / fifth-most games ranking: no date in quote"
       },
       {
         "type": "fact",
-        "text": "He won the Copa Libertadores and Campeonato Brasileiro Série A with Botafogo in 2024.",
-        "quote": "Copa Libertadores: 2024\nCampeonato Brasileiro Série A: 2024"
+        "text": "He won the Copa Libertadores and the Campeonato Brasileiro Série A in 2024.",
+        "quote": "Copa Libertadores: 2024\nCampeonato Brasileiro Série A: 2024",
+        "fixed_from": "He won the Copa Libertadores and Campeonato Brasileiro Série A with Botafogo in 2024.",
+        "fix_reason": "spot check (task 536): honours list does not name Botafogo"
       },
       {
         "type": "event",
@@ -222,7 +222,8 @@
       }
     ],
     "drafted_by": "qwen3.6-35b-a3b (agent07)",
-    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check",
+    "approved_by": "Opus spot check, task 536"
   },
   "team": "Paraguay",
   "squad_number": 1

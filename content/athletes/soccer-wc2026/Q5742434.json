@@ -2,7 +2,7 @@
   "id": "Q5742434",
   "name": "Hernán Galíndez",
   "sport": "soccer",
-  "reviewed": false,
+  "reviewed": true,
   "description": "Ecuadorian footballer",
   "birth_date": "1987-03-30",
   "birth_place": "Rosario",
@@ -136,10 +136,6 @@
   "awards": [],
   "facts": [
     {
-      "text": "Galíndez helped Aucas win the Ecuadorian Serie A for the first time in the club's history.",
-      "source_url": "https://en.wikipedia.org/wiki/Hern%C3%A1n_Gal%C3%ADndez"
-    },
-    {
       "text": "Galíndez became a nationalised Ecuadorian in February 2019.",
       "source_url": "https://en.wikipedia.org/wiki/Hern%C3%A1n_Gal%C3%ADndez"
     }
@@ -167,7 +163,7 @@
     "https://commons.wikimedia.org/wiki/File:Hernan_Galindez_Cote_D%27Ivoire_v_Ecuador_14_June_2026-96.jpg"
   ],
   "review": {
-    "status": "checked",
+    "status": "approved",
     "flags": [
       "fewer_than_3_facts",
       "record_claim"
@@ -189,7 +185,9 @@
       {
         "type": "fact",
         "text": "Galíndez helped Aucas win the Ecuadorian Serie A for the first time in the club's history.",
-        "quote": "He helped the side win the Ecuadorian Serie A for the first time in the club's history"
+        "quote": "He helped the side win the Ecuadorian Serie A for the first time in the club's history",
+        "rejected": true,
+        "reason": "spot check (task 536): quote says 'the side' with no date to anchor the club (Aucas not named)"
       },
       {
         "type": "fact",
@@ -226,7 +224,8 @@
       }
     ],
     "drafted_by": "qwen3.6-35b-a3b (agent7)",
-    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check",
+    "approved_by": "Opus spot check, task 536"
   },
   "team": "Ecuador",
   "squad_number": 1

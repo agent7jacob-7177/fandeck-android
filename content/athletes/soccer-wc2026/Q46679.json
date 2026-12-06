@@ -2,7 +2,7 @@
   "id": "Q46679",
   "name": "Idrissa Gueye",
   "sport": "soccer",
-  "reviewed": false,
+  "reviewed": true,
   "description": "Senegalese association football player",
   "birth_date": "1989-09-26",
   "birth_place": "Dakar",
@@ -145,10 +145,6 @@
   "awards": [],
   "facts": [
     {
-      "text": "Gueye is Senegal's record cap holder and the first Senegalese player to reach over 100 caps.",
-      "source_url": "https://en.wikipedia.org/wiki/Idrissa_Gueye"
-    },
-    {
       "text": "Gueye won the Ligue 1 and Coupe de France double with Lille in 2011.",
       "source_url": "https://en.wikipedia.org/wiki/Idrissa_Gueye"
     },
@@ -159,8 +155,8 @@
   ],
   "events": [
     {
-      "date": "2011-05",
-      "kind": "record",
+      "date": "2011",
+      "kind": "other",
       "text": "Gueye started in the 2011 Coupe de France Final win over Paris Saint-Germain.",
       "source_url": "https://en.wikipedia.org/wiki/Idrissa_Gueye"
     },
@@ -188,7 +184,7 @@
     "https://commons.wikimedia.org/wiki/File:Idrissa_Gueye_(cropped).jpg"
   ],
   "review": {
-    "status": "checked",
+    "status": "approved",
     "flags": [
       "record_claim"
     ],
@@ -202,7 +198,9 @@
       {
         "type": "fact",
         "text": "Gueye is Senegal's record cap holder and the first Senegalese player to reach over 100 caps.",
-        "quote": "He is Senegal's record cap holder and the first Senegalese player to reach over 100 caps."
+        "quote": "He is Senegal's record cap holder and the first Senegalese player to reach over 100 caps.",
+        "rejected": true,
+        "reason": "spot check (task 536): present-tense record cap holder, no date"
       },
       {
         "type": "fact",
@@ -230,7 +228,9 @@
       {
         "type": "event",
         "text": "Gueye started in the 2011 Coupe de France Final win over Paris Saint-Germain.",
-        "quote": "started in the 2011 Coupe de France Final win over Paris Saint-Germain"
+        "quote": "started in the 2011 Coupe de France Final win over Paris Saint-Germain",
+        "fixed_from": "Gueye started in the 2011 Coupe de France Final win over Paris Saint-Germain.",
+        "fix_reason": "spot check (task 536): quote gives only the 2011 final, no month; starting a final is not a record"
       },
       {
         "type": "event",
@@ -251,7 +251,8 @@
       }
     ],
     "drafted_by": "qwen3.6-35b-a3b (agent07)",
-    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check",
+    "approved_by": "Opus spot check, task 536"
   },
   "team": "Senegal",
   "squad_number": 5

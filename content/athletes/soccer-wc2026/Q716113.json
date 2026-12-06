@@ -2,7 +2,7 @@
   "id": "Q716113",
   "name": "Tim Ream",
   "sport": "soccer",
-  "reviewed": false,
+  "reviewed": true,
   "description": "American soccer player",
   "birth_date": "1987-10-05",
   "birth_place": "St. Louis",
@@ -137,7 +137,7 @@
     "https://commons.wikimedia.org/wiki/File:Tim_Ream_USMNT_v_Belgium_Mar_28_2026-66.jpg"
   ],
   "review": {
-    "status": "checked",
+    "status": "approved",
     "flags": [
       "fewer_than_3_facts"
     ],
@@ -200,7 +200,8 @@
       }
     ],
     "drafted_by": "qwen3.6-35b-a3b (agent7)",
-    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check",
+    "approved_by": "Opus spot check, task 536"
   },
   "team": "United States",
   "squad_number": 13

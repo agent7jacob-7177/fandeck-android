@@ -2,7 +2,7 @@
   "id": "Q27063854",
   "name": "Ezri Konsa",
   "sport": "soccer",
-  "reviewed": false,
+  "reviewed": true,
   "description": "English footballer (born 1997)",
   "birth_date": "1997-10-23",
   "birth_place": "London Borough of Newham",
@@ -135,7 +135,7 @@
     {
       "date": "2024-03-23",
       "kind": "debut",
-      "text": "Konsa made his senior debut for England as a substitute in a 1–0 defeat to Brazil.",
+      "text": "Konsa made his debut as a 20th-minute substitute in a 1–0 friendly defeat to Brazil at Wembley Stadium.",
       "source_url": "https://en.wikipedia.org/wiki/Ezri_Konsa"
     }
   ],
@@ -149,7 +149,7 @@
     "https://commons.wikimedia.org/wiki/File:Ezri_Konsa_England_v_Panama_27_June_26-259_(cropped).jpg"
   ],
   "review": {
-    "status": "checked",
+    "status": "approved",
     "flags": [
       "record_claim"
     ],
@@ -201,8 +201,10 @@
       },
       {
         "type": "event",
-        "text": "Konsa made his senior debut for England as a substitute in a 1–0 defeat to Brazil.",
-        "quote": "He made his debut on 23 March 2024, as a 20th-minute substitute in a 1–0 defeat to Brazil at Wembley Stadium in a friendly."
+        "text": "Konsa made his debut as a 20th-minute substitute in a 1–0 friendly defeat to Brazil at Wembley Stadium.",
+        "quote": "He made his debut on 23 March 2024, as a 20th-minute substitute in a 1–0 defeat to Brazil at Wembley Stadium in a friendly.",
+        "fixed_from": "Konsa made his senior debut for England as a substitute in a 1–0 defeat to Brazil.",
+        "fix_reason": "spot check (task 536): quote does not say senior or England"
       },
       {
         "type": "event",
@@ -212,7 +214,8 @@
       }
     ],
     "drafted_by": "qwen3.6-35b-a3b (agent07)",
-    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check",
+    "approved_by": "Opus spot check, task 536"
   },
   "team": "England",
   "squad_number": 2

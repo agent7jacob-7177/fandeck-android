@@ -2,7 +2,7 @@
   "id": "Q107365",
   "name": "Manuel Neuer",
   "sport": "soccer",
-  "reviewed": false,
+  "reviewed": true,
   "description": "German association football player (born 1986)",
   "birth_date": "1986-03-27",
   "birth_place": "Gelsenkirchen",
@@ -175,10 +175,6 @@
     {
       "text": "Neuer signed for Bayern Munich on 1 June 2011.",
       "source_url": "https://en.wikipedia.org/wiki/Manuel_Neuer"
-    },
-    {
-      "text": "Neuer is the only goalkeeper in history to achieve the European treble twice.",
-      "source_url": "https://en.wikipedia.org/wiki/Manuel_Neuer"
     }
   ],
   "events": [
@@ -186,12 +182,6 @@
       "date": "2013",
       "kind": "milestone",
       "text": "Neuer won his first UEFA Champions League title with Bayern Munich.",
-      "source_url": "https://en.wikipedia.org/wiki/Manuel_Neuer"
-    },
-    {
-      "date": "2014",
-      "kind": "milestone",
-      "text": "Neuer won the 2014 FIFA World Cup with Germany and received the Golden Glove award.",
       "source_url": "https://en.wikipedia.org/wiki/Manuel_Neuer"
     },
     {
@@ -214,7 +204,7 @@
     "https://commons.wikimedia.org/wiki/File:Manuel_Neuer_Ecuador_v_Germany_25_June_2026-148.jpg"
   ],
   "review": {
-    "status": "checked",
+    "status": "approved",
     "flags": [
       "fewer_than_3_facts",
       "record_claim"
@@ -248,7 +238,9 @@
       {
         "type": "fact",
         "text": "Neuer is the only goalkeeper in history to achieve the European treble twice.",
-        "quote": "being the only goalkeeper in history to achieve the European treble twice"
+        "quote": "being the only goalkeeper in history to achieve the European treble twice",
+        "rejected": true,
+        "reason": "spot check (task 536): present-tense 'only goalkeeper in history' with no date"
       },
       {
         "type": "event",
@@ -272,7 +264,9 @@
       {
         "type": "event",
         "text": "Neuer won the 2014 FIFA World Cup with Germany and received the Golden Glove award.",
-        "quote": "Four years later, Neuer won the 2014 tournament with Germany as well as the Golden Glove award for being the best goalkeeper in the tournament"
+        "quote": "Four years later, Neuer won the 2014 tournament with Germany as well as the Golden Glove award for being the best goalkeeper in the tournament",
+        "rejected": true,
+        "reason": "spot check (task 536): quote says only '2014 tournament', not FIFA World Cup; cannot be made readable alone without adding facts"
       },
       {
         "type": "event",
@@ -281,7 +275,8 @@
       }
     ],
     "drafted_by": "qwen3.6-35b-a3b (agent07)",
-    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check",
+    "approved_by": "Opus spot check, task 536"
   },
   "team": "Germany",
   "squad_number": 1

@@ -2,7 +2,7 @@
   "id": "Q110258306",
   "name": "Joan Garcia",
   "sport": "soccer",
-  "reviewed": false,
+  "reviewed": true,
   "description": "Spanish footballer (born 2001)",
   "birth_date": "2001-05-04",
   "birth_place": "Sallent",
@@ -149,7 +149,7 @@
     {
       "date": "2021-12-01",
       "kind": "debut",
-      "text": "Garcia made his first-team debut for Espanyol in a 3–2 away win over Solares-Medio Cudeyo in the Copa del Rey.",
+      "text": "Garcia made his first-team debut in a 3–2 away win over Solares-Medio Cudeyo in the Copa del Rey.",
       "source_url": "https://en.wikipedia.org/wiki/Joan_Garcia"
     },
     {
@@ -161,7 +161,7 @@
     {
       "date": "2025-06-18",
       "kind": "other",
-      "text": "Espanyol announced Garcia's departure after Barcelona activated his €25 million plus taxes release clause.",
+      "text": "Espanyol announced Garcia's departure after his €25 million plus taxes release clause was activated.",
       "source_url": "https://en.wikipedia.org/wiki/Joan_Garcia"
     },
     {
@@ -180,7 +180,7 @@
     "https://commons.wikimedia.org/wiki/File:Joan_Garcia_Argentina_v_Spain_19_July_2026-009.jpg"
   ],
   "review": {
-    "status": "checked",
+    "status": "approved",
     "flags": [
       "fewer_than_3_facts"
     ],
@@ -221,8 +221,10 @@
       },
       {
         "type": "event",
-        "text": "Garcia made his first-team debut for Espanyol in a 3–2 away win over Solares-Medio Cudeyo in the Copa del Rey.",
-        "quote": "Garcia made his first-team debut on 1 December 2021, starting in a 3–2 away win over Solares-Medio Cudeyo in the season's Copa del Rey"
+        "text": "Garcia made his first-team debut in a 3–2 away win over Solares-Medio Cudeyo in the Copa del Rey.",
+        "quote": "Garcia made his first-team debut on 1 December 2021, starting in a 3–2 away win over Solares-Medio Cudeyo in the season's Copa del Rey",
+        "fixed_from": "Garcia made his first-team debut for Espanyol in a 3–2 away win over Solares-Medio Cudeyo in the Copa del Rey.",
+        "fix_reason": "spot check (task 536): quote does not name the club; no Espanyol spell in teams list covers December 2021"
       },
       {
         "type": "event",
@@ -231,8 +233,10 @@
       },
       {
         "type": "event",
-        "text": "Espanyol announced Garcia's departure after Barcelona activated his €25 million plus taxes release clause.",
-        "quote": "On 18 June 2025, Espanyol announced the player's departure after activating his €25 million plus taxes release clause"
+        "text": "Espanyol announced Garcia's departure after his €25 million plus taxes release clause was activated.",
+        "quote": "On 18 June 2025, Espanyol announced the player's departure after activating his €25 million plus taxes release clause",
+        "fixed_from": "Espanyol announced Garcia's departure after Barcelona activated his €25 million plus taxes release clause.",
+        "fix_reason": "spot check (task 536): quote does not name Barcelona"
       },
       {
         "type": "event",
@@ -241,7 +245,8 @@
       }
     ],
     "drafted_by": "qwen3.6-35b-a3b (agent07)",
-    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check",
+    "approved_by": "Opus spot check, task 536"
   },
   "team": "Spain",
   "squad_number": 13

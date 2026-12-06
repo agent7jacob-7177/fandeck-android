@@ -2,7 +2,7 @@
   "id": "Q22082627",
   "name": "Julián Quiñones",
   "sport": "soccer",
-  "reviewed": false,
+  "reviewed": true,
   "description": "Mexican association football player",
   "birth_date": "1997-03-24",
   "birth_place": "Magüí Payán",
@@ -40,10 +40,6 @@
     {
       "text": "Quiñones won two consecutive league titles with Atlas, ending the club's 70-year drought.",
       "source_url": "https://en.wikipedia.org/wiki/Juli%C3%A1n_Qui%C3%B1ones"
-    },
-    {
-      "text": "He finished the 2025–26 Saudi Pro League season as the top scorer with 33 goals.",
-      "source_url": "https://en.wikipedia.org/wiki/Juli%C3%A1n_Qui%C3%B1ones"
     }
   ],
   "events": [
@@ -56,13 +52,13 @@
     {
       "date": "2026-06-11",
       "kind": "milestone",
-      "text": "Quiñones scored the opening goal of the 2026 FIFA World Cup in a 2–0 victory against South Africa.",
+      "text": "Quiñones scored the opening goal of the tournament in a 2–0 victory against South Africa.",
       "source_url": "https://en.wikipedia.org/wiki/Juli%C3%A1n_Qui%C3%B1ones"
     },
     {
       "date": "2026-05-21",
-      "kind": "record",
-      "text": "Quiñones scored a hat-trick against Al-Ittihad, finishing the season as the league's top scorer.",
+      "kind": "milestone",
+      "text": "Quiñones scored a hat-trick in a 5–1 away win over Al-Ittihad, finishing the 2025–26 season as the league's top scorer with 33 goals.",
       "source_url": "https://en.wikipedia.org/wiki/Juli%C3%A1n_Qui%C3%B1ones"
     }
   ],
@@ -77,7 +73,7 @@
     "https://commons.wikimedia.org/wiki/File:Juli%C3%A1n_Qui%C3%B1ones.png"
   ],
   "review": {
-    "status": "checked",
+    "status": "approved",
     "flags": [
       "no_club_stats",
       "fewer_than_3_facts",
@@ -105,7 +101,9 @@
       {
         "type": "fact",
         "text": "He finished the 2025–26 Saudi Pro League season as the top scorer with 33 goals.",
-        "quote": "finishing the 2025–26 season as the league's top scorer with 33 goals"
+        "quote": "finishing the 2025–26 season as the league's top scorer with 33 goals",
+        "rejected": true,
+        "reason": "spot check (task 536): same as event 2; 'Saudi Pro' not in quote"
       },
       {
         "type": "fact",
@@ -133,17 +131,22 @@
       },
       {
         "type": "event",
-        "text": "Quiñones scored the opening goal of the 2026 FIFA World Cup in a 2–0 victory against South Africa.",
-        "quote": "On 11 June 2026, Quiñones scored the opening goal of the tournament in a 2–0 victory against South Africa."
+        "text": "Quiñones scored the opening goal of the tournament in a 2–0 victory against South Africa.",
+        "quote": "On 11 June 2026, Quiñones scored the opening goal of the tournament in a 2–0 victory against South Africa.",
+        "fixed_from": "Quiñones scored the opening goal of the 2026 FIFA World Cup in a 2–0 victory against South Africa.",
+        "fix_reason": "spot check (task 536): quote says 'the tournament', not FIFA World Cup"
       },
       {
         "type": "event",
-        "text": "Quiñones scored a hat-trick against Al-Ittihad, finishing the season as the league's top scorer.",
-        "quote": "On 21 May 2026, he scored a hat-trick in a 5–1 away victory over Al-Ittihad, finishing the 2025–26 season as the league's top scorer with 33 goals"
+        "text": "Quiñones scored a hat-trick in a 5–1 away win over Al-Ittihad, finishing the 2025–26 season as the league's top scorer with 33 goals.",
+        "quote": "On 21 May 2026, he scored a hat-trick in a 5–1 away victory over Al-Ittihad, finishing the 2025–26 season as the league's top scorer with 33 goals",
+        "fixed_from": "Quiñones scored a hat-trick against Al-Ittihad, finishing the season as the league's top scorer.",
+        "fix_reason": "spot check (task 536): season top scorer is a milestone, not a record"
       }
     ],
     "drafted_by": "qwen3.6-35b-a3b (agent7)",
-    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check",
+    "approved_by": "Opus spot check, task 536"
   },
   "team": "Mexico",
   "squad_number": 16

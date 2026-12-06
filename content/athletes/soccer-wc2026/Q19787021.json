@@ -2,7 +2,7 @@
   "id": "Q19787021",
   "name": "Haji Wright",
   "sport": "soccer",
-  "reviewed": false,
+  "reviewed": true,
   "description": "American soccer player (born 1998)",
   "birth_date": "1998-03-27",
   "birth_place": "Los Angeles",
@@ -201,7 +201,7 @@
     "https://commons.wikimedia.org/wiki/File:Haji_Wright_Australia_v_USA_19_June_2026-76.jpg"
   ],
   "review": {
-    "status": "checked",
+    "status": "approved",
     "flags": [
       "record_claim"
     ],
@@ -266,7 +266,8 @@
       }
     ],
     "drafted_by": "qwen3.6-35b-a3b (agent07)",
-    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check",
+    "approved_by": "Opus spot check, task 536"
   },
   "team": "United States",
   "squad_number": 19

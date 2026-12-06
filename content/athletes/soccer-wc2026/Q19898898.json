@@ -2,7 +2,7 @@
   "id": "Q19898898",
   "name": "Frenkie de Jong",
   "sport": "soccer",
-  "reviewed": false,
+  "reviewed": true,
   "description": "Dutch association football player (born 1997)",
   "birth_date": "1997-05-12",
   "birth_place": "Arkel",
@@ -115,11 +115,11 @@
     {
       "date": "2019-08-16",
       "kind": "debut",
-      "text": "De Jong made his competitive debut for Barcelona against Athletic Bilbao.",
+      "text": "De Jong made his competitive debut in a 0–1 opening day defeat to Athletic Bilbao.",
       "source_url": "https://en.wikipedia.org/wiki/Frenkie_de_Jong"
     },
     {
-      "date": "2021-05-14",
+      "date": "2021",
       "kind": "milestone",
       "text": "De Jong scored and assisted in Barcelona's 4–0 Copa del Rey final win over Athletic Bilbao.",
       "source_url": "https://en.wikipedia.org/wiki/Frenkie_de_Jong"
@@ -144,7 +144,7 @@
     "https://commons.wikimedia.org/wiki/File:%D0%9C%D0%B0%D1%82%D1%87_%C2%AB%D0%94%D0%B8%D0%BD%D0%B0%D0%BC%D0%BE%C2%BB_-_%C2%AB%D0%91%D0%B0%D1%80%D1%81%D0%B5%D0%BB%D0%BE%D0%BD%D0%B0%C2%BB_0-1._2_%D0%BD%D0%BE%D1%8F%D0%B1%D1%80%D1%8F_2021_%D0%B3%D0%BE%D0%B4%D0%B0._II_%E2%80%94_1289671_(cropped).jpg"
   ],
   "review": {
-    "status": "checked",
+    "status": "approved",
     "flags": [
       "fewer_than_3_facts",
       "record_claim"
@@ -189,13 +189,17 @@
       },
       {
         "type": "event",
-        "text": "De Jong made his competitive debut for Barcelona against Athletic Bilbao.",
-        "quote": "He made his competitive debut on 16 August 2019, in a 0–1 opening day defeat to Athletic Bilbao"
+        "text": "De Jong made his competitive debut in a 0–1 opening day defeat to Athletic Bilbao.",
+        "quote": "He made his competitive debut on 16 August 2019, in a 0–1 opening day defeat to Athletic Bilbao",
+        "fixed_from": "De Jong made his competitive debut for Barcelona against Athletic Bilbao.",
+        "fix_reason": "spot check (task 536): quote does not name the club; Ajax and Barcelona spells both cover 2019"
       },
       {
         "type": "event",
         "text": "De Jong scored and assisted in Barcelona's 4–0 Copa del Rey final win over Athletic Bilbao.",
-        "quote": "He played a crucial role in the 2021 Copa del Rey final, a 4–0 win over Athletic Bilbao, scoring in the 63rd minute and assisting two further goals"
+        "quote": "He played a crucial role in the 2021 Copa del Rey final, a 4–0 win over Athletic Bilbao, scoring in the 63rd minute and assisting two further goals",
+        "fixed_from": "De Jong scored and assisted in Barcelona's 4–0 Copa del Rey final win over Athletic Bilbao.",
+        "fix_reason": "spot check (task 536): quote gives only the year 2021"
       },
       {
         "type": "event",
@@ -204,7 +208,8 @@
       }
     ],
     "drafted_by": "qwen3.6-35b-a3b (agent7)",
-    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check",
+    "approved_by": "Opus spot check, task 536"
   },
   "team": "Netherlands",
   "squad_number": 21

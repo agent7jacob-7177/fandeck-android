@@ -2,7 +2,7 @@
   "id": "Q21004804",
   "name": "Roberto Alvarado",
   "sport": "soccer",
-  "reviewed": false,
+  "reviewed": true,
   "description": "Mexican association football player",
   "birth_date": "1998-09-07",
   "birth_place": "Salamanca",
@@ -73,7 +73,7 @@
   "awards": [],
   "facts": [
     {
-      "text": "Roberto Alvarado made his professional debut for Celaya at the age of 15, becoming the youngest player in Ascenso MX history.",
+      "text": "Alvarado made his professional debut with second-tier side Celaya at the age of 15, becoming the youngest player in league history.",
       "source_url": "https://en.wikipedia.org/wiki/Roberto_Alvarado"
     }
   ],
@@ -101,7 +101,7 @@
     "https://commons.wikimedia.org/wiki/File:Roberto_Alvarado.png"
   ],
   "review": {
-    "status": "checked",
+    "status": "approved",
     "flags": [
       "no_club_stats",
       "fewer_than_3_facts",
@@ -112,8 +112,10 @@
     "evidence": [
       {
         "type": "fact",
-        "text": "Roberto Alvarado made his professional debut for Celaya at the age of 15, becoming the youngest player in Ascenso MX history.",
-        "quote": "Alvarado made his professional debut with second-tier side Celaya at the age of 15, becoming the youngest player in league history."
+        "text": "Alvarado made his professional debut with second-tier side Celaya at the age of 15, becoming the youngest player in league history.",
+        "quote": "Alvarado made his professional debut with second-tier side Celaya at the age of 15, becoming the youngest player in league history.",
+        "fixed_from": "Roberto Alvarado made his professional debut for Celaya at the age of 15, becoming the youngest player in Ascenso MX history.",
+        "fix_reason": "spot check (task 536): quote says 'league history', not Ascenso MX"
       },
       {
         "type": "fact",
@@ -159,7 +161,8 @@
       }
     ],
     "drafted_by": "qwen3.6-35b-a3b (agent07)",
-    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check",
+    "approved_by": "Opus spot check, task 536"
   },
   "team": "Mexico",
   "squad_number": 25

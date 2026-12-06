@@ -2,7 +2,7 @@
   "id": "Q27920148",
   "name": "Ao Tanaka",
   "sport": "soccer",
-  "reviewed": false,
+  "reviewed": true,
   "description": "Japanese association football player",
   "birth_date": "1998-09-10",
   "birth_place": "Miyamae-ku",
@@ -88,10 +88,6 @@
   "awards": [],
   "facts": [
     {
-      "text": "Tanaka is the only Kawasaki Frontale player to win the J.League Rookie of the Year Award.",
-      "source_url": "https://en.wikipedia.org/wiki/Ao_Tanaka"
-    },
-    {
       "text": "Tanaka scored his first international goal in a 2–1 home win against Australia on 12 October 2021.",
       "source_url": "https://en.wikipedia.org/wiki/Ao_Tanaka"
     }
@@ -105,7 +101,7 @@
     },
     {
       "date": "2025-05-03",
-      "kind": "record",
+      "kind": "milestone",
       "text": "Tanaka won the 2024–25 EFL Championship title following a win over Plymouth Argyle.",
       "source_url": "https://en.wikipedia.org/wiki/Ao_Tanaka"
     },
@@ -126,7 +122,7 @@
     "https://commons.wikimedia.org/wiki/File:Fumio_Kishida_with_Japan_National_Football_Team_after_Qatar_World_Cup_(5)_(cropped).jpg"
   ],
   "review": {
-    "status": "checked",
+    "status": "approved",
     "flags": [
       "fewer_than_3_facts",
       "record_claim"
@@ -142,7 +138,9 @@
       {
         "type": "fact",
         "text": "Tanaka is the only Kawasaki Frontale player to win the J.League Rookie of the Year Award.",
-        "quote": "With this feat, he is the only Kawasaki Frontale player ever to win this award."
+        "quote": "With this feat, he is the only Kawasaki Frontale player ever to win this award.",
+        "rejected": true,
+        "reason": "spot check (task 536): 'is the only' standing, no date; award not named in quote"
       },
       {
         "type": "fact",
@@ -177,7 +175,9 @@
       {
         "type": "event",
         "text": "Tanaka won the 2024–25 EFL Championship title following a win over Plymouth Argyle.",
-        "quote": "On 3 May 2025, Tanaka won the 2024–25 EFL Championship title following a 2–1 win over Plymouth Argyle at Home Park."
+        "quote": "On 3 May 2025, Tanaka won the 2024–25 EFL Championship title following a 2–1 win over Plymouth Argyle at Home Park.",
+        "fixed_from": "Tanaka won the 2024–25 EFL Championship title following a win over Plymouth Argyle.",
+        "fix_reason": "spot check (task 536): winning a league title is not a record"
       },
       {
         "type": "event",
@@ -186,7 +186,8 @@
       }
     ],
     "drafted_by": "qwen3.6-35b-a3b (agent7)",
-    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check",
+    "approved_by": "Opus spot check, task 536"
   },
   "team": "Japan",
   "squad_number": 7

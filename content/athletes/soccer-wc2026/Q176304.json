@@ -2,7 +2,7 @@
   "id": "Q176304",
   "name": "Mathew Leckie",
   "sport": "soccer",
-  "reviewed": false,
+  "reviewed": true,
   "description": "Australian association football player",
   "birth_date": "1991-02-04",
   "birth_place": "Melbourne",
@@ -209,7 +209,7 @@
     "https://commons.wikimedia.org/wiki/File:Mathew_Leckie_Australia_v_USA_19_June_2026-62_(cropped).jpg"
   ],
   "review": {
-    "status": "checked",
+    "status": "approved",
     "flags": [
       "fewer_than_3_facts",
       "record_claim",
@@ -273,7 +273,8 @@
       }
     ],
     "drafted_by": "qwen3.6-35b-a3b (agent7)",
-    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check",
+    "approved_by": "Opus spot check, task 536"
   },
   "team": "Australia",
   "squad_number": 7

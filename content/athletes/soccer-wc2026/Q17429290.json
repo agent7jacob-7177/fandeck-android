@@ -2,7 +2,7 @@
   "id": "Q17429290",
   "name": "Zizo",
   "sport": "soccer",
-  "reviewed": false,
+  "reviewed": true,
   "description": "Egyptian association football player",
   "birth_date": "1996-01-10",
   "birth_place": "Egypt",
@@ -86,11 +86,11 @@
   "awards": [],
   "facts": [
     {
-      "text": "Zizo won the Egyptian Premier League titles with Zamalek in the 2020–21 and 2021–22 seasons.",
+      "text": "Zizo won the Egyptian Premier League with Zamalek in the 2020–21 and 2021–22 seasons.",
       "source_url": "https://en.wikipedia.org/wiki/Zizo"
     },
     {
-      "text": "Zizo joined Al Ahly on a four-year deal starting on 6 June 2025 after his contract with Zamalek expired.",
+      "text": "On 6 June 2025, it was announced that Zizo would join Al Ahly on a four-year deal after his contract with Zamalek expired.",
       "source_url": "https://en.wikipedia.org/wiki/Zizo"
     }
   ],
@@ -103,7 +103,7 @@
     },
     {
       "date": "2025",
-      "kind": "record",
+      "kind": "milestone",
       "text": "Zizo won the Egyptian Super Cup with Al Ahly against Zamalek.",
       "source_url": "https://en.wikipedia.org/wiki/Zizo"
     }
@@ -117,7 +117,7 @@
     "https://commons.wikimedia.org/wiki/File:Zizo_zsc.jpg"
   ],
   "review": {
-    "status": "checked",
+    "status": "approved",
     "flags": [
       "fewer_than_3_facts",
       "no_national_spell"
@@ -137,13 +137,17 @@
       },
       {
         "type": "fact",
-        "text": "Zizo won the Egyptian Premier League titles with Zamalek in the 2020–21 and 2021–22 seasons.",
-        "quote": "He achieved with the White Castle the Egyptian Premier League twice in (2020–21, 2021–22)"
+        "text": "Zizo won the Egyptian Premier League with Zamalek in the 2020–21 and 2021–22 seasons.",
+        "quote": "He achieved with the White Castle the Egyptian Premier League twice in (2020–21, 2021–22)",
+        "fixed_from": "Zizo won the Egyptian Premier League titles with Zamalek in the 2020–21 and 2021–22 seasons.",
+        "fix_reason": "spot check (task 536): grammar ('titles' with 'the')"
       },
       {
         "type": "fact",
-        "text": "Zizo joined Al Ahly on a four-year deal starting on 6 June 2025 after his contract with Zamalek expired.",
-        "quote": "On 6 June 2025, it was officially announced that Zizo would join Al Ahly on a four-year deal, following the expiration of his contract with Zamalek."
+        "text": "On 6 June 2025, it was announced that Zizo would join Al Ahly on a four-year deal after his contract with Zamalek expired.",
+        "quote": "On 6 June 2025, it was officially announced that Zizo would join Al Ahly on a four-year deal, following the expiration of his contract with Zamalek.",
+        "fixed_from": "Zizo joined Al Ahly on a four-year deal starting on 6 June 2025 after his contract with Zamalek expired.",
+        "fix_reason": "spot check (task 536): 6 June 2025 is the announcement date, not the start of the deal"
       },
       {
         "type": "event",
@@ -171,11 +175,14 @@
       {
         "type": "event",
         "text": "Zizo won the Egyptian Super Cup with Al Ahly against Zamalek.",
-        "quote": "Zizo won the Egyptian Super Cup: 2025 with Al Ahly against former team Zamalek"
+        "quote": "Zizo won the Egyptian Super Cup: 2025 with Al Ahly against former team Zamalek",
+        "fixed_from": "Zizo won the Egyptian Super Cup with Al Ahly against Zamalek.",
+        "fix_reason": "spot check (task 536): winning a trophy is not a record"
       }
     ],
     "drafted_by": "qwen3.6-35b-a3b (agent7)",
-    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check",
+    "approved_by": "Opus spot check, task 536"
   },
   "team": "Egypt",
   "squad_number": 25

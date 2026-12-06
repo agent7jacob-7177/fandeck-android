@@ -2,7 +2,7 @@
   "id": "Q117280421",
   "name": "Abbosbek Fayzullaev",
   "sport": "soccer",
-  "reviewed": false,
+  "reviewed": true,
   "description": "Uzbek footballer",
   "birth_date": "2003-10-03",
   "birth_place": "Sirdaryo",
@@ -117,7 +117,7 @@
     },
     {
       "date": "2024-11-14",
-      "kind": "record",
+      "kind": "milestone",
       "text": "He scored a brace in a World Cup qualification match against Qatar, marking his first double for the national team.",
       "source_url": "https://en.wikipedia.org/wiki/Abbosbek_Fayzullaev"
     }
@@ -132,7 +132,7 @@
     "https://commons.wikimedia.org/wiki/File:Abbosbek_Fayzullaev_at_Press_conference_of_the_national_football_teams_of_Iran_and_Uzbekistan_(Mehr,_23_March_2025)_(cropped).jpg"
   ],
   "review": {
-    "status": "checked",
+    "status": "approved",
     "flags": [
       "fewer_than_3_facts",
       "record_claim"
@@ -181,7 +181,9 @@
       {
         "type": "event",
         "text": "He scored a brace in a World Cup qualification match against Qatar, marking his first double for the national team.",
-        "quote": "On 14 November 2024, during a 2026 World Cup qualification match against Qatar, he scored a brace, marking his first double for the national team"
+        "quote": "On 14 November 2024, during a 2026 World Cup qualification match against Qatar, he scored a brace, marking his first double for the national team",
+        "fixed_from": "He scored a brace in a World Cup qualification match against Qatar, marking his first double for the national team.",
+        "fix_reason": "spot check (task 536): first international brace is a milestone, not a record"
       },
       {
         "type": "event",
@@ -191,7 +193,8 @@
       }
     ],
     "drafted_by": "qwen3.6-35b-a3b (agent7)",
-    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check",
+    "approved_by": "Opus spot check, task 536"
   },
   "team": "Uzbekistan",
   "squad_number": 22

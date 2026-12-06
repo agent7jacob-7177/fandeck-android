@@ -2,7 +2,7 @@
   "id": "Q63700064",
   "name": "Joel Waterman",
   "sport": "soccer",
-  "reviewed": false,
+  "reviewed": true,
   "description": "Canadian soccer player",
   "birth_date": "1996-01-24",
   "birth_place": "Langley",
@@ -148,7 +148,7 @@
     "https://commons.wikimedia.org/wiki/File:Joel_Waterman_Canada_v_Qatar_18_June_2026-087.jpg"
   ],
   "review": {
-    "status": "checked",
+    "status": "approved",
     "flags": [
       "fewer_than_3_facts",
       "record_claim"
@@ -208,7 +208,8 @@
       }
     ],
     "drafted_by": "qwen3.6-35b-a3b (agent07)",
-    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check",
+    "approved_by": "Opus spot check, task 536"
   },
   "team": "Canada",
   "squad_number": 5

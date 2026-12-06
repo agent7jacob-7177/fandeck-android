@@ -2,7 +2,7 @@
   "id": "Q81878309",
   "name": "Alistair Johnston",
   "sport": "soccer",
-  "reviewed": false,
+  "reviewed": true,
   "description": "Canadian soccer player",
   "birth_date": "1998-10-08",
   "birth_place": "Vancouver",
@@ -96,7 +96,7 @@
       "source_url": "https://en.wikipedia.org/wiki/Alistair_Johnston"
     },
     {
-      "text": "Johnston signed a five-year contract with Celtic on November 22, 2024.",
+      "text": "Johnston signed a new five-year contract with Celtic on November 22, 2024.",
       "source_url": "https://en.wikipedia.org/wiki/Alistair_Johnston"
     }
   ],
@@ -129,7 +129,7 @@
     "https://commons.wikimedia.org/wiki/File:Alistair_Johnston_Canada_v_Qatar_18_June_2026-038_(cropped).jpg"
   ],
   "review": {
-    "status": "checked",
+    "status": "approved",
     "flags": [],
     "evidence": [
       {
@@ -151,8 +151,10 @@
       },
       {
         "type": "fact",
-        "text": "Johnston signed a five-year contract with Celtic on November 22, 2024.",
-        "quote": "On November 22, 2024, Johnston signed a new five-year contract with Celtic, keeping him at the club until 2029."
+        "text": "Johnston signed a new five-year contract with Celtic on November 22, 2024.",
+        "quote": "On November 22, 2024, Johnston signed a new five-year contract with Celtic, keeping him at the club until 2029.",
+        "fixed_from": "Johnston signed a five-year contract with Celtic on November 22, 2024.",
+        "fix_reason": "spot check (task 536): quote says a new contract"
       },
       {
         "type": "fact",
@@ -190,7 +192,8 @@
       }
     ],
     "drafted_by": "qwen3.6-35b-a3b (agent7)",
-    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check",
+    "approved_by": "Opus spot check, task 536"
   },
   "team": "Canada",
   "squad_number": 2

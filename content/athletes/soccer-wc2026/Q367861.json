@@ -2,7 +2,7 @@
   "id": "Q367861",
   "name": "Jordan Ayew",
   "sport": "soccer",
-  "reviewed": false,
+  "reviewed": true,
   "description": "Ghanaian footballer",
   "birth_date": "1991-09-11",
   "birth_place": "Marseille",
@@ -158,12 +158,7 @@
     }
   ],
   "awards": [],
-  "facts": [
-    {
-      "text": "Ayew has ended his career with five relegations across five different clubs.",
-      "source_url": "https://en.wikipedia.org/wiki/Jordan_Ayew"
-    }
-  ],
+  "facts": [],
   "events": [
     {
       "date": "2010-09-05",
@@ -174,7 +169,7 @@
     {
       "date": "2020-06-20",
       "kind": "record",
-      "text": "Ayew scored to become the highest-scoring Ghanaian in Premier League history, surpassing Tony Yeboah.",
+      "text": "Ayew scored in a 2–0 win over Bournemouth, becoming the highest-scoring Ghanaian in Premier League history with 25 goals.",
       "source_url": "https://en.wikipedia.org/wiki/Jordan_Ayew"
     }
   ],
@@ -189,7 +184,7 @@
     "https://commons.wikimedia.org/wiki/File:Jordan_Ayew_England_v_Ghana_23_June_2026-005.jpg"
   ],
   "review": {
-    "status": "checked",
+    "status": "approved",
     "flags": [
       "fewer_than_3_facts",
       "record_claim"
@@ -216,7 +211,9 @@
       {
         "type": "fact",
         "text": "Ayew has ended his career with five relegations across five different clubs.",
-        "quote": "taking his total career relegations to five across five clubs."
+        "quote": "taking his total career relegations to five across five clubs.",
+        "rejected": true,
+        "reason": "spot check (task 536): relegation tally is negative, undated running total, and 'ended his career' is unsupported"
       },
       {
         "type": "event",
@@ -238,8 +235,10 @@
       },
       {
         "type": "event",
-        "text": "Ayew scored to become the highest-scoring Ghanaian in Premier League history, surpassing Tony Yeboah.",
-        "quote": "On 20 June 2020, he scored to assist the Eagles defeat Bournemouth 2–0, making him the highest-scoring Ghanaian in Premier League history with 25 goals."
+        "text": "Ayew scored in a 2–0 win over Bournemouth, becoming the highest-scoring Ghanaian in Premier League history with 25 goals.",
+        "quote": "On 20 June 2020, he scored to assist the Eagles defeat Bournemouth 2–0, making him the highest-scoring Ghanaian in Premier League history with 25 goals.",
+        "fixed_from": "Ayew scored to become the highest-scoring Ghanaian in Premier League history, surpassing Tony Yeboah.",
+        "fix_reason": "spot check (task 536): quote does not mention Tony Yeboah"
       },
       {
         "type": "event",
@@ -249,7 +248,8 @@
       }
     ],
     "drafted_by": "qwen3.6-35b-a3b (agent07)",
-    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check",
+    "approved_by": "Opus spot check, task 536"
   },
   "team": "Ghana",
   "squad_number": 9

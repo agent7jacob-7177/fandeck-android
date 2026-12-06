@@ -2,7 +2,7 @@
   "id": "Q20745286",
   "name": "Alexander Schlager",
   "sport": "soccer",
-  "reviewed": false,
+  "reviewed": true,
   "description": "Austrian association football player",
   "birth_date": "1996-02-01",
   "birth_place": "Salzburg",
@@ -160,7 +160,7 @@
       "source_url": "https://en.wikipedia.org/wiki/Alexander_Schlager"
     },
     {
-      "text": "Schlager won the Austrian Bundesliga Team of the Year award for the 2019–20 and 2023–24 seasons.",
+      "text": "Schlager was named in the Austrian Bundesliga Team of the Year for the 2019–20 and 2023–24 seasons.",
       "source_url": "https://en.wikipedia.org/wiki/Alexander_Schlager"
     }
   ],
@@ -179,8 +179,8 @@
     },
     {
       "date": "2026-05-18",
-      "kind": "milestone",
-      "text": "Schlager was selected for Austria's 26-man squad for the 2026 FIFA World Cup.",
+      "kind": "other",
+      "text": "Schlager was selected in Ralf Rangnick's 26-man squad for the 2026 FIFA World Cup.",
       "source_url": "https://en.wikipedia.org/wiki/Alexander_Schlager"
     }
   ],
@@ -194,7 +194,7 @@
     "https://commons.wikimedia.org/wiki/File:Floridsdorfer_AC_2016%E2%80%9317_%E2%80%93_Alexander_Schlager_(01).jpg"
   ],
   "review": {
-    "status": "checked",
+    "status": "approved",
     "flags": [
       "fewer_than_3_facts",
       "no_national_spell"
@@ -221,8 +221,10 @@
       },
       {
         "type": "fact",
-        "text": "Schlager won the Austrian Bundesliga Team of the Year award for the 2019–20 and 2023–24 seasons.",
-        "quote": "Austrian Bundesliga Team of the Year: 2019–20, 2023–24"
+        "text": "Schlager was named in the Austrian Bundesliga Team of the Year for the 2019–20 and 2023–24 seasons.",
+        "quote": "Austrian Bundesliga Team of the Year: 2019–20, 2023–24",
+        "fixed_from": "Schlager won the Austrian Bundesliga Team of the Year award for the 2019–20 and 2023–24 seasons.",
+        "fix_reason": "spot check (task 536): honours list entry is a selection in the Team of the Year, not an award won"
       },
       {
         "type": "event",
@@ -250,12 +252,15 @@
       },
       {
         "type": "event",
-        "text": "Schlager was selected for Austria's 26-man squad for the 2026 FIFA World Cup.",
-        "quote": "On 18 May 2026, Schlager was selected in Ralf Rangnick’s 26-man squad for the 2026 FIFA World Cup"
+        "text": "Schlager was selected in Ralf Rangnick's 26-man squad for the 2026 FIFA World Cup.",
+        "quote": "On 18 May 2026, Schlager was selected in Ralf Rangnick’s 26-man squad for the 2026 FIFA World Cup",
+        "fixed_from": "Schlager was selected for Austria's 26-man squad for the 2026 FIFA World Cup.",
+        "fix_reason": "spot check (task 536): squad selection is not a milestone; quote says Ralf Rangnick's squad"
       }
     ],
     "drafted_by": "qwen3.6-35b-a3b (agent7)",
-    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check",
+    "approved_by": "Opus spot check, task 536"
   },
   "team": "Austria",
   "squad_number": 1

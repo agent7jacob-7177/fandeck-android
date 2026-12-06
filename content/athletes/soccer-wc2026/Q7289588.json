@@ -2,7 +2,7 @@
   "id": "Q7289588",
   "name": "Ramin Rezaeian",
   "sport": "soccer",
-  "reviewed": false,
+  "reviewed": true,
   "description": "Iranian association football player",
   "birth_date": "1990-03-21",
   "birth_place": "Sari",
@@ -199,10 +199,6 @@
   "awards": [],
   "facts": [
     {
-      "text": "He is Iran's highest ever goalscorer in the FIFA World Cup with three goals.",
-      "source_url": "https://en.wikipedia.org/wiki/Ramin_Rezaeian"
-    },
-    {
       "text": "He joined Belgian club K.V. Oostende on 9 July 2017 with a two-year contract.",
       "source_url": "https://en.wikipedia.org/wiki/Ramin_Rezaeian"
     },
@@ -215,13 +211,13 @@
     {
       "date": "2017-07-27",
       "kind": "debut",
-      "text": "Rezaeian made his debut for K.V. Oostende in a Europa League qualifier against Olympique de Marseille.",
+      "text": "Rezaeian made his debut in a 3rd round Europa League qualifier against French club Olympique de Marseille.",
       "source_url": "https://en.wikipedia.org/wiki/Ramin_Rezaeian"
     },
     {
       "date": "2022-11-25",
       "kind": "milestone",
-      "text": "Rezaeian scored the second goal in a 2–0 victory for Iran against Wales at the 2022 FIFA World Cup.",
+      "text": "Rezaeian scored the second goal in a 2–0 group stage victory for Iran against Wales.",
       "source_url": "https://en.wikipedia.org/wiki/Ramin_Rezaeian"
     }
   ],
@@ -235,7 +231,7 @@
     "https://commons.wikimedia.org/wiki/File:Ramin_Rezaeian_at_the_2018_FIFA_World_Cup.jpg"
   ],
   "review": {
-    "status": "checked",
+    "status": "approved",
     "flags": [
       "record_claim"
     ],
@@ -250,7 +246,9 @@
       {
         "type": "fact",
         "text": "He is Iran's highest ever goalscorer in the FIFA World Cup with three goals.",
-        "quote": "He is Iran's highest ever goalscorer in the FIFA World Cup with three goals."
+        "quote": "He is Iran's highest ever goalscorer in the FIFA World Cup with three goals.",
+        "rejected": true,
+        "reason": "spot check (task 536): 'is Iran's highest ever goalscorer' with no date"
       },
       {
         "type": "fact",
@@ -282,13 +280,17 @@
       },
       {
         "type": "event",
-        "text": "Rezaeian made his debut for K.V. Oostende in a Europa League qualifier against Olympique de Marseille.",
-        "quote": "Ramin made his debut on 27 July 2017 in a 3rd round Europa League qualifier against French club Olympique de Marseille."
+        "text": "Rezaeian made his debut in a 3rd round Europa League qualifier against French club Olympique de Marseille.",
+        "quote": "Ramin made his debut on 27 July 2017 in a 3rd round Europa League qualifier against French club Olympique de Marseille.",
+        "fixed_from": "Rezaeian made his debut for K.V. Oostende in a Europa League qualifier against Olympique de Marseille.",
+        "fix_reason": "spot check (task 536): quote does not name the club"
       },
       {
         "type": "event",
-        "text": "Rezaeian scored the second goal in a 2–0 victory for Iran against Wales at the 2022 FIFA World Cup.",
-        "quote": "In the group stage match against Wales at the Ahmad bin Ali Stadium on 25 November 2022, Rezaeian scored the second goal to secure 2–0 victory for Iran."
+        "text": "Rezaeian scored the second goal in a 2–0 group stage victory for Iran against Wales.",
+        "quote": "In the group stage match against Wales at the Ahmad bin Ali Stadium on 25 November 2022, Rezaeian scored the second goal to secure 2–0 victory for Iran.",
+        "fixed_from": "Rezaeian scored the second goal in a 2–0 victory for Iran against Wales at the 2022 FIFA World Cup.",
+        "fix_reason": "spot check (task 536): quote does not say 2022 FIFA World Cup"
       },
       {
         "type": "event",
@@ -298,7 +300,8 @@
       }
     ],
     "drafted_by": "qwen3.6-35b-a3b (agent07)",
-    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check",
+    "approved_by": "Opus spot check, task 536"
   },
   "team": "Iran",
   "squad_number": 23

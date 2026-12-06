@@ -2,7 +2,7 @@
   "id": "Q115059438",
   "name": "Jorrel Hato",
   "sport": "soccer",
-  "reviewed": false,
+  "reviewed": true,
   "description": "Dutch footballer (born 2006)",
   "birth_date": "2006-03-07",
   "birth_place": "Rotterdam",
@@ -46,7 +46,7 @@
       "source_url": "https://en.wikipedia.org/wiki/Jorrel_Hato"
     },
     {
-      "text": "Hato became the youngest-ever captain in a European match for Ajax at 17 years and 282 days old.",
+      "text": "On 14 December 2023, Hato became Ajax's youngest-ever captain in a European match at 17 years and 282 days old.",
       "source_url": "https://en.wikipedia.org/wiki/Jorrel_Hato"
     }
   ],
@@ -66,7 +66,7 @@
     {
       "date": "2023-11-21",
       "kind": "debut",
-      "text": "Hato made his senior Netherlands debut against Gibraltar.",
+      "text": "Hato made his debut as a half-time substitute for Virgil van Dijk in a 6–0 win against Gibraltar.",
       "source_url": "https://en.wikipedia.org/wiki/Jorrel_Hato"
     },
     {
@@ -85,7 +85,7 @@
     "https://commons.wikimedia.org/wiki/File:Jorrel_Hato_(cropped).jpg"
   ],
   "review": {
-    "status": "checked",
+    "status": "approved",
     "flags": [
       "no_club_stats",
       "record_claim",
@@ -111,8 +111,10 @@
       },
       {
         "type": "fact",
-        "text": "Hato became the youngest-ever captain in a European match for Ajax at 17 years and 282 days old.",
-        "quote": "On 14 December 2023, he captained Ajax against AEK Athens in the Europa League, becoming the club's youngest-ever captain in a European match at 17 years and 282 days old."
+        "text": "On 14 December 2023, Hato became Ajax's youngest-ever captain in a European match at 17 years and 282 days old.",
+        "quote": "On 14 December 2023, he captained Ajax against AEK Athens in the Europa League, becoming the club's youngest-ever captain in a European match at 17 years and 282 days old.",
+        "fixed_from": "Hato became the youngest-ever captain in a European match for Ajax at 17 years and 282 days old.",
+        "fix_reason": "spot check (task 536): anchor the record to the quote's date"
       },
       {
         "type": "event",
@@ -132,8 +134,10 @@
       },
       {
         "type": "event",
-        "text": "Hato made his senior Netherlands debut against Gibraltar.",
-        "quote": "He made his debut on 21 November 2023 as a half-time substitute for Virgil van Dijk in the 6–0 win against Gibraltar."
+        "text": "Hato made his debut as a half-time substitute for Virgil van Dijk in a 6–0 win against Gibraltar.",
+        "quote": "He made his debut on 21 November 2023 as a half-time substitute for Virgil van Dijk in the 6–0 win against Gibraltar.",
+        "fixed_from": "Hato made his senior Netherlands debut against Gibraltar.",
+        "fix_reason": "spot check (task 536): quote does not say senior or Netherlands"
       },
       {
         "type": "event",
@@ -142,7 +146,8 @@
       }
     ],
     "drafted_by": "qwen3.6-35b-a3b (agent07)",
-    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check",
+    "approved_by": "Opus spot check, task 536"
   },
   "team": "Netherlands",
   "squad_number": 25

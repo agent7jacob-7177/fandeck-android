@@ -2,7 +2,7 @@
   "id": "Q23712679",
   "name": "Hassan Kadesh",
   "sport": "soccer",
-  "reviewed": false,
+  "reviewed": true,
   "description": "Saudi footballer",
   "birth_date": "1992-09-26",
   "birth_place": "Dammam",
@@ -36,12 +36,7 @@
     }
   ],
   "awards": [],
-  "facts": [
-    {
-      "text": "Hassan Kadesh joined Al-Ittihad in August 2023 for a reported fee of SAR60 million.",
-      "source_url": "https://en.wikipedia.org/wiki/Hassan_Kadesh"
-    }
-  ],
+  "facts": [],
   "events": [
     {
       "date": "2017-07-03",
@@ -70,7 +65,7 @@
     "https://en.wikipedia.org/wiki/Hassan_Kadesh"
   ],
   "review": {
-    "status": "checked",
+    "status": "approved",
     "flags": [
       "no_photo",
       "no_club_stats",
@@ -97,7 +92,9 @@
       {
         "type": "fact",
         "text": "Hassan Kadesh joined Al-Ittihad in August 2023 for a reported fee of SAR60 million.",
-        "quote": "On 31 August 2023, Kadesh joined Al-Ittihad on a three-year deal for an undisclosed fee reported to be SAR60 million"
+        "quote": "On 31 August 2023, Kadesh joined Al-Ittihad on a three-year deal for an undisclosed fee reported to be SAR60 million",
+        "rejected": true,
+        "reason": "spot check (task 536): same transfer as event 2"
       },
       {
         "type": "fact",
@@ -140,7 +137,8 @@
       }
     ],
     "drafted_by": "qwen3.6-35b-a3b (agent7)",
-    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check",
+    "approved_by": "Opus spot check, task 536"
   },
   "team": "Saudi Arabia",
   "squad_number": 14

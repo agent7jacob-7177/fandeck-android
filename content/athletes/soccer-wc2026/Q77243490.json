@@ -2,7 +2,7 @@
   "id": "Q77243490",
   "name": "Nikola Vasilj",
   "sport": "soccer",
-  "reviewed": false,
+  "reviewed": true,
   "description": "Bosnian association football player",
   "birth_date": "1995-12-02",
   "birth_place": "Mostar",
@@ -115,7 +115,7 @@
     "https://commons.wikimedia.org/wiki/File:2025-04-23_-_FC_St_Pauli_-_Nikola_Vasilj_(cropped).jpg"
   ],
   "review": {
-    "status": "checked",
+    "status": "approved",
     "flags": [
       "fewer_than_3_facts",
       "no_facts"
@@ -173,7 +173,8 @@
       }
     ],
     "drafted_by": "qwen3.6-35b-a3b (agent07)",
-    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check",
+    "approved_by": "Opus spot check, task 536"
   },
   "team": "Bosnia and Herzegovina",
   "squad_number": 1

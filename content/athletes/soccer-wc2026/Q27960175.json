@@ -2,7 +2,7 @@
   "id": "Q27960175",
   "name": "Manuel Ugarte",
   "sport": "soccer",
-  "reviewed": false,
+  "reviewed": true,
   "description": "Uruguayan association football player",
   "birth_date": "2001-04-11",
   "birth_place": "Montevideo",
@@ -113,7 +113,7 @@
       "source_url": "https://en.wikipedia.org/wiki/Manuel_Ugarte_(footballer)"
     },
     {
-      "text": "Ugarte scored the latest winning goal in CONMEBOL World Cup qualifying history during a match against Colombia.",
+      "text": "On 15 November 2024, Ugarte scored his first senior international goal in the 90+11th minute against Colombia, the latest winning goal in CONMEBOL World Cup qualifying history at the time.",
       "source_url": "https://en.wikipedia.org/wiki/Manuel_Ugarte_(footballer)"
     }
   ],
@@ -142,7 +142,7 @@
     "https://commons.wikimedia.org/wiki/File:M.UGARTE.jpg"
   ],
   "review": {
-    "status": "checked",
+    "status": "approved",
     "flags": [
       "fewer_than_3_facts",
       "record_claim"
@@ -168,8 +168,10 @@
       },
       {
         "type": "fact",
-        "text": "Ugarte scored the latest winning goal in CONMEBOL World Cup qualifying history during a match against Colombia.",
-        "quote": "On 15 November 2024, Ugarte scored his first senior international goal, scoring in the 90+11th minute in 2026 World Cup qualifying against Colombia, the latest scored winning goal in the CONMEBOL World Cup qualifying history."
+        "text": "On 15 November 2024, Ugarte scored his first senior international goal in the 90+11th minute against Colombia, the latest winning goal in CONMEBOL World Cup qualifying history at the time.",
+        "quote": "On 15 November 2024, Ugarte scored his first senior international goal, scoring in the 90+11th minute in 2026 World Cup qualifying against Colombia, the latest scored winning goal in the CONMEBOL World Cup qualifying history.",
+        "fixed_from": "Ugarte scored the latest winning goal in CONMEBOL World Cup qualifying history during a match against Colombia.",
+        "fix_reason": "spot check (task 536): record must carry the quote's date"
       },
       {
         "type": "event",
@@ -201,7 +203,8 @@
       }
     ],
     "drafted_by": "qwen3.6-35b-a3b (agent7)",
-    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check",
+    "approved_by": "Opus spot check, task 536"
   },
   "team": "Uruguay",
   "squad_number": 5

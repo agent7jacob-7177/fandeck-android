@@ -2,7 +2,7 @@
   "id": "Q49562244",
   "name": "Song Bum-keun",
   "sport": "soccer",
-  "reviewed": false,
+  "reviewed": true,
   "description": "South Korean association football player",
   "birth_date": "1997-10-15",
   "birth_place": "Seongnam",
@@ -46,10 +46,6 @@
   ],
   "awards": [],
   "facts": [
-    {
-      "text": "Song Bum-keun won the AFC U-23 Championship Best Goalkeeper award in 2020.",
-      "source_url": "https://en.wikipedia.org/wiki/Song_Bum-keun"
-    },
     {
       "text": "Song Bum-keun joined Shonan Bellmare on a permanent transfer on 18 December 2022.",
       "source_url": "https://en.wikipedia.org/wiki/Song_Bum-keun"
@@ -95,7 +91,7 @@
     "https://commons.wikimedia.org/wiki/File:240611_%EB%8C%80%ED%95%9C%EB%AF%BC%EA%B5%AD_vs_%EC%A4%91%EA%B5%AD_(%EC%86%A1%EB%B2%94%EA%B7%BC).jpg"
   ],
   "review": {
-    "status": "checked",
+    "status": "approved",
     "flags": [
       "no_club_stats",
       "no_national_spell"
@@ -110,7 +106,9 @@
       {
         "type": "fact",
         "text": "Song Bum-keun won the AFC U-23 Championship Best Goalkeeper award in 2020.",
-        "quote": "AFC U-23 Championship Best Goalkeeper: 2020"
+        "quote": "AFC U-23 Championship Best Goalkeeper: 2020",
+        "rejected": true,
+        "reason": "spot check (task 536): same as event 1"
       },
       {
         "type": "fact",
@@ -151,7 +149,8 @@
       }
     ],
     "drafted_by": "qwen3.6-35b-a3b (agent7)",
-    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check",
+    "approved_by": "Opus spot check, task 536"
   },
   "team": "South Korea",
   "squad_number": 12

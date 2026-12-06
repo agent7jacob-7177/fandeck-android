@@ -2,7 +2,7 @@
   "id": "Q131432595",
   "name": "Alexandr Sojka",
   "sport": "soccer",
-  "reviewed": false,
+  "reviewed": true,
   "description": "footballer",
   "birth_date": "2003-04-02",
   "birth_place": "Klatovy",
@@ -62,7 +62,7 @@
     "https://en.wikipedia.org/wiki/Alexandr_Sojka"
   ],
   "review": {
-    "status": "checked",
+    "status": "approved",
     "flags": [
       "no_photo",
       "no_teams",
@@ -116,7 +116,8 @@
       }
     ],
     "drafted_by": "qwen3.6-35b-a3b (agent7)",
-    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check",
+    "approved_by": "Opus spot check, task 536"
   },
   "team": "Czech Republic",
   "squad_number": 24

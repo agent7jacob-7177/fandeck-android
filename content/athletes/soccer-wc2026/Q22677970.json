@@ -2,7 +2,7 @@
   "id": "Q22677970",
   "name": "Mohammed Al-Owais",
   "sport": "soccer",
-  "reviewed": false,
+  "reviewed": true,
   "description": "Saudi footballer",
   "birth_date": "1991-10-10",
   "birth_place": "Al-Ahsa governorate",
@@ -96,7 +96,7 @@
     {
       "date": "2016-11-15",
       "kind": "debut",
-      "text": "Al-Owais made his international debut against Japan in the 2018 FIFA World Cup Qualification.",
+      "text": "Al-Owais made his debut against Japan in 2018 FIFA World Cup qualification.",
       "source_url": "https://en.wikipedia.org/wiki/Mohammed_Al-Owais"
     },
     {
@@ -115,7 +115,7 @@
     "https://commons.wikimedia.org/wiki/File:Mohammed_Al-Owais_2018.jpg"
   ],
   "review": {
-    "status": "checked",
+    "status": "approved",
     "flags": [
       "fewer_than_3_facts"
     ],
@@ -153,8 +153,10 @@
       },
       {
         "type": "event",
-        "text": "Al-Owais made his international debut against Japan in the 2018 FIFA World Cup Qualification.",
-        "quote": "He made his debut against Japan in 2018 FIFA World Cup Qualification on 15 November 2016."
+        "text": "Al-Owais made his debut against Japan in 2018 FIFA World Cup qualification.",
+        "quote": "He made his debut against Japan in 2018 FIFA World Cup Qualification on 15 November 2016.",
+        "fixed_from": "Al-Owais made his international debut against Japan in the 2018 FIFA World Cup Qualification.",
+        "fix_reason": "spot check (task 536): quote says 'debut', not 'international debut'"
       },
       {
         "type": "event",
@@ -175,7 +177,8 @@
       }
     ],
     "drafted_by": "qwen3.6-35b-a3b (agent07)",
-    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check",
+    "approved_by": "Opus spot check, task 536"
   },
   "team": "Saudi Arabia",
   "squad_number": 21

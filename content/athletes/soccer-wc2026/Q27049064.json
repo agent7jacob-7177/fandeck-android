@@ -2,7 +2,7 @@
   "id": "Q27049064",
   "name": "João Félix",
   "sport": "soccer",
-  "reviewed": false,
+  "reviewed": true,
   "description": "Portuguese footballer (born 1999)",
   "birth_date": "1999-11-10",
   "birth_place": "Viseu",
@@ -183,7 +183,7 @@
     "https://commons.wikimedia.org/wiki/File:Joao_Felix_Croatia_v_Portugal_2_July_2026-007.jpg"
   ],
   "review": {
-    "status": "checked",
+    "status": "approved",
     "flags": [
       "record_claim"
     ],
@@ -247,7 +247,8 @@
       }
     ],
     "drafted_by": "qwen3.6-35b-a3b (agent07)",
-    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check",
+    "approved_by": "Opus spot check, task 536"
   },
   "team": "Portugal",
   "squad_number": 11

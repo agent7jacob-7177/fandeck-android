@@ -2,7 +2,7 @@
   "id": "Q62629839",
   "name": "Ben Waine",
   "sport": "soccer",
-  "reviewed": false,
+  "reviewed": true,
   "description": "New Zealand association football player",
   "birth_date": "2001-06-11",
   "birth_place": "Wellington",
@@ -84,7 +84,7 @@
       "source_url": "https://en.wikipedia.org/wiki/Ben_Waine"
     },
     {
-      "text": "Waine scored eight goals to become Port Vale's joint top scorer in the 2025–26 season.",
+      "text": "Waine's eight goals made him his club's joint top scorer in the 2025–26 season.",
       "source_url": "https://en.wikipedia.org/wiki/Ben_Waine"
     }
   ],
@@ -92,7 +92,7 @@
     {
       "date": "2018-08-07",
       "kind": "debut",
-      "text": "Waine made his senior debut for Wellington Phoenix in an FFA Cup match against Bentleigh Greens.",
+      "text": "Waine made his senior debut in an FFA Cup match against Bentleigh Greens.",
       "source_url": "https://en.wikipedia.org/wiki/Ben_Waine"
     },
     {
@@ -124,7 +124,7 @@
     "https://commons.wikimedia.org/wiki/File:Ben_Waine.jpg"
   ],
   "review": {
-    "status": "checked",
+    "status": "approved",
     "flags": [
       "record_claim",
       "position_differs_from_list",
@@ -149,13 +149,17 @@
       },
       {
         "type": "fact",
-        "text": "Waine scored eight goals to become Port Vale's joint top scorer in the 2025–26 season.",
-        "quote": "His eight goals made him the club's joint top scorer in the 2025–26 season"
+        "text": "Waine's eight goals made him his club's joint top scorer in the 2025–26 season.",
+        "quote": "His eight goals made him the club's joint top scorer in the 2025–26 season",
+        "fixed_from": "Waine scored eight goals to become Port Vale's joint top scorer in the 2025–26 season.",
+        "fix_reason": "spot check (task 536): quote says 'the club'; teams list has no Port Vale spell"
       },
       {
         "type": "event",
-        "text": "Waine made his senior debut for Wellington Phoenix in an FFA Cup match against Bentleigh Greens.",
-        "quote": "On 7 August 2018, Waine made his debut for the senior side in their FFA Cup loss to Bentleigh Greens."
+        "text": "Waine made his senior debut in an FFA Cup match against Bentleigh Greens.",
+        "quote": "On 7 August 2018, Waine made his debut for the senior side in their FFA Cup loss to Bentleigh Greens.",
+        "fixed_from": "Waine made his senior debut for Wellington Phoenix in an FFA Cup match against Bentleigh Greens.",
+        "fix_reason": "spot check (task 536): teams list Wellington Phoenix spell starts 2019, quote does not name the club"
       },
       {
         "type": "event",
@@ -180,7 +184,8 @@
       }
     ],
     "drafted_by": "qwen3.6-35b-a3b (agent7)",
-    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check",
+    "approved_by": "Opus spot check, task 536"
   },
   "team": "New Zealand",
   "squad_number": 18

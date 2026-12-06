@@ -2,7 +2,7 @@
   "id": "Q368441",
   "name": "James Rodríguez",
   "sport": "soccer",
-  "reviewed": false,
+  "reviewed": true,
   "description": "Colombian association football player",
   "birth_date": "1991-07-12",
   "countries": [
@@ -247,16 +247,7 @@
       "year": "2014-11"
     }
   ],
-  "facts": [
-    {
-      "text": "Rodríguez won the FIFA World Cup Golden Boot in 2014.",
-      "source_url": "https://en.wikipedia.org/wiki/James_Rodr%C3%ADguez"
-    },
-    {
-      "text": "He is Colombia's record appearance holder with 131 caps.",
-      "source_url": "https://en.wikipedia.org/wiki/James_Rodr%C3%ADguez"
-    }
-  ],
+  "facts": [],
   "events": [
     {
       "date": "2009-02-07",
@@ -278,7 +269,7 @@
     "https://commons.wikimedia.org/wiki/File:James_al_natural_-_Series,_02.jpg"
   ],
   "review": {
-    "status": "checked",
+    "status": "approved",
     "flags": [
       "fewer_than_3_facts",
       "record_claim",
@@ -301,12 +292,16 @@
       {
         "type": "fact",
         "text": "Rodríguez won the FIFA World Cup Golden Boot in 2014.",
-        "quote": "in 2014, he won the tournament's Golden Boot"
+        "quote": "in 2014, he won the tournament's Golden Boot",
+        "rejected": true,
+        "reason": "spot check (task 536): quote says 'the tournament's Golden Boot'; World Cup not named"
       },
       {
         "type": "fact",
         "text": "He is Colombia's record appearance holder with 131 caps.",
-        "quote": "earning 131 caps and subsequently becoming the nation's record appearance holder"
+        "quote": "earning 131 caps and subsequently becoming the nation's record appearance holder",
+        "rejected": true,
+        "reason": "spot check (task 536): record appearance holder: no date in quote"
       },
       {
         "type": "fact",
@@ -348,7 +343,8 @@
       }
     ],
     "drafted_by": "qwen3.6-35b-a3b (agent07)",
-    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check",
+    "approved_by": "Opus spot check, task 536"
   },
   "team": "Colombia",
   "squad_number": 10

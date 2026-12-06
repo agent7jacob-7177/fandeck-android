@@ -2,7 +2,7 @@
   "id": "Q133105064",
   "name": "Lucas Herrington",
   "sport": "soccer",
-  "reviewed": false,
+  "reviewed": true,
   "description": "Australian soccer player",
   "birth_date": "2007-09-05",
   "birth_place": "Brisbane",
@@ -100,9 +100,9 @@
       "source_url": "https://en.wikipedia.org/wiki/Lucas_Herrington"
     },
     {
-      "date": "2026-06-18",
+      "date": "2026",
       "kind": "milestone",
-      "text": "Herrington became Australia's youngest ever World Cup starter in a group stage match against Paraguay.",
+      "text": "Herrington became Australia's youngest ever World Cup starter in the group stage match against Paraguay.",
       "source_url": "https://en.wikipedia.org/wiki/Lucas_Herrington"
     }
   ],
@@ -115,7 +115,7 @@
     "https://commons.wikimedia.org/wiki/File:Lucas_Herrington_Australia_v_USA_19_June_2026-98_(cropped).jpg"
   ],
   "review": {
-    "status": "checked",
+    "status": "approved",
     "flags": [
       "fewer_than_3_facts",
       "record_claim"
@@ -161,8 +161,10 @@
       },
       {
         "type": "event",
-        "text": "Herrington became Australia's youngest ever World Cup starter in a group stage match against Paraguay.",
-        "quote": "On 31 May 2026, Herrington was selected in the 26-man squad for the 2026 FIFA World Cup, and became Australia's youngest ever World Cup starter in the group stage match against Paraguay"
+        "text": "Herrington became Australia's youngest ever World Cup starter in the group stage match against Paraguay.",
+        "quote": "On 31 May 2026, Herrington was selected in the 26-man squad for the 2026 FIFA World Cup, and became Australia's youngest ever World Cup starter in the group stage match against Paraguay",
+        "fixed_from": "Herrington became Australia's youngest ever World Cup starter in a group stage match against Paraguay.",
+        "fix_reason": "spot check (task 536): quote gives no day/month for the Paraguay match; only 2026"
       },
       {
         "type": "event",
@@ -172,7 +174,8 @@
       }
     ],
     "drafted_by": "qwen3.6-35b-a3b (agent07)",
-    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check",
+    "approved_by": "Opus spot check, task 536"
   },
   "team": "Australia",
   "squad_number": 25

@@ -2,7 +2,7 @@
   "id": "Q2947963",
   "name": "Aziz Behich",
   "sport": "soccer",
-  "reviewed": false,
+  "reviewed": true,
   "description": "Australian soccer player",
   "birth_date": "1990-12-16",
   "birth_place": "Moonee Ponds",
@@ -196,12 +196,6 @@
       "source_url": "https://en.wikipedia.org/wiki/Aziz_Behich"
     },
     {
-      "date": "2018-08-31",
-      "kind": "other",
-      "text": "Behich signed for Eredivisie club PSV Eindhoven.",
-      "source_url": "https://en.wikipedia.org/wiki/Aziz_Behich"
-    },
-    {
       "date": "2023-08-06",
       "kind": "other",
       "text": "Behich signed a two-year deal for Melbourne City, marking his return after nine years overseas.",
@@ -217,7 +211,7 @@
     "https://commons.wikimedia.org/wiki/File:Aziz_Behich_Australia_v_USA_19_June_2026-22.jpg"
   ],
   "review": {
-    "status": "checked",
+    "status": "approved",
     "flags": [
       "record_claim"
     ],
@@ -271,7 +265,9 @@
       {
         "type": "event",
         "text": "Behich signed for Eredivisie club PSV Eindhoven.",
-        "quote": "On 31 August 2018, Behich signed for Eredivisie club PSV Eindhoven for four years"
+        "quote": "On 31 August 2018, Behich signed for Eredivisie club PSV Eindhoven for four years",
+        "rejected": true,
+        "reason": "spot check (task 536): same signing as fact 2 (which has more detail)"
       },
       {
         "type": "event",
@@ -280,7 +276,8 @@
       }
     ],
     "drafted_by": "qwen3.6-35b-a3b (agent7)",
-    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check",
+    "approved_by": "Opus spot check, task 536"
   },
   "team": "Australia",
   "squad_number": 16

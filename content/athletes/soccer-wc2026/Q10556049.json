@@ -2,7 +2,7 @@
   "id": "Q10556049",
   "name": "Jason Geria",
   "sport": "soccer",
-  "reviewed": false,
+  "reviewed": true,
   "description": "Australian association football player",
   "birth_date": "1993-05-10",
   "birth_place": "Canberra",
@@ -85,11 +85,7 @@
   "awards": [],
   "facts": [
     {
-      "text": "Jason Geria is the third most capped player in Melbourne Victory's history with 224 appearances.",
-      "source_url": "https://en.wikipedia.org/wiki/Jason_Geria"
-    },
-    {
-      "text": "Jason Geria scored his first senior goal for Melbourne Victory against Hume City in the 2015 FFA Cup Semi Final.",
+      "text": "Geria scored his first senior club goal against Hume City in the 2015 FFA Cup Semi Final.",
       "source_url": "https://en.wikipedia.org/wiki/Jason_Geria"
     }
   ],
@@ -128,7 +124,7 @@
     "https://commons.wikimedia.org/wiki/File:Jason_Geria_Australia_v_USA_19_June_2026-80.jpg"
   ],
   "review": {
-    "status": "checked",
+    "status": "approved",
     "flags": [
       "no_club_stats",
       "fewer_than_3_facts",
@@ -139,7 +135,9 @@
       {
         "type": "fact",
         "text": "Jason Geria is the third most capped player in Melbourne Victory's history with 224 appearances.",
-        "quote": "Geria is Melbourne Victory's third most capped player, with 224 appearances in all competitions."
+        "quote": "Geria is Melbourne Victory's third most capped player, with 224 appearances in all competitions.",
+        "rejected": true,
+        "reason": "spot check (task 536): 'is the third most capped' with no date"
       },
       {
         "type": "fact",
@@ -149,8 +147,10 @@
       },
       {
         "type": "fact",
-        "text": "Jason Geria scored his first senior goal for Melbourne Victory against Hume City in the 2015 FFA Cup Semi Final.",
-        "quote": "it took him almost three years to score his first senior goal for the club, against Hume City in the 2015 FFA Cup Semi Final on 28 October 2015."
+        "text": "Geria scored his first senior club goal against Hume City in the 2015 FFA Cup Semi Final.",
+        "quote": "it took him almost three years to score his first senior goal for the club, against Hume City in the 2015 FFA Cup Semi Final on 28 October 2015.",
+        "fixed_from": "Jason Geria scored his first senior goal for Melbourne Victory against Hume City in the 2015 FFA Cup Semi Final.",
+        "fix_reason": "spot check (task 536): quote says 'the club'; teams list has no dates to anchor Melbourne Victory"
       },
       {
         "type": "event",
@@ -181,7 +181,8 @@
       }
     ],
     "drafted_by": "qwen3.6-35b-a3b (agent07)",
-    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check",
+    "approved_by": "Opus spot check, task 536"
   },
   "team": "Australia",
   "squad_number": 6

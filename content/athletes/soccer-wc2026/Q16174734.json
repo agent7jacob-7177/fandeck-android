@@ -2,7 +2,7 @@
   "id": "Q16174734",
   "name": "Lee Kang-in",
   "sport": "soccer",
-  "reviewed": false,
+  "reviewed": true,
   "description": "South Korean association football player (born 2001)",
   "birth_date": "2001-02-19",
   "birth_place": "Incheon",
@@ -159,7 +159,7 @@
       "source_url": "https://en.wikipedia.org/wiki/Lee_Kang-in"
     },
     {
-      "text": "He is the first Asian player in global professional football history to win multiple UEFA Champions League titles.",
+      "text": "Lee became the first Asian player in global professional football history to win multiple UEFA Champions League titles.",
       "source_url": "https://en.wikipedia.org/wiki/Lee_Kang-in"
     },
     {
@@ -171,7 +171,7 @@
     {
       "date": "2018-10-30",
       "kind": "debut",
-      "text": "Lee made his first team debut for Valencia in a 2–1 win over Ebro in the Copa del Rey.",
+      "text": "Lee made his first team debut in a 2–1 win over Ebro in the Copa del Rey.",
       "source_url": "https://en.wikipedia.org/wiki/Lee_Kang-in"
     },
     {
@@ -197,7 +197,7 @@
     "https://commons.wikimedia.org/wiki/File:Lee_Kang-in_-_2022_(52551771501)_(cropped).jpg"
   ],
   "review": {
-    "status": "checked",
+    "status": "approved",
     "flags": [
       "record_claim"
     ],
@@ -221,8 +221,10 @@
       },
       {
         "type": "fact",
-        "text": "He is the first Asian player in global professional football history to win multiple UEFA Champions League titles.",
-        "quote": "This made Lee the first Asian, in global, professional football history to ever win multiple UEFA Champions League titles."
+        "text": "Lee became the first Asian player in global professional football history to win multiple UEFA Champions League titles.",
+        "quote": "This made Lee the first Asian, in global, professional football history to ever win multiple UEFA Champions League titles.",
+        "fixed_from": "He is the first Asian player in global professional football history to win multiple UEFA Champions League titles.",
+        "fix_reason": "spot check (task 536): quote is past ('This made Lee the first')"
       },
       {
         "type": "fact",
@@ -231,8 +233,10 @@
       },
       {
         "type": "event",
-        "text": "Lee made his first team debut for Valencia in a 2–1 win over Ebro in the Copa del Rey.",
-        "quote": "Lee made his first team debut on 30 October 2018, starting and playing 83 minutes in a 2–1 win over Ebro in the Copa del Rey"
+        "text": "Lee made his first team debut in a 2–1 win over Ebro in the Copa del Rey.",
+        "quote": "Lee made his first team debut on 30 October 2018, starting and playing 83 minutes in a 2–1 win over Ebro in the Copa del Rey",
+        "fixed_from": "Lee made his first team debut for Valencia in a 2–1 win over Ebro in the Copa del Rey.",
+        "fix_reason": "spot check (task 536): quote does not name the club; Mestalla and Valencia spells ambiguous at that date"
       },
       {
         "type": "event",
@@ -260,7 +264,8 @@
       }
     ],
     "drafted_by": "qwen3.6-35b-a3b (agent07)",
-    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check",
+    "approved_by": "Opus spot check, task 536"
   },
   "team": "South Korea",
   "squad_number": 19

@@ -2,7 +2,7 @@
   "id": "Q28101965",
   "name": "Yoane Wissa",
   "sport": "soccer",
-  "reviewed": false,
+  "reviewed": true,
   "description": "Congolese-French footballer (born 1996)",
   "birth_date": "1996-09-03",
   "birth_place": "Épinay-sous-Sénart",
@@ -115,15 +115,11 @@
   "awards": [],
   "facts": [
     {
-      "text": "Wissa represented the DR Congo national team.",
-      "source_url": "https://en.wikipedia.org/wiki/Yoane_Wissa"
-    },
-    {
       "text": "Wissa won the Ligue 2 championship with Lorient in the 2019–20 season.",
       "source_url": "https://en.wikipedia.org/wiki/Yoane_Wissa"
     },
     {
-      "text": "Wissa became Brentford's record Premier League goalscorer with 37 goals.",
+      "text": "On 14 January 2025, Wissa scored his 37th Premier League goal, making him Brentford's record Premier League goalscorer at the time.",
       "source_url": "https://en.wikipedia.org/wiki/Yoane_Wissa"
     },
     {
@@ -131,14 +127,7 @@
       "source_url": "https://en.wikipedia.org/wiki/Yoane_Wissa"
     }
   ],
-  "events": [
-    {
-      "date": "2015",
-      "kind": "debut",
-      "text": "Wissa broke into the Châteauroux first team during the 2015–16 Championnat National season.",
-      "source_url": "https://en.wikipedia.org/wiki/Yoane_Wissa"
-    }
-  ],
+  "events": [],
   "links": {
     "wikipedia": "https://en.wikipedia.org/wiki/Yoane_Wissa",
     "instagram": "yowissa"
@@ -149,7 +138,7 @@
     "https://commons.wikimedia.org/wiki/File:CAN_2023RD_Congo_2-1_Guin%C3%A9e_9939_(cropped).jpg"
   ],
   "review": {
-    "status": "checked",
+    "status": "approved",
     "flags": [
       "record_claim"
     ],
@@ -164,7 +153,9 @@
       {
         "type": "fact",
         "text": "Wissa represented the DR Congo national team.",
-        "quote": "he represents the DR Congo national team"
+        "quote": "he represents the DR Congo national team",
+        "rejected": true,
+        "reason": "spot check (task 536): says nothing beyond the intro"
       },
       {
         "type": "fact",
@@ -173,8 +164,10 @@
       },
       {
         "type": "fact",
-        "text": "Wissa became Brentford's record Premier League goalscorer with 37 goals.",
-        "quote": "Wissa's 37th Premier League goal, scored in a 2–2 draw with Manchester City on 14 January 2025, made him the club's record Premier League goalscorer"
+        "text": "On 14 January 2025, Wissa scored his 37th Premier League goal, making him Brentford's record Premier League goalscorer at the time.",
+        "quote": "Wissa's 37th Premier League goal, scored in a 2–2 draw with Manchester City on 14 January 2025, made him the club's record Premier League goalscorer",
+        "fixed_from": "Wissa became Brentford's record Premier League goalscorer with 37 goals.",
+        "fix_reason": "spot check (task 536): club record must carry the quote's date"
       },
       {
         "type": "fact",
@@ -184,7 +177,9 @@
       {
         "type": "event",
         "text": "Wissa broke into the Châteauroux first team during the 2015–16 Championnat National season.",
-        "quote": "Wissa began his senior career as a forward with Châteauroux and progressed through the reserve team to break into the first team during the 2015–16 Championnat National season"
+        "quote": "Wissa began his senior career as a forward with Châteauroux and progressed through the reserve team to break into the first team during the 2015–16 Championnat National season",
+        "rejected": true,
+        "reason": "spot check (task 536): quote gives only the 2015–16 season; wording does not place it in 2015"
       },
       {
         "type": "event",
@@ -213,7 +208,8 @@
       }
     ],
     "drafted_by": "qwen3.6-35b-a3b (agent7)",
-    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check",
+    "approved_by": "Opus spot check, task 536"
   },
   "team": "DR Congo",
   "squad_number": 20

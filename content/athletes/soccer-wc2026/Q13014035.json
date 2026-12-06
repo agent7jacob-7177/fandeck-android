@@ -2,7 +2,7 @@
   "id": "Q13014035",
   "name": "Jordan Pickford",
   "sport": "soccer",
-  "reviewed": false,
+  "reviewed": true,
   "description": "English footballer (born 1994)",
   "birth_date": "1994-03-07",
   "birth_place": "Washington",
@@ -212,10 +212,6 @@
       "source_url": "https://en.wikipedia.org/wiki/Jordan_Pickford"
     },
     {
-      "text": "Pickford made his England senior team debut in November 2017 against Germany.",
-      "source_url": "https://en.wikipedia.org/wiki/Jordan_Pickford"
-    },
-    {
       "text": "In 2011, Pickford represented England at the FIFA U-17 World Cup.",
       "source_url": "https://en.wikipedia.org/wiki/Jordan_Pickford"
     }
@@ -236,12 +232,12 @@
     {
       "date": "2017-11-10",
       "kind": "debut",
-      "text": "Pickford started as England drew 0–0 with Germany at Wembley Stadium.",
+      "text": "Pickford made his England debut in a friendly, starting as England drew 0–0 with Germany at Wembley Stadium.",
       "source_url": "https://en.wikipedia.org/wiki/Jordan_Pickford"
     },
     {
       "date": "2026-09-12",
-      "kind": "record",
+      "kind": "milestone",
       "text": "Pickford kept his 100th Premier League clean sheet against Tottenham Hotspur.",
       "source_url": "https://en.wikipedia.org/wiki/Jordan_Pickford"
     }
@@ -257,7 +253,7 @@
     "https://commons.wikimedia.org/wiki/File:Jordan_Pickford_England_v_Ghana_23_June_2026-049.jpg"
   ],
   "review": {
-    "status": "checked",
+    "status": "approved",
     "flags": [],
     "evidence": [
       {
@@ -268,7 +264,9 @@
       {
         "type": "fact",
         "text": "Pickford made his England senior team debut in November 2017 against Germany.",
-        "quote": "He made his debut for the full England national team in November 2017 in a friendly against Germany."
+        "quote": "He made his debut for the full England national team in November 2017 in a friendly against Germany.",
+        "rejected": true,
+        "reason": "spot check (task 536): same England debut as event 2, which is dated to the day"
       },
       {
         "type": "fact",
@@ -293,8 +291,10 @@
       },
       {
         "type": "event",
-        "text": "Pickford started as England drew 0–0 with Germany at Wembley Stadium.",
-        "quote": "Pickford made his debut in a friendly on 10 November 2017, starting as England drew 0–0 with Germany at Wembley Stadium."
+        "text": "Pickford made his England debut in a friendly, starting as England drew 0–0 with Germany at Wembley Stadium.",
+        "quote": "Pickford made his debut in a friendly on 10 November 2017, starting as England drew 0–0 with Germany at Wembley Stadium.",
+        "fixed_from": "Pickford started as England drew 0–0 with Germany at Wembley Stadium.",
+        "fix_reason": "spot check (task 536): text did not say it was his debut"
       },
       {
         "type": "event",
@@ -305,11 +305,14 @@
       {
         "type": "event",
         "text": "Pickford kept his 100th Premier League clean sheet against Tottenham Hotspur.",
-        "quote": "On 12 September 2026, Pickford kept his 100th Premier League clean sheet in a 0–0 draw against Tottenham Hotspur at Tottenham Hotspur Stadium, becoming the fifth English goalkeeper to reach this milestone."
+        "quote": "On 12 September 2026, Pickford kept his 100th Premier League clean sheet in a 0–0 draw against Tottenham Hotspur at Tottenham Hotspur Stadium, becoming the fifth English goalkeeper to reach this milestone.",
+        "fixed_from": "Pickford kept his 100th Premier League clean sheet against Tottenham Hotspur.",
+        "fix_reason": "spot check (task 536): 100th clean sheet is a milestone, not a record"
       }
     ],
     "drafted_by": "qwen3.6-35b-a3b (agent7)",
-    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check",
+    "approved_by": "Opus spot check, task 536"
   },
   "team": "England",
   "squad_number": 1

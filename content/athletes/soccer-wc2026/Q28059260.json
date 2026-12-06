@@ -2,7 +2,7 @@
   "id": "Q28059260",
   "name": "Dean Henderson",
   "sport": "soccer",
-  "reviewed": false,
+  "reviewed": true,
   "description": "English association football player (born 1997)",
   "birth_date": "1997-03-12",
   "birth_place": "Whitehaven",
@@ -219,7 +219,7 @@
     "https://commons.wikimedia.org/wiki/File:Dean_Henderson_England_v_Panama_27_June_26-039.jpg"
   ],
   "review": {
-    "status": "checked",
+    "status": "approved",
     "flags": [
       "record_claim"
     ],
@@ -281,7 +281,8 @@
       }
     ],
     "drafted_by": "qwen3.6-35b-a3b (agent07)",
-    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check",
+    "approved_by": "Opus spot check, task 536"
   },
   "team": "England",
   "squad_number": 13

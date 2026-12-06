@@ -2,7 +2,7 @@
   "id": "Q18062338",
   "name": "Munir Mohand Mohamedi",
   "sport": "soccer",
-  "reviewed": false,
+  "reviewed": true,
   "description": "Moroccan footballer",
   "birth_date": "1989-05-10",
   "birth_place": "Melilla",
@@ -142,10 +142,6 @@
       "source_url": "https://en.wikipedia.org/wiki/Munir_Mohamedi"
     },
     {
-      "text": "Munir won a bronze medal at the 2024 Olympic Games.",
-      "source_url": "https://en.wikipedia.org/wiki/Munir_Mohamedi"
-    },
-    {
       "text": "Munir received the Ricardo Zamora Trophy for the 2019–20 Segunda División season.",
       "source_url": "https://en.wikipedia.org/wiki/Munir_Mohamedi"
     }
@@ -154,13 +150,13 @@
     {
       "date": "2015-03",
       "kind": "debut",
-      "text": "Munir made his international debut for Morocco in a friendly against Uruguay.",
+      "text": "Munir made his debut by starting in a 1–0 friendly loss to Uruguay.",
       "source_url": "https://en.wikipedia.org/wiki/Munir_Mohamedi"
     },
     {
       "date": "2024",
       "kind": "milestone",
-      "text": "Munir won the Olympic bronze medal with Morocco at the Paris Games.",
+      "text": "Munir won the bronze medal at the 2024 Summer Olympics in Paris, playing all the minutes as an overage player.",
       "source_url": "https://en.wikipedia.org/wiki/Munir_Mohamedi"
     }
   ],
@@ -174,7 +170,7 @@
     "https://commons.wikimedia.org/wiki/File:Munir_El_Kajoui_Morocco_v_Norway_7_June_2026-10_(cropped).jpg"
   ],
   "review": {
-    "status": "checked",
+    "status": "approved",
     "flags": [
       "name_differs"
     ],
@@ -200,7 +196,9 @@
       {
         "type": "fact",
         "text": "Munir won a bronze medal at the 2024 Olympic Games.",
-        "quote": "He also won a bronze medal at the Olympic Games in 2024."
+        "quote": "He also won a bronze medal at the Olympic Games in 2024.",
+        "rejected": true,
+        "reason": "spot check (task 536): Olympic bronze repeated in event 1"
       },
       {
         "type": "fact",
@@ -227,17 +225,22 @@
       },
       {
         "type": "event",
-        "text": "Munir made his international debut for Morocco in a friendly against Uruguay.",
-        "quote": "On 9 March 2015, he was called up by manager Ezzaki Badou for a friendly against Uruguay to be held late in the month, and made his debut by starting in the 1–0 loss."
+        "text": "Munir made his debut by starting in a 1–0 friendly loss to Uruguay.",
+        "quote": "On 9 March 2015, he was called up by manager Ezzaki Badou for a friendly against Uruguay to be held late in the month, and made his debut by starting in the 1–0 loss.",
+        "fixed_from": "Munir made his international debut for Morocco in a friendly against Uruguay.",
+        "fix_reason": "spot check (task 536): quote does not say Morocco or 'international' (only a call-up by manager Ezzaki Badou)"
       },
       {
         "type": "event",
-        "text": "Munir won the Olympic bronze medal with Morocco at the Paris Games.",
-        "quote": "He also made the squad for the 2024 Summer Olympics in Paris as an overage player, playing all the minutes and winning the bronze medal."
+        "text": "Munir won the bronze medal at the 2024 Summer Olympics in Paris, playing all the minutes as an overage player.",
+        "quote": "He also made the squad for the 2024 Summer Olympics in Paris as an overage player, playing all the minutes and winning the bronze medal.",
+        "fixed_from": "Munir won the Olympic bronze medal with Morocco at the Paris Games.",
+        "fix_reason": "spot check (task 536): quote does not say 'with Morocco'"
       }
     ],
     "drafted_by": "qwen3.6-35b-a3b (agent07)",
-    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check",
+    "approved_by": "Opus spot check, task 536"
   },
   "team": "Morocco",
   "squad_number": 12

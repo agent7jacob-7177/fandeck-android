@@ -2,7 +2,7 @@
   "id": "Q117848823",
   "name": "Kojo Oppong",
   "sport": "soccer",
-  "reviewed": false,
+  "reviewed": true,
   "description": "Ghanaian association football player",
   "birth_date": "2004-06-04",
   "birth_place": "Accra",
@@ -69,7 +69,7 @@
     {
       "date": "2023-08-19",
       "kind": "debut",
-      "text": "He made his debut as a starter for Sundsvall in a 2-0 loss against Skövde.",
+      "text": "He made his debut as a starter in a 2–0 loss against Skövde.",
       "source_url": "https://en.wikipedia.org/wiki/Kojo_Peprah_Oppong"
     },
     {
@@ -87,7 +87,7 @@
     {
       "date": "2026-09-20",
       "kind": "debut",
-      "text": "He made his debut for Fenerbahçe as a substitute against Eyüpspor in an 8-0 victory.",
+      "text": "He made his debut as a substitute against Eyüpspor in an 8–0 Süper Lig victory.",
       "source_url": "https://en.wikipedia.org/wiki/Kojo_Peprah_Oppong"
     }
   ],
@@ -100,7 +100,7 @@
     "https://commons.wikimedia.org/wiki/File:Kojo_Peprah_Oppong_England_v_Ghana_23_June_2026-111.jpg"
   ],
   "review": {
-    "status": "checked",
+    "status": "approved",
     "flags": [
       "no_club_stats",
       "fewer_than_3_facts",
@@ -138,8 +138,10 @@
       },
       {
         "type": "event",
-        "text": "He made his debut as a starter for Sundsvall in a 2-0 loss against Skövde.",
-        "quote": "On 19 August 2023, he made his debut as a starter in 2-0 lost against Skövde."
+        "text": "He made his debut as a starter in a 2–0 loss against Skövde.",
+        "quote": "On 19 August 2023, he made his debut as a starter in 2-0 lost against Skövde.",
+        "fixed_from": "He made his debut as a starter for Sundsvall in a 2-0 loss against Skövde.",
+        "fix_reason": "spot check (task 536): quote does not name Sundsvall; teams list undated"
       },
       {
         "type": "event",
@@ -153,12 +155,15 @@
       },
       {
         "type": "event",
-        "text": "He made his debut for Fenerbahçe as a substitute against Eyüpspor in an 8-0 victory.",
-        "quote": "On 20 September 2026, he made his debut as a substitute against Eyüpspor in a 8-0 Süper Lig victory."
+        "text": "He made his debut as a substitute against Eyüpspor in an 8–0 Süper Lig victory.",
+        "quote": "On 20 September 2026, he made his debut as a substitute against Eyüpspor in a 8-0 Süper Lig victory.",
+        "fixed_from": "He made his debut for Fenerbahçe as a substitute against Eyüpspor in an 8-0 victory.",
+        "fix_reason": "spot check (task 536): quote does not name Fenerbahçe; not in teams list"
       }
     ],
     "drafted_by": "qwen3.6-35b-a3b (agent7)",
-    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check",
+    "approved_by": "Opus spot check, task 536"
   },
   "team": "Ghana",
   "squad_number": 21

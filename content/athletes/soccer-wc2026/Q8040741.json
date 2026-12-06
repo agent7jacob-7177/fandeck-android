@@ -2,7 +2,7 @@
   "id": "Q8040741",
   "name": "Weverton",
   "sport": "soccer",
-  "reviewed": false,
+  "reviewed": true,
   "description": "Brazilian footballer (born 1987)",
   "birth_date": "1987-12-13",
   "birth_place": "Rio Branco",
@@ -129,13 +129,13 @@
       "source_url": "https://en.wikipedia.org/wiki/Weverton_(footballer,_born_1987)"
     },
     {
-      "text": "He became the Palmeiras player with the most victories in the Copa Libertadores competition with 28 wins.",
+      "text": "In August 2021, Weverton overtook Marcos as the Palmeiras player with the most victories in the Copa Libertadores, with 28 wins.",
       "source_url": "https://en.wikipedia.org/wiki/Weverton_(footballer,_born_1987)"
     }
   ],
   "events": [
     {
-      "date": "2016-08",
+      "date": "2016",
       "kind": "milestone",
       "text": "Weverton won the gold medal at the 2016 Rio Olympics.",
       "source_url": "https://en.wikipedia.org/wiki/Weverton_(footballer,_born_1987)"
@@ -162,7 +162,7 @@
     "https://commons.wikimedia.org/wiki/File:Weverton_Brazil_V_Morocco_13_June_2026-67_(cropped).jpg"
   ],
   "review": {
-    "status": "checked",
+    "status": "approved",
     "flags": [
       "fewer_than_3_facts",
       "record_claim",
@@ -189,8 +189,10 @@
       },
       {
         "type": "fact",
-        "text": "He became the Palmeiras player with the most victories in the Copa Libertadores competition with 28 wins.",
-        "quote": "In August 2021, after winning against São Paulo in the quarterfinals of Copa Libertadores, Weverton overcame Marcos as the Palmeiras player with the most victories in the competition, with a total of 28 wins."
+        "text": "In August 2021, Weverton overtook Marcos as the Palmeiras player with the most victories in the Copa Libertadores, with 28 wins.",
+        "quote": "In August 2021, after winning against São Paulo in the quarterfinals of Copa Libertadores, Weverton overcame Marcos as the Palmeiras player with the most victories in the competition, with a total of 28 wins.",
+        "fixed_from": "He became the Palmeiras player with the most victories in the Copa Libertadores competition with 28 wins.",
+        "fix_reason": "spot check (task 536): most-victories record must carry the quote's date"
       },
       {
         "type": "event",
@@ -209,7 +211,9 @@
       {
         "type": "event",
         "text": "Weverton won the gold medal at the 2016 Rio Olympics.",
-        "quote": "After winning gold medal at the 2016 Rio Olympics, Weverton was called up by coach Tite to qualification matches against Ecuador and Colombia."
+        "quote": "After winning gold medal at the 2016 Rio Olympics, Weverton was called up by coach Tite to qualification matches against Ecuador and Colombia.",
+        "fixed_from": "Weverton won the gold medal at the 2016 Rio Olympics.",
+        "fix_reason": "spot check (task 536): quote gives only the year 2016"
       },
       {
         "type": "event",
@@ -223,7 +227,8 @@
       }
     ],
     "drafted_by": "qwen3.6-35b-a3b (agent7)",
-    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check",
+    "approved_by": "Opus spot check, task 536"
   },
   "team": "Brazil",
   "squad_number": 12

@@ -2,7 +2,7 @@
   "id": "Q109548002",
   "name": "Aria Yousefi",
   "sport": "soccer",
-  "reviewed": false,
+  "reviewed": true,
   "description": "Iranian footballer",
   "birth_date": "2002-04-22",
   "birth_place": "Mahshahr",
@@ -47,15 +47,9 @@
       "source_url": "https://en.wikipedia.org/wiki/Arya_Yousefi"
     },
     {
-      "date": "2024",
+      "date": "2024-01",
       "kind": "milestone",
-      "text": "Yousefi was included in the final squad for the 2023 AFC Asian Cup.",
-      "source_url": "https://en.wikipedia.org/wiki/Arya_Yousefi"
-    },
-    {
-      "date": "2025-09-08",
-      "kind": "record",
-      "text": "Yousefi received his first international red card in a CAFA Nations Cup match against Uzbekistan.",
+      "text": "Yousefi was in Iran's final squad for the 2023 AFC Asian Cup in Qatar in January 2024.",
       "source_url": "https://en.wikipedia.org/wiki/Arya_Yousefi"
     },
     {
@@ -74,7 +68,7 @@
     "https://commons.wikimedia.org/wiki/File:YousefiCropped.jpg"
   ],
   "review": {
-    "status": "checked",
+    "status": "approved",
     "flags": [
       "no_teams",
       "fewer_than_3_facts",
@@ -119,13 +113,17 @@
       },
       {
         "type": "event",
-        "text": "Yousefi was included in the final squad for the 2023 AFC Asian Cup.",
-        "quote": "He was included in the final squad in the Iranian senior team to compete for the 2023 AFC Asian Cup in Qatar in January 2024."
+        "text": "Yousefi was in Iran's final squad for the 2023 AFC Asian Cup in Qatar in January 2024.",
+        "quote": "He was included in the final squad in the Iranian senior team to compete for the 2023 AFC Asian Cup in Qatar in January 2024.",
+        "fixed_from": "Yousefi was included in the final squad for the 2023 AFC Asian Cup.",
+        "fix_reason": "spot check (task 536): quote does not date the squad selection; it dates the tournament (January 2024)"
       },
       {
         "type": "event",
         "text": "Yousefi received his first international red card in a CAFA Nations Cup match against Uzbekistan.",
-        "quote": "On the 8th of September 2025, in a CAFA Nations Cup match against Uzbekistan, Yousefi obtained a red card and was sent off. It was the first red card of his international career."
+        "quote": "On the 8th of September 2025, in a CAFA Nations Cup match against Uzbekistan, Yousefi obtained a red card and was sent off. It was the first red card of his international career.",
+        "rejected": true,
+        "reason": "spot check (task 536): a sending-off is a disciplinary incident, not a celebratory item; kind 'record' also wrong"
       },
       {
         "type": "event",
@@ -134,7 +132,8 @@
       }
     ],
     "drafted_by": "qwen3.6-35b-a3b (agent7)",
-    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check",
+    "approved_by": "Opus spot check, task 536"
   },
   "team": "Iran",
   "squad_number": 17

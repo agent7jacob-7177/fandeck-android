@@ -2,7 +2,7 @@
   "id": "Q53280628",
   "name": "Ozan Kabak",
   "sport": "soccer",
-  "reviewed": false,
+  "reviewed": true,
   "description": "Turkish association football player (born 2000)",
   "birth_date": "2000-03-25",
   "birth_place": "Çankaya",
@@ -184,11 +184,11 @@
   "awards": [],
   "facts": [
     {
-      "text": "Ozan Kabak made his professional debut for Galatasaray on 12 May 2018, becoming the first footballer born in the 2000s to play in the Süper Lig.",
+      "text": "Ozan Kabak became the first footballer born in the 2000s to play in the Süper Lig.",
       "source_url": "https://en.wikipedia.org/wiki/Ozan_Kabak"
     },
     {
-      "text": "Kabak became the first Turkish player to appear for an English club in the UEFA Champions League during his loan at Liverpool.",
+      "text": "Kabak became the first Turkish player to appear for an English club in the UEFA Champions League, in a 2–0 away win over RB Leipzig.",
       "source_url": "https://en.wikipedia.org/wiki/Ozan_Kabak"
     }
   ],
@@ -216,7 +216,7 @@
     "https://commons.wikimedia.org/wiki/File:Ozan_kabak.jpg"
   ],
   "review": {
-    "status": "checked",
+    "status": "approved",
     "flags": [
       "fewer_than_3_facts",
       "record_claim"
@@ -224,8 +224,10 @@
     "evidence": [
       {
         "type": "fact",
-        "text": "Ozan Kabak made his professional debut for Galatasaray on 12 May 2018, becoming the first footballer born in the 2000s to play in the Süper Lig.",
-        "quote": "Ozan made his professional debut for Galatasaray in a 2–0 Süper Lig win over Yeni Malatyaspor on 12 May 2018. This made him the first footballer born in the 2000s to play in the Süper Lig."
+        "text": "Ozan Kabak became the first footballer born in the 2000s to play in the Süper Lig.",
+        "quote": "Ozan made his professional debut for Galatasaray in a 2–0 Süper Lig win over Yeni Malatyaspor on 12 May 2018. This made him the first footballer born in the 2000s to play in the Süper Lig.",
+        "fixed_from": "Ozan Kabak made his professional debut for Galatasaray on 12 May 2018, becoming the first footballer born in the 2000s to play in the Süper Lig.",
+        "fix_reason": "spot check (task 536): debut details duplicate event 0; keep only the record"
       },
       {
         "type": "fact",
@@ -241,8 +243,10 @@
       },
       {
         "type": "fact",
-        "text": "Kabak became the first Turkish player to appear for an English club in the UEFA Champions League during his loan at Liverpool.",
-        "quote": "On 16 February, he played in a 2–0 away win over RB Leipzig in the 2020–21 UEFA Champions League, becoming the first Turkish player to appear for an English club in the competition."
+        "text": "Kabak became the first Turkish player to appear for an English club in the UEFA Champions League, in a 2–0 away win over RB Leipzig.",
+        "quote": "On 16 February, he played in a 2–0 away win over RB Leipzig in the 2020–21 UEFA Champions League, becoming the first Turkish player to appear for an English club in the competition.",
+        "fixed_from": "Kabak became the first Turkish player to appear for an English club in the UEFA Champions League during his loan at Liverpool.",
+        "fix_reason": "spot check (task 536): quote does not mention a loan or name the club"
       },
       {
         "type": "event",
@@ -275,7 +279,8 @@
       }
     ],
     "drafted_by": "qwen3.6-35b-a3b (agent07)",
-    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check",
+    "approved_by": "Opus spot check, task 536"
   },
   "team": "Turkey",
   "squad_number": 15

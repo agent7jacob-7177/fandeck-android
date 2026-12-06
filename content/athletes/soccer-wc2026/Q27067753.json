@@ -2,7 +2,7 @@
   "id": "Q27067753",
   "name": "Takefusa Kubo",
   "sport": "soccer",
-  "reviewed": false,
+  "reviewed": true,
   "description": "Japanese association football player",
   "birth_date": "2001-06-04",
   "birth_place": "Kawasaki",
@@ -136,10 +136,6 @@
   "awards": [],
   "facts": [
     {
-      "text": "Kubo became the youngest player to score in the J.League at 15 years, ten months.",
-      "source_url": "https://en.wikipedia.org/wiki/Takefusa_Kubo"
-    },
-    {
       "text": "Kubo joined Real Sociedad on a permanent deal on 19 July 2022.",
       "source_url": "https://en.wikipedia.org/wiki/Takefusa_Kubo"
     }
@@ -168,7 +164,7 @@
     "https://commons.wikimedia.org/wiki/File:Takefusa_Kubo.jpg"
   ],
   "review": {
-    "status": "checked",
+    "status": "approved",
     "flags": [
       "fewer_than_3_facts",
       "record_claim"
@@ -184,7 +180,9 @@
       {
         "type": "fact",
         "text": "Kubo became the youngest player to score in the J.League at 15 years, ten months.",
-        "quote": "Kubo became the youngest player to score in the J.League at 15 years, ten months"
+        "quote": "Kubo became the youngest player to score in the J.League at 15 years, ten months",
+        "rejected": true,
+        "reason": "spot check (task 536): duplicates event 0 (dated version of the same record)"
       },
       {
         "type": "fact",
@@ -234,7 +232,8 @@
       }
     ],
     "drafted_by": "qwen3.6-35b-a3b (agent07)",
-    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check",
+    "approved_by": "Opus spot check, task 536"
   },
   "team": "Japan",
   "squad_number": 8

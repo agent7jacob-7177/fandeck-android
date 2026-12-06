@@ -2,7 +2,7 @@
   "id": "Q47544166",
   "name": "Liberato Cacace",
   "sport": "soccer",
-  "reviewed": false,
+  "reviewed": true,
   "description": "New Zealand association football player",
   "birth_date": "2000-09-27",
   "birth_place": "Wellington",
@@ -37,15 +37,11 @@
   "awards": [],
   "facts": [
     {
-      "text": "Cacace became the youngest player in Wellington Phoenix history to reach 50 appearances.",
+      "text": "On 9 March 2019, Cacace scored his maiden A-League goal at 18 years and 163 days, becoming the club's youngest ever goalscorer.",
       "source_url": "https://en.wikipedia.org/wiki/Liberato_Cacace"
     },
     {
-      "text": "Cacace scored his maiden A-League goal at the age of 18 years and 163 days, making him the club's youngest ever goalscorer.",
-      "source_url": "https://en.wikipedia.org/wiki/Liberato_Cacace"
-    },
-    {
-      "text": "Cacace made 76 Serie A appearances and scored 2 goals during his time at Empoli.",
+      "text": "Across four seasons, Cacace made 76 Serie A appearances and scored 2 goals.",
       "source_url": "https://en.wikipedia.org/wiki/Liberato_Cacace"
     },
     {
@@ -63,7 +59,7 @@
     {
       "date": "2022-06-17",
       "kind": "other",
-      "text": "Empoli purchased the rights to Cacace after fulfilling conditional obligations from his loan.",
+      "text": "Empoli purchased the rights to Cacace after the conditions were fulfilled.",
       "source_url": "https://en.wikipedia.org/wiki/Liberato_Cacace"
     },
     {
@@ -89,7 +85,7 @@
     "https://commons.wikimedia.org/wiki/File:Liberato_Cacace_30082025_(1).jpg"
   ],
   "review": {
-    "status": "checked",
+    "status": "approved",
     "flags": [
       "no_club_stats",
       "record_claim",
@@ -107,17 +103,23 @@
       {
         "type": "fact",
         "text": "Cacace became the youngest player in Wellington Phoenix history to reach 50 appearances.",
-        "quote": "Cacace played his 50th game for Wellington Phoenix against Central Coast Mariners, the youngest player in the club's history to do so."
+        "quote": "Cacace played his 50th game for Wellington Phoenix against Central Coast Mariners, the youngest player in the club's history to do so.",
+        "rejected": true,
+        "reason": "spot check (task 536): club youngest-to-50 record with no date"
       },
       {
         "type": "fact",
-        "text": "Cacace scored his maiden A-League goal at the age of 18 years and 163 days, making him the club's youngest ever goalscorer.",
-        "quote": "Cacace scored his maiden A-League goal against Central Coast Mariners in an 8–2 victory on 9 March 2019, becoming the club's youngest ever goalscorer at 18 years and 163 days."
+        "text": "On 9 March 2019, Cacace scored his maiden A-League goal at 18 years and 163 days, becoming the club's youngest ever goalscorer.",
+        "quote": "Cacace scored his maiden A-League goal against Central Coast Mariners in an 8–2 victory on 9 March 2019, becoming the club's youngest ever goalscorer at 18 years and 163 days.",
+        "fixed_from": "Cacace scored his maiden A-League goal at the age of 18 years and 163 days, making him the club's youngest ever goalscorer.",
+        "fix_reason": "spot check (task 536): anchor the club record to the quote's date"
       },
       {
         "type": "fact",
-        "text": "Cacace made 76 Serie A appearances and scored 2 goals during his time at Empoli.",
-        "quote": "Across four seasons, Cacace made 76 Serie A appearances and scored 2 goals"
+        "text": "Across four seasons, Cacace made 76 Serie A appearances and scored 2 goals.",
+        "quote": "Across four seasons, Cacace made 76 Serie A appearances and scored 2 goals",
+        "fixed_from": "Cacace made 76 Serie A appearances and scored 2 goals during his time at Empoli.",
+        "fix_reason": "spot check (task 536): quote does not name Empoli"
       },
       {
         "type": "fact",
@@ -138,8 +140,10 @@
       },
       {
         "type": "event",
-        "text": "Empoli purchased the rights to Cacace after fulfilling conditional obligations from his loan.",
-        "quote": "The conditions were fulfilled and Empoli purchased the rights on 17 June 2022."
+        "text": "Empoli purchased the rights to Cacace after the conditions were fulfilled.",
+        "quote": "The conditions were fulfilled and Empoli purchased the rights on 17 June 2022.",
+        "fixed_from": "Empoli purchased the rights to Cacace after fulfilling conditional obligations from his loan.",
+        "fix_reason": "spot check (task 536): quote does not mention a loan"
       },
       {
         "type": "event",
@@ -153,7 +157,8 @@
       }
     ],
     "drafted_by": "qwen3.6-35b-a3b (agent7)",
-    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check",
+    "approved_by": "Opus spot check, task 536"
   },
   "team": "New Zealand",
   "squad_number": 13

@@ -2,7 +2,7 @@
   "id": "Q29047921",
   "name": "Merih Demiral",
   "sport": "soccer",
-  "reviewed": false,
+  "reviewed": true,
   "description": "Turkish association football player (born 1998)",
   "birth_date": "1998-03-05",
   "birth_place": "Karamürsel district",
@@ -241,16 +241,7 @@
     }
   ],
   "awards": [],
-  "facts": [
-    {
-      "text": "He became the first Turkish player to play for Juventus.",
-      "source_url": "https://en.wikipedia.org/wiki/Merih_Demiral"
-    },
-    {
-      "text": "He married Albanian model Heidi Lushtaku in 2021.",
-      "source_url": "https://en.wikipedia.org/wiki/Merih_Demiral"
-    }
-  ],
+  "facts": [],
   "events": [
     {
       "date": "2016-10-16",
@@ -269,7 +260,7 @@
     "https://en.wikipedia.org/wiki/Merih_Demiral"
   ],
   "review": {
-    "status": "checked",
+    "status": "approved",
     "flags": [
       "no_photo",
       "fewer_than_3_facts",
@@ -286,7 +277,9 @@
       {
         "type": "fact",
         "text": "He became the first Turkish player to play for Juventus.",
-        "quote": "He became the first Turkish player to play for the club."
+        "quote": "He became the first Turkish player to play for the club.",
+        "rejected": true,
+        "reason": "spot check (task 536): quote says 'the club'; not anchored (club ambiguous, no date)"
       },
       {
         "type": "fact",
@@ -297,7 +290,9 @@
       {
         "type": "fact",
         "text": "He married Albanian model Heidi Lushtaku in 2021.",
-        "quote": "Merih Demiral married the Albanian model Heidi Lushtaku in 2021."
+        "quote": "Merih Demiral married the Albanian model Heidi Lushtaku in 2021.",
+        "rejected": true,
+        "reason": "spot check (task 536): private life (marriage), not sporting"
       },
       {
         "type": "event",
@@ -330,7 +325,8 @@
       }
     ],
     "drafted_by": "qwen3.6-35b-a3b (agent7)",
-    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check",
+    "approved_by": "Opus spot check, task 536"
   },
   "team": "Turkey",
   "squad_number": 3

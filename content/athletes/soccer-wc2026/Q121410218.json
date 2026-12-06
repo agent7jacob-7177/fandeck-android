@@ -2,7 +2,7 @@
   "id": "Q121410218",
   "name": "Jeremy Arévalo",
   "sport": "soccer",
-  "reviewed": false,
+  "reviewed": true,
   "description": "Ecuadorian-Spanish footballer",
   "birth_date": "2005-03-19",
   "birth_place": "Santander",
@@ -27,12 +27,7 @@
   },
   "teams": [],
   "awards": [],
-  "facts": [
-    {
-      "text": "Arévalo is eligible to play for both Ecuador and Spain.",
-      "source_url": "https://en.wikipedia.org/wiki/Jeremy_Ar%C3%A9valo"
-    }
-  ],
+  "facts": [],
   "events": [
     {
       "date": "2022-01-08",
@@ -68,7 +63,7 @@
     "https://commons.wikimedia.org/wiki/File:Jeremy_Arevalo_Cote_D%27Ivoire_v_Ecuador_14_June_2026-44.jpg"
   ],
   "review": {
-    "status": "checked",
+    "status": "approved",
     "flags": [
       "no_teams",
       "fewer_than_3_facts",
@@ -93,7 +88,9 @@
       {
         "type": "fact",
         "text": "Arévalo is eligible to play for both Ecuador and Spain.",
-        "quote": "Eligible to play for Ecuador or Spain"
+        "quote": "Eligible to play for Ecuador or Spain",
+        "rejected": true,
+        "reason": "spot check (task 536): present-tense eligibility claim may be stale; card already says he plays for Ecuador"
       },
       {
         "type": "fact",
@@ -129,7 +126,8 @@
       }
     ],
     "drafted_by": "qwen3.6-35b-a3b (agent7)",
-    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check",
+    "approved_by": "Opus spot check, task 536"
   },
   "team": "Ecuador",
   "squad_number": 24

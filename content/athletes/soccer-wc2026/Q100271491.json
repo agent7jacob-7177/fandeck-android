@@ -2,7 +2,7 @@
   "id": "Q100271491",
   "name": "Lukáš Horníček",
   "sport": "soccer",
-  "reviewed": false,
+  "reviewed": true,
   "description": "Czech footballer",
   "birth_date": "2002-07-13",
   "birth_place": "Vysoké Mýto",
@@ -84,12 +84,6 @@
       "kind": "other",
       "text": "Horníček signed a trial loan with Braga for one year with an option to buy.",
       "source_url": "https://en.wikipedia.org/wiki/Luk%C3%A1%C5%A1_Horn%C3%AD%C4%8Dek"
-    },
-    {
-      "date": "2020-07-24",
-      "kind": "other",
-      "text": "He signed permanently with Braga.",
-      "source_url": "https://en.wikipedia.org/wiki/Luk%C3%A1%C5%A1_Horn%C3%AD%C4%8Dek"
     }
   ],
   "links": {
@@ -100,7 +94,7 @@
     "https://en.wikipedia.org/wiki/Luk%C3%A1%C5%A1_Horn%C3%AD%C4%8Dek"
   ],
   "review": {
-    "status": "checked",
+    "status": "approved",
     "flags": [
       "no_photo",
       "record_claim"
@@ -141,7 +135,9 @@
       {
         "type": "event",
         "text": "He signed permanently with Braga.",
-        "quote": "On 24 July 2020, he signed permanently with Braga"
+        "quote": "On 24 July 2020, he signed permanently with Braga",
+        "rejected": true,
+        "reason": "spot check (task 536): repeats fact 0, which has more detail"
       },
       {
         "type": "event",
@@ -165,7 +161,8 @@
       }
     ],
     "drafted_by": "qwen3.6-35b-a3b (agent07)",
-    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check",
+    "approved_by": "Opus spot check, task 536"
   },
   "team": "Czech Republic",
   "squad_number": 23

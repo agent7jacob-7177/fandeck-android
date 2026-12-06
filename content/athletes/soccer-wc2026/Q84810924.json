@@ -2,7 +2,7 @@
   "id": "Q84810924",
   "name": "Petar Musa",
   "sport": "soccer",
-  "reviewed": false,
+  "reviewed": true,
   "description": "Croatian footballer",
   "birth_date": "1998-03-04",
   "birth_place": "Zagreb",
@@ -56,7 +56,7 @@
       "source_url": "https://en.wikipedia.org/wiki/Petar_Musa"
     },
     {
-      "text": "Musa scored his first World Cup goal against England in a match that ended 4–2.",
+      "text": "Musa scored his first World Cup goal against England in an eventual 4–2 defeat.",
       "source_url": "https://en.wikipedia.org/wiki/Petar_Musa"
     }
   ],
@@ -64,13 +64,13 @@
     {
       "date": "2016-03-01",
       "kind": "debut",
-      "text": "Musa made his first team debut for NK Zagreb in the Prva HNL.",
+      "text": "Musa made his first team debut in the Prva HNL in a 3–0 away loss to Slaven Belupo.",
       "source_url": "https://en.wikipedia.org/wiki/Petar_Musa"
     },
     {
       "date": "2024-06-19",
       "kind": "milestone",
-      "text": "Musa recorded his first career hat trick for FC Dallas.",
+      "text": "Musa recorded his first career hat trick in a 5–3 win against Minnesota United FC.",
       "source_url": "https://en.wikipedia.org/wiki/Petar_Musa"
     }
   ],
@@ -83,7 +83,7 @@
     "https://commons.wikimedia.org/wiki/File:Petar_Musa_Croatia_v_Portugal_2_July_2026-015.jpg"
   ],
   "review": {
-    "status": "checked",
+    "status": "approved",
     "flags": [
       "no_club_stats",
       "fewer_than_3_facts",
@@ -110,13 +110,17 @@
       },
       {
         "type": "fact",
-        "text": "Musa scored his first World Cup goal against England in a match that ended 4–2.",
-        "quote": "On 17 June, he scored his first World Cup goal in their group opener against England to tie the game 2–2 in an eventual 4–2 defeat."
+        "text": "Musa scored his first World Cup goal against England in an eventual 4–2 defeat.",
+        "quote": "On 17 June, he scored his first World Cup goal in their group opener against England to tie the game 2–2 in an eventual 4–2 defeat.",
+        "fixed_from": "Musa scored his first World Cup goal against England in a match that ended 4–2.",
+        "fix_reason": "spot check (task 536): quote says an eventual 4–2 defeat"
       },
       {
         "type": "event",
-        "text": "Musa made his first team debut for NK Zagreb in the Prva HNL.",
-        "quote": "He made his first team debut on 1 March 2016 in the Prva HNL in a 3–0 away loss to Slaven Belupo."
+        "text": "Musa made his first team debut in the Prva HNL in a 3–0 away loss to Slaven Belupo.",
+        "quote": "He made his first team debut on 1 March 2016 in the Prva HNL in a 3–0 away loss to Slaven Belupo.",
+        "fixed_from": "Musa made his first team debut for NK Zagreb in the Prva HNL.",
+        "fix_reason": "spot check (task 536): quote does not name NK Zagreb"
       },
       {
         "type": "event",
@@ -138,12 +142,15 @@
       },
       {
         "type": "event",
-        "text": "Musa recorded his first career hat trick for FC Dallas.",
-        "quote": "On 19 June 2024, Musa recorded his first career hat trick in the 5–3 win against Minnesota United FC."
+        "text": "Musa recorded his first career hat trick in a 5–3 win against Minnesota United FC.",
+        "quote": "On 19 June 2024, Musa recorded his first career hat trick in the 5–3 win against Minnesota United FC.",
+        "fixed_from": "Musa recorded his first career hat trick for FC Dallas.",
+        "fix_reason": "spot check (task 536): quote does not name FC Dallas; teams list has undated spells"
       }
     ],
     "drafted_by": "qwen3.6-35b-a3b (agent07)",
-    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check",
+    "approved_by": "Opus spot check, task 536"
   },
   "team": "Croatia",
   "squad_number": 26

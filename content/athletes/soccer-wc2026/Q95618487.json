@@ -2,7 +2,7 @@
   "id": "Q95618487",
   "name": "Jacob Widell Zetterström",
   "sport": "soccer",
-  "reviewed": false,
+  "reviewed": true,
   "description": "Swedish footballer (born 1998)",
   "birth_date": "1998-07-11",
   "birth_place": "Stockholm",
@@ -52,10 +52,6 @@
     {
       "text": "He signed with Derby County on a three-year contract on 16 August 2024.",
       "source_url": "https://en.wikipedia.org/wiki/Jacob_Widell_Zetterstr%C3%B6m"
-    },
-    {
-      "text": "He made his full international debut for Sweden on 12 January 2023.",
-      "source_url": "https://en.wikipedia.org/wiki/Jacob_Widell_Zetterstr%C3%B6m"
     }
   ],
   "events": [
@@ -81,7 +77,7 @@
     "https://commons.wikimedia.org/wiki/File:FC_RB_Salzburg_gegen_Derby_County_(2025-07-18_Testspiel)_24_(cropped).jpg"
   ],
   "review": {
-    "status": "checked",
+    "status": "approved",
     "flags": [
       "no_club_stats",
       "no_national_spell"
@@ -113,7 +109,9 @@
       {
         "type": "fact",
         "text": "He made his full international debut for Sweden on 12 January 2023.",
-        "quote": "Widell Zetterström made his full international debut for Sweden on 12 January 2023"
+        "quote": "Widell Zetterström made his full international debut for Sweden on 12 January 2023",
+        "rejected": true,
+        "reason": "spot check (task 536): duplicates event 1 (international debut)"
       },
       {
         "type": "event",
@@ -146,7 +144,8 @@
       }
     ],
     "drafted_by": "qwen3.6-35b-a3b (agent07)",
-    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check",
+    "approved_by": "Opus spot check, task 536"
   },
   "team": "Sweden",
   "squad_number": 1

@@ -45,7 +45,7 @@
     {
       "date": "2019-12-14",
       "kind": "debut",
-      "text": "Devlin made his starting debut for Wellington Phoenix in a match against Melbourne Victory.",
+      "text": "Devlin made his starting debut for the Phoenix in a 0–0 draw with Melbourne Victory.",
       "source_url": "https://en.wikipedia.org/wiki/Cammy_Devlin"
     },
     {
@@ -110,8 +110,10 @@
       },
       {
         "type": "event",
-        "text": "Devlin made his starting debut for Wellington Phoenix in a match against Melbourne Victory.",
-        "quote": "On 14 December 2019, following an injury to regular midfielder Alex Rufer, Devlin made his starting debut for the Phoenix in a 0–0 draw with Melbourne Victory"
+        "text": "Devlin made his starting debut for the Phoenix in a 0–0 draw with Melbourne Victory.",
+        "quote": "On 14 December 2019, following an injury to regular midfielder Alex Rufer, Devlin made his starting debut for the Phoenix in a 0–0 draw with Melbourne Victory",
+        "fixed_from": "Devlin made his starting debut for Wellington Phoenix in a match against Melbourne Victory.",
+        "fix_reason": "spot check (task 536): quote says 'the Phoenix'; Wellington not in quote or teams list"
       },
       {
         "type": "event",
@@ -131,7 +133,8 @@
       }
     ],
     "drafted_by": "qwen3.6-35b-a3b (agent7)",
-    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check",
+    "spot_check_hold": "intro is wrong/vandalised: says he has a 17-year-old brother Calum and that he 'attends a school in Scotland now due to his brother playing for Rangers' - private family content that is not about the player's career and reads as nonsense; intro must be cleaned before release."
   },
   "team": "Australia",
   "squad_number": 14

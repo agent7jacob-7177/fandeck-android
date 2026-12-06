@@ -2,7 +2,7 @@
   "id": "Q18157457",
   "name": "Kristoffer Ajer",
   "sport": "soccer",
-  "reviewed": false,
+  "reviewed": true,
   "description": "Norwegian association football player (born 1998)",
   "birth_date": "1998-04-17",
   "birth_place": "Rælingen",
@@ -86,7 +86,7 @@
       "source_url": "https://en.wikipedia.org/wiki/Kristoffer_Ajer"
     },
     {
-      "text": "Ajer won the Scottish Premiership, Scottish Cup, and Scottish League Cup three times each while playing for Celtic.",
+      "text": "Ajer won the Scottish Premiership, Scottish Cup and Scottish League Cup in 2017–18, 2018–19 and 2019–20.",
       "source_url": "https://en.wikipedia.org/wiki/Kristoffer_Ajer"
     },
     {
@@ -125,7 +125,7 @@
     "https://commons.wikimedia.org/wiki/File:Kristoffer_Vassbakk_Ajer_France_v_Norway_26_June_26-013.jpg"
   ],
   "review": {
-    "status": "checked",
+    "status": "approved",
     "flags": [
       "record_claim",
       "position_differs_from_list",
@@ -146,8 +146,10 @@
       },
       {
         "type": "fact",
-        "text": "Ajer won the Scottish Premiership, Scottish Cup, and Scottish League Cup three times each while playing for Celtic.",
-        "quote": "Scottish Premiership: 2017–18, 2018–19, 2019–20\nScottish Cup: 2017–18, 2018–19, 2019–20\nScottish League Cup: 2017–18, 2018–19, 2019–20"
+        "text": "Ajer won the Scottish Premiership, Scottish Cup and Scottish League Cup in 2017–18, 2018–19 and 2019–20.",
+        "quote": "Scottish Premiership: 2017–18, 2018–19, 2019–20\nScottish Cup: 2017–18, 2018–19, 2019–20\nScottish League Cup: 2017–18, 2018–19, 2019–20",
+        "fixed_from": "Ajer won the Scottish Premiership, Scottish Cup, and Scottish League Cup three times each while playing for Celtic.",
+        "fix_reason": "spot check (task 536): honours list does not name Celtic; 'three times' not in quote"
       },
       {
         "type": "fact",
@@ -184,7 +186,8 @@
       }
     ],
     "drafted_by": "qwen3.6-35b-a3b (agent07)",
-    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check",
+    "approved_by": "Opus spot check, task 536"
   },
   "team": "Norway",
   "squad_number": 3

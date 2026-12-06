@@ -2,7 +2,7 @@
   "id": "Q26719541",
   "name": "Ferdi Kadıoğlu",
   "sport": "soccer",
-  "reviewed": false,
+  "reviewed": true,
   "description": "Turkish association football player (born 1999)",
   "birth_date": "1999-10-07",
   "birth_place": "Arnhem",
@@ -155,7 +155,7 @@
     {
       "date": "2018-12-20",
       "kind": "debut",
-      "text": "He made his debut for the Fenerbahçe senior squad in a Turkish Cup match against Giresunspor.",
+      "text": "Kadıoğlu made his debut for the senior squad in a Turkish Cup match against Giresunspor.",
       "source_url": "https://en.wikipedia.org/wiki/Ferdi_Kad%C4%B1o%C4%9Flu"
     },
     {
@@ -167,7 +167,7 @@
     {
       "date": "2022-06-04",
       "kind": "debut",
-      "text": "He made his senior international debut for Turkey in a UEFA Nations League win over the Faroe Islands.",
+      "text": "Kadıoğlu debuted for Turkey in a 4–0 UEFA Nations League win over the Faroe Islands.",
       "source_url": "https://en.wikipedia.org/wiki/Ferdi_Kad%C4%B1o%C4%9Flu"
     },
     {
@@ -187,7 +187,7 @@
     "https://commons.wikimedia.org/wiki/File:Ferdi_Kad%C4%B1o%C4%9Flu_2024.jpg"
   ],
   "review": {
-    "status": "checked",
+    "status": "approved",
     "flags": [
       "fewer_than_3_facts",
       "position_differs_from_list"
@@ -228,8 +228,10 @@
       },
       {
         "type": "event",
-        "text": "He made his debut for the Fenerbahçe senior squad in a Turkish Cup match against Giresunspor.",
-        "quote": "He made his debut for the senior squad on 20 December 2018, coming on as a substitute in a Turkish Cup match against Giresunspor."
+        "text": "Kadıoğlu made his debut for the senior squad in a Turkish Cup match against Giresunspor.",
+        "quote": "He made his debut for the senior squad on 20 December 2018, coming on as a substitute in a Turkish Cup match against Giresunspor.",
+        "fixed_from": "He made his debut for the Fenerbahçe senior squad in a Turkish Cup match against Giresunspor.",
+        "fix_reason": "spot check (task 536): quote does not name Fenerbahçe; teams list has NEC and Fenerbahçe in 2018"
       },
       {
         "type": "event",
@@ -238,8 +240,10 @@
       },
       {
         "type": "event",
-        "text": "He made his senior international debut for Turkey in a UEFA Nations League win over the Faroe Islands.",
-        "quote": "On 4 June 2022, Kadıoğlu debuted with Turkey in a 4–0 UEFA Nations League win over the Faroe Islands."
+        "text": "Kadıoğlu debuted for Turkey in a 4–0 UEFA Nations League win over the Faroe Islands.",
+        "quote": "On 4 June 2022, Kadıoğlu debuted with Turkey in a 4–0 UEFA Nations League win over the Faroe Islands.",
+        "fixed_from": "He made his senior international debut for Turkey in a UEFA Nations League win over the Faroe Islands.",
+        "fix_reason": "spot check (task 536): quote says 'debuted with Turkey', not 'senior international debut'"
       },
       {
         "type": "event",
@@ -248,7 +252,8 @@
       }
     ],
     "drafted_by": "qwen3.6-35b-a3b (agent07)",
-    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check",
+    "approved_by": "Opus spot check, task 536"
   },
   "team": "Turkey",
   "squad_number": 20

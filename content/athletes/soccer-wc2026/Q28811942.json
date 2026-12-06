@@ -2,7 +2,7 @@
   "id": "Q28811942",
   "name": "Cherif Ndiaye",
   "sport": "soccer",
-  "reviewed": false,
+  "reviewed": true,
   "description": "Senegalese footballer (born 1996)",
   "birth_date": "1996-01-23",
   "birth_place": "Dakar",
@@ -45,10 +45,6 @@
   "awards": [],
   "facts": [
     {
-      "text": "He became the first player to score a hat-trick in the Eternal derby in 56 years.",
-      "source_url": "https://en.wikipedia.org/wiki/Cherif_Ndiaye"
-    },
-    {
       "text": "Ndiaye won the Serbian SuperLiga top scorer award for the 2024–25 season.",
       "source_url": "https://en.wikipedia.org/wiki/Cherif_Ndiaye"
     }
@@ -61,14 +57,8 @@
       "source_url": "https://en.wikipedia.org/wiki/Cherif_Ndiaye"
     },
     {
-      "date": "2023-10-04",
-      "kind": "milestone",
-      "text": "Ndiaye scored his first goal in the UEFA Champions League against Young Boys.",
-      "source_url": "https://en.wikipedia.org/wiki/Cherif_Ndiaye"
-    },
-    {
       "date": "2024-09-23",
-      "kind": "record",
+      "kind": "milestone",
       "text": "Ndiaye scored a hat-trick in the Eternal derby against Partizan Belgrade.",
       "source_url": "https://en.wikipedia.org/wiki/Cherif_Ndiaye"
     },
@@ -94,7 +84,7 @@
     "https://commons.wikimedia.org/wiki/File:Cherif_Ndiaye_France_v_Senegal_16_June_2026-252_(cropped).jpg"
   ],
   "review": {
-    "status": "checked",
+    "status": "approved",
     "flags": [
       "no_club_stats",
       "fewer_than_3_facts",
@@ -119,7 +109,9 @@
       {
         "type": "fact",
         "text": "He became the first player to score a hat-trick in the Eternal derby in 56 years.",
-        "quote": "becoming the first player to do so in 56 years since Stevan Ostojić"
+        "quote": "becoming the first player to do so in 56 years since Stevan Ostojić",
+        "rejected": true,
+        "reason": "spot check (task 536): quote fragment ('do so') does not say what or when; Eternal derby not in quote"
       },
       {
         "type": "fact",
@@ -134,12 +126,16 @@
       {
         "type": "event",
         "text": "Ndiaye scored his first goal in the UEFA Champions League against Young Boys.",
-        "quote": "His first score in that League is against Young Boys on 4 October 2023."
+        "quote": "His first score in that League is against Young Boys on 4 October 2023.",
+        "rejected": true,
+        "reason": "spot check (task 536): quote says 'that League', competition not named"
       },
       {
         "type": "event",
         "text": "Ndiaye scored a hat-trick in the Eternal derby against Partizan Belgrade.",
-        "quote": "23 September 2024, he scored a hat-trick in the Eternal derby against Partizan Belgrade"
+        "quote": "23 September 2024, he scored a hat-trick in the Eternal derby against Partizan Belgrade",
+        "fixed_from": "Ndiaye scored a hat-trick in the Eternal derby against Partizan Belgrade.",
+        "fix_reason": "spot check (task 536): a hat-trick is a milestone; no record in quote"
       },
       {
         "type": "event",
@@ -153,7 +149,8 @@
       }
     ],
     "drafted_by": "qwen3.6-35b-a3b (agent7)",
-    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check",
+    "approved_by": "Opus spot check, task 536"
   },
   "team": "Senegal",
   "squad_number": 12

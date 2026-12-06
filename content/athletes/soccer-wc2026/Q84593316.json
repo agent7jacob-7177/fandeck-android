@@ -2,7 +2,7 @@
   "id": "Q84593316",
   "name": "Mohamed Touré",
   "sport": "soccer",
-  "reviewed": false,
+  "reviewed": true,
   "description": "Australian-Guinean association football player",
   "birth_date": "2004-03-26",
   "birth_place": "Conakry",
@@ -41,7 +41,7 @@
       "source_url": "https://en.wikipedia.org/wiki/Mohamed_Tour%C3%A9_(soccer,_born_2004)"
     },
     {
-      "text": "Touré signed with Stade de Reims on 10 June 2022 for an undisclosed fee.",
+      "text": "Touré signed with Ligue 1 club Reims on 10 June 2022 for an undisclosed fee.",
       "source_url": "https://en.wikipedia.org/wiki/Mohamed_Tour%C3%A9_(soccer,_born_2004)"
     },
     {
@@ -59,7 +59,7 @@
     {
       "date": "2023-05-06",
       "kind": "debut",
-      "text": "Touré made his Ligue 1 debut for Reims against Lille.",
+      "text": "Touré made his Ligue 1 debut in a 1–0 home win against Lille.",
       "source_url": "https://en.wikipedia.org/wiki/Mohamed_Tour%C3%A9_(soccer,_born_2004)"
     },
     {
@@ -78,7 +78,7 @@
     "https://commons.wikimedia.org/wiki/File:Mohamed_Toure_Australia_v_USA_19_June_2026-181_(cropped).jpg"
   ],
   "review": {
-    "status": "checked",
+    "status": "approved",
     "flags": [
       "no_club_stats",
       "record_claim",
@@ -99,8 +99,10 @@
       },
       {
         "type": "fact",
-        "text": "Touré signed with Stade de Reims on 10 June 2022 for an undisclosed fee.",
-        "quote": "On 10 June 2022, Touré signed with Ligue 1 club Reims for an undisclosed fee."
+        "text": "Touré signed with Ligue 1 club Reims on 10 June 2022 for an undisclosed fee.",
+        "quote": "On 10 June 2022, Touré signed with Ligue 1 club Reims for an undisclosed fee.",
+        "fixed_from": "Touré signed with Stade de Reims on 10 June 2022 for an undisclosed fee.",
+        "fix_reason": "spot check (task 536): quote names the club 'Reims'"
       },
       {
         "type": "fact",
@@ -126,8 +128,10 @@
       },
       {
         "type": "event",
-        "text": "Touré made his Ligue 1 debut for Reims against Lille.",
-        "quote": "made his Ligue 1 debut for the first-team on 6 May 2023 in a 1–0 home win against Lille."
+        "text": "Touré made his Ligue 1 debut in a 1–0 home win against Lille.",
+        "quote": "made his Ligue 1 debut for the first-team on 6 May 2023 in a 1–0 home win against Lille.",
+        "fixed_from": "Touré made his Ligue 1 debut for Reims against Lille.",
+        "fix_reason": "spot check (task 536): quote does not name the club and teams list has no Reims spell"
       },
       {
         "type": "event",
@@ -142,7 +146,8 @@
       }
     ],
     "drafted_by": "qwen3.6-35b-a3b (agent7)",
-    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check",
+    "approved_by": "Opus spot check, task 536"
   },
   "team": "Australia",
   "squad_number": 9

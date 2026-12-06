@@ -2,7 +2,7 @@
   "id": "Q97320541",
   "name": "İsmail Yüksek",
   "sport": "soccer",
-  "reviewed": false,
+  "reviewed": true,
   "description": "Turkish association football player (born 1999)",
   "birth_date": "1999-01-26",
   "birth_place": "İznik",
@@ -104,10 +104,6 @@
       "source_url": "https://en.wikipedia.org/wiki/%C4%B0smail_Y%C3%BCksek"
     },
     {
-      "text": "He made his 100th appearance for Fenerbahçe on 20 December 2024.",
-      "source_url": "https://en.wikipedia.org/wiki/%C4%B0smail_Y%C3%BCksek"
-    },
-    {
       "text": "Yüksek scored his first league goal for Fenerbahçe on 2 November 2025.",
       "source_url": "https://en.wikipedia.org/wiki/%C4%B0smail_Y%C3%BCksek"
     }
@@ -148,7 +144,7 @@
     "https://commons.wikimedia.org/wiki/File:%C4%B0smail_Y%C3%BCksek_5_Fenerbah%C3%A7e_20260805_(2).JPG"
   ],
   "review": {
-    "status": "checked",
+    "status": "approved",
     "flags": [
       "record_claim"
     ],
@@ -174,7 +170,9 @@
       {
         "type": "fact",
         "text": "He made his 100th appearance for Fenerbahçe on 20 December 2024.",
-        "quote": "On 20 December 2024, he made his 100th appearances in all competitions for Fenerbahçe against Eyüpspor"
+        "quote": "On 20 December 2024, he made his 100th appearances in all competitions for Fenerbahçe against Eyüpspor",
+        "rejected": true,
+        "reason": "spot check (task 536): same as event 3"
       },
       {
         "type": "fact",
@@ -210,7 +208,8 @@
       }
     ],
     "drafted_by": "qwen3.6-35b-a3b (agent07)",
-    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check",
+    "approved_by": "Opus spot check, task 536"
   },
   "team": "Turkey",
   "squad_number": 16

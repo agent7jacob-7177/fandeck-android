@@ -2,7 +2,7 @@
   "id": "Q2092409",
   "name": "Juan Fernando Quintero",
   "sport": "soccer",
-  "reviewed": false,
+  "reviewed": true,
   "description": "Colombian association football player",
   "birth_date": "1993-01-18",
   "birth_place": "Medellín",
@@ -272,7 +272,7 @@
     "https://commons.wikimedia.org/wiki/File:Juan_Quintero_(cropped).jpg"
   ],
   "review": {
-    "status": "checked",
+    "status": "approved",
     "flags": [
       "fewer_than_3_facts",
       "record_claim"
@@ -338,7 +338,8 @@
       }
     ],
     "drafted_by": "qwen3.6-35b-a3b (agent7)",
-    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check",
+    "approved_by": "Opus spot check, task 536"
   },
   "team": "Colombia",
   "squad_number": 20

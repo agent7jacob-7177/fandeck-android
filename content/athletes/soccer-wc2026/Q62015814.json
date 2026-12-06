@@ -2,7 +2,7 @@
   "id": "Q62015814",
   "name": "Nico Schlotterbeck",
   "sport": "soccer",
-  "reviewed": false,
+  "reviewed": true,
   "description": "German association football player",
   "birth_date": "1999-12-01",
   "birth_place": "Waiblingen",
@@ -152,19 +152,13 @@
     {
       "date": "2019-03-09",
       "kind": "debut",
-      "text": "Schlotterbeck made his professional debut for SC Freiburg, coming on as a half-time substitute in a 2–1 home win against Hertha BSC.",
-      "source_url": "https://en.wikipedia.org/wiki/Nico_Schlotterbeck"
-    },
-    {
-      "date": "2022-05-02",
-      "kind": "other",
-      "text": "Borussia Dortmund announced the signing of Schlotterbeck on a five-year deal.",
+      "text": "Schlotterbeck made his debut for SC Freiburg, coming on as a half-time substitute in a 2–1 home win against Hertha BSC.",
       "source_url": "https://en.wikipedia.org/wiki/Nico_Schlotterbeck"
     },
     {
       "date": "2026-06-14",
       "kind": "milestone",
-      "text": "Schlotterbeck scored his first international goal in a 7–1 win over Curaçao at the 2026 FIFA World Cup.",
+      "text": "Schlotterbeck scored his first international goal in a 7–1 win over Curaçao.",
       "source_url": "https://en.wikipedia.org/wiki/Nico_Schlotterbeck"
     }
   ],
@@ -178,7 +172,7 @@
     "https://commons.wikimedia.org/wiki/File:2023-08-12_TSV_Schott_Mainz_gegen_Borussia_Dortmund_(DFB-Pokal_2023-24)_by_Sandro_Halank%E2%80%93069.jpg"
   ],
   "review": {
-    "status": "checked",
+    "status": "approved",
     "flags": [
       "record_claim"
     ],
@@ -207,13 +201,17 @@
       },
       {
         "type": "event",
-        "text": "Schlotterbeck made his professional debut for SC Freiburg, coming on as a half-time substitute in a 2–1 home win against Hertha BSC.",
-        "quote": "Schlotterbeck debuted for SC Freiburg on 9 March 2019, coming on as a half-time substitute for Philipp Lienhart in the 2–1 home win against Hertha BSC."
+        "text": "Schlotterbeck made his debut for SC Freiburg, coming on as a half-time substitute in a 2–1 home win against Hertha BSC.",
+        "quote": "Schlotterbeck debuted for SC Freiburg on 9 March 2019, coming on as a half-time substitute for Philipp Lienhart in the 2–1 home win against Hertha BSC.",
+        "fixed_from": "Schlotterbeck made his professional debut for SC Freiburg, coming on as a half-time substitute in a 2–1 home win against Hertha BSC.",
+        "fix_reason": "spot check (task 536): quote says 'debuted', not 'professional debut'"
       },
       {
         "type": "event",
         "text": "Borussia Dortmund announced the signing of Schlotterbeck on a five-year deal.",
-        "quote": "On 2 May 2022, Borussia Dortmund announced the signing of Schlotterbeck on a five-year deal, starting from the 2022–23 season."
+        "quote": "On 2 May 2022, Borussia Dortmund announced the signing of Schlotterbeck on a five-year deal, starting from the 2022–23 season.",
+        "rejected": true,
+        "reason": "spot check (task 536): repeats fact 0"
       },
       {
         "type": "event",
@@ -223,8 +221,10 @@
       },
       {
         "type": "event",
-        "text": "Schlotterbeck scored his first international goal in a 7–1 win over Curaçao at the 2026 FIFA World Cup.",
-        "quote": "On 14 June 2026, he scored his first international goal in Germany's opening game of the tournament, a 7–1 win over Curaçao, with a header in the 38th minute."
+        "text": "Schlotterbeck scored his first international goal in a 7–1 win over Curaçao.",
+        "quote": "On 14 June 2026, he scored his first international goal in Germany's opening game of the tournament, a 7–1 win over Curaçao, with a header in the 38th minute.",
+        "fixed_from": "Schlotterbeck scored his first international goal in a 7–1 win over Curaçao at the 2026 FIFA World Cup.",
+        "fix_reason": "spot check (task 536): quote says 'the tournament'; World Cup not named"
       },
       {
         "type": "event",
@@ -234,7 +234,8 @@
       }
     ],
     "drafted_by": "qwen3.6-35b-a3b (agent07)",
-    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check",
+    "approved_by": "Opus spot check, task 536"
   },
   "team": "Germany",
   "squad_number": 15

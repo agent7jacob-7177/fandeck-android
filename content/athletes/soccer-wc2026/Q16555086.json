@@ -2,7 +2,7 @@
   "id": "Q16555086",
   "name": "Fahad Talib",
   "sport": "soccer",
-  "reviewed": false,
+  "reviewed": true,
   "description": "Iraqi association football player",
   "birth_date": "1994-10-21",
   "birth_place": "Baghdad",
@@ -45,7 +45,7 @@
   "awards": [],
   "facts": [
     {
-      "text": "He broke into the Al Quwa Al-Jawiya first team at age 16 during the 2011-12 season.",
+      "text": "He broke into the first team aged just 16 in 2011–12.",
       "source_url": "https://en.wikipedia.org/wiki/Fahad_Talib"
     },
     {
@@ -53,21 +53,21 @@
       "source_url": "https://en.wikipedia.org/wiki/Fahad_Talib"
     },
     {
-      "text": "He was named in Iraq's 26-man squad for the 2026 FIFA World Cup on June 1, 2026.",
+      "text": "He was named in the 26-man squad for the 2026 FIFA World Cup on 1 June 2026.",
       "source_url": "https://en.wikipedia.org/wiki/Fahad_Talib"
     }
   ],
   "events": [
     {
       "date": "2016",
-      "kind": "record",
-      "text": "Al Quwa Al Jawiya became the first-ever Iraqi team to win an Asian club competition (AFC Cup).",
+      "kind": "milestone",
+      "text": "Fahad played all matches of the 2016 AFC Cup as Al Quwa Al Jawiya became the first-ever Iraqi team to win an Asian club competition.",
       "source_url": "https://en.wikipedia.org/wiki/Fahad_Talib"
     },
     {
       "date": "2018",
-      "kind": "record",
-      "text": "Al Quwa Al Jawiya won a third straight AFC Cup with Fahad as Number One.",
+      "kind": "milestone",
+      "text": "Fahad was Al Quwa Al Jawiya's Number One as the club won a third straight AFC Cup in 2018.",
       "source_url": "https://en.wikipedia.org/wiki/Fahad_Talib"
     }
   ],
@@ -80,7 +80,7 @@
     "https://commons.wikimedia.org/wiki/File:Fahad_Talib.png"
   ],
   "review": {
-    "status": "checked",
+    "status": "approved",
     "flags": [
       "no_club_stats",
       "record_claim",
@@ -97,8 +97,10 @@
       },
       {
         "type": "fact",
-        "text": "He broke into the Al Quwa Al-Jawiya first team at age 16 during the 2011-12 season.",
-        "quote": "broke into the first team aged just 16 in 2011-12"
+        "text": "He broke into the first team aged just 16 in 2011–12.",
+        "quote": "broke into the first team aged just 16 in 2011-12",
+        "fixed_from": "He broke into the Al Quwa Al-Jawiya first team at age 16 during the 2011-12 season.",
+        "fix_reason": "spot check (task 536): quote does not name the club"
       },
       {
         "type": "fact",
@@ -113,8 +115,10 @@
       },
       {
         "type": "fact",
-        "text": "He was named in Iraq's 26-man squad for the 2026 FIFA World Cup on June 1, 2026.",
-        "quote": "On 1 June 2026, he was named in the 26-man squad for the 2026 FIFA World Cup"
+        "text": "He was named in the 26-man squad for the 2026 FIFA World Cup on 1 June 2026.",
+        "quote": "On 1 June 2026, he was named in the 26-man squad for the 2026 FIFA World Cup",
+        "fixed_from": "He was named in Iraq's 26-man squad for the 2026 FIFA World Cup on June 1, 2026.",
+        "fix_reason": "spot check (task 536): quote does not say Iraq's"
       },
       {
         "type": "event",
@@ -131,13 +135,17 @@
       },
       {
         "type": "event",
-        "text": "Al Quwa Al Jawiya became the first-ever Iraqi team to win an Asian club competition (AFC Cup).",
-        "quote": "Fahad played all matches of the 2016 AFC Cup as Al Quwa Al Jawiya became the first-ever Iraqi team to win an Asian club competition"
+        "text": "Fahad played all matches of the 2016 AFC Cup as Al Quwa Al Jawiya became the first-ever Iraqi team to win an Asian club competition.",
+        "quote": "Fahad played all matches of the 2016 AFC Cup as Al Quwa Al Jawiya became the first-ever Iraqi team to win an Asian club competition",
+        "fixed_from": "Al Quwa Al Jawiya became the first-ever Iraqi team to win an Asian club competition (AFC Cup).",
+        "fix_reason": "spot check (task 536): team achievement, player played all matches; '(AFC Cup)' phrasing"
       },
       {
         "type": "event",
-        "text": "Al Quwa Al Jawiya won a third straight AFC Cup with Fahad as Number One.",
-        "quote": "Fahad Talib would once again be Jawiya's Number One as the Blue Falcons won a third straight AFC Cup in 2018"
+        "text": "Fahad was Al Quwa Al Jawiya's Number One as the club won a third straight AFC Cup in 2018.",
+        "quote": "Fahad Talib would once again be Jawiya's Number One as the Blue Falcons won a third straight AFC Cup in 2018",
+        "fixed_from": "Al Quwa Al Jawiya won a third straight AFC Cup with Fahad as Number One.",
+        "fix_reason": "spot check (task 536): team title, not a record"
       },
       {
         "type": "event",
@@ -148,7 +156,8 @@
       }
     ],
     "drafted_by": "qwen3.6-35b-a3b (agent7)",
-    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check",
+    "approved_by": "Opus spot check, task 536"
   },
   "team": "Iraq",
   "squad_number": 1

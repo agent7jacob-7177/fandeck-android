@@ -2,7 +2,7 @@
   "id": "Q111741178",
   "name": "Ali Ahmed",
   "sport": "soccer",
-  "reviewed": false,
+  "reviewed": true,
   "description": "Canadian soccer player",
   "birth_date": "2000-10-10",
   "birth_place": "Toronto",
@@ -76,7 +76,7 @@
   "awards": [],
   "facts": [
     {
-      "text": "He became the first Whitecaps FC 2 player to sign a first-team contract when he joined Vancouver Whitecaps in November 2022.",
+      "text": "In November 2022, he became the first Whitecaps FC 2 player to sign a permanent first-team contract.",
       "source_url": "https://en.wikipedia.org/wiki/Ali_Ahmed_(soccer)"
     },
     {
@@ -100,7 +100,7 @@
     {
       "date": "2026-01-17",
       "kind": "debut",
-      "text": "Ahmed made his debut for Norwich City against Wrexham, providing an assist in the opening 10 minutes.",
+      "text": "Ahmed made his debut for the club against Wrexham, providing an assist within the opening 10 minutes.",
       "source_url": "https://en.wikipedia.org/wiki/Ali_Ahmed_(soccer)"
     }
   ],
@@ -113,7 +113,7 @@
     "https://commons.wikimedia.org/wiki/File:Ali_Ahmed_Canada_v_Qatar_18_June_2026-163_(cropped).jpg"
   ],
   "review": {
-    "status": "checked",
+    "status": "approved",
     "flags": [
       "fewer_than_3_facts",
       "record_claim",
@@ -128,8 +128,10 @@
       },
       {
         "type": "fact",
-        "text": "He became the first Whitecaps FC 2 player to sign a first-team contract when he joined Vancouver Whitecaps in November 2022.",
-        "quote": "In November 2022, he signed a permanent contract with the first team for the 2023 season, becoming the first Whitecaps FC 2 player to sign a first-team contract."
+        "text": "In November 2022, he became the first Whitecaps FC 2 player to sign a permanent first-team contract.",
+        "quote": "In November 2022, he signed a permanent contract with the first team for the 2023 season, becoming the first Whitecaps FC 2 player to sign a first-team contract.",
+        "fixed_from": "He became the first Whitecaps FC 2 player to sign a first-team contract when he joined Vancouver Whitecaps in November 2022.",
+        "fix_reason": "spot check (task 536): he had already played for the first team; quote says he signed a permanent first-team contract"
       },
       {
         "type": "fact",
@@ -166,12 +168,15 @@
       },
       {
         "type": "event",
-        "text": "Ahmed made his debut for Norwich City against Wrexham, providing an assist in the opening 10 minutes.",
-        "quote": "He made his debut for the club on January 17, 2026, starting the match and providing an assist within the opening 10 minutes against Wrexham."
+        "text": "Ahmed made his debut for the club against Wrexham, providing an assist within the opening 10 minutes.",
+        "quote": "He made his debut for the club on January 17, 2026, starting the match and providing an assist within the opening 10 minutes against Wrexham.",
+        "fixed_from": "Ahmed made his debut for Norwich City against Wrexham, providing an assist in the opening 10 minutes.",
+        "fix_reason": "spot check (task 536): quote says 'the club'; Vancouver and Norwich spells both cover 2026, so club not unambiguous"
       }
     ],
     "drafted_by": "qwen3.6-35b-a3b (agent7)",
-    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check",
+    "approved_by": "Opus spot check, task 536"
   },
   "team": "Canada",
   "squad_number": 20

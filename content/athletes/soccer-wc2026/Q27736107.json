@@ -2,7 +2,7 @@
   "id": "Q27736107",
   "name": "Édouard Mendy",
   "sport": "soccer",
-  "reviewed": false,
+  "reviewed": true,
   "description": "Senegalese-French footballer (born 1992)",
   "birth_date": "1992-03-01",
   "birth_place": "Montivilliers",
@@ -116,7 +116,7 @@
       "source_url": "https://en.wikipedia.org/wiki/%C3%89douard_Mendy"
     },
     {
-      "text": "He became the first African goalkeeper to win both the UEFA Goalkeeper of the Year and The Best FIFA Goalkeeper awards.",
+      "text": "He won both the UEFA Goalkeeper of the Year and The Best FIFA Goalkeeper of 2021, becoming the first African goalkeeper to win both awards.",
       "source_url": "https://en.wikipedia.org/wiki/%C3%89douard_Mendy"
     },
     {
@@ -124,14 +124,7 @@
       "source_url": "https://en.wikipedia.org/wiki/%C3%89douard_Mendy"
     }
   ],
-  "events": [
-    {
-      "date": "2017-08",
-      "kind": "milestone",
-      "text": "Mendy helped Reims win the Ligue 2 title and secure promotion to Ligue 1.",
-      "source_url": "https://en.wikipedia.org/wiki/%C3%89douard_Mendy"
-    }
-  ],
+  "events": [],
   "links": {
     "wikipedia": "https://en.wikipedia.org/wiki/%C3%89douard_Mendy",
     "instagram": "edou_mendy"
@@ -142,7 +135,7 @@
     "https://commons.wikimedia.org/wiki/File:Edouard_Mendy_France_v_Senegal_16_June_2026-375_(cropped).jpg"
   ],
   "review": {
-    "status": "checked",
+    "status": "approved",
     "flags": [
       "record_claim"
     ],
@@ -161,8 +154,10 @@
       },
       {
         "type": "fact",
-        "text": "He became the first African goalkeeper to win both the UEFA Goalkeeper of the Year and The Best FIFA Goalkeeper awards.",
-        "quote": "He was also awarded both the UEFA Goalkeeper of the Year and The Best FIFA Goalkeeper of 2021, becoming the first African goalkeeper in football's history to win both awards."
+        "text": "He won both the UEFA Goalkeeper of the Year and The Best FIFA Goalkeeper of 2021, becoming the first African goalkeeper to win both awards.",
+        "quote": "He was also awarded both the UEFA Goalkeeper of the Year and The Best FIFA Goalkeeper of 2021, becoming the first African goalkeeper in football's history to win both awards.",
+        "fixed_from": "He became the first African goalkeeper to win both the UEFA Goalkeeper of the Year and The Best FIFA Goalkeeper awards.",
+        "fix_reason": "spot check (task 536): anchor to the 2021 awards the quote gives"
       },
       {
         "type": "fact",
@@ -184,7 +179,9 @@
       {
         "type": "event",
         "text": "Mendy helped Reims win the Ligue 2 title and secure promotion to Ligue 1.",
-        "quote": "he helped Reims win the 2017–18 Ligue 2 title as they were promoted to Ligue 1 for the following season."
+        "quote": "he helped Reims win the 2017–18 Ligue 2 title as they were promoted to Ligue 1 for the following season.",
+        "rejected": true,
+        "reason": "spot check (task 536): quote gives only the 2017–18 season; title not placed in August 2017 or any calendar year"
       },
       {
         "type": "event",
@@ -207,7 +204,8 @@
       }
     ],
     "drafted_by": "qwen3.6-35b-a3b (agent07)",
-    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check",
+    "approved_by": "Opus spot check, task 536"
   },
   "team": "Senegal",
   "squad_number": 16

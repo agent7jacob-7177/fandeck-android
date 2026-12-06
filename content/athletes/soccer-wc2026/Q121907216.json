@@ -2,7 +2,7 @@
   "id": "Q121907216",
   "name": "Hélio Varela",
   "sport": "soccer",
-  "reviewed": false,
+  "reviewed": true,
   "description": "Cape Verdean footballer",
   "birth_date": "2002-05-03",
   "birth_place": "Almada",
@@ -22,11 +22,7 @@
   "awards": [],
   "facts": [
     {
-      "text": "Varela represents the Cape Verde national team.",
-      "source_url": "https://en.wikipedia.org/wiki/H%C3%A9lio_Varela"
-    },
-    {
-      "text": "Varela made his professional debut with Portimonense reserves in a Taça Liga match against Leixões.",
+      "text": "Varela made his professional debut in a Taça da Liga penalty shootout loss to Leixões on 30 July 2023.",
       "source_url": "https://en.wikipedia.org/wiki/H%C3%A9lio_Varela"
     }
   ],
@@ -46,7 +42,7 @@
     {
       "date": "2024-08-16",
       "kind": "other",
-      "text": "Varela joined the club Gent.",
+      "text": "Varela joined Gent.",
       "source_url": "https://en.wikipedia.org/wiki/H%C3%A9lio_Varela"
     }
   ],
@@ -58,7 +54,7 @@
     "https://en.wikipedia.org/wiki/H%C3%A9lio_Varela"
   ],
   "review": {
-    "status": "checked",
+    "status": "approved",
     "flags": [
       "no_photo",
       "no_teams",
@@ -85,12 +81,16 @@
       {
         "type": "fact",
         "text": "Varela represents the Cape Verde national team.",
-        "quote": "Varela plays for the Cape Verde national team"
+        "quote": "Varela plays for the Cape Verde national team",
+        "rejected": true,
+        "reason": "spot check (task 536): present-tense role, trivial; event 1 covers his debut"
       },
       {
         "type": "fact",
-        "text": "Varela made his professional debut with Portimonense reserves in a Taça Liga match against Leixões.",
-        "quote": "He made his professional debut with them in a 0–0 (5–4) Taça da Liga penalty shootout loss to Leixões on 30 July 2023"
+        "text": "Varela made his professional debut in a Taça da Liga penalty shootout loss to Leixões on 30 July 2023.",
+        "quote": "He made his professional debut with them in a 0–0 (5–4) Taça da Liga penalty shootout loss to Leixões on 30 July 2023",
+        "fixed_from": "Varela made his professional debut with Portimonense reserves in a Taça Liga match against Leixões.",
+        "fix_reason": "spot check (task 536): quote says 'with them'; Portimonense reserves not in quote or teams list"
       },
       {
         "type": "event",
@@ -116,12 +116,15 @@
       },
       {
         "type": "event",
-        "text": "Varela joined the club Gent.",
-        "quote": "On 16 August 2024, Varela joined Gent"
+        "text": "Varela joined Gent.",
+        "quote": "On 16 August 2024, Varela joined Gent",
+        "fixed_from": "Varela joined the club Gent.",
+        "fix_reason": "spot check (task 536): awkward wording"
       }
     ],
     "drafted_by": "qwen3.6-35b-a3b (agent7)",
-    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check",
+    "approved_by": "Opus spot check, task 536"
   },
   "team": "Cape Verde",
   "squad_number": 26

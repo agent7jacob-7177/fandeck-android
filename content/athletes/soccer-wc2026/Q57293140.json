@@ -2,7 +2,7 @@
   "id": "Q57293140",
   "name": "Thiago Almada",
   "sport": "soccer",
-  "reviewed": false,
+  "reviewed": true,
   "description": "Argentine footballer",
   "birth_date": "2001-04-26",
   "birth_place": "Fuerte Apache",
@@ -124,10 +124,6 @@
   "awards": [],
   "facts": [
     {
-      "text": "Almada became the first active Major League Soccer player to win the FIFA World Cup.",
-      "source_url": "https://en.wikipedia.org/wiki/Thiago_Almada"
-    },
-    {
       "text": "Almada scored his first international goal for Argentina against Panama on 23 March 2023.",
       "source_url": "https://en.wikipedia.org/wiki/Thiago_Almada"
     }
@@ -157,7 +153,7 @@
     "https://commons.wikimedia.org/wiki/File:Thiago_Almada_Argentina_v_Egypt_7_July_2026-045.jpg"
   ],
   "review": {
-    "status": "checked",
+    "status": "approved",
     "flags": [
       "fewer_than_3_facts",
       "record_claim",
@@ -174,7 +170,9 @@
       {
         "type": "fact",
         "text": "Almada became the first active Major League Soccer player to win the FIFA World Cup.",
-        "quote": "making history by becoming the first active Major League Soccer player to win the tournament."
+        "quote": "making history by becoming the first active Major League Soccer player to win the tournament.",
+        "rejected": true,
+        "reason": "spot check (task 536): quote says only 'the tournament' with no date; cannot name the World Cup"
       },
       {
         "type": "fact",
@@ -225,7 +223,8 @@
       }
     ],
     "drafted_by": "qwen3.6-35b-a3b (agent7)",
-    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check",
+    "approved_by": "Opus spot check, task 536"
   },
   "team": "Argentina",
   "squad_number": 16

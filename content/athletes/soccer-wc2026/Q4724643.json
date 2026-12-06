@@ -2,7 +2,7 @@
   "id": "Q4724643",
   "name": "Ali Alipour",
   "sport": "soccer",
-  "reviewed": false,
+  "reviewed": true,
   "description": "Iranian association football player",
   "birth_date": "1995-11-11",
   "birth_place": "Qaem Shahr",
@@ -116,10 +116,6 @@
     {
       "text": "Alipour was the Persian Gulf Pro League top goalscorer in the 2017–18 season with 19 goals.",
       "source_url": "https://en.wikipedia.org/wiki/Ali_Alipour"
-    },
-    {
-      "text": "He is the only player in Tehran derby history to have scored the winning goal in two derby matches.",
-      "source_url": "https://en.wikipedia.org/wiki/Ali_Alipour"
     }
   ],
   "events": [
@@ -145,7 +141,7 @@
     "https://commons.wikimedia.org/wiki/File:Iran_mens_national_football_team_training_125_(cropped).jpg"
   ],
   "review": {
-    "status": "checked",
+    "status": "approved",
     "flags": [
       "record_claim",
       "position_differs_from_list",
@@ -172,7 +168,9 @@
       {
         "type": "fact",
         "text": "He is the only player in Tehran derby history to have scored the winning goal in two derby matches.",
-        "quote": "He is the only player in Tehran derby history who has scored the winning goal in two derby matches."
+        "quote": "He is the only player in Tehran derby history who has scored the winning goal in two derby matches.",
+        "rejected": true,
+        "reason": "spot check (task 536): 'is the only player' standing with no date in quote"
       },
       {
         "type": "event",
@@ -206,7 +204,8 @@
       }
     ],
     "drafted_by": "qwen3.6-35b-a3b (agent7)",
-    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check",
+    "approved_by": "Opus spot check, task 536"
   },
   "team": "Iran",
   "squad_number": 11

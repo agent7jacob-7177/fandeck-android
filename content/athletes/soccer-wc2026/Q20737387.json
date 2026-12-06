@@ -2,7 +2,7 @@
   "id": "Q20737387",
   "name": "Dávinson Sánchez",
   "sport": "soccer",
-  "reviewed": false,
+  "reviewed": true,
   "description": "Colombian footballer",
   "birth_date": "1996-06-12",
   "birth_place": "Caloto",
@@ -94,10 +94,6 @@
       "source_url": "https://en.wikipedia.org/wiki/Davinson_S%C3%A1nchez"
     },
     {
-      "text": "He was appointed captain of the Colombia national team in September 2026.",
-      "source_url": "https://en.wikipedia.org/wiki/Davinson_S%C3%A1nchez"
-    },
-    {
       "text": "Sánchez won the 2016 Copa Libertadores with Atlético Nacional.",
       "source_url": "https://en.wikipedia.org/wiki/Davinson_S%C3%A1nchez"
     }
@@ -139,7 +135,7 @@
     "https://commons.wikimedia.org/wiki/File:D%C3%A1vinson_S%C3%A1nchez_Galatasaray_20261123.jpg"
   ],
   "review": {
-    "status": "checked",
+    "status": "approved",
     "flags": [
       "no_club_stats",
       "record_claim",
@@ -165,7 +161,9 @@
       {
         "type": "fact",
         "text": "He was appointed captain of the Colombia national team in September 2026.",
-        "quote": "He was appointed Colombia captain in September 2026."
+        "quote": "He was appointed Colombia captain in September 2026.",
+        "rejected": true,
+        "reason": "spot check (task 536): duplicates event 3 (captaincy, September 2026)"
       },
       {
         "type": "fact",
@@ -201,7 +199,8 @@
       }
     ],
     "drafted_by": "qwen3.6-35b-a3b (agent07)",
-    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check",
+    "approved_by": "Opus spot check, task 536"
   },
   "team": "Colombia",
   "squad_number": 23

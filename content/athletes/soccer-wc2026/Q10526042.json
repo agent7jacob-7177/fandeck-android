@@ -2,7 +2,7 @@
   "id": "Q10526042",
   "name": "Jalal Hasan",
   "sport": "soccer",
-  "reviewed": false,
+  "reviewed": true,
   "description": "Iraqi footballer",
   "birth_date": "1991-05-18",
   "birth_place": "Al Diwaniyah",
@@ -102,10 +102,6 @@
   "awards": [],
   "facts": [
     {
-      "text": "He is the only Iraqi goalkeeper to start in three consecutive Asian Cup campaigns.",
-      "source_url": "https://en.wikipedia.org/wiki/Jalal_Hassan"
-    },
-    {
       "text": "He led the Iraqi national team to victory in the 25th Arabian Gulf Cup, ending a 35-year wait for the trophy.",
       "source_url": "https://en.wikipedia.org/wiki/Jalal_Hassan"
     },
@@ -118,7 +114,7 @@
     {
       "date": "2017",
       "kind": "debut",
-      "text": "He made his debut for Al-Zawra'a in the 2017 Iraqi Super Cup, saving two penalties in the shootout.",
+      "text": "He made his debut in the 2017 Iraqi Super Cup, leading Al-Zawraa to victory by saving two penalties in the shootout.",
       "source_url": "https://en.wikipedia.org/wiki/Jalal_Hassan"
     }
   ],
@@ -132,7 +128,7 @@
     "https://commons.wikimedia.org/wiki/File:Jalal12.JPG"
   ],
   "review": {
-    "status": "checked",
+    "status": "approved",
     "flags": [
       "record_claim",
       "club_not_in_teams",
@@ -149,7 +145,9 @@
       {
         "type": "fact",
         "text": "He is the only Iraqi goalkeeper to start in three consecutive Asian Cup campaigns.",
-        "quote": "He is the only Iraqi goalkeeper to claim the starting position in three consecutive Asian Cup campaigns."
+        "quote": "He is the only Iraqi goalkeeper to claim the starting position in three consecutive Asian Cup campaigns.",
+        "rejected": true,
+        "reason": "spot check (task 536): present-tense record with no date"
       },
       {
         "type": "fact",
@@ -175,8 +173,10 @@
       },
       {
         "type": "event",
-        "text": "He made his debut for Al-Zawra'a in the 2017 Iraqi Super Cup, saving two penalties in the shootout.",
-        "quote": "He made his debut in the 2017 Iraqi Super Cup, leading Al-Zawraa to a victory over rivals Al Quwa Al Jawiya by saving two penalties in the shootout."
+        "text": "He made his debut in the 2017 Iraqi Super Cup, leading Al-Zawraa to victory by saving two penalties in the shootout.",
+        "quote": "He made his debut in the 2017 Iraqi Super Cup, leading Al-Zawraa to a victory over rivals Al Quwa Al Jawiya by saving two penalties in the shootout.",
+        "fixed_from": "He made his debut for Al-Zawra'a in the 2017 Iraqi Super Cup, saving two penalties in the shootout.",
+        "fix_reason": "spot check (task 536): club spelled 'Al-Zawraa' in quote"
       },
       {
         "type": "event",
@@ -199,7 +199,8 @@
       }
     ],
     "drafted_by": "qwen3.6-35b-a3b (agent07)",
-    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check",
+    "approved_by": "Opus spot check, task 536"
   },
   "team": "Iraq",
   "squad_number": 12

@@ -2,7 +2,7 @@
   "id": "Q26932598",
   "name": "Achraf Hakimi",
   "sport": "soccer",
-  "reviewed": false,
+  "reviewed": true,
   "description": "Moroccan-Spanish footballer (born 1998)",
   "birth_date": "1998-11-04",
   "birth_place": "Madrid",
@@ -120,10 +120,6 @@
     {
       "text": "Hakimi signed with Paris Saint-Germain in 2021 for a reported fee of €68 million.",
       "source_url": "https://en.wikipedia.org/wiki/Achraf_Hakimi"
-    },
-    {
-      "text": "Hakimi became the most decorated African footballer in history with 19 major trophies.",
-      "source_url": "https://en.wikipedia.org/wiki/Achraf_Hakimi"
     }
   ],
   "events": [
@@ -152,7 +148,7 @@
     "https://commons.wikimedia.org/wiki/File:Achraf_Hakimi_Morocco_v_Norway_7_June_2026-16.jpg"
   ],
   "review": {
-    "status": "checked",
+    "status": "approved",
     "flags": [
       "fewer_than_3_facts",
       "record_claim"
@@ -179,7 +175,9 @@
       {
         "type": "fact",
         "text": "Hakimi became the most decorated African footballer in history with 19 major trophies.",
-        "quote": "It was also the 19th major trophy of his career, surpassing the totals of both Eto'o and Yaya Touré to become the most decorated African footballer in history."
+        "quote": "It was also the 19th major trophy of his career, surpassing the totals of both Eto'o and Yaya Touré to become the most decorated African footballer in history.",
+        "rejected": true,
+        "reason": "spot check (task 536): most decorated African footballer / 19 trophies: no date in quote"
       },
       {
         "type": "fact",
@@ -219,7 +217,8 @@
       }
     ],
     "drafted_by": "qwen3.6-35b-a3b (agent07)",
-    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check",
+    "approved_by": "Opus spot check, task 536"
   },
   "team": "Morocco",
   "squad_number": 2

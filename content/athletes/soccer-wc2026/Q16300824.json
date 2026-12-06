@@ -2,7 +2,7 @@
   "id": "Q16300824",
   "name": "Jefferson Lerma",
   "sport": "soccer",
-  "reviewed": false,
+  "reviewed": true,
   "description": "Colombian association football player",
   "birth_date": "1994-10-25",
   "birth_place": "El Cerrito",
@@ -112,7 +112,7 @@
     {
       "date": "2016-08-13",
       "kind": "other",
-      "text": "Lerma agreed to a one-year loan contract with Levante while disputing the 2016 Summer Olympics.",
+      "text": "Lerma agreed to a one-year loan contract with Levante while playing at the 2016 Summer Olympics with Colombia.",
       "source_url": "https://en.wikipedia.org/wiki/Jefferson_Lerma"
     },
     {
@@ -132,7 +132,7 @@
     "https://commons.wikimedia.org/wiki/File:Jefferson_Lerma_2018.png"
   ],
   "review": {
-    "status": "checked",
+    "status": "approved",
     "flags": [
       "fewer_than_3_facts",
       "record_claim"
@@ -169,8 +169,10 @@
       },
       {
         "type": "event",
-        "text": "Lerma agreed to a one-year loan contract with Levante while disputing the 2016 Summer Olympics.",
-        "quote": "While disputing the 2016 Summer Olympics with Colombia on 13 August, Lerma agreed to a one-year loan contract with La Liga club Levante"
+        "text": "Lerma agreed to a one-year loan contract with Levante while playing at the 2016 Summer Olympics with Colombia.",
+        "quote": "While disputing the 2016 Summer Olympics with Colombia on 13 August, Lerma agreed to a one-year loan contract with La Liga club Levante",
+        "fixed_from": "Lerma agreed to a one-year loan contract with Levante while disputing the 2016 Summer Olympics.",
+        "fix_reason": "spot check (task 536): 'disputing' is not idiomatic English"
       },
       {
         "type": "event",
@@ -191,7 +193,8 @@
       }
     ],
     "drafted_by": "qwen3.6-35b-a3b (agent7)",
-    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check",
+    "approved_by": "Opus spot check, task 536"
   },
   "team": "Colombia",
   "squad_number": 16

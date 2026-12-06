@@ -2,7 +2,7 @@
   "id": "Q2070073",
   "name": "Rodrigo Aguirre",
   "sport": "soccer",
-  "reviewed": false,
+  "reviewed": true,
   "description": "Uruguayan footballer",
   "birth_date": "1994-10-01",
   "birth_place": "Montevideo",
@@ -143,7 +143,7 @@
   "awards": [],
   "facts": [
     {
-      "text": "Aguirre began his professional career at Liverpool Montevideo after signing his first contract at age twelve.",
+      "text": "Aguirre joined Liverpool Montevideo at twelve, where he signed his first contract and began his professional career.",
       "source_url": "https://en.wikipedia.org/wiki/Rodrigo_Aguirre"
     },
     {
@@ -159,13 +159,13 @@
     {
       "date": "2012",
       "kind": "milestone",
-      "text": "Aguirre scored his first professional goal in the Copa Sudamericana against Envigado.",
+      "text": "Aguirre scored his first goal in the 2012 Copa Sudamericana against Envigado.",
       "source_url": "https://en.wikipedia.org/wiki/Rodrigo_Aguirre"
     },
     {
       "date": "2024-11-15",
       "kind": "debut",
-      "text": "Aguirre made his senior international debut for Uruguay against Colombia, scoring a goal in the 60th minute.",
+      "text": "Aguirre made his debut for Uruguay in a World Cup qualifier against Colombia, scoring in the 60th minute.",
       "source_url": "https://en.wikipedia.org/wiki/Rodrigo_Aguirre"
     }
   ],
@@ -178,7 +178,7 @@
     "https://en.wikipedia.org/wiki/Rodrigo_Aguirre"
   ],
   "review": {
-    "status": "checked",
+    "status": "approved",
     "flags": [
       "no_photo",
       "no_national_spell"
@@ -193,8 +193,10 @@
       },
       {
         "type": "fact",
-        "text": "Aguirre began his professional career at Liverpool Montevideo after signing his first contract at age twelve.",
-        "quote": "At twelve, he joined Liverpool Montevideo, where he signed his first contract and began his professional career."
+        "text": "Aguirre joined Liverpool Montevideo at twelve, where he signed his first contract and began his professional career.",
+        "quote": "At twelve, he joined Liverpool Montevideo, where he signed his first contract and began his professional career.",
+        "fixed_from": "Aguirre began his professional career at Liverpool Montevideo after signing his first contract at age twelve.",
+        "fix_reason": "spot check (task 536): quote does not say he signed his first contract at twelve"
       },
       {
         "type": "fact",
@@ -220,8 +222,10 @@
       },
       {
         "type": "event",
-        "text": "Aguirre scored his first professional goal in the Copa Sudamericana against Envigado.",
-        "quote": "scoring his first goal in the 2012 Copa Sudamericana against Envigado."
+        "text": "Aguirre scored his first goal in the 2012 Copa Sudamericana against Envigado.",
+        "quote": "scoring his first goal in the 2012 Copa Sudamericana against Envigado.",
+        "fixed_from": "Aguirre scored his first professional goal in the Copa Sudamericana against Envigado.",
+        "fix_reason": "spot check (task 536): quote says 'first goal', not 'first professional goal'"
       },
       {
         "type": "event",
@@ -232,8 +236,10 @@
       },
       {
         "type": "event",
-        "text": "Aguirre made his senior international debut for Uruguay against Colombia, scoring a goal in the 60th minute.",
-        "quote": "On 15 November 2024, Aguirre made his debut in a World Cup qualifier match against Colombia. He was featured in the starting line-up and scored his first goal during the second half in the 60th minute of the match."
+        "text": "Aguirre made his debut for Uruguay in a World Cup qualifier against Colombia, scoring in the 60th minute.",
+        "quote": "On 15 November 2024, Aguirre made his debut in a World Cup qualifier match against Colombia. He was featured in the starting line-up and scored his first goal during the second half in the 60th minute of the match.",
+        "fixed_from": "Aguirre made his senior international debut for Uruguay against Colombia, scoring a goal in the 60th minute.",
+        "fix_reason": "spot check (task 536): quote does not say 'senior international'"
       },
       {
         "type": "event",
@@ -244,7 +250,8 @@
       }
     ],
     "drafted_by": "qwen3.6-35b-a3b (agent07)",
-    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check",
+    "approved_by": "Opus spot check, task 536"
   },
   "team": "Uruguay",
   "squad_number": 19

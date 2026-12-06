@@ -2,7 +2,7 @@
   "id": "Q10554558",
   "name": "Jonathan Osorio",
   "sport": "soccer",
-  "reviewed": false,
+  "reviewed": true,
   "description": "Canadian soccer player",
   "birth_date": "1992-06-12",
   "birth_place": "Toronto",
@@ -76,19 +76,11 @@
   "awards": [],
   "facts": [
     {
-      "text": "Jonathan Osorio holds the Toronto FC record for most appearances.",
-      "source_url": "https://en.wikipedia.org/wiki/Jonathan_Osorio"
-    },
-    {
       "text": "Osorio won the 2017 MLS Cup as part of Toronto FC's treble-winning season.",
       "source_url": "https://en.wikipedia.org/wiki/Jonathan_Osorio"
     },
     {
       "text": "He scored his first international goal against Bermuda in January 2017.",
-      "source_url": "https://en.wikipedia.org/wiki/Jonathan_Osorio"
-    },
-    {
-      "text": "Osorio earned more than 90 caps for the Canada national team.",
       "source_url": "https://en.wikipedia.org/wiki/Jonathan_Osorio"
     }
   ],
@@ -97,12 +89,6 @@
       "date": "2013-03-09",
       "kind": "debut",
       "text": "Osorio made his Major League Soccer debut against Sporting Kansas City.",
-      "source_url": "https://en.wikipedia.org/wiki/Jonathan_Osorio"
-    },
-    {
-      "date": "2022-03-27",
-      "kind": "milestone",
-      "text": "Canada sealed World Cup qualification with a 4–0 win over Jamaica.",
       "source_url": "https://en.wikipedia.org/wiki/Jonathan_Osorio"
     }
   ],
@@ -116,7 +102,7 @@
     "https://commons.wikimedia.org/wiki/File:Jonathan_Osorio_Canada_v_Qatar_18_June_2026-029.jpg"
   ],
   "review": {
-    "status": "checked",
+    "status": "approved",
     "flags": [
       "record_claim"
     ],
@@ -124,7 +110,9 @@
       {
         "type": "fact",
         "text": "Jonathan Osorio holds the Toronto FC record for most appearances.",
-        "quote": "He holds the Toronto FC record for most appearances"
+        "quote": "He holds the Toronto FC record for most appearances",
+        "rejected": true,
+        "reason": "spot check (task 536): club appearance record with no date"
       },
       {
         "type": "fact",
@@ -139,7 +127,9 @@
       {
         "type": "fact",
         "text": "Osorio earned more than 90 caps for the Canada national team.",
-        "quote": "At international level Osorio has earned more than 90 caps for Canada"
+        "quote": "At international level Osorio has earned more than 90 caps for Canada",
+        "rejected": true,
+        "reason": "spot check (task 536): running cap total 'has earned more than 90 caps', no date"
       },
       {
         "type": "fact",
@@ -161,7 +151,9 @@
       {
         "type": "event",
         "text": "Canada sealed World Cup qualification with a 4–0 win over Jamaica.",
-        "quote": "Canada sealed qualification on March 27, 2022, beating Jamaica 4–0 at BMO Field"
+        "quote": "Canada sealed qualification on March 27, 2022, beating Jamaica 4–0 at BMO Field",
+        "rejected": true,
+        "reason": "spot check (task 536): quote does not say World Cup and does not mention the player"
       },
       {
         "type": "event",
@@ -177,7 +169,8 @@
       }
     ],
     "drafted_by": "qwen3.6-35b-a3b (agent07)",
-    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check",
+    "approved_by": "Opus spot check, task 536"
   },
   "team": "Canada",
   "squad_number": 21

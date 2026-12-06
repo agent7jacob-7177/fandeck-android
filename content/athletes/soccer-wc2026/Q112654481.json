@@ -2,7 +2,7 @@
   "id": "Q112654481",
   "name": "Adel Boulbina",
   "sport": "soccer",
-  "reviewed": false,
+  "reviewed": true,
   "description": "Algerian footballer",
   "birth_date": "2003-05-02",
   "birth_place": "El Milia",
@@ -28,14 +28,6 @@
   "teams": [],
   "awards": [],
   "facts": [
-    {
-      "text": "His transfer to Al Duhail was estimated at over €4 million, marking a record for a player transferred from the Algerian league.",
-      "source_url": "https://en.wikipedia.org/wiki/Adil_Boulbina"
-    },
-    {
-      "text": "Boulbina signed a five-year deal with Al Duhail SC on June 19, 2025.",
-      "source_url": "https://en.wikipedia.org/wiki/Adil_Boulbina"
-    },
     {
       "text": "Boulbina joined the Saudi Pro League club Al-Diriyah on August 22, 2026.",
       "source_url": "https://en.wikipedia.org/wiki/Adil_Boulbina"
@@ -63,7 +55,7 @@
     {
       "date": "2026-01-06",
       "kind": "milestone",
-      "text": "Boulbina scored the only goal in a 1–0 win over DR Congo in the round of 16 of the Africa Cup of Nations.",
+      "text": "Boulbina scored the only goal in a 1–0 extra-time win over DR Congo in the round of 16 of the African competition.",
       "source_url": "https://en.wikipedia.org/wiki/Adil_Boulbina"
     },
     {
@@ -82,7 +74,7 @@
     "https://commons.wikimedia.org/wiki/File:Adel_Boulbina.jpg"
   ],
   "review": {
-    "status": "checked",
+    "status": "approved",
     "flags": [
       "no_teams",
       "record_claim",
@@ -107,12 +99,16 @@
       {
         "type": "fact",
         "text": "His transfer to Al Duhail was estimated at over €4 million, marking a record for a player transferred from the Algerian league.",
-        "quote": "The transfer fee is estimated at over €4 million, which would mark a record for a player transferred from the Algerian league"
+        "quote": "The transfer fee is estimated at over €4 million, which would mark a record for a player transferred from the Algerian league",
+        "rejected": true,
+        "reason": "spot check (task 536): quote says the fee 'would mark' a record (estimate, hedged) and gives no date"
       },
       {
         "type": "fact",
         "text": "Boulbina signed a five-year deal with Al Duhail SC on June 19, 2025.",
-        "quote": "On 19 June 2025, Boulbina has signed a 5 year deal with Al-Duhail SC"
+        "quote": "On 19 June 2025, Boulbina has signed a 5 year deal with Al-Duhail SC",
+        "rejected": true,
+        "reason": "spot check (task 536): repeats event 1"
       },
       {
         "type": "fact",
@@ -136,8 +132,10 @@
       },
       {
         "type": "event",
-        "text": "Boulbina scored the only goal in a 1–0 win over DR Congo in the round of 16 of the Africa Cup of Nations.",
-        "quote": "On 6 January 2026, he scored the only goal in a 1–0 win after extra time over DR Congo in the round of 16 of the African competition."
+        "text": "Boulbina scored the only goal in a 1–0 extra-time win over DR Congo in the round of 16 of the African competition.",
+        "quote": "On 6 January 2026, he scored the only goal in a 1–0 win after extra time over DR Congo in the round of 16 of the African competition.",
+        "fixed_from": "Boulbina scored the only goal in a 1–0 win over DR Congo in the round of 16 of the Africa Cup of Nations.",
+        "fix_reason": "spot check (task 536): quote says 'the African competition', not Africa Cup of Nations; also extra time"
       },
       {
         "type": "event",
@@ -146,7 +144,8 @@
       }
     ],
     "drafted_by": "qwen3.6-35b-a3b (agent7)",
-    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check",
+    "approved_by": "Opus spot check, task 536"
   },
   "team": "Algeria",
   "squad_number": 20

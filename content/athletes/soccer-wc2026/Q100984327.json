@@ -2,7 +2,7 @@
   "id": "Q100984327",
   "name": "Evidence Makgopa",
   "sport": "soccer",
-  "reviewed": false,
+  "reviewed": true,
   "description": "South African soccer player",
   "birth_date": "2000-06-05",
   "birth_place": "Fetakgomo Local Municipality",
@@ -22,15 +22,15 @@
   "awards": [],
   "facts": [
     {
-      "text": "Makgopa made his debut for Baroka on 23 February 2020 in a Nedbank Cup match against Hungry Lions.",
+      "text": "Makgopa made his club debut on 23 February 2020 in a Nedbank Cup match against Hungry Lions.",
       "source_url": "https://en.wikipedia.org/wiki/Evidence_Makgopa"
     },
     {
-      "text": "Makgopa scored a brace in his first league match for Baroka against Black Leopards.",
+      "text": "Makgopa scored his first league goals with a brace in a 2–0 victory over Black Leopards.",
       "source_url": "https://en.wikipedia.org/wiki/Evidence_Makgopa"
     },
     {
-      "text": "Makgopa made his senior debut for South Africa on 8 June 2021 against Uganda, scoring two goals.",
+      "text": "Makgopa made his debut for South Africa on 8 June 2021 against Uganda, scoring two goals.",
       "source_url": "https://en.wikipedia.org/wiki/Evidence_Makgopa"
     }
   ],
@@ -38,7 +38,7 @@
     {
       "date": "2020-03-01",
       "kind": "debut",
-      "text": "Makgopa made his league debut for Baroka in a match against Bloemfontein Celtic.",
+      "text": "Makgopa made his league debut in a 2–1 defeat to Bloemfontein Celtic.",
       "source_url": "https://en.wikipedia.org/wiki/Evidence_Makgopa"
     },
     {
@@ -62,7 +62,7 @@
     "https://en.wikipedia.org/wiki/Evidence_Makgopa"
   ],
   "review": {
-    "status": "checked",
+    "status": "approved",
     "flags": [
       "no_photo",
       "no_teams",
@@ -79,18 +79,24 @@
       },
       {
         "type": "fact",
-        "text": "Makgopa made his debut for Baroka on 23 February 2020 in a Nedbank Cup match against Hungry Lions.",
-        "quote": "He made his debut for the club on 23 February 2020 in a 2–2 Nedbank Cup draw with Hungry Lions"
+        "text": "Makgopa made his club debut on 23 February 2020 in a Nedbank Cup match against Hungry Lions.",
+        "quote": "He made his debut for the club on 23 February 2020 in a 2–2 Nedbank Cup draw with Hungry Lions",
+        "fixed_from": "Makgopa made his debut for Baroka on 23 February 2020 in a Nedbank Cup match against Hungry Lions.",
+        "fix_reason": "spot check (task 536): quote says 'the club'; teams list empty, Baroka not anchored"
       },
       {
         "type": "fact",
-        "text": "Makgopa scored a brace in his first league match for Baroka against Black Leopards.",
-        "quote": "He scored his first league goals for the club the following week as he scored a brace in a 2–0 victory over Black Leopards."
+        "text": "Makgopa scored his first league goals with a brace in a 2–0 victory over Black Leopards.",
+        "quote": "He scored his first league goals for the club the following week as he scored a brace in a 2–0 victory over Black Leopards.",
+        "fixed_from": "Makgopa scored a brace in his first league match for Baroka against Black Leopards.",
+        "fix_reason": "spot check (task 536): quote says first league goals, not first league match; Baroka not anchored"
       },
       {
         "type": "fact",
-        "text": "Makgopa made his senior debut for South Africa on 8 June 2021 against Uganda, scoring two goals.",
-        "quote": "On 8 June 2021, Makgopa made his debut for South Africa as a substitute against Uganda and scored a brace in a 3–2 win."
+        "text": "Makgopa made his debut for South Africa on 8 June 2021 against Uganda, scoring two goals.",
+        "quote": "On 8 June 2021, Makgopa made his debut for South Africa as a substitute against Uganda and scored a brace in a 3–2 win.",
+        "fixed_from": "Makgopa made his senior debut for South Africa on 8 June 2021 against Uganda, scoring two goals.",
+        "fix_reason": "spot check (task 536): quote says 'debut', not senior"
       },
       {
         "type": "fact",
@@ -107,8 +113,10 @@
       },
       {
         "type": "event",
-        "text": "Makgopa made his league debut for Baroka in a match against Bloemfontein Celtic.",
-        "quote": "He made his league debut on 1 March 2020 in a 2–1 defeat to Bloemfontein Celtic"
+        "text": "Makgopa made his league debut in a 2–1 defeat to Bloemfontein Celtic.",
+        "quote": "He made his league debut on 1 March 2020 in a 2–1 defeat to Bloemfontein Celtic",
+        "fixed_from": "Makgopa made his league debut for Baroka in a match against Bloemfontein Celtic.",
+        "fix_reason": "spot check (task 536): quote does not name Baroka; teams list empty"
       },
       {
         "type": "event",
@@ -129,7 +137,8 @@
       }
     ],
     "drafted_by": "qwen3.6-35b-a3b (agent07)",
-    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check",
+    "approved_by": "Opus spot check, task 536"
   },
   "team": "South Africa",
   "squad_number": 17

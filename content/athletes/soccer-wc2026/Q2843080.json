@@ -2,7 +2,7 @@
   "id": "Q2843080",
   "name": "Enner Valencia",
   "sport": "soccer",
-  "reviewed": false,
+  "reviewed": true,
   "description": "Ecuadorian association football player",
   "birth_date": "1989-11-04",
   "birth_place": "San Lorenzo",
@@ -149,11 +149,7 @@
   "awards": [],
   "facts": [
     {
-      "text": "Enner Valencia is Ecuador's all-time top international goalscorer with 49 goals.",
-      "source_url": "https://en.wikipedia.org/wiki/Enner_Valencia"
-    },
-    {
-      "text": "Valencia holds the record for the most goals scored by a South American player in consecutive World Cup matches, with six.",
+      "text": "Valencia became the first South American player to score six consecutive World Cup goals for his team.",
       "source_url": "https://en.wikipedia.org/wiki/Enner_Valencia"
     },
     {
@@ -181,7 +177,7 @@
     "https://commons.wikimedia.org/wiki/File:Enner_Valencia_Cote_D%27Ivoire_v_Ecuador_14_June_2026-95.jpg"
   ],
   "review": {
-    "status": "checked",
+    "status": "approved",
     "flags": [
       "record_claim"
     ],
@@ -189,12 +185,16 @@
       {
         "type": "fact",
         "text": "Enner Valencia is Ecuador's all-time top international goalscorer with 49 goals.",
-        "quote": "Valencia is Ecuador's all-time top scorer with 49 goals"
+        "quote": "Valencia is Ecuador's all-time top scorer with 49 goals",
+        "rejected": true,
+        "reason": "spot check (task 536): all-time top scorer with 49 goals: no date in quote"
       },
       {
         "type": "fact",
-        "text": "Valencia holds the record for the most goals scored by a South American player in consecutive World Cup matches, with six.",
-        "quote": "thus becoming the first South American player to score six consecutive World Cup goals for their team"
+        "text": "Valencia became the first South American player to score six consecutive World Cup goals for his team.",
+        "quote": "thus becoming the first South American player to score six consecutive World Cup goals for their team",
+        "fixed_from": "Valencia holds the record for the most goals scored by a South American player in consecutive World Cup matches, with six.",
+        "fix_reason": "spot check (task 536): quote says first South American to score six consecutive World Cup goals for his team, not 'holds the record for most goals'"
       },
       {
         "type": "fact",
@@ -238,7 +238,8 @@
       }
     ],
     "drafted_by": "qwen3.6-35b-a3b (agent7)",
-    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check",
+    "approved_by": "Opus spot check, task 536"
   },
   "team": "Ecuador",
   "squad_number": 13

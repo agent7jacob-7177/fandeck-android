@@ -2,7 +2,7 @@
   "id": "Q59782306",
   "name": "Adam Hložek",
   "sport": "soccer",
-  "reviewed": false,
+  "reviewed": true,
   "description": "Czech association football player (born 2002)",
   "birth_date": "2002-07-25",
   "birth_place": "Ivančice",
@@ -151,7 +151,7 @@
     "https://commons.wikimedia.org/wiki/File:Adam_Hlo%C5%BEek,_2022-07-31,_Saisoner%C3%B6ffnung_Bayer_04,_Leverkusen_(2)_(cropped).jpg"
   ],
   "review": {
-    "status": "checked",
+    "status": "approved",
     "flags": [
       "record_claim"
     ],
@@ -211,7 +211,8 @@
       }
     ],
     "drafted_by": "qwen3.6-35b-a3b (agent07)",
-    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check",
+    "approved_by": "Opus spot check, task 536"
   },
   "team": "Czech Republic",
   "squad_number": 9

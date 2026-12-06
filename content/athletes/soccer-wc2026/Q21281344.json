@@ -2,7 +2,7 @@
   "id": "Q21281344",
   "name": "Dodi Lukebakio",
   "sport": "soccer",
-  "reviewed": false,
+  "reviewed": true,
   "description": "Belgian association football player (born 1997)",
   "birth_date": "1997-09-24",
   "birth_place": "Asse",
@@ -106,43 +106,30 @@
     }
   ],
   "awards": [],
-  "facts": [
-    {
-      "text": "He holds French citizenship due to his father.",
-      "source_url": "https://en.wikipedia.org/wiki/Dodi_Luk%C3%A9bakio"
-    },
-    {
-      "text": "He became the first player in Bundesliga history to score three goals against Manuel Neuer.",
-      "source_url": "https://en.wikipedia.org/wiki/Dodi_Luk%C3%A9bakio"
-    },
-    {
-      "text": "He joined Benfica for a transfer fee of €20 million plus €4 million in bonuses.",
-      "source_url": "https://en.wikipedia.org/wiki/Dodi_Luk%C3%A9bakio"
-    }
-  ],
+  "facts": [],
   "events": [
     {
       "date": "2015-10-25",
       "kind": "debut",
-      "text": "Made his professional debut for Anderlecht against Club Brugge.",
+      "text": "Lukébakio made his professional debut for Anderlecht against Club Brugge.",
       "source_url": "https://en.wikipedia.org/wiki/Dodi_Luk%C3%A9bakio"
     },
     {
       "date": "2018-11-24",
       "kind": "record",
-      "text": "Scored three goals against Manuel Neuer in a 3–3 draw against Bayern Munich.",
+      "text": "Lukébakio became the first player in Bundesliga history to score three goals against Manuel Neuer, in a 3–3 draw against Bayern Munich.",
       "source_url": "https://en.wikipedia.org/wiki/Dodi_Luk%C3%A9bakio"
     },
     {
       "date": "2023-10-14",
       "kind": "milestone",
-      "text": "Scored his first two senior international goals for Belgium against Austria.",
+      "text": "Lukébakio scored his first two senior international goals for Belgium against Austria.",
       "source_url": "https://en.wikipedia.org/wiki/Dodi_Luk%C3%A9bakio"
     },
     {
       "date": "2026-05-15",
       "kind": "other",
-      "text": "Named in Belgium's squad for the 2026 FIFA World Cup.",
+      "text": "Lukébakio was named in Belgium's squad for the 2026 FIFA World Cup.",
       "source_url": "https://en.wikipedia.org/wiki/Dodi_Luk%C3%A9bakio"
     }
   ],
@@ -158,7 +145,7 @@
     "https://commons.wikimedia.org/wiki/File:Dodi_Lukebakio_Belgium_v_USA_6_July_2026-028.jpg"
   ],
   "review": {
-    "status": "checked",
+    "status": "approved",
     "flags": [
       "no_club_stats",
       "record_claim",
@@ -175,27 +162,37 @@
       {
         "type": "fact",
         "text": "He holds French citizenship due to his father.",
-        "quote": "Lukébakio holds  French citizenship from his father since Congolese citizenship is not compatible with dual citizenship."
+        "quote": "Lukébakio holds  French citizenship from his father since Congolese citizenship is not compatible with dual citizenship.",
+        "rejected": true,
+        "reason": "spot check (task 536): citizenship/family detail, not sporting"
       },
       {
         "type": "fact",
         "text": "He became the first player in Bundesliga history to score three goals against Manuel Neuer.",
-        "quote": "Lukébakio became the first player in Bundesliga history to net three goals against Manuel Neuer"
+        "quote": "Lukébakio became the first player in Bundesliga history to net three goals against Manuel Neuer",
+        "rejected": true,
+        "reason": "spot check (task 536): same as event 1"
       },
       {
         "type": "fact",
         "text": "He joined Benfica for a transfer fee of €20 million plus €4 million in bonuses.",
-        "quote": "Lukébakio joined Primeira Liga club Benfica for a transfer fee of €20 million, plus €4 million in bonuses."
+        "quote": "Lukébakio joined Primeira Liga club Benfica for a transfer fee of €20 million, plus €4 million in bonuses.",
+        "rejected": true,
+        "reason": "spot check (task 536): transfer with no date in quote"
       },
       {
         "type": "event",
-        "text": "Made his professional debut for Anderlecht against Club Brugge.",
-        "quote": "On 25 October 2015, Lukébakio made his professional debut in the 79th minute as a substitute for Youri Tielemans in a Belgian First Division A match against Club Brugge"
+        "text": "Lukébakio made his professional debut for Anderlecht against Club Brugge.",
+        "quote": "On 25 October 2015, Lukébakio made his professional debut in the 79th minute as a substitute for Youri Tielemans in a Belgian First Division A match against Club Brugge",
+        "fixed_from": "Made his professional debut for Anderlecht against Club Brugge.",
+        "fix_reason": "spot check (task 536): missing subject"
       },
       {
         "type": "event",
-        "text": "Scored three goals against Manuel Neuer in a 3–3 draw against Bayern Munich.",
-        "quote": "On 24 November 2018, Lukébakio became the first player in Bundesliga history to net three goals against Manuel Neuer in a 3–3 draw against Bayern Munich."
+        "text": "Lukébakio became the first player in Bundesliga history to score three goals against Manuel Neuer, in a 3–3 draw against Bayern Munich.",
+        "quote": "On 24 November 2018, Lukébakio became the first player in Bundesliga history to net three goals against Manuel Neuer in a 3–3 draw against Bayern Munich.",
+        "fixed_from": "Scored three goals against Manuel Neuer in a 3–3 draw against Bayern Munich.",
+        "fix_reason": "spot check (task 536): missing subject"
       },
       {
         "type": "event",
@@ -205,17 +202,22 @@
       },
       {
         "type": "event",
-        "text": "Scored his first two senior international goals for Belgium against Austria.",
-        "quote": "On 14 October 2023, Lukébakio scored his first two senior international goals in Belgium's 3–2 UEFA Euro 2024 qualifying win over Austria."
+        "text": "Lukébakio scored his first two senior international goals for Belgium against Austria.",
+        "quote": "On 14 October 2023, Lukébakio scored his first two senior international goals in Belgium's 3–2 UEFA Euro 2024 qualifying win over Austria.",
+        "fixed_from": "Scored his first two senior international goals for Belgium against Austria.",
+        "fix_reason": "spot check (task 536): missing subject"
       },
       {
         "type": "event",
-        "text": "Named in Belgium's squad for the 2026 FIFA World Cup.",
-        "quote": "On 15 May 2026, he was named in Belgium's squad for the 2026 FIFA World Cup."
+        "text": "Lukébakio was named in Belgium's squad for the 2026 FIFA World Cup.",
+        "quote": "On 15 May 2026, he was named in Belgium's squad for the 2026 FIFA World Cup.",
+        "fixed_from": "Named in Belgium's squad for the 2026 FIFA World Cup.",
+        "fix_reason": "spot check (task 536): missing subject"
       }
     ],
     "drafted_by": "qwen3.6-35b-a3b (agent07)",
-    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check",
+    "approved_by": "Opus spot check, task 536"
   },
   "team": "Belgium",
   "squad_number": 14

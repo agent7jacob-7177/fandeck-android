@@ -2,7 +2,7 @@
   "id": "Q101764291",
   "name": "Luiz Henrique",
   "sport": "soccer",
-  "reviewed": false,
+  "reviewed": true,
   "description": "Brazilian footballer (born 2001)",
   "birth_date": "2001-01-02",
   "birth_place": "Petrópolis",
@@ -108,7 +108,7 @@
       "source_url": "https://en.wikipedia.org/wiki/Luiz_Henrique_(footballer,_born_2001)"
     },
     {
-      "text": "Luiz Henrique made his senior debut for the Brazil national team on 6 September 2024 in a World Cup qualifier against Ecuador.",
+      "text": "Luiz Henrique made his debut for the Brazil national team on 6 September 2024 in a World Cup qualifier against Ecuador.",
       "source_url": "https://en.wikipedia.org/wiki/Luiz_Henrique_(footballer,_born_2001)"
     },
     {
@@ -139,7 +139,7 @@
     "https://commons.wikimedia.org/wiki/File:Luiz_Henrique_Brazil_V_Morocco_13_June_2026-147.jpg"
   ],
   "review": {
-    "status": "checked",
+    "status": "approved",
     "flags": [
       "record_claim"
     ],
@@ -162,8 +162,10 @@
       },
       {
         "type": "fact",
-        "text": "Luiz Henrique made his senior debut for the Brazil national team on 6 September 2024 in a World Cup qualifier against Ecuador.",
-        "quote": "Luiz Henrique made his debut for the Brazil national team on 6 September 2024 in a World Cup qualifier against Ecuador at the Estádio Couto Pereira."
+        "text": "Luiz Henrique made his debut for the Brazil national team on 6 September 2024 in a World Cup qualifier against Ecuador.",
+        "quote": "Luiz Henrique made his debut for the Brazil national team on 6 September 2024 in a World Cup qualifier against Ecuador at the Estádio Couto Pereira.",
+        "fixed_from": "Luiz Henrique made his senior debut for the Brazil national team on 6 September 2024 in a World Cup qualifier against Ecuador.",
+        "fix_reason": "spot check (task 536): quote says 'debut', not 'senior debut'"
       },
       {
         "type": "fact",
@@ -201,7 +203,8 @@
       }
     ],
     "drafted_by": "qwen3.6-35b-a3b (agent7)",
-    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check",
+    "approved_by": "Opus spot check, task 536"
   },
   "team": "Brazil",
   "squad_number": 21

@@ -2,7 +2,7 @@
   "id": "Q96105248",
   "name": "Enzo Fernández",
   "sport": "soccer",
-  "reviewed": false,
+  "reviewed": true,
   "description": "Argentine footballer (born 2001)",
   "birth_date": "2001-01-17",
   "birth_place": "General San Martín",
@@ -116,13 +116,13 @@
     {
       "date": "2020-03-04",
       "kind": "debut",
-      "text": "Fernández made his first-team debut for River Plate in a 3–0 loss to LDU Quito.",
+      "text": "Fernández made his first-team debut in a 3–0 loss to LDU Quito in the Copa Libertadores.",
       "source_url": "https://en.wikipedia.org/wiki/Enzo_Fern%C3%A1ndez"
     },
     {
       "date": "2020",
-      "kind": "record",
-      "text": "Fernández helped Defensa y Justicia win the 2020 Copa Sudamericana.",
+      "kind": "milestone",
+      "text": "Fernández helped his club win the 2020 Copa Sudamericana, starting in the 3–0 final win over Lanús.",
       "source_url": "https://en.wikipedia.org/wiki/Enzo_Fern%C3%A1ndez"
     }
   ],
@@ -136,7 +136,7 @@
     "https://commons.wikimedia.org/wiki/File:Enzo_Fernandez_Argentina_v_Spain_19_July_2026-050_(cropped).jpg"
   ],
   "review": {
-    "status": "checked",
+    "status": "approved",
     "flags": [
       "record_claim"
     ],
@@ -165,13 +165,17 @@
       },
       {
         "type": "event",
-        "text": "Fernández made his first-team debut for River Plate in a 3–0 loss to LDU Quito.",
-        "quote": "He made his first-team debut on 4 March 2020, replacing Santiago Sosa in the 75th minute of a 3–0 loss to LDU Quito in the Copa Libertadores"
+        "text": "Fernández made his first-team debut in a 3–0 loss to LDU Quito in the Copa Libertadores.",
+        "quote": "He made his first-team debut on 4 March 2020, replacing Santiago Sosa in the 75th minute of a 3–0 loss to LDU Quito in the Copa Libertadores",
+        "fixed_from": "Fernández made his first-team debut for River Plate in a 3–0 loss to LDU Quito.",
+        "fix_reason": "spot check (task 536): quote does not name the club; River Plate and Defensa y Justicia spells both cover 2020"
       },
       {
         "type": "event",
-        "text": "Fernández helped Defensa y Justicia win the 2020 Copa Sudamericana.",
-        "quote": "helping the club win the 2020 Copa Sudamericana, starting in the 3–0 win over fellow Argentinian side Lanús in the final"
+        "text": "Fernández helped his club win the 2020 Copa Sudamericana, starting in the 3–0 final win over Lanús.",
+        "quote": "helping the club win the 2020 Copa Sudamericana, starting in the 3–0 win over fellow Argentinian side Lanús in the final",
+        "fixed_from": "Fernández helped Defensa y Justicia win the 2020 Copa Sudamericana.",
+        "fix_reason": "spot check (task 536): winning a cup is not a record; quote says 'the club' and two club spells cover 2020"
       },
       {
         "type": "event",
@@ -194,7 +198,8 @@
       }
     ],
     "drafted_by": "qwen3.6-35b-a3b (agent07)",
-    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check",
+    "approved_by": "Opus spot check, task 536"
   },
   "team": "Argentina",
   "squad_number": 24

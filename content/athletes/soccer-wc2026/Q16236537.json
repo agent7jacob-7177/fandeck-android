@@ -2,7 +2,7 @@
   "id": "Q16236537",
   "name": "Rui Silva",
   "sport": "soccer",
-  "reviewed": false,
+  "reviewed": true,
   "description": "Portuguese footballer (born 1994)",
   "birth_date": "1994-02-07",
   "birth_place": "Águas Santas",
@@ -86,13 +86,13 @@
     {
       "date": "2014-01-26",
       "kind": "debut",
-      "text": "Made his professional debut for Nacional in a 2–0 victory over Leixões.",
+      "text": "Silva made his professional debut in a 2–0 Taça da Liga victory at Leixões.",
       "source_url": "https://en.wikipedia.org/wiki/Rui_Silva_(footballer,_born_1994)"
     },
     {
       "date": "2017-09-06",
       "kind": "debut",
-      "text": "Made his Copa del Rey debut for Granada in a 3–0 defeat to Real Zaragoza.",
+      "text": "Silva debuted in the second round of the Copa del Rey, a 3–0 away defeat to Real Zaragoza.",
       "source_url": "https://en.wikipedia.org/wiki/Rui_Silva_(footballer,_born_1994)"
     }
   ],
@@ -106,7 +106,7 @@
     "https://commons.wikimedia.org/wiki/File:Rui_Silva_USMNT_v_Portugal_Mar_31_2026-14.jpg"
   ],
   "review": {
-    "status": "checked",
+    "status": "approved",
     "flags": [
       "fewer_than_3_facts",
       "club_not_in_teams",
@@ -144,8 +144,10 @@
       },
       {
         "type": "event",
-        "text": "Made his professional debut for Nacional in a 2–0 victory over Leixões.",
-        "quote": "He made his professional debut on 26 January 2014 in a dead rubber Taça da Liga group match at Leixões, keeping a clean sheet in a 2–0 victory."
+        "text": "Silva made his professional debut in a 2–0 Taça da Liga victory at Leixões.",
+        "quote": "He made his professional debut on 26 January 2014 in a dead rubber Taça da Liga group match at Leixões, keeping a clean sheet in a 2–0 victory.",
+        "fixed_from": "Made his professional debut for Nacional in a 2–0 victory over Leixões.",
+        "fix_reason": "spot check (task 536): quote does not name Nacional (teams list spell ends 2013); no subject"
       },
       {
         "type": "event",
@@ -155,8 +157,10 @@
       },
       {
         "type": "event",
-        "text": "Made his Copa del Rey debut for Granada in a 3–0 defeat to Real Zaragoza.",
-        "quote": "debuted on 6 September 2017 in the second round of the Copa del Rey, a 3–0 away defeat to Real Zaragoza."
+        "text": "Silva debuted in the second round of the Copa del Rey, a 3–0 away defeat to Real Zaragoza.",
+        "quote": "debuted on 6 September 2017 in the second round of the Copa del Rey, a 3–0 away defeat to Real Zaragoza.",
+        "fixed_from": "Made his Copa del Rey debut for Granada in a 3–0 defeat to Real Zaragoza.",
+        "fix_reason": "spot check (task 536): quote does not name Granada; no subject"
       },
       {
         "type": "event",
@@ -172,7 +176,8 @@
       }
     ],
     "drafted_by": "qwen3.6-35b-a3b (agent07)",
-    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check",
+    "approved_by": "Opus spot check, task 536"
   },
   "team": "Portugal",
   "squad_number": 22

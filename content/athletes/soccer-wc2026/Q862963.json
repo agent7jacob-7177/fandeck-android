@@ -2,7 +2,7 @@
   "id": "Q862963",
   "name": "Eloy Room",
   "sport": "soccer",
-  "reviewed": false,
+  "reviewed": true,
   "description": "Curaçaoan association football player",
   "birth_date": "1989-02-06",
   "birth_place": "Nijmegen",
@@ -111,15 +111,11 @@
   "awards": [],
   "facts": [
     {
-      "text": "Room is Curaçao's joint most capped player alongside Leandro Bacuna.",
+      "text": "Room won the KNVB Cup with Vitesse in 2017, the club's first time winning it in their 125-year history.",
       "source_url": "https://en.wikipedia.org/wiki/Eloy_Room"
     },
     {
-      "text": "Room won the KNVB Cup with Vitesse in 2017, the club's first title in 125 years.",
-      "source_url": "https://en.wikipedia.org/wiki/Eloy_Room"
-    },
-    {
-      "text": "Room made 15 saves in a World Cup match against Ecuador, setting a record for a 90-minute match.",
+      "text": "Room made 15 saves in a World Cup match against Ecuador.",
       "source_url": "https://en.wikipedia.org/wiki/Eloy_Room"
     }
   ],
@@ -133,7 +129,7 @@
     {
       "date": "2018-04-15",
       "kind": "milestone",
-      "text": "Room helped PSV win the Eredivisie title.",
+      "text": "Room came off the bench as PSV beat Ajax 3–0 to clinch the 2017–18 Eredivisie title.",
       "source_url": "https://en.wikipedia.org/wiki/Eloy_Room"
     }
   ],
@@ -146,7 +142,7 @@
     "https://commons.wikimedia.org/wiki/File:Room_Eloy_Columbus_Crew_SC_Meet_the_Team_2019.jpg"
   ],
   "review": {
-    "status": "checked",
+    "status": "approved",
     "flags": [
       "record_claim",
       "club_not_in_teams"
@@ -162,12 +158,16 @@
       {
         "type": "fact",
         "text": "Room is Curaçao's joint most capped player alongside Leandro Bacuna.",
-        "quote": "He is Curaçao's joint most capped player along with Leandro Bacuna."
+        "quote": "He is Curaçao's joint most capped player along with Leandro Bacuna.",
+        "rejected": true,
+        "reason": "spot check (task 536): 'is joint most capped' with no date"
       },
       {
         "type": "fact",
-        "text": "Room won the KNVB Cup with Vitesse in 2017, the club's first title in 125 years.",
-        "quote": "Room played as Vitesse won the final of the KNVB Cup 2–0 against AZ Alkmaar on 30 April 2017 to lead the club to the title for the first time in their 125-year history."
+        "text": "Room won the KNVB Cup with Vitesse in 2017, the club's first time winning it in their 125-year history.",
+        "quote": "Room played as Vitesse won the final of the KNVB Cup 2–0 against AZ Alkmaar on 30 April 2017 to lead the club to the title for the first time in their 125-year history.",
+        "fixed_from": "Room won the KNVB Cup with Vitesse in 2017, the club's first title in 125 years.",
+        "fix_reason": "spot check (task 536): quote says first KNVB Cup title in 125-year history, not first title in 125 years"
       },
       {
         "type": "fact",
@@ -178,8 +178,10 @@
       },
       {
         "type": "fact",
-        "text": "Room made 15 saves in a World Cup match against Ecuador, setting a record for a 90-minute match.",
-        "quote": "In their next encounter against Ecuador, he made 15 saves, a World Cup record for a 90-minute match."
+        "text": "Room made 15 saves in a World Cup match against Ecuador.",
+        "quote": "In their next encounter against Ecuador, he made 15 saves, a World Cup record for a 90-minute match.",
+        "fixed_from": "Room made 15 saves in a World Cup match against Ecuador, setting a record for a 90-minute match.",
+        "fix_reason": "spot check (task 536): World Cup record undated; keep the saves"
       },
       {
         "type": "event",
@@ -202,8 +204,10 @@
       },
       {
         "type": "event",
-        "text": "Room helped PSV win the Eredivisie title.",
-        "quote": "He came off the bench on 15 April 2018 as PSV beat rivals Ajax 3–0 to clinch the 2017–18 Eredivisie title."
+        "text": "Room came off the bench as PSV beat Ajax 3–0 to clinch the 2017–18 Eredivisie title.",
+        "quote": "He came off the bench on 15 April 2018 as PSV beat rivals Ajax 3–0 to clinch the 2017–18 Eredivisie title.",
+        "fixed_from": "Room helped PSV win the Eredivisie title.",
+        "fix_reason": "spot check (task 536): quote says he came off the bench, not that he helped win"
       },
       {
         "type": "event",
@@ -213,7 +217,8 @@
       }
     ],
     "drafted_by": "qwen3.6-35b-a3b (agent7)",
-    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check",
+    "approved_by": "Opus spot check, task 536"
   },
   "team": "Curaçao",
   "squad_number": 1

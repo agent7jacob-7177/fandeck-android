@@ -2,7 +2,7 @@
   "id": "Q100565190",
   "name": "Iqraam Rayners",
   "sport": "soccer",
-  "reviewed": false,
+  "reviewed": true,
   "description": "South African soccer player",
   "birth_date": "1995-12-19",
   "birth_place": "Cape Town",
@@ -101,10 +101,6 @@
       "source_url": "https://en.wikipedia.org/wiki/Iqraam_Rayners"
     },
     {
-      "text": "Rayners became the first South African player to score two goals in one FIFA Club World Cup tournament.",
-      "source_url": "https://en.wikipedia.org/wiki/Iqraam_Rayners"
-    },
-    {
       "text": "Rayners won the Nedbank Cup Player of the Tournament award in the 2022–23 season.",
       "source_url": "https://en.wikipedia.org/wiki/Iqraam_Rayners"
     }
@@ -113,13 +109,13 @@
     {
       "date": "2025-06-17",
       "kind": "milestone",
-      "text": "Rayners scored the only goal in the FIFA Club World Cup to secure Mamelodi Sundowns' first-ever victory over Ulsan HD.",
+      "text": "Rayners scored the only goal as Mamelodi Sundowns secured their first-ever victory over Ulsan HD at the FIFA Club World Cup.",
       "source_url": "https://en.wikipedia.org/wiki/Iqraam_Rayners"
     },
     {
       "date": "2026-11-28",
-      "kind": "record",
-      "text": "Rayners scored a hattrick against Kruger United to record his 50th goal for the club in 97 appearances.",
+      "kind": "milestone",
+      "text": "Rayners scored a hat-trick against Kruger United to record his 50th goal for the club in 97 appearances.",
       "source_url": "https://en.wikipedia.org/wiki/Iqraam_Rayners"
     }
   ],
@@ -131,7 +127,7 @@
     "https://en.wikipedia.org/wiki/Iqraam_Rayners"
   ],
   "review": {
-    "status": "checked",
+    "status": "approved",
     "flags": [
       "no_photo",
       "record_claim"
@@ -157,7 +153,9 @@
       {
         "type": "fact",
         "text": "Rayners became the first South African player to score two goals in one FIFA Club World Cup tournament.",
-        "quote": "making him the first South African player to score two goals in one FIFA Club World Cup tournament."
+        "quote": "making him the first South African player to score two goals in one FIFA Club World Cup tournament.",
+        "rejected": true,
+        "reason": "spot check (task 536): quote gives no date or tournament for the record"
       },
       {
         "type": "fact",
@@ -185,17 +183,22 @@
       },
       {
         "type": "event",
-        "text": "Rayners scored the only goal in the FIFA Club World Cup to secure Mamelodi Sundowns' first-ever victory over Ulsan HD.",
-        "quote": "On 17 June 2025, Rayners scored the only goal in the FIFA Club World Cup to secure Mamelodi Sundowns' first-ever victory over South Korea's Ulsan HD."
+        "text": "Rayners scored the only goal as Mamelodi Sundowns secured their first-ever victory over Ulsan HD at the FIFA Club World Cup.",
+        "quote": "On 17 June 2025, Rayners scored the only goal in the FIFA Club World Cup to secure Mamelodi Sundowns' first-ever victory over South Korea's Ulsan HD.",
+        "fixed_from": "Rayners scored the only goal in the FIFA Club World Cup to secure Mamelodi Sundowns' first-ever victory over Ulsan HD.",
+        "fix_reason": "spot check (task 536): 'the only goal in the FIFA Club World Cup' misreads as the only goal of the tournament"
       },
       {
         "type": "event",
-        "text": "Rayners scored a hattrick against Kruger United to record his 50th goal for the club in 97 appearances.",
-        "quote": "On 28 November 2026, Rayners scored a hattrick against Kruger United to record his 50th goal for the club in 97 apperances"
+        "text": "Rayners scored a hat-trick against Kruger United to record his 50th goal for the club in 97 appearances.",
+        "quote": "On 28 November 2026, Rayners scored a hattrick against Kruger United to record his 50th goal for the club in 97 apperances",
+        "fixed_from": "Rayners scored a hattrick against Kruger United to record his 50th goal for the club in 97 appearances.",
+        "fix_reason": "spot check (task 536): 50th club goal is a milestone, not a record; spelling"
       }
     ],
     "drafted_by": "qwen3.6-35b-a3b (agent07)",
-    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check",
+    "approved_by": "Opus spot check, task 536"
   },
   "team": "South Africa",
   "squad_number": 15

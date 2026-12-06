@@ -2,7 +2,7 @@
   "id": "Q551192",
   "name": "Alex Sandro",
   "sport": "soccer",
-  "reviewed": false,
+  "reviewed": true,
   "description": "Brazilian footballer (born 1991)",
   "birth_date": "1991-01-26",
   "birth_place": "Catanduva",
@@ -139,10 +139,6 @@
     {
       "text": "Alex Sandro won the 2019 Copa América with the Brazil national team.",
       "source_url": "https://en.wikipedia.org/wiki/Alex_Sandro"
-    },
-    {
-      "text": "He equaled Pavel Nedvěd's record for the most appearances by a non-Italian player for Juventus.",
-      "source_url": "https://en.wikipedia.org/wiki/Alex_Sandro"
     }
   ],
   "events": [
@@ -170,7 +166,7 @@
     "https://commons.wikimedia.org/wiki/File:Alex_Sandro_Brazil_V_Morocco_13_June_2026-68.jpg"
   ],
   "review": {
-    "status": "checked",
+    "status": "approved",
     "flags": [
       "fewer_than_3_facts",
       "record_claim"
@@ -197,7 +193,9 @@
       {
         "type": "fact",
         "text": "He equaled Pavel Nedvěd's record for the most appearances by a non-Italian player for Juventus.",
-        "quote": "equalling Pavel Nedvěd's record of the most appearances for the club by a non–Italian player."
+        "quote": "equalling Pavel Nedvěd's record of the most appearances for the club by a non–Italian player.",
+        "rejected": true,
+        "reason": "spot check (task 536): equalled Nedvěd's appearance record: no date in quote"
       },
       {
         "type": "event",
@@ -231,7 +229,8 @@
       }
     ],
     "drafted_by": "qwen3.6-35b-a3b (agent7)",
-    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check",
+    "approved_by": "Opus spot check, task 536"
   },
   "team": "Brazil",
   "squad_number": 6

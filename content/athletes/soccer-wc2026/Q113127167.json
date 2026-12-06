@@ -2,7 +2,7 @@
   "id": "Q113127167",
   "name": "Yang Hyun-jun",
   "sport": "soccer",
-  "reviewed": false,
+  "reviewed": true,
   "description": "South Korean association football player",
   "birth_date": "2002-05-25",
   "birth_place": "Busan",
@@ -50,14 +50,14 @@
       "source_url": "https://en.wikipedia.org/wiki/Yang_Hyun-jun"
     },
     {
-      "text": "Yang helped Celtic surpass the record of 55 Scottish league titles in the 2025–26 season.",
+      "text": "In the 2025–26 season, Yang helped his club surpass the record of 55 Scottish league titles set by Rangers.",
       "source_url": "https://en.wikipedia.org/wiki/Yang_Hyun-jun"
     }
   ],
   "events": [
     {
       "date": "2021",
-      "kind": "debut",
+      "kind": "other",
       "text": "Yang joined Gangwon FC after graduating from high school.",
       "source_url": "https://en.wikipedia.org/wiki/Yang_Hyun-jun"
     },
@@ -78,7 +78,7 @@
     "https://commons.wikimedia.org/wiki/File:Celtic-20240722-062_(cropped).jpg"
   ],
   "review": {
-    "status": "checked",
+    "status": "approved",
     "flags": [
       "no_club_stats",
       "fewer_than_3_facts",
@@ -109,13 +109,17 @@
       },
       {
         "type": "fact",
-        "text": "Yang helped Celtic surpass the record of 55 Scottish league titles in the 2025–26 season.",
-        "quote": "In the 2025–26 season, he was promoted from substitute to starter at the club, and helped them surpass the record of 55 Scottish league titles, set by Rangers."
+        "text": "In the 2025–26 season, Yang helped his club surpass the record of 55 Scottish league titles set by Rangers.",
+        "quote": "In the 2025–26 season, he was promoted from substitute to starter at the club, and helped them surpass the record of 55 Scottish league titles, set by Rangers.",
+        "fixed_from": "Yang helped Celtic surpass the record of 55 Scottish league titles in the 2025–26 season.",
+        "fix_reason": "spot check (task 536): quote says 'the club'; Celtic not in teams list"
       },
       {
         "type": "event",
         "text": "Yang joined Gangwon FC after graduating from high school.",
-        "quote": "Yang joined Gangwon FC just after graduating from high school in 2021."
+        "quote": "Yang joined Gangwon FC just after graduating from high school in 2021.",
+        "fixed_from": "Yang joined Gangwon FC after graduating from high school.",
+        "fix_reason": "spot check (task 536): joining a club is not a debut"
       },
       {
         "type": "event",
@@ -142,7 +146,8 @@
       }
     ],
     "drafted_by": "qwen3.6-35b-a3b (agent7)",
-    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check",
+    "approved_by": "Opus spot check, task 536"
   },
   "team": "South Korea",
   "squad_number": 20

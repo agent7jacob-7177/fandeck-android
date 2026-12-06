@@ -2,7 +2,7 @@
   "id": "Q99557093",
   "name": "Danilo",
   "sport": "soccer",
-  "reviewed": false,
+  "reviewed": true,
   "description": "Brazilian footballer (born 2001)",
   "birth_date": "2001-04-29",
   "birth_place": "Salvador",
@@ -57,9 +57,9 @@
       "source_url": "https://en.wikipedia.org/wiki/Danilo_(footballer,_born_2001)"
     },
     {
-      "date": "2024-08",
+      "date": "2024",
       "kind": "injury",
-      "text": "Danilo suffered a broken leg in the 8th minute of the opening day match against Bournemouth, missing most of the campaign.",
+      "text": "Danilo suffered a broken leg in the 8th minute of the opening day of the 2024–25 season against Bournemouth, missing most of the campaign.",
       "source_url": "https://en.wikipedia.org/wiki/Danilo_(footballer,_born_2001)"
     },
     {
@@ -78,7 +78,7 @@
     "https://commons.wikimedia.org/wiki/File:Danilo_Santos_Brazil_V_Morocco_13_June_2026-140_(cropped).jpg"
   ],
   "review": {
-    "status": "checked",
+    "status": "approved",
     "flags": [
       "no_club_stats",
       "record_claim",
@@ -133,8 +133,10 @@
       },
       {
         "type": "event",
-        "text": "Danilo suffered a broken leg in the 8th minute of the opening day match against Bournemouth, missing most of the campaign.",
-        "quote": "On the opening day of the 2024–25 season against Bournemouth, he suffered a broken leg in the 8th minute, which saw him miss most of the Premiership campaign."
+        "text": "Danilo suffered a broken leg in the 8th minute of the opening day of the 2024–25 season against Bournemouth, missing most of the campaign.",
+        "quote": "On the opening day of the 2024–25 season against Bournemouth, he suffered a broken leg in the 8th minute, which saw him miss most of the Premiership campaign.",
+        "fixed_from": "Danilo suffered a broken leg in the 8th minute of the opening day match against Bournemouth, missing most of the campaign.",
+        "fix_reason": "spot check (task 536): quote gives only the opening day of 2024–25 season (no month); year 2024"
       },
       {
         "type": "event",
@@ -143,7 +145,8 @@
       }
     ],
     "drafted_by": "qwen3.6-35b-a3b (agent07)",
-    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check",
+    "approved_by": "Opus spot check, task 536"
   },
   "team": "Brazil",
   "squad_number": 18

@@ -2,7 +2,7 @@
   "id": "Q39498277",
   "name": "Teun Koopmeiners",
   "sport": "soccer",
-  "reviewed": false,
+  "reviewed": true,
   "description": "Dutch association football player (born 1998)",
   "birth_date": "1998-02-28",
   "birth_place": "Castricum",
@@ -172,7 +172,7 @@
     {
       "date": "2024-06-10",
       "kind": "injury",
-      "text": "Koopmeiners sustained an injury during the warm-up for a friendly match against Iceland, forcing him to withdraw from the UEFA Euro 2024 squad.",
+      "text": "Koopmeiners sustained an injury during the warm-up for a friendly match against Iceland, forcing him to withdraw from the tournament squad.",
       "source_url": "https://en.wikipedia.org/wiki/Teun_Koopmeiners"
     }
   ],
@@ -186,7 +186,7 @@
     "https://commons.wikimedia.org/wiki/File:Teun_Koopmeiners_Manchester_United_v_Atalanta_BC,_20_October_2021_(12)_(cropped).jpg"
   ],
   "review": {
-    "status": "checked",
+    "status": "approved",
     "flags": [
       "fewer_than_3_facts"
     ],
@@ -239,12 +239,15 @@
       },
       {
         "type": "event",
-        "text": "Koopmeiners sustained an injury during the warm-up for a friendly match against Iceland, forcing him to withdraw from the UEFA Euro 2024 squad.",
-        "quote": "However, he was forced to withdraw from the tournament squad after sustaining an injury during the warm-up for a friendly match against Iceland on 10 June 2024."
+        "text": "Koopmeiners sustained an injury during the warm-up for a friendly match against Iceland, forcing him to withdraw from the tournament squad.",
+        "quote": "However, he was forced to withdraw from the tournament squad after sustaining an injury during the warm-up for a friendly match against Iceland on 10 June 2024.",
+        "fixed_from": "Koopmeiners sustained an injury during the warm-up for a friendly match against Iceland, forcing him to withdraw from the UEFA Euro 2024 squad.",
+        "fix_reason": "spot check (task 536): quote says 'the tournament', not UEFA Euro 2024"
       }
     ],
     "drafted_by": "qwen3.6-35b-a3b (agent07)",
-    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check",
+    "approved_by": "Opus spot check, task 536"
   },
   "team": "Netherlands",
   "squad_number": 20

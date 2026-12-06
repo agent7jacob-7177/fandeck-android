@@ -2,7 +2,7 @@
   "id": "Q1354960",
   "name": "Mohamed Salah",
   "sport": "soccer",
-  "reviewed": false,
+  "reviewed": true,
   "description": "Egyptian association football player (born 1992)",
   "birth_date": "1992-06-15",
   "birth_place": "Nagrig",
@@ -262,10 +262,6 @@
   ],
   "facts": [
     {
-      "text": "Salah is the all-time top foreign goalscorer in the Premier League.",
-      "source_url": "https://en.wikipedia.org/wiki/Mohamed_Salah"
-    },
-    {
       "text": "Salah won two Swiss Super League titles during his time at Basel.",
       "source_url": "https://en.wikipedia.org/wiki/Mohamed_Salah"
     },
@@ -294,7 +290,7 @@
     "https://commons.wikimedia.org/wiki/File:Mohamed_Salah_Argentina_v_Egypt_7_July_2026-163_(cropped).jpg"
   ],
   "review": {
-    "status": "checked",
+    "status": "approved",
     "flags": [
       "record_claim"
     ],
@@ -309,7 +305,9 @@
       {
         "type": "fact",
         "text": "Salah is the all-time top foreign goalscorer in the Premier League.",
-        "quote": "He is widely regarded as one of the best players of his generation and one of the greatest African players of all time. Dubbed the \"Egyptian King\", he is the all-time top foreign goalscorer in the Premier League, the all-time top African goalscorer in the UEFA Champions League, and the all-time top scorer of the Egypt national team."
+        "quote": "He is widely regarded as one of the best players of his generation and one of the greatest African players of all time. Dubbed the \"Egyptian King\", he is the all-time top foreign goalscorer in the Premier League, the all-time top African goalscorer in the UEFA Champions League, and the all-time top scorer of the Egypt national team.",
+        "rejected": true,
+        "reason": "spot check (task 536): present-tense all-time record with no date"
       },
       {
         "type": "fact",
@@ -359,7 +357,8 @@
       }
     ],
     "drafted_by": "qwen3.6-35b-a3b (agent7)",
-    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check",
+    "approved_by": "Opus spot check, task 536"
   },
   "team": "Egypt",
   "squad_number": 10

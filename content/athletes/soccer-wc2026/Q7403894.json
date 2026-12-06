@@ -2,7 +2,7 @@
   "id": "Q7403894",
   "name": "Saleh Al-Shehri",
   "sport": "soccer",
-  "reviewed": false,
+  "reviewed": true,
   "description": "Saudi footballer",
   "birth_date": "1993-11-01",
   "birth_place": "Jeddah",
@@ -167,7 +167,7 @@
     "https://commons.wikimedia.org/wiki/File:Saleh_Al-Shehri.jpg"
   ],
   "review": {
-    "status": "checked",
+    "status": "approved",
     "flags": [
       "fewer_than_3_facts",
       "record_claim"
@@ -226,7 +226,8 @@
       }
     ],
     "drafted_by": "qwen3.6-35b-a3b (agent7)",
-    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check",
+    "approved_by": "Opus spot check, task 536"
   },
   "team": "Saudi Arabia",
   "squad_number": 11

@@ -2,7 +2,7 @@
   "id": "Q47075606",
   "name": "Viktor Gyökeres",
   "sport": "soccer",
-  "reviewed": false,
+  "reviewed": true,
   "description": "Swedish footballer (born 1998)",
   "birth_date": "1998-06-04",
   "birth_place": "Hägerstens församling",
@@ -199,8 +199,8 @@
     },
     {
       "date": "2018-01-01",
-      "kind": "debut",
-      "text": "Gyökeres officially joined Brighton & Hove Albion.",
+      "kind": "other",
+      "text": "Gyökeres officially joined Brighton.",
       "source_url": "https://en.wikipedia.org/wiki/Viktor_Gy%C3%B6keres"
     }
   ],
@@ -215,7 +215,7 @@
     "https://commons.wikimedia.org/wiki/File:Viktor_Gyokeres_France_v_Sweden_6.30.26-123_(cropped).jpg"
   ],
   "review": {
-    "status": "checked",
+    "status": "approved",
     "flags": [
       "record_claim"
     ],
@@ -255,8 +255,10 @@
       },
       {
         "type": "event",
-        "text": "Gyökeres officially joined Brighton & Hove Albion.",
-        "quote": "Gyökeres officially joined Brighton on 1 January 2018"
+        "text": "Gyökeres officially joined Brighton.",
+        "quote": "Gyökeres officially joined Brighton on 1 January 2018",
+        "fixed_from": "Gyökeres officially joined Brighton & Hove Albion.",
+        "fix_reason": "spot check (task 536): joining a club is not a debut"
       },
       {
         "type": "event",
@@ -280,7 +282,8 @@
       }
     ],
     "drafted_by": "qwen3.6-35b-a3b (agent7)",
-    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check",
+    "approved_by": "Opus spot check, task 536"
   },
   "team": "Sweden",
   "squad_number": 17

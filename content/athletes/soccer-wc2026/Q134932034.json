@@ -2,7 +2,7 @@
   "id": "Q134932034",
   "name": "Rayan Elloumi",
   "sport": "soccer",
-  "reviewed": false,
+  "reviewed": true,
   "description": "Tunisian-Canadian soccer player",
   "birth_date": "2007-09-17",
   "birth_place": "St. Albert",
@@ -57,25 +57,25 @@
     {
       "date": "2023-08",
       "kind": "other",
-      "text": "Joined the Vancouver Whitecaps FC Academy.",
+      "text": "Elloumi joined the Vancouver Whitecaps FC Academy.",
       "source_url": "https://en.wikipedia.org/wiki/Rayan_Elloumi"
     },
     {
       "date": "2024-06-09",
       "kind": "debut",
-      "text": "Made his professional debut with Whitecaps FC 2 in MLS Next Pro.",
+      "text": "Elloumi made his professional debut with Whitecaps FC 2 in MLS Next Pro.",
       "source_url": "https://en.wikipedia.org/wiki/Rayan_Elloumi"
     },
     {
       "date": "2025-06-14",
       "kind": "debut",
-      "text": "Made his Major League Soccer debut against the Columbus Crew.",
+      "text": "Elloumi made his Major League Soccer debut against the Columbus Crew.",
       "source_url": "https://en.wikipedia.org/wiki/Rayan_Elloumi"
     },
     {
       "date": "2025-10-11",
       "kind": "debut",
-      "text": "Scored in his debut for Tunisia U23 in a 3–0 win over Iraq U23.",
+      "text": "Elloumi scored on his debut for Tunisia U23 in a 3–0 win over Iraq U23.",
       "source_url": "https://en.wikipedia.org/wiki/Rayan_Elloumi"
     }
   ],
@@ -88,7 +88,7 @@
     "https://commons.wikimedia.org/wiki/File:Rayan_Elloumi,_Vancouver_Whitecaps_FC_v_Sporting_Kansas_City_2026-04-17_(cropped).jpg"
   ],
   "review": {
-    "status": "checked",
+    "status": "approved",
     "flags": [
       "no_club_stats",
       "fewer_than_3_facts",
@@ -121,18 +121,24 @@
       },
       {
         "type": "event",
-        "text": "Joined the Vancouver Whitecaps FC Academy.",
-        "quote": "joining the Vancouver Whitecaps FC Academy in August 2023"
+        "text": "Elloumi joined the Vancouver Whitecaps FC Academy.",
+        "quote": "joining the Vancouver Whitecaps FC Academy in August 2023",
+        "fixed_from": "Joined the Vancouver Whitecaps FC Academy.",
+        "fix_reason": "spot check (task 536): no subject; not readable alone"
       },
       {
         "type": "event",
-        "text": "Made his professional debut with Whitecaps FC 2 in MLS Next Pro.",
-        "quote": "On 9 June 2024, he made his professional debut with Whitecaps FC 2 in MLS Next Pro"
+        "text": "Elloumi made his professional debut with Whitecaps FC 2 in MLS Next Pro.",
+        "quote": "On 9 June 2024, he made his professional debut with Whitecaps FC 2 in MLS Next Pro",
+        "fixed_from": "Made his professional debut with Whitecaps FC 2 in MLS Next Pro.",
+        "fix_reason": "spot check (task 536): no subject; not readable alone"
       },
       {
         "type": "event",
-        "text": "Made his Major League Soccer debut against the Columbus Crew.",
-        "quote": "He made his Major League Soccer debut on 14 June 2025, against the Columbus Crew"
+        "text": "Elloumi made his Major League Soccer debut against the Columbus Crew.",
+        "quote": "He made his Major League Soccer debut on 14 June 2025, against the Columbus Crew",
+        "fixed_from": "Made his Major League Soccer debut against the Columbus Crew.",
+        "fix_reason": "spot check (task 536): no subject; not readable alone"
       },
       {
         "type": "event",
@@ -142,12 +148,15 @@
       },
       {
         "type": "event",
-        "text": "Scored in his debut for Tunisia U23 in a 3–0 win over Iraq U23.",
-        "quote": "He was called up to the Tunisia U23, where scored in his debut, a 3–0 win over Iraq U23 on 11 October 2025"
+        "text": "Elloumi scored on his debut for Tunisia U23 in a 3–0 win over Iraq U23.",
+        "quote": "He was called up to the Tunisia U23, where scored in his debut, a 3–0 win over Iraq U23 on 11 October 2025",
+        "fixed_from": "Scored in his debut for Tunisia U23 in a 3–0 win over Iraq U23.",
+        "fix_reason": "spot check (task 536): no subject; grammar"
       }
     ],
     "drafted_by": "qwen3.6-35b-a3b (agent7)",
-    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check",
+    "approved_by": "Opus spot check, task 536"
   },
   "team": "Tunisia",
   "squad_number": 18

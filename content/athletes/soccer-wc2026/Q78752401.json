@@ -2,7 +2,7 @@
   "id": "Q78752401",
   "name": "Malo Gusto",
   "sport": "soccer",
-  "reviewed": false,
+  "reviewed": true,
   "description": "French footballer (born 2003)",
   "birth_date": "2003-05-19",
   "birth_place": "Décines-Charpieu",
@@ -64,15 +64,7 @@
   "awards": [],
   "facts": [
     {
-      "text": "Gusto signed his first professional contract with Lyon in December 2020.",
-      "source_url": "https://en.wikipedia.org/wiki/Malo_Gusto"
-    },
-    {
-      "text": "Gusto scored his first goal for Chelsea on 8 November 2025 against Wolverhampton Wanderers.",
-      "source_url": "https://en.wikipedia.org/wiki/Malo_Gusto"
-    },
-    {
-      "text": "Gusto made his international debut for France on 13 October 2023 against the Netherlands.",
+      "text": "Gusto signed his first professional contract with the French club in December 2020.",
       "source_url": "https://en.wikipedia.org/wiki/Malo_Gusto"
     }
   ],
@@ -102,9 +94,9 @@
       "source_url": "https://en.wikipedia.org/wiki/Malo_Gusto"
     },
     {
-      "date": "2025",
-      "kind": "record",
-      "text": "Gusto ended a run of 165 games without a goal for Chelsea by scoring against Wolverhampton Wanderers.",
+      "date": "2025-11-08",
+      "kind": "milestone",
+      "text": "Gusto scored his first goal for Chelsea against Wolverhampton Wanderers, ending a run of 165 games without a goal.",
       "source_url": "https://en.wikipedia.org/wiki/Malo_Gusto"
     }
   ],
@@ -119,7 +111,7 @@
     "https://commons.wikimedia.org/wiki/File:Malo_Gusto_France_v_Senegal_16_June_2026-399.jpg"
   ],
   "review": {
-    "status": "checked",
+    "status": "approved",
     "flags": [
       "position_differs_from_list"
     ],
@@ -133,8 +125,10 @@
       },
       {
         "type": "fact",
-        "text": "Gusto signed his first professional contract with Lyon in December 2020.",
-        "quote": "eventually signing his first professional contract with the French club in December 2020"
+        "text": "Gusto signed his first professional contract with the French club in December 2020.",
+        "quote": "eventually signing his first professional contract with the French club in December 2020",
+        "fixed_from": "Gusto signed his first professional contract with Lyon in December 2020.",
+        "fix_reason": "spot check (task 536): quote says 'the French club'; Dec 2020 is outside the Lyon spell in teams list"
       },
       {
         "type": "fact",
@@ -145,12 +139,16 @@
       {
         "type": "fact",
         "text": "Gusto scored his first goal for Chelsea on 8 November 2025 against Wolverhampton Wanderers.",
-        "quote": "On 8 November 2025, Gusto scored his first goal for Chelsea against Wolverhampton Wanderers"
+        "quote": "On 8 November 2025, Gusto scored his first goal for Chelsea against Wolverhampton Wanderers",
+        "rejected": true,
+        "reason": "spot check (task 536): same goal as event 4"
       },
       {
         "type": "fact",
         "text": "Gusto made his international debut for France on 13 October 2023 against the Netherlands.",
-        "quote": "On 13 October 2023, he made his international debut in the European Championship qualifier match against the Netherlands"
+        "quote": "On 13 October 2023, he made his international debut in the European Championship qualifier match against the Netherlands",
+        "rejected": true,
+        "reason": "spot check (task 536): same debut as event 3"
       },
       {
         "type": "event",
@@ -174,12 +172,15 @@
       },
       {
         "type": "event",
-        "text": "Gusto ended a run of 165 games without a goal for Chelsea by scoring against Wolverhampton Wanderers.",
-        "quote": "On 8 November 2025, Gusto scored his first goal for Chelsea against Wolverhampton Wanderers, ending a run of 165 games without a goal."
+        "text": "Gusto scored his first goal for Chelsea against Wolverhampton Wanderers, ending a run of 165 games without a goal.",
+        "quote": "On 8 November 2025, Gusto scored his first goal for Chelsea against Wolverhampton Wanderers, ending a run of 165 games without a goal.",
+        "fixed_from": "Gusto ended a run of 165 games without a goal for Chelsea by scoring against Wolverhampton Wanderers.",
+        "fix_reason": "spot check (task 536): quote gives full date; first goal is a milestone, not a record"
       }
     ],
     "drafted_by": "qwen3.6-35b-a3b (agent07)",
-    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check",
+    "approved_by": "Opus spot check, task 536"
   },
   "team": "France",
   "squad_number": 2

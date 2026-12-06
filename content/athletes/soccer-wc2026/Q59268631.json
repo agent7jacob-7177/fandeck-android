@@ -2,7 +2,7 @@
   "id": "Q59268631",
   "name": "Marcus Holmgren Pedersen",
   "sport": "soccer",
-  "reviewed": false,
+  "reviewed": true,
   "description": "Norwegian footballer (born 2000)",
   "birth_date": "2000-07-16",
   "birth_place": "Hammerfest",
@@ -89,7 +89,7 @@
     "https://commons.wikimedia.org/wiki/File:Marcus_Holmgren_Pedersen_France_v_Norway_26_June_26-010.jpg"
   ],
   "review": {
-    "status": "checked",
+    "status": "approved",
     "flags": [
       "no_club_stats",
       "fewer_than_3_facts",
@@ -150,7 +150,8 @@
       }
     ],
     "drafted_by": "qwen3.6-35b-a3b (agent7)",
-    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check",
+    "approved_by": "Opus spot check, task 536"
   },
   "team": "Norway",
   "squad_number": 16

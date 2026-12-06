@@ -2,7 +2,7 @@
   "id": "Q29427316",
   "name": "Marin Pongračić",
   "sport": "soccer",
-  "reviewed": false,
+  "reviewed": true,
   "description": "Croatian association football player",
   "birth_date": "1997-09-11",
   "birth_place": "Landshut",
@@ -52,7 +52,7 @@
     "https://commons.wikimedia.org/wiki/File:Marin_Pongracic_Croatia_v_Portugal_2_July_2026-122_(cropped).jpg"
   ],
   "review": {
-    "status": "checked",
+    "status": "approved",
     "flags": [
       "no_club_stats",
       "fewer_than_3_facts",
@@ -110,7 +110,8 @@
       }
     ],
     "drafted_by": "qwen3.6-35b-a3b (agent7)",
-    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check",
+    "approved_by": "Opus spot check, task 536"
   },
   "team": "Croatia",
   "squad_number": 3

@@ -2,7 +2,7 @@
   "id": "Q100711783",
   "name": "Thelo Aasgaard",
   "sport": "soccer",
-  "reviewed": false,
+  "reviewed": true,
   "description": "Norwegian footballer (born 2002)",
   "birth_date": "2002-05-02",
   "birth_place": "Liverpool",
@@ -80,7 +80,7 @@
     "https://commons.wikimedia.org/wiki/File:Thelo_Aasgaard_Morocco_v_Norway_7_June_2026-23.jpg"
   ],
   "review": {
-    "status": "checked",
+    "status": "approved",
     "flags": [
       "no_club_stats",
       "fewer_than_3_facts",
@@ -139,7 +139,8 @@
       }
     ],
     "drafted_by": "qwen3.6-35b-a3b (agent7)",
-    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check",
+    "approved_by": "Opus spot check, task 536"
   },
   "team": "Norway",
   "squad_number": 19

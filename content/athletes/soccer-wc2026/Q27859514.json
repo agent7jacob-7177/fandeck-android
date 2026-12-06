@@ -2,7 +2,7 @@
   "id": "Q27859514",
   "name": "Edson Álvarez",
   "sport": "soccer",
-  "reviewed": false,
+  "reviewed": true,
   "description": "Mexican association football player",
   "birth_date": "1997-10-24",
   "birth_place": "Tlalnepantla",
@@ -89,7 +89,7 @@
   "awards": [],
   "facts": [
     {
-      "text": "He became the first Mexican player to score on his Champions League debut when playing for Ajax.",
+      "text": "He became the first Mexican player to score on his Champions League debut.",
       "source_url": "https://en.wikipedia.org/wiki/Edson_%C3%81lvarez"
     },
     {
@@ -119,7 +119,7 @@
     "https://commons.wikimedia.org/wiki/File:Edson_%C3%81lvarez.png"
   ],
   "review": {
-    "status": "checked",
+    "status": "approved",
     "flags": [
       "record_claim"
     ],
@@ -138,8 +138,10 @@
       },
       {
         "type": "fact",
-        "text": "He became the first Mexican player to score on his Champions League debut when playing for Ajax.",
-        "quote": "On 17 September, Álvarez scored the second goal in the 3–0 Champions League group stage victory over Lille, becoming the first Mexican player to score on his Champions League debut."
+        "text": "He became the first Mexican player to score on his Champions League debut.",
+        "quote": "On 17 September, Álvarez scored the second goal in the 3–0 Champions League group stage victory over Lille, becoming the first Mexican player to score on his Champions League debut.",
+        "fixed_from": "He became the first Mexican player to score on his Champions League debut when playing for Ajax.",
+        "fix_reason": "spot check (task 536): quote has no year/club anchor for Ajax"
       },
       {
         "type": "fact",
@@ -183,7 +185,8 @@
       }
     ],
     "drafted_by": "qwen3.6-35b-a3b (agent07)",
-    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check",
+    "approved_by": "Opus spot check, task 536"
   },
   "team": "Mexico",
   "squad_number": 4

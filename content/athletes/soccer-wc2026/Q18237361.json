@@ -2,7 +2,7 @@
   "id": "Q18237361",
   "name": "Alisson Becker",
   "sport": "soccer",
-  "reviewed": false,
+  "reviewed": true,
   "description": "Brazilian association football player",
   "birth_date": "1992-10-02",
   "birth_place": "Novo Hamburgo",
@@ -109,7 +109,7 @@
       "source_url": "https://en.wikipedia.org/wiki/Alisson_Becker"
     },
     {
-      "text": "Alisson scored a header in a 2–1 victory against West Bromwich Albion on 16 May 2021.",
+      "text": "Alisson scored a late winner in a 2–1 victory against West Bromwich Albion on 16 May 2021.",
       "source_url": "https://en.wikipedia.org/wiki/Alisson_Becker"
     }
   ],
@@ -129,7 +129,7 @@
     {
       "date": "2019-06-01",
       "kind": "milestone",
-      "text": "Alisson kept a clean sheet as Liverpool defeated Tottenham Hotspur 2–0 to win the UEFA Champions League.",
+      "text": "In the final, Alisson kept a clean sheet as Liverpool defeated Tottenham Hotspur 2–0.",
       "source_url": "https://en.wikipedia.org/wiki/Alisson_Becker"
     }
   ],
@@ -143,7 +143,7 @@
     "https://commons.wikimedia.org/wiki/File:Alisson_Becker_Brazil_V_Morocco_13_June_2026-117_(cropped).jpg"
   ],
   "review": {
-    "status": "checked",
+    "status": "approved",
     "flags": [
       "fewer_than_3_facts",
       "name_differs"
@@ -175,8 +175,10 @@
       },
       {
         "type": "fact",
-        "text": "Alisson scored a header in a 2–1 victory against West Bromwich Albion on 16 May 2021.",
-        "quote": "On 16 May 2021, Alisson scored a dramatic late winner in a 2–1 victory against West Bromwich Albion."
+        "text": "Alisson scored a late winner in a 2–1 victory against West Bromwich Albion on 16 May 2021.",
+        "quote": "On 16 May 2021, Alisson scored a dramatic late winner in a 2–1 victory against West Bromwich Albion.",
+        "fixed_from": "Alisson scored a header in a 2–1 victory against West Bromwich Albion on 16 May 2021.",
+        "fix_reason": "spot check (task 536): quote does not say header; 'dramatic' dropped"
       },
       {
         "type": "event",
@@ -196,8 +198,10 @@
       },
       {
         "type": "event",
-        "text": "Alisson kept a clean sheet as Liverpool defeated Tottenham Hotspur 2–0 to win the UEFA Champions League.",
-        "quote": "In the final on 1 June 2019, Alisson kept a clean sheet for Liverpool as they defeated Tottenham Hotspur 2–0"
+        "text": "In the final, Alisson kept a clean sheet as Liverpool defeated Tottenham Hotspur 2–0.",
+        "quote": "In the final on 1 June 2019, Alisson kept a clean sheet for Liverpool as they defeated Tottenham Hotspur 2–0",
+        "fixed_from": "Alisson kept a clean sheet as Liverpool defeated Tottenham Hotspur 2–0 to win the UEFA Champions League.",
+        "fix_reason": "spot check (task 536): quote says 'the final' only; Champions League not named"
       },
       {
         "type": "event",
@@ -207,7 +211,8 @@
       }
     ],
     "drafted_by": "qwen3.6-35b-a3b (agent7)",
-    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check",
+    "approved_by": "Opus spot check, task 536"
   },
   "team": "Brazil",
   "squad_number": 1

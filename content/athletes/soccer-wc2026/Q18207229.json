@@ -2,7 +2,7 @@
   "id": "Q18207229",
   "name": "Dominik Livaković",
   "sport": "soccer",
-  "reviewed": false,
+  "reviewed": true,
   "description": "Croatian association football player (born 1995)",
   "birth_date": "1995-01-09",
   "birth_place": "Zadar",
@@ -160,10 +160,6 @@
   "awards": [],
   "facts": [
     {
-      "text": "Livaković holds the record for the most World Cup appearances by a Croatian goalkeeper with 10 appearances.",
-      "source_url": "https://en.wikipedia.org/wiki/Dominik_Livakovi%C4%87"
-    },
-    {
       "text": "Livaković joined Fenerbahçe on 25 August 2023 for a fee of €6.65 million.",
       "source_url": "https://en.wikipedia.org/wiki/Dominik_Livakovi%C4%87"
     },
@@ -188,7 +184,7 @@
     {
       "date": "2019-07-30",
       "kind": "record",
-      "text": "Livaković broke the record for most minutes from the start of Dinamo's season without conceding a goal, initially reaching 413 minutes.",
+      "text": "Livaković broke the record for most minutes from the start of Dinamo's season without conceding a goal, reaching 413 minutes.",
       "source_url": "https://en.wikipedia.org/wiki/Dominik_Livakovi%C4%87"
     },
     {
@@ -208,7 +204,7 @@
     "https://commons.wikimedia.org/wiki/File:Dominik_Livakovic_Croatia_v_Portugal_2_July_2026-063.jpg"
   ],
   "review": {
-    "status": "checked",
+    "status": "approved",
     "flags": [
       "record_claim"
     ],
@@ -223,7 +219,9 @@
       {
         "type": "fact",
         "text": "Livaković holds the record for the most World Cup appearances by a Croatian goalkeeper with 10 appearances.",
-        "quote": "He holds a variety of international records, including for the most World Cup appearances by a Croatian goalkeeper (10)."
+        "quote": "He holds a variety of international records, including for the most World Cup appearances by a Croatian goalkeeper (10).",
+        "rejected": true,
+        "reason": "spot check (task 536): 'holds the record' present tense, no date"
       },
       {
         "type": "fact",
@@ -247,8 +245,10 @@
       },
       {
         "type": "event",
-        "text": "Livaković broke the record for most minutes from the start of Dinamo's season without conceding a goal, initially reaching 413 minutes.",
-        "quote": "On 30 July 2019, in a Champions League qualifying 3–0 victory over Saburtalo Tbilisi, Livaković broke Dražen Ladić's record for most minutes from the start of Dinamo's season without conceding a goal (413)"
+        "text": "Livaković broke the record for most minutes from the start of Dinamo's season without conceding a goal, reaching 413 minutes.",
+        "quote": "On 30 July 2019, in a Champions League qualifying 3–0 victory over Saburtalo Tbilisi, Livaković broke Dražen Ladić's record for most minutes from the start of Dinamo's season without conceding a goal (413)",
+        "fixed_from": "Livaković broke the record for most minutes from the start of Dinamo's season without conceding a goal, initially reaching 413 minutes.",
+        "fix_reason": "spot check (task 536): 'initially' not in quote"
       },
       {
         "type": "event",
@@ -263,7 +263,8 @@
       }
     ],
     "drafted_by": "qwen3.6-35b-a3b (agent07)",
-    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check",
+    "approved_by": "Opus spot check, task 536"
   },
   "team": "Croatia",
   "squad_number": 1

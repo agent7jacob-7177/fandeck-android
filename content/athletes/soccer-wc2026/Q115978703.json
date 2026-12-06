@@ -2,7 +2,7 @@
   "id": "Q115978703",
   "name": "Diego Gómez",
   "sport": "soccer",
-  "reviewed": false,
+  "reviewed": true,
   "description": "Paraguayan association football player (born 2003)",
   "birth_date": "2003-03-27",
   "birth_place": "San Juan Bautista",
@@ -103,7 +103,7 @@
       "source_url": "https://en.wikipedia.org/wiki/Diego_G%C3%B3mez_(Paraguayan_footballer)"
     },
     {
-      "text": "Gómez scored a Premier League goal from 51 metres against Crystal Palace on 18 October 2026.",
+      "text": "Gómez scored a goal against Crystal Palace from 51 metres on 18 October 2026.",
       "source_url": "https://en.wikipedia.org/wiki/Diego_G%C3%B3mez_(Paraguayan_footballer)"
     }
   ],
@@ -115,8 +115,8 @@
       "source_url": "https://en.wikipedia.org/wiki/Diego_G%C3%B3mez_(Paraguayan_footballer)"
     },
     {
-      "date": "2022",
-      "kind": "record",
+      "date": "2022-08",
+      "kind": "milestone",
       "text": "Gómez scored his first senior league goals, netting twice against Club 12 de Octubre SD.",
       "source_url": "https://en.wikipedia.org/wiki/Diego_G%C3%B3mez_(Paraguayan_footballer)"
     },
@@ -137,7 +137,7 @@
     "https://commons.wikimedia.org/wiki/File:Diego_Gomez_France_v_Paraguay_4_July_2026-024.jpg"
   ],
   "review": {
-    "status": "checked",
+    "status": "approved",
     "flags": [
       "fewer_than_3_facts"
     ],
@@ -169,8 +169,10 @@
       },
       {
         "type": "fact",
-        "text": "Gómez scored a Premier League goal from 51 metres against Crystal Palace on 18 October 2026.",
-        "quote": "On 18 October 2026, Gómez scored a goal against Crystal Palace from 51 metres."
+        "text": "Gómez scored a goal against Crystal Palace from 51 metres on 18 October 2026.",
+        "quote": "On 18 October 2026, Gómez scored a goal against Crystal Palace from 51 metres.",
+        "fixed_from": "Gómez scored a Premier League goal from 51 metres against Crystal Palace on 18 October 2026.",
+        "fix_reason": "spot check (task 536): quote does not say Premier League"
       },
       {
         "type": "event",
@@ -180,7 +182,9 @@
       {
         "type": "event",
         "text": "Gómez scored his first senior league goals, netting twice against Club 12 de Octubre SD.",
-        "quote": "In August 2022 he scored his first senior league goals, scoring twice against Club 12 de Octubre SD."
+        "quote": "In August 2022 he scored his first senior league goals, scoring twice against Club 12 de Octubre SD.",
+        "fixed_from": "Gómez scored his first senior league goals, netting twice against Club 12 de Octubre SD.",
+        "fix_reason": "spot check (task 536): quote gives August 2022; first league goals are a milestone, not a record"
       },
       {
         "type": "event",
@@ -202,7 +206,8 @@
       }
     ],
     "drafted_by": "qwen3.6-35b-a3b (agent07)",
-    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check",
+    "approved_by": "Opus spot check, task 536"
   },
   "team": "Paraguay",
   "squad_number": 8

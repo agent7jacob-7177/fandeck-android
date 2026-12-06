@@ -2,7 +2,7 @@
   "id": "Q110964329",
   "name": "Youssef Belammari",
   "sport": "soccer",
-  "reviewed": false,
+  "reviewed": true,
   "description": "Moroccan footballer",
   "birth_date": "1998-09-20",
   "birth_place": "Casablanca",
@@ -42,10 +42,6 @@
       "source_url": "https://en.wikipedia.org/wiki/Youssef_Belammari"
     },
     {
-      "text": "He signed a three-year deal with Raja CA on 2 July 2023.",
-      "source_url": "https://en.wikipedia.org/wiki/Youssef_Belammari"
-    },
-    {
       "text": "He won the 2024 African Nations Championship with the Morocco A' team.",
       "source_url": "https://en.wikipedia.org/wiki/Youssef_Belammari"
     }
@@ -79,7 +75,7 @@
     "https://commons.wikimedia.org/wiki/File:Youssef_Belammari_France_v_Morocco_9_July_2026-136.jpg"
   ],
   "review": {
-    "status": "checked",
+    "status": "approved",
     "flags": [
       "no_club_stats",
       "record_claim",
@@ -101,7 +97,9 @@
       {
         "type": "fact",
         "text": "He signed a three-year deal with Raja CA on 2 July 2023.",
-        "quote": "On 2 July 2023, he signed a three-year deal with Raja CA"
+        "quote": "On 2 July 2023, he signed a three-year deal with Raja CA",
+        "rejected": true,
+        "reason": "spot check (task 536): same as event 1"
       },
       {
         "type": "fact",
@@ -143,7 +141,8 @@
       }
     ],
     "drafted_by": "qwen3.6-35b-a3b (agent07)",
-    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check",
+    "approved_by": "Opus spot check, task 536"
   },
   "team": "Morocco",
   "squad_number": 19

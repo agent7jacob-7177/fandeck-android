@@ -2,7 +2,7 @@
   "id": "Q113184832",
   "name": "Kenan Yıldız",
   "sport": "soccer",
-  "reviewed": false,
+  "reviewed": true,
   "description": "Turkish association football player (born 2005)",
   "birth_date": "2005-05-04",
   "birth_place": "Regensburg",
@@ -69,16 +69,7 @@
     }
   ],
   "awards": [],
-  "facts": [
-    {
-      "text": "Yıldız became Juventus' youngest foreign goalscorer in Serie A at the age of 18 years and 233 days.",
-      "source_url": "https://en.wikipedia.org/wiki/Kenan_Y%C4%B1ld%C4%B1z"
-    },
-    {
-      "text": "He scored the first-ever goal in the league phase of the UEFA Champions League.",
-      "source_url": "https://en.wikipedia.org/wiki/Kenan_Y%C4%B1ld%C4%B1z"
-    }
-  ],
+  "facts": [],
   "events": [
     {
       "date": "2023-08-20",
@@ -96,7 +87,7 @@
     "https://en.wikipedia.org/wiki/Kenan_Y%C4%B1ld%C4%B1z"
   ],
   "review": {
-    "status": "checked",
+    "status": "approved",
     "flags": [
       "no_photo",
       "fewer_than_3_facts",
@@ -112,12 +103,16 @@
       {
         "type": "fact",
         "text": "Yıldız became Juventus' youngest foreign goalscorer in Serie A at the age of 18 years and 233 days.",
-        "quote": "This made him the club's youngest foreign goalscorer in Serie A at the age of 18 years and 233 days."
+        "quote": "This made him the club's youngest foreign goalscorer in Serie A at the age of 18 years and 233 days.",
+        "rejected": true,
+        "reason": "spot check (task 536): youngest foreign Serie A goalscorer for the club: no date in quote"
       },
       {
         "type": "fact",
         "text": "He scored the first-ever goal in the league phase of the UEFA Champions League.",
-        "quote": "it was the first-ever goal scored in the league phase of the competition"
+        "quote": "it was the first-ever goal scored in the league phase of the competition",
+        "rejected": true,
+        "reason": "spot check (task 536): quote says only 'the competition'; Champions League not named, and no date"
       },
       {
         "type": "fact",
@@ -163,7 +158,8 @@
       }
     ],
     "drafted_by": "qwen3.6-35b-a3b (agent07)",
-    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check",
+    "approved_by": "Opus spot check, task 536"
   },
   "team": "Turkey",
   "squad_number": 11

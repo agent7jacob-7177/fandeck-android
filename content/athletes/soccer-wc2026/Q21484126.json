@@ -2,7 +2,7 @@
   "id": "Q21484126",
   "name": "Lautaro Martínez",
   "sport": "soccer",
-  "reviewed": false,
+  "reviewed": true,
   "description": "Argentine association football player (born 1997)",
   "birth_date": "1997-08-22",
   "birth_place": "Bahía Blanca",
@@ -80,11 +80,11 @@
       "source_url": "https://en.wikipedia.org/wiki/Lautaro_Mart%C3%ADnez"
     },
     {
-      "text": "Martínez became Inter Milan's captain following the departure of Samir Handanović.",
+      "text": "Martínez became Inter Milan's captain following Samir Handanović.",
       "source_url": "https://en.wikipedia.org/wiki/Lautaro_Mart%C3%ADnez"
     },
     {
-      "text": "He finished as the top scorer in Serie A during the 2023–24 and 2025–26 seasons.",
+      "text": "He finished as the league's top scorer in the 2023–24 and 2025–26 seasons.",
       "source_url": "https://en.wikipedia.org/wiki/Lautaro_Mart%C3%ADnez"
     }
   ],
@@ -112,7 +112,7 @@
     "https://commons.wikimedia.org/wiki/File:Lautaro_Martinez_Argentina_v_Spain_19_July_2026-049_(cropped).jpg"
   ],
   "review": {
-    "status": "checked",
+    "status": "approved",
     "flags": [
       "record_claim"
     ],
@@ -136,13 +136,17 @@
       },
       {
         "type": "fact",
-        "text": "Martínez became Inter Milan's captain following the departure of Samir Handanović.",
-        "quote": "Martínez, who became the club's captain following Samir Handanović, began the 2023–24 season, his sixth with the club, as the first choice striker"
+        "text": "Martínez became Inter Milan's captain following Samir Handanović.",
+        "quote": "Martínez, who became the club's captain following Samir Handanović, began the 2023–24 season, his sixth with the club, as the first choice striker",
+        "fixed_from": "Martínez became Inter Milan's captain following the departure of Samir Handanović.",
+        "fix_reason": "spot check (task 536): 'departure' not in quote"
       },
       {
         "type": "fact",
-        "text": "He finished as the top scorer in Serie A during the 2023–24 and 2025–26 seasons.",
-        "quote": "He also finished as the league's top scorer in the 2023–24 and 2025–26 seasons."
+        "text": "He finished as the league's top scorer in the 2023–24 and 2025–26 seasons.",
+        "quote": "He also finished as the league's top scorer in the 2023–24 and 2025–26 seasons.",
+        "fixed_from": "He finished as the top scorer in Serie A during the 2023–24 and 2025–26 seasons.",
+        "fix_reason": "spot check (task 536): quote says 'the league', not Serie A"
       },
       {
         "type": "event",
@@ -174,7 +178,8 @@
       }
     ],
     "drafted_by": "qwen3.6-35b-a3b (agent07)",
-    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check",
+    "approved_by": "Opus spot check, task 536"
   },
   "team": "Argentina",
   "squad_number": 22

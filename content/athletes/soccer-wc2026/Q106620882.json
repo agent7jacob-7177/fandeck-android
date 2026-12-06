@@ -2,7 +2,7 @@
   "id": "Q106620882",
   "name": "Tarik Muharemović",
   "sport": "soccer",
-  "reviewed": false,
+  "reviewed": true,
   "description": "Bosnian association football player",
   "birth_date": "2003-02-28",
   "birth_place": "Ljubljana",
@@ -121,7 +121,7 @@
     "https://commons.wikimedia.org/wiki/File:Tarik_Muharemovi%C4%87_(2026).jpg"
   ],
   "review": {
-    "status": "checked",
+    "status": "approved",
     "flags": [
       "fewer_than_3_facts",
       "position_from_list"
@@ -189,7 +189,8 @@
       }
     ],
     "drafted_by": "qwen3.6-35b-a3b (agent07)",
-    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check",
+    "approved_by": "Opus spot check, task 536"
   },
   "team": "Bosnia and Herzegovina",
   "squad_number": 4

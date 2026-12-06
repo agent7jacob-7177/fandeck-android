@@ -2,7 +2,7 @@
   "id": "Q100735281",
   "name": "Yéremy Pino",
   "sport": "soccer",
-  "reviewed": false,
+  "reviewed": true,
   "description": "Spanish association football player (born 2002)",
   "birth_date": "2002-10-20",
   "birth_place": "Las Palmas de Gran Canaria",
@@ -64,10 +64,6 @@
   "awards": [],
   "facts": [
     {
-      "text": "Pino became the youngest player to win the UEFA Europa League after starting in the 2021 final.",
-      "source_url": "https://en.wikipedia.org/wiki/Yeremy_Pino"
-    },
-    {
       "text": "Pino signed for Crystal Palace in August 2025 for a fee of £26 million.",
       "source_url": "https://en.wikipedia.org/wiki/Yeremy_Pino"
     }
@@ -108,7 +104,7 @@
     "https://commons.wikimedia.org/wiki/File:Yeremy_Pino_Argentina_v_Spain_19_July_2026-019.jpg"
   ],
   "review": {
-    "status": "checked",
+    "status": "approved",
     "flags": [
       "fewer_than_3_facts",
       "record_claim",
@@ -124,7 +120,9 @@
       {
         "type": "fact",
         "text": "Pino became the youngest player to win the UEFA Europa League after starting in the 2021 final.",
-        "quote": "He started as Villarreal won the 2021 UEFA Europa League final in his first season, becoming the youngest player to win the competition."
+        "quote": "He started as Villarreal won the 2021 UEFA Europa League final in his first season, becoming the youngest player to win the competition.",
+        "rejected": true,
+        "reason": "spot check (task 536): repeats event 2, which is dated"
       },
       {
         "type": "fact",
@@ -165,7 +163,8 @@
       }
     ],
     "drafted_by": "qwen3.6-35b-a3b (agent07)",
-    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check",
+    "approved_by": "Opus spot check, task 536"
   },
   "team": "Spain",
   "squad_number": 11

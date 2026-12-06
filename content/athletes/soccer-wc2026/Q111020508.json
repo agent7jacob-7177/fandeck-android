@@ -2,7 +2,7 @@
   "id": "Q111020508",
   "name": "Alessandro Circati",
   "sport": "soccer",
-  "reviewed": false,
+  "reviewed": true,
   "description": "Australian soccer player",
   "birth_date": "2003-10-10",
   "birth_place": "Fidenza",
@@ -48,14 +48,14 @@
   "events": [
     {
       "date": "2019-07-15",
-      "kind": "debut",
-      "text": "Circati scored his first senior goal for Perth Glory against Sorrento FC.",
+      "kind": "milestone",
+      "text": "Circati scored his first senior goal against Sorrento FC.",
       "source_url": "https://en.wikipedia.org/wiki/Alessandro_Circati"
     },
     {
       "date": "2023-10-18",
       "kind": "debut",
-      "text": "Circati made his debut for the Australia national team in a friendly against New Zealand.",
+      "text": "Circati made his debut in a Soccer Ashes friendly match against New Zealand.",
       "source_url": "https://en.wikipedia.org/wiki/Alessandro_Circati"
     },
     {
@@ -75,7 +75,7 @@
     "https://commons.wikimedia.org/wiki/File:Alessandro_Circati_Australia_v_USA_19_June_2026-17.jpg"
   ],
   "review": {
-    "status": "checked",
+    "status": "approved",
     "flags": [
       "no_teams",
       "record_claim",
@@ -111,8 +111,10 @@
       },
       {
         "type": "event",
-        "text": "Circati scored his first senior goal for Perth Glory against Sorrento FC.",
-        "quote": "Circati played for the NPL senior squad mid-season of 2019 and scored his first senior goal against Sorrento FC on 15 July 2019."
+        "text": "Circati scored his first senior goal against Sorrento FC.",
+        "quote": "Circati played for the NPL senior squad mid-season of 2019 and scored his first senior goal against Sorrento FC on 15 July 2019.",
+        "fixed_from": "Circati scored his first senior goal for Perth Glory against Sorrento FC.",
+        "fix_reason": "spot check (task 536): Perth Glory not in quote; a first goal is a milestone, not a debut"
       },
       {
         "type": "event",
@@ -123,8 +125,10 @@
       },
       {
         "type": "event",
-        "text": "Circati made his debut for the Australia national team in a friendly against New Zealand.",
-        "quote": "Circati made his debut on 18 October 2023 in a Soccer Ashes friendly match against New Zealand at the Brentford Community Stadium."
+        "text": "Circati made his debut in a Soccer Ashes friendly match against New Zealand.",
+        "quote": "Circati made his debut on 18 October 2023 in a Soccer Ashes friendly match against New Zealand at the Brentford Community Stadium.",
+        "fixed_from": "Circati made his debut for the Australia national team in a friendly against New Zealand.",
+        "fix_reason": "spot check (task 536): quote does not say Australia national team"
       },
       {
         "type": "event",
@@ -139,7 +143,8 @@
       }
     ],
     "drafted_by": "qwen3.6-35b-a3b (agent07)",
-    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check",
+    "approved_by": "Opus spot check, task 536"
   },
   "team": "Australia",
   "squad_number": 3

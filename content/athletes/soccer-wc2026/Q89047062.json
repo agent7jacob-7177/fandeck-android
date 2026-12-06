@@ -2,7 +2,7 @@
   "id": "Q89047062",
   "name": "Umar Eshmurodov",
   "sport": "soccer",
-  "reviewed": false,
+  "reviewed": true,
   "description": "Uzbekistani footballer",
   "birth_date": "1992-11-30",
   "birth_place": "Koson",
@@ -33,7 +33,7 @@
       "source_url": "https://en.wikipedia.org/wiki/Umar_Eshmurodov"
     },
     {
-      "text": "Eshmurodov won the Uzbekistan Cup with Nasaf in 2021 and 2023.",
+      "text": "Eshmurodov won the Uzbekistan Cup in 2021 and 2023.",
       "source_url": "https://en.wikipedia.org/wiki/Umar_Eshmurodov"
     }
   ],
@@ -41,7 +41,7 @@
     {
       "date": "2015",
       "kind": "milestone",
-      "text": "Eshmurodov helped Shurtan secure promotion back to the Uzbekistan Super League.",
+      "text": "Eshmurodov helped his team secure promotion back to the Uzbekistan Super League.",
       "source_url": "https://en.wikipedia.org/wiki/Umar_Eshmurodov"
     },
     {
@@ -66,7 +66,7 @@
     "https://commons.wikimedia.org/wiki/File:Umar_Eshmurodov_4_(cropped).jpg"
   ],
   "review": {
-    "status": "checked",
+    "status": "approved",
     "flags": [
       "no_teams",
       "fewer_than_3_facts",
@@ -101,8 +101,10 @@
       },
       {
         "type": "fact",
-        "text": "Eshmurodov won the Uzbekistan Cup with Nasaf in 2021 and 2023.",
-        "quote": "Uzbekistan Cup: 2021, 2023"
+        "text": "Eshmurodov won the Uzbekistan Cup in 2021 and 2023.",
+        "quote": "Uzbekistan Cup: 2021, 2023",
+        "fixed_from": "Eshmurodov won the Uzbekistan Cup with Nasaf in 2021 and 2023.",
+        "fix_reason": "spot check (task 536): quote does not name Nasaf"
       },
       {
         "type": "event",
@@ -112,8 +114,10 @@
       },
       {
         "type": "event",
-        "text": "Eshmurodov helped Shurtan secure promotion back to the Uzbekistan Super League.",
-        "quote": "In 2015, he helped the team secure promotion back to the Uzbekistan Super League"
+        "text": "Eshmurodov helped his team secure promotion back to the Uzbekistan Super League.",
+        "quote": "In 2015, he helped the team secure promotion back to the Uzbekistan Super League",
+        "fixed_from": "Eshmurodov helped Shurtan secure promotion back to the Uzbekistan Super League.",
+        "fix_reason": "spot check (task 536): quote says 'the team'; Shurtan not in quote or teams list"
       },
       {
         "type": "event",
@@ -133,7 +137,8 @@
       }
     ],
     "drafted_by": "qwen3.6-35b-a3b (agent07)",
-    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check",
+    "approved_by": "Opus spot check, task 536"
   },
   "team": "Uzbekistan",
   "squad_number": 15

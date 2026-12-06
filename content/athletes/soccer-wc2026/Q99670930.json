@@ -2,7 +2,7 @@
   "id": "Q99670930",
   "name": "Bradley Barcola",
   "sport": "soccer",
-  "reviewed": false,
+  "reviewed": true,
   "description": "French footballer (born 2002)",
   "birth_date": "2002-09-02",
   "birth_place": "Villeurbanne",
@@ -128,7 +128,7 @@
       "source_url": "https://en.wikipedia.org/wiki/Bradley_Barcola"
     },
     {
-      "text": "Barcola scored the fastest goal scored by France in the past 90 years during a match against Italy.",
+      "text": "Barcola scored his first international goal just 12 seconds into the game.",
       "source_url": "https://en.wikipedia.org/wiki/Bradley_Barcola"
     },
     {
@@ -140,13 +140,13 @@
     {
       "date": "2024-06-05",
       "kind": "debut",
-      "text": "Barcola made his senior international debut for France against Luxembourg.",
+      "text": "Barcola made his debut as a substitute in a 3–0 friendly victory against Luxembourg.",
       "source_url": "https://en.wikipedia.org/wiki/Bradley_Barcola"
     },
     {
-      "date": "2025-05-31",
+      "date": "2025",
       "kind": "record",
-      "text": "Barcola made his 100th official appearance for PSG, surpassing Valère Germain's record for most matches in a single season with a Ligue 1 club.",
+      "text": "Barcola made his 100th official appearance for PSG at the 2025 FIFA Club World Cup; it was also his 61st appearance of the 2024–25 season, surpassing Valère Germain's record for most matches in a single season with a Ligue 1 club.",
       "source_url": "https://en.wikipedia.org/wiki/Bradley_Barcola"
     }
   ],
@@ -160,7 +160,7 @@
     "https://commons.wikimedia.org/wiki/File:Bradley_Barcola_France_v_Spain_7.24.26-112_(cropped).jpg"
   ],
   "review": {
-    "status": "checked",
+    "status": "approved",
     "flags": [
       "record_claim"
     ],
@@ -179,8 +179,10 @@
       },
       {
         "type": "fact",
-        "text": "Barcola scored the fastest goal scored by France in the past 90 years during a match against Italy.",
-        "quote": "Barcola scored his first international goal just 12 seconds into the game, setting the record for the fastest goal scored by France in the past 90 years"
+        "text": "Barcola scored his first international goal just 12 seconds into the game.",
+        "quote": "Barcola scored his first international goal just 12 seconds into the game, setting the record for the fastest goal scored by France in the past 90 years",
+        "fixed_from": "Barcola scored the fastest goal scored by France in the past 90 years during a match against Italy.",
+        "fix_reason": "spot check (task 536): quote does not name Italy; 'fastest in 90 years' record is undated"
       },
       {
         "type": "fact",
@@ -202,13 +204,17 @@
       },
       {
         "type": "event",
-        "text": "Barcola made his senior international debut for France against Luxembourg.",
-        "quote": "On 5 June 2024, he debuted as a substitute for Marcus Thuram at the 81st minute of a 3–0 friendly victory against Luxembourg"
+        "text": "Barcola made his debut as a substitute in a 3–0 friendly victory against Luxembourg.",
+        "quote": "On 5 June 2024, he debuted as a substitute for Marcus Thuram at the 81st minute of a 3–0 friendly victory against Luxembourg",
+        "fixed_from": "Barcola made his senior international debut for France against Luxembourg.",
+        "fix_reason": "spot check (task 536): quote says 'debuted', not 'senior international debut for France'"
       },
       {
         "type": "event",
-        "text": "Barcola made his 100th official appearance for PSG, surpassing Valère Germain's record for most matches in a single season with a Ligue 1 club.",
-        "quote": "Barcola made his 100th official appearance for PSG in a 4–0 win over Inter Miami in the round of 16 of the 2025 FIFA Club World Cup; this was also his 61st appearance for PSG in the 2024–25 season, surpassing Valère Germain's record for most matches in a single season with a Ligue 1 club."
+        "text": "Barcola made his 100th official appearance for PSG at the 2025 FIFA Club World Cup; it was also his 61st appearance of the 2024–25 season, surpassing Valère Germain's record for most matches in a single season with a Ligue 1 club.",
+        "quote": "Barcola made his 100th official appearance for PSG in a 4–0 win over Inter Miami in the round of 16 of the 2025 FIFA Club World Cup; this was also his 61st appearance for PSG in the 2024–25 season, surpassing Valère Germain's record for most matches in a single season with a Ligue 1 club.",
+        "fixed_from": "Barcola made his 100th official appearance for PSG, surpassing Valère Germain's record for most matches in a single season with a Ligue 1 club.",
+        "fix_reason": "spot check (task 536): quote gives no day/month, only the 2025 FIFA Club World Cup; text also garbled the record"
       },
       {
         "type": "event",
@@ -219,7 +225,8 @@
       }
     ],
     "drafted_by": "qwen3.6-35b-a3b (agent7)",
-    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check",
+    "approved_by": "Opus spot check, task 536"
   },
   "team": "France",
   "squad_number": 12

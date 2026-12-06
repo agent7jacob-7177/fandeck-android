@@ -2,7 +2,7 @@
   "id": "Q273715",
   "name": "Jordan Henderson",
   "sport": "soccer",
-  "reviewed": false,
+  "reviewed": true,
   "description": "English association football player (born 1990)",
   "birth_date": "1990-06-17",
   "birth_place": "Sunderland",
@@ -168,7 +168,7 @@
       "source_url": "https://en.wikipedia.org/wiki/Jordan_Henderson"
     },
     {
-      "text": "He was appointed Liverpool captain in 2015 following the departure of Steven Gerrard.",
+      "text": "He was made Liverpool captain in 2015 following the departure of Gerrard.",
       "source_url": "https://en.wikipedia.org/wiki/Jordan_Henderson"
     },
     {
@@ -179,8 +179,8 @@
   "events": [
     {
       "date": "2020-06-25",
-      "kind": "record",
-      "text": "Henderson led Liverpool to win the Premier League title.",
+      "kind": "milestone",
+      "text": "Henderson led Liverpool to their first league title in 30 years.",
       "source_url": "https://en.wikipedia.org/wiki/Jordan_Henderson"
     }
   ],
@@ -196,7 +196,7 @@
     "https://commons.wikimedia.org/wiki/File:Jordan_Henderson_England_v_Ghana_23_June_2026-029_(cropped).jpg"
   ],
   "review": {
-    "status": "checked",
+    "status": "approved",
     "flags": [
       "record_claim"
     ],
@@ -214,8 +214,10 @@
       },
       {
         "type": "fact",
-        "text": "He was appointed Liverpool captain in 2015 following the departure of Steven Gerrard.",
-        "quote": "Following the departure of Gerrard in June 2015, Henderson was made captain of Liverpool."
+        "text": "He was made Liverpool captain in 2015 following the departure of Gerrard.",
+        "quote": "Following the departure of Gerrard in June 2015, Henderson was made captain of Liverpool.",
+        "fixed_from": "He was appointed Liverpool captain in 2015 following the departure of Steven Gerrard.",
+        "fix_reason": "spot check (task 536): quote names only 'Gerrard'"
       },
       {
         "type": "fact",
@@ -249,8 +251,10 @@
       },
       {
         "type": "event",
-        "text": "Henderson led Liverpool to win the Premier League title.",
-        "quote": "Henderson led Liverpool to their first league title in 30 years on 25 June 2020."
+        "text": "Henderson led Liverpool to their first league title in 30 years.",
+        "quote": "Henderson led Liverpool to their first league title in 30 years on 25 June 2020.",
+        "fixed_from": "Henderson led Liverpool to win the Premier League title.",
+        "fix_reason": "spot check (task 536): quote says 'first league title in 30 years', not 'Premier League'; kind is a milestone"
       },
       {
         "type": "event",
@@ -260,7 +264,8 @@
       }
     ],
     "drafted_by": "qwen3.6-35b-a3b (agent7)",
-    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check",
+    "approved_by": "Opus spot check, task 536"
   },
   "team": "England",
   "squad_number": 14

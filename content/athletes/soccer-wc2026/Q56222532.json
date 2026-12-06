@@ -2,7 +2,7 @@
   "id": "Q56222532",
   "name": "Djed Spence",
   "sport": "soccer",
-  "reviewed": false,
+  "reviewed": true,
   "description": "English association football player",
   "birth_date": "2000-08-09",
   "birth_place": "London",
@@ -112,15 +112,11 @@
   "awards": [],
   "facts": [
     {
-      "text": "Spence joined Inter Milan from Tottenham Hotspur in August 2026 for a reported fee of €31.5 million plus bonuses.",
+      "text": "Spence joined Inter Milan in August 2026 for a reported fee of €31.5 million plus bonuses.",
       "source_url": "https://en.wikipedia.org/wiki/Djed_Spence"
     },
     {
-      "text": "Spence became the first Muslim player to represent the senior England men's national football team.",
-      "source_url": "https://en.wikipedia.org/wiki/Djed_Spence"
-    },
-    {
-      "text": "Spence won the EFL Young Player of the Month award twice, becoming the first player to win it twice.",
+      "text": "In March 2022, Spence won the EFL Young Player of the Month award for the second time, becoming the first player to win it twice.",
       "source_url": "https://en.wikipedia.org/wiki/Djed_Spence"
     }
   ],
@@ -149,7 +145,7 @@
     "https://commons.wikimedia.org/wiki/File:Djed_Spence_England_v_Ghana_23_June_2026-022.jpg"
   ],
   "review": {
-    "status": "checked",
+    "status": "approved",
     "flags": [
       "record_claim"
     ],
@@ -162,18 +158,24 @@
       },
       {
         "type": "fact",
-        "text": "Spence joined Inter Milan from Tottenham Hotspur in August 2026 for a reported fee of €31.5 million plus bonuses.",
-        "quote": "On 15 August 2026, Spence joined Serie A side Inter Milan for a reported fee of €31.5 million plus bonuses"
+        "text": "Spence joined Inter Milan in August 2026 for a reported fee of €31.5 million plus bonuses.",
+        "quote": "On 15 August 2026, Spence joined Serie A side Inter Milan for a reported fee of €31.5 million plus bonuses",
+        "fixed_from": "Spence joined Inter Milan from Tottenham Hotspur in August 2026 for a reported fee of €31.5 million plus bonuses.",
+        "fix_reason": "spot check (task 536): quote does not say 'from Tottenham Hotspur'"
       },
       {
         "type": "fact",
         "text": "Spence became the first Muslim player to represent the senior England men's national football team.",
-        "quote": "Spence is a convert to Islam and the first Muslim player to represent the senior England men's national football team."
+        "quote": "Spence is a convert to Islam and the first Muslim player to represent the senior England men's national football team.",
+        "rejected": true,
+        "reason": "spot check (task 536): religion; sensitive, and an undated standing"
       },
       {
         "type": "fact",
-        "text": "Spence won the EFL Young Player of the Month award twice, becoming the first player to win it twice.",
-        "quote": "Spence made it a hat-trick of awards for March 2022 when he won the EFL Young Player of the Month award for the second time in his career, becoming the first player to win it twice in the process."
+        "text": "In March 2022, Spence won the EFL Young Player of the Month award for the second time, becoming the first player to win it twice.",
+        "quote": "Spence made it a hat-trick of awards for March 2022 when he won the EFL Young Player of the Month award for the second time in his career, becoming the first player to win it twice in the process.",
+        "fixed_from": "Spence won the EFL Young Player of the Month award twice, becoming the first player to win it twice.",
+        "fix_reason": "spot check (task 536): anchor to March 2022 as the quote does"
       },
       {
         "type": "fact",
@@ -214,7 +216,8 @@
       }
     ],
     "drafted_by": "qwen3.6-35b-a3b (agent7)",
-    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check",
+    "approved_by": "Opus spot check, task 536"
   },
   "team": "England",
   "squad_number": 25

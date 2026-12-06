@@ -2,7 +2,7 @@
   "id": "Q126436400",
   "name": "Gessime Yassine",
   "sport": "soccer",
-  "reviewed": false,
+  "reviewed": true,
   "description": "Moroccan footballer",
   "birth_date": "2005-11-22",
   "birth_place": "Salon-de-Provence",
@@ -81,7 +81,7 @@
     "https://commons.wikimedia.org/wiki/File:Gessime_Yassine_France_v_Morocco_9_July_2026-081.jpg"
   ],
   "review": {
-    "status": "checked",
+    "status": "approved",
     "flags": [
       "fewer_than_3_facts",
       "no_facts",
@@ -143,7 +143,8 @@
       }
     ],
     "drafted_by": "qwen3.6-35b-a3b (agent7)",
-    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check",
+    "approved_by": "Opus spot check, task 536"
   },
   "team": "Morocco",
   "squad_number": 16

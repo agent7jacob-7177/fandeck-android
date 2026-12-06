@@ -2,7 +2,7 @@
   "id": "Q439722",
   "name": "Son Heung-min",
   "sport": "soccer",
-  "reviewed": false,
+  "reviewed": true,
   "description": "South Korean association football player (born 1992)",
   "birth_date": "1992-07-08",
   "birth_place": "Chuncheon",
@@ -100,18 +100,6 @@
   "awards": [],
   "facts": [
     {
-      "text": "Son Heung-min is the top Asian goalscorer in both Premier League and UEFA Champions League history.",
-      "source_url": "https://en.wikipedia.org/wiki/Son_Heung-min"
-    },
-    {
-      "text": "Son Heung-min is South Korea's record goalscorer and record appearance holder.",
-      "source_url": "https://en.wikipedia.org/wiki/Son_Heung-min"
-    },
-    {
-      "text": "Son Heung-min is the first Asian player to win the Premier League Golden Boot award.",
-      "source_url": "https://en.wikipedia.org/wiki/Son_Heung-min"
-    },
-    {
       "text": "Son Heung-min moved to Los Angeles FC in 2025 for a deal worth $26.5 million.",
       "source_url": "https://en.wikipedia.org/wiki/Son_Heung-min"
     }
@@ -129,7 +117,7 @@
     "https://commons.wikimedia.org/wiki/File:Son_Heung-min_NYCFC_v_LAFC_17_October_2026-057.jpg"
   ],
   "review": {
-    "status": "checked",
+    "status": "approved",
     "flags": [
       "record_claim"
     ],
@@ -137,17 +125,23 @@
       {
         "type": "fact",
         "text": "Son Heung-min is the top Asian goalscorer in both Premier League and UEFA Champions League history.",
-        "quote": "he is the top Asian goalscorer in both Premier League and UEFA Champions League history"
+        "quote": "he is the top Asian goalscorer in both Premier League and UEFA Champions League history",
+        "rejected": true,
+        "reason": "spot check (task 536): top Asian scorer standing, no date in quote"
       },
       {
         "type": "fact",
         "text": "Son Heung-min is South Korea's record goalscorer and record appearance holder.",
-        "quote": "Son is South Korea's record goalscorer and record appearance holder."
+        "quote": "Son is South Korea's record goalscorer and record appearance holder.",
+        "rejected": true,
+        "reason": "spot check (task 536): record scorer/appearances standing, no date"
       },
       {
         "type": "fact",
         "text": "Son Heung-min is the first Asian player to win the Premier League Golden Boot award.",
-        "quote": "becoming the first Asian player to win it"
+        "quote": "becoming the first Asian player to win it",
+        "rejected": true,
+        "reason": "spot check (task 536): quote says only 'first Asian player to win it'; Golden Boot/Premier League not in quote"
       },
       {
         "type": "fact",
@@ -189,7 +183,8 @@
       }
     ],
     "drafted_by": "qwen3.6-35b-a3b (agent7)",
-    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check",
+    "approved_by": "Opus spot check, task 536"
   },
   "team": "South Korea",
   "squad_number": 7

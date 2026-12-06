@@ -2,7 +2,7 @@
   "id": "Q27914817",
   "name": "Nikola Moro",
   "sport": "soccer",
-  "reviewed": false,
+  "reviewed": true,
   "description": "Croatian association football player",
   "birth_date": "1998-03-12",
   "birth_place": "Solin",
@@ -78,7 +78,7 @@
     {
       "date": "2022-03-29",
       "kind": "debut",
-      "text": "Moro made his senior debut for Croatia in a 2–1 friendly victory against Bulgaria.",
+      "text": "Moro made his debut in a 2–1 friendly victory against Bulgaria.",
       "source_url": "https://en.wikipedia.org/wiki/Nikola_Moro"
     }
   ],
@@ -91,7 +91,7 @@
     "https://commons.wikimedia.org/wiki/File:Nikola_Moro_Croatia_v_Portugal_2_July_2026-018.jpg"
   ],
   "review": {
-    "status": "checked",
+    "status": "approved",
     "flags": [
       "no_club_stats",
       "club_not_in_teams",
@@ -149,12 +149,15 @@
       },
       {
         "type": "event",
-        "text": "Moro made his senior debut for Croatia in a 2–1 friendly victory against Bulgaria.",
-        "quote": "However, Moro did not debut until 29 March 2022, when he made an appearance in a 2–1 friendly victory against Bulgaria."
+        "text": "Moro made his debut in a 2–1 friendly victory against Bulgaria.",
+        "quote": "However, Moro did not debut until 29 March 2022, when he made an appearance in a 2–1 friendly victory against Bulgaria.",
+        "fixed_from": "Moro made his senior debut for Croatia in a 2–1 friendly victory against Bulgaria.",
+        "fix_reason": "spot check (task 536): quote does not say 'senior debut for Croatia'"
       }
     ],
     "drafted_by": "qwen3.6-35b-a3b (agent07)",
-    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check",
+    "approved_by": "Opus spot check, task 536"
   },
   "team": "Croatia",
   "squad_number": 7

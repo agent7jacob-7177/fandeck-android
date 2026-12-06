@@ -2,7 +2,7 @@
   "id": "Q19362872",
   "name": "Jorge Carrascalle",
   "sport": "soccer",
-  "reviewed": false,
+  "reviewed": true,
   "description": "Colombian football player",
   "birth_date": "1998-05-25",
   "birth_place": "Cartagena",
@@ -80,10 +80,6 @@
   "awards": [],
   "facts": [
     {
-      "text": "He made his professional debut for Millonarios at the age of 16.",
-      "source_url": "https://en.wikipedia.org/wiki/Jorge_Carrascal"
-    },
-    {
       "text": "Carrascal won the Argentine Primera División title with River Plate in 2021.",
       "source_url": "https://en.wikipedia.org/wiki/Jorge_Carrascal"
     },
@@ -128,7 +124,7 @@
     "https://commons.wikimedia.org/wiki/File:Jorge_Carrascal_in_2022.jpg"
   ],
   "review": {
-    "status": "checked",
+    "status": "approved",
     "flags": [
       "no_club_stats",
       "no_national_spell",
@@ -144,7 +140,9 @@
       {
         "type": "fact",
         "text": "He made his professional debut for Millonarios at the age of 16.",
-        "quote": "He made his professional – and Categoría Primera A – debut on 9 November 2014 at the age of only 16"
+        "quote": "He made his professional – and Categoría Primera A – debut on 9 November 2014 at the age of only 16",
+        "rejected": true,
+        "reason": "spot check (task 536): duplicates event 0; also names Millonarios, which the quote does not"
       },
       {
         "type": "fact",
@@ -185,7 +183,8 @@
       }
     ],
     "drafted_by": "qwen3.6-35b-a3b (agent07)",
-    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check",
+    "approved_by": "Opus spot check, task 536"
   },
   "team": "Colombia",
   "squad_number": 8

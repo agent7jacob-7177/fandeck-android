@@ -2,7 +2,7 @@
   "id": "Q21621995",
   "name": "Kylian Mbappé",
   "sport": "soccer",
-  "reviewed": false,
+  "reviewed": true,
   "description": "French footballer (born 1998)",
   "birth_date": "1998-12-20",
   "birth_place": "Paris",
@@ -149,10 +149,6 @@
     {
       "text": "Mbappé joined Real Madrid on a free transfer in 2024.",
       "source_url": "https://en.wikipedia.org/wiki/Kylian_Mbapp%C3%A9"
-    },
-    {
-      "text": "Mbappé is the all-time top goalscorer for Paris Saint-Germain with 256 goals.",
-      "source_url": "https://en.wikipedia.org/wiki/Kylian_Mbapp%C3%A9"
     }
   ],
   "events": [
@@ -177,7 +173,7 @@
     "https://commons.wikimedia.org/wiki/File:Kylian_Mbappe_France_v_Senegal_16_June_2026-391_(cropped).jpg"
   ],
   "review": {
-    "status": "checked",
+    "status": "approved",
     "flags": [
       "record_claim"
     ],
@@ -208,7 +204,9 @@
       {
         "type": "fact",
         "text": "Mbappé is the all-time top goalscorer for Paris Saint-Germain with 256 goals.",
-        "quote": "being the all-time top goalscorer for Paris Saint-Germain (256)"
+        "quote": "being the all-time top goalscorer for Paris Saint-Germain (256)",
+        "rejected": true,
+        "reason": "spot check (task 536): all-time top scorer standing, no date"
       },
       {
         "type": "event",
@@ -242,7 +240,8 @@
       }
     ],
     "drafted_by": "qwen3.6-35b-a3b (agent7)",
-    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check",
+    "approved_by": "Opus spot check, task 536"
   },
   "team": "France",
   "squad_number": 10

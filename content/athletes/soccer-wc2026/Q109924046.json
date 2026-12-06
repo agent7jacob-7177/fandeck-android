@@ -2,7 +2,7 @@
   "id": "Q109924046",
   "name": "Cristian Volpato",
   "sport": "soccer",
-  "reviewed": false,
+  "reviewed": true,
   "description": "Australian association football player (born 2003)",
   "birth_date": "2003-11-15",
   "birth_place": "Camperdown",
@@ -73,10 +73,6 @@
   "awards": [],
   "facts": [
     {
-      "text": "Volpato signed a contract with Sassuolo for a transfer fee of €7.5 million, which was the third highest fee for an Australian player.",
-      "source_url": "https://en.wikipedia.org/wiki/Cristian_Volpato"
-    },
-    {
       "text": "Volpato made his professional debut for Roma on 4 December 2021 in a Serie A match against Inter Milan.",
       "source_url": "https://en.wikipedia.org/wiki/Cristian_Volpato"
     }
@@ -106,7 +102,7 @@
     "https://commons.wikimedia.org/wiki/File:Cristian_Volpato_Australia_v_USA_19_June_2026-89.jpg"
   ],
   "review": {
-    "status": "checked",
+    "status": "approved",
     "flags": [
       "no_club_stats",
       "fewer_than_3_facts",
@@ -124,7 +120,9 @@
       {
         "type": "fact",
         "text": "Volpato signed a contract with Sassuolo for a transfer fee of €7.5 million, which was the third highest fee for an Australian player.",
-        "quote": "on 29 June 2023, Volpato signed a contract to Sassuolo, after completing a €7.5 million transfer which included a 15% future resale fee. The transfer is the third highest fee for an Australian player."
+        "quote": "on 29 June 2023, Volpato signed a contract to Sassuolo, after completing a €7.5 million transfer which included a 15% future resale fee. The transfer is the third highest fee for an Australian player.",
+        "rejected": true,
+        "reason": "spot check (task 536): repeats event 1; 'third highest fee' is an undated standing"
       },
       {
         "type": "fact",
@@ -169,7 +167,8 @@
       }
     ],
     "drafted_by": "qwen3.6-35b-a3b (agent7)",
-    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check",
+    "approved_by": "Opus spot check, task 536"
   },
   "team": "Australia",
   "squad_number": 20

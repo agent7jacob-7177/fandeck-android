@@ -2,7 +2,7 @@
   "id": "Q1392925",
   "name": "Ryan Mendes",
   "sport": "soccer",
-  "reviewed": false,
+  "reviewed": true,
   "description": "Cape Verdean footballer",
   "birth_date": "1990-01-08",
   "birth_place": "Mindelo",
@@ -124,10 +124,6 @@
   "awards": [],
   "facts": [
     {
-      "text": "Mendes is the record appearance holder and all-time top goalscorer for the Cape Verde national team.",
-      "source_url": "https://en.wikipedia.org/wiki/Ryan_Mendes"
-    },
-    {
       "text": "Mendes scored 13 goals in the 2011–12 Ligue 2 season, finishing as joint third top scorer.",
       "source_url": "https://en.wikipedia.org/wiki/Ryan_Mendes"
     }
@@ -136,7 +132,7 @@
     {
       "date": "2009-05-13",
       "kind": "debut",
-      "text": "Mendes made his first game in Ligue 1 for Le Havre against AS Saint-Étienne.",
+      "text": "Mendes played his first game in Ligue 1 for Le Havre against AS Saint-Étienne.",
       "source_url": "https://en.wikipedia.org/wiki/Ryan_Mendes"
     }
   ],
@@ -149,7 +145,7 @@
     "https://commons.wikimedia.org/wiki/File:Ryan_Mendes_(LOSC_Lille).JPG"
   ],
   "review": {
-    "status": "checked",
+    "status": "approved",
     "flags": [
       "fewer_than_3_facts",
       "record_claim",
@@ -166,7 +162,9 @@
       {
         "type": "fact",
         "text": "Mendes is the record appearance holder and all-time top goalscorer for the Cape Verde national team.",
-        "quote": "is currently both the team's record appearance holder and all-time top goalscorer"
+        "quote": "is currently both the team's record appearance holder and all-time top goalscorer",
+        "rejected": true,
+        "reason": "spot check (task 536): 'is currently' record holder: no date"
       },
       {
         "type": "fact",
@@ -181,8 +179,10 @@
       },
       {
         "type": "event",
-        "text": "Mendes made his first game in Ligue 1 for Le Havre against AS Saint-Étienne.",
-        "quote": "he played his first game in Ligue 1 on 13 May 2009 against AS Saint-Étienne"
+        "text": "Mendes played his first game in Ligue 1 for Le Havre against AS Saint-Étienne.",
+        "quote": "he played his first game in Ligue 1 on 13 May 2009 against AS Saint-Étienne",
+        "fixed_from": "Mendes made his first game in Ligue 1 for Le Havre against AS Saint-Étienne.",
+        "fix_reason": "spot check (task 536): grammar ('made his first game')"
       },
       {
         "type": "event",
@@ -212,7 +212,8 @@
       }
     ],
     "drafted_by": "qwen3.6-35b-a3b (agent07)",
-    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check",
+    "approved_by": "Opus spot check, task 536"
   },
   "team": "Cape Verde",
   "squad_number": 20

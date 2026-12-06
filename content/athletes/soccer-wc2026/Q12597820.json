@@ -2,7 +2,7 @@
   "id": "Q12597820",
   "name": "Paik Seung-ho",
   "sport": "soccer",
-  "reviewed": false,
+  "reviewed": true,
   "description": "South Korean association football player",
   "birth_date": "1997-03-17",
   "birth_place": "Suwon",
@@ -133,15 +133,9 @@
       "source_url": "https://en.wikipedia.org/wiki/Paik_Seung-ho"
     },
     {
-      "date": "2013-02",
-      "kind": "other",
-      "text": "FIFA suspended Paik and five other players from Barcelona's youth team for violating Article 19.",
-      "source_url": "https://en.wikipedia.org/wiki/Paik_Seung-ho"
-    },
-    {
       "date": "2019-01-10",
       "kind": "debut",
-      "text": "Paik made his first team debut for Girona in the Copa del Rey against Atlético Madrid.",
+      "text": "Paik made his first team debut against Atlético Madrid in the Copa del Rey.",
       "source_url": "https://en.wikipedia.org/wiki/Paik_Seung-ho"
     }
   ],
@@ -155,7 +149,7 @@
     "https://commons.wikimedia.org/wiki/File:190608_%EC%98%A4%ED%94%88_%ED%8A%B8%EB%A0%88%EC%9D%B4%EB%8B%9D_%EB%8D%B0%EC%9D%B4_%EB%B0%B1%EC%8A%B9%ED%98%B8_1.jpg"
   ],
   "review": {
-    "status": "checked",
+    "status": "approved",
     "flags": [
       "fewer_than_3_facts"
     ],
@@ -197,7 +191,9 @@
       {
         "type": "event",
         "text": "FIFA suspended Paik and five other players from Barcelona's youth team for violating Article 19.",
-        "quote": "in February 2013, FIFA suspended six players, including Paik, from Barcelona's youth team, for violating Article 19 of the FIFA rules"
+        "quote": "in February 2013, FIFA suspended six players, including Paik, from Barcelona's youth team, for violating Article 19 of the FIFA rules",
+        "rejected": true,
+        "reason": "spot check (task 536): FIFA suspension: off-field disciplinary matter"
       },
       {
         "type": "event",
@@ -208,8 +204,10 @@
       },
       {
         "type": "event",
-        "text": "Paik made his first team debut for Girona in the Copa del Rey against Atlético Madrid.",
-        "quote": "Paik made his first team debut against Atlético Madrid in the Copa del Rey on 10 January 2019"
+        "text": "Paik made his first team debut against Atlético Madrid in the Copa del Rey.",
+        "quote": "Paik made his first team debut against Atlético Madrid in the Copa del Rey on 10 January 2019",
+        "fixed_from": "Paik made his first team debut for Girona in the Copa del Rey against Atlético Madrid.",
+        "fix_reason": "spot check (task 536): quote does not name Girona; teams list has both Peralada and Girona in 2019"
       },
       {
         "type": "event",
@@ -220,7 +218,8 @@
       }
     ],
     "drafted_by": "qwen3.6-35b-a3b (agent07)",
-    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check",
+    "approved_by": "Opus spot check, task 536"
   },
   "team": "South Korea",
   "squad_number": 8

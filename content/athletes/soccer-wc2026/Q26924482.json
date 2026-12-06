@@ -2,7 +2,7 @@
   "id": "Q26924482",
   "name": "Ismaïla Sarr",
   "sport": "soccer",
-  "reviewed": false,
+  "reviewed": true,
   "description": "Senegalese association football player (born 1998)",
   "birth_date": "1998-02-25",
   "birth_place": "Saint-Louis",
@@ -105,7 +105,7 @@
       "source_url": "https://en.wikipedia.org/wiki/Isma%C3%AFla_Sarr"
     },
     {
-      "text": "Sarr scored the fastest goal in UEFA Conference League history at 21 seconds in 2026.",
+      "text": "On 30 April 2026, Sarr scored after 21 seconds against Shakhtar Donetsk, the fastest goal in the UEFA Conference League at the time, surpassing the previous record of Ferdy Druijf.",
       "source_url": "https://en.wikipedia.org/wiki/Isma%C3%AFla_Sarr"
     }
   ],
@@ -118,7 +118,7 @@
     },
     {
       "date": "2022-08-08",
-      "kind": "record",
+      "kind": "milestone",
       "text": "Sarr scored a goal from his own half against West Bromwich Albion, which was later awarded EFL Championship Goal of the Season.",
       "source_url": "https://en.wikipedia.org/wiki/Isma%C3%AFla_Sarr"
     },
@@ -138,7 +138,7 @@
     "https://commons.wikimedia.org/wiki/File:Ismaila_Sarr_France_v_Senegal_16_June_2026-425_(cropped).jpg"
   ],
   "review": {
-    "status": "checked",
+    "status": "approved",
     "flags": [
       "record_claim"
     ],
@@ -167,8 +167,10 @@
       },
       {
         "type": "fact",
-        "text": "Sarr scored the fastest goal in UEFA Conference League history at 21 seconds in 2026.",
-        "quote": "On 30 April 2026, Sarr scored the fastest goal in the UEFA Conference League after 21 seconds in a 3–1 away win over Shakhtar Donetsk in the semi-final first leg, surpassing previous record of Ferdy Druijf."
+        "text": "On 30 April 2026, Sarr scored after 21 seconds against Shakhtar Donetsk, the fastest goal in the UEFA Conference League at the time, surpassing the previous record of Ferdy Druijf.",
+        "quote": "On 30 April 2026, Sarr scored the fastest goal in the UEFA Conference League after 21 seconds in a 3–1 away win over Shakhtar Donetsk in the semi-final first leg, surpassing previous record of Ferdy Druijf.",
+        "fixed_from": "Sarr scored the fastest goal in UEFA Conference League history at 21 seconds in 2026.",
+        "fix_reason": "spot check (task 536): quote says fastest goal in the Conference League (no 'history'); anchor to the quote's date"
       },
       {
         "type": "event",
@@ -191,7 +193,9 @@
       {
         "type": "event",
         "text": "Sarr scored a goal from his own half against West Bromwich Albion, which was later awarded EFL Championship Goal of the Season.",
-        "quote": "On 8 August 2022, Sarr scored a goal from his own half in a 1–1 draw with West Bromwich Albion at The Hawthorns. The goal was later awarded EFL Championship Goal of the Season."
+        "quote": "On 8 August 2022, Sarr scored a goal from his own half in a 1–1 draw with West Bromwich Albion at The Hawthorns. The goal was later awarded EFL Championship Goal of the Season.",
+        "fixed_from": "Sarr scored a goal from his own half against West Bromwich Albion, which was later awarded EFL Championship Goal of the Season.",
+        "fix_reason": "spot check (task 536): Goal of the Season award is not a record"
       },
       {
         "type": "event",
@@ -200,7 +204,8 @@
       }
     ],
     "drafted_by": "qwen3.6-35b-a3b (agent07)",
-    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check",
+    "approved_by": "Opus spot check, task 536"
   },
   "team": "Senegal",
   "squad_number": 18

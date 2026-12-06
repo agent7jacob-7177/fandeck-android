@@ -2,7 +2,7 @@
   "id": "Q520721",
   "name": "Leon Goretzka",
   "sport": "soccer",
-  "reviewed": false,
+  "reviewed": true,
   "description": "German association football player",
   "birth_date": "1995-02-06",
   "birth_place": "Bochum",
@@ -148,10 +148,6 @@
   "awards": [],
   "facts": [
     {
-      "text": "Goretzka made his professional debut for VfL Bochum on 4 August 2012.",
-      "source_url": "https://en.wikipedia.org/wiki/Leon_Goretzka"
-    },
-    {
       "text": "He transferred to Schalke 04 on 30 June 2013.",
       "source_url": "https://en.wikipedia.org/wiki/Leon_Goretzka"
     },
@@ -179,7 +175,7 @@
     },
     {
       "date": "2019-05-18",
-      "kind": "record",
+      "kind": "milestone",
       "text": "Goretzka won his first Bundesliga title as Bayern finished two points above Dortmund.",
       "source_url": "https://en.wikipedia.org/wiki/Leon_Goretzka"
     },
@@ -203,7 +199,7 @@
     "https://commons.wikimedia.org/wiki/File:Leon_Goretzka_Ecuador_v_Germany_25_June_2026-159.jpg"
   ],
   "review": {
-    "status": "checked",
+    "status": "approved",
     "flags": [
       "record_claim"
     ],
@@ -218,7 +214,9 @@
       {
         "type": "fact",
         "text": "Goretzka made his professional debut for VfL Bochum on 4 August 2012.",
-        "quote": "On 4 August 2012, he made his professional debut for Bochum in the 2. Bundesliga against Dynamo Dresden"
+        "quote": "On 4 August 2012, he made his professional debut for Bochum in the 2. Bundesliga against Dynamo Dresden",
+        "rejected": true,
+        "reason": "spot check (task 536): repeats event 0"
       },
       {
         "type": "fact",
@@ -255,7 +253,9 @@
       {
         "type": "event",
         "text": "Goretzka won his first Bundesliga title as Bayern finished two points above Dortmund.",
-        "quote": "On 18 May 2019, Goretzka won his first Bundesliga title as Bayern finished two points above Dortmund with 78 points."
+        "quote": "On 18 May 2019, Goretzka won his first Bundesliga title as Bayern finished two points above Dortmund with 78 points.",
+        "fixed_from": "Goretzka won his first Bundesliga title as Bayern finished two points above Dortmund.",
+        "fix_reason": "spot check (task 536): winning a league title is not a record"
       },
       {
         "type": "event",
@@ -264,7 +264,8 @@
       }
     ],
     "drafted_by": "qwen3.6-35b-a3b (agent07)",
-    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check",
+    "approved_by": "Opus spot check, task 536"
   },
   "team": "Germany",
   "squad_number": 8

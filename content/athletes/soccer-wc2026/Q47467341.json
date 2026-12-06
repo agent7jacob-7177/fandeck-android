@@ -2,7 +2,7 @@
   "id": "Q47467341",
   "name": "Lewis Ferguson",
   "sport": "soccer",
-  "reviewed": false,
+  "reviewed": true,
   "description": "Scottish association football player (born 1999)",
   "birth_date": "1999-08-24",
   "birth_place": "Hamilton",
@@ -52,7 +52,7 @@
     {
       "date": "2018-01-20",
       "kind": "debut",
-      "text": "Ferguson made his senior debut for Hamilton Academical.",
+      "text": "Ferguson made his senior debut for Hamilton.",
       "source_url": "https://en.wikipedia.org/wiki/Lewis_Ferguson"
     },
     {
@@ -64,7 +64,7 @@
     {
       "date": "2021-09-01",
       "kind": "debut",
-      "text": "Ferguson made his senior debut for the Scotland national team against Denmark.",
+      "text": "Ferguson made his debut against Denmark, coming on for Billy Gilmour in added time.",
       "source_url": "https://en.wikipedia.org/wiki/Lewis_Ferguson"
     },
     {
@@ -75,8 +75,8 @@
     },
     {
       "date": "2025-05-14",
-      "kind": "record",
-      "text": "Ferguson won the Coppa Italia final against Milan, becoming the second Scotsman to win the trophy.",
+      "kind": "milestone",
+      "text": "Ferguson captained Bologna to a 1–0 win over Milan in the Coppa Italia final, becoming the second Scotsman to win the trophy.",
       "source_url": "https://en.wikipedia.org/wiki/Lewis_Ferguson"
     }
   ],
@@ -89,7 +89,7 @@
     "https://commons.wikimedia.org/wiki/File:Lewis_Ferguson_Scotland_v_Bolivia_6_June_2026-52.jpg"
   ],
   "review": {
-    "status": "checked",
+    "status": "approved",
     "flags": [
       "no_club_stats",
       "fewer_than_3_facts",
@@ -125,8 +125,10 @@
       },
       {
         "type": "event",
-        "text": "Ferguson made his senior debut for Hamilton Academical.",
-        "quote": "He made his senior debut for Hamilton on 20 January 2018"
+        "text": "Ferguson made his senior debut for Hamilton.",
+        "quote": "He made his senior debut for Hamilton on 20 January 2018",
+        "fixed_from": "Ferguson made his senior debut for Hamilton Academical.",
+        "fix_reason": "spot check (task 536): quote says 'Hamilton' only"
       },
       {
         "type": "event",
@@ -135,8 +137,10 @@
       },
       {
         "type": "event",
-        "text": "Ferguson made his senior debut for the Scotland national team against Denmark.",
-        "quote": "He made his debut against Denmark on 1 September 2021 in a 2–0 away loss, coming on for Billy Gilmour in added time."
+        "text": "Ferguson made his debut against Denmark, coming on for Billy Gilmour in added time.",
+        "quote": "He made his debut against Denmark on 1 September 2021 in a 2–0 away loss, coming on for Billy Gilmour in added time.",
+        "fixed_from": "Ferguson made his senior debut for the Scotland national team against Denmark.",
+        "fix_reason": "spot check (task 536): quote says 'debut', not senior/national team"
       },
       {
         "type": "event",
@@ -145,12 +149,15 @@
       },
       {
         "type": "event",
-        "text": "Ferguson won the Coppa Italia final against Milan, becoming the second Scotsman to win the trophy.",
-        "quote": "Ferguson was captain again winning the final 1–0 versus Milan on 14 May 2025. Ferguson emulated Graeme Souness to become the second Scotsman to win the Coppa Italia."
+        "text": "Ferguson captained Bologna to a 1–0 win over Milan in the Coppa Italia final, becoming the second Scotsman to win the trophy.",
+        "quote": "Ferguson was captain again winning the final 1–0 versus Milan on 14 May 2025. Ferguson emulated Graeme Souness to become the second Scotsman to win the Coppa Italia.",
+        "fixed_from": "Ferguson won the Coppa Italia final against Milan, becoming the second Scotsman to win the trophy.",
+        "fix_reason": "spot check (task 536): becoming second Scotsman to win the cup is a milestone, not a record"
       }
     ],
     "drafted_by": "qwen3.6-35b-a3b (agent07)",
-    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check",
+    "approved_by": "Opus spot check, task 536"
   },
   "team": "Scotland",
   "squad_number": 19

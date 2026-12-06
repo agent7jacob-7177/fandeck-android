@@ -2,7 +2,7 @@
   "id": "Q122971833",
   "name": "Ayyoub Bouaddi",
   "sport": "soccer",
-  "reviewed": false,
+  "reviewed": true,
   "description": "Moroccan-French association football player (born 2007)",
   "birth_date": "2007-10-02",
   "birth_place": "Senlis",
@@ -151,7 +151,7 @@
       "source_url": "https://en.wikipedia.org/wiki/Ayyoub_Bouaddi"
     },
     {
-      "text": "He became the youngest Moroccan player to score in the UEFA Champions League.",
+      "text": "On 24 November 2026, he scored his first senior goal, becoming the youngest Moroccan player to score in the UEFA Champions League.",
       "source_url": "https://en.wikipedia.org/wiki/Ayyoub_Bouaddi"
     }
   ],
@@ -173,7 +173,7 @@
     "https://commons.wikimedia.org/wiki/File:Ayyoub_Bouaddi_Morocco_v_Norway_7_June_2026-71.jpg"
   ],
   "review": {
-    "status": "checked",
+    "status": "approved",
     "flags": [
       "record_claim"
     ],
@@ -202,8 +202,10 @@
       },
       {
         "type": "fact",
-        "text": "He became the youngest Moroccan player to score in the UEFA Champions League.",
-        "quote": "He scored his first senior professional career goal on 24 November 2026 in a 2–2 draw against Napoli, becoming the youngest Moroccan player to score in the UEFA Champions League."
+        "text": "On 24 November 2026, he scored his first senior goal, becoming the youngest Moroccan player to score in the UEFA Champions League.",
+        "quote": "He scored his first senior professional career goal on 24 November 2026 in a 2–2 draw against Napoli, becoming the youngest Moroccan player to score in the UEFA Champions League.",
+        "fixed_from": "He became the youngest Moroccan player to score in the UEFA Champions League.",
+        "fix_reason": "spot check (task 536): anchor the record to the date the quote gives"
       },
       {
         "type": "event",
@@ -237,7 +239,8 @@
       }
     ],
     "drafted_by": "qwen3.6-35b-a3b (agent07)",
-    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check",
+    "approved_by": "Opus spot check, task 536"
   },
   "team": "Morocco",
   "squad_number": 6

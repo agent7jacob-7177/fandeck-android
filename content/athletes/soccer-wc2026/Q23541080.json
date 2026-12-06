@@ -2,7 +2,7 @@
   "id": "Q23541080",
   "name": "Jamiro Monteiro",
   "sport": "soccer",
-  "reviewed": false,
+  "reviewed": true,
   "description": "Cape Verdean footballer",
   "birth_date": "1993-11-23",
   "birth_place": "Rotterdam",
@@ -87,13 +87,13 @@
     {
       "date": "2015-09-19",
       "kind": "debut",
-      "text": "Monteiro made his professional debut for Cambuur in a home match against FC Twente.",
+      "text": "Monteiro made his debut for Cambuur in a home match against FC Twente.",
       "source_url": "https://en.wikipedia.org/wiki/Jamiro_Monteiro"
     },
     {
       "date": "2015-12-20",
       "kind": "milestone",
-      "text": "Monteiro scored his first professional goal in a 4–1 away win against Excelsior Rotterdam.",
+      "text": "Monteiro scored his first goal in a 4–1 away win against Excelsior Rotterdam.",
       "source_url": "https://en.wikipedia.org/wiki/Jamiro_Monteiro"
     },
     {
@@ -104,7 +104,7 @@
     },
     {
       "date": "2020",
-      "kind": "record",
+      "kind": "milestone",
       "text": "Monteiro contributed to the Philadelphia Union winning their first major trophy, the 2020 Supporters' Shield.",
       "source_url": "https://en.wikipedia.org/wiki/Jamiro_Monteiro"
     }
@@ -118,7 +118,7 @@
     "https://commons.wikimedia.org/wiki/File:Jamiro_Monteiro_Philadelphia_Union_2019.jpg"
   ],
   "review": {
-    "status": "checked",
+    "status": "approved",
     "flags": [
       "no_club_stats",
       "record_claim",
@@ -154,13 +154,17 @@
       },
       {
         "type": "event",
-        "text": "Monteiro made his professional debut for Cambuur in a home match against FC Twente.",
-        "quote": "He made his debut on 19 September 2015, in a home match against FC Twente (0–0)"
+        "text": "Monteiro made his debut for Cambuur in a home match against FC Twente.",
+        "quote": "He made his debut on 19 September 2015, in a home match against FC Twente (0–0)",
+        "fixed_from": "Monteiro made his professional debut for Cambuur in a home match against FC Twente.",
+        "fix_reason": "spot check (task 536): quote says 'debut', not 'professional debut'"
       },
       {
         "type": "event",
-        "text": "Monteiro scored his first professional goal in a 4–1 away win against Excelsior Rotterdam.",
-        "quote": "He scored his first goal on 20 December 2015, in a 4–1 away win against his hometown club Excelsior Rotterdam"
+        "text": "Monteiro scored his first goal in a 4–1 away win against Excelsior Rotterdam.",
+        "quote": "He scored his first goal on 20 December 2015, in a 4–1 away win against his hometown club Excelsior Rotterdam",
+        "fixed_from": "Monteiro scored his first professional goal in a 4–1 away win against Excelsior Rotterdam.",
+        "fix_reason": "spot check (task 536): quote says 'first goal', not 'first professional goal'"
       },
       {
         "type": "event",
@@ -176,11 +180,14 @@
       {
         "type": "event",
         "text": "Monteiro contributed to the Philadelphia Union winning their first major trophy, the 2020 Supporters' Shield.",
-        "quote": "contributing the Union's first major trophy in the 2020 Supporters' Shield"
+        "quote": "contributing the Union's first major trophy in the 2020 Supporters' Shield",
+        "fixed_from": "Monteiro contributed to the Philadelphia Union winning their first major trophy, the 2020 Supporters' Shield.",
+        "fix_reason": "spot check (task 536): first trophy win is a milestone, not a record"
       }
     ],
     "drafted_by": "qwen3.6-35b-a3b (agent7)",
-    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check",
+    "approved_by": "Opus spot check, task 536"
   },
   "team": "Cape Verde",
   "squad_number": 10

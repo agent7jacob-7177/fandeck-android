@@ -2,7 +2,7 @@
   "id": "Q14625183",
   "name": "Mario Pašalić",
   "sport": "soccer",
-  "reviewed": false,
+  "reviewed": true,
   "description": "Croatian footballer",
   "birth_date": "1995-02-09",
   "birth_place": "Mainz",
@@ -182,15 +182,9 @@
   ],
   "events": [
     {
-      "date": "2014-07-09",
-      "kind": "other",
-      "text": "Chelsea announced the signing of Pašalić from Hajduk Split.",
-      "source_url": "https://en.wikipedia.org/wiki/Mario_Pa%C5%A1ali%C4%87"
-    },
-    {
       "date": "2014-09-04",
       "kind": "debut",
-      "text": "Pašalić made his senior international debut for Croatia.",
+      "text": "Pašalić made his debut for Croatia, replacing Mario Mandžukić in a friendly home victory over Cyprus.",
       "source_url": "https://en.wikipedia.org/wiki/Mario_Pa%C5%A1ali%C4%87"
     },
     {
@@ -211,7 +205,7 @@
     "https://commons.wikimedia.org/wiki/File:Mario_Pasalic_Croatia_v_Portugal_2_July_2026-023.jpg"
   ],
   "review": {
-    "status": "checked",
+    "status": "approved",
     "flags": [
       "fewer_than_3_facts"
     ],
@@ -253,12 +247,16 @@
       {
         "type": "event",
         "text": "Chelsea announced the signing of Pašalić from Hajduk Split.",
-        "quote": "On 9 July 2014, Chelsea announced the signing of Pašalić for an undisclosed fee."
+        "quote": "On 9 July 2014, Chelsea announced the signing of Pašalić for an undisclosed fee.",
+        "rejected": true,
+        "reason": "spot check (task 536): repeats fact 0's Chelsea move; 'from Hajduk Split' not in this quote"
       },
       {
         "type": "event",
-        "text": "Pašalić made his senior international debut for Croatia.",
-        "quote": "He made his debut for Croatia on 4 September 2014 when he replaced Mario Mandžukić in a friendly home victory over Cyprus."
+        "text": "Pašalić made his debut for Croatia, replacing Mario Mandžukić in a friendly home victory over Cyprus.",
+        "quote": "He made his debut for Croatia on 4 September 2014 when he replaced Mario Mandžukić in a friendly home victory over Cyprus.",
+        "fixed_from": "Pašalić made his senior international debut for Croatia.",
+        "fix_reason": "spot check (task 536): quote says 'debut for Croatia', not 'senior international'; text was thin"
       },
       {
         "type": "event",
@@ -273,7 +271,8 @@
       }
     ],
     "drafted_by": "qwen3.6-35b-a3b (agent7)",
-    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check",
+    "approved_by": "Opus spot check, task 536"
   },
   "team": "Croatia",
   "squad_number": 15

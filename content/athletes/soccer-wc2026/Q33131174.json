@@ -2,7 +2,7 @@
   "id": "Q33131174",
   "name": "Dejan Ljubičić",
   "sport": "soccer",
-  "reviewed": false,
+  "reviewed": true,
   "description": "Austrian association football player",
   "birth_date": "1997-10-08",
   "birth_place": "Vienna",
@@ -91,17 +91,12 @@
     }
   ],
   "awards": [],
-  "facts": [
-    {
-      "text": "He was sentenced in August 2021 for throwing bottles at a mosque.",
-      "source_url": "https://en.wikipedia.org/wiki/Dejan_Ljubi%C4%8Di%C4%87"
-    }
-  ],
+  "facts": [],
   "events": [
     {
       "date": "2015",
       "kind": "debut",
-      "text": "Ljubičić made his debut for Rapid Wien's reserve team.",
+      "text": "Ljubičić made his debut for Rapid's reserve team.",
       "source_url": "https://en.wikipedia.org/wiki/Dejan_Ljubi%C4%8Di%C4%87"
     },
     {
@@ -120,7 +115,7 @@
     "https://commons.wikimedia.org/wiki/File:Dejan_Ljubicic_-_SC_Wiener_Neustadt_(01).jpg"
   ],
   "review": {
-    "status": "checked",
+    "status": "approved",
     "flags": [
       "fewer_than_3_facts",
       "no_national_spell"
@@ -142,7 +137,9 @@
       {
         "type": "fact",
         "text": "He was sentenced in August 2021 for throwing bottles at a mosque.",
-        "quote": "In August 2021, Ljubičić was sentenced for throwing bottles at a mosque in Kiseljak three years earlier."
+        "quote": "In August 2021, Ljubičić was sentenced for throwing bottles at a mosque in Kiseljak three years earlier.",
+        "rejected": true,
+        "reason": "spot check (task 536): legal matter/conviction, not sporting"
       },
       {
         "type": "fact",
@@ -152,8 +149,10 @@
       },
       {
         "type": "event",
-        "text": "Ljubičić made his debut for Rapid Wien's reserve team.",
-        "quote": "made his debut for Rapid's reserve team in 2015"
+        "text": "Ljubičić made his debut for Rapid's reserve team.",
+        "quote": "made his debut for Rapid's reserve team in 2015",
+        "fixed_from": "Ljubičić made his debut for Rapid Wien's reserve team.",
+        "fix_reason": "spot check (task 536): quote says 'Rapid'; 2015 outside Rapid Wien spell in teams list"
       },
       {
         "type": "event",
@@ -181,7 +180,8 @@
       }
     ],
     "drafted_by": "qwen3.6-35b-a3b (agent7)",
-    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check",
+    "approved_by": "Opus spot check, task 536"
   },
   "team": "Austria",
   "squad_number": 19

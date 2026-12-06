@@ -2,7 +2,7 @@
   "id": "Q64009768",
   "name": "Jacob Shaffelburg",
   "sport": "soccer",
-  "reviewed": false,
+  "reviewed": true,
   "description": "Canadian soccer player",
   "birth_date": "1999-11-26",
   "birth_place": "Port Williams",
@@ -92,7 +92,7 @@
     {
       "date": "2021-05-15",
       "kind": "milestone",
-      "text": "Shaffelburg scored his first goal for Toronto FC in a draw against New York City.",
+      "text": "Shaffelburg scored his first goal in a 1–1 draw against New York City.",
       "source_url": "https://en.wikipedia.org/wiki/Jacob_Shaffelburg"
     },
     {
@@ -111,7 +111,7 @@
     "https://commons.wikimedia.org/wiki/File:Jacob_Shaffelburg_NYCFC_v_LAFC_17_October_2026-087_(cropped).jpg"
   ],
   "review": {
-    "status": "checked",
+    "status": "approved",
     "flags": [
       "no_club_stats",
       "fewer_than_3_facts",
@@ -159,8 +159,10 @@
       },
       {
         "type": "event",
-        "text": "Shaffelburg scored his first goal for Toronto FC in a draw against New York City.",
-        "quote": "He scored his first goal in the 74th minute on May 15, 2021, in a 1–1 draw against New York City."
+        "text": "Shaffelburg scored his first goal in a 1–1 draw against New York City.",
+        "quote": "He scored his first goal in the 74th minute on May 15, 2021, in a 1–1 draw against New York City.",
+        "fixed_from": "Shaffelburg scored his first goal for Toronto FC in a draw against New York City.",
+        "fix_reason": "spot check (task 536): quote does not name the club; Toronto FC II spell is undated, so club not unambiguous"
       },
       {
         "type": "event",
@@ -175,7 +177,8 @@
       }
     ],
     "drafted_by": "qwen3.6-35b-a3b (agent07)",
-    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check",
+    "approved_by": "Opus spot check, task 536"
   },
   "team": "Canada",
   "squad_number": 14

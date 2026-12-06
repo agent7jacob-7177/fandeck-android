@@ -2,7 +2,7 @@
   "id": "Q60048828",
   "name": "Abdallah Al-Fakhouri",
   "sport": "soccer",
-  "reviewed": false,
+  "reviewed": true,
   "description": "Jordanian footballer",
   "birth_date": "2000-01-22",
   "birth_place": "Russeifa",
@@ -51,7 +51,7 @@
     {
       "date": "2018",
       "kind": "milestone",
-      "text": "He led the Jordan under-19 team to first place in their qualifying group for the 2018 AFC U-19 Championship.",
+      "text": "He led the Jordan under-19 team to an appearance in the 2018 AFC U-19 Championship.",
       "source_url": "https://en.wikipedia.org/wiki/Abdallah_Al-Fakhouri"
     }
   ],
@@ -63,7 +63,7 @@
     "https://en.wikipedia.org/wiki/Abdallah_Al-Fakhouri"
   ],
   "review": {
-    "status": "checked",
+    "status": "approved",
     "flags": [
       "no_photo",
       "no_club_stats",
@@ -126,12 +126,15 @@
       },
       {
         "type": "event",
-        "text": "He led the Jordan under-19 team to first place in their qualifying group for the 2018 AFC U-19 Championship.",
-        "quote": "Al-Fakhouri led the national under-19 team to an appearance in the 2018 AFC U-19 Championship, finishing in first place in their qualifying group"
+        "text": "He led the Jordan under-19 team to an appearance in the 2018 AFC U-19 Championship.",
+        "quote": "Al-Fakhouri led the national under-19 team to an appearance in the 2018 AFC U-19 Championship, finishing in first place in their qualifying group",
+        "fixed_from": "He led the Jordan under-19 team to first place in their qualifying group for the 2018 AFC U-19 Championship.",
+        "fix_reason": "spot check (task 536): first place in the qualifying group is not dated to 2018; keep the 2018 appearance"
       }
     ],
     "drafted_by": "qwen3.6-35b-a3b (agent07)",
-    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check",
+    "approved_by": "Opus spot check, task 536"
   },
   "team": "Jordan",
   "squad_number": 22

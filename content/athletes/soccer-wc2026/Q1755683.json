@@ -2,7 +2,7 @@
   "id": "Q1755683",
   "name": "Nathan Aké",
   "sport": "soccer",
-  "reviewed": false,
+  "reviewed": true,
   "description": "Dutch footballer (born 1995)",
   "birth_date": "1995-02-18",
   "birth_place": "The Hague",
@@ -172,7 +172,7 @@
       "source_url": "https://en.wikipedia.org/wiki/Nathan_Ak%C3%A9"
     },
     {
-      "text": "Nathan Aké joined the Turkish club Fenerbahçe on 3 July 2026.",
+      "text": "Nathan Aké joined Süper Lig club Fenerbahçe on 3 July 2026.",
       "source_url": "https://en.wikipedia.org/wiki/Nathan_Ak%C3%A9"
     }
   ],
@@ -180,7 +180,7 @@
     {
       "date": "2023-06-10",
       "kind": "milestone",
-      "text": "Aké started in the Champions League final where Manchester City won the title.",
+      "text": "Aké started for Manchester City in the Champions League final against Inter Milan, which his club won 1–0.",
       "source_url": "https://en.wikipedia.org/wiki/Nathan_Ak%C3%A9"
     }
   ],
@@ -195,7 +195,7 @@
     "https://commons.wikimedia.org/wiki/File:Nathan_Ak%C3%A9_15_Fenerbah%C3%A7e_20260805_(8)_(cropped).JPG"
   ],
   "review": {
-    "status": "checked",
+    "status": "approved",
     "flags": [
       "record_claim"
     ],
@@ -224,8 +224,10 @@
       },
       {
         "type": "fact",
-        "text": "Nathan Aké joined the Turkish club Fenerbahçe on 3 July 2026.",
-        "quote": "On 3 July 2026, Aké joined Süper Lig club Fenerbahçe."
+        "text": "Nathan Aké joined Süper Lig club Fenerbahçe on 3 July 2026.",
+        "quote": "On 3 July 2026, Aké joined Süper Lig club Fenerbahçe.",
+        "fixed_from": "Nathan Aké joined the Turkish club Fenerbahçe on 3 July 2026.",
+        "fix_reason": "spot check (task 536): quote says Süper Lig club, not Turkish"
       },
       {
         "type": "event",
@@ -255,12 +257,15 @@
       },
       {
         "type": "event",
-        "text": "Aké started in the Champions League final where Manchester City won the title.",
-        "quote": "On 10 June 2023, he was selected in the starting line-up for Manchester City in the Champions League final against Inter Milan, which his club won 1–0"
+        "text": "Aké started for Manchester City in the Champions League final against Inter Milan, which his club won 1–0.",
+        "quote": "On 10 June 2023, he was selected in the starting line-up for Manchester City in the Champions League final against Inter Milan, which his club won 1–0",
+        "fixed_from": "Aké started in the Champions League final where Manchester City won the title.",
+        "fix_reason": "spot check (task 536): quote says the club won the final 1–0, not 'won the title'"
       }
     ],
     "drafted_by": "qwen3.6-35b-a3b (agent07)",
-    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check",
+    "approved_by": "Opus spot check, task 536"
   },
   "team": "Netherlands",
   "squad_number": 5

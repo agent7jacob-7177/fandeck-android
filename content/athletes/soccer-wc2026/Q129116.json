@@ -2,7 +2,7 @@
   "id": "Q129116",
   "name": "Oliver Baumann",
   "sport": "soccer",
-  "reviewed": false,
+  "reviewed": true,
   "description": "German footballer",
   "birth_date": "1990-06-02",
   "birth_place": "Breisach",
@@ -110,15 +110,7 @@
   "awards": [],
   "facts": [
     {
-      "text": "Baumann made 104 Bundesliga appearances for SC Freiburg.",
-      "source_url": "https://en.wikipedia.org/wiki/Oliver_Baumann"
-    },
-    {
       "text": "Baumann made his senior debut for SC Freiburg on the last day of the 2009–10 Bundesliga season.",
-      "source_url": "https://en.wikipedia.org/wiki/Oliver_Baumann"
-    },
-    {
-      "text": "Baumann made his senior debut for the Germany national team on 14 October 2024.",
       "source_url": "https://en.wikipedia.org/wiki/Oliver_Baumann"
     }
   ],
@@ -145,7 +137,7 @@
     "https://commons.wikimedia.org/wiki/File:Oliver_Baumann_Ecuador_v_Germany_25_June_2026-066.jpg"
   ],
   "review": {
-    "status": "checked",
+    "status": "approved",
     "flags": [
       "record_claim",
       "no_national_spell"
@@ -161,7 +153,9 @@
       {
         "type": "fact",
         "text": "Baumann made 104 Bundesliga appearances for SC Freiburg.",
-        "quote": "since then he has gone on to make 104 Bundesliga appearances for the club."
+        "quote": "since then he has gone on to make 104 Bundesliga appearances for the club.",
+        "rejected": true,
+        "reason": "spot check (task 536): running appearance total with no date"
       },
       {
         "type": "fact",
@@ -177,7 +171,9 @@
       {
         "type": "fact",
         "text": "Baumann made his senior debut for the Germany national team on 14 October 2024.",
-        "quote": "He finally made his senior debut on 14 October 2024, in the starting eleven for a 2024–25 UEFA Nations League A match against the Netherlands at the Allianz Arena"
+        "quote": "He finally made his senior debut on 14 October 2024, in the starting eleven for a 2024–25 UEFA Nations League A match against the Netherlands at the Allianz Arena",
+        "rejected": true,
+        "reason": "spot check (task 536): same debut as event 0"
       },
       {
         "type": "event",
@@ -211,7 +207,8 @@
       }
     ],
     "drafted_by": "qwen3.6-35b-a3b (agent07)",
-    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check",
+    "approved_by": "Opus spot check, task 536"
   },
   "team": "Germany",
   "squad_number": 12

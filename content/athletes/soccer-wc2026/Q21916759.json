@@ -2,7 +2,7 @@
   "id": "Q21916759",
   "name": "Kim Jin-gyu",
   "sport": "soccer",
-  "reviewed": false,
+  "reviewed": true,
   "description": "South Korean footballer (born 1997)",
   "birth_date": "1997-02-24",
   "birth_place": "Pohang",
@@ -71,7 +71,7 @@
     {
       "date": "2015-07-04",
       "kind": "debut",
-      "text": "Kim made his professional debut for Busan IPark in a match against Seongnam FC.",
+      "text": "Kim made his debut for Busan IPark in a 1–0 defeat to Seongnam FC.",
       "source_url": "https://en.wikipedia.org/wiki/Kim_Jin-gyu_(footballer,_born_1997)"
     },
     {
@@ -96,7 +96,7 @@
     "https://commons.wikimedia.org/wiki/File:250503_FC_%EC%84%9C%EC%9D%84_vs_%EC%A0%84%EB%B6%81_(%EA%B9%80%EC%A7%84%EA%B7%9C).jpg"
   ],
   "review": {
-    "status": "checked",
+    "status": "approved",
     "flags": [
       "no_club_stats",
       "fewer_than_3_facts",
@@ -137,8 +137,10 @@
       },
       {
         "type": "event",
-        "text": "Kim made his professional debut for Busan IPark in a match against Seongnam FC.",
-        "quote": "Kim made his debut for the club on 4 July 2015 in a 1–0 defeat to Seongnam FC."
+        "text": "Kim made his debut for Busan IPark in a 1–0 defeat to Seongnam FC.",
+        "quote": "Kim made his debut for the club on 4 July 2015 in a 1–0 defeat to Seongnam FC.",
+        "fixed_from": "Kim made his professional debut for Busan IPark in a match against Seongnam FC.",
+        "fix_reason": "spot check (task 536): quote says only 'debut', not professional"
       },
       {
         "type": "event",
@@ -158,7 +160,8 @@
       }
     ],
     "drafted_by": "qwen3.6-35b-a3b (agent7)",
-    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check",
+    "approved_by": "Opus spot check, task 536"
   },
   "team": "South Korea",
   "squad_number": 24

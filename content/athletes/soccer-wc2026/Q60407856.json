@@ -2,7 +2,7 @@
   "id": "Q60407856",
   "name": "Saud Abdulhamid",
   "sport": "soccer",
-  "reviewed": false,
+  "reviewed": true,
   "description": "Saudi footballer",
   "birth_date": "1999-07-18",
   "birth_place": "Jeddah",
@@ -177,7 +177,7 @@
     "https://commons.wikimedia.org/wiki/File:Saudi_Arabia_v_Oman_(2)_(cropped).jpg"
   ],
   "review": {
-    "status": "checked",
+    "status": "approved",
     "flags": [
       "record_claim"
     ],
@@ -239,7 +239,8 @@
       }
     ],
     "drafted_by": "qwen3.6-35b-a3b (agent07)",
-    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check",
+    "approved_by": "Opus spot check, task 536"
   },
   "team": "Saudi Arabia",
   "squad_number": 12

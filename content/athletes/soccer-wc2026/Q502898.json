@@ -2,7 +2,7 @@
   "id": "Q502898",
   "name": "Andrej Kramarić",
   "sport": "soccer",
-  "reviewed": false,
+  "reviewed": true,
   "description": "Croatian association football player",
   "birth_date": "1991-06-19",
   "birth_place": "Zagreb",
@@ -172,10 +172,6 @@
   "awards": [],
   "facts": [
     {
-      "text": "Kramarić holds the record as the top youth goalscorer in Dinamo Zagreb's history.",
-      "source_url": "https://en.wikipedia.org/wiki/Andrej_Kramari%C4%87"
-    },
-    {
       "text": "Kramarić scored his 100th goal for Hoffenheim on 22 January 2022.",
       "source_url": "https://en.wikipedia.org/wiki/Andrej_Kramari%C4%87"
     }
@@ -211,7 +207,7 @@
     "https://commons.wikimedia.org/wiki/File:Andrej_Kramaric_Croatia_v_Portugal_2_July_2026-014.jpg"
   ],
   "review": {
-    "status": "checked",
+    "status": "approved",
     "flags": [
       "fewer_than_3_facts",
       "record_claim"
@@ -227,7 +223,9 @@
       {
         "type": "fact",
         "text": "Kramarić holds the record as the top youth goalscorer in Dinamo Zagreb's history.",
-        "quote": "holds the record as the top youth goalscorer in the club's history"
+        "quote": "holds the record as the top youth goalscorer in the club's history",
+        "rejected": true,
+        "reason": "spot check (task 536): 'holds the record' with no date; club not named"
       },
       {
         "type": "fact",
@@ -276,7 +274,8 @@
       }
     ],
     "drafted_by": "qwen3.6-35b-a3b (agent7)",
-    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check",
+    "approved_by": "Opus spot check, task 536"
   },
   "team": "Croatia",
   "squad_number": 9

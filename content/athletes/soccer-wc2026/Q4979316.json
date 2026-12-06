@@ -2,7 +2,7 @@
   "id": "Q4979316",
   "name": "Bruno Fernandes",
   "sport": "soccer",
-  "reviewed": false,
+  "reviewed": true,
   "description": "Portuguese association football player (born 1994)",
   "birth_date": "1994-09-08",
   "birth_place": "Maia",
@@ -163,7 +163,7 @@
   "events": [
     {
       "date": "2012-08-27",
-      "kind": "debut",
+      "kind": "other",
       "text": "Fernandes joined Novara in Italy.",
       "source_url": "https://en.wikipedia.org/wiki/Bruno_Fernandes"
     }
@@ -180,7 +180,7 @@
     "https://commons.wikimedia.org/wiki/File:Bruno_Fernandes_USMNT_v_Portugal_Mar_31_2026-27_(cropped).jpg"
   ],
   "review": {
-    "status": "checked",
+    "status": "approved",
     "flags": [
       "record_claim"
     ],
@@ -216,7 +216,9 @@
       {
         "type": "event",
         "text": "Fernandes joined Novara in Italy.",
-        "quote": "On 27 August 2012, he joined Novara in Italy."
+        "quote": "On 27 August 2012, he joined Novara in Italy.",
+        "fixed_from": "Fernandes joined Novara in Italy.",
+        "fix_reason": "spot check (task 536): joining a club is not a debut"
       },
       {
         "type": "event",
@@ -244,7 +246,8 @@
       }
     ],
     "drafted_by": "qwen3.6-35b-a3b (agent7)",
-    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check",
+    "approved_by": "Opus spot check, task 536"
   },
   "team": "Portugal",
   "squad_number": 8

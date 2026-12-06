@@ -2,7 +2,7 @@
   "id": "Q21286402",
   "name": "Takehiro Tomiyasu",
   "sport": "soccer",
-  "reviewed": false,
+  "reviewed": true,
   "description": "Japanese association football player",
   "birth_date": "1998-11-05",
   "birth_place": "Fukuoka",
@@ -138,7 +138,7 @@
     {
       "date": "2018-10-12",
       "kind": "debut",
-      "text": "Tomiyasu made his senior international debut for Japan, starting in a 3–0 win against Panama.",
+      "text": "Tomiyasu made his debut for Japan, starting in a 3–0 win against Panama.",
       "source_url": "https://en.wikipedia.org/wiki/Takehiro_Tomiyasu"
     },
     {
@@ -159,7 +159,7 @@
     "https://commons.wikimedia.org/wiki/File:Takehiro_Tomiyasu,_2019_AFC_Asian_Cup_1.jpg"
   ],
   "review": {
-    "status": "checked",
+    "status": "approved",
     "flags": [
       "fewer_than_3_facts"
     ],
@@ -195,8 +195,10 @@
       },
       {
         "type": "event",
-        "text": "Tomiyasu made his senior international debut for Japan, starting in a 3–0 win against Panama.",
-        "quote": "It was not until 12 October 2018 when he made his Samurai Blue debut, starting the whole game, in a 3–0 win against Panama."
+        "text": "Tomiyasu made his debut for Japan, starting in a 3–0 win against Panama.",
+        "quote": "It was not until 12 October 2018 when he made his Samurai Blue debut, starting the whole game, in a 3–0 win against Panama.",
+        "fixed_from": "Tomiyasu made his senior international debut for Japan, starting in a 3–0 win against Panama.",
+        "fix_reason": "spot check (task 536): quote does not say 'senior international'"
       },
       {
         "type": "event",
@@ -219,7 +221,8 @@
       }
     ],
     "drafted_by": "qwen3.6-35b-a3b (agent07)",
-    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check",
+    "approved_by": "Opus spot check, task 536"
   },
   "team": "Japan",
   "squad_number": 22

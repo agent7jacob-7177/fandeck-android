@@ -2,7 +2,7 @@
   "id": "Q127514195",
   "name": "Ime Okon",
   "sport": "soccer",
-  "reviewed": false,
+  "reviewed": true,
   "description": "South African soccer player",
   "birth_date": "2004-02-20",
   "birth_place": "Johannesburg",
@@ -53,7 +53,7 @@
     "https://en.wikipedia.org/wiki/Ime_Okon"
   ],
   "review": {
-    "status": "checked",
+    "status": "approved",
     "flags": [
       "no_photo",
       "no_teams",
@@ -103,7 +103,8 @@
       }
     ],
     "drafted_by": "qwen3.6-35b-a3b (agent7)",
-    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check",
+    "approved_by": "Opus spot check, task 536"
   },
   "team": "South Africa",
   "squad_number": 21

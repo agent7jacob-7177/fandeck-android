@@ -2,7 +2,7 @@
   "id": "Q85410990",
   "name": "Anis Ben Slimane",
   "sport": "soccer",
-  "reviewed": false,
+  "reviewed": true,
   "description": "Tunisian and Danish association football player",
   "birth_date": "2001-03-16",
   "birth_place": "Copenhagen",
@@ -79,7 +79,7 @@
       "source_url": "https://en.wikipedia.org/wiki/Anis_Ben_Slimane"
     },
     {
-      "text": "He made his senior international debut for Tunisia on 1 October 2020 against Sudan.",
+      "text": "Ben Slimane scored on his Tunisia debut, the third goal in a 3–0 win over Sudan.",
       "source_url": "https://en.wikipedia.org/wiki/Anis_Ben_Slimane"
     },
     {
@@ -91,31 +91,31 @@
     {
       "date": "2018-04-07",
       "kind": "debut",
-      "text": "Made his first-team debut for Akademisk Boldklub (AB) coming on as an 80th-minute substitute in a 2–1 home win over IF Lyseng.",
+      "text": "Ben Slimane made his first-team debut for AB, coming on as an 80th-minute substitute in a 2–1 home win over IF Lyseng.",
       "source_url": "https://en.wikipedia.org/wiki/Anis_Ben_Slimane"
     },
     {
       "date": "2020-02-16",
       "kind": "debut",
-      "text": "Made his professional debut for Brøndby IF as a starter in an away match against OB which Brøndby won 2–0.",
+      "text": "Ben Slimane made his professional debut for Brøndby as a starter in an away match against OB, which Brøndby won 2–0.",
       "source_url": "https://en.wikipedia.org/wiki/Anis_Ben_Slimane"
     },
     {
       "date": "2021-08-17",
       "kind": "debut",
-      "text": "Made his European debut in the UEFA Champions League play-off first leg against Red Bull Salzburg.",
+      "text": "Ben Slimane made his European debut in the UEFA Champions League play-off first leg against Red Bull Salzburg.",
       "source_url": "https://en.wikipedia.org/wiki/Anis_Ben_Slimane"
     },
     {
       "date": "2022-11-22",
       "kind": "debut",
-      "text": "Made his major tournament debut for Tunisia in their opening World Cup game against Denmark.",
+      "text": "Ben Slimane made his major tournament debut in Tunisia's opening World Cup game against Denmark.",
       "source_url": "https://en.wikipedia.org/wiki/Anis_Ben_Slimane"
     },
     {
       "date": "2025-01-14",
       "kind": "other",
-      "text": "Norwich City activated a clause to make his loan from Sheffield United permanent.",
+      "text": "Norwich City activated a clause in Ben Slimane's loan agreement, making his move from Sheffield United permanent.",
       "source_url": "https://en.wikipedia.org/wiki/Anis_Ben_Slimane"
     }
   ],
@@ -128,7 +128,7 @@
     "https://commons.wikimedia.org/wiki/File:Echauffement_Tunisie_(cropped).jpg"
   ],
   "review": {
-    "status": "checked",
+    "status": "approved",
     "flags": [
       "no_club_stats",
       "club_not_in_teams"
@@ -147,8 +147,10 @@
       },
       {
         "type": "fact",
-        "text": "He made his senior international debut for Tunisia on 1 October 2020 against Sudan.",
-        "quote": "On 1 October 2020, Ben Slimane was called up to Mondher Kebaier's senior Tunisia squad for the two friendlies against Sudan and Nigeria. He scored in his debut, the third goal in a 3–0 win over Sudan."
+        "text": "Ben Slimane scored on his Tunisia debut, the third goal in a 3–0 win over Sudan.",
+        "quote": "On 1 October 2020, Ben Slimane was called up to Mondher Kebaier's senior Tunisia squad for the two friendlies against Sudan and Nigeria. He scored in his debut, the third goal in a 3–0 win over Sudan.",
+        "fixed_from": "He made his senior international debut for Tunisia on 1 October 2020 against Sudan.",
+        "fix_reason": "spot check (task 536): quote dates the call-up, not the debut"
       },
       {
         "type": "fact",
@@ -163,32 +165,43 @@
       },
       {
         "type": "event",
-        "text": "Made his first-team debut for Akademisk Boldklub (AB) coming on as an 80th-minute substitute in a 2–1 home win over IF Lyseng.",
-        "quote": "He made his first-team debut for AB on 7 April 2018 in a 2–1 home win over IF Lyseng, coming on as an 80th-minute substitute for Nichlas Rohde."
+        "text": "Ben Slimane made his first-team debut for AB, coming on as an 80th-minute substitute in a 2–1 home win over IF Lyseng.",
+        "quote": "He made his first-team debut for AB on 7 April 2018 in a 2–1 home win over IF Lyseng, coming on as an 80th-minute substitute for Nichlas Rohde.",
+        "fixed_from": "Made his first-team debut for Akademisk Boldklub (AB) coming on as an 80th-minute substitute in a 2–1 home win over IF Lyseng.",
+        "fix_reason": "spot check (task 536): missing subject"
       },
       {
         "type": "event",
-        "text": "Made his professional debut for Brøndby IF as a starter in an away match against OB which Brøndby won 2–0.",
-        "quote": "On 16 February 2020, Ben Slimane made his professional debut in an away match against OB in the Danish Superliga as a starter, which Brøndby won 2–0."
+        "text": "Ben Slimane made his professional debut for Brøndby as a starter in an away match against OB, which Brøndby won 2–0.",
+        "quote": "On 16 February 2020, Ben Slimane made his professional debut in an away match against OB in the Danish Superliga as a starter, which Brøndby won 2–0.",
+        "fixed_from": "Made his professional debut for Brøndby IF as a starter in an away match against OB which Brøndby won 2–0.",
+        "fix_reason": "spot check (task 536): missing subject"
       },
       {
         "type": "event",
-        "text": "Made his European debut in the UEFA Champions League play-off first leg against Red Bull Salzburg.",
-        "quote": "Ben Slimane made his European debut on 17 August 2021 in the UEFA Champions League play-off first leg against Red Bull Salzburg, which ended in a 2–1 loss."
+        "text": "Ben Slimane made his European debut in the UEFA Champions League play-off first leg against Red Bull Salzburg.",
+        "quote": "Ben Slimane made his European debut on 17 August 2021 in the UEFA Champions League play-off first leg against Red Bull Salzburg, which ended in a 2–1 loss.",
+        "fixed_from": "Made his European debut in the UEFA Champions League play-off first leg against Red Bull Salzburg.",
+        "fix_reason": "spot check (task 536): missing subject"
       },
       {
         "type": "event",
-        "text": "Made his major tournament debut for Tunisia in their opening World Cup game against Denmark.",
-        "quote": "On 22 November 2022, he made his debut in a major tournament in Tunisia's opening World Cup game against his country of birth, Denmark, starting in the 0–0 draw at Education City Stadium."
+        "text": "Ben Slimane made his major tournament debut in Tunisia's opening World Cup game against Denmark.",
+        "quote": "On 22 November 2022, he made his debut in a major tournament in Tunisia's opening World Cup game against his country of birth, Denmark, starting in the 0–0 draw at Education City Stadium.",
+        "fixed_from": "Made his major tournament debut for Tunisia in their opening World Cup game against Denmark.",
+        "fix_reason": "spot check (task 536): missing subject"
       },
       {
         "type": "event",
-        "text": "Norwich City activated a clause to make his loan from Sheffield United permanent.",
-        "quote": "On 14 January 2025, Norwich City activated a clause in Ben Slimane's loan agreement, making his move from Sheffield United permanent for an undisclosed fee."
+        "text": "Norwich City activated a clause in Ben Slimane's loan agreement, making his move from Sheffield United permanent.",
+        "quote": "On 14 January 2025, Norwich City activated a clause in Ben Slimane's loan agreement, making his move from Sheffield United permanent for an undisclosed fee.",
+        "fixed_from": "Norwich City activated a clause to make his loan from Sheffield United permanent.",
+        "fix_reason": "spot check (task 536): name the player so it reads alone"
       }
     ],
     "drafted_by": "qwen3.6-35b-a3b (agent7)",
-    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check",
+    "approved_by": "Opus spot check, task 536"
   },
   "team": "Tunisia",
   "squad_number": 25

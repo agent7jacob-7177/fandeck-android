@@ -2,7 +2,7 @@
   "id": "Q108200391",
   "name": "Koni De Winter",
   "sport": "soccer",
-  "reviewed": false,
+  "reviewed": true,
   "description": "Belgian association football player",
   "birth_date": "2002-06-12",
   "birth_place": "Antwerp",
@@ -94,10 +94,6 @@
   "awards": [],
   "facts": [
     {
-      "text": "De Winter was the first Belgian footballer to play for Juventus.",
-      "source_url": "https://en.wikipedia.org/wiki/Koni_De_Winter"
-    },
-    {
       "text": "De Winter has played as a central defender, full-back, defensive midfielder, and mezzala.",
       "source_url": "https://en.wikipedia.org/wiki/Koni_De_Winter"
     },
@@ -124,7 +120,7 @@
     "https://commons.wikimedia.org/wiki/File:Koni_De_Winter_USMNT_v_Belgium_Mar_28_2026-36_(cropped).jpg"
   ],
   "review": {
-    "status": "checked",
+    "status": "approved",
     "flags": [
       "record_claim"
     ],
@@ -139,7 +135,9 @@
       {
         "type": "fact",
         "text": "De Winter was the first Belgian footballer to play for Juventus.",
-        "quote": "becoming the first Belgian footballer ever to play for them"
+        "quote": "becoming the first Belgian footballer ever to play for them",
+        "rejected": true,
+        "reason": "spot check (task 536): quote fragment says 'them' with no club or date"
       },
       {
         "type": "fact",
@@ -183,7 +181,8 @@
       }
     ],
     "drafted_by": "qwen3.6-35b-a3b (agent07)",
-    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check",
+    "approved_by": "Opus spot check, task 536"
   },
   "team": "Belgium",
   "squad_number": 16

@@ -2,7 +2,7 @@
   "id": "Q16935084",
   "name": "Cyle Larin",
   "sport": "soccer",
-  "reviewed": false,
+  "reviewed": true,
   "description": "Canadian association football player",
   "birth_date": "1995-04-17",
   "birth_place": "Brampton",
@@ -86,11 +86,11 @@
   "awards": [],
   "facts": [
     {
-      "text": "Larin holds the record for most goals by an MLS rookie, scoring 17 in his first season.",
+      "text": "In his first MLS season, Larin broke the record for most goals by a rookie, scoring 17.",
       "source_url": "https://en.wikipedia.org/wiki/Cyle_Larin"
     },
     {
-      "text": "Cyle Larin became Canada's all-time top goalscorer in January 2022, surpassing Dwayne De Rosario.",
+      "text": "In January 2022, Larin became Canada's all-time top goalscorer, surpassing De Rosario's record.",
       "source_url": "https://en.wikipedia.org/wiki/Cyle_Larin"
     }
   ],
@@ -98,7 +98,7 @@
     {
       "date": "2018-01",
       "kind": "other",
-      "text": "Larin was sold to Beşiktaş in Turkey after refusing to attend practice with Orlando City.",
+      "text": "Larin was sold to Beşiktaş in Turkey.",
       "source_url": "https://en.wikipedia.org/wiki/Cyle_Larin"
     }
   ],
@@ -113,7 +113,7 @@
     "https://commons.wikimedia.org/wiki/File:Cyle_Larin_Canada_v_Qatar_18_June_2026-037_(cropped).jpg"
   ],
   "review": {
-    "status": "checked",
+    "status": "approved",
     "flags": [
       "no_club_stats",
       "fewer_than_3_facts",
@@ -130,13 +130,17 @@
       },
       {
         "type": "fact",
-        "text": "Larin holds the record for most goals by an MLS rookie, scoring 17 in his first season.",
-        "quote": "In his first MLS season, he broke the record for most goals by a rookie, scoring 17 in 27 games and earning the MLS Rookie of the Year Award."
+        "text": "In his first MLS season, Larin broke the record for most goals by a rookie, scoring 17.",
+        "quote": "In his first MLS season, he broke the record for most goals by a rookie, scoring 17 in 27 games and earning the MLS Rookie of the Year Award.",
+        "fixed_from": "Larin holds the record for most goals by an MLS rookie, scoring 17 in his first season.",
+        "fix_reason": "spot check (task 536): 'holds the record' is present tense; quote says he broke it"
       },
       {
         "type": "fact",
-        "text": "Cyle Larin became Canada's all-time top goalscorer in January 2022, surpassing Dwayne De Rosario.",
-        "quote": "On January 30, 2022, he scored the opening goal of a 2–0 home win in a qualifier against the United States, surpassing De Rosario's record and became the all-time top goalscorer for Canada"
+        "text": "In January 2022, Larin became Canada's all-time top goalscorer, surpassing De Rosario's record.",
+        "quote": "On January 30, 2022, he scored the opening goal of a 2–0 home win in a qualifier against the United States, surpassing De Rosario's record and became the all-time top goalscorer for Canada",
+        "fixed_from": "Cyle Larin became Canada's all-time top goalscorer in January 2022, surpassing Dwayne De Rosario.",
+        "fix_reason": "spot check (task 536): quote does not give first name Dwayne"
       },
       {
         "type": "fact",
@@ -165,8 +169,10 @@
       },
       {
         "type": "event",
-        "text": "Larin was sold to Beşiktaş in Turkey after refusing to attend practice with Orlando City.",
-        "quote": "Larin was sold to Beşiktaş in Turkey in January 2018, after refusing to show up to practice with Orlando City, with whom he was still under contract."
+        "text": "Larin was sold to Beşiktaş in Turkey.",
+        "quote": "Larin was sold to Beşiktaş in Turkey in January 2018, after refusing to show up to practice with Orlando City, with whom he was still under contract.",
+        "fixed_from": "Larin was sold to Beşiktaş in Turkey after refusing to attend practice with Orlando City.",
+        "fix_reason": "spot check (task 536): drop the off-field dispute (refusing to attend practice); keep the transfer"
       },
       {
         "type": "event",
@@ -183,7 +189,8 @@
       }
     ],
     "drafted_by": "qwen3.6-35b-a3b (agent7)",
-    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check",
+    "approved_by": "Opus spot check, task 536"
   },
   "team": "Canada",
   "squad_number": 9

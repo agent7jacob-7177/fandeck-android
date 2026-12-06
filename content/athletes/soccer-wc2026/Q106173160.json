@@ -2,7 +2,7 @@
   "id": "Q106173160",
   "name": "Ibrahim Sadeh",
   "sport": "soccer",
-  "reviewed": false,
+  "reviewed": true,
   "description": "Jordanian footballer",
   "birth_date": "2000-04-27",
   "birth_place": "Zarqa",
@@ -90,7 +90,7 @@
     "https://en.wikipedia.org/wiki/Ibrahim_Sadeh"
   ],
   "review": {
-    "status": "checked",
+    "status": "approved",
     "flags": [
       "no_photo",
       "no_club_stats",
@@ -131,7 +131,8 @@
       }
     ],
     "drafted_by": "qwen3.6-35b-a3b (agent07)",
-    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check",
+    "approved_by": "Opus spot check, task 536"
   },
   "team": "Jordan",
   "squad_number": 15

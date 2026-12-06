@@ -2,7 +2,7 @@
   "id": "Q30007142",
   "name": "Declan Rice",
   "sport": "soccer",
-  "reviewed": false,
+  "reviewed": true,
   "description": "English footballer (born 1999)",
   "birth_date": "1999-01-14",
   "birth_place": "Kingston upon Thames",
@@ -116,14 +116,14 @@
       "source_url": "https://en.wikipedia.org/wiki/Declan_Rice"
     },
     {
-      "text": "He became the first player to score two direct free kicks in a Champions League knockout phase match.",
+      "text": "He became the first player to score two free kicks in a Champions League knockout phase match.",
       "source_url": "https://en.wikipedia.org/wiki/Declan_Rice"
     }
   ],
   "events": [
     {
       "date": "2015-12-16",
-      "kind": "debut",
+      "kind": "other",
       "text": "Rice signed his first professional contract with West Ham United.",
       "source_url": "https://en.wikipedia.org/wiki/Declan_Rice"
     },
@@ -145,7 +145,7 @@
     "https://commons.wikimedia.org/wiki/File:Declan_Rice_England_v_Ghana_23_June_2026-150_(cropped).jpg"
   ],
   "review": {
-    "status": "checked",
+    "status": "approved",
     "flags": [
       "fewer_than_3_facts",
       "record_claim"
@@ -177,13 +177,17 @@
       },
       {
         "type": "fact",
-        "text": "He became the first player to score two direct free kicks in a Champions League knockout phase match.",
-        "quote": "becoming the first player ever to score two free kicks in a Champions League knockout phase match"
+        "text": "He became the first player to score two free kicks in a Champions League knockout phase match.",
+        "quote": "becoming the first player ever to score two free kicks in a Champions League knockout phase match",
+        "fixed_from": "He became the first player to score two direct free kicks in a Champions League knockout phase match.",
+        "fix_reason": "spot check (task 536): quote says 'free kicks', not 'direct'"
       },
       {
         "type": "event",
         "text": "Rice signed his first professional contract with West Ham United.",
-        "quote": "On 16 December 2015, two years after joining West Ham United at youth level, Rice signed his first professional contract with the club."
+        "quote": "On 16 December 2015, two years after joining West Ham United at youth level, Rice signed his first professional contract with the club.",
+        "fixed_from": "Rice signed his first professional contract with West Ham United.",
+        "fix_reason": "spot check (task 536): signing a contract is not a debut"
       },
       {
         "type": "event",
@@ -211,7 +215,8 @@
       }
     ],
     "drafted_by": "qwen3.6-35b-a3b (agent07)",
-    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check",
+    "approved_by": "Opus spot check, task 536"
   },
   "team": "England",
   "squad_number": 4

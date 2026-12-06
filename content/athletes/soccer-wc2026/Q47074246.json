@@ -2,7 +2,7 @@
   "id": "Q47074246",
   "name": "Nasser Al-Dawsari",
   "sport": "soccer",
-  "reviewed": false,
+  "reviewed": true,
   "description": "Saudi footballer",
   "birth_date": "1998-12-19",
   "birth_place": "Riyadh",
@@ -54,16 +54,12 @@
     {
       "text": "Al-Dawsari won the AFC Champions League in 2019 and 2021.",
       "source_url": "https://en.wikipedia.org/wiki/Nasser_Al-Dawsari"
-    },
-    {
-      "text": "Al-Dawsari holds the record for the fastest goal in the AFC Champions League Final.",
-      "source_url": "https://en.wikipedia.org/wiki/Nasser_Al-Dawsari"
     }
   ],
   "events": [
     {
       "date": "2011",
-      "kind": "debut",
+      "kind": "other",
       "text": "Al-Dawsari started his career at Al Hilal at the age of 13.",
       "source_url": "https://en.wikipedia.org/wiki/Nasser_Al-Dawsari"
     },
@@ -89,7 +85,7 @@
     "https://commons.wikimedia.org/wiki/File:Saudi_Arabia_v_Oman_(9)_(cropped).jpg"
   ],
   "review": {
-    "status": "checked",
+    "status": "approved",
     "flags": [
       "fewer_than_3_facts",
       "record_claim"
@@ -117,12 +113,16 @@
       {
         "type": "fact",
         "text": "Al-Dawsari holds the record for the fastest goal in the AFC Champions League Final.",
-        "quote": "Fastest goal in the AFC Champions League Final: 2021 (16 seconds in against Pohang Steelers)"
+        "quote": "Fastest goal in the AFC Champions League Final: 2021 (16 seconds in against Pohang Steelers)",
+        "rejected": true,
+        "reason": "spot check (task 536): same as event 1; also present-tense 'holds the record'"
       },
       {
         "type": "event",
         "text": "Al-Dawsari started his career at Al Hilal at the age of 13.",
-        "quote": "Al-Dawsari started his career at Al Hilal in 2011 at the age of 13."
+        "quote": "Al-Dawsari started his career at Al Hilal in 2011 at the age of 13.",
+        "fixed_from": "Al-Dawsari started his career at Al Hilal at the age of 13.",
+        "fix_reason": "spot check (task 536): joining an academy at 13 is not a debut"
       },
       {
         "type": "event",
@@ -136,7 +136,8 @@
       }
     ],
     "drafted_by": "qwen3.6-35b-a3b (agent07)",
-    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check",
+    "approved_by": "Opus spot check, task 536"
   },
   "team": "Saudi Arabia",
   "squad_number": 6

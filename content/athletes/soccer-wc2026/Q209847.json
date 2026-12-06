@@ -2,7 +2,7 @@
   "id": "Q209847",
   "name": "Jhon Córdoba",
   "sport": "soccer",
-  "reviewed": false,
+  "reviewed": true,
   "description": "Colombian footballer",
   "birth_date": "1993-05-11",
   "birth_place": "Istmina",
@@ -150,7 +150,7 @@
     {
       "date": "2023-11-16",
       "kind": "debut",
-      "text": "He made his senior debut for the Colombia national team in a 2–1 victory over Brazil.",
+      "text": "He made his debut for Colombia in a 2–1 victory over Brazil during the FIFA World Cup qualifiers.",
       "source_url": "https://en.wikipedia.org/wiki/Jhon_C%C3%B3rdoba"
     }
   ],
@@ -163,7 +163,7 @@
     "https://commons.wikimedia.org/wiki/File:Jhon_C%C3%B3rdoba,_FC_K%C3%B6ln;_29_Jul_2018.jpg"
   ],
   "review": {
-    "status": "checked",
+    "status": "approved",
     "flags": [
       "fewer_than_3_facts",
       "record_claim",
@@ -219,8 +219,10 @@
       },
       {
         "type": "event",
-        "text": "He made his senior debut for the Colombia national team in a 2–1 victory over Brazil.",
-        "quote": "He made his debut on 16 November 2023 in a 2–1 victory over Brazil during the FIFA World Cup qualifiers."
+        "text": "He made his debut for Colombia in a 2–1 victory over Brazil during the FIFA World Cup qualifiers.",
+        "quote": "He made his debut on 16 November 2023 in a 2–1 victory over Brazil during the FIFA World Cup qualifiers.",
+        "fixed_from": "He made his senior debut for the Colombia national team in a 2–1 victory over Brazil.",
+        "fix_reason": "spot check (task 536): 'senior' not in quote"
       },
       {
         "type": "event",
@@ -230,7 +232,8 @@
       }
     ],
     "drafted_by": "qwen3.6-35b-a3b (agent7)",
-    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check",
+    "approved_by": "Opus spot check, task 536"
   },
   "team": "Colombia",
   "squad_number": 9

@@ -2,7 +2,7 @@
   "id": "Q28065104",
   "name": "Omar Marmoush",
   "sport": "soccer",
-  "reviewed": false,
+  "reviewed": true,
   "description": "Egyptian footballer (born 1999)",
   "birth_date": "1999-02-07",
   "birth_place": "Cairo",
@@ -185,12 +185,6 @@
       "source_url": "https://en.wikipedia.org/wiki/Omar_Marmoush"
     },
     {
-      "date": "2025-01-23",
-      "kind": "other",
-      "text": "Manchester City announced the signing of Marmoush.",
-      "source_url": "https://en.wikipedia.org/wiki/Omar_Marmoush"
-    },
-    {
       "date": "2026-08-27",
       "kind": "other",
       "text": "Tottenham Hotspur announced the signing of Marmoush on an initial season-long loan.",
@@ -208,7 +202,7 @@
     "https://commons.wikimedia.org/wiki/File:Omar_Marmoush_Argentina_v_Egypt_7_July_2026-018.jpg"
   ],
   "review": {
-    "status": "checked",
+    "status": "approved",
     "flags": [
       "record_claim"
     ],
@@ -261,7 +255,9 @@
       {
         "type": "event",
         "text": "Manchester City announced the signing of Marmoush.",
-        "quote": "On 23 January 2025, Premier League club Manchester City announced the signing of Marmoush on a four-and-a-half-year deal"
+        "quote": "On 23 January 2025, Premier League club Manchester City announced the signing of Marmoush on a four-and-a-half-year deal",
+        "rejected": true,
+        "reason": "spot check (task 536): repeats fact 2, which has more detail"
       },
       {
         "type": "event",
@@ -270,7 +266,8 @@
       }
     ],
     "drafted_by": "qwen3.6-35b-a3b (agent7)",
-    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check",
+    "approved_by": "Opus spot check, task 536"
   },
   "team": "Egypt",
   "squad_number": 22

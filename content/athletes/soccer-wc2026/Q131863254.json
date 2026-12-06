@@ -2,7 +2,7 @@
   "id": "Q131863254",
   "name": "Findlay Curtis",
   "sport": "soccer",
-  "reviewed": false,
+  "reviewed": true,
   "description": "Scottish footballer (born 2006)",
   "birth_date": "2006-06-09",
   "birth_place": "Balfron",
@@ -32,10 +32,6 @@
       "source_url": "https://en.wikipedia.org/wiki/Findlay_Curtis"
     },
     {
-      "text": "Findlay Curtis made his professional debut in January 2025.",
-      "source_url": "https://en.wikipedia.org/wiki/Findlay_Curtis"
-    },
-    {
       "text": "Findlay Curtis scored his first goal for Rangers in a UEFA Champions League qualifier against Panathinaikos on 22 July 2025.",
       "source_url": "https://en.wikipedia.org/wiki/Findlay_Curtis"
     }
@@ -44,7 +40,7 @@
     {
       "date": "2025-01-19",
       "kind": "debut",
-      "text": "Curtis made his first-team debut for Rangers in the Scottish Cup against Fraserburgh.",
+      "text": "Curtis made his first-team debut in the fourth round of the Scottish Cup, in a 5–0 win over Fraserburgh.",
       "source_url": "https://en.wikipedia.org/wiki/Findlay_Curtis"
     },
     {
@@ -63,7 +59,7 @@
     "https://commons.wikimedia.org/wiki/File:Findlay_Curtis_Scotland_v_Bolivia_6_June_2026-56.jpg"
   ],
   "review": {
-    "status": "checked",
+    "status": "approved",
     "flags": [
       "no_teams",
       "position_differs_from_list",
@@ -79,7 +75,9 @@
       {
         "type": "fact",
         "text": "Findlay Curtis made his professional debut in January 2025.",
-        "quote": "made his professional debut in January 2025"
+        "quote": "made his professional debut in January 2025",
+        "rejected": true,
+        "reason": "spot check (task 536): same debut as event 0"
       },
       {
         "type": "fact",
@@ -94,8 +92,10 @@
       },
       {
         "type": "event",
-        "text": "Curtis made his first-team debut for Rangers in the Scottish Cup against Fraserburgh.",
-        "quote": "On 19 January 2025, Curtis made his first-team debut in the fourth round of the Scottish Cup, in a 5–0 win over Highland Football League club Fraserburgh."
+        "text": "Curtis made his first-team debut in the fourth round of the Scottish Cup, in a 5–0 win over Fraserburgh.",
+        "quote": "On 19 January 2025, Curtis made his first-team debut in the fourth round of the Scottish Cup, in a 5–0 win over Highland Football League club Fraserburgh.",
+        "fixed_from": "Curtis made his first-team debut for Rangers in the Scottish Cup against Fraserburgh.",
+        "fix_reason": "spot check (task 536): quote does not name Rangers and teams list is empty"
       },
       {
         "type": "event",
@@ -122,7 +122,8 @@
       }
     ],
     "drafted_by": "qwen3.6-35b-a3b (agent07)",
-    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check",
+    "approved_by": "Opus spot check, task 536"
   },
   "team": "Scotland",
   "squad_number": 25
