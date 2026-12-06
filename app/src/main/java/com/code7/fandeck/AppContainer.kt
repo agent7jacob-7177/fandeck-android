@@ -8,6 +8,7 @@ import coil3.ImageLoader
 import com.code7.fandeck.data.athlete.AthleteRepository
 import com.code7.fandeck.data.content.AssetContentSource
 import com.code7.fandeck.data.content.ContentRepository
+import com.code7.fandeck.data.content.ContentUpdater
 import com.code7.fandeck.data.feed.BlueskyFeed
 import com.code7.fandeck.data.feed.YouTubeFeed
 import com.code7.fandeck.data.image.PhotoImageLoader
@@ -21,6 +22,7 @@ import com.code7.fandeck.data.wikidata.WikidataApi
 import com.code7.fandeck.data.wikidata.WikimediaClient
 import com.code7.fandeck.data.wikidata.WikipediaApi
 import com.code7.fandeck.data.wikidata.fanDeckUserAgent
+import com.code7.fandeck.work.ContentUpdateWorker
 import com.code7.fandeck.work.PinnedStatsSchedule
 import io.ktor.client.engine.okhttp.OkHttp
 import kotlinx.coroutines.CoroutineScope
@@ -91,6 +93,9 @@ class AppContainer(
     /** Whether the device has a working network, for the table's offline note. */
     val online: Flow<Boolean> by lazy { onlineFlow(context.applicationContext) }
 
+    /** Downloads newer packs (featured and extra) and the index from GitHub Pages. */
+    val contentUpdater: ContentUpdater by lazy { ContentUpdater(wikimediaClient, contentRepository, json) }
+
     val wikidataApi: WikidataApi by lazy { WikidataApi(wikimediaClient, json) }
 
     val wikipediaApi: WikipediaApi by lazy { WikipediaApi(wikimediaClient, json) }
@@ -117,6 +122,8 @@ class AppContainer(
     /** Loads the bundled content, then marks the container ready (also when nothing could be loaded). */
     suspend fun start() {
         schedulePinnedStats()
+        // Null where WorkManager is not initialised (JVM tests): no download is scheduled there.
+        PinnedStatsSchedule.workManagerOrNull(context)?.let(ContentUpdateWorker::schedule)
         contentRepository.load()
         _ready.value = true
     }

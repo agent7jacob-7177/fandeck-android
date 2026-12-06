@@ -11,6 +11,13 @@ Usage:
     python3 tools/content/build_pack.py --sport cricket
     python3 tools/content/build_pack.py --approve     # approve all checked athletes
     python3 tools/content/build_pack.py --sport soccer --approve
+    python3 tools/content/build_pack.py --register-extra soccer/wc2026.json \
+        --pack-id soccer-wc2026 --title "World Cup 2026"
+
+`--register-extra` lists an extra pack (DATA_FORMAT sections 3 and 4a) that its own pipeline wrote
+to content/v1/<path>: it bumps the pack's version in `extra_packs`, writes pack_id, title, sport and
+pack_version into the pack file, and copies only index.json into the app's assets (extra packs are
+downloaded, never bundled).
 """
 from __future__ import annotations
 
@@ -483,6 +490,57 @@ def build_pack(sport: str, approve: bool = False) -> dict:
 
 
 # ---------------------------------------------------------------------------
+# Extra packs (DATA_FORMAT sections 3 and 4a)
+# ---------------------------------------------------------------------------
+
+
+def _bump_extra_pack(index: dict, pack_id: str, sport: str, path: str, title: str, count: int) -> int:
+    """Bump (or add, at version 1) the `extra_packs` entry for pack_id; return its new version."""
+    extras = index.setdefault("extra_packs", [])
+    for ref in extras:
+        if ref.get("pack_id") == pack_id:
+            if ref.get("sport") != sport or ref.get("path") != path:
+                raise ValueError(f"{pack_id} is already listed for {ref.get('sport')} at {ref.get('path')}")
+            ref["pack_version"] = ref.get("pack_version", 0) + 1
+            ref.update({"count": count, "title": title, "bundled": False})
+            return ref["pack_version"]
+    extras.append({
+        "sport": sport,
+        "pack_id": pack_id,
+        "pack_version": 1,
+        "count": count,
+        "path": path,
+        "bundled": False,
+        "title": title,
+    })
+    return 1
+
+
+def register_extra_pack(path: str, pack_id: str, title: str) -> dict:
+    """List the extra pack at content/v1/<path> in index.json with a higher pack_version.
+
+    The pack file must already hold `sport` and a non-empty `athletes` list. Returns a summary with
+    the new `pack_version` and whether validate.py passed.
+    """
+    pack_path = V1_DIR / path
+    pack = _load_json(pack_path)
+    sport = pack.get("sport")
+    athletes = pack.get("athletes") or []
+    if not isinstance(sport, str) or not athletes:
+        raise ValueError(f"{path} needs a sport and at least one athlete")
+    index = _load_json(INDEX_PATH)
+    if sport not in {s.get("id") for s in index.get("sports", [])}:
+        raise ValueError(f"sport '{sport}' is not listed in index.json")
+    version = _bump_extra_pack(index, pack_id, sport, path, title, len(athletes))
+    pack.update({"pack_id": pack_id, "title": title, "pack_version": version})
+    _write_json(pack_path, pack)
+    _write_json(INDEX_PATH, index)
+    _copy_to_assets(INDEX_PATH, ASSETS_DIR / "index.json")
+    print(f"Listed {path} as {pack_id} version {version} ({len(athletes)} athletes)")
+    return {"pack_id": pack_id, "pack_version": version, "count": len(athletes), "validate_ok": _run_validate()}
+
+
+# ---------------------------------------------------------------------------
 # CLI
 # ---------------------------------------------------------------------------
 
@@ -499,7 +557,21 @@ def main() -> None:
         action="store_true",
         help="Approve all checked athletes before building",
     )
+    parser.add_argument(
+        "--register-extra",
+        metavar="PATH",
+        help="List the extra pack at content/v1/PATH in index.json (needs --pack-id and --title)",
+    )
+    parser.add_argument("--pack-id", help="The extra pack's pack_id, e.g. soccer-wc2026")
+    parser.add_argument("--title", help="The extra pack's title, e.g. 'World Cup 2026'")
     args = parser.parse_args()
+
+    if args.register_extra:
+        if not args.pack_id or not args.title:
+            parser.error("--register-extra needs --pack-id and --title")
+        result = register_extra_pack(args.register_extra, args.pack_id, args.title)
+        print(json.dumps(result, indent=2))
+        sys.exit(0 if result["validate_ok"] else 1)
 
     result = build_pack(args.sport, approve=args.approve)
     print(json.dumps(result, indent=2))

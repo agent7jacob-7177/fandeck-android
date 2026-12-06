@@ -10,6 +10,7 @@ One athlete has the same shape whether it comes from a reviewed pack or from a l
 |---|---|---|
 | `content/v1/index.json` | `tools/content/build_pack.py` | app (`ContentIndexRepository`), GitHub Pages |
 | `content/v1/<sport>/pack.json` | `tools/content/build_pack.py` | app (`PackRepository`), GitHub Pages |
+| `content/v1/<sport>/<name>.json` (an extra pack, section 4a) | its own pipeline, registered with `build_pack.py --register-extra` | app (`ContentRepository.installExtraPack`), GitHub Pages. Never bundled |
 | `content/athletes/<sport>/<qid>.json` | pipeline tools (fetch, draft, review) | `validate.py`, `build_pack.py` |
 | `content/lists/<sport>.csv` | list curation | pipeline tools |
 | `app/src/main/assets/content/index.json` | copied from `content/v1/index.json` | app, as the bundled seed |
@@ -57,6 +58,45 @@ JSON is UTF-8, snake_case keys, no trailing commas. Unknown keys are ignored by 
 - `wikidata_sport_qids` maps a live athlete's sport statement (`P641`) to a sport id. An athlete whose sport matches no entry gets sport `other`, which has no stat keys.
 - `team_stat_keys` are the numbers shown next to a team in the team list and timeline. `card_stat_keys` are the keys summed over all senior club teams for the sports card. Both may be empty.
 - A sport may be listed in `sports` with no entry in `packs`: live lookup then works for it and Home shows no featured row.
+- `packs` has at most one entry per sport: the featured pack. More packs for a sport go in `extra_packs`.
+
+### `extra_packs` (optional)
+
+```json
+"extra_packs": [
+  {
+    "sport": "soccer",
+    "pack_id": "soccer-wc2026",
+    "pack_version": 1,
+    "count": 1250,
+    "path": "soccer/wc2026.json",
+    "bundled": false,
+    "title": "World Cup 2026"
+  }
+]
+```
+
+More packs for a sport that already has a featured pack, downloaded by the app and never shipped in it. The key may be missing or empty; the app then has no extra packs.
+
+| Field | Type | Required | Notes |
+|---|---|---|---|
+| `sport` | sport id | yes | Must be listed in `sports` |
+| `pack_id` | string | yes | `^[a-z0-9][a-z0-9-]{0,63}$`, unique in the list. The app's file name for the pack, and its id in the app's deck choice |
+| `pack_version` | integer | yes | Only goes up, on its own: it is not compared with the featured pack's |
+| `count` | integer | yes | Number of athletes in the file |
+| `path` | string | yes | Relative to the base URL, `<sport>/<name>.json`; never `pack.json`, never `..` or a leading `/` |
+| `bundled` | boolean | no, default `false` | `true` only if the app ships a copy at `assets/content/<path>`; the app reads that copy as a seed the way it reads `packs` |
+| `title` | string | yes | Shown in the app's deck choice, e.g. "World Cup 2026" |
+
+Why a second list and not a second entry in `packs`: the content updater in app versions before task 534 (`ContentUpdater`, written in task 218 though not yet run by those versions) keys `packs` by `sport` and installs any downloaded pack whose `pack_version` is higher than the installed pack for that sport. A second soccer entry in `packs` would be ignored only while its `pack_version` stayed at or below the featured pack's; once higher, an old app would download it over its featured pack and deal 1,250 unreviewed athletes as reviewed ones. Old apps ignore the unknown `extra_packs` key (`ignoreUnknownKeys`), so an old app reading a new index keeps working exactly as before.
+
+App rules for extra packs:
+
+- An extra pack is installed only if it parses, its `pack_id` and `sport` match the index entry, `athletes` is not empty and its `pack_version` is higher than the installed copy's. It is stored as downloaded at `files/content/extra/<pack_id>.json`; offline, or when a download fails, the last good copy stays.
+- An extra pack the installed index no longer lists is not loaded (the file stays until the entry comes back with a higher version or the app is reinstalled).
+- The index is still installed last, and only when every newer pack, featured or extra, went in (section 4).
+- Athletes are merged across packs by `id`: a featured pack athlete always wins over the same QID in an extra pack, and between two extra packs the one whose `pack_id` sorts first wins. The merged list has each QID once.
+- The featured deal (decision 3 of PLAN.md section 9) still draws only `reviewed: true` athletes from the featured packs. An extra pack is dealt only when the user picks it as the deck.
 
 ## 4. `pack.json`
 
@@ -72,7 +112,30 @@ JSON is UTF-8, snake_case keys, no trailing commas. Unknown keys are ignored by 
 ```
 
 - `pack_version` is an integer that only goes up. The app installs a downloaded pack only if its `pack_version` is higher than the one it has and `athletes` is not empty.
-- Every athlete in a pack has `reviewed: true` and `review.status` equal to `approved`.
+- Every athlete in a featured pack (`packs` in the index) has `reviewed: true` and `review.status` equal to `approved`, and at least 3 facts.
+- No two athletes in one pack share an `id`.
+
+## 4a. Extra pack file
+
+```json
+{
+  "schema_version": 1,
+  "pack_id": "soccer-wc2026",
+  "pack_version": 1,
+  "sport": "soccer",
+  "title": "World Cup 2026",
+  "generated_at": "2026-12-06T00:00:00Z",
+  "licence": "CC BY-SA 4.0",
+  "athletes": [ { "...": "Athlete, section 5, with team and squad_number" } ]
+}
+```
+
+The same shape as a pack, plus `pack_id` and `title`, which must equal the index entry's. The differences from a featured pack:
+
+- `reviewed` may be `false`. A `false` athlete has `review.status` `checked` (machine fact-checked); `true` still means `approved`. The app shows every `reviewed: false` athlete the way it shows a live lookup (the "Unreviewed" tag), wherever it appears.
+- Every athlete has `team` (the national team whose squad the pack lists). `squad_number` is optional.
+- `facts` may have fewer than 3 entries, or none.
+- The pack data rules of section 5 apply as to any pack.
 
 ## 5. Athlete
 
@@ -98,6 +161,8 @@ JSON is UTF-8, snake_case keys, no trailing commas. Unknown keys are ignored by 
 | `links` | Links | yes | All members optional |
 | `sources` | array of URL string | yes | Every `source_url` used in this athlete appears here |
 | `review` | Review | pack only | |
+| `team` | string | extra packs: yes; otherwise no | The team this pack lists the athlete for, as a display name, e.g. "Argentina". In the World Cup 2026 pack, the national team's country name. The app's deck filter groups by it, exactly as written |
+| `squad_number` | integer | no | Shirt number in that team's squad, 1 to 99. Left out when not known |
 
 **Text**: `{"text": "...", "source_url": "https://en.wikipedia.org/wiki/...", "licence": "CC BY-SA 4.0"}`
 

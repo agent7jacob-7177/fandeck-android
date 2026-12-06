@@ -4,6 +4,7 @@ import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.code7.fandeck.data.athlete.AthleteRepository
 import com.code7.fandeck.data.content.ContentRepository
+import com.code7.fandeck.data.content.athletes
 import com.code7.fandeck.data.model.Athlete
 import com.code7.fandeck.data.wikidata.SearchHit
 import kotlinx.coroutines.Job
@@ -84,19 +85,18 @@ class SearchViewModel(
             }
     }
 
-    /** [hits] with those in a curated pack (by id, not by name) first, as featured. */
+    /** [hits] with the reviewed pack athletes (by id, not by name) first, as featured. */
     private fun results(
         hits: List<SearchHit>,
         offline: Boolean = false,
     ): SearchUiState.Status.Results {
         val ids = hits.mapTo(mutableSetOf()) { it.id }
+        // Only reviewed pack athletes are featured; an extra pack's unreviewed athlete (task 534)
+        // is listed like a live hit, with the "Unreviewed" tag.
         val athletes =
             content
-                ?.packs
-                ?.value
-                ?.values
-                ?.flatMap { it.athletes }
-                ?.filter { it.id in ids }
+                ?.athletes()
+                ?.filter { it.reviewed && it.id in ids }
                 ?.associateBy { it.id }
                 .orEmpty()
         val (featured, live) = hits.partition { it.id in athletes }

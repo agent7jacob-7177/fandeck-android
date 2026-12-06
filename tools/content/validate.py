@@ -1,7 +1,8 @@
 #!/usr/bin/env python3
 """Validate athlete JSON files and pack.json against DATA_FORMAT sections 4-5.
 
-Checks every content/athletes/<sport>/*.json and content/v1/<sport>/pack.json
+Checks every content/athletes/<sport>/*.json, content/v1/<sport>/pack.json and the extra
+packs content/v1/index.json lists (extra_packs, DATA_FORMAT 3 and 4a)
 for required fields, correct types, partial-date format, team kind, photo
 rules, facts count, source_url coverage, handle format, and pack review state.
 
@@ -104,6 +105,14 @@ def _validate_athlete(athlete: dict, path: str | Path) -> list[str]:
                 problems.append(f"{path}: '{field}' must be a partial date (YYYY, YYYY-MM, or YYYY-MM-DD)")
             elif field not in ("birth_date", "death_date") and not isinstance(athlete[field], str):
                 problems.append(f"{path}: '{field}' must be a string")
+
+    # team and squad_number (extra packs, DATA_FORMAT section 4a)
+    if "team" in athlete and (not isinstance(athlete["team"], str) or not athlete["team"].strip()):
+        problems.append(f"{path}: 'team' must be a non-empty string")
+    if "squad_number" in athlete:
+        number = athlete["squad_number"]
+        if isinstance(number, bool) or not isinstance(number, int) or not 1 <= number <= 99:
+            problems.append(f"{path}: 'squad_number' must be an integer from 1 to 99")
 
     # height_cm
     if "height_cm" in athlete:
@@ -295,16 +304,22 @@ def _pack_data_problems(athlete: dict, path: str | Path) -> list[str]:
 # ── Pack validation ─────────────────────────────────────────────────────────
 
 
-def _validate_pack(pack: dict, path: str | Path, data_rules: bool = True) -> list[str]:
-    """Return problems for one pack.json.
+def _validate_pack(pack: dict, path: str | Path, data_rules: bool = True, extra: bool = False) -> list[str]:
+    """Return problems for one pack.json, or for an extra pack file when `extra` (DATA_FORMAT 4a).
 
     `data_rules` adds the pack data rules (positions, photo credit and URL, same-club spells). Every
     published pack must pass them; only the app's test fixture pack, which keeps raw Wikidata values on
     purpose, is checked without them.
+
+    A featured pack holds only reviewed, approved athletes with at least 3 facts. An extra pack may hold
+    `reviewed: false` athletes (review.status `checked`), needs no facts, and gives every athlete a `team`.
     """
     problems: list[str] = []
 
-    for field in ("schema_version", "pack_version", "sport", "generated_at", "licence", "athletes"):
+    required = ["schema_version", "pack_version", "sport", "generated_at", "licence", "athletes"]
+    if extra:
+        required += ["pack_id", "title"]
+    for field in required:
         if field not in pack:
             problems.append(f"{path}: missing required field '{field}'")
 
@@ -318,30 +333,147 @@ def _validate_pack(pack: dict, path: str | Path, data_rules: bool = True) -> lis
         problems.append(f"{path}: 'licence' must be a string")
     if "generated_at" in pack and not isinstance(pack["generated_at"], str):
         problems.append(f"{path}: 'generated_at' must be a string")
+    if extra and "pack_id" in pack and not _ok_pack_id(pack["pack_id"]):
+        problems.append(f"{path}: 'pack_id' must match {PACK_ID_RE.pattern}")
+    if extra and "title" in pack and (not isinstance(pack["title"], str) or not pack["title"].strip()):
+        problems.append(f"{path}: 'title' must be a non-empty string")
 
     if "athletes" in pack and isinstance(pack["athletes"], list):
+        seen: set[str] = set()
         for i, ath in enumerate(pack["athletes"]):
             apath = f"{path} athletes[{i}]"
-            # reviewed must be true
-            if not ath.get("reviewed"):
-                problems.append(f"{apath}: reviewed must be true in a pack")
-            # review must exist and status must be approved
-            review = ath.get("review")
-            if not isinstance(review, dict):
-                problems.append(f"{apath}: review must be an object")
-            else:
-                if review.get("status") != "approved":
-                    problems.append(f"{apath}: review.status must be 'approved'")
-            # facts >= 3
+            if not isinstance(ath, dict):
+                problems.append(f"{apath}: must be an object")
+                continue
+            qid = ath.get("id")
+            if isinstance(qid, str):
+                if qid in seen:
+                    problems.append(f"{apath}: id {qid} appears twice in the pack")
+                seen.add(qid)
+            problems.extend(_review_problems(ath, apath, extra))
+            # facts >= 3 in a featured pack; an extra pack may have fewer
             facts = ath.get("facts", [])
-            if not isinstance(facts, list) or len(facts) < 3:
+            if not isinstance(facts, list) or (not extra and len(facts) < 3):
                 problems.append(f"{apath}: facts must have at least 3 entries in a pack")
+            if extra and "team" not in ath:
+                problems.append(f"{apath}: missing required field 'team' in an extra pack")
 
             # Run full athlete validation
             problems.extend(_validate_athlete(ath, apath))
             if data_rules:
                 problems.extend(_pack_data_problems(ath, apath))
 
+    return problems
+
+
+def _review_problems(ath: dict, apath: str, extra: bool) -> list[str]:
+    """Featured packs: reviewed and approved. Extra packs: approved when reviewed, else checked."""
+    problems: list[str] = []
+    reviewed = ath.get("reviewed")
+    if not extra and not reviewed:
+        problems.append(f"{apath}: reviewed must be true in a pack")
+    review = ath.get("review")
+    if not isinstance(review, dict):
+        problems.append(f"{apath}: review must be an object")
+        return problems
+    status = review.get("status")
+    if not extra or reviewed is True:
+        if status != "approved":
+            problems.append(f"{apath}: review.status must be 'approved'")
+    elif status != "checked":
+        problems.append(f"{apath}: review.status must be 'checked' when reviewed is false")
+    return problems
+
+
+# ── Index: extra packs (DATA_FORMAT section 3, `extra_packs`) ───────────────
+
+PACK_ID_RE = re.compile(r"^[a-z0-9][a-z0-9-]{0,63}$")
+EXTRA_PATH_RE = re.compile(r"^[a-z0-9_]+/[a-z0-9][a-z0-9_-]*\.json$")
+
+
+def _ok_pack_id(v) -> bool:
+    return isinstance(v, str) and bool(PACK_ID_RE.match(v))
+
+
+def _validate_extra_ref(ref, rpath: str, sports: set[str]) -> list[str]:
+    """Problems with one `extra_packs` entry on its own (not its file)."""
+    if not isinstance(ref, dict):
+        return [f"{rpath}: must be an object"]
+    problems: list[str] = []
+    for field in ("sport", "pack_id", "pack_version", "count", "path", "title"):
+        if field not in ref:
+            problems.append(f"{rpath}: missing required field '{field}'")
+    if "sport" in ref and ref["sport"] not in sports:
+        problems.append(f"{rpath}: sport '{ref['sport']}' is not listed in sports")
+    if "pack_id" in ref and not _ok_pack_id(ref["pack_id"]):
+        problems.append(f"{rpath}: 'pack_id' must match {PACK_ID_RE.pattern}")
+    for field in ("pack_version", "count"):
+        value = ref.get(field)
+        if field in ref and (isinstance(value, bool) or not isinstance(value, int) or value < 1):
+            problems.append(f"{rpath}: '{field}' must be a positive integer")
+    path = ref.get("path")
+    if "path" in ref:
+        if not isinstance(path, str) or not EXTRA_PATH_RE.match(path) or path.endswith("/pack.json"):
+            problems.append(f"{rpath}: 'path' must be '<sport>/<name>.json' and not pack.json")
+        elif "sport" in ref and not path.startswith(f"{ref['sport']}/"):
+            problems.append(f"{rpath}: 'path' must be under its sport's directory")
+    if "bundled" in ref and not isinstance(ref["bundled"], bool):
+        problems.append(f"{rpath}: 'bundled' must be a boolean")
+    if "title" in ref and (not isinstance(ref["title"], str) or not ref["title"].strip()):
+        problems.append(f"{rpath}: 'title' must be a non-empty string")
+    return problems
+
+
+def _validate_index(index: dict, path: str | Path, v1_dir: Path | None = None) -> list[str]:
+    """Problems with the index's `packs` and `extra_packs`; with `v1_dir`, each extra pack's file too."""
+    problems: list[str] = []
+    sports = {s.get("id") for s in index.get("sports", []) if isinstance(s, dict)}
+    featured = [p.get("sport") for p in index.get("packs", []) if isinstance(p, dict)]
+    for sport in sorted({s for s in featured if featured.count(s) > 1}):
+        problems.append(f"{path}: packs lists sport '{sport}' more than once (use extra_packs)")
+    extras = index.get("extra_packs", [])
+    if not isinstance(extras, list):
+        return problems + [f"{path}: 'extra_packs' must be an array"]
+    ids: set[str] = set()
+    paths: set[str] = set()
+    for i, ref in enumerate(extras):
+        rpath = f"{path} extra_packs[{i}]"
+        ref_problems = _validate_extra_ref(ref, rpath, sports)
+        problems.extend(ref_problems)
+        if not isinstance(ref, dict):
+            continue
+        if ref.get("pack_id") in ids:
+            problems.append(f"{rpath}: pack_id '{ref.get('pack_id')}' is listed twice")
+        if ref.get("path") in paths:
+            problems.append(f"{rpath}: path '{ref.get('path')}' is listed twice")
+        ids.add(ref.get("pack_id"))
+        paths.add(ref.get("path"))
+        if v1_dir is not None and not ref_problems:
+            problems.extend(_validate_extra_file(ref, rpath, v1_dir))
+    return problems
+
+
+def _validate_extra_file(ref: dict, rpath: str, v1_dir: Path) -> list[str]:
+    """The extra pack file an index entry points to: present, valid, and agreeing with the entry."""
+    file = v1_dir / ref["path"]
+    if not file.exists():
+        return [f"{rpath}: {ref['path']} does not exist"]
+    try:
+        pack = json.loads(file.read_text(encoding="utf-8"))
+    except json.JSONDecodeError as exc:
+        return [f"{ref['path']}: invalid JSON – {exc}"]
+    if not isinstance(pack, dict):
+        return [f"{ref['path']}: must be a JSON object"]
+    problems = _validate_pack(pack, ref["path"], extra=True)
+    for field in ("pack_id", "sport", "pack_version", "title"):
+        if field in pack and pack[field] != ref[field]:
+            problems.append(f"{rpath}: '{field}' is {ref[field]!r} but {ref['path']} has {pack[field]!r}")
+    athletes = pack.get("athletes")
+    if isinstance(athletes, list):
+        if not athletes:
+            problems.append(f"{ref['path']}: athletes must not be empty")
+        if len(athletes) != ref["count"]:
+            problems.append(f"{rpath}: count is {ref['count']} but {ref['path']} has {len(athletes)} athletes")
     return problems
 
 
@@ -381,6 +513,16 @@ def validate_all() -> list[str]:
                 problems.append(f"{pack_file.relative_to(ROOT)}: invalid JSON – {exc}")
                 continue
             problems.extend(_validate_pack(data, pack_file.relative_to(ROOT)))
+
+        # The index and the extra packs it lists (content/v1/<sport>/<name>.json)
+        index_file = v1_dir / "index.json"
+        if index_file.exists():
+            try:
+                index = json.loads(index_file.read_text(encoding="utf-8"))
+            except json.JSONDecodeError as exc:
+                problems.append(f"{index_file.relative_to(ROOT)}: invalid JSON – {exc}")
+            else:
+                problems.extend(_validate_index(index, index_file.relative_to(ROOT), v1_dir))
 
     return problems
 

@@ -2,6 +2,7 @@ package com.code7.fandeck.data.content
 
 import com.code7.fandeck.data.model.Athlete
 import com.code7.fandeck.data.model.ContentIndex
+import com.code7.fandeck.data.model.ExtraPackRef
 import com.code7.fandeck.data.model.Pack
 import com.code7.fandeck.data.model.PackRef
 import com.code7.fandeck.data.model.SportConfig
@@ -14,8 +15,11 @@ import kotlinx.serialization.json.Json
 import java.io.File
 import java.io.IOException
 
+/** The directory under the cache that holds the extra packs, one `<pack_id>.json` each. */
+private const val EXTRAS = "extra"
+
 /**
- * Manages loading, caching, and installing content index and packs.
+ * Manages loading, caching, and installing content index and packs, featured and extra.
  */
 class ContentRepository(
     private val bundled: ContentSource,
@@ -28,6 +32,11 @@ class ContentRepository(
 
     private val _packs = MutableStateFlow<Map<String, Pack>>(emptyMap())
     val packs: StateFlow<Map<String, Pack>> = _packs
+
+    private val _extraPacks = MutableStateFlow<Map<String, Pack>>(emptyMap())
+
+    /** The installed extra packs (DATA_FORMAT section 3, `extra_packs`), keyed by `pack_id`. */
+    val extraPacks: StateFlow<Map<String, Pack>> = _extraPacks
 
     /**
      * Load the index and all packs. Never throws for bad or missing files.
@@ -45,6 +54,20 @@ class ContentRepository(
                 }
             }
             _packs.value = packsMap
+
+            // Extra packs: the cached copy, or the bundled seed when the entry says there is one; the
+            // higher version wins. One the index does not list is not loaded.
+            val extras = mutableMapOf<String, Pack>()
+            for (ref in contentIndex.extraPacks.filter { it.usable }.distinctBy { it.packId }) {
+                val file = extraFile(cacheDir, ref)
+                val cached = parseOrNull<Pack>(readOrNull { if (file.exists()) file.readText() else null })
+                val seed = if (ref.bundled) parseOrNull<Pack>(readOrNull { bundled.read(ref.path) }) else null
+                listOfNotNull(cached, seed)
+                    .filter { it.fits(ref) }
+                    .maxByOrNull { it.packVersion }
+                    ?.let { extras[ref.packId] = it }
+            }
+            _extraPacks.value = extras
         }
 
     /**
@@ -98,6 +121,25 @@ class ContentRepository(
         }
 
     /**
+     * Install a downloaded extra pack for index entry [ref] (DATA_FORMAT section 3): it must parse,
+     * carry [ref]'s `pack_id` and sport, have athletes, and a higher `pack_version` than the installed
+     * copy. Written as downloaded to `extra/<pack_id>.json`; on any failure the last good copy stays.
+     */
+    suspend fun installExtraPack(
+        ref: ExtraPackRef,
+        raw: String,
+    ): Boolean =
+        withContext(io) {
+            if (!ref.usable) return@withContext false
+            val parsed = parseOrNull<Pack>(raw)?.takeIf { it.fits(ref) } ?: return@withContext false
+            val installed = _extraPacks.value[ref.packId]
+            if (installed != null && parsed.packVersion <= installed.packVersion) return@withContext false
+            if (!writeAtomically(extraFile(cacheDir, ref), raw)) return@withContext false
+            _extraPacks.value += ref.packId to parsed
+            true
+        }
+
+    /**
      * Find a featured athlete by id across all loaded packs.
      */
     fun featured(id: String): Athlete? {
@@ -124,13 +166,6 @@ class ContentRepository(
         val cached = parseOrNull<ContentIndex>(readOrNull { File(cacheDir, "index.json").readText() })
         return cached ?: parseOrNull<ContentIndex>(readOrNull { bundled.read("index.json") })
     }
-
-    private suspend fun readOrNull(read: suspend () -> String): String? =
-        try {
-            read()
-        } catch (_: IOException) {
-            null
-        }
 
     private inline fun <reified T> parseOrNull(text: String?): T? =
         try {
@@ -210,3 +245,24 @@ class ContentRepository(
         }
     }
 }
+
+/** Every pack athlete once, featured and extra, the featured copy winning ([PackMerge.athletes]). */
+fun ContentRepository.athletes(): List<Athlete> = PackMerge.athletes(packs.value.values, extraPacks.value)
+
+/** The pack athlete with [id]: featured first, then the extra packs; null when no pack has it. */
+fun ContentRepository.packAthlete(id: String): Athlete? = PackMerge.athlete(id, packs.value.values, extraPacks.value)
+
+private suspend fun readOrNull(read: suspend () -> String?): String? =
+    try {
+        read()
+    } catch (_: IOException) {
+        null
+    }
+
+private fun extraFile(
+    cacheDir: File,
+    ref: ExtraPackRef,
+) = File(File(cacheDir, EXTRAS), "${ref.packId}.json")
+
+/** Whether a parsed extra pack is the one [ref] describes, with athletes to deal. */
+private fun Pack.fits(ref: ExtraPackRef): Boolean = packId == ref.packId && sport == ref.sport && athletes.isNotEmpty()

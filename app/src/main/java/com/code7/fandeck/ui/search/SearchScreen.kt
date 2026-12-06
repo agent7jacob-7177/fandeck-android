@@ -377,7 +377,8 @@ private fun LazyListScope.results(
                 itemsIndexed(featured, key = { _, hit -> hit.id }) { index, hit ->
                     // The pack athlete, so the card shows what the table's card shows.
                     val tilt = if (index % 2 == 0) SearchSpec.TILT_LEFT else SearchSpec.TILT_RIGHT
-                    ResultCard(status.athletes[hit.id] ?: hit.toAthlete(), tilt, actions)
+                    // A featured hit is a reviewed pack athlete, so a stand-in card carries no "Unreviewed" tag.
+                    ResultCard(status.athletes[hit.id] ?: hit.toAthlete().copy(reviewed = true), tilt, actions)
                 }
             }
         }

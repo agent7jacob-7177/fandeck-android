@@ -3,6 +3,7 @@ package com.code7.fandeck.ui.table
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
+import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.BoxScope
 import androidx.compose.foundation.layout.Column
@@ -195,7 +196,8 @@ fun TableCard(
                 Modifier.padding(TableTokens.foilInset(width)),
             )
         }
-        if (wildcard) with(Overlays) { WildcardLabel(em) }
+        // An unreviewed athlete (live, or from a downloaded pack: task 534) carries the search's tag.
+        if (wildcard || !athlete.reviewed) with(Overlays) { Tags(em, wildcard, unreviewed = !athlete.reviewed) }
         if (pinned) with(Overlays) { PinHead(em) }
         if (badge != null) with(Overlays) { Badge(badge, em) }
     }
@@ -377,19 +379,37 @@ private object Artwork {
 
 /** The optional parts that sit on top of a face. */
 private object Overlays {
+    /** The wildcard tag and, under it, the unreviewed tag, in the face's top corner. */
     @Composable
-    fun BoxScope.WildcardLabel(em: Dp) {
+    fun BoxScope.Tags(
+        em: Dp,
+        wildcard: Boolean,
+        unreviewed: Boolean,
+    ) {
         val size = em * Css.WILD
+        Column(
+            Modifier.align(Alignment.TopStart).offset(x = size * Css.WILD_INSET, y = size * Css.WILD_INSET),
+            verticalArrangement = Arrangement.spacedBy(size * Css.WILD_PAD),
+        ) {
+            if (wildcard) Tag(stringResource(R.string.table_card_wildcard), size, TableTokens.WildcardTag)
+            if (unreviewed) Tag(stringResource(R.string.deck_card_unreviewed), size, TableTokens.FoilBright)
+        }
+    }
+
+    @Composable
+    private fun Tag(
+        text: String,
+        size: Dp,
+        color: Color,
+    ) {
         Text(
-            text = stringResource(R.string.table_card_wildcard).toUpperCase(ComposeLocale.current),
+            text = text.toUpperCase(ComposeLocale.current),
             modifier =
                 Modifier
-                    .align(Alignment.TopStart)
-                    .offset(x = size * Css.WILD_INSET, y = size * Css.WILD_INSET)
                     .background(TableTokens.WildcardInk, CircleShape)
                     .padding(horizontal = size * Css.WILD_SIDE, vertical = size * Css.WILD_PAD),
             style = cardTextStyle(size, FontWeight.Black).copy(letterSpacing = (size * Css.WILD_SPACING).toFixedSp()),
-            color = TableTokens.WildcardTag,
+            color = color,
             maxLines = 1,
         )
     }
@@ -482,7 +502,10 @@ private fun metaLine(athlete: Athlete): String? {
     }
 }
 
-/** "Name, position, country[, pinned][, wildcard][, badge]"; a missing position or country is left out. */
+/**
+ * "Name, position, country[, pinned][, wildcard][, unreviewed][, badge]"; a missing position or
+ * country is left out.
+ */
 @Composable
 private fun cardDescription(
     athlete: Athlete,
@@ -497,6 +520,7 @@ private fun cardDescription(
             athlete.countries.firstOrNull(),
             if (pinned) stringResource(R.string.table_card_description_pinned) else null,
             if (wildcard) stringResource(R.string.table_card_description_wildcard) else null,
+            if (!athlete.reviewed) stringResource(R.string.deck_card_unreviewed_description) else null,
             // The badge is what changed since the card was last opened ("+3 goals"): read it too.
             badge,
         )

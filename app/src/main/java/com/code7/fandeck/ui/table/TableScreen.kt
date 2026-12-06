@@ -526,6 +526,33 @@ fun TableScreen(
     search: (@Composable (SearchLayer) -> Unit)? = null,
     onSearchDone: () -> Unit = {},
 ) {
+    // The deck choice (task 534) lies over everything else; it is offered once a pack is downloaded.
+    var deckOpen by rememberSaveable { mutableStateOf(false) }
+    val decks by viewModel.decks.collectAsStateWithLifecycle()
+    DeckSheetHost(decks.takeIf { deckOpen }, viewModel::chooseDeck, { deckOpen = false }, modifier) {
+        TableWithSheets(
+            viewModel,
+            overlayViewModel,
+            onSearch,
+            reduceMotion,
+            search,
+            onSearchDone,
+            openDeck = { deckOpen = true }.takeIf { decks != null },
+        )
+    }
+}
+
+/** [TableScreen] under the deck sheet: the table, the card overlay, and the pin and interest sheets. */
+@Composable
+private fun TableWithSheets(
+    viewModel: TableViewModel,
+    overlayViewModel: CardOverlayViewModel,
+    onSearch: () -> Unit,
+    reduceMotion: Boolean,
+    search: (@Composable (SearchLayer) -> Unit)?,
+    onSearchDone: () -> Unit,
+    openDeck: (() -> Unit)?,
+) {
     val state by viewModel.state.collectAsStateWithLifecycle()
     val overlay by overlayViewModel.state.collectAsStateWithLifecycle()
     val spots = remember { mutableStateMapOf<String, CardSpot>() }
@@ -536,7 +563,7 @@ fun TableScreen(
     val pinRequest = rememberPinRequest(pinId, state, overlayViewModel)
     var why by rememberSaveable { mutableStateOf(false) }
     val sheet = interestSheet(state).takeIf { why }
-    InterestSheetHost(sheet, viewModel::resetInterests, { why = false }, reduceMotion, modifier) {
+    InterestSheetHost(sheet, viewModel::resetInterests, { why = false }, reduceMotion) {
         PinSheetHost(pinRequest, PinSheetActions(overlayViewModel::pin, overlayViewModel::unpin) { pinId = null }) {
             CardOverlay(
                 state = overlay,
@@ -570,7 +597,7 @@ fun TableScreen(
                     onCardHold = { id -> if (overlay == CardOverlayUiState.Closed) pinId = id },
                     onKeepSlot = viewModel::keepSlot,
                     onColumns = { viewModel.columns = it },
-                    interestActions = interestActions(viewModel) { why = true },
+                    interestActions = interestActions(viewModel, openDeck) { why = true },
                     reduceMotion = reduceMotion,
                     overlay = TableOverlayLink(inView, liftedId, drift = inView) { id, spot -> spots[id] = spot },
                 )
@@ -588,12 +615,14 @@ fun TableScreen(
 /** The banner's and the overflow's actions on [viewModel]; [why] opens the sheet. */
 private fun interestActions(
     viewModel: TableViewModel,
+    deck: (() -> Unit)?,
     why: () -> Unit,
 ) = TableInterestActions(
     why = why,
     reset = viewModel::resetInterests,
     hide = { viewModel.setBannerHidden(true) },
     show = { viewModel.setBannerHidden(false) },
+    deck = deck,
 )
 
 /** The card that is up off the table, and so drawn there as a gap; null when none is. */
@@ -645,12 +674,15 @@ private fun interestSheet(state: TableUiState): InterestSheetState? =
 /**
  * The banner's "Why these?" (also in the overflow) and the overflow's "Reset interests"; [hide]
  * puts the banner away and [show], in the overflow while it is hidden, brings it back (task 418).
+ * [deck] opens the deck choice (task 534), from the overflow and the deck note; null while there
+ * is no downloaded deck to choose.
  */
 class TableInterestActions(
     val why: () -> Unit = {},
     val reset: () -> Unit = {},
     val hide: () -> Unit = {},
     val show: () -> Unit = {},
+    val deck: (() -> Unit)? = null,
 )
 
 /** The pin sheet for athlete [id], as the table or the lifted card shows them; null for no sheet. */
@@ -764,6 +796,10 @@ private fun TableLayers(
             }
         }
         if (offline && overlay.topBar) OfflineNote(Modifier.align(Alignment.BottomStart))
+        val deckLabel = dealt?.deck
+        if (deckLabel != null && overlay.topBar) {
+            DeckNote(deckLabel, interestActions.deck ?: {}, Modifier.align(Alignment.BottomEnd))
+        }
         if (overlay.topBar) {
             val learned = dealt?.interests?.isNotEmpty() == true
             val hidden = dealt?.personalised == true && dealt.bannerHidden
@@ -1336,6 +1372,7 @@ private fun Overflow(
                     },
                 )
             }
+            actions.deck?.let { item(R.string.deck_overflow, true, it) }
             item(R.string.interest_overflow_why, menu.canReset, actions.why)
             if (menu.canShowBanner) item(R.string.interest_banner_show, true, actions.show)
             item(R.string.interest_reset, menu.canReset, actions.reset)

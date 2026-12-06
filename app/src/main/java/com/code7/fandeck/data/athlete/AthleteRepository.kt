@@ -1,6 +1,8 @@
 package com.code7.fandeck.data.athlete
 
 import com.code7.fandeck.data.content.ContentRepository
+import com.code7.fandeck.data.content.athletes
+import com.code7.fandeck.data.content.packAthlete
 import com.code7.fandeck.data.model.Athlete
 import com.code7.fandeck.data.user.AthleteCacheDao
 import com.code7.fandeck.data.user.CachedAthlete
@@ -43,7 +45,8 @@ class AthleteRepository(
 
     suspend fun athlete(id: String): Result<Athlete> =
         withContext(io) {
-            content.featured(id)?.let { return@withContext Result.success(it) }
+            // Featured packs, then extra packs (offline too); an extra-pack athlete keeps reviewed = false.
+            content.packAthlete(id)?.let { return@withContext Result.success(it) }
             val cached = attempt { cache.get(id) }.getOrNull()
             val cachedAthlete = cached?.let { decode(it) }
             if (cached != null && cachedAthlete != null && now() - cached.fetchedAt < FRESH_MS) {
@@ -69,14 +72,17 @@ class AthleteRepository(
             }
         }
 
-    /** The pack athletes whose name contains [term], ignoring case and accents. No network. */
+    /**
+     * The pack athletes, featured and extra, whose name contains [term], ignoring case and accents.
+     * No network. Reviewed athletes come first, so the featured cards lead the results.
+     */
     fun searchFeatured(term: String): List<SearchHit> {
         val wanted = fold(term.trim())
         if (wanted.isEmpty()) return emptyList()
-        return content.packs.value.values
-            .flatMap { it.athletes }
+        return content
+            .athletes()
             .filter { fold(it.name).contains(wanted) }
-            .distinctBy { it.id }
+            .sortedByDescending { it.reviewed }
             .map { SearchHit(it.id, it.name, it.description) }
     }
 

@@ -13,6 +13,9 @@ data class ContentIndex(
     val sports: List<SportConfig> = emptyList(),
     @SerialName("packs")
     val packs: List<PackRef> = emptyList(),
+    /** More packs per sport, downloaded and never bundled (DATA_FORMAT section 3, `extra_packs`). */
+    @SerialName("extra_packs")
+    val extraPacks: List<ExtraPackRef> = emptyList(),
 )
 
 @Serializable
@@ -51,6 +54,39 @@ data class PackRef(
     val path: String,
 )
 
+/** An `extra_packs` entry of the index (DATA_FORMAT section 3). */
+@Serializable
+data class ExtraPackRef(
+    @SerialName("sport")
+    val sport: String,
+    @SerialName("pack_id")
+    val packId: String,
+    @SerialName("pack_version")
+    val packVersion: Int,
+    @SerialName("count")
+    val count: Int = 0,
+    @SerialName("path")
+    val path: String,
+    @SerialName("bundled")
+    val bundled: Boolean = false,
+    @SerialName("title")
+    val title: String,
+) {
+    /**
+     * Whether the entry is safe to use: [packId] names a file in the app's own directory and [path]
+     * stays under the base URL. An entry that is not is skipped, never an error.
+     */
+    val usable: Boolean
+        get() =
+            PACK_ID.matches(packId) && PATH.matches(path) && !path.endsWith("/pack.json") &&
+                path.startsWith("$sport/") && packVersion > 0 && title.isNotBlank()
+
+    private companion object {
+        val PACK_ID = Regex("^[a-z0-9][a-z0-9-]{0,63}$")
+        val PATH = Regex("^[a-z0-9_]+/[a-z0-9][a-z0-9_-]*\\.json$")
+    }
+}
+
 @Serializable
 data class Pack(
     @SerialName("schema_version")
@@ -65,6 +101,11 @@ data class Pack(
     val licence: String? = null,
     @SerialName("athletes")
     val athletes: List<Athlete> = emptyList(),
+    /** Extra packs only (DATA_FORMAT section 4a). */
+    @SerialName("pack_id")
+    val packId: String? = null,
+    @SerialName("title")
+    val title: String? = null,
 )
 
 @Serializable
@@ -109,6 +150,11 @@ data class Athlete(
     val sources: List<String> = emptyList(),
     @SerialName("review")
     val review: Review? = null,
+    /** The team an extra pack lists the athlete for, e.g. "Argentina" (DATA_FORMAT section 5). */
+    @SerialName("team")
+    val team: String? = null,
+    @SerialName("squad_number")
+    val squadNumber: Int? = null,
 )
 
 @Serializable
