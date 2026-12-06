@@ -1,0 +1,142 @@
+{
+  "id": "Q24084667",
+  "name": "Scott McKenna",
+  "sport": "soccer",
+  "reviewed": false,
+  "description": "Scottish association football player (born 1996)",
+  "birth_date": "1996-11-12",
+  "birth_place": "Kirriemuir",
+  "countries": [
+    "Scotland"
+  ],
+  "positions": [
+    "centre-back"
+  ],
+  "height_cm": 189,
+  "intro": {
+    "text": "Scott Fraser McKenna is a Scottish professional footballer who plays as a centre-back for HNL club Dinamo Zagreb and the Scotland national team.",
+    "source_url": "https://en.wikipedia.org/wiki/Scott_McKenna",
+    "licence": "CC BY-SA 4.0"
+  },
+  "teams": [
+    {
+      "team_id": "Q793241",
+      "team_name": "Ayr United F.C.",
+      "kind": "club",
+      "loan": false,
+      "stats": {}
+    },
+    {
+      "team_id": "Q1812121",
+      "team_name": "Scotland national under-21 football team",
+      "kind": "youth",
+      "loan": false,
+      "stats": {}
+    }
+  ],
+  "awards": [],
+  "facts": [
+    {
+      "text": "McKenna joined Dinamo Zagreb in June 2025 after triggering a release clause in his Las Palmas contract.",
+      "source_url": "https://en.wikipedia.org/wiki/Scott_McKenna"
+    },
+    {
+      "text": "McKenna received his first red card for Scotland against North Macedonia on 3 October 2026.",
+      "source_url": "https://en.wikipedia.org/wiki/Scott_McKenna"
+    }
+  ],
+  "events": [
+    {
+      "date": "2016-02-06",
+      "kind": "debut",
+      "text": "McKenna made his professional debut for Aberdeen as a substitute against St Johnstone.",
+      "source_url": "https://en.wikipedia.org/wiki/Scott_McKenna"
+    },
+    {
+      "date": "2020-09-23",
+      "kind": "other",
+      "text": "McKenna moved to Nottingham Forest for an undisclosed fee reported to be £3 million.",
+      "source_url": "https://en.wikipedia.org/wiki/Scott_McKenna"
+    },
+    {
+      "date": "2024-08-08",
+      "kind": "other",
+      "text": "McKenna joined Las Palmas on a three-year contract.",
+      "source_url": "https://en.wikipedia.org/wiki/Scott_McKenna"
+    }
+  ],
+  "links": {
+    "wikipedia": "https://en.wikipedia.org/wiki/Scott_McKenna"
+  },
+  "sources": [
+    "https://www.wikidata.org/wiki/Q24084667",
+    "https://en.wikipedia.org/wiki/Scott_McKenna"
+  ],
+  "review": {
+    "status": "checked",
+    "flags": [
+      "no_photo",
+      "no_club_stats",
+      "fewer_than_3_facts",
+      "club_not_in_teams",
+      "no_national_spell"
+    ],
+    "evidence": [
+      {
+        "type": "fact",
+        "text": "Scott McKenna was born on 12 November 1996.",
+        "quote": "Scott Fraser McKenna (born 12 November 1996)",
+        "rejected": true,
+        "reason": "check: only repeats the birth date"
+      },
+      {
+        "type": "fact",
+        "text": "McKenna joined Dinamo Zagreb in June 2025 after triggering a release clause in his Las Palmas contract.",
+        "quote": "In June 2025, having triggering a release clause in his Las Palmas contract following their relegation from La Liga, McKenna joined Dinamo Zagreb in Croatia"
+      },
+      {
+        "type": "fact",
+        "text": "He won a league and cup double with Dinamo Zagreb in his first season.",
+        "quote": "winning a league and cup double in his first season",
+        "rejected": true
+      },
+      {
+        "type": "fact",
+        "text": "McKenna received his first red card for Scotland against North Macedonia on 3 October 2026.",
+        "quote": "He received his first red card in a Scotland shirt when he was dismissed for serious foul play against North Macedonia in the UEFA Nations League on 3 October 2026"
+      },
+      {
+        "type": "event",
+        "text": "McKenna made his professional debut for Aberdeen as a substitute against St Johnstone.",
+        "quote": "McKenna made his professional debut for Aberdeen as a substitute against St Johnstone on 6 February 2016"
+      },
+      {
+        "type": "event",
+        "text": "McKenna moved to Nottingham Forest for an undisclosed fee reported to be £3 million.",
+        "quote": "On 23 September 2020, McKenna moved to EFL Championship side Nottingham Forest for an undisclosed fee, confirmed by Aberdeen as a \"club-record\" amount reported to be £3 million"
+      },
+      {
+        "type": "event",
+        "text": "Nottingham Forest won promotion to the Premier League during the 2021–22 campaign.",
+        "quote": "He was voted as Forest's Player of the Season for the 2021–22 campaign, during which they won promotion to the Premier League",
+        "rejected": true
+      },
+      {
+        "type": "event",
+        "text": "McKenna joined Las Palmas on a three-year contract.",
+        "quote": "On 8 August 2024, McKenna joined Las Palmas on a three-year contract"
+      },
+      {
+        "type": "event",
+        "text": "McKenna was sent off for serious foul play against North Macedonia in the UEFA Nations League.",
+        "quote": "He received his first red card in a Scotland shirt when he was dismissed for serious foul play against North Macedonia in the UEFA Nations League on 3 October 2026",
+        "rejected": true,
+        "reason": "check: same quote as a kept fact"
+      }
+    ],
+    "drafted_by": "qwen3.6-35b-a3b (agent7)",
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
+  },
+  "team": "Scotland",
+  "squad_number": 26
+}

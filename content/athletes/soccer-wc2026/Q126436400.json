@@ -1,0 +1,150 @@
+{
+  "id": "Q126436400",
+  "name": "Gessime Yassine",
+  "sport": "soccer",
+  "reviewed": false,
+  "description": "Moroccan footballer",
+  "birth_date": "2005-11-22",
+  "birth_place": "Salon-de-Provence",
+  "countries": [
+    "Sudan"
+  ],
+  "positions": [
+    "midfielder"
+  ],
+  "height_cm": 172,
+  "intro": {
+    "text": "Gessime Ben Youssef Mustapha Yassine is a professional footballer who plays as a winger for Ligue 1 club Strasbourg. Born in France, he represents the Morocco national team.",
+    "source_url": "https://en.wikipedia.org/wiki/Gessime_Yassine",
+    "licence": "CC BY-SA 4.0"
+  },
+  "photo": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7e/Gessime_Yassine_France_v_Morocco_9_July_2026-081.jpg/960px-Gessime_Yassine_France_v_Morocco_9_July_2026-081.jpg",
+    "page_url": "https://commons.wikimedia.org/wiki/File:Gessime_Yassine_France_v_Morocco_9_July_2026-081.jpg",
+    "credit": "Bryan Berlin",
+    "licence": "CC BY-SA 4.0",
+    "licence_url": "https://creativecommons.org/licenses/by-sa/4.0"
+  },
+  "teams": [
+    {
+      "team_id": "Q797530",
+      "team_name": "FC Istres",
+      "kind": "club",
+      "start": "2022",
+      "loan": false,
+      "stats": {
+        "appearances": 2,
+        "goals": 0
+      }
+    },
+    {
+      "team_id": "Q1815297",
+      "team_name": "USL Dunkerque",
+      "kind": "club",
+      "start": "2024",
+      "end": "2026-01-17",
+      "loan": false,
+      "stats": {
+        "appearances": 48,
+        "goals": 5
+      }
+    },
+    {
+      "team_id": "Q3590714",
+      "team_name": "Morocco national under-20 association football team",
+      "kind": "youth",
+      "start": "2025",
+      "loan": false,
+      "stats": {
+        "appearances": 10,
+        "goals": 3
+      }
+    },
+    {
+      "team_id": "Q126334",
+      "team_name": "RC Strasbourg Alsace",
+      "kind": "club",
+      "start": "2026",
+      "loan": false,
+      "stats": {}
+    }
+  ],
+  "awards": [],
+  "facts": [],
+  "events": [],
+  "links": {
+    "wikipedia": "https://en.wikipedia.org/wiki/Gessime_Yassine"
+  },
+  "sources": [
+    "https://www.wikidata.org/wiki/Q126436400",
+    "https://en.wikipedia.org/wiki/Gessime_Yassine",
+    "https://commons.wikimedia.org/wiki/File:Gessime_Yassine_France_v_Morocco_9_July_2026-081.jpg"
+  ],
+  "review": {
+    "status": "checked",
+    "flags": [
+      "fewer_than_3_facts",
+      "no_facts",
+      "no_national_spell"
+    ],
+    "evidence": [
+      {
+        "type": "fact",
+        "text": "Gessime Yassine was born on 22 November 2005.",
+        "quote": "Gessime Ben Youssef Mustapha Yassine (born 22 November 2005)",
+        "rejected": true,
+        "reason": "check: only repeats the birth date"
+      },
+      {
+        "type": "fact",
+        "text": "He plays as a winger for the Ligue 1 club Strasbourg.",
+        "quote": "plays as a winger for Ligue 1 club Strasbourg",
+        "rejected": true,
+        "reason": "check: present-tense club or role claim"
+      },
+      {
+        "type": "fact",
+        "text": "Yassine is of Moroccan descent and was born in France.",
+        "quote": "Born in France, Yassine is of Moroccan descent.",
+        "rejected": true,
+        "reason": "check: only repeats the birth date"
+      },
+      {
+        "type": "fact",
+        "text": "He won the FIFA U-20 World Cup with Morocco U20 in 2025.",
+        "quote": "FIFA U-20 World Cup: 2025",
+        "rejected": true
+      },
+      {
+        "type": "event",
+        "text": "Yassine signed for Ligue 2 club Dunkerque.",
+        "quote": "Yassine signed for Ligue 2 club Dunkerque in January 2024.",
+        "rejected": true,
+        "reason": "check: transfer that repeats a team spell"
+      },
+      {
+        "type": "event",
+        "text": "He was elected Ligue 2 young player of the month.",
+        "quote": "He was elected Ligue 2 young player of the month in February",
+        "rejected": true
+      },
+      {
+        "type": "event",
+        "text": "Yassine signed a contract with Strasbourg.",
+        "quote": "On 17 January 2026, Yassine signed a four-and-a-half-year contract with Strasbourg.",
+        "rejected": true,
+        "reason": "check: transfer that repeats a team spell"
+      },
+      {
+        "type": "event",
+        "text": "He became the youngest Moroccan player to score at the FIFA World Cup.",
+        "quote": "becoming the youngest Moroccan player ever to score at the FIFA World Cup, at 20 years and 214 days.",
+        "rejected": true
+      }
+    ],
+    "drafted_by": "qwen3.6-35b-a3b (agent7)",
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
+  },
+  "team": "Morocco",
+  "squad_number": 16
+}

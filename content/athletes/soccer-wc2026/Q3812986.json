@@ -1,0 +1,140 @@
+{
+  "id": "Q3812986",
+  "name": "Karim Boudiaf",
+  "sport": "soccer",
+  "reviewed": false,
+  "description": "Qatari footballer",
+  "birth_date": "1990-09-16",
+  "birth_place": "Rueil-Malmaison",
+  "countries": [
+    "Qatar"
+  ],
+  "positions": [
+    "defender"
+  ],
+  "height_cm": 187,
+  "intro": {
+    "text": "Karim Boudiaf is a professional footballer who plays for Al-Duhail in the Qatar Stars League. He can play as a central defender and as a defensive midfielder. Born in France, he represents the Qatar national team.",
+    "source_url": "https://en.wikipedia.org/wiki/Karim_Boudiaf",
+    "licence": "CC BY-SA 4.0"
+  },
+  "photo": {
+    "url": "https://upload.wikimedia.org/wikipedia/commons/c/c8/Karim_Boudiaf_WC2022.jpg",
+    "page_url": "https://commons.wikimedia.org/wiki/File:Karim_Boudiaf_WC2022.jpg",
+    "credit": "حسین ظهروند",
+    "licence": "CC BY 4.0",
+    "licence_url": "https://creativecommons.org/licenses/by/4.0"
+  },
+  "teams": [
+    {
+      "team_id": "Q1056948",
+      "team_name": "Al-Duhail SC",
+      "kind": "club",
+      "start": "2010",
+      "loan": false,
+      "stats": {
+        "appearances": 204,
+        "goals": 15
+      }
+    },
+    {
+      "team_id": "Q232731",
+      "team_name": "Qatar men's national football team",
+      "kind": "national",
+      "start": "2013",
+      "loan": false,
+      "stats": {
+        "appearances": 124,
+        "goals": 6
+      }
+    }
+  ],
+  "awards": [],
+  "facts": [
+    {
+      "text": "Boudiaf acquired Qatari nationality and represents the Qatar national team.",
+      "source_url": "https://en.wikipedia.org/wiki/Karim_Boudiaf"
+    },
+    {
+      "text": "Boudiaf was named to the Qatar Stars League Team of the Year for the 2017–18 season.",
+      "source_url": "https://en.wikipedia.org/wiki/Karim_Boudiaf"
+    }
+  ],
+  "events": [
+    {
+      "date": "2010-09-05",
+      "kind": "debut",
+      "text": "Boudiaf started for Lekhwiya in the final of the 2010 Sheikh Jassem Cup against Al-Arabi Sports Club.",
+      "source_url": "https://en.wikipedia.org/wiki/Karim_Boudiaf"
+    }
+  ],
+  "links": {
+    "wikipedia": "https://en.wikipedia.org/wiki/Karim_Boudiaf"
+  },
+  "sources": [
+    "https://www.wikidata.org/wiki/Q3812986",
+    "https://en.wikipedia.org/wiki/Karim_Boudiaf",
+    "https://commons.wikimedia.org/wiki/File:Karim_Boudiaf_WC2022.jpg"
+  ],
+  "review": {
+    "status": "checked",
+    "flags": [
+      "fewer_than_3_facts",
+      "position_differs_from_list"
+    ],
+    "evidence": [
+      {
+        "type": "fact",
+        "text": "Karim Boudiaf was born on 16 September 1990.",
+        "quote": "born 16 September 1990",
+        "rejected": true,
+        "reason": "check: only repeats the birth date"
+      },
+      {
+        "type": "fact",
+        "text": "He plays as a central defender and as a defensive midfielder.",
+        "quote": "He can play as a central defender and as a defensive midfielder.",
+        "rejected": true,
+        "reason": "check: present-tense club or role claim"
+      },
+      {
+        "type": "fact",
+        "text": "Boudiaf acquired Qatari nationality and represents the Qatar national team.",
+        "quote": "Boudiaf acquired Qatari nationality and was called up to the Qatar national team on 13 November 2013."
+      },
+      {
+        "type": "fact",
+        "text": "He won the AFC Asian Cup with Qatar in 2019.",
+        "quote": "AFC Asian Cup: 2019",
+        "rejected": true
+      },
+      {
+        "type": "fact",
+        "text": "Boudiaf was named to the Qatar Stars League Team of the Year for the 2017–18 season.",
+        "quote": "Qatar Stars League Team of the Year: 2017–18"
+      },
+      {
+        "type": "event",
+        "text": "Boudiaf started for Lekhwiya in the final of the 2010 Sheikh Jassem Cup against Al-Arabi Sports Club.",
+        "quote": "On 5 September 2010, Boudiaf started for Lekhwiya in the final of the 2010 Sheikh Jassem Cup against Al-Arabi Sports Club."
+      },
+      {
+        "type": "event",
+        "text": "Boudiaf was called up to the Qatar national team.",
+        "quote": "Boudiaf acquired Qatari nationality and was called up to the Qatar national team on 13 November 2013.",
+        "rejected": true,
+        "reason": "check: same quote as a kept fact"
+      },
+      {
+        "type": "event",
+        "text": "He made his official debut for the Qatar national team in a 1–0 win against Palestine during the 2014 WAFF Championship.",
+        "quote": "He made his official debut for the team on 25 December in the 2014 WAFF Championship in a 1–0 win against Palestine.",
+        "rejected": true
+      }
+    ],
+    "drafted_by": "qwen3.6-35b-a3b (agent07)",
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
+  },
+  "team": "Qatar",
+  "squad_number": 12
+}

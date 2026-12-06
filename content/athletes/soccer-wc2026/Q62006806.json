@@ -1,0 +1,135 @@
+{
+  "id": "Q62006806",
+  "name": "Callan Elliot",
+  "sport": "soccer",
+  "reviewed": false,
+  "description": "New Zealand association football player",
+  "birth_date": "1999-07-07",
+  "birth_place": "Dumfries",
+  "countries": [
+    "New Zealand"
+  ],
+  "positions": [
+    "midfielder"
+  ],
+  "height_cm": 175,
+  "intro": {
+    "text": "Callan Rennie Elliot is a New Zealand professional footballer who plays as a right back for A-League club Auckland FC and the New Zealand national team.",
+    "source_url": "https://en.wikipedia.org/wiki/Callan_Elliot",
+    "licence": "CC BY-SA 4.0"
+  },
+  "photo": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a5/Callan_Elliot.jpg/960px-Callan_Elliot.jpg",
+    "page_url": "https://commons.wikimedia.org/wiki/File:Callan_Elliot.jpg",
+    "credit": "JaumeBG",
+    "licence": "CC BY-SA 4.0",
+    "licence_url": "https://creativecommons.org/licenses/by-sa/4.0"
+  },
+  "teams": [
+    {
+      "team_id": "Q815890",
+      "team_name": "Wellington Phoenix FC",
+      "kind": "club",
+      "loan": false,
+      "stats": {}
+    }
+  ],
+  "awards": [],
+  "facts": [
+    {
+      "text": "Elliot made his senior debut for Tasman United on 15 January 2017.",
+      "source_url": "https://en.wikipedia.org/wiki/Callan_Elliot"
+    }
+  ],
+  "events": [
+    {
+      "date": "2024-07-02",
+      "kind": "other",
+      "text": "Auckland FC announced the signing of Elliot for their inaugural A-League Men's season.",
+      "source_url": "https://en.wikipedia.org/wiki/Callan_Elliot"
+    },
+    {
+      "date": "2026-05-14",
+      "kind": "milestone",
+      "text": "Elliot was named in the 26-man New Zealand squad for the 2026 FIFA World Cup.",
+      "source_url": "https://en.wikipedia.org/wiki/Callan_Elliot"
+    }
+  ],
+  "links": {
+    "wikipedia": "https://en.wikipedia.org/wiki/Callan_Elliot"
+  },
+  "sources": [
+    "https://www.wikidata.org/wiki/Q62006806",
+    "https://en.wikipedia.org/wiki/Callan_Elliot",
+    "https://commons.wikimedia.org/wiki/File:Callan_Elliot.jpg"
+  ],
+  "review": {
+    "status": "checked",
+    "flags": [
+      "no_club_stats",
+      "fewer_than_3_facts",
+      "position_differs_from_list",
+      "club_not_in_teams",
+      "no_national_spell"
+    ],
+    "evidence": [
+      {
+        "type": "fact",
+        "text": "Callan Elliot was born on 7 July 1999.",
+        "quote": "Callan Rennie Elliot (born 7 July 1999)",
+        "rejected": true,
+        "reason": "check: only repeats the birth date"
+      },
+      {
+        "type": "fact",
+        "text": "Elliot made his senior debut for Tasman United on 15 January 2017.",
+        "quote": "making his senior debut as a substitute against New Zealand Football Championship leaders Auckland City on 15 January 2017"
+      },
+      {
+        "type": "fact",
+        "text": "Elliot won the A-League Men Championship with Auckland FC in 2026.",
+        "quote": "A-League Men Championship: 2026",
+        "rejected": true
+      },
+      {
+        "type": "fact",
+        "text": "Elliot made 20 appearances for Auckland FC during the 2024–25 season.",
+        "quote": "Elliot made 20 appearances during the 2024–25 season",
+        "rejected": true
+      },
+      {
+        "type": "event",
+        "text": "Elliot made his senior debut for Tasman United as a substitute against Auckland City.",
+        "quote": "making his senior debut as a substitute against New Zealand Football Championship leaders Auckland City on 15 January 2017",
+        "rejected": true,
+        "reason": "check: same quote as a kept fact"
+      },
+      {
+        "type": "event",
+        "text": "Elliot made his A-League debut for Wellington Phoenix as a substitute in an 8–2 win over Central Coast Mariners.",
+        "quote": "made his debut as a substitute in an 8–2 win over Central Coast Mariners on 10 March 2019",
+        "rejected": true
+      },
+      {
+        "type": "event",
+        "text": "Elliot made his international debut for New Zealand in a scoreless draw against China.",
+        "quote": "Elliot made his debut on 23 March 2023 in the first match of the series, a scoreless draw",
+        "rejected": true
+      },
+      {
+        "type": "event",
+        "text": "Auckland FC announced the signing of Elliot for their inaugural A-League Men's season.",
+        "quote": "On 2 July 2024, Auckland FC announced the signing of Elliot for their inaugural A-League Men's season"
+      },
+      {
+        "type": "event",
+        "text": "Elliot was named in the 26-man New Zealand squad for the 2026 FIFA World Cup.",
+        "quote": "On 14 May 2026, Elliot was named in the 26-man New Zealand squad for the 2026 FIFA World Cup"
+      }
+    ],
+    "drafted_by": "qwen3.6-35b-a3b (agent07)",
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
+  },
+  "team": "New Zealand",
+  "squad_number": 24
+}

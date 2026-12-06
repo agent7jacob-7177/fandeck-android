@@ -1,0 +1,111 @@
+{
+  "id": "Q61983513",
+  "name": "Ahmed Al-Ganehi",
+  "sport": "soccer",
+  "reviewed": false,
+  "description": "Qatari footballer",
+  "birth_date": "2000-09-22",
+  "birth_place": "Doha",
+  "countries": [
+    "Qatar"
+  ],
+  "positions": [
+    "full-back"
+  ],
+  "height_cm": 178,
+  "intro": {
+    "text": "Ahmed Mohammed Al-Ganehi is a Qatari professional footballer who plays as a winger for Qatar Stars League club Al-Rayyan and the Qatar national team.",
+    "source_url": "https://en.wikipedia.org/wiki/Ahmed_Al-Ganehi",
+    "licence": "CC BY-SA 4.0"
+  },
+  "teams": [
+    {
+      "team_id": "Q428211",
+      "team_name": "Al-Gharafa SC",
+      "kind": "club",
+      "start": "2018",
+      "loan": false,
+      "stats": {
+        "appearances": 88,
+        "goals": 14
+      }
+    },
+    {
+      "team_id": "Q232731",
+      "team_name": "Qatar men's national football team",
+      "kind": "national",
+      "start": "2023",
+      "loan": false,
+      "stats": {
+        "appearances": 14,
+        "goals": 1
+      }
+    }
+  ],
+  "awards": [],
+  "facts": [
+    {
+      "text": "He is a product of the Aspire Academy's youth system.",
+      "source_url": "https://en.wikipedia.org/wiki/Ahmed_Al-Ganehi"
+    }
+  ],
+  "events": [
+    {
+      "date": "2019-02-23",
+      "kind": "debut",
+      "text": "Ahmed Al-Ganehi made his professional debut for Al-Gharafa against Al-Duhail in the Pro League.",
+      "source_url": "https://en.wikipedia.org/wiki/Ahmed_Al-Ganehi"
+    }
+  ],
+  "links": {
+    "wikipedia": "https://en.wikipedia.org/wiki/Ahmed_Al-Ganehi",
+    "instagram": "_a.j10"
+  },
+  "sources": [
+    "https://www.wikidata.org/wiki/Q61983513",
+    "https://en.wikipedia.org/wiki/Ahmed_Al-Ganehi"
+  ],
+  "review": {
+    "status": "checked",
+    "flags": [
+      "no_photo",
+      "fewer_than_3_facts",
+      "position_differs_from_list"
+    ],
+    "evidence": [
+      {
+        "type": "fact",
+        "text": "Ahmed Al-Ganehi was born on 22 September 2000.",
+        "quote": "(born 22 September 2000)",
+        "rejected": true,
+        "reason": "check: only repeats the birth date"
+      },
+      {
+        "type": "fact",
+        "text": "He is a product of the Aspire Academy's youth system.",
+        "quote": "is a product of the Aspire Academy's youth system."
+      },
+      {
+        "type": "fact",
+        "text": "Al-Ganehi won the Amir of Qatar Cup with Al-Gharafa in the 2024–25 and 2025–26 seasons.",
+        "quote": "Amir of Qatar Cup: 2024–25, 2025–26",
+        "rejected": true
+      },
+      {
+        "type": "fact",
+        "text": "He was part of the Qatar squad that won the 2023 AFC Asian Cup.",
+        "quote": "AFC Asian Cup: 2023",
+        "rejected": true
+      },
+      {
+        "type": "event",
+        "text": "Ahmed Al-Ganehi made his professional debut for Al-Gharafa against Al-Duhail in the Pro League.",
+        "quote": "On 23 February 2019, Al Ganehi made his professional debut for Al-Gharafa against Al-Duhail in the Pro League"
+      }
+    ],
+    "drafted_by": "qwen3.6-35b-a3b (agent7)",
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
+  },
+  "team": "Qatar",
+  "squad_number": 17
+}

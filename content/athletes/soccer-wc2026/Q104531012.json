@@ -1,0 +1,139 @@
+{
+  "id": "Q104531012",
+  "name": "Jeremy Antonisse",
+  "sport": "soccer",
+  "reviewed": false,
+  "description": "Dutch-Curaçaoan footballer (born 2002)",
+  "birth_date": "2002-03-29",
+  "birth_place": "Rosmalen",
+  "countries": [
+    "Curaçao"
+  ],
+  "positions": [
+    "midfielder"
+  ],
+  "height_cm": 184,
+  "intro": {
+    "text": "Jeremy Cornelis Jacobus Antonisse is a professional footballer who plays as a left winger for Greek Super League club A.E. Kifisia. Born in the Netherlands, he plays for the Curaçao national team.",
+    "source_url": "https://en.wikipedia.org/wiki/Jeremy_Antonisse",
+    "licence": "CC BY-SA 4.0"
+  },
+  "teams": [
+    {
+      "team_id": "Q729640",
+      "team_name": "Curaçao men's national football team",
+      "kind": "national",
+      "start": "2021-03-25",
+      "loan": false,
+      "stats": {
+        "appearances": 26,
+        "goals": 4
+      }
+    }
+  ],
+  "awards": [],
+  "facts": [
+    {
+      "text": "He joined FC Emmen on loan from PSV on 31 January 2023.",
+      "source_url": "https://en.wikipedia.org/wiki/Jeremy_Antonisse"
+    },
+    {
+      "text": "Antonisse made his professional debut for Jong PSV on 30 November 2020.",
+      "source_url": "https://en.wikipedia.org/wiki/Jeremy_Antonisse"
+    },
+    {
+      "text": "He made his senior debut for PSV on 26 January 2021.",
+      "source_url": "https://en.wikipedia.org/wiki/Jeremy_Antonisse"
+    }
+  ],
+  "events": [
+    {
+      "date": "2023-09-01",
+      "kind": "other",
+      "text": "Antonisse signed a four-year contract with Moreirense.",
+      "source_url": "https://en.wikipedia.org/wiki/Jeremy_Antonisse"
+    }
+  ],
+  "links": {
+    "wikipedia": "https://en.wikipedia.org/wiki/Jeremy_Antonisse"
+  },
+  "sources": [
+    "https://www.wikidata.org/wiki/Q104531012",
+    "https://en.wikipedia.org/wiki/Jeremy_Antonisse"
+  ],
+  "review": {
+    "status": "checked",
+    "flags": [
+      "no_photo",
+      "no_club_stats",
+      "position_differs_from_list",
+      "club_not_in_teams"
+    ],
+    "evidence": [
+      {
+        "type": "fact",
+        "text": "Jeremy Antonisse was born on 29 March 2002.",
+        "quote": "Jeremy Cornelis Jacobus Antonisse (born 29 March 2002)",
+        "rejected": true,
+        "reason": "check: only repeats the birth date"
+      },
+      {
+        "type": "fact",
+        "text": "Antonisse signed his first professional contract with PSV in August 2019.",
+        "quote": "Antonisse signed his first professional contract with the club in August 2019.",
+        "rejected": true
+      },
+      {
+        "type": "fact",
+        "text": "He joined FC Emmen on loan from PSV on 31 January 2023.",
+        "quote": "On 31 January 2023, he joined FC Emmen on a loan deal until the end of the season."
+      },
+      {
+        "type": "fact",
+        "text": "Antonisse made his professional debut for Jong PSV on 30 November 2020.",
+        "quote": "On 30 November 2020, Antonisse made his professional debut for Jong PSV in a 1–0 league defeat to SC Cambuur."
+      },
+      {
+        "type": "fact",
+        "text": "He made his senior debut for PSV on 26 January 2021.",
+        "quote": "He made his senior debut for PSV on 26 January 2021 in a 2–0 league win against FC Emmen."
+      },
+      {
+        "type": "event",
+        "text": "Antonisse signed his first professional contract with PSV.",
+        "quote": "Antonisse signed his first professional contract with the club in August 2019.",
+        "rejected": true
+      },
+      {
+        "type": "event",
+        "text": "Antonisse made his professional debut for Jong PSV.",
+        "quote": "On 30 November 2020, Antonisse made his professional debut for Jong PSV in a 1–0 league defeat to SC Cambuur.",
+        "rejected": true,
+        "reason": "check: same quote as a kept fact"
+      },
+      {
+        "type": "event",
+        "text": "Antonisse made his senior debut for PSV.",
+        "quote": "He made his senior debut for PSV on 26 January 2021 in a 2–0 league win against FC Emmen.",
+        "rejected": true,
+        "reason": "check: same quote as a kept fact"
+      },
+      {
+        "type": "event",
+        "text": "Antonisse joined FC Emmen on loan.",
+        "quote": "On 31 January 2023, he joined FC Emmen on a loan deal until the end of the season.",
+        "rejected": true,
+        "reason": "check: same quote as a kept fact"
+      },
+      {
+        "type": "event",
+        "text": "Antonisse signed a four-year contract with Moreirense.",
+        "quote": "On 1 September 2023, Primeira Liga club Moreirense announced the signing of Antonisse on a four-year contract."
+      }
+    ],
+    "drafted_by": "qwen3.6-35b-a3b (agent07)",
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
+  },
+  "team": "Curaçao",
+  "squad_number": 11
+}

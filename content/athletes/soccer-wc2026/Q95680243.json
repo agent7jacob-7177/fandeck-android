@@ -1,0 +1,167 @@
+{
+  "id": "Q95680243",
+  "name": "Salah Zakaria",
+  "sport": "soccer",
+  "reviewed": false,
+  "description": "Qatari footballer",
+  "birth_date": "1999-04-24",
+  "birth_place": "Qatar",
+  "countries": [
+    "Qatar"
+  ],
+  "positions": [
+    "goalkeeper"
+  ],
+  "height_cm": 185,
+  "intro": {
+    "text": "Salah Zakaria Hassan is a Qatari professional footballer who plays as a goalkeeper for Al-Duhail and the Qatar national team.",
+    "source_url": "https://en.wikipedia.org/wiki/Salah_Zakaria",
+    "licence": "CC BY-SA 4.0"
+  },
+  "photo": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f9/Salah_Zakaria_Canada_v_Qatar_18_June_2026-075_%28cropped%29.jpg/960px-Salah_Zakaria_Canada_v_Qatar_18_June_2026-075_%28cropped%29.jpg",
+    "page_url": "https://commons.wikimedia.org/wiki/File:Salah_Zakaria_Canada_v_Qatar_18_June_2026-075_(cropped).jpg",
+    "credit": "Bryan Berlin",
+    "licence": "CC BY-SA 4.0",
+    "licence_url": "https://creativecommons.org/licenses/by-sa/4.0"
+  },
+  "teams": [
+    {
+      "team_id": "Q284281",
+      "team_name": "Al-Wakrah Sports Club",
+      "kind": "club",
+      "start": "2019",
+      "end": "2021",
+      "loan": false,
+      "stats": {
+        "appearances": 0,
+        "goals": 0
+      }
+    },
+    {
+      "team_id": "Q428211",
+      "team_name": "Al-Gharafa SC",
+      "kind": "club",
+      "start": "2019",
+      "end": "2021",
+      "loan": true,
+      "stats": {
+        "appearances": 7,
+        "goals": 0
+      }
+    },
+    {
+      "team_id": "Q1056948",
+      "team_name": "Al-Duhail SC",
+      "kind": "club",
+      "start": "2021",
+      "loan": false,
+      "stats": {
+        "appearances": 25,
+        "goals": 0
+      }
+    },
+    {
+      "team_id": "Q232731",
+      "team_name": "Qatar men's national football team",
+      "kind": "national",
+      "start": "2022",
+      "loan": false,
+      "stats": {
+        "appearances": 8,
+        "goals": 0
+      }
+    }
+  ],
+  "awards": [],
+  "facts": [
+    {
+      "text": "Zakaria began his professional career with Al-Gharafa in 2019.",
+      "source_url": "https://en.wikipedia.org/wiki/Salah_Zakaria"
+    }
+  ],
+  "events": [
+    {
+      "date": "2022-08",
+      "kind": "debut",
+      "text": "Zakaria made his first appearance for the Qatar national team against Jamaica.",
+      "source_url": "https://en.wikipedia.org/wiki/Salah_Zakaria"
+    }
+  ],
+  "links": {
+    "wikipedia": "https://en.wikipedia.org/wiki/Salah_Zakaria"
+  },
+  "sources": [
+    "https://www.wikidata.org/wiki/Q95680243",
+    "https://en.wikipedia.org/wiki/Salah_Zakaria",
+    "https://commons.wikimedia.org/wiki/File:Salah_Zakaria_Canada_v_Qatar_18_June_2026-075_(cropped).jpg"
+  ],
+  "review": {
+    "status": "checked",
+    "flags": [
+      "fewer_than_3_facts"
+    ],
+    "evidence": [
+      {
+        "type": "fact",
+        "text": "Salah Zakaria Hassan was born on 24 April 1999.",
+        "quote": "Salah Zakaria Hassan (born 24 April 1999)",
+        "rejected": true,
+        "reason": "check: only repeats the birth date"
+      },
+      {
+        "type": "fact",
+        "text": "Salah Zakaria plays as a goalkeeper.",
+        "quote": "plays as a goalkeeper",
+        "rejected": true,
+        "reason": "check: present-tense club or role claim"
+      },
+      {
+        "type": "fact",
+        "text": "Zakaria began his professional career with Al-Gharafa in 2019.",
+        "quote": "Zakaria began his professional career with Al-Gharafa in 2019."
+      },
+      {
+        "type": "fact",
+        "text": "Zakaria won the AFC Asian Cup with Qatar in 2023.",
+        "quote": "AFC Asian Cup: 2023",
+        "rejected": true
+      },
+      {
+        "type": "event",
+        "text": "Zakaria began his professional career with Al-Gharafa.",
+        "quote": "Zakaria began his professional career with Al-Gharafa in 2019.",
+        "rejected": true,
+        "reason": "check: same quote as a kept fact"
+      },
+      {
+        "type": "event",
+        "text": "Zakaria joined Al-Duhail.",
+        "quote": "In January 2021 he joined Al-Duhail.",
+        "rejected": true,
+        "reason": "check: transfer that repeats a team spell"
+      },
+      {
+        "type": "event",
+        "text": "Zakaria made his first appearance for the Qatar national team against Jamaica.",
+        "quote": "In August 2022, Zakaria made his first appearance for the Qatar national team against Jamaica."
+      },
+      {
+        "type": "event",
+        "text": "Zakaria won the Emir of Qatar Cup with Al-Duhail SC.",
+        "quote": "Emir of Qatar Cup: 2022",
+        "rejected": true
+      },
+      {
+        "type": "event",
+        "text": "Zakaria won the AFC Asian Cup with Qatar.",
+        "quote": "AFC Asian Cup: 2023",
+        "rejected": true
+      }
+    ],
+    "drafted_by": "qwen3.6-35b-a3b (agent07)",
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
+  },
+  "team": "Qatar",
+  "squad_number": 21
+}

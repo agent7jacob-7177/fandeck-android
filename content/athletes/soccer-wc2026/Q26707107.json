@@ -1,0 +1,125 @@
+{
+  "id": "Q26707107",
+  "name": "Carlos Acevedo",
+  "sport": "soccer",
+  "reviewed": false,
+  "description": "Mexican association football player (b. 1996)",
+  "birth_date": "1996-04-19",
+  "birth_place": "Torreón",
+  "countries": [
+    "Mexico"
+  ],
+  "positions": [
+    "goalkeeper"
+  ],
+  "height_cm": 182,
+  "intro": {
+    "text": "Carlos Acevedo López is a Mexican professional footballer who plays as a goalkeeper for Liga MX club Santos Laguna, which he captains, and the Mexico national team.",
+    "source_url": "https://en.wikipedia.org/wiki/Carlos_Acevedo",
+    "licence": "CC BY-SA 4.0"
+  },
+  "photo": {
+    "url": "https://upload.wikimedia.org/wikipedia/commons/3/31/Carlos_Acevedo.png",
+    "page_url": "https://commons.wikimedia.org/wiki/File:Carlos_Acevedo.png",
+    "credit": "Selección Nacional de México",
+    "licence": "CC BY 3.0",
+    "licence_url": "https://creativecommons.org/licenses/by/3.0"
+  },
+  "teams": [
+    {
+      "team_id": "Q745246",
+      "team_name": "Santos Laguna",
+      "kind": "club",
+      "loan": false,
+      "stats": {}
+    }
+  ],
+  "awards": [],
+  "facts": [
+    {
+      "text": "He was named in Javier Aguirre's squad for the 2026 FIFA World Cup.",
+      "source_url": "https://en.wikipedia.org/wiki/Carlos_Acevedo"
+    }
+  ],
+  "events": [
+    {
+      "date": "2016-08-20",
+      "kind": "debut",
+      "text": "Acevedo made his Liga MX debut for Santos Laguna against Cruz Azul.",
+      "source_url": "https://en.wikipedia.org/wiki/Carlos_Acevedo"
+    },
+    {
+      "date": "2022-09-10",
+      "kind": "milestone",
+      "text": "Acevedo scored a header in the 99th minute to help Santos secure a draw against Querétaro.",
+      "source_url": "https://en.wikipedia.org/wiki/Carlos_Acevedo"
+    },
+    {
+      "date": "2024-06",
+      "kind": "other",
+      "text": "He was called up to the 2024 Copa America squad following an injury to Luis Malagón.",
+      "source_url": "https://en.wikipedia.org/wiki/Carlos_Acevedo"
+    }
+  ],
+  "links": {
+    "wikipedia": "https://en.wikipedia.org/wiki/Carlos_Acevedo"
+  },
+  "sources": [
+    "https://www.wikidata.org/wiki/Q26707107",
+    "https://en.wikipedia.org/wiki/Carlos_Acevedo",
+    "https://commons.wikimedia.org/wiki/File:Carlos_Acevedo.png"
+  ],
+  "review": {
+    "status": "checked",
+    "flags": [
+      "no_club_stats",
+      "fewer_than_3_facts",
+      "no_national_spell"
+    ],
+    "evidence": [
+      {
+        "type": "fact",
+        "text": "Carlos Acevedo is a Mexican professional footballer who plays as a goalkeeper.",
+        "quote": "Carlos Acevedo López (born 19 April 1996) is a Mexican professional footballer who plays as a goalkeeper",
+        "rejected": true,
+        "reason": "check: present-tense club or role claim"
+      },
+      {
+        "type": "fact",
+        "text": "He won the Liga MX title during the Clausura 2018 season with Santos Laguna.",
+        "quote": "Liga MX: Clausura 2018",
+        "rejected": true
+      },
+      {
+        "type": "fact",
+        "text": "He was named in Javier Aguirre's squad for the 2026 FIFA World Cup.",
+        "quote": "Acevedo was named in Javier Aguirre's 26-man squad for the 2026 FIFA World Cup"
+      },
+      {
+        "type": "event",
+        "text": "Acevedo made his Liga MX debut for Santos Laguna against Cruz Azul.",
+        "quote": "Acevedo made his Liga MX debut with Santos Laguna on 20 August 2016 in a match against Cruz Azul"
+      },
+      {
+        "type": "event",
+        "text": "He made his senior international debut for Mexico in a friendly against Chile.",
+        "quote": "made his debut on 8 December 2021, in a friendly match against Chile",
+        "rejected": true
+      },
+      {
+        "type": "event",
+        "text": "Acevedo scored a header in the 99th minute to help Santos secure a draw against Querétaro.",
+        "quote": "On 10 September 2022, Acevedo scored a header against Querétaro during the 99th minute of the match"
+      },
+      {
+        "type": "event",
+        "text": "He was called up to the 2024 Copa America squad following an injury to Luis Malagón.",
+        "quote": "In June 2024, Acevedo was called up by Jaime Lozano to the 2024 Copa America following the injury of the starting goalkeeper Luis Malagón"
+      }
+    ],
+    "drafted_by": "qwen3.6-35b-a3b (agent07)",
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
+  },
+  "team": "Mexico",
+  "squad_number": 12
+}

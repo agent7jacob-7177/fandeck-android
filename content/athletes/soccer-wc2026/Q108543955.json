@@ -1,0 +1,160 @@
+{
+  "id": "Q108543955",
+  "name": "José Córdoba",
+  "sport": "soccer",
+  "reviewed": false,
+  "description": "Panamanian footballer",
+  "birth_date": "2001-06-03",
+  "birth_place": "Panama City",
+  "countries": [
+    "Panama"
+  ],
+  "positions": [
+    "defender"
+  ],
+  "height_cm": 187,
+  "intro": {
+    "text": "José Ángel Córdoba Chambers is a Panamanian professional footballer who plays as a defender for EFL Championship club Norwich City and the Panama national team.",
+    "source_url": "https://en.wikipedia.org/wiki/Jos%C3%A9_C%C3%B3rdoba",
+    "licence": "CC BY-SA 4.0"
+  },
+  "photo": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5b/Jose_Cordoba_England_v_Panama_27_June_26-185.jpg/960px-Jose_Cordoba_England_v_Panama_27_June_26-185.jpg",
+    "page_url": "https://commons.wikimedia.org/wiki/File:Jose_Cordoba_England_v_Panama_27_June_26-185.jpg",
+    "credit": "Bryan Berlin",
+    "licence": "CC BY-SA 4.0",
+    "licence_url": "https://creativecommons.org/licenses/by-sa/4.0"
+  },
+  "teams": [
+    {
+      "team_id": "Q2979808",
+      "team_name": "Club Atlético Independiente de La Chorrera",
+      "kind": "club",
+      "loan": false,
+      "stats": {}
+    },
+    {
+      "team_id": "Q108865196",
+      "team_name": "RC Celta de Vigo Cantera",
+      "kind": "club",
+      "loan": false,
+      "stats": {}
+    },
+    {
+      "team_id": "Q16837310",
+      "team_name": "OFC Etar Veliko Tarnovo",
+      "kind": "club",
+      "loan": false,
+      "stats": {}
+    },
+    {
+      "team_id": "Q144190",
+      "team_name": "PFC Levski Sofia",
+      "kind": "club",
+      "loan": false,
+      "stats": {}
+    }
+  ],
+  "awards": [],
+  "facts": [
+    {
+      "text": "He was awarded Bulgarian First League Best Defender in 2023.",
+      "source_url": "https://en.wikipedia.org/wiki/Jos%C3%A9_C%C3%B3rdoba"
+    },
+    {
+      "text": "Córdoba signed a permanent deal with Levski Sofia on 5 April 2022, effective from 1 July 2022.",
+      "source_url": "https://en.wikipedia.org/wiki/Jos%C3%A9_C%C3%B3rdoba"
+    }
+  ],
+  "events": [
+    {
+      "date": "2024-06-05",
+      "kind": "other",
+      "text": "Córdoba transferred to Norwich City.",
+      "source_url": "https://en.wikipedia.org/wiki/Jos%C3%A9_C%C3%B3rdoba"
+    },
+    {
+      "date": "2022-03",
+      "kind": "other",
+      "text": "Córdoba received his first call-up for the Panama national team.",
+      "source_url": "https://en.wikipedia.org/wiki/Jos%C3%A9_C%C3%B3rdoba"
+    }
+  ],
+  "links": {
+    "wikipedia": "https://en.wikipedia.org/wiki/Jos%C3%A9_C%C3%B3rdoba"
+  },
+  "sources": [
+    "https://www.wikidata.org/wiki/Q108543955",
+    "https://en.wikipedia.org/wiki/Jos%C3%A9_C%C3%B3rdoba",
+    "https://commons.wikimedia.org/wiki/File:Jose_Cordoba_England_v_Panama_27_June_26-185.jpg"
+  ],
+  "review": {
+    "status": "checked",
+    "flags": [
+      "no_club_stats",
+      "fewer_than_3_facts",
+      "club_not_in_teams",
+      "no_national_spell",
+      "position_from_list"
+    ],
+    "evidence": [
+      {
+        "type": "fact",
+        "text": "José Córdoba was born on 3 June 2001.",
+        "quote": "José Ángel Córdoba Chambers (born 3 June 2001)",
+        "rejected": true,
+        "reason": "check: only repeats the birth date"
+      },
+      {
+        "type": "fact",
+        "text": "Córdoba won the Liga Panameña de Fútbol Clausura with Independiente in the 2018–19 season.",
+        "quote": "Liga Panameña de Fútbol Clausura: 2018–19",
+        "rejected": true
+      },
+      {
+        "type": "fact",
+        "text": "He was awarded Bulgarian First League Best Defender in 2023.",
+        "quote": "Bulgarian First League Best Defender: 2023"
+      },
+      {
+        "type": "fact",
+        "text": "Córdoba signed a permanent deal with Levski Sofia on 5 April 2022, effective from 1 July 2022.",
+        "quote": "On 5 April 2022, he signed with Levski on a permanent deal until 2025, coming into effect on 1 July 2022."
+      },
+      {
+        "type": "event",
+        "text": "Córdoba transferred to Norwich City.",
+        "quote": "On 5 June 2024, Córdoba transferred to EFL Championship club Norwich City."
+      },
+      {
+        "type": "event",
+        "text": "Córdoba signed a permanent contract with Levski Sofia.",
+        "quote": "On 5 April 2022, he signed with Levski on a permanent deal until 2025, coming into effect on 1 July 2022.",
+        "rejected": true,
+        "reason": "check: same quote as a kept fact"
+      },
+      {
+        "type": "event",
+        "text": "Córdoba received his first call-up for the Panama national team.",
+        "quote": "In March 2022 Córdoba got his first call-up for the national team of Panama"
+      },
+      {
+        "type": "event",
+        "text": "Córdoba made his international debut against Canada.",
+        "quote": "He made his debut in the final qualifier of the campaign against Canada, playing full 90 minutes in a 1–0 win.",
+        "rejected": true
+      },
+      {
+        "type": "event",
+        "text": "Córdoba won the Bulgarian First League Best Defender award.",
+        "quote": "Bulgarian First League Best Defender: 2023",
+        "rejected": true,
+        "reason": "check: same quote as a kept fact"
+      }
+    ],
+    "drafted_by": "qwen3.6-35b-a3b (agent7)",
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
+  },
+  "team": "Panama",
+  "squad_number": 3
+}

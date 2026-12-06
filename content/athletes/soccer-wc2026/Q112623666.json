@@ -1,0 +1,145 @@
+{
+  "id": "Q112623666",
+  "name": "Alexandre Pierre",
+  "sport": "soccer",
+  "reviewed": false,
+  "description": "French-Haitian association football player",
+  "birth_date": "2001-02-25",
+  "birth_place": "Aubervilliers",
+  "countries": [
+    "Haiti"
+  ],
+  "positions": [
+    "goalkeeper"
+  ],
+  "height_cm": 190,
+  "intro": {
+    "text": "Alexandre Pierre is a professional footballer who plays as a goalkeeper for Ligue 2 club Sochaux. Born in France, he plays for the Haiti national team.",
+    "source_url": "https://en.wikipedia.org/wiki/Alexandre_Pierre",
+    "licence": "CC BY-SA 4.0"
+  },
+  "teams": [
+    {
+      "team_id": "Q109507023",
+      "team_name": "Stade Lavallois B",
+      "kind": "club",
+      "start": "2018",
+      "end": "2019",
+      "loan": false,
+      "stats": {}
+    }
+  ],
+  "awards": [],
+  "facts": [
+    {
+      "text": "He holds both French and Haitian nationalities.",
+      "source_url": "https://en.wikipedia.org/wiki/Alexandre_Pierre"
+    },
+    {
+      "text": "He signed a three-year contract with Strasbourg in May 2020.",
+      "source_url": "https://en.wikipedia.org/wiki/Alexandre_Pierre"
+    },
+    {
+      "text": "He joined Annecy on loan for the second half of the 2021–22 season.",
+      "source_url": "https://en.wikipedia.org/wiki/Alexandre_Pierre"
+    }
+  ],
+  "events": [
+    {
+      "date": "2018",
+      "kind": "debut",
+      "text": "Pierre began his senior career with the reserves of Laval.",
+      "source_url": "https://en.wikipedia.org/wiki/Alexandre_Pierre"
+    },
+    {
+      "date": "2021-12-02",
+      "kind": "other",
+      "text": "Pierre joined Annecy on loan.",
+      "source_url": "https://en.wikipedia.org/wiki/Alexandre_Pierre"
+    },
+    {
+      "date": "2022-06-04",
+      "kind": "debut",
+      "text": "Pierre made his international debut for Haiti against Bermuda.",
+      "source_url": "https://en.wikipedia.org/wiki/Alexandre_Pierre"
+    },
+    {
+      "date": "2026-05-15",
+      "kind": "milestone",
+      "text": "Pierre was included in Haiti's squad for the 2026 FIFA World Cup.",
+      "source_url": "https://en.wikipedia.org/wiki/Alexandre_Pierre"
+    }
+  ],
+  "links": {
+    "wikipedia": "https://en.wikipedia.org/wiki/Alexandre_Pierre",
+    "instagram": "pierrot.jr"
+  },
+  "sources": [
+    "https://www.wikidata.org/wiki/Q112623666",
+    "https://en.wikipedia.org/wiki/Alexandre_Pierre"
+  ],
+  "review": {
+    "status": "checked",
+    "flags": [
+      "no_photo",
+      "no_club_stats",
+      "club_not_in_teams",
+      "no_national_spell"
+    ],
+    "evidence": [
+      {
+        "type": "fact",
+        "text": "Alexandre Pierre was born on 25 February 2001.",
+        "quote": "Alexandre Pierre (born 25 February 2001)",
+        "rejected": true,
+        "reason": "check: only repeats the birth date"
+      },
+      {
+        "type": "fact",
+        "text": "He holds both French and Haitian nationalities.",
+        "quote": "Born in France, Pierre holds French and Haïtian nationalities."
+      },
+      {
+        "type": "fact",
+        "text": "He signed a three-year contract with Strasbourg in May 2020.",
+        "quote": "In May 2020, he signed a 3-year contract with Strasbourg"
+      },
+      {
+        "type": "fact",
+        "text": "He joined Annecy on loan for the second half of the 2021–22 season.",
+        "quote": "He joined Annecy on loan in the Championnat National for the second half of the 2021–22 season"
+      },
+      {
+        "type": "event",
+        "text": "Pierre began his senior career with the reserves of Laval.",
+        "quote": "Pierre began his senior career with the reserves of Laval in 2018."
+      },
+      {
+        "type": "event",
+        "text": "Pierre signed a 3-year contract with Strasbourg.",
+        "quote": "In May 2020, he signed a 3-year contract with Strasbourg",
+        "rejected": true,
+        "reason": "check: same quote as a kept fact"
+      },
+      {
+        "type": "event",
+        "text": "Pierre joined Annecy on loan.",
+        "quote": "He joined Annecy on loan in the Championnat National for the second half of the 2021–22 season on 2 December 2021."
+      },
+      {
+        "type": "event",
+        "text": "Pierre made his international debut for Haiti against Bermuda.",
+        "quote": "He debuted in a 0–0 CONCACAF Nations League tie with Bermuda on 4 June 2022."
+      },
+      {
+        "type": "event",
+        "text": "Pierre was included in Haiti's squad for the 2026 FIFA World Cup.",
+        "quote": "On 15 May 2026, he was included in Haiti head coach Sébastien Migné's 26-man squad for the 2026 FIFA World Cup."
+      }
+    ],
+    "drafted_by": "qwen3.6-35b-a3b (agent07)",
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
+  },
+  "team": "Haiti",
+  "squad_number": 12
+}

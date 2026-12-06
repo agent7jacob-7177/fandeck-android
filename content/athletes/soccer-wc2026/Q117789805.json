@@ -1,0 +1,151 @@
+{
+  "id": "Q117789805",
+  "name": "Elliot Stroud",
+  "sport": "soccer",
+  "reviewed": false,
+  "description": "Swedish footballer (born 2002)",
+  "birth_date": "2002-06-22",
+  "birth_place": "Uddevalla",
+  "countries": [
+    "Sweden"
+  ],
+  "positions": [
+    "defender"
+  ],
+  "height_cm": 180,
+  "intro": {
+    "text": "Elliot Karl Stroud is a Swedish professional footballer who plays as a left-back or left wing-back for Premier League club Hull City and the Sweden national team.",
+    "source_url": "https://en.wikipedia.org/wiki/Elliot_Stroud",
+    "licence": "CC BY-SA 4.0"
+  },
+  "photo": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1c/Elliot_Stroud_France_v_Sweden_6.30.26-039.jpg/960px-Elliot_Stroud_France_v_Sweden_6.30.26-039.jpg",
+    "page_url": "https://commons.wikimedia.org/wiki/File:Elliot_Stroud_France_v_Sweden_6.30.26-039.jpg",
+    "credit": "Bryan Berlin",
+    "licence": "CC BY-SA 4.0",
+    "licence_url": "https://creativecommons.org/licenses/by-sa/4.0"
+  },
+  "teams": [
+    {
+      "team_id": "Q1483030",
+      "team_name": "IK Oddevold",
+      "kind": "club",
+      "loan": false,
+      "stats": {}
+    },
+    {
+      "team_id": "Q749138",
+      "team_name": "Mjällby AIF",
+      "kind": "club",
+      "loan": false,
+      "stats": {}
+    }
+  ],
+  "awards": [],
+  "facts": [
+    {
+      "text": "Stroud signed a four-year contract with Hull City on 9 August 2026.",
+      "source_url": "https://en.wikipedia.org/wiki/Elliot_Stroud"
+    },
+    {
+      "text": "Stroud won the Allsvenskan title with Mjällby AIF in 2025.",
+      "source_url": "https://en.wikipedia.org/wiki/Elliot_Stroud"
+    },
+    {
+      "text": "Stroud made his Allsvenskan debut in April 2023 against Degerfors.",
+      "source_url": "https://en.wikipedia.org/wiki/Elliot_Stroud"
+    }
+  ],
+  "events": [
+    {
+      "date": "2019",
+      "kind": "debut",
+      "text": "Stroud joined the senior team of IK Oddevold.",
+      "source_url": "https://en.wikipedia.org/wiki/Elliot_Stroud"
+    },
+    {
+      "date": "2026-08-22",
+      "kind": "debut",
+      "text": "Stroud made his debut for Hull City in a 2–0 home victory over Manchester United.",
+      "source_url": "https://en.wikipedia.org/wiki/Elliot_Stroud"
+    },
+    {
+      "date": "2026-06-04",
+      "kind": "debut",
+      "text": "Stroud made his full international debut for Sweden in a friendly against Greece.",
+      "source_url": "https://en.wikipedia.org/wiki/Elliot_Stroud"
+    }
+  ],
+  "links": {
+    "wikipedia": "https://en.wikipedia.org/wiki/Elliot_Stroud"
+  },
+  "sources": [
+    "https://www.wikidata.org/wiki/Q117789805",
+    "https://en.wikipedia.org/wiki/Elliot_Stroud",
+    "https://commons.wikimedia.org/wiki/File:Elliot_Stroud_France_v_Sweden_6.30.26-039.jpg"
+  ],
+  "review": {
+    "status": "checked",
+    "flags": [
+      "no_club_stats",
+      "no_national_spell",
+      "position_from_list"
+    ],
+    "evidence": [
+      {
+        "type": "fact",
+        "text": "Elliot Stroud was born on 22 June 2002.",
+        "quote": "Elliot Karl Stroud (born 22 June 2002)",
+        "rejected": true,
+        "reason": "check: only repeats the birth date"
+      },
+      {
+        "type": "fact",
+        "text": "Stroud signed a four-year contract with Hull City on 9 August 2026.",
+        "quote": "On 9 August 2026, Stroud signed a four-year contract with newly promoted Premier League side Hull City."
+      },
+      {
+        "type": "fact",
+        "text": "Stroud won the Allsvenskan title with Mjällby AIF in 2025.",
+        "quote": "He played a pivotal role in helping his club secure its first-ever titles in the 2025 Allsvenskan"
+      },
+      {
+        "type": "fact",
+        "text": "Stroud made his Allsvenskan debut in April 2023 against Degerfors.",
+        "quote": "He made his Allsvenskan debut in April 2023 against Degerfors."
+      },
+      {
+        "type": "event",
+        "text": "Stroud joined the senior team of IK Oddevold.",
+        "quote": "Stroud started his youth career in IK Oddevold, joining the senior team in 2019."
+      },
+      {
+        "type": "event",
+        "text": "Stroud made his Allsvenskan debut for Mjällby AIF against Degerfors.",
+        "quote": "He made his Allsvenskan debut in April 2023 against Degerfors.",
+        "rejected": true
+      },
+      {
+        "type": "event",
+        "text": "Stroud signed a four-year contract with Hull City.",
+        "quote": "On 9 August 2026, Stroud signed a four-year contract with newly promoted Premier League side Hull City.",
+        "rejected": true,
+        "reason": "check: same quote as a kept fact"
+      },
+      {
+        "type": "event",
+        "text": "Stroud made his debut for Hull City in a 2–0 home victory over Manchester United.",
+        "quote": "He made his debut for the club on 22 August 2026, in a 2–0 home victory over Manchester United on the opening weekend of the 2026–27 Premier League season."
+      },
+      {
+        "type": "event",
+        "text": "Stroud made his full international debut for Sweden in a friendly against Greece.",
+        "quote": "Stroud made his full international debut for Sweden on 4 June 2026 in a friendly 2–2 draw with Greece, replacing Gabriel Gudmundsson in the 66th minute."
+      }
+    ],
+    "drafted_by": "qwen3.6-35b-a3b (agent7)",
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
+  },
+  "team": "Sweden",
+  "squad_number": 24
+}

@@ -1,0 +1,169 @@
+{
+  "id": "Q106173174",
+  "name": "Noor Al-Rawabdeh",
+  "sport": "soccer",
+  "reviewed": false,
+  "description": "Jordanian footballer",
+  "birth_date": "1997-02-24",
+  "birth_place": "Amman",
+  "countries": [
+    "Jordan"
+  ],
+  "positions": [
+    "central midfielder"
+  ],
+  "height_cm": 182,
+  "intro": {
+    "text": "Noor Al-Deen Mahmoud Ali Al-Rawabdeh is a Jordanian professional footballer who plays as a midfielder for Jordanian Pro League club Al-Faisaly and the Jordan national team.",
+    "source_url": "https://en.wikipedia.org/wiki/Noor_Al-Rawabdeh",
+    "licence": "CC BY-SA 4.0"
+  },
+  "photo": {
+    "url": "https://upload.wikimedia.org/wikipedia/commons/6/60/Noor_Al-Rawabdeh.png",
+    "page_url": "https://commons.wikimedia.org/wiki/File:Noor_Al-Rawabdeh.png",
+    "credit": "M.Sadegh Nikgostar",
+    "licence": "CC BY 4.0",
+    "licence_url": "https://creativecommons.org/licenses/by/4.0"
+  },
+  "teams": [
+    {
+      "team_id": "Q4702627",
+      "team_name": "Al-Jazeera",
+      "kind": "club",
+      "start": "2017",
+      "end": "2021",
+      "loan": false,
+      "stats": {}
+    },
+    {
+      "team_id": "Q275940",
+      "team_name": "Jordan men's national football team",
+      "kind": "national",
+      "start": "2019",
+      "loan": false,
+      "stats": {
+        "appearances": 47,
+        "goals": 1
+      }
+    },
+    {
+      "team_id": "Q152572",
+      "team_name": "Al-Muharraq SC",
+      "kind": "club",
+      "start": "2021",
+      "end": "2022",
+      "loan": false,
+      "stats": {}
+    },
+    {
+      "team_id": "Q285702",
+      "team_name": "Al-Faisaly SC",
+      "kind": "club",
+      "start": "2022",
+      "end": "2023",
+      "loan": false,
+      "stats": {}
+    },
+    {
+      "team_id": "Q1835695",
+      "team_name": "Selangor F.C.",
+      "kind": "club",
+      "start": "2023",
+      "loan": false,
+      "stats": {
+        "appearances": 22,
+        "goals": 5
+      }
+    }
+  ],
+  "awards": [],
+  "facts": [],
+  "events": [
+    {
+      "date": "2019-08-08",
+      "kind": "debut",
+      "text": "Al-Rawabdeh made his debut for the Jordan national team in a match against Kuwait.",
+      "source_url": "https://en.wikipedia.org/wiki/Noor_Al-Rawabdeh"
+    },
+    {
+      "date": "2023",
+      "kind": "milestone",
+      "text": "He achieved runner-up status with Jordan at the AFC Asian Cup.",
+      "source_url": "https://en.wikipedia.org/wiki/Noor_Al-Rawabdeh"
+    }
+  ],
+  "links": {
+    "wikipedia": "https://en.wikipedia.org/wiki/Noor_Al-Rawabdeh"
+  },
+  "sources": [
+    "https://www.wikidata.org/wiki/Q106173174",
+    "https://en.wikipedia.org/wiki/Noor_Al-Rawabdeh",
+    "https://commons.wikimedia.org/wiki/File:Noor_Al-Rawabdeh.png"
+  ],
+  "review": {
+    "status": "checked",
+    "flags": [
+      "fewer_than_3_facts"
+    ],
+    "evidence": [
+      {
+        "type": "fact",
+        "text": "Noor Al-Rawabdeh was born on 24 February 1997.",
+        "quote": "born 24 February 1997",
+        "rejected": true,
+        "reason": "check: only repeats the birth date"
+      },
+      {
+        "type": "fact",
+        "text": "He plays as a midfielder for the Jordan national team.",
+        "quote": "plays as a midfielder for Jordanian Pro League club Al-Faisaly and the Jordan national team",
+        "rejected": true,
+        "reason": "check: present-tense club or role claim"
+      },
+      {
+        "type": "fact",
+        "text": "He won the AFC Cup with Al-Muharraq in 2021.",
+        "quote": "AFC Cup: 2021",
+        "rejected": true
+      },
+      {
+        "type": "fact",
+        "text": "He was part of the Jordan squad that finished as runner-up in the 2023 AFC Asian Cup.",
+        "quote": "AFC Asian Cup runner-up: 2023",
+        "rejected": true
+      },
+      {
+        "type": "event",
+        "text": "Al-Rawabdeh made his debut for the Jordan national team in a match against Kuwait.",
+        "quote": "Al-Rawabdeh debuted for the Jordan national team in a 1–1 2019 WAFF Championship tie with Kuwait on 8 August 2019."
+      },
+      {
+        "type": "event",
+        "text": "He won the Jordan FA Cup with Al-Jazeera.",
+        "quote": "Jordan FA Cup: 2017–18",
+        "rejected": true
+      },
+      {
+        "type": "event",
+        "text": "He won the Bahraini FA Cup with Al-Muharraq.",
+        "quote": "Bahraini FA Cup: 2021",
+        "rejected": true
+      },
+      {
+        "type": "event",
+        "text": "He achieved runner-up status with Jordan at the AFC Asian Cup.",
+        "quote": "AFC Asian Cup runner-up: 2023"
+      },
+      {
+        "type": "event",
+        "text": "He won the MFL Challenge Cup with Selangor.",
+        "quote": "MFL Challenge Cup: 2024–25",
+        "rejected": true
+      }
+    ],
+    "drafted_by": "qwen3.6-35b-a3b (agent07)",
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
+  },
+  "team": "Jordan",
+  "squad_number": 8
+}

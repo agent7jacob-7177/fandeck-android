@@ -1,0 +1,139 @@
+{
+  "id": "Q85767808",
+  "name": "Hussein Ali",
+  "sport": "soccer",
+  "reviewed": false,
+  "description": "Swedish-Iraqi footballer",
+  "birth_date": "2002-03-01",
+  "birth_place": "Malmö",
+  "countries": [
+    "Iraq"
+  ],
+  "positions": [
+    "defender"
+  ],
+  "height_cm": 180,
+  "intro": {
+    "text": "Hussein Haydar Hussein Ali is a professional footballer who plays as a right-back for Ekstraklasa club Pogoń Szczecin. Born in Sweden, he plays for the Iraq national team.",
+    "source_url": "https://en.wikipedia.org/wiki/Hussein_Ali_(footballer%2C_born_2002)",
+    "licence": "CC BY-SA 4.0"
+  },
+  "photo": {
+    "url": "https://upload.wikimedia.org/wikipedia/commons/b/b8/GAE_-_SC_Heerenveen_-Hussein_Ali.jpg",
+    "page_url": "https://commons.wikimedia.org/wiki/File:GAE_-_SC_Heerenveen_-Hussein_Ali.jpg",
+    "credit": "Carlo Bruil Fotografie",
+    "licence": "CC BY 2.0",
+    "licence_url": "https://creativecommons.org/licenses/by/2.0"
+  },
+  "teams": [
+    {
+      "team_id": "Q260559",
+      "team_name": "Örebro SK",
+      "kind": "club",
+      "loan": false,
+      "stats": {}
+    }
+  ],
+  "awards": [],
+  "facts": [
+    {
+      "text": "He made his professional debut for Örebro SK in the Allsvenskan.",
+      "source_url": "https://en.wikipedia.org/wiki/Hussein_Ali_(footballer,_born_2002)"
+    }
+  ],
+  "events": [
+    {
+      "date": "2022-07-19",
+      "kind": "other",
+      "text": "Ali signed a three-year contract with Eredivisie side Heerenveen.",
+      "source_url": "https://en.wikipedia.org/wiki/Hussein_Ali_(footballer,_born_2002)"
+    },
+    {
+      "date": "2023-08",
+      "kind": "other",
+      "text": "He officially switched his international allegiance to Iraq and received his first senior call-up.",
+      "source_url": "https://en.wikipedia.org/wiki/Hussein_Ali_(footballer,_born_2002)"
+    },
+    {
+      "date": "2025-09-18",
+      "kind": "other",
+      "text": "Ali signed a three-year deal with Ekstraklasa club Pogoń Szczecin.",
+      "source_url": "https://en.wikipedia.org/wiki/Hussein_Ali_(footballer,_born_2002)"
+    }
+  ],
+  "links": {
+    "wikipedia": "https://en.wikipedia.org/wiki/Hussein_Ali_(footballer,_born_2002)"
+  },
+  "sources": [
+    "https://www.wikidata.org/wiki/Q85767808",
+    "https://en.wikipedia.org/wiki/Hussein_Ali_(footballer,_born_2002)",
+    "https://commons.wikimedia.org/wiki/File:GAE_-_SC_Heerenveen_-Hussein_Ali.jpg"
+  ],
+  "review": {
+    "status": "checked",
+    "flags": [
+      "no_club_stats",
+      "fewer_than_3_facts",
+      "club_not_in_teams",
+      "no_national_spell"
+    ],
+    "evidence": [
+      {
+        "type": "fact",
+        "text": "Hussein Ali was born on 1 March 2002 in Malmö, Sweden.",
+        "quote": "Born in Malmö, Sweden, Hussein Ali was trained by his hometown club, the Malmö FF",
+        "rejected": true
+      },
+      {
+        "type": "fact",
+        "text": "He plays as a right-back for the Polish club Pogoń Szczecin.",
+        "quote": "is a professional footballer who plays as a right-back for Ekstraklasa club Pogoń Szczecin",
+        "rejected": true,
+        "reason": "check: present-tense club or role claim"
+      },
+      {
+        "type": "fact",
+        "text": "Ali is of Iraqi Arab descent and represents the Iraq national team.",
+        "quote": "Born in Sweden, he plays for the Iraq national team.",
+        "rejected": true
+      },
+      {
+        "type": "fact",
+        "text": "He made his professional debut for Örebro SK in the Allsvenskan.",
+        "quote": "He made his first professional appearance for Örebro in a Allsvenskan match against IFK Norrköping on 21 September 2019."
+      },
+      {
+        "type": "event",
+        "text": "Hussein Ali joined Örebro SK from Malmö FF at the age of 17.",
+        "quote": "In August 2019, at the age of 17, he joined Örebro SK",
+        "rejected": true
+      },
+      {
+        "type": "event",
+        "text": "He made his first professional appearance for Örebro SK against IFK Norrköping.",
+        "quote": "He made his first professional appearance for Örebro in a Allsvenskan match against IFK Norrköping on 21 September 2019.",
+        "rejected": true,
+        "reason": "check: same quote as a kept fact"
+      },
+      {
+        "type": "event",
+        "text": "Ali signed a three-year contract with Eredivisie side Heerenveen.",
+        "quote": "On 19 July 2022, Ali joined Eredivisie side Heerenveen on a three-year contract."
+      },
+      {
+        "type": "event",
+        "text": "He officially switched his international allegiance to Iraq and received his first senior call-up.",
+        "quote": "In August 2023, he officially switched allegiances to Iraq, and received his first call-up to the senior national team for the 2023 King's Cup."
+      },
+      {
+        "type": "event",
+        "text": "Ali signed a three-year deal with Ekstraklasa club Pogoń Szczecin.",
+        "quote": "On 18 September 2025, Ali signed a three-year deal with Ekstraklasa club Pogoń Szczecin."
+      }
+    ],
+    "drafted_by": "qwen3.6-35b-a3b (agent07)",
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
+  },
+  "team": "Iraq",
+  "squad_number": 3
+}

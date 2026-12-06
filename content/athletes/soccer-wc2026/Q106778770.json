@@ -1,0 +1,161 @@
+{
+  "id": "Q106778770",
+  "name": "Obed Vargas",
+  "sport": "soccer",
+  "reviewed": false,
+  "description": "Mexican soccer player",
+  "birth_date": "2005-08-05",
+  "birth_place": "Anchorage",
+  "countries": [
+    "Mexico"
+  ],
+  "positions": [
+    "midfielder"
+  ],
+  "height_cm": 175,
+  "intro": {
+    "text": "Obed Gómez Vargas is a professional footballer who plays as a central midfielder for La Liga club Atlético Madrid. Born in the United States, he represents the Mexico national team.",
+    "source_url": "https://en.wikipedia.org/wiki/Obed_Vargas",
+    "licence": "CC BY-SA 4.0"
+  },
+  "teams": [
+    {
+      "team_id": "Q18378129",
+      "team_name": "Tacoma Defiance",
+      "kind": "club",
+      "start": "2021",
+      "end": "2021",
+      "loan": false,
+      "stats": {
+        "appearances": 28,
+        "goals": 0
+      }
+    },
+    {
+      "team_id": "Q632511",
+      "team_name": "Seattle Sounders FC",
+      "kind": "club",
+      "start": "2021",
+      "end": "2021",
+      "loan": true,
+      "stats": {
+        "appearances": 1,
+        "goals": 0
+      }
+    },
+    {
+      "team_id": "Q632511",
+      "team_name": "Seattle Sounders FC",
+      "kind": "club",
+      "start": "2022",
+      "loan": false,
+      "stats": {}
+    }
+  ],
+  "awards": [],
+  "facts": [
+    {
+      "text": "Vargas scored his first career MLS goal on April 30, 2024, against the Philadelphia Union.",
+      "source_url": "https://en.wikipedia.org/wiki/Obed_Vargas"
+    },
+    {
+      "text": "Vargas completed a one-time switch from the United States to the Mexico national team on May 21, 2024.",
+      "source_url": "https://en.wikipedia.org/wiki/Obed_Vargas"
+    },
+    {
+      "text": "Vargas joined Atlético Madrid on February 2, 2026, signing a four-and-a-half-year contract.",
+      "source_url": "https://en.wikipedia.org/wiki/Obed_Vargas"
+    }
+  ],
+  "events": [
+    {
+      "date": "2021-07-22",
+      "kind": "debut",
+      "text": "Vargas made his MLS debut for Seattle Sounders FC against Austin FC.",
+      "source_url": "https://en.wikipedia.org/wiki/Obed_Vargas"
+    },
+    {
+      "date": "2026-05-02",
+      "kind": "milestone",
+      "text": "Vargas recorded his first goal contribution for Atlético Madrid with an assist against Valencia.",
+      "source_url": "https://en.wikipedia.org/wiki/Obed_Vargas"
+    }
+  ],
+  "links": {
+    "wikipedia": "https://en.wikipedia.org/wiki/Obed_Vargas"
+  },
+  "sources": [
+    "https://www.wikidata.org/wiki/Q106778770",
+    "https://en.wikipedia.org/wiki/Obed_Vargas"
+  ],
+  "review": {
+    "status": "checked",
+    "flags": [
+      "no_photo",
+      "club_not_in_teams",
+      "no_national_spell"
+    ],
+    "evidence": [
+      {
+        "type": "fact",
+        "text": "Obed Vargas was born on August 5, 2005, in Anchorage, Alaska.",
+        "quote": "Born in Anchorage, Alaska, Vargas began his career with Cook Inlet Soccer Club",
+        "rejected": true
+      },
+      {
+        "type": "fact",
+        "text": "Vargas made his MLS debut for Seattle Sounders FC on July 22, 2021, at the age of 15 years and 351 days.",
+        "quote": "He made his MLS debut for Seattle on July 22, 2021... At 15 years and 351 days old, Vargas was the third-youngest player in MLS history.",
+        "rejected": true
+      },
+      {
+        "type": "fact",
+        "text": "Vargas scored his first career MLS goal on April 30, 2024, against the Philadelphia Union.",
+        "quote": "scored his first career MLS goal on April 30, 2024, against the Philadelphia Union"
+      },
+      {
+        "type": "fact",
+        "text": "Vargas completed a one-time switch from the United States to the Mexico national team on May 21, 2024.",
+        "quote": "On May 21, 2024, Vargas completed a one-time switch from the United States to Mexico."
+      },
+      {
+        "type": "fact",
+        "text": "Vargas joined Atlético Madrid on February 2, 2026, signing a four-and-a-half-year contract.",
+        "quote": "On February 2, 2026, La Liga club Atlético Madrid announced the signing of Vargas on a four-and-a-half-year contract"
+      },
+      {
+        "type": "event",
+        "text": "Vargas made his senior debut for Tacoma Defiance in the USL Championship against LA Galaxy II.",
+        "quote": "Two days later, he made his senior debut for Tacoma Defiance in the USL Championship against LA Galaxy II.",
+        "rejected": true
+      },
+      {
+        "type": "event",
+        "text": "Vargas made his MLS debut for Seattle Sounders FC against Austin FC.",
+        "quote": "He made his MLS debut for Seattle on July 22, 2021, as one of several Tacoma Defiance players called up to the Sounders for a match against Austin FC"
+      },
+      {
+        "type": "event",
+        "text": "Vargas scored his first career MLS goal against the Philadelphia Union.",
+        "quote": "scored his first career MLS goal on April 30, 2024, against the Philadelphia Union",
+        "rejected": true,
+        "reason": "check: same quote as a kept fact"
+      },
+      {
+        "type": "event",
+        "text": "Vargas made his senior debut for the Mexico national team in a friendly against the United States.",
+        "quote": "On October 15, Vargas makes his senior Mexico debut entering in the 83rd minute for Jesús Angulo in a friendly match against the United States",
+        "rejected": true
+      },
+      {
+        "type": "event",
+        "text": "Vargas recorded his first goal contribution for Atlético Madrid with an assist against Valencia.",
+        "quote": "He recorded his first goal contribution for Atlético Madrid on May 2nd 2026, providing an assist in a 2–0 victory over Valencia."
+      }
+    ],
+    "drafted_by": "qwen3.6-35b-a3b (agent7)",
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
+  },
+  "team": "Mexico",
+  "squad_number": 18
+}

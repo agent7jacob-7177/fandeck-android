@@ -1,0 +1,124 @@
+{
+  "id": "Q105939150",
+  "name": "Gilson Benchimol",
+  "sport": "soccer",
+  "reviewed": false,
+  "description": "Cape Verdean association football player",
+  "birth_date": "2001-12-29",
+  "birth_place": "Praia",
+  "countries": [
+    "Cape Verde"
+  ],
+  "positions": [
+    "forward"
+  ],
+  "height_cm": 187,
+  "intro": {
+    "text": "Gilson Benchimol Tavares is a Cape Verdean professional footballer who plays as a striker for Russian club Akron Tolyatti and the Cape Verde national team.",
+    "source_url": "https://en.wikipedia.org/wiki/Gilson_Benchimol",
+    "licence": "CC BY-SA 4.0"
+  },
+  "photo": {
+    "url": "https://upload.wikimedia.org/wikipedia/commons/8/8b/Benchimol_2024.jpg",
+    "page_url": "https://commons.wikimedia.org/wiki/File:Benchimol_2024.jpg",
+    "credit": "Вячеслав Евдокимов",
+    "licence": "CC BY-SA 3.0",
+    "licence_url": "https://creativecommons.org/licenses/by-sa/3.0"
+  },
+  "teams": [],
+  "awards": [],
+  "facts": [
+    {
+      "text": "Gilson Benchimol signed with Akron Tolyatti on 22 July 2024.",
+      "source_url": "https://en.wikipedia.org/wiki/Gilson_Benchimol"
+    },
+    {
+      "text": "Gilson Benchimol scored a hat-trick against Liechtenstein on 25 March 2022.",
+      "source_url": "https://en.wikipedia.org/wiki/Gilson_Benchimol"
+    }
+  ],
+  "events": [
+    {
+      "date": "2020-10-10",
+      "kind": "debut",
+      "text": "Gilson Benchimol made his debut for the Cape Verde national team in a friendly match against Guinea.",
+      "source_url": "https://en.wikipedia.org/wiki/Gilson_Benchimol"
+    },
+    {
+      "date": "2026-05-18",
+      "kind": "other",
+      "text": "Gilson Benchimol was called up for the 2026 FIFA World Cup roster.",
+      "source_url": "https://en.wikipedia.org/wiki/Gilson_Benchimol"
+    }
+  ],
+  "links": {
+    "wikipedia": "https://en.wikipedia.org/wiki/Gilson_Benchimol"
+  },
+  "sources": [
+    "https://www.wikidata.org/wiki/Q105939150",
+    "https://en.wikipedia.org/wiki/Gilson_Benchimol",
+    "https://commons.wikimedia.org/wiki/File:Benchimol_2024.jpg"
+  ],
+  "review": {
+    "status": "checked",
+    "flags": [
+      "no_teams",
+      "fewer_than_3_facts",
+      "club_not_in_teams",
+      "no_national_spell"
+    ],
+    "evidence": [
+      {
+        "type": "fact",
+        "text": "Gilson Benchimol was born on 29 December 2001.",
+        "quote": "born 29 December 2001",
+        "rejected": true,
+        "reason": "check: only repeats the birth date"
+      },
+      {
+        "type": "fact",
+        "text": "Gilson Benchimol plays as a striker.",
+        "quote": "plays as a striker",
+        "rejected": true,
+        "reason": "check: present-tense club or role claim"
+      },
+      {
+        "type": "fact",
+        "text": "Gilson Benchimol signed with Akron Tolyatti on 22 July 2024.",
+        "quote": "On 22 July 2024, Benchimol signed a long-term contract with Russian Premier League club Akron Tolyatti."
+      },
+      {
+        "type": "fact",
+        "text": "Gilson Benchimol scored a hat-trick against Liechtenstein on 25 March 2022.",
+        "quote": "He scored a hat-trick in a game against the Liechtenstein national football team on 25 March 2022."
+      },
+      {
+        "type": "event",
+        "text": "Gilson Benchimol made his debut for the Cape Verde national team in a friendly match against Guinea.",
+        "quote": "Benchimol debuted for the Cape Verde national team in a 2–1 friendly loss to Guinea on 10 October 2020."
+      },
+      {
+        "type": "event",
+        "text": "Gilson Benchimol scored a hat-trick for Cape Verde against Liechtenstein.",
+        "quote": "He scored a hat-trick in a game against the Liechtenstein national football team on 25 March 2022.",
+        "rejected": true
+      },
+      {
+        "type": "event",
+        "text": "Gilson Benchimol signed a long-term contract with Akron Tolyatti.",
+        "quote": "On 22 July 2024, Benchimol signed a long-term contract with Russian Premier League club Akron Tolyatti.",
+        "rejected": true,
+        "reason": "check: same quote as a kept fact"
+      },
+      {
+        "type": "event",
+        "text": "Gilson Benchimol was called up for the 2026 FIFA World Cup roster.",
+        "quote": "On 18 May 2026, he was called up by Cape Verde's head coach Bubista for the 2026 FIFA World Cup."
+      }
+    ],
+    "drafted_by": "qwen3.6-35b-a3b (agent07)",
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
+  },
+  "team": "Cape Verde",
+  "squad_number": 9
+}

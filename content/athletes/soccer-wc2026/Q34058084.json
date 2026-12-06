@@ -1,0 +1,143 @@
+{
+  "id": "Q34058084",
+  "name": "Saša Kalajdžić",
+  "sport": "soccer",
+  "reviewed": false,
+  "description": "Austrian association football player",
+  "birth_date": "1997-07-07",
+  "birth_place": "Vienna",
+  "countries": [
+    "Austria"
+  ],
+  "positions": [
+    "midfielder"
+  ],
+  "height_cm": 200,
+  "intro": {
+    "text": "Saša Kalajdžić is an Austrian professional footballer who plays as a striker for Austrian Bundesliga club LASK and the Austria national team.",
+    "source_url": "https://en.wikipedia.org/wiki/Sa%C5%A1a_Kalajd%C5%BEi%C4%87",
+    "licence": "CC BY-SA 4.0"
+  },
+  "photo": {
+    "url": "https://upload.wikimedia.org/wikipedia/commons/8/8c/Sasa_kalajdzic.jpg",
+    "page_url": "https://commons.wikimedia.org/wiki/File:Sasa_kalajdzic.jpg",
+    "credit": "Jeollo von VfB-exklusiv.de",
+    "licence": "CC BY-SA 3.0",
+    "licence_url": "https://creativecommons.org/licenses/by-sa/3.0"
+  },
+  "teams": [
+    {
+      "team_id": "Q686826",
+      "team_name": "First Vienna FC",
+      "kind": "club",
+      "loan": false,
+      "stats": {}
+    },
+    {
+      "team_id": "Q303033",
+      "team_name": "Austria national under-21 football team",
+      "kind": "youth",
+      "loan": false,
+      "stats": {}
+    }
+  ],
+  "awards": [],
+  "facts": [
+    {
+      "text": "He scored twelve goals in 35 matches for Admira Wacker's first team after signing in 2016.",
+      "source_url": "https://en.wikipedia.org/wiki/Sa%C5%A1a_Kalajd%C5%BEi%C4%87"
+    }
+  ],
+  "events": [
+    {
+      "date": "2020-05-28",
+      "kind": "debut",
+      "text": "Kalajdžić made his league debut for VfB Stuttgart against Hamburger SV.",
+      "source_url": "https://en.wikipedia.org/wiki/Sa%C5%A1a_Kalajd%C5%BEi%C4%87"
+    },
+    {
+      "date": "2020-10-14",
+      "kind": "debut",
+      "text": "Kalajdžić made his senior international debut for Austria against Romania.",
+      "source_url": "https://en.wikipedia.org/wiki/Sa%C5%A1a_Kalajd%C5%BEi%C4%87"
+    }
+  ],
+  "links": {
+    "wikipedia": "https://en.wikipedia.org/wiki/Sa%C5%A1a_Kalajd%C5%BEi%C4%87",
+    "instagram": "sasakalajdzic"
+  },
+  "sources": [
+    "https://www.wikidata.org/wiki/Q34058084",
+    "https://en.wikipedia.org/wiki/Sa%C5%A1a_Kalajd%C5%BEi%C4%87",
+    "https://commons.wikimedia.org/wiki/File:Sasa_kalajdzic.jpg"
+  ],
+  "review": {
+    "status": "checked",
+    "flags": [
+      "no_club_stats",
+      "fewer_than_3_facts",
+      "position_differs_from_list",
+      "club_not_in_teams",
+      "no_national_spell"
+    ],
+    "evidence": [
+      {
+        "type": "fact",
+        "text": "Saša Kalajdžić was born on 7 July 1997.",
+        "quote": "born 7 July 1997",
+        "rejected": true,
+        "reason": "check: only repeats the birth date"
+      },
+      {
+        "type": "fact",
+        "text": "He scored twelve goals in 35 matches for Admira Wacker's first team after signing in 2016.",
+        "quote": "In 2016, he signed for Austrian Bundesliga club Admira Wacker, where he scored twelve goals in 35 matches for the first team."
+      },
+      {
+        "type": "fact",
+        "text": "Kalajdžić suffered three ACL tears during his career, with the third occurring in February 2024.",
+        "quote": "On 18 February, Kalajdžić suffered a third ACL tear in the span of five years",
+        "rejected": true,
+        "reason": "check: number(s) 2024 not in the quote"
+      },
+      {
+        "type": "fact",
+        "text": "He won the Austrian Bundesliga and Austrian Cup with LASK in the 2025–26 season.",
+        "quote": "Austrian Bundesliga: 2025–26\nAustrian Cup: 2025–26",
+        "rejected": true
+      },
+      {
+        "type": "event",
+        "text": "Kalajdžić joined FC Admira Wacker Mödling from SR Donaufeld Wien.",
+        "quote": "Born in the Austrian capital Vienna, Kalajdžić joined FC Admira Wacker Mödling in 2016, from SR Donaufeld Wien.",
+        "rejected": true
+      },
+      {
+        "type": "event",
+        "text": "He signed a four-year contract with German club VfB Stuttgart.",
+        "quote": "On 5 July 2019, Kalajdžić signed a four-year contract with German club VfB Stuttgart.",
+        "rejected": true
+      },
+      {
+        "type": "event",
+        "text": "Kalajdžić made his league debut for VfB Stuttgart against Hamburger SV.",
+        "quote": "He made his league debut on 28 May 2020, coming on as a substitute in the 78th minute of Matchday 28 of the 2019–20 2. Bundesliga season against Hamburger SV"
+      },
+      {
+        "type": "event",
+        "text": "He signed for Wolverhampton Wanderers for a reported fee of £15 million.",
+        "quote": "On 31 August 2022, Kalajdžić signed for English club Wolverhampton Wanderers on a five-year contract with the option to extend for a further year. The fee was undisclosed by the club, but was reported to be £15 million.",
+        "rejected": true
+      },
+      {
+        "type": "event",
+        "text": "Kalajdžić made his senior international debut for Austria against Romania.",
+        "quote": "He made his senior international debut for Austria on 14 October 2020, in a Nations League 1–0 victory against Romania"
+      }
+    ],
+    "drafted_by": "qwen3.6-35b-a3b (agent7)",
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
+  },
+  "team": "Austria",
+  "squad_number": 14
+}

@@ -1,0 +1,128 @@
+{
+  "id": "Q15983763",
+  "name": "Raja'i Ayed",
+  "sport": "soccer",
+  "reviewed": false,
+  "description": "Jordanian footballer",
+  "birth_date": "1993-07-25",
+  "birth_place": "Amman",
+  "countries": [
+    "Jordan"
+  ],
+  "positions": [
+    "midfielder"
+  ],
+  "intro": {
+    "text": "Raja'ei Ayed Fadel Hasan is a Jordanian professional footballer who plays as a midfielder for Jordanian Pro League club Al-Talaba and the Jordan national team.",
+    "source_url": "https://en.wikipedia.org/wiki/Rajaei_Ayed",
+    "licence": "CC BY-SA 4.0"
+  },
+  "photo": {
+    "url": "https://upload.wikimedia.org/wikipedia/commons/b/b2/Sepahan_and_Al-Hussein_Jordan_football_teams_meet_2_%282025%29_esfahanzibaonline.ir_%28cropped2%29.jpg",
+    "page_url": "https://commons.wikimedia.org/wiki/File:Sepahan_and_Al-Hussein_Jordan_football_teams_meet_2_(2025)_esfahanzibaonline.ir_(cropped2).jpg",
+    "credit": "محمد کاظم کمالی",
+    "licence": "CC BY 4.0",
+    "licence_url": "https://creativecommons.org/licenses/by/4.0"
+  },
+  "teams": [
+    {
+      "team_id": "Q6277196",
+      "team_name": "Jordan national under-20 football team",
+      "kind": "youth",
+      "start": "2011",
+      "end": "2012",
+      "loan": false,
+      "stats": {
+        "appearances": 3,
+        "goals": 0
+      }
+    },
+    {
+      "team_id": "Q285649",
+      "team_name": "Al-Wehdat SC",
+      "kind": "club",
+      "start": "2013",
+      "loan": false,
+      "stats": {}
+    },
+    {
+      "team_id": "Q11144859",
+      "team_name": "Jordan national under-23 football team",
+      "kind": "youth",
+      "start": "2013",
+      "loan": false,
+      "stats": {}
+    },
+    {
+      "team_id": "Q275940",
+      "team_name": "Jordan men's national football team",
+      "kind": "national",
+      "start": "2014",
+      "loan": false,
+      "stats": {}
+    }
+  ],
+  "awards": [],
+  "facts": [
+    {
+      "text": "He is a Jordanian professional footballer.",
+      "source_url": "https://en.wikipedia.org/wiki/Rajaei_Ayed"
+    }
+  ],
+  "events": [],
+  "links": {
+    "wikipedia": "https://en.wikipedia.org/wiki/Rajaei_Ayed"
+  },
+  "sources": [
+    "https://www.wikidata.org/wiki/Q15983763",
+    "https://en.wikipedia.org/wiki/Rajaei_Ayed",
+    "https://commons.wikimedia.org/wiki/File:Sepahan_and_Al-Hussein_Jordan_football_teams_meet_2_(2025)_esfahanzibaonline.ir_(cropped2).jpg"
+  ],
+  "review": {
+    "status": "checked",
+    "flags": [
+      "no_club_stats",
+      "fewer_than_3_facts",
+      "club_not_in_teams",
+      "name_differs"
+    ],
+    "evidence": [
+      {
+        "type": "fact",
+        "text": "Raja'i Ayed was born on 25 July 1993.",
+        "quote": "born 25 July 1993",
+        "rejected": true,
+        "reason": "check: only repeats the birth date"
+      },
+      {
+        "type": "fact",
+        "text": "He is a Jordanian professional footballer.",
+        "quote": "is a Jordanian professional footballer"
+      },
+      {
+        "type": "fact",
+        "text": "He plays as a midfielder.",
+        "quote": "plays as a midfielder",
+        "rejected": true,
+        "reason": "check: present-tense club or role claim"
+      },
+      {
+        "type": "fact",
+        "text": "He plays for the Jordanian Pro League club Al-Talaba.",
+        "quote": "plays as a midfielder for Jordanian Pro League club Al-Talaba",
+        "rejected": true,
+        "reason": "check: present-tense club or role claim"
+      },
+      {
+        "type": "fact",
+        "text": "He plays for the Jordan national team.",
+        "quote": "and the Jordan national team",
+        "rejected": true
+      }
+    ],
+    "drafted_by": "qwen3.6-35b-a3b (agent07)",
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
+  },
+  "team": "Jordan",
+  "squad_number": 14
+}

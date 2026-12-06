@@ -1,0 +1,153 @@
+{
+  "id": "Q4702779",
+  "name": "El-Mahdy Soliman",
+  "sport": "soccer",
+  "reviewed": false,
+  "description": "Egyptian association football player",
+  "birth_date": "1986-11-30",
+  "birth_place": "Cairo",
+  "countries": [
+    "Egypt"
+  ],
+  "positions": [
+    "goalkeeper"
+  ],
+  "intro": {
+    "text": "El Mahdy Mohamed Soliman Ibrahim is an Egyptian professional footballer who plays as a goalkeeper for the Egyptian Premier League side Zamalek SC and the Egypt national team.",
+    "source_url": "https://en.wikipedia.org/wiki/El_Mahdy_Soliman",
+    "licence": "CC BY-SA 4.0"
+  },
+  "photo": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c7/El_Mahdy_Soliman_Argentina_v_Egypt_7_July_2026-017.jpg/960px-El_Mahdy_Soliman_Argentina_v_Egypt_7_July_2026-017.jpg",
+    "page_url": "https://commons.wikimedia.org/wiki/File:El_Mahdy_Soliman_Argentina_v_Egypt_7_July_2026-017.jpg",
+    "credit": "Bryan Berlin",
+    "licence": "CC BY-SA 4.0",
+    "licence_url": "https://creativecommons.org/licenses/by-sa/4.0"
+  },
+  "teams": [
+    {
+      "team_id": "Q1877396",
+      "team_name": "ENPPI SC",
+      "kind": "club",
+      "start": "2007",
+      "end": "2012",
+      "loan": false,
+      "stats": {
+        "appearances": 18,
+        "goals": 0
+      }
+    },
+    {
+      "team_id": "Q2073915",
+      "team_name": "Al Mokawloon Al Arab SC",
+      "kind": "club",
+      "start": "2011",
+      "end": "2011",
+      "loan": true,
+      "stats": {
+        "appearances": 3,
+        "goals": 0
+      }
+    },
+    {
+      "team_id": "Q2274233",
+      "team_name": "Petrojet FC",
+      "kind": "club",
+      "start": "2011",
+      "end": "2012",
+      "loan": true,
+      "stats": {
+        "appearances": 10,
+        "goals": 0
+      }
+    },
+    {
+      "team_id": "Q2274233",
+      "team_name": "Petrojet FC",
+      "kind": "club",
+      "start": "2012",
+      "end": "2013",
+      "loan": false,
+      "stats": {
+        "appearances": 0
+      }
+    },
+    {
+      "team_id": "Q968592",
+      "team_name": "Ghazl El Mahalla SC",
+      "kind": "club",
+      "start": "2013",
+      "end": "2014",
+      "loan": false,
+      "stats": {
+        "appearances": 0
+      }
+    },
+    {
+      "team_id": "Q3048741",
+      "team_name": "Smouha SC",
+      "kind": "club",
+      "start": "2014",
+      "loan": false,
+      "stats": {}
+    }
+  ],
+  "awards": [],
+  "facts": [],
+  "events": [
+    {
+      "date": "2026-05-20",
+      "kind": "milestone",
+      "text": "He was named in the 26-man squad for the 2026 FIFA World Cup.",
+      "source_url": "https://en.wikipedia.org/wiki/El_Mahdy_Soliman"
+    }
+  ],
+  "links": {
+    "wikipedia": "https://en.wikipedia.org/wiki/El_Mahdy_Soliman"
+  },
+  "sources": [
+    "https://www.wikidata.org/wiki/Q4702779",
+    "https://en.wikipedia.org/wiki/El_Mahdy_Soliman",
+    "https://commons.wikimedia.org/wiki/File:El_Mahdy_Soliman_Argentina_v_Egypt_7_July_2026-017.jpg"
+  ],
+  "review": {
+    "status": "checked",
+    "flags": [
+      "fewer_than_3_facts",
+      "club_not_in_teams",
+      "no_national_spell",
+      "name_differs"
+    ],
+    "evidence": [
+      {
+        "type": "fact",
+        "text": "El Mahdy Mohamed Soliman Ibrahim was born on 8 June 1987.",
+        "quote": "El Mahdy Mohamed Soliman Ibrahim (born 8 June 1987)",
+        "rejected": true,
+        "reason": "check: only repeats the birth date"
+      },
+      {
+        "type": "fact",
+        "text": "He plays as a goalkeeper for the Egyptian Premier League side Zamalek SC and the Egypt national team.",
+        "quote": "is an Egyptian professional footballer who plays as a goalkeeper for the Egyptian Premier League side Zamalek SC and the Egypt national team.",
+        "rejected": true,
+        "reason": "check: present-tense club or role claim"
+      },
+      {
+        "type": "fact",
+        "text": "He won the Egyptian Premier League title with Zamalek in the 2025–26 season.",
+        "quote": "Egyptian Premier League: 2025–26",
+        "rejected": true
+      },
+      {
+        "type": "event",
+        "text": "He was named in the 26-man squad for the 2026 FIFA World Cup.",
+        "quote": "On 20 May 2026, he was named in the 26-man squad for the 2026 FIFA World Cup."
+      }
+    ],
+    "drafted_by": "qwen3.6-35b-a3b (agent07)",
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
+  },
+  "team": "Egypt",
+  "squad_number": 16
+}

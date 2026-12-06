@@ -1,0 +1,151 @@
+{
+  "id": "Q117818408",
+  "name": "Jorge Gutiérrez",
+  "sport": "soccer",
+  "reviewed": false,
+  "description": "Panamanian footballer",
+  "birth_date": "1998-09-01",
+  "birth_place": "Panama City",
+  "countries": [
+    "Panama"
+  ],
+  "positions": [
+    "defender"
+  ],
+  "height_cm": 171,
+  "intro": {
+    "text": "Jorge Abdiel Gutiérrez Cornejo is a Panamanian football player who plays as left-back for Universitario de Deportes, and the Panama national team.",
+    "source_url": "https://en.wikipedia.org/wiki/Jorge_Guti%C3%A9rrez_(footballer)",
+    "licence": "CC BY-SA 4.0"
+  },
+  "photo": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3f/Jorge_Gutierrez_England_v_Panama_27_June_26-162.jpg/960px-Jorge_Gutierrez_England_v_Panama_27_June_26-162.jpg",
+    "page_url": "https://commons.wikimedia.org/wiki/File:Jorge_Gutierrez_England_v_Panama_27_June_26-162.jpg",
+    "credit": "Bryan Berlin",
+    "licence": "CC BY-SA 4.0",
+    "licence_url": "https://creativecommons.org/licenses/by-sa/4.0"
+  },
+  "teams": [
+    {
+      "team_id": "Q921299",
+      "team_name": "Tauro F.C.",
+      "kind": "club",
+      "loan": false,
+      "stats": {}
+    },
+    {
+      "team_id": "Q680336",
+      "team_name": "UD Melilla",
+      "kind": "club",
+      "loan": false,
+      "stats": {}
+    },
+    {
+      "team_id": "Q628860",
+      "team_name": "Deportivo La Guaira F.C.",
+      "kind": "club",
+      "loan": false,
+      "stats": {}
+    }
+  ],
+  "awards": [],
+  "facts": [
+    {
+      "text": "He was part of the Panama squad that finished as runner-up in the 2024–25 CONCACAF Nations League.",
+      "source_url": "https://en.wikipedia.org/wiki/Jorge_Guti%C3%A9rrez_(footballer)"
+    }
+  ],
+  "events": [
+    {
+      "date": "2020",
+      "kind": "other",
+      "text": "He joined the Spanish club Melilla on loan for the 2020–21 season.",
+      "source_url": "https://en.wikipedia.org/wiki/Jorge_Guti%C3%A9rrez_(footballer)"
+    },
+    {
+      "date": "2022-12-28",
+      "kind": "other",
+      "text": "He transferred to the Venezuelan Primera División side Deportivo La Guaira.",
+      "source_url": "https://en.wikipedia.org/wiki/Jorge_Guti%C3%A9rrez_(footballer)"
+    },
+    {
+      "date": "2022-01-16",
+      "kind": "debut",
+      "text": "He made his debut for the Panama national team in a friendly against Peru.",
+      "source_url": "https://en.wikipedia.org/wiki/Jorge_Guti%C3%A9rrez_(footballer)"
+    },
+    {
+      "date": "2025",
+      "kind": "other",
+      "text": "He returned to the national team after a three-year absence.",
+      "source_url": "https://en.wikipedia.org/wiki/Jorge_Guti%C3%A9rrez_(footballer)"
+    }
+  ],
+  "links": {
+    "wikipedia": "https://en.wikipedia.org/wiki/Jorge_Guti%C3%A9rrez_(footballer)"
+  },
+  "sources": [
+    "https://www.wikidata.org/wiki/Q117818408",
+    "https://en.wikipedia.org/wiki/Jorge_Guti%C3%A9rrez_(footballer)",
+    "https://commons.wikimedia.org/wiki/File:Jorge_Gutierrez_England_v_Panama_27_June_26-162.jpg"
+  ],
+  "review": {
+    "status": "checked",
+    "flags": [
+      "no_club_stats",
+      "fewer_than_3_facts",
+      "no_national_spell"
+    ],
+    "evidence": [
+      {
+        "type": "fact",
+        "text": "Jorge Abdiel Gutiérrez Cornejo was born on 1 September 1998.",
+        "quote": "Jorge Abdiel Gutiérrez Cornejo (born 1 September 1998)",
+        "rejected": true,
+        "reason": "check: only repeats the birth date"
+      },
+      {
+        "type": "fact",
+        "text": "He plays as a left-back for the Panama national team.",
+        "quote": "plays as left-back for Universitario de Deportes, and the Panama national team",
+        "rejected": true,
+        "reason": "check: present-tense club or role claim"
+      },
+      {
+        "type": "fact",
+        "text": "Gutiérrez won the Copa Venezuela with Deportivo La Guaira in 2024.",
+        "quote": "Copa Venezuela: 2024",
+        "rejected": true
+      },
+      {
+        "type": "fact",
+        "text": "He was part of the Panama squad that finished as runner-up in the 2024–25 CONCACAF Nations League.",
+        "quote": "CONCACAF Nations League runner-up: 2024–25"
+      },
+      {
+        "type": "event",
+        "text": "He joined the Spanish club Melilla on loan for the 2020–21 season.",
+        "quote": "For the 2020–21 season, he joined the Spanish club Melilla on loan in the Primera División RFEF"
+      },
+      {
+        "type": "event",
+        "text": "He transferred to the Venezuelan Primera División side Deportivo La Guaira.",
+        "quote": "On 28 December 2022, he transferred to the Venezuelan Primera División side Deportivo La Guaira"
+      },
+      {
+        "type": "event",
+        "text": "He made his debut for the Panama national team in a friendly against Peru.",
+        "quote": "Gutiérrez made his debut for the Panama national team in a 0-0 friendly tie with Peru on 16 January 2022"
+      },
+      {
+        "type": "event",
+        "text": "He returned to the national team after a three-year absence.",
+        "quote": "After 3 years away, Gutierrez would return to the national team in 2025"
+      }
+    ],
+    "drafted_by": "qwen3.6-35b-a3b (agent07)",
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
+  },
+  "team": "Panama",
+  "squad_number": 26
+}

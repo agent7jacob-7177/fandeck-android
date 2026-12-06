@@ -1,0 +1,119 @@
+{
+  "id": "Q140008336",
+  "name": "Mohamed Alaa",
+  "sport": "soccer",
+  "reviewed": false,
+  "description": "Egyptian association football player",
+  "birth_date": "1999-01-01",
+  "birth_place": "Ismailia",
+  "countries": [
+    "Egypt"
+  ],
+  "positions": [
+    "goalkeeper"
+  ],
+  "height_cm": 188,
+  "intro": {
+    "text": "Mohamed Alaaeldin Soliman M Ahmed is an Egyptian professional footballer who plays as a goalkeeper for Egyptian Premier League club Cleopatra FC and the Egypt national team.",
+    "source_url": "https://en.wikipedia.org/wiki/Mohamed_Alaa",
+    "licence": "CC BY-SA 4.0"
+  },
+  "photo": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/ef/Mohamed_Alaa_Argentina_v_Egypt_7_July_2026-014.jpg/960px-Mohamed_Alaa_Argentina_v_Egypt_7_July_2026-014.jpg",
+    "page_url": "https://commons.wikimedia.org/wiki/File:Mohamed_Alaa_Argentina_v_Egypt_7_July_2026-014.jpg",
+    "credit": "Bryan Berlin",
+    "licence": "CC BY-SA 4.0",
+    "licence_url": "https://creativecommons.org/licenses/by-sa/4.0"
+  },
+  "teams": [
+    {
+      "team_id": "Q2658729",
+      "team_name": "El Gouna FC",
+      "kind": "club",
+      "loan": false,
+      "stats": {}
+    }
+  ],
+  "awards": [],
+  "facts": [
+    {
+      "text": "He signed a three-year contract with El Gouna in July 2024 for a reported fee of 2.5 million Egyptian pounds.",
+      "source_url": "https://en.wikipedia.org/wiki/Mohamed_Alaa"
+    },
+    {
+      "text": "He made 40 league appearances across his first two seasons with El Gouna.",
+      "source_url": "https://en.wikipedia.org/wiki/Mohamed_Alaa"
+    }
+  ],
+  "events": [
+    {
+      "date": "2024-07",
+      "kind": "other",
+      "text": "El Gouna signed Mohamed Alaa on a three-year contract.",
+      "source_url": "https://en.wikipedia.org/wiki/Mohamed_Alaa"
+    }
+  ],
+  "links": {
+    "wikipedia": "https://en.wikipedia.org/wiki/Mohamed_Alaa"
+  },
+  "sources": [
+    "https://www.wikidata.org/wiki/Q140008336",
+    "https://en.wikipedia.org/wiki/Mohamed_Alaa",
+    "https://commons.wikimedia.org/wiki/File:Mohamed_Alaa_Argentina_v_Egypt_7_July_2026-014.jpg"
+  ],
+  "review": {
+    "status": "checked",
+    "flags": [
+      "no_club_stats",
+      "fewer_than_3_facts",
+      "no_national_spell"
+    ],
+    "evidence": [
+      {
+        "type": "fact",
+        "text": "Mohamed Alaa was born on 1 September 1999.",
+        "quote": "Mohamed Alaaeldin Soliman M Ahmed (born 1 September 1999)",
+        "rejected": true,
+        "reason": "check: only repeats the birth date"
+      },
+      {
+        "type": "fact",
+        "text": "He plays as a goalkeeper for Cleopatra FC and the Egypt national team.",
+        "quote": "is an Egyptian professional footballer who plays as a goalkeeper for Egyptian Premier League club Cleopatra FC and the Egypt national team.",
+        "rejected": true,
+        "reason": "check: present-tense club or role claim"
+      },
+      {
+        "type": "fact",
+        "text": "He signed a three-year contract with El Gouna in July 2024 for a reported fee of 2.5 million Egyptian pounds.",
+        "quote": "In July 2024, El Gouna signed him on a three-year contract running until 2027, for a reported fee of 2.5 million Egyptian pounds"
+      },
+      {
+        "type": "fact",
+        "text": "He made 40 league appearances across his first two seasons with El Gouna.",
+        "quote": "making 40 league appearances across his first two seasons with the club."
+      },
+      {
+        "type": "event",
+        "text": "El Gouna signed Mohamed Alaa on a three-year contract.",
+        "quote": "In July 2024, El Gouna signed him on a three-year contract running until 2027"
+      },
+      {
+        "type": "event",
+        "text": "He kept 5 clean sheets in 12 appearances during the first half of the 2025–26 season.",
+        "quote": "During the first half of the 2025–26 season he kept 5 clean sheets in 12 appearances",
+        "rejected": true
+      },
+      {
+        "type": "event",
+        "text": "He was named in Egypt's final 26-man squad for the 2026 FIFA World Cup.",
+        "quote": "Alaa was named in Egypt's final 26-man squad for the 2026 FIFA World Cup",
+        "rejected": true
+      }
+    ],
+    "drafted_by": "qwen3.6-35b-a3b (agent07)",
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
+  },
+  "team": "Egypt",
+  "squad_number": 26
+}

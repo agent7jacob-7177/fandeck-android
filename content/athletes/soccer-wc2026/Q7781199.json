@@ -1,0 +1,160 @@
+{
+  "id": "Q7781199",
+  "name": "Themba Zwane",
+  "sport": "soccer",
+  "reviewed": false,
+  "description": "South African soccer player",
+  "birth_date": "1989-08-03",
+  "birth_place": "Thembisa",
+  "countries": [
+    "South Africa"
+  ],
+  "positions": [
+    "midfielder"
+  ],
+  "height_cm": 170,
+  "intro": {
+    "text": "Themba Zwane, also known as Mshishi, is a South African professional soccer player who plays as an attacking midfielder for Premier Soccer League club Mamelodi Sundowns, which he captains and the South Africa national team.",
+    "source_url": "https://en.wikipedia.org/wiki/Themba_Zwane",
+    "licence": "CC BY-SA 4.0"
+  },
+  "teams": [
+    {
+      "team_id": "Q784965",
+      "team_name": "Mamelodi Sundowns F.C.",
+      "kind": "club",
+      "start": "2011",
+      "loan": false,
+      "stats": {
+        "appearances": 275,
+        "goals": 53
+      }
+    },
+    {
+      "team_id": "Q965994",
+      "team_name": "Mpumalanga Black Aces F.C.",
+      "kind": "club",
+      "start": "2013",
+      "end": "2014",
+      "loan": true,
+      "stats": {
+        "appearances": 27,
+        "goals": 4
+      }
+    },
+    {
+      "team_id": "Q170327",
+      "team_name": "South Africa men's national association football team",
+      "kind": "national",
+      "start": "2014",
+      "loan": false,
+      "stats": {
+        "appearances": 51,
+        "goals": 12
+      }
+    }
+  ],
+  "awards": [],
+  "facts": [
+    {
+      "text": "Zwane joined Mamelodi Sundowns F.C. in 2011 from Vardos F.C.",
+      "source_url": "https://en.wikipedia.org/wiki/Themba_Zwane"
+    },
+    {
+      "text": "Zwane was the inaugural SAFJA Footballer of the Year in 2020.",
+      "source_url": "https://en.wikipedia.org/wiki/Themba_Zwane"
+    }
+  ],
+  "events": [
+    {
+      "date": "2016",
+      "kind": "milestone",
+      "text": "Zwane won the CAF Champions League with Mamelodi Sundowns.",
+      "source_url": "https://en.wikipedia.org/wiki/Themba_Zwane"
+    },
+    {
+      "date": "2024-10-11",
+      "kind": "milestone",
+      "text": "Zwane earned his 50th international cap for South Africa.",
+      "source_url": "https://en.wikipedia.org/wiki/Themba_Zwane"
+    },
+    {
+      "date": "2026-05-29",
+      "kind": "other",
+      "text": "Zwane signed a contract extension with Sundowns.",
+      "source_url": "https://en.wikipedia.org/wiki/Themba_Zwane"
+    }
+  ],
+  "links": {
+    "wikipedia": "https://en.wikipedia.org/wiki/Themba_Zwane"
+  },
+  "sources": [
+    "https://www.wikidata.org/wiki/Q7781199",
+    "https://en.wikipedia.org/wiki/Themba_Zwane"
+  ],
+  "review": {
+    "status": "checked",
+    "flags": [
+      "no_photo",
+      "fewer_than_3_facts"
+    ],
+    "evidence": [
+      {
+        "type": "fact",
+        "text": "Themba Zwane was born on 3 August 1989.",
+        "quote": "Themba Zwane (born 3 August 1989)",
+        "rejected": true,
+        "reason": "check: only repeats the birth date"
+      },
+      {
+        "type": "fact",
+        "text": "Zwane joined Mamelodi Sundowns F.C. in 2011 from Vardos F.C.",
+        "quote": "Zwane joined Mamelodi Sundowns F.C. in 2011 from SAFA Second Division side Vardos F.C.."
+      },
+      {
+        "type": "fact",
+        "text": "Zwane won the PSL Footballer of the Season award in the 2019/20 season.",
+        "quote": "including PSL Footballer of the Season",
+        "rejected": true
+      },
+      {
+        "type": "fact",
+        "text": "Zwane was the inaugural SAFJA Footballer of the Year in 2020.",
+        "quote": "In 2020 he was the inaugural South African Football Journalist Association (SAFJA) Footballer of the Year."
+      },
+      {
+        "type": "event",
+        "text": "Zwane joined Mamelodi Sundowns F.C. from Vardos F.C.",
+        "quote": "Zwane joined Mamelodi Sundowns F.C. in 2011 from SAFA Second Division side Vardos F.C..",
+        "rejected": true,
+        "reason": "check: same quote as a kept fact"
+      },
+      {
+        "type": "event",
+        "text": "Zwane won the CAF Champions League with Mamelodi Sundowns.",
+        "quote": "landmark continental triumphs such as the 2016 and 2025/26 CAF Champions League titles"
+      },
+      {
+        "type": "event",
+        "text": "Zwane received the inaugural SAFJA Footballer of the Year award.",
+        "quote": "In 2020 he was the inaugural South African Football Journalist Association (SAFJA) Footballer of the Year.",
+        "rejected": true,
+        "reason": "check: same quote as a kept fact"
+      },
+      {
+        "type": "event",
+        "text": "Zwane earned his 50th international cap for South Africa.",
+        "quote": "On 11 October 2024 he earned his 50th international cap for South Africa."
+      },
+      {
+        "type": "event",
+        "text": "Zwane signed a contract extension with Sundowns.",
+        "quote": "On 29 May 2026, Zwane signed a contract extension with Sundowns."
+      }
+    ],
+    "drafted_by": "qwen3.6-35b-a3b (agent7)",
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
+  },
+  "team": "South Africa",
+  "squad_number": 11
+}

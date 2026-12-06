@@ -1,0 +1,118 @@
+{
+  "id": "Q124350127",
+  "name": "Akam Hashim Rahman",
+  "sport": "soccer",
+  "reviewed": false,
+  "description": "Iraqi footballer",
+  "birth_date": "1998-08-16",
+  "birth_place": "Erbil",
+  "countries": [
+    "Iraq"
+  ],
+  "positions": [
+    "midfielder"
+  ],
+  "intro": {
+    "text": "Akam Hashim Rahman is a Kurdish Iraqi professional footballer who plays as a centre-back or midfielder for Zakho and the Iraq national team.",
+    "source_url": "https://en.wikipedia.org/wiki/Akam_Hashim",
+    "licence": "CC BY-SA 4.0"
+  },
+  "photo": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/25/Akam_Hashim.jpg/960px-Akam_Hashim.jpg",
+    "page_url": "https://commons.wikimedia.org/wiki/File:Akam_Hashim.jpg",
+    "credit": "Ali Mohammed Mahdi",
+    "licence": "CC BY-SA 4.0",
+    "licence_url": "https://creativecommons.org/licenses/by-sa/4.0"
+  },
+  "teams": [
+    {
+      "team_id": "Q1156579",
+      "team_name": "Erbil SC",
+      "kind": "club",
+      "loan": false,
+      "stats": {}
+    },
+    {
+      "team_id": "Q186243",
+      "team_name": "Iraq men's national football team",
+      "kind": "national",
+      "loan": false,
+      "stats": {}
+    }
+  ],
+  "awards": [],
+  "facts": [],
+  "events": [
+    {
+      "date": "2024-06-11",
+      "kind": "debut",
+      "text": "He made his debut for the Iraq national team in a World Cup qualifier against Vietnam.",
+      "source_url": "https://en.wikipedia.org/wiki/Akam_Hashim"
+    },
+    {
+      "date": "2026-06-01",
+      "kind": "milestone",
+      "text": "He was named in the 26-man squad for the 2026 FIFA World Cup.",
+      "source_url": "https://en.wikipedia.org/wiki/Akam_Hashim"
+    }
+  ],
+  "links": {
+    "wikipedia": "https://en.wikipedia.org/wiki/Akam_Hashim"
+  },
+  "sources": [
+    "https://www.wikidata.org/wiki/Q124350127",
+    "https://en.wikipedia.org/wiki/Akam_Hashim",
+    "https://commons.wikimedia.org/wiki/File:Akam_Hashim.jpg"
+  ],
+  "review": {
+    "status": "checked",
+    "flags": [
+      "no_club_stats",
+      "fewer_than_3_facts",
+      "position_differs_from_list",
+      "club_not_in_teams",
+      "name_differs"
+    ],
+    "evidence": [
+      {
+        "type": "fact",
+        "text": "Akam Hashim Rahman was born on 16 August 1998.",
+        "quote": "born 16 August 1998",
+        "rejected": true,
+        "reason": "check: only repeats the birth date"
+      },
+      {
+        "type": "fact",
+        "text": "He is a youth product of Erbil SC.",
+        "quote": "He was a youth product of his local team Erbil SC.",
+        "rejected": true
+      },
+      {
+        "type": "fact",
+        "text": "He won the Iraq Stars League with Al-Shorta in the 2024–25 season.",
+        "quote": "Iraq Stars League: 2024–25",
+        "rejected": true
+      },
+      {
+        "type": "event",
+        "text": "Hashim was promoted to the first team of Erbil SC.",
+        "quote": "He was promoted to the first team in 2017.",
+        "rejected": true
+      },
+      {
+        "type": "event",
+        "text": "He made his debut for the Iraq national team in a World Cup qualifier against Vietnam.",
+        "quote": "Hashim made his debut on 11 June 2024 in a World Cup qualifier against Vietnam"
+      },
+      {
+        "type": "event",
+        "text": "He was named in the 26-man squad for the 2026 FIFA World Cup.",
+        "quote": "On 1 June 2026, he was named in the 26-man squad for the 2026 FIFA World Cup."
+      }
+    ],
+    "drafted_by": "qwen3.6-35b-a3b (agent07)",
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
+  },
+  "team": "Iraq",
+  "squad_number": 5
+}

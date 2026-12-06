@@ -1,0 +1,138 @@
+{
+  "id": "Q101033685",
+  "name": "Fabian Rieder",
+  "sport": "soccer",
+  "reviewed": false,
+  "description": "Swiss association football player",
+  "birth_date": "2002-02-16",
+  "birth_place": "Koppigen",
+  "countries": [
+    "Switzerland"
+  ],
+  "positions": [
+    "midfielder"
+  ],
+  "height_cm": 181,
+  "intro": {
+    "text": "Fabian Rieder is a Swiss professional footballer who plays as an attacking midfielder for Bundesliga club FC Augsburg and the Switzerland national team.",
+    "source_url": "https://en.wikipedia.org/wiki/Fabian_Rieder",
+    "licence": "CC BY-SA 4.0"
+  },
+  "teams": [
+    {
+      "team_id": "Q15755",
+      "team_name": "FC Augsburg",
+      "kind": "club",
+      "start": "2025-09-01",
+      "loan": false,
+      "stats": {}
+    }
+  ],
+  "awards": [],
+  "facts": [
+    {
+      "text": "Rieder won the Swiss Super League title with Young Boys in the 2020–21 and 2022–23 seasons.",
+      "source_url": "https://en.wikipedia.org/wiki/Fabian_Rieder"
+    },
+    {
+      "text": "He was named Swiss Super League Player of the Year in 2022.",
+      "source_url": "https://en.wikipedia.org/wiki/Fabian_Rieder"
+    },
+    {
+      "text": "Rieder joined Rennes for a reported fee of €15 million on 31 August 2023.",
+      "source_url": "https://en.wikipedia.org/wiki/Fabian_Rieder"
+    }
+  ],
+  "events": [
+    {
+      "date": "2020-10-17",
+      "kind": "debut",
+      "text": "Fabian Rieder made his professional debut for Young Boys in a goalless Swiss Super League tie with Servette.",
+      "source_url": "https://en.wikipedia.org/wiki/Fabian_Rieder"
+    },
+    {
+      "date": "2020-10-22",
+      "kind": "debut",
+      "text": "Rieder made his first Continental appearance in a 2–1 Europa League defeat against Roma.",
+      "source_url": "https://en.wikipedia.org/wiki/Fabian_Rieder"
+    },
+    {
+      "date": "2023-08-31",
+      "kind": "other",
+      "text": "Rieder signed a four-year contract with Rennes.",
+      "source_url": "https://en.wikipedia.org/wiki/Fabian_Rieder"
+    }
+  ],
+  "links": {
+    "wikipedia": "https://en.wikipedia.org/wiki/Fabian_Rieder",
+    "instagram": "fabianrieder32"
+  },
+  "sources": [
+    "https://www.wikidata.org/wiki/Q101033685",
+    "https://en.wikipedia.org/wiki/Fabian_Rieder"
+  ],
+  "review": {
+    "status": "checked",
+    "flags": [
+      "no_photo",
+      "no_club_stats",
+      "no_national_spell"
+    ],
+    "evidence": [
+      {
+        "type": "fact",
+        "text": "Fabian Rieder was born on 16 February 2002.",
+        "quote": "Fabian Rieder (born 16 February 2002)",
+        "rejected": true,
+        "reason": "check: only repeats the birth date"
+      },
+      {
+        "type": "fact",
+        "text": "Rieder won the Swiss Super League title with Young Boys in the 2020–21 and 2022–23 seasons.",
+        "quote": "Swiss Super League: 2020–21, 2022–23"
+      },
+      {
+        "type": "fact",
+        "text": "He was named Swiss Super League Player of the Year in 2022.",
+        "quote": "Swiss Super League Player of the Year: 2022"
+      },
+      {
+        "type": "fact",
+        "text": "Rieder joined Rennes for a reported fee of €15 million on 31 August 2023.",
+        "quote": "On 31 August 2023, Rieder joined French side Rennes for a reported fee of €15 million (including add-ons)"
+      },
+      {
+        "type": "event",
+        "text": "Fabian Rieder made his professional debut for Young Boys in a goalless Swiss Super League tie with Servette.",
+        "quote": "He made his professional debut with Young Boys in a goalless Swiss Super League tie with Servette on 17 October 2020."
+      },
+      {
+        "type": "event",
+        "text": "Rieder made his first Continental appearance in a 2–1 Europa League defeat against Roma.",
+        "quote": "He made his first Continental appearance with Young Boys in a 2–1 defeat against Roma in the Europa League on 22 October 2020."
+      },
+      {
+        "type": "event",
+        "text": "Rieder debuted for the Switzerland senior national team as a substitute in a 1–0 victory against Cameroon.",
+        "quote": "At said tournament on 25 November, he debuted in a 1–0 victory against Cameroon as a substitute in the 81st minute.",
+        "rejected": true
+      },
+      {
+        "type": "event",
+        "text": "Rieder signed a four-year contract with Rennes.",
+        "quote": "On 31 August 2023, Rieder joined French side Rennes for a reported fee of €15 million (including add-ons), signing a four-year contract with the club."
+      },
+      {
+        "type": "event",
+        "text": "Rieder signed a five-year contract with FC Augsburg.",
+        "quote": "On 1 September 2025, Rieder returned to Bundesliga and signed a five-year contract with FC Augsburg.",
+        "rejected": true,
+        "reason": "check: transfer that repeats a team spell"
+      }
+    ],
+    "drafted_by": "qwen3.6-35b-a3b (agent07)",
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
+  },
+  "team": "Switzerland",
+  "squad_number": 22
+}

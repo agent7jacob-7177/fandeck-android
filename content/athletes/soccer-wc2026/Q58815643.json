@@ -1,0 +1,118 @@
+{
+  "id": "Q58815643",
+  "name": "Firas Chaouat",
+  "sport": "soccer",
+  "reviewed": false,
+  "description": "Tunisian association football player",
+  "birth_date": "1996-05-08",
+  "birth_place": "Sfax",
+  "countries": [
+    "Tunisia"
+  ],
+  "positions": [
+    "forward"
+  ],
+  "height_cm": 185,
+  "intro": {
+    "text": "Firas Chaouat is a Tunisian professional footballer who plays as a forward for the Tunisia national team.",
+    "source_url": "https://en.wikipedia.org/wiki/Firas_Chaouat",
+    "licence": "CC BY-SA 4.0"
+  },
+  "teams": [
+    {
+      "team_id": "Q1024482",
+      "team_name": "CS Sfaxien",
+      "kind": "club",
+      "loan": false,
+      "stats": {}
+    }
+  ],
+  "awards": [],
+  "facts": [
+    {
+      "text": "Chaouat joined the Egyptian Premier League club Ismaily SC in September 2022.",
+      "source_url": "https://en.wikipedia.org/wiki/Firas_Chaouat"
+    },
+    {
+      "text": "He joined the Tunisian side Etoile Sportive du Sahel in July 2024.",
+      "source_url": "https://en.wikipedia.org/wiki/Firas_Chaouat"
+    },
+    {
+      "text": "Chaouat joined Club Africain in July 2025.",
+      "source_url": "https://en.wikipedia.org/wiki/Firas_Chaouat"
+    }
+  ],
+  "events": [],
+  "links": {
+    "wikipedia": "https://en.wikipedia.org/wiki/Firas_Chaouat"
+  },
+  "sources": [
+    "https://www.wikidata.org/wiki/Q58815643",
+    "https://en.wikipedia.org/wiki/Firas_Chaouat"
+  ],
+  "review": {
+    "status": "checked",
+    "flags": [
+      "no_photo",
+      "no_club_stats",
+      "club_not_in_teams",
+      "no_national_spell"
+    ],
+    "evidence": [
+      {
+        "type": "fact",
+        "text": "Firas Chaouat is a Tunisian professional footballer born on 8 May 1996.",
+        "quote": "Firas Chaouat (Arabic: فراس شواط, born 8 May 1996) is a Tunisian professional footballer",
+        "rejected": true,
+        "reason": "check: only repeats the birth date"
+      },
+      {
+        "type": "fact",
+        "text": "He plays as a forward for the Tunisia national team.",
+        "quote": "plays as a forward for the Tunisia national team",
+        "rejected": true,
+        "reason": "check: present-tense club or role claim"
+      },
+      {
+        "type": "fact",
+        "text": "Chaouat joined the Egyptian Premier League club Ismaily SC in September 2022.",
+        "quote": "In September 2022, Chaouat joined Egyptian Premier League club Ismaily SC."
+      },
+      {
+        "type": "fact",
+        "text": "He joined the Tunisian side Etoile Sportive du Sahel in July 2024.",
+        "quote": "In July 2024, he joined Tunisian side Etoile Sportive du Sahel."
+      },
+      {
+        "type": "fact",
+        "text": "Chaouat joined Club Africain in July 2025.",
+        "quote": "In July 2025, Chaouat joined Club Africain."
+      },
+      {
+        "type": "event",
+        "text": "Chaouat joined Ismaily SC.",
+        "quote": "In September 2022, Chaouat joined Egyptian Premier League club Ismaily SC.",
+        "rejected": true,
+        "reason": "check: same quote as a kept fact"
+      },
+      {
+        "type": "event",
+        "text": "Chaouat joined Etoile Sportive du Sahel.",
+        "quote": "In July 2024, he joined Tunisian side Etoile Sportive du Sahel.",
+        "rejected": true,
+        "reason": "check: same quote as a kept fact"
+      },
+      {
+        "type": "event",
+        "text": "Chaouat joined Club Africain.",
+        "quote": "In July 2025, Chaouat joined Club Africain.",
+        "rejected": true,
+        "reason": "check: same quote as a kept fact"
+      }
+    ],
+    "drafted_by": "qwen3.6-35b-a3b (agent07)",
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
+  },
+  "team": "Tunisia",
+  "squad_number": 19
+}

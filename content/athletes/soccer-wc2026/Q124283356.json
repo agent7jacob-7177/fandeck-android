@@ -1,0 +1,138 @@
+{
+  "id": "Q124283356",
+  "name": "Hormiga González",
+  "sport": "soccer",
+  "reviewed": false,
+  "description": "Mexican footballer (born 2003)",
+  "birth_date": "2003-04-20",
+  "birth_place": "Celaya",
+  "countries": [
+    "Mexico"
+  ],
+  "positions": [
+    "forward"
+  ],
+  "height_cm": 179,
+  "intro": {
+    "text": "Armando González Alba, nicknamed \"La Hormiga\", or Hormiga González, is a Mexican professional footballer who plays as a forward for Super League Greece club Olympiacos and the Mexico national team.",
+    "source_url": "https://en.wikipedia.org/wiki/Hormiga_Gonz%C3%A1lez",
+    "licence": "CC BY-SA 4.0"
+  },
+  "photo": {
+    "url": "https://upload.wikimedia.org/wikipedia/commons/b/bf/Armando_Gonz%C3%A1lez.png",
+    "page_url": "https://commons.wikimedia.org/wiki/File:Armando_Gonz%C3%A1lez.png",
+    "credit": "Selección Nacional de México",
+    "licence": "CC BY 3.0",
+    "licence_url": "https://creativecommons.org/licenses/by/3.0"
+  },
+  "teams": [
+    {
+      "team_id": "Q19628",
+      "team_name": "Olympiacos F.C.",
+      "kind": "club",
+      "start": "2026-08-22",
+      "loan": false,
+      "stats": {}
+    }
+  ],
+  "awards": [],
+  "facts": [
+    {
+      "text": "He is the son of former professional footballer Armando \"Mandín\" González Bejarano.",
+      "source_url": "https://en.wikipedia.org/wiki/Hormiga_Gonz%C3%A1lez"
+    },
+    {
+      "text": "He joined Olympiacos in August 2026, becoming the third Mexican to join the club.",
+      "source_url": "https://en.wikipedia.org/wiki/Hormiga_Gonz%C3%A1lez"
+    }
+  ],
+  "events": [
+    {
+      "date": "2020-11-11",
+      "kind": "debut",
+      "text": "González made his professional debut with Guadalajara's reserve team Tapatío.",
+      "source_url": "https://en.wikipedia.org/wiki/Hormiga_Gonz%C3%A1lez"
+    },
+    {
+      "date": "2026-02-25",
+      "kind": "milestone",
+      "text": "González scored his debut goal for the national team against Iceland.",
+      "source_url": "https://en.wikipedia.org/wiki/Hormiga_Gonz%C3%A1lez"
+    }
+  ],
+  "links": {
+    "wikipedia": "https://en.wikipedia.org/wiki/Hormiga_Gonz%C3%A1lez"
+  },
+  "sources": [
+    "https://www.wikidata.org/wiki/Q124283356",
+    "https://en.wikipedia.org/wiki/Hormiga_Gonz%C3%A1lez",
+    "https://commons.wikimedia.org/wiki/File:Armando_Gonz%C3%A1lez.png"
+  ],
+  "review": {
+    "status": "checked",
+    "flags": [
+      "no_club_stats",
+      "fewer_than_3_facts",
+      "club_not_in_teams",
+      "no_national_spell",
+      "name_differs"
+    ],
+    "evidence": [
+      {
+        "type": "fact",
+        "text": "Armando González Alba was born on 20 April 2003.",
+        "quote": "Armando González Alba (born 20 April 2003)",
+        "rejected": true,
+        "reason": "check: only repeats the birth date"
+      },
+      {
+        "type": "fact",
+        "text": "He is the son of former professional footballer Armando \"Mandín\" González Bejarano.",
+        "quote": "González is the son of former professional footballer Armando \"Mandín\" González Bejarano."
+      },
+      {
+        "type": "fact",
+        "text": "He joined Olympiacos in August 2026, becoming the third Mexican to join the club.",
+        "quote": "On 22 August 2026, González joined Olympiacos in the Super League Greece, becoming the third Mexican to join the club after Nery Castillo and Alan Pulido."
+      },
+      {
+        "type": "fact",
+        "text": "He was named in the 26-man squad for the 2026 FIFA World Cup hosted in Mexico.",
+        "quote": "González was named in the 26-man squad for the 2026 FIFA World Cup, hosted on home soil.",
+        "rejected": true
+      },
+      {
+        "type": "event",
+        "text": "González made his professional debut with Guadalajara's reserve team Tapatío.",
+        "quote": "González made his professional debut with Guadalajara's reserve team Tapatío on 11 November 2020"
+      },
+      {
+        "type": "event",
+        "text": "González made his first team and Liga MX debut for Guadalajara.",
+        "quote": "González made his first team, and Liga MX debut on 13 January 2024",
+        "rejected": true
+      },
+      {
+        "type": "event",
+        "text": "González made his debut appearance for the Mexico national team against Paraguay.",
+        "quote": "González made his debut appearance for Mexico on 18 November against Paraguay",
+        "rejected": true
+      },
+      {
+        "type": "event",
+        "text": "González scored his debut goal for the national team against Iceland.",
+        "quote": "On 25 February 2026, González scored his debut goal with the national team against Iceland"
+      },
+      {
+        "type": "event",
+        "text": "González made his debut for Olympiacos in a match against Asteras Tripolis.",
+        "quote": "He made his debut for the club on 30 August, in a match against Asteras Tripolis.",
+        "rejected": true
+      }
+    ],
+    "drafted_by": "qwen3.6-35b-a3b (agent7)",
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
+  },
+  "team": "Mexico",
+  "squad_number": 14
+}

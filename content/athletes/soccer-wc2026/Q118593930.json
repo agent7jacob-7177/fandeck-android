@@ -1,0 +1,119 @@
+{
+  "id": "Q118593930",
+  "name": "Juan Portilla",
+  "sport": "soccer",
+  "reviewed": false,
+  "description": "Colombian association football player",
+  "birth_date": "1998-09-12",
+  "birth_place": "Cali",
+  "countries": [
+    "Colombia"
+  ],
+  "positions": [
+    "midfielder"
+  ],
+  "height_cm": 185,
+  "intro": {
+    "text": "Juan Camilo Portilla Orozco is a Colombian professional footballer who plays as a midfielder for Campeonato Brasileiro Série A club Athletico Paranaense and the Colombia national team.",
+    "source_url": "https://en.wikipedia.org/wiki/Juan_Portilla",
+    "licence": "CC BY-SA 4.0"
+  },
+  "teams": [],
+  "awards": [],
+  "facts": [
+    {
+      "text": "Portilla made his professional debut in 2016 with Universitario Popayán in the Categoría Primera B.",
+      "source_url": "https://en.wikipedia.org/wiki/Juan_Portilla"
+    },
+    {
+      "text": "Portilla signed permanently with América de Cali in 2023 after joining on loan in 2022.",
+      "source_url": "https://en.wikipedia.org/wiki/Juan_Portilla"
+    },
+    {
+      "text": "Portilla signed for the Argentine club Talleres in 2024.",
+      "source_url": "https://en.wikipedia.org/wiki/Juan_Portilla"
+    }
+  ],
+  "events": [
+    {
+      "date": "2018",
+      "kind": "other",
+      "text": "Portilla emigrated to the United States and joined Jacksonville Armada.",
+      "source_url": "https://en.wikipedia.org/wiki/Juan_Portilla"
+    },
+    {
+      "date": "2023-01-18",
+      "kind": "other",
+      "text": "Portilla received his first call up to the Colombia senior team for a friendly against the United States.",
+      "source_url": "https://en.wikipedia.org/wiki/Juan_Portilla"
+    }
+  ],
+  "links": {
+    "wikipedia": "https://en.wikipedia.org/wiki/Juan_Portilla"
+  },
+  "sources": [
+    "https://www.wikidata.org/wiki/Q118593930",
+    "https://en.wikipedia.org/wiki/Juan_Portilla"
+  ],
+  "review": {
+    "status": "checked",
+    "flags": [
+      "no_photo",
+      "no_teams",
+      "club_not_in_teams",
+      "no_national_spell",
+      "position_from_list"
+    ],
+    "evidence": [
+      {
+        "type": "fact",
+        "text": "Juan Camilo Portilla Orozco was born on 12 September 1998.",
+        "quote": "Juan Camilo Portilla Orozco (born 12 September 1998)",
+        "rejected": true,
+        "reason": "check: only repeats the birth date"
+      },
+      {
+        "type": "fact",
+        "text": "Portilla made his professional debut in 2016 with Universitario Popayán in the Categoría Primera B.",
+        "quote": "In 2016, he made his professional debut with Universitario Popayán in the Categoría Primera B."
+      },
+      {
+        "type": "fact",
+        "text": "Portilla signed permanently with América de Cali in 2023 after joining on loan in 2022.",
+        "quote": "In 2022, he joined América de Cali on loan and later made the move permanent in 2023."
+      },
+      {
+        "type": "fact",
+        "text": "Portilla signed for the Argentine club Talleres in 2024.",
+        "quote": "In 2024, he signed for Argentine club Talleres."
+      },
+      {
+        "type": "event",
+        "text": "Portilla made his professional debut with Universitario Popayán.",
+        "quote": "In 2016, he made his professional debut with Universitario Popayán in the Categoría Primera B.",
+        "rejected": true,
+        "reason": "check: same quote as a kept fact"
+      },
+      {
+        "type": "event",
+        "text": "Portilla emigrated to the United States and joined Jacksonville Armada.",
+        "quote": "In 2018, Portilla emigrated to the United States and joined Jacksonville Armada."
+      },
+      {
+        "type": "event",
+        "text": "Portilla received his first call up to the Colombia senior team for a friendly against the United States.",
+        "quote": "Portilla received his first call up to the Colombia senior team for the friendly match against the United States on 18 January 2023."
+      },
+      {
+        "type": "event",
+        "text": "Portilla made his senior debut for Colombia in a World Cup qualifier against Argentina.",
+        "quote": "He made his debut in the 2026 FIFA World Cup qualification match against Argentina on 10 September 2024.",
+        "rejected": true
+      }
+    ],
+    "drafted_by": "qwen3.6-35b-a3b (agent07)",
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
+  },
+  "team": "Colombia",
+  "squad_number": 15
+}

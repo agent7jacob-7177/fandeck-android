@@ -1,0 +1,154 @@
+{
+  "id": "Q98191389",
+  "name": "Ziyad Al-Johani",
+  "sport": "soccer",
+  "reviewed": false,
+  "description": "Saudi footballer",
+  "birth_date": "2001-11-11",
+  "birth_place": "Jeddah",
+  "countries": [
+    "Saudi Arabia"
+  ],
+  "positions": [
+    "midfielder"
+  ],
+  "height_cm": 180,
+  "intro": {
+    "text": "Ziyad Mubarak Eid Al-Marwani Al-Johani is a Saudi Arabian professional footballer who plays as a midfielder for Al-Ahli and the Saudi Arabia national team.",
+    "source_url": "https://en.wikipedia.org/wiki/Ziyad_Al-Johani",
+    "licence": "CC BY-SA 4.0"
+  },
+  "photo": {
+    "url": "https://upload.wikimedia.org/wikipedia/commons/e/ec/Ziyad_Al-Johani.jpg",
+    "page_url": "https://commons.wikimedia.org/wiki/File:Ziyad_Al-Johani.jpg",
+    "credit": "OmarZi64",
+    "licence": "CC BY 4.0",
+    "licence_url": "https://creativecommons.org/licenses/by/4.0"
+  },
+  "teams": [
+    {
+      "team_id": "Q44441",
+      "team_name": "Al Ahli FC",
+      "kind": "club",
+      "start": "2020-08-08",
+      "loan": false,
+      "stats": {
+        "appearances": 90,
+        "goals": 6
+      }
+    },
+    {
+      "team_id": "Q2756148",
+      "team_name": "Saudi Arabia national under-23 football team",
+      "kind": "youth",
+      "start": "2021-10",
+      "end": "2024-04",
+      "loan": false,
+      "stats": {
+        "appearances": 21,
+        "goals": 2
+      }
+    },
+    {
+      "team_id": "Q189723",
+      "team_name": "Saudi Arabia men's national football team",
+      "kind": "national",
+      "start": "2025-03",
+      "end": "2025-10",
+      "loan": false,
+      "stats": {
+        "appearances": 9,
+        "goals": 0
+      }
+    }
+  ],
+  "awards": [],
+  "facts": [],
+  "events": [
+    {
+      "date": "2021-05-30",
+      "kind": "debut",
+      "text": "Al-Johani made his first-team debut in a league match against Al-Ettifaq.",
+      "source_url": "https://en.wikipedia.org/wiki/Ziyad_Al-Johani"
+    },
+    {
+      "date": "2022-07-24",
+      "kind": "other",
+      "text": "Al-Johani renewed his contract with Al-Ahli until the end of the 2025–26 season.",
+      "source_url": "https://en.wikipedia.org/wiki/Ziyad_Al-Johani"
+    },
+    {
+      "date": "2026-05-31",
+      "kind": "other",
+      "text": "Al-Johani was named in the 26-man squad for the 2026 FIFA World Cup.",
+      "source_url": "https://en.wikipedia.org/wiki/Ziyad_Al-Johani"
+    }
+  ],
+  "links": {
+    "wikipedia": "https://en.wikipedia.org/wiki/Ziyad_Al-Johani"
+  },
+  "sources": [
+    "https://www.wikidata.org/wiki/Q98191389",
+    "https://en.wikipedia.org/wiki/Ziyad_Al-Johani",
+    "https://commons.wikimedia.org/wiki/File:Ziyad_Al-Johani.jpg"
+  ],
+  "review": {
+    "status": "checked",
+    "flags": [
+      "fewer_than_3_facts"
+    ],
+    "evidence": [
+      {
+        "type": "fact",
+        "text": "Ziyad Al-Johani was born on 11 November 2001.",
+        "quote": "born 11 November 2001",
+        "rejected": true,
+        "reason": "check: only repeats the birth date"
+      },
+      {
+        "type": "fact",
+        "text": "He plays as a midfielder for Al-Ahli and the Saudi Arabia national team.",
+        "quote": "plays as a midfielder for Al-Ahli and the Saudi Arabia national team",
+        "rejected": true,
+        "reason": "check: present-tense club or role claim"
+      },
+      {
+        "type": "fact",
+        "text": "Al-Johani won the AFC U-23 Asian Cup with Saudi Arabia U23 in 2022.",
+        "quote": "AFC U-23 Asian Cup: 2022",
+        "rejected": true
+      },
+      {
+        "type": "fact",
+        "text": "He won the Saudi Super Cup with Al-Ahli in 2025.",
+        "quote": "Saudi Super Cup: 2025",
+        "rejected": true
+      },
+      {
+        "type": "event",
+        "text": "Al-Johani signed his first professional contract with Al-Ahli.",
+        "quote": "He signed his first professional contract for the club on 8 August 2020.",
+        "rejected": true
+      },
+      {
+        "type": "event",
+        "text": "Al-Johani made his first-team debut in a league match against Al-Ettifaq.",
+        "quote": "He made his first-team on 30 May 2021 in the final league match of the season against Al-Ettifaq."
+      },
+      {
+        "type": "event",
+        "text": "Al-Johani renewed his contract with Al-Ahli until the end of the 2025–26 season.",
+        "quote": "On 24 July 2022, Al-Johani renewed his contract with Al-Ahli until the end of the 2025–26 season."
+      },
+      {
+        "type": "event",
+        "text": "Al-Johani was named in the 26-man squad for the 2026 FIFA World Cup.",
+        "quote": "On 31 May 2026, he was named in the 26-man squad for the 2026 FIFA World Cup."
+      }
+    ],
+    "drafted_by": "qwen3.6-35b-a3b (agent7)",
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
+  },
+  "team": "Saudi Arabia",
+  "squad_number": 16
+}

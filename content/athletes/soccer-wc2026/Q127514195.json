@@ -1,0 +1,110 @@
+{
+  "id": "Q127514195",
+  "name": "Ime Okon",
+  "sport": "soccer",
+  "reviewed": false,
+  "description": "South African soccer player",
+  "birth_date": "2004-02-20",
+  "birth_place": "Johannesburg",
+  "countries": [
+    "South Africa"
+  ],
+  "positions": [
+    "centre-back"
+  ],
+  "height_cm": 187,
+  "intro": {
+    "text": "Ime Daniel Okon is a South African professional soccer player who plays as a defender for Hannover 96 and the South Africa national team.",
+    "source_url": "https://en.wikipedia.org/wiki/Ime_Okon",
+    "licence": "CC BY-SA 4.0"
+  },
+  "teams": [],
+  "awards": [],
+  "facts": [
+    {
+      "text": "Okon joined Hannover 96 on a four-year contract ahead of the 2025–26 season.",
+      "source_url": "https://en.wikipedia.org/wiki/Ime_Okon"
+    },
+    {
+      "text": "Okon is the brother of South African sprinter Udeme Okon.",
+      "source_url": "https://en.wikipedia.org/wiki/Ime_Okon"
+    }
+  ],
+  "events": [
+    {
+      "date": "2025-06-04",
+      "kind": "debut",
+      "text": "Okon made his debut for the South Africa national B team against Mozambique.",
+      "source_url": "https://en.wikipedia.org/wiki/Ime_Okon"
+    },
+    {
+      "date": "2026",
+      "kind": "other",
+      "text": "Okon represented South Africa at the 2026 FIFA World Cup.",
+      "source_url": "https://en.wikipedia.org/wiki/Ime_Okon"
+    }
+  ],
+  "links": {
+    "wikipedia": "https://en.wikipedia.org/wiki/Ime_Okon",
+    "instagram": "i.am.ime"
+  },
+  "sources": [
+    "https://www.wikidata.org/wiki/Q127514195",
+    "https://en.wikipedia.org/wiki/Ime_Okon"
+  ],
+  "review": {
+    "status": "checked",
+    "flags": [
+      "no_photo",
+      "no_teams",
+      "fewer_than_3_facts",
+      "club_not_in_teams",
+      "no_national_spell"
+    ],
+    "evidence": [
+      {
+        "type": "fact",
+        "text": "Ime Okon was born on 20 February 2004 in South Africa.",
+        "quote": "Ime Daniel Okon (born 20 February 2004)",
+        "rejected": true
+      },
+      {
+        "type": "fact",
+        "text": "Okon plays as a defender for Hannover 96.",
+        "quote": "plays as a defender for Hannover 96",
+        "rejected": true,
+        "reason": "check: present-tense club or role claim"
+      },
+      {
+        "type": "fact",
+        "text": "Okon joined Hannover 96 on a four-year contract ahead of the 2025–26 season.",
+        "quote": "He joined 2. Bundesliga side Hannover 96 ahead of the 2025–26 season on a four-year contract."
+      },
+      {
+        "type": "fact",
+        "text": "Okon is the brother of South African sprinter Udeme Okon.",
+        "quote": "He is the brother of South African sprinter Udeme Okon."
+      },
+      {
+        "type": "event",
+        "text": "Okon made his debut for the South Africa national B team against Mozambique.",
+        "quote": "Okon made his debut for the South Africa national B team on 4 June 2025 in the opening match of the 2025 COSAFA Cup against Mozambique."
+      },
+      {
+        "type": "event",
+        "text": "Okon scored his first goal for the South Africa national B team against Zimbabwe.",
+        "quote": "He scored his first goal three days later in the second tournament match against Zimbabwe.",
+        "rejected": true
+      },
+      {
+        "type": "event",
+        "text": "Okon represented South Africa at the 2026 FIFA World Cup.",
+        "quote": "Okon represented South Africa at the 2026 FIFA World Cup."
+      }
+    ],
+    "drafted_by": "qwen3.6-35b-a3b (agent7)",
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
+  },
+  "team": "South Africa",
+  "squad_number": 21
+}

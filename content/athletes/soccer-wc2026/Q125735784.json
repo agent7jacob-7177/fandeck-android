@@ -1,0 +1,162 @@
+{
+  "id": "Q125735784",
+  "name": "Mustafa Saadoon",
+  "sport": "soccer",
+  "reviewed": false,
+  "description": "Iraqi association football player",
+  "birth_date": "2001-05-25",
+  "birth_place": "Iraq",
+  "countries": [
+    "Iraq"
+  ],
+  "positions": [
+    "defender"
+  ],
+  "height_cm": 182,
+  "intro": {
+    "text": "Mustafa Saadoon Abbood Al-Korji is an Iraqi professional footballer who plays as a right back for Iraq Stars League club Zakho and the Iraq national team.",
+    "source_url": "https://en.wikipedia.org/wiki/Mustafa_Saadoon_(footballer%2C_born_2001)",
+    "licence": "CC BY-SA 4.0"
+  },
+  "teams": [
+    {
+      "team_id": "Q4115917",
+      "team_name": "Al-Kahraba",
+      "kind": "club",
+      "start": "2022-07",
+      "end": "2023-08",
+      "loan": false,
+      "stats": {}
+    },
+    {
+      "team_id": "Q195932",
+      "team_name": "Iraq national under-23 football team",
+      "kind": "youth",
+      "start": "2023-03",
+      "loan": false,
+      "stats": {
+        "appearances": 17,
+        "goals": 2
+      }
+    },
+    {
+      "team_id": "Q285510",
+      "team_name": "Al-Quwa Al-Jawiya",
+      "kind": "club",
+      "start": "2023-08",
+      "loan": false,
+      "stats": {}
+    },
+    {
+      "team_id": "Q186243",
+      "team_name": "Iraq men's national football team",
+      "kind": "national",
+      "start": "2023-10",
+      "loan": false,
+      "stats": {
+        "appearances": 3,
+        "goals": 0
+      }
+    }
+  ],
+  "awards": [],
+  "facts": [
+    {
+      "text": "He spent his youth career at the RCD Espanyol football academy in Baghdad.",
+      "source_url": "https://en.wikipedia.org/wiki/Mustafa_Saadoon_(footballer,_born_2001)"
+    },
+    {
+      "text": "He made his international debut for Iraq on 13 October 2023 against Qatar.",
+      "source_url": "https://en.wikipedia.org/wiki/Mustafa_Saadoon_(footballer,_born_2001)"
+    }
+  ],
+  "events": [
+    {
+      "date": "2023-10-13",
+      "kind": "debut",
+      "text": "He made his international debut for Iraq in a goalless draw against Qatar.",
+      "source_url": "https://en.wikipedia.org/wiki/Mustafa_Saadoon_(footballer,_born_2001)"
+    },
+    {
+      "date": "2026-06-01",
+      "kind": "other",
+      "text": "He was named in the 26-man squad for the 2026 FIFA World Cup.",
+      "source_url": "https://en.wikipedia.org/wiki/Mustafa_Saadoon_(footballer,_born_2001)"
+    }
+  ],
+  "links": {
+    "wikipedia": "https://en.wikipedia.org/wiki/Mustafa_Saadoon_(footballer,_born_2001)"
+  },
+  "sources": [
+    "https://www.wikidata.org/wiki/Q125735784",
+    "https://en.wikipedia.org/wiki/Mustafa_Saadoon_(footballer,_born_2001)"
+  ],
+  "review": {
+    "status": "checked",
+    "flags": [
+      "no_photo",
+      "no_club_stats",
+      "fewer_than_3_facts",
+      "club_not_in_teams"
+    ],
+    "evidence": [
+      {
+        "type": "fact",
+        "text": "Mustafa Saadoon was born on 25 May 2001.",
+        "quote": "born 25 May 2001",
+        "rejected": true,
+        "reason": "check: only repeats the birth date"
+      },
+      {
+        "type": "fact",
+        "text": "He spent his youth career at the RCD Espanyol football academy in Baghdad.",
+        "quote": "spent his youth career at the RCD Espanyol football academy in Baghdad"
+      },
+      {
+        "type": "fact",
+        "text": "He joined Al-Quwa Al-Jawiya in August 2023 after playing for Al-Kahrabaa.",
+        "quote": "joining Iraqi giant Al-Quwa Al-Jawiya in August 2023",
+        "rejected": true
+      },
+      {
+        "type": "fact",
+        "text": "He made his international debut for Iraq on 13 October 2023 against Qatar.",
+        "quote": "On 13 October 2023, Saadoon made his international debut for Iraq"
+      },
+      {
+        "type": "event",
+        "text": "He joined Al-Kahrabaa and played there for one season.",
+        "quote": "In 2022, he joined Al-Kahrabaa and played there during one season",
+        "rejected": true,
+        "reason": "check: transfer that repeats a team spell"
+      },
+      {
+        "type": "event",
+        "text": "He transferred to Al-Quwa Al-Jawiya.",
+        "quote": "joining Iraqi giant Al-Quwa Al-Jawiya in August 2023",
+        "rejected": true,
+        "reason": "check: transfer that repeats a team spell"
+      },
+      {
+        "type": "event",
+        "text": "He made his international debut for Iraq in a goalless draw against Qatar.",
+        "quote": "On 13 October 2023, Saadoon made his international debut for Iraq in the team's goalless draw against Qatar"
+      },
+      {
+        "type": "event",
+        "text": "He scored the winning goal in a 2–1 win against Saudi Arabia to qualify Iraq to the quarter-finals.",
+        "quote": "he won a penalty for his team and later scored himself the winning goal for Iraq as the match ended in a 2–1 win for them, thus qualify Iraq to the quarter-finals",
+        "rejected": true
+      },
+      {
+        "type": "event",
+        "text": "He was named in the 26-man squad for the 2026 FIFA World Cup.",
+        "quote": "On 1 June 2026, he was named in the 26-man squad for the 2026 FIFA World Cup"
+      }
+    ],
+    "drafted_by": "qwen3.6-35b-a3b (agent07)",
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
+  },
+  "team": "Iraq",
+  "squad_number": 25
+}

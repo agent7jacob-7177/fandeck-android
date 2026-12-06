@@ -1,0 +1,133 @@
+{
+  "id": "Q65680079",
+  "name": "Timothy Fayulu",
+  "sport": "soccer",
+  "reviewed": false,
+  "description": "Swiss footballer",
+  "birth_date": "1999-07-24",
+  "birth_place": "Geneva",
+  "countries": [
+    "Democratic Republic of the Congo"
+  ],
+  "positions": [
+    "goalkeeper"
+  ],
+  "height_cm": 192,
+  "intro": {
+    "text": "Timothy Bruce Fayulu is a professional footballer who plays as a goalkeeper for Swiss Super League club Sion. Born in Switzerland, he plays for the DR Congo national team.",
+    "source_url": "https://en.wikipedia.org/wiki/Timothy_Fayulu",
+    "licence": "CC BY-SA 4.0"
+  },
+  "teams": [
+    {
+      "team_id": "Q321061",
+      "team_name": "FC Sion",
+      "kind": "club",
+      "loan": false,
+      "stats": {}
+    }
+  ],
+  "awards": [],
+  "facts": [
+    {
+      "text": "Fayulu moved to Sion in 2018 after spending his early career with various youth clubs in Switzerland.",
+      "source_url": "https://en.wikipedia.org/wiki/Timothy_Fayulu"
+    },
+    {
+      "text": "Fayulu moved on a season-long loan to Winterthur on 24 June 2022.",
+      "source_url": "https://en.wikipedia.org/wiki/Timothy_Fayulu"
+    },
+    {
+      "text": "Fayulu debuted with the senior DR Congo national team in a friendly against Madagascar.",
+      "source_url": "https://en.wikipedia.org/wiki/Timothy_Fayulu"
+    }
+  ],
+  "events": [
+    {
+      "date": "2019-05-22",
+      "kind": "debut",
+      "text": "Fayulu made his professional debut for Sion in a 3–0 Swiss Super League win over Grasshopper.",
+      "source_url": "https://en.wikipedia.org/wiki/Timothy_Fayulu"
+    },
+    {
+      "date": "2026-05-19",
+      "kind": "milestone",
+      "text": "Fayulu was included in the 26-man squad to represent DR Congo at the 2026 FIFA World Cup.",
+      "source_url": "https://en.wikipedia.org/wiki/Timothy_Fayulu"
+    }
+  ],
+  "links": {
+    "wikipedia": "https://en.wikipedia.org/wiki/Timothy_Fayulu"
+  },
+  "sources": [
+    "https://www.wikidata.org/wiki/Q65680079",
+    "https://en.wikipedia.org/wiki/Timothy_Fayulu"
+  ],
+  "review": {
+    "status": "checked",
+    "flags": [
+      "no_photo",
+      "no_club_stats",
+      "club_not_in_teams",
+      "no_national_spell"
+    ],
+    "evidence": [
+      {
+        "type": "fact",
+        "text": "Timothy Fayulu was born on 24 July 1999.",
+        "quote": "Timothy Bruce Fayulu (born 24 July 1999)",
+        "rejected": true,
+        "reason": "check: only repeats the birth date"
+      },
+      {
+        "type": "fact",
+        "text": "Fayulu moved to Sion in 2018 after spending his early career with various youth clubs in Switzerland.",
+        "quote": "he spent his early career with various youth clubs in Switzerland before moving to Sion in 2018"
+      },
+      {
+        "type": "fact",
+        "text": "Fayulu moved on a season-long loan to Winterthur on 24 June 2022.",
+        "quote": "On 24 June 2022, Fayulu moved on a season-long loan to Winterthur."
+      },
+      {
+        "type": "fact",
+        "text": "Fayulu debuted with the senior DR Congo national team in a friendly against Madagascar.",
+        "quote": "He debuted with the senior DR Congo national team in a friendly 3–1 win over Madagascar on 8 June 2025."
+      },
+      {
+        "type": "event",
+        "text": "Fayulu made his professional debut for Sion in a 3–0 Swiss Super League win over Grasshopper.",
+        "quote": "Fayulu made his professional debut for the Swiss club in a 3–0 Swiss Super League win over Grasshopper on 22 May 2019."
+      },
+      {
+        "type": "event",
+        "text": "Fayulu moved on a season-long loan to Winterthur.",
+        "quote": "On 24 June 2022, Fayulu moved on a season-long loan to Winterthur.",
+        "rejected": true,
+        "reason": "check: same quote as a kept fact"
+      },
+      {
+        "type": "event",
+        "text": "Fayulu made his debut for the DR Congo senior national team in a 3–1 win over Madagascar.",
+        "quote": "He debuted with the senior DR Congo national team in a friendly 3–1 win over Madagascar on 8 June 2025.",
+        "rejected": true,
+        "reason": "check: same quote as a kept fact"
+      },
+      {
+        "type": "event",
+        "text": "Fayulu saved a penalty in the final of the second round of 2026 FIFA World Cup qualification, securing DR Congo's qualification for the inter-confederation play-offs.",
+        "quote": "On 16 November 2025, in the final of the second round of 2026 FIFA World Cup qualification, DR Congo had tied Nigeria 1–1... Fayulu... saved a penalty from Semi Ajayi which... secured DR Congo's qualification for the inter-confederation play-offs.",
+        "rejected": true
+      },
+      {
+        "type": "event",
+        "text": "Fayulu was included in the 26-man squad to represent DR Congo at the 2026 FIFA World Cup.",
+        "quote": "On May 19, 2026, he was included in the 26-man squad selected by head coach Sébastien Desabre to represent the DR Congo at the 2026 FIFA World Cup."
+      }
+    ],
+    "drafted_by": "qwen3.6-35b-a3b (agent7)",
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
+  },
+  "team": "DR Congo",
+  "squad_number": 16
+}

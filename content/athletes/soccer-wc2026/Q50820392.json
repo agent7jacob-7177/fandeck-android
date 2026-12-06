@@ -1,0 +1,149 @@
+{
+  "id": "Q50820392",
+  "name": "César Huerta",
+  "sport": "soccer",
+  "reviewed": false,
+  "description": "Mexican association football player",
+  "birth_date": "2000-12-03",
+  "birth_place": "Guadalajara",
+  "countries": [
+    "Mexico"
+  ],
+  "positions": [
+    "midfielder"
+  ],
+  "height_cm": 171,
+  "intro": {
+    "text": "César Saúl Huerta Valera is a Mexican professional footballer who plays as a winger for Liga MX club Pumas UNAM and the Mexico national team.",
+    "source_url": "https://en.wikipedia.org/wiki/C%C3%A9sar_Huerta",
+    "licence": "CC BY-SA 4.0"
+  },
+  "photo": {
+    "url": "https://upload.wikimedia.org/wikipedia/commons/2/24/Chino_Huerta.png",
+    "page_url": "https://commons.wikimedia.org/wiki/File:Chino_Huerta.png",
+    "credit": "ChaliGoL🦖",
+    "licence": "CC BY 3.0",
+    "licence_url": "https://creativecommons.org/licenses/by/3.0"
+  },
+  "teams": [
+    {
+      "team_id": "Q503321",
+      "team_name": "C.D. Guadalajara",
+      "kind": "club",
+      "loan": false,
+      "stats": {}
+    },
+    {
+      "team_id": "Q187528",
+      "team_name": "R.S.C. Anderlecht",
+      "kind": "club",
+      "loan": false,
+      "stats": {}
+    }
+  ],
+  "awards": [],
+  "facts": [
+    {
+      "text": "Huerta won the CONCACAF U-17 Championship with the Mexico U17 team in 2017.",
+      "source_url": "https://en.wikipedia.org/wiki/C%C3%A9sar_Huerta"
+    },
+    {
+      "text": "Huerta scored the first official goal for Mazatlán on 27 July 2020.",
+      "source_url": "https://en.wikipedia.org/wiki/C%C3%A9sar_Huerta"
+    }
+  ],
+  "events": [
+    {
+      "date": "2018-11-10",
+      "kind": "debut",
+      "text": "Huerta made his professional debut for Guadalajara in a league match against León.",
+      "source_url": "https://en.wikipedia.org/wiki/C%C3%A9sar_Huerta"
+    },
+    {
+      "date": "2022-06",
+      "kind": "other",
+      "text": "Huerta transferred to Pumas UNAM.",
+      "source_url": "https://en.wikipedia.org/wiki/C%C3%A9sar_Huerta"
+    },
+    {
+      "date": "2023-09-09",
+      "kind": "debut",
+      "text": "Huerta made his senior debut for Mexico in a friendly against Australia, scoring the equalizer.",
+      "source_url": "https://en.wikipedia.org/wiki/C%C3%A9sar_Huerta"
+    }
+  ],
+  "links": {
+    "wikipedia": "https://en.wikipedia.org/wiki/C%C3%A9sar_Huerta"
+  },
+  "sources": [
+    "https://www.wikidata.org/wiki/Q50820392",
+    "https://en.wikipedia.org/wiki/C%C3%A9sar_Huerta",
+    "https://commons.wikimedia.org/wiki/File:Chino_Huerta.png"
+  ],
+  "review": {
+    "status": "checked",
+    "flags": [
+      "no_club_stats",
+      "fewer_than_3_facts",
+      "position_differs_from_list",
+      "no_national_spell"
+    ],
+    "evidence": [
+      {
+        "type": "fact",
+        "text": "César Huerta was born on 3 December 2000.",
+        "quote": "César Saúl Huerta Valera (born 3 December 2000)",
+        "rejected": true,
+        "reason": "check: only repeats the birth date"
+      },
+      {
+        "type": "fact",
+        "text": "Huerta won the CONCACAF U-17 Championship with the Mexico U17 team in 2017.",
+        "quote": "participated at the 2017 CONCACAF U-17 Championship and subsequently won."
+      },
+      {
+        "type": "fact",
+        "text": "Huerta scored the first official goal for Mazatlán on 27 July 2020.",
+        "quote": "On 27 July 2020, Mazatlán made their debut in an official match, with Huerta scoring the very first official goal for the club."
+      },
+      {
+        "type": "fact",
+        "text": "Huerta won the CONCACAF Gold Cup with the senior Mexico national team in 2025.",
+        "quote": "CONCACAF Gold Cup: 2025",
+        "rejected": true
+      },
+      {
+        "type": "event",
+        "text": "Huerta made his professional debut for Guadalajara in a league match against León.",
+        "quote": "He made his professional debut on 10 November 2018, coming off the bench in a league match against León."
+      },
+      {
+        "type": "event",
+        "text": "Huerta scored the first official goal for Mazatlán FC.",
+        "quote": "On 27 July 2020, Mazatlán made their debut in an official match, with Huerta scoring the very first official goal for the club.",
+        "rejected": true,
+        "reason": "check: same quote as a kept fact"
+      },
+      {
+        "type": "event",
+        "text": "Huerta transferred to Pumas UNAM.",
+        "quote": "In June 2022, he was transferred to Pumas UNAM."
+      },
+      {
+        "type": "event",
+        "text": "Huerta made his senior debut for Mexico in a friendly against Australia, scoring the equalizer.",
+        "quote": "Huerta made his senior debut for Mexico on 9 September 2023, in a friendly match against Australia, entering in the second half for Alexis Vega at the 60th minute and later scoring the 2–2 equalizer towards the end of the match in the 83rd minute."
+      },
+      {
+        "type": "event",
+        "text": "Huerta made his debut for Anderlecht against Kortrijk, scoring in a 2–0 win.",
+        "quote": "On 19 January, Huerta made his debut with the club in a league match against Kortrijk, coming on as a substitute and scoring in a 2–0 win.",
+        "rejected": true
+      }
+    ],
+    "drafted_by": "qwen3.6-35b-a3b (agent07)",
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
+  },
+  "team": "Mexico",
+  "squad_number": 21
+}

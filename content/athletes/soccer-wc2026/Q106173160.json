@@ -1,0 +1,138 @@
+{
+  "id": "Q106173160",
+  "name": "Ibrahim Sadeh",
+  "sport": "soccer",
+  "reviewed": false,
+  "description": "Jordanian footballer",
+  "birth_date": "2000-04-27",
+  "birth_place": "Zarqa",
+  "countries": [
+    "Jordan"
+  ],
+  "positions": [
+    "midfielder"
+  ],
+  "height_cm": 181,
+  "intro": {
+    "text": "Ibrahim Mohammad Sami Sadeh is a Jordanian professional footballer who plays as a midfielder for Iraqi Stars League side Al-Karma and the Jordan national team.",
+    "source_url": "https://en.wikipedia.org/wiki/Ibrahim_Sadeh",
+    "licence": "CC BY-SA 4.0"
+  },
+  "teams": [
+    {
+      "team_id": "Q4702627",
+      "team_name": "Al-Jazeera",
+      "kind": "club",
+      "start": "2018",
+      "end": "2022",
+      "loan": false,
+      "stats": {}
+    },
+    {
+      "team_id": "Q275940",
+      "team_name": "Jordan men's national football team",
+      "kind": "national",
+      "start": "2021",
+      "loan": false,
+      "stats": {
+        "appearances": 30,
+        "goals": 1
+      }
+    },
+    {
+      "team_id": "Q2829355",
+      "team_name": "Al-Hussein SC",
+      "kind": "club",
+      "start": "2022",
+      "end": "2023",
+      "loan": false,
+      "stats": {}
+    },
+    {
+      "team_id": "Q284668",
+      "team_name": "Al-Zawra'a SC",
+      "kind": "club",
+      "start": "2023-01",
+      "end": "2023-05",
+      "loan": true,
+      "stats": {}
+    },
+    {
+      "team_id": "Q283981",
+      "team_name": "Al-Khor Sports Club",
+      "kind": "club",
+      "start": "2023-07",
+      "loan": false,
+      "stats": {}
+    }
+  ],
+  "awards": [],
+  "facts": [],
+  "events": [
+    {
+      "date": "2021-02-01",
+      "kind": "debut",
+      "text": "Ibrahim Sadeh made his debut for the Jordan national team in a friendly match against Tajikistan.",
+      "source_url": "https://en.wikipedia.org/wiki/Ibrahim_Sadeh"
+    },
+    {
+      "date": "2024-01",
+      "kind": "milestone",
+      "text": "Ibrahim Sadeh participated in the 2023 AFC Asian Cup with Jordan.",
+      "source_url": "https://en.wikipedia.org/wiki/Ibrahim_Sadeh"
+    }
+  ],
+  "links": {
+    "wikipedia": "https://en.wikipedia.org/wiki/Ibrahim_Sadeh"
+  },
+  "sources": [
+    "https://www.wikidata.org/wiki/Q106173160",
+    "https://en.wikipedia.org/wiki/Ibrahim_Sadeh"
+  ],
+  "review": {
+    "status": "checked",
+    "flags": [
+      "no_photo",
+      "no_club_stats",
+      "fewer_than_3_facts",
+      "club_not_in_teams"
+    ],
+    "evidence": [
+      {
+        "type": "fact",
+        "text": "Ibrahim Sadeh was born on 27 April 2000.",
+        "quote": "born 27 April 2000",
+        "rejected": true,
+        "reason": "check: only repeats the birth date"
+      },
+      {
+        "type": "fact",
+        "text": "Ibrahim Sadeh plays as a midfielder.",
+        "quote": "plays as a midfielder",
+        "rejected": true,
+        "reason": "check: present-tense club or role claim"
+      },
+      {
+        "type": "fact",
+        "text": "Ibrahim Sadeh plays for the Jordanian national team.",
+        "quote": "the Jordan national team",
+        "rejected": true,
+        "reason": "check: present-tense club or role claim"
+      },
+      {
+        "type": "event",
+        "text": "Ibrahim Sadeh made his debut for the Jordan national team in a friendly match against Tajikistan.",
+        "quote": "Sadeh debuted for the Jordan national team in a 2–0 friendly win over Tajikistan on 1 February 2021."
+      },
+      {
+        "type": "event",
+        "text": "Ibrahim Sadeh participated in the 2023 AFC Asian Cup with Jordan.",
+        "quote": "In January 2024, Sadeh took part in the 2023 AFC Asian Cup with Jordan."
+      }
+    ],
+    "drafted_by": "qwen3.6-35b-a3b (agent07)",
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
+  },
+  "team": "Jordan",
+  "squad_number": 15
+}

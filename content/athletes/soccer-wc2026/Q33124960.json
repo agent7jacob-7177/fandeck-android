@@ -1,0 +1,87 @@
+{
+  "id": "Q33124960",
+  "name": "Salim Obaid",
+  "sport": "soccer",
+  "reviewed": false,
+  "description": "Jordanian association football player",
+  "birth_date": "1992-01-17",
+  "birth_place": "Amman",
+  "countries": [
+    "Jordan"
+  ],
+  "positions": [
+    "defender"
+  ],
+  "intro": {
+    "text": "Saleem Amer Obaid is a Jordanian footballer who plays as a left back for Jordanian Pro League side Al-Hussein and the Jordan national team.",
+    "source_url": "https://en.wikipedia.org/wiki/Salim_Obaid",
+    "licence": "CC BY-SA 4.0"
+  },
+  "teams": [
+    {
+      "team_id": "Q2829200",
+      "team_name": "Al-Ahli",
+      "kind": "club",
+      "loan": false,
+      "stats": {}
+    }
+  ],
+  "awards": [],
+  "facts": [],
+  "events": [
+    {
+      "date": "2019-03-23",
+      "kind": "debut",
+      "text": "He made his debut for the Jordan national football team against Syria.",
+      "source_url": "https://en.wikipedia.org/wiki/Salim_Obaid"
+    }
+  ],
+  "links": {
+    "wikipedia": "https://en.wikipedia.org/wiki/Salim_Obaid"
+  },
+  "sources": [
+    "https://www.wikidata.org/wiki/Q33124960",
+    "https://en.wikipedia.org/wiki/Salim_Obaid"
+  ],
+  "review": {
+    "status": "checked",
+    "flags": [
+      "no_photo",
+      "no_club_stats",
+      "fewer_than_3_facts",
+      "club_not_in_teams",
+      "no_national_spell"
+    ],
+    "evidence": [
+      {
+        "type": "fact",
+        "text": "Salim Obaid was born on 17 January 1992.",
+        "quote": "born 17 January 1992",
+        "rejected": true,
+        "reason": "check: only repeats the birth date"
+      },
+      {
+        "type": "fact",
+        "text": "He plays as a left back for the Jordanian Pro League side Al-Hussein.",
+        "quote": "plays as a left back for Jordanian Pro League side  Al-Hussein",
+        "rejected": true,
+        "reason": "check: present-tense club or role claim"
+      },
+      {
+        "type": "fact",
+        "text": "He represents the Jordan national team.",
+        "quote": "the Jordan national team",
+        "rejected": true
+      },
+      {
+        "type": "event",
+        "text": "He made his debut for the Jordan national football team against Syria.",
+        "quote": "He made his debut for the Jordan national football team on 23 March 2019 in a 2019 International Friendship Championship game against Syria"
+      }
+    ],
+    "drafted_by": "qwen3.6-35b-a3b (agent7)",
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
+  },
+  "team": "Jordan",
+  "squad_number": 17
+}

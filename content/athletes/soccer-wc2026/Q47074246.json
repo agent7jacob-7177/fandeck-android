@@ -1,0 +1,143 @@
+{
+  "id": "Q47074246",
+  "name": "Nasser Al-Dawsari",
+  "sport": "soccer",
+  "reviewed": false,
+  "description": "Saudi footballer",
+  "birth_date": "1998-12-19",
+  "birth_place": "Riyadh",
+  "countries": [
+    "Saudi Arabia"
+  ],
+  "positions": [
+    "midfielder"
+  ],
+  "height_cm": 178,
+  "intro": {
+    "text": "Nasser Essa Shafi Al-Shardan Al-Dawsari is a Saudi Arabian professional footballer who plays as a left-back, defensive-midfielder or central-midfielder for Saudi Pro League club Al Hilal and the Saudi Arabia national team.",
+    "source_url": "https://en.wikipedia.org/wiki/Nasser_Al-Dawsari",
+    "licence": "CC BY-SA 4.0"
+  },
+  "photo": {
+    "url": "https://upload.wikimedia.org/wikipedia/commons/1/15/Saudi_Arabia_v_Oman_%289%29_%28cropped%29.jpg",
+    "page_url": "https://commons.wikimedia.org/wiki/File:Saudi_Arabia_v_Oman_(9)_(cropped).jpg",
+    "credit": "Foad Ashtari",
+    "licence": "CC BY 4.0",
+    "licence_url": "https://creativecommons.org/licenses/by/4.0"
+  },
+  "teams": [
+    {
+      "team_id": "Q73965",
+      "team_name": "Al Hilal SFC",
+      "kind": "club",
+      "start": "2018",
+      "loan": false,
+      "stats": {
+        "appearances": 61,
+        "goals": 1
+      }
+    },
+    {
+      "team_id": "Q189723",
+      "team_name": "Saudi Arabia men's national football team",
+      "kind": "national",
+      "start": "2021",
+      "loan": false,
+      "stats": {
+        "appearances": 9,
+        "goals": 0
+      }
+    }
+  ],
+  "awards": [],
+  "facts": [
+    {
+      "text": "Al-Dawsari won the AFC Champions League in 2019 and 2021.",
+      "source_url": "https://en.wikipedia.org/wiki/Nasser_Al-Dawsari"
+    },
+    {
+      "text": "Al-Dawsari holds the record for the fastest goal in the AFC Champions League Final.",
+      "source_url": "https://en.wikipedia.org/wiki/Nasser_Al-Dawsari"
+    }
+  ],
+  "events": [
+    {
+      "date": "2011",
+      "kind": "debut",
+      "text": "Al-Dawsari started his career at Al Hilal at the age of 13.",
+      "source_url": "https://en.wikipedia.org/wiki/Nasser_Al-Dawsari"
+    },
+    {
+      "date": "2021-11-23",
+      "kind": "record",
+      "text": "Al-Dawsari scored the fastest goal ever in the AFC Champions League, 16 seconds into a game against Pohang Steelers.",
+      "source_url": "https://en.wikipedia.org/wiki/Nasser_Al-Dawsari"
+    },
+    {
+      "date": "2026-05-31",
+      "kind": "other",
+      "text": "Al-Dawsari was named in the 26-man squad for the 2026 FIFA World Cup.",
+      "source_url": "https://en.wikipedia.org/wiki/Nasser_Al-Dawsari"
+    }
+  ],
+  "links": {
+    "wikipedia": "https://en.wikipedia.org/wiki/Nasser_Al-Dawsari"
+  },
+  "sources": [
+    "https://www.wikidata.org/wiki/Q47074246",
+    "https://en.wikipedia.org/wiki/Nasser_Al-Dawsari",
+    "https://commons.wikimedia.org/wiki/File:Saudi_Arabia_v_Oman_(9)_(cropped).jpg"
+  ],
+  "review": {
+    "status": "checked",
+    "flags": [
+      "fewer_than_3_facts",
+      "record_claim"
+    ],
+    "evidence": [
+      {
+        "type": "fact",
+        "text": "Nasser Al-Dawsari was born on 19 December 1998.",
+        "quote": "born 19 December 1998",
+        "rejected": true,
+        "reason": "check: only repeats the birth date"
+      },
+      {
+        "type": "fact",
+        "text": "Al-Dawsari plays as a left-back, defensive-midfielder or central-midfielder.",
+        "quote": "plays as a left-back, defensive-midfielder or central-midfielder",
+        "rejected": true,
+        "reason": "check: present-tense club or role claim"
+      },
+      {
+        "type": "fact",
+        "text": "Al-Dawsari won the AFC Champions League in 2019 and 2021.",
+        "quote": "AFC Champions League: 2019, 2021"
+      },
+      {
+        "type": "fact",
+        "text": "Al-Dawsari holds the record for the fastest goal in the AFC Champions League Final.",
+        "quote": "Fastest goal in the AFC Champions League Final: 2021 (16 seconds in against Pohang Steelers)"
+      },
+      {
+        "type": "event",
+        "text": "Al-Dawsari started his career at Al Hilal at the age of 13.",
+        "quote": "Al-Dawsari started his career at Al Hilal in 2011 at the age of 13."
+      },
+      {
+        "type": "event",
+        "text": "Al-Dawsari scored the fastest goal ever in the AFC Champions League, 16 seconds into a game against Pohang Steelers.",
+        "quote": "On 23 November 2021, Al-Dawsari scored the fastest goal ever in the AFC Champions League, just 16 seconds into the game, propelling his side to a 2–0 victory over Pohang Steelers"
+      },
+      {
+        "type": "event",
+        "text": "Al-Dawsari was named in the 26-man squad for the 2026 FIFA World Cup.",
+        "quote": "On 31 May 2026, he was named in the 26-man squad for the 2026 FIFA World Cup."
+      }
+    ],
+    "drafted_by": "qwen3.6-35b-a3b (agent07)",
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
+  },
+  "team": "Saudi Arabia",
+  "squad_number": 6
+}

@@ -1,0 +1,141 @@
+{
+  "id": "Q105920173",
+  "name": "Pedro Vite",
+  "sport": "soccer",
+  "reviewed": false,
+  "description": "Ecuadorian footballer",
+  "birth_date": "2002-03-09",
+  "birth_place": "Babahoyo",
+  "countries": [
+    "Ecuador"
+  ],
+  "positions": [
+    "midfielder"
+  ],
+  "height_cm": 173,
+  "intro": {
+    "text": "Pedro Jeampierre Vite Uca is an Ecuadorian professional footballer who plays as an attacking midfielder for Liga MX club Pumas UNAM and the Ecuador national team.",
+    "source_url": "https://en.wikipedia.org/wiki/Pedro_Vite",
+    "licence": "CC BY-SA 4.0"
+  },
+  "photo": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9c/Pedro_Vite_Cote_D%27Ivoire_v_Ecuador_14_June_2026-71.jpg/960px-Pedro_Vite_Cote_D%27Ivoire_v_Ecuador_14_June_2026-71.jpg",
+    "page_url": "https://commons.wikimedia.org/wiki/File:Pedro_Vite_Cote_D%27Ivoire_v_Ecuador_14_June_2026-71.jpg",
+    "credit": "Bryan Berlin",
+    "licence": "CC BY-SA 4.0",
+    "licence_url": "https://creativecommons.org/licenses/by-sa/4.0"
+  },
+  "teams": [
+    {
+      "team_id": "Q196107",
+      "team_name": "Vancouver Whitecaps FC",
+      "kind": "club",
+      "start": "2021",
+      "end": "2025",
+      "loan": false,
+      "stats": {}
+    }
+  ],
+  "awards": [],
+  "facts": [
+    {
+      "text": "Vite made his professional debut for Independiente Juniors in 2019.",
+      "source_url": "https://en.wikipedia.org/wiki/Pedro_Vite"
+    }
+  ],
+  "events": [
+    {
+      "date": "2019",
+      "kind": "debut",
+      "text": "Vite made his professional debut for Independiente Juniors in the Ecuadorian Serie B.",
+      "source_url": "https://en.wikipedia.org/wiki/Pedro_Vite"
+    },
+    {
+      "date": "2020",
+      "kind": "milestone",
+      "text": "Vite helped Independiente del Valle win the U-20 Copa Libertadores.",
+      "source_url": "https://en.wikipedia.org/wiki/Pedro_Vite"
+    },
+    {
+      "date": "2026-05-31",
+      "kind": "milestone",
+      "text": "Vite was selected in the 26-man squad for the 2026 FIFA World Cup.",
+      "source_url": "https://en.wikipedia.org/wiki/Pedro_Vite"
+    }
+  ],
+  "links": {
+    "wikipedia": "https://en.wikipedia.org/wiki/Pedro_Vite"
+  },
+  "sources": [
+    "https://www.wikidata.org/wiki/Q105920173",
+    "https://en.wikipedia.org/wiki/Pedro_Vite",
+    "https://commons.wikimedia.org/wiki/File:Pedro_Vite_Cote_D%27Ivoire_v_Ecuador_14_June_2026-71.jpg"
+  ],
+  "review": {
+    "status": "checked",
+    "flags": [
+      "no_club_stats",
+      "fewer_than_3_facts",
+      "club_not_in_teams",
+      "no_national_spell"
+    ],
+    "evidence": [
+      {
+        "type": "fact",
+        "text": "Pedro Vite was born on 9 March 2002.",
+        "quote": "Pedro Jeampierre Vite Uca (born 9 March 2002)",
+        "rejected": true,
+        "reason": "check: only repeats the birth date"
+      },
+      {
+        "type": "fact",
+        "text": "Vite helped Independiente del Valle win the U-20 Copa Libertadores in 2020.",
+        "quote": "help the team win the U-20 Copa Libertadores in 2020",
+        "rejected": true
+      },
+      {
+        "type": "fact",
+        "text": "Vite made his professional debut for Independiente Juniors in 2019.",
+        "quote": "He made his professional debut for Independiente's reserve team, Independiente Juniors, in 2019"
+      },
+      {
+        "type": "fact",
+        "text": "Vite won the Canadian Championship with Vancouver Whitecaps in 2022, 2023, and 2024.",
+        "quote": "Canadian Championship: 2022, 2023, 2024",
+        "rejected": true
+      },
+      {
+        "type": "event",
+        "text": "Vite made his professional debut for Independiente Juniors in the Ecuadorian Serie B.",
+        "quote": "He made his professional debut for Independiente's reserve team, Independiente Juniors, in 2019 in the Ecuadorian Serie B."
+      },
+      {
+        "type": "event",
+        "text": "Vite helped Independiente del Valle win the U-20 Copa Libertadores.",
+        "quote": "going on to help the team win the U-20 Copa Libertadores in 2020."
+      },
+      {
+        "type": "event",
+        "text": "Vite signed with Major League Soccer side Vancouver Whitecaps FC.",
+        "quote": "On 5 August 2021, Vite signed with Major League Soccer side Vancouver Whitecaps FC.",
+        "rejected": true,
+        "reason": "check: transfer that repeats a team spell"
+      },
+      {
+        "type": "event",
+        "text": "Vancouver Whitecaps won the Canadian Championship.",
+        "quote": "Canadian Championship: 2022, 2023, 2024",
+        "rejected": true
+      },
+      {
+        "type": "event",
+        "text": "Vite was selected in the 26-man squad for the 2026 FIFA World Cup.",
+        "quote": "On 31 May 2026, Vite was selected in the 26-man squad for the 2026 FIFA World Cup."
+      }
+    ],
+    "drafted_by": "qwen3.6-35b-a3b (agent7)",
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
+  },
+  "team": "Ecuador",
+  "squad_number": 15
+}

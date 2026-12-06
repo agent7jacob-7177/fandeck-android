@@ -1,0 +1,124 @@
+{
+  "id": "Q140007173",
+  "name": "Mladen Jurkas",
+  "sport": "soccer",
+  "reviewed": false,
+  "description": "Bosnian footballer",
+  "birth_date": "2007-10-07",
+  "birth_place": "Doboj",
+  "countries": [
+    "Bosnia and Herzegovina"
+  ],
+  "positions": [
+    "goalkeeper"
+  ],
+  "height_cm": 193,
+  "intro": {
+    "text": "Mladen Jurkas is a Bosnian professional footballer who plays as a goalkeeper for Bosnian Premier League club Borac Banja Luka.",
+    "source_url": "https://en.wikipedia.org/wiki/Mladen_Jurkas",
+    "licence": "CC BY-SA 4.0"
+  },
+  "teams": [
+    {
+      "team_id": "Q430190",
+      "team_name": "Bosnia and Herzegovina national under-17 football team",
+      "kind": "youth",
+      "start": "2023",
+      "end": "2024",
+      "loan": false,
+      "stats": {
+        "appearances": 9,
+        "goals": 0
+      }
+    },
+    {
+      "team_id": "Q128897",
+      "team_name": "FK Borac Banja Luka",
+      "kind": "club",
+      "start": "2025",
+      "loan": false,
+      "stats": {
+        "appearances": 33,
+        "goals": 0
+      }
+    },
+    {
+      "team_id": "Q769512",
+      "team_name": "Bosnia and Herzegovina national under-21 football team",
+      "kind": "youth",
+      "start": "2025",
+      "loan": false,
+      "stats": {
+        "appearances": 4,
+        "goals": 0
+      }
+    }
+  ],
+  "awards": [],
+  "facts": [],
+  "events": [
+    {
+      "date": "2025",
+      "kind": "debut",
+      "text": "Mladen Jurkas started his professional career at Borac Banja Luka at the age of 16.",
+      "source_url": "https://en.wikipedia.org/wiki/Mladen_Jurkas"
+    },
+    {
+      "date": "2026",
+      "kind": "milestone",
+      "text": "Mladen Jurkas was named to Bosnia and Herzegovina's squad for the 2026 FIFA World Cup.",
+      "source_url": "https://en.wikipedia.org/wiki/Mladen_Jurkas"
+    }
+  ],
+  "links": {
+    "wikipedia": "https://en.wikipedia.org/wiki/Mladen_Jurkas"
+  },
+  "sources": [
+    "https://www.wikidata.org/wiki/Q140007173",
+    "https://en.wikipedia.org/wiki/Mladen_Jurkas"
+  ],
+  "review": {
+    "status": "checked",
+    "flags": [
+      "no_photo",
+      "fewer_than_3_facts",
+      "no_national_spell"
+    ],
+    "evidence": [
+      {
+        "type": "fact",
+        "text": "Mladen Jurkas was born on 7 October 2007.",
+        "quote": "Mladen Jurkas (born 7 October 2007)",
+        "rejected": true,
+        "reason": "check: only repeats the birth date"
+      },
+      {
+        "type": "fact",
+        "text": "Mladen Jurkas plays as a goalkeeper for Borac Banja Luka.",
+        "quote": "plays as a goalkeeper for Bosnian Premier League club Borac Banja Luka",
+        "rejected": true,
+        "reason": "check: present-tense club or role claim"
+      },
+      {
+        "type": "fact",
+        "text": "Mladen Jurkas won the Bosnian Premier League title with Borac Banja Luka in the 2025–26 season.",
+        "quote": "Bosnian Premier League: 2025–26",
+        "rejected": true
+      },
+      {
+        "type": "event",
+        "text": "Mladen Jurkas started his professional career at Borac Banja Luka at the age of 16.",
+        "quote": "Jurkas started his professional career at Borac Banja Luka in 2025, at the age of 16."
+      },
+      {
+        "type": "event",
+        "text": "Mladen Jurkas was named to Bosnia and Herzegovina's squad for the 2026 FIFA World Cup.",
+        "quote": "In May 2026, Jurkas was named to Bosnia and Herzegovina's squad for the 2026 FIFA World Cup."
+      }
+    ],
+    "drafted_by": "qwen3.6-35b-a3b (agent07)",
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
+  },
+  "team": "Bosnia and Herzegovina",
+  "squad_number": 12
+}

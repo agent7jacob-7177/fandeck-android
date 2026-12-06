@@ -1,0 +1,118 @@
+{
+  "id": "Q22812486",
+  "name": "Alaa Al Hejji",
+  "sport": "soccer",
+  "reviewed": false,
+  "description": "Saudi footballer",
+  "birth_date": "1995-12-03",
+  "birth_place": "Sakakah",
+  "countries": [
+    "Saudi Arabia"
+  ],
+  "positions": [
+    "midfielder"
+  ],
+  "height_cm": 178,
+  "intro": {
+    "text": "Alaa Haji Al Hejji is a Saudi Arabian professional footballer who plays for Neom in the Saudi Professional League and the Saudi Arabia national team.",
+    "source_url": "https://en.wikipedia.org/wiki/Alaa_Al-Hejji",
+    "licence": "CC BY-SA 4.0"
+  },
+  "teams": [
+    {
+      "team_id": "Q2027718",
+      "team_name": "Al-Khaleej FC",
+      "kind": "club",
+      "start": "2015",
+      "loan": false,
+      "stats": {}
+    }
+  ],
+  "awards": [],
+  "facts": [],
+  "events": [
+    {
+      "date": "2020-03-07",
+      "kind": "other",
+      "text": "Al Hejji joined Al-Wehda on a pre-contract agreement.",
+      "source_url": "https://en.wikipedia.org/wiki/Alaa_Al-Hejji"
+    },
+    {
+      "date": "2025-07-17",
+      "kind": "other",
+      "text": "Al Hejji joined the newly-promoted Saudi Pro League club Neom.",
+      "source_url": "https://en.wikipedia.org/wiki/Alaa_Al-Hejji"
+    },
+    {
+      "date": "2026-05-31",
+      "kind": "milestone",
+      "text": "Al Hejji was named in the 26-man squad for the 2026 FIFA World Cup.",
+      "source_url": "https://en.wikipedia.org/wiki/Alaa_Al-Hejji"
+    }
+  ],
+  "links": {
+    "wikipedia": "https://en.wikipedia.org/wiki/Alaa_Al-Hejji"
+  },
+  "sources": [
+    "https://www.wikidata.org/wiki/Q22812486",
+    "https://en.wikipedia.org/wiki/Alaa_Al-Hejji"
+  ],
+  "review": {
+    "status": "checked",
+    "flags": [
+      "no_photo",
+      "no_club_stats",
+      "fewer_than_3_facts",
+      "club_not_in_teams",
+      "no_national_spell",
+      "name_differs"
+    ],
+    "evidence": [
+      {
+        "type": "fact",
+        "text": "Alaa Al Hejji was born on 3 December 1995.",
+        "quote": "born 3 December 1995",
+        "rejected": true,
+        "reason": "check: only repeats the birth date"
+      },
+      {
+        "type": "fact",
+        "text": "Alaa Al Hejji is a Saudi Arabian professional footballer.",
+        "quote": "is a Saudi Arabian professional footballer",
+        "rejected": true
+      },
+      {
+        "type": "fact",
+        "text": "Alaa Al Hejji plays for Neom in the Saudi Professional League.",
+        "quote": "plays for Neom in the Saudi Professional League",
+        "rejected": true,
+        "reason": "check: present-tense club or role claim"
+      },
+      {
+        "type": "fact",
+        "text": "Alaa Al Hejji plays for the Saudi Arabia national team.",
+        "quote": "and the Saudi Arabia national team",
+        "rejected": true
+      },
+      {
+        "type": "event",
+        "text": "Al Hejji joined Al-Wehda on a pre-contract agreement.",
+        "quote": "On 7 March 2020, Al Hejji joined Al-Wehda on a pre-contract agreement."
+      },
+      {
+        "type": "event",
+        "text": "Al Hejji joined the newly-promoted Saudi Pro League club Neom.",
+        "quote": "On 17 July 2025, Al Hejji joined newly-promoted Saudi Pro League club Neom."
+      },
+      {
+        "type": "event",
+        "text": "Al Hejji was named in the 26-man squad for the 2026 FIFA World Cup.",
+        "quote": "On 31 May 2026, he was named in the 26-man squad for the 2026 FIFA World Cup."
+      }
+    ],
+    "drafted_by": "qwen3.6-35b-a3b (agent7)",
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
+  },
+  "team": "Saudi Arabia",
+  "squad_number": 18
+}
