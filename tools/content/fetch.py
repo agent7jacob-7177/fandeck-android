@@ -19,7 +19,7 @@ from concurrent.futures import ThreadPoolExecutor, as_completed
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from wikidata_map import credit_from_artist  # noqa: E402
+from wikidata_map import THUMB_URL, THUMB_WIDTH, credit_from_artist  # noqa: E402
 
 # ---------------------------------------------------------------------------
 # Constants
@@ -478,9 +478,12 @@ def photo_from_imageinfo(info: dict | None) -> dict | None:
     licence = (meta.get("LicenseShortName", {}).get("value") or "").strip()
     credit = credit_from_artist(meta.get("Artist", {}).get("value"))
     page_url = info.get("descriptionurl")
-    url = info.get("thumburl") or info.get("url")
-    if url:
-        url = url.split("?", 1)[0]  # drop Commons' utm_* tracking parameters
+    url = (info.get("thumburl") or info.get("url") or "").split("?", 1)[0]  # drop Commons' utm_* parameters
+    thumb = THUMB_URL.match(url)
+    if thumb and int(thumb.group(2)) != THUMB_WIDTH and info.get("url"):
+        # For a file narrower than 960 px Commons may hand back a smaller standard step (500 px) instead
+        # of the original; the contract wants the 960 step or the original (DATA_FORMAT section 7).
+        url = info["url"].split("?", 1)[0]
     if not (licence and credit and page_url and url):
         return None
     if not ALLOWED_LICENCE.match(licence):

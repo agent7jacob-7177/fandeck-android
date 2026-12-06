@@ -243,9 +243,10 @@ def test_opinion_and_present_tense_role_are_dropped():
         ("He is a Czech professional footballer who plays as a goalkeeper for PSV.",
          "He is a Czech professional footballer who plays as a goalkeeper for PSV."),
         ("He won the Czech Cup in 2022.", "He won the Czech Cup in 2022."),
+        ("He was named the league's best player in 2023.", "He was named the league's best player in 2023."),
     ])
     entry = _check(a)
-    assert [f["text"] for f in a["facts"]] == ["He won the Czech Cup in 2022."]
+    assert [f["text"] for f in a["facts"]] == ["He won the Czech Cup in 2022.", "He was named the league's best player in 2023."]
     assert [d["reason"] for d in entry["dropped_by_check"]] == [
         "opinion or praise", "present-tense club or role claim", "present-tense club or role claim"]
 
@@ -342,6 +343,18 @@ def test_birth_date_odd():
     del a["birth_date"]
     assert "birth_date_odd" in _check(a)["review_flags"]
     assert "birth_date_odd" not in _check(_athlete(birth_date="1990-06-12"))["review_flags"]
+
+
+def test_rerun_reports_the_same_drops_and_list_position():
+    a = _with_items(_athlete(positions=[]), facts=[
+        ("He plays as a goalkeeper for PSV.", "He plays as a goalkeeper for PSV."),
+        ("He won the Czech Cup in 2022.", "He won the Czech Cup in 2022."),
+    ])
+    first = _check(a)
+    second = _check(a)
+    assert first["dropped_by_check"] == second["dropped_by_check"] == [
+        {"type": "fact", "text": "He plays as a goalkeeper for PSV.", "reason": "present-tense club or role claim"}]
+    assert "position_from_list" in second["info_flags"] and a["positions"] == ["goalkeeper"]
 
 
 def test_rerun_keeps_fetch_flags_and_does_not_duplicate():
@@ -442,3 +455,29 @@ def test_validate_extra_catches_an_unlisted_bad_pack(tmp_path):
     (tmp_path / "soccer" / "wc2026.json").write_text(json.dumps(pack), encoding="utf-8")
     assert any("'team'" in p for p in v.validate_extra_file("soccer/wc2026.json", tmp_path))
     assert v.validate_extra_file("soccer/missing.json", tmp_path) == ["soccer/missing.json: does not exist"]
+
+
+# ── Photo URL: a smaller thumbnail step becomes the original ────────────────
+
+
+def test_photo_uses_the_original_when_commons_returns_a_smaller_step():
+    base = "https://upload.wikimedia.org/wikipedia/commons/3/3a/Francis_de_Vries.jpg"
+    info = {
+        "url": base + "?utm_source=commons.wikimedia.org&utm_content=original",
+        "thumburl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3a/Francis_de_Vries.jpg/"
+                    "500px-Francis_de_Vries.jpg?utm_source=commons.wikimedia.org",
+        "descriptionurl": "https://commons.wikimedia.org/wiki/File:Francis_de_Vries.jpg",
+        "extmetadata": {"LicenseShortName": {"value": "CC BY-SA 4.0"}, "Artist": {"value": "Jane Doe"}},
+    }
+    photo = fh.photo_from_imageinfo(info)
+    assert photo["url"] == base
+    info["thumburl"] = info["thumburl"].replace("500px-", "960px-")
+    assert fh.photo_from_imageinfo(info)["url"].endswith("/960px-Francis_de_Vries.jpg")
+
+
+def test_positions_seen_in_the_world_cup_squads_map_to_the_vocabulary():
+    import wikidata_map as wm
+
+    raw = ["left winger", "right winger", "inverted winger", "right-back", "left back", "attacker", "stopper"]
+    out = wm.normalise_positions(raw, "soccer")
+    assert out == ["winger", "full-back", "forward", "centre-back"]

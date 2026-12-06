@@ -70,7 +70,7 @@ OWN_FLAGS = set(REVIEW_FLAGS) | {
 
 OPINION = re.compile(
     r"\b(widely (regarded|considered)|regarded as|considered (one|the|to be)|one of the (best|greatest|finest|most talented)"
-    r"|greatest|legendary|world-class|best players?)\b",
+    r"|greatest|legendary|world-class)\b",
     re.IGNORECASE,
 )
 PRESENT_ROLE = re.compile(
@@ -288,12 +288,16 @@ def athlete_flags(athlete: dict, row: dict, tournament_start: str) -> list[str]:
 
 def check_athlete(athlete: dict, row: dict, today: str, tournament_start: str) -> dict:
     """Apply the item and athlete rules in place; return the report entry."""
-    dropped = check_items(athlete, today)
     review = athlete.setdefault("review", {})
+    had_list_position = "position_from_list" in review.get("flags", [])
+    check_items(athlete, today)
     kept = [f for f in review.get("flags", []) if f not in OWN_FLAGS and f != "fewer_than_3_facts"]
     if len(athlete.get("facts", [])) < 3:
         kept.append("fewer_than_3_facts")
     flags = list(dict.fromkeys(kept + athlete_flags(athlete, row, tournament_start)))
+    group = LIST_GROUP.get((row.get("position") or "").strip().upper())
+    if had_list_position and athlete.get("positions") == [group]:
+        flags.append("position_from_list")  # set by an earlier run; keep saying where it came from
     if "position_from_list" in flags:
         # Wikidata lists no position: use the squad list's group (GK/DF/MF/FW), a vocabulary position.
         athlete["positions"] = [LIST_GROUP[row["position"].strip().upper()]]
@@ -311,6 +315,11 @@ def check_athlete(athlete: dict, row: dict, today: str, tournament_start: str) -
     else:
         athlete.pop("squad_number", None)
     evidence = review.get("evidence", [])
+    # Everything this step ever dropped, so a re-run reports the same list (the drops live in evidence).
+    dropped = [
+        {"type": e.get("type"), "text": e.get("text"), "reason": e["reason"][len("check: "):]}
+        for e in evidence if str(e.get("reason", "")).startswith("check: ")
+    ]
     return {
         "id": athlete["id"],
         "name": athlete.get("name"),
