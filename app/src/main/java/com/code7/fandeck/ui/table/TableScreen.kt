@@ -69,6 +69,7 @@ import androidx.compose.ui.layout.SubcomposeLayout
 import androidx.compose.ui.layout.onGloballyPositioned
 import androidx.compose.ui.layout.onSizeChanged
 import androidx.compose.ui.layout.positionInRoot
+import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.LocalViewConfiguration
 import androidx.compose.ui.platform.ViewConfiguration
@@ -160,6 +161,17 @@ internal object TableSpec {
      */
     const val MIN_CARD_WIDTH = 72f
     const val MIN_COLUMNS = 3
+
+    /**
+     * A deal grows past the device's baseline (10 cards on phones, 16 on tablets) only while every
+     * card stays at least this wide (dp, the mockup's card; grown by a large font scale), so a
+     * bigger window holds more cards rather than bigger ones (task 554). Today's phones (411dp wide
+     * and narrower) lay out cards under 98dp, so they keep 10.
+     */
+    const val ROOMY_CARD_WIDTH = 98f
+
+    /** The most cards a deal holds on any window: past this the table reads as a list, not a hand. */
+    const val MAX_CARDS = 24
 
     /** Rows of width-bound cards close up to this many card heights apart (a 30% gap for the names). */
     const val ROW_PITCH = 1.3f
@@ -290,6 +302,28 @@ internal object TableGeometry {
         val fit = (width / (minCard + TableSpec.JITTER)).toInt()
         if (fit < TableSpec.PHONE_COLUMNS) return TableSpec.MIN_COLUMNS
         return (TableSpec.PHONE_COLUMNS..fit).maxBy { cardWidth(count, TableArea(width, height, it, bottom)) }
+    }
+
+    /**
+     * How many cards to deal on a [width] by [height] table (task 554): the most, up to
+     * [TableSpec.MAX_CARDS], that keep every card at least [TableSpec.ROOMY_CARD_WIDTH] wide (grown
+     * by a large [fontScale]) on the columns [columns] picks for them; never fewer than [baseline].
+     * Sizes are dp, from the window, never raw pixels.
+     */
+    fun capacity(
+        width: Float,
+        height: Float,
+        baseline: Int,
+        fontScale: Float = 1f,
+        bottom: Float = TableSpec.DECK_STRIP,
+    ): Int {
+        if (width <= 0f || height <= 0f) return baseline
+        val roomy = TableSpec.ROOMY_CARD_WIDTH * fontScale.coerceAtLeast(1f)
+        return ((baseline + 1)..TableSpec.MAX_CARDS)
+            .takeWhile { count ->
+                val columns = columns(width, height, count, fontScale, bottom)
+                cardWidth(count, TableArea(width, height, columns, bottom)) >= roomy
+            }.lastOrNull() ?: baseline
     }
 
     /**
@@ -562,8 +596,7 @@ private fun TableWithSheets(
     var pinId by rememberSaveable { mutableStateOf<String?>(null) }
     val pinRequest = rememberPinRequest(pinId, state, overlayViewModel)
     var why by rememberSaveable { mutableStateOf(false) }
-    val sheet = interestSheet(state).takeIf { why }
-    InterestSheetHost(sheet, viewModel::resetInterests, { why = false }, reduceMotion) {
+    InterestSheetHost(interestSheet(state).takeIf { why }, viewModel::resetInterests, { why = false }, reduceMotion) {
         PinSheetHost(pinRequest, PinSheetActions(overlayViewModel::pin, overlayViewModel::unpin) { pinId = null }) {
             CardOverlay(
                 state = overlay,
@@ -597,6 +630,7 @@ private fun TableWithSheets(
                     onCardHold = { id -> if (overlay == CardOverlayUiState.Closed) pinId = id },
                     onKeepSlot = viewModel::keepSlot,
                     onColumns = { viewModel.columns = it },
+                    onCapacity = { viewModel.cardCount = it },
                     interestActions = interestActions(viewModel, openDeck) { why = true },
                     reduceMotion = reduceMotion,
                     overlay = TableOverlayLink(inView, liftedId, drift = inView) { id, spot -> spots[id] = spot },
@@ -733,6 +767,7 @@ fun TableContent(
     interestActions: TableInterestActions = TableInterestActions(),
     onColumns: (Int) -> Unit = {},
     offline: Boolean = false,
+    onCapacity: (Int) -> Unit = {},
 ) {
     val tilt = rememberTableTilt(enabled = overlay.drift && !reduceMotion)
     CompositionLocalProvider(LocalTableTilt provides tilt) {
@@ -743,7 +778,7 @@ fun TableContent(
                 onCardClick,
                 onCardHold,
                 onDismissNotice,
-                GridLink(onKeepSlot, onColumns),
+                GridLink(onKeepSlot, onColumns, onCapacity),
                 overlay,
             ),
             onSearch,
@@ -781,6 +816,14 @@ private fun TableLayers(
         ) {
             val width = maxWidth.value
             val height = maxHeight.value
+            // How many cards the next deal holds, from the window in dp (task 554).
+            val baseline = TableViewModel.cardCount(LocalConfiguration.current.smallestScreenWidthDp)
+            val fontScale = LocalDensity.current.fontScale
+            val capacity =
+                remember(width, height, baseline, fontScale) {
+                    TableGeometry.capacity(width, height, baseline, fontScale)
+                }
+            LaunchedEffect(capacity) { actions.grid.capacity(capacity) }
             when (state) {
                 TableUiState.Loading -> {
                     Unit
@@ -891,10 +934,14 @@ private class TableActions(
     val overlay: TableOverlayLink,
 )
 
-/** What the table tells its ViewModel about the grid: a pinned card's slot, and the column count. */
+/**
+ * What the table tells its ViewModel about the grid: a pinned card's slot, the column count, and
+ * how many cards the window holds (task 554).
+ */
 private class GridLink(
     val keepSlot: (String, Int) -> Unit,
     val columns: (Int) -> Unit,
+    val capacity: (Int) -> Unit,
 )
 
 /** What [DealtTable] lays out first: the deal's note, measured but not drawn, then the table. */

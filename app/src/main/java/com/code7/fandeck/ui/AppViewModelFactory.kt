@@ -25,7 +25,11 @@ object AppViewModelFactory {
             }
         }
 
-    /** The card table: 10 cards on phones, 16 on tablets (smallest width 600dp or more). */
+    /**
+     * The card table: 10 cards on phones, 16 on tablets (smallest width 600dp or more), more on a
+     * window with room for them (task 554). The first deal goes on a guess from the window; the
+     * table screen then reports the number its measured table holds.
+     */
     fun table(): ViewModelProvider.Factory =
         viewModelFactory {
             initializer {
@@ -37,7 +41,7 @@ object AppViewModelFactory {
                     interests = container.interestRepository,
                     dealer = Dealer(),
                     ready = container.ready,
-                    cardCount = TableViewModel.cardCount(app.resources.configuration.smallestScreenWidthDp),
+                    cardCount = TableViewModel.firstCardCount(app.resources.configuration),
                     // Pinned athletes outside the reviewed pack still lie on the table.
                     live = { id -> container.athleteRepository.athlete(id).getOrNull() },
                     columns = TableViewModel.columns(app.resources.configuration.smallestScreenWidthDp),

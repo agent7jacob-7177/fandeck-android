@@ -1,5 +1,6 @@
 package com.code7.fandeck.ui.table
 
+import android.content.res.Configuration
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.code7.fandeck.data.content.ContentRepository
@@ -113,7 +114,7 @@ class TableViewModel(
     private val interests: InterestRepository,
     private val dealer: Dealer,
     ready: StateFlow<Boolean>,
-    private val cardCount: Int = PHONE_CARDS,
+    cardCount: Int = PHONE_CARDS,
     private val random: Random = Random(),
     private val live: suspend (String) -> Athlete? = { null },
     columns: Int = PHONE_COLUMNS,
@@ -152,6 +153,15 @@ class TableViewModel(
             if (value > 0) field = value
         }
 
+    /**
+     * Cards per deal: the device's baseline until the table screen sets the number its window holds
+     * (task 554). A new number takes effect at the next deal; the cards on the table stay.
+     */
+    var cardCount: Int = cardCount
+        set(value) {
+            if (value > 0) field = value
+        }
+
     /** Hides the "Dealt for you" banner, or with false brings it back; the choice is kept. */
     fun setBannerHidden(hidden: Boolean) {
         viewModelScope.launch { saveBannerHidden(hidden) }
@@ -171,6 +181,7 @@ class TableViewModel(
         val dealtCount: Int = cards.size,
         val personalised: Boolean = false,
         val deck: DeckChoice = DeckChoice(),
+        val size: Int = cards.size,
     )
 
     private sealed interface Table {
@@ -264,7 +275,7 @@ class TableViewModel(
         }
         val landed = Card(athlete, wildcard = false, landings = 1)
         // The grid has room for a full deal, rounded up to whole rows (10 cards: 12 slots on phones).
-        val capacity = (maxOf(cards.size, cardCount) + columns - 1) / columns * columns
+        val capacity = (maxOf(cards.size, size) + columns - 1) / columns * columns
         val replaced =
             cards.indices.take(dealtCount).lastOrNull { i ->
                 cards[i].landings == 0 && cards[i].athlete.id !in pinned
@@ -294,9 +305,10 @@ class TableViewModel(
         }
         val pins = user.pins.first().mapTo(mutableSetOf()) { it.athleteId }
         val poolIds = pool.mapTo(mutableSetOf()) { it.id }
-        val livePins = pins.filter { it !in poolIds }.mapNotNull { live(it) }.take(cardCount)
+        val size = cardCount
+        val livePins = pins.filter { it !in poolIds }.mapNotNull { live(it) }.take(size)
         val weights = interests.weights.first()
-        val dealt = dealer.deal(pool, pins, weights, cardCount - livePins.size, WILDCARDS)
+        val dealt = dealer.deal(pool, pins, weights, size - livePins.size, WILDCARDS)
         val previous = (table.value as? Table.Dealt)?.deal
         val notice =
             when {
@@ -316,6 +328,7 @@ class TableViewModel(
                     notice = notice,
                     personalised = weights.isNotEmpty(),
                     deck = used,
+                    size = size,
                 ),
             )
     }
@@ -342,7 +355,7 @@ class TableViewModel(
         dealtCount = dealtCount,
         personalised = personalised,
         interests = interestRows(weights, withSports = sportCount(content) > 1) { content.sport(it)?.name },
-        forYou = cardCount - WILDCARDS,
+        forYou = size - WILDCARDS,
         deck =
             deck.packId?.let { id ->
                 DeckLabel(content.extraPacks.value[id]?.title ?: id, deck.team)
@@ -350,7 +363,10 @@ class TableViewModel(
     )
 
     companion object {
-        /** Cards per deal on phones and on tablets (PLAN.md section 11, decision 2). */
+        /**
+         * Cards per deal on phones and on tablets (PLAN.md section 11, decision 2): the baseline.
+         * A window with room for more roomy cards deals more (task 554, `TableGeometry.capacity`).
+         */
         const val PHONE_CARDS = 10
         const val TABLET_CARDS = 16
         const val WILDCARDS = 2
@@ -367,6 +383,21 @@ class TableViewModel(
          */
         fun columns(smallestWidthDp: Int): Int =
             if (smallestWidthDp < FOUR_COLUMN_MIN_WIDTH_DP) NARROW_COLUMNS else PHONE_COLUMNS
+
+        /** The system bars a window's height includes, guessed (dp), until the table is measured. */
+        private const val BARS_GUESS_DP = 80
+
+        /**
+         * Cards for the first deal, before the table screen has measured the table: what a window
+         * of [configuration]'s size in dp holds, less a guess at the system bars (task 554).
+         */
+        fun firstCardCount(configuration: Configuration): Int =
+            TableGeometry.capacity(
+                configuration.screenWidthDp.toFloat(),
+                (configuration.screenHeightDp - BARS_GUESS_DP).toFloat(),
+                cardCount(configuration.smallestScreenWidthDp),
+                configuration.fontScale,
+            )
 
         fun cardCount(smallestWidthDp: Int): Int =
             if (smallestWidthDp >=

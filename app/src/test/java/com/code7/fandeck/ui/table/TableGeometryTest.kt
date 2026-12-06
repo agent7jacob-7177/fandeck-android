@@ -204,6 +204,42 @@ class TableGeometryTest {
     }
 
     @Test
+    fun `today's phones keep ten cards at the default font size (task 554)`() {
+        // 360x640 and 411x891 windows, less the system bars: the screenshot sizes.
+        assertEquals(10, TableGeometry.capacity(360f, 592f, TableViewModel.PHONE_CARDS))
+        assertEquals(10, TableGeometry.capacity(411f, 819f, TableViewModel.PHONE_CARDS))
+        assertEquals(10, TableGeometry.capacity(412f, 843f, TableViewModel.PHONE_CARDS))
+        // A phone on its side: short cards, so no more of them.
+        assertEquals(10, TableGeometry.capacity(843f, 387f, TableViewModel.PHONE_CARDS))
+    }
+
+    @Test
+    fun `a bigger window holds more cards, never smaller than the roomy card (task 554)`() {
+        val bigPhone = TableGeometry.capacity(448f, 926f, TableViewModel.PHONE_CARDS)
+        assertTrue("$bigPhone", bigPhone > 10)
+        val tabletCards = TableGeometry.capacity(tablet.width, tablet.height, TableViewModel.TABLET_CARDS)
+        assertTrue("$tabletCards", tabletCards > 16)
+        assertEquals(TableSpec.MAX_CARDS, TableGeometry.capacity(1366f, 952f, TableViewModel.TABLET_CARDS))
+        listOf(448f to 926f, tablet.width to tablet.height, 673f to 769f, 1280f to 728f).forEach { (w, h) ->
+            val count = TableGeometry.capacity(w, h, TableViewModel.PHONE_CARDS)
+            val area = TableArea(w, h, TableGeometry.columns(w, h, count))
+            if (count > TableViewModel.PHONE_CARDS) {
+                assertTrue("$w x $h: $count", TableGeometry.cardWidth(count, area) >= TableSpec.ROOMY_CARD_WIDTH)
+            }
+        }
+    }
+
+    @Test
+    fun `large text keeps the baseline deal, as cards would drop below the large-text size (task 554)`() {
+        assertEquals(10, TableGeometry.capacity(448f, 926f, TableViewModel.PHONE_CARDS, fontScale = 1.3f))
+        assertEquals(10, TableGeometry.capacity(411f, 819f, TableViewModel.PHONE_CARDS, fontScale = 2f))
+        val scaled = TableGeometry.capacity(tablet.width, tablet.height, TableViewModel.TABLET_CARDS, fontScale = 2f)
+        assertEquals(TableViewModel.TABLET_CARDS, scaled)
+        // A zero-sized table (not measured yet) deals the baseline.
+        assertEquals(16, TableGeometry.capacity(0f, 0f, 16))
+    }
+
+    @Test
     fun `tablets size the grid from the window, not a phone constant (review 338)`() {
         // The review's 2560x1600 tablet: four columns would leave small cards and wide gaps.
         val columns = TableGeometry.columns(landscape.width, landscape.height, 16)

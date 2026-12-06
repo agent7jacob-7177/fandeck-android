@@ -294,6 +294,24 @@ class TableViewModelTest {
     }
 
     @Test
+    fun `the card count the screen sets is used from the next deal (task 554)`() =
+        test(athletes = (1..30).map { athlete(it, reviewed = true) }) { vm ->
+            ready.value = true
+            assertEquals(10, dealtNumber(vm, 1).cards.size)
+
+            vm.cardCount = 20
+            assertEquals(10, vm.dealt().cards.size)
+            vm.dealAgain()
+            val bigger = dealtNumber(vm, 2)
+            assertEquals(20, bigger.cards.size)
+            assertEquals(20 - TableViewModel.WILDCARDS, bigger.forYou)
+
+            vm.cardCount = 0 // ignored
+            vm.dealAgain()
+            assertEquals(20, dealtNumber(vm, 3).cards.size)
+        }
+
+    @Test
     fun `a card put down from the overlay goes into a free slot and the deal stays`() =
         test { vm ->
             ready.value = true
