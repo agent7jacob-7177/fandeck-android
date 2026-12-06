@@ -1,7 +1,11 @@
 <?xml version="1.0" encoding="utf-8"?>
-<shape xmlns:android="http://schemas.android.com/apk/res/android"
-    android:shape="rectangle">
-    <solid android:color="@color/ic_launcher_background" />
-    <size android:width="108dp"
-        android:height="108dp" />
-</shape>
+<!-- Option 3 background. Star player: a deep-green card with a generic head and shoulders under a foil star, on amber. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+    <path
+        android:fillColor="#FFB86A"
+        android:pathData="M0,0 L108,0 C108,0 108,0 108,0 L108,108 C108,108 108,108 108,108 L0,108 C0,108 0,108 0,108 L0,0 C0,0 0,0 0,0 Z" />
+</vector>
