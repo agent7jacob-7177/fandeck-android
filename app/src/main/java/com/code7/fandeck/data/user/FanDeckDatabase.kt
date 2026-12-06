@@ -33,6 +33,14 @@ data class Favorite(
     /** Table position; null when the card has none yet. */
     val slot: Int? = null,
     val badge: String? = null,
+    /**
+     * Where the card was last dragged to on the table (task 555): its centre as a fraction (0..1)
+     * of the table's width and height. Null when it was never moved; both are set or neither.
+     */
+    @ColumnInfo(name = "spot_x")
+    val spotX: Float? = null,
+    @ColumnInfo(name = "spot_y")
+    val spotY: Float? = null,
 )
 
 /** Queries on the pin columns of `favorites`. */
@@ -57,6 +65,13 @@ interface PinDao {
     suspend fun setSlot(
         id: String,
         slot: Int?,
+    )
+
+    @Query("UPDATE favorites SET spot_x = :x, spot_y = :y WHERE athlete_id = :id")
+    suspend fun setSpot(
+        id: String,
+        x: Float?,
+        y: Float?,
     )
 
     @Query("UPDATE favorites SET badge = :badge WHERE athlete_id = :id")
@@ -133,7 +148,7 @@ interface AthleteCacheDao {
 
 @Database(
     entities = [Favorite::class, CachedAthlete::class, Interest::class],
-    version = 2,
+    version = 3,
     exportSchema = true,
 )
 abstract class FanDeckDatabase : RoomDatabase() {
@@ -158,6 +173,15 @@ abstract class FanDeckDatabase : RoomDatabase() {
                 }
             }
 
+        /** Task 555: where a pinned card was dragged to, normalised to the table. */
+        val MIGRATION_2_3 =
+            object : Migration(2, 3) {
+                override fun migrate(db: SupportSQLiteDatabase) {
+                    db.execSQL("ALTER TABLE `favorites` ADD COLUMN `spot_x` REAL")
+                    db.execSQL("ALTER TABLE `favorites` ADD COLUMN `spot_y` REAL")
+                }
+            }
+
         @Volatile
         private var instance: FanDeckDatabase? = null
 
@@ -170,7 +194,7 @@ abstract class FanDeckDatabase : RoomDatabase() {
                                 context.applicationContext,
                                 FanDeckDatabase::class.java,
                                 "fandeck.db",
-                            ).addMigrations(MIGRATION_1_2)
+                            ).addMigrations(MIGRATION_1_2, MIGRATION_2_3)
                             .build()
                     instance = db
                     db

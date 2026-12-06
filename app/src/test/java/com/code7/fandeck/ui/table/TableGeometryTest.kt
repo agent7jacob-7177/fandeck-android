@@ -1,5 +1,6 @@
 package com.code7.fandeck.ui.table
 
+import com.code7.fandeck.data.user.TableSpot
 import com.code7.fandeck.domain.table.LayoutConfig
 import com.code7.fandeck.domain.table.layoutTable
 import org.junit.Assert.assertEquals
@@ -201,6 +202,70 @@ class TableGeometryTest {
             val area = TableArea(width, 800f, TableGeometry.columns(width, 800f, 10))
             assertTrue("$width", TableGeometry.cardWidth(10, area) >= TableSpec.MIN_CARD_WIDTH)
         }
+    }
+
+    @Test
+    fun `a dropped spot is the card's centre as fractions of the table, and back (task 555)`() {
+        val width = TableGeometry.cardWidth(10, phone)
+        val spot = TableGeometry.toSpot(100f, 300f, width, phone)
+        assertEquals((100f + width / 2) / phone.width, spot.x, 1e-4f)
+        assertEquals((300f + width * TableSpec.CARD_ASPECT / 2) / phone.height, spot.y, 1e-4f)
+        val (x, y) = TableGeometry.fromSpot(spot, 0f, width, phone)
+        assertEquals(100f, x, 1e-3f)
+        assertEquals(300f, y, 1e-3f)
+    }
+
+    @Test
+    fun `a spot saved on another screen lands on the same part of this table, wholly on it (task 555)`() {
+        val spot = TableSpot(0.75f, 0.5f)
+        val width = TableGeometry.cardWidth(16, landscape)
+        val (x, y) = TableGeometry.fromSpot(spot, 0f, width, landscape)
+        assertEquals(0.75f * landscape.width, x + width / 2, 1e-3f)
+        assertEquals(0.5f * landscape.height, y + width * TableSpec.CARD_ASPECT / 2, 1e-3f)
+        // A corner spot is pulled in, clear of the top bar and the deck.
+        val corner = TableGeometry.fromSpot(TableSpot(1f, 1f), 8f, width, landscape)
+        assertEquals(TableGeometry.keepInside(corner.first, corner.second, 8f, width, landscape), corner)
+        assertTrue(corner.second + width * TableSpec.CARD_ASPECT <= landscape.height - landscape.bottom + 1f)
+    }
+
+    @Test
+    fun `tall phones fill their empty rows, small and sideways phones keep ten (task 554)`() {
+        // 360x640 and 411x891 windows, less the system bars: the screenshot sizes.
+        assertEquals(10, TableGeometry.capacity(360f, 592f, TableViewModel.PHONE_CARDS))
+        listOf(411f to 819f, 412f to 843f).forEach { (w, h) ->
+            val count = TableGeometry.capacity(w, h, TableViewModel.PHONE_CARDS)
+            assertTrue("$w x $h: $count", count > TableViewModel.PHONE_CARDS)
+            val area = TableArea(w, h, TableGeometry.columns(w, h, count))
+            assertTrue("$w x $h: $count", TableGeometry.cardWidth(count, area) >= TableSpec.ROOMY_CARD_WIDTH)
+        }
+        // A phone on its side: short cards, so no more of them.
+        assertEquals(10, TableGeometry.capacity(843f, 387f, TableViewModel.PHONE_CARDS))
+    }
+
+    @Test
+    fun `a bigger window holds more cards, never smaller than the roomy card (task 554)`() {
+        val bigPhone = TableGeometry.capacity(448f, 926f, TableViewModel.PHONE_CARDS)
+        assertTrue("$bigPhone", bigPhone > 10)
+        val tabletCards = TableGeometry.capacity(tablet.width, tablet.height, TableViewModel.TABLET_CARDS)
+        assertTrue("$tabletCards", tabletCards > 16)
+        assertEquals(TableSpec.MAX_CARDS, TableGeometry.capacity(1366f, 952f, TableViewModel.TABLET_CARDS))
+        listOf(448f to 926f, tablet.width to tablet.height, 673f to 769f, 1280f to 728f).forEach { (w, h) ->
+            val count = TableGeometry.capacity(w, h, TableViewModel.PHONE_CARDS)
+            val area = TableArea(w, h, TableGeometry.columns(w, h, count))
+            if (count > TableViewModel.PHONE_CARDS) {
+                assertTrue("$w x $h: $count", TableGeometry.cardWidth(count, area) >= TableSpec.ROOMY_CARD_WIDTH)
+            }
+        }
+    }
+
+    @Test
+    fun `large text keeps the baseline deal, as cards would drop below the large-text size (task 554)`() {
+        assertEquals(10, TableGeometry.capacity(448f, 926f, TableViewModel.PHONE_CARDS, fontScale = 1.3f))
+        assertEquals(10, TableGeometry.capacity(411f, 819f, TableViewModel.PHONE_CARDS, fontScale = 2f))
+        val scaled = TableGeometry.capacity(tablet.width, tablet.height, TableViewModel.TABLET_CARDS, fontScale = 2f)
+        assertEquals(TableViewModel.TABLET_CARDS, scaled)
+        // A zero-sized table (not measured yet) deals the baseline.
+        assertEquals(16, TableGeometry.capacity(0f, 0f, 16))
     }
 
     @Test

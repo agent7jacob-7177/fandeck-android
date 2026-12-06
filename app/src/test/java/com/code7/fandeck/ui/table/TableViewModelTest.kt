@@ -13,6 +13,7 @@ import com.code7.fandeck.data.user.FanDeckDatabase
 import com.code7.fandeck.data.user.InterestKind
 import com.code7.fandeck.data.user.InterestRepository
 import com.code7.fandeck.data.user.Signal
+import com.code7.fandeck.data.user.TableSpot
 import com.code7.fandeck.data.user.UserRepository
 import com.code7.fandeck.domain.table.Dealer
 import com.code7.fandeck.ui.until
@@ -256,6 +257,71 @@ class TableViewModelTest {
         }
 
     @Test
+    fun `a pinned card's dropped spot is kept across deals and a restart, an unpinned one's is not (task 555)`() =
+        test { vm ->
+            user.pin(reviewed[0], notify = false)
+            ready.value = true
+            val deal = dealtNumber(vm, 1)
+            val unpinned =
+                deal.cards
+                    .first { !it.pinned }
+                    .athlete.id
+
+            vm.keepSpot("Q1", TableSpot(0.25f, 0.6f))
+            vm.keepSpot(unpinned, TableSpot(0.5f, 0.5f))
+            until {
+                vm
+                    .dealt()
+                    .cards
+                    .first()
+                    .spot != null
+            }
+            assertEquals(
+                TableSpot(0.25f, 0.6f),
+                vm
+                    .dealt()
+                    .cards
+                    .first()
+                    .spot,
+            )
+            assertNull(
+                vm
+                    .dealt()
+                    .cards
+                    .first { it.athlete.id == unpinned }
+                    .spot,
+            )
+
+            vm.dealAgain()
+            val next = dealtNumber(vm, 2)
+            assertEquals(TableSpot(0.25f, 0.6f), next.cards.single { it.athlete.id == "Q1" }.spot)
+            // A restart reads the pins from the database again.
+            assertEquals(
+                TableSpot(0.25f, 0.6f),
+                user.pins
+                    .first()
+                    .single()
+                    .spot,
+            )
+        }
+
+    @Test
+    fun `dealing again shows the rest of the deck before repeating a card (task 556)`() =
+        test(athletes = (1..30).map { athlete(it, reviewed = true) }) { vm ->
+            ready.value = true
+            val shown = mutableListOf(dealtNumber(vm, 1).cards.map { it.athlete.id })
+            (2..3).forEach { number ->
+                vm.dealAgain()
+                shown += dealtNumber(vm, number).cards.map { it.athlete.id }
+            }
+            assertEquals(30, shown.flatten().toSet().size)
+            // The round starts again, without the cards of the deal before.
+            vm.dealAgain()
+            val fourth = dealtNumber(vm, 4).cards.map { it.athlete.id }
+            assertTrue(fourth.none { it in shown.last() })
+        }
+
+    @Test
     fun `keepSlot saves a pinned card's position`() =
         test { vm ->
             user.pin(reviewed[0], notify = false)
@@ -292,6 +358,24 @@ class TableViewModelTest {
         assertEquals(TableViewModel.PHONE_CARDS, TableViewModel.cardCount(411))
         assertEquals(TableViewModel.TABLET_CARDS, TableViewModel.cardCount(600))
     }
+
+    @Test
+    fun `the card count the screen sets is used from the next deal (task 554)`() =
+        test(athletes = (1..30).map { athlete(it, reviewed = true) }) { vm ->
+            ready.value = true
+            assertEquals(10, dealtNumber(vm, 1).cards.size)
+
+            vm.cardCount = 20
+            assertEquals(10, vm.dealt().cards.size)
+            vm.dealAgain()
+            val bigger = dealtNumber(vm, 2)
+            assertEquals(20, bigger.cards.size)
+            assertEquals(20 - TableViewModel.WILDCARDS, bigger.forYou)
+
+            vm.cardCount = 0 // ignored
+            vm.dealAgain()
+            assertEquals(20, dealtNumber(vm, 3).cards.size)
+        }
 
     @Test
     fun `a card put down from the overlay goes into a free slot and the deal stays`() =

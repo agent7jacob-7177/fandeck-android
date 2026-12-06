@@ -11,6 +11,8 @@ import com.code7.fandeck.data.user.FanDeckDatabase
 import com.code7.fandeck.data.user.InterestRepository
 import com.code7.fandeck.data.user.UserRepository
 import com.code7.fandeck.domain.table.Dealer
+import com.code7.fandeck.domain.table.InMemorySeenCards
+import com.code7.fandeck.domain.table.SeenCards
 import com.code7.fandeck.ui.until
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.ExperimentalCoroutinesApi
@@ -61,6 +63,7 @@ class TableDeckViewModelTest {
     private fun test(
         installWc: Boolean = true,
         stored: DeckChoice = DeckChoice(),
+        seen: SeenCards = InMemorySeenCards(),
         block: suspend TestScope.(TableViewModel, MutableStateFlow<DeckChoice>) -> Unit,
     ) = runTest(dispatcher) {
         val files =
@@ -91,6 +94,7 @@ class TableDeckViewModelTest {
                 random = Random(2),
                 deck = saved,
                 saveDeck = { saved.value = it },
+                seen = seen,
             )
         // The deck options are shared while subscribed, as the screen does.
         val watch = backgroundScope.launch { vm.decks.collect {} }
@@ -194,4 +198,18 @@ class TableDeckViewModelTest {
             assertEquals(setOf("Q615", "Q260725", "Q561004"), deal.ids)
             assertNull(deal.deck)
         }
+
+    @Test
+    fun `each deck keeps its own seen cards (task 556)`() {
+        val seen = InMemorySeenCards()
+        test(seen = seen) { vm, _ ->
+            deal(vm, 1)
+            vm.chooseDeck(DeckChoice("soccer-wc2026", "Argentina"))
+            deal(vm, 2)
+            // Each fixture deck is smaller than a deal, so every deal shows it all and a round holds that deal.
+            assertEquals(setOf("Q615", "Q260725", "Q561004"), seen.get(DeckChoice()))
+            assertEquals(setOf("Q615", "Q21484126"), seen.get(DeckChoice("soccer-wc2026", "Argentina")))
+            assertEquals(emptySet<String>(), seen.get(DeckChoice("soccer-wc2026")))
+        }
+    }
 }

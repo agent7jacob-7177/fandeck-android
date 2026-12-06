@@ -17,6 +17,7 @@ import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.input.pointer.positionChange
 import androidx.compose.ui.zIndex
+import com.code7.fandeck.data.user.TableSpot
 import kotlin.math.abs
 import kotlin.math.cos
 import kotlin.math.sin
@@ -24,26 +25,36 @@ import kotlin.math.sin
 /**
  * The cards moved by hand since the deal (task 421): where each one was dragged to (its top left
  * corner in the table area, in dp) and the order they were last picked up in, so the one dragged
- * last lies on top. The next deal starts with none (decision, agent07: dragged spots last until
- * the next deal). TalkBack is not offered a move: dragging changes where a card lies, never what
- * the table does, and the cards keep their deal order in the list.
+ * last lies on top. The next deal starts with none; a pinned card then lies where it was last
+ * dropped, from its saved [TableSpot] (task 555). TalkBack is not offered a move: dragging
+ * changes where a card lies, never what the table does, and the cards keep their deal order in
+ * the list.
  */
 @Stable
 internal class MovedCards {
     private val spots = mutableStateMapOf<String, Offset>()
     private val raised = mutableStateListOf<String>()
 
-    /** Where card [id] lies: where it was dragged to, else its [box] from the deal, kept inside the table. */
+    /**
+     * Where card [id] lies: where it was dragged to in this deal, else where it was [saved] (a
+     * pinned card's last drop), else its [box] from the deal; kept inside the table.
+     */
     fun shown(
         id: String,
         box: CardBox,
         cardWidth: Float,
         area: TableArea,
+        saved: TableSpot? = null,
     ): CardBox {
-        val spot = spots[id] ?: return box
-        val (x, y) = TableGeometry.keepInside(spot.x, spot.y, box.rotation, cardWidth, area)
+        val (x, y) =
+            spots[id]?.let { TableGeometry.keepInside(it.x, it.y, box.rotation, cardWidth, area) }
+                ?: saved?.let { TableGeometry.fromSpot(it, box.rotation, cardWidth, area) }
+                ?: return box
         return box.copy(x = x, y = y)
     }
+
+    /** Whether card [id] was dragged in this deal. */
+    fun isMoved(id: String): Boolean = id in spots
 
     /** Puts card [id] on top of every other card. */
     fun raise(id: String) {
@@ -94,25 +105,41 @@ internal class MovedCards {
 internal fun rememberMovedCards(number: Int): MovedCards =
     rememberSaveable(number, saver = MovedCards.Saver) { MovedCards() }
 
+/** Where a card dealt to [box] is dragged from and to: the deal's box, the card size, the table, a saved spot. */
+internal data class DragFrame(
+    val box: CardBox,
+    val cardWidth: Float,
+    val area: TableArea,
+    val saved: TableSpot? = null,
+) {
+    /** Where card [id] lies now: moved in this deal, else at [saved], else in [box]. */
+    fun shown(
+        id: String,
+        moved: MovedCards,
+    ): CardBox = moved.shown(id, box, cardWidth, area, saved)
+}
+
 /**
- * Lets card [id], dealt to [box], be dragged anywhere on the table. Picking it up puts it on top;
- * it stays inside the table's edges. A drag starts only past the touch slop, so a tap still picks
- * the card up and a still hold still pins it: put this before the card's clickable.
+ * Lets card [id] be dragged anywhere on the table from where [frame] puts it. Picking it up puts
+ * it on top; it stays inside the table's edges, and where it is let go is passed to [onDrop]
+ * (task 555). A drag starts only past the touch slop, so a tap still picks the card up and a
+ * still hold still pins it: put this before the card's clickable.
  */
 @Composable
 internal fun Modifier.dragAround(
     id: String,
-    box: CardBox,
-    cardWidth: Float,
-    area: TableArea,
+    frame: DragFrame,
     moved: MovedCards,
+    onDrop: (TableSpot) -> Unit = {},
 ): Modifier {
-    val current by rememberUpdatedState(Triple(box, cardWidth, area))
+    val current by rememberUpdatedState(frame)
+    val drop by rememberUpdatedState(onDrop)
     return zIndex(moved.z(id)).pointerInput(id, moved) {
         fun moveBy(amount: Offset) {
-            val (dealtBox, width, table) = current
+            val frame = current
+            val (width, table) = frame.cardWidth to frame.area
             // Read from the moved spots, not the last composition, so no step of a fast drag is lost.
-            val from = moved.shown(id, dealtBox, width, table)
+            val from = frame.shown(id, moved)
             val (x, y) =
                 TableGeometry.keepInside(
                     from.x + amount.x / density,
@@ -135,6 +162,8 @@ internal fun Modifier.dragAround(
                     moveBy(change.positionChange())
                     change.consume()
                 }
+                val left = current.shown(id, moved)
+                drop(TableGeometry.toSpot(left.x, left.y, current.cardWidth, current.area))
             }
         }
     }

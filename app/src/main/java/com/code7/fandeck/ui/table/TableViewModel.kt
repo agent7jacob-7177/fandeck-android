@@ -1,5 +1,6 @@
 package com.code7.fandeck.ui.table
 
+import android.content.res.Configuration
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.code7.fandeck.data.content.ContentRepository
@@ -8,10 +9,13 @@ import com.code7.fandeck.data.settings.DeckChoice
 import com.code7.fandeck.data.user.Interest
 import com.code7.fandeck.data.user.InterestRepository
 import com.code7.fandeck.data.user.Pin
+import com.code7.fandeck.data.user.TableSpot
 import com.code7.fandeck.data.user.UserRepository
 import com.code7.fandeck.domain.table.Dealer
 import com.code7.fandeck.domain.table.DeckOptions
 import com.code7.fandeck.domain.table.Decks
+import com.code7.fandeck.domain.table.InMemorySeenCards
+import com.code7.fandeck.domain.table.SeenCards
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.MutableStateFlow
@@ -27,7 +31,8 @@ import kotlinx.coroutines.launch
 import java.util.Random
 
 /**
- * One card on the table, in deal order. [slot] is the saved table position of a pinned card.
+ * One card on the table, in deal order. [slot] is the saved table position of a pinned card, and
+ * [spot] where it was last dropped by hand, normalised to the table (task 555).
  * [landings] counts the times the card was put back down from the overlay since the deal; each one
  * plays the landing (overshoot and glow).
  */
@@ -38,6 +43,7 @@ data class TableCardUi(
     val badge: String?,
     val slot: Int?,
     val landings: Int = 0,
+    val spot: TableSpot? = null,
 )
 
 /** What the table says after a deal: the first-launch toast (screen 1) or the gesture tip (screen 2). */
@@ -106,14 +112,18 @@ data class DeckLabel(
  *
  * [deck] is the stored deck choice and [saveDeck] stores a new one (task 534). The featured deck
  * deals reviewed athletes only; an extra pack's deck deals its athletes, reviewed or not.
+ *
+ * [seen] keeps each deck's cards already dealt in this round (task 556): a deal shows the deck's
+ * unseen cards first, and the round starts again once the whole deck has been shown.
  */
+@Suppress("TooManyFunctions") // one entry point per table action; the deal rules live in Dealer and Decks
 class TableViewModel(
     private val content: ContentRepository,
     private val user: UserRepository,
     private val interests: InterestRepository,
     private val dealer: Dealer,
     ready: StateFlow<Boolean>,
-    private val cardCount: Int = PHONE_CARDS,
+    cardCount: Int = PHONE_CARDS,
     private val random: Random = Random(),
     private val live: suspend (String) -> Athlete? = { null },
     columns: Int = PHONE_COLUMNS,
@@ -122,6 +132,7 @@ class TableViewModel(
     online: Flow<Boolean> = flowOf(true),
     private val deck: Flow<DeckChoice> = flowOf(DeckChoice()),
     private val saveDeck: suspend (DeckChoice) -> Unit = {},
+    private val seen: SeenCards = InMemorySeenCards(),
 ) : ViewModel() {
     /** The deck the user chose in this session; null until it is read from [deck]. */
     private val chosen = MutableStateFlow<DeckChoice?>(null)
@@ -152,6 +163,15 @@ class TableViewModel(
             if (value > 0) field = value
         }
 
+    /**
+     * Cards per deal: the device's baseline until the table screen sets the number its window holds
+     * (task 554). A new number takes effect at the next deal; the cards on the table stay.
+     */
+    var cardCount: Int = cardCount
+        set(value) {
+            if (value > 0) field = value
+        }
+
     /** Hides the "Dealt for you" banner, or with false brings it back; the choice is kept. */
     fun setBannerHidden(hidden: Boolean) {
         viewModelScope.launch { saveBannerHidden(hidden) }
@@ -171,6 +191,7 @@ class TableViewModel(
         val dealtCount: Int = cards.size,
         val personalised: Boolean = false,
         val deck: DeckChoice = DeckChoice(),
+        val size: Int = cards.size,
     )
 
     private sealed interface Table {
@@ -264,7 +285,7 @@ class TableViewModel(
         }
         val landed = Card(athlete, wildcard = false, landings = 1)
         // The grid has room for a full deal, rounded up to whole rows (10 cards: 12 slots on phones).
-        val capacity = (maxOf(cards.size, cardCount) + columns - 1) / columns * columns
+        val capacity = (maxOf(cards.size, size) + columns - 1) / columns * columns
         val replaced =
             cards.indices.take(dealtCount).lastOrNull { i ->
                 cards[i].landings == 0 && cards[i].athlete.id !in pinned
@@ -283,6 +304,17 @@ class TableViewModel(
         viewModelScope.launch { user.setSlot(athleteId, slot) }
     }
 
+    /**
+     * Saves where card [athleteId] was dropped (task 555), so a pinned card lies there again after
+     * a restart or the next deal. Kept only for pinned cards; an unpinned card's drop is ignored.
+     */
+    fun keepSpot(
+        athleteId: String,
+        spot: TableSpot,
+    ) {
+        viewModelScope.launch { user.setSpot(athleteId, spot) }
+    }
+
     private suspend fun deal() {
         val choice = chosen.value ?: deck.first().also { chosen.compareAndSet(null, it) }
         val extras = content.extraPacks.value
@@ -294,9 +326,12 @@ class TableViewModel(
         }
         val pins = user.pins.first().mapTo(mutableSetOf()) { it.athleteId }
         val poolIds = pool.mapTo(mutableSetOf()) { it.id }
-        val livePins = pins.filter { it !in poolIds }.mapNotNull { live(it) }.take(cardCount)
+        val size = cardCount
+        val livePins = pins.filter { it !in poolIds }.mapNotNull { live(it) }.take(size)
         val weights = interests.weights.first()
-        val dealt = dealer.deal(pool, pins, weights, cardCount - livePins.size, WILDCARDS)
+        val seenBefore = seen.get(used)
+        val dealt = dealer.deal(pool, pins, weights, size - livePins.size, WILDCARDS, seenBefore)
+        seen.set(used, Dealer.nextSeen(pool, pins, seenBefore, dealt))
         val previous = (table.value as? Table.Dealt)?.deal
         val notice =
             when {
@@ -316,6 +351,7 @@ class TableViewModel(
                     notice = notice,
                     personalised = weights.isNotEmpty(),
                     deck = used,
+                    size = size,
                 ),
             )
     }
@@ -336,13 +372,14 @@ class TableViewModel(
                     badge = pin?.badge,
                     slot = pin?.slot,
                     landings = card.landings,
+                    spot = pin?.spot,
                 )
             },
         notice = notice,
         dealtCount = dealtCount,
         personalised = personalised,
         interests = interestRows(weights, withSports = sportCount(content) > 1) { content.sport(it)?.name },
-        forYou = cardCount - WILDCARDS,
+        forYou = size - WILDCARDS,
         deck =
             deck.packId?.let { id ->
                 DeckLabel(content.extraPacks.value[id]?.title ?: id, deck.team)
@@ -350,7 +387,10 @@ class TableViewModel(
     )
 
     companion object {
-        /** Cards per deal on phones and on tablets (PLAN.md section 11, decision 2). */
+        /**
+         * Cards per deal on phones and on tablets (PLAN.md section 11, decision 2): the baseline.
+         * A window with room for more roomy cards deals more (task 554, `TableGeometry.capacity`).
+         */
         const val PHONE_CARDS = 10
         const val TABLET_CARDS = 16
         const val WILDCARDS = 2
@@ -367,6 +407,21 @@ class TableViewModel(
          */
         fun columns(smallestWidthDp: Int): Int =
             if (smallestWidthDp < FOUR_COLUMN_MIN_WIDTH_DP) NARROW_COLUMNS else PHONE_COLUMNS
+
+        /** The system bars a window's height includes, guessed (dp), until the table is measured. */
+        private const val BARS_GUESS_DP = 80
+
+        /**
+         * Cards for the first deal, before the table screen has measured the table: what a window
+         * of [configuration]'s size in dp holds, less a guess at the system bars (task 554).
+         */
+        fun firstCardCount(configuration: Configuration): Int =
+            TableGeometry.capacity(
+                configuration.screenWidthDp.toFloat(),
+                (configuration.screenHeightDp - BARS_GUESS_DP).toFloat(),
+                cardCount(configuration.smallestScreenWidthDp),
+                configuration.fontScale,
+            )
 
         fun cardCount(smallestWidthDp: Int): Int =
             if (smallestWidthDp >=
