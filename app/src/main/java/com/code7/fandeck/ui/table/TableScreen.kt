@@ -165,11 +165,11 @@ internal object TableSpec {
 
     /**
      * A deal grows past the device's baseline (10 cards on phones, 16 on tablets) only while every
-     * card stays at least this wide (dp, the mockup's card; grown by a large font scale), so a
-     * bigger window holds more cards rather than bigger ones (task 554). Today's phones (411dp wide
-     * and narrower) lay out cards under 98dp, so they keep 10.
+     * card stays at least this wide (dp; grown by a large font scale), so a bigger window holds more
+     * cards rather than bigger ones (task 554). 90dp lets a tall 411dp phone fill its empty rows
+     * (Jacob asked for more cards on his own phone); cards keep their four-column size there.
      */
-    const val ROOMY_CARD_WIDTH = 98f
+    const val ROOMY_CARD_WIDTH = 90f
 
     /** The most cards a deal holds on any window: past this the table reads as a list, not a hand. */
     const val MAX_CARDS = 24

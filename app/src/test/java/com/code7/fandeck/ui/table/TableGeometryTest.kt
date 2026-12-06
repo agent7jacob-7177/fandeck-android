@@ -229,11 +229,15 @@ class TableGeometryTest {
     }
 
     @Test
-    fun `today's phones keep ten cards at the default font size (task 554)`() {
+    fun `tall phones fill their empty rows, small and sideways phones keep ten (task 554)`() {
         // 360x640 and 411x891 windows, less the system bars: the screenshot sizes.
         assertEquals(10, TableGeometry.capacity(360f, 592f, TableViewModel.PHONE_CARDS))
-        assertEquals(10, TableGeometry.capacity(411f, 819f, TableViewModel.PHONE_CARDS))
-        assertEquals(10, TableGeometry.capacity(412f, 843f, TableViewModel.PHONE_CARDS))
+        listOf(411f to 819f, 412f to 843f).forEach { (w, h) ->
+            val count = TableGeometry.capacity(w, h, TableViewModel.PHONE_CARDS)
+            assertTrue("$w x $h: $count", count > TableViewModel.PHONE_CARDS)
+            val area = TableArea(w, h, TableGeometry.columns(w, h, count))
+            assertTrue("$w x $h: $count", TableGeometry.cardWidth(count, area) >= TableSpec.ROOMY_CARD_WIDTH)
+        }
         // A phone on its side: short cards, so no more of them.
         assertEquals(10, TableGeometry.capacity(843f, 387f, TableViewModel.PHONE_CARDS))
     }
