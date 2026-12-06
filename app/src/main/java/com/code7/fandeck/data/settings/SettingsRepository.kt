@@ -15,12 +15,42 @@ enum class ThemeMode {
     DARK,
 }
 
+/**
+ * What the table deals from (task 534): the featured packs when [packId] is null, else the extra
+ * pack [packId], all of it or only [team]'s athletes.
+ */
+data class DeckChoice(
+    val packId: String? = null,
+    val team: String? = null,
+)
+
 class SettingsRepository(
     private val dataStore: DataStore<Preferences>,
 ) {
     companion object {
         private val THEME_MODE_KEY = stringPreferencesKey("theme_mode")
         private val DEALT_FOR_YOU_HIDDEN_KEY = booleanPreferencesKey("dealt_for_you_hidden")
+        private val DECK_PACK_KEY = stringPreferencesKey("deck_pack")
+        private val DECK_TEAM_KEY = stringPreferencesKey("deck_team")
+    }
+
+    /** The chosen deck (task 534); the featured packs until the user picks another. */
+    val deck: Flow<DeckChoice> =
+        dataStore.data
+            .map { preferences ->
+                val pack = preferences[DECK_PACK_KEY]
+                DeckChoice(pack, preferences[DECK_TEAM_KEY]?.takeIf { pack != null })
+            }.onEmpty { emit(DeckChoice()) }
+
+    suspend fun setDeck(deck: DeckChoice) {
+        dataStore.edit { preferences ->
+            if (deck.packId == null) preferences.remove(DECK_PACK_KEY) else preferences[DECK_PACK_KEY] = deck.packId
+            if (deck.packId == null || deck.team == null) {
+                preferences.remove(DECK_TEAM_KEY)
+            } else {
+                preferences[DECK_TEAM_KEY] = deck.team
+            }
+        }
     }
 
     /** True once the user has hidden the table's "Dealt for you" banner (task 418); false by default. */

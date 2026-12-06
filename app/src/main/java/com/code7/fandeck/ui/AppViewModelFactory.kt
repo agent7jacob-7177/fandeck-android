@@ -44,6 +44,8 @@ object AppViewModelFactory {
                     bannerHidden = container.settingsRepository.dealtForYouHidden,
                     saveBannerHidden = container.settingsRepository::setDealtForYouHidden,
                     online = container.online,
+                    deck = container.settingsRepository.deck,
+                    saveDeck = container.settingsRepository::setDeck,
                 )
             }
         }

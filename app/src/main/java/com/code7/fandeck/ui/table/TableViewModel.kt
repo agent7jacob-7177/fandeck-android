@@ -4,11 +4,14 @@ import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.code7.fandeck.data.content.ContentRepository
 import com.code7.fandeck.data.model.Athlete
+import com.code7.fandeck.data.settings.DeckChoice
 import com.code7.fandeck.data.user.Interest
 import com.code7.fandeck.data.user.InterestRepository
 import com.code7.fandeck.data.user.Pin
 import com.code7.fandeck.data.user.UserRepository
 import com.code7.fandeck.domain.table.Dealer
+import com.code7.fandeck.domain.table.DeckOptions
+import com.code7.fandeck.domain.table.Decks
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.MutableStateFlow
@@ -61,6 +64,7 @@ sealed interface TableUiState {
      * [personalised] is true when the deal had interests to go on. [interests] are the strongest
      * ones as they are now, and [forYou] is how many cards of a deal are not wildcards.
      * [bannerHidden] is true when the user has hidden the "Dealt for you" banner.
+     * [deck] names the extra deck the cards came from (task 534); null for the featured deck.
      */
     data class Dealt(
         val number: Int,
@@ -72,11 +76,18 @@ sealed interface TableUiState {
         val interests: List<InterestRow> = emptyList(),
         val forYou: Int = TableViewModel.PHONE_CARDS - TableViewModel.WILDCARDS,
         val bannerHidden: Boolean = false,
+        val deck: DeckLabel? = null,
     ) : TableUiState {
         /** Whether the table shows the "Dealt for you" banner: a personalised deal it is not hidden on. */
         val banner: Boolean get() = personalised && interests.isNotEmpty() && !bannerHidden
     }
 }
+
+/** The extra deck a deal came from: the pack's [title], and [team] when the deck is one team's. */
+data class DeckLabel(
+    val title: String,
+    val team: String?,
+)
 
 /**
  * The card table (Home). Deals [cardCount] cards from the reviewed pack athletes once content is
@@ -92,6 +103,9 @@ sealed interface TableUiState {
  * stores a new one (the app passes `SettingsRepository`; task 418).
  *
  * [online] says whether there is a network; [offline] drives the table's note (task 428).
+ *
+ * [deck] is the stored deck choice and [saveDeck] stores a new one (task 534). The featured deck
+ * deals reviewed athletes only; an extra pack's deck deals its athletes, reviewed or not.
  */
 class TableViewModel(
     private val content: ContentRepository,
@@ -106,7 +120,29 @@ class TableViewModel(
     bannerHidden: Flow<Boolean> = flowOf(false),
     private val saveBannerHidden: suspend (Boolean) -> Unit = {},
     online: Flow<Boolean> = flowOf(true),
+    private val deck: Flow<DeckChoice> = flowOf(DeckChoice()),
+    private val saveDeck: suspend (DeckChoice) -> Unit = {},
 ) : ViewModel() {
+    /** The deck the user chose in this session; null until it is read from [deck]. */
+    private val chosen = MutableStateFlow<DeckChoice?>(null)
+
+    /** What the deck choice offers; null while no extra pack is installed. */
+    val decks: StateFlow<DeckOptions?> =
+        combine(content.extraPacks, chosen) { extras, choice -> Decks.options(choice ?: DeckChoice(), extras) }
+            .stateIn(viewModelScope, SharingStarted.WhileSubscribed(), null)
+
+    /** Deals from [choice] at once and keeps it for the next start. */
+    fun chooseDeck(choice: DeckChoice) {
+        chosen.value = choice
+        viewModelScope.launch { saveDeck(choice) }
+        val previous = dealing
+        dealing =
+            viewModelScope.launch {
+                previous?.join()
+                deal()
+            }
+    }
+
     val offline: StateFlow<Boolean> =
         online.map { !it }.stateIn(viewModelScope, SharingStarted.WhileSubscribed(), false)
 
@@ -134,6 +170,7 @@ class TableViewModel(
         val notice: TableNotice?,
         val dealtCount: Int = cards.size,
         val personalised: Boolean = false,
+        val deck: DeckChoice = DeckChoice(),
     )
 
     private sealed interface Table {
@@ -247,11 +284,10 @@ class TableViewModel(
     }
 
     private suspend fun deal() {
-        val pool =
-            content.packs.value.values
-                .flatMap { it.athletes }
-                .filter { it.reviewed }
-                .distinctBy { it.id }
+        val choice = chosen.value ?: deck.first().also { chosen.compareAndSet(null, it) }
+        val extras = content.extraPacks.value
+        val used = Decks.effective(choice, extras)
+        val pool = Decks.pool(used, content.packs.value.values, extras)
         if (pool.isEmpty()) {
             table.value = Table.Empty
             return
@@ -279,6 +315,7 @@ class TableViewModel(
                             dealt.map { Card(it.athlete, wildcard = it.wildcard && weights.isNotEmpty()) },
                     notice = notice,
                     personalised = weights.isNotEmpty(),
+                    deck = used,
                 ),
             )
     }
@@ -304,16 +341,13 @@ class TableViewModel(
         notice = notice,
         dealtCount = dealtCount,
         personalised = personalised,
-        interests = interestRows(weights, withSports = sportCount() > 1) { content.sport(it)?.name },
+        interests = interestRows(weights, withSports = sportCount(content) > 1) { content.sport(it)?.name },
         forYou = cardCount - WILDCARDS,
+        deck =
+            deck.packId?.let { id ->
+                DeckLabel(content.extraPacks.value[id]?.title ?: id, deck.team)
+            },
     )
-
-    /** How many sports the packs have athletes for: while it is one, interests leave sport out. */
-    private fun sportCount(): Int =
-        content.packs.value.values
-            .flatMap { it.athletes }
-            .mapTo(mutableSetOf()) { it.sport }
-            .size
 
     companion object {
         /** Cards per deal on phones and on tablets (PLAN.md section 11, decision 2). */
@@ -344,3 +378,10 @@ class TableViewModel(
             }
     }
 }
+
+/** How many sports the packs have athletes for: while it is one, interests leave sport out. */
+private fun sportCount(content: ContentRepository): Int =
+    content.packs.value.values
+        .flatMap { it.athletes }
+        .mapTo(mutableSetOf()) { it.sport }
+        .size

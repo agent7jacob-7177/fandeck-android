@@ -11,6 +11,7 @@ Recorded by `tools/content/record_fixtures.py` on 2026-12-01. Tests never use th
 | `commons/imageinfo_<qid>.json` | Commons `imageinfo` with `extmetadata` for the athlete's photo |
 | `expected/athlete_<qid>.json` | The Athlete the mapper must produce from the four files above |
 | `index.json`, `soccer/pack.json` | A three-athlete pack with placeholder facts |
+| `wc2026/index.json`, `soccer/wc2026.json` | Task 534: `index.json` plus one `extra_packs` entry, and a five-player extra pack copied from the bundled soccer pack with `team` and `squad_number` added (illustrative, not checked against the real squads). Messi (Q615) is also in the featured pack, unreviewed here, so the featured copy must win; Harry Kane is the one `reviewed: true` spot check |
 | `pack/athlete_Q129118.json` | Ada Hegerberg, copied unchanged from the bundled soccer pack v1. Her 2021 event has kind `other` and is the only entry that year (task 427) |
 | `feed/youtube_channel.xml` | A channel feed, real structure, placeholder titles |
 | `feed/bluesky_author_feed.json` | An author feed, real structure, placeholder accounts and text. The first item is a repost of someone else's post |

@@ -7,11 +7,15 @@ import com.code7.fandeck.data.wikidata.WikimediaClient
 import kotlinx.coroutines.CancellationException
 import kotlinx.serialization.json.Json
 
-/** What one update run changed, and whether any step failed. */
+/**
+ * What one update run changed, and whether any step failed. [packsUpdated] lists sport ids,
+ * [extraPacksUpdated] the `pack_id`s of extra packs.
+ */
 data class UpdateResult(
     val indexUpdated: Boolean,
     val packsUpdated: List<String>,
     val failed: Boolean,
+    val extraPacksUpdated: List<String> = emptyList(),
 )
 
 /**
@@ -60,13 +64,30 @@ class ContentUpdater(
             }
         }
 
+        // Step b2: the extra packs (DATA_FORMAT section 3), by pack_id, each against its own version.
+        val (extrasUpdated, extrasFailed) = updateExtraPacks(remoteIndex)
+        failed = failed || extrasFailed
+
         // Step c: the index goes in last, and only when every newer pack went in. An index that
         // runs ahead of its packs would describe content the app does not have; the next run retries.
         if (!failed && remoteIndex != content.index.value) {
             indexUpdated = content.installIndex(indexText)
             failed = !indexUpdated
         }
-        return UpdateResult(indexUpdated, packsUpdated, failed)
+        return UpdateResult(indexUpdated, packsUpdated, failed, extrasUpdated)
+    }
+
+    /** Downloads and installs each newer extra pack; the `pack_id`s installed, and whether any failed. */
+    private suspend fun updateExtraPacks(remoteIndex: ContentIndex): Pair<List<String>, Boolean> {
+        val installed = mutableListOf<String>()
+        var failed = false
+        for (ref in remoteIndex.extraPacks.filter { it.usable }.distinctBy { it.packId }) {
+            val installedVersion = content.extraPacks.value[ref.packId]?.packVersion ?: 0
+            if (ref.packVersion <= installedVersion) continue
+            val text = downloadText("$baseUrl${ref.path}")
+            if (text != null && content.installExtraPack(ref, text)) installed += ref.packId else failed = true
+        }
+        return installed to failed
     }
 
     /** Parse [text] as [T], returning null on failure. */
