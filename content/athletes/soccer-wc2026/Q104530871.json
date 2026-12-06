@@ -1,0 +1,132 @@
+{
+  "id": "Q104530871",
+  "name": "Sphephelo Sithole",
+  "sport": "soccer",
+  "reviewed": false,
+  "description": "South African association football player",
+  "birth_date": "1999-03-03",
+  "birth_place": "Durban",
+  "countries": [
+    "South Africa"
+  ],
+  "positions": [
+    "midfielder"
+  ],
+  "height_cm": 186,
+  "intro": {
+    "text": "Sphephelo S'Miso \"Yaya\" Sithole is a South African professional soccer player who plays as a midfielder for Liga Portugal 2 club CD Tondela and the South Africa national team.",
+    "source_url": "https://en.wikipedia.org/wiki/Sphephelo_Sithole",
+    "licence": "CC BY-SA 4.0"
+  },
+  "teams": [
+    {
+      "team_id": "Q59212899",
+      "team_name": "B-SAD",
+      "kind": "club",
+      "start": "2020-10-26",
+      "loan": false,
+      "stats": {}
+    },
+    {
+      "team_id": "Q1023227",
+      "team_name": "CD Tondela",
+      "kind": "club",
+      "start": "2023-07-11",
+      "end": "2025-07-11",
+      "loan": false,
+      "stats": {}
+    }
+  ],
+  "awards": [],
+  "facts": [
+    {
+      "text": "Sithole won third place at the 2023 Africa Cup of Nations with South Africa.",
+      "source_url": "https://en.wikipedia.org/wiki/Sphephelo_Sithole"
+    }
+  ],
+  "events": [
+    {
+      "date": "2020-07-15",
+      "kind": "debut",
+      "text": "Sithole made his professional debut with B-SAD in a 1–1 Primeira Liga tie with Braga.",
+      "source_url": "https://en.wikipedia.org/wiki/Sphephelo_Sithole"
+    },
+    {
+      "date": "2024-07-22",
+      "kind": "other",
+      "text": "Sithole joined Primeira Liga club Gil Vicente on a season-long loan deal with the option to purchase.",
+      "source_url": "https://en.wikipedia.org/wiki/Sphephelo_Sithole"
+    },
+    {
+      "date": "2026-06-12",
+      "kind": "milestone",
+      "text": "Sithole became the first player to be sent off in the 2026 FIFA World Cup after receiving a red card against Mexico.",
+      "source_url": "https://en.wikipedia.org/wiki/Sphephelo_Sithole"
+    }
+  ],
+  "links": {
+    "wikipedia": "https://en.wikipedia.org/wiki/Sphephelo_Sithole"
+  },
+  "sources": [
+    "https://www.wikidata.org/wiki/Q104530871",
+    "https://en.wikipedia.org/wiki/Sphephelo_Sithole"
+  ],
+  "review": {
+    "status": "checked",
+    "flags": [
+      "no_photo",
+      "no_club_stats",
+      "fewer_than_3_facts",
+      "record_claim",
+      "no_national_spell",
+      "position_from_list"
+    ],
+    "evidence": [
+      {
+        "type": "fact",
+        "text": "Sphephelo Sithole was born on 3 March 1999.",
+        "quote": "Sphephelo S'Miso \"Yaya\" Sithole (born 3 March 1999)",
+        "rejected": true,
+        "reason": "check: only repeats the birth date"
+      },
+      {
+        "type": "fact",
+        "text": "Sithole plays as a midfielder.",
+        "quote": "plays as a midfielder",
+        "rejected": true,
+        "reason": "check: present-tense club or role claim"
+      },
+      {
+        "type": "fact",
+        "text": "Sithole won third place at the 2023 Africa Cup of Nations with South Africa.",
+        "quote": "Africa Cup of Nations third place: 2023"
+      },
+      {
+        "type": "event",
+        "text": "Sithole made his professional debut with B-SAD in a 1–1 Primeira Liga tie with Braga.",
+        "quote": "Sithole made his professional debut with B-SAD in a 1–1 Primeira Liga tie with Braga on 15 July 2020."
+      },
+      {
+        "type": "event",
+        "text": "Sithole signed a two-year contract with Tondela following B-SAD's relegation.",
+        "quote": "On 11 July 2023, following B-SAD's relegation from the Liga Portugal 2, Sithole signed a two-year contract with Tondela.",
+        "rejected": true,
+        "reason": "check: transfer that repeats a team spell"
+      },
+      {
+        "type": "event",
+        "text": "Sithole joined Primeira Liga club Gil Vicente on a season-long loan deal with the option to purchase.",
+        "quote": "On 22 July 2024, Sithole joined Primeira Liga club Gil Vicente on a season-long loan deal with the option to purchase."
+      },
+      {
+        "type": "event",
+        "text": "Sithole became the first player to be sent off in the 2026 FIFA World Cup after receiving a red card against Mexico.",
+        "quote": "On 12 June 2026, in the opening game of the 2026 FIFA World Cup, Sithole received a red card after 50 minutes of play for denying Mexico midfielder Brian Gutiérrez a goal scoring opportunity, becoming the first player to be sent off in the tournament."
+      }
+    ],
+    "drafted_by": "qwen3.6-35b-a3b (agent07)",
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
+  },
+  "team": "South Africa",
+  "squad_number": 13
+}

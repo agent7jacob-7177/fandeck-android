@@ -1,0 +1,110 @@
+{
+  "id": "Q117842510",
+  "name": "Tomás Rodríguez",
+  "sport": "soccer",
+  "reviewed": false,
+  "description": "Panamanian association football player",
+  "birth_date": "1999-03-09",
+  "birth_place": "Panama City",
+  "countries": [
+    "Panama"
+  ],
+  "positions": [
+    "forward"
+  ],
+  "height_cm": 183,
+  "intro": {
+    "text": "Tomás Abdiel Rodríguez Mena is a Panamanian footballer who plays as a forward for Barcelona and Panama national team.",
+    "source_url": "https://en.wikipedia.org/wiki/Tom%C3%A1s_Rodr%C3%ADguez_(footballer)",
+    "licence": "CC BY-SA 4.0"
+  },
+  "photo": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/88/Tomas_Rodriguez_England_v_Panama_27_June_26-168.jpg/960px-Tomas_Rodriguez_England_v_Panama_27_June_26-168.jpg",
+    "page_url": "https://commons.wikimedia.org/wiki/File:Tomas_Rodriguez_England_v_Panama_27_June_26-168.jpg",
+    "credit": "Bryan Berlin",
+    "licence": "CC BY-SA 4.0",
+    "licence_url": "https://creativecommons.org/licenses/by-sa/4.0"
+  },
+  "teams": [],
+  "awards": [],
+  "facts": [
+    {
+      "text": "Rodríguez is the first ever Panamanian player to score in his first three Gold Cup appearances.",
+      "source_url": "https://en.wikipedia.org/wiki/Tom%C3%A1s_Rodr%C3%ADguez_(footballer)"
+    }
+  ],
+  "events": [
+    {
+      "date": "2024",
+      "kind": "other",
+      "text": "Rodríguez signed for the Venezuelan side Monagas.",
+      "source_url": "https://en.wikipedia.org/wiki/Tom%C3%A1s_Rodr%C3%ADguez_(footballer)"
+    },
+    {
+      "date": "2025",
+      "kind": "milestone",
+      "text": "Rodríguez scored his first goal for Panama in the 2025 Gold Cup against Guadeloupe.",
+      "source_url": "https://en.wikipedia.org/wiki/Tom%C3%A1s_Rodr%C3%ADguez_(footballer)"
+    }
+  ],
+  "links": {
+    "wikipedia": "https://en.wikipedia.org/wiki/Tom%C3%A1s_Rodr%C3%ADguez_(footballer)",
+    "instagram": "tomas_abdiel9"
+  },
+  "sources": [
+    "https://www.wikidata.org/wiki/Q117842510",
+    "https://en.wikipedia.org/wiki/Tom%C3%A1s_Rodr%C3%ADguez_(footballer)",
+    "https://commons.wikimedia.org/wiki/File:Tomas_Rodriguez_England_v_Panama_27_June_26-168.jpg"
+  ],
+  "review": {
+    "status": "checked",
+    "flags": [
+      "no_teams",
+      "fewer_than_3_facts",
+      "record_claim",
+      "club_not_in_teams",
+      "no_national_spell"
+    ],
+    "evidence": [
+      {
+        "type": "fact",
+        "text": "Tomás Abdiel Rodríguez Mena was born on 9 March 1999.",
+        "quote": "Tomás Abdiel Rodríguez Mena (born 9 March 1999)",
+        "rejected": true,
+        "reason": "check: only repeats the birth date"
+      },
+      {
+        "type": "fact",
+        "text": "Rodríguez plays as a forward for the Panama national team.",
+        "quote": "plays as a forward for Barcelona and Panama national team",
+        "rejected": true,
+        "reason": "check: present-tense club or role claim"
+      },
+      {
+        "type": "fact",
+        "text": "Rodríguez is the first ever Panamanian player to score in his first three Gold Cup appearances.",
+        "quote": "make him the first ever Panamanian player to score in their first three gold cup appearances"
+      },
+      {
+        "type": "event",
+        "text": "Rodríguez signed for the Venezuelan side Monagas.",
+        "quote": "In 2024, Rodríguez signed for Venezuelan side Monagas."
+      },
+      {
+        "type": "event",
+        "text": "Rodríguez scored his first goal for Panama in the 2025 Gold Cup against Guadeloupe.",
+        "quote": "He scored his first goal for Panama in the 2025 Gold Cup against Guadeloupe."
+      },
+      {
+        "type": "event",
+        "text": "Rodríguez played his first FIFA matches for Panama in friendlies against Guatemala and Nicaragua.",
+        "quote": "He played his first FIFA matches for the Panama national team during friendlies against Guatemala and Nicaragua.",
+        "rejected": true
+      }
+    ],
+    "drafted_by": "qwen3.6-35b-a3b (agent7)",
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
+  },
+  "team": "Panama",
+  "squad_number": 9
+}

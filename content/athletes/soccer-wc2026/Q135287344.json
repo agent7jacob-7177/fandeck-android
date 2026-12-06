@@ -1,0 +1,119 @@
+{
+  "id": "Q135287344",
+  "name": "Mohammad Taha",
+  "sport": "soccer",
+  "reviewed": false,
+  "description": "Jordanian footballer",
+  "birth_date": "2005-07-13",
+  "birth_place": "Amman",
+  "countries": [
+    "Jordan"
+  ],
+  "positions": [
+    "midfielder"
+  ],
+  "intro": {
+    "text": "Mohammad Ahmed Mohammad Taha, also known as Mohammad Abu Ghoush, is a Jordanian professional footballer who plays as a left back for Jordanian Pro League club Shabab Al-Ordon and the Jordan national team.",
+    "source_url": "https://en.wikipedia.org/wiki/Mohammad_Abu_Ghoush",
+    "licence": "CC BY-SA 4.0"
+  },
+  "teams": [
+    {
+      "team_id": "Q2829355",
+      "team_name": "Al-Hussein SC",
+      "kind": "club",
+      "loan": false,
+      "stats": {}
+    },
+    {
+      "team_id": "Q3174223",
+      "team_name": "Shabab Al-Ordon Club",
+      "kind": "club",
+      "loan": false,
+      "stats": {}
+    }
+  ],
+  "awards": [],
+  "facts": [],
+  "events": [],
+  "links": {
+    "wikipedia": "https://en.wikipedia.org/wiki/Mohammad_Abu_Ghoush"
+  },
+  "sources": [
+    "https://www.wikidata.org/wiki/Q135287344",
+    "https://en.wikipedia.org/wiki/Mohammad_Abu_Ghoush"
+  ],
+  "review": {
+    "status": "checked",
+    "flags": [
+      "no_photo",
+      "no_club_stats",
+      "fewer_than_3_facts",
+      "no_facts",
+      "no_national_spell",
+      "name_differs"
+    ],
+    "evidence": [
+      {
+        "type": "fact",
+        "text": "Mohammad Taha was born on 13 July 2005.",
+        "quote": "born 13 July 2005",
+        "rejected": true,
+        "reason": "check: only repeats the birth date"
+      },
+      {
+        "type": "fact",
+        "text": "He plays as a left back for the Jordan national team.",
+        "quote": "plays as a left back for Jordanian Pro League club Shabab Al-Ordon and the Jordan national team",
+        "rejected": true,
+        "reason": "check: present-tense club or role claim"
+      },
+      {
+        "type": "fact",
+        "text": "He made his senior debut for Shabab Al-Ordon against Al-Salt.",
+        "quote": "He made his senior debut for the club against Al-Salt",
+        "rejected": true
+      },
+      {
+        "type": "fact",
+        "text": "He joined Al-Hussein on loan from Shabab Al-Ordon on 20 January 2025.",
+        "quote": "On 20 January 2025, Abu Ghoush joined Al-Hussein on loan from Shabab Al-Ordon",
+        "rejected": true
+      },
+      {
+        "type": "event",
+        "text": "He began his international career as a Jordan under-20 player in June 2024.",
+        "quote": "Abu Ghoush began his international career in June 2024 as a Jordan under-20 player",
+        "rejected": true
+      },
+      {
+        "type": "event",
+        "text": "He was called up to the Jordan under-23 team for the 2025 WAFF U-23 Championship.",
+        "quote": "On 16 March 2025, Abu Ghoush was called up to the Jordan under-23 team for the 2025 WAFF U-23 Championship",
+        "rejected": true
+      },
+      {
+        "type": "event",
+        "text": "He was called up to the 2026 AFC U-23 Asian Cup.",
+        "quote": "On 23 December 2025, Abu Ghoush was called up to the 2026 AFC U-23 Asian Cup",
+        "rejected": true
+      },
+      {
+        "type": "event",
+        "text": "He received his first senior international call-up ahead of matches against Nigeria and Costa Rica.",
+        "quote": "On 19 March 2026, Abu Ghoush received his first senior international call-up ahead of the matches against Nigeria and Costa Rica",
+        "rejected": true
+      },
+      {
+        "type": "event",
+        "text": "He was called up for the 2026 FIFA World Cup, replacing the injured Ibrahim Sabra.",
+        "quote": "Later that year, on 8 June, he was called up for the 2026 FIFA World Cup, replacing the injured Ibrahim Sabra",
+        "rejected": true
+      }
+    ],
+    "drafted_by": "qwen3.6-35b-a3b (agent7)",
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
+  },
+  "team": "Jordan",
+  "squad_number": 18
+}

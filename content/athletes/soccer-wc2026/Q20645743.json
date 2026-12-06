@@ -1,0 +1,136 @@
+{
+  "id": "Q20645743",
+  "name": "Álvaro Montero",
+  "sport": "soccer",
+  "reviewed": false,
+  "description": "Colombian footballer",
+  "birth_date": "1995-03-29",
+  "birth_place": "El Molino",
+  "countries": [
+    "Colombia"
+  ],
+  "positions": [
+    "goalkeeper"
+  ],
+  "height_cm": 196,
+  "intro": {
+    "text": "Álvaro David Montero Perales is a Colombian professional footballer who plays as a goalkeeper for Argentine Primera División club Boca Juniors and the Colombia national team.",
+    "source_url": "https://en.wikipedia.org/wiki/%C3%81lvaro_Montero_(Colombian_footballer)",
+    "licence": "CC BY-SA 4.0"
+  },
+  "photo": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8c/Alvaro_montero_in_2024.jpg/960px-Alvaro_montero_in_2024.jpg",
+    "page_url": "https://commons.wikimedia.org/wiki/File:Alvaro_montero_in_2024.jpg",
+    "credit": "F.edeeee1",
+    "licence": "CC BY-SA 4.0",
+    "licence_url": "https://creativecommons.org/licenses/by-sa/4.0"
+  },
+  "teams": [
+    {
+      "team_id": "Q391984",
+      "team_name": "Millonarios",
+      "kind": "club",
+      "loan": false,
+      "stats": {}
+    }
+  ],
+  "awards": [],
+  "facts": [
+    {
+      "text": "Montero won two league titles with Deportes Tolima.",
+      "source_url": "https://en.wikipedia.org/wiki/%C3%81lvaro_Montero_(Colombian_footballer)"
+    },
+    {
+      "text": "Montero made his senior debut for the Colombia national team on 3 June 2019.",
+      "source_url": "https://en.wikipedia.org/wiki/%C3%81lvaro_Montero_(Colombian_footballer)"
+    }
+  ],
+  "events": [
+    {
+      "date": "2018-03-24",
+      "kind": "debut",
+      "text": "Montero made his debut for Deportes Tolima against Independiente Medellín.",
+      "source_url": "https://en.wikipedia.org/wiki/%C3%81lvaro_Montero_(Colombian_footballer)"
+    },
+    {
+      "date": "2026-07-23",
+      "kind": "debut",
+      "text": "Montero made his debut for Boca Juniors, keeping a clean sheet in a 1–0 win over O'Higgins.",
+      "source_url": "https://en.wikipedia.org/wiki/%C3%81lvaro_Montero_(Colombian_footballer)"
+    }
+  ],
+  "links": {
+    "wikipedia": "https://en.wikipedia.org/wiki/%C3%81lvaro_Montero_(Colombian_footballer)"
+  },
+  "sources": [
+    "https://www.wikidata.org/wiki/Q20645743",
+    "https://en.wikipedia.org/wiki/%C3%81lvaro_Montero_(Colombian_footballer)",
+    "https://commons.wikimedia.org/wiki/File:Alvaro_montero_in_2024.jpg"
+  ],
+  "review": {
+    "status": "checked",
+    "flags": [
+      "no_club_stats",
+      "fewer_than_3_facts",
+      "club_not_in_teams",
+      "no_national_spell"
+    ],
+    "evidence": [
+      {
+        "type": "fact",
+        "text": "Álvaro Montero is a Colombian professional footballer who plays as a goalkeeper.",
+        "quote": "Álvaro David Montero Perales (born 29 March 1995) is a Colombian professional footballer who plays as a goalkeeper",
+        "rejected": true,
+        "reason": "check: present-tense club or role claim"
+      },
+      {
+        "type": "fact",
+        "text": "Montero won two league titles with Deportes Tolima.",
+        "quote": "he established himself at Deportes Tolima, where he won two league titles"
+      },
+      {
+        "type": "fact",
+        "text": "Montero made his senior debut for the Colombia national team on 3 June 2019.",
+        "quote": "Montero made his senior debut for the Colombia national team on 3 June 2019 in a friendly against Panama"
+      },
+      {
+        "type": "fact",
+        "text": "Montero joined Boca Juniors in July 2026 after a transfer involving a US$4 million fee.",
+        "quote": "In July 2026, Montero joined Boca Juniors... sold him to Boca for US$4 million",
+        "rejected": true
+      },
+      {
+        "type": "event",
+        "text": "Montero signed for Argentine club San Lorenzo on a four-year contract.",
+        "quote": "In July 2015... Montero signed for Argentine club San Lorenzo on a four-year contract",
+        "rejected": true
+      },
+      {
+        "type": "event",
+        "text": "Montero made his debut for Deportes Tolima against Independiente Medellín.",
+        "quote": "his debut for the club came on 24 March 2018 against Independiente Medellín"
+      },
+      {
+        "type": "event",
+        "text": "Montero helped Deportes Tolima win the Liga Águila I-2018 title via a penalty shootout.",
+        "quote": "helping Tolima win 4–2 on penalties to claim the title",
+        "rejected": true
+      },
+      {
+        "type": "event",
+        "text": "Montero made his senior debut for Colombia in a 3–0 victory over Panama.",
+        "quote": "Montero made his senior debut for the Colombia national team on 3 June 2019 in a friendly against Panama",
+        "rejected": true
+      },
+      {
+        "type": "event",
+        "text": "Montero made his debut for Boca Juniors, keeping a clean sheet in a 1–0 win over O'Higgins.",
+        "quote": "Montero made his debut under head coach Rodolfo Arruabarrena on 23 July 2026, keeping a clean sheet in a 1–0 win over O'Higgins"
+      }
+    ],
+    "drafted_by": "qwen3.6-35b-a3b (agent7)",
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
+  },
+  "team": "Colombia",
+  "squad_number": 24
+}

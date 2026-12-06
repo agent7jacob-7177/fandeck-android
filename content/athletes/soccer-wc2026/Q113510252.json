@@ -1,0 +1,145 @@
+{
+  "id": "Q113510252",
+  "name": "Joaquin Seys",
+  "sport": "soccer",
+  "reviewed": false,
+  "description": "Belgian footballer (born 2005)",
+  "birth_date": "2005-03-28",
+  "birth_place": "Ostend",
+  "countries": [
+    "Belgium"
+  ],
+  "positions": [
+    "defender"
+  ],
+  "height_cm": 178,
+  "intro": {
+    "text": "Joaquin Ronny Seys is a Belgian professional footballer who plays as a left-back for Belgian Pro League club Club Brugge and the Belgium national team.",
+    "source_url": "https://en.wikipedia.org/wiki/Joaquin_Seys",
+    "licence": "CC BY-SA 4.0"
+  },
+  "photo": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/56/Joaquin_Seys_Belgium_v_USA_6_July_2026-033.jpg/960px-Joaquin_Seys_Belgium_v_USA_6_July_2026-033.jpg",
+    "page_url": "https://commons.wikimedia.org/wiki/File:Joaquin_Seys_Belgium_v_USA_6_July_2026-033.jpg",
+    "credit": "Bryan Berlin",
+    "licence": "CC BY-SA 4.0",
+    "licence_url": "https://creativecommons.org/licenses/by-sa/4.0"
+  },
+  "teams": [
+    {
+      "team_id": "Q190916",
+      "team_name": "Club Brugge K.V.",
+      "kind": "club",
+      "start": "2024-07",
+      "loan": false,
+      "stats": {}
+    },
+    {
+      "team_id": "Q166776",
+      "team_name": "Belgium men's national football team",
+      "kind": "national",
+      "start": "2025-10-10",
+      "loan": false,
+      "stats": {
+        "appearances": 6,
+        "goals": 0
+      }
+    }
+  ],
+  "awards": [],
+  "facts": [
+    {
+      "text": "Seys signed his first professional contract with Club Brugge on 31 March 2022.",
+      "source_url": "https://en.wikipedia.org/wiki/Joaquin_Seys"
+    },
+    {
+      "text": "Seys received the Dominique D'Onofrio Award in 2024.",
+      "source_url": "https://en.wikipedia.org/wiki/Joaquin_Seys"
+    }
+  ],
+  "events": [
+    {
+      "date": "2024-07-20",
+      "kind": "debut",
+      "text": "Seys made his senior debut for Club Brugge in the Belgian Super Cup.",
+      "source_url": "https://en.wikipedia.org/wiki/Joaquin_Seys"
+    },
+    {
+      "date": "2024-11",
+      "kind": "other",
+      "text": "Seys was called up to the Belgium senior squad for UEFA Nations League ties.",
+      "source_url": "https://en.wikipedia.org/wiki/Joaquin_Seys"
+    },
+    {
+      "date": "2026-05-15",
+      "kind": "other",
+      "text": "Seys was named in Belgium's squad for the 2026 FIFA World Cup.",
+      "source_url": "https://en.wikipedia.org/wiki/Joaquin_Seys"
+    }
+  ],
+  "links": {
+    "wikipedia": "https://en.wikipedia.org/wiki/Joaquin_Seys"
+  },
+  "sources": [
+    "https://www.wikidata.org/wiki/Q113510252",
+    "https://en.wikipedia.org/wiki/Joaquin_Seys",
+    "https://commons.wikimedia.org/wiki/File:Joaquin_Seys_Belgium_v_USA_6_July_2026-033.jpg"
+  ],
+  "review": {
+    "status": "checked",
+    "flags": [
+      "no_club_stats",
+      "fewer_than_3_facts"
+    ],
+    "evidence": [
+      {
+        "type": "fact",
+        "text": "Joaquin Seys was born on 28 March 2005.",
+        "quote": "born 28 March 2005",
+        "rejected": true,
+        "reason": "check: only repeats the birth date"
+      },
+      {
+        "type": "fact",
+        "text": "Seys signed his first professional contract with Club Brugge on 31 March 2022.",
+        "quote": "On 31 March 2022, Seys signed his first professional contract with Club Brugge until 2024"
+      },
+      {
+        "type": "fact",
+        "text": "Seys won the Belgian Cup with Club Brugge in the 2024–25 season.",
+        "quote": "Belgian Cup: 2024–25",
+        "rejected": true
+      },
+      {
+        "type": "fact",
+        "text": "Seys received the Dominique D'Onofrio Award in 2024.",
+        "quote": "Dominique D'Onofrio Award: 2024"
+      },
+      {
+        "type": "event",
+        "text": "Seys made his senior debut for Club Brugge in the Belgian Super Cup.",
+        "quote": "Seys made his senior debut with Club Brugge at the 2024 Belgian Super Cup on 20 July 2024"
+      },
+      {
+        "type": "event",
+        "text": "Seys scored on his league debut against KV Mechelen.",
+        "quote": "Seys scored on his league debut a week later against KV Mechelen in a 1–1 draw",
+        "rejected": true
+      },
+      {
+        "type": "event",
+        "text": "Seys was called up to the Belgium senior squad for UEFA Nations League ties.",
+        "quote": "Seys was called up to the Belgium senior squad by coach Domenico Tedesco for UEFA Nations League ties in November 2024"
+      },
+      {
+        "type": "event",
+        "text": "Seys was named in Belgium's squad for the 2026 FIFA World Cup.",
+        "quote": "On 15 May 2026, he was named in Belgium's squad for the 2026 FIFA World Cup."
+      }
+    ],
+    "drafted_by": "qwen3.6-35b-a3b (agent07)",
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
+  },
+  "team": "Belgium",
+  "squad_number": 18
+}

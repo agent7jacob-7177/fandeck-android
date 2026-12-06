@@ -1,0 +1,149 @@
+{
+  "id": "Q60842159",
+  "name": "Rodrigo Zalazar",
+  "sport": "soccer",
+  "reviewed": false,
+  "description": "Uruguayan footballer (born 1999)",
+  "birth_date": "1999-08-12",
+  "birth_place": "Albacete",
+  "countries": [
+    "Uruguay"
+  ],
+  "positions": [
+    "midfielder"
+  ],
+  "height_cm": 178,
+  "intro": {
+    "text": "Rodrigo Zalazar Martínez is a Uruguayan professional footballer who plays as an attacking midfielder for Primeira Liga club Sporting CP and the Uruguay national team.",
+    "source_url": "https://en.wikipedia.org/wiki/Rodrigo_Zalazar",
+    "licence": "CC BY-SA 4.0"
+  },
+  "teams": [
+    {
+      "team_id": "Q38245",
+      "team_name": "Eintracht Frankfurt",
+      "kind": "club",
+      "start": "2019",
+      "loan": false,
+      "stats": {
+        "appearances": 0,
+        "goals": 0
+      }
+    },
+    {
+      "team_id": "Q730219",
+      "team_name": "Korona Kielce",
+      "kind": "club",
+      "start": "2019",
+      "loan": true,
+      "stats": {
+        "appearances": 3,
+        "goals": 0
+      }
+    }
+  ],
+  "awards": [],
+  "facts": [
+    {
+      "text": "Zalazar signed with Sporting CP in May 2026 for a fee of €30 million.",
+      "source_url": "https://en.wikipedia.org/wiki/Rodrigo_Zalazar"
+    },
+    {
+      "text": "Zalazar won the Taça da Liga with Braga in the 2023–24 season.",
+      "source_url": "https://en.wikipedia.org/wiki/Rodrigo_Zalazar"
+    }
+  ],
+  "events": [
+    {
+      "date": "2019-07-20",
+      "kind": "debut",
+      "text": "Zalazar made his professional debut for Korona Kielce coming on as a substitute in a 1–0 win against Raków Częstochowa.",
+      "source_url": "https://en.wikipedia.org/wiki/Rodrigo_Zalazar"
+    },
+    {
+      "date": "2022-08-07",
+      "kind": "debut",
+      "text": "Zalazar made his Bundesliga debut starting in a 3–1 away loss against 1. FC Köln.",
+      "source_url": "https://en.wikipedia.org/wiki/Rodrigo_Zalazar"
+    },
+    {
+      "date": "2026-06-31",
+      "kind": "milestone",
+      "text": "Zalazar was named in Uruguay's 26-man squad for the 2026 FIFA World Cup.",
+      "source_url": "https://en.wikipedia.org/wiki/Rodrigo_Zalazar"
+    }
+  ],
+  "links": {
+    "wikipedia": "https://en.wikipedia.org/wiki/Rodrigo_Zalazar"
+  },
+  "sources": [
+    "https://www.wikidata.org/wiki/Q60842159",
+    "https://en.wikipedia.org/wiki/Rodrigo_Zalazar"
+  ],
+  "review": {
+    "status": "checked",
+    "flags": [
+      "no_photo",
+      "fewer_than_3_facts",
+      "club_not_in_teams",
+      "no_national_spell"
+    ],
+    "evidence": [
+      {
+        "type": "fact",
+        "text": "Rodrigo Zalazar was born on 12 August 1999.",
+        "quote": "Rodrigo Zalazar Martínez (born 12 August 1999)",
+        "rejected": true,
+        "reason": "check: only repeats the birth date"
+      },
+      {
+        "type": "fact",
+        "text": "Zalazar signed with Sporting CP in May 2026 for a fee of €30 million.",
+        "quote": "On 15 May 2026, Sporting CP announced the signing of Zalazar for a fee of €30 million"
+      },
+      {
+        "type": "fact",
+        "text": "Zalazar won the 2. Bundesliga title with Schalke 04 in the 2021–22 season.",
+        "quote": "2. Bundesliga: 2021–22",
+        "rejected": true
+      },
+      {
+        "type": "fact",
+        "text": "Zalazar won the Taça da Liga with Braga in the 2023–24 season.",
+        "quote": "Taça da Liga: 2023–24"
+      },
+      {
+        "type": "event",
+        "text": "Zalazar made his professional debut for Korona Kielce coming on as a substitute in a 1–0 win against Raków Częstochowa.",
+        "quote": "He made his professional debut on 20 July 2019, coming on as a 70th minute substitute for Erik Pačinda in a 1–0 league win against Raków Częstochowa."
+      },
+      {
+        "type": "event",
+        "text": "Zalazar scored his first professional goal on penalty in a 2–2 draw against 1. FC Nürnberg.",
+        "quote": "He scored his first professional goal on 19 October, netting the equalizer through a penalty in a 2–2 home draw against 1. FC Nürnberg.",
+        "rejected": true
+      },
+      {
+        "type": "event",
+        "text": "Schalke 04 exercised the option to make Zalazar's loan permanent, agreeing to a four-year contract effective 1 July 2022.",
+        "quote": "On 25 March 2022, Schalke exercised this option, and he agreed to a permanent four-year contract with the club, effective as of 1 July.",
+        "rejected": true,
+        "reason": "check: number(s) 4 not in the quote"
+      },
+      {
+        "type": "event",
+        "text": "Zalazar made his Bundesliga debut starting in a 3–1 away loss against 1. FC Köln.",
+        "quote": "Zalazar made his debut in the main category of German football on 7 August 2022, starting in a 3–1 away loss against 1. FC Köln."
+      },
+      {
+        "type": "event",
+        "text": "Zalazar was named in Uruguay's 26-man squad for the 2026 FIFA World Cup.",
+        "quote": "On 31 May 2026, he was named in Uruguay's 26-man squad for the 2026 FIFA World Cup."
+      }
+    ],
+    "drafted_by": "qwen3.6-35b-a3b (agent7)",
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
+  },
+  "team": "Uruguay",
+  "squad_number": 26
+}

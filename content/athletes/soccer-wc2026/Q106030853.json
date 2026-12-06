@@ -1,0 +1,135 @@
+{
+  "id": "Q106030853",
+  "name": "Rafik Belghali",
+  "sport": "soccer",
+  "reviewed": false,
+  "description": "Belgian association football player",
+  "birth_date": "2002-06-07",
+  "birth_place": "Leuven",
+  "countries": [
+    "Algeria"
+  ],
+  "positions": [
+    "defender"
+  ],
+  "height_cm": 186,
+  "intro": {
+    "text": "Rafik Belghali is a professional footballer who plays as a right-back for Serie A side Torino. Born in Belgium, he represents the Algeria national team.",
+    "source_url": "https://en.wikipedia.org/wiki/Rafik_Belghali",
+    "licence": "CC BY-SA 4.0"
+  },
+  "teams": [
+    {
+      "team_id": "Q1668203",
+      "team_name": "Lommel SK",
+      "kind": "club",
+      "start": "2021-07-01",
+      "loan": false,
+      "stats": {}
+    }
+  ],
+  "awards": [],
+  "facts": [
+    {
+      "text": "He represents the Algeria national team.",
+      "source_url": "https://en.wikipedia.org/wiki/Rafik_Belghali"
+    }
+  ],
+  "events": [
+    {
+      "date": "2023-06-28",
+      "kind": "other",
+      "text": "Belghali signed a three-season contract with Mechelen.",
+      "source_url": "https://en.wikipedia.org/wiki/Rafik_Belghali"
+    },
+    {
+      "date": "2025-08-19",
+      "kind": "other",
+      "text": "Belghali moved to Hellas Verona in Italy, signing a four-year contract.",
+      "source_url": "https://en.wikipedia.org/wiki/Rafik_Belghali"
+    },
+    {
+      "date": "2025-11-29",
+      "kind": "milestone",
+      "text": "Belghali scored his first Serie A goal in a 2–1 away defeat against Genoa.",
+      "source_url": "https://en.wikipedia.org/wiki/Rafik_Belghali"
+    }
+  ],
+  "links": {
+    "wikipedia": "https://en.wikipedia.org/wiki/Rafik_Belghali"
+  },
+  "sources": [
+    "https://www.wikidata.org/wiki/Q106030853",
+    "https://en.wikipedia.org/wiki/Rafik_Belghali"
+  ],
+  "review": {
+    "status": "checked",
+    "flags": [
+      "no_photo",
+      "no_club_stats",
+      "fewer_than_3_facts",
+      "club_not_in_teams",
+      "no_national_spell",
+      "position_from_list"
+    ],
+    "evidence": [
+      {
+        "type": "fact",
+        "text": "Rafik Belghali was born on 7 June 2002.",
+        "quote": "Rafik Belghali (born 7 June 2002)",
+        "rejected": true,
+        "reason": "check: only repeats the birth date"
+      },
+      {
+        "type": "fact",
+        "text": "Belghali plays as a right-back.",
+        "quote": "plays as a right-back",
+        "rejected": true,
+        "reason": "check: present-tense club or role claim"
+      },
+      {
+        "type": "fact",
+        "text": "He represents the Algeria national team.",
+        "quote": "he represents the Algeria national team"
+      },
+      {
+        "type": "fact",
+        "text": "Belghali was born in Belgium to Algerian parents.",
+        "quote": "Belghali was born in Belgium to Algerian parents.",
+        "rejected": true,
+        "reason": "check: only repeats the birth date"
+      },
+      {
+        "type": "event",
+        "text": "Belghali made his senior debut for Lommel during the 2021–22 season.",
+        "quote": "Belghali made his senior debut for Lommel during the 2021–22 season",
+        "rejected": true
+      },
+      {
+        "type": "event",
+        "text": "Belghali signed a three-season contract with Mechelen.",
+        "quote": "On 28 June 2023, Belghali signed a three-season contract with Mechelen."
+      },
+      {
+        "type": "event",
+        "text": "Belghali moved to Hellas Verona in Italy, signing a four-year contract.",
+        "quote": "On 19 August 2025, Belghali moved to Hellas Verona in Italy, signing a four-year contract."
+      },
+      {
+        "type": "event",
+        "text": "Belghali scored his first Serie A goal in a 2–1 away defeat against Genoa.",
+        "quote": "He scored his first Serie A goal, opening the score in a 2–1 away defeat against Genoa on 29 November 2025."
+      },
+      {
+        "type": "event",
+        "text": "Belghali scored his first World Cup goal in a 3–3 draw with Austria.",
+        "quote": "A month later, on 27 June, he scored his first World Cup goal in a 3–3 draw with Austria.",
+        "rejected": true
+      }
+    ],
+    "drafted_by": "qwen3.6-35b-a3b (agent07)",
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
+  },
+  "team": "Algeria",
+  "squad_number": 17
+}

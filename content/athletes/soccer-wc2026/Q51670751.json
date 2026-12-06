@@ -1,0 +1,102 @@
+{
+  "id": "Q51670751",
+  "name": "Botirali Ergashev",
+  "sport": "soccer",
+  "reviewed": false,
+  "description": "Uzbek footballer",
+  "birth_date": "1995-06-23",
+  "birth_place": "Pap",
+  "countries": [
+    "Uzbekistan"
+  ],
+  "positions": [
+    "goalkeeper"
+  ],
+  "intro": {
+    "text": "Botirali Haydarali oʻgʻli Ergashev is an Uzbekistani footballer who plays for Neftchi Fergana and Uzbekistan national team.",
+    "source_url": "https://en.wikipedia.org/wiki/Botirali_Ergashev",
+    "licence": "CC BY-SA 4.0"
+  },
+  "teams": [
+    {
+      "team_id": "Q732106",
+      "team_name": "Pakhtakor Tashkent FK",
+      "kind": "club",
+      "loan": false,
+      "stats": {}
+    }
+  ],
+  "awards": [],
+  "facts": [
+    {
+      "text": "He made his debut for the Uzbekistan national football team in a friendly match against Iran.",
+      "source_url": "https://en.wikipedia.org/wiki/Botirali_Ergashev"
+    }
+  ],
+  "events": [
+    {
+      "date": "2019-05-19",
+      "kind": "debut",
+      "text": "Ergashev made his debut for the Uzbekistan national football team in a 1–0 friendly loss to Iran.",
+      "source_url": "https://en.wikipedia.org/wiki/Botirali_Ergashev"
+    },
+    {
+      "date": "2026-06-02",
+      "kind": "milestone",
+      "text": "He was included in the 26-man squad for the 2026 FIFA World Cup, marking Uzbekistan's first-ever appearance in the tournament.",
+      "source_url": "https://en.wikipedia.org/wiki/Botirali_Ergashev"
+    }
+  ],
+  "links": {
+    "wikipedia": "https://en.wikipedia.org/wiki/Botirali_Ergashev"
+  },
+  "sources": [
+    "https://www.wikidata.org/wiki/Q51670751",
+    "https://en.wikipedia.org/wiki/Botirali_Ergashev"
+  ],
+  "review": {
+    "status": "checked",
+    "flags": [
+      "no_photo",
+      "no_club_stats",
+      "fewer_than_3_facts",
+      "club_not_in_teams",
+      "no_national_spell"
+    ],
+    "evidence": [
+      {
+        "type": "fact",
+        "text": "Botirali Ergashev was born on 23 June 1995.",
+        "quote": "born 23 June 1995",
+        "rejected": true,
+        "reason": "check: only repeats the birth date"
+      },
+      {
+        "type": "fact",
+        "text": "He plays for Neftchi Fergana and the Uzbekistan national team.",
+        "quote": "plays for Neftchi Fergana and Uzbekistan national team",
+        "rejected": true,
+        "reason": "check: present-tense club or role claim"
+      },
+      {
+        "type": "fact",
+        "text": "He made his debut for the Uzbekistan national football team in a friendly match against Iran.",
+        "quote": "Ergashev made his debut for the Uzbekistan national football team in a 1–0 friendly loss to Iran"
+      },
+      {
+        "type": "event",
+        "text": "Ergashev made his debut for the Uzbekistan national football team in a 1–0 friendly loss to Iran.",
+        "quote": "Ergashev made his debut for the Uzbekistan national football team in a 1–0 friendly loss to Iran on 19 May 2019."
+      },
+      {
+        "type": "event",
+        "text": "He was included in the 26-man squad for the 2026 FIFA World Cup, marking Uzbekistan's first-ever appearance in the tournament.",
+        "quote": "On 2 June 2026, he was included in the 26-man squad selected by head coach Fabio Cannavaro for the 2026 FIFA World Cup, marking the country's first-ever appearance in the tournament."
+      }
+    ],
+    "drafted_by": "qwen3.6-35b-a3b (agent7)",
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
+  },
+  "team": "Uzbekistan",
+  "squad_number": 16
+}

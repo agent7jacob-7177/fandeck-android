@@ -1,0 +1,130 @@
+{
+  "id": "Q100271502",
+  "name": "César Yanis",
+  "sport": "soccer",
+  "reviewed": false,
+  "description": "Panamanian footballer",
+  "birth_date": "1996-01-28",
+  "birth_place": "Panama City",
+  "countries": [
+    "Panama"
+  ],
+  "positions": [
+    "forward"
+  ],
+  "height_cm": 170,
+  "intro": {
+    "text": "César Augusto Yanis Velasco is a Panamanian professional footballer who plays as left winger for Chilean club Cobresal, on loan from Costa Rican club San Carlos, and the Panama national team.",
+    "source_url": "https://en.wikipedia.org/wiki/C%C3%A9sar_Yanis",
+    "licence": "CC BY-SA 4.0"
+  },
+  "photo": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/67/Cesar_Yanis_England_v_Panama_27_June_26-027.jpg/960px-Cesar_Yanis_England_v_Panama_27_June_26-027.jpg",
+    "page_url": "https://commons.wikimedia.org/wiki/File:Cesar_Yanis_England_v_Panama_27_June_26-027.jpg",
+    "credit": "Bryan Berlin",
+    "licence": "CC BY-SA 4.0",
+    "licence_url": "https://creativecommons.org/licenses/by-sa/4.0"
+  },
+  "teams": [],
+  "awards": [],
+  "facts": [
+    {
+      "text": "Yanis played for local Panamanian sides San Francisco, Chorrillo, and Costa del Este before moving abroad.",
+      "source_url": "https://en.wikipedia.org/wiki/C%C3%A9sar_Yanis"
+    }
+  ],
+  "events": [
+    {
+      "date": "2020-02-26",
+      "kind": "debut",
+      "text": "Yanis made his debut for the Panama national team in a friendly against Nicaragua.",
+      "source_url": "https://en.wikipedia.org/wiki/C%C3%A9sar_Yanis"
+    },
+    {
+      "date": "2021-07-17",
+      "kind": "milestone",
+      "text": "Yanis scored his first goal for Panama against Honduras.",
+      "source_url": "https://en.wikipedia.org/wiki/C%C3%A9sar_Yanis"
+    },
+    {
+      "date": "2021-08-31",
+      "kind": "other",
+      "text": "Yanis joined Spanish Segunda División side Real Zaragoza on a one-year loan deal.",
+      "source_url": "https://en.wikipedia.org/wiki/C%C3%A9sar_Yanis"
+    },
+    {
+      "date": "2025",
+      "kind": "other",
+      "text": "Yanis moved to Chile and joined Cobresal on loan from San Carlos.",
+      "source_url": "https://en.wikipedia.org/wiki/C%C3%A9sar_Yanis"
+    }
+  ],
+  "links": {
+    "wikipedia": "https://en.wikipedia.org/wiki/C%C3%A9sar_Yanis"
+  },
+  "sources": [
+    "https://www.wikidata.org/wiki/Q100271502",
+    "https://en.wikipedia.org/wiki/C%C3%A9sar_Yanis",
+    "https://commons.wikimedia.org/wiki/File:Cesar_Yanis_England_v_Panama_27_June_26-027.jpg"
+  ],
+  "review": {
+    "status": "checked",
+    "flags": [
+      "no_teams",
+      "fewer_than_3_facts",
+      "position_differs_from_list",
+      "club_not_in_teams",
+      "no_national_spell"
+    ],
+    "evidence": [
+      {
+        "type": "fact",
+        "text": "César Yanis was born on 28 January 1996 in Panama City.",
+        "quote": "César Augusto Yanis Velasco (born 28 January 1996) is a Panamanian professional footballer",
+        "rejected": true
+      },
+      {
+        "type": "fact",
+        "text": "Yanis played for local Panamanian sides San Francisco, Chorrillo, and Costa del Este before moving abroad.",
+        "quote": "Born in Panama City, Yanis played for local sides San Francisco, Chorrillo and Costa del Este."
+      },
+      {
+        "type": "fact",
+        "text": "He was a runner-up in the 2023 CONCACAF Gold Cup with the Panama national team.",
+        "quote": "CONCACAF Gold Cup runner-up: 2023",
+        "rejected": true
+      },
+      {
+        "type": "fact",
+        "text": "Yanis plays as a left winger.",
+        "quote": "plays as left winger",
+        "rejected": true,
+        "reason": "check: present-tense club or role claim"
+      },
+      {
+        "type": "event",
+        "text": "Yanis made his debut for the Panama national team in a friendly against Nicaragua.",
+        "quote": "Yanis made his debut for the Panama national team in a 0–0 friendly tie with Nicaragua on 26 February 2020."
+      },
+      {
+        "type": "event",
+        "text": "Yanis scored his first goal for Panama against Honduras.",
+        "quote": "On 17 July 2021, Yanis scored his first goal for Panama against Honduras."
+      },
+      {
+        "type": "event",
+        "text": "Yanis joined Spanish Segunda División side Real Zaragoza on a one-year loan deal.",
+        "quote": "On 31 August 2021, he moved abroad and joined Spanish Segunda División side Real Zaragoza on a one-year loan deal."
+      },
+      {
+        "type": "event",
+        "text": "Yanis moved to Chile and joined Cobresal on loan from San Carlos.",
+        "quote": "In 2025, Yanis moved to Chile and joined Cobresal on loan from San Carlos."
+      }
+    ],
+    "drafted_by": "qwen3.6-35b-a3b (agent7)",
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
+  },
+  "team": "Panama",
+  "squad_number": 21
+}

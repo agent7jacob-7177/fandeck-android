@@ -1,0 +1,143 @@
+{
+  "id": "Q119079226",
+  "name": "Owen Goodman",
+  "sport": "soccer",
+  "reviewed": false,
+  "description": "Canadian soccer player",
+  "birth_date": "2003-11-27",
+  "birth_place": "Harold Wood",
+  "countries": [
+    "Canada"
+  ],
+  "positions": [
+    "goalkeeper"
+  ],
+  "height_cm": 193,
+  "intro": {
+    "text": "Owen Olamidayo Goodman is an professional soccer player who plays as a goalkeeper for Scottish Premiership club Dundee, on loan from Premier League club Crystal Palace. Born in England, he plays for the Canada national team.",
+    "source_url": "https://en.wikipedia.org/wiki/Owen_Goodman",
+    "licence": "CC BY-SA 4.0"
+  },
+  "photo": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/27/Owen_Goodman_Canada_v_Qatar_18_June_2026-084.jpg/960px-Owen_Goodman_Canada_v_Qatar_18_June_2026-084.jpg",
+    "page_url": "https://commons.wikimedia.org/wiki/File:Owen_Goodman_Canada_v_Qatar_18_June_2026-084.jpg",
+    "credit": "Bryan Berlin",
+    "licence": "CC BY-SA 4.0",
+    "licence_url": "https://creativecommons.org/licenses/by-sa/4.0"
+  },
+  "teams": [
+    {
+      "team_id": "Q208635",
+      "team_name": "Canadian men's national soccer team",
+      "kind": "national",
+      "start": "2026-04-01",
+      "loan": false,
+      "stats": {}
+    }
+  ],
+  "awards": [],
+  "facts": [
+    {
+      "text": "Goodman signed a professional contract with Crystal Palace in July 2021 at the age of seventeen.",
+      "source_url": "https://en.wikipedia.org/wiki/Owen_Goodman"
+    },
+    {
+      "text": "Goodman was named in Canada's squad for the 2026 FIFA World Cup in May 2026.",
+      "source_url": "https://en.wikipedia.org/wiki/Owen_Goodman"
+    }
+  ],
+  "events": [
+    {
+      "date": "2023-07",
+      "kind": "other",
+      "text": "Goodman joined Colchester United on a season-long loan.",
+      "source_url": "https://en.wikipedia.org/wiki/Owen_Goodman"
+    },
+    {
+      "date": "2025-05-26",
+      "kind": "milestone",
+      "text": "Goodman earned a clean sheet as AFC Wimbledon defeated Walsall in the play-off final to earn promotion to League One.",
+      "source_url": "https://en.wikipedia.org/wiki/Owen_Goodman"
+    }
+  ],
+  "links": {
+    "wikipedia": "https://en.wikipedia.org/wiki/Owen_Goodman"
+  },
+  "sources": [
+    "https://www.wikidata.org/wiki/Q119079226",
+    "https://en.wikipedia.org/wiki/Owen_Goodman",
+    "https://commons.wikimedia.org/wiki/File:Owen_Goodman_Canada_v_Qatar_18_June_2026-084.jpg"
+  ],
+  "review": {
+    "status": "checked",
+    "flags": [
+      "no_club_stats",
+      "fewer_than_3_facts",
+      "club_not_in_teams"
+    ],
+    "evidence": [
+      {
+        "type": "fact",
+        "text": "Owen Goodman was born on 27 November 2003 in Harold Wood, London, England.",
+        "quote": "Owen Olamidayo Goodman (born 27 November 2003) is an professional soccer player who plays as a goalkeeper for Scottish Premiership club Dundee, on loan from Premier League club Crystal Palace. Born in England...",
+        "rejected": true
+      },
+      {
+        "type": "fact",
+        "text": "Goodman signed a professional contract with Crystal Palace in July 2021 at the age of seventeen.",
+        "quote": "Goodman signed a professional contract with Crystal Palace in July 2021 as a seventeen year-old."
+      },
+      {
+        "type": "fact",
+        "text": "During the 2024–25 season, Goodman kept 24 clean sheets in 25 league matches, earning the League Two Golden Glove.",
+        "quote": "He was named in the League Two Team of the Season and was awarded the League Two Golden Glove after keeping 24 of his 25 clean sheets in the league.",
+        "rejected": true
+      },
+      {
+        "type": "fact",
+        "text": "Goodman completed his Canadian citizenship process in October 2025 after beginning the pursuit in March of that year.",
+        "quote": "After completing the citizenship process in October 2025, he travelled to Toronto to take his citizenship oath...",
+        "rejected": true
+      },
+      {
+        "type": "fact",
+        "text": "Goodman was named in Canada's squad for the 2026 FIFA World Cup in May 2026.",
+        "quote": "In May 2026, Goodman was named in Canada's squad for the 2026 FIFA World Cup."
+      },
+      {
+        "type": "event",
+        "text": "Goodman signed his first professional contract with Crystal Palace.",
+        "quote": "Goodman signed a professional contract with Crystal Palace in July 2021 as a seventeen year-old.",
+        "rejected": true,
+        "reason": "check: same quote as a kept fact"
+      },
+      {
+        "type": "event",
+        "text": "Goodman joined Colchester United on a season-long loan.",
+        "quote": "In July 2023, Goodman joined League Two club Colchester United on a season-long loan."
+      },
+      {
+        "type": "event",
+        "text": "Goodman earned a clean sheet as AFC Wimbledon defeated Walsall in the play-off final to earn promotion to League One.",
+        "quote": "On 26 May 2025, Goodman earned a clean sheet as Wimbledon defeated Walsall in the play-off final to earn promotion to League One."
+      },
+      {
+        "type": "event",
+        "text": "Goodman made his debut for Barnsley in a 2–1 victory over Blackpool.",
+        "quote": "He made his debut two days later in a 2–1 victory over Blackpool.",
+        "rejected": true
+      },
+      {
+        "type": "event",
+        "text": "Goodman was named in Canada's squad for the 2026 FIFA World Cup.",
+        "quote": "In May 2026, Goodman was named in Canada's squad for the 2026 FIFA World Cup.",
+        "rejected": true,
+        "reason": "check: same quote as a kept fact"
+      }
+    ],
+    "drafted_by": "qwen3.6-35b-a3b (agent07)",
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
+  },
+  "team": "Canada",
+  "squad_number": 18
+}

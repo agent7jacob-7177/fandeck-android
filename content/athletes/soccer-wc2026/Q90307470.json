@@ -1,0 +1,135 @@
+{
+  "id": "Q90307470",
+  "name": "Augustine Boakye",
+  "sport": "soccer",
+  "reviewed": false,
+  "description": "Ghanaian footballer",
+  "birth_date": "2000-11-03",
+  "birth_place": "Bompata",
+  "countries": [
+    "Ghana"
+  ],
+  "positions": [
+    "midfielder"
+  ],
+  "height_cm": 178,
+  "intro": {
+    "text": "Augustine Boakye is a Ghanaian professional footballer who plays as a midfielder for Ligue 2 club Saint-Étienne and the Ghana national team.",
+    "source_url": "https://en.wikipedia.org/wiki/Augustine_Boakye",
+    "licence": "CC BY-SA 4.0"
+  },
+  "photo": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/26/Augustine_Boakye_England_v_Ghana_23_June_2026-233_%28cropped%29.jpg/960px-Augustine_Boakye_England_v_Ghana_23_June_2026-233_%28cropped%29.jpg",
+    "page_url": "https://commons.wikimedia.org/wiki/File:Augustine_Boakye_England_v_Ghana_23_June_2026-233_(cropped).jpg",
+    "credit": "Bryan Berlin",
+    "licence": "CC BY-SA 4.0",
+    "licence_url": "https://creativecommons.org/licenses/by-sa/4.0"
+  },
+  "teams": [
+    {
+      "team_id": "Q2649957",
+      "team_name": "Feyenoord Academy Ghana",
+      "kind": "club",
+      "loan": false,
+      "stats": {}
+    }
+  ],
+  "awards": [],
+  "facts": [
+    {
+      "text": "Boakye began his football career with WAFA in the Ghana Premier League.",
+      "source_url": "https://en.wikipedia.org/wiki/Augustine_Boakye"
+    },
+    {
+      "text": "In August 2021, Boakye signed a four-year contract with Austrian Football Bundesliga club Wolfsberger AC.",
+      "source_url": "https://en.wikipedia.org/wiki/Augustine_Boakye"
+    },
+    {
+      "text": "In July 2024, Boakye joined Ligue 1 side Saint-Étienne, signing a four-year deal with an option of an additional year.",
+      "source_url": "https://en.wikipedia.org/wiki/Augustine_Boakye"
+    }
+  ],
+  "events": [
+    {
+      "date": "2026-06-02",
+      "kind": "other",
+      "text": "Boakye was selected for Ghana's 26-player squad for the 2026 FIFA World Cup.",
+      "source_url": "https://en.wikipedia.org/wiki/Augustine_Boakye"
+    },
+    {
+      "date": "2026-09-24",
+      "kind": "debut",
+      "text": "Boakye made his senior international debut in an AFCON qualifier against the Ivory Coast.",
+      "source_url": "https://en.wikipedia.org/wiki/Augustine_Boakye"
+    }
+  ],
+  "links": {
+    "wikipedia": "https://en.wikipedia.org/wiki/Augustine_Boakye"
+  },
+  "sources": [
+    "https://www.wikidata.org/wiki/Q90307470",
+    "https://en.wikipedia.org/wiki/Augustine_Boakye",
+    "https://commons.wikimedia.org/wiki/File:Augustine_Boakye_England_v_Ghana_23_June_2026-233_(cropped).jpg"
+  ],
+  "review": {
+    "status": "checked",
+    "flags": [
+      "no_club_stats",
+      "club_not_in_teams",
+      "no_national_spell",
+      "position_from_list"
+    ],
+    "evidence": [
+      {
+        "type": "fact",
+        "text": "Augustine Boakye is a Ghanaian professional footballer who plays as a midfielder.",
+        "quote": "Augustine Boakye (born 3 November 2000) is a Ghanaian professional footballer who plays as a midfielder",
+        "rejected": true,
+        "reason": "check: present-tense club or role claim"
+      },
+      {
+        "type": "fact",
+        "text": "Boakye began his football career with WAFA in the Ghana Premier League.",
+        "quote": "Boakye began his football career with WAFA in the Ghana Premier League."
+      },
+      {
+        "type": "fact",
+        "text": "In August 2021, Boakye signed a four-year contract with Austrian Football Bundesliga club Wolfsberger AC.",
+        "quote": "In August 2021, Boakye signed a four-year contract with Austrian Football Bundesliga club Wolfsberger AC."
+      },
+      {
+        "type": "fact",
+        "text": "In July 2024, Boakye joined Ligue 1 side Saint-Étienne, signing a four-year deal with an option of an additional year.",
+        "quote": "In July 2024, Boakye joined Ligue 1 side Saint-Étienne, signing a four-year deal with an option of an additional year."
+      },
+      {
+        "type": "event",
+        "text": "Boakye signed a four-year contract with Wolfsberger AC.",
+        "quote": "In August 2021, Boakye signed a four-year contract with Austrian Football Bundesliga club Wolfsberger AC.",
+        "rejected": true,
+        "reason": "check: same quote as a kept fact"
+      },
+      {
+        "type": "event",
+        "text": "Boakye joined Saint-Étienne on a four-year deal.",
+        "quote": "In July 2024, Boakye joined Ligue 1 side Saint-Étienne, signing a four-year deal with an option of an additional year.",
+        "rejected": true,
+        "reason": "check: same quote as a kept fact"
+      },
+      {
+        "type": "event",
+        "text": "Boakye was selected for Ghana's 26-player squad for the 2026 FIFA World Cup.",
+        "quote": "On 2 June 2026, Boakye was integrated by Ghana's coach Carlos Queiroz into his list of 26 players in order to compete in the 2026 FIFA World Cup."
+      },
+      {
+        "type": "event",
+        "text": "Boakye made his senior international debut in an AFCON qualifier against the Ivory Coast.",
+        "quote": "On 24 September 2026, Boakye made his senior international debut in an AFCON qualifier against the Ivory Coast."
+      }
+    ],
+    "drafted_by": "qwen3.6-35b-a3b (agent07)",
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
+  },
+  "team": "Ghana",
+  "squad_number": 20
+}

@@ -1,0 +1,123 @@
+{
+  "id": "Q106061470",
+  "name": "Denis Višinský",
+  "sport": "soccer",
+  "reviewed": false,
+  "description": "Czech footballer",
+  "birth_date": "2003-03-21",
+  "birth_place": "Mělník",
+  "countries": [
+    "Czech Republic"
+  ],
+  "positions": [
+    "midfielder",
+    "winger"
+  ],
+  "height_cm": 178,
+  "intro": {
+    "text": "Denis Višinský is a Czech professional footballer who plays as a winger for Viktoria Plzeň and the Czech Republic national team.",
+    "source_url": "https://en.wikipedia.org/wiki/Denis_Vi%C5%A1insk%C3%BD",
+    "licence": "CC BY-SA 4.0"
+  },
+  "teams": [
+    {
+      "team_id": "Q194393",
+      "team_name": "SK Slavia Prague",
+      "kind": "club",
+      "start": "2020",
+      "loan": false,
+      "stats": {}
+    }
+  ],
+  "awards": [],
+  "facts": [
+    {
+      "text": "Višinský joined the Slavia Prague youth academy at the age of six.",
+      "source_url": "https://en.wikipedia.org/wiki/Denis_Vi%C5%A1insk%C3%BD"
+    },
+    {
+      "text": "Višinský signed a three-year contract with Viktoria Plzeň as a free agent in 2025.",
+      "source_url": "https://en.wikipedia.org/wiki/Denis_Vi%C5%A1insk%C3%BD"
+    },
+    {
+      "text": "Višinský made his professional debut for Slavia Prague in a match against FK Mladá Boleslav.",
+      "source_url": "https://en.wikipedia.org/wiki/Denis_Vi%C5%A1insk%C3%BD"
+    }
+  ],
+  "events": [
+    {
+      "date": "2026-05-31",
+      "kind": "other",
+      "text": "Višinský was selected for the 26-man squad for the 2026 FIFA World Cup.",
+      "source_url": "https://en.wikipedia.org/wiki/Denis_Vi%C5%A1insk%C3%BD"
+    }
+  ],
+  "links": {
+    "wikipedia": "https://en.wikipedia.org/wiki/Denis_Vi%C5%A1insk%C3%BD"
+  },
+  "sources": [
+    "https://www.wikidata.org/wiki/Q106061470",
+    "https://en.wikipedia.org/wiki/Denis_Vi%C5%A1insk%C3%BD"
+  ],
+  "review": {
+    "status": "checked",
+    "flags": [
+      "no_photo",
+      "no_club_stats",
+      "club_not_in_teams",
+      "no_national_spell"
+    ],
+    "evidence": [
+      {
+        "type": "fact",
+        "text": "Denis Višinský was born on 21 March 2003 in Hořín.",
+        "quote": "Denis Višinský (born 21 March 2003)",
+        "rejected": true
+      },
+      {
+        "type": "fact",
+        "text": "Višinský joined the Slavia Prague youth academy at the age of six.",
+        "quote": "Višinský is a youth product of Slavia Prague, having joined their youth academy at the age of six."
+      },
+      {
+        "type": "fact",
+        "text": "Višinský signed a three-year contract with Viktoria Plzeň as a free agent in 2025.",
+        "quote": "On 26 May 2025, Višinský signed a three-year contract with Viktoria Plzeň as a free agent."
+      },
+      {
+        "type": "fact",
+        "text": "Višinský made his professional debut for Slavia Prague in a match against FK Mladá Boleslav.",
+        "quote": "Višinský made his professional debut with Slavia Prague in a 3–0 Czech First League win over FK Mladá Boleslav on 14 March 2021."
+      },
+      {
+        "type": "event",
+        "text": "Višinský signed his first professional contract with Slavia Prague.",
+        "quote": "He signed his first professional contract with them in February 2021.",
+        "rejected": true
+      },
+      {
+        "type": "event",
+        "text": "Višinský made his professional debut in a 3–0 win over FK Mladá Boleslav.",
+        "quote": "Višinský made his professional debut with Slavia Prague in a 3–0 Czech First League win over FK Mladá Boleslav on 14 March 2021.",
+        "rejected": true,
+        "reason": "check: same quote as a kept fact"
+      },
+      {
+        "type": "event",
+        "text": "Višinský signed a three-year contract with Viktoria Plzeň.",
+        "quote": "On 26 May 2025, Višinský signed a three-year contract with Viktoria Plzeň as a free agent.",
+        "rejected": true,
+        "reason": "check: same quote as a kept fact"
+      },
+      {
+        "type": "event",
+        "text": "Višinský was selected for the 26-man squad for the 2026 FIFA World Cup.",
+        "quote": "On 31 May 2026, Višinský was selected in the 26-man squad for the 2026 FIFA World Cup."
+      }
+    ],
+    "drafted_by": "qwen3.6-35b-a3b (agent7)",
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
+  },
+  "team": "Czech Republic",
+  "squad_number": 26
+}

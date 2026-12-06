@@ -1,0 +1,157 @@
+{
+  "id": "Q98887333",
+  "name": "Abduvohid Nematov",
+  "sport": "soccer",
+  "reviewed": false,
+  "description": "Uzbekistani footballer",
+  "birth_date": "2001-03-20",
+  "birth_place": "Jizzakh",
+  "countries": [
+    "Uzbekistan"
+  ],
+  "positions": [
+    "goalkeeper"
+  ],
+  "height_cm": 182,
+  "intro": {
+    "text": "Abduvohid Furkatovich Nematov is an Uzbek professional footballer who plays as a goalkeeper for Nasaf and the Uzbekistan national team.",
+    "source_url": "https://en.wikipedia.org/wiki/Abduvohid_Nematov",
+    "licence": "CC BY-SA 4.0"
+  },
+  "photo": {
+    "url": "https://upload.wikimedia.org/wikipedia/commons/f/f6/Abduvohid_Nematov_%28cropped%29.jpg",
+    "page_url": "https://commons.wikimedia.org/wiki/File:Abduvohid_Nematov_(cropped).jpg",
+    "credit": "NOC of Uzbekistan",
+    "licence": "CC BY 4.0",
+    "licence_url": "https://creativecommons.org/licenses/by/4.0"
+  },
+  "teams": [
+    {
+      "team_id": "Q1150723",
+      "team_name": "Nasaf Qarshi",
+      "kind": "club",
+      "start": "2018-01",
+      "loan": false,
+      "stats": {
+        "appearances": 81,
+        "goals": 0
+      }
+    },
+    {
+      "team_id": "Q3247955",
+      "team_name": "Uzbekistan national under-23 football team",
+      "kind": "youth",
+      "start": "2019-09",
+      "loan": false,
+      "stats": {
+        "appearances": 23,
+        "goals": 0
+      }
+    },
+    {
+      "team_id": "Q3328961",
+      "team_name": "Uzbekistan national under-20 football team",
+      "kind": "youth",
+      "start": "2019-10",
+      "end": "2019-11",
+      "loan": false,
+      "stats": {
+        "appearances": 2,
+        "goals": 0
+      }
+    },
+    {
+      "team_id": "Q487321",
+      "team_name": "Uzbekistan men's national football team",
+      "kind": "national",
+      "start": "2020-09",
+      "loan": false,
+      "stats": {
+        "appearances": 41,
+        "goals": 0
+      }
+    }
+  ],
+  "awards": [],
+  "facts": [
+    {
+      "text": "He was awarded the AFC U-23 Asian Cup Best Goalkeeper in 2024.",
+      "source_url": "https://en.wikipedia.org/wiki/Abduvohid_Nematov"
+    }
+  ],
+  "events": [
+    {
+      "date": "2020-09-03",
+      "kind": "debut",
+      "text": "Nematov made his debut for the Uzbekistan main team in a friendly match against Tajikistan.",
+      "source_url": "https://en.wikipedia.org/wiki/Abduvohid_Nematov"
+    },
+    {
+      "date": "2026",
+      "kind": "milestone",
+      "text": "He was part of the Uzbekistan squad at the 2026 FIFA World Cup.",
+      "source_url": "https://en.wikipedia.org/wiki/Abduvohid_Nematov"
+    }
+  ],
+  "links": {
+    "wikipedia": "https://en.wikipedia.org/wiki/Abduvohid_Nematov"
+  },
+  "sources": [
+    "https://www.wikidata.org/wiki/Q98887333",
+    "https://en.wikipedia.org/wiki/Abduvohid_Nematov",
+    "https://commons.wikimedia.org/wiki/File:Abduvohid_Nematov_(cropped).jpg"
+  ],
+  "review": {
+    "status": "checked",
+    "flags": [
+      "fewer_than_3_facts"
+    ],
+    "evidence": [
+      {
+        "type": "fact",
+        "text": "Abduvohid Nematov was born on 20 March 2001.",
+        "quote": "born 20 March 2001",
+        "rejected": true,
+        "reason": "check: only repeats the birth date"
+      },
+      {
+        "type": "fact",
+        "text": "He plays as a goalkeeper for Nasaf and the Uzbekistan national team.",
+        "quote": "plays as a goalkeeper for Nasaf and the Uzbekistan national team",
+        "rejected": true,
+        "reason": "check: present-tense club or role claim"
+      },
+      {
+        "type": "fact",
+        "text": "Nematov won the Uzbekistan Cup three times with Nasaf in 2021, 2022, and 2023.",
+        "quote": "Uzbekistan Cup: 2021, 2022, 2023",
+        "rejected": true
+      },
+      {
+        "type": "fact",
+        "text": "He was awarded the AFC U-23 Asian Cup Best Goalkeeper in 2024.",
+        "quote": "AFC U-23 Asian Cup Best Goalkeeper: 2024"
+      },
+      {
+        "type": "event",
+        "text": "Nematov made his debut for the Uzbekistan main team in a friendly match against Tajikistan.",
+        "quote": "Nematov made his debut for the Uzbekistan main team on 3 September 2020 in a friendly match against Tajikistan."
+      },
+      {
+        "type": "event",
+        "text": "He was part of the Uzbekistan squad at the 2026 FIFA World Cup.",
+        "quote": "He was part of the Uzbekistan squad at the 2026 FIFA World Cup"
+      },
+      {
+        "type": "event",
+        "text": "Nematov scored an own goal during the Group K match against Portugal.",
+        "quote": "is listed as having scored an own goal in the Group K 5–0 defeat against Portugal.",
+        "rejected": true
+      }
+    ],
+    "drafted_by": "qwen3.6-35b-a3b (agent7)",
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
+  },
+  "team": "Uzbekistan",
+  "squad_number": 12
+}

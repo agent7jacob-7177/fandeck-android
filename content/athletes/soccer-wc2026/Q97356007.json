@@ -1,0 +1,150 @@
+{
+  "id": "Q97356007",
+  "name": "Prince Kwabena Adu",
+  "sport": "soccer",
+  "reviewed": false,
+  "description": "Ghanaian footballer",
+  "birth_date": "2003-09-23",
+  "birth_place": "Sunyani",
+  "countries": [
+    "Ghana"
+  ],
+  "positions": [
+    "midfielder"
+  ],
+  "height_cm": 180,
+  "intro": {
+    "text": "Prince Kwabena Adu is a Ghanaian footballer who plays for Viktoria Plzeň and the Ghana national team. He was included in The Guardian's \"Next Generation 2020\".",
+    "source_url": "https://en.wikipedia.org/wiki/Prince_Kwabena_Adu",
+    "licence": "CC BY-SA 4.0"
+  },
+  "photo": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/fa/Prince_Kwabena_Adu_England_v_Ghana_23_June_2026-230.jpg/960px-Prince_Kwabena_Adu_England_v_Ghana_23_June_2026-230.jpg",
+    "page_url": "https://commons.wikimedia.org/wiki/File:Prince_Kwabena_Adu_England_v_Ghana_23_June_2026-230.jpg",
+    "credit": "Bryan Berlin",
+    "licence": "CC BY-SA 4.0",
+    "licence_url": "https://creativecommons.org/licenses/by-sa/4.0"
+  },
+  "teams": [
+    {
+      "team_id": "Q813584",
+      "team_name": "Bechem United",
+      "kind": "club",
+      "start": "2019",
+      "end": "2022",
+      "loan": false,
+      "stats": {
+        "appearances": 31
+      }
+    },
+    {
+      "team_id": "Q11624718",
+      "team_name": "FC Isloch Minsk Raion",
+      "kind": "club",
+      "start": "2023-02",
+      "end": "2023-08",
+      "loan": false,
+      "stats": {
+        "appearances": 14,
+        "goals": 6
+      }
+    },
+    {
+      "team_id": "Q750434",
+      "team_name": "FC Kryvbas Kryvyi Rih",
+      "kind": "club",
+      "start": "2023-09",
+      "loan": false,
+      "stats": {}
+    }
+  ],
+  "awards": [],
+  "facts": [
+    {
+      "text": "He was included in The Guardian's \"Next Generation 2020\" list.",
+      "source_url": "https://en.wikipedia.org/wiki/Prince_Kwabena_Adu"
+    },
+    {
+      "text": "Adu signed a four-year contract with Kryvbas Kryvyi Rih on a free transfer.",
+      "source_url": "https://en.wikipedia.org/wiki/Prince_Kwabena_Adu"
+    }
+  ],
+  "events": [
+    {
+      "date": "2024-08-28",
+      "kind": "other",
+      "text": "Prince Kwabena Adu signed a contract with Viktoria Plzeň.",
+      "source_url": "https://en.wikipedia.org/wiki/Prince_Kwabena_Adu"
+    },
+    {
+      "date": "2026-06-02",
+      "kind": "milestone",
+      "text": "Adu was named in Ghana's 26-man squad for the 2026 FIFA World Cup.",
+      "source_url": "https://en.wikipedia.org/wiki/Prince_Kwabena_Adu"
+    }
+  ],
+  "links": {
+    "wikipedia": "https://en.wikipedia.org/wiki/Prince_Kwabena_Adu",
+    "instagram": "prince_adu_17"
+  },
+  "sources": [
+    "https://www.wikidata.org/wiki/Q97356007",
+    "https://en.wikipedia.org/wiki/Prince_Kwabena_Adu",
+    "https://commons.wikimedia.org/wiki/File:Prince_Kwabena_Adu_England_v_Ghana_23_June_2026-230.jpg"
+  ],
+  "review": {
+    "status": "checked",
+    "flags": [
+      "fewer_than_3_facts",
+      "position_differs_from_list",
+      "club_not_in_teams",
+      "no_national_spell"
+    ],
+    "evidence": [
+      {
+        "type": "fact",
+        "text": "Prince Kwabena Adu was born on 23 September 2003.",
+        "quote": "Prince Kwabena Adu (born 23 September 2003)",
+        "rejected": true,
+        "reason": "check: only repeats the birth date"
+      },
+      {
+        "type": "fact",
+        "text": "He was included in The Guardian's \"Next Generation 2020\" list.",
+        "quote": "He was included in The Guardian's \"Next Generation 2020\"."
+      },
+      {
+        "type": "fact",
+        "text": "Adu signed a four-year contract with Kryvbas Kryvyi Rih on a free transfer.",
+        "quote": "Kwabena Adu joined Ukrainian Premier League club Kryvbas Kryvyi Rih on a free transfer and signed a four-year contract."
+      },
+      {
+        "type": "fact",
+        "text": "He signed a three-year contract with Viktoria Plzeň in August 2024.",
+        "quote": "Kwabena Adu signed a three-year contract with Czech First League club Viktoria Plzeň.",
+        "rejected": true
+      },
+      {
+        "type": "event",
+        "text": "Prince Kwabena Adu joined Kryvbas Kryvyi Rih on a free transfer.",
+        "quote": "On 1 September 2023, Kwabena Adu joined Ukrainian Premier League club Kryvbas Kryvyi Rih on a free transfer",
+        "rejected": true,
+        "reason": "check: transfer that repeats a team spell"
+      },
+      {
+        "type": "event",
+        "text": "Prince Kwabena Adu signed a contract with Viktoria Plzeň.",
+        "quote": "On 28 August 2024, Kwabena Adu signed a three-year contract with Czech First League club Viktoria Plzeň."
+      },
+      {
+        "type": "event",
+        "text": "Adu was named in Ghana's 26-man squad for the 2026 FIFA World Cup.",
+        "quote": "On 2 June 2026, Adu was named in head coach Carlos Queiroz's 26-man squad for the 2026 FIFA World Cup."
+      }
+    ],
+    "drafted_by": "qwen3.6-35b-a3b (agent7)",
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
+  },
+  "team": "Ghana",
+  "squad_number": 25
+}

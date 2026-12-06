@@ -1,0 +1,122 @@
+{
+  "id": "Q102426988",
+  "name": "Alidu Seidu",
+  "sport": "soccer",
+  "reviewed": false,
+  "description": "Ghanaian footballer",
+  "birth_date": "2000-06-04",
+  "birth_place": "Accra",
+  "countries": [
+    "Ghana"
+  ],
+  "positions": [
+    "defender"
+  ],
+  "height_cm": 173,
+  "intro": {
+    "text": "Alidu Seidu is a Ghanaian professional footballer who plays as a defender for Ligue 1 club Nice, on loan from Rennes, and the Ghana national team.",
+    "source_url": "https://en.wikipedia.org/wiki/Alidu_Seidu",
+    "licence": "CC BY-SA 4.0"
+  },
+  "teams": [],
+  "awards": [],
+  "facts": [
+    {
+      "text": "Seidu joined Clermont Foot from the JMG Academy on 1 June 2019.",
+      "source_url": "https://en.wikipedia.org/wiki/Alidu_Seidu"
+    },
+    {
+      "text": "Seidu signed a contract with Rennes on 29 January 2024.",
+      "source_url": "https://en.wikipedia.org/wiki/Alidu_Seidu"
+    },
+    {
+      "text": "Seidu made his senior international debut for Ghana on 10 June 2022.",
+      "source_url": "https://en.wikipedia.org/wiki/Alidu_Seidu"
+    }
+  ],
+  "events": [
+    {
+      "date": "2020-09-19",
+      "kind": "debut",
+      "text": "Seidu made his debut with Clermont in a 1–1 Ligue 2 draw with Toulouse FC.",
+      "source_url": "https://en.wikipedia.org/wiki/Alidu_Seidu"
+    }
+  ],
+  "links": {
+    "wikipedia": "https://en.wikipedia.org/wiki/Alidu_Seidu",
+    "instagram": "alidu32"
+  },
+  "sources": [
+    "https://www.wikidata.org/wiki/Q102426988",
+    "https://en.wikipedia.org/wiki/Alidu_Seidu"
+  ],
+  "review": {
+    "status": "checked",
+    "flags": [
+      "no_photo",
+      "no_teams",
+      "club_not_in_teams",
+      "no_national_spell"
+    ],
+    "evidence": [
+      {
+        "type": "fact",
+        "text": "Alidu Seidu was born on 4 June 2000.",
+        "quote": "Alidu Seidu (born 4 June 2000)",
+        "rejected": true,
+        "reason": "check: only repeats the birth date"
+      },
+      {
+        "type": "fact",
+        "text": "Seidu joined Clermont Foot from the JMG Academy on 1 June 2019.",
+        "quote": "On 1 June 2019, Seidu joined Clermont Foot from the JMG Academy."
+      },
+      {
+        "type": "fact",
+        "text": "Seidu signed a contract with Rennes on 29 January 2024.",
+        "quote": "On 29 January 2024, Seidu signed a contract with Rennes until 2028."
+      },
+      {
+        "type": "fact",
+        "text": "Seidu made his senior international debut for Ghana on 10 June 2022.",
+        "quote": "He made his senior international debut on 10 June 2022 in a friendly match against Japan"
+      },
+      {
+        "type": "event",
+        "text": "Seidu joined Clermont Foot from the JMG Academy.",
+        "quote": "On 1 June 2019, Seidu joined Clermont Foot from the JMG Academy.",
+        "rejected": true,
+        "reason": "check: same quote as a kept fact"
+      },
+      {
+        "type": "event",
+        "text": "Seidu made his debut with Clermont in a 1–1 Ligue 2 draw with Toulouse FC.",
+        "quote": "He made his debut with Clermont in a 1–1 Ligue 2 draw with Toulouse FC on 19 September 2020."
+      },
+      {
+        "type": "event",
+        "text": "Seidu signed a contract with Rennes until 2028.",
+        "quote": "On 29 January 2024, Seidu signed a contract with Rennes until 2028.",
+        "rejected": true,
+        "reason": "check: same quote as a kept fact"
+      },
+      {
+        "type": "event",
+        "text": "Seidu made his senior international debut for Ghana in a friendly match against Japan.",
+        "quote": "He made his senior international debut on 10 June 2022 in a friendly match against Japan",
+        "rejected": true,
+        "reason": "check: same quote as a kept fact"
+      },
+      {
+        "type": "event",
+        "text": "Seidu made his World Cup debut in Ghana's opening match against Portugal.",
+        "quote": "He made his World Cup debut on 24 November in Ghana's opening match against Portugal.",
+        "rejected": true
+      }
+    ],
+    "drafted_by": "qwen3.6-35b-a3b (agent07)",
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
+  },
+  "team": "Ghana",
+  "squad_number": 2
+}

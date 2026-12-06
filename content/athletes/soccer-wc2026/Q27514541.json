@@ -1,0 +1,147 @@
+{
+  "id": "Q27514541",
+  "name": "Armando Obispo",
+  "sport": "soccer",
+  "reviewed": false,
+  "description": "Dutch-Curaçaoan footballer (born 1999)",
+  "birth_date": "1999-03-05",
+  "birth_place": "Boxtel",
+  "countries": [
+    "Netherlands",
+    "Curaçao"
+  ],
+  "positions": [
+    "centre-back"
+  ],
+  "height_cm": 185,
+  "intro": {
+    "text": "Armando Maria Obispo is a professional footballer who plays as a centre-back for PSV Eindhoven. Born in the Netherlands, he plays for the Curaçao national team.",
+    "source_url": "https://en.wikipedia.org/wiki/Armando_Obispo",
+    "licence": "CC BY-SA 4.0"
+  },
+  "photo": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f1/Austria_U-18_vs._Netherlands_U-18_2017-03-23_%28060%29.jpg/960px-Austria_U-18_vs._Netherlands_U-18_2017-03-23_%28060%29.jpg",
+    "page_url": "https://commons.wikimedia.org/wiki/File:Austria_U-18_vs._Netherlands_U-18_2017-03-23_(060).jpg",
+    "credit": "Steindy (talk) 23:00, 30 March 2017 (UTC)",
+    "licence": "CC BY 3.0",
+    "licence_url": "https://creativecommons.org/licenses/by/3.0"
+  },
+  "teams": [
+    {
+      "team_id": "Q219233",
+      "team_name": "SBV Vitesse",
+      "kind": "club",
+      "start": "2019-07-01",
+      "loan": true,
+      "stats": {}
+    },
+    {
+      "team_id": "Q11938",
+      "team_name": "PSV Eindhoven",
+      "kind": "club",
+      "loan": false,
+      "stats": {}
+    }
+  ],
+  "awards": [],
+  "facts": [
+    {
+      "text": "Obispo won the Johan Cruyff Shield in 2021, 2022, and 2025.",
+      "source_url": "https://en.wikipedia.org/wiki/Armando_Obispo"
+    }
+  ],
+  "events": [
+    {
+      "date": "2016-08-08",
+      "kind": "debut",
+      "text": "Obispo made his professional debut as a Jong PSV player in the second division against FC Den Bosch.",
+      "source_url": "https://en.wikipedia.org/wiki/Armando_Obispo"
+    },
+    {
+      "date": "2025-09-26",
+      "kind": "other",
+      "text": "Obispo received his first call-up to the Curaçao national team.",
+      "source_url": "https://en.wikipedia.org/wiki/Armando_Obispo"
+    },
+    {
+      "date": "2026-05",
+      "kind": "milestone",
+      "text": "Obispo was named in Curaçao's squad for the 2026 FIFA World Cup.",
+      "source_url": "https://en.wikipedia.org/wiki/Armando_Obispo"
+    }
+  ],
+  "links": {
+    "wikipedia": "https://en.wikipedia.org/wiki/Armando_Obispo"
+  },
+  "sources": [
+    "https://www.wikidata.org/wiki/Q27514541",
+    "https://en.wikipedia.org/wiki/Armando_Obispo",
+    "https://commons.wikimedia.org/wiki/File:Austria_U-18_vs._Netherlands_U-18_2017-03-23_(060).jpg"
+  ],
+  "review": {
+    "status": "checked",
+    "flags": [
+      "no_club_stats",
+      "fewer_than_3_facts",
+      "no_national_spell"
+    ],
+    "evidence": [
+      {
+        "type": "fact",
+        "text": "Armando Obispo was born on 5 March 1999.",
+        "quote": "Armando Maria Obispo (born 5 March 1999)",
+        "rejected": true,
+        "reason": "check: only repeats the birth date"
+      },
+      {
+        "type": "fact",
+        "text": "Obispo plays as a centre-back for PSV Eindhoven.",
+        "quote": "plays as a centre-back for PSV Eindhoven",
+        "rejected": true
+      },
+      {
+        "type": "fact",
+        "text": "Obispo is of Curaçaoan descent and was born in the Netherlands.",
+        "quote": "Obispo was born in the Netherlands and is of Curaçaoan descent.",
+        "rejected": true,
+        "reason": "check: only repeats the birth date"
+      },
+      {
+        "type": "fact",
+        "text": "Obispo won the Eredivisie title in the 2017–18, 2023–24, 2024–25, and 2025–26 seasons.",
+        "quote": "Eredivisie: 2017–18, 2023–24, 2024–25, 2025–26",
+        "rejected": true
+      },
+      {
+        "type": "fact",
+        "text": "Obispo won the Johan Cruyff Shield in 2021, 2022, and 2025.",
+        "quote": "Johan Cruyff Shield: 2021, 2022, 2025"
+      },
+      {
+        "type": "event",
+        "text": "Obispo made his professional debut as a Jong PSV player in the second division against FC Den Bosch.",
+        "quote": "Obispo made his professional debut as Jong PSV player in the second division on 8 August 2016 against FC Den Bosch."
+      },
+      {
+        "type": "event",
+        "text": "Obispo received his first call-up to the Curaçao national team.",
+        "quote": "On 26 September 2025, Obispo was handed his first call-up to the Curaçao national team by manager Dick Advocaat."
+      },
+      {
+        "type": "event",
+        "text": "FIFA approved Obispo's request to switch his international allegiance to Curaçao.",
+        "quote": "Five days later, his request to switch international allegiance to Curaçao was approved by FIFA.",
+        "rejected": true
+      },
+      {
+        "type": "event",
+        "text": "Obispo was named in Curaçao's squad for the 2026 FIFA World Cup.",
+        "quote": "In May 2026, he was named in Curaçao's squad for the 2026 FIFA World Cup"
+      }
+    ],
+    "drafted_by": "qwen3.6-35b-a3b (agent7)",
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
+  },
+  "team": "Curaçao",
+  "squad_number": 18
+}

@@ -1,0 +1,128 @@
+{
+  "id": "Q121907216",
+  "name": "Hélio Varela",
+  "sport": "soccer",
+  "reviewed": false,
+  "description": "Cape Verdean footballer",
+  "birth_date": "2002-05-03",
+  "birth_place": "Almada",
+  "countries": [
+    "Cape Verde"
+  ],
+  "positions": [
+    "midfielder"
+  ],
+  "height_cm": 176,
+  "intro": {
+    "text": "Hélio Sandro Oliveira Alves Varela is a professional footballer who plays as a winger for Israeli Premier League club Maccabi Tel Aviv. Born in Portugal, Varela plays for the Cape Verde national team.",
+    "source_url": "https://en.wikipedia.org/wiki/H%C3%A9lio_Varela",
+    "licence": "CC BY-SA 4.0"
+  },
+  "teams": [],
+  "awards": [],
+  "facts": [
+    {
+      "text": "Varela represents the Cape Verde national team.",
+      "source_url": "https://en.wikipedia.org/wiki/H%C3%A9lio_Varela"
+    },
+    {
+      "text": "Varela made his professional debut with Portimonense reserves in a Taça Liga match against Leixões.",
+      "source_url": "https://en.wikipedia.org/wiki/H%C3%A9lio_Varela"
+    }
+  ],
+  "events": [
+    {
+      "date": "2020",
+      "kind": "debut",
+      "text": "Varela began his senior career with Amora.",
+      "source_url": "https://en.wikipedia.org/wiki/H%C3%A9lio_Varela"
+    },
+    {
+      "date": "2023-10-12",
+      "kind": "debut",
+      "text": "Varela made his debut for the Cape Verde national team against Algeria.",
+      "source_url": "https://en.wikipedia.org/wiki/H%C3%A9lio_Varela"
+    },
+    {
+      "date": "2024-08-16",
+      "kind": "other",
+      "text": "Varela joined the club Gent.",
+      "source_url": "https://en.wikipedia.org/wiki/H%C3%A9lio_Varela"
+    }
+  ],
+  "links": {
+    "wikipedia": "https://en.wikipedia.org/wiki/H%C3%A9lio_Varela"
+  },
+  "sources": [
+    "https://www.wikidata.org/wiki/Q121907216",
+    "https://en.wikipedia.org/wiki/H%C3%A9lio_Varela"
+  ],
+  "review": {
+    "status": "checked",
+    "flags": [
+      "no_photo",
+      "no_teams",
+      "fewer_than_3_facts",
+      "club_not_in_teams",
+      "no_national_spell",
+      "position_from_list"
+    ],
+    "evidence": [
+      {
+        "type": "fact",
+        "text": "Hélio Varela was born on 3 May 2002.",
+        "quote": "born 3 May 2002",
+        "rejected": true,
+        "reason": "check: only repeats the birth date"
+      },
+      {
+        "type": "fact",
+        "text": "Varela plays as a winger for the Israeli Premier League club Maccabi Tel Aviv.",
+        "quote": "plays as a winger for Israeli Premier League club Maccabi Tel Aviv",
+        "rejected": true,
+        "reason": "check: present-tense club or role claim"
+      },
+      {
+        "type": "fact",
+        "text": "Varela represents the Cape Verde national team.",
+        "quote": "Varela plays for the Cape Verde national team"
+      },
+      {
+        "type": "fact",
+        "text": "Varela made his professional debut with Portimonense reserves in a Taça Liga match against Leixões.",
+        "quote": "He made his professional debut with them in a 0–0 (5–4) Taça da Liga penalty shootout loss to Leixões on 30 July 2023"
+      },
+      {
+        "type": "event",
+        "text": "Varela began his senior career with Amora.",
+        "quote": "He began his senior career with Amora in 2020"
+      },
+      {
+        "type": "event",
+        "text": "Varela made his professional debut for Portimonense reserves against Leixões.",
+        "quote": "He made his professional debut with them in a 0–0 (5–4) Taça da Liga penalty shootout loss to Leixões on 30 July 2023",
+        "rejected": true
+      },
+      {
+        "type": "event",
+        "text": "Varela scored his first league goal for Portimonense reserves against Arouca.",
+        "quote": "He scored his first league goal in a 1–1 Primeira Liga tie with Arouca on 26 August 2023",
+        "rejected": true
+      },
+      {
+        "type": "event",
+        "text": "Varela made his debut for the Cape Verde national team against Algeria.",
+        "quote": "He debuted with Cape Verde as a substitute in a 5–1 friendly loss to Algeria on 12 October 2023"
+      },
+      {
+        "type": "event",
+        "text": "Varela joined the club Gent.",
+        "quote": "On 16 August 2024, Varela joined Gent"
+      }
+    ],
+    "drafted_by": "qwen3.6-35b-a3b (agent7)",
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
+  },
+  "team": "Cape Verde",
+  "squad_number": 26
+}

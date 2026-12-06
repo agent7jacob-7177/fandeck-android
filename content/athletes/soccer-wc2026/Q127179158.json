@@ -1,0 +1,128 @@
+{
+  "id": "Q127179158",
+  "name": "Gustavo Caballero",
+  "sport": "soccer",
+  "reviewed": false,
+  "description": "Paraguayan footballer",
+  "birth_date": "2001-09-21",
+  "birth_place": "San Lorenzo",
+  "countries": [
+    "Paraguay"
+  ],
+  "positions": [
+    "midfielder"
+  ],
+  "height_cm": 178,
+  "intro": {
+    "text": "Gustavo Rubén Caballero González is a Paraguayan professional footballer who plays as a winger for Campeonato Brasileiro Série A club Santos, and the Paraguay national team.",
+    "source_url": "https://en.wikipedia.org/wiki/Gustavo_Caballero",
+    "licence": "CC BY-SA 4.0"
+  },
+  "photo": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5f/Gustavo_Caballero_France_v_Paraguay_4_July_2026-154_%28cropped%29.jpg/960px-Gustavo_Caballero_France_v_Paraguay_4_July_2026-154_%28cropped%29.jpg",
+    "page_url": "https://commons.wikimedia.org/wiki/File:Gustavo_Caballero_France_v_Paraguay_4_July_2026-154_(cropped).jpg",
+    "credit": "Bryan Berlin",
+    "licence": "CC BY-SA 4.0",
+    "licence_url": "https://creativecommons.org/licenses/by-sa/4.0"
+  },
+  "teams": [],
+  "awards": [],
+  "facts": [
+    {
+      "text": "He scored his first continental goal in the Copa Libertadores on 28 February 2023.",
+      "source_url": "https://en.wikipedia.org/wiki/Gustavo_Caballero"
+    }
+  ],
+  "events": [
+    {
+      "date": "2022-03-20",
+      "kind": "milestone",
+      "text": "Scored his first professional goal for Sportivo Ameliano.",
+      "source_url": "https://en.wikipedia.org/wiki/Gustavo_Caballero"
+    }
+  ],
+  "links": {
+    "wikipedia": "https://en.wikipedia.org/wiki/Gustavo_Caballero"
+  },
+  "sources": [
+    "https://www.wikidata.org/wiki/Q127179158",
+    "https://en.wikipedia.org/wiki/Gustavo_Caballero",
+    "https://commons.wikimedia.org/wiki/File:Gustavo_Caballero_France_v_Paraguay_4_July_2026-154_(cropped).jpg"
+  ],
+  "review": {
+    "status": "checked",
+    "flags": [
+      "no_teams",
+      "fewer_than_3_facts",
+      "club_not_in_teams",
+      "no_national_spell",
+      "position_from_list"
+    ],
+    "evidence": [
+      {
+        "type": "fact",
+        "text": "Gustavo Caballero is a Paraguayan professional footballer born on 21 September 2001.",
+        "quote": "Gustavo Rubén Caballero González (born 21 September 2001) is a Paraguayan professional footballer",
+        "rejected": true,
+        "reason": "check: only repeats the birth date"
+      },
+      {
+        "type": "fact",
+        "text": "He made his professional debut for Deportivo Capiatá on 12 July 2019.",
+        "quote": "He made his debut in the Paraguayan Primera División on 12 July, starting for in a 1–0 home win over Sportivo Luqueño.",
+        "rejected": true
+      },
+      {
+        "type": "fact",
+        "text": "Caballero scored his first professional goal on 20 March 2022 while playing for Sportivo Ameliano.",
+        "quote": "He scored his first professional goal on 20 March 2022, netting the opener in a 2–0 away win over Olimpia.",
+        "rejected": true
+      },
+      {
+        "type": "fact",
+        "text": "He scored his first continental goal in the Copa Libertadores on 28 February 2023.",
+        "quote": "On 28 February 2023, Caballero scored his first continental goal in the Copa Libertadores"
+      },
+      {
+        "type": "fact",
+        "text": "Caballero signed with Santos on 24 July 2025 for a four-year contract.",
+        "quote": "On 24 July however, Santos of the same league announced his signing on a four-year contract",
+        "rejected": true,
+        "reason": "check: number(s) 2025 not in the quote"
+      },
+      {
+        "type": "event",
+        "text": "Made his debut in the Paraguayan Primera División for Deportivo Capiatá.",
+        "quote": "He made his debut in the Paraguayan Primera División on 12 July, starting for in a 1–0 home win over Sportivo Luqueño.",
+        "rejected": true
+      },
+      {
+        "type": "event",
+        "text": "Scored his first professional goal for Sportivo Ameliano.",
+        "quote": "He scored his first professional goal on 20 March 2022, netting the opener in a 2–0 away win over Olimpia."
+      },
+      {
+        "type": "event",
+        "text": "Scored his first continental goal in the Copa Libertadores for Nacional Asunción.",
+        "quote": "On 28 February 2023, Caballero scored his first continental goal in the Copa Libertadores",
+        "rejected": true
+      },
+      {
+        "type": "event",
+        "text": "Signed with Santos on a four-year contract.",
+        "quote": "On 24 July however, Santos of the same league announced his signing on a four-year contract",
+        "rejected": true
+      },
+      {
+        "type": "event",
+        "text": "Made his senior international debut for Paraguay against Greece.",
+        "quote": "He made his debut on 27 March in a 1–0 win over Greece as a substitute for the last 22 minutes",
+        "rejected": true
+      }
+    ],
+    "drafted_by": "qwen3.6-35b-a3b (agent7)",
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
+  },
+  "team": "Paraguay",
+  "squad_number": 24
+}

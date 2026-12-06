@@ -1,0 +1,147 @@
+{
+  "id": "Q23712679",
+  "name": "Hassan Kadesh",
+  "sport": "soccer",
+  "reviewed": false,
+  "description": "Saudi footballer",
+  "birth_date": "1992-09-26",
+  "birth_place": "Dammam",
+  "countries": [
+    "Saudi Arabia"
+  ],
+  "positions": [
+    "full-back"
+  ],
+  "height_cm": 180,
+  "intro": {
+    "text": "Hassan Kadesh Mahboob is a Saudi Arabian professional footballer who plays as a defender for Saudi Pro League club Al-Ittihad and the Saudi Arabia national team.",
+    "source_url": "https://en.wikipedia.org/wiki/Hassan_Kadesh",
+    "licence": "CC BY-SA 4.0"
+  },
+  "teams": [
+    {
+      "team_id": "Q72844",
+      "team_name": "Al-Ettifaq FC",
+      "kind": "club",
+      "start": "2012",
+      "loan": false,
+      "stats": {}
+    },
+    {
+      "team_id": "Q73965",
+      "team_name": "Al Hilal SFC",
+      "kind": "club",
+      "loan": false,
+      "stats": {}
+    }
+  ],
+  "awards": [],
+  "facts": [
+    {
+      "text": "Hassan Kadesh joined Al-Ittihad in August 2023 for a reported fee of SAR60 million.",
+      "source_url": "https://en.wikipedia.org/wiki/Hassan_Kadesh"
+    }
+  ],
+  "events": [
+    {
+      "date": "2017-07-03",
+      "kind": "other",
+      "text": "Hassan Kadesh joined Al-Hilal on a four-year contract.",
+      "source_url": "https://en.wikipedia.org/wiki/Hassan_Kadesh"
+    },
+    {
+      "date": "2020-01-21",
+      "kind": "other",
+      "text": "Hassan Kadesh joined Al-Taawoun on a three-and-a-half-year contract.",
+      "source_url": "https://en.wikipedia.org/wiki/Hassan_Kadesh"
+    },
+    {
+      "date": "2023-08-31",
+      "kind": "other",
+      "text": "Hassan Kadesh joined Al-Ittihad, becoming the most expensive Saudi player in history.",
+      "source_url": "https://en.wikipedia.org/wiki/Hassan_Kadesh"
+    }
+  ],
+  "links": {
+    "wikipedia": "https://en.wikipedia.org/wiki/Hassan_Kadesh"
+  },
+  "sources": [
+    "https://www.wikidata.org/wiki/Q23712679",
+    "https://en.wikipedia.org/wiki/Hassan_Kadesh"
+  ],
+  "review": {
+    "status": "checked",
+    "flags": [
+      "no_photo",
+      "no_club_stats",
+      "fewer_than_3_facts",
+      "record_claim",
+      "club_not_in_teams",
+      "no_national_spell"
+    ],
+    "evidence": [
+      {
+        "type": "fact",
+        "text": "Hassan Kadesh was born on 26 September 1992.",
+        "quote": "born 26 September 1992",
+        "rejected": true,
+        "reason": "check: only repeats the birth date"
+      },
+      {
+        "type": "fact",
+        "text": "Hassan Kadesh plays as a defender.",
+        "quote": "plays as a defender",
+        "rejected": true,
+        "reason": "check: present-tense club or role claim"
+      },
+      {
+        "type": "fact",
+        "text": "Hassan Kadesh joined Al-Ittihad in August 2023 for a reported fee of SAR60 million.",
+        "quote": "On 31 August 2023, Kadesh joined Al-Ittihad on a three-year deal for an undisclosed fee reported to be SAR60 million"
+      },
+      {
+        "type": "fact",
+        "text": "Hassan Kadesh captained Al-Ettifaq from 2015 until 2017.",
+        "quote": "He captained the side from 2015 until his departure in 2017.",
+        "rejected": true
+      },
+      {
+        "type": "fact",
+        "text": "Hassan Kadesh won the Saudi Professional League with Al-Hilal in the 2017–18 season.",
+        "quote": "Saudi Professional League: 2017–18",
+        "rejected": true
+      },
+      {
+        "type": "event",
+        "text": "Hassan Kadesh began captaining Al-Ettifaq.",
+        "quote": "He captained the side from 2015",
+        "rejected": true
+      },
+      {
+        "type": "event",
+        "text": "Hassan Kadesh departed Al-Ettifaq.",
+        "quote": "until his departure in 2017",
+        "rejected": true
+      },
+      {
+        "type": "event",
+        "text": "Hassan Kadesh joined Al-Hilal on a four-year contract.",
+        "quote": "On 3 July 2017, Kadesh joined Al-Hilal on a four-year contract"
+      },
+      {
+        "type": "event",
+        "text": "Hassan Kadesh joined Al-Taawoun on a three-and-a-half-year contract.",
+        "quote": "On 21 January 2020, Kadesh joined Al-Taawoun on a three-and-a-half-year contract."
+      },
+      {
+        "type": "event",
+        "text": "Hassan Kadesh joined Al-Ittihad, becoming the most expensive Saudi player in history.",
+        "quote": "On 31 August 2023, Kadesh joined Al-Ittihad on a three-year deal for an undisclosed fee reported to be SAR60 million, becoming the most expensive Saudi player in history."
+      }
+    ],
+    "drafted_by": "qwen3.6-35b-a3b (agent7)",
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
+  },
+  "team": "Saudi Arabia",
+  "squad_number": 14
+}

@@ -1,0 +1,141 @@
+{
+  "id": "Q106967174",
+  "name": "Daniel Svensson",
+  "sport": "soccer",
+  "reviewed": false,
+  "description": "Swedish footballer (born 2002)",
+  "birth_date": "2002-02-12",
+  "birth_place": "Stockholm",
+  "countries": [
+    "Sweden"
+  ],
+  "positions": [
+    "defender"
+  ],
+  "height_cm": 183,
+  "intro": {
+    "text": "Daniel Jonathan Svensson is a Swedish professional footballer who plays as a wing-back or full-back for Bundesliga club Borussia Dortmund and the Sweden national team.",
+    "source_url": "https://en.wikipedia.org/wiki/Daniel_Svensson_(footballer%2C_born_2002)",
+    "licence": "CC BY-SA 4.0"
+  },
+  "photo": {
+    "url": "https://upload.wikimedia.org/wikipedia/commons/b/ba/Daniel_Svensson_Nordsjaelland_%28Testspiel_2023-07-08%29_48_%28cropped%29.jpg",
+    "page_url": "https://commons.wikimedia.org/wiki/File:Daniel_Svensson_Nordsjaelland_(Testspiel_2023-07-08)_48_(cropped).jpg",
+    "credit": "Werner100359",
+    "licence": "CC BY-SA 4.0",
+    "licence_url": "https://creativecommons.org/licenses/by-sa/4.0"
+  },
+  "teams": [
+    {
+      "team_id": "Q41420",
+      "team_name": "Borussia Dortmund",
+      "kind": "club",
+      "start": "2025-02-03",
+      "loan": true,
+      "stats": {}
+    },
+    {
+      "team_id": "Q1134557",
+      "team_name": "Skiljebo SK",
+      "kind": "club",
+      "loan": false,
+      "stats": {}
+    },
+    {
+      "team_id": "Q754339",
+      "team_name": "IF Brommapojkarna",
+      "kind": "club",
+      "loan": false,
+      "stats": {}
+    }
+  ],
+  "awards": [],
+  "facts": [
+    {
+      "text": "Svensson made more than 120 league appearances for FC Nordsjælland.",
+      "source_url": "https://en.wikipedia.org/wiki/Daniel_Svensson_(footballer,_born_2002)"
+    },
+    {
+      "text": "Svensson won the Swedish Defender of the Year award in 2025.",
+      "source_url": "https://en.wikipedia.org/wiki/Daniel_Svensson_(footballer,_born_2002)"
+    }
+  ],
+  "events": [
+    {
+      "date": "2020",
+      "kind": "debut",
+      "text": "Svensson began his senior career with IF Brommapojkarna.",
+      "source_url": "https://en.wikipedia.org/wiki/Daniel_Svensson_(footballer,_born_2002)"
+    }
+  ],
+  "links": {
+    "wikipedia": "https://en.wikipedia.org/wiki/Daniel_Svensson_(footballer,_born_2002)",
+    "instagram": "danne.svensson02"
+  },
+  "sources": [
+    "https://www.wikidata.org/wiki/Q106967174",
+    "https://en.wikipedia.org/wiki/Daniel_Svensson_(footballer,_born_2002)",
+    "https://commons.wikimedia.org/wiki/File:Daniel_Svensson_Nordsjaelland_(Testspiel_2023-07-08)_48_(cropped).jpg"
+  ],
+  "review": {
+    "status": "checked",
+    "flags": [
+      "no_club_stats",
+      "fewer_than_3_facts",
+      "no_national_spell"
+    ],
+    "evidence": [
+      {
+        "type": "fact",
+        "text": "Daniel Svensson was born on 12 February 2002.",
+        "quote": "Daniel Jonathan Svensson (born 12 February 2002)",
+        "rejected": true,
+        "reason": "check: only repeats the birth date"
+      },
+      {
+        "type": "fact",
+        "text": "Svensson made more than 120 league appearances for FC Nordsjælland.",
+        "quote": "making more than 120 league appearances for the club"
+      },
+      {
+        "type": "fact",
+        "text": "Svensson won the Swedish Defender of the Year award in 2025.",
+        "quote": "Swedish Defender of the Year: 2025"
+      },
+      {
+        "type": "event",
+        "text": "Svensson began his senior career with IF Brommapojkarna.",
+        "quote": "Svensson began his senior career with IF Brommapojkarna in 2020"
+      },
+      {
+        "type": "event",
+        "text": "Svensson made his full international debut for Sweden against Estonia.",
+        "quote": "Svensson made his full international debut for the Sweden national team on 14 October 2024",
+        "rejected": true
+      },
+      {
+        "type": "event",
+        "text": "Svensson joined Borussia Dortmund on loan from Nordsjælland.",
+        "quote": "On 3 February 2025, Svensson joined Borussia Dortmund in Germany on loan from Nordsjælland",
+        "rejected": true,
+        "reason": "check: transfer that repeats a team spell"
+      },
+      {
+        "type": "event",
+        "text": "Svensson joined Borussia Dortmund on a permanent contract.",
+        "quote": "he joined on a permanent contract on 14 May 2025",
+        "rejected": true
+      },
+      {
+        "type": "event",
+        "text": "Svensson scored his first UEFA Champions League goal against Athletic Bilbao.",
+        "quote": "on 1 October, he netted his first UEFA Champions League goal in a 4–1 win over Athletic Bilbao",
+        "rejected": true
+      }
+    ],
+    "drafted_by": "qwen3.6-35b-a3b (agent7)",
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
+  },
+  "team": "Sweden",
+  "squad_number": 8
+}

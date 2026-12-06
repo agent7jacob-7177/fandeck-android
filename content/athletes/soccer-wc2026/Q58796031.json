@@ -1,0 +1,142 @@
+{
+  "id": "Q58796031",
+  "name": "Ricardo Goss",
+  "sport": "soccer",
+  "reviewed": false,
+  "description": "football player",
+  "birth_date": "1994-04-02",
+  "birth_place": "Durban",
+  "countries": [
+    "South Africa"
+  ],
+  "positions": [
+    "goalkeeper"
+  ],
+  "height_cm": 181,
+  "intro": {
+    "text": "Stuart Ricardo Goss is a South African soccer player who plays as a goalkeeper for South African Premier Division club Mamelodi Sundowns and the South Africa national team.",
+    "source_url": "https://en.wikipedia.org/wiki/Ricardo_Goss",
+    "licence": "CC BY-SA 4.0"
+  },
+  "teams": [
+    {
+      "team_id": "Q170327",
+      "team_name": "South Africa men's national association football team",
+      "kind": "national",
+      "start": "2020-10-08",
+      "loan": false,
+      "stats": {
+        "appearances": 5
+      }
+    }
+  ],
+  "awards": [],
+  "facts": [
+    {
+      "text": "Goss joined Mamelodi Sundowns in September 2020 on a five-year contract.",
+      "source_url": "https://en.wikipedia.org/wiki/Ricardo_Goss"
+    },
+    {
+      "text": "Goss received an eight-match ban in March 2020 for assaulting a referee.",
+      "source_url": "https://en.wikipedia.org/wiki/Ricardo_Goss"
+    }
+  ],
+  "events": [
+    {
+      "date": "2013-05-01",
+      "kind": "debut",
+      "text": "Goss made his senior debut for Lamontville Golden Arrows in a 4–1 defeat to Moroka Swallows.",
+      "source_url": "https://en.wikipedia.org/wiki/Ricardo_Goss"
+    },
+    {
+      "date": "2017-07",
+      "kind": "other",
+      "text": "Goss joined Real Kings on a two-year deal.",
+      "source_url": "https://en.wikipedia.org/wiki/Ricardo_Goss"
+    },
+    {
+      "date": "2018-08",
+      "kind": "other",
+      "text": "Goss joined Bidvest Wits.",
+      "source_url": "https://en.wikipedia.org/wiki/Ricardo_Goss"
+    },
+    {
+      "date": "2022-07",
+      "kind": "other",
+      "text": "Goss joined SuperSport United on a two-year loan.",
+      "source_url": "https://en.wikipedia.org/wiki/Ricardo_Goss"
+    }
+  ],
+  "links": {
+    "wikipedia": "https://en.wikipedia.org/wiki/Ricardo_Goss"
+  },
+  "sources": [
+    "https://www.wikidata.org/wiki/Q58796031",
+    "https://en.wikipedia.org/wiki/Ricardo_Goss"
+  ],
+  "review": {
+    "status": "checked",
+    "flags": [
+      "no_photo",
+      "no_club_stats",
+      "fewer_than_3_facts",
+      "club_not_in_teams"
+    ],
+    "evidence": [
+      {
+        "type": "fact",
+        "text": "Ricardo Goss is a South African goalkeeper born on 2 April 1994.",
+        "quote": "Stuart Ricardo Goss (born 2 April 1994) is a South African soccer player who plays as a goalkeeper",
+        "rejected": true,
+        "reason": "check: only repeats the birth date"
+      },
+      {
+        "type": "fact",
+        "text": "Goss joined Mamelodi Sundowns in September 2020 on a five-year contract.",
+        "quote": "In September 2020, he joined Mamelodi Sundowns on a five-year contract."
+      },
+      {
+        "type": "fact",
+        "text": "Goss received an eight-match ban in March 2020 for assaulting a referee.",
+        "quote": "He received an eight-match ban in March 2020 for assaulting the referee"
+      },
+      {
+        "type": "fact",
+        "text": "Goss won the third-place medal at the 2023 Africa Cup of Nations with South Africa.",
+        "quote": "Africa Cup of Nations third place: 2023",
+        "rejected": true
+      },
+      {
+        "type": "event",
+        "text": "Goss made his senior debut for Lamontville Golden Arrows in a 4–1 defeat to Moroka Swallows.",
+        "quote": "He made his debut for Lamontville Golden Arrows on 1 May 2013 in a 4–1 defeat to Moroka Swallows."
+      },
+      {
+        "type": "event",
+        "text": "Goss joined Real Kings on a two-year deal.",
+        "quote": "In July 2017, he joined Real Kings on a two-year deal."
+      },
+      {
+        "type": "event",
+        "text": "Goss joined Bidvest Wits.",
+        "quote": "Goss joined South African Premier Division side Bidvest Wits in August 2018."
+      },
+      {
+        "type": "event",
+        "text": "Goss joined Mamelodi Sundowns.",
+        "quote": "In September 2020, he joined Mamelodi Sundowns on a five-year contract.",
+        "rejected": true,
+        "reason": "check: same quote as a kept fact"
+      },
+      {
+        "type": "event",
+        "text": "Goss joined SuperSport United on a two-year loan.",
+        "quote": "In July 2022, he joined SuperSport United on a two-year loan."
+      }
+    ],
+    "drafted_by": "qwen3.6-35b-a3b (agent07)",
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
+  },
+  "team": "South Africa",
+  "squad_number": 22
+}

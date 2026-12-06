@@ -1,0 +1,111 @@
+{
+  "id": "Q139770039",
+  "name": "Ayoub Al-Oui",
+  "sport": "soccer",
+  "reviewed": false,
+  "description": "Qatari footballer",
+  "birth_date": "2005-03-11",
+  "birth_place": "Qatar",
+  "countries": [
+    "Qatar"
+  ],
+  "positions": [
+    "defender"
+  ],
+  "intro": {
+    "text": "Ayoub Mohamed Al-Oui is a Qatari professional footballer who plays as a right-back or center-back for Qatar Stars League club Al-Gharafa and Qatar national team.",
+    "source_url": "https://en.wikipedia.org/wiki/Ayoub_Al-Oui",
+    "licence": "CC BY-SA 4.0"
+  },
+  "photo": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c8/Ayoub_Al-Oui_Canada_v_Qatar_18_June_2026-001_%28cropped%29.jpg/960px-Ayoub_Al-Oui_Canada_v_Qatar_18_June_2026-001_%28cropped%29.jpg",
+    "page_url": "https://commons.wikimedia.org/wiki/File:Ayoub_Al-Oui_Canada_v_Qatar_18_June_2026-001_(cropped).jpg",
+    "credit": "Bryan Berlin",
+    "licence": "CC BY-SA 4.0",
+    "licence_url": "https://creativecommons.org/licenses/by-sa/4.0"
+  },
+  "teams": [],
+  "awards": [],
+  "facts": [
+    {
+      "text": "Al-Oui is a youth product of Al-Gharafa.",
+      "source_url": "https://en.wikipedia.org/wiki/Ayoub_Al-Oui"
+    },
+    {
+      "text": "He is of Tunisian descent.",
+      "source_url": "https://en.wikipedia.org/wiki/Ayoub_Al-Oui"
+    }
+  ],
+  "events": [
+    {
+      "date": "2025-10-08",
+      "kind": "debut",
+      "text": "Al-Oui made his international debut with Qatar in a 2026 World Cup qualifiers game against Oman.",
+      "source_url": "https://en.wikipedia.org/wiki/Ayoub_Al-Oui"
+    }
+  ],
+  "links": {
+    "wikipedia": "https://en.wikipedia.org/wiki/Ayoub_Al-Oui"
+  },
+  "sources": [
+    "https://www.wikidata.org/wiki/Q139770039",
+    "https://en.wikipedia.org/wiki/Ayoub_Al-Oui",
+    "https://commons.wikimedia.org/wiki/File:Ayoub_Al-Oui_Canada_v_Qatar_18_June_2026-001_(cropped).jpg"
+  ],
+  "review": {
+    "status": "checked",
+    "flags": [
+      "no_teams",
+      "fewer_than_3_facts",
+      "club_not_in_teams",
+      "no_national_spell"
+    ],
+    "evidence": [
+      {
+        "type": "fact",
+        "text": "Ayoub Al-Oui was born on 11 March 2005.",
+        "quote": "born 11 March 2005",
+        "rejected": true,
+        "reason": "check: only repeats the birth date"
+      },
+      {
+        "type": "fact",
+        "text": "He is a Qatari professional footballer who plays as a right-back or center-back.",
+        "quote": "is a Qatari professional footballer who plays as a right-back or center-back",
+        "rejected": true,
+        "reason": "check: present-tense club or role claim"
+      },
+      {
+        "type": "fact",
+        "text": "Al-Oui is a youth product of Al-Gharafa.",
+        "quote": "A youth product of Al-Gharafa"
+      },
+      {
+        "type": "fact",
+        "text": "He is of Tunisian descent.",
+        "quote": "Al-Oui is of Tunisian descent."
+      },
+      {
+        "type": "event",
+        "text": "Al-Oui made his international debut with Qatar in a 2026 World Cup qualifiers game against Oman.",
+        "quote": "On 8 October 2025, Al-Oui made his international debut with Qatar in the 2026 World Cup qualifiers game against Oman."
+      },
+      {
+        "type": "event",
+        "text": "Al-Oui won the Amir of Qatar Cup with Al-Gharafa.",
+        "quote": "win the 2026 Amir of Qatar Cup",
+        "rejected": true
+      },
+      {
+        "type": "event",
+        "text": "Al-Oui was named the Best U-23 Player of the Season in the Qatar Stars League.",
+        "quote": "he was named the Best U-23 Player of the Season in the Qatar Stars League.",
+        "rejected": true
+      }
+    ],
+    "drafted_by": "qwen3.6-35b-a3b (agent7)",
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
+  },
+  "team": "Qatar",
+  "squad_number": 13
+}

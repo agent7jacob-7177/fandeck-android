@@ -1,0 +1,154 @@
+{
+  "id": "Q131470768",
+  "name": "Bekhruz Karimov",
+  "sport": "soccer",
+  "reviewed": false,
+  "description": "Uzbekistani footballer",
+  "birth_date": "2007-08-07",
+  "birth_place": "Kosonsoy",
+  "countries": [
+    "Uzbekistan"
+  ],
+  "positions": [
+    "defender"
+  ],
+  "height_cm": 180,
+  "intro": {
+    "text": "Bekhruzjon Karimov is an Uzbekistani professional footballer who plays as a right-back for Swiss Super League club Lugano, and the Uzbekistan national team.",
+    "source_url": "https://en.wikipedia.org/wiki/Bekhruz_Karimov",
+    "licence": "CC BY-SA 4.0"
+  },
+  "photo": {
+    "url": "https://upload.wikimedia.org/wikipedia/commons/6/64/Behruz_Karimov.jpg",
+    "page_url": "https://commons.wikimedia.org/wiki/File:Behruz_Karimov.jpg",
+    "credit": "Umarxon III",
+    "licence": "CC BY-SA 4.0",
+    "licence_url": "https://creativecommons.org/licenses/by-sa/4.0"
+  },
+  "teams": [
+    {
+      "team_id": "Q19916771",
+      "team_name": "FC Surkhon Termez",
+      "kind": "club",
+      "start": "2025",
+      "loan": false,
+      "stats": {}
+    },
+    {
+      "team_id": "Q633521",
+      "team_name": "FC Lugano",
+      "kind": "club",
+      "start": "2026",
+      "loan": false,
+      "stats": {}
+    }
+  ],
+  "awards": [],
+  "facts": [
+    {
+      "text": "Karimov began his professional career in the Uzbekistan Super League with Olympic Tashkent.",
+      "source_url": "https://en.wikipedia.org/wiki/Bekhruz_Karimov"
+    },
+    {
+      "text": "He moved to the club Surkhon in 2025.",
+      "source_url": "https://en.wikipedia.org/wiki/Bekhruz_Karimov"
+    },
+    {
+      "text": "He signed a contract with Swiss FC Lugano after a medical examination in Tashkent.",
+      "source_url": "https://en.wikipedia.org/wiki/Bekhruz_Karimov"
+    }
+  ],
+  "events": [
+    {
+      "date": "2023",
+      "kind": "other",
+      "text": "Karimov was part of the Uzbekistan U17s for the 2023 AFC U-17 Asian Cup.",
+      "source_url": "https://en.wikipedia.org/wiki/Bekhruz_Karimov"
+    },
+    {
+      "date": "2024",
+      "kind": "other",
+      "text": "Karimov made the Uzbekistan U23s for the 2024 AFC U-23 Asian Cup.",
+      "source_url": "https://en.wikipedia.org/wiki/Bekhruz_Karimov"
+    }
+  ],
+  "links": {
+    "wikipedia": "https://en.wikipedia.org/wiki/Bekhruz_Karimov"
+  },
+  "sources": [
+    "https://www.wikidata.org/wiki/Q131470768",
+    "https://en.wikipedia.org/wiki/Bekhruz_Karimov",
+    "https://commons.wikimedia.org/wiki/File:Behruz_Karimov.jpg"
+  ],
+  "review": {
+    "status": "checked",
+    "flags": [
+      "no_club_stats",
+      "no_national_spell",
+      "position_from_list"
+    ],
+    "evidence": [
+      {
+        "type": "fact",
+        "text": "Bekhruzjon Karimov was born on 7 August 2007.",
+        "quote": "born 7 August 2007",
+        "rejected": true,
+        "reason": "check: only repeats the birth date"
+      },
+      {
+        "type": "fact",
+        "text": "Karimov began his professional career in the Uzbekistan Super League with Olympic Tashkent.",
+        "quote": "Karimov began his career in the Uzbekistan Super League with Olympic Tashkent"
+      },
+      {
+        "type": "fact",
+        "text": "He moved to the club Surkhon in 2025.",
+        "quote": "moving to Surkhon in 2025"
+      },
+      {
+        "type": "fact",
+        "text": "Karimov plays as a right-back.",
+        "quote": "plays as a right-back",
+        "rejected": true,
+        "reason": "check: present-tense club or role claim"
+      },
+      {
+        "type": "fact",
+        "text": "He signed a contract with Swiss FC Lugano after a medical examination in Tashkent.",
+        "quote": "after which he signed a contract with the Swiss FC Lugano"
+      },
+      {
+        "type": "event",
+        "text": "Karimov moved to Surkhon, where he had his breakout season.",
+        "quote": "moving to Surkhon in 2025 where he had his breakout season",
+        "rejected": true
+      },
+      {
+        "type": "event",
+        "text": "Karimov fractured his leg, which required surgery.",
+        "quote": "In May 2026, he fractured his leg requiring surgery",
+        "rejected": true
+      },
+      {
+        "type": "event",
+        "text": "Karimov was part of the Uzbekistan U17s for the 2023 AFC U-17 Asian Cup.",
+        "quote": "Karimov was part of the Uzbekistan U17s for the 2023 AFC U-17 Asian Cup"
+      },
+      {
+        "type": "event",
+        "text": "Karimov made the Uzbekistan U23s for the 2024 AFC U-23 Asian Cup.",
+        "quote": "He also made the Uzbekistan U23s for the 2024 AFC U-23 Asian Cup"
+      },
+      {
+        "type": "event",
+        "text": "Karimov underwent a medical examination in Tashkent and subsequently signed with FC Lugano.",
+        "quote": "On August 10, 2026, Karimov underwent a medical examination in Tashkent, after which he signed a contract with the Swiss FC Lugano",
+        "rejected": true
+      }
+    ],
+    "drafted_by": "qwen3.6-35b-a3b (agent7)",
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
+  },
+  "team": "Uzbekistan",
+  "squad_number": 24
+}

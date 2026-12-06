@@ -1,0 +1,315 @@
+# World Cup 2026 machine check
+
+1248 athletes checked, 289 with a review flag, 2583 facts and 3180 events kept, 2054 items dropped by the check.
+
+Every item kept passed: the quote is verbatim in the Wikipedia article, the local model said the quote alone supports the claim, and the rules of `tools/content/check_extra.py`. Everything is `reviewed: false`, `review.status: checked`.
+
+Spot check: read every athlete with a review flag, plus the sample in `spot_check_sample` of the JSON (125 athletes, spread over the teams). The JSON has each kept item with its quote and each dropped item with the reason.
+
+## Flag counts
+
+| flag | kind | athletes |
+|---|---|---|
+| no_facts | review | 6 |
+| record_claim | review | 283 |
+| club_not_in_teams | info | 459 |
+| fewer_than_3_facts | info | 820 |
+| name_differs | info | 70 |
+| no_club_stats | info | 376 |
+| no_national_spell | info | 509 |
+| no_photo | info | 165 |
+| no_teams | info | 147 |
+| position_differs_from_list | info | 161 |
+| position_from_list | info | 126 |
+
+## Flagged athletes
+
+- Algeria #2 Aïssa Mandi (Q2876432): record_claim
+- Algeria #20 Adel Boulbina (Q112654481): record_claim
+- Argentina #9 Julián Alvarez (Q59381180): record_claim
+- Argentina #10 Lionel Messi (Q615): record_claim
+- Argentina #16 Thiago Almada (Q57293140): record_claim
+- Argentina #22 Lautaro Martínez (Q21484126): record_claim
+- Argentina #24 Enzo Fernández (Q96105248): record_claim
+- Australia #3 Alessandro Circati (Q111020508): record_claim
+- Australia #6 Jason Geria (Q10556049): record_claim
+- Australia #7 Mathew Leckie (Q176304): record_claim
+- Australia #9 Mohamed Touré (Q84593316): record_claim
+- Australia #10 Ajdin Hrustic (Q29109911): record_claim
+- Australia #16 Aziz Behich (Q2947963): record_claim
+- Australia #17 Nestor Irankunda (Q110486192): record_claim
+- Australia #18 Patrick Beach (Q126284601): record_claim
+- Australia #20 Cristian Volpato (Q109924046): record_claim
+- Australia #25 Lucas Herrington (Q133105064): record_claim
+- Austria #7 Marko Arnautović (Q313575): record_claim
+- Austria #8 David Alaba (Q31981): record_claim
+- Austria #9 Marcel Sabitzer (Q472300): record_claim
+- Austria #24 Paul Wanner (Q110463620): record_claim
+- Belgium #3 Arthur Theate (Q97724521): record_claim
+- Belgium #6 Axel Witsel (Q151838): record_claim
+- Belgium #7 Kevin De Bruyne (Q357984): record_claim
+- Belgium #8 Youri Tielemans (Q14327453): record_claim
+- Belgium #10 Leandro Trossard (Q6509762): record_claim
+- Belgium #13 Mike Penders (Q113515002): record_claim
+- Belgium #14 Dodi Lukebakio (Q21281344): record_claim
+- Belgium #16 Koni De Winter (Q108200391): record_claim
+- Belgium #17 Charles De Ketelaere (Q68607008): record_claim
+- Belgium #19 Diego Moreira (Q110616805): no_facts
+- Belgium #20 Hans Vanaken (Q2359678): record_claim
+- Belgium #23 Nicolas Raskin (Q48525779): record_claim
+- Bosnia and Herzegovina #1 Nikola Vasilj (Q77243490): no_facts
+- Bosnia and Herzegovina #11 Edin Džeko (Q153786): record_claim
+- Brazil #4 Marquinhos (Q39230): record_claim
+- Brazil #6 Alex Sandro (Q551192): record_claim
+- Brazil #7 Vinícius Júnior (Q28973866): record_claim
+- Brazil #9 Matheus Cunha (Q35831063): record_claim
+- Brazil #10 Neymar (Q142794): record_claim
+- Brazil #12 Weverton (Q8040741): record_claim
+- Brazil #13 Danilo (Q437329): no_facts
+- Brazil #18 Danilo (Q99557093): record_claim
+- Brazil #21 Luiz Henrique (Q101764291): record_claim
+- Brazil #22 Gabriel Martinelli (Q61460651): record_claim
+- Brazil #23 Ederson (Q17074511): record_claim
+- Brazil #26 Rayan (Q115937989): record_claim
+- Canada #5 Joel Waterman (Q63700064): record_claim
+- Canada #6 Mathieu Choinière (Q55760452): record_claim
+- Canada #9 Cyle Larin (Q16935084): record_claim
+- Canada #10 Jonathan David (Q56085180): record_claim
+- Canada #16 Maxime Crépeau (Q19866530): record_claim
+- Canada #17 Tajon Buchanan (Q62016194): record_claim
+- Canada #19 Alphonso Davies (Q23540953): record_claim
+- Canada #20 Ali Ahmed (Q111741178): record_claim
+- Canada #21 Jonathan Osorio (Q10554558): record_claim
+- Cape Verde #1 Vozinha (Q3018091): record_claim
+- Cape Verde #6 Kevin Pina (Q108395046): record_claim
+- Cape Verde #10 Jamiro Monteiro (Q23541080): record_claim
+- Cape Verde #20 Ryan Mendes (Q1392925): record_claim
+- Colombia #1 David Ospina (Q436987): record_claim
+- Colombia #7 Luis Díaz (Q28531111): record_claim
+- Colombia #9 Jhon Córdoba (Q209847): record_claim
+- Colombia #10 James Rodríguez (Q368441): record_claim
+- Colombia #14 Gustavo Puerta (Q116447721): record_claim
+- Colombia #16 Jefferson Lerma (Q16300824): record_claim
+- Colombia #17 Johan Mojica (Q5932872): record_claim
+- Colombia #19 Cucho Hernández (Q27037962): record_claim
+- Colombia #20 Juan Fernando Quintero (Q2092409): record_claim
+- Colombia #23 Dávinson Sánchez (Q20737387): record_claim
+- Colombia #26 Carlos Andrés Gómez (Q116215934): record_claim
+- Croatia #1 Dominik Livaković (Q18207229): record_claim
+- Croatia #4 Joško Gvardiol (Q73400656): record_claim
+- Croatia #9 Andrej Kramarić (Q502898): record_claim
+- Croatia #10 Luka Modrić (Q483837): record_claim
+- Croatia #11 Ante Budimir (Q17505049): record_claim
+- Croatia #14 Ivan Perišić (Q161054): record_claim
+- Croatia #17 Petar Sučić (Q120907522): record_claim
+- Croatia #22 Luka Vušković (Q115162374): record_claim
+- Croatia #26 Petar Musa (Q84810924): record_claim
+- Curaçao #1 Eloy Room (Q862963): record_claim
+- Curaçao #9 Jürgen Locadia (Q1885): record_claim
+- Czech Republic #7 Ladislav Krejčí (Q27919903): record_claim
+- Czech Republic #9 Adam Hložek (Q59782306): record_claim
+- Czech Republic #10 Patrik Schick (Q16910257): record_claim
+- Czech Republic #22 Tomáš Souček (Q20860081): record_claim
+- Czech Republic #23 Lukáš Horníček (Q100271491): record_claim
+- DR Congo #10 Theo Bongonda (Q14948183): record_claim
+- DR Congo #11 Gaël Kakuta (Q299703): record_claim
+- DR Congo #20 Yoane Wissa (Q28101965): record_claim
+- DR Congo #22 Chancel Mbemba (Q3196721): record_claim
+- Ecuador #1 Hernán Galíndez (Q5742434): record_claim
+- Ecuador #6 Willian Pacho (Q87767569): record_claim
+- Ecuador #13 Enner Valencia (Q2843080): record_claim
+- Egypt #3 Mohamed Hany (Q18705249): record_claim
+- Egypt #7 Trézéguet (Q6734350): record_claim
+- Egypt #10 Mohamed Salah (Q1354960): record_claim
+- Egypt #20 Ibrahim Adel (Q90916422): record_claim
+- Egypt #21 Mahmoud Saber (Q117035133): record_claim
+- Egypt #22 Omar Marmoush (Q28065104): record_claim
+- England #2 Ezri Konsa (Q27063854): record_claim
+- England #4 Declan Rice (Q30007142): record_claim
+- England #6 Marc Guéhi (Q44737396): record_claim
+- England #7 Bukayo Saka (Q59306386): record_claim
+- England #9 Harry Kane (Q969725): record_claim
+- England #10 Jude Bellingham (Q66241169): record_claim
+- England #11 Marcus Rashford (Q22951255): record_claim
+- England #13 Dean Henderson (Q28059260): record_claim
+- England #14 Jordan Henderson (Q273715): record_claim
+- England #17 Morgan Rogers (Q61598452): record_claim
+- England #19 Ollie Watkins (Q16911979): record_claim
+- England #22 Ivan Toney (Q16239819): record_claim
+- England #24 Reece James (Q39076401): record_claim
+- England #25 Djed Spence (Q56222532): record_claim
+- France #7 Ousmane Dembélé (Q20851003): record_claim
+- France #10 Kylian Mbappé (Q21621995): record_claim
+- France #12 Bradley Barcola (Q99670930): record_claim
+- France #13 N'Golo Kanté (Q16665941): record_claim
+- France #18 Warren Zaïre-Emery (Q111280241): record_claim
+- France #20 Désiré Doué (Q112170256): record_claim
+- France #21 Lucas Hernandez (Q18924954): record_claim
+- France #24 Rayan Cherki (Q64736321): record_claim
+- Germany #1 Manuel Neuer (Q107365): record_claim
+- Germany #7 Kai Havertz (Q27310755): record_claim
+- Germany #8 Leon Goretzka (Q520721): record_claim
+- Germany #10 Jamal Musiala (Q96072055): record_claim
+- Germany #12 Oliver Baumann (Q129116): record_claim
+- Germany #15 Nico Schlotterbeck (Q62015814): record_claim
+- Germany #17 Florian Wirtz (Q94699949): record_claim
+- Germany #19 Leroy Sané (Q16499882): record_claim
+- Ghana #3 Caleb Yirenkyi (Q130337999): record_claim
+- Ghana #9 Jordan Ayew (Q367861): record_claim
+- Ghana #17 Baba Rahman (Q317389): record_claim
+- Ghana #19 Iñaki Williams (Q18608497): record_claim
+- Ghana #22 Kamaldeen Sulemana (Q86269576): record_claim
+- Haiti #9 Duckens Nazon (Q16916422): record_claim
+- Haiti #10 Jean-Ricner Bellegarde (Q26251607): record_claim
+- Iran #1 Alireza Beiranvand (Q4726869): record_claim
+- Iran #3 Ehsan Hajsafi (Q2762113): record_claim
+- Iran #6 Saeid Ezzatollahi (Q7398276): record_claim
+- Iran #11 Ali Alipour (Q4724643): record_claim
+- Iran #12 Payam Niazmand (Q43374160): record_claim
+- Iran #23 Ramin Rezaeian (Q7289588): record_claim
+- Iraq #1 Fahad Talib (Q16555086): record_claim
+- Iraq #9 Ali Al-Hamadi (Q80661874): record_claim
+- Iraq #10 Mohanad Ali (Q45935415): record_claim
+- Iraq #12 Jalal Hasan (Q10526042): record_claim
+- Iraq #17 Ali Jasim (Q123281002): record_claim
+- Iraq #20 Aimar Sher (Q85040729): record_claim
+- Ivory Coast #11 Yan Diomandi (Q133698867): record_claim
+- Ivory Coast #22 Evann Guessand (Q98593672): record_claim
+- Ivory Coast #23 Alban Lafont (Q21590318): record_claim
+- Japan #1 Zion Suzuki (Q67498669): record_claim
+- Japan #4 Kō Itakura (Q20038711): record_claim
+- Japan #5 Yūto Nagatomo (Q281734): record_claim
+- Japan #7 Ao Tanaka (Q27920148): record_claim
+- Japan #8 Takefusa Kubo (Q27067753): record_claim
+- Japan #9 Keisuke Goto (Q114736627): record_claim
+- Japan #15 Daichi Kamada (Q20039495): record_claim
+- Japan #23 Tomoki Hayakawa (Q105704210): record_claim
+- Jordan #11 Odeh Al-Fakhouri (Q130508829): record_claim
+- Jordan #18 Mohammad Taha (Q135287344): no_facts
+- Jordan #22 Abdallah Al-Fakhouri (Q60048828): record_claim
+- Mexico #4 Edson Álvarez (Q27859514): record_claim
+- Mexico #5 Johan Vázquez (Q39161128): record_claim
+- Mexico #9 Raúl Jiménez (Q1925465): record_claim
+- Mexico #11 Santiago Giménez (Q33296979): record_claim
+- Mexico #13 Guillermo Ochoa (Q215522): record_claim
+- Mexico #19 Gilberto Mora (Q129652337): record_claim
+- Mexico #25 Roberto Alvarado (Q21004804): record_claim
+- Morocco #2 Achraf Hakimi (Q26932598): record_claim
+- Morocco #4 Sofyan Amrabat (Q18428483): record_claim
+- Morocco #6 Ayyoub Bouaddi (Q122971833): record_claim
+- Morocco #16 Gessime Yassine (Q126436400): no_facts
+- Morocco #19 Youssef Belammari (Q110964329): record_claim
+- Morocco #20 Ayoub El Kaabi (Q42948040): record_claim
+- Netherlands #3 Marten de Roon (Q285684): record_claim
+- Netherlands #4 Virgil van Dijk (Q133903): record_claim
+- Netherlands #5 Nathan Aké (Q1755683): record_claim
+- Netherlands #6 Jan Paul van Hecke (Q66828825): record_claim
+- Netherlands #7 Justin Kluivert (Q26934107): record_claim
+- Netherlands #17 Noa Lang (Q29441778): record_claim
+- Netherlands #21 Frenkie de Jong (Q19898898): record_claim
+- Netherlands #24 Crysencio Summerville (Q60664537): record_claim
+- Netherlands #25 Jorrel Hato (Q115059438): record_claim
+- New Zealand #1 Max Crocombe (Q6794678): record_claim
+- New Zealand #7 Logan Rogerson (Q20963029): record_claim
+- New Zealand #13 Liberato Cacace (Q47544166): record_claim
+- New Zealand #17 Kosta Barbarouses (Q771396): record_claim
+- New Zealand #18 Ben Waine (Q62629839): record_claim
+- New Zealand #25 Lachlan Bayliss (Q123571870): record_claim
+- New Zealand #26 Tommy Smith (Q462503): record_claim
+- Norway #3 Kristoffer Ajer (Q18157457): record_claim
+- Norway #7 Alexander Sørloth (Q13784739): record_claim
+- Norway #8 Sander Berge (Q20675980): record_claim
+- Norway #9 Erling Haaland (Q28967995): record_claim
+- Norway #10 Martin Ødegaard (Q16902219): record_claim
+- Norway #11 Jørgen Strand Larsen (Q28933132): record_claim
+- Norway #14 Fredrik Aursnes (Q20090180): record_claim
+- Norway #16 Marcus Holmgren Pedersen (Q59268631): record_claim
+- Norway #20 Antonio Nusa (Q107357509): record_claim
+- Norway #26 Julian Ryerson (Q28717698): record_claim
+- Panama #9 Tomás Rodríguez (Q117842510): record_claim
+- Paraguay #1 Gatito Fernández (Q781683): record_claim
+- Paraguay #5 Fabián Balbuena (Q16297591): record_claim
+- Paraguay #10 Miguel Almirón (Q16145667): record_claim
+- Paraguay #15 Gustavo Gómez (Q1033783): record_claim
+- Paraguay #23 Matías Galarza (Q106804819): record_claim
+- Portugal #1 Diogo Costa (Q26255578): record_claim
+- Portugal #7 Cristiano Ronaldo (Q11571): record_claim
+- Portugal #8 Bruno Fernandes (Q4979316): record_claim
+- Portugal #9 Gonçalo Ramos (Q60621615): record_claim
+- Portugal #11 João Félix (Q27049064): record_claim
+- Portugal #13 Renato Veiga (Q116700351): record_claim
+- Portugal #15 João Neves (Q113551733): record_claim
+- Portugal #17 Rafael Leão (Q30055335): record_claim
+- Portugal #20 João Cancelo (Q6298063): record_claim
+- Portugal #26 Francisco Conceição (Q99617367): record_claim
+- Qatar #19 Almoez Ali (Q21011188): record_claim
+- Saudi Arabia #5 Hassan Tombakti (Q45108287): record_claim
+- Saudi Arabia #6 Nasser Al-Dawsari (Q47074246): record_claim
+- Saudi Arabia #10 Salem Al-Dawsari (Q3945419): record_claim
+- Saudi Arabia #11 Saleh Al-Shehri (Q7403894): record_claim
+- Saudi Arabia #12 Saud Abdulhamid (Q60407856): record_claim
+- Saudi Arabia #14 Hassan Kadesh (Q23712679): record_claim
+- Saudi Arabia #22 Ahmed Al-Kassar (Q23712857): record_claim
+- Scotland #2 Aaron Hickey (Q64010525): record_claim
+- Scotland #3 Andy Robertson (Q15915040): record_claim
+- Scotland #9 Lyndon Dykes (Q26405109): record_claim
+- Scotland #10 Ché Adams (Q18683792): record_claim
+- Scotland #15 John Souttar (Q3238952): record_claim
+- Scotland #17 Ben Gannon-Doak (Q110739094): record_claim
+- Scotland #19 Lewis Ferguson (Q47467341): record_claim
+- Scotland #21 Craig Gordon (Q177331): record_claim
+- Senegal #1 Yehvann Diouf (Q64010489): record_claim
+- Senegal #5 Idrissa Gueye (Q46679): record_claim
+- Senegal #10 Sadio Mané (Q209942): record_claim
+- Senegal #12 Cherif Ndiaye (Q28811942): record_claim
+- Senegal #16 Édouard Mendy (Q27736107): record_claim
+- Senegal #18 Ismaïla Sarr (Q26924482): record_claim
+- Senegal #19 Moussa Niakhaté (Q18637804): record_claim
+- Senegal #20 Ibrahim Mbaye (Q129088593): record_claim
+- South Africa #12 Thapelo Maseko (Q124173111): record_claim
+- South Africa #13 Sphephelo Sithole (Q104530871): record_claim
+- South Africa #15 Iqraam Rayners (Q100565190): record_claim
+- South Africa #23 Jayden Adams (Q105520386): record_claim
+- South Korea #4 Kim Min-jae (Q28699707): record_claim
+- South Korea #6 Hwang In-beom (Q19603924): no_facts
+- South Korea #7 Son Heung-min (Q439722): record_claim
+- South Korea #10 Lee Jae-sung (Q16234741): record_claim
+- South Korea #18 Oh Hyeon-gyu (Q63344470): record_claim
+- South Korea #19 Lee Kang-in (Q16174734): record_claim
+- South Korea #20 Yang Hyun-jun (Q113127167): record_claim
+- South Korea #24 Kim Jin-gyu (Q21916759): record_claim
+- Spain #11 Yéremy Pino (Q100735281): record_claim
+- Spain #15 Álex Baena (Q97404267): record_claim
+- Spain #16 Rodri (Q20994118): record_claim
+- Spain #19 Lamine Yamal (Q113704154): record_claim
+- Spain #21 Mikel Oyarzabal (Q21195147): record_claim
+- Sweden #7 Lucas Bergvall (Q115371638): record_claim
+- Sweden #9 Alexander Isak (Q23759917): record_claim
+- Sweden #17 Viktor Gyökeres (Q47075606): record_claim
+- Sweden #25 Gustaf Nilsson (Q18011169): record_claim
+- Switzerland #3 Silvan Widmer (Q114386): record_claim
+- Switzerland #7 Breel Embolo (Q15956282): record_claim
+- Switzerland #10 Granit Xhaka (Q514427): record_claim
+- Switzerland #16 Christian Fassnacht (Q27306208): record_claim
+- Tunisia #18 Rayan Elloumi (Q134932034): record_claim
+- Turkey #3 Merih Demiral (Q29047921): record_claim
+- Turkey #8 Αrda Güler (Q108159340): record_claim
+- Turkey #11 Kenan Yıldız (Q113184832): record_claim
+- Turkey #12 Altay Bayındır (Q57415806): record_claim
+- Turkey #15 Ozan Kabak (Q53280628): record_claim
+- Turkey #16 İsmail Yüksek (Q97320541): record_claim
+- Turkey #26 Can Uzun (Q118799181): record_claim
+- United States #4 Tyler Adams (Q19871581): record_claim
+- United States #7 Giovanni Reyna (Q75019636): record_claim
+- United States #8 Weston McKennie (Q29998966): record_claim
+- United States #9 Ricardo Pepi (Q62597239): record_claim
+- United States #10 Christian Pulisic (Q22279773): record_claim
+- United States #19 Haji Wright (Q19787021): record_claim
+- United States #25 Chris Brady (Q98594864): record_claim
+- Uruguay #5 Manuel Ugarte (Q27960175): record_claim
+- Uruguay #9 Darwin Núñez (Q46372260): record_claim
+- Uruguay #10 Giorgian de Arrascaeta (Q13578003): record_claim
+- Uruguay #20 Maximiliano Araújo (Q58011167): record_claim
+- Uzbekistan #14 Eldor Shomurodov (Q20641483): record_claim
+- Uzbekistan #21 Igor Sergeev (Q10549264): record_claim
+- Uzbekistan #22 Abbosbek Fayzullaev (Q117280421): record_claim

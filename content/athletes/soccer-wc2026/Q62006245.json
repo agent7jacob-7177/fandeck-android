@@ -1,0 +1,97 @@
+{
+  "id": "Q62006245",
+  "name": "Jiovany Ramos",
+  "sport": "soccer",
+  "reviewed": false,
+  "description": "Panamanian footballer",
+  "birth_date": "1997-01-26",
+  "birth_place": "Panama City",
+  "countries": [
+    "Panama"
+  ],
+  "positions": [
+    "defender"
+  ],
+  "intro": {
+    "text": "Jiovany Javier Ramos Díaz is a Panamanian footballer who plays as a centre-back for Venezuelan Primera División side Puerto Cabello, on loan from CAI, and the Panama national team.",
+    "source_url": "https://en.wikipedia.org/wiki/Jiovany_Ramos",
+    "licence": "CC BY-SA 4.0"
+  },
+  "photo": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/49/Jiovany_Ramos_England_v_Panama_27_June_26-017.jpg/960px-Jiovany_Ramos_England_v_Panama_27_June_26-017.jpg",
+    "page_url": "https://commons.wikimedia.org/wiki/File:Jiovany_Ramos_England_v_Panama_27_June_26-017.jpg",
+    "credit": "Bryan Berlin",
+    "licence": "CC BY-SA 4.0",
+    "licence_url": "https://creativecommons.org/licenses/by-sa/4.0"
+  },
+  "teams": [
+    {
+      "team_id": "Q2060037",
+      "team_name": "San Francisco F.C.",
+      "kind": "club",
+      "loan": false,
+      "stats": {}
+    }
+  ],
+  "awards": [],
+  "facts": [
+    {
+      "text": "Ramos was a runner-up in the 2024–25 CONCACAF Nations League with Panama.",
+      "source_url": "https://en.wikipedia.org/wiki/Jiovany_Ramos"
+    }
+  ],
+  "events": [
+    {
+      "date": "2020-02-26",
+      "kind": "debut",
+      "text": "Ramos made his debut for the Panama national team in a 0–0 friendly tie with Nicaragua.",
+      "source_url": "https://en.wikipedia.org/wiki/Jiovany_Ramos"
+    }
+  ],
+  "links": {
+    "wikipedia": "https://en.wikipedia.org/wiki/Jiovany_Ramos"
+  },
+  "sources": [
+    "https://www.wikidata.org/wiki/Q62006245",
+    "https://en.wikipedia.org/wiki/Jiovany_Ramos",
+    "https://commons.wikimedia.org/wiki/File:Jiovany_Ramos_England_v_Panama_27_June_26-017.jpg"
+  ],
+  "review": {
+    "status": "checked",
+    "flags": [
+      "no_club_stats",
+      "fewer_than_3_facts",
+      "club_not_in_teams",
+      "no_national_spell"
+    ],
+    "evidence": [
+      {
+        "type": "fact",
+        "text": "Jiovany Javier Ramos Díaz was born on 26 January 1997.",
+        "quote": "Jiovany Javier Ramos Díaz (born 26 January 1997)",
+        "rejected": true,
+        "reason": "check: only repeats the birth date"
+      },
+      {
+        "type": "fact",
+        "text": "He plays as a centre-back for the Panamanian national team.",
+        "quote": "is a Panamanian footballer who plays as a centre-back for ... the Panama national team",
+        "rejected": true
+      },
+      {
+        "type": "fact",
+        "text": "Ramos was a runner-up in the 2024–25 CONCACAF Nations League with Panama.",
+        "quote": "CONCACAF Nations League runner-up: 2024–25"
+      },
+      {
+        "type": "event",
+        "text": "Ramos made his debut for the Panama national team in a 0–0 friendly tie with Nicaragua.",
+        "quote": "Ramos made his debut for the Panama national team in a 0–0 friendly tie with Nicaragua on 26 February 2020."
+      }
+    ],
+    "drafted_by": "qwen3.6-35b-a3b (agent7)",
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
+  },
+  "team": "Panama",
+  "squad_number": 13
+}

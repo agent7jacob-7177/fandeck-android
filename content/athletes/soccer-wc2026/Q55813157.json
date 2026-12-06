@@ -1,0 +1,137 @@
+{
+  "id": "Q55813157",
+  "name": "Michael Svoboda",
+  "sport": "soccer",
+  "reviewed": false,
+  "description": "Austrian association football player (1998-)",
+  "birth_date": "1998-10-15",
+  "birth_place": "Vienna",
+  "countries": [
+    "Austria"
+  ],
+  "positions": [
+    "defender"
+  ],
+  "height_cm": 195,
+  "intro": {
+    "text": "Michael Svoboda is an Austrian professional footballer who plays as a centre-back for Premier League club Brighton & Hove Albion and the Austria national team.",
+    "source_url": "https://en.wikipedia.org/wiki/Michael_Svoboda",
+    "licence": "CC BY-SA 4.0"
+  },
+  "photo": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/35/FC_RB_Salzburg_gegen_WSG_Swarowski_Tirol_%287._Dezember_2019%29_62_%28Michael_Svoboda%29.jpg/960px-FC_RB_Salzburg_gegen_WSG_Swarowski_Tirol_%287._Dezember_2019%29_62_%28Michael_Svoboda%29.jpg",
+    "page_url": "https://commons.wikimedia.org/wiki/File:FC_RB_Salzburg_gegen_WSG_Swarowski_Tirol_(7._Dezember_2019)_62_(Michael_Svoboda).jpg",
+    "credit": "Werner100359",
+    "licence": "CC BY-SA 4.0",
+    "licence_url": "https://creativecommons.org/licenses/by-sa/4.0"
+  },
+  "teams": [
+    {
+      "team_id": "Q873577",
+      "team_name": "SV Schwechat",
+      "kind": "club",
+      "loan": false,
+      "stats": {}
+    }
+  ],
+  "awards": [],
+  "facts": [
+    {
+      "text": "Svoboda won the 2. Liga title with WSG Tirol during the 2018–19 season.",
+      "source_url": "https://en.wikipedia.org/wiki/Michael_Svoboda"
+    },
+    {
+      "text": "Svoboda joined Brighton & Hove Albion on a four-year contract in 2026.",
+      "source_url": "https://en.wikipedia.org/wiki/Michael_Svoboda"
+    }
+  ],
+  "events": [
+    {
+      "date": "2024-10-10",
+      "kind": "debut",
+      "text": "Svoboda made his debut for the Austria national team against Kazakhstan.",
+      "source_url": "https://en.wikipedia.org/wiki/Michael_Svoboda"
+    },
+    {
+      "date": "2026-05-18",
+      "kind": "milestone",
+      "text": "Svoboda was selected for Austria's squad for the 2026 FIFA World Cup.",
+      "source_url": "https://en.wikipedia.org/wiki/Michael_Svoboda"
+    }
+  ],
+  "links": {
+    "wikipedia": "https://en.wikipedia.org/wiki/Michael_Svoboda",
+    "instagram": "michaelsvoboda30"
+  },
+  "sources": [
+    "https://www.wikidata.org/wiki/Q55813157",
+    "https://en.wikipedia.org/wiki/Michael_Svoboda",
+    "https://commons.wikimedia.org/wiki/File:FC_RB_Salzburg_gegen_WSG_Swarowski_Tirol_(7._Dezember_2019)_62_(Michael_Svoboda).jpg"
+  ],
+  "review": {
+    "status": "checked",
+    "flags": [
+      "no_club_stats",
+      "fewer_than_3_facts",
+      "club_not_in_teams",
+      "no_national_spell"
+    ],
+    "evidence": [
+      {
+        "type": "fact",
+        "text": "Michael Svoboda is an Austrian professional footballer who plays as a centre-back.",
+        "quote": "Michael Svoboda (born 15 October 1998) is an Austrian professional footballer who plays as a centre-back",
+        "rejected": true,
+        "reason": "check: present-tense club or role claim"
+      },
+      {
+        "type": "fact",
+        "text": "Svoboda won the 2. Liga title with WSG Tirol during the 2018–19 season.",
+        "quote": "WSG Tirol 2. Liga: 2018–19"
+      },
+      {
+        "type": "fact",
+        "text": "Svoboda won the Serie B Promotion play-offs with Venezia in the 2023–24 season.",
+        "quote": "Venezia Serie B Promotion play-offs: 2023–24",
+        "rejected": true
+      },
+      {
+        "type": "fact",
+        "text": "Svoboda joined Brighton & Hove Albion on a four-year contract in 2026.",
+        "quote": "On 2 July 2026, Svoboda joined English Premier League side Brighton & Hove Albion on a four-year contract"
+      },
+      {
+        "type": "event",
+        "text": "Svoboda joined FC Stadlau.",
+        "quote": "before joining FC Stadlau in 2016",
+        "rejected": true
+      },
+      {
+        "type": "event",
+        "text": "Svoboda joined WSG Tirol.",
+        "quote": "On 23 May 2018, Svoboda joined 2. Liga side WSG Tirol",
+        "rejected": true
+      },
+      {
+        "type": "event",
+        "text": "Svoboda signed a three-year contract with Venezia.",
+        "quote": "On 20 August 2020, Svoboda signed a three-year contract with Serie B club Venezia",
+        "rejected": true
+      },
+      {
+        "type": "event",
+        "text": "Svoboda made his debut for the Austria national team against Kazakhstan.",
+        "quote": "Svoboda made his debut for the Austria national team on 10 October 2024 in a UEFA Nations League game against Kazakhstan"
+      },
+      {
+        "type": "event",
+        "text": "Svoboda was selected for Austria's squad for the 2026 FIFA World Cup.",
+        "quote": "On 18 May 2026, Svoboda was selected in Ralf Rangnick’s 26-man squad for the 2026 FIFA World Cup"
+      }
+    ],
+    "drafted_by": "qwen3.6-35b-a3b (agent07)",
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
+  },
+  "team": "Austria",
+  "squad_number": 25
+}

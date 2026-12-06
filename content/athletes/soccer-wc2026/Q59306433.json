@@ -1,0 +1,146 @@
+{
+  "id": "Q59306433",
+  "name": "Hicham Boudaoui",
+  "sport": "soccer",
+  "reviewed": false,
+  "description": "Algerian footballer",
+  "birth_date": "1999-09-23",
+  "birth_place": "Béchar",
+  "countries": [
+    "Algeria"
+  ],
+  "positions": [
+    "midfielder"
+  ],
+  "height_cm": 175,
+  "intro": {
+    "text": "Hicham Boudaoui is an Algerian professional footballer who plays as a midfielder for Ligue 1 club Nice and the Algeria national team.",
+    "source_url": "https://en.wikipedia.org/wiki/Hicham_Boudaoui",
+    "licence": "CC BY-SA 4.0"
+  },
+  "photo": {
+    "url": "https://upload.wikimedia.org/wikipedia/commons/b/b9/Boudaoui_asse_ogcn_2425.png",
+    "page_url": "https://commons.wikimedia.org/wiki/File:Boudaoui_asse_ogcn_2425.png",
+    "credit": "Paté kroute",
+    "licence": "CC0",
+    "licence_url": "http://creativecommons.org/publicdomain/zero/1.0/deed.en"
+  },
+  "teams": [
+    {
+      "team_id": "Q428782",
+      "team_name": "Paradou AC",
+      "kind": "club",
+      "loan": false,
+      "stats": {}
+    }
+  ],
+  "awards": [],
+  "facts": [],
+  "events": [
+    {
+      "date": "2018-01-06",
+      "kind": "debut",
+      "text": "Boudaoui made his professional debut for Paradou AC against USM Alger.",
+      "source_url": "https://en.wikipedia.org/wiki/Hicham_Boudaoui"
+    },
+    {
+      "date": "2018-12-27",
+      "kind": "debut",
+      "text": "He made his debut for the Algeria national team in a friendly against Qatar.",
+      "source_url": "https://en.wikipedia.org/wiki/Hicham_Boudaoui"
+    },
+    {
+      "date": "2019",
+      "kind": "milestone",
+      "text": "He joined the Ligue 1 side Nice.",
+      "source_url": "https://en.wikipedia.org/wiki/Hicham_Boudaoui"
+    },
+    {
+      "date": "2019",
+      "kind": "milestone",
+      "text": "He was named in Algeria's squad for the Africa Cup of Nations in Egypt.",
+      "source_url": "https://en.wikipedia.org/wiki/Hicham_Boudaoui"
+    },
+    {
+      "date": "2023-12",
+      "kind": "milestone",
+      "text": "He was named in Algeria's squad for the 2023 Africa Cup of Nations.",
+      "source_url": "https://en.wikipedia.org/wiki/Hicham_Boudaoui"
+    }
+  ],
+  "links": {
+    "wikipedia": "https://en.wikipedia.org/wiki/Hicham_Boudaoui",
+    "instagram": "hicham_boudaoui"
+  },
+  "sources": [
+    "https://www.wikidata.org/wiki/Q59306433",
+    "https://en.wikipedia.org/wiki/Hicham_Boudaoui",
+    "https://commons.wikimedia.org/wiki/File:Boudaoui_asse_ogcn_2425.png"
+  ],
+  "review": {
+    "status": "checked",
+    "flags": [
+      "no_club_stats",
+      "fewer_than_3_facts",
+      "club_not_in_teams",
+      "no_national_spell"
+    ],
+    "evidence": [
+      {
+        "type": "fact",
+        "text": "Hicham Boudaoui was born on 23 September 1999.",
+        "quote": "born 23 September 1999",
+        "rejected": true,
+        "reason": "check: only repeats the birth date"
+      },
+      {
+        "type": "fact",
+        "text": "He plays as a midfielder for Nice and the Algeria national team.",
+        "quote": "plays as a midfielder for Ligue 1 club Nice and the Algeria national team",
+        "rejected": true,
+        "reason": "check: present-tense club or role claim"
+      },
+      {
+        "type": "fact",
+        "text": "Boudaoui won the Africa Cup of Nations with Algeria in 2019.",
+        "quote": "Africa Cup of Nations: 2019",
+        "rejected": true
+      },
+      {
+        "type": "fact",
+        "text": "He was named Nice Young Player of the Season for the 2019–20 campaign.",
+        "quote": "Nice Young Player of the Season: 2019–20",
+        "rejected": true
+      },
+      {
+        "type": "event",
+        "text": "Boudaoui made his professional debut for Paradou AC against USM Alger.",
+        "quote": "On 6 January 2018, Boudaoui made his professional debut for Paradou AC, coming as a second-half substitute in a league match against USM Alger."
+      },
+      {
+        "type": "event",
+        "text": "He made his debut for the Algeria national team in a friendly against Qatar.",
+        "quote": "Boudaoui made his debut for the Algeria national team on 27 December 2018 in a friendly against Qatar, as a starter."
+      },
+      {
+        "type": "event",
+        "text": "He joined the Ligue 1 side Nice.",
+        "quote": "In September 2019, he joined Ligue 1 side Nice."
+      },
+      {
+        "type": "event",
+        "text": "He was named in Algeria's squad for the Africa Cup of Nations in Egypt.",
+        "quote": "He was named in Algeria's national team squad for the 2019 Africa Cup of Nations in Egypt."
+      },
+      {
+        "type": "event",
+        "text": "He was named in Algeria's squad for the 2023 Africa Cup of Nations.",
+        "quote": "In December 2023, he was named in Algeria's squad for the 2023 Africa Cup of Nations."
+      }
+    ],
+    "drafted_by": "qwen3.6-35b-a3b (agent07)",
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
+  },
+  "team": "Algeria",
+  "squad_number": 14
+}

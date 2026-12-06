@@ -1,0 +1,133 @@
+{
+  "id": "Q18705249",
+  "name": "Mohamed Hany",
+  "sport": "soccer",
+  "reviewed": false,
+  "description": "Egyptian association football player",
+  "birth_date": "1996-01-25",
+  "birth_place": "Cairo",
+  "countries": [
+    "Egypt"
+  ],
+  "positions": [
+    "full-back"
+  ],
+  "height_cm": 175,
+  "intro": {
+    "text": "Mohamed Hany Gamal El-Demerdash is an Egyptian professional footballer who plays as a right-back for Egyptian Premier League club Al Ahly and the Egypt national team.",
+    "source_url": "https://en.wikipedia.org/wiki/Mohamed_Hany",
+    "licence": "CC BY-SA 4.0"
+  },
+  "photo": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f1/Mohamed_Hany_%28cropped%29.jpg/960px-Mohamed_Hany_%28cropped%29.jpg",
+    "page_url": "https://commons.wikimedia.org/wiki/File:Mohamed_Hany_(cropped).jpg",
+    "credit": "Bryan Berlin",
+    "licence": "CC BY-SA 4.0",
+    "licence_url": "https://creativecommons.org/licenses/by-sa/4.0"
+  },
+  "teams": [
+    {
+      "team_id": "Q223566",
+      "team_name": "Al Ahly SC",
+      "kind": "club",
+      "start": "2014",
+      "loan": false,
+      "stats": {
+        "appearances": 235,
+        "goals": 5
+      }
+    },
+    {
+      "team_id": "Q28089",
+      "team_name": "Egypt men's national football team",
+      "kind": "national",
+      "start": "2014",
+      "loan": false,
+      "stats": {
+        "appearances": 47,
+        "goals": 0
+      }
+    }
+  ],
+  "awards": [],
+  "facts": [
+    {
+      "text": "Hany has won four CAF Champions League titles with Al Ahly.",
+      "source_url": "https://en.wikipedia.org/wiki/Mohamed_Hany"
+    },
+    {
+      "text": "He is the first player in World Cup history to score two own goals.",
+      "source_url": "https://en.wikipedia.org/wiki/Mohamed_Hany"
+    }
+  ],
+  "events": [
+    {
+      "date": "2025-12-02",
+      "kind": "other",
+      "text": "Hany was called up to the Egypt squad for the 2025 Africa Cup of Nations.",
+      "source_url": "https://en.wikipedia.org/wiki/Mohamed_Hany"
+    }
+  ],
+  "links": {
+    "wikipedia": "https://en.wikipedia.org/wiki/Mohamed_Hany"
+  },
+  "sources": [
+    "https://www.wikidata.org/wiki/Q18705249",
+    "https://en.wikipedia.org/wiki/Mohamed_Hany",
+    "https://commons.wikimedia.org/wiki/File:Mohamed_Hany_(cropped).jpg"
+  ],
+  "review": {
+    "status": "checked",
+    "flags": [
+      "fewer_than_3_facts",
+      "record_claim"
+    ],
+    "evidence": [
+      {
+        "type": "fact",
+        "text": "Mohamed Hany was born on 2 February 1996.",
+        "quote": "Mohamed Hany Gamal El-Demerdash (born 2 February 1996)",
+        "rejected": true,
+        "reason": "check: only repeats the birth date"
+      },
+      {
+        "type": "fact",
+        "text": "He plays as a right-back for Al Ahly and the Egypt national team.",
+        "quote": "plays as a right-back for Egyptian Premier League club Al Ahly and the Egypt national team",
+        "rejected": true,
+        "reason": "check: present-tense club or role claim"
+      },
+      {
+        "type": "fact",
+        "text": "Hany has won four CAF Champions League titles with Al Ahly.",
+        "quote": "With Al Ahly, Hany has won four CAF Champions League titles"
+      },
+      {
+        "type": "fact",
+        "text": "He is the first player in World Cup history to score two own goals.",
+        "quote": "becoming the first player in World Cup history to score two own goals"
+      },
+      {
+        "type": "event",
+        "text": "Hany was called up to the Egypt squad for the 2025 Africa Cup of Nations.",
+        "quote": "On 2 December 2025, Hany was called up to the Egypt squad for the 2025 Africa Cup of Nations."
+      },
+      {
+        "type": "event",
+        "text": "Hany was named in the 26-man squad for the 2026 FIFA World Cup.",
+        "quote": "He was named in the 26-man squad for the 2026 FIFA World Cup.",
+        "rejected": true
+      },
+      {
+        "type": "event",
+        "text": "Hany scored two own goals in the 2026 FIFA World Cup, becoming the first player in history to do so.",
+        "quote": "On June 15, 2026, Hany scored an own goal in their opening match against Belgium in the 2026 FIFA World Cup, leveling the match at 1–1. He then scored another own goal in Egypt against Australia match in Round of 32, becoming the first player in World Cup history to score two own goals.",
+        "rejected": true
+      }
+    ],
+    "drafted_by": "qwen3.6-35b-a3b (agent7)",
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
+  },
+  "team": "Egypt",
+  "squad_number": 3
+}

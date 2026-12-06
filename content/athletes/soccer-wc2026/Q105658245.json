@@ -1,0 +1,144 @@
+{
+  "id": "Q105658245",
+  "name": "Jehad Thakri",
+  "sport": "soccer",
+  "reviewed": false,
+  "description": "Saudi footballer",
+  "birth_date": "2001-07-21",
+  "birth_place": "Khobar",
+  "countries": [
+    "Saudi Arabia"
+  ],
+  "positions": [
+    "centre-back"
+  ],
+  "height_cm": 183,
+  "intro": {
+    "text": "Jehad Abdullatif Ahmed Thakri is a Saudi Arabian footballer who plays as a defender for Al-Qadsiah and the Saudi Arabia national team.",
+    "source_url": "https://en.wikipedia.org/wiki/Jehad_Thakri",
+    "licence": "CC BY-SA 4.0"
+  },
+  "teams": [
+    {
+      "team_id": "Q286191",
+      "team_name": "Al Qadsiah FC",
+      "kind": "club",
+      "start": "2021-07",
+      "loan": false,
+      "stats": {
+        "appearances": 70,
+        "goals": 1
+      }
+    },
+    {
+      "team_id": "Q2756148",
+      "team_name": "Saudi Arabia national under-23 football team",
+      "kind": "youth",
+      "start": "2024-04",
+      "end": "2024-04",
+      "loan": false,
+      "stats": {
+        "appearances": 1,
+        "goals": 0
+      }
+    },
+    {
+      "team_id": "Q189723",
+      "team_name": "Saudi Arabia men's national football team",
+      "kind": "national",
+      "start": "2025-03",
+      "loan": false,
+      "stats": {
+        "appearances": 4,
+        "goals": 0
+      }
+    }
+  ],
+  "awards": [],
+  "facts": [
+    {
+      "text": "Thakri started his career at the youth teams of Al-Qadsiah.",
+      "source_url": "https://en.wikipedia.org/wiki/Jehad_Thakri"
+    }
+  ],
+  "events": [
+    {
+      "date": "2020-11-05",
+      "kind": "other",
+      "text": "Thakri signed his first professional contract with Al-Qadsiah.",
+      "source_url": "https://en.wikipedia.org/wiki/Jehad_Thakri"
+    },
+    {
+      "date": "2021-02-23",
+      "kind": "debut",
+      "text": "Thakri made his first-team debut in a league match against Al-Batin.",
+      "source_url": "https://en.wikipedia.org/wiki/Jehad_Thakri"
+    },
+    {
+      "date": "2026-05-31",
+      "kind": "other",
+      "text": "Thakri was named in the 26-man squad for the 2026 FIFA World Cup.",
+      "source_url": "https://en.wikipedia.org/wiki/Jehad_Thakri"
+    }
+  ],
+  "links": {
+    "wikipedia": "https://en.wikipedia.org/wiki/Jehad_Thakri"
+  },
+  "sources": [
+    "https://www.wikidata.org/wiki/Q105658245",
+    "https://en.wikipedia.org/wiki/Jehad_Thakri"
+  ],
+  "review": {
+    "status": "checked",
+    "flags": [
+      "no_photo",
+      "fewer_than_3_facts"
+    ],
+    "evidence": [
+      {
+        "type": "fact",
+        "text": "Jehad Thakri was born on 21 July 2001.",
+        "quote": "born 21 July 2001",
+        "rejected": true,
+        "reason": "check: only repeats the birth date"
+      },
+      {
+        "type": "fact",
+        "text": "Thakri plays as a defender for Al-Qadsiah and the Saudi Arabia national team.",
+        "quote": "plays as a defender for Al-Qadsiah and the Saudi Arabia national team",
+        "rejected": true,
+        "reason": "check: present-tense club or role claim"
+      },
+      {
+        "type": "fact",
+        "text": "Thakri started his career at the youth teams of Al-Qadsiah.",
+        "quote": "Thakri started his career at the youth teams of Al-Qadsiah"
+      },
+      {
+        "type": "fact",
+        "text": "Al-Qadsiah won the First Division League in the 2023–24 season.",
+        "quote": "First Division League: 2023–24",
+        "rejected": true
+      },
+      {
+        "type": "event",
+        "text": "Thakri signed his first professional contract with Al-Qadsiah.",
+        "quote": "On 5 November 2020, Thakri signed his first professional contract with Al-Qadsiah"
+      },
+      {
+        "type": "event",
+        "text": "Thakri made his first-team debut in a league match against Al-Batin.",
+        "quote": "He made his first-team debut on 23 February 2021 in the league match against Al-Batin"
+      },
+      {
+        "type": "event",
+        "text": "Thakri was named in the 26-man squad for the 2026 FIFA World Cup.",
+        "quote": "On 31 May 2026, he was named in the 26-man squad for the 2026 FIFA World Cup"
+      }
+    ],
+    "drafted_by": "qwen3.6-35b-a3b (agent07)",
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
+  },
+  "team": "Saudi Arabia",
+  "squad_number": 25
+}

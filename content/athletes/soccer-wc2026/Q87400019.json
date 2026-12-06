@@ -1,0 +1,167 @@
+{
+  "id": "Q87400019",
+  "name": "Kai Trewin",
+  "sport": "soccer",
+  "reviewed": false,
+  "description": "Australian soccer player (born 2001)",
+  "birth_date": "2001-05-18",
+  "birth_place": "Canberra",
+  "countries": [
+    "Australia"
+  ],
+  "positions": [
+    "midfielder"
+  ],
+  "height_cm": 178,
+  "intro": {
+    "text": "Kai Clifton Trewin is an Australian professional soccer player who plays as a central defender for Major League Soccer club New York City FC and the Australia national team.",
+    "source_url": "https://en.wikipedia.org/wiki/Kai_Trewin",
+    "licence": "CC BY-SA 4.0"
+  },
+  "photo": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5a/Kai_Trewin_Australia_v_USA_19_June_2026-83.jpg/960px-Kai_Trewin_Australia_v_USA_19_June_2026-83.jpg",
+    "page_url": "https://commons.wikimedia.org/wiki/File:Kai_Trewin_Australia_v_USA_19_June_2026-83.jpg",
+    "credit": "Bryan Berlin",
+    "licence": "CC BY-SA 4.0",
+    "licence_url": "https://creativecommons.org/licenses/by-sa/4.0"
+  },
+  "teams": [
+    {
+      "team_id": "Q839997",
+      "team_name": "Brisbane Roar FC",
+      "kind": "club",
+      "start": "2020",
+      "end": "2024",
+      "loan": false,
+      "stats": {
+        "appearances": 103,
+        "goals": 1
+      }
+    },
+    {
+      "team_id": "Q748725",
+      "team_name": "Melbourne City FC",
+      "kind": "club",
+      "start": "2024",
+      "end": "2026",
+      "loan": false,
+      "stats": {
+        "appearances": 37,
+        "goals": 3
+      }
+    },
+    {
+      "team_id": "Q268208",
+      "team_name": "Australia men's national soccer team",
+      "kind": "national",
+      "start": "2025",
+      "loan": false,
+      "stats": {}
+    },
+    {
+      "team_id": "Q13361030",
+      "team_name": "New York City FC",
+      "kind": "club",
+      "start": "2026",
+      "loan": false,
+      "stats": {}
+    }
+  ],
+  "awards": [],
+  "facts": [],
+  "events": [
+    {
+      "date": "2020-03-06",
+      "kind": "debut",
+      "text": "Trewin made his professional debut for Brisbane Roar against Western Sydney Wanderers.",
+      "source_url": "https://en.wikipedia.org/wiki/Kai_Trewin"
+    },
+    {
+      "date": "2026-05-31",
+      "kind": "milestone",
+      "text": "Trewin was selected in the Australia senior national team's squad for the 2026 FIFA World Cup.",
+      "source_url": "https://en.wikipedia.org/wiki/Kai_Trewin"
+    }
+  ],
+  "links": {
+    "wikipedia": "https://en.wikipedia.org/wiki/Kai_Trewin"
+  },
+  "sources": [
+    "https://www.wikidata.org/wiki/Q87400019",
+    "https://en.wikipedia.org/wiki/Kai_Trewin",
+    "https://commons.wikimedia.org/wiki/File:Kai_Trewin_Australia_v_USA_19_June_2026-83.jpg"
+  ],
+  "review": {
+    "status": "checked",
+    "flags": [
+      "fewer_than_3_facts",
+      "position_differs_from_list"
+    ],
+    "evidence": [
+      {
+        "type": "fact",
+        "text": "Kai Trewin was born on 18 May 2001.",
+        "quote": "Kai Clifton Trewin (; born 18 May 2001)",
+        "rejected": true,
+        "reason": "check: only repeats the birth date"
+      },
+      {
+        "type": "fact",
+        "text": "Trewin plays as a central defender.",
+        "quote": "plays as a central defender",
+        "rejected": true,
+        "reason": "check: present-tense club or role claim"
+      },
+      {
+        "type": "fact",
+        "text": "Trewin won the A-League title with Melbourne City in the 2024–25 season.",
+        "quote": "A-League: 2024–25",
+        "rejected": true
+      },
+      {
+        "type": "fact",
+        "text": "Trewin won the Y-League with Brisbane Roar in the 2018–19 season.",
+        "quote": "Y-League: 2018–19",
+        "rejected": true
+      },
+      {
+        "type": "fact",
+        "text": "Trewin was selected for the Australia senior national team's 26-man squad for the 2026 FIFA World Cup.",
+        "quote": "Trewin was selected in Australia senior national team's 26-man squad for the 2026 FIFA World Cup.",
+        "rejected": true
+      },
+      {
+        "type": "event",
+        "text": "Trewin made his professional debut for Brisbane Roar against Western Sydney Wanderers.",
+        "quote": "On 6 March 2020, Trewin made his professional debut for Brisbane Roar in a league match against Western Sydney Wanderers"
+      },
+      {
+        "type": "event",
+        "text": "Trewin joined Melbourne City on a permanent deal.",
+        "quote": "On 17 May 2024, it was announced that Trewin would join fellow A-League Men club Melbourne City on a permanent deal on 1 July",
+        "rejected": true
+      },
+      {
+        "type": "event",
+        "text": "New York City FC acquired Trewin from Melbourne City FC.",
+        "quote": "On 28 January 2026, New York City FC announced that Trewin had been acquired from fellow City Football Group club Melbourne City FC",
+        "rejected": true
+      },
+      {
+        "type": "event",
+        "text": "Trewin was selected in the Australia senior national team's squad for the 2026 FIFA World Cup.",
+        "quote": "On 31 May 2026, Trewin was selected in Australia senior national team's 26-man squad for the 2026 FIFA World Cup."
+      },
+      {
+        "type": "event",
+        "text": "Trewin won the AFF U-19 Youth Championship with Australia U20.",
+        "quote": "AFF U-19 Youth Championship: 2019",
+        "rejected": true
+      }
+    ],
+    "drafted_by": "qwen3.6-35b-a3b (agent07)",
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
+  },
+  "team": "Australia",
+  "squad_number": 15
+}

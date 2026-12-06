@@ -1,0 +1,160 @@
+{
+  "id": "Q108800542",
+  "name": "Livano Comenencia",
+  "sport": "soccer",
+  "reviewed": false,
+  "description": "Curaçaoan footballer",
+  "birth_date": "2004-02-03",
+  "birth_place": "Breda",
+  "countries": [
+    "Curaçao"
+  ],
+  "positions": [
+    "midfielder"
+  ],
+  "height_cm": 191,
+  "intro": {
+    "text": "Livano Shyron Liomar Comenencia is a professional footballer who plays as a right-back for Swiss Super League club Zürich. Born in the Netherlands, he plays for the Curaçao national team.",
+    "source_url": "https://en.wikipedia.org/wiki/Livano_Comenencia",
+    "licence": "CC BY-SA 4.0"
+  },
+  "teams": [
+    {
+      "team_id": "Q13534332",
+      "team_name": "Jong PSV",
+      "kind": "club",
+      "start": "2021",
+      "end": "2023",
+      "loan": false,
+      "stats": {}
+    },
+    {
+      "team_id": "Q56025745",
+      "team_name": "Juventus F.C. Next Gen",
+      "kind": "club",
+      "start": "2023",
+      "loan": false,
+      "stats": {}
+    },
+    {
+      "team_id": "Q729640",
+      "team_name": "Curaçao men's national football team",
+      "kind": "national",
+      "start": "2024-10-11",
+      "loan": false,
+      "stats": {
+        "appearances": 19,
+        "goals": 2
+      }
+    }
+  ],
+  "awards": [],
+  "facts": [
+    {
+      "text": "Comenencia joined the youth academy of PSV in 2012.",
+      "source_url": "https://en.wikipedia.org/wiki/Livano_Comenencia"
+    },
+    {
+      "text": "He signed a professional contract with PSV on 13 February 2022.",
+      "source_url": "https://en.wikipedia.org/wiki/Livano_Comenencia"
+    },
+    {
+      "text": "Comenencia signed a four-season contract with Zürich on 6 August 2025.",
+      "source_url": "https://en.wikipedia.org/wiki/Livano_Comenencia"
+    }
+  ],
+  "events": [
+    {
+      "date": "2021",
+      "kind": "other",
+      "text": "Comenencia was included in The Guardian's yearly list of the 60 best talents born in 2004.",
+      "source_url": "https://en.wikipedia.org/wiki/Livano_Comenencia"
+    },
+    {
+      "date": "2026-06-14",
+      "kind": "milestone",
+      "text": "Comenencia scored Curaçao's first World Cup goal against Germany.",
+      "source_url": "https://en.wikipedia.org/wiki/Livano_Comenencia"
+    }
+  ],
+  "links": {
+    "wikipedia": "https://en.wikipedia.org/wiki/Livano_Comenencia"
+  },
+  "sources": [
+    "https://www.wikidata.org/wiki/Q108800542",
+    "https://en.wikipedia.org/wiki/Livano_Comenencia"
+  ],
+  "review": {
+    "status": "checked",
+    "flags": [
+      "no_photo",
+      "no_club_stats",
+      "club_not_in_teams"
+    ],
+    "evidence": [
+      {
+        "type": "fact",
+        "text": "Livano Comenencia was born on 3 February 2004.",
+        "quote": "Livano Shyron Liomar Comenencia (born 3 February 2004)",
+        "rejected": true,
+        "reason": "check: only repeats the birth date"
+      },
+      {
+        "type": "fact",
+        "text": "Comenencia joined the youth academy of PSV in 2012.",
+        "quote": "Comenencia joined the youth academy of PSV in 2012"
+      },
+      {
+        "type": "fact",
+        "text": "He signed a professional contract with PSV on 13 February 2022.",
+        "quote": "On 13 February 2022, he signed a professional contract with PSV until 2025."
+      },
+      {
+        "type": "fact",
+        "text": "Comenencia signed a four-season contract with Zürich on 6 August 2025.",
+        "quote": "On 6 August 2025, Comenencia signed a four-season contract with Swiss Super League club Zürich in Switzerland."
+      },
+      {
+        "type": "fact",
+        "text": "Comenencia scored Curaçao's first and only World Cup goal against Germany.",
+        "quote": "Comenencia scored Curaçao's first and only World Cup goal when he equalized at 1–1",
+        "rejected": true
+      },
+      {
+        "type": "event",
+        "text": "Comenencia was included in The Guardian's yearly list of the 60 best talents born in 2004.",
+        "quote": "In 2021, he was included in The Guardian's yearly list of the 60 best talents born in 2004 in world football."
+      },
+      {
+        "type": "event",
+        "text": "Comenencia signed a professional contract with PSV.",
+        "quote": "On 13 February 2022, he signed a professional contract with PSV until 2025.",
+        "rejected": true,
+        "reason": "check: same quote as a kept fact"
+      },
+      {
+        "type": "event",
+        "text": "Comenencia joined Juventus Next Gen for an undisclosed fee.",
+        "quote": "On 31 August 2023, Comenencia joined Italian side Juventus Next Gen, the reserve team of Juventus, for an undisclosed fee",
+        "rejected": true,
+        "reason": "check: transfer that repeats a team spell"
+      },
+      {
+        "type": "event",
+        "text": "Comenencia signed a contract with Zürich.",
+        "quote": "On 6 August 2025, Comenencia signed a four-season contract with Swiss Super League club Zürich in Switzerland.",
+        "rejected": true,
+        "reason": "check: same quote as a kept fact"
+      },
+      {
+        "type": "event",
+        "text": "Comenencia scored Curaçao's first World Cup goal against Germany.",
+        "quote": "On 14 June 2026, in Curaçao's opening match against Germany, Comenencia scored Curaçao's first and only World Cup goal when he equalized at 1–1"
+      }
+    ],
+    "drafted_by": "qwen3.6-35b-a3b (agent7)",
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
+  },
+  "team": "Curaçao",
+  "squad_number": 8
+}

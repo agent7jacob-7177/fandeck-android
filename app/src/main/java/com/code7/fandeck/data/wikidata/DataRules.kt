@@ -51,6 +51,15 @@ internal object DataRules {
                     "center forward" to "centre-forward",
                     "centre forward" to "centre-forward",
                     "center-forward" to "centre-forward",
+                    "left winger" to "winger",
+                    "right winger" to "winger",
+                    "inverted winger" to "winger",
+                    "left-back" to "full-back",
+                    "right-back" to "full-back",
+                    "left back" to "full-back",
+                    "right back" to "full-back",
+                    "attacker" to "forward",
+                    "stopper" to "centre-back",
                 ),
         )
 

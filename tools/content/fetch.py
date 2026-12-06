@@ -19,7 +19,7 @@ from concurrent.futures import ThreadPoolExecutor, as_completed
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from wikidata_map import credit_from_artist  # noqa: E402
+from wikidata_map import THUMB_URL, THUMB_WIDTH, credit_from_artist  # noqa: E402
 
 # ---------------------------------------------------------------------------
 # Constants
@@ -478,9 +478,12 @@ def photo_from_imageinfo(info: dict | None) -> dict | None:
     licence = (meta.get("LicenseShortName", {}).get("value") or "").strip()
     credit = credit_from_artist(meta.get("Artist", {}).get("value"))
     page_url = info.get("descriptionurl")
-    url = info.get("thumburl") or info.get("url")
-    if url:
-        url = url.split("?", 1)[0]  # drop Commons' utm_* tracking parameters
+    url = (info.get("thumburl") or info.get("url") or "").split("?", 1)[0]  # drop Commons' utm_* parameters
+    thumb = THUMB_URL.match(url)
+    if thumb and int(thumb.group(2)) != THUMB_WIDTH and info.get("url"):
+        # For a file narrower than 960 px Commons may hand back a smaller standard step (500 px) instead
+        # of the original; the contract wants the 960 step or the original (DATA_FORMAT section 7).
+        url = info["url"].split("?", 1)[0]
     if not (licence and credit and page_url and url):
         return None
     if not ALLOWED_LICENCE.match(licence):
@@ -541,8 +544,11 @@ def write_athlete(athlete: dict, flags: list[str], sport: str, qid: str, athlete
 # ---------------------------------------------------------------------------
 
 
-def fetch_athlete(qid: str, sports: list[dict]) -> dict:
-    """Fetch a single athlete, map, review, write, and cache article."""
+def fetch_athlete(qid: str, sports: list[dict], out_dir: str | None = None) -> dict:
+    """Fetch a single athlete, map, review, write, and cache article.
+
+    The draft goes to content/athletes/<out_dir>/, or content/athletes/<sport>/ when out_dir is None.
+    """
     entity = fetch_entity(qid)
     refs = _referenced_ids(entity)
     labels = fetch_labels(refs)
@@ -564,7 +570,7 @@ def fetch_athlete(qid: str, sports: list[dict]) -> dict:
                 break
     athlete = map_athlete(entity, labels, sports, intro=intro, photo=photo)
     flags = _review_flags(athlete, _sport_for(entity, sports)[1])
-    write_athlete(athlete, flags, athlete["sport"], qid)
+    write_athlete(athlete, flags, out_dir or athlete["sport"], qid)
     # Cache the Wikipedia article text
     if title:
         article_text = fetch_article_text(title)
@@ -586,30 +592,71 @@ def _referenced_ids(entity: dict) -> list[str]:
     return list(seen)
 
 
-def pipeline(sport_csv: str = "soccer.csv") -> None:
-    """Draft athlete files for every row of content/lists/<sport_csv> (P2 of the featured pack)."""
+def pipeline(sport_csv: str = "soccer.csv", out_dir: str | None = None, skip_existing: bool = False) -> dict:
+    """Draft athlete files for every row of content/lists/<sport_csv> (P2 of the featured pack).
+
+    `out_dir` names the directory under content/athletes/ (an extra pack keeps its drafts apart from
+    the featured pack's, e.g. `soccer-wc2026`). `skip_existing` leaves athletes that already have a
+    draft file alone, so a re-run never overwrites drafted facts. One athlete failing (a network
+    error after the retry) is reported and does not stop the others; re-run to fetch it.
+    """
     index = json.loads((BASE / "content/v1/index.json").read_text())
     sports = index["sports"]
     with open(LISTS_DIR / sport_csv, newline="", encoding="utf-8") as f:
-        qids = [row["qid"] for row in csv.DictReader(f)]
+        qids = list(dict.fromkeys(row["qid"] for row in csv.DictReader(f)))
+
+    if skip_existing and out_dir:
+        done = {p.stem for p in (ATHLETES_DIR / out_dir).glob("*.json")}
+        skipped = [q for q in qids if q in done]
+        qids = [q for q in qids if q not in done]
+    else:
+        skipped = []
 
     entities = fetch_entities(qids)  # warms the per-QID cache in batches of 50
     fetch_labels([ref for qid in qids for ref in _referenced_ids(entities.get(qid, {}))])
 
     missing = [qid for qid in qids if qid not in entities]
     flagged = 0
+    errors: dict[str, str] = {}
     with ThreadPoolExecutor(max_workers=MAX_IN_FLIGHT) as pool:
-        futures = {pool.submit(fetch_athlete, qid, sports): qid for qid in qids if qid in entities}
+        futures = {pool.submit(fetch_athlete, qid, sports, out_dir): qid for qid in qids if qid in entities}
         for future in as_completed(futures):
-            athlete = future.result()
-            if _review_flags(athlete, _sport_for(entities[futures[future]], sports)[1]):
+            qid = futures[future]
+            try:
+                athlete = future.result()
+            except Exception as exc:  # noqa: BLE001 - reported, re-run fetches it
+                errors[qid] = f"{type(exc).__name__}: {exc}"
+                print(f"ERROR {qid}: {errors[qid]}", file=sys.stderr)
+                continue
+            if _review_flags(athlete, _sport_for(entities[qid], sports)[1]):
                 flagged += 1
 
-    print(f"Total athletes: {len(qids) - len(missing)}")
+    print(f"Total athletes: {len(qids) - len(missing) - len(errors)}")
     print(f"Flagged athletes: {flagged}")
+    if skipped:
+        print(f"Skipped (draft exists): {len(skipped)}")
     if missing:
         print("Missing on Wikidata: " + ", ".join(missing))
+    if errors:
+        print("Failed (re-run to retry): " + ", ".join(sorted(errors)))
+    return {"fetched": len(qids) - len(missing) - len(errors), "flagged": flagged,
+            "skipped": len(skipped), "missing": missing, "errors": errors}
+
+
+def main(argv: list[str] | None = None) -> None:
+    import argparse
+
+    parser = argparse.ArgumentParser(description="Fetch athlete drafts from Wikidata, Wikipedia and Commons")
+    parser.add_argument("--list", default="soccer.csv", help="CSV under content/lists/ (default soccer.csv)")
+    parser.add_argument("--out-dir", help="directory under content/athletes/ (default: the athlete's sport)")
+    parser.add_argument("--skip-existing", action="store_true",
+                        help="leave athletes with a draft file in --out-dir alone (never overwrite drafted facts)")
+    args = parser.parse_args(argv)
+    if args.skip_existing and not args.out_dir:
+        parser.error("--skip-existing needs --out-dir")
+    result = pipeline(args.list, out_dir=args.out_dir, skip_existing=args.skip_existing)
+    sys.exit(1 if result["errors"] else 0)
 
 
 if __name__ == "__main__":
-    pipeline()
+    main()

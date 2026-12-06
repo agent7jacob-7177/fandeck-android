@@ -32,7 +32,16 @@
       "libero": "sweeper",
       "center forward": "centre-forward",
       "centre forward": "centre-forward",
-      "center-forward": "centre-forward"
+      "center-forward": "centre-forward",
+      "left winger": "winger",
+      "right winger": "winger",
+      "inverted winger": "winger",
+      "left-back": "full-back",
+      "right-back": "full-back",
+      "left back": "full-back",
+      "right back": "full-back",
+      "attacker": "forward",
+      "stopper": "centre-back"
     }
   },
   "archaic": {
@@ -201,6 +210,31 @@
       "out": [
         "power forward",
         "point guard"
+      ]
+    },
+    {
+      "sport": "soccer",
+      "in": [
+        "left winger",
+        "right winger",
+        "attacker"
+      ],
+      "out": [
+        "winger",
+        "forward"
+      ]
+    },
+    {
+      "sport": "soccer",
+      "in": [
+        "stopper",
+        "right-back",
+        "defender"
+      ],
+      "out": [
+        "centre-back",
+        "full-back",
+        "defender"
       ]
     }
   ],

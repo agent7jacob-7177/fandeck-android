@@ -1,0 +1,131 @@
+{
+  "id": "Q30050934",
+  "name": "Jaminton Campaz",
+  "sport": "soccer",
+  "reviewed": false,
+  "description": "Colombian soccer player",
+  "birth_date": "2000-05-24",
+  "birth_place": "Tumaco",
+  "countries": [
+    "Colombia"
+  ],
+  "positions": [
+    "midfielder"
+  ],
+  "height_cm": 165,
+  "intro": {
+    "text": "Jaminton Leandro Campaz is a Colombian professional footballer who plays as an attacking midfielder for Argentine Primera División club Rosario Central and the Colombia national team.",
+    "source_url": "https://en.wikipedia.org/wiki/Jaminton_Campaz",
+    "licence": "CC BY-SA 4.0"
+  },
+  "teams": [
+    {
+      "team_id": "Q221695",
+      "team_name": "Grêmio FBPA",
+      "kind": "club",
+      "loan": false,
+      "stats": {}
+    }
+  ],
+  "awards": [],
+  "facts": [
+    {
+      "text": "Campaz won the 2018 and 2021 Categoría Primera A titles with Deportes Tolima.",
+      "source_url": "https://en.wikipedia.org/wiki/Jaminton_Campaz"
+    },
+    {
+      "text": "Campaz scored his first World Cup goal in the 99th minute against Uzbekistan, marking Colombia's latest ever regulation time goal in a World Cup match.",
+      "source_url": "https://en.wikipedia.org/wiki/Jaminton_Campaz"
+    }
+  ],
+  "events": [
+    {
+      "date": "2017-04-01",
+      "kind": "debut",
+      "text": "Campaz made his professional debut for Deportes Tolima, scoring a goal in a 3-0 win against Tigres F.C.",
+      "source_url": "https://en.wikipedia.org/wiki/Jaminton_Campaz"
+    }
+  ],
+  "links": {
+    "wikipedia": "https://en.wikipedia.org/wiki/Jaminton_Campaz"
+  },
+  "sources": [
+    "https://www.wikidata.org/wiki/Q30050934",
+    "https://en.wikipedia.org/wiki/Jaminton_Campaz"
+  ],
+  "review": {
+    "status": "checked",
+    "flags": [
+      "no_photo",
+      "no_club_stats",
+      "fewer_than_3_facts",
+      "position_differs_from_list",
+      "club_not_in_teams",
+      "no_national_spell"
+    ],
+    "evidence": [
+      {
+        "type": "fact",
+        "text": "Jaminton Campaz was born on 24 May 2000.",
+        "quote": "Jaminton Leandro Campaz (born 24 May 2000)",
+        "rejected": true,
+        "reason": "check: only repeats the birth date"
+      },
+      {
+        "type": "fact",
+        "text": "Campaz made his professional debut for Deportes Tolima on 1 April 2017 at the age of 16.",
+        "quote": "He made his professional debut on 1 April 2017, starting in a 3–0 home win against Tigres F.C. and scoring one of the goals at the age of 16.",
+        "rejected": true
+      },
+      {
+        "type": "fact",
+        "text": "Campaz won the 2018 and 2021 Categoría Primera A titles with Deportes Tolima.",
+        "quote": "He helped Tolima win the 2018 and 2021 Categoría Primera A titles"
+      },
+      {
+        "type": "fact",
+        "text": "Campaz scored his first World Cup goal in the 99th minute against Uzbekistan, marking Colombia's latest ever regulation time goal in a World Cup match.",
+        "quote": "he scored his first World Cup goal in the 99th minute, marking both his first World Cup goal and Colombia's latest ever regulation time goal in a World Cup match."
+      },
+      {
+        "type": "fact",
+        "text": "Campaz won the Argentine Primera División title with Rosario Central in 2025.",
+        "quote": "Argentine Primera División: 2025",
+        "rejected": true
+      },
+      {
+        "type": "event",
+        "text": "Campaz made his professional debut for Deportes Tolima, scoring a goal in a 3-0 win against Tigres F.C.",
+        "quote": "He made his professional debut on 1 April 2017, starting in a 3–0 home win against Tigres F.C. and scoring one of the goals at the age of 16."
+      },
+      {
+        "type": "event",
+        "text": "Campaz made his senior debut for the Colombia national team in a match against Venezuela.",
+        "quote": "Campaz made his debut on 17 June 2021 in a match against Venezuela.",
+        "rejected": true
+      },
+      {
+        "type": "event",
+        "text": "Campaz scored a goal for Grêmio in a 4-3 victory against Atlético Mineiro.",
+        "quote": "scored a goal in a 4–3 home victory against Atlético Mineiro on 9 December 2021",
+        "rejected": true
+      },
+      {
+        "type": "event",
+        "text": "Campaz helped Rosario Central win the Copa de la Liga Profesional, scoring six goals and providing three assists in the tournament.",
+        "quote": "During the 2023 Copa de la Liga Profesional he scored six goals and provided three assists in 17 matches.",
+        "rejected": true
+      },
+      {
+        "type": "event",
+        "text": "Campaz scored Colombia's latest ever regulation time goal in a World Cup match against Uzbekistan.",
+        "quote": "On 17 June, in their opening 3–1 win against Uzbekistan, he scored his first World Cup goal in the 99th minute, marking both his first World Cup goal and Colombia's latest ever regulation time goal in a World Cup match.",
+        "rejected": true
+      }
+    ],
+    "drafted_by": "qwen3.6-35b-a3b (agent07)",
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
+  },
+  "team": "Colombia",
+  "squad_number": 21
+}

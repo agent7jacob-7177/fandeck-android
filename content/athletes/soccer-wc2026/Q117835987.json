@@ -1,0 +1,110 @@
+{
+  "id": "Q117835987",
+  "name": "Denil Castillo",
+  "sport": "soccer",
+  "reviewed": false,
+  "description": "Ecuadorian footballer",
+  "birth_date": "2004-03-24",
+  "birth_place": "Eloy Alfaro Canton",
+  "countries": [
+    "Ecuador"
+  ],
+  "positions": [
+    "midfielder"
+  ],
+  "height_cm": 189,
+  "intro": {
+    "text": "Denil Daniel Castillo Preciado is an Ecuadorian professional footballer who plays as a midfielder for FC Midtjylland and the Ecuador national team.",
+    "source_url": "https://en.wikipedia.org/wiki/Denil_Castillo",
+    "licence": "CC BY-SA 4.0"
+  },
+  "photo": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f8/Denil_Castillo_Cote_D%27Ivoire_v_Ecuador_14_June_2026-91.jpg/960px-Denil_Castillo_Cote_D%27Ivoire_v_Ecuador_14_June_2026-91.jpg",
+    "page_url": "https://commons.wikimedia.org/wiki/File:Denil_Castillo_Cote_D%27Ivoire_v_Ecuador_14_June_2026-91.jpg",
+    "credit": "Bryan Berlin",
+    "licence": "CC BY-SA 4.0",
+    "licence_url": "https://creativecommons.org/licenses/by-sa/4.0"
+  },
+  "teams": [],
+  "awards": [],
+  "facts": [],
+  "events": [
+    {
+      "date": "2026-03",
+      "kind": "other",
+      "text": "Castillo extended his contract with Midtjylland until 2031.",
+      "source_url": "https://en.wikipedia.org/wiki/Denil_Castillo"
+    },
+    {
+      "date": "2026-05-31",
+      "kind": "milestone",
+      "text": "Castillo was selected in the 26-man squad for the 2026 FIFA World Cup.",
+      "source_url": "https://en.wikipedia.org/wiki/Denil_Castillo"
+    }
+  ],
+  "links": {
+    "wikipedia": "https://en.wikipedia.org/wiki/Denil_Castillo"
+  },
+  "sources": [
+    "https://www.wikidata.org/wiki/Q117835987",
+    "https://en.wikipedia.org/wiki/Denil_Castillo",
+    "https://commons.wikimedia.org/wiki/File:Denil_Castillo_Cote_D%27Ivoire_v_Ecuador_14_June_2026-91.jpg"
+  ],
+  "review": {
+    "status": "checked",
+    "flags": [
+      "no_teams",
+      "fewer_than_3_facts",
+      "club_not_in_teams",
+      "no_national_spell"
+    ],
+    "evidence": [
+      {
+        "type": "fact",
+        "text": "Denil Castillo was born on 24 March 2004.",
+        "quote": "Denil Daniel Castillo Preciado (born 24 March 2004)",
+        "rejected": true,
+        "reason": "check: only repeats the birth date"
+      },
+      {
+        "type": "fact",
+        "text": "Castillo plays as a central midfielder.",
+        "quote": "Castillo mainly operates as a central midfielder.",
+        "rejected": true,
+        "reason": "check: present-tense club or role claim"
+      },
+      {
+        "type": "fact",
+        "text": "Castillo won the Danish Cup with Midtjylland in the 2025–26 season.",
+        "quote": "Danish Cup: 2025–26",
+        "rejected": true
+      },
+      {
+        "type": "event",
+        "text": "Castillo signed with Shakhtar Donetsk from LDU Quito.",
+        "quote": "commencing 1 July 2023",
+        "rejected": true
+      },
+      {
+        "type": "event",
+        "text": "Castillo signed with FC Midtjylland for a €4 million transfer fee.",
+        "quote": "Castillo signed a five-year deal with Danish Superliga side FC Midtjylland for a €4 million transfer fee on 1 July 2024.",
+        "rejected": true
+      },
+      {
+        "type": "event",
+        "text": "Castillo extended his contract with Midtjylland until 2031.",
+        "quote": "In March 2026 he extended his contract with Midtjylland until 2031."
+      },
+      {
+        "type": "event",
+        "text": "Castillo was selected in the 26-man squad for the 2026 FIFA World Cup.",
+        "quote": "On 31 May 2026, Castillo was selected in the 26-man squad for the 2026 FIFA World Cup."
+      }
+    ],
+    "drafted_by": "qwen3.6-35b-a3b (agent07)",
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
+  },
+  "team": "Ecuador",
+  "squad_number": 18
+}

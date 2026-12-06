@@ -1,0 +1,137 @@
+{
+  "id": "Q112079646",
+  "name": "Mohammad Ghorbani",
+  "sport": "soccer",
+  "reviewed": false,
+  "description": "Iranian footballer",
+  "birth_date": "2001-10-07",
+  "birth_place": "Arak",
+  "countries": [
+    "Iran"
+  ],
+  "positions": [
+    "midfielder"
+  ],
+  "height_cm": 190,
+  "intro": {
+    "text": "Mohammad Ghorbani is an Iranian professional footballer who plays for Emirati club Al Wahda and the Iran national team.",
+    "source_url": "https://en.wikipedia.org/wiki/Mohammad_Ghorbani_(footballer)",
+    "licence": "CC BY-SA 4.0"
+  },
+  "photo": {
+    "url": "https://upload.wikimedia.org/wikipedia/commons/b/ba/Mohammad_Ghorbani_%28footballer%29_2024.jpg",
+    "page_url": "https://commons.wikimedia.org/wiki/File:Mohammad_Ghorbani_(footballer)_2024.jpg",
+    "credit": "Вячеслав Евдокимов",
+    "licence": "CC BY-SA 3.0",
+    "licence_url": "https://creativecommons.org/licenses/by-sa/3.0"
+  },
+  "teams": [],
+  "awards": [],
+  "facts": [
+    {
+      "text": "Ghorbani joined the Russian Premier League club Orenburg on 21 February 2024.",
+      "source_url": "https://en.wikipedia.org/wiki/Mohammad_Ghorbani_(footballer)"
+    },
+    {
+      "text": "Ghorbani was named in the 26-man squad for the 2026 FIFA World Cup on 1 June 2026.",
+      "source_url": "https://en.wikipedia.org/wiki/Mohammad_Ghorbani_(footballer)"
+    }
+  ],
+  "events": [
+    {
+      "date": "2021",
+      "kind": "debut",
+      "text": "Ghorbani made his debut for Nassaji Mazandaran in the first fixtures of the 2021–22 Persian Gulf Pro League against Fajr Sepasi Shiraz.",
+      "source_url": "https://en.wikipedia.org/wiki/Mohammad_Ghorbani_(footballer)"
+    },
+    {
+      "date": "2025-02-05",
+      "kind": "other",
+      "text": "Ghorbani moved to Al Wahda in the United Arab Emirates.",
+      "source_url": "https://en.wikipedia.org/wiki/Mohammad_Ghorbani_(footballer)"
+    },
+    {
+      "date": "2024-03-26",
+      "kind": "debut",
+      "text": "Ghorbani made his debut for the Iran national team in a World Cup qualifier against Turkmenistan.",
+      "source_url": "https://en.wikipedia.org/wiki/Mohammad_Ghorbani_(footballer)"
+    }
+  ],
+  "links": {
+    "wikipedia": "https://en.wikipedia.org/wiki/Mohammad_Ghorbani_(footballer)",
+    "instagram": "mohamadghorbani.6"
+  },
+  "sources": [
+    "https://www.wikidata.org/wiki/Q112079646",
+    "https://en.wikipedia.org/wiki/Mohammad_Ghorbani_(footballer)",
+    "https://commons.wikimedia.org/wiki/File:Mohammad_Ghorbani_(footballer)_2024.jpg"
+  ],
+  "review": {
+    "status": "checked",
+    "flags": [
+      "no_teams",
+      "fewer_than_3_facts",
+      "club_not_in_teams",
+      "no_national_spell",
+      "position_from_list"
+    ],
+    "evidence": [
+      {
+        "type": "fact",
+        "text": "Mohammad Ghorbani was born on 7 October 2001.",
+        "quote": "born 7 October 2001",
+        "rejected": true,
+        "reason": "check: only repeats the birth date"
+      },
+      {
+        "type": "fact",
+        "text": "Ghorbani joined the Russian Premier League club Orenburg on 21 February 2024.",
+        "quote": "On 21 February 2024, Ghorbani joined Russian Premier League club Orenburg."
+      },
+      {
+        "type": "fact",
+        "text": "Ghorbani made his senior Iran national team debut on 26 March 2024.",
+        "quote": "Ghorbani made his debut on 26 March 2024 in a World Cup qualifier against Turkmenistan.",
+        "rejected": true
+      },
+      {
+        "type": "fact",
+        "text": "Ghorbani was named in the 26-man squad for the 2026 FIFA World Cup on 1 June 2026.",
+        "quote": "On 1 June 2026, he was named in the 26-man squad for the 2026 FIFA World Cup."
+      },
+      {
+        "type": "event",
+        "text": "Ghorbani made his debut for Nassaji Mazandaran in the first fixtures of the 2021–22 Persian Gulf Pro League against Fajr Sepasi Shiraz.",
+        "quote": "He made his debut for Nassaji Mazandaran in the first fixtures of 2021–22 Persian Gulf Pro League against Fajr Sepasi Shiraz."
+      },
+      {
+        "type": "event",
+        "text": "Ghorbani joined Russian Premier League club Orenburg.",
+        "quote": "On 21 February 2024, Ghorbani joined Russian Premier League club Orenburg.",
+        "rejected": true,
+        "reason": "check: same quote as a kept fact"
+      },
+      {
+        "type": "event",
+        "text": "Ghorbani moved to Al Wahda in the United Arab Emirates.",
+        "quote": "On 5 February 2025, Ghorbani moved to Al Wahda in the United Arab Emirates."
+      },
+      {
+        "type": "event",
+        "text": "Ghorbani made his debut for the Iran national team in a World Cup qualifier against Turkmenistan.",
+        "quote": "Ghorbani made his debut on 26 March 2024 in a World Cup qualifier against Turkmenistan."
+      },
+      {
+        "type": "event",
+        "text": "Ghorbani was named in the 26-man squad for the 2026 FIFA World Cup.",
+        "quote": "On 1 June 2026, he was named in the 26-man squad for the 2026 FIFA World Cup.",
+        "rejected": true,
+        "reason": "check: same quote as a kept fact"
+      }
+    ],
+    "drafted_by": "qwen3.6-35b-a3b (agent07)",
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
+  },
+  "team": "Iran",
+  "squad_number": 21
+}

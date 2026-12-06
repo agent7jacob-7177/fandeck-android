@@ -1,0 +1,136 @@
+{
+  "id": "Q16234825",
+  "name": "Mohammad Al-Dawud",
+  "sport": "soccer",
+  "reviewed": false,
+  "description": "Jordanian footballer",
+  "birth_date": "1992-04-12",
+  "birth_place": "Ar Ramtha",
+  "countries": [
+    "Jordan"
+  ],
+  "positions": [
+    "forward"
+  ],
+  "intro": {
+    "text": "Mohammad Rateb Al-Dawoud is a Jordanian professional footballer who plays as a midfielder for Jordanian Pro League club Al-Wehdat and the Jordan national team.",
+    "source_url": "https://en.wikipedia.org/wiki/Mohammad_Al-Dawoud",
+    "licence": "CC BY-SA 4.0"
+  },
+  "teams": [
+    {
+      "team_id": "Q3590251",
+      "team_name": "Jordan national under-17 football team",
+      "kind": "youth",
+      "start": "2007",
+      "end": "2007",
+      "loan": false,
+      "stats": {
+        "appearances": 2,
+        "goals": 0
+      }
+    },
+    {
+      "team_id": "Q2829403",
+      "team_name": "Al-Ramtha SC",
+      "kind": "club",
+      "start": "2011",
+      "end": "2014",
+      "loan": false,
+      "stats": {
+        "appearances": 55,
+        "goals": 9
+      }
+    },
+    {
+      "team_id": "Q275940",
+      "team_name": "Jordan men's national football team",
+      "kind": "national",
+      "start": "2011",
+      "loan": false,
+      "stats": {}
+    },
+    {
+      "team_id": "Q11144859",
+      "team_name": "Jordan national under-23 football team",
+      "kind": "youth",
+      "start": "2012",
+      "end": "2014",
+      "loan": false,
+      "stats": {
+        "appearances": 7,
+        "goals": 0
+      }
+    },
+    {
+      "team_id": "Q3916564",
+      "team_name": "Hidd SCC",
+      "kind": "club",
+      "start": "2014",
+      "loan": false,
+      "stats": {}
+    }
+  ],
+  "awards": [],
+  "facts": [
+    {
+      "text": "His father, Rateb Al-Dawoud, also played for Al-Ramtha and the Jordan national team.",
+      "source_url": "https://en.wikipedia.org/wiki/Mohammad_Al-Dawoud"
+    }
+  ],
+  "events": [
+    {
+      "date": "2011-12-17",
+      "kind": "debut",
+      "text": "Mohammad Al-Dawoud made his first match with the Jordan national senior team against Libya in Doha during the 2011 Pan Arab Games.",
+      "source_url": "https://en.wikipedia.org/wiki/Mohammad_Al-Dawoud"
+    }
+  ],
+  "links": {
+    "wikipedia": "https://en.wikipedia.org/wiki/Mohammad_Al-Dawoud"
+  },
+  "sources": [
+    "https://www.wikidata.org/wiki/Q16234825",
+    "https://en.wikipedia.org/wiki/Mohammad_Al-Dawoud"
+  ],
+  "review": {
+    "status": "checked",
+    "flags": [
+      "no_photo",
+      "fewer_than_3_facts",
+      "position_differs_from_list",
+      "club_not_in_teams",
+      "name_differs"
+    ],
+    "evidence": [
+      {
+        "type": "fact",
+        "text": "Mohammad Al-Dawoud was born on 12 April 1992.",
+        "quote": "born 12 April 1992",
+        "rejected": true,
+        "reason": "check: only repeats the birth date"
+      },
+      {
+        "type": "fact",
+        "text": "He plays as a midfielder for the Jordanian Pro League club Al-Wehdat.",
+        "quote": "plays as a midfielder for Jordanian Pro League club Al-Wehdat",
+        "rejected": true,
+        "reason": "check: present-tense club or role claim"
+      },
+      {
+        "type": "fact",
+        "text": "His father, Rateb Al-Dawoud, also played for Al-Ramtha and the Jordan national team.",
+        "quote": "Al-Dawoud is the son of Rateb Al-Dawoud, who also played for Al-Ramtha and the Jordan national team."
+      },
+      {
+        "type": "event",
+        "text": "Mohammad Al-Dawoud made his first match with the Jordan national senior team against Libya in Doha during the 2011 Pan Arab Games.",
+        "quote": "Al-Dawoud's first match with the Jordan national senior team was against Libya in Doha on 17 December 2011 in the 2011 Pan Arab Games"
+      }
+    ],
+    "drafted_by": "qwen3.6-35b-a3b (agent7)",
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
+  },
+  "team": "Jordan",
+  "squad_number": 25
+}

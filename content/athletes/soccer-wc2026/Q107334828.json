@@ -1,0 +1,165 @@
+{
+  "id": "Q107334828",
+  "name": "João Paulo Fernandes",
+  "sport": "soccer",
+  "reviewed": false,
+  "description": "Cape Verdean footballer",
+  "birth_date": "1998-05-26",
+  "birth_place": "Ribeira Grande",
+  "countries": [
+    "Cape Verde"
+  ],
+  "positions": [
+    "winger"
+  ],
+  "height_cm": 176,
+  "intro": {
+    "text": "João Paulo Moreira Fernandes, commonly known as João Paulo, is a Cape Verdean professional footballer who plays as a midfielder or a left-back for Liga I club FCSB and the Cape Verde national team.",
+    "source_url": "https://en.wikipedia.org/wiki/Jo%C3%A3o_Paulo_Fernandes_(footballer)",
+    "licence": "CC BY-SA 4.0"
+  },
+  "photo": {
+    "url": "https://upload.wikimedia.org/wikipedia/commons/3/36/Jo%C3%A3o_Paulo_Fernandes_%28cropped%29.jpg",
+    "page_url": "https://commons.wikimedia.org/wiki/File:Jo%C3%A3o_Paulo_Fernandes_(cropped).jpg",
+    "credit": "Petsbikes",
+    "licence": "CC BY 4.0",
+    "licence_url": "https://creativecommons.org/licenses/by/4.0"
+  },
+  "teams": [
+    {
+      "team_id": "Q3493842",
+      "team_name": "SC Maria da Fonte",
+      "kind": "club",
+      "start": "2018",
+      "end": "2019",
+      "loan": false,
+      "stats": {}
+    },
+    {
+      "team_id": "Q1822470",
+      "team_name": "Leça F.C.",
+      "kind": "club",
+      "start": "2019",
+      "end": "2021",
+      "loan": false,
+      "stats": {}
+    },
+    {
+      "team_id": "Q671042",
+      "team_name": "C.D. Feirense",
+      "kind": "club",
+      "start": "2021",
+      "end": "2023",
+      "loan": false,
+      "stats": {}
+    },
+    {
+      "team_id": "Q210768",
+      "team_name": "FC Sheriff Tiraspol",
+      "kind": "club",
+      "start": "2023",
+      "end": "2025",
+      "loan": false,
+      "stats": {}
+    },
+    {
+      "team_id": "Q220863",
+      "team_name": "SC Oțelul Galați",
+      "kind": "club",
+      "start": "2025-06-30",
+      "end": "2026-02-02",
+      "loan": false,
+      "stats": {}
+    },
+    {
+      "team_id": "Q179658",
+      "team_name": "FCSB",
+      "kind": "club",
+      "start": "2026-02-02",
+      "loan": false,
+      "stats": {}
+    }
+  ],
+  "awards": [],
+  "facts": [],
+  "events": [
+    {
+      "date": "2021-06-08",
+      "kind": "debut",
+      "text": "He made his debut for the Cape Verde national team in a friendly match against Senegal.",
+      "source_url": "https://en.wikipedia.org/wiki/Jo%C3%A3o_Paulo_Fernandes_(footballer)"
+    },
+    {
+      "date": "2026-05-18",
+      "kind": "other",
+      "text": "He was called up by Cape Verde's head coach Bubista for the 2026 FIFA World Cup.",
+      "source_url": "https://en.wikipedia.org/wiki/Jo%C3%A3o_Paulo_Fernandes_(footballer)"
+    }
+  ],
+  "links": {
+    "wikipedia": "https://en.wikipedia.org/wiki/Jo%C3%A3o_Paulo_Fernandes_(footballer)"
+  },
+  "sources": [
+    "https://www.wikidata.org/wiki/Q107334828",
+    "https://en.wikipedia.org/wiki/Jo%C3%A3o_Paulo_Fernandes_(footballer)",
+    "https://commons.wikimedia.org/wiki/File:Jo%C3%A3o_Paulo_Fernandes_(cropped).jpg"
+  ],
+  "review": {
+    "status": "checked",
+    "flags": [
+      "no_club_stats",
+      "fewer_than_3_facts",
+      "position_differs_from_list",
+      "no_national_spell",
+      "name_differs"
+    ],
+    "evidence": [
+      {
+        "type": "fact",
+        "text": "João Paulo Fernandes was born on 26 May 1998.",
+        "quote": "born 26 May 1998",
+        "rejected": true,
+        "reason": "check: only repeats the birth date"
+      },
+      {
+        "type": "fact",
+        "text": "He won the Taça Nacional de Cabo Verde with Sporting Praia in 2018.",
+        "quote": "Taça Nacional de Cabo Verde: 2018",
+        "rejected": true
+      },
+      {
+        "type": "fact",
+        "text": "He won the Cupa Moldovei with Sheriff Tiraspol in the 2024–25 season.",
+        "quote": "Cupa Moldovei: 2024–25",
+        "rejected": true
+      },
+      {
+        "type": "fact",
+        "text": "He is a Cape Verdean professional footballer who plays as a midfielder or a left-back.",
+        "quote": "is a Cape Verdean professional footballer who plays as a midfielder or a left-back",
+        "rejected": true,
+        "reason": "check: present-tense club or role claim"
+      },
+      {
+        "type": "event",
+        "text": "He made his debut for the Cape Verde national team in a friendly match against Senegal.",
+        "quote": "He debuted with the Cape Verde national team in a friendly 2–0 loss to Senegal on 8 June 2021."
+      },
+      {
+        "type": "event",
+        "text": "He moved to Oțelul Galați from a Liga I club, signing a two-year contract.",
+        "quote": "In June 2025, the player moved to Oțelul Galați from Liga I, signing a two-year contract.",
+        "rejected": true
+      },
+      {
+        "type": "event",
+        "text": "He was called up by Cape Verde's head coach Bubista for the 2026 FIFA World Cup.",
+        "quote": "On 18 May 2026, he was called up by Cape Verde's head coach Bubista for the 2026 FIFA World Cup."
+      }
+    ],
+    "drafted_by": "qwen3.6-35b-a3b (agent7)",
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
+  },
+  "team": "Cape Verde",
+  "squad_number": 8
+}

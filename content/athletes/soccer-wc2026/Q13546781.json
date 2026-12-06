@@ -1,0 +1,139 @@
+{
+  "id": "Q13546781",
+  "name": "Brandley Kuwas",
+  "sport": "soccer",
+  "reviewed": false,
+  "description": "Curaçaoan footballer",
+  "birth_date": "1992-09-19",
+  "birth_place": "Hoorn",
+  "countries": [
+    "Curaçao"
+  ],
+  "positions": [
+    "midfielder"
+  ],
+  "height_cm": 178,
+  "intro": {
+    "text": "Brandley Mack-Olien Kuwas is a professional footballer who plays as a winger. Born in the Netherlands, he plays for the Curaçao national team.",
+    "source_url": "https://en.wikipedia.org/wiki/Brandley_Kuwas",
+    "licence": "CC BY-SA 4.0"
+  },
+  "photo": {
+    "url": "https://upload.wikimedia.org/wikipedia/commons/c/c0/Brandley_Kuwas_%28cropped%29.png",
+    "page_url": "https://commons.wikimedia.org/wiki/File:Brandley_Kuwas_(cropped).png",
+    "credit": "Harry Nijkamp",
+    "licence": "CC BY-SA 4.0",
+    "licence_url": "https://creativecommons.org/licenses/by-sa/4.0"
+  },
+  "teams": [
+    {
+      "team_id": "Q738060",
+      "team_name": "FC Volendam",
+      "kind": "club",
+      "start": "2012",
+      "end": "2015",
+      "loan": false,
+      "stats": {
+        "appearances": 103,
+        "goals": 15
+      }
+    },
+    {
+      "team_id": "Q370712",
+      "team_name": "Excelsior Rotterdam",
+      "kind": "club",
+      "start": "2015",
+      "loan": false,
+      "stats": {}
+    },
+    {
+      "team_id": "Q729640",
+      "team_name": "Curaçao men's national football team",
+      "kind": "national",
+      "start": "2018-09-11",
+      "loan": false,
+      "stats": {
+        "appearances": 34,
+        "goals": 2
+      }
+    },
+    {
+      "team_id": "Q11961",
+      "team_name": "Heracles Almelo",
+      "kind": "club",
+      "loan": false,
+      "stats": {}
+    }
+  ],
+  "awards": [],
+  "facts": [
+    {
+      "text": "Kuwas is of Curaçaoan descent.",
+      "source_url": "https://en.wikipedia.org/wiki/Brandley_Kuwas"
+    }
+  ],
+  "events": [
+    {
+      "date": "2016-11",
+      "kind": "other",
+      "text": "He played an unofficial match for the Curaçao national football team against Dutch club Excelsior.",
+      "source_url": "https://en.wikipedia.org/wiki/Brandley_Kuwas"
+    },
+    {
+      "date": "2017-03-22",
+      "kind": "debut",
+      "text": "He made his international debut for Curaçao in a friendly 1–1 tie with El Salvador.",
+      "source_url": "https://en.wikipedia.org/wiki/Brandley_Kuwas"
+    }
+  ],
+  "links": {
+    "wikipedia": "https://en.wikipedia.org/wiki/Brandley_Kuwas"
+  },
+  "sources": [
+    "https://www.wikidata.org/wiki/Q13546781",
+    "https://en.wikipedia.org/wiki/Brandley_Kuwas",
+    "https://commons.wikimedia.org/wiki/File:Brandley_Kuwas_(cropped).png"
+  ],
+  "review": {
+    "status": "checked",
+    "flags": [
+      "fewer_than_3_facts",
+      "position_differs_from_list"
+    ],
+    "evidence": [
+      {
+        "type": "fact",
+        "text": "Brandley Kuwas was born on 19 September 1992.",
+        "quote": "Brandley Mack-Olien Kuwas (born 19 September 1992)",
+        "rejected": true,
+        "reason": "check: only repeats the birth date"
+      },
+      {
+        "type": "fact",
+        "text": "He plays as a winger.",
+        "quote": "plays as a winger",
+        "rejected": true,
+        "reason": "check: present-tense club or role claim"
+      },
+      {
+        "type": "fact",
+        "text": "Kuwas is of Curaçaoan descent.",
+        "quote": "Kuwas is of Curaçaoan descent"
+      },
+      {
+        "type": "event",
+        "text": "He played an unofficial match for the Curaçao national football team against Dutch club Excelsior.",
+        "quote": "played an unofficial match for the Curaçao national football team against Dutch club Excelsior in November 2016"
+      },
+      {
+        "type": "event",
+        "text": "He made his international debut for Curaçao in a friendly 1–1 tie with El Salvador.",
+        "quote": "Kuwas made his international debut for Curaçao in a friendly 1–1 tie with El Salvador on 22 March 2017"
+      }
+    ],
+    "drafted_by": "qwen3.6-35b-a3b (agent7)",
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
+  },
+  "team": "Curaçao",
+  "squad_number": 17
+}

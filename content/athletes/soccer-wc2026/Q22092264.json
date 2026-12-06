@@ -1,0 +1,156 @@
+{
+  "id": "Q22092264",
+  "name": "Luis Chávez",
+  "sport": "soccer",
+  "reviewed": false,
+  "description": "Mexican association football player",
+  "birth_date": "1996-01-15",
+  "birth_place": "Cihuatlán",
+  "countries": [
+    "Mexico"
+  ],
+  "positions": [
+    "midfielder"
+  ],
+  "height_cm": 177,
+  "intro": {
+    "text": "Luis Gerardo Chávez Magallón is a Mexican professional footballer who plays as a midfielder for Russian Premier League club Dynamo Moscow and the Mexico national team.",
+    "source_url": "https://en.wikipedia.org/wiki/Luis_Ch%C3%A1vez_(footballer)",
+    "licence": "CC BY-SA 4.0"
+  },
+  "photo": {
+    "url": "https://upload.wikimedia.org/wikipedia/commons/c/cd/Luis_Ch%C3%A1vez_WC_2022_-_01.jpg",
+    "page_url": "https://commons.wikimedia.org/wiki/File:Luis_Ch%C3%A1vez_WC_2022_-_01.jpg",
+    "credit": "Hossein Zohrevand",
+    "licence": "CC BY 4.0",
+    "licence_url": "https://creativecommons.org/licenses/by/4.0"
+  },
+  "teams": [
+    {
+      "team_id": "Q1103168",
+      "team_name": "Club Tijuana",
+      "kind": "club",
+      "loan": false,
+      "stats": {}
+    },
+    {
+      "team_id": "Q736937",
+      "team_name": "CF Pachuca",
+      "kind": "club",
+      "loan": false,
+      "stats": {}
+    },
+    {
+      "team_id": "Q17497",
+      "team_name": "FC Dinamo Moscow",
+      "kind": "club",
+      "loan": false,
+      "stats": {}
+    }
+  ],
+  "awards": [],
+  "facts": [
+    {
+      "text": "Chávez became the first Mexican player to participate in Russian football.",
+      "source_url": "https://en.wikipedia.org/wiki/Luis_Ch%C3%A1vez_(footballer)"
+    },
+    {
+      "text": "Chávez won the Apertura 2022 title with Pachuca.",
+      "source_url": "https://en.wikipedia.org/wiki/Luis_Ch%C3%A1vez_(footballer)"
+    }
+  ],
+  "events": [
+    {
+      "date": "2023-07",
+      "kind": "other",
+      "text": "Dynamo Moscow reached an agreement to sign Chávez, but economic sanctions prevented the deal from being completed immediately.",
+      "source_url": "https://en.wikipedia.org/wiki/Luis_Ch%C3%A1vez_(footballer)"
+    },
+    {
+      "date": "2025-06",
+      "kind": "injury",
+      "text": "Chávez sustained a serious injury during training while on international duty for the Gold Cup.",
+      "source_url": "https://en.wikipedia.org/wiki/Luis_Ch%C3%A1vez_(footballer)"
+    }
+  ],
+  "links": {
+    "wikipedia": "https://en.wikipedia.org/wiki/Luis_Ch%C3%A1vez_(footballer)",
+    "instagram": "lc24"
+  },
+  "sources": [
+    "https://www.wikidata.org/wiki/Q22092264",
+    "https://en.wikipedia.org/wiki/Luis_Ch%C3%A1vez_(footballer)",
+    "https://commons.wikimedia.org/wiki/File:Luis_Ch%C3%A1vez_WC_2022_-_01.jpg"
+  ],
+  "review": {
+    "status": "checked",
+    "flags": [
+      "no_club_stats",
+      "fewer_than_3_facts",
+      "no_national_spell"
+    ],
+    "evidence": [
+      {
+        "type": "fact",
+        "text": "Luis Chávez was born on 15 January 1996.",
+        "quote": "Luis Gerardo Chávez Magallón (born 15 January 1996)",
+        "rejected": true,
+        "reason": "check: only repeats the birth date"
+      },
+      {
+        "type": "fact",
+        "text": "Chávez became the first Mexican player to participate in Russian football.",
+        "quote": "He signed a four-year contract and went on to become the first Mexican player to participate in Russian football."
+      },
+      {
+        "type": "fact",
+        "text": "Chávez won the Apertura 2022 title with Pachuca.",
+        "quote": "In October 2022, he achieved his first professional honor as Pachuca secured the Apertura 2022 title."
+      },
+      {
+        "type": "fact",
+        "text": "Chávez won the CONCACAF Gold Cup in 2023 and 2025 with Mexico.",
+        "quote": "CONCACAF Gold Cup: 2023, 2025",
+        "rejected": true
+      },
+      {
+        "type": "fact",
+        "text": "Chávez signed a four-year contract with Dynamo Moscow after paying his own release clause.",
+        "quote": "On 27 August, the transfer was completed after Chávez paid his own release clause. He signed a four-year contract",
+        "rejected": true
+      },
+      {
+        "type": "event",
+        "text": "Chávez made his professional debut for Tijuana in a league match against Puebla.",
+        "quote": "made his professional debut for the club in July 2014, playing in a league match against Puebla.",
+        "rejected": true
+      },
+      {
+        "type": "event",
+        "text": "Chávez scored a 30-yard free kick goal against Saudi Arabia in the 2022 FIFA World Cup.",
+        "quote": "On 30 November, Chávez scored a goal from a free kick against Saudi Arabia as Mexico overpowered Saudi Arabia 2–1",
+        "rejected": true
+      },
+      {
+        "type": "event",
+        "text": "Dynamo Moscow reached an agreement to sign Chávez, but economic sanctions prevented the deal from being completed immediately.",
+        "quote": "In July 2023, Russian Premier League club Dynamo Moscow reached an agreement to sign Chávez; however, economic sanctions against Russian entities prevented Pachuca from completing the deal."
+      },
+      {
+        "type": "event",
+        "text": "Chávez completed his transfer to Dynamo Moscow after paying his release clause.",
+        "quote": "On 27 August, the transfer was completed after Chávez paid his own release clause.",
+        "rejected": true
+      },
+      {
+        "type": "event",
+        "text": "Chávez sustained a serious injury during training while on international duty for the Gold Cup.",
+        "quote": "In June 2025, Chávez sustained a serious injury during training while on international duty for the Gold Cup."
+      }
+    ],
+    "drafted_by": "qwen3.6-35b-a3b (agent7)",
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
+  },
+  "team": "Mexico",
+  "squad_number": 24
+}

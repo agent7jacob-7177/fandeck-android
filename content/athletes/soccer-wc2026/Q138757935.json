@@ -1,0 +1,115 @@
+{
+  "id": "Q138757935",
+  "name": "Hugo Sochůrek",
+  "sport": "soccer",
+  "reviewed": false,
+  "description": "Czech association football player",
+  "birth_date": "2008-06-07",
+  "birth_place": "Tábor",
+  "countries": [
+    "Czech Republic"
+  ],
+  "positions": [
+    "midfielder"
+  ],
+  "height_cm": 183,
+  "intro": {
+    "text": "Hugo Sochůrek is a Czech professional footballer who plays as a midfielder for Sparta Prague and the Czech Republic national team.",
+    "source_url": "https://en.wikipedia.org/wiki/Hugo_Soch%C5%AFrek",
+    "licence": "CC BY-SA 4.0"
+  },
+  "teams": [],
+  "awards": [],
+  "facts": [],
+  "events": [
+    {
+      "date": "2020",
+      "kind": "other",
+      "text": "Sochůrek joined the youth academy of Sparta Prague.",
+      "source_url": "https://en.wikipedia.org/wiki/Hugo_Soch%C5%AFrek"
+    },
+    {
+      "date": "2026",
+      "kind": "other",
+      "text": "Sochůrek played for the Czech Republic national under-19 football team during the 2026 UEFA European Under-19 Championship qualification.",
+      "source_url": "https://en.wikipedia.org/wiki/Hugo_Soch%C5%AFrek"
+    },
+    {
+      "date": "2026-05-31",
+      "kind": "other",
+      "text": "Sochůrek was named in the Czech Republic's squad for the 2026 FIFA World Cup.",
+      "source_url": "https://en.wikipedia.org/wiki/Hugo_Soch%C5%AFrek"
+    }
+  ],
+  "links": {
+    "wikipedia": "https://en.wikipedia.org/wiki/Hugo_Soch%C5%AFrek"
+  },
+  "sources": [
+    "https://www.wikidata.org/wiki/Q138757935",
+    "https://en.wikipedia.org/wiki/Hugo_Soch%C5%AFrek"
+  ],
+  "review": {
+    "status": "checked",
+    "flags": [
+      "no_photo",
+      "no_teams",
+      "fewer_than_3_facts",
+      "club_not_in_teams",
+      "no_national_spell",
+      "position_from_list"
+    ],
+    "evidence": [
+      {
+        "type": "fact",
+        "text": "Hugo Sochůrek was born on 7 June 2008 in Tábor, Czech Republic.",
+        "quote": "Sochůrek was born on 7 June 2008 in Tábor, Czech Republic.",
+        "rejected": true,
+        "reason": "check: only repeats the birth date"
+      },
+      {
+        "type": "fact",
+        "text": "Sochůrek joined the youth academy of Sparta Prague in 2020 after playing for Táborsko.",
+        "quote": "Following his stint there, he joined the youth academy of Sparta Prague in 2020",
+        "rejected": true
+      },
+      {
+        "type": "fact",
+        "text": "Sochůrek was promoted to the senior team of Sparta Prague in 2026.",
+        "quote": "he was promoted to the club's senior team in 2026.",
+        "rejected": true
+      },
+      {
+        "type": "fact",
+        "text": "Sochůrek plays as a midfielder.",
+        "quote": "Sochůrek plays as a midfielder.",
+        "rejected": true,
+        "reason": "check: present-tense club or role claim"
+      },
+      {
+        "type": "event",
+        "text": "Sochůrek joined the youth academy of Sparta Prague.",
+        "quote": "he joined the youth academy of Sparta Prague in 2020"
+      },
+      {
+        "type": "event",
+        "text": "Sochůrek was promoted to the senior team of Sparta Prague.",
+        "quote": "he was promoted to the club's senior team in 2026.",
+        "rejected": true
+      },
+      {
+        "type": "event",
+        "text": "Sochůrek played for the Czech Republic national under-19 football team during the 2026 UEFA European Under-19 Championship qualification.",
+        "quote": "During the spring of 2026, he played for the Czech Republic national under-19 football team for 2026 UEFA European Under-19 Championship qualification."
+      },
+      {
+        "type": "event",
+        "text": "Sochůrek was named in the Czech Republic's squad for the 2026 FIFA World Cup.",
+        "quote": "On 31 May 2026, he was named in the Czech Republic's squad for the 2026 FIFA World Cup."
+      }
+    ],
+    "drafted_by": "qwen3.6-35b-a3b (agent07)",
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
+  },
+  "team": "Czech Republic",
+  "squad_number": 25
+}

@@ -1,0 +1,158 @@
+{
+  "id": "Q82251502",
+  "name": "Nawaf Al-Aqidi",
+  "sport": "soccer",
+  "reviewed": false,
+  "description": "Saudi footballer",
+  "birth_date": "2000-05-10",
+  "birth_place": "Riyadh",
+  "countries": [
+    "Saudi Arabia"
+  ],
+  "positions": [
+    "goalkeeper"
+  ],
+  "height_cm": 188,
+  "intro": {
+    "text": "Nawaf Dhahi Faisal Al-Suwaiti Al-Aqidi is a Saudi Arabian professional footballer who plays as a goalkeeper for Saudi Pro League club Al-Nassr and the Saudi Arabia national team.",
+    "source_url": "https://en.wikipedia.org/wiki/Nawaf_Al-Aqidi",
+    "licence": "CC BY-SA 4.0"
+  },
+  "photo": {
+    "url": "https://upload.wikimedia.org/wikipedia/commons/9/9a/Nawaf_Al-Aqidi_2023_%28cropped%29.jpg",
+    "page_url": "https://commons.wikimedia.org/wiki/File:Nawaf_Al-Aqidi_2023_(cropped).jpg",
+    "credit": "Mohammad Hossein Movahedi Nejad",
+    "licence": "CC BY 4.0",
+    "licence_url": "https://creativecommons.org/licenses/by/4.0"
+  },
+  "teams": [
+    {
+      "team_id": "Q482764",
+      "team_name": "Al-Nassr",
+      "kind": "club",
+      "start": "2019",
+      "loan": false,
+      "stats": {
+        "appearances": 3,
+        "goals": 0
+      }
+    },
+    {
+      "team_id": "Q2470164",
+      "team_name": "Al-Tai FC",
+      "kind": "club",
+      "start": "2022",
+      "end": "2022",
+      "loan": true,
+      "stats": {
+        "appearances": 7,
+        "goals": 0
+      }
+    },
+    {
+      "team_id": "Q2756148",
+      "team_name": "Saudi Arabia national under-23 football team",
+      "kind": "youth",
+      "start": "2022",
+      "loan": false,
+      "stats": {
+        "appearances": 7,
+        "goals": 0
+      }
+    }
+  ],
+  "awards": [],
+  "facts": [
+    {
+      "text": "He made his debut for Al-Nassr on 30 September 2021 in a league match against Abha.",
+      "source_url": "https://en.wikipedia.org/wiki/Nawaf_Al-Aqidi"
+    },
+    {
+      "text": "He joined Al-Tai on loan on 30 January 2022.",
+      "source_url": "https://en.wikipedia.org/wiki/Nawaf_Al-Aqidi"
+    }
+  ],
+  "events": [
+    {
+      "date": "2026-05-31",
+      "kind": "other",
+      "text": "Al-Aqidi was named in the 26-man squad for the 2026 FIFA World Cup.",
+      "source_url": "https://en.wikipedia.org/wiki/Nawaf_Al-Aqidi"
+    }
+  ],
+  "links": {
+    "wikipedia": "https://en.wikipedia.org/wiki/Nawaf_Al-Aqidi"
+  },
+  "sources": [
+    "https://www.wikidata.org/wiki/Q82251502",
+    "https://en.wikipedia.org/wiki/Nawaf_Al-Aqidi",
+    "https://commons.wikimedia.org/wiki/File:Nawaf_Al-Aqidi_2023_(cropped).jpg"
+  ],
+  "review": {
+    "status": "checked",
+    "flags": [
+      "fewer_than_3_facts",
+      "no_national_spell"
+    ],
+    "evidence": [
+      {
+        "type": "fact",
+        "text": "Nawaf Al-Aqidi was born on 10 May 2000.",
+        "quote": "born 10 May 2000",
+        "rejected": true,
+        "reason": "check: only repeats the birth date"
+      },
+      {
+        "type": "fact",
+        "text": "He made his debut for Al-Nassr on 30 September 2021 in a league match against Abha.",
+        "quote": "On 30 September 2021, Al-Aqidi made his debut for Al-Nassr in the league match against Abha."
+      },
+      {
+        "type": "fact",
+        "text": "Al-Aqidi won the AFC U-23 Asian Cup with the Saudi Arabia U23 team in 2022.",
+        "quote": "AFC U-23 Asian Cup: 2022",
+        "rejected": true
+      },
+      {
+        "type": "fact",
+        "text": "He joined Al-Tai on loan on 30 January 2022.",
+        "quote": "On 30 January 2022, Al-Aqidi joined Al-Tai on loan."
+      },
+      {
+        "type": "event",
+        "text": "Al-Aqidi signed his first professional contract with Al-Nassr.",
+        "quote": "He signed his first professional contract with Al-Nassr on 8 August 2019.",
+        "rejected": true,
+        "reason": "check: transfer that repeats a team spell"
+      },
+      {
+        "type": "event",
+        "text": "Al-Aqidi made his debut for Al-Nassr in a league match against Abha.",
+        "quote": "On 30 September 2021, Al-Aqidi made his debut for Al-Nassr in the league match against Abha.",
+        "rejected": true,
+        "reason": "check: same quote as a kept fact"
+      },
+      {
+        "type": "event",
+        "text": "Al-Aqidi made his debut for Al-Tai in a 3–1 win against Al-Batin.",
+        "quote": "He made his debut on 12 February 2022, in the 3–1 win against Al-Batin.",
+        "rejected": true
+      },
+      {
+        "type": "event",
+        "text": "Al-Aqidi guided Saudi Arabia U23 to win the AFC U-23 Asian Cup without conceding a single goal.",
+        "quote": "guiding the team to conquer the first title without conceding a single goal",
+        "rejected": true
+      },
+      {
+        "type": "event",
+        "text": "Al-Aqidi was named in the 26-man squad for the 2026 FIFA World Cup.",
+        "quote": "On 31 May 2026, he was named in the 26-man squad for the 2026 FIFA World Cup."
+      }
+    ],
+    "drafted_by": "qwen3.6-35b-a3b (agent07)",
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
+  },
+  "team": "Saudi Arabia",
+  "squad_number": 1
+}

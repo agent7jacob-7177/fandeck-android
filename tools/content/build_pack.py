@@ -13,6 +13,13 @@ Usage:
     python3 tools/content/build_pack.py --sport soccer --approve
     python3 tools/content/build_pack.py --register-extra soccer/wc2026.json \
         --pack-id soccer-wc2026 --title "World Cup 2026"
+    python3 tools/content/build_pack.py --build-extra soccer/wc2026.json --athletes-dir soccer-wc2026 \
+        --list wc2026.csv --pack-id soccer-wc2026 --title "World Cup 2026"
+
+`--build-extra` writes an extra pack file (DATA_FORMAT 4a) from the checked or approved drafts in
+content/athletes/<athletes-dir>/, in the order of the list, with `team` and `squad_number` from the
+list's columns. It applies the pack data rules like a featured build, but leaves index.json and the
+app's assets alone: listing the pack is the separate `--register-extra` step.
 
 `--register-extra` lists an extra pack (DATA_FORMAT sections 3 and 4a) that its own pipeline wrote
 to content/v1/<path>: it bumps the pack's version in `extra_packs`, writes pack_id, title, sport and
@@ -540,6 +547,75 @@ def register_extra_pack(path: str, pack_id: str, title: str) -> dict:
     return {"pack_id": pack_id, "pack_version": version, "count": len(athletes), "validate_ok": _run_validate()}
 
 
+def build_extra_pack(
+    path: str,
+    athletes_dir: str,
+    list_csv: str,
+    pack_id: str,
+    title: str,
+    strip_evidence: bool = False,
+) -> dict:
+    """Write content/v1/<path> from the checked/approved drafts in content/athletes/<athletes_dir>/.
+
+    Athletes follow the list's row order; `team` and `squad_number` come from the list (columns `team`,
+    `squad_number`). A draft still at `draft` status, or missing, is left out and reported. The
+    pack_version is one above the index's entry for pack_id (1 when not listed yet), which is the
+    version `--register-extra` gives it. With `strip_evidence`, `review.evidence` (the drafting quotes,
+    kept in the drafts and the check report) is left out of the pack to keep the download small.
+    """
+    import csv
+
+    with open(BASE / "content" / "lists" / list_csv, newline="", encoding="utf-8") as f:
+        rows = list(csv.DictReader(f))
+    by_id = {a.get("id"): a for a in _load_all_athletes(athletes_dir)}
+    athletes, left_out = [], []
+    sports = set()
+    for row in rows:
+        ath = by_id.get(row["qid"])
+        status = ((ath or {}).get("review") or {}).get("status")
+        if ath is None or status not in ("checked", "approved"):
+            left_out.append({"id": row["qid"], "name": row.get("name"), "status": status or "missing"})
+            continue
+        if any(a["id"] == ath["id"] for a in athletes):
+            continue
+        ath["team"] = row["team"]
+        number = (row.get("squad_number") or "").strip()
+        if number.isdigit() and 1 <= int(number) <= 99:
+            ath["squad_number"] = int(number)
+        ath["reviewed"] = status == "approved"
+        athletes.append(ath)
+        sports.add(ath.get("sport"))
+    if not athletes:
+        raise ValueError(f"no checked or approved drafts in content/athletes/{athletes_dir}/")
+    if len(sports) != 1:
+        raise ValueError(f"an extra pack holds one sport; drafts have {sorted(map(str, sports))}")
+    changes = normalise_athletes(athletes_dir, athletes)
+    sport = sports.pop()
+    index = _load_json(INDEX_PATH)
+    version = 1 + max([r.get("pack_version", 0) for r in index.get("extra_packs", []) if r.get("pack_id") == pack_id] or [0])
+    out = []
+    for ath in athletes:
+        if strip_evidence and isinstance(ath.get("review"), dict):
+            ath = dict(ath, review={k: v for k, v in ath["review"].items() if k != "evidence"})
+        out.append(ath)
+    pack = {
+        "schema_version": 1,
+        "pack_id": pack_id,
+        "pack_version": version,
+        "sport": sport,
+        "title": title,
+        "generated_at": datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
+        "licence": "CC BY-SA 4.0",
+        "athletes": out,
+    }
+    pack_path = V1_DIR / path
+    _write_json(pack_path, pack)
+    print(f"Wrote {pack_path} ({len(out)} athletes, {pack_path.stat().st_size / 1e6:.1f} MB); "
+          f"left out {len(left_out)}; normalised {len(changes)}")
+    return {"path": path, "count": len(out), "pack_version": version, "left_out": left_out,
+            "normalised": len(changes), "bytes": pack_path.stat().st_size}
+
+
 # ---------------------------------------------------------------------------
 # CLI
 # ---------------------------------------------------------------------------
@@ -564,7 +640,23 @@ def main() -> None:
     )
     parser.add_argument("--pack-id", help="The extra pack's pack_id, e.g. soccer-wc2026")
     parser.add_argument("--title", help="The extra pack's title, e.g. 'World Cup 2026'")
+    parser.add_argument(
+        "--build-extra",
+        metavar="PATH",
+        help="Write the extra pack content/v1/PATH from checked drafts (needs --athletes-dir, --list, --pack-id, --title)",
+    )
+    parser.add_argument("--athletes-dir", help="Directory under content/athletes/ with the extra pack's drafts")
+    parser.add_argument("--list", help="CSV under content/lists/ with the extra pack's rows (team, squad_number)")
+    parser.add_argument("--strip-evidence", action="store_true", help="Leave review.evidence out of the extra pack")
     args = parser.parse_args()
+
+    if args.build_extra:
+        if not (args.athletes_dir and args.list and args.pack_id and args.title):
+            parser.error("--build-extra needs --athletes-dir, --list, --pack-id and --title")
+        result = build_extra_pack(args.build_extra, args.athletes_dir, args.list, args.pack_id, args.title,
+                                  strip_evidence=args.strip_evidence)
+        print(json.dumps({k: v for k, v in result.items() if k != "left_out"} | {"left_out": len(result["left_out"])}, indent=2))
+        sys.exit(0)
 
     if args.register_extra:
         if not args.pack_id or not args.title:

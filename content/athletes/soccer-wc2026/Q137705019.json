@@ -1,0 +1,123 @@
+{
+  "id": "Q137705019",
+  "name": "Ayoube Amaimouni",
+  "sport": "soccer",
+  "reviewed": false,
+  "description": "Moroccan footballer",
+  "birth_date": "2004-11-30",
+  "birth_place": "Vic",
+  "countries": [
+    "Morocco"
+  ],
+  "positions": [
+    "midfielder"
+  ],
+  "height_cm": 178,
+  "intro": {
+    "text": "Ayoube Amaimouni-Echghouyabe is a professional footballer who plays as a winger for Bundesliga club Eintracht Frankfurt. Born in Spain, he plays for the Morocco national team.",
+    "source_url": "https://en.wikipedia.org/wiki/Ayoube_Amaimouni",
+    "licence": "CC BY-SA 4.0"
+  },
+  "teams": [
+    {
+      "team_id": "Q566145",
+      "team_name": "SpVgg Erkenschwick",
+      "kind": "club",
+      "start": "2023",
+      "end": "2024",
+      "loan": false,
+      "stats": {}
+    },
+    {
+      "team_id": "Q16637410",
+      "team_name": "TSG 1899 Hoffenheim II",
+      "kind": "club",
+      "start": "2024",
+      "end": "2025",
+      "loan": false,
+      "stats": {}
+    },
+    {
+      "team_id": "Q97905908",
+      "team_name": "Eintracht Frankfurt",
+      "kind": "club",
+      "start": "2026",
+      "loan": false,
+      "stats": {}
+    }
+  ],
+  "awards": [],
+  "facts": [],
+  "events": [
+    {
+      "date": "2026-05-26",
+      "kind": "milestone",
+      "text": "He was named in Morocco's 26-man squad for the 2026 FIFA World Cup.",
+      "source_url": "https://en.wikipedia.org/wiki/Ayoube_Amaimouni"
+    }
+  ],
+  "links": {
+    "wikipedia": "https://en.wikipedia.org/wiki/Ayoube_Amaimouni"
+  },
+  "sources": [
+    "https://www.wikidata.org/wiki/Q137705019",
+    "https://en.wikipedia.org/wiki/Ayoube_Amaimouni"
+  ],
+  "review": {
+    "status": "checked",
+    "flags": [
+      "no_photo",
+      "no_club_stats",
+      "fewer_than_3_facts",
+      "position_differs_from_list",
+      "no_national_spell"
+    ],
+    "evidence": [
+      {
+        "type": "fact",
+        "text": "Ayoube Amaimouni was born on 30 November 2004 in Vic, Spain.",
+        "quote": "Amaimouni-Echghouyabe was born on 30 November 2004... Born in Vic, Spain",
+        "rejected": true
+      },
+      {
+        "type": "fact",
+        "text": "He plays as a winger for the Morocco national team.",
+        "quote": "he plays for the Morocco national team.",
+        "rejected": true
+      },
+      {
+        "type": "fact",
+        "text": "He scored eighteen goals in thirty league appearances for SpVgg Erkenschwick.",
+        "quote": "he made thirty league appearances and scored eighteen goals.",
+        "rejected": true
+      },
+      {
+        "type": "fact",
+        "text": "He scored sixteen goals in forty-six league appearances for TSG Hoffenheim II.",
+        "quote": "he made forty-six league appearances and scored sixteen goals.",
+        "rejected": true
+      },
+      {
+        "type": "event",
+        "text": "He signed for TSG Hoffenheim II during the summer of 2024.",
+        "quote": "During the summer of 2024, he signed for German side TSG Hoffenheim II",
+        "rejected": true
+      },
+      {
+        "type": "event",
+        "text": "He signed a five-and-a-half-year contract with Eintracht Frankfurt.",
+        "quote": "On 2 January 2026, he signed a five-and-a-half-year contract with German side Eintracht Frankfurt.",
+        "rejected": true
+      },
+      {
+        "type": "event",
+        "text": "He was named in Morocco's 26-man squad for the 2026 FIFA World Cup.",
+        "quote": "On 26 May 2026, Amaimouni was named in Morocco's 26-man squad for the 2026 FIFA World Cup."
+      }
+    ],
+    "drafted_by": "qwen3.6-35b-a3b (agent7)",
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
+  },
+  "team": "Morocco",
+  "squad_number": 21
+}

@@ -1,0 +1,161 @@
+{
+  "id": "Q56222105",
+  "name": "Alfie Jones",
+  "sport": "soccer",
+  "reviewed": false,
+  "description": "English association football player (born 1997)",
+  "birth_date": "1997-10-07",
+  "birth_place": "Bristol",
+  "countries": [
+    "England",
+    "Canada"
+  ],
+  "positions": [
+    "defender"
+  ],
+  "height_cm": 191,
+  "intro": {
+    "text": "Alfie Charles Jones is a professional footballer who plays as a defender or midfielder for EFL Championship club Middlesbrough. Born in England, he plays for the Canada national team.",
+    "source_url": "https://en.wikipedia.org/wiki/Alfie_Jones",
+    "licence": "CC BY-SA 4.0"
+  },
+  "photo": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/ed/Alfie_Jones_16082025_%281%29.jpg/960px-Alfie_Jones_16082025_%281%29.jpg",
+    "page_url": "https://commons.wikimedia.org/wiki/File:Alfie_Jones_16082025_(1).jpg",
+    "credit": "Timmy96",
+    "licence": "CC0",
+    "licence_url": "http://creativecommons.org/publicdomain/zero/1.0/deed.en"
+  },
+  "teams": [
+    {
+      "team_id": "Q208635",
+      "team_name": "Canadian men's national soccer team",
+      "kind": "national",
+      "start": "2025-11-19",
+      "loan": false,
+      "stats": {
+        "goals": 0
+      }
+    },
+    {
+      "team_id": "Q319136",
+      "team_name": "St. Mirren F.C.",
+      "kind": "club",
+      "loan": false,
+      "stats": {}
+    }
+  ],
+  "awards": [],
+  "facts": [
+    {
+      "text": "Jones played on loan for St Mirren during the 2018–19 season before the agreement was terminated in January 2019.",
+      "source_url": "https://en.wikipedia.org/wiki/Alfie_Jones"
+    },
+    {
+      "text": "Jones joined Hull City on 4 September 2020 for an undisclosed fee.",
+      "source_url": "https://en.wikipedia.org/wiki/Alfie_Jones"
+    },
+    {
+      "text": "Jones scored his first goal for Hull City on 23 April 2022 in a 3–0 win over Reading.",
+      "source_url": "https://en.wikipedia.org/wiki/Alfie_Jones"
+    }
+  ],
+  "events": [
+    {
+      "date": "2019-01",
+      "kind": "other",
+      "text": "Jones's loan agreement with St Mirren was terminated.",
+      "source_url": "https://en.wikipedia.org/wiki/Alfie_Jones"
+    },
+    {
+      "date": "2020-09-08",
+      "kind": "debut",
+      "text": "Jones made his debut for Hull City in a match against Leicester City U21.",
+      "source_url": "https://en.wikipedia.org/wiki/Alfie_Jones"
+    },
+    {
+      "date": "2022-04-23",
+      "kind": "milestone",
+      "text": "Jones scored his first goal for Hull City.",
+      "source_url": "https://en.wikipedia.org/wiki/Alfie_Jones"
+    }
+  ],
+  "links": {
+    "wikipedia": "https://en.wikipedia.org/wiki/Alfie_Jones"
+  },
+  "sources": [
+    "https://www.wikidata.org/wiki/Q56222105",
+    "https://en.wikipedia.org/wiki/Alfie_Jones",
+    "https://commons.wikimedia.org/wiki/File:Alfie_Jones_16082025_(1).jpg"
+  ],
+  "review": {
+    "status": "checked",
+    "flags": [
+      "no_club_stats",
+      "club_not_in_teams"
+    ],
+    "evidence": [
+      {
+        "type": "fact",
+        "text": "Alfie Jones was born on 7 October 1997.",
+        "quote": "Alfie Charles Jones (born 7 October 1997)",
+        "rejected": true,
+        "reason": "check: only repeats the birth date"
+      },
+      {
+        "type": "fact",
+        "text": "Jones played on loan for St Mirren during the 2018–19 season before the agreement was terminated in January 2019.",
+        "quote": "Jones played on loan for Scottish Premiership club St Mirren during the 2018–19 season, but the agreement was terminated by St Mirren in January 2019."
+      },
+      {
+        "type": "fact",
+        "text": "Jones joined Hull City on 4 September 2020 for an undisclosed fee.",
+        "quote": "On 4 September 2020, Jones joined League One side Hull City for an undisclosed fee"
+      },
+      {
+        "type": "fact",
+        "text": "Jones scored his first goal for Hull City on 23 April 2022 in a 3–0 win over Reading.",
+        "quote": "On 23 April 2022, Jones scored his first goal for the Tigers, netting the second of three goals in Hull's 3–0 home win over Reading."
+      },
+      {
+        "type": "fact",
+        "text": "Jones won the EFL League One title with Hull City in the 2020–21 season.",
+        "quote": "EFL League One: 2020–21",
+        "rejected": true
+      },
+      {
+        "type": "event",
+        "text": "Jones's loan agreement with St Mirren was terminated.",
+        "quote": "the agreement was terminated by St Mirren in January 2019."
+      },
+      {
+        "type": "event",
+        "text": "Jones signed with Hull City.",
+        "quote": "On 4 September 2020, Jones joined League One side Hull City for an undisclosed fee",
+        "rejected": true,
+        "reason": "check: same quote as a kept fact"
+      },
+      {
+        "type": "event",
+        "text": "Jones made his debut for Hull City in a match against Leicester City U21.",
+        "quote": "He made his debut for the club on 8 September 2020, in the 1–2 loss to Leicester City U21"
+      },
+      {
+        "type": "event",
+        "text": "Jones scored his first goal for Hull City.",
+        "quote": "On 23 April 2022, Jones scored his first goal for the Tigers"
+      },
+      {
+        "type": "event",
+        "text": "Jones joined Middlesbrough.",
+        "quote": "In July 2025, Jones joined Middlesbrough.",
+        "rejected": true,
+        "reason": "check: transfer that repeats a team spell"
+      }
+    ],
+    "drafted_by": "qwen3.6-35b-a3b (agent07)",
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
+  },
+  "team": "Canada",
+  "squad_number": 3
+}

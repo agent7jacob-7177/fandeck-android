@@ -1,0 +1,123 @@
+{
+  "id": "Q20888302",
+  "name": "Gustavo Velásquez",
+  "sport": "soccer",
+  "reviewed": false,
+  "description": "Paraguayan association football player",
+  "birth_date": "1991-04-17",
+  "birth_place": "Villa del Rosario",
+  "countries": [
+    "Paraguay"
+  ],
+  "positions": [
+    "defender"
+  ],
+  "height_cm": 180,
+  "intro": {
+    "text": "Víctor Gustavo Velázquez Ramos is a Paraguayan professional footballer who plays as a centre-back for Cerro Porteño and the Paraguay national team.",
+    "source_url": "https://en.wikipedia.org/wiki/Gustavo_Vel%C3%A1zquez",
+    "licence": "CC BY-SA 4.0"
+  },
+  "photo": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7a/Gustavo_Velazquez_France_v_Paraguay_4_July_2026-033.jpg/960px-Gustavo_Velazquez_France_v_Paraguay_4_July_2026-033.jpg",
+    "page_url": "https://commons.wikimedia.org/wiki/File:Gustavo_Velazquez_France_v_Paraguay_4_July_2026-033.jpg",
+    "credit": "Bryan Berlin",
+    "licence": "CC BY-SA 4.0",
+    "licence_url": "https://creativecommons.org/licenses/by-sa/4.0"
+  },
+  "teams": [
+    {
+      "team_id": "Q603101",
+      "team_name": "Club Nacional",
+      "kind": "club",
+      "loan": false,
+      "stats": {}
+    }
+  ],
+  "awards": [],
+  "facts": [
+    {
+      "text": "Velázquez joined FC Juárez in 2019.",
+      "source_url": "https://en.wikipedia.org/wiki/Gustavo_Vel%C3%A1zquez"
+    }
+  ],
+  "events": [
+    {
+      "date": "2022-02-10",
+      "kind": "other",
+      "text": "Velázquez joined Newell's Old Boys on loan from Juárez.",
+      "source_url": "https://en.wikipedia.org/wiki/Gustavo_Vel%C3%A1zquez"
+    },
+    {
+      "date": "2026-06-01",
+      "kind": "other",
+      "text": "Velázquez was announced as part of the Paraguay squad for the 2026 FIFA World Cup.",
+      "source_url": "https://en.wikipedia.org/wiki/Gustavo_Vel%C3%A1zquez"
+    }
+  ],
+  "links": {
+    "wikipedia": "https://en.wikipedia.org/wiki/Gustavo_Vel%C3%A1zquez"
+  },
+  "sources": [
+    "https://www.wikidata.org/wiki/Q20888302",
+    "https://en.wikipedia.org/wiki/Gustavo_Vel%C3%A1zquez",
+    "https://commons.wikimedia.org/wiki/File:Gustavo_Velazquez_France_v_Paraguay_4_July_2026-033.jpg"
+  ],
+  "review": {
+    "status": "checked",
+    "flags": [
+      "no_club_stats",
+      "fewer_than_3_facts",
+      "club_not_in_teams",
+      "no_national_spell",
+      "name_differs"
+    ],
+    "evidence": [
+      {
+        "type": "fact",
+        "text": "Gustavo Velásquez is a Paraguayan professional footballer who plays as a centre-back.",
+        "quote": "Víctor Gustavo Velázquez Ramos (born 17 April 1991) is a Paraguayan professional footballer who plays as a centre-back",
+        "rejected": true,
+        "reason": "check: present-tense club or role claim"
+      },
+      {
+        "type": "fact",
+        "text": "Velázquez joined FC Juárez in 2019.",
+        "quote": "Velázquez joined FC Juárez in 2019."
+      },
+      {
+        "type": "fact",
+        "text": "Velázquez represented Paraguay at the 2024 Copa América.",
+        "quote": "He represented Paraguay at the 2024 Copa América.",
+        "rejected": true
+      },
+      {
+        "type": "event",
+        "text": "Velázquez joined FC Juárez.",
+        "quote": "Velázquez joined FC Juárez in 2019.",
+        "rejected": true,
+        "reason": "check: same quote as a kept fact"
+      },
+      {
+        "type": "event",
+        "text": "Velázquez joined Newell's Old Boys on loan from Juárez.",
+        "quote": "On 10 February 2022, Velázquez joined Newell's Old Boys on loan from Juárez."
+      },
+      {
+        "type": "event",
+        "text": "Velázquez made his debut for the Paraguay national team in a friendly against Peru.",
+        "quote": "Velázquez made his debut for the Paraguay national team on 7 June 2024 in a friendly against Peru at Estadio Monumental.",
+        "rejected": true
+      },
+      {
+        "type": "event",
+        "text": "Velázquez was announced as part of the Paraguay squad for the 2026 FIFA World Cup.",
+        "quote": "On 1 June 2026, Velázquez was announced as part of the Paraguay squad for the 2026 FIFA World Cup."
+      }
+    ],
+    "drafted_by": "qwen3.6-35b-a3b (agent07)",
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
+  },
+  "team": "Paraguay",
+  "squad_number": 2
+}

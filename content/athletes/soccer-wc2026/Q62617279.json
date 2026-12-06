@@ -1,0 +1,128 @@
+{
+  "id": "Q62617279",
+  "name": "Egil Selvik",
+  "sport": "soccer",
+  "reviewed": false,
+  "description": "Norwegian association football goalkeeper (born 1997)",
+  "birth_date": "1997-07-30",
+  "birth_place": "Sandnes Municipality",
+  "countries": [
+    "Norway"
+  ],
+  "positions": [
+    "goalkeeper"
+  ],
+  "height_cm": 187,
+  "intro": {
+    "text": "Egil Selvik is a Norwegian professional footballer who plays as a goalkeeper for Ligue 1 club Brest, on loan from EFL Championship club Watford, and the Norway national team.",
+    "source_url": "https://en.wikipedia.org/wiki/Egil_Selvik",
+    "licence": "CC BY-SA 4.0"
+  },
+  "photo": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/df/Norway_Italy_-_June_2025_A_07_%28cropped%29.jpg/960px-Norway_Italy_-_June_2025_A_07_%28cropped%29.jpg",
+    "page_url": "https://commons.wikimedia.org/wiki/File:Norway_Italy_-_June_2025_A_07_(cropped).jpg",
+    "credit": "MichaelEmilio",
+    "licence": "CC BY 4.0",
+    "licence_url": "https://creativecommons.org/licenses/by/4.0"
+  },
+  "teams": [
+    {
+      "team_id": "Q215302",
+      "team_name": "Odds BK",
+      "kind": "club",
+      "loan": false,
+      "stats": {}
+    }
+  ],
+  "awards": [],
+  "facts": [
+    {
+      "text": "Selvik signed a contract with Udinese in Italy on 10 January 2025.",
+      "source_url": "https://en.wikipedia.org/wiki/Egil_Selvik"
+    }
+  ],
+  "events": [
+    {
+      "date": "2023-09-07",
+      "kind": "debut",
+      "text": "Selvik made his debut for the Norwegian senior squad in a friendly match against Jordan.",
+      "source_url": "https://en.wikipedia.org/wiki/Egil_Selvik"
+    },
+    {
+      "date": "2026-05-21",
+      "kind": "milestone",
+      "text": "Selvik was selected for the 26-man Norway squad for the 2026 FIFA World Cup.",
+      "source_url": "https://en.wikipedia.org/wiki/Egil_Selvik"
+    }
+  ],
+  "links": {
+    "wikipedia": "https://en.wikipedia.org/wiki/Egil_Selvik"
+  },
+  "sources": [
+    "https://www.wikidata.org/wiki/Q62617279",
+    "https://en.wikipedia.org/wiki/Egil_Selvik",
+    "https://commons.wikimedia.org/wiki/File:Norway_Italy_-_June_2025_A_07_(cropped).jpg"
+  ],
+  "review": {
+    "status": "checked",
+    "flags": [
+      "no_club_stats",
+      "fewer_than_3_facts",
+      "club_not_in_teams",
+      "no_national_spell"
+    ],
+    "evidence": [
+      {
+        "type": "fact",
+        "text": "Egil Selvik is a Norwegian professional footballer born on 30 July 1997.",
+        "quote": "Egil Selvik (born 30 July 1997) is a Norwegian professional footballer",
+        "rejected": true,
+        "reason": "check: only repeats the birth date"
+      },
+      {
+        "type": "fact",
+        "text": "Selvik plays as a goalkeeper for the Norway national team.",
+        "quote": "plays as a goalkeeper for ... the Norway national team",
+        "rejected": true
+      },
+      {
+        "type": "fact",
+        "text": "Selvik signed a contract with Udinese in Italy on 10 January 2025.",
+        "quote": "On 10 January 2025, Selvik moved abroad to Italy, signing a contract with Udinese"
+      },
+      {
+        "type": "fact",
+        "text": "Selvik joined Watford on 31 January 2025 for an undisclosed fee.",
+        "quote": "moving on to EFL Championship club Watford for an undisclosed fee on 31 January",
+        "rejected": true,
+        "reason": "check: number(s) 2025 not in the quote"
+      },
+      {
+        "type": "event",
+        "text": "Selvik made his debut for the Norwegian senior squad in a friendly match against Jordan.",
+        "quote": "Selvik debuted for the Norwegian senior squad on 7 September 2023 in a friendly match against Jordan."
+      },
+      {
+        "type": "event",
+        "text": "Selvik signed a contract with the Italian club Udinese.",
+        "quote": "On 10 January 2025, Selvik moved abroad to Italy, signing a contract with Udinese.",
+        "rejected": true
+      },
+      {
+        "type": "event",
+        "text": "Selvik transferred to Watford for an undisclosed fee.",
+        "quote": "moving on to EFL Championship club Watford for an undisclosed fee on 31 January",
+        "rejected": true
+      },
+      {
+        "type": "event",
+        "text": "Selvik was selected for the 26-man Norway squad for the 2026 FIFA World Cup.",
+        "quote": "On 21 May 2026, Selvik was included in the 26-man squad selected by Norway national team manager Ståle Solbakken for the 2026 FIFA World Cup."
+      }
+    ],
+    "drafted_by": "qwen3.6-35b-a3b (agent07)",
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
+  },
+  "team": "Norway",
+  "squad_number": 13
+}

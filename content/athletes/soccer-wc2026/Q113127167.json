@@ -1,0 +1,149 @@
+{
+  "id": "Q113127167",
+  "name": "Yang Hyun-jun",
+  "sport": "soccer",
+  "reviewed": false,
+  "description": "South Korean association football player",
+  "birth_date": "2002-05-25",
+  "birth_place": "Busan",
+  "countries": [
+    "South Korea"
+  ],
+  "positions": [
+    "midfielder"
+  ],
+  "height_cm": 179,
+  "intro": {
+    "text": "Yang Hyun-jun is a South Korean professional footballer who plays as a winger for Scottish Premiership club Celtic and the South Korea national team.",
+    "source_url": "https://en.wikipedia.org/wiki/Yang_Hyun-jun",
+    "licence": "CC BY-SA 4.0"
+  },
+  "photo": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a6/Celtic-20240722-062_%28cropped%29.jpg/960px-Celtic-20240722-062_%28cropped%29.jpg",
+    "page_url": "https://commons.wikimedia.org/wiki/File:Celtic-20240722-062_(cropped).jpg",
+    "credit": "Hameltion",
+    "licence": "CC BY-SA 4.0",
+    "licence_url": "https://creativecommons.org/licenses/by-sa/4.0"
+  },
+  "teams": [
+    {
+      "team_id": "Q484569",
+      "team_name": "Gangwon FC",
+      "kind": "club",
+      "start": "2021",
+      "loan": false,
+      "stats": {}
+    },
+    {
+      "team_id": "Q488454",
+      "team_name": "South Korea national under-23 football team",
+      "kind": "youth",
+      "start": "2022",
+      "loan": false,
+      "stats": {}
+    }
+  ],
+  "awards": [],
+  "facts": [
+    {
+      "text": "Yang won the K League 1 Young Player of the Year award in 2022.",
+      "source_url": "https://en.wikipedia.org/wiki/Yang_Hyun-jun"
+    },
+    {
+      "text": "Yang helped Celtic surpass the record of 55 Scottish league titles in the 2025–26 season.",
+      "source_url": "https://en.wikipedia.org/wiki/Yang_Hyun-jun"
+    }
+  ],
+  "events": [
+    {
+      "date": "2021",
+      "kind": "debut",
+      "text": "Yang joined Gangwon FC after graduating from high school.",
+      "source_url": "https://en.wikipedia.org/wiki/Yang_Hyun-jun"
+    },
+    {
+      "date": "2026-06-18",
+      "kind": "debut",
+      "text": "Yang made his FIFA World Cup debut in a 1–0 defeat to Mexico.",
+      "source_url": "https://en.wikipedia.org/wiki/Yang_Hyun-jun"
+    }
+  ],
+  "links": {
+    "wikipedia": "https://en.wikipedia.org/wiki/Yang_Hyun-jun",
+    "instagram": "yang.hyunjunx"
+  },
+  "sources": [
+    "https://www.wikidata.org/wiki/Q113127167",
+    "https://en.wikipedia.org/wiki/Yang_Hyun-jun",
+    "https://commons.wikimedia.org/wiki/File:Celtic-20240722-062_(cropped).jpg"
+  ],
+  "review": {
+    "status": "checked",
+    "flags": [
+      "no_club_stats",
+      "fewer_than_3_facts",
+      "record_claim",
+      "club_not_in_teams",
+      "no_national_spell",
+      "position_from_list"
+    ],
+    "evidence": [
+      {
+        "type": "fact",
+        "text": "Yang Hyun-jun was born on 25 May 2002.",
+        "quote": "Yang Hyun-jun (Korean: 양현준; born 25 May 2002)",
+        "rejected": true,
+        "reason": "check: only repeats the birth date"
+      },
+      {
+        "type": "fact",
+        "text": "Yang signed a five-year deal with Celtic in July 2023.",
+        "quote": "On 24 July, Celtic announced that Yang had signed on a five-year deal for an undisclosed fee.",
+        "rejected": true,
+        "reason": "check: number(s) 2023 not in the quote"
+      },
+      {
+        "type": "fact",
+        "text": "Yang won the K League 1 Young Player of the Year award in 2022.",
+        "quote": "K League 1 Young Player of the Year: 2022"
+      },
+      {
+        "type": "fact",
+        "text": "Yang helped Celtic surpass the record of 55 Scottish league titles in the 2025–26 season.",
+        "quote": "In the 2025–26 season, he was promoted from substitute to starter at the club, and helped them surpass the record of 55 Scottish league titles, set by Rangers."
+      },
+      {
+        "type": "event",
+        "text": "Yang joined Gangwon FC after graduating from high school.",
+        "quote": "Yang joined Gangwon FC just after graduating from high school in 2021."
+      },
+      {
+        "type": "event",
+        "text": "Yang made his Celtic debut in a 4–2 victory over Ross County.",
+        "quote": "Yang made his Celtic debut in a 4–2 victory over Ross County on 5 August.",
+        "rejected": true
+      },
+      {
+        "type": "event",
+        "text": "Yang made his UEFA Champions League debut as a starter in a 2–1 defeat to Lazio.",
+        "quote": "He also made his UEFA Champions League debut as a starter in a 2–1 defeat to Lazio on 4 October.",
+        "rejected": true
+      },
+      {
+        "type": "event",
+        "text": "Yang made his FIFA World Cup debut in a 1–0 defeat to Mexico.",
+        "quote": "On 18 June 2026, he made his FIFA World Cup debut in a 1–0 defeat to Mexico."
+      },
+      {
+        "type": "event",
+        "text": "Celtic extended Yang's contract until 2030.",
+        "quote": "The following week, Celtic extended their contract with him until 2030.",
+        "rejected": true
+      }
+    ],
+    "drafted_by": "qwen3.6-35b-a3b (agent7)",
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
+  },
+  "team": "South Korea",
+  "squad_number": 20
+}

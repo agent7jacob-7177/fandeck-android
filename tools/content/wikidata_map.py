@@ -338,6 +338,15 @@ POSITION_ALIASES: dict[str, dict[str, str]] = {
         "center forward": "centre-forward",
         "centre forward": "centre-forward",
         "center-forward": "centre-forward",
+        "left winger": "winger",
+        "right winger": "winger",
+        "inverted winger": "winger",
+        "left-back": "full-back",
+        "right-back": "full-back",
+        "left back": "full-back",
+        "right back": "full-back",
+        "attacker": "forward",
+        "stopper": "centre-back",
     },
 }
 

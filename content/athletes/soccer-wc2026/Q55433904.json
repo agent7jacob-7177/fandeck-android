@@ -1,0 +1,147 @@
+{
+  "id": "Q55433904",
+  "name": "Márcio Rosa",
+  "sport": "soccer",
+  "reviewed": false,
+  "description": "Cape Verdean association football player",
+  "birth_date": "1997-02-23",
+  "birth_place": "Praia",
+  "countries": [
+    "Cape Verde"
+  ],
+  "positions": [
+    "goalkeeper"
+  ],
+  "height_cm": 186,
+  "intro": {
+    "text": "Márcio Salomão Brazão da Rosa is a Cape Verdean professional footballer who plays as a goalkeeper for Liga I club UTA Arad and the Cape Verde national team.",
+    "source_url": "https://en.wikipedia.org/wiki/M%C3%A1rcio_Rosa",
+    "licence": "CC BY-SA 4.0"
+  },
+  "photo": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/32/Phase_de_match_Ethiopie_-_Cape_verde_%28cropped%29.jpg/960px-Phase_de_match_Ethiopie_-_Cape_verde_%28cropped%29.jpg",
+    "page_url": "https://commons.wikimedia.org/wiki/File:Phase_de_match_Ethiopie_-_Cape_verde_(cropped).jpg",
+    "credit": "Happiraphael",
+    "licence": "CC BY-SA 4.0",
+    "licence_url": "https://creativecommons.org/licenses/by-sa/4.0"
+  },
+  "teams": [
+    {
+      "team_id": "Q543467",
+      "team_name": "G.D. Chaves",
+      "kind": "club",
+      "loan": false,
+      "stats": {}
+    }
+  ],
+  "awards": [],
+  "facts": [
+    {
+      "text": "Rosa began playing football at the age of 8 with Escola de Preparação Integral de Futebol in Cape Verde.",
+      "source_url": "https://en.wikipedia.org/wiki/M%C3%A1rcio_Rosa"
+    },
+    {
+      "text": "He moved to the Portuguese club Chaves in 2015.",
+      "source_url": "https://en.wikipedia.org/wiki/M%C3%A1rcio_Rosa"
+    }
+  ],
+  "events": [
+    {
+      "date": "2016",
+      "kind": "other",
+      "text": "Rosa joined Montalegre on loan after a year in the Chaves youth academy.",
+      "source_url": "https://en.wikipedia.org/wiki/M%C3%A1rcio_Rosa"
+    },
+    {
+      "date": "2018-06-03",
+      "kind": "debut",
+      "text": "Rosa made his international debut in a match against Andorra.",
+      "source_url": "https://en.wikipedia.org/wiki/M%C3%A1rcio_Rosa"
+    },
+    {
+      "date": "2021",
+      "kind": "milestone",
+      "text": "Rosa was named in the roster for the 2021 Africa Cup of Nations.",
+      "source_url": "https://en.wikipedia.org/wiki/M%C3%A1rcio_Rosa"
+    },
+    {
+      "date": "2026-05-18",
+      "kind": "other",
+      "text": "Rosa was called up by Cape Verde's head coach for the 2026 FIFA World Cup.",
+      "source_url": "https://en.wikipedia.org/wiki/M%C3%A1rcio_Rosa"
+    }
+  ],
+  "links": {
+    "wikipedia": "https://en.wikipedia.org/wiki/M%C3%A1rcio_Rosa"
+  },
+  "sources": [
+    "https://www.wikidata.org/wiki/Q55433904",
+    "https://en.wikipedia.org/wiki/M%C3%A1rcio_Rosa",
+    "https://commons.wikimedia.org/wiki/File:Phase_de_match_Ethiopie_-_Cape_verde_(cropped).jpg"
+  ],
+  "review": {
+    "status": "checked",
+    "flags": [
+      "no_club_stats",
+      "fewer_than_3_facts",
+      "club_not_in_teams",
+      "no_national_spell"
+    ],
+    "evidence": [
+      {
+        "type": "fact",
+        "text": "Márcio Rosa was born on 23 February 1997.",
+        "quote": "born 23 February 1997",
+        "rejected": true,
+        "reason": "check: only repeats the birth date"
+      },
+      {
+        "type": "fact",
+        "text": "He plays as a goalkeeper for the Cape Verde national team.",
+        "quote": "plays as a goalkeeper for the Cape Verde national team",
+        "rejected": true
+      },
+      {
+        "type": "fact",
+        "text": "Rosa began playing football at the age of 8 with Escola de Preparação Integral de Futebol in Cape Verde.",
+        "quote": "Rosa began playing football at the age of 8 with Escola de Preparação Integral de Futebol in Cape Verde."
+      },
+      {
+        "type": "fact",
+        "text": "He moved to the Portuguese club Chaves in 2015.",
+        "quote": "He moved to the Portuguese club Chaves in 2015"
+      },
+      {
+        "type": "event",
+        "text": "Rosa moved to the Portuguese club Chaves.",
+        "quote": "He moved to the Portuguese club Chaves in 2015",
+        "rejected": true,
+        "reason": "check: same quote as a kept fact"
+      },
+      {
+        "type": "event",
+        "text": "Rosa joined Montalegre on loan after a year in the Chaves youth academy.",
+        "quote": "after a year in the youth academy joined Montalegre on loan in 2016"
+      },
+      {
+        "type": "event",
+        "text": "Rosa made his international debut in a match against Andorra.",
+        "quote": "He made his debut in a 0-0 (4-3) penalty shootout win over Andorra on 3 June 2018."
+      },
+      {
+        "type": "event",
+        "text": "Rosa was named in the roster for the 2021 Africa Cup of Nations.",
+        "quote": "He was named in the roster for the 2021 Africa Cup of Nations"
+      },
+      {
+        "type": "event",
+        "text": "Rosa was called up by Cape Verde's head coach for the 2026 FIFA World Cup.",
+        "quote": "On 18 May 2026, he was called up by Cape Verde's head coach Bubista for the 2026 FIFA World Cup."
+      }
+    ],
+    "drafted_by": "qwen3.6-35b-a3b (agent07)",
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
+  },
+  "team": "Cape Verde",
+  "squad_number": 12
+}

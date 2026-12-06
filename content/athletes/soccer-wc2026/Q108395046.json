@@ -1,0 +1,139 @@
+{
+  "id": "Q108395046",
+  "name": "Kevin Pina",
+  "sport": "soccer",
+  "reviewed": false,
+  "description": "Cape Verdean footballer",
+  "birth_date": "1997-01-27",
+  "birth_place": "Praia",
+  "countries": [
+    "Cape Verde"
+  ],
+  "positions": [
+    "midfielder"
+  ],
+  "height_cm": 181,
+  "intro": {
+    "text": "Kevin Lenini Gonçalves Pereira de Pina is a Cape Verdean professional footballer who plays as a defensive midfielder for Russian club Krasnodar and the Cape Verde national team.",
+    "source_url": "https://en.wikipedia.org/wiki/Kevin_Pina_(footballer)",
+    "licence": "CC BY-SA 4.0"
+  },
+  "photo": {
+    "url": "https://upload.wikimedia.org/wikipedia/commons/f/f1/Kevin_Pina_%28footballer%29_2022.jpg",
+    "page_url": "https://commons.wikimedia.org/wiki/File:Kevin_Pina_(footballer)_2022.jpg",
+    "credit": "Дмитрий Пукалик",
+    "licence": "CC BY-SA 3.0",
+    "licence_url": "https://creativecommons.org/licenses/by-sa/3.0"
+  },
+  "teams": [
+    {
+      "team_id": "Q220854",
+      "team_name": "FC Krasnodar",
+      "kind": "club",
+      "loan": false,
+      "stats": {}
+    }
+  ],
+  "awards": [],
+  "facts": [
+    {
+      "text": "Pina was the first player in Cape Verde's history to score at a FIFA World Cup.",
+      "source_url": "https://en.wikipedia.org/wiki/Kevin_Pina_(footballer)"
+    }
+  ],
+  "events": [
+    {
+      "date": "2018-01-13",
+      "kind": "debut",
+      "text": "Pina made his professional debut with Oliveirense in a 3–2 LigaPro loss to Benfica B.",
+      "source_url": "https://en.wikipedia.org/wiki/Kevin_Pina_(footballer)"
+    },
+    {
+      "date": "2022-03-25",
+      "kind": "debut",
+      "text": "Pina made his debut for the Cape Verde national team in a 6–0 friendly win over Liechtenstein.",
+      "source_url": "https://en.wikipedia.org/wiki/Kevin_Pina_(footballer)"
+    },
+    {
+      "date": "2022-09-08",
+      "kind": "other",
+      "text": "Pina signed a three-year contract with Krasnodar.",
+      "source_url": "https://en.wikipedia.org/wiki/Kevin_Pina_(footballer)"
+    }
+  ],
+  "links": {
+    "wikipedia": "https://en.wikipedia.org/wiki/Kevin_Pina_(footballer)"
+  },
+  "sources": [
+    "https://www.wikidata.org/wiki/Q108395046",
+    "https://en.wikipedia.org/wiki/Kevin_Pina_(footballer)",
+    "https://commons.wikimedia.org/wiki/File:Kevin_Pina_(footballer)_2022.jpg"
+  ],
+  "review": {
+    "status": "checked",
+    "flags": [
+      "no_club_stats",
+      "fewer_than_3_facts",
+      "record_claim",
+      "no_national_spell"
+    ],
+    "evidence": [
+      {
+        "type": "fact",
+        "text": "Kevin Pina was born on 27 January 1997.",
+        "quote": "born 27 January 1997",
+        "rejected": true,
+        "reason": "check: only repeats the birth date"
+      },
+      {
+        "type": "fact",
+        "text": "Pina plays as a defensive midfielder.",
+        "quote": "plays as a defensive midfielder",
+        "rejected": true,
+        "reason": "check: present-tense club or role claim"
+      },
+      {
+        "type": "fact",
+        "text": "Pina won the Russian Premier League title in the 2024–25 season.",
+        "quote": "Russian Premier League: 2024–25",
+        "rejected": true
+      },
+      {
+        "type": "fact",
+        "text": "Pina was the first player in Cape Verde's history to score at a FIFA World Cup.",
+        "quote": "He became the first player in Cape Verde's history to score at a FIFA World Cup"
+      },
+      {
+        "type": "event",
+        "text": "Pina made his professional debut with Oliveirense in a 3–2 LigaPro loss to Benfica B.",
+        "quote": "Pina made his professional debut with Oliveirense in a 3–2 LigaPro loss to Benfica B on 13 January 2018."
+      },
+      {
+        "type": "event",
+        "text": "Pina made his debut for the Cape Verde national team in a 6–0 friendly win over Liechtenstein.",
+        "quote": "He debuted with Cape Verde in a 6–0 friendly win over Liechtenstein on 25 March 2022."
+      },
+      {
+        "type": "event",
+        "text": "Pina signed a three-year contract with Krasnodar.",
+        "quote": "On 8 September 2022, Pina signed a three-year contract with the Russian Premier League club Krasnodar."
+      },
+      {
+        "type": "event",
+        "text": "Pina extended his contract with Krasnodar to June 2027.",
+        "quote": "On 16 July 2024, he extended his contract to June 2027.",
+        "rejected": true
+      },
+      {
+        "type": "event",
+        "text": "Pina scored Cape Verde's first-ever World Cup goal against Uruguay.",
+        "quote": "netting the nation's first-ever World Cup goal against Uruguay at the 2026 edition.",
+        "rejected": true
+      }
+    ],
+    "drafted_by": "qwen3.6-35b-a3b (agent7)",
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
+  },
+  "team": "Cape Verde",
+  "squad_number": 6
+}
