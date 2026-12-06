@@ -10,6 +10,7 @@ Exit 1 with a readable list of problems when anything is wrong.
 """
 from __future__ import annotations
 
+import datetime
 import json
 import re
 import sys
@@ -35,6 +36,7 @@ ALLOWED_LICENCE = re.compile(
     re.IGNORECASE,
 )
 PARTIAL_DATE_RE = re.compile(r"^\d{4}(-\d{1,2})?(-\d{1,2})?$")
+STRICT_PARTIAL_DATE_RE = re.compile(r"^\d{4}(-\d{2}(-\d{2})?)?$")
 TEAM_KINDS = {"club", "national", "youth"}
 VALID_EVENT_KINDS = {"debut", "milestone", "record", "injury", "retirement", "other"}
 
@@ -43,7 +45,19 @@ VALID_EVENT_KINDS = {"debut", "milestone", "record", "injury", "retirement", "ot
 
 def _ok_date(v):
     """Return True when *v* is a valid partial date string."""
-    return isinstance(v, str) and bool(PARTIAL_DATE_RE.match(v))
+    # Same rule as the app's PartialDate parser: the month must be 01-12 and the day a real date,
+    # so a season such as "2022-23" fails here instead of making the whole pack unreadable in the app.
+    if not (isinstance(v, str) and STRICT_PARTIAL_DATE_RE.match(v)):
+        return False
+    parts = [int(x) for x in v.split("-")]
+    if len(parts) >= 2 and not 1 <= parts[1] <= 12:
+        return False
+    if len(parts) == 3:
+        try:
+            datetime.date(*parts)
+        except ValueError:
+            return False
+    return True
 
 
 def _ok_id(v):
