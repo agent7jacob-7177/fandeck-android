@@ -1,15 +1,17 @@
 <?xml version="1.0" encoding="utf-8"?>
+<!-- Option 3 foreground. Star player: a deep-green card with a generic head and shoulders under a foil star, on amber. -->
 <vector xmlns:android="http://schemas.android.com/apk/res/android"
     android:width="108dp"
     android:height="108dp"
     android:viewportWidth="108"
     android:viewportHeight="108">
-    <!-- Rounded card shape in the safe zone -->
+    <path
+        android:fillColor="#082A1F"
+        android:pathData="M42.83,27.31 L70.68,30.24 C73.43,30.53 75.42,32.99 75.13,35.74 L70.66,78.24 C70.37,80.98 67.91,82.97 65.17,82.69 L37.32,79.76 C34.57,79.47 32.58,77.01 32.87,74.26 L37.34,31.76 C37.63,29.02 40.09,27.03 42.83,27.31 Z" />
     <path
         android:fillColor="#FFFFFF"
-        android:pathData="M38,30h32a4,4 0 0 1 4,4v40a4,4 0 0 1 -4,4H38a4,4 0 0 1 -4,-4V34a4,4 0 0 1 4,-4z" />
-    <!-- Letter F -->
+        android:pathData="M54.63,49.03 C57.04,49.29 58.8,51.45 58.54,53.87 C58.29,56.29 56.12,58.04 53.71,57.78 C51.29,57.53 49.54,55.37 49.79,52.95 C50.05,50.53 52.21,48.78 54.63,49.03 Z M41.49,68.77 C42.35,60.65 47.55,58.47 53.57,59.1 C59.59,59.73 64.22,62.95 63.37,71.07 L41.49,68.77 Z" />
     <path
-        android:fillColor="#0B3D2E"
-        android:pathData="M45,38h20v6H52v7h10v6H52v13h-7z" />
+        android:fillColor="#FFB86A"
+        android:pathData="M56.25,33.62 L57.53,37.91 L61.93,38.73 L58.24,41.27 L58.82,45.71 L55.26,42.99 L51.22,44.91 L52.71,40.69 L49.63,37.44 L54.11,37.55 Z" />
 </vector>

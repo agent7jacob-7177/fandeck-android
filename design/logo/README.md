@@ -1,7 +1,7 @@
 # Launcher icon options (task 557)
 
-Three adaptive launcher icon options for Jacob to choose from. **None is applied**: the app still
-uses `app/src/main/res/drawable/ic_launcher_*.xml`.
+Three adaptive launcher icon options for Jacob to choose from. **Jacob chose option 3 (Star player)
+on 2026-12-06**; it is applied in `app/src/main/res/drawable/ic_launcher_*.xml` (task 557).
 
 | Option | Idea | Background | Foreground |
 |---|---|---|---|
