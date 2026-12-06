@@ -50,3 +50,19 @@ python3 tools/content/validate.py --extra soccer/wc2026.json
 - `check_extra.py` is the machine fact check (rules in its docstring). It sets `review.status` to `checked`, keeps `reviewed: false`, writes `team` and `squad_number` from this list, and writes `content/review/wc2026_check.{json,md}`: every kept item with its quote, every dropped item with the reason, the flags, and a 10% spot-check sample spread over the teams.
 - `--strip-evidence` keeps the drafting quotes out of the downloaded pack; they stay in the drafts and the check report.
 - Listing the pack in `content/v1/index.json` (`build_pack.py --register-extra`) is the publish step (task 538), after the spot check sets `reviewed: true` / `approved` on the cards it read.
+
+### Spot check (task 536)
+
+Every flagged card and the 10% sample are read item by item against their quotes (`tools/content/spot_check.py`, rules in its docstring); the cards that pass become `reviewed: true`, review.status `approved`, `approved_by` "Opus spot check, task 536". The rest stay `reviewed: false` / `checked`.
+
+```
+python3 tools/content/spot_check.py export --athletes-dir soccer-wc2026 \
+    --report content/review/wc2026_check.json --out /tmp/shards --shards 8   # cards + quotes + hints to read
+python3 tools/content/spot_check.py apply --athletes-dir soccer-wc2026 \
+    --log content/review/wc2026_spot_check.json /tmp/shards/decisions_*.json  # keep / fix / drop, approve / hold
+python3 tools/content/spot_check.py page --athletes-dir soccer-wc2026 \
+    --report content/review/wc2026_check.json --log content/review/wc2026_spot_check.json \
+    --out content/review/wc2026_sample.html                                   # 20 cards for a human read
+```
+
+A later `check_extra.py` run keeps approved cards approved (it refreshes their flags only). Results and open questions: `content/review/WC2026_REVIEW.md`.
