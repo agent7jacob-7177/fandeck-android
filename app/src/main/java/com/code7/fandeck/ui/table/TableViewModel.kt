@@ -9,6 +9,7 @@ import com.code7.fandeck.data.settings.DeckChoice
 import com.code7.fandeck.data.user.Interest
 import com.code7.fandeck.data.user.InterestRepository
 import com.code7.fandeck.data.user.Pin
+import com.code7.fandeck.data.user.TableSpot
 import com.code7.fandeck.data.user.UserRepository
 import com.code7.fandeck.domain.table.Dealer
 import com.code7.fandeck.domain.table.DeckOptions
@@ -28,7 +29,8 @@ import kotlinx.coroutines.launch
 import java.util.Random
 
 /**
- * One card on the table, in deal order. [slot] is the saved table position of a pinned card.
+ * One card on the table, in deal order. [slot] is the saved table position of a pinned card, and
+ * [spot] where it was last dropped by hand, normalised to the table (task 555).
  * [landings] counts the times the card was put back down from the overlay since the deal; each one
  * plays the landing (overshoot and glow).
  */
@@ -39,6 +41,7 @@ data class TableCardUi(
     val badge: String?,
     val slot: Int?,
     val landings: Int = 0,
+    val spot: TableSpot? = null,
 )
 
 /** What the table says after a deal: the first-launch toast (screen 1) or the gesture tip (screen 2). */
@@ -108,6 +111,7 @@ data class DeckLabel(
  * [deck] is the stored deck choice and [saveDeck] stores a new one (task 534). The featured deck
  * deals reviewed athletes only; an extra pack's deck deals its athletes, reviewed or not.
  */
+@Suppress("TooManyFunctions") // one entry point per table action; the deal rules live in Dealer and Decks
 class TableViewModel(
     private val content: ContentRepository,
     private val user: UserRepository,
@@ -294,6 +298,17 @@ class TableViewModel(
         viewModelScope.launch { user.setSlot(athleteId, slot) }
     }
 
+    /**
+     * Saves where card [athleteId] was dropped (task 555), so a pinned card lies there again after
+     * a restart or the next deal. Kept only for pinned cards; an unpinned card's drop is ignored.
+     */
+    fun keepSpot(
+        athleteId: String,
+        spot: TableSpot,
+    ) {
+        viewModelScope.launch { user.setSpot(athleteId, spot) }
+    }
+
     private suspend fun deal() {
         val choice = chosen.value ?: deck.first().also { chosen.compareAndSet(null, it) }
         val extras = content.extraPacks.value
@@ -349,6 +364,7 @@ class TableViewModel(
                     badge = pin?.badge,
                     slot = pin?.slot,
                     landings = card.landings,
+                    spot = pin?.spot,
                 )
             },
         notice = notice,

@@ -19,6 +19,15 @@ data class PinSnapshot(
     val awards: List<Award> = emptyList(),
 )
 
+/**
+ * Where a card lies on the table (task 555): its centre as a fraction of the table's width ([x])
+ * and height ([y]), each 0..1, so it means the same spot after a rotation or on another screen.
+ */
+data class TableSpot(
+    val x: Float,
+    val y: Float,
+)
+
 data class Pin(
     val athleteId: String,
     val name: String,
@@ -28,6 +37,7 @@ data class Pin(
     val snapshot: PinSnapshot?,
     val slot: Int?,
     val badge: String?,
+    val spot: TableSpot? = null,
 )
 
 class UserRepository(
@@ -68,6 +78,12 @@ class UserRepository(
         slot: Int?,
     ) = dao.setSlot(id, slot)
 
+    /** Keeps where pinned card [id] was dropped; null forgets it. Does nothing when [id] is not pinned. */
+    suspend fun setSpot(
+        id: String,
+        spot: TableSpot?,
+    ) = dao.setSpot(id, spot?.x?.coerceIn(0f, 1f), spot?.y?.coerceIn(0f, 1f))
+
     /** A null [text] clears the badge. Does nothing when [id] is not pinned. */
     suspend fun setBadge(
         id: String,
@@ -100,6 +116,7 @@ class UserRepository(
             snapshot = snapshot?.let(::decodeSnapshot),
             slot = slot,
             badge = badge,
+            spot = if (spotX != null && spotY != null) TableSpot(spotX, spotY) else null,
         )
 
     // An unreadable snapshot counts as none, so the next check saves a fresh one.

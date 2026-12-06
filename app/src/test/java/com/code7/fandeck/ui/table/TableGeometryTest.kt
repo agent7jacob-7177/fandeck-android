@@ -1,5 +1,6 @@
 package com.code7.fandeck.ui.table
 
+import com.code7.fandeck.data.user.TableSpot
 import com.code7.fandeck.domain.table.LayoutConfig
 import com.code7.fandeck.domain.table.layoutTable
 import org.junit.Assert.assertEquals
@@ -201,6 +202,30 @@ class TableGeometryTest {
             val area = TableArea(width, 800f, TableGeometry.columns(width, 800f, 10))
             assertTrue("$width", TableGeometry.cardWidth(10, area) >= TableSpec.MIN_CARD_WIDTH)
         }
+    }
+
+    @Test
+    fun `a dropped spot is the card's centre as fractions of the table, and back (task 555)`() {
+        val width = TableGeometry.cardWidth(10, phone)
+        val spot = TableGeometry.toSpot(100f, 300f, width, phone)
+        assertEquals((100f + width / 2) / phone.width, spot.x, 1e-4f)
+        assertEquals((300f + width * TableSpec.CARD_ASPECT / 2) / phone.height, spot.y, 1e-4f)
+        val (x, y) = TableGeometry.fromSpot(spot, 0f, width, phone)
+        assertEquals(100f, x, 1e-3f)
+        assertEquals(300f, y, 1e-3f)
+    }
+
+    @Test
+    fun `a spot saved on another screen lands on the same part of this table, wholly on it (task 555)`() {
+        val spot = TableSpot(0.75f, 0.5f)
+        val width = TableGeometry.cardWidth(16, landscape)
+        val (x, y) = TableGeometry.fromSpot(spot, 0f, width, landscape)
+        assertEquals(0.75f * landscape.width, x + width / 2, 1e-3f)
+        assertEquals(0.5f * landscape.height, y + width * TableSpec.CARD_ASPECT / 2, 1e-3f)
+        // A corner spot is pulled in, clear of the top bar and the deck.
+        val corner = TableGeometry.fromSpot(TableSpot(1f, 1f), 8f, width, landscape)
+        assertEquals(TableGeometry.keepInside(corner.first, corner.second, 8f, width, landscape), corner)
+        assertTrue(corner.second + width * TableSpec.CARD_ASPECT <= landscape.height - landscape.bottom + 1f)
     }
 
     @Test

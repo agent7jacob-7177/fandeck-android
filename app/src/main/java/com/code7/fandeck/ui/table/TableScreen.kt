@@ -107,6 +107,7 @@ import androidx.compose.ui.util.lerp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.code7.fandeck.R
 import com.code7.fandeck.data.model.Athlete
+import com.code7.fandeck.data.user.TableSpot
 import com.code7.fandeck.domain.table.CardPlacement
 import com.code7.fandeck.domain.table.LayoutConfig
 import com.code7.fandeck.domain.table.layoutTable
@@ -389,6 +390,33 @@ internal object TableGeometry {
         return centerX - cardWidth / 2 to centerY - cardHeight / 2
     }
 
+    /** Card top left ([x], [y]) as a [TableSpot]: its centre as a fraction of [area] (task 555). */
+    fun toSpot(
+        x: Float,
+        y: Float,
+        cardWidth: Float,
+        area: TableArea,
+    ): TableSpot =
+        TableSpot(
+            ((x + cardWidth / 2) / area.width).coerceIn(0f, 1f),
+            ((y + cardWidth * TableSpec.CARD_ASPECT / 2) / area.height).coerceIn(0f, 1f),
+        )
+
+    /**
+     * The top left corner for a card centred on [spot] of this [area], kept wholly on the table: a
+     * spot saved on another screen size or orientation lands on the same part of the table.
+     */
+    fun fromSpot(
+        spot: TableSpot,
+        rotation: Float,
+        cardWidth: Float,
+        area: TableArea,
+    ): Pair<Float, Float> {
+        val x = spot.x * area.width - cardWidth / 2
+        val y = spot.y * area.height - cardWidth * TableSpec.CARD_ASPECT / 2
+        return keepInside(x, y, rotation, cardWidth, area)
+    }
+
     /** [center] kept between [low] and [high]; halfway between them on a table too small for the card. */
     private fun clampCentre(
         center: Float,
@@ -603,10 +631,7 @@ private fun TableWithSheets(
                 actions =
                     overlayActions(
                         overlayViewModel,
-                        close = {
-                            overlayViewModel.close()?.let(viewModel::putDown)
-                            if (search != null) onSearchDone()
-                        },
+                        close = closeCard(overlayViewModel, viewModel) { if (search != null) onSearchDone() },
                         pin = { pinId = (overlay as? CardOverlayUiState.Open)?.athlete?.id },
                     ) { origin = null },
                 origin = origin,
@@ -629,6 +654,7 @@ private fun TableWithSheets(
                     onDismissNotice = viewModel::dismissNotice,
                     onCardHold = { id -> if (overlay == CardOverlayUiState.Closed) pinId = id },
                     onKeepSlot = viewModel::keepSlot,
+                    onKeepSpot = viewModel::keepSpot,
                     onColumns = { viewModel.columns = it },
                     onCapacity = { viewModel.cardCount = it },
                     interestActions = interestActions(viewModel, openDeck) { why = true },
@@ -645,6 +671,17 @@ private fun TableWithSheets(
         }
     }
 }
+
+/** Closing the lifted card: it is put down on the table, then [after] runs (search is closed). */
+private fun closeCard(
+    overlayViewModel: CardOverlayViewModel,
+    viewModel: TableViewModel,
+    after: () -> Unit,
+): () -> Unit =
+    {
+        overlayViewModel.close()?.let(viewModel::putDown)
+        after()
+    }
 
 /** The banner's and the overflow's actions on [viewModel]; [why] opens the sheet. */
 private fun interestActions(
@@ -768,6 +805,7 @@ fun TableContent(
     onColumns: (Int) -> Unit = {},
     offline: Boolean = false,
     onCapacity: (Int) -> Unit = {},
+    onKeepSpot: (String, TableSpot) -> Unit = { _, _ -> },
 ) {
     val tilt = rememberTableTilt(enabled = overlay.drift && !reduceMotion)
     CompositionLocalProvider(LocalTableTilt provides tilt) {
@@ -778,7 +816,7 @@ fun TableContent(
                 onCardClick,
                 onCardHold,
                 onDismissNotice,
-                GridLink(onKeepSlot, onColumns, onCapacity),
+                GridLink(onKeepSlot, onColumns, onCapacity, onKeepSpot),
                 overlay,
             ),
             onSearch,
@@ -942,6 +980,7 @@ private class GridLink(
     val keepSlot: (String, Int) -> Unit,
     val columns: (Int) -> Unit,
     val capacity: (Int) -> Unit,
+    val keepSpot: (String, TableSpot) -> Unit,
 )
 
 /** What [DealtTable] lays out first: the deal's note, measured but not drawn, then the table. */
@@ -1053,9 +1092,30 @@ private fun DealtCards(
             animate = !reduceMotion && fresh,
         )
     val moved = rememberMovedCards(state.number)
+    KeepDroppedSpots(state.cards.zip(dealt.boxes), CardDrag(cardWidth, area, moved), actions.grid.keepSpot)
     CardList(state, dealt.boxes, flights, CardDrag(cardWidth, area, moved), deckLeft to deckTop, actions, reduceMotion)
     val settle = if (flights.isEmpty()) 0L else (flights.size - 1L) * TableSpec.STAGGER_MILLIS + TableSpec.DEAL_MILLIS
     Notice(state, settle, actions.dismissNotice)
+}
+
+/**
+ * A card dragged in this deal and pinned after, with no spot saved yet, keeps the spot it was left
+ * at (task 555); a card pinned first saves its spot as it is dropped.
+ */
+@Composable
+private fun KeepDroppedSpots(
+    cards: List<Pair<TableCardUi, CardBox>>,
+    drag: CardDrag,
+    keepSpot: (String, TableSpot) -> Unit,
+) {
+    val unsaved =
+        cards.filter { (card, _) -> card.pinned && card.spot == null && drag.moved.isMoved(card.athlete.id) }
+    LaunchedEffect(unsaved) {
+        unsaved.forEach { (card, box) ->
+            val at = drag.moved.shown(card.athlete.id, box, drag.cardWidth, drag.area)
+            keepSpot(card.athlete.id, TableGeometry.toSpot(at.x, at.y, drag.cardWidth, drag.area))
+        }
+    }
 }
 
 /** What a card needs to be dragged about the table and drawn where it was left (task 421). */
@@ -1110,7 +1170,9 @@ private fun CardList(
             key(state.number, card.athlete.id) {
                 val presses = remember { MutableInteractionSource() }
                 val id = card.athlete.id
-                val box = drag.moved.shown(id, dealtBox, drag.cardWidth, drag.area)
+                // A pinned card lies where it was last dropped, in this deal or an earlier one (task 555).
+                val frame = DragFrame(dealtBox, drag.cardWidth, drag.area, card.spot.takeIf { card.pinned })
+                val box = frame.shown(id, drag.moved)
                 CompositionLocalProvider(LocalViewConfiguration provides holding) {
                     FlyingCard(
                         card = card,
@@ -1123,7 +1185,7 @@ private fun CardList(
                         modifier =
                             Modifier
                                 .tableSlot(id, box, index, actions.overlay)
-                                .dragAround(id, dealtBox, drag.cardWidth, drag.area, drag.moved)
+                                .dragAround(id, frame, drag.moved) { spot -> actions.grid.keepSpot(id, spot) }
                                 .holdRing(presses, reduceMotion)
                                 .combinedClickable(
                                     interactionSource = presses,

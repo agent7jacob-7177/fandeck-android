@@ -239,9 +239,56 @@ class UserRepositoryTest {
         }
 
     @Test
+    fun aDroppedSpotIsKeptClampedToTheTableAndSurvivesRepinning() =
+        runTest {
+            repo.pin(athlete("Q1"), notify = false)
+            repo.setSpot("Q1", TableSpot(0.2f, 1.4f))
+            assertEquals(
+                TableSpot(0.2f, 1f),
+                repo.pins
+                    .first()
+                    .single()
+                    .spot,
+            )
+
+            repo.pin(athlete("Q1"), notify = true)
+            assertEquals(
+                TableSpot(0.2f, 1f),
+                repo.pins
+                    .first()
+                    .single()
+                    .spot,
+            )
+
+            repo.setSpot("Q1", null)
+            assertNull(
+                repo.pins
+                    .first()
+                    .single()
+                    .spot,
+            )
+        }
+
+    @Test
+    fun unpinningForgetsTheSpot() =
+        runTest {
+            repo.pin(athlete("Q1"), notify = false)
+            repo.setSpot("Q1", TableSpot(0.3f, 0.6f))
+            repo.unpin("Q1")
+            repo.pin(athlete("Q1"), notify = false)
+            assertNull(
+                repo.pins
+                    .first()
+                    .single()
+                    .spot,
+            )
+        }
+
+    @Test
     fun settersIgnoreUnpinnedAthletes() =
         runTest {
             repo.setSlot("Q9", 1)
+            repo.setSpot("Q9", TableSpot(0.5f, 0.5f))
             repo.setBadge("Q9", "New")
             repo.setSnapshot("Q9", PinSnapshot())
             assertTrue(repo.pins.first().isEmpty())

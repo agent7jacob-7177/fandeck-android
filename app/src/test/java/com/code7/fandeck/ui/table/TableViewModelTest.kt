@@ -13,6 +13,7 @@ import com.code7.fandeck.data.user.FanDeckDatabase
 import com.code7.fandeck.data.user.InterestKind
 import com.code7.fandeck.data.user.InterestRepository
 import com.code7.fandeck.data.user.Signal
+import com.code7.fandeck.data.user.TableSpot
 import com.code7.fandeck.data.user.UserRepository
 import com.code7.fandeck.domain.table.Dealer
 import com.code7.fandeck.ui.until
@@ -253,6 +254,55 @@ class TableViewModelTest {
             testScheduler.advanceUntilIdle()
             assertNull(vm.dealt().notice)
             assertEquals(deal.cards, vm.dealt().cards)
+        }
+
+    @Test
+    fun `a pinned card's dropped spot is kept across deals and a restart, an unpinned one's is not (task 555)`() =
+        test { vm ->
+            user.pin(reviewed[0], notify = false)
+            ready.value = true
+            val deal = dealtNumber(vm, 1)
+            val unpinned =
+                deal.cards
+                    .first { !it.pinned }
+                    .athlete.id
+
+            vm.keepSpot("Q1", TableSpot(0.25f, 0.6f))
+            vm.keepSpot(unpinned, TableSpot(0.5f, 0.5f))
+            until {
+                vm
+                    .dealt()
+                    .cards
+                    .first()
+                    .spot != null
+            }
+            assertEquals(
+                TableSpot(0.25f, 0.6f),
+                vm
+                    .dealt()
+                    .cards
+                    .first()
+                    .spot,
+            )
+            assertNull(
+                vm
+                    .dealt()
+                    .cards
+                    .first { it.athlete.id == unpinned }
+                    .spot,
+            )
+
+            vm.dealAgain()
+            val next = dealtNumber(vm, 2)
+            assertEquals(TableSpot(0.25f, 0.6f), next.cards.single { it.athlete.id == "Q1" }.spot)
+            // A restart reads the pins from the database again.
+            assertEquals(
+                TableSpot(0.25f, 0.6f),
+                user.pins
+                    .first()
+                    .single()
+                    .spot,
+            )
         }
 
     @Test

@@ -62,7 +62,7 @@ class MigrationTest {
             val db =
                 Room
                     .databaseBuilder(context, FanDeckDatabase::class.java, NAME)
-                    .addMigrations(FanDeckDatabase.MIGRATION_1_2)
+                    .addMigrations(FanDeckDatabase.MIGRATION_1_2, FanDeckDatabase.MIGRATION_2_3)
                     .allowMainThreadQueries()
                     .build()
             try {
@@ -75,6 +75,39 @@ class MigrationTest {
                 )
                 assertEquals(CachedAthlete("Q615", "{}", 7), db.athleteCacheDao().get("Q615"))
                 assertEquals(emptyList<Interest>(), db.interestDao().all().first())
+            } finally {
+                db.close()
+            }
+        }
+
+    @Test
+    fun migrationFrom2To3KeepsPinsAndAddsNoSpot() =
+        runTest {
+            helper.createDatabase(NAME, 2).use { db ->
+                db.execSQL(
+                    "INSERT INTO favorites (athlete_id, name, sport, added_at, notify, snapshot, slot, badge) " +
+                        "VALUES ('Q615', 'Lionel Messi', 'soccer', 42, 1, NULL, 5, '+1 goal')",
+                )
+            }
+
+            // Validates the migrated tables against 3.json.
+            helper.runMigrationsAndValidate(NAME, 3, true, FanDeckDatabase.MIGRATION_2_3).close()
+
+            val context = ApplicationProvider.getApplicationContext<Context>()
+            val db =
+                Room
+                    .databaseBuilder(context, FanDeckDatabase::class.java, NAME)
+                    .addMigrations(FanDeckDatabase.MIGRATION_1_2, FanDeckDatabase.MIGRATION_2_3)
+                    .allowMainThreadQueries()
+                    .build()
+            try {
+                val pinned = Favorite("Q615", "Lionel Messi", "soccer", 42, notify = true, slot = 5, badge = "+1 goal")
+                assertEquals(listOf(pinned), db.userDao().favorites().first())
+                db.userDao().setSpot("Q615", 0.25f, 0.75f)
+                assertEquals(
+                    listOf(pinned.copy(spotX = 0.25f, spotY = 0.75f)),
+                    db.userDao().favorites().first(),
+                )
             } finally {
                 db.close()
             }
