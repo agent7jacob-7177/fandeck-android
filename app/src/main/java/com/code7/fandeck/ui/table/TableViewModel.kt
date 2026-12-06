@@ -14,6 +14,8 @@ import com.code7.fandeck.data.user.UserRepository
 import com.code7.fandeck.domain.table.Dealer
 import com.code7.fandeck.domain.table.DeckOptions
 import com.code7.fandeck.domain.table.Decks
+import com.code7.fandeck.domain.table.InMemorySeenCards
+import com.code7.fandeck.domain.table.SeenCards
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.MutableStateFlow
@@ -110,6 +112,9 @@ data class DeckLabel(
  *
  * [deck] is the stored deck choice and [saveDeck] stores a new one (task 534). The featured deck
  * deals reviewed athletes only; an extra pack's deck deals its athletes, reviewed or not.
+ *
+ * [seen] keeps each deck's cards already dealt in this round (task 556): a deal shows the deck's
+ * unseen cards first, and the round starts again once the whole deck has been shown.
  */
 @Suppress("TooManyFunctions") // one entry point per table action; the deal rules live in Dealer and Decks
 class TableViewModel(
@@ -127,6 +132,7 @@ class TableViewModel(
     online: Flow<Boolean> = flowOf(true),
     private val deck: Flow<DeckChoice> = flowOf(DeckChoice()),
     private val saveDeck: suspend (DeckChoice) -> Unit = {},
+    private val seen: SeenCards = InMemorySeenCards(),
 ) : ViewModel() {
     /** The deck the user chose in this session; null until it is read from [deck]. */
     private val chosen = MutableStateFlow<DeckChoice?>(null)
@@ -323,7 +329,9 @@ class TableViewModel(
         val size = cardCount
         val livePins = pins.filter { it !in poolIds }.mapNotNull { live(it) }.take(size)
         val weights = interests.weights.first()
-        val dealt = dealer.deal(pool, pins, weights, size - livePins.size, WILDCARDS)
+        val seenBefore = seen.get(used)
+        val dealt = dealer.deal(pool, pins, weights, size - livePins.size, WILDCARDS, seenBefore)
+        seen.set(used, Dealer.nextSeen(pool, pins, seenBefore, dealt))
         val previous = (table.value as? Table.Dealt)?.deal
         val notice =
             when {

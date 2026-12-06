@@ -306,6 +306,22 @@ class TableViewModelTest {
         }
 
     @Test
+    fun `dealing again shows the rest of the deck before repeating a card (task 556)`() =
+        test(athletes = (1..30).map { athlete(it, reviewed = true) }) { vm ->
+            ready.value = true
+            val shown = mutableListOf(dealtNumber(vm, 1).cards.map { it.athlete.id })
+            (2..3).forEach { number ->
+                vm.dealAgain()
+                shown += dealtNumber(vm, number).cards.map { it.athlete.id }
+            }
+            assertEquals(30, shown.flatten().toSet().size)
+            // The round starts again, without the cards of the deal before.
+            vm.dealAgain()
+            val fourth = dealtNumber(vm, 4).cards.map { it.athlete.id }
+            assertTrue(fourth.none { it in shown.last() })
+        }
+
+    @Test
     fun `keepSlot saves a pinned card's position`() =
         test { vm ->
             user.pin(reviewed[0], notify = false)

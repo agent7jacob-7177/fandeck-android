@@ -29,6 +29,11 @@ data class DealtCard(
  * a random pick among close scores, followed by wildcard cards drawn at random
  * from the remaining pool.
  *
+ * Cards already [seen][deal] in this round of the deck go to the back (task 556): every pick,
+ * wildcards too, is made from the unseen cards first, and seen ones only fill what is left. So a
+ * deck, the World Cup's 1,248 players or one team's squad, is shown through before a card comes
+ * back. [nextSeen] keeps the round.
+ *
  * @param random the source of randomness (for deterministic tests).
  */
 class Dealer(
@@ -42,6 +47,8 @@ class Dealer(
      * @param weights the interest weights used for scoring.
      * @param count the total number of cards to deal.
      * @param wildcards the number of wildcard cards to add from the remaining pool.
+     * @param seen the unpinned cards already dealt in this round of the deck; they are dealt only
+     * when the unseen ones run out.
      * @return a list of [DealtCard] with pinned cards first, then scored or random picks.
      */
     fun deal(
@@ -50,6 +57,7 @@ class Dealer(
         weights: List<Interest>,
         count: Int,
         wildcards: Int = 2,
+        seen: Set<String> = emptySet(),
     ): List<DealtCard> {
         require(count >= 0) { "count must be non-negative" }
         require(wildcards >= 0) { "wildcards must be non-negative" }
@@ -63,9 +71,12 @@ class Dealer(
         val remaining = pool.filter { it.id !in pinnedIds(pinnedCards) }
 
         if (remaining.isNotEmpty()) {
-            val picked = pickNonWildcards(remaining, weights, count, pinnedCards, wildcards)
-            val wildcardCards = pickWildcards(remaining, pinnedCards, picked, wildcards)
-            result.addAll(assemble(pinnedCards, picked, wildcardCards))
+            val (stale, fresh) = remaining.partition { it.id in seen }
+            val picked = pickNonWildcards(fresh, weights, count, pinnedCards, wildcards)
+            val topUp = pickNonWildcards(stale, weights, count - picked.size, pinnedCards, wildcards)
+            val wildcardCards = pickWildcards(fresh, pinnedCards, picked + topUp, wildcards)
+            val staleWildcards = pickWildcards(stale, pinnedCards, picked + topUp, wildcards - wildcardCards.size)
+            result.addAll(assemble(pinnedCards, picked + topUp, wildcardCards + staleWildcards))
         } else {
             result.addAll(pinnedCards.map { DealtCard(it, false) })
         }
@@ -91,7 +102,7 @@ class Dealer(
         wildcards: Int,
     ): List<Athlete> {
         val needed = (count - wildcards).coerceAtLeast(0) - pinnedCards.size
-        if (needed <= 0) return emptyList()
+        if (needed <= 0 || remaining.isEmpty()) return emptyList()
 
         return if (weights.isEmpty()) {
             randomPick(remaining, needed)
@@ -202,5 +213,24 @@ class Dealer(
         result.addAll(scoredCards.sortedBy { it.athlete.name })
         result.addAll(wildcardDealt.sortedBy { it.athlete.name })
         return result
+    }
+
+    companion object {
+        /**
+         * The seen list after [dealt] came from [pool] (task 556): the unpinned cards of [seen] still in
+         * the deck, plus the ones just dealt. Once that covers the whole deck, a new round starts with
+         * only the cards just dealt, so they come last in it too. Pinned cards are never in it.
+         */
+        fun nextSeen(
+            pool: List<Athlete>,
+            pins: Set<String>,
+            seen: Set<String>,
+            dealt: List<DealtCard>,
+        ): Set<String> {
+            val deck = pool.mapTo(mutableSetOf()) { it.id } - pins
+            val justDealt = dealt.mapTo(mutableSetOf()) { it.athlete.id } intersect deck
+            val shown = (seen intersect deck) + justDealt
+            return if (shown.containsAll(deck)) justDealt else shown
+        }
     }
 }

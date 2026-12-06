@@ -86,4 +86,22 @@ class SettingsRepositoryTest {
             repository.setDealtForYouHidden(false)
             assertEquals(false, repository.dealtForYouHidden.first())
         }
+
+    @Test
+    fun seenCardsAreKeptPerDeckAndEmptyAtFirst() =
+        runTest {
+            val repository = createRepository(createDataStore())
+            val team = DeckChoice("soccer-wc2026", "Côte d'Ivoire")
+            assertEquals(emptySet<String>(), repository.seen(DeckChoice()))
+
+            repository.setSeen(DeckChoice(), setOf("Q1", "Q2"))
+            repository.setSeen(DeckChoice("soccer-wc2026"), setOf("Q3"))
+            repository.setSeen(team, setOf("Q4"))
+
+            assertEquals(setOf("Q1", "Q2"), repository.seen(DeckChoice()))
+            assertEquals(setOf("Q3"), repository.seen(DeckChoice("soccer-wc2026")))
+            assertEquals(setOf("Q4"), repository.seen(team))
+            // A team on the featured deck is not a deck of its own.
+            assertEquals(setOf("Q1", "Q2"), repository.seen(DeckChoice(null, "France")))
+        }
 }

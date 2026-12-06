@@ -6,7 +6,10 @@ import androidx.lifecycle.viewmodel.initializer
 import androidx.lifecycle.viewmodel.viewModelFactory
 import com.code7.fandeck.AppContainer
 import com.code7.fandeck.FanDeckApp
+import com.code7.fandeck.data.settings.DeckChoice
+import com.code7.fandeck.data.settings.SettingsRepository
 import com.code7.fandeck.domain.table.Dealer
+import com.code7.fandeck.domain.table.SeenCards
 import com.code7.fandeck.ui.card.CardOverlayViewModel
 import com.code7.fandeck.ui.search.SearchViewModel
 import com.code7.fandeck.ui.table.TableViewModel
@@ -50,8 +53,20 @@ object AppViewModelFactory {
                     online = container.online,
                     deck = container.settingsRepository.deck,
                     saveDeck = container.settingsRepository::setDeck,
+                    seen = seenCards(container.settingsRepository),
                 )
             }
+        }
+
+    /** Each deck's seen cards (task 556), kept with the other table settings in DataStore. */
+    private fun seenCards(settings: SettingsRepository): SeenCards =
+        object : SeenCards {
+            override suspend fun get(deck: DeckChoice) = settings.seen(deck)
+
+            override suspend fun set(
+                deck: DeckChoice,
+                ids: Set<String>,
+            ) = settings.setSeen(deck, ids)
         }
 
     /** The card lifted over the table (featured pack first, then cached or live). */

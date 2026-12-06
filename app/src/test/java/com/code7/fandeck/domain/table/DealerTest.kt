@@ -237,4 +237,100 @@ class DealerTest {
         assertTrue("Different wildcard should not be equal", a != c)
         assertTrue("Different athlete should not be equal", a != d)
     }
+
+    // -------------------------------------------------------------------
+    // Seen cards go to the back (task 556)
+    // -------------------------------------------------------------------
+
+    private val deck = (1..25).map { athlete("Q$it", "Player %02d".format(it)) }
+
+    /** [rounds] deals of [count] from [pool], each with the seen list the last one left. */
+    private fun deals(
+        dealer: Dealer,
+        pool: List<Athlete> = deck,
+        rounds: Int,
+        count: Int = 10,
+        pins: Set<String> = emptySet(),
+        weights: List<Interest> = emptyList(),
+        wildcards: Int = 0,
+    ): List<List<String>> {
+        var seen = emptySet<String>()
+        return (1..rounds).map {
+            val dealt = dealer.deal(pool, pins, weights, count, wildcards, seen)
+            seen = Dealer.nextSeen(pool, pins, seen, dealt)
+            dealt.map { it.athlete.id }
+        }
+    }
+
+    @Test
+    fun seenCardsGoLastSoTheDeckIsShownThroughBeforeACardComesBack() {
+        val shown = deals(Dealer(java.util.Random(7)), rounds = 4)
+        val (first, second, third) = shown
+        val fourth = shown[3]
+        assertTrue(first.intersect(second.toSet()).isEmpty())
+        // 25 cards, 10 a deal: the third deal has the last 5 unseen, topped up with 5 seen ones.
+        val unseen = deck.map { it.id } - first.toSet() - second.toSet()
+        assertEquals(5, unseen.size)
+        assertTrue(third.containsAll(unseen))
+        assertEquals(10, third.toSet().size)
+        // The deck has been shown: a new round starts, and the cards just dealt come last in it.
+        assertTrue(fourth.intersect(third.toSet()).isEmpty())
+    }
+
+    @Test
+    fun theDealOrderIsFixedForASeed() {
+        val pool = deck.take(6)
+        val order = deals(Dealer(java.util.Random(1)), pool, rounds = 4, count = 2)
+        // Each deal is sorted by name; the fourth starts a new round and leaves out the third's cards.
+        assertEquals(
+            listOf(listOf("Q3", "Q5"), listOf("Q2", "Q6"), listOf("Q1", "Q4"), listOf("Q2", "Q6")),
+            order,
+        )
+        // Three deals of two show all six cards before the fourth repeats one.
+        assertEquals(pool.map { it.id }.toSet(), order.take(3).flatten().toSet())
+    }
+
+    @Test
+    fun withoutASeenListTheDealIsAsBefore() {
+        val before = Dealer(java.util.Random(3)).deal(pool, emptySet(), emptyList(), 3, 1)
+        val after = Dealer(java.util.Random(3)).deal(pool, emptySet(), emptyList(), 3, 1, emptySet())
+        assertEquals(before, after)
+    }
+
+    @Test
+    fun interestsNoLongerDealTheSameTopCardsEveryTime() {
+        // Every forward scores highest: without the seen list, each deal would be the same forwards.
+        val forwards = (1..12).map { athlete("F$it", "Forward %02d".format(it), positions = listOf("Forward")) }
+        val keepers = (1..12).map { athlete("K$it", "Keeper %02d".format(it), positions = listOf("Goalkeeper")) }
+        val weights = listOf(Interest("Forward", InterestKind.POSITION, 3.0, 0L))
+        val (first, second) =
+            deals(Dealer(java.util.Random(5)), forwards + keepers, rounds = 2, count = 6, weights = weights)
+        assertTrue(first.all { it.startsWith("F") })
+        assertTrue(second.all { it.startsWith("F") })
+        assertTrue(first.intersect(second.toSet()).isEmpty())
+    }
+
+    @Test
+    fun pinnedCardsAreDealtEveryTimeAndNeverCountAsSeen() {
+        val dealer = Dealer(java.util.Random(9))
+        val rounds = deals(dealer, rounds = 3, pins = setOf("Q1", "Q2"))
+        rounds.forEach { assertEquals(listOf("Q1", "Q2"), it.take(2)) }
+        val dealt = dealer.deal(deck, setOf("Q1"), emptyList(), 10, 0)
+        assertTrue("Q1" !in Dealer.nextSeen(deck, setOf("Q1"), emptySet(), dealt))
+    }
+
+    @Test
+    fun wildcardsAreDrawnFromUnseenCardsFirst() {
+        val seen = deck.drop(6).map { it.id }.toSet() // only Q1..Q6 are unseen
+        val dealt = Dealer(java.util.Random(11)).deal(deck, emptySet(), emptyList(), 6, 2, seen)
+        assertEquals((1..6).map { "Q$it" }.toSet(), dealt.map { it.athlete.id }.toSet())
+        assertEquals(2, dealt.count { it.wildcard })
+    }
+
+    @Test
+    fun theSeenListForgetsCardsNoLongerInTheDeck() {
+        val dealer = Dealer(java.util.Random(0))
+        val dealt = listOf(DealtCard(deck[0], false))
+        assertEquals(setOf("Q1", "Q2"), Dealer.nextSeen(deck, emptySet(), setOf("Q2", "Gone"), dealt))
+    }
 }

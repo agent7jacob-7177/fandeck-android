@@ -5,7 +5,9 @@ import androidx.datastore.preferences.core.Preferences
 import androidx.datastore.preferences.core.booleanPreferencesKey
 import androidx.datastore.preferences.core.edit
 import androidx.datastore.preferences.core.stringPreferencesKey
+import androidx.datastore.preferences.core.stringSetPreferencesKey
 import kotlinx.coroutines.flow.Flow
+import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.flow.onEmpty
 
@@ -32,6 +34,23 @@ class SettingsRepository(
         private val DEALT_FOR_YOU_HIDDEN_KEY = booleanPreferencesKey("dealt_for_you_hidden")
         private val DECK_PACK_KEY = stringPreferencesKey("deck_pack")
         private val DECK_TEAM_KEY = stringPreferencesKey("deck_team")
+
+        /** The seen list's key for [deck] (task 556): `seen/featured`, `seen/<pack>` or `seen/<pack>/<team>`. */
+        internal fun seenKey(deck: DeckChoice): Preferences.Key<Set<String>> =
+            stringSetPreferencesKey(
+                listOfNotNull("seen", deck.packId ?: "featured", deck.team?.takeIf { deck.packId != null })
+                    .joinToString("/"),
+            )
+    }
+
+    /** The cards dealt so far in [deck]'s current round (task 556); empty at first. */
+    suspend fun seen(deck: DeckChoice): Set<String> = dataStore.data.first()[seenKey(deck)].orEmpty()
+
+    suspend fun setSeen(
+        deck: DeckChoice,
+        ids: Set<String>,
+    ) {
+        dataStore.edit { preferences -> preferences[seenKey(deck)] = ids }
     }
 
     /** The chosen deck (task 534); the featured packs until the user picks another. */
