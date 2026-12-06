@@ -2,7 +2,7 @@
   "id": "Q22279773",
   "name": "Christian Pulisic",
   "sport": "soccer",
-  "reviewed": false,
+  "reviewed": true,
   "description": "American soccer player (born 1998)",
   "birth_date": "1998-09-18",
   "birth_place": "Hershey",
@@ -100,15 +100,7 @@
   "awards": [],
   "facts": [
     {
-      "text": "Christian Pulisic is the all-time American top goalscorer and assist provider in the European top five leagues and the UEFA Champions League.",
-      "source_url": "https://en.wikipedia.org/wiki/Christian_Pulisic"
-    },
-    {
-      "text": "Pulisic became the most expensive North American player of all time when he transferred to Chelsea in January 2019.",
-      "source_url": "https://en.wikipedia.org/wiki/Christian_Pulisic"
-    },
-    {
-      "text": "Pulisic is tied with Landon Donovan for the record of four U.S. Player of the Year awards.",
+      "text": "Pulisic became the most expensive North American player of all time at that point when he transferred to Chelsea in January 2019.",
       "source_url": "https://en.wikipedia.org/wiki/Christian_Pulisic"
     },
     {
@@ -142,7 +134,7 @@
     "https://commons.wikimedia.org/wiki/File:Christian_Pulisic_USMNT_v_Belgium_Mar_28_2026-73_(cropped).jpg"
   ],
   "review": {
-    "status": "checked",
+    "status": "approved",
     "flags": [
       "record_claim",
       "position_differs_from_list"
@@ -151,17 +143,23 @@
       {
         "type": "fact",
         "text": "Christian Pulisic is the all-time American top goalscorer and assist provider in the European top five leagues and the UEFA Champions League.",
-        "quote": "He is both the all-time American top goalscorer and assist provider in the European top five leagues and the UEFA Champions League."
+        "quote": "He is both the all-time American top goalscorer and assist provider in the European top five leagues and the UEFA Champions League.",
+        "rejected": true,
+        "reason": "spot check (task 536): present-tense all-time record, no date"
       },
       {
         "type": "fact",
-        "text": "Pulisic became the most expensive North American player of all time when he transferred to Chelsea in January 2019.",
-        "quote": "In January 2019, Pulisic moved to Premier League club Chelsea in a transfer worth $73 million (£57.6 million), making him the most expensive North American player of all time"
+        "text": "Pulisic became the most expensive North American player of all time at that point when he transferred to Chelsea in January 2019.",
+        "quote": "In January 2019, Pulisic moved to Premier League club Chelsea in a transfer worth $73 million (£57.6 million), making him the most expensive North American player of all time",
+        "fixed_from": "Pulisic became the most expensive North American player of all time when he transferred to Chelsea in January 2019.",
+        "fix_reason": "spot check (task 536): 'most expensive of all time' is a standing record; anchor to the transfer"
       },
       {
         "type": "fact",
         "text": "Pulisic is tied with Landon Donovan for the record of four U.S. Player of the Year awards.",
-        "quote": "Individually, he is tied with Landon Donovan for the record of four U.S. Player of the Year awards"
+        "quote": "Individually, he is tied with Landon Donovan for the record of four U.S. Player of the Year awards",
+        "rejected": true,
+        "reason": "spot check (task 536): 'is tied with Landon Donovan for the record': present-tense running record, no date"
       },
       {
         "type": "fact",
@@ -204,7 +202,8 @@
       }
     ],
     "drafted_by": "qwen3.6-35b-a3b (agent07)",
-    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check",
+    "approved_by": "Opus spot check, task 536"
   },
   "team": "United States",
   "squad_number": 10

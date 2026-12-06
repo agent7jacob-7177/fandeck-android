@@ -2,7 +2,7 @@
   "id": "Q18683792",
   "name": "Ché Adams",
   "sport": "soccer",
-  "reviewed": false,
+  "reviewed": true,
   "description": "Scottish footballer",
   "birth_date": "1996-07-13",
   "birth_place": "Leicester",
@@ -101,7 +101,7 @@
   "awards": [],
   "facts": [
     {
-      "text": "He joined Birmingham City from Sheffield United in August 2016.",
+      "text": "He joined Birmingham City in August 2016.",
       "source_url": "https://en.wikipedia.org/wiki/Ch%C3%A9_Adams"
     },
     {
@@ -125,7 +125,7 @@
     "https://commons.wikimedia.org/wiki/File:Che_Adams_Scotland_v_Bolivia_6_June_2026-37_(cropped).jpg"
   ],
   "review": {
-    "status": "checked",
+    "status": "approved",
     "flags": [
       "record_claim",
       "no_national_spell"
@@ -145,8 +145,10 @@
       },
       {
         "type": "fact",
-        "text": "He joined Birmingham City from Sheffield United in August 2016.",
-        "quote": "He made 47 League One appearances before signing for Championship club Birmingham City in August 2016."
+        "text": "He joined Birmingham City in August 2016.",
+        "quote": "He made 47 League One appearances before signing for Championship club Birmingham City in August 2016.",
+        "fixed_from": "He joined Birmingham City from Sheffield United in August 2016.",
+        "fix_reason": "spot check (task 536): quote does not name Sheffield United"
       },
       {
         "type": "fact",
@@ -193,7 +195,8 @@
       }
     ],
     "drafted_by": "qwen3.6-35b-a3b (agent7)",
-    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check",
+    "approved_by": "Opus spot check, task 536"
   },
   "team": "Scotland",
   "squad_number": 10

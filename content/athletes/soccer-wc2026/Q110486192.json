@@ -2,7 +2,7 @@
   "id": "Q110486192",
   "name": "Nestor Irankunda",
   "sport": "soccer",
-  "reviewed": false,
+  "reviewed": true,
   "description": "Australian association football player (born 2006)",
   "birth_date": "2006-02-09",
   "birth_place": "Kigoma",
@@ -52,11 +52,7 @@
   "awards": [],
   "facts": [
     {
-      "text": "Irankunda holds the record for being the youngest player to score in a World Cup for Australia.",
-      "source_url": "https://en.wikipedia.org/wiki/Nestory_Irankunda"
-    },
-    {
-      "text": "He became the youngest player to score a hat-trick in A-League Men history at the age of 18 years and 49 days.",
+      "text": "Aged 18 years and 49 days, Irankunda became the youngest player at the time to score a hat-trick in the A-League Men.",
       "source_url": "https://en.wikipedia.org/wiki/Nestory_Irankunda"
     }
   ],
@@ -64,7 +60,7 @@
     {
       "date": "2022-01-08",
       "kind": "debut",
-      "text": "Irankunda made his first-team league debut for Adelaide United against Melbourne Victory.",
+      "text": "Irankunda made his first-team debut in a league match against Melbourne Victory.",
       "source_url": "https://en.wikipedia.org/wiki/Nestory_Irankunda"
     }
   ],
@@ -78,7 +74,7 @@
     "https://commons.wikimedia.org/wiki/File:Nestory_Irankunda_Australia_v_USA_19_June_2026-241_(cropped).jpg"
   ],
   "review": {
-    "status": "checked",
+    "status": "approved",
     "flags": [
       "fewer_than_3_facts",
       "record_claim",
@@ -96,12 +92,16 @@
       {
         "type": "fact",
         "text": "Irankunda holds the record for being the youngest player to score in a World Cup for Australia.",
-        "quote": "Irankunda is the youngest player to score in a World Cup for Australia"
+        "quote": "Irankunda is the youngest player to score in a World Cup for Australia",
+        "rejected": true,
+        "reason": "spot check (task 536): 'is the youngest player to score in a World Cup for Australia': present-tense record, no date"
       },
       {
         "type": "fact",
-        "text": "He became the youngest player to score a hat-trick in A-League Men history at the age of 18 years and 49 days.",
-        "quote": "Aged 18 years and 49 days, he became the youngest player to score a hat-trick in the A-League Men"
+        "text": "Aged 18 years and 49 days, Irankunda became the youngest player at the time to score a hat-trick in the A-League Men.",
+        "quote": "Aged 18 years and 49 days, he became the youngest player to score a hat-trick in the A-League Men",
+        "fixed_from": "He became the youngest player to score a hat-trick in A-League Men history at the age of 18 years and 49 days.",
+        "fix_reason": "spot check (task 536): no date in quote; 'history' not in quote; anchor as at-the-time record"
       },
       {
         "type": "fact",
@@ -117,8 +117,10 @@
       },
       {
         "type": "event",
-        "text": "Irankunda made his first-team league debut for Adelaide United against Melbourne Victory.",
-        "quote": "Irankunda made his first-team debut in a league match against rivals Melbourne Victory on 8 January 2022"
+        "text": "Irankunda made his first-team debut in a league match against Melbourne Victory.",
+        "quote": "Irankunda made his first-team debut in a league match against rivals Melbourne Victory on 8 January 2022",
+        "fixed_from": "Irankunda made his first-team league debut for Adelaide United against Melbourne Victory.",
+        "fix_reason": "spot check (task 536): quote does not name Adelaide United and the teams list has no such spell"
       },
       {
         "type": "event",
@@ -146,7 +148,8 @@
       }
     ],
     "drafted_by": "qwen3.6-35b-a3b (agent07)",
-    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check",
+    "approved_by": "Opus spot check, task 536"
   },
   "team": "Australia",
   "squad_number": 17

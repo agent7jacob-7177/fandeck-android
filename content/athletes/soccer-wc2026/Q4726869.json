@@ -2,7 +2,7 @@
   "id": "Q4726869",
   "name": "Alireza Beiranvand",
   "sport": "soccer",
-  "reviewed": false,
+  "reviewed": true,
   "description": "Iranian football player",
   "birth_date": "1992-09-21",
   "birth_place": "Sarab-e Yas",
@@ -148,7 +148,7 @@
     {
       "date": "2016-10-11",
       "kind": "record",
-      "text": "Beiranvand set the Guinness World Record for the farthest distance throw of a football at 61.0026 metres against South Korea.",
+      "text": "Beiranvand made the farthest distance throw of a football, 61.0026 metres, against South Korea.",
       "source_url": "https://en.wikipedia.org/wiki/Alireza_Beiranvand"
     }
   ],
@@ -162,7 +162,7 @@
     "https://commons.wikimedia.org/wiki/File:Alireza_Beiranvand_-_2018_FIFA_World_Cup.jpg"
   ],
   "review": {
-    "status": "checked",
+    "status": "approved",
     "flags": [
       "fewer_than_3_facts",
       "record_claim"
@@ -209,8 +209,10 @@
       },
       {
         "type": "event",
-        "text": "Beiranvand set the Guinness World Record for the farthest distance throw of a football at 61.0026 metres against South Korea.",
-        "quote": "the farthest distance throw of a football at 61.0026 metres (200.140 ft) against South Korea on 11 October 2016"
+        "text": "Beiranvand made the farthest distance throw of a football, 61.0026 metres, against South Korea.",
+        "quote": "the farthest distance throw of a football at 61.0026 metres (200.140 ft) against South Korea on 11 October 2016",
+        "fixed_from": "Beiranvand set the Guinness World Record for the farthest distance throw of a football at 61.0026 metres against South Korea.",
+        "fix_reason": "spot check (task 536): quote does not mention Guinness World Record"
       },
       {
         "type": "event",
@@ -226,7 +228,8 @@
       }
     ],
     "drafted_by": "qwen3.6-35b-a3b (agent7)",
-    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check",
+    "approved_by": "Opus spot check, task 536"
   },
   "team": "Iran",
   "squad_number": 1

@@ -2,7 +2,7 @@
   "id": "Q45108287",
   "name": "Hassan Tombakti",
   "sport": "soccer",
-  "reviewed": false,
+  "reviewed": true,
   "description": "Saudi footballer",
   "birth_date": "1999-02-09",
   "birth_place": "Riyadh",
@@ -92,7 +92,7 @@
   "awards": [],
   "facts": [
     {
-      "text": "He joined Al-Hilal for a reported fee of SAR46 million, becoming the most expensive Saudi player in history.",
+      "text": "He joined rivals Al-Hilal for a reported fee of SAR46 million.",
       "source_url": "https://en.wikipedia.org/wiki/Hassan_Al-Tambakti"
     },
     {
@@ -104,7 +104,7 @@
     {
       "date": "2019-01-02",
       "kind": "debut",
-      "text": "He made his debut for the Al-Shabab first team in the King Cup against Al-Sahel.",
+      "text": "He made his debut for the first team in the King Cup against Al-Sahel.",
       "source_url": "https://en.wikipedia.org/wiki/Hassan_Al-Tambakti"
     },
     {
@@ -122,7 +122,7 @@
     "https://en.wikipedia.org/wiki/Hassan_Al-Tambakti"
   ],
   "review": {
-    "status": "checked",
+    "status": "approved",
     "flags": [
       "no_photo",
       "fewer_than_3_facts",
@@ -139,8 +139,10 @@
       },
       {
         "type": "fact",
-        "text": "He joined Al-Hilal for a reported fee of SAR46 million, becoming the most expensive Saudi player in history.",
-        "quote": "Al-Tambakti joined rivals Al-Hilal for a reported fee of SAR46 million, becoming the most expensive Saudi player in history."
+        "text": "He joined rivals Al-Hilal for a reported fee of SAR46 million.",
+        "quote": "Al-Tambakti joined rivals Al-Hilal for a reported fee of SAR46 million, becoming the most expensive Saudi player in history.",
+        "fixed_from": "He joined Al-Hilal for a reported fee of SAR46 million, becoming the most expensive Saudi player in history.",
+        "fix_reason": "spot check (task 536): 'most expensive Saudi player in history': no date in quote"
       },
       {
         "type": "fact",
@@ -161,8 +163,10 @@
       },
       {
         "type": "event",
-        "text": "He made his debut for the Al-Shabab first team in the King Cup against Al-Sahel.",
-        "quote": "He made his debut for the first team in the King Cup match against Al-Sahel on 2 January 2019."
+        "text": "He made his debut for the first team in the King Cup against Al-Sahel.",
+        "quote": "He made his debut for the first team in the King Cup match against Al-Sahel on 2 January 2019.",
+        "fixed_from": "He made his debut for the Al-Shabab first team in the King Cup against Al-Sahel.",
+        "fix_reason": "spot check (task 536): quote does not name the club; Al-Shabab and Al Wehda spells both cover 2019"
       },
       {
         "type": "event",
@@ -185,7 +189,8 @@
       }
     ],
     "drafted_by": "qwen3.6-35b-a3b (agent7)",
-    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check",
+    "approved_by": "Opus spot check, task 536"
   },
   "team": "Saudi Arabia",
   "squad_number": 5

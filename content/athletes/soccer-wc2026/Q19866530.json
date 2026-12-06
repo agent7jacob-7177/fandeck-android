@@ -2,7 +2,7 @@
   "id": "Q19866530",
   "name": "Maxime Crépeau",
   "sport": "soccer",
-  "reviewed": false,
+  "reviewed": true,
   "description": "Canadian soccer player",
   "birth_date": "1994-05-11",
   "birth_place": "Greenfield Park",
@@ -127,7 +127,7 @@
       "source_url": "https://en.wikipedia.org/wiki/Maxime_Cr%C3%A9peau"
     },
     {
-      "text": "Crépeau broke the Orlando City record for most saves in a single game with 12 saves on October 10.",
+      "text": "On October 10 against the Columbus Crew, Crépeau made 12 saves in a 3–2 win, breaking the team record for the most saves in a single game.",
       "source_url": "https://en.wikipedia.org/wiki/Maxime_Cr%C3%A9peau"
     }
   ],
@@ -135,11 +135,11 @@
     {
       "date": "2017-05",
       "kind": "debut",
-      "text": "Crépeau made his first-team debut for Montreal Impact in the first leg of the 2017 Canadian Championship.",
+      "text": "Crépeau made his first-team debut in the first leg of the 2017 Canadian Championship against Vancouver Whitecaps.",
       "source_url": "https://en.wikipedia.org/wiki/Maxime_Cr%C3%A9peau"
     },
     {
-      "date": "2022-11-10",
+      "date": "2022",
       "kind": "injury",
       "text": "Crépeau suffered a serious leg injury during the 2022 MLS Cup.",
       "source_url": "https://en.wikipedia.org/wiki/Maxime_Cr%C3%A9peau"
@@ -154,7 +154,7 @@
     "https://commons.wikimedia.org/wiki/File:Maxime_Crepeau_Canada_v_Qatar_18_June_2026-089.jpg"
   ],
   "review": {
-    "status": "checked",
+    "status": "approved",
     "flags": [
       "fewer_than_3_facts",
       "record_claim"
@@ -179,8 +179,10 @@
       },
       {
         "type": "fact",
-        "text": "Crépeau broke the Orlando City record for most saves in a single game with 12 saves on October 10.",
-        "quote": "On October 10 against the Columbus Crew, Crépeau made 12 saves in a 3–2 win, outright breaking the team record for the most saves in a single game"
+        "text": "On October 10 against the Columbus Crew, Crépeau made 12 saves in a 3–2 win, breaking the team record for the most saves in a single game.",
+        "quote": "On October 10 against the Columbus Crew, Crépeau made 12 saves in a 3–2 win, outright breaking the team record for the most saves in a single game",
+        "fixed_from": "Crépeau broke the Orlando City record for most saves in a single game with 12 saves on October 10.",
+        "fix_reason": "spot check (task 536): quote names neither Orlando City nor a year; says 'team record'"
       },
       {
         "type": "event",
@@ -190,8 +192,10 @@
       },
       {
         "type": "event",
-        "text": "Crépeau made his first-team debut for Montreal Impact in the first leg of the 2017 Canadian Championship.",
-        "quote": "In May 2017, Crépeau made his first-team debut in the first leg of the 2017 Canadian Championship against Vancouver Whitecaps."
+        "text": "Crépeau made his first-team debut in the first leg of the 2017 Canadian Championship against Vancouver Whitecaps.",
+        "quote": "In May 2017, Crépeau made his first-team debut in the first leg of the 2017 Canadian Championship against Vancouver Whitecaps.",
+        "fixed_from": "Crépeau made his first-team debut for Montreal Impact in the first leg of the 2017 Canadian Championship.",
+        "fix_reason": "spot check (task 536): quote does not name Montreal Impact (teams list has CF Montréal and another 'club' spell in 2017)"
       },
       {
         "type": "event",
@@ -202,7 +206,9 @@
       {
         "type": "event",
         "text": "Crépeau suffered a serious leg injury during the 2022 MLS Cup.",
-        "quote": "suffered a serious leg injury while drawing a red card in extra time of the 2022 MLS Cup"
+        "quote": "suffered a serious leg injury while drawing a red card in extra time of the 2022 MLS Cup",
+        "fixed_from": "Crépeau suffered a serious leg injury during the 2022 MLS Cup.",
+        "fix_reason": "spot check (task 536): quote gives only the year (2022 MLS Cup)"
       },
       {
         "type": "event",
@@ -212,7 +218,8 @@
       }
     ],
     "drafted_by": "qwen3.6-35b-a3b (agent07)",
-    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check",
+    "approved_by": "Opus spot check, task 536"
   },
   "team": "Canada",
   "squad_number": 16

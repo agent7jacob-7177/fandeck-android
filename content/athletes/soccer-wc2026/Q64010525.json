@@ -2,7 +2,7 @@
   "id": "Q64010525",
   "name": "Aaron Hickey",
   "sport": "soccer",
-  "reviewed": false,
+  "reviewed": true,
   "description": "Scottish association football player",
   "birth_date": "2002-06-10",
   "birth_place": "Glasgow",
@@ -58,7 +58,7 @@
     {
       "date": "2019-05-10",
       "kind": "debut",
-      "text": "Hickey made his senior debut for Hearts in a 2–1 loss away to Aberdeen.",
+      "text": "Hickey made his debut for Hearts in a 2–1 loss away to Aberdeen.",
       "source_url": "https://en.wikipedia.org/wiki/Aaron_Hickey"
     },
     {
@@ -70,7 +70,7 @@
     {
       "date": "2020-09-24",
       "kind": "other",
-      "text": "Hickey completed his move to Serie A side Bologna.",
+      "text": "Hickey completed a move to a Serie A side for an undisclosed fee.",
       "source_url": "https://en.wikipedia.org/wiki/Aaron_Hickey"
     },
     {
@@ -90,7 +90,7 @@
     "https://commons.wikimedia.org/wiki/File:Aaron_Hickey_(2026).jpg"
   ],
   "review": {
-    "status": "checked",
+    "status": "approved",
     "flags": [
       "no_club_stats",
       "record_claim",
@@ -128,8 +128,10 @@
       },
       {
         "type": "event",
-        "text": "Hickey made his senior debut for Hearts in a 2–1 loss away to Aberdeen.",
-        "quote": "On 10 May 2019, Hickey made his debut for the club in a 2–1 loss away to Aberdeen"
+        "text": "Hickey made his debut for Hearts in a 2–1 loss away to Aberdeen.",
+        "quote": "On 10 May 2019, Hickey made his debut for the club in a 2–1 loss away to Aberdeen",
+        "fixed_from": "Hickey made his senior debut for Hearts in a 2–1 loss away to Aberdeen.",
+        "fix_reason": "spot check (task 536): quote says 'debut for the club', not 'senior debut'"
       },
       {
         "type": "event",
@@ -138,8 +140,10 @@
       },
       {
         "type": "event",
-        "text": "Hickey completed his move to Serie A side Bologna.",
-        "quote": "On 24 September 2020, Hickey completed a moved to the Serie A side for an undisclosed fee believed to be around £1.5 million."
+        "text": "Hickey completed a move to a Serie A side for an undisclosed fee.",
+        "quote": "On 24 September 2020, Hickey completed a moved to the Serie A side for an undisclosed fee believed to be around £1.5 million.",
+        "fixed_from": "Hickey completed his move to Serie A side Bologna.",
+        "fix_reason": "spot check (task 536): quote does not name Bologna and the teams list has no Bologna spell"
       },
       {
         "type": "event",
@@ -154,7 +158,8 @@
       }
     ],
     "drafted_by": "qwen3.6-35b-a3b (agent07)",
-    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check",
+    "approved_by": "Opus spot check, task 536"
   },
   "team": "Scotland",
   "squad_number": 2

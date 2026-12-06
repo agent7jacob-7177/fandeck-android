@@ -2,7 +2,7 @@
   "id": "Q57415806",
   "name": "Altay Bayındır",
   "sport": "soccer",
-  "reviewed": false,
+  "reviewed": true,
   "description": "Turkish association football player (born 1998)",
   "birth_date": "1998-04-14",
   "birth_place": "Osmangazi",
@@ -141,10 +141,6 @@
       "source_url": "https://en.wikipedia.org/wiki/Altay_Bay%C4%B1nd%C4%B1r"
     },
     {
-      "text": "He was the first Turkish player to sign for Manchester United.",
-      "source_url": "https://en.wikipedia.org/wiki/Altay_Bay%C4%B1nd%C4%B1r"
-    },
-    {
       "text": "Bayındır won the Süper Lig Best Goalkeeper award for the 2020–21 season.",
       "source_url": "https://en.wikipedia.org/wiki/Altay_Bay%C4%B1nd%C4%B1r"
     }
@@ -167,7 +163,7 @@
     "https://commons.wikimedia.org/wiki/File:Altay_Bay%C4%B1nd%C4%B1r_(2021-22_S%C3%BCper_Lig)_-_Resim1.png"
   ],
   "review": {
-    "status": "checked",
+    "status": "approved",
     "flags": [
       "record_claim"
     ],
@@ -192,7 +188,9 @@
       {
         "type": "fact",
         "text": "He was the first Turkish player to sign for Manchester United.",
-        "quote": "making him the first Turkish player to sign for the club."
+        "quote": "making him the first Turkish player to sign for the club.",
+        "rejected": true,
+        "reason": "spot check (task 536): quote says only 'the club' with no date; club cannot be identified from the quote"
       },
       {
         "type": "fact",
@@ -232,7 +230,8 @@
       }
     ],
     "drafted_by": "qwen3.6-35b-a3b (agent7)",
-    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check",
+    "approved_by": "Opus spot check, task 536"
   },
   "team": "Turkey",
   "squad_number": 12

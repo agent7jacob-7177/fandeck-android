@@ -2,7 +2,7 @@
   "id": "Q78255759",
   "name": "Wilfried Singo",
   "sport": "soccer",
-  "reviewed": false,
+  "reviewed": true,
   "description": "Ivorian footballer",
   "birth_date": "2000-12-25",
   "birth_place": "Ouragahio",
@@ -58,13 +58,13 @@
     {
       "date": "2020-06-27",
       "kind": "debut",
-      "text": "Singo made his Serie A debut for Torino in a match against Cagliari.",
+      "text": "Singo made his Serie A debut in a 4–2 away loss against Cagliari.",
       "source_url": "https://en.wikipedia.org/wiki/Wilfried_Singo"
     },
     {
       "date": "2024-10-22",
       "kind": "milestone",
-      "text": "Singo recorded his first Champions League goal and assist for Monaco against Red Star Belgrade.",
+      "text": "Singo recorded his first Champions League goal and assist in a 5–1 victory over Red Star Belgrade.",
       "source_url": "https://en.wikipedia.org/wiki/Wilfried_Singo"
     }
   ],
@@ -78,7 +78,7 @@
     "https://commons.wikimedia.org/wiki/File:Wilfried_Singo_Galatasaray_20261123_(4)_(cropped).JPG"
   ],
   "review": {
-    "status": "checked",
+    "status": "approved",
     "flags": [
       "no_club_stats",
       "fewer_than_3_facts",
@@ -117,8 +117,10 @@
       },
       {
         "type": "event",
-        "text": "Singo made his Serie A debut for Torino in a match against Cagliari.",
-        "quote": "He made his Serie A debut with the club on 27 June 2020, in a 4–2 away loss against Cagliari."
+        "text": "Singo made his Serie A debut in a 4–2 away loss against Cagliari.",
+        "quote": "He made his Serie A debut with the club on 27 June 2020, in a 4–2 away loss against Cagliari.",
+        "fixed_from": "Singo made his Serie A debut for Torino in a match against Cagliari.",
+        "fix_reason": "spot check (task 536): quote says 'the club'; teams list gives no dates to anchor Torino"
       },
       {
         "type": "event",
@@ -128,8 +130,10 @@
       },
       {
         "type": "event",
-        "text": "Singo recorded his first Champions League goal and assist for Monaco against Red Star Belgrade.",
-        "quote": "On 22 October 2024, he recorded his first Champions League goal and assist in a 5–1 victory over Red Star Belgrade."
+        "text": "Singo recorded his first Champions League goal and assist in a 5–1 victory over Red Star Belgrade.",
+        "quote": "On 22 October 2024, he recorded his first Champions League goal and assist in a 5–1 victory over Red Star Belgrade.",
+        "fixed_from": "Singo recorded his first Champions League goal and assist for Monaco against Red Star Belgrade.",
+        "fix_reason": "spot check (task 536): quote does not name Monaco"
       },
       {
         "type": "event",
@@ -139,7 +143,8 @@
       }
     ],
     "drafted_by": "qwen3.6-35b-a3b (agent7)",
-    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check",
+    "approved_by": "Opus spot check, task 536"
   },
   "team": "Ivory Coast",
   "squad_number": 5

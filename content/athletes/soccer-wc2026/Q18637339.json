@@ -2,7 +2,7 @@
   "id": "Q18637339",
   "name": "Nico Elvedi",
   "sport": "soccer",
-  "reviewed": false,
+  "reviewed": true,
   "description": "Swiss association football player",
   "birth_date": "1996-09-30",
   "birth_place": "Zurich",
@@ -166,7 +166,7 @@
     "https://commons.wikimedia.org/wiki/File:Wales-Switzerland_match_at_Euro_2020_in_Baku_(cropped).jpg"
   ],
   "review": {
-    "status": "checked",
+    "status": "approved",
     "flags": [],
     "evidence": [
       {
@@ -220,7 +220,8 @@
       }
     ],
     "drafted_by": "qwen3.6-35b-a3b (agent7)",
-    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check",
+    "approved_by": "Opus spot check, task 536"
   },
   "team": "Switzerland",
   "squad_number": 4

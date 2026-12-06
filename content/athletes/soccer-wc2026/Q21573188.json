@@ -2,7 +2,7 @@
   "id": "Q21573188",
   "name": "Jhon Lucumí",
   "sport": "soccer",
-  "reviewed": false,
+  "reviewed": true,
   "description": "Colombian association football player",
   "birth_date": "1998-06-26",
   "birth_place": "Cali",
@@ -105,14 +105,14 @@
     },
     {
       "date": "2019-07-20",
-      "kind": "record",
-      "text": "Genk won the Belgian Super Cup, defeating Mechelen 3–0.",
+      "kind": "milestone",
+      "text": "Lucumí helped Genk lift the Belgian Super Cup in his first season, defeating Mechelen 3–0.",
       "source_url": "https://en.wikipedia.org/wiki/Jhon_Lucum%C3%AD"
     },
     {
       "date": "2021-04-25",
-      "kind": "record",
-      "text": "Genk won the Belgian Cup by defeating Standard Liège 2–1.",
+      "kind": "milestone",
+      "text": "Lucumí contributed to Genk winning the Belgian Cup, defeating Standard Liège 2–1 in the final.",
       "source_url": "https://en.wikipedia.org/wiki/Jhon_Lucum%C3%AD"
     }
   ],
@@ -125,7 +125,7 @@
     "https://commons.wikimedia.org/wiki/File:Jhon_Lucum%C3%AD_September_2019.jpg"
   ],
   "review": {
-    "status": "checked",
+    "status": "approved",
     "flags": [
       "fewer_than_3_facts"
     ],
@@ -167,8 +167,10 @@
       },
       {
         "type": "event",
-        "text": "Genk won the Belgian Super Cup, defeating Mechelen 3–0.",
-        "quote": "His strong performances also saw Genk lift the Belgian Super Cup in his first season, defeating Mechelen 3–0 on 20 July 2019."
+        "text": "Lucumí helped Genk lift the Belgian Super Cup in his first season, defeating Mechelen 3–0.",
+        "quote": "His strong performances also saw Genk lift the Belgian Super Cup in his first season, defeating Mechelen 3–0 on 20 July 2019.",
+        "fixed_from": "Genk won the Belgian Super Cup, defeating Mechelen 3–0.",
+        "fix_reason": "spot check (task 536): trophy is not a record; text should be about the player"
       },
       {
         "type": "event",
@@ -178,8 +180,10 @@
       },
       {
         "type": "event",
-        "text": "Genk won the Belgian Cup by defeating Standard Liège 2–1.",
-        "quote": "contributing to Genk's success in winning the Belgian Cup by defeating Standard Liège 2–1 in the final on 25 April 2021."
+        "text": "Lucumí contributed to Genk winning the Belgian Cup, defeating Standard Liège 2–1 in the final.",
+        "quote": "contributing to Genk's success in winning the Belgian Cup by defeating Standard Liège 2–1 in the final on 25 April 2021.",
+        "fixed_from": "Genk won the Belgian Cup by defeating Standard Liège 2–1.",
+        "fix_reason": "spot check (task 536): trophy is not a record; text should be about the player"
       },
       {
         "type": "event",
@@ -189,7 +193,8 @@
       }
     ],
     "drafted_by": "qwen3.6-35b-a3b (agent07)",
-    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check",
+    "approved_by": "Opus spot check, task 536"
   },
   "team": "Colombia",
   "squad_number": 3

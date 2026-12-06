@@ -2,7 +2,7 @@
   "id": "Q126284601",
   "name": "Patrick Beach",
   "sport": "soccer",
-  "reviewed": false,
+  "reviewed": true,
   "description": "Australian soccer player (born 2003)",
   "birth_date": "2003-08-06",
   "birth_place": "Sydney",
@@ -68,7 +68,7 @@
     "https://commons.wikimedia.org/wiki/File:Patrick_Beach_Australia_v_USA_19_June_2026-114_(cropped).jpg"
   ],
   "review": {
-    "status": "checked",
+    "status": "approved",
     "flags": [
       "no_club_stats",
       "fewer_than_3_facts",
@@ -129,7 +129,8 @@
       }
     ],
     "drafted_by": "qwen3.6-35b-a3b (agent7)",
-    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check",
+    "approved_by": "Opus spot check, task 536"
   },
   "team": "Australia",
   "squad_number": 18

@@ -2,7 +2,7 @@
   "id": "Q97608024",
   "name": "Emiliano Martínez",
   "sport": "soccer",
-  "reviewed": false,
+  "reviewed": true,
   "description": "Uruguayan footballer (born 1999)",
   "birth_date": "1999-08-17",
   "birth_place": "Punta del Este",
@@ -37,7 +37,7 @@
     {
       "date": "2019-09-16",
       "kind": "debut",
-      "text": "Martínez made his professional debut for Nacional in a 4–1 league win against Liverpool Montevideo.",
+      "text": "Martínez made his professional debut in a 4–1 league win against Liverpool Montevideo.",
       "source_url": "https://en.wikipedia.org/wiki/Emiliano_Mart%C3%ADnez_(footballer,_born_1999)"
     },
     {
@@ -63,7 +63,7 @@
     "https://commons.wikimedia.org/wiki/File:Emiliano_Martinez_(dinamarca).jpg"
   ],
   "review": {
-    "status": "checked",
+    "status": "approved",
     "flags": [
       "no_teams",
       "fewer_than_3_facts",
@@ -97,8 +97,10 @@
       },
       {
         "type": "event",
-        "text": "Martínez made his professional debut for Nacional in a 4–1 league win against Liverpool Montevideo.",
-        "quote": "He made his professional debut for the club on 16 September 2019 in a 4–1 league win against Liverpool Montevideo."
+        "text": "Martínez made his professional debut in a 4–1 league win against Liverpool Montevideo.",
+        "quote": "He made his professional debut for the club on 16 September 2019 in a 4–1 league win against Liverpool Montevideo.",
+        "fixed_from": "Martínez made his professional debut for Nacional in a 4–1 league win against Liverpool Montevideo.",
+        "fix_reason": "spot check (task 536): quote says 'the club'; teams list empty"
       },
       {
         "type": "event",
@@ -124,7 +126,8 @@
       }
     ],
     "drafted_by": "qwen3.6-35b-a3b (agent07)",
-    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check",
+    "approved_by": "Opus spot check, task 536"
   },
   "team": "Uruguay",
   "squad_number": 15

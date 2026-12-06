@@ -2,7 +2,7 @@
   "id": "Q114386",
   "name": "Silvan Widmer",
   "sport": "soccer",
-  "reviewed": false,
+  "reviewed": true,
   "description": "Swiss association football player (born 1993)",
   "birth_date": "1993-03-05",
   "birth_place": "Aarau",
@@ -160,7 +160,7 @@
     "https://commons.wikimedia.org/wiki/File:AUT_vs._SUI_2015-11-17_(173)_Silvan_Widmer.jpg"
   ],
   "review": {
-    "status": "checked",
+    "status": "approved",
     "flags": [
       "record_claim"
     ],
@@ -218,7 +218,8 @@
       }
     ],
     "drafted_by": "qwen3.6-35b-a3b (agent07)",
-    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check",
+    "approved_by": "Opus spot check, task 536"
   },
   "team": "Switzerland",
   "squad_number": 3

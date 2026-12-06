@@ -2,7 +2,7 @@
   "id": "Q115132592",
   "name": "Kevin Rodríguez",
   "sport": "soccer",
-  "reviewed": false,
+  "reviewed": true,
   "description": "Ecuadorian footballer",
   "birth_date": "2000-03-04",
   "birth_place": "Ibarra",
@@ -72,10 +72,6 @@
     {
       "text": "He joined his hometown club Imbabura at the age of 13.",
       "source_url": "https://en.wikipedia.org/wiki/Kevin_Rodr%C3%ADguez_(footballer,_born_2000)"
-    },
-    {
-      "text": "He scored his first international goal in a 96th-minute winner against Bolivia on 12 October 2023.",
-      "source_url": "https://en.wikipedia.org/wiki/Kevin_Rodr%C3%ADguez_(footballer,_born_2000)"
     }
   ],
   "events": [
@@ -107,7 +103,7 @@
     "https://commons.wikimedia.org/wiki/File:Kevin_Rodriguez_Cote_D%27Ivoire_v_Ecuador_14_June_2026-212.jpg"
   ],
   "review": {
-    "status": "checked",
+    "status": "approved",
     "flags": [
       "fewer_than_3_facts"
     ],
@@ -132,7 +128,9 @@
       {
         "type": "fact",
         "text": "He scored his first international goal in a 96th-minute winner against Bolivia on 12 October 2023.",
-        "quote": "On 12 October 2023, he scored his first international goal – a 96th-minute winner against Bolivia"
+        "quote": "On 12 October 2023, he scored his first international goal – a 96th-minute winner against Bolivia",
+        "rejected": true,
+        "reason": "spot check (task 536): repeats event 2"
       },
       {
         "type": "event",
@@ -163,7 +161,8 @@
       }
     ],
     "drafted_by": "qwen3.6-35b-a3b (agent07)",
-    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check",
+    "approved_by": "Opus spot check, task 536"
   },
   "team": "Ecuador",
   "squad_number": 11

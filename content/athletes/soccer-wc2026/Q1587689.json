@@ -2,7 +2,7 @@
   "id": "Q1587689",
   "name": "Mathew Ryan",
   "sport": "soccer",
-  "reviewed": false,
+  "reviewed": true,
   "description": "Australian association football player",
   "birth_date": "1992-04-08",
   "birth_place": "Plumpton",
@@ -188,7 +188,7 @@
       "source_url": "https://en.wikipedia.org/wiki/Mathew_Ryan"
     },
     {
-      "text": "Ryan made his 100th appearance for Australia with a crucial penalty save against Saudi Arabia.",
+      "text": "Ryan made a penalty save in his 100th appearance for Australia to help ensure a 2–1 victory over Saudi Arabia.",
       "source_url": "https://en.wikipedia.org/wiki/Mathew_Ryan"
     }
   ],
@@ -229,7 +229,7 @@
     "https://commons.wikimedia.org/wiki/File:Mathew_Ryan_Australia_v_USA_19_June_2026-119.jpg"
   ],
   "review": {
-    "status": "checked",
+    "status": "approved",
     "flags": [
       "fewer_than_3_facts"
     ],
@@ -260,8 +260,10 @@
       },
       {
         "type": "fact",
-        "text": "Ryan made his 100th appearance for Australia with a crucial penalty save against Saudi Arabia.",
-        "quote": "Ryan was soon restored to the starting line-up and made a crucial penalty save in his 100th appearance for Australia to help ensure a 2–1 victory over Saudi Arabia"
+        "text": "Ryan made a penalty save in his 100th appearance for Australia to help ensure a 2–1 victory over Saudi Arabia.",
+        "quote": "Ryan was soon restored to the starting line-up and made a crucial penalty save in his 100th appearance for Australia to help ensure a 2–1 victory over Saudi Arabia",
+        "fixed_from": "Ryan made his 100th appearance for Australia with a crucial penalty save against Saudi Arabia.",
+        "fix_reason": "spot check (task 536): 'crucial' is praise"
       },
       {
         "type": "event",
@@ -291,7 +293,8 @@
       }
     ],
     "drafted_by": "qwen3.6-35b-a3b (agent07)",
-    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check",
+    "approved_by": "Opus spot check, task 536"
   },
   "team": "Australia",
   "squad_number": 1

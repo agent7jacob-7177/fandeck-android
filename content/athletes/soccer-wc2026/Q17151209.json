@@ -2,7 +2,7 @@
   "id": "Q17151209",
   "name": "Mohamed El-Shenawy",
   "sport": "soccer",
-  "reviewed": false,
+  "reviewed": true,
   "description": "Egyptian assiciation football player",
   "birth_date": "1988-12-18",
   "birth_place": "Kafr el-Sheikh",
@@ -103,7 +103,7 @@
     "https://commons.wikimedia.org/wiki/File:Mohamed_El_Shenawy_Argentina_v_Egypt_7_July_2026-015.jpg"
   ],
   "review": {
-    "status": "checked",
+    "status": "approved",
     "flags": [
       "no_club_stats",
       "fewer_than_3_facts",
@@ -173,7 +173,8 @@
       }
     ],
     "drafted_by": "qwen3.6-35b-a3b (agent7)",
-    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check",
+    "approved_by": "Opus spot check, task 536"
   },
   "team": "Egypt",
   "squad_number": 1

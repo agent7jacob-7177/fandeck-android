@@ -2,7 +2,7 @@
   "id": "Q436987",
   "name": "David Ospina",
   "sport": "soccer",
-  "reviewed": false,
+  "reviewed": true,
   "description": "Colombian association football player",
   "birth_date": "1988-08-31",
   "birth_place": "Itagüí",
@@ -148,11 +148,7 @@
   "awards": [],
   "facts": [
     {
-      "text": "David Ospina is a Colombian former professional footballer who played as a goalkeeper.",
-      "source_url": "https://en.wikipedia.org/wiki/David_Ospina"
-    },
-    {
-      "text": "Ospina made 130 appearances for the Colombia national team, making him the country's second-most capped player.",
+      "text": "Ospina made his senior debut for Colombia in a friendly against Uruguay in February 2007.",
       "source_url": "https://en.wikipedia.org/wiki/David_Ospina"
     },
     {
@@ -196,7 +192,7 @@
     "https://commons.wikimedia.org/wiki/File:David_Ospina,_Colombia_NT_presidential_send-off,_Jun_2026.jpg"
   ],
   "review": {
-    "status": "checked",
+    "status": "approved",
     "flags": [
       "record_claim"
     ],
@@ -204,12 +200,16 @@
       {
         "type": "fact",
         "text": "David Ospina is a Colombian former professional footballer who played as a goalkeeper.",
-        "quote": "David Ospina Ramírez (born 31 August 1988) is a Colombian former professional footballer who played as a goalkeeper."
+        "quote": "David Ospina Ramírez (born 31 August 1988) is a Colombian former professional footballer who played as a goalkeeper.",
+        "rejected": true,
+        "reason": "spot check (task 536): repeats the intro"
       },
       {
         "type": "fact",
-        "text": "Ospina made 130 appearances for the Colombia national team, making him the country's second-most capped player.",
-        "quote": "He made his senior debut in a friendly against Uruguay in February 2007, and went on to make 130 appearances, making him Colombia's second-most capped player after James Rodríguez."
+        "text": "Ospina made his senior debut for Colombia in a friendly against Uruguay in February 2007.",
+        "quote": "He made his senior debut in a friendly against Uruguay in February 2007, and went on to make 130 appearances, making him Colombia's second-most capped player after James Rodríguez.",
+        "fixed_from": "Ospina made 130 appearances for the Colombia national team, making him the country's second-most capped player.",
+        "fix_reason": "spot check (task 536): 130 appearances / second-most capped: no date; keep only the dated debut"
       },
       {
         "type": "fact",
@@ -259,7 +259,8 @@
       }
     ],
     "drafted_by": "qwen3.6-35b-a3b (agent07)",
-    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check",
+    "approved_by": "Opus spot check, task 536"
   },
   "team": "Colombia",
   "squad_number": 1

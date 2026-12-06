@@ -2,7 +2,7 @@
   "id": "Q67498669",
   "name": "Zion Suzuki",
   "sport": "soccer",
-  "reviewed": false,
+  "reviewed": true,
   "description": "American-Japanese association footballer",
   "birth_date": "2002-08-21",
   "birth_place": "Newark",
@@ -88,11 +88,11 @@
   "awards": [],
   "facts": [
     {
-      "text": "Suzuki became the youngest player in Urawa Red Diamonds' history to sign a professional contract at the age of 16.",
+      "text": "Suzuki signed his first professional contract with Urawa Red Diamonds at the age of 16, becoming the youngest player in the club's history to do so at the time.",
       "source_url": "https://en.wikipedia.org/wiki/Zion_Suzuki"
     },
     {
-      "text": "Suzuki signed for Aston Villa on 19 August 2026 for an initial fee of €30 million.",
+      "text": "Suzuki signed for Aston Villa on 19 August 2026 for an undisclosed fee, reported to be an initial €30 million.",
       "source_url": "https://en.wikipedia.org/wiki/Zion_Suzuki"
     }
   ],
@@ -108,7 +108,7 @@
     "https://commons.wikimedia.org/wiki/File:ZION_SUZUKI_-_JPN_vs_THA_-_Friendly_Match_-_2024.01.01.jpg"
   ],
   "review": {
-    "status": "checked",
+    "status": "approved",
     "flags": [
       "fewer_than_3_facts",
       "record_claim"
@@ -122,8 +122,10 @@
       },
       {
         "type": "fact",
-        "text": "Suzuki became the youngest player in Urawa Red Diamonds' history to sign a professional contract at the age of 16.",
-        "quote": "Suzuki began his professional career with Japanese club Urawa Red Diamonds, signing his first professional contract at the age of 16 years, becoming the youngest player in the club's history to do so."
+        "text": "Suzuki signed his first professional contract with Urawa Red Diamonds at the age of 16, becoming the youngest player in the club's history to do so at the time.",
+        "quote": "Suzuki began his professional career with Japanese club Urawa Red Diamonds, signing his first professional contract at the age of 16 years, becoming the youngest player in the club's history to do so.",
+        "fixed_from": "Suzuki became the youngest player in Urawa Red Diamonds' history to sign a professional contract at the age of 16.",
+        "fix_reason": "spot check (task 536): undated club record; make it at-the-time"
       },
       {
         "type": "fact",
@@ -139,8 +141,10 @@
       },
       {
         "type": "fact",
-        "text": "Suzuki signed for Aston Villa on 19 August 2026 for an initial fee of €30 million.",
-        "quote": "On 19 August 2026, Suzuki signed for Premier League club Aston Villa for an undisclosed fee, reported to be an initial €30 million, which could rise to €35 million with bonuses."
+        "text": "Suzuki signed for Aston Villa on 19 August 2026 for an undisclosed fee, reported to be an initial €30 million.",
+        "quote": "On 19 August 2026, Suzuki signed for Premier League club Aston Villa for an undisclosed fee, reported to be an initial €30 million, which could rise to €35 million with bonuses.",
+        "fixed_from": "Suzuki signed for Aston Villa on 19 August 2026 for an initial fee of €30 million.",
+        "fix_reason": "spot check (task 536): quote: undisclosed fee, reported to be initial €30 million"
       },
       {
         "type": "event",
@@ -175,7 +179,8 @@
       }
     ],
     "drafted_by": "qwen3.6-35b-a3b (agent7)",
-    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check",
+    "approved_by": "Opus spot check, task 536"
   },
   "team": "Japan",
   "squad_number": 1

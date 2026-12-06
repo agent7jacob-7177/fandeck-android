@@ -2,7 +2,7 @@
   "id": "Q285684",
   "name": "Marten de Roon",
   "sport": "soccer",
-  "reviewed": false,
+  "reviewed": true,
   "description": "Dutch association football player (born 1991)",
   "birth_date": "1991-03-29",
   "birth_place": "Zwijndrecht",
@@ -124,10 +124,6 @@
   "awards": [],
   "facts": [
     {
-      "text": "De Roon made his Eredivisie debut for Sparta Rotterdam on 27 March 2010.",
-      "source_url": "https://en.wikipedia.org/wiki/Marten_de_Roon"
-    },
-    {
       "text": "He signed for Middlesbrough on 4 July 2016 for a reported £12 million transfer fee.",
       "source_url": "https://en.wikipedia.org/wiki/Marten_de_Roon"
     },
@@ -172,7 +168,7 @@
     "https://commons.wikimedia.org/wiki/File:Marten_de_Roon_(2).JPG"
   ],
   "review": {
-    "status": "checked",
+    "status": "approved",
     "flags": [
       "record_claim"
     ],
@@ -186,7 +182,9 @@
       {
         "type": "fact",
         "text": "De Roon made his Eredivisie debut for Sparta Rotterdam on 27 March 2010.",
-        "quote": "De Roon made his Eredivisie debut for Sparta Rotterdam on 27 March 2010"
+        "quote": "De Roon made his Eredivisie debut for Sparta Rotterdam on 27 March 2010",
+        "rejected": true,
+        "reason": "spot check (task 536): same as event 0"
       },
       {
         "type": "fact",
@@ -233,7 +231,8 @@
       }
     ],
     "drafted_by": "qwen3.6-35b-a3b (agent07)",
-    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check",
+    "approved_by": "Opus spot check, task 536"
   },
   "team": "Netherlands",
   "squad_number": 3

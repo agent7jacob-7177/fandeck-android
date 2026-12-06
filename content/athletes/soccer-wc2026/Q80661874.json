@@ -2,7 +2,7 @@
   "id": "Q80661874",
   "name": "Ali Al-Hamadi",
   "sport": "soccer",
-  "reviewed": false,
+  "reviewed": true,
   "description": "Iraqi association football player",
   "birth_date": "2002-03-01",
   "birth_place": "Amarah",
@@ -132,13 +132,13 @@
     {
       "date": "2020-07-02",
       "kind": "other",
-      "text": "Al-Hamadi signed his first professional contract with Swansea City.",
+      "text": "Al-Hamadi signed his first professional contract with Swansea.",
       "source_url": "https://en.wikipedia.org/wiki/Ali_Al-Hamadi"
     },
     {
       "date": "2022-08-24",
       "kind": "milestone",
-      "text": "Al-Hamadi scored his first senior goal for Bromley in a 3–1 EFL Cup defeat against Bristol City.",
+      "text": "Al-Hamadi scored his first senior goal in a 3–1 EFL Cup defeat against Bristol City.",
       "source_url": "https://en.wikipedia.org/wiki/Ali_Al-Hamadi"
     }
   ],
@@ -151,7 +151,7 @@
     "https://commons.wikimedia.org/wiki/File:Ali_Al_Hamadi.jpg"
   ],
   "review": {
-    "status": "checked",
+    "status": "approved",
     "flags": [
       "record_claim",
       "club_not_in_teams"
@@ -191,13 +191,17 @@
       },
       {
         "type": "event",
-        "text": "Al-Hamadi signed his first professional contract with Swansea City.",
-        "quote": "On 2 July 2020, Al-Hamadi signed his first professional contract with Swansea, signing a one-year contract with the club."
+        "text": "Al-Hamadi signed his first professional contract with Swansea.",
+        "quote": "On 2 July 2020, Al-Hamadi signed his first professional contract with Swansea, signing a one-year contract with the club.",
+        "fixed_from": "Al-Hamadi signed his first professional contract with Swansea City.",
+        "fix_reason": "spot check (task 536): quote says 'Swansea'"
       },
       {
         "type": "event",
-        "text": "Al-Hamadi scored his first senior goal for Bromley in a 3–1 EFL Cup defeat against Bristol City.",
-        "quote": "He scored his first senior goal on 24 August 2022 in a 3–1 EFL Cup defeat against Bristol City."
+        "text": "Al-Hamadi scored his first senior goal in a 3–1 EFL Cup defeat against Bristol City.",
+        "quote": "He scored his first senior goal on 24 August 2022 in a 3–1 EFL Cup defeat against Bristol City.",
+        "fixed_from": "Al-Hamadi scored his first senior goal for Bromley in a 3–1 EFL Cup defeat against Bristol City.",
+        "fix_reason": "spot check (task 536): quote does not name the club; Wycombe and Bromley spells both cover 2022"
       },
       {
         "type": "event",
@@ -215,7 +219,8 @@
       }
     ],
     "drafted_by": "qwen3.6-35b-a3b (agent7)",
-    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check",
+    "approved_by": "Opus spot check, task 536"
   },
   "team": "Iraq",
   "squad_number": 9

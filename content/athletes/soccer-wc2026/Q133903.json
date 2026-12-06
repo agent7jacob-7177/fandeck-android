@@ -2,7 +2,7 @@
   "id": "Q133903",
   "name": "Virgil van Dijk",
   "sport": "soccer",
-  "reviewed": false,
+  "reviewed": true,
   "description": "Dutch association football player (born 1991)",
   "birth_date": "1991-07-08",
   "birth_place": "Breda",
@@ -117,11 +117,11 @@
   ],
   "facts": [
     {
-      "text": "Van Dijk signed for Liverpool in January 2018 for a then-world-record transfer fee of £75 million.",
+      "text": "Van Dijk signed for Liverpool in January 2018 for £75 million, a then-world-record transfer fee for a defender.",
       "source_url": "https://en.wikipedia.org/wiki/Virgil_van_Dijk"
     },
     {
-      "text": "Van Dijk became the oldest outfield player in Premier League history to play every minute of a campaign at age 34.",
+      "text": "Van Dijk became the oldest outfield player in Premier League history at the time to play every minute of a campaign, at age 34.",
       "source_url": "https://en.wikipedia.org/wiki/Virgil_van_Dijk"
     }
   ],
@@ -150,7 +150,7 @@
     "https://commons.wikimedia.org/wiki/File:20160604_AUT_NED_8876_(cropped).jpg"
   ],
   "review": {
-    "status": "checked",
+    "status": "approved",
     "flags": [
       "fewer_than_3_facts",
       "record_claim"
@@ -164,8 +164,10 @@
       },
       {
         "type": "fact",
-        "text": "Van Dijk signed for Liverpool in January 2018 for a then-world-record transfer fee of £75 million.",
-        "quote": "In 2015, he joined Southampton before signing for Liverpool in January 2018 for £75 million, a then-world-record transfer fee for a defender."
+        "text": "Van Dijk signed for Liverpool in January 2018 for £75 million, a then-world-record transfer fee for a defender.",
+        "quote": "In 2015, he joined Southampton before signing for Liverpool in January 2018 for £75 million, a then-world-record transfer fee for a defender.",
+        "fixed_from": "Van Dijk signed for Liverpool in January 2018 for a then-world-record transfer fee of £75 million.",
+        "fix_reason": "spot check (task 536): quote: then-world-record fee for a defender"
       },
       {
         "type": "fact",
@@ -176,8 +178,10 @@
       },
       {
         "type": "fact",
-        "text": "Van Dijk became the oldest outfield player in Premier League history to play every minute of a campaign at age 34.",
-        "quote": "He concluded the season by becoming the oldest outfield player in Premier League history to play every minute of a campaign, surpassing the previous record held by John Terry, after featuring for the full 90 minutes in Liverpool's 1–1 draw against Brentford on the final day of the season at the age of 34 years and 320 days."
+        "text": "Van Dijk became the oldest outfield player in Premier League history at the time to play every minute of a campaign, at age 34.",
+        "quote": "He concluded the season by becoming the oldest outfield player in Premier League history to play every minute of a campaign, surpassing the previous record held by John Terry, after featuring for the full 90 minutes in Liverpool's 1–1 draw against Brentford on the final day of the season at the age of 34 years and 320 days.",
+        "fixed_from": "Van Dijk became the oldest outfield player in Premier League history to play every minute of a campaign at age 34.",
+        "fix_reason": "spot check (task 536): undated record; make it at-the-time"
       },
       {
         "type": "event",
@@ -211,7 +215,8 @@
       }
     ],
     "drafted_by": "qwen3.6-35b-a3b (agent7)",
-    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check",
+    "approved_by": "Opus spot check, task 536"
   },
   "team": "Netherlands",
   "squad_number": 4

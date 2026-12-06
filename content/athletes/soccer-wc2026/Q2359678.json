@@ -2,7 +2,7 @@
   "id": "Q2359678",
   "name": "Hans Vanaken",
   "sport": "soccer",
-  "reviewed": false,
+  "reviewed": true,
   "description": "Belgian footballer (born 1992)",
   "birth_date": "1992-08-24",
   "birth_place": "Neerpelt",
@@ -99,10 +99,6 @@
     {
       "text": "Vanaken is 1.95 m (6 ft 5 in) tall.",
       "source_url": "https://en.wikipedia.org/wiki/Hans_Vanaken"
-    },
-    {
-      "text": "He became the second-oldest Belgian player to score at a World Cup, behind Kevin De Bruyne.",
-      "source_url": "https://en.wikipedia.org/wiki/Hans_Vanaken"
     }
   ],
   "events": [
@@ -123,7 +119,7 @@
     "https://commons.wikimedia.org/wiki/File:Hans_Vanaken_Lommel_United.jpg"
   ],
   "review": {
-    "status": "checked",
+    "status": "approved",
     "flags": [
       "record_claim"
     ],
@@ -154,7 +150,9 @@
       {
         "type": "fact",
         "text": "He became the second-oldest Belgian player to score at a World Cup, behind Kevin De Bruyne.",
-        "quote": "he also became the second-oldest Belgian player to score at a World Cup, behind only Kevin De Bruyne"
+        "quote": "he also became the second-oldest Belgian player to score at a World Cup, behind only Kevin De Bruyne",
+        "rejected": true,
+        "reason": "spot check (task 536): record with no date in quote"
       },
       {
         "type": "event",
@@ -187,7 +185,8 @@
       }
     ],
     "drafted_by": "qwen3.6-35b-a3b (agent7)",
-    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check",
+    "approved_by": "Opus spot check, task 536"
   },
   "team": "Belgium",
   "squad_number": 20

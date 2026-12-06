@@ -2,7 +2,7 @@
   "id": "Q115937989",
   "name": "Rayan",
   "sport": "soccer",
-  "reviewed": false,
+  "reviewed": true,
   "description": "Brazilian footballer (born 2006)",
   "birth_date": "2006-08-03",
   "birth_place": "Rio de Janeiro",
@@ -38,7 +38,7 @@
   "awards": [],
   "facts": [
     {
-      "text": "Rayan became the youngest player to play for Vasco da Gama's professional team in the 21st century when he made his debut at age 16.",
+      "text": "In 2023, Rayan became the youngest player to play for Vasco da Gama's professional team in the 21st century when he made his professional debut at age 16.",
       "source_url": "https://en.wikipedia.org/wiki/Rayan_(footballer,_born_2006)"
     },
     {
@@ -72,7 +72,7 @@
     "https://commons.wikimedia.org/wiki/File:Rayan_Brazil_V_Morocco_13_June_2026-142.jpg"
   ],
   "review": {
-    "status": "checked",
+    "status": "approved",
     "flags": [
       "no_club_stats",
       "record_claim",
@@ -88,8 +88,10 @@
       },
       {
         "type": "fact",
-        "text": "Rayan became the youngest player to play for Vasco da Gama's professional team in the 21st century when he made his debut at age 16.",
-        "quote": "In 2023, Rayan made his professional debut at age 16, becoming the youngest player to play for Vasco da Gama's professional team in the 21st century."
+        "text": "In 2023, Rayan became the youngest player to play for Vasco da Gama's professional team in the 21st century when he made his professional debut at age 16.",
+        "quote": "In 2023, Rayan made his professional debut at age 16, becoming the youngest player to play for Vasco da Gama's professional team in the 21st century.",
+        "fixed_from": "Rayan became the youngest player to play for Vasco da Gama's professional team in the 21st century when he made his debut at age 16.",
+        "fix_reason": "spot check (task 536): anchor the record to the year the quote gives"
       },
       {
         "type": "fact",
@@ -137,7 +139,8 @@
       }
     ],
     "drafted_by": "qwen3.6-35b-a3b (agent7)",
-    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check",
+    "approved_by": "Opus spot check, task 536"
   },
   "team": "Brazil",
   "squad_number": 26

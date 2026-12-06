@@ -2,7 +2,7 @@
   "id": "Q281734",
   "name": "Yūto Nagatomo",
   "sport": "soccer",
-  "reviewed": false,
+  "reviewed": true,
   "description": "Japanese association football player (born 1986)",
   "birth_date": "1986-09-12",
   "birth_place": "Saijo",
@@ -136,10 +136,6 @@
   "awards": [],
   "facts": [
     {
-      "text": "Yūto Nagatomo is Japan's second-most capped player of all time with 146 appearances.",
-      "source_url": "https://en.wikipedia.org/wiki/Y%C5%ABto_Nagatomo"
-    },
-    {
       "text": "Nagatomo became the first Japanese player to be selected for five FIFA World Cup tournaments.",
       "source_url": "https://en.wikipedia.org/wiki/Y%C5%ABto_Nagatomo"
     },
@@ -151,8 +147,8 @@
   "events": [
     {
       "date": "2007",
-      "kind": "debut",
-      "text": "Nagatomo made an appearance at J.League Cup as Special Designated Youth Player for FC Tokyo.",
+      "kind": "other",
+      "text": "Nagatomo made an appearance in the J.League Cup as a Special Designated Youth Player for FC Tokyo.",
       "source_url": "https://en.wikipedia.org/wiki/Y%C5%ABto_Nagatomo"
     },
     {
@@ -182,7 +178,7 @@
     "https://commons.wikimedia.org/wiki/File:Yuto_Nagatomo_in_2018.jpg"
   ],
   "review": {
-    "status": "checked",
+    "status": "approved",
     "flags": [
       "record_claim"
     ],
@@ -190,7 +186,9 @@
       {
         "type": "fact",
         "text": "Yūto Nagatomo is Japan's second-most capped player of all time with 146 appearances.",
-        "quote": "Having made 146 appearances, Nagatomo is Japan's second-most capped player of all time."
+        "quote": "Having made 146 appearances, Nagatomo is Japan's second-most capped player of all time.",
+        "rejected": true,
+        "reason": "spot check (task 536): second-most capped player with no date"
       },
       {
         "type": "fact",
@@ -216,8 +214,10 @@
       },
       {
         "type": "event",
-        "text": "Nagatomo made an appearance at J.League Cup as Special Designated Youth Player for FC Tokyo.",
-        "quote": "But he made an appearance at J.League Cup as Special Designated Youth Player in 2007."
+        "text": "Nagatomo made an appearance in the J.League Cup as a Special Designated Youth Player for FC Tokyo.",
+        "quote": "But he made an appearance at J.League Cup as Special Designated Youth Player in 2007.",
+        "fixed_from": "Nagatomo made an appearance at J.League Cup as Special Designated Youth Player for FC Tokyo.",
+        "fix_reason": "spot check (task 536): quote says 'made an appearance', not a debut"
       },
       {
         "type": "event",
@@ -244,7 +244,8 @@
       }
     ],
     "drafted_by": "qwen3.6-35b-a3b (agent7)",
-    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check",
+    "approved_by": "Opus spot check, task 536"
   },
   "team": "Japan",
   "squad_number": 5

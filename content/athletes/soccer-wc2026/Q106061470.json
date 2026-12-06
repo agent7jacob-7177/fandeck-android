@@ -2,7 +2,7 @@
   "id": "Q106061470",
   "name": "Denis Višinský",
   "sport": "soccer",
-  "reviewed": false,
+  "reviewed": true,
   "description": "Czech footballer",
   "birth_date": "2003-03-21",
   "birth_place": "Mělník",
@@ -60,7 +60,7 @@
     "https://en.wikipedia.org/wiki/Denis_Vi%C5%A1insk%C3%BD"
   ],
   "review": {
-    "status": "checked",
+    "status": "approved",
     "flags": [
       "no_photo",
       "no_club_stats",
@@ -116,7 +116,8 @@
       }
     ],
     "drafted_by": "qwen3.6-35b-a3b (agent7)",
-    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check",
+    "approved_by": "Opus spot check, task 536"
   },
   "team": "Czech Republic",
   "squad_number": 26

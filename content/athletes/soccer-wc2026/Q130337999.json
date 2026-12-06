@@ -2,7 +2,7 @@
   "id": "Q130337999",
   "name": "Caleb Yirenkyi",
   "sport": "soccer",
-  "reviewed": false,
+  "reviewed": true,
   "description": "Ghanaian footballer (born 2006)",
   "birth_date": "2006-01-15",
   "birth_place": "Bechem",
@@ -39,17 +39,13 @@
     {
       "text": "Yirenkyi joined the Right to Dream Academy in 2017 at the age of 11.",
       "source_url": "https://en.wikipedia.org/wiki/Caleb_Yirenkyi"
-    },
-    {
-      "text": "Yirenkyi became the second-youngest player to score for Ghana at a World Cup.",
-      "source_url": "https://en.wikipedia.org/wiki/Caleb_Yirenkyi"
     }
   ],
   "events": [
     {
       "date": "2024-09-20",
       "kind": "debut",
-      "text": "Yirenkyi made his debut for FC Nordsjælland, replacing Peter Ankersen in the 85th minute against Viborg FF.",
+      "text": "Yirenkyi made his debut, replacing Peter Ankersen in the 85th minute in a match against Viborg FF.",
       "source_url": "https://en.wikipedia.org/wiki/Caleb_Yirenkyi"
     },
     {
@@ -61,7 +57,7 @@
     {
       "date": "2025-05-28",
       "kind": "debut",
-      "text": "Yirenkyi made his debut for the Ghana national team in a match against Nigeria.",
+      "text": "Yirenkyi made his debut against Nigeria, coming on at the start of the second half in a 1–2 defeat.",
       "source_url": "https://en.wikipedia.org/wiki/Caleb_Yirenkyi"
     }
   ],
@@ -74,7 +70,7 @@
     "https://commons.wikimedia.org/wiki/File:Caleb_Yirenkyi_England_v_Ghana_23_June_2026-012.jpg"
   ],
   "review": {
-    "status": "checked",
+    "status": "approved",
     "flags": [
       "no_club_stats",
       "fewer_than_3_facts",
@@ -103,7 +99,9 @@
       {
         "type": "fact",
         "text": "Yirenkyi became the second-youngest player to score for Ghana at a World Cup.",
-        "quote": "becoming the second-youngest player to score for Ghana at a World Cup behind Haminu Draman."
+        "quote": "becoming the second-youngest player to score for Ghana at a World Cup behind Haminu Draman.",
+        "rejected": true,
+        "reason": "spot check (task 536): second-youngest Ghana World Cup scorer: no date in quote"
       },
       {
         "type": "fact",
@@ -113,8 +111,10 @@
       },
       {
         "type": "event",
-        "text": "Yirenkyi made his debut for FC Nordsjælland, replacing Peter Ankersen in the 85th minute against Viborg FF.",
-        "quote": "His debut came on 20 September 2024, when he replaced Peter Ankersen in the 85th minute in a match against Viborg FF."
+        "text": "Yirenkyi made his debut, replacing Peter Ankersen in the 85th minute in a match against Viborg FF.",
+        "quote": "His debut came on 20 September 2024, when he replaced Peter Ankersen in the 85th minute in a match against Viborg FF.",
+        "fixed_from": "Yirenkyi made his debut for FC Nordsjælland, replacing Peter Ankersen in the 85th minute against Viborg FF.",
+        "fix_reason": "spot check (task 536): quote does not name Nordsjælland and teams list does not include it"
       },
       {
         "type": "event",
@@ -123,8 +123,10 @@
       },
       {
         "type": "event",
-        "text": "Yirenkyi made his debut for the Ghana national team in a match against Nigeria.",
-        "quote": "He made his debut on 28 May 2025 against Nigeria, coming on at the start of the second half in a 1–2 defeat."
+        "text": "Yirenkyi made his debut against Nigeria, coming on at the start of the second half in a 1–2 defeat.",
+        "quote": "He made his debut on 28 May 2025 against Nigeria, coming on at the start of the second half in a 1–2 defeat.",
+        "fixed_from": "Yirenkyi made his debut for the Ghana national team in a match against Nigeria.",
+        "fix_reason": "spot check (task 536): quote does not say national team"
       },
       {
         "type": "event",
@@ -140,7 +142,8 @@
       }
     ],
     "drafted_by": "qwen3.6-35b-a3b (agent7)",
-    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check",
+    "approved_by": "Opus spot check, task 536"
   },
   "team": "Ghana",
   "squad_number": 3

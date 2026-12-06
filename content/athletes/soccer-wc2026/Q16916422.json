@@ -2,7 +2,7 @@
   "id": "Q16916422",
   "name": "Duckens Nazon",
   "sport": "soccer",
-  "reviewed": false,
+  "reviewed": true,
   "description": "Haitian footballer",
   "birth_date": "1994-04-07",
   "birth_place": "Châtenay-Malabry",
@@ -197,10 +197,6 @@
       "source_url": "https://en.wikipedia.org/wiki/Duckens_Nazon"
     },
     {
-      "text": "Nazon is Haiti's all-time top scorer with 44 goals.",
-      "source_url": "https://en.wikipedia.org/wiki/Duckens_Nazon"
-    },
-    {
       "text": "He joined Kerala Blasters in the Indian Super League in September 2016.",
       "source_url": "https://en.wikipedia.org/wiki/Duckens_Nazon"
     },
@@ -219,7 +215,7 @@
     {
       "date": "2017-08-08",
       "kind": "milestone",
-      "text": "Nazon scored his first goal in English football in a Sky Blues' 3–1 League Cup defeat to Blackburn.",
+      "text": "Nazon scored his first goal in English football in the Sky Blues' 3–1 League Cup defeat to Blackburn.",
       "source_url": "https://en.wikipedia.org/wiki/Duckens_Nazon"
     },
     {
@@ -239,7 +235,7 @@
     "https://commons.wikimedia.org/wiki/File:2025_Iran_Football_Premier_League_Esteghlal_and_Zob_Ahan_football_match_3_Mehr_(cropped).jpg"
   ],
   "review": {
-    "status": "checked",
+    "status": "approved",
     "flags": [
       "record_claim"
     ],
@@ -258,7 +254,9 @@
       {
         "type": "fact",
         "text": "Nazon is Haiti's all-time top scorer with 44 goals.",
-        "quote": "With 44 goals, he is Haiti's all-time top scorer."
+        "quote": "With 44 goals, he is Haiti's all-time top scorer.",
+        "rejected": true,
+        "reason": "spot check (task 536): all-time top scorer with no date"
       },
       {
         "type": "fact",
@@ -283,8 +281,10 @@
       },
       {
         "type": "event",
-        "text": "Nazon scored his first goal in English football in a Sky Blues' 3–1 League Cup defeat to Blackburn.",
-        "quote": "On 8 August 2017 he scored his first goal in English football, scoring in the Sky Blues' 3–1 League Cup defeat to Blackburn."
+        "text": "Nazon scored his first goal in English football in the Sky Blues' 3–1 League Cup defeat to Blackburn.",
+        "quote": "On 8 August 2017 he scored his first goal in English football, scoring in the Sky Blues' 3–1 League Cup defeat to Blackburn.",
+        "fixed_from": "Nazon scored his first goal in English football in a Sky Blues' 3–1 League Cup defeat to Blackburn.",
+        "fix_reason": "spot check (task 536): grammar"
       },
       {
         "type": "event",
@@ -299,7 +299,8 @@
       }
     ],
     "drafted_by": "qwen3.6-35b-a3b (agent07)",
-    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check",
+    "approved_by": "Opus spot check, task 536"
   },
   "team": "Haiti",
   "squad_number": 9

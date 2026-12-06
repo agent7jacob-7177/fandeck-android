@@ -2,7 +2,7 @@
   "id": "Q105754161",
   "name": "Sander Tangvik",
   "sport": "soccer",
-  "reviewed": false,
+  "reviewed": true,
   "description": "Norwegian association football goalkeeper (born 2002)",
   "birth_date": "2002-11-29",
   "birth_place": "Trondheim",
@@ -141,7 +141,7 @@
     "https://commons.wikimedia.org/wiki/File:Sander_Tangvik_Morocco_v_Norway_7_June_2026-46.jpg"
   ],
   "review": {
-    "status": "checked",
+    "status": "approved",
     "flags": [
       "fewer_than_3_facts",
       "no_national_spell"
@@ -203,7 +203,8 @@
       }
     ],
     "drafted_by": "qwen3.6-35b-a3b (agent07)",
-    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check",
+    "approved_by": "Opus spot check, task 536"
   },
   "team": "Norway",
   "squad_number": 12

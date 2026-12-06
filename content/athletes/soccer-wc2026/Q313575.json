@@ -2,7 +2,7 @@
   "id": "Q313575",
   "name": "Marko Arnautović",
   "sport": "soccer",
-  "reviewed": false,
+  "reviewed": true,
   "description": "Austrian association football player (born 1989)",
   "birth_date": "1989-04-19",
   "birth_place": "Vienna",
@@ -213,14 +213,6 @@
   ],
   "facts": [
     {
-      "text": "Marko Arnautović is the most-capped player in the history of the Austrian national team.",
-      "source_url": "https://en.wikipedia.org/wiki/Marko_Arnautovi%C4%87"
-    },
-    {
-      "text": "Marko Arnautović is the all-time leading goalscorer for the Austrian national team.",
-      "source_url": "https://en.wikipedia.org/wiki/Marko_Arnautovi%C4%87"
-    },
-    {
       "text": "Marko Arnautović made his professional debut for FC Twente in April 2007.",
       "source_url": "https://en.wikipedia.org/wiki/Marko_Arnautovi%C4%87"
     },
@@ -241,7 +233,7 @@
     "https://commons.wikimedia.org/wiki/File:20180610_FIFA_Friendly_Match_Austria_vs._Brazil_Marko_Arnautovi%C4%87_850_1633.jpg"
   ],
   "review": {
-    "status": "checked",
+    "status": "approved",
     "flags": [
       "record_claim",
       "position_differs_from_list",
@@ -251,12 +243,16 @@
       {
         "type": "fact",
         "text": "Marko Arnautović is the most-capped player in the history of the Austrian national team.",
-        "quote": "Arnautović is the most-capped and highest-scoring player in the history of the country's national team."
+        "quote": "Arnautović is the most-capped and highest-scoring player in the history of the country's national team.",
+        "rejected": true,
+        "reason": "spot check (task 536): present-tense most-capped record, no date"
       },
       {
         "type": "fact",
         "text": "Marko Arnautović is the all-time leading goalscorer for the Austrian national team.",
-        "quote": "becoming Austria's all-time leading scorer with 45 goals, surpassing the previous record held by Toni Polster."
+        "quote": "becoming Austria's all-time leading scorer with 45 goals, surpassing the previous record held by Toni Polster.",
+        "rejected": true,
+        "reason": "spot check (task 536): all-time top scorer record, no date in quote"
       },
       {
         "type": "fact",
@@ -310,7 +306,8 @@
       }
     ],
     "drafted_by": "qwen3.6-35b-a3b (agent07)",
-    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check",
+    "approved_by": "Opus spot check, task 536"
   },
   "team": "Austria",
   "squad_number": 7

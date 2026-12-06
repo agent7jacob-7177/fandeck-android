@@ -2,7 +2,7 @@
   "id": "Q133698867",
   "name": "Yan Diomandi",
   "sport": "soccer",
-  "reviewed": false,
+  "reviewed": true,
   "description": "Ivorian footballer",
   "birth_date": "2006-11-14",
   "birth_place": "Abidjan",
@@ -103,7 +103,7 @@
       "source_url": "https://en.wikipedia.org/wiki/Yan_Diomande"
     },
     {
-      "text": "Diomande became the youngest player to score and assist in the same La Liga match for Real Madrid in the 21st century.",
+      "text": "Diomande became the youngest player in the 21st century to score and assist in the same La Liga match for his club, breaking a record previously held by Jude Bellingham.",
       "source_url": "https://en.wikipedia.org/wiki/Yan_Diomande"
     }
   ],
@@ -125,7 +125,7 @@
     "https://commons.wikimedia.org/wiki/File:Yan_Diomande_Cote_D%27Ivoire_v_Ecuador_14_June_2026-17_(cropped).jpg"
   ],
   "review": {
-    "status": "checked",
+    "status": "approved",
     "flags": [
       "fewer_than_3_facts",
       "record_claim",
@@ -146,8 +146,10 @@
       },
       {
         "type": "fact",
-        "text": "Diomande became the youngest player to score and assist in the same La Liga match for Real Madrid in the 21st century.",
-        "quote": "becoming the youngest player to score and assist in the same La Liga match for the club in the 21st century, breaking a record previously held by Jude Bellingham."
+        "text": "Diomande became the youngest player in the 21st century to score and assist in the same La Liga match for his club, breaking a record previously held by Jude Bellingham.",
+        "quote": "becoming the youngest player to score and assist in the same La Liga match for the club in the 21st century, breaking a record previously held by Jude Bellingham.",
+        "fixed_from": "Diomande became the youngest player to score and assist in the same La Liga match for Real Madrid in the 21st century.",
+        "fix_reason": "spot check (task 536): quote says 'the club' with no date; Real Madrid not anchored"
       },
       {
         "type": "fact",
@@ -187,7 +189,8 @@
       }
     ],
     "drafted_by": "qwen3.6-35b-a3b (agent7)",
-    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check",
+    "approved_by": "Opus spot check, task 536"
   },
   "team": "Ivory Coast",
   "squad_number": 11

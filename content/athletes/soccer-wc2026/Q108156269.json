@@ -2,7 +2,7 @@
   "id": "Q108156269",
   "name": "Zakaria El Ouahdi",
   "sport": "soccer",
-  "reviewed": false,
+  "reviewed": true,
   "description": "Moroccan soccer player",
   "birth_date": "2001-12-31",
   "birth_place": "Hoboken",
@@ -101,7 +101,7 @@
     "https://commons.wikimedia.org/wiki/File:Zakaria_El_Ouahdi_France_v_Morocco_9_July_2026-202.jpg"
   ],
   "review": {
-    "status": "checked",
+    "status": "approved",
     "flags": [
       "fewer_than_3_facts",
       "position_differs_from_list",
@@ -165,7 +165,8 @@
       }
     ],
     "drafted_by": "qwen3.6-35b-a3b (agent07)",
-    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check",
+    "approved_by": "Opus spot check, task 536"
   },
   "team": "Morocco",
   "squad_number": 13

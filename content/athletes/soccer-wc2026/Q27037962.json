@@ -2,7 +2,7 @@
   "id": "Q27037962",
   "name": "Cucho Hernández",
   "sport": "soccer",
-  "reviewed": false,
+  "reviewed": true,
   "description": "Colombian footballer",
   "birth_date": "1999-04-22",
   "birth_place": "Pereira",
@@ -99,7 +99,7 @@
   "awards": [],
   "facts": [
     {
-      "text": "He joined Columbus Crew for a club-record fee of USD $10 million.",
+      "text": "Hernández agreed to join MLS club Columbus Crew for a then club-record fee of USD $10 million.",
       "source_url": "https://en.wikipedia.org/wiki/Cucho_Hern%C3%A1ndez"
     },
     {
@@ -115,7 +115,7 @@
     {
       "date": "2015-04-06",
       "kind": "debut",
-      "text": "Hernández made his first team debut for Deportivo Pereira at age 15.",
+      "text": "Hernández made his first team debut at age 15.",
       "source_url": "https://en.wikipedia.org/wiki/Cucho_Hern%C3%A1ndez"
     }
   ],
@@ -130,7 +130,7 @@
     "https://commons.wikimedia.org/wiki/File:Cucho_Hern%C3%A1ndez,_Colombia_NT_presidential_send-off,_Jun_2026.jpg"
   ],
   "review": {
-    "status": "checked",
+    "status": "approved",
     "flags": [
       "no_club_stats",
       "record_claim",
@@ -147,8 +147,10 @@
       },
       {
         "type": "fact",
-        "text": "He joined Columbus Crew for a club-record fee of USD $10 million.",
-        "quote": "Hernández agreed to join Major League Soccer club Columbus Crew for a club-record fee of USD $10 million"
+        "text": "Hernández agreed to join MLS club Columbus Crew for a then club-record fee of USD $10 million.",
+        "quote": "Hernández agreed to join Major League Soccer club Columbus Crew for a club-record fee of USD $10 million",
+        "fixed_from": "He joined Columbus Crew for a club-record fee of USD $10 million.",
+        "fix_reason": "spot check (task 536): quote says 'agreed to join'; club record anchored as at-the-time"
       },
       {
         "type": "fact",
@@ -162,8 +164,10 @@
       },
       {
         "type": "event",
-        "text": "Hernández made his first team debut for Deportivo Pereira at age 15.",
-        "quote": "He made his first team debut on 6 April 2015 at 15 years old"
+        "text": "Hernández made his first team debut at age 15.",
+        "quote": "He made his first team debut on 6 April 2015 at 15 years old",
+        "fixed_from": "Hernández made his first team debut for Deportivo Pereira at age 15.",
+        "fix_reason": "spot check (task 536): quote does not name the club; teams list Deportivo Pereira only from July 2015"
       },
       {
         "type": "event",
@@ -193,7 +197,8 @@
       }
     ],
     "drafted_by": "qwen3.6-35b-a3b (agent07)",
-    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check",
+    "approved_by": "Opus spot check, task 536"
   },
   "team": "Colombia",
   "squad_number": 19

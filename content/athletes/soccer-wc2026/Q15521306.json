@@ -2,7 +2,7 @@
   "id": "Q15521306",
   "name": "Bernardo Silva",
   "sport": "soccer",
-  "reviewed": false,
+  "reviewed": true,
   "description": "Portuguese association football player (born 1994)",
   "birth_date": "1994-08-10",
   "birth_place": "Lisbon",
@@ -136,11 +136,7 @@
   "awards": [],
   "facts": [
     {
-      "text": "Silva made his senior debut for the Portugal national team in 2015.",
-      "source_url": "https://en.wikipedia.org/wiki/Bernardo_Silva"
-    },
-    {
-      "text": "He was appointed captain of the Portugal national team in November 2026 following Cristiano Ronaldo's retirement.",
+      "text": "He was appointed permanent captain of the Portugal national team following Cristiano Ronaldo's retirement from international football in November 2026.",
       "source_url": "https://en.wikipedia.org/wiki/Bernardo_Silva"
     }
   ],
@@ -176,7 +172,7 @@
     "https://commons.wikimedia.org/wiki/File:Bernardo_Silva_Croatia_v_Portugal_2_July_2026-238.jpg"
   ],
   "review": {
-    "status": "checked",
+    "status": "approved",
     "flags": [
       "fewer_than_3_facts"
     ],
@@ -202,12 +198,16 @@
       {
         "type": "fact",
         "text": "Silva made his senior debut for the Portugal national team in 2015.",
-        "quote": "Silva made his senior debut for Portugal in 2015 after previously being capped by the nations's youth teams at under-19 and under-21 levels."
+        "quote": "Silva made his senior debut for Portugal in 2015 after previously being capped by the nations's youth teams at under-19 and under-21 levels.",
+        "rejected": true,
+        "reason": "spot check (task 536): duplicates event 2 (senior Portugal debut)"
       },
       {
         "type": "fact",
-        "text": "He was appointed captain of the Portugal national team in November 2026 following Cristiano Ronaldo's retirement.",
-        "quote": "Following Cristiano Ronaldo’s retirement from international football in November 2026, Silva was appointed as the permanent captain of the national team"
+        "text": "He was appointed permanent captain of the Portugal national team following Cristiano Ronaldo's retirement from international football in November 2026.",
+        "quote": "Following Cristiano Ronaldo’s retirement from international football in November 2026, Silva was appointed as the permanent captain of the national team",
+        "fixed_from": "He was appointed captain of the Portugal national team in November 2026 following Cristiano Ronaldo's retirement.",
+        "fix_reason": "spot check (task 536): quote: retirement from international football"
       },
       {
         "type": "event",
@@ -239,7 +239,8 @@
       }
     ],
     "drafted_by": "qwen3.6-35b-a3b (agent7)",
-    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check",
+    "approved_by": "Opus spot check, task 536"
   },
   "team": "Portugal",
   "squad_number": 10

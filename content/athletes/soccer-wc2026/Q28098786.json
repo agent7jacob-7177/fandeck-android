@@ -2,7 +2,7 @@
   "id": "Q28098786",
   "name": "Azizjon Ganiev",
   "sport": "soccer",
-  "reviewed": false,
+  "reviewed": true,
   "description": "Uzbek association football player",
   "birth_date": "1998-02-22",
   "birth_place": "Jizzakh",
@@ -74,7 +74,7 @@
     "https://commons.wikimedia.org/wiki/File:Azizjon_G%CA%BBaniyev.webp"
   ],
   "review": {
-    "status": "checked",
+    "status": "approved",
     "flags": [
       "fewer_than_3_facts",
       "club_not_in_teams"
@@ -123,7 +123,8 @@
       }
     ],
     "drafted_by": "qwen3.6-35b-a3b (agent07)",
-    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check",
+    "approved_by": "Opus spot check, task 536"
   },
   "team": "Uzbekistan",
   "squad_number": 19

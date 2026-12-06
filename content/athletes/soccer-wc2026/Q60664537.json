@@ -2,7 +2,7 @@
   "id": "Q60664537",
   "name": "Crysencio Summerville",
   "sport": "soccer",
-  "reviewed": false,
+  "reviewed": true,
   "description": "Dutch association football player (born 2001)",
   "birth_date": "2001-10-30",
   "birth_place": "Rotterdam",
@@ -82,7 +82,7 @@
     {
       "date": "2021-09-17",
       "kind": "debut",
-      "text": "Summerville made his Premier League debut for Leeds United against Newcastle United.",
+      "text": "Summerville made his Premier League debut against Newcastle United.",
       "source_url": "https://en.wikipedia.org/wiki/Crysencio_Summerville"
     },
     {
@@ -102,7 +102,7 @@
     "https://commons.wikimedia.org/wiki/File:Crysencio_Summerville_of_West_Ham_United.jpeg"
   ],
   "review": {
-    "status": "checked",
+    "status": "approved",
     "flags": [
       "no_club_stats",
       "record_claim",
@@ -149,8 +149,10 @@
       },
       {
         "type": "event",
-        "text": "Summerville made his Premier League debut for Leeds United against Newcastle United.",
-        "quote": "He made his debut on 17 September 2021 against Newcastle United, in the Premier League"
+        "text": "Summerville made his Premier League debut against Newcastle United.",
+        "quote": "He made his debut on 17 September 2021 against Newcastle United, in the Premier League",
+        "fixed_from": "Summerville made his Premier League debut for Leeds United against Newcastle United.",
+        "fix_reason": "spot check (task 536): quote does not name Leeds and teams list has no Leeds spell"
       },
       {
         "type": "event",
@@ -165,7 +167,8 @@
       }
     ],
     "drafted_by": "qwen3.6-35b-a3b (agent07)",
-    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check",
+    "approved_by": "Opus spot check, task 536"
   },
   "team": "Netherlands",
   "squad_number": 24

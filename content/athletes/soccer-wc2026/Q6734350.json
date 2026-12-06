@@ -2,7 +2,7 @@
   "id": "Q6734350",
   "name": "Trézéguet",
   "sport": "soccer",
-  "reviewed": false,
+  "reviewed": true,
   "description": "Egyptian association football player",
   "birth_date": "1994-10-01",
   "birth_place": "Kafr el-Sheikh",
@@ -191,17 +191,13 @@
     {
       "text": "He joined Belgian club Anderlecht on loan in August 2015 with an option to buy.",
       "source_url": "https://en.wikipedia.org/wiki/Tr%C3%A9z%C3%A9guet_(Egyptian_footballer)"
-    },
-    {
-      "text": "Trézéguet became the highest scoring Egyptian player in the Turkish top flight in a single season while at Kasımpaşa.",
-      "source_url": "https://en.wikipedia.org/wiki/Tr%C3%A9z%C3%A9guet_(Egyptian_footballer)"
     }
   ],
   "events": [
     {
       "date": "2018-02-04",
-      "kind": "record",
-      "text": "Trézéguet scored his ninth goal for Kasımpaşa, surpassing his previous career high goalscoring record for a single season.",
+      "kind": "milestone",
+      "text": "Trézéguet scored his ninth goal of the season, surpassing his previous career high for a single season.",
       "source_url": "https://en.wikipedia.org/wiki/Tr%C3%A9z%C3%A9guet_(Egyptian_footballer)"
     }
   ],
@@ -216,7 +212,7 @@
     "https://commons.wikimedia.org/wiki/File:Trezeguet_Argentina_v_Egypt_7_July_2026-008.jpg"
   ],
   "review": {
-    "status": "checked",
+    "status": "approved",
     "flags": [
       "fewer_than_3_facts",
       "record_claim"
@@ -236,7 +232,9 @@
       {
         "type": "fact",
         "text": "Trézéguet became the highest scoring Egyptian player in the Turkish top flight in a single season while at Kasımpaşa.",
-        "quote": "With Kasımpaşa, he became the highest scoring Egyptian player in the Turkish top flight in a single season"
+        "quote": "With Kasımpaşa, he became the highest scoring Egyptian player in the Turkish top flight in a single season",
+        "rejected": true,
+        "reason": "spot check (task 536): single-season record with no date"
       },
       {
         "type": "fact",
@@ -267,8 +265,10 @@
       },
       {
         "type": "event",
-        "text": "Trézéguet scored his ninth goal for Kasımpaşa, surpassing his previous career high goalscoring record for a single season.",
-        "quote": "On his return, Trézéguet surpassed his previous career high goalscoring record for a single season after scoring his ninth goal on 4 February 2018."
+        "text": "Trézéguet scored his ninth goal of the season, surpassing his previous career high for a single season.",
+        "quote": "On his return, Trézéguet surpassed his previous career high goalscoring record for a single season after scoring his ninth goal on 4 February 2018.",
+        "fixed_from": "Trézéguet scored his ninth goal for Kasımpaşa, surpassing his previous career high goalscoring record for a single season.",
+        "fix_reason": "spot check (task 536): quote does not name the club (overlapping spells); personal best is a milestone"
       },
       {
         "type": "event",
@@ -285,7 +285,8 @@
       }
     ],
     "drafted_by": "qwen3.6-35b-a3b (agent07)",
-    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check",
+    "approved_by": "Opus spot check, task 536"
   },
   "team": "Egypt",
   "squad_number": 7

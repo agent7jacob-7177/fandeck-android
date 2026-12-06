@@ -2,7 +2,7 @@
   "id": "Q110463620",
   "name": "Paul Wanner",
   "sport": "soccer",
-  "reviewed": false,
+  "reviewed": true,
   "description": "Austrian association football player (born 2005)",
   "birth_date": "2005-12-23",
   "birth_place": "Dornbirn",
@@ -48,10 +48,6 @@
   "awards": [],
   "facts": [
     {
-      "text": "Wanner became the youngest player in Bayern Munich's history at the age of 16 years and 15 days.",
-      "source_url": "https://en.wikipedia.org/wiki/Paul_Wanner"
-    },
-    {
       "text": "Wanner joined PSV on a permanent deal on 22 August 2025.",
       "source_url": "https://en.wikipedia.org/wiki/Paul_Wanner"
     },
@@ -96,7 +92,7 @@
     "https://commons.wikimedia.org/wiki/File:Paul_wanner-1772636856_(cropped).JPG"
   ],
   "review": {
-    "status": "checked",
+    "status": "approved",
     "flags": [
       "no_club_stats",
       "record_claim",
@@ -112,7 +108,9 @@
       {
         "type": "fact",
         "text": "Wanner became the youngest player in Bayern Munich's history at the age of 16 years and 15 days.",
-        "quote": "In doing so, he became the youngest player in Bayern Munich's history at the age of 16 years and 15 days"
+        "quote": "In doing so, he became the youngest player in Bayern Munich's history at the age of 16 years and 15 days",
+        "rejected": true,
+        "reason": "spot check (task 536): 'youngest player in Bayern history' record with no date in quote"
       },
       {
         "type": "fact",
@@ -158,7 +156,8 @@
       }
     ],
     "drafted_by": "qwen3.6-35b-a3b (agent07)",
-    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check",
+    "approved_by": "Opus spot check, task 536"
   },
   "team": "Austria",
   "squad_number": 24

@@ -2,7 +2,7 @@
   "id": "Q56868118",
   "name": "William Saliba",
   "sport": "soccer",
-  "reviewed": false,
+  "reviewed": true,
   "description": "French footballer (born 2001)",
   "birth_date": "2001-03-24",
   "birth_place": "Bondy",
@@ -144,7 +144,7 @@
     "https://commons.wikimedia.org/wiki/File:William_Saliba_France_v_Paraguay_4_July_2026-183.jpg"
   ],
   "review": {
-    "status": "checked",
+    "status": "approved",
     "flags": [
       "fewer_than_3_facts"
     ],
@@ -202,7 +202,8 @@
       }
     ],
     "drafted_by": "qwen3.6-35b-a3b (agent07)",
-    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check",
+    "approved_by": "Opus spot check, task 536"
   },
   "team": "France",
   "squad_number": 17

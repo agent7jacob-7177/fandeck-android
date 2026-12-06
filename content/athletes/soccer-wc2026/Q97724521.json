@@ -2,7 +2,7 @@
   "id": "Q97724521",
   "name": "Arthur Theate",
   "sport": "soccer",
-  "reviewed": false,
+  "reviewed": true,
   "description": "Belgian footballer (born 2000)",
   "birth_date": "2000-05-25",
   "birth_place": "Liège",
@@ -151,15 +151,11 @@
       "source_url": "https://en.wikipedia.org/wiki/Arthur_Theate"
     },
     {
-      "text": "Theate made his professional debut on 10 August 2020 for Oostende against Beerschot.",
+      "text": "Theate made his debut for Oostende on 10 August 2020 in the Belgian First Division A against Beerschot.",
       "source_url": "https://en.wikipedia.org/wiki/Arthur_Theate"
     },
     {
-      "text": "He scored his first professional goal on 4 October 2020 against Royal Excel Mouscron.",
-      "source_url": "https://en.wikipedia.org/wiki/Arthur_Theate"
-    },
-    {
-      "text": "Theate made his senior Belgium national team debut on 16 November 2021 in a World Cup qualifier against Wales.",
+      "text": "Theate made his Belgium debut on 16 November 2021 in a World Cup qualifier against Wales.",
       "source_url": "https://en.wikipedia.org/wiki/Arthur_Theate"
     }
   ],
@@ -181,7 +177,7 @@
     "https://commons.wikimedia.org/wiki/File:Arthur_Theate_USMNT_v_Belgium_Mar_28_2026-22_(cropped).jpg"
   ],
   "review": {
-    "status": "checked",
+    "status": "approved",
     "flags": [
       "record_claim"
     ],
@@ -200,18 +196,24 @@
       },
       {
         "type": "fact",
-        "text": "Theate made his professional debut on 10 August 2020 for Oostende against Beerschot.",
-        "quote": "Theate made his debut on 10 August 2020 in the Belgian First Division A against Beerschot"
+        "text": "Theate made his debut for Oostende on 10 August 2020 in the Belgian First Division A against Beerschot.",
+        "quote": "Theate made his debut on 10 August 2020 in the Belgian First Division A against Beerschot",
+        "fixed_from": "Theate made his professional debut on 10 August 2020 for Oostende against Beerschot.",
+        "fix_reason": "spot check (task 536): quote says 'debut', not 'professional debut'"
       },
       {
         "type": "fact",
         "text": "He scored his first professional goal on 4 October 2020 against Royal Excel Mouscron.",
-        "quote": "On 4 October 2020, he scored his first professional goal, heading home a cross against Royal Excel Mouscron"
+        "quote": "On 4 October 2020, he scored his first professional goal, heading home a cross against Royal Excel Mouscron",
+        "rejected": true,
+        "reason": "spot check (task 536): same as event 0"
       },
       {
         "type": "fact",
-        "text": "Theate made his senior Belgium national team debut on 16 November 2021 in a World Cup qualifier against Wales.",
-        "quote": "He made his debut on 16 November 2021 in a World Cup qualifier against Wales."
+        "text": "Theate made his Belgium debut on 16 November 2021 in a World Cup qualifier against Wales.",
+        "quote": "He made his debut on 16 November 2021 in a World Cup qualifier against Wales.",
+        "fixed_from": "Theate made his senior Belgium national team debut on 16 November 2021 in a World Cup qualifier against Wales.",
+        "fix_reason": "spot check (task 536): quote does not say 'senior'"
       },
       {
         "type": "event",
@@ -247,7 +249,8 @@
       }
     ],
     "drafted_by": "qwen3.6-35b-a3b (agent07)",
-    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check",
+    "approved_by": "Opus spot check, task 536"
   },
   "team": "Belgium",
   "squad_number": 3

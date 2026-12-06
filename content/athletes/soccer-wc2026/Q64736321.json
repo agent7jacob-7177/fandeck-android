@@ -2,7 +2,7 @@
   "id": "Q64736321",
   "name": "Rayan Cherki",
   "sport": "soccer",
-  "reviewed": false,
+  "reviewed": true,
   "description": "French footballer (born 2003)",
   "birth_date": "2003-08-17",
   "birth_place": "3rd arrondissement of Lyon",
@@ -149,7 +149,7 @@
     "https://commons.wikimedia.org/wiki/File:Rayan_Cherki_France_v_Norway_26_June_26-114.jpg"
   ],
   "review": {
-    "status": "checked",
+    "status": "approved",
     "flags": [
       "fewer_than_3_facts",
       "record_claim",
@@ -214,7 +214,8 @@
       }
     ],
     "drafted_by": "qwen3.6-35b-a3b (agent07)",
-    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check",
+    "approved_by": "Opus spot check, task 536"
   },
   "team": "France",
   "squad_number": 24

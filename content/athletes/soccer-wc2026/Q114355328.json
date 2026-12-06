@@ -2,7 +2,7 @@
   "id": "Q114355328",
   "name": "Ruben Providence",
   "sport": "soccer",
-  "reviewed": false,
+  "reviewed": true,
   "description": "Haitian-French footballer",
   "birth_date": "2001-07-07",
   "birth_place": "Lagny-sur-Marne",
@@ -74,7 +74,7 @@
     "https://en.wikipedia.org/wiki/Ruben_Providence"
   ],
   "review": {
-    "status": "checked",
+    "status": "approved",
     "flags": [
       "no_photo",
       "no_teams",
@@ -132,7 +132,8 @@
       }
     ],
     "drafted_by": "qwen3.6-35b-a3b (agent7)",
-    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check",
+    "approved_by": "Opus spot check, task 536"
   },
   "team": "Haiti",
   "squad_number": 15

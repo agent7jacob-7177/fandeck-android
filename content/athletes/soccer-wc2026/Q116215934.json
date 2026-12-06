@@ -2,7 +2,7 @@
   "id": "Q116215934",
   "name": "Carlos Andrés Gómez",
   "sport": "soccer",
-  "reviewed": false,
+  "reviewed": true,
   "description": "Colombian footballer",
   "birth_date": "2002-09-12",
   "birth_place": "Quibdó",
@@ -63,7 +63,7 @@
       "source_url": "https://en.wikipedia.org/wiki/Andr%C3%A9s_G%C3%B3mez_(footballer)"
     },
     {
-      "text": "He signed permanently with Vasco da Gama in January 2026 after a loan spell, with the club paying €4.5 million for 60% of his economic rights.",
+      "text": "He signed permanently with Vasco da Gama in January 2026, with the club reported to pay €4.5 million for 60% of his economic rights.",
       "source_url": "https://en.wikipedia.org/wiki/Andr%C3%A9s_G%C3%B3mez_(footballer)"
     }
   ],
@@ -83,7 +83,7 @@
     {
       "date": "2023-12-10",
       "kind": "debut",
-      "text": "Gómez made his senior debut for the Colombia national team in a friendly against Venezuela.",
+      "text": "Gómez made his senior debut for the Colombia national team in a 1–0 friendly win over Venezuela's under-23 side.",
       "source_url": "https://en.wikipedia.org/wiki/Andr%C3%A9s_G%C3%B3mez_(footballer)"
     },
     {
@@ -102,7 +102,7 @@
     "https://commons.wikimedia.org/wiki/File:Carlos_Andr%C3%A9s_G%C3%B3mez_2026.jpg"
   ],
   "review": {
-    "status": "checked",
+    "status": "approved",
     "flags": [
       "no_club_stats",
       "fewer_than_3_facts",
@@ -136,8 +136,10 @@
       },
       {
         "type": "fact",
-        "text": "He signed permanently with Vasco da Gama in January 2026 after a loan spell, with the club paying €4.5 million for 60% of his economic rights.",
-        "quote": "On 21 January 2026, Vasco signed Gómez permanently, agreeing a contract until 2031. Lance! reported that the club paid €4.5 million for 60% of his economic rights."
+        "text": "He signed permanently with Vasco da Gama in January 2026, with the club reported to pay €4.5 million for 60% of his economic rights.",
+        "quote": "On 21 January 2026, Vasco signed Gómez permanently, agreeing a contract until 2031. Lance! reported that the club paid €4.5 million for 60% of his economic rights.",
+        "fixed_from": "He signed permanently with Vasco da Gama in January 2026 after a loan spell, with the club paying €4.5 million for 60% of his economic rights.",
+        "fix_reason": "spot check (task 536): 'after a loan spell' not in quote"
       },
       {
         "type": "event",
@@ -158,8 +160,10 @@
       },
       {
         "type": "event",
-        "text": "Gómez made his senior debut for the Colombia national team in a friendly against Venezuela.",
-        "quote": "Gómez made his first appearance for Colombia's senior team on 10 December 2023, starting in a 1–0 friendly win over Venezuela's under-23 side in Fort Lauderdale."
+        "text": "Gómez made his senior debut for the Colombia national team in a 1–0 friendly win over Venezuela's under-23 side.",
+        "quote": "Gómez made his first appearance for Colombia's senior team on 10 December 2023, starting in a 1–0 friendly win over Venezuela's under-23 side in Fort Lauderdale.",
+        "fixed_from": "Gómez made his senior debut for the Colombia national team in a friendly against Venezuela.",
+        "fix_reason": "spot check (task 536): opponent was Venezuela's under-23 side"
       },
       {
         "type": "event",
@@ -168,7 +172,8 @@
       }
     ],
     "drafted_by": "qwen3.6-35b-a3b (agent7)",
-    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check",
+    "approved_by": "Opus spot check, task 536"
   },
   "team": "Colombia",
   "squad_number": 26

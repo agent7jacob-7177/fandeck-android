@@ -2,7 +2,7 @@
   "id": "Q118799181",
   "name": "Can Uzun",
   "sport": "soccer",
-  "reviewed": false,
+  "reviewed": true,
   "description": "Turkish association football player (born 2005)",
   "birth_date": "2005-11-11",
   "birth_place": "Regensburg",
@@ -98,7 +98,7 @@
       "source_url": "https://en.wikipedia.org/wiki/Can_Uzun"
     },
     {
-      "text": "At 17 years and 268 days old, Uzun became FC Nürnberg's youngest professional goalscorer.",
+      "text": "At 17 years and 268 days old, Uzun became FCN's youngest professional goalscorer at the time.",
       "source_url": "https://en.wikipedia.org/wiki/Can_Uzun"
     }
   ],
@@ -106,7 +106,7 @@
     {
       "date": "2023-04-10",
       "kind": "debut",
-      "text": "Uzun made his senior football debut for 1. FC Nürnberg's reserve team in the Regionalliga Bayern.",
+      "text": "Uzun made his debut for 1. FC Nürnberg's reserve team in the Regionalliga Bayern.",
       "source_url": "https://en.wikipedia.org/wiki/Can_Uzun"
     },
     {
@@ -131,7 +131,7 @@
     "https://en.wikipedia.org/wiki/Can_Uzun"
   ],
   "review": {
-    "status": "checked",
+    "status": "approved",
     "flags": [
       "no_photo",
       "fewer_than_3_facts",
@@ -152,8 +152,10 @@
       },
       {
         "type": "fact",
-        "text": "At 17 years and 268 days old, Uzun became FC Nürnberg's youngest professional goalscorer.",
-        "quote": "At 17 years and 268 days old, Uzun became FCN's youngest professional goalscorer"
+        "text": "At 17 years and 268 days old, Uzun became FCN's youngest professional goalscorer at the time.",
+        "quote": "At 17 years and 268 days old, Uzun became FCN's youngest professional goalscorer",
+        "fixed_from": "At 17 years and 268 days old, Uzun became FC Nürnberg's youngest professional goalscorer.",
+        "fix_reason": "spot check (task 536): undated 'youngest' record; make it an at-the-time record"
       },
       {
         "type": "fact",
@@ -169,8 +171,10 @@
       },
       {
         "type": "event",
-        "text": "Uzun made his senior football debut for 1. FC Nürnberg's reserve team in the Regionalliga Bayern.",
-        "quote": "On 10 April 2023, he debuted for 1. FC Nürnberg's reserve team in the Regionalliga Bayern"
+        "text": "Uzun made his debut for 1. FC Nürnberg's reserve team in the Regionalliga Bayern.",
+        "quote": "On 10 April 2023, he debuted for 1. FC Nürnberg's reserve team in the Regionalliga Bayern",
+        "fixed_from": "Uzun made his senior football debut for 1. FC Nürnberg's reserve team in the Regionalliga Bayern.",
+        "fix_reason": "spot check (task 536): quote says 'debuted', not 'senior football debut'"
       },
       {
         "type": "event",
@@ -190,7 +194,8 @@
       }
     ],
     "drafted_by": "qwen3.6-35b-a3b (agent7)",
-    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check",
+    "approved_by": "Opus spot check, task 536"
   },
   "team": "Turkey",
   "squad_number": 26

@@ -2,7 +2,7 @@
   "id": "Q763465",
   "name": "Hakan Çalhanoğlu",
   "sport": "soccer",
-  "reviewed": false,
+  "reviewed": true,
   "description": "Turkish association football player (born 1994)",
   "birth_date": "1994-02-08",
   "birth_place": "Mannheim",
@@ -150,10 +150,6 @@
     {
       "text": "He became the captain of the Turkey national team in March 2022 following the retirement of Burak Yılmaz.",
       "source_url": "https://en.wikipedia.org/wiki/Hakan_%C3%87alhano%C4%9Flu"
-    },
-    {
-      "text": "Çalhanoğlu received a four-month ban from FIFA in February 2017 for a breach of contract relating to his time at Karlsruher SC.",
-      "source_url": "https://en.wikipedia.org/wiki/Hakan_%C3%87alhano%C4%9Flu"
     }
   ],
   "events": [
@@ -180,7 +176,7 @@
     "https://commons.wikimedia.org/wiki/File:AUT_vs._TUR_2016-03-29_(342).jpg"
   ],
   "review": {
-    "status": "checked",
+    "status": "approved",
     "flags": [
       "fewer_than_3_facts"
     ],
@@ -206,7 +202,9 @@
       {
         "type": "fact",
         "text": "Çalhanoğlu received a four-month ban from FIFA in February 2017 for a breach of contract relating to his time at Karlsruher SC.",
-        "quote": "On 2 February 2017, Çalhanoğlu received a four-month ban from FIFA for a breach of contract relating to his time at Karlsruher SC."
+        "quote": "On 2 February 2017, Çalhanoğlu received a four-month ban from FIFA for a breach of contract relating to his time at Karlsruher SC.",
+        "rejected": true,
+        "reason": "spot check (task 536): FIFA ban / contract dispute: off-field conduct"
       },
       {
         "type": "fact",
@@ -244,7 +242,8 @@
       }
     ],
     "drafted_by": "qwen3.6-35b-a3b (agent7)",
-    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check",
+    "approved_by": "Opus spot check, task 536"
   },
   "team": "Turkey",
   "squad_number": 10

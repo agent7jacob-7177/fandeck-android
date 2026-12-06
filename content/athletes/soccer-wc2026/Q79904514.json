@@ -2,7 +2,7 @@
   "id": "Q79904514",
   "name": "Kim Tae-hyeon",
   "sport": "soccer",
-  "reviewed": false,
+  "reviewed": true,
   "description": "South Korean association football player",
   "birth_date": "2000-09-17",
   "birth_place": "South Korea",
@@ -43,9 +43,9 @@
       "source_url": "https://en.wikipedia.org/wiki/Kim_Tae-hyeon"
     },
     {
-      "date": "2025",
+      "date": "2025-01",
       "kind": "other",
-      "text": "Kim Tae-hyeon joined Kashima Antlers.",
+      "text": "It was announced that Kim Tae-hyeon would join J1 League club Kashima Antlers.",
       "source_url": "https://en.wikipedia.org/wiki/Kim_Tae-hyeon"
     }
   ],
@@ -58,7 +58,7 @@
     "https://en.wikipedia.org/wiki/Kim_Tae-hyeon"
   ],
   "review": {
-    "status": "checked",
+    "status": "approved",
     "flags": [
       "no_photo",
       "no_club_stats",
@@ -118,12 +118,15 @@
       },
       {
         "type": "event",
-        "text": "Kim Tae-hyeon joined Kashima Antlers.",
-        "quote": "In January 2025, it was announced that Kim would be joining J1 League club Kashima Antlers"
+        "text": "It was announced that Kim Tae-hyeon would join J1 League club Kashima Antlers.",
+        "quote": "In January 2025, it was announced that Kim would be joining J1 League club Kashima Antlers",
+        "fixed_from": "Kim Tae-hyeon joined Kashima Antlers.",
+        "fix_reason": "spot check (task 536): quote says it was announced he would join, in January 2025"
       }
     ],
     "drafted_by": "qwen3.6-35b-a3b (agent7)",
-    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check",
+    "approved_by": "Opus spot check, task 536"
   },
   "team": "South Korea",
   "squad_number": 5

@@ -2,7 +2,7 @@
   "id": "Q66241169",
   "name": "Jude Bellingham",
   "sport": "soccer",
-  "reviewed": false,
+  "reviewed": true,
   "description": "English footballer (born 2003)",
   "birth_date": "2003-06-29",
   "birth_place": "Stourbridge",
@@ -116,7 +116,7 @@
   ],
   "facts": [
     {
-      "text": "Bellingham joined Real Madrid in 2023 for a base transfer fee of €103 million.",
+      "text": "Bellingham signed for Real Madrid in 2023 for €103 million.",
       "source_url": "https://en.wikipedia.org/wiki/Jude_Bellingham"
     },
     {
@@ -132,7 +132,7 @@
     {
       "date": "2020-09-14",
       "kind": "debut",
-      "text": "Bellingham made his debut for Borussia Dortmund in the DFB-Pokal against MSV Duisburg.",
+      "text": "Bellingham made his debut in the DFB-Pokal against MSV Duisburg.",
       "source_url": "https://en.wikipedia.org/wiki/Jude_Bellingham"
     },
     {
@@ -154,7 +154,7 @@
     "https://commons.wikimedia.org/wiki/File:Jude_Bellingham_England_v_Ghana_23_June_2026-061_(second_cropped).jpg"
   ],
   "review": {
-    "status": "checked",
+    "status": "approved",
     "flags": [
       "record_claim"
     ],
@@ -173,8 +173,10 @@
       },
       {
         "type": "fact",
-        "text": "Bellingham joined Real Madrid in 2023 for a base transfer fee of €103 million.",
-        "quote": "Bellingham signed for Real Madrid in 2023 for €103 million."
+        "text": "Bellingham signed for Real Madrid in 2023 for €103 million.",
+        "quote": "Bellingham signed for Real Madrid in 2023 for €103 million.",
+        "fixed_from": "Bellingham joined Real Madrid in 2023 for a base transfer fee of €103 million.",
+        "fix_reason": "spot check (task 536): 'base transfer fee' not in quote"
       },
       {
         "type": "fact",
@@ -201,8 +203,10 @@
       },
       {
         "type": "event",
-        "text": "Bellingham made his debut for Borussia Dortmund in the DFB-Pokal against MSV Duisburg.",
-        "quote": "Bellingham made his debut on 14 September 2020, starting the first match of the 2020–21 season against third-tier MSV Duisburg in the DFB-Pokal"
+        "text": "Bellingham made his debut in the DFB-Pokal against MSV Duisburg.",
+        "quote": "Bellingham made his debut on 14 September 2020, starting the first match of the 2020–21 season against third-tier MSV Duisburg in the DFB-Pokal",
+        "fixed_from": "Bellingham made his debut for Borussia Dortmund in the DFB-Pokal against MSV Duisburg.",
+        "fix_reason": "spot check (task 536): quote does not name Dortmund; teams list has Birmingham City and Dortmund in 2020"
       },
       {
         "type": "event",
@@ -217,7 +221,8 @@
       }
     ],
     "drafted_by": "qwen3.6-35b-a3b (agent07)",
-    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check",
+    "approved_by": "Opus spot check, task 536"
   },
   "team": "England",
   "squad_number": 10

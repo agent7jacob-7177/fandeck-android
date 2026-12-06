@@ -2,7 +2,7 @@
   "id": "Q62597239",
   "name": "Ricardo Pepi",
   "sport": "soccer",
-  "reviewed": false,
+  "reviewed": true,
   "description": "American soccer player",
   "birth_date": "2003-01-09",
   "birth_place": "El Paso",
@@ -84,10 +84,6 @@
   "awards": [],
   "facts": [
     {
-      "text": "Pepi became the youngest player in Major League Soccer history to score a hat-trick.",
-      "source_url": "https://en.wikipedia.org/wiki/Ricardo_Pepi"
-    },
-    {
       "text": "Pepi signed with FC Augsburg in January 2022 for a reported fee of $20 million plus add-ons.",
       "source_url": "https://en.wikipedia.org/wiki/Ricardo_Pepi"
     }
@@ -102,7 +98,7 @@
     {
       "date": "2021-09-08",
       "kind": "debut",
-      "text": "Pepi made his senior debut for the United States national team, scoring the winning goal against Honduras.",
+      "text": "Pepi made his debut for the United States national team, scoring the winning goal against Honduras.",
       "source_url": "https://en.wikipedia.org/wiki/Ricardo_Pepi"
     },
     {
@@ -123,7 +119,7 @@
     "https://commons.wikimedia.org/wiki/File:Ricardo_Pepi_Australia_v_USA_19_June_2026-51_(cropped).jpg"
   ],
   "review": {
-    "status": "checked",
+    "status": "approved",
     "flags": [
       "no_club_stats",
       "fewer_than_3_facts",
@@ -139,7 +135,9 @@
       {
         "type": "fact",
         "text": "Pepi became the youngest player in Major League Soccer history to score a hat-trick.",
-        "quote": "The three goals in a single match made him the youngest player in Major League Soccer history to score a hat-trick."
+        "quote": "The three goals in a single match made him the youngest player in Major League Soccer history to score a hat-trick.",
+        "rejected": true,
+        "reason": "spot check (task 536): youngest MLS hat-trick scorer: no date in quote"
       },
       {
         "type": "fact",
@@ -178,8 +176,10 @@
       },
       {
         "type": "event",
-        "text": "Pepi made his senior debut for the United States national team, scoring the winning goal against Honduras.",
-        "quote": "On September 8, 2021, Pepi made his debut for the United States and scored the winning goal in a 4–1 away victory against Honduras."
+        "text": "Pepi made his debut for the United States national team, scoring the winning goal against Honduras.",
+        "quote": "On September 8, 2021, Pepi made his debut for the United States and scored the winning goal in a 4–1 away victory against Honduras.",
+        "fixed_from": "Pepi made his senior debut for the United States national team, scoring the winning goal against Honduras.",
+        "fix_reason": "spot check (task 536): quote says 'debut', not 'senior debut'"
       },
       {
         "type": "event",
@@ -188,7 +188,8 @@
       }
     ],
     "drafted_by": "qwen3.6-35b-a3b (agent7)",
-    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check",
+    "approved_by": "Opus spot check, task 536"
   },
   "team": "United States",
   "squad_number": 9

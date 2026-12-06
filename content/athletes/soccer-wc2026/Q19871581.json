@@ -2,7 +2,7 @@
   "id": "Q19871581",
   "name": "Tyler Adams",
   "sport": "soccer",
-  "reviewed": false,
+  "reviewed": true,
   "description": "American soccer player (born 1999)",
   "birth_date": "1999-02-14",
   "birth_place": "Wappingers Falls",
@@ -128,8 +128,8 @@
     },
     {
       "date": "2016",
-      "kind": "record",
-      "text": "Adams helped New York Red Bulls II win the 2016 USL Cup Final with a 5–1 victory over Swope Park Rangers.",
+      "kind": "other",
+      "text": "Adams helped his club to a 5–1 victory over Swope Park Rangers in the 2016 USL Cup Final.",
       "source_url": "https://en.wikipedia.org/wiki/Tyler_Adams"
     },
     {
@@ -145,7 +145,7 @@
       "source_url": "https://en.wikipedia.org/wiki/Tyler_Adams"
     },
     {
-      "date": "2025-11-29",
+      "date": "2025-11",
       "kind": "record",
       "text": "Adams won the Premier League's November 2025 Goal of the Month award for a strike against Sunderland, becoming the first American player to win the award.",
       "source_url": "https://en.wikipedia.org/wiki/Tyler_Adams"
@@ -162,7 +162,7 @@
     "https://commons.wikimedia.org/wiki/File:Tyler_Adams_Belgium_v_USA_6_July_2026-202.jpg"
   ],
   "review": {
-    "status": "checked",
+    "status": "approved",
     "flags": [
       "record_claim"
     ],
@@ -202,8 +202,10 @@
       },
       {
         "type": "event",
-        "text": "Adams helped New York Red Bulls II win the 2016 USL Cup Final with a 5–1 victory over Swope Park Rangers.",
-        "quote": "Adams helped the club to a 5–1 victory over Swope Park Rangers in the 2016 USL Cup Final."
+        "text": "Adams helped his club to a 5–1 victory over Swope Park Rangers in the 2016 USL Cup Final.",
+        "quote": "Adams helped the club to a 5–1 victory over Swope Park Rangers in the 2016 USL Cup Final.",
+        "fixed_from": "Adams helped New York Red Bulls II win the 2016 USL Cup Final with a 5–1 victory over Swope Park Rangers.",
+        "fix_reason": "spot check (task 536): quote says 'the club'; Red Bull New York and its II team both cover 2016; not a record"
       },
       {
         "type": "event",
@@ -218,11 +220,14 @@
       {
         "type": "event",
         "text": "Adams won the Premier League's November 2025 Goal of the Month award for a strike against Sunderland, becoming the first American player to win the award.",
-        "quote": "Adams won the Premier League's November 2025 Goal of the Month award for his long-range strike from inside the centre circle in a 3–2 away loss at Sunderland on November 29, becoming the first American player to win the award."
+        "quote": "Adams won the Premier League's November 2025 Goal of the Month award for his long-range strike from inside the centre circle in a 3–2 away loss at Sunderland on November 29, becoming the first American player to win the award.",
+        "fixed_from": "Adams won the Premier League's November 2025 Goal of the Month award for a strike against Sunderland, becoming the first American player to win the award.",
+        "fix_reason": "spot check (task 536): 29 November is the goal date without a year in the quote; award is the November 2025 award"
       }
     ],
     "drafted_by": "qwen3.6-35b-a3b (agent7)",
-    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check",
+    "approved_by": "Opus spot check, task 536"
   },
   "team": "United States",
   "squad_number": 4

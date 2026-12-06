@@ -2,7 +2,7 @@
   "id": "Q44737396",
   "name": "Marc Guéhi",
   "sport": "soccer",
-  "reviewed": false,
+  "reviewed": true,
   "description": "Ivorian-English footballer (born 2000)",
   "birth_date": "2000-07-13",
   "birth_place": "Abidjan",
@@ -180,7 +180,7 @@
       "source_url": "https://en.wikipedia.org/wiki/Marc_Gu%C3%A9hi"
     },
     {
-      "text": "Guéhi was a key part of the England squad that won the 2017 FIFA U-17 World Cup.",
+      "text": "Guéhi was part of the England squad that won the 2017 FIFA U-17 World Cup.",
       "source_url": "https://en.wikipedia.org/wiki/Marc_Gu%C3%A9hi"
     }
   ],
@@ -202,7 +202,7 @@
     "https://commons.wikimedia.org/wiki/File:Marc_Guehi_England_v_Panama_27_June_26-182.jpg"
   ],
   "review": {
-    "status": "checked",
+    "status": "approved",
     "flags": [
       "record_claim"
     ],
@@ -225,8 +225,10 @@
       },
       {
         "type": "fact",
-        "text": "Guéhi was a key part of the England squad that won the 2017 FIFA U-17 World Cup.",
-        "quote": "Guéhi represented England at youth level, and was a key part of their 2017 FIFA U-17 World Cup winning squad."
+        "text": "Guéhi was part of the England squad that won the 2017 FIFA U-17 World Cup.",
+        "quote": "Guéhi represented England at youth level, and was a key part of their 2017 FIFA U-17 World Cup winning squad.",
+        "fixed_from": "Guéhi was a key part of the England squad that won the 2017 FIFA U-17 World Cup.",
+        "fix_reason": "spot check (task 536): removed 'key'"
       },
       {
         "type": "fact",
@@ -267,7 +269,8 @@
       }
     ],
     "drafted_by": "qwen3.6-35b-a3b (agent07)",
-    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check",
+    "approved_by": "Opus spot check, task 536"
   },
   "team": "England",
   "squad_number": 6

@@ -2,7 +2,7 @@
   "id": "Q108159340",
   "name": "Αrda Güler",
   "sport": "soccer",
-  "reviewed": false,
+  "reviewed": true,
   "description": "Turkish association football player (born 2005)",
   "birth_date": "2005-02-25",
   "birth_place": "Altındağ",
@@ -84,7 +84,7 @@
       "source_url": "https://en.wikipedia.org/wiki/Arda_G%C3%BCler"
     },
     {
-      "text": "He became the fastest player in Real Madrid's history to score six La Liga goals in 330 minutes of playing time.",
+      "text": "Güler became the fastest player in Real Madrid's history at the time to score six La Liga goals, needing just 330 minutes of playing time.",
       "source_url": "https://en.wikipedia.org/wiki/Arda_G%C3%BCler"
     },
     {
@@ -129,7 +129,7 @@
     "https://commons.wikimedia.org/wiki/File:Arda_G%C3%BCler_2025_(cropped).jpg"
   ],
   "review": {
-    "status": "checked",
+    "status": "approved",
     "flags": [
       "record_claim",
       "position_differs_from_list",
@@ -156,8 +156,10 @@
       },
       {
         "type": "fact",
-        "text": "He became the fastest player in Real Madrid's history to score six La Liga goals in 330 minutes of playing time.",
-        "quote": "becoming the fastest player in Real Madrid's history to score six La Liga goals in just 330 minutes of playing time."
+        "text": "Güler became the fastest player in Real Madrid's history at the time to score six La Liga goals, needing just 330 minutes of playing time.",
+        "quote": "becoming the fastest player in Real Madrid's history to score six La Liga goals in just 330 minutes of playing time.",
+        "fixed_from": "He became the fastest player in Real Madrid's history to score six La Liga goals in 330 minutes of playing time.",
+        "fix_reason": "spot check (task 536): undated record that can be broken; anchor as at-the-time"
       },
       {
         "type": "fact",
@@ -192,7 +194,8 @@
       }
     ],
     "drafted_by": "qwen3.6-35b-a3b (agent07)",
-    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check",
+    "approved_by": "Opus spot check, task 536"
   },
   "team": "Turkey",
   "squad_number": 8

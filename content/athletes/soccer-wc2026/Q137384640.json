@@ -2,7 +2,7 @@
   "id": "Q137384640",
   "name": "Tyler Fletcher",
   "sport": "soccer",
-  "reviewed": false,
+  "reviewed": true,
   "description": "Scottish association football player",
   "birth_date": "2007-03-19",
   "birth_place": "Manchester",
@@ -31,10 +31,6 @@
     {
       "text": "Tyler Fletcher made his Premier League debut on 7 February 2026 against Tottenham Hotspur.",
       "source_url": "https://en.wikipedia.org/wiki/Tyler_Fletcher"
-    },
-    {
-      "text": "Tyler Fletcher won the Denzil Haroun Reserve Team Player of the Year award in the 2025/26 season.",
-      "source_url": "https://en.wikipedia.org/wiki/Tyler_Fletcher"
     }
   ],
   "events": [
@@ -54,7 +50,7 @@
     "https://commons.wikimedia.org/wiki/File:Tyler_Fletcher_Scotland_v_Bolivia_6_June_2026-4.jpg"
   ],
   "review": {
-    "status": "checked",
+    "status": "approved",
     "flags": [
       "no_teams",
       "fewer_than_3_facts",
@@ -89,7 +85,9 @@
       {
         "type": "fact",
         "text": "Tyler Fletcher won the Denzil Haroun Reserve Team Player of the Year award in the 2025/26 season.",
-        "quote": "Denzil Haroun Reserve Team Player of the Year: 2025/26"
+        "quote": "Denzil Haroun Reserve Team Player of the Year: 2025/26",
+        "rejected": true,
+        "reason": "spot check (task 536): duplicates event 0 (same award, dated)"
       },
       {
         "type": "event",
@@ -123,7 +121,8 @@
       }
     ],
     "drafted_by": "qwen3.6-35b-a3b (agent7)",
-    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check",
+    "approved_by": "Opus spot check, task 536"
   },
   "team": "Scotland",
   "squad_number": 8

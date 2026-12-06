@@ -152,11 +152,7 @@
       "source_url": "https://en.wikipedia.org/wiki/Granit_Xhaka"
     },
     {
-      "text": "He served as Arsenal's captain starting in September 2019.",
-      "source_url": "https://en.wikipedia.org/wiki/Granit_Xhaka"
-    },
-    {
-      "text": "He is the record appearance holder for the Switzerland national team with 152 caps.",
+      "text": "On 27 September 2019, Arsenal manager Unai Emery confirmed Xhaka as the club's new captain.",
       "source_url": "https://en.wikipedia.org/wiki/Granit_Xhaka"
     }
   ],
@@ -196,8 +192,10 @@
       },
       {
         "type": "fact",
-        "text": "He served as Arsenal's captain starting in September 2019.",
-        "quote": "On 27 September 2019, Arsenal manager Unai Emery confirmed that Xhaka will be the new captain for the Gunners"
+        "text": "On 27 September 2019, Arsenal manager Unai Emery confirmed Xhaka as the club's new captain.",
+        "quote": "On 27 September 2019, Arsenal manager Unai Emery confirmed that Xhaka will be the new captain for the Gunners",
+        "fixed_from": "He served as Arsenal's captain starting in September 2019.",
+        "fix_reason": "spot check (task 536): quote says the manager confirmed he will be captain on that date, not that he served from then"
       },
       {
         "type": "fact",
@@ -209,7 +207,9 @@
       {
         "type": "fact",
         "text": "He is the record appearance holder for the Switzerland national team with 152 caps.",
-        "quote": "He made his senior debut in 2011 and is currently the nation's record appearance holder, with 152 caps."
+        "quote": "He made his senior debut in 2011 and is currently the nation's record appearance holder, with 152 caps.",
+        "rejected": true,
+        "reason": "spot check (task 536): 'is currently the record appearance holder with 152 caps': running total, no date"
       },
       {
         "type": "event",
@@ -245,7 +245,8 @@
       }
     ],
     "drafted_by": "qwen3.6-35b-a3b (agent7)",
-    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check",
+    "spot_check_hold": "description says 'born 1975' but card birth_date is 1992-09-27: description appears to belong to a different person; intro: present-tense club/captain"
   },
   "team": "Switzerland",
   "squad_number": 10

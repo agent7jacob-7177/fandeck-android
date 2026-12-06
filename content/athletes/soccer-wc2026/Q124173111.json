@@ -2,7 +2,7 @@
   "id": "Q124173111",
   "name": "Thapelo Maseko",
   "sport": "soccer",
-  "reviewed": false,
+  "reviewed": true,
   "description": "South African footballer (born 2002)",
   "birth_date": "2003-11-11",
   "birth_place": "Sebokeng",
@@ -61,11 +61,7 @@
       "source_url": "https://en.wikipedia.org/wiki/Thapelo_Maseko"
     },
     {
-      "text": "He was loaned to AEL Limassol in January 2026 for the remainder of the 2025/26 season.",
-      "source_url": "https://en.wikipedia.org/wiki/Thapelo_Maseko"
-    },
-    {
-      "text": "Maseko became the second-youngest World Cup goalscorer in South Africa's history at 22 years and 225 days.",
+      "text": "He was loaned to AEL Limassol for the rest of the 2025/26 season in the January transfer window.",
       "source_url": "https://en.wikipedia.org/wiki/Thapelo_Maseko"
     }
   ],
@@ -98,7 +94,7 @@
     "https://commons.wikimedia.org/wiki/File:Go_Ahead_Eagles_-_Mamelodi_Sundowns_FC_-_53066145739.jpg"
   ],
   "review": {
-    "status": "checked",
+    "status": "approved",
     "flags": [
       "no_club_stats",
       "record_claim",
@@ -119,13 +115,17 @@
       },
       {
         "type": "fact",
-        "text": "He was loaned to AEL Limassol in January 2026 for the remainder of the 2025/26 season.",
-        "quote": "He was loaned to Cypriot First Division side AEL Limassol for the rest of the 2025/26 season in the January transfer."
+        "text": "He was loaned to AEL Limassol for the rest of the 2025/26 season in the January transfer window.",
+        "quote": "He was loaned to Cypriot First Division side AEL Limassol for the rest of the 2025/26 season in the January transfer.",
+        "fixed_from": "He was loaned to AEL Limassol in January 2026 for the remainder of the 2025/26 season.",
+        "fix_reason": "spot check (task 536): quote gives 'January transfer' of 2025/26, not 'January 2026'"
       },
       {
         "type": "fact",
         "text": "Maseko became the second-youngest World Cup goalscorer in South Africa's history at 22 years and 225 days.",
-        "quote": "At 22 years and 225 days, he became the second-youngest World Cup goalscorer in South Africa's history"
+        "quote": "At 22 years and 225 days, he became the second-youngest World Cup goalscorer in South Africa's history",
+        "rejected": true,
+        "reason": "spot check (task 536): 'second-youngest' ranking with no date in quote"
       },
       {
         "type": "event",
@@ -156,7 +156,8 @@
       }
     ],
     "drafted_by": "qwen3.6-35b-a3b (agent07)",
-    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check",
+    "approved_by": "Opus spot check, task 536"
   },
   "team": "South Africa",
   "squad_number": 12

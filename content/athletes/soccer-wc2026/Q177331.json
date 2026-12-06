@@ -2,7 +2,7 @@
   "id": "Q177331",
   "name": "Craig Gordon",
   "sport": "soccer",
-  "reviewed": false,
+  "reviewed": true,
   "description": "Scottish association football player (born 1982)",
   "birth_date": "1982-12-31",
   "birth_place": "Edinburgh",
@@ -127,7 +127,7 @@
     {
       "date": "2002-10-06",
       "kind": "debut",
-      "text": "Gordon made his debut for Heart of Midlothian in a 1–1 draw with Livingston.",
+      "text": "Gordon made his debut for Hearts in a 1–1 draw with Livingston.",
       "source_url": "https://en.wikipedia.org/wiki/Craig_Gordon"
     }
   ],
@@ -140,7 +140,7 @@
     "https://commons.wikimedia.org/wiki/File:Craig_Gordon_Scotland_v_Bolivia_6_June_2026-19.jpg"
   ],
   "review": {
-    "status": "checked",
+    "status": "approved",
     "flags": [
       "record_claim"
     ],
@@ -174,8 +174,10 @@
       },
       {
         "type": "event",
-        "text": "Gordon made his debut for Heart of Midlothian in a 1–1 draw with Livingston.",
-        "quote": "Gordon made his debut for Hearts in a 1–1 draw with Livingston on 6 October 2002."
+        "text": "Gordon made his debut for Hearts in a 1–1 draw with Livingston.",
+        "quote": "Gordon made his debut for Hearts in a 1–1 draw with Livingston on 6 October 2002.",
+        "fixed_from": "Gordon made his debut for Heart of Midlothian in a 1–1 draw with Livingston.",
+        "fix_reason": "spot check (task 536): quote names the club 'Hearts'"
       },
       {
         "type": "event",
@@ -203,7 +205,8 @@
       }
     ],
     "drafted_by": "qwen3.6-35b-a3b (agent07)",
-    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check",
+    "approved_by": "Opus spot check, task 536"
   },
   "team": "Scotland",
   "squad_number": 21

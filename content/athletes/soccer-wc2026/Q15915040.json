@@ -2,7 +2,7 @@
   "id": "Q15915040",
   "name": "Andy Robertson",
   "sport": "soccer",
-  "reviewed": false,
+  "reviewed": true,
   "description": "Scottish association football player (born 1994)",
   "birth_date": "1994-03-11",
   "birth_place": "Glasgow",
@@ -120,7 +120,7 @@
       "source_url": "https://en.wikipedia.org/wiki/Andy_Robertson"
     },
     {
-      "text": "Robertson became the highest-capped player for Scotland, surpassing Kenny Dalglish's record in November 2026.",
+      "text": "In November 2026, Robertson became Scotland's highest-capped player, surpassing Kenny Dalglish's long-standing record.",
       "source_url": "https://en.wikipedia.org/wiki/Andy_Robertson"
     },
     {
@@ -159,7 +159,7 @@
     "https://commons.wikimedia.org/wiki/File:Andy_Robertson_Scotland_v_Bolivia_6_June_2026-43.jpg"
   ],
   "review": {
-    "status": "checked",
+    "status": "approved",
     "flags": [
       "record_claim"
     ],
@@ -183,8 +183,10 @@
       },
       {
         "type": "fact",
-        "text": "Robertson became the highest-capped player for Scotland, surpassing Kenny Dalglish's record in November 2026.",
-        "quote": "With 103 caps, Robertson is the highest capped player for Scotland, surpassing Kenny Dalglish's long standing record in November 2026."
+        "text": "In November 2026, Robertson became Scotland's highest-capped player, surpassing Kenny Dalglish's long-standing record.",
+        "quote": "With 103 caps, Robertson is the highest capped player for Scotland, surpassing Kenny Dalglish's long standing record in November 2026.",
+        "fixed_from": "Robertson became the highest-capped player for Scotland, surpassing Kenny Dalglish's record in November 2026.",
+        "fix_reason": "spot check (task 536): reads as if Dalglish's record was set in Nov 2026"
       },
       {
         "type": "fact",
@@ -221,7 +223,8 @@
       }
     ],
     "drafted_by": "qwen3.6-35b-a3b (agent7)",
-    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check",
+    "approved_by": "Opus spot check, task 536"
   },
   "team": "Scotland",
   "squad_number": 3

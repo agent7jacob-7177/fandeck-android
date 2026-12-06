@@ -2,7 +2,7 @@
   "id": "Q13578003",
   "name": "Giorgian de Arrascaeta",
   "sport": "soccer",
-  "reviewed": false,
+  "reviewed": true,
   "description": "Uruguayan footballer",
   "birth_date": "1994-06-01",
   "birth_place": "Nuevo Berlín",
@@ -92,11 +92,7 @@
       "source_url": "https://en.wikipedia.org/wiki/Giorgian_de_Arrascaeta"
     },
     {
-      "text": "He has won the Copa Libertadores three times with Flamengo.",
-      "source_url": "https://en.wikipedia.org/wiki/Giorgian_de_Arrascaeta"
-    },
-    {
-      "text": "De Arrascaeta is the first foreign player in Flamengo's history to reach 100 Campeonato Brasileiro Série A matches.",
+      "text": "De Arrascaeta became the first foreign player in Flamengo's history to reach 100 Campeonato Brasileiro Série A matches.",
       "source_url": "https://en.wikipedia.org/wiki/Giorgian_de_Arrascaeta"
     }
   ],
@@ -137,7 +133,7 @@
     "https://commons.wikimedia.org/wiki/File:Giorgian_De_Arrascaeta_20171114_AUT_URU_4546_(cropped).jpg"
   ],
   "review": {
-    "status": "checked",
+    "status": "approved",
     "flags": [
       "record_claim"
     ],
@@ -163,12 +159,16 @@
       {
         "type": "fact",
         "text": "He has won the Copa Libertadores three times with Flamengo.",
-        "quote": "he has won the Série A three times and the Copa Libertadores three times."
+        "quote": "he has won the Série A three times and the Copa Libertadores three times.",
+        "rejected": true,
+        "reason": "spot check (task 536): 'has won ... three times' running total, no date; Flamengo not in quote"
       },
       {
         "type": "fact",
-        "text": "De Arrascaeta is the first foreign player in Flamengo's history to reach 100 Campeonato Brasileiro Série A matches.",
-        "quote": "de Arrascaeta became the first foreign player in Flamengo's history to reach 100 Campeonato Brasileiro Série A matches."
+        "text": "De Arrascaeta became the first foreign player in Flamengo's history to reach 100 Campeonato Brasileiro Série A matches.",
+        "quote": "de Arrascaeta became the first foreign player in Flamengo's history to reach 100 Campeonato Brasileiro Série A matches.",
+        "fixed_from": "De Arrascaeta is the first foreign player in Flamengo's history to reach 100 Campeonato Brasileiro Série A matches.",
+        "fix_reason": "spot check (task 536): quote says 'became'; past tense"
       },
       {
         "type": "event",
@@ -198,7 +198,8 @@
       }
     ],
     "drafted_by": "qwen3.6-35b-a3b (agent07)",
-    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check",
+    "approved_by": "Opus spot check, task 536"
   },
   "team": "Uruguay",
   "squad_number": 10

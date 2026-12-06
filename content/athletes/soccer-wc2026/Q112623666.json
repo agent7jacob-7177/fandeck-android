@@ -2,7 +2,7 @@
   "id": "Q112623666",
   "name": "Alexandre Pierre",
   "sport": "soccer",
-  "reviewed": false,
+  "reviewed": true,
   "description": "French-Haitian association football player",
   "birth_date": "2001-02-25",
   "birth_place": "Aubervilliers",
@@ -38,10 +38,6 @@
     {
       "text": "He signed a three-year contract with Strasbourg in May 2020.",
       "source_url": "https://en.wikipedia.org/wiki/Alexandre_Pierre"
-    },
-    {
-      "text": "He joined Annecy on loan for the second half of the 2021–22 season.",
-      "source_url": "https://en.wikipedia.org/wiki/Alexandre_Pierre"
     }
   ],
   "events": [
@@ -60,7 +56,7 @@
     {
       "date": "2022-06-04",
       "kind": "debut",
-      "text": "Pierre made his international debut for Haiti against Bermuda.",
+      "text": "Pierre made his debut in a 0–0 CONCACAF Nations League draw with Bermuda.",
       "source_url": "https://en.wikipedia.org/wiki/Alexandre_Pierre"
     },
     {
@@ -79,7 +75,7 @@
     "https://en.wikipedia.org/wiki/Alexandre_Pierre"
   ],
   "review": {
-    "status": "checked",
+    "status": "approved",
     "flags": [
       "no_photo",
       "no_club_stats",
@@ -107,7 +103,9 @@
       {
         "type": "fact",
         "text": "He joined Annecy on loan for the second half of the 2021–22 season.",
-        "quote": "He joined Annecy on loan in the Championnat National for the second half of the 2021–22 season"
+        "quote": "He joined Annecy on loan in the Championnat National for the second half of the 2021–22 season",
+        "rejected": true,
+        "reason": "spot check (task 536): repeats event 1, which is dated"
       },
       {
         "type": "event",
@@ -128,8 +126,10 @@
       },
       {
         "type": "event",
-        "text": "Pierre made his international debut for Haiti against Bermuda.",
-        "quote": "He debuted in a 0–0 CONCACAF Nations League tie with Bermuda on 4 June 2022."
+        "text": "Pierre made his debut in a 0–0 CONCACAF Nations League draw with Bermuda.",
+        "quote": "He debuted in a 0–0 CONCACAF Nations League tie with Bermuda on 4 June 2022.",
+        "fixed_from": "Pierre made his international debut for Haiti against Bermuda.",
+        "fix_reason": "spot check (task 536): quote does not say international or Haiti"
       },
       {
         "type": "event",
@@ -138,7 +138,8 @@
       }
     ],
     "drafted_by": "qwen3.6-35b-a3b (agent07)",
-    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check",
+    "approved_by": "Opus spot check, task 536"
   },
   "team": "Haiti",
   "squad_number": 12

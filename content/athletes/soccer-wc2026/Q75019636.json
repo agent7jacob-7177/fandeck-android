@@ -2,7 +2,7 @@
   "id": "Q75019636",
   "name": "Giovanni Reyna",
   "sport": "soccer",
-  "reviewed": false,
+  "reviewed": true,
   "description": "American soccer player",
   "birth_date": "2002-11-13",
   "birth_place": "Sunderland",
@@ -97,10 +97,6 @@
       "source_url": "https://en.wikipedia.org/wiki/Gio_Reyna"
     },
     {
-      "text": "Reyna moved to Borussia Mönchengladbach in August 2025.",
-      "source_url": "https://en.wikipedia.org/wiki/Gio_Reyna"
-    },
-    {
       "text": "Reyna won the CONCACAF Nations League in 2021, 2023, and 2024.",
       "source_url": "https://en.wikipedia.org/wiki/Gio_Reyna"
     },
@@ -140,7 +136,7 @@
     "https://commons.wikimedia.org/wiki/File:Gio_Reyna_USMNT_v_Belgium_Mar_28_2026-60_(cropped).jpg"
   ],
   "review": {
-    "status": "checked",
+    "status": "approved",
     "flags": [
       "record_claim"
     ],
@@ -160,7 +156,9 @@
       {
         "type": "fact",
         "text": "Reyna moved to Borussia Mönchengladbach in August 2025.",
-        "quote": "He moved to Borussia Mönchengladbach in August 2025."
+        "quote": "He moved to Borussia Mönchengladbach in August 2025.",
+        "rejected": true,
+        "reason": "spot check (task 536): same move as event 2, which is dated to the day"
       },
       {
         "type": "fact",
@@ -201,7 +199,8 @@
       }
     ],
     "drafted_by": "qwen3.6-35b-a3b (agent07)",
-    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check",
+    "approved_by": "Opus spot check, task 536"
   },
   "team": "United States",
   "squad_number": 7

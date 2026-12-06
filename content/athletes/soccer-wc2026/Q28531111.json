@@ -2,7 +2,7 @@
   "id": "Q28531111",
   "name": "Luis Díaz",
   "sport": "soccer",
-  "reviewed": false,
+  "reviewed": true,
   "description": "Colombian association football player (born 1997)",
   "birth_date": "1997-01-13",
   "birth_place": "Barrancas",
@@ -100,15 +100,11 @@
   "awards": [],
   "facts": [
     {
-      "text": "Díaz joined Porto in 2019 for a fee of €7 million.",
+      "text": "Díaz joined Porto in 2019 for a reported fee of €7 million.",
       "source_url": "https://en.wikipedia.org/wiki/Luis_D%C3%ADaz_(footballer,_born_1997)"
     },
     {
-      "text": "Díaz became the top Colombian scorer in the UEFA Champions League with 14 goals.",
-      "source_url": "https://en.wikipedia.org/wiki/Luis_D%C3%ADaz_(footballer,_born_1997)"
-    },
-    {
-      "text": "Díaz is the first Bayern player to register at least 13 goals and 13 assists in a single Bundesliga season since records began in 2004–05.",
+      "text": "Díaz became the first Bayern player to register at least 13 goals and 13 assists in a single Bundesliga season since records began in 2004–05.",
       "source_url": "https://en.wikipedia.org/wiki/Luis_D%C3%ADaz_(footballer,_born_1997)"
     }
   ],
@@ -125,7 +121,7 @@
     "https://commons.wikimedia.org/wiki/File:FC_RB_Salzburg_gegen_FC_Bayern_M%C3%BCnchen_(2026-01-06_Testspiel)_40_(Luiz_D%C3%ADaz).jpg"
   ],
   "review": {
-    "status": "checked",
+    "status": "approved",
     "flags": [
       "record_claim"
     ],
@@ -139,8 +135,10 @@
       },
       {
         "type": "fact",
-        "text": "Díaz joined Porto in 2019 for a fee of €7 million.",
-        "quote": "In 2019, he joined Porto for a reported fee of €7 million"
+        "text": "Díaz joined Porto in 2019 for a reported fee of €7 million.",
+        "quote": "In 2019, he joined Porto for a reported fee of €7 million",
+        "fixed_from": "Díaz joined Porto in 2019 for a fee of €7 million.",
+        "fix_reason": "spot check (task 536): quote says 'reported fee'"
       },
       {
         "type": "fact",
@@ -151,12 +149,16 @@
       {
         "type": "fact",
         "text": "Díaz became the top Colombian scorer in the UEFA Champions League with 14 goals.",
-        "quote": "reaching 14 goals and becoming the top Colombian scorer in the competition, surpassing the tally of Jackson Martínez"
+        "quote": "reaching 14 goals and becoming the top Colombian scorer in the competition, surpassing the tally of Jackson Martínez",
+        "rejected": true,
+        "reason": "spot check (task 536): running total record with no date; competition not named in quote"
       },
       {
         "type": "fact",
-        "text": "Díaz is the first Bayern player to register at least 13 goals and 13 assists in a single Bundesliga season since records began in 2004–05.",
-        "quote": "he became the first Bayern player to register at least 13 goals and 13 assists in a single Bundesliga season since records began in 2004–05"
+        "text": "Díaz became the first Bayern player to register at least 13 goals and 13 assists in a single Bundesliga season since records began in 2004–05.",
+        "quote": "he became the first Bayern player to register at least 13 goals and 13 assists in a single Bundesliga season since records began in 2004–05",
+        "fixed_from": "Díaz is the first Bayern player to register at least 13 goals and 13 assists in a single Bundesliga season since records began in 2004–05.",
+        "fix_reason": "spot check (task 536): quote says 'became'; past tense"
       },
       {
         "type": "event",
@@ -190,7 +192,8 @@
       }
     ],
     "drafted_by": "qwen3.6-35b-a3b (agent7)",
-    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check",
+    "approved_by": "Opus spot check, task 536"
   },
   "team": "Colombia",
   "squad_number": 7

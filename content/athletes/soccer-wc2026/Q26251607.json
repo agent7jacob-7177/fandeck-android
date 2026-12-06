@@ -2,7 +2,7 @@
   "id": "Q26251607",
   "name": "Jean-Ricner Bellegarde",
   "sport": "soccer",
-  "reviewed": false,
+  "reviewed": true,
   "description": "Haitian footballer",
   "birth_date": "1998-06-27",
   "birth_place": "Colombes",
@@ -49,7 +49,7 @@
       "source_url": "https://en.wikipedia.org/wiki/Jean-Ricner_Bellegarde"
     },
     {
-      "text": "Bellegarde made 129 appearances for Strasbourg after joining in 2019.",
+      "text": "In 2019, Bellegarde joined Strasbourg.",
       "source_url": "https://en.wikipedia.org/wiki/Jean-Ricner_Bellegarde"
     },
     {
@@ -82,7 +82,7 @@
     "https://commons.wikimedia.org/wiki/File:Lens_B_-_AC_Amiens_(12-09-2015)_64.JPG"
   ],
   "review": {
-    "status": "checked",
+    "status": "approved",
     "flags": [
       "no_club_stats",
       "record_claim",
@@ -104,8 +104,10 @@
       },
       {
         "type": "fact",
-        "text": "Bellegarde made 129 appearances for Strasbourg after joining in 2019.",
-        "quote": "In 2019, Bellegarde joined Strasbourg, where he made 129 appearances."
+        "text": "In 2019, Bellegarde joined Strasbourg.",
+        "quote": "In 2019, Bellegarde joined Strasbourg, where he made 129 appearances.",
+        "fixed_from": "Bellegarde made 129 appearances for Strasbourg after joining in 2019.",
+        "fix_reason": "spot check (task 536): 129 appearances is an undated total"
       },
       {
         "type": "fact",
@@ -142,7 +144,8 @@
       }
     ],
     "drafted_by": "qwen3.6-35b-a3b (agent7)",
-    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check",
+    "approved_by": "Opus spot check, task 536"
   },
   "team": "Haiti",
   "squad_number": 10

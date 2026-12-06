@@ -2,7 +2,7 @@
   "id": "Q28736721",
   "name": "Luis Suárez",
   "sport": "soccer",
-  "reviewed": false,
+  "reviewed": true,
   "description": "Colombian association football player",
   "birth_date": "1997-12-02",
   "birth_place": "Santa Marta",
@@ -162,7 +162,7 @@
     "https://commons.wikimedia.org/wiki/File:Luis_Javier_Su%C3%A1rez,_Colombia_NT_presidential_send-off,_Jun_2026.jpg"
   ],
   "review": {
-    "status": "checked",
+    "status": "approved",
     "flags": [
       "fewer_than_3_facts",
       "no_national_spell"
@@ -229,7 +229,8 @@
       }
     ],
     "drafted_by": "qwen3.6-35b-a3b (agent07)",
-    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check",
+    "approved_by": "Opus spot check, task 536"
   },
   "team": "Colombia",
   "squad_number": 25

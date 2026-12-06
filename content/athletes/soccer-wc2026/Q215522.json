@@ -2,7 +2,7 @@
   "id": "Q215522",
   "name": "Guillermo Ochoa",
   "sport": "soccer",
-  "reviewed": false,
+  "reviewed": true,
   "description": "Mexican association football player (born 1985)",
   "birth_date": "1985-07-13",
   "birth_place": "Poza Rica de Hidalgo",
@@ -162,19 +162,11 @@
   "awards": [],
   "facts": [
     {
-      "text": "Guillermo Ochoa made his professional debut with América in 2004.",
-      "source_url": "https://en.wikipedia.org/wiki/Guillermo_Ochoa"
-    },
-    {
-      "text": "Ochoa is the most successful player in CONCACAF Gold Cup history with six titles.",
-      "source_url": "https://en.wikipedia.org/wiki/Guillermo_Ochoa"
-    },
-    {
       "text": "Ochoa made his senior national team debut for Mexico on 14 December 2005.",
       "source_url": "https://en.wikipedia.org/wiki/Guillermo_Ochoa"
     },
     {
-      "text": "Ochoa retired from professional football on 22 July 2026.",
+      "text": "Ochoa announced his retirement from professional football on 22 July 2026.",
       "source_url": "https://en.wikipedia.org/wiki/Guillermo_Ochoa"
     }
   ],
@@ -182,7 +174,7 @@
     {
       "date": "2004",
       "kind": "debut",
-      "text": "Ochoa made his professional debut with Club América during the Clausura 2004 tournament.",
+      "text": "Ochoa made his debut with Club América during the Clausura 2004 tournament against Monterrey.",
       "source_url": "https://en.wikipedia.org/wiki/Guillermo_Ochoa"
     },
     {
@@ -204,7 +196,7 @@
     "https://commons.wikimedia.org/wiki/File:Mex-Kor_(1)_(cropped).jpg"
   ],
   "review": {
-    "status": "checked",
+    "status": "approved",
     "flags": [
       "record_claim"
     ],
@@ -212,7 +204,9 @@
       {
         "type": "fact",
         "text": "Guillermo Ochoa made his professional debut with América in 2004.",
-        "quote": "Ochoa made his professional debut with América in 2004"
+        "quote": "Ochoa made his professional debut with América in 2004",
+        "rejected": true,
+        "reason": "spot check (task 536): same debut as event 0"
       },
       {
         "type": "fact",
@@ -223,7 +217,9 @@
       {
         "type": "fact",
         "text": "Ochoa is the most successful player in CONCACAF Gold Cup history with six titles.",
-        "quote": "Winning six Gold Cup titles, he is the most successful player in the tournament's history."
+        "quote": "Winning six Gold Cup titles, he is the most successful player in the tournament's history.",
+        "rejected": true,
+        "reason": "spot check (task 536): most successful player in tournament history: no date in quote"
       },
       {
         "type": "fact",
@@ -232,13 +228,17 @@
       },
       {
         "type": "fact",
-        "text": "Ochoa retired from professional football on 22 July 2026.",
-        "quote": "On 22 July 2026, Ochoa announced his retirement from professional football."
+        "text": "Ochoa announced his retirement from professional football on 22 July 2026.",
+        "quote": "On 22 July 2026, Ochoa announced his retirement from professional football.",
+        "fixed_from": "Ochoa retired from professional football on 22 July 2026.",
+        "fix_reason": "spot check (task 536): quote says he announced his retirement"
       },
       {
         "type": "event",
-        "text": "Ochoa made his professional debut with Club América during the Clausura 2004 tournament.",
-        "quote": "Guillermo Ochoa made his debut with América during the Clausura 2004 tournament against Monterrey"
+        "text": "Ochoa made his debut with Club América during the Clausura 2004 tournament against Monterrey.",
+        "quote": "Guillermo Ochoa made his debut with América during the Clausura 2004 tournament against Monterrey",
+        "fixed_from": "Ochoa made his professional debut with Club América during the Clausura 2004 tournament.",
+        "fix_reason": "spot check (task 536): quote says 'debut', not 'professional debut'"
       },
       {
         "type": "event",
@@ -266,7 +266,8 @@
       }
     ],
     "drafted_by": "qwen3.6-35b-a3b (agent07)",
-    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check",
+    "approved_by": "Opus spot check, task 536"
   },
   "team": "Mexico",
   "squad_number": 13

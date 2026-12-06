@@ -2,7 +2,7 @@
   "id": "Q23759917",
   "name": "Alexander Isak",
   "sport": "soccer",
-  "reviewed": false,
+  "reviewed": true,
   "description": "Swedish footballer (born 1999)",
   "birth_date": "1999-09-21",
   "birth_place": "Stockholm",
@@ -117,15 +117,7 @@
   ],
   "facts": [
     {
-      "text": "Alexander Isak made his professional debut for AIK in 2016.",
-      "source_url": "https://en.wikipedia.org/wiki/Alexander_Isak"
-    },
-    {
       "text": "Isak signed for Newcastle United in 2022 for a club-record fee.",
-      "source_url": "https://en.wikipedia.org/wiki/Alexander_Isak"
-    },
-    {
-      "text": "Isak holds the record for the most goals scored by a Swede in a Premier League season.",
       "source_url": "https://en.wikipedia.org/wiki/Alexander_Isak"
     },
     {
@@ -141,9 +133,9 @@
       "source_url": "https://en.wikipedia.org/wiki/Alexander_Isak"
     },
     {
-      "date": "2020",
+      "date": "2021-04-03",
       "kind": "milestone",
-      "text": "Isak won the Copa del Rey with Real Sociedad.",
+      "text": "Isak won the 2019–20 Copa del Rey with Real Sociedad.",
       "source_url": "https://en.wikipedia.org/wiki/Alexander_Isak"
     }
   ],
@@ -157,7 +149,7 @@
     "https://commons.wikimedia.org/wiki/File:Alexander_Isak_-_Sweden_-_Greece21_(cropped).jpg"
   ],
   "review": {
-    "status": "checked",
+    "status": "approved",
     "flags": [
       "record_claim"
     ],
@@ -165,7 +157,9 @@
       {
         "type": "fact",
         "text": "Alexander Isak made his professional debut for AIK in 2016.",
-        "quote": "Isak made his first-team debut for AIK on 28 February 2016"
+        "quote": "Isak made his first-team debut for AIK on 28 February 2016",
+        "rejected": true,
+        "reason": "spot check (task 536): same debut as event 0; quote says first-team, not professional"
       },
       {
         "type": "fact",
@@ -175,7 +169,9 @@
       {
         "type": "fact",
         "text": "Isak holds the record for the most goals scored by a Swede in a Premier League season.",
-        "quote": "equalling Zlatan Ibrahimovic's record for most goals by a Swede in a Premier League season. He then broke the record"
+        "quote": "equalling Zlatan Ibrahimovic's record for most goals by a Swede in a Premier League season. He then broke the record",
+        "rejected": true,
+        "reason": "spot check (task 536): 'holds the record': no date in quote"
       },
       {
         "type": "fact",
@@ -202,8 +198,10 @@
       },
       {
         "type": "event",
-        "text": "Isak won the Copa del Rey with Real Sociedad.",
-        "quote": "On 3 April 2021, Isak won his first silverware with the club when he started and played in 89 minutes of the 2020 Copa del Rey Final in a 1–0 win against Athletic Bilbao, helping Real Sociedad win the 2019–20 Copa del Rey."
+        "text": "Isak won the 2019–20 Copa del Rey with Real Sociedad.",
+        "quote": "On 3 April 2021, Isak won his first silverware with the club when he started and played in 89 minutes of the 2020 Copa del Rey Final in a 1–0 win against Athletic Bilbao, helping Real Sociedad win the 2019–20 Copa del Rey.",
+        "fixed_from": "Isak won the Copa del Rey with Real Sociedad.",
+        "fix_reason": "spot check (task 536): quote dates the final win 3 April 2021"
       },
       {
         "type": "event",
@@ -220,7 +218,8 @@
       }
     ],
     "drafted_by": "qwen3.6-35b-a3b (agent07)",
-    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check",
+    "approved_by": "Opus spot check, task 536"
   },
   "team": "Sweden",
   "squad_number": 9

@@ -2,7 +2,7 @@
   "id": "Q64211871",
   "name": "Yusuf Abdurisag",
   "sport": "soccer",
-  "reviewed": false,
+  "reviewed": true,
   "description": "Qatari footballer",
   "birth_date": "1999-08-06",
   "birth_place": "Qatar",
@@ -91,12 +91,6 @@
       "kind": "other",
       "text": "He joined Al-Wakrah SC.",
       "source_url": "https://en.wikipedia.org/wiki/Yusuf_Abdurisag"
-    },
-    {
-      "date": "2023-06",
-      "kind": "other",
-      "text": "He was accused of racially abusing Michael Boxall during a friendly against New Zealand, leading to the match being abandoned.",
-      "source_url": "https://en.wikipedia.org/wiki/Yusuf_Abdurisag"
     }
   ],
   "links": {
@@ -108,7 +102,7 @@
     "https://commons.wikimedia.org/wiki/File:Yusuf_Abdurisag_Canada_v_Qatar_18_June_2026-073_(cropped).jpg"
   ],
   "review": {
-    "status": "checked",
+    "status": "approved",
     "flags": [
       "fewer_than_3_facts",
       "position_differs_from_list",
@@ -167,11 +161,14 @@
       {
         "type": "event",
         "text": "He was accused of racially abusing Michael Boxall during a friendly against New Zealand, leading to the match being abandoned.",
-        "quote": "In June 2023, during an international friendly against New Zealand, Abdurisag was accused of racially abusing Michael Boxall. The match was subsequently abandoned"
+        "quote": "In June 2023, during an international friendly against New Zealand, Abdurisag was accused of racially abusing Michael Boxall. The match was subsequently abandoned",
+        "rejected": true,
+        "reason": "spot check (task 536): racism accusation / abandoned match: sensitive, not a celebration"
       }
     ],
     "drafted_by": "qwen3.6-35b-a3b (agent7)",
-    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check",
+    "approved_by": "Opus spot check, task 536"
   },
   "team": "Qatar",
   "squad_number": 15

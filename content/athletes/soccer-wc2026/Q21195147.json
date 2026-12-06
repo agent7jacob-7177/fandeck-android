@@ -2,7 +2,7 @@
   "id": "Q21195147",
   "name": "Mikel Oyarzabal",
   "sport": "soccer",
-  "reviewed": false,
+  "reviewed": true,
   "description": "Spanish footballer (born 1997)",
   "birth_date": "1997-04-21",
   "birth_place": "Eibar",
@@ -150,15 +150,7 @@
   "awards": [],
   "facts": [
     {
-      "text": "He has spent his entire professional career at Real Sociedad, making more than 450 appearances and scoring over 130 goals.",
-      "source_url": "https://en.wikipedia.org/wiki/Mikel_Oyarzabal"
-    },
-    {
       "text": "Oyarzabal scored his 100th top-division goal on 9 May 2026.",
-      "source_url": "https://en.wikipedia.org/wiki/Mikel_Oyarzabal"
-    },
-    {
-      "text": "He became the sixth-highest goalscorer in Spain's history with his 30th international goal.",
       "source_url": "https://en.wikipedia.org/wiki/Mikel_Oyarzabal"
     }
   ],
@@ -178,7 +170,7 @@
     {
       "date": "2022-03",
       "kind": "injury",
-      "text": "He ruptured the anterior cruciate ligament of his left knee during a training session.",
+      "text": "Oyarzabal ruptured the anterior cruciate ligament of his left knee during a training session.",
       "source_url": "https://en.wikipedia.org/wiki/Mikel_Oyarzabal"
     }
   ],
@@ -192,7 +184,7 @@
     "https://commons.wikimedia.org/wiki/File:Mikel_Oyarzabal_France_v_Spain_7.24.26-161_(cropped).jpg"
   ],
   "review": {
-    "status": "checked",
+    "status": "approved",
     "flags": [
       "record_claim"
     ],
@@ -206,7 +198,9 @@
       {
         "type": "fact",
         "text": "He has spent his entire professional career at Real Sociedad, making more than 450 appearances and scoring over 130 goals.",
-        "quote": "He has spent his entire professional career with Real Sociedad, making more than 450 appearances and scoring over 130 goals."
+        "quote": "He has spent his entire professional career with Real Sociedad, making more than 450 appearances and scoring over 130 goals.",
+        "rejected": true,
+        "reason": "spot check (task 536): entire career / more than 450 appearances, 130 goals: undated running totals"
       },
       {
         "type": "fact",
@@ -216,7 +210,9 @@
       {
         "type": "fact",
         "text": "He became the sixth-highest goalscorer in Spain's history with his 30th international goal.",
-        "quote": "He also scored his 30th international goal for Spain, becoming the sixth-highest in the nation's history."
+        "quote": "He also scored his 30th international goal for Spain, becoming the sixth-highest in the nation's history.",
+        "rejected": true,
+        "reason": "spot check (task 536): sixth-highest scorer ranking: no date in quote"
       },
       {
         "type": "event",
@@ -236,8 +232,10 @@
       },
       {
         "type": "event",
-        "text": "He ruptured the anterior cruciate ligament of his left knee during a training session.",
-        "quote": "In March 2022, he ruptured the anterior cruciate ligament of his left knee during a training session, potentially ruling him out for the rest of that year."
+        "text": "Oyarzabal ruptured the anterior cruciate ligament of his left knee during a training session.",
+        "quote": "In March 2022, he ruptured the anterior cruciate ligament of his left knee during a training session, potentially ruling him out for the rest of that year.",
+        "fixed_from": "He ruptured the anterior cruciate ligament of his left knee during a training session.",
+        "fix_reason": "spot check (task 536): start with player name to read alone"
       },
       {
         "type": "event",
@@ -247,7 +245,8 @@
       }
     ],
     "drafted_by": "qwen3.6-35b-a3b (agent07)",
-    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check",
+    "approved_by": "Opus spot check, task 536"
   },
   "team": "Spain",
   "squad_number": 21

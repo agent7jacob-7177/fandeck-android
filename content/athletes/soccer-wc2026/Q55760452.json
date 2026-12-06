@@ -2,7 +2,7 @@
   "id": "Q55760452",
   "name": "Mathieu Choinière",
   "sport": "soccer",
-  "reviewed": false,
+  "reviewed": true,
   "description": "Canadian soccer player",
   "birth_date": "1999-02-07",
   "birth_place": "Saint-Alexandre",
@@ -112,7 +112,7 @@
   "awards": [],
   "facts": [
     {
-      "text": "Choinière is the first player in the Montreal Impact Academy's history to play for the U13, U14, U16, U18, and U19 teams before joining the first team.",
+      "text": "Choinière became the first player in the Montreal Impact Academy's history to play for the U13, U14, U16, U18 and U19 teams before joining the first team.",
       "source_url": "https://en.wikipedia.org/wiki/Mathieu_Choini%C3%A8re"
     },
     {
@@ -128,7 +128,7 @@
     {
       "date": "2024-09-21",
       "kind": "debut",
-      "text": "Choinière made his debut for Grasshoppers against Servette and scored the first goal in a 2–2 draw.",
+      "text": "Choinière made his debut for Grasshopper Club Zürich against Servette and scored the first goal in a 2–2 draw.",
       "source_url": "https://en.wikipedia.org/wiki/Mathieu_Choini%C3%A8re"
     },
     {
@@ -148,7 +148,7 @@
     "https://commons.wikimedia.org/wiki/File:Mathieu_Choiniere_Canada_v_Qatar_18_June_2026-090.jpg"
   ],
   "review": {
-    "status": "checked",
+    "status": "approved",
     "flags": [
       "record_claim"
     ],
@@ -161,8 +161,10 @@
       },
       {
         "type": "fact",
-        "text": "Choinière is the first player in the Montreal Impact Academy's history to play for the U13, U14, U16, U18, and U19 teams before joining the first team.",
-        "quote": "In 2011, he joined the Montreal Impact Academy and became the first player in the organization's history to play for the U13, U14, U16, U18 and U19 teams prior to joining the first team."
+        "text": "Choinière became the first player in the Montreal Impact Academy's history to play for the U13, U14, U16, U18 and U19 teams before joining the first team.",
+        "quote": "In 2011, he joined the Montreal Impact Academy and became the first player in the organization's history to play for the U13, U14, U16, U18 and U19 teams prior to joining the first team.",
+        "fixed_from": "Choinière is the first player in the Montreal Impact Academy's history to play for the U13, U14, U16, U18, and U19 teams before joining the first team.",
+        "fix_reason": "spot check (task 536): present tense 'is the first'; make it past"
       },
       {
         "type": "fact",
@@ -202,8 +204,10 @@
       },
       {
         "type": "event",
-        "text": "Choinière made his debut for Grasshoppers against Servette and scored the first goal in a 2–2 draw.",
-        "quote": "He made his debut for his new club on September 21, 2024, against Servette, and scored the first goal in an eventual 2–2 draw."
+        "text": "Choinière made his debut for Grasshopper Club Zürich against Servette and scored the first goal in a 2–2 draw.",
+        "quote": "He made his debut for his new club on September 21, 2024, against Servette, and scored the first goal in an eventual 2–2 draw.",
+        "fixed_from": "Choinière made his debut for Grasshoppers against Servette and scored the first goal in a 2–2 draw.",
+        "fix_reason": "spot check (task 536): quote says 'his new club'; teams list gives Grasshopper Club Zürich (only new club in Sept 2024)"
       },
       {
         "type": "event",
@@ -212,7 +216,8 @@
       }
     ],
     "drafted_by": "qwen3.6-35b-a3b (agent7)",
-    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check",
+    "approved_by": "Opus spot check, task 536"
   },
   "team": "Canada",
   "squad_number": 6

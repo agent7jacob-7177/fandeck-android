@@ -2,7 +2,7 @@
   "id": "Q30055335",
   "name": "Rafael Leão",
   "sport": "soccer",
-  "reviewed": false,
+  "reviewed": true,
   "description": "Portuguese footballer (born 1999)",
   "birth_date": "1999-06-10",
   "birth_place": "Almada",
@@ -148,10 +148,6 @@
   "awards": [],
   "facts": [
     {
-      "text": "Leão holds the record for the fastest goal in Serie A history, scored in 6.2 seconds.",
-      "source_url": "https://en.wikipedia.org/wiki/Rafael_Le%C3%A3o"
-    },
-    {
       "text": "Leão was part of the Portugal under-17 team that won the 2016 European Championship.",
       "source_url": "https://en.wikipedia.org/wiki/Rafael_Le%C3%A3o"
     }
@@ -176,7 +172,7 @@
     "https://commons.wikimedia.org/wiki/File:Rafael_Leao_Croatia_v_Portugal_2_July_2026-187_(cropped).jpg"
   ],
   "review": {
-    "status": "checked",
+    "status": "approved",
     "flags": [
       "fewer_than_3_facts",
       "record_claim"
@@ -197,7 +193,9 @@
       {
         "type": "fact",
         "text": "Leão holds the record for the fastest goal in Serie A history, scored in 6.2 seconds.",
-        "quote": "Fastest goal ever scored in the Italian Serie A: 6.2 seconds after the start of Sassuolo–AC Milan"
+        "quote": "Fastest goal ever scored in the Italian Serie A: 6.2 seconds after the start of Sassuolo–AC Milan",
+        "rejected": true,
+        "reason": "spot check (task 536): 'holds the record' with no date"
       },
       {
         "type": "fact",
@@ -241,7 +239,8 @@
       }
     ],
     "drafted_by": "qwen3.6-35b-a3b (agent07)",
-    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check",
+    "approved_by": "Opus spot check, task 536"
   },
   "team": "Portugal",
   "squad_number": 17

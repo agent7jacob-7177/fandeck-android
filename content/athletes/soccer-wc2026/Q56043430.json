@@ -2,7 +2,7 @@
   "id": "Q56043430",
   "name": "Yunus Akgün",
   "sport": "soccer",
-  "reviewed": false,
+  "reviewed": true,
   "description": "Turkish association football player (born 2000)",
   "birth_date": "2000-07-07",
   "birth_place": "Küçükçekmece",
@@ -58,10 +58,6 @@
     {
       "text": "Akgün joined the Galatasaray youth academy in 2011.",
       "source_url": "https://en.wikipedia.org/wiki/Yunus_Akg%C3%BCn"
-    },
-    {
-      "text": "Akgün married Tuğçe Alaca in 2026.",
-      "source_url": "https://en.wikipedia.org/wiki/Yunus_Akg%C3%BCn"
     }
   ],
   "events": [
@@ -100,7 +96,7 @@
     "https://commons.wikimedia.org/wiki/File:Yunus_Akg%C3%BCn_Galatasaray_20261123_(3)_(cropped).JPG"
   ],
   "review": {
-    "status": "checked",
+    "status": "approved",
     "flags": [
       "no_club_stats",
       "fewer_than_3_facts",
@@ -129,7 +125,9 @@
       {
         "type": "fact",
         "text": "Akgün married Tuğçe Alaca in 2026.",
-        "quote": "Akgün married Tuğçe Alaca in 2026."
+        "quote": "Akgün married Tuğçe Alaca in 2026.",
+        "rejected": true,
+        "reason": "spot check (task 536): private life (marriage), not sporting"
       },
       {
         "type": "event",
@@ -160,7 +158,8 @@
       }
     ],
     "drafted_by": "qwen3.6-35b-a3b (agent7)",
-    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check",
+    "approved_by": "Opus spot check, task 536"
   },
   "team": "Turkey",
   "squad_number": 19

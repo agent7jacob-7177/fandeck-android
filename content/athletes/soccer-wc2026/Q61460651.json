@@ -2,7 +2,7 @@
   "id": "Q61460651",
   "name": "Gabriel Martinelli",
   "sport": "soccer",
-  "reviewed": false,
+  "reviewed": true,
   "description": "Brazilian footballer (born 2001)",
   "birth_date": "2001-06-18",
   "birth_place": "Guarulhos",
@@ -112,7 +112,7 @@
       "source_url": "https://en.wikipedia.org/wiki/Gabriel_Martinelli"
     },
     {
-      "date": "2020",
+      "date": "2020-01-21",
       "kind": "record",
       "text": "Martinelli became the first teenager to reach double figures in a season for Arsenal since Nicolas Anelka.",
       "source_url": "https://en.wikipedia.org/wiki/Gabriel_Martinelli"
@@ -129,7 +129,7 @@
     "https://commons.wikimedia.org/wiki/File:Gabriel_Martinelli_Brazil_V_Morocco_13_June_2026-144.jpg"
   ],
   "review": {
-    "status": "checked",
+    "status": "approved",
     "flags": [
       "record_claim"
     ],
@@ -174,7 +174,9 @@
       {
         "type": "event",
         "text": "Martinelli became the first teenager to reach double figures in a season for Arsenal since Nicolas Anelka.",
-        "quote": "On 21 January 2020, Martinelli scored in a 2–2 away draw at Chelsea, making him the first teenager to reach double figures in a season for Arsenal since Nicolas Anelka."
+        "quote": "On 21 January 2020, Martinelli scored in a 2–2 away draw at Chelsea, making him the first teenager to reach double figures in a season for Arsenal since Nicolas Anelka.",
+        "fixed_from": "Martinelli became the first teenager to reach double figures in a season for Arsenal since Nicolas Anelka.",
+        "fix_reason": "spot check (task 536): quote gives full date 21 January 2020"
       },
       {
         "type": "event",
@@ -190,7 +192,8 @@
       }
     ],
     "drafted_by": "qwen3.6-35b-a3b (agent07)",
-    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check",
+    "approved_by": "Opus spot check, task 536"
   },
   "team": "Brazil",
   "squad_number": 22

@@ -2,7 +2,7 @@
   "id": "Q18705249",
   "name": "Mohamed Hany",
   "sport": "soccer",
-  "reviewed": false,
+  "reviewed": true,
   "description": "Egyptian association football player",
   "birth_date": "1996-01-25",
   "birth_place": "Cairo",
@@ -50,16 +50,7 @@
     }
   ],
   "awards": [],
-  "facts": [
-    {
-      "text": "Hany has won four CAF Champions League titles with Al Ahly.",
-      "source_url": "https://en.wikipedia.org/wiki/Mohamed_Hany"
-    },
-    {
-      "text": "He is the first player in World Cup history to score two own goals.",
-      "source_url": "https://en.wikipedia.org/wiki/Mohamed_Hany"
-    }
-  ],
+  "facts": [],
   "events": [
     {
       "date": "2025-12-02",
@@ -77,7 +68,7 @@
     "https://commons.wikimedia.org/wiki/File:Mohamed_Hany_(cropped).jpg"
   ],
   "review": {
-    "status": "checked",
+    "status": "approved",
     "flags": [
       "fewer_than_3_facts",
       "record_claim"
@@ -100,12 +91,16 @@
       {
         "type": "fact",
         "text": "Hany has won four CAF Champions League titles with Al Ahly.",
-        "quote": "With Al Ahly, Hany has won four CAF Champions League titles"
+        "quote": "With Al Ahly, Hany has won four CAF Champions League titles",
+        "rejected": true,
+        "reason": "spot check (task 536): 'has won four' running total, no date"
       },
       {
         "type": "fact",
         "text": "He is the first player in World Cup history to score two own goals.",
-        "quote": "becoming the first player in World Cup history to score two own goals"
+        "quote": "becoming the first player in World Cup history to score two own goals",
+        "rejected": true,
+        "reason": "spot check (task 536): own-goal 'record' is unflattering and present tense, undated"
       },
       {
         "type": "event",
@@ -126,7 +121,8 @@
       }
     ],
     "drafted_by": "qwen3.6-35b-a3b (agent7)",
-    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check",
+    "approved_by": "Opus spot check, task 536"
   },
   "team": "Egypt",
   "squad_number": 3

@@ -2,7 +2,7 @@
   "id": "Q21011188",
   "name": "Almoez Ali",
   "sport": "soccer",
-  "reviewed": false,
+  "reviewed": true,
   "description": "Qatari footballer",
   "birth_date": "1996-08-19",
   "birth_place": "Khartoum",
@@ -124,11 +124,7 @@
   "awards": [],
   "facts": [
     {
-      "text": "He is the only footballer to score in three different intercontinental championships: the AFC Asian Cup, the Copa América, and the CONCACAF Gold Cup.",
-      "source_url": "https://en.wikipedia.org/wiki/Almoez_Ali"
-    },
-    {
-      "text": "Ali scored a record nine goals at the 2019 AFC Asian Cup and was named the tournament's best player.",
+      "text": "Ali scored a record nine goals at the 2019 Asian Cup and was named the tournament's best player.",
       "source_url": "https://en.wikipedia.org/wiki/Almoez_Ali"
     },
     {
@@ -140,7 +136,7 @@
     {
       "date": "2015-11-27",
       "kind": "milestone",
-      "text": "Ali scored his first and only Austrian Bundesliga league goal for LASK against Floridsdorfer AC.",
+      "text": "Ali scored his first and only Austrian Bundesliga league goal against Floridsdorfer AC.",
       "source_url": "https://en.wikipedia.org/wiki/Almoez_Ali"
     },
     {
@@ -171,7 +167,7 @@
     "https://commons.wikimedia.org/wiki/File:Almoez_Ali_2026.jpg"
   ],
   "review": {
-    "status": "checked",
+    "status": "approved",
     "flags": [
       "record_claim"
     ],
@@ -185,12 +181,16 @@
       {
         "type": "fact",
         "text": "He is the only footballer to score in three different intercontinental championships: the AFC Asian Cup, the Copa América, and the CONCACAF Gold Cup.",
-        "quote": "He is also the only footballer to score in three different intercontinental championships, those being the AFC Asian Cup, the Copa América and the CONCACAF Gold Cup."
+        "quote": "He is also the only footballer to score in three different intercontinental championships, those being the AFC Asian Cup, the Copa América and the CONCACAF Gold Cup.",
+        "rejected": true,
+        "reason": "spot check (task 536): 'is the only footballer' standing, no date"
       },
       {
         "type": "fact",
-        "text": "Ali scored a record nine goals at the 2019 AFC Asian Cup and was named the tournament's best player.",
-        "quote": "at the 2019 Asian Cup, he scored a record nine goals, and was named the tournament's best player."
+        "text": "Ali scored a record nine goals at the 2019 Asian Cup and was named the tournament's best player.",
+        "quote": "at the 2019 Asian Cup, he scored a record nine goals, and was named the tournament's best player.",
+        "fixed_from": "Ali scored a record nine goals at the 2019 AFC Asian Cup and was named the tournament's best player.",
+        "fix_reason": "spot check (task 536): quote says '2019 Asian Cup'"
       },
       {
         "type": "fact",
@@ -205,8 +205,10 @@
       },
       {
         "type": "event",
-        "text": "Ali scored his first and only Austrian Bundesliga league goal for LASK against Floridsdorfer AC.",
-        "quote": "His first and only Austrian Bundesliga league goal for the club's first team came on 27 November 2015 against Floridsdorfer AC"
+        "text": "Ali scored his first and only Austrian Bundesliga league goal against Floridsdorfer AC.",
+        "quote": "His first and only Austrian Bundesliga league goal for the club's first team came on 27 November 2015 against Floridsdorfer AC",
+        "fixed_from": "Ali scored his first and only Austrian Bundesliga league goal for LASK against Floridsdorfer AC.",
+        "fix_reason": "spot check (task 536): quote says 'the club'; LASK and FC Juniors OÖ spells overlap"
       },
       {
         "type": "event",
@@ -225,7 +227,8 @@
       }
     ],
     "drafted_by": "qwen3.6-35b-a3b (agent07)",
-    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check",
+    "approved_by": "Opus spot check, task 536"
   },
   "team": "Qatar",
   "squad_number": 19

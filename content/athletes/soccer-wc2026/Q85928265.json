@@ -2,7 +2,7 @@
   "id": "Q85928265",
   "name": "Maxim De Cuyper",
   "sport": "soccer",
-  "reviewed": false,
+  "reviewed": true,
   "description": "Belgian association football player (born 2000)",
   "birth_date": "2000-12-22",
   "birth_place": "Knokke-Heist",
@@ -162,7 +162,7 @@
     "https://commons.wikimedia.org/wiki/File:Maxim_De_Cuyper_USMNT_v_Belgium_Mar_28_2026-79_(cropped).jpg"
   ],
   "review": {
-    "status": "checked",
+    "status": "approved",
     "flags": [
       "fewer_than_3_facts"
     ],
@@ -220,7 +220,8 @@
       }
     ],
     "drafted_by": "qwen3.6-35b-a3b (agent07)",
-    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check",
+    "approved_by": "Opus spot check, task 536"
   },
   "team": "Belgium",
   "squad_number": 5

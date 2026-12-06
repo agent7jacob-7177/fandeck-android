@@ -2,7 +2,7 @@
   "id": "Q35831063",
   "name": "Matheus Cunha",
   "sport": "soccer",
-  "reviewed": false,
+  "reviewed": true,
   "description": "Brazilian association football player do brazilian player (born 1999)",
   "birth_date": "1999-05-27",
   "birth_place": "João Pessoa",
@@ -144,7 +144,7 @@
       "source_url": "https://en.wikipedia.org/wiki/Matheus_Cunha"
     },
     {
-      "text": "Cunha finished the 2024–25 season with 15 league goals, which was a personal best and the club's highest total.",
+      "text": "Cunha finished the 2024–25 season with 15 league goals, a personal best and the most of any player at his club.",
       "source_url": "https://en.wikipedia.org/wiki/Matheus_Cunha"
     }
   ],
@@ -167,7 +167,7 @@
     "https://commons.wikimedia.org/wiki/File:Matheus_Cunha_Brazil_V_Morocco_13_June_2026-178_(cropped).jpg"
   ],
   "review": {
-    "status": "checked",
+    "status": "approved",
     "flags": [
       "record_claim"
     ],
@@ -197,8 +197,10 @@
       },
       {
         "type": "fact",
-        "text": "Cunha finished the 2024–25 season with 15 league goals, which was a personal best and the club's highest total.",
-        "quote": "Cunha finished the 2024–25 season with 15 league goals, marking a personal best and ranking as his club's highest scorer."
+        "text": "Cunha finished the 2024–25 season with 15 league goals, a personal best and the most of any player at his club.",
+        "quote": "Cunha finished the 2024–25 season with 15 league goals, marking a personal best and ranking as his club's highest scorer.",
+        "fixed_from": "Cunha finished the 2024–25 season with 15 league goals, which was a personal best and the club's highest total.",
+        "fix_reason": "spot check (task 536): quote says he was his club's highest scorer, not 'club's highest total'"
       },
       {
         "type": "event",
@@ -231,7 +233,8 @@
       }
     ],
     "drafted_by": "qwen3.6-35b-a3b (agent07)",
-    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check",
+    "approved_by": "Opus spot check, task 536"
   },
   "team": "Brazil",
   "squad_number": 9

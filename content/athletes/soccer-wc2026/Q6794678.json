@@ -2,7 +2,7 @@
   "id": "Q6794678",
   "name": "Max Crocombe",
   "sport": "soccer",
-  "reviewed": false,
+  "reviewed": true,
   "description": "New Zealand footballer",
   "birth_date": "1993-08-12",
   "birth_place": "Auckland",
@@ -137,7 +137,7 @@
     "https://commons.wikimedia.org/wiki/File:Max_Crocombe_14122024_(1).jpg"
   ],
   "review": {
-    "status": "checked",
+    "status": "approved",
     "flags": [
       "record_claim",
       "club_not_in_teams",
@@ -201,7 +201,8 @@
       }
     ],
     "drafted_by": "qwen3.6-35b-a3b (agent7)",
-    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check",
+    "approved_by": "Opus spot check, task 536"
   },
   "team": "New Zealand",
   "squad_number": 1

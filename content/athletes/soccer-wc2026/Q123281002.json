@@ -2,7 +2,7 @@
   "id": "Q123281002",
   "name": "Ali Jasim",
   "sport": "soccer",
-  "reviewed": false,
+  "reviewed": true,
   "description": "Iraqi professional footballer",
   "birth_date": "2004-01-20",
   "birth_place": "Baghdad",
@@ -149,15 +149,7 @@
       "source_url": "https://en.wikipedia.org/wiki/Ali_Jasim"
     },
     {
-      "text": "Ali Jasim became the youngest player in history to score three goals in one AFC Champions League season.",
-      "source_url": "https://en.wikipedia.org/wiki/Ali_Jasim"
-    },
-    {
-      "text": "Ali Jasim scored the winning goal in the 2023 AFC U-20 Asian Cup quarter-final against Iran.",
-      "source_url": "https://en.wikipedia.org/wiki/Ali_Jasim"
-    },
-    {
-      "text": "Ali Jasim terminated his contract with Antalyaspor by mutual consent after two days.",
+      "text": "Ali Jasim scored the winning goal in the quarter-final against Iran, which qualified Iraq for the 2023 FIFA U-20 World Cup.",
       "source_url": "https://en.wikipedia.org/wiki/Ali_Jasim"
     }
   ],
@@ -175,9 +167,9 @@
       "source_url": "https://en.wikipedia.org/wiki/Ali_Jasim"
     },
     {
-      "date": "2024-06-26",
+      "date": "2024",
       "kind": "milestone",
-      "text": "Ali Jasim scored the winning goal for Iraq U-23 against Ukraine at the 2024 Summer Olympics.",
+      "text": "Ali Jasim came on as a substitute and scored the winner for Iraq U-23 against Ukraine in their first game of the 2024 Summer Olympics.",
       "source_url": "https://en.wikipedia.org/wiki/Ali_Jasim"
     }
   ],
@@ -190,7 +182,7 @@
     "https://commons.wikimedia.org/wiki/File:Ali_Jasim_(cropped).jpg"
   ],
   "review": {
-    "status": "checked",
+    "status": "approved",
     "flags": [
       "no_club_stats",
       "record_claim",
@@ -205,17 +197,23 @@
       {
         "type": "fact",
         "text": "Ali Jasim became the youngest player in history to score three goals in one AFC Champions League season.",
-        "quote": "This made him the youngest player in history to score three goals in one AFC Champions League season at 19 years old."
+        "quote": "This made him the youngest player in history to score three goals in one AFC Champions League season at 19 years old.",
+        "rejected": true,
+        "reason": "spot check (task 536): youngest-ever record with no date in quote"
       },
       {
         "type": "fact",
-        "text": "Ali Jasim scored the winning goal in the 2023 AFC U-20 Asian Cup quarter-final against Iran.",
-        "quote": "Jasim scored the winning goal in the quarter-final against rivals Iran, which qualified Iraq for the 2023 FIFA U-20 World Cup."
+        "text": "Ali Jasim scored the winning goal in the quarter-final against Iran, which qualified Iraq for the 2023 FIFA U-20 World Cup.",
+        "quote": "Jasim scored the winning goal in the quarter-final against rivals Iran, which qualified Iraq for the 2023 FIFA U-20 World Cup.",
+        "fixed_from": "Ali Jasim scored the winning goal in the 2023 AFC U-20 Asian Cup quarter-final against Iran.",
+        "fix_reason": "spot check (task 536): quote does not name the AFC U-20 Asian Cup"
       },
       {
         "type": "fact",
         "text": "Ali Jasim terminated his contract with Antalyaspor by mutual consent after two days.",
-        "quote": "However, Jasim terminated his contract by mutual consent after only two days at the club for personal reasons, and returned to Al-Kahrabaa in Iraq."
+        "quote": "However, Jasim terminated his contract by mutual consent after only two days at the club for personal reasons, and returned to Al-Kahrabaa in Iraq.",
+        "rejected": true,
+        "reason": "spot check (task 536): quote does not name Antalyaspor or give a date; contract termination after two days adds little"
       },
       {
         "type": "event",
@@ -243,12 +241,15 @@
       },
       {
         "type": "event",
-        "text": "Ali Jasim scored the winning goal for Iraq U-23 against Ukraine at the 2024 Summer Olympics.",
-        "quote": "On 26 June 2024, Jasim was named in the Iraq U-23 team for the 2024 Summer Olympics in Paris. Jasim came on as a sub in the maiden game against Ukraine, to score the winner in the 75th minute."
+        "text": "Ali Jasim came on as a substitute and scored the winner for Iraq U-23 against Ukraine in their first game of the 2024 Summer Olympics.",
+        "quote": "On 26 June 2024, Jasim was named in the Iraq U-23 team for the 2024 Summer Olympics in Paris. Jasim came on as a sub in the maiden game against Ukraine, to score the winner in the 75th minute.",
+        "fixed_from": "Ali Jasim scored the winning goal for Iraq U-23 against Ukraine at the 2024 Summer Olympics.",
+        "fix_reason": "spot check (task 536): 26 June 2024 is the squad selection date, not the match; quote places the goal only in the 2024 Olympics"
       }
     ],
     "drafted_by": "qwen3.6-35b-a3b (agent7)",
-    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check",
+    "approved_by": "Opus spot check, task 536"
   },
   "team": "Iraq",
   "squad_number": 17

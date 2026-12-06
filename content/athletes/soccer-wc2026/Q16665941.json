@@ -2,7 +2,7 @@
   "id": "Q16665941",
   "name": "N'Golo Kanté",
   "sport": "soccer",
-  "reviewed": false,
+  "reviewed": true,
   "description": "French footballer (born 1991)",
   "birth_date": "1991-03-29",
   "birth_place": "Paris",
@@ -117,7 +117,7 @@
   ],
   "facts": [
     {
-      "text": "He is the first outfield player to win consecutive English league titles with different clubs since Eric Cantona.",
+      "text": "He became the first outfield player to win consecutive English league titles with different clubs since Eric Cantona in 1992 and 1993.",
       "source_url": "https://en.wikipedia.org/wiki/N'Golo_Kant%C3%A9"
     }
   ],
@@ -153,7 +153,7 @@
     "https://commons.wikimedia.org/wiki/File:N%27Golo_Kante_France_v_Senegal_16_June_2026-397.jpg"
   ],
   "review": {
-    "status": "checked",
+    "status": "approved",
     "flags": [
       "fewer_than_3_facts",
       "record_claim"
@@ -168,8 +168,10 @@
       },
       {
         "type": "fact",
-        "text": "He is the first outfield player to win consecutive English league titles with different clubs since Eric Cantona.",
-        "quote": "making him the first outfield player to win consecutive English league titles with different clubs since Eric Cantona in 1992 and 1993."
+        "text": "He became the first outfield player to win consecutive English league titles with different clubs since Eric Cantona in 1992 and 1993.",
+        "quote": "making him the first outfield player to win consecutive English league titles with different clubs since Eric Cantona in 1992 and 1993.",
+        "fixed_from": "He is the first outfield player to win consecutive English league titles with different clubs since Eric Cantona.",
+        "fix_reason": "spot check (task 536): present-tense 'is the first'; rephrased as finished achievement with the quote's Cantona years"
       },
       {
         "type": "fact",
@@ -214,7 +216,8 @@
       }
     ],
     "drafted_by": "qwen3.6-35b-a3b (agent07)",
-    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check",
+    "approved_by": "Opus spot check, task 536"
   },
   "team": "France",
   "squad_number": 13

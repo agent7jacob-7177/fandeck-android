@@ -2,7 +2,7 @@
   "id": "Q113704154",
   "name": "Lamine Yamal",
   "sport": "soccer",
-  "reviewed": false,
+  "reviewed": true,
   "description": "Spanish association football player (born 2007)",
   "birth_date": "2007-07-13",
   "birth_place": "Esplugues de Llobregat",
@@ -158,11 +158,11 @@
   ],
   "facts": [
     {
-      "text": "Yamal signed his first long-term contract with Barcelona in May 2025, tying him to the club until June 2031.",
+      "text": "Yamal agreed to his first long-term contract with Barcelona in May 2025, tying him to the club until June 2031.",
       "source_url": "https://en.wikipedia.org/wiki/Lamine_Yamal"
     },
     {
-      "text": "Yamal became the youngest player to win both the World Cup and the UEFA European Championship at age 19.",
+      "text": "Yamal became the youngest player at the time to win both the World Cup and the UEFA European Championship, at 19 years and six days old.",
       "source_url": "https://en.wikipedia.org/wiki/Lamine_Yamal"
     },
     {
@@ -192,7 +192,7 @@
     "https://commons.wikimedia.org/wiki/File:Lamine_Yamal_Argentina_v_Spain_19_July_2026-214_(new_cropped).jpg"
   ],
   "review": {
-    "status": "checked",
+    "status": "approved",
     "flags": [
       "record_claim"
     ],
@@ -206,13 +206,17 @@
       },
       {
         "type": "fact",
-        "text": "Yamal signed his first long-term contract with Barcelona in May 2025, tying him to the club until June 2031.",
-        "quote": "On 27 May 2025, Yamal agreed to his first long-term contract with Barcelona, tying him to the club until June 2031 and to be signed upon his eighteenth birthday."
+        "text": "Yamal agreed to his first long-term contract with Barcelona in May 2025, tying him to the club until June 2031.",
+        "quote": "On 27 May 2025, Yamal agreed to his first long-term contract with Barcelona, tying him to the club until June 2031 and to be signed upon his eighteenth birthday.",
+        "fixed_from": "Yamal signed his first long-term contract with Barcelona in May 2025, tying him to the club until June 2031.",
+        "fix_reason": "spot check (task 536): quote says he agreed to the contract, to be signed on his 18th birthday"
       },
       {
         "type": "fact",
-        "text": "Yamal became the youngest player to win both the World Cup and the UEFA European Championship at age 19.",
-        "quote": "Spain later defeated Argentina in the final 1–0, with Yamal becoming the youngest player to win both the World Cup and the UEFA European Championship at 19 years and six days old."
+        "text": "Yamal became the youngest player at the time to win both the World Cup and the UEFA European Championship, at 19 years and six days old.",
+        "quote": "Spain later defeated Argentina in the final 1–0, with Yamal becoming the youngest player to win both the World Cup and the UEFA European Championship at 19 years and six days old.",
+        "fixed_from": "Yamal became the youngest player to win both the World Cup and the UEFA European Championship at age 19.",
+        "fix_reason": "spot check (task 536): undated youngest record; anchor as at-the-time and use the quote's age"
       },
       {
         "type": "fact",
@@ -255,7 +259,8 @@
       }
     ],
     "drafted_by": "qwen3.6-35b-a3b (agent07)",
-    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check",
+    "approved_by": "Opus spot check, task 536"
   },
   "team": "Spain",
   "squad_number": 19

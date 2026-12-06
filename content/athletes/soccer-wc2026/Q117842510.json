@@ -2,7 +2,7 @@
   "id": "Q117842510",
   "name": "Tomás Rodríguez",
   "sport": "soccer",
-  "reviewed": false,
+  "reviewed": true,
   "description": "Panamanian association football player",
   "birth_date": "1999-03-09",
   "birth_place": "Panama City",
@@ -29,7 +29,7 @@
   "awards": [],
   "facts": [
     {
-      "text": "Rodríguez is the first ever Panamanian player to score in his first three Gold Cup appearances.",
+      "text": "Rodríguez became the first ever Panamanian player to score in his first three Gold Cup appearances.",
       "source_url": "https://en.wikipedia.org/wiki/Tom%C3%A1s_Rodr%C3%ADguez_(footballer)"
     }
   ],
@@ -57,7 +57,7 @@
     "https://commons.wikimedia.org/wiki/File:Tomas_Rodriguez_England_v_Panama_27_June_26-168.jpg"
   ],
   "review": {
-    "status": "checked",
+    "status": "approved",
     "flags": [
       "no_teams",
       "fewer_than_3_facts",
@@ -82,8 +82,10 @@
       },
       {
         "type": "fact",
-        "text": "Rodríguez is the first ever Panamanian player to score in his first three Gold Cup appearances.",
-        "quote": "make him the first ever Panamanian player to score in their first three gold cup appearances"
+        "text": "Rodríguez became the first ever Panamanian player to score in his first three Gold Cup appearances.",
+        "quote": "make him the first ever Panamanian player to score in their first three gold cup appearances",
+        "fixed_from": "Rodríguez is the first ever Panamanian player to score in his first three Gold Cup appearances.",
+        "fix_reason": "spot check (task 536): quote: 'make him the first'; past event"
       },
       {
         "type": "event",
@@ -103,7 +105,8 @@
       }
     ],
     "drafted_by": "qwen3.6-35b-a3b (agent7)",
-    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check",
+    "approved_by": "Opus spot check, task 536"
   },
   "team": "Panama",
   "squad_number": 9

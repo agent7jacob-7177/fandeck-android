@@ -2,7 +2,7 @@
   "id": "Q1925465",
   "name": "Raúl Jiménez",
   "sport": "soccer",
-  "reviewed": false,
+  "reviewed": true,
   "description": "Mexican association football player (born 1991)",
   "birth_date": "1991-05-05",
   "birth_place": "Tepeji del Río de Ocampo Municipality",
@@ -123,10 +123,6 @@
     {
       "text": "Jiménez won the Clausura 2013 championship with Club América.",
       "source_url": "https://en.wikipedia.org/wiki/Ra%C3%BAl_Jim%C3%A9nez"
-    },
-    {
-      "text": "Jiménez is the second-highest goalscorer for the Mexico national team with 47 goals.",
-      "source_url": "https://en.wikipedia.org/wiki/Ra%C3%BAl_Jim%C3%A9nez"
     }
   ],
   "events": [
@@ -154,7 +150,7 @@
     "https://commons.wikimedia.org/wiki/File:Raul_Jimenez_4.png"
   ],
   "review": {
-    "status": "checked",
+    "status": "approved",
     "flags": [
       "fewer_than_3_facts",
       "record_claim"
@@ -181,7 +177,9 @@
       {
         "type": "fact",
         "text": "Jiménez is the second-highest goalscorer for the Mexico national team with 47 goals.",
-        "quote": "He is currently second on the national team's all-time scorer list with 47 goals."
+        "quote": "He is currently second on the national team's all-time scorer list with 47 goals.",
+        "rejected": true,
+        "reason": "spot check (task 536): 'currently second ... with 47 goals': running total with no date"
       },
       {
         "type": "fact",
@@ -221,7 +219,8 @@
       }
     ],
     "drafted_by": "qwen3.6-35b-a3b (agent7)",
-    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check",
+    "approved_by": "Opus spot check, task 536"
   },
   "team": "Mexico",
   "squad_number": 9

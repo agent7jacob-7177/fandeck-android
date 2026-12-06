@@ -2,7 +2,7 @@
   "id": "Q2876432",
   "name": "Aïssa Mandi",
   "sport": "soccer",
-  "reviewed": false,
+  "reviewed": true,
   "description": "Algerian association football player",
   "birth_date": "1991-10-22",
   "birth_place": "Châlons-en-Champagne",
@@ -88,12 +88,7 @@
     }
   ],
   "awards": [],
-  "facts": [
-    {
-      "text": "Mandi holds the record for the most Africa Cup of Nations appearances for Algeria with 23 matches.",
-      "source_url": "https://en.wikipedia.org/wiki/A%C3%AFssa_Mandi"
-    }
-  ],
+  "facts": [],
   "events": [
     {
       "date": "2010-08-20",
@@ -104,7 +99,7 @@
     {
       "date": "2014-03-05",
       "kind": "debut",
-      "text": "Mandi made his international debut for Algeria in a 2–0 victory over Slovenia.",
+      "text": "Mandi made his debut in a 2–0 victory over Slovenia.",
       "source_url": "https://en.wikipedia.org/wiki/A%C3%AFssa_Mandi"
     },
     {
@@ -124,7 +119,7 @@
     "https://commons.wikimedia.org/wiki/File:Alg%C3%A9rie_-_Arm%C3%A9nie_-_20140531_-_Aissa_Mandi.jpg"
   ],
   "review": {
-    "status": "checked",
+    "status": "approved",
     "flags": [
       "fewer_than_3_facts",
       "record_claim"
@@ -145,7 +140,9 @@
       {
         "type": "fact",
         "text": "Mandi holds the record for the most Africa Cup of Nations appearances for Algeria with 23 matches.",
-        "quote": "Africa Cup of Nations Algerian appearance record: 23 matches"
+        "quote": "Africa Cup of Nations Algerian appearance record: 23 matches",
+        "rejected": true,
+        "reason": "spot check (task 536): 'holds the record' with no date; event 2 covers it dated"
       },
       {
         "type": "fact",
@@ -161,8 +158,10 @@
       },
       {
         "type": "event",
-        "text": "Mandi made his international debut for Algeria in a 2–0 victory over Slovenia.",
-        "quote": "made his debut for them on 5 March 2014 in a 2–0 victory over Slovenia."
+        "text": "Mandi made his debut in a 2–0 victory over Slovenia.",
+        "quote": "made his debut for them on 5 March 2014 in a 2–0 victory over Slovenia.",
+        "fixed_from": "Mandi made his international debut for Algeria in a 2–0 victory over Slovenia.",
+        "fix_reason": "spot check (task 536): quote says 'debut for them'; does not name Algeria or say international"
       },
       {
         "type": "event",
@@ -185,7 +184,8 @@
       }
     ],
     "drafted_by": "qwen3.6-35b-a3b (agent07)",
-    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check",
+    "approved_by": "Opus spot check, task 536"
   },
   "team": "Algeria",
   "squad_number": 2

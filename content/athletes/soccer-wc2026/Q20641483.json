@@ -2,7 +2,7 @@
   "id": "Q20641483",
   "name": "Eldor Shomurodov",
   "sport": "soccer",
-  "reviewed": false,
+  "reviewed": true,
   "description": "Uzbekistani association football player",
   "birth_date": "1995-06-29",
   "birth_place": "Jarkurghon",
@@ -94,15 +94,11 @@
   ],
   "facts": [
     {
-      "text": "Eldor Shomurodov is the all-time top scorer for the Uzbekistan national team with 47 goals.",
-      "source_url": "https://en.wikipedia.org/wiki/Eldor_Shomurodov"
-    },
-    {
       "text": "Shomurodov became the first Uzbek football player to win a major UEFA competition when Roma won the 2022 UEFA Europa Conference League.",
       "source_url": "https://en.wikipedia.org/wiki/Eldor_Shomurodov"
     },
     {
-      "text": "He is the second Uzbek player to appear in Serie A, following Ilyos Zeytulayev.",
+      "text": "He became the second Uzbek to play in Serie A, after Ilyos Zeytulayev.",
       "source_url": "https://en.wikipedia.org/wiki/Eldor_Shomurodov"
     },
     {
@@ -146,7 +142,7 @@
     "https://commons.wikimedia.org/wiki/File:Rostov-DM18_(2).jpg"
   ],
   "review": {
-    "status": "checked",
+    "status": "approved",
     "flags": [
       "record_claim",
       "club_not_in_teams"
@@ -155,7 +151,9 @@
       {
         "type": "fact",
         "text": "Eldor Shomurodov is the all-time top scorer for the Uzbekistan national team with 47 goals.",
-        "quote": "With 47 goals, he is the nation's all-time top scorer."
+        "quote": "With 47 goals, he is the nation's all-time top scorer.",
+        "rejected": true,
+        "reason": "spot check (task 536): all-time top scorer with 47 goals, no date"
       },
       {
         "type": "fact",
@@ -164,8 +162,10 @@
       },
       {
         "type": "fact",
-        "text": "He is the second Uzbek player to appear in Serie A, following Ilyos Zeytulayev.",
-        "quote": "He became the second Uzbek to play in Serie A, after Ilyos Zeytulayev"
+        "text": "He became the second Uzbek to play in Serie A, after Ilyos Zeytulayev.",
+        "quote": "He became the second Uzbek to play in Serie A, after Ilyos Zeytulayev",
+        "fixed_from": "He is the second Uzbek player to appear in Serie A, following Ilyos Zeytulayev.",
+        "fix_reason": "spot check (task 536): quote says 'became'"
       },
       {
         "type": "fact",
@@ -206,7 +206,8 @@
       }
     ],
     "drafted_by": "qwen3.6-35b-a3b (agent7)",
-    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check",
+    "approved_by": "Opus spot check, task 536"
   },
   "team": "Uzbekistan",
   "squad_number": 14

@@ -2,7 +2,7 @@
   "id": "Q23413053",
   "name": "Marcos Senesi",
   "sport": "soccer",
-  "reviewed": false,
+  "reviewed": true,
   "description": "Argentine association football player (born 1997)",
   "birth_date": "1997-05-10",
   "birth_place": "Concordia",
@@ -53,7 +53,7 @@
       "source_url": "https://en.wikipedia.org/wiki/Marcos_Senesi"
     },
     {
-      "text": "Senesi joined Tottenham Hotspur as a free agent on 1 July 2026.",
+      "text": "On 10 June 2026, it was announced that Senesi would join Tottenham Hotspur as a free agent on 1 July.",
       "source_url": "https://en.wikipedia.org/wiki/Marcos_Senesi"
     },
     {
@@ -92,7 +92,7 @@
     "https://commons.wikimedia.org/wiki/File:Marcos_Senesi_Argentina_v_Spain_19_July_2026-266.jpg"
   ],
   "review": {
-    "status": "checked",
+    "status": "approved",
     "flags": [
       "no_club_stats",
       "club_not_in_teams",
@@ -118,8 +118,10 @@
       },
       {
         "type": "fact",
-        "text": "Senesi joined Tottenham Hotspur as a free agent on 1 July 2026.",
-        "quote": "On 10 June 2026, it was announced that Senesi would join Tottenham Hotspur as a free agent on 1 July"
+        "text": "On 10 June 2026, it was announced that Senesi would join Tottenham Hotspur as a free agent on 1 July.",
+        "quote": "On 10 June 2026, it was announced that Senesi would join Tottenham Hotspur as a free agent on 1 July",
+        "fixed_from": "Senesi joined Tottenham Hotspur as a free agent on 1 July 2026.",
+        "fix_reason": "spot check (task 536): quote says it was announced on 10 June 2026 that he would join on 1 July"
       },
       {
         "type": "fact",
@@ -155,7 +157,8 @@
       }
     ],
     "drafted_by": "qwen3.6-35b-a3b (agent07)",
-    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check",
+    "approved_by": "Opus spot check, task 536"
   },
   "team": "Argentina",
   "squad_number": 2

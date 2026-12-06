@@ -2,7 +2,7 @@
   "id": "Q111280241",
   "name": "Warren Zaïre-Emery",
   "sport": "soccer",
-  "reviewed": false,
+  "reviewed": true,
   "description": "French footballer (born 2006)",
   "birth_date": "2006-03-08",
   "birth_place": "Montreuil",
@@ -120,7 +120,7 @@
       "source_url": "https://en.wikipedia.org/wiki/Warren_Za%C3%AFre-Emery"
     },
     {
-      "text": "He became the youngest player to appear in an official match for PSG at the age of 16 years and 151 days.",
+      "text": "His debut at the age of 16 years and 151 days made him the youngest player at the time to appear in an official match for PSG.",
       "source_url": "https://en.wikipedia.org/wiki/Warren_Za%C3%AFre-Emery"
     }
   ],
@@ -139,7 +139,7 @@
     },
     {
       "date": "2025-04-05",
-      "kind": "record",
+      "kind": "milestone",
       "text": "He started in the match that secured PSG's record-extending thirteenth league title.",
       "source_url": "https://en.wikipedia.org/wiki/Warren_Za%C3%AFre-Emery"
     }
@@ -154,7 +154,7 @@
     "https://commons.wikimedia.org/wiki/File:Warren_Zaire-Emery_France_v_Senegal_16_June_2026-279.jpg"
   ],
   "review": {
-    "status": "checked",
+    "status": "approved",
     "flags": [
       "record_claim"
     ],
@@ -177,8 +177,10 @@
       },
       {
         "type": "fact",
-        "text": "He became the youngest player to appear in an official match for PSG at the age of 16 years and 151 days.",
-        "quote": "His debut at the age of 16 years and 151 days made him the youngest player to appear in an official match for the club"
+        "text": "His debut at the age of 16 years and 151 days made him the youngest player at the time to appear in an official match for PSG.",
+        "quote": "His debut at the age of 16 years and 151 days made him the youngest player to appear in an official match for the club",
+        "fixed_from": "He became the youngest player to appear in an official match for PSG at the age of 16 years and 151 days.",
+        "fix_reason": "spot check (task 536): undated youngest record; anchor as at-the-time"
       },
       {
         "type": "fact",
@@ -212,11 +214,14 @@
       {
         "type": "event",
         "text": "He started in the match that secured PSG's record-extending thirteenth league title.",
-        "quote": "On 5 April 2025, Zaïre-Emery started in the 1–0 win over Angers that secured PSG's record-extending thirteenth league title."
+        "quote": "On 5 April 2025, Zaïre-Emery started in the 1–0 win over Angers that secured PSG's record-extending thirteenth league title.",
+        "fixed_from": "He started in the match that secured PSG's record-extending thirteenth league title.",
+        "fix_reason": "spot check (task 536): the record is the club's; for the player this is a title milestone"
       }
     ],
     "drafted_by": "qwen3.6-35b-a3b (agent7)",
-    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check",
+    "approved_by": "Opus spot check, task 536"
   },
   "team": "France",
   "squad_number": 18

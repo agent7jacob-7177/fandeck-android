@@ -1,8 +1,8 @@
 {
   "id": "Q19509544",
-  "name": "Q19509544",
+  "name": "Federico Valverde",
   "sport": "soccer",
-  "reviewed": false,
+  "reviewed": true,
   "description": "Uruguayan professional footballer (born 1998)",
   "birth_date": "1998-07-22",
   "birth_place": "Montevideo",
@@ -155,13 +155,7 @@
       "source_url": "https://en.wikipedia.org/wiki/Federico_Valverde"
     },
     {
-      "date": "2026-05-07",
-      "kind": "injury",
-      "text": "Valverde sustained a cut and required stitches after a fight with teammate Aurélien Tchouaméni.",
-      "source_url": "https://en.wikipedia.org/wiki/Federico_Valverde"
-    },
-    {
-      "date": "2026-01",
+      "date": "2026",
       "kind": "other",
       "text": "Valverde became captain of Real Madrid following the departure of Dani Carvajal.",
       "source_url": "https://en.wikipedia.org/wiki/Federico_Valverde"
@@ -179,7 +173,7 @@
     "https://commons.wikimedia.org/wiki/File:Federico_Valverde_2021_(cropped).jpg"
   ],
   "review": {
-    "status": "checked",
+    "status": "approved",
     "flags": [
       "name_differs"
     ],
@@ -230,16 +224,21 @@
       {
         "type": "event",
         "text": "Valverde sustained a cut and required stitches after a fight with teammate Aurélien Tchouaméni.",
-        "quote": "On 7 May 2026, a fight broke out between Valverde and his teammate Aurélien Tchouaméni, which required him to get stitches and taken to hospital after sustaining a cut during the scrap"
+        "quote": "On 7 May 2026, a fight broke out between Valverde and his teammate Aurélien Tchouaméni, which required him to get stitches and taken to hospital after sustaining a cut during the scrap",
+        "rejected": true,
+        "reason": "spot check (task 536): fight with a teammate is an off-field dispute"
       },
       {
         "type": "event",
         "text": "Valverde became captain of Real Madrid following the departure of Dani Carvajal.",
-        "quote": "At the start of 2026–27 season, Valverde became captain of the team following the departure of Dani Carvajal"
+        "quote": "At the start of 2026–27 season, Valverde became captain of the team following the departure of Dani Carvajal",
+        "fixed_from": "Valverde became captain of Real Madrid following the departure of Dani Carvajal.",
+        "fix_reason": "spot check (task 536): quote says 'start of 2026–27 season', no month"
       }
     ],
     "drafted_by": "qwen3.6-35b-a3b (agent07)",
-    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check",
+    "approved_by": "Opus spot check, task 536"
   },
   "team": "Uruguay",
   "squad_number": 8

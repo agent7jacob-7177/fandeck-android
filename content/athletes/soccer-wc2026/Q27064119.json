@@ -2,7 +2,7 @@
   "id": "Q27064119",
   "name": "Abdul Mumin",
   "sport": "soccer",
-  "reviewed": false,
+  "reviewed": true,
   "description": "Ghanaian association football player",
   "birth_date": "1998-06-06",
   "birth_place": "Accra",
@@ -82,7 +82,7 @@
   "awards": [],
   "facts": [
     {
-      "text": "He helped the Right to Dream U18 team win back-to-back Gothia Cup tournaments in 2014 and 2015.",
+      "text": "He helped the RtD U18 team win back-to-back Gothia Cup tournaments in 2014 and 2015.",
       "source_url": "https://en.wikipedia.org/wiki/Abdul_Mumin"
     },
     {
@@ -98,7 +98,7 @@
     {
       "date": "2020-09-18",
       "kind": "debut",
-      "text": "Mumin made his official debut for Vitória de Guimarães in the Primeira Liga against Belenenses SAD.",
+      "text": "Mumin made his official debut for Vitória S.C. in the Primeira Liga against Belenenses SAD.",
       "source_url": "https://en.wikipedia.org/wiki/Abdul_Mumin"
     },
     {
@@ -110,7 +110,7 @@
     {
       "date": "2024-06-06",
       "kind": "debut",
-      "text": "Mumin made his debut for the Ghana national team in a World Cup qualifier against Mali.",
+      "text": "Mumin made his debut in a World Cup qualifier against Mali.",
       "source_url": "https://en.wikipedia.org/wiki/Abdul_Mumin"
     }
   ],
@@ -122,7 +122,7 @@
     "https://en.wikipedia.org/wiki/Abdul_Mumin"
   ],
   "review": {
-    "status": "checked",
+    "status": "approved",
     "flags": [
       "no_photo",
       "no_national_spell"
@@ -136,8 +136,10 @@
       },
       {
         "type": "fact",
-        "text": "He helped the Right to Dream U18 team win back-to-back Gothia Cup tournaments in 2014 and 2015.",
-        "quote": "The defender was an integral part of the RtD U18 team, helping them win back-to-back Gothia Cup tournaments in 2014 and in 2015."
+        "text": "He helped the RtD U18 team win back-to-back Gothia Cup tournaments in 2014 and 2015.",
+        "quote": "The defender was an integral part of the RtD U18 team, helping them win back-to-back Gothia Cup tournaments in 2014 and in 2015.",
+        "fixed_from": "He helped the Right to Dream U18 team win back-to-back Gothia Cup tournaments in 2014 and 2015.",
+        "fix_reason": "spot check (task 536): quote says 'RtD', does not expand it"
       },
       {
         "type": "fact",
@@ -164,8 +166,10 @@
       },
       {
         "type": "event",
-        "text": "Mumin made his official debut for Vitória de Guimarães in the Primeira Liga against Belenenses SAD.",
-        "quote": "Mumin got shirt number 6 and made his official debut for the club in the Primeira Liga on 18 September 2020 against Belenenses SAD, playing all 90 minutes."
+        "text": "Mumin made his official debut for Vitória S.C. in the Primeira Liga against Belenenses SAD.",
+        "quote": "Mumin got shirt number 6 and made his official debut for the club in the Primeira Liga on 18 September 2020 against Belenenses SAD, playing all 90 minutes.",
+        "fixed_from": "Mumin made his official debut for Vitória de Guimarães in the Primeira Liga against Belenenses SAD.",
+        "fix_reason": "spot check (task 536): quote says 'the club'; use the name as in the teams list/related quote, not 'Vitória de Guimarães'"
       },
       {
         "type": "event",
@@ -174,12 +178,15 @@
       },
       {
         "type": "event",
-        "text": "Mumin made his debut for the Ghana national team in a World Cup qualifier against Mali.",
-        "quote": "Mumin made his debut on 6 June 2024 in a World Cup qualifier against Mali at the Stade du 26 Mars."
+        "text": "Mumin made his debut in a World Cup qualifier against Mali.",
+        "quote": "Mumin made his debut on 6 June 2024 in a World Cup qualifier against Mali at the Stade du 26 Mars.",
+        "fixed_from": "Mumin made his debut for the Ghana national team in a World Cup qualifier against Mali.",
+        "fix_reason": "spot check (task 536): quote does not say Ghana national team"
       }
     ],
     "drafted_by": "qwen3.6-35b-a3b (agent7)",
-    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check",
+    "approved_by": "Opus spot check, task 536"
   },
   "team": "Ghana",
   "squad_number": 6

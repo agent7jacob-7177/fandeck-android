@@ -2,7 +2,7 @@
   "id": "Q16297591",
   "name": "Fabián Balbuena",
   "sport": "soccer",
-  "reviewed": false,
+  "reviewed": true,
   "description": "Paraguayan association football player",
   "birth_date": "1991-08-23",
   "birth_place": "Ciudad del Este",
@@ -119,7 +119,7 @@
     {
       "date": "2011",
       "kind": "milestone",
-      "text": "Balbuena became team captain as Cerro Porteño PF achieved promotion from División intermedia.",
+      "text": "Balbuena became a regular starter and team captain as the club achieved promotion from División intermedia.",
       "source_url": "https://en.wikipedia.org/wiki/Fabi%C3%A1n_Balbuena"
     },
     {
@@ -146,7 +146,7 @@
     "https://commons.wikimedia.org/wiki/File:Fabian_Balbuena_France_v_Paraguay_4_July_2026-016.jpg"
   ],
   "review": {
-    "status": "checked",
+    "status": "approved",
     "flags": [
       "record_claim",
       "club_not_in_teams"
@@ -175,8 +175,10 @@
       },
       {
         "type": "event",
-        "text": "Balbuena became team captain as Cerro Porteño PF achieved promotion from División intermedia.",
-        "quote": "Balbuena became a regular starter in 2011, being also team captain as the club achieved promotion from División intermedia."
+        "text": "Balbuena became a regular starter and team captain as the club achieved promotion from División intermedia.",
+        "quote": "Balbuena became a regular starter in 2011, being also team captain as the club achieved promotion from División intermedia.",
+        "fixed_from": "Balbuena became team captain as Cerro Porteño PF achieved promotion from División intermedia.",
+        "fix_reason": "spot check (task 536): quote says 'the club', not 'Cerro Porteño PF'; text also drops 'regular starter'"
       },
       {
         "type": "event",
@@ -203,7 +205,8 @@
       }
     ],
     "drafted_by": "qwen3.6-35b-a3b (agent7)",
-    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check",
+    "approved_by": "Opus spot check, task 536"
   },
   "team": "Paraguay",
   "squad_number": 5

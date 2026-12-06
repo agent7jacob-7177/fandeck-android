@@ -2,7 +2,7 @@
   "id": "Q108109586",
   "name": "Azzedine Ounahi",
   "sport": "soccer",
-  "reviewed": false,
+  "reviewed": true,
   "description": "Moroccan association football player",
   "birth_date": "2000-04-19",
   "birth_place": "Casablanca",
@@ -181,7 +181,7 @@
     {
       "date": "2022-01-10",
       "kind": "debut",
-      "text": "Ounahi made his professional debut for the Moroccan senior national team in a 1–0 victory against Ghana.",
+      "text": "Ounahi made his debut for Morocco in the 2021 African Cup of Nations in a 1–0 victory against Ghana.",
       "source_url": "https://en.wikipedia.org/wiki/Azzedine_Ounahi"
     }
   ],
@@ -196,7 +196,7 @@
     "https://commons.wikimedia.org/wiki/File:Azzedine_Ounahi_Brazil_V_Morocco_13_June_2026-159_(cropped).jpg"
   ],
   "review": {
-    "status": "checked",
+    "status": "approved",
     "flags": [],
     "evidence": [
       {
@@ -239,8 +239,10 @@
       },
       {
         "type": "event",
-        "text": "Ounahi made his professional debut for the Moroccan senior national team in a 1–0 victory against Ghana.",
-        "quote": "Ounahi made his professional debut for Morocco in the 2021 African Cup of Nations in a 1–0 victory against Ghana on 10 January 2022"
+        "text": "Ounahi made his debut for Morocco in the 2021 African Cup of Nations in a 1–0 victory against Ghana.",
+        "quote": "Ounahi made his professional debut for Morocco in the 2021 African Cup of Nations in a 1–0 victory against Ghana on 10 January 2022",
+        "fixed_from": "Ounahi made his professional debut for the Moroccan senior national team in a 1–0 victory against Ghana.",
+        "fix_reason": "spot check (task 536): quote does not say 'senior national team'"
       },
       {
         "type": "event",
@@ -256,7 +258,8 @@
       }
     ],
     "drafted_by": "qwen3.6-35b-a3b (agent07)",
-    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check",
+    "approved_by": "Opus spot check, task 536"
   },
   "team": "Morocco",
   "squad_number": 8

@@ -2,7 +2,7 @@
   "id": "Q299703",
   "name": "Gaël Kakuta",
   "sport": "soccer",
-  "reviewed": false,
+  "reviewed": true,
   "description": "French-Congolese footballer (born 1991)",
   "birth_date": "1991-06-21",
   "birth_place": "Lille",
@@ -322,11 +322,11 @@
       "source_url": "https://en.wikipedia.org/wiki/Ga%C3%ABl_Kakuta"
     },
     {
-      "text": "He switched his international allegiance from France to DR Congo in 2017.",
+      "text": "Kakuta switched to the DR Congo national team in 2017.",
       "source_url": "https://en.wikipedia.org/wiki/Ga%C3%ABl_Kakuta"
     },
     {
-      "text": "He retired from professional football on 4 July 2026.",
+      "text": "He retired on 4 July 2026, following the 2026 FIFA World Cup.",
       "source_url": "https://en.wikipedia.org/wiki/Ga%C3%ABl_Kakuta"
     }
   ],
@@ -347,7 +347,7 @@
     "https://commons.wikimedia.org/wiki/File:Entra%C3%AEnement_du_RC_Lens_-_15_juillet_2020_24.jpg"
   ],
   "review": {
-    "status": "checked",
+    "status": "approved",
     "flags": [
       "record_claim",
       "position_differs_from_list",
@@ -367,8 +367,10 @@
       },
       {
         "type": "fact",
-        "text": "He switched his international allegiance from France to DR Congo in 2017.",
-        "quote": "Kakuta switched to the DR Congo national team in 2017, and made his debut in a friendly 2–1 loss against Kenya, wherein he scored the only goal for DR Congo."
+        "text": "Kakuta switched to the DR Congo national team in 2017.",
+        "quote": "Kakuta switched to the DR Congo national team in 2017, and made his debut in a friendly 2–1 loss against Kenya, wherein he scored the only goal for DR Congo.",
+        "fixed_from": "He switched his international allegiance from France to DR Congo in 2017.",
+        "fix_reason": "spot check (task 536): quote does not mention France"
       },
       {
         "type": "fact",
@@ -378,8 +380,10 @@
       },
       {
         "type": "fact",
-        "text": "He retired from professional football on 4 July 2026.",
-        "quote": "He retired on 4 July 2026, at age 35, following the 2026 FIFA World Cup."
+        "text": "He retired on 4 July 2026, following the 2026 FIFA World Cup.",
+        "quote": "He retired on 4 July 2026, at age 35, following the 2026 FIFA World Cup.",
+        "fixed_from": "He retired from professional football on 4 July 2026.",
+        "fix_reason": "spot check (task 536): quote says 'retired', not 'from professional football'"
       },
       {
         "type": "event",
@@ -415,7 +419,8 @@
       }
     ],
     "drafted_by": "qwen3.6-35b-a3b (agent7)",
-    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check",
+    "approved_by": "Opus spot check, task 536"
   },
   "team": "DR Congo",
   "squad_number": 11

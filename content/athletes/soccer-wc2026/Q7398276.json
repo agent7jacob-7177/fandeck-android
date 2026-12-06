@@ -2,7 +2,7 @@
   "id": "Q7398276",
   "name": "Saeid Ezzatollahi",
   "sport": "soccer",
-  "reviewed": false,
+  "reviewed": true,
   "description": "Iranian footballer",
   "birth_date": "1996-10-01",
   "birth_place": "Bandar-e Anzali",
@@ -161,14 +161,6 @@
   "awards": [],
   "facts": [
     {
-      "text": "He made his Iran Pro League debut in 2012 at the age of 16, becoming the youngest ever player in the league's history.",
-      "source_url": "https://en.wikipedia.org/wiki/Saeid_Ezatolahi"
-    },
-    {
-      "text": "Ezatollahi became the youngest goalscorer in the history of the Iran national football team at the age of 19 years and 42 days.",
-      "source_url": "https://en.wikipedia.org/wiki/Saeid_Ezatolahi"
-    },
-    {
       "text": "Ezatollahi was awarded the Iranian Young Player of the Year for the 2012–13 season.",
       "source_url": "https://en.wikipedia.org/wiki/Saeid_Ezatolahi"
     }
@@ -177,13 +169,13 @@
     {
       "date": "2012-10-26",
       "kind": "debut",
-      "text": "Ezatollahi made his debut against Rah Ahan as a substitute, becoming the youngest ever player in the history of the Iran Pro League.",
+      "text": "Ezatolahi made his debut against Rah Ahan as a substitute, becoming the youngest ever player in the history of the Iran Pro League.",
       "source_url": "https://en.wikipedia.org/wiki/Saeid_Ezatolahi"
     },
     {
       "date": "2015-06-11",
       "kind": "debut",
-      "text": "He made his senior debut for the Iran national team as a starter against Uzbekistan.",
+      "text": "Ezatolahi debuted as a starter against Uzbekistan in a 1–0 win.",
       "source_url": "https://en.wikipedia.org/wiki/Saeid_Ezatolahi"
     },
     {
@@ -195,7 +187,7 @@
     {
       "date": "2016-05-12",
       "kind": "debut",
-      "text": "Ezatollahi made his first team debut for Rostov in a victory against FC Dynamo Moscow.",
+      "text": "Ezatolahi made his first team debut for Rostov in a 3–1 victory against FC Dynamo Moscow.",
       "source_url": "https://en.wikipedia.org/wiki/Saeid_Ezatolahi"
     }
   ],
@@ -209,7 +201,7 @@
     "https://commons.wikimedia.org/wiki/File:Saeid_Ezatolahi_at_Iran_training_2018.jpg"
   ],
   "review": {
-    "status": "checked",
+    "status": "approved",
     "flags": [
       "record_claim",
       "name_differs"
@@ -225,12 +217,16 @@
       {
         "type": "fact",
         "text": "He made his Iran Pro League debut in 2012 at the age of 16, becoming the youngest ever player in the league's history.",
-        "quote": "making his first team debut in 2012 and being the Iran Pro League's youngest ever player at the age of 16"
+        "quote": "making his first team debut in 2012 and being the Iran Pro League's youngest ever player at the age of 16",
+        "rejected": true,
+        "reason": "spot check (task 536): same debut/youngest-player record as event 0"
       },
       {
         "type": "fact",
         "text": "Ezatollahi became the youngest goalscorer in the history of the Iran national football team at the age of 19 years and 42 days.",
-        "quote": "Ezatolahi became the youngest goalscorer in the history of the Iran national football team at the age of 19 years and 42 days"
+        "quote": "Ezatolahi became the youngest goalscorer in the history of the Iran national football team at the age of 19 years and 42 days",
+        "rejected": true,
+        "reason": "spot check (task 536): same record as event 2"
       },
       {
         "type": "fact",
@@ -245,13 +241,17 @@
       },
       {
         "type": "event",
-        "text": "Ezatollahi made his debut against Rah Ahan as a substitute, becoming the youngest ever player in the history of the Iran Pro League.",
-        "quote": "Ezatolahi made his debut against Rah Ahan on 26 October 2012 as a substitute just 25 days after his 16th birthday, making him the youngest ever player in the history of the Iran Pro League."
+        "text": "Ezatolahi made his debut against Rah Ahan as a substitute, becoming the youngest ever player in the history of the Iran Pro League.",
+        "quote": "Ezatolahi made his debut against Rah Ahan on 26 October 2012 as a substitute just 25 days after his 16th birthday, making him the youngest ever player in the history of the Iran Pro League.",
+        "fixed_from": "Ezatollahi made his debut against Rah Ahan as a substitute, becoming the youngest ever player in the history of the Iran Pro League.",
+        "fix_reason": "spot check (task 536): name spelled 'Ezatolahi' in quote"
       },
       {
         "type": "event",
-        "text": "He made his senior debut for the Iran national team as a starter against Uzbekistan.",
-        "quote": "He debuted as a starter against Uzbekistan on 11 June 2015 in a 1–0 win."
+        "text": "Ezatolahi debuted as a starter against Uzbekistan in a 1–0 win.",
+        "quote": "He debuted as a starter against Uzbekistan on 11 June 2015 in a 1–0 win.",
+        "fixed_from": "He made his senior debut for the Iran national team as a starter against Uzbekistan.",
+        "fix_reason": "spot check (task 536): quote says 'debuted', not senior debut for Iran national team"
       },
       {
         "type": "event",
@@ -260,8 +260,10 @@
       },
       {
         "type": "event",
-        "text": "Ezatollahi made his first team debut for Rostov in a victory against FC Dynamo Moscow.",
-        "quote": "Ezatolahi made his first team debut for Rostov on 12 May 2016 in a 3–1 victory against FC Dynamo Moscow."
+        "text": "Ezatolahi made his first team debut for Rostov in a 3–1 victory against FC Dynamo Moscow.",
+        "quote": "Ezatolahi made his first team debut for Rostov on 12 May 2016 in a 3–1 victory against FC Dynamo Moscow.",
+        "fixed_from": "Ezatollahi made his first team debut for Rostov in a victory against FC Dynamo Moscow.",
+        "fix_reason": "spot check (task 536): name spelled 'Ezatolahi' in quote"
       },
       {
         "type": "event",
@@ -272,7 +274,8 @@
       }
     ],
     "drafted_by": "qwen3.6-35b-a3b (agent7)",
-    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check",
+    "approved_by": "Opus spot check, task 536"
   },
   "team": "Iran",
   "squad_number": 6

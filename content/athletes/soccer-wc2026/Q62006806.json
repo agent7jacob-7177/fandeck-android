@@ -2,7 +2,7 @@
   "id": "Q62006806",
   "name": "Callan Elliot",
   "sport": "soccer",
-  "reviewed": false,
+  "reviewed": true,
   "description": "New Zealand association football player",
   "birth_date": "1999-07-07",
   "birth_place": "Dumfries",
@@ -37,7 +37,7 @@
   "awards": [],
   "facts": [
     {
-      "text": "Elliot made his senior debut for Tasman United on 15 January 2017.",
+      "text": "Elliot made his senior debut as a substitute against Auckland City on 15 January 2017.",
       "source_url": "https://en.wikipedia.org/wiki/Callan_Elliot"
     }
   ],
@@ -64,7 +64,7 @@
     "https://commons.wikimedia.org/wiki/File:Callan_Elliot.jpg"
   ],
   "review": {
-    "status": "checked",
+    "status": "approved",
     "flags": [
       "no_club_stats",
       "fewer_than_3_facts",
@@ -82,8 +82,10 @@
       },
       {
         "type": "fact",
-        "text": "Elliot made his senior debut for Tasman United on 15 January 2017.",
-        "quote": "making his senior debut as a substitute against New Zealand Football Championship leaders Auckland City on 15 January 2017"
+        "text": "Elliot made his senior debut as a substitute against Auckland City on 15 January 2017.",
+        "quote": "making his senior debut as a substitute against New Zealand Football Championship leaders Auckland City on 15 January 2017",
+        "fixed_from": "Elliot made his senior debut for Tasman United on 15 January 2017.",
+        "fix_reason": "spot check (task 536): quote does not name Tasman United"
       },
       {
         "type": "fact",
@@ -128,7 +130,8 @@
       }
     ],
     "drafted_by": "qwen3.6-35b-a3b (agent07)",
-    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check",
+    "approved_by": "Opus spot check, task 536"
   },
   "team": "New Zealand",
   "squad_number": 24

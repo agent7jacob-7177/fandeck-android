@@ -2,7 +2,7 @@
   "id": "Q62016194",
   "name": "Tajon Buchanan",
   "sport": "soccer",
-  "reviewed": false,
+  "reviewed": true,
   "description": "Canadian soccer player",
   "birth_date": "1999-02-08",
   "birth_place": "Brampton",
@@ -132,11 +132,7 @@
       "source_url": "https://en.wikipedia.org/wiki/Tajon_Buchanan"
     },
     {
-      "text": "Buchanan was the first Canadian to score a hat-trick in La Liga.",
-      "source_url": "https://en.wikipedia.org/wiki/Tajon_Buchanan"
-    },
-    {
-      "text": "Buchanan received a $7 million transfer fee from New England Revolution to Club Brugge.",
+      "text": "Club Brugge paid a $7 million transfer fee to New England Revolution for Buchanan.",
       "source_url": "https://en.wikipedia.org/wiki/Tajon_Buchanan"
     }
   ],
@@ -144,7 +140,7 @@
     {
       "date": "2025-08-24",
       "kind": "record",
-      "text": "Buchanan scored a hat-trick for Villarreal against Girona.",
+      "text": "Buchanan scored a hat-trick for Villarreal in a 5–0 home win over Girona, becoming the first Canadian to score a hat-trick in La Liga.",
       "source_url": "https://en.wikipedia.org/wiki/Tajon_Buchanan"
     },
     {
@@ -164,7 +160,7 @@
     "https://commons.wikimedia.org/wiki/File:Tajon_Buchanan_Canada_v_Qatar_18_June_2026-094.jpg"
   ],
   "review": {
-    "status": "checked",
+    "status": "approved",
     "flags": [
       "record_claim"
     ],
@@ -184,12 +180,16 @@
       {
         "type": "fact",
         "text": "Buchanan was the first Canadian to score a hat-trick in La Liga.",
-        "quote": "becoming the first Canadian to score a hat-trick in La Liga"
+        "quote": "becoming the first Canadian to score a hat-trick in La Liga",
+        "rejected": true,
+        "reason": "spot check (task 536): same as event 0 (dated); merged there"
       },
       {
         "type": "fact",
-        "text": "Buchanan received a $7 million transfer fee from New England Revolution to Club Brugge.",
-        "quote": "The $7 million transfer fee (with a 10% sell-on clause) paid by Club Brugge was a club-record received by the Revolution for one of their players."
+        "text": "Club Brugge paid a $7 million transfer fee to New England Revolution for Buchanan.",
+        "quote": "The $7 million transfer fee (with a 10% sell-on clause) paid by Club Brugge was a club-record received by the Revolution for one of their players.",
+        "fixed_from": "Buchanan received a $7 million transfer fee from New England Revolution to Club Brugge.",
+        "fix_reason": "spot check (task 536): Buchanan did not receive the fee; Club Brugge paid it to the Revolution; club-record part undated"
       },
       {
         "type": "fact",
@@ -218,8 +218,10 @@
       },
       {
         "type": "event",
-        "text": "Buchanan scored a hat-trick for Villarreal against Girona.",
-        "quote": "On August 24, 2025, Buchanan scored a hat-trick in a 5–0 home win over Girona, becoming the first Canadian to score a hat-trick in La Liga"
+        "text": "Buchanan scored a hat-trick for Villarreal in a 5–0 home win over Girona, becoming the first Canadian to score a hat-trick in La Liga.",
+        "quote": "On August 24, 2025, Buchanan scored a hat-trick in a 5–0 home win over Girona, becoming the first Canadian to score a hat-trick in La Liga",
+        "fixed_from": "Buchanan scored a hat-trick for Villarreal against Girona.",
+        "fix_reason": "spot check (task 536): add the record from the quote (from dropped fact 1); kind fits record"
       },
       {
         "type": "event",
@@ -228,7 +230,8 @@
       }
     ],
     "drafted_by": "qwen3.6-35b-a3b (agent7)",
-    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check",
+    "approved_by": "Opus spot check, task 536"
   },
   "team": "Canada",
   "squad_number": 17

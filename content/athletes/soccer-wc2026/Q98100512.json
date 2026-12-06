@@ -2,7 +2,7 @@
   "id": "Q98100512",
   "name": "Senne Lammens",
   "sport": "soccer",
-  "reviewed": false,
+  "reviewed": true,
   "description": "Belgian association football player (born 2002)",
   "birth_date": "2002-07-07",
   "birth_place": "Aaigem",
@@ -67,10 +67,6 @@
   "awards": [],
   "facts": [
     {
-      "text": "Lammens played 28 times for Belgium at youth international level.",
-      "source_url": "https://en.wikipedia.org/wiki/Senne_Lammens"
-    },
-    {
       "text": "Lammens was named the 2025–26 Premier League Transfer of the Season.",
       "source_url": "https://en.wikipedia.org/wiki/Senne_Lammens"
     }
@@ -78,13 +74,13 @@
   "events": [
     {
       "date": "2018-10-03",
-      "kind": "debut",
+      "kind": "other",
       "text": "Lammens was included in the first-team matchday squad for the UEFA Champions League group match against Atlético Madrid.",
       "source_url": "https://en.wikipedia.org/wiki/Senne_Lammens"
     },
     {
       "date": "2021-07-17",
-      "kind": "debut",
+      "kind": "other",
       "text": "Lammens started for the senior club in the Belgian Super Cup against Genk.",
       "source_url": "https://en.wikipedia.org/wiki/Senne_Lammens"
     },
@@ -106,7 +102,7 @@
     "https://commons.wikimedia.org/wiki/File:Senne_Lammens_USMNT_v_Belgium_Mar_28_2026-98_(cropped).jpg"
   ],
   "review": {
-    "status": "checked",
+    "status": "approved",
     "flags": [
       "no_club_stats",
       "fewer_than_3_facts"
@@ -122,7 +118,9 @@
       {
         "type": "fact",
         "text": "Lammens played 28 times for Belgium at youth international level.",
-        "quote": "Lammens played 28 times for Belgium at youth international level."
+        "quote": "Lammens played 28 times for Belgium at youth international level.",
+        "rejected": true,
+        "reason": "spot check (task 536): 28 youth caps is an undated total"
       },
       {
         "type": "fact",
@@ -138,12 +136,16 @@
       {
         "type": "event",
         "text": "Lammens was included in the first-team matchday squad for the UEFA Champions League group match against Atlético Madrid.",
-        "quote": "On 3 October 2018, he was included in the first-team matchday squad for the UEFA Champions League group match away against Atlético Madrid"
+        "quote": "On 3 October 2018, he was included in the first-team matchday squad for the UEFA Champions League group match away against Atlético Madrid",
+        "fixed_from": "Lammens was included in the first-team matchday squad for the UEFA Champions League group match against Atlético Madrid.",
+        "fix_reason": "spot check (task 536): being in a matchday squad is not a debut"
       },
       {
         "type": "event",
         "text": "Lammens started for the senior club in the Belgian Super Cup against Genk.",
-        "quote": "Lammens started for the senior club in the Belgian Super Cup on 17 July 2021, a 3–2 victory against Genk."
+        "quote": "Lammens started for the senior club in the Belgian Super Cup on 17 July 2021, a 3–2 victory against Genk.",
+        "fixed_from": "Lammens started for the senior club in the Belgian Super Cup against Genk.",
+        "fix_reason": "spot check (task 536): quote does not call this a debut"
       },
       {
         "type": "event",
@@ -165,7 +167,8 @@
       }
     ],
     "drafted_by": "qwen3.6-35b-a3b (agent7)",
-    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check",
+    "approved_by": "Opus spot check, task 536"
   },
   "team": "Belgium",
   "squad_number": 12

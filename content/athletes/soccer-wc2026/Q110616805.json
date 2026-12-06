@@ -2,7 +2,7 @@
   "id": "Q110616805",
   "name": "Diego Moreira",
   "sport": "soccer",
-  "reviewed": false,
+  "reviewed": true,
   "description": "Belgian association football player (born 2004)",
   "birth_date": "2004-08-06",
   "birth_place": "Liège",
@@ -76,7 +76,7 @@
     "https://commons.wikimedia.org/wiki/File:Moreira2_asse_rcsa_2425.jpg"
   ],
   "review": {
-    "status": "checked",
+    "status": "approved",
     "flags": [
       "no_club_stats",
       "fewer_than_3_facts",
@@ -141,7 +141,8 @@
       }
     ],
     "drafted_by": "qwen3.6-35b-a3b (agent07)",
-    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check",
+    "approved_by": "Opus spot check, task 536"
   },
   "team": "Belgium",
   "squad_number": 19

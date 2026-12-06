@@ -2,7 +2,7 @@
   "id": "Q2762113",
   "name": "Ehsan Hajsafi",
   "sport": "soccer",
-  "reviewed": false,
+  "reviewed": true,
   "description": "Iranian footballer",
   "birth_date": "1990-02-25",
   "birth_place": "Kashan",
@@ -207,12 +207,6 @@
   ],
   "events": [
     {
-      "date": "2000",
-      "kind": "debut",
-      "text": "Hajsafi started his career at Zob Ahan.",
-      "source_url": "https://en.wikipedia.org/wiki/Ehsan_Hajsafi"
-    },
-    {
       "date": "2009",
       "kind": "milestone",
       "text": "Hajsafi was selected by Goal.com as the most promising player in Asian football.",
@@ -226,8 +220,8 @@
     },
     {
       "date": "2023-05-14",
-      "kind": "record",
-      "text": "Hajsafi assisted Zuber in a match that confirmed AEK won the championship.",
+      "kind": "milestone",
+      "text": "Hajsafi assisted Zuber in AEK's 4–0 win over Volos, the match which confirmed AEK won the championship.",
       "source_url": "https://en.wikipedia.org/wiki/Ehsan_Hajsafi"
     }
   ],
@@ -241,7 +235,7 @@
     "https://commons.wikimedia.org/wiki/File:Ehsan_Hajsafi_2018.jpg"
   ],
   "review": {
-    "status": "checked",
+    "status": "approved",
     "flags": [
       "fewer_than_3_facts",
       "record_claim"
@@ -279,7 +273,9 @@
       {
         "type": "event",
         "text": "Hajsafi started his career at Zob Ahan.",
-        "quote": "Hajsafi started his career in Zob Ahan in 2000"
+        "quote": "Hajsafi started his career in Zob Ahan in 2000",
+        "rejected": true,
+        "reason": "spot check (task 536): repeats fact 0"
       },
       {
         "type": "event",
@@ -299,12 +295,15 @@
       },
       {
         "type": "event",
-        "text": "Hajsafi assisted Zuber in a match that confirmed AEK won the championship.",
-        "quote": "On 14 May 2023, Hajsafi assisted Zuber in AEK's 4–0 win over Volos, the match which confirmed AEK won the championship."
+        "text": "Hajsafi assisted Zuber in AEK's 4–0 win over Volos, the match which confirmed AEK won the championship.",
+        "quote": "On 14 May 2023, Hajsafi assisted Zuber in AEK's 4–0 win over Volos, the match which confirmed AEK won the championship.",
+        "fixed_from": "Hajsafi assisted Zuber in a match that confirmed AEK won the championship.",
+        "fix_reason": "spot check (task 536): an assist in a title-clinching match is not a record"
       }
     ],
     "drafted_by": "qwen3.6-35b-a3b (agent07)",
-    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check",
+    "approved_by": "Opus spot check, task 536"
   },
   "team": "Iran",
   "squad_number": 3

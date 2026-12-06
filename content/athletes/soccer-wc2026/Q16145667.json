@@ -2,7 +2,7 @@
   "id": "Q16145667",
   "name": "Miguel Almirón",
   "sport": "soccer",
-  "reviewed": false,
+  "reviewed": true,
   "description": "Paraguayan association football player (born 1994)",
   "birth_date": "1994-02-10",
   "birth_place": "Asunción",
@@ -124,7 +124,7 @@
   "awards": [],
   "facts": [
     {
-      "text": "Almirón signed for Newcastle United for a fee believed to be around £21 million, which was a club record at the time.",
+      "text": "Almirón signed for Newcastle United for £21 million, a club record at the time.",
       "source_url": "https://en.wikipedia.org/wiki/Miguel_Almir%C3%B3n"
     },
     {
@@ -143,7 +143,7 @@
     "https://commons.wikimedia.org/wiki/File:Miguel_Almiron_France_v_Paraguay_4_July_2026-025.jpg"
   ],
   "review": {
-    "status": "checked",
+    "status": "approved",
     "flags": [
       "fewer_than_3_facts",
       "record_claim"
@@ -158,8 +158,10 @@
       },
       {
         "type": "fact",
-        "text": "Almirón signed for Newcastle United for a fee believed to be around £21 million, which was a club record at the time.",
-        "quote": "Almirón signed for Premier League side Newcastle United for £21 million, a club record and the highest fee for an MLS player."
+        "text": "Almirón signed for Newcastle United for £21 million, a club record at the time.",
+        "quote": "Almirón signed for Premier League side Newcastle United for £21 million, a club record and the highest fee for an MLS player.",
+        "fixed_from": "Almirón signed for Newcastle United for a fee believed to be around £21 million, which was a club record at the time.",
+        "fix_reason": "spot check (task 536): quote gives £21 million flatly, not 'believed to be around'"
       },
       {
         "type": "fact",
@@ -204,7 +206,8 @@
       }
     ],
     "drafted_by": "qwen3.6-35b-a3b (agent07)",
-    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check",
+    "approved_by": "Opus spot check, task 536"
   },
   "team": "Paraguay",
   "squad_number": 10

@@ -2,7 +2,7 @@
   "id": "Q90916422",
   "name": "Ibrahim Adel",
   "sport": "soccer",
-  "reviewed": false,
+  "reviewed": true,
   "description": "Egyptian association football player",
   "birth_date": "2001-04-23",
   "birth_place": "Port Said",
@@ -70,10 +70,6 @@
     {
       "text": "Adel became the only Egyptian player under 23 to appear at two Olympic Games.",
       "source_url": "https://en.wikipedia.org/wiki/Ibrahim_Adel"
-    },
-    {
-      "text": "He scored twice for the senior team, including a long-range effort against Mauritania.",
-      "source_url": "https://en.wikipedia.org/wiki/Ibrahim_Adel"
     }
   ],
   "events": [
@@ -93,7 +89,7 @@
     "https://commons.wikimedia.org/wiki/File:Ibrahim_Adel_Argentina_v_Egypt_7_July_2026-019.jpg"
   ],
   "review": {
-    "status": "checked",
+    "status": "approved",
     "flags": [
       "no_club_stats",
       "record_claim",
@@ -120,7 +116,9 @@
       {
         "type": "fact",
         "text": "He scored twice for the senior team, including a long-range effort against Mauritania.",
-        "quote": "Ibrahim Adel played for the senior team scoring twice, including a long-range effort against Mauritania"
+        "quote": "Ibrahim Adel played for the senior team scoring twice, including a long-range effort against Mauritania",
+        "rejected": true,
+        "reason": "spot check (task 536): scored twice for the senior team: undated running total"
       },
       {
         "type": "event",
@@ -153,7 +151,8 @@
       }
     ],
     "drafted_by": "qwen3.6-35b-a3b (agent7)",
-    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check",
+    "approved_by": "Opus spot check, task 536"
   },
   "team": "Egypt",
   "squad_number": 20

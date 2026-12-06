@@ -2,7 +2,7 @@
   "id": "Q124273321",
   "name": "Ahmed Maknzi",
   "sport": "soccer",
-  "reviewed": false,
+  "reviewed": true,
   "description": "Iraqi footballer",
   "birth_date": "2001-09-24",
   "birth_place": "Baghdad",
@@ -25,13 +25,13 @@
     {
       "date": "2023-06",
       "kind": "other",
-      "text": "Called up to the Iraq U-23 national team for the 2023 WAFF U-23 Championship.",
+      "text": "Maknzi was called up to the Iraq U-23 national team for the 2023 WAFF U-23 Championship.",
       "source_url": "https://en.wikipedia.org/wiki/Ahmed_Maknzi"
     },
     {
       "date": "2026-05-19",
       "kind": "other",
-      "text": "Named in Iraq's 34-man preliminary squad for the 2026 FIFA World Cup.",
+      "text": "Maknzi was named in Iraq's 34-man preliminary squad for the 2026 FIFA World Cup.",
       "source_url": "https://en.wikipedia.org/wiki/Ahmed_Maknzi"
     }
   ],
@@ -43,7 +43,7 @@
     "https://en.wikipedia.org/wiki/Ahmed_Maknzi"
   ],
   "review": {
-    "status": "checked",
+    "status": "approved",
     "flags": [
       "no_photo",
       "no_teams",
@@ -92,13 +92,17 @@
       },
       {
         "type": "event",
-        "text": "Called up to the Iraq U-23 national team for the 2023 WAFF U-23 Championship.",
-        "quote": "In June 2023, Maknzi was called up to the Iraq U-23 national team for the 2023 WAFF U-23 Championship"
+        "text": "Maknzi was called up to the Iraq U-23 national team for the 2023 WAFF U-23 Championship.",
+        "quote": "In June 2023, Maknzi was called up to the Iraq U-23 national team for the 2023 WAFF U-23 Championship",
+        "fixed_from": "Called up to the Iraq U-23 national team for the 2023 WAFF U-23 Championship.",
+        "fix_reason": "spot check (task 536): missing subject"
       },
       {
         "type": "event",
-        "text": "Named in Iraq's 34-man preliminary squad for the 2026 FIFA World Cup.",
-        "quote": "On 19 May 2026, Maknzi was named in Iraq's 34-man preliminary squad for the 2026 FIFA World Cup."
+        "text": "Maknzi was named in Iraq's 34-man preliminary squad for the 2026 FIFA World Cup.",
+        "quote": "On 19 May 2026, Maknzi was named in Iraq's 34-man preliminary squad for the 2026 FIFA World Cup.",
+        "fixed_from": "Named in Iraq's 34-man preliminary squad for the 2026 FIFA World Cup.",
+        "fix_reason": "spot check (task 536): missing subject"
       },
       {
         "type": "event",
@@ -108,7 +112,8 @@
       }
     ],
     "drafted_by": "qwen3.6-35b-a3b (agent7)",
-    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check",
+    "approved_by": "Opus spot check, task 536"
   },
   "team": "Iraq",
   "squad_number": 15

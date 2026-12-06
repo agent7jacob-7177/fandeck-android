@@ -2,7 +2,7 @@
   "id": "Q20994118",
   "name": "Rodri",
   "sport": "soccer",
-  "reviewed": false,
+  "reviewed": true,
   "description": "Spanish association football player (born 1996)",
   "birth_date": "1996-06-22",
   "birth_place": "Madrid",
@@ -168,10 +168,6 @@
   ],
   "facts": [
     {
-      "text": "Rodri is one of eleven players to have won the FIFA World Cup, UEFA Champions League, and Ballon d'Or in their career.",
-      "source_url": "https://en.wikipedia.org/wiki/Rodri"
-    },
-    {
       "text": "Rodri scored the only goal in the 2023 UEFA Champions League final against Inter Milan.",
       "source_url": "https://en.wikipedia.org/wiki/Rodri"
     },
@@ -213,7 +209,7 @@
     "https://commons.wikimedia.org/wiki/File:Rodri_France_v_Spain_7.24.26-096.jpg"
   ],
   "review": {
-    "status": "checked",
+    "status": "approved",
     "flags": [
       "record_claim"
     ],
@@ -221,7 +217,9 @@
       {
         "type": "fact",
         "text": "Rodri is one of eleven players to have won the FIFA World Cup, UEFA Champions League, and Ballon d'Or in their career.",
-        "quote": "He is one of eleven players to have won the FIFA World Cup, UEFA Champions League, and Ballon d'Or in their career."
+        "quote": "He is one of eleven players to have won the FIFA World Cup, UEFA Champions League, and Ballon d'Or in their career.",
+        "rejected": true,
+        "reason": "spot check (task 536): 'is one of eleven players' is an undated standing"
       },
       {
         "type": "fact",
@@ -267,7 +265,8 @@
       }
     ],
     "drafted_by": "qwen3.6-35b-a3b (agent7)",
-    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check",
+    "approved_by": "Opus spot check, task 536"
   },
   "team": "Spain",
   "squad_number": 16

@@ -2,7 +2,7 @@
   "id": "Q45935415",
   "name": "Mohanad Ali",
   "sport": "soccer",
-  "reviewed": false,
+  "reviewed": true,
   "description": "Iraqi association football player",
   "birth_date": "2000-06-20",
   "birth_place": "Baghdad",
@@ -44,12 +44,7 @@
     }
   ],
   "awards": [],
-  "facts": [
-    {
-      "text": "He became the youngest player in Iraqi Premier League history at 13 years and 279 days old.",
-      "source_url": "https://en.wikipedia.org/wiki/Mohanad_Ali"
-    }
-  ],
+  "facts": [],
   "events": [
     {
       "date": "2013-09-24",
@@ -87,7 +82,7 @@
     "https://commons.wikimedia.org/wiki/File:Mohanad_Ali.jpg"
   ],
   "review": {
-    "status": "checked",
+    "status": "approved",
     "flags": [
       "no_club_stats",
       "fewer_than_3_facts",
@@ -106,7 +101,9 @@
       {
         "type": "fact",
         "text": "He became the youngest player in Iraqi Premier League history at 13 years and 279 days old.",
-        "quote": "He became the youngest player in Iraqi Premier League history at 13 years and 279 days old"
+        "quote": "He became the youngest player in Iraqi Premier League history at 13 years and 279 days old",
+        "rejected": true,
+        "reason": "spot check (task 536): league youngest-player record with no date"
       },
       {
         "type": "fact",
@@ -154,7 +151,8 @@
       }
     ],
     "drafted_by": "qwen3.6-35b-a3b (agent07)",
-    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check",
+    "approved_by": "Opus spot check, task 536"
   },
   "team": "Iraq",
   "squad_number": 10

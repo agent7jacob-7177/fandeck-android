@@ -2,7 +2,7 @@
   "id": "Q11571",
   "name": "Cristiano Ronaldo",
   "sport": "soccer",
-  "reviewed": false,
+  "reviewed": true,
   "description": "Portuguese association football player (born 1985)",
   "birth_date": "1985-02-05",
   "birth_place": "Hospital Dr. Nélio Mendonça",
@@ -395,20 +395,7 @@
       "year": "2010"
     }
   ],
-  "facts": [
-    {
-      "text": "Ronaldo holds the record for the most international appearances by a male player with 234 caps.",
-      "source_url": "https://en.wikipedia.org/wiki/Cristiano_Ronaldo"
-    },
-    {
-      "text": "He is the only player to have scored 100 goals with four different clubs.",
-      "source_url": "https://en.wikipedia.org/wiki/Cristiano_Ronaldo"
-    },
-    {
-      "text": "Ronaldo won five UEFA Champions League titles during his career.",
-      "source_url": "https://en.wikipedia.org/wiki/Cristiano_Ronaldo"
-    }
-  ],
+  "facts": [],
   "events": [
     {
       "date": "2002-08-14",
@@ -443,7 +430,7 @@
     "https://commons.wikimedia.org/wiki/File:Cristiano_Ronaldo_Croatia_v_Portugal_2_July_2026-075_(cropped).jpg"
   ],
   "review": {
-    "status": "checked",
+    "status": "approved",
     "flags": [
       "record_claim"
     ],
@@ -458,17 +445,23 @@
       {
         "type": "fact",
         "text": "Ronaldo holds the record for the most international appearances by a male player with 234 caps.",
-        "quote": "Ronaldo holds the records for most international appearances (234), most men's international goals (146), and most international victories (141)."
+        "quote": "Ronaldo holds the records for most international appearances (234), most men's international goals (146), and most international victories (141).",
+        "rejected": true,
+        "reason": "spot check (task 536): 'holds the record' for caps: no date in quote"
       },
       {
         "type": "fact",
         "text": "He is the only player to have scored 100 goals with four different clubs.",
-        "quote": "He is the only player to have scored 100 goals with four different clubs and to finish as the top scorer in four different domestic leagues."
+        "quote": "He is the only player to have scored 100 goals with four different clubs and to finish as the top scorer in four different domestic leagues.",
+        "rejected": true,
+        "reason": "spot check (task 536): 'is the only player' with 100 goals for four clubs: no date in quote"
       },
       {
         "type": "fact",
         "text": "Ronaldo won five UEFA Champions League titles during his career.",
-        "quote": "His 35 trophies include five UEFA Champions Leagues, two UEFA Nations Leagues and the UEFA European Championship."
+        "quote": "His 35 trophies include five UEFA Champions Leagues, two UEFA Nations Leagues and the UEFA European Championship.",
+        "rejected": true,
+        "reason": "spot check (task 536): trophy total from undated running list"
       },
       {
         "type": "fact",
@@ -507,7 +500,8 @@
       }
     ],
     "drafted_by": "qwen3.6-35b-a3b (agent07)",
-    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check",
+    "approved_by": "Opus spot check, task 536"
   },
   "team": "Portugal",
   "squad_number": 7

@@ -2,7 +2,7 @@
   "id": "Q18670270",
   "name": "Konrad Laimer",
   "sport": "soccer",
-  "reviewed": false,
+  "reviewed": true,
   "description": "Austrian footballer (born 1997)",
   "birth_date": "1997-05-27",
   "birth_place": "Salzburg",
@@ -129,7 +129,7 @@
       "source_url": "https://en.wikipedia.org/wiki/Konrad_Laimer"
     },
     {
-      "text": "Laimer won the Austrian Bundesliga three times with Red Bull Salzburg in the 2014–15, 2015–16, and 2016–17 seasons.",
+      "text": "Laimer won the Austrian Bundesliga in the 2014–15, 2015–16 and 2016–17 seasons.",
       "source_url": "https://en.wikipedia.org/wiki/Konrad_Laimer"
     },
     {
@@ -147,7 +147,7 @@
     {
       "date": "2019-06-07",
       "kind": "debut",
-      "text": "Laimer made his senior debut for the Austrian national team as a starter against Slovenia.",
+      "text": "Laimer made his debut for Austria as a starter in a UEFA Euro 2020 qualifier against Slovenia.",
       "source_url": "https://en.wikipedia.org/wiki/Konrad_Laimer"
     },
     {
@@ -167,7 +167,7 @@
     "https://commons.wikimedia.org/wiki/File:2022-07-21_Fu%C3%9Fball,_M%C3%A4nner,Freundschaftsspiel,_RB_Leipzig_-_FC_Liverpool_1DX_2137_by_Stepro_(cropped).jpg"
   ],
   "review": {
-    "status": "checked",
+    "status": "approved",
     "flags": [],
     "evidence": [
       {
@@ -184,8 +184,10 @@
       },
       {
         "type": "fact",
-        "text": "Laimer won the Austrian Bundesliga three times with Red Bull Salzburg in the 2014–15, 2015–16, and 2016–17 seasons.",
-        "quote": "Austrian Bundesliga: 2014–15, 2015–16, 2016–17"
+        "text": "Laimer won the Austrian Bundesliga in the 2014–15, 2015–16 and 2016–17 seasons.",
+        "quote": "Austrian Bundesliga: 2014–15, 2015–16, 2016–17",
+        "fixed_from": "Laimer won the Austrian Bundesliga three times with Red Bull Salzburg in the 2014–15, 2015–16, and 2016–17 seasons.",
+        "fix_reason": "spot check (task 536): honours line does not name Red Bull Salzburg"
       },
       {
         "type": "fact",
@@ -206,8 +208,10 @@
       },
       {
         "type": "event",
-        "text": "Laimer made his senior debut for the Austrian national team as a starter against Slovenia.",
-        "quote": "Nearly two years later on 7 June 2019, he debuted as a starter in a UEFA Euro 2020 qualifying against Slovenia."
+        "text": "Laimer made his debut for Austria as a starter in a UEFA Euro 2020 qualifier against Slovenia.",
+        "quote": "Nearly two years later on 7 June 2019, he debuted as a starter in a UEFA Euro 2020 qualifying against Slovenia.",
+        "fixed_from": "Laimer made his senior debut for the Austrian national team as a starter against Slovenia.",
+        "fix_reason": "spot check (task 536): 'senior' not in quote"
       },
       {
         "type": "event",
@@ -223,7 +227,8 @@
       }
     ],
     "drafted_by": "qwen3.6-35b-a3b (agent07)",
-    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check",
+    "approved_by": "Opus spot check, task 536"
   },
   "team": "Austria",
   "squad_number": 20

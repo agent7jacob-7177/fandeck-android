@@ -2,7 +2,7 @@
   "id": "Q62006245",
   "name": "Jiovany Ramos",
   "sport": "soccer",
-  "reviewed": false,
+  "reviewed": true,
   "description": "Panamanian footballer",
   "birth_date": "1997-01-26",
   "birth_place": "Panama City",
@@ -36,7 +36,7 @@
   "awards": [],
   "facts": [
     {
-      "text": "Ramos was a runner-up in the 2024–25 CONCACAF Nations League with Panama.",
+      "text": "Ramos was a runner-up in the 2024–25 CONCACAF Nations League.",
       "source_url": "https://en.wikipedia.org/wiki/Jiovany_Ramos"
     }
   ],
@@ -57,7 +57,7 @@
     "https://commons.wikimedia.org/wiki/File:Jiovany_Ramos_England_v_Panama_27_June_26-017.jpg"
   ],
   "review": {
-    "status": "checked",
+    "status": "approved",
     "flags": [
       "no_club_stats",
       "fewer_than_3_facts",
@@ -80,8 +80,10 @@
       },
       {
         "type": "fact",
-        "text": "Ramos was a runner-up in the 2024–25 CONCACAF Nations League with Panama.",
-        "quote": "CONCACAF Nations League runner-up: 2024–25"
+        "text": "Ramos was a runner-up in the 2024–25 CONCACAF Nations League.",
+        "quote": "CONCACAF Nations League runner-up: 2024–25",
+        "fixed_from": "Ramos was a runner-up in the 2024–25 CONCACAF Nations League with Panama.",
+        "fix_reason": "spot check (task 536): honours list does not say 'with Panama'"
       },
       {
         "type": "event",
@@ -90,7 +92,8 @@
       }
     ],
     "drafted_by": "qwen3.6-35b-a3b (agent7)",
-    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check",
+    "approved_by": "Opus spot check, task 536"
   },
   "team": "Panama",
   "squad_number": 13

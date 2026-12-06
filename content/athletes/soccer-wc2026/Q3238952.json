@@ -2,7 +2,7 @@
   "id": "Q3238952",
   "name": "John Souttar",
   "sport": "soccer",
-  "reviewed": false,
+  "reviewed": true,
   "description": "Scottish association football player",
   "birth_date": "1996-09-25",
   "birth_place": "Aberdeen",
@@ -82,15 +82,11 @@
   "awards": [],
   "facts": [
     {
-      "text": "Souttar became the youngest player to appear for Dundee United's first team at the age of 16.",
-      "source_url": "https://en.wikipedia.org/wiki/John_Souttar"
-    },
-    {
       "text": "Souttar signed for Heart of Midlothian on 1 February 2016.",
       "source_url": "https://en.wikipedia.org/wiki/John_Souttar"
     },
     {
-      "text": "Souttar scored his first goal for Rangers on 13 May 2023 against Celtic.",
+      "text": "Souttar scored his first goal for the club on 13 May 2023, in a 3–0 Old Firm derby win against Celtic.",
       "source_url": "https://en.wikipedia.org/wiki/John_Souttar"
     },
     {
@@ -121,7 +117,7 @@
     "https://commons.wikimedia.org/wiki/File:John_Souttar_Scotland_v_Bolivia_6_June_2026-163_(cropped).jpg"
   ],
   "review": {
-    "status": "checked",
+    "status": "approved",
     "flags": [
       "record_claim",
       "club_not_in_teams",
@@ -137,7 +133,9 @@
       {
         "type": "fact",
         "text": "Souttar became the youngest player to appear for Dundee United's first team at the age of 16.",
-        "quote": "Aged 16 years and 99 days, he became the youngest ever player to play for Dundee United."
+        "quote": "Aged 16 years and 99 days, he became the youngest ever player to play for Dundee United.",
+        "rejected": true,
+        "reason": "spot check (task 536): youngest-ever Dundee United player: record with no date in quote"
       },
       {
         "type": "fact",
@@ -146,8 +144,10 @@
       },
       {
         "type": "fact",
-        "text": "Souttar scored his first goal for Rangers on 13 May 2023 against Celtic.",
-        "quote": "He scored his first goal for the club on 13 May 2023, in a 3–0 Old Firm derby win against Celtic."
+        "text": "Souttar scored his first goal for the club on 13 May 2023, in a 3–0 Old Firm derby win against Celtic.",
+        "quote": "He scored his first goal for the club on 13 May 2023, in a 3–0 Old Firm derby win against Celtic.",
+        "fixed_from": "Souttar scored his first goal for Rangers on 13 May 2023 against Celtic.",
+        "fix_reason": "spot check (task 536): quote says 'the club'; Rangers is not in the card's teams list"
       },
       {
         "type": "fact",
@@ -184,7 +184,8 @@
       }
     ],
     "drafted_by": "qwen3.6-35b-a3b (agent7)",
-    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check",
+    "approved_by": "Opus spot check, task 536"
   },
   "team": "Scotland",
   "squad_number": 15

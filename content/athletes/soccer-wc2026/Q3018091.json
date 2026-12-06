@@ -2,7 +2,7 @@
   "id": "Q3018091",
   "name": "Vozinha",
   "sport": "soccer",
-  "reviewed": false,
+  "reviewed": true,
   "description": "Cape Verdean association football player (born 1986)",
   "birth_date": "1986-06-03",
   "birth_place": "Mindelo",
@@ -143,12 +143,7 @@
     }
   ],
   "awards": [],
-  "facts": [
-    {
-      "text": "He is the second-highest caps earner in the history of the Cape Verde national team.",
-      "source_url": "https://en.wikipedia.org/wiki/Vozinha"
-    }
-  ],
+  "facts": [],
   "events": [
     {
       "date": "2012-09",
@@ -179,7 +174,7 @@
     "https://commons.wikimedia.org/wiki/File:Vozinha_Fifa_World_Cup_2026_Saudia_Arabia_vs_Cabo_Verde_(cropped).jpg"
   ],
   "review": {
-    "status": "checked",
+    "status": "approved",
     "flags": [
       "fewer_than_3_facts",
       "record_claim"
@@ -195,7 +190,9 @@
       {
         "type": "fact",
         "text": "He is the second-highest caps earner in the history of the Cape Verde national team.",
-        "quote": "A full international since 2012, and the second-highest caps earner in the history of the Cape Verde national team"
+        "quote": "A full international since 2012, and the second-highest caps earner in the history of the Cape Verde national team",
+        "rejected": true,
+        "reason": "spot check (task 536): second-highest caps earner, no date"
       },
       {
         "type": "fact",
@@ -244,7 +241,8 @@
       }
     ],
     "drafted_by": "qwen3.6-35b-a3b (agent07)",
-    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check",
+    "approved_by": "Opus spot check, task 536"
   },
   "team": "Cape Verde",
   "squad_number": 1

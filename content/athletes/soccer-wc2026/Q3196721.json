@@ -2,7 +2,7 @@
   "id": "Q3196721",
   "name": "Chancel Mbemba",
   "sport": "soccer",
-  "reviewed": false,
+  "reviewed": true,
   "description": "Congolese association football player",
   "birth_date": "1994-08-08",
   "birth_place": "Kisangani",
@@ -92,12 +92,7 @@
     }
   ],
   "awards": [],
-  "facts": [
-    {
-      "text": "Mbemba earned his 100th international cap in November 2025.",
-      "source_url": "https://en.wikipedia.org/wiki/Chancel_Mbemba"
-    }
-  ],
+  "facts": [],
   "events": [
     {
       "date": "2017-05-07",
@@ -128,7 +123,7 @@
     "https://commons.wikimedia.org/wiki/File:Chancel_Mbemba_Mangulu.JPG"
   ],
   "review": {
-    "status": "checked",
+    "status": "approved",
     "flags": [
       "fewer_than_3_facts",
       "record_claim"
@@ -163,7 +158,9 @@
       {
         "type": "fact",
         "text": "Mbemba earned his 100th international cap in November 2025.",
-        "quote": "On 13 November 2025, Mbemba earned his 100th international cap"
+        "quote": "On 13 November 2025, Mbemba earned his 100th international cap",
+        "rejected": true,
+        "reason": "spot check (task 536): 100th cap repeated in event 2"
       },
       {
         "type": "event",
@@ -194,7 +191,8 @@
       }
     ],
     "drafted_by": "qwen3.6-35b-a3b (agent7)",
-    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check",
+    "approved_by": "Opus spot check, task 536"
   },
   "team": "DR Congo",
   "squad_number": 22

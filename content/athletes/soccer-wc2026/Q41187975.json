@@ -2,7 +2,7 @@
   "id": "Q41187975",
   "name": "Nabil Emad",
   "sport": "soccer",
-  "reviewed": false,
+  "reviewed": true,
   "description": "Egyptian association football player",
   "birth_date": "1996-04-06",
   "birth_place": "El Mahalla El Kubra",
@@ -77,7 +77,7 @@
     "https://commons.wikimedia.org/wiki/File:Nabil_Emad_Argentina_v_Egypt_7_July_2026-012.jpg"
   ],
   "review": {
-    "status": "checked",
+    "status": "approved",
     "flags": [
       "no_club_stats",
       "fewer_than_3_facts",
@@ -132,7 +132,8 @@
       }
     ],
     "drafted_by": "qwen3.6-35b-a3b (agent7)",
-    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check",
+    "approved_by": "Opus spot check, task 536"
   },
   "team": "Egypt",
   "squad_number": 18

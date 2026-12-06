@@ -2,7 +2,7 @@
   "id": "Q5213217",
   "name": "Dan Burn",
   "sport": "soccer",
-  "reviewed": false,
+  "reviewed": true,
   "description": "English association football player (born 1992)",
   "birth_date": "1992-05-09",
   "birth_place": "Blyth",
@@ -120,11 +120,7 @@
   "awards": [],
   "facts": [
     {
-      "text": "Burn lost the ring finger on his right hand at age 13 after an accident.",
-      "source_url": "https://en.wikipedia.org/wiki/Dan_Burn"
-    },
-    {
-      "text": "Burn scored the opening goal in the 2025 EFL Cup final, contributing to Newcastle United's first domestic trophy in 70 years.",
+      "text": "Burn scored in the 2025 EFL Cup final as Newcastle won their first domestic trophy in 70 years.",
       "source_url": "https://en.wikipedia.org/wiki/Dan_Burn"
     },
     {
@@ -151,7 +147,7 @@
     "https://commons.wikimedia.org/wiki/File:Dan_Burn_England_v_Panama_27_June_26-048.jpg"
   ],
   "review": {
-    "status": "checked",
+    "status": "approved",
     "flags": [],
     "evidence": [
       {
@@ -163,12 +159,16 @@
       {
         "type": "fact",
         "text": "Burn lost the ring finger on his right hand at age 13 after an accident.",
-        "quote": "At age 13, Burn lost the ring finger on his right hand after severing it in an accident."
+        "quote": "At age 13, Burn lost the ring finger on his right hand after severing it in an accident.",
+        "rejected": true,
+        "reason": "spot check (task 536): injury/health detail from childhood, not sporting"
       },
       {
         "type": "fact",
-        "text": "Burn scored the opening goal in the 2025 EFL Cup final, contributing to Newcastle United's first domestic trophy in 70 years.",
-        "quote": "where he scored in the 2025 EFL Cup final as Newcastle won their first domestic trophy in 70 years."
+        "text": "Burn scored in the 2025 EFL Cup final as Newcastle won their first domestic trophy in 70 years.",
+        "quote": "where he scored in the 2025 EFL Cup final as Newcastle won their first domestic trophy in 70 years.",
+        "fixed_from": "Burn scored the opening goal in the 2025 EFL Cup final, contributing to Newcastle United's first domestic trophy in 70 years.",
+        "fix_reason": "spot check (task 536): quote says 'scored', not 'opening goal'"
       },
       {
         "type": "fact",
@@ -212,7 +212,8 @@
       }
     ],
     "drafted_by": "qwen3.6-35b-a3b (agent07)",
-    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check",
+    "approved_by": "Opus spot check, task 536"
   },
   "team": "England",
   "squad_number": 15

@@ -2,7 +2,7 @@
   "id": "Q1885",
   "name": "Jürgen Locadia",
   "sport": "soccer",
-  "reviewed": false,
+  "reviewed": true,
   "description": "Curaçaoan footballer",
   "birth_date": "1993-11-07",
   "birth_place": "Emmen",
@@ -218,7 +218,7 @@
     {
       "date": "2012-09-30",
       "kind": "debut",
-      "text": "Locadia made his Eredivisie debut for PSV Eindhoven against VVV-Venlo and scored a hat-trick.",
+      "text": "Locadia made his Eredivisie debut against VVV-Venlo and scored a hat-trick in a 6–0 win.",
       "source_url": "https://en.wikipedia.org/wiki/J%C3%BCrgen_Locadia"
     }
   ],
@@ -231,7 +231,7 @@
     "https://en.wikipedia.org/wiki/J%C3%BCrgen_Locadia"
   ],
   "review": {
-    "status": "checked",
+    "status": "approved",
     "flags": [
       "no_photo",
       "fewer_than_3_facts",
@@ -269,8 +269,10 @@
       },
       {
         "type": "event",
-        "text": "Locadia made his Eredivisie debut for PSV Eindhoven against VVV-Venlo and scored a hat-trick.",
-        "quote": "Three days later on 30 September 2012, Locadia made his Eredivisie debut against VVV-Venlo, entering the pitch in Venlo as a substitute in the 68th minute, and with only 22 minutes left in the game, he managed to score three goals in the 6–0 win over VVV-Venlo."
+        "text": "Locadia made his Eredivisie debut against VVV-Venlo and scored a hat-trick in a 6–0 win.",
+        "quote": "Three days later on 30 September 2012, Locadia made his Eredivisie debut against VVV-Venlo, entering the pitch in Venlo as a substitute in the 68th minute, and with only 22 minutes left in the game, he managed to score three goals in the 6–0 win over VVV-Venlo.",
+        "fixed_from": "Locadia made his Eredivisie debut for PSV Eindhoven against VVV-Venlo and scored a hat-trick.",
+        "fix_reason": "spot check (task 536): quote does not name the club; teams list has overlapping Jong PSV/PSV"
       },
       {
         "type": "event",
@@ -292,7 +294,8 @@
       }
     ],
     "drafted_by": "qwen3.6-35b-a3b (agent07)",
-    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check",
+    "approved_by": "Opus spot check, task 536"
   },
   "team": "Curaçao",
   "squad_number": 9

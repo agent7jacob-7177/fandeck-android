@@ -2,7 +2,7 @@
   "id": "Q130508829",
   "name": "Odeh Al-Fakhouri",
   "sport": "soccer",
-  "reviewed": false,
+  "reviewed": true,
   "description": "Jordanian footballer",
   "birth_date": "2005-11-20",
   "birth_place": "Amman",
@@ -76,10 +76,6 @@
     {
       "text": "Al-Fakhouri joined the Egyptian Premier League club Pyramids on 3 February 2026.",
       "source_url": "https://en.wikipedia.org/wiki/Odeh_Al-Fakhouri"
-    },
-    {
-      "text": "Al-Fakhouri is a Jordanian Christian.",
-      "source_url": "https://en.wikipedia.org/wiki/Odeh_Al-Fakhouri"
     }
   ],
   "events": [
@@ -90,14 +86,8 @@
       "source_url": "https://en.wikipedia.org/wiki/Odeh_Al-Fakhouri"
     },
     {
-      "date": "2023",
-      "kind": "record",
-      "text": "Al-Fakhouri scored in the Jordan FA Cup, becoming the youngest goal scorer in the competition's history.",
-      "source_url": "https://en.wikipedia.org/wiki/Odeh_Al-Fakhouri"
-    },
-    {
       "date": "2025-10-02",
-      "kind": "debut",
+      "kind": "milestone",
       "text": "Al-Fakhouri received his first call-up to the Jordan national team for friendly matches.",
       "source_url": "https://en.wikipedia.org/wiki/Odeh_Al-Fakhouri"
     },
@@ -117,7 +107,7 @@
     "https://commons.wikimedia.org/wiki/File:Sepahan_and_Al-Hussein_Jordan_football_teams_meet_10_(2025)_esfahanzibaonline.ir_(cropped).jpg"
   ],
   "review": {
-    "status": "checked",
+    "status": "approved",
     "flags": [
       "no_club_stats",
       "fewer_than_3_facts",
@@ -146,7 +136,9 @@
       {
         "type": "fact",
         "text": "Al-Fakhouri is a Jordanian Christian.",
-        "quote": "Odeh is also a Jordanian Christian."
+        "quote": "Odeh is also a Jordanian Christian.",
+        "rejected": true,
+        "reason": "spot check (task 536): religion; not sporting"
       },
       {
         "type": "event",
@@ -156,7 +148,9 @@
       {
         "type": "event",
         "text": "Al-Fakhouri scored in the Jordan FA Cup, becoming the youngest goal scorer in the competition's history.",
-        "quote": "In a closely-fought 2–1 loss to Jordanian Pro League side Al-Hussein during the 2023–24 Jordan FA Cup, Al-Fakhouri found himself beating a cup record, as he became the youngest goal scorer in the cup's history at 17-years old."
+        "quote": "In a closely-fought 2–1 loss to Jordanian Pro League side Al-Hussein during the 2023–24 Jordan FA Cup, Al-Fakhouri found himself beating a cup record, as he became the youngest goal scorer in the cup's history at 17-years old.",
+        "rejected": true,
+        "reason": "spot check (task 536): quote gives only the 2023–24 season; wording does not place it in 2023"
       },
       {
         "type": "event",
@@ -167,7 +161,9 @@
       {
         "type": "event",
         "text": "Al-Fakhouri received his first call-up to the Jordan national team for friendly matches.",
-        "quote": "On 2 October 2025, Al-Fakhouri received his first call-up to the Jordan national football team for the friendly matches against Bolivia and Albania"
+        "quote": "On 2 October 2025, Al-Fakhouri received his first call-up to the Jordan national football team for the friendly matches against Bolivia and Albania",
+        "fixed_from": "Al-Fakhouri received his first call-up to the Jordan national team for friendly matches.",
+        "fix_reason": "spot check (task 536): a call-up is not a debut"
       },
       {
         "type": "event",
@@ -176,7 +172,8 @@
       }
     ],
     "drafted_by": "qwen3.6-35b-a3b (agent07)",
-    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check",
+    "approved_by": "Opus spot check, task 536"
   },
   "team": "Jordan",
   "squad_number": 11

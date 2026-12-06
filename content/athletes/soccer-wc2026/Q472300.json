@@ -2,7 +2,7 @@
   "id": "Q472300",
   "name": "Marcel Sabitzer",
   "sport": "soccer",
-  "reviewed": false,
+  "reviewed": true,
   "description": "Austrian footballer",
   "birth_date": "1994-03-17",
   "birth_place": "Wels",
@@ -186,10 +186,6 @@
     {
       "text": "Sabitzer scored his first two UEFA Champions League goals against Zenit Saint Petersburg.",
       "source_url": "https://en.wikipedia.org/wiki/Marcel_Sabitzer"
-    },
-    {
-      "text": "Sabitzer became the first Austrian to play for Manchester United.",
-      "source_url": "https://en.wikipedia.org/wiki/Marcel_Sabitzer"
     }
   ],
   "events": [
@@ -208,7 +204,7 @@
     {
       "date": "2024-06-25",
       "kind": "milestone",
-      "text": "Sabitzer scored the decisive goal in a 3–2 victory over the Netherlands at UEFA Euro 2024.",
+      "text": "Sabitzer scored the decisive goal in a 3–2 victory over the Netherlands at Euro 2024.",
       "source_url": "https://en.wikipedia.org/wiki/Marcel_Sabitzer"
     }
   ],
@@ -222,7 +218,7 @@
     "https://commons.wikimedia.org/wiki/File:Marcel_Sabitzer_2020_(cropped).jpg"
   ],
   "review": {
-    "status": "checked",
+    "status": "approved",
     "flags": [
       "fewer_than_3_facts",
       "record_claim",
@@ -250,7 +246,9 @@
       {
         "type": "fact",
         "text": "Sabitzer became the first Austrian to play for Manchester United.",
-        "quote": "making him the first Austrian to ever play for the club."
+        "quote": "making him the first Austrian to ever play for the club.",
+        "rejected": true,
+        "reason": "spot check (task 536): quote says 'the club' with no date; club cannot be anchored"
       },
       {
         "type": "event",
@@ -270,8 +268,10 @@
       },
       {
         "type": "event",
-        "text": "Sabitzer scored the decisive goal in a 3–2 victory over the Netherlands at UEFA Euro 2024.",
-        "quote": "On 25 June, Sabitzer was awarded player of the match, scoring the decisive goal in a 3–2 victory over the Netherlands in the final group stage match of Euro 2024"
+        "text": "Sabitzer scored the decisive goal in a 3–2 victory over the Netherlands at Euro 2024.",
+        "quote": "On 25 June, Sabitzer was awarded player of the match, scoring the decisive goal in a 3–2 victory over the Netherlands in the final group stage match of Euro 2024",
+        "fixed_from": "Sabitzer scored the decisive goal in a 3–2 victory over the Netherlands at UEFA Euro 2024.",
+        "fix_reason": "spot check (task 536): quote says Euro 2024, not UEFA"
       },
       {
         "type": "event",
@@ -281,7 +281,8 @@
       }
     ],
     "drafted_by": "qwen3.6-35b-a3b (agent07)",
-    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check",
+    "approved_by": "Opus spot check, task 536"
   },
   "team": "Austria",
   "squad_number": 9

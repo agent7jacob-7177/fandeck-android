@@ -2,7 +2,7 @@
   "id": "Q110739094",
   "name": "Ben Gannon-Doak",
   "sport": "soccer",
-  "reviewed": false,
+  "reviewed": true,
   "description": "Scottish association football player",
   "birth_date": "2005-11-11",
   "birth_place": "Dalry",
@@ -128,7 +128,7 @@
       "source_url": "https://en.wikipedia.org/wiki/Ben_Gannon-Doak"
     },
     {
-      "text": "He is the youngest ever goalscorer for the Scotland U21s.",
+      "text": "On 22 September 2022, he became the youngest ever goalscorer for the Scotland U21s.",
       "source_url": "https://en.wikipedia.org/wiki/Ben_Gannon-Doak"
     },
     {
@@ -140,19 +140,19 @@
     {
       "date": "2022-01-29",
       "kind": "debut",
-      "text": "Made his senior debut for Celtic as a substitute in a 1–0 win against Dundee United.",
+      "text": "He made his Celtic debut as a substitute in a 1–0 Scottish Premiership win against Dundee United.",
       "source_url": "https://en.wikipedia.org/wiki/Ben_Gannon-Doak"
     },
     {
-      "date": "2024-11",
+      "date": "2024",
       "kind": "milestone",
-      "text": "Won the EFL Young Player of the Month award after registering five assists in five games.",
+      "text": "He won the EFL Young Player of the Month award after registering five assists in five games in November 2024.",
       "source_url": "https://en.wikipedia.org/wiki/Ben_Gannon-Doak"
     },
     {
       "date": "2024-09-05",
       "kind": "debut",
-      "text": "Made his senior international debut for Scotland as a substitute in a match against Poland.",
+      "text": "He made his senior international debut for Scotland as a substitute in a 3–2 defeat to Poland.",
       "source_url": "https://en.wikipedia.org/wiki/Ben_Gannon-Doak"
     }
   ],
@@ -166,7 +166,7 @@
     "https://commons.wikimedia.org/wiki/File:Ben_Gannon-Doak_Scotland_v_Bolivia_6_June_2026-68_(cropped).jpg"
   ],
   "review": {
-    "status": "checked",
+    "status": "approved",
     "flags": [
       "record_claim"
     ],
@@ -190,8 +190,10 @@
       },
       {
         "type": "fact",
-        "text": "He is the youngest ever goalscorer for the Scotland U21s.",
-        "quote": "He made his debut as a substitute on 22 September 2022 against Northern Ireland and scored within seven minutes; in doing so, he became the youngest ever goalscorer for the Scotland U21s."
+        "text": "On 22 September 2022, he became the youngest ever goalscorer for the Scotland U21s.",
+        "quote": "He made his debut as a substitute on 22 September 2022 against Northern Ireland and scored within seven minutes; in doing so, he became the youngest ever goalscorer for the Scotland U21s.",
+        "fixed_from": "He is the youngest ever goalscorer for the Scotland U21s.",
+        "fix_reason": "spot check (task 536): present-tense record; quote dates it"
       },
       {
         "type": "fact",
@@ -200,8 +202,10 @@
       },
       {
         "type": "event",
-        "text": "Made his senior debut for Celtic as a substitute in a 1–0 win against Dundee United.",
-        "quote": "On 29 January 2022, he made his Celtic debut, coming on as a 68th minute substitute in a 1–0 Scottish Premiership win against Dundee United."
+        "text": "He made his Celtic debut as a substitute in a 1–0 Scottish Premiership win against Dundee United.",
+        "quote": "On 29 January 2022, he made his Celtic debut, coming on as a 68th minute substitute in a 1–0 Scottish Premiership win against Dundee United.",
+        "fixed_from": "Made his senior debut for Celtic as a substitute in a 1–0 win against Dundee United.",
+        "fix_reason": "spot check (task 536): quote says 'Celtic debut', not senior; missing subject"
       },
       {
         "type": "event",
@@ -211,13 +215,17 @@
       },
       {
         "type": "event",
-        "text": "Won the EFL Young Player of the Month award after registering five assists in five games.",
-        "quote": "After registering five assists in as many games in November 2024 he won the EFL Young Player of the Month award."
+        "text": "He won the EFL Young Player of the Month award after registering five assists in five games in November 2024.",
+        "quote": "After registering five assists in as many games in November 2024 he won the EFL Young Player of the Month award.",
+        "fixed_from": "Won the EFL Young Player of the Month award after registering five assists in five games.",
+        "fix_reason": "spot check (task 536): November 2024 is when the assists were made, not the award; missing subject"
       },
       {
         "type": "event",
-        "text": "Made his senior international debut for Scotland as a substitute in a match against Poland.",
-        "quote": "Gannon-Doak made his senior international debut on 5 September 2024, coming on as a substitute in a 3–2 defeat to Poland."
+        "text": "He made his senior international debut for Scotland as a substitute in a 3–2 defeat to Poland.",
+        "quote": "Gannon-Doak made his senior international debut on 5 September 2024, coming on as a substitute in a 3–2 defeat to Poland.",
+        "fixed_from": "Made his senior international debut for Scotland as a substitute in a match against Poland.",
+        "fix_reason": "spot check (task 536): missing subject"
       },
       {
         "type": "event",
@@ -227,7 +235,8 @@
       }
     ],
     "drafted_by": "qwen3.6-35b-a3b (agent7)",
-    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check",
+    "approved_by": "Opus spot check, task 536"
   },
   "team": "Scotland",
   "squad_number": 17

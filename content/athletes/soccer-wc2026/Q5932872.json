@@ -2,7 +2,7 @@
   "id": "Q5932872",
   "name": "Johan Mojica",
   "sport": "soccer",
-  "reviewed": false,
+  "reviewed": true,
   "description": "Colombian association football player",
   "birth_date": "1992-08-21",
   "birth_place": "Cali",
@@ -210,7 +210,7 @@
       "source_url": "https://en.wikipedia.org/wiki/Johan_Mojica"
     },
     {
-      "text": "Colombia finished as runners-up to Argentina in the 2024 Copa América.",
+      "text": "Mojica reached the final of the 2024 Copa América, where Colombia finished runners-up to Argentina.",
       "source_url": "https://en.wikipedia.org/wiki/Johan_Mojica"
     }
   ],
@@ -237,7 +237,7 @@
     "https://commons.wikimedia.org/wiki/File:FWC_2018_-_Round_of_16_-_COL_v_ENG_-_Photo_102_(cropped)_2.jpg"
   ],
   "review": {
-    "status": "checked",
+    "status": "approved",
     "flags": [
       "record_claim"
     ],
@@ -260,8 +260,10 @@
       },
       {
         "type": "fact",
-        "text": "Colombia finished as runners-up to Argentina in the 2024 Copa América.",
-        "quote": "reached the final of the 2024 Copa América, where Colombia finished runners-up to Argentina"
+        "text": "Mojica reached the final of the 2024 Copa América, where Colombia finished runners-up to Argentina.",
+        "quote": "reached the final of the 2024 Copa América, where Colombia finished runners-up to Argentina",
+        "fixed_from": "Colombia finished as runners-up to Argentina in the 2024 Copa América.",
+        "fix_reason": "spot check (task 536): fact was about Colombia, not the player"
       },
       {
         "type": "event",
@@ -293,7 +295,8 @@
       }
     ],
     "drafted_by": "qwen3.6-35b-a3b (agent07)",
-    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check",
+    "approved_by": "Opus spot check, task 536"
   },
   "team": "Colombia",
   "squad_number": 17

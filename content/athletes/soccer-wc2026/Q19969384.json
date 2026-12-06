@@ -2,7 +2,7 @@
   "id": "Q19969384",
   "name": "Kenji Gorré",
   "sport": "soccer",
-  "reviewed": false,
+  "reviewed": true,
   "description": "Curacaoan footballer",
   "birth_date": "1994-09-29",
   "birth_place": "Spijkenisse",
@@ -67,7 +67,7 @@
       "source_url": "https://en.wikipedia.org/wiki/Kenji_Gorr%C3%A9"
     },
     {
-      "text": "He scored his first professional goal while on loan at ADO Den Haag in a match against PSV.",
+      "text": "On his ADO Den Haag debut, Gorré set up a last-minute goal by goalkeeper Martin Hansen to earn a draw against PSV.",
       "source_url": "https://en.wikipedia.org/wiki/Kenji_Gorr%C3%A9"
     },
     {
@@ -103,7 +103,7 @@
     "https://commons.wikimedia.org/wiki/File:Kenji_Gorr%C3%A9_(2015).jpg"
   ],
   "review": {
-    "status": "checked",
+    "status": "approved",
     "flags": [
       "position_differs_from_list",
       "club_not_in_teams"
@@ -122,8 +122,10 @@
       },
       {
         "type": "fact",
-        "text": "He scored his first professional goal while on loan at ADO Den Haag in a match against PSV.",
-        "quote": "Gorré made his ADO Den Haag debut as a 76th-minute substitute, and set up a goal from a free kick to goalkeeper, Martin Hansen, to score his first ever professional goal, to earn his team a last-minute draw against PSV."
+        "text": "On his ADO Den Haag debut, Gorré set up a last-minute goal by goalkeeper Martin Hansen to earn a draw against PSV.",
+        "quote": "Gorré made his ADO Den Haag debut as a 76th-minute substitute, and set up a goal from a free kick to goalkeeper, Martin Hansen, to score his first ever professional goal, to earn his team a last-minute draw against PSV.",
+        "fixed_from": "He scored his first professional goal while on loan at ADO Den Haag in a match against PSV.",
+        "fix_reason": "spot check (task 536): quote: he set up goalkeeper Hansen's goal; 'on loan' not in quote"
       },
       {
         "type": "fact",
@@ -166,7 +168,8 @@
       }
     ],
     "drafted_by": "qwen3.6-35b-a3b (agent7)",
-    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check",
+    "approved_by": "Opus spot check, task 536"
   },
   "team": "Curaçao",
   "squad_number": 14

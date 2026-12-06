@@ -2,7 +2,7 @@
   "id": "Q153786",
   "name": "Edin Džeko",
   "sport": "soccer",
-  "reviewed": false,
+  "reviewed": true,
   "description": "Bosnian association football player",
   "birth_date": "1986-03-17",
   "birth_place": "Sarajevo",
@@ -234,9 +234,9 @@
       "source_url": "https://en.wikipedia.org/wiki/Edin_D%C5%BEeko"
     },
     {
-      "date": "2026",
+      "date": "2026-09-03",
       "kind": "retirement",
-      "text": "Džeko retired from international football after his final appearance for Bosnia and Herzegovina.",
+      "text": "Džeko announced that Bosnia and Herzegovina's UEFA Nations League match against Sweden on 2 October would be his final appearance for the national team.",
       "source_url": "https://en.wikipedia.org/wiki/Edin_D%C5%BEeko"
     }
   ],
@@ -251,7 +251,7 @@
     "https://commons.wikimedia.org/wiki/File:20150331_2026_AUT_BIH_2177_Edin_D%C5%BEeko_(cropped).jpg"
   ],
   "review": {
-    "status": "checked",
+    "status": "approved",
     "flags": [
       "fewer_than_3_facts",
       "record_claim"
@@ -309,12 +309,15 @@
       },
       {
         "type": "event",
-        "text": "Džeko retired from international football after his final appearance for Bosnia and Herzegovina.",
-        "quote": "On 3 September 2026, Džeko announced that Bosnia and Herzegovina's UEFA Nations League match against Sweden on 2 October would be his final appearance for the national team."
+        "text": "Džeko announced that Bosnia and Herzegovina's UEFA Nations League match against Sweden on 2 October would be his final appearance for the national team.",
+        "quote": "On 3 September 2026, Džeko announced that Bosnia and Herzegovina's UEFA Nations League match against Sweden on 2 October would be his final appearance for the national team.",
+        "fixed_from": "Džeko retired from international football after his final appearance for Bosnia and Herzegovina.",
+        "fix_reason": "spot check (task 536): quote says he announced the match would be his final appearance; date is 3 September 2026"
       }
     ],
     "drafted_by": "qwen3.6-35b-a3b (agent7)",
-    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check",
+    "approved_by": "Opus spot check, task 536"
   },
   "team": "Bosnia and Herzegovina",
   "squad_number": 11

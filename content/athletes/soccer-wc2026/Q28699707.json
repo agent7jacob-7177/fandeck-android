@@ -2,7 +2,7 @@
   "id": "Q28699707",
   "name": "Kim Min-jae",
   "sport": "soccer",
-  "reviewed": false,
+  "reviewed": true,
   "description": "South Korean association football player (born 1996)",
   "birth_date": "1996-11-15",
   "birth_place": "Tongyeong",
@@ -155,7 +155,7 @@
   "events": [
     {
       "date": "2016-07-01",
-      "kind": "debut",
+      "kind": "other",
       "text": "Kim joined semi-professional club Gyeongju KHNP.",
       "source_url": "https://en.wikipedia.org/wiki/Kim_Min-jae_(footballer)"
     },
@@ -176,7 +176,7 @@
     "https://commons.wikimedia.org/wiki/File:FC_Red_Bull_Salzburg_gegen_Bayern_M%C3%BCnchen_(2025-01-06_Testspiel)_26.jpg"
   ],
   "review": {
-    "status": "checked",
+    "status": "approved",
     "flags": [
       "record_claim"
     ],
@@ -205,7 +205,9 @@
       {
         "type": "event",
         "text": "Kim joined semi-professional club Gyeongju KHNP.",
-        "quote": "Kim joined semi-professional club Gyeongju KHNP on 1 July 2016"
+        "quote": "Kim joined semi-professional club Gyeongju KHNP on 1 July 2016",
+        "fixed_from": "Kim joined semi-professional club Gyeongju KHNP.",
+        "fix_reason": "spot check (task 536): joining a club is not a debut"
       },
       {
         "type": "event",
@@ -235,7 +237,8 @@
       }
     ],
     "drafted_by": "qwen3.6-35b-a3b (agent07)",
-    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check",
+    "approved_by": "Opus spot check, task 536"
   },
   "team": "South Korea",
   "squad_number": 4

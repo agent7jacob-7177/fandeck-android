@@ -2,7 +2,7 @@
   "id": "Q18608497",
   "name": "Iñaki Williams",
   "sport": "soccer",
-  "reviewed": false,
+  "reviewed": true,
   "description": "Ghanaian association football player (born 1994)",
   "birth_date": "1994-06-15",
   "birth_place": "Bilbao",
@@ -131,19 +131,11 @@
   "awards": [],
   "facts": [
     {
-      "text": "Iñaki Williams holds the La Liga record for consecutive matches played with 251 appearances.",
-      "source_url": "https://en.wikipedia.org/wiki/I%C3%B1aki_Williams"
-    },
-    {
       "text": "He switched international allegiance to Ghana in 2022 after previously making one senior appearance for Spain in 2016.",
       "source_url": "https://en.wikipedia.org/wiki/I%C3%B1aki_Williams"
     },
     {
-      "text": "Williams became the first black player in Athletic Bilbao's history to be appointed club captain.",
-      "source_url": "https://en.wikipedia.org/wiki/I%C3%B1aki_Williams"
-    },
-    {
-      "text": "He made his 500th competitive appearance for Athletic Bilbao in March 2026.",
+      "text": "He made his 500th competitive appearance in March 2026.",
       "source_url": "https://en.wikipedia.org/wiki/I%C3%B1aki_Williams"
     }
   ],
@@ -151,7 +143,7 @@
     {
       "date": "2014-12-06",
       "kind": "debut",
-      "text": "Williams made his first-team and La Liga debut for Athletic Bilbao against Córdoba.",
+      "text": "Williams made his first-team and La Liga debut against Córdoba.",
       "source_url": "https://en.wikipedia.org/wiki/I%C3%B1aki_Williams"
     },
     {
@@ -163,7 +155,7 @@
     {
       "date": "2023-01-29",
       "kind": "record",
-      "text": "Williams ended his streak of consecutive Spanish top-flight matches at 251 games.",
+      "text": "Williams's six-year run of consecutive matches came to an end at 251.",
       "source_url": "https://en.wikipedia.org/wiki/I%C3%B1aki_Williams"
     }
   ],
@@ -178,7 +170,7 @@
     "https://commons.wikimedia.org/wiki/File:Inaki_Williams_England_v_Ghana_23_June_2026-154.jpg"
   ],
   "review": {
-    "status": "checked",
+    "status": "approved",
     "flags": [
       "record_claim"
     ],
@@ -186,7 +178,9 @@
       {
         "type": "fact",
         "text": "Iñaki Williams holds the La Liga record for consecutive matches played with 251 appearances.",
-        "quote": "including a La Liga record of 251 consecutive matches."
+        "quote": "including a La Liga record of 251 consecutive matches.",
+        "rejected": true,
+        "reason": "spot check (task 536): 'holds the record', no date; event 2 covers the dated end of the run"
       },
       {
         "type": "fact",
@@ -202,17 +196,23 @@
       {
         "type": "fact",
         "text": "Williams became the first black player in Athletic Bilbao's history to be appointed club captain.",
-        "quote": "in the process, he became the first black player in the history of the club to be awarded this honour."
+        "quote": "in the process, he became the first black player in the history of the club to be awarded this honour.",
+        "rejected": true,
+        "reason": "spot check (task 536): quote says 'this honour', captaincy not stated; ethnicity-based, sensitive"
       },
       {
         "type": "fact",
-        "text": "He made his 500th competitive appearance for Athletic Bilbao in March 2026.",
-        "quote": "He made his 500th competitive appearance on 14 March 2026"
+        "text": "He made his 500th competitive appearance in March 2026.",
+        "quote": "He made his 500th competitive appearance on 14 March 2026",
+        "fixed_from": "He made his 500th competitive appearance for Athletic Bilbao in March 2026.",
+        "fix_reason": "spot check (task 536): quote does not name the club"
       },
       {
         "type": "event",
-        "text": "Williams made his first-team and La Liga debut for Athletic Bilbao against Córdoba.",
-        "quote": "On 6 December 2014, benefitting from Aritz Aduriz's injury, Williams made his first-team (and La Liga) debut, starting in a 1–0 home loss against Córdoba."
+        "text": "Williams made his first-team and La Liga debut against Córdoba.",
+        "quote": "On 6 December 2014, benefitting from Aritz Aduriz's injury, Williams made his first-team (and La Liga) debut, starting in a 1–0 home loss against Córdoba.",
+        "fixed_from": "Williams made his first-team and La Liga debut for Athletic Bilbao against Córdoba.",
+        "fix_reason": "spot check (task 536): quote does not name the club; several spells cover 2014"
       },
       {
         "type": "event",
@@ -227,8 +227,10 @@
       },
       {
         "type": "event",
-        "text": "Williams ended his streak of consecutive Spanish top-flight matches at 251 games.",
-        "quote": "His six-year run came to an end at 251 on 29 January 2023, when he was left out of the squad for the fixture against the same opposition, a 1–0 loss."
+        "text": "Williams's six-year run of consecutive matches came to an end at 251.",
+        "quote": "His six-year run came to an end at 251 on 29 January 2023, when he was left out of the squad for the fixture against the same opposition, a 1–0 loss.",
+        "fixed_from": "Williams ended his streak of consecutive Spanish top-flight matches at 251 games.",
+        "fix_reason": "spot check (task 536): quote does not say 'Spanish top-flight'"
       },
       {
         "type": "event",
@@ -238,7 +240,8 @@
       }
     ],
     "drafted_by": "qwen3.6-35b-a3b (agent07)",
-    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check",
+    "approved_by": "Opus spot check, task 536"
   },
   "team": "Ghana",
   "squad_number": 19

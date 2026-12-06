@@ -2,7 +2,7 @@
   "id": "Q16902219",
   "name": "Martin Ødegaard",
   "sport": "soccer",
-  "reviewed": false,
+  "reviewed": true,
   "description": "Norwegian footballer (born 1998)",
   "birth_date": "1998-12-17",
   "birth_place": "Drammen",
@@ -178,10 +178,6 @@
     {
       "text": "Ødegaard won the Copa del Rey with Real Sociedad in 2019.",
       "source_url": "https://en.wikipedia.org/wiki/Martin_%C3%98degaard"
-    },
-    {
-      "text": "Ødegaard signed for Arsenal on a permanent deal in August 2021 for an initial £30 million.",
-      "source_url": "https://en.wikipedia.org/wiki/Martin_%C3%98degaard"
     }
   ],
   "events": [
@@ -208,7 +204,7 @@
     "https://commons.wikimedia.org/wiki/File:Martin_Odegaard_Morocco_v_Norway_7_June_2026-56_(cropped).jpg"
   ],
   "review": {
-    "status": "checked",
+    "status": "approved",
     "flags": [
       "record_claim"
     ],
@@ -232,7 +228,9 @@
       {
         "type": "fact",
         "text": "Ødegaard signed for Arsenal on a permanent deal in August 2021 for an initial £30 million.",
-        "quote": "he signed for them on a permanent deal in August 2021, in a transfer worth an initial £30 million (€35 million)"
+        "quote": "he signed for them on a permanent deal in August 2021, in a transfer worth an initial £30 million (€35 million)",
+        "rejected": true,
+        "reason": "spot check (task 536): same permanent Arsenal signing as event 1"
       },
       {
         "type": "fact",
@@ -270,7 +268,8 @@
       }
     ],
     "drafted_by": "qwen3.6-35b-a3b (agent07)",
-    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check",
+    "approved_by": "Opus spot check, task 536"
   },
   "team": "Norway",
   "squad_number": 10

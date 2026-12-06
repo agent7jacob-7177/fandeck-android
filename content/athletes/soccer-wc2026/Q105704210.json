@@ -2,7 +2,7 @@
   "id": "Q105704210",
   "name": "Tomoki Hayakawa",
   "sport": "soccer",
-  "reviewed": false,
+  "reviewed": true,
   "description": "Japanese association football player",
   "birth_date": "1999-03-03",
   "birth_place": "Sagamihara",
@@ -66,7 +66,7 @@
     "https://en.wikipedia.org/wiki/Tomoki_Hayakawa"
   ],
   "review": {
-    "status": "checked",
+    "status": "approved",
     "flags": [
       "no_photo",
       "no_teams",
@@ -129,7 +129,8 @@
       }
     ],
     "drafted_by": "qwen3.6-35b-a3b (agent7)",
-    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check",
+    "approved_by": "Opus spot check, task 536"
   },
   "team": "Japan",
   "squad_number": 23

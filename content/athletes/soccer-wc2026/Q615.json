@@ -2,7 +2,7 @@
   "id": "Q615",
   "name": "Lionel Messi",
   "sport": "soccer",
-  "reviewed": false,
+  "reviewed": true,
   "description": "Argentine association football player (born 1987)",
   "birth_date": "1987-06-24",
   "birth_place": "Rosario",
@@ -361,10 +361,6 @@
     {
       "text": "Messi won the 2022 FIFA World Cup with the Argentina national team.",
       "source_url": "https://en.wikipedia.org/wiki/Lionel_Messi"
-    },
-    {
-      "text": "Messi has won eight Ballons d'Or during his career.",
-      "source_url": "https://en.wikipedia.org/wiki/Lionel_Messi"
     }
   ],
   "events": [
@@ -377,13 +373,7 @@
     {
       "date": "2005-05-01",
       "kind": "milestone",
-      "text": "Messi scored his first senior goal, becoming the youngest-ever scorer for Barcelona at the time.",
-      "source_url": "https://en.wikipedia.org/wiki/Lionel_Messi"
-    },
-    {
-      "date": "2008-09",
-      "kind": "record",
-      "text": "Messi helped Barcelona achieve the first treble in Spanish football history.",
+      "text": "Messi scored his first senior goal, becoming his club's youngest-ever scorer at the time.",
       "source_url": "https://en.wikipedia.org/wiki/Lionel_Messi"
     },
     {
@@ -395,7 +385,7 @@
     {
       "date": "2021-08-08",
       "kind": "other",
-      "text": "Messi confirmed he would leave Barcelona after his contract expired.",
+      "text": "Messi held a press conference at Camp Nou, confirming that he would leave the club.",
       "source_url": "https://en.wikipedia.org/wiki/Lionel_Messi"
     }
   ],
@@ -413,7 +403,7 @@
     "https://commons.wikimedia.org/wiki/File:Leo_Messi_Argentina_v_Egypt_7_July_2026-1.jpg"
   ],
   "review": {
-    "status": "checked",
+    "status": "approved",
     "flags": [
       "record_claim"
     ],
@@ -443,7 +433,9 @@
       {
         "type": "fact",
         "text": "Messi has won eight Ballons d'Or during his career.",
-        "quote": "During his career, he has set numerous records for individual accolades won, including eight Ballons d'Or"
+        "quote": "During his career, he has set numerous records for individual accolades won, including eight Ballons d'Or",
+        "rejected": true,
+        "reason": "spot check (task 536): 'has won eight Ballons d'Or': no date in quote"
       },
       {
         "type": "event",
@@ -452,13 +444,17 @@
       },
       {
         "type": "event",
-        "text": "Messi scored his first senior goal, becoming the youngest-ever scorer for Barcelona at the time.",
-        "quote": "He scored his first senior goal on 1 May 2005, becoming the youngest-ever scorer for the club at the time."
+        "text": "Messi scored his first senior goal, becoming his club's youngest-ever scorer at the time.",
+        "quote": "He scored his first senior goal on 1 May 2005, becoming the youngest-ever scorer for the club at the time.",
+        "fixed_from": "Messi scored his first senior goal, becoming the youngest-ever scorer for Barcelona at the time.",
+        "fix_reason": "spot check (task 536): quote says 'the club'; teams list has FC Barcelona and FC Barcelona Atlètic in 2005"
       },
       {
         "type": "event",
         "text": "Messi helped Barcelona achieve the first treble in Spanish football history.",
-        "quote": "During the 2008–09 season, he helped Barcelona achieve the first treble in Spanish football"
+        "quote": "During the 2008–09 season, he helped Barcelona achieve the first treble in Spanish football",
+        "rejected": true,
+        "reason": "spot check (task 536): quote gives only the 2008–09 season; wording does not place it in a calendar year, 2008-09 is not a month"
       },
       {
         "type": "event",
@@ -467,12 +463,15 @@
       },
       {
         "type": "event",
-        "text": "Messi confirmed he would leave Barcelona after his contract expired.",
-        "quote": "On 8 August 2021, Messi held a tearful press conference at Camp Nou, confirming that he would leave the club."
+        "text": "Messi held a press conference at Camp Nou, confirming that he would leave the club.",
+        "quote": "On 8 August 2021, Messi held a tearful press conference at Camp Nou, confirming that he would leave the club.",
+        "fixed_from": "Messi confirmed he would leave Barcelona after his contract expired.",
+        "fix_reason": "spot check (task 536): quote does not mention contract expiry or name Barcelona (PSG spell also starts 2021-08)"
       }
     ],
     "drafted_by": "qwen3.6-35b-a3b (agent7)",
-    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check",
+    "approved_by": "Opus spot check, task 536"
   },
   "team": "Argentina",
   "squad_number": 10

@@ -2,7 +2,7 @@
   "id": "Q16910257",
   "name": "Patrik Schick",
   "sport": "soccer",
-  "reviewed": false,
+  "reviewed": true,
   "description": "Czech footballer",
   "birth_date": "1996-01-24",
   "birth_place": "Prague",
@@ -165,7 +165,7 @@
       "source_url": "https://en.wikipedia.org/wiki/Patrik_Schick"
     },
     {
-      "text": "Schick won the UEFA European Championship Silver Boot and Goal of the Tournament awards in 2020.",
+      "text": "Schick won the Goal of the Tournament and Silver Boot awards at the 2020 European Championship.",
       "source_url": "https://en.wikipedia.org/wiki/Patrik_Schick"
     },
     {
@@ -191,7 +191,7 @@
     "https://commons.wikimedia.org/wiki/File:Patrik_Schick_20180601_AUSCZE_3910_(cropped).jpg"
   ],
   "review": {
-    "status": "checked",
+    "status": "approved",
     "flags": [
       "record_claim"
     ],
@@ -209,8 +209,10 @@
       },
       {
         "type": "fact",
-        "text": "Schick won the UEFA European Championship Silver Boot and Goal of the Tournament awards in 2020.",
-        "quote": "He helped the national team reach the quarter-finals of the European Championship in 2020, where he won both the Goal of the Tournament and the Silver Boot awards"
+        "text": "Schick won the Goal of the Tournament and Silver Boot awards at the 2020 European Championship.",
+        "quote": "He helped the national team reach the quarter-finals of the European Championship in 2020, where he won both the Goal of the Tournament and the Silver Boot awards",
+        "fixed_from": "Schick won the UEFA European Championship Silver Boot and Goal of the Tournament awards in 2020.",
+        "fix_reason": "spot check (task 536): quote does not say UEFA; keep its wording"
       },
       {
         "type": "fact",
@@ -257,7 +259,8 @@
       }
     ],
     "drafted_by": "qwen3.6-35b-a3b (agent7)",
-    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check",
+    "approved_by": "Opus spot check, task 536"
   },
   "team": "Czech Republic",
   "squad_number": 10

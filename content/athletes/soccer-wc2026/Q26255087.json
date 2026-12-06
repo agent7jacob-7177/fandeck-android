@@ -2,7 +2,7 @@
   "id": "Q26255087",
   "name": "Gonzalo Montiel",
   "sport": "soccer",
-  "reviewed": false,
+  "reviewed": true,
   "description": "Argentinian association football player",
   "birth_date": "1997-01-01",
   "birth_place": "Virrey del Pino",
@@ -100,13 +100,13 @@
     {
       "date": "2016-04-30",
       "kind": "debut",
-      "text": "Montiel made his professional debut for River Plate as a half-time substitute against Vélez Sarsfield.",
+      "text": "Montiel made his debut for River Plate as a half-time substitute against Vélez Sarsfield.",
       "source_url": "https://en.wikipedia.org/wiki/Gonzalo_Montiel"
     },
     {
       "date": "2023-05-31",
       "kind": "milestone",
-      "text": "Montiel scored the winning penalty in the UEFA Europa League final against Roma, securing Sevilla's seventh title in the competition.",
+      "text": "Montiel scored the winning penalty in the Europa League final shootout against Roma, which secured the club's seventh title in the competition.",
       "source_url": "https://en.wikipedia.org/wiki/Gonzalo_Montiel"
     }
   ],
@@ -120,7 +120,7 @@
     "https://commons.wikimedia.org/wiki/File:Gonzalo_Montiel_Argentina_v_Spain_19_July_2026-265.jpg"
   ],
   "review": {
-    "status": "checked",
+    "status": "approved",
     "flags": [
       "fewer_than_3_facts"
     ],
@@ -156,8 +156,10 @@
       },
       {
         "type": "event",
-        "text": "Montiel made his professional debut for River Plate as a half-time substitute against Vélez Sarsfield.",
-        "quote": "He made his debut on 30 April 2016 in his one appearance of that season, as a half-time substitute for Pablo Carreras in a goalless draw at home to Club Atlético Vélez Sarsfield"
+        "text": "Montiel made his debut for River Plate as a half-time substitute against Vélez Sarsfield.",
+        "quote": "He made his debut on 30 April 2016 in his one appearance of that season, as a half-time substitute for Pablo Carreras in a goalless draw at home to Club Atlético Vélez Sarsfield",
+        "fixed_from": "Montiel made his professional debut for River Plate as a half-time substitute against Vélez Sarsfield.",
+        "fix_reason": "spot check (task 536): quote says 'debut', not 'professional debut'"
       },
       {
         "type": "event",
@@ -174,8 +176,10 @@
       },
       {
         "type": "event",
-        "text": "Montiel scored the winning penalty in the UEFA Europa League final against Roma, securing Sevilla's seventh title in the competition.",
-        "quote": "On 31 May 2023, he scored the winning penalty in the Europa League final against Roma in a 4–1 victory in the penalty shootouts after a 1–1 draw, which secured their seventh title in the competition."
+        "text": "Montiel scored the winning penalty in the Europa League final shootout against Roma, which secured the club's seventh title in the competition.",
+        "quote": "On 31 May 2023, he scored the winning penalty in the Europa League final against Roma in a 4–1 victory in the penalty shootouts after a 1–1 draw, which secured their seventh title in the competition.",
+        "fixed_from": "Montiel scored the winning penalty in the UEFA Europa League final against Roma, securing Sevilla's seventh title in the competition.",
+        "fix_reason": "spot check (task 536): quote says 'their'; teams list has two overlapping club spells in 2023"
       },
       {
         "type": "event",
@@ -185,7 +189,8 @@
       }
     ],
     "drafted_by": "qwen3.6-35b-a3b (agent07)",
-    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check",
+    "approved_by": "Opus spot check, task 536"
   },
   "team": "Argentina",
   "squad_number": 4

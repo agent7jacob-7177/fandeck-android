@@ -2,7 +2,7 @@
   "id": "Q14327453",
   "name": "Youri Tielemans",
   "sport": "soccer",
-  "reviewed": false,
+  "reviewed": true,
   "description": "Belgian footballer (born 1997)",
   "birth_date": "1997-05-07",
   "birth_place": "Sint-Pieters-Leeuw",
@@ -145,10 +145,6 @@
   ],
   "facts": [
     {
-      "text": "Youri Tielemans is the youngest Belgian to play in the UEFA Champions League, making his debut at the age of 16 years and 148 days.",
-      "source_url": "https://en.wikipedia.org/wiki/Youri_Tielemans"
-    },
-    {
       "text": "Tielemans was appointed as the permanent captain of the Belgian national team on 3 September 2025.",
       "source_url": "https://en.wikipedia.org/wiki/Youri_Tielemans"
     },
@@ -173,12 +169,12 @@
     {
       "date": "2021-05-15",
       "kind": "milestone",
-      "text": "Tielemans scored the winning goal in the 2021 FA Cup Final against Chelsea.",
+      "text": "Tielemans scored the only goal of the 2021 FA Cup Final against Chelsea.",
       "source_url": "https://en.wikipedia.org/wiki/Youri_Tielemans"
     },
     {
       "date": "2026-05-20",
-      "kind": "record",
+      "kind": "milestone",
       "text": "Tielemans opened the scoring in the Europa League final, helping Aston Villa win their first title in the competition.",
       "source_url": "https://en.wikipedia.org/wiki/Youri_Tielemans"
     }
@@ -194,7 +190,7 @@
     "https://commons.wikimedia.org/wiki/File:Youri_Tielemans_USMNT_v_Belgium_Mar_28_2026-20_(cropped).jpg"
   ],
   "review": {
-    "status": "checked",
+    "status": "approved",
     "flags": [
       "record_claim"
     ],
@@ -202,7 +198,9 @@
       {
         "type": "fact",
         "text": "Youri Tielemans is the youngest Belgian to play in the UEFA Champions League, making his debut at the age of 16 years and 148 days.",
-        "quote": "He is the youngest Belgian to play in the UEFA Champions League, making his debut in the competition at the age of 16 years and 148 days."
+        "quote": "He is the youngest Belgian to play in the UEFA Champions League, making his debut in the competition at the age of 16 years and 148 days.",
+        "rejected": true,
+        "reason": "spot check (task 536): present-tense record; event 1 gives the dated version"
       },
       {
         "type": "fact",
@@ -244,17 +242,22 @@
       },
       {
         "type": "event",
-        "text": "Tielemans scored the winning goal in the 2021 FA Cup Final against Chelsea.",
-        "quote": "On 15 May 2021, Tielemans scored the only goal of the 2021 FA Cup Final with a long-range strike against Chelsea in the 63rd minute, sealing Leicester's first ever FA Cup title."
+        "text": "Tielemans scored the only goal of the 2021 FA Cup Final against Chelsea.",
+        "quote": "On 15 May 2021, Tielemans scored the only goal of the 2021 FA Cup Final with a long-range strike against Chelsea in the 63rd minute, sealing Leicester's first ever FA Cup title.",
+        "fixed_from": "Tielemans scored the winning goal in the 2021 FA Cup Final against Chelsea.",
+        "fix_reason": "spot check (task 536): quote says 'only goal', not 'winning goal'"
       },
       {
         "type": "event",
         "text": "Tielemans opened the scoring in the Europa League final, helping Aston Villa win their first title in the competition.",
-        "quote": "On 20 May 2026, he opened the scoring in a 3–0 victory over SC Freiburg in the Europa League final, helping his club win their first title in the competition."
+        "quote": "On 20 May 2026, he opened the scoring in a 3–0 victory over SC Freiburg in the Europa League final, helping his club win their first title in the competition.",
+        "fixed_from": "Tielemans opened the scoring in the Europa League final, helping Aston Villa win their first title in the competition.",
+        "fix_reason": "spot check (task 536): club's first title is a milestone, not a record"
       }
     ],
     "drafted_by": "qwen3.6-35b-a3b (agent7)",
-    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check",
+    "approved_by": "Opus spot check, task 536"
   },
   "team": "Belgium",
   "squad_number": 8

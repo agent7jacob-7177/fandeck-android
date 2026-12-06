@@ -2,7 +2,7 @@
   "id": "Q151838",
   "name": "Axel Witsel",
   "sport": "soccer",
-  "reviewed": false,
+  "reviewed": true,
   "description": "Belgian association football player (born 1989)",
   "birth_date": "1989-01-12",
   "birth_place": "Liège",
@@ -218,7 +218,7 @@
       "source_url": "https://en.wikipedia.org/wiki/Axel_Witsel"
     },
     {
-      "text": "Witsel earned 140 caps for the Belgian national team, making him the country's second-highest appearance maker.",
+      "text": "When Witsel retired from the national team in 2026, his 140 appearances made him Belgium's second-highest appearance maker.",
       "source_url": "https://en.wikipedia.org/wiki/Axel_Witsel"
     },
     {
@@ -230,13 +230,13 @@
     {
       "date": "2006-09-17",
       "kind": "debut",
-      "text": "Witsel made his senior debut for Standard Liège against FC Brussels.",
+      "text": "Witsel made his debut for Standard Liège in a competitive game against FC Brussels.",
       "source_url": "https://en.wikipedia.org/wiki/Axel_Witsel"
     },
     {
-      "date": "2008",
-      "kind": "milestone",
-      "text": "Witsel made his senior international debut for Belgium against Morocco.",
+      "date": "2008-03-26",
+      "kind": "debut",
+      "text": "Witsel made his senior international debut for Belgium in a friendly against Morocco.",
       "source_url": "https://en.wikipedia.org/wiki/Axel_Witsel"
     },
     {
@@ -265,7 +265,7 @@
     "https://commons.wikimedia.org/wiki/File:Axel_Witsel_USMNT_v_Belgium_Mar_28_2026-34_(cropped).jpg"
   ],
   "review": {
-    "status": "checked",
+    "status": "approved",
     "flags": [
       "record_claim"
     ],
@@ -290,8 +290,10 @@
       },
       {
         "type": "fact",
-        "text": "Witsel earned 140 caps for the Belgian national team, making him the country's second-highest appearance maker.",
-        "quote": "retired from the national team in 2026 with 140 total appearances, making him Belgium's second-highest appearance maker"
+        "text": "When Witsel retired from the national team in 2026, his 140 appearances made him Belgium's second-highest appearance maker.",
+        "quote": "retired from the national team in 2026 with 140 total appearances, making him Belgium's second-highest appearance maker",
+        "fixed_from": "Witsel earned 140 caps for the Belgian national team, making him the country's second-highest appearance maker.",
+        "fix_reason": "spot check (task 536): appearance-maker ranking must carry the quote's date (2026 retirement)"
       },
       {
         "type": "fact",
@@ -300,13 +302,17 @@
       },
       {
         "type": "event",
-        "text": "Witsel made his senior debut for Standard Liège against FC Brussels.",
-        "quote": "On 17 September 2006, a 17-year-old Witsel made his debut with Standard Liège during a competitive game against FC Brussels"
+        "text": "Witsel made his debut for Standard Liège in a competitive game against FC Brussels.",
+        "quote": "On 17 September 2006, a 17-year-old Witsel made his debut with Standard Liège during a competitive game against FC Brussels",
+        "fixed_from": "Witsel made his senior debut for Standard Liège against FC Brussels.",
+        "fix_reason": "spot check (task 536): quote says 'debut', not 'senior debut'"
       },
       {
         "type": "event",
-        "text": "Witsel made his senior international debut for Belgium against Morocco.",
-        "quote": "On 26 March 2008, Witsel made his senior international debut for Belgium during a friendly game against Morocco"
+        "text": "Witsel made his senior international debut for Belgium in a friendly against Morocco.",
+        "quote": "On 26 March 2008, Witsel made his senior international debut for Belgium during a friendly game against Morocco",
+        "fixed_from": "Witsel made his senior international debut for Belgium against Morocco.",
+        "fix_reason": "spot check (task 536): international debut is a debut; quote gives full date 26 March 2008"
       },
       {
         "type": "event",
@@ -327,7 +333,8 @@
       }
     ],
     "drafted_by": "qwen3.6-35b-a3b (agent7)",
-    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check",
+    "approved_by": "Opus spot check, task 536"
   },
   "team": "Belgium",
   "squad_number": 6

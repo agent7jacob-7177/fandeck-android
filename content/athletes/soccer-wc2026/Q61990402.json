@@ -2,7 +2,7 @@
   "id": "Q61990402",
   "name": "Carlos Harvey",
   "sport": "soccer",
-  "reviewed": false,
+  "reviewed": true,
   "description": "Panamanian footballer",
   "birth_date": "2000-02-03",
   "birth_place": "Panama City",
@@ -98,7 +98,7 @@
     "https://commons.wikimedia.org/wiki/File:Carlos_Harvey_England_v_Panama_27_June_26-215_(cropped).jpg"
   ],
   "review": {
-    "status": "checked",
+    "status": "approved",
     "flags": [
       "no_club_stats",
       "fewer_than_3_facts",
@@ -157,7 +157,8 @@
       }
     ],
     "drafted_by": "qwen3.6-35b-a3b (agent7)",
-    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check",
+    "approved_by": "Opus spot check, task 536"
   },
   "team": "Panama",
   "squad_number": 14

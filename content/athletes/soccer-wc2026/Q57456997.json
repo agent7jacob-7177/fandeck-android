@@ -2,7 +2,7 @@
   "id": "Q57456997",
   "name": "Brian Brobbey",
   "sport": "soccer",
-  "reviewed": false,
+  "reviewed": true,
   "description": "Dutch footballer (born 2002)",
   "birth_date": "2002-02-01",
   "birth_place": "Amsterdam",
@@ -110,7 +110,7 @@
   "awards": [],
   "facts": [
     {
-      "text": "Brobbey won back-to-back UEFA European Under-17 Championship titles with the Netherlands U17 team in 2018 and 2019.",
+      "text": "Brobbey was part of the squad that won back-to-back UEFA European Under-17 Championship titles in 2018 and 2019.",
       "source_url": "https://en.wikipedia.org/wiki/Brian_Brobbey"
     },
     {
@@ -132,7 +132,7 @@
     {
       "date": "2023-10-16",
       "kind": "debut",
-      "text": "Brobbey made his senior debut for the Netherlands, coming on as a substitute in a 1–0 away victory against Greece.",
+      "text": "Brobbey made his senior debut, coming on as a substitute in a 1–0 away victory against Greece.",
       "source_url": "https://en.wikipedia.org/wiki/Brian_Brobbey"
     }
   ],
@@ -146,7 +146,7 @@
     "https://commons.wikimedia.org/wiki/File:GAE_-_Ajax_-_52788469380_(Brobbey).jpg"
   ],
   "review": {
-    "status": "checked",
+    "status": "approved",
     "flags": [],
     "evidence": [
       {
@@ -158,8 +158,10 @@
       },
       {
         "type": "fact",
-        "text": "Brobbey won back-to-back UEFA European Under-17 Championship titles with the Netherlands U17 team in 2018 and 2019.",
-        "quote": "Brobbey was a key figure in the squad that won back-to-back UEFA European Under-17 Championship titles in 2018 and 2019."
+        "text": "Brobbey was part of the squad that won back-to-back UEFA European Under-17 Championship titles in 2018 and 2019.",
+        "quote": "Brobbey was a key figure in the squad that won back-to-back UEFA European Under-17 Championship titles in 2018 and 2019.",
+        "fixed_from": "Brobbey won back-to-back UEFA European Under-17 Championship titles with the Netherlands U17 team in 2018 and 2019.",
+        "fix_reason": "spot check (task 536): quote does not name the Netherlands U17 team; 'key figure' is praise"
       },
       {
         "type": "fact",
@@ -198,8 +200,10 @@
       },
       {
         "type": "event",
-        "text": "Brobbey made his senior debut for the Netherlands, coming on as a substitute in a 1–0 away victory against Greece.",
-        "quote": "Brobbey made his senior debut on 16 October 2023, coming on as a substitute in the 1–0 away victory against Greece."
+        "text": "Brobbey made his senior debut, coming on as a substitute in a 1–0 away victory against Greece.",
+        "quote": "Brobbey made his senior debut on 16 October 2023, coming on as a substitute in the 1–0 away victory against Greece.",
+        "fixed_from": "Brobbey made his senior debut for the Netherlands, coming on as a substitute in a 1–0 away victory against Greece.",
+        "fix_reason": "spot check (task 536): quote does not name the Netherlands"
       },
       {
         "type": "event",
@@ -209,7 +213,8 @@
       }
     ],
     "drafted_by": "qwen3.6-35b-a3b (agent7)",
-    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check",
+    "approved_by": "Opus spot check, task 536"
   },
   "team": "Netherlands",
   "squad_number": 19

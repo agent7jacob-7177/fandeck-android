@@ -2,7 +2,7 @@
   "id": "Q15627817",
   "name": "Brice Samba",
   "sport": "soccer",
-  "reviewed": false,
+  "reviewed": true,
   "description": "French-Congolese footballer (born 1994)",
   "birth_date": "1994-04-25",
   "birth_place": "Linzolo",
@@ -117,7 +117,7 @@
       "source_url": "https://en.wikipedia.org/wiki/Brice_Samba"
     },
     {
-      "date": "2022-05",
+      "date": "2022",
       "kind": "milestone",
       "text": "Samba started in the 2022 EFL Championship play-off final and was substituted with a groin injury as Forest secured promotion.",
       "source_url": "https://en.wikipedia.org/wiki/Brice_Samba"
@@ -132,7 +132,7 @@
     "https://commons.wikimedia.org/wiki/File:Brice_Samba_France_v_Senegal_16_June_2026-280_(cropped).jpg"
   ],
   "review": {
-    "status": "checked",
+    "status": "approved",
     "flags": [
       "fewer_than_3_facts",
       "club_not_in_teams",
@@ -187,11 +187,14 @@
       {
         "type": "event",
         "text": "Samba started in the 2022 EFL Championship play-off final and was substituted with a groin injury as Forest secured promotion.",
-        "quote": "He subsequently started in the 2022 EFL Championship play-off final before being substituted for Ethan Horvath in the 90th minute with a groin injury as Forest held on to a 1–0 lead to confirm their return to the Premier League for first time in 23 years."
+        "quote": "He subsequently started in the 2022 EFL Championship play-off final before being substituted for Ethan Horvath in the 90th minute with a groin injury as Forest held on to a 1–0 lead to confirm their return to the Premier League for first time in 23 years.",
+        "fixed_from": "Samba started in the 2022 EFL Championship play-off final and was substituted with a groin injury as Forest secured promotion.",
+        "fix_reason": "spot check (task 536): quote gives no month, only the 2022 final"
       }
     ],
     "drafted_by": "qwen3.6-35b-a3b (agent07)",
-    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check",
+    "approved_by": "Opus spot check, task 536"
   },
   "team": "France",
   "squad_number": 1

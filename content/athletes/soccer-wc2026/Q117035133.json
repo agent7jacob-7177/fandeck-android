@@ -2,7 +2,7 @@
   "id": "Q117035133",
   "name": "Mahmoud Saber",
   "sport": "soccer",
-  "reviewed": false,
+  "reviewed": true,
   "description": "Egyptian association football player",
   "birth_date": "2001-07-30",
   "birth_place": "Kafr el-Sheikh",
@@ -27,12 +27,7 @@
   },
   "teams": [],
   "awards": [],
-  "facts": [
-    {
-      "text": "He made his Egyptian Premier League debut while playing for Nogoom.",
-      "source_url": "https://en.wikipedia.org/wiki/Mahmoud_Saber"
-    }
-  ],
+  "facts": [],
   "events": [
     {
       "date": "2019-05-22",
@@ -74,7 +69,7 @@
     "https://commons.wikimedia.org/wiki/File:Mahmoud_Saber_Argentina_v_Egypt_7_July_2026-013.jpg"
   ],
   "review": {
-    "status": "checked",
+    "status": "approved",
     "flags": [
       "no_teams",
       "fewer_than_3_facts",
@@ -101,7 +96,9 @@
       {
         "type": "fact",
         "text": "He made his Egyptian Premier League debut while playing for Nogoom.",
-        "quote": "Saber started playing football in Nogoom, where he made his debut in the Egyptian Premier League"
+        "quote": "Saber started playing football in Nogoom, where he made his debut in the Egyptian Premier League",
+        "rejected": true,
+        "reason": "spot check (task 536): same debut as event 0"
       },
       {
         "type": "fact",
@@ -136,7 +133,8 @@
       }
     ],
     "drafted_by": "qwen3.6-35b-a3b (agent07)",
-    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check",
+    "approved_by": "Opus spot check, task 536"
   },
   "team": "Egypt",
   "squad_number": 21

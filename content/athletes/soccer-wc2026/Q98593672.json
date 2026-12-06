@@ -2,7 +2,7 @@
   "id": "Q98593672",
   "name": "Evann Guessand",
   "sport": "soccer",
-  "reviewed": false,
+  "reviewed": true,
   "description": "Ivorian-French footballer (born 2001)",
   "birth_date": "2001-07-01",
   "birth_place": "Ajaccio",
@@ -114,7 +114,7 @@
     {
       "date": "2020-01-05",
       "kind": "debut",
-      "text": "Guessand made his professional debut for Nice in a Coupe de France win over Fréjus Saint-Raphaël.",
+      "text": "Guessand made his professional debut in a 2–0 Coupe de France win over Fréjus Saint-Raphaël.",
       "source_url": "https://en.wikipedia.org/wiki/Evann_Guessand"
     },
     {
@@ -134,7 +134,7 @@
     "https://commons.wikimedia.org/wiki/File:Evann_Guessand_Cote_D%27Ivoire_v_Ecuador_14_June_2026-61.jpg"
   ],
   "review": {
-    "status": "checked",
+    "status": "approved",
     "flags": [
       "record_claim",
       "club_not_in_teams"
@@ -170,8 +170,10 @@
       },
       {
         "type": "event",
-        "text": "Guessand made his professional debut for Nice in a Coupe de France win over Fréjus Saint-Raphaël.",
-        "quote": "On 5 January 2020, he made his professional debut in a 2–0 Coupe de France win over Fréjus Saint-Raphaël."
+        "text": "Guessand made his professional debut in a 2–0 Coupe de France win over Fréjus Saint-Raphaël.",
+        "quote": "On 5 January 2020, he made his professional debut in a 2–0 Coupe de France win over Fréjus Saint-Raphaël.",
+        "fixed_from": "Guessand made his professional debut for Nice in a Coupe de France win over Fréjus Saint-Raphaël.",
+        "fix_reason": "spot check (task 536): quote does not name Nice; teams list has OGC Nice and OGC Nice II in 2020"
       },
       {
         "type": "event",
@@ -198,7 +200,8 @@
       }
     ],
     "drafted_by": "qwen3.6-35b-a3b (agent7)",
-    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check",
+    "approved_by": "Opus spot check, task 536"
   },
   "team": "Ivory Coast",
   "squad_number": 22

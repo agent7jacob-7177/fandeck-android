@@ -2,7 +2,7 @@
   "id": "Q48525779",
   "name": "Nicolas Raskin",
   "sport": "soccer",
-  "reviewed": false,
+  "reviewed": true,
   "description": "Belgian footballer (born 2001)",
   "birth_date": "2001-02-23",
   "birth_place": "Waregem",
@@ -105,7 +105,7 @@
     {
       "date": "2025-03-20",
       "kind": "debut",
-      "text": "Raskin made his senior international debut for Belgium, replacing Koni De Winter in a defeat to Ukraine.",
+      "text": "Raskin made his debut for Belgium, replacing Koni De Winter in a defeat to Ukraine in a UEFA Nations League relegation play-off tie.",
       "source_url": "https://en.wikipedia.org/wiki/Nicolas_Raskin"
     }
   ],
@@ -118,7 +118,7 @@
     "https://commons.wikimedia.org/wiki/File:Nicolas_Raskin_USMNT_v_Belgium_Mar_28_2026-14_(cropped).jpg"
   ],
   "review": {
-    "status": "checked",
+    "status": "approved",
     "flags": [
       "no_club_stats",
       "record_claim"
@@ -174,12 +174,15 @@
       },
       {
         "type": "event",
-        "text": "Raskin made his senior international debut for Belgium, replacing Koni De Winter in a defeat to Ukraine.",
-        "quote": "Raskin made his debut on 20 March 2025, replacing Koni De Winter in the 80th minute of a defeat to Ukraine in a UEFA Nations League relegation play-off tie."
+        "text": "Raskin made his debut for Belgium, replacing Koni De Winter in a defeat to Ukraine in a UEFA Nations League relegation play-off tie.",
+        "quote": "Raskin made his debut on 20 March 2025, replacing Koni De Winter in the 80th minute of a defeat to Ukraine in a UEFA Nations League relegation play-off tie.",
+        "fixed_from": "Raskin made his senior international debut for Belgium, replacing Koni De Winter in a defeat to Ukraine.",
+        "fix_reason": "spot check (task 536): quote says 'debut', not 'senior international debut'"
       }
     ],
     "drafted_by": "qwen3.6-35b-a3b (agent07)",
-    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check",
+    "approved_by": "Opus spot check, task 536"
   },
   "team": "Belgium",
   "squad_number": 23

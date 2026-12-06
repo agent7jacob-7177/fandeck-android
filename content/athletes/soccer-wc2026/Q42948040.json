@@ -2,7 +2,7 @@
   "id": "Q42948040",
   "name": "Ayoub El Kaabi",
   "sport": "soccer",
-  "reviewed": false,
+  "reviewed": true,
   "description": "Moroccan footballer (born 1993)",
   "birth_date": "1993-06-25",
   "birth_place": "Casablanca",
@@ -127,15 +127,15 @@
       "source_url": "https://en.wikipedia.org/wiki/Ayoub_El_Kaabi"
     },
     {
-      "text": "He holds the record for most goals scored in a UEFA Conference League knockout phase campaign with 11 goals.",
+      "text": "El Kaabi scored 11 goals in the 2023–24 UEFA Conference League knockout phase, a record for a campaign in the competition.",
       "source_url": "https://en.wikipedia.org/wiki/Ayoub_El_Kaabi"
     }
   ],
   "events": [
     {
-      "date": "2023-08-26",
+      "date": "2023",
       "kind": "debut",
-      "text": "El Kaabi made his debut for Olympiacos against K.R.C. Genk in the UEFA Europa League qualifying phase.",
+      "text": "El Kaabi made his debut against K.R.C. Genk in the 2023–24 UEFA Europa League qualifying phase.",
       "source_url": "https://en.wikipedia.org/wiki/Ayoub_El_Kaabi"
     },
     {
@@ -155,7 +155,7 @@
     "https://commons.wikimedia.org/wiki/File:Ayoub_El_Kaabi_France_v_Morocco_9_July_2026-131.jpg"
   ],
   "review": {
-    "status": "checked",
+    "status": "approved",
     "flags": [
       "record_claim"
     ],
@@ -185,8 +185,10 @@
       },
       {
         "type": "fact",
-        "text": "He holds the record for most goals scored in a UEFA Conference League knockout phase campaign with 11 goals.",
-        "quote": "Most goals scored in a UEFA Conference League knockout phase campaign: 11 in 2023–24"
+        "text": "El Kaabi scored 11 goals in the 2023–24 UEFA Conference League knockout phase, a record for a campaign in the competition.",
+        "quote": "Most goals scored in a UEFA Conference League knockout phase campaign: 11 in 2023–24",
+        "fixed_from": "He holds the record for most goals scored in a UEFA Conference League knockout phase campaign with 11 goals.",
+        "fix_reason": "spot check (task 536): 'holds the record' present tense; anchor to 2023–24"
       },
       {
         "type": "event",
@@ -203,8 +205,10 @@
       },
       {
         "type": "event",
-        "text": "El Kaabi made his debut for Olympiacos against K.R.C. Genk in the UEFA Europa League qualifying phase.",
-        "quote": "El Kaabi made his debut four days later against K.R.C. Genk in the 2023–24 UEFA Europa League qualifying phase and play-off round."
+        "text": "El Kaabi made his debut against K.R.C. Genk in the 2023–24 UEFA Europa League qualifying phase.",
+        "quote": "El Kaabi made his debut four days later against K.R.C. Genk in the 2023–24 UEFA Europa League qualifying phase and play-off round.",
+        "fixed_from": "El Kaabi made his debut for Olympiacos against K.R.C. Genk in the UEFA Europa League qualifying phase.",
+        "fix_reason": "spot check (task 536): quote has no day/month ('four days later'); 2023–24 qualifying phase places it in 2023; club not named and 2023 is ambiguous (Al Sadd/Olympiacos)"
       },
       {
         "type": "event",
@@ -219,7 +223,8 @@
       }
     ],
     "drafted_by": "qwen3.6-35b-a3b (agent07)",
-    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check",
+    "approved_by": "Opus spot check, task 536"
   },
   "team": "Morocco",
   "squad_number": 20

@@ -2,7 +2,7 @@
   "id": "Q28967995",
   "name": "Erling Haaland",
   "sport": "soccer",
-  "reviewed": false,
+  "reviewed": true,
   "description": "Norwegian footballer (born 2000)",
   "birth_date": "2000-07-21",
   "birth_place": "Leeds",
@@ -176,14 +176,6 @@
       "source_url": "https://en.wikipedia.org/wiki/Erling_Haaland"
     },
     {
-      "text": "Haaland is Norway's all-time top goalscorer, having scored over 60 goals for the senior national team.",
-      "source_url": "https://en.wikipedia.org/wiki/Erling_Haaland"
-    },
-    {
-      "text": "Haaland set the record for the most goals in a single Premier League season with 36 goals.",
-      "source_url": "https://en.wikipedia.org/wiki/Erling_Haaland"
-    },
-    {
       "text": "Haaland won the 2019 FIFA U-20 World Cup Golden Boot, scoring a record nine goals in a single match.",
       "source_url": "https://en.wikipedia.org/wiki/Erling_Haaland"
     }
@@ -192,7 +184,7 @@
     {
       "date": "2020-01-18",
       "kind": "debut",
-      "text": "Haaland made his Bundesliga debut for Borussia Dortmund against FC Augsburg, scoring a hat-trick.",
+      "text": "Haaland made his debut for Borussia Dortmund away to FC Augsburg, coming on as a substitute and scoring a hat-trick.",
       "source_url": "https://en.wikipedia.org/wiki/Erling_Haaland"
     }
   ],
@@ -209,7 +201,7 @@
     "https://commons.wikimedia.org/wiki/File:Erling_Braut_Haaland_Norway.jpg"
   ],
   "review": {
-    "status": "checked",
+    "status": "approved",
     "flags": [
       "record_claim"
     ],
@@ -228,12 +220,16 @@
       {
         "type": "fact",
         "text": "Haaland is Norway's all-time top goalscorer, having scored over 60 goals for the senior national team.",
-        "quote": "has since scored over 60 goals, making him Norway's all-time top goalscorer"
+        "quote": "has since scored over 60 goals, making him Norway's all-time top goalscorer",
+        "rejected": true,
+        "reason": "spot check (task 536): running total/all-time record with no date"
       },
       {
         "type": "fact",
         "text": "Haaland set the record for the most goals in a single Premier League season with 36 goals.",
-        "quote": "setting records for the most goals in a Premier League season (36)"
+        "quote": "setting records for the most goals in a Premier League season (36)",
+        "rejected": true,
+        "reason": "spot check (task 536): season record with no date in quote"
       },
       {
         "type": "fact",
@@ -254,8 +250,10 @@
       },
       {
         "type": "event",
-        "text": "Haaland made his Bundesliga debut for Borussia Dortmund against FC Augsburg, scoring a hat-trick.",
-        "quote": "Haaland made his debut for Dortmund away to FC Augsburg on 18 January 2020, coming on as a second-half substitute and scoring a hat-trick within 23 minutes"
+        "text": "Haaland made his debut for Borussia Dortmund away to FC Augsburg, coming on as a substitute and scoring a hat-trick.",
+        "quote": "Haaland made his debut for Dortmund away to FC Augsburg on 18 January 2020, coming on as a second-half substitute and scoring a hat-trick within 23 minutes",
+        "fixed_from": "Haaland made his Bundesliga debut for Borussia Dortmund against FC Augsburg, scoring a hat-trick.",
+        "fix_reason": "spot check (task 536): quote does not say Bundesliga"
       },
       {
         "type": "event",
@@ -271,7 +269,8 @@
       }
     ],
     "drafted_by": "qwen3.6-35b-a3b (agent7)",
-    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check",
+    "approved_by": "Opus spot check, task 536"
   },
   "team": "Norway",
   "squad_number": 9

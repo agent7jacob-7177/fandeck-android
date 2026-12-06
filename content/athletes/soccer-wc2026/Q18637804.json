@@ -2,7 +2,7 @@
   "id": "Q18637804",
   "name": "Moussa Niakhaté",
   "sport": "soccer",
-  "reviewed": false,
+  "reviewed": true,
   "description": "Senegalese association football player",
   "birth_date": "1996-03-08",
   "birth_place": "Roubaix",
@@ -130,7 +130,7 @@
     {
       "date": "2016-12-19",
       "kind": "milestone",
-      "text": "He scored his first professional goal in an away match against Auxerre.",
+      "text": "He scored his first goal in an away match against Auxerre.",
       "source_url": "https://en.wikipedia.org/wiki/Moussa_Niakhat%C3%A9"
     },
     {
@@ -156,7 +156,7 @@
     "https://commons.wikimedia.org/wiki/File:Moussa_Niakhate_France_v_Senegal_16_June_2026-343.jpg"
   ],
   "review": {
-    "status": "checked",
+    "status": "approved",
     "flags": [
       "record_claim",
       "no_national_spell"
@@ -198,8 +198,10 @@
       },
       {
         "type": "event",
-        "text": "He scored his first professional goal in an away match against Auxerre.",
-        "quote": "On 19 December 2016, he scored his first goal in an away match against Auxerre."
+        "text": "He scored his first goal in an away match against Auxerre.",
+        "quote": "On 19 December 2016, he scored his first goal in an away match against Auxerre.",
+        "fixed_from": "He scored his first professional goal in an away match against Auxerre.",
+        "fix_reason": "spot check (task 536): quote says 'first goal', not professional"
       },
       {
         "type": "event",
@@ -220,7 +222,8 @@
       }
     ],
     "drafted_by": "qwen3.6-35b-a3b (agent7)",
-    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check",
+    "approved_by": "Opus spot check, task 536"
   },
   "team": "Senegal",
   "squad_number": 19

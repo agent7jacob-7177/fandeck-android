@@ -2,7 +2,7 @@
   "id": "Q142794",
   "name": "Neymar",
   "sport": "soccer",
-  "reviewed": false,
+  "reviewed": true,
   "description": "Brazilian footballer (born 1992)",
   "birth_date": "1992-02-05",
   "birth_place": "Mogi das Cruzes",
@@ -168,10 +168,6 @@
   ],
   "facts": [
     {
-      "text": "Neymar is the all-time top goalscorer for the Brazil national team with 80 goals.",
-      "source_url": "https://en.wikipedia.org/wiki/Neymar"
-    },
-    {
       "text": "Neymar joined Paris Saint-Germain in 2017 for a transfer fee of €222 million.",
       "source_url": "https://en.wikipedia.org/wiki/Neymar"
     },
@@ -196,12 +192,6 @@
       "kind": "milestone",
       "text": "Neymar led Santos to the Copa Libertadores title and was named the tournament's best player.",
       "source_url": "https://en.wikipedia.org/wiki/Neymar"
-    },
-    {
-      "date": "2020-01",
-      "kind": "record",
-      "text": "Neymar became the first player to score 20 goals in the Champions League with two different clubs.",
-      "source_url": "https://en.wikipedia.org/wiki/Neymar"
     }
   ],
   "links": {
@@ -218,7 +208,7 @@
     "https://commons.wikimedia.org/wiki/File:Neymar_Junior_Brazil_V_Morocco_13_June_2026-40.jpg"
   ],
   "review": {
-    "status": "checked",
+    "status": "approved",
     "flags": [
       "record_claim",
       "position_differs_from_list"
@@ -227,7 +217,9 @@
       {
         "type": "fact",
         "text": "Neymar is the all-time top goalscorer for the Brazil national team with 80 goals.",
-        "quote": "Neymar is both the all-time top goalscorer (80) and assist provider (59) for the Brazil national team."
+        "quote": "Neymar is both the all-time top goalscorer (80) and assist provider (59) for the Brazil national team.",
+        "rejected": true,
+        "reason": "spot check (task 536): all-time top scorer with 80: no date in quote"
       },
       {
         "type": "fact",
@@ -269,11 +261,14 @@
       {
         "type": "event",
         "text": "Neymar became the first player to score 20 goals in the Champions League with two different clubs.",
-        "quote": "In 2020–21, Neymar became the first player to score 20 goals in the Champions League with two different clubs."
+        "quote": "In 2020–21, Neymar became the first player to score 20 goals in the Champions League with two different clubs.",
+        "rejected": true,
+        "reason": "spot check (task 536): quote gives only the 2020–21 season, not January 2020; year cannot be placed"
       }
     ],
     "drafted_by": "qwen3.6-35b-a3b (agent7)",
-    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check",
+    "approved_by": "Opus spot check, task 536"
   },
   "team": "Brazil",
   "squad_number": 10

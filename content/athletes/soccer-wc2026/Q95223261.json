@@ -2,7 +2,7 @@
   "id": "Q95223261",
   "name": "Trevor Doornbusch",
   "sport": "soccer",
-  "reviewed": false,
+  "reviewed": true,
   "description": "Dutch-Curaçaoan footballer (born 1999)",
   "birth_date": "1999-07-06",
   "birth_place": "Haarlem",
@@ -112,10 +112,6 @@
   "awards": [],
   "facts": [
     {
-      "text": "He represents the Curaçao national team.",
-      "source_url": "https://en.wikipedia.org/wiki/Trevor_Doornbusch"
-    },
-    {
       "text": "Doornbusch began his senior career with Heerenveen in 2017.",
       "source_url": "https://en.wikipedia.org/wiki/Trevor_Doornbusch"
     },
@@ -141,7 +137,7 @@
     "https://commons.wikimedia.org/wiki/File:Austria_U-18_vs._Netherlands_U-18_2017-03-23_(095)_(cropped).jpg"
   ],
   "review": {
-    "status": "checked",
+    "status": "approved",
     "flags": [],
     "evidence": [
       {
@@ -161,7 +157,9 @@
       {
         "type": "fact",
         "text": "He represents the Curaçao national team.",
-        "quote": "he plays for the Curaçao national team"
+        "quote": "he plays for the Curaçao national team",
+        "rejected": true,
+        "reason": "spot check (task 536): present-tense role 'represents the Curaçao national team', undated; repeats intro"
       },
       {
         "type": "fact",
@@ -208,7 +206,8 @@
       }
     ],
     "drafted_by": "qwen3.6-35b-a3b (agent07)",
-    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check",
+    "approved_by": "Opus spot check, task 536"
   },
   "team": "Curaçao",
   "squad_number": 26

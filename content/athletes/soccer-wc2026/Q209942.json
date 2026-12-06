@@ -2,7 +2,7 @@
   "id": "Q209942",
   "name": "Sadio Mané",
   "sport": "soccer",
-  "reviewed": false,
+  "reviewed": true,
   "description": "Senegalese footballer (born 1992)",
   "birth_date": "1992-04-10",
   "birth_place": "Bambali",
@@ -124,11 +124,7 @@
   "awards": [],
   "facts": [
     {
-      "text": "Mané is Senegal's all-time top goalscorer with 56 goals.",
-      "source_url": "https://en.wikipedia.org/wiki/Sadio_Man%C3%A9"
-    },
-    {
-      "text": "Mané transferred to Al-Nassr on 1 August 2023.",
+      "text": "On 1 August 2023, Al Nassr announced the signing of Mané.",
       "source_url": "https://en.wikipedia.org/wiki/Sadio_Man%C3%A9"
     }
   ],
@@ -145,7 +141,7 @@
     "https://commons.wikimedia.org/wiki/File:Sadio_Mane_France_v_Senegal_16_June_2026-450.jpg"
   ],
   "review": {
-    "status": "checked",
+    "status": "approved",
     "flags": [
       "fewer_than_3_facts",
       "record_claim"
@@ -160,7 +156,9 @@
       {
         "type": "fact",
         "text": "Mané is Senegal's all-time top goalscorer with 56 goals.",
-        "quote": "Mané has registered 56 goals in 134 caps for Senegal since his debut in 2012, and currently ranks as his nation's all-time top goalscorer"
+        "quote": "Mané has registered 56 goals in 134 caps for Senegal since his debut in 2012, and currently ranks as his nation's all-time top goalscorer",
+        "rejected": true,
+        "reason": "spot check (task 536): 'currently ranks' all-time top scorer, no date"
       },
       {
         "type": "fact",
@@ -170,8 +168,10 @@
       },
       {
         "type": "fact",
-        "text": "Mané transferred to Al-Nassr on 1 August 2023.",
-        "quote": "On 1 August 2023, Saudi Pro League club Al Nassr announced the signing of Mané."
+        "text": "On 1 August 2023, Al Nassr announced the signing of Mané.",
+        "quote": "On 1 August 2023, Saudi Pro League club Al Nassr announced the signing of Mané.",
+        "fixed_from": "Mané transferred to Al-Nassr on 1 August 2023.",
+        "fix_reason": "spot check (task 536): quote: Al Nassr announced the signing"
       },
       {
         "type": "event",
@@ -207,7 +207,8 @@
       }
     ],
     "drafted_by": "qwen3.6-35b-a3b (agent7)",
-    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check",
+    "approved_by": "Opus spot check, task 536"
   },
   "team": "Senegal",
   "squad_number": 10

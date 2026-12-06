@@ -2,7 +2,7 @@
   "id": "Q28933132",
   "name": "Jørgen Strand Larsen",
   "sport": "soccer",
-  "reviewed": false,
+  "reviewed": true,
   "description": "Norwegian footballer (born 2000)",
   "birth_date": "2000-02-06",
   "birth_place": "Halden",
@@ -53,10 +53,6 @@
   "awards": [],
   "facts": [
     {
-      "text": "Strand Larsen signed for Crystal Palace in 2026 for a club-record fee of £48 million.",
-      "source_url": "https://en.wikipedia.org/wiki/J%C3%B8rgen_Strand_Larsen"
-    },
-    {
       "text": "Strand Larsen made his senior debut for the Norway national team in 2020.",
       "source_url": "https://en.wikipedia.org/wiki/J%C3%B8rgen_Strand_Larsen"
     },
@@ -75,7 +71,7 @@
     {
       "date": "2026-02-02",
       "kind": "other",
-      "text": "Strand Larsen was signed by Crystal Palace for a club-record fee.",
+      "text": "Strand Larsen was signed by Crystal Palace for a club-record fee worth up to £48 million.",
       "source_url": "https://en.wikipedia.org/wiki/J%C3%B8rgen_Strand_Larsen"
     }
   ],
@@ -90,7 +86,7 @@
     "https://commons.wikimedia.org/wiki/File:Jorgen_Strand_Larsen_France_v_Norway_26_June_26-152.jpg"
   ],
   "review": {
-    "status": "checked",
+    "status": "approved",
     "flags": [
       "no_club_stats",
       "record_claim",
@@ -106,7 +102,9 @@
       {
         "type": "fact",
         "text": "Strand Larsen signed for Crystal Palace in 2026 for a club-record fee of £48 million.",
-        "quote": "In 2026, he was signed for a club-record fee of £48 million by Crystal Palace"
+        "quote": "In 2026, he was signed for a club-record fee of £48 million by Crystal Palace",
+        "rejected": true,
+        "reason": "spot check (task 536): duplicates event 1 (dated Crystal Palace signing)"
       },
       {
         "type": "fact",
@@ -144,12 +142,15 @@
       },
       {
         "type": "event",
-        "text": "Strand Larsen was signed by Crystal Palace for a club-record fee.",
-        "quote": "On 2 February 2026, Strand Larsen was signed by fellow Premier League club Crystal Palace for a club-record fee worth up to £48 million."
+        "text": "Strand Larsen was signed by Crystal Palace for a club-record fee worth up to £48 million.",
+        "quote": "On 2 February 2026, Strand Larsen was signed by fellow Premier League club Crystal Palace for a club-record fee worth up to £48 million.",
+        "fixed_from": "Strand Larsen was signed by Crystal Palace for a club-record fee.",
+        "fix_reason": "spot check (task 536): include fee from quote (merged from dropped fact 0)"
       }
     ],
     "drafted_by": "qwen3.6-35b-a3b (agent7)",
-    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check",
+    "approved_by": "Opus spot check, task 536"
   },
   "team": "Norway",
   "squad_number": 11

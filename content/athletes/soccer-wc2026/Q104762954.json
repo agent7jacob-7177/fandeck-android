@@ -2,7 +2,7 @@
   "id": "Q104762954",
   "name": "Elliot Anderson",
   "sport": "soccer",
-  "reviewed": false,
+  "reviewed": true,
   "description": "English footballer (born 2002)",
   "birth_date": "2002-11-06",
   "birth_place": "Whitley Bay",
@@ -128,11 +128,11 @@
       "source_url": "https://en.wikipedia.org/wiki/Elliot_Anderson"
     },
     {
-      "text": "Anderson switched his international allegiance from Scotland to England in March 2021.",
+      "text": "Anderson switched his international allegiance to England in March 2021.",
       "source_url": "https://en.wikipedia.org/wiki/Elliot_Anderson"
     },
     {
-      "text": "Anderson finished the 2025–26 season as the Premier League leader in touches, duels won, fouls won, and possessions won.",
+      "text": "Anderson finished the 2025–26 season as the league leader in touches, duels won, fouls won and possessions won.",
       "source_url": "https://en.wikipedia.org/wiki/Elliot_Anderson"
     }
   ],
@@ -146,7 +146,7 @@
     {
       "date": "2026-05",
       "kind": "milestone",
-      "text": "Anderson helped England reach the semi-finals and win the bronze medal at the 2026 FIFA World Cup.",
+      "text": "Anderson was selected in England's squad for the 2026 FIFA World Cup, in which he helped England reach the semi-finals and win the bronze medal.",
       "source_url": "https://en.wikipedia.org/wiki/Elliot_Anderson"
     }
   ],
@@ -160,7 +160,7 @@
     "https://commons.wikimedia.org/wiki/File:Elliot_Anderson_England_v_Ghana_23_June_2026-059_(cropped).jpg"
   ],
   "review": {
-    "status": "checked",
+    "status": "approved",
     "flags": [],
     "evidence": [
       {
@@ -183,13 +183,17 @@
       },
       {
         "type": "fact",
-        "text": "Anderson switched his international allegiance from Scotland to England in March 2021.",
-        "quote": "He switched his allegiance to England in March 2021"
+        "text": "Anderson switched his international allegiance to England in March 2021.",
+        "quote": "He switched his allegiance to England in March 2021",
+        "fixed_from": "Anderson switched his international allegiance from Scotland to England in March 2021.",
+        "fix_reason": "spot check (task 536): quote does not say 'from Scotland'"
       },
       {
         "type": "fact",
-        "text": "Anderson finished the 2025–26 season as the Premier League leader in touches, duels won, fouls won, and possessions won.",
-        "quote": "In the 2025–26 season, he finished the campaign as the league leader in touches (3,300), duels won (297), fouls won (80), and possessions won (306)."
+        "text": "Anderson finished the 2025–26 season as the league leader in touches, duels won, fouls won and possessions won.",
+        "quote": "In the 2025–26 season, he finished the campaign as the league leader in touches (3,300), duels won (297), fouls won (80), and possessions won (306).",
+        "fixed_from": "Anderson finished the 2025–26 season as the Premier League leader in touches, duels won, fouls won, and possessions won.",
+        "fix_reason": "spot check (task 536): quote says 'the league', not Premier League"
       },
       {
         "type": "event",
@@ -216,12 +220,15 @@
       },
       {
         "type": "event",
-        "text": "Anderson helped England reach the semi-finals and win the bronze medal at the 2026 FIFA World Cup.",
-        "quote": "In May 2026, Anderson was selected in England's squad for the 2026 FIFA World Cup in which he helped England reach the semi-finals and win the bronze medal."
+        "text": "Anderson was selected in England's squad for the 2026 FIFA World Cup, in which he helped England reach the semi-finals and win the bronze medal.",
+        "quote": "In May 2026, Anderson was selected in England's squad for the 2026 FIFA World Cup in which he helped England reach the semi-finals and win the bronze medal.",
+        "fixed_from": "Anderson helped England reach the semi-finals and win the bronze medal at the 2026 FIFA World Cup.",
+        "fix_reason": "spot check (task 536): May 2026 is the squad selection, not the tournament result"
       }
     ],
     "drafted_by": "qwen3.6-35b-a3b (agent7)",
-    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check",
+    "approved_by": "Opus spot check, task 536"
   },
   "team": "England",
   "squad_number": 8
