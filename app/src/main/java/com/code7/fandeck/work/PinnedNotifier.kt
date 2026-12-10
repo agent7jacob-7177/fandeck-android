@@ -21,11 +21,11 @@ import java.util.Locale
 class PinnedNotifier(
     private val context: Context,
     sports: List<SportConfig>,
-) {
+) : PinNotifier {
     private val statLabels =
         sports.flatMap { it.teamStatKeys }.associate { it.key to it.label.lowercase(Locale.ROOT) }
 
-    fun post(
+    override fun post(
         pin: Pin,
         changes: List<StatsChange>,
     ) {
@@ -64,8 +64,7 @@ class PinnedNotifier(
         manager.notify(pin.athleteId, NOTIFICATION_ID, notification)
     }
 
-    /** The short text for the card: the last stat that went up ("+2 goals"), else what was added. */
-    fun badge(changes: List<StatsChange>): String {
+    override fun badge(changes: List<StatsChange>): String {
         val rise =
             changes
                 .filterIsInstance<StatsChange.StatsChanged>()

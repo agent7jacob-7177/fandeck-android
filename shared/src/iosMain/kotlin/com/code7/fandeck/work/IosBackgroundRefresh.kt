@@ -1,0 +1,79 @@
+package com.code7.fandeck.work
+
+import com.code7.fandeck.AppGraph
+import com.code7.fandeck.IosApp
+import kotlinx.cinterop.ExperimentalForeignApi
+import kotlinx.coroutines.MainScope
+import kotlinx.coroutines.flow.first
+import kotlinx.coroutines.launch
+import platform.BackgroundTasks.BGAppRefreshTaskRequest
+import platform.BackgroundTasks.BGTask
+import platform.BackgroundTasks.BGTaskRequest
+import platform.BackgroundTasks.BGTaskScheduler
+import platform.Foundation.NSDate
+import platform.Foundation.dateWithTimeIntervalSinceNow
+
+/**
+ * The daily background work on iOS (Android: ContentUpdateWorker and PinnedStatsWorker on
+ * WorkManager): one BGAppRefreshTask at most once a day, as iOS allows few, which installs newer
+ * packs and, while a pin has alerts on, checks the pinned athletes' stats. The Xcode app must list
+ * [TASK_ID] under `BGTaskSchedulerPermittedIdentifiers`, enable the `fetch` background mode and
+ * call [IosApp.registerBackgroundTasks] before it finishes launching.
+ */
+object IosBackgroundRefresh {
+    const val TASK_ID = "com.code7.fandeck.refresh"
+
+    /** Once a day at the earliest, as the Android jobs; iOS picks the actual time. */
+    private const val PERIOD_SECONDS = 24 * 60 * 60.0
+
+    /** Asks iOS for the next run unless one is pending (keeps its timing, like WorkManager's KEEP). */
+    fun scheduleIfNeeded() {
+        BGTaskScheduler.sharedScheduler.getPendingTaskRequestsWithCompletionHandler { requests ->
+            val pending = requests.orEmpty().any { (it as? BGTaskRequest)?.identifier == TASK_ID }
+            if (!pending) scheduleNext()
+        }
+    }
+
+    @OptIn(ExperimentalForeignApi::class)
+    private fun scheduleNext() {
+        val request = BGAppRefreshTaskRequest(identifier = TASK_ID)
+        request.earliestBeginDate = NSDate.dateWithTimeIntervalSinceNow(PERIOD_SECONDS)
+        BGTaskScheduler.sharedScheduler.submitTaskRequest(request, error = null)
+    }
+
+    /** Registers the task's handler; call before the app finishes launching. */
+    internal fun register() {
+        BGTaskScheduler.sharedScheduler.registerForTaskWithIdentifier(TASK_ID, usingQueue = null) { task ->
+            task?.let(::run)
+        }
+    }
+
+    /** One run: the next one is booked first (refresh tasks are one-shot), then the updates run. */
+    private fun run(task: BGTask) {
+        IosApp.start()
+        scheduleNext()
+        val job =
+            MainScope().launch {
+                val container = AppGraph.container
+                // Install over the loaded content, never under it: load() would replace what went in.
+                container.ready.first { it }
+                val updated = !container.contentUpdater.update().failed
+                val checked =
+                    PinnedStatsCheck(
+                        container.userRepository,
+                        container.wikidataApi,
+                        {
+                            container.contentRepository.index.value
+                                ?.sports
+                                .orEmpty()
+                        },
+                        IosPinNotifier::create,
+                    ).run()
+                task.setTaskCompletedWithSuccess(updated && checked)
+            }
+        task.expirationHandler = {
+            job.cancel()
+            task.setTaskCompletedWithSuccess(false)
+        }
+    }
+}
