@@ -6,7 +6,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 import wikidata_map as wm  # noqa: E402
 
 ROOT = Path(__file__).resolve().parents[3]
-FIX = ROOT / "app/src/test/resources/fixtures"
+FIX = ROOT / "shared/src/androidHostTest/resources/fixtures"
 SPORTS = json.loads((ROOT / "content/v1/index.json").read_text())["sports"]
 
 
@@ -226,7 +226,7 @@ def test_normalise_for_pack_is_idempotent_on_the_published_pack():
 
 
 RULES = json.loads(
-    (Path(__file__).resolve().parents[3] / "app/src/test/resources/fixtures/rules/data_rules.json").read_text("utf-8")
+    (Path(__file__).resolve().parents[3] / "shared/src/androidHostTest/resources/fixtures/rules/data_rules.json").read_text("utf-8")
 )
 
 

@@ -780,7 +780,7 @@ def test_validate_all_on_real_pack():
     Without the pack data rules: the app's tests rely on its raw Wikidata values (Megan Rapinoe's
     "wing half", Commons URLs with their query string). `test_published_pack_passes_data_rules` covers them.
     """
-    pack_path = ROOT / "app" / "src" / "test" / "resources" / "fixtures" / "soccer" / "pack.json"
+    pack_path = ROOT / "shared" / "src" / "androidHostTest" / "resources" / "fixtures" / "soccer" / "pack.json"
     if not pack_path.exists():
         pytest.skip("fixture pack.json not found")
     pack = json.loads(pack_path.read_text(encoding="utf-8"))
@@ -790,7 +790,7 @@ def test_validate_all_on_real_pack():
 
 def test_validate_all_on_recorded_athletes():
     """Each expected athlete should pass validation."""
-    expected_dir = ROOT / "app" / "src" / "test" / "resources" / "fixtures" / "expected"
+    expected_dir = ROOT / "shared" / "src" / "androidHostTest" / "resources" / "fixtures" / "expected"
     if not expected_dir.exists():
         pytest.skip("fixtures/expected/ not found")
     for json_file in sorted(expected_dir.glob("athlete_*.json")):

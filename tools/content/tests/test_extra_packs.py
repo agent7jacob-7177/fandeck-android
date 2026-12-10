@@ -16,7 +16,7 @@ import build_pack as bp  # noqa: E402
 import validate as v  # noqa: E402
 
 ROOT = Path(__file__).resolve().parents[3]
-FIXTURES = ROOT / "app" / "src" / "test" / "resources" / "fixtures"
+FIXTURES = ROOT / "shared" / "src" / "androidHostTest" / "resources" / "fixtures"
 WC_PACK = FIXTURES / "soccer" / "wc2026.json"
 WC_INDEX = FIXTURES / "wc2026" / "index.json"
 

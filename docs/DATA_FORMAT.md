@@ -273,7 +273,7 @@ Entries sort by date, oldest first. A year-only date sorts before a fuller date 
 - Awards that are identical in name and year are listed once.
 - `photo.url` is the `thumburl` Commons returns for `iiurlwidth=640`, without its query string. Commons serves thumbnails only at standard widths and answers 400 to any other width, 640 included (its 400 page says to use the standard thumbnail sizes), so for a 640 request it returns the 960-pixel step, or the original file when that is narrower than 960 pixels. Never build a `640px-` URL by hand.
 - The photo credit follows the credit rule of section 5. The app's port of both rules is `data/wikidata/DataRules.kt`, tested with the Python original against `fixtures/rules/data_rules.json`.
-- The reference implementation is `tools/content/wikidata_map.py`. For the recorded fixtures in `app/src/test/resources/fixtures/`, the app's mapper must produce exactly the Athlete in `expected/athlete_<qid>.json`.
+- The reference implementation is `tools/content/wikidata_map.py`. For the recorded fixtures in `shared/src/androidHostTest/resources/fixtures/`, the app's mapper must produce exactly the Athlete in `expected/athlete_<qid>.json`.
 - `kind` for a team is decided from its English label, because team items use a different class per sport (checked: Argentina national football team, India national cricket team). Test in this order: `youth` when the label matches `under-\d+` or `\bU-?\d{2}\b` (case-insensitive); `national` when it contains the word `national`; otherwise `club`.
 - Live results always have `reviewed: false`, empty `facts` and empty `events`.
 
