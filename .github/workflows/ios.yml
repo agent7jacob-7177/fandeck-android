@@ -1,0 +1,99 @@
+name: iOS
+
+# Shared module tests on the iOS simulator, the iOS app's simulator build and its screenshots,
+# on our own Mac (ADR 0002). Fork pull requests never run here (see the job's `if`).
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'shared/**'
+      - 'iosApp/**'
+      - 'app/src/main/assets/content/**'
+      - 'gradle/**'
+      - '*.gradle.kts'
+      - 'gradle.properties'
+      - 'gradlew'
+      - 'scripts/ios-screenshots.sh'
+      - '.github/workflows/ios.yml'
+  pull_request:
+    paths:
+      - 'shared/**'
+      - 'iosApp/**'
+      - 'app/src/main/assets/content/**'
+      - 'gradle/**'
+      - '*.gradle.kts'
+      - 'gradle.properties'
+      - 'gradlew'
+      - 'scripts/ios-screenshots.sh'
+      - '.github/workflows/ios.yml'
+  workflow_dispatch:
+
+concurrency:
+  group: ios-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+permissions:
+  contents: read
+
+env:
+  SIMULATOR: iPhone 18 Pro
+
+jobs:
+  ios:
+    name: ios
+    if: github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name == github.repository
+    runs-on: [self-hosted, macOS, ARM64, ios]
+    timeout-minutes: 60
+    steps:
+      - name: Clean workspace
+        run: find "$GITHUB_WORKSPACE" -mindepth 1 -maxdepth 1 -exec rm -rf {} +
+
+      - name: Checkout
+        uses: actions/checkout@v7
+
+      - name: Set up JDK 21
+        uses: actions/setup-java@v6
+        with:
+          distribution: temurin
+          java-version: '21'
+
+      - name: Set up Gradle
+        uses: gradle/actions/setup-gradle@v6
+        with:
+          cache-read-only: ${{ github.ref != 'refs/heads/main' }}
+
+      - name: Shared tests on the iOS simulator
+        run: ./gradlew :shared:iosSimulatorArm64Test --stacktrace
+
+      - name: Generate the Xcode project
+        working-directory: iosApp
+        run: xcodegen
+
+      - name: Simulator build
+        working-directory: iosApp
+        run: >-
+          xcodebuild -project iosApp.xcodeproj -scheme iosApp -configuration Debug
+          -destination "platform=iOS Simulator,name=$SIMULATOR"
+          -derivedDataPath ../build/dd CODE_SIGNING_ALLOWED=NO build
+
+      - name: Launch and screenshot every main screen
+        run: IOS_SIMULATOR="$SIMULATOR" scripts/ios-screenshots.sh build/dd/Build/Products/Debug-iphonesimulator/iosApp.app build/ios-screenshots
+
+      - name: Upload screenshots
+        if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: ios-screenshots
+          path: build/ios-screenshots/**
+          retention-days: 14
+          if-no-files-found: warn
+
+      - name: Upload test reports
+        if: failure()
+        uses: actions/upload-artifact@v7
+        with:
+          name: ios-reports
+          path: |
+            shared/build/reports/**
+            shared/build/test-results/**
+          if-no-files-found: ignore

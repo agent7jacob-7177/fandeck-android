@@ -19,7 +19,7 @@ sys.path.insert(0, str(Path(__file__).parent))
 import wikidata_map as wm  # noqa: E402
 
 ROOT = Path(__file__).resolve().parents[2]
-OUT = ROOT / "app/src/test/resources/fixtures"
+OUT = ROOT / "shared/src/androidHostTest/resources/fixtures"
 UA = "FanDeckContentTools/0.1 (https://github.com/agent7jacob-7177/fandeck-android)"
 WD = "https://www.wikidata.org/w/api.php"
 ATHLETES = {"Q615": "soccer", "Q213854": "cricket", "Q36159": "basketball"}

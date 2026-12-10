@@ -23,6 +23,7 @@ import androidx.test.core.app.ApplicationProvider
 import com.code7.fandeck.data.user.FanDeckDatabase
 import com.code7.fandeck.data.user.InterestRepository
 import com.code7.fandeck.data.user.UserRepository
+import com.code7.fandeck.domain.JavaRandom
 import com.code7.fandeck.domain.table.Dealer
 import com.code7.fandeck.ui.RepositoryHarness
 import com.code7.fandeck.ui.card.CardOverlayUiState
@@ -46,7 +47,6 @@ import org.robolectric.RobolectricTestRunner
 import org.robolectric.Shadows.shadowOf
 import org.robolectric.annotation.Config
 import java.time.Duration
-import java.util.Random
 
 /** The real nav host over the fixture pack and recorded responses. Nothing uses the network. */
 @OptIn(ExperimentalCoroutinesApi::class)
@@ -91,9 +91,9 @@ class NavHostTest {
                                 harness.content,
                                 user,
                                 interests,
-                                Dealer(Random(1)),
+                                Dealer(JavaRandom(1)),
                                 ready,
-                                random = Random(2),
+                                random = JavaRandom(2),
                             ).also { table = it }
                         }
                     },

@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+  <!-- "Dealt for you" banner (screen 10). -->
+  <string name="interest_banner_title">Dealt for you</string>
+  <plurals name="interest_banner_wildcards">
+    <item quantity="one">+%1$d wildcard</item>
+    <item quantity="other">+%1$d wildcards</item>
+  </plurals>
+  <string name="interest_banner_why">Why these?</string>
+  <!-- The banner's close button (task 418), and the overflow item that brings the banner back. -->
+  <string name="interest_banner_hide">Hide Dealt for you</string>
+  <string name="interest_banner_show">Show Dealt for you</string>
+  <!-- The overflow item that opens the "Why these cards?" sheet, also while the banner is hidden. -->
+  <string name="interest_overflow_why">Why these cards?</string>
+  <!-- "Why these cards?" sheet (screen 11). -->
+  <string name="interest_sheet_title">Why these cards?</string>
+  <string name="interest_sheet_subtitle">Learned on this phone from the cards you open, pin and linger on. Nothing leaves the phone.</string>
+  <string name="interest_sheet_close">Close</string>
+  <string name="interest_sheet_done">Done</string>
+  <string name="interest_reset">Reset interests</string>
+  <string name="interest_kind_sport">sport</string>
+  <string name="interest_kind_team">team</string>
+  <string name="interest_kind_country">country</string>
+  <string name="interest_kind_position">position</string>
+  <!-- Read for a weight bar: its size against the strongest interest. -->
+  <string name="interest_share">%1$d%</string>
+  <!-- What TalkBack reads for one weight bar: "Forward, position, 92%". -->
+  <string name="interest_row_description">%1$s, %2$s, %3$s</string>
+  <string name="interest_mix_label">Each deal</string>
+  <string name="interest_mix_for_you">%1$d for you</string>
+  <plurals name="interest_mix_wildcards">
+    <item quantity="one">%1$d wildcard</item>
+    <item quantity="other">%1$d wildcards</item>
+  </plurals>
+  <!-- The table's overflow menu (until there is a Settings screen). -->
+  <string name="interest_overflow">More options</string>
+</resources>

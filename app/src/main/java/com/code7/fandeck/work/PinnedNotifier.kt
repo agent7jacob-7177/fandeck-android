@@ -14,17 +14,18 @@ import com.code7.fandeck.MainActivity
 import com.code7.fandeck.R
 import com.code7.fandeck.data.model.SportConfig
 import com.code7.fandeck.data.user.Pin
+import com.code7.fandeck.ui.table.PinAlertsChannel
 import java.util.Locale
 
 /** Builds and posts the "Pinned cards" notification, one per athlete (screen 9). */
 class PinnedNotifier(
     private val context: Context,
     sports: List<SportConfig>,
-) {
+) : PinNotifier {
     private val statLabels =
         sports.flatMap { it.teamStatKeys }.associate { it.key to it.label.lowercase(Locale.ROOT) }
 
-    fun post(
+    override fun post(
         pin: Pin,
         changes: List<StatsChange>,
     ) {
@@ -63,8 +64,7 @@ class PinnedNotifier(
         manager.notify(pin.athleteId, NOTIFICATION_ID, notification)
     }
 
-    /** The short text for the card: the last stat that went up ("+2 goals"), else what was added. */
-    fun badge(changes: List<StatsChange>): String {
+    override fun badge(changes: List<StatsChange>): String {
         val rise =
             changes
                 .filterIsInstance<StatsChange.StatsChanged>()
@@ -136,7 +136,7 @@ class PinnedNotifier(
         )
 
     companion object {
-        const val CHANNEL_ID = "pinned_cards"
+        const val CHANNEL_ID = PinAlertsChannel.ID
         const val NOTIFICATION_ID = 1
         const val EXTRA_ATHLETE_ID = "com.code7.fandeck.extra.ATHLETE_ID"
         private const val ACTION_OPEN_CARD = "com.code7.fandeck.action.OPEN_CARD"

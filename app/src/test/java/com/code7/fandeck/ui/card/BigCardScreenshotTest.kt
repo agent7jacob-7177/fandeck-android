@@ -54,7 +54,7 @@ import org.junit.runner.RunWith
 import org.robolectric.RobolectricTestRunner
 import org.robolectric.annotation.Config
 import org.robolectric.annotation.GraphicsMode
-import java.util.Locale
+import androidx.compose.ui.text.intl.Locale as ComposeLocale
 
 @RunWith(RobolectricTestRunner::class)
 @GraphicsMode(GraphicsMode.Mode.NATIVE)
@@ -247,10 +247,10 @@ class BigCardScreenshotTest {
 
     @Test
     fun datesKeepTheirPrecision() {
-        assertEquals("24 Jun 1987", formatDate(PartialDate("1987-06-24"), Locale.UK))
-        assertEquals("Jun 1987", formatDate(PartialDate("1987-06"), Locale.UK))
-        assertEquals("1987", formatDate(PartialDate("1987"), Locale.UK))
-        assertEquals("1987-02-31", formatDate(PartialDate("1987-02-31"), Locale.UK))
+        assertEquals("24 Jun 1987", formatDate(PartialDate("1987-06-24"), ComposeLocale("en-GB")))
+        assertEquals("Jun 1987", formatDate(PartialDate("1987-06"), ComposeLocale("en-GB")))
+        assertEquals("1987", formatDate(PartialDate("1987"), ComposeLocale("en-GB")))
+        assertEquals("1987-02-31", formatDate(PartialDate("1987-02-31"), ComposeLocale("en-GB")))
     }
 
     private fun fixture(path: String): String =

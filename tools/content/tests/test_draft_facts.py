@@ -16,7 +16,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 import draft_facts as df  # noqa: E402
 
 ROOT = Path(__file__).resolve().parents[3]
-FIX = ROOT / "app/src/test/resources/fixtures"
+FIX = ROOT / "shared/src/androidHostTest/resources/fixtures"
 
 
 # ---------------------------------------------------------------------------

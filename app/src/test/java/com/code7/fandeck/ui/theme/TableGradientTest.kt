@@ -64,10 +64,11 @@ class TableGradientTest {
 
     @Test
     fun noRadialGradientIsMadeAroundTheLimit() {
-        val sources = File("src/main").walk().filter { it.extension == "kt" }.toList()
+        val sources = File("../shared/src").walk().filter { it.extension == "kt" }.toList()
         assertTrue(sources.any { it.name == TOKENS_FILE })
         val direct = Regex("""\b(radialGradient|RadialGradientShader|RadialGradient)\b\s*\(""")
-        val offenders = sources.filter { it.name != TOKENS_FILE && direct.containsMatchIn(it.readText()) }
+        // The platform files of TableTokens make the shader the tokens describe.
+        val offenders = sources.filter { !it.name.startsWith("TableTokens") && direct.containsMatchIn(it.readText()) }
         assertEquals(emptyList<File>(), offenders)
     }
 

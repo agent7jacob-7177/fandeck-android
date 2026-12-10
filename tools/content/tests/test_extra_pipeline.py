@@ -22,7 +22,7 @@ import fetch as fh  # noqa: E402
 import validate as v  # noqa: E402
 
 ROOT = Path(__file__).resolve().parents[3]
-FIXTURES = ROOT / "app" / "src" / "test" / "resources" / "fixtures"
+FIXTURES = ROOT / "shared" / "src" / "androidHostTest" / "resources" / "fixtures"
 WIKI = "https://en.wikipedia.org/wiki/Test_Player"
 LIST_FIELDS = ["qid", "name", "group", "gender", "note", "team", "squad_number", "position", "club", "enwiki"]
 

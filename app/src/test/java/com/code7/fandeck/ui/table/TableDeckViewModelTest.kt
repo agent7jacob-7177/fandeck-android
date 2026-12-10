@@ -10,6 +10,7 @@ import com.code7.fandeck.data.settings.DeckChoice
 import com.code7.fandeck.data.user.FanDeckDatabase
 import com.code7.fandeck.data.user.InterestRepository
 import com.code7.fandeck.data.user.UserRepository
+import com.code7.fandeck.domain.JavaRandom
 import com.code7.fandeck.domain.table.Dealer
 import com.code7.fandeck.domain.table.InMemorySeenCards
 import com.code7.fandeck.domain.table.SeenCards
@@ -23,6 +24,7 @@ import kotlinx.coroutines.test.TestScope
 import kotlinx.coroutines.test.resetMain
 import kotlinx.coroutines.test.runTest
 import kotlinx.coroutines.test.setMain
+import kotlinx.io.files.Path
 import kotlinx.serialization.json.Json
 import org.junit.After
 import org.junit.Assert.assertEquals
@@ -35,7 +37,6 @@ import org.junit.runner.RunWith
 import org.robolectric.RobolectricTestRunner
 import org.robolectric.annotation.Config
 import java.io.File
-import java.util.Random
 
 /** The table's deck choice over the fixture packs: featured (3 reviewed) and World Cup 2026 (5, task 534). */
 @OptIn(ExperimentalCoroutinesApi::class)
@@ -74,7 +75,7 @@ class TableDeckViewModelTest {
         val content =
             ContentRepository(
                 ContentSource { path -> checkNotNull(files[path]) },
-                File(context.cacheDir, "deck-test-${System.nanoTime()}"),
+                Path(File(context.cacheDir, "deck-test-${System.nanoTime()}").path),
                 json,
                 dispatcher,
             )
@@ -89,9 +90,9 @@ class TableDeckViewModelTest {
                 content,
                 user,
                 interests,
-                Dealer(Random(1)),
+                Dealer(JavaRandom(1)),
                 MutableStateFlow(true),
-                random = Random(2),
+                random = JavaRandom(2),
                 deck = saved,
                 saveDeck = { saved.value = it },
                 seen = seen,

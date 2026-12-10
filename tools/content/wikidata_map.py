@@ -1,7 +1,7 @@
 """Map a Wikidata entity to the Athlete shape of docs/DATA_FORMAT.md (section 7).
 
 Pure functions, no network. The Kotlin `AthleteMapper` must give the same result for the
-recorded fixtures; `app/src/test/resources/fixtures/expected/` holds this module's output.
+recorded fixtures; `shared/src/androidHostTest/resources/fixtures/expected/` holds this module's output.
 """
 from __future__ import annotations
 
@@ -297,7 +297,7 @@ def intro_from_summary(summary: dict | None) -> dict | None:
 # Pack normalisation (DATA_FORMAT section 5, "Pack data rules"). Applied by build_pack.py to every
 # athlete that goes into a pack; checked by validate.py. Live lookups (section 7) use the position
 # and credit rules too; the app's port is `data/wikidata/DataRules.kt`, and both are tested against
-# app/src/test/resources/fixtures/rules/data_rules.json.
+# shared/src/androidHostTest/resources/fixtures/rules/data_rules.json.
 # ---------------------------------------------------------------------------
 
 # Position vocabulary per sport id. A sport without an entry keeps its Wikidata labels, minus numbers.

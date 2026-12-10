@@ -13,7 +13,7 @@ This file covers wiring, the data layer and the rules every task follows. The sc
 - Every icon button has a `contentDescription` and a touch target of at least 48dp.
 - No sport-specific code. Anything that differs by sport comes from `SportConfig` (the `sports` list in `index.json`).
 - No URL, e-mail address or contact detail that the brief did not supply.
-- Tests never use the network. HTTP is tested with Ktor's `MockEngine` and recorded fixture files under `app/src/test/resources/fixtures/`.
+- Tests never use the network. HTTP is tested with Ktor's `MockEngine` and recorded fixture files under `shared/src/androidHostTest/resources/fixtures/`.
 - Acceptance gate, same as CI: the Gradle command in `.github/workflows/ci.yml`, run from the repo root.
 
 ## Wiring
@@ -57,6 +57,6 @@ The card table of PLAN.md section 11 (`docs/design/table/`). `ProfileScreen` and
 The pin sheet (`ui/table/PinSheet.kt`), the "Why these cards?" sheet (`ui/table/InterestSheet.kt`) and the deck sheet (`ui/table/DeckSheet.kt`, task 534: Featured or a downloaded pack, all of it or one team; opened from the overflow's "Choose deck" or the deck note beside the deck) are hosts that wrap a screen. The deck choice is kept in `SettingsRepository.deck`. A card whose athlete has `reviewed: false` carries the search's "Unreviewed" tag on the table; holding a card on the table or in search opens the pin sheet, and the overlay's ViewModel saves the pin.
 
 ## Test fixtures
-- `app/src/test/resources/fixtures/index.json` and `fixtures/soccer/pack.json`: a three-athlete pack.
+- `shared/src/androidHostTest/resources/fixtures/index.json` and `fixtures/soccer/pack.json`: a three-athlete pack.
 - `fixtures/wc2026/index.json` and `fixtures/soccer/wc2026.json`: the fixture index with one `extra_packs` entry, and a five-player World Cup 2026 pack (four teams, Messi also in the featured fixture pack).
 - `fixtures/wikidata/`: recorded `wbgetentities` and search responses for the mapper and API tests. A brief that needs a new recording names the athlete and the request.
