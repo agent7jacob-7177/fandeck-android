@@ -1,13 +1,12 @@
 import org.jetbrains.kotlin.gradle.dsl.JvmTarget
+import org.jetbrains.kotlin.gradle.tasks.KotlinJvmCompile
 
 plugins {
     alias(libs.plugins.android.application)
     alias(libs.plugins.kotlin.compose)
     alias(libs.plugins.kotlin.serialization)
-    alias(libs.plugins.ksp)
     alias(libs.plugins.ktlint)
     alias(libs.plugins.detekt)
-    alias(libs.plugins.room)
     alias(libs.plugins.roborazzi)
     alias(libs.plugins.kover)
 }
@@ -64,11 +63,26 @@ android {
     lint {
         abortOnError = true
     }
+
+    // Fixtures live with the data tests in :shared; the UI and worker tests use them too.
+    sourceSets["test"].resources.directories += "../shared/src/androidHostTest/resources"
 }
 
 kotlin {
     compilerOptions {
         jvmTarget.set(JvmTarget.JVM_17)
+    }
+}
+
+// The data layer and UI moved to :shared but their Robolectric and screenshot tests stay here (with
+// the goldens): let them see :shared's internal declarations, as they did when the code lived here.
+tasks.withType<KotlinJvmCompile>().configureEach {
+    if (name.contains("UnitTest") || name.contains("AndroidTest")) {
+        friendPaths.from(
+            libraries.filter {
+                it.path.contains("${File.separator}shared${File.separator}build${File.separator}")
+            },
+        )
     }
 }
 
@@ -87,11 +101,9 @@ roborazzi {
     outputDir.set(file("src/test/screenshots"))
 }
 
-room {
-    schemaDirectory("$projectDir/schemas")
-}
-
 dependencies {
+    implementation(project(":shared"))
+
     implementation(platform(libs.androidx.compose.bom))
     implementation(libs.androidx.compose.ui)
     implementation(libs.androidx.compose.material3)
@@ -105,15 +117,11 @@ dependencies {
     // Navigation
     implementation(libs.androidx.navigation.compose)
 
-    // Room
-    implementation(libs.androidx.room.runtime)
+    // WorkManager (pack updates, pinned-card alerts)
     implementation(libs.androidx.work.runtime.ktx)
-    implementation(libs.androidx.room.ktx)
-    ksp(libs.androidx.room.compiler)
 
     // Coil
     implementation(libs.coil.compose)
-    implementation(libs.coil.network.okhttp)
 
     // DataStore
     implementation(libs.androidx.datastore.preferences)
@@ -141,8 +149,6 @@ dependencies {
     testImplementation(libs.androidx.work.testing)
     testImplementation(libs.turbine)
     testImplementation(libs.ktor.client.mock)
-    testImplementation(libs.okhttp.mockwebserver3)
-    testImplementation(libs.androidx.room.testing)
 
     // Test Ext JUnit
     testImplementation(libs.androidx.test.ext.junit)
@@ -164,14 +170,13 @@ kover {
     currentProject { createVariant("app") { add("debug") } }
     reports {
         filters {
-            includes { packages("com.code7.fandeck.data", "com.code7.fandeck.domain") }
-            excludes {
-                classes("*_Impl", "*_Impl\$*", "*\$\$serializer", "*.BuildConfig", "*Dao_Impl*")
-                annotatedBy("androidx.room.Database")
-            }
+            // data and domain moved to :shared, which checks them under the same rule; what stays here
+            // is the WorkManager glue.
+            includes { packages("com.code7.fandeck.work") }
+            excludes { classes("*.BuildConfig") }
         }
         variant("app") {
-            verify { rule("data+domain line coverage") { minBound(70) } }
+            verify { rule("work line coverage") { minBound(70) } }
         }
     }
 }

@@ -22,7 +22,7 @@ class AppContainerTest {
         val note: String? = null,
     )
 
-    private fun container() = AppContainer(ApplicationProvider.getApplicationContext<Context>())
+    private fun container() = androidAppContainer(ApplicationProvider.getApplicationContext<Context>())
 
     @Test
     fun jsonIgnoresUnknownKeys() {

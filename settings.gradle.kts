@@ -22,3 +22,4 @@ dependencyResolutionManagement {
 
 rootProject.name = "fandeck-android"
 include(":app")
+include(":shared")

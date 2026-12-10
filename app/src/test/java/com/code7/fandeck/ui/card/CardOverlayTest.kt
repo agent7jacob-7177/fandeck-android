@@ -26,6 +26,7 @@ import coil3.compose.LocalAsyncImagePreviewHandler
 import com.code7.fandeck.data.user.FanDeckDatabase
 import com.code7.fandeck.data.user.InterestRepository
 import com.code7.fandeck.data.user.UserRepository
+import com.code7.fandeck.domain.JavaRandom
 import com.code7.fandeck.domain.table.Dealer
 import com.code7.fandeck.ui.RepositoryHarness
 import com.code7.fandeck.ui.table.TableScreen
@@ -48,7 +49,6 @@ import org.junit.Test
 import org.junit.runner.RunWith
 import org.robolectric.RobolectricTestRunner
 import org.robolectric.annotation.Config
-import java.util.Random
 
 /**
  * The overlay on the real table: the fixture pack (Messi, Rapinoe, Chhetri) dealt by a real
@@ -79,9 +79,9 @@ class CardOverlayTest {
                 harness.content,
                 user,
                 interests,
-                Dealer(Random(1)),
+                Dealer(JavaRandom(1)),
                 MutableStateFlow(true),
-                random = Random(2),
+                random = JavaRandom(2),
             )
         overlay =
             CardOverlayViewModel(

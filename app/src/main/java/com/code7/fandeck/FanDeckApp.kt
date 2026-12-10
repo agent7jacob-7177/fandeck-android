@@ -12,7 +12,7 @@ import kotlinx.coroutines.launch
 class FanDeckApp :
     Application(),
     SingletonImageLoader.Factory {
-    val container: AppContainer by lazy { AppContainer(this) }
+    val container: AppContainer by lazy { androidAppContainer(this).also { AppGraph.container = it } }
 
     private val appScope = CoroutineScope(SupervisorJob() + Dispatchers.Default)
 

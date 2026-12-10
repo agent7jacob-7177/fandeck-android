@@ -11,6 +11,7 @@ import com.code7.fandeck.data.user.InterestRepository
 import com.code7.fandeck.data.user.Pin
 import com.code7.fandeck.data.user.TableSpot
 import com.code7.fandeck.data.user.UserRepository
+import com.code7.fandeck.domain.JavaRandom
 import com.code7.fandeck.domain.table.Dealer
 import com.code7.fandeck.domain.table.DeckOptions
 import com.code7.fandeck.domain.table.Decks
@@ -28,7 +29,6 @@ import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
-import java.util.Random
 
 /**
  * One card on the table, in deal order. [slot] is the saved table position of a pinned card, and
@@ -124,7 +124,7 @@ class TableViewModel(
     private val dealer: Dealer,
     ready: StateFlow<Boolean>,
     cardCount: Int = PHONE_CARDS,
-    private val random: Random = Random(),
+    private val random: JavaRandom = JavaRandom(),
     private val live: suspend (String) -> Athlete? = { null },
     columns: Int = PHONE_COLUMNS,
     bannerHidden: Flow<Boolean> = flowOf(false),

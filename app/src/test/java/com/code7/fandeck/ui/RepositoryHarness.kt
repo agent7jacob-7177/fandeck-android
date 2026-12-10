@@ -17,6 +17,7 @@ import io.ktor.client.request.HttpRequestData
 import io.ktor.http.HttpStatusCode
 import kotlinx.coroutines.test.StandardTestDispatcher
 import kotlinx.coroutines.test.TestScope
+import kotlinx.io.files.Path
 import kotlinx.serialization.json.Json
 import java.io.File
 import java.util.concurrent.atomic.AtomicInteger
@@ -62,7 +63,7 @@ class RepositoryHarness(
         content =
             ContentRepository(
                 ContentSource { path -> text(path) },
-                File(context.cacheDir, "ui-test-${System.nanoTime()}"),
+                Path(File(context.cacheDir, "ui-test-${System.nanoTime()}").path),
                 json,
                 dispatcher,
             )

@@ -3,6 +3,17 @@
 naming:
   FunctionNaming:
     active: true
+    # detekt's default test-source excludes plus the KMP host-test source set of :shared.
+    excludes:
+      - '**/test/**'
+      - '**/androidTest/**'
+      - '**/commonTest/**'
+      - '**/jvmTest/**'
+      - '**/androidUnitTest/**'
+      - '**/androidInstrumentedTest/**'
+      - '**/androidHostTest/**'
+      - '**/jsTest/**'
+      - '**/iosTest/**'
     ignoreAnnotated:
       - Composable
   TopLevelPropertyNaming:
@@ -15,6 +26,10 @@ style:
     excludes:
       - '**/ui/theme/**'
       - '**/test/**'
+      # The Kotlin Multiplatform test source sets of :shared.
+      - '**/commonTest/**'
+      - '**/androidHostTest/**'
+      - '**/iosTest/**'
     ignorePropertyDeclaration: true
     ignoreCompanionObjectPropertyDeclaration: true
   UnusedPrivateMember:
@@ -23,6 +38,19 @@ style:
       - Preview
 
 complexity:
+  TooManyFunctions:
+    active: true
+    # detekt's default test-source excludes plus the KMP host-test source set of :shared.
+    excludes:
+      - '**/test/**'
+      - '**/androidTest/**'
+      - '**/commonTest/**'
+      - '**/jvmTest/**'
+      - '**/androidUnitTest/**'
+      - '**/androidInstrumentedTest/**'
+      - '**/androidHostTest/**'
+      - '**/jsTest/**'
+      - '**/iosTest/**'
   LongParameterList:
     active: true
     ignoreDefaultParameters: true

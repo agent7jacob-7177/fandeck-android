@@ -15,6 +15,7 @@ import com.code7.fandeck.data.user.InterestRepository
 import com.code7.fandeck.data.user.Signal
 import com.code7.fandeck.data.user.TableSpot
 import com.code7.fandeck.data.user.UserRepository
+import com.code7.fandeck.domain.JavaRandom
 import com.code7.fandeck.domain.table.Dealer
 import com.code7.fandeck.ui.until
 import kotlinx.coroutines.Dispatchers
@@ -26,6 +27,7 @@ import kotlinx.coroutines.test.TestScope
 import kotlinx.coroutines.test.resetMain
 import kotlinx.coroutines.test.runTest
 import kotlinx.coroutines.test.setMain
+import kotlinx.io.files.Path
 import kotlinx.serialization.json.Json
 import org.junit.After
 import org.junit.Assert.assertEquals
@@ -37,7 +39,6 @@ import org.junit.runner.RunWith
 import org.robolectric.RobolectricTestRunner
 import org.robolectric.annotation.Config
 import java.io.File
-import java.util.Random
 
 @OptIn(ExperimentalCoroutinesApi::class)
 @RunWith(RobolectricTestRunner::class)
@@ -86,7 +87,7 @@ class TableViewModelTest {
             )
         return ContentRepository(
             ContentSource { path -> checkNotNull(files[path]) },
-            File(context.cacheDir, "table-test-${System.nanoTime()}"),
+            Path(File(context.cacheDir, "table-test-${System.nanoTime()}").path),
             json,
             dispatcher,
         )
@@ -106,10 +107,10 @@ class TableViewModelTest {
                 content,
                 user,
                 interests,
-                Dealer(Random(1)),
+                Dealer(JavaRandom(1)),
                 ready,
                 cardCount = cardCount,
-                random = Random(2),
+                random = JavaRandom(2),
                 live = live,
                 bannerHidden = bannerHidden,
                 saveBannerHidden = { bannerHidden.value = it },
