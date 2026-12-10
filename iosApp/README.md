@@ -22,3 +22,5 @@ cd .. && scripts/ios-screenshots.sh   # install, open every main screen, screens
 - Launch with `-screen <name>` (`table`, `card/<Q-id>`, `search`, `search/<term>`) to open a screen
   directly (`StartScreen` in `:shared`).
 - The app icon and launch image come from the Android launcher artwork: `python3 scripts/ios-icons.py`.
+- Signed Release builds go to TestFlight through `.github/workflows/ios-release.yml` (tag `ios-vX.Y.Z`);
+  the secrets and steps are in `docs/IOS_RELEASE.md`.

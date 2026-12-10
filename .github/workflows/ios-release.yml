@@ -1,0 +1,201 @@
+name: iOS release
+
+# Signed Release build of com.code7.fandeck, uploaded to TestFlight, on our own Mac (ADR 0002).
+# Setup and the four secrets: docs/IOS_RELEASE.md.
+# Signing: automatic provisioning through the App Store Connect API key (no certificates or profiles in
+# the repository). Upload: `xcodebuild -exportArchive` with `destination=upload` (no fastlane, no altool).
+on:
+  push:
+    tags: ['ios-v*']
+  workflow_dispatch:
+    inputs:
+      version:
+        description: 'Marketing version (X.Y.Z). Empty: MARKETING_VERSION from iosApp/project.yml.'
+        required: false
+        default: ''
+
+# One release at a time; never cancel a running upload.
+concurrency:
+  group: ios-release
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+
+jobs:
+  testflight:
+    name: testflight
+    runs-on: [self-hosted, macOS, ARM64, ios]
+    timeout-minutes: 90
+    env:
+      BUILD_NUMBER: ${{ github.run_number }}
+      ARCHIVE_PATH: ${{ github.workspace }}/build/release/iosApp.xcarchive
+      EXPORT_PATH: ${{ github.workspace }}/build/release/export
+    steps:
+      - name: Check the signing secrets
+        env:
+          ASC_KEY_ID: ${{ secrets.ASC_KEY_ID }}
+          ASC_ISSUER_ID: ${{ secrets.ASC_ISSUER_ID }}
+          ASC_KEY_P8: ${{ secrets.ASC_KEY_P8 }}
+          APPLE_TEAM_ID: ${{ secrets.APPLE_TEAM_ID }}
+        run: |
+          missing=()
+          for name in ASC_KEY_ID ASC_ISSUER_ID ASC_KEY_P8 APPLE_TEAM_ID; do
+            [ -n "${!name}" ] || missing+=("$name")
+          done
+          if [ ${#missing[@]} -gt 0 ]; then
+            echo "::error title=Missing iOS signing secrets::Empty repository secret(s): ${missing[*]}. See docs/IOS_RELEASE.md."
+            exit 1
+          fi
+          case "$ASC_KEY_P8" in
+            *"-----BEGIN PRIVATE KEY-----"*) ;;
+            *) echo "::error title=ASC_KEY_P8::ASC_KEY_P8 is not the content of a .p8 file (no BEGIN PRIVATE KEY line). See docs/IOS_RELEASE.md."; exit 1 ;;
+          esac
+
+      - name: Clean workspace
+        run: find "$GITHUB_WORKSPACE" -mindepth 1 -maxdepth 1 -exec rm -rf {} +
+
+      - name: Checkout
+        uses: actions/checkout@v7
+
+      - name: Resolve the version
+        env:
+          INPUT_VERSION: ${{ inputs.version }}
+        run: |
+          if [ "$GITHUB_REF_TYPE" = "tag" ]; then
+            version="${GITHUB_REF_NAME#ios-v}"
+          elif [ -n "$INPUT_VERSION" ]; then
+            version="$INPUT_VERSION"
+          else
+            version=$(sed -n 's/^ *MARKETING_VERSION: *"\{0,1\}\([^"]*\)"\{0,1\} *$/\1/p' iosApp/project.yml | head -n 1)
+          fi
+          # App Store Connect accepts one to three period-separated integers.
+          if ! printf '%s' "$version" | grep -Eq '^[0-9]+(\.[0-9]+){0,2}$'; then
+            echo "::error title=Bad version::'$version' is not X, X.Y or X.Y.Z (tag ios-vX.Y.Z or the version input)."
+            exit 1
+          fi
+          echo "MARKETING_VERSION=$version" >> "$GITHUB_ENV"
+          echo "Version $version, build $BUILD_NUMBER" | tee -a "$GITHUB_STEP_SUMMARY"
+
+      - name: Set up JDK 21
+        uses: actions/setup-java@v6
+        with:
+          distribution: temurin
+          java-version: '21'
+
+      - name: Set up Gradle
+        uses: gradle/actions/setup-gradle@v6
+        with:
+          cache-read-only: true
+
+      - name: Write the App Store Connect API key
+        env:
+          ASC_KEY_ID: ${{ secrets.ASC_KEY_ID }}
+          ASC_KEY_P8: ${{ secrets.ASC_KEY_P8 }}
+        run: |
+          key_path="$RUNNER_TEMP/AuthKey_$ASC_KEY_ID.p8"
+          (umask 077 && printf '%s\n' "$ASC_KEY_P8" > "$key_path")
+          chmod 600 "$key_path"
+          echo "ASC_KEY_PATH=$key_path" >> "$GITHUB_ENV"
+
+      - name: Create a temporary keychain
+        run: |
+          keychain="$RUNNER_TEMP/release-signing.keychain-db"
+          password=$(openssl rand -base64 32)
+          echo "::add-mask::$password"
+          # Remember the user's keychain setup so the cleanup step can put it back.
+          security default-keychain -d user | xargs > "$RUNNER_TEMP/keychain-default"
+          security list-keychains -d user | xargs > "$RUNNER_TEMP/keychain-list"
+          security create-keychain -p "$password" "$keychain"
+          security set-keychain-settings -lut 21600 "$keychain"
+          security unlock-keychain -p "$password" "$keychain"
+          # First in the search list and the default, so the certificate that Xcode creates through
+          # the API key lands here (and is gone with the keychain) instead of in the login keychain.
+          # shellcheck disable=SC2046
+          security list-keychains -d user -s "$keychain" $(cat "$RUNNER_TEMP/keychain-list")
+          security default-keychain -d user -s "$keychain"
+          echo "RELEASE_KEYCHAIN=$keychain" >> "$GITHUB_ENV"
+
+      - name: Generate the Xcode project
+        working-directory: iosApp
+        run: xcodegen
+
+      - name: Archive (Release, signed)
+        working-directory: iosApp
+        env:
+          ASC_KEY_ID: ${{ secrets.ASC_KEY_ID }}
+          ASC_ISSUER_ID: ${{ secrets.ASC_ISSUER_ID }}
+          APPLE_TEAM_ID: ${{ secrets.APPLE_TEAM_ID }}
+        run: >-
+          xcodebuild archive
+          -project iosApp.xcodeproj -scheme iosApp -configuration Release
+          -destination 'generic/platform=iOS'
+          -archivePath "$ARCHIVE_PATH"
+          -derivedDataPath ../build/release/dd
+          -allowProvisioningUpdates
+          -authenticationKeyPath "$ASC_KEY_PATH"
+          -authenticationKeyID "$ASC_KEY_ID"
+          -authenticationKeyIssuerID "$ASC_ISSUER_ID"
+          DEVELOPMENT_TEAM="$APPLE_TEAM_ID"
+          CODE_SIGN_STYLE=Automatic
+          OTHER_CODE_SIGN_FLAGS="--keychain $RELEASE_KEYCHAIN"
+          MARKETING_VERSION="$MARKETING_VERSION"
+          CURRENT_PROJECT_VERSION="$BUILD_NUMBER"
+
+      - name: Export and upload to TestFlight
+        env:
+          ASC_KEY_ID: ${{ secrets.ASC_KEY_ID }}
+          ASC_ISSUER_ID: ${{ secrets.ASC_ISSUER_ID }}
+          APPLE_TEAM_ID: ${{ secrets.APPLE_TEAM_ID }}
+        run: |
+          options="$RUNNER_TEMP/ExportOptions.plist"
+          cat > "$options" <<EOF
+          <?xml version="1.0" encoding="UTF-8"?>
+          <!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+          <plist version="1.0">
+          <dict>
+            <key>method</key><string>app-store-connect</string>
+            <key>destination</key><string>upload</string>
+            <key>teamID</key><string>$APPLE_TEAM_ID</string>
+            <key>signingStyle</key><string>automatic</string>
+            <key>uploadSymbols</key><true/>
+            <key>manageAppVersionAndBuildNumber</key><false/>
+            <key>testFlightInternalTestingOnly</key><false/>
+          </dict>
+          </plist>
+          EOF
+          plutil -lint "$options"
+          xcodebuild -exportArchive \
+            -archivePath "$ARCHIVE_PATH" \
+            -exportOptionsPlist "$options" \
+            -exportPath "$EXPORT_PATH" \
+            -allowProvisioningUpdates \
+            -authenticationKeyPath "$ASC_KEY_PATH" \
+            -authenticationKeyID "$ASC_KEY_ID" \
+            -authenticationKeyIssuerID "$ASC_ISSUER_ID"
+          echo "Uploaded $MARKETING_VERSION ($BUILD_NUMBER) to App Store Connect; TestFlight lists it after processing." | tee -a "$GITHUB_STEP_SUMMARY"
+
+      - name: Upload export logs
+        if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: ios-release-export
+          path: build/release/export/**
+          retention-days: 14
+          if-no-files-found: ignore
+
+      - name: Delete the API key and the temporary keychain
+        if: always()
+        run: |
+          rm -f "$RUNNER_TEMP"/AuthKey_*.p8 "$RUNNER_TEMP/ExportOptions.plist"
+          if [ -f "$RUNNER_TEMP/keychain-list" ]; then
+            # shellcheck disable=SC2046
+            security list-keychains -d user -s $(cat "$RUNNER_TEMP/keychain-list")
+          fi
+          if [ -s "$RUNNER_TEMP/keychain-default" ]; then
+            security default-keychain -d user -s "$(cat "$RUNNER_TEMP/keychain-default")"
+          fi
+          if [ -n "${RELEASE_KEYCHAIN:-}" ] && [ -f "$RELEASE_KEYCHAIN" ]; then
+            security delete-keychain "$RELEASE_KEYCHAIN"
+          fi
+          rm -f "$RUNNER_TEMP/keychain-list" "$RUNNER_TEMP/keychain-default"
