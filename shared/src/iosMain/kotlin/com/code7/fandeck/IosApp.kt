@@ -17,6 +17,7 @@ import com.code7.fandeck.data.user.FanDeckDatabase
 import com.code7.fandeck.data.user.createFanDeckDatabase
 import com.code7.fandeck.domain.table.WindowDp
 import com.code7.fandeck.ui.App
+import com.code7.fandeck.ui.navigation.StartScreen
 import com.code7.fandeck.uikit.MainViewController
 import com.code7.fandeck.work.IosBackgroundRefresh
 import com.code7.fandeck.work.IosNotifications
@@ -33,18 +34,30 @@ import platform.Foundation.NSApplicationSupportDirectory
 import platform.Foundation.NSBundle
 import platform.Foundation.NSCachesDirectory
 import platform.Foundation.NSFileManager
+import platform.Foundation.NSProcessInfo
 import platform.Foundation.NSSearchPathDirectory
 import platform.Foundation.NSUserDomainMask
 import platform.UIKit.UIScreen
 import kotlin.math.min
 import kotlin.math.roundToInt
 
-/** The iOS app's root view controller: the shared [App] (the Xcode project hosts it). */
+/**
+ * The iOS app's root view controller: the shared [App] (the Xcode project hosts it). A `-screen`
+ * launch argument ([StartScreen]) opens a card or search at launch.
+ */
 fun MainViewController(): MainViewController {
     IosApp.start()
+    val start = StartScreen.parse(NSProcessInfo.processInfo.arguments.filterIsInstance<String>())
+    // A card goes the way a tapped alert's card goes.
+    if (start is StartScreen.Card) IosApp.pendingCardId.value = start.id
+    val startSearch = (start as? StartScreen.Search)?.term
     return ComposeUIViewController {
         val linkedCardId by IosApp.pendingCardId.collectAsStateWithLifecycle()
-        App(linkedCardId = linkedCardId, onLinkHandled = { IosApp.pendingCardId.value = null })
+        App(
+            linkedCardId = linkedCardId,
+            onLinkHandled = { IosApp.pendingCardId.value = null },
+            startSearch = startSearch,
+        )
     }
 }
 

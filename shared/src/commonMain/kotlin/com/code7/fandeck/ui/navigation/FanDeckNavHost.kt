@@ -2,6 +2,7 @@ package com.code7.fandeck.ui.navigation
 
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.MutableState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
@@ -26,12 +27,14 @@ import com.code7.fandeck.ui.table.TableViewModel
  * own: it opens as an overlay over the table (task 420), and back closes it.
  *
  * A non-null [linkedCardId] (a tapped notification) goes to [Route.Profile]; [onLinkHandled] then
- * clears it.
+ * clears it. A non-null [startSearch] opens search with that term once at launch (iOS `-screen`
+ * launch argument, see [StartScreen]).
  */
 @Composable
 fun FanDeckNavHost(
     linkedCardId: String? = null,
     onLinkHandled: () -> Unit = {},
+    startSearch: String? = null,
     factories: NavFactories = remember { NavFactories() },
 ) {
     val navController = rememberNavController()
@@ -39,7 +42,7 @@ fun FanDeckNavHost(
     val table: TableViewModel = viewModel(factory = factories.table)
     val overlay: CardOverlayViewModel = viewModel(factory = factories.overlay)
     val search: SearchViewModel = viewModel(factory = factories.search)
-    var searching by rememberSaveable { mutableStateOf(false) }
+    var searching by rememberSearching(startSearch, search)
     val closeSearch = {
         searching = false
         // The next search starts empty, as the mockup's does.
@@ -98,6 +101,25 @@ fun FanDeckNavHost(
             onLinkHandled()
         }
     }
+}
+
+/**
+ * Whether search is open: it opens with [startTerm] typed in, once at launch, when [startTerm] is
+ * not null.
+ */
+@Composable
+private fun rememberSearching(
+    startTerm: String?,
+    search: SearchViewModel,
+): MutableState<Boolean> {
+    val searching = rememberSaveable { mutableStateOf(false) }
+    LaunchedEffect(startTerm) {
+        if (startTerm != null) {
+            searching.value = true
+            search.onTermChange(startTerm)
+        }
+    }
+    return searching
 }
 
 /** Lifts card [id], first putting down any other card that is up. */
