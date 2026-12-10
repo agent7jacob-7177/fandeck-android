@@ -8,8 +8,7 @@ import androidx.activity.enableEdgeToEdge
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
-import com.code7.fandeck.ui.navigation.FanDeckNavHost
-import com.code7.fandeck.ui.theme.FanDeckTheme
+import com.code7.fandeck.ui.App
 import com.code7.fandeck.work.PinnedNotifier
 
 class MainActivity : ComponentActivity() {
@@ -22,9 +21,7 @@ class MainActivity : ComponentActivity() {
         if (savedInstanceState == null) linkedCardId = linkedCard(intent)
         enableEdgeToEdge()
         setContent {
-            FanDeckTheme {
-                FanDeckNavHost(linkedCardId = linkedCardId, onLinkHandled = { linkedCardId = null })
-            }
+            App(linkedCardId = linkedCardId, onLinkHandled = { linkedCardId = null })
         }
     }
 

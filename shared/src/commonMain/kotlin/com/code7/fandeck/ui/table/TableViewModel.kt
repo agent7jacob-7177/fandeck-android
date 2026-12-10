@@ -1,0 +1,442 @@
+package com.code7.fandeck.ui.table
+
+import androidx.lifecycle.ViewModel
+import androidx.lifecycle.viewModelScope
+import com.code7.fandeck.data.content.ContentRepository
+import com.code7.fandeck.data.model.Athlete
+import com.code7.fandeck.data.settings.DeckChoice
+import com.code7.fandeck.data.user.Interest
+import com.code7.fandeck.data.user.InterestRepository
+import com.code7.fandeck.data.user.Pin
+import com.code7.fandeck.data.user.TableSpot
+import com.code7.fandeck.data.user.UserRepository
+import com.code7.fandeck.domain.JavaRandom
+import com.code7.fandeck.domain.table.Dealer
+import com.code7.fandeck.domain.table.DeckOptions
+import com.code7.fandeck.domain.table.Decks
+import com.code7.fandeck.domain.table.InMemorySeenCards
+import com.code7.fandeck.domain.table.SeenCards
+import com.code7.fandeck.domain.table.WindowDp
+import kotlinx.coroutines.Job
+import kotlinx.coroutines.flow.Flow
+import kotlinx.coroutines.flow.MutableStateFlow
+import kotlinx.coroutines.flow.SharingStarted
+import kotlinx.coroutines.flow.StateFlow
+import kotlinx.coroutines.flow.combine
+import kotlinx.coroutines.flow.first
+import kotlinx.coroutines.flow.flowOf
+import kotlinx.coroutines.flow.map
+import kotlinx.coroutines.flow.stateIn
+import kotlinx.coroutines.flow.update
+import kotlinx.coroutines.launch
+
+/**
+ * One card on the table, in deal order. [slot] is the saved table position of a pinned card, and
+ * [spot] where it was last dropped by hand, normalised to the table (task 555).
+ * [landings] counts the times the card was put back down from the overlay since the deal; each one
+ * plays the landing (overshoot and glow).
+ */
+data class TableCardUi(
+    val athlete: Athlete,
+    val wildcard: Boolean,
+    val pinned: Boolean,
+    val badge: String?,
+    val slot: Int?,
+    val landings: Int = 0,
+    val spot: TableSpot? = null,
+)
+
+/** What the table says after a deal: the first-launch toast (screen 1) or the gesture tip (screen 2). */
+enum class TableNotice {
+    /** "Dealt n cards at random": the deal had no interests to go on. */
+    RANDOM_DEAL,
+
+    /** "Tap to pick up · hold to pin · deck deals again", for a returning user's first deal. */
+    TIP,
+}
+
+sealed interface TableUiState {
+    /** Content is not loaded yet. */
+    data object Loading : TableUiState
+
+    /** Content is loaded but no reviewed athlete can be dealt. */
+    data object Empty : TableUiState
+
+    /**
+     * A deal on the table. [number] counts deals (it keys the deal animation) and [seed] places
+     * the cards with `layoutTable`. The first [dealtCount] cards were dealt; the rest were put
+     * down from the overlay since, each into a free slot.
+     *
+     * [personalised] is true when the deal had interests to go on. [interests] are the strongest
+     * ones as they are now, and [forYou] is how many cards of a deal are not wildcards.
+     * [bannerHidden] is true when the user has hidden the "Dealt for you" banner.
+     * [deck] names the extra deck the cards came from (task 534); null for the featured deck.
+     */
+    data class Dealt(
+        val number: Int,
+        val seed: Long,
+        val cards: List<TableCardUi>,
+        val notice: TableNotice?,
+        val dealtCount: Int = cards.size,
+        val personalised: Boolean = false,
+        val interests: List<InterestRow> = emptyList(),
+        val forYou: Int = TableViewModel.PHONE_CARDS - TableViewModel.WILDCARDS,
+        val bannerHidden: Boolean = false,
+        val deck: DeckLabel? = null,
+    ) : TableUiState {
+        /** Whether the table shows the "Dealt for you" banner: a personalised deal it is not hidden on. */
+        val banner: Boolean get() = personalised && interests.isNotEmpty() && !bannerHidden
+    }
+}
+
+/** The extra deck a deal came from: the pack's [title], and [team] when the deck is one team's. */
+data class DeckLabel(
+    val title: String,
+    val team: String?,
+)
+
+/**
+ * The card table (Home). Deals [cardCount] cards from the reviewed pack athletes once content is
+ * [ready], and again on [dealAgain]. Pinned cards are dealt every time (they count toward
+ * [cardCount]); pin and badge changes update the cards on the table without a new deal.
+ * A pinned athlete outside the reviewed pack is not dealt (decision 3) but still lies on the
+ * table: [live] fetches it (the app passes `AthleteRepository.athlete`).
+ *
+ * [columns] is the table's column count until the screen reports the one it laid out
+ * (it sets [columns]); [putDown] uses it to tell whether a free slot is left.
+ *
+ * [bannerHidden] is the stored choice to hide the "Dealt for you" banner, and [saveBannerHidden]
+ * stores a new one (the app passes `SettingsRepository`; task 418).
+ *
+ * [online] says whether there is a network; [offline] drives the table's note (task 428).
+ *
+ * [deck] is the stored deck choice and [saveDeck] stores a new one (task 534). The featured deck
+ * deals reviewed athletes only; an extra pack's deck deals its athletes, reviewed or not.
+ *
+ * [seen] keeps each deck's cards already dealt in this round (task 556): a deal shows the deck's
+ * unseen cards first, and the round starts again once the whole deck has been shown.
+ */
+@Suppress("TooManyFunctions") // one entry point per table action; the deal rules live in Dealer and Decks
+class TableViewModel(
+    private val content: ContentRepository,
+    private val user: UserRepository,
+    private val interests: InterestRepository,
+    private val dealer: Dealer,
+    ready: StateFlow<Boolean>,
+    cardCount: Int = PHONE_CARDS,
+    private val random: JavaRandom = JavaRandom(),
+    private val live: suspend (String) -> Athlete? = { null },
+    columns: Int = PHONE_COLUMNS,
+    bannerHidden: Flow<Boolean> = flowOf(false),
+    private val saveBannerHidden: suspend (Boolean) -> Unit = {},
+    online: Flow<Boolean> = flowOf(true),
+    private val deck: Flow<DeckChoice> = flowOf(DeckChoice()),
+    private val saveDeck: suspend (DeckChoice) -> Unit = {},
+    private val seen: SeenCards = InMemorySeenCards(),
+) : ViewModel() {
+    /** The deck the user chose in this session; null until it is read from [deck]. */
+    private val chosen = MutableStateFlow<DeckChoice?>(null)
+
+    /** What the deck choice offers; null while no extra pack is installed. */
+    val decks: StateFlow<DeckOptions?> =
+        combine(content.extraPacks, chosen) { extras, choice -> Decks.options(choice ?: DeckChoice(), extras) }
+            .stateIn(viewModelScope, SharingStarted.WhileSubscribed(), null)
+
+    /** Deals from [choice] at once and keeps it for the next start. */
+    fun chooseDeck(choice: DeckChoice) {
+        chosen.value = choice
+        viewModelScope.launch { saveDeck(choice) }
+        val previous = dealing
+        dealing =
+            viewModelScope.launch {
+                previous?.join()
+                deal()
+            }
+    }
+
+    val offline: StateFlow<Boolean> =
+        online.map { !it }.stateIn(viewModelScope, SharingStarted.WhileSubscribed(), false)
+
+    /** The table's column count; the table screen sets the one it picked from the window (task 419). */
+    var columns: Int = columns
+        set(value) {
+            if (value > 0) field = value
+        }
+
+    /**
+     * Cards per deal: the device's baseline until the table screen sets the number its window holds
+     * (task 554). A new number takes effect at the next deal; the cards on the table stay.
+     */
+    var cardCount: Int = cardCount
+        set(value) {
+            if (value > 0) field = value
+        }
+
+    /** Hides the "Dealt for you" banner, or with false brings it back; the choice is kept. */
+    fun setBannerHidden(hidden: Boolean) {
+        viewModelScope.launch { saveBannerHidden(hidden) }
+    }
+
+    private data class Card(
+        val athlete: Athlete,
+        val wildcard: Boolean,
+        val landings: Int = 0,
+    )
+
+    private data class Deal(
+        val number: Int,
+        val seed: Long,
+        val cards: List<Card>,
+        val notice: TableNotice?,
+        val dealtCount: Int = cards.size,
+        val personalised: Boolean = false,
+        val deck: DeckChoice = DeckChoice(),
+        val size: Int = cards.size,
+    )
+
+    private sealed interface Table {
+        data object Loading : Table
+
+        data object Empty : Table
+
+        data class Dealt(
+            val deal: Deal,
+        ) : Table
+    }
+
+    private val table = MutableStateFlow<Table>(Table.Loading)
+    private var dealing: Job? = null
+
+    val state: StateFlow<TableUiState> =
+        combine(table, user.pins, interests.weights, bannerHidden) { table, pins, weights, hidden ->
+            when (table) {
+                Table.Loading -> {
+                    TableUiState.Loading
+                }
+
+                Table.Empty -> {
+                    TableUiState.Empty
+                }
+
+                is Table.Dealt -> {
+                    table.deal
+                        .toUi(
+                            pins.associateBy { it.athleteId },
+                            weights,
+                        ).copy(bannerHidden = hidden)
+                }
+            }
+        }.stateIn(viewModelScope, SharingStarted.Eagerly, TableUiState.Loading)
+
+    init {
+        dealing =
+            viewModelScope.launch {
+                ready.first { it }
+                deal()
+            }
+    }
+
+    /** Tapping the deck, or the "Deal again" accessibility action. */
+    fun dealAgain() {
+        if (dealing?.isActive == true) return
+        dealing = viewModelScope.launch { deal() }
+    }
+
+    /** Forgets every learned interest. The cards stay; the next deal is random. */
+    fun resetInterests() {
+        viewModelScope.launch { interests.reset() }
+    }
+
+    /** Hides the toast or the tip. */
+    fun dismissNotice() {
+        table.update { if (it is Table.Dealt) Table.Dealt(it.deal.copy(notice = null)) else it }
+    }
+
+    /**
+     * Puts [athlete]'s card down after the overlay closes. A card already on the table lands back
+     * in its place. Another goes into a free slot of the table's grid (sized for [cardCount]); when the grid is full it
+     * takes the place of the last card that is neither pinned nor put down. A card put down while
+     * a deal is being made waits for it; with no table to lie on, nothing happens.
+     */
+    fun putDown(athlete: Athlete) {
+        viewModelScope.launch {
+            // A linked card can be closed before the first deal is on the table.
+            dealing?.join()
+            val pinned = user.pins.first().mapTo(mutableSetOf()) { it.athleteId }
+            table.update { table ->
+                if (table is Table.Dealt) Table.Dealt(table.deal.putDown(athlete, pinned)) else table
+            }
+        }
+    }
+
+    private fun Deal.putDown(
+        athlete: Athlete,
+        pinned: Set<String>,
+    ): Deal {
+        val index = cards.indexOfFirst { it.athlete.id == athlete.id }
+        if (index >= 0) {
+            return copy(
+                cards =
+                    cards.toMutableList().also {
+                        it[index] =
+                            it[index].copy(landings = it[index].landings + 1)
+                    },
+            )
+        }
+        val landed = Card(athlete, wildcard = false, landings = 1)
+        // The grid has room for a full deal, rounded up to whole rows (10 cards: 12 slots on phones).
+        val capacity = (maxOf(cards.size, size) + columns - 1) / columns * columns
+        val replaced =
+            cards.indices.take(dealtCount).lastOrNull { i ->
+                cards[i].landings == 0 && cards[i].athlete.id !in pinned
+            }
+        return when {
+            cards.size < capacity || replaced == null -> copy(cards = cards + landed)
+            else -> copy(cards = cards.toMutableList().also { it[replaced] = landed })
+        }
+    }
+
+    /** Saves the table position a pinned card was given, so it keeps it at the next deal. */
+    fun keepSlot(
+        athleteId: String,
+        slot: Int,
+    ) {
+        viewModelScope.launch { user.setSlot(athleteId, slot) }
+    }
+
+    /**
+     * Saves where card [athleteId] was dropped (task 555), so a pinned card lies there again after
+     * a restart or the next deal. Kept only for pinned cards; an unpinned card's drop is ignored.
+     */
+    fun keepSpot(
+        athleteId: String,
+        spot: TableSpot,
+    ) {
+        viewModelScope.launch { user.setSpot(athleteId, spot) }
+    }
+
+    private suspend fun deal() {
+        val choice = chosen.value ?: deck.first().also { chosen.compareAndSet(null, it) }
+        val extras = content.extraPacks.value
+        val used = Decks.effective(choice, extras)
+        val pool = Decks.pool(used, content.packs.value.values, extras)
+        if (pool.isEmpty()) {
+            table.value = Table.Empty
+            return
+        }
+        val pins = user.pins.first().mapTo(mutableSetOf()) { it.athleteId }
+        val poolIds = pool.mapTo(mutableSetOf()) { it.id }
+        val size = cardCount
+        val livePins = pins.filter { it !in poolIds }.mapNotNull { live(it) }.take(size)
+        val weights = interests.weights.first()
+        val seenBefore = seen.get(used)
+        val dealt = dealer.deal(pool, pins, weights, size - livePins.size, WILDCARDS, seenBefore)
+        seen.set(used, Dealer.nextSeen(pool, pins, seenBefore, dealt))
+        val previous = (table.value as? Table.Dealt)?.deal
+        val notice =
+            when {
+                weights.isEmpty() -> TableNotice.RANDOM_DEAL
+                previous == null -> TableNotice.TIP
+                else -> null
+            }
+        table.value =
+            Table.Dealt(
+                Deal(
+                    number = (previous?.number ?: 0) + 1,
+                    seed = random.nextLong(),
+                    cards =
+                        livePins.map { Card(it, wildcard = false) } +
+                            // A deal with no interests to go on is all random: no card is a wildcard.
+                            dealt.map { Card(it.athlete, wildcard = it.wildcard && weights.isNotEmpty()) },
+                    notice = notice,
+                    personalised = weights.isNotEmpty(),
+                    deck = used,
+                    size = size,
+                ),
+            )
+    }
+
+    private fun Deal.toUi(
+        pins: Map<String, Pin>,
+        weights: List<Interest>,
+    ) = TableUiState.Dealt(
+        number = number,
+        seed = seed,
+        cards =
+            cards.map { card ->
+                val pin = pins[card.athlete.id]
+                TableCardUi(
+                    card.athlete,
+                    card.wildcard,
+                    pinned = pin != null,
+                    badge = pin?.badge,
+                    slot = pin?.slot,
+                    landings = card.landings,
+                    spot = pin?.spot,
+                )
+            },
+        notice = notice,
+        dealtCount = dealtCount,
+        personalised = personalised,
+        interests = interestRows(weights, withSports = sportCount(content) > 1) { content.sport(it)?.name },
+        forYou = size - WILDCARDS,
+        deck =
+            deck.packId?.let { id ->
+                DeckLabel(content.extraPacks.value[id]?.title ?: id, deck.team)
+            },
+    )
+
+    companion object {
+        /**
+         * Cards per deal on phones and on tablets (PLAN.md section 11, decision 2): the baseline.
+         * A window with room for more roomy cards deals more (task 554, `TableGeometry.capacity`).
+         */
+        const val PHONE_CARDS = 10
+        const val TABLET_CARDS = 16
+        const val WILDCARDS = 2
+        const val TABLET_MIN_WIDTH_DP = 600
+        const val PHONE_COLUMNS = 4
+        const val NARROW_COLUMNS = 3
+
+        /** Phones at least this wide (dp) lay the table out in four columns (task 419). */
+        const val FOUR_COLUMN_MIN_WIDTH_DP = 336
+
+        /**
+         * A first guess at the table's columns before the screen sets [columns]:
+         * four, or three on a phone narrower than [FOUR_COLUMN_MIN_WIDTH_DP].
+         */
+        fun columns(smallestWidthDp: Int): Int =
+            if (smallestWidthDp < FOUR_COLUMN_MIN_WIDTH_DP) NARROW_COLUMNS else PHONE_COLUMNS
+
+        /** The system bars a window's height includes, guessed (dp), until the table is measured. */
+        private const val BARS_GUESS_DP = 80
+
+        /**
+         * Cards for the first deal, before the table screen has measured the table: what a window
+         * of [window]'s size in dp holds, less a guess at the system bars (task 554).
+         */
+        fun firstCardCount(window: WindowDp): Int =
+            TableGeometry.capacity(
+                window.widthDp.toFloat(),
+                (window.heightDp - BARS_GUESS_DP).toFloat(),
+                cardCount(window.smallestWidthDp),
+                window.fontScale,
+            )
+
+        fun cardCount(smallestWidthDp: Int): Int =
+            if (smallestWidthDp >=
+                TABLET_MIN_WIDTH_DP
+            ) {
+                TABLET_CARDS
+            } else {
+                PHONE_CARDS
+            }
+    }
+}
+
+/** How many sports the packs have athletes for: while it is one, interests leave sport out. */
+private fun sportCount(content: ContentRepository): Int =
+    content.packs.value.values
+        .flatMap { it.athletes }
+        .mapTo(mutableSetOf()) { it.sport }
+        .size

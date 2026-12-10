@@ -19,6 +19,7 @@ import com.code7.fandeck.data.wikidata.WikidataApi
 import com.code7.fandeck.data.wikidata.WikimediaClient
 import com.code7.fandeck.data.wikidata.WikipediaApi
 import com.code7.fandeck.data.wikidata.fanDeckUserAgent
+import com.code7.fandeck.domain.table.WindowDp
 import io.ktor.client.engine.HttpClientEngine
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
@@ -52,6 +53,9 @@ interface AppPlatform {
 
     /** Whether the device has a working network: the current answer first, then every change. */
     fun online(): Flow<Boolean>
+
+    /** The window in dp at startup, for the first deal's guess at how many cards fit. */
+    fun window(): WindowDp
 
     /** The HTTP engine for the Wikimedia, YouTube and Bluesky clients. */
     fun httpEngine(): HttpClientEngine = defaultHttpEngine()
@@ -139,6 +143,9 @@ class AppContainer(
             Dispatchers.IO,
         )
     }
+
+    /** The window in dp right now (the table's first deal is sized from it). */
+    fun window(): WindowDp = platform.window()
 
     /** Loads the bundled content, then marks the container ready (also when nothing could be loaded). */
     suspend fun start() {

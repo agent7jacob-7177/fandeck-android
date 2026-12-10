@@ -232,3 +232,14 @@ private fun generatePlacements(
 
     return placements
 }
+
+/**
+ * The app window in dp, as Android's `Configuration` gives it (`screenWidthDp`, `screenHeightDp`,
+ * `smallestScreenWidthDp`, `fontScale`): the first deal's guess before the table is measured.
+ */
+data class WindowDp(
+    val widthDp: Int,
+    val heightDp: Int,
+    val smallestWidthDp: Int,
+    val fontScale: Float,
+)

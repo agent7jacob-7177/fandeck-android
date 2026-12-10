@@ -14,6 +14,7 @@ import com.code7.fandeck.MainActivity
 import com.code7.fandeck.R
 import com.code7.fandeck.data.model.SportConfig
 import com.code7.fandeck.data.user.Pin
+import com.code7.fandeck.ui.table.PinAlertsChannel
 import java.util.Locale
 
 /** Builds and posts the "Pinned cards" notification, one per athlete (screen 9). */
@@ -136,7 +137,7 @@ class PinnedNotifier(
         )
 
     companion object {
-        const val CHANNEL_ID = "pinned_cards"
+        const val CHANNEL_ID = PinAlertsChannel.ID
         const val NOTIFICATION_ID = 1
         const val EXTRA_ATHLETE_ID = "com.code7.fandeck.extra.ATHLETE_ID"
         private const val ACTION_OPEN_CARD = "com.code7.fandeck.action.OPEN_CARD"

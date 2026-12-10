@@ -1,6 +1,5 @@
 package com.code7.fandeck.ui.search
 
-import android.content.Context
 import androidx.compose.foundation.layout.height
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.test.assertIsDisplayed
@@ -10,10 +9,22 @@ import androidx.compose.ui.test.onNodeWithContentDescription
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
 import androidx.compose.ui.unit.dp
-import androidx.test.core.app.ApplicationProvider
-import com.code7.fandeck.R
 import com.code7.fandeck.data.wikidata.SearchHit
+import com.code7.fandeck.resources.Res
+import com.code7.fandeck.resources.search_clear
+import com.code7.fandeck.resources.search_close
+import com.code7.fandeck.resources.search_error
+import com.code7.fandeck.resources.search_featured
+import com.code7.fandeck.resources.search_hint
+import com.code7.fandeck.resources.search_label
+import com.code7.fandeck.resources.search_live
+import com.code7.fandeck.resources.search_loading
+import com.code7.fandeck.resources.search_offline
+import com.code7.fandeck.resources.search_retry
 import com.code7.fandeck.ui.theme.FanDeckTheme
+import kotlinx.coroutines.runBlocking
+import org.jetbrains.compose.resources.StringResource
+import org.jetbrains.compose.resources.getString
 import org.junit.Assert.assertEquals
 import org.junit.Rule
 import org.junit.Test
@@ -26,8 +37,6 @@ import org.robolectric.annotation.Config
 class SearchScreenTest {
     @get:Rule
     val rule = createComposeRule()
-
-    private val context = ApplicationProvider.getApplicationContext<Context>()
 
     private fun show(
         state: SearchUiState,
@@ -42,14 +51,14 @@ class SearchScreenTest {
     @Test
     fun `idle shows the hint`() {
         show(SearchUiState())
-        rule.onNodeWithText(context.getString(R.string.search_hint)).assertIsDisplayed()
-        rule.onNodeWithContentDescription(context.getString(R.string.search_label)).assertIsDisplayed()
+        rule.onNodeWithText(text(Res.string.search_hint)).assertIsDisplayed()
+        rule.onNodeWithContentDescription(text(Res.string.search_label)).assertIsDisplayed()
     }
 
     @Test
     fun `loading shows progress text`() {
         show(SearchUiState("a", SearchUiState.Status.Loading))
-        rule.onNodeWithText(context.getString(R.string.search_loading)).assertIsDisplayed()
+        rule.onNodeWithText(text(Res.string.search_loading)).assertIsDisplayed()
     }
 
     @Test
@@ -62,8 +71,8 @@ class SearchScreenTest {
     fun `error shows message and retry calls back`() {
         var retries = 0
         show(SearchUiState("a", SearchUiState.Status.Error), onRetry = { retries++ })
-        rule.onNodeWithText(context.getString(R.string.search_error)).assertIsDisplayed()
-        rule.onNodeWithText(context.getString(R.string.search_retry)).performClick()
+        rule.onNodeWithText(text(Res.string.search_error)).assertIsDisplayed()
+        rule.onNodeWithText(text(Res.string.search_retry)).performClick()
         assertEquals(1, retries)
     }
 
@@ -82,7 +91,7 @@ class SearchScreenTest {
     fun `clear button empties the term and is hidden for an empty term`() {
         var term: String? = null
         show(SearchUiState("abc"), onTermChange = { term = it })
-        rule.onNodeWithContentDescription(context.getString(R.string.search_clear)).performClick()
+        rule.onNodeWithContentDescription(text(Res.string.search_clear)).performClick()
         assertEquals("", term)
     }
 
@@ -92,7 +101,7 @@ class SearchScreenTest {
         assertEquals(
             0,
             rule
-                .onAllNodes(hasText(context.getString(R.string.search_clear)))
+                .onAllNodes(hasText(text(Res.string.search_clear)))
                 .fetchSemanticsNodes()
                 .size,
         )
@@ -106,7 +115,7 @@ class SearchScreenTest {
                 SearchHit("Q3", "Live Athlete", "a cricketer"),
             )
         show(SearchUiState("ath", SearchUiState.Status.Results(hits, setOf("Q1"))))
-        rule.onNodeWithText(context.getString(R.string.search_featured, 1).uppercase()).assertIsDisplayed()
+        rule.onNodeWithText(text(Res.string.search_featured, 1).uppercase()).assertIsDisplayed()
     }
 
     @Test
@@ -122,7 +131,7 @@ class SearchScreenTest {
         val liveNodes =
             rule
                 .onAllNodes(
-                    hasText(context.getString(R.string.search_live).uppercase(), ignoreCase = false),
+                    hasText(text(Res.string.search_live).uppercase(), ignoreCase = false),
                 ).fetchSemanticsNodes()
         assertEquals(1, liveNodes.size)
     }
@@ -137,7 +146,7 @@ class SearchScreenTest {
         assertEquals(
             0,
             rule
-                .onAllNodes(hasText(context.getString(R.string.search_live).uppercase()))
+                .onAllNodes(hasText(text(Res.string.search_live).uppercase()))
                 .fetchSemanticsNodes()
                 .size,
         )
@@ -182,7 +191,7 @@ class SearchScreenTest {
         rule.setContent {
             FanDeckTheme { SearchContent(SearchUiState(), {}, {}, {}, onClose = { closed++ }) }
         }
-        rule.onNodeWithContentDescription(context.getString(R.string.search_close)).performClick()
+        rule.onNodeWithContentDescription(text(Res.string.search_close)).performClick()
         assertEquals(1, closed)
     }
 
@@ -190,7 +199,7 @@ class SearchScreenTest {
     fun `offline results say live results need a connection`() {
         val hits = listOf(SearchHit("Q1", "First Athlete", "a footballer"))
         show(SearchUiState("first", SearchUiState.Status.Results(hits, setOf("Q1"), offline = true)))
-        rule.onNodeWithText(context.getString(R.string.search_offline)).assertIsDisplayed()
+        rule.onNodeWithText(text(Res.string.search_offline)).assertIsDisplayed()
     }
 
     /** A landscape phone with the keyboard up leaves about this much; Retry must still show. */
@@ -201,6 +210,12 @@ class SearchScreenTest {
                 SearchContent(SearchUiState("a", SearchUiState.Status.Error), {}, {}, {}, Modifier.height(140.dp))
             }
         }
-        rule.onNodeWithText(context.getString(R.string.search_retry)).assertIsDisplayed()
+        rule.onNodeWithText(text(Res.string.search_retry)).assertIsDisplayed()
     }
 }
+
+/** The text of [res] (Compose Multiplatform resources, as the screen shows it). */
+private fun text(
+    res: StringResource,
+    vararg args: Any,
+): String = runBlocking { getString(res, *args) }

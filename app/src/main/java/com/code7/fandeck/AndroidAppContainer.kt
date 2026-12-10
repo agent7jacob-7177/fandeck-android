@@ -13,6 +13,7 @@ import com.code7.fandeck.data.image.create
 import com.code7.fandeck.data.net.onlineFlow
 import com.code7.fandeck.data.user.FanDeckDatabase
 import com.code7.fandeck.data.user.create
+import com.code7.fandeck.domain.table.WindowDp
 import com.code7.fandeck.work.ContentUpdateWorker
 import com.code7.fandeck.work.PinnedStatsSchedule
 import kotlinx.coroutines.CoroutineScope
@@ -50,6 +51,11 @@ private class AndroidAppPlatform(
     override fun imageLoader(userAgent: String): ImageLoader = PhotoImageLoader.create(context, userAgent)
 
     override fun online(): Flow<Boolean> = onlineFlow(context.applicationContext)
+
+    override fun window(): WindowDp =
+        context.resources.configuration.let {
+            WindowDp(it.screenWidthDp, it.screenHeightDp, it.smallestScreenWidthDp, it.fontScale)
+        }
 
     override fun startBackgroundWork(
         container: AppContainer,

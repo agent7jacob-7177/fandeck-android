@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+  <!-- The separator between position and country on a card face. -->
+  <string name="table_card_meta">%1$s · %2$s</string>
+  <string name="table_card_wildcard">Wildcard</string>
+  <string name="table_card_back_letter">F</string>
+  <!-- Appended, in this order, to "Name, position, country" in the card's content description,
+       followed by the card's badge when it has one. -->
+  <string name="table_card_description_part">%1$s, %2$s</string>
+  <string name="table_card_description_pinned">pinned</string>
+  <string name="table_card_description_wildcard">wildcard</string>
+  <!-- Table screen (Home). -->
+  <!-- The logo is split so the second half can be drawn in amber: "Fan" + "Deck". -->
+  <string name="table_logo_start">Fan</string>
+  <string name="table_logo_end">Deck</string>
+  <string name="table_search">Search athletes</string>
+  <string name="table_deal_again">Deal again</string>
+  <string name="table_cards">Cards on the table</string>
+  <string name="table_pick_up">Pick up</string>
+  <plurals name="table_dealt_random">
+    <item quantity="one">Dealt %1$d card at random</item>
+    <item quantity="other">Dealt %1$d cards at random</item>
+  </plurals>
+  <string name="table_dealt_random_hint">Tap one to pick it up</string>
+  <!-- The words in <b> are drawn in amber. -->
+  <string name="table_tip">&lt;b>Tap&lt;/b> to pick up · &lt;b>hold&lt;/b> to pin · &lt;b>deck&lt;/b> deals again</string>
+  <string name="table_dismiss">Dismiss</string>
+  <string name="table_empty">No cards to deal yet</string>
+  <!-- The small note on the table while there is no network (task 428). -->
+  <string name="table_offline">Offline</string>
+  <string name="table_offline_description">You are offline. Saved cards still work.</string>
+</resources>
