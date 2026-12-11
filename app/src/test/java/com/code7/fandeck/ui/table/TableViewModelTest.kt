@@ -18,6 +18,7 @@ import com.code7.fandeck.domain.table.Dealer
 import com.code7.fandeck.ui.until
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.ExperimentalCoroutinesApi
+import kotlinx.coroutines.Job
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.test.StandardTestDispatcher
@@ -42,23 +43,29 @@ import java.util.Random
 @RunWith(RobolectricTestRunner::class)
 @Config(sdk = [35])
 class TableViewModelTest {
-    private val dispatcher = StandardTestDispatcher()
+    private val testDispatcher = StandardTestDispatcher()
     private val json = Json { ignoreUnknownKeys = true }
     private val context = ApplicationProvider.getApplicationContext<Context>()
     private val db =
         Room.inMemoryDatabaseBuilder(context, FanDeckDatabase::class.java).allowMainThreadQueries().build()
     private val user = UserRepository(db.userDao())
-    private val interests = InterestRepository(db.interestDao(), io = dispatcher)
+    private val interests = InterestRepository(db.interestDao(), io = testDispatcher)
     private val ready = MutableStateFlow(false)
+    private var testScope: TestScope? = null
 
     private val reviewed = (1..14).map { athlete(it, reviewed = true) }
     private val unreviewed = (15..16).map { athlete(it, reviewed = false) }
 
     @Before
-    fun setUp() = Dispatchers.setMain(dispatcher)
+    fun setUp() {
+        Dispatchers.setMain(testDispatcher)
+    }
 
     @After
     fun tearDown() {
+        // Cancel any background coroutines from the test scope so that
+        // resetMain() does not throw IllegalStateException.
+        testScope?.backgroundScope?.coroutineContext?.get(Job)?.cancel()
         Dispatchers.resetMain()
         db.close()
     }
@@ -87,7 +94,7 @@ class TableViewModelTest {
             ContentSource { path -> checkNotNull(files[path]) },
             File(context.cacheDir, "table-test-${System.nanoTime()}"),
             json,
-            dispatcher,
+            testDispatcher,
         )
     }
 
@@ -97,7 +104,8 @@ class TableViewModelTest {
         live: suspend (String) -> Athlete? = { null },
         bannerHidden: MutableStateFlow<Boolean> = MutableStateFlow(false),
         block: suspend TestScope.(TableViewModel) -> Unit,
-    ) = runTest(dispatcher) {
+    ) = runTest(testDispatcher) {
+        testScope = this
         val content = content(athletes)
         content.load()
         block(
