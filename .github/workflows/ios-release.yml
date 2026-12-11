@@ -98,21 +98,15 @@ jobs:
           chmod 600 "$key_path"
           echo "ASC_KEY_PATH=$key_path" >> "$GITHUB_ENV"
 
-      - name: Create a temporary keychain
+      - name: Unlock the build Mac's signing keychain
+        # Persistent per-Mac keychain (code7/ios-builders/README.md): the runners are launchd daemons with
+        # no login keychain, and a per-job temp keychain made Xcode fail with "Write permissions error"
+        # and raced between the three runners on one Mac. The Apple Distribution certificate Xcode creates
+        # through the API key stays here and is reused, so we don't hit Apple's certificate limit.
         run: |
-          keychain="$RUNNER_TEMP/release-signing.keychain-db"
-          password=$(openssl rand -base64 32)
-          echo "::add-mask::$password"
-          # Remember the user's keychain setup so the cleanup step can put it back.
-          security default-keychain -d user | xargs > "$RUNNER_TEMP/keychain-default"
-          security list-keychains -d user | xargs > "$RUNNER_TEMP/keychain-list"
-          security create-keychain -p "$password" "$keychain"
-          security set-keychain-settings -lut 21600 "$keychain"
-          security unlock-keychain -p "$password" "$keychain"
-          # First in the search list and the default, so the certificate that Xcode creates through
-          # the API key lands here (and is gone with the keychain) instead of in the login keychain.
-          # shellcheck disable=SC2046
-          security list-keychains -d user -s "$keychain" $(cat "$RUNNER_TEMP/keychain-list")
+          keychain="$HOME/Library/Keychains/signing.keychain-db"
+          security unlock-keychain -p "$(cat "$HOME/.config/ci/keychain-pass")" "$keychain"
+          security list-keychains -d user -s "$keychain"
           security default-keychain -d user -s "$keychain"
           echo "RELEASE_KEYCHAIN=$keychain" >> "$GITHUB_ENV"
 
@@ -184,18 +178,6 @@ jobs:
           retention-days: 14
           if-no-files-found: ignore
 
-      - name: Delete the API key and the temporary keychain
+      - name: Delete the API key
         if: always()
-        run: |
-          rm -f "$RUNNER_TEMP"/AuthKey_*.p8 "$RUNNER_TEMP/ExportOptions.plist"
-          if [ -f "$RUNNER_TEMP/keychain-list" ]; then
-            # shellcheck disable=SC2046
-            security list-keychains -d user -s $(cat "$RUNNER_TEMP/keychain-list")
-          fi
-          if [ -s "$RUNNER_TEMP/keychain-default" ]; then
-            security default-keychain -d user -s "$(cat "$RUNNER_TEMP/keychain-default")"
-          fi
-          if [ -n "${RELEASE_KEYCHAIN:-}" ] && [ -f "$RELEASE_KEYCHAIN" ]; then
-            security delete-keychain "$RELEASE_KEYCHAIN"
-          fi
-          rm -f "$RUNNER_TEMP/keychain-list" "$RUNNER_TEMP/keychain-default"
+        run: rm -f "$RUNNER_TEMP"/AuthKey_*.p8 "$RUNNER_TEMP/ExportOptions.plist"
