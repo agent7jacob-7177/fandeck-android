@@ -66,3 +66,12 @@ python3 tools/content/spot_check.py page --athletes-dir soccer-wc2026 \
 ```
 
 A later `check_extra.py` run keeps approved cards approved (it refreshes their flags only). Results and open questions: `content/review/WC2026_REVIEW.md`.
+
+## League lists (docs/LEAGUE_PACKS.md)
+
+`mls.csv`, `epl.csv`, `laliga.csv`, `bundesliga.csv` and `ucl_extra.csv` use `wc2026.csv`'s columns, with `team` and `club` both the club name. `ucl2026_clubs.csv` names the 36 Champions League clubs in a `team` column, spelled as in the league lists: the app's Champions League deck matches the names exactly (`build_pack.py --register-club-deck`).
+
+```
+python3 tools/content/league_squads.py --league epl             # clubs, 18-40 a club, QIDs, no duplicates, live Wikidata
+python3 tools/content/league_squads.py --league epl --offline
+```

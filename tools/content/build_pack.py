@@ -25,6 +25,12 @@ app's assets alone: listing the pack is the separate `--register-extra` step.
 to content/v1/<path>: it bumps the pack's version in `extra_packs`, writes pack_id, title, sport and
 pack_version into the pack file, and copies only index.json into the app's assets (extra packs are
 downloaded, never bundled).
+
+`--register-club-deck` lists a deck that is a view over the extra packs by club (DATA_FORMAT section 3,
+`club_decks`), from the `team` column of a content/lists/ file:
+
+    python3 tools/content/build_pack.py --register-club-deck soccer-ucl --title "Champions League" \
+        --list ucl2026_clubs.csv
 """
 from __future__ import annotations
 
@@ -547,6 +553,29 @@ def register_extra_pack(path: str, pack_id: str, title: str) -> dict:
     return {"pack_id": pack_id, "pack_version": version, "count": len(athletes), "validate_ok": _run_validate()}
 
 
+def register_club_deck(deck_id: str, title: str, list_csv: str, sport: str) -> dict:
+    """List (or replace) a club deck in index.json from the `team` column of content/lists/<list_csv>."""
+    import csv
+
+    with open(BASE / "content" / "lists" / list_csv, newline="", encoding="utf-8") as f:
+        clubs = [(row.get("team") or "").strip() for row in csv.DictReader(f)]
+    clubs = list(dict.fromkeys(c for c in clubs if c))
+    if not re.fullmatch(r"[a-z0-9][a-z0-9-]{0,63}", deck_id) or not title.strip() or not clubs:
+        raise ValueError(f"a club deck needs a valid id, a title and a `team` column in {list_csv}")
+    index = _load_json(INDEX_PATH)
+    if sport not in {s.get("id") for s in index.get("sports", [])}:
+        raise ValueError(f"sport '{sport}' is not listed in index.json")
+    if deck_id in {p.get("pack_id") for p in index.get("extra_packs", [])}:
+        raise ValueError(f"{deck_id} is already an extra pack")
+    entry = {"deck_id": deck_id, "sport": sport, "title": title, "clubs": clubs}
+    decks = [d for d in index.get("club_decks", []) if d.get("deck_id") != deck_id]
+    index["club_decks"] = decks + [entry]
+    _write_json(INDEX_PATH, index)
+    _copy_to_assets(INDEX_PATH, ASSETS_DIR / "index.json")
+    print(f"Listed club deck {deck_id} with {len(clubs)} clubs")
+    return entry
+
+
 def build_extra_pack(
     path: str,
     athletes_dir: str,
@@ -638,6 +667,8 @@ def main() -> None:
         metavar="PATH",
         help="List the extra pack at content/v1/PATH in index.json (needs --pack-id and --title)",
     )
+    parser.add_argument("--register-club-deck", metavar="DECK_ID",
+                        help="List a deck over the extra packs by the clubs in --list")
     parser.add_argument("--pack-id", help="The extra pack's pack_id, e.g. soccer-wc2026")
     parser.add_argument("--title", help="The extra pack's title, e.g. 'World Cup 2026'")
     parser.add_argument(
@@ -658,6 +689,11 @@ def main() -> None:
         print(json.dumps({k: v for k, v in result.items() if k != "left_out"} | {"left_out": len(result["left_out"])}, indent=2))
         sys.exit(0)
 
+    if args.register_club_deck:
+        if not args.title or not args.list:
+            parser.error("--register-club-deck needs --title and --list")
+        register_club_deck(args.register_club_deck, args.title, args.list, args.sport)
+        return
     if args.register_extra:
         if not args.pack_id or not args.title:
             parser.error("--register-extra needs --pack-id and --title")

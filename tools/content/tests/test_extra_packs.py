@@ -283,3 +283,29 @@ def test_partial_dates_follow_the_app_parser():
     assert not validate._ok_date("2022-23")
     assert not validate._ok_date("2015-6")
     assert not validate._ok_date("2015-02-30")
+
+
+# ── Club decks (task 819) ───────────────────────────────────────────────────
+
+
+def test_register_club_deck_lists_each_club_once_and_replaces(tmp_path, monkeypatch):
+    lists = tmp_path / "content" / "lists"
+    lists.mkdir(parents=True)
+    (lists / "clubs.csv").write_text("team\nArsenal\nCeltic\nArsenal\n", encoding="utf-8")
+    index_path = tmp_path / "index.json"
+    index_path.write_text(json.dumps(_wc_index()), encoding="utf-8")
+    monkeypatch.setattr(bp, "BASE", tmp_path)
+    monkeypatch.setattr(bp, "INDEX_PATH", index_path)
+    monkeypatch.setattr(bp, "ASSETS_DIR", tmp_path / "assets")
+
+    for title in ("Old title", "Champions League"):
+        bp.register_club_deck("soccer-ucl", title, "clubs.csv", "soccer")
+
+    decks = json.loads(index_path.read_text(encoding="utf-8"))["club_decks"]
+    assert decks == [{"deck_id": "soccer-ucl", "sport": "soccer", "title": "Champions League",
+                      "clubs": ["Arsenal", "Celtic"]}]
+    assert (tmp_path / "assets" / "index.json").read_text() == index_path.read_text()
+    with pytest.raises(ValueError):
+        bp.register_club_deck("soccer-wc2026", "Taken", "clubs.csv", "soccer")
+    with pytest.raises(ValueError):
+        bp.register_club_deck("soccer-ucl", "Unknown sport", "clubs.csv", "chess")
