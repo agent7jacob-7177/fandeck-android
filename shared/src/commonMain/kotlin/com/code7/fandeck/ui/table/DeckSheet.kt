@@ -72,6 +72,7 @@ import com.code7.fandeck.resources.deck_pack_detail
 import com.code7.fandeck.resources.deck_sheet_subtitle
 import com.code7.fandeck.resources.deck_sheet_title
 import com.code7.fandeck.resources.deck_team_label
+import com.code7.fandeck.ui.layout.tabletWidth
 import com.code7.fandeck.ui.platform.BackHandler
 import com.code7.fandeck.ui.theme.TableTokens
 import org.jetbrains.compose.resources.pluralStringResource
@@ -101,7 +102,7 @@ fun DeckSheetHost(
                     if (picked != options.current) onChoose(picked)
                     onDismiss()
                 },
-                modifier = Modifier.align(Alignment.BottomCenter).statusBarsPadding(),
+                modifier = Modifier.align(Alignment.BottomCenter).statusBarsPadding().tabletWidth(),
             )
         }
     }

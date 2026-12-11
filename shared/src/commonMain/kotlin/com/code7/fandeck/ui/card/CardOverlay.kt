@@ -82,6 +82,8 @@ import com.code7.fandeck.resources.overlay_pin
 import com.code7.fandeck.resources.overlay_share
 import com.code7.fandeck.resources.overlay_tap_year
 import com.code7.fandeck.resources.pin_options
+import com.code7.fandeck.ui.layout.TabletWidth
+import com.code7.fandeck.ui.layout.tabletArea
 import com.code7.fandeck.ui.platform.BackHandler
 import com.code7.fandeck.ui.platform.blurSupported
 import com.code7.fandeck.ui.theme.FanDeckTheme
@@ -546,6 +548,8 @@ private fun Lifted(
         Modifier
             .fillMaxSize()
             .windowInsetsPadding(WindowInsets.systemBars)
+            // A tablet keeps the card and its rail together in the middle.
+            .tabletArea(TabletWidth.Card, TabletWidth.CardHeight)
             .onGloballyPositioned { areaOrigin = it.positionInRoot() }
             .semantics { paneTitle = state.athlete.name },
     ) {
@@ -797,7 +801,12 @@ private fun Waiting(
     failed: Boolean,
     onClose: () -> Unit,
 ) {
-    Box(Modifier.fillMaxSize().windowInsetsPadding(WindowInsets.systemBars)) {
+    Box(
+        Modifier
+            .fillMaxSize()
+            .windowInsetsPadding(WindowInsets.systemBars)
+            .tabletArea(TabletWidth.Card, TabletWidth.CardHeight),
+    ) {
         Row(Modifier.padding(start = OverlaySpec.BarSide, top = OverlaySpec.BarTop)) {
             RoundButton(CloseIcon, stringResource(Res.string.overlay_close), on = false, onClick = onClose)
         }
