@@ -1,0 +1,277 @@
+# FanDeck regression suite
+
+Critical user journeys to check on Android and iOS. Written against `main` at `a65966f`.
+
+- **Smoke** (R1, R2, R3, R4, R5): run on every build, on one Android phone and one iPhone.
+- **Full** (all of R1-R12): run before a release, on the four devices below.
+
+Smoke uses bundled data only, so a network fault at Wikimedia or GitHub Pages can't fail a build.
+
+## Devices
+
+| Slot | Android | iOS |
+|---|---|---|
+| Phone | API 35 emulator, about 411 x 891 dp | iPhone 18 Pro simulator (the one CI uses) |
+| Tablet | Tablet emulator, smallest width 600 dp or more | iPad simulator |
+
+The app's minimum versions are Android API 26 and iOS 18.0. Run smoke on API 26 too before a release.
+
+## Data
+
+| Data | Where it comes from | Offline |
+|---|---|---|
+| Featured pack (60 soccer athletes, reviewed) and the index | Bundled in the app | Yes, from first launch |
+| World Cup 2026 pack (1248 athletes) | Downloaded from GitHub Pages by the daily content update | Only after it has been downloaded |
+| Athletes outside the packs | Wikidata, Wikipedia and Commons, live | Only from the cache of cards opened earlier |
+| Athlete photos | Wikimedia Commons | Only if cached; otherwise initials |
+
+"Clean install" below means the app's data is cleared. "Offline" means airplane mode.
+
+## Test names
+
+The "Covered by" lines name test classes. They are in `app/src/test/java/com/code7/fandeck/` (Robolectric UI, ViewModel and Roborazzi screenshot tests) and `shared/src/androidHostTest/kotlin/com/code7/fandeck/` (data and domain tests). All of these run on the JVM with Android code, so they cover the shared logic and layout but **not iOS behaviour**. Baseline images are in `app/src/test/screenshots/`.
+
+What runs on a real device or simulator today:
+
+- Android: `app/src/androidTest/.../SmokeTest.kt` (the table appears), on API 26, 30 and 35 (`instrumented.yml`).
+- iOS: `shared/src/iosTest/.../IosPlatformTest.kt` (database, settings, bundled content, date format, bold text), and `scripts/ios-screenshots.sh` (opens table, card, empty search and a search on an iPhone, and fails on a crash). It does not tap anything, and it does not run on iPad.
+
+## Journeys
+
+### R1. First launch, offline (smoke)
+
+**Data:** bundled only.
+
+1. Clean install, go offline, open the app.
+2. Wait for the deal to land.
+
+**Expected**
+- No crash. The table deals reviewed cards from the featured pack: 10 on a small phone, more where the window has room.
+- A "Dealt n cards at random" toast shows for about 4 s. No "Dealt for you" banner and no "Wildcard" tags.
+- Cards without a cached photo show initials. An "Offline" chip sits beside the deck.
+- No card lies under the top bar, the deck or the toast.
+
+**Platform:** the same on both. On iOS also check that nothing is under the notch or the home indicator.
+**Tablet/iPad:** at least 16 cards, card width capped, using the window in portrait and landscape.
+**Covered by:** `TableViewModelTest`, `TableScreenTest`, `TableGeometryTest`, `ContentRepositoryTest`, `TableScreenshotTest`, `OfflineScreenshotTest`, `SmokeTest` (Android), `ios-screenshots.sh` (`table`).
+
+### R2. Pick up a card, walk the career, put it back (smoke)
+
+**Data:** bundled only. Use Lionel Messi (`Q615`) or Cristiano Ronaldo (`Q11571`) if dealt, otherwise any card.
+
+1. Tap a card.
+2. Scroll the career rail and tap a year.
+3. Tap "Back to today".
+4. Close with the close button. Repeat, closing by tapping the dimmed table, and on Android with the system back.
+
+**Expected**
+- The card lifts, the table dims and blurs, and the career rail appears beside the card.
+- The year face shows the club for that year with whole-spell numbers and that year's awards.
+- Closing drops the card back to its place with a short glow. The table is not re-dealt.
+- A photo, when shown, has its credit.
+
+**Platform:** back: Android button or gesture; iOS edge swipe. Blur needs Android 12 (API 31) or later; older Android only dims.
+**Tablet/iPad:** card and rail stay together in the middle, not stretched.
+**Covered by:** `CardOverlayTest`, `CardOverlayViewModelTest`, `BigCardScreenshotTest`, `CareerRailScreenshotTest`, `CardOverlayScreenshotTest`, `TimelineBuilderTest`, `RailRowsTest`, `YearFaceClubTest`, `ios-screenshots.sh` (`card`).
+
+### R3. Search and open a result (smoke)
+
+**Data:** featured part: bundled. Live part: network (not part of smoke).
+
+1. Tap search at the top right and type `messi`.
+2. Tap the featured result, then close the card.
+3. (Full run) Search an athlete outside the packs, for example `LeBron James`, open the result and close it.
+
+**Expected**
+- Search opens over the blurred table. Results appear shortly after typing stops, featured matches first as cards.
+- Live results are listed under "Live results" and tagged "Unreviewed".
+- Closing a card opened from search closes search and lands the card on the table.
+- Clearing the term shows the hint again. The back arrow closes search.
+
+**Platform:** check that the keyboard does not hide results or controls on either. Android back closes the card first, then search.
+**Tablet/iPad:** search content is at most 640 dp wide and centred.
+**Covered by:** `NavHostTest`, `SearchViewModelTest`, `SearchScreenTest`, `SearchScreenshotTest`, `AthleteRepositoryTest`, `WikidataApiTest`, `ios-screenshots.sh` (`search`, `search-empty`).
+
+### R4. Search and open cards offline (smoke)
+
+**Data:** bundled. The full run also needs one athlete outside the packs, opened and pinned earlier while online.
+
+1. Go offline. Search `ronaldo` and open the featured result.
+2. Search a name that is in no pack.
+3. (Full run) Restart the app and open that pinned athlete's card on the table.
+
+**Expected**
+- Featured matches still appear, with "Live results need a connection", and the card opens with stats and career.
+- With no local match: "Search failed. Check your connection and try again." and a Retry button that stays above the keyboard, also in landscape.
+- The pinned athlete is on the table and opens from the cache. Offline search does not list them (it matches packs only); that is expected.
+- No crash and no endless spinner.
+
+**Platform:** the same on both. The iOS simulator uses the Mac's network, so turn the Mac's network off or use a device.
+**Tablet/iPad:** nothing extra.
+**Covered by:** `SearchViewModelTest`, `SearchExtraPackTest`, `AthleteRepositoryTest`, `OnlineTest`.
+
+### R5. Pin a card, keep it, unpin it (smoke)
+
+**Data:** bundled only.
+
+1. Hold a table card until the sheet opens. Leave alerts off and tap "Pin to table".
+2. Drag the pinned card somewhere else. Tap the deck.
+3. Force-stop the app and open it again.
+4. Hold the card and tap "Unpin card".
+
+**Expected**
+- The card shows as pinned. No notification permission prompt appears.
+- After the new deal and after the restart the pinned card is on the table, where it was dropped.
+- After unpinning it is an ordinary card again and may be gone at the next deal.
+
+**Also check (full run):** pinning from the lifted card's pin button and from a search result; the 21st pin is refused ("You can pin up to 20 cards").
+**Platform:** the same on both.
+**Tablet/iPad:** the sheet is centred and at most 640 dp wide. Rotate after dropping a card: it stays on the same part of the table, fully visible.
+**Covered by:** `PinSheetTest`, `CardOverlayTest`, `TableSpotTest`, `UserRepositoryTest`, `TableViewModelTest`, `PinSheetScreenshotTest`.
+
+### R6. Deal again and move cards
+
+**Data:** bundled only.
+
+1. Note the cards, then tap the deck several times.
+2. Drag an unpinned card, including past the table edge, then deal again.
+
+**Expected**
+- Each deal flies in from the deck. Unseen athletes come first; none repeats until the whole deck has been shown (pinned cards excepted).
+- A dragged card stays where it is dropped, stays inside the table, is on top, and is not picked up by the drag. It does not keep that place at the next deal.
+- With reduce motion on, cards appear without flights.
+
+**Platform:** the same on both. Cards drift slightly when the device tilts (motion sensor, device only).
+**Tablet/iPad:** cards fill the window without large empty bands, and none is clipped.
+**Covered by:** `DealerTest`, `TableLayoutTest`, `TableGeometryTest`, `TableScreenTest`, `TableDragScreenshotTest`, `TableTiltTest`.
+
+### R7. Interests: personalised deal, explanation, reset
+
+**Data:** bundled only.
+
+1. Clean install. Open three cards of one position or team, keeping each up for more than 5 s. Pin one.
+2. Deal again.
+3. Open "Why these?", then hide the banner and bring it back from the overflow menu.
+4. Choose "Reset interests" and deal again.
+
+**Expected**
+- The deal shows the "Dealt for you" banner, mostly matching cards and two tagged "Wildcard".
+- The sheet lists what was learned. The hide choice survives a restart.
+- After reset: no banner, no wildcard tags, a random deal. Pins stay.
+
+**Platform:** the same on both.
+**Tablet/iPad:** banner and sheet are centred; the banner covers no card.
+**Covered by:** `InterestSheetTest`, `InterestScoreTest`, `InterestRepositoryTest`, `DealerTest`, `InterestSheetScreenshotTest`.
+
+### R8. Download a pack and play its deck
+
+**Data:** network once, then offline.
+
+1. Clean install, online. Wait for the content update. Android: WorkManager runs it soon after the first start. iOS: it runs only from a background refresh that the system schedules (see Notes).
+2. Overflow > "Choose deck" > World Cup 2026 > one team > "Deal".
+3. Restart offline.
+4. Choose "Featured" again.
+
+**Expected**
+- "Choose deck" appears only once an extra pack is installed.
+- The deck deals that team only; unreviewed athletes carry the "Unreviewed" tag. A note beside the deck names the deck.
+- The choice and the cards survive an offline restart. An athlete in both packs appears once, as the reviewed card.
+- A failed or partial download leaves the previous content working.
+
+**Platform:** the first download differs, see step 1.
+**Tablet/iPad:** the deck sheet is centred in both orientations.
+**Covered by:** `ContentUpdaterTest`, `ExtraPacksTest`, `LeaguePacksTest`, `DecksTest`, `DeckSheetTest`, `TableDeckViewModelTest`, `DeckScreenshotTest`. No test runs the scheduled update itself.
+
+### R9. Pinned-card alerts and notification actions
+
+**Data:** network. A real change on Wikidata can't be forced, so the posting step relies on the tests below unless a test build or an injected snapshot is used.
+
+1. Hold a card, turn on "Tell me when the stats change", answer the permission prompt, and pin.
+2. Repeat with a clean install and deny the permission.
+3. Turn notifications off in system settings and open the pin sheet.
+4. When an alert arrives: tap it; on another, use "Unpin". Try both with the app closed.
+
+**Expected**
+- Allowed: the pin saves with alerts on. The first check only records a baseline and posts nothing.
+- Denied: the card is still pinned with alerts off, and the sheet or a message says why.
+- Blocked in settings: the sheet says so and "Open notification settings" works.
+- Tapping an alert opens the app with that card lifted. "Open card" does the same; "Unpin" removes the pin and does not open the app.
+
+**Platform:** Android asks for the permission on API 33 and later only, and has a "Pinned cards" channel. iOS asks the first time, and the system chooses when the daily check runs.
+**Tablet/iPad:** nothing extra.
+**Covered by:** `PinSheetTest`, `PinnedStatsWorkerTest`, `PinnedStatsScheduleTest`, `StatsDiffTest`, `MainActivityTest`, `NavHostTest` (linked card). Nothing covers the iOS notification code.
+
+### R10. Rotation, window size and tablet layout
+
+**Data:** bundled only.
+
+1. On the table, rotate. Repeat with a card lifted on a year face, with search open and with a pin sheet open.
+2. Background the app and return.
+3. iPad: run in Split View or Stage Manager and resize. Android: use split screen.
+
+**Expected**
+- The same deal, card, year, search term and sheet survive. Nothing is cut off or off screen.
+- After a resize the cards stay on the table; a new card count applies from the next deal.
+
+**Platform:** iPad supports all four orientations; iPhone has no upside-down.
+**Tablet/iPad:** this journey matters most here. Also run it on a phone in landscape.
+**Covered by:** `TabletScreenshotTest`, `TableScreenshotTest` (tablet cases), `TableGeometryTest`, `TableSpotTest`. No test rotates or resizes a running app.
+
+### R11. Accessibility and appearance
+
+**Data:** bundled only.
+
+1. Set the largest font size. Check table, lifted card, search and sheets.
+2. With TalkBack or VoiceOver: deal again, pick up a card, change year, close, pin.
+3. Turn on reduce motion (iOS) or remove animations (Android) and repeat R2.
+4. Switch the system between light and dark.
+
+**Expected**
+- Android: text stays readable and controls reachable. iOS: table cards do not scale with Dynamic Type, by design; check that sheets and search stay usable.
+- Every control has a spoken name and a 48 dp (iOS: 44 pt or more) target; the table behind a lifted card or sheet is not read. Pinning is available as an action.
+- Reduced motion fades the card instead of flying it.
+- The theme follows the system. There is no in-app theme setting.
+
+**Platform:** screen reader behaviour must be checked on iOS by hand; the semantics tests are Android only.
+**Tablet/iPad:** nothing extra.
+**Covered by:** `CardOverlayA11yScreenshotTest`, `TableA11yScreenshotTest`, `SearchA11yScreenshotTest`, `SheetsA11yScreenshotTest`, `LargeTextScreenshotTest`, `ContrastTest`, `MotionTest`.
+
+### R12. Upgrade keeps the user's data
+
+**Data:** the previous release build, then the new build installed over it.
+
+1. On the old build: pin two cards, move one, teach some interests, hide the banner, choose a deck.
+2. Install the new build over it (do not uninstall) and open it.
+
+**Expected**
+- No crash. Pins, positions, interests, the banner choice and the deck are as before.
+- A newer bundled pack replaces an older downloaded one; a newer downloaded one is kept.
+
+**Platform:** Android: `adb install -r`. iOS: `xcrun simctl install` over the existing app, or a TestFlight update.
+**Tablet/iPad:** nothing extra.
+**Covered by:** `MigrationTest` (database 1 to 3), `SettingsRepositoryTest`, `ContentRepositoryTest`.
+
+## Smoke checklist
+
+| Id | Journey | Automated on every build today | Still by hand |
+|---|---|---|---|
+| R1 | First launch, offline | Android: table appears (not forced offline). iOS: table screenshot | Offline, card count, layout |
+| R2 | Pick up, career, put back | JVM tests. iOS: lifted card screenshot | Taps on a device |
+| R3 | Search and open | JVM tests. iOS: search screenshot | Taps on a device |
+| R4 | Offline search and cards | JVM tests | All on a device |
+| R5 | Pin, keep, unpin | JVM tests | All on a device, restart included |
+
+Any crash in a smoke journey blocks the build.
+
+The JVM tests and screenshot check run in CI (`ci.yml`) with:
+
+```
+./gradlew testDebugUnitTest :shared:testAndroidHostTest verifyRoborazziDebug
+```
+
+## Notes and gaps
+
+- **iOS first pack download (R8).** Android schedules the content update at start. iOS only submits a background refresh with an earliest start a day later, so a new iPhone install has no extra packs, and so no "Choose deck", until iOS runs it. This is from reading `IosBackgroundRefresh.kt`; it has not been tried on a device. Confirm whether it is intended.
+- **League and Champions League packs** (`docs/LEAGUE_PACKS.md`) are supported by the app but are not in the published index yet. When they are, add them to R8.
+- **Not in the app, so no journey:** videos, social links, share (hidden by a flag), a favourites screen, a settings screen. PLAN.md still lists some of them.
+- **No UI automation for iOS**, and Android's device test only checks that the table appears. Automating R2, R3 and R5 on both would be the biggest gain.
