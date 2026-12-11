@@ -98,6 +98,25 @@ App rules for extra packs:
 - Athletes are merged across packs by `id`: a featured pack athlete always wins over the same QID in an extra pack, and between two extra packs the one whose `pack_id` sorts first wins. The merged list has each QID once.
 - The featured deal (decision 3 of PLAN.md section 9) still draws only `reviewed: true` athletes from the featured packs. An extra pack is dealt only when the user picks it as the deck.
 
+### `club_decks` (optional)
+
+```json
+"club_decks": [
+  {"deck_id": "soccer-ucl", "sport": "soccer", "title": "Champions League", "clubs": ["Arsenal", "Bayern Munich"]}
+]
+```
+
+A deck that is not a file: a view over the installed extra packs, offered in the app's deck choice with them (all in id order). Written by `build_pack.py --register-club-deck` from the `team` column of a list such as `content/lists/ucl2026_clubs.csv`. Apps that do not know the key ignore it.
+
+| Field | Type | Required | Notes |
+|---|---|---|---|
+| `deck_id` | string | yes | Same pattern as `pack_id`, and not equal to any `pack_id`. The deck's id in the app's deck choice |
+| `sport` | sport id | yes | Only extra packs of this sport contribute |
+| `title` | string | yes | Shown in the app's deck choice |
+| `clubs` | array of string | yes | Matched exactly against an extra-pack athlete's `team` |
+
+The deck holds every athlete of those packs whose `team` is one of `clubs`, each QID once (the copy from the pack whose `pack_id` sorts first, or the featured athlete when there is one). The team choice inside it lists the clubs that have athletes. A club deck with no athletes installed is not offered.
+
 ## 4. `pack.json`
 
 ```json

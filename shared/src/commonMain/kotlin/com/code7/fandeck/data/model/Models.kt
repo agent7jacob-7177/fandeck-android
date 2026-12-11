@@ -16,6 +16,9 @@ data class ContentIndex(
     /** More packs per sport, downloaded and never bundled (DATA_FORMAT section 3, `extra_packs`). */
     @SerialName("extra_packs")
     val extraPacks: List<ExtraPackRef> = emptyList(),
+    /** Decks that are a view over the extra packs by club (DATA_FORMAT section 3, `club_decks`). */
+    @SerialName("club_decks")
+    val clubDecks: List<ClubDeckRef> = emptyList(),
 )
 
 @Serializable
@@ -84,6 +87,28 @@ data class ExtraPackRef(
     private companion object {
         val PACK_ID = Regex("^[a-z0-9][a-z0-9-]{0,63}$")
         val PATH = Regex("^[a-z0-9_]+/[a-z0-9][a-z0-9_-]*\\.json$")
+    }
+}
+
+/** A `club_decks` entry of the index (DATA_FORMAT section 3), e.g. the Champions League. */
+@Serializable
+data class ClubDeckRef(
+    @SerialName("deck_id")
+    val deckId: String,
+    @SerialName("sport")
+    val sport: String,
+    @SerialName("title")
+    val title: String,
+    /** Team names as the extra packs' athletes write them in `team`. */
+    @SerialName("clubs")
+    val clubs: List<String> = emptyList(),
+) {
+    /** Whether the entry can be offered; one that cannot is skipped, never an error. */
+    val usable: Boolean
+        get() = DECK_ID.matches(deckId) && title.isNotBlank() && clubs.isNotEmpty()
+
+    private companion object {
+        val DECK_ID = Regex("^[a-z0-9][a-z0-9-]{0,63}$")
     }
 }
 

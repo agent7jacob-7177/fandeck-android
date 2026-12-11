@@ -47,6 +47,7 @@ class TableDeckViewModelTest {
     private val json = Json { ignoreUnknownKeys = true }
     private val context = ApplicationProvider.getApplicationContext<Context>()
     private val db = Room.inMemoryDatabaseBuilder(context, FanDeckDatabase::class.java).allowMainThreadQueries().build()
+    private lateinit var content: ContentRepository
     private val user = UserRepository(db.userDao())
     private val interests = InterestRepository(db.interestDao(), io = dispatcher)
 
@@ -72,7 +73,7 @@ class TableDeckViewModelTest {
                 "index.json" to fixture("wc2026/index.json"),
                 "soccer/pack.json" to fixture("soccer/pack.json"),
             )
-        val content =
+        content =
             ContentRepository(
                 ContentSource { path -> checkNotNull(files[path]) },
                 Path(File(context.cacheDir, "deck-test-${System.nanoTime()}").path),
@@ -213,4 +214,26 @@ class TableDeckViewModelTest {
             assertEquals(emptySet<String>(), seen.get(DeckChoice("soccer-wc2026")))
         }
     }
+
+    @Test
+    fun `the Champions League deck deals the clubs' players from the league packs, once each (task 819)`() =
+        test(installWc = false) { vm, saved ->
+            deal(vm, 1)
+            val index = fixture("leagues/index.json")
+            for (ref in json.decodeFromString<ContentIndex>(index).extraPacks) {
+                assertTrue(content.installExtraPack(ref, fixture(ref.path)))
+            }
+            assertTrue(content.installIndex(index))
+            until {
+                val options = vm.decks.value
+                options != null && options.packs.any { it.packId == "soccer-ucl" }
+            }
+
+            vm.chooseDeck(DeckChoice("soccer-ucl"))
+            val deal = deal(vm, 2)
+            assertEquals(4, deal.cards.size)
+            assertEquals(setOf("Q615", "Q22279773", "Q21621995", "Q900003"), deal.ids)
+            assertEquals(DeckLabel("Champions League", null), deal.deck)
+            assertEquals(DeckChoice("soccer-ucl"), saved.value)
+        }
 }

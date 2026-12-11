@@ -24,3 +24,5 @@ Cases worth knowing:
 - Messi's current team is the only preferred-rank `P54` statement. A mapper that keeps only preferred statements loses his whole career.
 - Kohli's photo has a licence outside the allowed list, so his expected Athlete has no photo.
 - Kohli and LeBron have no team stats because their sports define no stat keys.
+
+League packs (task 819): `leagues/index.json` lists the World Cup 2026 pack, three small hand-written league packs (`soccer/{epl,laliga,ucl_extra}.json`) and a `club_decks` entry. The club placements are test data, not facts.
