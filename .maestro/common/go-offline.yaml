@@ -1,0 +1,8 @@
+appId: com.code7.fandeck
+---
+# Only Android can switch the network off from a flow; on iOS the smoke data is bundled anyway.
+- runFlow:
+    when:
+      platform: Android
+    commands:
+      - setAirplaneMode: enabled

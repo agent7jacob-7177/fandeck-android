@@ -1,0 +1,8 @@
+appId: com.code7.fandeck
+---
+- tapOn:
+    id: "table-card-0"
+- extendedWaitUntil:
+    visible:
+      id: "card-year-0"
+    timeout: 15000

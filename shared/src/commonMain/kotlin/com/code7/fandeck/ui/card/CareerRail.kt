@@ -57,6 +57,7 @@ import androidx.compose.ui.graphics.vector.PathParser
 import androidx.compose.ui.layout.onPlaced
 import androidx.compose.ui.layout.positionInParent
 import androidx.compose.ui.platform.LocalDensity
+import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.semantics.heading
@@ -177,7 +178,7 @@ fun CareerRail(
                                 RailItem(
                                     row = row,
                                     modifier =
-                                        Modifier.onPlaced {
+                                        Modifier.testTag("card-year-$index").onPlaced {
                                             rowTops[row.year] =
                                                 it.positionInParent().y.roundToInt()
                                         },

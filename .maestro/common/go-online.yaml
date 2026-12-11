@@ -1,0 +1,7 @@
+appId: com.code7.fandeck
+---
+- runFlow:
+    when:
+      platform: Android
+    commands:
+      - setAirplaneMode: disabled

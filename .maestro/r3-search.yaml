@@ -1,0 +1,37 @@
+appId: com.code7.fandeck
+name: R3 Search and open a result
+tags:
+  - smoke
+---
+- runFlow: common/launch-clean.yaml
+- tapOn:
+    id: "table-search-button"
+- inputText: "messi"
+- extendedWaitUntil:
+    visible:
+      id: "search-result-0"
+    timeout: 15000
+- tapOn:
+    id: "search-result-0"
+- extendedWaitUntil:
+    visible:
+      id: "card-year-0"
+    timeout: 15000
+- tapOn:
+    id: "card-close-button"
+# Closing a card opened from search closes search too.
+- runFlow: common/card-is-down.yaml
+- assertNotVisible:
+    id: "search-field"
+- tapOn:
+    id: "table-search-button"
+- inputText: "messi"
+- tapOn:
+    id: "search-clear-button"
+- assertVisible: "Type a name to search for an athlete."
+- tapOn:
+    id: "search-back-button"
+- assertNotVisible:
+    id: "search-field"
+- assertVisible:
+    id: "table-card-0"

@@ -1,0 +1,52 @@
+appId: com.code7.fandeck
+name: R4 Search and open cards offline
+tags:
+  - smoke
+onFlowComplete:
+  - runFlow: common/go-online.yaml
+---
+- runFlow: common/go-offline.yaml
+- runFlow: common/launch-clean.yaml
+- tapOn:
+    id: "table-search-button"
+- inputText: "ronaldo"
+- extendedWaitUntil:
+    visible:
+      id: "search-result-0"
+    timeout: 15000
+- runFlow:
+    when:
+      platform: Android
+    commands:
+      - extendedWaitUntil:
+          visible: "Live results need a connection"
+          timeout: 30000
+- tapOn:
+    id: "search-result-0"
+- extendedWaitUntil:
+    visible:
+      id: "card-year-0"
+    timeout: 15000
+- tapOn:
+    id: "card-close-button"
+- runFlow: common/card-is-down.yaml
+# A name that is in no pack.
+- tapOn:
+    id: "table-search-button"
+- inputText: "zzqxv"
+- runFlow:
+    when:
+      platform: Android
+    commands:
+      - extendedWaitUntil:
+          visible: "Search failed. Check your connection and try again."
+          timeout: 30000
+      - assertVisible:
+          id: "search-retry-button"
+- runFlow:
+    when:
+      platform: iOS
+    commands:
+      - extendedWaitUntil:
+          visible: "No athletes found"
+          timeout: 30000

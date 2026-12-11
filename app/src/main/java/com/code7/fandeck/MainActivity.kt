@@ -5,9 +5,13 @@ import android.os.Bundle
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
+import androidx.compose.foundation.layout.Box
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.semantics.testTagsAsResourceId
 import com.code7.fandeck.ui.App
 import com.code7.fandeck.work.PinnedNotifier
 
@@ -21,7 +25,10 @@ class MainActivity : ComponentActivity() {
         if (savedInstanceState == null) linkedCardId = linkedCard(intent)
         enableEdgeToEdge()
         setContent {
-            App(linkedCardId = linkedCardId, onLinkHandled = { linkedCardId = null })
+            // Test tags become resource ids, so the Maestro flows (.maestro/) find the same ids as on iOS.
+            Box(Modifier.semantics { testTagsAsResourceId = true }, propagateMinConstraints = true) {
+                App(linkedCardId = linkedCardId, onLinkHandled = { linkedCardId = null })
+            }
         }
     }
 

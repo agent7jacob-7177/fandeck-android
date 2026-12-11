@@ -1,0 +1,10 @@
+appId: com.code7.fandeck
+---
+# Cleared data, and the first deal has landed (its toast shows only then).
+- launchApp:
+    clearState: true
+    permissions:
+      notifications: unset
+- extendedWaitUntil:
+    visible: "Dealt [0-9]+ cards at random"
+    timeout: 30000

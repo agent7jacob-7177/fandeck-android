@@ -27,7 +27,6 @@ import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.LazyListScope
 import androidx.compose.foundation.lazy.LazyRow
-import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.lazy.itemsIndexed
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
@@ -68,6 +67,7 @@ import androidx.compose.ui.layout.onGloballyPositioned
 import androidx.compose.ui.layout.positionInRoot
 import androidx.compose.ui.platform.LocalViewConfiguration
 import androidx.compose.ui.platform.ViewConfiguration
+import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.semantics.contentDescription
@@ -231,7 +231,11 @@ fun SearchContent(
                 if (state.status == SearchUiState.Status.Error) {
                     Button(
                         onClick = onRetry,
-                        modifier = Modifier.navigationBarsPadding().padding(start = 22.dp, bottom = 4.dp),
+                        modifier =
+                            Modifier
+                                .navigationBarsPadding()
+                                .padding(start = 22.dp, bottom = 4.dp)
+                                .testTag("search-retry-button"),
                     ) { Text(stringResource(Res.string.search_retry)) }
                 }
             }
@@ -268,7 +272,7 @@ private fun SearchBar(
             .padding(horizontal = 4.dp),
         verticalAlignment = Alignment.CenterVertically,
     ) {
-        BarButton(BackIcon, stringResource(Res.string.search_close), onClose)
+        BarButton(BackIcon, stringResource(Res.string.search_close), "search-back-button", onClose)
         val label = stringResource(Res.string.search_label)
         Box(Modifier.weight(1f), contentAlignment = Alignment.CenterStart) {
             if (term.isEmpty()) {
@@ -287,14 +291,17 @@ private fun SearchBar(
                         .fillMaxWidth()
                         .focusRequester(
                             focusRequester,
-                        ).semantics { contentDescription = label },
+                        ).testTag("search-field")
+                        .semantics { contentDescription = label },
                 textStyle = SearchText.Field.copy(color = colors.onBackground),
                 lineLimits = TextFieldLineLimits.SingleLine,
                 cursorBrush = SolidColor(colors.primary),
                 keyboardOptions = KeyboardOptions(imeAction = ImeAction.Search),
             )
         }
-        if (term.isNotEmpty()) BarButton(ClearIcon, stringResource(Res.string.search_clear)) { onTermChange("") }
+        if (term.isNotEmpty()) {
+            BarButton(ClearIcon, stringResource(Res.string.search_clear), "search-clear-button") { onTermChange("") }
+        }
     }
 }
 
@@ -302,10 +309,12 @@ private fun SearchBar(
 private fun BarButton(
     icon: ImageVector,
     label: String,
+    tag: String,
     onClick: () -> Unit,
 ) {
     Box(
         Modifier
+            .testTag(tag)
             .size(SearchSpec.Touch)
             .clickable(role = Role.Button, onClick = onClick)
             .semantics { contentDescription = label },
@@ -393,14 +402,21 @@ private fun LazyListScope.results(
                     // The pack athlete, so the card shows what the table's card shows.
                     val tilt = if (index % 2 == 0) SearchSpec.TILT_LEFT else SearchSpec.TILT_RIGHT
                     // A featured hit is a reviewed pack athlete, so a stand-in card carries no "Unreviewed" tag.
-                    ResultCard(status.athletes[hit.id] ?: hit.toAthlete().copy(reviewed = true), tilt, actions)
+                    ResultCard(
+                        status.athletes[hit.id] ?: hit.toAthlete().copy(reviewed = true),
+                        tilt,
+                        actions,
+                        Modifier.testTag("search-result-$index"),
+                    )
                 }
             }
         }
     }
     if (live.isNotEmpty()) {
         item { SectionLabel(stringResource(Res.string.search_live)) }
-        items(live, key = { it.id }) { hit -> HitRow(hit, actions.open) }
+        itemsIndexed(live, key = { _, hit -> hit.id }) { index, hit ->
+            HitRow(hit, actions.open, Modifier.testTag("search-live-result-$index"))
+        }
     }
     if (status.offline) item { Message(Res.string.search_offline) }
 }
@@ -427,6 +443,7 @@ private fun ResultCard(
     athlete: Athlete,
     tilt: Float,
     actions: CardActions,
+    modifier: Modifier = Modifier,
 ) {
     var spot by remember { mutableStateOf<CardSpot?>(null) }
     val presses = remember { MutableInteractionSource() }
@@ -440,7 +457,7 @@ private fun ResultCard(
     CompositionLocalProvider(LocalViewConfiguration provides holding) {
         Box(
             modifier =
-                Modifier
+                modifier
                     .rotate(tilt)
                     .onGloballyPositioned {
                         spot = CardSpot(Rect(it.positionInRoot(), it.size.toSize()), rotation = tilt)
@@ -470,12 +487,13 @@ private fun SearchHit.toAthlete(): Athlete =
 private fun HitRow(
     hit: SearchHit,
     onClick: (String) -> Unit,
+    modifier: Modifier = Modifier,
 ) {
     val colors = MaterialTheme.colorScheme
     val shape = RoundedCornerShape(14.dp)
     Row(
         modifier =
-            Modifier
+            modifier
                 .padding(horizontal = 16.dp, vertical = 2.dp)
                 .fillMaxWidth()
                 .heightIn(min = SearchSpec.Touch)

@@ -1,0 +1,10 @@
+appId: com.code7.fandeck
+---
+- extendedWaitUntil:
+    notVisible:
+      id: "card-close-button"
+    timeout: 10000
+- extendedWaitUntil:
+    visible:
+      id: "table-card-0"
+    timeout: 10000

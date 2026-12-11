@@ -1,0 +1,44 @@
+appId: com.code7.fandeck
+name: R2 Pick up a card, walk the career, put it back
+tags:
+  - smoke
+---
+- runFlow: common/launch-clean.yaml
+- runFlow: common/open-first-card.yaml
+- scrollUntilVisible:
+    element:
+      id: "card-year-1"
+    direction: DOWN
+- tapOn:
+    id: "card-year-1"
+- extendedWaitUntil:
+    visible:
+      id: "card-back-to-today-button"
+    timeout: 10000
+- tapOn:
+    id: "card-back-to-today-button"
+- assertVisible: "Tap a year to turn the card to it"
+# Close with the close button.
+- tapOn:
+    id: "card-close-button"
+- runFlow: common/card-is-down.yaml
+# Close by tapping the dimmed table, between the close and pin buttons.
+- runFlow: common/open-first-card.yaml
+- tapOn:
+    point: "50%,9%"
+- runFlow: common/card-is-down.yaml
+# Close with the system back: Android's button, iOS's edge swipe.
+- runFlow: common/open-first-card.yaml
+- runFlow:
+    when:
+      platform: Android
+    commands:
+      - back
+- runFlow:
+    when:
+      platform: iOS
+    commands:
+      - swipe:
+          start: "1%,50%"
+          end: "90%,50%"
+- runFlow: common/card-is-down.yaml

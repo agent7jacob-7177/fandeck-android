@@ -1,0 +1,23 @@
+appId: com.code7.fandeck
+name: R1 First launch, offline
+tags:
+  - smoke
+onFlowComplete:
+  - runFlow: common/go-online.yaml
+---
+- runFlow: common/go-offline.yaml
+- runFlow: common/launch-clean.yaml
+- runFlow:
+    when:
+      platform: Android
+    commands:
+      - assertVisible: "You are offline.*"
+- assertVisible:
+    id: "table-card-0"
+# At least ten cards on any phone or tablet.
+- assertVisible:
+    id: "table-card-9"
+- assertVisible:
+    id: "table-deck"
+- assertNotVisible: "Dealt for you"
+- assertNotVisible: ".*, wildcard.*"
