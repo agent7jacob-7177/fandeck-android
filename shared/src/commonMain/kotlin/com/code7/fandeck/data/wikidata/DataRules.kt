@@ -80,8 +80,9 @@ internal object DataRules {
     private val tag = Regex("<[^>]+>")
     private val hidden =
         Regex(
-            """<(\w+)\b[^>]*\bstyle="[^"]*display:\s*none[^"]*"[^>]*>.*?</\1>""",
-            setOf(RegexOption.IGNORE_CASE, RegexOption.DOT_MATCHES_ALL),
+            // [\s\S] rather than DOT_MATCHES_ALL, which common code does not have.
+            """<(\w+)\b[^>]*\bstyle="[^"]*display:\s*none[^"]*"[^>]*>[\s\S]*?</\1>""",
+            RegexOption.IGNORE_CASE,
         )
     private val filePrefix =
         Regex("""^(?:File:.+?\.(?:jpe?g|png|gif|tiff?|svg|webp):\s*)+""", RegexOption.IGNORE_CASE)
