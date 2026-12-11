@@ -2,8 +2,10 @@ name: iOS release
 
 # Signed Release build of com.code7.fandeck, uploaded to TestFlight, on our own Mac (ADR 0002).
 # Setup and the four secrets: docs/IOS_RELEASE.md.
-# Signing: automatic provisioning through the App Store Connect API key (no certificates or profiles in
-# the repository). Upload: `xcodebuild -exportArchive` with `destination=upload` (no fastlane, no altool).
+# Signing: manual, through the App Store Connect API key. .github/scripts/asc_signing.py keeps one Apple
+# Distribution certificate per build Mac (key never leaves it) and makes an App Store profile per run; the
+# archive is built unsigned and .github/scripts/sign_and_upload.sh signs it with codesign and uploads with
+# altool. Xcode's own signing does not work on launchd runners (task 844).
 on:
   push:
     tags: ['ios-v*']
@@ -13,6 +15,11 @@ on:
         description: 'Marketing version (X.Y.Z). Empty: MARKETING_VERSION from iosApp/project.yml.'
         required: false
         default: ''
+      revoke_orphaned_certs:
+        description: 'Revoke Apple Distribution certificates whose key is on no build Mac (recovery only).'
+        type: boolean
+        required: false
+        default: false
 
 # One release at a time; never cancel a running upload.
 concurrency:
@@ -110,11 +117,19 @@ jobs:
           security default-keychain -d user -s "$keychain"
           echo "RELEASE_KEYCHAIN=$keychain" >> "$GITHUB_ENV"
 
+      - name: Set up signing (certificate and App Store profile via the API)
+        # Manual signing: Xcode's automatic signing can't install certificates from a launchd runner
+        # (DVTSecErrorDomain -61). See .github/scripts/asc_signing.py.
+        env:
+          ASC_KEY_ID: ${{ secrets.ASC_KEY_ID }}
+          ASC_ISSUER_ID: ${{ secrets.ASC_ISSUER_ID }}
+        run: REVOKE_UNKNOWN_DIST="${{ inputs.revoke_orphaned_certs && '1' || '0' }}" BUNDLE_ID="$(grep -m1 PRODUCT_BUNDLE_IDENTIFIER iosApp/project.yml | awk '{print $2}')" KEYCHAIN_PASS_FILE="$HOME/.config/ci/keychain-pass" python3 -I .github/scripts/asc_signing.py
+
       - name: Generate the Xcode project
         working-directory: iosApp
         run: xcodegen
 
-      - name: Archive (Release, signed)
+      - name: Archive (Release, unsigned; signed in the next step)
         working-directory: iosApp
         env:
           ASC_KEY_ID: ${{ secrets.ASC_KEY_ID }}
@@ -126,47 +141,20 @@ jobs:
           -destination 'generic/platform=iOS'
           -archivePath "$ARCHIVE_PATH"
           -derivedDataPath ../build/release/dd
-          -allowProvisioningUpdates
-          -authenticationKeyPath "$ASC_KEY_PATH"
-          -authenticationKeyID "$ASC_KEY_ID"
-          -authenticationKeyIssuerID "$ASC_ISSUER_ID"
           DEVELOPMENT_TEAM="$APPLE_TEAM_ID"
-          CODE_SIGN_STYLE=Automatic
-          OTHER_CODE_SIGN_FLAGS="--keychain $RELEASE_KEYCHAIN"
+          CODE_SIGNING_ALLOWED=NO
+          CODE_SIGNING_REQUIRED=NO
           MARKETING_VERSION="$MARKETING_VERSION"
           CURRENT_PROJECT_VERSION="$BUILD_NUMBER"
 
-      - name: Export and upload to TestFlight
+      - name: Sign, package and upload to TestFlight
+        # codesign + altool instead of xcodebuild -exportArchive: see .github/scripts/sign_and_upload.sh
         env:
           ASC_KEY_ID: ${{ secrets.ASC_KEY_ID }}
           ASC_ISSUER_ID: ${{ secrets.ASC_ISSUER_ID }}
           APPLE_TEAM_ID: ${{ secrets.APPLE_TEAM_ID }}
         run: |
-          options="$RUNNER_TEMP/ExportOptions.plist"
-          cat > "$options" <<EOF
-          <?xml version="1.0" encoding="UTF-8"?>
-          <!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
-          <plist version="1.0">
-          <dict>
-            <key>method</key><string>app-store-connect</string>
-            <key>destination</key><string>upload</string>
-            <key>teamID</key><string>$APPLE_TEAM_ID</string>
-            <key>signingStyle</key><string>automatic</string>
-            <key>uploadSymbols</key><true/>
-            <key>manageAppVersionAndBuildNumber</key><false/>
-            <key>testFlightInternalTestingOnly</key><false/>
-          </dict>
-          </plist>
-          EOF
-          plutil -lint "$options"
-          xcodebuild -exportArchive \
-            -archivePath "$ARCHIVE_PATH" \
-            -exportOptionsPlist "$options" \
-            -exportPath "$EXPORT_PATH" \
-            -allowProvisioningUpdates \
-            -authenticationKeyPath "$ASC_KEY_PATH" \
-            -authenticationKeyID "$ASC_KEY_ID" \
-            -authenticationKeyIssuerID "$ASC_ISSUER_ID"
+          bash .github/scripts/sign_and_upload.sh
           echo "Uploaded $MARKETING_VERSION ($BUILD_NUMBER) to App Store Connect; TestFlight lists it after processing." | tee -a "$GITHUB_STEP_SUMMARY"
 
       - name: Upload export logs
