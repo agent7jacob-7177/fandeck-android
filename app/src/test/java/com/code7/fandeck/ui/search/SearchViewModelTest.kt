@@ -5,8 +5,8 @@ import com.code7.fandeck.ui.until
 import kotlinx.coroutines.CompletableDeferred
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.ExperimentalCoroutinesApi
-import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.test.advanceTimeBy
+import kotlinx.coroutines.test.advanceUntilIdle
 import kotlinx.coroutines.test.resetMain
 import kotlinx.coroutines.test.runCurrent
 import kotlinx.coroutines.test.runTest
@@ -26,7 +26,6 @@ import org.robolectric.annotation.Config
 @Config(sdk = [35])
 class SearchViewModelTest {
     private val harness = RepositoryHarness()
-    private val ready = MutableStateFlow(true)
 
     @Before
     fun setUp() = Dispatchers.setMain(harness.dispatcher)
@@ -40,7 +39,7 @@ class SearchViewModelTest {
     private fun test(block: suspend kotlinx.coroutines.test.TestScope.(SearchViewModel) -> Unit) =
         runTest(harness.dispatcher) {
             harness.content.load()
-            block(SearchViewModel(harness.repository, ready, harness.content))
+            block(SearchViewModel(harness.repository, harness.readyFlow, harness.content))
         }
 
     @Test
@@ -118,19 +117,23 @@ class SearchViewModelTest {
     @Test
     fun `a slow older search never overwrites a newer one`() =
         test { vm ->
+            harness.setReady(true)
             val gate = CompletableDeferred<Unit>()
             harness.searchHook = { term -> if ("slowterm" in term) gate.await() }
             vm.onTermChange("slowterm")
-            advanceTimeBy(400)
-            until { harness.requests.get() > 0 }
+            advanceTimeBy(500)
+            advanceUntilIdle()
+            runCurrent()
+            until { harness.requests.get() == 1 }
             vm.onTermChange("Messi")
-            advanceTimeBy(400)
-            until { vm.state.value.status is SearchUiState.Status.Results }
+            advanceTimeBy(500)
+            advanceUntilIdle()
+            runCurrent()
+            assertEquals(SearchUiState.Status.Loading, vm.state.value.status)
             gate.complete(Unit)
-            repeat(20) {
-                runCurrent()
-                Thread.sleep(10)
-            }
+            advanceUntilIdle()
+            runCurrent()
+            until { vm.state.value.status is SearchUiState.Status.Results }
             assertEquals("Messi", vm.state.value.term)
             val hits = (vm.state.value.status as SearchUiState.Status.Results).hits
             assertEquals("Q615", hits.first().id)
@@ -139,13 +142,13 @@ class SearchViewModelTest {
     @Test
     fun `nothing starts before ready`() =
         test { vm ->
-            ready.value = false
+            harness.readyFlow.value = false
             vm.onTermChange("Messi")
             advanceTimeBy(2000)
             runCurrent()
             assertEquals(0, harness.requests.get())
             assertEquals(SearchUiState.Status.Loading, vm.state.value.status)
-            ready.value = true
+            harness.readyFlow.value = true
             until { vm.state.value.status is SearchUiState.Status.Results }
         }
 

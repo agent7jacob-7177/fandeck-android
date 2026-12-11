@@ -15,8 +15,13 @@ import io.ktor.client.engine.mock.MockEngine
 import io.ktor.client.engine.mock.respond
 import io.ktor.client.request.HttpRequestData
 import io.ktor.http.HttpStatusCode
+import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.test.StandardTestDispatcher
 import kotlinx.coroutines.test.TestScope
+import kotlinx.coroutines.test.advanceTimeBy
+import kotlinx.coroutines.test.advanceUntilIdle
+import kotlinx.coroutines.test.resetMain
+import kotlinx.coroutines.test.runCurrent
 import kotlinx.io.files.Path
 import kotlinx.serialization.json.Json
 import java.io.File
@@ -40,6 +45,13 @@ class RepositoryHarness(
 
     /** Runs before each live search answer; a test can suspend here to make a search slow. */
     @Volatile var searchHook: suspend (term: String) -> Unit = {}
+
+    /** Controls whether the SearchViewModel's ready gate is open. */
+    val readyFlow = MutableStateFlow(true)
+
+    fun setReady(value: Boolean) {
+        readyFlow.value = value
+    }
 
     private val db: FanDeckDatabase
     val content: ContentRepository
@@ -130,7 +142,7 @@ class RepositoryHarness(
 @Suppress("MagicNumber")
 fun TestScope.until(condition: () -> Boolean) {
     repeat(500) {
-        testScheduler.advanceUntilIdle()
+        advanceUntilIdle()
         if (condition()) return
         Thread.sleep(10)
     }
