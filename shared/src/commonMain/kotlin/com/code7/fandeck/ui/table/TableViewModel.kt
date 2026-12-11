@@ -139,8 +139,9 @@ class TableViewModel(
 
     /** What the deck choice offers; null while no extra pack is installed. */
     val decks: StateFlow<DeckOptions?> =
-        combine(content.extraPacks, chosen) { extras, choice -> Decks.options(choice ?: DeckChoice(), extras) }
-            .stateIn(viewModelScope, SharingStarted.WhileSubscribed(), null)
+        combine(content.extraPacks, content.index, chosen) { extras, index, choice ->
+            Decks.options(choice ?: DeckChoice(), Decks.available(extras, index?.clubDecks.orEmpty()))
+        }.stateIn(viewModelScope, SharingStarted.WhileSubscribed(), null)
 
     /** Deals from [choice] at once and keeps it for the next start. */
     fun chooseDeck(choice: DeckChoice) {
@@ -317,7 +318,11 @@ class TableViewModel(
 
     private suspend fun deal() {
         val choice = chosen.value ?: deck.first().also { chosen.compareAndSet(null, it) }
-        val extras = content.extraPacks.value
+        val clubDecks =
+            content.index.value
+                ?.clubDecks
+                .orEmpty()
+        val extras = Decks.available(content.extraPacks.value, clubDecks)
         val used = Decks.effective(choice, extras)
         val pool = Decks.pool(used, content.packs.value.values, extras)
         if (pool.isEmpty()) {
@@ -356,6 +361,14 @@ class TableViewModel(
             )
     }
 
+    private fun deckTitle(id: String): String =
+        content.extraPacks.value[id]?.title
+            ?: content.index.value
+                ?.clubDecks
+                ?.firstOrNull { it.deckId == id }
+                ?.title
+            ?: id
+
     private fun Deal.toUi(
         pins: Map<String, Pin>,
         weights: List<Interest>,
@@ -382,7 +395,7 @@ class TableViewModel(
         forYou = size - WILDCARDS,
         deck =
             deck.packId?.let { id ->
-                DeckLabel(content.extraPacks.value[id]?.title ?: id, deck.team)
+                DeckLabel(deckTitle(id), deck.team)
             },
     )
 

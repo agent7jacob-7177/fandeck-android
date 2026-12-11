@@ -2,10 +2,11 @@ package com.code7.fandeck.domain.table
 
 import com.code7.fandeck.data.content.PackMerge
 import com.code7.fandeck.data.model.Athlete
+import com.code7.fandeck.data.model.ClubDeckRef
 import com.code7.fandeck.data.model.Pack
 import com.code7.fandeck.data.settings.DeckChoice
 
-/** One extra pack the user can deal from, and its teams (task 534). */
+/** One deck besides the featured one (an extra pack or a club deck), and its teams (task 534). */
 data class DeckPack(
     val packId: String,
     val title: String,
@@ -23,6 +24,40 @@ object Decks {
     /** The featured deal's pool: reviewed featured athletes only (PLAN.md section 11, decision 3). */
     fun featured(packs: Collection<Pack>): List<Athlete> =
         packs.flatMap { it.athletes }.filter { it.reviewed }.distinctBy { it.id }
+
+    /**
+     * Everything that can be chosen besides the featured deck, by id: the installed extra packs, and
+     * each of [clubDecks] as a pack of its own, holding the
+     * athletes of the same sport's extra packs whose `team` is one of its clubs, each QID once. A club
+     * deck with no such athlete, or whose id a pack or an earlier deck already has, is left out.
+     */
+    fun available(
+        extras: Map<String, Pack>,
+        clubDecks: List<ClubDeckRef>,
+    ): Map<String, Pack> {
+        val decks = LinkedHashMap(extras)
+        clubDecks.filter { it.usable && it.deckId !in extras }.distinctBy { it.deckId }.forEach { ref ->
+            val clubs = ref.clubs.toSet()
+            val athletes =
+                PackMerge
+                    .byPackId(extras)
+                    .filter { it.sport == ref.sport }
+                    .flatMap { it.athletes }
+                    .filter { it.team in clubs }
+                    .distinctBy { it.id }
+            if (athletes.isNotEmpty()) {
+                decks[ref.deckId] =
+                    Pack(
+                        packVersion = 0,
+                        sport = ref.sport,
+                        athletes = athletes,
+                        packId = ref.deckId,
+                        title = ref.title,
+                    )
+            }
+        }
+        return decks
+    }
 
     /**
      * [choice] as it can be dealt now: the featured deck when its pack is not installed or [choice]
@@ -50,7 +85,10 @@ object Decks {
         return PackMerge.deck(pack, deck.team, featured).ifEmpty { featured(featured) }
     }
 
-    /** The choice to show, or null when no extra pack is installed (the overflow then offers none). */
+    /**
+     * The choice to show, or null when no extra pack is installed (the overflow then offers none).
+     * [extras] may be [available]'s result, club decks included; the choice lists them all by id.
+     */
     fun options(
         choice: DeckChoice,
         extras: Map<String, Pack>,
