@@ -126,11 +126,24 @@ internal object OverlaySpec {
     // `.toleft`: the card slides to the left edge at its rest size, below the bar.
     const val SLIDE_MILLIS = 1000
     val SlideEasing = CubicBezierEasing(0.3f, 0.8f, 0.3f, 1f)
-    val RestLeft = 12.dp
+    val RestLeft = 8.dp
+
+    // Mockup (task 848): the rail's line sits at this fraction of the width, and the resting card
+    // grows into the room left of the year column, up to [MAX_REST_SCALE].
+    const val LINE_FRACTION = 0.75f
+    const val MAX_REST_SCALE = 2f
+
+    /** From the rail's left edge to the middle of its line. */
+    val LineInset = 38.dp
+    val CardRailGap = 4.dp
+
+    /** Kept free under the resting card for the note or "Back to today". */
+    val UnderCardRoom = 100.dp
+    val BackGap = 14.dp
+    val NoteGap = 18.dp
     val RestTop = 88.dp
 
     // `.rail` and the rows' entrance (agent07: rows start once the card has slid left).
-    val RailStart = 226.dp
     val RailTop = 72.dp
     val RailEnd = 6.dp
     val RailBottom = 20.dp
@@ -146,14 +159,11 @@ internal object OverlaySpec {
     const val BUTTON_LINE = 0.14f
 
     // `.backto` and `.tapnote`, under the card.
-    val BackLeft = 26.dp
-    val BackTop = 394.dp
     val BackWidth = 178.dp
     val BackHeight = 48.dp
     val BackGlyph = 16.dp
     const val BACK_FILL = 0.7f
     const val BACK_LINE = 0.5f
-    val NoteTop = 398.dp
     const val NOTE_FADE_MILLIS = 500
 
     // Large text (see ReadableCard.LARGE_TEXT_SCALE): the card rests on top, the rail below it across the screen.
@@ -227,20 +237,36 @@ internal class RestLayout(
     val note: DpOffset,
     val back: DpOffset,
     val rail: PaddingValues,
+    val cardScale: Float = 1f,
 )
 
 internal fun restLayout(
     width: Dp,
+    height: Dp,
     stacked: Boolean,
 ): RestLayout {
     if (!stacked) {
+        // Narrow screens: the line gives way before the card is covered.
+        val railStart =
+            (width * OverlaySpec.LINE_FRACTION - OverlaySpec.LineInset)
+                .coerceAtLeast(OverlaySpec.RestLeft + BigCardSize.Width + OverlaySpec.CardRailGap)
+        val widthFit = (railStart - OverlaySpec.RestLeft - OverlaySpec.CardRailGap) / BigCardSize.Width
+        val heightFit = (height - OverlaySpec.RestTop - OverlaySpec.UnderCardRoom) / BigCardSize.Height
+        val scale = minOf(widthFit, heightFit, OverlaySpec.MAX_REST_SCALE).coerceAtLeast(1f)
+        val cardWidth = BigCardSize.Width * scale
+        val bottom = OverlaySpec.RestTop + BigCardSize.Height * scale
         return RestLayout(
             card = DpOffset(OverlaySpec.RestLeft, OverlaySpec.RestTop),
-            note = DpOffset(OverlaySpec.RestLeft, OverlaySpec.NoteTop),
-            back = DpOffset(OverlaySpec.BackLeft, OverlaySpec.BackTop),
+            note = DpOffset(OverlaySpec.RestLeft, bottom + OverlaySpec.NoteGap),
+            back =
+                DpOffset(
+                    OverlaySpec.RestLeft + (cardWidth - OverlaySpec.BackWidth) / 2,
+                    bottom + OverlaySpec.BackGap,
+                ),
+            cardScale = scale,
             rail =
                 PaddingValues(
-                    OverlaySpec.RailStart,
+                    railStart,
                     OverlaySpec.RailTop,
                     OverlaySpec.RailEnd,
                     OverlaySpec.RailBottom,
@@ -269,6 +295,7 @@ internal class OverlayGeometry(
     val height: Float,
     private val density: Float,
     private val restAt: DpOffset = DpOffset(OverlaySpec.RestLeft, OverlaySpec.RestTop),
+    private val restScale: Float = 1f,
 ) {
     private val cardWidth = BigCardSize.Width.value * density
     private val cardHeight = BigCardSize.Height.value * density
@@ -278,7 +305,7 @@ internal class OverlayGeometry(
         get() {
             val margin = OverlaySpec.RestLeft.value * density * 2
             val fit = minOf((width - margin) / cardWidth, (height - margin) / cardHeight)
-            val scale = minOf(OverlaySpec.LIFT_SCALE, fit).coerceAtLeast(1f)
+            val scale = minOf(OverlaySpec.LIFT_SCALE, fit).coerceAtLeast(restScale)
             return Pose(width / 2, height / 2 - OverlaySpec.LiftRise.value * density, scale, 0f)
         }
 
@@ -286,9 +313,9 @@ internal class OverlayGeometry(
     val rest: Pose
         get() =
             Pose(
-                restAt.x.value * density + cardWidth / 2,
-                restAt.y.value * density + cardHeight / 2,
-                1f,
+                restAt.x.value * density + cardWidth * restScale / 2,
+                restAt.y.value * density + cardHeight * restScale / 2,
+                restScale,
                 0f,
             )
 
@@ -524,9 +551,15 @@ private fun Lifted(
     ) {
         val density = LocalDensity.current.density
         // Large text: the rail's words need more width than the side of the card leaves.
-        val layout = restLayout(maxWidth, stacked = largeText())
+        val layout = restLayout(maxWidth, maxHeight, stacked = largeText())
         val geometry =
-            OverlayGeometry(constraints.maxWidth.toFloat(), constraints.maxHeight.toFloat(), density, layout.card)
+            OverlayGeometry(
+                constraints.maxWidth.toFloat(),
+                constraints.maxHeight.toFloat(),
+                density,
+                layout.card,
+                layout.cardScale,
+            )
         val motion = remember(state.athlete.id) { CardMotion(if (reduceMotion) Stage.REST else Stage.LIFT) }
         val origin = placement.origin?.let { geometry.pose(it, areaOrigin) } ?: geometry.fromSearch
         val target = placement.target?.let { geometry.pose(it, areaOrigin) }
@@ -704,7 +737,7 @@ private fun UnderCard(
         modifier =
             Modifier
                 .offset(layout.note.x, layout.note.y)
-                .width(BigCardSize.Width)
+                .width(BigCardSize.Width * layout.cardScale)
                 .semantics { traversalIndex = OverlaySpec.NOTE_ORDER },
     ) {
         Text(
