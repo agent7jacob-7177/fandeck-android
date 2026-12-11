@@ -71,6 +71,7 @@ import androidx.compose.ui.layout.positionInRoot
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.LocalViewConfiguration
 import androidx.compose.ui.platform.ViewConfiguration
+import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.semantics.CollectionInfo
 import androidx.compose.ui.semantics.CollectionItemInfo
 import androidx.compose.ui.semantics.CustomAccessibilityAction
@@ -1233,6 +1234,7 @@ private fun Modifier.tableSlot(
     overlay: TableOverlayLink,
 ): Modifier =
     offset(box.x.dp, box.y.dp)
+        .testTag("table-card-$index")
         .onGloballyPositioned {
             overlay.onCardSpot(id, CardSpot(Rect(it.positionInRoot(), it.size.toSize()), box.rotation))
         }.semantics {
@@ -1459,7 +1461,8 @@ private fun TopBar(
                         .size(48.dp)
                         .background(colors.onBackground.copy(alpha = fill), CircleShape)
                         .border(1.dp, colors.onBackground.copy(alpha = line), CircleShape)
-                        .clickable(role = Role.Button, onClick = onSearch),
+                        .clickable(role = Role.Button, onClick = onSearch)
+                        .testTag("table-search-button"),
                 contentAlignment = Alignment.Center,
             ) {
                 Icon(
@@ -1486,7 +1489,7 @@ private fun Overflow(
 ) {
     var open by remember { mutableStateOf(false) }
     Box {
-        IconButton(onClick = { open = true }) {
+        IconButton(onClick = { open = true }, modifier = Modifier.testTag("table-overflow-button")) {
             Icon(
                 imageVector = OverflowIcon,
                 contentDescription = stringResource(Res.string.interest_overflow),
@@ -1542,6 +1545,7 @@ private fun Deck(
         modifier
             .size(cardWidth, cardWidth * TableSpec.CARD_ASPECT)
             .clickable(role = Role.Button, onClickLabel = label, onClick = onDealAgain)
+            .testTag("table-deck")
             .semantics { contentDescription = label },
     ) {
         repeat(TableSpec.DECK_CARDS) { k ->

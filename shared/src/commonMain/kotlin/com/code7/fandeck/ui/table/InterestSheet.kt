@@ -54,6 +54,7 @@ import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.graphics.vector.PathParser
 import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.platform.LocalDensity
+import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.semantics.contentDescription
@@ -285,6 +286,7 @@ private fun HideButton(onHide: () -> Unit) {
         Modifier
             .size(InterestSpec.Touch)
             .clickable(role = Role.Button, onClick = onHide)
+            .testTag("interest-banner-hide-button")
             .semantics { contentDescription = label },
         contentAlignment = Alignment.Center,
     ) {

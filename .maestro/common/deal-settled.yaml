@@ -1,0 +1,8 @@
+appId: com.code7.fandeck
+---
+# Maestro has no sleep, and a deal's staggered flights can look still between two frames. The
+# largest deal (24 cards) lands within 8 s, so wait that long for something that never shows.
+- extendedWaitUntil:
+    visible: "never-shown-just-waiting"
+    timeout: 8000
+    optional: true

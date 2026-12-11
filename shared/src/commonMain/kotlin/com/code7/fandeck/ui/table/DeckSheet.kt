@@ -43,6 +43,7 @@ import androidx.compose.ui.draw.blur
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.compositeOver
 import androidx.compose.ui.input.pointer.pointerInput
+import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.semantics.contentDescription
@@ -153,7 +154,12 @@ internal fun DeckSheet(
         }
         Button(
             onClick = { onDeal(DeckChoice(packId, team.takeIf { packId != null })) },
-            modifier = Modifier.align(Alignment.End).padding(top = 14.dp).heightIn(min = DeckSpec.Touch),
+            modifier =
+                Modifier
+                    .align(Alignment.End)
+                    .padding(top = 14.dp)
+                    .heightIn(min = DeckSpec.Touch)
+                    .testTag("deck-done-button"),
         ) {
             Text(stringResource(Res.string.deck_done), style = DeckText.Button)
         }
@@ -188,15 +194,17 @@ private fun ColumnScope.DeckChoices(
         title = stringResource(Res.string.deck_featured),
         detail = stringResource(Res.string.deck_featured_detail),
         selected = packId == null,
+        modifier = Modifier.testTag("deck-option-0"),
     ) {
         onPack(null)
         onTeam(null)
     }
-    options.packs.forEach { pack ->
+    options.packs.forEachIndexed { index, pack ->
         DeckRow(
             title = pack.title,
             detail = pluralStringResource(Res.plurals.deck_pack_detail, pack.teams.size, pack.teams.size),
             selected = packId == pack.packId,
+            modifier = Modifier.testTag("deck-option-${index + 1}"),
         ) {
             if (packId != pack.packId) onTeam(null)
             onPack(pack.packId)
@@ -211,11 +219,12 @@ private fun DeckRow(
     title: String,
     detail: String,
     selected: Boolean,
+    modifier: Modifier = Modifier,
     onSelect: () -> Unit,
 ) {
     val colors = MaterialTheme.colorScheme
     Row(
-        Modifier
+        modifier
             .fillMaxWidth()
             .heightIn(min = DeckSpec.Touch)
             .selectable(selected = selected, role = Role.RadioButton, onClick = onSelect)
@@ -246,8 +255,12 @@ private fun TeamChips(
             color = MaterialTheme.colorScheme.onSurfaceVariant,
         )
         FlowRow(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
-            TeamChip(stringResource(Res.string.deck_all_teams), team == null) { onTeam(null) }
-            pack.teams.forEach { name -> TeamChip(name, team == name) { onTeam(name) } }
+            TeamChip(stringResource(Res.string.deck_all_teams), team == null, Modifier.testTag("deck-team-0")) {
+                onTeam(null)
+            }
+            pack.teams.forEachIndexed { index, name ->
+                TeamChip(name, team == name, Modifier.testTag("deck-team-${index + 1}")) { onTeam(name) }
+            }
         }
     }
 }
@@ -256,9 +269,11 @@ private fun TeamChips(
 private fun TeamChip(
     label: String,
     selected: Boolean,
+    modifier: Modifier = Modifier,
     onClick: () -> Unit,
 ) {
     FilterChip(
+        modifier = modifier,
         selected = selected,
         onClick = onClick,
         label = { Text(label, style = DeckText.Chip, maxLines = 1, overflow = TextOverflow.Ellipsis) },
@@ -291,6 +306,7 @@ internal fun DeckNote(
             Modifier
                 .heightIn(min = DeckSpec.Touch)
                 .clickable(role = Role.Button, onClick = onClick)
+                .testTag("table-deck-note")
                 .semantics { contentDescription = description },
             contentAlignment = Alignment.Center,
         ) {

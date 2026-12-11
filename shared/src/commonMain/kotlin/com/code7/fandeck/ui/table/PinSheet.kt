@@ -55,6 +55,7 @@ import androidx.compose.ui.graphics.compositeOver
 import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.input.pointer.pointerInput
+import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.semantics.onClick
@@ -299,14 +300,20 @@ private fun PinSheet(
         Heading(request.athlete, title)
         AlertSwitch(notify && block == null, onNotifyChange, enabled = block == null)
         if (block != null) Blocked(block, onOpenSettings)
-        Button(onClick = onConfirm, modifier = Modifier.fillMaxWidth().heightIn(min = PinSpec.CtaHeight)) {
+        Button(
+            onClick = onConfirm,
+            modifier = Modifier.fillMaxWidth().heightIn(min = PinSpec.CtaHeight).testTag("pin-confirm-button"),
+        ) {
             Text(
                 text = stringResource(if (request.pinned) Res.string.pin_sheet_save else Res.string.pin_sheet_pin),
                 style = SheetText.Button,
             )
         }
         if (request.pinned) {
-            TextButton(onClick = onUnpin, modifier = Modifier.padding(top = 6.dp).heightIn(min = PinSpec.Touch)) {
+            TextButton(
+                onClick = onUnpin,
+                modifier = Modifier.padding(top = 6.dp).heightIn(min = PinSpec.Touch).testTag("pin-unpin-button"),
+            ) {
                 Text(stringResource(Res.string.pin_sheet_unpin), style = SheetText.Link)
             }
         }
@@ -353,6 +360,7 @@ private fun AlertSwitch(
                 .fillMaxWidth()
                 .background(colors.onSurface.copy(alpha = PinSpec.SHEET_TINT), RoundedCornerShape(PinSpec.CornerRow))
                 .toggleable(value = checked, enabled = enabled, role = Role.Switch, onValueChange = onCheckedChange)
+                .testTag("pin-alerts-switch")
                 .padding(12.dp),
         horizontalArrangement = Arrangement.spacedBy(12.dp),
         verticalAlignment = Alignment.CenterVertically,

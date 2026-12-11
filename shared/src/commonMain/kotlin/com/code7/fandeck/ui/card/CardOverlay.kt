@@ -58,6 +58,7 @@ import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.layout.onGloballyPositioned
 import androidx.compose.ui.layout.positionInRoot
 import androidx.compose.ui.platform.LocalDensity
+import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.semantics.contentDescription
@@ -678,13 +679,20 @@ private fun TopControls(
                 .padding(start = OverlaySpec.BarSide, end = OverlaySpec.BarSide, top = OverlaySpec.BarTop),
         horizontalArrangement = Arrangement.spacedBy(OverlaySpec.BarGap),
     ) {
-        RoundButton(CloseIcon, stringResource(Res.string.overlay_close), on = false, onClick = actions.close)
+        RoundButton(
+            CloseIcon,
+            stringResource(Res.string.overlay_close),
+            on = false,
+            onClick = actions.close,
+            modifier = Modifier.testTag("card-close-button"),
+        )
         Spacer(Modifier.weight(1f))
         RoundButton(
             icon = PinIcon,
             label = stringResource(if (pinned) Res.string.pin_options else Res.string.overlay_pin),
             on = pinned,
             onClick = actions.pin,
+            modifier = Modifier.testTag("card-pin-button"),
         )
         if (shareEnabled) {
             RoundButton(
@@ -704,11 +712,12 @@ private fun RoundButton(
     label: String,
     on: Boolean,
     onClick: () -> Unit,
+    modifier: Modifier = Modifier,
 ) {
     val ink = MaterialTheme.colorScheme.onBackground
     Box(
         modifier =
-            Modifier
+            modifier
                 .size(OverlaySpec.Button)
                 .background(if (on) TableTokens.FoilBright else ink.copy(alpha = OverlaySpec.BUTTON_FILL), CircleShape)
                 .border(1.dp, ink.copy(alpha = if (on) 0f else OverlaySpec.BUTTON_LINE), CircleShape)
@@ -779,6 +788,7 @@ private fun BackToToday(onClick: () -> Unit) {
             Modifier
                 // At least the mockup's size; larger text makes it grow rather than spill.
                 .sizeIn(minWidth = OverlaySpec.BackWidth, minHeight = OverlaySpec.BackHeight)
+                .testTag("card-back-to-today-button")
                 .background(MaterialTheme.colorScheme.background.copy(alpha = OverlaySpec.BACK_FILL), shape)
                 .border(1.dp, amber.copy(alpha = OverlaySpec.BACK_LINE), shape)
                 .clickable(role = Role.Button, onClick = onClick)

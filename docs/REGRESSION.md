@@ -36,6 +36,35 @@ What runs on a real device or simulator today:
 - Android: `app/src/androidTest/.../SmokeTest.kt` (the table appears), on API 26, 30 and 35 (`instrumented.yml`).
 - iOS: `shared/src/iosTest/.../IosPlatformTest.kt` (database, settings, bundled content, date format, bold text), and `scripts/ios-screenshots.sh` (opens table, card, empty search and a search on an iPhone, and fails on a crash). It does not tap anything, and it does not run on iPad.
 
+## Running the regression flows
+
+The smoke journeys (R1-R5) are [Maestro](https://maestro.mobile.dev) 2.13 flows in `.maestro/`, one set of YAML for Android and iOS. Install Maestro once with `curl -fsSL https://get.maestro.mobile.dev | bash`. The flows clear the app's data.
+
+Android (a booted emulator or device):
+
+```
+./gradlew assembleDebug
+adb install -r app/build/outputs/apk/debug/*.apk
+maestro test .maestro/
+```
+
+iOS (a Mac with a booted iPhone simulator):
+
+```
+cd iosApp && xcodegen && xcodebuild -project iosApp.xcodeproj -scheme iosApp -configuration Debug \
+  -destination "platform=iOS Simulator,name=iPhone 18 Pro" -derivedDataPath ../build/dd CODE_SIGNING_ALLOWED=NO build && cd ..
+xcrun simctl install booted build/dd/Build/Products/Debug-iphonesimulator/iosApp.app
+maestro test .maestro/
+```
+
+What the flows do not check:
+
+- iOS runs online (a flow cannot switch the simulator's network off), so R1 and R4's offline messages are only checked on Android.
+- R5: the dropped card's position is not compared after the new deal or the restart.
+- Layout points: blur, clipping, keyboard cover, card counts above ten.
+
+Test ids are `Modifier.testTag` names in kebab case, prefixed by screen (`table-card-0`, `card-pin-button`). Compose exposes them as the accessibility identifier on iOS, and `MainActivity` turns them into resource ids on Android. Match visible text where it is stable.
+
 ## Journeys
 
 ### R1. First launch, offline (smoke)
@@ -274,4 +303,5 @@ The JVM tests and screenshot check run in CI (`ci.yml`) with:
 - **iOS first pack download (R8).** Android schedules the content update at start. iOS only submits a background refresh with an earliest start a day later, so a new iPhone install has no extra packs, and so no "Choose deck", until iOS runs it. This is from reading `IosBackgroundRefresh.kt`; it has not been tried on a device. Confirm whether it is intended.
 - **League and Champions League packs** (`docs/LEAGUE_PACKS.md`) are supported by the app but are not in the published index yet. When they are, add them to R8.
 - **Not in the app, so no journey:** videos, social links, share (hidden by a flag), a favourites screen, a settings screen. PLAN.md still lists some of them.
-- **No UI automation for iOS**, and Android's device test only checks that the table appears. Automating R2, R3 and R5 on both would be the biggest gain.
+- **The Maestro flows are not part of CI yet.** They are run by hand (see above); CI's only device test checks that the table appears.
+- **A dropped pinned card can end up under a dealt card** after a new deal or a restart (seen on an API 35 phone emulator), where it cannot be tapped or held at its centre.
