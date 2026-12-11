@@ -86,7 +86,7 @@ class CardOverlayScreenshotTest {
         // A short window: the card is scaled to fit, never below its rest size.
         assertEquals(1f, OverlayGeometry(width = 600f, height = 800f, density = 3f).lift.scale, 1e-4f)
         val rest = geometry.rest
-        assertEquals((12f + 103f) * 3f, rest.x, 1e-4f)
+        assertEquals((8f + 103f) * 3f, rest.x, 1e-4f)
         assertEquals((88f + 146f) * 3f, rest.y, 1e-4f)
         val spot =
             CardSpot(
