@@ -1,6 +1,10 @@
 package com.code7.fandeck.ui.table
 
 import android.content.Context
+import androidx.lifecycle.ViewModelProvider
+import androidx.lifecycle.ViewModelStore
+import androidx.lifecycle.viewmodel.initializer
+import androidx.lifecycle.viewmodel.viewModelFactory
 import androidx.room.Room
 import androidx.test.core.app.ApplicationProvider
 import com.code7.fandeck.data.content.ContentRepository
@@ -17,7 +21,6 @@ import com.code7.fandeck.data.user.TableSpot
 import com.code7.fandeck.data.user.UserRepository
 import com.code7.fandeck.domain.JavaRandom
 import com.code7.fandeck.domain.table.Dealer
-import com.code7.fandeck.ui.until
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.flow.MutableStateFlow
@@ -47,8 +50,15 @@ class TableViewModelTest {
     private val dispatcher = StandardTestDispatcher()
     private val json = Json { ignoreUnknownKeys = true }
     private val context = ApplicationProvider.getApplicationContext<Context>()
+
+    // Room's default executor is a real thread pool: its threads would resume viewModelScope on
+    // Dispatchers.Main at any time, including while tearDown resets it. Keep it on the test scheduler.
     private val db =
-        Room.inMemoryDatabaseBuilder(context, FanDeckDatabase::class.java).allowMainThreadQueries().build()
+        Room
+            .inMemoryDatabaseBuilder(context, FanDeckDatabase::class.java)
+            .allowMainThreadQueries()
+            .setQueryCoroutineContext(dispatcher)
+            .build()
     private val user = UserRepository(db.userDao())
     private val interests = InterestRepository(db.interestDao(), io = dispatcher)
     private val ready = MutableStateFlow(false)
@@ -61,8 +71,8 @@ class TableViewModelTest {
 
     @After
     fun tearDown() {
-        Dispatchers.resetMain()
         db.close()
+        Dispatchers.resetMain()
     }
 
     private fun athlete(
@@ -102,20 +112,36 @@ class TableViewModelTest {
     ) = runTest(dispatcher) {
         val content = content(athletes)
         content.load()
-        block(
-            TableViewModel(
-                content,
-                user,
-                interests,
-                Dealer(JavaRandom(1)),
-                ready,
-                cardCount = cardCount,
-                random = JavaRandom(2),
-                live = live,
-                bannerHidden = bannerHidden,
-                saveBannerHidden = { bannerHidden.value = it },
-            ),
-        )
+        // A ViewModelStore, so that viewModelScope is cancelled before the test ends.
+        val store = ViewModelStore()
+        val factory =
+            viewModelFactory {
+                initializer {
+                    TableViewModel(
+                        content,
+                        user,
+                        interests,
+                        Dealer(JavaRandom(1)),
+                        ready,
+                        cardCount = cardCount,
+                        random = JavaRandom(2),
+                        live = live,
+                        bannerHidden = bannerHidden,
+                        saveBannerHidden = { bannerHidden.value = it },
+                    )
+                }
+            }
+        try {
+            block(ViewModelProvider.create(store, factory)[TableViewModel::class])
+        } finally {
+            store.clear()
+        }
+    }
+
+    /** Everything runs on the test scheduler, so once it is idle the condition holds or never will. */
+    private fun TestScope.until(condition: () -> Boolean) {
+        testScheduler.advanceUntilIdle()
+        check(condition()) { "condition not reached" }
     }
 
     private fun TableViewModel.dealt() = state.value as TableUiState.Dealt
