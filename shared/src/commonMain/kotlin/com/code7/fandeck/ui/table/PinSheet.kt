@@ -86,6 +86,7 @@ import com.code7.fandeck.resources.pin_sheet_subtitle
 import com.code7.fandeck.resources.pin_sheet_title
 import com.code7.fandeck.resources.pin_sheet_title_pinned
 import com.code7.fandeck.resources.pin_sheet_unpin
+import com.code7.fandeck.ui.layout.tabletWidth
 import com.code7.fandeck.ui.platform.BackHandler
 import com.code7.fandeck.ui.theme.TableTokens
 import kotlinx.coroutines.launch
@@ -173,7 +174,7 @@ fun PinSheetHost(
             BackHandler(onBack = actions.dismiss)
             Scrim(actions.dismiss)
         }
-        Column(Modifier.align(Alignment.BottomCenter).statusBarsPadding()) {
+        Column(Modifier.align(Alignment.BottomCenter).statusBarsPadding().tabletWidth()) {
             SnackbarHost(snackbar)
             if (request != null) {
                 PinSheet(

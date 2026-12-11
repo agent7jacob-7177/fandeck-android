@@ -89,6 +89,7 @@ import com.code7.fandeck.resources.interest_sheet_close
 import com.code7.fandeck.resources.interest_sheet_done
 import com.code7.fandeck.resources.interest_sheet_subtitle
 import com.code7.fandeck.resources.interest_sheet_title
+import com.code7.fandeck.ui.layout.tabletWidth
 import com.code7.fandeck.ui.platform.BackHandler
 import com.code7.fandeck.ui.theme.TableTokens
 import org.jetbrains.compose.resources.pluralStringResource
@@ -358,7 +359,7 @@ fun InterestSheetHost(
                 },
                 onDone = onDismiss,
                 reduceMotion = reduceMotion,
-                modifier = Modifier.align(Alignment.BottomCenter).statusBarsPadding(),
+                modifier = Modifier.align(Alignment.BottomCenter).statusBarsPadding().tabletWidth(),
             )
         }
     }

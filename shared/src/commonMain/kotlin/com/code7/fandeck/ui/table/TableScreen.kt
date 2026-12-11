@@ -131,6 +131,7 @@ import com.code7.fandeck.ui.card.CardOverlayActions
 import com.code7.fandeck.ui.card.CardOverlayUiState
 import com.code7.fandeck.ui.card.CardOverlayViewModel
 import com.code7.fandeck.ui.card.CardSpot
+import com.code7.fandeck.ui.layout.tabletWidth
 import com.code7.fandeck.ui.platform.blurSupported
 import com.code7.fandeck.ui.platform.boldHtml
 import com.code7.fandeck.ui.platform.smallestScreenWidthDp
@@ -970,6 +971,7 @@ private fun TableBars(
                     .semantics { traversalIndex = TableSpec.BANNER_ORDER }
                     .statusBarsPadding()
                     .padding(start = 12.dp, top = TableSpec.TOP_BAR.dp, end = 12.dp)
+                    .tabletWidth()
                     .onSizeChanged { onBannerHeight(with(density) { it.height.toDp().value }) },
         )
     }
@@ -1618,7 +1620,7 @@ private fun NotePill(
 ) {
     when (notice) {
         TableNotice.RANDOM_DEAL -> Notes.RandomDealToast(count, tap, modifier)
-        TableNotice.TIP -> Notes.Tip(tap, modifier.padding(horizontal = 16.dp))
+        TableNotice.TIP -> Notes.Tip(tap, modifier.tabletWidth().padding(horizontal = 16.dp))
     }
 }
 
