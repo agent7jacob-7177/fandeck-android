@@ -33,6 +33,41 @@ with recorded fixtures, as for WC2026.
 Sources: Wikipedia "List of <season> <league> club squads"-style pages or each club's 2026-27 season
 article, cross-checked against Wikidata `member of sports team` (P54) with no end date.
 
+### Built files (snapshot 2026-12-11)
+
+Built with `tools/content/league_rosters_fetch.py` (`build <league>`, `ucl`, `build ucl_extra`, `p54 <league>`) from the
+clubs of each league's 2026-27 season article and each club's article "Current squad" / "First-team squad" / "Current
+roster" section (a roster that a club article transcludes from its season article is followed). Loan, reserve and academy
+sections are skipped; players with no English Wikipedia article (so no QID) are skipped, as are links that resolve to
+a Wikidata item that is not a human footballer. Both are listed on stderr as `SKIPPED` (MLS has about 100 of the first
+kind: MLS Next Pro and homegrown players without an article). `league_squads.py --league <name>` passes for `mls`, `epl`,
+`laliga`, `bundesliga`, `ucl_extra`.
+
+| File | Rows | Clubs |
+|---|---|---|
+| `mls.csv` | 747 | 30 |
+| `epl.csv` | 556 | 20 |
+| `laliga.csv` | 511 | 20 |
+| `bundesliga.csv` | 485 | 18 |
+| `ucl_extra.csv` | 589 | 22 |
+
+The P54 cross-check (`p54`) is advisory. P54 without an end time still holds thousands of past players per club (most
+statements never got a P582), so it cannot be a source; it only tells how many listed players lack a current P54.
+
+### `ucl2026_clubs.csv`
+
+The 36 clubs of the 2026-27 UEFA Champions League league phase (all 36 are known on Wikipedia, none missing), from
+"2026-27 UEFA Champions League league phase". Columns:
+
+| Column | Meaning |
+|---|---|
+| `team` | Club name, spelled exactly as in `mls.csv`/`epl.csv`/`laliga.csv`/`bundesliga.csv` for clubs of those leagues (matched by club QID), else as in `ucl_extra.csv` |
+| `country` | Country of the club's football association |
+| `qid` | Wikidata QID of the club |
+| `enwiki` | English Wikipedia article of the club |
+
+14 clubs are in the four leagues; the other 22 are in `ucl_extra.csv`.
+
 ## Rows
 
 | Task | Agent | Work |
