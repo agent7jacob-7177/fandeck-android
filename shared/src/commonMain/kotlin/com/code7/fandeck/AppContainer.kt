@@ -106,7 +106,7 @@ class AppContainer(
 
     val settingsRepository: SettingsRepository by lazy { SettingsRepository(platform.settingsDataStore()) }
 
-    private val versionName: String by lazy { platform.versionName() }
+    val versionName: String by lazy { platform.versionName() }
 
     val wikimediaClient: WikimediaClient by lazy {
         WikimediaClient(platform.httpEngine(), versionName, Dispatchers.IO)

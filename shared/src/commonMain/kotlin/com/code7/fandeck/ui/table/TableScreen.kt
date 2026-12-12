@@ -107,6 +107,7 @@ import com.code7.fandeck.domain.table.CardPlacement
 import com.code7.fandeck.domain.table.LayoutConfig
 import com.code7.fandeck.domain.table.layoutTable
 import com.code7.fandeck.resources.Res
+import com.code7.fandeck.resources.about_overflow
 import com.code7.fandeck.resources.deck_overflow
 import com.code7.fandeck.resources.interest_banner_show
 import com.code7.fandeck.resources.interest_overflow
@@ -611,6 +612,7 @@ fun TableScreen(
     reduceMotion: Boolean = rememberReduceMotion(),
     search: (@Composable (SearchLayer) -> Unit)? = null,
     onSearchDone: () -> Unit = {},
+    onAbout: (() -> Unit)? = null,
 ) {
     // The deck choice (task 534) lies over everything else; it is offered once a pack is downloaded.
     var deckOpen by rememberSaveable { mutableStateOf(false) }
@@ -624,6 +626,7 @@ fun TableScreen(
             search,
             onSearchDone,
             openDeck = { deckOpen = true }.takeIf { decks != null },
+            onAbout = onAbout,
         )
     }
 }
@@ -638,6 +641,7 @@ private fun TableWithSheets(
     search: (@Composable (SearchLayer) -> Unit)?,
     onSearchDone: () -> Unit,
     openDeck: (() -> Unit)?,
+    onAbout: (() -> Unit)?,
 ) {
     val state by viewModel.state.collectAsStateWithLifecycle()
     val overlay by overlayViewModel.state.collectAsStateWithLifecycle()
@@ -681,7 +685,7 @@ private fun TableWithSheets(
                     onKeepSpot = viewModel::keepSpot,
                     onColumns = { viewModel.columns = it },
                     onCapacity = { viewModel.cardCount = it },
-                    interestActions = interestActions(viewModel, openDeck) { why = true },
+                    interestActions = interestActions(viewModel, openDeck, onAbout) { why = true },
                     reduceMotion = reduceMotion,
                     overlay = TableOverlayLink(inView, liftedId, drift = inView) { id, spot -> spots[id] = spot },
                 )
@@ -711,6 +715,7 @@ private fun closeCard(
 private fun interestActions(
     viewModel: TableViewModel,
     deck: (() -> Unit)?,
+    about: (() -> Unit)?,
     why: () -> Unit,
 ) = TableInterestActions(
     why = why,
@@ -718,6 +723,7 @@ private fun interestActions(
     hide = { viewModel.setBannerHidden(true) },
     show = { viewModel.setBannerHidden(false) },
     deck = deck,
+    about = about,
 )
 
 /** The card that is up off the table, and so drawn there as a gap; null when none is. */
@@ -770,7 +776,7 @@ private fun interestSheet(state: TableUiState): InterestSheetState? =
  * The banner's "Why these?" (also in the overflow) and the overflow's "Reset interests"; [hide]
  * puts the banner away and [show], in the overflow while it is hidden, brings it back (task 418).
  * [deck] opens the deck choice (task 534), from the overflow and the deck note; null while there
- * is no downloaded deck to choose.
+ * is no downloaded deck to choose. [about] opens About & credits (task 917), last in the overflow.
  */
 class TableInterestActions(
     val why: () -> Unit = {},
@@ -778,6 +784,7 @@ class TableInterestActions(
     val hide: () -> Unit = {},
     val show: () -> Unit = {},
     val deck: (() -> Unit)? = null,
+    val about: (() -> Unit)? = null,
 )
 
 /** The pin sheet for athlete [id], as the table or the lifted card shows them; null for no sheet. */
@@ -1512,6 +1519,7 @@ private fun Overflow(
             item(Res.string.interest_overflow_why, menu.canReset, actions.why)
             if (menu.canShowBanner) item(Res.string.interest_banner_show, true, actions.show)
             item(Res.string.interest_reset, menu.canReset, actions.reset)
+            actions.about?.let { item(Res.string.about_overflow, true, it) }
         }
     }
 }

@@ -360,7 +360,7 @@ private fun Credit(
 }
 
 /** A device with nothing that can show a web page must not crash the app. */
-private fun UriHandler.openSafely(url: String) {
+internal fun UriHandler.openSafely(url: String) {
     // Compose reports "no activity for this link" as IllegalArgumentException.
     runCatching { openUri(url) }.onFailure { if (it !is IllegalArgumentException) throw it }
 }

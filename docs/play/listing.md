@@ -8,7 +8,7 @@ FanDeck
 ## Short description (66/80)
 Look up sports stars and see their career as a card, even offline.
 
-## Full description (2702/4000)
+## Full description (2703/4000)
 ```
 FanDeck turns sports stars into cards. Search for an athlete and pick up their card to see who they are, the teams they played for, and a timeline of their career.
 
@@ -32,7 +32,7 @@ Where the information comes from
 Facts come from Wikidata (CC0). Photos come from Wikimedia Commons, each under its own licence (for example CC BY or CC BY-SA); every photo shows its author and licence on the card, and the author and licence link to the photo page and licence text. Cards from the featured set went through a review before publishing; live results are marked unreviewed. Either can be wrong or out of date because the source data can be.
 
 Not affiliated
-FanDeck is an independent app. It is not affiliated with, endorsed by, or sponsored by any athlete, team, club, league, federation or tournament organiser. Names of people and teams are used only to identify them. FanDeck shows no team or league logos. Some photos taken at matches may show kit badges.
+FanDeck is an independent fan app. It is not affiliated with, endorsed or sponsored by FIFA, UEFA, the Premier League, LaLiga, the Bundesliga, MLS or any club or player. Names are used only to describe the content. FanDeck shows no team or league logos. Some photos taken at matches may show kit badges.
 
 Questions: support@agent7jacob.com
 ```
@@ -58,7 +58,7 @@ Note: UNVERIFIED which of these exact tag strings exist in the Console tag picke
 - Feature graphic: `feature-graphic.png`
 
 ## Wording decisions to know about
-- The description names no league, club, tournament or player. "World Cup 2026" is the title of a downloadable pack in the app (`content/v1/index.json`) and is a FIFA mark; see the IP risk section of `data-safety.md` before using such names in listing text or screenshots.
+- The description names no club or player. Since task 918 the closing not-affiliated sentence names FIFA, UEFA, the Premier League, LaLiga, the Bundesliga and MLS, only to disclaim affiliation (the same sentence is in the app's About & credits screen). "World Cup 2026" is the title of a downloadable pack in the app (`content/v1/index.json`) and is a FIFA mark; see the IP risk section of `data-safety.md` before using such names in listing text or screenshots.
 - It claims offline use only for the built-in set, saved pins and saved photos, which is what the code does (`app/src/main/assets/content/soccer/pack.json`, 60 athletes; Coil disk cache).
 - The "Share card" button exists in code but is hidden (`SHARE_ENABLED = false`), so the listing does not mention sharing.
 - Videos and social accounts are not in the app UI today (the YouTube and Bluesky code is not wired to any screen), so the listing does not mention them, although the repo README does.

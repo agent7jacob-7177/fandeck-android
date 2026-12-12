@@ -10,10 +10,12 @@ import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.viewmodel.compose.viewModel
+import androidx.navigation.NavGraphBuilder
 import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
 import androidx.navigation.compose.rememberNavController
 import androidx.navigation.toRoute
+import com.code7.fandeck.ui.about.AboutScreen
 import com.code7.fandeck.ui.card.CardOverlayUiState
 import com.code7.fandeck.ui.card.CardOverlayViewModel
 import com.code7.fandeck.ui.search.SearchScreen
@@ -72,23 +74,14 @@ fun FanDeckNavHost(
                     null
                 },
             onSearchDone = closeSearch,
+            onAbout = { navController.navigate(Route.About) },
         )
     }
 
     NavHost(navController = navController, startDestination = Route.Home) {
         composable<Route.Home> { tableScreen() }
-        composable<Route.Profile> { entry ->
-            val id = entry.toRoute<Route.Profile>().id
-            // Once per visit: coming back from search must not lift a card that was put down.
-            var lifted by rememberSaveable { mutableStateOf(false) }
-            LaunchedEffect(id) {
-                if (!lifted) {
-                    lifted = true
-                    lift(id, table, overlay)
-                }
-            }
-            tableScreen()
-        }
+        aboutRoute(factories.versionName) { navController.popBackStack() }
+        profileRoute(table, overlay, tableScreen)
     }
 
     LaunchedEffect(linkedCardId) {
@@ -134,4 +127,32 @@ private fun lift(
     overlay.close()?.let(table::putDown)
     overlay.dropped()
     overlay.open(id)
+}
+
+/** About & credits (task 917); [versionName] is read once per visit. */
+private fun NavGraphBuilder.aboutRoute(
+    versionName: () -> String,
+    onBack: () -> Unit,
+) {
+    composable<Route.About> { AboutScreen(versionName = remember { versionName() }, onBack = onBack) }
+}
+
+/** The table with the linked card lifted, once per visit. */
+private fun NavGraphBuilder.profileRoute(
+    table: TableViewModel,
+    overlay: CardOverlayViewModel,
+    tableScreen: @Composable () -> Unit,
+) {
+    composable<Route.Profile> { entry ->
+        val id = entry.toRoute<Route.Profile>().id
+        // Once per visit: coming back from search must not lift a card that was put down.
+        var lifted by rememberSaveable { mutableStateOf(false) }
+        LaunchedEffect(id) {
+            if (!lifted) {
+                lifted = true
+                lift(id, table, overlay)
+            }
+        }
+        tableScreen()
+    }
 }
