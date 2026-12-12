@@ -143,7 +143,7 @@ class CardOverlayTest {
         composeTestRule.onNode(tableCard("Lionel Messi")).performClick()
 
         // Lifted: the front, then the rail beside it.
-        waitForText("club career")
+        waitForText("League and international matches")
         waitForText("Tap a year to turn the card to it")
         composeTestRule
             .onNodeWithContentDescription(
@@ -160,7 +160,7 @@ class CardOverlayTest {
         assertEquals(2009, (overlay.state.value as CardOverlayUiState.Open).year)
 
         composeTestRule.onNodeWithText("Back to today").assertHeightIsAtLeast(48.dp).performClick()
-        waitForText("club career")
+        waitForText("League and international matches")
         assertNull((overlay.state.value as CardOverlayUiState.Open).year)
 
         composeTestRule.onNodeWithText("2009").performClick()

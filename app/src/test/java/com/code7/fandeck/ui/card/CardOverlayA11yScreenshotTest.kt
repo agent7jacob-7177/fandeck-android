@@ -107,7 +107,7 @@ class CardOverlayA11yScreenshotTest {
             "Photo: Bryan Berlin",
             "CC BY-SA 4.0",
             "LIONEL MESSI",
-            "682, APPS",
+            "Career apps 890: club 682, country 208",
             "Now · Inter Miami CF",
             "Tap a year",
             "CAREER",

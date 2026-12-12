@@ -37,19 +37,14 @@ class CardStatsTest {
                 )
             val soccerConfig = index.sports.find { it.id == "soccer" }!!
 
-            val stats = cardStats(athlete, soccerConfig)
-            val statsMap = stats.toMap()
+            val byKey = cardStats(athlete, soccerConfig).associateBy { it.key.key }
+            val apps = byKey.getValue("appearances")
+            val goals = byKey.getValue("goals")
 
-            assertTrue(statsMap.containsKey(StatKey("appearances", "Apps")))
-            assertTrue(statsMap.containsKey(StatKey("goals", "Goals")))
-
-            val clubSpells = athlete.teams.filter { it.kind == TeamKind.CLUB }
-            val expectedGoals = clubSpells.sumOf { it.stats["goals"] ?: 0 }
-            val expectedApps = clubSpells.sumOf { it.stats["appearances"] ?: 0 }
-
-            assertEquals(expectedGoals, statsMap[StatKey("goals", "Goals")])
-            assertEquals(expectedApps, statsMap[StatKey("appearances", "Apps")])
-            assertTrue(expectedGoals > 500)
+            // Messi: club 682 / 575, country 208 / 126; the two youth spells are left out.
+            assertEquals(CareerStat(StatKey("appearances", "Apps"), 890, 682, 208), apps)
+            assertEquals(CareerStat(StatKey("goals", "Goals"), 701, 575, 126), goals)
+            assertTrue(goals.career > 500)
         }
 
     @Test
@@ -131,9 +126,54 @@ class CardStatsTest {
                 )
 
             val stats = cardStats(athlete, soccerConfig)
-            val statsMap = stats.toMap()
-
-            assertTrue(statsMap.containsKey(StatKey("goals", "Goals")))
-            assertTrue(!statsMap.containsKey(StatKey("assists", "Assists")))
+            assertEquals(listOf(CareerStat(StatKey("goals", "Goals"), 50, 50, null)), stats)
         }
+
+    private val config =
+        SportConfig(
+            id = "soccer",
+            name = "Soccer",
+            positionLabel = "Position",
+            teamStatKeys = listOf(StatKey("goals", "Goals")),
+            cardStatKeys = listOf("goals"),
+        )
+
+    private fun spell(
+        kind: TeamKind,
+        stats: Map<String, Int>,
+    ) = TeamSpell(teamId = "Q10", teamName = "T", kind = kind, start = PartialDate.parseOrNull("2010"), stats = stats)
+
+    private fun athlete(vararg spells: TeamSpell) =
+        Athlete(id = "Q3", name = "C", sport = "soccer", reviewed = false, teams = spells.toList())
+
+    @Test
+    fun clubOnlyHasNoCountrySide() {
+        val stat = cardStats(athlete(spell(TeamKind.CLUB, mapOf("goals" to 7))), config).single()
+        assertEquals(CareerStat(StatKey("goals", "Goals"), 7, 7, null), stat)
+    }
+
+    @Test
+    fun nationalOnlyHasNoClubSide() {
+        val stat = cardStats(athlete(spell(TeamKind.NATIONAL, mapOf("goals" to 4))), config).single()
+        assertEquals(CareerStat(StatKey("goals", "Goals"), 4, null, 4), stat)
+    }
+
+    @Test
+    fun bothSumIntoCareer() {
+        val a =
+            athlete(
+                spell(TeamKind.CLUB, mapOf("goals" to 7)),
+                spell(TeamKind.CLUB, mapOf("goals" to 3)),
+                spell(TeamKind.NATIONAL, mapOf("goals" to 4)),
+            )
+        assertEquals(CareerStat(StatKey("goals", "Goals"), 14, 10, 4), cardStats(a, config).single())
+    }
+
+    @Test
+    fun youthIsIgnored() {
+        val a = athlete(spell(TeamKind.YOUTH, mapOf("goals" to 9)))
+        assertEquals(emptyList<CareerStat>(), cardStats(a, config))
+        val b = athlete(spell(TeamKind.CLUB, mapOf("goals" to 1)), spell(TeamKind.YOUTH, mapOf("goals" to 9)))
+        assertEquals(CareerStat(StatKey("goals", "Goals"), 1, 1, null), cardStats(b, config).single())
+    }
 }

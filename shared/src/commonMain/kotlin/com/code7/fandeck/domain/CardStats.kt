@@ -8,33 +8,23 @@ import com.code7.fandeck.data.model.TeamKind
 fun cardStats(
     athlete: Athlete,
     sport: SportConfig?,
-): List<Pair<StatKey, Int>> {
-    val cardStatKeys = sport?.cardStatKeys ?: return emptyList()
-    return sport?.let { s ->
-        if (cardStatKeys.isEmpty()) {
-            emptyList()
+): List<CareerStat> {
+    val cardStatKeys = sport?.cardStatKeys?.takeIf { it.isNotEmpty() } ?: return emptyList()
+    val statKeyMap = sport.teamStatKeys.associateBy { it.key }
+    val club = athlete.teams.filter { it.kind == TeamKind.CLUB }
+    val country = athlete.teams.filter { it.kind == TeamKind.NATIONAL }
+    return cardStatKeys.mapNotNull { key ->
+        val clubSum = sumOrNull(club, key)
+        val countrySum = sumOrNull(country, key)
+        if (clubSum == null && countrySum == null) {
+            null
         } else {
-            buildStats(s, athlete, cardStatKeys)
+            CareerStat(statKeyMap[key] ?: StatKey(key, key), (clubSum ?: 0) + (countrySum ?: 0), clubSum, countrySum)
         }
-    } ?: emptyList()
+    }
 }
 
-private fun buildStats(
-    sport: SportConfig,
-    athlete: Athlete,
-    cardStatKeys: List<String>,
-): List<Pair<StatKey, Int>> {
-    val statKeyMap = sport.teamStatKeys.associateBy { it.key }
-    val clubSpells = athlete.teams.filter { it.kind == TeamKind.CLUB }
-    return cardStatKeys
-        .mapNotNull { key ->
-            val statKey = statKeyMap[key] ?: StatKey(key, key)
-            val hasValue = clubSpells.any { it.stats.containsKey(key) }
-            if (hasValue) {
-                val sum = clubSpells.sumOf { it.stats[key] ?: 0 }
-                statKey to sum
-            } else {
-                null
-            }
-        }.toList()
-}
+private fun sumOrNull(
+    spells: List<com.code7.fandeck.data.model.TeamSpell>,
+    key: String,
+): Int? = if (spells.any { it.stats.containsKey(key) }) spells.sumOf { it.stats[key] ?: 0 } else null
