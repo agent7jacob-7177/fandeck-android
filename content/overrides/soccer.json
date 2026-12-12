@@ -2,7 +2,7 @@
   "schema_version": 1,
   "sport": "soccer",
   "task": 931,
-  "description": "Career-stat fixes applied by build_pack.py after normalisation (DATA_FORMAT section 5a). Numbers are league apps/goals as the English Wikipedia infobox gives them; see docs/career_stats_931.md.",
+  "description": "Career-stat fixes applied by build_pack.py after normalisation (DATA_FORMAT section 5a). Club numbers are league apps/goals as the English Wikipedia infobox gives them (the infobox row wins over Wikidata whenever there is one); Wikidata stays where the infobox has no row. See docs/career_stats_931.md.",
   "athletes": {
     "Q109868": {
       "name": "Birgit Prinz",
@@ -20,12 +20,33 @@
             "end": "2011"
           },
           "stats": {
-            "appearances": 190,
-            "goals": 214
+            "appearances": 76,
+            "goals": 78
           },
           "source": "infobox",
           "as_of": null,
-          "note": "sum of infobox rows 1998–2002 76/78 + 2003–2011 114/136"
+          "note": "infobox row 1998–2002 1. FFC Frankfurt 76/78 fills an empty spell; finished spell; end '2011'->'2002' to follow the infobox row",
+          "fields": {
+            "end": "2002"
+          }
+        },
+        {
+          "op": "add",
+          "team": {
+            "team_id": "Q162449",
+            "team_name": "1. FFC Frankfurt",
+            "kind": "club",
+            "start": "2003",
+            "loan": false,
+            "stats": {
+              "appearances": 114,
+              "goals": 136
+            },
+            "end": "2011"
+          },
+          "source": "infobox",
+          "as_of": null,
+          "note": "infobox row 2003–2011 1. FFC Frankfurt 114/136 - the pack had no spell for it; QID Q162449 is the pack's own id for this club (same infobox link target on another spell)"
         }
       ]
     },
@@ -36,21 +57,6 @@
       "revision_date": "2026-12-12",
       "retrieved": "2026-12-12",
       "teams": [
-        {
-          "op": "update",
-          "match": {
-            "team_id": "Q7156",
-            "kind": "club",
-            "start": "2023-07-01"
-          },
-          "stats": {
-            "appearances": 116,
-            "goals": 42
-          },
-          "source": "both",
-          "as_of": "2026-12-02",
-          "note": "infobox row 2023– replaces wikidata 109/37 (wikidata point in time 2026-10-10, infobox as of 2026-12-02; ongoing spell)"
-        },
         {
           "op": "update",
           "match": {
@@ -65,6 +71,21 @@
           "source": "both",
           "as_of": "2026-11-15",
           "note": "infobox row 2023– replaces wikidata 37/11 (wikidata point in time 2026-10-07, infobox as of 2026-11-15; ongoing spell)"
+        },
+        {
+          "op": "update",
+          "match": {
+            "team_id": "Q7156",
+            "kind": "club",
+            "start": "2023-07-01"
+          },
+          "stats": {
+            "appearances": 116,
+            "goals": 42
+          },
+          "source": "both",
+          "as_of": "2026-12-02",
+          "note": "infobox row 2023– Barcelona 116/42 replaces wikidata 109/37; ongoing spell"
         }
       ]
     },
@@ -75,6 +96,24 @@
       "revision_date": "2026-12-12",
       "retrieved": "2026-12-12",
       "teams": [
+        {
+          "op": "add",
+          "team": {
+            "team_id": "Q3494112",
+            "team_name": "Sporting CP B",
+            "kind": "club",
+            "start": "2002",
+            "loan": false,
+            "stats": {
+              "appearances": 2,
+              "goals": 0
+            },
+            "end": "2003"
+          },
+          "source": "infobox",
+          "as_of": "2026-12-12",
+          "note": "infobox row 2002–2003 Sporting CP B 2/0 - the pack had no spell for it; QID Q3494112 from enwiki page 'Sporting CP B' (pageprops wikibase_item), enwiki sitelink of the item matches, P31 association football club, found by wbsearchentities"
+        },
         {
           "op": "update",
           "match": {
@@ -88,7 +127,48 @@
           },
           "source": "both",
           "as_of": "2026-12-12",
-          "note": "infobox row 2023– replaces wikidata 117/110 (wikidata point in time 2026-08-28, infobox as of 2026-12-12; ongoing spell)"
+          "note": "infobox row 2023– Al-Nassr 121/113 replaces wikidata 117/110; ongoing spell"
+        }
+      ]
+    },
+    "Q12897": {
+      "name": "Pelé",
+      "source_url": "https://en.wikipedia.org/wiki/Pelé",
+      "revid": 1390681769,
+      "revision_date": "2026-12-10",
+      "retrieved": "2026-12-12",
+      "teams": [
+        {
+          "op": "update",
+          "match": {
+            "team_id": "Q80955",
+            "kind": "club",
+            "start": "1956",
+            "end": "1974"
+          },
+          "stats": {
+            "appearances": 583,
+            "goals": 569
+          },
+          "source": "both",
+          "as_of": null,
+          "note": "infobox row 1956–1974 Santos 583/569 replaces wikidata 659/643; finished spell"
+        },
+        {
+          "op": "update",
+          "match": {
+            "team_id": "Q646135",
+            "kind": "club",
+            "start": "1975",
+            "end": "1977"
+          },
+          "stats": {
+            "appearances": 64,
+            "goals": 37
+          },
+          "source": "both",
+          "as_of": null,
+          "note": "infobox row 1975–1977 New York Cosmos 64/37 replaces wikidata 65/111; finished spell"
         }
       ]
     },
@@ -117,6 +197,22 @@
         {
           "op": "update",
           "match": {
+            "team_id": "Q3289333",
+            "kind": "club",
+            "start": "2010",
+            "end": "2011"
+          },
+          "stats": {
+            "appearances": 31,
+            "goals": 15
+          },
+          "source": "both",
+          "as_of": "2026-11-22",
+          "note": "infobox row 2010–2011 Kolbotn 31/15 replaces wikidata 30/15; finished spell"
+        },
+        {
+          "op": "update",
+          "match": {
             "team_id": "Q1276685",
             "kind": "club",
             "start": "2014"
@@ -127,7 +223,7 @@
           },
           "source": "infobox",
           "as_of": "2026-11-22",
-          "note": "infobox row 2014–"
+          "note": "infobox row 2014– Lyon 192/188 fills an empty spell; ongoing spell"
         }
       ]
     },
@@ -151,7 +247,7 @@
           },
           "source": "both",
           "as_of": "2026-12-05",
-          "note": "infobox row 2018– replaces wikidata 278/27 (wikidata point in time 2026-10-11, infobox as of 2026-12-05; ongoing spell)"
+          "note": "infobox row 2018– Liverpool 286/27 replaces wikidata 278/27; ongoing spell"
         }
       ]
     },
@@ -180,6 +276,22 @@
         {
           "op": "update",
           "match": {
+            "team_id": "Q2073915",
+            "kind": "club",
+            "start": "2010",
+            "end": "2012"
+          },
+          "stats": {
+            "appearances": 40,
+            "goals": 11
+          },
+          "source": "both",
+          "as_of": "2026-12-06",
+          "note": "infobox row 2010–2012 Al-Mokawloon 40/11 replaces wikidata 37/11; finished spell"
+        },
+        {
+          "op": "update",
+          "match": {
             "team_id": "Q192641",
             "kind": "club",
             "start": "2026-08-06"
@@ -190,7 +302,83 @@
           },
           "source": "both",
           "as_of": "2026-12-06",
-          "note": "infobox row 2026– replaces wikidata 0/0 (wikidata value undated, infobox as of 2026-12-06; ongoing spell)"
+          "note": "infobox row 2026– Trabzonspor 14/10 replaces wikidata 0/0; ongoing spell"
+        }
+      ]
+    },
+    "Q17163": {
+      "name": "Johan Cruyff",
+      "source_url": "https://en.wikipedia.org/wiki/Johan_Cruyff",
+      "revid": 1390872602,
+      "revision_date": "2026-12-11",
+      "retrieved": "2026-12-12",
+      "teams": [
+        {
+          "op": "update",
+          "match": {
+            "team_id": "Q81888",
+            "kind": "club",
+            "start": "1964",
+            "end": "1973"
+          },
+          "stats": {
+            "appearances": 245,
+            "goals": 193
+          },
+          "source": "both",
+          "as_of": null,
+          "note": "infobox row 1964–1973 Ajax 245/193 replaces wikidata 240/190; finished spell"
+        },
+        {
+          "op": "update",
+          "match": {
+            "team_id": "Q1156317",
+            "kind": "club",
+            "start": "1979",
+            "end": "1979"
+          },
+          "stats": {
+            "appearances": 22,
+            "goals": 14
+          },
+          "source": "both",
+          "as_of": null,
+          "note": "infobox row 1979 Los Angeles Aztecs 22/14 replaces wikidata 23/13; finished spell"
+        },
+        {
+          "op": "update",
+          "match": {
+            "team_id": "Q1190526",
+            "kind": "club",
+            "start": "1980",
+            "end": "1981"
+          },
+          "stats": {
+            "appearances": 29,
+            "goals": 12
+          },
+          "source": "both",
+          "as_of": null,
+          "note": "infobox row 1980–1981 Washington Diplomats 29/12 replaces wikidata 30/12; finished spell"
+        },
+        {
+          "op": "update",
+          "match": {
+            "team_id": "Q8823",
+            "kind": "club",
+            "start": "1981",
+            "end": "1981"
+          },
+          "stats": {
+            "appearances": 10,
+            "goals": 2
+          },
+          "source": "both",
+          "as_of": null,
+          "note": "infobox row 1981 → Levante (loan) 10/2 (numbers already equal); loan False->True to follow the infobox row",
+          "fields": {
+            "loan": true
+          }
         }
       ]
     },
@@ -215,7 +403,7 @@
           },
           "source": "infobox",
           "as_of": null,
-          "note": "infobox row 1984–1985"
+          "note": "infobox row 1984–1985 Bong Range United 2/1 fills an empty spell; finished spell"
         },
         {
           "op": "update",
@@ -231,7 +419,7 @@
           },
           "source": "infobox",
           "as_of": null,
-          "note": "infobox row 1985–1986"
+          "note": "infobox row 1985–1986 Mighty Barrolle 10/7 fills an empty spell; finished spell"
         },
         {
           "op": "update",
@@ -247,7 +435,25 @@
           },
           "source": "infobox",
           "as_of": null,
-          "note": "infobox row 1986–1987"
+          "note": "infobox row 1986–1987 Invincible Eleven 23/24 fills an empty spell; finished spell"
+        },
+        {
+          "op": "add",
+          "team": {
+            "team_id": "Q383943",
+            "team_name": "Africa Sports d'Abidjan",
+            "kind": "club",
+            "start": "1987",
+            "loan": false,
+            "stats": {
+              "appearances": 2,
+              "goals": 1
+            },
+            "end": "1987"
+          },
+          "source": "infobox",
+          "as_of": null,
+          "note": "infobox row 1987 Africa Sports 2/1 - the pack had no spell for it; QID Q383943 from enwiki page 'Africa Sports d'Abidjan' (pageprops wikibase_item), enwiki sitelink of the item matches, P31 association football club, found by wbsearchentities"
         },
         {
           "op": "update",
@@ -263,7 +469,7 @@
           },
           "source": "infobox",
           "as_of": null,
-          "note": "infobox row 1987–1988"
+          "note": "infobox row 1987–1988 Tonnerre Yaoundé 18/14 fills an empty spell; finished spell"
         },
         {
           "op": "update",
@@ -279,7 +485,48 @@
           },
           "source": "infobox",
           "as_of": null,
-          "note": "infobox row 2001–2003"
+          "note": "infobox row 2001–2003 Al Jazira 39/30 fills an empty spell; finished spell"
+        }
+      ]
+    },
+    "Q17500": {
+      "name": "Xavi Hernández",
+      "source_url": "https://en.wikipedia.org/wiki/Xavi_(footballer,_born_1980)",
+      "revid": 1390427775,
+      "revision_date": "2026-12-09",
+      "retrieved": "2026-12-12",
+      "teams": [
+        {
+          "op": "update",
+          "match": {
+            "team_id": "Q10467",
+            "kind": "club",
+            "start": "1997",
+            "end": "2000"
+          },
+          "stats": {
+            "appearances": 55,
+            "goals": 3
+          },
+          "source": "both",
+          "as_of": null,
+          "note": "infobox row 1997–1999 Barcelona B 55/3 replaces wikidata 61/3; finished spell"
+        },
+        {
+          "op": "update",
+          "match": {
+            "team_id": "Q283545",
+            "kind": "club",
+            "start": "2015",
+            "end": "2019-05"
+          },
+          "stats": {
+            "appearances": 82,
+            "goals": 20
+          },
+          "source": "both",
+          "as_of": null,
+          "note": "infobox row 2015–2019 Al Sadd 82/20 replaces wikidata 82/21; finished spell"
         }
       ]
     },
@@ -308,6 +555,56 @@
         {
           "op": "update",
           "match": {
+            "team_id": "Q588085",
+            "kind": "club",
+            "start": "2015",
+            "end": "2015"
+          },
+          "stats": {
+            "appearances": 9,
+            "goals": 3
+          },
+          "source": "both",
+          "as_of": null,
+          "note": "infobox row 2015–2016 Liverpool 9/3 replaces wikidata 12/3; finished spell"
+        },
+        {
+          "op": "add",
+          "team": {
+            "team_id": "Q522899",
+            "team_name": "FC Barcelona Femení",
+            "kind": "club",
+            "start": "2019",
+            "loan": true,
+            "stats": {
+              "appearances": 7,
+              "goals": 7
+            },
+            "end": "2019"
+          },
+          "source": "infobox",
+          "as_of": null,
+          "note": "infobox row 2019 → Barcelona (loan) 7/7 - the pack had no spell for it; QID Q522899 from enwiki page 'FC Barcelona Femení' (pageprops wikibase_item), enwiki sitelink of the item matches, P31 association football club, found by wbsearchentities"
+        },
+        {
+          "op": "update",
+          "match": {
+            "team_id": "Q522899",
+            "kind": "club",
+            "start": "2019",
+            "end": "2024"
+          },
+          "stats": {
+            "appearances": 101,
+            "goals": 85
+          },
+          "source": "both",
+          "as_of": null,
+          "note": "infobox row 2019–2024 Barcelona 101/85 replaces wikidata 32/33; finished spell"
+        },
+        {
+          "op": "update",
+          "match": {
             "team_id": "Q119010920",
             "kind": "club",
             "start": "2024"
@@ -318,10 +615,27 @@
           },
           "source": "infobox",
           "as_of": null,
-          "note": "infobox row 2024–2025; end 2025 from the infobox row years 2024-2025",
+          "note": "infobox row 2024–2025 Bay FC 38/8 fills an empty spell; ongoing spell; end None->'2025' to follow the infobox row",
           "fields": {
             "end": "2025"
           }
+        },
+        {
+          "op": "add",
+          "team": {
+            "team_id": "Q114566920",
+            "team_name": "Al Hilal SFC (women)",
+            "kind": "club",
+            "start": "2025",
+            "loan": false,
+            "stats": {
+              "appearances": 24,
+              "goals": 25
+            }
+          },
+          "source": "infobox",
+          "as_of": null,
+          "note": "infobox row 2025– Al Hilal 24/25 - the pack had no spell for it; QID Q114566920 from enwiki page 'Al Hilal SFC (women)' (pageprops wikibase_item), enwiki sitelink of the item matches, P31 association football club, found by wbsearchentities"
         }
       ]
     },
@@ -335,6 +649,22 @@
         {
           "op": "update",
           "match": {
+            "team_id": "Q80845",
+            "kind": "club",
+            "start": "2013",
+            "end": "2016"
+          },
+          "stats": {
+            "appearances": 80,
+            "goals": 0
+          },
+          "source": "both",
+          "as_of": "2026-12-05",
+          "note": "infobox row 2013–2016 Internacional 80/0 replaces wikidata 44/0; finished spell"
+        },
+        {
+          "op": "update",
+          "match": {
             "team_id": "Q1130849",
             "kind": "club",
             "start": "2018"
@@ -345,7 +675,7 @@
           },
           "source": "both",
           "as_of": "2026-12-05",
-          "note": "infobox row 2018– replaces wikidata 261/1 (wikidata point in time 2026-10-11, infobox as of 2026-12-05; ongoing spell)"
+          "note": "infobox row 2018– Liverpool 270/1 replaces wikidata 261/1; ongoing spell"
         }
       ]
     },
@@ -390,7 +720,7 @@
           },
           "source": "both",
           "as_of": "2026-12-05",
-          "note": "infobox row 2026– replaces wikidata 7/0 (wikidata point in time 2026-10-10, infobox as of 2026-12-05; ongoing spell)"
+          "note": "infobox row 2026– Barcelona 13/1 replaces wikidata 7/0; ongoing spell"
         }
       ]
     },
@@ -414,7 +744,7 @@
           },
           "source": "both",
           "as_of": "2026-12-05",
-          "note": "infobox row 2018– replaces wikidata 272/136 (wikidata point in time 2026-10-10, infobox as of 2026-12-05; ongoing spell)"
+          "note": "infobox row 2018– Inter Milan 275/137 replaces wikidata 272/136; ongoing spell"
         }
       ]
     },
@@ -453,7 +783,7 @@
           },
           "source": "both",
           "as_of": "2026-12-06",
-          "note": "infobox row 2024– replaces wikidata 79/70 (wikidata point in time 2026-11-28, infobox as of 2026-12-06; ongoing spell)"
+          "note": "infobox row 2024– Real Madrid 81/70 replaces wikidata 79/70; ongoing spell"
         }
       ]
     },
@@ -475,6 +805,22 @@
           "source": "both",
           "as_of": null,
           "note": "duplicate of Washington Freedom 2001-2003 (same franchise, same 49/25); the infobox has one row, Washington Freedom 2001-2003 49/28"
+        },
+        {
+          "op": "update",
+          "match": {
+            "team_id": "Q2151803",
+            "kind": "club",
+            "start": "2001",
+            "end": "2003"
+          },
+          "stats": {
+            "appearances": 49,
+            "goals": 28
+          },
+          "source": "both",
+          "as_of": "2007-06-28",
+          "note": "infobox row 2001–2003 Washington Freedom 49/28 replaces wikidata 49/25; finished spell"
         }
       ]
     },
@@ -501,6 +847,37 @@
           "note": "infobox row 2016– replaces wikidata 90/33 (wikidata point in time 2026-07-06, infobox as of 2026-11-17; ongoing spell)"
         },
         {
+          "op": "remove",
+          "match": {
+            "team_id": "Q41420",
+            "kind": "club",
+            "start": "2019-01-03",
+            "end": "2019-06-30"
+          },
+          "source": "both",
+          "as_of": "2026-12-06",
+          "note": "merged into Borussia Dortmund 2016-: infobox row 2016–2019 Borussia Dortmund 90/13 covers both pack spells (Borussia Dortmund 2016-2019-01-02 and Borussia Dortmund 2019-01-03-2019-06-30); one spell follows the infobox"
+        },
+        {
+          "op": "update",
+          "match": {
+            "team_id": "Q41420",
+            "kind": "club",
+            "start": "2016",
+            "end": "2019-01-02"
+          },
+          "stats": {
+            "appearances": 90,
+            "goals": 13
+          },
+          "source": "both",
+          "as_of": "2026-12-06",
+          "note": "infobox row 2016–2019 Borussia Dortmund 90/13 replaces wikidata 81/10; finished spell; end '2019-01-02'->'2019-06-30' to follow the infobox row; merged with Borussia Dortmund 2019-01-03-2019-06-30",
+          "fields": {
+            "end": "2019-06-30"
+          }
+        },
+        {
           "op": "update",
           "match": {
             "team_id": "Q1543",
@@ -513,7 +890,7 @@
           },
           "source": "both",
           "as_of": "2026-12-06",
-          "note": "infobox row 2023– replaces wikidata 103/32 (wikidata point in time 2026-10-12, infobox as of 2026-12-06; ongoing spell)"
+          "note": "infobox row 2023– AC Milan 111/36 replaces wikidata 103/32; ongoing spell"
         }
       ]
     },
@@ -541,6 +918,34 @@
           "note": "infobox row 2002–"
         },
         {
+          "op": "remove",
+          "match": {
+            "team_id": "Q1321034",
+            "kind": "club",
+            "start": "2009",
+            "end": "2009"
+          },
+          "source": "both",
+          "as_of": "2026-11-08",
+          "note": "duplicate of the Santos loan spell 2009-2010 (same 14/26); the infobox has one Santos loan row 2009-2010 with 14/26"
+        },
+        {
+          "op": "update",
+          "match": {
+            "team_id": "Q2000203",
+            "kind": "club",
+            "start": "2012",
+            "end": "2014"
+          },
+          "stats": {
+            "appearances": 38,
+            "goals": 27
+          },
+          "source": "both",
+          "as_of": "2026-11-08",
+          "note": "infobox row 2012–2014 Tyresö 38/27 replaces wikidata 35/24; finished spell"
+        },
+        {
           "op": "update",
           "match": {
             "team_id": "Q1807026",
@@ -554,7 +959,7 @@
           },
           "source": "infobox",
           "as_of": "2026-11-08",
-          "note": "infobox row 2014–2017"
+          "note": "infobox row 2014–2017 Rosengård 43/23 fills an empty spell; finished spell"
         },
         {
           "op": "update",
@@ -569,19 +974,98 @@
           },
           "source": "infobox",
           "as_of": "2026-11-08",
-          "note": "infobox row 2017–"
-        },
+          "note": "infobox row 2017– Orlando Pride 155/46 fills an empty spell; ongoing spell"
+        }
+      ]
+    },
+    "Q230865": {
+      "name": "Homare Sawa",
+      "source_url": "https://en.wikipedia.org/wiki/Homare_Sawa",
+      "revid": 1389597348,
+      "revision_date": "2026-12-04",
+      "retrieved": "2026-12-12",
+      "teams": [
         {
-          "op": "remove",
+          "op": "update",
           "match": {
-            "team_id": "Q1321034",
+            "team_id": "Q3071871",
             "kind": "club",
-            "start": "2009",
-            "end": "2009"
+            "start": "2004",
+            "end": "2010"
+          },
+          "stats": {
+            "appearances": 85,
+            "goals": 47
           },
           "source": "both",
-          "as_of": "2026-11-08",
-          "note": "duplicate of the Santos loan spell 2009-2010 (same 14/26); the infobox has one Santos loan row 2009-2010 with 14/26"
+          "as_of": null,
+          "note": "infobox row 2004–2008 Nippon TV Beleza 85/47 (numbers already equal); end '2010'->'2008' to follow the infobox row",
+          "fields": {
+            "end": "2008"
+          }
+        },
+        {
+          "op": "add",
+          "team": {
+            "team_id": "Q3071871",
+            "team_name": "Nippon TV Tokyo Verdy Beleza",
+            "kind": "club",
+            "start": "2009",
+            "loan": true,
+            "stats": {
+              "appearances": 4,
+              "goals": 2
+            },
+            "end": "2009"
+          },
+          "source": "infobox",
+          "as_of": null,
+          "note": "infobox row 2009 → Nippon TV Beleza (loan) 4/2 - the pack had no spell for it; QID Q3071871 from enwiki page 'Tokyo Verdy Beleza' (pageprops wikibase_item), enwiki sitelink of the item matches, P31 association football club, found by wbsearchentities"
+        },
+        {
+          "op": "add",
+          "team": {
+            "team_id": "Q3071871",
+            "team_name": "Nippon TV Tokyo Verdy Beleza",
+            "kind": "club",
+            "start": "2010",
+            "loan": false,
+            "stats": {
+              "appearances": 0,
+              "goals": 0
+            },
+            "end": "2010"
+          },
+          "source": "infobox",
+          "as_of": null,
+          "note": "infobox row 2010 Nippon TV Beleza 0/0 - the pack had no spell for it; QID Q3071871 from enwiki page 'Tokyo Verdy Beleza' (pageprops wikibase_item), enwiki sitelink of the item matches, P31 association football club, found by wbsearchentities"
+        }
+      ]
+    },
+    "Q233112": {
+      "name": "Abby Wambach",
+      "source_url": "https://en.wikipedia.org/wiki/Abby_Wambach",
+      "revid": 1390235183,
+      "revision_date": "2026-12-08",
+      "retrieved": "2026-12-12",
+      "teams": [
+        {
+          "op": "add",
+          "team": {
+            "team_id": "Q16154053",
+            "team_name": "Ajax America Women",
+            "kind": "club",
+            "start": "2005",
+            "loan": false,
+            "stats": {
+              "appearances": 3,
+              "goals": 5
+            },
+            "end": "2005"
+          },
+          "source": "infobox",
+          "as_of": null,
+          "note": "infobox row 2005 Ajax America Women 3/5 - the pack had no spell for it; QID Q16154053 from enwiki page 'Ajax America Women' (pageprops wikibase_item), enwiki sitelink of the item matches, P31 association football club, found by wbsearchentities"
         }
       ]
     },
@@ -592,134 +1076,6 @@
       "revision_date": "2026-12-08",
       "retrieved": "2026-12-12",
       "teams": [
-        {
-          "op": "update",
-          "match": {
-            "team_id": "Q19481",
-            "kind": "club",
-            "start": "2009",
-            "end": "2010"
-          },
-          "stats": {
-            "appearances": 0,
-            "goals": 0
-          },
-          "source": "infobox",
-          "as_of": "2026-11-15",
-          "note": "infobox row 2009–2010"
-        },
-        {
-          "op": "update",
-          "match": {
-            "team_id": "Q7063643",
-            "kind": "club",
-            "start": "2010",
-            "end": "2011"
-          },
-          "stats": {
-            "appearances": 4,
-            "goals": 0
-          },
-          "source": "infobox",
-          "as_of": "2026-11-15",
-          "note": "infobox row 2010–2011"
-        },
-        {
-          "op": "update",
-          "match": {
-            "team_id": "Q3124611",
-            "kind": "club",
-            "start": "2011",
-            "end": "2012"
-          },
-          "stats": {
-            "appearances": 27,
-            "goals": 0
-          },
-          "source": "infobox",
-          "as_of": "2026-11-15",
-          "note": "infobox row 2011–2012"
-        },
-        {
-          "op": "update",
-          "match": {
-            "team_id": "Q19444",
-            "kind": "club",
-            "start": "2013",
-            "end": "2014"
-          },
-          "stats": {
-            "appearances": 11,
-            "goals": 0
-          },
-          "source": "infobox",
-          "as_of": "2026-11-15",
-          "note": "infobox row 2013"
-        },
-        {
-          "op": "update",
-          "match": {
-            "team_id": "Q2552306",
-            "kind": "club",
-            "start": "2014",
-            "end": "2015"
-          },
-          "stats": {
-            "appearances": 28,
-            "goals": 0
-          },
-          "source": "infobox",
-          "as_of": "2026-11-15",
-          "note": "infobox row 2014–2015"
-        },
-        {
-          "op": "update",
-          "match": {
-            "team_id": "Q18729",
-            "kind": "club",
-            "start": "2016",
-            "end": "2018"
-          },
-          "stats": {
-            "appearances": 34,
-            "goals": 0
-          },
-          "source": "infobox",
-          "as_of": "2026-11-15",
-          "note": "infobox row 2016–2018"
-        },
-        {
-          "op": "update",
-          "match": {
-            "team_id": "Q285131",
-            "kind": "club",
-            "start": "2018",
-            "end": "2019"
-          },
-          "stats": {
-            "appearances": 4,
-            "goals": 0
-          },
-          "source": "infobox",
-          "as_of": "2026-11-15",
-          "note": "infobox row 2018–2019"
-        },
-        {
-          "op": "update",
-          "match": {
-            "team_id": "Q54818167",
-            "kind": "club",
-            "start": "2019",
-            "end": "2024"
-          },
-          "stats": {
-            "appearances": 102,
-            "goals": 0
-          },
-          "source": "infobox",
-          "as_of": "2026-11-15",
-          "note": "infobox row 2019–2024"
-        },
         {
           "op": "add",
           "team": {
@@ -737,6 +1093,169 @@
           "source": "infobox",
           "as_of": "2026-11-15",
           "note": "infobox row 2017-2025 England 53/0 (senior team; U17/U19/U23 rows not added)"
+        },
+        {
+          "op": "update",
+          "match": {
+            "team_id": "Q19481",
+            "kind": "club",
+            "start": "2009",
+            "end": "2010"
+          },
+          "stats": {
+            "appearances": 0,
+            "goals": 0
+          },
+          "source": "infobox",
+          "as_of": "2026-11-15",
+          "note": "infobox row 2009–2010 Leicester City 0/0 fills an empty spell; finished spell"
+        },
+        {
+          "op": "update",
+          "match": {
+            "team_id": "Q7063643",
+            "kind": "club",
+            "start": "2010",
+            "end": "2011"
+          },
+          "stats": {
+            "appearances": 4,
+            "goals": 0
+          },
+          "source": "infobox",
+          "as_of": "2026-11-15",
+          "note": "infobox row 2010–2011 Nottingham Forest 4/0 fills an empty spell; finished spell"
+        },
+        {
+          "op": "update",
+          "match": {
+            "team_id": "Q3124611",
+            "kind": "club",
+            "start": "2011",
+            "end": "2012"
+          },
+          "stats": {
+            "appearances": 27,
+            "goals": 0
+          },
+          "source": "infobox",
+          "as_of": "2026-11-15",
+          "note": "infobox row 2011–2012 Doncaster Rovers Belles 27/0 fills an empty spell; finished spell"
+        },
+        {
+          "op": "update",
+          "match": {
+            "team_id": "Q19444",
+            "kind": "club",
+            "start": "2013",
+            "end": "2014"
+          },
+          "stats": {
+            "appearances": 11,
+            "goals": 0
+          },
+          "source": "infobox",
+          "as_of": "2026-11-15",
+          "note": "infobox row 2013 Birmingham City 11/0 fills an empty spell; finished spell"
+        },
+        {
+          "op": "update",
+          "match": {
+            "team_id": "Q2552306",
+            "kind": "club",
+            "start": "2014",
+            "end": "2015"
+          },
+          "stats": {
+            "appearances": 28,
+            "goals": 0
+          },
+          "source": "infobox",
+          "as_of": "2026-11-15",
+          "note": "infobox row 2014–2015 Bristol Academy 28/0 fills an empty spell; finished spell"
+        },
+        {
+          "op": "update",
+          "match": {
+            "team_id": "Q18729",
+            "kind": "club",
+            "start": "2016",
+            "end": "2018"
+          },
+          "stats": {
+            "appearances": 34,
+            "goals": 0
+          },
+          "source": "infobox",
+          "as_of": "2026-11-15",
+          "note": "infobox row 2016–2018 Reading 34/0 fills an empty spell; finished spell"
+        },
+        {
+          "op": "update",
+          "match": {
+            "team_id": "Q285131",
+            "kind": "club",
+            "start": "2018",
+            "end": "2019"
+          },
+          "stats": {
+            "appearances": 4,
+            "goals": 0
+          },
+          "source": "infobox",
+          "as_of": "2026-11-15",
+          "note": "infobox row 2018–2019 VfL Wolfsburg 4/0 fills an empty spell; finished spell"
+        },
+        {
+          "op": "update",
+          "match": {
+            "team_id": "Q54818167",
+            "kind": "club",
+            "start": "2019",
+            "end": "2024"
+          },
+          "stats": {
+            "appearances": 102,
+            "goals": 0
+          },
+          "source": "infobox",
+          "as_of": "2026-11-15",
+          "note": "infobox row 2019–2024 Manchester United 102/0 fills an empty spell; finished spell"
+        },
+        {
+          "op": "add",
+          "team": {
+            "team_id": "Q3365295",
+            "team_name": "Paris Saint-Germain Féminine",
+            "kind": "club",
+            "start": "2024",
+            "loan": false,
+            "stats": {
+              "appearances": 42,
+              "goals": 0
+            },
+            "end": "2026"
+          },
+          "source": "infobox",
+          "as_of": "2026-11-15",
+          "note": "infobox row 2024–2026 Paris Saint-Germain 42/0 - the pack had no spell for it; QID Q3365295 from enwiki page 'Paris Saint-Germain FC (women)' (pageprops wikibase_item), enwiki sitelink of the item matches, P31 association football club, found by wbsearchentities"
+        },
+        {
+          "op": "add",
+          "team": {
+            "team_id": "Q65070115",
+            "team_name": "London City Lionesses",
+            "kind": "club",
+            "start": "2026",
+            "loan": false,
+            "stats": {
+              "appearances": 3,
+              "goals": 0
+            }
+          },
+          "source": "infobox",
+          "as_of": "2026-11-15",
+          "note": "infobox row 2026– London City Lionesses 3/0 - the pack had no spell for it; QID Q65070115 from enwiki page 'London City Lionesses' (pageprops wikibase_item), enwiki sitelink of the item matches, P31 association football club, found by wbsearchentities"
         }
       ]
     },
@@ -747,6 +1266,24 @@
       "revision_date": "2026-12-06",
       "retrieved": "2026-12-12",
       "teams": [
+        {
+          "op": "add",
+          "team": {
+            "team_id": "Q19585",
+            "team_name": "Royal Charleroi S.C.",
+            "kind": "club",
+            "start": "2019",
+            "loan": false,
+            "stats": {
+              "appearances": 0,
+              "goals": 0
+            },
+            "end": "2019"
+          },
+          "source": "infobox",
+          "as_of": "2026-10-30",
+          "note": "infobox row 2019 Charleroi 0/0 - the pack had no spell for it; QID Q19585 from enwiki page 'Royal Charleroi SC' (pageprops wikibase_item), enwiki sitelink of the item matches, P31 association football club, found by wbsearchentities"
+        },
         {
           "op": "update",
           "match": {
@@ -760,7 +1297,50 @@
           },
           "source": "both",
           "as_of": "2026-10-30",
-          "note": "infobox row 2025– replaces wikidata 24/19 (wikidata point in time 2026-08-14, infobox as of 2026-10-30; ongoing spell)"
+          "note": "infobox row 2025– Galatasaray 29/23 replaces wikidata 24/19; ongoing spell"
+        }
+      ]
+    },
+    "Q262802": {
+      "name": "Christine Sinclair",
+      "source_url": "https://en.wikipedia.org/wiki/Christine_Sinclair",
+      "revid": 1387522051,
+      "revision_date": "2026-11-24",
+      "retrieved": "2026-12-12",
+      "teams": [
+        {
+          "op": "add",
+          "team": {
+            "team_id": "Q20204840",
+            "team_name": "Vancouver Angels",
+            "kind": "club",
+            "start": "2000",
+            "loan": false,
+            "stats": {
+              "appearances": 19,
+              "goals": 11
+            },
+            "end": "2000"
+          },
+          "source": "infobox",
+          "as_of": null,
+          "note": "infobox row 2000 Vancouver Angels 19/11 - the pack had no spell for it; QID Q20204840 from enwiki page 'Vancouver Angels' (pageprops wikibase_item), enwiki sitelink of the item matches, P31 association football club, found by wbsearchentities"
+        },
+        {
+          "op": "update",
+          "match": {
+            "team_id": "Q1446672",
+            "kind": "club",
+            "start": "2013-01-11",
+            "end": "2024"
+          },
+          "stats": {
+            "appearances": 204,
+            "goals": 82
+          },
+          "source": "both",
+          "as_of": null,
+          "note": "infobox row 2013–2024 Portland Thorns 204/82 replaces wikidata 218/75; finished spell"
         }
       ]
     },
@@ -799,7 +1379,7 @@
           },
           "source": "both",
           "as_of": "2026-12-12",
-          "note": "infobox row 2021– replaces wikidata 133/19 (wikidata point in time 2026-10-10, infobox as of 2026-12-12; ongoing spell)"
+          "note": "infobox row 2021– Paris Saint-Germain 139/22 replaces wikidata 133/19; ongoing spell"
         }
       ]
     },
@@ -826,6 +1406,24 @@
           "note": "infobox row 2019– replaces wikidata 54/7 (wikidata point in time 2026-10-05, infobox as of 2026-11-17; ongoing spell)"
         },
         {
+          "op": "add",
+          "team": {
+            "team_id": "Q28129709",
+            "team_name": "FC Tokyo U-23",
+            "kind": "club",
+            "start": "2016",
+            "loan": false,
+            "stats": {
+              "appearances": 34,
+              "goals": 5
+            },
+            "end": "2018"
+          },
+          "source": "infobox",
+          "as_of": "2026-11-29",
+          "note": "infobox row 2016–2018 FC Tokyo U-23 34/5 - the pack had no spell for it; QID Q28129709 from enwiki page 'FC Tokyo U-23' (pageprops wikibase_item), enwiki sitelink of the item matches, P31 association football club, found by wbsearchentities"
+        },
+        {
           "op": "update",
           "match": {
             "team_id": "Q10315",
@@ -838,7 +1436,7 @@
           },
           "source": "both",
           "as_of": "2026-11-29",
-          "note": "infobox row 2022– replaces wikidata 130/23 (wikidata point in time 2026-09-13, infobox as of 2026-11-29; ongoing spell)"
+          "note": "infobox row 2022– Real Sociedad 135/24 replaces wikidata 130/23; ongoing spell"
         }
       ]
     },
@@ -849,21 +1447,6 @@
       "revision_date": "2026-12-06",
       "retrieved": "2026-12-12",
       "teams": [
-        {
-          "op": "update",
-          "match": {
-            "team_id": "Q522899",
-            "kind": "club",
-            "start": "2016"
-          },
-          "stats": {
-            "appearances": 215,
-            "goals": 78
-          },
-          "source": "both",
-          "as_of": "2025-11-23",
-          "note": "infobox row 2016– replaces wikidata 168/52 (wikidata value undated, infobox as of 2025-11-23; ongoing spell)"
-        },
         {
           "op": "update",
           "match": {
@@ -878,6 +1461,21 @@
           "source": "both",
           "as_of": "2026-12-06",
           "note": "infobox row 2017– replaces wikidata 54/19 (wikidata value undated, infobox as of 2026-12-06; ongoing spell)"
+        },
+        {
+          "op": "update",
+          "match": {
+            "team_id": "Q522899",
+            "kind": "club",
+            "start": "2016"
+          },
+          "stats": {
+            "appearances": 215,
+            "goals": 78
+          },
+          "source": "both",
+          "as_of": "2025-11-23",
+          "note": "infobox row 2016– Barcelona 215/78 replaces wikidata 168/52; ongoing spell"
         }
       ]
     },
@@ -916,7 +1514,7 @@
           },
           "source": "both",
           "as_of": "2026-12-05",
-          "note": "infobox row 2022– replaces wikidata 138/118 (wikidata point in time 2026-10-12, infobox as of 2026-12-05; ongoing spell)"
+          "note": "infobox row 2022– Manchester City 146/124 replaces wikidata 138/118; ongoing spell"
         }
       ]
     },
@@ -927,21 +1525,6 @@
       "revision_date": "2026-12-06",
       "retrieved": "2026-12-12",
       "teams": [
-        {
-          "op": "update",
-          "match": {
-            "team_id": "Q8682",
-            "kind": "club",
-            "start": "2018"
-          },
-          "stats": {
-            "appearances": 254,
-            "goals": 79
-          },
-          "source": "both",
-          "as_of": "2026-12-06",
-          "note": "infobox row 2018– replaces wikidata 250/78 (wikidata point in time 2026-10-10, infobox as of 2026-12-06; ongoing spell)"
-        },
         {
           "op": "update",
           "match": {
@@ -956,6 +1539,21 @@
           "source": "both",
           "as_of": "2026-11-17",
           "note": "infobox row 2019– replaces wikidata 57/14 (wikidata point in time 2026-10-04, infobox as of 2026-11-17; ongoing spell)"
+        },
+        {
+          "op": "update",
+          "match": {
+            "team_id": "Q8682",
+            "kind": "club",
+            "start": "2018"
+          },
+          "stats": {
+            "appearances": 254,
+            "goals": 79
+          },
+          "source": "both",
+          "as_of": "2026-12-06",
+          "note": "infobox row 2018– Real Madrid 254/79 replaces wikidata 250/78; ongoing spell"
         }
       ]
     },
@@ -966,21 +1564,6 @@
       "revision_date": "2026-12-07",
       "retrieved": "2026-12-12",
       "teams": [
-        {
-          "op": "update",
-          "match": {
-            "team_id": "Q1446672",
-            "kind": "club",
-            "start": "2020"
-          },
-          "stats": {
-            "appearances": 103,
-            "goals": 59
-          },
-          "source": "both",
-          "as_of": "2026-11-05",
-          "note": "infobox row 2020– replaces wikidata 62/30 (wikidata value undated, infobox as of 2026-11-05; ongoing spell)"
-        },
         {
           "op": "update",
           "match": {
@@ -995,6 +1578,21 @@
           "source": "infobox",
           "as_of": "2026-12-05",
           "note": "infobox row 2020–"
+        },
+        {
+          "op": "update",
+          "match": {
+            "team_id": "Q1446672",
+            "kind": "club",
+            "start": "2020"
+          },
+          "stats": {
+            "appearances": 103,
+            "goals": 59
+          },
+          "source": "both",
+          "as_of": "2026-11-05",
+          "note": "infobox row 2020– Portland Thorns 103/59 replaces wikidata 62/30; ongoing spell"
         }
       ]
     },
@@ -1021,6 +1619,24 @@
           "note": "infobox row 2010– replaces wikidata 127/40 (wikidata point in time 2026-10-02, infobox as of 2026-11-15; ongoing spell)"
         },
         {
+          "op": "add",
+          "team": {
+            "team_id": "Q216032",
+            "team_name": "K.R.C. Genk",
+            "kind": "club",
+            "start": "2008",
+            "loan": false,
+            "stats": {
+              "appearances": 97,
+              "goals": 16
+            },
+            "end": "2012"
+          },
+          "source": "infobox",
+          "as_of": "2026-11-21",
+          "note": "infobox row 2008–2012 Genk 97/16 - the pack had no spell for it; QID Q216032 from enwiki page 'KRC Genk' (pageprops wikibase_item), enwiki sitelink of the item matches, P31 association football club, found by wbsearchentities"
+        },
+        {
           "op": "update",
           "match": {
             "team_id": "Q2641",
@@ -1033,7 +1649,7 @@
           },
           "source": "both",
           "as_of": "2026-11-21",
-          "note": "infobox row 2025– replaces wikidata 24/8 (wikidata point in time 2026-09-20, infobox as of 2026-11-21; ongoing spell)"
+          "note": "infobox row 2025– Napoli 30/9 replaces wikidata 24/8; ongoing spell"
         }
       ]
     },
@@ -1057,7 +1673,7 @@
           },
           "source": "both",
           "as_of": "2026-11-15",
-          "note": "infobox row 2026– replaces wikidata 0/0 (wikidata value undated, infobox as of 2026-11-15; ongoing spell)"
+          "note": "infobox row 2026– Ravenna 1/0 replaces wikidata 0/0; ongoing spell"
         }
       ]
     },
@@ -1068,40 +1684,6 @@
       "revision_date": "2026-11-10",
       "retrieved": "2026-12-12",
       "teams": [
-        {
-          "op": "update",
-          "match": {
-            "team_id": "Q9617",
-            "kind": "club",
-            "start": "2017",
-            "end": "2018"
-          },
-          "stats": {
-            "appearances": 5,
-            "goals": 0
-          },
-          "source": "infobox",
-          "as_of": "2026-11-01",
-          "note": "infobox row 2017–2018"
-        },
-        {
-          "op": "update",
-          "match": {
-            "team_id": "Q54818167",
-            "kind": "club",
-            "start": "2018"
-          },
-          "stats": {
-            "appearances": 40,
-            "goals": 22
-          },
-          "source": "infobox",
-          "as_of": "2026-11-01",
-          "note": "infobox row 2018–2021; end 2021 from the infobox row years 2018-2021",
-          "fields": {
-            "end": "2021"
-          }
-        },
         {
           "op": "add",
           "team": {
@@ -1118,6 +1700,82 @@
           "source": "infobox",
           "as_of": "2026-10-13",
           "note": "infobox row 2022- England 42/11 (senior team; U17/U19 rows not added)"
+        },
+        {
+          "op": "update",
+          "match": {
+            "team_id": "Q9617",
+            "kind": "club",
+            "start": "2017",
+            "end": "2018"
+          },
+          "stats": {
+            "appearances": 5,
+            "goals": 0
+          },
+          "source": "infobox",
+          "as_of": "2026-11-01",
+          "note": "infobox row 2017–2018 Arsenal 5/0 fills an empty spell; finished spell"
+        },
+        {
+          "op": "update",
+          "match": {
+            "team_id": "Q54818167",
+            "kind": "club",
+            "start": "2018"
+          },
+          "stats": {
+            "appearances": 40,
+            "goals": 22
+          },
+          "source": "infobox",
+          "as_of": "2026-11-01",
+          "note": "infobox row 2018–2021 Manchester United 40/22 fills an empty spell; ongoing spell; end None->'2021' to follow the infobox row",
+          "fields": {
+            "end": "2021"
+          }
+        },
+        {
+          "op": "add",
+          "team": {
+            "team_id": "Q2422811",
+            "team_name": "Chelsea F.C. Women",
+            "kind": "club",
+            "start": "2021",
+            "loan": false,
+            "stats": {
+              "appearances": 68,
+              "goals": 31
+            }
+          },
+          "source": "infobox",
+          "as_of": "2026-11-01",
+          "note": "infobox row 2021– Chelsea 68/31 - the pack had no spell for it; QID Q2422811 from enwiki page 'Chelsea F.C. Women' (pageprops wikibase_item), enwiki sitelink of the item matches, P31 association football club, found by wbsearchentities"
+        }
+      ]
+    },
+    "Q43729": {
+      "name": "Andrés Iniesta",
+      "source_url": "https://en.wikipedia.org/wiki/Andrés_Iniesta",
+      "revid": 1388952407,
+      "revision_date": "2026-12-01",
+      "retrieved": "2026-12-12",
+      "teams": [
+        {
+          "op": "update",
+          "match": {
+            "team_id": "Q10467",
+            "kind": "club",
+            "start": "2001",
+            "end": "2003"
+          },
+          "stats": {
+            "appearances": 49,
+            "goals": 5
+          },
+          "source": "both",
+          "as_of": null,
+          "note": "infobox row 2000–2003 Barcelona B 49/5 replaces wikidata 54/5; finished spell"
         }
       ]
     },
@@ -1144,6 +1802,24 @@
           "note": "infobox row 2010– replaces wikidata 144/56 (wikidata point in time 2026-06-03, infobox as of 2026-11-17; ongoing spell)"
         },
         {
+          "op": "add",
+          "team": {
+            "team_id": "Q5644342",
+            "team_name": "Hamburger SV II",
+            "kind": "club",
+            "start": "2010",
+            "loan": false,
+            "stats": {
+              "appearances": 6,
+              "goals": 1
+            },
+            "end": "2010"
+          },
+          "source": "infobox",
+          "as_of": "2026-11-07",
+          "note": "infobox row 2010 Hamburger SV II 6/1 - the pack had no spell for it; QID Q5644342 from enwiki page 'Hamburger SV II' (pageprops wikibase_item), enwiki sitelink of the item matches, P31 association football club, found by wbsearchentities"
+        },
+        {
           "op": "update",
           "match": {
             "team_id": "Q18380286",
@@ -1156,7 +1832,98 @@
           },
           "source": "both",
           "as_of": "2026-11-07",
-          "note": "infobox row 2025– replaces wikidata 23/9 (wikidata point in time 2026-05-24, infobox as of 2026-11-07; ongoing spell)"
+          "note": "infobox row 2025– Los Angeles FC 41/16 replaces wikidata 23/9; ongoing spell"
+        }
+      ]
+    },
+    "Q4457": {
+      "name": "Franz Beckenbauer",
+      "source_url": "https://en.wikipedia.org/wiki/Franz_Beckenbauer",
+      "revid": 1390180729,
+      "revision_date": "2026-12-08",
+      "retrieved": "2026-12-12",
+      "teams": [
+        {
+          "op": "update",
+          "match": {
+            "team_id": "Q15789",
+            "kind": "club",
+            "start": "1965",
+            "end": "1977"
+          },
+          "stats": {
+            "appearances": 427,
+            "goals": 60
+          },
+          "source": "both",
+          "as_of": null,
+          "note": "infobox row 1964–1977 Bayern Munich 427/60 replaces wikidata 439/64; finished spell"
+        }
+      ]
+    },
+    "Q45901": {
+      "name": "Thierry Henry",
+      "source_url": "https://en.wikipedia.org/wiki/Thierry_Henry",
+      "revid": 1390752973,
+      "revision_date": "2026-12-10",
+      "retrieved": "2026-12-12",
+      "teams": [
+        {
+          "op": "update",
+          "match": {
+            "team_id": "Q9617",
+            "kind": "club",
+            "start": "1999-08-03",
+            "end": "2007"
+          },
+          "stats": {
+            "appearances": 254,
+            "goals": 174
+          },
+          "source": "both",
+          "as_of": null,
+          "note": "infobox row 1999–2007 Arsenal 254/174 replaces wikidata 377/228; finished spell"
+        }
+      ]
+    },
+    "Q4721366": {
+      "name": "Alexia Putellas",
+      "source_url": "https://en.wikipedia.org/wiki/Alexia_Putellas",
+      "revid": 1390447937,
+      "revision_date": "2026-12-09",
+      "retrieved": "2026-12-12",
+      "teams": [
+        {
+          "op": "update",
+          "match": {
+            "team_id": "Q592748",
+            "kind": "club",
+            "start": "2010",
+            "end": "2011"
+          },
+          "stats": {
+            "appearances": 25,
+            "goals": 3
+          },
+          "source": "both",
+          "as_of": "2026-10-28",
+          "note": "infobox row 2010–2011 Espanyol 25/3 replaces wikidata 24/3; finished spell"
+        },
+        {
+          "op": "update",
+          "match": {
+            "team_id": "Q522899",
+            "kind": "club",
+            "start": "2012",
+            "end": "2026"
+          },
+          "stats": {
+            "appearances": 350,
+            "goals": 156
+          },
+          "source": "both",
+          "as_of": "2026-10-28",
+          "note": "infobox row 2012–2026 Barcelona 350/156 replaces wikidata 355/151; finished spell"
         }
       ]
     },
@@ -1179,9 +1946,50 @@
             "appearances": 647,
             "goals": 29
           },
-          "source": "infobox",
+          "source": "both",
           "as_of": null,
-          "note": "infobox row 1984–2009"
+          "note": "infobox row 1984–2009 Milan 647/29 replaces wikidata 647/None; finished spell"
+        }
+      ]
+    },
+    "Q48892": {
+      "name": "Didier Drogba",
+      "source_url": "https://en.wikipedia.org/wiki/Didier_Drogba",
+      "revid": 1390387671,
+      "revision_date": "2026-12-09",
+      "retrieved": "2026-12-12",
+      "teams": [
+        {
+          "op": "update",
+          "match": {
+            "team_id": "Q167615",
+            "kind": "club",
+            "start": "2015-07-27",
+            "end": "2016-12-31"
+          },
+          "stats": {
+            "appearances": 33,
+            "goals": 21
+          },
+          "source": "both",
+          "as_of": null,
+          "note": "infobox row 2015–2016 Montreal Impact 33/21 replaces wikidata 39/24; finished spell"
+        },
+        {
+          "op": "update",
+          "match": {
+            "team_id": "Q111516",
+            "kind": "club",
+            "start": "2017",
+            "end": "2018-11"
+          },
+          "stats": {
+            "appearances": 21,
+            "goals": 13
+          },
+          "source": "both",
+          "as_of": null,
+          "note": "infobox row 2017–2018 Phoenix Rising 21/13 replaces wikidata 26/17; finished spell"
         }
       ]
     },
@@ -1206,6 +2014,79 @@
           "source": "both",
           "as_of": "2026-12-05",
           "note": "infobox row 2011– replaces wikidata 87/38 (wikidata value undated, infobox as of 2026-12-05; ongoing spell)"
+        },
+        {
+          "op": "update",
+          "match": {
+            "team_id": "Q522899",
+            "kind": "club",
+            "start": "2019",
+            "end": "2026"
+          },
+          "stats": {
+            "appearances": 151,
+            "goals": 81
+          },
+          "source": "both",
+          "as_of": "2026-11-21",
+          "note": "infobox row 2019– Barcelona 151/81 replaces wikidata 37/15; finished spell"
+        }
+      ]
+    },
+    "Q529207": {
+      "name": "Ronaldo",
+      "source_url": "https://en.wikipedia.org/wiki/Ronaldo_(Brazilian_footballer)",
+      "revid": 1389013323,
+      "revision_date": "2026-12-01",
+      "retrieved": "2026-12-12",
+      "teams": [
+        {
+          "op": "update",
+          "match": {
+            "team_id": "Q188277",
+            "kind": "club",
+            "start": "1993",
+            "end": "1994"
+          },
+          "stats": {
+            "appearances": 34,
+            "goals": 34
+          },
+          "source": "both",
+          "as_of": null,
+          "note": "infobox row 1993–1994 Cruzeiro 34/34 replaces wikidata 14/12; finished spell"
+        },
+        {
+          "op": "update",
+          "match": {
+            "team_id": "Q8682",
+            "kind": "club",
+            "start": "2002",
+            "end": "2007"
+          },
+          "stats": {
+            "appearances": 127,
+            "goals": 83
+          },
+          "source": "both",
+          "as_of": null,
+          "note": "infobox row 2002–2007 Real Madrid 127/83 replaces wikidata 177/104; finished spell"
+        },
+        {
+          "op": "update",
+          "match": {
+            "team_id": "Q35933",
+            "kind": "club",
+            "start": "2009",
+            "end": "2011"
+          },
+          "stats": {
+            "appearances": 52,
+            "goals": 29
+          },
+          "source": "both",
+          "as_of": null,
+          "note": "infobox row 2009–2011 Corinthians 52/29 replaces wikidata 69/35; finished spell"
         }
       ]
     },
@@ -1230,6 +2111,181 @@
           "source": "infobox",
           "as_of": null,
           "note": "infobox row 2005–2025"
+        },
+        {
+          "op": "update",
+          "match": {
+            "team_id": "Q935022",
+            "kind": "club",
+            "start": "2002",
+            "end": "2005"
+          },
+          "stats": {
+            "appearances": 18,
+            "goals": 10
+          },
+          "source": "both",
+          "as_of": "2025-04-12",
+          "note": "infobox row 2002–2005 Mohun Bagan 18/10 replaces wikidata 20/10; finished spell"
+        },
+        {
+          "op": "update",
+          "match": {
+            "team_id": "Q1471007",
+            "kind": "club",
+            "start": "2005",
+            "end": "2008"
+          },
+          "stats": {
+            "appearances": 48,
+            "goals": 21
+          },
+          "source": "both",
+          "as_of": "2025-04-12",
+          "note": "infobox row 2005–2008 JCT 48/21 replaces wikidata 48/22; finished spell"
+        },
+        {
+          "op": "update",
+          "match": {
+            "team_id": "Q621824",
+            "kind": "club",
+            "start": "2008",
+            "end": "2009"
+          },
+          "stats": {
+            "appearances": 17,
+            "goals": 9
+          },
+          "source": "both",
+          "as_of": "2025-04-12",
+          "note": "infobox row 2008–2009 East Bengal 17/9 replaces wikidata 14/11; finished spell"
+        },
+        {
+          "op": "update",
+          "match": {
+            "team_id": "Q1148720",
+            "kind": "club",
+            "start": "2009",
+            "end": "2010"
+          },
+          "stats": {
+            "appearances": 13,
+            "goals": 8
+          },
+          "source": "both",
+          "as_of": "2025-04-12",
+          "note": "infobox row 2009–2010 Dempo 13/8 replaces wikidata 13/9; finished spell"
+        },
+        {
+          "op": "update",
+          "match": {
+            "team_id": "Q1074673",
+            "kind": "club",
+            "start": "2011",
+            "end": "2011"
+          },
+          "stats": {
+            "appearances": 7,
+            "goals": 7
+          },
+          "source": "both",
+          "as_of": "2025-04-12",
+          "note": "infobox row 2011 Chirag United 7/7 replaces wikidata 27/18; finished spell"
+        },
+        {
+          "op": "update",
+          "match": {
+            "team_id": "Q935022",
+            "kind": "club",
+            "start": "2011",
+            "end": "2012"
+          },
+          "stats": {
+            "appearances": 14,
+            "goals": 6
+          },
+          "source": "both",
+          "as_of": "2025-04-12",
+          "note": "infobox row 2011–2012 Mohun Bagan 14/6 replaces wikidata 14/10; finished spell"
+        },
+        {
+          "op": "update",
+          "match": {
+            "team_id": "Q16243716",
+            "kind": "club",
+            "start": "2013",
+            "end": "2015"
+          },
+          "stats": {
+            "appearances": 43,
+            "goals": 16
+          },
+          "source": "both",
+          "as_of": "2025-04-12",
+          "note": "infobox row 2013–2015 Bengaluru 43/16 replaces wikidata 140/58; finished spell"
+        },
+        {
+          "op": "remove",
+          "match": {
+            "team_id": "Q16845355",
+            "kind": "club",
+            "start": "2016"
+          },
+          "source": "infobox",
+          "as_of": "2025-04-12",
+          "note": "merged into Mumbai City FC 2015-: infobox row 2015–2016 Mumbai City 15/7 covers both pack spells (Mumbai City FC 2015-2015 and Mumbai City FC 2016-None); one spell follows the infobox"
+        },
+        {
+          "op": "update",
+          "match": {
+            "team_id": "Q16845355",
+            "kind": "club",
+            "start": "2015",
+            "end": "2015"
+          },
+          "stats": {
+            "appearances": 15,
+            "goals": 7
+          },
+          "source": "both",
+          "as_of": "2025-04-12",
+          "note": "infobox row 2015–2016 Mumbai City 15/7 replaces wikidata 11/7; finished spell; end '2015'->'2016' to follow the infobox row; merged with Mumbai City FC 2016-None",
+          "fields": {
+            "end": "2016"
+          }
+        },
+        {
+          "op": "update",
+          "match": {
+            "team_id": "Q16243716",
+            "kind": "club",
+            "start": "2016",
+            "end": "2016"
+          },
+          "stats": {
+            "appearances": 14,
+            "goals": 5
+          },
+          "source": "both",
+          "as_of": "2025-04-12",
+          "note": "infobox row 2016 → Bengaluru (loan) 14/5 replaces wikidata 12/5; finished spell"
+        },
+        {
+          "op": "add",
+          "team": {
+            "team_id": "Q16243716",
+            "team_name": "Bengaluru FC",
+            "kind": "club",
+            "start": "2017",
+            "loan": false,
+            "stats": {
+              "appearances": 179,
+              "goals": 67
+            }
+          },
+          "source": "infobox",
+          "as_of": "2025-04-12",
+          "note": "infobox row 2017– Bengaluru 179/67 - the pack had no spell for it; QID Q16243716 from enwiki page 'Bengaluru FC' (pageprops wikibase_item), enwiki sitelink of the item matches, P31 association football club, found by wbsearchentities"
         }
       ]
     },
@@ -1253,7 +2309,7 @@
           },
           "source": "both",
           "as_of": "2026-12-07",
-          "note": "infobox row 2025– replaces wikidata 23/2 (wikidata point in time 2026-09-19, infobox as of 2026-12-07; ongoing spell)"
+          "note": "infobox row 2025– Tottenham Hotspur 32/3 replaces wikidata 23/2; ongoing spell"
         }
       ]
     },
@@ -1292,7 +2348,42 @@
           },
           "source": "infobox",
           "as_of": "2026-12-11",
-          "note": "infobox row 2018-2020 SGS Essen 36/12 (the pack spell has no dates; dates left as they are)"
+          "note": "infobox row 2018–2020 SGS Essen 36/12 fills an empty spell; ongoing spell"
+        },
+        {
+          "op": "add",
+          "team": {
+            "team_id": "Q285131",
+            "team_name": "VfL Wolfsburg",
+            "kind": "club",
+            "start": "2020",
+            "loan": false,
+            "stats": {
+              "appearances": 71,
+              "goals": 17
+            },
+            "end": "2024"
+          },
+          "source": "infobox",
+          "as_of": "2026-12-11",
+          "note": "infobox row 2020–2024 VfL Wolfsburg 71/17 - the pack had no spell for it; QID Q285131 from enwiki page 'VfL Wolfsburg (women)' (pageprops wikibase_item), enwiki sitelink of the item matches, P31 association football club, found by wbsearchentities"
+        },
+        {
+          "op": "add",
+          "team": {
+            "team_id": "Q540384",
+            "team_name": "FC Bayern Munich Women",
+            "kind": "club",
+            "start": "2024",
+            "loan": false,
+            "stats": {
+              "appearances": 9,
+              "goals": 3
+            }
+          },
+          "source": "infobox",
+          "as_of": "2026-12-11",
+          "note": "infobox row 2024– Bayern Munich 9/3 - the pack had no spell for it; QID Q540384 from enwiki page 'FC Bayern Munich (women)' (pageprops wikibase_item), enwiki sitelink of the item matches, P31 association football club, found by wbsearchentities"
         }
       ]
     },
@@ -1332,7 +2423,7 @@
           },
           "source": "infobox",
           "as_of": "2026-11-22",
-          "note": "infobox row 2019–2021"
+          "note": "infobox row 2019–2021 Bordeaux 35/32 fills an empty spell; finished spell"
         },
         {
           "op": "update",
@@ -1347,7 +2438,7 @@
           },
           "source": "infobox",
           "as_of": "2026-11-22",
-          "note": "infobox row 2021–"
+          "note": "infobox row 2021– Manchester City 104/96 fills an empty spell; ongoing spell"
         }
       ]
     },
@@ -1371,7 +2462,7 @@
           },
           "source": "both",
           "as_of": "2026-10-18",
-          "note": "infobox row 2018– replaces wikidata 232/63 (wikidata point in time 2026-10-10, infobox as of 2026-10-18; ongoing spell)"
+          "note": "infobox row 2018– Arsenal 233/63 replaces wikidata 232/63; ongoing spell"
         }
       ]
     },
@@ -1395,7 +2486,7 @@
           },
           "source": "both",
           "as_of": "2026-11-08",
-          "note": "infobox row 2023– replaces wikidata 72/68 (wikidata point in time 2026-08-30, infobox as of 2026-11-08; ongoing spell)"
+          "note": "infobox row 2023– Inter Miami 84/76 replaces wikidata 72/68; ongoing spell"
         }
       ]
     },
@@ -1424,6 +2515,22 @@
         {
           "op": "update",
           "match": {
+            "team_id": "Q522899",
+            "kind": "club",
+            "start": "2022",
+            "end": "2026"
+          },
+          "stats": {
+            "appearances": 75,
+            "goals": 44
+          },
+          "source": "both",
+          "as_of": "2026-10-19",
+          "note": "infobox row 2022–2026 Barcelona 75/44 replaces wikidata 131/72; finished spell"
+        },
+        {
+          "op": "update",
+          "match": {
             "team_id": "Q1276685",
             "kind": "club",
             "start": "2026"
@@ -1434,7 +2541,7 @@
           },
           "source": "infobox",
           "as_of": "2026-10-19",
-          "note": "infobox row 2026–"
+          "note": "infobox row 2026– OL Lyonnes 4/2 fills an empty spell; ongoing spell"
         }
       ]
     },
@@ -1473,7 +2580,7 @@
           },
           "source": "both",
           "as_of": "2026-12-06",
-          "note": "infobox row 2023– replaces wikidata 95/37 (wikidata point in time 2026-10-10, infobox as of 2026-12-06; ongoing spell)"
+          "note": "infobox row 2023– Real Madrid 102/39 replaces wikidata 95/37; ongoing spell"
         }
       ]
     },
@@ -1484,21 +2591,6 @@
       "revision_date": "2026-12-07",
       "retrieved": "2026-12-12",
       "teams": [
-        {
-          "op": "update",
-          "match": {
-            "team_id": "Q7156",
-            "kind": "club",
-            "start": "2020"
-          },
-          "stats": {
-            "appearances": 181,
-            "goals": 23
-          },
-          "source": "both",
-          "as_of": "2026-12-05",
-          "note": "infobox row 2020– replaces wikidata 173/23 (wikidata point in time 2026-10-10, infobox as of 2026-12-05; ongoing spell)"
-        },
         {
           "op": "update",
           "match": {
@@ -1513,6 +2605,21 @@
           "source": "both",
           "as_of": "2026-11-15",
           "note": "infobox row 2021– replaces wikidata 53/6 (wikidata point in time 2026-10-07, infobox as of 2026-11-15; ongoing spell)"
+        },
+        {
+          "op": "update",
+          "match": {
+            "team_id": "Q7156",
+            "kind": "club",
+            "start": "2020"
+          },
+          "stats": {
+            "appearances": 181,
+            "goals": 23
+          },
+          "source": "both",
+          "as_of": "2026-12-05",
+          "note": "infobox row 2020– Barcelona 181/23 replaces wikidata 173/23; ongoing spell"
         }
       ]
     },
@@ -1523,22 +2630,6 @@
       "revision_date": "2026-12-09",
       "retrieved": "2026-12-12",
       "teams": [
-        {
-          "op": "update",
-          "match": {
-            "team_id": "Q7639686",
-            "kind": "club",
-            "start": "2007",
-            "end": "2010"
-          },
-          "stats": {
-            "appearances": 25,
-            "goals": 5
-          },
-          "source": "infobox",
-          "as_of": "2026-11-21",
-          "note": "infobox row 2007–2010"
-        },
         {
           "op": "update",
           "match": {
@@ -1557,6 +2648,38 @@
         {
           "op": "update",
           "match": {
+            "team_id": "Q7639686",
+            "kind": "club",
+            "start": "2007",
+            "end": "2010"
+          },
+          "stats": {
+            "appearances": 25,
+            "goals": 5
+          },
+          "source": "infobox",
+          "as_of": "2026-11-21",
+          "note": "infobox row 2007–2010 Sunderland 25/5 fills an empty spell; finished spell"
+        },
+        {
+          "op": "update",
+          "match": {
+            "team_id": "Q3061505",
+            "kind": "club",
+            "start": "2010",
+            "end": "2012"
+          },
+          "stats": {
+            "appearances": 20,
+            "goals": 2
+          },
+          "source": "both",
+          "as_of": "2026-11-21",
+          "note": "infobox row 2010–2012 Everton 20/2 replaces wikidata 24/3; finished spell"
+        },
+        {
+          "op": "update",
+          "match": {
             "team_id": "Q3844288",
             "kind": "club",
             "start": "2014",
@@ -1568,7 +2691,7 @@
           },
           "source": "infobox",
           "as_of": "2026-11-21",
-          "note": "infobox row 2014–2017"
+          "note": "infobox row 2014–2017 Manchester City 34/5 fills an empty spell; finished spell"
         },
         {
           "op": "update",
@@ -1584,7 +2707,7 @@
           },
           "source": "infobox",
           "as_of": "2026-11-21",
-          "note": "infobox row 2017–2020"
+          "note": "infobox row 2017–2020 Lyon 50/3 fills an empty spell; finished spell"
         },
         {
           "op": "update",
@@ -1600,7 +2723,7 @@
           },
           "source": "infobox",
           "as_of": "2026-11-21",
-          "note": "infobox row 2020–2022"
+          "note": "infobox row 2020–2022 Manchester City 31/2 fills an empty spell; finished spell"
         },
         {
           "op": "update",
@@ -1616,7 +2739,49 @@
           },
           "source": "infobox",
           "as_of": "2026-11-21",
-          "note": "infobox row 2022–2024"
+          "note": "infobox row 2022–2024 Barcelona 41/4 fills an empty spell; finished spell"
+        },
+        {
+          "op": "add",
+          "team": {
+            "team_id": "Q2422811",
+            "team_name": "Chelsea F.C. Women",
+            "kind": "club",
+            "start": "2024",
+            "loan": false,
+            "stats": {
+              "appearances": 42,
+              "goals": 3
+            }
+          },
+          "source": "infobox",
+          "as_of": "2026-11-21",
+          "note": "infobox row 2024– Chelsea 42/3 - the pack had no spell for it; QID Q2422811 from enwiki page 'Chelsea F.C. Women' (pageprops wikibase_item), enwiki sitelink of the item matches, P31 association football club, found by wbsearchentities"
+        }
+      ]
+    },
+    "Q68060": {
+      "name": "Gianluigi Buffon",
+      "source_url": "https://en.wikipedia.org/wiki/Gianluigi_Buffon",
+      "revid": 1391012469,
+      "revision_date": "2026-12-11",
+      "retrieved": "2026-12-12",
+      "teams": [
+        {
+          "op": "update",
+          "match": {
+            "team_id": "Q2693",
+            "kind": "club",
+            "start": "1995",
+            "end": "2001"
+          },
+          "stats": {
+            "appearances": 168,
+            "goals": 0
+          },
+          "source": "both",
+          "as_of": null,
+          "note": "infobox row 1995–2001 Parma 168/0 replaces wikidata 169/0; finished spell"
         }
       ]
     },
@@ -1640,7 +2805,7 @@
           },
           "source": "both",
           "as_of": "2026-12-06",
-          "note": "infobox row 2018– replaces wikidata 240/0 (wikidata point in time 2026-10-10, infobox as of 2026-12-06; ongoing spell)"
+          "note": "infobox row 2018– Real Madrid 247/0 replaces wikidata 240/0; ongoing spell"
         }
       ]
     },
@@ -1665,6 +2830,101 @@
           "source": "both",
           "as_of": "2026-11-29",
           "note": "infobox row 2009– replaces wikidata 88/42 (wikidata value undated, infobox as of 2026-11-29; ongoing spell)"
+        },
+        {
+          "op": "remove",
+          "match": {
+            "team_id": "Q15649515",
+            "kind": "club",
+            "start": "2013",
+            "end": "2014"
+          },
+          "source": "both",
+          "as_of": "2026-11-01",
+          "note": "merged into Sydney FC 2012-: infobox row 2012–2014 Sydney FC 24/13 covers both pack spells (Sydney FC 2012-2013 and Sydney FC 2013-2014); one spell follows the infobox"
+        },
+        {
+          "op": "update",
+          "match": {
+            "team_id": "Q15649515",
+            "kind": "club",
+            "start": "2012",
+            "end": "2013"
+          },
+          "stats": {
+            "appearances": 24,
+            "goals": 13
+          },
+          "source": "both",
+          "as_of": "2026-11-01",
+          "note": "infobox row 2012–2014 Sydney FC 24/13 replaces wikidata 12/9; finished spell; end '2013'->'2014' to follow the infobox row; merged with Sydney FC 2013-2014",
+          "fields": {
+            "end": "2014"
+          }
+        },
+        {
+          "op": "remove",
+          "match": {
+            "team_id": "Q2117747",
+            "kind": "club",
+            "start": "2014",
+            "end": "2014"
+          },
+          "source": "both",
+          "as_of": "2026-11-01",
+          "note": "merged into Western New York Flash 2013-: infobox row 2013–2014 Western New York Flash 41/15 covers both pack spells (Western New York Flash 2013-2013 and Western New York Flash 2014-2014); one spell follows the infobox"
+        },
+        {
+          "op": "update",
+          "match": {
+            "team_id": "Q2117747",
+            "kind": "club",
+            "start": "2013",
+            "end": "2013"
+          },
+          "stats": {
+            "appearances": 41,
+            "goals": 15
+          },
+          "source": "both",
+          "as_of": "2026-11-01",
+          "note": "infobox row 2013–2014 Western New York Flash 41/15 replaces wikidata 19/6; finished spell; end '2013'->'2014' to follow the infobox row; merged with Western New York Flash 2014-2014",
+          "fields": {
+            "end": "2014"
+          }
+        },
+        {
+          "op": "update",
+          "match": {
+            "team_id": "Q2422811",
+            "kind": "club",
+            "start": "2020-01-01",
+            "end": "2026"
+          },
+          "stats": {
+            "appearances": 93,
+            "goals": 65
+          },
+          "source": "both",
+          "as_of": "2026-11-01",
+          "note": "infobox row 2020–2026 Chelsea 93/65 replaces wikidata 20/13; finished spell"
+        },
+        {
+          "op": "add",
+          "team": {
+            "team_id": "Q1447181",
+            "team_name": "Gotham FC",
+            "kind": "club",
+            "start": "2026",
+            "loan": false,
+            "stats": {
+              "appearances": 17,
+              "goals": 4
+            }
+          },
+          "source": "infobox",
+          "as_of": "2026-11-01",
+          "note": "infobox row 2026– Gotham FC 17/4 - the pack had no spell for it; QID Q1447181 from enwiki page 'Gotham FC' (pageprops wikibase_item), enwiki sitelink of the item matches, P31 association football club, found by wbsearchentities"
         }
       ]
     },
@@ -1703,7 +2963,7 @@
           },
           "source": "both",
           "as_of": "2026-12-12",
-          "note": "infobox row 2025– replaces wikidata 39/5 (wikidata point in time 2026-10-13, infobox as of 2026-12-12; ongoing spell)"
+          "note": "infobox row 2025– Liverpool 48/8 replaces wikidata 39/5; ongoing spell"
         }
       ]
     },
@@ -1714,21 +2974,6 @@
       "revision_date": "2026-12-01",
       "retrieved": "2026-12-12",
       "teams": [
-        {
-          "op": "update",
-          "match": {
-            "team_id": "Q15789",
-            "kind": "club",
-            "start": "2020"
-          },
-          "stats": {
-            "appearances": 158,
-            "goals": 49
-          },
-          "source": "both",
-          "as_of": "2026-11-20",
-          "note": "infobox row 2020– replaces wikidata 154/48 (wikidata point in time 2026-05-16, infobox as of 2026-11-20; ongoing spell)"
-        },
         {
           "op": "update",
           "match": {
@@ -1743,6 +2988,21 @@
           "source": "both",
           "as_of": "2026-06-30",
           "note": "infobox row 2021– replaces wikidata 42/9 (wikidata point in time 2026-06-06, infobox as of 2026-06-30; ongoing spell)"
+        },
+        {
+          "op": "update",
+          "match": {
+            "team_id": "Q15789",
+            "kind": "club",
+            "start": "2020"
+          },
+          "stats": {
+            "appearances": 158,
+            "goals": 49
+          },
+          "source": "both",
+          "as_of": "2026-11-20",
+          "note": "infobox row 2020– Bayern Munich 158/49 replaces wikidata 154/48; ongoing spell"
         }
       ]
     },
@@ -1781,7 +3041,7 @@
           },
           "source": "both",
           "as_of": "2026-11-20",
-          "note": "infobox row 2023– replaces wikidata 99/101 (wikidata point in time 2026-10-10, infobox as of 2026-11-20; ongoing spell)"
+          "note": "infobox row 2023– Bayern Munich 104/102 replaces wikidata 99/101; ongoing spell"
         }
       ]
     },
@@ -1792,21 +3052,6 @@
       "revision_date": "2026-12-07",
       "retrieved": "2026-12-12",
       "teams": [
-        {
-          "op": "update",
-          "match": {
-            "team_id": "Q1446108",
-            "kind": "club",
-            "start": "2021"
-          },
-          "stats": {
-            "appearances": 127,
-            "goals": 40
-          },
-          "source": "infobox",
-          "as_of": "2026-11-04",
-          "note": "infobox row 2021–"
-        },
         {
           "op": "update",
           "match": {
@@ -1821,6 +3066,21 @@
           "source": "infobox",
           "as_of": "2026-10-13",
           "note": "infobox row 2022–"
+        },
+        {
+          "op": "update",
+          "match": {
+            "team_id": "Q1446108",
+            "kind": "club",
+            "start": "2021"
+          },
+          "stats": {
+            "appearances": 127,
+            "goals": 40
+          },
+          "source": "infobox",
+          "as_of": "2026-11-04",
+          "note": "infobox row 2021– Washington Spirit 127/40 fills an empty spell; ongoing spell"
         }
       ]
     }

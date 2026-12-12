@@ -124,6 +124,12 @@ def _text(value: str | None) -> str:
     return re.sub(r"\s+", " ", re.sub(r"\{\{[^}]*\}\}|<[^>]+>", "", v)).strip()
 
 
+def _link(value: str | None) -> str | None:
+    """Target page of the first [[wikilink]] in an infobox cell (the club's article), None without one."""
+    m = re.search(r"\[\[([^\]|#]+)", value or "")
+    return m.group(1).strip().replace("_", " ") if m else None
+
+
 def parse_infobox(wikitext: str) -> dict:
     """{"clubs": [...], "national": [...], "pcupdate", "ntupdate", "totalcaps", "totalgoals"}."""
     box = _infobox(wikitext)
@@ -138,6 +144,7 @@ def parse_infobox(wikitext: str) -> dict:
     for n in range(1, 60):
         if f"clubs{n}" in p:
             clubs.append({"n": n, "years": _text(p.get(f"years{n}")), "team": _text(p[f"clubs{n}"]),
+                          "link": _link(p[f"clubs{n}"]), "loan": "loan" in p[f"clubs{n}"].lower() or "→" in p[f"clubs{n}"],
                           "apps": _int(p.get(f"caps{n}")), "goals": _int(p.get(f"goals{n}")),
                           "raw_caps": p.get(f"caps{n}", ""), "raw_goals": p.get(f"goals{n}", "")})
         team = get(f"national_team{n}", f"nationalteam{n}")
