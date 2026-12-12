@@ -67,14 +67,14 @@ private object Readable {
     val Strong = style(13.sp, FontWeight.Black)
     val Stat = style(20.sp, FontWeight.Black)
     val Label = style(10.sp, FontWeight.Black)
-    val Split = style(10.sp, FontWeight.Normal).copy(lineHeight = 11.sp)
+    val Split = style(8.sp, FontWeight.Normal).copy(lineHeight = 9.sp)
     val Gap = 6.dp
     val Margin = 7.dp
     val Side = 4.dp
     val StatGap = 14.dp
 
     /** The front's photo band: enough for a face, and room left for the name and numbers at font scale 2. */
-    val PhotoHeight = 72.dp
+    val PhotoHeight = 48.dp
 
     private fun style(
         size: TextUnit,
