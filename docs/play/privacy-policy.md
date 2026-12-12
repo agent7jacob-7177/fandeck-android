@@ -2,7 +2,7 @@
 
 Effective date: 2026-12-12
 
-FanDeck is a free Android app made by Jacob Benny John, trading as agent7jacob ("we", "us"). Contact: support@agent7jacob.com. Website: https://agent7jacob.com
+FanDeck is a free Android app made by Jacob Benny John (agent7jacob) ("we", "us"). Contact: support@agent7jacob.com. Website: https://agent7jacob.com
 
 ## The short version
 FanDeck has no accounts, no ads, and no analytics or crash-reporting tools. We run no server that receives your data. A few requests go from your phone to Wikimedia and GitHub to fetch sports information. Those are described below.
