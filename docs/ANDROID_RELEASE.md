@@ -13,7 +13,8 @@ Or start it from the Actions tab (`workflow_dispatch`, input `version`), which b
 
 - `versionName` = `1.2.3`, `versionCode` = major x 10000 + minor x 100 + patch (`10203`). Minor and patch are 0-99. Play rejects a versionCode it has seen before, so every upload needs a new version.
 - **Gate:** the tagged commit must be on `main` and every other check on that commit (CI build, emulator/instrumented tests, coverage, iOS) must have passed. The workflow waits up to 60 min for checks still running. It does not rebuild or retest.
-- **Output:** a signed AAB plus its sha256 and `mapping.txt`, as the `release-aab` artifact and, for tag runs, a draft GitHub release. Uploading to Play is a separate step (task 909).
+- **Output:** a signed AAB plus its sha256 and `mapping.txt`, as the `release-aab` artifact and, for tag runs, a draft GitHub release.
+- **Play upload (task 909):** the `play` job uploads the AAB with the `PLAY_SERVICE_ACCOUNT_JSON` service account. Tag pushes go to **Internal testing**; a manual run picks the track: `internal`, `alpha` (= Closed testing) or `none` (build only). Each upload needs a new version, so to move a build to Closed testing, run it manually with the next version and track `alpha`.
 
 ## Signing
 

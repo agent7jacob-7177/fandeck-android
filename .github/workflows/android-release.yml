@@ -5,7 +5,8 @@ name: android-release
 # versionName = 1.2.3, versionCode = 1*10000 + 2*100 + 3 = 10203 (minor and patch 0-99).
 # Gate: the tagged commit must be on main and every other check on it must have passed
 # (CI build, emulator/instrumented tests, coverage, iOS). Nothing is rebuilt or retested here.
-# The AAB is attached to a draft GitHub release (visible to collaborators only); Play upload is a separate step (task 909).
+# The AAB is attached to a draft GitHub release (visible to collaborators only), then the play job uploads it
+# (tag runs: internal track; manual runs: chosen track, alpha = Closed testing) (task 909).
 on:
   push:
     tags: ['android-v*']
@@ -14,6 +15,11 @@ on:
       version:
         description: 'Version X.Y.Z (builds the current main head; no tag needed)'
         required: true
+      track:
+        description: 'Play track to upload to (none = build only)'
+        type: choice
+        options: [internal, alpha, none]
+        default: internal
 
 concurrency:
   group: android-release
@@ -163,3 +169,30 @@ jobs:
         run: |
           gh release create "$GITHUB_REF_NAME" "$AAB" "$AAB.sha256" app/build/outputs/mapping/release/mapping.txt \
             --title "Android $ANDROID_VERSION_NAME ($ANDROID_VERSION_CODE)" --notes "Signed Play upload bundle. versionCode $ANDROID_VERSION_CODE." --verify-tag --draft
+
+  play:
+    name: play
+    needs: [gate, bundle]
+    if: github.event_name == 'push' || inputs.track != 'none'
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/download-artifact@v7
+        with:
+          name: release-aab
+          path: out
+
+      - name: Upload to Google Play (${{ inputs.track || 'internal' }})
+        # Pinned r0adkll/upload-google-play v1.1.5. Tag pushes go to internal; manual runs pick the track
+        # (alpha = Closed testing). Every upload needs a new versionCode.
+        uses: r0adkll/upload-google-play@e738b9dd8f2476ea806d921b64aacd24f34515a5
+        with:
+          serviceAccountJsonPlainText: ${{ secrets.PLAY_SERVICE_ACCOUNT_JSON }}
+          packageName: com.code7.fandeck
+          releaseFiles: out/*.aab
+          mappingFile: out/app/build/outputs/mapping/release/mapping.txt
+          tracks: ${{ inputs.track || 'internal' }}
+          releaseName: ${{ needs.gate.outputs.version }}
+          status: completed
