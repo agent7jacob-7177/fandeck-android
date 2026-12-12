@@ -254,6 +254,34 @@ Handles are stored without `@` and without a URL. In a pack, every handle has be
 - **Photo URL** has no query string and is either the 960-pixel Commons thumbnail or the original file (see `photo.url` in section 7).
 - **Same club, two items.** Two `club` spells with different `team_id` are one club when their names have the same stem and the spells touch. The stem is the name in lower case without accents, dots and the words FC, CF, AFC, SC, AC, IL, IF, IK, FK, BK, SK, club, clube, football, fotball, fotboll, fussball, futbol, futebol, calcio ("Kolbotn Fotball" and "Kolbotn IL" are both "kolbotn"; "FC Barcelona C" stays apart from "FC Barcelona"). Spells touch when they share a year (an end year equal to the other's start year counts) or when one has no dates. They merge into one spell: the dated, earlier-starting one (then the one with more appearances) keeps its team, kind and loan; dates span both, an open end staying open; each stat takes the larger of the two values, not the sum, because the two items usually describe the same seasons.
 
+## 5a. Team overrides (featured packs)
+
+`content/overrides/<sport>.json` holds curated fixes to an athlete's `teams` that must survive a rebuild: stats Wikidata lacks or has wrong, a national spell it lacks, duplicate or empty spells. `build_pack.py` applies them to a copy of each approved draft after the pack data rules (section 5), so `content/athletes/` keeps the raw Wikidata data and `pack.json` is always draft + rules + overrides. Never edit `pack.json` by hand: `validate.py` rebuilds each overridden athlete's `teams` and fails when the pack differs. Extra packs (4a) do not use overrides.
+
+```json
+{
+  "schema_version": 1,
+  "athletes": {
+    "Q228616": {
+      "source_url": "https://en.wikipedia.org/wiki/Marta_(footballer)",
+      "revid": 1389389503, "revision_date": "2026-12-03", "retrieved": "2026-12-12",
+      "teams": [
+        {"op": "update", "match": {"team_id": "Q757014", "kind": "national", "start": "2002"},
+         "stats": {"appearances": 214, "goals": 122}, "fields": {"end": "2024"},
+         "source": "infobox", "as_of": "2024-08-10", "note": "infobox row 2002- Brazil"}
+      ]
+    }
+  }
+}
+```
+
+- `op` is `update` (replace `stats`, and set `fields`: `start`, `end` or `loan`), `add` (a whole `team` spell of kind `club` or `national`, inserted in `start` order) or `remove`.
+- `match` is `{team_id, kind, start}`, plus `end` when two spells share the first three. It has to select exactly one spell of the draft, otherwise the build and `validate.py` fail.
+- `source` is `infobox`, `wikidata` or `both`. `as_of` is the source's own "as of" date (the infobox's `club_update` / `national_team_update`), or `null` when it gives none. `note` says where the numbers come from.
+- `stats` has `appearances` and `goals` as non-negative integers. Club numbers are league matches as the infobox gives them; `national` spells are senior teams only (under-age and Olympic teams stay `youth`).
+- The entry has the article's `source_url`, the `revid` the numbers were read from, its `revision_date` and the `retrieved` date.
+- `tools/content/career_stats.py` fetches the infobox and the Wikidata P54 spells (cached under `content/.cache/`, which is git-ignored) for finding the numbers. `tools/content/career_gaps.py` lists what is still empty. Pack `pack_version` goes up with the normal `build_pack.py` run.
+
 ## 6. Timeline (derived, not stored)
 
 The app builds the timeline from one athlete. Each entry has a partial date, a kind and a text:

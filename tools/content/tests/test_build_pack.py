@@ -630,3 +630,33 @@ def test_build_pack_leaves_clean_drafts_alone(tmp_content):
     result = bp.build_pack("soccer", approve=False)
     assert result["normalised"] == {}
     assert path.read_text() == before
+
+
+def test_build_pack_applies_overrides_to_the_pack_but_not_the_draft(tmp_content):
+    """content/overrides/<sport>.json changes the pack's teams; the draft keeps the raw data."""
+    _patch_paths(tmp_content)
+    path = tmp_content["athletes_dir"] / "Q3.json"
+    carol = json.loads(path.read_text())
+    carol["teams"] = [
+        {"team_id": "Q20", "team_name": "Lyon", "kind": "club", "loan": False, "start": "2010", "end": "2012", "stats": {}},
+        {"team_id": "Q21", "team_name": "France", "kind": "national", "loan": False, "start": "2011", "stats": {}},
+        {"team_id": "Q22", "team_name": "France B", "kind": "national", "loan": False, "start": "2011", "end": "2011", "stats": {}},
+    ]
+    path.write_text(json.dumps(carol), encoding="utf-8")
+    overrides_dir = tmp_content["content"] / "overrides"
+    overrides_dir.mkdir()
+    base = {"source": "infobox", "as_of": "2026-11-01", "note": "n"}
+    entry = {"source_url": "https://en.wikipedia.org/wiki/Carol", "revid": 7, "revision_date": "2026-11-02", "retrieved": "2026-12-12",
+             "teams": [
+                 {**base, "op": "update", "match": {"team_id": "Q21", "kind": "national", "start": "2011"}, "stats": {"appearances": 9, "goals": 2}},
+                 {**base, "op": "remove", "match": {"team_id": "Q22", "kind": "national", "start": "2011", "end": "2011"}},
+             ]}
+    (overrides_dir / "soccer.json").write_text(json.dumps({"schema_version": 1, "athletes": {"Q3": entry}}), encoding="utf-8")
+
+    result = bp.build_pack("soccer", approve=False)
+
+    pack = json.loads((tmp_content["v1_dir"] / "soccer" / "pack.json").read_text())
+    packed = next(a for a in pack["athletes"] if a["id"] == "Q3")
+    assert [(t["team_name"], t["stats"]) for t in packed["teams"]] == [("Lyon", {}), ("France", {"appearances": 9, "goals": 2})]
+    assert result["overridden"] == 1
+    assert len(json.loads(path.read_text())["teams"]) == 3
