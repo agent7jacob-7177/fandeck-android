@@ -18,6 +18,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(Path(__file__).resolve().parent))
+from overrides import apply_overrides, load_overrides, validate_overrides  # noqa: E402
 from wikidata_map import (  # noqa: E402
     ARCHAIC_POSITIONS,
     NUMBER,
@@ -28,6 +29,7 @@ from wikidata_map import (  # noqa: E402
     TAG,
     UNKNOWN_AUTHOR,
     club_stem,
+    normalise_for_pack,
     photo_url_problem,
     same_club,
 )
@@ -494,6 +496,32 @@ def _validate_extra_file(ref: dict, rpath: str, v1_dir: Path) -> list[str]:
 # ── Main ────────────────────────────────────────────────────────────────────
 
 
+def _override_pack_problems(sport: str, drafts: dict[str, dict]) -> list[str]:
+    """The pack's `teams` must equal the normalised draft plus its overrides, so a hand edit of pack.json is caught."""
+    pack_file = ROOT / "content" / "v1" / sport / "pack.json"
+    if not pack_file.exists():
+        return []
+    try:
+        pack = json.loads(pack_file.read_text(encoding="utf-8"))
+    except json.JSONDecodeError:
+        return []
+    overrides = load_overrides(sport)
+    problems = []
+    for ath in pack.get("athletes", []):
+        entry = overrides.get(ath.get("id"))
+        draft = drafts.get(ath.get("id"))
+        if not entry or draft is None:
+            continue
+        try:
+            expected = apply_overrides(normalise_for_pack(draft), entry)["teams"]
+        except ValueError as exc:
+            problems.append(f"content/overrides/{sport}.json: {exc}")
+            continue
+        if expected != ath.get("teams"):
+            problems.append(f"content/v1/{sport}/pack.json: {ath['id']} teams differ from draft + overrides; rebuild with build_pack.py")
+    return problems
+
+
 def validate_all() -> list[str]:
     """Walk all athlete and pack files; return a list of problems."""
     problems: list[str] = []
@@ -511,6 +539,21 @@ def validate_all() -> list[str]:
                     problems.append(f"{json_file.relative_to(ROOT)}: invalid JSON – {exc}")
                     continue
                 problems.extend(_validate_athlete(data, json_file.relative_to(ROOT)))
+
+    # Override files: content/overrides/<sport>.json (DATA_FORMAT 5a); the pack must be drafts + overrides
+    overrides_dir = ROOT / "content" / "overrides"
+    if overrides_dir.exists():
+        for ov_file in sorted(overrides_dir.glob("*.json")):
+            sport = ov_file.stem
+            drafts = {}
+            for json_file in sorted((athletes_dir / sport).glob("*.json")):
+                try:
+                    d = json.loads(json_file.read_text(encoding="utf-8"))
+                    drafts[d["id"]] = d
+                except (json.JSONDecodeError, KeyError):
+                    continue
+            problems.extend(validate_overrides(sport, drafts))
+            problems.extend(_override_pack_problems(sport, drafts))
 
     # Validate pack files: content/v1/<sport>/pack.json
     v1_dir = ROOT / "content" / "v1"
