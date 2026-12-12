@@ -98,8 +98,8 @@ class LargeTextScreenshotTest {
         listOf(
             composeTestRule.onNodeWithContentDescription("Photo of Lionel Messi"),
             composeTestRule.onNodeWithText("Lionel Messi"),
-            composeTestRule.onNodeWithText("682"),
-            composeTestRule.onNodeWithText("575"),
+            composeTestRule.onNodeWithContentDescription("Career apps 890: club 682, country 208"),
+            composeTestRule.onNodeWithContentDescription("Career goals 701: club 575, country 126"),
         ).forEach { node ->
             node.assertIsDisplayed()
             val bounds = node.getUnclippedBoundsInRoot()

@@ -4,7 +4,7 @@ import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.FlowRow
+import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.rememberScrollState
@@ -15,6 +15,8 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalDensity
+import androidx.compose.ui.semantics.clearAndSetSemantics
+import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.TextStyle
@@ -26,6 +28,7 @@ import androidx.compose.ui.unit.sp
 import com.code7.fandeck.data.model.Athlete
 import com.code7.fandeck.data.model.SportConfig
 import com.code7.fandeck.data.model.StatKey
+import com.code7.fandeck.domain.CareerStat
 import com.code7.fandeck.domain.YearFace
 import com.code7.fandeck.domain.YearFaceSpell
 import com.code7.fandeck.domain.cardStats
@@ -33,7 +36,7 @@ import com.code7.fandeck.resources.Res
 import com.code7.fandeck.resources.card_age_turned
 import com.code7.fandeck.resources.card_awards_count
 import com.code7.fandeck.resources.card_awards_in
-import com.code7.fandeck.resources.card_club_career
+import com.code7.fandeck.resources.card_career_note
 import com.code7.fandeck.resources.card_height
 import com.code7.fandeck.resources.card_join
 import com.code7.fandeck.resources.card_now
@@ -64,6 +67,7 @@ private object Readable {
     val Strong = style(13.sp, FontWeight.Black)
     val Stat = style(20.sp, FontWeight.Black)
     val Label = style(10.sp, FontWeight.Black)
+    val Split = style(10.sp, FontWeight.Normal).copy(lineHeight = 11.sp)
     val Gap = 6.dp
     val Margin = 7.dp
     val Side = 4.dp
@@ -125,22 +129,24 @@ internal fun ReadableFront(
 
 /** The club-career numbers, big, each read as one ("682, APPS"), then "club career". */
 @Composable
-private fun ReadableTotals(stats: List<Pair<StatKey, Int>>) {
+private fun ReadableTotals(stats: List<CareerStat>) {
     if (stats.isEmpty()) return
-    FlowRow(
+    Row(
         Modifier.padding(top = Readable.Gap),
         horizontalArrangement = Arrangement.spacedBy(Readable.StatGap),
     ) {
-        stats.forEach { (key, value) ->
-            Column(Modifier.semantics(mergeDescendants = true) {}) {
-                Text(value.toString(), style = Readable.Stat, color = CardColors.PitchGreen)
-                Text(key.label.uppercase(), style = Readable.Label, color = TableTokens.CardInkSecondary)
+        stats.forEach { stat ->
+            val description = careerDescription(stat)
+            Column(Modifier.weight(1f).clearAndSetSemantics { contentDescription = description }) {
+                Text(stat.career.toString(), style = Readable.Stat, color = CardColors.PitchGreen)
+                Text(stat.key.label.uppercase(), style = Readable.Label, color = TableTokens.CardInkSecondary)
+                splitParts(stat).forEach { Text(it, style = Readable.Split, color = TableTokens.CardInkSecondary) }
             }
         }
     }
     Text(
-        stringResource(Res.string.card_club_career),
-        style = Readable.Body.copy(fontStyle = FontStyle.Italic),
+        stringResource(Res.string.card_career_note),
+        style = Readable.Split.copy(fontStyle = FontStyle.Italic),
         color = TableTokens.CardInkSecondary,
     )
 }

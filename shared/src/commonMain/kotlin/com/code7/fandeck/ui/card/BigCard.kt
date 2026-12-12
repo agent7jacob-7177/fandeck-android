@@ -43,6 +43,7 @@ import androidx.compose.ui.platform.LocalUriHandler
 import androidx.compose.ui.platform.UriHandler
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.clearAndSetSemantics
+import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.font.FontStyle
@@ -59,16 +60,16 @@ import com.code7.fandeck.data.model.Athlete
 import com.code7.fandeck.data.model.PartialDate
 import com.code7.fandeck.data.model.Photo
 import com.code7.fandeck.data.model.SportConfig
-import com.code7.fandeck.data.model.StatKey
 import com.code7.fandeck.data.model.TeamKind
 import com.code7.fandeck.data.model.TeamSpell
+import com.code7.fandeck.domain.CareerStat
 import com.code7.fandeck.domain.cardStats
 import com.code7.fandeck.domain.yearFace
 import com.code7.fandeck.resources.Res
 import com.code7.fandeck.resources.card_born_date
 import com.code7.fandeck.resources.card_born_date_place
 import com.code7.fandeck.resources.card_born_place
-import com.code7.fandeck.resources.card_club_career
+import com.code7.fandeck.resources.card_career_note
 import com.code7.fandeck.resources.card_height
 import com.code7.fandeck.resources.card_join
 import com.code7.fandeck.resources.card_licence_open
@@ -403,36 +404,35 @@ private fun Identity(athlete: Athlete) {
 }
 
 @Composable
-private fun CareerTotals(stats: List<Pair<StatKey, Int>>) {
+private fun CareerTotals(stats: List<CareerStat>) {
     if (stats.isEmpty()) return
-    Row(
-        modifier = Modifier.fillMaxWidth().padding(start = 4.dp, top = 7.dp, end = 4.dp),
-        horizontalArrangement = Arrangement.spacedBy(16.dp),
-        verticalAlignment = Alignment.Bottom,
-    ) {
-        stats.forEach { (key, value) ->
-            // Read as one: "682, APPS".
-            Column(Modifier.semantics(mergeDescendants = true) {}) {
-                Text(
-                    text = value.toString(),
-                    style = bigCardText(23.dp, FontWeight.Black),
-                    color = CardColors.PitchGreen,
-                )
-                Text(
-                    text = key.label.uppercase(),
-                    style = bigCardText(7.dp, FontWeight.Black, spacing = 0.8.dp),
-                    color = TableTokens.CardInkSecondary,
-                )
+    Column(Modifier.fillMaxWidth().padding(start = 4.dp, top = 7.dp, end = 4.dp)) {
+        Row(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalAlignment = Alignment.Bottom) {
+            stats.forEach { stat ->
+                // Read as one: "Career apps 890: club 682, country 208".
+                val description = careerDescription(stat)
+                Column(Modifier.weight(1f).clearAndSetSemantics { contentDescription = description }) {
+                    Text(
+                        text = stat.career.toString(),
+                        style = bigCardText(23.dp, FontWeight.Black),
+                        color = CardColors.PitchGreen,
+                    )
+                    Text(
+                        text = stat.key.label.uppercase(),
+                        style = bigCardText(7.dp, FontWeight.Black, spacing = 0.8.dp),
+                        color = TableTokens.CardInkSecondary,
+                    )
+                    Text(
+                        text = splitLine(stat),
+                        style = bigCardText(7.dp),
+                        color = TableTokens.CardInkSecondary,
+                    )
+                }
             }
         }
         Text(
-            text = stringResource(Res.string.card_club_career),
-            modifier = Modifier.weight(1f),
-            style =
-                bigCardText(7.4.dp).copy(
-                    fontStyle = FontStyle.Italic,
-                    textAlign = TextAlign.End,
-                ),
+            text = stringResource(Res.string.card_career_note),
+            style = bigCardText(7.dp).copy(fontStyle = FontStyle.Italic),
             color = TableTokens.CardInkSecondary,
         )
     }
