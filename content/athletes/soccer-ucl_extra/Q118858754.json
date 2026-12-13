@@ -1,0 +1,137 @@
+{
+  "id": "Q118858754",
+  "name": "Martim Fernandes",
+  "sport": "soccer",
+  "reviewed": false,
+  "description": "Portuguese footballer",
+  "birth_date": "2006-01-18",
+  "birth_place": "Valongo",
+  "countries": [
+    "Portugal"
+  ],
+  "positions": [
+    "defender"
+  ],
+  "height_cm": 181,
+  "intro": {
+    "text": "Martim Moreira Moutinho Fernandes is a Portuguese professional footballer who plays as a right-back for Primeira Liga club Porto.",
+    "source_url": "https://en.wikipedia.org/wiki/Martim_Fernandes",
+    "licence": "CC BY-SA 4.0"
+  },
+  "teams": [
+    {
+      "team_id": "Q128446",
+      "team_name": "FC Porto",
+      "kind": "club",
+      "loan": false,
+      "stats": {}
+    }
+  ],
+  "awards": [],
+  "facts": [
+    {
+      "text": "Fernandes signed his first professional contract on his 16th birthday.",
+      "source_url": "https://en.wikipedia.org/wiki/Martim_Fernandes"
+    }
+  ],
+  "events": [
+    {
+      "date": "2022-08-07",
+      "kind": "debut",
+      "text": "Martim Fernandes made his senior debut with Porto B, becoming the youngest ever debutant in Liga Portugal 2 at 16 years and six months.",
+      "source_url": "https://en.wikipedia.org/wiki/Martim_Fernandes"
+    },
+    {
+      "date": "2023-10-20",
+      "kind": "debut",
+      "text": "Fernandes played his first competitive match with Porto's main squad as a substitute in the Taça de Portugal.",
+      "source_url": "https://en.wikipedia.org/wiki/Martim_Fernandes"
+    },
+    {
+      "date": "2024-03-17",
+      "kind": "milestone",
+      "text": "Fernandes scored his first professional goal for Porto's reserves against C.D. Feirense.",
+      "source_url": "https://en.wikipedia.org/wiki/Martim_Fernandes"
+    },
+    {
+      "date": "2026-01-14",
+      "kind": "injury",
+      "text": "Fernandes suffered a broken nose during a Portuguese Cup quarter-final match against S.L. Benfica.",
+      "source_url": "https://en.wikipedia.org/wiki/Martim_Fernandes"
+    }
+  ],
+  "links": {
+    "wikipedia": "https://en.wikipedia.org/wiki/Martim_Fernandes"
+  },
+  "sources": [
+    "https://www.wikidata.org/wiki/Q118858754",
+    "https://en.wikipedia.org/wiki/Martim_Fernandes"
+  ],
+  "review": {
+    "status": "checked",
+    "flags": [
+      "no_photo",
+      "no_club_stats",
+      "fewer_than_3_facts",
+      "record_claim",
+      "no_national_spell"
+    ],
+    "evidence": [
+      {
+        "type": "fact",
+        "text": "Martim Fernandes was born on 18 January 2006.",
+        "quote": "Martim Moreira Moutinho Fernandes (born 18 January 2006)",
+        "rejected": true,
+        "reason": "check: only repeats the birth date"
+      },
+      {
+        "type": "fact",
+        "text": "Fernandes signed his first professional contract on his 16th birthday.",
+        "quote": "On 18 January 2022, his 16th birthday, he signed his first professional contract."
+      },
+      {
+        "type": "fact",
+        "text": "He won the Primeira Liga title with Porto in the 2025–26 season.",
+        "quote": "Primeira Liga: 2025–26",
+        "rejected": true
+      },
+      {
+        "type": "fact",
+        "text": "Fernandes represented Portugal under-19s at the 2023 European Championship.",
+        "quote": "He then represented the under-19s in the 2023 European Championship",
+        "rejected": true
+      },
+      {
+        "type": "event",
+        "text": "Martim Fernandes made his senior debut with Porto B, becoming the youngest ever debutant in Liga Portugal 2 at 16 years and six months.",
+        "quote": "Fernandes made his senior debut with the B team on 7 August 2022, starting a 1–0 Liga Portugal 2 home loss against S.C. Covilhã, and at 16 years and six months became their youngest ever debutant in the division"
+      },
+      {
+        "type": "event",
+        "text": "Fernandes played his first competitive match with Porto's main squad as a substitute in the Taça de Portugal.",
+        "quote": "On 20 October 2023, Fernandes played his first competitive match with the main squad, as a 73rd-minute replacement for João Mário in the 2–0 away win over GD Vilar de Perdizes in the third round of the Taça de Portugal."
+      },
+      {
+        "type": "event",
+        "text": "Fernandes scored his first professional goal for Porto's reserves against C.D. Feirense.",
+        "quote": "He scored his first professional goal on 17 March 2024, helping Porto's reserves to a 1–1 draw at C.D. Feirense."
+      },
+      {
+        "type": "event",
+        "text": "Fernandes made his Primeira Liga debut against Sporting CP, assisting a goal in a 2–2 draw.",
+        "quote": "Fernandes was surprisingly picked by manager Sérgio Conceição for an important match against rivals Sporting CP on 29 April 2024; in the 40th minute of his Primeira Liga bow, he made a long run forward and assisted Pepê for Porto's second goal",
+        "rejected": true,
+        "reason": "check: number(s) 2 not in the quote"
+      },
+      {
+        "type": "event",
+        "text": "Fernandes suffered a broken nose during a Portuguese Cup quarter-final match against S.L. Benfica.",
+        "quote": "Following a collision with S.L. Benfica's Sidny Lopes Cabral in the Portuguese Cup quarter-finals on 14 January 2026, Fernandes played more than 70 minutes with a broken nose"
+      }
+    ],
+    "drafted_by": "qwen3.6-35b-a3b on agent007",
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
+  },
+  "team": "Porto",
+  "squad_number": 52
+}

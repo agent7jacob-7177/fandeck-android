@@ -1,0 +1,154 @@
+{
+  "id": "Q85317544",
+  "name": "Georgios Vagiannidis",
+  "sport": "soccer",
+  "reviewed": false,
+  "description": "Greek footballer",
+  "birth_date": "2001-09-12",
+  "birth_place": "Athens",
+  "countries": [
+    "Greece"
+  ],
+  "positions": [
+    "defender"
+  ],
+  "height_cm": 181,
+  "intro": {
+    "text": "Georgios Vagiannidis is a Greek professional footballer who plays as a right-back for Primeira Liga club Sporting CP and the Greece national team.",
+    "source_url": "https://en.wikipedia.org/wiki/Georgios_Vagiannidis",
+    "licence": "CC BY-SA 4.0"
+  },
+  "teams": [
+    {
+      "team_id": "Q631",
+      "team_name": "Inter Milan",
+      "kind": "club",
+      "start": "2020",
+      "end": "2021",
+      "loan": false,
+      "stats": {}
+    },
+    {
+      "team_id": "Q107547725",
+      "team_name": "Panathinaikos B",
+      "kind": "club",
+      "start": "2021",
+      "end": "2022",
+      "loan": false,
+      "stats": {}
+    },
+    {
+      "team_id": "Q75729",
+      "team_name": "Sporting CP",
+      "kind": "club",
+      "start": "2025",
+      "loan": false,
+      "stats": {}
+    },
+    {
+      "team_id": "Q4122219",
+      "team_name": "Panathinaikos F.C.",
+      "kind": "club",
+      "loan": false,
+      "stats": {}
+    }
+  ],
+  "awards": [],
+  "facts": [
+    {
+      "text": "Vagiannidis was named to the Super League Greece Team of the Season for 2024–25.",
+      "source_url": "https://en.wikipedia.org/wiki/Georgios_Vagiannidis"
+    }
+  ],
+  "events": [
+    {
+      "date": "2021-02-03",
+      "kind": "debut",
+      "text": "He made his debut for Sint-Truiden in the Belgian Cup against Lokeren-Temse.",
+      "source_url": "https://en.wikipedia.org/wiki/Georgios_Vagiannidis"
+    },
+    {
+      "date": "2024-09-07",
+      "kind": "debut",
+      "text": "Vagiannidis made his debut for the Greece national team in a Nations League match against Finland.",
+      "source_url": "https://en.wikipedia.org/wiki/Georgios_Vagiannidis"
+    }
+  ],
+  "links": {
+    "wikipedia": "https://en.wikipedia.org/wiki/Georgios_Vagiannidis"
+  },
+  "sources": [
+    "https://www.wikidata.org/wiki/Q85317544",
+    "https://en.wikipedia.org/wiki/Georgios_Vagiannidis"
+  ],
+  "review": {
+    "status": "checked",
+    "flags": [
+      "no_photo",
+      "no_club_stats",
+      "fewer_than_3_facts",
+      "no_national_spell"
+    ],
+    "evidence": [
+      {
+        "type": "fact",
+        "text": "Georgios Vagiannidis was born on 12 September 2001.",
+        "quote": "born 12 September 2001",
+        "rejected": true,
+        "reason": "check: only repeats the birth date"
+      },
+      {
+        "type": "fact",
+        "text": "Vagiannidis primarily plays as a right-back.",
+        "quote": "Vagiannidis plays mainly as a right-back",
+        "rejected": true,
+        "reason": "check: present-tense club or role claim"
+      },
+      {
+        "type": "fact",
+        "text": "He won the Greek Cup with Panathinaikos in the 2021–22 and 2023–24 seasons.",
+        "quote": "Greek Cup: 2021–22, 2023–24",
+        "rejected": true
+      },
+      {
+        "type": "fact",
+        "text": "Vagiannidis was named to the Super League Greece Team of the Season for 2024–25.",
+        "quote": "Super League Greece Team of the Season: 2024–25"
+      },
+      {
+        "type": "event",
+        "text": "Vagiannidis made his professional debut for Panathinaikos and scored his first goal in a 3–1 win against Panetolikos.",
+        "quote": "On 16 February 2020, Vagiannidis made his professional debut and scored his first goal",
+        "rejected": true
+      },
+      {
+        "type": "event",
+        "text": "Vagiannidis signed a four-year contract with Inter Milan.",
+        "quote": "On 5 June 2020, Vagiannidis has penned a four-year contract with Inter of Serie A.",
+        "rejected": true,
+        "reason": "check: transfer that repeats a team spell"
+      },
+      {
+        "type": "event",
+        "text": "He made his debut for Sint-Truiden in the Belgian Cup against Lokeren-Temse.",
+        "quote": "On 3 February 2021, he made his debut with the new club in Belgian Cup against Lokeren-Temse"
+      },
+      {
+        "type": "event",
+        "text": "Vagiannidis returned to Panathinaikos on a free transfer.",
+        "quote": "On 3 September 2021, Panathinaikos officially announced the return of Georgios Vagiannidis, who signed on a free transfer",
+        "rejected": true,
+        "reason": "check: transfer that repeats a team spell"
+      },
+      {
+        "type": "event",
+        "text": "Vagiannidis made his debut for the Greece national team in a Nations League match against Finland.",
+        "quote": "Vagiannidis made his debut for the Greece national team on 7 September 2024 in a Nations League game against Finland"
+      }
+    ],
+    "drafted_by": "qwen3.6-35b-a3b on agent007",
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
+  },
+  "team": "Sporting CP",
+  "squad_number": 13
+}

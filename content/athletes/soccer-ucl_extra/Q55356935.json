@@ -1,0 +1,93 @@
+{
+  "id": "Q55356935",
+  "name": "Odin Bjørtuft",
+  "sport": "soccer",
+  "reviewed": false,
+  "description": "association football player",
+  "birth_date": "1998-12-29",
+  "birth_place": "Skien",
+  "countries": [
+    "Norway"
+  ],
+  "positions": [
+    "defender"
+  ],
+  "height_cm": 185,
+  "intro": {
+    "text": "Odin Lurås Bjørtuft is a Norwegian professional footballer who plays as a centre-back for Bodø/Glimt and the Norway national team.",
+    "source_url": "https://en.wikipedia.org/wiki/Odin_Bj%C3%B8rtuft",
+    "licence": "CC BY-SA 4.0"
+  },
+  "teams": [
+    {
+      "team_id": "Q215302",
+      "team_name": "Odds BK",
+      "kind": "club",
+      "loan": false,
+      "stats": {}
+    }
+  ],
+  "awards": [],
+  "facts": [
+    {
+      "text": "He signed for Bodø/Glimt for the 2023 season.",
+      "source_url": "https://en.wikipedia.org/wiki/Odin_Bj%C3%B8rtuft"
+    }
+  ],
+  "events": [],
+  "links": {
+    "wikipedia": "https://en.wikipedia.org/wiki/Odin_Bj%C3%B8rtuft"
+  },
+  "sources": [
+    "https://www.wikidata.org/wiki/Q55356935",
+    "https://en.wikipedia.org/wiki/Odin_Bj%C3%B8rtuft"
+  ],
+  "review": {
+    "status": "checked",
+    "flags": [
+      "no_photo",
+      "no_club_stats",
+      "fewer_than_3_facts",
+      "club_not_in_teams",
+      "no_national_spell"
+    ],
+    "evidence": [
+      {
+        "type": "fact",
+        "text": "Odin Bjørtuft was born on 19 December 1998.",
+        "quote": "Odin Lurås Bjørtuft (born 19 December 1998)",
+        "rejected": true,
+        "reason": "check: only repeats the birth date"
+      },
+      {
+        "type": "fact",
+        "text": "He plays as a centre-back.",
+        "quote": "plays as a centre-back",
+        "rejected": true,
+        "reason": "check: present-tense club or role claim"
+      },
+      {
+        "type": "fact",
+        "text": "He plays for the Norway national team.",
+        "quote": "and the Norway national team",
+        "rejected": true
+      },
+      {
+        "type": "fact",
+        "text": "He signed for Bodø/Glimt for the 2023 season.",
+        "quote": "Bjørtuft signed for Bodø/Glimt for the 2023 season"
+      },
+      {
+        "type": "event",
+        "text": "Bjørtuft signed for Bodø/Glimt for the 2023 season.",
+        "quote": "Bjørtuft signed for Bodø/Glimt for the 2023 season",
+        "rejected": true,
+        "reason": "check: same quote as a kept fact"
+      }
+    ],
+    "drafted_by": "qwen3.6-35b-a3b on agent007",
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
+  },
+  "team": "Bodø/Glimt",
+  "squad_number": 4
+}

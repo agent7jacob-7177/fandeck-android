@@ -1,0 +1,131 @@
+{
+  "id": "Q47150785",
+  "name": "Ola Brynhildsen",
+  "sport": "soccer",
+  "reviewed": false,
+  "description": "Norwegian association football player",
+  "birth_date": "1999-04-27",
+  "birth_place": "Bærum Municipality",
+  "countries": [
+    "Norway"
+  ],
+  "positions": [
+    "forward"
+  ],
+  "height_cm": 179,
+  "intro": {
+    "text": "Ola Brynhildsen is a Norwegian professional footballer who plays as an forward for Eliteserien club Bodø/Glimt.",
+    "source_url": "https://en.wikipedia.org/wiki/Ola_Brynhildsen",
+    "licence": "CC BY-SA 4.0"
+  },
+  "teams": [
+    {
+      "team_id": "Q327238",
+      "team_name": "Toronto FC",
+      "kind": "club",
+      "start": "2025",
+      "end": "2025",
+      "loan": false,
+      "stats": {}
+    },
+    {
+      "team_id": "Q217233",
+      "team_name": "Stabæk Fotball",
+      "kind": "club",
+      "loan": false,
+      "stats": {}
+    }
+  ],
+  "awards": [],
+  "facts": [
+    {
+      "text": "He is the son of Rune Brynhildsen.",
+      "source_url": "https://en.wikipedia.org/wiki/Ola_Brynhildsen"
+    }
+  ],
+  "events": [
+    {
+      "date": "2020-05-20",
+      "kind": "other",
+      "text": "Molde and Stabæk concluded the deal for Brynhildsen.",
+      "source_url": "https://en.wikipedia.org/wiki/Ola_Brynhildsen"
+    },
+    {
+      "date": "2023-09-01",
+      "kind": "other",
+      "text": "Brynhildsen signed a four-year contract with Midtjylland.",
+      "source_url": "https://en.wikipedia.org/wiki/Ola_Brynhildsen"
+    }
+  ],
+  "links": {
+    "wikipedia": "https://en.wikipedia.org/wiki/Ola_Brynhildsen",
+    "instagram": "olabrynhildsen"
+  },
+  "sources": [
+    "https://www.wikidata.org/wiki/Q47150785",
+    "https://en.wikipedia.org/wiki/Ola_Brynhildsen"
+  ],
+  "review": {
+    "status": "checked",
+    "flags": [
+      "no_photo",
+      "no_club_stats",
+      "fewer_than_3_facts",
+      "club_not_in_teams",
+      "no_national_spell"
+    ],
+    "evidence": [
+      {
+        "type": "fact",
+        "text": "Ola Brynhildsen was born on 27 April 1999.",
+        "quote": "Ola Brynhildsen (born 27 April 1999)",
+        "rejected": true,
+        "reason": "check: only repeats the birth date"
+      },
+      {
+        "type": "fact",
+        "text": "He is the son of Rune Brynhildsen.",
+        "quote": "He is a son of Rune Brynhildsen."
+      },
+      {
+        "type": "fact",
+        "text": "Brynhildsen won the Eliteserien title with Molde in 2022.",
+        "quote": "Eliteserien: 2022",
+        "rejected": true
+      },
+      {
+        "type": "fact",
+        "text": "He won the Danish Superliga with Midtjylland in the 2023–24 season.",
+        "quote": "Danish Superliga: 2023–24",
+        "rejected": true
+      },
+      {
+        "type": "fact",
+        "text": "Brynhildsen won the Norwegian Football Cup with Bodø/Glimt in the 2025–26 season.",
+        "quote": "Norwegian Football Cup: 2025–26",
+        "rejected": true
+      },
+      {
+        "type": "event",
+        "text": "Molde and Stabæk concluded the deal for Brynhildsen.",
+        "quote": "On 20 May 2020, Molde and Stabæk concluded the deal."
+      },
+      {
+        "type": "event",
+        "text": "Brynhildsen signed a four-year contract with Midtjylland.",
+        "quote": "On 1 September 2023, Brynhildsen signed a four-year contract with Danish Superliga club Midtjylland."
+      },
+      {
+        "type": "event",
+        "text": "It was confirmed that Brynhildsen had been loaned to Toronto FC.",
+        "quote": "On February 15, 2025, it was confirmed that Brynhildsen had been loaned to MLS club Toronto FC for the rest of the year, with an option to buy.",
+        "rejected": true,
+        "reason": "check: transfer that repeats a team spell"
+      }
+    ],
+    "drafted_by": "qwen3.6-35b-a3b on agent007",
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
+  },
+  "team": "Bodø/Glimt",
+  "squad_number": 17
+}

@@ -1,0 +1,102 @@
+{
+  "id": "Q77203641",
+  "name": "Zinédine Ould Khaled",
+  "sport": "soccer",
+  "reviewed": false,
+  "description": "French footballer",
+  "birth_date": "2000-01-14",
+  "birth_place": "Alfortville",
+  "countries": [
+    "France"
+  ],
+  "positions": [
+    "midfielder"
+  ],
+  "height_cm": 195,
+  "intro": {
+    "text": "Zinédine Ould Khaled is a French professional footballer who plays as a midfielder for Azerbaijan Premier League club Sabah.",
+    "source_url": "https://en.wikipedia.org/wiki/Zin%C3%A9dine_Ould_Khaled",
+    "licence": "CC BY-SA 4.0"
+  },
+  "teams": [],
+  "awards": [],
+  "facts": [
+    {
+      "text": "He was named after the French footballer Zinedine Zidane.",
+      "source_url": "https://en.wikipedia.org/wiki/Zin%C3%A9dine_Ould_Khaled"
+    }
+  ],
+  "events": [
+    {
+      "date": "2020-03-07",
+      "kind": "debut",
+      "text": "Ould Khaled made his professional debut with Angers in a 2–0 Ligue 1 win over Nantes.",
+      "source_url": "https://en.wikipedia.org/wiki/Zin%C3%A9dine_Ould_Khaled"
+    }
+  ],
+  "links": {
+    "wikipedia": "https://en.wikipedia.org/wiki/Zin%C3%A9dine_Ould_Khaled"
+  },
+  "sources": [
+    "https://www.wikidata.org/wiki/Q77203641",
+    "https://en.wikipedia.org/wiki/Zin%C3%A9dine_Ould_Khaled"
+  ],
+  "review": {
+    "status": "checked",
+    "flags": [
+      "no_photo",
+      "no_teams",
+      "fewer_than_3_facts",
+      "club_not_in_teams",
+      "no_national_spell"
+    ],
+    "evidence": [
+      {
+        "type": "fact",
+        "text": "Zinédine Ould Khaled was born on 14 January 2000.",
+        "quote": "Zinédine Ould Khaled (born 14 January 2000)",
+        "rejected": true,
+        "reason": "check: only repeats the birth date"
+      },
+      {
+        "type": "fact",
+        "text": "He is a French professional footballer of Algerian descent.",
+        "quote": "Born in France, Ould Khaled is of Algerian descent.",
+        "rejected": true
+      },
+      {
+        "type": "fact",
+        "text": "He plays as a midfielder for the Azerbaijan Premier League club Sabah.",
+        "quote": "plays as a midfielder for Azerbaijan Premier League club Sabah",
+        "rejected": true,
+        "reason": "check: present-tense club or role claim"
+      },
+      {
+        "type": "fact",
+        "text": "He was named after the French footballer Zinedine Zidane.",
+        "quote": "He was named after the French footballer Zinedine Zidane."
+      },
+      {
+        "type": "event",
+        "text": "Ould Khaled made his professional debut with Angers in a 2–0 Ligue 1 win over Nantes.",
+        "quote": "Ould Khaled made his professional debut with Angers in a 2–0 Ligue 1 win over Nantes on 7 March 2020."
+      },
+      {
+        "type": "event",
+        "text": "He won the Azerbaijan Premier League title with Sabah.",
+        "quote": "Azerbaijan Premier League: 2025–26",
+        "rejected": true
+      },
+      {
+        "type": "event",
+        "text": "He won the Azerbaijan Cup with Sabah.",
+        "quote": "Azerbaijan Cup: 2025–26",
+        "rejected": true
+      }
+    ],
+    "drafted_by": "qwen3.6-35b-a3b on agent007",
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
+  },
+  "team": "Sabah",
+  "squad_number": 22
+}

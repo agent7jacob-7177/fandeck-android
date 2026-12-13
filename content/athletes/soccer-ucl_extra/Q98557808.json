@@ -1,0 +1,150 @@
+{
+  "id": "Q98557808",
+  "name": "Herman Haugen",
+  "sport": "soccer",
+  "reviewed": false,
+  "description": "Norwegian association football player",
+  "birth_date": "2000-04-25",
+  "countries": [
+    "Norway"
+  ],
+  "positions": [
+    "defender"
+  ],
+  "intro": {
+    "text": "Herman Johan Haugen is a Norwegian professional footballer who plays as a right-back for Viking.",
+    "source_url": "https://en.wikipedia.org/wiki/Herman_Haugen",
+    "licence": "CC BY-SA 4.0"
+  },
+  "photo": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9a/Herman_Haugen_2_Viking_FK_UECL_20250813_%281%29.jpg/960px-Herman_Haugen_2_Viking_FK_UECL_20250813_%281%29.jpg",
+    "page_url": "https://commons.wikimedia.org/wiki/File:Herman_Haugen_2_Viking_FK_UECL_20250813_(1).jpg",
+    "credit": "Zafer",
+    "licence": "CC BY 4.0",
+    "licence_url": "https://creativecommons.org/licenses/by/4.0"
+  },
+  "teams": [
+    {
+      "team_id": "Q211177",
+      "team_name": "Viking FK",
+      "kind": "club",
+      "start": "2020-02-06",
+      "loan": false,
+      "stats": {}
+    },
+    {
+      "team_id": "Q1780819",
+      "team_name": "Ullensaker/Kisa IL",
+      "kind": "club",
+      "start": "2020-06-30",
+      "end": "2020-12-31",
+      "loan": true,
+      "stats": {}
+    }
+  ],
+  "awards": [],
+  "facts": [
+    {
+      "text": "Haugen joined the academy of Viking FK from Hana IL at the age of 13.",
+      "source_url": "https://en.wikipedia.org/wiki/Herman_Haugen"
+    },
+    {
+      "text": "Haugen scored one goal in 19 appearances during Viking's 2025 Eliteserien title-winning season.",
+      "source_url": "https://en.wikipedia.org/wiki/Herman_Haugen"
+    }
+  ],
+  "events": [
+    {
+      "date": "2019",
+      "kind": "other",
+      "text": "Haugen was loaned to 2. divisjon club Vidar.",
+      "source_url": "https://en.wikipedia.org/wiki/Herman_Haugen"
+    },
+    {
+      "date": "2021-05-09",
+      "kind": "debut",
+      "text": "Haugen made his Eliteserien debut for Viking against Brann.",
+      "source_url": "https://en.wikipedia.org/wiki/Herman_Haugen"
+    },
+    {
+      "date": "2021-08-31",
+      "kind": "other",
+      "text": "Haugen signed a two-year contract extension with Viking and joined Raufoss on loan.",
+      "source_url": "https://en.wikipedia.org/wiki/Herman_Haugen"
+    }
+  ],
+  "links": {
+    "wikipedia": "https://en.wikipedia.org/wiki/Herman_Haugen"
+  },
+  "sources": [
+    "https://www.wikidata.org/wiki/Q98557808",
+    "https://en.wikipedia.org/wiki/Herman_Haugen",
+    "https://commons.wikimedia.org/wiki/File:Herman_Haugen_2_Viking_FK_UECL_20250813_(1).jpg"
+  ],
+  "review": {
+    "status": "checked",
+    "flags": [
+      "no_club_stats",
+      "fewer_than_3_facts",
+      "no_national_spell"
+    ],
+    "evidence": [
+      {
+        "type": "fact",
+        "text": "Herman Haugen was born on 25 April 2000.",
+        "quote": "Herman Johan Haugen (born 25 April 2000)",
+        "rejected": true,
+        "reason": "check: only repeats the birth date"
+      },
+      {
+        "type": "fact",
+        "text": "Herman Haugen plays as a right-back for Viking.",
+        "quote": "plays as a right-back for Viking",
+        "rejected": true
+      },
+      {
+        "type": "fact",
+        "text": "Haugen joined the academy of Viking FK from Hana IL at the age of 13.",
+        "quote": "Haugen joined the academy of Viking FK from Hana IL at the age of 13."
+      },
+      {
+        "type": "fact",
+        "text": "Haugen scored one goal in 19 appearances during Viking's 2025 Eliteserien title-winning season.",
+        "quote": "Haugen made 19 appearances and scored one goal as Viking won the 2025 Eliteserien."
+      },
+      {
+        "type": "event",
+        "text": "Haugen was loaned to 2. divisjon club Vidar.",
+        "quote": "In 2019, he was loaned out to 2. divisjon club Vidar."
+      },
+      {
+        "type": "event",
+        "text": "Haugen signed a professional two-year contract with Viking.",
+        "quote": "On 6 February 2020, he signed a professional two-year contract with Viking",
+        "rejected": true,
+        "reason": "check: transfer that repeats a team spell"
+      },
+      {
+        "type": "event",
+        "text": "Haugen made his Eliteserien debut for Viking against Brann.",
+        "quote": "On 9 May 2021, he made his Eliteserien debut for Viking as a 76th-minute substitute in a 3–1 win against Brann."
+      },
+      {
+        "type": "event",
+        "text": "Haugen signed a two-year contract extension with Viking and joined Raufoss on loan.",
+        "quote": "On 31 August 2021, he signed a two-year contract extension with Viking and simultaneously joined 1. divisjon club Raufoss on loan until the end of the season."
+      },
+      {
+        "type": "event",
+        "text": "Viking won the Eliteserien title with Haugen contributing 19 appearances and one goal.",
+        "quote": "Haugen made 19 appearances and scored one goal as Viking won the 2025 Eliteserien.",
+        "rejected": true,
+        "reason": "check: same quote as a kept fact"
+      }
+    ],
+    "drafted_by": "qwen3.6-35b-a3b on agent007",
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
+  },
+  "team": "Viking",
+  "squad_number": 2
+}

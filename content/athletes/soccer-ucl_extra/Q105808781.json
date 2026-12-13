@@ -1,0 +1,89 @@
+{
+  "id": "Q105808781",
+  "name": "Jorne Spileers",
+  "sport": "soccer",
+  "reviewed": false,
+  "description": "Belgian footballer",
+  "birth_date": "2005-01-21",
+  "birth_place": "Oudenaarde",
+  "countries": [
+    "Belgium"
+  ],
+  "positions": [
+    "defender"
+  ],
+  "height_cm": 188,
+  "intro": {
+    "text": "Jorne Spileers is a Belgian footballer who plays as a defender for Club Brugge.",
+    "source_url": "https://en.wikipedia.org/wiki/Jorne_Spileers",
+    "licence": "CC BY-SA 4.0"
+  },
+  "teams": [
+    {
+      "team_id": "Q190916",
+      "team_name": "Club Brugge K.V.",
+      "kind": "club",
+      "start": "2022-07-01",
+      "loan": false,
+      "stats": {}
+    }
+  ],
+  "awards": [],
+  "facts": [],
+  "events": [
+    {
+      "date": "2023-11",
+      "kind": "other",
+      "text": "Jorne Spileers was called up to the senior Belgium squad for a Friendly against Serbia.",
+      "source_url": "https://en.wikipedia.org/wiki/Jorne_Spileers"
+    }
+  ],
+  "links": {
+    "wikipedia": "https://en.wikipedia.org/wiki/Jorne_Spileers",
+    "instagram": "jornespileers"
+  },
+  "sources": [
+    "https://www.wikidata.org/wiki/Q105808781",
+    "https://en.wikipedia.org/wiki/Jorne_Spileers"
+  ],
+  "review": {
+    "status": "checked",
+    "flags": [
+      "no_photo",
+      "no_club_stats",
+      "fewer_than_3_facts",
+      "position_from_list",
+      "no_national_spell"
+    ],
+    "evidence": [
+      {
+        "type": "fact",
+        "text": "Jorne Spileers was born on 21 January 2005.",
+        "quote": "Jorne Spileers (born 21 January 2005)",
+        "rejected": true,
+        "reason": "check: only repeats the birth date"
+      },
+      {
+        "type": "fact",
+        "text": "Jorne Spileers is a Belgian footballer who plays as a defender.",
+        "quote": "is a Belgian footballer who plays as a defender",
+        "rejected": true
+      },
+      {
+        "type": "fact",
+        "text": "Jorne Spileers won the Belgian Cup with Club Brugge in the 2024–25 season.",
+        "quote": "Belgian Cup: 2024–25",
+        "rejected": true
+      },
+      {
+        "type": "event",
+        "text": "Jorne Spileers was called up to the senior Belgium squad for a Friendly against Serbia.",
+        "quote": "In November 2023 he was called up to the senior Belgium squad for a Friendly against Serbia"
+      }
+    ],
+    "drafted_by": "qwen3.6-35b-a3b on agent007",
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
+  },
+  "team": "Club Brugge",
+  "squad_number": 58
+}

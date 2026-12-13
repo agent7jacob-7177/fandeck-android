@@ -1,0 +1,178 @@
+{
+  "id": "Q108114747",
+  "name": "Santiago Castro",
+  "sport": "soccer",
+  "reviewed": false,
+  "description": "Argentine association football player",
+  "birth_date": "2004-09-18",
+  "birth_place": "General San Martín",
+  "countries": [
+    "Argentina"
+  ],
+  "positions": [
+    "forward"
+  ],
+  "height_cm": 179,
+  "intro": {
+    "text": "Santiago Tomás Castro is an Argentine professional footballer who plays as a striker for Serie A club Roma and the Argentina national team.",
+    "source_url": "https://en.wikipedia.org/wiki/Santiago_Castro_(footballer%2C_born_2004)",
+    "licence": "CC BY-SA 4.0"
+  },
+  "photo": {
+    "url": "https://upload.wikimedia.org/wikipedia/commons/3/3c/Santiago_Castro.jpg",
+    "page_url": "https://commons.wikimedia.org/wiki/File:Santiago_Castro.jpg",
+    "credit": "Pietro Luca Cassarino",
+    "licence": "CC BY-SA 4.0",
+    "licence_url": "https://creativecommons.org/licenses/by-sa/4.0"
+  },
+  "teams": [
+    {
+      "team_id": "Q215163",
+      "team_name": "Club Atlético Vélez Sarsfield",
+      "kind": "club",
+      "start": "2021",
+      "end": "2024",
+      "loan": false,
+      "stats": {
+        "appearances": 39,
+        "goals": 2
+      }
+    },
+    {
+      "team_id": "Q1187790",
+      "team_name": "Argentina national under-20 football team",
+      "kind": "youth",
+      "start": "2022",
+      "end": "2023",
+      "loan": false,
+      "stats": {
+        "appearances": 8,
+        "goals": 4
+      }
+    },
+    {
+      "team_id": "Q2462207",
+      "team_name": "Argentina national under-23 football team",
+      "kind": "youth",
+      "start": "2023",
+      "end": "2024",
+      "loan": false,
+      "stats": {
+        "appearances": 13,
+        "goals": 2
+      }
+    },
+    {
+      "team_id": "Q1893",
+      "team_name": "Bologna F.C. 1909",
+      "kind": "club",
+      "start": "2024",
+      "end": "2026",
+      "loan": false,
+      "stats": {
+        "appearances": 79,
+        "goals": 16
+      }
+    },
+    {
+      "team_id": "Q2739",
+      "team_name": "AS Roma",
+      "kind": "club",
+      "start": "2026",
+      "loan": false,
+      "stats": {
+        "appearances": 8,
+        "goals": 1
+      }
+    }
+  ],
+  "awards": [],
+  "facts": [
+    {
+      "text": "Castro signed a five-year contract with Roma on 30 July 2026.",
+      "source_url": "https://en.wikipedia.org/wiki/Santiago_Castro_(footballer,_born_2004)"
+    }
+  ],
+  "events": [
+    {
+      "date": "2026-10-17",
+      "kind": "debut",
+      "text": "Castro started his first game for Roma against Genoa and scored the first goal.",
+      "source_url": "https://en.wikipedia.org/wiki/Santiago_Castro_(footballer,_born_2004)"
+    },
+    {
+      "date": "2026-10-03",
+      "kind": "debut",
+      "text": "Castro made his debut for the Argentina national team in a friendly against Burkina Faso.",
+      "source_url": "https://en.wikipedia.org/wiki/Santiago_Castro_(footballer,_born_2004)"
+    }
+  ],
+  "links": {
+    "wikipedia": "https://en.wikipedia.org/wiki/Santiago_Castro_(footballer,_born_2004)"
+  },
+  "sources": [
+    "https://www.wikidata.org/wiki/Q108114747",
+    "https://en.wikipedia.org/wiki/Santiago_Castro_(footballer,_born_2004)",
+    "https://commons.wikimedia.org/wiki/File:Santiago_Castro.jpg"
+  ],
+  "review": {
+    "status": "checked",
+    "flags": [
+      "fewer_than_3_facts",
+      "no_national_spell"
+    ],
+    "evidence": [
+      {
+        "type": "fact",
+        "text": "Santiago Castro was born on 18 September 2004.",
+        "quote": "Santiago Tomás Castro (born 18 September 2004)",
+        "rejected": true,
+        "reason": "check: only repeats the birth date"
+      },
+      {
+        "type": "fact",
+        "text": "Castro won the Coppa Italia with Bologna during the 2024–25 season.",
+        "quote": "Coppa Italia: 2024–25",
+        "rejected": true
+      },
+      {
+        "type": "fact",
+        "text": "Castro signed a five-year contract with Roma on 30 July 2026.",
+        "quote": "On 30 July 2026, Castro signed a five-year contract with Roma, until 2031."
+      },
+      {
+        "type": "event",
+        "text": "Castro made his professional debut for Vélez Sarsfield against Atlético Tucumán.",
+        "quote": "making his debut on 3 August 2021, against Atlético Tucumán.",
+        "rejected": true
+      },
+      {
+        "type": "event",
+        "text": "Castro signed with Bologna in Italy.",
+        "quote": "On 30 January 2024, Castro signed with Bologna in Italy.",
+        "rejected": true,
+        "reason": "check: transfer that repeats a team spell"
+      },
+      {
+        "type": "event",
+        "text": "Castro recorded his first goal and assist in a match against Juventus.",
+        "quote": "on 20 May, he recorded his first goal and assist in a 3–3 draw against Juventus.",
+        "rejected": true
+      },
+      {
+        "type": "event",
+        "text": "Castro started his first game for Roma against Genoa and scored the first goal.",
+        "quote": "Castro started his first game for Roma during a home match against Genoa on 17 October 2026. He scored the first goal in 50th minute with the match ending 2-0."
+      },
+      {
+        "type": "event",
+        "text": "Castro made his debut for the Argentina national team in a friendly against Burkina Faso.",
+        "quote": "Castro made his debut for Argentina national team on 3 October 2026 in a friendly against Burkina Faso."
+      }
+    ],
+    "drafted_by": "qwen3.6-35b-a3b on agent007",
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
+  },
+  "team": "Roma",
+  "squad_number": 9
+}

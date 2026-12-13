@@ -1,0 +1,130 @@
+{
+  "id": "Q118131506",
+  "name": "Nacho Ferri",
+  "sport": "soccer",
+  "reviewed": false,
+  "description": "Spanish footballer (born 2004)",
+  "birth_date": "2004-10-05",
+  "birth_place": "Montaverner",
+  "countries": [
+    "Spain"
+  ],
+  "positions": [
+    "forward"
+  ],
+  "height_cm": 192,
+  "intro": {
+    "text": "Ignacio Ferri Julià, known as Nacho Ferri, is a Spanish footballer who plays as a striker for Eredivisie club Feyenoord.",
+    "source_url": "https://en.wikipedia.org/wiki/Nacho_Ferri",
+    "licence": "CC BY-SA 4.0"
+  },
+  "teams": [],
+  "awards": [],
+  "facts": [
+    {
+      "text": "Nacho Ferri joined Eintracht Frankfurt in 2021.",
+      "source_url": "https://en.wikipedia.org/wiki/Nacho_Ferri"
+    },
+    {
+      "text": "Nacho Ferri signed a four-year contract with Westerlo on 8 July 2025.",
+      "source_url": "https://en.wikipedia.org/wiki/Nacho_Ferri"
+    }
+  ],
+  "events": [
+    {
+      "date": "2024-06-29",
+      "kind": "other",
+      "text": "Ferri joined Kortrijk on loan with an option to buy.",
+      "source_url": "https://en.wikipedia.org/wiki/Nacho_Ferri"
+    },
+    {
+      "date": "2026-06-30",
+      "kind": "other",
+      "text": "Ferri moved to Feyenoord on a four-year contract.",
+      "source_url": "https://en.wikipedia.org/wiki/Nacho_Ferri"
+    },
+    {
+      "date": "2026-09-13",
+      "kind": "milestone",
+      "text": "Ferri scored his first three goals for Feyenoord in a 0–7 away win against PEC Zwolle.",
+      "source_url": "https://en.wikipedia.org/wiki/Nacho_Ferri"
+    }
+  ],
+  "links": {
+    "wikipedia": "https://en.wikipedia.org/wiki/Nacho_Ferri"
+  },
+  "sources": [
+    "https://www.wikidata.org/wiki/Q118131506",
+    "https://en.wikipedia.org/wiki/Nacho_Ferri"
+  ],
+  "review": {
+    "status": "checked",
+    "flags": [
+      "no_photo",
+      "no_teams",
+      "fewer_than_3_facts",
+      "position_from_list",
+      "club_not_in_teams",
+      "no_national_spell"
+    ],
+    "evidence": [
+      {
+        "type": "fact",
+        "text": "Nacho Ferri was born on 5 October 2004.",
+        "quote": "Ignacio Ferri Julià (born 5 October 2004), known as Nacho Ferri",
+        "rejected": true,
+        "reason": "check: only repeats the birth date"
+      },
+      {
+        "type": "fact",
+        "text": "Nacho Ferri plays as a striker.",
+        "quote": "plays as a striker for Eredivisie club Feyenoord",
+        "rejected": true,
+        "reason": "check: present-tense club or role claim"
+      },
+      {
+        "type": "fact",
+        "text": "Nacho Ferri joined Eintracht Frankfurt in 2021.",
+        "quote": "In 2021, Ferri joined German side Eintracht Frankfurt."
+      },
+      {
+        "type": "fact",
+        "text": "Nacho Ferri signed a four-year contract with Westerlo on 8 July 2025.",
+        "quote": "On 8 July 2025, Ferri returned to Belgium and signed a four-year contract with Westerlo."
+      },
+      {
+        "type": "event",
+        "text": "Ferri joined Eintracht Frankfurt.",
+        "quote": "In 2021, Ferri joined German side Eintracht Frankfurt.",
+        "rejected": true,
+        "reason": "check: same quote as a kept fact"
+      },
+      {
+        "type": "event",
+        "text": "Ferri joined Kortrijk on loan with an option to buy.",
+        "quote": "On 29 June 2024, Ferri joined Kortrijk in Belgium on loan with an option to buy."
+      },
+      {
+        "type": "event",
+        "text": "Ferri signed a four-year contract with Westerlo.",
+        "quote": "On 8 July 2025, Ferri returned to Belgium and signed a four-year contract with Westerlo.",
+        "rejected": true,
+        "reason": "check: same quote as a kept fact"
+      },
+      {
+        "type": "event",
+        "text": "Ferri moved to Feyenoord on a four-year contract.",
+        "quote": "On 30 June 2026, Ferri moved to Dutch club Feyenoord on a four-year contract."
+      },
+      {
+        "type": "event",
+        "text": "Ferri scored his first three goals for Feyenoord in a 0–7 away win against PEC Zwolle.",
+        "quote": "On 13 September 2026, Ferri scored his first three goals for the club in 0–7 away win against PEC Zwolle."
+      }
+    ],
+    "drafted_by": "qwen3.6-35b-a3b on agent007",
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
+  },
+  "team": "Feyenoord",
+  "squad_number": 19
+}

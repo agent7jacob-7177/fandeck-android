@@ -1,0 +1,107 @@
+{
+  "id": "Q134381077",
+  "name": "Christos Alexiou",
+  "sport": "soccer",
+  "reviewed": false,
+  "description": "Greek footballer",
+  "birth_date": "2005-06-30",
+  "birth_place": "Athens",
+  "countries": [
+    "Greece"
+  ],
+  "positions": [
+    "defender"
+  ],
+  "intro": {
+    "text": "Christos Alexiou is a Greek professional footballer who plays as a centre-back for Super League club AEK Athens, on loan from Inter Milan U23.",
+    "source_url": "https://en.wikipedia.org/wiki/Christos_Alexiou",
+    "licence": "CC BY-SA 4.0"
+  },
+  "teams": [],
+  "awards": [],
+  "facts": [
+    {
+      "text": "He is the older brother of Greek footballer Kyriakos Alexiou.",
+      "source_url": "https://en.wikipedia.org/wiki/Christos_Alexiou"
+    },
+    {
+      "text": "Alexiou is a left-footed defender.",
+      "source_url": "https://en.wikipedia.org/wiki/Christos_Alexiou"
+    },
+    {
+      "text": "He joined the youth academy of Inter in 2021.",
+      "source_url": "https://en.wikipedia.org/wiki/Christos_Alexiou"
+    }
+  ],
+  "events": [
+    {
+      "date": "2022-03",
+      "kind": "other",
+      "text": "Alexiou played for the Greece national under-17 football team during 2022 UEFA European Under-17 Championship qualification.",
+      "source_url": "https://en.wikipedia.org/wiki/Christos_Alexiou"
+    }
+  ],
+  "links": {
+    "wikipedia": "https://en.wikipedia.org/wiki/Christos_Alexiou"
+  },
+  "sources": [
+    "https://www.wikidata.org/wiki/Q134381077",
+    "https://en.wikipedia.org/wiki/Christos_Alexiou"
+  ],
+  "review": {
+    "status": "checked",
+    "flags": [
+      "no_photo",
+      "no_teams",
+      "position_from_list",
+      "club_not_in_teams",
+      "no_national_spell"
+    ],
+    "evidence": [
+      {
+        "type": "fact",
+        "text": "Christos Alexiou was born on 30 June 2005 in Athens, Greece.",
+        "quote": "Alexiou was born on 30 June 2005. Born in Athens, Greece",
+        "rejected": true,
+        "reason": "check: only repeats the birth date"
+      },
+      {
+        "type": "fact",
+        "text": "He is the older brother of Greek footballer Kyriakos Alexiou.",
+        "quote": "he is the older brother of Greek footballer Kyriakos Alexiou."
+      },
+      {
+        "type": "fact",
+        "text": "Alexiou is a left-footed defender.",
+        "quote": "Alexiou plays as a defender and is left-footed."
+      },
+      {
+        "type": "fact",
+        "text": "He joined the youth academy of Inter in 2021.",
+        "quote": "In 2021, he joined the youth academy of Italian side Inter"
+      },
+      {
+        "type": "event",
+        "text": "Alexiou joined the youth academy of Inter Milan.",
+        "quote": "In 2021, he joined the youth academy of Italian side Inter",
+        "rejected": true,
+        "reason": "check: same quote as a kept fact"
+      },
+      {
+        "type": "event",
+        "text": "Alexiou played for the Greece national under-17 football team during 2022 UEFA European Under-17 Championship qualification.",
+        "quote": "During March 2022, he played for the Greece national under-17 football team for 2022 UEFA European Under-17 Championship qualification."
+      },
+      {
+        "type": "event",
+        "text": "Alexiou played for the Greece national under-19 football team for 2023 UEFA European Under-19 Championship qualification.",
+        "quote": "The same year, he played for the Greece national under-19 football team for 2023 UEFA European Under-19 Championship qualification.",
+        "rejected": true
+      }
+    ],
+    "drafted_by": "qwen3.6-35b-a3b on agent007",
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
+  },
+  "team": "AEK Athens",
+  "squad_number": 5
+}

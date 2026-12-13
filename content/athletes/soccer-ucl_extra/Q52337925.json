@@ -1,0 +1,135 @@
+{
+  "id": "Q52337925",
+  "name": "Anders Bærtelsen",
+  "sport": "soccer",
+  "reviewed": false,
+  "description": "association football player",
+  "birth_date": "2000-05-09",
+  "birth_place": "Aalborg",
+  "countries": [
+    "Denmark"
+  ],
+  "positions": [
+    "defender"
+  ],
+  "height_cm": 190,
+  "intro": {
+    "text": "Anders Bloch Bærtelsen is a Danish professional footballer who plays as a centre back for Norwegian Eliteserien club Viking.",
+    "source_url": "https://en.wikipedia.org/wiki/Anders_B%C3%A6rtelsen",
+    "licence": "CC BY-SA 4.0"
+  },
+  "photo": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/94/Anders_B%C3%A6rtelsen_21_Viking_FK_UECL_20250813_%281%29.jpg/960px-Anders_B%C3%A6rtelsen_21_Viking_FK_UECL_20250813_%281%29.jpg",
+    "page_url": "https://commons.wikimedia.org/wiki/File:Anders_B%C3%A6rtelsen_21_Viking_FK_UECL_20250813_(1).jpg",
+    "credit": "Zafer",
+    "licence": "CC BY 4.0",
+    "licence_url": "https://creativecommons.org/licenses/by/4.0"
+  },
+  "teams": [
+    {
+      "team_id": "Q267574",
+      "team_name": "Aalborg Boldspilklub",
+      "kind": "club",
+      "loan": false,
+      "stats": {}
+    }
+  ],
+  "awards": [],
+  "facts": [
+    {
+      "text": "Bærtelsen scored two goals while making 21 appearances for Viking.",
+      "source_url": "https://en.wikipedia.org/wiki/Anders_B%C3%A6rtelsen"
+    }
+  ],
+  "events": [
+    {
+      "date": "2018-04-29",
+      "kind": "debut",
+      "text": "Bærtelsen made his first team Superliga debut against FC Midtjylland.",
+      "source_url": "https://en.wikipedia.org/wiki/Anders_B%C3%A6rtelsen"
+    }
+  ],
+  "links": {
+    "wikipedia": "https://en.wikipedia.org/wiki/Anders_B%C3%A6rtelsen"
+  },
+  "sources": [
+    "https://www.wikidata.org/wiki/Q52337925",
+    "https://en.wikipedia.org/wiki/Anders_B%C3%A6rtelsen",
+    "https://commons.wikimedia.org/wiki/File:Anders_B%C3%A6rtelsen_21_Viking_FK_UECL_20250813_(1).jpg"
+  ],
+  "review": {
+    "status": "checked",
+    "flags": [
+      "no_club_stats",
+      "fewer_than_3_facts",
+      "club_not_in_teams",
+      "no_national_spell"
+    ],
+    "evidence": [
+      {
+        "type": "fact",
+        "text": "Anders Bærtelsen was born on 9 May 2000.",
+        "quote": "Anders Bloch Bærtelsen (born 9 May 2000)",
+        "rejected": true,
+        "reason": "check: only repeats the birth date"
+      },
+      {
+        "type": "fact",
+        "text": "He plays as a centre back.",
+        "quote": "plays as a centre back",
+        "rejected": true,
+        "reason": "check: present-tense club or role claim"
+      },
+      {
+        "type": "fact",
+        "text": "Bærtelsen signed a contract with AaB until June 2021 starting from the 2019/20 season.",
+        "quote": "signed a contract until June 2021 starting from the 2019/20 season",
+        "rejected": true
+      },
+      {
+        "type": "fact",
+        "text": "He moved to Vendsyssel FF on 7 August 2020, signing a four-year deal.",
+        "quote": "On 7 August 2020, Bærtelsen moved to Vendsyssel FF ... signing a four-year deal",
+        "rejected": true
+      },
+      {
+        "type": "fact",
+        "text": "Bærtelsen scored two goals while making 21 appearances for Viking.",
+        "quote": "He made 21 appearances and scored two goals"
+      },
+      {
+        "type": "event",
+        "text": "Bærtelsen made his first team Superliga debut against FC Midtjylland.",
+        "quote": "Bærtelsen made his first team superliga debut on April 29, 2018, against FC Midtjylland"
+      },
+      {
+        "type": "event",
+        "text": "Bærtelsen moved to Vendsyssel FF.",
+        "quote": "On 7 August 2020, Bærtelsen moved to Vendsyssel FF",
+        "rejected": true
+      },
+      {
+        "type": "event",
+        "text": "Bærtelsen was sold to Haugesund.",
+        "quote": "Bærtelsen was sold to Norwegian Eliteserien club Haugesund on 17 August 2021",
+        "rejected": true
+      },
+      {
+        "type": "event",
+        "text": "Bærtelsen signed for Viking.",
+        "quote": "On 12 March 2025, Bærtelsen signed for Haugesund's local rivals Viking",
+        "rejected": true
+      },
+      {
+        "type": "event",
+        "text": "Viking won the Eliteserien with Bærtelsen as a player.",
+        "quote": "Viking won the 2025 Eliteserien",
+        "rejected": true
+      }
+    ],
+    "drafted_by": "qwen3.6-35b-a3b on agent007",
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
+  },
+  "team": "Viking",
+  "squad_number": 21
+}

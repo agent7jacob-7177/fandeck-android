@@ -1,0 +1,110 @@
+{
+  "id": "Q134312023",
+  "name": "Emmanuel Ayaosi",
+  "sport": "soccer",
+  "reviewed": false,
+  "description": "Nigerian footballer",
+  "birth_date": "2004-10-28",
+  "birth_place": "Nigeria",
+  "countries": [
+    "Nigeria"
+  ],
+  "positions": [
+    "forward"
+  ],
+  "height_cm": 185,
+  "intro": {
+    "text": "Emmanuel Ayaosi is a Nigerian professional footballer who plays as a winger for Czech First League club Slavia Prague.",
+    "source_url": "https://en.wikipedia.org/wiki/Emmanuel_Ayaosi",
+    "licence": "CC BY-SA 4.0"
+  },
+  "photo": {
+    "url": "https://upload.wikimedia.org/wikipedia/commons/8/85/SK_Slavia_Praha_20261019_%2819%29_%28cropped%29.JPG",
+    "page_url": "https://commons.wikimedia.org/wiki/File:SK_Slavia_Praha_20261019_(19)_(cropped).JPG",
+    "credit": "User:Zafer",
+    "licence": "CC BY-SA 4.0",
+    "licence_url": "https://creativecommons.org/licenses/by-sa/4.0"
+  },
+  "teams": [],
+  "awards": [],
+  "facts": [],
+  "events": [
+    {
+      "date": "2023-03",
+      "kind": "other",
+      "text": "Ayaosi joined the Czech club MFK Karviná.",
+      "source_url": "https://en.wikipedia.org/wiki/Emmanuel_Ayaosi"
+    },
+    {
+      "date": "2023-11-11",
+      "kind": "debut",
+      "text": "Ayaosi made his debut for Karviná against Bohemians 1905.",
+      "source_url": "https://en.wikipedia.org/wiki/Emmanuel_Ayaosi"
+    },
+    {
+      "date": "2026-05-24",
+      "kind": "other",
+      "text": "Ayaosi signed a contract with Slavia Prague valid until 2030.",
+      "source_url": "https://en.wikipedia.org/wiki/Emmanuel_Ayaosi"
+    }
+  ],
+  "links": {
+    "wikipedia": "https://en.wikipedia.org/wiki/Emmanuel_Ayaosi"
+  },
+  "sources": [
+    "https://www.wikidata.org/wiki/Q134312023",
+    "https://en.wikipedia.org/wiki/Emmanuel_Ayaosi",
+    "https://commons.wikimedia.org/wiki/File:SK_Slavia_Praha_20261019_(19)_(cropped).JPG"
+  ],
+  "review": {
+    "status": "checked",
+    "flags": [
+      "no_teams",
+      "fewer_than_3_facts",
+      "position_from_list",
+      "club_not_in_teams",
+      "no_national_spell"
+    ],
+    "evidence": [
+      {
+        "type": "fact",
+        "text": "Emmanuel Ayaosi was born on 28 October 2004.",
+        "quote": "Emmanuel Ayaosi (born 28 October 2004)",
+        "rejected": true,
+        "reason": "check: only repeats the birth date"
+      },
+      {
+        "type": "fact",
+        "text": "Ayaosi plays as a winger.",
+        "quote": "plays as a winger",
+        "rejected": true,
+        "reason": "check: present-tense club or role claim"
+      },
+      {
+        "type": "fact",
+        "text": "Ayaosi won the Czech Cup with MFK Karviná in the 2025–26 season.",
+        "quote": "Czech Cup: 2025–26",
+        "rejected": true
+      },
+      {
+        "type": "event",
+        "text": "Ayaosi joined the Czech club MFK Karviná.",
+        "quote": "Ayaosi joined the Czech club MFK Karviná in March 2023."
+      },
+      {
+        "type": "event",
+        "text": "Ayaosi made his debut for Karviná against Bohemians 1905.",
+        "quote": "He made his debut for Karviná against Bohemians 1905 on 11 November 2023."
+      },
+      {
+        "type": "event",
+        "text": "Ayaosi signed a contract with Slavia Prague valid until 2030.",
+        "quote": "Ayaosi signed a contract with Slavia Prague on 24 May 2026, valid until 2030."
+      }
+    ],
+    "drafted_by": "qwen3.6-35b-a3b on agent007",
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
+  },
+  "team": "Slavia Prague",
+  "squad_number": 20
+}

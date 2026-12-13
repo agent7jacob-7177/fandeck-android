@@ -1,0 +1,119 @@
+{
+  "id": "Q65230266",
+  "name": "Maurits Kjærgaard",
+  "sport": "soccer",
+  "reviewed": false,
+  "description": "Danish association football player",
+  "birth_date": "2003-06-26",
+  "birth_place": "Herlev Municipality",
+  "countries": [
+    "Denmark"
+  ],
+  "positions": [
+    "midfielder"
+  ],
+  "height_cm": 192,
+  "intro": {
+    "text": "Maurits Kjærgaard is a Danish professional footballer who plays as a midfielder for Ligue 1 club Lille.",
+    "source_url": "https://en.wikipedia.org/wiki/Maurits_Kj%C3%A6rgaard",
+    "licence": "CC BY-SA 4.0"
+  },
+  "photo": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/52/Maurits_Kj%C3%A6rgaard%2C_FC_Liefering_gegen_SV_Gr%C3%B6dig_%28Testspiel_16._Juli_2019%29.jpg/960px-Maurits_Kj%C3%A6rgaard%2C_FC_Liefering_gegen_SV_Gr%C3%B6dig_%28Testspiel_16._Juli_2019%29.jpg",
+    "page_url": "https://commons.wikimedia.org/wiki/File:Maurits_Kj%C3%A6rgaard,_FC_Liefering_gegen_SV_Gr%C3%B6dig_(Testspiel_16._Juli_2019).jpg",
+    "credit": "Werner100359",
+    "licence": "CC BY-SA 4.0",
+    "licence_url": "https://creativecommons.org/licenses/by-sa/4.0"
+  },
+  "teams": [
+    {
+      "team_id": "Q635654",
+      "team_name": "Lyngby Boldklub",
+      "kind": "club",
+      "loan": false,
+      "stats": {}
+    }
+  ],
+  "awards": [],
+  "facts": [],
+  "events": [
+    {
+      "date": "2021-02",
+      "kind": "debut",
+      "text": "Kjærgaard made his debut for Red Bull Salzburg.",
+      "source_url": "https://en.wikipedia.org/wiki/Maurits_Kj%C3%A6rgaard"
+    },
+    {
+      "date": "2026-09-01",
+      "kind": "other",
+      "text": "Kjærgaard signed a five-year contract with Lille.",
+      "source_url": "https://en.wikipedia.org/wiki/Maurits_Kj%C3%A6rgaard"
+    }
+  ],
+  "links": {
+    "wikipedia": "https://en.wikipedia.org/wiki/Maurits_Kj%C3%A6rgaard",
+    "instagram": "mauritskjaergaard"
+  },
+  "sources": [
+    "https://www.wikidata.org/wiki/Q65230266",
+    "https://en.wikipedia.org/wiki/Maurits_Kj%C3%A6rgaard",
+    "https://commons.wikimedia.org/wiki/File:Maurits_Kj%C3%A6rgaard,_FC_Liefering_gegen_SV_Gr%C3%B6dig_(Testspiel_16._Juli_2019).jpg"
+  ],
+  "review": {
+    "status": "checked",
+    "flags": [
+      "no_club_stats",
+      "fewer_than_3_facts",
+      "club_not_in_teams",
+      "no_national_spell"
+    ],
+    "evidence": [
+      {
+        "type": "fact",
+        "text": "Maurits Kjærgaard is a Danish professional footballer born on 26 June 2003.",
+        "quote": "Maurits Kjærgaard (born 26 June 2003) is a Danish professional footballer",
+        "rejected": true,
+        "reason": "check: only repeats the birth date"
+      },
+      {
+        "type": "fact",
+        "text": "He plays as a midfielder for the Ligue 1 club Lille.",
+        "quote": "plays as a midfielder for Ligue 1 club Lille",
+        "rejected": true,
+        "reason": "check: present-tense club or role claim"
+      },
+      {
+        "type": "fact",
+        "text": "Kjærgaard won the Austrian Bundesliga titles in the 2020–21, 2021–22, and 2022–23 seasons with Red Bull Salzburg.",
+        "quote": "Austrian Bundesliga: 2020–21, 2021–22, 2022–23",
+        "rejected": true
+      },
+      {
+        "type": "fact",
+        "text": "He won the Austrian Cup with Red Bull Salzburg in the 2020–21 and 2021–22 seasons.",
+        "quote": "Austrian Cup: 2020–21, 2021–22",
+        "rejected": true
+      },
+      {
+        "type": "event",
+        "text": "Kjærgaard made his debut for Red Bull Salzburg.",
+        "quote": "In February 2021, Kjærgaard made his debut for Red Bull Salzburg."
+      },
+      {
+        "type": "event",
+        "text": "He scored his first Champions League goal, becoming the youngest Danish player to score in the competition at age 18 years and 255 days.",
+        "quote": "On 8 March 2022, he scored his first Champions League goal... Hence, he became the youngest Danish player to score in the competition, aged 18 years and 255 days.",
+        "rejected": true
+      },
+      {
+        "type": "event",
+        "text": "Kjærgaard signed a five-year contract with Lille.",
+        "quote": "On 1 September 2026, Kjærgaard signed a five-year contract with Ligue 1 club Lille."
+      }
+    ],
+    "drafted_by": "qwen3.6-35b-a3b on agent007",
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
+  },
+  "team": "Lille",
+  "squad_number": 14
+}

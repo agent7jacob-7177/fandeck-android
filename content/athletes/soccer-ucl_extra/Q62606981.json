@@ -1,0 +1,142 @@
+{
+  "id": "Q62606981",
+  "name": "Sondre Bjørshol",
+  "sport": "soccer",
+  "reviewed": false,
+  "description": "Norwegian footballer",
+  "birth_date": "1994-04-30",
+  "birth_place": "Stavanger",
+  "countries": [
+    "Norway"
+  ],
+  "positions": [
+    "defender"
+  ],
+  "height_cm": 184,
+  "intro": {
+    "text": "Sondre Flem Bjørshol is a Norwegian footballer who plays as a right-back for Viking.",
+    "source_url": "https://en.wikipedia.org/wiki/Sondre_Bj%C3%B8rshol",
+    "licence": "CC BY-SA 4.0"
+  },
+  "photo": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/71/Sondre_Bj%C3%B8rshol_18_Viking_FK_UECL_20250813_%281%29.jpg/960px-Sondre_Bj%C3%B8rshol_18_Viking_FK_UECL_20250813_%281%29.jpg",
+    "page_url": "https://commons.wikimedia.org/wiki/File:Sondre_Bj%C3%B8rshol_18_Viking_FK_UECL_20250813_(1).jpg",
+    "credit": "Zafer",
+    "licence": "CC BY 4.0",
+    "licence_url": "https://creativecommons.org/licenses/by/4.0"
+  },
+  "teams": [
+    {
+      "team_id": "Q211177",
+      "team_name": "Viking FK",
+      "kind": "club",
+      "loan": false,
+      "stats": {}
+    }
+  ],
+  "awards": [],
+  "facts": [
+    {
+      "text": "Bjørshol signed for Åsane on 26 July 2016.",
+      "source_url": "https://en.wikipedia.org/wiki/Sondre_Bj%C3%B8rshol"
+    },
+    {
+      "text": "Bjørshol scored two goals during Viking's 2025 Eliteserien championship season.",
+      "source_url": "https://en.wikipedia.org/wiki/Sondre_Bj%C3%B8rshol"
+    }
+  ],
+  "events": [
+    {
+      "date": "2018-08-16",
+      "kind": "other",
+      "text": "Bjørshol signed a two-and-a-half-year contract with Viking.",
+      "source_url": "https://en.wikipedia.org/wiki/Sondre_Bj%C3%B8rshol"
+    },
+    {
+      "date": "2018",
+      "kind": "record",
+      "text": "He won the Norwegian First Division title.",
+      "source_url": "https://en.wikipedia.org/wiki/Sondre_Bj%C3%B8rshol"
+    }
+  ],
+  "links": {
+    "wikipedia": "https://en.wikipedia.org/wiki/Sondre_Bj%C3%B8rshol"
+  },
+  "sources": [
+    "https://www.wikidata.org/wiki/Q62606981",
+    "https://en.wikipedia.org/wiki/Sondre_Bj%C3%B8rshol",
+    "https://commons.wikimedia.org/wiki/File:Sondre_Bj%C3%B8rshol_18_Viking_FK_UECL_20250813_(1).jpg"
+  ],
+  "review": {
+    "status": "checked",
+    "flags": [
+      "no_club_stats",
+      "fewer_than_3_facts",
+      "no_national_spell"
+    ],
+    "evidence": [
+      {
+        "type": "fact",
+        "text": "Sondre Bjørshol was born on 30 April 1994.",
+        "quote": "Sondre Flem Bjørshol (born 30 April 1994)",
+        "rejected": true,
+        "reason": "check: only repeats the birth date"
+      },
+      {
+        "type": "fact",
+        "text": "He played for the local club Vidar before moving to professional football.",
+        "quote": "played for local club Vidar",
+        "rejected": true
+      },
+      {
+        "type": "fact",
+        "text": "Bjørshol signed for Åsane on 26 July 2016.",
+        "quote": "On 26 July 2016, he signed for Norwegian First Division club Åsane."
+      },
+      {
+        "type": "fact",
+        "text": "He won the Norwegian First Division title with Viking in 2018.",
+        "quote": "Norwegian First Division: 2018",
+        "rejected": true
+      },
+      {
+        "type": "fact",
+        "text": "Bjørshol scored two goals during Viking's 2025 Eliteserien championship season.",
+        "quote": "Bjørshol made 17 appearances and scored two goals as Viking won the 2025 Eliteserien."
+      },
+      {
+        "type": "event",
+        "text": "Bjørshol won the Dana Cup while playing for Vidar.",
+        "quote": "where he won the Dana Cup in 2010.",
+        "rejected": true
+      },
+      {
+        "type": "event",
+        "text": "He signed for the Norwegian First Division club Åsane.",
+        "quote": "On 26 July 2016, he signed for Norwegian First Division club Åsane.",
+        "rejected": true,
+        "reason": "check: same quote as a kept fact"
+      },
+      {
+        "type": "event",
+        "text": "Bjørshol signed a two-and-a-half-year contract with Viking.",
+        "quote": "On 16 August 2018, Bjørshol returned to Stavanger, signing a two-and-a-half-year contract with Viking."
+      },
+      {
+        "type": "event",
+        "text": "He won the Norwegian First Division title.",
+        "quote": "Norwegian First Division: 2018"
+      },
+      {
+        "type": "event",
+        "text": "He won the Eliteserien title with Viking.",
+        "quote": "Viking won the 2025 Eliteserien.",
+        "rejected": true
+      }
+    ],
+    "drafted_by": "qwen3.6-35b-a3b on agent007",
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
+  },
+  "team": "Viking",
+  "squad_number": 18
+}

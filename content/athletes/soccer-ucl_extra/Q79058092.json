@@ -1,0 +1,155 @@
+{
+  "id": "Q79058092",
+  "name": "Lucas Da Cunha",
+  "sport": "soccer",
+  "reviewed": false,
+  "description": "French-Portuguese association football player",
+  "birth_date": "2001-06-09",
+  "birth_place": "Roanne",
+  "countries": [
+    "France"
+  ],
+  "positions": [
+    "midfielder"
+  ],
+  "height_cm": 174,
+  "intro": {
+    "text": "Lucas Da Cunha is a French professional footballer who plays as a central midfielder for Serie A club Como, which he captains, and the France national team.",
+    "source_url": "https://en.wikipedia.org/wiki/Lucas_Da_Cunha",
+    "licence": "CC BY-SA 4.0"
+  },
+  "teams": [
+    {
+      "team_id": "Q19509",
+      "team_name": "Stade Rennais F.C.",
+      "kind": "club",
+      "start": "2019-07-01",
+      "end": "2020-09-30",
+      "loan": false,
+      "stats": {}
+    },
+    {
+      "team_id": "Q185163",
+      "team_name": "OGC Nice",
+      "kind": "club",
+      "start": "2020-09-30",
+      "loan": false,
+      "stats": {}
+    },
+    {
+      "team_id": "Q309456",
+      "team_name": "FC Lausanne-Sport",
+      "kind": "club",
+      "start": "2020-10-01",
+      "end": "2021-06-30",
+      "loan": true,
+      "stats": {}
+    }
+  ],
+  "awards": [],
+  "facts": [
+    {
+      "text": "He joined Nice in 2020 and spent most of his time there on loan at Lausanne-Sport and Clermont.",
+      "source_url": "https://en.wikipedia.org/wiki/Lucas_Da_Cunha"
+    },
+    {
+      "text": "Da Cunha became captain of Como in 2025.",
+      "source_url": "https://en.wikipedia.org/wiki/Lucas_Da_Cunha"
+    }
+  ],
+  "events": [
+    {
+      "date": "2019-06-02",
+      "kind": "milestone",
+      "text": "Da Cunha scored a hat-trick in the final of the Championnat National U19.",
+      "source_url": "https://en.wikipedia.org/wiki/Lucas_Da_Cunha"
+    },
+    {
+      "date": "2019-11-28",
+      "kind": "debut",
+      "text": "Da Cunha made his first-team debut for Rennes in a UEFA Europa League match against Celtic.",
+      "source_url": "https://en.wikipedia.org/wiki/Lucas_Da_Cunha"
+    },
+    {
+      "date": "2023-01-16",
+      "kind": "other",
+      "text": "Da Cunha joined Serie B club Como.",
+      "source_url": "https://en.wikipedia.org/wiki/Lucas_Da_Cunha"
+    }
+  ],
+  "links": {
+    "wikipedia": "https://en.wikipedia.org/wiki/Lucas_Da_Cunha",
+    "instagram": "l.dacunha09"
+  },
+  "sources": [
+    "https://www.wikidata.org/wiki/Q79058092",
+    "https://en.wikipedia.org/wiki/Lucas_Da_Cunha"
+  ],
+  "review": {
+    "status": "checked",
+    "flags": [
+      "no_photo",
+      "no_club_stats",
+      "fewer_than_3_facts",
+      "record_claim",
+      "club_not_in_teams",
+      "no_national_spell"
+    ],
+    "evidence": [
+      {
+        "type": "fact",
+        "text": "Lucas Da Cunha was born on 9 June 2001 in Roanne, Loire.",
+        "quote": "Da Cunha was born on 9 June 2001 in Roanne, Loire.",
+        "rejected": true,
+        "reason": "check: only repeats the birth date"
+      },
+      {
+        "type": "fact",
+        "text": "He joined Nice in 2020 and spent most of his time there on loan at Lausanne-Sport and Clermont.",
+        "quote": "He joined Nice in 2020 and spent most of his time there on loan at Lausanne-Sport and Clermont."
+      },
+      {
+        "type": "fact",
+        "text": "Cesc Fàbregas converted Da Cunha from a winger into a central midfielder at Como.",
+        "quote": "Cesc Fàbregas converted him from a winger into a central midfielder.",
+        "rejected": true
+      },
+      {
+        "type": "fact",
+        "text": "Da Cunha became captain of Como in 2025.",
+        "quote": "He helped Como win promotion to Serie A in 2024 and became captain in 2025."
+      },
+      {
+        "type": "event",
+        "text": "Da Cunha signed his first professional contract with Rennes.",
+        "quote": "He signed his first professional contract with the club in December 2017.",
+        "rejected": true
+      },
+      {
+        "type": "event",
+        "text": "Da Cunha scored a hat-trick in the final of the Championnat National U19.",
+        "quote": "On 2 June 2019, Da Cunha scored a hat-trick in the final of the Championnat National U19."
+      },
+      {
+        "type": "event",
+        "text": "Da Cunha made his first-team debut for Rennes in a UEFA Europa League match against Celtic.",
+        "quote": "Da Cunha made his first-team debut on 28 November 2019. He replaced Rafik Guitane in the 65th minute of a 3–1 UEFA Europa League defeat away to Celtic."
+      },
+      {
+        "type": "event",
+        "text": "Da Cunha joined Serie B club Como.",
+        "quote": "On 16 January 2023, Da Cunha joined Serie B club Como for a reported fee of €500,000."
+      },
+      {
+        "type": "event",
+        "text": "Da Cunha made his senior debut for the France national team against Belgium.",
+        "quote": "Da Cunha made his debut on 28 September 2026 in a 1–0 win away to Belgium.",
+        "rejected": true
+      }
+    ],
+    "drafted_by": "qwen3.6-35b-a3b on agent007",
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
+  },
+  "team": "Como",
+  "squad_number": 7
+}

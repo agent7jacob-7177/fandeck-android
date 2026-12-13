@@ -1,0 +1,94 @@
+{
+  "id": "Q140198007",
+  "name": "Aden McCarthy",
+  "sport": "soccer",
+  "reviewed": false,
+  "description": "South African footballer",
+  "birth_date": "2003-12-04",
+  "birth_place": "South Africa",
+  "countries": [
+    "South Africa"
+  ],
+  "positions": [
+    "defender"
+  ],
+  "intro": {
+    "text": "Aden McCarthy is a South African professional soccer player who plays as a centre-back for Azerbaijan Premier League club Sabah FK and the South Africa national team.",
+    "source_url": "https://en.wikipedia.org/wiki/Aden_McCarthy",
+    "licence": "CC BY-SA 4.0"
+  },
+  "photo": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/77/Aden_McCarthy_in_October_2026%2C_as_a_player_of_Sabah_04.jpg/960px-Aden_McCarthy_in_October_2026%2C_as_a_player_of_Sabah_04.jpg",
+    "page_url": "https://commons.wikimedia.org/wiki/File:Aden_McCarthy_in_October_2026,_as_a_player_of_Sabah_04.jpg",
+    "credit": "Aykhan Zayedzadeh",
+    "licence": "CC BY-SA 4.0",
+    "licence_url": "https://creativecommons.org/licenses/by-sa/4.0"
+  },
+  "teams": [],
+  "awards": [],
+  "facts": [
+    {
+      "text": "He is the son of South Africa international Fabian McCarthy.",
+      "source_url": "https://en.wikipedia.org/wiki/Aden_McCarthy"
+    },
+    {
+      "text": "McCarthy signed a three-year contract with Sabah FK on 9 June 2026.",
+      "source_url": "https://en.wikipedia.org/wiki/Aden_McCarthy"
+    }
+  ],
+  "events": [],
+  "links": {
+    "wikipedia": "https://en.wikipedia.org/wiki/Aden_McCarthy"
+  },
+  "sources": [
+    "https://www.wikidata.org/wiki/Q140198007",
+    "https://en.wikipedia.org/wiki/Aden_McCarthy",
+    "https://commons.wikimedia.org/wiki/File:Aden_McCarthy_in_October_2026,_as_a_player_of_Sabah_04.jpg"
+  ],
+  "review": {
+    "status": "checked",
+    "flags": [
+      "no_teams",
+      "fewer_than_3_facts",
+      "position_from_list",
+      "club_not_in_teams",
+      "no_national_spell"
+    ],
+    "evidence": [
+      {
+        "type": "fact",
+        "text": "Aden McCarthy was born on 4 December 2003.",
+        "quote": "Aden McCarthy (born 4 December 2003)",
+        "rejected": true,
+        "reason": "check: only repeats the birth date"
+      },
+      {
+        "type": "fact",
+        "text": "He is the son of South Africa international Fabian McCarthy.",
+        "quote": "he is the son of South Africa international Fabian McCarthy"
+      },
+      {
+        "type": "fact",
+        "text": "McCarthy made twenty-four league appearances and scored one goal for Kaizer Chiefs.",
+        "quote": "he made twenty-four league appearances and scored one goal",
+        "rejected": true
+      },
+      {
+        "type": "fact",
+        "text": "McCarthy signed a three-year contract with Sabah FK on 9 June 2026.",
+        "quote": "On 9 June 2026, McCarthy signed a three-year contract with Azerbaijani club Sabah FK"
+      },
+      {
+        "type": "event",
+        "text": "Aden McCarthy signed a three-year contract with Sabah FK.",
+        "quote": "On 9 June 2026, McCarthy signed a three-year contract with Azerbaijani club Sabah FK",
+        "rejected": true,
+        "reason": "check: same quote as a kept fact"
+      }
+    ],
+    "drafted_by": "qwen3.6-35b-a3b on agent007",
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
+  },
+  "team": "Sabah",
+  "squad_number": 4
+}

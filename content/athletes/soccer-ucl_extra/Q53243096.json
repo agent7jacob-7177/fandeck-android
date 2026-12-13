@@ -1,0 +1,131 @@
+{
+  "id": "Q53243096",
+  "name": "Robert Ljubicic",
+  "sport": "soccer",
+  "reviewed": false,
+  "description": "association football player",
+  "birth_date": "1999-07-14",
+  "birth_place": "Vienna",
+  "countries": [
+    "Croatia"
+  ],
+  "positions": [
+    "midfielder"
+  ],
+  "height_cm": 178,
+  "intro": {
+    "text": "Robert Ljubičić is a professional footballer who plays as a midfielder for Austrian Bundesliga club LASK, on loan from Greek Super League side AEK Athens. Born in Austria, he represents Croatia internationally.",
+    "source_url": "https://en.wikipedia.org/wiki/Robert_Ljubi%C4%8Di%C4%87",
+    "licence": "CC BY-SA 4.0"
+  },
+  "photo": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/19/Robert_Ljubi%C4%8Di%C4%87%2C_SC_Wiener_Neustadt_vs._SKN_St._P%C3%B6lten_2018-05-31.jpg/960px-Robert_Ljubi%C4%8Di%C4%87%2C_SC_Wiener_Neustadt_vs._SKN_St._P%C3%B6lten_2018-05-31.jpg",
+    "page_url": "https://commons.wikimedia.org/wiki/File:Robert_Ljubi%C4%8Di%C4%87,_SC_Wiener_Neustadt_vs._SKN_St._P%C3%B6lten_2018-05-31.jpg",
+    "credit": "Steindy (talk) 13:26, 5 June 2018 (UTC)",
+    "licence": "CC BY-SA 4.0",
+    "licence_url": "https://creativecommons.org/licenses/by-sa/4.0"
+  },
+  "teams": [
+    {
+      "team_id": "Q201584",
+      "team_name": "AEK Athens F.C.",
+      "kind": "club",
+      "start": "2024-01-31",
+      "end": "2026",
+      "loan": false,
+      "stats": {}
+    },
+    {
+      "team_id": "Q427491",
+      "team_name": "SKN St. Pölten",
+      "kind": "club",
+      "loan": false,
+      "stats": {}
+    }
+  ],
+  "awards": [],
+  "facts": [
+    {
+      "text": "He joined AEK Athens for a fee of €4 million, becoming the club's second most expensive acquisition.",
+      "source_url": "https://en.wikipedia.org/wiki/Robert_Ljubi%C4%8Di%C4%87"
+    },
+    {
+      "text": "He scored his first Champions League goal on 11 October 2022 against Red Bull Salzburg.",
+      "source_url": "https://en.wikipedia.org/wiki/Robert_Ljubi%C4%8Di%C4%87"
+    }
+  ],
+  "events": [],
+  "links": {
+    "wikipedia": "https://en.wikipedia.org/wiki/Robert_Ljubi%C4%8Di%C4%87"
+  },
+  "sources": [
+    "https://www.wikidata.org/wiki/Q53243096",
+    "https://en.wikipedia.org/wiki/Robert_Ljubi%C4%8Di%C4%87",
+    "https://commons.wikimedia.org/wiki/File:Robert_Ljubi%C4%8Di%C4%87,_SC_Wiener_Neustadt_vs._SKN_St._P%C3%B6lten_2018-05-31.jpg"
+  ],
+  "review": {
+    "status": "checked",
+    "flags": [
+      "no_club_stats",
+      "fewer_than_3_facts",
+      "record_claim",
+      "club_not_in_teams",
+      "no_national_spell"
+    ],
+    "evidence": [
+      {
+        "type": "fact",
+        "text": "Robert Ljubičić was born on 14 July 1999.",
+        "quote": "Robert Ljubičić (born 14 July 1999)",
+        "rejected": true,
+        "reason": "check: only repeats the birth date"
+      },
+      {
+        "type": "fact",
+        "text": "He joined AEK Athens for a fee of €4 million, becoming the club's second most expensive acquisition.",
+        "quote": "Ljubičić joined Super League Greece side AEK Athens for a fee of €4 million, becoming the club's second most expensive acquisition"
+      },
+      {
+        "type": "fact",
+        "text": "He won the Croatian Super Cup with Dinamo Zagreb in 2022 and 2023.",
+        "quote": "Croatian Super Cup: 2022, 2023",
+        "rejected": true
+      },
+      {
+        "type": "fact",
+        "text": "He scored his first Champions League goal on 11 October 2022 against Red Bull Salzburg.",
+        "quote": "On 11 October 2022, he scored his first Champions League goal in a 1–1 draw against Red Bull Salzburg."
+      },
+      {
+        "type": "event",
+        "text": "Ljubičić made his debut for Rapid Wien in the UEFA Champions League second qualifying round against Sparta Prague.",
+        "quote": "He made his debut at Rapid in the second qualifying round of the UEFA Champions League against Sparta Prague on 20 July",
+        "rejected": true
+      },
+      {
+        "type": "event",
+        "text": "Ljubičić scored his first Champions League goal in a match against Red Bull Salzburg.",
+        "quote": "On 11 October 2022, he scored his first Champions League goal in a 1–1 draw against Red Bull Salzburg.",
+        "rejected": true,
+        "reason": "check: same quote as a kept fact"
+      },
+      {
+        "type": "event",
+        "text": "Ljubičić joined AEK Athens for a fee of €4 million.",
+        "quote": "On 31 January 2024, Ljubičić joined Super League Greece side AEK Athens for a fee of €4 million",
+        "rejected": true,
+        "reason": "check: transfer that repeats a team spell"
+      },
+      {
+        "type": "event",
+        "text": "Ljubičić scored his first goal for LASK in a Champions League qualifying match against Celtic.",
+        "quote": "on 25 August, he scored his first goal for the club in a 5–1 victory over Celtic after extra time in the Champions League qualifying play-off round",
+        "rejected": true
+      }
+    ],
+    "drafted_by": "qwen3.6-35b-a3b on agent007",
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
+  },
+  "team": "LASK",
+  "squad_number": 10
+}

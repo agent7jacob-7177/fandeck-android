@@ -1,0 +1,174 @@
+{
+  "id": "Q52161606",
+  "name": "Joshua Kitolano",
+  "sport": "soccer",
+  "reviewed": false,
+  "description": "Norwegian association football player",
+  "birth_date": "2001-08-03",
+  "birth_place": "Malawi",
+  "countries": [
+    "Norway"
+  ],
+  "positions": [
+    "midfielder"
+  ],
+  "height_cm": 168,
+  "intro": {
+    "text": "Joshua Gaston Kitolano is a Norwegian professional footballer who plays as midfielder for the Eliteserien club Bodø/Glimt.",
+    "source_url": "https://en.wikipedia.org/wiki/Joshua_Kitolano",
+    "licence": "CC BY-SA 4.0"
+  },
+  "photo": {
+    "url": "https://upload.wikimedia.org/wikipedia/commons/9/93/GAE_-_Sparta_Rotterdam_-_53278200750_%28cropped%29.jpg",
+    "page_url": "https://commons.wikimedia.org/wiki/File:GAE_-_Sparta_Rotterdam_-_53278200750_(cropped).jpg",
+    "credit": "Carlo Bruil Fotografie",
+    "licence": "CC BY 2.0",
+    "licence_url": "https://creativecommons.org/licenses/by/2.0"
+  },
+  "teams": [
+    {
+      "team_id": "Q3873500",
+      "team_name": "Norway national under-16 association football team",
+      "kind": "youth",
+      "start": "2016",
+      "end": "2017",
+      "loan": false,
+      "stats": {
+        "appearances": 14,
+        "goals": 2
+      }
+    },
+    {
+      "team_id": "Q3590274",
+      "team_name": "Norway national under-17 association football team",
+      "kind": "youth",
+      "start": "2017",
+      "end": "2018",
+      "loan": false,
+      "stats": {
+        "appearances": 16,
+        "goals": 2
+      }
+    },
+    {
+      "team_id": "Q215302",
+      "team_name": "Odds BK",
+      "kind": "club",
+      "start": "2018",
+      "loan": false,
+      "stats": {
+        "appearances": 35,
+        "goals": 1
+      }
+    },
+    {
+      "team_id": "Q3873528",
+      "team_name": "Norway national under-19 association football team",
+      "kind": "youth",
+      "start": "2019",
+      "loan": false,
+      "stats": {
+        "appearances": 8,
+        "goals": 0
+      }
+    },
+    {
+      "team_id": "Q3873512",
+      "team_name": "Norway national under-18 association football team",
+      "kind": "youth",
+      "start": "2019",
+      "loan": false,
+      "stats": {
+        "appearances": 5,
+        "goals": 0
+      }
+    }
+  ],
+  "awards": [],
+  "facts": [
+    {
+      "text": "Kitolano signed a four-year contract with Dutch club Sparta Rotterdam effective at the end of July 2022.",
+      "source_url": "https://en.wikipedia.org/wiki/Joshua_Kitolano"
+    },
+    {
+      "text": "Kitolano signed with Bodø/Glimt on 25 May 2026, returning to Norway.",
+      "source_url": "https://en.wikipedia.org/wiki/Joshua_Kitolano"
+    }
+  ],
+  "events": [
+    {
+      "date": "2022-06-21",
+      "kind": "other",
+      "text": "Kitolano signed a contract with Sparta Rotterdam.",
+      "source_url": "https://en.wikipedia.org/wiki/Joshua_Kitolano"
+    },
+    {
+      "date": "2026-05-25",
+      "kind": "other",
+      "text": "Kitolano signed with Bodø/Glimt.",
+      "source_url": "https://en.wikipedia.org/wiki/Joshua_Kitolano"
+    }
+  ],
+  "links": {
+    "wikipedia": "https://en.wikipedia.org/wiki/Joshua_Kitolano"
+  },
+  "sources": [
+    "https://www.wikidata.org/wiki/Q52161606",
+    "https://en.wikipedia.org/wiki/Joshua_Kitolano",
+    "https://commons.wikimedia.org/wiki/File:GAE_-_Sparta_Rotterdam_-_53278200750_(cropped).jpg"
+  ],
+  "review": {
+    "status": "checked",
+    "flags": [
+      "fewer_than_3_facts",
+      "club_not_in_teams",
+      "no_national_spell"
+    ],
+    "evidence": [
+      {
+        "type": "fact",
+        "text": "Joshua Kitolano was born on 3 August 2001.",
+        "quote": "Joshua Gaston Kitolano (born 3 August 2001)",
+        "rejected": true,
+        "reason": "check: only repeats the birth date"
+      },
+      {
+        "type": "fact",
+        "text": "Kitolano was born in DR Congo and moved to Norway in October 2005.",
+        "quote": "Kitolano was born in DR Congo. He has seven siblings and came to Norway from DR Congo in October 2005.",
+        "rejected": true,
+        "reason": "check: only repeats the birth date"
+      },
+      {
+        "type": "fact",
+        "text": "Kitolano signed a four-year contract with Dutch club Sparta Rotterdam effective at the end of July 2022.",
+        "quote": "On 21 June 2022, Kitolano signed a four-year contract with Dutch club Sparta Rotterdam that came into effect at the end of July 2022."
+      },
+      {
+        "type": "fact",
+        "text": "Kitolano signed with Bodø/Glimt on 25 May 2026, returning to Norway.",
+        "quote": "On 25 May 2026, Kitolano signed with Bodø/Glimt, returning to Norway."
+      },
+      {
+        "type": "event",
+        "text": "Kitolano signed a contract with Sparta Rotterdam.",
+        "quote": "On 21 June 2022, Kitolano signed a four-year contract with Dutch club Sparta Rotterdam"
+      },
+      {
+        "type": "event",
+        "text": "Kitolano's contract with Sparta Rotterdam came into effect.",
+        "quote": "that came into effect at the end of July 2022.",
+        "rejected": true
+      },
+      {
+        "type": "event",
+        "text": "Kitolano signed with Bodø/Glimt.",
+        "quote": "On 25 May 2026, Kitolano signed with Bodø/Glimt"
+      }
+    ],
+    "drafted_by": "qwen3.6-35b-a3b on agent007",
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
+  },
+  "team": "Bodø/Glimt",
+  "squad_number": 16
+}

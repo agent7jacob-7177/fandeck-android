@@ -1,0 +1,130 @@
+{
+  "id": "Q126290460",
+  "name": "Alessandro Di Nunzio",
+  "sport": "soccer",
+  "reviewed": false,
+  "description": "Italian footballer",
+  "birth_date": "2007-04-21",
+  "birth_place": "Rome",
+  "countries": [
+    "Italy"
+  ],
+  "positions": [
+    "midfielder"
+  ],
+  "intro": {
+    "text": "Alessandro Di Nunzio is an Italian professional footballer who plays as a midfielder for Serie A club Roma.",
+    "source_url": "https://en.wikipedia.org/wiki/Alessandro_Di_Nunzio",
+    "licence": "CC BY-SA 4.0"
+  },
+  "teams": [],
+  "awards": [],
+  "facts": [
+    {
+      "text": "He joined the youth academy of Roma in 2014.",
+      "source_url": "https://en.wikipedia.org/wiki/Alessandro_Di_Nunzio"
+    },
+    {
+      "text": "Di Nunzio signed his first professional contract with Roma on 19 September 2023.",
+      "source_url": "https://en.wikipedia.org/wiki/Alessandro_Di_Nunzio"
+    },
+    {
+      "text": "He helped Roma win the U-16 National Championship in the 2022–23 season.",
+      "source_url": "https://en.wikipedia.org/wiki/Alessandro_Di_Nunzio"
+    },
+    {
+      "text": "Di Nunzio was part of the Italy U17 squad that won the 2024 European Championship.",
+      "source_url": "https://en.wikipedia.org/wiki/Alessandro_Di_Nunzio"
+    }
+  ],
+  "events": [
+    {
+      "date": "2025",
+      "kind": "other",
+      "text": "Di Nunzio was selected to play the FIFA U-20 World Cup with Italy.",
+      "source_url": "https://en.wikipedia.org/wiki/Alessandro_Di_Nunzio"
+    }
+  ],
+  "links": {
+    "wikipedia": "https://en.wikipedia.org/wiki/Alessandro_Di_Nunzio"
+  },
+  "sources": [
+    "https://www.wikidata.org/wiki/Q126290460",
+    "https://en.wikipedia.org/wiki/Alessandro_Di_Nunzio"
+  ],
+  "review": {
+    "status": "checked",
+    "flags": [
+      "no_photo",
+      "no_teams",
+      "position_from_list",
+      "club_not_in_teams",
+      "no_national_spell"
+    ],
+    "evidence": [
+      {
+        "type": "fact",
+        "text": "Alessandro Di Nunzio was born on 21 April 2007.",
+        "quote": "Alessandro Di Nunzio (born 21 April 2007)",
+        "rejected": true,
+        "reason": "check: only repeats the birth date"
+      },
+      {
+        "type": "fact",
+        "text": "He joined the youth academy of Roma in 2014.",
+        "quote": "joining the youth academy of Serie A club Roma in 2014"
+      },
+      {
+        "type": "fact",
+        "text": "Di Nunzio signed his first professional contract with Roma on 19 September 2023.",
+        "quote": "On 19 September 2023, Di Nunzio signed his first professional contract with Roma."
+      },
+      {
+        "type": "fact",
+        "text": "He helped Roma win the U-16 National Championship in the 2022–23 season.",
+        "quote": "In the 2022–23 season, he helped Roma won the U-16 National Championship."
+      },
+      {
+        "type": "fact",
+        "text": "Di Nunzio was part of the Italy U17 squad that won the 2024 European Championship.",
+        "quote": "Di Nunzio was part of Italy U17's squad that won the 2024 European Championship."
+      },
+      {
+        "type": "event",
+        "text": "Di Nunzio joined the youth academy of Roma.",
+        "quote": "joining the youth academy of Serie A club Roma in 2014",
+        "rejected": true,
+        "reason": "check: same quote as a kept fact"
+      },
+      {
+        "type": "event",
+        "text": "Di Nunzio helped Roma win the U-16 National Championship.",
+        "quote": "In the 2022–23 season, he helped Roma won the U-16 National Championship.",
+        "rejected": true
+      },
+      {
+        "type": "event",
+        "text": "Di Nunzio signed his first professional contract with Roma.",
+        "quote": "On 19 September 2023, Di Nunzio signed his first professional contract with Roma.",
+        "rejected": true,
+        "reason": "check: same quote as a kept fact"
+      },
+      {
+        "type": "event",
+        "text": "Di Nunzio won the European Championship with Italy U17.",
+        "quote": "Di Nunzio was part of Italy U17's squad that won the 2024 European Championship.",
+        "rejected": true,
+        "reason": "check: same quote as a kept fact"
+      },
+      {
+        "type": "event",
+        "text": "Di Nunzio was selected to play the FIFA U-20 World Cup with Italy.",
+        "quote": "In 2025, Di Nunzio was selected to play the FIFA U-20 World Cup with Italy."
+      }
+    ],
+    "drafted_by": "qwen3.6-35b-a3b on agent007",
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
+  },
+  "team": "Roma",
+  "squad_number": 63
+}
