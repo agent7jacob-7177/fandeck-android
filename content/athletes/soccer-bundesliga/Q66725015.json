@@ -1,0 +1,145 @@
+{
+  "id": "Q66725015",
+  "name": "Yannik Engelhardt",
+  "sport": "soccer",
+  "reviewed": false,
+  "description": "German association football player",
+  "birth_date": "2001-02-07",
+  "birth_place": "Göttingen",
+  "countries": [
+    "Germany"
+  ],
+  "positions": [
+    "defensive midfielder"
+  ],
+  "height_cm": 184,
+  "intro": {
+    "text": "Yannik Engelhardt is a German professional footballer who plays as a midfielder for Bundesliga club SC Freiburg and the Germany national team.",
+    "source_url": "https://en.wikipedia.org/wiki/Yannik_Engelhardt",
+    "licence": "CC BY-SA 4.0"
+  },
+  "teams": [
+    {
+      "team_id": "Q4107588",
+      "team_name": "SV Werder Bremen II",
+      "kind": "club",
+      "loan": false,
+      "stats": {}
+    },
+    {
+      "team_id": "Q2016992",
+      "team_name": "Germany national under-18 football team",
+      "kind": "youth",
+      "loan": false,
+      "stats": {}
+    }
+  ],
+  "awards": [],
+  "facts": [
+    {
+      "text": "Engelhardt made his senior professional football debut for Werder Bremen II during the 2019–20 season.",
+      "source_url": "https://en.wikipedia.org/wiki/Yannik_Engelhardt"
+    },
+    {
+      "text": "Engelhardt made 54 appearances for SC Freiburg II, scoring three goals.",
+      "source_url": "https://en.wikipedia.org/wiki/Yannik_Engelhardt"
+    },
+    {
+      "text": "Engelhardt signed a three-year contract with Como in Italy on 1 August 2024.",
+      "source_url": "https://en.wikipedia.org/wiki/Yannik_Engelhardt"
+    }
+  ],
+  "events": [
+    {
+      "date": "2021",
+      "kind": "other",
+      "text": "Engelhardt moved to SC Freiburg on a two-year loan spell.",
+      "source_url": "https://en.wikipedia.org/wiki/Yannik_Engelhardt"
+    },
+    {
+      "date": "2023-06-12",
+      "kind": "other",
+      "text": "Engelhardt agreed to join Fortuna Düsseldorf ahead of the 2023–24 season.",
+      "source_url": "https://en.wikipedia.org/wiki/Yannik_Engelhardt"
+    },
+    {
+      "date": "2026-09-24",
+      "kind": "debut",
+      "text": "Engelhardt made his debut for the Germany national team against the Netherlands.",
+      "source_url": "https://en.wikipedia.org/wiki/Yannik_Engelhardt"
+    }
+  ],
+  "links": {
+    "wikipedia": "https://en.wikipedia.org/wiki/Yannik_Engelhardt"
+  },
+  "sources": [
+    "https://www.wikidata.org/wiki/Q66725015",
+    "https://en.wikipedia.org/wiki/Yannik_Engelhardt"
+  ],
+  "review": {
+    "status": "checked",
+    "flags": [
+      "no_photo",
+      "no_club_stats",
+      "club_not_in_teams",
+      "no_national_spell"
+    ],
+    "evidence": [
+      {
+        "type": "fact",
+        "text": "Yannik Engelhardt was born on 7 February 2001.",
+        "quote": "Yannik Engelhardt (born 7 February 2001)",
+        "rejected": true,
+        "reason": "check: only repeats the birth date"
+      },
+      {
+        "type": "fact",
+        "text": "Engelhardt made his senior professional football debut for Werder Bremen II during the 2019–20 season.",
+        "quote": "Engelhardt made his senior professional football debut for Werder Bremen II during the 2019–20 season."
+      },
+      {
+        "type": "fact",
+        "text": "Engelhardt made 54 appearances for SC Freiburg II, scoring three goals.",
+        "quote": "He made 54 appearances for SC Freiburg II, scoring three goals."
+      },
+      {
+        "type": "fact",
+        "text": "Engelhardt signed a three-year contract with Como in Italy on 1 August 2024.",
+        "quote": "On 1 August 2024, Engelhardt signed a three-year contract with Como in Italy."
+      },
+      {
+        "type": "event",
+        "text": "Engelhardt made his senior professional football debut for Werder Bremen II.",
+        "quote": "Engelhardt made his senior professional football debut for Werder Bremen II during the 2019–20 season.",
+        "rejected": true,
+        "reason": "check: same quote as a kept fact"
+      },
+      {
+        "type": "event",
+        "text": "Engelhardt moved to SC Freiburg on a two-year loan spell.",
+        "quote": "In 2021, Engelhardt moved to SC Freiburg on a two-year loan spell."
+      },
+      {
+        "type": "event",
+        "text": "Engelhardt agreed to join Fortuna Düsseldorf ahead of the 2023–24 season.",
+        "quote": "On 12 June 2023, Engelhardt agreed a deal to join Fortuna Düsseldorf ahead of the 2023–24 season."
+      },
+      {
+        "type": "event",
+        "text": "Engelhardt signed a three-year contract with Como in Italy.",
+        "quote": "On 1 August 2024, Engelhardt signed a three-year contract with Como in Italy.",
+        "rejected": true,
+        "reason": "check: same quote as a kept fact"
+      },
+      {
+        "type": "event",
+        "text": "Engelhardt made his debut for the Germany national team against the Netherlands.",
+        "quote": "Engelhardt made his debut on 24 September 2026 against the Netherlands."
+      }
+    ],
+    "drafted_by": "qwen3.6-35b-a3b on agent7",
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
+  },
+  "team": "SC Freiburg",
+  "squad_number": 16
+}

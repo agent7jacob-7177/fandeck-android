@@ -1,0 +1,141 @@
+{
+  "id": "Q26212027",
+  "name": "Finn Porath",
+  "sport": "soccer",
+  "reviewed": false,
+  "description": "German footballer",
+  "birth_date": "1997-02-23",
+  "birth_place": "Eutin",
+  "countries": [
+    "Germany"
+  ],
+  "positions": [
+    "midfielder"
+  ],
+  "height_cm": 179,
+  "intro": {
+    "text": "Finn Dominik Porath is a German professional footballer who plays as a midfielder for Bundesliga club Schalke 04.",
+    "source_url": "https://en.wikipedia.org/wiki/Finn_Porath",
+    "licence": "CC BY-SA 4.0"
+  },
+  "photo": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/30/FinnPorath.jpg/960px-FinnPorath.jpg",
+    "page_url": "https://commons.wikimedia.org/wiki/File:FinnPorath.jpg",
+    "credit": "Silesia711",
+    "licence": "CC BY-SA 4.0",
+    "licence_url": "https://creativecommons.org/licenses/by-sa/4.0"
+  },
+  "teams": [
+    {
+      "team_id": "Q51974",
+      "team_name": "Hamburger SV",
+      "kind": "club",
+      "start": "2015",
+      "end": "2019",
+      "loan": false,
+      "stats": {
+        "appearances": 1,
+        "goals": 0
+      }
+    },
+    {
+      "team_id": "Q158121",
+      "team_name": "SpVgg Unterhaching",
+      "kind": "club",
+      "start": "2017",
+      "end": "2019",
+      "loan": true,
+      "stats": {
+        "appearances": 66,
+        "goals": 7
+      }
+    },
+    {
+      "team_id": "Q157828",
+      "team_name": "Holstein Kiel",
+      "kind": "club",
+      "start": "2019",
+      "end": "2025",
+      "loan": false,
+      "stats": {
+        "appearances": 186,
+        "goals": 15
+      }
+    },
+    {
+      "team_id": "Q32494",
+      "team_name": "Schalke 04",
+      "kind": "club",
+      "start": "2025",
+      "loan": false,
+      "stats": {}
+    }
+  ],
+  "awards": [],
+  "facts": [
+    {
+      "text": "Finn Porath signed a two-season contract with Schalke 04 on 21 August 2025.",
+      "source_url": "https://en.wikipedia.org/wiki/Finn_Porath"
+    }
+  ],
+  "events": [],
+  "links": {
+    "wikipedia": "https://en.wikipedia.org/wiki/Finn_Porath"
+  },
+  "sources": [
+    "https://www.wikidata.org/wiki/Q26212027",
+    "https://en.wikipedia.org/wiki/Finn_Porath",
+    "https://commons.wikimedia.org/wiki/File:FinnPorath.jpg"
+  ],
+  "review": {
+    "status": "checked",
+    "flags": [
+      "fewer_than_3_facts",
+      "no_national_spell"
+    ],
+    "evidence": [
+      {
+        "type": "fact",
+        "text": "Finn Porath was born on 23 February 1997.",
+        "quote": "Finn Dominik Porath (born 23 February 1997)",
+        "rejected": true,
+        "reason": "check: only repeats the birth date"
+      },
+      {
+        "type": "fact",
+        "text": "Finn Porath plays as a midfielder.",
+        "quote": "plays as a midfielder",
+        "rejected": true,
+        "reason": "check: present-tense club or role claim"
+      },
+      {
+        "type": "fact",
+        "text": "Finn Porath signed a two-season contract with Schalke 04 on 21 August 2025.",
+        "quote": "On 21 August 2025, Porath signed a two-season contract with Schalke 04."
+      },
+      {
+        "type": "fact",
+        "text": "Finn Porath won the 2. Bundesliga title with Schalke 04 in the 2025–26 season.",
+        "quote": "2. Bundesliga: 2025–26",
+        "rejected": true
+      },
+      {
+        "type": "event",
+        "text": "Porath signed a two-season contract with Schalke 04.",
+        "quote": "On 21 August 2025, Porath signed a two-season contract with Schalke 04.",
+        "rejected": true,
+        "reason": "check: same quote as a kept fact"
+      },
+      {
+        "type": "event",
+        "text": "Porath won the 2. Bundesliga title with Schalke 04.",
+        "quote": "2. Bundesliga: 2025–26",
+        "rejected": true
+      }
+    ],
+    "drafted_by": "qwen3.6-35b-a3b on agent07",
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
+  },
+  "team": "Schalke 04",
+  "squad_number": 27
+}

@@ -1,0 +1,112 @@
+{
+  "id": "Q76445964",
+  "name": "Marcel Hoffmeier",
+  "sport": "soccer",
+  "reviewed": false,
+  "description": "German association football player",
+  "birth_date": "1999-07-15",
+  "birth_place": "Geseke",
+  "countries": [
+    "Germany"
+  ],
+  "positions": [
+    "defender"
+  ],
+  "height_cm": 182,
+  "intro": {
+    "text": "Marcel Hoffmeier is a German professional footballer who plays as a centre-back or midfielder for Bundesliga club SC Paderborn.",
+    "source_url": "https://en.wikipedia.org/wiki/Marcel_Hoffmeier",
+    "licence": "CC BY-SA 4.0"
+  },
+  "teams": [
+    {
+      "team_id": "Q325014",
+      "team_name": "SV Lippstadt 08",
+      "kind": "club",
+      "loan": false,
+      "stats": {}
+    }
+  ],
+  "awards": [],
+  "facts": [
+    {
+      "text": "He signed with SC Paderborn on 4 June 2022.",
+      "source_url": "https://en.wikipedia.org/wiki/Marcel_Hoffmeier"
+    }
+  ],
+  "events": [
+    {
+      "date": "2009",
+      "kind": "other",
+      "text": "Hoffmeier moved to the youth team of SV Lippstadt.",
+      "source_url": "https://en.wikipedia.org/wiki/Marcel_Hoffmeier"
+    }
+  ],
+  "links": {
+    "wikipedia": "https://en.wikipedia.org/wiki/Marcel_Hoffmeier"
+  },
+  "sources": [
+    "https://www.wikidata.org/wiki/Q76445964",
+    "https://en.wikipedia.org/wiki/Marcel_Hoffmeier"
+  ],
+  "review": {
+    "status": "checked",
+    "flags": [
+      "no_photo",
+      "no_club_stats",
+      "fewer_than_3_facts",
+      "position_from_list",
+      "club_not_in_teams",
+      "no_national_spell"
+    ],
+    "evidence": [
+      {
+        "type": "fact",
+        "text": "Marcel Hoffmeier was born on 15 July 1999.",
+        "quote": "Marcel Hoffmeier (born 15 July 1999)",
+        "rejected": true,
+        "reason": "check: only repeats the birth date"
+      },
+      {
+        "type": "fact",
+        "text": "He plays as a centre-back or midfielder.",
+        "quote": "plays as a centre-back or midfielder",
+        "rejected": true,
+        "reason": "check: present-tense club or role claim"
+      },
+      {
+        "type": "fact",
+        "text": "Hoffmeier made his first appearances in the men's division for SV Lippstadt during the 2018–19 season.",
+        "quote": "where he also made his first appearances in the men's division in the Regionalliga West and Oberliga Westfalen in the 2018–19 season",
+        "rejected": true
+      },
+      {
+        "type": "fact",
+        "text": "He signed with SC Paderborn on 4 June 2022.",
+        "quote": "On 4 June 2022, Hoffmeier signed with SC Paderborn"
+      },
+      {
+        "type": "event",
+        "text": "Hoffmeier moved to the youth team of SV Lippstadt.",
+        "quote": "moved to the youth team of SV Lippstadt in 2009"
+      },
+      {
+        "type": "event",
+        "text": "Hoffmeier made his first professional appearance in an away match against FSV Zwickau.",
+        "quote": "where he had his first professional appearance in an away 4–2 defeat at FSV Zwickau",
+        "rejected": true
+      },
+      {
+        "type": "event",
+        "text": "Hoffmeier signed with SC Paderborn.",
+        "quote": "On 4 June 2022, Hoffmeier signed with SC Paderborn",
+        "rejected": true,
+        "reason": "check: same quote as a kept fact"
+      }
+    ],
+    "drafted_by": "qwen3.6-35b-a3b on agent07",
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
+  },
+  "team": "SC Paderborn",
+  "squad_number": 33
+}

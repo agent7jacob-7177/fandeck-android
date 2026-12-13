@@ -1,0 +1,118 @@
+{
+  "id": "Q61640976",
+  "name": "Amos Pieper",
+  "sport": "soccer",
+  "reviewed": false,
+  "description": "German association football player",
+  "birth_date": "1998-01-17",
+  "birth_place": "Lüdinghausen",
+  "countries": [
+    "Germany"
+  ],
+  "positions": [
+    "defender"
+  ],
+  "height_cm": 192,
+  "intro": {
+    "text": "Amos Pieper is a German professional footballer who plays as a centre-back for Bundesliga club Werder Bremen.",
+    "source_url": "https://en.wikipedia.org/wiki/Amos_Pieper",
+    "licence": "CC BY-SA 4.0"
+  },
+  "teams": [
+    {
+      "team_id": "Q105844",
+      "team_name": "Arminia Bielefeld",
+      "kind": "club",
+      "loan": false,
+      "stats": {}
+    }
+  ],
+  "awards": [],
+  "facts": [],
+  "events": [
+    {
+      "date": "2019-02-08",
+      "kind": "debut",
+      "text": "Amos Pieper made his professional debut for Arminia Bielefeld in the 2. Bundesliga.",
+      "source_url": "https://en.wikipedia.org/wiki/Amos_Pieper"
+    },
+    {
+      "date": "2019-01-28",
+      "kind": "other",
+      "text": "Amos Pieper moved from Borussia Dortmund II to Arminia Bielefeld.",
+      "source_url": "https://en.wikipedia.org/wiki/Amos_Pieper"
+    }
+  ],
+  "links": {
+    "wikipedia": "https://en.wikipedia.org/wiki/Amos_Pieper"
+  },
+  "sources": [
+    "https://www.wikidata.org/wiki/Q61640976",
+    "https://en.wikipedia.org/wiki/Amos_Pieper"
+  ],
+  "review": {
+    "status": "checked",
+    "flags": [
+      "no_photo",
+      "no_club_stats",
+      "fewer_than_3_facts",
+      "club_not_in_teams",
+      "no_national_spell"
+    ],
+    "evidence": [
+      {
+        "type": "fact",
+        "text": "Amos Pieper is a German professional footballer born on 17 January 1998.",
+        "quote": "Amos Pieper (born 17 January 1998) is a German professional footballer",
+        "rejected": true,
+        "reason": "check: only repeats the birth date"
+      },
+      {
+        "type": "fact",
+        "text": "Amos Pieper plays as a centre-back.",
+        "quote": "plays as a centre-back",
+        "rejected": true,
+        "reason": "check: present-tense club or role claim"
+      },
+      {
+        "type": "fact",
+        "text": "Amos Pieper won the 2. Bundesliga title with Arminia Bielefeld in the 2019–20 season.",
+        "quote": "2. Bundesliga: 2019–20",
+        "rejected": true
+      },
+      {
+        "type": "fact",
+        "text": "Amos Pieper won the UEFA European Under-21 Championship with Germany U21 in 2021.",
+        "quote": "UEFA European Under-21 Championship: 2021",
+        "rejected": true
+      },
+      {
+        "type": "event",
+        "text": "Amos Pieper made his professional debut for Arminia Bielefeld in the 2. Bundesliga.",
+        "quote": "He made his professional debut for Bielefeld in the 2. Bundesliga on 8 February 2019"
+      },
+      {
+        "type": "event",
+        "text": "Amos Pieper moved from Borussia Dortmund II to Arminia Bielefeld.",
+        "quote": "On 28 January 2019, Pieper moved from Borussia Dortmund II to 2. Bundesliga club Arminia Bielefeld."
+      },
+      {
+        "type": "event",
+        "text": "Amos Pieper was relegated from the Bundesliga with Arminia Bielefeld.",
+        "quote": "In the 2021–22 season, he was relegated from the Bundesliga with Arminia Bielefeld.",
+        "rejected": true
+      },
+      {
+        "type": "event",
+        "text": "It was announced that Amos Pieper would join Werder Bremen for the 2022–23 season.",
+        "quote": "In May 2022 it was announced that Pieper would join Werder Bremen",
+        "rejected": true,
+        "reason": "check: number(s) 23 not in the quote"
+      }
+    ],
+    "drafted_by": "qwen3.6-35b-a3b on agent7",
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
+  },
+  "team": "Werder Bremen",
+  "squad_number": 5
+}

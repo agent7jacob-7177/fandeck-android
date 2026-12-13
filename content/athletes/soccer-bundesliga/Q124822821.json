@@ -1,0 +1,117 @@
+{
+  "id": "Q124822821",
+  "name": "Tjark Scheller",
+  "sport": "soccer",
+  "reviewed": false,
+  "description": "German footballer",
+  "birth_date": "2002-01-12",
+  "birth_place": "Rendsburg",
+  "countries": [
+    "Germany"
+  ],
+  "positions": [
+    "defender"
+  ],
+  "intro": {
+    "text": "Tjark Lasse Scheller is a German professional footballer who plays as a centre-back for Bundesliga club SC Paderborn.",
+    "source_url": "https://en.wikipedia.org/wiki/Tjark_Scheller",
+    "licence": "CC BY-SA 4.0"
+  },
+  "teams": [],
+  "awards": [],
+  "facts": [
+    {
+      "text": "Scheller moved to Schalke 04 on 2 August 2019.",
+      "source_url": "https://en.wikipedia.org/wiki/Tjark_Scheller"
+    },
+    {
+      "text": "Scheller transferred to FC St. Pauli on 13 January 2023.",
+      "source_url": "https://en.wikipedia.org/wiki/Tjark_Scheller"
+    }
+  ],
+  "events": [
+    {
+      "date": "2024",
+      "kind": "other",
+      "text": "Scheller moved to SC Paderborn on a free transfer.",
+      "source_url": "https://en.wikipedia.org/wiki/Tjark_Scheller"
+    }
+  ],
+  "links": {
+    "wikipedia": "https://en.wikipedia.org/wiki/Tjark_Scheller"
+  },
+  "sources": [
+    "https://www.wikidata.org/wiki/Q124822821",
+    "https://en.wikipedia.org/wiki/Tjark_Scheller"
+  ],
+  "review": {
+    "status": "checked",
+    "flags": [
+      "no_photo",
+      "no_teams",
+      "fewer_than_3_facts",
+      "club_not_in_teams",
+      "no_national_spell"
+    ],
+    "evidence": [
+      {
+        "type": "fact",
+        "text": "Tjark Scheller was born on 12 January 2002.",
+        "quote": "Tjark Lasse Scheller (born 12 January 2002)",
+        "rejected": true,
+        "reason": "check: only repeats the birth date"
+      },
+      {
+        "type": "fact",
+        "text": "Scheller moved to Schalke 04 on 2 August 2019.",
+        "quote": "moving to Schalke 04 on 2 August 2019"
+      },
+      {
+        "type": "fact",
+        "text": "Scheller transferred to FC St. Pauli on 13 January 2023.",
+        "quote": "On 13 January 2023, he transferred to FC St. Pauli"
+      },
+      {
+        "type": "fact",
+        "text": "Scheller won the 2. Bundesliga title with FC St. Pauli in the 2023–24 season.",
+        "quote": "2. Bundesliga: 2023–24",
+        "rejected": true
+      },
+      {
+        "type": "event",
+        "text": "Scheller moved to Schalke 04.",
+        "quote": "moving to Schalke 04 on 2 August 2019",
+        "rejected": true,
+        "reason": "check: same quote as a kept fact"
+      },
+      {
+        "type": "event",
+        "text": "Scheller transferred to FC St. Pauli.",
+        "quote": "On 13 January 2023, he transferred to FC St. Pauli",
+        "rejected": true,
+        "reason": "check: same quote as a kept fact"
+      },
+      {
+        "type": "event",
+        "text": "Scheller moved to SC Paderborn on a free transfer.",
+        "quote": "On 10 April 2024, he moved to SC Paderborn on a free-transfer"
+      },
+      {
+        "type": "event",
+        "text": "FC St. Pauli achieved promotion to the Bundesliga.",
+        "quote": "he made a couple of appearances with the St. Pauli as they achieved promotion to the Bundesliga",
+        "rejected": true
+      },
+      {
+        "type": "event",
+        "text": "SC Paderborn achieved promotion for the 2025–26 season.",
+        "quote": "For the 2025–26 season, he again achieved promotion, this time with Paderborn",
+        "rejected": true
+      }
+    ],
+    "drafted_by": "qwen3.6-35b-a3b on agent07",
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
+  },
+  "team": "SC Paderborn",
+  "squad_number": 25
+}

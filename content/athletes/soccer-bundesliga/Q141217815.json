@@ -1,0 +1,102 @@
+{
+  "id": "Q141217815",
+  "name": "Jeremiaha Maluze",
+  "sport": "soccer",
+  "reviewed": false,
+  "description": "German footballer",
+  "birth_date": "2004-11-11",
+  "birth_place": "Duisburg",
+  "countries": [
+    "Germany"
+  ],
+  "positions": [
+    "defender"
+  ],
+  "intro": {
+    "text": "Jeremiaha Maluze is a German professional footballer who plays as a centre-back for Bundesliga club Eintracht Frankfurt.",
+    "source_url": "https://en.wikipedia.org/wiki/Jeremiaha_Maluze",
+    "licence": "CC BY-SA 4.0"
+  },
+  "teams": [],
+  "awards": [],
+  "facts": [
+    {
+      "text": "Maluze joined the reserves team of Eintracht Frankfurt in 2025.",
+      "source_url": "https://en.wikipedia.org/wiki/Jeremiaha_Maluze"
+    }
+  ],
+  "events": [
+    {
+      "date": "2026-08-29",
+      "kind": "other",
+      "text": "Maluze's contract was extended through 2031.",
+      "source_url": "https://en.wikipedia.org/wiki/Jeremiaha_Maluze"
+    }
+  ],
+  "links": {
+    "wikipedia": "https://en.wikipedia.org/wiki/Jeremiaha_Maluze"
+  },
+  "sources": [
+    "https://www.wikidata.org/wiki/Q141217815",
+    "https://en.wikipedia.org/wiki/Jeremiaha_Maluze"
+  ],
+  "review": {
+    "status": "checked",
+    "flags": [
+      "no_photo",
+      "no_teams",
+      "fewer_than_3_facts",
+      "club_not_in_teams",
+      "no_national_spell"
+    ],
+    "evidence": [
+      {
+        "type": "fact",
+        "text": "Jeremiaha Maluze was born on 11 November 2004.",
+        "quote": "Jeremiaha Maluze (born 11 November 2004)",
+        "rejected": true,
+        "reason": "check: only repeats the birth date"
+      },
+      {
+        "type": "fact",
+        "text": "Maluze was born to a German mother and a Nigerian father in Duisburg-Hochfeld.",
+        "quote": "Maluze was born to a German mother and a Nigerian father in Duisburg-Hochfeld.",
+        "rejected": true,
+        "reason": "check: only repeats the birth date"
+      },
+      {
+        "type": "fact",
+        "text": "Maluze won the Hessenliga title with Eintracht Frankfurt II during the 2025–26 season.",
+        "quote": "Hessenliga: 2025–26",
+        "rejected": true
+      },
+      {
+        "type": "fact",
+        "text": "Maluze joined the reserves team of Eintracht Frankfurt in 2025.",
+        "quote": "Maluze joined the reserves team of Eintracht Frankfurt in 2025"
+      },
+      {
+        "type": "event",
+        "text": "Maluze joined the reserves team of Eintracht Frankfurt.",
+        "quote": "Maluze joined the reserves team of Eintracht Frankfurt in 2025",
+        "rejected": true,
+        "reason": "check: same quote as a kept fact"
+      },
+      {
+        "type": "event",
+        "text": "Maluze's contract was extended through 2031.",
+        "quote": "His contract was extended on 29 August 2026 through 2031."
+      },
+      {
+        "type": "event",
+        "text": "Maluze was promoted to the first team.",
+        "quote": "was promoted to the first team from 2026-27",
+        "rejected": true
+      }
+    ],
+    "drafted_by": "qwen3.6-35b-a3b on agent7",
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
+  },
+  "team": "Eintracht Frankfurt",
+  "squad_number": 37
+}

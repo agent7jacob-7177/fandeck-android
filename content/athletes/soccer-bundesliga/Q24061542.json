@@ -1,0 +1,145 @@
+{
+  "id": "Q24061542",
+  "name": "Florian Müller",
+  "sport": "soccer",
+  "reviewed": false,
+  "description": "German association football player, born 1997",
+  "birth_date": "1997-11-13",
+  "birth_place": "Saarlouis",
+  "countries": [
+    "Germany"
+  ],
+  "positions": [
+    "goalkeeper"
+  ],
+  "height_cm": 190,
+  "intro": {
+    "text": "Florian Lorenz Müller is a German professional footballer who plays as a goalkeeper for Bundesliga club SC Freiburg.",
+    "source_url": "https://en.wikipedia.org/wiki/Florian_M%C3%BCller_(footballer%2C_born_1997)",
+    "licence": "CC BY-SA 4.0"
+  },
+  "photo": {
+    "url": "https://upload.wikimedia.org/wikipedia/commons/2/26/Florian_M%C3%BCller.jpg",
+    "page_url": "https://commons.wikimedia.org/wiki/File:Florian_M%C3%BCller.jpg",
+    "credit": "Jeollo",
+    "licence": "CC BY 3.0",
+    "licence_url": "https://creativecommons.org/licenses/by/3.0"
+  },
+  "teams": [
+    {
+      "team_id": "Q324854",
+      "team_name": "Germany national under-19 football team",
+      "kind": "youth",
+      "start": "2015",
+      "loan": false,
+      "stats": {}
+    },
+    {
+      "team_id": "Q314851",
+      "team_name": "Germany national under-21 football team",
+      "kind": "youth",
+      "loan": false,
+      "stats": {}
+    }
+  ],
+  "awards": [],
+  "facts": [
+    {
+      "text": "Müller joined the Mainz 05 youth academy in 2013.",
+      "source_url": "https://en.wikipedia.org/wiki/Florian_M%C3%BCller_(footballer,_born_1997)"
+    },
+    {
+      "text": "Müller signed a four-year deal with VfB Stuttgart on 16 June 2021.",
+      "source_url": "https://en.wikipedia.org/wiki/Florian_M%C3%BCller_(footballer,_born_1997)"
+    }
+  ],
+  "events": [
+    {
+      "date": "2015-10-09",
+      "kind": "debut",
+      "text": "Müller made his debut for the Germany national under-19 team in a friendly against Mexico.",
+      "source_url": "https://en.wikipedia.org/wiki/Florian_M%C3%BCller_(footballer,_born_1997)"
+    },
+    {
+      "date": "2020-09-15",
+      "kind": "other",
+      "text": "Müller joined SC Freiburg on a season-long loan deal.",
+      "source_url": "https://en.wikipedia.org/wiki/Florian_M%C3%BCller_(footballer,_born_1997)"
+    }
+  ],
+  "links": {
+    "wikipedia": "https://en.wikipedia.org/wiki/Florian_M%C3%BCller_(footballer,_born_1997)"
+  },
+  "sources": [
+    "https://www.wikidata.org/wiki/Q24061542",
+    "https://en.wikipedia.org/wiki/Florian_M%C3%BCller_(footballer,_born_1997)",
+    "https://commons.wikimedia.org/wiki/File:Florian_M%C3%BCller.jpg"
+  ],
+  "review": {
+    "status": "checked",
+    "flags": [
+      "no_club_stats",
+      "fewer_than_3_facts",
+      "club_not_in_teams",
+      "no_national_spell"
+    ],
+    "evidence": [
+      {
+        "type": "fact",
+        "text": "Florian Müller was born on 13 November 1997.",
+        "quote": "born 13 November 1997",
+        "rejected": true,
+        "reason": "check: only repeats the birth date"
+      },
+      {
+        "type": "fact",
+        "text": "Müller joined the Mainz 05 youth academy in 2013.",
+        "quote": "joined in the youth academy of Mainz 05 in 2013"
+      },
+      {
+        "type": "fact",
+        "text": "Müller signed a four-year deal with VfB Stuttgart on 16 June 2021.",
+        "quote": "On 16 June 2021, Müller signed a four-year deal with VfB Stuttgart"
+      },
+      {
+        "type": "fact",
+        "text": "Müller was a UEFA Europa League runner-up with SC Freiburg in the 2025–26 season.",
+        "quote": "UEFA Europa League runner-up: 2025–26",
+        "rejected": true
+      },
+      {
+        "type": "event",
+        "text": "Müller made his debut for the Germany national under-19 team in a friendly against Mexico.",
+        "quote": "He made his debut on 9 October 2015 during the 1–0 victory in the friendly match against the Mexico national under-19 football team"
+      },
+      {
+        "type": "event",
+        "text": "Müller made his competitive debut for Mainz 05 II in the 3. Liga during the 2015–16 season.",
+        "quote": "Müller made his competitive debut during the 2015–16 season when he played in the 5–1 defeat to Chemnitzer FC on matchday 32",
+        "rejected": true
+      },
+      {
+        "type": "event",
+        "text": "Müller signed a professional contract with Mainz 05 for the second team.",
+        "quote": "on 1 July 2016 he signed a professional contract for the second team",
+        "rejected": true
+      },
+      {
+        "type": "event",
+        "text": "Müller joined SC Freiburg on a season-long loan deal.",
+        "quote": "On 15 September 2020, Müller joined SC Freiburg on a season-long loan deal"
+      },
+      {
+        "type": "event",
+        "text": "Müller signed a four-year deal with VfB Stuttgart.",
+        "quote": "On 16 June 2021, Müller signed a four-year deal with VfB Stuttgart",
+        "rejected": true,
+        "reason": "check: same quote as a kept fact"
+      }
+    ],
+    "drafted_by": "qwen3.6-35b-a3b on agent7",
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
+  },
+  "team": "SC Freiburg",
+  "squad_number": 21
+}

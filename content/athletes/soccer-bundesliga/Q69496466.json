@@ -1,0 +1,125 @@
+{
+  "id": "Q69496466",
+  "name": "Oliver Deman",
+  "sport": "soccer",
+  "reviewed": false,
+  "description": "Belgian footballer",
+  "birth_date": "2000-04-06",
+  "birth_place": "Wilrijk",
+  "countries": [
+    "Belgium"
+  ],
+  "positions": [
+    "midfielder"
+  ],
+  "height_cm": 181,
+  "intro": {
+    "text": "Olivier Deman is a Belgian professional footballer who plays as a left-back or left midfielder for Bundesliga club Werder Bremen and the Belgium national team.",
+    "source_url": "https://en.wikipedia.org/wiki/Olivier_Deman",
+    "licence": "CC BY-SA 4.0"
+  },
+  "teams": [
+    {
+      "team_id": "Q364698",
+      "team_name": "Cercle Brugge K.S.V.",
+      "kind": "club",
+      "end": "2023-08-30",
+      "loan": false,
+      "stats": {}
+    },
+    {
+      "team_id": "Q51976",
+      "team_name": "SV Werder Bremen",
+      "kind": "club",
+      "end": "2023-08-31",
+      "loan": false,
+      "stats": {}
+    }
+  ],
+  "awards": [],
+  "facts": [
+    {
+      "text": "Deman left Cercle Brugge to join Werder Bremen on 31 August 2023.",
+      "source_url": "https://en.wikipedia.org/wiki/Olivier_Deman"
+    },
+    {
+      "text": "He moved on loan to Antwerp on 6 January 2025.",
+      "source_url": "https://en.wikipedia.org/wiki/Olivier_Deman"
+    }
+  ],
+  "events": [
+    {
+      "date": "2023-06-17",
+      "kind": "other",
+      "text": "Deman was called up to the senior Belgium squad for a UEFA Euro 2024 qualifying match against Austria.",
+      "source_url": "https://en.wikipedia.org/wiki/Olivier_Deman"
+    }
+  ],
+  "links": {
+    "wikipedia": "https://en.wikipedia.org/wiki/Olivier_Deman"
+  },
+  "sources": [
+    "https://www.wikidata.org/wiki/Q69496466",
+    "https://en.wikipedia.org/wiki/Olivier_Deman"
+  ],
+  "review": {
+    "status": "checked",
+    "flags": [
+      "no_photo",
+      "no_club_stats",
+      "fewer_than_3_facts",
+      "position_differs_from_list",
+      "no_national_spell",
+      "name_differs"
+    ],
+    "evidence": [
+      {
+        "type": "fact",
+        "text": "Olivier Deman was born on 6 April 2000.",
+        "quote": "Olivier Deman (born 6 April 2000)",
+        "rejected": true,
+        "reason": "check: only repeats the birth date"
+      },
+      {
+        "type": "fact",
+        "text": "He plays as a left-back or left midfielder.",
+        "quote": "plays as a left-back or left midfielder",
+        "rejected": true,
+        "reason": "check: present-tense club or role claim"
+      },
+      {
+        "type": "fact",
+        "text": "Deman left Cercle Brugge to join Werder Bremen on 31 August 2023.",
+        "quote": "On 31 August 2023, Deman left Cercle Brugge to join Bundesliga club Werder Bremen."
+      },
+      {
+        "type": "fact",
+        "text": "He moved on loan to Antwerp on 6 January 2025.",
+        "quote": "On 6 January 2025, he moved on loan to Antwerp until the end of the 2024–25 season."
+      },
+      {
+        "type": "event",
+        "text": "Deman was called up to the senior Belgium squad for a UEFA Euro 2024 qualifying match against Austria.",
+        "quote": "In June 2023, Deman was called up to the senior Belgium squad for the UEFA Euro 2024 qualifying matches against Austria and Estonia on 17 and 20 June 2023 respectively."
+      },
+      {
+        "type": "event",
+        "text": "Deman transferred from Cercle Brugge to Werder Bremen.",
+        "quote": "On 31 August 2023, Deman left Cercle Brugge to join Bundesliga club Werder Bremen.",
+        "rejected": true,
+        "reason": "check: same quote as a kept fact"
+      },
+      {
+        "type": "event",
+        "text": "Deman moved on loan to Antwerp.",
+        "quote": "On 6 January 2025, he moved on loan to Antwerp until the end of the 2024–25 season.",
+        "rejected": true,
+        "reason": "check: same quote as a kept fact"
+      }
+    ],
+    "drafted_by": "qwen3.6-35b-a3b on agent7",
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
+  },
+  "team": "Werder Bremen",
+  "squad_number": 2
+}

@@ -1,0 +1,120 @@
+{
+  "id": "Q66125888",
+  "name": "Maximilian Rohr",
+  "sport": "soccer",
+  "reviewed": false,
+  "description": "German footballer",
+  "birth_date": "1995-06-27",
+  "birth_place": "Bad Friedrichshall",
+  "countries": [
+    "Germany"
+  ],
+  "positions": [
+    "centre-back"
+  ],
+  "intro": {
+    "text": "Maximilian Rohr is a German professional footballer who plays as a centre-back for Bundesliga club SV Elversberg.",
+    "source_url": "https://en.wikipedia.org/wiki/Maximilian_Rohr",
+    "licence": "CC BY-SA 4.0"
+  },
+  "teams": [
+    {
+      "team_id": "Q155186",
+      "team_name": "FC Carl Zeiss Jena",
+      "kind": "club",
+      "loan": false,
+      "stats": {}
+    }
+  ],
+  "awards": [],
+  "facts": [
+    {
+      "text": "Maximilian Rohr signed a two-year contract with SV Elversberg on 5 August 2024.",
+      "source_url": "https://en.wikipedia.org/wiki/Maximilian_Rohr"
+    }
+  ],
+  "events": [
+    {
+      "date": "2019-08-04",
+      "kind": "debut",
+      "text": "Rohr made his professional debut for Carl Zeiss Jena in the 3. Liga against FSV Zwickau.",
+      "source_url": "https://en.wikipedia.org/wiki/Maximilian_Rohr"
+    },
+    {
+      "date": "2022-08-31",
+      "kind": "other",
+      "text": "Rohr joined SC Paderborn on a season-long loan with an option to buy.",
+      "source_url": "https://en.wikipedia.org/wiki/Maximilian_Rohr"
+    },
+    {
+      "date": "2023-05-27",
+      "kind": "other",
+      "text": "Rohr joined SC Paderborn on a permanent basis after the buy option was exercised.",
+      "source_url": "https://en.wikipedia.org/wiki/Maximilian_Rohr"
+    }
+  ],
+  "links": {
+    "wikipedia": "https://en.wikipedia.org/wiki/Maximilian_Rohr"
+  },
+  "sources": [
+    "https://www.wikidata.org/wiki/Q66125888",
+    "https://en.wikipedia.org/wiki/Maximilian_Rohr"
+  ],
+  "review": {
+    "status": "checked",
+    "flags": [
+      "no_photo",
+      "no_club_stats",
+      "fewer_than_3_facts",
+      "club_not_in_teams",
+      "no_national_spell"
+    ],
+    "evidence": [
+      {
+        "type": "fact",
+        "text": "Maximilian Rohr was born on 27 June 1995.",
+        "quote": "Maximilian Rohr (born 27 June 1995)",
+        "rejected": true,
+        "reason": "check: only repeats the birth date"
+      },
+      {
+        "type": "fact",
+        "text": "Maximilian Rohr plays as a centre-back.",
+        "quote": "plays as a centre-back",
+        "rejected": true,
+        "reason": "check: present-tense club or role claim"
+      },
+      {
+        "type": "fact",
+        "text": "Maximilian Rohr signed a two-year contract with SV Elversberg on 5 August 2024.",
+        "quote": "On 5 August 2024, Rohr signed a two-year contract with SV Elversberg."
+      },
+      {
+        "type": "event",
+        "text": "Rohr made his professional debut for Carl Zeiss Jena in the 3. Liga against FSV Zwickau.",
+        "quote": "Rohr made his professional debut for Carl Zeiss Jena in the 3. Liga on 4 August 2019, starting in the away match against FSV Zwickau."
+      },
+      {
+        "type": "event",
+        "text": "Rohr joined SC Paderborn on a season-long loan with an option to buy.",
+        "quote": "On 31 August 2022, Rohr joined SC Paderborn on a season-long loan, with an option to buy."
+      },
+      {
+        "type": "event",
+        "text": "Rohr joined SC Paderborn on a permanent basis after the buy option was exercised.",
+        "quote": "On 27 May 2023, the option was exercised and he joined the club on a permanent basis."
+      },
+      {
+        "type": "event",
+        "text": "Rohr signed a two-year contract with SV Elversberg.",
+        "quote": "On 5 August 2024, Rohr signed a two-year contract with SV Elversberg.",
+        "rejected": true,
+        "reason": "check: same quote as a kept fact"
+      }
+    ],
+    "drafted_by": "qwen3.6-35b-a3b on agent7",
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
+  },
+  "team": "SV Elversberg",
+  "squad_number": 31
+}

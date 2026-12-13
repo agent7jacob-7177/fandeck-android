@@ -1,0 +1,119 @@
+{
+  "id": "Q57579312",
+  "name": "Philipp Sander",
+  "sport": "soccer",
+  "reviewed": false,
+  "description": "football player",
+  "birth_date": "1998-02-21",
+  "birth_place": "Rostock",
+  "countries": [
+    "Germany"
+  ],
+  "positions": [
+    "midfielder"
+  ],
+  "height_cm": 185,
+  "intro": {
+    "text": "Philipp Sander is a German professional footballer who plays as a midfielder for Bundesliga club Borussia Mönchengladbach.",
+    "source_url": "https://en.wikipedia.org/wiki/Philipp_Sander",
+    "licence": "CC BY-SA 4.0"
+  },
+  "teams": [
+    {
+      "team_id": "Q157828",
+      "team_name": "Holstein Kiel",
+      "kind": "club",
+      "start": "2018-07-01",
+      "loan": false,
+      "stats": {}
+    },
+    {
+      "team_id": "Q666010",
+      "team_name": "SC Verl",
+      "kind": "club",
+      "start": "2020-08-21",
+      "loan": true,
+      "stats": {}
+    }
+  ],
+  "awards": [],
+  "facts": [
+    {
+      "text": "Sander signed a four-year contract with Borussia Mönchengladbach on 20 May 2024.",
+      "source_url": "https://en.wikipedia.org/wiki/Philipp_Sander"
+    }
+  ],
+  "events": [
+    {
+      "date": "2018-12-23",
+      "kind": "debut",
+      "text": "Sander made his professional debut for Holstein Kiel in a 3–1 home win against Hamburger SV.",
+      "source_url": "https://en.wikipedia.org/wiki/Philipp_Sander"
+    },
+    {
+      "date": "2023",
+      "kind": "other",
+      "text": "Sander extended his contract in Kiel until 2027.",
+      "source_url": "https://en.wikipedia.org/wiki/Philipp_Sander"
+    }
+  ],
+  "links": {
+    "wikipedia": "https://en.wikipedia.org/wiki/Philipp_Sander"
+  },
+  "sources": [
+    "https://www.wikidata.org/wiki/Q57579312",
+    "https://en.wikipedia.org/wiki/Philipp_Sander"
+  ],
+  "review": {
+    "status": "checked",
+    "flags": [
+      "no_photo",
+      "no_club_stats",
+      "fewer_than_3_facts",
+      "club_not_in_teams",
+      "no_national_spell"
+    ],
+    "evidence": [
+      {
+        "type": "fact",
+        "text": "Philipp Sander was born on 21 February 1998.",
+        "quote": "Philipp Sander (born 21 February 1998)",
+        "rejected": true,
+        "reason": "check: only repeats the birth date"
+      },
+      {
+        "type": "fact",
+        "text": "Sander plays as a midfielder.",
+        "quote": "plays as a midfielder",
+        "rejected": true,
+        "reason": "check: present-tense club or role claim"
+      },
+      {
+        "type": "fact",
+        "text": "Sander signed a four-year contract with Borussia Mönchengladbach on 20 May 2024.",
+        "quote": "On 20 May 2024, Sander signed a four-year contract with Borussia Mönchengladbach."
+      },
+      {
+        "type": "event",
+        "text": "Sander made his professional debut for Holstein Kiel in a 3–1 home win against Hamburger SV.",
+        "quote": "Sander made his professional debut for Holstein Kiel in the 2. Bundesliga on 23 December 2018, coming on as a substitute in the 90+2nd minute for Kingsley Schindler in the 3–1 home win against Hamburger SV."
+      },
+      {
+        "type": "event",
+        "text": "Sander joined SC Verl on loan for the 2020–21 season.",
+        "quote": "He joined 3. Liga side SC Verl on loan for the 2020–21 season.",
+        "rejected": true,
+        "reason": "check: transfer that repeats a team spell"
+      },
+      {
+        "type": "event",
+        "text": "Sander extended his contract in Kiel until 2027.",
+        "quote": "In the summer of 2023, he extended his contract in Kiel until 2027."
+      }
+    ],
+    "drafted_by": "qwen3.6-35b-a3b on agent07",
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
+  },
+  "team": "Borussia Mönchengladbach",
+  "squad_number": 16
+}
