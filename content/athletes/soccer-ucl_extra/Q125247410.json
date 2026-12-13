@@ -2,7 +2,7 @@
   "id": "Q125247410",
   "name": "Aleksey Batrakov",
   "sport": "soccer",
-  "reviewed": false,
+  "reviewed": true,
   "description": "Russian footballer",
   "birth_date": "2005-06-09",
   "birth_place": "Orekhovo-Zuyevo",
@@ -102,7 +102,7 @@
     {
       "date": "2024-05-12",
       "kind": "milestone",
-      "text": "Batrakov scored his first Russian Premier League goal against Orenburg.",
+      "text": "Batrakov scored his first league goal for Lokomotiv against Orenburg.",
       "source_url": "https://en.wikipedia.org/wiki/Aleksey_Batrakov"
     },
     {
@@ -122,7 +122,7 @@
     "https://commons.wikimedia.org/wiki/File:Aleksey_Batrakov_Galatasaray_20261123_(2)_(cropped).JPG"
   ],
   "review": {
-    "status": "checked",
+    "status": "approved",
     "flags": [
       "record_claim",
       "club_not_in_teams",
@@ -168,8 +168,10 @@
       },
       {
         "type": "event",
-        "text": "Batrakov scored his first Russian Premier League goal against Orenburg.",
-        "quote": "He scored his first RPL goal for Lokomotiv in his third game on 12 May 2024 against Orenburg"
+        "text": "Batrakov scored his first league goal for Lokomotiv against Orenburg.",
+        "quote": "He scored his first RPL goal for Lokomotiv in his third game on 12 May 2024 against Orenburg",
+        "fixed_from": "Batrakov scored his first Russian Premier League goal against Orenburg.",
+        "fix_reason": "spot check (task 536): quote says 'RPL', not 'Russian Premier League'"
       },
       {
         "type": "event",
@@ -184,7 +186,8 @@
       }
     ],
     "drafted_by": "qwen3.6-35b-a3b on agent007",
-    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check",
+    "approved_by": "Opus spot check, task 830"
   },
   "team": "Galatasaray",
   "squad_number": 83

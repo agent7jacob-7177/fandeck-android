@@ -2,7 +2,7 @@
   "id": "Q112036077",
   "name": "Mika Mármol",
   "sport": "soccer",
-  "reviewed": false,
+  "reviewed": true,
   "description": "Spanish footballer",
   "birth_date": "2001-07-01",
   "birth_place": "Terrassa",
@@ -28,14 +28,6 @@
   "teams": [],
   "awards": [],
   "facts": [
-    {
-      "text": "He made his senior debut with Barcelona B on 12 October 2019.",
-      "source_url": "https://en.wikipedia.org/wiki/Mika_M%C3%A1rmol"
-    },
-    {
-      "text": "Mármol made his first-team and La Liga debut for Barcelona on 15 May 2022.",
-      "source_url": "https://en.wikipedia.org/wiki/Mika_M%C3%A1rmol"
-    },
     {
       "text": "He signed a two-year contract with FC Andorra on 30 August 2022.",
       "source_url": "https://en.wikipedia.org/wiki/Mika_M%C3%A1rmol"
@@ -86,7 +78,7 @@
     "https://commons.wikimedia.org/wiki/File:Mika_Marmol_2024.jpg"
   ],
   "review": {
-    "status": "checked",
+    "status": "approved",
     "flags": [
       "no_teams",
       "club_not_in_teams",
@@ -102,12 +94,16 @@
       {
         "type": "fact",
         "text": "He made his senior debut with Barcelona B on 12 October 2019.",
-        "quote": "He made his senior debut with Barcelona B on 12 October 2019"
+        "quote": "He made his senior debut with Barcelona B on 12 October 2019",
+        "rejected": true,
+        "reason": "spot check (task 536): repeats the 12 October 2019 debut event"
       },
       {
         "type": "fact",
         "text": "Mármol made his first-team and La Liga debut for Barcelona on 15 May 2022.",
-        "quote": "Mármol made his first-team and La Liga debut for Barcelona on 15 May 2022"
+        "quote": "Mármol made his first-team and La Liga debut for Barcelona on 15 May 2022",
+        "rejected": true,
+        "reason": "spot check (task 536): repeats the 15 May 2022 debut event"
       },
       {
         "type": "fact",
@@ -146,7 +142,8 @@
       }
     ],
     "drafted_by": "qwen3.6-35b-a3b on agent007",
-    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check",
+    "approved_by": "Opus spot check, task 830"
   },
   "team": "Feyenoord",
   "squad_number": 35

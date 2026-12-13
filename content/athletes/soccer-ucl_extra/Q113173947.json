@@ -2,7 +2,7 @@
   "id": "Q113173947",
   "name": "Ryan Flamingo",
   "sport": "soccer",
-  "reviewed": false,
+  "reviewed": true,
   "description": "Dutch association football player",
   "birth_date": "2002-12-31",
   "birth_place": "Blaricum",
@@ -76,15 +76,7 @@
   "awards": [],
   "facts": [
     {
-      "text": "Flamingo is of Surinamese and Indonesian descent.",
-      "source_url": "https://en.wikipedia.org/wiki/Ryan_Flamingo"
-    },
-    {
       "text": "He signed a five-year contract with PSV Eindhoven in July 2024.",
-      "source_url": "https://en.wikipedia.org/wiki/Ryan_Flamingo"
-    },
-    {
-      "text": "Flamingo made his Eredivisie debut on 7 August 2022 against Feyenoord.",
       "source_url": "https://en.wikipedia.org/wiki/Ryan_Flamingo"
     }
   ],
@@ -106,7 +98,7 @@
     "https://commons.wikimedia.org/wiki/File:GAE_-_FC_Utrecht_-_Ryan_Flamingo).jpg"
   ],
   "review": {
-    "status": "checked",
+    "status": "approved",
     "flags": [
       "no_club_stats",
       "no_national_spell"
@@ -122,7 +114,9 @@
       {
         "type": "fact",
         "text": "Flamingo is of Surinamese and Indonesian descent.",
-        "quote": "Flamingo is of Surinamese and Indonesian descent."
+        "quote": "Flamingo is of Surinamese and Indonesian descent.",
+        "rejected": true,
+        "reason": "spot check (task 536): family origin is private life"
       },
       {
         "type": "fact",
@@ -132,7 +126,9 @@
       {
         "type": "fact",
         "text": "Flamingo made his Eredivisie debut on 7 August 2022 against Feyenoord.",
-        "quote": "Flamingo made his debut in the Eredivisie on 7 August 2022, appearing as a substitute in a 5–2 defeat against Feyenoord"
+        "quote": "Flamingo made his debut in the Eredivisie on 7 August 2022, appearing as a substitute in a 5–2 defeat against Feyenoord",
+        "rejected": true,
+        "reason": "spot check (task 536): repeats the 7 August 2022 debut event"
       },
       {
         "type": "fact",
@@ -172,7 +168,8 @@
       }
     ],
     "drafted_by": "qwen3.6-35b-a3b on agent007",
-    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check",
+    "approved_by": "Opus spot check, task 830"
   },
   "team": "PSV Eindhoven",
   "squad_number": 6

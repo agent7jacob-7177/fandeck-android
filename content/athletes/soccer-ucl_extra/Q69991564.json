@@ -2,7 +2,7 @@
   "id": "Q69991564",
   "name": "Samuele Ricci",
   "sport": "soccer",
-  "reviewed": false,
+  "reviewed": true,
   "description": "Italian association football player",
   "birth_date": "2001-08-21",
   "birth_place": "Pisa",
@@ -71,7 +71,7 @@
     "https://commons.wikimedia.org/wiki/File:Lens_-_Torino_FC_(02-08-2023)_35_(cropped).jpg"
   ],
   "review": {
-    "status": "checked",
+    "status": "approved",
     "flags": [
       "no_club_stats",
       "fewer_than_3_facts",
@@ -132,7 +132,8 @@
       }
     ],
     "drafted_by": "qwen3.6-35b-a3b on agent007",
-    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check",
+    "approved_by": "Opus spot check, task 830"
   },
   "team": "Como",
   "squad_number": 21

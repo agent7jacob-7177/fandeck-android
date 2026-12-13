@@ -2,7 +2,7 @@
   "id": "Q64591624",
   "name": "Dmytro Riznyk",
   "sport": "soccer",
-  "reviewed": false,
+  "reviewed": true,
   "description": "Ukrainian association football player",
   "birth_date": "1999-01-30",
   "birth_place": "Poltava",
@@ -87,7 +87,7 @@
       "source_url": "https://en.wikipedia.org/wiki/Dmytro_Riznyk"
     },
     {
-      "text": "Riznyk made 15 saves in a game against PSV on 27 November 2024, setting a record for the most saves in a single UCL or European Cup game.",
+      "text": "On 27 November 2024, Riznyk made 15 saves against PSV, at the time the most ever in a single UCL or European Cup game.",
       "source_url": "https://en.wikipedia.org/wiki/Dmytro_Riznyk"
     }
   ],
@@ -95,7 +95,7 @@
     {
       "date": "2019-10-26",
       "kind": "debut",
-      "text": "Riznyk made his debut as a start-squad player for Vorskla Poltava in the Ukrainian Premier League against FC Zorya Luhansk.",
+      "text": "Riznyk made his first start for Vorskla Poltava, in a Ukrainian Premier League loss to FC Zorya Luhansk.",
       "source_url": "https://en.wikipedia.org/wiki/Dmytro_Riznyk"
     },
     {
@@ -114,7 +114,7 @@
     "https://commons.wikimedia.org/wiki/File:Dmytro_Riznyk_(cropped).jpg"
   ],
   "review": {
-    "status": "checked",
+    "status": "approved",
     "flags": [
       "no_club_stats",
       "record_claim",
@@ -140,13 +140,17 @@
       },
       {
         "type": "fact",
-        "text": "Riznyk made 15 saves in a game against PSV on 27 November 2024, setting a record for the most saves in a single UCL or European Cup game.",
-        "quote": "On 27 November 2024 in a game against PSV, Riznyk made 15 saves. The most ever in a single UCL or European Cup game."
+        "text": "On 27 November 2024, Riznyk made 15 saves against PSV, at the time the most ever in a single UCL or European Cup game.",
+        "quote": "On 27 November 2024 in a game against PSV, Riznyk made 15 saves. The most ever in a single UCL or European Cup game.",
+        "fixed_from": "Riznyk made 15 saves in a game against PSV on 27 November 2024, setting a record for the most saves in a single UCL or European Cup game.",
+        "fix_reason": "spot check (task 536): record dated to the quote's match"
       },
       {
         "type": "event",
-        "text": "Riznyk made his debut as a start-squad player for Vorskla Poltava in the Ukrainian Premier League against FC Zorya Luhansk.",
-        "quote": "He made his debut as a start-squad player for Vorskla Poltava in the Ukrainian Premier League in a losing match against FC Zorya Luhansk on 26 October 2019."
+        "text": "Riznyk made his first start for Vorskla Poltava, in a Ukrainian Premier League loss to FC Zorya Luhansk.",
+        "quote": "He made his debut as a start-squad player for Vorskla Poltava in the Ukrainian Premier League in a losing match against FC Zorya Luhansk on 26 October 2019.",
+        "fixed_from": "Riznyk made his debut as a start-squad player for Vorskla Poltava in the Ukrainian Premier League against FC Zorya Luhansk.",
+        "fix_reason": "spot check (task 536): 'debut as a start-squad player' is not readable English"
       },
       {
         "type": "event",
@@ -169,7 +173,8 @@
       }
     ],
     "drafted_by": "qwen3.6-35b-a3b on agent007",
-    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check",
+    "approved_by": "Opus spot check, task 830"
   },
   "team": "Shakhtar Donetsk",
   "squad_number": 31

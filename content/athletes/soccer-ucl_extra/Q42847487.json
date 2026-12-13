@@ -2,7 +2,7 @@
   "id": "Q42847487",
   "name": "Billy Gilmour",
   "sport": "soccer",
-  "reviewed": false,
+  "reviewed": true,
   "description": "Scottish association football player",
   "birth_date": "2001-06-11",
   "birth_place": "Irvine",
@@ -54,10 +54,6 @@
   "awards": [],
   "facts": [
     {
-      "text": "Gilmour transferred to Brighton & Hove Albion on a permanent basis in September 2022.",
-      "source_url": "https://en.wikipedia.org/wiki/Billy_Gilmour"
-    },
-    {
       "text": "Gilmour signed for Napoli in August 2024 and won the Scudetto in his first season.",
       "source_url": "https://en.wikipedia.org/wiki/Billy_Gilmour"
     },
@@ -90,7 +86,7 @@
     "https://commons.wikimedia.org/wiki/File:Billy_Gilmour_2021-08-07_1_(cropped)_(cropped).jpg"
   ],
   "review": {
-    "status": "checked",
+    "status": "approved",
     "flags": [
       "no_club_stats",
       "record_claim",
@@ -113,7 +109,9 @@
       {
         "type": "fact",
         "text": "Gilmour transferred to Brighton & Hove Albion on a permanent basis in September 2022.",
-        "quote": "before he signed with Brighton & Hove Albion on a permanent basis in September 2022"
+        "quote": "before he signed with Brighton & Hove Albion on a permanent basis in September 2022",
+        "rejected": true,
+        "reason": "spot check (task 536): repeats the 1 September 2022 transfer event"
       },
       {
         "type": "fact",
@@ -155,7 +153,8 @@
       }
     ],
     "drafted_by": "qwen3.6-35b-a3b on agent007",
-    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check",
+    "approved_by": "Opus spot check, task 830"
   },
   "team": "Napoli",
   "squad_number": 6

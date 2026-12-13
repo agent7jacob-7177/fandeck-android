@@ -2,7 +2,7 @@
   "id": "Q14432450",
   "name": "Mijat Gaćinović",
   "sport": "soccer",
-  "reviewed": false,
+  "reviewed": true,
   "description": "Serbian football player",
   "birth_date": "1995-02-08",
   "birth_place": "Novi Sad",
@@ -189,7 +189,7 @@
     "https://commons.wikimedia.org/wiki/File:MijatGacinovic.jpg"
   ],
   "review": {
-    "status": "checked",
+    "status": "approved",
     "flags": [
       "fewer_than_3_facts",
       "no_national_spell"
@@ -253,7 +253,8 @@
       }
     ],
     "drafted_by": "qwen3.6-35b-a3b on agent007",
-    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check",
+    "approved_by": "Opus spot check, task 830"
   },
   "team": "AEK Athens",
   "squad_number": 8

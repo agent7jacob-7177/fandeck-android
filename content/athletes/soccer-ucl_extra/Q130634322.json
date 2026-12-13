@@ -2,7 +2,7 @@
   "id": "Q130634322",
   "name": "David Moses",
   "sport": "soccer",
-  "reviewed": false,
+  "reviewed": true,
   "description": "Nigerian footballer",
   "birth_date": "2004-01-20",
   "birth_place": "Nigeria",
@@ -20,16 +20,7 @@
   },
   "teams": [],
   "awards": [],
-  "facts": [
-    {
-      "text": "David Moses helped MFK Karviná promote to the Czech First League.",
-      "source_url": "https://en.wikipedia.org/wiki/David_Moses_(footballer)"
-    },
-    {
-      "text": "David Moses won the Czech First League title with Slavia Prague in the 2024–25 and 2025–26 seasons.",
-      "source_url": "https://en.wikipedia.org/wiki/David_Moses_(footballer)"
-    }
-  ],
+  "facts": [],
   "events": [
     {
       "date": "2022-03",
@@ -42,12 +33,6 @@
       "kind": "other",
       "text": "David Moses transferred to Slavia Prague.",
       "source_url": "https://en.wikipedia.org/wiki/David_Moses_(footballer)"
-    },
-    {
-      "date": "2026-05-14",
-      "kind": "other",
-      "text": "David Moses was banned for eight matches for elbowing Petr Hodouš.",
-      "source_url": "https://en.wikipedia.org/wiki/David_Moses_(footballer)"
     }
   ],
   "links": {
@@ -58,7 +43,7 @@
     "https://en.wikipedia.org/wiki/David_Moses_(footballer)"
   ],
   "review": {
-    "status": "checked",
+    "status": "approved",
     "flags": [
       "no_photo",
       "no_teams",
@@ -85,12 +70,16 @@
       {
         "type": "fact",
         "text": "David Moses helped MFK Karviná promote to the Czech First League.",
-        "quote": "He helped his team promote to the Czech First League."
+        "quote": "He helped his team promote to the Czech First League.",
+        "rejected": true,
+        "reason": "spot check (task 536): quote says 'his team'; teams list is empty, so Karviná cannot be named"
       },
       {
         "type": "fact",
         "text": "David Moses won the Czech First League title with Slavia Prague in the 2024–25 and 2025–26 seasons.",
-        "quote": "Czech First League: 2024–25, 2025–26"
+        "quote": "Czech First League: 2024–25, 2025–26",
+        "rejected": true,
+        "reason": "spot check (task 536): honours line does not name the club; teams list is empty"
       },
       {
         "type": "event",
@@ -111,11 +100,14 @@
       {
         "type": "event",
         "text": "David Moses was banned for eight matches for elbowing Petr Hodouš.",
-        "quote": "On 14 May 2026, Moses was banned by the LFA Disciplinary commission for eight matches after he elbowed defender Petr Hodouš to the head and broke his jaw in the away match against Slovan Liberec."
+        "quote": "On 14 May 2026, Moses was banned by the LFA Disciplinary commission for eight matches after he elbowed defender Petr Hodouš to the head and broke his jaw in the away match against Slovan Liberec.",
+        "rejected": true,
+        "reason": "spot check (task 536): disciplinary ban"
       }
     ],
     "drafted_by": "qwen3.6-35b-a3b on agent007",
-    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check",
+    "approved_by": "Opus spot check, task 830"
   },
   "team": "Slavia Prague",
   "squad_number": 16

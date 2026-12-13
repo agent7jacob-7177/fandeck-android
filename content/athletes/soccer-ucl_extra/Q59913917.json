@@ -2,7 +2,7 @@
   "id": "Q59913917",
   "name": "Curtis Jones",
   "sport": "soccer",
-  "reviewed": false,
+  "reviewed": true,
   "description": "English association football player (born 2001)",
   "birth_date": "2001-01-30",
   "birth_place": "Liverpool",
@@ -156,7 +156,7 @@
     "https://commons.wikimedia.org/wiki/File:Curtis_Jones_in_2022.jpg"
   ],
   "review": {
-    "status": "checked",
+    "status": "approved",
     "flags": [
       "fewer_than_3_facts",
       "record_claim",
@@ -224,7 +224,8 @@
       }
     ],
     "drafted_by": "qwen3.6-35b-a3b on agent007",
-    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check",
+    "approved_by": "Opus spot check, task 830"
   },
   "team": "Inter Milan",
   "squad_number": 21

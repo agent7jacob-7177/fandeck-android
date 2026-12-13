@@ -2,7 +2,7 @@
   "id": "Q114391630",
   "name": "Rauf Rustamli",
   "sport": "soccer",
-  "reviewed": false,
+  "reviewed": true,
   "description": "Azerbaijani footballer",
   "birth_date": "2003-11-01",
   "birth_place": "Azerbaijan",
@@ -48,7 +48,7 @@
     "https://en.wikipedia.org/wiki/Rauf_Rustamli"
   ],
   "review": {
-    "status": "checked",
+    "status": "approved",
     "flags": [
       "no_photo",
       "no_teams",
@@ -95,7 +95,8 @@
       }
     ],
     "drafted_by": "qwen3.6-35b-a3b on agent007",
-    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check",
+    "approved_by": "Opus spot check, task 830"
   },
   "team": "Sabah",
   "squad_number": 16

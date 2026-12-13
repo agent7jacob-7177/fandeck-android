@@ -2,7 +2,7 @@
   "id": "Q118436045",
   "name": "Amara Diouf",
   "sport": "soccer",
-  "reviewed": false,
+  "reviewed": true,
   "description": "Senegalese footballer",
   "birth_date": "2008-06-07",
   "birth_place": "Pikine",
@@ -51,7 +51,7 @@
   "events": [
     {
       "date": "2022-11-14",
-      "kind": "debut",
+      "kind": "other",
       "text": "Diouf was promoted to the first team of Génération Foot at the age of fourteen.",
       "source_url": "https://en.wikipedia.org/wiki/Amara_Diouf"
     },
@@ -71,7 +71,7 @@
     "https://en.wikipedia.org/wiki/Amara_Diouf"
   ],
   "review": {
-    "status": "checked",
+    "status": "approved",
     "flags": [
       "no_photo",
       "no_club_stats",
@@ -111,7 +111,9 @@
       {
         "type": "event",
         "text": "Diouf was promoted to the first team of Génération Foot at the age of fourteen.",
-        "quote": "Diouf was promoted to the first team of Génération Foot at the age of fourteen on 14 November 2022"
+        "quote": "Diouf was promoted to the first team of Génération Foot at the age of fourteen on 14 November 2022",
+        "fixed_from": "Diouf was promoted to the first team of Génération Foot at the age of fourteen.",
+        "fix_reason": "spot check (task 536): a promotion, not a debut"
       },
       {
         "type": "event",
@@ -132,7 +134,8 @@
       }
     ],
     "drafted_by": "qwen3.6-35b-a3b on agent007",
-    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check",
+    "approved_by": "Opus spot check, task 830"
   },
   "team": "Fenerbahçe",
   "squad_number": 30

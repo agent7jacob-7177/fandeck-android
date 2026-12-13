@@ -2,7 +2,7 @@
   "id": "Q135394784",
   "name": "Renato Nhaga",
   "sport": "soccer",
-  "reviewed": false,
+  "reviewed": true,
   "description": "Guinean-Bissau association football player",
   "birth_date": "2007-03-27",
   "birth_place": "Bissau",
@@ -37,7 +37,7 @@
     {
       "date": "2022",
       "kind": "other",
-      "text": "Nhaga moved to Portugal and was originally banned from playing football for administrative reasons.",
+      "text": "Nhaga moved to Portugal in 2022.",
       "source_url": "https://en.wikipedia.org/wiki/Renato_Nhaga"
     },
     {
@@ -68,7 +68,7 @@
     "https://commons.wikimedia.org/wiki/File:Renato_Nhaga_Galatasaray_20261123_(6)_(cropped).JPG"
   ],
   "review": {
-    "status": "checked",
+    "status": "approved",
     "flags": [
       "no_teams",
       "fewer_than_3_facts",
@@ -103,8 +103,10 @@
       },
       {
         "type": "event",
-        "text": "Nhaga moved to Portugal and was originally banned from playing football for administrative reasons.",
-        "quote": "Nhaga moved to Portugal in 2022 and was originally banned from playing football for administrative reasons."
+        "text": "Nhaga moved to Portugal in 2022.",
+        "quote": "Nhaga moved to Portugal in 2022 and was originally banned from playing football for administrative reasons.",
+        "fixed_from": "Nhaga moved to Portugal and was originally banned from playing football for administrative reasons.",
+        "fix_reason": "spot check (task 536): administrative playing ban is a legal matter"
       },
       {
         "type": "event",
@@ -129,7 +131,8 @@
       }
     ],
     "drafted_by": "qwen3.6-35b-a3b on agent007",
-    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check",
+    "approved_by": "Opus spot check, task 830"
   },
   "team": "Galatasaray",
   "squad_number": 74

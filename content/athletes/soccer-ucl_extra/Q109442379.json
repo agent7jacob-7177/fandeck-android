@@ -2,7 +2,7 @@
   "id": "Q109442379",
   "name": "Kâzımcan Karataş",
   "sport": "soccer",
-  "reviewed": false,
+  "reviewed": true,
   "description": "Turkish association football player (born 2003)",
   "birth_date": "2003-01-16",
   "birth_place": "İzmir",
@@ -60,7 +60,7 @@
     {
       "date": "2022-08-13",
       "kind": "debut",
-      "text": "Karataş earned his first cap with Galatasaray in a match against Giresunspor.",
+      "text": "Karataş made his Galatasaray debut as a 77th-minute substitute against Giresunspor.",
       "source_url": "https://en.wikipedia.org/wiki/Kaz%C4%B1mcan_Karata%C5%9F"
     },
     {
@@ -80,7 +80,7 @@
     "https://commons.wikimedia.org/wiki/File:Kaz%C4%B1mcan_Karata%C5%9F_Galatasaray_20261123_(9)_(cropped).JPG"
   ],
   "review": {
-    "status": "checked",
+    "status": "approved",
     "flags": [
       "no_club_stats",
       "no_national_spell",
@@ -128,8 +128,10 @@
       },
       {
         "type": "event",
-        "text": "Karataş earned his first cap with Galatasaray in a match against Giresunspor.",
-        "quote": "He earned his first cap with Galatasaray on 13 August 2022, Saturday, coming from bench on 77th minute in match week 2 encounter against Giresunspor"
+        "text": "Karataş made his Galatasaray debut as a 77th-minute substitute against Giresunspor.",
+        "quote": "He earned his first cap with Galatasaray on 13 August 2022, Saturday, coming from bench on 77th minute in match week 2 encounter against Giresunspor",
+        "fixed_from": "Karataş earned his first cap with Galatasaray in a match against Giresunspor.",
+        "fix_reason": "spot check (task 536): 'first cap' is for national teams"
       },
       {
         "type": "event",
@@ -138,7 +140,8 @@
       }
     ],
     "drafted_by": "qwen3.6-35b-a3b on agent007",
-    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check",
+    "approved_by": "Opus spot check, task 830"
   },
   "team": "Galatasaray",
   "squad_number": 88

@@ -2,7 +2,7 @@
   "id": "Q15620192",
   "name": "Vedat Muriqi",
   "sport": "soccer",
-  "reviewed": false,
+  "reviewed": true,
   "description": "Kosovan association football player",
   "birth_date": "1994-04-24",
   "birth_place": "Prizren",
@@ -194,16 +194,7 @@
     }
   ],
   "awards": [],
-  "facts": [
-    {
-      "text": "Muriqi became Kosovo's all-time top goalscorer for the national team.",
-      "source_url": "https://en.wikipedia.org/wiki/Vedat_Muriqi"
-    },
-    {
-      "text": "Muriqi acquired Turkish citizenship in July 2015 under the name Vedat Muriç.",
-      "source_url": "https://en.wikipedia.org/wiki/Vedat_Muriqi"
-    }
-  ],
+  "facts": [],
   "events": [
     {
       "date": "2013-02-04",
@@ -222,7 +213,7 @@
     "https://commons.wikimedia.org/wiki/File:Vedat_Muriqi_19_Fenerbah%C3%A7e_20260805_(5).JPG"
   ],
   "review": {
-    "status": "checked",
+    "status": "approved",
     "flags": [
       "fewer_than_3_facts",
       "record_claim",
@@ -239,12 +230,16 @@
       {
         "type": "fact",
         "text": "Muriqi became Kosovo's all-time top goalscorer for the national team.",
-        "quote": "he became the country's all-time top goalscorer"
+        "quote": "he became the country's all-time top goalscorer",
+        "rejected": true,
+        "reason": "spot check (task 536): all-time top scorer with no date in the quote"
       },
       {
         "type": "fact",
         "text": "Muriqi acquired Turkish citizenship in July 2015 under the name Vedat Muriç.",
-        "quote": "acquired Turkish citizenship in July 2015 under the naturalized name Vedat Muriç"
+        "quote": "acquired Turkish citizenship in July 2015 under the naturalized name Vedat Muriç",
+        "rejected": true,
+        "reason": "spot check (task 536): citizenship is private life"
       },
       {
         "type": "fact",
@@ -283,7 +278,8 @@
       }
     ],
     "drafted_by": "qwen3.6-35b-a3b on agent007",
-    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check",
+    "approved_by": "Opus spot check, task 830"
   },
   "team": "Fenerbahçe",
   "squad_number": 19

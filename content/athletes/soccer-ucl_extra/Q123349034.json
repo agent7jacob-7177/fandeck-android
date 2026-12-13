@@ -2,7 +2,7 @@
   "id": "Q123349034",
   "name": "Victor Froholdt",
   "sport": "soccer",
-  "reviewed": false,
+  "reviewed": true,
   "description": "Danish footballer",
   "birth_date": "2006-02-25",
   "birth_place": "Vallensbæk",
@@ -37,10 +37,6 @@
   "awards": [],
   "facts": [
     {
-      "text": "Froholdt's transfer to Porto was reported as a record sale for Copenhagen with a fee of €20 million plus €2 million in bonuses.",
-      "source_url": "https://en.wikipedia.org/wiki/Victor_Froholdt"
-    },
-    {
       "text": "Froholdt won the Danish Superliga and Danish Cup titles with Copenhagen in the 2024–25 season.",
       "source_url": "https://en.wikipedia.org/wiki/Victor_Froholdt"
     }
@@ -49,7 +45,7 @@
     {
       "date": "2018",
       "kind": "other",
-      "text": "Froholdt moved to Copenhagen's youth academy.",
+      "text": "In 2018, Froholdt moved to Copenhagen at the age of 12.",
       "source_url": "https://en.wikipedia.org/wiki/Victor_Froholdt"
     },
     {
@@ -73,7 +69,7 @@
     {
       "date": "2025-08-11",
       "kind": "debut",
-      "text": "Froholdt made his club debut for Porto in a Primeira Liga match against Vitória de Guimarães.",
+      "text": "Froholdt made his club debut, starting in a Primeira Liga match against Vitória de Guimarães.",
       "source_url": "https://en.wikipedia.org/wiki/Victor_Froholdt"
     }
   ],
@@ -87,7 +83,7 @@
     "https://commons.wikimedia.org/wiki/File:FC_Salzburg_gegen_FC_Porto_(2025-09-25_UEFA_Euro_League_)_87_(Victor_Froholdt).jpg"
   ],
   "review": {
-    "status": "checked",
+    "status": "approved",
     "flags": [
       "no_club_stats",
       "fewer_than_3_facts",
@@ -112,7 +108,9 @@
       {
         "type": "fact",
         "text": "Froholdt's transfer to Porto was reported as a record sale for Copenhagen with a fee of €20 million plus €2 million in bonuses.",
-        "quote": "Froholdt's transfer was a record sale for Copenhagen, with a fee of €20 million plus €2 million in bonuses"
+        "quote": "Froholdt's transfer was a record sale for Copenhagen, with a fee of €20 million plus €2 million in bonuses",
+        "rejected": true,
+        "reason": "spot check (task 536): record sale with no date in the quote"
       },
       {
         "type": "fact",
@@ -127,8 +125,10 @@
       },
       {
         "type": "event",
-        "text": "Froholdt moved to Copenhagen's youth academy.",
-        "quote": "in 2018, moved to Copenhagen at the age of 12"
+        "text": "In 2018, Froholdt moved to Copenhagen at the age of 12.",
+        "quote": "in 2018, moved to Copenhagen at the age of 12",
+        "fixed_from": "Froholdt moved to Copenhagen's youth academy.",
+        "fix_reason": "spot check (task 536): quote does not say 'youth academy'"
       },
       {
         "type": "event",
@@ -147,12 +147,15 @@
       },
       {
         "type": "event",
-        "text": "Froholdt made his club debut for Porto in a Primeira Liga match against Vitória de Guimarães.",
-        "quote": "On 11 August 2025, Froholdt made his club debut, starting in a Primeira Liga match against Vitória de Guimarães"
+        "text": "Froholdt made his club debut, starting in a Primeira Liga match against Vitória de Guimarães.",
+        "quote": "On 11 August 2025, Froholdt made his club debut, starting in a Primeira Liga match against Vitória de Guimarães",
+        "fixed_from": "Froholdt made his club debut for Porto in a Primeira Liga match against Vitória de Guimarães.",
+        "fix_reason": "spot check (task 536): quote does not name the club; Porto is not in the teams list"
       }
     ],
     "drafted_by": "qwen3.6-35b-a3b on agent007",
-    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check",
+    "approved_by": "Opus spot check, task 830"
   },
   "team": "Porto",
   "squad_number": 8

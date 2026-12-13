@@ -2,7 +2,7 @@
   "id": "Q96483798",
   "name": "Jesper Daland",
   "sport": "soccer",
-  "reviewed": false,
+  "reviewed": true,
   "description": "Norwegian footballer",
   "birth_date": "2000-01-06",
   "birth_place": "Kristiansand Municipality",
@@ -56,7 +56,7 @@
     {
       "date": "2021-07-24",
       "kind": "debut",
-      "text": "Daland made his debut for Cercle Brugge as a starter in a match against Beerschot.",
+      "text": "Daland made his debut as a starter in a match against Beerschot.",
       "source_url": "https://en.wikipedia.org/wiki/Jesper_Daland"
     },
     {
@@ -81,7 +81,7 @@
     "https://commons.wikimedia.org/wiki/File:JesperDalandjunui2024.jpg"
   ],
   "review": {
-    "status": "checked",
+    "status": "approved",
     "flags": [
       "no_club_stats",
       "fewer_than_3_facts",
@@ -126,8 +126,10 @@
       },
       {
         "type": "event",
-        "text": "Daland made his debut for Cercle Brugge as a starter in a match against Beerschot.",
-        "quote": "He made his debut as a starter on 24 July 2021 in a match against Beerschot"
+        "text": "Daland made his debut as a starter in a match against Beerschot.",
+        "quote": "He made his debut as a starter on 24 July 2021 in a match against Beerschot",
+        "fixed_from": "Daland made his debut for Cercle Brugge as a starter in a match against Beerschot.",
+        "fix_reason": "spot check (task 536): quote does not name the club; Cercle Brugge is not in the teams list"
       },
       {
         "type": "event",
@@ -141,7 +143,8 @@
       }
     ],
     "drafted_by": "qwen3.6-35b-a3b on agent007",
-    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check",
+    "approved_by": "Opus spot check, task 830"
   },
   "team": "Viking",
   "squad_number": 27

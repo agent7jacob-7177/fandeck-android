@@ -2,7 +2,7 @@
   "id": "Q38245742",
   "name": "Mile Svilar",
   "sport": "soccer",
-  "reviewed": false,
+  "reviewed": true,
   "description": "Serbian association football player",
   "birth_date": "1999-08-27",
   "birth_place": "Antwerp",
@@ -56,7 +56,7 @@
   "awards": [],
   "facts": [
     {
-      "text": "Svilar signed his first professional contract with Anderlecht on 27 August 2015.",
+      "text": "Svilar signed his first professional contract on 27 August 2015.",
       "source_url": "https://en.wikipedia.org/wiki/Mile_Svilar"
     },
     {
@@ -87,7 +87,7 @@
     "https://commons.wikimedia.org/wiki/File:Web_Summit_2017_-_Press_Conferences_CG1_7321_(38213808892)_(cropped).jpg"
   ],
   "review": {
-    "status": "checked",
+    "status": "approved",
     "flags": [
       "no_club_stats",
       "fewer_than_3_facts",
@@ -103,8 +103,10 @@
       },
       {
         "type": "fact",
-        "text": "Svilar signed his first professional contract with Anderlecht on 27 August 2015.",
-        "quote": "signing his first professional contract with the club on 27 August 2015"
+        "text": "Svilar signed his first professional contract on 27 August 2015.",
+        "quote": "signing his first professional contract with the club on 27 August 2015",
+        "fixed_from": "Svilar signed his first professional contract with Anderlecht on 27 August 2015.",
+        "fix_reason": "spot check (task 536): quote says 'the club'; teams list has no club in 2015"
       },
       {
         "type": "fact",
@@ -155,7 +157,8 @@
       }
     ],
     "drafted_by": "qwen3.6-35b-a3b on agent007",
-    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check",
+    "approved_by": "Opus spot check, task 830"
   },
   "team": "Roma",
   "squad_number": 99

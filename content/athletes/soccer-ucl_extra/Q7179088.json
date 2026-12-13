@@ -2,7 +2,7 @@
   "id": "Q7179088",
   "name": "Petros Mantalos",
   "sport": "soccer",
-  "reviewed": false,
+  "reviewed": true,
   "description": "Greek footballer",
   "birth_date": "1991-08-31",
   "birth_place": "Komotini",
@@ -105,7 +105,7 @@
     {
       "date": "2013-07",
       "kind": "other",
-      "text": "Mantalos agreed to join AEK Athens from Skoda Xanthi for a fee of around €500,000.",
+      "text": "Mantalos agreed to join AEK from the 2014–15 season, for a reported fee of around €500,000.",
       "source_url": "https://en.wikipedia.org/wiki/Petros_Mantalos"
     },
     {
@@ -130,7 +130,7 @@
     "https://commons.wikimedia.org/wiki/File:Petros_Mantalos.jpg"
   ],
   "review": {
-    "status": "checked",
+    "status": "approved",
     "flags": [
       "fewer_than_3_facts",
       "no_national_spell"
@@ -169,8 +169,10 @@
       },
       {
         "type": "event",
-        "text": "Mantalos agreed to join AEK Athens from Skoda Xanthi for a fee of around €500,000.",
-        "quote": "In July 2013, Mantalos agreed to join AEK from the 2014–15 season. The fee was reported as around €500,000."
+        "text": "Mantalos agreed to join AEK from the 2014–15 season, for a reported fee of around €500,000.",
+        "quote": "In July 2013, Mantalos agreed to join AEK from the 2014–15 season. The fee was reported as around €500,000.",
+        "fixed_from": "Mantalos agreed to join AEK Athens from Skoda Xanthi for a fee of around €500,000.",
+        "fix_reason": "spot check (task 536): quote does not name Skoda Xanthi"
       },
       {
         "type": "event",
@@ -196,7 +198,8 @@
       }
     ],
     "drafted_by": "qwen3.6-35b-a3b on agent007",
-    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check",
+    "approved_by": "Opus spot check, task 830"
   },
   "team": "AEK Athens",
   "squad_number": 20

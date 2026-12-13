@@ -2,7 +2,7 @@
   "id": "Q28718331",
   "name": "Erik Botheim",
   "sport": "soccer",
-  "reviewed": false,
+  "reviewed": true,
   "description": "association football player",
   "birth_date": "2000-01-10",
   "countries": [
@@ -64,7 +64,7 @@
   "awards": [],
   "facts": [
     {
-      "text": "He scored his first hat-trick against Tromsø on 10 August 2019 while playing for Rosenborg.",
+      "text": "Botheim scored his first hat-trick against Tromsø on 10 August 2019.",
       "source_url": "https://en.wikipedia.org/wiki/Erik_Botheim"
     },
     {
@@ -92,7 +92,7 @@
     {
       "date": "2024-05-24",
       "kind": "milestone",
-      "text": "Botheim scored a hat-trick for Malmö FF in a 5–0 win against Kalmar FF.",
+      "text": "Botheim scored a first-half hat-trick in a 5–0 win against Kalmar FF.",
       "source_url": "https://en.wikipedia.org/wiki/Erik_Botheim"
     },
     {
@@ -112,7 +112,7 @@
     "https://commons.wikimedia.org/wiki/File:Erik_Botheim_2021_(cropped).jpg"
   ],
   "review": {
-    "status": "checked",
+    "status": "approved",
     "flags": [
       "no_club_stats",
       "record_claim",
@@ -135,8 +135,10 @@
       },
       {
         "type": "fact",
-        "text": "He scored his first hat-trick against Tromsø on 10 August 2019 while playing for Rosenborg.",
-        "quote": "on 10 August 2019, Botheim scored his first hattrick, again scoring against Tromsø"
+        "text": "Botheim scored his first hat-trick against Tromsø on 10 August 2019.",
+        "quote": "on 10 August 2019, Botheim scored his first hattrick, again scoring against Tromsø",
+        "fixed_from": "He scored his first hat-trick against Tromsø on 10 August 2019 while playing for Rosenborg.",
+        "fix_reason": "spot check (task 536): quote does not name the club; teams list has no dates"
       },
       {
         "type": "fact",
@@ -166,8 +168,10 @@
       },
       {
         "type": "event",
-        "text": "Botheim scored a hat-trick for Malmö FF in a 5–0 win against Kalmar FF.",
-        "quote": "On 24 May 2024, Botheim scored a first-half hat-trick in a 5–0 win against Kalmar FF"
+        "text": "Botheim scored a first-half hat-trick in a 5–0 win against Kalmar FF.",
+        "quote": "On 24 May 2024, Botheim scored a first-half hat-trick in a 5–0 win against Kalmar FF",
+        "fixed_from": "Botheim scored a hat-trick for Malmö FF in a 5–0 win against Kalmar FF.",
+        "fix_reason": "spot check (task 536): quote does not name the club; teams list has no dates"
       },
       {
         "type": "event",
@@ -176,7 +180,8 @@
       }
     ],
     "drafted_by": "qwen3.6-35b-a3b on agent007",
-    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check",
+    "approved_by": "Opus spot check, task 830"
   },
   "team": "Viking",
   "squad_number": 22

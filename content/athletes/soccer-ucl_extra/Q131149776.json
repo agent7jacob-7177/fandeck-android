@@ -2,7 +2,7 @@
   "id": "Q131149776",
   "name": "Nidal Čelik",
   "sport": "soccer",
-  "reviewed": false,
+  "reviewed": true,
   "description": "Bosnian footballer",
   "birth_date": "2006-07-17",
   "birth_place": "Sarajevo",
@@ -126,7 +126,7 @@
     "https://commons.wikimedia.org/wiki/File:%C4%8Celik_rcl_asse_2425.png"
   ],
   "review": {
-    "status": "checked",
+    "status": "approved",
     "flags": [
       "fewer_than_3_facts",
       "no_national_spell"
@@ -186,7 +186,8 @@
       }
     ],
     "drafted_by": "qwen3.6-35b-a3b on agent007",
-    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check",
+    "approved_by": "Opus spot check, task 830"
   },
   "team": "Lens",
   "squad_number": 4

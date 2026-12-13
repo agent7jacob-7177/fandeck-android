@@ -2,7 +2,7 @@
   "id": "Q138561908",
   "name": "Wiktor Nowak",
   "sport": "soccer",
-  "reviewed": false,
+  "reviewed": true,
   "description": "Polish footballer",
   "birth_date": "2004-09-20",
   "birth_place": "Drobin",
@@ -49,7 +49,7 @@
     },
     {
       "date": "2022",
-      "kind": "debut",
+      "kind": "other",
       "text": "Nowak was promoted to Znicz Pruszków's senior team.",
       "source_url": "https://en.wikipedia.org/wiki/Wiktor_Nowak"
     },
@@ -75,7 +75,7 @@
     "https://commons.wikimedia.org/wiki/File:SK_Slavia_Praha_20261019_(17)_(Wiktor_Nowak).JPG"
   ],
   "review": {
-    "status": "checked",
+    "status": "approved",
     "flags": [
       "no_teams",
       "club_not_in_teams",
@@ -112,7 +112,9 @@
       {
         "type": "event",
         "text": "Nowak was promoted to Znicz Pruszków's senior team.",
-        "quote": "He was promoted to Znicz Pruszków's senior team in 2022"
+        "quote": "He was promoted to Znicz Pruszków's senior team in 2022",
+        "fixed_from": "Nowak was promoted to Znicz Pruszków's senior team.",
+        "fix_reason": "spot check (task 536): a promotion, not a debut"
       },
       {
         "type": "event",
@@ -132,7 +134,8 @@
       }
     ],
     "drafted_by": "qwen3.6-35b-a3b on agent007",
-    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check",
+    "approved_by": "Opus spot check, task 830"
   },
   "team": "Slavia Prague",
   "squad_number": 30

@@ -2,7 +2,7 @@
   "id": "Q131905664",
   "name": "Giorgio De Marzi",
   "sport": "soccer",
-  "reviewed": false,
+  "reviewed": true,
   "description": "American soccer player",
   "birth_date": "2007-04-18",
   "birth_place": "Lancaster",
@@ -38,8 +38,8 @@
     },
     {
       "date": "2024-12-29",
-      "kind": "debut",
-      "text": "He was first named on a matchday squad for the first team during a 1–1 away draw with AC Milan.",
+      "kind": "other",
+      "text": "De Marzi was first named in a first-team matchday squad for a 1–1 away draw with AC Milan.",
       "source_url": "https://en.wikipedia.org/wiki/Giorgio_De_Marzi"
     },
     {
@@ -57,7 +57,7 @@
     "https://en.wikipedia.org/wiki/Giorgio_De_Marzi"
   ],
   "review": {
-    "status": "checked",
+    "status": "approved",
     "flags": [
       "no_photo",
       "no_teams",
@@ -98,8 +98,10 @@
       },
       {
         "type": "event",
-        "text": "He was first named on a matchday squad for the first team during a 1–1 away draw with AC Milan.",
-        "quote": "On December 29, 2024, he was first named on a matchday squad for the first team during a 1–1 away draw with AC Milan in the league"
+        "text": "De Marzi was first named in a first-team matchday squad for a 1–1 away draw with AC Milan.",
+        "quote": "On December 29, 2024, he was first named on a matchday squad for the first team during a 1–1 away draw with AC Milan in the league",
+        "fixed_from": "He was first named on a matchday squad for the first team during a 1–1 away draw with AC Milan.",
+        "fix_reason": "spot check (task 536): named in a squad, not a debut"
       },
       {
         "type": "event",
@@ -108,7 +110,8 @@
       }
     ],
     "drafted_by": "qwen3.6-35b-a3b on agent007",
-    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check",
+    "approved_by": "Opus spot check, task 830"
   },
   "team": "Roma",
   "squad_number": 70

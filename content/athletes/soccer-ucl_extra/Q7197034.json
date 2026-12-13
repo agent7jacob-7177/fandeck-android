@@ -2,7 +2,7 @@
   "id": "Q7197034",
   "name": "Piotr Zieliński",
   "sport": "soccer",
-  "reviewed": false,
+  "reviewed": true,
   "description": "Polish association football player (born 1994)",
   "birth_date": "1994-05-20",
   "birth_place": "Ząbkowice Śląskie",
@@ -200,15 +200,15 @@
       "source_url": "https://en.wikipedia.org/wiki/Piotr_Zieli%C5%84ski"
     },
     {
-      "date": "2023",
+      "date": "2023-12-24",
       "kind": "milestone",
-      "text": "Zieliński was named Polish Footballer of the Year.",
+      "text": "Zieliński was named Polish Footballer of the Year, beating Robert Lewandowski by 12 points.",
       "source_url": "https://en.wikipedia.org/wiki/Piotr_Zieli%C5%84ski"
     },
     {
       "date": "2026-04-17",
       "kind": "record",
-      "text": "Zieliński scored his 50th Serie A goal, becoming the highest Polish goalscorer in the competition.",
+      "text": "Zieliński scored his 50th Serie A goal, which made him the most successful Polish goalscorer in Serie A history at the time.",
       "source_url": "https://en.wikipedia.org/wiki/Piotr_Zieli%C5%84ski"
     }
   ],
@@ -223,7 +223,7 @@
     "https://commons.wikimedia.org/wiki/File:Piotr_Zielinski_2018_(cropped).jpg"
   ],
   "review": {
-    "status": "checked",
+    "status": "approved",
     "flags": [
       "fewer_than_3_facts",
       "record_claim",
@@ -280,17 +280,22 @@
       },
       {
         "type": "event",
-        "text": "Zieliński was named Polish Footballer of the Year.",
-        "quote": "On 24 December 2023, he was named Polish Footballer of the Year beating Robert Lewandowski by 12 points and breaking his four consecutive win streak."
+        "text": "Zieliński was named Polish Footballer of the Year, beating Robert Lewandowski by 12 points.",
+        "quote": "On 24 December 2023, he was named Polish Footballer of the Year beating Robert Lewandowski by 12 points and breaking his four consecutive win streak.",
+        "fixed_from": "Zieliński was named Polish Footballer of the Year.",
+        "fix_reason": "spot check (task 536): quote gives 24 December 2023"
       },
       {
         "type": "event",
-        "text": "Zieliński scored his 50th Serie A goal, becoming the highest Polish goalscorer in the competition.",
-        "quote": "On 17 April 2026, Zieliński scored in a 3–0 victory against Cagliari. It was his 50th goal in Serie A, which made him the most successful Polish goalscorer in Serie A history."
+        "text": "Zieliński scored his 50th Serie A goal, which made him the most successful Polish goalscorer in Serie A history at the time.",
+        "quote": "On 17 April 2026, Zieliński scored in a 3–0 victory against Cagliari. It was his 50th goal in Serie A, which made him the most successful Polish goalscorer in Serie A history.",
+        "fixed_from": "Zieliński scored his 50th Serie A goal, becoming the highest Polish goalscorer in the competition.",
+        "fix_reason": "spot check (task 536): quote says 'most successful', dated to the match"
       }
     ],
     "drafted_by": "qwen3.6-35b-a3b on agent007",
-    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check",
+    "approved_by": "Opus spot check, task 830"
   },
   "team": "Inter Milan",
   "squad_number": 7

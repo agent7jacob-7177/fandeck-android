@@ -2,7 +2,7 @@
   "id": "Q133844633",
   "name": "Abdou Aziz Fall",
   "sport": "soccer",
-  "reviewed": false,
+  "reviewed": true,
   "description": "Senegalese association football player",
   "birth_date": "2007-02-20",
   "birth_place": "M'Bour",
@@ -42,8 +42,8 @@
     },
     {
       "date": "2023",
-      "kind": "record",
-      "text": "He was selected for the U-17 Africa Cup of Nations Best XI.",
+      "kind": "milestone",
+      "text": "Fall was selected for the U-17 Africa Cup of Nations Best XI.",
       "source_url": "https://en.wikipedia.org/wiki/Abdou_Aziz_Fall"
     }
   ],
@@ -56,7 +56,7 @@
     "https://en.wikipedia.org/wiki/Abdou_Aziz_Fall"
   ],
   "review": {
-    "status": "checked",
+    "status": "approved",
     "flags": [
       "no_photo",
       "no_club_stats",
@@ -117,12 +117,15 @@
       },
       {
         "type": "event",
-        "text": "He was selected for the U-17 Africa Cup of Nations Best XI.",
-        "quote": "U-17 Africa Cup of Nations Best XI: 2023"
+        "text": "Fall was selected for the U-17 Africa Cup of Nations Best XI.",
+        "quote": "U-17 Africa Cup of Nations Best XI: 2023",
+        "fixed_from": "He was selected for the U-17 Africa Cup of Nations Best XI.",
+        "fix_reason": "spot check (task 536): an award, not a record"
       }
     ],
     "drafted_by": "qwen3.6-35b-a3b on agent007",
-    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check",
+    "approved_by": "Opus spot check, task 830"
   },
   "team": "Fenerbahçe"
 }

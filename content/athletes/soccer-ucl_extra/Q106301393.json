@@ -2,7 +2,7 @@
   "id": "Q106301393",
   "name": "Irakli Azarovi",
   "sport": "soccer",
-  "reviewed": false,
+  "reviewed": true,
   "description": "Georgian association football player",
   "birth_date": "2002-02-21",
   "birth_place": "Tbilisi",
@@ -29,10 +29,6 @@
   "awards": [],
   "facts": [
     {
-      "text": "Azarovi won five top league trophies in a row across Georgian, Serbian, and Ukrainian competitions.",
-      "source_url": "https://en.wikipedia.org/wiki/Irakli_Azarovi"
-    },
-    {
       "text": "He was recognized as the Erovnuli Liga Defender of the Year and best young player of the season.",
       "source_url": "https://en.wikipedia.org/wiki/Irakli_Azarovi"
     },
@@ -45,19 +41,7 @@
     {
       "date": "2019",
       "kind": "debut",
-      "text": "Azarovi made his debut for the Dinamo Tbilisi first team.",
-      "source_url": "https://en.wikipedia.org/wiki/Irakli_Azarovi"
-    },
-    {
-      "date": "2022-12",
-      "kind": "milestone",
-      "text": "Azarovi was announced as a top 10 most talented left-backs in world football.",
-      "source_url": "https://en.wikipedia.org/wiki/Irakli_Azarovi"
-    },
-    {
-      "date": "2024-12-23",
-      "kind": "other",
-      "text": "Azarovi's baby girl Nila was born.",
+      "text": "Azarovi made his first-team debut for Dinamo.",
       "source_url": "https://en.wikipedia.org/wiki/Irakli_Azarovi"
     }
   ],
@@ -71,7 +55,7 @@
     "https://commons.wikimedia.org/wiki/File:%D0%9C%D0%B0%D1%82%D1%87_%C2%AB%D0%94%D0%B8%D0%BD%D0%B0%D0%BC%D0%BE%C2%BB_%E2%80%93_%C2%AB%D0%A8%D0%B0%D1%85%D1%82%D0%B0%D1%80%C2%BB_0-1._3_%D0%BB%D0%B8%D1%81%D1%82%D0%BE%D0%BF%D0%B0%D0%B4%D0%B0_2023_%D1%80%D0%BE%D0%BA%D1%83_%E2%80%94_1486510_(Irakli_Azarovi).jpg"
   ],
   "review": {
-    "status": "checked",
+    "status": "approved",
     "flags": [
       "no_teams",
       "record_claim",
@@ -89,7 +73,9 @@
       {
         "type": "fact",
         "text": "Azarovi won five top league trophies in a row across Georgian, Serbian, and Ukrainian competitions.",
-        "quote": "Azarovi has won the Georgian, Serbian and Ukrainian top league trophies five times in a row."
+        "quote": "Azarovi has won the Georgian, Serbian and Ukrainian top league trophies five times in a row.",
+        "rejected": true,
+        "reason": "spot check (task 536): 'has won ... five times in a row' running total with no date"
       },
       {
         "type": "fact",
@@ -103,8 +89,10 @@
       },
       {
         "type": "event",
-        "text": "Azarovi made his debut for the Dinamo Tbilisi first team.",
-        "quote": "all the way until 2019 when he debuted for the Dinamo first team."
+        "text": "Azarovi made his first-team debut for Dinamo.",
+        "quote": "all the way until 2019 when he debuted for the Dinamo first team.",
+        "fixed_from": "Azarovi made his debut for the Dinamo Tbilisi first team.",
+        "fix_reason": "spot check (task 536): quote does not say 'Tbilisi'; teams list is empty"
       },
       {
         "type": "event",
@@ -115,7 +103,9 @@
       {
         "type": "event",
         "text": "Azarovi was announced as a top 10 most talented left-backs in world football.",
-        "quote": "In December 2022, he was announced as a top 10 most talented left-backs in world football."
+        "quote": "In December 2022, he was announced as a top 10 most talented left-backs in world football.",
+        "rejected": true,
+        "reason": "spot check (task 536): an unnamed 'most talented' list is praise, not a football event"
       },
       {
         "type": "event",
@@ -127,11 +117,14 @@
       {
         "type": "event",
         "text": "Azarovi's baby girl Nila was born.",
-        "quote": "Their baby girl Nila was born on 23 December 2024."
+        "quote": "Their baby girl Nila was born on 23 December 2024.",
+        "rejected": true,
+        "reason": "spot check (task 536): birth of his child, private life"
       }
     ],
     "drafted_by": "qwen3.6-35b-a3b on agent007",
-    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check",
+    "approved_by": "Opus spot check, task 830"
   },
   "team": "Shakhtar Donetsk",
   "squad_number": 16

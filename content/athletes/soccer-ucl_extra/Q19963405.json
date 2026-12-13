@@ -2,7 +2,7 @@
   "id": "Q19963405",
   "name": "Odsonne Édouard",
   "sport": "soccer",
-  "reviewed": false,
+  "reviewed": true,
   "description": "French footballer (born 1998)",
   "birth_date": "1998-01-16",
   "birth_place": "Kourou",
@@ -61,15 +61,11 @@
   "awards": [],
   "facts": [
     {
-      "text": "Édouard scored the fastest debutant goal in Premier League history, scoring in 28 seconds for Crystal Palace.",
-      "source_url": "https://en.wikipedia.org/wiki/Odsonne_%C3%89douard"
-    },
-    {
       "text": "During his four-year stay at Celtic, Édouard scored 88 goals in 179 appearances.",
       "source_url": "https://en.wikipedia.org/wiki/Odsonne_%C3%89douard"
     },
     {
-      "text": "Édouard signed with Celtic on a permanent move for a club record fee in June 2018.",
+      "text": "On 15 June 2018, Édouard signed a four-year contract with Celtic for a fee the club said was the highest in its history.",
       "source_url": "https://en.wikipedia.org/wiki/Odsonne_%C3%89douard"
     }
   ],
@@ -77,7 +73,7 @@
     {
       "date": "2016-08-14",
       "kind": "debut",
-      "text": "Édouard made his professional debut for Toulouse against Marseille.",
+      "text": "Édouard made his debut for Toulouse in a 0–0 away draw against Marseille.",
       "source_url": "https://en.wikipedia.org/wiki/Odsonne_%C3%89douard"
     },
     {
@@ -97,7 +93,7 @@
     "https://commons.wikimedia.org/wiki/File:Odsonne_Edouard_(recadr%C3%A9e)_(cropped).jpg"
   ],
   "review": {
-    "status": "checked",
+    "status": "approved",
     "flags": [
       "no_club_stats",
       "record_claim",
@@ -115,7 +111,9 @@
       {
         "type": "fact",
         "text": "Édouard scored the fastest debutant goal in Premier League history, scoring in 28 seconds for Crystal Palace.",
-        "quote": "He made his debut on 11 September in a 3–0 victory over Tottenham Hotspur, when he came off the bench for Christian Benteke in the 84th minute and scored two goals, the first of which was the fastest debutant goal in Premier League history which he scored in just 28 seconds."
+        "quote": "He made his debut on 11 September in a 3–0 victory over Tottenham Hotspur, when he came off the bench for Christian Benteke in the 84th minute and scored two goals, the first of which was the fastest debutant goal in Premier League history which he scored in just 28 seconds.",
+        "rejected": true,
+        "reason": "spot check (task 536): Premier League record with no year in the quote; the club is not named"
       },
       {
         "type": "fact",
@@ -124,8 +122,10 @@
       },
       {
         "type": "fact",
-        "text": "Édouard signed with Celtic on a permanent move for a club record fee in June 2018.",
-        "quote": "On 15 June 2018, Édouard signed a four-year contract with Celtic for a fee that the club said was the highest in their history."
+        "text": "On 15 June 2018, Édouard signed a four-year contract with Celtic for a fee the club said was the highest in its history.",
+        "quote": "On 15 June 2018, Édouard signed a four-year contract with Celtic for a fee that the club said was the highest in their history.",
+        "fixed_from": "Édouard signed with Celtic on a permanent move for a club record fee in June 2018.",
+        "fix_reason": "spot check (task 536): quote attributes the record fee to the club's statement; 'permanent move' not in the quote"
       },
       {
         "type": "fact",
@@ -141,8 +141,10 @@
       },
       {
         "type": "event",
-        "text": "Édouard made his professional debut for Toulouse against Marseille.",
-        "quote": "He made his debut for the club on 14 August 2016 against Marseille, replacing Issiaga Sylla after 74 minutes in a 0–0 away draw."
+        "text": "Édouard made his debut for Toulouse in a 0–0 away draw against Marseille.",
+        "quote": "He made his debut for the club on 14 August 2016 against Marseille, replacing Issiaga Sylla after 74 minutes in a 0–0 away draw.",
+        "fixed_from": "Édouard made his professional debut for Toulouse against Marseille.",
+        "fix_reason": "spot check (task 536): quote does not say 'professional'"
       },
       {
         "type": "event",
@@ -163,7 +165,8 @@
       }
     ],
     "drafted_by": "qwen3.6-35b-a3b on agent007",
-    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check",
+    "approved_by": "Opus spot check, task 830"
   },
   "team": "Lens",
   "squad_number": 11

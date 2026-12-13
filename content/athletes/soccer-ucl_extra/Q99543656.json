@@ -2,7 +2,7 @@
   "id": "Q99543656",
   "name": "Mykola Kukharevych",
   "sport": "soccer",
-  "reviewed": false,
+  "reviewed": true,
   "description": "Ukrainian footballer",
   "birth_date": "2001-07-01",
   "birth_place": "Udritsk",
@@ -43,7 +43,7 @@
     {
       "date": "2024-08-18",
       "kind": "milestone",
-      "text": "Kukharevych scored his first goal during his second loan spell at Hibernian against Celtic.",
+      "text": "Kukharevych scored his first goal of his second loan spell at Hibs, against Celtic in the Scottish League Cup.",
       "source_url": "https://en.wikipedia.org/wiki/Mykola_Kukharevych"
     }
   ],
@@ -57,7 +57,7 @@
     "https://commons.wikimedia.org/wiki/File:Mykola_Kukharevych_2021.jpg"
   ],
   "review": {
-    "status": "checked",
+    "status": "approved",
     "flags": [
       "no_teams",
       "fewer_than_3_facts",
@@ -115,12 +115,15 @@
       },
       {
         "type": "event",
-        "text": "Kukharevych scored his first goal during his second loan spell at Hibernian against Celtic.",
-        "quote": "He scored his first goal in his second loan period for Hibs against Celtic at Celtic Park in the Scottish League Cup on Sunday 18th August 2024"
+        "text": "Kukharevych scored his first goal of his second loan spell at Hibs, against Celtic in the Scottish League Cup.",
+        "quote": "He scored his first goal in his second loan period for Hibs against Celtic at Celtic Park in the Scottish League Cup on Sunday 18th August 2024",
+        "fixed_from": "Kukharevych scored his first goal during his second loan spell at Hibernian against Celtic.",
+        "fix_reason": "spot check (task 536): quote says 'Hibs', not 'Hibernian'"
       }
     ],
     "drafted_by": "qwen3.6-35b-a3b on agent007",
-    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check",
+    "approved_by": "Opus spot check, task 830"
   },
   "team": "Slovan Bratislava",
   "squad_number": 9

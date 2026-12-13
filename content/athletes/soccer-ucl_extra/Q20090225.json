@@ -2,7 +2,7 @@
   "id": "Q20090225",
   "name": "Nicolò Barella",
   "sport": "soccer",
-  "reviewed": false,
+  "reviewed": true,
   "description": "Italian association football player",
   "birth_date": "1997-02-07",
   "birth_place": "Cagliari",
@@ -201,7 +201,7 @@
     "https://commons.wikimedia.org/wiki/File:Nicol%C3%B2_Barella_in_2021.jpg"
   ],
   "review": {
-    "status": "checked",
+    "status": "approved",
     "flags": [
       "record_claim",
       "no_national_spell"
@@ -266,7 +266,8 @@
       }
     ],
     "drafted_by": "qwen3.6-35b-a3b on agent007",
-    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check",
+    "approved_by": "Opus spot check, task 830"
   },
   "team": "Inter Milan",
   "squad_number": 23

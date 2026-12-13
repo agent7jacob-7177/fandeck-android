@@ -2,7 +2,7 @@
   "id": "Q126709077",
   "name": "Gabriel Carvalho Teixeira",
   "sport": "soccer",
-  "reviewed": false,
+  "reviewed": true,
   "description": "Brazilian footballer",
   "birth_date": "2007",
   "birth_place": "Porto Alegre",
@@ -20,20 +20,7 @@
   },
   "teams": [],
   "awards": [],
-  "facts": [
-    {
-      "text": "He became the youngest player to debut for Internacional in the 21st century at the age of 16 years, 9 months and 30 days.",
-      "source_url": "https://en.wikipedia.org/wiki/Gabriel_Carvalho"
-    },
-    {
-      "text": "He signed a contract extension with Internacional until December 2028 featuring a €60 million release clause.",
-      "source_url": "https://en.wikipedia.org/wiki/Gabriel_Carvalho"
-    },
-    {
-      "text": "Internacional negotiated a transfer of Gabriel Carvalho to Al Qadsiah for US$ 16 million plus bonuses.",
-      "source_url": "https://en.wikipedia.org/wiki/Gabriel_Carvalho"
-    }
-  ],
+  "facts": [],
   "events": [
     {
       "date": "2024-12-28",
@@ -56,7 +43,7 @@
     "https://en.wikipedia.org/wiki/Gabriel_Carvalho"
   ],
   "review": {
-    "status": "checked",
+    "status": "approved",
     "flags": [
       "no_photo",
       "no_teams",
@@ -77,17 +64,23 @@
       {
         "type": "fact",
         "text": "He became the youngest player to debut for Internacional in the 21st century at the age of 16 years, 9 months and 30 days.",
-        "quote": "aged 16 years, 9 months and 30 days, he became the youngest player to debut for the club in the 21st century"
+        "quote": "aged 16 years, 9 months and 30 days, he became the youngest player to debut for the club in the 21st century",
+        "rejected": true,
+        "reason": "spot check (task 536): quote says 'the club'; teams list is empty, so Internacional cannot be named"
       },
       {
         "type": "fact",
         "text": "He signed a contract extension with Internacional until December 2028 featuring a €60 million release clause.",
-        "quote": "signing a contract until December 2028 and having an € 60 million release clause"
+        "quote": "signing a contract until December 2028 and having an € 60 million release clause",
+        "rejected": true,
+        "reason": "spot check (task 536): quote does not name the club; teams list is empty"
       },
       {
         "type": "fact",
         "text": "Internacional negotiated a transfer of Gabriel Carvalho to Al Qadsiah for US$ 16 million plus bonuses.",
-        "quote": "Internacional negotiated with Al Qadsiah for the transfer of Gabriel Carvalho for an amount of US$ 16 million plus bonuses"
+        "quote": "Internacional negotiated with Al Qadsiah for the transfer of Gabriel Carvalho for an amount of US$ 16 million plus bonuses",
+        "rejected": true,
+        "reason": "spot check (task 536): repeats the 28 December 2024 transfer event"
       },
       {
         "type": "event",
@@ -119,7 +112,8 @@
       }
     ],
     "drafted_by": "qwen3.6-35b-a3b on agent007",
-    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check",
+    "approved_by": "Opus spot check, task 830"
   },
   "team": "Shakhtar Donetsk",
   "squad_number": 25

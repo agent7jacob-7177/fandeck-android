@@ -2,7 +2,7 @@
   "id": "Q58767557",
   "name": "Xavier Mbuyamba",
   "sport": "soccer",
-  "reviewed": false,
+  "reviewed": true,
   "description": "Dutch association football player",
   "birth_date": "2001-12-31",
   "birth_place": "Maastricht",
@@ -49,7 +49,7 @@
     {
       "date": "2021-04-11",
       "kind": "debut",
-      "text": "Mbuyamba made his debut for Chelsea's development side and scored a goal.",
+      "text": "Mbuyamba scored on his debut for the club's development side, coming on as a late substitute.",
       "source_url": "https://en.wikipedia.org/wiki/Xavier_Mbuyamba"
     },
     {
@@ -74,7 +74,7 @@
     "https://commons.wikimedia.org/wiki/File:Xavier_Mbuyamba_-_Go_Ahead_Eagles_-_FC_Volendam_-_52914784841_(cropped,_2023).jpg"
   ],
   "review": {
-    "status": "checked",
+    "status": "approved",
     "flags": [
       "no_club_stats",
       "fewer_than_3_facts",
@@ -121,8 +121,10 @@
       },
       {
         "type": "event",
-        "text": "Mbuyamba made his debut for Chelsea's development side and scored a goal.",
-        "quote": "he made his debut for the club's development side on 11 April 2021 as a late substitute and marked his return to action with a goal"
+        "text": "Mbuyamba scored on his debut for the club's development side, coming on as a late substitute.",
+        "quote": "he made his debut for the club's development side on 11 April 2021 as a late substitute and marked his return to action with a goal",
+        "fixed_from": "Mbuyamba made his debut for Chelsea's development side and scored a goal.",
+        "fix_reason": "spot check (task 536): quote says 'the club'; teams list has no Chelsea"
       },
       {
         "type": "event",
@@ -136,7 +138,8 @@
       }
     ],
     "drafted_by": "qwen3.6-35b-a3b on agent007",
-    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check",
+    "approved_by": "Opus spot check, task 830"
   },
   "team": "LASK",
   "squad_number": 4
