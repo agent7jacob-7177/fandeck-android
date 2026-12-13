@@ -2,7 +2,7 @@
   "id": "Q86218347",
   "name": "Mauricio Pineda",
   "sport": "soccer",
-  "reviewed": false,
+  "reviewed": true,
   "description": "American soccer player",
   "birth_date": "1997-10-17",
   "birth_place": "Chicago",
@@ -75,10 +75,6 @@
     {
       "text": "He made 79 appearances, scored 17 goals, and tallied 8 assists during his college career.",
       "source_url": "https://en.wikipedia.org/wiki/Mauricio_Pineda_(soccer,_born_1997)"
-    },
-    {
-      "text": "Pineda is the younger brother of former soccer player Victor Pineda.",
-      "source_url": "https://en.wikipedia.org/wiki/Mauricio_Pineda_(soccer,_born_1997)"
     }
   ],
   "events": [
@@ -110,7 +106,7 @@
     "https://commons.wikimedia.org/wiki/File:Mauricio_Pineda_NYCFC_v_Chicago_25_July_2026-375.jpg"
   ],
   "review": {
-    "status": "checked",
+    "status": "approved",
     "flags": [
       "no_national_spell"
     ],
@@ -135,7 +131,9 @@
       {
         "type": "fact",
         "text": "Pineda is the younger brother of former soccer player Victor Pineda.",
-        "quote": "He is the younger brother of former soccer player Victor Pineda"
+        "quote": "He is the younger brother of former soccer player Victor Pineda",
+        "rejected": true,
+        "reason": "spot check (task 536): about his brother, present tense"
       },
       {
         "type": "event",
@@ -161,7 +159,8 @@
       }
     ],
     "drafted_by": "qwen3.6-35b-a3b on agenta7",
-    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check",
+    "approved_by": "Opus spot check, task 830"
   },
   "team": "Chicago Fire FC",
   "squad_number": 22

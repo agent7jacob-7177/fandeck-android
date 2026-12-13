@@ -2,7 +2,7 @@
   "id": "Q111905362",
   "name": "Ryan Sailor",
   "sport": "soccer",
-  "reviewed": false,
+  "reviewed": true,
   "description": "American soccer player",
   "birth_date": "1998-11-27",
   "birth_place": "Centennial",
@@ -47,7 +47,7 @@
   "awards": [],
   "facts": [
     {
-      "text": "Sailor made 49 total appearances for the University of Washington, scoring 10 goals and 3 assists.",
+      "text": "Sailor finished his Husky career with 49 total appearances, including 10 goals and 3 assists.",
       "source_url": "https://en.wikipedia.org/wiki/Ryan_Sailor"
     },
     {
@@ -84,7 +84,7 @@
     "https://commons.wikimedia.org/wiki/File:Ryan_Sailor_NE_Revolution_Inter_Miami_7.9.25-031_(cropped).jpg"
   ],
   "review": {
-    "status": "checked",
+    "status": "approved",
     "flags": [
       "no_club_stats",
       "fewer_than_3_facts",
@@ -100,8 +100,10 @@
       },
       {
         "type": "fact",
-        "text": "Sailor made 49 total appearances for the University of Washington, scoring 10 goals and 3 assists.",
-        "quote": "finish his Husky career with 49 total appearances which included 10 goals and 3 assists"
+        "text": "Sailor finished his Husky career with 49 total appearances, including 10 goals and 3 assists.",
+        "quote": "finish his Husky career with 49 total appearances which included 10 goals and 3 assists",
+        "fixed_from": "Sailor made 49 total appearances for the University of Washington, scoring 10 goals and 3 assists.",
+        "fix_reason": "spot check (task 536): quote says \"Husky career\", not University of Washington"
       },
       {
         "type": "fact",
@@ -144,7 +146,8 @@
       }
     ],
     "drafted_by": "qwen3.6-35b-a3b on agent07",
-    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check",
+    "approved_by": "Opus spot check, task 830"
   },
   "team": "Seattle Sounders FC",
   "squad_number": 4

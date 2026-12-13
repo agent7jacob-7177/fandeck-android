@@ -2,7 +2,7 @@
   "id": "Q124960371",
   "name": "Cavan Sullivan",
   "sport": "soccer",
-  "reviewed": false,
+  "reviewed": true,
   "description": "American soccer player",
   "birth_date": "2009-09-28",
   "birth_place": "Philadelphia",
@@ -86,7 +86,7 @@
     "https://commons.wikimedia.org/wiki/File:Cavan_Sullivan_Philadelphia_Union_New_York_City_FC_Nov_23_2025-016_(cropped).jpg"
   ],
   "review": {
-    "status": "checked",
+    "status": "approved",
     "flags": [
       "no_club_stats",
       "fewer_than_3_facts",
@@ -153,7 +153,8 @@
       }
     ],
     "drafted_by": "qwen3.6-35b-a3b on agent7",
-    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check",
+    "approved_by": "Opus spot check, task 830"
   },
   "team": "Philadelphia Union",
   "squad_number": 6

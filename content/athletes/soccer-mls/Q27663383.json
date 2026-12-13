@@ -2,7 +2,7 @@
   "id": "Q27663383",
   "name": "Philip Zinckernagel",
   "sport": "soccer",
-  "reviewed": false,
+  "reviewed": true,
   "description": "Danish association football player",
   "birth_date": "1994-12-16",
   "birth_place": "Copenhagen",
@@ -113,14 +113,14 @@
       "source_url": "https://en.wikipedia.org/wiki/Philip_Zinckernagel"
     },
     {
-      "text": "Zinckernagel tied the MLS record for consecutive road games with a goal contribution, matching Josef Martinez's record of 10.",
+      "text": "On 19 July 2025, Zinckernagel tied the MLS record set by Josef Martinez for consecutive road games with a goal contribution (10).",
       "source_url": "https://en.wikipedia.org/wiki/Philip_Zinckernagel"
     }
   ],
   "events": [
     {
       "date": "2021-02-13",
-      "kind": "debut",
+      "kind": "milestone",
       "text": "Zinckernagel scored his first goal for Watford in a 6–0 win against Bristol City.",
       "source_url": "https://en.wikipedia.org/wiki/Philip_Zinckernagel"
     },
@@ -132,7 +132,7 @@
     },
     {
       "date": "2025-07-19",
-      "kind": "record",
+      "kind": "milestone",
       "text": "Zinckernagel became the first Chicago Fire player to record ten goals and ten assists in a season.",
       "source_url": "https://en.wikipedia.org/wiki/Philip_Zinckernagel"
     }
@@ -146,7 +146,7 @@
     "https://commons.wikimedia.org/wiki/File:Philip_Zinckernagel_Philadelphia_Chicago_10.26.25-007_(cropped).jpg"
   ],
   "review": {
-    "status": "checked",
+    "status": "approved",
     "flags": [
       "no_club_stats",
       "record_claim",
@@ -173,8 +173,10 @@
       },
       {
         "type": "fact",
-        "text": "Zinckernagel tied the MLS record for consecutive road games with a goal contribution, matching Josef Martinez's record of 10.",
-        "quote": "On 19 July 2025, he recorded his tenth assist of the MLS regular season, making him the first Chicago Fire player to ever record ten goals and ten assists in a season, and tying the MLS record of set by Josef Martinez for consecutive road games with a goal contribution (10)."
+        "text": "On 19 July 2025, Zinckernagel tied the MLS record set by Josef Martinez for consecutive road games with a goal contribution (10).",
+        "quote": "On 19 July 2025, he recorded his tenth assist of the MLS regular season, making him the first Chicago Fire player to ever record ten goals and ten assists in a season, and tying the MLS record of set by Josef Martinez for consecutive road games with a goal contribution (10).",
+        "fixed_from": "Zinckernagel tied the MLS record for consecutive road games with a goal contribution, matching Josef Martinez's record of 10.",
+        "fix_reason": "spot check (task 536): the quote dates it to 19 July 2025"
       },
       {
         "type": "event",
@@ -186,7 +188,9 @@
       {
         "type": "event",
         "text": "Zinckernagel scored his first goal for Watford in a 6–0 win against Bristol City.",
-        "quote": "He scored his first goal for Watford in a 6–0 win against Bristol City on 13 February 2021."
+        "quote": "He scored his first goal for Watford in a 6–0 win against Bristol City on 13 February 2021.",
+        "fixed_from": "Zinckernagel scored his first goal for Watford in a 6–0 win against Bristol City.",
+        "fix_reason": "spot check (task 536): a first goal is not a debut"
       },
       {
         "type": "event",
@@ -196,11 +200,14 @@
       {
         "type": "event",
         "text": "Zinckernagel became the first Chicago Fire player to record ten goals and ten assists in a season.",
-        "quote": "On 19 July 2025, he recorded his tenth assist of the MLS regular season, making him the first Chicago Fire player to ever record ten goals and ten assists in a season"
+        "quote": "On 19 July 2025, he recorded his tenth assist of the MLS regular season, making him the first Chicago Fire player to ever record ten goals and ten assists in a season",
+        "fixed_from": "Zinckernagel became the first Chicago Fire player to record ten goals and ten assists in a season.",
+        "fix_reason": "spot check (task 536): a club first, not a record"
       }
     ],
     "drafted_by": "qwen3.6-35b-a3b on agenta7",
-    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check",
+    "approved_by": "Opus spot check, task 830"
   },
   "team": "Chicago Fire FC",
   "squad_number": 11

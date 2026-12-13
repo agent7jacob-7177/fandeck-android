@@ -2,7 +2,7 @@
   "id": "Q50332783",
   "name": "Tristan Blackmon",
   "sport": "soccer",
-  "reviewed": false,
+  "reviewed": true,
   "description": "American soccer player",
   "birth_date": "1996-08-12",
   "birth_place": "Las Vegas",
@@ -61,7 +61,7 @@
   "awards": [],
   "facts": [
     {
-      "text": "Blackmon finished his collegiate soccer career as the University of the Pacific Tigers' all-time goal scoring leader before the record was broken one year later.",
+      "text": "Blackmon finished his college career as the Tigers' all-time leading goalscorer, until his record was broken one year later.",
       "source_url": "https://en.wikipedia.org/wiki/Tristan_Blackmon"
     },
     {
@@ -94,7 +94,7 @@
     },
     {
       "date": "2022-07-26",
-      "kind": "record",
+      "kind": "milestone",
       "text": "Blackmon scored the winning penalty kick for Vancouver against Toronto FC in the Canadian Championship Final.",
       "source_url": "https://en.wikipedia.org/wiki/Tristan_Blackmon"
     },
@@ -113,7 +113,7 @@
     "https://en.wikipedia.org/wiki/Tristan_Blackmon"
   ],
   "review": {
-    "status": "checked",
+    "status": "approved",
     "flags": [
       "no_photo",
       "no_club_stats",
@@ -130,8 +130,10 @@
       },
       {
         "type": "fact",
-        "text": "Blackmon finished his collegiate soccer career as the University of the Pacific Tigers' all-time goal scoring leader before the record was broken one year later.",
-        "quote": "Blackmon finished his collegiate soccer career as the Tigers' all-time goal scoring leader, until Camden Riley broke his record one year later."
+        "text": "Blackmon finished his college career as the Tigers' all-time leading goalscorer, until his record was broken one year later.",
+        "quote": "Blackmon finished his collegiate soccer career as the Tigers' all-time goal scoring leader, until Camden Riley broke his record one year later.",
+        "fixed_from": "Blackmon finished his collegiate soccer career as the University of the Pacific Tigers' all-time goal scoring leader before the record was broken one year later.",
+        "fix_reason": "spot check (task 536): quote says \"the Tigers'\", not University of the Pacific"
       },
       {
         "type": "fact",
@@ -167,7 +169,9 @@
       {
         "type": "event",
         "text": "Blackmon scored the winning penalty kick for Vancouver against Toronto FC in the Canadian Championship Final.",
-        "quote": "On July 26, 2022, Blackmon scored the winning penalty kick for Vancouver against Toronto FC in the Canadian Championship Final."
+        "quote": "On July 26, 2022, Blackmon scored the winning penalty kick for Vancouver against Toronto FC in the Canadian Championship Final.",
+        "fixed_from": "Blackmon scored the winning penalty kick for Vancouver against Toronto FC in the Canadian Championship Final.",
+        "fix_reason": "spot check (task 536): a cup-winning penalty, not a record"
       },
       {
         "type": "event",
@@ -176,7 +180,8 @@
       }
     ],
     "drafted_by": "qwen3.6-35b-a3b on agent07",
-    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check",
+    "approved_by": "Opus spot check, task 830"
   },
   "team": "Vancouver Whitecaps FC",
   "squad_number": 33

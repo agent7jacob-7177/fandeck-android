@@ -2,7 +2,7 @@
   "id": "Q62597327",
   "name": "Dante Sealy",
   "sport": "soccer",
-  "reviewed": false,
+  "reviewed": true,
   "description": "Trinidadian-American soccer player",
   "birth_date": "2003-04-17",
   "birth_place": "Brooklyn",
@@ -80,7 +80,7 @@
     "https://commons.wikimedia.org/wiki/File:Dante_Sealy_CF_Montreal_NYCFC_6.28.25-048_(cropped).jpg"
   ],
   "review": {
-    "status": "checked",
+    "status": "approved",
     "flags": [
       "no_club_stats",
       "fewer_than_3_facts",
@@ -143,7 +143,8 @@
       }
     ],
     "drafted_by": "qwen3.6-35b-a3b on agenta7",
-    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check",
+    "approved_by": "Opus spot check, task 830"
   },
   "team": "CF Montréal",
   "squad_number": 17

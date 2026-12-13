@@ -2,7 +2,7 @@
   "id": "Q86345163",
   "name": "Tayvon Gray",
   "sport": "soccer",
-  "reviewed": false,
+  "reviewed": true,
   "description": "Jamaican-American soccer player",
   "birth_date": "2002-08-19",
   "birth_place": "The Bronx",
@@ -69,7 +69,7 @@
     },
     {
       "date": "2021",
-      "kind": "record",
+      "kind": "milestone",
       "text": "Gray started in all four of NYCFC's playoff matches, playing every minute, during their run to the 2021 MLS Cup.",
       "source_url": "https://en.wikipedia.org/wiki/Tayvon_Gray"
     }
@@ -83,7 +83,7 @@
     "https://commons.wikimedia.org/wiki/File:Tayvon_Gray_CF_Montreal_NYCFC_6.28.25-043_(cropped).jpg"
   ],
   "review": {
-    "status": "checked",
+    "status": "approved",
     "flags": [
       "no_club_stats",
       "fewer_than_3_facts",
@@ -139,7 +139,9 @@
       {
         "type": "event",
         "text": "Gray started in all four of NYCFC's playoff matches, playing every minute, during their run to the 2021 MLS Cup.",
-        "quote": "He then went on to start in all four a NYCFC's playoff matches, playing every minute and recording an assist in their run to the 2021 MLS Cup."
+        "quote": "He then went on to start in all four a NYCFC's playoff matches, playing every minute and recording an assist in their run to the 2021 MLS Cup.",
+        "fixed_from": "Gray started in all four of NYCFC's playoff matches, playing every minute, during their run to the 2021 MLS Cup.",
+        "fix_reason": "spot check (task 536): a playoff run, not a record"
       },
       {
         "type": "event",
@@ -149,7 +151,8 @@
       }
     ],
     "drafted_by": "qwen3.6-35b-a3b on agenta7",
-    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check",
+    "approved_by": "Opus spot check, task 830"
   },
   "team": "New York City FC",
   "squad_number": 24

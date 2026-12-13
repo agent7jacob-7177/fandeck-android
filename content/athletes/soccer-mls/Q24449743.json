@@ -2,7 +2,7 @@
   "id": "Q24449743",
   "name": "Niklas Dorsch",
   "sport": "soccer",
-  "reviewed": false,
+  "reviewed": true,
   "description": "German footballer",
   "birth_date": "1998-01-15",
   "birth_place": "Lichtenfels",
@@ -64,7 +64,7 @@
   "awards": [],
   "facts": [
     {
-      "text": "Dorsch signed a contract with Toronto FC on 28 July 2026.",
+      "text": "Dorsch joined Toronto FC on 28 July 2026.",
       "source_url": "https://en.wikipedia.org/wiki/Niklas_Dorsch"
     },
     {
@@ -101,7 +101,7 @@
     "https://commons.wikimedia.org/wiki/File:%D0%9E%D1%82%D0%BA%D1%80%D1%8B%D1%82%D0%B0%D1%8F_%D1%82%D1%80%D0%B5%D0%BD%D0%B8%D1%80%D0%BE%D0%B2%D0%BA%D0%B0_%C2%AB%D0%93%D0%B5%D0%BD%D1%82%D0%B0%C2%BB_%D0%BF%D0%B5%D1%80%D0%B5%D0%B4_%D0%BC%D0%B0%D1%82%D1%87%D0%B5%D0%BC_%D1%81_%C2%AB%D0%94%D0%B8%D0%BD%D0%B0%D0%BC%D0%BE%C2%BB._28_%D1%81%D0%B5%D0%BD%D1%82%D1%8F%D0%B1%D1%80%D1%8F_2020_%D0%B3%D0%BE%D0%B4%D0%B0_%E2%80%94_1143656_(Niklas_Dorsch).jpg"
   ],
   "review": {
-    "status": "checked",
+    "status": "approved",
     "flags": [
       "fewer_than_3_facts",
       "no_national_spell"
@@ -116,8 +116,10 @@
       },
       {
         "type": "fact",
-        "text": "Dorsch signed a contract with Toronto FC on 28 July 2026.",
-        "quote": "On 28 July 2026, Dorsch moved to Major League Soccer and joined Toronto FC"
+        "text": "Dorsch joined Toronto FC on 28 July 2026.",
+        "quote": "On 28 July 2026, Dorsch moved to Major League Soccer and joined Toronto FC",
+        "fixed_from": "Dorsch signed a contract with Toronto FC on 28 July 2026.",
+        "fix_reason": "spot check (task 536): quote says \"joined\", not \"signed a contract\""
       },
       {
         "type": "fact",
@@ -159,7 +161,8 @@
       }
     ],
     "drafted_by": "qwen3.6-35b-a3b on agent07",
-    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check",
+    "approved_by": "Opus spot check, task 830"
   },
   "team": "Toronto FC",
   "squad_number": 6

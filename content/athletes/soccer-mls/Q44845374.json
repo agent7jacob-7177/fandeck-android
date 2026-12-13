@@ -2,7 +2,7 @@
   "id": "Q44845374",
   "name": "Tyrell Malacia",
   "sport": "soccer",
-  "reviewed": false,
+  "reviewed": true,
   "description": "Dutch association football player",
   "birth_date": "1999-08-17",
   "birth_place": "Rotterdam",
@@ -69,7 +69,7 @@
     },
     {
       "date": "2023-02-26",
-      "kind": "record",
+      "kind": "milestone",
       "text": "Malacia won the EFL Cup with Manchester United.",
       "source_url": "https://en.wikipedia.org/wiki/Tyrell_Malacia"
     }
@@ -83,7 +83,7 @@
     "https://commons.wikimedia.org/wiki/File:FC_Red_Bull_Salzburg_gegen_Feyenoord_Rotterdam_(Testspiel_12._Juli_2019)_12.jpg"
   ],
   "review": {
-    "status": "checked",
+    "status": "approved",
     "flags": [
       "no_club_stats",
       "fewer_than_3_facts",
@@ -133,7 +133,9 @@
       {
         "type": "event",
         "text": "Malacia won the EFL Cup with Manchester United.",
-        "quote": "On 26 February 2023, Malacia was a member of the Manchester United squad that won the EFL Cup final 2–0 against Newcastle United"
+        "quote": "On 26 February 2023, Malacia was a member of the Manchester United squad that won the EFL Cup final 2–0 against Newcastle United",
+        "fixed_from": "Malacia won the EFL Cup with Manchester United.",
+        "fix_reason": "spot check (task 536): a cup win, not a record"
       },
       {
         "type": "event",
@@ -144,7 +146,8 @@
       }
     ],
     "drafted_by": "qwen3.6-35b-a3b on agenta7",
-    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check",
+    "approved_by": "Opus spot check, task 830"
   },
   "team": "FC Cincinnati",
   "squad_number": 3

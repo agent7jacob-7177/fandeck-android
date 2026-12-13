@@ -2,7 +2,7 @@
   "id": "Q30091456",
   "name": "Evander",
   "sport": "soccer",
-  "reviewed": false,
+  "reviewed": true,
   "description": "Brazilian association football player",
   "birth_date": "1998-06-09",
   "birth_place": "Rio de Janeiro",
@@ -115,7 +115,7 @@
     "https://commons.wikimedia.org/wiki/File:Evander_NYCFC_v_Cincinnati_22_Apr_26-14_(cropped).jpg"
   ],
   "review": {
-    "status": "checked",
+    "status": "approved",
     "flags": [
       "no_club_stats",
       "record_claim",
@@ -178,7 +178,8 @@
       }
     ],
     "drafted_by": "qwen3.6-35b-a3b on agenta7",
-    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check",
+    "approved_by": "Opus spot check, task 830"
   },
   "team": "FC Cincinnati",
   "squad_number": 10

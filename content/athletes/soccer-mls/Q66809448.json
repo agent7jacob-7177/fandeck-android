@@ -2,7 +2,7 @@
   "id": "Q66809448",
   "name": "Darius Johnson",
   "sport": "soccer",
-  "reviewed": false,
+  "reviewed": true,
   "description": "Grenadian footballer",
   "birth_date": "2000-03-15",
   "birth_place": "Chelsea",
@@ -50,7 +50,7 @@
     {
       "date": "2019-08-23",
       "kind": "debut",
-      "text": "Darius Johnson made his professional debut for FC Volendam, coming off the bench in a 3-0 loss to De Graafschap.",
+      "text": "Darius Johnson made his professional debut coming off the bench in a 3-0 loss to De Graafschap.",
       "source_url": "https://en.wikipedia.org/wiki/Darius_Johnson_(footballer)"
     },
     {
@@ -68,7 +68,7 @@
     "https://en.wikipedia.org/wiki/Darius_Johnson_(footballer)"
   ],
   "review": {
-    "status": "checked",
+    "status": "approved",
     "flags": [
       "no_photo",
       "no_club_stats",
@@ -108,8 +108,10 @@
       },
       {
         "type": "event",
-        "text": "Darius Johnson made his professional debut for FC Volendam, coming off the bench in a 3-0 loss to De Graafschap.",
-        "quote": "He made his pro debut on 23 August 2019 during a 3–0 loss away to De Graafschap, as he came off the bench to replace Nick Doodeman after seventy-nine minutes."
+        "text": "Darius Johnson made his professional debut coming off the bench in a 3-0 loss to De Graafschap.",
+        "quote": "He made his pro debut on 23 August 2019 during a 3–0 loss away to De Graafschap, as he came off the bench to replace Nick Doodeman after seventy-nine minutes.",
+        "fixed_from": "Darius Johnson made his professional debut for FC Volendam, coming off the bench in a 3-0 loss to De Graafschap.",
+        "fix_reason": "spot check (task 536): Volendam is not in the quote"
       },
       {
         "type": "event",
@@ -138,7 +140,8 @@
       }
     ],
     "drafted_by": "qwen3.6-35b-a3b on agent07",
-    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check",
+    "approved_by": "Opus spot check, task 830"
   },
   "team": "San Jose Earthquakes",
   "squad_number": 79

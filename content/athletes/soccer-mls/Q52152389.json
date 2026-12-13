@@ -2,7 +2,7 @@
   "id": "Q52152389",
   "name": "Robin Jansson",
   "sport": "soccer",
-  "reviewed": false,
+  "reviewed": true,
   "description": "Swedish association football player",
   "birth_date": "1991-11-15",
   "birth_place": "Trollhättan",
@@ -66,15 +66,11 @@
   "awards": [],
   "facts": [
     {
-      "text": "Jansson won the Allsvenskan title with AIK in 2018.",
+      "text": "On 11 November 2018, Jansson scored the decisive goal in a 1–0 win over Kalmar FF as his team secured the Allsvenskan title.",
       "source_url": "https://en.wikipedia.org/wiki/Robin_Jansson"
     },
     {
-      "text": "Jansson holds the Orlando City club records for appearances, starts, and minutes played.",
-      "source_url": "https://en.wikipedia.org/wiki/Robin_Jansson"
-    },
-    {
-      "text": "Jansson made his international debut for Sweden in a friendly against Finland in January 2019.",
+      "text": "Jansson made his international debut on 8 January 2019 in a 1–0 friendly defeat to Finland.",
       "source_url": "https://en.wikipedia.org/wiki/Robin_Jansson"
     }
   ],
@@ -95,7 +91,7 @@
     "https://commons.wikimedia.org/wiki/File:Robin_Jansson_New_England_v_Orlando_19_September_2026-193_(cropped).jpg"
   ],
   "review": {
-    "status": "checked",
+    "status": "approved",
     "flags": [
       "no_club_stats",
       "record_claim",
@@ -111,18 +107,24 @@
       },
       {
         "type": "fact",
-        "text": "Jansson won the Allsvenskan title with AIK in 2018.",
-        "quote": "On 11 November 2018, he scored the decisive goal in a 1–0 win over Kalmar FF as the team secured the Allsvenskan title for the first time in nine years."
+        "text": "On 11 November 2018, Jansson scored the decisive goal in a 1–0 win over Kalmar FF as his team secured the Allsvenskan title.",
+        "quote": "On 11 November 2018, he scored the decisive goal in a 1–0 win over Kalmar FF as the team secured the Allsvenskan title for the first time in nine years.",
+        "fixed_from": "Jansson won the Allsvenskan title with AIK in 2018.",
+        "fix_reason": "spot check (task 536): AIK is not in the quote; the teams list has no dates for AIK"
       },
       {
         "type": "fact",
         "text": "Jansson holds the Orlando City club records for appearances, starts, and minutes played.",
-        "quote": "Jansson will retire as Orlando City's record holder for appearances, starts, and minutes played across all competitions."
+        "quote": "Jansson will retire as Orlando City's record holder for appearances, starts, and minutes played across all competitions.",
+        "rejected": true,
+        "reason": "spot check (task 536): \"will retire as record holder\" is a prediction and a present standing"
       },
       {
         "type": "fact",
-        "text": "Jansson made his international debut for Sweden in a friendly against Finland in January 2019.",
-        "quote": "He made his international debut on 8 January 2019, playing the full 90 minutes in a 1–0 friendly defeat to Finland."
+        "text": "Jansson made his international debut on 8 January 2019 in a 1–0 friendly defeat to Finland.",
+        "quote": "He made his international debut on 8 January 2019, playing the full 90 minutes in a 1–0 friendly defeat to Finland.",
+        "fixed_from": "Jansson made his international debut for Sweden in a friendly against Finland in January 2019.",
+        "fix_reason": "spot check (task 536): quote does not say Sweden; the teams list has no national team"
       },
       {
         "type": "event",
@@ -155,7 +157,8 @@
       }
     ],
     "drafted_by": "qwen3.6-35b-a3b on agent07",
-    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check",
+    "approved_by": "Opus spot check, task 830"
   },
   "team": "Orlando City SC",
   "squad_number": 6

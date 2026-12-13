@@ -2,7 +2,7 @@
   "id": "Q20641403",
   "name": "David Romney",
   "sport": "soccer",
-  "reviewed": false,
+  "reviewed": true,
   "description": "American soccer player",
   "birth_date": "1993-06-12",
   "birth_place": "Irvine",
@@ -146,10 +146,6 @@
     {
       "text": "Romney became the first LA Galaxy II player to sign an MLS contract when he joined the LA Galaxy.",
       "source_url": "https://en.wikipedia.org/wiki/Dave_Romney"
-    },
-    {
-      "text": "Romney is a distant relative of Mitt Romney.",
-      "source_url": "https://en.wikipedia.org/wiki/Dave_Romney"
     }
   ],
   "events": [
@@ -187,7 +183,7 @@
     "https://commons.wikimedia.org/wiki/File:HOUSTON_DYNAMO_VS._LA_GALAXY_3_-_0_1.jpg"
   ],
   "review": {
-    "status": "checked",
+    "status": "approved",
     "flags": [
       "fewer_than_3_facts",
       "record_claim",
@@ -216,7 +212,9 @@
       {
         "type": "fact",
         "text": "Romney is a distant relative of Mitt Romney.",
-        "quote": "Romney is a distant relative of 2012 Republican Party presidential candidate, former governor of Massachusetts and former United States Senator from Utah, Mitt Romney."
+        "quote": "Romney is a distant relative of 2012 Republican Party presidential candidate, former governor of Massachusetts and former United States Senator from Utah, Mitt Romney.",
+        "rejected": true,
+        "reason": "spot check (task 536): family relation to a politician, not about football"
       },
       {
         "type": "event",
@@ -247,7 +245,8 @@
       }
     ],
     "drafted_by": "qwen3.6-35b-a3b on agent07",
-    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check",
+    "approved_by": "Opus spot check, task 830"
   },
   "team": "San Jose Earthquakes",
   "squad_number": 4

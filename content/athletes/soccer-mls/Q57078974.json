@@ -2,7 +2,7 @@
   "id": "Q57078974",
   "name": "Kévin Denkey",
   "sport": "soccer",
-  "reviewed": false,
+  "reviewed": true,
   "description": "Togolese footballer",
   "birth_date": "2000-11-30",
   "birth_place": "Lomé",
@@ -47,10 +47,6 @@
     {
       "text": "Denkey finished the 2023–24 Belgian Pro League season as the top goalscorer with 27 goals.",
       "source_url": "https://en.wikipedia.org/wiki/K%C3%A9vin_Denkey"
-    },
-    {
-      "text": "Denkey holds both Togolese and French nationalities.",
-      "source_url": "https://en.wikipedia.org/wiki/K%C3%A9vin_Denkey"
     }
   ],
   "events": [
@@ -89,7 +85,7 @@
     "https://commons.wikimedia.org/wiki/File:Kevin_Denkey_NYCFC_v_Cincinnati_22_Apr_26-50_(cropped).jpg"
   ],
   "review": {
-    "status": "checked",
+    "status": "approved",
     "flags": [
       "no_club_stats",
       "fewer_than_3_facts",
@@ -117,7 +113,9 @@
       {
         "type": "fact",
         "text": "Denkey holds both Togolese and French nationalities.",
-        "quote": "Denkey holds both Togolese and French nationalities."
+        "quote": "Denkey holds both Togolese and French nationalities.",
+        "rejected": true,
+        "reason": "spot check (task 536): nationality, present tense"
       },
       {
         "type": "event",
@@ -148,7 +146,8 @@
       }
     ],
     "drafted_by": "qwen3.6-35b-a3b on agenta7",
-    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check",
+    "approved_by": "Opus spot check, task 830"
   },
   "team": "FC Cincinnati",
   "squad_number": 9

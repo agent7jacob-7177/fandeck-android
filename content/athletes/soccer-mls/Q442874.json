@@ -2,7 +2,7 @@
   "id": "Q442874",
   "name": "Stefan Frei",
   "sport": "soccer",
-  "reviewed": false,
+  "reviewed": true,
   "description": "Swiss footballer",
   "birth_date": "1986-04-20",
   "birth_place": "Altstätten",
@@ -81,19 +81,7 @@
   "awards": [],
   "facts": [
     {
-      "text": "Frei moved to the United States at the age of 15 in the late 1990s.",
-      "source_url": "https://en.wikipedia.org/wiki/Stefan_Frei"
-    },
-    {
       "text": "Frei was drafted 13th overall by Toronto FC in the 2009 MLS SuperDraft.",
-      "source_url": "https://en.wikipedia.org/wiki/Stefan_Frei"
-    },
-    {
-      "text": "Frei became a U.S. citizen in June 2017.",
-      "source_url": "https://en.wikipedia.org/wiki/Stefan_Frei"
-    },
-    {
-      "text": "Frei recorded his 100th MLS clean sheet on 3 June 2023.",
       "source_url": "https://en.wikipedia.org/wiki/Stefan_Frei"
     }
   ],
@@ -127,7 +115,7 @@
     "https://commons.wikimedia.org/wiki/File:Stefen_Frei_NYCFC.Seattle.18.Oct.2025-020_(cropped).jpg"
   ],
   "review": {
-    "status": "checked",
+    "status": "approved",
     "flags": [
       "record_claim",
       "no_national_spell"
@@ -143,7 +131,9 @@
       {
         "type": "fact",
         "text": "Frei moved to the United States at the age of 15 in the late 1990s.",
-        "quote": "Frei moved from Switzerland to the United States with his parents and brother in the late 1990s at the age of 15."
+        "quote": "Frei moved from Switzerland to the United States with his parents and brother in the late 1990s at the age of 15.",
+        "rejected": true,
+        "reason": "spot check (task 536): family move, not about football"
       },
       {
         "type": "fact",
@@ -153,12 +143,16 @@
       {
         "type": "fact",
         "text": "Frei became a U.S. citizen in June 2017.",
-        "quote": "Frei became a U.S. citizen in June 2017."
+        "quote": "Frei became a U.S. citizen in June 2017.",
+        "rejected": true,
+        "reason": "spot check (task 536): citizenship, not about football"
       },
       {
         "type": "fact",
         "text": "Frei recorded his 100th MLS clean sheet on 3 June 2023.",
-        "quote": "On 3 June 2023 against the Portland Timbers, Frei recorded his 100th MLS clean sheet"
+        "quote": "On 3 June 2023 against the Portland Timbers, Frei recorded his 100th MLS clean sheet",
+        "rejected": true,
+        "reason": "spot check (task 536): repeats event E2 (100th clean sheet on the same date)"
       },
       {
         "type": "event",
@@ -189,7 +183,8 @@
       }
     ],
     "drafted_by": "qwen3.6-35b-a3b on agent07",
-    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check",
+    "approved_by": "Opus spot check, task 830"
   },
   "team": "Seattle Sounders FC",
   "squad_number": 24

@@ -2,7 +2,7 @@
   "id": "Q5429349",
   "name": "Fafà Picault",
   "sport": "soccer",
-  "reviewed": false,
+  "reviewed": true,
   "description": "Haitian-American soccer player",
   "birth_date": "1991-02-23",
   "birth_place": "Manhattan",
@@ -161,15 +161,11 @@
   "awards": [],
   "facts": [
     {
-      "text": "Picault won the NASL Soccer Bowl with Tampa Bay Rowdies in 2012.",
+      "text": "Picault helped the Tampa Bay Rowdies win Soccer Bowl 2012.",
       "source_url": "https://en.wikipedia.org/wiki/Faf%C3%A0_Picault"
     },
     {
       "text": "He scored 12 goals in 24 appearances for Fort Lauderdale Strikers during the 2014 NASL season.",
-      "source_url": "https://en.wikipedia.org/wiki/Faf%C3%A0_Picault"
-    },
-    {
-      "text": "He holds passports from both the United States and Haiti.",
       "source_url": "https://en.wikipedia.org/wiki/Faf%C3%A0_Picault"
     }
   ],
@@ -190,7 +186,7 @@
     "https://commons.wikimedia.org/wiki/File:Faf%C3%A0_Picault_NE_Revolution_Inter_Miami_7.9.25-032_(cropped).jpg"
   ],
   "review": {
-    "status": "checked",
+    "status": "approved",
     "flags": [
       "no_national_spell"
     ],
@@ -203,8 +199,10 @@
       },
       {
         "type": "fact",
-        "text": "Picault won the NASL Soccer Bowl with Tampa Bay Rowdies in 2012.",
-        "quote": "Making 18 appearances in league play, Picault helped the Rowdies win Soccer Bowl 2012, but would register no goals."
+        "text": "Picault helped the Tampa Bay Rowdies win Soccer Bowl 2012.",
+        "quote": "Making 18 appearances in league play, Picault helped the Rowdies win Soccer Bowl 2012, but would register no goals.",
+        "fixed_from": "Picault won the NASL Soccer Bowl with Tampa Bay Rowdies in 2012.",
+        "fix_reason": "spot check (task 536): quote does not say NASL"
       },
       {
         "type": "fact",
@@ -221,7 +219,9 @@
       {
         "type": "fact",
         "text": "He holds passports from both the United States and Haiti.",
-        "quote": "Picault has maintained a connection with his Haitian roots and holds passports from both the United States and Haiti."
+        "quote": "Picault has maintained a connection with his Haitian roots and holds passports from both the United States and Haiti.",
+        "rejected": true,
+        "reason": "spot check (task 536): passports, not about football"
       },
       {
         "type": "event",
@@ -254,7 +254,8 @@
       }
     ],
     "drafted_by": "qwen3.6-35b-a3b on agenta7",
-    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check",
+    "approved_by": "Opus spot check, task 830"
   },
   "team": "Atlanta United FC",
   "squad_number": 22

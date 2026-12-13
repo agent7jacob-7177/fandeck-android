@@ -2,7 +2,7 @@
   "id": "Q65951205",
   "name": "Jahkeele Marshall-Rutty",
   "sport": "soccer",
-  "reviewed": false,
+  "reviewed": true,
   "description": "Canadian soccer player",
   "birth_date": "2004-06-16",
   "birth_place": "Brampton",
@@ -72,10 +72,6 @@
   "awards": [],
   "facts": [
     {
-      "text": "He became the youngest player to sign a first-team contract with Toronto FC at age 15.",
-      "source_url": "https://en.wikipedia.org/wiki/Jahkeele_Marshall-Rutty"
-    },
-    {
       "text": "Marshall-Rutty was traded to CF Montréal in August 2024 for $850,000 in General Allocation Money.",
       "source_url": "https://en.wikipedia.org/wiki/Jahkeele_Marshall-Rutty"
     },
@@ -100,7 +96,7 @@
     {
       "date": "2021-01",
       "kind": "milestone",
-      "text": "He received his first call-up to the senior Canada national team, becoming the youngest player ever called up.",
+      "text": "In January 2021, he received his first call-up to the senior national team, becoming the youngest player ever called up to it at the time.",
       "source_url": "https://en.wikipedia.org/wiki/Jahkeele_Marshall-Rutty"
     }
   ],
@@ -115,7 +111,7 @@
     "https://commons.wikimedia.org/wiki/File:Jahkeele_Marshall-Rutty_Red_Bulls_v_San_Diego_10_October_2026-019_(cropped).jpg"
   ],
   "review": {
-    "status": "checked",
+    "status": "approved",
     "flags": [
       "no_club_stats",
       "record_claim",
@@ -133,7 +129,9 @@
       {
         "type": "fact",
         "text": "He became the youngest player to sign a first-team contract with Toronto FC at age 15.",
-        "quote": "He became the youngest player to sign a first-team contract with the club at age 15."
+        "quote": "He became the youngest player to sign a first-team contract with the club at age 15.",
+        "rejected": true,
+        "reason": "spot check (task 536): quote says \"the club\" with no date; Toronto FC and Toronto FC II both fit"
       },
       {
         "type": "fact",
@@ -163,8 +161,10 @@
       },
       {
         "type": "event",
-        "text": "He received his first call-up to the senior Canada national team, becoming the youngest player ever called up.",
-        "quote": "In January 2021, he received his first call-up to the senior national team for a team camp, becoming the youngest player to ever be called up to the senior team"
+        "text": "In January 2021, he received his first call-up to the senior national team, becoming the youngest player ever called up to it at the time.",
+        "quote": "In January 2021, he received his first call-up to the senior national team for a team camp, becoming the youngest player to ever be called up to the senior team",
+        "fixed_from": "He received his first call-up to the senior Canada national team, becoming the youngest player ever called up.",
+        "fix_reason": "spot check (task 536): quote says \"senior national team\", not Canada; teams list has no national team"
       },
       {
         "type": "event",
@@ -175,7 +175,8 @@
       }
     ],
     "drafted_by": "qwen3.6-35b-a3b on agenta7",
-    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check",
+    "approved_by": "Opus spot check, task 830"
   },
   "team": "New York Red Bulls",
   "squad_number": 3

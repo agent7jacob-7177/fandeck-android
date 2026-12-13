@@ -2,7 +2,7 @@
   "id": "Q139253961",
   "name": "Arnau Farnós",
   "sport": "soccer",
-  "reviewed": false,
+  "reviewed": true,
   "description": "Spanish footballer",
   "birth_date": "2003-01-18",
   "birth_place": "Riudoms",
@@ -39,10 +39,6 @@
     {
       "text": "He became the first player in Oregon State program history to earn multiple United Soccer Coaches All-America honors.",
       "source_url": "https://en.wikipedia.org/wiki/Arnau_Farn%C3%B3s"
-    },
-    {
-      "text": "He was selected by New York City FC in the third round of the 2025 MLS SuperDraft.",
-      "source_url": "https://en.wikipedia.org/wiki/Arnau_Farn%C3%B3s"
     }
   ],
   "events": [
@@ -74,7 +70,7 @@
     "https://commons.wikimedia.org/wiki/File:Arnau_Farn%C3%B3s_NYCFC_v_Cincinnati_22_Apr_26-32_(cropped).jpg"
   ],
   "review": {
-    "status": "checked",
+    "status": "approved",
     "flags": [
       "no_club_stats",
       "fewer_than_3_facts",
@@ -102,7 +98,9 @@
       {
         "type": "fact",
         "text": "He was selected by New York City FC in the third round of the 2025 MLS SuperDraft.",
-        "quote": "Despite being selected by New York City FC in the third round of the 2025 MLS SuperDraft, Farnós opted to return to Oregon State for his senior season"
+        "quote": "Despite being selected by New York City FC in the third round of the 2025 MLS SuperDraft, Farnós opted to return to Oregon State for his senior season",
+        "rejected": true,
+        "reason": "spot check (task 536): repeats event E1 (2025 SuperDraft pick)"
       },
       {
         "type": "event",
@@ -128,7 +126,8 @@
       }
     ],
     "drafted_by": "qwen3.6-35b-a3b on agenta7",
-    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check",
+    "approved_by": "Opus spot check, task 830"
   },
   "team": "New York City FC",
   "squad_number": 87

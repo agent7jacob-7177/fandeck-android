@@ -2,7 +2,7 @@
   "id": "Q41795363",
   "name": "Mason Stajduhar",
   "sport": "soccer",
-  "reviewed": false,
+  "reviewed": true,
   "description": "American soccer player",
   "birth_date": "1997-12-02",
   "birth_place": "Salem",
@@ -46,15 +46,11 @@
   "awards": [],
   "facts": [
     {
-      "text": "Mason Stajduhar was diagnosed with localized Ewing sarcoma in November 2017.",
+      "text": "On June 22, 2024, Stajduhar set an Orlando City club record for the most saves in a single match, with 11 saves against Chicago Fire.",
       "source_url": "https://en.wikipedia.org/wiki/Mason_Stajduhar"
     },
     {
-      "text": "Stajduhar holds the Orlando City club record for most saves in a single match with 11 saves.",
-      "source_url": "https://en.wikipedia.org/wiki/Mason_Stajduhar"
-    },
-    {
-      "text": "Stajduhar made his Orlando City senior debut on July 30, 2021, exactly 2,090 days after signing his first senior contract.",
+      "text": "Stajduhar made his Orlando City debut on July 30, 2021, 2,090 days after signing his first senior contract with the club.",
       "source_url": "https://en.wikipedia.org/wiki/Mason_Stajduhar"
     },
     {
@@ -78,7 +74,7 @@
     "https://en.wikipedia.org/wiki/Mason_Stajduhar"
   ],
   "review": {
-    "status": "checked",
+    "status": "approved",
     "flags": [
       "no_photo",
       "no_club_stats",
@@ -89,17 +85,23 @@
       {
         "type": "fact",
         "text": "Mason Stajduhar was diagnosed with localized Ewing sarcoma in November 2017.",
-        "quote": "On November 18, 2017, it was announced that Stajduhar had been diagnosed with localized Ewing sarcoma, a form of bone cancer, and had begun to undergo chemotherapy."
+        "quote": "On November 18, 2017, it was announced that Stajduhar had been diagnosed with localized Ewing sarcoma, a form of bone cancer, and had begun to undergo chemotherapy.",
+        "rejected": true,
+        "reason": "spot check (task 536): cancer diagnosis is private health, not football (Jacob to decide)"
       },
       {
         "type": "fact",
-        "text": "Stajduhar holds the Orlando City club record for most saves in a single match with 11 saves.",
-        "quote": "On June 22, 2024, Stajduhar broke a club record for the most saves in a single match when he recorded 11 saves against Chicago Fire in a 4–2 win, breaking Joe Bendik's record of 10 saves against Sporting Kansas City in 2016."
+        "text": "On June 22, 2024, Stajduhar set an Orlando City club record for the most saves in a single match, with 11 saves against Chicago Fire.",
+        "quote": "On June 22, 2024, Stajduhar broke a club record for the most saves in a single match when he recorded 11 saves against Chicago Fire in a 4–2 win, breaking Joe Bendik's record of 10 saves against Sporting Kansas City in 2016.",
+        "fixed_from": "Stajduhar holds the Orlando City club record for most saves in a single match with 11 saves.",
+        "fix_reason": "spot check (task 536): \"holds\" the record; the quote gives the date it was set"
       },
       {
         "type": "fact",
-        "text": "Stajduhar made his Orlando City senior debut on July 30, 2021, exactly 2,090 days after signing his first senior contract.",
-        "quote": "On July 30, 2021, 2,090 days after signing his first senior contract with the club, Stajduhar made his Orlando City debut, starting in an MLS game against Atlanta United."
+        "text": "Stajduhar made his Orlando City debut on July 30, 2021, 2,090 days after signing his first senior contract with the club.",
+        "quote": "On July 30, 2021, 2,090 days after signing his first senior contract with the club, Stajduhar made his Orlando City debut, starting in an MLS game against Atlanta United.",
+        "fixed_from": "Stajduhar made his Orlando City senior debut on July 30, 2021, exactly 2,090 days after signing his first senior contract.",
+        "fix_reason": "spot check (task 536): quote says \"Orlando City debut\", not \"senior debut\""
       },
       {
         "type": "fact",
@@ -138,7 +140,8 @@
       }
     ],
     "drafted_by": "qwen3.6-35b-a3b on agent7",
-    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check",
+    "approved_by": "Opus spot check, task 830"
   },
   "team": "Real Salt Lake",
   "squad_number": 31

@@ -2,7 +2,7 @@
   "id": "Q3939276",
   "name": "Robin Lod",
   "sport": "soccer",
-  "reviewed": false,
+  "reviewed": true,
   "description": "Finnish footballer",
   "birth_date": "1993-04-17",
   "birth_place": "Helsinki",
@@ -139,7 +139,7 @@
   "awards": [],
   "facts": [
     {
-      "text": "Lod became the all-time leading goalscorer for Minnesota United FC with 30 goals.",
+      "text": "Lod scored his 30th goal for Minnesota, becoming the franchise's all-time record goalscorer at the time.",
       "source_url": "https://en.wikipedia.org/wiki/Robin_Lod"
     },
     {
@@ -157,7 +157,7 @@
     {
       "date": "2023-05",
       "kind": "injury",
-      "text": "Robin Lod suffered a knee injury and was ruled out for the rest of the 2023 season.",
+      "text": "Robin Lod suffered a knee injury and was ruled out for the rest of the year.",
       "source_url": "https://en.wikipedia.org/wiki/Robin_Lod"
     }
   ],
@@ -170,7 +170,7 @@
     "https://commons.wikimedia.org/wiki/File:Robin_Lod_NYCFC_v_Chicago_25_July_2026-234.jpg"
   ],
   "review": {
-    "status": "checked",
+    "status": "approved",
     "flags": [
       "fewer_than_3_facts",
       "record_claim",
@@ -186,8 +186,10 @@
       },
       {
         "type": "fact",
-        "text": "Lod became the all-time leading goalscorer for Minnesota United FC with 30 goals.",
-        "quote": "Lod scored his 30th goal for Minnesota, making him the franchise's all-time record goalscorer."
+        "text": "Lod scored his 30th goal for Minnesota, becoming the franchise's all-time record goalscorer at the time.",
+        "quote": "Lod scored his 30th goal for Minnesota, making him the franchise's all-time record goalscorer.",
+        "fixed_from": "Lod became the all-time leading goalscorer for Minnesota United FC with 30 goals.",
+        "fix_reason": "spot check (task 536): record at the time of his 30th goal, no date in the quote"
       },
       {
         "type": "fact",
@@ -226,12 +228,15 @@
       },
       {
         "type": "event",
-        "text": "Robin Lod suffered a knee injury and was ruled out for the rest of the 2023 season.",
-        "quote": "he suffered a knee injury in May 2023 and was ruled out for the rest of the year."
+        "text": "Robin Lod suffered a knee injury and was ruled out for the rest of the year.",
+        "quote": "he suffered a knee injury in May 2023 and was ruled out for the rest of the year.",
+        "fixed_from": "Robin Lod suffered a knee injury and was ruled out for the rest of the 2023 season.",
+        "fix_reason": "spot check (task 536): quote says \"the rest of the year\", not \"the 2023 season\""
       }
     ],
     "drafted_by": "qwen3.6-35b-a3b on agenta7",
-    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check",
+    "approved_by": "Opus spot check, task 830"
   },
   "team": "Chicago Fire FC",
   "squad_number": 17

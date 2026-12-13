@@ -2,7 +2,7 @@
   "id": "Q120201702",
   "name": "Lazar Stefanovic",
   "sport": "soccer",
-  "reviewed": false,
+  "reviewed": true,
   "description": "Canadian soccer player",
   "birth_date": "2006-08-10",
   "birth_place": "Clearwater",
@@ -54,7 +54,7 @@
       "source_url": "https://en.wikipedia.org/wiki/Lazar_Stefanovic_(soccer)"
     },
     {
-      "text": "He scored his first international goal for Canada U17 against Puerto Rico U17 on February 22, 2023.",
+      "text": "Stefanovic scored his first goal at the 2023 CONCACAF U-17 Championship against Puerto Rico U17 on 22 February 2023.",
       "source_url": "https://en.wikipedia.org/wiki/Lazar_Stefanovic_(soccer)"
     }
   ],
@@ -75,7 +75,7 @@
     "https://commons.wikimedia.org/wiki/File:Lazar_Stefanovic_cropped_photo_by_Djuradj_Vujcic.jpg"
   ],
   "review": {
-    "status": "checked",
+    "status": "approved",
     "flags": [
       "no_club_stats",
       "record_claim",
@@ -100,8 +100,10 @@
       },
       {
         "type": "fact",
-        "text": "He scored his first international goal for Canada U17 against Puerto Rico U17 on February 22, 2023.",
-        "quote": "He represented Canada at the 2023 CONCACAF U-17 Championship, where he scored his first goal on 22 February 2023, against Puerto Rico U17."
+        "text": "Stefanovic scored his first goal at the 2023 CONCACAF U-17 Championship against Puerto Rico U17 on 22 February 2023.",
+        "quote": "He represented Canada at the 2023 CONCACAF U-17 Championship, where he scored his first goal on 22 February 2023, against Puerto Rico U17.",
+        "fixed_from": "He scored his first international goal for Canada U17 against Puerto Rico U17 on February 22, 2023.",
+        "fix_reason": "spot check (task 536): quote says \"his first goal\" at the U-17 Championship, not first international goal"
       },
       {
         "type": "event",
@@ -137,7 +139,8 @@
       }
     ],
     "drafted_by": "qwen3.6-35b-a3b on agent07",
-    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check",
+    "approved_by": "Opus spot check, task 830"
   },
   "team": "Toronto FC",
   "squad_number": 76

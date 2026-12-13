@@ -2,7 +2,7 @@
   "id": "Q18517316",
   "name": "Oleksandr Svatok",
   "sport": "soccer",
-  "reviewed": false,
+  "reviewed": true,
   "description": "Ukrainian association football player",
   "birth_date": "1994-09-27",
   "birth_place": "Kamyanske",
@@ -148,7 +148,7 @@
       "source_url": "https://en.wikipedia.org/wiki/Oleksandr_Svatok"
     },
     {
-      "text": "Svatok was a UEFA Europa League runner-up with Dnipro in the 2014–15 season.",
+      "text": "Svatok was a UEFA Europa League runner-up in 2014–15.",
       "source_url": "https://en.wikipedia.org/wiki/Oleksandr_Svatok"
     }
   ],
@@ -162,7 +162,7 @@
     {
       "date": "2023-03-26",
       "kind": "other",
-      "text": "Svatok received his first team selection from Ukraine against England.",
+      "text": "Svatok honoured his first selection for Ukraine, against England in UEFA Euro 2024 qualifying.",
       "source_url": "https://en.wikipedia.org/wiki/Oleksandr_Svatok"
     }
   ],
@@ -176,7 +176,7 @@
     "https://commons.wikimedia.org/wiki/File:Oleksandr_Svatok.jpg"
   ],
   "review": {
-    "status": "checked",
+    "status": "approved",
     "flags": [
       "fewer_than_3_facts",
       "no_national_spell"
@@ -209,8 +209,10 @@
       },
       {
         "type": "fact",
-        "text": "Svatok was a UEFA Europa League runner-up with Dnipro in the 2014–15 season.",
-        "quote": "UEFA Europa League runner-up: 2014–15"
+        "text": "Svatok was a UEFA Europa League runner-up in 2014–15.",
+        "quote": "UEFA Europa League runner-up: 2014–15",
+        "fixed_from": "Svatok was a UEFA Europa League runner-up with Dnipro in the 2014–15 season.",
+        "fix_reason": "spot check (task 536): Dnipro is not in the quote; in 2014–15 the teams list has two clubs"
       },
       {
         "type": "event",
@@ -240,12 +242,15 @@
       },
       {
         "type": "event",
-        "text": "Svatok received his first team selection from Ukraine against England.",
-        "quote": "On 26 March 2023, Oleksandr Svatok honoured his first team selection from Ukraine against England in UEFA Euro 2024 qualifying"
+        "text": "Svatok honoured his first selection for Ukraine, against England in UEFA Euro 2024 qualifying.",
+        "quote": "On 26 March 2023, Oleksandr Svatok honoured his first team selection from Ukraine against England in UEFA Euro 2024 qualifying",
+        "fixed_from": "Svatok received his first team selection from Ukraine against England.",
+        "fix_reason": "spot check (task 536): \"honoured his first team selection\" means he played; reworded"
       }
     ],
     "drafted_by": "qwen3.6-35b-a3b on agenta7",
-    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check",
+    "approved_by": "Opus spot check, task 830"
   },
   "team": "Austin FC",
   "squad_number": 5

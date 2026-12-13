@@ -2,7 +2,7 @@
   "id": "Q30899761",
   "name": "Leonardo Campana",
   "sport": "soccer",
-  "reviewed": false,
+  "reviewed": true,
   "description": "Ecuadorian association football player",
   "birth_date": "2000-07-24",
   "birth_place": "Guayaquil",
@@ -64,15 +64,11 @@
   "awards": [],
   "facts": [
     {
-      "text": "Campana began his professional career with Barcelona SC in 2016.",
+      "text": "Campana began his career with Barcelona SC in 2016.",
       "source_url": "https://en.wikipedia.org/wiki/Leonardo_Campana"
     },
     {
       "text": "Campana was traded to New England Revolution on 19 December 2024 in a record-breaking domestic deal.",
-      "source_url": "https://en.wikipedia.org/wiki/Leonardo_Campana"
-    },
-    {
-      "text": "He is a citizen of the United States.",
       "source_url": "https://en.wikipedia.org/wiki/Leonardo_Campana"
     }
   ],
@@ -97,7 +93,7 @@
     },
     {
       "date": "2023-08-19",
-      "kind": "record",
+      "kind": "milestone",
       "text": "Inter Miami won the 2023 Leagues Cup in penalties, with Campana scoring the third penalty.",
       "source_url": "https://en.wikipedia.org/wiki/Leonardo_Campana"
     }
@@ -112,7 +108,7 @@
     "https://commons.wikimedia.org/wiki/File:Leo_Campana_Revolution_Nashville_6.25.25-155_(cropped).jpg"
   ],
   "review": {
-    "status": "checked",
+    "status": "approved",
     "flags": [
       "no_club_stats",
       "record_claim",
@@ -128,8 +124,10 @@
       },
       {
         "type": "fact",
-        "text": "Campana began his professional career with Barcelona SC in 2016.",
-        "quote": "Campana began his career with Barcelona SC in 2016."
+        "text": "Campana began his career with Barcelona SC in 2016.",
+        "quote": "Campana began his career with Barcelona SC in 2016.",
+        "fixed_from": "Campana began his professional career with Barcelona SC in 2016.",
+        "fix_reason": "spot check (task 536): quote says \"his career\", not \"professional career\""
       },
       {
         "type": "fact",
@@ -145,7 +143,9 @@
       {
         "type": "fact",
         "text": "He is a citizen of the United States.",
-        "quote": "He is also a citizen of the United States."
+        "quote": "He is also a citizen of the United States.",
+        "rejected": true,
+        "reason": "spot check (task 536): citizenship, present tense"
       },
       {
         "type": "event",
@@ -172,11 +172,14 @@
       {
         "type": "event",
         "text": "Inter Miami won the 2023 Leagues Cup in penalties, with Campana scoring the third penalty.",
-        "quote": "On 19 August 2023, Inter Miami won the 2023 Leagues Cup in penalties, with Campana scoring the third penalty after getting subbed on for Josef Martínez."
+        "quote": "On 19 August 2023, Inter Miami won the 2023 Leagues Cup in penalties, with Campana scoring the third penalty after getting subbed on for Josef Martínez.",
+        "fixed_from": "Inter Miami won the 2023 Leagues Cup in penalties, with Campana scoring the third penalty.",
+        "fix_reason": "spot check (task 536): a cup win, not a record"
       }
     ],
     "drafted_by": "qwen3.6-35b-a3b on agenta7",
-    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check",
+    "approved_by": "Opus spot check, task 830"
   },
   "team": "New England Revolution",
   "squad_number": 9

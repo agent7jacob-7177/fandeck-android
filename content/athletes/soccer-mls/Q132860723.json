@@ -2,7 +2,7 @@
   "id": "Q132860723",
   "name": "Dominik Chong-Qui",
   "sport": "soccer",
-  "reviewed": false,
+  "reviewed": true,
   "description": "American soccer player",
   "birth_date": "2007-12-29",
   "birth_place": "Alpharetta",
@@ -63,7 +63,7 @@
     "https://commons.wikimedia.org/wiki/File:Dominik_Chong-Qui.jpg"
   ],
   "review": {
-    "status": "checked",
+    "status": "approved",
     "flags": [
       "no_club_stats",
       "fewer_than_3_facts",
@@ -118,7 +118,8 @@
       }
     ],
     "drafted_by": "qwen3.6-35b-a3b on agenta7",
-    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check",
+    "approved_by": "Opus spot check, task 830"
   },
   "team": "Atlanta United FC",
   "squad_number": 50

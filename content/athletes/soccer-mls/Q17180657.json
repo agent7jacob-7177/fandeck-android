@@ -2,7 +2,7 @@
   "id": "Q17180657",
   "name": "Ryan Hollingshead",
   "sport": "soccer",
-  "reviewed": false,
+  "reviewed": true,
   "description": "American soccer player",
   "birth_date": "1991-04-16",
   "birth_place": "Sacramento",
@@ -70,12 +70,6 @@
       "source_url": "https://en.wikipedia.org/wiki/Ryan_Hollingshead"
     },
     {
-      "date": "2017-01-06",
-      "kind": "injury",
-      "text": "Hollingshead sustained three broken vertebrae in his neck after being struck by a motor vehicle.",
-      "source_url": "https://en.wikipedia.org/wiki/Ryan_Hollingshead"
-    },
-    {
       "date": "2022-02-10",
       "kind": "other",
       "text": "Hollingshead was acquired by Los Angeles FC from FC Dallas.",
@@ -99,7 +93,7 @@
     "https://commons.wikimedia.org/wiki/File:Ryan_Hollingshead_NYCFC_v_LAFC_17_October_2026-084.jpg"
   ],
   "review": {
-    "status": "checked",
+    "status": "approved",
     "flags": [
       "no_club_stats",
       "fewer_than_3_facts",
@@ -144,7 +138,9 @@
       {
         "type": "event",
         "text": "Hollingshead sustained three broken vertebrae in his neck after being struck by a motor vehicle.",
-        "quote": "On January 6, 2017, while stopping to help a stranded motorist, Hollingshead was struck by a motor vehicle that had crashed due to icy conditions, launching him 30 feet (9.1 m) into the air. He sustained three broken vertebrae in his neck as a result of the collision."
+        "quote": "On January 6, 2017, while stopping to help a stranded motorist, Hollingshead was struck by a motor vehicle that had crashed due to icy conditions, launching him 30 feet (9.1 m) into the air. He sustained three broken vertebrae in his neck as a result of the collision.",
+        "rejected": true,
+        "reason": "spot check (task 536): road accident off the pitch, private health (Jacob to decide)"
       },
       {
         "type": "event",
@@ -164,7 +160,8 @@
       }
     ],
     "drafted_by": "qwen3.6-35b-a3b on agenta7",
-    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check",
+    "approved_by": "Opus spot check, task 830"
   },
   "team": "Los Angeles FC",
   "squad_number": 24

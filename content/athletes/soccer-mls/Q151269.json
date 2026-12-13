@@ -2,7 +2,7 @@
   "id": "Q151269",
   "name": "Robert Lewandowski",
   "sport": "soccer",
-  "reviewed": false,
+  "reviewed": true,
   "description": "Polish association football player (born 1988)",
   "birth_date": "1988-08-21",
   "birth_place": "Warsaw",
@@ -200,18 +200,6 @@
   ],
   "facts": [
     {
-      "text": "He is the all-time top scorer for the Poland national team with 92 goals.",
-      "source_url": "https://en.wikipedia.org/wiki/Robert_Lewandowski"
-    },
-    {
-      "text": "Lewandowski ranks third for the all-time top goalscorers in the UEFA Champions League with 109 goals.",
-      "source_url": "https://en.wikipedia.org/wiki/Robert_Lewandowski"
-    },
-    {
-      "text": "He has scored over 750 senior career goals for club and country.",
-      "source_url": "https://en.wikipedia.org/wiki/Robert_Lewandowski"
-    },
-    {
       "text": "Lewandowski was the Polish third division's top goalscorer in the 2006–07 season with 15 goals.",
       "source_url": "https://en.wikipedia.org/wiki/Robert_Lewandowski"
     }
@@ -242,7 +230,7 @@
     "https://commons.wikimedia.org/wiki/File:Robert_Lewandowski_NYCFC_v_Chicago_25_July_2026-383.jpg"
   ],
   "review": {
-    "status": "checked",
+    "status": "approved",
     "flags": [
       "record_claim",
       "no_national_spell"
@@ -258,17 +246,23 @@
       {
         "type": "fact",
         "text": "He is the all-time top scorer for the Poland national team with 92 goals.",
-        "quote": "With 92 international goals, he is the all-time top scorer for Poland."
+        "quote": "With 92 international goals, he is the all-time top scorer for Poland.",
+        "rejected": true,
+        "reason": "spot check (task 536): present-tense all-time top scorer, no date"
       },
       {
         "type": "fact",
         "text": "Lewandowski ranks third for the all-time top goalscorers in the UEFA Champions League with 109 goals.",
-        "quote": "ranks third for the all-time top goalscorers in the UEFA Champions League with 109 goals"
+        "quote": "ranks third for the all-time top goalscorers in the UEFA Champions League with 109 goals",
+        "rejected": true,
+        "reason": "spot check (task 536): ranking with no date"
       },
       {
         "type": "fact",
         "text": "He has scored over 750 senior career goals for club and country.",
-        "quote": "He has scored over 750 senior career goals for club and country."
+        "quote": "He has scored over 750 senior career goals for club and country.",
+        "rejected": true,
+        "reason": "spot check (task 536): running total (\"has scored over 750\"), no date"
       },
       {
         "type": "fact",
@@ -305,7 +299,8 @@
       }
     ],
     "drafted_by": "qwen3.6-35b-a3b on agenta7",
-    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check",
+    "approved_by": "Opus spot check, task 830"
   },
   "team": "Chicago Fire FC",
   "squad_number": 9

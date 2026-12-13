@@ -2,7 +2,7 @@
   "id": "Q124636006",
   "name": "Logan Farrington",
   "sport": "soccer",
-  "reviewed": false,
+  "reviewed": true,
   "description": "American soccer player",
   "birth_date": "2001-12-14",
   "birth_place": "Racine",
@@ -36,21 +36,12 @@
     }
   ],
   "awards": [],
-  "facts": [
-    {
-      "text": "Farrington finished as Union Grove Union High School's all-time leader in goals with 113.",
-      "source_url": "https://en.wikipedia.org/wiki/Logan_Farrington"
-    },
-    {
-      "text": "He won the USL League Two championship with Ventura County Fusion in 2022.",
-      "source_url": "https://en.wikipedia.org/wiki/Logan_Farrington"
-    }
-  ],
+  "facts": [],
   "events": [
     {
       "date": "2021-02-04",
       "kind": "debut",
-      "text": "Farrington made his collegiate debut for the University of Wisconsin–Milwaukee, scoring a brace against Purdue Fort Wayne.",
+      "text": "Farrington made his collegiate debut on February 4, 2021, scoring a brace in a victory over the Purdue Fort Wayne Mastodons.",
       "source_url": "https://en.wikipedia.org/wiki/Logan_Farrington"
     },
     {
@@ -75,7 +66,7 @@
     "https://commons.wikimedia.org/wiki/File:Logan_Farrington_NY_Red_Bulls_v_FC_Dallas_2_May_2026-13_(cropped).jpg"
   ],
   "review": {
-    "status": "checked",
+    "status": "approved",
     "flags": [
       "no_club_stats",
       "fewer_than_3_facts",
@@ -93,7 +84,9 @@
       {
         "type": "fact",
         "text": "Farrington finished as Union Grove Union High School's all-time leader in goals with 113.",
-        "quote": "He finished as the school's all-time leader in goals (113)"
+        "quote": "He finished as the school's all-time leader in goals (113)",
+        "rejected": true,
+        "reason": "spot check (task 536): quote says \"the school's\"; the school name is not in the quote"
       },
       {
         "type": "fact",
@@ -110,12 +103,16 @@
       {
         "type": "fact",
         "text": "He won the USL League Two championship with Ventura County Fusion in 2022.",
-        "quote": "He won the league championship with the club in 2022"
+        "quote": "He won the league championship with the club in 2022",
+        "rejected": true,
+        "reason": "spot check (task 536): quote says \"the league\" and \"the club\"; neither is in the teams list"
       },
       {
         "type": "event",
-        "text": "Farrington made his collegiate debut for the University of Wisconsin–Milwaukee, scoring a brace against Purdue Fort Wayne.",
-        "quote": "He made his collegiate debut on February 4, 2021, scoring a brace in a victory over the Purdue Fort Wayne Mastodons."
+        "text": "Farrington made his collegiate debut on February 4, 2021, scoring a brace in a victory over the Purdue Fort Wayne Mastodons.",
+        "quote": "He made his collegiate debut on February 4, 2021, scoring a brace in a victory over the Purdue Fort Wayne Mastodons.",
+        "fixed_from": "Farrington made his collegiate debut for the University of Wisconsin–Milwaukee, scoring a brace against Purdue Fort Wayne.",
+        "fix_reason": "spot check (task 536): quote does not name the university"
       },
       {
         "type": "event",
@@ -141,7 +138,8 @@
       }
     ],
     "drafted_by": "qwen3.6-35b-a3b on agenta7",
-    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check",
+    "approved_by": "Opus spot check, task 830"
   },
   "team": "FC Dallas",
   "squad_number": 23

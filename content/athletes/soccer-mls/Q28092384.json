@@ -2,7 +2,7 @@
   "id": "Q28092384",
   "name": "Keaton Parks",
   "sport": "soccer",
-  "reviewed": false,
+  "reviewed": true,
   "description": "American soccer player",
   "birth_date": "1997-08-06",
   "birth_place": "Plano",
@@ -53,7 +53,7 @@
     {
       "date": "2016-09-04",
       "kind": "debut",
-      "text": "Parks made his professional debut for Varzim in a LigaPro match against Aves.",
+      "text": "Parks made his professional debut in a LigaPro match against Aves.",
       "source_url": "https://en.wikipedia.org/wiki/Keaton_Parks"
     },
     {
@@ -71,13 +71,13 @@
     {
       "date": "2018-05-28",
       "kind": "debut",
-      "text": "Parks made his senior debut for the United States national team in a friendly against Bolivia.",
+      "text": "Parks made his senior debut in a friendly against Bolivia, as a 61st-minute substitute for Joe Corona.",
       "source_url": "https://en.wikipedia.org/wiki/Keaton_Parks"
     },
     {
       "date": "2020-01-08",
       "kind": "other",
-      "text": "Parks' loan to New York City FC was made permanent.",
+      "text": "Parks' move to New York City FC was made permanent.",
       "source_url": "https://en.wikipedia.org/wiki/Keaton_Parks"
     }
   ],
@@ -90,7 +90,7 @@
     "https://commons.wikimedia.org/wiki/File:Keaton_Parks_NYCFC_v_Colorado_Mar_14_2026-26_(cropped).jpg"
   ],
   "review": {
-    "status": "checked",
+    "status": "approved",
     "flags": [
       "no_club_stats",
       "fewer_than_3_facts",
@@ -124,8 +124,10 @@
       },
       {
         "type": "event",
-        "text": "Parks made his professional debut for Varzim in a LigaPro match against Aves.",
-        "quote": "Parks made his professional debut for the club in a LigaPro match on September 4, 2016, against Aves."
+        "text": "Parks made his professional debut in a LigaPro match against Aves.",
+        "quote": "Parks made his professional debut for the club in a LigaPro match on September 4, 2016, against Aves.",
+        "fixed_from": "Parks made his professional debut for Varzim in a LigaPro match against Aves.",
+        "fix_reason": "spot check (task 536): quote says \"the club\"; Varzim is not in the teams list"
       },
       {
         "type": "event",
@@ -139,17 +141,22 @@
       },
       {
         "type": "event",
-        "text": "Parks made his senior debut for the United States national team in a friendly against Bolivia.",
-        "quote": "He received his first senior call-up for a friendly against Bolivia on May 28, 2018, making his debut in that match as a 61st-minute substitute for Joe Corona."
+        "text": "Parks made his senior debut in a friendly against Bolivia, as a 61st-minute substitute for Joe Corona.",
+        "quote": "He received his first senior call-up for a friendly against Bolivia on May 28, 2018, making his debut in that match as a 61st-minute substitute for Joe Corona.",
+        "fixed_from": "Parks made his senior debut for the United States national team in a friendly against Bolivia.",
+        "fix_reason": "spot check (task 536): quote does not say the United States"
       },
       {
         "type": "event",
-        "text": "Parks' loan to New York City FC was made permanent.",
-        "quote": "The deal to New York City FC was made permanent by the club on January 8, 2020."
+        "text": "Parks' move to New York City FC was made permanent.",
+        "quote": "The deal to New York City FC was made permanent by the club on January 8, 2020.",
+        "fixed_from": "Parks' loan to New York City FC was made permanent.",
+        "fix_reason": "spot check (task 536): quote does not say \"loan\""
       }
     ],
     "drafted_by": "qwen3.6-35b-a3b on agenta7",
-    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check",
+    "approved_by": "Opus spot check, task 830"
   },
   "team": "New York City FC",
   "squad_number": 55

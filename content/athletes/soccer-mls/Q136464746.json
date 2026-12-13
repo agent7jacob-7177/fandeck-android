@@ -2,7 +2,7 @@
   "id": "Q136464746",
   "name": "Stefan Kapor",
   "sport": "soccer",
-  "reviewed": false,
+  "reviewed": true,
   "description": "Canadian soccer player",
   "birth_date": "2009-04-04",
   "birth_place": "Stoney Creek",
@@ -23,18 +23,6 @@
     {
       "text": "Kapor joined the Toronto FC Academy in August 2022.",
       "source_url": "https://en.wikipedia.org/wiki/Stefan_Kapor"
-    },
-    {
-      "text": "Kapor became the second-youngest player to ever sign with Toronto FC.",
-      "source_url": "https://en.wikipedia.org/wiki/Stefan_Kapor"
-    },
-    {
-      "text": "Kapor made his professional debut for Toronto FC II on September 11, 2024.",
-      "source_url": "https://en.wikipedia.org/wiki/Stefan_Kapor"
-    },
-    {
-      "text": "Kapor signed a Homegrown Player contract with Toronto FC effective January 1, 2026.",
-      "source_url": "https://en.wikipedia.org/wiki/Stefan_Kapor"
     }
   ],
   "events": [
@@ -47,7 +35,7 @@
     {
       "date": "2024-11-15",
       "kind": "debut",
-      "text": "Kapor made his U17 debut for Canada against Costa Rica U17.",
+      "text": "Kapor made his U17 debut against Costa Rica U17.",
       "source_url": "https://en.wikipedia.org/wiki/Stefan_Kapor"
     },
     {
@@ -65,7 +53,7 @@
     "https://en.wikipedia.org/wiki/Stefan_Kapor"
   ],
   "review": {
-    "status": "checked",
+    "status": "approved",
     "flags": [
       "no_photo",
       "no_teams",
@@ -90,17 +78,23 @@
       {
         "type": "fact",
         "text": "Kapor became the second-youngest player to ever sign with Toronto FC.",
-        "quote": "becoming the second-youngest player to ever sign with the club."
+        "quote": "becoming the second-youngest player to ever sign with the club.",
+        "rejected": true,
+        "reason": "spot check (task 536): quote says \"the club\" and the teams list is empty"
       },
       {
         "type": "fact",
         "text": "Kapor made his professional debut for Toronto FC II on September 11, 2024.",
-        "quote": "On September 11, 2024, Kapor made his professional debut with Toronto FC II"
+        "quote": "On September 11, 2024, Kapor made his professional debut with Toronto FC II",
+        "rejected": true,
+        "reason": "spot check (task 536): repeats event E0 (professional debut on the same date)"
       },
       {
         "type": "fact",
         "text": "Kapor signed a Homegrown Player contract with Toronto FC effective January 1, 2026.",
-        "quote": "In October 2025, he signed a Homegrown Player contract with the Toronto FC first team, effective January 1, 2026"
+        "quote": "In October 2025, he signed a Homegrown Player contract with the Toronto FC first team, effective January 1, 2026",
+        "rejected": true,
+        "reason": "spot check (task 536): repeats event E2 (Homegrown contract in October 2025)"
       },
       {
         "type": "event",
@@ -122,8 +116,10 @@
       },
       {
         "type": "event",
-        "text": "Kapor made his U17 debut for Canada against Costa Rica U17.",
-        "quote": "He made his U17 debut on November 15, 2024, against Costa Rica U17."
+        "text": "Kapor made his U17 debut against Costa Rica U17.",
+        "quote": "He made his U17 debut on November 15, 2024, against Costa Rica U17.",
+        "fixed_from": "Kapor made his U17 debut for Canada against Costa Rica U17.",
+        "fix_reason": "spot check (task 536): quote does not say Canada"
       },
       {
         "type": "event",
@@ -132,7 +128,8 @@
       }
     ],
     "drafted_by": "qwen3.6-35b-a3b on agent07",
-    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check",
+    "approved_by": "Opus spot check, task 830"
   },
   "team": "Toronto FC",
   "squad_number": 98

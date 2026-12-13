@@ -2,7 +2,7 @@
   "id": "Q106464476",
   "name": "Noel Buck",
   "sport": "soccer",
-  "reviewed": false,
+  "reviewed": true,
   "description": "English-American soccer player",
   "birth_date": "2005-04-05",
   "birth_place": "Arlington",
@@ -49,14 +49,6 @@
     {
       "text": "Buck joined the New England Revolution academy in 2017.",
       "source_url": "https://en.wikipedia.org/wiki/Noel_Buck"
-    },
-    {
-      "text": "Buck became the second youngest scorer in New England Revolution history.",
-      "source_url": "https://en.wikipedia.org/wiki/Noel_Buck"
-    },
-    {
-      "text": "Buck is eligible to represent England, the United States, and Wales in international competitions.",
-      "source_url": "https://en.wikipedia.org/wiki/Noel_Buck"
     }
   ],
   "events": [
@@ -89,7 +81,7 @@
     "https://commons.wikimedia.org/wiki/File:Noel_Buck.jpg"
   ],
   "review": {
-    "status": "checked",
+    "status": "approved",
     "flags": [
       "no_club_stats",
       "record_claim",
@@ -111,12 +103,16 @@
       {
         "type": "fact",
         "text": "Buck became the second youngest scorer in New England Revolution history.",
-        "quote": "making him the second youngest scorer in team history, behind only Diego Fagúndez."
+        "quote": "making him the second youngest scorer in team history, behind only Diego Fagúndez.",
+        "rejected": true,
+        "reason": "spot check (task 536): team ranking with no date; the quote does not name the team"
       },
       {
         "type": "fact",
         "text": "Buck is eligible to represent England, the United States, and Wales in international competitions.",
-        "quote": "Buck is eligible to represent England, the United States, and Wales (through his Welsh grandmother) in international competitions."
+        "quote": "Buck is eligible to represent England, the United States, and Wales (through his Welsh grandmother) in international competitions.",
+        "rejected": true,
+        "reason": "spot check (task 536): eligibility through his grandmother, present tense"
       },
       {
         "type": "event",
@@ -148,7 +144,8 @@
       }
     ],
     "drafted_by": "qwen3.6-35b-a3b on agent07",
-    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check",
+    "approved_by": "Opus spot check, task 830"
   },
   "team": "San Jose Earthquakes",
   "squad_number": 21

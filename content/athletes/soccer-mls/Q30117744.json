@@ -2,7 +2,7 @@
   "id": "Q30117744",
   "name": "Ronald Hernández",
   "sport": "soccer",
-  "reviewed": false,
+  "reviewed": true,
   "description": "Venezuelan association football player",
   "birth_date": "1997-10-04",
   "birth_place": "Barinas",
@@ -58,12 +58,7 @@
     }
   ],
   "awards": [],
-  "facts": [
-    {
-      "text": "He became the first Venezuelan player to sign for Aberdeen.",
-      "source_url": "https://en.wikipedia.org/wiki/Ronald_Hern%C3%A1ndez"
-    }
-  ],
+  "facts": [],
   "events": [
     {
       "date": "2017-08-17",
@@ -93,7 +88,7 @@
     "https://commons.wikimedia.org/wiki/File:ATLUTD_20241005_ATLvsNYRB_MM206907.jpg"
   ],
   "review": {
-    "status": "checked",
+    "status": "approved",
     "flags": [
       "no_club_stats",
       "fewer_than_3_facts",
@@ -111,7 +106,9 @@
       {
         "type": "fact",
         "text": "He became the first Venezuelan player to sign for Aberdeen.",
-        "quote": "In doing so, he became the club's first ever Venezuelan player."
+        "quote": "In doing so, he became the club's first ever Venezuelan player.",
+        "rejected": true,
+        "reason": "spot check (task 536): quote says \"the club\" with no date; Aberdeen is not in the teams list"
       },
       {
         "type": "fact",
@@ -162,7 +159,8 @@
       }
     ],
     "drafted_by": "qwen3.6-35b-a3b on agent7",
-    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check",
+    "approved_by": "Opus spot check, task 830"
   },
   "team": "Portland Timbers",
   "squad_number": 12

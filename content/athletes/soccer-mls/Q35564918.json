@@ -2,7 +2,7 @@
   "id": "Q35564918",
   "name": "Ryan Porteous",
   "sport": "soccer",
-  "reviewed": false,
+  "reviewed": true,
   "description": "Scottish association football player",
   "birth_date": "1999-03-25",
   "birth_place": "Dalkeith",
@@ -54,10 +54,6 @@
     {
       "text": "Porteous scored his first international goal on 8 September 2023 against Cyprus.",
       "source_url": "https://en.wikipedia.org/wiki/Ryan_Porteous"
-    },
-    {
-      "text": "Porteous was fined in June 2022 after pleading guilty to culpable and reckless conduct.",
-      "source_url": "https://en.wikipedia.org/wiki/Ryan_Porteous"
     }
   ],
   "events": [
@@ -95,7 +91,7 @@
     "https://commons.wikimedia.org/wiki/File:Ryan_Porteous_NYCFC_v_LAFC_17_October_2026-049.jpg"
   ],
   "review": {
-    "status": "checked",
+    "status": "approved",
     "flags": [
       "no_club_stats",
       "fewer_than_3_facts",
@@ -123,7 +119,9 @@
       {
         "type": "fact",
         "text": "Porteous was fined in June 2022 after pleading guilty to culpable and reckless conduct.",
-        "quote": "Porteous was fined by both a court and Hibernian in June 2022, after he pleaded guilty to a charge of culpable and reckless conduct for hitting a woman with a plastic tumbler."
+        "quote": "Porteous was fined by both a court and Hibernian in June 2022, after he pleaded guilty to a charge of culpable and reckless conduct for hitting a woman with a plastic tumbler.",
+        "rejected": true,
+        "reason": "spot check (task 536): criminal conviction"
       },
       {
         "type": "event",
@@ -154,7 +152,8 @@
       }
     ],
     "drafted_by": "qwen3.6-35b-a3b on agenta7",
-    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check",
+    "approved_by": "Opus spot check, task 830"
   },
   "team": "Los Angeles FC",
   "squad_number": 5

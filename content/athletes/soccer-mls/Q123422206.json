@@ -2,7 +2,7 @@
   "id": "Q123422206",
   "name": "Nimfasha Berchimas",
   "sport": "soccer",
-  "reviewed": false,
+  "reviewed": true,
   "description": "American soccer player",
   "birth_date": "2008-02-22",
   "birth_place": "Burundi",
@@ -31,11 +31,7 @@
   "awards": [],
   "facts": [
     {
-      "text": "He signed a homegrown contract with Charlotte FC in November 2022 at the age of 14 years and 268 days.",
-      "source_url": "https://en.wikipedia.org/wiki/Nimfasha_Berchimas"
-    },
-    {
-      "text": "Berchimas is the sixth-youngest player in MLS history to sign professionally.",
+      "text": "Berchimas signed a homegrown contract in November 2022 at the age of 14 years and 268 days.",
       "source_url": "https://en.wikipedia.org/wiki/Nimfasha_Berchimas"
     },
     {
@@ -71,7 +67,7 @@
     "https://en.wikipedia.org/wiki/Nimfasha_Berchimas"
   ],
   "review": {
-    "status": "checked",
+    "status": "approved",
     "flags": [
       "no_photo",
       "no_club_stats",
@@ -87,13 +83,17 @@
       },
       {
         "type": "fact",
-        "text": "He signed a homegrown contract with Charlotte FC in November 2022 at the age of 14 years and 268 days.",
-        "quote": "In November 2022, he signed a homegrown contract with the club at the age of 14 years and 268 days old"
+        "text": "Berchimas signed a homegrown contract in November 2022 at the age of 14 years and 268 days.",
+        "quote": "In November 2022, he signed a homegrown contract with the club at the age of 14 years and 268 days old",
+        "fixed_from": "He signed a homegrown contract with Charlotte FC in November 2022 at the age of 14 years and 268 days.",
+        "fix_reason": "spot check (task 536): quote says \"the club\"; the teams list has no club in 2022"
       },
       {
         "type": "fact",
         "text": "Berchimas is the sixth-youngest player in MLS history to sign professionally.",
-        "quote": "making him the sixth-youngest player in MLS history to sign professionally"
+        "quote": "making him the sixth-youngest player in MLS history to sign professionally",
+        "rejected": true,
+        "reason": "spot check (task 536): present-tense ranking with no date in the quote"
       },
       {
         "type": "fact",
@@ -123,7 +123,8 @@
       }
     ],
     "drafted_by": "qwen3.6-35b-a3b on agenta7",
-    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check",
+    "approved_by": "Opus spot check, task 830"
   },
   "team": "Charlotte FC",
   "squad_number": 27

@@ -2,7 +2,7 @@
   "id": "Q113508264",
   "name": "Lucas Bartlett",
   "sport": "soccer",
-  "reviewed": false,
+  "reviewed": true,
   "description": "American soccer player",
   "birth_date": "1997-07-26",
   "birth_place": "Kansas City",
@@ -74,7 +74,7 @@
     "https://commons.wikimedia.org/wiki/File:Lucas_Bartlett_NYCFC_vs_DC_United_on_Aug_30_2025-056_(cropped).jpg"
   ],
   "review": {
-    "status": "checked",
+    "status": "approved",
     "flags": [
       "no_club_stats",
       "fewer_than_3_facts",
@@ -133,7 +133,8 @@
       }
     ],
     "drafted_by": "qwen3.6-35b-a3b on agenta7",
-    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check",
+    "approved_by": "Opus spot check, task 830"
   },
   "team": "D.C. United",
   "squad_number": 3

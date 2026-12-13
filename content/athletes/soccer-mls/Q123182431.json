@@ -2,7 +2,7 @@
   "id": "Q123182431",
   "name": "Sekou Tidiany Bangoura",
   "sport": "soccer",
-  "reviewed": false,
+  "reviewed": true,
   "description": "Guinean footballer",
   "birth_date": "2002-04-05",
   "birth_place": "Conakry",
@@ -62,7 +62,7 @@
     {
       "date": "2025-11-16",
       "kind": "debut",
-      "text": "Bangoura scored on his senior Guinea national team debut in a 2–0 win over Liberia.",
+      "text": "Bangoura scored on his debut, a 2–0 win over Liberia.",
       "source_url": "https://en.wikipedia.org/wiki/Sekou_Bangoura_(footballer)"
     }
   ],
@@ -77,7 +77,7 @@
     "https://commons.wikimedia.org/wiki/File:Sekou_Tidiany_Bangoura_NYCFC_v_Columbus_10_May_2026-19_(cropped).jpg"
   ],
   "review": {
-    "status": "checked",
+    "status": "approved",
     "flags": [
       "no_club_stats",
       "fewer_than_3_facts",
@@ -135,12 +135,15 @@
       },
       {
         "type": "event",
-        "text": "Bangoura scored on his senior Guinea national team debut in a 2–0 win over Liberia.",
-        "quote": "He scored on his debut, a 2–0 win over Liberia on 16 November 2025"
+        "text": "Bangoura scored on his debut, a 2–0 win over Liberia.",
+        "quote": "He scored on his debut, a 2–0 win over Liberia on 16 November 2025",
+        "fixed_from": "Bangoura scored on his senior Guinea national team debut in a 2–0 win over Liberia.",
+        "fix_reason": "spot check (task 536): quote does not say Guinea"
       }
     ],
     "drafted_by": "qwen3.6-35b-a3b on agenta7",
-    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check",
+    "approved_by": "Opus spot check, task 830"
   },
   "team": "Columbus Crew",
   "squad_number": 17

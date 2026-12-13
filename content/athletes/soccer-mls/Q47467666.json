@@ -2,7 +2,7 @@
   "id": "Q47467666",
   "name": "Alex Roldán",
   "sport": "soccer",
-  "reviewed": false,
+  "reviewed": true,
   "description": "Salvadorean-American soccer player",
   "birth_date": "1996-07-28",
   "birth_place": "Artesia",
@@ -86,7 +86,7 @@
   "awards": [],
   "facts": [
     {
-      "text": "Roldán made 82 appearances and scored 18 goals during his college career at Seattle University.",
+      "text": "Roldán made 82 appearances and scored 18 goals in four seasons with the Redhawks.",
       "source_url": "https://en.wikipedia.org/wiki/Alex_Rold%C3%A1n"
     },
     {
@@ -115,7 +115,7 @@
     },
     {
       "date": "2025",
-      "kind": "record",
+      "kind": "milestone",
       "text": "Roldán scored one goal and added two assists in the Leagues Cup final against Inter Miami, helping the Sounders win the cup.",
       "source_url": "https://en.wikipedia.org/wiki/Alex_Rold%C3%A1n"
     }
@@ -129,7 +129,7 @@
     "https://commons.wikimedia.org/wiki/File:%C3%81lex_Rold%C3%A1n_NYCFC.Seattle.18.Oct.2025-055_(cropped).jpg"
   ],
   "review": {
-    "status": "checked",
+    "status": "approved",
     "flags": [
       "fewer_than_3_facts",
       "position_differs_from_list",
@@ -145,8 +145,10 @@
       },
       {
         "type": "fact",
-        "text": "Roldán made 82 appearances and scored 18 goals during his college career at Seattle University.",
-        "quote": "In his four seasons with the Redhawks, Roldan made a total of 82 appearances and tallied 18 goals and 17 assists."
+        "text": "Roldán made 82 appearances and scored 18 goals in four seasons with the Redhawks.",
+        "quote": "In his four seasons with the Redhawks, Roldan made a total of 82 appearances and tallied 18 goals and 17 assists.",
+        "fixed_from": "Roldán made 82 appearances and scored 18 goals during his college career at Seattle University.",
+        "fix_reason": "spot check (task 536): quote says \"the Redhawks\", not Seattle University"
       },
       {
         "type": "fact",
@@ -190,11 +192,14 @@
       {
         "type": "event",
         "text": "Roldán scored one goal and added two assists in the Leagues Cup final against Inter Miami, helping the Sounders win the cup.",
-        "quote": "In 2025, Roldan played a key role in the Sounders’ cup-winning run in the Leagues Cup, scoring one goal and adding two assists in the final, against Inter Miami, and being named Man of the Match."
+        "quote": "In 2025, Roldan played a key role in the Sounders’ cup-winning run in the Leagues Cup, scoring one goal and adding two assists in the final, against Inter Miami, and being named Man of the Match.",
+        "fixed_from": "Roldán scored one goal and added two assists in the Leagues Cup final against Inter Miami, helping the Sounders win the cup.",
+        "fix_reason": "spot check (task 536): a cup win, not a record"
       }
     ],
     "drafted_by": "qwen3.6-35b-a3b on agent07",
-    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check",
+    "approved_by": "Opus spot check, task 830"
   },
   "team": "Seattle Sounders FC",
   "squad_number": 16

@@ -2,7 +2,7 @@
   "id": "Q30120712",
   "name": "Jesús Ferreira",
   "sport": "soccer",
-  "reviewed": false,
+  "reviewed": true,
   "description": "American soccer player",
   "birth_date": "2000-12-24",
   "birth_place": "Santa Marta",
@@ -108,7 +108,7 @@
     {
       "date": "2022-12-03",
       "kind": "other",
-      "text": "Ferreira appeared in the 2022 FIFA World Cup round of 16 match against the Netherlands.",
+      "text": "Ferreira appeared once at the tournament, in the 3–1 round of 16 loss to the Netherlands.",
       "source_url": "https://en.wikipedia.org/wiki/Jes%C3%BAs_Ferreira"
     }
   ],
@@ -121,7 +121,7 @@
     "https://commons.wikimedia.org/wiki/File:Jes%C3%BAs_Ferreira_NYCFC.Seattle.18.Oct.2025-098_(cropped).jpg"
   ],
   "review": {
-    "status": "checked",
+    "status": "approved",
     "flags": [
       "fewer_than_3_facts",
       "record_claim",
@@ -169,8 +169,10 @@
       },
       {
         "type": "event",
-        "text": "Ferreira appeared in the 2022 FIFA World Cup round of 16 match against the Netherlands.",
-        "quote": "appearing once at the tournament in the 3–1 round of 16 loss to the Netherlands on December 3, 2022."
+        "text": "Ferreira appeared once at the tournament, in the 3–1 round of 16 loss to the Netherlands.",
+        "quote": "appearing once at the tournament in the 3–1 round of 16 loss to the Netherlands on December 3, 2022.",
+        "fixed_from": "Ferreira appeared in the 2022 FIFA World Cup round of 16 match against the Netherlands.",
+        "fix_reason": "spot check (task 536): quote says \"the tournament\", not the FIFA World Cup"
       },
       {
         "type": "event",
@@ -181,7 +183,8 @@
       }
     ],
     "drafted_by": "qwen3.6-35b-a3b on agent07",
-    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check",
+    "approved_by": "Opus spot check, task 830"
   },
   "team": "Seattle Sounders FC",
   "squad_number": 27

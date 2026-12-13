@@ -2,7 +2,7 @@
   "id": "Q132891315",
   "name": "Harbor Miller",
   "sport": "soccer",
-  "reviewed": false,
+  "reviewed": true,
   "description": "American soccer player",
   "birth_date": "2007-06-21",
   "birth_place": "Fullerton",
@@ -30,10 +30,6 @@
   "awards": [],
   "facts": [
     {
-      "text": "Miller played as a defender and winger for the MLS club LA Galaxy.",
-      "source_url": "https://en.wikipedia.org/wiki/Harbor_Miller"
-    },
-    {
       "text": "Miller signed a three-year contract with LA Galaxy beginning in 2025 via the Homegrown player slot.",
       "source_url": "https://en.wikipedia.org/wiki/Harbor_Miller"
     }
@@ -47,7 +43,7 @@
     },
     {
       "date": "2025",
-      "kind": "debut",
+      "kind": "other",
       "text": "Miller joined the LA Galaxy MLS roster.",
       "source_url": "https://en.wikipedia.org/wiki/Harbor_Miller"
     },
@@ -73,7 +69,7 @@
     "https://en.wikipedia.org/wiki/Harbor_Miller"
   ],
   "review": {
-    "status": "checked",
+    "status": "approved",
     "flags": [
       "no_photo",
       "no_club_stats",
@@ -91,7 +87,9 @@
       {
         "type": "fact",
         "text": "Miller played as a defender and winger for the MLS club LA Galaxy.",
-        "quote": "Harbor Miller (born June 21, 2007) is an American professional soccer player who plays as a defender and winger for MLS club LA Galaxy."
+        "quote": "Harbor Miller (born June 21, 2007) is an American professional soccer player who plays as a defender and winger for MLS club LA Galaxy.",
+        "rejected": true,
+        "reason": "spot check (task 536): present-tense club and role from the intro"
       },
       {
         "type": "fact",
@@ -106,7 +104,9 @@
       {
         "type": "event",
         "text": "Miller joined the LA Galaxy MLS roster.",
-        "quote": "Miller joined the LA Galaxy MLS roster in 2025."
+        "quote": "Miller joined the LA Galaxy MLS roster in 2025.",
+        "fixed_from": "Miller joined the LA Galaxy MLS roster.",
+        "fix_reason": "spot check (task 536): joining the roster is not a debut"
       },
       {
         "type": "event",
@@ -120,7 +120,8 @@
       }
     ],
     "drafted_by": "qwen3.6-35b-a3b on agenta7",
-    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check",
+    "approved_by": "Opus spot check, task 830"
   },
   "team": "LA Galaxy",
   "squad_number": 26

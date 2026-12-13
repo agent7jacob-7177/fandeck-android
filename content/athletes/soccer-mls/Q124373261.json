@@ -2,7 +2,7 @@
   "id": "Q124373261",
   "name": "Peyton Miller",
   "sport": "soccer",
-  "reviewed": false,
+  "reviewed": true,
   "description": "American soccer player",
   "birth_date": "2007-11-08",
   "birth_place": "Farmington",
@@ -85,7 +85,7 @@
     "https://commons.wikimedia.org/wiki/File:Peyton_Miller_New_England_v_Orlando_19_September_2026-100_(cropped).jpg"
   ],
   "review": {
-    "status": "checked",
+    "status": "approved",
     "flags": [
       "no_club_stats",
       "record_claim",
@@ -143,7 +143,8 @@
       }
     ],
     "drafted_by": "qwen3.6-35b-a3b on agenta7",
-    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check",
+    "approved_by": "Opus spot check, task 830"
   },
   "team": "New England Revolution",
   "squad_number": 25

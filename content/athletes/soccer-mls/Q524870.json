@@ -2,7 +2,7 @@
   "id": "Q524870",
   "name": "Roman Bürki",
   "sport": "soccer",
-  "reviewed": false,
+  "reviewed": true,
   "description": "Swiss footballer",
   "birth_date": "1990-11-14",
   "birth_place": "Münsingen",
@@ -169,18 +169,18 @@
   "events": [
     {
       "date": "2007",
-      "kind": "debut",
+      "kind": "other",
       "text": "Bürki began his career with the reserve squad of BSC Young Boys.",
       "source_url": "https://en.wikipedia.org/wiki/Roman_B%C3%BCrki"
     },
     {
       "date": "2014-11-18",
       "kind": "debut",
-      "text": "He made his international debut in a friendly match against Poland.",
+      "text": "Bürki made his debut in a friendly match against Poland.",
       "source_url": "https://en.wikipedia.org/wiki/Roman_B%C3%BCrki"
     },
     {
-      "date": "2017-18",
+      "date": "2017",
       "kind": "record",
       "text": "He became the first goalkeeper to keep five clean sheets in the first five Bundesliga games.",
       "source_url": "https://en.wikipedia.org/wiki/Roman_B%C3%BCrki"
@@ -197,7 +197,7 @@
     "https://commons.wikimedia.org/wiki/File:Buerki170727-2.jpg"
   ],
   "review": {
-    "status": "checked",
+    "status": "approved",
     "flags": [
       "fewer_than_3_facts",
       "record_claim",
@@ -236,7 +236,9 @@
       {
         "type": "event",
         "text": "Bürki began his career with the reserve squad of BSC Young Boys.",
-        "quote": "Bürki began his career in 2007 with the reserve squad of the BSC Young Boys."
+        "quote": "Bürki began his career in 2007 with the reserve squad of the BSC Young Boys.",
+        "fixed_from": "Bürki began his career with the reserve squad of BSC Young Boys.",
+        "fix_reason": "spot check (task 536): beginning with a reserve squad is not a debut"
       },
       {
         "type": "event",
@@ -246,13 +248,17 @@
       },
       {
         "type": "event",
-        "text": "He made his international debut in a friendly match against Poland.",
-        "quote": "On 18 November 2014, he made his debut in a friendly match against Poland."
+        "text": "Bürki made his debut in a friendly match against Poland.",
+        "quote": "On 18 November 2014, he made his debut in a friendly match against Poland.",
+        "fixed_from": "He made his international debut in a friendly match against Poland.",
+        "fix_reason": "spot check (task 536): quote says \"his debut\", not international"
       },
       {
         "type": "event",
         "text": "He became the first goalkeeper to keep five clean sheets in the first five Bundesliga games.",
-        "quote": "In the 2017–18 season, Bürki became the first goalkeeper to keep five clean sheets in the first five Bundesliga games."
+        "quote": "In the 2017–18 season, Bürki became the first goalkeeper to keep five clean sheets in the first five Bundesliga games.",
+        "fixed_from": "He became the first goalkeeper to keep five clean sheets in the first five Bundesliga games.",
+        "fix_reason": "spot check (task 536): season 2017–18 written as a bad date"
       },
       {
         "type": "event",
@@ -262,7 +268,8 @@
       }
     ],
     "drafted_by": "qwen3.6-35b-a3b on agent07",
-    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check",
+    "approved_by": "Opus spot check, task 830"
   },
   "team": "St. Louis City SC",
   "squad_number": 1

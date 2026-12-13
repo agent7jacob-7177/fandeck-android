@@ -2,7 +2,7 @@
   "id": "Q111022839",
   "name": "Nick Markanich",
   "sport": "soccer",
-  "reviewed": false,
+  "reviewed": true,
   "description": "American soccer player",
   "birth_date": "1999-12-26",
   "birth_place": "Bourbonnais",
@@ -51,11 +51,11 @@
   "awards": [],
   "facts": [
     {
-      "text": "Markanich scored 39 goals in 69 appearances for Northern Illinois University.",
+      "text": "Over four years at NIU, Markanich scored 39 goals in 69 appearances.",
       "source_url": "https://en.wikipedia.org/wiki/Nick_Markanich"
     },
     {
-      "text": "Markanich holds the record for most goals in a USL Championship regular season with 28.",
+      "text": "In 2024, Markanich set the record for most goals in a USL Championship regular season, with 28.",
       "source_url": "https://en.wikipedia.org/wiki/Nick_Markanich"
     }
   ],
@@ -70,7 +70,7 @@
     "https://en.wikipedia.org/wiki/Nick_Markanich"
   ],
   "review": {
-    "status": "checked",
+    "status": "approved",
     "flags": [
       "no_photo",
       "fewer_than_3_facts",
@@ -93,13 +93,17 @@
       },
       {
         "type": "fact",
-        "text": "Markanich scored 39 goals in 69 appearances for Northern Illinois University.",
-        "quote": "Over his four years at NIU, he started in 68 of his 69 appearances and scored 39 goals."
+        "text": "Over four years at NIU, Markanich scored 39 goals in 69 appearances.",
+        "quote": "Over his four years at NIU, he started in 68 of his 69 appearances and scored 39 goals.",
+        "fixed_from": "Markanich scored 39 goals in 69 appearances for Northern Illinois University.",
+        "fix_reason": "spot check (task 536): quote says \"NIU\""
       },
       {
         "type": "fact",
-        "text": "Markanich holds the record for most goals in a USL Championship regular season with 28.",
-        "quote": "Most goals scored in a USL Championship regular season: 28 (2024)"
+        "text": "In 2024, Markanich set the record for most goals in a USL Championship regular season, with 28.",
+        "quote": "Most goals scored in a USL Championship regular season: 28 (2024)",
+        "fixed_from": "Markanich holds the record for most goals in a USL Championship regular season with 28.",
+        "fix_reason": "spot check (task 536): \"holds the record\"; the quote dates it to 2024"
       },
       {
         "type": "event",
@@ -134,7 +138,8 @@
       }
     ],
     "drafted_by": "qwen3.6-35b-a3b on agenta7",
-    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check",
+    "approved_by": "Opus spot check, task 830"
   },
   "team": "Houston Dynamo FC",
   "squad_number": 17

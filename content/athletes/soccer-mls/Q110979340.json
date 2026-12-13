@@ -2,7 +2,7 @@
   "id": "Q110979340",
   "name": "Moisés Mosquera",
   "sport": "soccer",
-  "reviewed": false,
+  "reviewed": true,
   "description": "Colombian footballer",
   "birth_date": "2001-05-24",
   "birth_place": "Medellín",
@@ -33,10 +33,6 @@
     {
       "text": "Mosquera signed his first professional contract with Marítimo on 14 August 2020.",
       "source_url": "https://en.wikipedia.org/wiki/Mois%C3%A9s_Mosquera"
-    },
-    {
-      "text": "Marítimo announced his permanent transfer to FC Juárez on 8 August 2023.",
-      "source_url": "https://en.wikipedia.org/wiki/Mois%C3%A9s_Mosquera"
     }
   ],
   "events": [
@@ -61,7 +57,7 @@
     "https://en.wikipedia.org/wiki/Mois%C3%A9s_Mosquera"
   ],
   "review": {
-    "status": "checked",
+    "status": "approved",
     "flags": [
       "no_photo",
       "no_club_stats",
@@ -91,7 +87,9 @@
       {
         "type": "fact",
         "text": "Marítimo announced his permanent transfer to FC Juárez on 8 August 2023.",
-        "quote": "On 8 August 2023, Marítimo announced the permanent transfer of Mosquera to Liga MX side FC Juárez"
+        "quote": "On 8 August 2023, Marítimo announced the permanent transfer of Mosquera to Liga MX side FC Juárez",
+        "rejected": true,
+        "reason": "spot check (task 536): repeats event E1 (transfer to Juárez on the same date)"
       },
       {
         "type": "event",
@@ -125,7 +123,8 @@
       }
     ],
     "drafted_by": "qwen3.6-35b-a3b on agent07",
-    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check",
+    "approved_by": "Opus spot check, task 830"
   },
   "team": "Sporting Kansas City",
   "squad_number": 3

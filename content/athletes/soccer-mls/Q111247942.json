@@ -2,7 +2,7 @@
   "id": "Q111247942",
   "name": "Patrickson Delgado",
   "sport": "soccer",
-  "reviewed": false,
+  "reviewed": true,
   "description": "Ecuadorian footballer",
   "birth_date": "2003-10-17",
   "birth_place": "Ibarra",
@@ -59,7 +59,7 @@
     "https://commons.wikimedia.org/wiki/File:Patrickson_Delgado_NY_Red_Bulls_v_FC_Dallas_2_May_2026-26_(cropped).jpg"
   ],
   "review": {
-    "status": "checked",
+    "status": "approved",
     "flags": [
       "no_club_stats",
       "fewer_than_3_facts",
@@ -99,7 +99,8 @@
       }
     ],
     "drafted_by": "qwen3.6-35b-a3b on agenta7",
-    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check",
+    "approved_by": "Opus spot check, task 830"
   },
   "team": "FC Dallas",
   "squad_number": 8

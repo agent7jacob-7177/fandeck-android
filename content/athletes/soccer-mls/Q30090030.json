@@ -2,7 +2,7 @@
   "id": "Q30090030",
   "name": "Christian Ramirez",
   "sport": "soccer",
-  "reviewed": false,
+  "reviewed": true,
   "description": "American soccer player",
   "birth_date": "1991-04-04",
   "birth_place": "Santa Ana",
@@ -134,7 +134,7 @@
       "source_url": "https://en.wikipedia.org/wiki/Christian_Ramirez_(soccer,_born_1991)"
     },
     {
-      "text": "He scored his first goal for the United States senior national team on January 27, 2019, against Panama.",
+      "text": "Ramirez scored his first goal for the senior team on January 27, 2019, against Panama, in his first appearance.",
       "source_url": "https://en.wikipedia.org/wiki/Christian_Ramirez_(soccer,_born_1991)"
     }
   ],
@@ -148,7 +148,7 @@
     {
       "date": "2023",
       "kind": "milestone",
-      "text": "Ramirez scored the winning goal in the 115th minute of the 2023 Eastern Conference Finals against FC Cincinnati.",
+      "text": "Ramirez scored in the 115th minute of the 2023 Eastern Conference Finals against FC Cincinnati, sending Columbus to the MLS Cup.",
       "source_url": "https://en.wikipedia.org/wiki/Christian_Ramirez_(soccer,_born_1991)"
     }
   ],
@@ -163,7 +163,7 @@
     "https://commons.wikimedia.org/wiki/File:Christian_Ramirez_-_MNUFC_-_MLS_-_Soccer_2017-03-12_(36508093885)_(cropped).jpg"
   ],
   "review": {
-    "status": "checked",
+    "status": "approved",
     "flags": [
       "fewer_than_3_facts",
       "record_claim",
@@ -183,8 +183,10 @@
       },
       {
         "type": "fact",
-        "text": "He scored his first goal for the United States senior national team on January 27, 2019, against Panama.",
-        "quote": "He made his first appearance as a substitute against Panama on January 27, 2019, along with scoring his first goal for the senior team."
+        "text": "Ramirez scored his first goal for the senior team on January 27, 2019, against Panama, in his first appearance.",
+        "quote": "He made his first appearance as a substitute against Panama on January 27, 2019, along with scoring his first goal for the senior team.",
+        "fixed_from": "He scored his first goal for the United States senior national team on January 27, 2019, against Panama.",
+        "fix_reason": "spot check (task 536): quote says \"the senior team\", not the United States"
       },
       {
         "type": "fact",
@@ -218,12 +220,15 @@
       },
       {
         "type": "event",
-        "text": "Ramirez scored the winning goal in the 115th minute of the 2023 Eastern Conference Finals against FC Cincinnati.",
-        "quote": "Ramirez scored one of the more memorable goals in Crew history when he found the back of the net in the 115th minute of the 2023 Eastern Conference Finals against Hell is Real derby opponent FC Cincinnati, ultimately sending Columbus to the MLS Cup."
+        "text": "Ramirez scored in the 115th minute of the 2023 Eastern Conference Finals against FC Cincinnati, sending Columbus to the MLS Cup.",
+        "quote": "Ramirez scored one of the more memorable goals in Crew history when he found the back of the net in the 115th minute of the 2023 Eastern Conference Finals against Hell is Real derby opponent FC Cincinnati, ultimately sending Columbus to the MLS Cup.",
+        "fixed_from": "Ramirez scored the winning goal in the 115th minute of the 2023 Eastern Conference Finals against FC Cincinnati.",
+        "fix_reason": "spot check (task 536): quote does not say \"winning goal\""
       }
     ],
     "drafted_by": "qwen3.6-35b-a3b on agenta7",
-    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check",
+    "approved_by": "Opus spot check, task 830"
   },
   "team": "Austin FC",
   "squad_number": 21

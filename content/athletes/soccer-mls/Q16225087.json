@@ -2,7 +2,7 @@
   "id": "Q16225087",
   "name": "Daniel Lovitz",
   "sport": "soccer",
-  "reviewed": false,
+  "reviewed": true,
   "description": "American soccer player",
   "birth_date": "1991-08-27",
   "birth_place": "Wyndmoor",
@@ -112,10 +112,6 @@
     {
       "text": "Lovitz was selected by New York City FC in the 2014 MLS Expansion Draft but was re-acquired by Toronto FC hours later.",
       "source_url": "https://en.wikipedia.org/wiki/Daniel_Lovitz"
-    },
-    {
-      "text": "All 13 of Lovitz's national team appearances occurred in 2019.",
-      "source_url": "https://en.wikipedia.org/wiki/Daniel_Lovitz"
     }
   ],
   "events": [
@@ -141,7 +137,7 @@
     "https://commons.wikimedia.org/wiki/File:Daniel_Lovitz_NYCFC_v_Nashville_4_Sep_2026-019.jpg"
   ],
   "review": {
-    "status": "checked",
+    "status": "approved",
     "flags": [
       "position_differs_from_list",
       "no_national_spell",
@@ -168,7 +164,9 @@
       {
         "type": "fact",
         "text": "All 13 of Lovitz's national team appearances occurred in 2019.",
-        "quote": "All 13 of his national team appearances came in 2019."
+        "quote": "All 13 of his national team appearances came in 2019.",
+        "rejected": true,
+        "reason": "spot check (task 536): running total of national team caps, no date"
       },
       {
         "type": "fact",
@@ -207,7 +205,8 @@
       }
     ],
     "drafted_by": "qwen3.6-35b-a3b on agenta7",
-    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check",
+    "approved_by": "Opus spot check, task 830"
   },
   "team": "Nashville SC",
   "squad_number": 2

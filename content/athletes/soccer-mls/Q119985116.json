@@ -2,7 +2,7 @@
   "id": "Q119985116",
   "name": "Israel Boatwright",
   "sport": "soccer",
-  "reviewed": false,
+  "reviewed": true,
   "description": "Dominican footballer",
   "birth_date": "2005-06-02",
   "birth_place": "Grand Rapids",
@@ -77,10 +77,6 @@
     {
       "text": "He signed a three-year contract with Inter Miami in January 2024.",
       "source_url": "https://en.wikipedia.org/wiki/Israel_Boatwright"
-    },
-    {
-      "text": "He scored on his debut for the Dominican Republic U20 side.",
-      "source_url": "https://en.wikipedia.org/wiki/Israel_Boatwright"
     }
   ],
   "events": [
@@ -112,7 +108,7 @@
     "https://commons.wikimedia.org/wiki/File:Inter_Miami_vs._Real_Salt_Lake_24_(cropped).jpg"
   ],
   "review": {
-    "status": "checked",
+    "status": "approved",
     "flags": [
       "fewer_than_3_facts",
       "no_national_spell"
@@ -139,7 +135,9 @@
       {
         "type": "fact",
         "text": "He scored on his debut for the Dominican Republic U20 side.",
-        "quote": "He scored on his debut for the Dominican Republic U20 side"
+        "quote": "He scored on his debut for the Dominican Republic U20 side",
+        "rejected": true,
+        "reason": "spot check (task 536): repeats event E2 (U20 debut goal)"
       },
       {
         "type": "event",
@@ -170,7 +168,8 @@
       }
     ],
     "drafted_by": "qwen3.6-35b-a3b on agenta7",
-    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check",
+    "approved_by": "Opus spot check, task 830"
   },
   "team": "Inter Miami CF",
   "squad_number": 62

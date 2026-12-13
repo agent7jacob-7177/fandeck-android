@@ -2,7 +2,7 @@
   "id": "Q109098553",
   "name": "Willy Kumado",
   "sport": "soccer",
-  "reviewed": false,
+  "reviewed": true,
   "description": "Ghanaian footballer",
   "birth_date": "2002-10-16",
   "birth_place": "Dansoman",
@@ -82,7 +82,7 @@
     {
       "date": "2023-02-19",
       "kind": "debut",
-      "text": "Kumado made his debut for Lyngby against his former club Nordsjælland.",
+      "text": "Kumado made his debut for Lyngby against his former club.",
       "source_url": "https://en.wikipedia.org/wiki/Willy_Kumado"
     }
   ],
@@ -94,7 +94,7 @@
     "https://en.wikipedia.org/wiki/Willy_Kumado"
   ],
   "review": {
-    "status": "checked",
+    "status": "approved",
     "flags": [
       "no_photo",
       "no_club_stats",
@@ -143,12 +143,15 @@
       },
       {
         "type": "event",
-        "text": "Kumado made his debut for Lyngby against his former club Nordsjælland.",
-        "quote": "He made his debut for Lyngby on 19 February 2023, coming on as a substitute for Rezan Corlu in a 1–1 draw against his former club."
+        "text": "Kumado made his debut for Lyngby against his former club.",
+        "quote": "He made his debut for Lyngby on 19 February 2023, coming on as a substitute for Rezan Corlu in a 1–1 draw against his former club.",
+        "fixed_from": "Kumado made his debut for Lyngby against his former club Nordsjælland.",
+        "fix_reason": "spot check (task 536): quote says \"his former club\""
       }
     ],
     "drafted_by": "qwen3.6-35b-a3b on agent07",
-    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check",
+    "approved_by": "Opus spot check, task 830"
   },
   "team": "San Diego FC",
   "squad_number": 2

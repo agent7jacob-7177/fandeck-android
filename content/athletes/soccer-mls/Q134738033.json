@@ -2,7 +2,7 @@
   "id": "Q134738033",
   "name": "Gavin Turner",
   "sport": "soccer",
-  "reviewed": false,
+  "reviewed": true,
   "description": "American soccer player",
   "birth_date": "2007-01-05",
   "birth_place": "Fairfax",
@@ -30,10 +30,6 @@
   "awards": [],
   "facts": [
     {
-      "text": "Turner is of Vietnamese American heritage, born to an American father and a Vietnamese mother.",
-      "source_url": "https://en.wikipedia.org/wiki/Gavin_Turner"
-    },
-    {
       "text": "Turner was the 21st homegrown player signing in D.C. United's history.",
       "source_url": "https://en.wikipedia.org/wiki/Gavin_Turner"
     }
@@ -47,7 +43,7 @@
     "https://en.wikipedia.org/wiki/Gavin_Turner"
   ],
   "review": {
-    "status": "checked",
+    "status": "approved",
     "flags": [
       "no_photo",
       "no_club_stats",
@@ -66,7 +62,9 @@
       {
         "type": "fact",
         "text": "Turner is of Vietnamese American heritage, born to an American father and a Vietnamese mother.",
-        "quote": "Turner is a Vietnamese American, born to an American father and a Vietnamese mother."
+        "quote": "Turner is a Vietnamese American, born to an American father and a Vietnamese mother.",
+        "rejected": true,
+        "reason": "spot check (task 536): heritage and parents, not about football"
       },
       {
         "type": "fact",
@@ -87,7 +85,8 @@
       }
     ],
     "drafted_by": "qwen3.6-35b-a3b on agenta7",
-    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check",
+    "approved_by": "Opus spot check, task 830"
   },
   "team": "D.C. United",
   "squad_number": 48

@@ -2,7 +2,7 @@
   "id": "Q7859955",
   "name": "Tyler Boyd",
   "sport": "soccer",
-  "reviewed": false,
+  "reviewed": true,
   "description": "New Zealand-American soccer player",
   "birth_date": "1994-12-30",
   "birth_place": "Tauranga",
@@ -107,16 +107,7 @@
     }
   ],
   "awards": [],
-  "facts": [
-    {
-      "text": "Boyd holds citizenship in both New Zealand and the United States.",
-      "source_url": "https://en.wikipedia.org/wiki/Tyler_Boyd_(soccer)"
-    },
-    {
-      "text": "Boyd scored the 1,000th goal in United States men's national soccer team history.",
-      "source_url": "https://en.wikipedia.org/wiki/Tyler_Boyd_(soccer)"
-    }
-  ],
+  "facts": [],
   "events": [
     {
       "date": "2011",
@@ -146,7 +137,7 @@
     "https://commons.wikimedia.org/wiki/File:Tyler_Boyd_NYCFC_v_LAFC_17_October_2026-036_(cropped).jpg"
   ],
   "review": {
-    "status": "checked",
+    "status": "approved",
     "flags": [
       "fewer_than_3_facts",
       "record_claim",
@@ -163,12 +154,16 @@
       {
         "type": "fact",
         "text": "Boyd holds citizenship in both New Zealand and the United States.",
-        "quote": "Boyd is a citizen of both New Zealand and the United States"
+        "quote": "Boyd is a citizen of both New Zealand and the United States",
+        "rejected": true,
+        "reason": "spot check (task 536): citizenship, not about football"
       },
       {
         "type": "fact",
         "text": "Boyd scored the 1,000th goal in United States men's national soccer team history.",
-        "quote": "The goal was the 1,000th goal in United States men's national soccer team history"
+        "quote": "The goal was the 1,000th goal in United States men's national soccer team history",
+        "rejected": true,
+        "reason": "spot check (task 536): repeats event E1 (1,000th goal)"
       },
       {
         "type": "fact",
@@ -206,7 +201,8 @@
       }
     ],
     "drafted_by": "qwen3.6-35b-a3b on agenta7",
-    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check",
+    "approved_by": "Opus spot check, task 830"
   },
   "team": "Los Angeles FC",
   "squad_number": 19

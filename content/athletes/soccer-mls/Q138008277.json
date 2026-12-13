@@ -2,7 +2,7 @@
   "id": "Q138008277",
   "name": "Donavan Phillip",
   "sport": "soccer",
-  "reviewed": false,
+  "reviewed": true,
   "description": "Saint Lucian footballer",
   "birth_date": "2005-04-01",
   "birth_place": "Castries",
@@ -30,7 +30,7 @@
   "awards": [],
   "facts": [
     {
-      "text": "Phillip became the first Saint Lucian ever selected in the MLS SuperDraft.",
+      "text": "Phillip became the first Saint Lucian ever taken in the draft.",
       "source_url": "https://en.wikipedia.org/wiki/Donavan_Phillip"
     },
     {
@@ -61,7 +61,7 @@
     },
     {
       "date": "2026-03",
-      "kind": "debut",
+      "kind": "other",
       "text": "Phillip received his first call up to the senior national team for 2026 FIFA Series matches.",
       "source_url": "https://en.wikipedia.org/wiki/Donavan_Phillip"
     }
@@ -74,7 +74,7 @@
     "https://en.wikipedia.org/wiki/Donavan_Phillip"
   ],
   "review": {
-    "status": "checked",
+    "status": "approved",
     "flags": [
       "no_photo",
       "no_club_stats",
@@ -90,8 +90,10 @@
       },
       {
         "type": "fact",
-        "text": "Phillip became the first Saint Lucian ever selected in the MLS SuperDraft.",
-        "quote": "In doing so, he became the first Saint Lucian ever taken in the draft."
+        "text": "Phillip became the first Saint Lucian ever taken in the draft.",
+        "quote": "In doing so, he became the first Saint Lucian ever taken in the draft.",
+        "fixed_from": "Phillip became the first Saint Lucian ever selected in the MLS SuperDraft.",
+        "fix_reason": "spot check (task 536): quote says \"the draft\""
       },
       {
         "type": "fact",
@@ -133,11 +135,14 @@
       {
         "type": "event",
         "text": "Phillip received his first call up to the senior national team for 2026 FIFA Series matches.",
-        "quote": "He received his first call up to the senior national team in March 2026 for 2026 FIFA Series matches against Azerbaijan and Oman or Sierra Leone."
+        "quote": "He received his first call up to the senior national team in March 2026 for 2026 FIFA Series matches against Azerbaijan and Oman or Sierra Leone.",
+        "fixed_from": "Phillip received his first call up to the senior national team for 2026 FIFA Series matches.",
+        "fix_reason": "spot check (task 536): a call-up is not a debut"
       }
     ],
     "drafted_by": "qwen3.6-35b-a3b on agenta7",
-    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check",
+    "approved_by": "Opus spot check, task 830"
   },
   "team": "Colorado Rapids",
   "squad_number": 32

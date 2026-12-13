@@ -2,7 +2,7 @@
   "id": "Q19818481",
   "name": "Justen Glad",
   "sport": "soccer",
-  "reviewed": false,
+  "reviewed": true,
   "description": "American soccer player",
   "birth_date": "1997-02-28",
   "birth_place": "Pasadena",
@@ -134,7 +134,7 @@
     "https://commons.wikimedia.org/wiki/File:Justen_Thomas_Glad.jpg"
   ],
   "review": {
-    "status": "checked",
+    "status": "approved",
     "flags": [
       "fewer_than_3_facts",
       "record_claim",
@@ -192,7 +192,8 @@
       }
     ],
     "drafted_by": "qwen3.6-35b-a3b on agent7",
-    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check",
+    "approved_by": "Opus spot check, task 830"
   },
   "team": "Real Salt Lake",
   "squad_number": 15

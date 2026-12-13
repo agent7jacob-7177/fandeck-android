@@ -2,7 +2,7 @@
   "id": "Q18558957",
   "name": "Jordan Morris",
   "sport": "soccer",
-  "reviewed": false,
+  "reviewed": true,
   "description": "American soccer player",
   "birth_date": "1994-10-26",
   "birth_place": "Seattle",
@@ -89,11 +89,7 @@
   "awards": [],
   "facts": [
     {
-      "text": "Jordan Morris holds the record for the most goals scored in Seattle Sounders FC history with 87 goals as of 2025.",
-      "source_url": "https://en.wikipedia.org/wiki/Jordan_Morris"
-    },
-    {
-      "text": "Morris is the first Seattle Sounders player to score four goals in a single MLS match.",
+      "text": "In 2025, Morris passed Raúl Ruidíaz for the most goals in Seattle Sounders FC history, with a total of 87 goals.",
       "source_url": "https://en.wikipedia.org/wiki/Jordan_Morris"
     }
   ],
@@ -106,13 +102,13 @@
     },
     {
       "date": "2022-11-21",
-      "kind": "debut",
-      "text": "Morris made an appearance as a substitute for the U.S. men's national team against Wales at the 2022 FIFA World Cup.",
+      "kind": "milestone",
+      "text": "Morris made an appearance as a substitute in the first group stage match against Wales.",
       "source_url": "https://en.wikipedia.org/wiki/Jordan_Morris"
     },
     {
       "date": "2023",
-      "kind": "record",
+      "kind": "milestone",
       "text": "Morris scored four goals in a 4–1 win against Sporting Kansas City, becoming the first Sounders player to score four goals in an MLS match.",
       "source_url": "https://en.wikipedia.org/wiki/Jordan_Morris"
     }
@@ -127,7 +123,7 @@
     "https://commons.wikimedia.org/wiki/File:Jordan_Morris_NYCFC.Seattle.18.Oct.2025-043_(cropped).jpg"
   ],
   "review": {
-    "status": "checked",
+    "status": "approved",
     "flags": [
       "fewer_than_3_facts",
       "record_claim",
@@ -148,13 +144,17 @@
       },
       {
         "type": "fact",
-        "text": "Jordan Morris holds the record for the most goals scored in Seattle Sounders FC history with 87 goals as of 2025.",
-        "quote": "In 2025, Morris passed up former teammate Raúl Ruidíaz for the most goals in Seattle Sounders FC history with a total of 87 goals."
+        "text": "In 2025, Morris passed Raúl Ruidíaz for the most goals in Seattle Sounders FC history, with a total of 87 goals.",
+        "quote": "In 2025, Morris passed up former teammate Raúl Ruidíaz for the most goals in Seattle Sounders FC history with a total of 87 goals.",
+        "fixed_from": "Jordan Morris holds the record for the most goals scored in Seattle Sounders FC history with 87 goals as of 2025.",
+        "fix_reason": "spot check (task 536): \"holds the record\" turned into the dated event in the quote"
       },
       {
         "type": "fact",
         "text": "Morris is the first Seattle Sounders player to score four goals in a single MLS match.",
-        "quote": "He was the first Sounders player to score four goals in an MLS match."
+        "quote": "He was the first Sounders player to score four goals in an MLS match.",
+        "rejected": true,
+        "reason": "spot check (task 536): repeats event E2 (four goals in an MLS match)"
       },
       {
         "type": "event",
@@ -175,17 +175,22 @@
       },
       {
         "type": "event",
-        "text": "Morris made an appearance as a substitute for the U.S. men's national team against Wales at the 2022 FIFA World Cup.",
-        "quote": "Morris made an appearance as a substitute in the first group stage match against Wales on November 21, 2022."
+        "text": "Morris made an appearance as a substitute in the first group stage match against Wales.",
+        "quote": "Morris made an appearance as a substitute in the first group stage match against Wales on November 21, 2022.",
+        "fixed_from": "Morris made an appearance as a substitute for the U.S. men's national team against Wales at the 2022 FIFA World Cup.",
+        "fix_reason": "spot check (task 536): quote does not say U.S. national team or World Cup; an appearance is not a debut"
       },
       {
         "type": "event",
         "text": "Morris scored four goals in a 4–1 win against Sporting Kansas City, becoming the first Sounders player to score four goals in an MLS match.",
-        "quote": "In the fifth week of the 2023 regular season, Morris earned his second career hat-trick with the Sounders, scoring four goals in a 4–1 away win against Sporting Kansas City. He was the first Sounders player to score four goals in an MLS match."
+        "quote": "In the fifth week of the 2023 regular season, Morris earned his second career hat-trick with the Sounders, scoring four goals in a 4–1 away win against Sporting Kansas City. He was the first Sounders player to score four goals in an MLS match.",
+        "fixed_from": "Morris scored four goals in a 4–1 win against Sporting Kansas City, becoming the first Sounders player to score four goals in an MLS match.",
+        "fix_reason": "spot check (task 536): a club first, not a record"
       }
     ],
     "drafted_by": "qwen3.6-35b-a3b on agent07",
-    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check",
+    "approved_by": "Opus spot check, task 830"
   },
   "team": "Seattle Sounders FC",
   "squad_number": 13

@@ -2,7 +2,7 @@
   "id": "Q111321052",
   "name": "Niko Tsakiris",
   "sport": "soccer",
-  "reviewed": false,
+  "reviewed": true,
   "description": "American soccer player",
   "birth_date": "2005-06-19",
   "birth_place": "Saratoga",
@@ -31,10 +31,6 @@
   "awards": [],
   "facts": [
     {
-      "text": "He is of Greek and Portuguese descent.",
-      "source_url": "https://en.wikipedia.org/wiki/Niko_Tsakiris"
-    },
-    {
       "text": "Tsakiris was the fifth youngest player ever signed by the San Jose Earthquakes.",
       "source_url": "https://en.wikipedia.org/wiki/Niko_Tsakiris"
     },
@@ -52,7 +48,7 @@
     },
     {
       "date": "2024",
-      "kind": "record",
+      "kind": "milestone",
       "text": "Tsakiris won the CONCACAF U-20 Championship Golden Ball.",
       "source_url": "https://en.wikipedia.org/wiki/Niko_Tsakiris"
     }
@@ -65,7 +61,7 @@
     "https://en.wikipedia.org/wiki/Niko_Tsakiris"
   ],
   "review": {
-    "status": "checked",
+    "status": "approved",
     "flags": [
       "no_photo",
       "no_club_stats",
@@ -83,7 +79,9 @@
       {
         "type": "fact",
         "text": "He is of Greek and Portuguese descent.",
-        "quote": "He is of Greek and Portuguese descent."
+        "quote": "He is of Greek and Portuguese descent.",
+        "rejected": true,
+        "reason": "spot check (task 536): ancestry, not about football"
       },
       {
         "type": "fact",
@@ -122,11 +120,14 @@
       {
         "type": "event",
         "text": "Tsakiris won the CONCACAF U-20 Championship Golden Ball.",
-        "quote": "CONCACAF U-20 Championship Golden Ball: 2024"
+        "quote": "CONCACAF U-20 Championship Golden Ball: 2024",
+        "fixed_from": "Tsakiris won the CONCACAF U-20 Championship Golden Ball.",
+        "fix_reason": "spot check (task 536): an award, not a record"
       }
     ],
     "drafted_by": "qwen3.6-35b-a3b on agent07",
-    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check",
+    "approved_by": "Opus spot check, task 830"
   },
   "team": "San Jose Earthquakes",
   "squad_number": 10

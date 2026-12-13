@@ -2,7 +2,7 @@
   "id": "Q129672",
   "name": "Diego Fagúndez",
   "sport": "soccer",
-  "reviewed": false,
+  "reviewed": true,
   "description": "Uruguayan footballer",
   "birth_date": "1995-02-14",
   "birth_place": "Montevideo",
@@ -87,21 +87,13 @@
     {
       "text": "Fagúndez became the first homegrown player signed by the New England Revolution from its youth academy.",
       "source_url": "https://en.wikipedia.org/wiki/Diego_Fag%C3%BAndez"
-    },
-    {
-      "text": "Fagúndez obtained a U.S. green card in October 2013, qualifying him as a domestic player under MLS rules.",
-      "source_url": "https://en.wikipedia.org/wiki/Diego_Fag%C3%BAndez"
-    },
-    {
-      "text": "Fagúndez became a U.S. citizen on 13 March 2024.",
-      "source_url": "https://en.wikipedia.org/wiki/Diego_Fag%C3%BAndez"
     }
   ],
   "events": [
     {
       "date": "2010-11-15",
       "kind": "other",
-      "text": "Fagúndez signed his first professional contract with the New England Revolution.",
+      "text": "Fagúndez was signed to a contract by the New England Revolution.",
       "source_url": "https://en.wikipedia.org/wiki/Diego_Fag%C3%BAndez"
     },
     {
@@ -113,12 +105,12 @@
     {
       "date": "2011-08-06",
       "kind": "debut",
-      "text": "Fagúndez made his MLS league debut as a substitute against Chivas USA and scored his first goal for New England.",
+      "text": "Fagúndez made his league debut as a substitute against Chivas USA and scored his first goal for New England.",
       "source_url": "https://en.wikipedia.org/wiki/Diego_Fag%C3%BAndez"
     },
     {
       "date": "2024-04-13",
-      "kind": "record",
+      "kind": "milestone",
       "text": "Fagúndez became only the 10th player in MLS history to record at least 70 goals and 70 assists in regular-season play.",
       "source_url": "https://en.wikipedia.org/wiki/Diego_Fag%C3%BAndez"
     }
@@ -134,7 +126,7 @@
     "https://commons.wikimedia.org/wiki/File:Diego_Fagundez_New_England_v_Orlando_19_September_2026-020.jpg"
   ],
   "review": {
-    "status": "checked",
+    "status": "approved",
     "flags": [
       "no_club_stats",
       "record_claim",
@@ -156,7 +148,9 @@
       {
         "type": "fact",
         "text": "Fagúndez obtained a U.S. green card in October 2013, qualifying him as a domestic player under MLS rules.",
-        "quote": "Fagúndez obtained a US green card in October 2013 qualifying him as a domestic player under MLS squad rules."
+        "quote": "Fagúndez obtained a US green card in October 2013 qualifying him as a domestic player under MLS squad rules.",
+        "rejected": true,
+        "reason": "spot check (task 536): immigration status, not about football"
       },
       {
         "type": "fact",
@@ -167,12 +161,16 @@
       {
         "type": "fact",
         "text": "Fagúndez became a U.S. citizen on 13 March 2024.",
-        "quote": "On 13 March 2024, Fagúndez announced he had become a U.S. citizen on social media."
+        "quote": "On 13 March 2024, Fagúndez announced he had become a U.S. citizen on social media.",
+        "rejected": true,
+        "reason": "spot check (task 536): citizenship, not about football"
       },
       {
         "type": "event",
-        "text": "Fagúndez signed his first professional contract with the New England Revolution.",
-        "quote": "On 15 November 2010, Fagúndez was signed to a contract by the New England Revolution"
+        "text": "Fagúndez was signed to a contract by the New England Revolution.",
+        "quote": "On 15 November 2010, Fagúndez was signed to a contract by the New England Revolution",
+        "fixed_from": "Fagúndez signed his first professional contract with the New England Revolution.",
+        "fix_reason": "spot check (task 536): quote says \"signed to a contract\", not \"first professional contract\""
       },
       {
         "type": "event",
@@ -181,13 +179,17 @@
       },
       {
         "type": "event",
-        "text": "Fagúndez made his MLS league debut as a substitute against Chivas USA and scored his first goal for New England.",
-        "quote": "He made his league debut on August 6, 2011, as a substitute against Chivas USA, where he drew a penalty (which was converted by Shalrie Joseph) and scored his first goal for New England."
+        "text": "Fagúndez made his league debut as a substitute against Chivas USA and scored his first goal for New England.",
+        "quote": "He made his league debut on August 6, 2011, as a substitute against Chivas USA, where he drew a penalty (which was converted by Shalrie Joseph) and scored his first goal for New England.",
+        "fixed_from": "Fagúndez made his MLS league debut as a substitute against Chivas USA and scored his first goal for New England.",
+        "fix_reason": "spot check (task 536): quote says \"league debut\", not MLS"
       },
       {
         "type": "event",
         "text": "Fagúndez became only the 10th player in MLS history to record at least 70 goals and 70 assists in regular-season play.",
-        "quote": "On 13 April 2024, Fagúndez scored his first goal of the 2024 LA Galaxy season, and in doing so became only the 10th player in MLS history to record at least 70 goals and 70 assists in regular-season play."
+        "quote": "On 13 April 2024, Fagúndez scored his first goal of the 2024 LA Galaxy season, and in doing so became only the 10th player in MLS history to record at least 70 goals and 70 assists in regular-season play.",
+        "fixed_from": "Fagúndez became only the 10th player in MLS history to record at least 70 goals and 70 assists in regular-season play.",
+        "fix_reason": "spot check (task 536): a milestone, not a record"
       },
       {
         "type": "event",
@@ -197,7 +199,8 @@
       }
     ],
     "drafted_by": "qwen3.6-35b-a3b on agenta7",
-    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check",
+    "approved_by": "Opus spot check, task 830"
   },
   "team": "New England Revolution",
   "squad_number": 77

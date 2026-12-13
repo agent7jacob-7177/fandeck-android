@@ -2,7 +2,7 @@
   "id": "Q105008179",
   "name": "Daniel Pereira",
   "sport": "soccer",
-  "reviewed": false,
+  "reviewed": true,
   "description": "Venezuelan footballer",
   "birth_date": "2000-07-14",
   "birth_place": "Caracas",
@@ -64,7 +64,7 @@
     {
       "date": "2023-06-15",
       "kind": "debut",
-      "text": "He earned his first cap for the Venezuela national team in a 1–0 victory against Honduras.",
+      "text": "Pereira earned his first cap as a 46th-minute substitute in a 1–0 victory against Honduras.",
       "source_url": "https://en.wikipedia.org/wiki/Daniel_Pereira_(footballer,_born_2000)"
     },
     {
@@ -83,7 +83,7 @@
     "https://en.wikipedia.org/wiki/Daniel_Pereira_(footballer,_born_2000)"
   ],
   "review": {
-    "status": "checked",
+    "status": "approved",
     "flags": [
       "no_photo",
       "no_club_stats",
@@ -122,8 +122,10 @@
       },
       {
         "type": "event",
-        "text": "He earned his first cap for the Venezuela national team in a 1–0 victory against Honduras.",
-        "quote": "Dani's first cap came on 15 June 2023. He was subbed in during the 46th minute of a 1–0 victory against Honduras."
+        "text": "Pereira earned his first cap as a 46th-minute substitute in a 1–0 victory against Honduras.",
+        "quote": "Dani's first cap came on 15 June 2023. He was subbed in during the 46th minute of a 1–0 victory against Honduras.",
+        "fixed_from": "He earned his first cap for the Venezuela national team in a 1–0 victory against Honduras.",
+        "fix_reason": "spot check (task 536): quote says \"first cap\", not Venezuela; the teams list has no national team"
       },
       {
         "type": "event",
@@ -132,7 +134,8 @@
       }
     ],
     "drafted_by": "qwen3.6-35b-a3b on agenta7",
-    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check",
+    "approved_by": "Opus spot check, task 830"
   },
   "team": "CF Montréal",
   "squad_number": 7

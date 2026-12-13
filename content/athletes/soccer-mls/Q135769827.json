@@ -2,7 +2,7 @@
   "id": "Q135769827",
   "name": "Robert Turdean",
   "sport": "soccer",
-  "reviewed": false,
+  "reviewed": true,
   "description": "American soccer player",
   "birth_date": "2010-01-14",
   "birth_place": "Niles",
@@ -23,10 +23,6 @@
     {
       "text": "He signed with Chicago Fire FC as a Homegrown Player through 2028.",
       "source_url": "https://en.wikipedia.org/wiki/Robert_Turdean"
-    },
-    {
-      "text": "His initial contract was the second-most expensive Homegrown contract in MLS history.",
-      "source_url": "https://en.wikipedia.org/wiki/Robert_Turdean"
     }
   ],
   "events": [
@@ -45,7 +41,7 @@
     "https://en.wikipedia.org/wiki/Robert_Turdean"
   ],
   "review": {
-    "status": "checked",
+    "status": "approved",
     "flags": [
       "no_photo",
       "no_teams",
@@ -77,7 +73,9 @@
       {
         "type": "fact",
         "text": "His initial contract was the second-most expensive Homegrown contract in MLS history.",
-        "quote": "His initial contract is the second-most expensive Homegrown contract in MLS history."
+        "quote": "His initial contract is the second-most expensive Homegrown contract in MLS history.",
+        "rejected": true,
+        "reason": "spot check (task 536): present-tense ranking (\"is the second-most expensive\") with no date in the quote"
       },
       {
         "type": "event",
@@ -92,7 +90,8 @@
       }
     ],
     "drafted_by": "qwen3.6-35b-a3b on agenta7",
-    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check",
+    "approved_by": "Opus spot check, task 830"
   },
   "team": "Chicago Fire FC",
   "squad_number": 37

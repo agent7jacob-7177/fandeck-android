@@ -2,7 +2,7 @@
   "id": "Q110882527",
   "name": "André Luiz",
   "sport": "soccer",
-  "reviewed": false,
+  "reviewed": true,
   "description": "Brazilian footballer (born 2002)",
   "birth_date": "2002-02-23",
   "birth_place": "Rio de Janeiro",
@@ -66,7 +66,7 @@
     "https://en.wikipedia.org/wiki/Andr%C3%A9_Luiz_(footballer,_born_2002)"
   ],
   "review": {
-    "status": "checked",
+    "status": "approved",
     "flags": [
       "no_photo",
       "no_club_stats",
@@ -125,7 +125,8 @@
       }
     ],
     "drafted_by": "qwen3.6-35b-a3b on agent07",
-    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check",
+    "approved_by": "Opus spot check, task 830"
   },
   "team": "Sporting Kansas City",
   "squad_number": 11

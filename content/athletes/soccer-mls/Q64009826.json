@@ -2,7 +2,7 @@
   "id": "Q64009826",
   "name": "Djibril Diani",
   "sport": "soccer",
-  "reviewed": false,
+  "reviewed": true,
   "description": "French footballer",
   "birth_date": "1998-02-11",
   "birth_place": "Créteil",
@@ -45,7 +45,7 @@
   "awards": [],
   "facts": [
     {
-      "text": "Diani is a youth international for France.",
+      "text": "Diani was a youth international for France.",
       "source_url": "https://en.wikipedia.org/wiki/Djibril_Diani"
     }
   ],
@@ -72,7 +72,7 @@
     "https://commons.wikimedia.org/wiki/File:NCFC_vs_Charlotte_(2025_US_Open_Cup)_079.jpg"
   ],
   "review": {
-    "status": "checked",
+    "status": "approved",
     "flags": [
       "no_club_stats",
       "fewer_than_3_facts",
@@ -101,8 +101,10 @@
       },
       {
         "type": "fact",
-        "text": "Diani is a youth international for France.",
-        "quote": "He is a youth international for France"
+        "text": "Diani was a youth international for France.",
+        "quote": "He is a youth international for France",
+        "fixed_from": "Diani is a youth international for France.",
+        "fix_reason": "spot check (task 536): present tense"
       },
       {
         "type": "event",
@@ -123,7 +125,8 @@
       }
     ],
     "drafted_by": "qwen3.6-35b-a3b on agenta7",
-    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check",
+    "approved_by": "Opus spot check, task 830"
   },
   "team": "Charlotte FC",
   "squad_number": 28

@@ -2,7 +2,7 @@
   "id": "Q97290586",
   "name": "Ajani Fortune",
   "sport": "soccer",
-  "reviewed": false,
+  "reviewed": true,
   "description": "Trinidadian footballer",
   "birth_date": "2002-12-30",
   "birth_place": "Marietta",
@@ -66,7 +66,7 @@
   "awards": [],
   "facts": [
     {
-      "text": "He is the 14th player in Atlanta United franchise history to transition from the academy to the first-team.",
+      "text": "Fortune became only the 14th player in franchise history to move from the academy to the first team.",
       "source_url": "https://en.wikipedia.org/wiki/Jay_Fortune"
     },
     {
@@ -91,7 +91,7 @@
     "https://commons.wikimedia.org/wiki/File:Ajani_Fortune_Red_Bull_Atlanta_5.31.25-067_(cropped).jpg"
   ],
   "review": {
-    "status": "checked",
+    "status": "approved",
     "flags": [
       "no_club_stats",
       "fewer_than_3_facts",
@@ -109,8 +109,10 @@
       },
       {
         "type": "fact",
-        "text": "He is the 14th player in Atlanta United franchise history to transition from the academy to the first-team.",
-        "quote": "becoming only the 14th player in franchise history to transition from the academy to the first-team."
+        "text": "Fortune became only the 14th player in franchise history to move from the academy to the first team.",
+        "quote": "becoming only the 14th player in franchise history to transition from the academy to the first-team.",
+        "fixed_from": "He is the 14th player in Atlanta United franchise history to transition from the academy to the first-team.",
+        "fix_reason": "spot check (task 536): present tense; quote says \"franchise\", not Atlanta United, and gives no date to pick between Atlanta United and Atlanta United 2"
       },
       {
         "type": "fact",
@@ -150,7 +152,8 @@
       }
     ],
     "drafted_by": "qwen3.6-35b-a3b on agenta7",
-    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check",
+    "approved_by": "Opus spot check, task 830"
   },
   "team": "Atlanta United FC",
   "squad_number": 35

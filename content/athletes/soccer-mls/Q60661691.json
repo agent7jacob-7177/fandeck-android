@@ -2,7 +2,7 @@
   "id": "Q60661691",
   "name": "Brayan Vera",
   "sport": "soccer",
-  "reviewed": false,
+  "reviewed": true,
   "description": "Colombian association football player",
   "birth_date": "1999-01-15",
   "birth_place": "San Luis",
@@ -70,7 +70,7 @@
     "https://commons.wikimedia.org/wiki/File:Dynamo_vs_Real_Salt_Lake_(Mar_2025)_14_(cropped).jpg"
   ],
   "review": {
-    "status": "checked",
+    "status": "approved",
     "flags": [
       "no_club_stats",
       "fewer_than_3_facts",
@@ -136,7 +136,8 @@
       }
     ],
     "drafted_by": "qwen3.6-35b-a3b on agenta7",
-    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check",
+    "approved_by": "Opus spot check, task 830"
   },
   "team": "CF Montréal",
   "squad_number": 4

@@ -2,7 +2,7 @@
   "id": "Q20641434",
   "name": "Diadie Samassékou",
   "sport": "soccer",
-  "reviewed": false,
+  "reviewed": true,
   "description": "Malian association football player",
   "birth_date": "1996-01-11",
   "birth_place": "Bamako",
@@ -137,7 +137,7 @@
       "source_url": "https://en.wikipedia.org/wiki/Diadie_Samass%C3%A9kou"
     },
     {
-      "text": "He made his senior international debut for Mali on 29 June 2014 in a friendly against China PR.",
+      "text": "Samassékou made his senior team debut on 29 June 2014 in a friendly against China PR.",
       "source_url": "https://en.wikipedia.org/wiki/Diadie_Samass%C3%A9kou"
     }
   ],
@@ -159,7 +159,7 @@
     "https://commons.wikimedia.org/wiki/File:FC_Admira_Wacker_M%C3%B6dling_vs._FC_Red_Bull_Salzburg_2018-04-15_(043).jpg"
   ],
   "review": {
-    "status": "checked",
+    "status": "approved",
     "flags": [
       "no_club_stats",
       "no_national_spell"
@@ -184,8 +184,10 @@
       },
       {
         "type": "fact",
-        "text": "He made his senior international debut for Mali on 29 June 2014 in a friendly against China PR.",
-        "quote": "He made his debut for the senior team in a 3–1 friendly win against China PR on 29 June 2014."
+        "text": "Samassékou made his senior team debut on 29 June 2014 in a friendly against China PR.",
+        "quote": "He made his debut for the senior team in a 3–1 friendly win against China PR on 29 June 2014.",
+        "fixed_from": "He made his senior international debut for Mali on 29 June 2014 in a friendly against China PR.",
+        "fix_reason": "spot check (task 536): quote says \"the senior team\", not Mali"
       },
       {
         "type": "event",
@@ -221,7 +223,8 @@
       }
     ],
     "drafted_by": "qwen3.6-35b-a3b on agenta7",
-    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check",
+    "approved_by": "Opus spot check, task 830"
   },
   "team": "Houston Dynamo FC",
   "squad_number": 18

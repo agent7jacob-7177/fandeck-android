@@ -2,7 +2,7 @@
   "id": "Q24691025",
   "name": "Ronaldo Vieira",
   "sport": "soccer",
-  "reviewed": false,
+  "reviewed": true,
   "description": "English association football player",
   "birth_date": "1998-07-19",
   "birth_place": "Bissau",
@@ -38,7 +38,7 @@
   "awards": [],
   "facts": [
     {
-      "text": "Vieira signed a two-year professional deal with Leeds United on 5 May 2016.",
+      "text": "Vieira signed a two-year professional deal with Leeds on 5 May 2016.",
       "source_url": "https://en.wikipedia.org/wiki/Ronaldo_Vieira_(footballer,_born_1998)"
     },
     {
@@ -49,8 +49,8 @@
   "events": [
     {
       "date": "2016-08-07",
-      "kind": "debut",
-      "text": "Vieira made his first start for Leeds United against Queens Park Rangers.",
+      "kind": "milestone",
+      "text": "Vieira made his first start for Leeds against Queens Park Rangers.",
       "source_url": "https://en.wikipedia.org/wiki/Ronaldo_Vieira_(footballer,_born_1998)"
     }
   ],
@@ -62,7 +62,7 @@
     "https://en.wikipedia.org/wiki/Ronaldo_Vieira_(footballer,_born_1998)"
   ],
   "review": {
-    "status": "checked",
+    "status": "approved",
     "flags": [
       "no_photo",
       "no_club_stats",
@@ -79,8 +79,10 @@
       },
       {
         "type": "fact",
-        "text": "Vieira signed a two-year professional deal with Leeds United on 5 May 2016.",
-        "quote": "Vieira signed a two-year professional deal with Leeds on 5 May 2016."
+        "text": "Vieira signed a two-year professional deal with Leeds on 5 May 2016.",
+        "quote": "Vieira signed a two-year professional deal with Leeds on 5 May 2016.",
+        "fixed_from": "Vieira signed a two-year professional deal with Leeds United on 5 May 2016.",
+        "fix_reason": "spot check (task 536): quote says \"Leeds\""
       },
       {
         "type": "fact",
@@ -109,8 +111,10 @@
       },
       {
         "type": "event",
-        "text": "Vieira made his first start for Leeds United against Queens Park Rangers.",
-        "quote": "On 7 August, on the opening day of the 2016–17 season Vieira made his first Leeds start against Queens Park Rangers in a 3–0 defeat"
+        "text": "Vieira made his first start for Leeds against Queens Park Rangers.",
+        "quote": "On 7 August, on the opening day of the 2016–17 season Vieira made his first Leeds start against Queens Park Rangers in a 3–0 defeat",
+        "fixed_from": "Vieira made his first start for Leeds United against Queens Park Rangers.",
+        "fix_reason": "spot check (task 536): a first start is not a debut; quote says \"Leeds\""
       },
       {
         "type": "event",
@@ -133,7 +137,8 @@
       }
     ],
     "drafted_by": "qwen3.6-35b-a3b on agent07",
-    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check",
+    "approved_by": "Opus spot check, task 830"
   },
   "team": "San Jose Earthquakes",
   "squad_number": 14
