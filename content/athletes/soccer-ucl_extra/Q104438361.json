@@ -36,8 +36,32 @@
     }
   ],
   "awards": [],
-  "facts": [],
-  "events": [],
+  "facts": [
+    {
+      "text": "He was loaned back to Tromsø ahead of the 2025 season.",
+      "source_url": "https://en.wikipedia.org/wiki/August_Mikkelsen"
+    }
+  ],
+  "events": [
+    {
+      "date": "2019-05",
+      "kind": "debut",
+      "text": "Mikkelsen made his Eliteserien debut in May 2019 against Odd.",
+      "source_url": "https://en.wikipedia.org/wiki/August_Mikkelsen"
+    },
+    {
+      "date": "2023-01-25",
+      "kind": "other",
+      "text": "Mikkelsen signed a five-year contract with Hammarby IF.",
+      "source_url": "https://en.wikipedia.org/wiki/August_Mikkelsen"
+    },
+    {
+      "date": "2024-03-24",
+      "kind": "other",
+      "text": "Mikkelsen moved to Bodø/Glimt signing a four-year contract.",
+      "source_url": "https://en.wikipedia.org/wiki/August_Mikkelsen"
+    }
+  ],
   "links": {
     "wikipedia": "https://en.wikipedia.org/wiki/August_Mikkelsen"
   },
@@ -46,10 +70,78 @@
     "https://en.wikipedia.org/wiki/August_Mikkelsen"
   ],
   "review": {
-    "status": "draft",
+    "status": "checked",
     "flags": [
       "no_photo",
-      "no_club_stats"
-    ]
-  }
+      "no_club_stats",
+      "fewer_than_3_facts",
+      "position_differs_from_list",
+      "club_not_in_teams",
+      "no_national_spell"
+    ],
+    "evidence": [
+      {
+        "type": "fact",
+        "text": "August Mikkelsen was born on 24 October 2000.",
+        "quote": "August Mikkelsen (born 24 October 2000)",
+        "rejected": true,
+        "reason": "check: only repeats the birth date"
+      },
+      {
+        "type": "fact",
+        "text": "Mikkelsen scored eight goals in 27 league appearances during the 2021 season with Tromsø.",
+        "quote": "In 2021, Mikkelsen had his major breakthrough, scoring eight goals in 27 league appearances",
+        "rejected": true
+      },
+      {
+        "type": "fact",
+        "text": "He transferred to Hammarby IF on 25 January 2023 for a reported fee of around €2 Million.",
+        "quote": "On 25 January 2023, Mikkelsen transferred to Hammarby IF in Allsvenskan... The transfer fee was reportedly set at around €2 Million",
+        "rejected": true
+      },
+      {
+        "type": "fact",
+        "text": "Mikkelsen won the Eliteserien title with Bodø/Glimt in 2024.",
+        "quote": "Eliteserien: 2024",
+        "rejected": true
+      },
+      {
+        "type": "fact",
+        "text": "He was loaned back to Tromsø ahead of the 2025 season.",
+        "quote": "Ahead of the 2025 season, Mikkelsen was loaned out to his former club Tromsø"
+      },
+      {
+        "type": "event",
+        "text": "Mikkelsen started his senior career on loan at Tromsdalen during the summer and fall.",
+        "quote": "He started his senior career in Tromsdalen, on loan in the summer and fall of 2018.",
+        "rejected": true,
+        "reason": "check: transfer that repeats a team spell"
+      },
+      {
+        "type": "event",
+        "text": "Mikkelsen made his Eliteserien debut in May 2019 against Odd.",
+        "quote": "made his Eliteserien debut in May 2019 against Odd."
+      },
+      {
+        "type": "event",
+        "text": "Mikkelsen signed a new four-year contract with Tromsø after the last league fixture.",
+        "quote": "On 9 December, after the last league fixture, Mikkelsen signed a new four-year contract with the club.",
+        "rejected": true
+      },
+      {
+        "type": "event",
+        "text": "Mikkelsen signed a five-year contract with Hammarby IF.",
+        "quote": "On 25 January 2023, Mikkelsen transferred to Hammarby IF in Allsvenskan, signing a five-year contract."
+      },
+      {
+        "type": "event",
+        "text": "Mikkelsen moved to Bodø/Glimt signing a four-year contract.",
+        "quote": "On 24 March 2024, Mikkelsen moved to Bodø/Glimt signing a four-year contract."
+      }
+    ],
+    "drafted_by": "qwen3.6-35b-a3b on agent07",
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
+  },
+  "team": "Bodø/Glimt",
+  "squad_number": 94
 }

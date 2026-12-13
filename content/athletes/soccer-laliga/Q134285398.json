@@ -9,7 +9,9 @@
   "countries": [
     "Spain"
   ],
-  "positions": [],
+  "positions": [
+    "defender"
+  ],
   "intro": {
     "text": "Roger Hinojo Estrada is a Spanish professional footballer who plays as a left-back for RCD Espanyol.",
     "source_url": "https://en.wikipedia.org/wiki/Roger_Hinojo",
@@ -35,8 +37,56 @@
     }
   ],
   "awards": [],
-  "facts": [],
-  "events": [],
+  "facts": [
+    {
+      "text": "Hinojo joined RCD Espanyol's youth sides in 2014 from Club Gimnàstic de Manresa.",
+      "source_url": "https://en.wikipedia.org/wiki/Roger_Hinojo"
+    },
+    {
+      "text": "He made his senior debut with the reserves on 19 November 2023.",
+      "source_url": "https://en.wikipedia.org/wiki/Roger_Hinojo"
+    },
+    {
+      "text": "Hinojo made his La Liga debut on 28 April 2025.",
+      "source_url": "https://en.wikipedia.org/wiki/Roger_Hinojo"
+    },
+    {
+      "text": "He scored his first professional goal on 14 September 2025.",
+      "source_url": "https://en.wikipedia.org/wiki/Roger_Hinojo"
+    }
+  ],
+  "events": [
+    {
+      "date": "2023-11-19",
+      "kind": "debut",
+      "text": "Hinojo made his senior debut with the reserves in a 1–1 Segunda Federación away draw against Torrent CF.",
+      "source_url": "https://en.wikipedia.org/wiki/Roger_Hinojo"
+    },
+    {
+      "date": "2023-12-05",
+      "kind": "other",
+      "text": "Hinojo renewed his contract with RCD Espanyol.",
+      "source_url": "https://en.wikipedia.org/wiki/Roger_Hinojo"
+    },
+    {
+      "date": "2025-03-30",
+      "kind": "milestone",
+      "text": "Hinojo scored his first senior goal in a 3–2 home win over Torrent.",
+      "source_url": "https://en.wikipedia.org/wiki/Roger_Hinojo"
+    },
+    {
+      "date": "2025-04-28",
+      "kind": "debut",
+      "text": "Hinojo made his La Liga debut as a substitute in a 1–0 away loss to Villarreal CF.",
+      "source_url": "https://en.wikipedia.org/wiki/Roger_Hinojo"
+    },
+    {
+      "date": "2025-09-14",
+      "kind": "milestone",
+      "text": "Hinojo scored his first professional goal in a 4–2 away win over Racing de Santander.",
+      "source_url": "https://en.wikipedia.org/wiki/Roger_Hinojo"
+    }
+  ],
   "links": {
     "wikipedia": "https://en.wikipedia.org/wiki/Roger_Hinojo"
   },
@@ -45,10 +95,70 @@
     "https://en.wikipedia.org/wiki/Roger_Hinojo"
   ],
   "review": {
-    "status": "draft",
+    "status": "checked",
     "flags": [
       "no_photo",
-      "no_club_stats"
-    ]
-  }
+      "no_club_stats",
+      "position_from_list",
+      "no_national_spell"
+    ],
+    "evidence": [
+      {
+        "type": "fact",
+        "text": "Roger Hinojo was born on 21 February 2005.",
+        "quote": "Roger Hinojo Estrada (born 21 February 2005)",
+        "rejected": true,
+        "reason": "check: only repeats the birth date"
+      },
+      {
+        "type": "fact",
+        "text": "Hinojo joined RCD Espanyol's youth sides in 2014 from Club Gimnàstic de Manresa.",
+        "quote": "Hinojo joined RCD Espanyol's youth sides in 2014, from Club Gimnàstic de Manresa."
+      },
+      {
+        "type": "fact",
+        "text": "He made his senior debut with the reserves on 19 November 2023.",
+        "quote": "He made his senior debut with the reserves on 19 November 2023"
+      },
+      {
+        "type": "fact",
+        "text": "Hinojo made his La Liga debut on 28 April 2025.",
+        "quote": "Hinojo made his first team – and La Liga – debut on 28 April 2025"
+      },
+      {
+        "type": "fact",
+        "text": "He scored his first professional goal on 14 September 2025.",
+        "quote": "Hinojo scored his first professional goal on 14 September 2025"
+      },
+      {
+        "type": "event",
+        "text": "Hinojo made his senior debut with the reserves in a 1–1 Segunda Federación away draw against Torrent CF.",
+        "quote": "He made his senior debut with the reserves on 19 November 2023, starting in a 1–1 Segunda Federación away draw against Torrent CF."
+      },
+      {
+        "type": "event",
+        "text": "Hinojo renewed his contract with RCD Espanyol.",
+        "quote": "On 5 December 2023, Hinojo renewed his contract with the Pericos."
+      },
+      {
+        "type": "event",
+        "text": "Hinojo scored his first senior goal in a 3–2 home win over Torrent.",
+        "quote": "scored his first senior goal on 30 March 2025, netting the B's opener in a 3–2 home success over Torrent."
+      },
+      {
+        "type": "event",
+        "text": "Hinojo made his La Liga debut as a substitute in a 1–0 away loss to Villarreal CF.",
+        "quote": "Hinojo made his first team – and La Liga – debut on 28 April 2025, coming on as a late substitute for Carlos Romero in a 1–0 away loss to Villarreal CF."
+      },
+      {
+        "type": "event",
+        "text": "Hinojo scored his first professional goal in a 4–2 away win over Racing de Santander.",
+        "quote": "Hinojo scored his first professional goal on 14 September 2025, netting the opener in a 4–2 away win over Racing de Santander."
+      }
+    ],
+    "drafted_by": "qwen3.6-35b-a3b on agent07",
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
+  },
+  "team": "Espanyol",
+  "squad_number": 21
 }

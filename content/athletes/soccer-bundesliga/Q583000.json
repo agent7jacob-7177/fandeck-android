@@ -60,8 +60,38 @@
     }
   ],
   "awards": [],
-  "facts": [],
-  "events": [],
+  "facts": [
+    {
+      "text": "Trimmel holds the record for the most appearances in Union Berlin's history.",
+      "source_url": "https://en.wikipedia.org/wiki/Christopher_Trimmel"
+    },
+    {
+      "text": "Trimmel made his UEFA Champions League debut at the age of 36 years and 240 days.",
+      "source_url": "https://en.wikipedia.org/wiki/Christopher_Trimmel"
+    },
+    {
+      "text": "Trimmel scored a hat-trick in six minutes during a 5–1 victory over Austria Kärnten.",
+      "source_url": "https://en.wikipedia.org/wiki/Christopher_Trimmel"
+    },
+    {
+      "text": "Trimmel has represented the Austrian national team 22 times.",
+      "source_url": "https://en.wikipedia.org/wiki/Christopher_Trimmel"
+    }
+  ],
+  "events": [
+    {
+      "date": "2009-08-02",
+      "kind": "milestone",
+      "text": "Trimmel scored a hat-trick in a 5–1 victory over Austria Kärnten.",
+      "source_url": "https://en.wikipedia.org/wiki/Christopher_Trimmel"
+    },
+    {
+      "date": "2023-10-24",
+      "kind": "record",
+      "text": "Trimmel became the oldest Austrian debutant in the UEFA Champions League.",
+      "source_url": "https://en.wikipedia.org/wiki/Christopher_Trimmel"
+    }
+  ],
   "links": {
     "wikipedia": "https://en.wikipedia.org/wiki/Christopher_Trimmel"
   },
@@ -71,7 +101,73 @@
     "https://commons.wikimedia.org/wiki/File:Christopher_Trimmel_(33832632510)_(cropped).jpg"
   ],
   "review": {
-    "status": "draft",
-    "flags": []
-  }
+    "status": "checked",
+    "flags": [
+      "record_claim",
+      "no_national_spell"
+    ],
+    "evidence": [
+      {
+        "type": "fact",
+        "text": "Christopher Trimmel was born on 24 February 1987.",
+        "quote": "Christopher Trimmel (born 24 February 1987)",
+        "rejected": true,
+        "reason": "check: only repeats the birth date"
+      },
+      {
+        "type": "fact",
+        "text": "Trimmel holds the record for the most appearances in Union Berlin's history.",
+        "quote": "solidifying his status as the most-capped player in the club's history"
+      },
+      {
+        "type": "fact",
+        "text": "Trimmel made his UEFA Champions League debut at the age of 36 years and 240 days.",
+        "quote": "Trimmel made his debut in the UEFA Champions League against Napoli at the age of 36 years and 240 days"
+      },
+      {
+        "type": "fact",
+        "text": "Trimmel scored a hat-trick in six minutes during a 5–1 victory over Austria Kärnten.",
+        "quote": "he scored a hat-trick in only six minutes in a 5–1 victory over Austria Kärnten"
+      },
+      {
+        "type": "fact",
+        "text": "Trimmel has represented the Austrian national team 22 times.",
+        "quote": "He has since represented the national team 22 times"
+      },
+      {
+        "type": "event",
+        "text": "Trimmel signed with Rapid Wien.",
+        "quote": "Trimmel signed with Rapid in 2008",
+        "rejected": true,
+        "reason": "check: transfer that repeats a team spell"
+      },
+      {
+        "type": "event",
+        "text": "Trimmel scored a hat-trick in a 5–1 victory over Austria Kärnten.",
+        "quote": "On 2 August 2009, in his sixth league game, he scored a hat-trick in only six minutes in a 5–1 victory over Austria Kärnten."
+      },
+      {
+        "type": "event",
+        "text": "Trimmel signed with Union Berlin.",
+        "quote": "In February 2014, Trimmel signed with Union Berlin for the new season.",
+        "rejected": true,
+        "reason": "check: transfer that repeats a team spell"
+      },
+      {
+        "type": "event",
+        "text": "Trimmel became the oldest Austrian debutant in the UEFA Champions League.",
+        "quote": "On 24 October 2023, Trimmel made his debut in the UEFA Champions League against Napoli at the age of 36 years and 240 days, becoming the oldest Austrian debutant in the UEFA CL."
+      },
+      {
+        "type": "event",
+        "text": "Trimmel extended his contract with Union Berlin after surpassing 350 appearances.",
+        "quote": "In April 2025, he extended his contract with the club after surpassing 350 appearances",
+        "rejected": true
+      }
+    ],
+    "drafted_by": "qwen3.6-35b-a3b on agent07",
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
+  },
+  "team": "Union Berlin",
+  "squad_number": 28
 }

@@ -1,6 +1,6 @@
 # MLS 2026 machine check
 
-697 athletes checked, 122 with a review flag, 1460 facts and 1737 events kept, 1199 items dropped by the check.
+699 athletes checked, 123 with a review flag, 1463 facts and 1738 events kept, 1202 items dropped by the check.
 
 Every item kept passed: the quote is verbatim in the Wikipedia article, the local model said the quote alone supports the claim, and the rules of `tools/content/check_extra.py`. Everything is `reviewed: false`, `review.status: checked`.
 
@@ -10,13 +10,13 @@ Spot check: read every athlete with a review flag, plus the sample in `spot_chec
 
 | flag | kind | athletes |
 |---|---|---|
-| no_facts | review | 4 |
+| no_facts | review | 5 |
 | record_claim | review | 118 |
 | club_not_in_teams | info | 21 |
-| fewer_than_3_facts | info | 464 |
+| fewer_than_3_facts | info | 465 |
 | name_differs | info | 29 |
-| no_club_stats | info | 490 |
-| no_national_spell | info | 697 |
+| no_club_stats | info | 492 |
+| no_national_spell | info | 699 |
 | no_photo | info | 193 |
 | no_teams | info | 15 |
 | position_differs_from_list | info | 93 |
@@ -40,6 +40,7 @@ Spot check: read every athlete with a review flag, plus the sample in `spot_chec
 - Chicago Fire FC #9 Robert Lewandowski (Q151269): record_claim
 - Chicago Fire FC #11 Philip Zinckernagel (Q27663383): record_claim
 - Chicago Fire FC #17 Robin Lod (Q3939276): record_claim
+- Chicago Fire FC #25 Jeffrey Gal (Q106221571): no_facts
 - Chicago Fire FC #37 Robert Turdean (Q135769827): record_claim
 - Colorado Rapids #7 Morgan Whittaker (Q66448895): record_claim
 - Columbus Crew #24 Evan Bush (Q5415333): record_claim

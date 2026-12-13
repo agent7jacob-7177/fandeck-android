@@ -1,6 +1,6 @@
 # La Liga 2026-27 machine check
 
-436 athletes checked, 44 with a review flag, 854 facts and 1098 events kept, 687 items dropped by the check.
+438 athletes checked, 44 with a review flag, 858 facts and 1104 events kept, 692 items dropped by the check.
 
 Every item kept passed: the quote is verbatim in the Wikipedia article, the local model said the quote alone supports the claim, and the rules of `tools/content/check_extra.py`. Everything is `reviewed: false`, `review.status: checked`.
 
@@ -13,14 +13,14 @@ Spot check: read every athlete with a review flag, plus the sample in `spot_chec
 | no_facts | review | 3 |
 | record_claim | review | 41 |
 | club_not_in_teams | info | 216 |
-| fewer_than_3_facts | info | 317 |
+| fewer_than_3_facts | info | 318 |
 | name_differs | info | 96 |
-| no_club_stats | info | 112 |
-| no_national_spell | info | 436 |
-| no_photo | info | 222 |
+| no_club_stats | info | 113 |
+| no_national_spell | info | 438 |
+| no_photo | info | 223 |
 | no_teams | info | 114 |
 | position_differs_from_list | info | 36 |
-| position_from_list | info | 107 |
+| position_from_list | info | 108 |
 
 ## Flagged athletes
 

@@ -63,8 +63,36 @@
     }
   ],
   "awards": [],
-  "facts": [],
-  "events": [],
+  "facts": [
+    {
+      "text": "Ljubičić signed a contract with Hajduk Split that lasted until 2026.",
+      "source_url": "https://en.wikipedia.org/wiki/Marin_Ljubi%C4%8Di%C4%87_(footballer,_born_2002)"
+    },
+    {
+      "text": "Ljubičić signed with Union Berlin on 2 February 2025.",
+      "source_url": "https://en.wikipedia.org/wiki/Marin_Ljubi%C4%8Di%C4%87_(footballer,_born_2002)"
+    }
+  ],
+  "events": [
+    {
+      "date": "2021-03-02",
+      "kind": "debut",
+      "text": "Ljubičić made his senior debut for Hajduk Split in a Croatian Cup victory over Zagreb.",
+      "source_url": "https://en.wikipedia.org/wiki/Marin_Ljubi%C4%8Di%C4%87_(footballer,_born_2002)"
+    },
+    {
+      "date": "2021-07-22",
+      "kind": "debut",
+      "text": "Ljubičić made his European debut in a Conference League qualifier and scored two goals.",
+      "source_url": "https://en.wikipedia.org/wiki/Marin_Ljubi%C4%8Di%C4%87_(footballer,_born_2002)"
+    },
+    {
+      "date": "2026-01-30",
+      "kind": "other",
+      "text": "Ljubičić was loaned to Fortuna Düsseldorf in the 2. Bundesliga until the end of the season.",
+      "source_url": "https://en.wikipedia.org/wiki/Marin_Ljubi%C4%8Di%C4%87_(footballer,_born_2002)"
+    }
+  ],
   "links": {
     "wikipedia": "https://en.wikipedia.org/wiki/Marin_Ljubi%C4%8Di%C4%87_(footballer,_born_2002)"
   },
@@ -74,9 +102,61 @@
     "https://commons.wikimedia.org/wiki/File:FC_Red_Bull_Salzburg_gegen_Linzer_ASK_(2022-10-01)_29_(cropped).jpg"
   ],
   "review": {
-    "status": "draft",
+    "status": "checked",
     "flags": [
-      "no_club_stats"
-    ]
-  }
+      "no_club_stats",
+      "fewer_than_3_facts",
+      "no_national_spell"
+    ],
+    "evidence": [
+      {
+        "type": "fact",
+        "text": "Marin Ljubičić was born on 28 February 2002.",
+        "quote": "Marin Ljubičić (born 28 February 2002)",
+        "rejected": true,
+        "reason": "check: only repeats the birth date"
+      },
+      {
+        "type": "fact",
+        "text": "Ljubičić signed a contract with Hajduk Split that lasted until 2026.",
+        "quote": "On 29 March, Ljubičić signed a contract with the club until 2026."
+      },
+      {
+        "type": "fact",
+        "text": "Ljubičić won the Croatian Cup with Hajduk Split during the 2021–22 season.",
+        "quote": "Croatian Cup: 2021–22",
+        "rejected": true
+      },
+      {
+        "type": "fact",
+        "text": "Ljubičić signed with Union Berlin on 2 February 2025.",
+        "quote": "On 2 February 2025, Ljubičić signed with Union Berlin in Germany."
+      },
+      {
+        "type": "event",
+        "text": "Ljubičić made his senior debut for Hajduk Split in a Croatian Cup victory over Zagreb.",
+        "quote": "He made his debut for senior Hajduk side on 2 March 2021, in a 3–0 Croatian Cup victory over Zagreb"
+      },
+      {
+        "type": "event",
+        "text": "Ljubičić made his senior league debut for Hajduk Split against Šibenik, scoring the winning goal.",
+        "quote": "He made his senior league debut for Hajduk on 20 March 2021, in a Dalmatian derby against Šibenik at Stadion Poljud.",
+        "rejected": true
+      },
+      {
+        "type": "event",
+        "text": "Ljubičić made his European debut in a Conference League qualifier and scored two goals.",
+        "quote": "On 22 July 2021, in his European debut in a Conference League qualifier, Ljubičić scored a brace in a 2–0 victory over Tobol."
+      },
+      {
+        "type": "event",
+        "text": "Ljubičić was loaned to Fortuna Düsseldorf in the 2. Bundesliga until the end of the season.",
+        "quote": "On 30 January 2026, he was loaned by Fortuna Düsseldorf in 2. Bundesliga until the end of the season."
+      }
+    ],
+    "drafted_by": "qwen3.6-35b-a3b on agent07",
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
+  },
+  "team": "Union Berlin",
+  "squad_number": 27
 }

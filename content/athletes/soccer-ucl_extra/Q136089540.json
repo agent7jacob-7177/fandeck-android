@@ -9,7 +9,9 @@
   "countries": [
     "Italy"
   ],
-  "positions": [],
+  "positions": [
+    "midfielder"
+  ],
   "intro": {
     "text": "Gianluca Tommaso Okon-Engstler is a footballer who plays as a defensive midfielder for Belgian Pro League club Club Brugge and its reserve team Club NXT. Born in Australia, he has represented Italy and Australia at youth international level.",
     "source_url": "https://en.wikipedia.org/wiki/Gianluca_Okon",
@@ -36,8 +38,32 @@
     }
   ],
   "awards": [],
-  "facts": [],
-  "events": [],
+  "facts": [
+    {
+      "text": "He is the son of Australia international Paul Okon and the younger brother of Paul Okon-Engstler.",
+      "source_url": "https://en.wikipedia.org/wiki/Gianluca_Okon"
+    }
+  ],
+  "events": [
+    {
+      "date": "2024",
+      "kind": "other",
+      "text": "Okon was promoted to Club Brugge's reserve team.",
+      "source_url": "https://en.wikipedia.org/wiki/Gianluca_Okon"
+    },
+    {
+      "date": "2025-09-04",
+      "kind": "debut",
+      "text": "Okon made his debut for the Italy under-17 team in a friendly against Portugal.",
+      "source_url": "https://en.wikipedia.org/wiki/Gianluca_Okon"
+    },
+    {
+      "date": "2026",
+      "kind": "milestone",
+      "text": "Okon was selected for the UEFA European Under-17 Championship Team of the Tournament.",
+      "source_url": "https://en.wikipedia.org/wiki/Gianluca_Okon"
+    }
+  ],
   "links": {
     "wikipedia": "https://en.wikipedia.org/wiki/Gianluca_Okon",
     "instagram": "okongianluca"
@@ -47,10 +73,66 @@
     "https://en.wikipedia.org/wiki/Gianluca_Okon"
   ],
   "review": {
-    "status": "draft",
+    "status": "checked",
     "flags": [
       "no_photo",
-      "no_club_stats"
-    ]
-  }
+      "no_club_stats",
+      "fewer_than_3_facts",
+      "position_from_list",
+      "club_not_in_teams",
+      "no_national_spell"
+    ],
+    "evidence": [
+      {
+        "type": "fact",
+        "text": "Gianluca Okon was born on 24 January 2009 in Australia.",
+        "quote": "Okon was born on 24 January 2009 in Australia.",
+        "rejected": true,
+        "reason": "check: only repeats the birth date"
+      },
+      {
+        "type": "fact",
+        "text": "He is the son of Australia international Paul Okon and the younger brother of Paul Okon-Engstler.",
+        "quote": "The son of Australia international Paul Okon, he is the younger brother of Australian soccer player Paul Okon-Engstler."
+      },
+      {
+        "type": "fact",
+        "text": "Okon plays as a defensive midfielder and is right-footed.",
+        "quote": "Okon plays as a defensive midfielder and is right-footed.",
+        "rejected": true,
+        "reason": "check: present-tense club or role claim"
+      },
+      {
+        "type": "fact",
+        "text": "He won the UEFA European Under-17 Championship with Italy U17 in 2026.",
+        "quote": "UEFA European Under-17 Championship: 2026",
+        "rejected": true
+      },
+      {
+        "type": "event",
+        "text": "Okon was promoted to Club Brugge's reserve team.",
+        "quote": "In 2024, he was promoted to the club's reserve team."
+      },
+      {
+        "type": "event",
+        "text": "Okon made his debut for the Italy under-17 team in a friendly against Portugal.",
+        "quote": "On 4 September 2025, he debuted for the Italy under-17 team during a 2–1 away friendly win over Portugal."
+      },
+      {
+        "type": "event",
+        "text": "Okon was part of the Italy U17 squad that won the UEFA European Under-17 Championship.",
+        "quote": "UEFA European Under-17 Championship: 2026",
+        "rejected": true
+      },
+      {
+        "type": "event",
+        "text": "Okon was selected for the UEFA European Under-17 Championship Team of the Tournament.",
+        "quote": "UEFA European Under-17 Championship Team of the Tournament: 2026"
+      }
+    ],
+    "drafted_by": "qwen3.6-35b-a3b on agent07",
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
+  },
+  "team": "Club Brugge",
+  "squad_number": 86
 }
