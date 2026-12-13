@@ -2,7 +2,7 @@
   "id": "Q16069260",
   "name": "Sheraldo Becker",
   "sport": "soccer",
-  "reviewed": false,
+  "reviewed": true,
   "description": "Surinamese association football player (born 1995)",
   "birth_date": "1995-02-09",
   "birth_place": "Amsterdam",
@@ -149,11 +149,7 @@
   "awards": [],
   "facts": [
     {
-      "text": "Becker made his professional debut for Jong Ajax on 14 October 2013.",
-      "source_url": "https://en.wikipedia.org/wiki/Sheraldo_Becker"
-    },
-    {
-      "text": "He joined Union Berlin in June 2019 after playing for PEC Zwolle and ADO Den Haag.",
+      "text": "Becker played for PEC Zwolle and ADO Den Haag in the Eredivisie.",
       "source_url": "https://en.wikipedia.org/wiki/Sheraldo_Becker"
     },
     {
@@ -161,7 +157,7 @@
       "source_url": "https://en.wikipedia.org/wiki/Sheraldo_Becker"
     },
     {
-      "text": "He made his senior debut for the Suriname national team on 4 June 2021.",
+      "text": "Becker debuted for the Suriname national team on 4 June 2021 in a 6–0 World Cup qualifier win over Bermuda.",
       "source_url": "https://en.wikipedia.org/wiki/Sheraldo_Becker"
     }
   ],
@@ -180,8 +176,8 @@
     },
     {
       "date": "2022-08",
-      "kind": "record",
-      "text": "Becker became the first Union Berlin player to win the Bundesliga Player of the Month award.",
+      "kind": "milestone",
+      "text": "Becker was named Bundesliga Player of the Month in August 2022, the first Union player to win it.",
       "source_url": "https://en.wikipedia.org/wiki/Sheraldo_Becker"
     }
   ],
@@ -195,7 +191,7 @@
     "https://commons.wikimedia.org/wiki/File:Sheraldo_Becker_(2018).jpg"
   ],
   "review": {
-    "status": "checked",
+    "status": "approved",
     "flags": [
       "record_claim",
       "position_differs_from_list",
@@ -213,12 +209,16 @@
       {
         "type": "fact",
         "text": "Becker made his professional debut for Jong Ajax on 14 October 2013.",
-        "quote": "On 14 October 2013, he made his professional debut for the reserves team Jong Ajax"
+        "quote": "On 14 October 2013, he made his professional debut for the reserves team Jong Ajax",
+        "rejected": true,
+        "reason": "spot check (task 536): repeats event 0"
       },
       {
         "type": "fact",
-        "text": "He joined Union Berlin in June 2019 after playing for PEC Zwolle and ADO Den Haag.",
-        "quote": "He went on to play for PEC Zwolle and ADO Den Haag in the Eredivisie before joining a Bundesliga side, Union Berlin in 2019."
+        "text": "Becker played for PEC Zwolle and ADO Den Haag in the Eredivisie.",
+        "quote": "He went on to play for PEC Zwolle and ADO Den Haag in the Eredivisie before joining a Bundesliga side, Union Berlin in 2019.",
+        "fixed_from": "He joined Union Berlin in June 2019 after playing for PEC Zwolle and ADO Den Haag.",
+        "fix_reason": "spot check (task 536): quote gives 2019, not June; the Union move repeats event 1"
       },
       {
         "type": "fact",
@@ -227,8 +227,10 @@
       },
       {
         "type": "fact",
-        "text": "He made his senior debut for the Suriname national team on 4 June 2021.",
-        "quote": "He debuted with the Suriname national team in a 6–0 2022 FIFA World Cup qualification win over Bermuda on 4 June 2021"
+        "text": "Becker debuted for the Suriname national team on 4 June 2021 in a 6–0 World Cup qualifier win over Bermuda.",
+        "quote": "He debuted with the Suriname national team in a 6–0 2022 FIFA World Cup qualification win over Bermuda on 4 June 2021",
+        "fixed_from": "He made his senior debut for the Suriname national team on 4 June 2021.",
+        "fix_reason": "spot check (task 536): quote does not say 'senior'"
       },
       {
         "type": "event",
@@ -249,8 +251,10 @@
       },
       {
         "type": "event",
-        "text": "Becker became the first Union Berlin player to win the Bundesliga Player of the Month award.",
-        "quote": "Becker was awarded the Bundesliga Player of the Month in August 2022 after scoring 4 goals and 2 assists in 4 games, making him the first Union player to achieve this."
+        "text": "Becker was named Bundesliga Player of the Month in August 2022, the first Union player to win it.",
+        "quote": "Becker was awarded the Bundesliga Player of the Month in August 2022 after scoring 4 goals and 2 assists in 4 games, making him the first Union player to achieve this.",
+        "fixed_from": "Becker became the first Union Berlin player to win the Bundesliga Player of the Month award.",
+        "fix_reason": "spot check (task 536): an award; quote says 'Union', not 'Union Berlin'"
       },
       {
         "type": "event",
@@ -260,7 +264,8 @@
       }
     ],
     "drafted_by": "qwen3.6-35b-a3b on agent07",
-    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check",
+    "approved_by": "Opus spot check, task 830"
   },
   "team": "Mainz 05",
   "squad_number": 23

@@ -2,7 +2,7 @@
   "id": "Q104870781",
   "name": "Giannis Konstantelias",
   "sport": "soccer",
-  "reviewed": false,
+  "reviewed": true,
   "description": "Greek footballer",
   "birth_date": "2003-03-05",
   "birth_place": "Volos",
@@ -102,7 +102,7 @@
     {
       "date": "2023-11-17",
       "kind": "milestone",
-      "text": "Konstantelias scored his first senior international goal in a friendly match against New Zealand.",
+      "text": "Konstantelias made his first start for Greece and scored in a 2–0 friendly win over New Zealand.",
       "source_url": "https://en.wikipedia.org/wiki/Giannis_Konstantelias"
     }
   ],
@@ -115,7 +115,7 @@
     "https://commons.wikimedia.org/wiki/File:GAE_-_PAOK_Saloniki_-_53032344835_(Giannis_Konstantelias).jpg"
   ],
   "review": {
-    "status": "checked",
+    "status": "approved",
     "flags": [
       "fewer_than_3_facts",
       "record_claim",
@@ -159,8 +159,10 @@
       },
       {
         "type": "event",
-        "text": "Konstantelias scored his first senior international goal in a friendly match against New Zealand.",
-        "quote": "On 17 November 2023, he made his first start for Greece and scored his senior international goal in a 2–0 friendly win over New Zealand"
+        "text": "Konstantelias made his first start for Greece and scored in a 2–0 friendly win over New Zealand.",
+        "quote": "On 17 November 2023, he made his first start for Greece and scored his senior international goal in a 2–0 friendly win over New Zealand",
+        "fixed_from": "Konstantelias scored his first senior international goal in a friendly match against New Zealand.",
+        "fix_reason": "spot check (task 536): quote does not say 'first' goal"
       },
       {
         "type": "event",
@@ -176,7 +178,8 @@
       }
     ],
     "drafted_by": "qwen3.6-35b-a3b on agent7",
-    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check",
+    "approved_by": "Opus spot check, task 830"
   },
   "team": "Borussia Dortmund",
   "squad_number": 45

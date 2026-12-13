@@ -2,7 +2,7 @@
   "id": "Q131740042",
   "name": "Christian Kofane",
   "sport": "soccer",
-  "reviewed": false,
+  "reviewed": true,
   "description": "Cameroonian footballer",
   "birth_date": "2006-07-26",
   "birth_place": "Douala",
@@ -27,20 +27,7 @@
   },
   "teams": [],
   "awards": [],
-  "facts": [
-    {
-      "text": "Kofane holds dual Cameroonian-French citizenship.",
-      "source_url": "https://en.wikipedia.org/wiki/Christian_Kofane"
-    },
-    {
-      "text": "Kofane became Bayer Leverkusen's youngest goalscorer in the UEFA Champions League at the age of 19 years and 67 days.",
-      "source_url": "https://en.wikipedia.org/wiki/Christian_Kofane"
-    },
-    {
-      "text": "Bayer Leverkusen paid a sum higher than Kofane's €5 million release clause to secure his transfer from Albacete.",
-      "source_url": "https://en.wikipedia.org/wiki/Christian_Kofane"
-    }
-  ],
+  "facts": [],
   "events": [
     {
       "date": "2024-11",
@@ -51,7 +38,7 @@
     {
       "date": "2025-01-11",
       "kind": "debut",
-      "text": "Kofane made his professional debut for Albacete, starting and scoring in a 2–2 Segunda División draw against Racing de Santander.",
+      "text": "Kofane made his professional debut, starting and scoring the opener in a 2–2 Segunda División home draw against Racing de Santander.",
       "source_url": "https://en.wikipedia.org/wiki/Christian_Kofane"
     },
     {
@@ -77,7 +64,7 @@
     "https://commons.wikimedia.org/wiki/File:Christian-Kofane-2025.jpg"
   ],
   "review": {
-    "status": "checked",
+    "status": "approved",
     "flags": [
       "no_teams",
       "record_claim",
@@ -96,17 +83,23 @@
       {
         "type": "fact",
         "text": "Kofane holds dual Cameroonian-French citizenship.",
-        "quote": "Kofane holds dual Cameroonian-French citizenship."
+        "quote": "Kofane holds dual Cameroonian-French citizenship.",
+        "rejected": true,
+        "reason": "spot check (task 536): citizenship is private life, not football"
       },
       {
         "type": "fact",
         "text": "Kofane became Bayer Leverkusen's youngest goalscorer in the UEFA Champions League at the age of 19 years and 67 days.",
-        "quote": "Hence, he became the club's youngest goalscorer in the European competition, aged 19 years and 67 days old."
+        "quote": "Hence, he became the club's youngest goalscorer in the European competition, aged 19 years and 67 days old.",
+        "rejected": true,
+        "reason": "spot check (task 536): record with no date; quote names neither the club nor the competition"
       },
       {
         "type": "fact",
         "text": "Bayer Leverkusen paid a sum higher than Kofane's €5 million release clause to secure his transfer from Albacete.",
-        "quote": "Bayer 04 Leverkusen reached an agreement for the transfer of Kofane, paying a sum higher than his €5 million release clause."
+        "quote": "Bayer 04 Leverkusen reached an agreement for the transfer of Kofane, paying a sum higher than his €5 million release clause.",
+        "rejected": true,
+        "reason": "spot check (task 536): repeats event 2"
       },
       {
         "type": "event",
@@ -115,8 +108,10 @@
       },
       {
         "type": "event",
-        "text": "Kofane made his professional debut for Albacete, starting and scoring in a 2–2 Segunda División draw against Racing de Santander.",
-        "quote": "Kofane made his professional debut on 11 January 2025, starting and scoring the opener in a 2–2 Segunda División home draw against Racing de Santander."
+        "text": "Kofane made his professional debut, starting and scoring the opener in a 2–2 Segunda División home draw against Racing de Santander.",
+        "quote": "Kofane made his professional debut on 11 January 2025, starting and scoring the opener in a 2–2 Segunda División home draw against Racing de Santander.",
+        "fixed_from": "Kofane made his professional debut for Albacete, starting and scoring in a 2–2 Segunda División draw against Racing de Santander.",
+        "fix_reason": "spot check (task 536): quote does not name Albacete; teams list is empty"
       },
       {
         "type": "event",
@@ -136,7 +131,8 @@
       }
     ],
     "drafted_by": "qwen3.6-35b-a3b on agent07",
-    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check",
+    "approved_by": "Opus spot check, task 830"
   },
   "team": "Bayer Leverkusen",
   "squad_number": 35

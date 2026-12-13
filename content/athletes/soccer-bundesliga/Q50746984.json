@@ -2,7 +2,7 @@
   "id": "Q50746984",
   "name": "Linton Maina",
   "sport": "soccer",
-  "reviewed": false,
+  "reviewed": true,
   "description": "German association football player",
   "birth_date": "1999-06-23",
   "birth_place": "Berlin",
@@ -38,7 +38,7 @@
     "https://en.wikipedia.org/wiki/Linton_Maina"
   ],
   "review": {
-    "status": "checked",
+    "status": "approved",
     "flags": [
       "no_photo",
       "no_club_stats",
@@ -88,7 +88,8 @@
       }
     ],
     "drafted_by": "qwen3.6-35b-a3b on agent07",
-    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check",
+    "approved_by": "Opus spot check, task 830"
   },
   "team": "1. FC Köln",
   "squad_number": 37

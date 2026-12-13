@@ -2,7 +2,7 @@
   "id": "Q24577799",
   "name": "Bakery Jatta",
   "sport": "soccer",
-  "reviewed": false,
+  "reviewed": true,
   "description": "Gambian association football player",
   "birth_date": "1998-06-06",
   "birth_place": "Gunjur",
@@ -41,10 +41,6 @@
       "source_url": "https://en.wikipedia.org/wiki/Bakery_Jatta"
     },
     {
-      "text": "Jatta became the first refugee to play in the Bundesliga.",
-      "source_url": "https://en.wikipedia.org/wiki/Bakery_Jatta"
-    },
-    {
       "text": "Jatta scored his first professional goal against FC Erzgebirge Aue in November 2018.",
       "source_url": "https://en.wikipedia.org/wiki/Bakery_Jatta"
     },
@@ -59,12 +55,6 @@
       "kind": "debut",
       "text": "Jatta made his first team debut in a Bundesliga match against Bremen.",
       "source_url": "https://en.wikipedia.org/wiki/Bakery_Jatta"
-    },
-    {
-      "date": "2022-03",
-      "kind": "other",
-      "text": "The court in Hamburg-Altona dismissed the case regarding identity suspicions.",
-      "source_url": "https://en.wikipedia.org/wiki/Bakery_Jatta"
     }
   ],
   "links": {
@@ -76,7 +66,7 @@
     "https://commons.wikimedia.org/wiki/File:2025-05-16_Hamburger_SV_Bakery_Jatta.jpg"
   ],
   "review": {
-    "status": "checked",
+    "status": "approved",
     "flags": [
       "no_club_stats",
       "record_claim",
@@ -98,7 +88,9 @@
       {
         "type": "fact",
         "text": "Jatta became the first refugee to play in the Bundesliga.",
-        "quote": "becoming the first refugee to play in the Bundesliga"
+        "quote": "becoming the first refugee to play in the Bundesliga",
+        "rejected": true,
+        "reason": "spot check (task 536): record with no date in the quote; refugee status is private life"
       },
       {
         "type": "fact",
@@ -139,11 +131,14 @@
       {
         "type": "event",
         "text": "The court in Hamburg-Altona dismissed the case regarding identity suspicions.",
-        "quote": "In March 2022, the court in Hamburg-Altona dismissed the case."
+        "quote": "In March 2022, the court in Hamburg-Altona dismissed the case.",
+        "rejected": true,
+        "reason": "spot check (task 536): legal matter (court case over identity)"
       }
     ],
     "drafted_by": "qwen3.6-35b-a3b on agent7",
-    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check",
+    "approved_by": "Opus spot check, task 830"
   },
   "team": "Hamburger SV",
   "squad_number": 18

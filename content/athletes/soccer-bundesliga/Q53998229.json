@@ -2,7 +2,7 @@
   "id": "Q53998229",
   "name": "Wouter Burger",
   "sport": "soccer",
-  "reviewed": false,
+  "reviewed": true,
   "description": "association football player",
   "birth_date": "2001-02-16",
   "birth_place": "Zuid-Beijerland",
@@ -28,16 +28,7 @@
     }
   ],
   "awards": [],
-  "facts": [
-    {
-      "text": "Burger joined Stoke City from Basel in August 2023 for a fee of £4.3 million.",
-      "source_url": "https://en.wikipedia.org/wiki/Wouter_Burger"
-    },
-    {
-      "text": "Burger transferred to TSG Hoffenheim in July 2025.",
-      "source_url": "https://en.wikipedia.org/wiki/Wouter_Burger"
-    }
-  ],
+  "facts": [],
   "events": [
     {
       "date": "2018-08-17",
@@ -54,7 +45,7 @@
     {
       "date": "2023-08-25",
       "kind": "other",
-      "text": "Burger signed for Stoke City on a four-year contract.",
+      "text": "Burger signed for EFL Championship club Stoke City on a four-year contract for a fee of £4.3 million.",
       "source_url": "https://en.wikipedia.org/wiki/Wouter_Burger"
     },
     {
@@ -73,7 +64,7 @@
     "https://en.wikipedia.org/wiki/Wouter_Burger"
   ],
   "review": {
-    "status": "checked",
+    "status": "approved",
     "flags": [
       "no_photo",
       "no_club_stats",
@@ -98,12 +89,16 @@
       {
         "type": "fact",
         "text": "Burger joined Stoke City from Basel in August 2023 for a fee of £4.3 million.",
-        "quote": "Burger joined English Championship club Stoke City in August 2023 for a fee of £4.3 million."
+        "quote": "Burger joined English Championship club Stoke City in August 2023 for a fee of £4.3 million.",
+        "rejected": true,
+        "reason": "spot check (task 536): repeats event 2, which now carries the fee; quote does not name Basel"
       },
       {
         "type": "fact",
         "text": "Burger transferred to TSG Hoffenheim in July 2025.",
-        "quote": "In July 2025, he was transferred to Hoffenheim for an undisclosed fee."
+        "quote": "In July 2025, he was transferred to Hoffenheim for an undisclosed fee.",
+        "rejected": true,
+        "reason": "spot check (task 536): repeats event 3"
       },
       {
         "type": "fact",
@@ -129,8 +124,10 @@
       },
       {
         "type": "event",
-        "text": "Burger signed for Stoke City on a four-year contract.",
-        "quote": "On 25 August 2023, Burger signed for EFL Championship club Stoke City on a four-year contract for a fee of £4.3 million."
+        "text": "Burger signed for EFL Championship club Stoke City on a four-year contract for a fee of £4.3 million.",
+        "quote": "On 25 August 2023, Burger signed for EFL Championship club Stoke City on a four-year contract for a fee of £4.3 million.",
+        "fixed_from": "Burger signed for Stoke City on a four-year contract.",
+        "fix_reason": "spot check (task 536): folds in the fee from the same quote"
       },
       {
         "type": "event",
@@ -139,7 +136,8 @@
       }
     ],
     "drafted_by": "qwen3.6-35b-a3b on agent07",
-    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check",
+    "approved_by": "Opus spot check, task 830"
   },
   "team": "TSG Hoffenheim",
   "squad_number": 18

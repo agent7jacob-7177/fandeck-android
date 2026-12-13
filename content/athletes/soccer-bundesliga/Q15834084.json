@@ -2,7 +2,7 @@
   "id": "Q15834084",
   "name": "Markus Kolke",
   "sport": "soccer",
-  "reviewed": false,
+  "reviewed": true,
   "description": "German association football player",
   "birth_date": "1990-08-18",
   "birth_place": "Erlenbach am Main",
@@ -32,16 +32,12 @@
     {
       "text": "Kolke made 232 appearances for Wehen Wiesbaden over an eight-year tenure.",
       "source_url": "https://en.wikipedia.org/wiki/Markus_Kolke"
-    },
-    {
-      "text": "He became the record-holding goalkeeper in 3. Liga appearances with 220 appearances.",
-      "source_url": "https://en.wikipedia.org/wiki/Markus_Kolke"
     }
   ],
   "events": [
     {
       "date": "2019",
-      "kind": "debut",
+      "kind": "other",
       "text": "Kolke joined Hansa Rostock for the 2019–20 3. Liga season, signing a two-year contract.",
       "source_url": "https://en.wikipedia.org/wiki/Markus_Kolke"
     },
@@ -60,7 +56,7 @@
     "https://en.wikipedia.org/wiki/Markus_Kolke"
   ],
   "review": {
-    "status": "checked",
+    "status": "approved",
     "flags": [
       "no_photo",
       "no_club_stats",
@@ -84,7 +80,9 @@
       {
         "type": "fact",
         "text": "He became the record-holding goalkeeper in 3. Liga appearances with 220 appearances.",
-        "quote": "Kolke became the new record-holding goalkeeper in 3. Liga appearances in a 1–1 draw at Mannheim with 220 appearances"
+        "quote": "Kolke became the new record-holding goalkeeper in 3. Liga appearances in a 1–1 draw at Mannheim with 220 appearances",
+        "rejected": true,
+        "reason": "spot check (task 536): record with no date in the quote"
       },
       {
         "type": "fact",
@@ -107,7 +105,9 @@
       {
         "type": "event",
         "text": "Kolke joined Hansa Rostock for the 2019–20 3. Liga season, signing a two-year contract.",
-        "quote": "Nevertheless, he joined Hansa Rostock for the 2019–20 3. Liga season, where he signed a two-year contract"
+        "quote": "Nevertheless, he joined Hansa Rostock for the 2019–20 3. Liga season, where he signed a two-year contract",
+        "fixed_from": "Kolke joined Hansa Rostock for the 2019–20 3. Liga season, signing a two-year contract.",
+        "fix_reason": "spot check (task 536): a transfer, not a debut"
       },
       {
         "type": "event",
@@ -122,7 +122,8 @@
       }
     ],
     "drafted_by": "qwen3.6-35b-a3b on agent7",
-    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check",
+    "approved_by": "Opus spot check, task 830"
   },
   "team": "Werder Bremen",
   "squad_number": 25

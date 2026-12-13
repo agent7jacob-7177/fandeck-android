@@ -2,7 +2,7 @@
   "id": "Q98479427",
   "name": "Albert Grønbæk",
   "sport": "soccer",
-  "reviewed": false,
+  "reviewed": true,
   "description": "Danish association football player (born 2001)",
   "birth_date": "2001-05-23",
   "birth_place": "Risskov",
@@ -85,7 +85,7 @@
   "awards": [],
   "facts": [
     {
-      "text": "The sale of Grønbæk to FK Bodø/Glimt was a new record for AGF.",
+      "text": "AGF stated that the sale of Grønbæk was a new record for the club.",
       "source_url": "https://en.wikipedia.org/wiki/Albert_Gr%C3%B8nb%C3%A6k"
     }
   ],
@@ -123,7 +123,7 @@
     "https://en.wikipedia.org/wiki/Albert_Gr%C3%B8nb%C3%A6k"
   ],
   "review": {
-    "status": "checked",
+    "status": "approved",
     "flags": [
       "no_photo",
       "fewer_than_3_facts",
@@ -153,8 +153,10 @@
       },
       {
         "type": "fact",
-        "text": "The sale of Grønbæk to FK Bodø/Glimt was a new record for AGF.",
-        "quote": "AGF also stated that the sale of Grønbæk was a new record for the club."
+        "text": "AGF stated that the sale of Grønbæk was a new record for the club.",
+        "quote": "AGF also stated that the sale of Grønbæk was a new record for the club.",
+        "fixed_from": "The sale of Grønbæk to FK Bodø/Glimt was a new record for AGF.",
+        "fix_reason": "spot check (task 536): quote does not name Bodø/Glimt"
       },
       {
         "type": "event",
@@ -185,7 +187,8 @@
       }
     ],
     "drafted_by": "qwen3.6-35b-a3b on agent7",
-    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check",
+    "approved_by": "Opus spot check, task 830"
   },
   "team": "Hamburger SV",
   "squad_number": 11

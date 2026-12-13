@@ -2,7 +2,7 @@
   "id": "Q107723629",
   "name": "Max Rosenfelder",
   "sport": "soccer",
-  "reviewed": false,
+  "reviewed": true,
   "description": "German footballer",
   "birth_date": "2003-02-10",
   "birth_place": "Freiburg im Breisgau",
@@ -34,7 +34,7 @@
     {
       "date": "2021",
       "kind": "other",
-      "text": "Rosenfelder was promoted to SC Freiburg's second team in the Third Division.",
+      "text": "Rosenfelder was promoted to the club's second team in the Third Division while still eligible for the under-19 side.",
       "source_url": "https://en.wikipedia.org/wiki/Max_Rosenfelder"
     },
     {
@@ -46,7 +46,7 @@
     {
       "date": "2024-08",
       "kind": "debut",
-      "text": "Rosenfelder made his debut for the German U21 national team in a 5–1 win against Israel.",
+      "text": "Rosenfelder made his debut for the U21 national team in a 5–1 win against Israel.",
       "source_url": "https://en.wikipedia.org/wiki/Max_Rosenfelder"
     },
     {
@@ -64,7 +64,7 @@
     "https://en.wikipedia.org/wiki/Max_Rosenfelder"
   ],
   "review": {
-    "status": "checked",
+    "status": "approved",
     "flags": [
       "no_photo",
       "no_teams",
@@ -105,8 +105,10 @@
       },
       {
         "type": "event",
-        "text": "Rosenfelder was promoted to SC Freiburg's second team in the Third Division.",
-        "quote": "In the summer of 2021, although still eligible to play for their under-19 side, Rosenfelder was promoted to the club's second team in the Third Division"
+        "text": "Rosenfelder was promoted to the club's second team in the Third Division while still eligible for the under-19 side.",
+        "quote": "In the summer of 2021, although still eligible to play for their under-19 side, Rosenfelder was promoted to the club's second team in the Third Division",
+        "fixed_from": "Rosenfelder was promoted to SC Freiburg's second team in the Third Division.",
+        "fix_reason": "spot check (task 536): quote says 'the club'; teams list is empty"
       },
       {
         "type": "event",
@@ -115,8 +117,10 @@
       },
       {
         "type": "event",
-        "text": "Rosenfelder made his debut for the German U21 national team in a 5–1 win against Israel.",
-        "quote": "In August 2024, Rosenfelder was nominated by Antonio Di Salvo for the U21 national team and made his debut in a 5–1 win against Israel."
+        "text": "Rosenfelder made his debut for the U21 national team in a 5–1 win against Israel.",
+        "quote": "In August 2024, Rosenfelder was nominated by Antonio Di Salvo for the U21 national team and made his debut in a 5–1 win against Israel.",
+        "fixed_from": "Rosenfelder made his debut for the German U21 national team in a 5–1 win against Israel.",
+        "fix_reason": "spot check (task 536): quote does not say 'German'"
       },
       {
         "type": "event",
@@ -131,7 +135,8 @@
       }
     ],
     "drafted_by": "qwen3.6-35b-a3b on agent7",
-    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check",
+    "approved_by": "Opus spot check, task 830"
   },
   "team": "SC Freiburg",
   "squad_number": 37

@@ -2,7 +2,7 @@
   "id": "Q129109",
   "name": "Matthias Ginter",
   "sport": "soccer",
-  "reviewed": false,
+  "reviewed": true,
   "description": "German association football player (born 1994)",
   "birth_date": "1994-01-19",
   "birth_place": "Freiburg im Breisgau",
@@ -149,7 +149,7 @@
       "source_url": "https://en.wikipedia.org/wiki/Matthias_Ginter"
     },
     {
-      "text": "Ginter won the Under-19 DFB-Pokal with SC Freiburg in 2011 and 2012.",
+      "text": "With the under-19 team, Ginter won the Under-19 DFB-Pokal in 2011 and 2012.",
       "source_url": "https://en.wikipedia.org/wiki/Matthias_Ginter"
     },
     {
@@ -181,7 +181,7 @@
     "https://commons.wikimedia.org/wiki/File:Matthias_Ginter_2019.jpg"
   ],
   "review": {
-    "status": "checked",
+    "status": "approved",
     "flags": [
       "record_claim",
       "no_national_spell"
@@ -206,8 +206,10 @@
       },
       {
         "type": "fact",
-        "text": "Ginter won the Under-19 DFB-Pokal with SC Freiburg in 2011 and 2012.",
-        "quote": "With the under-19 team he won the Under-19 DFB-Pokal in 2011 and 2012."
+        "text": "With the under-19 team, Ginter won the Under-19 DFB-Pokal in 2011 and 2012.",
+        "quote": "With the under-19 team he won the Under-19 DFB-Pokal in 2011 and 2012.",
+        "fixed_from": "Ginter won the Under-19 DFB-Pokal with SC Freiburg in 2011 and 2012.",
+        "fix_reason": "spot check (task 536): quote does not name Freiburg; teams list starts in 2012"
       },
       {
         "type": "fact",
@@ -244,7 +246,8 @@
       }
     ],
     "drafted_by": "qwen3.6-35b-a3b on agent7",
-    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check",
+    "approved_by": "Opus spot check, task 830"
   },
   "team": "SC Freiburg",
   "squad_number": 28

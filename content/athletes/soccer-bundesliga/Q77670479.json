@@ -2,7 +2,7 @@
   "id": "Q77670479",
   "name": "Satoshi Tanaka",
   "sport": "soccer",
-  "reviewed": false,
+  "reviewed": true,
   "description": "Japanese association football player",
   "birth_date": "2002-08-13",
   "birth_place": "Nagano",
@@ -56,23 +56,18 @@
     }
   ],
   "awards": [],
-  "facts": [
-    {
-      "text": "Tanaka signed a four-year contract with Schalke 04 on 10 June 2026.",
-      "source_url": "https://en.wikipedia.org/wiki/Satoshi_Tanaka"
-    }
-  ],
+  "facts": [],
   "events": [
     {
       "date": "2022-08-28",
       "kind": "debut",
-      "text": "Tanaka made his league debut for Kortrijk against Standard Liège.",
+      "text": "Tanaka made his league debut against Standard Liège.",
       "source_url": "https://en.wikipedia.org/wiki/Satoshi_Tanaka"
     },
     {
       "date": "2024",
-      "kind": "record",
-      "text": "Tanaka won the AFC U-23 Asian Cup with the Japan U23 squad.",
+      "kind": "milestone",
+      "text": "Tanaka was in the Japan U23 squad that won the 2024 AFC U-23 Asian Cup.",
       "source_url": "https://en.wikipedia.org/wiki/Satoshi_Tanaka"
     },
     {
@@ -91,7 +86,7 @@
     "https://en.wikipedia.org/wiki/Satoshi_Tanaka"
   ],
   "review": {
-    "status": "checked",
+    "status": "approved",
     "flags": [
       "no_photo",
       "no_club_stats",
@@ -122,7 +117,9 @@
       {
         "type": "fact",
         "text": "Tanaka signed a four-year contract with Schalke 04 on 10 June 2026.",
-        "quote": "On 10 June 2026, Tanaka signed a four-year contract with Schalke 04"
+        "quote": "On 10 June 2026, Tanaka signed a four-year contract with Schalke 04",
+        "rejected": true,
+        "reason": "spot check (task 536): repeats event 2"
       },
       {
         "type": "event",
@@ -132,13 +129,17 @@
       },
       {
         "type": "event",
-        "text": "Tanaka made his league debut for Kortrijk against Standard Liège.",
-        "quote": "He made his league debut for the club against Standard Liège on 28 August 2022."
+        "text": "Tanaka made his league debut against Standard Liège.",
+        "quote": "He made his league debut for the club against Standard Liège on 28 August 2022.",
+        "fixed_from": "Tanaka made his league debut for Kortrijk against Standard Liège.",
+        "fix_reason": "spot check (task 536): quote says 'the club'; teams list has no dates"
       },
       {
         "type": "event",
-        "text": "Tanaka won the AFC U-23 Asian Cup with the Japan U23 squad.",
-        "quote": "On 4 April 2024, Tanaka was called up to the Japan U23 squad for the 2024 AFC U-23 Asian Cup. Japan won the competition for the second time in their history."
+        "text": "Tanaka was in the Japan U23 squad that won the 2024 AFC U-23 Asian Cup.",
+        "quote": "On 4 April 2024, Tanaka was called up to the Japan U23 squad for the 2024 AFC U-23 Asian Cup. Japan won the competition for the second time in their history.",
+        "fixed_from": "Tanaka won the AFC U-23 Asian Cup with the Japan U23 squad.",
+        "fix_reason": "spot check (task 536): a title, not a record; quote says he was called up to the squad"
       },
       {
         "type": "event",
@@ -153,7 +154,8 @@
       }
     ],
     "drafted_by": "qwen3.6-35b-a3b on agent07",
-    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check",
+    "approved_by": "Opus spot check, task 830"
   },
   "team": "Schalke 04",
   "squad_number": 13

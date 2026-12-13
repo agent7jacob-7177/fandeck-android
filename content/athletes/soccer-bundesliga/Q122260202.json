@@ -2,7 +2,7 @@
   "id": "Q122260202",
   "name": "Andrija Maksimović",
   "sport": "soccer",
-  "reviewed": false,
+  "reviewed": true,
   "description": "Serbian footballer",
   "birth_date": "2007-06-05",
   "birth_place": "Novi Pazar",
@@ -23,10 +23,6 @@
   "facts": [
     {
       "text": "Andrija Maksimović signed a five-year contract with RB Leipzig on 16 July 2025.",
-      "source_url": "https://en.wikipedia.org/wiki/Andrija_Maksimovi%C4%87"
-    },
-    {
-      "text": "Andrija Maksimović is the son of Serbian footballer Mirko Maksimović.",
       "source_url": "https://en.wikipedia.org/wiki/Andrija_Maksimovi%C4%87"
     }
   ],
@@ -52,7 +48,7 @@
     "https://en.wikipedia.org/wiki/Andrija_Maksimovi%C4%87"
   ],
   "review": {
-    "status": "checked",
+    "status": "approved",
     "flags": [
       "no_photo",
       "no_teams",
@@ -83,7 +79,9 @@
       {
         "type": "fact",
         "text": "Andrija Maksimović is the son of Serbian footballer Mirko Maksimović.",
-        "quote": "Maksimović is the son of Serbian footballer Mirko Maksimović."
+        "quote": "Maksimović is the son of Serbian footballer Mirko Maksimović.",
+        "rejected": true,
+        "reason": "spot check (task 536): family, private life"
       },
       {
         "type": "event",
@@ -115,7 +113,8 @@
       }
     ],
     "drafted_by": "qwen3.6-35b-a3b on agent07",
-    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check",
+    "approved_by": "Opus spot check, task 830"
   },
   "team": "RB Leipzig",
   "squad_number": 30

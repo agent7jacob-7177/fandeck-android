@@ -2,7 +2,7 @@
   "id": "Q19973701",
   "name": "Robert Skov",
   "sport": "soccer",
-  "reviewed": false,
+  "reviewed": true,
   "description": "Danish association football player",
   "birth_date": "1996-05-20",
   "birth_place": "Marbella",
@@ -84,7 +84,7 @@
   "awards": [],
   "facts": [
     {
-      "text": "In the 2018–19 season, Skov scored 29 league goals, breaking the previous Danish Superliga single-season record.",
+      "text": "With 29 goals in the 2018–19 season, Skov broke Ebbe Sand's record for most goals in a single Danish Superliga campaign.",
       "source_url": "https://en.wikipedia.org/wiki/Robert_Skov"
     },
     {
@@ -92,7 +92,7 @@
       "source_url": "https://en.wikipedia.org/wiki/Robert_Skov"
     },
     {
-      "text": "Skov made his senior international debut for Denmark on 10 June 2019 against Georgia.",
+      "text": "Skov made his Denmark debut on 10 June 2019 in a Euro 2020 qualifier against Georgia.",
       "source_url": "https://en.wikipedia.org/wiki/Robert_Skov"
     },
     {
@@ -102,9 +102,9 @@
   ],
   "events": [
     {
-      "date": "2014",
+      "date": "2014-10-19",
       "kind": "milestone",
-      "text": "Skov scored his first league goal for Silkeborg in the 95th minute of a match against FC Midtjylland.",
+      "text": "Skov scored his first league goal in the 95th minute of a 2–1 away defeat to FC Midtjylland.",
       "source_url": "https://en.wikipedia.org/wiki/Robert_Skov"
     },
     {
@@ -136,7 +136,7 @@
     "https://commons.wikimedia.org/wiki/File:Robert_Skov,_Dinamarca_x_%C3%81frica_do_Sul_-_Olimp%C3%ADadas_Rio_2016_(cropped).jpg"
   ],
   "review": {
-    "status": "checked",
+    "status": "approved",
     "flags": [
       "no_club_stats",
       "record_claim",
@@ -152,8 +152,10 @@
       },
       {
         "type": "fact",
-        "text": "In the 2018–19 season, Skov scored 29 league goals, breaking the previous Danish Superliga single-season record.",
-        "quote": "With 29 goals in the 2018–19 season, he broke the record set by Ebbe Sand for most goals scored in a single Danish Superliga campaign."
+        "text": "With 29 goals in the 2018–19 season, Skov broke Ebbe Sand's record for most goals in a single Danish Superliga campaign.",
+        "quote": "With 29 goals in the 2018–19 season, he broke the record set by Ebbe Sand for most goals scored in a single Danish Superliga campaign.",
+        "fixed_from": "In the 2018–19 season, Skov scored 29 league goals, breaking the previous Danish Superliga single-season record.",
+        "fix_reason": "spot check (task 536): quote does not say 'league goals'"
       },
       {
         "type": "fact",
@@ -162,8 +164,10 @@
       },
       {
         "type": "fact",
-        "text": "Skov made his senior international debut for Denmark on 10 June 2019 against Georgia.",
-        "quote": "He made his debut on 10 June 2019 in a Euro 2020 qualifier against Georgia, as a starter."
+        "text": "Skov made his Denmark debut on 10 June 2019 in a Euro 2020 qualifier against Georgia.",
+        "quote": "He made his debut on 10 June 2019 in a Euro 2020 qualifier against Georgia, as a starter.",
+        "fixed_from": "Skov made his senior international debut for Denmark on 10 June 2019 against Georgia.",
+        "fix_reason": "spot check (task 536): quote does not say 'senior international'"
       },
       {
         "type": "fact",
@@ -179,8 +183,10 @@
       },
       {
         "type": "event",
-        "text": "Skov scored his first league goal for Silkeborg in the 95th minute of a match against FC Midtjylland.",
-        "quote": "He scored his first league goal for the club on 19 October 2014 in a 2–1 away defeat to FC Midtjylland. He scored in the 95th minute."
+        "text": "Skov scored his first league goal in the 95th minute of a 2–1 away defeat to FC Midtjylland.",
+        "quote": "He scored his first league goal for the club on 19 October 2014 in a 2–1 away defeat to FC Midtjylland. He scored in the 95th minute.",
+        "fixed_from": "Skov scored his first league goal for Silkeborg in the 95th minute of a match against FC Midtjylland.",
+        "fix_reason": "spot check (task 536): quote says 'the club'; teams list has no club in 2014; quote gives the full date"
       },
       {
         "type": "event",
@@ -199,7 +205,8 @@
       }
     ],
     "drafted_by": "qwen3.6-35b-a3b on agent7",
-    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check",
+    "approved_by": "Opus spot check, task 830"
   },
   "team": "Union Berlin",
   "squad_number": 24

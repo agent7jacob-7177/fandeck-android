@@ -2,7 +2,7 @@
   "id": "Q123409527",
   "name": "Bambasé Conté",
   "sport": "soccer",
-  "reviewed": false,
+  "reviewed": true,
   "description": "German-Guinean footballer",
   "birth_date": "2003-07-07",
   "birth_place": "Saarbrücken",
@@ -23,10 +23,6 @@
   "facts": [
     {
       "text": "He is a product of the youth academies of 1. FC Saarbrücken, 1. FC Kaiserslautern and TSG Hoffenheim.",
-      "source_url": "https://en.wikipedia.org/wiki/Bambas%C3%A9_Cont%C3%A9"
-    },
-    {
-      "text": "Conté is of Guinean and German descent.",
       "source_url": "https://en.wikipedia.org/wiki/Bambas%C3%A9_Cont%C3%A9"
     }
   ],
@@ -52,7 +48,7 @@
     "https://en.wikipedia.org/wiki/Bambas%C3%A9_Cont%C3%A9"
   ],
   "review": {
-    "status": "checked",
+    "status": "approved",
     "flags": [
       "no_photo",
       "no_teams",
@@ -77,7 +73,9 @@
       {
         "type": "fact",
         "text": "Conté is of Guinean and German descent.",
-        "quote": "Conté is of Guinean and German descent."
+        "quote": "Conté is of Guinean and German descent.",
+        "rejected": true,
+        "reason": "spot check (task 536): heritage is private life"
       },
       {
         "type": "event",
@@ -103,7 +101,8 @@
       }
     ],
     "drafted_by": "qwen3.6-35b-a3b on agent07",
-    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check",
+    "approved_by": "Opus spot check, task 830"
   },
   "team": "TSG Hoffenheim",
   "squad_number": 20

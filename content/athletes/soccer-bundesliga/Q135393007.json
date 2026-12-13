@@ -2,7 +2,7 @@
   "id": "Q135393007",
   "name": "Salim Musah",
   "sport": "soccer",
-  "reviewed": false,
+  "reviewed": true,
   "description": "German association football player",
   "birth_date": "2006-02-22",
   "birth_place": "Oldenburg",
@@ -21,7 +21,7 @@
   "awards": [],
   "facts": [
     {
-      "text": "Salim Musah joined the youth academy of VfL Oldenburg before joining Werder Bremen's youth academy.",
+      "text": "As a youth player, Musah joined the academy of VfL Oldenburg.",
       "source_url": "https://en.wikipedia.org/wiki/Salim_Musah"
     }
   ],
@@ -35,7 +35,7 @@
     {
       "date": "2026",
       "kind": "other",
-      "text": "Salim Musah was promoted to the senior team of Werder Bremen.",
+      "text": "Musah was promoted to the club's senior team.",
       "source_url": "https://en.wikipedia.org/wiki/Salim_Musah"
     },
     {
@@ -53,7 +53,7 @@
     "https://en.wikipedia.org/wiki/Salim_Musah"
   ],
   "review": {
-    "status": "checked",
+    "status": "approved",
     "flags": [
       "no_photo",
       "no_teams",
@@ -78,8 +78,10 @@
       },
       {
         "type": "fact",
-        "text": "Salim Musah joined the youth academy of VfL Oldenburg before joining Werder Bremen's youth academy.",
-        "quote": "As a youth player, Musah joined the youth academy of VfL Oldenburg. Following his stint there, he joined the youth academy of Bundesliga side Werder Bremen"
+        "text": "As a youth player, Musah joined the academy of VfL Oldenburg.",
+        "quote": "As a youth player, Musah joined the youth academy of VfL Oldenburg. Following his stint there, he joined the youth academy of Bundesliga side Werder Bremen",
+        "fixed_from": "Salim Musah joined the youth academy of VfL Oldenburg before joining Werder Bremen's youth academy.",
+        "fix_reason": "spot check (task 536): the Werder Bremen move repeats event 0"
       },
       {
         "type": "event",
@@ -88,8 +90,10 @@
       },
       {
         "type": "event",
-        "text": "Salim Musah was promoted to the senior team of Werder Bremen.",
-        "quote": "was promoted to the club's senior team in 2026"
+        "text": "Musah was promoted to the club's senior team.",
+        "quote": "was promoted to the club's senior team in 2026",
+        "fixed_from": "Salim Musah was promoted to the senior team of Werder Bremen.",
+        "fix_reason": "spot check (task 536): quote says 'the club'; teams list is empty"
       },
       {
         "type": "event",
@@ -98,7 +102,8 @@
       }
     ],
     "drafted_by": "qwen3.6-35b-a3b on agent7",
-    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check",
+    "approved_by": "Opus spot check, task 830"
   },
   "team": "Werder Bremen",
   "squad_number": 29

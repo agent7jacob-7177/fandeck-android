@@ -2,7 +2,7 @@
   "id": "Q14776663",
   "name": "Luca Pascal Schnellbacher",
   "sport": "soccer",
-  "reviewed": false,
+  "reviewed": true,
   "description": "German footballer",
   "birth_date": "1994-05-06",
   "birth_place": "Höchst im Odenwald",
@@ -47,7 +47,7 @@
     "https://en.wikipedia.org/wiki/Luca_Schnellbacher"
   ],
   "review": {
-    "status": "checked",
+    "status": "approved",
     "flags": [
       "no_photo",
       "no_club_stats",
@@ -91,7 +91,8 @@
       }
     ],
     "drafted_by": "qwen3.6-35b-a3b on agent7",
-    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check",
+    "approved_by": "Opus spot check, task 830"
   },
   "team": "SV Elversberg",
   "squad_number": 24

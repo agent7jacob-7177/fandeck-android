@@ -2,7 +2,7 @@
   "id": "Q137111456",
   "name": "Kacper Potulski",
   "sport": "soccer",
-  "reviewed": false,
+  "reviewed": true,
   "description": "Polish association football player (born 2007)",
   "birth_date": "2007-10-19",
   "birth_place": "Gdańsk",
@@ -28,19 +28,9 @@
     {
       "text": "He joined the youth setup of Mainz 05 ahead of the 2023–24 season at the age of fifteen.",
       "source_url": "https://en.wikipedia.org/wiki/Kacper_Potulski"
-    },
-    {
-      "text": "Potulski became the fourth youngest goalscorer for Poland at the age of 18 years and 227 days.",
-      "source_url": "https://en.wikipedia.org/wiki/Kacper_Potulski"
     }
   ],
   "events": [
-    {
-      "date": "2021",
-      "kind": "other",
-      "text": "Potulski moved to the youth academy of Legia Warsaw.",
-      "source_url": "https://en.wikipedia.org/wiki/Kacper_Potulski"
-    },
     {
       "date": "2024-05",
       "kind": "other",
@@ -56,7 +46,7 @@
     "https://en.wikipedia.org/wiki/Kacper_Potulski"
   ],
   "review": {
-    "status": "checked",
+    "status": "approved",
     "flags": [
       "no_photo",
       "no_teams",
@@ -86,12 +76,16 @@
       {
         "type": "fact",
         "text": "Potulski became the fourth youngest goalscorer for Poland at the age of 18 years and 227 days.",
-        "quote": "At the age of 18 years and 227 days, he became the fourth youngest goalscorer for Poland."
+        "quote": "At the age of 18 years and 227 days, he became the fourth youngest goalscorer for Poland.",
+        "rejected": true,
+        "reason": "spot check (task 536): ranking with no date in the quote"
       },
       {
         "type": "event",
         "text": "Potulski moved to the youth academy of Legia Warsaw.",
-        "quote": "In 2021, he moved to the youth academy of Polish side Legia Warsaw."
+        "quote": "In 2021, he moved to the youth academy of Polish side Legia Warsaw.",
+        "rejected": true,
+        "reason": "spot check (task 536): repeated by fact 0"
       },
       {
         "type": "event",
@@ -120,7 +114,8 @@
       }
     ],
     "drafted_by": "qwen3.6-35b-a3b on agent07",
-    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check",
+    "approved_by": "Opus spot check, task 830"
   },
   "team": "Mainz 05",
   "squad_number": 48

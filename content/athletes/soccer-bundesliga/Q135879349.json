@@ -2,7 +2,7 @@
   "id": "Q135879349",
   "name": "Wael Mohya",
   "sport": "soccer",
-  "reviewed": false,
+  "reviewed": true,
   "description": "German association football player",
   "birth_date": "2008-12-31",
   "birth_place": "Mettmann",
@@ -31,9 +31,9 @@
   ],
   "events": [
     {
-      "date": "2026-11-13",
+      "date": "2026-11",
       "kind": "other",
-      "text": "Mohya was called up to the Germany national team for a match against Serbia.",
+      "text": "Mohya was called up to the Germany national team for the November 2026 Nations League matches against Serbia and the Netherlands.",
       "source_url": "https://en.wikipedia.org/wiki/Wael_Mohya"
     }
   ],
@@ -46,7 +46,7 @@
     "https://en.wikipedia.org/wiki/Wael_Mohya"
   ],
   "review": {
-    "status": "checked",
+    "status": "approved",
     "flags": [
       "no_photo",
       "no_teams",
@@ -107,12 +107,15 @@
       },
       {
         "type": "event",
-        "text": "Mohya was called up to the Germany national team for a match against Serbia.",
-        "quote": "He was one of the players who were called up with the Germany national team by head coach Jürgen Klopp for the 2026–27 UEFA Nations League matches against Serbia and the Netherlands on 13 and 16 November 2026, respectively."
+        "text": "Mohya was called up to the Germany national team for the November 2026 Nations League matches against Serbia and the Netherlands.",
+        "quote": "He was one of the players who were called up with the Germany national team by head coach Jürgen Klopp for the 2026–27 UEFA Nations League matches against Serbia and the Netherlands on 13 and 16 November 2026, respectively.",
+        "fixed_from": "Mohya was called up to the Germany national team for a match against Serbia.",
+        "fix_reason": "spot check (task 536): 13 November is the match date, not the call-up date"
       }
     ],
     "drafted_by": "qwen3.6-35b-a3b on agent07",
-    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check",
+    "approved_by": "Opus spot check, task 830"
   },
   "team": "Borussia Mönchengladbach",
   "squad_number": 36

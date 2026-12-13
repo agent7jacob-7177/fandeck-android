@@ -2,7 +2,7 @@
   "id": "Q118611120",
   "name": "Tidiam Gomis",
   "sport": "soccer",
-  "reviewed": false,
+  "reviewed": true,
   "description": "French footballer",
   "birth_date": "2006-08-08",
   "birth_place": "Meulan-en-Yvelines",
@@ -26,10 +26,6 @@
       "source_url": "https://en.wikipedia.org/wiki/Tidiam_Gomis"
     },
     {
-      "text": "Gomis is a France youth international with Senegalese descent.",
-      "source_url": "https://en.wikipedia.org/wiki/Tidiam_Gomis"
-    },
-    {
       "text": "Gomis signed a four-and-a-half-year contract with RB Leipzig in February 2025.",
       "source_url": "https://en.wikipedia.org/wiki/Tidiam_Gomis"
     }
@@ -50,7 +46,7 @@
     "https://en.wikipedia.org/wiki/Tidiam_Gomis"
   ],
   "review": {
-    "status": "checked",
+    "status": "approved",
     "flags": [
       "no_photo",
       "no_teams",
@@ -75,7 +71,9 @@
       {
         "type": "fact",
         "text": "Gomis is a France youth international with Senegalese descent.",
-        "quote": "Born in France with Senegalese descent, Gomis is a France youth international."
+        "quote": "Born in France with Senegalese descent, Gomis is a France youth international.",
+        "rejected": true,
+        "reason": "spot check (task 536): heritage is private life; 'is a youth international' is present tense"
       },
       {
         "type": "fact",
@@ -103,7 +101,8 @@
       }
     ],
     "drafted_by": "qwen3.6-35b-a3b on agent07",
-    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check",
+    "approved_by": "Opus spot check, task 830"
   },
   "team": "RB Leipzig",
   "squad_number": 27

@@ -2,7 +2,7 @@
   "id": "Q41779982",
   "name": "Ludovit Reis",
   "sport": "soccer",
-  "reviewed": false,
+  "reviewed": true,
   "description": "Slovak-Dutch professional footballer",
   "birth_date": "2000-06-01",
   "birth_place": "Haarlem",
@@ -75,11 +75,7 @@
   "awards": [],
   "facts": [
     {
-      "text": "Reis became the first player born in the 2000s to score in the Dutch first division.",
-      "source_url": "https://en.wikipedia.org/wiki/Ludovit_Reis"
-    },
-    {
-      "text": "Reis made his senior international debut for Slovakia on 13 November 2026.",
+      "text": "Reis made his debut for Slovakia against the Faroe Islands on 13 November 2026.",
       "source_url": "https://en.wikipedia.org/wiki/Ludovit_Reis"
     }
   ],
@@ -88,12 +84,6 @@
       "date": "2017-10-29",
       "kind": "milestone",
       "text": "Reis scored his first first-team goal in the Eredivisie against Sparta Rotterdam.",
-      "source_url": "https://en.wikipedia.org/wiki/Ludovit_Reis"
-    },
-    {
-      "date": "2017-11-19",
-      "kind": "record",
-      "text": "Reis became the youngest player ever in the Eredivisie to be sent off after receiving his second yellow card against Vitesse.",
       "source_url": "https://en.wikipedia.org/wiki/Ludovit_Reis"
     },
     {
@@ -118,7 +108,7 @@
     "https://commons.wikimedia.org/wiki/File:2025-03-05_Ludovit_Reis_HSV_pic2.jpg"
   ],
   "review": {
-    "status": "checked",
+    "status": "approved",
     "flags": [
       "no_club_stats",
       "fewer_than_3_facts",
@@ -137,7 +127,9 @@
       {
         "type": "fact",
         "text": "Reis became the first player born in the 2000s to score in the Dutch first division.",
-        "quote": "Thereby he became the first player to be born in the 2000s to score in the first division of Dutch football."
+        "quote": "Thereby he became the first player to be born in the 2000s to score in the first division of Dutch football.",
+        "rejected": true,
+        "reason": "spot check (task 536): record with no date in the quote"
       },
       {
         "type": "fact",
@@ -147,8 +139,10 @@
       },
       {
         "type": "fact",
-        "text": "Reis made his senior international debut for Slovakia on 13 November 2026.",
-        "quote": "He was called up for the matches against the Faroe Islands and Kazachstan in the UEFA Nations League, and made his debut for Slovakia against the Faroe Islands on 13 November 2026."
+        "text": "Reis made his debut for Slovakia against the Faroe Islands on 13 November 2026.",
+        "quote": "He was called up for the matches against the Faroe Islands and Kazachstan in the UEFA Nations League, and made his debut for Slovakia against the Faroe Islands on 13 November 2026.",
+        "fixed_from": "Reis made his senior international debut for Slovakia on 13 November 2026.",
+        "fix_reason": "spot check (task 536): quote does not say 'senior international'"
       },
       {
         "type": "event",
@@ -164,7 +158,9 @@
       {
         "type": "event",
         "text": "Reis became the youngest player ever in the Eredivisie to be sent off after receiving his second yellow card against Vitesse.",
-        "quote": "On 19 November 2017, he received his second yellow card in a match against Vitesse, becoming the youngest player ever in the Eredivisie to be sent off."
+        "quote": "On 19 November 2017, he received his second yellow card in a match against Vitesse, becoming the youngest player ever in the Eredivisie to be sent off.",
+        "rejected": true,
+        "reason": "spot check (task 536): sending-off is a disciplinary incident"
       },
       {
         "type": "event",
@@ -178,7 +174,8 @@
       }
     ],
     "drafted_by": "qwen3.6-35b-a3b on agent7",
-    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check",
+    "approved_by": "Opus spot check, task 830"
   },
   "team": "Werder Bremen",
   "squad_number": 15

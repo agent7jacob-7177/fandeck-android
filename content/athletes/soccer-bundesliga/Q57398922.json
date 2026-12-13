@@ -2,7 +2,7 @@
   "id": "Q57398922",
   "name": "Moritz Nicolas",
   "sport": "soccer",
-  "reviewed": false,
+  "reviewed": true,
   "description": "German association football player",
   "birth_date": "1997-10-21",
   "birth_place": "Gladbeck",
@@ -49,19 +49,19 @@
     {
       "date": "2020-06-20",
       "kind": "debut",
-      "text": "Nicolas made his professional debut for Union Berlin in the Bundesliga.",
+      "text": "Nicolas made his professional debut for Union in the Bundesliga.",
       "source_url": "https://en.wikipedia.org/wiki/Moritz_Nicolas"
     },
     {
       "date": "2023-09-02",
       "kind": "debut",
-      "text": "Nicolas made his Bundesliga debut for Borussia Mönchengladbach against Bayern Munich.",
+      "text": "Nicolas made his Bundesliga debut, starting against Bayern Munich.",
       "source_url": "https://en.wikipedia.org/wiki/Moritz_Nicolas"
     },
     {
       "date": "2024-11",
       "kind": "milestone",
-      "text": "Head coach Gerardo Seoane named Moritz Nicolas the first-choice goalkeeper for Borussia Mönchengladbach.",
+      "text": "Head coach Gerardo Seoane named Nicolas the club's first-choice goalkeeper.",
       "source_url": "https://en.wikipedia.org/wiki/Moritz_Nicolas"
     }
   ],
@@ -73,7 +73,7 @@
     "https://en.wikipedia.org/wiki/Moritz_Nicolas"
   ],
   "review": {
-    "status": "checked",
+    "status": "approved",
     "flags": [
       "no_photo",
       "no_club_stats",
@@ -112,8 +112,10 @@
       },
       {
         "type": "event",
-        "text": "Nicolas made his professional debut for Union Berlin in the Bundesliga.",
-        "quote": "He made his professional debut for Union in the Bundesliga on 20 June 2020"
+        "text": "Nicolas made his professional debut for Union in the Bundesliga.",
+        "quote": "He made his professional debut for Union in the Bundesliga on 20 June 2020",
+        "fixed_from": "Nicolas made his professional debut for Union Berlin in the Bundesliga.",
+        "fix_reason": "spot check (task 536): quote says 'Union', not 'Union Berlin'"
       },
       {
         "type": "event",
@@ -123,17 +125,22 @@
       },
       {
         "type": "event",
-        "text": "Nicolas made his Bundesliga debut for Borussia Mönchengladbach against Bayern Munich.",
-        "quote": "was named in the starting lineup against Bayern Munich on 2 September 2023, making his Bundesliga debut."
+        "text": "Nicolas made his Bundesliga debut, starting against Bayern Munich.",
+        "quote": "was named in the starting lineup against Bayern Munich on 2 September 2023, making his Bundesliga debut.",
+        "fixed_from": "Nicolas made his Bundesliga debut for Borussia Mönchengladbach against Bayern Munich.",
+        "fix_reason": "spot check (task 536): quote does not name the club; teams list cannot pin it"
       },
       {
         "type": "event",
-        "text": "Head coach Gerardo Seoane named Moritz Nicolas the first-choice goalkeeper for Borussia Mönchengladbach.",
-        "quote": "head coach Gerardo Seoane named him the club's first-choice goalkeeper in November 2024."
+        "text": "Head coach Gerardo Seoane named Nicolas the club's first-choice goalkeeper.",
+        "quote": "head coach Gerardo Seoane named him the club's first-choice goalkeeper in November 2024.",
+        "fixed_from": "Head coach Gerardo Seoane named Moritz Nicolas the first-choice goalkeeper for Borussia Mönchengladbach.",
+        "fix_reason": "spot check (task 536): quote says 'the club'; teams list has no dates"
       }
     ],
     "drafted_by": "qwen3.6-35b-a3b on agent07",
-    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check",
+    "approved_by": "Opus spot check, task 830"
   },
   "team": "Borussia Mönchengladbach",
   "squad_number": 1

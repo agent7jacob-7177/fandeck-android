@@ -2,7 +2,7 @@
   "id": "Q60340",
   "name": "Sven Ulreich",
   "sport": "soccer",
-  "reviewed": false,
+  "reviewed": true,
   "description": "German association football player (born 1988)",
   "birth_date": "1988-08-03",
   "birth_place": "Schorndorf",
@@ -139,8 +139,8 @@
     },
     {
       "date": "2018-04-07",
-      "kind": "record",
-      "text": "Bayern Munich's record sixth successive German Bundesliga title was confirmed by a 1–4 win away at FC Augsburg.",
+      "kind": "milestone",
+      "text": "Ulreich helped Bayern Munich to a record sixth successive German Bundesliga title, confirmed in a 1–4 win away at FC Augsburg.",
       "source_url": "https://en.wikipedia.org/wiki/Sven_Ulreich"
     },
     {
@@ -152,7 +152,7 @@
     {
       "date": "2026-03-14",
       "kind": "other",
-      "text": "Ulreich made his first appearance for Bayern Munich in 539 days during a 1–1 away draw against Bayer Leverkusen.",
+      "text": "Ulreich made his first appearance in 539 days during a 1–1 away draw against Bayer Leverkusen.",
       "source_url": "https://en.wikipedia.org/wiki/Sven_Ulreich"
     }
   ],
@@ -167,7 +167,7 @@
     "https://commons.wikimedia.org/wiki/File:2022_Sven_Ulreich_(cropped).jpg"
   ],
   "review": {
-    "status": "checked",
+    "status": "approved",
     "flags": [
       "fewer_than_3_facts",
       "record_claim",
@@ -204,8 +204,10 @@
       },
       {
         "type": "event",
-        "text": "Bayern Munich's record sixth successive German Bundesliga title was confirmed by a 1–4 win away at FC Augsburg.",
-        "quote": "Bayern Munich to a record sixth successive German Bundesliga title, which was confirmed in a 1–4 win away at FC Augsburg on 7 April 2018."
+        "text": "Ulreich helped Bayern Munich to a record sixth successive German Bundesliga title, confirmed in a 1–4 win away at FC Augsburg.",
+        "quote": "Bayern Munich to a record sixth successive German Bundesliga title, which was confirmed in a 1–4 win away at FC Augsburg on 7 April 2018.",
+        "fixed_from": "Bayern Munich's record sixth successive German Bundesliga title was confirmed by a 1–4 win away at FC Augsburg.",
+        "fix_reason": "spot check (task 536): was about the club, not the player; a title is a milestone"
       },
       {
         "type": "event",
@@ -221,12 +223,15 @@
       },
       {
         "type": "event",
-        "text": "Ulreich made his first appearance for Bayern Munich in 539 days during a 1–1 away draw against Bayer Leverkusen.",
-        "quote": "On 14 March 2026, he made his first appearance for the club in 539 days during a 1–1 away draw against Bayer Leverkusen."
+        "text": "Ulreich made his first appearance in 539 days during a 1–1 away draw against Bayer Leverkusen.",
+        "quote": "On 14 March 2026, he made his first appearance for the club in 539 days during a 1–1 away draw against Bayer Leverkusen.",
+        "fixed_from": "Ulreich made his first appearance for Bayern Munich in 539 days during a 1–1 away draw against Bayer Leverkusen.",
+        "fix_reason": "spot check (task 536): quote says 'the club'; teams list has no club in 2026"
       }
     ],
     "drafted_by": "qwen3.6-35b-a3b on agent07",
-    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check",
+    "approved_by": "Opus spot check, task 830"
   },
   "team": "Bayern Munich",
   "squad_number": 26

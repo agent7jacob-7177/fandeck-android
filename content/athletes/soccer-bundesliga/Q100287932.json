@@ -2,7 +2,7 @@
   "id": "Q100287932",
   "name": "Imad Rondić",
   "sport": "soccer",
-  "reviewed": false,
+  "reviewed": true,
   "description": "Bosnian association football player",
   "birth_date": "1999-02-16",
   "birth_place": "Sarajevo",
@@ -35,12 +35,7 @@
     }
   ],
   "awards": [],
-  "facts": [
-    {
-      "text": "Rondić is left-footed and can play as a forward or winger.",
-      "source_url": "https://en.wikipedia.org/wiki/Imad_Rondi%C4%87"
-    }
-  ],
+  "facts": [],
   "events": [],
   "links": {
     "wikipedia": "https://en.wikipedia.org/wiki/Imad_Rondi%C4%87"
@@ -50,7 +45,7 @@
     "https://en.wikipedia.org/wiki/Imad_Rondi%C4%87"
   ],
   "review": {
-    "status": "checked",
+    "status": "approved",
     "flags": [
       "no_photo",
       "no_club_stats",
@@ -75,7 +70,9 @@
       {
         "type": "fact",
         "text": "Rondić is left-footed and can play as a forward or winger.",
-        "quote": "Rondić can play as a forward or winger and is left-footed."
+        "quote": "Rondić can play as a forward or winger and is left-footed.",
+        "rejected": true,
+        "reason": "spot check (task 536): present-tense role claim ('can play as')"
       },
       {
         "type": "fact",
@@ -115,7 +112,8 @@
       }
     ],
     "drafted_by": "qwen3.6-35b-a3b on agent07",
-    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check",
+    "approved_by": "Opus spot check, task 830"
   },
   "team": "1. FC Köln",
   "squad_number": 15

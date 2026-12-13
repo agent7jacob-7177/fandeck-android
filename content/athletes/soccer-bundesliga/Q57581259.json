@@ -2,7 +2,7 @@
   "id": "Q57581259",
   "name": "Finn Dahmen",
   "sport": "soccer",
-  "reviewed": false,
+  "reviewed": true,
   "description": "German association football player",
   "birth_date": "1998-03-27",
   "birth_place": "Wiesbaden",
@@ -56,7 +56,7 @@
     {
       "date": "2025-05-02",
       "kind": "other",
-      "text": "Dahmen's contract with FC Augsburg was extended until 30 June 2027 after his 50th league appearance.",
+      "text": "After his 50th league appearance for the club, Dahmen's contract was extended until 30 June 2027 under a clause in his contract.",
       "source_url": "https://en.wikipedia.org/wiki/Finn_Dahmen"
     }
   ],
@@ -68,7 +68,7 @@
     "https://en.wikipedia.org/wiki/Finn_Dahmen"
   ],
   "review": {
-    "status": "checked",
+    "status": "approved",
     "flags": [
       "no_photo",
       "no_teams",
@@ -121,12 +121,15 @@
       },
       {
         "type": "event",
-        "text": "Dahmen's contract with FC Augsburg was extended until 30 June 2027 after his 50th league appearance.",
-        "quote": "On 2 May 2025, after making his 50th league appearance for the club, Dahmen's contract was extended until 30 June 2027 due to a clause in his contract."
+        "text": "After his 50th league appearance for the club, Dahmen's contract was extended until 30 June 2027 under a clause in his contract.",
+        "quote": "On 2 May 2025, after making his 50th league appearance for the club, Dahmen's contract was extended until 30 June 2027 due to a clause in his contract.",
+        "fixed_from": "Dahmen's contract with FC Augsburg was extended until 30 June 2027 after his 50th league appearance.",
+        "fix_reason": "spot check (task 536): quote says 'the club'; teams list is empty"
       }
     ],
     "drafted_by": "qwen3.6-35b-a3b on agent7",
-    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check",
+    "approved_by": "Opus spot check, task 830"
   },
   "team": "FC Augsburg",
   "squad_number": 1

@@ -29,7 +29,7 @@
   "awards": [],
   "facts": [
     {
-      "text": "Moore made his first team debut for Tottenham Hotspur on 14 May 2024.",
+      "text": "Moore made his first team debut on 14 May 2024 in a 2–0 home defeat against Manchester City.",
       "source_url": "https://en.wikipedia.org/wiki/Mikey_Moore"
     },
     {
@@ -70,8 +70,10 @@
       },
       {
         "type": "fact",
-        "text": "Moore made his first team debut for Tottenham Hotspur on 14 May 2024.",
-        "quote": "On 14 May 2024, Moore made his first team debut in a 2–0 home defeat against Manchester City"
+        "text": "Moore made his first team debut on 14 May 2024 in a 2–0 home defeat against Manchester City.",
+        "quote": "On 14 May 2024, Moore made his first team debut in a 2–0 home defeat against Manchester City",
+        "fixed_from": "Moore made his first team debut for Tottenham Hotspur on 14 May 2024.",
+        "fix_reason": "spot check (task 536): quote does not name Tottenham; teams list is empty"
       },
       {
         "type": "fact",
@@ -125,7 +127,8 @@
       }
     ],
     "drafted_by": "qwen3.6-35b-a3b on agent07",
-    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check",
+    "spot_check_hold": "birth_date is 2018-12-09, which cannot be right for a player who made his first-team debut in May 2024 (flagged birth_date_odd). Needs the Wikidata birth date re-fetched or hand-corrected."
   },
   "team": "1. FC Köln",
   "squad_number": 47

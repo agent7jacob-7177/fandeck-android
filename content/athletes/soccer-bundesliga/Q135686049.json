@@ -2,7 +2,7 @@
   "id": "Q135686049",
   "name": "Kennet Eichhorn",
   "sport": "soccer",
-  "reviewed": false,
+  "reviewed": true,
   "description": "German footballer",
   "birth_date": "2009-07-27",
   "birth_place": "Bernau bei Berlin",
@@ -83,7 +83,7 @@
     "https://en.wikipedia.org/wiki/Kennet_Eichhorn"
   ],
   "review": {
-    "status": "checked",
+    "status": "approved",
     "flags": [
       "no_photo",
       "fewer_than_3_facts",
@@ -140,7 +140,8 @@
       }
     ],
     "drafted_by": "qwen3.6-35b-a3b on agent07",
-    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check",
+    "approved_by": "Opus spot check, task 830"
   },
   "team": "Bayer Leverkusen",
   "squad_number": 18

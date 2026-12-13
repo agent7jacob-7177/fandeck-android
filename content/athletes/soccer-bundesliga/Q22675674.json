@@ -2,7 +2,7 @@
   "id": "Q22675674",
   "name": "Bernardo Fernandes da Silva Junior",
   "sport": "soccer",
-  "reviewed": false,
+  "reviewed": true,
   "description": "Brazilian footballer",
   "birth_date": "1995-05-14",
   "birth_place": "São Paulo",
@@ -78,11 +78,7 @@
   "awards": [],
   "facts": [
     {
-      "text": "He is the son of former Brazil international footballer Bernardo Fernandes da Silva.",
-      "source_url": "https://en.wikipedia.org/wiki/Bernardo_(footballer,_born_1995)"
-    },
-    {
-      "text": "Bernardo finished the 2023–24 season at VfL Bochum as the player with the most duels won in the Bundesliga.",
+      "text": "Bernardo finished his first season at Bochum, 2023–24, as the player with the most duels won in the league, with 504.",
       "source_url": "https://en.wikipedia.org/wiki/Bernardo_(footballer,_born_1995)"
     }
   ],
@@ -109,7 +105,7 @@
     "https://commons.wikimedia.org/wiki/File:Testspiel_FC_Red_Bull_Salzburg_gegen_FK_Mlada_Boleslav_18.JPG"
   ],
   "review": {
-    "status": "checked",
+    "status": "approved",
     "flags": [
       "fewer_than_3_facts",
       "record_claim",
@@ -128,12 +124,16 @@
       {
         "type": "fact",
         "text": "He is the son of former Brazil international footballer Bernardo Fernandes da Silva.",
-        "quote": "Bernardo is the son of former Brazil international footballer Bernardo Fernandes da Silva."
+        "quote": "Bernardo is the son of former Brazil international footballer Bernardo Fernandes da Silva.",
+        "rejected": true,
+        "reason": "spot check (task 536): family, private life"
       },
       {
         "type": "fact",
-        "text": "Bernardo finished the 2023–24 season at VfL Bochum as the player with the most duels won in the Bundesliga.",
-        "quote": "He finished his first season at Bochum in 2023–24 as the player with most duels won in the league in 504 occasions."
+        "text": "Bernardo finished his first season at Bochum, 2023–24, as the player with the most duels won in the league, with 504.",
+        "quote": "He finished his first season at Bochum in 2023–24 as the player with most duels won in the league in 504 occasions.",
+        "fixed_from": "Bernardo finished the 2023–24 season at VfL Bochum as the player with the most duels won in the Bundesliga.",
+        "fix_reason": "spot check (task 536): quote does not say 'Bundesliga' or 'VfL'"
       },
       {
         "type": "fact",
@@ -180,7 +180,8 @@
       }
     ],
     "drafted_by": "qwen3.6-35b-a3b on agent07",
-    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check",
+    "approved_by": "Opus spot check, task 830"
   },
   "team": "TSG Hoffenheim",
   "squad_number": 13

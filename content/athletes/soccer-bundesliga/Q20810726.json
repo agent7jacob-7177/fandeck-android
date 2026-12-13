@@ -2,7 +2,7 @@
   "id": "Q20810726",
   "name": "Patson Daka",
   "sport": "soccer",
-  "reviewed": false,
+  "reviewed": true,
   "description": "Zambian association football player",
   "birth_date": "1998-10-09",
   "birth_place": "Kafue",
@@ -99,7 +99,7 @@
       "source_url": "https://en.wikipedia.org/wiki/Patson_Daka"
     },
     {
-      "text": "Daka became the first Zambian player to score in the UEFA Champions League group stage.",
+      "text": "Daka scored against Genk in the 2019–20 UEFA Champions League, becoming the first Zambian player to score in the competition's group stage.",
       "source_url": "https://en.wikipedia.org/wiki/Patson_Daka"
     },
     {
@@ -133,7 +133,7 @@
     "https://commons.wikimedia.org/wiki/File:FC_RB_Salzburg_versus_CSKA_Sofia_(Testspiel_3._Juli_2019)_18.jpg"
   ],
   "review": {
-    "status": "checked",
+    "status": "approved",
     "flags": [
       "record_claim",
       "club_not_in_teams",
@@ -159,8 +159,10 @@
       },
       {
         "type": "fact",
-        "text": "Daka became the first Zambian player to score in the UEFA Champions League group stage.",
-        "quote": "On 27 November, Daka scored against Genk in the 2019–20 UEFA Champions League, becoming the first Zambian player to score in the competition's group stage."
+        "text": "Daka scored against Genk in the 2019–20 UEFA Champions League, becoming the first Zambian player to score in the competition's group stage.",
+        "quote": "On 27 November, Daka scored against Genk in the 2019–20 UEFA Champions League, becoming the first Zambian player to score in the competition's group stage.",
+        "fixed_from": "Daka became the first Zambian player to score in the UEFA Champions League group stage.",
+        "fix_reason": "spot check (task 536): dated from the quote"
       },
       {
         "type": "fact",
@@ -199,7 +201,8 @@
       }
     ],
     "drafted_by": "qwen3.6-35b-a3b on agent7",
-    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check",
+    "approved_by": "Opus spot check, task 830"
   },
   "team": "Hamburger SV",
   "squad_number": 27

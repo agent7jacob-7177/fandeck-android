@@ -2,7 +2,7 @@
   "id": "Q137970998",
   "name": "Kenny Quetant",
   "sport": "soccer",
-  "reviewed": false,
+  "reviewed": true,
   "description": "French association football player",
   "birth_date": "2006-07-17",
   "birth_place": "Paris",
@@ -26,7 +26,7 @@
       "source_url": "https://en.wikipedia.org/wiki/Kenny_Quetant"
     },
     {
-      "text": "He became Le Havre's fourth-youngest Ligue 1 goalscorer in the 21st century.",
+      "text": "On 4 January 2026, Quetant scored his first professional goal in a 2–1 win over Angers, becoming Le Havre's fourth-youngest Ligue 1 goalscorer in the 21st century.",
       "source_url": "https://en.wikipedia.org/wiki/Kenny_Quetant"
     }
   ],
@@ -38,9 +38,9 @@
       "source_url": "https://en.wikipedia.org/wiki/Kenny_Quetant"
     },
     {
-      "date": "2026",
+      "date": "2026-05",
       "kind": "other",
-      "text": "Werder Bremen announced that Quetant would join the club for the upcoming 2026–27 season.",
+      "text": "Werder Bremen announced that Quetant would join the club for the 2026–27 season.",
       "source_url": "https://en.wikipedia.org/wiki/Kenny_Quetant"
     },
     {
@@ -58,7 +58,7 @@
     "https://en.wikipedia.org/wiki/Kenny_Quetant"
   ],
   "review": {
-    "status": "checked",
+    "status": "approved",
     "flags": [
       "no_photo",
       "no_teams",
@@ -82,8 +82,10 @@
       },
       {
         "type": "fact",
-        "text": "He became Le Havre's fourth-youngest Ligue 1 goalscorer in the 21st century.",
-        "quote": "On 4 January 2026, he scored his first professional goal in a 2–1 win over Angers, becoming Le Havre's fourth-youngest Ligue 1 goalscorer in the 21st century."
+        "text": "On 4 January 2026, Quetant scored his first professional goal in a 2–1 win over Angers, becoming Le Havre's fourth-youngest Ligue 1 goalscorer in the 21st century.",
+        "quote": "On 4 January 2026, he scored his first professional goal in a 2–1 win over Angers, becoming Le Havre's fourth-youngest Ligue 1 goalscorer in the 21st century.",
+        "fixed_from": "He became Le Havre's fourth-youngest Ligue 1 goalscorer in the 21st century.",
+        "fix_reason": "spot check (task 536): dated from the quote"
       },
       {
         "type": "fact",
@@ -112,8 +114,10 @@
       },
       {
         "type": "event",
-        "text": "Werder Bremen announced that Quetant would join the club for the upcoming 2026–27 season.",
-        "quote": "In May 2026, Bundesliga club Werder Bremen announced that Quetant would join the club for the upcoming 2026–27 season."
+        "text": "Werder Bremen announced that Quetant would join the club for the 2026–27 season.",
+        "quote": "In May 2026, Bundesliga club Werder Bremen announced that Quetant would join the club for the upcoming 2026–27 season.",
+        "fixed_from": "Werder Bremen announced that Quetant would join the club for the upcoming 2026–27 season.",
+        "fix_reason": "spot check (task 536): quote gives May 2026"
       },
       {
         "type": "event",
@@ -122,7 +126,8 @@
       }
     ],
     "drafted_by": "qwen3.6-35b-a3b on agent7",
-    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check",
+    "approved_by": "Opus spot check, task 830"
   },
   "team": "Werder Bremen",
   "squad_number": 19
