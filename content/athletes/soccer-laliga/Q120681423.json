@@ -109,7 +109,14 @@
   ],
   "awards": [],
   "facts": [],
-  "events": [],
+  "events": [
+    {
+      "date": "2023-06-28",
+      "kind": "debut",
+      "text": "Gabriel Moscardo made his first team debut for Corinthians in a Copa Libertadores match.",
+      "source_url": "https://en.wikipedia.org/wiki/Gabriel_Moscardo"
+    }
+  ],
   "links": {
     "wikipedia": "https://en.wikipedia.org/wiki/Gabriel_Moscardo",
     "instagram": "gabrielmoscardo"
@@ -120,7 +127,67 @@
     "https://commons.wikimedia.org/wiki/File:Gabriel_Moscardo_-_Sulamericana_CUP_2023_Semifinal_-_Corinthians_x_Fortaleza-CE_(53554974254)_(cropped).jpg"
   ],
   "review": {
-    "status": "draft",
-    "flags": []
-  }
+    "status": "checked",
+    "flags": [
+      "fewer_than_3_facts",
+      "no_national_spell"
+    ],
+    "evidence": [
+      {
+        "type": "fact",
+        "text": "Gabriel Moscardo is a Brazilian professional footballer born on 28 September 2005.",
+        "quote": "Gabriel Silva Moscardo de Salles (born 28 September 2005), known as Gabriel Moscardo, is a Brazilian professional footballer",
+        "rejected": true,
+        "reason": "check: only repeats the birth date"
+      },
+      {
+        "type": "fact",
+        "text": "Paris Saint-Germain paid a reported €20 million transfer fee for Moscardo.",
+        "quote": "The Parisians paid a reported €20 million transfer fee.",
+        "rejected": true
+      },
+      {
+        "type": "fact",
+        "text": "Moscardo was the runner-up in the 2025 FIFA Club World Cup with Paris Saint-Germain.",
+        "quote": "FIFA Club World Cup runner-up: 2025",
+        "rejected": true
+      },
+      {
+        "type": "event",
+        "text": "Gabriel Moscardo made his first team debut for Corinthians in a Copa Libertadores match.",
+        "quote": "He made his first team debut on 28 June 2023, coming on as a second-half substitute for Giuliano in a 3–0 home win over Liverpool in the Copa Libertadores."
+      },
+      {
+        "type": "event",
+        "text": "Gabriel Moscardo made his Série A debut for Corinthians.",
+        "quote": "Moscardo made his Série A debut on 2 July 2023, starting in a 1–0 home loss against Red Bull Bragantino.",
+        "rejected": true
+      },
+      {
+        "type": "event",
+        "text": "Gabriel Moscardo signed a contract with Paris Saint-Germain.",
+        "quote": "On 25 January 2024, Moscardo signed a four-and-a-half-year contract with Ligue 1 club Paris Saint-Germain (PSG).",
+        "rejected": true,
+        "reason": "check: transfer that repeats a team spell"
+      },
+      {
+        "type": "event",
+        "text": "Gabriel Moscardo was loaned to Reims for the 2024–25 season.",
+        "quote": "On 21 August 2024, Moscardo was loaned to fellow Ligue 1 club Reims for the 2024–25 season.",
+        "rejected": true,
+        "reason": "check: transfer that repeats a team spell"
+      },
+      {
+        "type": "event",
+        "text": "Gabriel Moscardo moved to Espanyol on a one-year loan deal.",
+        "quote": "On 8 July 2026, Moscardo moved to La Liga side Espanyol on a one-year loan deal.",
+        "rejected": true,
+        "reason": "check: transfer that repeats a team spell"
+      }
+    ],
+    "drafted_by": "qwen3.6-35b-a3b on agent07",
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
+  },
+  "team": "Espanyol",
+  "squad_number": 20
 }

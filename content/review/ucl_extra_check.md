@@ -1,10 +1,10 @@
 # Champions League 2026-27 extra clubs machine check
 
-469 athletes checked, 51 with a review flag, 876 facts and 1238 events kept, 771 items dropped by the check.
+476 athletes checked, 51 with a review flag, 889 facts and 1255 events kept, 783 items dropped by the check.
 
 Every item kept passed: the quote is verbatim in the Wikipedia article, the local model said the quote alone supports the claim, and the rules of `tools/content/check_extra.py`. Everything is `reviewed: false`, `review.status: checked`.
 
-Spot check: read every athlete with a review flag, plus the sample in `spot_check_sample` of the JSON (47 athletes, spread over the teams). The JSON has each kept item with its quote and each dropped item with the reason.
+Spot check: read every athlete with a review flag, plus the sample in `spot_check_sample` of the JSON (48 athletes, spread over the teams). The JSON has each kept item with its quote and each dropped item with the reason.
 
 ## Flag counts
 
@@ -13,15 +13,15 @@ Spot check: read every athlete with a review flag, plus the sample in `spot_chec
 | birth_date_odd | review | 1 |
 | no_facts | review | 1 |
 | record_claim | review | 49 |
-| club_not_in_teams | info | 285 |
-| fewer_than_3_facts | info | 342 |
+| club_not_in_teams | info | 289 |
+| fewer_than_3_facts | info | 348 |
 | name_differs | info | 33 |
-| no_club_stats | info | 160 |
-| no_national_spell | info | 469 |
-| no_photo | info | 195 |
-| no_teams | info | 161 |
-| position_differs_from_list | info | 38 |
-| position_from_list | info | 143 |
+| no_club_stats | info | 163 |
+| no_national_spell | info | 476 |
+| no_photo | info | 198 |
+| no_teams | info | 162 |
+| position_differs_from_list | info | 39 |
+| position_from_list | info | 144 |
 
 ## Flagged athletes
 

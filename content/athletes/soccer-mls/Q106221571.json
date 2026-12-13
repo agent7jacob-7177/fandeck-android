@@ -67,9 +67,44 @@
     "https://commons.wikimedia.org/wiki/File:Jeffrey_Gal_Philadelphia_Chicago_10.26.25-011_(cropped).jpg"
   ],
   "review": {
-    "status": "draft",
+    "status": "checked",
     "flags": [
-      "no_club_stats"
-    ]
-  }
+      "no_club_stats",
+      "fewer_than_3_facts",
+      "no_facts",
+      "no_national_spell"
+    ],
+    "evidence": [
+      {
+        "type": "fact",
+        "text": "Jeffrey Gal was born on April 6, 1993.",
+        "quote": "Jeffrey Joseph Gal (born April 6, 1993)",
+        "rejected": true,
+        "reason": "check: only repeats the birth date"
+      },
+      {
+        "type": "fact",
+        "text": "Jeffrey Gal is a Polish-American professional soccer player.",
+        "quote": "is a Polish-American professional soccer player",
+        "rejected": true
+      },
+      {
+        "type": "fact",
+        "text": "Jeffrey Gal plays as a goalkeeper.",
+        "quote": "plays as a goalkeeper",
+        "rejected": true,
+        "reason": "check: present-tense club or role claim"
+      },
+      {
+        "type": "fact",
+        "text": "Jeffrey Gal plays for the Major League Soccer club Chicago Fire.",
+        "quote": "for Major League Soccer club Chicago Fire",
+        "rejected": true
+      }
+    ],
+    "drafted_by": "qwen3.6-35b-a3b on agent07",
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
+  },
+  "team": "Chicago Fire FC",
+  "squad_number": 25
 }

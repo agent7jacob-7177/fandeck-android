@@ -1,6 +1,6 @@
 # Bundesliga 2026-27 machine check
 
-391 athletes checked, 60 with a review flag, 762 facts and 988 events kept, 688 items dropped by the check.
+394 athletes checked, 61 with a review flag, 769 facts and 996 events kept, 694 items dropped by the check.
 
 Every item kept passed: the quote is verbatim in the Wikipedia article, the local model said the quote alone supports the claim, and the rules of `tools/content/check_extra.py`. Everything is `reviewed: false`, `review.status: checked`.
 
@@ -12,14 +12,14 @@ Spot check: read every athlete with a review flag, plus the sample in `spot_chec
 |---|---|---|
 | birth_date_odd | review | 1 |
 | no_facts | review | 4 |
-| record_claim | review | 55 |
-| club_not_in_teams | info | 275 |
-| fewer_than_3_facts | info | 278 |
+| record_claim | review | 56 |
+| club_not_in_teams | info | 276 |
+| fewer_than_3_facts | info | 280 |
 | name_differs | info | 17 |
-| no_club_stats | info | 123 |
-| no_national_spell | info | 391 |
+| no_club_stats | info | 124 |
+| no_national_spell | info | 394 |
 | no_photo | info | 186 |
-| no_teams | info | 149 |
+| no_teams | info | 150 |
 | position_differs_from_list | info | 27 |
 | position_from_list | info | 130 |
 
@@ -76,6 +76,7 @@ Spot check: read every athlete with a review flag, plus the sample in `spot_chec
 - TSG Hoffenheim #39 Mats Rots (Q121746385): record_claim
 - Union Berlin #7 Oliver Burke (Q18125392): record_claim
 - Union Berlin #24 Robert Skov (Q19973701): record_claim
+- Union Berlin #28 Christopher Trimmel (Q583000): record_claim
 - Union Berlin #30 Kastriot Imeri (Q70780296): record_claim
 - VfB Stuttgart #2 Ameen Al-Dakhil (Q98546080): record_claim
 - VfB Stuttgart #4 Josha Vagnoman (Q50384596): record_claim
