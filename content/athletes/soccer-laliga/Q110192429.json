@@ -1,0 +1,159 @@
+{
+  "id": "Q110192429",
+  "name": "Giorgi Guliashvili",
+  "sport": "soccer",
+  "reviewed": false,
+  "description": "Georgian association football player",
+  "birth_date": "2001-09-05",
+  "birth_place": "Tbilisi",
+  "countries": [
+    "Georgia"
+  ],
+  "positions": [
+    "forward"
+  ],
+  "height_cm": 175,
+  "intro": {
+    "text": "Giorgi Guliashvili is a Georgian professional footballer who plays as a forward for La Liga club Racing de Santander and the Georgia national team.",
+    "source_url": "https://en.wikipedia.org/wiki/Giorgi_Guliashvili",
+    "licence": "CC BY-SA 4.0"
+  },
+  "teams": [
+    {
+      "team_id": "Q16374651",
+      "team_name": "FC Iberia 1999",
+      "kind": "club",
+      "start": "2019",
+      "end": "2023-01-17",
+      "loan": false,
+      "stats": {
+        "appearances": 79,
+        "goals": 11
+      }
+    },
+    {
+      "team_id": "Q239663",
+      "team_name": "FK Sarajevo",
+      "kind": "club",
+      "start": "2023-01-17",
+      "loan": false,
+      "stats": {
+        "appearances": 28,
+        "goals": 12
+      }
+    },
+    {
+      "team_id": "Q818698",
+      "team_name": "FK Velež Mostar",
+      "kind": "club",
+      "start": "2023-08-04",
+      "end": "2024-06",
+      "loan": true,
+      "stats": {
+        "appearances": 22,
+        "goals": 8
+      }
+    }
+  ],
+  "awards": [],
+  "facts": [
+    {
+      "text": "He joined Racing de Santander on 9 January 2026, signing a three-year contract.",
+      "source_url": "https://en.wikipedia.org/wiki/Giorgi_Guliashvili"
+    },
+    {
+      "text": "Guliashvili made his senior national team debut in a match against Armenia.",
+      "source_url": "https://en.wikipedia.org/wiki/Giorgi_Guliashvili"
+    }
+  ],
+  "events": [
+    {
+      "date": "2019-05-28",
+      "kind": "debut",
+      "text": "Guliashvili made his Erovnuli Liga debut as a substitute in a 3–0 win against WIT Georgia.",
+      "source_url": "https://en.wikipedia.org/wiki/Giorgi_Guliashvili"
+    },
+    {
+      "date": "2020-07-24",
+      "kind": "milestone",
+      "text": "He scored his first top-league goal against Torpedo Kutaisi.",
+      "source_url": "https://en.wikipedia.org/wiki/Giorgi_Guliashvili"
+    }
+  ],
+  "links": {
+    "wikipedia": "https://en.wikipedia.org/wiki/Giorgi_Guliashvili"
+  },
+  "sources": [
+    "https://www.wikidata.org/wiki/Q110192429",
+    "https://en.wikipedia.org/wiki/Giorgi_Guliashvili"
+  ],
+  "review": {
+    "status": "checked",
+    "flags": [
+      "no_photo",
+      "fewer_than_3_facts",
+      "position_from_list",
+      "club_not_in_teams",
+      "no_national_spell"
+    ],
+    "evidence": [
+      {
+        "type": "fact",
+        "text": "Giorgi Guliashvili was born on 5 September 2001.",
+        "quote": "born 5 September 2001",
+        "rejected": true,
+        "reason": "check: only repeats the birth date"
+      },
+      {
+        "type": "fact",
+        "text": "Guliashvili won the Erovnuli Liga title with Saburtalo Tbilisi in 2018.",
+        "quote": "Erovnuli Liga: 2018",
+        "rejected": true
+      },
+      {
+        "type": "fact",
+        "text": "He joined Racing de Santander on 9 January 2026, signing a three-year contract.",
+        "quote": "On 9 January 2026, Guliashvili joined Segunda División club Racing de Santander, signing a three-year contract."
+      },
+      {
+        "type": "fact",
+        "text": "Guliashvili made his senior national team debut in a match against Armenia.",
+        "quote": "Guliashvili made his debut appearance for the national team in a 6–1 playoff win over Armenia on 23 March 2025."
+      },
+      {
+        "type": "event",
+        "text": "Guliashvili made his Erovnuli Liga debut as a substitute in a 3–0 win against WIT Georgia.",
+        "quote": "He made a debut in Erovnuli Liga on 28 May 2019 when at the age of 17 he came on the pitch as a substitute in a 3–0 win against WIT Georgia."
+      },
+      {
+        "type": "event",
+        "text": "He scored his first top-league goal against Torpedo Kutaisi.",
+        "quote": "Guliashvili netted his first top-league goal on 24 July 2020 against Torpedo Kutaisi."
+      },
+      {
+        "type": "event",
+        "text": "Guliashvili left Saburtalo and moved to Bosnian side Sarajevo.",
+        "quote": "He left the club in January 2023 and moved to Bosnian side Sarajevo for an undisclosed fee.",
+        "rejected": true,
+        "reason": "check: transfer that repeats a team spell"
+      },
+      {
+        "type": "event",
+        "text": "He made his debut for the Georgia national team in a playoff win over Armenia.",
+        "quote": "Guliashvili made his debut appearance for the national team in a 6–1 playoff win over Armenia on 23 March 2025.",
+        "rejected": true,
+        "reason": "check: same quote as a kept fact"
+      },
+      {
+        "type": "event",
+        "text": "Guliashvili joined Racing de Santander.",
+        "quote": "On 9 January 2026, Guliashvili joined Segunda División club Racing de Santander, signing a three-year contract.",
+        "rejected": true,
+        "reason": "check: same quote as a kept fact"
+      }
+    ],
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
+  },
+  "team": "Racing Santander",
+  "squad_number": 7
+}

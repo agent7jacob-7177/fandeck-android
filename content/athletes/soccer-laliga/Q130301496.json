@@ -1,0 +1,159 @@
+{
+  "id": "Q130301496",
+  "name": "Yassir Zabiri",
+  "sport": "soccer",
+  "reviewed": false,
+  "description": "Moroccan footballer",
+  "birth_date": "2005-02-23",
+  "birth_place": "Rabat",
+  "countries": [
+    "Morocco"
+  ],
+  "positions": [
+    "winger"
+  ],
+  "height_cm": 182,
+  "intro": {
+    "text": "Mohamed Yassir Zabiri is a Moroccan professional footballer who plays as a forward for La Liga club Racing Santander, on loan from Ligue 1 club Rennes, and the Morocco national team.",
+    "source_url": "https://en.wikipedia.org/wiki/Yassir_Zabiri",
+    "licence": "CC BY-SA 4.0"
+  },
+  "photo": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f4/Yassir_Zabiri_%28cropped%29.jpg/960px-Yassir_Zabiri_%28cropped%29.jpg",
+    "page_url": "https://commons.wikimedia.org/wiki/File:Yassir_Zabiri_(cropped).jpg",
+    "credit": "Abdelali Bentarki",
+    "licence": "CC BY 4.0",
+    "licence_url": "https://creativecommons.org/licenses/by/4.0"
+  },
+  "teams": [
+    {
+      "team_id": "Q3590714",
+      "team_name": "Morocco national under-20 association football team",
+      "kind": "youth",
+      "start": "2023",
+      "end": "2025",
+      "loan": false,
+      "stats": {
+        "appearances": 31,
+        "goals": 20
+      }
+    },
+    {
+      "team_id": "Q3550032",
+      "team_name": "Union de Touarga",
+      "kind": "club",
+      "start": "2024-01",
+      "end": "2024",
+      "loan": false,
+      "stats": {
+        "appearances": 11,
+        "goals": 3
+      }
+    },
+    {
+      "team_id": "Q1387105",
+      "team_name": "FC Famalicão",
+      "kind": "club",
+      "start": "2024-08-26",
+      "loan": false,
+      "stats": {
+        "appearances": 9,
+        "goals": 3
+      }
+    }
+  ],
+  "awards": [],
+  "facts": [
+    {
+      "text": "Zabiri began his senior career with Union de Touarga in the Botola in 2024.",
+      "source_url": "https://en.wikipedia.org/wiki/Yassir_Zabiri"
+    },
+    {
+      "text": "He scored his first professional hat-trick against Elche on 28 August 2026.",
+      "source_url": "https://en.wikipedia.org/wiki/Yassir_Zabiri"
+    }
+  ],
+  "events": [
+    {
+      "date": "2026-09-25",
+      "kind": "debut",
+      "text": "Zabiri made his debut for the senior Morocco national team against Gabon.",
+      "source_url": "https://en.wikipedia.org/wiki/Yassir_Zabiri"
+    }
+  ],
+  "links": {
+    "wikipedia": "https://en.wikipedia.org/wiki/Yassir_Zabiri"
+  },
+  "sources": [
+    "https://www.wikidata.org/wiki/Q130301496",
+    "https://en.wikipedia.org/wiki/Yassir_Zabiri",
+    "https://commons.wikimedia.org/wiki/File:Yassir_Zabiri_(cropped).jpg"
+  ],
+  "review": {
+    "status": "checked",
+    "flags": [
+      "fewer_than_3_facts",
+      "club_not_in_teams",
+      "no_national_spell"
+    ],
+    "evidence": [
+      {
+        "type": "fact",
+        "text": "Yassir Zabiri was born on 23 February 2005.",
+        "quote": "born 23 February 2005",
+        "rejected": true,
+        "reason": "check: only repeats the birth date"
+      },
+      {
+        "type": "fact",
+        "text": "Zabiri began his senior career with Union de Touarga in the Botola in 2024.",
+        "quote": "Zabiri began his senior career with Union de Touarga in the Botola in 2024."
+      },
+      {
+        "type": "fact",
+        "text": "He scored his first professional hat-trick against Elche on 28 August 2026.",
+        "quote": "On 28 August 2026, Zabiri scored his first-ever professional career hat-trick against Elche"
+      },
+      {
+        "type": "fact",
+        "text": "Zabiri won the 2025 FIFA U-20 World Cup with Morocco U20.",
+        "quote": "In the 2025 FIFA U-20 World Cup, Zabiri finished as the joint top scorer",
+        "rejected": true
+      },
+      {
+        "type": "event",
+        "text": "Zabiri began his senior career with Union de Touarga.",
+        "quote": "Zabiri began his senior career with Union de Touarga in the Botola in 2024.",
+        "rejected": true,
+        "reason": "check: same quote as a kept fact"
+      },
+      {
+        "type": "event",
+        "text": "Zabiri joined Primeira Liga club Famalicão on a four-year contract.",
+        "quote": "on 26 August 2024, he moved to Portugal, joining Primeira Liga club Famalicão on a four-year contract.",
+        "rejected": true,
+        "reason": "check: transfer that repeats a team spell"
+      },
+      {
+        "type": "event",
+        "text": "Zabiri signed for Rennes in Ligue 1 until June 2029.",
+        "quote": "On 2 February 2026, Zabiri signed for Rennes in Ligue 1 until June 2029.",
+        "rejected": true
+      },
+      {
+        "type": "event",
+        "text": "Zabiri was loaned to La Liga side Racing Santander for one year.",
+        "quote": "On 29 July, however, he was loaned to La Liga side Racing Santander for one year.",
+        "rejected": true
+      },
+      {
+        "type": "event",
+        "text": "Zabiri made his debut for the senior Morocco national team against Gabon.",
+        "quote": "On 25 September 2026, Zabiri made his debut for the national team in a 2–0 win against Gabon."
+      }
+    ],
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
+  },
+  "team": "Racing Santander",
+  "squad_number": 21
+}

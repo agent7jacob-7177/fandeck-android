@@ -1,0 +1,93 @@
+{
+  "id": "Q112074138",
+  "name": "Alejandro Primo",
+  "sport": "soccer",
+  "reviewed": false,
+  "description": "Spanish footballer",
+  "birth_date": "2004-07-10",
+  "birth_place": "Valencia",
+  "countries": [
+    "Spain"
+  ],
+  "positions": [
+    "goalkeeper"
+  ],
+  "intro": {
+    "text": "Alejandro Primo Hernández is a Spanish professional footballer who plays as a goalkeeper for Levante UD.",
+    "source_url": "https://en.wikipedia.org/wiki/Alejandro_Primo",
+    "licence": "CC BY-SA 4.0"
+  },
+  "teams": [],
+  "awards": [],
+  "facts": [
+    {
+      "text": "Primo was a youth graduate of Levante UD.",
+      "source_url": "https://en.wikipedia.org/wiki/Alejandro_Primo"
+    },
+    {
+      "text": "He made his professional debut at the age of 17.",
+      "source_url": "https://en.wikipedia.org/wiki/Alejandro_Primo"
+    }
+  ],
+  "events": [],
+  "links": {
+    "wikipedia": "https://en.wikipedia.org/wiki/Alejandro_Primo"
+  },
+  "sources": [
+    "https://www.wikidata.org/wiki/Q112074138",
+    "https://en.wikipedia.org/wiki/Alejandro_Primo"
+  ],
+  "review": {
+    "status": "checked",
+    "flags": [
+      "no_photo",
+      "no_teams",
+      "fewer_than_3_facts",
+      "position_from_list",
+      "club_not_in_teams",
+      "no_national_spell",
+      "name_differs"
+    ],
+    "evidence": [
+      {
+        "type": "fact",
+        "text": "Alejandro Primo Hernández was born on 10 July 2004.",
+        "quote": "Alejandro Primo Hernández (born 10 July 2004)",
+        "rejected": true,
+        "reason": "check: only repeats the birth date"
+      },
+      {
+        "type": "fact",
+        "text": "He is a Spanish professional footballer who plays as a goalkeeper.",
+        "quote": "is a Spanish professional footballer who plays as a goalkeeper",
+        "rejected": true,
+        "reason": "check: present-tense club or role claim"
+      },
+      {
+        "type": "fact",
+        "text": "Primo was a youth graduate of Levante UD.",
+        "quote": "was a Levante UD youth graduate"
+      },
+      {
+        "type": "fact",
+        "text": "He made his professional debut at the age of 17.",
+        "quote": "He made his professional debut at the age of just 17"
+      },
+      {
+        "type": "event",
+        "text": "Primo was part of the reserves in the Segunda División RFEF, acting as a third-choice goalkeeper.",
+        "quote": "He was a part of the reserves in the 2021–22 Segunda División RFEF, but acted only as a third-choice.",
+        "rejected": true
+      },
+      {
+        "type": "event",
+        "text": "Primo made his professional debut in a La Liga match against Deportivo Alavés, starting in a 3–1 home win.",
+        "quote": "On 15 May 2022... Primo was named in the starting lineup of a La Liga match against Deportivo Alavés... He made his professional debut at the age of just 17, starting in the 3–1 home win",
+        "rejected": true
+      }
+    ],
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
+  },
+  "team": "Levante",
+  "squad_number": 32
+}

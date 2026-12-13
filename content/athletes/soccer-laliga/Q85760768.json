@@ -1,0 +1,128 @@
+{
+  "id": "Q85760768",
+  "name": "Fernando Niño",
+  "sport": "soccer",
+  "reviewed": false,
+  "description": "Spanish association football player",
+  "birth_date": "2000-10-24",
+  "birth_place": "Rota",
+  "countries": [
+    "Spain"
+  ],
+  "positions": [
+    "forward"
+  ],
+  "height_cm": 190,
+  "intro": {
+    "text": "Fernando \"Fer\" Niño Rodríguez is a Spanish professional footballer who plays as a forward for La Liga club Elche.",
+    "source_url": "https://en.wikipedia.org/wiki/Fer_Ni%C3%B1o",
+    "licence": "CC BY-SA 4.0"
+  },
+  "teams": [
+    {
+      "team_id": "Q12297",
+      "team_name": "Villarreal CF",
+      "kind": "club",
+      "loan": false,
+      "stats": {}
+    }
+  ],
+  "awards": [],
+  "facts": [
+    {
+      "text": "Niño joined Villarreal CF's academy in 2016 from Balón de Cádiz CF.",
+      "source_url": "https://en.wikipedia.org/wiki/Fer_Ni%C3%B1o"
+    }
+  ],
+  "events": [
+    {
+      "date": "2023-06-22",
+      "kind": "other",
+      "text": "Niño signed a three-year contract with Burgos CF.",
+      "source_url": "https://en.wikipedia.org/wiki/Fer_Ni%C3%B1o"
+    }
+  ],
+  "links": {
+    "wikipedia": "https://en.wikipedia.org/wiki/Fer_Ni%C3%B1o",
+    "instagram": "ferni_9"
+  },
+  "sources": [
+    "https://www.wikidata.org/wiki/Q85760768",
+    "https://en.wikipedia.org/wiki/Fer_Ni%C3%B1o"
+  ],
+  "review": {
+    "status": "checked",
+    "flags": [
+      "no_photo",
+      "no_club_stats",
+      "fewer_than_3_facts",
+      "club_not_in_teams",
+      "no_national_spell",
+      "name_differs"
+    ],
+    "evidence": [
+      {
+        "type": "fact",
+        "text": "Fernando Niño was born on 24 October 2000 in Rota, Andalusia.",
+        "quote": "Fernando \"Fer\" Niño Rodríguez (born 24 October 2000) is a Spanish professional footballer",
+        "rejected": true
+      },
+      {
+        "type": "fact",
+        "text": "Niño joined Villarreal CF's academy in 2016 from Balón de Cádiz CF.",
+        "quote": "joined Villarreal CF's academy in 2016 from Balón de Cádiz CF"
+      },
+      {
+        "type": "fact",
+        "text": "Niño scored the winning goal in his first La Liga match on 25 January 2020.",
+        "quote": "replacing Carlos Bacca in the 88th minute, he scored the winner the following minute",
+        "rejected": true
+      },
+      {
+        "type": "fact",
+        "text": "Niño won the UEFA Europa League with Villarreal during the 2020–21 season.",
+        "quote": "UEFA Europa League: 2020–21",
+        "rejected": true
+      },
+      {
+        "type": "fact",
+        "text": "Niño scored a career-best ten goals during the 2024–25 season while playing for Burgos.",
+        "quote": "improving to a career-best ten the following season",
+        "rejected": true
+      },
+      {
+        "type": "event",
+        "text": "Niño joined Villarreal CF's academy from Balón de Cádiz CF.",
+        "quote": "joined Villarreal CF's academy in 2016 from Balón de Cádiz CF",
+        "rejected": true,
+        "reason": "check: same quote as a kept fact"
+      },
+      {
+        "type": "event",
+        "text": "Niño made his senior debut with Villarreal's C team.",
+        "quote": "He made his senior debut with the former's C team on 24 August 2019",
+        "rejected": true
+      },
+      {
+        "type": "event",
+        "text": "Niño made his first La Liga match appearance and scored the winner.",
+        "quote": "Niño played his first La Liga match on 25 January 2020",
+        "rejected": true
+      },
+      {
+        "type": "event",
+        "text": "Niño was loaned to RCD Mallorca for the season.",
+        "quote": "Later that month, he was loaned to RCD Mallorca for the season",
+        "rejected": true
+      },
+      {
+        "type": "event",
+        "text": "Niño signed a three-year contract with Burgos CF.",
+        "quote": "On 22 June 2023, Niño signed a three-year contract with Burgos CF"
+      }
+    ],
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
+  },
+  "team": "Elche",
+  "squad_number": 14
+}

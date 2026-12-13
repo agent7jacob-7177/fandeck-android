@@ -1,0 +1,139 @@
+{
+  "id": "Q59914882",
+  "name": "Joaquín",
+  "sport": "soccer",
+  "reviewed": false,
+  "description": "Spanish association football player",
+  "birth_date": "1999-03-10",
+  "birth_place": "Málaga",
+  "countries": [
+    "Spain"
+  ],
+  "positions": [
+    "wing half"
+  ],
+  "height_cm": 173,
+  "intro": {
+    "text": "Joaquín Muñoz Benavides is a Spanish footballer who plays as a left winger for Málaga CF.",
+    "source_url": "https://en.wikipedia.org/wiki/Joaqu%C3%ADn_Mu%C3%B1oz_(footballer%2C_born_1999)",
+    "licence": "CC BY-SA 4.0"
+  },
+  "teams": [
+    {
+      "team_id": "Q8701",
+      "team_name": "Atlético Madrid",
+      "kind": "club",
+      "loan": false,
+      "stats": {}
+    }
+  ],
+  "awards": [],
+  "facts": [
+    {
+      "text": "Joaquín joined Atlético Madrid's youth categories in 2015 from CD Puerto Malagueño.",
+      "source_url": "https://en.wikipedia.org/wiki/Joaqu%C3%ADn_Mu%C3%B1oz_(footballer,_born_1999)"
+    }
+  ],
+  "events": [
+    {
+      "date": "2018-03-30",
+      "kind": "debut",
+      "text": "He made his senior debut with Atlético Madrid's reserves in a 3–0 Segunda División B home win against Coruxo FC.",
+      "source_url": "https://en.wikipedia.org/wiki/Joaqu%C3%ADn_Mu%C3%B1oz_(footballer,_born_1999)"
+    },
+    {
+      "date": "2019-01-19",
+      "kind": "debut",
+      "text": "He made his professional and La Liga debut for SD Huesca, coming on as a substitute in a 3–0 away defeat of SD Huesca.",
+      "source_url": "https://en.wikipedia.org/wiki/Joaqu%C3%ADn_Mu%C3%B1oz_(footballer,_born_1999)"
+    },
+    {
+      "date": "2025-07-01",
+      "kind": "other",
+      "text": "He returned to Málaga on a permanent two-year contract.",
+      "source_url": "https://en.wikipedia.org/wiki/Joaqu%C3%ADn_Mu%C3%B1oz_(footballer,_born_1999)"
+    }
+  ],
+  "links": {
+    "wikipedia": "https://en.wikipedia.org/wiki/Joaqu%C3%ADn_Mu%C3%B1oz_(footballer,_born_1999)"
+  },
+  "sources": [
+    "https://www.wikidata.org/wiki/Q59914882",
+    "https://en.wikipedia.org/wiki/Joaqu%C3%ADn_Mu%C3%B1oz_(footballer,_born_1999)"
+  ],
+  "review": {
+    "status": "checked",
+    "flags": [
+      "no_photo",
+      "no_club_stats",
+      "fewer_than_3_facts",
+      "club_not_in_teams",
+      "no_national_spell",
+      "name_differs"
+    ],
+    "evidence": [
+      {
+        "type": "fact",
+        "text": "Joaquín Muñoz Benavides was born on 10 March 1999.",
+        "quote": "Joaquín Muñoz Benavides (born 10 March 1999)",
+        "rejected": true,
+        "reason": "check: only repeats the birth date"
+      },
+      {
+        "type": "fact",
+        "text": "He plays as a left winger for Málaga CF.",
+        "quote": "plays as a left winger for Málaga CF",
+        "rejected": true,
+        "reason": "check: present-tense club or role claim"
+      },
+      {
+        "type": "fact",
+        "text": "Joaquín joined Atlético Madrid's youth categories in 2015 from CD Puerto Malagueño.",
+        "quote": "Joaquín joined Atlético Madrid's youth categories in 2015, from CD Puerto Malagueño"
+      },
+      {
+        "type": "fact",
+        "text": "He signed a four-year deal with SD Huesca on 4 July 2019.",
+        "quote": "On 4 July, he signed a four-year deal precisely with the latter club",
+        "rejected": true
+      },
+      {
+        "type": "fact",
+        "text": "Joaquín left SD Huesca on 20 June 2025.",
+        "quote": "leaving the club on 20 June 2025",
+        "rejected": true
+      },
+      {
+        "type": "event",
+        "text": "Joaquín joined Atlético Madrid's youth categories from CD Puerto Malagueño.",
+        "quote": "Joaquín joined Atlético Madrid's youth categories in 2015, from CD Puerto Malagueño",
+        "rejected": true,
+        "reason": "check: same quote as a kept fact"
+      },
+      {
+        "type": "event",
+        "text": "He made his senior debut with Atlético Madrid's reserves in a 3–0 Segunda División B home win against Coruxo FC.",
+        "quote": "He made his senior debut with the reserves on 30 March 2018, coming on as a late substitute in a 3–0 Segunda División B home win against Coruxo FC"
+      },
+      {
+        "type": "event",
+        "text": "He made his professional and La Liga debut for SD Huesca, coming on as a substitute in a 3–0 away defeat of SD Huesca.",
+        "quote": "Joaquín made his professional – and La Liga – debut on 19 January 2019, coming on as a late substitute for Thomas Lemar in a 3–0 away defeat of SD Huesca"
+      },
+      {
+        "type": "event",
+        "text": "He scored his first professional goal, netting the equalizer in a 2–2 away draw against Sporting de Gijón.",
+        "quote": "At the club he scored his first professional goal, netting the equalizer in a 2–2 away draw against Sporting de Gijón on 9 February",
+        "rejected": true
+      },
+      {
+        "type": "event",
+        "text": "He returned to Málaga on a permanent two-year contract.",
+        "quote": "On 1 July 2025, Joaquín returned to Málaga on a permanent two-year contract"
+      }
+    ],
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
+  },
+  "team": "Málaga",
+  "squad_number": 11
+}

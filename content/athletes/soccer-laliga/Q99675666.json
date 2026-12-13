@@ -1,0 +1,154 @@
+{
+  "id": "Q99675666",
+  "name": "Jofre Carreras",
+  "sport": "soccer",
+  "reviewed": false,
+  "description": "Spanish association football player",
+  "birth_date": "2001-06-17",
+  "birth_place": "Girona",
+  "countries": [
+    "Spain"
+  ],
+  "positions": [
+    "forward"
+  ],
+  "height_cm": 173,
+  "intro": {
+    "text": "Jofre Carreras Pagès is a Spanish professional footballer who plays as a right winger for RCD Espanyol.",
+    "source_url": "https://en.wikipedia.org/wiki/Jofre_Carreras",
+    "licence": "CC BY-SA 4.0"
+  },
+  "teams": [
+    {
+      "team_id": "Q32537",
+      "team_name": "RCD Espanyol B",
+      "kind": "club",
+      "start": "2019",
+      "end": "2022",
+      "loan": false,
+      "stats": {}
+    },
+    {
+      "team_id": "Q8780",
+      "team_name": "RCD Espanyol de Barcelona",
+      "kind": "club",
+      "start": "2020",
+      "loan": false,
+      "stats": {}
+    },
+    {
+      "team_id": "Q11997",
+      "team_name": "CD Mirandés",
+      "kind": "club",
+      "start": "2022",
+      "end": "2023",
+      "loan": true,
+      "stats": {}
+    },
+    {
+      "team_id": "Q17228",
+      "team_name": "Catalonia national football team",
+      "kind": "national",
+      "start": "2025",
+      "loan": false,
+      "stats": {}
+    }
+  ],
+  "awards": [],
+  "facts": [
+    {
+      "text": "He joined RCD Espanyol's youth setup in 2014 after playing for Girona FC and Grup Excursionista i Esportiu Gironí.",
+      "source_url": "https://en.wikipedia.org/wiki/Jofre_Carreras"
+    },
+    {
+      "text": "Carreras renewed his contract with RCD Espanyol on 28 February 2020, signing until 2024.",
+      "source_url": "https://en.wikipedia.org/wiki/Jofre_Carreras"
+    }
+  ],
+  "events": [
+    {
+      "date": "2019-02-10",
+      "kind": "debut",
+      "text": "Carreras made his senior debut with the reserves, coming on as a substitute in a 0–1 loss against CD Alcoyano.",
+      "source_url": "https://en.wikipedia.org/wiki/Jofre_Carreras"
+    },
+    {
+      "date": "2021-12-31",
+      "kind": "debut",
+      "text": "Carreras made his La Liga debut, replacing Aleix Vidal in a 2–1 win over Valencia CF.",
+      "source_url": "https://en.wikipedia.org/wiki/Jofre_Carreras"
+    },
+    {
+      "date": "2023-03-12",
+      "kind": "milestone",
+      "text": "Carreras scored his first professional goal in a 4–3 away win over Sporting de Gijón.",
+      "source_url": "https://en.wikipedia.org/wiki/Jofre_Carreras"
+    }
+  ],
+  "links": {
+    "wikipedia": "https://en.wikipedia.org/wiki/Jofre_Carreras"
+  },
+  "sources": [
+    "https://www.wikidata.org/wiki/Q99675666",
+    "https://en.wikipedia.org/wiki/Jofre_Carreras"
+  ],
+  "review": {
+    "status": "checked",
+    "flags": [
+      "no_photo",
+      "no_club_stats",
+      "fewer_than_3_facts",
+      "no_national_spell"
+    ],
+    "evidence": [
+      {
+        "type": "fact",
+        "text": "Jofre Carreras was born on 17 June 2001.",
+        "quote": "Jofre Carreras Pagès (born 17 June 2001)",
+        "rejected": true,
+        "reason": "check: only repeats the birth date"
+      },
+      {
+        "type": "fact",
+        "text": "He joined RCD Espanyol's youth setup in 2014 after playing for Girona FC and Grup Excursionista i Esportiu Gironí.",
+        "quote": "Carreras joined RCD Espanyol's youth setup in 2014, after representing Girona FC and Grup Excursionista i Esportiu Gironí."
+      },
+      {
+        "type": "fact",
+        "text": "Carreras renewed his contract with RCD Espanyol on 28 February 2020, signing until 2024.",
+        "quote": "Carreras renewed his contract with the Pericos on 28 February 2020, signing until 2024."
+      },
+      {
+        "type": "fact",
+        "text": "He extended his contract until 2026 on 14 August 2022.",
+        "quote": "The following 14 August, he further extended his contract until 2026",
+        "rejected": true,
+        "reason": "check: number(s) 2022 not in the quote"
+      },
+      {
+        "type": "event",
+        "text": "Carreras made his senior debut with the reserves, coming on as a substitute in a 0–1 loss against CD Alcoyano.",
+        "quote": "He made his senior debut with the reserves on 10 February 2019, coming on as a second-half substitute for Carlos Doncel in a 0–1 Segunda División B home loss against CD Alcoyano."
+      },
+      {
+        "type": "event",
+        "text": "Carreras made his professional debut, replacing Fran Mérida in a 2–0 win against Real Oviedo.",
+        "quote": "He made his professional debut on 27 September, replacing Fran Mérida in a 2–0 away win against Real Oviedo in the Segunda División.",
+        "rejected": true
+      },
+      {
+        "type": "event",
+        "text": "Carreras made his La Liga debut, replacing Aleix Vidal in a 2–1 win over Valencia CF.",
+        "quote": "Carreras made his La Liga debut on 31 December 2021, replacing Aleix Vidal late into a 2–1 away win over Valencia CF."
+      },
+      {
+        "type": "event",
+        "text": "Carreras scored his first professional goal in a 4–3 away win over Sporting de Gijón.",
+        "quote": "Carreras scored his first professional goal on 12 March 2023, netting his team's second in a 4–3 away win over Sporting de Gijón."
+      }
+    ],
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
+  },
+  "team": "Espanyol",
+  "squad_number": 17
+}

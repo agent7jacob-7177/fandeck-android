@@ -1,0 +1,117 @@
+{
+  "id": "Q141106447",
+  "name": "Marc Santos",
+  "sport": "soccer",
+  "reviewed": false,
+  "description": "Spanish footballer",
+  "birth_date": "2010-11-01",
+  "birth_place": "Massanassa",
+  "countries": [
+    "Spain"
+  ],
+  "positions": [
+    "defender"
+  ],
+  "intro": {
+    "text": "Marc Santos Gavilán is a Spanish professional footballer who plays as either a left-back or a left winger for La Liga club Levante.",
+    "source_url": "https://en.wikipedia.org/wiki/Marc_Santos",
+    "licence": "CC BY-SA 4.0"
+  },
+  "teams": [],
+  "awards": [],
+  "facts": [
+    {
+      "text": "Santos joined Levante UD's youth sides in 2017 at the age of eight.",
+      "source_url": "https://en.wikipedia.org/wiki/Marc_Santos"
+    },
+    {
+      "text": "Santos is the youngest ever debutant for Levante.",
+      "source_url": "https://en.wikipedia.org/wiki/Marc_Santos"
+    }
+  ],
+  "events": [
+    {
+      "date": "2025-10-28",
+      "kind": "other",
+      "text": "Santos was called up to the Spain national under-16 team for the Albir Garden Tournament.",
+      "source_url": "https://en.wikipedia.org/wiki/Marc_Santos"
+    },
+    {
+      "date": "2026-01-27",
+      "kind": "other",
+      "text": "Santos renewed his contract with Levante.",
+      "source_url": "https://en.wikipedia.org/wiki/Marc_Santos"
+    }
+  ],
+  "links": {
+    "wikipedia": "https://en.wikipedia.org/wiki/Marc_Santos"
+  },
+  "sources": [
+    "https://www.wikidata.org/wiki/Q141106447",
+    "https://en.wikipedia.org/wiki/Marc_Santos"
+  ],
+  "review": {
+    "status": "checked",
+    "flags": [
+      "no_photo",
+      "no_teams",
+      "fewer_than_3_facts",
+      "record_claim",
+      "position_from_list",
+      "club_not_in_teams",
+      "no_national_spell"
+    ],
+    "evidence": [
+      {
+        "type": "fact",
+        "text": "Marc Santos Gavilán was born on 9 November 2010.",
+        "quote": "Marc Santos Gavilán (born 9 November 2010)",
+        "rejected": true,
+        "reason": "check: only repeats the birth date"
+      },
+      {
+        "type": "fact",
+        "text": "Santos plays as either a left-back or a left winger for Levante.",
+        "quote": "plays as either a left-back or a left winger for La Liga club Levante",
+        "rejected": true,
+        "reason": "check: present-tense club or role claim"
+      },
+      {
+        "type": "fact",
+        "text": "Santos joined Levante UD's youth sides in 2017 at the age of eight.",
+        "quote": "Santos joined Levante UD's youth sides in 2017, aged eight"
+      },
+      {
+        "type": "fact",
+        "text": "Santos is the youngest ever debutant for Levante.",
+        "quote": "he became the club's youngest ever debutant"
+      },
+      {
+        "type": "event",
+        "text": "Santos joined Levante UD's youth sides.",
+        "quote": "Santos joined Levante UD's youth sides in 2017, aged eight",
+        "rejected": true,
+        "reason": "check: same quote as a kept fact"
+      },
+      {
+        "type": "event",
+        "text": "Santos was called up to the Spain national under-16 team for the Albir Garden Tournament.",
+        "quote": "On 28 October 2025, Santos was called up to the Spain national under-16 team for the Albir Garden Tournament"
+      },
+      {
+        "type": "event",
+        "text": "Santos renewed his contract with Levante.",
+        "quote": "On 27 January 2026, he renewed his contract with the club"
+      },
+      {
+        "type": "event",
+        "text": "Santos made his professional and La Liga debut as a substitute in a match against RCD Espanyol.",
+        "quote": "On 16 August 2026... Santos made his professional – and La Liga – debut, coming on as a second-half substitute for Iván Romero in a 3–0 away loss to RCD Espanyol",
+        "rejected": true
+      }
+    ],
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
+  },
+  "team": "Levante",
+  "squad_number": 33
+}

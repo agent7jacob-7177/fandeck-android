@@ -1,0 +1,112 @@
+{
+  "id": "Q137690915",
+  "name": "Carlos Maciá",
+  "sport": "soccer",
+  "reviewed": false,
+  "description": "Spanish footballer (born 2008)",
+  "birth_date": "2008-09-01",
+  "countries": [
+    "Spain"
+  ],
+  "positions": [
+    "midfielder"
+  ],
+  "intro": {
+    "text": "Carlos Maciá Coves is a Spanish professional footballer who plays as a midfielder for La Liga club Villarreal.",
+    "source_url": "https://en.wikipedia.org/wiki/Carlos_Maci%C3%A1",
+    "licence": "CC BY-SA 4.0"
+  },
+  "teams": [],
+  "awards": [],
+  "facts": [
+    {
+      "text": "He signed a pre-contract with Villarreal on 7 June 2024.",
+      "source_url": "https://en.wikipedia.org/wiki/Carlos_Maci%C3%A1"
+    },
+    {
+      "text": "Maciá extended his contract with Villarreal until 2029 on 28 October 2025.",
+      "source_url": "https://en.wikipedia.org/wiki/Carlos_Maci%C3%A1"
+    },
+    {
+      "text": "He was definitively promoted to the senior squad in July 2026.",
+      "source_url": "https://en.wikipedia.org/wiki/Carlos_Maci%C3%A1"
+    }
+  ],
+  "events": [
+    {
+      "date": "2025-12-06",
+      "kind": "debut",
+      "text": "Maciá made his debut with the senior Villarreal side as a substitute in a 2–0 La Liga win over Getafe.",
+      "source_url": "https://en.wikipedia.org/wiki/Carlos_Maci%C3%A1"
+    }
+  ],
+  "links": {
+    "wikipedia": "https://en.wikipedia.org/wiki/Carlos_Maci%C3%A1"
+  },
+  "sources": [
+    "https://www.wikidata.org/wiki/Q137690915",
+    "https://en.wikipedia.org/wiki/Carlos_Maci%C3%A1"
+  ],
+  "review": {
+    "status": "checked",
+    "flags": [
+      "no_photo",
+      "no_teams",
+      "club_not_in_teams",
+      "no_national_spell"
+    ],
+    "evidence": [
+      {
+        "type": "fact",
+        "text": "Carlos Maciá is a Spanish professional footballer who plays as a midfielder.",
+        "quote": "Carlos Maciá Coves (born 1 September 2008) is a Spanish professional footballer who plays as a midfielder",
+        "rejected": true,
+        "reason": "check: present-tense club or role claim"
+      },
+      {
+        "type": "fact",
+        "text": "He signed a pre-contract with Villarreal on 7 June 2024.",
+        "quote": "before signing a pre-contract with Villarreal on 7 June 2024"
+      },
+      {
+        "type": "fact",
+        "text": "Maciá extended his contract with Villarreal until 2029 on 28 October 2025.",
+        "quote": "On 28 October 2025, Maciá extended his contract with Villarreal until 2029."
+      },
+      {
+        "type": "fact",
+        "text": "He was definitively promoted to the senior squad in July 2026.",
+        "quote": "In July 2026, after impressing in the pre-season, Maciá was definitively promoted to the senior squad."
+      },
+      {
+        "type": "event",
+        "text": "Maciá signed a pre-contract with Villarreal.",
+        "quote": "before signing a pre-contract with Villarreal on 7 June 2024",
+        "rejected": true,
+        "reason": "check: same quote as a kept fact"
+      },
+      {
+        "type": "event",
+        "text": "Maciá extended his contract with Villarreal until 2029.",
+        "quote": "On 28 October 2025, Maciá extended his contract with Villarreal until 2029.",
+        "rejected": true,
+        "reason": "check: same quote as a kept fact"
+      },
+      {
+        "type": "event",
+        "text": "Maciá made his debut with the senior Villarreal side as a substitute in a 2–0 La Liga win over Getafe.",
+        "quote": "On 6 December 2025, he made his debut with the senior Villarreal side as a substitute in a 2–0 La Liga win over Getafe."
+      },
+      {
+        "type": "event",
+        "text": "Maciá was definitively promoted to the senior squad.",
+        "quote": "In July 2026, after impressing in the pre-season, Maciá was definitively promoted to the senior squad.",
+        "rejected": true,
+        "reason": "check: same quote as a kept fact"
+      }
+    ],
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
+  },
+  "team": "Villarreal",
+  "squad_number": 16
+}

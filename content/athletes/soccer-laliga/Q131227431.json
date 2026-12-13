@@ -1,0 +1,107 @@
+{
+  "id": "Q131227431",
+  "name": "Carlos López",
+  "sport": "soccer",
+  "reviewed": false,
+  "description": "Spanish association football player (born 2004)",
+  "birth_date": "2004-11-13",
+  "birth_place": "Málaga",
+  "countries": [
+    "Spain"
+  ],
+  "positions": [
+    "goalkeeper"
+  ],
+  "intro": {
+    "text": "Carlos López Nogueras is a Spanish professional footballer who plays as a goalkeeper for Málaga CF.",
+    "source_url": "https://en.wikipedia.org/wiki/Carlos_L%C3%B3pez_(footballer%2C_born_2004)",
+    "licence": "CC BY-SA 4.0"
+  },
+  "teams": [],
+  "awards": [],
+  "facts": [
+    {
+      "text": "Carlos López renewed his contract with Málaga CF until 2027 on 13 December 2023.",
+      "source_url": "https://en.wikipedia.org/wiki/Carlos_L%C3%B3pez_(footballer,_born_2004)"
+    }
+  ],
+  "events": [
+    {
+      "date": "2021-10-31",
+      "kind": "debut",
+      "text": "López made his senior debut with the reserves in a 1–0 win over Alhaurín de la Torre CF.",
+      "source_url": "https://en.wikipedia.org/wiki/Carlos_L%C3%B3pez_(footballer,_born_2004)"
+    }
+  ],
+  "links": {
+    "wikipedia": "https://en.wikipedia.org/wiki/Carlos_L%C3%B3pez_(footballer,_born_2004)"
+  },
+  "sources": [
+    "https://www.wikidata.org/wiki/Q131227431",
+    "https://en.wikipedia.org/wiki/Carlos_L%C3%B3pez_(footballer,_born_2004)"
+  ],
+  "review": {
+    "status": "checked",
+    "flags": [
+      "no_photo",
+      "no_teams",
+      "fewer_than_3_facts",
+      "position_from_list",
+      "club_not_in_teams",
+      "no_national_spell"
+    ],
+    "evidence": [
+      {
+        "type": "fact",
+        "text": "Carlos López Nogueras was born on 13 November 2004.",
+        "quote": "Carlos López Nogueras (born 13 November 2004)",
+        "rejected": true,
+        "reason": "check: only repeats the birth date"
+      },
+      {
+        "type": "fact",
+        "text": "Carlos López is a Spanish professional footballer who plays as a goalkeeper.",
+        "quote": "is a Spanish professional footballer who plays as a goalkeeper",
+        "rejected": true
+      },
+      {
+        "type": "fact",
+        "text": "Carlos López renewed his contract with Málaga CF until 2027 on 13 December 2023.",
+        "quote": "On 13 December 2023, López renewed his contract with the Blanquiazules until 2027."
+      },
+      {
+        "type": "fact",
+        "text": "Carlos López extended his contract with Málaga CF until 2029 on 4 February 2025.",
+        "quote": "López further extended his link until 2029 on 4 February 2025.",
+        "rejected": true
+      },
+      {
+        "type": "event",
+        "text": "López made his senior debut with the reserves in a 1–0 win over Alhaurín de la Torre CF.",
+        "quote": "He made his senior debut with the reserves on 31 October 2021, starting in a 1–0 Tercera División RFEF away win over Alhaurín de la Torre CF."
+      },
+      {
+        "type": "event",
+        "text": "López made his first team debut in a Copa del Rey match against Barakaldo CF.",
+        "quote": "he made his first team debut on 1 November, starting in a 0–0 away draw against Barakaldo CF, for the season's Copa del Rey",
+        "rejected": true
+      },
+      {
+        "type": "event",
+        "text": "López renewed his contract with Málaga CF until 2027.",
+        "quote": "On 13 December 2023, López renewed his contract with the Blanquiazules until 2027.",
+        "rejected": true,
+        "reason": "check: same quote as a kept fact"
+      },
+      {
+        "type": "event",
+        "text": "López made his professional debut in a match against Burgos CF.",
+        "quote": "He made his professional debut on 1 June, starting in a 2–2 home draw against Burgos CF.",
+        "rejected": true
+      }
+    ],
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
+  },
+  "team": "Málaga",
+  "squad_number": 13
+}

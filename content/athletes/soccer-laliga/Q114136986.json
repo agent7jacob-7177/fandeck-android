@@ -1,0 +1,180 @@
+{
+  "id": "Q114136986",
+  "name": "Jorge Herrando",
+  "sport": "soccer",
+  "reviewed": false,
+  "description": "Spanish association football player",
+  "birth_date": "2001-02-28",
+  "countries": [
+    "Spain"
+  ],
+  "positions": [
+    "centre-back"
+  ],
+  "height_cm": 192,
+  "intro": {
+    "text": "Jorge Herrando Oroz is a Spanish professional footballer who plays for CA Osasuna as a central defender.",
+    "source_url": "https://en.wikipedia.org/wiki/Jorge_Herrando",
+    "licence": "CC BY-SA 4.0"
+  },
+  "teams": [
+    {
+      "team_id": "Q2657829",
+      "team_name": "Osasuna B",
+      "kind": "club",
+      "start": "2018",
+      "end": "2023",
+      "loan": false,
+      "stats": {
+        "appearances": 94,
+        "goals": 8
+      }
+    },
+    {
+      "team_id": "Q3589784",
+      "team_name": "Spain national under-18 football team",
+      "kind": "youth",
+      "start": "2018",
+      "end": "2018",
+      "loan": false,
+      "stats": {
+        "appearances": 4,
+        "goals": 0
+      }
+    },
+    {
+      "team_id": "Q10286",
+      "team_name": "Club Atlético Osasuna",
+      "kind": "club",
+      "start": "2020",
+      "loan": false,
+      "stats": {
+        "appearances": 78,
+        "goals": 2
+      }
+    },
+    {
+      "team_id": "Q1067737",
+      "team_name": "UD Logroñés",
+      "kind": "club",
+      "start": "2021",
+      "end": "2022",
+      "loan": true,
+      "stats": {
+        "appearances": 19,
+        "goals": 0
+      }
+    },
+    {
+      "team_id": "Q738846",
+      "team_name": "Basque Country regional football team",
+      "kind": "club",
+      "start": "2025",
+      "loan": false,
+      "stats": {
+        "appearances": 1,
+        "goals": 0
+      }
+    },
+    {
+      "team_id": "Q10286",
+      "team_name": "Club Atlético Osasuna",
+      "kind": "club",
+      "end": "2018",
+      "loan": false,
+      "stats": {}
+    }
+  ],
+  "awards": [],
+  "facts": [
+    {
+      "text": "Herrando made his senior debut with the reserves on 13 May 2018 at the age of 16.",
+      "source_url": "https://en.wikipedia.org/wiki/Jorge_Herrando"
+    },
+    {
+      "text": "He made his La Liga debut on 2 May 2023 against FC Barcelona.",
+      "source_url": "https://en.wikipedia.org/wiki/Jorge_Herrando"
+    },
+    {
+      "text": "Herrando was a runner-up in the Copa del Rey during the 2022–23 season with Osasuna.",
+      "source_url": "https://en.wikipedia.org/wiki/Jorge_Herrando"
+    }
+  ],
+  "events": [
+    {
+      "date": "2017-12-06",
+      "kind": "other",
+      "text": "Herrando signed his first professional contract while still a youth.",
+      "source_url": "https://en.wikipedia.org/wiki/Jorge_Herrando"
+    },
+    {
+      "date": "2020-12-15",
+      "kind": "debut",
+      "text": "Herrando made his first team debut as a substitute in a Copa del Rey match.",
+      "source_url": "https://en.wikipedia.org/wiki/Jorge_Herrando"
+    }
+  ],
+  "links": {
+    "wikipedia": "https://en.wikipedia.org/wiki/Jorge_Herrando"
+  },
+  "sources": [
+    "https://www.wikidata.org/wiki/Q114136986",
+    "https://en.wikipedia.org/wiki/Jorge_Herrando"
+  ],
+  "review": {
+    "status": "checked",
+    "flags": [
+      "no_photo",
+      "no_national_spell"
+    ],
+    "evidence": [
+      {
+        "type": "fact",
+        "text": "Jorge Herrando was born on 28 February 2001 in Pamplona, Navarre.",
+        "quote": "Jorge Herrando Oroz (born 28 February 2001) is a Spanish professional footballer",
+        "rejected": true
+      },
+      {
+        "type": "fact",
+        "text": "Herrando made his senior debut with the reserves on 13 May 2018 at the age of 16.",
+        "quote": "Herrando made his senior debut with the reserves on 13 May 2018, aged just 16"
+      },
+      {
+        "type": "fact",
+        "text": "He made his La Liga debut on 2 May 2023 against FC Barcelona.",
+        "quote": "He made his La Liga debut on 2 May 2023, starting and being sent off in a 1–0 away loss against FC Barcelona."
+      },
+      {
+        "type": "fact",
+        "text": "Herrando was a runner-up in the Copa del Rey during the 2022–23 season with Osasuna.",
+        "quote": "Copa del Rey: runner-up 2022–23"
+      },
+      {
+        "type": "event",
+        "text": "Herrando signed his first professional contract while still a youth.",
+        "quote": "On 6 December 2017, while still a youth, he signed his first professional contract until 2019."
+      },
+      {
+        "type": "event",
+        "text": "Herrando scored his first senior goal in a match against UDC Txantrea.",
+        "quote": "He scored his first senior goal on 11 October, netting the equalizer in a 1–1 home draw against UDC Txantrea",
+        "rejected": true
+      },
+      {
+        "type": "event",
+        "text": "Herrando made his first team debut as a substitute in a Copa del Rey match.",
+        "quote": "Herrando made his first team debut on 15 December 2020, coming on as a second-half substitute for goalscorer Kike Saverio in a 6–0 away routing of UD Tomares, for the season's Copa del Rey."
+      },
+      {
+        "type": "event",
+        "text": "Herrando made his La Liga debut and was sent off in a match against FC Barcelona.",
+        "quote": "He made his La Liga debut on 2 May 2023, starting and being sent off in a 1–0 away loss against FC Barcelona.",
+        "rejected": true,
+        "reason": "check: same quote as a kept fact"
+      }
+    ],
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
+  },
+  "team": "Osasuna",
+  "squad_number": 5
+}

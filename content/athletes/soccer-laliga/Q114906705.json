@@ -1,0 +1,105 @@
+{
+  "id": "Q114906705",
+  "name": "Pablo Durán",
+  "sport": "soccer",
+  "reviewed": false,
+  "description": "Galician footballer",
+  "birth_date": "2001-05-25",
+  "birth_place": "Tomiño",
+  "countries": [
+    "Spain"
+  ],
+  "positions": [
+    "forward"
+  ],
+  "height_cm": 176,
+  "intro": {
+    "text": "Pablo Durán Fernández is a Spanish professional footballer who plays for La Liga club Celta de Vigo. Mainly a forward, he can also play as a winger.",
+    "source_url": "https://en.wikipedia.org/wiki/Pablo_Dur%C3%A1n",
+    "licence": "CC BY-SA 4.0"
+  },
+  "photo": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a9/Fot_pablito.jpg/960px-Fot_pablito.jpg",
+    "page_url": "https://commons.wikimedia.org/wiki/File:Fot_pablito.jpg",
+    "credit": "Galizianwiki",
+    "licence": "CC BY-SA 4.0",
+    "licence_url": "https://creativecommons.org/licenses/by-sa/4.0"
+  },
+  "teams": [],
+  "awards": [],
+  "facts": [],
+  "events": [],
+  "links": {
+    "wikipedia": "https://en.wikipedia.org/wiki/Pablo_Dur%C3%A1n"
+  },
+  "sources": [
+    "https://www.wikidata.org/wiki/Q114906705",
+    "https://en.wikipedia.org/wiki/Pablo_Dur%C3%A1n",
+    "https://commons.wikimedia.org/wiki/File:Fot_pablito.jpg"
+  ],
+  "review": {
+    "status": "checked",
+    "flags": [
+      "no_teams",
+      "fewer_than_3_facts",
+      "no_facts",
+      "club_not_in_teams",
+      "no_national_spell"
+    ],
+    "evidence": [
+      {
+        "type": "fact",
+        "text": "Pablo Durán was born on 25 May 2001 in Tomiño, Pontevedra, Galicia.",
+        "quote": "Pablo Durán Fernández (born 25 May 2001) is a Spanish professional footballer who plays for La Liga club Celta de Vigo.",
+        "rejected": true
+      },
+      {
+        "type": "fact",
+        "text": "Durán scored nine goals in ten appearances for Porriño Industrial FC during the 2020–21 season.",
+        "quote": "he subsequently signed for the club and scored nine goals in ten appearances during the 2020–21 season.",
+        "rejected": true
+      },
+      {
+        "type": "fact",
+        "text": "Durán signed a five-year contract with RC Celta de Vigo on 9 August 2022.",
+        "quote": "On 8 August 2022, Compostela announced the transfer of Durán to La Liga side RC Celta de Vigo; he signed a five-year contract with the club the following day",
+        "rejected": true,
+        "reason": "check: number(s) 9 not in the quote"
+      },
+      {
+        "type": "fact",
+        "text": "Durán made his La Liga debut on 29 October 2022 as a substitute in a match against UD Almería.",
+        "quote": "He made his first team – and La Liga – debut on 29 October, coming on as a late substitute for Javi Galán in a 3–1 away loss to UD Almería.",
+        "rejected": true,
+        "reason": "check: number(s) 2022 not in the quote"
+      },
+      {
+        "type": "event",
+        "text": "Durán scored nine goals in ten appearances for Porriño Industrial FC.",
+        "quote": "he subsequently signed for the club and scored nine goals in ten appearances during the 2020–21 season.",
+        "rejected": true
+      },
+      {
+        "type": "event",
+        "text": "Durán signed a two-year contract with SD Compostela.",
+        "quote": "On 5 July 2021, Durán moved straight to Segunda División RFEF after signing a two-year contract with SD Compostela.",
+        "rejected": true
+      },
+      {
+        "type": "event",
+        "text": "Durán signed a five-year contract with RC Celta de Vigo.",
+        "quote": "On 8 August 2022, Compostela announced the transfer of Durán to La Liga side RC Celta de Vigo; he signed a five-year contract with the club the following day",
+        "rejected": true
+      },
+      {
+        "type": "event",
+        "text": "Durán made his first team and La Liga debut as a substitute against UD Almería.",
+        "quote": "He made his first team – and La Liga – debut on 29 October, coming on as a late substitute for Javi Galán in a 3–1 away loss to UD Almería.",
+        "rejected": true
+      }
+    ],
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
+  },
+  "team": "Celta Vigo",
+  "squad_number": 11
+}
