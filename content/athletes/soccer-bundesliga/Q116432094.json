@@ -1,0 +1,140 @@
+{
+  "id": "Q116432094",
+  "name": "Brajan Gruda",
+  "sport": "soccer",
+  "reviewed": false,
+  "description": "German association football player (born 2004)",
+  "birth_date": "2004-05-31",
+  "countries": [
+    "Germany"
+  ],
+  "positions": [
+    "midfielder"
+  ],
+  "height_cm": 178,
+  "intro": {
+    "text": "Brajan Gruda is a German professional footballer who plays as an attacking midfielder for Bundesliga club RB Leipzig, on loan from Premier League club Brighton & Hove Albion, and the Germany national team.",
+    "source_url": "https://en.wikipedia.org/wiki/Brajan_Gruda",
+    "licence": "CC BY-SA 4.0"
+  },
+  "teams": [
+    {
+      "team_id": "Q105254",
+      "team_name": "1. FSV Mainz 05",
+      "kind": "club",
+      "start": "2023",
+      "end": "2024",
+      "loan": false,
+      "stats": {
+        "appearances": 30,
+        "goals": 4
+      }
+    },
+    {
+      "team_id": "Q19453",
+      "team_name": "Brighton & Hove Albion F.C.",
+      "kind": "club",
+      "start": "2024",
+      "loan": false,
+      "stats": {}
+    },
+    {
+      "team_id": "Q702455",
+      "team_name": "RB Leipzig",
+      "kind": "club",
+      "start": "2026",
+      "loan": false,
+      "stats": {}
+    }
+  ],
+  "awards": [],
+  "facts": [
+    {
+      "text": "Gruda won the Fritz Walter Medal U19 Silver in 2023.",
+      "source_url": "https://en.wikipedia.org/wiki/Brajan_Gruda"
+    },
+    {
+      "text": "Gruda scored his first goal in English football on 10 May 2025.",
+      "source_url": "https://en.wikipedia.org/wiki/Brajan_Gruda"
+    }
+  ],
+  "events": [],
+  "links": {
+    "wikipedia": "https://en.wikipedia.org/wiki/Brajan_Gruda",
+    "instagram": "grudabrajan"
+  },
+  "sources": [
+    "https://www.wikidata.org/wiki/Q116432094",
+    "https://en.wikipedia.org/wiki/Brajan_Gruda"
+  ],
+  "review": {
+    "status": "checked",
+    "flags": [
+      "no_photo",
+      "fewer_than_3_facts",
+      "position_from_list",
+      "no_national_spell"
+    ],
+    "evidence": [
+      {
+        "type": "fact",
+        "text": "Brajan Gruda was born on 31 May 2004.",
+        "quote": "born 31 May 2004",
+        "rejected": true,
+        "reason": "check: only repeats the birth date"
+      },
+      {
+        "type": "fact",
+        "text": "Gruda signed his first professional contract with Mainz 05 in November 2022.",
+        "quote": "signed his first professional contract with the club in November 2022",
+        "rejected": true
+      },
+      {
+        "type": "fact",
+        "text": "Gruda won the Fritz Walter Medal U19 Silver in 2023.",
+        "quote": "Fritz Walter Medal U19 Silver: 2023"
+      },
+      {
+        "type": "fact",
+        "text": "Gruda scored his first goal in English football on 10 May 2025.",
+        "quote": "On 10 May 2025, Gruda scored his first goal in English football in a Premier League match during a 2–0 away win at Wolves."
+      },
+      {
+        "type": "event",
+        "text": "Gruda made his senior debut for Mainz 05 in a Bundesliga match against Borussia Dortmund.",
+        "quote": "made his senior debut on 25 January 2023 in a 2–1 home Bundesliga defeat against Borussia Dortmund",
+        "rejected": true,
+        "reason": "check: number(s) 5 not in the quote"
+      },
+      {
+        "type": "event",
+        "text": "Gruda scored his first goal for Mainz 05 in a match against Borussia Mönchengladbach.",
+        "quote": "on 6 October, he scored his first goal in a 2–2 away draw against Borussia Mönchengladbach",
+        "rejected": true
+      },
+      {
+        "type": "event",
+        "text": "Gruda signed for Brighton & Hove Albion on a contract until 2028.",
+        "quote": "On 14 August 2024, Gruda signed for Premier League club Brighton & Hove Albion on a contract until 2028",
+        "rejected": true,
+        "reason": "check: transfer that repeats a team spell"
+      },
+      {
+        "type": "event",
+        "text": "Gruda joined RB Leipzig on a six-month loan from Brighton.",
+        "quote": "On 2 February 2026, Gruda returned to Germany and joined Bundesliga club RB Leipzig, on a six-month loan until the end of the season",
+        "rejected": true
+      },
+      {
+        "type": "event",
+        "text": "Gruda made his debut for the Germany senior national team and scored a goal against Serbia.",
+        "quote": "Against the former in Belgrade, he made his début and scored his side's third goal in an eventual 3-1 victory",
+        "rejected": true
+      }
+    ],
+    "drafted_by": "qwen3.6-35b-a3b on agent07",
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
+  },
+  "team": "RB Leipzig",
+  "squad_number": 10
+}

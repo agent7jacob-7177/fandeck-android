@@ -1,0 +1,92 @@
+{
+  "id": "Q29917040",
+  "name": "Sebastian Klaas",
+  "sport": "soccer",
+  "reviewed": false,
+  "description": "association football player",
+  "birth_date": "1998-06-30",
+  "birth_place": "Ibbenbüren",
+  "countries": [
+    "Germany"
+  ],
+  "positions": [
+    "midfielder"
+  ],
+  "height_cm": 180,
+  "intro": {
+    "text": "Sebastian Reinhard Klaas is a German professional footballer who plays as a midfielder for Bundesliga club SC Paderborn.",
+    "source_url": "https://en.wikipedia.org/wiki/Sebastian_Klaas",
+    "licence": "CC BY-SA 4.0"
+  },
+  "teams": [
+    {
+      "team_id": "Q160530",
+      "team_name": "VfL Osnabrück",
+      "kind": "club",
+      "loan": false,
+      "stats": {}
+    }
+  ],
+  "awards": [],
+  "facts": [
+    {
+      "text": "Sebastian Klaas is a German professional footballer.",
+      "source_url": "https://en.wikipedia.org/wiki/Sebastian_Klaas"
+    }
+  ],
+  "events": [
+    {
+      "date": "2022-05-12",
+      "kind": "other",
+      "text": "Sebastian Klaas signed with SC Paderborn.",
+      "source_url": "https://en.wikipedia.org/wiki/Sebastian_Klaas"
+    }
+  ],
+  "links": {
+    "wikipedia": "https://en.wikipedia.org/wiki/Sebastian_Klaas"
+  },
+  "sources": [
+    "https://www.wikidata.org/wiki/Q29917040",
+    "https://en.wikipedia.org/wiki/Sebastian_Klaas"
+  ],
+  "review": {
+    "status": "checked",
+    "flags": [
+      "no_photo",
+      "no_club_stats",
+      "fewer_than_3_facts",
+      "club_not_in_teams",
+      "no_national_spell"
+    ],
+    "evidence": [
+      {
+        "type": "fact",
+        "text": "Sebastian Klaas was born on 30 June 1998.",
+        "quote": "Sebastian Reinhard Klaas (born 30 June 1998)",
+        "rejected": true,
+        "reason": "check: only repeats the birth date"
+      },
+      {
+        "type": "fact",
+        "text": "Sebastian Klaas plays as a midfielder.",
+        "quote": "plays as a midfielder",
+        "rejected": true,
+        "reason": "check: present-tense club or role claim"
+      },
+      {
+        "type": "fact",
+        "text": "Sebastian Klaas is a German professional footballer.",
+        "quote": "is a German professional footballer"
+      },
+      {
+        "type": "event",
+        "text": "Sebastian Klaas signed with SC Paderborn.",
+        "quote": "On 12 May 2022, Klaas signed with SC Paderborn."
+      }
+    ],
+    "drafted_by": "qwen3.6-35b-a3b on agent07",
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
+  },
+  "team": "SC Paderborn",
+  "squad_number": 26
+}

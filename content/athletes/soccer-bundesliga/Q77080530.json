@@ -1,0 +1,149 @@
+{
+  "id": "Q77080530",
+  "name": "Timo Becker",
+  "sport": "soccer",
+  "reviewed": false,
+  "description": "German footballer, born 1997",
+  "birth_date": "1997-03-25",
+  "birth_place": "Herten",
+  "countries": [
+    "Germany"
+  ],
+  "positions": [
+    "defender"
+  ],
+  "height_cm": 190,
+  "intro": {
+    "text": "Timo Becker is a German professional footballer who plays as a centre-back for Bundesliga club Schalke 04.",
+    "source_url": "https://en.wikipedia.org/wiki/Timo_Becker",
+    "licence": "CC BY-SA 4.0"
+  },
+  "photo": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/69/2025-02-19_Timo_Becker_1.jpg/960px-2025-02-19_Timo_Becker_1.jpg",
+    "page_url": "https://commons.wikimedia.org/wiki/File:2025-02-19_Timo_Becker_1.jpg",
+    "credit": "Lanthan2003",
+    "licence": "CC BY-SA 4.0",
+    "licence_url": "https://creativecommons.org/licenses/by-sa/4.0"
+  },
+  "teams": [
+    {
+      "team_id": "Q155218",
+      "team_name": "Rot-Weiss Essen",
+      "kind": "club",
+      "loan": false,
+      "stats": {}
+    }
+  ],
+  "awards": [],
+  "facts": [
+    {
+      "text": "Becker signed a three-year contract with Holstein Kiel on 10 June 2022.",
+      "source_url": "https://en.wikipedia.org/wiki/Timo_Becker"
+    },
+    {
+      "text": "He agreed to rejoin Schalke 04 on a free transfer on 7 April 2025.",
+      "source_url": "https://en.wikipedia.org/wiki/Timo_Becker"
+    }
+  ],
+  "events": [
+    {
+      "date": "2019-11-29",
+      "kind": "debut",
+      "text": "Becker made his professional debut for Schalke 04 in the Bundesliga.",
+      "source_url": "https://en.wikipedia.org/wiki/Timo_Becker"
+    },
+    {
+      "date": "2022-01",
+      "kind": "other",
+      "text": "Becker joined Hansa Rostock on loan until the end of the season.",
+      "source_url": "https://en.wikipedia.org/wiki/Timo_Becker"
+    },
+    {
+      "date": "2022-06-10",
+      "kind": "other",
+      "text": "Becker agreed to join Holstein Kiel.",
+      "source_url": "https://en.wikipedia.org/wiki/Timo_Becker"
+    }
+  ],
+  "links": {
+    "wikipedia": "https://en.wikipedia.org/wiki/Timo_Becker"
+  },
+  "sources": [
+    "https://www.wikidata.org/wiki/Q77080530",
+    "https://en.wikipedia.org/wiki/Timo_Becker",
+    "https://commons.wikimedia.org/wiki/File:2025-02-19_Timo_Becker_1.jpg"
+  ],
+  "review": {
+    "status": "checked",
+    "flags": [
+      "no_club_stats",
+      "fewer_than_3_facts",
+      "club_not_in_teams",
+      "no_national_spell"
+    ],
+    "evidence": [
+      {
+        "type": "fact",
+        "text": "Timo Becker was born on 25 March 1997.",
+        "quote": "Timo Becker (born 25 March 1997)",
+        "rejected": true,
+        "reason": "check: only repeats the birth date"
+      },
+      {
+        "type": "fact",
+        "text": "He plays as a centre-back.",
+        "quote": "plays as a centre-back",
+        "rejected": true,
+        "reason": "check: present-tense club or role claim"
+      },
+      {
+        "type": "fact",
+        "text": "Becker signed a three-year contract with Holstein Kiel on 10 June 2022.",
+        "quote": "On 10 June 2022, Becker agreed to join Holstein Kiel, signing a three-year contract."
+      },
+      {
+        "type": "fact",
+        "text": "He agreed to rejoin Schalke 04 on a free transfer on 7 April 2025.",
+        "quote": "On 7 April 2025, Becker agreed to rejoin Schalke 04 on a free transfer"
+      },
+      {
+        "type": "fact",
+        "text": "Becker won the 2. Bundesliga title with Schalke 04 in the 2025–26 season.",
+        "quote": "2. Bundesliga: 2025–26",
+        "rejected": true
+      },
+      {
+        "type": "event",
+        "text": "Becker made his professional debut for Schalke 04 in the Bundesliga.",
+        "quote": "Becker made his professional debut for Schalke 04 in the Bundesliga on 29 November 2019"
+      },
+      {
+        "type": "event",
+        "text": "Becker joined Hansa Rostock on loan until the end of the season.",
+        "quote": "In January 2022, he joined Hansa Rostock on loan until the end of the season."
+      },
+      {
+        "type": "event",
+        "text": "Becker agreed to join Holstein Kiel.",
+        "quote": "On 10 June 2022, Becker agreed to join Holstein Kiel"
+      },
+      {
+        "type": "event",
+        "text": "Becker agreed to rejoin Schalke 04 on a free transfer.",
+        "quote": "On 7 April 2025, Becker agreed to rejoin Schalke 04 on a free transfer",
+        "rejected": true,
+        "reason": "check: same quote as a kept fact"
+      },
+      {
+        "type": "event",
+        "text": "Becker won the 2. Bundesliga with Schalke 04.",
+        "quote": "2. Bundesliga: 2025–26",
+        "rejected": true
+      }
+    ],
+    "drafted_by": "qwen3.6-35b-a3b on agent07",
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
+  },
+  "team": "Schalke 04",
+  "squad_number": 5
+}

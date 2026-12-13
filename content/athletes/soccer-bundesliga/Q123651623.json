@@ -1,0 +1,95 @@
+{
+  "id": "Q123651623",
+  "name": "Deniz Zeitler",
+  "sport": "soccer",
+  "reviewed": false,
+  "description": "German footballer (born 2006",
+  "birth_date": "2006-12-13",
+  "birth_place": "Ingolstadt",
+  "countries": [
+    "Germany"
+  ],
+  "positions": [
+    "forward"
+  ],
+  "intro": {
+    "text": "Deniz Zeitler is a German professional footballer who plays as a forward for Bundesliga club Paderborn 07, on loan from TSG Hoffenheim.",
+    "source_url": "https://en.wikipedia.org/wiki/Deniz_Zeitler",
+    "licence": "CC BY-SA 4.0"
+  },
+  "teams": [],
+  "awards": [],
+  "facts": [
+    {
+      "text": "Deniz Zeitler signed for Bundesliga side TSG Hoffenheim ahead of the 2025–26 season.",
+      "source_url": "https://en.wikipedia.org/wiki/Deniz_Zeitler"
+    }
+  ],
+  "events": [
+    {
+      "date": "2025-05-14",
+      "kind": "debut",
+      "text": "Deniz Zeitler made his debut for the Germany national under-19 football team in a friendly against Denmark.",
+      "source_url": "https://en.wikipedia.org/wiki/Deniz_Zeitler"
+    }
+  ],
+  "links": {
+    "wikipedia": "https://en.wikipedia.org/wiki/Deniz_Zeitler"
+  },
+  "sources": [
+    "https://www.wikidata.org/wiki/Q123651623",
+    "https://en.wikipedia.org/wiki/Deniz_Zeitler"
+  ],
+  "review": {
+    "status": "checked",
+    "flags": [
+      "no_photo",
+      "no_teams",
+      "fewer_than_3_facts",
+      "position_from_list",
+      "club_not_in_teams",
+      "no_national_spell"
+    ],
+    "evidence": [
+      {
+        "type": "fact",
+        "text": "Deniz Zeitler was born on 13 December 2006 in Ingolstadt, Germany.",
+        "quote": "Deniz Zeitler (born 13 December 2006) is a German professional footballer... Born in Ingolstadt, Germany",
+        "rejected": true
+      },
+      {
+        "type": "fact",
+        "text": "Zeitler made thirty-four league appearances and scored eight goals for FC Ingolstadt 04 senior team after being promoted in 2023.",
+        "quote": "he was promoted to the club's senior team in 2023, where he made thirty-four league appearances and scored eight goals.",
+        "rejected": true
+      },
+      {
+        "type": "fact",
+        "text": "Deniz Zeitler signed for Bundesliga side TSG Hoffenheim ahead of the 2025–26 season.",
+        "quote": "Ahead of the 2025–26 season, he signed for Bundesliga side TSG Hoffenheim."
+      },
+      {
+        "type": "event",
+        "text": "Deniz Zeitler was promoted to the senior team of FC Ingolstadt 04.",
+        "quote": "he was promoted to the club's senior team in 2023",
+        "rejected": true
+      },
+      {
+        "type": "event",
+        "text": "Deniz Zeitler signed for TSG Hoffenheim ahead of the 2025–26 season.",
+        "quote": "Ahead of the 2025–26 season, he signed for Bundesliga side TSG Hoffenheim.",
+        "rejected": true,
+        "reason": "check: same quote as a kept fact"
+      },
+      {
+        "type": "event",
+        "text": "Deniz Zeitler made his debut for the Germany national under-19 football team in a friendly against Denmark.",
+        "quote": "On 14 May 2025, he debuted for the Germany national under-19 football team during a 1–1 away friendly draw with the Denmark national under-19 football team."
+      }
+    ],
+    "drafted_by": "qwen3.6-35b-a3b on agent07",
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
+  },
+  "team": "SC Paderborn",
+  "squad_number": 38
+}

@@ -1,0 +1,101 @@
+{
+  "id": "Q60990665",
+  "name": "Rihito Yamamoto",
+  "sport": "soccer",
+  "reviewed": false,
+  "description": "Japanese association football player",
+  "birth_date": "2001-12-12",
+  "birth_place": "Sagamihara",
+  "countries": [
+    "Japan"
+  ],
+  "positions": [
+    "midfielder"
+  ],
+  "height_cm": 179,
+  "intro": {
+    "text": "Rihito Yamamoto  is a Japanese professional footballer who plays as a defensive midfielder for Bundesliga club SC Freiburg.",
+    "source_url": "https://en.wikipedia.org/wiki/Rihito_Yamamoto",
+    "licence": "CC BY-SA 4.0"
+  },
+  "teams": [
+    {
+      "team_id": "Q620499",
+      "team_name": "Tokyo Verdy",
+      "kind": "club",
+      "loan": false,
+      "stats": {}
+    }
+  ],
+  "awards": [],
+  "facts": [],
+  "events": [
+    {
+      "date": "2024-04-04",
+      "kind": "other",
+      "text": "Yamamoto was called up to the Japan U23 squad for the 2024 AFC U-23 Asian Cup.",
+      "source_url": "https://en.wikipedia.org/wiki/Rihito_Yamamoto"
+    },
+    {
+      "date": "2026-05-27",
+      "kind": "other",
+      "text": "Yamamoto signed a contract with German club SC Freiburg.",
+      "source_url": "https://en.wikipedia.org/wiki/Rihito_Yamamoto"
+    }
+  ],
+  "links": {
+    "wikipedia": "https://en.wikipedia.org/wiki/Rihito_Yamamoto",
+    "x": "rihito_yamamoto",
+    "instagram": "rihito_yamamoto"
+  },
+  "sources": [
+    "https://www.wikidata.org/wiki/Q60990665",
+    "https://en.wikipedia.org/wiki/Rihito_Yamamoto"
+  ],
+  "review": {
+    "status": "checked",
+    "flags": [
+      "no_photo",
+      "no_club_stats",
+      "fewer_than_3_facts",
+      "club_not_in_teams",
+      "no_national_spell"
+    ],
+    "evidence": [
+      {
+        "type": "fact",
+        "text": "Rihito Yamamoto was born on 12 December 2001.",
+        "quote": "born 12 December 2001",
+        "rejected": true,
+        "reason": "check: only repeats the birth date"
+      },
+      {
+        "type": "fact",
+        "text": "Rihito Yamamoto plays as a defensive midfielder.",
+        "quote": "plays as a defensive midfielder",
+        "rejected": true,
+        "reason": "check: present-tense club or role claim"
+      },
+      {
+        "type": "fact",
+        "text": "Rihito Yamamoto won the AFC U-23 Asian Cup with Japan U23 in 2024.",
+        "quote": "AFC U-23 Asian Cup: 2024",
+        "rejected": true
+      },
+      {
+        "type": "event",
+        "text": "Yamamoto was called up to the Japan U23 squad for the 2024 AFC U-23 Asian Cup.",
+        "quote": "On 4 April 2024, Yamamoto was called up to the Japan U23 squad for the 2024 AFC U-23 Asian Cup."
+      },
+      {
+        "type": "event",
+        "text": "Yamamoto signed a contract with German club SC Freiburg.",
+        "quote": "On 27 May 2026, Yamamoto signed a contract with German club SC Freiburg."
+      }
+    ],
+    "drafted_by": "qwen3.6-35b-a3b on agent7",
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
+  },
+  "team": "SC Freiburg",
+  "squad_number": 20
+}

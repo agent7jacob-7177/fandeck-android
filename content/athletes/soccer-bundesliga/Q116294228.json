@@ -1,0 +1,118 @@
+{
+  "id": "Q116294228",
+  "name": "Justin Diehl",
+  "sport": "soccer",
+  "reviewed": false,
+  "description": "German association football player",
+  "birth_date": "2004-11-27",
+  "birth_place": "Cologne",
+  "countries": [
+    "Germany"
+  ],
+  "positions": [
+    "forward"
+  ],
+  "height_cm": 174,
+  "intro": {
+    "text": "Justin Diehl is a German professional footballer who plays as a forward for Bundesliga club VfB Stuttgart.",
+    "source_url": "https://en.wikipedia.org/wiki/Justin_Diehl",
+    "licence": "CC BY-SA 4.0"
+  },
+  "teams": [
+    {
+      "team_id": "Q104770",
+      "team_name": "1. FC Köln",
+      "kind": "club",
+      "start": "2011-07-01",
+      "end": "2024-06-30",
+      "loan": false,
+      "stats": {}
+    },
+    {
+      "team_id": "Q4512",
+      "team_name": "VfB Stuttgart",
+      "kind": "club",
+      "start": "2024-07-01",
+      "loan": false,
+      "stats": {}
+    }
+  ],
+  "awards": [],
+  "facts": [
+    {
+      "text": "Diehl signed his first professional contract with FC Köln on 7 August 2020.",
+      "source_url": "https://en.wikipedia.org/wiki/Justin_Diehl"
+    },
+    {
+      "text": "Diehl signed a five-year contract with VfB Stuttgart on 22 May 2024.",
+      "source_url": "https://en.wikipedia.org/wiki/Justin_Diehl"
+    },
+    {
+      "text": "Diehl is a youth international for Germany who played up to the Germany U19s.",
+      "source_url": "https://en.wikipedia.org/wiki/Justin_Diehl"
+    }
+  ],
+  "events": [
+    {
+      "date": "2023-01-21",
+      "kind": "debut",
+      "text": "Justin Diehl made his professional debut for FC Köln.",
+      "source_url": "https://en.wikipedia.org/wiki/Justin_Diehl"
+    }
+  ],
+  "links": {
+    "wikipedia": "https://en.wikipedia.org/wiki/Justin_Diehl"
+  },
+  "sources": [
+    "https://www.wikidata.org/wiki/Q116294228",
+    "https://en.wikipedia.org/wiki/Justin_Diehl"
+  ],
+  "review": {
+    "status": "checked",
+    "flags": [
+      "no_photo",
+      "no_club_stats",
+      "position_from_list",
+      "no_national_spell"
+    ],
+    "evidence": [
+      {
+        "type": "fact",
+        "text": "Justin Diehl was born on 27 November 2004.",
+        "quote": "Justin Diehl (born 27 November 2004)",
+        "rejected": true,
+        "reason": "check: only repeats the birth date"
+      },
+      {
+        "type": "fact",
+        "text": "Diehl signed his first professional contract with FC Köln on 7 August 2020.",
+        "quote": "On 7 August 2020, Diehl signed his first professional contract with FC Köln until 2023."
+      },
+      {
+        "type": "fact",
+        "text": "Diehl signed a five-year contract with VfB Stuttgart on 22 May 2024.",
+        "quote": "On 22 May 2024, VfB Stuttgart announced that they had signed Diehl on a five-year-contract."
+      },
+      {
+        "type": "fact",
+        "text": "Diehl is a youth international for Germany who played up to the Germany U19s.",
+        "quote": "He is a youth international for Germany, having played up to the Germany U19s."
+      },
+      {
+        "type": "event",
+        "text": "Justin Diehl made his professional debut for FC Köln.",
+        "quote": "He made his professional debut for Köln on 21 January 2023."
+      },
+      {
+        "type": "event",
+        "text": "Justin Diehl officially joined VfB Stuttgart.",
+        "quote": "He officially joined on 1 July 2024.",
+        "rejected": true
+      }
+    ],
+    "drafted_by": "qwen3.6-35b-a3b on agent07",
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
+  },
+  "team": "VfB Stuttgart",
+  "squad_number": 31
+}

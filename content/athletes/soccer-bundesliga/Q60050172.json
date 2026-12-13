@@ -1,0 +1,177 @@
+{
+  "id": "Q60050172",
+  "name": "Valentin Gendrey",
+  "sport": "soccer",
+  "reviewed": false,
+  "description": "French association football player",
+  "birth_date": "2000-06-21",
+  "birth_place": "La Garenne-Colombes",
+  "countries": [
+    "France"
+  ],
+  "positions": [
+    "defender"
+  ],
+  "height_cm": 179,
+  "intro": {
+    "text": "Valentin André Stanislas Gendrey is a French professional footballer who plays as a right-back for German Bundesliga club TSG Hoffenheim.",
+    "source_url": "https://en.wikipedia.org/wiki/Valentin_Gendrey",
+    "licence": "CC BY-SA 4.0"
+  },
+  "teams": [
+    {
+      "team_id": "Q1450557",
+      "team_name": "France national under-18 association football team",
+      "kind": "youth",
+      "start": "2018-03",
+      "end": "2018-03",
+      "loan": false,
+      "stats": {
+        "appearances": 4,
+        "goals": 0
+      }
+    },
+    {
+      "team_id": "Q109500449",
+      "team_name": "Amiens SC II",
+      "kind": "club",
+      "start": "2019-08",
+      "end": "2020-01",
+      "loan": false,
+      "stats": {
+        "appearances": 10,
+        "goals": 0
+      }
+    },
+    {
+      "team_id": "Q866884",
+      "team_name": "Amiens SC",
+      "kind": "club",
+      "start": "2020-08",
+      "end": "2021-07",
+      "loan": false,
+      "stats": {
+        "appearances": 22,
+        "goals": 0
+      }
+    },
+    {
+      "team_id": "Q13391",
+      "team_name": "US Lecce",
+      "kind": "club",
+      "start": "2021-07",
+      "end": "2024-08-27",
+      "loan": false,
+      "stats": {
+        "appearances": 105,
+        "goals": 2
+      }
+    },
+    {
+      "team_id": "Q1277549",
+      "team_name": "France national under-21 association football team",
+      "kind": "youth",
+      "start": "2023-03",
+      "end": "2023-07",
+      "loan": false,
+      "stats": {
+        "appearances": 3,
+        "goals": 0
+      }
+    },
+    {
+      "team_id": "Q22707",
+      "team_name": "TSG 1899 Hoffenheim",
+      "kind": "club",
+      "start": "2024-08-27",
+      "loan": false,
+      "stats": {
+        "appearances": 0,
+        "goals": 0
+      }
+    }
+  ],
+  "awards": [],
+  "facts": [
+    {
+      "text": "He is of Guadeloupean descent.",
+      "source_url": "https://en.wikipedia.org/wiki/Valentin_Gendrey"
+    },
+    {
+      "text": "He is a distant cousin of former French international footballer Olivier Dacourt.",
+      "source_url": "https://en.wikipedia.org/wiki/Valentin_Gendrey"
+    }
+  ],
+  "events": [
+    {
+      "date": "2020-08-22",
+      "kind": "debut",
+      "text": "Gendrey made his professional debut with Amiens in a 1–0 Ligue 2 win over AS Nancy.",
+      "source_url": "https://en.wikipedia.org/wiki/Valentin_Gendrey"
+    }
+  ],
+  "links": {
+    "wikipedia": "https://en.wikipedia.org/wiki/Valentin_Gendrey"
+  },
+  "sources": [
+    "https://www.wikidata.org/wiki/Q60050172",
+    "https://en.wikipedia.org/wiki/Valentin_Gendrey"
+  ],
+  "review": {
+    "status": "checked",
+    "flags": [
+      "no_photo",
+      "fewer_than_3_facts",
+      "no_national_spell"
+    ],
+    "evidence": [
+      {
+        "type": "fact",
+        "text": "Valentin Gendrey was born on 21 June 2000.",
+        "quote": "Valentin André Stanislas Gendrey (born 21 June 2000)",
+        "rejected": true,
+        "reason": "check: only repeats the birth date"
+      },
+      {
+        "type": "fact",
+        "text": "He is of Guadeloupean descent.",
+        "quote": "Gendrey is of Guadeloupean descent"
+      },
+      {
+        "type": "fact",
+        "text": "He is a distant cousin of former French international footballer Olivier Dacourt.",
+        "quote": "a distant cousin of the former French international footballer Olivier Dacourt"
+      },
+      {
+        "type": "fact",
+        "text": "Gendrey plays as a right-back.",
+        "quote": "plays as a right-back",
+        "rejected": true,
+        "reason": "check: present-tense club or role claim"
+      },
+      {
+        "type": "event",
+        "text": "Gendrey made his professional debut with Amiens in a 1–0 Ligue 2 win over AS Nancy.",
+        "quote": "Gendrey made his professional debut with Amiens in a 1–0 Ligue 2 win over AS Nancy on 22 August 2020."
+      },
+      {
+        "type": "event",
+        "text": "Gendrey joined the club Lecce.",
+        "quote": "On 29 July 2021, he joined Lecce.",
+        "rejected": true,
+        "reason": "check: transfer that repeats a team spell"
+      },
+      {
+        "type": "event",
+        "text": "Gendrey signed with TSG Hoffenheim in Germany.",
+        "quote": "On 27 August 2024, Gendrey signed with TSG Hoffenheim in Germany.",
+        "rejected": true,
+        "reason": "check: transfer that repeats a team spell"
+      }
+    ],
+    "drafted_by": "qwen3.6-35b-a3b on agent07",
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
+  },
+  "team": "TSG Hoffenheim",
+  "squad_number": 15
+}

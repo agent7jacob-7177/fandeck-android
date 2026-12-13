@@ -1,0 +1,124 @@
+{
+  "id": "Q111626301",
+  "name": "Tom Rothe",
+  "sport": "soccer",
+  "reviewed": false,
+  "description": "German association football player",
+  "birth_date": "2004-10-29",
+  "birth_place": "Rendsburg",
+  "countries": [
+    "Germany"
+  ],
+  "positions": [
+    "defender"
+  ],
+  "height_cm": 193,
+  "intro": {
+    "text": "Tom Alexander Rothe is a German professional footballer who plays as a left-back for Bundesliga club Union Berlin.",
+    "source_url": "https://en.wikipedia.org/wiki/Tom_Rothe",
+    "licence": "CC BY-SA 4.0"
+  },
+  "photo": {
+    "url": "https://upload.wikimedia.org/wikipedia/commons/2/2e/Holstein-Kiel-Aufstiegsfeier-2024-msu-0186-%28Tom-Rothe%29.jpg",
+    "page_url": "https://commons.wikimedia.org/wiki/File:Holstein-Kiel-Aufstiegsfeier-2024-msu-0186-(Tom-Rothe).jpg",
+    "credit": "Matthias Süßen",
+    "licence": "CC BY-SA 4.0",
+    "licence_url": "https://creativecommons.org/licenses/by-sa/4.0"
+  },
+  "teams": [],
+  "awards": [],
+  "facts": [
+    {
+      "text": "Rothe joined Borussia Dortmund from FC St. Pauli in 2021.",
+      "source_url": "https://en.wikipedia.org/wiki/Tom_Rothe"
+    },
+    {
+      "text": "Rothe signed with Union Berlin on 7 August 2024.",
+      "source_url": "https://en.wikipedia.org/wiki/Tom_Rothe"
+    }
+  ],
+  "events": [
+    {
+      "date": "2022-04-16",
+      "kind": "debut",
+      "text": "Rothe made his debut and scored against Wolfsburg in a 6–1 win.",
+      "source_url": "https://en.wikipedia.org/wiki/Tom_Rothe"
+    },
+    {
+      "date": "2023-06-27",
+      "kind": "other",
+      "text": "Rothe joined Holstein Kiel on a one-year loan move.",
+      "source_url": "https://en.wikipedia.org/wiki/Tom_Rothe"
+    }
+  ],
+  "links": {
+    "wikipedia": "https://en.wikipedia.org/wiki/Tom_Rothe"
+  },
+  "sources": [
+    "https://www.wikidata.org/wiki/Q111626301",
+    "https://en.wikipedia.org/wiki/Tom_Rothe",
+    "https://commons.wikimedia.org/wiki/File:Holstein-Kiel-Aufstiegsfeier-2024-msu-0186-(Tom-Rothe).jpg"
+  ],
+  "review": {
+    "status": "checked",
+    "flags": [
+      "no_teams",
+      "fewer_than_3_facts",
+      "club_not_in_teams",
+      "no_national_spell"
+    ],
+    "evidence": [
+      {
+        "type": "fact",
+        "text": "Tom Rothe was born on 29 October 2004.",
+        "quote": "Tom Alexander Rothe (born 29 October 2004)",
+        "rejected": true,
+        "reason": "check: only repeats the birth date"
+      },
+      {
+        "type": "fact",
+        "text": "Rothe plays as a left-back.",
+        "quote": "plays as a left-back",
+        "rejected": true,
+        "reason": "check: present-tense club or role claim"
+      },
+      {
+        "type": "fact",
+        "text": "Rothe joined Borussia Dortmund from FC St. Pauli in 2021.",
+        "quote": "Rothe joined Borussia Dortmund from FC St. Pauli in 2021."
+      },
+      {
+        "type": "fact",
+        "text": "Rothe signed with Union Berlin on 7 August 2024.",
+        "quote": "On 7 August 2024, Rothe signed with Union Berlin."
+      },
+      {
+        "type": "event",
+        "text": "Rothe joined Borussia Dortmund from FC St. Pauli.",
+        "quote": "Rothe joined Borussia Dortmund from FC St. Pauli in 2021.",
+        "rejected": true,
+        "reason": "check: same quote as a kept fact"
+      },
+      {
+        "type": "event",
+        "text": "Rothe made his debut and scored against Wolfsburg in a 6–1 win.",
+        "quote": "On 16 April 2022, he scored on his debut against Wolfsburg in a 6–1 win."
+      },
+      {
+        "type": "event",
+        "text": "Rothe joined Holstein Kiel on a one-year loan move.",
+        "quote": "On 27 June 2023, he joined Holstein Kiel on a one-year loan move."
+      },
+      {
+        "type": "event",
+        "text": "Rothe signed with Union Berlin.",
+        "quote": "On 7 August 2024, Rothe signed with Union Berlin.",
+        "rejected": true
+      }
+    ],
+    "drafted_by": "qwen3.6-35b-a3b on agent7",
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
+  },
+  "team": "Union Berlin",
+  "squad_number": 15
+}

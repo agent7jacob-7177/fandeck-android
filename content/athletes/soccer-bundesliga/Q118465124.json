@@ -1,0 +1,164 @@
+{
+  "id": "Q118465124",
+  "name": "Noah Darvich",
+  "sport": "soccer",
+  "reviewed": false,
+  "description": "footballer (born 2006)",
+  "birth_date": "2006-09-25",
+  "birth_place": "Bad Krozingen",
+  "countries": [
+    "Germany"
+  ],
+  "positions": [
+    "midfielder"
+  ],
+  "height_cm": 184,
+  "intro": {
+    "text": "Noah Yanis Darvich is a German professional footballer who plays as an attacking midfielder for Bundesliga club SV Elversberg, on loan from VfB Stuttgart.",
+    "source_url": "https://en.wikipedia.org/wiki/Noah_Darvich",
+    "licence": "CC BY-SA 4.0"
+  },
+  "teams": [
+    {
+      "team_id": "Q1202759",
+      "team_name": "Germany national under-16 football team",
+      "kind": "youth",
+      "start": "2021",
+      "end": "2022",
+      "loan": false,
+      "stats": {}
+    },
+    {
+      "team_id": "Q319699",
+      "team_name": "Germany national under-17 association football team",
+      "kind": "youth",
+      "start": "2022",
+      "end": "2023",
+      "loan": false,
+      "stats": {}
+    },
+    {
+      "team_id": "Q10467",
+      "team_name": "FC Barcelona Atlètic",
+      "kind": "club",
+      "start": "2023",
+      "end": "2025",
+      "loan": false,
+      "stats": {
+        "appearances": 46,
+        "goals": 1
+      }
+    },
+    {
+      "team_id": "Q2016992",
+      "team_name": "Germany national under-18 football team",
+      "kind": "youth",
+      "start": "2024",
+      "loan": false,
+      "stats": {}
+    },
+    {
+      "team_id": "Q4512",
+      "team_name": "VfB Stuttgart",
+      "kind": "club",
+      "start": "2025",
+      "loan": false,
+      "stats": {}
+    }
+  ],
+  "awards": [],
+  "facts": [
+    {
+      "text": "Darvich received the Fritz Walter Medal U17 Silver in 2023.",
+      "source_url": "https://en.wikipedia.org/wiki/Noah_Darvich"
+    }
+  ],
+  "events": [
+    {
+      "date": "2026-06-25",
+      "kind": "other",
+      "text": "Darvich moved to SV Elversberg on a season-long loan.",
+      "source_url": "https://en.wikipedia.org/wiki/Noah_Darvich"
+    }
+  ],
+  "links": {
+    "wikipedia": "https://en.wikipedia.org/wiki/Noah_Darvich",
+    "instagram": "noahdarvich"
+  },
+  "sources": [
+    "https://www.wikidata.org/wiki/Q118465124",
+    "https://en.wikipedia.org/wiki/Noah_Darvich"
+  ],
+  "review": {
+    "status": "checked",
+    "flags": [
+      "no_photo",
+      "fewer_than_3_facts",
+      "position_from_list",
+      "club_not_in_teams",
+      "no_national_spell"
+    ],
+    "evidence": [
+      {
+        "type": "fact",
+        "text": "Noah Darvich was born on 25 September 2006.",
+        "quote": "Noah Yanis Darvich (born 25 September 2006)",
+        "rejected": true,
+        "reason": "check: only repeats the birth date"
+      },
+      {
+        "type": "fact",
+        "text": "Darvich signed for Barcelona Atlètic from SC Freiburg in a deal worth €5 million.",
+        "quote": "Darvich joined FC Barcelona Atlètic from Bundesliga club SC Freiburg in a deal worth €5 million.",
+        "rejected": true
+      },
+      {
+        "type": "fact",
+        "text": "Darvich received the Fritz Walter Medal U17 Silver in 2023.",
+        "quote": "Fritz Walter Medal U17 Silver: 2023"
+      },
+      {
+        "type": "fact",
+        "text": "Darvich is an attacking midfielder who plays for SV Elversberg on loan from VfB Stuttgart.",
+        "quote": "plays as an attacking midfielder for Bundesliga club SV Elversberg, on loan from  VfB Stuttgart.",
+        "rejected": true,
+        "reason": "check: present-tense club or role claim"
+      },
+      {
+        "type": "event",
+        "text": "Darvich won the UEFA European Under-17 Championship with Germany.",
+        "quote": "UEFA European Under-17 Championship: 2023",
+        "rejected": true
+      },
+      {
+        "type": "event",
+        "text": "Darvich won the FIFA U-17 World Cup with Germany.",
+        "quote": "FIFA U-17 World Cup: 2023",
+        "rejected": true
+      },
+      {
+        "type": "event",
+        "text": "Darvich signed for Barcelona Atlètic.",
+        "quote": "On 8 August 2023, Darvich signed for Barcelona Atlètic.",
+        "rejected": true,
+        "reason": "check: transfer that repeats a team spell"
+      },
+      {
+        "type": "event",
+        "text": "Darvich joined VfB Stuttgart on a four-year contract.",
+        "quote": "On 1 July 2025, Darvich joined  VfB Stuttgart and signed a four-year-contract.",
+        "rejected": true,
+        "reason": "check: transfer that repeats a team spell"
+      },
+      {
+        "type": "event",
+        "text": "Darvich moved to SV Elversberg on a season-long loan.",
+        "quote": "On 25 June 2026, Darvich moved to SV Elversberg, freshly promoted to Bundesliga, on a season-long loan."
+      }
+    ],
+    "drafted_by": "qwen3.6-35b-a3b on agent7",
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
+  },
+  "team": "SV Elversberg",
+  "squad_number": 10
+}

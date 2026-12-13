@@ -1,0 +1,137 @@
+{
+  "id": "Q120804891",
+  "name": "Oscar Højlund",
+  "sport": "soccer",
+  "reviewed": false,
+  "description": "Danish footballer",
+  "birth_date": "2005-01-04",
+  "birth_place": "Copenhagen",
+  "countries": [
+    "Denmark"
+  ],
+  "positions": [
+    "midfielder"
+  ],
+  "height_cm": 184,
+  "intro": {
+    "text": "Oscar Winther Højlund is a Danish professional footballer who plays as a midfielder for Bundesliga club Eintracht Frankfurt.",
+    "source_url": "https://en.wikipedia.org/wiki/Oscar_H%C3%B8jlund",
+    "licence": "CC BY-SA 4.0"
+  },
+  "photo": {
+    "url": "https://upload.wikimedia.org/wikipedia/commons/8/8a/Oscar_H%C3%B8jlund%2C_Vejle_Boldklub_-_FC_K%C3%B8benhavn%2C_29._July_2023_%28cropped%29.jpg",
+    "page_url": "https://commons.wikimedia.org/wiki/File:Oscar_H%C3%B8jlund,_Vejle_Boldklub_-_FC_K%C3%B8benhavn,_29._July_2023_(cropped).jpg",
+    "credit": "Thomas Dahlstrøm Nielsen",
+    "licence": "CC BY-SA 4.0",
+    "licence_url": "https://creativecommons.org/licenses/by-sa/4.0"
+  },
+  "teams": [
+    {
+      "team_id": "Q188430",
+      "team_name": "F.C. Copenhagen",
+      "kind": "club",
+      "loan": false,
+      "stats": {}
+    }
+  ],
+  "awards": [],
+  "facts": [
+    {
+      "text": "He is the twin brother of Schalke 04 footballer Emil Højlund.",
+      "source_url": "https://en.wikipedia.org/wiki/Oscar_H%C3%B8jlund"
+    },
+    {
+      "text": "He signed a five-year contract with Eintracht Frankfurt on 10 July 2024.",
+      "source_url": "https://en.wikipedia.org/wiki/Oscar_H%C3%B8jlund"
+    }
+  ],
+  "events": [
+    {
+      "date": "2023-07-05",
+      "kind": "debut",
+      "text": "Højlund made his unofficial debut for Copenhagen in a friendly match against Silkeborg.",
+      "source_url": "https://en.wikipedia.org/wiki/Oscar_H%C3%B8jlund"
+    },
+    {
+      "date": "2024-07-10",
+      "kind": "other",
+      "text": "Højlund signed a five-year contract with Eintracht Frankfurt.",
+      "source_url": "https://en.wikipedia.org/wiki/Oscar_H%C3%B8jlund"
+    }
+  ],
+  "links": {
+    "wikipedia": "https://en.wikipedia.org/wiki/Oscar_H%C3%B8jlund"
+  },
+  "sources": [
+    "https://www.wikidata.org/wiki/Q120804891",
+    "https://en.wikipedia.org/wiki/Oscar_H%C3%B8jlund",
+    "https://commons.wikimedia.org/wiki/File:Oscar_H%C3%B8jlund,_Vejle_Boldklub_-_FC_K%C3%B8benhavn,_29._July_2023_(cropped).jpg"
+  ],
+  "review": {
+    "status": "checked",
+    "flags": [
+      "no_club_stats",
+      "fewer_than_3_facts",
+      "club_not_in_teams",
+      "no_national_spell"
+    ],
+    "evidence": [
+      {
+        "type": "fact",
+        "text": "Oscar Højlund is a Danish professional footballer born on 4 January 2005.",
+        "quote": "Oscar Winther Højlund (born 4 January 2005) is a Danish professional footballer",
+        "rejected": true,
+        "reason": "check: only repeats the birth date"
+      },
+      {
+        "type": "fact",
+        "text": "He is the twin brother of Schalke 04 footballer Emil Højlund.",
+        "quote": "He is the twin brother of Schalke 04 footballer Emil Højlund"
+      },
+      {
+        "type": "fact",
+        "text": "Højlund plays as a midfielder for Eintracht Frankfurt.",
+        "quote": "plays as a midfielder for Bundesliga club Eintracht Frankfurt",
+        "rejected": true,
+        "reason": "check: present-tense club or role claim"
+      },
+      {
+        "type": "fact",
+        "text": "He signed a five-year contract with Eintracht Frankfurt on 10 July 2024.",
+        "quote": "On 10 July 2024, it was announced that Højlund had signed a five-year contract with German club Eintracht Frankfurt"
+      },
+      {
+        "type": "event",
+        "text": "Højlund and his brother Emil extended their contracts with Copenhagen.",
+        "quote": "The pair extended their contracts with the club on 23 December 2021.",
+        "rejected": true
+      },
+      {
+        "type": "event",
+        "text": "Højlund made his unofficial debut for Copenhagen in a friendly match against Silkeborg.",
+        "quote": "Højlund made his unofficial debut for the club in a friendly match against Silkeborg in a 2–1 win on 5 July 2023."
+      },
+      {
+        "type": "event",
+        "text": "Højlund made his Superliga debut coming on as a substitute against Lyngby.",
+        "quote": "He made his Superliga debut on 22 July, coming on as a substitute alongside his brother Emil as Copenhagen beat Lyngby 2–1.",
+        "rejected": true
+      },
+      {
+        "type": "event",
+        "text": "Højlund made his European bow for Copenhagen in a UEFA Champions League qualification match against Breiðablik.",
+        "quote": "The following month he made his European bow for Copenhagen, coming on as a second-half substitute for Elias Achouri in a 6–3 win against Icelandic opposition Breiðablik in qualification for the UEFA Champions League on 2 August.",
+        "rejected": true
+      },
+      {
+        "type": "event",
+        "text": "Højlund signed a five-year contract with Eintracht Frankfurt.",
+        "quote": "On 10 July 2024, it was announced that Højlund had signed a five-year contract with German club Eintracht Frankfurt until June 2029."
+      }
+    ],
+    "drafted_by": "qwen3.6-35b-a3b on agent7",
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
+  },
+  "team": "Eintracht Frankfurt",
+  "squad_number": 6
+}
