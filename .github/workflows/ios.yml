@@ -17,6 +17,9 @@ permissions:
 
 env:
   SIMULATOR: iPhone 18 Pro
+  # App Store sets (task 1005): 6.9-inch iPhone and 13-inch iPad simulators, made on push to main and Run workflow.
+  APPSTORE_IPHONE_LARGE: iPhone 18 Pro Max
+  APPSTORE_IPAD: iPad Pro 13-inch (M5)
 
 jobs:
   # Task 874: path filtering happens here, not in `on:`. A workflow skipped by `paths:` never reports its
@@ -42,7 +45,7 @@ jobs:
           BEFORE: ${{ github.event.before }}
           AFTER: ${{ github.sha }}
           # Same list as the old workflow-level `paths:` filter.
-          PATTERN: '^(shared/|iosApp/|app/src/main/assets/content/|gradle/|[^/]*\.gradle\.kts$|gradle\.properties$|gradlew$|scripts/ios-screenshots\.sh$|\.github/workflows/ios\.yml$)'
+          PATTERN: '^(shared/|iosApp/|app/src/main/assets/content/|gradle/|[^/]*\.gradle\.kts$|gradle\.properties$|gradlew$|scripts/ios-screenshots\.sh$|scripts/appstore-flatten\.sh$|scripts/flatten-png\.swift$|\.github/workflows/ios\.yml$)'
           MODE: only-matching
         run: |
           set -euo pipefail
@@ -109,6 +112,21 @@ jobs:
       - name: Launch and screenshot every main screen
         run: IOS_SIMULATOR="$SIMULATOR" scripts/ios-screenshots.sh build/dd/Build/Products/Debug-iphonesimulator/iosApp.app build/ios-screenshots
 
+      - name: App Store sets on the 6.9-inch iPhone and the 13-inch iPad
+        # Skipped on pull requests (several extra minutes); push to main and Run workflow make them.
+        if: github.event_name != 'pull_request'
+        run: |
+          app=build/dd/Build/Products/Debug-iphonesimulator/iosApp.app
+          IOS_SIMULATOR="$APPSTORE_IPHONE_LARGE" scripts/ios-screenshots.sh "$app" build/appstore-raw/iphone-6.9in
+          IOS_SIMULATOR="$APPSTORE_IPAD" scripts/ios-screenshots.sh "$app" build/appstore-raw/ipad-13in
+
+      - name: Flatten the App Store screenshots (no alpha) and check their sizes
+        run: |
+          sets=(build/ios-screenshots:appstore-iphone-6.3in-1206x2622:1206x2622)
+          [ -d build/appstore-raw/iphone-6.9in ] && sets+=(build/appstore-raw/iphone-6.9in:appstore-iphone-6.9in-1320x2868:1320x2868)
+          [ -d build/appstore-raw/ipad-13in ] && sets+=(build/appstore-raw/ipad-13in:appstore-ipad-13in-2064x2752:2064x2752)
+          scripts/appstore-flatten.sh build/appstore "${sets[@]}"
+
       - name: Upload screenshots
         if: always()
         uses: actions/upload-artifact@v7
@@ -117,6 +135,32 @@ jobs:
           path: build/ios-screenshots/**
           retention-days: 14
           if-no-files-found: warn
+
+      - name: Upload appstore-iphone-6.3in-1206x2622
+        uses: actions/upload-artifact@v7
+        with:
+          name: appstore-iphone-6.3in-1206x2622
+          path: build/appstore/appstore-iphone-6.3in-1206x2622/*.png
+          retention-days: 30
+          if-no-files-found: error
+
+      - name: Upload appstore-iphone-6.9in-1320x2868
+        if: github.event_name != 'pull_request'
+        uses: actions/upload-artifact@v7
+        with:
+          name: appstore-iphone-6.9in-1320x2868
+          path: build/appstore/appstore-iphone-6.9in-1320x2868/*.png
+          retention-days: 30
+          if-no-files-found: error
+
+      - name: Upload appstore-ipad-13in-2064x2752
+        if: github.event_name != 'pull_request'
+        uses: actions/upload-artifact@v7
+        with:
+          name: appstore-ipad-13in-2064x2752
+          path: build/appstore/appstore-ipad-13in-2064x2752/*.png
+          retention-days: 30
+          if-no-files-found: error
 
       - name: Upload test reports
         if: failure()
