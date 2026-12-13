@@ -1,0 +1,132 @@
+{
+  "id": "Q55865078",
+  "name": "Melvin Bard",
+  "sport": "soccer",
+  "reviewed": false,
+  "description": "French association football player",
+  "birth_date": "2000-11-06",
+  "birth_place": "Écully",
+  "countries": [
+    "France"
+  ],
+  "positions": [
+    "full-back"
+  ],
+  "height_cm": 173,
+  "intro": {
+    "text": "Melvin Michel Maxence Bard is a French professional footballer who plays as left-back or left wing-back for Premier League club Leeds United, on loan from Ligue 1 club Nice.",
+    "source_url": "https://en.wikipedia.org/wiki/Melvin_Bard",
+    "licence": "CC BY-SA 4.0"
+  },
+  "photo": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/35/RC_Lens_-_OGC_Nice_%2810-04-2022%29_42.jpg/960px-RC_Lens_-_OGC_Nice_%2810-04-2022%29_42.jpg",
+    "page_url": "https://commons.wikimedia.org/wiki/File:RC_Lens_-_OGC_Nice_(10-04-2022)_42.jpg",
+    "credit": "Supporterhéninois",
+    "licence": "CC0",
+    "licence_url": "http://creativecommons.org/publicdomain/zero/1.0/deed.en"
+  },
+  "teams": [
+    {
+      "team_id": "Q704",
+      "team_name": "Olympique Lyonnais",
+      "kind": "club",
+      "loan": false,
+      "stats": {}
+    }
+  ],
+  "awards": [],
+  "facts": [
+    {
+      "text": "Bard signed his first professional contract with Lyon on 13 August 2019.",
+      "source_url": "https://en.wikipedia.org/wiki/Melvin_Bard"
+    },
+    {
+      "text": "Nice announced the signing of Bard from Lyon on 31 July 2021.",
+      "source_url": "https://en.wikipedia.org/wiki/Melvin_Bard"
+    }
+  ],
+  "events": [
+    {
+      "date": "2019-12-06",
+      "kind": "debut",
+      "text": "Bard made his professional debut for Lyon in a 4–0 Ligue 1 win over Nîmes.",
+      "source_url": "https://en.wikipedia.org/wiki/Melvin_Bard"
+    },
+    {
+      "date": "2026-09-01",
+      "kind": "other",
+      "text": "Bard joined Leeds United on loan for the 2026–27 season.",
+      "source_url": "https://en.wikipedia.org/wiki/Melvin_Bard"
+    }
+  ],
+  "links": {
+    "wikipedia": "https://en.wikipedia.org/wiki/Melvin_Bard",
+    "instagram": "melvin_bard"
+  },
+  "sources": [
+    "https://www.wikidata.org/wiki/Q55865078",
+    "https://en.wikipedia.org/wiki/Melvin_Bard",
+    "https://commons.wikimedia.org/wiki/File:RC_Lens_-_OGC_Nice_(10-04-2022)_42.jpg"
+  ],
+  "review": {
+    "status": "checked",
+    "flags": [
+      "no_club_stats",
+      "fewer_than_3_facts",
+      "club_not_in_teams",
+      "no_national_spell"
+    ],
+    "evidence": [
+      {
+        "type": "fact",
+        "text": "Melvin Bard was born on 6 November 2000.",
+        "quote": "Melvin Michel Maxence Bard (born 6 November 2000)",
+        "rejected": true,
+        "reason": "check: only repeats the birth date"
+      },
+      {
+        "type": "fact",
+        "text": "Bard signed his first professional contract with Lyon on 13 August 2019.",
+        "quote": "On 13 August 2019, Bard signed his first professional contract with Lyon."
+      },
+      {
+        "type": "fact",
+        "text": "Nice announced the signing of Bard from Lyon on 31 July 2021.",
+        "quote": "On 31 July 2021, Ligue 1 side Nice announced the signing of Bard from Lyon."
+      },
+      {
+        "type": "fact",
+        "text": "Bard scored his first goal for Nice on 2 October 2021 in a match against Brest.",
+        "quote": "Later that year, on 2 October, he scored his first goal for the club in a 2–1 victory over Brest.",
+        "rejected": true,
+        "reason": "check: number(s) 2021 not in the quote"
+      },
+      {
+        "type": "event",
+        "text": "Bard made his professional debut for Lyon in a 4–0 Ligue 1 win over Nîmes.",
+        "quote": "He made his professional debut with Lyon in a 4–0 Ligue 1 win over Nîmes on 6 December 2019."
+      },
+      {
+        "type": "event",
+        "text": "Nice announced the signing of Bard from Lyon.",
+        "quote": "On 31 July 2021, Ligue 1 side Nice announced the signing of Bard from Lyon.",
+        "rejected": true,
+        "reason": "check: same quote as a kept fact"
+      },
+      {
+        "type": "event",
+        "text": "Bard scored his first goal for Nice in a 2–1 victory over Brest.",
+        "quote": "Later that year, on 2 October, he scored his first goal for the club in a 2–1 victory over Brest.",
+        "rejected": true
+      },
+      {
+        "type": "event",
+        "text": "Bard joined Leeds United on loan for the 2026–27 season.",
+        "quote": "On 1 September 2026, Bard joined Premier League club Leeds United on loan for the 2026–27 season."
+      }
+    ],
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
+  },
+  "team": "Leeds United",
+  "squad_number": 26
+}

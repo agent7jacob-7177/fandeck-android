@@ -1,0 +1,159 @@
+{
+  "id": "Q17064018",
+  "name": "Walter Benítez",
+  "sport": "soccer",
+  "reviewed": false,
+  "description": "Argentine association football player (born 1993)",
+  "birth_date": "1993-01-19",
+  "birth_place": "General San Martín",
+  "countries": [
+    "Argentina"
+  ],
+  "positions": [
+    "goalkeeper"
+  ],
+  "height_cm": 191,
+  "intro": {
+    "text": "Walter Daniel Benítez is an Argentine professional footballer who plays as a goalkeeper for Premier League club Crystal Palace.",
+    "source_url": "https://en.wikipedia.org/wiki/Walter_Ben%C3%ADtez_(footballer)",
+    "licence": "CC BY-SA 4.0"
+  },
+  "photo": {
+    "url": "https://upload.wikimedia.org/wikipedia/commons/e/e1/Walter_benitez_2016.jpg",
+    "page_url": "https://commons.wikimedia.org/wiki/File:Walter_benitez_2016.jpg",
+    "credit": "FedeQKC",
+    "licence": "CC BY-SA 4.0",
+    "licence_url": "https://creativecommons.org/licenses/by-sa/4.0"
+  },
+  "teams": [
+    {
+      "team_id": "Q775966",
+      "team_name": "Quilmes Atlético Club",
+      "kind": "club",
+      "start": "2012",
+      "end": "2016",
+      "loan": false,
+      "stats": {
+        "appearances": 47,
+        "goals": 0
+      }
+    },
+    {
+      "team_id": "Q1187790",
+      "team_name": "Argentina national under-20 football team",
+      "kind": "youth",
+      "start": "2013",
+      "end": "2013",
+      "loan": false,
+      "stats": {
+        "appearances": 3,
+        "goals": 0
+      }
+    },
+    {
+      "team_id": "Q185163",
+      "team_name": "OGC Nice",
+      "kind": "club",
+      "start": "2016",
+      "loan": false,
+      "stats": {
+        "appearances": 0,
+        "goals": 0
+      }
+    }
+  ],
+  "awards": [],
+  "facts": [
+    {
+      "text": "He is of Paraguayan descent through a grandfather.",
+      "source_url": "https://en.wikipedia.org/wiki/Walter_Ben%C3%ADtez_(footballer)"
+    },
+    {
+      "text": "Benítez won two Eredivisie titles, two Johan Cruyff Shields, and a KNVB Cup during his three seasons at PSV.",
+      "source_url": "https://en.wikipedia.org/wiki/Walter_Ben%C3%ADtez_(footballer)"
+    },
+    {
+      "text": "He made his international debut for Argentina on 26 March 2024 in a friendly against Costa Rica.",
+      "source_url": "https://en.wikipedia.org/wiki/Walter_Ben%C3%ADtez_(footballer)"
+    }
+  ],
+  "events": [
+    {
+      "date": "2024-03-26",
+      "kind": "debut",
+      "text": "Benítez made his debut for the Argentine senior squad.",
+      "source_url": "https://en.wikipedia.org/wiki/Walter_Ben%C3%ADtez_(footballer)"
+    }
+  ],
+  "links": {
+    "wikipedia": "https://en.wikipedia.org/wiki/Walter_Ben%C3%ADtez_(footballer)"
+  },
+  "sources": [
+    "https://www.wikidata.org/wiki/Q17064018",
+    "https://en.wikipedia.org/wiki/Walter_Ben%C3%ADtez_(footballer)",
+    "https://commons.wikimedia.org/wiki/File:Walter_benitez_2016.jpg"
+  ],
+  "review": {
+    "status": "checked",
+    "flags": [
+      "club_not_in_teams",
+      "no_national_spell"
+    ],
+    "evidence": [
+      {
+        "type": "fact",
+        "text": "Walter Benítez was born on 19 January 1993.",
+        "quote": "Walter Daniel Benítez (born 19 January 1993)",
+        "rejected": true,
+        "reason": "check: only repeats the birth date"
+      },
+      {
+        "type": "fact",
+        "text": "He is of Paraguayan descent through a grandfather.",
+        "quote": "Benítez is of Paraguayan descent through a grandfather."
+      },
+      {
+        "type": "fact",
+        "text": "Benítez won two Eredivisie titles, two Johan Cruyff Shields, and a KNVB Cup during his three seasons at PSV.",
+        "quote": "During three seasons at the club, he won two league titles, two Johan Cruyff Shields and a KNVB Cup."
+      },
+      {
+        "type": "fact",
+        "text": "He made his international debut for Argentina on 26 March 2024 in a friendly against Costa Rica.",
+        "quote": "He made his Albiceleste debut on 26 March 2024 in a friendly 3–1 win against Costa Rica."
+      },
+      {
+        "type": "event",
+        "text": "Benítez joined Ligue 1 club Nice.",
+        "quote": "before joining Ligue 1 club Nice in summer 2016.",
+        "rejected": true
+      },
+      {
+        "type": "event",
+        "text": "Benítez signed a four-year contract with Eredivisie club PSV.",
+        "quote": "He signed a four-year contract with Eredivisie club PSV in June 2022.",
+        "rejected": true
+      },
+      {
+        "type": "event",
+        "text": "Benítez reached an agreement to join Crystal Palace.",
+        "quote": "On 23 June 2025, Benítez reached an agreement to join Premier League side Crystal Palace",
+        "rejected": true
+      },
+      {
+        "type": "event",
+        "text": "Benítez made his debut for the Argentine senior squad.",
+        "quote": "He made his Albiceleste debut on 26 March 2024"
+      },
+      {
+        "type": "event",
+        "text": "Benítez made his debut for Crystal Palace in the EFL Cup against Millwall.",
+        "quote": "He made his debut in the EFL Cup against rivals Millwall on 16 September",
+        "rejected": true
+      }
+    ],
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
+  },
+  "team": "Crystal Palace",
+  "squad_number": 44
+}

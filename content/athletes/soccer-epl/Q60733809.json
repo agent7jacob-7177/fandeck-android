@@ -1,0 +1,145 @@
+{
+  "id": "Q60733809",
+  "name": "Alex Palmer",
+  "sport": "soccer",
+  "reviewed": false,
+  "description": "English association football player (born 1996)",
+  "birth_date": "1996-08-10",
+  "birth_place": "Kidderminster",
+  "countries": [
+    "England"
+  ],
+  "positions": [
+    "goalkeeper"
+  ],
+  "height_cm": 191,
+  "intro": {
+    "text": "Alexander Palmer is an English professional footballer who plays as a goalkeeper for Premier League club Ipswich Town.",
+    "source_url": "https://en.wikipedia.org/wiki/Alex_Palmer",
+    "licence": "CC BY-SA 4.0"
+  },
+  "photo": {
+    "url": "https://upload.wikimedia.org/wikipedia/commons/c/cb/Alex_Palmer.png",
+    "page_url": "https://commons.wikimedia.org/wiki/File:Alex_Palmer.png",
+    "credit": "James Cracknell",
+    "licence": "CC BY-SA 4.0",
+    "licence_url": "https://creativecommons.org/licenses/by-sa/4.0"
+  },
+  "teams": [
+    {
+      "team_id": "Q18518",
+      "team_name": "Kidderminster Harriers F.C.",
+      "kind": "club",
+      "loan": false,
+      "stats": {}
+    }
+  ],
+  "awards": [],
+  "facts": [
+    {
+      "text": "Palmer made his West Bromwich Albion league debut on 5 October 2022 against Preston North End.",
+      "source_url": "https://en.wikipedia.org/wiki/Alex_Palmer"
+    },
+    {
+      "text": "Palmer won the EFL Championship Golden Glove in the 2023–24 season, sharing the award.",
+      "source_url": "https://en.wikipedia.org/wiki/Alex_Palmer"
+    },
+    {
+      "text": "Palmer joined Ipswich Town on 3 February 2025.",
+      "source_url": "https://en.wikipedia.org/wiki/Alex_Palmer"
+    }
+  ],
+  "events": [
+    {
+      "date": "2015-05-24",
+      "kind": "debut",
+      "text": "Palmer made the bench for West Bromwich Albion for the first time as an unused substitute.",
+      "source_url": "https://en.wikipedia.org/wiki/Alex_Palmer"
+    },
+    {
+      "date": "2021-08-25",
+      "kind": "debut",
+      "text": "Palmer made his West Bromwich Albion debut in the EFL Cup second round against Arsenal.",
+      "source_url": "https://en.wikipedia.org/wiki/Alex_Palmer"
+    }
+  ],
+  "links": {
+    "wikipedia": "https://en.wikipedia.org/wiki/Alex_Palmer"
+  },
+  "sources": [
+    "https://www.wikidata.org/wiki/Q60733809",
+    "https://en.wikipedia.org/wiki/Alex_Palmer",
+    "https://commons.wikimedia.org/wiki/File:Alex_Palmer.png"
+  ],
+  "review": {
+    "status": "checked",
+    "flags": [
+      "no_club_stats",
+      "club_not_in_teams",
+      "no_national_spell"
+    ],
+    "evidence": [
+      {
+        "type": "fact",
+        "text": "Alexander Palmer was born on 10 August 1996.",
+        "quote": "Alexander Palmer (born 10 August 1996)",
+        "rejected": true,
+        "reason": "check: only repeats the birth date"
+      },
+      {
+        "type": "fact",
+        "text": "Palmer made his English Football League debut on 17 November 2018 while on loan at Oldham Athletic.",
+        "quote": "Three days later, he made his English Football League debut, playing the full match in a 3–1 win for Oldham over Cambridge United.",
+        "rejected": true
+      },
+      {
+        "type": "fact",
+        "text": "Palmer made his West Bromwich Albion league debut on 5 October 2022 against Preston North End.",
+        "quote": "On 5 October 2022, Palmer finally made his league debut for West Brom in a 1–0 away defeat at Preston North End"
+      },
+      {
+        "type": "fact",
+        "text": "Palmer won the EFL Championship Golden Glove in the 2023–24 season, sharing the award.",
+        "quote": "EFL Championship Golden Glove: 2023–24(shared)"
+      },
+      {
+        "type": "fact",
+        "text": "Palmer joined Ipswich Town on 3 February 2025.",
+        "quote": "On 3 February 2025, Palmer joined Premier League club Ipswich Town for an undisclosed fee."
+      },
+      {
+        "type": "event",
+        "text": "Palmer made the bench for West Bromwich Albion for the first time as an unused substitute.",
+        "quote": "On 24 May 2015, Palmer made the bench for West Bromwich Albion for the first time, remaining as an unused substitute in a 4–1 loss to Arsenal."
+      },
+      {
+        "type": "event",
+        "text": "Palmer made his English Football League debut playing the full match for Oldham Athletic.",
+        "quote": "Three days later, he made his English Football League debut, playing the full match in a 3–1 win for Oldham over Cambridge United.",
+        "rejected": true
+      },
+      {
+        "type": "event",
+        "text": "Palmer made his West Bromwich Albion debut in the EFL Cup second round against Arsenal.",
+        "quote": "On 25 August 2021, Palmer finally made his West Brom debut after 11 years since joining the club, starting in the 6–0 defeat against Arsenal in the EFL Cup second round."
+      },
+      {
+        "type": "event",
+        "text": "Palmer made his league debut for West Bromwich Albion in a defeat at Preston North End.",
+        "quote": "On 5 October 2022, Palmer finally made his league debut for West Brom in a 1–0 away defeat at Preston North End",
+        "rejected": true,
+        "reason": "check: same quote as a kept fact"
+      },
+      {
+        "type": "event",
+        "text": "Palmer joined Ipswich Town for an undisclosed fee.",
+        "quote": "On 3 February 2025, Palmer joined Premier League club Ipswich Town for an undisclosed fee.",
+        "rejected": true,
+        "reason": "check: same quote as a kept fact"
+      }
+    ],
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
+  },
+  "team": "Ipswich Town",
+  "squad_number": 1
+}

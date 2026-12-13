@@ -1,0 +1,130 @@
+{
+  "id": "Q135891358",
+  "name": "Aladji Bamba",
+  "sport": "soccer",
+  "reviewed": false,
+  "description": "French footballer",
+  "birth_date": "2006-07-14",
+  "birth_place": "Blois",
+  "countries": [
+    "France"
+  ],
+  "positions": [
+    "midfielder"
+  ],
+  "height_cm": 181,
+  "intro": {
+    "text": "Aladji Bamba is a French professional footballer who plays as a defensive midfielder for Premier League club Newcastle United.",
+    "source_url": "https://en.wikipedia.org/wiki/Aladji_Bamba",
+    "licence": "CC BY-SA 4.0"
+  },
+  "teams": [
+    {
+      "team_id": "Q18716",
+      "team_name": "Newcastle United F.C.",
+      "kind": "club",
+      "start": "2026-07",
+      "loan": false,
+      "stats": {
+        "appearances": 0,
+        "goals": 0
+      }
+    },
+    {
+      "team_id": "Q180305",
+      "team_name": "AS Monaco FC",
+      "kind": "club",
+      "loan": false,
+      "stats": {}
+    }
+  ],
+  "awards": [],
+  "facts": [
+    {
+      "text": "Bamba signed his first professional contract with Monaco on 22 February 2024.",
+      "source_url": "https://en.wikipedia.org/wiki/Aladji_Bamba"
+    },
+    {
+      "text": "Bamba transferred to Newcastle United on 24 July 2026 for a reported fee of £34m.",
+      "source_url": "https://en.wikipedia.org/wiki/Aladji_Bamba"
+    },
+    {
+      "text": "Bamba is of Guinean descent.",
+      "source_url": "https://en.wikipedia.org/wiki/Aladji_Bamba"
+    }
+  ],
+  "events": [
+    {
+      "date": "2025",
+      "kind": "milestone",
+      "text": "Bamba was part of the France U20s that won the Maurice Revello Tournament.",
+      "source_url": "https://en.wikipedia.org/wiki/Aladji_Bamba"
+    }
+  ],
+  "links": {
+    "wikipedia": "https://en.wikipedia.org/wiki/Aladji_Bamba"
+  },
+  "sources": [
+    "https://www.wikidata.org/wiki/Q135891358",
+    "https://en.wikipedia.org/wiki/Aladji_Bamba"
+  ],
+  "review": {
+    "status": "checked",
+    "flags": [
+      "no_photo",
+      "no_national_spell"
+    ],
+    "evidence": [
+      {
+        "type": "fact",
+        "text": "Aladji Bamba was born on 14 July 2006.",
+        "quote": "Aladji Bamba (born 14 July 2006)",
+        "rejected": true,
+        "reason": "check: only repeats the birth date"
+      },
+      {
+        "type": "fact",
+        "text": "Bamba signed his first professional contract with Monaco on 22 February 2024.",
+        "quote": "On 22 February 2024, he signed his first professional contract with Monaco."
+      },
+      {
+        "type": "fact",
+        "text": "Bamba transferred to Newcastle United on 24 July 2026 for a reported fee of £34m.",
+        "quote": "On 24 July 2026, Bamba signed for Premier League club Newcastle United on a five-year deal. The transfer fee was reported to be £34m."
+      },
+      {
+        "type": "fact",
+        "text": "Bamba is of Guinean descent.",
+        "quote": "Born in France, Bamba is of Guinean descent."
+      },
+      {
+        "type": "event",
+        "text": "Bamba signed his first professional contract with Monaco.",
+        "quote": "On 22 February 2024, he signed his first professional contract with Monaco.",
+        "rejected": true,
+        "reason": "check: same quote as a kept fact"
+      },
+      {
+        "type": "event",
+        "text": "Bamba was part of the France U20s that won the Maurice Revello Tournament.",
+        "quote": "He was part of the France U20s that won the 2025 Maurice Revello Tournament."
+      },
+      {
+        "type": "event",
+        "text": "Bamba made his senior and professional debut with Monaco in a 3–1 Ligue 1 match against Le Havre.",
+        "quote": "He made his senior and professional debut with Les Rouge et Blanc in a 3–1 Ligue 1 match against Le Havre on 16 August 2025.",
+        "rejected": true
+      },
+      {
+        "type": "event",
+        "text": "Bamba signed for Newcastle United on a five-year deal.",
+        "quote": "On 24 July 2026, Bamba signed for Premier League club Newcastle United on a five-year deal.",
+        "rejected": true,
+        "reason": "check: transfer that repeats a team spell"
+      }
+    ],
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
+  },
+  "team": "Newcastle United",
+  "squad_number": 8
+}

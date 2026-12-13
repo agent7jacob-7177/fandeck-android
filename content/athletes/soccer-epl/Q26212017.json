@@ -1,0 +1,153 @@
+{
+  "id": "Q26212017",
+  "name": "Vitaly Janelt",
+  "sport": "soccer",
+  "reviewed": false,
+  "description": "German association football player",
+  "birth_date": "1998-05-10",
+  "birth_place": "Hamburg",
+  "countries": [
+    "Germany"
+  ],
+  "positions": [
+    "midfielder"
+  ],
+  "height_cm": 184,
+  "intro": {
+    "text": "Vitaly Janelt is a German professional footballer who plays as a defensive midfielder for Premier League club Brentford and the Germany national team.",
+    "source_url": "https://en.wikipedia.org/wiki/Vitaly_Janelt",
+    "licence": "CC BY-SA 4.0"
+  },
+  "photo": {
+    "url": "https://upload.wikimedia.org/wikipedia/commons/0/0f/Vitaly_Janelt_29112025_%282%29.jpg",
+    "page_url": "https://commons.wikimedia.org/wiki/File:Vitaly_Janelt_29112025_(2).jpg",
+    "credit": "Timmy96",
+    "licence": "CC0",
+    "licence_url": "http://creativecommons.org/publicdomain/zero/1.0/deed.en"
+  },
+  "teams": [
+    {
+      "team_id": "Q105861",
+      "team_name": "VfL Bochum",
+      "kind": "club",
+      "start": "2018-07-01",
+      "end": "2020-10-02",
+      "loan": false,
+      "stats": {}
+    },
+    {
+      "team_id": "Q19571",
+      "team_name": "Brentford F.C.",
+      "kind": "club",
+      "start": "2020-10-03",
+      "loan": false,
+      "stats": {}
+    },
+    {
+      "team_id": "Q702455",
+      "team_name": "RB Leipzig",
+      "kind": "club",
+      "loan": false,
+      "stats": {}
+    }
+  ],
+  "awards": [],
+  "facts": [
+    {
+      "text": "Janelt joined RB Leipzig's academy in 2014 for a fee of €150,000.",
+      "source_url": "https://en.wikipedia.org/wiki/Vitaly_Janelt"
+    },
+    {
+      "text": "He made his senior international debut for Germany on 1 October 2026 against Serbia.",
+      "source_url": "https://en.wikipedia.org/wiki/Vitaly_Janelt"
+    }
+  ],
+  "events": [
+    {
+      "date": "2021",
+      "kind": "milestone",
+      "text": "Janelt won the EFL Championship play-offs with Brentford.",
+      "source_url": "https://en.wikipedia.org/wiki/Vitaly_Janelt"
+    }
+  ],
+  "links": {
+    "wikipedia": "https://en.wikipedia.org/wiki/Vitaly_Janelt"
+  },
+  "sources": [
+    "https://www.wikidata.org/wiki/Q26212017",
+    "https://en.wikipedia.org/wiki/Vitaly_Janelt",
+    "https://commons.wikimedia.org/wiki/File:Vitaly_Janelt_29112025_(2).jpg"
+  ],
+  "review": {
+    "status": "checked",
+    "flags": [
+      "no_club_stats",
+      "fewer_than_3_facts",
+      "no_national_spell"
+    ],
+    "evidence": [
+      {
+        "type": "fact",
+        "text": "Vitaly Janelt was born on 10 May 1998.",
+        "quote": "Vitaly Janelt (born 10 May 1998)",
+        "rejected": true,
+        "reason": "check: only repeats the birth date"
+      },
+      {
+        "type": "fact",
+        "text": "Janelt joined RB Leipzig's academy in 2014 for a fee of €150,000.",
+        "quote": "Janelt joined the academy at RB Leipzig in 2014, for a fee reported to be €150,000."
+      },
+      {
+        "type": "fact",
+        "text": "He was a member of the Germany U21 squad that won the 2021 European U21 Championship.",
+        "quote": "He was a part of the 2021 European U21 Championship-winning squad.",
+        "rejected": true
+      },
+      {
+        "type": "fact",
+        "text": "Janelt became the first Brentford player to make 100 Premier League appearances during the 2023–24 season.",
+        "quote": "during the season, Janelt became the first Brentford player to make 100 Premier League appearances.",
+        "rejected": true,
+        "reason": "check: number(s) 2023, 24 not in the quote"
+      },
+      {
+        "type": "fact",
+        "text": "He made his senior international debut for Germany on 1 October 2026 against Serbia.",
+        "quote": "On 1 October 2026, he made his senior international debut in a game against Serbia."
+      },
+      {
+        "type": "event",
+        "text": "Janelt joined the RB Leipzig academy.",
+        "quote": "Janelt joined the academy at RB Leipzig in 2014",
+        "rejected": true
+      },
+      {
+        "type": "event",
+        "text": "Janelt joined VfL Bochum on loan from RB Leipzig.",
+        "quote": "On 9 January 2017, Janelt joined 2. Bundesliga club VfL Bochum on loan",
+        "rejected": true
+      },
+      {
+        "type": "event",
+        "text": "Janelt signed with Brentford for an undisclosed fee of around £500,000.",
+        "quote": "On 3 October 2020, Janelt moved to England to sign a four-year contract with Championship club Brentford for an undisclosed fee of \"around\" £500,000.",
+        "rejected": true
+      },
+      {
+        "type": "event",
+        "text": "Janelt won the EFL Championship play-offs with Brentford.",
+        "quote": "finished Brentford's 2021 EFL Championship play-off final-winning 2020–21 season"
+      },
+      {
+        "type": "event",
+        "text": "Janelt made his senior international debut for Germany against Serbia.",
+        "quote": "On 1 October 2026, he made his senior international debut in a game against Serbia.",
+        "rejected": true
+      }
+    ],
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
+  },
+  "team": "Brentford",
+  "squad_number": 27
+}

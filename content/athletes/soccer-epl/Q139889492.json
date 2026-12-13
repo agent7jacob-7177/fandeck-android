@@ -1,0 +1,115 @@
+{
+  "id": "Q139889492",
+  "name": "Floyd Samba",
+  "sport": "soccer",
+  "reviewed": false,
+  "description": "English footballer (born 2009)",
+  "birth_date": "2009-01-15",
+  "birth_place": "Macclesfield",
+  "countries": [],
+  "positions": [
+    "midfielder"
+  ],
+  "intro": {
+    "text": "Floyd Samba is a professional footballer who plays as a midfielder for Premier League club Manchester City. Born in England, he has represented England internationally at youth level and has been called up to represent both France and Germany internationally at youth level, switching for the latter to represent the U19s since 2026.",
+    "source_url": "https://en.wikipedia.org/wiki/Floyd_Samba",
+    "licence": "CC BY-SA 4.0"
+  },
+  "teams": [],
+  "awards": [],
+  "facts": [
+    {
+      "text": "Samba scored 17 goals and made six assists for Manchester City's youth teams during the 2025–26 season.",
+      "source_url": "https://en.wikipedia.org/wiki/Floyd_Samba"
+    },
+    {
+      "text": "Samba made his senior debut for Manchester City on 17 September 2026, scoring two goals in a 5–0 EFL Cup win against Norwich City.",
+      "source_url": "https://en.wikipedia.org/wiki/Floyd_Samba"
+    }
+  ],
+  "events": [
+    {
+      "date": "2025-09-03",
+      "kind": "debut",
+      "text": "Samba debuted for the England national under-17 football team in a 2–1 away friendly win over Venezuela.",
+      "source_url": "https://en.wikipedia.org/wiki/Floyd_Samba"
+    }
+  ],
+  "links": {
+    "wikipedia": "https://en.wikipedia.org/wiki/Floyd_Samba"
+  },
+  "sources": [
+    "https://www.wikidata.org/wiki/Q139889492",
+    "https://en.wikipedia.org/wiki/Floyd_Samba"
+  ],
+  "review": {
+    "status": "checked",
+    "flags": [
+      "no_photo",
+      "no_teams",
+      "fewer_than_3_facts",
+      "club_not_in_teams",
+      "no_national_spell",
+      "position_from_list"
+    ],
+    "evidence": [
+      {
+        "type": "fact",
+        "text": "Floyd Samba was born on 15 January 2009 in Macclesfield, England.",
+        "quote": "Samba was born on 15 January 2009 in Macclesfield, England.",
+        "rejected": true,
+        "reason": "check: only repeats the birth date"
+      },
+      {
+        "type": "fact",
+        "text": "Samba scored 17 goals and made six assists for Manchester City's youth teams during the 2025–26 season.",
+        "quote": "Overall, he made 24 appearances for Manchester City's youth teams during 2025–26, scoring 17 goals and making six assists."
+      },
+      {
+        "type": "fact",
+        "text": "Samba made his senior debut for Manchester City on 17 September 2026, scoring two goals in a 5–0 EFL Cup win against Norwich City.",
+        "quote": "On 17 September 2026, Samba made his senior debut and scored two goals in City's 5–0 EFL Cup win against Norwich City."
+      },
+      {
+        "type": "fact",
+        "text": "Samba made his UEFA Champions League debut on 20 October 2026, starting against AEK.",
+        "quote": "On 20 October, he made his UEFA Champions League debut, starting against Greek champions AEK.",
+        "rejected": true,
+        "reason": "check: number(s) 2026 not in the quote"
+      },
+      {
+        "type": "event",
+        "text": "Samba debuted for the England national under-17 football team in a 2–1 away friendly win over Venezuela.",
+        "quote": "On 3 September 2025, he debuted for the England national under-17 football team during a 2–1 away friendly win over the Venezuela national under-17 football team."
+      },
+      {
+        "type": "event",
+        "text": "Samba was named in the matchday squad for Manchester City's FA Cup fourth round fixture against Salford City.",
+        "quote": "named in the matchday squad for the first time in Manchester City's FA Cup fourth round fixture at home to Salford City on 14 February.",
+        "rejected": true
+      },
+      {
+        "type": "event",
+        "text": "Samba scored the opening goal as Manchester City beat Manchester United 2–1 to win the FA Youth Cup.",
+        "quote": "scored the opening goal of the final as City beat rivals Manchester United 2–1 on 14 May 2026.",
+        "rejected": true
+      },
+      {
+        "type": "event",
+        "text": "Samba made his senior debut for Manchester City, scoring two goals in a 5–0 EFL Cup win against Norwich City.",
+        "quote": "On 17 September 2026, Samba made his senior debut and scored two goals in City's 5–0 EFL Cup win against Norwich City.",
+        "rejected": true,
+        "reason": "check: same quote as a kept fact"
+      },
+      {
+        "type": "event",
+        "text": "Samba made his UEFA Champions League debut, starting against AEK and playing 62 minutes.",
+        "quote": "On 20 October, he made his UEFA Champions League debut, starting against Greek champions AEK. He played 62 minutes before being substituted for Ryan McAidoo.",
+        "rejected": true
+      }
+    ],
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
+  },
+  "team": "Manchester City",
+  "squad_number": 75
+}
