@@ -160,5 +160,5 @@ Guidelines to watch: 5.2.1/5.2.2 (third-party names and photos: licences shown, 
 ## Open items before entering this in App Store Connect
 1. Jacob approves or edits the text above.
 2. Decide App Privacy: conservative "Search History + Product Interaction" (recommended, then update `PrivacyInfo.xcprivacy`) or "Data Not Collected".
-3. Add the iOS paragraph to the published privacy policy.
+3. ~~Add the iOS paragraph to the published privacy policy.~~ Done in task 1004.
 4. Produce the 6.9" iPhone set and the iPad 13" set (consider adding an iPad simulator step to `ios.yml`, note N91), flatten to RGB.

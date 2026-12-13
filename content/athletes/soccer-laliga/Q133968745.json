@@ -1,0 +1,162 @@
+{
+  "id": "Q133968745",
+  "name": "Txus Vizcay",
+  "sport": "soccer",
+  "reviewed": false,
+  "description": "Spanish footballer (born 2005)",
+  "birth_date": "2005-08-05",
+  "birth_place": "Huarte",
+  "countries": [],
+  "positions": [
+    "centre-forward"
+  ],
+  "height_cm": 186,
+  "intro": {
+    "text": "Jesús \"Txus\" Vizcay Hurtado is a Spanish professional footballer who plays as a forward for Athletic Bilbao.",
+    "source_url": "https://en.wikipedia.org/wiki/Txus_Vizcay",
+    "licence": "CC BY-SA 4.0"
+  },
+  "teams": [
+    {
+      "team_id": "Q5010113",
+      "team_name": "CD Oberena",
+      "kind": "club",
+      "start": "2015",
+      "end": "2020",
+      "loan": false,
+      "stats": {}
+    },
+    {
+      "team_id": "Q8687",
+      "team_name": "Athletic Club",
+      "kind": "club",
+      "start": "2020",
+      "end": "2023",
+      "loan": false,
+      "stats": {}
+    },
+    {
+      "team_id": "Q727093",
+      "team_name": "CD Baskonia",
+      "kind": "club",
+      "start": "2023",
+      "end": "2025",
+      "loan": false,
+      "stats": {
+        "appearances": 33,
+        "goals": 15
+      }
+    },
+    {
+      "team_id": "Q794970",
+      "team_name": "Athletic Bilbao B",
+      "kind": "club",
+      "start": "2025",
+      "loan": false,
+      "stats": {
+        "appearances": 7,
+        "goals": 0
+      }
+    },
+    {
+      "team_id": "Q641649",
+      "team_name": "Arenas Club de Getxo",
+      "kind": "club",
+      "start": "2026",
+      "end": "2026",
+      "loan": true,
+      "stats": {
+        "appearances": 18,
+        "goals": 6
+      }
+    },
+    {
+      "team_id": "Q8687",
+      "team_name": "Athletic Club",
+      "kind": "club",
+      "start": "2026",
+      "loan": false,
+      "stats": {}
+    }
+  ],
+  "awards": [],
+  "facts": [
+    {
+      "text": "He joined Athletic Bilbao's youth facilities from CD Oberena in May 2020.",
+      "source_url": "https://en.wikipedia.org/wiki/Txus_Vizcay"
+    },
+    {
+      "text": "He transferred to Arenas Club de Getxo on 8 January 2026.",
+      "source_url": "https://en.wikipedia.org/wiki/Txus_Vizcay"
+    }
+  ],
+  "events": [],
+  "links": {
+    "wikipedia": "https://en.wikipedia.org/wiki/Txus_Vizcay"
+  },
+  "sources": [
+    "https://www.wikidata.org/wiki/Q133968745",
+    "https://en.wikipedia.org/wiki/Txus_Vizcay"
+  ],
+  "review": {
+    "status": "checked",
+    "flags": [
+      "no_photo",
+      "fewer_than_3_facts",
+      "no_national_spell"
+    ],
+    "evidence": [
+      {
+        "type": "fact",
+        "text": "Txus Vizcay was born on 5 August 2005 in Huarte, Navarre.",
+        "quote": "Born in Huarte, Navarre, Vizcay joined Athletic Bilbao's Lezama Facilities in May 2020",
+        "rejected": true
+      },
+      {
+        "type": "fact",
+        "text": "He joined Athletic Bilbao's youth facilities from CD Oberena in May 2020.",
+        "quote": "Vizcay joined Athletic Bilbao's Lezama Facilities in May 2020, from CD Oberena."
+      },
+      {
+        "type": "fact",
+        "text": "Vizcay made his La Liga debut on 25 October 2026.",
+        "quote": "made his first team – and La Liga – debut on 25 October",
+        "rejected": true
+      },
+      {
+        "type": "fact",
+        "text": "He transferred to Arenas Club de Getxo on 8 January 2026.",
+        "quote": "he moved to fellow third division side Arenas Club de Getxo on 8 January 2026."
+      },
+      {
+        "type": "event",
+        "text": "Vizcay joined Athletic Bilbao's Lezama Facilities from CD Oberena.",
+        "quote": "Vizcay joined Athletic Bilbao's Lezama Facilities in May 2020, from CD Oberena.",
+        "rejected": true,
+        "reason": "check: same quote as a kept fact"
+      },
+      {
+        "type": "event",
+        "text": "Vizcay spent most of the 2023–24 season sidelined due to knee injuries while playing for CD Basconia.",
+        "quote": "he spent the most of the campaign sidelined due to injuries in his knee.",
+        "rejected": true
+      },
+      {
+        "type": "event",
+        "text": "Vizcay moved to Arenas Club de Getxo.",
+        "quote": "he moved to fellow third division side Arenas Club de Getxo on 8 January 2026.",
+        "rejected": true,
+        "reason": "check: same quote as a kept fact"
+      },
+      {
+        "type": "event",
+        "text": "Vizcay made his first team and La Liga debut as a substitute for Iñaki Williams in a 4–0 win against Getafe CF.",
+        "quote": "made his first team – and La Liga – debut on 25 October, coming on as a late substitute for Iñaki Williams in a 4–0 home routing of Getafe CF.",
+        "rejected": true
+      }
+    ],
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
+  },
+  "team": "Athletic Bilbao",
+  "squad_number": 34
+}

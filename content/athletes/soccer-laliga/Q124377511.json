@@ -1,0 +1,118 @@
+{
+  "id": "Q124377511",
+  "name": "ayoub koujil koujil",
+  "sport": "soccer",
+  "reviewed": false,
+  "description": "Spanish association football player",
+  "birth_date": "2002-12-26",
+  "birth_place": "Gondomar",
+  "countries": [
+    "Spain"
+  ],
+  "positions": [
+    "midfielder"
+  ],
+  "height_cm": 178,
+  "intro": {
+    "text": "Miguel Román González is a Spanish professional footballer who plays as a midfielder for club RC Celta de Vigo.",
+    "source_url": "https://en.wikipedia.org/wiki/Miguel_Rom%C3%A1n_(footballer)",
+    "licence": "CC BY-SA 4.0"
+  },
+  "teams": [],
+  "awards": [],
+  "facts": [
+    {
+      "text": "He joined Pontevedra CF in 2021 after finishing his formation.",
+      "source_url": "https://en.wikipedia.org/wiki/Miguel_Rom%C3%A1n_(footballer)"
+    },
+    {
+      "text": "Román scored once in 28 matches during his first senior season with Pontevedra CF.",
+      "source_url": "https://en.wikipedia.org/wiki/Miguel_Rom%C3%A1n_(footballer)"
+    }
+  ],
+  "events": [
+    {
+      "date": "2023-07-24",
+      "kind": "other",
+      "text": "He joined RC Celta de Vigo on a three-year deal after suffering relegation with Pontevedra.",
+      "source_url": "https://en.wikipedia.org/wiki/Miguel_Rom%C3%A1n_(footballer)"
+    }
+  ],
+  "links": {
+    "wikipedia": "https://en.wikipedia.org/wiki/Miguel_Rom%C3%A1n_(footballer)"
+  },
+  "sources": [
+    "https://www.wikidata.org/wiki/Q124377511",
+    "https://en.wikipedia.org/wiki/Miguel_Rom%C3%A1n_(footballer)"
+  ],
+  "review": {
+    "status": "checked",
+    "flags": [
+      "no_photo",
+      "no_teams",
+      "fewer_than_3_facts",
+      "position_from_list",
+      "club_not_in_teams",
+      "no_national_spell",
+      "name_differs"
+    ],
+    "evidence": [
+      {
+        "type": "fact",
+        "text": "Miguel Román González is a Spanish professional footballer born on 26 December 2002.",
+        "quote": "Miguel Román González (born 26 December 2002) is a Spanish professional footballer",
+        "rejected": true,
+        "reason": "check: only repeats the birth date"
+      },
+      {
+        "type": "fact",
+        "text": "He began his youth career with Gondomar CF, Rápido de Bouzas, and CD Choco.",
+        "quote": "Román began his career with his hometown side Gondomar CF and went on to play for Rápido de Bouzas and CD Choco as a youth.",
+        "rejected": true
+      },
+      {
+        "type": "fact",
+        "text": "He joined Pontevedra CF in 2021 after finishing his formation.",
+        "quote": "In 2021, after finishing his formation, he joined Pontevedra CF"
+      },
+      {
+        "type": "fact",
+        "text": "Román scored once in 28 matches during his first senior season with Pontevedra CF.",
+        "quote": "Román was a regular starter for the Granates during his first senior season, scoring once in 28 matches"
+      },
+      {
+        "type": "fact",
+        "text": "He renewed his contract with RC Celta de Vigo until 2028 on 15 August 2025.",
+        "quote": "On 15 August of the following year, he renewed his contract with the club until 2028",
+        "rejected": true
+      },
+      {
+        "type": "event",
+        "text": "He joined Pontevedra CF after finishing his youth formation.",
+        "quote": "In 2021, after finishing his formation, he joined Pontevedra CF",
+        "rejected": true,
+        "reason": "check: same quote as a kept fact"
+      },
+      {
+        "type": "event",
+        "text": "He joined RC Celta de Vigo on a three-year deal after suffering relegation with Pontevedra.",
+        "quote": "On 24 July 2023, after suffering relegation, he joined RC Celta de Vigo on a three-year deal"
+      },
+      {
+        "type": "event",
+        "text": "He made his first team debut with Celta in a 5–1 away win against UD San Pedro in the Copa del Rey.",
+        "quote": "Román made his first team debut with Celta on 30 October 2024, starting in a 5–1 away routing of UD San Pedro, for the campaign's Copa del Rey.",
+        "rejected": true
+      },
+      {
+        "type": "event",
+        "text": "He made his professional and La Liga debut in a 1–1 home draw against Villarreal CF.",
+        "quote": "Román made his professional – and La Liga – debut on 31 August 2025, starting in a 1–1 home draw against Villarreal CF.",
+        "rejected": true
+      }
+    ],
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
+  },
+  "team": "Celta Vigo",
+  "squad_number": 8
+}

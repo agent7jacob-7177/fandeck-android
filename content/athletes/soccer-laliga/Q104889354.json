@@ -1,0 +1,159 @@
+{
+  "id": "Q104889354",
+  "name": "José Salinas",
+  "sport": "soccer",
+  "reviewed": false,
+  "description": "Spanish footballer",
+  "birth_date": "2000-09-30",
+  "birth_place": "Callosa de Segura",
+  "countries": [
+    "Spain"
+  ],
+  "positions": [
+    "defender"
+  ],
+  "height_cm": 179,
+  "intro": {
+    "text": "José Salinas Morán is a Spanish footballer who plays as a left back for Málaga CF, on loan from RCD Espanyol.",
+    "source_url": "https://en.wikipedia.org/wiki/Jos%C3%A9_Salinas_(footballer)",
+    "licence": "CC BY-SA 4.0"
+  },
+  "teams": [
+    {
+      "team_id": "Q368016",
+      "team_name": "Elche CF Ilicitano",
+      "kind": "club",
+      "start": "2019",
+      "end": "2021",
+      "loan": false,
+      "stats": {}
+    },
+    {
+      "team_id": "Q10512",
+      "team_name": "Elche CF",
+      "kind": "club",
+      "start": "2021-01",
+      "end": "2025",
+      "loan": false,
+      "stats": {}
+    },
+    {
+      "team_id": "Q20278773",
+      "team_name": "Unionistas de Salamanca CF",
+      "kind": "club",
+      "start": "2021-08",
+      "end": "2022",
+      "loan": true,
+      "stats": {}
+    },
+    {
+      "team_id": "Q11997",
+      "team_name": "CD Mirandés",
+      "kind": "club",
+      "start": "2022",
+      "end": "2023",
+      "loan": true,
+      "stats": {}
+    },
+    {
+      "team_id": "Q8780",
+      "team_name": "RCD Espanyol de Barcelona",
+      "kind": "club",
+      "start": "2025",
+      "loan": false,
+      "stats": {}
+    }
+  ],
+  "awards": [],
+  "facts": [
+    {
+      "text": "Salinas joined Elche CF's youth setup in 2018 from Kelme CF.",
+      "source_url": "https://en.wikipedia.org/wiki/Jos%C3%A9_Salinas_(footballer)"
+    }
+  ],
+  "events": [
+    {
+      "date": "2021-01-16",
+      "kind": "debut",
+      "text": "Salinas made his professional debut in a match against Rayo Vallecano.",
+      "source_url": "https://en.wikipedia.org/wiki/Jos%C3%A9_Salinas_(footballer)"
+    }
+  ],
+  "links": {
+    "wikipedia": "https://en.wikipedia.org/wiki/Jos%C3%A9_Salinas_(footballer)"
+  },
+  "sources": [
+    "https://www.wikidata.org/wiki/Q104889354",
+    "https://en.wikipedia.org/wiki/Jos%C3%A9_Salinas_(footballer)"
+  ],
+  "review": {
+    "status": "checked",
+    "flags": [
+      "no_photo",
+      "no_club_stats",
+      "fewer_than_3_facts",
+      "position_from_list",
+      "club_not_in_teams",
+      "no_national_spell"
+    ],
+    "evidence": [
+      {
+        "type": "fact",
+        "text": "José Salinas Morán was born on 30 September 2000.",
+        "quote": "José Salinas Morán (born 30 September 2000)",
+        "rejected": true,
+        "reason": "check: only repeats the birth date"
+      },
+      {
+        "type": "fact",
+        "text": "Salinas joined Elche CF's youth setup in 2018 from Kelme CF.",
+        "quote": "Salinas joined Elche CF's youth setup in 2018, from Kelme CF."
+      },
+      {
+        "type": "fact",
+        "text": "Salinas scored his first professional goal on 22 October 2022 against SD Huesca.",
+        "quote": "He scored his first professional goal on 22 October, netting the opener in a 1–1 home draw against SD Huesca.",
+        "rejected": true,
+        "reason": "check: number(s) 2022 not in the quote"
+      },
+      {
+        "type": "fact",
+        "text": "Salinas agreed to a three-year deal with RCD Espanyol on 25 June 2025.",
+        "quote": "On 25 June 2025... he agreed to a three-year deal with RCD Espanyol",
+        "rejected": true
+      },
+      {
+        "type": "event",
+        "text": "Salinas made his senior debut with Elche CF's reserves.",
+        "quote": "He made his senior debut with the reserves on 22 September 2019",
+        "rejected": true
+      },
+      {
+        "type": "event",
+        "text": "Salinas made his first team debut in the Copa del Rey.",
+        "quote": "He made his first team debut on 6 January of the following year, starting in a 1–0 away win against CF La Nucía, for the season's Copa del Rey.",
+        "rejected": true
+      },
+      {
+        "type": "event",
+        "text": "Salinas made his professional debut in a match against Rayo Vallecano.",
+        "quote": "Salinas' professional debut occurred on 16 January 2021, as he started in a 0–2 loss at Rayo Vallecano"
+      },
+      {
+        "type": "event",
+        "text": "Salinas signed a three-year contract with RCD Espanyol.",
+        "quote": "On 25 June 2025... he agreed to a three-year deal with RCD Espanyol",
+        "rejected": true
+      },
+      {
+        "type": "event",
+        "text": "Salinas was loaned to Málaga CF.",
+        "quote": "The following 27 July... he was loaned to fellow top tier side Málaga CF",
+        "rejected": true
+      }
+    ],
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
+  },
+  "team": "Málaga",
+  "squad_number": 12
+}

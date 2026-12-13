@@ -1,0 +1,107 @@
+{
+  "id": "Q137655056",
+  "name": "Nacho Pérez",
+  "sport": "soccer",
+  "reviewed": false,
+  "description": "Spanish footballer",
+  "birth_date": "2008-08-29",
+  "birth_place": "Turís",
+  "countries": [
+    "Spain"
+  ],
+  "positions": [
+    "defender"
+  ],
+  "intro": {
+    "text": "Nacho Pérez Gómez is a Spanish professional footballer who plays as a right-back for Levante UD.",
+    "source_url": "https://en.wikipedia.org/wiki/Nacho_P%C3%A9rez",
+    "licence": "CC BY-SA 4.0"
+  },
+  "teams": [],
+  "awards": [],
+  "facts": [
+    {
+      "text": "Pérez joined Valencia CF's youth sides in 2014 at the age of six.",
+      "source_url": "https://en.wikipedia.org/wiki/Nacho_P%C3%A9rez"
+    }
+  ],
+  "events": [],
+  "links": {
+    "wikipedia": "https://en.wikipedia.org/wiki/Nacho_P%C3%A9rez"
+  },
+  "sources": [
+    "https://www.wikidata.org/wiki/Q137655056",
+    "https://en.wikipedia.org/wiki/Nacho_P%C3%A9rez"
+  ],
+  "review": {
+    "status": "checked",
+    "flags": [
+      "no_photo",
+      "no_teams",
+      "fewer_than_3_facts",
+      "position_from_list",
+      "club_not_in_teams",
+      "no_national_spell"
+    ],
+    "evidence": [
+      {
+        "type": "fact",
+        "text": "Nacho Pérez was born on 29 August 2008.",
+        "quote": "Nacho Pérez Gómez (born 29 August 2008)",
+        "rejected": true,
+        "reason": "check: only repeats the birth date"
+      },
+      {
+        "type": "fact",
+        "text": "He plays as a right-back for Levante UD.",
+        "quote": "plays as a right-back for Levante UD",
+        "rejected": true,
+        "reason": "check: present-tense club or role claim"
+      },
+      {
+        "type": "fact",
+        "text": "Pérez joined Valencia CF's youth sides in 2014 at the age of six.",
+        "quote": "Pérez joined Valencia CF's youth sides in 2014, aged six"
+      },
+      {
+        "type": "fact",
+        "text": "He renewed his contract with Levante UD until 2028.",
+        "quote": "renewed his contract with the club until 2028",
+        "rejected": true
+      },
+      {
+        "type": "event",
+        "text": "Pérez made his senior debut with the reserves against CD Soneja.",
+        "quote": "Pérez made his senior debut with the reserves on 21 December 2024",
+        "rejected": true
+      },
+      {
+        "type": "event",
+        "text": "Pérez scored his first goal for the reserves against Crevillente Deportivo.",
+        "quote": "He scored his first goal the following 5 April",
+        "rejected": true
+      },
+      {
+        "type": "event",
+        "text": "Pérez debuted for the Spain national under-17 team in the Algarve Tournament.",
+        "quote": "On 15 February 2025, Pérez debuted for the Spain national under-17 team",
+        "rejected": true
+      },
+      {
+        "type": "event",
+        "text": "Pérez made his first team debut for Levante UD in a Copa del Rey match against CD Cieza.",
+        "quote": "Pérez made his first team debut on 3 December 2025",
+        "rejected": true
+      },
+      {
+        "type": "event",
+        "text": "Pérez made his La Liga debut in a match against Valencia CF.",
+        "quote": "Pérez made his La Liga debut on 15 February 2026",
+        "rejected": true
+      }
+    ],
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
+  },
+  "team": "Levante",
+  "squad_number": 29
+}

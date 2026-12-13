@@ -1,0 +1,142 @@
+{
+  "id": "Q133310422",
+  "name": "Abdoulaye Faye",
+  "sport": "soccer",
+  "reviewed": false,
+  "description": "Senegalese footballer (born 2004)",
+  "birth_date": "2004-09-22",
+  "birth_place": "Kaolack",
+  "countries": [
+    "Senegal"
+  ],
+  "positions": [
+    "defender"
+  ],
+  "height_cm": 191,
+  "intro": {
+    "text": "Abdoulaye Faye is a Senegalese footballer who plays as a defender for La Liga club Celta Vigo, on loan from Bundesliga club Bayer Leverkusen.",
+    "source_url": "https://en.wikipedia.org/wiki/Abdoulaye_Faye_(footballer%2C_born_2004)",
+    "licence": "CC BY-SA 4.0"
+  },
+  "teams": [
+    {
+      "team_id": "Q11903335",
+      "team_name": "Örgryte IS Fotboll",
+      "kind": "club",
+      "loan": false,
+      "stats": {}
+    },
+    {
+      "team_id": "Q639723",
+      "team_name": "BK Häcken",
+      "kind": "club",
+      "loan": false,
+      "stats": {}
+    }
+  ],
+  "awards": [],
+  "facts": [
+    {
+      "text": "Faye is a left-footed central defender.",
+      "source_url": "https://en.wikipedia.org/wiki/Abdoulaye_Faye_(footballer,_born_2004)"
+    },
+    {
+      "text": "Faye joined BK Häcken from Diambars FC in August 2023.",
+      "source_url": "https://en.wikipedia.org/wiki/Abdoulaye_Faye_(footballer,_born_2004)"
+    }
+  ],
+  "events": [
+    {
+      "date": "2025-03",
+      "kind": "milestone",
+      "text": "Faye scored a goal as BK Häcken knocked Mjällby AIF out of the Swedish Cup.",
+      "source_url": "https://en.wikipedia.org/wiki/Abdoulaye_Faye_(footballer,_born_2004)"
+    },
+    {
+      "date": "2025-06-27",
+      "kind": "other",
+      "text": "Faye signed a five-year contract with Bayer Leverkusen.",
+      "source_url": "https://en.wikipedia.org/wiki/Abdoulaye_Faye_(footballer,_born_2004)"
+    },
+    {
+      "date": "2026-08-03",
+      "kind": "other",
+      "text": "Faye renewed his contract with Bayer Leverkusen until 2031 and was loaned to Celta Vigo.",
+      "source_url": "https://en.wikipedia.org/wiki/Abdoulaye_Faye_(footballer,_born_2004)"
+    }
+  ],
+  "links": {
+    "wikipedia": "https://en.wikipedia.org/wiki/Abdoulaye_Faye_(footballer,_born_2004)"
+  },
+  "sources": [
+    "https://www.wikidata.org/wiki/Q133310422",
+    "https://en.wikipedia.org/wiki/Abdoulaye_Faye_(footballer,_born_2004)"
+  ],
+  "review": {
+    "status": "checked",
+    "flags": [
+      "no_photo",
+      "no_club_stats",
+      "fewer_than_3_facts",
+      "position_from_list",
+      "club_not_in_teams",
+      "no_national_spell"
+    ],
+    "evidence": [
+      {
+        "type": "fact",
+        "text": "Abdoulaye Faye is a Senegalese footballer born on 22 September 2004.",
+        "quote": "Abdoulaye Faye (born 22 September 2004) is a Senegalese footballer",
+        "rejected": true,
+        "reason": "check: only repeats the birth date"
+      },
+      {
+        "type": "fact",
+        "text": "Faye is a left-footed central defender.",
+        "quote": "A left-footed central defender, Faye"
+      },
+      {
+        "type": "fact",
+        "text": "Faye joined BK Häcken from Diambars FC in August 2023.",
+        "quote": "Faye joined Swedish Allsvenskan club BK Häcken in August 2023 from Senegalese youth academy Diambars FC"
+      },
+      {
+        "type": "fact",
+        "text": "Faye scored a goal in March 2025 while playing for BK Häcken.",
+        "quote": "he was a goalscorer in March 2025",
+        "rejected": true
+      },
+      {
+        "type": "event",
+        "text": "Faye joined BK Häcken from Diambars FC.",
+        "quote": "Faye joined Swedish Allsvenskan club BK Häcken in August 2023 from Senegalese youth academy Diambars FC",
+        "rejected": true,
+        "reason": "check: same quote as a kept fact"
+      },
+      {
+        "type": "event",
+        "text": "Faye scored a goal as BK Häcken knocked Mjällby AIF out of the Swedish Cup.",
+        "quote": "he was a goalscorer in March 2025 as BK Häcken knocked Mjällby AIF out of the Swedish Cup at the quarterfinal stage"
+      },
+      {
+        "type": "event",
+        "text": "Faye signed a five-year contract with Bayer Leverkusen.",
+        "quote": "On 27 June 2025, Faye signed a five-year contract with Bundesliga side Bayer Leverkusen"
+      },
+      {
+        "type": "event",
+        "text": "Faye was loaned to Lorient for the season.",
+        "quote": "On 29 July 2025, he was loaned by Lorient in France for the season",
+        "rejected": true
+      },
+      {
+        "type": "event",
+        "text": "Faye renewed his contract with Bayer Leverkusen until 2031 and was loaned to Celta Vigo.",
+        "quote": "On 3 August 2026, Faye renewed his link with Bayer until 2031, and was loaned to La Liga side Celta Vigo for one year"
+      }
+    ],
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
+  },
+  "team": "Celta Vigo",
+  "squad_number": 4
+}

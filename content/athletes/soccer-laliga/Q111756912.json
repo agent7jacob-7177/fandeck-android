@@ -1,0 +1,133 @@
+{
+  "id": "Q111756912",
+  "name": "Juan Carlos Arana Gómez",
+  "sport": "soccer",
+  "reviewed": false,
+  "description": "Spanish footballer",
+  "birth_date": "2000-02-08",
+  "birth_place": "Las Palmas",
+  "countries": [
+    "Spain"
+  ],
+  "positions": [
+    "midfielder"
+  ],
+  "height_cm": 178,
+  "intro": {
+    "text": "Juan Carlos Arana Gómez is a Spanish professional footballer who plays as a forward for Racing de Santander.",
+    "source_url": "https://en.wikipedia.org/wiki/Juan_Carlos_Arana",
+    "licence": "CC BY-SA 4.0"
+  },
+  "teams": [],
+  "awards": [],
+  "facts": [
+    {
+      "text": "Arana joined Real Madrid's youth academy in July 2012 from UD Las Palmas.",
+      "source_url": "https://en.wikipedia.org/wiki/Juan_Carlos_Arana"
+    },
+    {
+      "text": "He made his professional debut for Villarreal B on 14 August 2022 against Racing de Santander.",
+      "source_url": "https://en.wikipedia.org/wiki/Juan_Carlos_Arana"
+    },
+    {
+      "text": "Arana signed a permanent three-year deal with Racing de Santander on 28 May 2024.",
+      "source_url": "https://en.wikipedia.org/wiki/Juan_Carlos_Arana"
+    }
+  ],
+  "events": [
+    {
+      "date": "2023-01-05",
+      "kind": "other",
+      "text": "Arana signed a contract with SD Eibar.",
+      "source_url": "https://en.wikipedia.org/wiki/Juan_Carlos_Arana"
+    },
+    {
+      "date": "2026-08-23",
+      "kind": "debut",
+      "text": "Arana made his La Liga debut as a substitute against Getafe CF.",
+      "source_url": "https://en.wikipedia.org/wiki/Juan_Carlos_Arana"
+    }
+  ],
+  "links": {
+    "wikipedia": "https://en.wikipedia.org/wiki/Juan_Carlos_Arana"
+  },
+  "sources": [
+    "https://www.wikidata.org/wiki/Q111756912",
+    "https://en.wikipedia.org/wiki/Juan_Carlos_Arana"
+  ],
+  "review": {
+    "status": "checked",
+    "flags": [
+      "no_photo",
+      "no_teams",
+      "position_differs_from_list",
+      "club_not_in_teams",
+      "no_national_spell",
+      "name_differs"
+    ],
+    "evidence": [
+      {
+        "type": "fact",
+        "text": "Juan Carlos Arana Gómez was born on 8 February 2000.",
+        "quote": "Juan Carlos Arana Gómez (born 8 February 2000)",
+        "rejected": true,
+        "reason": "check: only repeats the birth date"
+      },
+      {
+        "type": "fact",
+        "text": "Arana joined Real Madrid's youth academy in July 2012 from UD Las Palmas.",
+        "quote": "Arana joined Real Madrid's La Fábrica in July 2012 from UD Las Palmas."
+      },
+      {
+        "type": "fact",
+        "text": "He made his professional debut for Villarreal B on 14 August 2022 against Racing de Santander.",
+        "quote": "He made his professional debut with the B's on 14 August 2022, starting and scoring the second in a 2–0 away win over Racing de Santander."
+      },
+      {
+        "type": "fact",
+        "text": "Arana signed a permanent three-year deal with Racing de Santander on 28 May 2024.",
+        "quote": "On 28 May 2024, Racing exercised Arana's buyout clause, and he signed a permanent three-year deal with the club."
+      },
+      {
+        "type": "fact",
+        "text": "He made his La Liga debut on 23 August 2026 in a match against Getafe CF.",
+        "quote": "Arana made his debut in the main category of Spanish football on 23 August 2026, replacing Gustavo Puerta late into a 1–0 away loss to Getafe CF.",
+        "rejected": true
+      },
+      {
+        "type": "event",
+        "text": "Arana joined Real Madrid's youth setup from UD Las Palmas.",
+        "quote": "Arana joined Real Madrid's La Fábrica in July 2012 from UD Las Palmas.",
+        "rejected": true,
+        "reason": "check: same quote as a kept fact"
+      },
+      {
+        "type": "event",
+        "text": "Arana made his professional debut for Villarreal B, scoring in a 2-0 win over Racing de Santander.",
+        "quote": "He made his professional debut with the B's on 14 August 2022, starting and scoring the second in a 2–0 away win over Racing de Santander.",
+        "rejected": true,
+        "reason": "check: same quote as a kept fact"
+      },
+      {
+        "type": "event",
+        "text": "Arana signed a contract with SD Eibar.",
+        "quote": "On 5 January 2023, Arana signed a two-and-a-half-year contract with SD Eibar"
+      },
+      {
+        "type": "event",
+        "text": "Racing de Santander exercised Arana's buyout clause, signing him permanently.",
+        "quote": "On 28 May 2024, Racing exercised Arana's buyout clause, and he signed a permanent three-year deal with the club.",
+        "rejected": true,
+        "reason": "check: same quote as a kept fact"
+      },
+      {
+        "type": "event",
+        "text": "Arana made his La Liga debut as a substitute against Getafe CF.",
+        "quote": "Arana made his debut in the main category of Spanish football on 23 August 2026, replacing Gustavo Puerta late into a 1–0 away loss to Getafe CF."
+      }
+    ],
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
+  },
+  "team": "Racing Santander",
+  "squad_number": 9
+}

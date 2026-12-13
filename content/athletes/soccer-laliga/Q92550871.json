@@ -1,0 +1,134 @@
+{
+  "id": "Q92550871",
+  "name": "Zaid Romero",
+  "sport": "soccer",
+  "reviewed": false,
+  "description": "Argentine association football player",
+  "birth_date": "1999-12-15",
+  "birth_place": "Mendoza",
+  "countries": [
+    "Argentina"
+  ],
+  "positions": [
+    "defender"
+  ],
+  "height_cm": 195,
+  "intro": {
+    "text": "Zaid Abner Romero is an Argentine professional footballer who plays as a centre-back for La Liga club Getafe.",
+    "source_url": "https://en.wikipedia.org/wiki/Zaid_Romero",
+    "licence": "CC BY-SA 4.0"
+  },
+  "teams": [
+    {
+      "team_id": "Q80882",
+      "team_name": "Godoy Cruz Antonio Tomba",
+      "kind": "club",
+      "loan": false,
+      "stats": {}
+    }
+  ],
+  "awards": [],
+  "facts": [
+    {
+      "text": "Romero made his professional debut for Godoy Cruz in a match against Defensa y Justicia.",
+      "source_url": "https://en.wikipedia.org/wiki/Zaid_Romero"
+    },
+    {
+      "text": "Romero signed a four-year contract with Club Brugge on 30 June 2024.",
+      "source_url": "https://en.wikipedia.org/wiki/Zaid_Romero"
+    }
+  ],
+  "events": [
+    {
+      "date": "2019-12-08",
+      "kind": "debut",
+      "text": "Zaid Romero made his professional debut for Godoy Cruz.",
+      "source_url": "https://en.wikipedia.org/wiki/Zaid_Romero"
+    },
+    {
+      "date": "2021-02",
+      "kind": "other",
+      "text": "Romero was loaned to Villa Dálmine for the remainder of the year.",
+      "source_url": "https://en.wikipedia.org/wiki/Zaid_Romero"
+    },
+    {
+      "date": "2022-12",
+      "kind": "other",
+      "text": "Romero was acquired by Estudiantes de La Plata.",
+      "source_url": "https://en.wikipedia.org/wiki/Zaid_Romero"
+    }
+  ],
+  "links": {
+    "wikipedia": "https://en.wikipedia.org/wiki/Zaid_Romero"
+  },
+  "sources": [
+    "https://www.wikidata.org/wiki/Q92550871",
+    "https://en.wikipedia.org/wiki/Zaid_Romero"
+  ],
+  "review": {
+    "status": "checked",
+    "flags": [
+      "no_photo",
+      "no_club_stats",
+      "fewer_than_3_facts",
+      "club_not_in_teams",
+      "no_national_spell"
+    ],
+    "evidence": [
+      {
+        "type": "fact",
+        "text": "Zaid Romero was born on 15 December 1999.",
+        "quote": "Zaid Abner Romero (born 15 December 1999)",
+        "rejected": true,
+        "reason": "check: only repeats the birth date"
+      },
+      {
+        "type": "fact",
+        "text": "Romero made his professional debut for Godoy Cruz in a match against Defensa y Justicia.",
+        "quote": "Romero made his professional debut with Godoy Cruz in a 2−0 Argentine Primera División loss to Defensa y Justicia"
+      },
+      {
+        "type": "fact",
+        "text": "Romero won the Copa Argentina with Estudiantes de La Plata in 2023.",
+        "quote": "Copa Argentina: 2023",
+        "rejected": true
+      },
+      {
+        "type": "fact",
+        "text": "Romero signed a four-year contract with Club Brugge on 30 June 2024.",
+        "quote": "On 30 June 2024, Romero signed a four-year contract with Club Brugge in Belgium."
+      },
+      {
+        "type": "event",
+        "text": "Zaid Romero made his professional debut for Godoy Cruz.",
+        "quote": "Romero made his professional debut with Godoy Cruz in a 2−0 Argentine Primera División loss to Defensa y Justicia on 8 December 2019."
+      },
+      {
+        "type": "event",
+        "text": "Romero was loaned to Villa Dálmine for the remainder of the year.",
+        "quote": "At the end of February 2021, Romero was sent out on loan to Primera Nacional club Villa Dálmine for the rest of the year."
+      },
+      {
+        "type": "event",
+        "text": "Romero was acquired by Estudiantes de La Plata.",
+        "quote": "Romero was acquired by Estudiantes de La Plata in December 2022"
+      },
+      {
+        "type": "event",
+        "text": "Romero signed a contract with Club Brugge.",
+        "quote": "On 30 June 2024, Romero signed a four-year contract with Club Brugge in Belgium.",
+        "rejected": true,
+        "reason": "check: same quote as a kept fact"
+      },
+      {
+        "type": "event",
+        "text": "Romero signed a permanent contract with Getafe.",
+        "quote": "On 6 July, he signed a permanent four-year contract with the club.",
+        "rejected": true
+      }
+    ],
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
+  },
+  "team": "Getafe",
+  "squad_number": 24
+}
