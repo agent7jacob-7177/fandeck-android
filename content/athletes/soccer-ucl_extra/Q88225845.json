@@ -1,0 +1,139 @@
+{
+  "id": "Q88225845",
+  "name": "Stavros Pilios",
+  "sport": "soccer",
+  "reviewed": false,
+  "description": "Greek footballer",
+  "birth_date": "2000-12-10",
+  "birth_place": "Rhodes",
+  "countries": [
+    "Greece"
+  ],
+  "positions": [
+    "forward"
+  ],
+  "height_cm": 175,
+  "intro": {
+    "text": "Stavro Pilo is a professional footballer who plays as a left-back for Super League club AEK Athens. Born in Greece, he represents Albania internationally.",
+    "source_url": "https://en.wikipedia.org/wiki/Stavros_Pilios",
+    "licence": "CC BY-SA 4.0"
+  },
+  "teams": [
+    {
+      "team_id": "Q201584",
+      "team_name": "AEK Athens F.C.",
+      "kind": "club",
+      "start": "2023-07-01",
+      "loan": false,
+      "stats": {}
+    }
+  ],
+  "awards": [],
+  "facts": [
+    {
+      "text": "Pilios signed a four-year contract with AEK Athens on 23 June 2023.",
+      "source_url": "https://en.wikipedia.org/wiki/Stavros_Pilios"
+    }
+  ],
+  "events": [
+    {
+      "date": "2019-10-02",
+      "kind": "debut",
+      "text": "He made his professional debut in a Greek Cup match against Enosis Aspropyrgos.",
+      "source_url": "https://en.wikipedia.org/wiki/Stavros_Pilios"
+    },
+    {
+      "date": "2021-08-24",
+      "kind": "other",
+      "text": "He joined Iraklis on loan for the 2021–22 season.",
+      "source_url": "https://en.wikipedia.org/wiki/Stavros_Pilios"
+    },
+    {
+      "date": "2024-08-15",
+      "kind": "debut",
+      "text": "He made his UEFA competition debut starting in a win over Noah in the UEFA Conference League.",
+      "source_url": "https://en.wikipedia.org/wiki/Stavros_Pilios"
+    }
+  ],
+  "links": {
+    "wikipedia": "https://en.wikipedia.org/wiki/Stavros_Pilios"
+  },
+  "sources": [
+    "https://www.wikidata.org/wiki/Q88225845",
+    "https://en.wikipedia.org/wiki/Stavros_Pilios"
+  ],
+  "review": {
+    "status": "checked",
+    "flags": [
+      "no_photo",
+      "no_club_stats",
+      "fewer_than_3_facts",
+      "position_differs_from_list",
+      "no_national_spell"
+    ],
+    "evidence": [
+      {
+        "type": "fact",
+        "text": "Stavros Pilios was born on 10 December 2000.",
+        "quote": "born 10 December 2000",
+        "rejected": true,
+        "reason": "check: only repeats the birth date"
+      },
+      {
+        "type": "fact",
+        "text": "He represents Albania internationally despite being born in Greece.",
+        "quote": "Born in Greece, he represents Albania internationally.",
+        "rejected": true,
+        "reason": "check: only repeats the birth date"
+      },
+      {
+        "type": "fact",
+        "text": "Pilios signed a four-year contract with AEK Athens on 23 June 2023.",
+        "quote": "On 23 June 2023, AEK Athens announced the Pilo's signing on a four-year contract."
+      },
+      {
+        "type": "fact",
+        "text": "He helped AEK Athens win the 2025–26 Super League title.",
+        "quote": "He helped AEK win the Super League Greece title",
+        "rejected": true
+      },
+      {
+        "type": "fact",
+        "text": "Pilios extended his contract with AEK Athens until 2030 on 9 August 2026.",
+        "quote": "On 9 August, he extended his contract until 2030",
+        "rejected": true
+      },
+      {
+        "type": "event",
+        "text": "He made his professional debut in a Greek Cup match against Enosis Aspropyrgos.",
+        "quote": "He made his professional debut on 2 October 2019, starting in a Greek Cup match against Enosis Aspropyrgos."
+      },
+      {
+        "type": "event",
+        "text": "He joined Iraklis on loan for the 2021–22 season.",
+        "quote": "On 24 August 2021, Pilios joined Iraklis on loan for the 2021–22 season."
+      },
+      {
+        "type": "event",
+        "text": "He made his UEFA competition debut starting in a win over Noah in the UEFA Conference League.",
+        "quote": "Pilo made his UEFA competition debut on 15 August 2024, starting in a 1–0 win over Noah in the 2024–25 UEFA Conference League third qualifying round"
+      },
+      {
+        "type": "event",
+        "text": "He made his international debut for Albania as a substitute against Poland.",
+        "quote": "He made his international debut on 26 March, coming on as a substitute in the 67th minute of a 2–1 defeat to Poland",
+        "rejected": true
+      },
+      {
+        "type": "event",
+        "text": "He assisted AEK's opening goal in a match against Shakhtar Donetsk in the UEFA Champions League.",
+        "quote": "On 14 October, he assisted AEK's opening goal in a 3–1 defeat to Shakhtar Donetsk in the UEFA Champions League league phase",
+        "rejected": true
+      }
+    ],
+    "drafted_by": "qwen3.6-35b-a3b on agent007",
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
+  },
+  "team": "AEK Athens",
+  "squad_number": 3
+}

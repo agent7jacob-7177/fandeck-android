@@ -1,0 +1,116 @@
+{
+  "id": "Q114271272",
+  "name": "Dimitris Kaloskamis",
+  "sport": "soccer",
+  "reviewed": false,
+  "description": "Greek footballer",
+  "birth_date": "2005-03-01",
+  "birth_place": "Marousi",
+  "countries": [
+    "Greece"
+  ],
+  "positions": [
+    "midfielder"
+  ],
+  "height_cm": 185,
+  "intro": {
+    "text": "Dimitris Kaloskamis is a Greek professional footballer who plays as an attacking midfielder for Super League club AEK Athens.",
+    "source_url": "https://en.wikipedia.org/wiki/Dimitris_Kaloskamis",
+    "licence": "CC BY-SA 4.0"
+  },
+  "teams": [
+    {
+      "team_id": "Q201584",
+      "team_name": "AEK Athens F.C.",
+      "kind": "club",
+      "start": "2025-07-01",
+      "loan": false,
+      "stats": {}
+    }
+  ],
+  "awards": [],
+  "facts": [
+    {
+      "text": "He signed his first professional contract in July 2021.",
+      "source_url": "https://en.wikipedia.org/wiki/Dimitris_Kaloskamis"
+    }
+  ],
+  "events": [
+    {
+      "date": "2025-09-24",
+      "kind": "milestone",
+      "text": "Kaloskamis scored his first goal for AEK Athens in a cup game against Panetolikos.",
+      "source_url": "https://en.wikipedia.org/wiki/Dimitris_Kaloskamis"
+    },
+    {
+      "date": "2025-10-05",
+      "kind": "milestone",
+      "text": "Kaloskamis scored his first league goal in a 3–2 comeback win against A.E. Kifisia.",
+      "source_url": "https://en.wikipedia.org/wiki/Dimitris_Kaloskamis"
+    }
+  ],
+  "links": {
+    "wikipedia": "https://en.wikipedia.org/wiki/Dimitris_Kaloskamis"
+  },
+  "sources": [
+    "https://www.wikidata.org/wiki/Q114271272",
+    "https://en.wikipedia.org/wiki/Dimitris_Kaloskamis"
+  ],
+  "review": {
+    "status": "checked",
+    "flags": [
+      "no_photo",
+      "no_club_stats",
+      "fewer_than_3_facts",
+      "position_from_list",
+      "no_national_spell"
+    ],
+    "evidence": [
+      {
+        "type": "fact",
+        "text": "Dimitris Kaloskamis was born on 1 March 2005.",
+        "quote": "born 1 March 2005",
+        "rejected": true,
+        "reason": "check: only repeats the birth date"
+      },
+      {
+        "type": "fact",
+        "text": "He signed his first professional contract in July 2021.",
+        "quote": "He signed his first professional contract in July 2021."
+      },
+      {
+        "type": "fact",
+        "text": "Kaloskamis won the Super League Greece title with AEK Athens in the 2025–26 season.",
+        "quote": "Super League Greece: 2025–26",
+        "rejected": true
+      },
+      {
+        "type": "event",
+        "text": "Kaloskamis signed for Panathinaikos after trialing with several clubs.",
+        "quote": "eventually deciding to sign for the former in 2016.",
+        "rejected": true
+      },
+      {
+        "type": "event",
+        "text": "Kaloskamis signed for AEK Athens on a five-year contract.",
+        "quote": "On 17 June 2025, Kaloskamis signed for AEK Athens on a five-year contract until 2030.",
+        "rejected": true,
+        "reason": "check: transfer that repeats a team spell"
+      },
+      {
+        "type": "event",
+        "text": "Kaloskamis scored his first goal for AEK Athens in a cup game against Panetolikos.",
+        "quote": "On 24 September 2025, he scored his first goal for the club in a cup game against Panetolikos."
+      },
+      {
+        "type": "event",
+        "text": "Kaloskamis scored his first league goal in a 3–2 comeback win against A.E. Kifisia.",
+        "quote": "His first goal in the league came in a 3–2 comeback win against A.E. Kifisia on 5 October 2025."
+      }
+    ],
+    "drafted_by": "qwen3.6-35b-a3b on agent007",
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
+  },
+  "team": "AEK Athens",
+  "squad_number": 17
+}

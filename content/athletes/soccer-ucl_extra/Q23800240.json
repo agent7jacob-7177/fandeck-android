@@ -1,0 +1,162 @@
+{
+  "id": "Q23800240",
+  "name": "Matthieu Udol",
+  "sport": "soccer",
+  "reviewed": false,
+  "description": "French association football player (born 1996)",
+  "birth_date": "1996-03-20",
+  "birth_place": "Metz",
+  "countries": [
+    "France"
+  ],
+  "positions": [
+    "full-back"
+  ],
+  "height_cm": 178,
+  "intro": {
+    "text": "Matthieu Marc Udol is a French professional footballer who plays as a defender for Ligue 1 club Lens.",
+    "source_url": "https://en.wikipedia.org/wiki/Matthieu_Udol",
+    "licence": "CC BY-SA 4.0"
+  },
+  "photo": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/fc/RC_Lens_-_FC_Metz_%2814-03-2021%29_51.jpg/960px-RC_Lens_-_FC_Metz_%2814-03-2021%29_51.jpg",
+    "page_url": "https://commons.wikimedia.org/wiki/File:RC_Lens_-_FC_Metz_(14-03-2021)_51.jpg",
+    "credit": "Supporterhéninois",
+    "licence": "CC0",
+    "licence_url": "http://creativecommons.org/publicdomain/zero/1.0/deed.en"
+  },
+  "teams": [
+    {
+      "team_id": "Q221525",
+      "team_name": "FC Metz",
+      "kind": "club",
+      "start": "2015",
+      "loan": false,
+      "stats": {
+        "appearances": 28,
+        "goals": 0
+      }
+    },
+    {
+      "team_id": "Q925973",
+      "team_name": "RFC Seraing",
+      "kind": "club",
+      "start": "2015",
+      "end": "2016",
+      "loan": true,
+      "stats": {
+        "appearances": 12,
+        "goals": 3
+      }
+    }
+  ],
+  "awards": [],
+  "facts": [
+    {
+      "text": "Udol joined Metz's academy at the age of 10 after coming from SC Marly.",
+      "source_url": "https://en.wikipedia.org/wiki/Matthieu_Udol"
+    },
+    {
+      "text": "Udol is of Guadeloupean descent.",
+      "source_url": "https://en.wikipedia.org/wiki/Matthieu_Udol"
+    }
+  ],
+  "events": [
+    {
+      "date": "2018-12",
+      "kind": "injury",
+      "text": "Udol ruptured his anterior cruciate ligament in his right knee.",
+      "source_url": "https://en.wikipedia.org/wiki/Matthieu_Udol"
+    },
+    {
+      "date": "2021-11",
+      "kind": "injury",
+      "text": "Udol suffered his fourth ACL injury in his right knee.",
+      "source_url": "https://en.wikipedia.org/wiki/Matthieu_Udol"
+    },
+    {
+      "date": "2025-07-15",
+      "kind": "other",
+      "text": "RC Lens announced the signing of Udol on a three-year contract.",
+      "source_url": "https://en.wikipedia.org/wiki/Matthieu_Udol"
+    },
+    {
+      "date": "2026",
+      "kind": "milestone",
+      "text": "Udol played in Lens' victory in the 2026 Coupe de France final.",
+      "source_url": "https://en.wikipedia.org/wiki/Matthieu_Udol"
+    }
+  ],
+  "links": {
+    "wikipedia": "https://en.wikipedia.org/wiki/Matthieu_Udol"
+  },
+  "sources": [
+    "https://www.wikidata.org/wiki/Q23800240",
+    "https://en.wikipedia.org/wiki/Matthieu_Udol",
+    "https://commons.wikimedia.org/wiki/File:RC_Lens_-_FC_Metz_(14-03-2021)_51.jpg"
+  ],
+  "review": {
+    "status": "checked",
+    "flags": [
+      "fewer_than_3_facts",
+      "club_not_in_teams",
+      "no_national_spell"
+    ],
+    "evidence": [
+      {
+        "type": "fact",
+        "text": "Matthieu Udol was born on 20 March 1996.",
+        "quote": "born 20 March 1996",
+        "rejected": true,
+        "reason": "check: only repeats the birth date"
+      },
+      {
+        "type": "fact",
+        "text": "Udol joined Metz's academy at the age of 10 after coming from SC Marly.",
+        "quote": "Udol joined Metz's academy at the age of 10, from SC Marly."
+      },
+      {
+        "type": "fact",
+        "text": "Udol is of Guadeloupean descent.",
+        "quote": "Udol is of Guadeloupean descent."
+      },
+      {
+        "type": "fact",
+        "text": "Udol won the Trophée des Champions with Lens in 2026.",
+        "quote": "Trophée des Champions: 2026",
+        "rejected": true
+      },
+      {
+        "type": "event",
+        "text": "Udol signed his first professional contract with FC Metz.",
+        "quote": "In June 2015, Udol signed his first professional contract with FC Metz, valid for five years.",
+        "rejected": true,
+        "reason": "check: transfer that repeats a team spell"
+      },
+      {
+        "type": "event",
+        "text": "Udol ruptured his anterior cruciate ligament in his right knee.",
+        "quote": "He ruptured his anterior cruciate ligament in his right knee in December 2018."
+      },
+      {
+        "type": "event",
+        "text": "Udol suffered his fourth ACL injury in his right knee.",
+        "quote": "He again suffered an ACL injury in his right knee, the fourth of his career, in November 2021."
+      },
+      {
+        "type": "event",
+        "text": "RC Lens announced the signing of Udol on a three-year contract.",
+        "quote": "On 15 July 2025, RC Lens announced the signing of Udol on a three-year contract for a fee of €3,500,000."
+      },
+      {
+        "type": "event",
+        "text": "Udol played in Lens' victory in the 2026 Coupe de France final.",
+        "quote": "He also played in Lens' victory in the 2026 Coupe de France final."
+      }
+    ],
+    "drafted_by": "qwen3.6-35b-a3b on agent007",
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
+  },
+  "team": "Lens",
+  "squad_number": 14
+}

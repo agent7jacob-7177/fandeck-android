@@ -1,0 +1,128 @@
+{
+  "id": "Q133844633",
+  "name": "Abdou Aziz Fall",
+  "sport": "soccer",
+  "reviewed": false,
+  "description": "Senegalese association football player",
+  "birth_date": "2007-02-20",
+  "birth_place": "M'Bour",
+  "countries": [
+    "Senegal"
+  ],
+  "positions": [
+    "midfielder"
+  ],
+  "intro": {
+    "text": "Abdou Aziz Fall is a Senegalese professional footballer who plays as a defensive midfielder for Süper Lig club Fenerbahçe.",
+    "source_url": "https://en.wikipedia.org/wiki/Abdou_Aziz_Fall",
+    "licence": "CC BY-SA 4.0"
+  },
+  "teams": [
+    {
+      "team_id": "Q133730498",
+      "team_name": "Essamaye FC",
+      "kind": "club",
+      "loan": false,
+      "stats": {}
+    }
+  ],
+  "awards": [],
+  "facts": [
+    {
+      "text": "He joined Essamaye FC in February 2025 after leaving Keur Madior FC.",
+      "source_url": "https://en.wikipedia.org/wiki/Abdou_Aziz_Fall"
+    }
+  ],
+  "events": [
+    {
+      "date": "2025-08-23",
+      "kind": "debut",
+      "text": "He made his Fenerbahçe U19 debut in a match against Kocaelispor U19.",
+      "source_url": "https://en.wikipedia.org/wiki/Abdou_Aziz_Fall"
+    },
+    {
+      "date": "2023",
+      "kind": "record",
+      "text": "He was selected for the U-17 Africa Cup of Nations Best XI.",
+      "source_url": "https://en.wikipedia.org/wiki/Abdou_Aziz_Fall"
+    }
+  ],
+  "links": {
+    "wikipedia": "https://en.wikipedia.org/wiki/Abdou_Aziz_Fall",
+    "instagram": "abdou_azizfall6"
+  },
+  "sources": [
+    "https://www.wikidata.org/wiki/Q133844633",
+    "https://en.wikipedia.org/wiki/Abdou_Aziz_Fall"
+  ],
+  "review": {
+    "status": "checked",
+    "flags": [
+      "no_photo",
+      "no_club_stats",
+      "fewer_than_3_facts",
+      "position_from_list",
+      "club_not_in_teams",
+      "no_national_spell",
+      "name_differs"
+    ],
+    "evidence": [
+      {
+        "type": "fact",
+        "text": "Abdou Aziz Fall was born on 20 February 2007.",
+        "quote": "Abdou Aziz Fall (born 20 February 2007)",
+        "rejected": true,
+        "reason": "check: only repeats the birth date"
+      },
+      {
+        "type": "fact",
+        "text": "He plays as a defensive midfielder.",
+        "quote": "plays as a defensive midfielder",
+        "rejected": true,
+        "reason": "check: present-tense club or role claim"
+      },
+      {
+        "type": "fact",
+        "text": "He joined Essamaye FC in February 2025 after leaving Keur Madior FC.",
+        "quote": "In February 2025, Abdou Aziz Fall left Keur Madior FC, to join Essamaye FC"
+      },
+      {
+        "type": "fact",
+        "text": "He won the U-17 Africa Cup of Nations with Senegal U17 in 2023.",
+        "quote": "U-17 Africa Cup of Nations: 2023",
+        "rejected": true
+      },
+      {
+        "type": "event",
+        "text": "Abdou Aziz Fall left Keur Madior FC to join Essamaye FC.",
+        "quote": "In February 2025, Abdou Aziz Fall left Keur Madior FC, to join Essamaye FC",
+        "rejected": true
+      },
+      {
+        "type": "event",
+        "text": "Fenerbahçe announced his transfer until the end of the 2029–2030 season.",
+        "quote": "On 11 July 2025, Fenerbahçe announced his transfer until the end of 2029–2030 season.",
+        "rejected": true
+      },
+      {
+        "type": "event",
+        "text": "He made his Fenerbahçe U19 debut in a match against Kocaelispor U19.",
+        "quote": "On 23 August 2025, he made his Fenerbahçe U19 debut in a U19 Süper Lig match against Kocaelispor U19"
+      },
+      {
+        "type": "event",
+        "text": "He scored against Burkina Faso in the semi-final of the U-17 Africa Cup of Nations.",
+        "quote": "scored against Burkina Faso in semi-final",
+        "rejected": true
+      },
+      {
+        "type": "event",
+        "text": "He was selected for the U-17 Africa Cup of Nations Best XI.",
+        "quote": "U-17 Africa Cup of Nations Best XI: 2023"
+      }
+    ],
+    "drafted_by": "qwen3.6-35b-a3b on agent007",
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
+  },
+  "team": "Fenerbahçe"
+}

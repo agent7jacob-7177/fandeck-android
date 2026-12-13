@@ -1,0 +1,129 @@
+{
+  "id": "Q130244995",
+  "name": "Gaoussou Diarra",
+  "sport": "soccer",
+  "reviewed": false,
+  "description": "Malian association footballer",
+  "birth_date": "2002-11-21",
+  "birth_place": "Bamako",
+  "countries": [
+    "Mali"
+  ],
+  "positions": [
+    "forward"
+  ],
+  "height_cm": 183,
+  "intro": {
+    "text": "Gaoussou Kyassou Diarra is a Malian professional footballer who plays as a winger for Eredivisie club Feyenoord and the Mali national team.",
+    "source_url": "https://en.wikipedia.org/wiki/Gaoussou_Diarra",
+    "licence": "CC BY-SA 4.0"
+  },
+  "teams": [
+    {
+      "team_id": "Q344328",
+      "team_name": "İstanbulspor A.Ş.",
+      "kind": "club",
+      "start": "2024",
+      "loan": false,
+      "stats": {
+        "appearances": 33,
+        "goals": 15
+      }
+    },
+    {
+      "team_id": "Q134241",
+      "team_name": "Feyenoord Rotterdam",
+      "kind": "club",
+      "start": "2025",
+      "loan": false,
+      "stats": {}
+    }
+  ],
+  "awards": [],
+  "facts": [],
+  "events": [
+    {
+      "date": "2025-06-05",
+      "kind": "debut",
+      "text": "Diarra made his debut for the Mali national team in a friendly against DR Congo.",
+      "source_url": "https://en.wikipedia.org/wiki/Gaoussou_Diarra"
+    },
+    {
+      "date": "2025-12-11",
+      "kind": "other",
+      "text": "Diarra was called up to the Mali squad for the 2025 Africa Cup of Nations.",
+      "source_url": "https://en.wikipedia.org/wiki/Gaoussou_Diarra"
+    }
+  ],
+  "links": {
+    "wikipedia": "https://en.wikipedia.org/wiki/Gaoussou_Diarra"
+  },
+  "sources": [
+    "https://www.wikidata.org/wiki/Q130244995",
+    "https://en.wikipedia.org/wiki/Gaoussou_Diarra"
+  ],
+  "review": {
+    "status": "checked",
+    "flags": [
+      "no_photo",
+      "fewer_than_3_facts",
+      "no_national_spell"
+    ],
+    "evidence": [
+      {
+        "type": "fact",
+        "text": "Gaoussou Diarra was born on 21 November 2002.",
+        "quote": "Gaoussou Kyassou Diarra (born 21 November 2002)",
+        "rejected": true,
+        "reason": "check: only repeats the birth date"
+      },
+      {
+        "type": "fact",
+        "text": "Diarra played for İstanbulspor, making thirty-four league appearances and scoring fifteen goals.",
+        "quote": "he made thirty-four league appearances and scored fifteen goals",
+        "rejected": true
+      },
+      {
+        "type": "fact",
+        "text": "Diarra transferred to Feyenoord for a fee reportedly worth €3.5 million.",
+        "quote": "following a transfer reportedly worth € 3.5 million",
+        "rejected": true
+      },
+      {
+        "type": "fact",
+        "text": "Diarra is a right-footed player who plays as a winger.",
+        "quote": "Diarra plays as a winger and is right-footed.",
+        "rejected": true,
+        "reason": "check: present-tense club or role claim"
+      },
+      {
+        "type": "event",
+        "text": "Diarra signed for Turkish side Beykoz Anadolu.",
+        "quote": "In 2024, Diarra signed for Turkish side Beykoz Anadolu",
+        "rejected": true,
+        "reason": "check: transfer that repeats a team spell"
+      },
+      {
+        "type": "event",
+        "text": "Diarra signed for Dutch side Feyenoord ahead of the 2025–26 season.",
+        "quote": "Ahead of the 2025–26 season, he signed for Dutch side Feyenoord",
+        "rejected": true,
+        "reason": "check: transfer that repeats a team spell"
+      },
+      {
+        "type": "event",
+        "text": "Diarra made his debut for the Mali national team in a friendly against DR Congo.",
+        "quote": "On 5 June 2025, he debuted for the Mali national football team during a 1–0 away friendly loss against the DR Congo national football team."
+      },
+      {
+        "type": "event",
+        "text": "Diarra was called up to the Mali squad for the 2025 Africa Cup of Nations.",
+        "quote": "On 11 December 2025, Diarra was called up to the Mali squad for the 2025 Africa Cup of Nations."
+      }
+    ],
+    "drafted_by": "qwen3.6-35b-a3b on agent007",
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
+  },
+  "team": "Feyenoord",
+  "squad_number": 27
+}

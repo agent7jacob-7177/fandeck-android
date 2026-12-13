@@ -1,0 +1,158 @@
+{
+  "id": "Q139714508",
+  "name": "Mezian Mesloub",
+  "sport": "soccer",
+  "reviewed": false,
+  "description": "French footballer",
+  "birth_date": "2009-11-08",
+  "birth_place": "Martigues",
+  "countries": [
+    "Portugal",
+    "France"
+  ],
+  "positions": [
+    "midfielder",
+    "winger"
+  ],
+  "intro": {
+    "text": "Mezian Mesloub Soares is a professional footballer who plays as a midfielder for Ligue 1 club Lens. Born in France of Algerian and Portuguese descent, he plays for Portugal at youth level.",
+    "source_url": "https://en.wikipedia.org/wiki/Mezian_Mesloub",
+    "licence": "CC BY-SA 4.0"
+  },
+  "teams": [
+    {
+      "team_id": "Q139715136",
+      "team_name": "F.C. Ploemeur",
+      "kind": "club",
+      "start": "2014-12",
+      "end": "2016-08",
+      "loan": false,
+      "stats": {}
+    },
+    {
+      "team_id": "Q48911",
+      "team_name": "F.C. Lorient",
+      "kind": "club",
+      "start": "2016-09",
+      "end": "2018-07",
+      "loan": false,
+      "stats": {}
+    },
+    {
+      "team_id": "Q191843",
+      "team_name": "R.C. Lens",
+      "kind": "club",
+      "start": "2018-08",
+      "loan": false,
+      "stats": {}
+    },
+    {
+      "team_id": "Q7232579",
+      "team_name": "Portugal national under-16 football team",
+      "kind": "youth",
+      "loan": false,
+      "stats": {
+        "goals": 1
+      }
+    },
+    {
+      "team_id": "Q3590754",
+      "team_name": "Portugal national under-17 football team",
+      "kind": "youth",
+      "loan": false,
+      "stats": {
+        "goals": 1
+      }
+    }
+  ],
+  "awards": [],
+  "facts": [
+    {
+      "text": "Mesloub is of Algerian and Portuguese descent.",
+      "source_url": "https://en.wikipedia.org/wiki/Mezian_Mesloub"
+    }
+  ],
+  "events": [
+    {
+      "date": "2026-05-08",
+      "kind": "debut",
+      "text": "Mesloub made his professional debut for Lens in a 1–0 Ligue 1 win over Nantes.",
+      "source_url": "https://en.wikipedia.org/wiki/Mezian_Mesloub"
+    }
+  ],
+  "links": {
+    "wikipedia": "https://en.wikipedia.org/wiki/Mezian_Mesloub"
+  },
+  "sources": [
+    "https://www.wikidata.org/wiki/Q139714508",
+    "https://en.wikipedia.org/wiki/Mezian_Mesloub"
+  ],
+  "review": {
+    "status": "checked",
+    "flags": [
+      "no_photo",
+      "no_club_stats",
+      "fewer_than_3_facts",
+      "no_national_spell"
+    ],
+    "evidence": [
+      {
+        "type": "fact",
+        "text": "Mezian Mesloub was born on 8 November 2009.",
+        "quote": "Born 8 November 2009",
+        "rejected": true
+      },
+      {
+        "type": "fact",
+        "text": "He plays as a midfielder for the Ligue 1 club Lens.",
+        "quote": "plays as a midfielder for Ligue 1 club Lens",
+        "rejected": true,
+        "reason": "check: present-tense club or role claim"
+      },
+      {
+        "type": "fact",
+        "text": "Mesloub is of Algerian and Portuguese descent.",
+        "quote": "Born in France of Algerian and Portuguese descent"
+      },
+      {
+        "type": "fact",
+        "text": "He won the Trophée des Champions with Lens in 2026.",
+        "quote": "Trophée des Champions: 2026",
+        "rejected": true
+      },
+      {
+        "type": "event",
+        "text": "Mesloub made his professional debut for Lens in a 1–0 Ligue 1 win over Nantes.",
+        "quote": "Mesloub made his professional debut with Lens in a 1–0 Ligue 1 win over Nantes on 8 May 2026"
+      },
+      {
+        "type": "event",
+        "text": "He became the fastest player to score a goal on debut in Ligue 1 and the 7th youngest ever to do so.",
+        "quote": "making him the fastest to score a goal in Ligue 1 on debut and the 7th youngest ever",
+        "rejected": true
+      },
+      {
+        "type": "event",
+        "text": "Mesloub made his Champions League debut as a substitute against Slavia Prague.",
+        "quote": "On 10 September, he made his Champions League debut coming on as a substitute for Franjo Ivanović in a match against Slavia Prague",
+        "rejected": true
+      },
+      {
+        "type": "event",
+        "text": "He made his under-21 debut for Portugal against Bulgaria.",
+        "quote": "He made his under-21 debut on September 25, away against Bulgaria",
+        "rejected": true
+      },
+      {
+        "type": "event",
+        "text": "He became the youngest-ever player to start for Portugal's under-21 team.",
+        "quote": "he became the youngest-ever player to starter for Portugal's under-21 team",
+        "rejected": true
+      }
+    ],
+    "drafted_by": "qwen3.6-35b-a3b on agent007",
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
+  },
+  "team": "Lens",
+  "squad_number": 38
+}

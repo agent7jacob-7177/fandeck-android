@@ -1,0 +1,112 @@
+{
+  "id": "Q105222269",
+  "name": "Kyriani Sabbe",
+  "sport": "soccer",
+  "reviewed": false,
+  "description": "Belgian footballer",
+  "birth_date": "2005-01-26",
+  "birth_place": "Ghent",
+  "countries": [
+    "Belgium"
+  ],
+  "positions": [
+    "defender"
+  ],
+  "height_cm": 176,
+  "intro": {
+    "text": "Kyriani Sabbe is a Belgian professional footballer who plays as a full-back or wing-back for Club Brugge.",
+    "source_url": "https://en.wikipedia.org/wiki/Kyriani_Sabbe",
+    "licence": "CC BY-SA 4.0"
+  },
+  "teams": [
+    {
+      "team_id": "Q190916",
+      "team_name": "Club Brugge K.V.",
+      "kind": "club",
+      "start": "2022-07-01",
+      "loan": false,
+      "stats": {}
+    },
+    {
+      "team_id": "Q101625593",
+      "team_name": "Club NXT",
+      "kind": "club",
+      "start": "2022-07-01",
+      "loan": false,
+      "stats": {}
+    }
+  ],
+  "awards": [],
+  "facts": [
+    {
+      "text": "Sabbe is of Guadeloupean descent through his father.",
+      "source_url": "https://en.wikipedia.org/wiki/Kyriani_Sabbe"
+    }
+  ],
+  "events": [
+    {
+      "date": "2021-01-31",
+      "kind": "debut",
+      "text": "Sabbe made his debut for Club NXT in the Belgian First Division B against Seraing.",
+      "source_url": "https://en.wikipedia.org/wiki/Kyriani_Sabbe"
+    },
+    {
+      "date": "2026-09",
+      "kind": "other",
+      "text": "Sabbe was called up to the Belgium national team for UEFA Nations League matches in September 2026.",
+      "source_url": "https://en.wikipedia.org/wiki/Kyriani_Sabbe"
+    }
+  ],
+  "links": {
+    "wikipedia": "https://en.wikipedia.org/wiki/Kyriani_Sabbe"
+  },
+  "sources": [
+    "https://www.wikidata.org/wiki/Q105222269",
+    "https://en.wikipedia.org/wiki/Kyriani_Sabbe"
+  ],
+  "review": {
+    "status": "checked",
+    "flags": [
+      "no_photo",
+      "no_club_stats",
+      "fewer_than_3_facts",
+      "position_from_list",
+      "no_national_spell"
+    ],
+    "evidence": [
+      {
+        "type": "fact",
+        "text": "Kyriani Sabbe was born on 26 January 2005.",
+        "quote": "Kyriani Sabbe (born 26 January 2005)",
+        "rejected": true,
+        "reason": "check: only repeats the birth date"
+      },
+      {
+        "type": "fact",
+        "text": "He is a Belgian professional footballer who plays as a full-back or wing-back.",
+        "quote": "is a Belgian professional footballer who plays as a full-back or wing-back",
+        "rejected": true,
+        "reason": "check: present-tense club or role claim"
+      },
+      {
+        "type": "fact",
+        "text": "Sabbe is of Guadeloupean descent through his father.",
+        "quote": "Sabbe is of Guadeloupean descent through his father."
+      },
+      {
+        "type": "event",
+        "text": "Sabbe made his debut for Club NXT in the Belgian First Division B against Seraing.",
+        "quote": "On 31 January 2021, Sabbe made his debut for Brugge's reserve side, Club NXT in the Belgian First Division B against Seraing."
+      },
+      {
+        "type": "event",
+        "text": "Sabbe was called up to the Belgium national team for UEFA Nations League matches in September 2026.",
+        "quote": "In September 2026, Sabbe was one of the players who were called up to the Belgium national team for the UEFA Nations League matches against Italy, France (home and away) and Turkey on 25 and 28 September and 2 and 5 October 2026."
+      }
+    ],
+    "drafted_by": "qwen3.6-35b-a3b on agent007",
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
+  },
+  "team": "Club Brugge",
+  "squad_number": 64
+}

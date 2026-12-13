@@ -1,0 +1,117 @@
+{
+  "id": "Q134527459",
+  "name": "Milán Vitális",
+  "sport": "soccer",
+  "reviewed": false,
+  "description": "Hungarian footballer (born 2002)",
+  "birth_date": "2002-01-28",
+  "birth_place": "Nyíregyháza",
+  "countries": [
+    "Hungary"
+  ],
+  "positions": [
+    "midfielder"
+  ],
+  "height_cm": 179,
+  "intro": {
+    "text": "Milán Vitális is a Hungarian professional footballer who plays as a midfielder for Greek Super League club AEK Athens and the Hungary national team.",
+    "source_url": "https://en.wikipedia.org/wiki/Mil%C3%A1n_Vit%C3%A1lis",
+    "licence": "CC BY-SA 4.0"
+  },
+  "teams": [
+    {
+      "team_id": "Q201584",
+      "team_name": "AEK Athens F.C.",
+      "kind": "club",
+      "start": "2026-08-06",
+      "loan": false,
+      "stats": {}
+    }
+  ],
+  "awards": [],
+  "facts": [
+    {
+      "text": "Vitális received his first invitation to the Hungarian national team on 20 May 2025.",
+      "source_url": "https://en.wikipedia.org/wiki/Mil%C3%A1n_Vit%C3%A1lis"
+    }
+  ],
+  "events": [
+    {
+      "date": "2026-09-17",
+      "kind": "milestone",
+      "text": "Vitális scored his first goal for AEK Athens in a victory over Panserraikos F.C.",
+      "source_url": "https://en.wikipedia.org/wiki/Mil%C3%A1n_Vit%C3%A1lis"
+    }
+  ],
+  "links": {
+    "wikipedia": "https://en.wikipedia.org/wiki/Mil%C3%A1n_Vit%C3%A1lis"
+  },
+  "sources": [
+    "https://www.wikidata.org/wiki/Q134527459",
+    "https://en.wikipedia.org/wiki/Mil%C3%A1n_Vit%C3%A1lis"
+  ],
+  "review": {
+    "status": "checked",
+    "flags": [
+      "no_photo",
+      "no_club_stats",
+      "fewer_than_3_facts",
+      "no_national_spell"
+    ],
+    "evidence": [
+      {
+        "type": "fact",
+        "text": "Milán Vitális was born on 28 January 2002.",
+        "quote": "Milán Vitális (born 28 January 2002)",
+        "rejected": true,
+        "reason": "check: only repeats the birth date"
+      },
+      {
+        "type": "fact",
+        "text": "Vitális won the Nemzeti Bajnokság I title with Győr in the 2025–26 season.",
+        "quote": "Nemzeti Bajnokság I: 2025–26",
+        "rejected": true
+      },
+      {
+        "type": "fact",
+        "text": "Vitális was signed by AEK Athens for 2.5 million euros.",
+        "quote": "He was signed for 2 and half million euros, according to Nemzeti Sport.",
+        "rejected": true,
+        "reason": "check: number(s) 2.5 not in the quote"
+      },
+      {
+        "type": "fact",
+        "text": "Vitális received his first invitation to the Hungarian national team on 20 May 2025.",
+        "quote": "On May 20, 2025, Vitális received his first invitation to the Hungarian national team from coach Marco Rossi."
+      },
+      {
+        "type": "event",
+        "text": "Vitális played his first professional match for Győri ETO against Mosonmagyaróvár.",
+        "quote": "played his first professional match on May 19, 2019 against the Mosonmagyaróvár in the Nemzeti Bajnokság II.",
+        "rejected": true
+      },
+      {
+        "type": "event",
+        "text": "Vitális began playing for Győr again on loan.",
+        "quote": "most recently since 2025, on loan.",
+        "rejected": true
+      },
+      {
+        "type": "event",
+        "text": "Vitális signed a four-year contract with AEK Athens.",
+        "quote": "On 6 August 2026, Vitális signed a four-year contract with Greek club AEK Athens.",
+        "rejected": true,
+        "reason": "check: transfer that repeats a team spell"
+      },
+      {
+        "type": "event",
+        "text": "Vitális scored his first goal for AEK Athens in a victory over Panserraikos F.C.",
+        "quote": "On 17 September 2026, he scored his first goal in a 8-1 victory over Panserraikos F.C."
+      }
+    ],
+    "drafted_by": "qwen3.6-35b-a3b on agent007",
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
+  },
+  "team": "AEK Athens",
+  "squad_number": 27
+}

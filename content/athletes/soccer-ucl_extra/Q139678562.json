@@ -1,0 +1,112 @@
+{
+  "id": "Q139678562",
+  "name": "Ryan Roberto",
+  "sport": "soccer",
+  "reviewed": false,
+  "description": "Brazilian footballer",
+  "birth_date": "2008-03-05",
+  "birth_place": "São Paulo",
+  "countries": [
+    "Brazil"
+  ],
+  "positions": [
+    "forward"
+  ],
+  "intro": {
+    "text": "Ryan Roberto de Oliveira Dantas is a Brazilian professional footballer who plays as a forward for Shakhtar Donetsk.",
+    "source_url": "https://en.wikipedia.org/wiki/Ryan_Roberto",
+    "licence": "CC BY-SA 4.0"
+  },
+  "teams": [],
+  "awards": [],
+  "facts": [
+    {
+      "text": "He joined Flamengo's youth system from Athletico Paranaense in 2023.",
+      "source_url": "https://en.wikipedia.org/wiki/Ryan_Roberto"
+    }
+  ],
+  "events": [
+    {
+      "date": "2025",
+      "kind": "other",
+      "text": "He started playing with the under-20 team during the 2025 season.",
+      "source_url": "https://en.wikipedia.org/wiki/Ryan_Roberto"
+    },
+    {
+      "date": "2026-01-15",
+      "kind": "debut",
+      "text": "He made his professional debut for Flamengo in a match against Bangu.",
+      "source_url": "https://en.wikipedia.org/wiki/Ryan_Roberto"
+    },
+    {
+      "date": "2026-06-20",
+      "kind": "other",
+      "text": "Shakhtar Donetsk announced the signing of Roberto from Flamengo.",
+      "source_url": "https://en.wikipedia.org/wiki/Ryan_Roberto"
+    }
+  ],
+  "links": {
+    "wikipedia": "https://en.wikipedia.org/wiki/Ryan_Roberto"
+  },
+  "sources": [
+    "https://www.wikidata.org/wiki/Q139678562",
+    "https://en.wikipedia.org/wiki/Ryan_Roberto"
+  ],
+  "review": {
+    "status": "checked",
+    "flags": [
+      "no_photo",
+      "no_teams",
+      "fewer_than_3_facts",
+      "position_from_list",
+      "club_not_in_teams",
+      "no_national_spell"
+    ],
+    "evidence": [
+      {
+        "type": "fact",
+        "text": "Ryan Roberto was born on 5 March 2008.",
+        "quote": "Ryan Roberto de Oliveira Dantas (born 5 March 2008)",
+        "rejected": true,
+        "reason": "check: only repeats the birth date"
+      },
+      {
+        "type": "fact",
+        "text": "He joined Flamengo's youth system from Athletico Paranaense in 2023.",
+        "quote": "joined from Athletico Paranaense in 2023"
+      },
+      {
+        "type": "fact",
+        "text": "Ryan Roberto signed with Shakhtar Donetsk on a contract running until 30 June 2031.",
+        "quote": "on a contract until 30 June 2031",
+        "rejected": true
+      },
+      {
+        "type": "event",
+        "text": "Ryan Roberto joined Flamengo from Athletico Paranaense.",
+        "quote": "joined from Athletico Paranaense in 2023",
+        "rejected": true,
+        "reason": "check: same quote as a kept fact"
+      },
+      {
+        "type": "event",
+        "text": "He started playing with the under-20 team during the 2025 season.",
+        "quote": "started playing with the under-20 during the 2025 season"
+      },
+      {
+        "type": "event",
+        "text": "He made his professional debut for Flamengo in a match against Bangu.",
+        "quote": "Ryan made his professional debut with Flamengo in a 2–1 Campeonato Carioca loss to Bangu on 15 January 2026"
+      },
+      {
+        "type": "event",
+        "text": "Shakhtar Donetsk announced the signing of Roberto from Flamengo.",
+        "quote": "On 20 June 2026, Ukrainian Premier League club Shakhtar Donetsk announced the signing of Roberto from Flamengo"
+      }
+    ],
+    "drafted_by": "qwen3.6-35b-a3b on agent007",
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
+  },
+  "team": "Shakhtar Donetsk",
+  "squad_number": 71
+}

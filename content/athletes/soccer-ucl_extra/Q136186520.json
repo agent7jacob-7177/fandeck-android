@@ -1,0 +1,106 @@
+{
+  "id": "Q136186520",
+  "name": "Prosper Obah",
+  "sport": "soccer",
+  "reviewed": false,
+  "description": "Nigerian association football player",
+  "birth_date": "2003-11-24",
+  "birth_place": "Umuahia",
+  "countries": [
+    "Nigeria"
+  ],
+  "positions": [
+    "forward"
+  ],
+  "intro": {
+    "text": "Prosper Sopuruchi Obah is a Nigerian professional footballer who plays as a winger or forward for Shakhtar Donetsk.",
+    "source_url": "https://en.wikipedia.org/wiki/Prosper_Obah",
+    "licence": "CC BY-SA 4.0"
+  },
+  "teams": [],
+  "awards": [],
+  "facts": [
+    {
+      "text": "Obah joined the youth academy of Portuguese side Vizela during the summer of 2022.",
+      "source_url": "https://en.wikipedia.org/wiki/Prosper_Obah"
+    },
+    {
+      "text": "Obah signed for Ukrainian side Shakhtar in 2026.",
+      "source_url": "https://en.wikipedia.org/wiki/Prosper_Obah"
+    }
+  ],
+  "events": [
+    {
+      "date": "2024",
+      "kind": "debut",
+      "text": "Obah was promoted to Vizela's senior team ahead of the 2024–25 season.",
+      "source_url": "https://en.wikipedia.org/wiki/Prosper_Obah"
+    }
+  ],
+  "links": {
+    "wikipedia": "https://en.wikipedia.org/wiki/Prosper_Obah"
+  },
+  "sources": [
+    "https://www.wikidata.org/wiki/Q136186520",
+    "https://en.wikipedia.org/wiki/Prosper_Obah"
+  ],
+  "review": {
+    "status": "checked",
+    "flags": [
+      "no_photo",
+      "no_teams",
+      "fewer_than_3_facts",
+      "position_from_list",
+      "club_not_in_teams",
+      "no_national_spell"
+    ],
+    "evidence": [
+      {
+        "type": "fact",
+        "text": "Prosper Obah was born on 24 November 2003 in Umuahia, Nigeria.",
+        "quote": "Obah was born on 24 November 2003 in Umuahia, Nigeria",
+        "rejected": true,
+        "reason": "check: only repeats the birth date"
+      },
+      {
+        "type": "fact",
+        "text": "Obah joined the youth academy of Portuguese side Vizela during the summer of 2022.",
+        "quote": "he joined the youth academy of Portuguese side Vizela during the summer of 2022"
+      },
+      {
+        "type": "fact",
+        "text": "Obah signed for Ukrainian side Shakhtar in 2026.",
+        "quote": "Subsequently, he signed for Ukrainian side Shakhtar in 2026."
+      },
+      {
+        "type": "event",
+        "text": "Obah joined the youth academy of Vizela.",
+        "quote": "he joined the youth academy of Portuguese side Vizela during the summer of 2022",
+        "rejected": true,
+        "reason": "check: same quote as a kept fact"
+      },
+      {
+        "type": "event",
+        "text": "Obah was promoted to Vizela's senior team ahead of the 2024–25 season.",
+        "quote": "promoted to the club's senior team ahead of the 2024–25 season"
+      },
+      {
+        "type": "event",
+        "text": "Obah signed for Ukrainian side LNZ.",
+        "quote": "he signed for Ukrainian side LNZ",
+        "rejected": true
+      },
+      {
+        "type": "event",
+        "text": "Obah signed for Ukrainian side Shakhtar.",
+        "quote": "Subsequently, he signed for Ukrainian side Shakhtar in 2026.",
+        "rejected": true,
+        "reason": "check: same quote as a kept fact"
+      }
+    ],
+    "drafted_by": "qwen3.6-35b-a3b on agent007",
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
+  },
+  "team": "Shakhtar Donetsk",
+  "squad_number": 68
+}

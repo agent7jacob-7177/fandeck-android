@@ -1,0 +1,126 @@
+{
+  "id": "Q132041727",
+  "name": "Gleiker Mendoza",
+  "sport": "soccer",
+  "reviewed": false,
+  "description": "Venezuelan association football player",
+  "birth_date": "2001-12-08",
+  "birth_place": "Santa Bárbara del Zulia",
+  "countries": [
+    "Venezuela"
+  ],
+  "positions": [
+    "winger"
+  ],
+  "height_cm": 184,
+  "intro": {
+    "text": "Gleiker Teodoro Mendoza Barrios is a Venezuelan professional football player who plays as a winger for Ukrainian Premier League club Shakhtar Donetsk and the Venezuela national team.",
+    "source_url": "https://en.wikipedia.org/wiki/Gleiker_Mendoza",
+    "licence": "CC BY-SA 4.0"
+  },
+  "teams": [
+    {
+      "team_id": "Q750434",
+      "team_name": "FC Kryvbas Kryvyi Rih",
+      "kind": "club",
+      "loan": false,
+      "stats": {}
+    }
+  ],
+  "awards": [],
+  "facts": [
+    {
+      "text": "He began his senior career with Angostura in 2023.",
+      "source_url": "https://en.wikipedia.org/wiki/Gleiker_Mendoza"
+    },
+    {
+      "text": "Mendoza helped Táchira win the 2024 Venezuelan Primera División title.",
+      "source_url": "https://en.wikipedia.org/wiki/Gleiker_Mendoza"
+    }
+  ],
+  "events": [
+    {
+      "date": "2025-01-28",
+      "kind": "other",
+      "text": "Mendoza joined Kryvbas on loan.",
+      "source_url": "https://en.wikipedia.org/wiki/Gleiker_Mendoza"
+    },
+    {
+      "date": "2025-01-18",
+      "kind": "debut",
+      "text": "Mendoza made his debut for the Venezuela national team.",
+      "source_url": "https://en.wikipedia.org/wiki/Gleiker_Mendoza"
+    }
+  ],
+  "links": {
+    "wikipedia": "https://en.wikipedia.org/wiki/Gleiker_Mendoza"
+  },
+  "sources": [
+    "https://www.wikidata.org/wiki/Q132041727",
+    "https://en.wikipedia.org/wiki/Gleiker_Mendoza"
+  ],
+  "review": {
+    "status": "checked",
+    "flags": [
+      "no_photo",
+      "no_club_stats",
+      "fewer_than_3_facts",
+      "position_differs_from_list",
+      "club_not_in_teams",
+      "no_national_spell"
+    ],
+    "evidence": [
+      {
+        "type": "fact",
+        "text": "Gleiker Mendoza was born on 8 December 2001.",
+        "quote": "Gleiker Teodoro Mendoza Barrios (born 8 December 2001)",
+        "rejected": true,
+        "reason": "check: only repeats the birth date"
+      },
+      {
+        "type": "fact",
+        "text": "He began his senior career with Angostura in 2023.",
+        "quote": "He began his senior career with Angostura in 2023 in the Venezuelan Primera División."
+      },
+      {
+        "type": "fact",
+        "text": "Mendoza helped Táchira win the 2024 Venezuelan Primera División title.",
+        "quote": "In 2024 he joined Táchira, and in his debut season helped them win the 2024 Venezuelan Primera División season."
+      },
+      {
+        "type": "fact",
+        "text": "He received the Ukrainian Premier League Player of the Season award for 2025–26.",
+        "quote": "Ukrainian Premier League Player of the Season 2025–26",
+        "rejected": true
+      },
+      {
+        "type": "event",
+        "text": "Mendoza began his senior career with Angostura.",
+        "quote": "He began his senior career with Angostura in 2023 in the Venezuelan Primera División.",
+        "rejected": true,
+        "reason": "check: same quote as a kept fact"
+      },
+      {
+        "type": "event",
+        "text": "Mendoza won the Venezuelan Primera División with Táchira.",
+        "quote": "In 2024 he joined Táchira, and in his debut season helped them win the 2024 Venezuelan Primera División season.",
+        "rejected": true,
+        "reason": "check: same quote as a kept fact"
+      },
+      {
+        "type": "event",
+        "text": "Mendoza joined Kryvbas on loan.",
+        "quote": "On 28 January 2025, he joined the Ukrainian Premier League side Kryvbas on a year-long loan with option to buy."
+      },
+      {
+        "type": "event",
+        "text": "Mendoza made his debut for the Venezuela national team.",
+        "quote": "Mendoza made his debut with the Venezuela national team in a friendly 3–1 loss to the United States on 18 January 2025."
+      }
+    ],
+    "drafted_by": "qwen3.6-35b-a3b on agent007",
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
+  },
+  "team": "Shakhtar Donetsk",
+  "squad_number": 77
+}

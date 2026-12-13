@@ -1,0 +1,135 @@
+{
+  "id": "Q133189496",
+  "name": "Antonio Arena",
+  "sport": "soccer",
+  "reviewed": false,
+  "description": "Italian footballer",
+  "birth_date": "2009-02-10",
+  "birth_place": "Sydney",
+  "countries": [
+    "Italy"
+  ],
+  "positions": [
+    "forward"
+  ],
+  "height_cm": 188,
+  "intro": {
+    "text": "Antonio Arena is a professional footballer who plays as a striker for Serie A club Roma. Born in Australia of Italian descent, he has represented both Australia and Italy at youth international level, having most recently appeared for the Italy national under-18 team.",
+    "source_url": "https://en.wikipedia.org/wiki/Antonio_Arena",
+    "licence": "CC BY-SA 4.0"
+  },
+  "teams": [
+    {
+      "team_id": "Q2739",
+      "team_name": "AS Roma",
+      "kind": "club",
+      "loan": false,
+      "stats": {}
+    }
+  ],
+  "awards": [],
+  "facts": [
+    {
+      "text": "Arena holds dual Australian-Italian citizenship.",
+      "source_url": "https://en.wikipedia.org/wiki/Antonio_Arena"
+    },
+    {
+      "text": "Arena became the youngest ever goalscorer for Pescara, beating the record of Marco Verratti.",
+      "source_url": "https://en.wikipedia.org/wiki/Antonio_Arena"
+    }
+  ],
+  "events": [
+    {
+      "date": "2022",
+      "kind": "other",
+      "text": "Arena moved to Pescara to finish his development.",
+      "source_url": "https://en.wikipedia.org/wiki/Antonio_Arena"
+    },
+    {
+      "date": "2025-07-23",
+      "kind": "other",
+      "text": "Arena signed for Serie A club Roma.",
+      "source_url": "https://en.wikipedia.org/wiki/Antonio_Arena"
+    },
+    {
+      "date": "2026-01-13",
+      "kind": "debut",
+      "text": "Arena made his first-team debut for Roma in the Coppa Italia against Torino, scoring his first goal for the club.",
+      "source_url": "https://en.wikipedia.org/wiki/Antonio_Arena"
+    }
+  ],
+  "links": {
+    "wikipedia": "https://en.wikipedia.org/wiki/Antonio_Arena",
+    "instagram": "antonio.arena10"
+  },
+  "sources": [
+    "https://www.wikidata.org/wiki/Q133189496",
+    "https://en.wikipedia.org/wiki/Antonio_Arena"
+  ],
+  "review": {
+    "status": "checked",
+    "flags": [
+      "no_photo",
+      "no_club_stats",
+      "fewer_than_3_facts",
+      "record_claim",
+      "no_national_spell"
+    ],
+    "evidence": [
+      {
+        "type": "fact",
+        "text": "Antonio Arena was born on 10 February 2009.",
+        "quote": "Antonio Arena (born 10 February 2009)",
+        "rejected": true,
+        "reason": "check: only repeats the birth date"
+      },
+      {
+        "type": "fact",
+        "text": "Arena holds dual Australian-Italian citizenship.",
+        "quote": "He holds dual Australian-Italian citizenship."
+      },
+      {
+        "type": "fact",
+        "text": "Arena became the youngest ever goalscorer for Pescara, beating the record of Marco Verratti.",
+        "quote": "also the youngest ever goalscorer for Pescara, beating the record of Marco Verratti."
+      },
+      {
+        "type": "fact",
+        "text": "Arena scored two goals in seven appearances for Italy U17s at the 2025 FIFA U-17 World Cup.",
+        "quote": "scoring two goals in seven appearances.",
+        "rejected": true
+      },
+      {
+        "type": "event",
+        "text": "Arena moved to Pescara to finish his development.",
+        "quote": "before moving to Pescara in 2022 to finish his development."
+      },
+      {
+        "type": "event",
+        "text": "Arena signed his first professional contract with Pescara until 2028.",
+        "quote": "On 15 February 2025, he signed his first professional contract until 2028.",
+        "rejected": true
+      },
+      {
+        "type": "event",
+        "text": "Arena signed for Serie A club Roma.",
+        "quote": "On 23 July 2025, Arena signed for Serie A club Roma."
+      },
+      {
+        "type": "event",
+        "text": "Arena made his first-team debut for Roma in the Coppa Italia against Torino, scoring his first goal for the club.",
+        "quote": "On 13 January 2026, Arena made his first-team debut for Roma in the round of 16 of the Coppa Italia, in a 3–2 defeat against Torino, scoring his first goal for the club with his first touch of the ball."
+      },
+      {
+        "type": "event",
+        "text": "Arena won third place with Italy U17s at the FIFA U-17 World Cup.",
+        "quote": "Italy U17 World Cup third place: 2025",
+        "rejected": true
+      }
+    ],
+    "drafted_by": "qwen3.6-35b-a3b on agent007",
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
+  },
+  "team": "Roma",
+  "squad_number": 68
+}

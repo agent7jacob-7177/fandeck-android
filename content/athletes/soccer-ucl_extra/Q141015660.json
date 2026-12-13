@@ -1,0 +1,114 @@
+{
+  "id": "Q141015660",
+  "name": "Tijme Wessels",
+  "sport": "soccer",
+  "reviewed": false,
+  "description": "Dutch footballer",
+  "birth_date": "2007-02-23",
+  "birth_place": "Hook of Holland",
+  "countries": [
+    "Netherlands"
+  ],
+  "positions": [
+    "defender"
+  ],
+  "intro": {
+    "text": "Tijme Wessels is a professional footballer who plays as a centre-back for the Eredivisie club Feyenoord.",
+    "source_url": "https://en.wikipedia.org/wiki/Tijme_Wessels",
+    "licence": "CC BY-SA 4.0"
+  },
+  "teams": [],
+  "awards": [],
+  "facts": [
+    {
+      "text": "Wessels joined the Feyenoord Academy in 2018 after previously playing for Sparta Rotterdam.",
+      "source_url": "https://en.wikipedia.org/wiki/Tijme_Wessels"
+    },
+    {
+      "text": "Wessels signed his first professional contract on 24 May 2024, valid until mid-2027.",
+      "source_url": "https://en.wikipedia.org/wiki/Tijme_Wessels"
+    },
+    {
+      "text": "Wessels made his professional debut on 9 August 2026 in a match against Sparta Rotterdam.",
+      "source_url": "https://en.wikipedia.org/wiki/Tijme_Wessels"
+    }
+  ],
+  "events": [
+    {
+      "date": "2018",
+      "kind": "other",
+      "text": "Wessels joined the Feyenoord Academy.",
+      "source_url": "https://en.wikipedia.org/wiki/Tijme_Wessels"
+    }
+  ],
+  "links": {
+    "wikipedia": "https://en.wikipedia.org/wiki/Tijme_Wessels"
+  },
+  "sources": [
+    "https://www.wikidata.org/wiki/Q141015660",
+    "https://en.wikipedia.org/wiki/Tijme_Wessels"
+  ],
+  "review": {
+    "status": "checked",
+    "flags": [
+      "no_photo",
+      "no_teams",
+      "position_from_list",
+      "club_not_in_teams",
+      "no_national_spell"
+    ],
+    "evidence": [
+      {
+        "type": "fact",
+        "text": "Tijme Wessels was born on 23 February 2007.",
+        "quote": "Tijme Wessels (born 23 February 2007)",
+        "rejected": true,
+        "reason": "check: only repeats the birth date"
+      },
+      {
+        "type": "fact",
+        "text": "Wessels joined the Feyenoord Academy in 2018 after previously playing for Sparta Rotterdam.",
+        "quote": "He later joined the academy of Sparta Rotterdam, before joining the Feyenoord Academy in 2018."
+      },
+      {
+        "type": "fact",
+        "text": "Wessels signed his first professional contract on 24 May 2024, valid until mid-2027.",
+        "quote": "On 24 May 2024, he signed his first, professional contract to mid-2027."
+      },
+      {
+        "type": "fact",
+        "text": "Wessels made his professional debut on 9 August 2026 in a match against Sparta Rotterdam.",
+        "quote": "Wessels made his professional debut on 9 August 2026, coming on to replace Thijs Kraaijeveld during a 1–0 Eredivisie win against Sparta Rotterdam."
+      },
+      {
+        "type": "event",
+        "text": "Wessels joined the Feyenoord Academy.",
+        "quote": "before joining the Feyenoord Academy in 2018."
+      },
+      {
+        "type": "event",
+        "text": "Wessels signed his first professional contract.",
+        "quote": "On 24 May 2024, he signed his first, professional contract to mid-2027.",
+        "rejected": true,
+        "reason": "check: same quote as a kept fact"
+      },
+      {
+        "type": "event",
+        "text": "Wessels made his professional debut for Feyenoord against Sparta Rotterdam.",
+        "quote": "Wessels made his professional debut on 9 August 2026, coming on to replace Thijs Kraaijeveld during a 1–0 Eredivisie win against Sparta Rotterdam.",
+        "rejected": true,
+        "reason": "check: same quote as a kept fact"
+      },
+      {
+        "type": "event",
+        "text": "Wessels extended his contract at Feyenoord by two years.",
+        "quote": "Nine days later, his contract at Feyenoord was extended with two years, to mid-2029.",
+        "rejected": true
+      }
+    ],
+    "drafted_by": "qwen3.6-35b-a3b on agent007",
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
+  },
+  "team": "Feyenoord",
+  "squad_number": 32
+}

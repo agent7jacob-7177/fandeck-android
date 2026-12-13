@@ -1,0 +1,158 @@
+{
+  "id": "Q13750318",
+  "name": "Liam Bossin",
+  "sport": "soccer",
+  "reviewed": false,
+  "description": "Footballer (born 1996)",
+  "birth_date": "1996-07-15",
+  "birth_place": "Woluwe-Saint-Pierre",
+  "countries": [
+    "Belgium",
+    "Ireland"
+  ],
+  "positions": [
+    "goalkeeper"
+  ],
+  "height_cm": 190,
+  "intro": {
+    "text": "Liam Bossin is a professional footballer who plays as a goalkeeper for Eredivisie club Feyenoord. Born in Belgium, he has represented Ireland at youth level.",
+    "source_url": "https://en.wikipedia.org/wiki/Liam_Bossin",
+    "licence": "CC BY-SA 4.0"
+  },
+  "photo": {
+    "url": "https://upload.wikimedia.org/wikipedia/commons/3/34/Liam_Bossin.jpg",
+    "page_url": "https://commons.wikimedia.org/wiki/File:Liam_Bossin.jpg",
+    "credit": "Олександр Осіпов",
+    "licence": "CC BY-SA 3.0",
+    "licence_url": "https://creativecommons.org/licenses/by-sa/3.0"
+  },
+  "teams": [
+    {
+      "team_id": "Q187528",
+      "team_name": "R.S.C. Anderlecht",
+      "kind": "club",
+      "loan": false,
+      "stats": {}
+    },
+    {
+      "team_id": "Q1672798",
+      "team_name": "Republic of Ireland national under-21 football team",
+      "kind": "youth",
+      "loan": false,
+      "stats": {}
+    }
+  ],
+  "awards": [],
+  "facts": [
+    {
+      "text": "Bossin debuted for RWS Bruxelles at the age of 16.",
+      "source_url": "https://en.wikipedia.org/wiki/Liam_Bossin"
+    },
+    {
+      "text": "Bossin signed for Nottingham Forest in 2017.",
+      "source_url": "https://en.wikipedia.org/wiki/Liam_Bossin"
+    },
+    {
+      "text": "Bossin signed for FC Dordrecht in January 2021.",
+      "source_url": "https://en.wikipedia.org/wiki/Liam_Bossin"
+    }
+  ],
+  "events": [
+    {
+      "date": "2020-02",
+      "kind": "injury",
+      "text": "Bossin was hospitalised following a head injury against Finn Harps.",
+      "source_url": "https://en.wikipedia.org/wiki/Liam_Bossin"
+    },
+    {
+      "date": "2023-07-28",
+      "kind": "other",
+      "text": "Bossin signed for Oostende on a three-year contract.",
+      "source_url": "https://en.wikipedia.org/wiki/Liam_Bossin"
+    },
+    {
+      "date": "2025-05-30",
+      "kind": "other",
+      "text": "Feyenoord announced it had used the option to buy Bossin.",
+      "source_url": "https://en.wikipedia.org/wiki/Liam_Bossin"
+    }
+  ],
+  "links": {
+    "wikipedia": "https://en.wikipedia.org/wiki/Liam_Bossin"
+  },
+  "sources": [
+    "https://www.wikidata.org/wiki/Q13750318",
+    "https://en.wikipedia.org/wiki/Liam_Bossin",
+    "https://commons.wikimedia.org/wiki/File:Liam_Bossin.jpg"
+  ],
+  "review": {
+    "status": "checked",
+    "flags": [
+      "no_club_stats",
+      "club_not_in_teams",
+      "no_national_spell"
+    ],
+    "evidence": [
+      {
+        "type": "fact",
+        "text": "Liam Bossin was born on 15 July 1996.",
+        "quote": "Liam Bossin (born 15 July 1996)",
+        "rejected": true,
+        "reason": "check: only repeats the birth date"
+      },
+      {
+        "type": "fact",
+        "text": "Bossin debuted for RWS Bruxelles at the age of 16.",
+        "quote": "At the age of 16, Bossin debuted for RWS Bruxelles"
+      },
+      {
+        "type": "fact",
+        "text": "Bossin signed for Nottingham Forest in 2017.",
+        "quote": "In 2017, he signed for EFL Championship outfit Nottingham Forest"
+      },
+      {
+        "type": "fact",
+        "text": "Bossin signed for FC Dordrecht in January 2021.",
+        "quote": "Bossin signed for Eerste Divisie side FC Dordrecht in January 2021."
+      },
+      {
+        "type": "fact",
+        "text": "Bossin qualified to play for Ireland through his Irish mother.",
+        "quote": "He has played for the Republic of Ireland U19s as well as the Republic of Ireland U21s.",
+        "rejected": true
+      },
+      {
+        "type": "event",
+        "text": "Bossin signed for Nottingham Forest.",
+        "quote": "In 2017, he signed for EFL Championship outfit Nottingham Forest",
+        "rejected": true,
+        "reason": "check: same quote as a kept fact"
+      },
+      {
+        "type": "event",
+        "text": "Bossin was hospitalised following a head injury against Finn Harps.",
+        "quote": "In February 2020 Bossin was hospitalised following a head injury against Finn Harps"
+      },
+      {
+        "type": "event",
+        "text": "Bossin made his debut for FC Dordrecht in a 3–0 loss to Almere City.",
+        "quote": "He made his debut in a 3–0 loss to Almere City on 22 January 2021.",
+        "rejected": true
+      },
+      {
+        "type": "event",
+        "text": "Bossin signed for Oostende on a three-year contract.",
+        "quote": "On 28 July 2023, Bossin signed for Challenger Pro League club Oostende on a three-year contract"
+      },
+      {
+        "type": "event",
+        "text": "Feyenoord announced it had used the option to buy Bossin.",
+        "quote": "On 30 May 2025, Feyenoord announced that it had used the option to buy Bossin"
+      }
+    ],
+    "drafted_by": "qwen3.6-35b-a3b on agent007",
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
+  },
+  "team": "Feyenoord",
+  "squad_number": 39
+}

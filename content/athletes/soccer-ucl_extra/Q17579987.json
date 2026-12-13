@@ -1,0 +1,129 @@
+{
+  "id": "Q17579987",
+  "name": "Jonathan Gradit",
+  "sport": "soccer",
+  "reviewed": false,
+  "description": "French footballer",
+  "birth_date": "1992-11-24",
+  "birth_place": "Talence",
+  "countries": [
+    "France"
+  ],
+  "positions": [
+    "defender"
+  ],
+  "height_cm": 180,
+  "intro": {
+    "text": "Jonathan Gradit is a French professional footballer who plays as a centre-back for Ligue 1 club Lens.",
+    "source_url": "https://en.wikipedia.org/wiki/Jonathan_Gradit",
+    "licence": "CC BY-SA 4.0"
+  },
+  "photo": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/16/Lens_-_Sochaux_%2823-11-2019%29_83.jpg/960px-Lens_-_Sochaux_%2823-11-2019%29_83.jpg",
+    "page_url": "https://commons.wikimedia.org/wiki/File:Lens_-_Sochaux_(23-11-2019)_83.jpg",
+    "credit": "Supporterhéninois",
+    "licence": "CC0",
+    "licence_url": "http://creativecommons.org/publicdomain/zero/1.0/deed.en"
+  },
+  "teams": [
+    {
+      "team_id": "Q822021",
+      "team_name": "Tours FC",
+      "kind": "club",
+      "start": "2013",
+      "loan": false,
+      "stats": {}
+    },
+    {
+      "team_id": "Q193377",
+      "team_name": "Stade Malherbe Caen",
+      "kind": "club",
+      "loan": false,
+      "stats": {}
+    }
+  ],
+  "awards": [],
+  "facts": [
+    {
+      "text": "Gradit signed a two-year contract with RC Lens on 20 August 2019 for an estimated 400,000€.",
+      "source_url": "https://en.wikipedia.org/wiki/Jonathan_Gradit"
+    }
+  ],
+  "events": [
+    {
+      "date": "2014-03-10",
+      "kind": "debut",
+      "text": "Gradit made his Ligue 2 debut for Tours against Angers in a 2–0 home win.",
+      "source_url": "https://en.wikipedia.org/wiki/Jonathan_Gradit"
+    },
+    {
+      "date": "2019-08-20",
+      "kind": "other",
+      "text": "He signed a two-year contract with RC Lens, which included an automatic one-year extension clause upon promotion.",
+      "source_url": "https://en.wikipedia.org/wiki/Jonathan_Gradit"
+    },
+    {
+      "date": "2023-02-05",
+      "kind": "milestone",
+      "text": "Gradit scored his first goal in Ligue 1 against Brest.",
+      "source_url": "https://en.wikipedia.org/wiki/Jonathan_Gradit"
+    }
+  ],
+  "links": {
+    "wikipedia": "https://en.wikipedia.org/wiki/Jonathan_Gradit"
+  },
+  "sources": [
+    "https://www.wikidata.org/wiki/Q17579987",
+    "https://en.wikipedia.org/wiki/Jonathan_Gradit",
+    "https://commons.wikimedia.org/wiki/File:Lens_-_Sochaux_(23-11-2019)_83.jpg"
+  ],
+  "review": {
+    "status": "checked",
+    "flags": [
+      "no_club_stats",
+      "fewer_than_3_facts",
+      "club_not_in_teams",
+      "no_national_spell"
+    ],
+    "evidence": [
+      {
+        "type": "fact",
+        "text": "Jonathan Gradit is a French professional footballer born on 24 November 1992.",
+        "quote": "Jonathan Gradit (born 24 November 1992) is a French professional footballer",
+        "rejected": true,
+        "reason": "check: only repeats the birth date"
+      },
+      {
+        "type": "fact",
+        "text": "He plays as a centre-back for the Ligue 1 club Lens.",
+        "quote": "plays as a centre-back for Ligue 1 club Lens",
+        "rejected": true,
+        "reason": "check: present-tense club or role claim"
+      },
+      {
+        "type": "fact",
+        "text": "Gradit signed a two-year contract with RC Lens on 20 August 2019 for an estimated 400,000€.",
+        "quote": "On 20 August 2019, he signed a two-year contract with Ligue 2 club RC Lens for an estimated amount of 400,000€."
+      },
+      {
+        "type": "event",
+        "text": "Gradit made his Ligue 2 debut for Tours against Angers in a 2–0 home win.",
+        "quote": "Gradit made his Ligue 2 debut on 10 March 2014 with Tours against Angers in a 2–0 home win."
+      },
+      {
+        "type": "event",
+        "text": "He signed a two-year contract with RC Lens, which included an automatic one-year extension clause upon promotion.",
+        "quote": "On 20 August 2019, he signed a two-year contract with Ligue 2 club RC Lens for an estimated amount of 400,000€. The contract was set to automatically be extended for one year in case Lens got promoted."
+      },
+      {
+        "type": "event",
+        "text": "Gradit scored his first goal in Ligue 1 against Brest.",
+        "quote": "On 5 February 2023, he scored his first goal ever in Ligue 1 against Brest."
+      }
+    ],
+    "drafted_by": "qwen3.6-35b-a3b on agent007",
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
+  },
+  "team": "Lens",
+  "squad_number": 24
+}

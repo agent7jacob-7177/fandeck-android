@@ -1,0 +1,151 @@
+{
+  "id": "Q55590317",
+  "name": "Kervin Arriaga",
+  "sport": "soccer",
+  "reviewed": false,
+  "description": "Honduran association football player",
+  "birth_date": "1998-01-05",
+  "birth_place": "Puerto Cortés",
+  "countries": [
+    "Honduras"
+  ],
+  "positions": [
+    "midfielder"
+  ],
+  "height_cm": 191,
+  "intro": {
+    "text": "Kervin Fabián Arriaga Villanueva is a Honduran professional footballer who plays as a defensive midfielder for Super League Greece club AEK Athens.",
+    "source_url": "https://en.wikipedia.org/wiki/Kervin_Arriaga",
+    "licence": "CC BY-SA 4.0"
+  },
+  "teams": [
+    {
+      "team_id": "Q19828435",
+      "team_name": "Minnesota United FC",
+      "kind": "club",
+      "start": "2022",
+      "end": "2024",
+      "loan": false,
+      "stats": {}
+    },
+    {
+      "team_id": "Q201584",
+      "team_name": "AEK Athens F.C.",
+      "kind": "club",
+      "start": "2026-08-17",
+      "loan": false,
+      "stats": {}
+    },
+    {
+      "team_id": "Q1208841",
+      "team_name": "Platense F.C.",
+      "kind": "club",
+      "loan": false,
+      "stats": {}
+    }
+  ],
+  "awards": [],
+  "facts": [],
+  "events": [
+    {
+      "date": "2017-02-05",
+      "kind": "debut",
+      "text": "Arriaga made his debut for Platense F.C. in a 3–1 win over Juticalpa F.C.",
+      "source_url": "https://en.wikipedia.org/wiki/Kervin_Arriaga"
+    },
+    {
+      "date": "2019-07-23",
+      "kind": "other",
+      "text": "Arriaga signed with C.D. Marathón.",
+      "source_url": "https://en.wikipedia.org/wiki/Kervin_Arriaga"
+    },
+    {
+      "date": "2020-10-10",
+      "kind": "debut",
+      "text": "Arriaga made his senior national team debut in a friendly against Nicaragua.",
+      "source_url": "https://en.wikipedia.org/wiki/Kervin_Arriaga"
+    },
+    {
+      "date": "2025-07-02",
+      "kind": "other",
+      "text": "Arriaga signed a three-year contract with Levante UD.",
+      "source_url": "https://en.wikipedia.org/wiki/Kervin_Arriaga"
+    }
+  ],
+  "links": {
+    "wikipedia": "https://en.wikipedia.org/wiki/Kervin_Arriaga",
+    "instagram": "kervinarriaga_33"
+  },
+  "sources": [
+    "https://www.wikidata.org/wiki/Q55590317",
+    "https://en.wikipedia.org/wiki/Kervin_Arriaga"
+  ],
+  "review": {
+    "status": "checked",
+    "flags": [
+      "no_photo",
+      "no_club_stats",
+      "fewer_than_3_facts",
+      "no_national_spell"
+    ],
+    "evidence": [
+      {
+        "type": "fact",
+        "text": "Kervin Arriaga is a Honduran professional footballer born on 5 January 1998.",
+        "quote": "Kervin Fabián Arriaga Villanueva (born 5 January 1998) is a Honduran professional footballer",
+        "rejected": true,
+        "reason": "check: only repeats the birth date"
+      },
+      {
+        "type": "fact",
+        "text": "He plays as a defensive midfielder.",
+        "quote": "plays as a defensive midfielder",
+        "rejected": true,
+        "reason": "check: present-tense club or role claim"
+      },
+      {
+        "type": "fact",
+        "text": "Arriaga won the Honduran Cup with Platense in 2018.",
+        "quote": "Honduran Cup: 2018",
+        "rejected": true
+      },
+      {
+        "type": "fact",
+        "text": "He won a Pan American Silver Medal with Honduras U23 in 2019.",
+        "quote": "Pan American Silver Medal: 2019",
+        "rejected": true
+      },
+      {
+        "type": "event",
+        "text": "Arriaga made his debut for Platense F.C. in a 3–1 win over Juticalpa F.C.",
+        "quote": "Arriaga made his debut for Platense F.C. on 5 February 2017 in a 3–1 win over Juticalpa F.C."
+      },
+      {
+        "type": "event",
+        "text": "Arriaga signed with C.D. Marathón.",
+        "quote": "On 23 July 2019, Arriaga signed with C.D. Marathón."
+      },
+      {
+        "type": "event",
+        "text": "Arriaga signed a two-year deal with Minnesota United.",
+        "quote": "On 16 February 2022, Arriaga signed a two-year deal with Major League Soccer side Minnesota United.",
+        "rejected": true,
+        "reason": "check: transfer that repeats a team spell"
+      },
+      {
+        "type": "event",
+        "text": "Arriaga made his senior national team debut in a friendly against Nicaragua.",
+        "quote": "Arriaga made his senior national team debut on 10 October 2020 in a friendly against Nicaragua."
+      },
+      {
+        "type": "event",
+        "text": "Arriaga signed a three-year contract with Levante UD.",
+        "quote": "On 2 July 2025, Arriaga signed a three-year contract with La Liga side Levante UD."
+      }
+    ],
+    "drafted_by": "qwen3.6-35b-a3b on agent007",
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
+  },
+  "team": "AEK Athens",
+  "squad_number": 16
+}
