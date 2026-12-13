@@ -12,16 +12,14 @@ import com.code7.fandeck.data.wikidata.WikidataApi
 import com.code7.fandeck.data.wikidata.WikimediaClient
 import com.code7.fandeck.data.wikidata.WikipediaApi
 import io.ktor.client.engine.mock.MockEngine
+import io.ktor.client.engine.mock.MockEngineConfig
 import io.ktor.client.engine.mock.respond
 import io.ktor.client.request.HttpRequestData
 import io.ktor.http.HttpStatusCode
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.test.StandardTestDispatcher
 import kotlinx.coroutines.test.TestScope
-import kotlinx.coroutines.test.advanceTimeBy
 import kotlinx.coroutines.test.advanceUntilIdle
-import kotlinx.coroutines.test.resetMain
-import kotlinx.coroutines.test.runCurrent
 import kotlinx.io.files.Path
 import kotlinx.serialization.json.Json
 import java.io.File
@@ -30,6 +28,9 @@ import java.util.concurrent.atomic.AtomicInteger
 /**
  * A real [AthleteRepository] over a [MockEngine] that serves the recorded fixtures, as in
  * `AthleteRepositoryTest`. Nothing here uses the network.
+ *
+ * Room and the mock engine both run on [dispatcher], not on their own thread pools: a pool thread
+ * would resume `viewModelScope` work on `Dispatchers.Main` at any time, even while a test resets it.
  */
 class RepositoryHarness(
     val dispatcher: kotlinx.coroutines.test.TestDispatcher = StandardTestDispatcher(),
@@ -61,16 +62,25 @@ class RepositoryHarness(
 
     init {
         val context = ApplicationProvider.getApplicationContext<Context>()
-        db = Room.inMemoryDatabaseBuilder(context, FanDeckDatabase::class.java).allowMainThreadQueries().build()
-        val engine =
-            MockEngine { request ->
-                requests.incrementAndGet()
-                if (request.url.parameters["list"] == "search") {
-                    searchHook(request.url.parameters["srsearch"].orEmpty())
+        db =
+            Room
+                .inMemoryDatabaseBuilder(context, FanDeckDatabase::class.java)
+                .allowMainThreadQueries()
+                .setQueryCoroutineContext(dispatcher)
+                .build()
+        val config =
+            MockEngineConfig().apply {
+                dispatcher = this@RepositoryHarness.dispatcher
+                addHandler { request ->
+                    requests.incrementAndGet()
+                    if (request.url.parameters["list"] == "search") {
+                        searchHook(request.url.parameters["srsearch"].orEmpty())
+                    }
+                    val body = if (down) null else answer(request)
+                    if (body == null) respond("", HttpStatusCode.InternalServerError) else respond(body)
                 }
-                val body = if (down) null else answer(request)
-                if (body == null) respond("", HttpStatusCode.InternalServerError) else respond(body)
             }
+        val engine = MockEngine(config)
         val client = WikimediaClient(engine, "1.0", dispatcher)
         content =
             ContentRepository(
@@ -138,13 +148,8 @@ class RepositoryHarness(
     }
 }
 
-/** Runs the scheduler until [condition] holds, giving the mock engine's real threads time to answer. */
-@Suppress("MagicNumber")
+/** Everything runs on the test scheduler, so once it is idle [condition] holds or never will. */
 fun TestScope.until(condition: () -> Boolean) {
-    repeat(500) {
-        advanceUntilIdle()
-        if (condition()) return
-        Thread.sleep(10)
-    }
+    advanceUntilIdle()
     check(condition()) { "condition not reached" }
 }
