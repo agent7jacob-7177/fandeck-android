@@ -2,7 +2,7 @@
   "id": "Q69495231",
   "name": "Ian Maatsen",
   "sport": "soccer",
-  "reviewed": false,
+  "reviewed": true,
   "description": "Dutch footballer (born 2002)",
   "birth_date": "2002-03-10",
   "birth_place": "Vlaardingen",
@@ -113,7 +113,7 @@
   "awards": [],
   "facts": [
     {
-      "text": "Maatsen was a runner-up in the UEFA Champions League with Borussia Dortmund in the 2023–24 season.",
+      "text": "Maatsen was a UEFA Champions League runner-up in 2023–24.",
       "source_url": "https://en.wikipedia.org/wiki/Ian_Maatsen"
     },
     {
@@ -125,12 +125,12 @@
     {
       "date": "2019-09-25",
       "kind": "debut",
-      "text": "Maatsen made his professional debut for Chelsea as a substitute in an EFL Cup victory.",
+      "text": "Maatsen made his debut for Chelsea as a substitute in a 7–1 EFL Cup victory over Grimsby Town.",
       "source_url": "https://en.wikipedia.org/wiki/Ian_Maatsen"
     },
     {
       "date": "2023-01",
-      "kind": "record",
+      "kind": "other",
       "text": "Maatsen was named the EFL Championship Player of the Month.",
       "source_url": "https://en.wikipedia.org/wiki/Ian_Maatsen"
     },
@@ -152,7 +152,7 @@
     "https://commons.wikimedia.org/wiki/File:St._Louis_City_vs_Aston_Villa_(Jul_2025)_06_(Ian_Maatsen).jpg"
   ],
   "review": {
-    "status": "checked",
+    "status": "approved",
     "flags": [
       "fewer_than_3_facts",
       "no_national_spell"
@@ -173,8 +173,10 @@
       },
       {
         "type": "fact",
-        "text": "Maatsen was a runner-up in the UEFA Champions League with Borussia Dortmund in the 2023–24 season.",
-        "quote": "UEFA Champions League runner-up: 2023–24"
+        "text": "Maatsen was a UEFA Champions League runner-up in 2023–24.",
+        "quote": "UEFA Champions League runner-up: 2023–24",
+        "fixed_from": "Maatsen was a runner-up in the UEFA Champions League with Borussia Dortmund in the 2023–24 season.",
+        "fix_reason": "spot check (task 830): quote does not name the club; teams list has two clubs that season"
       },
       {
         "type": "fact",
@@ -189,8 +191,10 @@
       },
       {
         "type": "event",
-        "text": "Maatsen made his professional debut for Chelsea as a substitute in an EFL Cup victory.",
-        "quote": "On 25 September 2019, he made his debut for the London club as a substitute in a 7–1 EFL Cup victory over Grimsby Town."
+        "text": "Maatsen made his debut for Chelsea as a substitute in a 7–1 EFL Cup victory over Grimsby Town.",
+        "quote": "On 25 September 2019, he made his debut for the London club as a substitute in a 7–1 EFL Cup victory over Grimsby Town.",
+        "fixed_from": "Maatsen made his professional debut for Chelsea as a substitute in an EFL Cup victory.",
+        "fix_reason": "spot check (task 830): quote does not say 'professional'"
       },
       {
         "type": "event",
@@ -201,7 +205,9 @@
       {
         "type": "event",
         "text": "Maatsen was named the EFL Championship Player of the Month.",
-        "quote": "Following his impressive performances, Maatsen was named the EFL Championship Player of the Month for January 2023."
+        "quote": "Following his impressive performances, Maatsen was named the EFL Championship Player of the Month for January 2023.",
+        "fixed_from": "Maatsen was named the EFL Championship Player of the Month.",
+        "fix_reason": "spot check (task 830): an award, not a record"
       },
       {
         "type": "event",
@@ -215,7 +221,8 @@
         "quote": "In September 2026, Maatsen sustained tendon damage to his right ankle following a challenge from Nottingham Forest's James McAtee."
       }
     ],
-    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check",
+    "approved_by": "Opus spot check, task 830"
   },
   "team": "Aston Villa",
   "squad_number": 22

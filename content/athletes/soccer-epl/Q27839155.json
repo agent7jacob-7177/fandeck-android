@@ -2,7 +2,7 @@
   "id": "Q27839155",
   "name": "Ben White",
   "sport": "soccer",
-  "reviewed": false,
+  "reviewed": true,
   "description": "English association football player",
   "birth_date": "1997-10-08",
   "birth_place": "Poole",
@@ -103,21 +103,13 @@
     {
       "text": "White signed for Arsenal in a transfer worth up to £50 million.",
       "source_url": "https://en.wikipedia.org/wiki/Ben_White_(footballer)"
-    },
-    {
-      "text": "White scored his first goal for Arsenal on 4 March 2023.",
-      "source_url": "https://en.wikipedia.org/wiki/Ben_White_(footballer)"
-    },
-    {
-      "text": "White made his 200th appearance for Arsenal on 24 October 2026.",
-      "source_url": "https://en.wikipedia.org/wiki/Ben_White_(footballer)"
     }
   ],
   "events": [
     {
       "date": "2023-03-04",
       "kind": "milestone",
-      "text": "White scored his first goal for Arsenal in a Premier League match against Bournemouth.",
+      "text": "White scored his first goal for Arsenal, a volley in a 3–2 home win over Bournemouth.",
       "source_url": "https://en.wikipedia.org/wiki/Ben_White_(footballer)"
     },
     {
@@ -137,7 +129,7 @@
     "https://commons.wikimedia.org/wiki/File:Ben_White_2018.jpg"
   ],
   "review": {
-    "status": "checked",
+    "status": "approved",
     "flags": [
       "no_national_spell"
     ],
@@ -164,12 +156,16 @@
       {
         "type": "fact",
         "text": "White scored his first goal for Arsenal on 4 March 2023.",
-        "quote": "On 4 March 2023, he scored his first goal for the club in a 3–2 home win over Bournemouth"
+        "quote": "On 4 March 2023, he scored his first goal for the club in a 3–2 home win over Bournemouth",
+        "rejected": true,
+        "reason": "spot check (task 830): repeats a dated event on the same card"
       },
       {
         "type": "fact",
         "text": "White made his 200th appearance for Arsenal on 24 October 2026.",
-        "quote": "White made his 200th appearance for Arsenal on 24 October 2026"
+        "quote": "White made his 200th appearance for Arsenal on 24 October 2026",
+        "rejected": true,
+        "reason": "spot check (task 830): repeats a dated event on the same card"
       },
       {
         "type": "event",
@@ -191,8 +187,10 @@
       },
       {
         "type": "event",
-        "text": "White scored his first goal for Arsenal in a Premier League match against Bournemouth.",
-        "quote": "On 4 March 2023, he scored his first goal for the club in a 3–2 home win over Bournemouth, scoring a volley in the 70th minute."
+        "text": "White scored his first goal for Arsenal, a volley in a 3–2 home win over Bournemouth.",
+        "quote": "On 4 March 2023, he scored his first goal for the club in a 3–2 home win over Bournemouth, scoring a volley in the 70th minute.",
+        "fixed_from": "White scored his first goal for Arsenal in a Premier League match against Bournemouth.",
+        "fix_reason": "spot check (task 830): quote does not say Premier League"
       },
       {
         "type": "event",
@@ -200,7 +198,8 @@
         "quote": "White made his 200th appearance for Arsenal on 24 October 2026, in the Gunners' 2–0 home win against Everton."
       }
     ],
-    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check",
+    "approved_by": "Opus spot check, task 830"
   },
   "team": "Arsenal",
   "squad_number": 4

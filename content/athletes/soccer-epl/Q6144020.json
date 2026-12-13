@@ -2,7 +2,7 @@
   "id": "Q6144020",
   "name": "James Tarkowski",
   "sport": "soccer",
-  "reviewed": false,
+  "reviewed": true,
   "description": "English association football player",
   "birth_date": "1992-11-19",
   "birth_place": "Manchester",
@@ -83,11 +83,7 @@
       "source_url": "https://en.wikipedia.org/wiki/James_Tarkowski"
     },
     {
-      "text": "Tarkowski became the first player in Premier League history to make more than 50 blocks in three consecutive seasons.",
-      "source_url": "https://en.wikipedia.org/wiki/James_Tarkowski"
-    },
-    {
-      "text": "Tarkowski ended a run of receiving 74 yellow cards before being sent off in the Premier League, setting a record.",
+      "text": "Tarkowski became the first player in the league's history to make more than 50 blocks in three consecutive seasons.",
       "source_url": "https://en.wikipedia.org/wiki/James_Tarkowski"
     }
   ],
@@ -109,7 +105,7 @@
     "https://commons.wikimedia.org/wiki/File:James_Tarkowski_(Oct_2017).jpg"
   ],
   "review": {
-    "status": "checked",
+    "status": "approved",
     "flags": [
       "record_claim",
       "no_national_spell"
@@ -128,13 +124,17 @@
       },
       {
         "type": "fact",
-        "text": "Tarkowski became the first player in Premier League history to make more than 50 blocks in three consecutive seasons.",
-        "quote": "In addition, he became the first player in league's history to make more than 50 blocks in three consecutive seasons."
+        "text": "Tarkowski became the first player in the league's history to make more than 50 blocks in three consecutive seasons.",
+        "quote": "In addition, he became the first player in league's history to make more than 50 blocks in three consecutive seasons.",
+        "fixed_from": "Tarkowski became the first player in Premier League history to make more than 50 blocks in three consecutive seasons.",
+        "fix_reason": "spot check (task 830): quote says 'league', not Premier League"
       },
       {
         "type": "fact",
         "text": "Tarkowski ended a run of receiving 74 yellow cards before being sent off in the Premier League, setting a record.",
-        "quote": "Tarkowski had ended a run of receiving 74 yellow cards, before being sent off in the Premier League, which was the record."
+        "quote": "Tarkowski had ended a run of receiving 74 yellow cards, before being sent off in the Premier League, which was the record.",
+        "rejected": true,
+        "reason": "spot check (task 830): disciplinary record (yellow cards, sending-off)"
       },
       {
         "type": "event",
@@ -166,7 +166,8 @@
         "quote": "In 2026, he was appointed captain of Everton, succeeding previous captain Séamus Coleman."
       }
     ],
-    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check",
+    "approved_by": "Opus spot check, task 830"
   },
   "team": "Everton",
   "squad_number": 6

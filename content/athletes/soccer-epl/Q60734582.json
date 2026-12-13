@@ -2,7 +2,7 @@
   "id": "Q60734582",
   "name": "James Hill",
   "sport": "soccer",
-  "reviewed": false,
+  "reviewed": true,
   "description": "English association football player",
   "birth_date": "2002-01-10",
   "birth_place": "Bristol",
@@ -37,15 +37,11 @@
   "awards": [],
   "facts": [
     {
-      "text": "Hill became the youngest ever first-team player for Fleetwood Town at the age of 16.",
-      "source_url": "https://en.wikipedia.org/wiki/James_Hill_(footballer,_born_2002)"
-    },
-    {
       "text": "Hill joined AFC Bournemouth in January 2022 for a fee reported to be £1 million.",
       "source_url": "https://en.wikipedia.org/wiki/James_Hill_(footballer,_born_2002)"
     },
     {
-      "text": "Hill scored his first goal for Blackburn Rovers in a 4–2 win against Birmingham City.",
+      "text": "Hill scored his first goal for Blackburn on 29 November 2023 in a 4–2 win against Birmingham City.",
       "source_url": "https://en.wikipedia.org/wiki/James_Hill_(footballer,_born_2002)"
     }
   ],
@@ -78,7 +74,7 @@
     "https://commons.wikimedia.org/wiki/File:James_Hill_2022.jpg"
   ],
   "review": {
-    "status": "checked",
+    "status": "approved",
     "flags": [
       "no_club_stats",
       "record_claim",
@@ -97,7 +93,9 @@
       {
         "type": "fact",
         "text": "Hill became the youngest ever first-team player for Fleetwood Town at the age of 16.",
-        "quote": "Aged just 16 on his debut, Hill became the club's youngest ever first-team player."
+        "quote": "Aged just 16 on his debut, Hill became the club's youngest ever first-team player.",
+        "rejected": true,
+        "reason": "spot check (task 830): record or ranking with no date in the quote"
       },
       {
         "type": "fact",
@@ -106,8 +104,10 @@
       },
       {
         "type": "fact",
-        "text": "Hill scored his first goal for Blackburn Rovers in a 4–2 win against Birmingham City.",
-        "quote": "He scored his first goal for Blackburn on 29 November 2023 in a 4–2 win against Birmingham City."
+        "text": "Hill scored his first goal for Blackburn on 29 November 2023 in a 4–2 win against Birmingham City.",
+        "quote": "He scored his first goal for Blackburn on 29 November 2023 in a 4–2 win against Birmingham City.",
+        "fixed_from": "Hill scored his first goal for Blackburn Rovers in a 4–2 win against Birmingham City.",
+        "fix_reason": "spot check (task 830): quote says Blackburn"
       },
       {
         "type": "fact",
@@ -143,7 +143,8 @@
         "quote": "On 6 September 2021, Hill made his debut for the England U20s during a 6–1 victory over Romania U20s"
       }
     ],
-    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check",
+    "approved_by": "Opus spot check, task 830"
   },
   "team": "Bournemouth",
   "squad_number": 5

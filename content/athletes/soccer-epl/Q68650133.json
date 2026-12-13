@@ -2,7 +2,7 @@
   "id": "Q68650133",
   "name": "Evan Ferguson",
   "sport": "soccer",
-  "reviewed": false,
+  "reviewed": true,
   "description": "Irish association football player (born 2004)",
   "birth_date": "2004-10-19",
   "birth_place": "Dublin",
@@ -44,7 +44,7 @@
   "awards": [],
   "facts": [
     {
-      "text": "Ferguson made his senior debut for Bohemians on 11 July 2019 at the age of 14, becoming the club's youngest ever senior player.",
+      "text": "Ferguson made his senior debut on 11 July 2019 in a friendly against Chelsea, aged 14, which made him the club's youngest ever player at senior level.",
       "source_url": "https://en.wikipedia.org/wiki/Evan_Ferguson"
     },
     {
@@ -52,14 +52,7 @@
       "source_url": "https://en.wikipedia.org/wiki/Evan_Ferguson"
     }
   ],
-  "events": [
-    {
-      "date": "2019-07-11",
-      "kind": "debut",
-      "text": "Ferguson made his senior debut for Bohemians in a friendly against Chelsea.",
-      "source_url": "https://en.wikipedia.org/wiki/Evan_Ferguson"
-    }
-  ],
+  "events": [],
   "links": {
     "wikipedia": "https://en.wikipedia.org/wiki/Evan_Ferguson",
     "x": "Evan_Ferguson9",
@@ -71,7 +64,7 @@
     "https://commons.wikimedia.org/wiki/File:Evan_Ferguson_YantsImages_-_Asatur_Yesayants_626_(cropped).jpg"
   ],
   "review": {
-    "status": "checked",
+    "status": "approved",
     "flags": [
       "no_club_stats",
       "fewer_than_3_facts",
@@ -87,8 +80,10 @@
       },
       {
         "type": "fact",
-        "text": "Ferguson made his senior debut for Bohemians on 11 July 2019 at the age of 14, becoming the club's youngest ever senior player.",
-        "quote": "Ferguson made his debut in senior football on 11 July 2019: a 1–1 draw with Chelsea in a friendly at Dalymount Park, aged just 14 at the time which made him the club's youngest ever player at senior level."
+        "text": "Ferguson made his senior debut on 11 July 2019 in a friendly against Chelsea, aged 14, which made him the club's youngest ever player at senior level.",
+        "quote": "Ferguson made his debut in senior football on 11 July 2019: a 1–1 draw with Chelsea in a friendly at Dalymount Park, aged just 14 at the time which made him the club's youngest ever player at senior level.",
+        "fixed_from": "Ferguson made his senior debut for Bohemians on 11 July 2019 at the age of 14, becoming the club's youngest ever senior player.",
+        "fix_reason": "spot check (task 830): quote does not name the club; teams list is undated"
       },
       {
         "type": "fact",
@@ -111,7 +106,9 @@
       {
         "type": "event",
         "text": "Ferguson made his senior debut for Bohemians in a friendly against Chelsea.",
-        "quote": "Ferguson made his debut in senior football on 11 July 2019: a 1–1 draw with Chelsea in a friendly at Dalymount Park"
+        "quote": "Ferguson made his debut in senior football on 11 July 2019: a 1–1 draw with Chelsea in a friendly at Dalymount Park",
+        "rejected": true,
+        "reason": "spot check (task 830): repeats the dated debut fact"
       },
       {
         "type": "event",
@@ -138,7 +135,8 @@
         "rejected": true
       }
     ],
-    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check",
+    "approved_by": "Opus spot check, task 830"
   },
   "team": "Brighton & Hove Albion",
   "squad_number": 28

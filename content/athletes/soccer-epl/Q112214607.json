@@ -2,7 +2,7 @@
   "id": "Q112214607",
   "name": "Shea Charles",
   "sport": "soccer",
-  "reviewed": false,
+  "reviewed": true,
   "description": "Northern Ireland-English association football player",
   "birth_date": "2003-11-05",
   "birth_place": "Manchester",
@@ -29,15 +29,7 @@
   "awards": [],
   "facts": [
     {
-      "text": "Shea Charles joined Fulham on a five-year contract for a reported fee of £30 million.",
-      "source_url": "https://en.wikipedia.org/wiki/Shea_Charles"
-    },
-    {
-      "text": "Shea Charles made his professional debut for Manchester City in May 2023.",
-      "source_url": "https://en.wikipedia.org/wiki/Shea_Charles"
-    },
-    {
-      "text": "Shea Charles is the most expensive Northern Ireland footballer ever.",
+      "text": "On 11 August 2026, Charles joined Fulham on a five-year contract for a reported fee of £30 million.",
       "source_url": "https://en.wikipedia.org/wiki/Shea_Charles"
     }
   ],
@@ -65,12 +57,6 @@
       "kind": "milestone",
       "text": "Shea Charles scored his first professional goal against Coventry City.",
       "source_url": "https://en.wikipedia.org/wiki/Shea_Charles"
-    },
-    {
-      "date": "2026-08-11",
-      "kind": "other",
-      "text": "Shea Charles joined Fulham.",
-      "source_url": "https://en.wikipedia.org/wiki/Shea_Charles"
     }
   ],
   "links": {
@@ -82,7 +68,7 @@
     "https://commons.wikimedia.org/wiki/File:Shea_Charles_17102026_(2).jpg"
   ],
   "review": {
-    "status": "checked",
+    "status": "approved",
     "flags": [
       "no_teams",
       "record_claim",
@@ -99,18 +85,24 @@
       },
       {
         "type": "fact",
-        "text": "Shea Charles joined Fulham on a five-year contract for a reported fee of £30 million.",
-        "quote": "On 11 August 2026, Charles joined Fulham on a five-year contract. The fee was reported as £30 million"
+        "text": "On 11 August 2026, Charles joined Fulham on a five-year contract for a reported fee of £30 million.",
+        "quote": "On 11 August 2026, Charles joined Fulham on a five-year contract. The fee was reported as £30 million",
+        "fixed_from": "Shea Charles joined Fulham on a five-year contract for a reported fee of £30 million.",
+        "fix_reason": "spot check (task 830): dated from the quote"
       },
       {
         "type": "fact",
         "text": "Shea Charles made his professional debut for Manchester City in May 2023.",
-        "quote": "Charles is a product of the Manchester City academy and made his professional debut for the club in May 2023."
+        "quote": "Charles is a product of the Manchester City academy and made his professional debut for the club in May 2023.",
+        "rejected": true,
+        "reason": "spot check (task 830): repeats a dated event on the same card"
       },
       {
         "type": "fact",
         "text": "Shea Charles is the most expensive Northern Ireland footballer ever.",
-        "quote": "making him the most expensive Northern Ireland footballer ever."
+        "quote": "making him the most expensive Northern Ireland footballer ever.",
+        "rejected": true,
+        "reason": "spot check (task 830): present-tense record with no date"
       },
       {
         "type": "event",
@@ -135,10 +127,13 @@
       {
         "type": "event",
         "text": "Shea Charles joined Fulham.",
-        "quote": "On 11 August 2026, Charles joined Fulham on a five-year contract."
+        "quote": "On 11 August 2026, Charles joined Fulham on a five-year contract.",
+        "rejected": true,
+        "reason": "spot check (task 830): repeats the dated Fulham fact"
       }
     ],
-    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check",
+    "approved_by": "Opus spot check, task 830"
   },
   "team": "Fulham",
   "squad_number": 19

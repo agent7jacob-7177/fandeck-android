@@ -2,7 +2,7 @@
   "id": "Q65030995",
   "name": "Igor Jesus",
   "sport": "soccer",
-  "reviewed": false,
+  "reviewed": true,
   "description": "Brazilian footballer (born 2001)",
   "birth_date": "2001-02-25",
   "birth_place": "Cuiabá",
@@ -93,7 +93,7 @@
     {
       "date": "2019-01-23",
       "kind": "debut",
-      "text": "Igor Jesus made his senior debut as a substitute in a Campeonato Paranaense game against Maringá.",
+      "text": "Igor Jesus made his debut as a substitute in a Campeonato Paranaense game against Maringá.",
       "source_url": "https://en.wikipedia.org/wiki/Igor_Jesus_(footballer,_born_2001)"
     },
     {
@@ -118,7 +118,7 @@
     "https://commons.wikimedia.org/wiki/File:Igor_Jesus_Shabab_Al_Ahli.png"
   ],
   "review": {
-    "status": "checked",
+    "status": "approved",
     "flags": [
       "fewer_than_3_facts",
       "no_national_spell"
@@ -150,8 +150,10 @@
       },
       {
         "type": "event",
-        "text": "Igor Jesus made his senior debut as a substitute in a Campeonato Paranaense game against Maringá.",
-        "quote": "made his debut as a substitute on 23 January 2019, in the Campeonato Paranaense game against Maringá"
+        "text": "Igor Jesus made his debut as a substitute in a Campeonato Paranaense game against Maringá.",
+        "quote": "made his debut as a substitute on 23 January 2019, in the Campeonato Paranaense game against Maringá",
+        "fixed_from": "Igor Jesus made his senior debut as a substitute in a Campeonato Paranaense game against Maringá.",
+        "fix_reason": "spot check (task 830): quote does not say 'senior'"
       },
       {
         "type": "event",
@@ -178,7 +180,8 @@
         "quote": "On 17 September 2025, Jesus scored his first goals for Nottingham Forest, netting a brace in a 3–2 defeat to Swansea City"
       }
     ],
-    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check",
+    "approved_by": "Opus spot check, task 830"
   },
   "team": "Nottingham Forest",
   "squad_number": 11

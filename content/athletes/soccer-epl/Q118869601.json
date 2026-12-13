@@ -2,7 +2,7 @@
   "id": "Q118869601",
   "name": "Gonzalo García Torres",
   "sport": "soccer",
-  "reviewed": false,
+  "reviewed": true,
   "description": "Spanish association football player",
   "birth_date": "2004-03-24",
   "birth_place": "Madrid",
@@ -43,33 +43,21 @@
   ],
   "events": [
     {
-      "date": "2014",
-      "kind": "other",
-      "text": "García joined the youth academy of Real Madrid.",
-      "source_url": "https://en.wikipedia.org/wiki/Gonzalo_Garc%C3%ADa_(footballer,_born_2004)"
-    },
-    {
       "date": "2023-09-02",
-      "kind": "debut",
+      "kind": "other",
       "text": "García was named to the Real Madrid squad list for the first time for a La Liga match against Getafe.",
       "source_url": "https://en.wikipedia.org/wiki/Gonzalo_Garc%C3%ADa_(footballer,_born_2004)"
     },
     {
       "date": "2025-02-05",
       "kind": "milestone",
-      "text": "García scored his first goal for Real Madrid in a 3–2 away victory over Leganés in the Copa del Rey quarter-finals.",
-      "source_url": "https://en.wikipedia.org/wiki/Gonzalo_Garc%C3%ADa_(footballer,_born_2004)"
-    },
-    {
-      "date": "2026-08-03",
-      "kind": "other",
-      "text": "García signed for Fulham on a five-year contract.",
+      "text": "García scored his first goal for Los Blancos in a 3–2 away victory over Leganés in the Copa del Rey quarter-finals.",
       "source_url": "https://en.wikipedia.org/wiki/Gonzalo_Garc%C3%ADa_(footballer,_born_2004)"
     },
     {
       "date": "2026-06-04",
       "kind": "debut",
-      "text": "García made his senior debut for Spain, coming on as a substitute in a friendly against Iraq.",
+      "text": "García made his debut on 4 June 2026, coming on in a 1–1 friendly draw against Iraq.",
       "source_url": "https://en.wikipedia.org/wiki/Gonzalo_Garc%C3%ADa_(footballer,_born_2004)"
     }
   ],
@@ -82,7 +70,7 @@
     "https://commons.wikimedia.org/wiki/File:Gonzalo_Garc%C3%ADa_and_David_Affengruber_17102026_(1).jpg"
   ],
   "review": {
-    "status": "checked",
+    "status": "approved",
     "flags": [
       "no_teams",
       "record_claim",
@@ -123,30 +111,41 @@
       {
         "type": "event",
         "text": "García joined the youth academy of Real Madrid.",
-        "quote": "before joining the youth academy of Real Madrid in 2014."
+        "quote": "before joining the youth academy of Real Madrid in 2014.",
+        "rejected": true,
+        "reason": "spot check (task 830): repeats the academy fact, which names his youth clubs"
       },
       {
         "type": "event",
         "text": "García was named to the Real Madrid squad list for the first time for a La Liga match against Getafe.",
-        "quote": "He was named to the squad list for Real Madrid for the first time for a La Liga match against Getafe on 2 September 2023."
+        "quote": "He was named to the squad list for Real Madrid for the first time for a La Liga match against Getafe on 2 September 2023.",
+        "fixed_from": "García was named to the Real Madrid squad list for the first time for a La Liga match against Getafe.",
+        "fix_reason": "spot check (task 830): a squad call-up is not a debut"
       },
       {
         "type": "event",
-        "text": "García scored his first goal for Real Madrid in a 3–2 away victory over Leganés in the Copa del Rey quarter-finals.",
-        "quote": "On 5 February 2025, García scored his first goal for Los Blancos in stoppage time in a 3–2 away victory over Leganés in the Copa del Rey quarter-finals."
+        "text": "García scored his first goal for Los Blancos in a 3–2 away victory over Leganés in the Copa del Rey quarter-finals.",
+        "quote": "On 5 February 2025, García scored his first goal for Los Blancos in stoppage time in a 3–2 away victory over Leganés in the Copa del Rey quarter-finals.",
+        "fixed_from": "García scored his first goal for Real Madrid in a 3–2 away victory over Leganés in the Copa del Rey quarter-finals.",
+        "fix_reason": "spot check (task 830): quote says Los Blancos"
       },
       {
         "type": "event",
         "text": "García signed for Fulham on a five-year contract.",
-        "quote": "On 3 August 2026, García signed for Premier League club Fulham on a five-year contract"
+        "quote": "On 3 August 2026, García signed for Premier League club Fulham on a five-year contract",
+        "rejected": true,
+        "reason": "spot check (task 830): repeats the Fulham signing fact, which has the fee"
       },
       {
         "type": "event",
-        "text": "García made his senior debut for Spain, coming on as a substitute in a friendly against Iraq.",
-        "quote": "He made his debut on 4 June 2026, coming on in a friendly match against Iraq that ended in a 1–1 draw at the Estadio de Riazor."
+        "text": "García made his debut on 4 June 2026, coming on in a 1–1 friendly draw against Iraq.",
+        "quote": "He made his debut on 4 June 2026, coming on in a friendly match against Iraq that ended in a 1–1 draw at the Estadio de Riazor.",
+        "fixed_from": "García made his senior debut for Spain, coming on as a substitute in a friendly against Iraq.",
+        "fix_reason": "spot check (task 830): quote does not name the team or say 'senior'"
       }
     ],
-    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check",
+    "approved_by": "Opus spot check, task 830"
   },
   "team": "Fulham",
   "squad_number": 7

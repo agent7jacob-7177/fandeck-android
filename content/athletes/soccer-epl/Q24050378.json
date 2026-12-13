@@ -2,7 +2,7 @@
   "id": "Q24050378",
   "name": "Tammy Abraham",
   "sport": "soccer",
-  "reviewed": false,
+  "reviewed": true,
   "description": "English association football player",
   "birth_date": "1997-10-02",
   "birth_place": "Camberwell",
@@ -218,7 +218,7 @@
     "https://commons.wikimedia.org/wiki/File:FC_Salzburg_gegen_AS_Roma_(UEFA_Euroleague_play-off,_2023-02-16)_39_(cropped2).jpg"
   ],
   "review": {
-    "status": "checked",
+    "status": "approved",
     "flags": [
       "fewer_than_3_facts",
       "record_claim",
@@ -286,7 +286,8 @@
         "rejected": true
       }
     ],
-    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check",
+    "approved_by": "Opus spot check, task 830"
   },
   "team": "Aston Villa",
   "squad_number": 18

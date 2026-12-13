@@ -2,7 +2,7 @@
   "id": "Q2476368",
   "name": "Harry Wilson",
   "sport": "soccer",
-  "reviewed": false,
+  "reviewed": true,
   "description": "Welsh association football player",
   "birth_date": "1997-03-22",
   "birth_place": "Wrexham",
@@ -158,7 +158,7 @@
     {
       "date": "2021-05-01",
       "kind": "milestone",
-      "text": "Harry Wilson scored his first professional hat trick for Cardiff City against Birmingham City.",
+      "text": "Harry Wilson scored his first professional hat-trick in a 4–0 away win at Birmingham City.",
       "source_url": "https://en.wikipedia.org/wiki/Harry_Wilson_(footballer,_born_1997)"
     },
     {
@@ -179,7 +179,7 @@
     "https://commons.wikimedia.org/wiki/File:Harry_Wilson_2020.jpg"
   ],
   "review": {
-    "status": "checked",
+    "status": "approved",
     "flags": [
       "fewer_than_3_facts",
       "record_claim",
@@ -234,8 +234,10 @@
       },
       {
         "type": "event",
-        "text": "Harry Wilson scored his first professional hat trick for Cardiff City against Birmingham City.",
-        "quote": "He scored his first professional hat trick in a 4–0 away win at Birmingham City on 1 May 2021."
+        "text": "Harry Wilson scored his first professional hat-trick in a 4–0 away win at Birmingham City.",
+        "quote": "He scored his first professional hat trick in a 4–0 away win at Birmingham City on 1 May 2021.",
+        "fixed_from": "Harry Wilson scored his first professional hat trick for Cardiff City against Birmingham City.",
+        "fix_reason": "spot check (task 830): quote does not name the club; teams list has a parent club and a loan club then"
       },
       {
         "type": "event",
@@ -243,7 +245,8 @@
         "quote": "On 18 November 2025, Wilson scored a hat-trick in a historic 7–1 win against North Macedonia in Wales' final 2026 FIFA World Cup qualifying match"
       }
     ],
-    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check",
+    "approved_by": "Opus spot check, task 830"
   },
   "team": "Leeds United",
   "squad_number": 10

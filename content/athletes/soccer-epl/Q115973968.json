@@ -2,7 +2,7 @@
   "id": "Q115973968",
   "name": "Stefanos Tzimas",
   "sport": "soccer",
-  "reviewed": false,
+  "reviewed": true,
   "description": "Greek association football player",
   "birth_date": "2006-01-06",
   "birth_place": "Thessaloniki",
@@ -36,7 +36,7 @@
     {
       "date": "2023-02-25",
       "kind": "debut",
-      "text": "Tzimas made his league debut for PAOK against PAS Giannina.",
+      "text": "Tzimas made his league debut against PAS Giannina.",
       "source_url": "https://en.wikipedia.org/wiki/Stefanos_Tzimas"
     },
     {
@@ -68,7 +68,7 @@
     "https://en.wikipedia.org/wiki/Stefanos_Tzimas"
   ],
   "review": {
-    "status": "checked",
+    "status": "approved",
     "flags": [
       "no_photo",
       "no_teams",
@@ -110,8 +110,10 @@
       },
       {
         "type": "event",
-        "text": "Tzimas made his league debut for PAOK against PAS Giannina.",
-        "quote": "On 25 February 2023, he made his league debut, against PAS Giannina coming on for Brandon Thomas."
+        "text": "Tzimas made his league debut against PAS Giannina.",
+        "quote": "On 25 February 2023, he made his league debut, against PAS Giannina coming on for Brandon Thomas.",
+        "fixed_from": "Tzimas made his league debut for PAOK against PAS Giannina.",
+        "fix_reason": "spot check (task 830): quote does not name the club; teams list is empty"
       },
       {
         "type": "event",
@@ -129,7 +131,8 @@
         "quote": "On 3 December 2025, Tzimas suffered an anterior cruciate ligament (ACL) injury on his first Premier League start during the 4–3 loss against Aston Villa, ruling him out for the rest of the season."
       }
     ],
-    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check",
+    "approved_by": "Opus spot check, task 830"
   },
   "team": "Brighton & Hove Albion",
   "squad_number": 9

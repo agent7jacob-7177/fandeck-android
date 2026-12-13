@@ -2,7 +2,7 @@
   "id": "Q108067127",
   "name": "Antoni Milambo",
   "sport": "soccer",
-  "reviewed": false,
+  "reviewed": true,
   "description": "Dutch footballer",
   "birth_date": "2005-04-03",
   "birth_place": "Rotterdam",
@@ -35,20 +35,7 @@
     }
   ],
   "awards": [],
-  "facts": [
-    {
-      "text": "Milambo became Feyenoord's youngest ever player at 16 years and 131 days old.",
-      "source_url": "https://en.wikipedia.org/wiki/Antoni_Milambo"
-    },
-    {
-      "text": "Milambo scored his first professional goal on 21 October 2023 against Vitesse.",
-      "source_url": "https://en.wikipedia.org/wiki/Antoni_Milambo"
-    },
-    {
-      "text": "Milambo signed for Brentford on 3 July 2025.",
-      "source_url": "https://en.wikipedia.org/wiki/Antoni_Milambo"
-    }
-  ],
+  "facts": [],
   "events": [
     {
       "date": "2021-08-12",
@@ -85,7 +72,7 @@
     "https://commons.wikimedia.org/wiki/File:MCI_VS_FER_2024_(3)_(Antoni_Milambo).jpg"
   ],
   "review": {
-    "status": "checked",
+    "status": "approved",
     "flags": [
       "no_club_stats",
       "record_claim",
@@ -103,17 +90,23 @@
       {
         "type": "fact",
         "text": "Milambo became Feyenoord's youngest ever player at 16 years and 131 days old.",
-        "quote": "At 16 and 131 days, Milambo became the club's youngest ever player"
+        "quote": "At 16 and 131 days, Milambo became the club's youngest ever player",
+        "rejected": true,
+        "reason": "spot check (task 830): record or ranking with no date in the quote"
       },
       {
         "type": "fact",
         "text": "Milambo scored his first professional goal on 21 October 2023 against Vitesse.",
-        "quote": "On 21 October 2023, Milambo scored his first goal in professional football"
+        "quote": "On 21 October 2023, Milambo scored his first goal in professional football",
+        "rejected": true,
+        "reason": "spot check (task 830): repeats a dated event on the same card"
       },
       {
         "type": "fact",
         "text": "Milambo signed for Brentford on 3 July 2025.",
-        "quote": "On 3 July 2025, Milambo signed for Premier League club Brentford"
+        "quote": "On 3 July 2025, Milambo signed for Premier League club Brentford",
+        "rejected": true,
+        "reason": "spot check (task 830): repeats a dated event on the same card"
       },
       {
         "type": "event",
@@ -142,7 +135,8 @@
         "quote": "On 3 July 2025, Milambo signed for Premier League club Brentford for an undisclosed transfer fee, reported to be around £16 million."
       }
     ],
-    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check",
+    "approved_by": "Opus spot check, task 830"
   },
   "team": "Brentford",
   "squad_number": 17

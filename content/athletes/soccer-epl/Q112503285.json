@@ -2,7 +2,7 @@
   "id": "Q112503285",
   "name": "Vítězslav Jaroš",
   "sport": "soccer",
-  "reviewed": false,
+  "reviewed": true,
   "description": "Czech association football player",
   "birth_date": "2001-07-23",
   "birth_place": "Příbram",
@@ -37,11 +37,11 @@
       "source_url": "https://en.wikipedia.org/wiki/V%C3%ADt%C4%9Bzslav_Jaro%C5%A1"
     },
     {
-      "text": "Jaroš became the first Czech player to win the Premier League since Petr Čech in 2015.",
+      "text": "Jaroš became the first Czech to win the league since Petr Čech with Chelsea in 2015.",
       "source_url": "https://en.wikipedia.org/wiki/V%C3%ADt%C4%9Bzslav_Jaro%C5%A1"
     },
     {
-      "text": "He suffered a serious knee injury in training in February 2026 while playing for Ajax.",
+      "text": "Jaroš suffered a serious knee injury in training in February 2026 that ruled him out for the rest of the season.",
       "source_url": "https://en.wikipedia.org/wiki/V%C3%ADt%C4%9Bzslav_Jaro%C5%A1"
     }
   ],
@@ -49,7 +49,7 @@
     {
       "date": "2021-03-19",
       "kind": "debut",
-      "text": "Jaroš made his senior competitive debut for St Patrick's Athletic.",
+      "text": "Jaroš made his debut for St Pats, his senior competitive debut.",
       "source_url": "https://en.wikipedia.org/wiki/V%C3%ADt%C4%9Bzslav_Jaro%C5%A1"
     }
   ],
@@ -63,7 +63,7 @@
     "https://commons.wikimedia.org/wiki/File:V%C3%ADt%C4%9Bzslav_Jaro%C5%A1_06042025_(1)_(cropped).jpg"
   ],
   "review": {
-    "status": "checked",
+    "status": "approved",
     "flags": [
       "no_teams",
       "record_claim",
@@ -91,13 +91,17 @@
       },
       {
         "type": "fact",
-        "text": "Jaroš became the first Czech player to win the Premier League since Petr Čech in 2015.",
-        "quote": "He became the first Czech to win the league since Petr Čech with Chelsea in 2015."
+        "text": "Jaroš became the first Czech to win the league since Petr Čech with Chelsea in 2015.",
+        "quote": "He became the first Czech to win the league since Petr Čech with Chelsea in 2015.",
+        "fixed_from": "Jaroš became the first Czech player to win the Premier League since Petr Čech in 2015.",
+        "fix_reason": "spot check (task 830): quote says 'the league', not Premier League"
       },
       {
         "type": "fact",
-        "text": "He suffered a serious knee injury in training in February 2026 while playing for Ajax.",
-        "quote": "suffering a serious knee injury in training in February 2026 that would rule him out injured for the remainder of the season."
+        "text": "Jaroš suffered a serious knee injury in training in February 2026 that ruled him out for the rest of the season.",
+        "quote": "suffering a serious knee injury in training in February 2026 that would rule him out injured for the remainder of the season.",
+        "fixed_from": "He suffered a serious knee injury in training in February 2026 while playing for Ajax.",
+        "fix_reason": "spot check (task 830): quote does not name Ajax"
       },
       {
         "type": "event",
@@ -113,8 +117,10 @@
       },
       {
         "type": "event",
-        "text": "Jaroš made his senior competitive debut for St Patrick's Athletic.",
-        "quote": "He made his debut for St Pats, and his senior competitive debut, on 19 March 2021"
+        "text": "Jaroš made his debut for St Pats, his senior competitive debut.",
+        "quote": "He made his debut for St Pats, and his senior competitive debut, on 19 March 2021",
+        "fixed_from": "Jaroš made his senior competitive debut for St Patrick's Athletic.",
+        "fix_reason": "spot check (task 830): quote says St Pats"
       },
       {
         "type": "event",
@@ -129,7 +135,8 @@
         "rejected": true
       }
     ],
-    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check",
+    "approved_by": "Opus spot check, task 830"
   },
   "team": "Liverpool",
   "squad_number": 56

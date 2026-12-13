@@ -2,7 +2,7 @@
   "id": "Q6767750",
   "name": "Mark Gillespie",
   "sport": "soccer",
-  "reviewed": false,
+  "reviewed": true,
   "description": "English association football player",
   "birth_date": "1992-03-27",
   "birth_place": "Newcastle upon Tyne",
@@ -89,10 +89,6 @@
   "awards": [],
   "facts": [
     {
-      "text": "Gillespie became the youngest goalkeeper ever to represent Carlisle United at 18 years and 42 days.",
-      "source_url": "https://en.wikipedia.org/wiki/Mark_Gillespie_(footballer)"
-    },
-    {
       "text": "Gillespie signed a three-year contract with Newcastle United on 3 July 2020.",
       "source_url": "https://en.wikipedia.org/wiki/Mark_Gillespie_(footballer)"
     }
@@ -101,7 +97,7 @@
     {
       "date": "2018-07-17",
       "kind": "debut",
-      "text": "Gillespie made his debut for Motherwell in a Scottish League Cup match against Edinburgh City.",
+      "text": "Gillespie made his debut in a Scottish League Cup group stage match at home to Edinburgh City.",
       "source_url": "https://en.wikipedia.org/wiki/Mark_Gillespie_(footballer)"
     }
   ],
@@ -114,7 +110,7 @@
     "https://commons.wikimedia.org/wiki/File:Mark_Gillespie_19-09-2015_1.jpg"
   ],
   "review": {
-    "status": "checked",
+    "status": "approved",
     "flags": [
       "fewer_than_3_facts",
       "record_claim",
@@ -131,7 +127,9 @@
       {
         "type": "fact",
         "text": "Gillespie became the youngest goalkeeper ever to represent Carlisle United at 18 years and 42 days.",
-        "quote": "Gillespie therefore became the youngest keeper ever to represent Carlisle, at 18 years and 42 days"
+        "quote": "Gillespie therefore became the youngest keeper ever to represent Carlisle, at 18 years and 42 days",
+        "rejected": true,
+        "reason": "spot check (task 830): record or ranking with no date in the quote"
       },
       {
         "type": "fact",
@@ -164,8 +162,10 @@
       },
       {
         "type": "event",
-        "text": "Gillespie made his debut for Motherwell in a Scottish League Cup match against Edinburgh City.",
-        "quote": "He made his debut on 17 July 2018, in a Scottish League Cup group stage match at home to Edinburgh City"
+        "text": "Gillespie made his debut in a Scottish League Cup group stage match at home to Edinburgh City.",
+        "quote": "He made his debut on 17 July 2018, in a Scottish League Cup group stage match at home to Edinburgh City",
+        "fixed_from": "Gillespie made his debut for Motherwell in a Scottish League Cup match against Edinburgh City.",
+        "fix_reason": "spot check (task 830): quote does not name the club; teams list has two clubs in 2018"
       },
       {
         "type": "event",
@@ -174,7 +174,8 @@
         "rejected": true
       }
     ],
-    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check",
+    "approved_by": "Opus spot check, task 830"
   },
   "team": "Newcastle United",
   "squad_number": 29

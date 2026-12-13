@@ -2,7 +2,7 @@
   "id": "Q64005114",
   "name": "João Pedro",
   "sport": "soccer",
-  "reviewed": false,
+  "reviewed": true,
   "description": "Brazilian association football player (born 2001)",
   "birth_date": "2001-09-26",
   "birth_place": "Ribeirão Preto",
@@ -123,13 +123,13 @@
     {
       "date": "2023-08-12",
       "kind": "debut",
-      "text": "João Pedro made his debut for Brighton & Hove Albion and scored against Luton Town.",
+      "text": "João Pedro made his debut in the opening match of the 2023–24 season, scoring from the spot in a 4–1 home win over Luton Town.",
       "source_url": "https://en.wikipedia.org/wiki/Jo%C3%A3o_Pedro_(footballer,_born_2001)"
     },
     {
       "date": "2025-07-08",
-      "kind": "record",
-      "text": "João Pedro scored a brace in the FIFA Club World Cup semi-final against Fluminense.",
+      "kind": "milestone",
+      "text": "João Pedro scored a brace in the semi-final against his boyhood club Fluminense.",
       "source_url": "https://en.wikipedia.org/wiki/Jo%C3%A3o_Pedro_(footballer,_born_2001)"
     }
   ],
@@ -144,7 +144,7 @@
     "https://commons.wikimedia.org/wiki/File:Jo%C3%A3o_Pedro,_2025_FIFA_Club_World_Cup_final_(54654843615).jpg"
   ],
   "review": {
-    "status": "checked",
+    "status": "approved",
     "flags": [
       "fewer_than_3_facts",
       "record_claim",
@@ -179,13 +179,17 @@
       },
       {
         "type": "event",
-        "text": "João Pedro made his debut for Brighton & Hove Albion and scored against Luton Town.",
-        "quote": "He made his debut in the opening match of the 2023–24 season on 12 August, starting the match and later scoring from the spot in the 4–1 home win over Premier League newcomers Luton Town."
+        "text": "João Pedro made his debut in the opening match of the 2023–24 season, scoring from the spot in a 4–1 home win over Luton Town.",
+        "quote": "He made his debut in the opening match of the 2023–24 season on 12 August, starting the match and later scoring from the spot in the 4–1 home win over Premier League newcomers Luton Town.",
+        "fixed_from": "João Pedro made his debut for Brighton & Hove Albion and scored against Luton Town.",
+        "fix_reason": "spot check (task 830): quote does not name the club; teams list has two clubs in 2023"
       },
       {
         "type": "event",
-        "text": "João Pedro scored a brace in the FIFA Club World Cup semi-final against Fluminense.",
-        "quote": "On 8 July 2025, he scored a brace in the semi-final against his boyhood club Fluminense."
+        "text": "João Pedro scored a brace in the semi-final against his boyhood club Fluminense.",
+        "quote": "On 8 July 2025, he scored a brace in the semi-final against his boyhood club Fluminense.",
+        "fixed_from": "João Pedro scored a brace in the FIFA Club World Cup semi-final against Fluminense.",
+        "fix_reason": "spot check (task 830): quote does not name the competition; a brace is not a record"
       },
       {
         "type": "event",
@@ -195,7 +199,8 @@
         "reason": "check: same quote as a kept fact"
       }
     ],
-    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check",
+    "approved_by": "Opus spot check, task 830"
   },
   "team": "Chelsea",
   "squad_number": 9

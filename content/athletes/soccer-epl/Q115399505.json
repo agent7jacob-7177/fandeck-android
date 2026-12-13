@@ -2,7 +2,7 @@
   "id": "Q115399505",
   "name": "Yankuba Minteh",
   "sport": "soccer",
-  "reviewed": false,
+  "reviewed": true,
   "description": "Gambian association football player (born 2004)",
   "birth_date": "2004-07-22",
   "birth_place": "Bakau",
@@ -107,8 +107,8 @@
     },
     {
       "date": "2024-04-07",
-      "kind": "record",
-      "text": "Minteh scored a brace and provided an assist in a 6–0 victory over Ajax, which was Ajax's worst defeat in Eredivisie history.",
+      "kind": "other",
+      "text": "Minteh scored a brace and provided an assist in a 6–0 win over Ajax in De Klassieker, Ajax's worst defeat in Eredivisie history.",
       "source_url": "https://en.wikipedia.org/wiki/Yankuba_Minteh"
     },
     {
@@ -127,7 +127,7 @@
     "https://commons.wikimedia.org/wiki/File:Go_Ahead_Eagles_-_Feyenoord_-_53679350805_(Yankuba_Minteh).jpg"
   ],
   "review": {
-    "status": "checked",
+    "status": "approved",
     "flags": [
       "fewer_than_3_facts",
       "record_claim",
@@ -178,8 +178,10 @@
       },
       {
         "type": "event",
-        "text": "Minteh scored a brace and provided an assist in a 6–0 victory over Ajax, which was Ajax's worst defeat in Eredivisie history.",
-        "quote": "On 7 April 2024, he scored a brace and provided an assist for his club in a 6–0 victory over Ajax in De Klassieker, to be their opponent's worst defeat in the Eredivisie history."
+        "text": "Minteh scored a brace and provided an assist in a 6–0 win over Ajax in De Klassieker, Ajax's worst defeat in Eredivisie history.",
+        "quote": "On 7 April 2024, he scored a brace and provided an assist for his club in a 6–0 victory over Ajax in De Klassieker, to be their opponent's worst defeat in the Eredivisie history.",
+        "fixed_from": "Minteh scored a brace and provided an assist in a 6–0 victory over Ajax, which was Ajax's worst defeat in Eredivisie history.",
+        "fix_reason": "spot check (task 830): a match performance, not his record"
       },
       {
         "type": "event",
@@ -187,7 +189,8 @@
         "quote": "Minteh made his debut for the club on 17 August 2024 in a fixture in which he provided an assist for Kaoru Mitoma in a 3–0 win over Everton."
       }
     ],
-    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check",
+    "approved_by": "Opus spot check, task 830"
   },
   "team": "Brighton & Hove Albion",
   "squad_number": 11

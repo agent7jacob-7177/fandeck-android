@@ -2,7 +2,7 @@
   "id": "Q26704703",
   "name": "Federico Chiesa",
   "sport": "soccer",
-  "reviewed": false,
+  "reviewed": true,
   "description": "Italian association football player (born 1997)",
   "birth_date": "1997-10-25",
   "birth_place": "Genoa",
@@ -99,10 +99,6 @@
     {
       "text": "Chiesa became the second Italian player to receive a Premier League winner's medal after Mario Balotelli.",
       "source_url": "https://en.wikipedia.org/wiki/Federico_Chiesa"
-    },
-    {
-      "text": "Chiesa and his father Enrico were the first father and son pair to score a goal at the UEFA European Championship.",
-      "source_url": "https://en.wikipedia.org/wiki/Federico_Chiesa"
     }
   ],
   "events": [
@@ -131,7 +127,7 @@
     "https://commons.wikimedia.org/wiki/File:Federico_Chiesa_vs_Zenit_2021-10-20_(cropped2).jpg"
   ],
   "review": {
-    "status": "checked",
+    "status": "approved",
     "flags": [
       "fewer_than_3_facts",
       "record_claim",
@@ -160,7 +156,9 @@
       {
         "type": "fact",
         "text": "Chiesa and his father Enrico were the first father and son pair to score a goal at the UEFA European Championship.",
-        "quote": "they became the first father and son pair to have scored a goal at the Euros."
+        "quote": "they became the first father and son pair to have scored a goal at the Euros.",
+        "rejected": true,
+        "reason": "spot check (task 830): family; father's name not in the quote, undated"
       },
       {
         "type": "event",
@@ -191,7 +189,8 @@
         "rejected": true
       }
     ],
-    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check",
+    "approved_by": "Opus spot check, task 830"
   },
   "team": "Liverpool",
   "squad_number": 14

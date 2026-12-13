@@ -2,7 +2,7 @@
   "id": "Q115332579",
   "name": "Estevão",
   "sport": "soccer",
-  "reviewed": false,
+  "reviewed": true,
   "description": "Brazilian footballer",
   "birth_date": "2007-04-24",
   "birth_place": "Franca",
@@ -51,11 +51,7 @@
   "awards": [],
   "facts": [
     {
-      "text": "He signed a deal with Nike at the age of 10, becoming the youngest athlete to sign with the company at that time.",
-      "source_url": "https://en.wikipedia.org/wiki/Est%C3%AAv%C3%A3o_(footballer,_born_2007)"
-    },
-    {
-      "text": "Estêvão joined Chelsea in the summer of 2025 on his eighteenth birthday for a fee of €34 million plus €23 million in incentives.",
+      "text": "On 22 June 2024, Chelsea announced that Estêvão would join the club in the summer of 2025, on his eighteenth birthday, for a reported €34 million fee plus €23 million in incentives.",
       "source_url": "https://en.wikipedia.org/wiki/Est%C3%AAv%C3%A3o_(footballer,_born_2007)"
     }
   ],
@@ -101,7 +97,7 @@
     "https://commons.wikimedia.org/wiki/File:Estevao-Palmeiras-Liverpool-abr24_(cropped).jpg"
   ],
   "review": {
-    "status": "checked",
+    "status": "approved",
     "flags": [
       "no_club_stats",
       "fewer_than_3_facts",
@@ -119,12 +115,16 @@
       {
         "type": "fact",
         "text": "He signed a deal with Nike at the age of 10, becoming the youngest athlete to sign with the company at that time.",
-        "quote": "At the age of 10, Estêvão signed a deal with Nike, making him the then youngest athlete to sign with the company"
+        "quote": "At the age of 10, Estêvão signed a deal with Nike, making him the then youngest athlete to sign with the company",
+        "rejected": true,
+        "reason": "spot check (task 830): a sponsorship deal, not football"
       },
       {
         "type": "fact",
-        "text": "Estêvão joined Chelsea in the summer of 2025 on his eighteenth birthday for a fee of €34 million plus €23 million in incentives.",
-        "quote": "On 22 June 2024, Premier League club Chelsea announced that Estêvão would join the club in the summer of 2025, on his eighteenth birthday. The deal reportedly commanded a €34 million fee, plus €23 million in performances-based incentives."
+        "text": "On 22 June 2024, Chelsea announced that Estêvão would join the club in the summer of 2025, on his eighteenth birthday, for a reported €34 million fee plus €23 million in incentives.",
+        "quote": "On 22 June 2024, Premier League club Chelsea announced that Estêvão would join the club in the summer of 2025, on his eighteenth birthday. The deal reportedly commanded a €34 million fee, plus €23 million in performances-based incentives.",
+        "fixed_from": "Estêvão joined Chelsea in the summer of 2025 on his eighteenth birthday for a fee of €34 million plus €23 million in incentives.",
+        "fix_reason": "spot check (task 830): quote is the announcement; the fee is reported"
       },
       {
         "type": "fact",
@@ -158,7 +158,8 @@
         "quote": "On 18 April 2026, during a 0–1 home defeat to Manchester United at Stamford Bridge, he suffered a serious hamstring injury and left the match in the 16th minute"
       }
     ],
-    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check",
+    "approved_by": "Opus spot check, task 830"
   },
   "team": "Chelsea",
   "squad_number": 41

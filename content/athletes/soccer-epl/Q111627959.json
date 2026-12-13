@@ -2,7 +2,7 @@
   "id": "Q111627959",
   "name": "Jamie Gittens",
   "sport": "soccer",
-  "reviewed": false,
+  "reviewed": true,
   "description": "English footballer (born 2004)",
   "birth_date": "2004-08-08",
   "birth_place": "London",
@@ -56,10 +56,6 @@
     {
       "text": "Gittens signed for Chelsea on 5 July 2025 for a fee of £48.5 million.",
       "source_url": "https://en.wikipedia.org/wiki/Jamie_Gittens"
-    },
-    {
-      "text": "Gittens became the second-youngest player to score twice in a Champions League match, behind David Trezeguet.",
-      "source_url": "https://en.wikipedia.org/wiki/Jamie_Gittens"
     }
   ],
   "events": [
@@ -92,7 +88,7 @@
     "https://en.wikipedia.org/wiki/Jamie_Gittens"
   ],
   "review": {
-    "status": "checked",
+    "status": "approved",
     "flags": [
       "no_photo",
       "fewer_than_3_facts",
@@ -122,7 +118,9 @@
       {
         "type": "fact",
         "text": "Gittens became the second-youngest player to score twice in a Champions League match, behind David Trezeguet.",
-        "quote": "Hence, he became the second-youngest player to achieve this feat in the competition, behind only David Trezeguet in 1997."
+        "quote": "Hence, he became the second-youngest player to achieve this feat in the competition, behind only David Trezeguet in 1997.",
+        "rejected": true,
+        "reason": "spot check (task 830): quote names neither the feat nor the competition, and gives no date"
       },
       {
         "type": "event",
@@ -153,7 +151,8 @@
         "rejected": true
       }
     ],
-    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check",
+    "approved_by": "Opus spot check, task 830"
   },
   "team": "Chelsea",
   "squad_number": 11

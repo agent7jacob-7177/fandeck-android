@@ -1,0 +1,3538 @@
+{
+ "by": "Opus spot check, task 830",
+ "totals": {
+  "cards": 139,
+  "approved": 139,
+  "held": 0,
+  "items_kept": 472,
+  "items_fixed": 123,
+  "items_dropped": 96,
+  "cards_changed": 112
+ },
+ "cards": [
+  {
+   "id": "Q3195361",
+   "name": "Kepa Arrizabalaga",
+   "card": "approve",
+   "note": "",
+   "kept": 1,
+   "fixed": [
+    {
+     "type": "fact",
+     "text": "Kepa signed for Arsenal on 1 July 2025.",
+     "changed": {
+      "text": [
+       "Kepa signed for Arsenal on a permanent deal on 1 July 2025.",
+       "Kepa signed for Arsenal on 1 July 2025."
+      ]
+     },
+     "cat": "unsupported_detail",
+     "reason": "quote does not say 'permanent deal'"
+    },
+    {
+     "type": "event",
+     "text": "Kepa made his senior debut with farm team Basconia in Tercera División.",
+     "changed": {
+      "date": [
+       "2012",
+       "2012-01"
+      ]
+     },
+     "cat": "wrong_date",
+     "reason": "quote gives January 2012"
+    }
+   ],
+   "dropped": []
+  },
+  {
+   "id": "Q133462797",
+   "name": "Brian Madjo",
+   "card": "approve",
+   "note": "",
+   "kept": 1,
+   "fixed": [
+    {
+     "type": "event",
+     "text": "Aston Villa's appeal was upheld, and Madjo was deemed eligible to play in competitive matches.",
+     "changed": {
+      "text": [
+       "Aston Villa's appeal to the Court of Arbitration for Sport was upheld, making Madjo eligible for competitive matches.",
+       "Aston Villa's appeal was upheld, and Madjo was deemed eligible to play in competitive matches."
+      ]
+     },
+     "cat": "unsupported_detail",
+     "reason": "quote does not name the Court of Arbitration for Sport"
+    }
+   ],
+   "dropped": [
+    {
+     "type": "fact",
+     "text": "Madjo obtained Luxembourgish citizenship in March 2025.",
+     "cat": "disrespectful",
+     "reason": "citizenship is private life, not football"
+    },
+    {
+     "type": "fact",
+     "text": "Madjo became the youngest player ever to score at the UEFA Super Cup at 17 years and 212 days.",
+     "cat": "undated_standing",
+     "reason": "record or ranking with no date in the quote"
+    }
+   ]
+  },
+  {
+   "id": "Q59065",
+   "name": "Adam Smith",
+   "card": "approve",
+   "note": "",
+   "kept": 3,
+   "fixed": [],
+   "dropped": [
+    {
+     "type": "event",
+     "text": "Bournemouth achieved a record points tally of 57 and qualified for the 2026-27 UEFA Europa League.",
+     "cat": "wording",
+     "reason": "about the club's season, not the player"
+    }
+   ]
+  },
+  {
+   "id": "Q117774884",
+   "name": "Eli Junior Kroupi",
+   "card": "approve",
+   "note": "",
+   "kept": 3,
+   "fixed": [
+    {
+     "type": "fact",
+     "text": "Kroupi signed his first professional contract in the summer of 2022.",
+     "changed": {
+      "text": [
+       "Kroupi signed his first professional contract with Lorient in the summer of 2022.",
+       "Kroupi signed his first professional contract in the summer of 2022."
+      ]
+     },
+     "cat": "unsupported_detail",
+     "reason": "quote says 'the club'; teams list cannot name it"
+    },
+    {
+     "type": "event",
+     "text": "Kroupi scored his first Ligue 1 goal for Lorient against Nantes, becoming the youngest scorer in the club's history.",
+     "changed": {
+      "text": [
+       "Kroupi scored his first Ligue 1 goal against Nantes, becoming the youngest scorer in Lorient's history.",
+       "Kroupi scored his first Ligue 1 goal for Lorient against Nantes, becoming the youngest scorer in the club's history."
+      ],
+      "kind": [
+       "record",
+       "milestone"
+      ]
+     },
+     "cat": "wrong_kind",
+     "reason": "a first goal, not a record"
+    }
+   ],
+   "dropped": []
+  },
+  {
+   "id": "Q108067127",
+   "name": "Antoni Milambo",
+   "card": "approve",
+   "note": "",
+   "kept": 4,
+   "fixed": [],
+   "dropped": [
+    {
+     "type": "fact",
+     "text": "Milambo became Feyenoord's youngest ever player at 16 years and 131 days old.",
+     "cat": "undated_standing",
+     "reason": "record or ranking with no date in the quote"
+    },
+    {
+     "type": "fact",
+     "text": "Milambo scored his first professional goal on 21 October 2023 against Vitesse.",
+     "cat": "duplicate",
+     "reason": "repeats a dated event on the same card"
+    },
+    {
+     "type": "fact",
+     "text": "Milambo signed for Brentford on 3 July 2025.",
+     "cat": "duplicate",
+     "reason": "repeats a dated event on the same card"
+    }
+   ]
+  },
+  {
+   "id": "Q134984446",
+   "name": "Theo Mawene",
+   "card": "approve",
+   "note": "",
+   "kept": 2,
+   "fixed": [
+    {
+     "type": "event",
+     "text": "Mawene made his senior debut as a late substitute in a 3–0 Championship defeat to Leicester City.",
+     "changed": {
+      "text": [
+       "Mawene made his senior debut for Preston North End, becoming the club's seventh-youngest debutant.",
+       "Mawene made his senior debut as a late substitute in a 3–0 Championship defeat to Leicester City."
+      ]
+     },
+     "cat": "unsupported_detail",
+     "reason": "quote does not name the club; the seventh-youngest ranking needs it"
+    }
+   ],
+   "dropped": []
+  },
+  {
+   "id": "Q74051767",
+   "name": "Georginio Rutter",
+   "card": "approve",
+   "note": "",
+   "kept": 6,
+   "fixed": [],
+   "dropped": []
+  },
+  {
+   "id": "Q111627959",
+   "name": "Jamie Gittens",
+   "card": "approve",
+   "note": "",
+   "kept": 4,
+   "fixed": [],
+   "dropped": [
+    {
+     "type": "fact",
+     "text": "Gittens became the second-youngest player to score twice in a Champions League match, behind David Trezeguet.",
+     "cat": "unsupported_detail",
+     "reason": "quote names neither the feat nor the competition, and gives no date"
+    }
+   ]
+  },
+  {
+   "id": "Q96834825",
+   "name": "Oliver Dovin",
+   "card": "approve",
+   "note": "",
+   "kept": 5,
+   "fixed": [
+    {
+     "type": "fact",
+     "text": "Dovin won the 2020–21 Svenska Cupen with Hammarby.",
+     "changed": {
+      "text": [
+       "Dovin won the 2020–21 Svenska Cupen with Hammarby IF.",
+       "Dovin won the 2020–21 Svenska Cupen with Hammarby."
+      ]
+     },
+     "cat": "wording",
+     "reason": "quote says Hammarby, not Hammarby IF"
+    },
+    {
+     "type": "event",
+     "text": "Dovin made his senior debut in Allsvenskan, in a 1–2 away loss against Örebro SK.",
+     "changed": {
+      "text": [
+       "Dovin made his senior debut in Allsvenskan for Hammarby against Örebro SK.",
+       "Dovin made his senior debut in Allsvenskan, in a 1–2 away loss against Örebro SK."
+      ]
+     },
+     "cat": "unsupported_detail",
+     "reason": "quote does not name the club; teams list is undated"
+    }
+   ],
+   "dropped": []
+  },
+  {
+   "id": "Q16000020",
+   "name": "Ben Wilson",
+   "card": "approve",
+   "note": "",
+   "kept": 2,
+   "fixed": [
+    {
+     "type": "event",
+     "text": "Wilson scored a 95th-minute equaliser against Blackburn Rovers, becoming the first Sky Blues keeper to score from open play since 1986.",
+     "changed": {
+      "text": [
+       "Wilson scored a 95th-minute equalizer, becoming the first Coventry goalkeeper to score from open play since 1986.",
+       "Wilson scored a 95th-minute equaliser against Blackburn Rovers, becoming the first Sky Blues keeper to score from open play since 1986."
+      ]
+     },
+     "cat": "unsupported_detail",
+     "reason": "quote says 'Sky Blues', teams list has no Coventry"
+    }
+   ],
+   "dropped": [
+    {
+     "type": "fact",
+     "text": "Wilson became the first Coventry City goalkeeper to score from open play since 1986.",
+     "cat": "duplicate",
+     "reason": "repeats a dated event on the same card"
+    }
+   ]
+  },
+  {
+   "id": "Q107985580",
+   "name": "Carl Rushworth",
+   "card": "approve",
+   "note": "",
+   "kept": 3,
+   "fixed": [
+    {
+     "type": "fact",
+     "text": "Rushworth joined Coventry permanently on 4 August 2026 for a club-record fee of roughly £22.5 million.",
+     "changed": {
+      "text": [
+       "Rushworth joined Coventry City permanently in August 2026 for a club-record fee of roughly £22.5 million.",
+       "Rushworth joined Coventry permanently on 4 August 2026 for a club-record fee of roughly £22.5 million."
+      ]
+     },
+     "cat": "wording",
+     "reason": "quote says Coventry"
+    },
+    {
+     "type": "event",
+     "text": "Rushworth made his Football League debut in a 1–0 away loss at Tranmere.",
+     "changed": {
+      "text": [
+       "Rushworth made his Football League debut for Walsall in a 1–0 loss to Tranmere.",
+       "Rushworth made his Football League debut in a 1–0 away loss at Tranmere."
+      ]
+     },
+     "cat": "unsupported_detail",
+     "reason": "quote says 'the club'; teams list is empty"
+    }
+   ],
+   "dropped": [
+    {
+     "type": "event",
+     "text": "Rushworth joined Coventry City permanently.",
+     "cat": "duplicate",
+     "reason": "repeats the dated fact with the fee"
+    }
+   ]
+  },
+  {
+   "id": "Q66108160",
+   "name": "Brennan Johnson",
+   "card": "approve",
+   "note": "teams list ends with Crystal Palace (2026-) while card team and intro say Everton; not held",
+   "kept": 2,
+   "fixed": [
+    {
+     "type": "event",
+     "text": "Johnson scored his first career hat-trick in a span of 11 minutes in a 4–0 win over Milton Keynes Dons.",
+     "changed": {
+      "text": [
+       "Johnson scored his first career hat-trick for Lincoln City, scoring three goals in 11 minutes in a 4–0 victory over Milton Keynes Dons.",
+       "Johnson scored his first career hat-trick in a span of 11 minutes in a 4–0 win over Milton Keynes Dons."
+      ]
+     },
+     "cat": "unsupported_detail",
+     "reason": "quote does not name the club; teams list has two clubs then"
+    }
+   ],
+   "dropped": [
+    {
+     "type": "fact",
+     "text": "Johnson became the first British player to score and be sent off in the same UEFA Champions League match.",
+     "cat": "disrespectful",
+     "reason": "a sending-off (disciplinary), and undated"
+    }
+   ]
+  },
+  {
+   "id": "Q110056642",
+   "name": "Kevin",
+   "card": "approve",
+   "note": "",
+   "kept": 6,
+   "fixed": [
+    {
+     "type": "fact",
+     "text": "Kevin won the Campeonato Brasileiro Série A in 2023.",
+     "changed": {
+      "text": [
+       "Kevin won the Campeonato Brasileiro Série A title with Palmeiras in 2023.",
+       "Kevin won the Campeonato Brasileiro Série A in 2023."
+      ]
+     },
+     "cat": "unsupported_detail",
+     "reason": "quote does not name the club"
+    },
+    {
+     "type": "event",
+     "text": "Kevin made his Shakhtar debut against Marseille in the UEFA Europa League.",
+     "changed": {
+      "text": [
+       "Kevin made his debut for Shakhtar Donetsk against Marseille in the UEFA Europa League.",
+       "Kevin made his Shakhtar debut against Marseille in the UEFA Europa League."
+      ]
+     },
+     "cat": "wording",
+     "reason": "quote says Shakhtar"
+    },
+    {
+     "type": "event",
+     "text": "Kevin scored his first goal for the club in a 3–1 FA Cup third-round win over Middlesbrough.",
+     "changed": {
+      "text": [
+       "Kevin scored his first goal for Fulham in a 3–1 FA Cup victory over Middlesbrough.",
+       "Kevin scored his first goal for the club in a 3–1 FA Cup third-round win over Middlesbrough."
+      ]
+     },
+     "cat": "unsupported_detail",
+     "reason": "quote says 'the club'; teams list is empty"
+    }
+   ],
+   "dropped": []
+  },
+  {
+   "id": "Q111586862",
+   "name": "Hugo Larsson",
+   "card": "approve",
+   "note": "",
+   "kept": 4,
+   "fixed": [
+    {
+     "type": "fact",
+     "text": "On 29 May 2023, Larsson signed for Eintracht Frankfurt for a record fee received by a Swedish club at the time.",
+     "changed": {
+      "text": [
+       "Larsson signed with Eintracht Frankfurt on 29 May 2023 for a record fee for a Swedish club.",
+       "On 29 May 2023, Larsson signed for Eintracht Frankfurt for a record fee received by a Swedish club at the time."
+      ]
+     },
+     "cat": "record_overstated",
+     "reason": "quote: a record fee received for a Swedish club"
+    },
+    {
+     "type": "event",
+     "text": "Larsson scored his first goal for the club in a 2–2 away draw with Everton.",
+     "changed": {
+      "text": [
+       "Larsson scored his first goal for Fulham in a draw with Everton.",
+       "Larsson scored his first goal for the club in a 2–2 away draw with Everton."
+      ]
+     },
+     "cat": "unsupported_detail",
+     "reason": "quote says 'the club'; teams list has no Fulham"
+    }
+   ],
+   "dropped": []
+  },
+  {
+   "id": "Q26250297",
+   "name": "Ryan Sessegnon",
+   "card": "approve",
+   "note": "",
+   "kept": 2,
+   "fixed": [],
+   "dropped": [
+    {
+     "type": "fact",
+     "text": "He holds the Guinness World Record for the fastest time to hit both football goal posts and crossbar.",
+     "cat": "undated_standing",
+     "reason": "record title with no date in the quote"
+    }
+   ]
+  },
+  {
+   "id": "Q116464263",
+   "name": "Sindre Walle Egeli",
+   "card": "approve",
+   "note": "",
+   "kept": 3,
+   "fixed": [
+    {
+     "type": "fact",
+     "text": "Egeli scored a six-minute hat-trick against Armenia in qualification for the 2023 UEFA European Under-17 Championship.",
+     "changed": {
+      "text": [
+       "Egeli scored a hat-trick in six minutes for Norway's under-17 team against Armenia.",
+       "Egeli scored a six-minute hat-trick against Armenia in qualification for the 2023 UEFA European Under-17 Championship."
+      ]
+     },
+     "cat": "unsupported_detail",
+     "reason": "quote does not name the team"
+    }
+   ],
+   "dropped": [
+    {
+     "type": "fact",
+     "text": "The transfer fee of £17.5 million paid by Ipswich Town for Egeli was a record for a Championship club.",
+     "cat": "undated_standing",
+     "reason": "undated record, and the quote does not name the club that paid"
+    },
+    {
+     "type": "fact",
+     "text": "Egeli is the younger brother of professional footballer Vetle Walle Egeli.",
+     "cat": "disrespectful",
+     "reason": "family, private life"
+    }
+   ]
+  },
+  {
+   "id": "Q18387424",
+   "name": "Christian Walton",
+   "card": "approve",
+   "note": "",
+   "kept": 5,
+   "fixed": [
+    {
+     "type": "fact",
+     "text": "In January 2022, Walton ended his nine-year spell at Brighton to sign permanently for Ipswich Town.",
+     "changed": {
+      "text": [
+       "Walton spent nine years at Brighton & Hove Albion before signing permanently for Ipswich Town in January 2022.",
+       "In January 2022, Walton ended his nine-year spell at Brighton to sign permanently for Ipswich Town."
+      ]
+     },
+     "cat": "wording",
+     "reason": "quote says Brighton"
+    }
+   ],
+   "dropped": [
+    {
+     "type": "fact",
+     "text": "Walton set a club record for the length of time without conceding a goal at Ipswich Town, surpassing the previous record of 547 minutes.",
+     "cat": "undated_standing",
+     "reason": "record or ranking with no date in the quote"
+    },
+    {
+     "type": "event",
+     "text": "Walton's loan at Ipswich Town was made permanent.",
+     "cat": "duplicate",
+     "reason": "repeats the January 2022 permanent move (fact kept, it names the club)"
+    }
+   ]
+  },
+  {
+   "id": "Q26250324",
+   "name": "Ethan Ampadu",
+   "card": "approve",
+   "note": "no facts; ships as is",
+   "kept": 0,
+   "fixed": [],
+   "dropped": []
+  },
+  {
+   "id": "Q30689579",
+   "name": "Daniel James",
+   "card": "approve",
+   "note": "",
+   "kept": 3,
+   "fixed": [
+    {
+     "type": "fact",
+     "text": "In June 2019, James underwent a medical with Manchester United ahead of a transfer for a reported fee of £15 million.",
+     "changed": {
+      "text": [
+       "James signed for Manchester United in June 2019 for a reported fee of £15 million.",
+       "In June 2019, James underwent a medical with Manchester United ahead of a transfer for a reported fee of £15 million."
+      ]
+     },
+     "cat": "unsupported_detail",
+     "reason": "quote describes a medical ahead of the transfer"
+    },
+    {
+     "type": "fact",
+     "text": "On 2 February 2021, James scored United's Premier League record-equalling goal in a 9–0 home win against Southampton.",
+     "changed": {
+      "text": [
+       "James scored a goal that equaled the Premier League record for most goals in a single match during a 9–0 win against Southampton.",
+       "On 2 February 2021, James scored United's Premier League record-equalling goal in a 9–0 home win against Southampton."
+      ]
+     },
+     "cat": "record_overstated",
+     "reason": "quote does not say which record"
+    }
+   ],
+   "dropped": []
+  },
+  {
+   "id": "Q123367931",
+   "name": "Trey Nyoni",
+   "card": "approve",
+   "note": "",
+   "kept": 4,
+   "fixed": [],
+   "dropped": [
+    {
+     "type": "fact",
+     "text": "Nyoni became Liverpool's youngest-ever player in European competition at the age of 17 years and 213 days.",
+     "cat": "undated_standing",
+     "reason": "record or ranking with no date in the quote"
+    }
+   ]
+  },
+  {
+   "id": "Q30729096",
+   "name": "Phil Foden",
+   "card": "approve",
+   "note": "",
+   "kept": 3,
+   "fixed": [],
+   "dropped": [
+    {
+     "type": "fact",
+     "text": "He is the youngest English player to both start a match and score in the knockout stages of the UEFA Champions League.",
+     "cat": "stale_present",
+     "reason": "present-tense ranking with no date; competition not named"
+    },
+    {
+     "type": "fact",
+     "text": "Foden made his Manchester City debut on 21 November 2017 in a Champions League game against Feyenoord.",
+     "cat": "duplicate",
+     "reason": "repeats a dated event on the same card"
+    },
+    {
+     "type": "fact",
+     "text": "He scored his 100th goal for Manchester City on 30 June 2025 against Al-Hilal.",
+     "cat": "duplicate",
+     "reason": "repeats a dated event on the same card"
+    }
+   ]
+  },
+  {
+   "id": "Q26259982",
+   "name": "Matthijs de Ligt",
+   "card": "approve",
+   "note": "",
+   "kept": 3,
+   "fixed": [
+    {
+     "type": "fact",
+     "text": "On 17 December 2018, De Ligt won the Golden Boy award, becoming the first defender to win it.",
+     "changed": {
+      "text": [
+       "He was the first defender to win the Golden Boy award.",
+       "On 17 December 2018, De Ligt won the Golden Boy award, becoming the first defender to win it."
+      ]
+     },
+     "cat": "undated_standing",
+     "reason": "dated from the quote"
+    }
+   ],
+   "dropped": []
+  },
+  {
+   "id": "Q49561427",
+   "name": "Bryan Mbeumo",
+   "card": "approve",
+   "note": "",
+   "kept": 4,
+   "fixed": [],
+   "dropped": [
+    {
+     "type": "event",
+     "text": "Brentford gained promotion to the Premier League by winning the 2021 Championship play-off final.",
+     "cat": "wording",
+     "reason": "about the club's promotion, not the player"
+    }
+   ]
+  },
+  {
+   "id": "Q56877051",
+   "name": "Mohammed Kudus",
+   "card": "approve",
+   "note": "",
+   "kept": 4,
+   "fixed": [],
+   "dropped": [
+    {
+     "type": "fact",
+     "text": "Kudus became the top scoring Ghanaian for West Ham United with 13 goals, surpassing André Ayew's record.",
+     "cat": "undated_standing",
+     "reason": "record or ranking with no date in the quote"
+    }
+   ]
+  },
+  {
+   "id": "Q133455007",
+   "name": "Luca Williams-Barnett",
+   "card": "approve",
+   "note": "",
+   "kept": 3,
+   "fixed": [],
+   "dropped": [
+    {
+     "type": "fact",
+     "text": "He became Tottenham's youngest ever player in the EFL Cup at 16 years, 11 months and 24 days.",
+     "cat": "undated_standing",
+     "reason": "record or ranking with no date in the quote"
+    },
+    {
+     "type": "fact",
+     "text": "He is the second-youngest player to score and assist in the same Premier League game.",
+     "cat": "stale_present",
+     "reason": "present-tense ranking with no date"
+    },
+    {
+     "type": "event",
+     "text": "Williams-Barnett joined the Tottenham Hotspur academy.",
+     "cat": "duplicate",
+     "reason": "repeats the dated fact, which also names Luton Town"
+    }
+   ]
+  },
+  {
+   "id": "Q115973966",
+   "name": "Tyler Dibling",
+   "card": "approve",
+   "note": "",
+   "kept": 1,
+   "fixed": [
+    {
+     "type": "event",
+     "text": "Dibling made his first professional appearance in a 3–1 defeat to Gillingham.",
+     "changed": {
+      "text": [
+       "Dibling made his first professional appearance for Southampton against Gillingham.",
+       "Dibling made his first professional appearance in a 3–1 defeat to Gillingham."
+      ]
+     },
+     "cat": "unsupported_detail",
+     "reason": "quote does not name the club; teams list is empty"
+    }
+   ],
+   "dropped": [
+    {
+     "type": "fact",
+     "text": "Dibling joined Everton on a four-year contract in August 2025.",
+     "cat": "duplicate",
+     "reason": "repeats a dated event on the same card"
+    }
+   ]
+  },
+  {
+   "id": "Q141950721",
+   "name": "Olutayo Subuloye",
+   "card": "approve",
+   "note": "",
+   "kept": 3,
+   "fixed": [
+    {
+     "type": "fact",
+     "text": "Subuloye helped the club's under-17 team win the 2023–24 U17 Premier League Cup.",
+     "changed": {
+      "text": [
+       "Subuloye helped Chelsea's under-17 team win the 2023–24 U17 Premier League Cup.",
+       "Subuloye helped the club's under-17 team win the 2023–24 U17 Premier League Cup."
+      ]
+     },
+     "cat": "unsupported_detail",
+     "reason": "quote says 'the club'; teams list is empty"
+    }
+   ],
+   "dropped": [
+    {
+     "type": "fact",
+     "text": "Subuloye is eligible to represent Nigeria internationally through his parents.",
+     "cat": "disrespectful",
+     "reason": "eligibility through parents is private life, present tense"
+    }
+   ]
+  },
+  {
+   "id": "Q134080600",
+   "name": "Dermot Mee",
+   "card": "approve",
+   "note": "",
+   "kept": 4,
+   "fixed": [],
+   "dropped": []
+  },
+  {
+   "id": "Q29962926",
+   "name": "Boubacar Kamara",
+   "card": "approve",
+   "note": "",
+   "kept": 4,
+   "fixed": [
+    {
+     "type": "fact",
+     "text": "Kamara made his debut on 6 June 2022, as a second-half substitute in a 1–1 UEFA Nations League draw against Croatia.",
+     "changed": {
+      "text": [
+       "Kamara made his international debut for France on 6 June 2022 in a UEFA Nations League draw against Croatia.",
+       "Kamara made his debut on 6 June 2022, as a second-half substitute in a 1–1 UEFA Nations League draw against Croatia."
+      ]
+     },
+     "cat": "unsupported_detail",
+     "reason": "quote does not name the national team"
+    }
+   ],
+   "dropped": []
+  },
+  {
+   "id": "Q26251403",
+   "name": "James Justin",
+   "card": "approve",
+   "note": "",
+   "kept": 2,
+   "fixed": [],
+   "dropped": []
+  },
+  {
+   "id": "Q107766903",
+   "name": "Levi Colwill",
+   "card": "approve",
+   "note": "",
+   "kept": 2,
+   "fixed": [
+    {
+     "type": "event",
+     "text": "Colwill made his debut in a 2021–22 EFL Cup penalty shoot-out win against Sheffield Wednesday.",
+     "changed": {
+      "text": [
+       "Made debut for Huddersfield Town in a 2021–22 EFL Cup match against Sheffield Wednesday.",
+       "Colwill made his debut in a 2021–22 EFL Cup penalty shoot-out win against Sheffield Wednesday."
+      ]
+     },
+     "cat": "wording",
+     "reason": "no subject; quote does not name the club and teams list has two"
+    },
+    {
+     "type": "event",
+     "text": "Colwill underwent surgery for an ACL injury sustained in training.",
+     "changed": {
+      "text": [
+       "Underwent surgery for an ACL injury sustained during training.",
+       "Colwill underwent surgery for an ACL injury sustained in training."
+      ]
+     },
+     "cat": "wording",
+     "reason": "no subject"
+    }
+   ],
+   "dropped": []
+  },
+  {
+   "id": "Q357912",
+   "name": "Tom Heaton",
+   "card": "approve",
+   "note": "",
+   "kept": 5,
+   "fixed": [
+    {
+     "type": "event",
+     "text": "Heaton signed for Manchester United as a trainee.",
+     "changed": {
+      "kind": [
+       "debut",
+       "other"
+      ]
+     },
+     "cat": "wrong_kind",
+     "reason": "signing as a trainee is not a debut"
+    }
+   ],
+   "dropped": []
+  },
+  {
+   "id": "Q107863326",
+   "name": "Hákon Valdimarsson",
+   "card": "approve",
+   "note": "",
+   "kept": 6,
+   "fixed": [],
+   "dropped": [
+    {
+     "type": "fact",
+     "text": "He played handball as an outfield player for Knattspyrnufélag Reykjavíkur during his childhood.",
+     "cat": "disrespectful",
+     "reason": "childhood handball, not football"
+    }
+   ]
+  },
+  {
+   "id": "Q123150301",
+   "name": "Veljko Milosavljević",
+   "card": "approve",
+   "note": "",
+   "kept": 4,
+   "fixed": [
+    {
+     "type": "fact",
+     "text": "Milosavljević won the Serbian SuperLiga and the Serbian Cup in 2024–25.",
+     "changed": {
+      "text": [
+       "He won the Serbian SuperLiga and Serbian Cup with Red Star Belgrade in the 2024–25 season.",
+       "Milosavljević won the Serbian SuperLiga and the Serbian Cup in 2024–25."
+      ]
+     },
+     "cat": "unsupported_detail",
+     "reason": "quote does not name the club"
+    }
+   ],
+   "dropped": [
+    {
+     "type": "fact",
+     "text": "He joined AFC Bournemouth on a long-term contract for £13,000,000.",
+     "cat": "duplicate",
+     "reason": "repeats a dated event on the same card"
+    }
+   ]
+  },
+  {
+   "id": "Q104733764",
+   "name": "Kaine Kesler-Hayden",
+   "card": "approve",
+   "note": "",
+   "kept": 5,
+   "fixed": [],
+   "dropped": []
+  },
+  {
+   "id": "Q96182871",
+   "name": "Christos Tzolis",
+   "card": "approve",
+   "note": "",
+   "kept": 5,
+   "fixed": [],
+   "dropped": []
+  },
+  {
+   "id": "Q98431212",
+   "name": "Đorđe Petrović",
+   "card": "approve",
+   "note": "Wikidata description has a typo ('associstion'); approved, flagged",
+   "kept": 4,
+   "fixed": [
+    {
+     "type": "event",
+     "text": "Petrović made his official Premier League debut as a substitute for the injured Robert Sánchez in an away match against Everton.",
+     "changed": {
+      "text": [
+       "Petrović made his official Premier League debut as a substitute for Chelsea against Everton.",
+       "Petrović made his official Premier League debut as a substitute for the injured Robert Sánchez in an away match against Everton."
+      ]
+     },
+     "cat": "unsupported_detail",
+     "reason": "quote does not name the club; teams list has no Chelsea"
+    }
+   ],
+   "dropped": []
+  },
+  {
+   "id": "Q64627435",
+   "name": "Caoimhín Kelleher",
+   "card": "approve",
+   "note": "",
+   "kept": 4,
+   "fixed": [],
+   "dropped": [
+    {
+     "type": "fact",
+     "text": "Kelleher holds the record for the most penalty shootout saves (6) and penalty shootout wins (4) in Liverpool's history.",
+     "cat": "undated_standing",
+     "reason": "present-tense club record with no date"
+    }
+   ]
+  },
+  {
+   "id": "Q21264946",
+   "name": "Mathias Jensen",
+   "card": "approve",
+   "note": "",
+   "kept": 2,
+   "fixed": [
+    {
+     "type": "fact",
+     "text": "On 23 March 2023, winning his 23rd cap for Denmark, Jensen became Brentford's most-capped international player.",
+     "changed": {
+      "text": [
+       "Jensen became Brentford's most-capped international player with 23 caps for Denmark.",
+       "On 23 March 2023, winning his 23rd cap for Denmark, Jensen became Brentford's most-capped international player."
+      ]
+     },
+     "cat": "undated_standing",
+     "reason": "dated from the quote"
+    }
+   ],
+   "dropped": []
+  },
+  {
+   "id": "Q63067287",
+   "name": "Nathan Collins",
+   "card": "approve",
+   "note": "",
+   "kept": 3,
+   "fixed": [
+    {
+     "type": "fact",
+     "text": "Collins was the only outfield player in the league to play every minute of the 2024–25 season.",
+     "changed": {
+      "text": [
+       "Collins was the only outfield player in the 2024–25 Premier League season to play every minute.",
+       "Collins was the only outfield player in the league to play every minute of the 2024–25 season."
+      ]
+     },
+     "cat": "unsupported_detail",
+     "reason": "quote says 'the league'"
+    },
+    {
+     "type": "event",
+     "text": "Collins made his first team debut away at Swansea City.",
+     "changed": {
+      "text": [
+       "Collins made his first team debut for Stoke City away at Swansea City.",
+       "Collins made his first team debut away at Swansea City."
+      ]
+     },
+     "cat": "unsupported_detail",
+     "reason": "quote does not name the club; teams list cannot"
+    },
+    {
+     "type": "event",
+     "text": "Collins was named the new captain.",
+     "changed": {
+      "text": [
+       "Collins was named the new captain of Brentford.",
+       "Collins was named the new captain."
+      ]
+     },
+     "cat": "unsupported_detail",
+     "reason": "quote does not name the club; teams list has no Brentford"
+    }
+   ],
+   "dropped": [
+    {
+     "type": "fact",
+     "text": "Collins was the most expensive Irish player when he transferred to Wolverhampton Wanderers for £20.5 million.",
+     "cat": "undated_standing",
+     "reason": "record with no date in its quote; the transfer is a dated event"
+    },
+    {
+     "type": "fact",
+     "text": "Collins became Brentford's record transfer when he signed for £23 million.",
+     "cat": "duplicate",
+     "reason": "repeats a dated event on the same card"
+    }
+   ]
+  },
+  {
+   "id": "Q68650133",
+   "name": "Evan Ferguson",
+   "card": "approve",
+   "note": "",
+   "kept": 1,
+   "fixed": [
+    {
+     "type": "fact",
+     "text": "Ferguson made his senior debut on 11 July 2019 in a friendly against Chelsea, aged 14, which made him the club's youngest ever player at senior level.",
+     "changed": {
+      "text": [
+       "Ferguson made his senior debut for Bohemians on 11 July 2019 at the age of 14, becoming the club's youngest ever senior player.",
+       "Ferguson made his senior debut on 11 July 2019 in a friendly against Chelsea, aged 14, which made him the club's youngest ever player at senior level."
+      ]
+     },
+     "cat": "unsupported_detail",
+     "reason": "quote does not name the club; teams list is undated"
+    }
+   ],
+   "dropped": [
+    {
+     "type": "event",
+     "text": "Ferguson made his senior debut for Bohemians in a friendly against Chelsea.",
+     "cat": "duplicate",
+     "reason": "repeats the dated debut fact"
+    }
+   ]
+  },
+  {
+   "id": "Q64005114",
+   "name": "João Pedro",
+   "card": "approve",
+   "note": "",
+   "kept": 4,
+   "fixed": [
+    {
+     "type": "event",
+     "text": "João Pedro made his debut in the opening match of the 2023–24 season, scoring from the spot in a 4–1 home win over Luton Town.",
+     "changed": {
+      "text": [
+       "João Pedro made his debut for Brighton & Hove Albion and scored against Luton Town.",
+       "João Pedro made his debut in the opening match of the 2023–24 season, scoring from the spot in a 4–1 home win over Luton Town."
+      ]
+     },
+     "cat": "unsupported_detail",
+     "reason": "quote does not name the club; teams list has two clubs in 2023"
+    },
+    {
+     "type": "event",
+     "text": "João Pedro scored a brace in the semi-final against his boyhood club Fluminense.",
+     "changed": {
+      "text": [
+       "João Pedro scored a brace in the FIFA Club World Cup semi-final against Fluminense.",
+       "João Pedro scored a brace in the semi-final against his boyhood club Fluminense."
+      ],
+      "kind": [
+       "record",
+       "milestone"
+      ]
+     },
+     "cat": "unsupported_detail",
+     "reason": "quote does not name the competition; a brace is not a record"
+    }
+   ],
+   "dropped": []
+  },
+  {
+   "id": "Q188457",
+   "name": "Danny Welbeck",
+   "card": "approve",
+   "note": "",
+   "kept": 3,
+   "fixed": [],
+   "dropped": [
+    {
+     "type": "fact",
+     "text": "Welbeck earned 42 caps for the England national team.",
+     "cat": "undated_standing",
+     "reason": "running cap total with no date"
+    }
+   ]
+  },
+  {
+   "id": "Q23887767",
+   "name": "Axel Disasi",
+   "card": "approve",
+   "note": "",
+   "kept": 2,
+   "fixed": [
+    {
+     "type": "event",
+     "text": "Disasi made his professional debut in a 1–0 loss to Lens.",
+     "changed": {
+      "text": [
+       "Disasi made his professional debut for Paris FC in a 1–0 loss to Lens.",
+       "Disasi made his professional debut in a 1–0 loss to Lens."
+      ]
+     },
+     "cat": "unsupported_detail",
+     "reason": "quote says 'the club'; teams list has Paris FC and its B team"
+    },
+    {
+     "type": "event",
+     "text": "Disasi made 16 clearances against Manchester City, the most by a Chelsea player in the league in eight seasons.",
+     "changed": {
+      "kind": [
+       "record",
+       "other"
+      ]
+     },
+     "cat": "wrong_kind",
+     "reason": "a match performance, not a record"
+    }
+   ],
+   "dropped": []
+  },
+  {
+   "id": "Q41259115",
+   "name": "Eddie Nketiah",
+   "card": "approve",
+   "note": "",
+   "kept": 4,
+   "fixed": [
+    {
+     "type": "event",
+     "text": "Nketiah came on as an 89th-minute substitute for Arsenal in a UEFA Europa League match against BATE Borisov.",
+     "changed": {
+      "text": [
+       "Nketiah made his senior debut for Arsenal as an 89th-minute substitute in a UEFA Europa League match against BATE Borisov.",
+       "Nketiah came on as an 89th-minute substitute for Arsenal in a UEFA Europa League match against BATE Borisov."
+      ],
+      "kind": [
+       "debut",
+       "other"
+      ]
+     },
+     "cat": "unsupported_detail",
+     "reason": "quote does not say 'senior debut'"
+    }
+   ],
+   "dropped": [
+    {
+     "type": "fact",
+     "text": "Nketiah held the record for most goals for the England U21s.",
+     "cat": "undated_standing",
+     "reason": "record or ranking with no date in the quote"
+    }
+   ]
+  },
+  {
+   "id": "Q27139397",
+   "name": "Tom King",
+   "card": "approve",
+   "note": "",
+   "kept": 2,
+   "fixed": [
+    {
+     "type": "event",
+     "text": "King's goal was confirmed as having broken the Guinness World Record for the longest football goal, at 96.01 metres.",
+     "changed": {
+      "text": [
+       "Tom King's goal kick was confirmed as the Guinness World Record for the longest football goal.",
+       "King's goal was confirmed as having broken the Guinness World Record for the longest football goal, at 96.01 metres."
+      ]
+     },
+     "cat": "unsupported_detail",
+     "reason": "quote does not say 'goal kick'"
+    },
+    {
+     "type": "event",
+     "text": "Tom King made his Premier League debut for Wolves against Brentford.",
+     "changed": {
+      "text": [
+       "Tom King made his Premier League debut for Wolverhampton Wanderers against Brentford.",
+       "Tom King made his Premier League debut for Wolves against Brentford."
+      ]
+     },
+     "cat": "wording",
+     "reason": "quote says Wolves"
+    }
+   ],
+   "dropped": [
+    {
+     "type": "fact",
+     "text": "Tom King holds the Guinness World Record for the longest football goal with a distance of 96.01 metres.",
+     "cat": "duplicate",
+     "reason": "repeats a dated event on the same card"
+    }
+   ]
+  },
+  {
+   "id": "Q118869601",
+   "name": "Gonzalo García Torres",
+   "card": "approve",
+   "note": "",
+   "kept": 3,
+   "fixed": [
+    {
+     "type": "event",
+     "text": "García was named to the Real Madrid squad list for the first time for a La Liga match against Getafe.",
+     "changed": {
+      "kind": [
+       "debut",
+       "other"
+      ]
+     },
+     "cat": "wrong_kind",
+     "reason": "a squad call-up is not a debut"
+    },
+    {
+     "type": "event",
+     "text": "García scored his first goal for Los Blancos in a 3–2 away victory over Leganés in the Copa del Rey quarter-finals.",
+     "changed": {
+      "text": [
+       "García scored his first goal for Real Madrid in a 3–2 away victory over Leganés in the Copa del Rey quarter-finals.",
+       "García scored his first goal for Los Blancos in a 3–2 away victory over Leganés in the Copa del Rey quarter-finals."
+      ]
+     },
+     "cat": "wording",
+     "reason": "quote says Los Blancos"
+    },
+    {
+     "type": "event",
+     "text": "García made his debut on 4 June 2026, coming on in a 1–1 friendly draw against Iraq.",
+     "changed": {
+      "text": [
+       "García made his senior debut for Spain, coming on as a substitute in a friendly against Iraq.",
+       "García made his debut on 4 June 2026, coming on in a 1–1 friendly draw against Iraq."
+      ]
+     },
+     "cat": "unsupported_detail",
+     "reason": "quote does not name the team or say 'senior'"
+    }
+   ],
+   "dropped": [
+    {
+     "type": "event",
+     "text": "García joined the youth academy of Real Madrid.",
+     "cat": "duplicate",
+     "reason": "repeats the academy fact, which names his youth clubs"
+    },
+    {
+     "type": "event",
+     "text": "García signed for Fulham on a five-year contract.",
+     "cat": "duplicate",
+     "reason": "repeats the Fulham signing fact, which has the fee"
+    }
+   ]
+  },
+  {
+   "id": "Q21091691",
+   "name": "Alex Iwobi",
+   "card": "approve",
+   "note": "",
+   "kept": 3,
+   "fixed": [],
+   "dropped": [
+    {
+     "type": "fact",
+     "text": "Iwobi holds the record for most minutes played by a Nigerian footballer in the Premier League.",
+     "cat": "duplicate",
+     "reason": "repeats the dated record event"
+    }
+   ]
+  },
+  {
+   "id": "Q313089",
+   "name": "Jack Butland",
+   "card": "approve",
+   "note": "",
+   "kept": 4,
+   "fixed": [
+    {
+     "type": "event",
+     "text": "Butland made his Football League debut at home to Macclesfield Town.",
+     "changed": {
+      "text": [
+       "Butland made his Football League debut for Cheltenham Town against Macclesfield Town.",
+       "Butland made his Football League debut at home to Macclesfield Town."
+      ]
+     },
+     "cat": "unsupported_detail",
+     "reason": "quote does not name the club; teams list has two clubs in 2011"
+    },
+    {
+     "type": "event",
+     "text": "Butland made his Premier League debut for the Potters, replacing the injured Thomas Sørensen at half time against Everton.",
+     "changed": {
+      "text": [
+       "Butland made his Premier League debut for Stoke City against Everton.",
+       "Butland made his Premier League debut for the Potters, replacing the injured Thomas Sørensen at half time against Everton."
+      ]
+     },
+     "cat": "unsupported_detail",
+     "reason": "quote says the Potters; teams list has three clubs in 2014"
+    }
+   ],
+   "dropped": []
+  },
+  {
+   "id": "Q16239659",
+   "name": "Oli McBurnie",
+   "card": "approve",
+   "note": "",
+   "kept": 1,
+   "fixed": [
+    {
+     "type": "fact",
+     "text": "McBurnie signed for Sheffield United in August 2019 for a fee of £17.5 million, a club record at the time.",
+     "changed": {
+      "text": [
+       "McBurnie signed for Sheffield United in August 2019 for a fee of £17.5 million, which set a new club record for the club at that time.",
+       "McBurnie signed for Sheffield United in August 2019 for a fee of £17.5 million, a club record at the time."
+      ]
+     },
+     "cat": "wording",
+     "reason": "clumsy"
+    },
+    {
+     "type": "fact",
+     "text": "On 23 May 2026, McBurnie scored a stoppage-time winner against Middlesbrough in the Championship play-off final, earning his club promotion to the Premier League.",
+     "changed": {
+      "text": [
+       "He won the EFL Championship play-offs with Hull City in 2026, scoring the winning goal in the final.",
+       "On 23 May 2026, McBurnie scored a stoppage-time winner against Middlesbrough in the Championship play-off final, earning his club promotion to the Premier League."
+      ]
+     },
+     "cat": "unsupported_detail",
+     "reason": "quote says 'his club'; teams list has no Hull"
+    }
+   ],
+   "dropped": []
+  },
+  {
+   "id": "Q42913004",
+   "name": "Kjell Scherpen",
+   "card": "approve",
+   "note": "",
+   "kept": 4,
+   "fixed": [
+    {
+     "type": "event",
+     "text": "Scherpen made his debut in a 2–1 away win after extra time over West Bromwich Albion in the FA Cup third round.",
+     "changed": {
+      "text": [
+       "Scherpen made his debut for Brighton on 8 January 2022 in an FA Cup match.",
+       "Scherpen made his debut in a 2–1 away win after extra time over West Bromwich Albion in the FA Cup third round."
+      ]
+     },
+     "cat": "unsupported_detail",
+     "reason": "quote does not name the club; teams list has no Brighton"
+    }
+   ],
+   "dropped": [
+    {
+     "type": "fact",
+     "text": "Scherpen is the tallest player in the history of the Premier League.",
+     "cat": "undated_standing",
+     "reason": "present-tense record with no date"
+    }
+   ]
+  },
+  {
+   "id": "Q2476368",
+   "name": "Harry Wilson",
+   "card": "approve",
+   "note": "",
+   "kept": 4,
+   "fixed": [
+    {
+     "type": "event",
+     "text": "Harry Wilson scored his first professional hat-trick in a 4–0 away win at Birmingham City.",
+     "changed": {
+      "text": [
+       "Harry Wilson scored his first professional hat trick for Cardiff City against Birmingham City.",
+       "Harry Wilson scored his first professional hat-trick in a 4–0 away win at Birmingham City."
+      ]
+     },
+     "cat": "unsupported_detail",
+     "reason": "quote does not name the club; teams list has a parent club and a loan club then"
+    }
+   ],
+   "dropped": []
+  },
+  {
+   "id": "Q22005877",
+   "name": "Kostas Tsimikas",
+   "card": "approve",
+   "note": "",
+   "kept": 6,
+   "fixed": [
+    {
+     "type": "event",
+     "text": "Tsimikas scored on his debut with the club, a 3–0 home win against Sønderjyske.",
+     "changed": {
+      "text": [
+       "Tsimikas scored a goal in his debut for Esbjerg against Sønderjyske.",
+       "Tsimikas scored on his debut with the club, a 3–0 home win against Sønderjyske."
+      ]
+     },
+     "cat": "unsupported_detail",
+     "reason": "quote says 'the club'; teams list has two clubs in February 2017"
+    }
+   ],
+   "dropped": []
+  },
+  {
+   "id": "Q112503285",
+   "name": "Vítězslav Jaroš",
+   "card": "approve",
+   "note": "",
+   "kept": 2,
+   "fixed": [
+    {
+     "type": "fact",
+     "text": "Jaroš became the first Czech to win the league since Petr Čech with Chelsea in 2015.",
+     "changed": {
+      "text": [
+       "Jaroš became the first Czech player to win the Premier League since Petr Čech in 2015.",
+       "Jaroš became the first Czech to win the league since Petr Čech with Chelsea in 2015."
+      ]
+     },
+     "cat": "unsupported_detail",
+     "reason": "quote says 'the league', not Premier League"
+    },
+    {
+     "type": "fact",
+     "text": "Jaroš suffered a serious knee injury in training in February 2026 that ruled him out for the rest of the season.",
+     "changed": {
+      "text": [
+       "He suffered a serious knee injury in training in February 2026 while playing for Ajax.",
+       "Jaroš suffered a serious knee injury in training in February 2026 that ruled him out for the rest of the season."
+      ]
+     },
+     "cat": "unsupported_detail",
+     "reason": "quote does not name Ajax"
+    },
+    {
+     "type": "event",
+     "text": "Jaroš made his debut for St Pats, his senior competitive debut.",
+     "changed": {
+      "text": [
+       "Jaroš made his senior competitive debut for St Patrick's Athletic.",
+       "Jaroš made his debut for St Pats, his senior competitive debut."
+      ]
+     },
+     "cat": "wording",
+     "reason": "quote says St Pats"
+    }
+   ],
+   "dropped": []
+  },
+  {
+   "id": "Q93563",
+   "name": "Luke Shaw",
+   "card": "approve",
+   "note": "",
+   "kept": 3,
+   "fixed": [],
+   "dropped": [
+    {
+     "type": "fact",
+     "text": "Shaw scored the fastest goal in a UEFA European Championship final during the UEFA Euro 2020 final against Italy.",
+     "cat": "duplicate",
+     "reason": "repeats a dated event on the same card"
+    }
+   ]
+  },
+  {
+   "id": "Q65950315",
+   "name": "Benjamin Šeško",
+   "card": "approve",
+   "note": "name was the bare QID (fetch bug); set to Benjamin Šeško from the intro",
+   "kept": 4,
+   "fixed": [
+    {
+     "type": "fact",
+     "text": "On 3 September 2023, Šeško scored his first goals for RB Leipzig with a brace in a 3–0 away win over Union Berlin.",
+     "changed": {
+      "text": [
+       "Šeško scored a brace in his first match for RB Leipzig against Union Berlin on 3 September 2023.",
+       "On 3 September 2023, Šeško scored his first goals for RB Leipzig with a brace in a 3–0 away win over Union Berlin."
+      ]
+     },
+     "cat": "unsupported_detail",
+     "reason": "quote says first goals, not first match"
+    }
+   ],
+   "dropped": []
+  },
+  {
+   "id": "Q117207006",
+   "name": "Shea Lacey",
+   "card": "approve",
+   "note": "",
+   "kept": 4,
+   "fixed": [
+    {
+     "type": "fact",
+     "text": "Lacey signed his first professional contract with United at the age of 17 in April 2024.",
+     "changed": {
+      "text": [
+       "Lacey signed his first professional contract with Manchester United at the age of 17 in April 2024.",
+       "Lacey signed his first professional contract with United at the age of 17 in April 2024."
+      ]
+     },
+     "cat": "wording",
+     "reason": "quote says United"
+    },
+    {
+     "type": "event",
+     "text": "Lacey became the first player to make three Premier League appearances each under a different manager at the club.",
+     "changed": {
+      "text": [
+       "Lacey became the first player to make three Premier League appearances each under a different manager at Manchester United.",
+       "Lacey became the first player to make three Premier League appearances each under a different manager at the club."
+      ],
+      "kind": [
+       "record",
+       "other"
+      ]
+     },
+     "cat": "unsupported_detail",
+     "reason": "quote says 'the club'"
+    }
+   ],
+   "dropped": [
+    {
+     "type": "fact",
+     "text": "Shea Lacey is the younger brother of fellow footballers Paddy and Luis Lacey.",
+     "cat": "disrespectful",
+     "reason": "family, private life"
+    },
+    {
+     "type": "fact",
+     "text": "Lacey is left-footed and described as a free kick specialist.",
+     "cat": "opinion",
+     "reason": "description of his style ('free kick specialist'), present tense"
+    }
+   ]
+  },
+  {
+   "id": "Q20047360",
+   "name": "Joelinton",
+   "card": "approve",
+   "note": "",
+   "kept": 3,
+   "fixed": [
+    {
+     "type": "event",
+     "text": "Joelinton was awarded the Newcastle United Player of the Year Award for the 2021–22 season.",
+     "changed": {
+      "text": [
+       "Joelinton was awarded the Newcastle United Player of the Year Award.",
+       "Joelinton was awarded the Newcastle United Player of the Year Award for the 2021–22 season."
+      ],
+      "date": [
+       "2021-22",
+       "2022"
+      ]
+     },
+     "cat": "wrong_date",
+     "reason": "date was the season string; season end year"
+    },
+    {
+     "type": "event",
+     "text": "Joelinton started the 2–1 win in the 2025 EFL Cup final against Liverpool.",
+     "changed": {
+      "text": [
+       "Joelinton started in the 2025 EFL Cup final win against Liverpool.",
+       "Joelinton started the 2–1 win in the 2025 EFL Cup final against Liverpool."
+      ],
+      "date": [
+       "2025",
+       "2025-03-17"
+      ]
+     },
+     "cat": "wrong_date",
+     "reason": "quote gives 17 March 2025"
+    }
+   ],
+   "dropped": [
+    {
+     "type": "event",
+     "text": "Joelinton was arrested and charged with drunk-driving.",
+     "cat": "disrespectful",
+     "reason": "arrest, legal matter"
+    }
+   ]
+  },
+  {
+   "id": "Q27839155",
+   "name": "Ben White",
+   "card": "approve",
+   "note": "",
+   "kept": 2,
+   "fixed": [
+    {
+     "type": "event",
+     "text": "White scored his first goal for Arsenal, a volley in a 3–2 home win over Bournemouth.",
+     "changed": {
+      "text": [
+       "White scored his first goal for Arsenal in a Premier League match against Bournemouth.",
+       "White scored his first goal for Arsenal, a volley in a 3–2 home win over Bournemouth."
+      ]
+     },
+     "cat": "unsupported_detail",
+     "reason": "quote does not say Premier League"
+    }
+   ],
+   "dropped": [
+    {
+     "type": "fact",
+     "text": "White scored his first goal for Arsenal on 4 March 2023.",
+     "cat": "duplicate",
+     "reason": "repeats a dated event on the same card"
+    },
+    {
+     "type": "fact",
+     "text": "White made his 200th appearance for Arsenal on 24 October 2026.",
+     "cat": "duplicate",
+     "reason": "repeats a dated event on the same card"
+    }
+   ]
+  },
+  {
+   "id": "Q136668030",
+   "name": "Ryan McAidoo",
+   "card": "approve",
+   "note": "",
+   "kept": 4,
+   "fixed": [
+    {
+     "type": "event",
+     "text": "McAidoo played for England U17 at the 2025 UEFA European Under-17 Championship.",
+     "changed": {
+      "date": [
+       "2025",
+       "2025-05"
+      ]
+     },
+     "cat": "wrong_date",
+     "reason": "quote gives May 2025"
+    }
+   ],
+   "dropped": [
+    {
+     "type": "fact",
+     "text": "He is eligible to represent Ghana through his heritage.",
+     "cat": "disrespectful",
+     "reason": "eligibility/heritage is private life, not football"
+    }
+   ]
+  },
+  {
+   "id": "Q2070900",
+   "name": "Benjamin Lecomte",
+   "card": "approve",
+   "note": "",
+   "kept": 5,
+   "fixed": [],
+   "dropped": []
+  },
+  {
+   "id": "Q107294602",
+   "name": "Bachir Belloumi",
+   "card": "approve",
+   "note": "",
+   "kept": 2,
+   "fixed": [
+    {
+     "type": "fact",
+     "text": "Following Hull's promotion, Belloumi scored three goals and provided two assists in Hull's first nine games back in the Premier League.",
+     "changed": {
+      "text": [
+       "Belloumi scored three goals and provided two assists in Hull City's first nine Premier League games following their promotion.",
+       "Following Hull's promotion, Belloumi scored three goals and provided two assists in Hull's first nine games back in the Premier League."
+      ]
+     },
+     "cat": "wording",
+     "reason": "quote says Hull"
+    }
+   ],
+   "dropped": [
+    {
+     "type": "fact",
+     "text": "Bachir Belloumi is the son of former Algerian footballer Lakhdar Belloumi.",
+     "cat": "disrespectful",
+     "reason": "family, private life"
+    }
+   ]
+  },
+  {
+   "id": "Q136525746",
+   "name": "Juan Riquelme Angulo",
+   "card": "approve",
+   "note": "",
+   "kept": 3,
+   "fixed": [],
+   "dropped": [
+    {
+     "type": "fact",
+     "text": "Angulo stands at 1.93 m tall.",
+     "cat": "trivial",
+     "reason": "height"
+    },
+    {
+     "type": "fact",
+     "text": "He is the brother of fellow professional footballer José Enrique Angulo.",
+     "cat": "disrespectful",
+     "reason": "family, private life"
+    }
+   ]
+  },
+  {
+   "id": "Q16200385",
+   "name": "Marcus Bettinelli",
+   "card": "approve",
+   "note": "",
+   "kept": 3,
+   "fixed": [],
+   "dropped": []
+  },
+  {
+   "id": "Q116860945",
+   "name": "Thierno Barry",
+   "card": "approve",
+   "note": "",
+   "kept": 0,
+   "fixed": [],
+   "dropped": [
+    {
+     "type": "fact",
+     "text": "Barry scored 20 goals overall during his season with Beveren.",
+     "cat": "unsupported_detail",
+     "reason": "the season and club are not in the quote"
+    },
+    {
+     "type": "fact",
+     "text": "Barry is of Guinean descent.",
+     "cat": "disrespectful",
+     "reason": "eligibility/heritage is private life, not football"
+    }
+   ]
+  },
+  {
+   "id": "Q117661592",
+   "name": "César Palacios",
+   "card": "approve",
+   "note": "",
+   "kept": 4,
+   "fixed": [],
+   "dropped": []
+  },
+  {
+   "id": "Q108653498",
+   "name": "James McAtee",
+   "card": "approve",
+   "note": "",
+   "kept": 6,
+   "fixed": [],
+   "dropped": []
+  },
+  {
+   "id": "Q69495231",
+   "name": "Ian Maatsen",
+   "card": "approve",
+   "note": "",
+   "kept": 2,
+   "fixed": [
+    {
+     "type": "fact",
+     "text": "Maatsen was a UEFA Champions League runner-up in 2023–24.",
+     "changed": {
+      "text": [
+       "Maatsen was a runner-up in the UEFA Champions League with Borussia Dortmund in the 2023–24 season.",
+       "Maatsen was a UEFA Champions League runner-up in 2023–24."
+      ]
+     },
+     "cat": "unsupported_detail",
+     "reason": "quote does not name the club; teams list has two clubs that season"
+    },
+    {
+     "type": "event",
+     "text": "Maatsen made his debut for Chelsea as a substitute in a 7–1 EFL Cup victory over Grimsby Town.",
+     "changed": {
+      "text": [
+       "Maatsen made his professional debut for Chelsea as a substitute in an EFL Cup victory.",
+       "Maatsen made his debut for Chelsea as a substitute in a 7–1 EFL Cup victory over Grimsby Town."
+      ]
+     },
+     "cat": "unsupported_detail",
+     "reason": "quote does not say 'professional'"
+    },
+    {
+     "type": "event",
+     "text": "Maatsen was named the EFL Championship Player of the Month.",
+     "changed": {
+      "kind": [
+       "record",
+       "other"
+      ]
+     },
+     "cat": "wrong_kind",
+     "reason": "an award, not a record"
+    }
+   ],
+   "dropped": []
+  },
+  {
+   "id": "Q16236417",
+   "name": "Luke O'Nien",
+   "card": "approve",
+   "note": "",
+   "kept": 5,
+   "fixed": [],
+   "dropped": [
+    {
+     "type": "fact",
+     "text": "O'Nien is eligible to play international football for either England or Singapore.",
+     "cat": "disrespectful",
+     "reason": "eligibility/heritage is private life, not football"
+    },
+    {
+     "type": "event",
+     "text": "Sunderland won the Championship play-offs, ending an eight-year wait to return to the Premier League.",
+     "cat": "wording",
+     "reason": "about the club's promotion, not the player"
+    }
+   ]
+  },
+  {
+   "id": "Q97999586",
+   "name": "Riccardo Calafiori",
+   "card": "approve",
+   "note": "",
+   "kept": 4,
+   "fixed": [],
+   "dropped": []
+  },
+  {
+   "id": "Q24050378",
+   "name": "Tammy Abraham",
+   "card": "approve",
+   "note": "",
+   "kept": 2,
+   "fixed": [],
+   "dropped": []
+  },
+  {
+   "id": "Q137570377",
+   "name": "George Hemmings",
+   "card": "approve",
+   "note": "",
+   "kept": 2,
+   "fixed": [
+    {
+     "type": "fact",
+     "text": "Hemmings was the first teenager to start for Aston Villa in Europe's premier club competition for 43 years.",
+     "changed": {
+      "text": [
+       "Hemmings is the first teenager to start for Aston Villa in the Champions League in 43 years.",
+       "Hemmings was the first teenager to start for Aston Villa in Europe's premier club competition for 43 years."
+      ]
+     },
+     "cat": "stale_present",
+     "reason": "present tense; quote words"
+    }
+   ],
+   "dropped": [
+    {
+     "type": "fact",
+     "text": "Hemmings made his UEFA Champions League debut on 8 September 2026 against Club Brugge.",
+     "cat": "unsupported_detail",
+     "reason": "quote says 'the competition'; the first-teenager fact names it"
+    }
+   ]
+  },
+  {
+   "id": "Q60734582",
+   "name": "James Hill",
+   "card": "approve",
+   "note": "",
+   "kept": 4,
+   "fixed": [
+    {
+     "type": "fact",
+     "text": "Hill scored his first goal for Blackburn on 29 November 2023 in a 4–2 win against Birmingham City.",
+     "changed": {
+      "text": [
+       "Hill scored his first goal for Blackburn Rovers in a 4–2 win against Birmingham City.",
+       "Hill scored his first goal for Blackburn on 29 November 2023 in a 4–2 win against Birmingham City."
+      ]
+     },
+     "cat": "wording",
+     "reason": "quote says Blackburn"
+    }
+   ],
+   "dropped": [
+    {
+     "type": "fact",
+     "text": "Hill became the youngest ever first-team player for Fleetwood Town at the age of 16.",
+     "cat": "undated_standing",
+     "reason": "record or ranking with no date in the quote"
+    }
+   ]
+  },
+  {
+   "id": "Q106778648",
+   "name": "Alex Scott",
+   "card": "approve",
+   "note": "",
+   "kept": 4,
+   "fixed": [
+    {
+     "type": "event",
+     "text": "Scott made his debut for the Cherries, playing 56 minutes in a 2–1 defeat to Wolverhampton Wanderers.",
+     "changed": {
+      "text": [
+       "Scott made his debut for Bournemouth, playing 56 minutes in a 2–1 defeat to Wolverhampton Wanderers.",
+       "Scott made his debut for the Cherries, playing 56 minutes in a 2–1 defeat to Wolverhampton Wanderers."
+      ]
+     },
+     "cat": "wording",
+     "reason": "quote says the Cherries; teams list is empty"
+    }
+   ],
+   "dropped": []
+  },
+  {
+   "id": "Q5022998",
+   "name": "Callum Wilson",
+   "card": "approve",
+   "note": "",
+   "kept": 5,
+   "fixed": [],
+   "dropped": []
+  },
+  {
+   "id": "Q45034698",
+   "name": "Mikkel Damsgaard",
+   "card": "approve",
+   "note": "",
+   "kept": 6,
+   "fixed": [],
+   "dropped": []
+  },
+  {
+   "id": "Q19968607",
+   "name": "Olivier Boscagli",
+   "card": "approve",
+   "note": "",
+   "kept": 6,
+   "fixed": [],
+   "dropped": [
+    {
+     "type": "event",
+     "text": "Boscagli transferred to PSV Eindhoven.",
+     "cat": "duplicate",
+     "reason": "repeats the PSV fact, which is dated and lists his trophies"
+    },
+    {
+     "type": "event",
+     "text": "Career statistics were recorded as of this date.",
+     "cat": "trivial",
+     "reason": "a statistics timestamp, not an event"
+    }
+   ]
+  },
+  {
+   "id": "Q99760796",
+   "name": "Cole Palmer",
+   "card": "approve",
+   "note": "",
+   "kept": 2,
+   "fixed": [],
+   "dropped": [
+    {
+     "type": "fact",
+     "text": "Palmer holds the Premier League record for the most penalties scored without a miss.",
+     "cat": "undated_standing",
+     "reason": "present-tense record with no date"
+    }
+   ]
+  },
+  {
+   "id": "Q86218147",
+   "name": "Gabriel Slonina",
+   "card": "approve",
+   "note": "",
+   "kept": 2,
+   "fixed": [
+    {
+     "type": "fact",
+     "text": "On 25 January 2023, Slonina became the youngest-ever goalkeeper to play for the United States senior team.",
+     "changed": {
+      "text": [
+       "Slonina became the youngest-ever goalkeeper to play for the United States senior team.",
+       "On 25 January 2023, Slonina became the youngest-ever goalkeeper to play for the United States senior team."
+      ]
+     },
+     "cat": "undated_standing",
+     "reason": "dated from the quote"
+    }
+   ],
+   "dropped": [
+    {
+     "type": "fact",
+     "text": "Slonina signed with Chelsea for a transfer fee of $10 million, potentially rising to $11 million.",
+     "cat": "duplicate",
+     "reason": "repeats a dated event on the same card"
+    }
+   ]
+  },
+  {
+   "id": "Q108649714",
+   "name": "Roméo Lavia",
+   "card": "approve",
+   "note": "",
+   "kept": 3,
+   "fixed": [
+    {
+     "type": "fact",
+     "text": "On 18 August 2023, Lavia joined Chelsea on a seven-year contract for a reported initial fee of £53 million plus add-ons.",
+     "changed": {
+      "text": [
+       "Lavia joined Chelsea from Southampton for a reported initial fee of £53 million plus add-ons.",
+       "On 18 August 2023, Lavia joined Chelsea on a seven-year contract for a reported initial fee of £53 million plus add-ons."
+      ]
+     },
+     "cat": "unsupported_detail",
+     "reason": "quote does not say 'from Southampton'"
+    },
+    {
+     "type": "event",
+     "text": "Lavia made his debut in a 4–1 loss away to Tottenham Hotspur.",
+     "changed": {
+      "text": [
+       "Lavia made his debut for Southampton in a match against Tottenham Hotspur.",
+       "Lavia made his debut in a 4–1 loss away to Tottenham Hotspur."
+      ]
+     },
+     "cat": "unsupported_detail",
+     "reason": "quote does not name the club; teams list has two clubs in 2022"
+    },
+    {
+     "type": "event",
+     "text": "Lavia scored his first goal for the Saints in a 2–1 win over Chelsea, becoming the first player born in 2004 to score in the Premier League.",
+     "changed": {
+      "text": [
+       "Lavia scored his first goal for Southampton, becoming the first player born in 2004 to score in the Premier League.",
+       "Lavia scored his first goal for the Saints in a 2–1 win over Chelsea, becoming the first player born in 2004 to score in the Premier League."
+      ]
+     },
+     "cat": "wording",
+     "reason": "quote says the Saints"
+    }
+   ],
+   "dropped": []
+  },
+  {
+   "id": "Q6144020",
+   "name": "James Tarkowski",
+   "card": "approve",
+   "note": "",
+   "kept": 2,
+   "fixed": [
+    {
+     "type": "fact",
+     "text": "Tarkowski became the first player in the league's history to make more than 50 blocks in three consecutive seasons.",
+     "changed": {
+      "text": [
+       "Tarkowski became the first player in Premier League history to make more than 50 blocks in three consecutive seasons.",
+       "Tarkowski became the first player in the league's history to make more than 50 blocks in three consecutive seasons."
+      ]
+     },
+     "cat": "unsupported_detail",
+     "reason": "quote says 'league', not Premier League"
+    }
+   ],
+   "dropped": [
+    {
+     "type": "fact",
+     "text": "Tarkowski ended a run of receiving 74 yellow cards before being sent off in the Premier League, setting a record.",
+     "cat": "disrespectful",
+     "reason": "disciplinary record (yellow cards, sending-off)"
+    }
+   ]
+  },
+  {
+   "id": "Q309966",
+   "name": "Bernd Leno",
+   "card": "approve",
+   "note": "",
+   "kept": 6,
+   "fixed": [],
+   "dropped": []
+  },
+  {
+   "id": "Q122227001",
+   "name": "Jonah Kusi-Asare",
+   "card": "approve",
+   "note": "",
+   "kept": 3,
+   "fixed": [
+    {
+     "type": "event",
+     "text": "Kusi-Asare made his debut with Bayern Munich II in a Regionalliga Bayern match against DJK Vilzing.",
+     "changed": {
+      "text": [
+       "Made his debut with Bayern Munich II in a Regionalliga Bayern match against DJK Vilzing.",
+       "Kusi-Asare made his debut with Bayern Munich II in a Regionalliga Bayern match against DJK Vilzing."
+      ]
+     },
+     "cat": "wording",
+     "reason": "no subject"
+    },
+    {
+     "type": "event",
+     "text": "Kusi-Asare made his debut with the Bayern Munich senior team in a Bundesliga match against Mainz 05.",
+     "changed": {
+      "text": [
+       "Made his debut with the Bayern Munich senior team in a Bundesliga match against Mainz 05.",
+       "Kusi-Asare made his debut with the Bayern Munich senior team in a Bundesliga match against Mainz 05."
+      ]
+     },
+     "cat": "wording",
+     "reason": "no subject"
+    },
+    {
+     "type": "event",
+     "text": "Kusi-Asare joined Fulham on an initial one-year loan deal.",
+     "changed": {
+      "text": [
+       "Joined Fulham on an initial one-year loan deal from Bayern Munich.",
+       "Kusi-Asare joined Fulham on an initial one-year loan deal."
+      ]
+     },
+     "cat": "wording",
+     "reason": "no subject; quote does not say 'from Bayern Munich'"
+    }
+   ],
+   "dropped": [
+    {
+     "type": "event",
+     "text": "Made his senior debut for AIK against Varberg in the Allsvenskan.",
+     "cat": "duplicate",
+     "reason": "repeats the dated debut fact, which has the record"
+    },
+    {
+     "type": "event",
+     "text": "Signed for Bayern Munich from AIK.",
+     "cat": "duplicate",
+     "reason": "repeats the dated Bayern fact; 'from AIK' is not in the quote"
+    }
+   ]
+  },
+  {
+   "id": "Q150332",
+   "name": "John Egan",
+   "card": "approve",
+   "note": "",
+   "kept": 4,
+   "fixed": [
+    {
+     "type": "event",
+     "text": "Egan's first goal came in a 2–2 draw against Scunthorpe United.",
+     "changed": {
+      "text": [
+       "Egan scored his first goal for Southend United in a draw against Scunthorpe United.",
+       "Egan's first goal came in a 2–2 draw against Scunthorpe United."
+      ]
+     },
+     "cat": "unsupported_detail",
+     "reason": "quote does not name the club; teams list has three clubs in 2014"
+    }
+   ],
+   "dropped": []
+  },
+  {
+   "id": "Q97349304",
+   "name": "Lucas Gourna-Douath",
+   "card": "approve",
+   "note": "",
+   "kept": 4,
+   "fixed": [],
+   "dropped": [
+    {
+     "type": "fact",
+     "text": "He signed with Red Bull Salzburg for a reported €15 million, which was the most expensive signing in Austrian football history at that time.",
+     "cat": "undated_standing",
+     "reason": "record with no date in its quote; club not in the quote"
+    },
+    {
+     "type": "event",
+     "text": "He signed with Hull City ahead of the 2026–27 season.",
+     "cat": "duplicate",
+     "reason": "repeats the dated Hull City fact"
+    }
+   ]
+  },
+  {
+   "id": "Q98777530",
+   "name": "Mohamed-Ali Cho",
+   "card": "approve",
+   "note": "",
+   "kept": 4,
+   "fixed": [],
+   "dropped": []
+  },
+  {
+   "id": "Q116052667",
+   "name": "Jean-Mattéo Bahoya",
+   "card": "approve",
+   "note": "",
+   "kept": 3,
+   "fixed": [
+    {
+     "type": "fact",
+     "text": "In the 2024–25 season, Bahoya recorded the fastest sprint in the league at 37.16 kilometres per hour.",
+     "changed": {
+      "text": [
+       "He recorded the fastest sprint in the Bundesliga at 37.16 kilometres per hour during the 2024–25 season.",
+       "In the 2024–25 season, Bahoya recorded the fastest sprint in the league at 37.16 kilometres per hour."
+      ]
+     },
+     "cat": "unsupported_detail",
+     "reason": "quote says 'the league'"
+    }
+   ],
+   "dropped": [
+    {
+     "type": "fact",
+     "text": "Bahoya holds both French and Cameroonian nationalities.",
+     "cat": "disrespectful",
+     "reason": "eligibility/heritage is private life, not football"
+    }
+   ]
+  },
+  {
+   "id": "Q30134278",
+   "name": "Dominik Szoboszlai",
+   "card": "approve",
+   "note": "",
+   "kept": 1,
+   "fixed": [
+    {
+     "type": "fact",
+     "text": "Szoboszlai became the first Hungarian footballer to win the Premier League.",
+     "changed": {
+      "text": [
+       "Szoboszlai is the first Hungarian footballer to win the Premier League.",
+       "Szoboszlai became the first Hungarian footballer to win the Premier League."
+      ]
+     },
+     "cat": "stale_present",
+     "reason": "quote says 'became'"
+    }
+   ],
+   "dropped": []
+  },
+  {
+   "id": "Q107031318",
+   "name": "Conor Bradley",
+   "card": "approve",
+   "note": "",
+   "kept": 6,
+   "fixed": [],
+   "dropped": []
+  },
+  {
+   "id": "Q113509374",
+   "name": "Rico Lewis",
+   "card": "approve",
+   "note": "",
+   "kept": 4,
+   "fixed": [],
+   "dropped": [
+    {
+     "type": "fact",
+     "text": "Lewis became Manchester City's youngest ever Champions League scorer at 17 years and 346 days old.",
+     "cat": "duplicate",
+     "reason": "repeats the dated Sevilla event"
+    }
+   ]
+  },
+  {
+   "id": "Q27974879",
+   "name": "Harvey Barnes",
+   "card": "approve",
+   "note": "",
+   "kept": 5,
+   "fixed": [],
+   "dropped": []
+  },
+  {
+   "id": "Q40471152",
+   "name": "Joe Willock",
+   "card": "approve",
+   "note": "",
+   "kept": 4,
+   "fixed": [
+    {
+     "type": "fact",
+     "text": "Willock joined Newcastle United on a six-year contract on 13 August 2021, for a reported fee of £25 million.",
+     "changed": {
+      "text": [
+       "Willock joined Newcastle United on a permanent six-year contract in August 2021 for a reported fee of £25 million.",
+       "Willock joined Newcastle United on a six-year contract on 13 August 2021, for a reported fee of £25 million."
+      ]
+     },
+     "cat": "unsupported_detail",
+     "reason": "quote does not say 'permanent'"
+    }
+   ],
+   "dropped": [
+    {
+     "type": "fact",
+     "text": "Willock became the youngest player in Premier League history to score in six consecutive league games at age 21 years and 272 days.",
+     "cat": "undated_standing",
+     "reason": "record with no year in the quote"
+    }
+   ]
+  },
+  {
+   "id": "Q6767750",
+   "name": "Mark Gillespie",
+   "card": "approve",
+   "note": "",
+   "kept": 1,
+   "fixed": [
+    {
+     "type": "event",
+     "text": "Gillespie made his debut in a Scottish League Cup group stage match at home to Edinburgh City.",
+     "changed": {
+      "text": [
+       "Gillespie made his debut for Motherwell in a Scottish League Cup match against Edinburgh City.",
+       "Gillespie made his debut in a Scottish League Cup group stage match at home to Edinburgh City."
+      ]
+     },
+     "cat": "unsupported_detail",
+     "reason": "quote does not name the club; teams list has two clubs in 2018"
+    }
+   ],
+   "dropped": [
+    {
+     "type": "fact",
+     "text": "Gillespie became the youngest goalkeeper ever to represent Carlisle United at 18 years and 42 days.",
+     "cat": "undated_standing",
+     "reason": "record or ranking with no date in the quote"
+    }
+   ]
+  },
+  {
+   "id": "Q28147578",
+   "name": "Morgan Gibbs-White",
+   "card": "approve",
+   "note": "",
+   "kept": 4,
+   "fixed": [],
+   "dropped": []
+  },
+  {
+   "id": "Q78218410",
+   "name": "Pascal Struijk",
+   "card": "approve",
+   "note": "",
+   "kept": 3,
+   "fixed": [
+    {
+     "type": "fact",
+     "text": "Struijk made his debut for Leeds United on 10 December 2019 against Hull City.",
+     "changed": {
+      "text": [
+       "Struijk made his senior debut for Leeds United on 10 December 2019 against Hull City.",
+       "Struijk made his debut for Leeds United on 10 December 2019 against Hull City."
+      ]
+     },
+     "cat": "unsupported_detail",
+     "reason": "quote does not say 'senior'"
+    }
+   ],
+   "dropped": [
+    {
+     "type": "fact",
+     "text": "Struijk scored his first senior goal on 14 February 2021 against Arsenal.",
+     "cat": "duplicate",
+     "reason": "repeats a dated event on the same card"
+    }
+   ]
+  },
+  {
+   "id": "Q65030995",
+   "name": "Igor Jesus",
+   "card": "approve",
+   "note": "",
+   "kept": 3,
+   "fixed": [
+    {
+     "type": "event",
+     "text": "Igor Jesus made his debut as a substitute in a Campeonato Paranaense game against Maringá.",
+     "changed": {
+      "text": [
+       "Igor Jesus made his senior debut as a substitute in a Campeonato Paranaense game against Maringá.",
+       "Igor Jesus made his debut as a substitute in a Campeonato Paranaense game against Maringá."
+      ]
+     },
+     "cat": "unsupported_detail",
+     "reason": "quote does not say 'senior'"
+    }
+   ],
+   "dropped": []
+  },
+  {
+   "id": "Q110086287",
+   "name": "Kasey McAteer",
+   "card": "approve",
+   "note": "",
+   "kept": 5,
+   "fixed": [
+    {
+     "type": "event",
+     "text": "McAteer made his first start for the senior team in a 2–1 Championship home win against Coventry City.",
+     "changed": {
+      "text": [
+       "McAteer made his first start for Leicester City's senior team in the Championship.",
+       "McAteer made his first start for the senior team in a 2–1 Championship home win against Coventry City."
+      ],
+      "kind": [
+       "debut",
+       "milestone"
+      ]
+     },
+     "cat": "unsupported_detail",
+     "reason": "quote does not name the club; a first start is not a debut"
+    }
+   ],
+   "dropped": []
+  },
+  {
+   "id": "Q43402334",
+   "name": "Sandro Tonali",
+   "card": "approve",
+   "note": "",
+   "kept": 5,
+   "fixed": [],
+   "dropped": []
+  },
+  {
+   "id": "Q21061926",
+   "name": "Remi Matthews",
+   "card": "approve",
+   "note": "",
+   "kept": 1,
+   "fixed": [],
+   "dropped": []
+  },
+  {
+   "id": "Q125570083",
+   "name": "Alex Tóth",
+   "card": "approve",
+   "note": "",
+   "kept": 5,
+   "fixed": [
+    {
+     "type": "event",
+     "text": "Tóth won the 2024–25 league title with Ferencváros after defeating Győr 2–1.",
+     "changed": {
+      "kind": [
+       "record",
+       "milestone"
+      ]
+     },
+     "cat": "wrong_kind",
+     "reason": "a title, not a record"
+    }
+   ],
+   "dropped": [
+    {
+     "type": "event",
+     "text": "Tóth played his first match for Soroksár in a 2–1 victory over Budapesti VSC.",
+     "cat": "unsupported_detail",
+     "reason": "'first match' for a club the quote does not name; unreadable without it"
+    }
+   ]
+  },
+  {
+   "id": "Q110458872",
+   "name": "Cristhian Mosquera",
+   "card": "approve",
+   "note": "",
+   "kept": 5,
+   "fixed": [],
+   "dropped": []
+  },
+  {
+   "id": "Q118724922",
+   "name": "Jayden Danns",
+   "card": "approve",
+   "note": "",
+   "kept": 5,
+   "fixed": [
+    {
+     "type": "event",
+     "text": "Danns featured in the 2024 EFL Cup final as Liverpool beat Chelsea 1–0.",
+     "changed": {
+      "text": [
+       "Danns featured in the EFL Cup final as Liverpool beat Chelsea 1–0.",
+       "Danns featured in the 2024 EFL Cup final as Liverpool beat Chelsea 1–0."
+      ],
+      "date": [
+       "2024-02-25",
+       "2024"
+      ]
+     },
+     "cat": "wrong_date",
+     "reason": "quote gives the year only ('four days later')"
+    }
+   ],
+   "dropped": [
+    {
+     "type": "fact",
+     "text": "Danns won the Year 8 Merseyside Schools Cup in 2019 while attending Rainhill High School.",
+     "cat": "trivial",
+     "reason": "school cup"
+    },
+    {
+     "type": "fact",
+     "text": "Danns is the son of former professional footballer Neil Danns.",
+     "cat": "disrespectful",
+     "reason": "family, private life"
+    }
+   ]
+  },
+  {
+   "id": "Q48545157",
+   "name": "Regan Slater",
+   "card": "approve",
+   "note": "",
+   "kept": 4,
+   "fixed": [],
+   "dropped": []
+  },
+  {
+   "id": "Q57078908",
+   "name": "Jack Clarke",
+   "card": "approve",
+   "note": "",
+   "kept": 5,
+   "fixed": [
+    {
+     "type": "event",
+     "text": "Clarke signed a professional contract at Leeds United.",
+     "changed": {
+      "text": [
+       "Clarke signed his first professional contract with Leeds United.",
+       "Clarke signed a professional contract at Leeds United."
+      ]
+     },
+     "cat": "unsupported_detail",
+     "reason": "quote does not say 'first'"
+    }
+   ],
+   "dropped": []
+  },
+  {
+   "id": "Q56249966",
+   "name": "Illan Meslier",
+   "card": "approve",
+   "note": "",
+   "kept": 5,
+   "fixed": [
+    {
+     "type": "fact",
+     "text": "On 23 February 2021, Meslier became the first goalkeeper under the age of 21 to record 11 clean sheets in a single Premier League season.",
+     "changed": {
+      "text": [
+       "Meslier became the first goalkeeper under the age of 21 to record 11 clean sheets in a single Premier League season.",
+       "On 23 February 2021, Meslier became the first goalkeeper under the age of 21 to record 11 clean sheets in a single Premier League season."
+      ]
+     },
+     "cat": "undated_standing",
+     "reason": "dated from the quote"
+    },
+    {
+     "type": "event",
+     "text": "Marcelo Bielsa announced that Meslier would make his debut in Leeds' FA Cup tie against Arsenal.",
+     "changed": {
+      "text": [
+       "Meslier made his FA Cup debut for Leeds United against Arsenal.",
+       "Marcelo Bielsa announced that Meslier would make his debut in Leeds' FA Cup tie against Arsenal."
+      ],
+      "date": [
+       "2020-01-06",
+       "2020-01-04"
+      ],
+      "kind": [
+       "debut",
+       "other"
+      ]
+     },
+     "cat": "unsupported_detail",
+     "reason": "quote is the announcement on 4 January 2020, not the match"
+    }
+   ],
+   "dropped": []
+  },
+  {
+   "id": "Q118571844",
+   "name": "Myles Lewis-Skelly",
+   "card": "approve",
+   "note": "",
+   "kept": 3,
+   "fixed": [],
+   "dropped": [
+    {
+     "type": "fact",
+     "text": "Lewis-Skelly became the youngest England player to score on his senior debut at 18 years and 176 days old.",
+     "cat": "undated_standing",
+     "reason": "record or ranking with no date in the quote"
+    }
+   ]
+  },
+  {
+   "id": "Q69975567",
+   "name": "Evanilson",
+   "card": "approve",
+   "note": "",
+   "kept": 3,
+   "fixed": [
+    {
+     "type": "event",
+     "text": "Evanilson scored his first hat-trick in the league in a 4–1 away win over B SAD.",
+     "changed": {
+      "text": [
+       "Evanilson scored his first league hat-trick for Porto against B SAD.",
+       "Evanilson scored his first hat-trick in the league in a 4–1 away win over B SAD."
+      ]
+     },
+     "cat": "unsupported_detail",
+     "reason": "quote does not name the club; teams list has no Porto"
+    },
+    {
+     "type": "event",
+     "text": "Evanilson made his debut on 8 June 2024 in a friendly against Mexico at Kyle Field in Texas.",
+     "changed": {
+      "text": [
+       "Evanilson made his senior debut for Brazil in a friendly against Mexico.",
+       "Evanilson made his debut on 8 June 2024 in a friendly against Mexico at Kyle Field in Texas."
+      ]
+     },
+     "cat": "unsupported_detail",
+     "reason": "quote does not name the team or say 'senior'"
+    }
+   ],
+   "dropped": []
+  },
+  {
+   "id": "Q111962649",
+   "name": "António Silva",
+   "card": "approve",
+   "note": "",
+   "kept": 2,
+   "fixed": [
+    {
+     "type": "fact",
+     "text": "Silva won the UEFA Youth League in 2021–22.",
+     "changed": {
+      "text": [
+       "Silva won the UEFA Youth League with Benfica in the 2021–22 season.",
+       "Silva won the UEFA Youth League in 2021–22."
+      ]
+     },
+     "cat": "unsupported_detail",
+     "reason": "quote does not name the club"
+    }
+   ],
+   "dropped": [
+    {
+     "type": "fact",
+     "text": "He became the youngest player to represent Portugal at the World Cup at 19 years, one month and three days old.",
+     "cat": "undated_standing",
+     "reason": "record or ranking with no date in the quote"
+    }
+   ]
+  },
+  {
+   "id": "Q348813",
+   "name": "Fraser Forster",
+   "card": "approve",
+   "note": "",
+   "kept": 1,
+   "fixed": [],
+   "dropped": [
+    {
+     "type": "fact",
+     "text": "Forster holds the Scottish top division record of 1,256 minutes without conceding a goal.",
+     "cat": "stale_present",
+     "reason": "present-tense record with no date; the dated event is kept"
+    }
+   ]
+  },
+  {
+   "id": "Q115973968",
+   "name": "Stefanos Tzimas",
+   "card": "approve",
+   "note": "",
+   "kept": 5,
+   "fixed": [
+    {
+     "type": "event",
+     "text": "Tzimas made his league debut against PAS Giannina.",
+     "changed": {
+      "text": [
+       "Tzimas made his league debut for PAOK against PAS Giannina.",
+       "Tzimas made his league debut against PAS Giannina."
+      ]
+     },
+     "cat": "unsupported_detail",
+     "reason": "quote does not name the club; teams list is empty"
+    }
+   ],
+   "dropped": []
+  },
+  {
+   "id": "Q115399505",
+   "name": "Yankuba Minteh",
+   "card": "approve",
+   "note": "",
+   "kept": 4,
+   "fixed": [
+    {
+     "type": "event",
+     "text": "Minteh scored a brace and provided an assist in a 6–0 win over Ajax in De Klassieker, Ajax's worst defeat in Eredivisie history.",
+     "changed": {
+      "text": [
+       "Minteh scored a brace and provided an assist in a 6–0 victory over Ajax, which was Ajax's worst defeat in Eredivisie history.",
+       "Minteh scored a brace and provided an assist in a 6–0 win over Ajax in De Klassieker, Ajax's worst defeat in Eredivisie history."
+      ],
+      "kind": [
+       "record",
+       "other"
+      ]
+     },
+     "cat": "wrong_kind",
+     "reason": "a match performance, not his record"
+    }
+   ],
+   "dropped": []
+  },
+  {
+   "id": "Q123499230",
+   "name": "Geovany Quenda",
+   "card": "approve",
+   "note": "",
+   "kept": 2,
+   "fixed": [],
+   "dropped": [
+    {
+     "type": "fact",
+     "text": "He became the youngest player to score a league goal for Sporting CP at 17 years, five months and 27 days.",
+     "cat": "undated_standing",
+     "reason": "record or ranking with no date in the quote"
+    }
+   ]
+  },
+  {
+   "id": "Q115332579",
+   "name": "Estevão",
+   "card": "approve",
+   "note": "",
+   "kept": 5,
+   "fixed": [
+    {
+     "type": "fact",
+     "text": "On 22 June 2024, Chelsea announced that Estêvão would join the club in the summer of 2025, on his eighteenth birthday, for a reported €34 million fee plus €23 million in incentives.",
+     "changed": {
+      "text": [
+       "Estêvão joined Chelsea in the summer of 2025 on his eighteenth birthday for a fee of €34 million plus €23 million in incentives.",
+       "On 22 June 2024, Chelsea announced that Estêvão would join the club in the summer of 2025, on his eighteenth birthday, for a reported €34 million fee plus €23 million in incentives."
+      ]
+     },
+     "cat": "unsupported_detail",
+     "reason": "quote is the announcement; the fee is reported"
+    }
+   ],
+   "dropped": [
+    {
+     "type": "fact",
+     "text": "He signed a deal with Nike at the age of 10, becoming the youngest athlete to sign with the company at that time.",
+     "cat": "trivial",
+     "reason": "a sponsorship deal, not football"
+    }
+   ]
+  },
+  {
+   "id": "Q21572868",
+   "name": "Jay Dasilva",
+   "card": "approve",
+   "note": "",
+   "kept": 4,
+   "fixed": [
+    {
+     "type": "event",
+     "text": "Dasilva won the 2014–15 FA Youth Cup and the 2014–15 UEFA Youth League with Chelsea.",
+     "changed": {
+      "text": [
+       "Dasilva won the FA Youth Cup and UEFA Youth League with Chelsea.",
+       "Dasilva won the 2014–15 FA Youth Cup and the 2014–15 UEFA Youth League with Chelsea."
+      ],
+      "date": [
+       "2014-15",
+       "2015"
+      ],
+      "kind": [
+       "record",
+       "milestone"
+      ]
+     },
+     "cat": "wrong_date",
+     "reason": "date was the season string; a title, not a record"
+    },
+    {
+     "type": "event",
+     "text": "Dasilva made his debut for The Addicks against Millwall.",
+     "changed": {
+      "text": [
+       "Dasilva made his debut for Charlton Athletic against Millwall.",
+       "Dasilva made his debut for The Addicks against Millwall."
+      ]
+     },
+     "cat": "unsupported_detail",
+     "reason": "quote says The Addicks; teams list has no Charlton"
+    }
+   ],
+   "dropped": []
+  },
+  {
+   "id": "Q62085112",
+   "name": "Tatsuhiro Sakamoto",
+   "card": "approve",
+   "note": "",
+   "kept": 2,
+   "fixed": [
+    {
+     "type": "fact",
+     "text": "Sakamoto became the first Japanese player to score for Coventry.",
+     "changed": {
+      "text": [
+       "He became the first Japanese player to score for Coventry City.",
+       "Sakamoto became the first Japanese player to score for Coventry."
+      ]
+     },
+     "cat": "wording",
+     "reason": "quote says Coventry"
+    },
+    {
+     "type": "event",
+     "text": "Sakamoto fully joined Montedio Yamagata for the 2019 season, playing in the J2 League.",
+     "changed": {
+      "text": [
+       "Sakamoto fully joined Montedio Yamagata and played in the J2 League.",
+       "Sakamoto fully joined Montedio Yamagata for the 2019 season, playing in the J2 League."
+      ],
+      "kind": [
+       "debut",
+       "other"
+      ]
+     },
+     "cat": "wrong_kind",
+     "reason": "joining a club is not a debut"
+    }
+   ],
+   "dropped": []
+  },
+  {
+   "id": "Q16056053",
+   "name": "Jack Grealish",
+   "card": "approve",
+   "note": "no facts; ships as is",
+   "kept": 0,
+   "fixed": [],
+   "dropped": []
+  },
+  {
+   "id": "Q59913688",
+   "name": "Mark Travers",
+   "card": "approve",
+   "note": "",
+   "kept": 7,
+   "fixed": [
+    {
+     "type": "event",
+     "text": "Travers made his debut for Bournemouth in a 1–0 win over Tottenham Hotspur.",
+     "changed": {
+      "text": [
+       "Travers made his Premier League debut for Bournemouth in a 1–0 win over Tottenham Hotspur.",
+       "Travers made his debut for Bournemouth in a 1–0 win over Tottenham Hotspur."
+      ]
+     },
+     "cat": "unsupported_detail",
+     "reason": "quote does not say Premier League"
+    }
+   ],
+   "dropped": []
+  },
+  {
+   "id": "Q110565461",
+   "name": "Jake O'Brien",
+   "card": "approve",
+   "note": "",
+   "kept": 3,
+   "fixed": [],
+   "dropped": [
+    {
+     "type": "event",
+     "text": "The loan move to Crystal Palace was made permanent.",
+     "cat": "unsupported_detail",
+     "reason": "no subject; the quote does not name the club"
+    }
+   ]
+  },
+  {
+   "id": "Q15943423",
+   "name": "Joachim Andersen",
+   "card": "approve",
+   "note": "",
+   "kept": 3,
+   "fixed": [
+    {
+     "type": "event",
+     "text": "On 12 July 2019, Andersen signed for Lyon for €30 million, then a record transfer fee for a Danish football player.",
+     "changed": {
+      "text": [
+       "Andersen signed with Lyon for a fee that set a record for a Danish football player.",
+       "On 12 July 2019, Andersen signed for Lyon for €30 million, then a record transfer fee for a Danish football player."
+      ],
+      "kind": [
+       "record",
+       "other"
+      ]
+     },
+     "cat": "record_overstated",
+     "reason": "quote: a record high fee for a Danish player; a transfer, not a record"
+    }
+   ],
+   "dropped": [
+    {
+     "type": "fact",
+     "text": "Andersen scored his first goal for the Denmark national team in October 2025.",
+     "cat": "duplicate",
+     "reason": "repeats a dated event on the same card"
+    },
+    {
+     "type": "event",
+     "text": "Andersen was headbutted by Darwin Núñez during a match against Liverpool.",
+     "cat": "disrespectful",
+     "reason": "disciplinary incident (headbutt, sending-off)"
+    }
+   ]
+  },
+  {
+   "id": "Q112214607",
+   "name": "Shea Charles",
+   "card": "approve",
+   "note": "",
+   "kept": 4,
+   "fixed": [
+    {
+     "type": "fact",
+     "text": "On 11 August 2026, Charles joined Fulham on a five-year contract for a reported fee of £30 million.",
+     "changed": {
+      "text": [
+       "Shea Charles joined Fulham on a five-year contract for a reported fee of £30 million.",
+       "On 11 August 2026, Charles joined Fulham on a five-year contract for a reported fee of £30 million."
+      ]
+     },
+     "cat": "wording",
+     "reason": "dated from the quote"
+    }
+   ],
+   "dropped": [
+    {
+     "type": "fact",
+     "text": "Shea Charles made his professional debut for Manchester City in May 2023.",
+     "cat": "duplicate",
+     "reason": "repeats a dated event on the same card"
+    },
+    {
+     "type": "fact",
+     "text": "Shea Charles is the most expensive Northern Ireland footballer ever.",
+     "cat": "stale_present",
+     "reason": "present-tense record with no date"
+    },
+    {
+     "type": "event",
+     "text": "Shea Charles joined Fulham.",
+     "cat": "duplicate",
+     "reason": "repeats the dated Fulham fact"
+    }
+   ]
+  },
+  {
+   "id": "Q116053269",
+   "name": "Nobel Mendy",
+   "card": "approve",
+   "note": "",
+   "kept": 3,
+   "fixed": [
+    {
+     "type": "fact",
+     "text": "On 12 August 2026, Mendy signed for Hull City for an undisclosed club record fee on a five-year deal.",
+     "changed": {
+      "text": [
+       "Mendy signed for Hull City for an undisclosed club record fee on a five-year deal.",
+       "On 12 August 2026, Mendy signed for Hull City for an undisclosed club record fee on a five-year deal."
+      ]
+     },
+     "cat": "undated_standing",
+     "reason": "dated from the quote"
+    },
+    {
+     "type": "event",
+     "text": "Mendy made his first team debut in a 1–0 Copa del Rey away loss to Deportivo Alavés.",
+     "changed": {
+      "text": [
+       "Mendy made his first team debut for Betis in a Copa del Rey match against Deportivo Alavés.",
+       "Mendy made his first team debut in a 1–0 Copa del Rey away loss to Deportivo Alavés."
+      ]
+     },
+     "cat": "unsupported_detail",
+     "reason": "quote does not name the club; teams list has three clubs in 2024"
+    }
+   ],
+   "dropped": [
+    {
+     "type": "fact",
+     "text": "Mendy holds passports from Senegal, Guinea-Bissau, and France.",
+     "cat": "disrespectful",
+     "reason": "passports and family origin are private life"
+    }
+   ]
+  },
+  {
+   "id": "Q13467456",
+   "name": "Chuba Akpom",
+   "card": "approve",
+   "note": "",
+   "kept": 2,
+   "fixed": [
+    {
+     "type": "event",
+     "text": "Akpom made his competitive debut for Arsenal in a 3–1 Premier League win over Sunderland.",
+     "changed": {
+      "text": [
+       "Akpom made his competitive senior debut for Arsenal in a 3–1 Premier League win over Sunderland.",
+       "Akpom made his competitive debut for Arsenal in a 3–1 Premier League win over Sunderland."
+      ]
+     },
+     "cat": "unsupported_detail",
+     "reason": "quote does not say 'senior'"
+    },
+    {
+     "type": "event",
+     "text": "Akpom made his debut for the Yorkshire-based club, scoring the second goal in a 2–0 home win over Huddersfield Town.",
+     "changed": {
+      "text": [
+       "Akpom made his debut for Hull City, scoring the second goal in a 2–0 win against Huddersfield Town.",
+       "Akpom made his debut for the Yorkshire-based club, scoring the second goal in a 2–0 home win over Huddersfield Town."
+      ]
+     },
+     "cat": "unsupported_detail",
+     "reason": "quote does not name the club; teams list has three clubs in 2015"
+    }
+   ],
+   "dropped": [
+    {
+     "type": "event",
+     "text": "PAOK confirmed their first Super League title in 34 years, with Akpom as an unused substitute.",
+     "cat": "trivial",
+     "reason": "about the club's title; he was an unused substitute"
+    }
+   ]
+  },
+  {
+   "id": "Q26704703",
+   "name": "Federico Chiesa",
+   "card": "approve",
+   "note": "",
+   "kept": 3,
+   "fixed": [],
+   "dropped": [
+    {
+     "type": "fact",
+     "text": "Chiesa and his father Enrico were the first father and son pair to score a goal at the UEFA European Championship.",
+     "cat": "disrespectful",
+     "reason": "family; father's name not in the quote, undated"
+    }
+   ]
+  },
+  {
+   "id": "Q99529077",
+   "name": "Giorgi Mamardashvili",
+   "card": "approve",
+   "note": "",
+   "kept": 4,
+   "fixed": [
+    {
+     "type": "event",
+     "text": "Mamardashvili broke the team record with his 60th consecutive appearance in La Liga as a starter.",
+     "changed": {
+      "text": [
+       "Mamardashvili broke Valencia's team record with his 60th consecutive appearance in La Liga as a starter.",
+       "Mamardashvili broke the team record with his 60th consecutive appearance in La Liga as a starter."
+      ]
+     },
+     "cat": "unsupported_detail",
+     "reason": "quote says 'the team'; teams list has two clubs in 2024"
+    }
+   ],
+   "dropped": []
+  },
+  {
+   "id": "Q131466230",
+   "name": "Rio Ngumoha",
+   "card": "approve",
+   "note": "",
+   "kept": 4,
+   "fixed": [],
+   "dropped": [
+    {
+     "type": "fact",
+     "text": "He became the youngest player to start a first-team game in Liverpool's history.",
+     "cat": "undated_standing",
+     "reason": "record with no date; the debut is a dated event"
+    },
+    {
+     "type": "fact",
+     "text": "Ngumoha holds both Nigerian and French nationalities.",
+     "cat": "disrespectful",
+     "reason": "eligibility/heritage is private life, not football"
+    }
+   ]
+  },
+  {
+   "id": "Q106171073",
+   "name": "Andrey Santos",
+   "card": "approve",
+   "note": "",
+   "kept": 4,
+   "fixed": [],
+   "dropped": [
+    {
+     "type": "fact",
+     "text": "He joined Manchester United on a five-year contract on 13 July 2026.",
+     "cat": "duplicate",
+     "reason": "repeats a dated event on the same card"
+    }
+   ]
+  },
+  {
+   "id": "Q42396622",
+   "name": "Callum Hudson-Odoi",
+   "card": "approve",
+   "note": "",
+   "kept": 4,
+   "fixed": [],
+   "dropped": [
+    {
+     "type": "fact",
+     "text": "Hudson-Odoi made his senior debut for Chelsea in January 2018 and made over 110 appearances for the club.",
+     "cat": "undated_standing",
+     "reason": "undated running total; the debut is a dated event"
+    }
+   ]
+  },
+  {
+   "id": "Q70068408",
+   "name": "Arnaud Kalimuendo",
+   "card": "approve",
+   "note": "",
+   "kept": 3,
+   "fixed": [],
+   "dropped": []
+  },
+  {
+   "id": "Q113133054",
+   "name": "Malick Fofana",
+   "card": "approve",
+   "note": "",
+   "kept": 2,
+   "fixed": [],
+   "dropped": []
+  },
+  {
+   "id": "Q114870703",
+   "name": "Mateus Fernandes",
+   "card": "approve",
+   "note": "",
+   "kept": 4,
+   "fixed": [
+    {
+     "type": "event",
+     "text": "Fernandes made his debut in a 1–0 home defeat against Nottingham Forest, coming on in the 76th minute.",
+     "changed": {
+      "text": [
+       "Fernandes made his debut for Southampton in a 1–0 home defeat against Nottingham Forest.",
+       "Fernandes made his debut in a 1–0 home defeat against Nottingham Forest, coming on in the 76th minute."
+      ]
+     },
+     "cat": "unsupported_detail",
+     "reason": "quote does not name the club; teams list has three clubs in 2024"
+    },
+    {
+     "type": "event",
+     "text": "Fernandes scored against Aston Villa after 29 seconds, the fastest Premier League goal of the season at the time.",
+     "changed": {
+      "text": [
+       "Fernandes scored against Aston Villa after 29 seconds, making it the fastest Premier League goal of the season.",
+       "Fernandes scored against Aston Villa after 29 seconds, the fastest Premier League goal of the season at the time."
+      ],
+      "kind": [
+       "record",
+       "milestone"
+      ]
+     },
+     "cat": "record_overstated",
+     "reason": "the season was not over"
+    }
+   ],
+   "dropped": []
+  },
+  {
+   "id": "Q510401",
+   "name": "Martin Dúbravka",
+   "card": "approve",
+   "note": "",
+   "kept": 1,
+   "fixed": [
+    {
+     "type": "event",
+     "text": "Dúbravka joined the Premier League side on a half-year loan.",
+     "changed": {
+      "text": [
+       "Dúbravka joined Newcastle United on a half-year loan.",
+       "Dúbravka joined the Premier League side on a half-year loan."
+      ],
+      "kind": [
+       "debut",
+       "other"
+      ]
+     },
+     "cat": "unsupported_detail",
+     "reason": "quote does not name the club; teams list has two clubs then; a loan is not a debut"
+    }
+   ],
+   "dropped": [
+    {
+     "type": "fact",
+     "text": "Dúbravka became the first goalkeeper in European Championship history to save a penalty and score an own goal in the same match.",
+     "cat": "disrespectful",
+     "reason": "an own-goal 'record'"
+    },
+    {
+     "type": "fact",
+     "text": "He is a third-generation goalkeeper, with both his father and grandfather playing in the position.",
+     "cat": "disrespectful",
+     "reason": "family, private life"
+    }
+   ]
+  },
+  {
+   "id": "Q112791108",
+   "name": "Luke Chambers",
+   "card": "approve",
+   "note": "",
+   "kept": 4,
+   "fixed": [
+    {
+     "type": "fact",
+     "text": "He signed a professional contract with Liverpool in July 2022.",
+     "changed": {
+      "text": [
+       "He signed his first professional contract with Liverpool in July 2022.",
+       "He signed a professional contract with Liverpool in July 2022."
+      ]
+     },
+     "cat": "unsupported_detail",
+     "reason": "quote does not say 'first'"
+    }
+   ],
+   "dropped": []
+  },
+  {
+   "id": "Q106625792",
+   "name": "Nicolás González Iglesias",
+   "card": "approve",
+   "note": "",
+   "kept": 3,
+   "fixed": [
+    {
+     "type": "event",
+     "text": "González made his senior debut for the reserves, coming on as a late substitute in a 2–1 Segunda División B away loss against Castellón.",
+     "changed": {
+      "text": [
+       "González made his senior debut for Barcelona B in a Segunda División B match against Castellón.",
+       "González made his senior debut for the reserves, coming on as a late substitute in a 2–1 Segunda División B away loss against Castellón."
+      ]
+     },
+     "cat": "unsupported_detail",
+     "reason": "quote says 'the reserves'; teams list has the club and its B team"
+    },
+    {
+     "type": "event",
+     "text": "González made his first-team and La Liga debut in the opening game of the 2021–22 season, a 4–2 win against Real Sociedad.",
+     "changed": {
+      "text": [
+       "González made his first-team and La Liga debut for Barcelona against Real Sociedad.",
+       "González made his first-team and La Liga debut in the opening game of the 2021–22 season, a 4–2 win against Real Sociedad."
+      ]
+     },
+     "cat": "unsupported_detail",
+     "reason": "quote does not name the club; teams list has the club and its B team"
+    }
+   ],
+   "dropped": [
+    {
+     "type": "fact",
+     "text": "He made his senior debut for Barcelona's reserves on 19 May 2019.",
+     "cat": "duplicate",
+     "reason": "repeats a dated event on the same card"
+    }
+   ]
+  },
+  {
+   "id": "Q108000402",
+   "name": "Dango Ouattara",
+   "card": "approve",
+   "note": "",
+   "kept": 3,
+   "fixed": [
+    {
+     "type": "event",
+     "text": "Ouattara made his debut for Bournemouth in a 1–1 draw against Nottingham Forest.",
+     "changed": {
+      "text": [
+       "Made his debut for Bournemouth in a 1–1 draw against Nottingham Forest.",
+       "Ouattara made his debut for Bournemouth in a 1–1 draw against Nottingham Forest."
+      ]
+     },
+     "cat": "wording",
+     "reason": "no subject"
+    },
+    {
+     "type": "event",
+     "text": "Ouattara scored on his debut for the club in a 1–0 win against Aston Villa.",
+     "changed": {
+      "text": [
+       "Scored on his debut for Brentford in a 1–0 win against Aston Villa.",
+       "Ouattara scored on his debut for the club in a 1–0 win against Aston Villa."
+      ]
+     },
+     "cat": "wording",
+     "reason": "no subject; quote says 'the club' and teams list has no Brentford"
+    }
+   ],
+   "dropped": []
+  },
+  {
+   "id": "Q1678818",
+   "name": "Jake Bidwell",
+   "card": "approve",
+   "note": "",
+   "kept": 4,
+   "fixed": [],
+   "dropped": []
+  },
+  {
+   "id": "Q35829599",
+   "name": "Matt O'Riley",
+   "card": "approve",
+   "note": "",
+   "kept": 4,
+   "fixed": [
+    {
+     "type": "fact",
+     "text": "O'Riley claimed his third successive league title with Celtic.",
+     "changed": {
+      "text": [
+       "He won the Scottish Premiership three times with Celtic.",
+       "O'Riley claimed his third successive league title with Celtic."
+      ]
+     },
+     "cat": "unsupported_detail",
+     "reason": "quote does not say Scottish Premiership"
+    }
+   ],
+   "dropped": []
+  },
+  {
+   "id": "Q15999945",
+   "name": "Nick Pope",
+   "card": "approve",
+   "note": "",
+   "kept": 4,
+   "fixed": [
+    {
+     "type": "fact",
+     "text": "Pope suffered a dislocated shoulder on 26 July 2018 after colliding with Sam Cosgrove.",
+     "changed": {
+      "text": [
+       "Pope suffered a dislocated shoulder in July 2018 while playing for Burnley.",
+       "Pope suffered a dislocated shoulder on 26 July 2018 after colliding with Sam Cosgrove."
+      ]
+     },
+     "cat": "unsupported_detail",
+     "reason": "quote does not say he was playing for Burnley"
+    },
+    {
+     "type": "event",
+     "text": "Pope signed for Charlton Athletic.",
+     "changed": {
+      "kind": [
+       "debut",
+       "other"
+      ]
+     },
+     "cat": "wrong_kind",
+     "reason": "a signing, not a debut"
+    },
+    {
+     "type": "event",
+     "text": "Pope joined Burnley.",
+     "changed": {
+      "kind": [
+       "debut",
+       "other"
+      ]
+     },
+     "cat": "wrong_kind",
+     "reason": "a signing, not a debut"
+    }
+   ],
+   "dropped": []
+  },
+  {
+   "id": "Q58494476",
+   "name": "Mykhailo Mudryk",
+   "card": "approve",
+   "note": "",
+   "kept": 2,
+   "fixed": [
+    {
+     "type": "fact",
+     "text": "Mudryk won the Ukrainian Premier League in 2019–20 and 2022–23.",
+     "changed": {
+      "text": [
+       "Mudryk won the Ukrainian Premier League title with Shakhtar Donetsk in the 2019–20 and 2022–23 seasons.",
+       "Mudryk won the Ukrainian Premier League in 2019–20 and 2022–23."
+      ]
+     },
+     "cat": "unsupported_detail",
+     "reason": "quote does not name the club; teams list has several clubs each season"
+    },
+    {
+     "type": "event",
+     "text": "Mudryk sustained an ankle injury in training that kept him sidelined for up to eight weeks.",
+     "changed": {
+      "text": [
+       "Mudryk sustained an ankle injury during training with Tottenham Hotspur.",
+       "Mudryk sustained an ankle injury in training that kept him sidelined for up to eight weeks."
+      ]
+     },
+     "cat": "unsupported_detail",
+     "reason": "quote does not name the club; teams list has two clubs then"
+    }
+   ],
+   "dropped": [
+    {
+     "type": "fact",
+     "text": "Mudryk served a suspension from football between December 2024 and July 2026 due to a positive doping test.",
+     "cat": "disrespectful",
+     "reason": "doping suspension (disciplinary)"
+    },
+    {
+     "type": "event",
+     "text": "Mudryk was given a four-year ban from the Premier League for violating anti-doping rules.",
+     "cat": "disrespectful",
+     "reason": "doping ban (disciplinary)"
+    }
+   ]
+  },
+  {
+   "id": "Q96943831",
+   "name": "Tyrick Mitchell",
+   "card": "approve",
+   "note": "",
+   "kept": 2,
+   "fixed": [
+    {
+     "type": "event",
+     "text": "Mitchell played every minute as Crystal Palace won the FA Cup final against Manchester City.",
+     "changed": {
+      "kind": [
+       "record",
+       "milestone"
+      ]
+     },
+     "cat": "wrong_kind",
+     "reason": "a title, not a record"
+    }
+   ],
+   "dropped": [
+    {
+     "type": "fact",
+     "text": "He made his senior debut for the England national team on 26 March 2022.",
+     "cat": "duplicate",
+     "reason": "repeats a dated event on the same card"
+    }
+   ]
+  }
+ ]
+}

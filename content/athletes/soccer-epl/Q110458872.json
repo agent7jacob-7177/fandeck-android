@@ -2,7 +2,7 @@
   "id": "Q110458872",
   "name": "Cristhian Mosquera",
   "sport": "soccer",
-  "reviewed": false,
+  "reviewed": true,
   "description": "Spanish footballer (born 2004)",
   "birth_date": "2004-06-27",
   "birth_place": "Alicante",
@@ -175,7 +175,7 @@
     "https://commons.wikimedia.org/wiki/File:2_Cristhian_Mosquera.jpg"
   ],
   "review": {
-    "status": "checked",
+    "status": "approved",
     "flags": [
       "fewer_than_3_facts",
       "no_national_spell"
@@ -238,7 +238,8 @@
         "quote": "On 27 March 2026, Mosquera made his senior Spain debut against Serbia in a friendly match."
       }
     ],
-    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check",
+    "approved_by": "Opus spot check, task 830"
   },
   "team": "Arsenal",
   "squad_number": 3

@@ -2,7 +2,7 @@
   "id": "Q57078908",
   "name": "Jack Clarke",
   "sport": "soccer",
-  "reviewed": false,
+  "reviewed": true,
   "description": "English footballer",
   "birth_date": "2000-11-23",
   "birth_place": "York",
@@ -50,7 +50,7 @@
     {
       "date": "2017-11-24",
       "kind": "other",
-      "text": "Clarke signed his first professional contract with Leeds United.",
+      "text": "Clarke signed a professional contract at Leeds United.",
       "source_url": "https://en.wikipedia.org/wiki/Jack_Clarke_(footballer,_born_2000)"
     },
     {
@@ -82,7 +82,7 @@
     "https://commons.wikimedia.org/wiki/File:Jack_Clarke.jpg"
   ],
   "review": {
-    "status": "checked",
+    "status": "approved",
     "flags": [
       "no_club_stats",
       "fewer_than_3_facts",
@@ -114,8 +114,10 @@
       },
       {
         "type": "event",
-        "text": "Clarke signed his first professional contract with Leeds United.",
-        "quote": "On 24 November 2017, Clarke signed a professional contract at Leeds United."
+        "text": "Clarke signed a professional contract at Leeds United.",
+        "quote": "On 24 November 2017, Clarke signed a professional contract at Leeds United.",
+        "fixed_from": "Clarke signed his first professional contract with Leeds United.",
+        "fix_reason": "spot check (task 830): quote does not say 'first'"
       },
       {
         "type": "event",
@@ -139,7 +141,8 @@
         "quote": "On 9 July 2022, he joined Sunderland on a permanent transfer for an undisclosed fee on a four-year deal."
       }
     ],
-    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check",
+    "approved_by": "Opus spot check, task 830"
   },
   "team": "Ipswich Town",
   "squad_number": 47

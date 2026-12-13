@@ -2,7 +2,7 @@
   "id": "Q96834825",
   "name": "Oliver Dovin",
   "sport": "soccer",
-  "reviewed": false,
+  "reviewed": true,
   "description": "Swedish footballer",
   "birth_date": "2002-07-11",
   "birth_place": "London",
@@ -43,7 +43,7 @@
   "awards": [],
   "facts": [
     {
-      "text": "Dovin won the 2020–21 Svenska Cupen with Hammarby IF.",
+      "text": "Dovin won the 2020–21 Svenska Cupen with Hammarby.",
       "source_url": "https://en.wikipedia.org/wiki/Oliver_Dovin"
     },
     {
@@ -65,7 +65,7 @@
     {
       "date": "2020-12-06",
       "kind": "debut",
-      "text": "Dovin made his senior debut in Allsvenskan for Hammarby against Örebro SK.",
+      "text": "Dovin made his senior debut in Allsvenskan, in a 1–2 away loss against Örebro SK.",
       "source_url": "https://en.wikipedia.org/wiki/Oliver_Dovin"
     },
     {
@@ -91,7 +91,7 @@
     "https://commons.wikimedia.org/wiki/File:Oliver_Dovin_(Sweden_U21_starting_XI_vs_Moldova_U21,_13_October_2023).jpg"
   ],
   "review": {
-    "status": "checked",
+    "status": "approved",
     "flags": [
       "no_club_stats",
       "record_claim",
@@ -107,8 +107,10 @@
       },
       {
         "type": "fact",
-        "text": "Dovin won the 2020–21 Svenska Cupen with Hammarby IF.",
-        "quote": "On 30 May 2021, Dovin won the 2020–21 Svenska Cupen, the main domestic cup, with Hammarby through a 5–4 win on penalties (0–0 after full-time) against BK Häcken in the final."
+        "text": "Dovin won the 2020–21 Svenska Cupen with Hammarby.",
+        "quote": "On 30 May 2021, Dovin won the 2020–21 Svenska Cupen, the main domestic cup, with Hammarby through a 5–4 win on penalties (0–0 after full-time) against BK Häcken in the final.",
+        "fixed_from": "Dovin won the 2020–21 Svenska Cupen with Hammarby IF.",
+        "fix_reason": "spot check (task 830): quote says Hammarby, not Hammarby IF"
       },
       {
         "type": "fact",
@@ -133,8 +135,10 @@
       },
       {
         "type": "event",
-        "text": "Dovin made his senior debut in Allsvenskan for Hammarby against Örebro SK.",
-        "quote": "On 6 December 2020, Dovin made his senior debut in Allsvenskan, in a 1–2 away loss against Örebro SK, the last fixture of the season."
+        "text": "Dovin made his senior debut in Allsvenskan, in a 1–2 away loss against Örebro SK.",
+        "quote": "On 6 December 2020, Dovin made his senior debut in Allsvenskan, in a 1–2 away loss against Örebro SK, the last fixture of the season.",
+        "fixed_from": "Dovin made his senior debut in Allsvenskan for Hammarby against Örebro SK.",
+        "fix_reason": "spot check (task 830): quote does not name the club; teams list is undated"
       },
       {
         "type": "event",
@@ -154,7 +158,8 @@
         "quote": "In March 2025, Dovin suffered an anterior cruciate ligament injury in an EFL Championship game against Sheffield United."
       }
     ],
-    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check",
+    "approved_by": "Opus spot check, task 830"
   },
   "team": "Coventry City",
   "squad_number": 1

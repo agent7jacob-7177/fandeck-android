@@ -2,7 +2,7 @@
   "id": "Q111586862",
   "name": "Hugo Larsson",
   "sport": "soccer",
-  "reviewed": false,
+  "reviewed": true,
   "description": "Swedish association football player",
   "birth_date": "2004-06-27",
   "birth_place": "Svarte",
@@ -37,7 +37,7 @@
   "awards": [],
   "facts": [
     {
-      "text": "Larsson signed with Eintracht Frankfurt on 29 May 2023 for a record fee for a Swedish club.",
+      "text": "On 29 May 2023, Larsson signed for Eintracht Frankfurt for a record fee received by a Swedish club at the time.",
       "source_url": "https://en.wikipedia.org/wiki/Hugo_Larsson_(footballer)"
     },
     {
@@ -67,7 +67,7 @@
     {
       "date": "2026-12-06",
       "kind": "milestone",
-      "text": "Larsson scored his first goal for Fulham in a draw with Everton.",
+      "text": "Larsson scored his first goal for the club in a 2–2 away draw with Everton.",
       "source_url": "https://en.wikipedia.org/wiki/Hugo_Larsson_(footballer)"
     }
   ],
@@ -81,7 +81,7 @@
     "https://commons.wikimedia.org/wiki/File:Hugo_Larsson_(2023).jpg"
   ],
   "review": {
-    "status": "checked",
+    "status": "approved",
     "flags": [
       "no_club_stats",
       "fewer_than_3_facts",
@@ -98,8 +98,10 @@
       },
       {
         "type": "fact",
-        "text": "Larsson signed with Eintracht Frankfurt on 29 May 2023 for a record fee for a Swedish club.",
-        "quote": "On 29 May 2023, Larsson signed for Bundesliga club Eintracht Frankfurt on a five-year contract for an undisclosed fee, a record fee received for a Swedish club."
+        "text": "On 29 May 2023, Larsson signed for Eintracht Frankfurt for a record fee received by a Swedish club at the time.",
+        "quote": "On 29 May 2023, Larsson signed for Bundesliga club Eintracht Frankfurt on a five-year contract for an undisclosed fee, a record fee received for a Swedish club.",
+        "fixed_from": "Larsson signed with Eintracht Frankfurt on 29 May 2023 for a record fee for a Swedish club.",
+        "fix_reason": "spot check (task 830): quote: a record fee received for a Swedish club"
       },
       {
         "type": "fact",
@@ -135,11 +137,14 @@
       },
       {
         "type": "event",
-        "text": "Larsson scored his first goal for Fulham in a draw with Everton.",
-        "quote": "On 6 December 2026, he scored his first goal for the club in a 2–2 away draw with Everton."
+        "text": "Larsson scored his first goal for the club in a 2–2 away draw with Everton.",
+        "quote": "On 6 December 2026, he scored his first goal for the club in a 2–2 away draw with Everton.",
+        "fixed_from": "Larsson scored his first goal for Fulham in a draw with Everton.",
+        "fix_reason": "spot check (task 830): quote says 'the club'; teams list has no Fulham"
       }
     ],
-    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check",
+    "approved_by": "Opus spot check, task 830"
   },
   "team": "Fulham",
   "squad_number": 15

@@ -2,7 +2,7 @@
   "id": "Q313089",
   "name": "Jack Butland",
   "sport": "soccer",
-  "reviewed": false,
+  "reviewed": true,
   "description": "English association football player",
   "birth_date": "1993-03-10",
   "birth_place": "Bristol",
@@ -288,13 +288,13 @@
     {
       "date": "2011-09-10",
       "kind": "debut",
-      "text": "Butland made his Football League debut for Cheltenham Town against Macclesfield Town.",
+      "text": "Butland made his Football League debut at home to Macclesfield Town.",
       "source_url": "https://en.wikipedia.org/wiki/Jack_Butland"
     },
     {
       "date": "2014-01-01",
       "kind": "debut",
-      "text": "Butland made his Premier League debut for Stoke City against Everton.",
+      "text": "Butland made his Premier League debut for the Potters, replacing the injured Thomas Sørensen at half time against Everton.",
       "source_url": "https://en.wikipedia.org/wiki/Jack_Butland"
     },
     {
@@ -313,7 +313,7 @@
     "https://commons.wikimedia.org/wiki/File:Butland_2018.jpg"
   ],
   "review": {
-    "status": "checked",
+    "status": "approved",
     "flags": [
       "record_claim",
       "no_national_spell"
@@ -349,8 +349,10 @@
       },
       {
         "type": "event",
-        "text": "Butland made his Football League debut for Cheltenham Town against Macclesfield Town.",
-        "quote": "He went straight into the starting eleven to make his Football League debut at home to Macclesfield Town on 10 September 2011"
+        "text": "Butland made his Football League debut at home to Macclesfield Town.",
+        "quote": "He went straight into the starting eleven to make his Football League debut at home to Macclesfield Town on 10 September 2011",
+        "fixed_from": "Butland made his Football League debut for Cheltenham Town against Macclesfield Town.",
+        "fix_reason": "spot check (task 830): quote does not name the club; teams list has two clubs in 2011"
       },
       {
         "type": "event",
@@ -360,8 +362,10 @@
       },
       {
         "type": "event",
-        "text": "Butland made his Premier League debut for Stoke City against Everton.",
-        "quote": "On 1 January 2014, Butland made his Premier League debut for the Potters, replacing injured keeper Thomas Sørensen at half time against Everton"
+        "text": "Butland made his Premier League debut for the Potters, replacing the injured Thomas Sørensen at half time against Everton.",
+        "quote": "On 1 January 2014, Butland made his Premier League debut for the Potters, replacing injured keeper Thomas Sørensen at half time against Everton",
+        "fixed_from": "Butland made his Premier League debut for Stoke City against Everton.",
+        "fix_reason": "spot check (task 830): quote says the Potters; teams list has three clubs in 2014"
       },
       {
         "type": "event",
@@ -375,7 +379,8 @@
         "rejected": true
       }
     ],
-    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check",
+    "approved_by": "Opus spot check, task 830"
   },
   "team": "Hull City",
   "squad_number": 1

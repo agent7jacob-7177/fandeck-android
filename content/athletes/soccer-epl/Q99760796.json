@@ -2,7 +2,7 @@
   "id": "Q99760796",
   "name": "Cole Palmer",
   "sport": "soccer",
-  "reviewed": false,
+  "reviewed": true,
   "description": "English footballer (born 2002)",
   "birth_date": "2002-05-06",
   "birth_place": "Wythenshawe",
@@ -114,10 +114,6 @@
     {
       "text": "Palmer won the UEFA European Under-21 Championship with England in 2023.",
       "source_url": "https://en.wikipedia.org/wiki/Cole_Palmer"
-    },
-    {
-      "text": "Palmer holds the Premier League record for the most penalties scored without a miss.",
-      "source_url": "https://en.wikipedia.org/wiki/Cole_Palmer"
     }
   ],
   "events": [
@@ -138,7 +134,7 @@
     "https://commons.wikimedia.org/wiki/File:Cole_Palmer_2025_FIFA_Club_World_Cup_Final.jpg"
   ],
   "review": {
-    "status": "checked",
+    "status": "approved",
     "flags": [
       "fewer_than_3_facts",
       "record_claim",
@@ -172,7 +168,9 @@
       {
         "type": "fact",
         "text": "Palmer holds the Premier League record for the most penalties scored without a miss.",
-        "quote": "With twelve penalties scored out of twelve penalties taken, Palmer's goals in this match earned him the outright Premier League record for the most penalties scored without a single miss"
+        "quote": "With twelve penalties scored out of twelve penalties taken, Palmer's goals in this match earned him the outright Premier League record for the most penalties scored without a single miss",
+        "rejected": true,
+        "reason": "spot check (task 830): present-tense record with no date"
       },
       {
         "type": "event",
@@ -204,7 +202,8 @@
         "rejected": true
       }
     ],
-    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check",
+    "approved_by": "Opus spot check, task 830"
   },
   "team": "Chelsea",
   "squad_number": 10

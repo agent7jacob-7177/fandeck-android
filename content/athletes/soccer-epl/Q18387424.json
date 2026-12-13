@@ -2,7 +2,7 @@
   "id": "Q18387424",
   "name": "Christian Walton",
   "sport": "soccer",
-  "reviewed": false,
+  "reviewed": true,
   "description": "English association football player (born 1995)",
   "birth_date": "1995-11-09",
   "birth_place": "Truro",
@@ -96,15 +96,11 @@
   "awards": [],
   "facts": [
     {
-      "text": "Walton spent nine years at Brighton & Hove Albion before signing permanently for Ipswich Town in January 2022.",
+      "text": "In January 2022, Walton ended his nine-year spell at Brighton to sign permanently for Ipswich Town.",
       "source_url": "https://en.wikipedia.org/wiki/Christian_Walton"
     },
     {
       "text": "Walton represented England at under-19, under-20, and under-21 levels.",
-      "source_url": "https://en.wikipedia.org/wiki/Christian_Walton"
-    },
-    {
-      "text": "Walton set a club record for the length of time without conceding a goal at Ipswich Town, surpassing the previous record of 547 minutes.",
       "source_url": "https://en.wikipedia.org/wiki/Christian_Walton"
     }
   ],
@@ -132,12 +128,6 @@
       "kind": "other",
       "text": "Walton joined Ipswich Town on a season-long loan.",
       "source_url": "https://en.wikipedia.org/wiki/Christian_Walton"
-    },
-    {
-      "date": "2022-01-19",
-      "kind": "other",
-      "text": "Walton's loan at Ipswich Town was made permanent.",
-      "source_url": "https://en.wikipedia.org/wiki/Christian_Walton"
     }
   ],
   "links": {
@@ -149,7 +139,7 @@
     "https://commons.wikimedia.org/wiki/File:Christian_Walton_121223.jpg"
   ],
   "review": {
-    "status": "checked",
+    "status": "approved",
     "flags": [
       "record_claim",
       "club_not_in_teams",
@@ -165,8 +155,10 @@
       },
       {
         "type": "fact",
-        "text": "Walton spent nine years at Brighton & Hove Albion before signing permanently for Ipswich Town in January 2022.",
-        "quote": "In January 2022, Walton ended his nine-year spell at Brighton to sign permanently for Ipswich Town."
+        "text": "In January 2022, Walton ended his nine-year spell at Brighton to sign permanently for Ipswich Town.",
+        "quote": "In January 2022, Walton ended his nine-year spell at Brighton to sign permanently for Ipswich Town.",
+        "fixed_from": "Walton spent nine years at Brighton & Hove Albion before signing permanently for Ipswich Town in January 2022.",
+        "fix_reason": "spot check (task 830): quote says Brighton"
       },
       {
         "type": "fact",
@@ -183,7 +175,9 @@
       {
         "type": "fact",
         "text": "Walton set a club record for the length of time without conceding a goal at Ipswich Town, surpassing the previous record of 547 minutes.",
-        "quote": "He made 38 appearances during his first season at Ipswich, keeping 15 clean sheets, including setting a new club record for the length of time without the team conceding a goal, surpassing the previous record of 547 minutes."
+        "quote": "He made 38 appearances during his first season at Ipswich, keeping 15 clean sheets, including setting a new club record for the length of time without the team conceding a goal, surpassing the previous record of 547 minutes.",
+        "rejected": true,
+        "reason": "spot check (task 830): record or ranking with no date in the quote"
       },
       {
         "type": "event",
@@ -208,10 +202,13 @@
       {
         "type": "event",
         "text": "Walton's loan at Ipswich Town was made permanent.",
-        "quote": "On 19 January 2022, having established himself as the club's first choice keeper, Walton's loan was made permanent with him signing a 2+1⁄2-year contract."
+        "quote": "On 19 January 2022, having established himself as the club's first choice keeper, Walton's loan was made permanent with him signing a 2+1⁄2-year contract.",
+        "rejected": true,
+        "reason": "spot check (task 830): repeats the January 2022 permanent move (fact kept, it names the club)"
       }
     ],
-    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check",
+    "approved_by": "Opus spot check, task 830"
   },
   "team": "Ipswich Town",
   "squad_number": 28

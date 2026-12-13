@@ -2,7 +2,7 @@
   "id": "Q49561427",
   "name": "Bryan Mbeumo",
   "sport": "soccer",
-  "reviewed": false,
+  "reviewed": true,
   "description": "Cameroonian-French footballer (born 1999)",
   "birth_date": "1999-08-07",
   "birth_place": "Avallon",
@@ -127,12 +127,6 @@
       "source_url": "https://en.wikipedia.org/wiki/Bryan_Mbeumo"
     },
     {
-      "date": "2021",
-      "kind": "milestone",
-      "text": "Brentford gained promotion to the Premier League by winning the 2021 Championship play-off final.",
-      "source_url": "https://en.wikipedia.org/wiki/Bryan_Mbeumo"
-    },
-    {
       "date": "2022-01-08",
       "kind": "milestone",
       "text": "Mbeumo scored his first career hat-trick in a 4–1 FA Cup win over Port Vale.",
@@ -150,7 +144,7 @@
     "https://commons.wikimedia.org/wiki/File:Bryan_Mbeumo_00-02-31.18.png"
   ],
   "review": {
-    "status": "checked",
+    "status": "approved",
     "flags": [
       "fewer_than_3_facts",
       "record_claim",
@@ -188,7 +182,9 @@
       {
         "type": "event",
         "text": "Brentford gained promotion to the Premier League by winning the 2021 Championship play-off final.",
-        "quote": "Brentford qualified for the Premier League by winning the 2021 Championship play-off final, in which they defeated Swansea City 2–0."
+        "quote": "Brentford qualified for the Premier League by winning the 2021 Championship play-off final, in which they defeated Swansea City 2–0.",
+        "rejected": true,
+        "reason": "spot check (task 830): about the club's promotion, not the player"
       },
       {
         "type": "event",
@@ -208,7 +204,8 @@
         "rejected": true
       }
     ],
-    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check",
+    "approved_by": "Opus spot check, task 830"
   },
   "team": "Manchester United",
   "squad_number": 19

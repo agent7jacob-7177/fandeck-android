@@ -2,7 +2,7 @@
   "id": "Q56249966",
   "name": "Illan Meslier",
   "sport": "soccer",
-  "reviewed": false,
+  "reviewed": true,
   "description": "French footballer (2000)",
   "birth_date": "2000-03-02",
   "birth_place": "Lorient",
@@ -69,7 +69,7 @@
       "source_url": "https://en.wikipedia.org/wiki/Illan_Meslier"
     },
     {
-      "text": "Meslier became the first goalkeeper under the age of 21 to record 11 clean sheets in a single Premier League season.",
+      "text": "On 23 February 2021, Meslier became the first goalkeeper under the age of 21 to record 11 clean sheets in a single Premier League season.",
       "source_url": "https://en.wikipedia.org/wiki/Illan_Meslier"
     },
     {
@@ -85,9 +85,9 @@
       "source_url": "https://en.wikipedia.org/wiki/Illan_Meslier"
     },
     {
-      "date": "2020-01-06",
-      "kind": "debut",
-      "text": "Meslier made his FA Cup debut for Leeds United against Arsenal.",
+      "date": "2020-01-04",
+      "kind": "other",
+      "text": "Marcelo Bielsa announced that Meslier would make his debut in Leeds' FA Cup tie against Arsenal.",
       "source_url": "https://en.wikipedia.org/wiki/Illan_Meslier"
     },
     {
@@ -114,7 +114,7 @@
     "https://commons.wikimedia.org/wiki/File:Illan_Meslier_April_2019.jpg"
   ],
   "review": {
-    "status": "checked",
+    "status": "approved",
     "flags": [
       "record_claim",
       "club_not_in_teams",
@@ -135,8 +135,10 @@
       },
       {
         "type": "fact",
-        "text": "Meslier became the first goalkeeper under the age of 21 to record 11 clean sheets in a single Premier League season.",
-        "quote": "On 23 February 2021, Meslier became the first goalkeeper under the age of 21 to record 11 clean sheets in a single Premier League season"
+        "text": "On 23 February 2021, Meslier became the first goalkeeper under the age of 21 to record 11 clean sheets in a single Premier League season.",
+        "quote": "On 23 February 2021, Meslier became the first goalkeeper under the age of 21 to record 11 clean sheets in a single Premier League season",
+        "fixed_from": "Meslier became the first goalkeeper under the age of 21 to record 11 clean sheets in a single Premier League season.",
+        "fix_reason": "spot check (task 830): dated from the quote"
       },
       {
         "type": "fact",
@@ -150,8 +152,10 @@
       },
       {
         "type": "event",
-        "text": "Meslier made his FA Cup debut for Leeds United against Arsenal.",
-        "quote": "On 4 January 2020, then head coach Marcelo Bielsa announced that Meslier would make his debut on 6 January in Leeds' FA Cup tie against Premier League side Arsenal."
+        "text": "Marcelo Bielsa announced that Meslier would make his debut in Leeds' FA Cup tie against Arsenal.",
+        "quote": "On 4 January 2020, then head coach Marcelo Bielsa announced that Meslier would make his debut on 6 January in Leeds' FA Cup tie against Premier League side Arsenal.",
+        "fixed_from": "Meslier made his FA Cup debut for Leeds United against Arsenal.",
+        "fix_reason": "spot check (task 830): quote is the announcement on 4 January 2020, not the match"
       },
       {
         "type": "event",
@@ -171,7 +175,8 @@
         "reason": "check: same quote as a kept fact"
       }
     ],
-    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check",
+    "approved_by": "Opus spot check, task 830"
   },
   "team": "Arsenal",
   "squad_number": 30
