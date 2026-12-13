@@ -4,7 +4,8 @@
 # app crashed or is not running afterwards. Run on a Mac after the xcodebuild simulator build.
 #
 # usage: scripts/ios-screenshots.sh [app] [out-dir]
-#   IOS_SIMULATOR  device name (default: iPhone 18 Pro, else the first available iPhone)
+#   IOS_SIMULATOR  simulator device type (default: iPhone 18 Pro; e.g. iPhone 18 Pro Max,
+#                  iPad Pro 13-inch (M5)); a throwaway simulator of that type is created and deleted
 #   SCREEN_WAIT    seconds to let each screen load (default 10)
 set -euo pipefail
 
@@ -14,29 +15,24 @@ BUNDLE_ID="com.code7.fandeck"
 WAIT="${SCREEN_WAIT:-10}"
 mkdir -p "$OUT"
 
-device_udid() {
-  xcrun simctl list devices available -j | python3 -c '
-import json, sys
-name = sys.argv[1]
-devices = [d for runtime in json.load(sys.stdin)["devices"].values() for d in runtime]
-iphones = [d for d in devices if d["name"].startswith("iPhone")]
-match = [d for d in iphones if d["name"] == name] or iphones
-print(match[0]["udid"] if match else "")
-' "${IOS_SIMULATOR:-iPhone 18 Pro}"
+# Its own simulator of the device type IOS_SIMULATOR (default iPhone 18 Pro), created for this run and
+# deleted on exit, so parallel jobs on one Mac never share a device (tasks 1002/1005; same as WotW).
+SIM_TYPE="${IOS_SIMULATOR:-iPhone 18 Pro}"
+UDID="$(xcrun simctl create "fandeck-shots-$$" "$SIM_TYPE")" || { echo "FAIL: cannot create a '$SIM_TYPE' simulator"; exit 1; }
+cleanup() {
+  local rc=$?
+  xcrun simctl shutdown "$UDID" >/dev/null 2>&1 || true
+  xcrun simctl delete "$UDID" >/dev/null 2>&1 || true
+  return "$rc"
 }
-
-UDID="$(device_udid)"
-[ -n "$UDID" ] || { echo "FAIL: no iPhone simulator available"; exit 1; }
-echo "Simulator: $UDID"
-# A fresh boot: an app launched while another is in front gets a "◀ <other app>" status bar link.
-xcrun simctl shutdown "$UDID" 2>/dev/null || true
+trap cleanup EXIT
+echo "Simulator: $SIM_TYPE ($UDID)"
 xcrun simctl boot "$UDID"
 xcrun simctl bootstatus "$UDID" -b >/dev/null
 # Skip the keyboard's one-time swipe-typing tip, which would cover the search screens.
 xcrun simctl spawn "$UDID" defaults write com.apple.keyboard.preferences DidShowContinuousPathIntroduction -bool true
 xcrun simctl status_bar "$UDID" override --time "9:41" --batteryState charged --batteryLevel 100 \
   --cellularBars 4 --wifiBars 3 || true
-xcrun simctl uninstall "$UDID" "$BUNDLE_ID" 2>/dev/null || true
 xcrun simctl install "$UDID" "$APP"
 
 # A bundled athlete (app/src/main/assets/content/soccer/pack.json) for the lifted card.
