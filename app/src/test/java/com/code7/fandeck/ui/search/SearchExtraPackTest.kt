@@ -3,6 +3,7 @@ package com.code7.fandeck.ui.search
 import com.code7.fandeck.data.model.ContentIndex
 import com.code7.fandeck.ui.RepositoryHarness
 import com.code7.fandeck.ui.until
+import com.code7.fandeck.ui.withClearedViewModel
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.flow.MutableStateFlow
@@ -33,8 +34,8 @@ class SearchExtraPackTest {
 
     @After
     fun tearDown() {
-        Dispatchers.resetMain()
         harness.close()
+        Dispatchers.resetMain()
     }
 
     private fun fixture(path: String) = checkNotNull(javaClass.getResource("/fixtures/$path")).readText()
@@ -46,10 +47,13 @@ class SearchExtraPackTest {
             val ref = json.decodeFromString<ContentIndex>(fixture("wc2026/index.json")).extraPacks.single()
             assertTrue(harness.content.installExtraPack(ref, fixture("soccer/wc2026.json")))
             harness.down = true
-            val vm = SearchViewModel(harness.repository, MutableStateFlow(true), harness.content)
-            vm.onTermChange(term)
-            until { vm.state.value.status is SearchUiState.Status.Results }
-            status = vm.state.value.status
+            withClearedViewModel(
+                { SearchViewModel(harness.repository, MutableStateFlow(true), harness.content) },
+            ) { vm ->
+                vm.onTermChange(term)
+                until { vm.state.value.status is SearchUiState.Status.Results }
+                status = vm.state.value.status
+            }
         }
         return status as SearchUiState.Status.Results
     }

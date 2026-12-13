@@ -11,6 +11,7 @@ import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.test.StandardTestDispatcher
+import kotlinx.coroutines.test.resetMain
 import kotlinx.coroutines.test.runTest
 import kotlinx.coroutines.test.setMain
 import org.junit.After
@@ -33,20 +34,24 @@ class InterestRepositoryTest {
 
     @Before
     fun setup() {
-        Dispatchers.setMain(StandardTestDispatcher())
+        val dispatcher = StandardTestDispatcher()
+        Dispatchers.setMain(dispatcher)
         val context = ApplicationProvider.getApplicationContext<Context>()
+        // Room on the test scheduler, not its own thread pool.
         db =
             Room
                 .inMemoryDatabaseBuilder(context, FanDeckDatabase::class.java)
                 .allowMainThreadQueries()
+                .setQueryCoroutineContext(dispatcher)
                 .build()
         dao = db.interestDao()
-        repo = InterestRepository(dao, { counter++ }, StandardTestDispatcher())
+        repo = InterestRepository(dao, { counter++ }, dispatcher)
     }
 
     @After
     fun teardown() {
         db.close()
+        Dispatchers.resetMain()
     }
 
     private fun athlete(

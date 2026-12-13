@@ -9,6 +9,7 @@ import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.test.StandardTestDispatcher
+import kotlinx.coroutines.test.resetMain
 import kotlinx.coroutines.test.runTest
 import kotlinx.coroutines.test.setMain
 import kotlinx.io.files.Path
@@ -55,6 +56,7 @@ class ContentUpdaterTest {
     @After
     fun tearDown() {
         temporaryFolder.delete()
+        Dispatchers.resetMain()
     }
 
     /** Fake ContentSource backed by a Map<String, String>. */

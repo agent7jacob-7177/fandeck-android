@@ -17,6 +17,10 @@ import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performSemanticsAction
 import androidx.compose.ui.unit.dp
+import androidx.lifecycle.ViewModelProvider
+import androidx.lifecycle.ViewModelStore
+import androidx.lifecycle.viewmodel.initializer
+import androidx.lifecycle.viewmodel.viewModelFactory
 import androidx.room.Room
 import androidx.test.core.app.ApplicationProvider
 import coil3.annotation.ExperimentalCoilApi
@@ -71,25 +75,36 @@ class CardOverlayTest {
     private lateinit var table: TableViewModel
     private lateinit var overlay: CardOverlayViewModel
 
+    // Owns the ViewModels, so tearDown can cancel their database collectors before the database closes.
+    private val viewModels = ViewModelStore()
+
     @Before
     fun setUp() {
         runBlocking { harness.content.load() }
-        table =
-            TableViewModel(
-                harness.content,
-                user,
-                interests,
-                Dealer(JavaRandom(1)),
-                MutableStateFlow(true),
-                random = JavaRandom(2),
-            )
-        overlay =
-            CardOverlayViewModel(
-                loadAthlete = { id -> harness.repository.athlete(id).getOrNull() },
-                sport = harness.content::sport,
-                user = user,
-                interests = interests,
-            )
+        val factory =
+            viewModelFactory {
+                initializer {
+                    TableViewModel(
+                        harness.content,
+                        user,
+                        interests,
+                        Dealer(JavaRandom(1)),
+                        MutableStateFlow(true),
+                        random = JavaRandom(2),
+                    )
+                }
+                initializer {
+                    CardOverlayViewModel(
+                        loadAthlete = { id -> harness.repository.athlete(id).getOrNull() },
+                        sport = harness.content::sport,
+                        user = user,
+                        interests = interests,
+                    )
+                }
+            }
+        val provider = ViewModelProvider.create(viewModels, factory)
+        table = provider[TableViewModel::class]
+        overlay = provider[CardOverlayViewModel::class]
         val image = Bitmap.createBitmap(20, 30, Bitmap.Config.ARGB_8888).asImage()
         composeTestRule.setContent {
             CompositionLocalProvider(
@@ -105,6 +120,7 @@ class CardOverlayTest {
 
     @After
     fun tearDown() {
+        viewModels.clear()
         db.close()
         harness.close()
     }
