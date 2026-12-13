@@ -534,7 +534,7 @@ def page(athletes_dir: str, report: Path, log_path: Path, out: Path, count: int)
     }
     chosen = choose_cards(athletes, entries, records, count)
     out.write_text(render_page(chosen, athletes, entries, records, totals, BASE / "content" / ".cache" / "review_thumbs",
-                               "World Cup 2026 pack: spot-check sample"), encoding="utf-8")
+                               f"{rep.get('title') or 'World Cup 2026'} pack: spot-check sample"), encoding="utf-8")
     print(f"wrote {out}: {', '.join(athletes[q]['name'] + ' (' + entries[q]['team'] + ')' for q in chosen)}")
     return chosen
 
