@@ -92,7 +92,7 @@
         "text": "He became the second-youngest player to debut for Málaga CF, behind Fabrice Olinga.",
         "quote": "Aged 16 years, seven months and 18 days, he became the second-youngest player to debut for the club, behind only Fabrice Olinga.",
         "rejected": true,
-        "reason": "spot check (task 536): record with no date in the quote; quote says 'the club' and the teams list is empty"
+        "reason": "spot check (task 830): record with no date in the quote; quote says 'the club' and the teams list is empty"
       },
       {
         "type": "fact",
@@ -104,14 +104,14 @@
         "text": "In May 2023, Ochoa scored his first international goal with the under-16 team, against Ukraine.",
         "quote": "In May 2023, he scored his first international goal with the under-16 team, in a match against Ukraine.",
         "fixed_from": "He scored his first international goal for the Republic of Ireland under-16 team against Ukraine in May 2023.",
-        "fix_reason": "spot check (task 536): quote does not name the Republic of Ireland"
+        "fix_reason": "spot check (task 830): quote does not name the Republic of Ireland"
       },
       {
         "type": "event",
         "text": "Ochoa made his senior debut with the reserves as a second-half substitute.",
         "quote": "He made his senior debut with the reserves on 22 October 2023, coming on as a second-half substitute",
         "fixed_from": "Ochoa made his senior debut with Atlético Malagueño as a second-half substitute.",
-        "fix_reason": "spot check (task 536): quote says 'the reserves', not Atlético Malagueño"
+        "fix_reason": "spot check (task 830): quote says 'the reserves', not Atlético Malagueño"
       },
       {
         "type": "event",
@@ -123,7 +123,7 @@
         "text": "Málaga secured promotion to Segunda División after a draw against Gimnàstic de Tarragona.",
         "quote": "The club secured promotion on 22 June 2024, after a 2–2 draw against Gimnàstic de Tarragona in the second leg of the promotion play-off final.",
         "rejected": true,
-        "reason": "spot check (task 536): about the club's promotion, not the player"
+        "reason": "spot check (task 830): about the club's promotion, not the player"
       },
       {
         "type": "event",
@@ -135,7 +135,7 @@
         "text": "Ochoa made his under-21 debut in a 1–0 win against Kazakhstan in European Under-21 Championship qualification.",
         "quote": "He made his debut at that level on 31 March 2026, starting in a 1–0 win against Kazakhstan in UEFA European Under-21 Championship qualification.",
         "fixed_from": "Ochoa made his debut for the Republic of Ireland under-21 team against Kazakhstan.",
-        "fix_reason": "spot check (task 536): quote says 'at that level', not the Republic of Ireland"
+        "fix_reason": "spot check (task 830): quote says 'at that level', not the Republic of Ireland"
       }
     ],
     "checked_by": "machine check (check_extra.py) after quote match + local-model support check",

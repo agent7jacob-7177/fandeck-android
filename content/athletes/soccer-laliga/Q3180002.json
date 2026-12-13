@@ -247,7 +247,7 @@
         "text": "He is the first club player to win the Premier League Goal of the Month award since the accolade's creation in 2016.",
         "quote": "This also represented the first occasion a club player had won the accolade since its creation in 2016",
         "rejected": true,
-        "reason": "spot check (task 536): present-tense 'first' claim with no date; quote does not name the award"
+        "reason": "spot check (task 830): present-tense 'first' claim with no date; quote does not name the award"
       },
       {
         "type": "fact",
@@ -276,14 +276,14 @@
         "text": "Jonny was awarded the Premier League Goal of the Month.",
         "quote": "On 31 March 2023, Jonny was awarded with the Premier League Goal of the Month",
         "fixed_from": "Jonny was awarded the Premier League Goal of the Month for March 2023.",
-        "fix_reason": "spot check (task 536): an award, not a record; quote does not say which month it was for"
+        "fix_reason": "spot check (task 830): an award, not a record; quote does not say which month it was for"
       },
       {
         "type": "event",
         "text": "Jonny's contract was cancelled by mutual consent.",
         "quote": "on 26 January 2024 his contract was cancelled by mutual consent",
         "fixed_from": "Jonny's contract with Wolverhampton Wanderers was cancelled by mutual consent.",
-        "fix_reason": "spot check (task 536): quote does not name the club; teams list has Wolves and PAOK in 2024"
+        "fix_reason": "spot check (task 830): quote does not name the club; teams list has Wolves and PAOK in 2024"
       }
     ],
     "checked_by": "machine check (check_extra.py) after quote match + local-model support check",

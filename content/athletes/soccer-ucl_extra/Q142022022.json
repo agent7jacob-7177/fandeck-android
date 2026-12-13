@@ -75,21 +75,21 @@
         "text": "Papaccioli holds both Italian and Brazilian nationality.",
         "quote": "Papaccioli was born in Taubaté, Brazil, and holds Italian and Brazilian nationality.",
         "rejected": true,
-        "reason": "spot check (task 536): nationality is private life"
+        "reason": "spot check (task 830): nationality is private life"
       },
       {
         "type": "fact",
         "text": "Papaccioli scored Como's ninth goal in a 9–1 win, becoming the youngest scorer in Como's Champions League history.",
         "quote": "He scored Como's ninth goal in a 9–1 win, becoming the youngest scorer in the club's Champions League history.",
         "fixed_from": "He became the youngest scorer in Como's Champions League history by scoring their ninth goal in a 9–1 win against Lens.",
-        "fix_reason": "spot check (task 536): quote does not name Lens"
+        "fix_reason": "spot check (task 830): quote does not name Lens"
       },
       {
         "type": "event",
         "text": "Joined Como's academy.",
         "quote": "before joining Como's academy in 2022.",
         "rejected": true,
-        "reason": "spot check (task 536): repeats the academy fact, and has no subject"
+        "reason": "spot check (task 830): repeats the academy fact, and has no subject"
       },
       {
         "type": "event",
@@ -108,14 +108,14 @@
         "text": "Papaccioli was first called up to Como's matchday squad for a Coppa Italia match against Sassuolo.",
         "quote": "Papaccioli was first called up to Como's matchday squad for a Coppa Italia match against Sassuolo in September 2025",
         "fixed_from": "Called up to Como's matchday squad for a Coppa Italia match against Sassuolo.",
-        "fix_reason": "spot check (task 536): event had no subject"
+        "fix_reason": "spot check (task 830): event had no subject"
       },
       {
         "type": "event",
         "text": "Papaccioli made his senior debut as a substitute in a UEFA Champions League match against Lens.",
         "quote": "On 4 November 2026, Papaccioli made his senior debut as a substitute in a UEFA Champions League match against Lens.",
         "fixed_from": "Made his senior debut as a substitute in a UEFA Champions League match against Lens.",
-        "fix_reason": "spot check (task 536): event had no subject"
+        "fix_reason": "spot check (task 830): event had no subject"
       }
     ],
     "drafted_by": "qwen3.6-35b-a3b on agent007",

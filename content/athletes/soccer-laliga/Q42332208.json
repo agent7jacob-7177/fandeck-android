@@ -104,14 +104,14 @@
         "text": "Duro's loan to Real Madrid was not made permanent because Real Madrid refused permission to loan him for a second season and did not make the €4 million payment.",
         "quote": "Real were refused permission to loan him for a second season and did not make the €4 million payment to make the deal permanent.",
         "rejected": true,
-        "reason": "spot check (task 536): misreads the quote (Real were refused permission) and needs context to read on its own"
+        "reason": "spot check (task 830): misreads the quote (Real were refused permission) and needs context to read on its own"
       },
       {
         "type": "fact",
         "text": "In the 2023–24 season, Duro was his club's top scorer and set a new personal best of 13 La Liga goals.",
         "quote": "In the 2023–24 season, he became the top scorer for his club, as he also set a new personal best in La Liga by scoring 13 goals.",
         "fixed_from": "In the 2023–24 season, Duro became the top scorer for Valencia and set a new personal best in La Liga by scoring 13 goals.",
-        "fix_reason": "spot check (task 536): quote says 'his club'; teams list cannot name it"
+        "fix_reason": "spot check (task 830): quote says 'his club'; teams list cannot name it"
       },
       {
         "type": "event",
@@ -128,7 +128,7 @@
         "text": "Duro scored his first goal in the division, coming off the bench to equalise in a 3–1 home loss to Villarreal CF.",
         "quote": "Duro scored his first goal in the division on 8 July 2020, coming off the bench to equalise in a 3–1 home loss to Villarreal CF.",
         "fixed_from": "Duro scored his first goal in La Liga, coming off the bench to equalise in a match against Villarreal CF.",
-        "fix_reason": "spot check (task 536): quote says 'the division', not La Liga"
+        "fix_reason": "spot check (task 830): quote says 'the division', not La Liga"
       },
       {
         "type": "event",
@@ -140,7 +140,7 @@
         "text": "Duro's loan was made permanent on a four-year deal for a fee of €4 million.",
         "quote": "In May 2022, Duro's loan was made permanent on a four-year deal for a fee of €4 million.",
         "fixed_from": "Duro's loan to Valencia was made permanent on a four-year deal for a fee of €4 million.",
-        "fix_reason": "spot check (task 536): quote does not name Valencia; teams list cannot name it"
+        "fix_reason": "spot check (task 830): quote does not name Valencia; teams list cannot name it"
       }
     ],
     "checked_by": "machine check (check_extra.py) after quote match + local-model support check",

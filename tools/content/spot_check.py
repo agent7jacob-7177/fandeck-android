@@ -49,6 +49,7 @@ from check_extra import RECORD, NOT_RECORD, _number_words_ok, _plain  # noqa: E4
 BASE = Path(__file__).resolve().parents[2]
 ATHLETES_DIR = BASE / "content" / "athletes"
 APPROVED_BY = os.environ.get("FANDECK_APPROVED_BY", "Opus spot check, task 536")
+REASON_TAG = "spot check (task " + APPROVED_BY.rsplit("task ", 1)[-1] + ")"
 EVENT_KINDS = {"debut", "milestone", "record", "injury", "retirement", "other"}
 MONTHS = ["january", "february", "march", "april", "may", "june", "july", "august", "september",
           "october", "november", "december"]
@@ -213,7 +214,7 @@ def apply_card(ath: dict, decision: dict) -> dict:
                 reason = d.get("reason") or "unsupported"
                 if ev is not None:
                     ev["rejected"] = True
-                    ev["reason"] = f"spot check (task 536): {reason}"
+                    ev["reason"] = f"{REASON_TAG}: {reason}"
                 log["dropped"].append({"type": kind, "text": item["text"], "cat": d.get("cat", "other"), "reason": reason})
                 continue
             if action == "fix":
@@ -231,7 +232,7 @@ def apply_card(ath: dict, decision: dict) -> dict:
                 if ev is not None:
                     ev.setdefault("fixed_from", item["text"])
                     ev["text"] = new["text"]
-                    ev["fix_reason"] = f"spot check (task 536): {d.get('reason', '')}".rstrip(": ")
+                    ev["fix_reason"] = f"{REASON_TAG}: {d.get('reason', '')}".rstrip(": ")
                 changed = {k: [item.get(k), new.get(k)] for k in ("text", "date", "kind") if item.get(k) != new.get(k)}
                 log["fixed"].append({"type": kind, "text": new["text"], "changed": changed, "cat": d.get("cat", "other"), "reason": d.get("reason", "")})
                 kept.append(new)

@@ -113,7 +113,7 @@
         "text": "Martínez joined West Ham United in 2016 for a fee of around £2.4 million.",
         "quote": "join English club West Ham United on 1 July 2016 for a fee of around £2.4 million",
         "rejected": true,
-        "reason": "spot check (task 536): repeats event 0"
+        "reason": "spot check (task 830): repeats event 0"
       },
       {
         "type": "fact",
@@ -147,14 +147,14 @@
         "text": "Martínez won his first silverware in the 2020 Supertaça Cândido de Oliveira, as a last-minute substitute in a 2–0 win over Benfica.",
         "quote": "He won his first silverware on 23 December in the 2020 Supertaça Cândido de Oliveira, as a last-minute substitute in a 2–0 win over O Clássico rivals S.L. Benfica.",
         "fixed_from": "Martínez won his first silverware with Porto in the Supertaça Cândido de Oliveira.",
-        "fix_reason": "spot check (task 536): quote does not name Porto"
+        "fix_reason": "spot check (task 830): quote does not name Porto"
       },
       {
         "type": "event",
         "text": "Martínez scored 13 La Liga goals in the 2025–26 season, his personal best.",
         "quote": "In the 2025–26 season, he achieved his personal best goalscoring record with 13 goals in La Liga",
         "fixed_from": "Martínez achieved his personal best goalscoring record with 13 goals in La Liga during the 2025–26 season.",
-        "fix_reason": "spot check (task 536): a personal best, not a record"
+        "fix_reason": "spot check (task 830): a personal best, not a record"
       }
     ],
     "checked_by": "machine check (check_extra.py) after quote match + local-model support check",
