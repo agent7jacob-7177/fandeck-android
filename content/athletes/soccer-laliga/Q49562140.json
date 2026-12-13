@@ -1,0 +1,128 @@
+{
+  "id": "Q49562140",
+  "name": "Pablo Martínez Andrés",
+  "sport": "soccer",
+  "reviewed": false,
+  "description": "Spanish association football player",
+  "birth_date": "1998-02-22",
+  "birth_place": "Madrid",
+  "countries": [
+    "Spain"
+  ],
+  "positions": [
+    "midfielder"
+  ],
+  "height_cm": 182,
+  "intro": {
+    "text": "Pablo Martínez Andrés is a Spanish professional footballer who plays as a defensive midfielder for La Liga club Málaga CF.",
+    "source_url": "https://en.wikipedia.org/wiki/Pablo_Mart%C3%ADnez_(Spanish_footballer)",
+    "licence": "CC BY-SA 4.0"
+  },
+  "teams": [
+    {
+      "team_id": "Q2054565",
+      "team_name": "UD San Sebastián de los Reyes",
+      "kind": "club",
+      "loan": false,
+      "stats": {}
+    }
+  ],
+  "awards": [],
+  "facts": [],
+  "events": [
+    {
+      "date": "2016-01",
+      "kind": "other",
+      "text": "Martínez joined AD Alcorcón's youth setup from ED Moratalaz.",
+      "source_url": "https://en.wikipedia.org/wiki/Pablo_Mart%C3%ADnez_(Spanish_footballer)"
+    },
+    {
+      "date": "2026-01-23",
+      "kind": "milestone",
+      "text": "He scored his first goal in the top tier of Spanish football against Elche CF.",
+      "source_url": "https://en.wikipedia.org/wiki/Pablo_Mart%C3%ADnez_(Spanish_footballer)"
+    },
+    {
+      "date": "2026-08-21",
+      "kind": "other",
+      "text": "Martínez signed a one-year deal with Málaga CF as a free agent.",
+      "source_url": "https://en.wikipedia.org/wiki/Pablo_Mart%C3%ADnez_(Spanish_footballer)"
+    }
+  ],
+  "links": {
+    "wikipedia": "https://en.wikipedia.org/wiki/Pablo_Mart%C3%ADnez_(Spanish_footballer)"
+  },
+  "sources": [
+    "https://www.wikidata.org/wiki/Q49562140",
+    "https://en.wikipedia.org/wiki/Pablo_Mart%C3%ADnez_(Spanish_footballer)"
+  ],
+  "review": {
+    "status": "checked",
+    "flags": [
+      "no_photo",
+      "no_club_stats",
+      "fewer_than_3_facts",
+      "club_not_in_teams",
+      "no_national_spell",
+      "name_differs"
+    ],
+    "evidence": [
+      {
+        "type": "fact",
+        "text": "Pablo Martínez Andrés was born on 22 February 1998.",
+        "quote": "Pablo Martínez Andrés (born 22 February 1998)",
+        "rejected": true,
+        "reason": "check: only repeats the birth date"
+      },
+      {
+        "type": "fact",
+        "text": "He plays as a defensive midfielder.",
+        "quote": "plays as a defensive midfielder",
+        "rejected": true,
+        "reason": "check: present-tense club or role claim"
+      },
+      {
+        "type": "fact",
+        "text": "Martínez scored 12 goals in 155 official matches during his time at Levante.",
+        "quote": "after 12 goals in 155 official matches",
+        "rejected": true
+      },
+      {
+        "type": "fact",
+        "text": "He won the Segunda División title with Levante in the 2024–25 season.",
+        "quote": "Segunda División: 2024–25",
+        "rejected": true
+      },
+      {
+        "type": "event",
+        "text": "Martínez joined AD Alcorcón's youth setup from ED Moratalaz.",
+        "quote": "joined AD Alcorcón's youth setup in January 2016, from ED Moratalaz"
+      },
+      {
+        "type": "event",
+        "text": "He made his first team debut for Alcorcón in a Segunda División match against CD Tenerife.",
+        "quote": "He made his first team debut on 17 February, as he replaced Foued Kadir in a 1–1 home draw against CD Tenerife in the Segunda División",
+        "rejected": true
+      },
+      {
+        "type": "event",
+        "text": "Martínez made his La Liga debut for Levante against Getafe CF.",
+        "quote": "He made his La Liga debut on 1 December, replacing Nikola Vukčević late into a 4–0 away loss against Getafe CF",
+        "rejected": true
+      },
+      {
+        "type": "event",
+        "text": "He scored his first goal in the top tier of Spanish football against Elche CF.",
+        "quote": "Martínez scored his first goal in the main category of Spanish football on 23 January 2026, netting the equalizer in a 3–2 home win over Elche CF"
+      },
+      {
+        "type": "event",
+        "text": "Martínez signed a one-year deal with Málaga CF as a free agent.",
+        "quote": "On 21 August 2026, free agent Martínez signed a one-year deal with fellow top tier side Málaga CF"
+      }
+    ],
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
+  },
+  "team": "Málaga",
+  "squad_number": 18
+}

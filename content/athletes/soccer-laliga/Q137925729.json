@@ -1,0 +1,113 @@
+{
+  "id": "Q137925729",
+  "name": "Alassane Diatta",
+  "sport": "soccer",
+  "reviewed": false,
+  "description": "Senegalese footballer (born 2005)",
+  "birth_date": "2005-05-14",
+  "birth_place": "Diouloulou",
+  "countries": [
+    "Senegal"
+  ],
+  "positions": [
+    "midfielder"
+  ],
+  "intro": {
+    "text": "Alassane Diatta is a Senegalese professional footballer who plays as a midfielder for La Liga club Villarreal.",
+    "source_url": "https://en.wikipedia.org/wiki/Alassane_Diatta",
+    "licence": "CC BY-SA 4.0"
+  },
+  "teams": [],
+  "awards": [],
+  "facts": [
+    {
+      "text": "Diatta began his youth career at the Senegalese clubs Mbour Petite-Côte and Keur Madior FC.",
+      "source_url": "https://en.wikipedia.org/wiki/Alassane_Diatta"
+    },
+    {
+      "text": "He moved to Villarreal's academy on a 4-year contract in November 2023.",
+      "source_url": "https://en.wikipedia.org/wiki/Alassane_Diatta"
+    },
+    {
+      "text": "Diatta renewed his contract with Villarreal until 2030 in December 2025.",
+      "source_url": "https://en.wikipedia.org/wiki/Alassane_Diatta"
+    }
+  ],
+  "events": [
+    {
+      "date": "2024-12-04",
+      "kind": "debut",
+      "text": "Diatta made his senior debut for Villarreal as a substitute in a Copa del Rey match against Pontevedra.",
+      "source_url": "https://en.wikipedia.org/wiki/Alassane_Diatta"
+    }
+  ],
+  "links": {
+    "wikipedia": "https://en.wikipedia.org/wiki/Alassane_Diatta"
+  },
+  "sources": [
+    "https://www.wikidata.org/wiki/Q137925729",
+    "https://en.wikipedia.org/wiki/Alassane_Diatta"
+  ],
+  "review": {
+    "status": "checked",
+    "flags": [
+      "no_photo",
+      "no_teams",
+      "position_from_list",
+      "club_not_in_teams",
+      "no_national_spell"
+    ],
+    "evidence": [
+      {
+        "type": "fact",
+        "text": "Alassane Diatta was born on 14 May 2005.",
+        "quote": "Alassane Diatta (born 14 May 2005)",
+        "rejected": true,
+        "reason": "check: only repeats the birth date"
+      },
+      {
+        "type": "fact",
+        "text": "Diatta began his youth career at the Senegalese clubs Mbour Petite-Côte and Keur Madior FC.",
+        "quote": "Diatta is a product of the youth academies of the Senegalese clubs Mbour Petite-Côte and Keur Madior FC"
+      },
+      {
+        "type": "fact",
+        "text": "He moved to Villarreal's academy on a 4-year contract in November 2023.",
+        "quote": "before moving to Villarreal's academy on 18 November 2023 on a 4-year contract."
+      },
+      {
+        "type": "fact",
+        "text": "Diatta renewed his contract with Villarreal until 2030 in December 2025.",
+        "quote": "On 12 December 2025, Diatta renewed his contract with the Yellow Submarine until 2030."
+      },
+      {
+        "type": "event",
+        "text": "Diatta joined Villarreal's academy on a 4-year contract.",
+        "quote": "before moving to Villarreal's academy on 18 November 2023 on a 4-year contract.",
+        "rejected": true,
+        "reason": "check: same quote as a kept fact"
+      },
+      {
+        "type": "event",
+        "text": "Diatta made his senior debut for Villarreal as a substitute in a Copa del Rey match against Pontevedra.",
+        "quote": "He debuted with the senior Villarreal team as a substitute in a 1–0 Copa del Rey loss to Pontevedra on 4 December 2024."
+      },
+      {
+        "type": "event",
+        "text": "Diatta renewed his contract with Villarreal until 2030.",
+        "quote": "On 12 December 2025, Diatta renewed his contract with the Yellow Submarine until 2030.",
+        "rejected": true,
+        "reason": "check: same quote as a kept fact"
+      },
+      {
+        "type": "event",
+        "text": "Diatta was promoted to the first team in La Liga after the 2025–26 season.",
+        "quote": "The following July, after impressing in the pre-season, he was promoted to the first team in La Liga.",
+        "rejected": true
+      }
+    ],
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
+  },
+  "team": "Villarreal",
+  "squad_number": 5
+}

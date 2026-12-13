@@ -1,0 +1,152 @@
+{
+  "id": "Q114060576",
+  "name": "Carlos Dotor",
+  "sport": "soccer",
+  "reviewed": false,
+  "description": "Spanish footballer",
+  "birth_date": "2001-03-15",
+  "birth_place": "Madrid",
+  "countries": [
+    "Spain"
+  ],
+  "positions": [
+    "midfielder"
+  ],
+  "height_cm": 180,
+  "intro": {
+    "text": "Carlos Dotor González is a Spanish professional footballer who plays as a midfielder for Málaga CF on loan from RC Celta de Vigo.",
+    "source_url": "https://en.wikipedia.org/wiki/Carlos_Dotor",
+    "licence": "CC BY-SA 4.0"
+  },
+  "teams": [
+    {
+      "team_id": "Q12217",
+      "team_name": "Real Madrid Castilla",
+      "kind": "club",
+      "start": "2019",
+      "end": "2023",
+      "loan": false,
+      "stats": {}
+    },
+    {
+      "team_id": "Q8749",
+      "team_name": "RC Celta de Vigo",
+      "kind": "club",
+      "start": "2023",
+      "end": "2024",
+      "loan": false,
+      "stats": {}
+    },
+    {
+      "team_id": "Q271574",
+      "team_name": "Real Oviedo",
+      "kind": "club",
+      "start": "2024",
+      "loan": true,
+      "stats": {}
+    }
+  ],
+  "awards": [],
+  "facts": [
+    {
+      "text": "Dotor joined Real Madrid's academy, La Fábrica, in 2015 after starting with Rayo Majadahonda.",
+      "source_url": "https://en.wikipedia.org/wiki/Carlos_Dotor"
+    }
+  ],
+  "events": [
+    {
+      "date": "2023-07-20",
+      "kind": "other",
+      "text": "RC Celta de Vigo announced the signing of Dotor on a five-year contract.",
+      "source_url": "https://en.wikipedia.org/wiki/Carlos_Dotor"
+    },
+    {
+      "date": "2025-01-25",
+      "kind": "other",
+      "text": "He moved on a new loan to Sporting de Gijón in the second division.",
+      "source_url": "https://en.wikipedia.org/wiki/Carlos_Dotor"
+    },
+    {
+      "date": "2025-07-08",
+      "kind": "other",
+      "text": "Dotor joined Málaga CF on a one-year loan deal.",
+      "source_url": "https://en.wikipedia.org/wiki/Carlos_Dotor"
+    }
+  ],
+  "links": {
+    "wikipedia": "https://en.wikipedia.org/wiki/Carlos_Dotor"
+  },
+  "sources": [
+    "https://www.wikidata.org/wiki/Q114060576",
+    "https://en.wikipedia.org/wiki/Carlos_Dotor"
+  ],
+  "review": {
+    "status": "checked",
+    "flags": [
+      "no_photo",
+      "no_club_stats",
+      "fewer_than_3_facts",
+      "position_from_list",
+      "club_not_in_teams",
+      "no_national_spell"
+    ],
+    "evidence": [
+      {
+        "type": "fact",
+        "text": "Carlos Dotor González was born on 15 March 2001.",
+        "quote": "Carlos Dotor González (born 15 March 2001)",
+        "rejected": true,
+        "reason": "check: only repeats the birth date"
+      },
+      {
+        "type": "fact",
+        "text": "He plays as a midfielder.",
+        "quote": "plays as a midfielder",
+        "rejected": true,
+        "reason": "check: present-tense club or role claim"
+      },
+      {
+        "type": "fact",
+        "text": "Dotor joined Real Madrid's academy, La Fábrica, in 2015 after starting with Rayo Majadahonda.",
+        "quote": "Dotor started his career with the academy of Spanish side Rayo Majadahonda before joining La Fábrica at Real Madrid in 2015."
+      },
+      {
+        "type": "fact",
+        "text": "He won the UEFA Youth League with Real Madrid Juvenil A in the 2019–20 season.",
+        "quote": "UEFA Youth League: 2019–20",
+        "rejected": true
+      },
+      {
+        "type": "event",
+        "text": "RC Celta de Vigo announced the signing of Dotor on a five-year contract.",
+        "quote": "On 20 July 2023, La Liga side RC Celta de Vigo announced the signing of Dotor on a five-year contract."
+      },
+      {
+        "type": "event",
+        "text": "Dotor made his professional and top-tier debut playing the last six minutes of a 1–1 away draw against Real Sociedad.",
+        "quote": "He made his professional – and top tier – debut on 19 August, playing the last six minutes of a 1–1 away draw against Real Sociedad.",
+        "rejected": true
+      },
+      {
+        "type": "event",
+        "text": "Dotor was loaned to Real Oviedo in Segunda División for the season.",
+        "quote": "On 21 July 2024, Dotor was loaned to Real Oviedo in Segunda División for the season.",
+        "rejected": true,
+        "reason": "check: transfer that repeats a team spell"
+      },
+      {
+        "type": "event",
+        "text": "He moved on a new loan to Sporting de Gijón in the second division.",
+        "quote": "On 25 January 2025, he moved on a new loan to Sporting de Gijón, also in the second division."
+      },
+      {
+        "type": "event",
+        "text": "Dotor joined Málaga CF on a one-year loan deal.",
+        "quote": "On 8 July 2025, Dotor joined Málaga CF also in the second division, also on a one-year loan deal."
+      }
+    ],
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
+  },
+  "team": "Málaga",
+  "squad_number": 8
+}

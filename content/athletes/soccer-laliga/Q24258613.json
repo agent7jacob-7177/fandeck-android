@@ -1,0 +1,145 @@
+{
+  "id": "Q24258613",
+  "name": "Carlos Benavídez",
+  "sport": "soccer",
+  "reviewed": false,
+  "description": "Uruguayan association football player",
+  "birth_date": "1998-03-30",
+  "birth_place": "Montevideo",
+  "countries": [
+    "Uruguay"
+  ],
+  "positions": [
+    "midfielder"
+  ],
+  "height_cm": 185,
+  "intro": {
+    "text": "Carlos Nahuel Benavídez Protesoni is a Uruguayan professional footballer who plays as central midfielder for La Liga club Deportivo Alavés.",
+    "source_url": "https://en.wikipedia.org/wiki/Carlos_Protesoni",
+    "licence": "CC BY-SA 4.0"
+  },
+  "photo": {
+    "url": "https://upload.wikimedia.org/wikipedia/commons/0/01/Carlos_Benav%C3%ADdez.jpg",
+    "page_url": "https://commons.wikimedia.org/wiki/File:Carlos_Benav%C3%ADdez.jpg",
+    "credit": "Agencia de Noticias ANDES",
+    "licence": "CC BY-SA 3.0",
+    "licence_url": "https://creativecommons.org/licenses/by-sa/3.0"
+  },
+  "teams": [
+    {
+      "team_id": "Q2442864",
+      "team_name": "Uruguay national under-20 football team",
+      "kind": "youth",
+      "start": "2016",
+      "loan": false,
+      "stats": {
+        "appearances": 29,
+        "goals": 4
+      }
+    },
+    {
+      "team_id": "Q844238",
+      "team_name": "Defensor Sporting Club",
+      "kind": "club",
+      "start": "2016",
+      "end": "2018",
+      "loan": false,
+      "stats": {
+        "appearances": 48,
+        "goals": 3
+      }
+    },
+    {
+      "team_id": "Q214978",
+      "team_name": "Club Atlético Independiente",
+      "kind": "club",
+      "start": "2018",
+      "loan": false,
+      "stats": {
+        "appearances": 6,
+        "goals": 0
+      }
+    }
+  ],
+  "awards": [],
+  "facts": [
+    {
+      "text": "He holds dual Uruguayan-Italian citizenship.",
+      "source_url": "https://en.wikipedia.org/wiki/Carlos_Protesoni"
+    }
+  ],
+  "events": [
+    {
+      "date": "2024-08",
+      "kind": "other",
+      "text": "He opted to play under his maternal surname Protesoni to honour his mother.",
+      "source_url": "https://en.wikipedia.org/wiki/Carlos_Protesoni"
+    }
+  ],
+  "links": {
+    "wikipedia": "https://en.wikipedia.org/wiki/Carlos_Protesoni",
+    "x": "carlangas808",
+    "instagram": "carlosbenavidez.8",
+    "facebook": "carlos.protesoni"
+  },
+  "sources": [
+    "https://www.wikidata.org/wiki/Q24258613",
+    "https://en.wikipedia.org/wiki/Carlos_Protesoni",
+    "https://commons.wikimedia.org/wiki/File:Carlos_Benav%C3%ADdez.jpg"
+  ],
+  "review": {
+    "status": "checked",
+    "flags": [
+      "fewer_than_3_facts",
+      "club_not_in_teams",
+      "no_national_spell",
+      "name_differs"
+    ],
+    "evidence": [
+      {
+        "type": "fact",
+        "text": "Carlos Benavídez was born on 30 March 1998 in Montevideo.",
+        "quote": "Carlos Nahuel Benavídez Protesoni (born 30 March 1998)",
+        "rejected": true
+      },
+      {
+        "type": "fact",
+        "text": "He plays as a central midfielder.",
+        "quote": "plays as central midfielder",
+        "rejected": true,
+        "reason": "check: present-tense club or role claim"
+      },
+      {
+        "type": "fact",
+        "text": "He holds dual Uruguayan-Italian citizenship.",
+        "quote": "holds dual Uruguayan-Italian citizenship"
+      },
+      {
+        "type": "fact",
+        "text": "He began his career with hometown side Defensor Sporting.",
+        "quote": "Protesoni began his career with hometown side Defensor Sporting",
+        "rejected": true
+      },
+      {
+        "type": "event",
+        "text": "He made his first team debut for Defensor Sporting at the age of 18.",
+        "quote": "making his first team debut in 2016 at the age of 18",
+        "rejected": true
+      },
+      {
+        "type": "event",
+        "text": "He signed a two-year contract with Deportivo Alavés.",
+        "quote": "On 1 July 2022, Protesoni signed a two-year contract with Spanish side Deportivo Alavés",
+        "rejected": true
+      },
+      {
+        "type": "event",
+        "text": "He opted to play under his maternal surname Protesoni to honour his mother.",
+        "quote": "he opted to play under his maternal surname Protesoni in August 2024 to honour his mother who raised him by herself"
+      }
+    ],
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
+  },
+  "team": "Alavés",
+  "squad_number": 23
+}

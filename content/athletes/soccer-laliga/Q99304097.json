@@ -1,0 +1,127 @@
+{
+  "id": "Q99304097",
+  "name": "David Larrubia",
+  "sport": "soccer",
+  "reviewed": false,
+  "description": "Spanish association football player",
+  "birth_date": "2002-04-20",
+  "birth_place": "Málaga",
+  "countries": [
+    "Spain"
+  ],
+  "positions": [
+    "midfielder"
+  ],
+  "height_cm": 172,
+  "intro": {
+    "text": "David Larrubia Romano is a Spanish footballer who plays as an attacking midfielder for Málaga CF.",
+    "source_url": "https://en.wikipedia.org/wiki/David_Larrubia",
+    "licence": "CC BY-SA 4.0"
+  },
+  "teams": [],
+  "awards": [],
+  "facts": [
+    {
+      "text": "Larrubia joined Málaga's youth setup in 2012 from Roma Luz.",
+      "source_url": "https://en.wikipedia.org/wiki/David_Larrubia"
+    },
+    {
+      "text": "Larrubia made his La Liga debut on 19 August 2026.",
+      "source_url": "https://en.wikipedia.org/wiki/David_Larrubia"
+    }
+  ],
+  "events": [
+    {
+      "date": "2019-09-08",
+      "kind": "debut",
+      "text": "Made his senior debut with the reserves in a 1–1 draw against Almería.",
+      "source_url": "https://en.wikipedia.org/wiki/David_Larrubia"
+    },
+    {
+      "date": "2020-09-13",
+      "kind": "debut",
+      "text": "Made his first team debut in a 0–2 loss at Tenerife.",
+      "source_url": "https://en.wikipedia.org/wiki/David_Larrubia"
+    },
+    {
+      "date": "2026-08-19",
+      "kind": "debut",
+      "text": "Made his La Liga debut in a 2–0 away loss to Atlético Madrid.",
+      "source_url": "https://en.wikipedia.org/wiki/David_Larrubia"
+    }
+  ],
+  "links": {
+    "wikipedia": "https://en.wikipedia.org/wiki/David_Larrubia"
+  },
+  "sources": [
+    "https://www.wikidata.org/wiki/Q99304097",
+    "https://en.wikipedia.org/wiki/David_Larrubia"
+  ],
+  "review": {
+    "status": "checked",
+    "flags": [
+      "no_photo",
+      "no_teams",
+      "fewer_than_3_facts",
+      "position_from_list",
+      "club_not_in_teams",
+      "no_national_spell"
+    ],
+    "evidence": [
+      {
+        "type": "fact",
+        "text": "David Larrubia is a Spanish footballer born on 20 April 2002.",
+        "quote": "David Larrubia Romano (born 20 April 2002) is a Spanish footballer",
+        "rejected": true,
+        "reason": "check: only repeats the birth date"
+      },
+      {
+        "type": "fact",
+        "text": "Larrubia joined Málaga's youth setup in 2012 from Roma Luz.",
+        "quote": "Larrubia joined local club Málaga's youth setup in 2012 from Roma Luz."
+      },
+      {
+        "type": "fact",
+        "text": "Larrubia scored his first professional goal on 27 October 2024.",
+        "quote": "scored his first professional goal on 27 October of that year",
+        "rejected": true
+      },
+      {
+        "type": "fact",
+        "text": "Larrubia made his La Liga debut on 19 August 2026.",
+        "quote": "Larrubia made his debut in the main category of Spanish football on 19 August 2026"
+      },
+      {
+        "type": "event",
+        "text": "Joined Málaga's youth setup from Roma Luz.",
+        "quote": "Larrubia joined local club Málaga's youth setup in 2012 from Roma Luz.",
+        "rejected": true,
+        "reason": "check: same quote as a kept fact"
+      },
+      {
+        "type": "event",
+        "text": "Made his senior debut with the reserves in a 1–1 draw against Almería.",
+        "quote": "He made his senior debut with the reserves on 8 September 2019, playing the last 26 minutes of a 1–1 Tercera División away draw against Almería."
+      },
+      {
+        "type": "event",
+        "text": "Made his first team debut in a 0–2 loss at Tenerife.",
+        "quote": "Larrubia made his first team debut on 13 September 2020, coming on as a late substitute for Cristian Rodríguez in a 0–2 loss at Tenerife in the Segunda División championship."
+      },
+      {
+        "type": "event",
+        "text": "Scored his first professional goal in a 1–0 win over SD Eibar.",
+        "quote": "scored his first professional goal on 27 October of that year, netting the winner in a 1–0 home success over SD Eibar.",
+        "rejected": true
+      },
+      {
+        "type": "event",
+        "text": "Made his La Liga debut in a 2–0 away loss to Atlético Madrid.",
+        "quote": "Larrubia made his debut in the main category of Spanish football on 19 August 2026, starting in a 2–0 away loss to Atlético Madrid."
+      }
+    ],
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
+  },
+  "team": "Málaga",
+  "squad_number": 10
+}

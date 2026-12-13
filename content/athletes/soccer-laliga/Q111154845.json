@@ -1,0 +1,133 @@
+{
+  "id": "Q111154845",
+  "name": "Enzo Bardeli",
+  "sport": "soccer",
+  "reviewed": false,
+  "description": "French association football player",
+  "birth_date": "2001-04-11",
+  "birth_place": "Dunkirk",
+  "countries": [
+    "France"
+  ],
+  "positions": [
+    "midfielder"
+  ],
+  "height_cm": 173,
+  "intro": {
+    "text": "Enzo Bardeli is a French professional footballer who plays as a midfielder for La Liga club Levante.",
+    "source_url": "https://en.wikipedia.org/wiki/Enzo_Bardeli",
+    "licence": "CC BY-SA 4.0"
+  },
+  "photo": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/09/Enzo_Bardeli.jpg/960px-Enzo_Bardeli.jpg",
+    "page_url": "https://commons.wikimedia.org/wiki/File:Enzo_Bardeli.jpg",
+    "credit": "Supporterhéninois",
+    "licence": "CC0",
+    "licence_url": "http://creativecommons.org/publicdomain/zero/1.0/deed.en"
+  },
+  "teams": [
+    {
+      "team_id": "Q1815297",
+      "team_name": "USL Dunkerque",
+      "kind": "club",
+      "start": "2021",
+      "loan": false,
+      "stats": {
+        "appearances": 2,
+        "goals": 0
+      }
+    }
+  ],
+  "awards": [],
+  "facts": [
+    {
+      "text": "Bardeli signed a three-year contract with Levante on 11 June 2026.",
+      "source_url": "https://en.wikipedia.org/wiki/Enzo_Bardeli"
+    }
+  ],
+  "events": [
+    {
+      "date": "2022-03-02",
+      "kind": "other",
+      "text": "Bardeli signed his first professional contract.",
+      "source_url": "https://en.wikipedia.org/wiki/Enzo_Bardeli"
+    }
+  ],
+  "links": {
+    "wikipedia": "https://en.wikipedia.org/wiki/Enzo_Bardeli"
+  },
+  "sources": [
+    "https://www.wikidata.org/wiki/Q111154845",
+    "https://en.wikipedia.org/wiki/Enzo_Bardeli",
+    "https://commons.wikimedia.org/wiki/File:Enzo_Bardeli.jpg"
+  ],
+  "review": {
+    "status": "checked",
+    "flags": [
+      "fewer_than_3_facts",
+      "club_not_in_teams",
+      "no_national_spell"
+    ],
+    "evidence": [
+      {
+        "type": "fact",
+        "text": "Enzo Bardeli was born on 11 April 2001.",
+        "quote": "Enzo Bardeli (born 11 April 2001)",
+        "rejected": true,
+        "reason": "check: only repeats the birth date"
+      },
+      {
+        "type": "fact",
+        "text": "Bardeli is a French professional footballer who plays as a midfielder.",
+        "quote": "is a French professional footballer who plays as a midfielder",
+        "rejected": true,
+        "reason": "check: present-tense club or role claim"
+      },
+      {
+        "type": "fact",
+        "text": "Bardeli began his senior career with the reserves of Lille.",
+        "quote": "He began his senior team with their reserves.",
+        "rejected": true
+      },
+      {
+        "type": "fact",
+        "text": "Bardeli signed his first professional contract with Dunkerque on 2 March 2022.",
+        "quote": "signing his first professional contract on 2 March 2022.",
+        "rejected": true
+      },
+      {
+        "type": "fact",
+        "text": "Bardeli signed a three-year contract with Levante on 11 June 2026.",
+        "quote": "On 11 June 2026, Bardeli signed a three-year contract with La Liga side Levante."
+      },
+      {
+        "type": "event",
+        "text": "Bardeli transferred to Dunkerque.",
+        "quote": "He transferred to Dunkerque in 2021",
+        "rejected": true,
+        "reason": "check: transfer that repeats a team spell"
+      },
+      {
+        "type": "event",
+        "text": "Bardeli signed his first professional contract.",
+        "quote": "signing his first professional contract on 2 March 2022."
+      },
+      {
+        "type": "event",
+        "text": "Bardeli made his professional debut for Dunkerque in a 3–0 Ligue 2 loss to Niort.",
+        "quote": "He made his professional debut with Dunkerque in a 3–0 Ligue 2 loss to Niort",
+        "rejected": true
+      },
+      {
+        "type": "event",
+        "text": "Bardeli signed with Levante.",
+        "quote": "On 11 June 2026, Bardeli signed a three-year contract with La Liga side Levante.",
+        "rejected": true,
+        "reason": "check: same quote as a kept fact"
+      }
+    ],
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
+  },
+  "team": "Levante",
+  "squad_number": 18
+}

@@ -1,0 +1,140 @@
+{
+  "id": "Q131308358",
+  "name": "Axel Tape",
+  "sport": "soccer",
+  "reviewed": false,
+  "description": "French footballer (born 2007)",
+  "birth_date": "2007-08-10",
+  "birth_place": "Bondy",
+  "countries": [
+    "France"
+  ],
+  "positions": [
+    "defender"
+  ],
+  "height_cm": 180,
+  "intro": {
+    "text": "Axel Tape-Kobrissa is a French professional footballer who plays as a centre-back or right wing-back for La Liga club Levante, on loan from Bundesliga club Bayer Leverkusen.",
+    "source_url": "https://en.wikipedia.org/wiki/Axel_Tape",
+    "licence": "CC BY-SA 4.0"
+  },
+  "teams": [
+    {
+      "team_id": "Q483020",
+      "team_name": "Paris Saint-Germain FC",
+      "kind": "club",
+      "loan": false,
+      "stats": {}
+    },
+    {
+      "team_id": "Q104761",
+      "team_name": "Bayer 04 Leverkusen",
+      "kind": "club",
+      "loan": false,
+      "stats": {}
+    },
+    {
+      "team_id": "Q8823",
+      "team_name": "Levante UD",
+      "kind": "club",
+      "loan": false,
+      "stats": {}
+    }
+  ],
+  "awards": [],
+  "facts": [
+    {
+      "text": "He signed a long-term contract with Bayer Leverkusen on 11 June 2025.",
+      "source_url": "https://en.wikipedia.org/wiki/Axel_Tape"
+    }
+  ],
+  "events": [
+    {
+      "date": "2025-01-15",
+      "kind": "debut",
+      "text": "He made his debut with Paris Saint-Germain in a Coupe de France game against Espaly.",
+      "source_url": "https://en.wikipedia.org/wiki/Axel_Tape"
+    },
+    {
+      "date": "2026-08-31",
+      "kind": "other",
+      "text": "He joined Levante on a season-long loan.",
+      "source_url": "https://en.wikipedia.org/wiki/Axel_Tape"
+    }
+  ],
+  "links": {
+    "wikipedia": "https://en.wikipedia.org/wiki/Axel_Tape"
+  },
+  "sources": [
+    "https://www.wikidata.org/wiki/Q131308358",
+    "https://en.wikipedia.org/wiki/Axel_Tape"
+  ],
+  "review": {
+    "status": "checked",
+    "flags": [
+      "no_photo",
+      "no_club_stats",
+      "fewer_than_3_facts",
+      "position_differs_from_list",
+      "no_national_spell"
+    ],
+    "evidence": [
+      {
+        "type": "fact",
+        "text": "Axel Tape was born on 10 August 2007 in Bondy.",
+        "quote": "Born in Bondy, Axel Tape joined the Paris Saint-Germain Academy as a teenager",
+        "rejected": true
+      },
+      {
+        "type": "fact",
+        "text": "He plays as a centre-back or right wing-back.",
+        "quote": "plays as a centre-back or right wing-back for La Liga club Levante",
+        "rejected": true,
+        "reason": "check: present-tense club or role claim"
+      },
+      {
+        "type": "fact",
+        "text": "Tape won the Ligue 1 title with Paris Saint-Germain in the 2024–25 season.",
+        "quote": "Ligue 1: 2024–25",
+        "rejected": true
+      },
+      {
+        "type": "fact",
+        "text": "He signed a long-term contract with Bayer Leverkusen on 11 June 2025.",
+        "quote": "On 11 June 2025, Tape signed a long-term contract with German Bundesliga club Bayer Leverkusen."
+      },
+      {
+        "type": "event",
+        "text": "He was an unused substitute for Paris Saint-Germain in a 3–0 home win against Toulouse.",
+        "quote": "He was an unused substitute during the 3–0 home win against Toulouse on 22 November.",
+        "rejected": true
+      },
+      {
+        "type": "event",
+        "text": "He made his debut with Paris Saint-Germain in a Coupe de France game against Espaly.",
+        "quote": "Tape made his debut with Paris Saint-Germain on 15 January 2025, playing 72 minutes in a 2024–25 Coupe de France game against National 3 (5th tier) side Espaly"
+      },
+      {
+        "type": "event",
+        "text": "He made his Ligue 1 debut by starting in a 2–1 away defeat against Strasbourg.",
+        "quote": "On 3 May, he made his Ligue 1 debut, by starting in a 2–1 away defeat against Strasbourg.",
+        "rejected": true
+      },
+      {
+        "type": "event",
+        "text": "He signed a long-term contract with Bayer Leverkusen.",
+        "quote": "On 11 June 2025, Tape signed a long-term contract with German Bundesliga club Bayer Leverkusen.",
+        "rejected": true,
+        "reason": "check: same quote as a kept fact"
+      },
+      {
+        "type": "event",
+        "text": "He joined Levante on a season-long loan.",
+        "quote": "On 31 August 2026, Tape joined Spanish La Liga side Levante on a season-long loan."
+      }
+    ],
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
+  },
+  "team": "Levante",
+  "squad_number": 16
+}
