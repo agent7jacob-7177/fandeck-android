@@ -2,7 +2,7 @@
   "id": "Q131747488",
   "name": "Ezekiel Alladoh",
   "sport": "soccer",
-  "reviewed": false,
+  "reviewed": true,
   "description": "Ghanaian association football player",
   "birth_date": "2005-09-13",
   "birth_place": "Ghana",
@@ -39,7 +39,7 @@
       "source_url": "https://en.wikipedia.org/wiki/Ezekiel_Alladoh"
     },
     {
-      "text": "Alladoh scored the winning goal against Malmö FF in May 2025, marking the first time BP defeated the reigning champions.",
+      "text": "In May 2025, Alladoh scored the 1–0 goal against reigning champions Malmö FF, as BP defeated Malmö for the first time ever.",
       "source_url": "https://en.wikipedia.org/wiki/Ezekiel_Alladoh"
     }
   ],
@@ -59,7 +59,7 @@
     "https://en.wikipedia.org/wiki/Ezekiel_Alladoh"
   ],
   "review": {
-    "status": "checked",
+    "status": "approved",
     "flags": [
       "no_photo",
       "no_club_stats",
@@ -86,8 +86,10 @@
       },
       {
         "type": "fact",
-        "text": "Alladoh scored the winning goal against Malmö FF in May 2025, marking the first time BP defeated the reigning champions.",
-        "quote": "In May 2025, Alladoh scored the 1–0 goal against reigning champions Malmö FF, as BP defeated Malmö for the first time ever."
+        "text": "In May 2025, Alladoh scored the 1–0 goal against reigning champions Malmö FF, as BP defeated Malmö for the first time ever.",
+        "quote": "In May 2025, Alladoh scored the 1–0 goal against reigning champions Malmö FF, as BP defeated Malmö for the first time ever.",
+        "fixed_from": "Alladoh scored the winning goal against Malmö FF in May 2025, marking the first time BP defeated the reigning champions.",
+        "fix_reason": "spot check (task 830): the quote says BP beat Malmö for the first time ever, not \"the reigning champions\" for the first time"
       },
       {
         "type": "fact",
@@ -129,7 +131,8 @@
       }
     ],
     "drafted_by": "qwen3.6-35b-a3b on agent7",
-    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check",
+    "approved_by": "Opus spot check, task 830"
   },
   "team": "Philadelphia Union",
   "squad_number": 23

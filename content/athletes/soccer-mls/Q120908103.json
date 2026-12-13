@@ -2,7 +2,7 @@
   "id": "Q120908103",
   "name": "Rafael Mosquera",
   "sport": "soccer",
-  "reviewed": false,
+  "reviewed": true,
   "description": "Panamanian footballer",
   "birth_date": "2005-05-24",
   "birth_place": "Panama City",
@@ -44,10 +44,6 @@
   "awards": [],
   "facts": [
     {
-      "text": "Mosquera made his senior debut for C.D. Plaza Amador during the 2021 season.",
-      "source_url": "https://en.wikipedia.org/wiki/Rafael_Mosquera"
-    },
-    {
       "text": "Mosquera signed a three-and-a-half-year MLS contract with New York Red Bulls on 21 August 2025.",
       "source_url": "https://en.wikipedia.org/wiki/Rafael_Mosquera"
     },
@@ -60,19 +56,19 @@
     {
       "date": "2021-05-08",
       "kind": "debut",
-      "text": "Mosquera made his league debut for Plaza Amador in a 2–0 loss against Alianza F.C.",
+      "text": "Mosquera made his league debut in a 2–0 loss against Alianza F.C.",
       "source_url": "https://en.wikipedia.org/wiki/Rafael_Mosquera"
     },
     {
       "date": "2024-06-26",
       "kind": "milestone",
-      "text": "Mosquera scored his first goal for New York Red Bulls II in a 4–1 victory over Philadelphia Union II.",
+      "text": "Mosquera scored his first goal for New York in a 4–1 victory over Philadelphia Union II.",
       "source_url": "https://en.wikipedia.org/wiki/Rafael_Mosquera"
     },
     {
       "date": "2025-11-08",
-      "kind": "record",
-      "text": "Mosquera scored two goals and was named MVP as New York Red Bulls II won the MLS NEXT Pro Cup title.",
+      "kind": "milestone",
+      "text": "Mosquera scored two goals and was named MVP as New York won the club's first MLS NEXT Pro Cup title.",
       "source_url": "https://en.wikipedia.org/wiki/Rafael_Mosquera"
     },
     {
@@ -91,7 +87,7 @@
     "https://commons.wikimedia.org/wiki/File:Rafael_Mosquera_Red_Bulls_Revolution-08_(cropped).jpg"
   ],
   "review": {
-    "status": "checked",
+    "status": "approved",
     "flags": [
       "no_club_stats",
       "no_national_spell"
@@ -107,7 +103,9 @@
       {
         "type": "fact",
         "text": "Mosquera made his senior debut for C.D. Plaza Amador during the 2021 season.",
-        "quote": "He graduated from Plaza Amador's youth setup, and made his senior debut during the 2021 season."
+        "quote": "He graduated from Plaza Amador's youth setup, and made his senior debut during the 2021 season.",
+        "rejected": true,
+        "reason": "spot check (task 830): repeats event E0 (league debut in 2021)"
       },
       {
         "type": "fact",
@@ -121,8 +119,10 @@
       },
       {
         "type": "event",
-        "text": "Mosquera made his league debut for Plaza Amador in a 2–0 loss against Alianza F.C.",
-        "quote": "On 8 May 2021, Mosquera made his league debut in a 2–0 loss against Alianza F.C. at Estadio Javier Cruz."
+        "text": "Mosquera made his league debut in a 2–0 loss against Alianza F.C.",
+        "quote": "On 8 May 2021, Mosquera made his league debut in a 2–0 loss against Alianza F.C. at Estadio Javier Cruz.",
+        "fixed_from": "Mosquera made his league debut for Plaza Amador in a 2–0 loss against Alianza F.C.",
+        "fix_reason": "spot check (task 830): Plaza Amador is not in this quote or the teams list"
       },
       {
         "type": "event",
@@ -132,13 +132,17 @@
       },
       {
         "type": "event",
-        "text": "Mosquera scored his first goal for New York Red Bulls II in a 4–1 victory over Philadelphia Union II.",
-        "quote": "Mosquera scored his first goal for New York on 26 June 2024, in a 4–1 victory over Philadelphia Union II."
+        "text": "Mosquera scored his first goal for New York in a 4–1 victory over Philadelphia Union II.",
+        "quote": "Mosquera scored his first goal for New York on 26 June 2024, in a 4–1 victory over Philadelphia Union II.",
+        "fixed_from": "Mosquera scored his first goal for New York Red Bulls II in a 4–1 victory over Philadelphia Union II.",
+        "fix_reason": "spot check (task 830): quote says \"New York\", not New York Red Bulls II"
       },
       {
         "type": "event",
-        "text": "Mosquera scored two goals and was named MVP as New York Red Bulls II won the MLS NEXT Pro Cup title.",
-        "quote": "On 8 November 2025, Mosquera scored two goals to help New York to a 3–3 tie in regulation against Colorado Rapids 2, a match New York would win 4–3, in a penalty shootout at Sports Illustrated Stadium to claim club’s first MLS NEXT Pro Cup title. Mosquera was named MVP for his performance."
+        "text": "Mosquera scored two goals and was named MVP as New York won the club's first MLS NEXT Pro Cup title.",
+        "quote": "On 8 November 2025, Mosquera scored two goals to help New York to a 3–3 tie in regulation against Colorado Rapids 2, a match New York would win 4–3, in a penalty shootout at Sports Illustrated Stadium to claim club’s first MLS NEXT Pro Cup title. Mosquera was named MVP for his performance.",
+        "fixed_from": "Mosquera scored two goals and was named MVP as New York Red Bulls II won the MLS NEXT Pro Cup title.",
+        "fix_reason": "spot check (task 830): a cup title, not a record; quote says \"New York\""
       },
       {
         "type": "event",
@@ -147,7 +151,8 @@
       }
     ],
     "drafted_by": "qwen3.6-35b-a3b on agent07",
-    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check",
+    "approved_by": "Opus spot check, task 830"
   },
   "team": "New York Red Bulls",
   "squad_number": 79

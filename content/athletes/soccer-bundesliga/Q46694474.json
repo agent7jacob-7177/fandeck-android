@@ -2,7 +2,7 @@
   "id": "Q46694474",
   "name": "Albert Sambi Lokonga",
   "sport": "soccer",
-  "reviewed": false,
+  "reviewed": true,
   "description": "Belgian association football player",
   "birth_date": "1999-10-22",
   "birth_place": "Verviers",
@@ -109,7 +109,7 @@
     {
       "date": "2021-09-02",
       "kind": "debut",
-      "text": "He made his senior Belgium debut as a substitute in a 5–2 World Cup qualifier victory against Estonia.",
+      "text": "Sambi Lokonga made his Belgium debut as a substitute in a 5–2 away World Cup qualifier victory against Estonia.",
       "source_url": "https://en.wikipedia.org/wiki/Albert_Sambi_Lokonga"
     }
   ],
@@ -122,7 +122,7 @@
     "https://commons.wikimedia.org/wiki/File:Albert_Sambi_Lokonga_Arsenal_v_Everton_-_52222904853_(cropped).jpg"
   ],
   "review": {
-    "status": "checked",
+    "status": "approved",
     "flags": [
       "fewer_than_3_facts",
       "no_national_spell"
@@ -162,12 +162,15 @@
       },
       {
         "type": "event",
-        "text": "He made his senior Belgium debut as a substitute in a 5–2 World Cup qualifier victory against Estonia.",
-        "quote": "He made his debut on 2 September 2021 in a World Cup qualifier against Estonia, a 5–2 away victory. He was introduced as a substitute for Eden Hazard in the 74th minute."
+        "text": "Sambi Lokonga made his Belgium debut as a substitute in a 5–2 away World Cup qualifier victory against Estonia.",
+        "quote": "He made his debut on 2 September 2021 in a World Cup qualifier against Estonia, a 5–2 away victory. He was introduced as a substitute for Eden Hazard in the 74th minute.",
+        "fixed_from": "He made his senior Belgium debut as a substitute in a 5–2 World Cup qualifier victory against Estonia.",
+        "fix_reason": "spot check (task 830): quote does not say 'senior'"
       }
     ],
     "drafted_by": "qwen3.6-35b-a3b on agent7",
-    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check",
+    "approved_by": "Opus spot check, task 830"
   },
   "team": "Hamburger SV",
   "squad_number": 6

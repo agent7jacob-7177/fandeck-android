@@ -2,7 +2,7 @@
   "id": "Q110537408",
   "name": "Ben Bender",
   "sport": "soccer",
-  "reviewed": false,
+  "reviewed": true,
   "description": "American soccer player",
   "birth_date": "2001-10-03",
   "birth_place": "Baltimore",
@@ -49,17 +49,13 @@
     {
       "text": "Bender was the first overall selection in the 2022 MLS SuperDraft by Charlotte FC.",
       "source_url": "https://en.wikipedia.org/wiki/Ben_Bender"
-    },
-    {
-      "text": "Bender made his collegiate debut for the University of Maryland on February 19, 2021.",
-      "source_url": "https://en.wikipedia.org/wiki/Ben_Bender"
     }
   ],
   "events": [
     {
       "date": "2021-02-19",
       "kind": "debut",
-      "text": "Ben Bender made his debut for the University of Maryland Terrapins in a match against Penn State.",
+      "text": "Ben Bender made his Maryland debut in a 2–3 loss to Penn State.",
       "source_url": "https://en.wikipedia.org/wiki/Ben_Bender"
     },
     {
@@ -90,7 +86,7 @@
     "https://commons.wikimedia.org/wiki/File:Ben_Bender_Philadelphia_Union_New_York_City_FC_Nov_23_2025-023_(cropped).jpg"
   ],
   "review": {
-    "status": "checked",
+    "status": "approved",
     "flags": [
       "no_club_stats",
       "fewer_than_3_facts",
@@ -112,7 +108,9 @@
       {
         "type": "fact",
         "text": "Bender made his collegiate debut for the University of Maryland on February 19, 2021.",
-        "quote": "Bender did not make his Maryland debut until February 19, 2021"
+        "quote": "Bender did not make his Maryland debut until February 19, 2021",
+        "rejected": true,
+        "reason": "spot check (task 830): repeats event E0 (Maryland debut on the same date)"
       },
       {
         "type": "fact",
@@ -122,8 +120,10 @@
       },
       {
         "type": "event",
-        "text": "Ben Bender made his debut for the University of Maryland Terrapins in a match against Penn State.",
-        "quote": "Bender did not make his Maryland debut until February 19, 2021, starting in a 2–3 loss to Penn State."
+        "text": "Ben Bender made his Maryland debut in a 2–3 loss to Penn State.",
+        "quote": "Bender did not make his Maryland debut until February 19, 2021, starting in a 2–3 loss to Penn State.",
+        "fixed_from": "Ben Bender made his debut for the University of Maryland Terrapins in a match against Penn State.",
+        "fix_reason": "spot check (task 830): quote says \"Maryland\", not University of Maryland Terrapins"
       },
       {
         "type": "event",
@@ -149,7 +149,8 @@
       }
     ],
     "drafted_by": "qwen3.6-35b-a3b on agent7",
-    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check",
+    "approved_by": "Opus spot check, task 830"
   },
   "team": "Philadelphia Union",
   "squad_number": 16

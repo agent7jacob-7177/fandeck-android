@@ -2,7 +2,7 @@
   "id": "Q39117170",
   "name": "Daiki Hashioka",
   "sport": "soccer",
-  "reviewed": false,
+  "reviewed": true,
   "description": "Japanese association football player",
   "birth_date": "1999-05-17",
   "birth_place": "Sakura-ku",
@@ -87,31 +87,18 @@
     }
   ],
   "awards": [],
-  "facts": [
-    {
-      "text": "Hashioka is the younger brother of footballer Kazuki Hashioka and cousin of long jump athlete Yuki Hashioka.",
-      "source_url": "https://en.wikipedia.org/wiki/Daiki_Hashioka"
-    },
-    {
-      "text": "Hashioka became the first Japanese player in Luton Town's history when he signed with the club.",
-      "source_url": "https://en.wikipedia.org/wiki/Daiki_Hashioka"
-    },
-    {
-      "text": "Hashioka made his AFC Champions League debut at age 19, scoring twice against Buriram United.",
-      "source_url": "https://en.wikipedia.org/wiki/Daiki_Hashioka"
-    }
-  ],
+  "facts": [],
   "events": [
     {
       "date": "2019-03-06",
       "kind": "debut",
-      "text": "Hashioka made his AFC Champions League debut and scored twice.",
+      "text": "Hashioka made his AFC Champions League debut at 19, scoring twice in a 3–0 victory over Thai club Buriram United.",
       "source_url": "https://en.wikipedia.org/wiki/Daiki_Hashioka"
     },
     {
       "date": "2021-02-28",
       "kind": "debut",
-      "text": "Hashioka made his European football debut as a substitute for Sint-Truiden against Eupen.",
+      "text": "Hashioka made his debut in European football as a substitute in a 2–0 defeat to Eupen.",
       "source_url": "https://en.wikipedia.org/wiki/Daiki_Hashioka"
     },
     {
@@ -138,7 +125,7 @@
     "https://commons.wikimedia.org/wiki/File:Daiki_Hashioka_27022024.jpg"
   ],
   "review": {
-    "status": "checked",
+    "status": "approved",
     "flags": [
       "record_claim",
       "club_not_in_teams",
@@ -155,12 +142,16 @@
       {
         "type": "fact",
         "text": "Hashioka is the younger brother of footballer Kazuki Hashioka and cousin of long jump athlete Yuki Hashioka.",
-        "quote": "He is the younger brother of fellow footballer Kazuki Hashioka and cousin of long jump athlete, Yuki Hashioka."
+        "quote": "He is the younger brother of fellow footballer Kazuki Hashioka and cousin of long jump athlete, Yuki Hashioka.",
+        "rejected": true,
+        "reason": "spot check (task 830): family, private life"
       },
       {
         "type": "fact",
         "text": "Hashioka became the first Japanese player in Luton Town's history when he signed with the club.",
-        "quote": "becoming the first ever Japanese player in the club history."
+        "quote": "becoming the first ever Japanese player in the club history.",
+        "rejected": true,
+        "reason": "spot check (task 830): repeats event 2"
       },
       {
         "type": "fact",
@@ -171,7 +162,9 @@
       {
         "type": "fact",
         "text": "Hashioka made his AFC Champions League debut at age 19, scoring twice against Buriram United.",
-        "quote": "Hashioka made his AFC Champions League debut, at 19 years old, scoring twice in a 3–0 victory over Thai club Buriram United."
+        "quote": "Hashioka made his AFC Champions League debut, at 19 years old, scoring twice in a 3–0 victory over Thai club Buriram United.",
+        "rejected": true,
+        "reason": "spot check (task 830): repeats event 0"
       },
       {
         "type": "event",
@@ -181,13 +174,17 @@
       },
       {
         "type": "event",
-        "text": "Hashioka made his AFC Champions League debut and scored twice.",
-        "quote": "On 6 March 2019, Hashioka made his AFC Champions League debut, at 19 years old, scoring twice in a 3–0 victory over Thai club Buriram United."
+        "text": "Hashioka made his AFC Champions League debut at 19, scoring twice in a 3–0 victory over Thai club Buriram United.",
+        "quote": "On 6 March 2019, Hashioka made his AFC Champions League debut, at 19 years old, scoring twice in a 3–0 victory over Thai club Buriram United.",
+        "fixed_from": "Hashioka made his AFC Champions League debut and scored twice.",
+        "fix_reason": "spot check (task 830): folds in the details from the same quote"
       },
       {
         "type": "event",
-        "text": "Hashioka made his European football debut as a substitute for Sint-Truiden against Eupen.",
-        "quote": "Hashioka made his debut in European football on 28 February 2021, as a substitute in a 2–0 defeat to Eupen."
+        "text": "Hashioka made his debut in European football as a substitute in a 2–0 defeat to Eupen.",
+        "quote": "Hashioka made his debut in European football on 28 February 2021, as a substitute in a 2–0 defeat to Eupen.",
+        "fixed_from": "Hashioka made his European football debut as a substitute for Sint-Truiden against Eupen.",
+        "fix_reason": "spot check (task 830): quote does not name Sint-Truiden; teams list has two clubs then"
       },
       {
         "type": "event",
@@ -201,7 +198,8 @@
       }
     ],
     "drafted_by": "qwen3.6-35b-a3b on agent07",
-    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check",
+    "approved_by": "Opus spot check, task 830"
   },
   "team": "Borussia Mönchengladbach",
   "squad_number": 14

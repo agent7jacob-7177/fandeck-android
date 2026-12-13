@@ -2,7 +2,7 @@
   "id": "Q3379704",
   "name": "Zlatko Tripic",
   "sport": "soccer",
-  "reviewed": false,
+  "reviewed": true,
   "description": "Norwegian footballer",
   "birth_date": "1992-12-02",
   "birth_place": "Rijeka",
@@ -151,7 +151,7 @@
   "awards": [],
   "facts": [
     {
-      "text": "Tripic moved to Norway with his parents when he was 9 months old.",
+      "text": "Tripic grew up in Lyngdal Municipality, playing youth football for Lyngdal IL.",
       "source_url": "https://en.wikipedia.org/wiki/Zlatko_Tripi%C4%87"
     },
     {
@@ -180,7 +180,7 @@
     "https://commons.wikimedia.org/wiki/File:Tripi%C4%87,_Zlatko_Greuther_F%C3%BCrth_15-16_WP.jpg"
   ],
   "review": {
-    "status": "checked",
+    "status": "approved",
     "flags": [
       "record_claim",
       "position_differs_from_list",
@@ -195,8 +195,10 @@
       },
       {
         "type": "fact",
-        "text": "Tripic moved to Norway with his parents when he was 9 months old.",
-        "quote": "When he was 9 months old, he moved to Norway with his parents and grew up in Lyngdal Municipality, playing youth football for Lyngdal IL."
+        "text": "Tripic grew up in Lyngdal Municipality, playing youth football for Lyngdal IL.",
+        "quote": "When he was 9 months old, he moved to Norway with his parents and grew up in Lyngdal Municipality, playing youth football for Lyngdal IL.",
+        "fixed_from": "Tripic moved to Norway with his parents when he was 9 months old.",
+        "fix_reason": "spot check (task 830): moving with his parents as a baby is private life; kept the football part"
       },
       {
         "type": "fact",
@@ -245,7 +247,8 @@
       }
     ],
     "drafted_by": "qwen3.6-35b-a3b on agent007",
-    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check",
+    "approved_by": "Opus spot check, task 830"
   },
   "team": "Viking",
   "squad_number": 10

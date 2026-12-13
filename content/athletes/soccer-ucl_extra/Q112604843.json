@@ -2,7 +2,7 @@
   "id": "Q112604843",
   "name": "Lucas Beraldo",
   "sport": "soccer",
-  "reviewed": false,
+  "reviewed": true,
   "description": "Brazilian footballer (born 2003)",
   "birth_date": "2003-11-24",
   "birth_place": "Piracicaba",
@@ -78,10 +78,6 @@
     {
       "text": "Beraldo signed for Paris Saint-Germain in January 2024 for a reported fee of 20 million euros.",
       "source_url": "https://en.wikipedia.org/wiki/Lucas_Beraldo"
-    },
-    {
-      "text": "Beraldo is the son of former football centre-back André Beraldo.",
-      "source_url": "https://en.wikipedia.org/wiki/Lucas_Beraldo"
     }
   ],
   "events": [
@@ -92,7 +88,7 @@
       "source_url": "https://en.wikipedia.org/wiki/Lucas_Beraldo"
     },
     {
-      "date": "2023",
+      "date": "2023-09-24",
       "kind": "milestone",
       "text": "Beraldo won his first trophy, the Copa do Brasil, with São Paulo.",
       "source_url": "https://en.wikipedia.org/wiki/Lucas_Beraldo"
@@ -114,7 +110,7 @@
     "https://commons.wikimedia.org/wiki/File:Beraldo_asse_psg_2425.png"
   ],
   "review": {
-    "status": "checked",
+    "status": "approved",
     "flags": [
       "fewer_than_3_facts",
       "no_national_spell"
@@ -135,7 +131,9 @@
       {
         "type": "fact",
         "text": "Beraldo is the son of former football centre-back André Beraldo.",
-        "quote": "Beraldo is son of the former football centre-back André Beraldo."
+        "quote": "Beraldo is son of the former football centre-back André Beraldo.",
+        "rejected": true,
+        "reason": "spot check (task 830): family, private life"
       },
       {
         "type": "fact",
@@ -151,7 +149,9 @@
       {
         "type": "event",
         "text": "Beraldo won his first trophy, the Copa do Brasil, with São Paulo.",
-        "quote": "On 24 September 2023, he won his first trophy with the club, the Copa do Brasil."
+        "quote": "On 24 September 2023, he won his first trophy with the club, the Copa do Brasil.",
+        "fixed_from": "Beraldo won his first trophy, the Copa do Brasil, with São Paulo.",
+        "fix_reason": "spot check (task 830): quote gives 24 September 2023"
       },
       {
         "type": "event",
@@ -172,7 +172,8 @@
       }
     ],
     "drafted_by": "qwen3.6-35b-a3b on agent007",
-    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check",
+    "approved_by": "Opus spot check, task 830"
   },
   "team": "Paris Saint-Germain",
   "squad_number": 4

@@ -2,7 +2,7 @@
   "id": "Q137970448",
   "name": "Otavio",
   "sport": "soccer",
-  "reviewed": false,
+  "reviewed": true,
   "description": "Brazilian association football player",
   "birth_date": "2005-11-25",
   "birth_place": "Araucária",
@@ -39,7 +39,7 @@
     {
       "date": "2025",
       "kind": "other",
-      "text": "He was promoted to the senior team of Estrela da Amadora.",
+      "text": "Otávio was promoted to the senior team in the Primeira Liga.",
       "source_url": "https://en.wikipedia.org/wiki/Ot%C3%A1vio_(footballer,_born_November_2005)"
     },
     {
@@ -57,7 +57,7 @@
     "https://en.wikipedia.org/wiki/Ot%C3%A1vio_(footballer,_born_November_2005)"
   ],
   "review": {
-    "status": "checked",
+    "status": "approved",
     "flags": [
       "no_photo",
       "no_teams",
@@ -103,8 +103,10 @@
       },
       {
         "type": "event",
-        "text": "He was promoted to the senior team of Estrela da Amadora.",
-        "quote": "in 2025 was promoted to their senior team in the Primeira Liga"
+        "text": "Otávio was promoted to the senior team in the Primeira Liga.",
+        "quote": "in 2025 was promoted to their senior team in the Primeira Liga",
+        "fixed_from": "He was promoted to the senior team of Estrela da Amadora.",
+        "fix_reason": "spot check (task 830): quote says 'their'; teams list is empty"
       },
       {
         "type": "event",
@@ -120,7 +122,8 @@
       }
     ],
     "drafted_by": "qwen3.6-35b-a3b on agent7",
-    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check",
+    "approved_by": "Opus spot check, task 830"
   },
   "team": "Eintracht Frankfurt",
   "squad_number": 5

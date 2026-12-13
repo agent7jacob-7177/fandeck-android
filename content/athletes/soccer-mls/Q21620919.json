@@ -2,7 +2,7 @@
   "id": "Q21620919",
   "name": "Denis Bouanga",
   "sport": "soccer",
-  "reviewed": false,
+  "reviewed": true,
   "description": "Gabonese association football player",
   "birth_date": "1994-11-11",
   "birth_place": "Le Mans",
@@ -102,7 +102,7 @@
     {
       "date": "2014-10-28",
       "kind": "debut",
-      "text": "Bouanga made his professional debut for Lorient in the Coupe de la Ligue against Evian.",
+      "text": "Bouanga made his professional debut in the Coupe de la Ligue, playing the full 90 minutes of a 2–1 win at Evian.",
       "source_url": "https://en.wikipedia.org/wiki/Denis_Bouanga"
     },
     {
@@ -121,7 +121,7 @@
     "https://commons.wikimedia.org/wiki/File:Denis_Bouanga_NYCFC_v_LAFC_17_October_2026-088.jpg"
   ],
   "review": {
-    "status": "checked",
+    "status": "approved",
     "flags": [
       "no_club_stats",
       "record_claim",
@@ -157,8 +157,10 @@
       },
       {
         "type": "event",
-        "text": "Bouanga made his professional debut for Lorient in the Coupe de la Ligue against Evian.",
-        "quote": "Bouanga made his professional debut on 28 October 2014 in the third round of the Coupe de la Ligue, playing the full 90 minutes of a 2–1 win at Evian."
+        "text": "Bouanga made his professional debut in the Coupe de la Ligue, playing the full 90 minutes of a 2–1 win at Evian.",
+        "quote": "Bouanga made his professional debut on 28 October 2014 in the third round of the Coupe de la Ligue, playing the full 90 minutes of a 2–1 win at Evian.",
+        "fixed_from": "Bouanga made his professional debut for Lorient in the Coupe de la Ligue against Evian.",
+        "fix_reason": "spot check (task 830): Lorient not in quote; teams list has Lorient only from July 2015"
       },
       {
         "type": "event",
@@ -185,7 +187,8 @@
       }
     ],
     "drafted_by": "qwen3.6-35b-a3b on agenta7",
-    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check",
+    "approved_by": "Opus spot check, task 830"
   },
   "team": "Los Angeles FC",
   "squad_number": 99

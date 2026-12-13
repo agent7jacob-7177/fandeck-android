@@ -2,7 +2,7 @@
   "id": "Q28800388",
   "name": "Djordje Mihailovic",
   "sport": "soccer",
-  "reviewed": false,
+  "reviewed": true,
   "description": "American soccer player",
   "birth_date": "1998-11-10",
   "countries": [
@@ -75,7 +75,7 @@
   "awards": [],
   "facts": [
     {
-      "text": "He scored 41 goals in 66 matches during his tenure with the Chicago Fire youth academy.",
+      "text": "Mihailovic scored 41 goals in 66 matches during his tenure with the academy.",
       "source_url": "https://en.wikipedia.org/wiki/Djordje_Mihailovic"
     },
     {
@@ -114,7 +114,7 @@
     "https://commons.wikimedia.org/wiki/File:Djordje_Mihailovic_September_2017.jpg"
   ],
   "review": {
-    "status": "checked",
+    "status": "approved",
     "flags": [
       "fewer_than_3_facts",
       "record_claim",
@@ -130,8 +130,10 @@
       },
       {
         "type": "fact",
-        "text": "He scored 41 goals in 66 matches during his tenure with the Chicago Fire youth academy.",
-        "quote": "Mihailovic totaled 41 goals in 66 matches during his tenure with the academy."
+        "text": "Mihailovic scored 41 goals in 66 matches during his tenure with the academy.",
+        "quote": "Mihailovic totaled 41 goals in 66 matches during his tenure with the academy.",
+        "fixed_from": "He scored 41 goals in 66 matches during his tenure with the Chicago Fire youth academy.",
+        "fix_reason": "spot check (task 830): quote says \"the academy\", not Chicago Fire"
       },
       {
         "type": "fact",
@@ -175,7 +177,8 @@
       }
     ],
     "drafted_by": "qwen3.6-35b-a3b on agent07",
-    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check",
+    "approved_by": "Opus spot check, task 830"
   },
   "team": "Toronto FC",
   "squad_number": 10

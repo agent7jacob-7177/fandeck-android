@@ -2,7 +2,7 @@
   "id": "Q87501363",
   "name": "Hunter Sulte",
   "sport": "soccer",
-  "reviewed": false,
+  "reviewed": true,
   "description": "American soccer player",
   "birth_date": "2002-04-25",
   "birth_place": "Anchorage",
@@ -43,11 +43,11 @@
   "awards": [],
   "facts": [
     {
-      "text": "Sulte is the first player from Alaska to sign an MLS Homegrown contract with an MLS club.",
+      "text": "Sulte was the first player from Alaska to sign an MLS Homegrown contract with an MLS club.",
       "source_url": "https://en.wikipedia.org/wiki/Hunter_Sulte"
     },
     {
-      "text": "Sulte stands 6 ft. 7 in. tall, making him the tallest goalkeeper in MLS history to play in a match.",
+      "text": "At 6 ft. 7 in., Sulte became the tallest goalkeeper in MLS history to play in a match at the time.",
       "source_url": "https://en.wikipedia.org/wiki/Hunter_Sulte"
     },
     {
@@ -58,7 +58,7 @@
   "events": [
     {
       "date": "2020-03-07",
-      "kind": "debut",
+      "kind": "other",
       "text": "Sulte appeared for Portland Timbers 2, starting in a 6–1 loss to Phoenix Rising.",
       "source_url": "https://en.wikipedia.org/wiki/Hunter_Sulte"
     },
@@ -84,7 +84,7 @@
     "https://commons.wikimedia.org/wiki/File:Hunter_Sulte_at_Timbers_v_Dynamo_1_November_2026_02.jpg"
   ],
   "review": {
-    "status": "checked",
+    "status": "approved",
     "flags": [
       "no_club_stats",
       "record_claim",
@@ -100,13 +100,17 @@
       },
       {
         "type": "fact",
-        "text": "Sulte is the first player from Alaska to sign an MLS Homegrown contract with an MLS club.",
-        "quote": "He is the first player from Alaska to sign an MLS Homegrown contract with an MLS club."
+        "text": "Sulte was the first player from Alaska to sign an MLS Homegrown contract with an MLS club.",
+        "quote": "He is the first player from Alaska to sign an MLS Homegrown contract with an MLS club.",
+        "fixed_from": "Sulte is the first player from Alaska to sign an MLS Homegrown contract with an MLS club.",
+        "fix_reason": "spot check (task 830): present tense turned into past"
       },
       {
         "type": "fact",
-        "text": "Sulte stands 6 ft. 7 in. tall, making him the tallest goalkeeper in MLS history to play in a match.",
-        "quote": "Sulte, 6 ft. 7 in., became the tallest goalkeeper in MLS history to play in a match."
+        "text": "At 6 ft. 7 in., Sulte became the tallest goalkeeper in MLS history to play in a match at the time.",
+        "quote": "Sulte, 6 ft. 7 in., became the tallest goalkeeper in MLS history to play in a match.",
+        "fixed_from": "Sulte stands 6 ft. 7 in. tall, making him the tallest goalkeeper in MLS history to play in a match.",
+        "fix_reason": "spot check (task 830): present-tense height and an undated record"
       },
       {
         "type": "fact",
@@ -116,7 +120,9 @@
       {
         "type": "event",
         "text": "Sulte appeared for Portland Timbers 2, starting in a 6–1 loss to Phoenix Rising.",
-        "quote": "Sulte appeared for Portland's USL Championship side Portland Timbers 2 on March 7, 2020, starting in a 6–1 loss to Phoenix Rising."
+        "quote": "Sulte appeared for Portland's USL Championship side Portland Timbers 2 on March 7, 2020, starting in a 6–1 loss to Phoenix Rising.",
+        "fixed_from": "Sulte appeared for Portland Timbers 2, starting in a 6–1 loss to Phoenix Rising.",
+        "fix_reason": "spot check (task 830): quote says he \"appeared\", not that it was his debut"
       },
       {
         "type": "event",
@@ -142,7 +148,8 @@
       }
     ],
     "drafted_by": "qwen3.6-35b-a3b on agent7",
-    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check",
+    "approved_by": "Opus spot check, task 830"
   },
   "team": "Portland Timbers",
   "squad_number": 26

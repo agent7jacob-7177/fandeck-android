@@ -2,7 +2,7 @@
   "id": "Q17602824",
   "name": "Kevin Diks",
   "sport": "soccer",
-  "reviewed": false,
+  "reviewed": true,
   "description": "Dutch-Indonesian association football player",
   "birth_date": "1996-10-06",
   "birth_place": "Apeldoorn",
@@ -80,15 +80,11 @@
   "awards": [],
   "facts": [
     {
-      "text": "Diks obtained Indonesian citizenship on 8 November 2024.",
-      "source_url": "https://en.wikipedia.org/wiki/Kevin_Diks"
-    },
-    {
       "text": "He made his Eredivisie debut on 24 August 2014 while playing for Vitesse.",
       "source_url": "https://en.wikipedia.org/wiki/Kevin_Diks"
     },
     {
-      "text": "Diks became the first Indonesian player to appear in the Bundesliga.",
+      "text": "On 24 August 2025, Diks made his Bundesliga debut against Hamburg, becoming the first Indonesian to play in the German top flight.",
       "source_url": "https://en.wikipedia.org/wiki/Kevin_Diks"
     },
     {
@@ -121,7 +117,7 @@
     "https://commons.wikimedia.org/wiki/File:Kevin_Diks_FC_K%C3%B8benhavn_2023.jpg"
   ],
   "review": {
-    "status": "checked",
+    "status": "approved",
     "flags": [
       "no_club_stats",
       "record_claim",
@@ -138,7 +134,9 @@
       {
         "type": "fact",
         "text": "Diks obtained Indonesian citizenship on 8 November 2024.",
-        "quote": "On 8 November 2024, Diks officially obtained Indonesian citizenship."
+        "quote": "On 8 November 2024, Diks officially obtained Indonesian citizenship.",
+        "rejected": true,
+        "reason": "spot check (task 830): citizenship is private life, not football"
       },
       {
         "type": "fact",
@@ -147,8 +145,10 @@
       },
       {
         "type": "fact",
-        "text": "Diks became the first Indonesian player to appear in the Bundesliga.",
-        "quote": "On 24 August 2025, Diks made his Bundesliga debut, entering in the 77th minute as a substitute in a goalless draw against Hamburg, becoming the first Indonesian to play in the German top-flight."
+        "text": "On 24 August 2025, Diks made his Bundesliga debut against Hamburg, becoming the first Indonesian to play in the German top flight.",
+        "quote": "On 24 August 2025, Diks made his Bundesliga debut, entering in the 77th minute as a substitute in a goalless draw against Hamburg, becoming the first Indonesian to play in the German top-flight.",
+        "fixed_from": "Diks became the first Indonesian player to appear in the Bundesliga.",
+        "fix_reason": "spot check (task 830): dated from the quote"
       },
       {
         "type": "fact",
@@ -188,7 +188,8 @@
       }
     ],
     "drafted_by": "qwen3.6-35b-a3b on agent07",
-    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check",
+    "approved_by": "Opus spot check, task 830"
   },
   "team": "Borussia Mönchengladbach",
   "squad_number": 4

@@ -2,7 +2,7 @@
   "id": "Q117847874",
   "name": "Adrián Niño Heredia",
   "sport": "soccer",
-  "reviewed": false,
+  "reviewed": true,
   "description": "Spanish footballer (born 2004)",
   "birth_date": "2004-06-19",
   "birth_place": "Rota",
@@ -22,10 +22,6 @@
   "facts": [
     {
       "text": "He formed a partnership with Abde Raihani, scoring 57 goals together during the 2022–23 season.",
-      "source_url": "https://en.wikipedia.org/wiki/Adri%C3%A1n_Ni%C3%B1o"
-    },
-    {
-      "text": "He became the first player in history to score in every single UEFA Youth League group stage game, netting seven goals in six matches.",
       "source_url": "https://en.wikipedia.org/wiki/Adri%C3%A1n_Ni%C3%B1o"
     },
     {
@@ -49,7 +45,7 @@
     "https://en.wikipedia.org/wiki/Adri%C3%A1n_Ni%C3%B1o"
   ],
   "review": {
-    "status": "checked",
+    "status": "approved",
     "flags": [
       "no_photo",
       "no_teams",
@@ -74,7 +70,9 @@
       {
         "type": "fact",
         "text": "He became the first player in history to score in every single UEFA Youth League group stage game, netting seven goals in six matches.",
-        "quote": "becoming the first player in history to score in every single group stage game, scoring seven in six games."
+        "quote": "becoming the first player in history to score in every single group stage game, scoring seven in six games.",
+        "rejected": true,
+        "reason": "spot check (task 830): 'first player in history' record with no date; quote does not name the UEFA Youth League"
       },
       {
         "type": "fact",
@@ -112,7 +110,8 @@
         "rejected": true
       }
     ],
-    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check",
+    "approved_by": "Opus spot check, task 830"
   },
   "team": "Málaga",
   "squad_number": 21

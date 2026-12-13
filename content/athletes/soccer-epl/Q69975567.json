@@ -2,7 +2,7 @@
   "id": "Q69975567",
   "name": "Evanilson",
   "sport": "soccer",
-  "reviewed": false,
+  "reviewed": true,
   "description": "Brazilian association football player (born 1999)",
   "birth_date": "1999-10-06",
   "birth_place": "Fortaleza",
@@ -55,13 +55,13 @@
     {
       "date": "2022-01-16",
       "kind": "milestone",
-      "text": "Evanilson scored his first league hat-trick for Porto against B SAD.",
+      "text": "Evanilson scored his first hat-trick in the league in a 4–1 away win over B SAD.",
       "source_url": "https://en.wikipedia.org/wiki/Evanilson_(footballer,_born_1999)"
     },
     {
       "date": "2024-06-08",
       "kind": "debut",
-      "text": "Evanilson made his senior debut for Brazil in a friendly against Mexico.",
+      "text": "Evanilson made his debut on 8 June 2024 in a friendly against Mexico at Kyle Field in Texas.",
       "source_url": "https://en.wikipedia.org/wiki/Evanilson_(footballer,_born_1999)"
     }
   ],
@@ -75,7 +75,7 @@
     "https://commons.wikimedia.org/wiki/File:Evanilson_2024.jpg"
   ],
   "review": {
-    "status": "checked",
+    "status": "approved",
     "flags": [
       "no_club_stats",
       "fewer_than_3_facts",
@@ -122,8 +122,10 @@
       },
       {
         "type": "event",
-        "text": "Evanilson scored his first league hat-trick for Porto against B SAD.",
-        "quote": "On 16 January 2022, he scored his first hat-trick in the league in a 4–1 away win over B SAD"
+        "text": "Evanilson scored his first hat-trick in the league in a 4–1 away win over B SAD.",
+        "quote": "On 16 January 2022, he scored his first hat-trick in the league in a 4–1 away win over B SAD",
+        "fixed_from": "Evanilson scored his first league hat-trick for Porto against B SAD.",
+        "fix_reason": "spot check (task 830): quote does not name the club; teams list has no Porto"
       },
       {
         "type": "event",
@@ -134,11 +136,14 @@
       },
       {
         "type": "event",
-        "text": "Evanilson made his senior debut for Brazil in a friendly against Mexico.",
-        "quote": "He made his debut on 8 June 2024 in a friendly against Mexico at Kyle Field in Texas, United States."
+        "text": "Evanilson made his debut on 8 June 2024 in a friendly against Mexico at Kyle Field in Texas.",
+        "quote": "He made his debut on 8 June 2024 in a friendly against Mexico at Kyle Field in Texas, United States.",
+        "fixed_from": "Evanilson made his senior debut for Brazil in a friendly against Mexico.",
+        "fix_reason": "spot check (task 830): quote does not name the team or say 'senior'"
       }
     ],
-    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check",
+    "approved_by": "Opus spot check, task 830"
   },
   "team": "Bournemouth",
   "squad_number": 9

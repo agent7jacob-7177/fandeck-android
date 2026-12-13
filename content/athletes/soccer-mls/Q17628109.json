@@ -2,7 +2,7 @@
   "id": "Q17628109",
   "name": "Cristian Espinoza",
   "sport": "soccer",
-  "reviewed": false,
+  "reviewed": true,
   "description": "Argentine footballer",
   "birth_date": "1995-04-03",
   "birth_place": "Buenos Aires",
@@ -135,7 +135,7 @@
   "awards": [],
   "facts": [
     {
-      "text": "Espinoza became the San Jose Earthquakes' all-time assist leader with 51 assists.",
+      "text": "On July 12, 2023, Espinoza became the San Jose Earthquakes' all-time assist leader, with 51 assists.",
       "source_url": "https://en.wikipedia.org/wiki/Cristian_Espinoza"
     },
     {
@@ -172,7 +172,7 @@
     "https://commons.wikimedia.org/wiki/File:Cristian_Espinoza_NYCFC_v_Nashville_4_Sep_2026-044_(cropped).jpg"
   ],
   "review": {
-    "status": "checked",
+    "status": "approved",
     "flags": [
       "fewer_than_3_facts",
       "record_claim",
@@ -188,8 +188,10 @@
       },
       {
         "type": "fact",
-        "text": "Espinoza became the San Jose Earthquakes' all-time assist leader with 51 assists.",
-        "quote": "becoming the club's all-time assist leader with 51 on July 12, 2023"
+        "text": "On July 12, 2023, Espinoza became the San Jose Earthquakes' all-time assist leader, with 51 assists.",
+        "quote": "becoming the club's all-time assist leader with 51 on July 12, 2023",
+        "fixed_from": "Espinoza became the San Jose Earthquakes' all-time assist leader with 51 assists.",
+        "fix_reason": "spot check (task 830): the quote dates it to July 12, 2023"
       },
       {
         "type": "fact",
@@ -233,7 +235,8 @@
       }
     ],
     "drafted_by": "qwen3.6-35b-a3b on agenta7",
-    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check",
+    "approved_by": "Opus spot check, task 830"
   },
   "team": "Nashville SC",
   "squad_number": 7

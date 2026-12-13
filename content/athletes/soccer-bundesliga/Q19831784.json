@@ -2,7 +2,7 @@
   "id": "Q19831784",
   "name": "Luca Waldschmidt",
   "sport": "soccer",
-  "reviewed": false,
+  "reviewed": true,
   "description": "German association football player",
   "birth_date": "1996-05-19",
   "birth_place": "Siegen",
@@ -105,10 +105,6 @@
       "source_url": "https://en.wikipedia.org/wiki/Luca_Waldschmidt"
     },
     {
-      "text": "He finished as the top scorer of the 2019 UEFA European Under-21 Championship with seven goals.",
-      "source_url": "https://en.wikipedia.org/wiki/Luca_Waldschmidt"
-    },
-    {
       "text": "Waldschmidt scored his first senior international goal in a friendly match against Turkey on 7 October 2020.",
       "source_url": "https://en.wikipedia.org/wiki/Luca_Waldschmidt"
     }
@@ -129,7 +125,7 @@
     {
       "date": "2019",
       "kind": "record",
-      "text": "Waldschmidt broke the previous record of Pierre Littbarski by scoring seven goals in the UEFA European Under-21 Championship.",
+      "text": "Waldschmidt finished as top scorer of the 2019 UEFA European Under-21 Championship with seven goals, breaking Pierre Littbarski's record of six goals from 1982.",
       "source_url": "https://en.wikipedia.org/wiki/Luca_Waldschmidt"
     }
   ],
@@ -142,7 +138,7 @@
     "https://commons.wikimedia.org/wiki/File:WaldschmidtSLB2021.png"
   ],
   "review": {
-    "status": "checked",
+    "status": "approved",
     "flags": [
       "record_claim",
       "club_not_in_teams",
@@ -164,7 +160,9 @@
       {
         "type": "fact",
         "text": "He finished as the top scorer of the 2019 UEFA European Under-21 Championship with seven goals.",
-        "quote": "He finished as the top scorer of the 2019 UEFA European Under-21 Championship with seven goals"
+        "quote": "He finished as the top scorer of the 2019 UEFA European Under-21 Championship with seven goals",
+        "rejected": true,
+        "reason": "spot check (task 830): repeats event 2"
       },
       {
         "type": "fact",
@@ -195,12 +193,15 @@
       },
       {
         "type": "event",
-        "text": "Waldschmidt broke the previous record of Pierre Littbarski by scoring seven goals in the UEFA European Under-21 Championship.",
-        "quote": "He finished as the top scorer of the 2019 UEFA European Under-21 Championship with seven goals, breaking the previous record of his compatriot, Pierre Littbarski, who scored six goals in the 1982 UEFA European Under-21 Championship."
+        "text": "Waldschmidt finished as top scorer of the 2019 UEFA European Under-21 Championship with seven goals, breaking Pierre Littbarski's record of six goals from 1982.",
+        "quote": "He finished as the top scorer of the 2019 UEFA European Under-21 Championship with seven goals, breaking the previous record of his compatriot, Pierre Littbarski, who scored six goals in the 1982 UEFA European Under-21 Championship.",
+        "fixed_from": "Waldschmidt broke the previous record of Pierre Littbarski by scoring seven goals in the UEFA European Under-21 Championship.",
+        "fix_reason": "spot check (task 830): folds in the top-scorer fact from the same quote"
       }
     ],
     "drafted_by": "qwen3.6-35b-a3b on agent07",
-    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check",
+    "approved_by": "Opus spot check, task 830"
   },
   "team": "1. FC Köln",
   "squad_number": 7

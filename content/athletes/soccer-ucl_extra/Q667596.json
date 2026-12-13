@@ -2,7 +2,7 @@
   "id": "Q667596",
   "name": "Yann Sommer",
   "sport": "soccer",
-  "reviewed": false,
+  "reviewed": true,
   "description": "Swiss association football player",
   "birth_date": "1988-12-17",
   "birth_place": "Morges",
@@ -183,16 +183,7 @@
     }
   ],
   "awards": [],
-  "facts": [
-    {
-      "text": "Sommer set a Bundesliga record with 19 saves in a single match against Bayern Munich.",
-      "source_url": "https://en.wikipedia.org/wiki/Yann_Sommer"
-    },
-    {
-      "text": "Sommer retired from international football in August 2024.",
-      "source_url": "https://en.wikipedia.org/wiki/Yann_Sommer"
-    }
-  ],
+  "facts": [],
   "events": [
     {
       "date": "2009-02-07",
@@ -230,7 +221,7 @@
     "https://commons.wikimedia.org/wiki/File:Yann_Sommer_(cropped).jpg"
   ],
   "review": {
-    "status": "checked",
+    "status": "approved",
     "flags": [
       "fewer_than_3_facts",
       "record_claim",
@@ -253,12 +244,16 @@
       {
         "type": "fact",
         "text": "Sommer set a Bundesliga record with 19 saves in a single match against Bayern Munich.",
-        "quote": "Sommer made 19 saves in a 1–1 away draw against Bayern Munich, to be a Bundesliga record."
+        "quote": "Sommer made 19 saves in a 1–1 away draw against Bayern Munich, to be a Bundesliga record.",
+        "rejected": true,
+        "reason": "spot check (task 830): repeats the 27 August 2022 record event"
       },
       {
         "type": "fact",
         "text": "Sommer retired from international football in August 2024.",
-        "quote": "before retiring from international play in August 2024."
+        "quote": "before retiring from international play in August 2024.",
+        "rejected": true,
+        "reason": "spot check (task 830): repeats the 19 August 2024 retirement event"
       },
       {
         "type": "event",
@@ -288,7 +283,8 @@
       }
     ],
     "drafted_by": "qwen3.6-35b-a3b on agent007",
-    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check",
+    "approved_by": "Opus spot check, task 830"
   },
   "team": "Club Brugge",
   "squad_number": 1

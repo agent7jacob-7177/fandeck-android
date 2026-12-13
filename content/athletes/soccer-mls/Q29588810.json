@@ -2,7 +2,7 @@
   "id": "Q29588810",
   "name": "Brandon Vazquez",
   "sport": "soccer",
-  "reviewed": false,
+  "reviewed": true,
   "description": "American soccer player",
   "birth_date": "1998-10-14",
   "birth_place": "Chula Vista",
@@ -133,7 +133,7 @@
   "awards": [],
   "facts": [
     {
-      "text": "Vázquez set the record for the most goals in a single season in FC Cincinnati history.",
+      "text": "Vázquez set the record for the most goals in a single season in FC Cincinnati history at the time.",
       "source_url": "https://en.wikipedia.org/wiki/Brandon_V%C3%A1zquez"
     },
     {
@@ -172,7 +172,7 @@
     "https://commons.wikimedia.org/wiki/File:Brandon_Vazquez.jpg"
   ],
   "review": {
-    "status": "checked",
+    "status": "approved",
     "flags": [
       "fewer_than_3_facts",
       "record_claim",
@@ -194,8 +194,10 @@
       },
       {
         "type": "fact",
-        "text": "Vázquez set the record for the most goals in a single season in FC Cincinnati history.",
-        "quote": "Brandon Vazquez has already set the record for the most goals in a single season in FC Cincinnati history."
+        "text": "Vázquez set the record for the most goals in a single season in FC Cincinnati history at the time.",
+        "quote": "Brandon Vazquez has already set the record for the most goals in a single season in FC Cincinnati history.",
+        "fixed_from": "Vázquez set the record for the most goals in a single season in FC Cincinnati history.",
+        "fix_reason": "spot check (task 830): single-season club record with no date, made a past record"
       },
       {
         "type": "fact",
@@ -237,7 +239,8 @@
       }
     ],
     "drafted_by": "qwen3.6-35b-a3b on agenta7",
-    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check",
+    "approved_by": "Opus spot check, task 830"
   },
   "team": "Austin FC",
   "squad_number": 9

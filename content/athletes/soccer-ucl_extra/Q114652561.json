@@ -2,7 +2,7 @@
   "id": "Q114652561",
   "name": "Carlos Forbs",
   "sport": "soccer",
-  "reviewed": false,
+  "reviewed": true,
   "description": "Portuguese footballer (born 2004)",
   "birth_date": "2004-03-19",
   "birth_place": "Sintra",
@@ -33,11 +33,11 @@
       "source_url": "https://en.wikipedia.org/wiki/Carlos_Forbs"
     },
     {
-      "text": "He changed his playing surname to Forbs, using his mother's surname, when he joined Ajax in August 2023.",
+      "text": "Formerly known as Carlos Borges, Forbs has played as Carlos Forbs since he joined Ajax in August 2023.",
       "source_url": "https://en.wikipedia.org/wiki/Carlos_Forbs"
     },
     {
-      "text": "Forbs won the UEFA European Under-19 Championship Team of the Tournament in 2023.",
+      "text": "Forbs was named in the UEFA European Under-19 Championship Team of the Tournament in 2023.",
       "source_url": "https://en.wikipedia.org/wiki/Carlos_Forbs"
     }
   ],
@@ -45,7 +45,7 @@
     {
       "date": "2015",
       "kind": "other",
-      "text": "Forbs joined the Manchester City academy after moving to England at age 11.",
+      "text": "Forbs joined the Manchester City academy in 2015, having moved to England at the age of around 11.",
       "source_url": "https://en.wikipedia.org/wiki/Carlos_Forbs"
     }
   ],
@@ -59,7 +59,7 @@
     "https://commons.wikimedia.org/wiki/File:Carlos_Forbs).jpg"
   ],
   "review": {
-    "status": "checked",
+    "status": "approved",
     "flags": [
       "no_teams",
       "club_not_in_teams",
@@ -80,18 +80,24 @@
       },
       {
         "type": "fact",
-        "text": "He changed his playing surname to Forbs, using his mother's surname, when he joined Ajax in August 2023.",
-        "quote": "Formerly known as Carlos Borges, the player has opted to play using his mother's surname as Carlos Forbs since he joined Ajax in August 2023."
+        "text": "Formerly known as Carlos Borges, Forbs has played as Carlos Forbs since he joined Ajax in August 2023.",
+        "quote": "Formerly known as Carlos Borges, the player has opted to play using his mother's surname as Carlos Forbs since he joined Ajax in August 2023.",
+        "fixed_from": "He changed his playing surname to Forbs, using his mother's surname, when he joined Ajax in August 2023.",
+        "fix_reason": "spot check (task 830): family detail removed; kept the playing name"
       },
       {
         "type": "fact",
-        "text": "Forbs won the UEFA European Under-19 Championship Team of the Tournament in 2023.",
-        "quote": "UEFA European Under-19 Championship Team of the Tournament: 2023"
+        "text": "Forbs was named in the UEFA European Under-19 Championship Team of the Tournament in 2023.",
+        "quote": "UEFA European Under-19 Championship Team of the Tournament: 2023",
+        "fixed_from": "Forbs won the UEFA European Under-19 Championship Team of the Tournament in 2023.",
+        "fix_reason": "spot check (task 830): a team of the tournament is a selection, not something won"
       },
       {
         "type": "event",
-        "text": "Forbs joined the Manchester City academy after moving to England at age 11.",
-        "quote": "He moved to England at the age of around 11, where he attended high-school at the Cooperative Academy of Leeds, but soon caught the eye of many Premier League scouts, joining the Manchester City academy in 2015."
+        "text": "Forbs joined the Manchester City academy in 2015, having moved to England at the age of around 11.",
+        "quote": "He moved to England at the age of around 11, where he attended high-school at the Cooperative Academy of Leeds, but soon caught the eye of many Premier League scouts, joining the Manchester City academy in 2015.",
+        "fixed_from": "Forbs joined the Manchester City academy after moving to England at age 11.",
+        "fix_reason": "spot check (task 830): quote says 'around 11'"
       },
       {
         "type": "event",
@@ -119,7 +125,8 @@
       }
     ],
     "drafted_by": "qwen3.6-35b-a3b on agent007",
-    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check",
+    "approved_by": "Opus spot check, task 830"
   },
   "team": "Club Brugge",
   "squad_number": 9

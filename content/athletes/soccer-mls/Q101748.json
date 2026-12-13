@@ -2,7 +2,7 @@
   "id": "Q101748",
   "name": "Hany Mukhtar",
   "sport": "soccer",
-  "reviewed": false,
+  "reviewed": true,
   "description": "German footballer",
   "birth_date": "1995-03-21",
   "birth_place": "Berlin",
@@ -192,7 +192,7 @@
       "source_url": "https://en.wikipedia.org/wiki/Hany_Mukhtar"
     },
     {
-      "text": "Mukhtar scored the only winning goal for Germany U19 in the 2014 UEFA European Under-19 Championship final.",
+      "text": "Mukhtar scored the only goal of the 2014 UEFA European Under-19 Championship final for the Germany U19 national team, against Portugal.",
       "source_url": "https://en.wikipedia.org/wiki/Hany_Mukhtar"
     }
   ],
@@ -212,7 +212,7 @@
     {
       "date": "2016-07-24",
       "kind": "debut",
-      "text": "Mukhtar made his Danish Superliga debut for Brøndby IF, replacing Andrew Hjulsager in a 2–0 win over Silkeborg IF.",
+      "text": "Mukhtar made his Danish Superliga debut replacing Andrew Hjulsager in a 2–0 away win over Silkeborg IF.",
       "source_url": "https://en.wikipedia.org/wiki/Hany_Mukhtar"
     },
     {
@@ -237,7 +237,7 @@
     "https://commons.wikimedia.org/wiki/File:Hany_Mukhtar_Revolution_Nashville_6.25.25-074_(cropped).jpg"
   ],
   "review": {
-    "status": "checked",
+    "status": "approved",
     "flags": [
       "record_claim",
       "no_national_spell"
@@ -267,8 +267,10 @@
       },
       {
         "type": "fact",
-        "text": "Mukhtar scored the only winning goal for Germany U19 in the 2014 UEFA European Under-19 Championship final.",
-        "quote": "Mukhtar scored the only and winning goal for the Germany U19 national team in the 2014 UEFA European Under-19 Championship final against Portugal."
+        "text": "Mukhtar scored the only goal of the 2014 UEFA European Under-19 Championship final for the Germany U19 national team, against Portugal.",
+        "quote": "Mukhtar scored the only and winning goal for the Germany U19 national team in the 2014 UEFA European Under-19 Championship final against Portugal.",
+        "fixed_from": "Mukhtar scored the only winning goal for Germany U19 in the 2014 UEFA European Under-19 Championship final.",
+        "fix_reason": "spot check (task 830): \"only winning goal\" misreads \"the only and winning goal\""
       },
       {
         "type": "event",
@@ -282,8 +284,10 @@
       },
       {
         "type": "event",
-        "text": "Mukhtar made his Danish Superliga debut for Brøndby IF, replacing Andrew Hjulsager in a 2–0 win over Silkeborg IF.",
-        "quote": "On 24 July 2016, he made his Danish Superliga debut by replacing Andrew Hjulsager for the final fifteen minutes of a 2–0 away win over Silkeborg IF."
+        "text": "Mukhtar made his Danish Superliga debut replacing Andrew Hjulsager in a 2–0 away win over Silkeborg IF.",
+        "quote": "On 24 July 2016, he made his Danish Superliga debut by replacing Andrew Hjulsager for the final fifteen minutes of a 2–0 away win over Silkeborg IF.",
+        "fixed_from": "Mukhtar made his Danish Superliga debut for Brøndby IF, replacing Andrew Hjulsager in a 2–0 win over Silkeborg IF.",
+        "fix_reason": "spot check (task 830): Brøndby is not in the quote or the teams list"
       },
       {
         "type": "event",
@@ -297,7 +301,8 @@
       }
     ],
     "drafted_by": "qwen3.6-35b-a3b on agenta7",
-    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check",
+    "approved_by": "Opus spot check, task 830"
   },
   "team": "Nashville SC",
   "squad_number": 10

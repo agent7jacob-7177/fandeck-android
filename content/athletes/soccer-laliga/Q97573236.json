@@ -2,7 +2,7 @@
   "id": "Q97573236",
   "name": "Raúl Moro",
   "sport": "soccer",
-  "reviewed": false,
+  "reviewed": true,
   "description": "Spanish association football player",
   "birth_date": "2002-12-05",
   "birth_place": "Abrera",
@@ -113,7 +113,7 @@
       "source_url": "https://en.wikipedia.org/wiki/Ra%C3%BAl_Moro"
     },
     {
-      "text": "Raúl Moro scored his first professional goal on 8 October 2022 while playing for Ternana.",
+      "text": "Raúl Moro scored his first professional goal on 8 October 2022, in a 3–0 win against Palermo.",
       "source_url": "https://en.wikipedia.org/wiki/Ra%C3%BAl_Moro"
     },
     {
@@ -135,7 +135,7 @@
     "https://commons.wikimedia.org/wiki/File:Ra%C3%BAl_Moro_en_la_tienda_Movistar.jpg"
   ],
   "review": {
-    "status": "checked",
+    "status": "approved",
     "flags": [
       "no_club_stats",
       "club_not_in_teams",
@@ -155,8 +155,10 @@
       },
       {
         "type": "fact",
-        "text": "Raúl Moro scored his first professional goal on 8 October 2022 while playing for Ternana.",
-        "quote": "He scored his first professional goal on 8 October 2022 in a 3–0 win against Palermo."
+        "text": "Raúl Moro scored his first professional goal on 8 October 2022, in a 3–0 win against Palermo.",
+        "quote": "He scored his first professional goal on 8 October 2022 in a 3–0 win against Palermo.",
+        "fixed_from": "Raúl Moro scored his first professional goal on 8 October 2022 while playing for Ternana.",
+        "fix_reason": "spot check (task 830): quote does not name the club; teams list has Lazio and Ternana in 2022"
       },
       {
         "type": "fact",
@@ -202,7 +204,8 @@
         "reason": "check: same quote as a kept fact"
       }
     ],
-    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check",
+    "approved_by": "Opus spot check, task 830"
   },
   "team": "Osasuna",
   "squad_number": 18

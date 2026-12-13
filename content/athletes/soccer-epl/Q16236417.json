@@ -2,7 +2,7 @@
   "id": "Q16236417",
   "name": "Luke O'Nien",
   "sport": "soccer",
-  "reviewed": false,
+  "reviewed": true,
   "description": "English footballer (born 1994)",
   "birth_date": "1994-11-21",
   "birth_place": "Hemel Hempstead",
@@ -84,10 +84,6 @@
     {
       "text": "O'Nien was named Sunderland's club captain ahead of the 2024–25 season.",
       "source_url": "https://en.wikipedia.org/wiki/Luke_O'Nien"
-    },
-    {
-      "text": "O'Nien is eligible to play international football for either England or Singapore.",
-      "source_url": "https://en.wikipedia.org/wiki/Luke_O'Nien"
     }
   ],
   "events": [
@@ -102,12 +98,6 @@
       "kind": "milestone",
       "text": "O'Nien scored his first professional goal for Wycombe Wanderers in a 3–2 defeat to Northampton.",
       "source_url": "https://en.wikipedia.org/wiki/Luke_O'Nien"
-    },
-    {
-      "date": "2025",
-      "kind": "record",
-      "text": "Sunderland won the Championship play-offs, ending an eight-year wait to return to the Premier League.",
-      "source_url": "https://en.wikipedia.org/wiki/Luke_O'Nien"
     }
   ],
   "links": {
@@ -119,7 +109,7 @@
     "https://commons.wikimedia.org/wiki/File:Luke_O%27nien,_Play-off_Semi_FInals_2025.jpg"
   ],
   "review": {
-    "status": "checked",
+    "status": "approved",
     "flags": [
       "club_not_in_teams",
       "no_national_spell"
@@ -150,7 +140,9 @@
       {
         "type": "fact",
         "text": "O'Nien is eligible to play international football for either England or Singapore.",
-        "quote": "Owing to his ancestry, O'Nien is eligible to play international football for either the England or Singapore national teams."
+        "quote": "Owing to his ancestry, O'Nien is eligible to play international football for either the England or Singapore national teams.",
+        "rejected": true,
+        "reason": "spot check (task 830): eligibility/heritage is private life, not football"
       },
       {
         "type": "event",
@@ -171,7 +163,9 @@
       {
         "type": "event",
         "text": "Sunderland won the Championship play-offs, ending an eight-year wait to return to the Premier League.",
-        "quote": "On 24 May 2025, Sunderland ended their eight-year wait to return to the Premier League after beating Sheffield United 2–1 with an injury-time winner in the Championship play-off final."
+        "quote": "On 24 May 2025, Sunderland ended their eight-year wait to return to the Premier League after beating Sheffield United 2–1 with an injury-time winner in the Championship play-off final.",
+        "rejected": true,
+        "reason": "spot check (task 830): about the club's promotion, not the player"
       },
       {
         "type": "event",
@@ -180,7 +174,8 @@
         "rejected": true
       }
     ],
-    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check",
+    "approved_by": "Opus spot check, task 830"
   },
   "team": "Sunderland",
   "squad_number": 13

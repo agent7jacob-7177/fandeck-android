@@ -2,7 +2,7 @@
   "id": "Q27518278",
   "name": "Joey Veerman",
   "sport": "soccer",
-  "reviewed": false,
+  "reviewed": true,
   "description": "Dutch association football player (born 1998)",
   "birth_date": "1998-11-19",
   "birth_place": "Purmerend",
@@ -145,7 +145,7 @@
     "https://commons.wikimedia.org/wiki/File:Joey_Veerman_sc_Heerenveen.png"
   ],
   "review": {
-    "status": "checked",
+    "status": "approved",
     "flags": [
       "record_claim",
       "no_national_spell"
@@ -207,7 +207,8 @@
       }
     ],
     "drafted_by": "qwen3.6-35b-a3b on agent7",
-    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check",
+    "approved_by": "Opus spot check, task 830"
   },
   "team": "Borussia Dortmund",
   "squad_number": 25

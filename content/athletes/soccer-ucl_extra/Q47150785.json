@@ -2,7 +2,7 @@
   "id": "Q47150785",
   "name": "Ola Brynhildsen",
   "sport": "soccer",
-  "reviewed": false,
+  "reviewed": true,
   "description": "Norwegian association football player",
   "birth_date": "1999-04-27",
   "birth_place": "Bærum Municipality",
@@ -37,19 +37,8 @@
     }
   ],
   "awards": [],
-  "facts": [
-    {
-      "text": "He is the son of Rune Brynhildsen.",
-      "source_url": "https://en.wikipedia.org/wiki/Ola_Brynhildsen"
-    }
-  ],
+  "facts": [],
   "events": [
-    {
-      "date": "2020-05-20",
-      "kind": "other",
-      "text": "Molde and Stabæk concluded the deal for Brynhildsen.",
-      "source_url": "https://en.wikipedia.org/wiki/Ola_Brynhildsen"
-    },
     {
       "date": "2023-09-01",
       "kind": "other",
@@ -66,7 +55,7 @@
     "https://en.wikipedia.org/wiki/Ola_Brynhildsen"
   ],
   "review": {
-    "status": "checked",
+    "status": "approved",
     "flags": [
       "no_photo",
       "no_club_stats",
@@ -85,7 +74,9 @@
       {
         "type": "fact",
         "text": "He is the son of Rune Brynhildsen.",
-        "quote": "He is a son of Rune Brynhildsen."
+        "quote": "He is a son of Rune Brynhildsen.",
+        "rejected": true,
+        "reason": "spot check (task 830): family, private life"
       },
       {
         "type": "fact",
@@ -108,7 +99,9 @@
       {
         "type": "event",
         "text": "Molde and Stabæk concluded the deal for Brynhildsen.",
-        "quote": "On 20 May 2020, Molde and Stabæk concluded the deal."
+        "quote": "On 20 May 2020, Molde and Stabæk concluded the deal.",
+        "rejected": true,
+        "reason": "spot check (task 830): 'the deal' is not readable on its own: the quote does not say what was agreed"
       },
       {
         "type": "event",
@@ -124,7 +117,8 @@
       }
     ],
     "drafted_by": "qwen3.6-35b-a3b on agent007",
-    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check",
+    "approved_by": "Opus spot check, task 830"
   },
   "team": "Bodø/Glimt",
   "squad_number": 17

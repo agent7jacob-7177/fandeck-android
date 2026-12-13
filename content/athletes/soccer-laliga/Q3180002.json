@@ -2,7 +2,7 @@
   "id": "Q3180002",
   "name": "Jonathan Castro Otto",
   "sport": "soccer",
-  "reviewed": false,
+  "reviewed": true,
   "description": "Spanish footballer",
   "birth_date": "1994-03-03",
   "birth_place": "Vigo",
@@ -178,12 +178,7 @@
     }
   ],
   "awards": [],
-  "facts": [
-    {
-      "text": "He is the first club player to win the Premier League Goal of the Month award since the accolade's creation in 2016.",
-      "source_url": "https://en.wikipedia.org/wiki/Jonny_Otto"
-    }
-  ],
+  "facts": [],
   "events": [
     {
       "date": "2012-09-01",
@@ -199,14 +194,14 @@
     },
     {
       "date": "2023-03-31",
-      "kind": "record",
-      "text": "Jonny was awarded the Premier League Goal of the Month for March 2023.",
+      "kind": "other",
+      "text": "Jonny was awarded the Premier League Goal of the Month.",
       "source_url": "https://en.wikipedia.org/wiki/Jonny_Otto"
     },
     {
       "date": "2024-01-26",
       "kind": "other",
-      "text": "Jonny's contract with Wolverhampton Wanderers was cancelled by mutual consent.",
+      "text": "Jonny's contract was cancelled by mutual consent.",
       "source_url": "https://en.wikipedia.org/wiki/Jonny_Otto"
     }
   ],
@@ -220,7 +215,7 @@
     "https://commons.wikimedia.org/wiki/File:Jonathan_Castro_Otto.JPG"
   ],
   "review": {
-    "status": "checked",
+    "status": "approved",
     "flags": [
       "fewer_than_3_facts",
       "record_claim",
@@ -250,7 +245,9 @@
       {
         "type": "fact",
         "text": "He is the first club player to win the Premier League Goal of the Month award since the accolade's creation in 2016.",
-        "quote": "This also represented the first occasion a club player had won the accolade since its creation in 2016"
+        "quote": "This also represented the first occasion a club player had won the accolade since its creation in 2016",
+        "rejected": true,
+        "reason": "spot check (task 830): present-tense 'first' claim with no date; quote does not name the award"
       },
       {
         "type": "fact",
@@ -276,16 +273,21 @@
       },
       {
         "type": "event",
-        "text": "Jonny was awarded the Premier League Goal of the Month for March 2023.",
-        "quote": "On 31 March 2023, Jonny was awarded with the Premier League Goal of the Month"
+        "text": "Jonny was awarded the Premier League Goal of the Month.",
+        "quote": "On 31 March 2023, Jonny was awarded with the Premier League Goal of the Month",
+        "fixed_from": "Jonny was awarded the Premier League Goal of the Month for March 2023.",
+        "fix_reason": "spot check (task 830): an award, not a record; quote does not say which month it was for"
       },
       {
         "type": "event",
-        "text": "Jonny's contract with Wolverhampton Wanderers was cancelled by mutual consent.",
-        "quote": "on 26 January 2024 his contract was cancelled by mutual consent"
+        "text": "Jonny's contract was cancelled by mutual consent.",
+        "quote": "on 26 January 2024 his contract was cancelled by mutual consent",
+        "fixed_from": "Jonny's contract with Wolverhampton Wanderers was cancelled by mutual consent.",
+        "fix_reason": "spot check (task 830): quote does not name the club; teams list has Wolves and PAOK in 2024"
       }
     ],
-    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check",
+    "approved_by": "Opus spot check, task 830"
   },
   "team": "Alavés",
   "squad_number": 17

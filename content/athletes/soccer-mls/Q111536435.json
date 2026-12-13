@@ -2,7 +2,7 @@
   "id": "Q111536435",
   "name": "Luka Gavran",
   "sport": "soccer",
-  "reviewed": false,
+  "reviewed": true,
   "description": "Canadian soccer player",
   "birth_date": "2000-05-09",
   "birth_place": "Hamilton",
@@ -63,7 +63,7 @@
     {
       "date": "2017",
       "kind": "milestone",
-      "text": "Gavran won a Vase Cup title in Northern Ireland with GPS Academy.",
+      "text": "Gavran won a Vase Cup title in Northern Ireland with GPS.",
       "source_url": "https://en.wikipedia.org/wiki/Luka_Gavran"
     },
     {
@@ -74,7 +74,7 @@
     },
     {
       "date": "2026-04-22",
-      "kind": "record",
+      "kind": "milestone",
       "text": "Gavran scored a goal against Philadelphia Union, becoming the third goalkeeper in MLS history to do so.",
       "source_url": "https://en.wikipedia.org/wiki/Luka_Gavran"
     }
@@ -88,7 +88,7 @@
     "https://commons.wikimedia.org/wiki/File:Luka_Gavran.jpg"
   ],
   "review": {
-    "status": "checked",
+    "status": "approved",
     "flags": [
       "no_club_stats",
       "fewer_than_3_facts",
@@ -120,8 +120,10 @@
       },
       {
         "type": "event",
-        "text": "Gavran won a Vase Cup title in Northern Ireland with GPS Academy.",
-        "quote": "With GPS he won a Vase Cup title in Northern Ireland in 2017"
+        "text": "Gavran won a Vase Cup title in Northern Ireland with GPS.",
+        "quote": "With GPS he won a Vase Cup title in Northern Ireland in 2017",
+        "fixed_from": "Gavran won a Vase Cup title in Northern Ireland with GPS Academy.",
+        "fix_reason": "spot check (task 830): quote says \"GPS\""
       },
       {
         "type": "event",
@@ -143,11 +145,14 @@
       {
         "type": "event",
         "text": "Gavran scored a goal against Philadelphia Union, becoming the third goalkeeper in MLS history to do so.",
-        "quote": "On April 22, 2026, Gavran scored against Philadelphia Union in stoppage time to secure a 3–3 home draw; with his goal, he became the third goalkeeper in league history to do so"
+        "quote": "On April 22, 2026, Gavran scored against Philadelphia Union in stoppage time to secure a 3–3 home draw; with his goal, he became the third goalkeeper in league history to do so",
+        "fixed_from": "Gavran scored a goal against Philadelphia Union, becoming the third goalkeeper in MLS history to do so.",
+        "fix_reason": "spot check (task 830): a goalkeeper goal, not a record"
       }
     ],
     "drafted_by": "qwen3.6-35b-a3b on agent07",
-    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check",
+    "approved_by": "Opus spot check, task 830"
   },
   "team": "Toronto FC",
   "squad_number": 1

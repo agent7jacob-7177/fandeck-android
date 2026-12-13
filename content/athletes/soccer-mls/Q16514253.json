@@ -2,7 +2,7 @@
   "id": "Q16514253",
   "name": "Marcus Ingvartsen",
   "sport": "soccer",
-  "reviewed": false,
+  "reviewed": true,
   "description": "Danish association football player",
   "birth_date": "1996-01-04",
   "birth_place": "Farum",
@@ -116,11 +116,7 @@
       "source_url": "https://en.wikipedia.org/wiki/Marcus_Ingvartsen"
     },
     {
-      "text": "Ingvartsen scored 30 goals in 76 matches for FC Nordsjælland before leaving the club.",
-      "source_url": "https://en.wikipedia.org/wiki/Marcus_Ingvartsen"
-    },
-    {
-      "text": "He is the all-time leading goalscorer for the Danish U21 national team with 17 goals.",
+      "text": "Ingvartsen scored 30 goals in 76 matches for FC Nordsjælland.",
       "source_url": "https://en.wikipedia.org/wiki/Marcus_Ingvartsen"
     },
     {
@@ -152,7 +148,7 @@
     "https://commons.wikimedia.org/wiki/File:Marcus_Ingvartsen_Red_Bulls_v_San_Diego_10_October_2026-141.jpg"
   ],
   "review": {
-    "status": "checked",
+    "status": "approved",
     "flags": [
       "no_club_stats",
       "record_claim",
@@ -166,13 +162,17 @@
       },
       {
         "type": "fact",
-        "text": "Ingvartsen scored 30 goals in 76 matches for FC Nordsjælland before leaving the club.",
-        "quote": "He went on to score 30 goals in 76 matches for Nordsjælland."
+        "text": "Ingvartsen scored 30 goals in 76 matches for FC Nordsjælland.",
+        "quote": "He went on to score 30 goals in 76 matches for Nordsjælland.",
+        "fixed_from": "Ingvartsen scored 30 goals in 76 matches for FC Nordsjælland before leaving the club.",
+        "fix_reason": "spot check (task 830): \"before leaving the club\" is not in the quote"
       },
       {
         "type": "fact",
         "text": "He is the all-time leading goalscorer for the Danish U21 national team with 17 goals.",
-        "quote": "Ingvartsen is the all-time leading goalscorer for the Danish U21 national team. He surpassed Peter Møller on the all-time list to reach 17 goals"
+        "quote": "Ingvartsen is the all-time leading goalscorer for the Danish U21 national team. He surpassed Peter Møller on the all-time list to reach 17 goals",
+        "rejected": true,
+        "reason": "spot check (task 830): present-tense all-time U21 top scorer, no date"
       },
       {
         "type": "fact",
@@ -211,7 +211,8 @@
       }
     ],
     "drafted_by": "qwen3.6-35b-a3b on agent07",
-    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check",
+    "approved_by": "Opus spot check, task 830"
   },
   "team": "San Diego FC",
   "squad_number": 7

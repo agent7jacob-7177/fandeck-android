@@ -2,7 +2,7 @@
   "id": "Q5550103",
   "name": "Gerard Moreno",
   "sport": "soccer",
-  "reviewed": false,
+  "reviewed": true,
   "description": "Spanish association football player",
   "birth_date": "1992-04-07",
   "birth_place": "Santa Perpètua de Mogoda",
@@ -125,18 +125,14 @@
   "awards": [],
   "facts": [
     {
-      "text": "Moreno scored his 100th competitive goal for Villarreal in his 222nd appearance.",
-      "source_url": "https://en.wikipedia.org/wiki/Gerard_Moreno"
-    },
-    {
-      "text": "He surpassed Giuseppe Rossi to become Villarreal's second all-time top scorer with 83 goals.",
+      "text": "On 12 November 2022, Moreno scored his 100th competitive goal for Villarreal, in his 222nd appearance.",
       "source_url": "https://en.wikipedia.org/wiki/Gerard_Moreno"
     }
   ],
   "events": [
     {
       "date": "2010",
-      "kind": "debut",
+      "kind": "other",
       "text": "Moreno joined Villarreal from local club Badalona.",
       "source_url": "https://en.wikipedia.org/wiki/Gerard_Moreno"
     },
@@ -169,7 +165,7 @@
     "https://commons.wikimedia.org/wiki/File:UEFA_EURO_qualifiers_Sweden_vs_Spain_20191015_138_(cropped).jpg"
   ],
   "review": {
-    "status": "checked",
+    "status": "approved",
     "flags": [
       "fewer_than_3_facts",
       "record_claim",
@@ -190,18 +186,24 @@
       },
       {
         "type": "fact",
-        "text": "Moreno scored his 100th competitive goal for Villarreal in his 222nd appearance.",
-        "quote": "He scored his 100th competitive goal for Villarreal on in his 222nd appearance on 12 November 2022"
+        "text": "On 12 November 2022, Moreno scored his 100th competitive goal for Villarreal, in his 222nd appearance.",
+        "quote": "He scored his 100th competitive goal for Villarreal on in his 222nd appearance on 12 November 2022",
+        "fixed_from": "Moreno scored his 100th competitive goal for Villarreal in his 222nd appearance.",
+        "fix_reason": "spot check (task 830): running total carries the quote's date"
       },
       {
         "type": "fact",
         "text": "He surpassed Giuseppe Rossi to become Villarreal's second all-time top scorer with 83 goals.",
-        "quote": "surpassing Giuseppe Rossi to become the club's second all-time top scorer at 83 goals"
+        "quote": "surpassing Giuseppe Rossi to become the club's second all-time top scorer at 83 goals",
+        "rejected": true,
+        "reason": "spot check (task 830): ranking with no date in the quote"
       },
       {
         "type": "event",
         "text": "Moreno joined Villarreal from local club Badalona.",
-        "quote": "Moreno joined Villarreal in 2010 from local club Badalona."
+        "quote": "Moreno joined Villarreal in 2010 from local club Badalona.",
+        "fixed_from": "Moreno joined Villarreal from local club Badalona.",
+        "fix_reason": "spot check (task 830): joining a club, not a debut"
       },
       {
         "type": "event",
@@ -226,7 +228,8 @@
         "quote": "Moreno returned to Villarreal on 12 June 2018, agreeing to a five-year contract. Having retained 50% of the player's rights previously, his former club paid Espanyol €20 million in the transfer to buy back the remaining 50% and acquire the player outright."
       }
     ],
-    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check",
+    "approved_by": "Opus spot check, task 830"
   },
   "team": "Villarreal",
   "squad_number": 7

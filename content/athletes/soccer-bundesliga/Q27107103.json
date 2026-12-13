@@ -2,7 +2,7 @@
   "id": "Q27107103",
   "name": "Felix Uduokhai",
   "sport": "soccer",
-  "reviewed": false,
+  "reviewed": true,
   "description": "German association football player",
   "birth_date": "1997-09-09",
   "birth_place": "Annaberg-Buchholz",
@@ -37,10 +37,6 @@
   "awards": [],
   "facts": [
     {
-      "text": "Uduokhai completed a permanent transfer to FC Augsburg for a fee of €9 million.",
-      "source_url": "https://en.wikipedia.org/wiki/Felix_Uduokhai"
-    },
-    {
       "text": "Uduokhai joined Beşiktaş for €5 million after a loan with a mandatory purchase clause.",
       "source_url": "https://en.wikipedia.org/wiki/Felix_Uduokhai"
     }
@@ -55,7 +51,7 @@
     "https://en.wikipedia.org/wiki/Felix_Uduokhai"
   ],
   "review": {
-    "status": "checked",
+    "status": "approved",
     "flags": [
       "no_photo",
       "no_club_stats",
@@ -74,7 +70,9 @@
       {
         "type": "fact",
         "text": "Uduokhai completed a permanent transfer to FC Augsburg for a fee of €9 million.",
-        "quote": "He completed a permanent transfer to the club for a fee of €9 million."
+        "quote": "He completed a permanent transfer to the club for a fee of €9 million.",
+        "rejected": true,
+        "reason": "spot check (task 830): quote says 'the club' with no date; teams list would wrongly give Wolfsburg"
       },
       {
         "type": "fact",
@@ -113,7 +111,8 @@
       }
     ],
     "drafted_by": "qwen3.6-35b-a3b on agent7",
-    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check",
+    "approved_by": "Opus spot check, task 830"
   },
   "team": "Union Berlin",
   "squad_number": 2

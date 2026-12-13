@@ -2,7 +2,7 @@
   "id": "Q22162748",
   "name": "Daniel Armando Ríos",
   "sport": "soccer",
-  "reviewed": false,
+  "reviewed": true,
   "description": "Mexican footballer",
   "birth_date": "1995-02-22",
   "birth_place": "Miguel Hidalgo",
@@ -92,7 +92,7 @@
   "awards": [],
   "facts": [
     {
-      "text": "Ríos became the first player in USL history to score 20 goals in multiple seasons.",
+      "text": "With 20 goals in the 2019 season, Ríos became the first player in USL history to score 20 goals in multiple seasons.",
       "source_url": "https://en.wikipedia.org/wiki/Daniel_R%C3%ADos_(footballer,_born_1995)"
     },
     {
@@ -128,7 +128,7 @@
     "https://en.wikipedia.org/wiki/Daniel_R%C3%ADos_(footballer,_born_1995)"
   ],
   "review": {
-    "status": "checked",
+    "status": "approved",
     "flags": [
       "no_photo",
       "no_club_stats",
@@ -147,8 +147,10 @@
       },
       {
         "type": "fact",
-        "text": "Ríos became the first player in USL history to score 20 goals in multiple seasons.",
-        "quote": "Ríos's 20 goals in the 2019 season, made him the first player in USL history to score 20 goals in multiple seasons."
+        "text": "With 20 goals in the 2019 season, Ríos became the first player in USL history to score 20 goals in multiple seasons.",
+        "quote": "Ríos's 20 goals in the 2019 season, made him the first player in USL history to score 20 goals in multiple seasons.",
+        "fixed_from": "Ríos became the first player in USL history to score 20 goals in multiple seasons.",
+        "fix_reason": "spot check (task 830): the quote dates it to the 2019 season"
       },
       {
         "type": "fact",
@@ -197,7 +199,8 @@
       }
     ],
     "drafted_by": "qwen3.6-35b-a3b on agenta7",
-    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check",
+    "approved_by": "Opus spot check, task 830"
   },
   "team": "CF Montréal",
   "squad_number": 14

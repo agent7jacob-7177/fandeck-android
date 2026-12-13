@@ -2,7 +2,7 @@
   "id": "Q2072675",
   "name": "Josef Martínez",
   "sport": "soccer",
-  "reviewed": false,
+  "reviewed": true,
   "description": "Venezuelan association football player",
   "birth_date": "1993-05-19",
   "birth_place": "Valencia",
@@ -153,15 +153,11 @@
   "awards": [],
   "facts": [
     {
-      "text": "Josef Martínez holds the MLS record for career hat-tricks with six in his first 44 games.",
-      "source_url": "https://en.wikipedia.org/wiki/Josef_Mart%C3%ADnez"
-    },
-    {
       "text": "In 2018, Martínez became the most decorated single-season player in MLS history by winning the League MVP, All-Star Game MVP, Golden Boot, and MLS Cup Final MVP.",
       "source_url": "https://en.wikipedia.org/wiki/Josef_Mart%C3%ADnez"
     },
     {
-      "text": "Martínez scored 100 goals in the MLS faster than any single player in league history, achieving the milestone in 125 games.",
+      "text": "Martínez scored 100 MLS goals in 125 games, faster than any player in league history at the time.",
       "source_url": "https://en.wikipedia.org/wiki/Josef_Mart%C3%ADnez"
     }
   ],
@@ -194,7 +190,7 @@
     "https://commons.wikimedia.org/wiki/File:Josef_Mart%C3%ADnez_Atlanta_United_2017.jpg"
   ],
   "review": {
-    "status": "checked",
+    "status": "approved",
     "flags": [
       "record_claim",
       "no_national_spell"
@@ -203,7 +199,9 @@
       {
         "type": "fact",
         "text": "Josef Martínez holds the MLS record for career hat-tricks with six in his first 44 games.",
-        "quote": "He holds the MLS record for career hat-tricks with six in his first 44 games"
+        "quote": "He holds the MLS record for career hat-tricks with six in his first 44 games",
+        "rejected": true,
+        "reason": "spot check (task 830): \"holds the MLS record\", no date"
       },
       {
         "type": "fact",
@@ -212,8 +210,10 @@
       },
       {
         "type": "fact",
-        "text": "Martínez scored 100 goals in the MLS faster than any single player in league history, achieving the milestone in 125 games.",
-        "quote": "Additionally, Martínez scored 100 goals in the MLS faster than any single player in league history (125 games)."
+        "text": "Martínez scored 100 MLS goals in 125 games, faster than any player in league history at the time.",
+        "quote": "Additionally, Martínez scored 100 goals in the MLS faster than any single player in league history (125 games).",
+        "fixed_from": "Martínez scored 100 goals in the MLS faster than any single player in league history, achieving the milestone in 125 games.",
+        "fix_reason": "spot check (task 830): \"faster than any player in league history\" has no date; made a past record"
       },
       {
         "type": "fact",
@@ -250,7 +250,8 @@
       }
     ],
     "drafted_by": "qwen3.6-35b-a3b on agenta7",
-    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check",
+    "approved_by": "Opus spot check, task 830"
   },
   "team": "Columbus Crew",
   "squad_number": 77

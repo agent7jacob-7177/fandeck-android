@@ -2,7 +2,7 @@
   "id": "Q6757520",
   "name": "Mark Delgado",
   "sport": "soccer",
-  "reviewed": false,
+  "reviewed": true,
   "description": "American soccer player",
   "birth_date": "1995-05-16",
   "birth_place": "Glendora",
@@ -170,7 +170,7 @@
     "https://commons.wikimedia.org/wiki/File:Mark_Delgado_NYCFC_v_LAFC_17_October_2026-182_(cropped).jpg"
   ],
   "review": {
-    "status": "checked",
+    "status": "approved",
     "flags": [
       "fewer_than_3_facts",
       "no_national_spell"
@@ -235,7 +235,8 @@
       }
     ],
     "drafted_by": "qwen3.6-35b-a3b on agenta7",
-    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check",
+    "approved_by": "Opus spot check, task 830"
   },
   "team": "Los Angeles FC",
   "squad_number": 8

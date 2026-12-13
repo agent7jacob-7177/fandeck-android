@@ -2,7 +2,7 @@
   "id": "Q62090479",
   "name": "Ivan Lepinjica",
   "sport": "soccer",
-  "reviewed": false,
+  "reviewed": true,
   "description": "Croatian association football player",
   "birth_date": "1999-07-09",
   "birth_place": "Rijeka",
@@ -35,12 +35,7 @@
     }
   ],
   "awards": [],
-  "facts": [
-    {
-      "text": "Ivan Lepinjica won the Croatian Cup with Rijeka in the 2018–19 and 2019–20 seasons.",
-      "source_url": "https://en.wikipedia.org/wiki/Ivan_Lepinjica"
-    }
-  ],
+  "facts": [],
   "events": [
     {
       "date": "2022-08-12",
@@ -58,7 +53,7 @@
     "https://commons.wikimedia.org/wiki/File:Ivan_Lepinjica_in_October_2026,_as_a_player_of_Sabah_02.jpg"
   ],
   "review": {
-    "status": "checked",
+    "status": "approved",
     "flags": [
       "no_club_stats",
       "fewer_than_3_facts",
@@ -83,7 +78,9 @@
       {
         "type": "fact",
         "text": "Ivan Lepinjica won the Croatian Cup with Rijeka in the 2018–19 and 2019–20 seasons.",
-        "quote": "Croatian Cup: 2018–19, 2019–20"
+        "quote": "Croatian Cup: 2018–19, 2019–20",
+        "rejected": true,
+        "reason": "spot check (task 830): honours line does not name the club; Rijeka is not in the teams list"
       },
       {
         "type": "fact",
@@ -98,7 +95,8 @@
       }
     ],
     "drafted_by": "qwen3.6-35b-a3b on agent007",
-    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check",
+    "approved_by": "Opus spot check, task 830"
   },
   "team": "Sabah",
   "squad_number": 13

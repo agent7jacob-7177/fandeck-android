@@ -2,7 +2,7 @@
   "id": "Q51754954",
   "name": "João Klauss",
   "sport": "soccer",
-  "reviewed": false,
+  "reviewed": true,
   "description": "Brazilian association football player",
   "birth_date": "1997-03-01",
   "birth_place": "Criciúma",
@@ -54,10 +54,6 @@
   "awards": [],
   "facts": [
     {
-      "text": "Klauss was the first designated player for St. Louis City SC.",
-      "source_url": "https://en.wikipedia.org/wiki/Jo%C3%A3o_Klauss"
-    },
-    {
       "text": "Klauss scored the first hat trick in St. Louis City SC history on June 14, 2025.",
       "source_url": "https://en.wikipedia.org/wiki/Jo%C3%A3o_Klauss"
     },
@@ -83,7 +79,7 @@
     "https://commons.wikimedia.org/wiki/File:Klauss_LASK_2020.jpg"
   ],
   "review": {
-    "status": "checked",
+    "status": "approved",
     "flags": [
       "no_club_stats",
       "record_claim",
@@ -105,7 +101,9 @@
       {
         "type": "fact",
         "text": "Klauss was the first designated player for St. Louis City SC.",
-        "quote": "He was the club's first designated player."
+        "quote": "He was the club's first designated player.",
+        "rejected": true,
+        "reason": "spot check (task 830): quote says \"the club\" with no date; the teams list has three clubs"
       },
       {
         "type": "fact",
@@ -148,7 +146,8 @@
       }
     ],
     "drafted_by": "qwen3.6-35b-a3b on agenta7",
-    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check",
+    "approved_by": "Opus spot check, task 830"
   },
   "team": "LA Galaxy",
   "squad_number": 99

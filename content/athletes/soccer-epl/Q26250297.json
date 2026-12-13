@@ -2,7 +2,7 @@
   "id": "Q26250297",
   "name": "Ryan Sessegnon",
   "sport": "soccer",
-  "reviewed": false,
+  "reviewed": true,
   "description": "English association football player (born 2000)",
   "birth_date": "2000-05-18",
   "birth_place": "Roehampton",
@@ -55,10 +55,6 @@
     {
       "text": "Sessegnon joined Tottenham Hotspur in 2019 for a fee of £25 million.",
       "source_url": "https://en.wikipedia.org/wiki/Ryan_Sessegnon"
-    },
-    {
-      "text": "He holds the Guinness World Record for the fastest time to hit both football goal posts and crossbar.",
-      "source_url": "https://en.wikipedia.org/wiki/Ryan_Sessegnon"
     }
   ],
   "events": [
@@ -80,7 +76,7 @@
     "https://commons.wikimedia.org/wiki/File:2020-03-10_Fu%C3%9Fball,_M%C3%A4nner,_UEFA_Champions_League_Achtelfinale,_RB_Leipzig_-_Tottenham_Hotspur_1DX_3696_by_Stepro.jpg"
   ],
   "review": {
-    "status": "checked",
+    "status": "approved",
     "flags": [
       "no_club_stats",
       "fewer_than_3_facts",
@@ -103,7 +99,9 @@
       {
         "type": "fact",
         "text": "He holds the Guinness World Record for the fastest time to hit both football goal posts and crossbar.",
-        "quote": "Sessegnon achieved the Guinness World Records title for 'Fastest time to hit both football goal posts and crossbar', doing so in just 7.75 seconds"
+        "quote": "Sessegnon achieved the Guinness World Records title for 'Fastest time to hit both football goal posts and crossbar', doing so in just 7.75 seconds",
+        "rejected": true,
+        "reason": "spot check (task 830): record title with no date in the quote"
       },
       {
         "type": "fact",
@@ -143,7 +141,8 @@
         "quote": "Sessegnon re-joined Fulham on 26 July 2024 on a free transfer"
       }
     ],
-    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check",
+    "approved_by": "Opus spot check, task 830"
   },
   "team": "Fulham",
   "squad_number": 30

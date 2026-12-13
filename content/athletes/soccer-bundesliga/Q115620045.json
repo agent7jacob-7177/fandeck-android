@@ -2,7 +2,7 @@
   "id": "Q115620045",
   "name": "Robin Fellhauer",
   "sport": "soccer",
-  "reviewed": false,
+  "reviewed": true,
   "description": "German association football player",
   "birth_date": "1998-01-21",
   "birth_place": "Mannheim",
@@ -37,7 +37,7 @@
       "source_url": "https://en.wikipedia.org/wiki/Robin_Fellhauer"
     },
     {
-      "text": "Fellhauer helped SV Elversberg achieve promotion to the 2. Bundesliga for the first time in the club's history at the end of the 2022-23 season.",
+      "text": "At the end of the 2022–23 season, Fellhauer won promotion to the 2. Bundesliga with Elversberg, the first in the club's history.",
       "source_url": "https://en.wikipedia.org/wiki/Robin_Fellhauer"
     }
   ],
@@ -51,7 +51,7 @@
     "https://commons.wikimedia.org/wiki/File:Robin_Fellhauer_(2024-10-05)_01.jpg"
   ],
   "review": {
-    "status": "checked",
+    "status": "approved",
     "flags": [
       "no_teams",
       "record_claim",
@@ -79,8 +79,10 @@
       },
       {
         "type": "fact",
-        "text": "Fellhauer helped SV Elversberg achieve promotion to the 2. Bundesliga for the first time in the club's history at the end of the 2022-23 season.",
-        "quote": "At the end of 2022-23 season, Fellhauer promoted to the 2. Bundesliga with Elversberg for the first time in club history."
+        "text": "At the end of the 2022–23 season, Fellhauer won promotion to the 2. Bundesliga with Elversberg, the first in the club's history.",
+        "quote": "At the end of 2022-23 season, Fellhauer promoted to the 2. Bundesliga with Elversberg for the first time in club history.",
+        "fixed_from": "Fellhauer helped SV Elversberg achieve promotion to the 2. Bundesliga for the first time in the club's history at the end of the 2022-23 season.",
+        "fix_reason": "spot check (task 830): quote says 'Elversberg'; reads closer to the quote"
       },
       {
         "type": "event",
@@ -109,7 +111,8 @@
       }
     ],
     "drafted_by": "qwen3.6-35b-a3b on agent7",
-    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check",
+    "approved_by": "Opus spot check, task 830"
   },
   "team": "FC Augsburg",
   "squad_number": 19

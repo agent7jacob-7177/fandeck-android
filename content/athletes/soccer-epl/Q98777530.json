@@ -2,7 +2,7 @@
   "id": "Q98777530",
   "name": "Mohamed-Ali Cho",
   "sport": "soccer",
-  "reviewed": false,
+  "reviewed": true,
   "description": "French-British footballer",
   "birth_date": "2004-01-19",
   "birth_place": "Stains",
@@ -109,7 +109,7 @@
     "https://commons.wikimedia.org/wiki/File:Cho_asse_ogcn_2425.png"
   ],
   "review": {
-    "status": "checked",
+    "status": "approved",
     "flags": [
       "fewer_than_3_facts",
       "record_claim",
@@ -170,7 +170,8 @@
         "rejected": true
       }
     ],
-    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check",
+    "approved_by": "Opus spot check, task 830"
   },
   "team": "Hull City",
   "squad_number": 50

@@ -2,7 +2,7 @@
   "id": "Q114825196",
   "name": "Dennis Seimen",
   "sport": "soccer",
-  "reviewed": false,
+  "reviewed": true,
   "description": "German association football player",
   "birth_date": "2005-12-01",
   "birth_place": "Heilbronn",
@@ -26,16 +26,7 @@
   },
   "teams": [],
   "awards": [],
-  "facts": [
-    {
-      "text": "Seimen signed his first professional contract with VfB Stuttgart at the age of 15.",
-      "source_url": "https://en.wikipedia.org/wiki/Dennis_Seimen"
-    },
-    {
-      "text": "Seimen broke SC Paderborn's record for most clean-sheets in a season.",
-      "source_url": "https://en.wikipedia.org/wiki/Dennis_Seimen"
-    }
-  ],
+  "facts": [],
   "events": [
     {
       "date": "2015",
@@ -51,8 +42,8 @@
     },
     {
       "date": "2023-05-14",
-      "kind": "debut",
-      "text": "Seimen was called up to Stuttgart's senior team for the first time.",
+      "kind": "other",
+      "text": "Seimen was called up to Stuttgart's senior team for the first time, as backup goalkeeper.",
       "source_url": "https://en.wikipedia.org/wiki/Dennis_Seimen"
     },
     {
@@ -77,7 +68,7 @@
     "https://commons.wikimedia.org/wiki/File:Dennis_Seimen_(2024).jpg"
   ],
   "review": {
-    "status": "checked",
+    "status": "approved",
     "flags": [
       "no_teams",
       "fewer_than_3_facts",
@@ -96,7 +87,9 @@
       {
         "type": "fact",
         "text": "Seimen signed his first professional contract with VfB Stuttgart at the age of 15.",
-        "quote": "signed his first professional contract with Stuttgart at the age of 15"
+        "quote": "signed his first professional contract with Stuttgart at the age of 15",
+        "rejected": true,
+        "reason": "spot check (task 830): repeats event 1"
       },
       {
         "type": "fact",
@@ -107,7 +100,9 @@
       {
         "type": "fact",
         "text": "Seimen broke SC Paderborn's record for most clean-sheets in a season.",
-        "quote": "broke SC Paderborn's record for most clean-sheets in a season"
+        "quote": "broke SC Paderborn's record for most clean-sheets in a season",
+        "rejected": true,
+        "reason": "spot check (task 830): record with no date in the quote"
       },
       {
         "type": "event",
@@ -121,8 +116,10 @@
       },
       {
         "type": "event",
-        "text": "Seimen was called up to Stuttgart's senior team for the first time.",
-        "quote": "called up to Stuttgart's senior team for the first time as the backup goalkeeper in a Bundesliga tie with Bayer Leverkusen on 14 May 2023"
+        "text": "Seimen was called up to Stuttgart's senior team for the first time, as backup goalkeeper.",
+        "quote": "called up to Stuttgart's senior team for the first time as the backup goalkeeper in a Bundesliga tie with Bayer Leverkusen on 14 May 2023",
+        "fixed_from": "Seimen was called up to Stuttgart's senior team for the first time.",
+        "fix_reason": "spot check (task 830): a call-up, not a debut"
       },
       {
         "type": "event",
@@ -136,7 +133,8 @@
       }
     ],
     "drafted_by": "qwen3.6-35b-a3b on agent07",
-    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check",
+    "approved_by": "Opus spot check, task 830"
   },
   "team": "VfB Stuttgart",
   "squad_number": 41

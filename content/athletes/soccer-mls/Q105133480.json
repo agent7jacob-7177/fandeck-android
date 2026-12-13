@@ -2,7 +2,7 @@
   "id": "Q105133480",
   "name": "Calvin Harris",
   "sport": "soccer",
-  "reviewed": false,
+  "reviewed": true,
   "description": "English association footballer",
   "birth_date": "2000-03-20",
   "birth_place": "Middlesbrough",
@@ -77,7 +77,7 @@
     "https://en.wikipedia.org/wiki/Calvin_Harris_(footballer)"
   ],
   "review": {
-    "status": "checked",
+    "status": "approved",
     "flags": [
       "no_photo",
       "no_club_stats",
@@ -143,7 +143,8 @@
       }
     ],
     "drafted_by": "qwen3.6-35b-a3b on agent07",
-    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check",
+    "approved_by": "Opus spot check, task 830"
   },
   "team": "Sporting Kansas City",
   "squad_number": 14

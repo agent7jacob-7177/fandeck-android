@@ -2,7 +2,7 @@
   "id": "Q125570083",
   "name": "Alex Tóth",
   "sport": "soccer",
-  "reviewed": false,
+  "reviewed": true,
   "description": "Hungarian footballer (born 2005)",
   "birth_date": "2005-10-23",
   "birth_place": "Budapest",
@@ -38,14 +38,8 @@
       "source_url": "https://en.wikipedia.org/wiki/Alex_T%C3%B3th"
     },
     {
-      "date": "2024-02-11",
-      "kind": "debut",
-      "text": "Tóth played his first match for Soroksár in a 2–1 victory over Budapesti VSC.",
-      "source_url": "https://en.wikipedia.org/wiki/Alex_T%C3%B3th"
-    },
-    {
       "date": "2025-05-24",
-      "kind": "record",
+      "kind": "milestone",
       "text": "Tóth won the 2024–25 league title with Ferencváros after defeating Győr 2–1.",
       "source_url": "https://en.wikipedia.org/wiki/Alex_T%C3%B3th"
     },
@@ -70,7 +64,7 @@
     "https://en.wikipedia.org/wiki/Alex_T%C3%B3th"
   ],
   "review": {
-    "status": "checked",
+    "status": "approved",
     "flags": [
       "no_photo",
       "no_teams",
@@ -117,12 +111,16 @@
       {
         "type": "event",
         "text": "Tóth played his first match for Soroksár in a 2–1 victory over Budapesti VSC.",
-        "quote": "He played his first match in a 2–1 victory over Budapesti VSC on 11 February 2024"
+        "quote": "He played his first match in a 2–1 victory over Budapesti VSC on 11 February 2024",
+        "rejected": true,
+        "reason": "spot check (task 830): 'first match' for a club the quote does not name; unreadable without it"
       },
       {
         "type": "event",
         "text": "Tóth won the 2024–25 league title with Ferencváros after defeating Győr 2–1.",
-        "quote": "Tóth won the 2024–25 league title with Ferencváros after defeating Győr 2–1 at the ETO Park on the last matchday on 24 May 2025"
+        "quote": "Tóth won the 2024–25 league title with Ferencváros after defeating Győr 2–1 at the ETO Park on the last matchday on 24 May 2025",
+        "fixed_from": "Tóth won the 2024–25 league title with Ferencváros after defeating Győr 2–1.",
+        "fix_reason": "spot check (task 830): a title, not a record"
       },
       {
         "type": "event",
@@ -135,7 +133,8 @@
         "quote": "On 22 October 2026, he got injured in a 2026–27 UEFA Europa League league phase match against AC Milan"
       }
     ],
-    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check",
+    "approved_by": "Opus spot check, task 830"
   },
   "team": "Bournemouth",
   "squad_number": 27

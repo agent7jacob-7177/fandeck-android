@@ -2,7 +2,7 @@
   "id": "Q106846676",
   "name": "Griffin Dillon",
   "sport": "soccer",
-  "reviewed": false,
+  "reviewed": true,
   "description": "American soccer player",
   "birth_date": "2003-04-25",
   "birth_place": "San Diego",
@@ -38,7 +38,7 @@
     {
       "date": "2021-05-14",
       "kind": "debut",
-      "text": "Griffin Dillon made his senior debut for Real Monarchs against LA Galaxy II.",
+      "text": "Griffin Dillon made his senior debut against LA Galaxy II.",
       "source_url": "https://en.wikipedia.org/wiki/Griffin_Dillon"
     },
     {
@@ -62,7 +62,7 @@
     "https://en.wikipedia.org/wiki/Griffin_Dillon"
   ],
   "review": {
-    "status": "checked",
+    "status": "approved",
     "flags": [
       "no_photo",
       "no_club_stats",
@@ -97,8 +97,10 @@
       },
       {
         "type": "event",
-        "text": "Griffin Dillon made his senior debut for Real Monarchs against LA Galaxy II.",
-        "quote": "He made his senior debut for the club on May 14, 2021, against LA Galaxy II"
+        "text": "Griffin Dillon made his senior debut against LA Galaxy II.",
+        "quote": "He made his senior debut for the club on May 14, 2021, against LA Galaxy II",
+        "fixed_from": "Griffin Dillon made his senior debut for Real Monarchs against LA Galaxy II.",
+        "fix_reason": "spot check (task 830): quote says \"the club\"; the teams list has no club in 2021"
       },
       {
         "type": "event",
@@ -112,7 +114,8 @@
       }
     ],
     "drafted_by": "qwen3.6-35b-a3b on agent7",
-    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check",
+    "approved_by": "Opus spot check, task 830"
   },
   "team": "Real Salt Lake",
   "squad_number": 27

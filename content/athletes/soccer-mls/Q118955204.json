@@ -2,7 +2,7 @@
   "id": "Q118955204",
   "name": "Nolan Norris",
   "sport": "soccer",
-  "reviewed": false,
+  "reviewed": true,
   "description": "American soccer player",
   "birth_date": "2005-02-17",
   "birth_place": "Fort Worth",
@@ -41,10 +41,6 @@
       "source_url": "https://en.wikipedia.org/wiki/Nolan_Norris"
     },
     {
-      "text": "He is the oldest of six siblings, all of whom played in the FC Dallas Academy.",
-      "source_url": "https://en.wikipedia.org/wiki/Nolan_Norris"
-    },
-    {
       "text": "Norris signed a three-year homegrown player contract with FC Dallas in November 2022.",
       "source_url": "https://en.wikipedia.org/wiki/Nolan_Norris"
     }
@@ -78,7 +74,7 @@
     "https://commons.wikimedia.org/wiki/File:Nolan_Norris_NY_Red_Bulls_v_FC_Dallas_2_May_2026-51.jpg"
   ],
   "review": {
-    "status": "checked",
+    "status": "approved",
     "flags": [
       "no_club_stats",
       "record_claim",
@@ -100,7 +96,9 @@
       {
         "type": "fact",
         "text": "He is the oldest of six siblings, all of whom played in the FC Dallas Academy.",
-        "quote": "Norris is the oldest of six siblings, all of whom have played in the FC Dallas Academy."
+        "quote": "Norris is the oldest of six siblings, all of whom have played in the FC Dallas Academy.",
+        "rejected": true,
+        "reason": "spot check (task 830): about his siblings, present tense"
       },
       {
         "type": "fact",
@@ -124,7 +122,8 @@
       }
     ],
     "drafted_by": "qwen3.6-35b-a3b on agenta7",
-    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check",
+    "approved_by": "Opus spot check, task 830"
   },
   "team": "FC Dallas",
   "squad_number": 32

@@ -2,7 +2,7 @@
   "id": "Q107723576",
   "name": "Noah Atubolu",
   "sport": "soccer",
-  "reviewed": false,
+  "reviewed": true,
   "description": "German footballer",
   "birth_date": "2002-05-25",
   "birth_place": "Freiburg im Breisgau",
@@ -33,7 +33,7 @@
       "source_url": "https://en.wikipedia.org/wiki/Noah_Atubolu"
     },
     {
-      "text": "He broke Manuel Neuer's record for the most appearances by a goalkeeper for the Germany U21 team during the 2025 Euros.",
+      "text": "At the 2025 Euros, Atubolu played his 21st match for the under-21s in the semi-final against France, breaking Manuel Neuer's record for most appearances by a goalkeeper for the team.",
       "source_url": "https://en.wikipedia.org/wiki/Noah_Atubolu"
     },
     {
@@ -51,13 +51,13 @@
     {
       "date": "2023",
       "kind": "debut",
-      "text": "He made his Bundesliga debut for SC Freiburg against TSG Hoffenheim.",
+      "text": "Atubolu made his Bundesliga debut on the opening matchday of 2023–24 in a 2–1 away win against TSG Hoffenheim.",
       "source_url": "https://en.wikipedia.org/wiki/Noah_Atubolu"
     },
     {
       "date": "2026-08-28",
       "kind": "other",
-      "text": "Atubolu joined Eintracht Frankfurt on loan from SC Freiburg.",
+      "text": "Atubolu joined Eintracht Frankfurt on loan for the 2026–27 season.",
       "source_url": "https://en.wikipedia.org/wiki/Noah_Atubolu"
     }
   ],
@@ -70,7 +70,7 @@
     "https://commons.wikimedia.org/wiki/File:Noah_Atubolu.jpg"
   ],
   "review": {
-    "status": "checked",
+    "status": "approved",
     "flags": [
       "no_teams",
       "record_claim",
@@ -92,8 +92,10 @@
       },
       {
         "type": "fact",
-        "text": "He broke Manuel Neuer's record for the most appearances by a goalkeeper for the Germany U21 team during the 2025 Euros.",
-        "quote": "During the Euros 2025, he played his 21st match for the under-21s team in the semifinal against France, breaking Manuel Neuer's record for the most appearances in this team by a goalkeeper."
+        "text": "At the 2025 Euros, Atubolu played his 21st match for the under-21s in the semi-final against France, breaking Manuel Neuer's record for most appearances by a goalkeeper for the team.",
+        "quote": "During the Euros 2025, he played his 21st match for the under-21s team in the semifinal against France, breaking Manuel Neuer's record for the most appearances in this team by a goalkeeper.",
+        "fixed_from": "He broke Manuel Neuer's record for the most appearances by a goalkeeper for the Germany U21 team during the 2025 Euros.",
+        "fix_reason": "spot check (task 830): quote does not say 'Germany'; dated from the quote"
       },
       {
         "type": "fact",
@@ -107,8 +109,10 @@
       },
       {
         "type": "event",
-        "text": "He made his Bundesliga debut for SC Freiburg against TSG Hoffenheim.",
-        "quote": "He made his Bundesliga debut on the opening matchday of 2023–24 in a 2–1 away win against TSG Hoffenheim"
+        "text": "Atubolu made his Bundesliga debut on the opening matchday of 2023–24 in a 2–1 away win against TSG Hoffenheim.",
+        "quote": "He made his Bundesliga debut on the opening matchday of 2023–24 in a 2–1 away win against TSG Hoffenheim",
+        "fixed_from": "He made his Bundesliga debut for SC Freiburg against TSG Hoffenheim.",
+        "fix_reason": "spot check (task 830): quote does not name Freiburg; teams list is empty"
       },
       {
         "type": "event",
@@ -124,12 +128,15 @@
       },
       {
         "type": "event",
-        "text": "Atubolu joined Eintracht Frankfurt on loan from SC Freiburg.",
-        "quote": "On 28 August 2026, he joined fellow Bundesliga club Eintracht Frankfurt, on loan for the 2026–27 season"
+        "text": "Atubolu joined Eintracht Frankfurt on loan for the 2026–27 season.",
+        "quote": "On 28 August 2026, he joined fellow Bundesliga club Eintracht Frankfurt, on loan for the 2026–27 season",
+        "fixed_from": "Atubolu joined Eintracht Frankfurt on loan from SC Freiburg.",
+        "fix_reason": "spot check (task 830): quote does not name Freiburg"
       }
     ],
     "drafted_by": "qwen3.6-35b-a3b on agent7",
-    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check",
+    "approved_by": "Opus spot check, task 830"
   },
   "team": "Eintracht Frankfurt",
   "squad_number": 1

@@ -2,7 +2,7 @@
   "id": "Q113465720",
   "name": "Simon Becher",
   "sport": "soccer",
-  "reviewed": false,
+  "reviewed": true,
   "description": "American soccer player",
   "birth_date": "1999-07-20",
   "birth_place": "Topeka",
@@ -65,7 +65,7 @@
     "https://commons.wikimedia.org/wiki/File:Simon_Becher.jpg"
   ],
   "review": {
-    "status": "checked",
+    "status": "approved",
     "flags": [
       "no_club_stats",
       "fewer_than_3_facts",
@@ -121,7 +121,8 @@
       }
     ],
     "drafted_by": "qwen3.6-35b-a3b on agent07",
-    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check",
+    "approved_by": "Opus spot check, task 830"
   },
   "team": "St. Louis City SC",
   "squad_number": 11

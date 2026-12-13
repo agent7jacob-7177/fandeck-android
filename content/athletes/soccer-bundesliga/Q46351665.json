@@ -2,7 +2,7 @@
   "id": "Q46351665",
   "name": "Thijs Dallinga",
   "sport": "soccer",
-  "reviewed": false,
+  "reviewed": true,
   "description": "Dutch association football player",
   "birth_date": "2000-08-03",
   "birth_place": "Groningen",
@@ -61,7 +61,7 @@
     {
       "date": "2017-11-27",
       "kind": "debut",
-      "text": "Dallinga made his professional debut for Emmen in a 2–1 victory over MVV.",
+      "text": "Dallinga made his professional debut in a 2–1 Eerste Divisie victory over MVV.",
       "source_url": "https://en.wikipedia.org/wiki/Thijs_Dallinga"
     },
     {
@@ -73,7 +73,7 @@
     {
       "date": "2026-08-17",
       "kind": "other",
-      "text": "Dallinga joined 1. FC Köln on a season-long loan from Bologna.",
+      "text": "Dallinga joined 1. FC Köln on a season-long loan with an option to buy.",
       "source_url": "https://en.wikipedia.org/wiki/Thijs_Dallinga"
     }
   ],
@@ -86,7 +86,7 @@
     "https://commons.wikimedia.org/wiki/File:RC_Lens_-_Toulouse_FC_(24-09-2023)_38.jpg"
   ],
   "review": {
-    "status": "checked",
+    "status": "approved",
     "flags": [
       "no_club_stats",
       "club_not_in_teams",
@@ -117,8 +117,10 @@
       },
       {
         "type": "event",
-        "text": "Dallinga made his professional debut for Emmen in a 2–1 victory over MVV.",
-        "quote": "making his professional debut on 27 November 2017 in a 2–1 victory over MVV in the Eerste Divisie"
+        "text": "Dallinga made his professional debut in a 2–1 Eerste Divisie victory over MVV.",
+        "quote": "making his professional debut on 27 November 2017 in a 2–1 victory over MVV in the Eerste Divisie",
+        "fixed_from": "Dallinga made his professional debut for Emmen in a 2–1 victory over MVV.",
+        "fix_reason": "spot check (task 830): quote does not name Emmen; teams list has no dates"
       },
       {
         "type": "event",
@@ -139,12 +141,15 @@
       },
       {
         "type": "event",
-        "text": "Dallinga joined 1. FC Köln on a season-long loan from Bologna.",
-        "quote": "On 17 August 2026, Dallinga joined Bundesliga side 1. FC Köln on a season-long loan with an option to buy."
+        "text": "Dallinga joined 1. FC Köln on a season-long loan with an option to buy.",
+        "quote": "On 17 August 2026, Dallinga joined Bundesliga side 1. FC Köln on a season-long loan with an option to buy.",
+        "fixed_from": "Dallinga joined 1. FC Köln on a season-long loan from Bologna.",
+        "fix_reason": "spot check (task 830): quote does not name Bologna"
       }
     ],
     "drafted_by": "qwen3.6-35b-a3b on agent07",
-    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check",
+    "approved_by": "Opus spot check, task 830"
   },
   "team": "1. FC Köln",
   "squad_number": 27

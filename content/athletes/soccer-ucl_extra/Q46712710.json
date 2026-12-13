@@ -2,7 +2,7 @@
   "id": "Q46712710",
   "name": "Jurij Medveděv",
   "sport": "soccer",
-  "reviewed": false,
+  "reviewed": true,
   "description": "Czech association football player",
   "birth_date": "1996-06-18",
   "birth_place": "Badamshy",
@@ -38,10 +38,6 @@
   "awards": [],
   "facts": [
     {
-      "text": "He has represented the Czech Republic at youth level.",
-      "source_url": "https://en.wikipedia.org/wiki/Jurij_Medved%C4%9Bv"
-    },
-    {
       "text": "He was selected for the Slovak Super Liga Team of the Season in 2019-20 and 2022–23.",
       "source_url": "https://en.wikipedia.org/wiki/Jurij_Medved%C4%9Bv"
     }
@@ -74,7 +70,7 @@
     "https://en.wikipedia.org/wiki/Jurij_Medved%C4%9Bv"
   ],
   "review": {
-    "status": "checked",
+    "status": "approved",
     "flags": [
       "no_photo",
       "no_club_stats",
@@ -91,7 +87,9 @@
       {
         "type": "fact",
         "text": "He has represented the Czech Republic at youth level.",
-        "quote": "he has represented the Czech Republic at youth level"
+        "quote": "he has represented the Czech Republic at youth level",
+        "rejected": true,
+        "reason": "spot check (task 830): repeats the intro"
       },
       {
         "type": "fact",
@@ -121,7 +119,8 @@
       }
     ],
     "drafted_by": "qwen3.6-35b-a3b on agent007",
-    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check",
+    "approved_by": "Opus spot check, task 830"
   },
   "team": "Slovan Bratislava",
   "squad_number": 17

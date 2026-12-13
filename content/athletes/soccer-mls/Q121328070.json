@@ -2,7 +2,7 @@
   "id": "Q121328070",
   "name": "Da’vian Kimbrough",
   "sport": "soccer",
-  "reviewed": false,
+  "reviewed": true,
   "description": "American soccer player",
   "birth_date": "2010-02-18",
   "birth_place": "Woodland",
@@ -28,16 +28,7 @@
     }
   ],
   "awards": [],
-  "facts": [
-    {
-      "text": "Kimbrough is of Mexican-American descent, with an African-American father and a Mexican mother.",
-      "source_url": "https://en.wikipedia.org/wiki/Da'vian_Kimbrough"
-    },
-    {
-      "text": "Kimbrough signed a professional contract with Sacramento Republic FC on August 8, 2023, at age 13 years, 5 months, and 13 days.",
-      "source_url": "https://en.wikipedia.org/wiki/Da'vian_Kimbrough"
-    }
-  ],
+  "facts": [],
   "events": [
     {
       "date": "2023-08-08",
@@ -72,7 +63,7 @@
     "https://en.wikipedia.org/wiki/Da'vian_Kimbrough"
   ],
   "review": {
-    "status": "checked",
+    "status": "approved",
     "flags": [
       "no_photo",
       "no_club_stats",
@@ -92,7 +83,9 @@
       {
         "type": "fact",
         "text": "Kimbrough is of Mexican-American descent, with an African-American father and a Mexican mother.",
-        "quote": "Kimbrough was born in Woodland, California to an African-American father and Mexican mother."
+        "quote": "Kimbrough was born in Woodland, California to an African-American father and Mexican mother.",
+        "rejected": true,
+        "reason": "spot check (task 830): parents and ancestry, not about football"
       },
       {
         "type": "fact",
@@ -103,7 +96,9 @@
       {
         "type": "fact",
         "text": "Kimbrough signed a professional contract with Sacramento Republic FC on August 8, 2023, at age 13 years, 5 months, and 13 days.",
-        "quote": "On August 8, 2023, he signed a professional contract with Sacramento Republic FC of the USL Championship, at the age of 13 years, 5 months, and 13 days"
+        "quote": "On August 8, 2023, he signed a professional contract with Sacramento Republic FC of the USL Championship, at the age of 13 years, 5 months, and 13 days",
+        "rejected": true,
+        "reason": "spot check (task 830): repeats event E0 (contract on the same date)"
       },
       {
         "type": "event",
@@ -133,7 +128,8 @@
       }
     ],
     "drafted_by": "qwen3.6-35b-a3b on agenta7",
-    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check",
+    "approved_by": "Opus spot check, task 830"
   },
   "team": "FC Dallas"
 }

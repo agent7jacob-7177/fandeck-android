@@ -2,7 +2,7 @@
   "id": "Q21027331",
   "name": "Pablo Fornals",
   "sport": "soccer",
-  "reviewed": false,
+  "reviewed": true,
   "description": "Spanish association football player",
   "birth_date": "1996-02-22",
   "birth_place": "Castellón de la Plana",
@@ -73,19 +73,11 @@
   "awards": [],
   "facts": [
     {
-      "text": "Fornals amassed 207 La Liga matches and 26 goals across seven seasons with Málaga, Villarreal, and Betis.",
-      "source_url": "https://en.wikipedia.org/wiki/Pablo_Fornals"
-    },
-    {
       "text": "Fornals signed for West Ham United in 2019 for a fee reported to be £24 million.",
       "source_url": "https://en.wikipedia.org/wiki/Pablo_Fornals"
     },
     {
       "text": "Fornals made his senior debut for the Spain national team in 2016.",
-      "source_url": "https://en.wikipedia.org/wiki/Pablo_Fornals"
-    },
-    {
-      "text": "Fornals joined Málaga's youth setup in 2012 at the age of 16.",
       "source_url": "https://en.wikipedia.org/wiki/Pablo_Fornals"
     }
   ],
@@ -119,7 +111,7 @@
     "https://commons.wikimedia.org/wiki/File:Pablo_Fornals.jpg"
   ],
   "review": {
-    "status": "checked",
+    "status": "approved",
     "flags": [
       "club_not_in_teams",
       "no_national_spell"
@@ -134,7 +126,9 @@
       {
         "type": "fact",
         "text": "Fornals amassed 207 La Liga matches and 26 goals across seven seasons with Málaga, Villarreal, and Betis.",
-        "quote": "He amassed La Liga totals of 207 matches and 26 goals over seven seasons, with Málaga, Villarreal and Betis."
+        "quote": "He amassed La Liga totals of 207 matches and 26 goals over seven seasons, with Málaga, Villarreal and Betis.",
+        "rejected": true,
+        "reason": "spot check (task 830): La Liga running total with no date in the quote"
       },
       {
         "type": "fact",
@@ -149,7 +143,9 @@
       {
         "type": "fact",
         "text": "Fornals joined Málaga's youth setup in 2012 at the age of 16.",
-        "quote": "Fornals joined Málaga's youth setup in 2012 at the age of 16"
+        "quote": "Fornals joined Málaga's youth setup in 2012 at the age of 16",
+        "rejected": true,
+        "reason": "spot check (task 830): repeats event 0"
       },
       {
         "type": "event",
@@ -180,7 +176,8 @@
         "rejected": true
       }
     ],
-    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check",
+    "approved_by": "Opus spot check, task 830"
   },
   "team": "Real Betis",
   "squad_number": 8

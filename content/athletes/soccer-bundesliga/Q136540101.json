@@ -2,7 +2,7 @@
   "id": "Q136540101",
   "name": "Alynho Haïdara",
   "sport": "soccer",
-  "reviewed": false,
+  "reviewed": true,
   "description": "Ivorian footballer",
   "birth_date": "2008-07-26",
   "birth_place": "Jacqueville",
@@ -23,10 +23,6 @@
     {
       "text": "Haïdara joined the youth academy of FC Mainz 05 de Jacqueville as a youth player.",
       "source_url": "https://en.wikipedia.org/wiki/Alynho_Ha%C3%AFdara"
-    },
-    {
-      "text": "He is an Ivory Coast youth international.",
-      "source_url": "https://en.wikipedia.org/wiki/Alynho_Ha%C3%AFdara"
     }
   ],
   "events": [
@@ -45,7 +41,7 @@
     "https://en.wikipedia.org/wiki/Alynho_Ha%C3%AFdara"
   ],
   "review": {
-    "status": "checked",
+    "status": "approved",
     "flags": [
       "no_photo",
       "no_teams",
@@ -77,7 +73,9 @@
       {
         "type": "fact",
         "text": "He is an Ivory Coast youth international.",
-        "quote": "Haïdara is an Ivory Coast youth international."
+        "quote": "Haïdara is an Ivory Coast youth international.",
+        "rejected": true,
+        "reason": "spot check (task 830): 'is a youth international' is present tense; event 0 covers it"
       },
       {
         "type": "event",
@@ -86,7 +84,8 @@
       }
     ],
     "drafted_by": "qwen3.6-35b-a3b on agent07",
-    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check",
+    "approved_by": "Opus spot check, task 830"
   },
   "team": "Mainz 05",
   "squad_number": 39

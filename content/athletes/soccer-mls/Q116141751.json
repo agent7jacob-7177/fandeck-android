@@ -2,7 +2,7 @@
   "id": "Q116141751",
   "name": "Peter Stroud",
   "sport": "soccer",
-  "reviewed": false,
+  "reviewed": true,
   "description": "American soccer player",
   "birth_date": "2002-04-23",
   "birth_place": "Chester Borough",
@@ -47,7 +47,7 @@
   "awards": [],
   "facts": [
     {
-      "text": "Stroud made 56 appearances for Duke University, scoring six goals and recording twelve assists.",
+      "text": "In three seasons with the Blue Devils, Stroud made 56 appearances, scoring six goals and recording twelve assists.",
       "source_url": "https://en.wikipedia.org/wiki/Peter_Stroud_(soccer)"
     },
     {
@@ -56,10 +56,6 @@
     },
     {
       "text": "Stroud signed a homegrown player contract with New York Red Bulls on January 14, 2023.",
-      "source_url": "https://en.wikipedia.org/wiki/Peter_Stroud_(soccer)"
-    },
-    {
-      "text": "Minnesota United acquired Stroud from New York Red Bulls on December 17, 2025.",
       "source_url": "https://en.wikipedia.org/wiki/Peter_Stroud_(soccer)"
     }
   ],
@@ -92,7 +88,7 @@
     "https://commons.wikimedia.org/wiki/File:Peter_Stroud_Red_Bull_Atlanta_5.31.25-52.jpg"
   ],
   "review": {
-    "status": "checked",
+    "status": "approved",
     "flags": [
       "no_club_stats",
       "record_claim",
@@ -108,8 +104,10 @@
       },
       {
         "type": "fact",
-        "text": "Stroud made 56 appearances for Duke University, scoring six goals and recording twelve assists.",
-        "quote": "In three seasons with the Blue Devils, Stroud made 56 appearances, scoring six goals and tallying twelve assists."
+        "text": "In three seasons with the Blue Devils, Stroud made 56 appearances, scoring six goals and recording twelve assists.",
+        "quote": "In three seasons with the Blue Devils, Stroud made 56 appearances, scoring six goals and tallying twelve assists.",
+        "fixed_from": "Stroud made 56 appearances for Duke University, scoring six goals and recording twelve assists.",
+        "fix_reason": "spot check (task 830): quote says \"the Blue Devils\", not Duke University"
       },
       {
         "type": "fact",
@@ -124,7 +122,9 @@
       {
         "type": "fact",
         "text": "Minnesota United acquired Stroud from New York Red Bulls on December 17, 2025.",
-        "quote": "On December 17. 2025, Minnesota United acquired Stroud from New York Red Bulls"
+        "quote": "On December 17. 2025, Minnesota United acquired Stroud from New York Red Bulls",
+        "rejected": true,
+        "reason": "spot check (task 830): repeats event E2 (the same trade on the same date)"
       },
       {
         "type": "event",
@@ -143,7 +143,8 @@
       }
     ],
     "drafted_by": "qwen3.6-35b-a3b on agenta7",
-    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check",
+    "approved_by": "Opus spot check, task 830"
   },
   "team": "Minnesota United FC",
   "squad_number": 6

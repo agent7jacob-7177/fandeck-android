@@ -2,7 +2,7 @@
   "id": "Q55357101",
   "name": "Anastasios Douvikas",
   "sport": "soccer",
-  "reviewed": false,
+  "reviewed": true,
   "description": "Greek association football player",
   "birth_date": "1999-08-02",
   "birth_place": "Athens",
@@ -74,11 +74,11 @@
   "awards": [],
   "facts": [
     {
-      "text": "Douvikas was the Eredivisie top scorer for the 2022–23 season with 19 goals.",
+      "text": "Douvikas was joint top scorer in the Dutch league in the 2022–23 season, with 19 goals.",
       "source_url": "https://en.wikipedia.org/wiki/Anastasios_Douvikas"
     },
     {
-      "text": "Douvikas scored the decisive goal that secured Como's first-ever qualification for European competitions.",
+      "text": "Douvikas scored the decisive goal in a 1–0 away win over Hellas Verona, securing his club's first-ever qualification for European competition.",
       "source_url": "https://en.wikipedia.org/wiki/Anastasios_Douvikas"
     },
     {
@@ -109,7 +109,7 @@
     "https://commons.wikimedia.org/wiki/File:Anastasios_Douvikas_2_(06-09-2022).jpg"
   ],
   "review": {
-    "status": "checked",
+    "status": "approved",
     "flags": [
       "no_club_stats",
       "no_national_spell"
@@ -124,13 +124,17 @@
       },
       {
         "type": "fact",
-        "text": "Douvikas was the Eredivisie top scorer for the 2022–23 season with 19 goals.",
-        "quote": "In the 2022–23 season, he became top scorer in the Dutch League with 19 goals, along with Xavi Simons."
+        "text": "Douvikas was joint top scorer in the Dutch league in the 2022–23 season, with 19 goals.",
+        "quote": "In the 2022–23 season, he became top scorer in the Dutch League with 19 goals, along with Xavi Simons.",
+        "fixed_from": "Douvikas was the Eredivisie top scorer for the 2022–23 season with 19 goals.",
+        "fix_reason": "spot check (task 830): quote says 'Dutch League' and 'along with Xavi Simons'"
       },
       {
         "type": "fact",
-        "text": "Douvikas scored the decisive goal that secured Como's first-ever qualification for European competitions.",
-        "quote": "Later that year, on 10 May, he scored the decisive goal in a 1–0 away victory over Hellas Verona, securing his club's first-ever qualification for European competitions."
+        "text": "Douvikas scored the decisive goal in a 1–0 away win over Hellas Verona, securing his club's first-ever qualification for European competition.",
+        "quote": "Later that year, on 10 May, he scored the decisive goal in a 1–0 away victory over Hellas Verona, securing his club's first-ever qualification for European competitions.",
+        "fixed_from": "Douvikas scored the decisive goal that secured Como's first-ever qualification for European competitions.",
+        "fix_reason": "spot check (task 830): quote says 'his club'; the year is not given, so the club cannot be named"
       },
       {
         "type": "fact",
@@ -170,7 +174,8 @@
       }
     ],
     "drafted_by": "qwen3.6-35b-a3b on agent007",
-    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check",
+    "approved_by": "Opus spot check, task 830"
   },
   "team": "Como",
   "squad_number": 9

@@ -2,7 +2,7 @@
   "id": "Q15081905",
   "name": "Thomas Lemar",
   "sport": "soccer",
-  "reviewed": false,
+  "reviewed": true,
   "description": "French footballer (born 1995)",
   "birth_date": "1995-11-12",
   "birth_place": "Baie-Mahault",
@@ -165,15 +165,15 @@
   ],
   "facts": [
     {
-      "text": "Lemar joined Monaco from Caen for £3.4 million in 2015.",
+      "text": "Lemar moved to Monaco for £3.4 million in 2015.",
       "source_url": "https://en.wikipedia.org/wiki/Thomas_Lemar"
     },
     {
-      "text": "Lemar won the 2018 FIFA World Cup with the French national team.",
+      "text": "Lemar was a member of the team that won the 2018 FIFA World Cup.",
       "source_url": "https://en.wikipedia.org/wiki/Thomas_Lemar"
     },
     {
-      "text": "Lemar achieved his personal best record at Atlético Madrid by scoring four goals in La Liga during the 2021–22 season.",
+      "text": "During the 2021–22 season, Lemar scored four La Liga goals, his best tally at Atlético Madrid.",
       "source_url": "https://en.wikipedia.org/wiki/Thomas_Lemar"
     }
   ],
@@ -195,7 +195,7 @@
     "https://commons.wikimedia.org/wiki/File:Thomas_Lemar.jpg"
   ],
   "review": {
-    "status": "checked",
+    "status": "approved",
     "flags": [
       "record_claim",
       "no_national_spell"
@@ -210,18 +210,24 @@
       },
       {
         "type": "fact",
-        "text": "Lemar joined Monaco from Caen for £3.4 million in 2015.",
-        "quote": "He played 32 times for the club, before moving to Monaco for £3.4 million in 2015"
+        "text": "Lemar moved to Monaco for £3.4 million in 2015.",
+        "quote": "He played 32 times for the club, before moving to Monaco for £3.4 million in 2015",
+        "fixed_from": "Lemar joined Monaco from Caen for £3.4 million in 2015.",
+        "fix_reason": "spot check (task 830): quote does not name Caen"
       },
       {
         "type": "fact",
-        "text": "Lemar won the 2018 FIFA World Cup with the French national team.",
-        "quote": "He was a member of the team that won the 2018 FIFA World Cup"
+        "text": "Lemar was a member of the team that won the 2018 FIFA World Cup.",
+        "quote": "He was a member of the team that won the 2018 FIFA World Cup",
+        "fixed_from": "Lemar won the 2018 FIFA World Cup with the French national team.",
+        "fix_reason": "spot check (task 830): quote says 'the team', not the French national team"
       },
       {
         "type": "fact",
-        "text": "Lemar achieved his personal best record at Atlético Madrid by scoring four goals in La Liga during the 2021–22 season.",
-        "quote": "During the 2021–22 season, he managed to score four goals in La Liga to achieve his personal best record at the club"
+        "text": "During the 2021–22 season, Lemar scored four La Liga goals, his best tally at Atlético Madrid.",
+        "quote": "During the 2021–22 season, he managed to score four goals in La Liga to achieve his personal best record at the club",
+        "fixed_from": "Lemar achieved his personal best record at Atlético Madrid by scoring four goals in La Liga during the 2021–22 season.",
+        "fix_reason": "spot check (task 830): 'personal best record' reads as a record claim"
       },
       {
         "type": "event",
@@ -255,7 +261,8 @@
         "quote": "On 16 September 2023, he suffered from an Achilles tendon rupture in a 3–0 defeat against Valencia"
       }
     ],
-    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check",
+    "approved_by": "Opus spot check, task 830"
   },
   "team": "Elche",
   "squad_number": 18

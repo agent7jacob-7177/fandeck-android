@@ -2,7 +2,7 @@
   "id": "Q110509992",
   "name": "Brayan Ceballos",
   "sport": "soccer",
-  "reviewed": false,
+  "reviewed": true,
   "description": "Colombian footballer",
   "birth_date": "2001-05-24",
   "birth_place": "Cali",
@@ -46,7 +46,7 @@
   "awards": [],
   "facts": [
     {
-      "text": "Ceballos won the Copa do Nordeste and Campeonato Cearense titles with Fortaleza.",
+      "text": "Ceballos won the Copa do Nordeste in 2022 and the Campeonato Cearense in 2022 and 2023.",
       "source_url": "https://en.wikipedia.org/wiki/Brayan_Ceballos"
     },
     {
@@ -83,7 +83,7 @@
     "https://commons.wikimedia.org/wiki/File:Brayan_Ceballos_Revolution_Nashville_6.25.25-068_(cropped).jpg"
   ],
   "review": {
-    "status": "checked",
+    "status": "approved",
     "flags": [
       "no_club_stats",
       "fewer_than_3_facts",
@@ -99,8 +99,10 @@
       },
       {
         "type": "fact",
-        "text": "Ceballos won the Copa do Nordeste and Campeonato Cearense titles with Fortaleza.",
-        "quote": "Copa do Nordeste: 2022\nCampeonato Cearense: 2022, 2023"
+        "text": "Ceballos won the Copa do Nordeste in 2022 and the Campeonato Cearense in 2022 and 2023.",
+        "quote": "Copa do Nordeste: 2022\nCampeonato Cearense: 2022, 2023",
+        "fixed_from": "Ceballos won the Copa do Nordeste and Campeonato Cearense titles with Fortaleza.",
+        "fix_reason": "spot check (task 830): Fortaleza is not in the quote (an honours list)"
       },
       {
         "type": "fact",
@@ -142,7 +144,8 @@
       }
     ],
     "drafted_by": "qwen3.6-35b-a3b on agenta7",
-    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check",
+    "approved_by": "Opus spot check, task 830"
   },
   "team": "CF Montréal",
   "squad_number": 3

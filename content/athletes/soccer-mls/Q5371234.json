@@ -2,7 +2,7 @@
   "id": "Q5371234",
   "name": "Emil Forsberg",
   "sport": "soccer",
-  "reviewed": false,
+  "reviewed": true,
   "description": "Swedish association football player",
   "birth_date": "1991-10-23",
   "birth_place": "Sundsvall",
@@ -108,10 +108,6 @@
     {
       "text": "Forsberg won the Guldbollen award in 2021.",
       "source_url": "https://en.wikipedia.org/wiki/Emil_Forsberg"
-    },
-    {
-      "text": "Forsberg is the only Swedish player to have scored four goals in a UEFA European Championship.",
-      "source_url": "https://en.wikipedia.org/wiki/Emil_Forsberg"
     }
   ],
   "events": [
@@ -124,7 +120,7 @@
     {
       "date": "2018-07-03",
       "kind": "milestone",
-      "text": "Forsberg scored the winning goal against Switzerland to send Sweden into the quarter-finals of the 2018 FIFA World Cup.",
+      "text": "Forsberg scored the winner against Switzerland in the round of 16 to send Sweden into the quarter-finals of the World Cup.",
       "source_url": "https://en.wikipedia.org/wiki/Emil_Forsberg"
     },
     {
@@ -151,7 +147,7 @@
     "https://commons.wikimedia.org/wiki/File:Emil_Forsberg_Red_Bull_Atlanta_5.31.25-153_(cropped).jpg"
   ],
   "review": {
-    "status": "checked",
+    "status": "approved",
     "flags": [
       "fewer_than_3_facts",
       "record_claim",
@@ -179,7 +175,9 @@
       {
         "type": "fact",
         "text": "Forsberg is the only Swedish player to have scored four goals in a UEFA European Championship.",
-        "quote": "He is the only Swedish player to have scored four goals in a UEFA European Championship"
+        "quote": "He is the only Swedish player to have scored four goals in a UEFA European Championship",
+        "rejected": true,
+        "reason": "spot check (task 830): present-tense \"only Swedish player\", no date"
       },
       {
         "type": "event",
@@ -188,8 +186,10 @@
       },
       {
         "type": "event",
-        "text": "Forsberg scored the winning goal against Switzerland to send Sweden into the quarter-finals of the 2018 FIFA World Cup.",
-        "quote": "On 3 July 2018 in a round of 16 tie between Sweden and Switzerland Forsberg scored the winner for Sweden to send them into the quarter-finals of the World Cup"
+        "text": "Forsberg scored the winner against Switzerland in the round of 16 to send Sweden into the quarter-finals of the World Cup.",
+        "quote": "On 3 July 2018 in a round of 16 tie between Sweden and Switzerland Forsberg scored the winner for Sweden to send them into the quarter-finals of the World Cup",
+        "fixed_from": "Forsberg scored the winning goal against Switzerland to send Sweden into the quarter-finals of the 2018 FIFA World Cup.",
+        "fix_reason": "spot check (task 830): quote says \"the World Cup\", not FIFA"
       },
       {
         "type": "event",
@@ -203,7 +203,8 @@
       }
     ],
     "drafted_by": "qwen3.6-35b-a3b on agenta7",
-    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check",
+    "approved_by": "Opus spot check, task 830"
   },
   "team": "New York Red Bulls",
   "squad_number": 10

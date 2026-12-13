@@ -2,7 +2,7 @@
   "id": "Q29315167",
   "name": "Tomas Romero",
   "sport": "soccer",
-  "reviewed": false,
+  "reviewed": true,
   "description": "Salvadoran-American soccer player",
   "birth_date": "2000-12-19",
   "birth_place": "Cherry Hill",
@@ -77,11 +77,11 @@
   "awards": [],
   "facts": [
     {
-      "text": "He helped Georgetown University win their first-ever National Title in soccer in December 2019.",
+      "text": "In December 2019, Romero helped Georgetown win their first-ever National Title in soccer, making the game-winning penalty shootout save.",
       "source_url": "https://en.wikipedia.org/wiki/Tom%C3%A1s_Romero_(footballer)"
     },
     {
-      "text": "Romero made his professional debut at age 16 for Bethlehem Steel FC, becoming the youngest goalkeeper to start a USL match.",
+      "text": "Romero made his professional debut at age 16 for the Steel, becoming the youngest goalkeeper to start a USL match.",
       "source_url": "https://en.wikipedia.org/wiki/Tom%C3%A1s_Romero_(footballer)"
     },
     {
@@ -97,7 +97,7 @@
     {
       "date": "2016-11-21",
       "kind": "debut",
-      "text": "He made his debut for the El Salvador U17 team against Belize U17.",
+      "text": "He made his debut with the U17s against Belize U17.",
       "source_url": "https://en.wikipedia.org/wiki/Tom%C3%A1s_Romero_(footballer)"
     },
     {
@@ -122,7 +122,7 @@
     "https://commons.wikimedia.org/wiki/File:Tom%C3%A1s_Romero_NYCvATL-06.12.25-004_(cropped).jpg"
   ],
   "review": {
-    "status": "checked",
+    "status": "approved",
     "flags": [
       "no_club_stats",
       "record_claim",
@@ -138,13 +138,17 @@
       },
       {
         "type": "fact",
-        "text": "He helped Georgetown University win their first-ever National Title in soccer in December 2019.",
-        "quote": "In December 2019, he helped the Hoyas win the National title, making the game-winning penalty shootout save, to lead Georgetown to their first-ever National Title in soccer."
+        "text": "In December 2019, Romero helped Georgetown win their first-ever National Title in soccer, making the game-winning penalty shootout save.",
+        "quote": "In December 2019, he helped the Hoyas win the National title, making the game-winning penalty shootout save, to lead Georgetown to their first-ever National Title in soccer.",
+        "fixed_from": "He helped Georgetown University win their first-ever National Title in soccer in December 2019.",
+        "fix_reason": "spot check (task 830): quote says \"the Hoyas\" and \"Georgetown\", not Georgetown University"
       },
       {
         "type": "fact",
-        "text": "Romero made his professional debut at age 16 for Bethlehem Steel FC, becoming the youngest goalkeeper to start a USL match.",
-        "quote": "On 1 April 2017, he made his professional debut at age 16 for the Steel, against the Rochester Rhinos, becoming the youngest goalkeeper to start a USL match."
+        "text": "Romero made his professional debut at age 16 for the Steel, becoming the youngest goalkeeper to start a USL match.",
+        "quote": "On 1 April 2017, he made his professional debut at age 16 for the Steel, against the Rochester Rhinos, becoming the youngest goalkeeper to start a USL match.",
+        "fixed_from": "Romero made his professional debut at age 16 for Bethlehem Steel FC, becoming the youngest goalkeeper to start a USL match.",
+        "fix_reason": "spot check (task 830): quote says \"the Steel\"; Bethlehem is not in the quote or teams list"
       },
       {
         "type": "fact",
@@ -158,8 +162,10 @@
       },
       {
         "type": "event",
-        "text": "He made his debut for the El Salvador U17 team against Belize U17.",
-        "quote": "He made his debut with the U17s at the Central American Qualifying tournament for the 2017 CONCACAF U17 Championship on 21 November 2016 against Belize U17."
+        "text": "He made his debut with the U17s against Belize U17.",
+        "quote": "He made his debut with the U17s at the Central American Qualifying tournament for the 2017 CONCACAF U17 Championship on 21 November 2016 against Belize U17.",
+        "fixed_from": "He made his debut for the El Salvador U17 team against Belize U17.",
+        "fix_reason": "spot check (task 830): quote says \"the U17s\", not El Salvador"
       },
       {
         "type": "event",
@@ -187,7 +193,8 @@
       }
     ],
     "drafted_by": "qwen3.6-35b-a3b on agenta7",
-    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check",
+    "approved_by": "Opus spot check, task 830"
   },
   "team": "New York City FC",
   "squad_number": 30

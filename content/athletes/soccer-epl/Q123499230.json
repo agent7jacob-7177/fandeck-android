@@ -2,7 +2,7 @@
   "id": "Q123499230",
   "name": "Geovany Quenda",
   "sport": "soccer",
-  "reviewed": false,
+  "reviewed": true,
   "description": "Portuguese football player",
   "birth_date": "2007-04-30",
   "birth_place": "Bissau",
@@ -78,10 +78,6 @@
   "awards": [],
   "facts": [
     {
-      "text": "He became the youngest player to score a league goal for Sporting CP at 17 years, five months and 27 days.",
-      "source_url": "https://en.wikipedia.org/wiki/Geovany_Quenda"
-    },
-    {
       "text": "Quenda signed for Chelsea on an eight-year deal in July 2026.",
       "source_url": "https://en.wikipedia.org/wiki/Geovany_Quenda"
     },
@@ -100,7 +96,7 @@
     "https://en.wikipedia.org/wiki/Geovany_Quenda"
   ],
   "review": {
-    "status": "checked",
+    "status": "approved",
     "flags": [
       "no_photo",
       "record_claim",
@@ -124,7 +120,9 @@
       {
         "type": "fact",
         "text": "He became the youngest player to score a league goal for Sporting CP at 17 years, five months and 27 days.",
-        "quote": "at 17 years, five months and 27 days, he became the youngest player to score a league goal for Sporting surpassing Sporting CP Youth Academy graduates Simão Sabrosa (17 years, six months and 16 days, in 1997) and Cristiano Ronaldo (17 years, eight months and three days, in 2002)."
+        "quote": "at 17 years, five months and 27 days, he became the youngest player to score a league goal for Sporting surpassing Sporting CP Youth Academy graduates Simão Sabrosa (17 years, six months and 16 days, in 1997) and Cristiano Ronaldo (17 years, eight months and three days, in 2002).",
+        "rejected": true,
+        "reason": "spot check (task 830): record or ranking with no date in the quote"
       },
       {
         "type": "fact",
@@ -167,7 +165,8 @@
         "rejected": true
       }
     ],
-    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check",
+    "approved_by": "Opus spot check, task 830"
   },
   "team": "Chelsea",
   "squad_number": 23

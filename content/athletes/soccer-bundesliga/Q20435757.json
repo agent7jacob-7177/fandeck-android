@@ -2,7 +2,7 @@
   "id": "Q20435757",
   "name": "Janis Blaswich",
   "sport": "soccer",
-  "reviewed": false,
+  "reviewed": true,
   "description": "German association football player",
   "birth_date": "1991-05-02",
   "birth_place": "Willich",
@@ -57,7 +57,7 @@
       "source_url": "https://en.wikipedia.org/wiki/Janis_Blaswich"
     },
     {
-      "text": "He won the DFB-Pokal and DFL-Supercup with RB Leipzig.",
+      "text": "Blaswich won his first titles, the DFB-Pokal and the DFL-Supercup.",
       "source_url": "https://en.wikipedia.org/wiki/Janis_Blaswich"
     },
     {
@@ -100,7 +100,7 @@
     "https://commons.wikimedia.org/wiki/File:2022-07-21_Fu%C3%9Fball,_M%C3%A4nner,Freundschaftsspiel,_RB_Leipzig_-_FC_Liverpool_1DX_2201_by_Stepro.jpg"
   ],
   "review": {
-    "status": "checked",
+    "status": "approved",
     "flags": [
       "no_club_stats",
       "club_not_in_teams",
@@ -121,8 +121,10 @@
       },
       {
         "type": "fact",
-        "text": "He won the DFB-Pokal and DFL-Supercup with RB Leipzig.",
-        "quote": "He later managed to achieve his first titles at the club, by winning the DFB-Pokal and DFL-Supercup."
+        "text": "Blaswich won his first titles, the DFB-Pokal and the DFL-Supercup.",
+        "quote": "He later managed to achieve his first titles at the club, by winning the DFB-Pokal and DFL-Supercup.",
+        "fixed_from": "He won the DFB-Pokal and DFL-Supercup with RB Leipzig.",
+        "fix_reason": "spot check (task 830): quote says 'the club'; teams list cannot name RB Leipzig"
       },
       {
         "type": "fact",
@@ -157,7 +159,8 @@
       }
     ],
     "drafted_by": "qwen3.6-35b-a3b on agent07",
-    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check",
+    "approved_by": "Opus spot check, task 830"
   },
   "team": "Bayer Leverkusen",
   "squad_number": 28

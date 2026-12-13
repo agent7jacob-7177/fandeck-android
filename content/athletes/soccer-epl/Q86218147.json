@@ -2,7 +2,7 @@
   "id": "Q86218147",
   "name": "Gabriel Slonina",
   "sport": "soccer",
-  "reviewed": false,
+  "reviewed": true,
   "description": "American soccer player",
   "birth_date": "2004-05-15",
   "birth_place": "Addison",
@@ -32,11 +32,7 @@
   "awards": [],
   "facts": [
     {
-      "text": "Slonina signed with Chelsea for a transfer fee of $10 million, potentially rising to $11 million.",
-      "source_url": "https://en.wikipedia.org/wiki/Gabriel_Slonina"
-    },
-    {
-      "text": "Slonina became the youngest-ever goalkeeper to play for the United States senior team.",
+      "text": "On 25 January 2023, Slonina became the youngest-ever goalkeeper to play for the United States senior team.",
       "source_url": "https://en.wikipedia.org/wiki/Gabriel_Slonina"
     }
   ],
@@ -64,7 +60,7 @@
     "https://en.wikipedia.org/wiki/Gabriel_Slonina"
   ],
   "review": {
-    "status": "checked",
+    "status": "approved",
     "flags": [
       "no_photo",
       "no_club_stats",
@@ -83,12 +79,16 @@
       {
         "type": "fact",
         "text": "Slonina signed with Chelsea for a transfer fee of $10 million, potentially rising to $11 million.",
-        "quote": "On August 2, 2022, Slonina signed for Premier League club Chelsea for a transfer fee of $10 million, potentially rising to $11 million with add-ons."
+        "quote": "On August 2, 2022, Slonina signed for Premier League club Chelsea for a transfer fee of $10 million, potentially rising to $11 million with add-ons.",
+        "rejected": true,
+        "reason": "spot check (task 830): repeats a dated event on the same card"
       },
       {
         "type": "fact",
-        "text": "Slonina became the youngest-ever goalkeeper to play for the United States senior team.",
-        "quote": "On January 25, 2023, Slonina became the youngest-ever goalkeeper to play for the United States senior team, making several saves in a 2–1 loss to Serbia."
+        "text": "On 25 January 2023, Slonina became the youngest-ever goalkeeper to play for the United States senior team.",
+        "quote": "On January 25, 2023, Slonina became the youngest-ever goalkeeper to play for the United States senior team, making several saves in a 2–1 loss to Serbia.",
+        "fixed_from": "Slonina became the youngest-ever goalkeeper to play for the United States senior team.",
+        "fix_reason": "spot check (task 830): dated from the quote"
       },
       {
         "type": "event",
@@ -120,7 +120,8 @@
         "rejected": true
       }
     ],
-    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check",
+    "approved_by": "Opus spot check, task 830"
   },
   "team": "Chelsea",
   "squad_number": 44

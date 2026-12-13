@@ -2,7 +2,7 @@
   "id": "Q131466230",
   "name": "Rio Ngumoha",
   "sport": "soccer",
-  "reviewed": false,
+  "reviewed": true,
   "description": "English association football player (born 2008)",
   "birth_date": "2008-08-29",
   "birth_place": "London Borough of Newham",
@@ -54,14 +54,6 @@
     {
       "text": "Ngumoha joined the Chelsea academy at the age of eight.",
       "source_url": "https://en.wikipedia.org/wiki/Rio_Ngumoha"
-    },
-    {
-      "text": "He became the youngest player to start a first-team game in Liverpool's history.",
-      "source_url": "https://en.wikipedia.org/wiki/Rio_Ngumoha"
-    },
-    {
-      "text": "Ngumoha holds both Nigerian and French nationalities.",
-      "source_url": "https://en.wikipedia.org/wiki/Rio_Ngumoha"
     }
   ],
   "events": [
@@ -94,7 +86,7 @@
     "https://commons.wikimedia.org/wiki/File:Rio_Ngumoha_04012026_(6).jpg"
   ],
   "review": {
-    "status": "checked",
+    "status": "approved",
     "flags": [
       "record_claim",
       "no_national_spell"
@@ -115,12 +107,16 @@
       {
         "type": "fact",
         "text": "He became the youngest player to start a first-team game in Liverpool's history.",
-        "quote": "at the same time became the youngest player to start a first-team game in the club's history"
+        "quote": "at the same time became the youngest player to start a first-team game in the club's history",
+        "rejected": true,
+        "reason": "spot check (task 830): record with no date; the debut is a dated event"
       },
       {
         "type": "fact",
         "text": "Ngumoha holds both Nigerian and French nationalities.",
-        "quote": "Rio holds both Nigerian and French nationalities from his parents."
+        "quote": "Rio holds both Nigerian and French nationalities from his parents.",
+        "rejected": true,
+        "reason": "spot check (task 830): eligibility/heritage is private life, not football"
       },
       {
         "type": "event",
@@ -150,7 +146,8 @@
         "quote": "Ngumoha made his debut for the senior England team as a second-half substitute during the 1–0 friendly victory against New Zealand on 6 June 2026"
       }
     ],
-    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check",
+    "approved_by": "Opus spot check, task 830"
   },
   "team": "Liverpool",
   "squad_number": 73

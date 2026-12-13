@@ -2,7 +2,7 @@
   "id": "Q39082796",
   "name": "Andrés Perea",
   "sport": "soccer",
-  "reviewed": false,
+  "reviewed": true,
   "description": "Colombian-American soccer player",
   "birth_date": "2000-11-14",
   "birth_place": "Tampa",
@@ -64,10 +64,6 @@
   "awards": [],
   "facts": [
     {
-      "text": "Perea became the first player born in the 21st century to play for Atlético Nacional.",
-      "source_url": "https://en.wikipedia.org/wiki/Andr%C3%A9s_Perea"
-    },
-    {
       "text": "Perea joined Orlando City on loan on December 9, 2019.",
       "source_url": "https://en.wikipedia.org/wiki/Andr%C3%A9s_Perea"
     },
@@ -92,7 +88,7 @@
     {
       "date": "2019-04-19",
       "kind": "milestone",
-      "text": "Perea scored his first goal for Atlético Nacional in a victory over Patriotas.",
+      "text": "Perea scored his first goal for the team in a 4–0 victory over Patriotas.",
       "source_url": "https://en.wikipedia.org/wiki/Andr%C3%A9s_Perea"
     },
     {
@@ -117,7 +113,7 @@
     "https://commons.wikimedia.org/wiki/File:Andr%C3%A9s_Perea_NYCFC_v_Charlotte_20_Sep_2025-026_(cropped).jpg"
   ],
   "review": {
-    "status": "checked",
+    "status": "approved",
     "flags": [
       "no_club_stats",
       "record_claim",
@@ -134,7 +130,9 @@
       {
         "type": "fact",
         "text": "Perea became the first player born in the 21st century to play for Atlético Nacional.",
-        "quote": "In doing so he became the first player born in the 21st century to play for the club."
+        "quote": "In doing so he became the first player born in the 21st century to play for the club.",
+        "rejected": true,
+        "reason": "spot check (task 830): quote says \"the club\" with no date; Atlético Nacional has no dates in the teams list"
       },
       {
         "type": "fact",
@@ -164,8 +162,10 @@
       },
       {
         "type": "event",
-        "text": "Perea scored his first goal for Atlético Nacional in a victory over Patriotas.",
-        "quote": "He scored his first goal for the team on April 19, 2019, in a 4–0 victory over Patriotas."
+        "text": "Perea scored his first goal for the team in a 4–0 victory over Patriotas.",
+        "quote": "He scored his first goal for the team on April 19, 2019, in a 4–0 victory over Patriotas.",
+        "fixed_from": "Perea scored his first goal for Atlético Nacional in a victory over Patriotas.",
+        "fix_reason": "spot check (task 830): quote says \"the team\"; Atlético Nacional has no dates in the teams list"
       },
       {
         "type": "event",
@@ -179,7 +179,8 @@
       }
     ],
     "drafted_by": "qwen3.6-35b-a3b on agenta7",
-    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check",
+    "approved_by": "Opus spot check, task 830"
   },
   "team": "New York City FC",
   "squad_number": 8

@@ -2,7 +2,7 @@
   "id": "Q110335905",
   "name": "Brooklyn Raines",
   "sport": "soccer",
-  "reviewed": false,
+  "reviewed": true,
   "description": "American soccer player",
   "birth_date": "2005-03-11",
   "birth_place": "Monrovia",
@@ -51,7 +51,7 @@
       "source_url": "https://en.wikipedia.org/wiki/Brooklyn_Raines"
     },
     {
-      "text": "Raines holds the record as the youngest player in Houston Dynamo history at 17 years and 36 days.",
+      "text": "Raines became the youngest player in Dynamo history at the time, at 17 years and 36 days.",
       "source_url": "https://en.wikipedia.org/wiki/Brooklyn_Raines"
     }
   ],
@@ -65,7 +65,7 @@
     {
       "date": "2024",
       "kind": "milestone",
-      "text": "Raines scored a dramatic 86th-minute winner from 30 yards out in the semi-final against Panama at the CONCACAF U-20 Championship.",
+      "text": "Raines scored an 86th-minute winner from 30 yards out in the semi-final against Panama at the 2024 CONCACAF U-20 Championship.",
       "source_url": "https://en.wikipedia.org/wiki/Brooklyn_Raines"
     }
   ],
@@ -78,7 +78,7 @@
     "https://commons.wikimedia.org/wiki/File:Brooklyn_Raines_New_England_v_Orlando_19_September_2026-174_(cropped).jpg"
   ],
   "review": {
-    "status": "checked",
+    "status": "approved",
     "flags": [
       "no_club_stats",
       "fewer_than_3_facts",
@@ -100,8 +100,10 @@
       },
       {
         "type": "fact",
-        "text": "Raines holds the record as the youngest player in Houston Dynamo history at 17 years and 36 days.",
-        "quote": "The match saw Raines become the youngest player in Dynamo history at 17 years and 36 days."
+        "text": "Raines became the youngest player in Dynamo history at the time, at 17 years and 36 days.",
+        "quote": "The match saw Raines become the youngest player in Dynamo history at 17 years and 36 days.",
+        "fixed_from": "Raines holds the record as the youngest player in Houston Dynamo history at 17 years and 36 days.",
+        "fix_reason": "spot check (task 830): \"holds the record\" turned into a past record"
       },
       {
         "type": "fact",
@@ -134,12 +136,15 @@
       },
       {
         "type": "event",
-        "text": "Raines scored a dramatic 86th-minute winner from 30 yards out in the semi-final against Panama at the CONCACAF U-20 Championship.",
-        "quote": "In the 2024 CONCACAF U-20 Championship, he started 5 of 6 matches in a 2nd-place finish, scoring a dramatic 86th-minute winner from 30 yards out in the semi-final against Panama."
+        "text": "Raines scored an 86th-minute winner from 30 yards out in the semi-final against Panama at the 2024 CONCACAF U-20 Championship.",
+        "quote": "In the 2024 CONCACAF U-20 Championship, he started 5 of 6 matches in a 2nd-place finish, scoring a dramatic 86th-minute winner from 30 yards out in the semi-final against Panama.",
+        "fixed_from": "Raines scored a dramatic 86th-minute winner from 30 yards out in the semi-final against Panama at the CONCACAF U-20 Championship.",
+        "fix_reason": "spot check (task 830): \"dramatic\" removed"
       }
     ],
     "drafted_by": "qwen3.6-35b-a3b on agenta7",
-    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check",
+    "approved_by": "Opus spot check, task 830"
   },
   "team": "New England Revolution",
   "squad_number": 21

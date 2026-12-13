@@ -2,7 +2,7 @@
   "id": "Q70780296",
   "name": "Kastriot Imeri",
   "sport": "soccer",
-  "reviewed": false,
+  "reviewed": true,
   "description": "Swiss association football player",
   "birth_date": "2000-06-27",
   "birth_place": "Geneva",
@@ -50,15 +50,9 @@
       "source_url": "https://en.wikipedia.org/wiki/Kastriot_Imeri"
     },
     {
-      "date": "2022-08-16",
-      "kind": "other",
-      "text": "Imeri signed with BSC Young Boys.",
-      "source_url": "https://en.wikipedia.org/wiki/Kastriot_Imeri"
-    },
-    {
       "date": "2021-11-12",
       "kind": "debut",
-      "text": "Imeri made his senior debut for the Switzerland national team in a World Cup qualifier against Italy.",
+      "text": "Imeri made his debut for the Switzerland national team in a World Cup qualifier against Italy.",
       "source_url": "https://en.wikipedia.org/wiki/Kastriot_Imeri"
     },
     {
@@ -76,7 +70,7 @@
     "https://en.wikipedia.org/wiki/Kastriot_Imeri"
   ],
   "review": {
-    "status": "checked",
+    "status": "approved",
     "flags": [
       "no_photo",
       "no_club_stats",
@@ -121,12 +115,16 @@
       {
         "type": "event",
         "text": "Imeri signed with BSC Young Boys.",
-        "quote": "On 16 August 2022, despite lucrative interest from foreign leagues, he signed a four-year deal with fellow Swiss Super League side BSC Young Boys"
+        "quote": "On 16 August 2022, despite lucrative interest from foreign leagues, he signed a four-year deal with fellow Swiss Super League side BSC Young Boys",
+        "rejected": true,
+        "reason": "spot check (task 830): repeated by fact 0, which adds the record fee"
       },
       {
         "type": "event",
-        "text": "Imeri made his senior debut for the Switzerland national team in a World Cup qualifier against Italy.",
-        "quote": "He made his debut for Switzerland national team on 12 November 2021 in a World Cup qualifier against Italy."
+        "text": "Imeri made his debut for the Switzerland national team in a World Cup qualifier against Italy.",
+        "quote": "He made his debut for Switzerland national team on 12 November 2021 in a World Cup qualifier against Italy.",
+        "fixed_from": "Imeri made his senior debut for the Switzerland national team in a World Cup qualifier against Italy.",
+        "fix_reason": "spot check (task 830): quote does not say 'senior'"
       },
       {
         "type": "event",
@@ -135,7 +133,8 @@
       }
     ],
     "drafted_by": "qwen3.6-35b-a3b on agent7",
-    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check",
+    "approved_by": "Opus spot check, task 830"
   },
   "team": "Union Berlin",
   "squad_number": 30

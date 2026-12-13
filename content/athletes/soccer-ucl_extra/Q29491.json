@@ -2,7 +2,7 @@
   "id": "Q29491",
   "name": "Chris Smalling",
   "sport": "soccer",
-  "reviewed": false,
+  "reviewed": true,
   "description": "English association football player",
   "birth_date": "1989-11-22",
   "birth_place": "Greenwich",
@@ -149,15 +149,7 @@
   "awards": [],
   "facts": [
     {
-      "text": "He made his professional debut for Maidstone United on 11 April 2007.",
-      "source_url": "https://en.wikipedia.org/wiki/Chris_Smalling"
-    },
-    {
       "text": "Smalling won two Premier League titles, an FA Cup, a League Cup, a UEFA Europa League, and two Community Shields during his time at Manchester United.",
-      "source_url": "https://en.wikipedia.org/wiki/Chris_Smalling"
-    },
-    {
-      "text": "He became the first player in Premier League history to score two first-half goals as a substitute.",
       "source_url": "https://en.wikipedia.org/wiki/Chris_Smalling"
     },
     {
@@ -209,7 +201,7 @@
     "https://commons.wikimedia.org/wiki/File:CSKA-MU_2017_(15).jpg"
   ],
   "review": {
-    "status": "checked",
+    "status": "approved",
     "flags": [
       "record_claim",
       "no_national_spell"
@@ -224,7 +216,9 @@
       {
         "type": "fact",
         "text": "He made his professional debut for Maidstone United on 11 April 2007.",
-        "quote": "Smalling made his first-team debut for 'The Stones' on 11 April 2007"
+        "quote": "Smalling made his first-team debut for 'The Stones' on 11 April 2007",
+        "rejected": true,
+        "reason": "spot check (task 830): repeats the 11 April 2007 debut event; 'professional' not in the quote"
       },
       {
         "type": "fact",
@@ -234,7 +228,9 @@
       {
         "type": "fact",
         "text": "He became the first player in Premier League history to score two first-half goals as a substitute.",
-        "quote": "On 11 February 2015, Smalling became the first player in the history of the Premier League to score two first-half goals as a substitute"
+        "quote": "On 11 February 2015, Smalling became the first player in the history of the Premier League to score two first-half goals as a substitute",
+        "rejected": true,
+        "reason": "spot check (task 830): repeats the 11 February 2015 record event"
       },
       {
         "type": "fact",
@@ -268,7 +264,8 @@
       }
     ],
     "drafted_by": "qwen3.6-35b-a3b on agent007",
-    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check",
+    "approved_by": "Opus spot check, task 830"
   },
   "team": "Porto",
   "squad_number": 6

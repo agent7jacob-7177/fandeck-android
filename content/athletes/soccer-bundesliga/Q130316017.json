@@ -2,7 +2,7 @@
   "id": "Q130316017",
   "name": "Mathis Albert",
   "sport": "soccer",
-  "reviewed": false,
+  "reviewed": true,
   "description": "American soccer player",
   "birth_date": "2009-05-21",
   "birth_place": "Greenville",
@@ -20,16 +20,7 @@
   },
   "teams": [],
   "awards": [],
-  "facts": [
-    {
-      "text": "Albert holds citizenship in both France and the United States.",
-      "source_url": "https://en.wikipedia.org/wiki/Mathis_Albert"
-    },
-    {
-      "text": "Albert became the youngest American to play in the Bundesliga on April 26, 2026.",
-      "source_url": "https://en.wikipedia.org/wiki/Mathis_Albert"
-    }
-  ],
+  "facts": [],
   "events": [
     {
       "date": "2024",
@@ -45,8 +36,8 @@
     },
     {
       "date": "2026-04-26",
-      "kind": "debut",
-      "text": "Albert made his Bundesliga debut against SC Freiburg.",
+      "kind": "record",
+      "text": "At 16 years and 340 days, Albert became the youngest American to play in the Bundesliga, coming on in the final minutes of a 4–0 win against SC Freiburg.",
       "source_url": "https://en.wikipedia.org/wiki/Mathis_Albert"
     },
     {
@@ -64,7 +55,7 @@
     "https://en.wikipedia.org/wiki/Mathis_Albert"
   ],
   "review": {
-    "status": "checked",
+    "status": "approved",
     "flags": [
       "no_photo",
       "no_teams",
@@ -85,12 +76,16 @@
       {
         "type": "fact",
         "text": "Albert holds citizenship in both France and the United States.",
-        "quote": "Albert was born to a French father and an American mother of German descent, giving him citizenship to both countries through Jus sanguinis (right of blood)."
+        "quote": "Albert was born to a French father and an American mother of German descent, giving him citizenship to both countries through Jus sanguinis (right of blood).",
+        "rejected": true,
+        "reason": "spot check (task 830): citizenship and parents are private life, not football"
       },
       {
         "type": "fact",
         "text": "Albert became the youngest American to play in the Bundesliga on April 26, 2026.",
-        "quote": "On April 26, 2026, at 16 years and 340 days old, he became the youngest American to play in the Bundesliga"
+        "quote": "On April 26, 2026, at 16 years and 340 days old, he became the youngest American to play in the Bundesliga",
+        "rejected": true,
+        "reason": "spot check (task 830): repeats event 2"
       },
       {
         "type": "fact",
@@ -111,8 +106,10 @@
       },
       {
         "type": "event",
-        "text": "Albert made his Bundesliga debut against SC Freiburg.",
-        "quote": "On April 26, 2026, at 16 years and 340 days old, he became the youngest American to play in the Bundesliga by coming onto the pitch in the final minutes of the 4–0 win against SC Freiburg."
+        "text": "At 16 years and 340 days, Albert became the youngest American to play in the Bundesliga, coming on in the final minutes of a 4–0 win against SC Freiburg.",
+        "quote": "On April 26, 2026, at 16 years and 340 days old, he became the youngest American to play in the Bundesliga by coming onto the pitch in the final minutes of the 4–0 win against SC Freiburg.",
+        "fixed_from": "Albert made his Bundesliga debut against SC Freiburg.",
+        "fix_reason": "spot check (task 830): quote does not say 'debut'; folds in the record from the same quote"
       },
       {
         "type": "event",
@@ -127,7 +124,8 @@
       }
     ],
     "drafted_by": "qwen3.6-35b-a3b on agent7",
-    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check",
+    "approved_by": "Opus spot check, task 830"
   },
   "team": "Borussia Dortmund",
   "squad_number": 41

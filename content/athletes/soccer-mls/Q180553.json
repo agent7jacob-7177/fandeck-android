@@ -2,7 +2,7 @@
   "id": "Q180553",
   "name": "Alexis Sánchez",
   "sport": "soccer",
-  "reviewed": false,
+  "reviewed": true,
   "description": "Chilean footballer (born 1988)",
   "birth_date": "1988-12-19",
   "birth_place": "Tocopilla",
@@ -224,7 +224,7 @@
       "source_url": "https://en.wikipedia.org/wiki/Alexis_S%C3%A1nchez"
     },
     {
-      "text": "He is the first player to score hat-tricks in the Premier League, Serie A, and La Liga.",
+      "text": "Sánchez became the first player to score hat-tricks in each of the Premier League, Serie A and La Liga.",
       "source_url": "https://en.wikipedia.org/wiki/Alexis_S%C3%A1nchez"
     }
   ],
@@ -248,7 +248,7 @@
     "https://commons.wikimedia.org/wiki/File:Alexis_Sanchez_Arsenal_Vs_Burnley_(24736448805)_(cropped)_(cropped).jpg"
   ],
   "review": {
-    "status": "checked",
+    "status": "approved",
     "flags": [
       "fewer_than_3_facts",
       "record_claim",
@@ -270,8 +270,10 @@
       },
       {
         "type": "fact",
-        "text": "He is the first player to score hat-tricks in the Premier League, Serie A, and La Liga.",
-        "quote": "This made him the first player to score hat-tricks in each of the Premier League, Serie A and La Liga."
+        "text": "Sánchez became the first player to score hat-tricks in each of the Premier League, Serie A and La Liga.",
+        "quote": "This made him the first player to score hat-tricks in each of the Premier League, Serie A and La Liga.",
+        "fixed_from": "He is the first player to score hat-tricks in the Premier League, Serie A, and La Liga.",
+        "fix_reason": "spot check (task 830): present tense; the quote says it \"made him the first\""
       },
       {
         "type": "fact",
@@ -320,7 +322,8 @@
       }
     ],
     "drafted_by": "qwen3.6-35b-a3b on agenta7",
-    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check",
+    "approved_by": "Opus spot check, task 830"
   },
   "team": "CF Montréal",
   "squad_number": 10

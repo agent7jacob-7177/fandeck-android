@@ -2,7 +2,7 @@
   "id": "Q136276689",
   "name": "Cooper Sanchez",
   "sport": "soccer",
-  "reviewed": false,
+  "reviewed": true,
   "description": "American soccer player",
   "birth_date": "2008-03-26",
   "birth_place": "Seattle",
@@ -35,16 +35,7 @@
     }
   ],
   "awards": [],
-  "facts": [
-    {
-      "text": "Sanchez became the youngest player in club history to appear for Atlanta United 2 in 2023.",
-      "source_url": "https://en.wikipedia.org/wiki/Cooper_Sanchez"
-    },
-    {
-      "text": "His brother Dennis is the head coach of New Mexico United.",
-      "source_url": "https://en.wikipedia.org/wiki/Cooper_Sanchez"
-    }
-  ],
+  "facts": [],
   "events": [
     {
       "date": "2023",
@@ -74,7 +65,7 @@
     "https://commons.wikimedia.org/wiki/File:New_York_Red_Bulls_VS_Atlanta_United_FC_-_Cooper_Sanchez_-_Event_photograph_-_2026-11-07_-_056.jpg"
   ],
   "review": {
-    "status": "checked",
+    "status": "approved",
     "flags": [
       "no_club_stats",
       "fewer_than_3_facts",
@@ -99,12 +90,16 @@
       {
         "type": "fact",
         "text": "Sanchez became the youngest player in club history to appear for Atlanta United 2 in 2023.",
-        "quote": "In 2023, Sanchez became the youngest player in club history to appear for Atlanta United 2"
+        "quote": "In 2023, Sanchez became the youngest player in club history to appear for Atlanta United 2",
+        "rejected": true,
+        "reason": "spot check (task 830): repeats event E0 (same 2023 club record)"
       },
       {
         "type": "fact",
         "text": "His brother Dennis is the head coach of New Mexico United.",
-        "quote": "Sanchez's brother, Dennis, is the head coach of USL Championship club New Mexico United."
+        "quote": "Sanchez's brother, Dennis, is the head coach of USL Championship club New Mexico United.",
+        "rejected": true,
+        "reason": "spot check (task 830): about his brother, not the player; present tense"
       },
       {
         "type": "event",
@@ -130,7 +125,8 @@
       }
     ],
     "drafted_by": "qwen3.6-35b-a3b on agenta7",
-    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check",
+    "approved_by": "Opus spot check, task 830"
   },
   "team": "Atlanta United FC",
   "squad_number": 48

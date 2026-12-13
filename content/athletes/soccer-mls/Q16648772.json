@@ -2,7 +2,7 @@
   "id": "Q16648772",
   "name": "Yéimar Gómez",
   "sport": "soccer",
-  "reviewed": false,
+  "reviewed": true,
   "description": "Colombian footballer",
   "birth_date": "1992-06-30",
   "birth_place": "Tadó",
@@ -83,11 +83,11 @@
   "awards": [],
   "facts": [
     {
-      "text": "He made his professional debut during the 2013–2014 season while playing for Tiro Federal.",
+      "text": "Gómez made his professional debut in the 2013–2014 season, in the third division of Argentine football.",
       "source_url": "https://en.wikipedia.org/wiki/Yeimar_G%C3%B3mez_Andrade"
     },
     {
-      "text": "He holds the record for the most interceptions and clearances among players in the 2018–2019 season.",
+      "text": "In the 2018–2019 season, Gómez had the most interceptions and clearances of any player.",
       "source_url": "https://en.wikipedia.org/wiki/Yeimar_G%C3%B3mez_Andrade"
     }
   ],
@@ -114,7 +114,7 @@
     "https://commons.wikimedia.org/wiki/File:2023_Leagues_Cup_-_Seattle_vs._Monterrey_-_combined_starting_lineups_(cropped).jpg"
   ],
   "review": {
-    "status": "checked",
+    "status": "approved",
     "flags": [
       "fewer_than_3_facts",
       "record_claim",
@@ -130,13 +130,17 @@
       },
       {
         "type": "fact",
-        "text": "He made his professional debut during the 2013–2014 season while playing for Tiro Federal.",
-        "quote": "During their 2013–2014 season in the third division of Argentine football, Yeimar made his professional debut and ended the season with 27 appearances and two goals."
+        "text": "Gómez made his professional debut in the 2013–2014 season, in the third division of Argentine football.",
+        "quote": "During their 2013–2014 season in the third division of Argentine football, Yeimar made his professional debut and ended the season with 27 appearances and two goals.",
+        "fixed_from": "He made his professional debut during the 2013–2014 season while playing for Tiro Federal.",
+        "fix_reason": "spot check (task 830): Tiro Federal is not in the quote; in 2013-14 the teams list has two clubs"
       },
       {
         "type": "fact",
-        "text": "He holds the record for the most interceptions and clearances among players in the 2018–2019 season.",
-        "quote": "He also had the record for the most interceptions and clearances out of any player in the 2018–2019 season."
+        "text": "In the 2018–2019 season, Gómez had the most interceptions and clearances of any player.",
+        "quote": "He also had the record for the most interceptions and clearances out of any player in the 2018–2019 season.",
+        "fixed_from": "He holds the record for the most interceptions and clearances among players in the 2018–2019 season.",
+        "fix_reason": "spot check (task 830): \"holds\" turned into past, per the quote"
       },
       {
         "type": "fact",
@@ -169,7 +173,8 @@
       }
     ],
     "drafted_by": "qwen3.6-35b-a3b on agent07",
-    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check",
+    "approved_by": "Opus spot check, task 830"
   },
   "team": "Seattle Sounders FC",
   "squad_number": 28

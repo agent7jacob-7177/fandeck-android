@@ -142,11 +142,7 @@
       "source_url": "https://en.wikipedia.org/wiki/Tim_Parker_(soccer)"
     },
     {
-      "text": "Parker scored the first goal in St. Louis City SC's franchise history during their inaugural season.",
-      "source_url": "https://en.wikipedia.org/wiki/Tim_Parker_(soccer)"
-    },
-    {
-      "text": "Parker made his senior team debut for the United States on June 2, 2018, against Ireland.",
+      "text": "Parker made his senior team debut on June 2, 2018, against Ireland.",
       "source_url": "https://en.wikipedia.org/wiki/Tim_Parker_(soccer)"
     },
     {
@@ -186,12 +182,16 @@
       {
         "type": "fact",
         "text": "Parker scored the first goal in St. Louis City SC's franchise history during their inaugural season.",
-        "quote": "Parker scored the first goal in St. Louis' franchise history against Austin FC"
+        "quote": "Parker scored the first goal in St. Louis' franchise history against Austin FC",
+        "rejected": true,
+        "reason": "spot check (task 536): repeats event E0 (first goal in St. Louis history)"
       },
       {
         "type": "fact",
-        "text": "Parker made his senior team debut for the United States on June 2, 2018, against Ireland.",
-        "quote": "Parker made his senior team debut against Ireland on June 2, 2018."
+        "text": "Parker made his senior team debut on June 2, 2018, against Ireland.",
+        "quote": "Parker made his senior team debut against Ireland on June 2, 2018.",
+        "fixed_from": "Parker made his senior team debut for the United States on June 2, 2018, against Ireland.",
+        "fix_reason": "spot check (task 536): quote says \"senior team debut\", not the United States"
       },
       {
         "type": "fact",
@@ -236,7 +236,8 @@
       }
     ],
     "drafted_by": "qwen3.6-35b-a3b on agent07",
-    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check",
+    "spot_check_hold": "intro says \"former professional soccer player who played as a center-back\", and his article ends with New England Revolution in 2024; nothing ties him to the New York Red Bulls (his 2018 club) in 2026, so the list club looks wrong for this player. Items fixed; card not approved."
   },
   "team": "New York Red Bulls",
   "squad_number": 26

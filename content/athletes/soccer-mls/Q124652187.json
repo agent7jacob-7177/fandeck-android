@@ -2,7 +2,7 @@
   "id": "Q124652187",
   "name": "Jamar Ricketts",
   "sport": "soccer",
-  "reviewed": false,
+  "reviewed": true,
   "description": "American soccer player",
   "birth_date": "2001-10-24",
   "birth_place": "Montclair",
@@ -30,7 +30,7 @@
   "awards": [],
   "facts": [
     {
-      "text": "Ricketts became the second-highest drafted player in California State University, Northridge history.",
+      "text": "Ricketts became the second-highest drafted player in his school's history upon his selection in the 2024 MLS SuperDraft.",
       "source_url": "https://en.wikipedia.org/wiki/Jamar_Ricketts"
     },
     {
@@ -39,12 +39,6 @@
     }
   ],
   "events": [
-    {
-      "date": "2020",
-      "kind": "other",
-      "text": "Ricketts graduated from St. Benedict's Preparatory School.",
-      "source_url": "https://en.wikipedia.org/wiki/Jamar_Ricketts"
-    },
     {
       "date": "2024-10-27",
       "kind": "milestone",
@@ -60,7 +54,7 @@
     "https://en.wikipedia.org/wiki/Jamar_Ricketts"
   ],
   "review": {
-    "status": "checked",
+    "status": "approved",
     "flags": [
       "no_photo",
       "no_club_stats",
@@ -84,8 +78,10 @@
       },
       {
         "type": "fact",
-        "text": "Ricketts became the second-highest drafted player in California State University, Northridge history.",
-        "quote": "He became the school's second-highest drafted player in school history, upon his selection in the 2024 MLS SuperDraft."
+        "text": "Ricketts became the second-highest drafted player in his school's history upon his selection in the 2024 MLS SuperDraft.",
+        "quote": "He became the school's second-highest drafted player in school history, upon his selection in the 2024 MLS SuperDraft.",
+        "fixed_from": "Ricketts became the second-highest drafted player in California State University, Northridge history.",
+        "fix_reason": "spot check (task 830): quote says \"the school's\", not California State University, Northridge"
       },
       {
         "type": "fact",
@@ -95,7 +91,9 @@
       {
         "type": "event",
         "text": "Ricketts graduated from St. Benedict's Preparatory School.",
-        "quote": "Ricketts played prep soccer at St. Benedict's Preparatory School, where he graduated in 2020."
+        "quote": "Ricketts played prep soccer at St. Benedict's Preparatory School, where he graduated in 2020.",
+        "rejected": true,
+        "reason": "spot check (task 830): school graduation"
       },
       {
         "type": "event",
@@ -123,7 +121,8 @@
       }
     ],
     "drafted_by": "qwen3.6-35b-a3b on agent07",
-    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check",
+    "approved_by": "Opus spot check, task 830"
   },
   "team": "San Jose Earthquakes",
   "squad_number": 2

@@ -2,7 +2,7 @@
   "id": "Q42396622",
   "name": "Callum Hudson-Odoi",
   "sport": "soccer",
-  "reviewed": false,
+  "reviewed": true,
   "description": "English association football player (born 2000)",
   "birth_date": "2000-11-07",
   "birth_place": "Wandsworth",
@@ -137,10 +137,6 @@
   "awards": [],
   "facts": [
     {
-      "text": "Hudson-Odoi made his senior debut for Chelsea in January 2018 and made over 110 appearances for the club.",
-      "source_url": "https://en.wikipedia.org/wiki/Callum_Hudson-Odoi"
-    },
-    {
       "text": "He won the UEFA Champions League with Chelsea in 2021 and the UEFA Europa League in 2019.",
       "source_url": "https://en.wikipedia.org/wiki/Callum_Hudson-Odoi"
     },
@@ -174,7 +170,7 @@
     "https://commons.wikimedia.org/wiki/File:Callum_Hudson-Odoi_for_Nottingham_Forest_vs_AS_Monaco_by_Sebastian_Alston_(cropped).jpg"
   ],
   "review": {
-    "status": "checked",
+    "status": "approved",
     "flags": [
       "record_claim",
       "no_national_spell"
@@ -189,7 +185,9 @@
       {
         "type": "fact",
         "text": "Hudson-Odoi made his senior debut for Chelsea in January 2018 and made over 110 appearances for the club.",
-        "quote": "His form at youth level was rewarded in January 2018 when he was handed his senior debut, making over 110 appearances for the club ever since."
+        "quote": "His form at youth level was rewarded in January 2018 when he was handed his senior debut, making over 110 appearances for the club ever since.",
+        "rejected": true,
+        "reason": "spot check (task 830): undated running total; the debut is a dated event"
       },
       {
         "type": "fact",
@@ -238,7 +236,8 @@
         "quote": "Hudson-Odoi's first goal of the 2024–25 Premier League season came on 14 September 2024, as he scored the only goal in a 1–0 away victory over Liverpool, securing his club's first win at Anfield since February 1969."
       }
     ],
-    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check",
+    "approved_by": "Opus spot check, task 830"
   },
   "team": "Nottingham Forest",
   "squad_number": 7

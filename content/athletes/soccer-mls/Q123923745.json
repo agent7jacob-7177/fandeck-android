@@ -2,7 +2,7 @@
   "id": "Q123923745",
   "name": "Tyrese Spicer",
   "sport": "soccer",
-  "reviewed": false,
+  "reviewed": true,
   "description": "Trinidadian footballer",
   "birth_date": "2000-12-04",
   "birth_place": "Trincity",
@@ -97,17 +97,13 @@
     {
       "text": "Spicer was selected as the number one pick in the 2024 MLS SuperDraft by Toronto FC.",
       "source_url": "https://en.wikipedia.org/wiki/Tyrese_Spicer"
-    },
-    {
-      "text": "Spicer holds the record for the fastest goal scored by an Orlando City player in their first start, scoring in one minute and ten seconds.",
-      "source_url": "https://en.wikipedia.org/wiki/Tyrese_Spicer"
     }
   ],
   "events": [
     {
       "date": "2021-02-06",
       "kind": "debut",
-      "text": "Spicer made his collegiate debut for Lipscomb University and scored his first goal in a victory over Evansville Purple Aces.",
+      "text": "Spicer made his collegiate debut and scored his first goal in a victory over the Evansville Purple Aces.",
       "source_url": "https://en.wikipedia.org/wiki/Tyrese_Spicer"
     },
     {
@@ -132,7 +128,7 @@
     "https://commons.wikimedia.org/wiki/File:Tyrese_Spicer_New_England_v_Orlando_19_September_2026-082.jpg"
   ],
   "review": {
-    "status": "checked",
+    "status": "approved",
     "flags": [
       "fewer_than_3_facts",
       "record_claim",
@@ -160,7 +156,9 @@
       {
         "type": "fact",
         "text": "Spicer holds the record for the fastest goal scored by an Orlando City player in their first start, scoring in one minute and ten seconds.",
-        "quote": "Spicer's goal trumped the previous record of 17 minutes and 54 seconds for the fastest goal scored by an Orlando City player in their first start."
+        "quote": "Spicer's goal trumped the previous record of 17 minutes and 54 seconds for the fastest goal scored by an Orlando City player in their first start.",
+        "rejected": true,
+        "reason": "spot check (task 830): the \"one minute and ten seconds\" is not in the quote, and the record is present tense"
       },
       {
         "type": "fact",
@@ -170,8 +168,10 @@
       },
       {
         "type": "event",
-        "text": "Spicer made his collegiate debut for Lipscomb University and scored his first goal in a victory over Evansville Purple Aces.",
-        "quote": "On 6 February 2021, he made his collegiate debut and also scored his first goal in a victory over the Evansville Purple Aces."
+        "text": "Spicer made his collegiate debut and scored his first goal in a victory over the Evansville Purple Aces.",
+        "quote": "On 6 February 2021, he made his collegiate debut and also scored his first goal in a victory over the Evansville Purple Aces.",
+        "fixed_from": "Spicer made his collegiate debut for Lipscomb University and scored his first goal in a victory over Evansville Purple Aces.",
+        "fix_reason": "spot check (task 830): quote does not name Lipscomb University"
       },
       {
         "type": "event",
@@ -197,7 +197,8 @@
       }
     ],
     "drafted_by": "qwen3.6-35b-a3b on agent07",
-    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check",
+    "approved_by": "Opus spot check, task 830"
   },
   "team": "Orlando City SC",
   "squad_number": 14

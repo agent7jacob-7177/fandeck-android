@@ -1,8 +1,8 @@
 {
   "id": "Q65950315",
-  "name": "Q65950315",
+  "name": "Benjamin Šeško",
   "sport": "soccer",
-  "reviewed": false,
+  "reviewed": true,
   "description": "Slovenian association football player (born 2003)",
   "birth_date": "2003-05-31",
   "birth_place": "Radeče",
@@ -120,7 +120,7 @@
       "source_url": "https://en.wikipedia.org/wiki/Benjamin_%C5%A0e%C5%A1ko"
     },
     {
-      "text": "Šeško scored a brace in his first match for RB Leipzig against Union Berlin on 3 September 2023.",
+      "text": "On 3 September 2023, Šeško scored his first goals for RB Leipzig with a brace in a 3–0 away win over Union Berlin.",
       "source_url": "https://en.wikipedia.org/wiki/Benjamin_%C5%A0e%C5%A1ko"
     }
   ],
@@ -148,7 +148,7 @@
     "https://commons.wikimedia.org/wiki/File:FC_RB_Salzburg_gegen_SK_Austria_Klagenfurt_(2023-05-28)_38_(cropped).jpg"
   ],
   "review": {
-    "status": "checked",
+    "status": "approved",
     "flags": [
       "record_claim",
       "no_national_spell",
@@ -180,8 +180,10 @@
       },
       {
         "type": "fact",
-        "text": "Šeško scored a brace in his first match for RB Leipzig against Union Berlin on 3 September 2023.",
-        "quote": "On 3 September 2023, Šeško scored his first goals for RB Leipzig by netting a brace in a 3–0 away win over Union Berlin"
+        "text": "On 3 September 2023, Šeško scored his first goals for RB Leipzig with a brace in a 3–0 away win over Union Berlin.",
+        "quote": "On 3 September 2023, Šeško scored his first goals for RB Leipzig by netting a brace in a 3–0 away win over Union Berlin",
+        "fixed_from": "Šeško scored a brace in his first match for RB Leipzig against Union Berlin on 3 September 2023.",
+        "fix_reason": "spot check (task 830): quote says first goals, not first match"
       },
       {
         "type": "event",
@@ -213,7 +215,8 @@
         "quote": "On 9 September 2024, Šeško scored his first international hat-trick in a 3–0 victory over Kazakhstan in the 2024–25 UEFA Nations League B."
       }
     ],
-    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check",
+    "approved_by": "Opus spot check, task 830"
   },
   "team": "Manchester United",
   "squad_number": 30

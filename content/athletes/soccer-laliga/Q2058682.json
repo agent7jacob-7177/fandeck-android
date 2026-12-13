@@ -2,7 +2,7 @@
   "id": "Q2058682",
   "name": "Jan Oblak",
   "sport": "soccer",
-  "reviewed": false,
+  "reviewed": true,
   "description": "Slovenian association football player (born 1993)",
   "birth_date": "1993-01-07",
   "birth_place": "Kranj",
@@ -148,11 +148,11 @@
   "awards": [],
   "facts": [
     {
-      "text": "Oblak is the goalkeeper with the most appearances for Atlético Madrid.",
+      "text": "On 15 August 2021, Oblak became the goalkeeper with the most appearances for Atlético Madrid.",
       "source_url": "https://en.wikipedia.org/wiki/Jan_Oblak"
     },
     {
-      "text": "Oblak was the first goalkeeper in Champions League history to win three penalty shoot-outs with one club.",
+      "text": "On 13 March 2024, Oblak became the first goalkeeper in Champions League history to win three penalty shoot-outs with one club.",
       "source_url": "https://en.wikipedia.org/wiki/Jan_Oblak"
     }
   ],
@@ -166,7 +166,7 @@
     {
       "date": "2014-09-16",
       "kind": "debut",
-      "text": "Oblak made his Champions League debut for Atlético Madrid against Olympiacos.",
+      "text": "Oblak made his Atlético debut in a 3–2 away defeat to Olympiacos in the Champions League.",
       "source_url": "https://en.wikipedia.org/wiki/Jan_Oblak"
     },
     {
@@ -187,7 +187,7 @@
     "https://commons.wikimedia.org/wiki/File:Jan_Oblak_2019.jpg"
   ],
   "review": {
-    "status": "checked",
+    "status": "approved",
     "flags": [
       "fewer_than_3_facts",
       "record_claim",
@@ -215,13 +215,17 @@
       },
       {
         "type": "fact",
-        "text": "Oblak is the goalkeeper with the most appearances for Atlético Madrid.",
-        "quote": "On 15 August 2021, Oblak played his 304th competitive match for Atlético Madrid and became the goalkeeper with the most appearances for the club, breaking the previous record of Abel Resino."
+        "text": "On 15 August 2021, Oblak became the goalkeeper with the most appearances for Atlético Madrid.",
+        "quote": "On 15 August 2021, Oblak played his 304th competitive match for Atlético Madrid and became the goalkeeper with the most appearances for the club, breaking the previous record of Abel Resino.",
+        "fixed_from": "Oblak is the goalkeeper with the most appearances for Atlético Madrid.",
+        "fix_reason": "spot check (task 830): present-tense record; quote dates it"
       },
       {
         "type": "fact",
-        "text": "Oblak was the first goalkeeper in Champions League history to win three penalty shoot-outs with one club.",
-        "quote": "On 13 March 2024, Oblak saved two penalties in a penalty shoot-out win against Inter Milan in the Champions League round of 16, becoming the first goalkeeper in Champions League history to win three penalty shoot-outs with one club."
+        "text": "On 13 March 2024, Oblak became the first goalkeeper in Champions League history to win three penalty shoot-outs with one club.",
+        "quote": "On 13 March 2024, Oblak saved two penalties in a penalty shoot-out win against Inter Milan in the Champions League round of 16, becoming the first goalkeeper in Champions League history to win three penalty shoot-outs with one club.",
+        "fixed_from": "Oblak was the first goalkeeper in Champions League history to win three penalty shoot-outs with one club.",
+        "fix_reason": "spot check (task 830): record carries the quote's date"
       },
       {
         "type": "event",
@@ -237,8 +241,10 @@
       },
       {
         "type": "event",
-        "text": "Oblak made his Champions League debut for Atlético Madrid against Olympiacos.",
-        "quote": "He made his debut on 16 September 2014, in a 3–2 defeat away to Olympiacos in Atlético's first Champions League group match of the season."
+        "text": "Oblak made his Atlético debut in a 3–2 away defeat to Olympiacos in the Champions League.",
+        "quote": "He made his debut on 16 September 2014, in a 3–2 defeat away to Olympiacos in Atlético's first Champions League group match of the season.",
+        "fixed_from": "Oblak made his Champions League debut for Atlético Madrid against Olympiacos.",
+        "fix_reason": "spot check (task 830): quote says his debut, in Atlético's first Champions League group match; not a 'Champions League debut'"
       },
       {
         "type": "event",
@@ -253,7 +259,8 @@
         "reason": "check: same quote as a kept fact"
       }
     ],
-    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check",
+    "approved_by": "Opus spot check, task 830"
   },
   "team": "Atlético Madrid",
   "squad_number": 13

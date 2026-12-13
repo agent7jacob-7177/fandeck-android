@@ -2,7 +2,7 @@
   "id": "Q196219",
   "name": "Henrikh Mkhitaryan",
   "sport": "soccer",
-  "reviewed": false,
+  "reviewed": true,
   "description": "Armenian association football player (born 1989)",
   "birth_date": "1989-01-21",
   "birth_place": "Yerevan",
@@ -189,19 +189,15 @@
   ],
   "facts": [
     {
-      "text": "Henrikh Mkhitaryan is the all-time top goalscorer for the Armenia national team with 32 goals in 95 matches.",
+      "text": "He became the first Armenian to win a major European trophy after scoring in the 2017 Europa League final.",
       "source_url": "https://en.wikipedia.org/wiki/Henrikh_Mkhitaryan"
     },
     {
-      "text": "He became the first Armenian player to win a major European trophy after scoring in the 2017 UEFA Europa League final.",
+      "text": "Mkhitaryan was named Armenian Footballer of the Year seven years in a row, from 2011 to 2017.",
       "source_url": "https://en.wikipedia.org/wiki/Henrikh_Mkhitaryan"
     },
     {
-      "text": "Mkhitaryan was named Armenian Footballer of the Year twelve times, including seven consecutive years from 2011 to 2017.",
-      "source_url": "https://en.wikipedia.org/wiki/Henrikh_Mkhitaryan"
-    },
-    {
-      "text": "Mkhitaryan scored his first international hat-trick for Armenia in a 7–1 friendly win over Guatemala.",
+      "text": "Mkhitaryan scored Armenia's first international hat-trick, in a 7–1 friendly win over Guatemala.",
       "source_url": "https://en.wikipedia.org/wiki/Henrikh_Mkhitaryan"
     }
   ],
@@ -231,7 +227,7 @@
     "https://commons.wikimedia.org/wiki/File:Henrikh_Mkhitaryan_2017.jpg"
   ],
   "review": {
-    "status": "checked",
+    "status": "approved",
     "flags": [
       "record_claim",
       "no_national_spell",
@@ -241,7 +237,9 @@
       {
         "type": "fact",
         "text": "Henrikh Mkhitaryan is the all-time top goalscorer for the Armenia national team with 32 goals in 95 matches.",
-        "quote": "He is Armenia's all-time top goalscorer, scoring 32 goals in 95 matches"
+        "quote": "He is Armenia's all-time top goalscorer, scoring 32 goals in 95 matches",
+        "rejected": true,
+        "reason": "spot check (task 830): all-time top scorer standing with no date in the quote"
       },
       {
         "type": "fact",
@@ -251,18 +249,24 @@
       },
       {
         "type": "fact",
-        "text": "He became the first Armenian player to win a major European trophy after scoring in the 2017 UEFA Europa League final.",
-        "quote": "He scored in the 2017 Europa League final to help Manchester United beat Ajax 2–0, and became the first Armenian to win a major European trophy."
+        "text": "He became the first Armenian to win a major European trophy after scoring in the 2017 Europa League final.",
+        "quote": "He scored in the 2017 Europa League final to help Manchester United beat Ajax 2–0, and became the first Armenian to win a major European trophy.",
+        "fixed_from": "He became the first Armenian player to win a major European trophy after scoring in the 2017 UEFA Europa League final.",
+        "fix_reason": "spot check (task 830): quote does not say 'UEFA' or 'player'"
       },
       {
         "type": "fact",
-        "text": "Mkhitaryan was named Armenian Footballer of the Year twelve times, including seven consecutive years from 2011 to 2017.",
-        "quote": "He has been named Armenian Footballer of the Year twelve times, including seven years consecutively from 2011 to 2017."
+        "text": "Mkhitaryan was named Armenian Footballer of the Year seven years in a row, from 2011 to 2017.",
+        "quote": "He has been named Armenian Footballer of the Year twelve times, including seven years consecutively from 2011 to 2017.",
+        "fixed_from": "Mkhitaryan was named Armenian Footballer of the Year twelve times, including seven consecutive years from 2011 to 2017.",
+        "fix_reason": "spot check (task 830): the twelve-times total has no date; the 2011-2017 run does"
       },
       {
         "type": "fact",
-        "text": "Mkhitaryan scored his first international hat-trick for Armenia in a 7–1 friendly win over Guatemala.",
-        "quote": "Two years and a day later, he scored Armenia's first international hat-trick in a 7–1 friendly win over Guatemala in Los Angeles."
+        "text": "Mkhitaryan scored Armenia's first international hat-trick, in a 7–1 friendly win over Guatemala.",
+        "quote": "Two years and a day later, he scored Armenia's first international hat-trick in a 7–1 friendly win over Guatemala in Los Angeles.",
+        "fixed_from": "Mkhitaryan scored his first international hat-trick for Armenia in a 7–1 friendly win over Guatemala.",
+        "fix_reason": "spot check (task 830): quote says Armenia's first ever hat-trick, not his first"
       },
       {
         "type": "event",
@@ -296,7 +300,8 @@
       }
     ],
     "drafted_by": "qwen3.6-35b-a3b on agent007",
-    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check",
+    "approved_by": "Opus spot check, task 830"
   },
   "team": "Inter Milan",
   "squad_number": 22

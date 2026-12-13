@@ -2,7 +2,7 @@
   "id": "Q51855361",
   "name": "Moussa Diaby",
   "sport": "soccer",
-  "reviewed": false,
+  "reviewed": true,
   "description": "French footballer (born 1999)",
   "birth_date": "1999-07-07",
   "birth_place": "12th arrondissement of Paris",
@@ -194,8 +194,8 @@
     },
     {
       "date": "2024-03-30",
-      "kind": "record",
-      "text": "Diaby scored a goal awarded as the Premier League Most Powerful Goal.",
+      "kind": "milestone",
+      "text": "A goal Diaby scored in a 2–0 victory over Wolverhampton Wanderers won the Premier League Most Powerful Goal award.",
       "source_url": "https://en.wikipedia.org/wiki/Moussa_Diaby"
     }
   ],
@@ -208,7 +208,7 @@
     "https://commons.wikimedia.org/wiki/File:Moussa_Diaby,_2022-07-31,_Saisoner%C3%B6ffnung_Bayer_04,_Leverkusen_(1).jpg"
   ],
   "review": {
-    "status": "checked",
+    "status": "approved",
     "flags": [
       "record_claim",
       "position_differs_from_list",
@@ -268,12 +268,15 @@
       },
       {
         "type": "event",
-        "text": "Diaby scored a goal awarded as the Premier League Most Powerful Goal.",
-        "quote": "A goal that Diaby scored on 30 March 2024, in a 2–0 victory over Wolverhampton Wanderers, was given the Premier League Most Powerful Goal award"
+        "text": "A goal Diaby scored in a 2–0 victory over Wolverhampton Wanderers won the Premier League Most Powerful Goal award.",
+        "quote": "A goal that Diaby scored on 30 March 2024, in a 2–0 victory over Wolverhampton Wanderers, was given the Premier League Most Powerful Goal award",
+        "fixed_from": "Diaby scored a goal awarded as the Premier League Most Powerful Goal.",
+        "fix_reason": "spot check (task 830): an award, not a record"
       }
     ],
     "drafted_by": "qwen3.6-35b-a3b on agent07",
-    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check",
+    "approved_by": "Opus spot check, task 830"
   },
   "team": "Bayer Leverkusen",
   "squad_number": 19

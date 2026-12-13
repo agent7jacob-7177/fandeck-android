@@ -2,7 +2,7 @@
   "id": "Q13101126",
   "name": "Raffaele Di Gennaro",
   "sport": "soccer",
-  "reviewed": false,
+  "reviewed": true,
   "description": "Italian footballer (born 1993)",
   "birth_date": "1993-10-03",
   "birth_place": "Saronno",
@@ -111,7 +111,7 @@
     "https://en.wikipedia.org/wiki/Raffaele_Di_Gennaro"
   ],
   "review": {
-    "status": "checked",
+    "status": "approved",
     "flags": [
       "no_photo",
       "fewer_than_3_facts",
@@ -174,7 +174,8 @@
       }
     ],
     "drafted_by": "qwen3.6-35b-a3b on agent007",
-    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check",
+    "approved_by": "Opus spot check, task 830"
   },
   "team": "Inter Milan",
   "squad_number": 12

@@ -2,7 +2,7 @@
   "id": "Q26517",
   "name": "Luis Suárez",
   "sport": "soccer",
-  "reviewed": false,
+  "reviewed": true,
   "description": "Uruguayan association football player",
   "birth_date": "1987-01-24",
   "birth_place": "Salto",
@@ -192,20 +192,7 @@
       "year": "2014"
     }
   ],
-  "facts": [
-    {
-      "text": "Suárez is Uruguay's all-time leading goalscorer.",
-      "source_url": "https://en.wikipedia.org/wiki/Luis_Su%C3%A1rez_(Uruguayan_footballer)"
-    },
-    {
-      "text": "He scored over 600 career goals and provided over 300 assists for club and country.",
-      "source_url": "https://en.wikipedia.org/wiki/Luis_Su%C3%A1rez_(Uruguayan_footballer)"
-    },
-    {
-      "text": "Suárez is one of a select number of players who have amassed over 1,050 career appearances.",
-      "source_url": "https://en.wikipedia.org/wiki/Luis_Su%C3%A1rez_(Uruguayan_footballer)"
-    }
-  ],
+  "facts": [],
   "events": [],
   "links": {
     "wikipedia": "https://en.wikipedia.org/wiki/Luis_Su%C3%A1rez_(Uruguayan_footballer)",
@@ -220,7 +207,7 @@
     "https://commons.wikimedia.org/wiki/File:Luis_Su%C3%A1rez_NE_Revolution_Inter_Miami_7.9.25-053_(cropped).jpg"
   ],
   "review": {
-    "status": "checked",
+    "status": "approved",
     "flags": [
       "record_claim",
       "no_national_spell"
@@ -236,17 +223,23 @@
       {
         "type": "fact",
         "text": "Suárez is Uruguay's all-time leading goalscorer.",
-        "quote": "Suárez is Uruguay's all-time leading goalscorer"
+        "quote": "Suárez is Uruguay's all-time leading goalscorer",
+        "rejected": true,
+        "reason": "spot check (task 830): present-tense all-time top scorer, no date"
       },
       {
         "type": "fact",
         "text": "He scored over 600 career goals and provided over 300 assists for club and country.",
-        "quote": "He has scored over 600 career goals and provided over 300 assists for club and country."
+        "quote": "He has scored over 600 career goals and provided over 300 assists for club and country.",
+        "rejected": true,
+        "reason": "spot check (task 830): running total (\"has scored over 600\"), no date"
       },
       {
         "type": "fact",
         "text": "Suárez is one of a select number of players who have amassed over 1,050 career appearances.",
-        "quote": "he is also one of a select number of players who have amassed over 1,050 career appearances"
+        "quote": "he is also one of a select number of players who have amassed over 1,050 career appearances",
+        "rejected": true,
+        "reason": "spot check (task 830): running total of appearances, no date"
       },
       {
         "type": "event",
@@ -280,7 +273,8 @@
       }
     ],
     "drafted_by": "qwen3.6-35b-a3b on agenta7",
-    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check",
+    "approved_by": "Opus spot check, task 830"
   },
   "team": "Inter Miami CF",
   "squad_number": 9

@@ -2,7 +2,7 @@
   "id": "Q123150301",
   "name": "Veljko Milosavljević",
   "sport": "soccer",
-  "reviewed": false,
+  "reviewed": true,
   "description": "Serbian footballer",
   "birth_date": "2007-06-28",
   "birth_place": "Požarevac",
@@ -33,11 +33,7 @@
       "source_url": "https://en.wikipedia.org/wiki/Veljko_Milosavljevi%C4%87"
     },
     {
-      "text": "He joined AFC Bournemouth on a long-term contract for £13,000,000.",
-      "source_url": "https://en.wikipedia.org/wiki/Veljko_Milosavljevi%C4%87"
-    },
-    {
-      "text": "He won the Serbian SuperLiga and Serbian Cup with Red Star Belgrade in the 2024–25 season.",
+      "text": "Milosavljević won the Serbian SuperLiga and the Serbian Cup in 2024–25.",
       "source_url": "https://en.wikipedia.org/wiki/Veljko_Milosavljevi%C4%87"
     }
   ],
@@ -70,7 +66,7 @@
     "https://commons.wikimedia.org/wiki/File:Veljko_Milosavljevi%C4%87_with_AFC_Bournemouth.png"
   ],
   "review": {
-    "status": "checked",
+    "status": "approved",
     "flags": [
       "no_teams",
       "club_not_in_teams",
@@ -93,12 +89,16 @@
       {
         "type": "fact",
         "text": "He joined AFC Bournemouth on a long-term contract for £13,000,000.",
-        "quote": "joined Premier League club AFC Bournemouth on a long-term contract in a deal worth £13,000,000"
+        "quote": "joined Premier League club AFC Bournemouth on a long-term contract in a deal worth £13,000,000",
+        "rejected": true,
+        "reason": "spot check (task 830): repeats a dated event on the same card"
       },
       {
         "type": "fact",
-        "text": "He won the Serbian SuperLiga and Serbian Cup with Red Star Belgrade in the 2024–25 season.",
-        "quote": "Serbian SuperLiga: 2024–25\nSerbian Cup: 2024–25"
+        "text": "Milosavljević won the Serbian SuperLiga and the Serbian Cup in 2024–25.",
+        "quote": "Serbian SuperLiga: 2024–25\nSerbian Cup: 2024–25",
+        "fixed_from": "He won the Serbian SuperLiga and Serbian Cup with Red Star Belgrade in the 2024–25 season.",
+        "fix_reason": "spot check (task 830): quote does not name the club"
       },
       {
         "type": "event",
@@ -122,7 +122,8 @@
         "quote": "On 11 October 2025, Milosavljević debuted for Serbian senior team in a 2026 FIFA World Cup qualification against Albania"
       }
     ],
-    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check",
+    "approved_by": "Opus spot check, task 830"
   },
   "team": "Bournemouth",
   "squad_number": 44

@@ -2,7 +2,7 @@
   "id": "Q118515513",
   "name": "Leo Sauer",
   "sport": "soccer",
-  "reviewed": false,
+  "reviewed": true,
   "description": "Slovakian association football player",
   "birth_date": "2005-12-16",
   "birth_place": "Bratislava",
@@ -154,7 +154,7 @@
     {
       "date": "2023-08-20",
       "kind": "debut",
-      "text": "Sauer made his debut for Feyenoord against Sparta Rotterdam, scoring the equalizing goal in added time.",
+      "text": "Sauer made his club debut away to Sparta Rotterdam, coming on at half-time and scoring the 2–2 equaliser in added time.",
       "source_url": "https://en.wikipedia.org/wiki/Leo_Sauer"
     },
     {
@@ -173,7 +173,7 @@
     "https://commons.wikimedia.org/wiki/File:Leo_Sauer_2024_(cropped).jpg"
   ],
   "review": {
-    "status": "checked",
+    "status": "approved",
     "flags": [
       "fewer_than_3_facts",
       "record_claim",
@@ -210,8 +210,10 @@
       },
       {
         "type": "event",
-        "text": "Sauer made his debut for Feyenoord against Sparta Rotterdam, scoring the equalizing goal in added time.",
-        "quote": "On 20 August 2023, Sauer made his debut for the club in an away match against Sparta Rotterdam by coming in at half-time, scoring the 2–2 in the added time to secure a point for the club."
+        "text": "Sauer made his club debut away to Sparta Rotterdam, coming on at half-time and scoring the 2–2 equaliser in added time.",
+        "quote": "On 20 August 2023, Sauer made his debut for the club in an away match against Sparta Rotterdam by coming in at half-time, scoring the 2–2 in the added time to secure a point for the club.",
+        "fixed_from": "Sauer made his debut for Feyenoord against Sparta Rotterdam, scoring the equalizing goal in added time.",
+        "fix_reason": "spot check (task 830): quote says 'the club'; teams list has Feyenoord only from September 2023"
       },
       {
         "type": "event",
@@ -233,7 +235,8 @@
       }
     ],
     "drafted_by": "qwen3.6-35b-a3b on agent07",
-    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check",
+    "approved_by": "Opus spot check, task 830"
   },
   "team": "VfB Stuttgart",
   "squad_number": 44

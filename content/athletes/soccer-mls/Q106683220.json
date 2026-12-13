@@ -2,7 +2,7 @@
   "id": "Q106683220",
   "name": "Zac McGraw",
   "sport": "soccer",
-  "reviewed": false,
+  "reviewed": true,
   "description": "Canadian soccer player",
   "birth_date": "1997-06-08",
   "birth_place": "Torrance",
@@ -63,15 +63,11 @@
   "awards": [],
   "facts": [
     {
-      "text": "McGraw made 68 appearances for the United States Military Academy over four seasons.",
+      "text": "McGraw made 68 appearances for the Black Knights over four seasons.",
       "source_url": "https://en.wikipedia.org/wiki/Zac_McGraw"
     },
     {
       "text": "McGraw was the first ever Army player drafted in MLS history.",
-      "source_url": "https://en.wikipedia.org/wiki/Zac_McGraw"
-    },
-    {
-      "text": "McGraw holds both American and Canadian nationality.",
       "source_url": "https://en.wikipedia.org/wiki/Zac_McGraw"
     }
   ],
@@ -103,7 +99,7 @@
     "https://en.wikipedia.org/wiki/Zac_McGraw"
   ],
   "review": {
-    "status": "checked",
+    "status": "approved",
     "flags": [
       "no_photo",
       "record_claim",
@@ -119,8 +115,10 @@
       },
       {
         "type": "fact",
-        "text": "McGraw made 68 appearances for the United States Military Academy over four seasons.",
-        "quote": "McGraw made 68 appearances for the Black Knights over four seasons"
+        "text": "McGraw made 68 appearances for the Black Knights over four seasons.",
+        "quote": "McGraw made 68 appearances for the Black Knights over four seasons",
+        "fixed_from": "McGraw made 68 appearances for the United States Military Academy over four seasons.",
+        "fix_reason": "spot check (task 830): quote says \"the Black Knights\", not the United States Military Academy"
       },
       {
         "type": "fact",
@@ -130,7 +128,9 @@
       {
         "type": "fact",
         "text": "McGraw holds both American and Canadian nationality.",
-        "quote": "He holds both American and Canadian nationality."
+        "quote": "He holds both American and Canadian nationality.",
+        "rejected": true,
+        "reason": "spot check (task 830): nationality, present tense"
       },
       {
         "type": "event",
@@ -162,7 +162,8 @@
       }
     ],
     "drafted_by": "qwen3.6-35b-a3b on agent7",
-    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check",
+    "approved_by": "Opus spot check, task 830"
   },
   "team": "Portland Timbers",
   "squad_number": 18

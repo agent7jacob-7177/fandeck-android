@@ -2,7 +2,7 @@
   "id": "Q15396247",
   "name": "José Luis Gayà",
   "sport": "soccer",
-  "reviewed": false,
+  "reviewed": true,
   "description": "Spanish association football player",
   "birth_date": "1995-05-25",
   "birth_place": "Pedreguer",
@@ -125,15 +125,11 @@
   "awards": [],
   "facts": [
     {
-      "text": "Gayà made his senior debut with Valencia's reserves before turning 17.",
+      "text": "Gayà made his senior debut with the reserves before turning 17.",
       "source_url": "https://en.wikipedia.org/wiki/Jos%C3%A9_Gay%C3%A0"
     },
     {
       "text": "Gayà scored his first professional goal on 25 September 2014 against Córdoba.",
-      "source_url": "https://en.wikipedia.org/wiki/Jos%C3%A9_Gay%C3%A0"
-    },
-    {
-      "text": "Gayà made his 400th appearance for Valencia on 14 March 2026.",
       "source_url": "https://en.wikipedia.org/wiki/Jos%C3%A9_Gay%C3%A0"
     }
   ],
@@ -173,7 +169,7 @@
     "https://commons.wikimedia.org/wiki/File:Jose_Gaya_2015_(cropped).jpg"
   ],
   "review": {
-    "status": "checked",
+    "status": "approved",
     "flags": [
       "record_claim",
       "no_national_spell",
@@ -188,8 +184,10 @@
       },
       {
         "type": "fact",
-        "text": "Gayà made his senior debut with Valencia's reserves before turning 17.",
-        "quote": "He made his senior debut with the reserves when he was not even 17"
+        "text": "Gayà made his senior debut with the reserves before turning 17.",
+        "quote": "He made his senior debut with the reserves when he was not even 17",
+        "fixed_from": "Gayà made his senior debut with Valencia's reserves before turning 17.",
+        "fix_reason": "spot check (task 830): quote says 'the reserves'; teams list has Valencia and Mestalla in 2012"
       },
       {
         "type": "fact",
@@ -205,7 +203,9 @@
       {
         "type": "fact",
         "text": "Gayà made his 400th appearance for Valencia on 14 March 2026.",
-        "quote": "On 14 March 2026, Gayà made his 400th appearance for the club in a 1–0 away defeat against Real Oviedo"
+        "quote": "On 14 March 2026, Gayà made his 400th appearance for the club in a 1–0 away defeat against Real Oviedo",
+        "rejected": true,
+        "reason": "spot check (task 830): repeats event 3"
       },
       {
         "type": "event",
@@ -234,7 +234,8 @@
         "quote": "On 14 March 2026, Gayà made his 400th appearance for the club in a 1–0 away defeat against Real Oviedo, becoming the seventh player in its history to reach this milestone."
       }
     ],
-    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check",
+    "approved_by": "Opus spot check, task 830"
   },
   "team": "Valencia",
   "squad_number": 14

@@ -2,7 +2,7 @@
   "id": "Q123474519",
   "name": "Nicolás Romero",
   "sport": "soccer",
-  "reviewed": false,
+  "reviewed": true,
   "description": "Argentine footballer",
   "birth_date": "2003-11-28",
   "birth_place": "Chumbicha",
@@ -31,7 +31,7 @@
   "awards": [],
   "facts": [
     {
-      "text": "Romero made his debut for Atlético Tucumán in a 1–0 away win against Independiente.",
+      "text": "Romero made his debut for Tucumán in a 1–0 away win against Independiente.",
       "source_url": "https://en.wikipedia.org/wiki/Nicol%C3%A1s_Romero_(footballer)"
     },
     {
@@ -52,7 +52,7 @@
     "https://en.wikipedia.org/wiki/Nicol%C3%A1s_Romero_(footballer)"
   ],
   "review": {
-    "status": "checked",
+    "status": "approved",
     "flags": [
       "no_photo",
       "no_club_stats",
@@ -68,8 +68,10 @@
       },
       {
         "type": "fact",
-        "text": "Romero made his debut for Atlético Tucumán in a 1–0 away win against Independiente.",
-        "quote": "made his debut in 1–0 away win for Tucumán against Independiente"
+        "text": "Romero made his debut for Tucumán in a 1–0 away win against Independiente.",
+        "quote": "made his debut in 1–0 away win for Tucumán against Independiente",
+        "fixed_from": "Romero made his debut for Atlético Tucumán in a 1–0 away win against Independiente.",
+        "fix_reason": "spot check (task 830): quote says \"Tucumán\""
       },
       {
         "type": "fact",
@@ -102,7 +104,8 @@
       }
     ],
     "drafted_by": "qwen3.6-35b-a3b on agenta7",
-    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check",
+    "approved_by": "Opus spot check, task 830"
   },
   "team": "Minnesota United FC",
   "squad_number": 5

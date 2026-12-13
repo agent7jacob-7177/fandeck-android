@@ -2,7 +2,7 @@
   "id": "Q19968607",
   "name": "Olivier Boscagli",
   "sport": "soccer",
-  "reviewed": false,
+  "reviewed": true,
   "description": "French footballer (born 1997)",
   "birth_date": "1997-11-18",
   "birth_place": "Monaco-Ville",
@@ -103,21 +103,9 @@
       "source_url": "https://en.wikipedia.org/wiki/Olivier_Boscagli"
     },
     {
-      "date": "2019-07-17",
-      "kind": "other",
-      "text": "Boscagli transferred to PSV Eindhoven.",
-      "source_url": "https://en.wikipedia.org/wiki/Olivier_Boscagli"
-    },
-    {
       "date": "2025-07-02",
       "kind": "other",
       "text": "Boscagli joined Brighton & Hove Albion on a five-year contract.",
-      "source_url": "https://en.wikipedia.org/wiki/Olivier_Boscagli"
-    },
-    {
-      "date": "2026-12-10",
-      "kind": "milestone",
-      "text": "Career statistics were recorded as of this date.",
       "source_url": "https://en.wikipedia.org/wiki/Olivier_Boscagli"
     }
   ],
@@ -131,7 +119,7 @@
     "https://commons.wikimedia.org/wiki/File:Olivier_Boscagli_(2024).jpg"
   ],
   "review": {
-    "status": "checked",
+    "status": "approved",
     "flags": [
       "no_club_stats",
       "record_claim",
@@ -173,7 +161,9 @@
       {
         "type": "event",
         "text": "Boscagli transferred to PSV Eindhoven.",
-        "quote": "On 17 July 2019, Boscagli moved to the Netherlands, joining Eredivisie side PSV Eindhoven."
+        "quote": "On 17 July 2019, Boscagli moved to the Netherlands, joining Eredivisie side PSV Eindhoven.",
+        "rejected": true,
+        "reason": "spot check (task 830): repeats the PSV fact, which is dated and lists his trophies"
       },
       {
         "type": "event",
@@ -183,10 +173,13 @@
       {
         "type": "event",
         "text": "Career statistics were recorded as of this date.",
-        "quote": "As of match played 10 December 2026"
+        "quote": "As of match played 10 December 2026",
+        "rejected": true,
+        "reason": "spot check (task 830): a statistics timestamp, not an event"
       }
     ],
-    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check",
+    "approved_by": "Opus spot check, task 830"
   },
   "team": "Brighton & Hove Albion",
   "squad_number": 21

@@ -2,7 +2,7 @@
   "id": "Q120763210",
   "name": "Mio Backhaus",
   "sport": "soccer",
-  "reviewed": false,
+  "reviewed": true,
   "description": "German footballer (born 2004)",
   "birth_date": "2004-04-16",
   "birth_place": "Mönchengladbach",
@@ -29,25 +29,11 @@
   "awards": [],
   "facts": [
     {
-      "text": "Backhaus made the most saves of any goalkeeper in the Eredivision during his loan at FC Volendam.",
-      "source_url": "https://en.wikipedia.org/wiki/Mio_Backhaus"
-    },
-    {
-      "text": "He has represented Germany at youth levels since 2019, earning 12 caps across U15, U16, U18, and U19 sides.",
-      "source_url": "https://en.wikipedia.org/wiki/Mio_Backhaus"
-    },
-    {
       "text": "Backhaus joined the Werder Bremen youth team in 2018 after previously playing for Alemannia Aachen.",
       "source_url": "https://en.wikipedia.org/wiki/Mio_Backhaus"
     }
   ],
   "events": [
-    {
-      "date": "2018",
-      "kind": "other",
-      "text": "Backhaus joined the Werder Bremen youth team.",
-      "source_url": "https://en.wikipedia.org/wiki/Mio_Backhaus"
-    },
     {
       "date": "2023-07",
       "kind": "other",
@@ -77,7 +63,7 @@
     "https://commons.wikimedia.org/wiki/File:Mio_backhaus-1695107703_(cropped).jpeg"
   ],
   "review": {
-    "status": "checked",
+    "status": "approved",
     "flags": [
       "no_teams",
       "record_claim",
@@ -96,12 +82,16 @@
       {
         "type": "fact",
         "text": "Backhaus made the most saves of any goalkeeper in the Eredivision during his loan at FC Volendam.",
-        "quote": "During his season with Volendam he made the most saves (176) of any goalkeeper in the division."
+        "quote": "During his season with Volendam he made the most saves (176) of any goalkeeper in the division.",
+        "rejected": true,
+        "reason": "spot check (task 830): season ranking with no date in the quote"
       },
       {
         "type": "fact",
         "text": "He has represented Germany at youth levels since 2019, earning 12 caps across U15, U16, U18, and U19 sides.",
-        "quote": "Backhaus has represented Germany internationally at youth levels since 2019, winning 12 international caps in the Germany U15, Germany U16, Germany U18 and Germany U19 sides"
+        "quote": "Backhaus has represented Germany internationally at youth levels since 2019, winning 12 international caps in the Germany U15, Germany U16, Germany U18 and Germany U19 sides",
+        "rejected": true,
+        "reason": "spot check (task 830): 'has represented ... 12 caps': running total with no date"
       },
       {
         "type": "fact",
@@ -111,7 +101,9 @@
       {
         "type": "event",
         "text": "Backhaus joined the Werder Bremen youth team.",
-        "quote": "Backhaus joined the Werder Bremen youth team in 2018"
+        "quote": "Backhaus joined the Werder Bremen youth team in 2018",
+        "rejected": true,
+        "reason": "spot check (task 830): repeated by fact 2"
       },
       {
         "type": "event",
@@ -130,7 +122,8 @@
       }
     ],
     "drafted_by": "qwen3.6-35b-a3b on agent7",
-    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check",
+    "approved_by": "Opus spot check, task 830"
   },
   "team": "SC Freiburg",
   "squad_number": 1

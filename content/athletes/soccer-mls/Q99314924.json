@@ -2,7 +2,7 @@
   "id": "Q99314924",
   "name": "Warren Madrigal",
   "sport": "soccer",
-  "reviewed": false,
+  "reviewed": true,
   "description": "Costa Rican footballer",
   "birth_date": "2004-07-24",
   "birth_place": "San José",
@@ -47,7 +47,7 @@
     "https://commons.wikimedia.org/wiki/File:Warren_Madrigal_entrenando.jpg"
   ],
   "review": {
-    "status": "checked",
+    "status": "approved",
     "flags": [
       "no_club_stats",
       "fewer_than_3_facts",
@@ -82,7 +82,8 @@
       }
     ],
     "drafted_by": "qwen3.6-35b-a3b on agenta7",
-    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check",
+    "approved_by": "Opus spot check, task 830"
   },
   "team": "Nashville SC",
   "squad_number": 41

@@ -2,7 +2,7 @@
   "id": "Q124633047",
   "name": "Lucas Sanabria",
   "sport": "soccer",
-  "reviewed": false,
+  "reviewed": true,
   "description": "Uruguayan footballer",
   "birth_date": "2003-12-26",
   "birth_place": "Florida",
@@ -29,12 +29,7 @@
     }
   ],
   "awards": [],
-  "facts": [
-    {
-      "text": "Sanabria is the younger brother of footballer Juan Manuel Sanabria.",
-      "source_url": "https://en.wikipedia.org/wiki/Lucas_Sanabria_(Uruguayan_footballer)"
-    }
-  ],
+  "facts": [],
   "events": [
     {
       "date": "2024-02-16",
@@ -52,7 +47,7 @@
     "https://en.wikipedia.org/wiki/Lucas_Sanabria_(Uruguayan_footballer)"
   ],
   "review": {
-    "status": "checked",
+    "status": "approved",
     "flags": [
       "no_photo",
       "no_club_stats",
@@ -82,7 +77,9 @@
       {
         "type": "fact",
         "text": "Sanabria is the younger brother of footballer Juan Manuel Sanabria.",
-        "quote": "Sanabria is the younger brother of footballer Juan Manuel Sanabria."
+        "quote": "Sanabria is the younger brother of footballer Juan Manuel Sanabria.",
+        "rejected": true,
+        "reason": "spot check (task 830): about his brother, present tense"
       },
       {
         "type": "event",
@@ -115,7 +112,8 @@
       }
     ],
     "drafted_by": "qwen3.6-35b-a3b on agenta7",
-    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check",
+    "approved_by": "Opus spot check, task 830"
   },
   "team": "LA Galaxy",
   "squad_number": 8

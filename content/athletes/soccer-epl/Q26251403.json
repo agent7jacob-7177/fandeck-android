@@ -2,7 +2,7 @@
   "id": "Q26251403",
   "name": "James Justin",
   "sport": "soccer",
-  "reviewed": false,
+  "reviewed": true,
   "description": "English association football player",
   "birth_date": "1998-02-23",
   "birth_place": "Luton",
@@ -121,7 +121,7 @@
     "https://commons.wikimedia.org/wiki/File:James_Justin_2022.jpg"
   ],
   "review": {
-    "status": "checked",
+    "status": "approved",
     "flags": [
       "fewer_than_3_facts",
       "no_national_spell"
@@ -187,7 +187,8 @@
         "rejected": true
       }
     ],
-    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check",
+    "approved_by": "Opus spot check, task 830"
   },
   "team": "Leeds United",
   "squad_number": 24

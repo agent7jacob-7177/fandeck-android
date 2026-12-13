@@ -2,7 +2,7 @@
   "id": "Q114422017",
   "name": "Alec Smir",
   "sport": "soccer",
-  "reviewed": false,
+  "reviewed": true,
   "description": "Jordanian-American soccer player",
   "birth_date": "1999-04-13",
   "birth_place": "Greensboro",
@@ -34,11 +34,7 @@
       "source_url": "https://en.wikipedia.org/wiki/Alec_Smir"
     },
     {
-      "text": "Smir made 68 appearances for the University of North Carolina at Chapel Hill.",
-      "source_url": "https://en.wikipedia.org/wiki/Alec_Smir"
-    },
-    {
-      "text": "Smir is of Jordanian descent through his father.",
+      "text": "Smir made 68 appearances for the Tar Heels.",
       "source_url": "https://en.wikipedia.org/wiki/Alec_Smir"
     }
   ],
@@ -76,7 +72,7 @@
     "https://en.wikipedia.org/wiki/Alec_Smir"
   ],
   "review": {
-    "status": "checked",
+    "status": "approved",
     "flags": [
       "no_photo",
       "no_club_stats",
@@ -97,13 +93,17 @@
       },
       {
         "type": "fact",
-        "text": "Smir made 68 appearances for the University of North Carolina at Chapel Hill.",
-        "quote": "He redshirted his sophomore season in 2018, but went on to make 68 appearances for the Tar Heels."
+        "text": "Smir made 68 appearances for the Tar Heels.",
+        "quote": "He redshirted his sophomore season in 2018, but went on to make 68 appearances for the Tar Heels.",
+        "fixed_from": "Smir made 68 appearances for the University of North Carolina at Chapel Hill.",
+        "fix_reason": "spot check (task 830): quote says \"the Tar Heels\", not University of North Carolina"
       },
       {
         "type": "fact",
         "text": "Smir is of Jordanian descent through his father.",
-        "quote": "He is of Jordanian descent through his father."
+        "quote": "He is of Jordanian descent through his father.",
+        "rejected": true,
+        "reason": "spot check (task 830): ancestry, not about football"
       },
       {
         "type": "event",
@@ -134,7 +134,8 @@
       }
     ],
     "drafted_by": "qwen3.6-35b-a3b on agenta7",
-    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check",
+    "approved_by": "Opus spot check, task 830"
   },
   "team": "Minnesota United FC",
   "squad_number": 1

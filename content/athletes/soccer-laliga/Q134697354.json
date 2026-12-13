@@ -2,7 +2,7 @@
   "id": "Q134697354",
   "name": "Pedro Felipe",
   "sport": "soccer",
-  "reviewed": false,
+  "reviewed": true,
   "description": "Brazilian footballer (born 2004)",
   "birth_date": "2004-05-23",
   "birth_place": "Itajuípe",
@@ -35,7 +35,7 @@
     {
       "date": "2024-06",
       "kind": "other",
-      "text": "Juventus extended his loan for one year with a buying option.",
+      "text": "Juventus borrowed him again on a one-year loan with a buying option.",
       "source_url": "https://en.wikipedia.org/wiki/Pedro_Felipe_(footballer,_born_2004)"
     },
     {
@@ -47,7 +47,7 @@
     {
       "date": "2026-02-20",
       "kind": "debut",
-      "text": "He made his Serie A debut for Sassuolo against Verona.",
+      "text": "He made his Serie A debut in the final minutes of a match between Sassuolo and Verona.",
       "source_url": "https://en.wikipedia.org/wiki/Pedro_Felipe_(footballer,_born_2004)"
     },
     {
@@ -65,7 +65,7 @@
     "https://en.wikipedia.org/wiki/Pedro_Felipe_(footballer,_born_2004)"
   ],
   "review": {
-    "status": "checked",
+    "status": "approved",
     "flags": [
       "no_photo",
       "no_teams",
@@ -106,8 +106,10 @@
       },
       {
         "type": "event",
-        "text": "Juventus extended his loan for one year with a buying option.",
-        "quote": "In June 2024, Juventus borrowed him again on a one-year loan for €300,000 with a buying option of €2,3 million."
+        "text": "Juventus borrowed him again on a one-year loan with a buying option.",
+        "quote": "In June 2024, Juventus borrowed him again on a one-year loan for €300,000 with a buying option of €2,3 million.",
+        "fixed_from": "Juventus extended his loan for one year with a buying option.",
+        "fix_reason": "spot check (task 830): quote says Juventus borrowed him again, not an extension"
       },
       {
         "type": "event",
@@ -116,8 +118,10 @@
       },
       {
         "type": "event",
-        "text": "He made his Serie A debut for Sassuolo against Verona.",
-        "quote": "On February 20, 2026, during Sassuolo-Verona, he made his Serie A debut, appearing on the pitch in the final minutes of the match."
+        "text": "He made his Serie A debut in the final minutes of a match between Sassuolo and Verona.",
+        "quote": "On February 20, 2026, during Sassuolo-Verona, he made his Serie A debut, appearing on the pitch in the final minutes of the match.",
+        "fixed_from": "He made his Serie A debut for Sassuolo against Verona.",
+        "fix_reason": "spot check (task 830): quote does not say which side he played for"
       },
       {
         "type": "event",
@@ -125,7 +129,8 @@
         "quote": "On 4 August 2026, Pedro Felipe signed a four-year contract with La Liga side Racing Santander."
       }
     ],
-    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check",
+    "approved_by": "Opus spot check, task 830"
   },
   "team": "Racing Santander",
   "squad_number": 22

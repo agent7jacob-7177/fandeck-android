@@ -2,7 +2,7 @@
   "id": "Q36371294",
   "name": "Matvey Safonov",
   "sport": "soccer",
-  "reviewed": false,
+  "reviewed": true,
   "description": "Russian association football player",
   "birth_date": "1999-02-25",
   "birth_place": "Stavropol",
@@ -73,15 +73,11 @@
   "awards": [],
   "facts": [
     {
-      "text": "Safonov transferred from FC Krasnodar to Paris Saint-Germain in June 2024 for a fee of €20 million.",
+      "text": "Safonov moved to Paris Saint-Germain in June 2024 for a transfer fee of €20 million.",
       "source_url": "https://en.wikipedia.org/wiki/Matvey_Safonov"
     },
     {
-      "text": "He made his Russian Premier League debut for Krasnodar on 13 August 2017.",
-      "source_url": "https://en.wikipedia.org/wiki/Matvey_Safonov"
-    },
-    {
-      "text": "Safonov became the first Russian footballer to win the UEFA Champions League twice.",
+      "text": "Safonov became the first Russian footballer to win the Champions League twice.",
       "source_url": "https://en.wikipedia.org/wiki/Matvey_Safonov"
     }
   ],
@@ -95,7 +91,7 @@
     {
       "date": "2025-06-01",
       "kind": "milestone",
-      "text": "Safonov won his first UEFA Champions League with PSG after defeating Inter Milan.",
+      "text": "Safonov became the fifth Russian to win the Champions League when his team beat Inter Milan 5–0 in the 2025 final.",
       "source_url": "https://en.wikipedia.org/wiki/Matvey_Safonov"
     }
   ],
@@ -109,7 +105,7 @@
     "https://commons.wikimedia.org/wiki/File:Safonov_asse_psg_2425.png"
   ],
   "review": {
-    "status": "checked",
+    "status": "approved",
     "flags": [
       "record_claim",
       "no_national_spell"
@@ -123,18 +119,24 @@
       },
       {
         "type": "fact",
-        "text": "Safonov transferred from FC Krasnodar to Paris Saint-Germain in June 2024 for a fee of €20 million.",
-        "quote": "Safonov moved to Ligue 1 side Paris Saint-Germain in June 2024 for a transfer fee of €20 million"
+        "text": "Safonov moved to Paris Saint-Germain in June 2024 for a transfer fee of €20 million.",
+        "quote": "Safonov moved to Ligue 1 side Paris Saint-Germain in June 2024 for a transfer fee of €20 million",
+        "fixed_from": "Safonov transferred from FC Krasnodar to Paris Saint-Germain in June 2024 for a fee of €20 million.",
+        "fix_reason": "spot check (task 830): quote does not say he came from Krasnodar"
       },
       {
         "type": "fact",
         "text": "He made his Russian Premier League debut for Krasnodar on 13 August 2017.",
-        "quote": "Safonov made his debut in the Russian Premier League for Krasnodar on 13 August 2017"
+        "quote": "Safonov made his debut in the Russian Premier League for Krasnodar on 13 August 2017",
+        "rejected": true,
+        "reason": "spot check (task 830): repeats the 13 August 2017 debut event"
       },
       {
         "type": "fact",
-        "text": "Safonov became the first Russian footballer to win the UEFA Champions League twice.",
-        "quote": "Hence, Safonov became the first Russian footballer to win the Champions League twice."
+        "text": "Safonov became the first Russian footballer to win the Champions League twice.",
+        "quote": "Hence, Safonov became the first Russian footballer to win the Champions League twice.",
+        "fixed_from": "Safonov became the first Russian footballer to win the UEFA Champions League twice.",
+        "fix_reason": "spot check (task 830): quote does not say 'UEFA'"
       },
       {
         "type": "fact",
@@ -156,8 +158,10 @@
       },
       {
         "type": "event",
-        "text": "Safonov won his first UEFA Champions League with PSG after defeating Inter Milan.",
-        "quote": "Following his team's 5–0 victory over Inter Milan in the 2025 UEFA Champions League final on 1 June, he became the fifth Russian Champions League winner since Denis Cheryshev, Igor Dobrovolski, Vladimir But and Dmitri Alenichev—the first since 2016."
+        "text": "Safonov became the fifth Russian to win the Champions League when his team beat Inter Milan 5–0 in the 2025 final.",
+        "quote": "Following his team's 5–0 victory over Inter Milan in the 2025 UEFA Champions League final on 1 June, he became the fifth Russian Champions League winner since Denis Cheryshev, Igor Dobrovolski, Vladimir But and Dmitri Alenichev—the first since 2016.",
+        "fixed_from": "Safonov won his first UEFA Champions League with PSG after defeating Inter Milan.",
+        "fix_reason": "spot check (task 830): quote does not say it was his first"
       },
       {
         "type": "event",
@@ -173,7 +177,8 @@
       }
     ],
     "drafted_by": "qwen3.6-35b-a3b on agent007",
-    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check",
+    "approved_by": "Opus spot check, task 830"
   },
   "team": "Paris Saint-Germain",
   "squad_number": 39

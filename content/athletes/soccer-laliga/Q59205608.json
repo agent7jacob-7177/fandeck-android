@@ -2,7 +2,7 @@
   "id": "Q59205608",
   "name": "Antony dos Santos",
   "sport": "soccer",
-  "reviewed": false,
+  "reviewed": true,
   "description": "Brazilian footballer",
   "birth_date": "2000-02-24",
   "countries": [
@@ -113,21 +113,13 @@
     {
       "text": "Antony won a gold medal with the Brazil under-23 team at the 2020 Summer Olympics.",
       "source_url": "https://en.wikipedia.org/wiki/Antony_(footballer,_born_2000)"
-    },
-    {
-      "text": "He is the first Manchester United player to score in his first three consecutive Premier League games.",
-      "source_url": "https://en.wikipedia.org/wiki/Antony_(footballer,_born_2000)"
-    },
-    {
-      "text": "Antony was expelled from the Brazil national team squad in September 2023 following allegations of domestic violence.",
-      "source_url": "https://en.wikipedia.org/wiki/Antony_(footballer,_born_2000)"
     }
   ],
   "events": [
     {
       "date": "2020-09-13",
       "kind": "debut",
-      "text": "Antony made his debut for Ajax, scoring the only goal in an away win over Sparta Rotterdam.",
+      "text": "Antony scored the only goal of an away win over Sparta Rotterdam on his debut.",
       "source_url": "https://en.wikipedia.org/wiki/Antony_(footballer,_born_2000)"
     },
     {
@@ -147,7 +139,7 @@
     "https://commons.wikimedia.org/wiki/File:Antony_-_Betis_-_Partido_Betis_vs_Valencia.jpg"
   ],
   "review": {
-    "status": "checked",
+    "status": "approved",
     "flags": [
       "record_claim",
       "no_national_spell",
@@ -175,12 +167,16 @@
       {
         "type": "fact",
         "text": "He is the first Manchester United player to score in his first three consecutive Premier League games.",
-        "quote": "becoming the first United player to score in their first three consecutive Premier League games."
+        "quote": "becoming the first United player to score in their first three consecutive Premier League games.",
+        "rejected": true,
+        "reason": "spot check (task 830): present-tense record with no date in the quote"
       },
       {
         "type": "fact",
         "text": "Antony was expelled from the Brazil national team squad in September 2023 following allegations of domestic violence.",
-        "quote": "On 4 September 2023, Antony was expelled from Brazil's squad for 2026 FIFA World Cup qualification matches against Bolivia and Peru following allegations of domestic violence against his ex-girlfriend."
+        "quote": "On 4 September 2023, Antony was expelled from Brazil's squad for 2026 FIFA World Cup qualification matches against Bolivia and Peru following allegations of domestic violence against his ex-girlfriend.",
+        "rejected": true,
+        "reason": "spot check (task 830): legal allegations, not football"
       },
       {
         "type": "event",
@@ -190,8 +186,10 @@
       },
       {
         "type": "event",
-        "text": "Antony made his debut for Ajax, scoring the only goal in an away win over Sparta Rotterdam.",
-        "quote": "He made his debut for the club on 13 September 2020, scoring the only goal of an away win over Sparta Rotterdam."
+        "text": "Antony scored the only goal of an away win over Sparta Rotterdam on his debut.",
+        "quote": "He made his debut for the club on 13 September 2020, scoring the only goal of an away win over Sparta Rotterdam.",
+        "fixed_from": "Antony made his debut for Ajax, scoring the only goal in an away win over Sparta Rotterdam.",
+        "fix_reason": "spot check (task 830): quote says 'the club'; teams list has São Paulo and Ajax in 2020"
       },
       {
         "type": "event",
@@ -212,7 +210,8 @@
         "reason": "check: transfer that repeats a team spell"
       }
     ],
-    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check",
+    "approved_by": "Opus spot check, task 830"
   },
   "team": "Real Betis",
   "squad_number": 7

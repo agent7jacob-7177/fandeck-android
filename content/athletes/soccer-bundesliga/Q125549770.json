@@ -2,7 +2,7 @@
   "id": "Q125549770",
   "name": "Saïd El Mala",
   "sport": "soccer",
-  "reviewed": false,
+  "reviewed": true,
   "description": "German association football player",
   "birth_date": "2006-08-26",
   "birth_place": "Krefeld",
@@ -32,17 +32,13 @@
     {
       "text": "El Mala scored his first Bundesliga goal on 31 August 2025 against SC Freiburg.",
       "source_url": "https://en.wikipedia.org/wiki/Said_El_Mala"
-    },
-    {
-      "text": "He became the sixth-youngest player in Bundesliga history to reach ten goals in a season.",
-      "source_url": "https://en.wikipedia.org/wiki/Said_El_Mala"
     }
   ],
   "events": [
     {
       "date": "2024-06-26",
       "kind": "other",
-      "text": "Signed a contract with 1. FC Köln, remaining on loan at Viktoria Köln for the 2024–25 season.",
+      "text": "El Mala signed a contract with 1. FC Köln but remained on loan at Viktoria Köln for the 2024–25 season.",
       "source_url": "https://en.wikipedia.org/wiki/Said_El_Mala"
     }
   ],
@@ -55,7 +51,7 @@
     "https://en.wikipedia.org/wiki/Said_El_Mala"
   ],
   "review": {
-    "status": "checked",
+    "status": "approved",
     "flags": [
       "no_photo",
       "no_club_stats",
@@ -85,7 +81,9 @@
       {
         "type": "fact",
         "text": "He became the sixth-youngest player in Bundesliga history to reach ten goals in a season.",
-        "quote": "He also became the sixth-youngest player in Bundesliga history to reach ten goals in a season."
+        "quote": "He also became the sixth-youngest player in Bundesliga history to reach ten goals in a season.",
+        "rejected": true,
+        "reason": "spot check (task 830): ranking with no date in the quote"
       },
       {
         "type": "fact",
@@ -101,8 +99,10 @@
       },
       {
         "type": "event",
-        "text": "Signed a contract with 1. FC Köln, remaining on loan at Viktoria Köln for the 2024–25 season.",
-        "quote": "On 26 June 2024, he signed a contract with 1. FC Köln; however, due to the club's transfer ban, he remained on loan at Viktoria Köln for the 2024–25 season."
+        "text": "El Mala signed a contract with 1. FC Köln but remained on loan at Viktoria Köln for the 2024–25 season.",
+        "quote": "On 26 June 2024, he signed a contract with 1. FC Köln; however, due to the club's transfer ban, he remained on loan at Viktoria Köln for the 2024–25 season.",
+        "fixed_from": "Signed a contract with 1. FC Köln, remaining on loan at Viktoria Köln for the 2024–25 season.",
+        "fix_reason": "spot check (task 830): event had no subject"
       },
       {
         "type": "event",
@@ -125,7 +125,8 @@
       }
     ],
     "drafted_by": "qwen3.6-35b-a3b on agent07",
-    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check",
+    "approved_by": "Opus spot check, task 830"
   },
   "team": "1. FC Köln",
   "squad_number": 10

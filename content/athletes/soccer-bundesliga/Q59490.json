@@ -2,7 +2,7 @@
   "id": "Q59490",
   "name": "Serge Gnabry",
   "sport": "soccer",
-  "reviewed": false,
+  "reviewed": true,
   "description": "German association football player",
   "birth_date": "1995-07-14",
   "birth_place": "Stuttgart",
@@ -160,15 +160,7 @@
   "awards": [],
   "facts": [
     {
-      "text": "Gnabry made his professional debut for Arsenal on 26 September 2012 against Coventry City.",
-      "source_url": "https://en.wikipedia.org/wiki/Serge_Gnabry"
-    },
-    {
       "text": "In the 2019–20 season, Gnabry scored four goals in a 7–2 away win against Tottenham Hotspur in the UEFA Champions League.",
-      "source_url": "https://en.wikipedia.org/wiki/Serge_Gnabry"
-    },
-    {
-      "text": "Gnabry became the fastest player to reach 10 goals for the German national team, achieving the milestone in his 11th appearance.",
       "source_url": "https://en.wikipedia.org/wiki/Serge_Gnabry"
     }
   ],
@@ -181,7 +173,7 @@
     },
     {
       "date": "2019-03-02",
-      "kind": "record",
+      "kind": "milestone",
       "text": "Gnabry scored Bayern Munich's 4000th Bundesliga goal during a 5–1 win over Gladbach.",
       "source_url": "https://en.wikipedia.org/wiki/Serge_Gnabry"
     },
@@ -210,7 +202,7 @@
     "https://commons.wikimedia.org/wiki/File:2019-06-11_Fu%C3%9Fball,_M%C3%A4nner,_L%C3%A4nderspiel,_Deutschland-Estland_StP_2075_LR10_by_Stepro.jpg"
   ],
   "review": {
-    "status": "checked",
+    "status": "approved",
     "flags": [
       "record_claim",
       "no_national_spell"
@@ -225,7 +217,9 @@
       {
         "type": "fact",
         "text": "Gnabry made his professional debut for Arsenal on 26 September 2012 against Coventry City.",
-        "quote": "He then made his professional first-team debut for Arsenal on 26 September 2012 against Coventry City in the League Cup"
+        "quote": "He then made his professional first-team debut for Arsenal on 26 September 2012 against Coventry City in the League Cup",
+        "rejected": true,
+        "reason": "spot check (task 830): repeats event 0"
       },
       {
         "type": "fact",
@@ -235,7 +229,9 @@
       {
         "type": "fact",
         "text": "Gnabry became the fastest player to reach 10 goals for the German national team, achieving the milestone in his 11th appearance.",
-        "quote": "On 9 October 2019, during a 2–2 friendly international draw with Argentina, Gnabry became the fastest player to reach 10 goals for the nation, doing so in his 11th appearance"
+        "quote": "On 9 October 2019, during a 2–2 friendly international draw with Argentina, Gnabry became the fastest player to reach 10 goals for the nation, doing so in his 11th appearance",
+        "rejected": true,
+        "reason": "spot check (task 830): repeats event 2"
       },
       {
         "type": "fact",
@@ -258,7 +254,9 @@
       {
         "type": "event",
         "text": "Gnabry scored Bayern Munich's 4000th Bundesliga goal during a 5–1 win over Gladbach.",
-        "quote": "On 2 March 2019, Gnabry scored Bayern Munich's 4000th Bundesliga goal during a 5–1 win over Gladbach, helping the club become the first team to achieve the milestone."
+        "quote": "On 2 March 2019, Gnabry scored Bayern Munich's 4000th Bundesliga goal during a 5–1 win over Gladbach, helping the club become the first team to achieve the milestone.",
+        "fixed_from": "Gnabry scored Bayern Munich's 4000th Bundesliga goal during a 5–1 win over Gladbach.",
+        "fix_reason": "spot check (task 830): a club milestone, not the player's record"
       },
       {
         "type": "event",
@@ -272,7 +270,8 @@
       }
     ],
     "drafted_by": "qwen3.6-35b-a3b on agent07",
-    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check",
+    "approved_by": "Opus spot check, task 830"
   },
   "team": "Bayern Munich",
   "squad_number": 7

@@ -2,7 +2,7 @@
   "id": "Q26259982",
   "name": "Matthijs de Ligt",
   "sport": "soccer",
-  "reviewed": false,
+  "reviewed": true,
   "description": "Dutch association football player (born 1999)",
   "birth_date": "1999-08-12",
   "birth_place": "Leiderdorp",
@@ -96,7 +96,7 @@
   ],
   "facts": [
     {
-      "text": "He was the first defender to win the Golden Boy award.",
+      "text": "On 17 December 2018, De Ligt won the Golden Boy award, becoming the first defender to win it.",
       "source_url": "https://en.wikipedia.org/wiki/Matthijs_de_Ligt"
     },
     {
@@ -130,7 +130,7 @@
     "https://commons.wikimedia.org/wiki/File:Matthijs_de_Ligt_2018.jpg"
   ],
   "review": {
-    "status": "checked",
+    "status": "approved",
     "flags": [
       "fewer_than_3_facts",
       "record_claim",
@@ -152,8 +152,10 @@
       },
       {
         "type": "fact",
-        "text": "He was the first defender to win the Golden Boy award.",
-        "quote": "On 17 December 2018, De Ligt won the Golden Boy award, becoming the first defender to win the award."
+        "text": "On 17 December 2018, De Ligt won the Golden Boy award, becoming the first defender to win it.",
+        "quote": "On 17 December 2018, De Ligt won the Golden Boy award, becoming the first defender to win the award.",
+        "fixed_from": "He was the first defender to win the Golden Boy award.",
+        "fix_reason": "spot check (task 830): dated from the quote"
       },
       {
         "type": "fact",
@@ -197,7 +199,8 @@
         "rejected": true
       }
     ],
-    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check",
+    "approved_by": "Opus spot check, task 830"
   },
   "team": "Manchester United",
   "squad_number": 4

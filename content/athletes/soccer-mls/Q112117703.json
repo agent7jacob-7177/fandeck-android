@@ -2,7 +2,7 @@
   "id": "Q112117703",
   "name": "Max Anchor",
   "sport": "soccer",
-  "reviewed": false,
+  "reviewed": true,
   "description": "Canadian soccer player",
   "birth_date": "2004-07-21",
   "birth_place": "Surrey",
@@ -48,11 +48,7 @@
   "awards": [],
   "facts": [
     {
-      "text": "Anchor obtained Italian citizenship in October 2025 through descent.",
-      "source_url": "https://en.wikipedia.org/wiki/Max_Anchor"
-    },
-    {
-      "text": "Anchor became the second-youngest goalkeeper to start an MLS game upon his professional debut.",
+      "text": "Anchor became the second-youngest goalkeeper to start an MLS game.",
       "source_url": "https://en.wikipedia.org/wiki/Max_Anchor"
     }
   ],
@@ -66,13 +62,13 @@
     {
       "date": "2025-04-05",
       "kind": "debut",
-      "text": "Anchor made his debut for Pacific FC, keeping a clean sheet in a 2-0 victory over Valour FC.",
+      "text": "Anchor made his debut on April 5, 2025, keeping a clean sheet in a 2-0 victory over Valour FC.",
       "source_url": "https://en.wikipedia.org/wiki/Max_Anchor"
     },
     {
       "date": "2025-09",
       "kind": "other",
-      "text": "The Whitecaps recalled Anchor from his loan to Pacific FC.",
+      "text": "The Whitecaps recalled Anchor from his loan.",
       "source_url": "https://en.wikipedia.org/wiki/Max_Anchor"
     },
     {
@@ -90,7 +86,7 @@
     "https://en.wikipedia.org/wiki/Max_Anchor"
   ],
   "review": {
-    "status": "checked",
+    "status": "approved",
     "flags": [
       "no_photo",
       "no_club_stats",
@@ -109,12 +105,16 @@
       {
         "type": "fact",
         "text": "Anchor obtained Italian citizenship in October 2025 through descent.",
-        "quote": "In October 2025, Anchor obtained Italian citizenship through descent"
+        "quote": "In October 2025, Anchor obtained Italian citizenship through descent",
+        "rejected": true,
+        "reason": "spot check (task 830): citizenship, not about football"
       },
       {
         "type": "fact",
-        "text": "Anchor became the second-youngest goalkeeper to start an MLS game upon his professional debut.",
-        "quote": "becoming the second-youngest goalkeeper to start an MLS game"
+        "text": "Anchor became the second-youngest goalkeeper to start an MLS game.",
+        "quote": "becoming the second-youngest goalkeeper to start an MLS game",
+        "fixed_from": "Anchor became the second-youngest goalkeeper to start an MLS game upon his professional debut.",
+        "fix_reason": "spot check (task 830): \"upon his professional debut\" is not in the quote"
       },
       {
         "type": "fact",
@@ -135,13 +135,17 @@
       },
       {
         "type": "event",
-        "text": "Anchor made his debut for Pacific FC, keeping a clean sheet in a 2-0 victory over Valour FC.",
-        "quote": "He made his debut on April 5, 2025, keeping a clean sheet in a 2-0 victory over Valour FC"
+        "text": "Anchor made his debut on April 5, 2025, keeping a clean sheet in a 2-0 victory over Valour FC.",
+        "quote": "He made his debut on April 5, 2025, keeping a clean sheet in a 2-0 victory over Valour FC",
+        "fixed_from": "Anchor made his debut for Pacific FC, keeping a clean sheet in a 2-0 victory over Valour FC.",
+        "fix_reason": "spot check (task 830): Pacific FC is not in the quote or the teams list"
       },
       {
         "type": "event",
-        "text": "The Whitecaps recalled Anchor from his loan to Pacific FC.",
-        "quote": "In September 2025, the Whitecaps recalled Anchor from his loan"
+        "text": "The Whitecaps recalled Anchor from his loan.",
+        "quote": "In September 2025, the Whitecaps recalled Anchor from his loan",
+        "fixed_from": "The Whitecaps recalled Anchor from his loan to Pacific FC.",
+        "fix_reason": "spot check (task 830): quote does not name Pacific FC"
       },
       {
         "type": "event",
@@ -150,7 +154,8 @@
       }
     ],
     "drafted_by": "qwen3.6-35b-a3b on agent07",
-    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check",
+    "approved_by": "Opus spot check, task 830"
   },
   "team": "Seattle Sounders FC",
   "squad_number": 50

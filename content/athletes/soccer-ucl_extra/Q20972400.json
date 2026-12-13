@@ -2,7 +2,7 @@
   "id": "Q20972400",
   "name": "Sam Lammers",
   "sport": "soccer",
-  "reviewed": false,
+  "reviewed": true,
   "description": "Dutch association football player",
   "birth_date": "1997-04-30",
   "birth_place": "Tilburg",
@@ -63,10 +63,6 @@
     {
       "text": "Lammers joined Atalanta in September 2020 for a transfer fee of €9 million plus €2 million in possible bonuses.",
       "source_url": "https://en.wikipedia.org/wiki/Sam_Lammers"
-    },
-    {
-      "text": "Lammers scored in seven consecutive matches for Utrecht, setting a club record in the Eredivisie.",
-      "source_url": "https://en.wikipedia.org/wiki/Sam_Lammers"
     }
   ],
   "events": [
@@ -105,7 +101,7 @@
     "https://commons.wikimedia.org/wiki/File:2022128173703_2022-05-08_Fussball_Eintracht_Frankfurt_vs_Borussia_M%C3%B6nchengladbach_-_Sven_-_1D_X_MK_II_-_0696_-_AK8I7431_(cropped).jpg"
   ],
   "review": {
-    "status": "checked",
+    "status": "approved",
     "flags": [
       "no_club_stats",
       "record_claim",
@@ -137,7 +133,9 @@
       {
         "type": "fact",
         "text": "Lammers scored in seven consecutive matches for Utrecht, setting a club record in the Eredivisie.",
-        "quote": "Following this Lammers went on an unprecedented run of form by scoring in seven consecutive matches for Utrecht which is a club record in the Eredivisie."
+        "quote": "Following this Lammers went on an unprecedented run of form by scoring in seven consecutive matches for Utrecht which is a club record in the Eredivisie.",
+        "rejected": true,
+        "reason": "spot check (task 830): club record run with no date or season in the quote"
       },
       {
         "type": "event",
@@ -167,7 +165,8 @@
       }
     ],
     "drafted_by": "qwen3.6-35b-a3b on agent007",
-    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check",
+    "approved_by": "Opus spot check, task 830"
   },
   "team": "PSV Eindhoven",
   "squad_number": 29

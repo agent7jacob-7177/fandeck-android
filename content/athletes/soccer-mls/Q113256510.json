@@ -2,7 +2,7 @@
   "id": "Q113256510",
   "name": "Luca Langoni",
   "sport": "soccer",
-  "reviewed": false,
+  "reviewed": true,
   "description": "Argentine association football player",
   "birth_date": "2002-02-09",
   "birth_place": "Gregorio de Laferrere",
@@ -53,11 +53,11 @@
   "awards": [],
   "facts": [
     {
-      "text": "Luca Langoni is the first player in New England Revolution history to score a goal and record an assist in his debut game.",
+      "text": "Luca Langoni became the first player in Revolution history to score a goal and record an assist in his debut game.",
       "source_url": "https://en.wikipedia.org/wiki/Luca_Langoni"
     },
     {
-      "text": "Luca Langoni is only the second Revolution player in club history to record 3 assists in a single half.",
+      "text": "Langoni became only the second Revolution player in club history to record 3 assists or more in a single half, joining Lee Nguyen.",
       "source_url": "https://en.wikipedia.org/wiki/Luca_Langoni"
     }
   ],
@@ -83,7 +83,7 @@
     {
       "date": "2026",
       "kind": "milestone",
-      "text": "Luca Langoni recorded three assists in a single half during a 6-1 victory over the Colorado Rapids.",
+      "text": "Langoni received MLS Team of the Matchday honors after recording three assists in a 6-1 victory over the Colorado Rapids.",
       "source_url": "https://en.wikipedia.org/wiki/Luca_Langoni"
     }
   ],
@@ -96,7 +96,7 @@
     "https://commons.wikimedia.org/wiki/File:Luca_Langoni_NE_Revolution_Inter_Miami_7.9.25-046_(cropped).jpg"
   ],
   "review": {
-    "status": "checked",
+    "status": "approved",
     "flags": [
       "fewer_than_3_facts",
       "record_claim",
@@ -117,13 +117,17 @@
       },
       {
         "type": "fact",
-        "text": "Luca Langoni is the first player in New England Revolution history to score a goal and record an assist in his debut game.",
-        "quote": "Langoni became the first player in Revolution history to score a goal and record an assist in their debut game."
+        "text": "Luca Langoni became the first player in Revolution history to score a goal and record an assist in his debut game.",
+        "quote": "Langoni became the first player in Revolution history to score a goal and record an assist in their debut game.",
+        "fixed_from": "Luca Langoni is the first player in New England Revolution history to score a goal and record an assist in his debut game.",
+        "fix_reason": "spot check (task 830): quote says \"became\""
       },
       {
         "type": "fact",
-        "text": "Luca Langoni is only the second Revolution player in club history to record 3 assists in a single half.",
-        "quote": "In doing so he became only the second Revolution player in club history to record 3 assists on more in a single half, joining Lee Nguyen."
+        "text": "Langoni became only the second Revolution player in club history to record 3 assists or more in a single half, joining Lee Nguyen.",
+        "quote": "In doing so he became only the second Revolution player in club history to record 3 assists on more in a single half, joining Lee Nguyen.",
+        "fixed_from": "Luca Langoni is only the second Revolution player in club history to record 3 assists in a single half.",
+        "fix_reason": "spot check (task 830): quote says \"became\""
       },
       {
         "type": "event",
@@ -148,12 +152,15 @@
       },
       {
         "type": "event",
-        "text": "Luca Langoni recorded three assists in a single half during a 6-1 victory over the Colorado Rapids.",
-        "quote": "In the 2026 New England Revolution season, Langoni received Team of the Matchday honors for MLS matchday 4 after recording three assists in the Revolution's 6-1 victory over the Colorado Rapids."
+        "text": "Langoni received MLS Team of the Matchday honors after recording three assists in a 6-1 victory over the Colorado Rapids.",
+        "quote": "In the 2026 New England Revolution season, Langoni received Team of the Matchday honors for MLS matchday 4 after recording three assists in the Revolution's 6-1 victory over the Colorado Rapids.",
+        "fixed_from": "Luca Langoni recorded three assists in a single half during a 6-1 victory over the Colorado Rapids.",
+        "fix_reason": "spot check (task 830): quote does not say \"in a single half\""
       }
     ],
     "drafted_by": "qwen3.6-35b-a3b on agenta7",
-    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check",
+    "approved_by": "Opus spot check, task 830"
   },
   "team": "New England Revolution",
   "squad_number": 41

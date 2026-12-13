@@ -2,7 +2,7 @@
   "id": "Q18206107",
   "name": "Dániel Gazdag",
   "sport": "soccer",
-  "reviewed": false,
+  "reviewed": true,
   "description": "Hungarian association football player",
   "birth_date": "1996-03-02",
   "birth_place": "Nyíregyháza",
@@ -187,7 +187,7 @@
     "https://commons.wikimedia.org/wiki/File:Daniel_Gazdag_New_England_v_Orlando_19_September_2026-173_(cropped).jpg"
   ],
   "review": {
-    "status": "checked",
+    "status": "approved",
     "flags": [
       "fewer_than_3_facts",
       "record_claim",
@@ -252,7 +252,8 @@
       }
     ],
     "drafted_by": "qwen3.6-35b-a3b on agenta7",
-    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check",
+    "approved_by": "Opus spot check, task 830"
   },
   "team": "New England Revolution",
   "squad_number": 16

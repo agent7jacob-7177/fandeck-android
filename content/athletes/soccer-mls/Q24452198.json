@@ -2,7 +2,7 @@
   "id": "Q24452198",
   "name": "James Pantemis",
   "sport": "soccer",
-  "reviewed": false,
+  "reviewed": true,
   "description": "Canadian soccer player",
   "birth_date": "1997-02-21",
   "birth_place": "Kirkland",
@@ -101,7 +101,7 @@
   "awards": [],
   "facts": [
     {
-      "text": "Pantemis won the Canadian Championship with Montreal Impact in 2019 and 2021.",
+      "text": "Pantemis won the Canadian Championship in 2019 and 2021.",
       "source_url": "https://en.wikipedia.org/wiki/James_Pantemis"
     },
     {
@@ -144,7 +144,7 @@
     "https://commons.wikimedia.org/wiki/File:James_Pantemis_at_Timbers_v_Dynamo_1_November_2026_03.jpg"
   ],
   "review": {
-    "status": "checked",
+    "status": "approved",
     "flags": [
       "fewer_than_3_facts",
       "no_national_spell"
@@ -159,8 +159,10 @@
       },
       {
         "type": "fact",
-        "text": "Pantemis won the Canadian Championship with Montreal Impact in 2019 and 2021.",
-        "quote": "Canadian Championship: 2019, 2021"
+        "text": "Pantemis won the Canadian Championship in 2019 and 2021.",
+        "quote": "Canadian Championship: 2019, 2021",
+        "fixed_from": "Pantemis won the Canadian Championship with Montreal Impact in 2019 and 2021.",
+        "fix_reason": "spot check (task 830): Montreal Impact is not in the quote (an honours list)"
       },
       {
         "type": "fact",
@@ -201,7 +203,8 @@
       }
     ],
     "drafted_by": "qwen3.6-35b-a3b on agent7",
-    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check",
+    "approved_by": "Opus spot check, task 830"
   },
   "team": "Portland Timbers",
   "squad_number": 41

@@ -2,7 +2,7 @@
   "id": "Q106616173",
   "name": "Matthew Corcoran",
   "sport": "soccer",
-  "reviewed": false,
+  "reviewed": true,
   "description": "American soccer player",
   "birth_date": "2006-02-17",
   "birth_place": "Dallas",
@@ -57,12 +57,6 @@
       "kind": "other",
       "text": "Corcoran signed with Birmingham Legion FC of the USL Championship.",
       "source_url": "https://en.wikipedia.org/wiki/Matthew_Corcoran"
-    },
-    {
-      "date": "2025-08-07",
-      "kind": "debut",
-      "text": "Corcoran made his debut for Rhode Island FC against Detroit City FC.",
-      "source_url": "https://en.wikipedia.org/wiki/Matthew_Corcoran"
     }
   ],
   "links": {
@@ -74,7 +68,7 @@
     "https://commons.wikimedia.org/wiki/File:Matthew_Corcoran_NYCFC_v_Nashville_4_Sep_2026-132_(cropped).jpg"
   ],
   "review": {
-    "status": "checked",
+    "status": "approved",
     "flags": [
       "no_club_stats",
       "fewer_than_3_facts",
@@ -129,11 +123,14 @@
       {
         "type": "event",
         "text": "Corcoran made his debut for Rhode Island FC against Detroit City FC.",
-        "quote": "He made his debut for the side on August 7th, 2025 in a 1–0 win against USL Championship side Detroit City FC."
+        "quote": "He made his debut for the side on August 7th, 2025 in a 1–0 win against USL Championship side Detroit City FC.",
+        "rejected": true,
+        "reason": "spot check (task 830): quote says \"the side\"; Rhode Island FC is not in the quote or the teams list"
       }
     ],
     "drafted_by": "qwen3.6-35b-a3b on agenta7",
-    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check",
+    "approved_by": "Opus spot check, task 830"
   },
   "team": "Nashville SC",
   "squad_number": 16

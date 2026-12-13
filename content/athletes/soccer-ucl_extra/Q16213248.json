@@ -2,7 +2,7 @@
   "id": "Q16213248",
   "name": "Henrik Bjørdal",
   "sport": "soccer",
-  "reviewed": false,
+  "reviewed": true,
   "description": "Norwegian association football player",
   "birth_date": "1997-02-04",
   "birth_place": "Ålesund",
@@ -159,7 +159,7 @@
     "https://en.wikipedia.org/wiki/Henrik_Bj%C3%B8rdal"
   ],
   "review": {
-    "status": "checked",
+    "status": "approved",
     "flags": [
       "no_photo",
       "fewer_than_3_facts",
@@ -220,7 +220,8 @@
       }
     ],
     "drafted_by": "qwen3.6-35b-a3b on agent007",
-    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check",
+    "approved_by": "Opus spot check, task 830"
   },
   "team": "Viking",
   "squad_number": 16

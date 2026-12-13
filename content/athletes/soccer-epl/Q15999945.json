@@ -2,7 +2,7 @@
   "id": "Q15999945",
   "name": "Nick Pope",
   "sport": "soccer",
-  "reviewed": false,
+  "reviewed": true,
   "description": "English association football player (born 1992)",
   "birth_date": "1992-04-19",
   "birth_place": "Soham",
@@ -188,7 +188,7 @@
       "source_url": "https://en.wikipedia.org/wiki/Nick_Pope_(footballer)"
     },
     {
-      "text": "Pope suffered a dislocated shoulder in July 2018 while playing for Burnley.",
+      "text": "Pope suffered a dislocated shoulder on 26 July 2018 after colliding with Sam Cosgrove.",
       "source_url": "https://en.wikipedia.org/wiki/Nick_Pope_(footballer)"
     },
     {
@@ -199,7 +199,7 @@
   "events": [
     {
       "date": "2011-05-24",
-      "kind": "debut",
+      "kind": "other",
       "text": "Pope signed for Charlton Athletic.",
       "source_url": "https://en.wikipedia.org/wiki/Nick_Pope_(footballer)"
     },
@@ -211,7 +211,7 @@
     },
     {
       "date": "2016-07-19",
-      "kind": "debut",
+      "kind": "other",
       "text": "Pope joined Burnley.",
       "source_url": "https://en.wikipedia.org/wiki/Nick_Pope_(footballer)"
     },
@@ -231,7 +231,7 @@
     "https://commons.wikimedia.org/wiki/File:Nick_Pope_23-04-2016_1.jpg"
   ],
   "review": {
-    "status": "checked",
+    "status": "approved",
     "flags": [
       "no_national_spell"
     ],
@@ -255,8 +255,10 @@
       },
       {
         "type": "fact",
-        "text": "Pope suffered a dislocated shoulder in July 2018 while playing for Burnley.",
-        "quote": "On 26 July 2018, he suffered a dislocated shoulder after colliding with Sam Cosgrove"
+        "text": "Pope suffered a dislocated shoulder on 26 July 2018 after colliding with Sam Cosgrove.",
+        "quote": "On 26 July 2018, he suffered a dislocated shoulder after colliding with Sam Cosgrove",
+        "fixed_from": "Pope suffered a dislocated shoulder in July 2018 while playing for Burnley.",
+        "fix_reason": "spot check (task 830): quote does not say he was playing for Burnley"
       },
       {
         "type": "fact",
@@ -266,7 +268,9 @@
       {
         "type": "event",
         "text": "Pope signed for Charlton Athletic.",
-        "quote": "On 24 May 2011, League One club Charlton Athletic signed Pope"
+        "quote": "On 24 May 2011, League One club Charlton Athletic signed Pope",
+        "fixed_from": "Pope signed for Charlton Athletic.",
+        "fix_reason": "spot check (task 830): a signing, not a debut"
       },
       {
         "type": "event",
@@ -276,7 +280,9 @@
       {
         "type": "event",
         "text": "Pope joined Burnley.",
-        "quote": "On 19 July 2016, Pope joined newly promoted Premier League club Burnley"
+        "quote": "On 19 July 2016, Pope joined newly promoted Premier League club Burnley",
+        "fixed_from": "Pope joined Burnley.",
+        "fix_reason": "spot check (task 830): a signing, not a debut"
       },
       {
         "type": "event",
@@ -291,7 +297,8 @@
         "reason": "check: transfer that repeats a team spell"
       }
     ],
-    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check",
+    "approved_by": "Opus spot check, task 830"
   },
   "team": "Newcastle United",
   "squad_number": 1

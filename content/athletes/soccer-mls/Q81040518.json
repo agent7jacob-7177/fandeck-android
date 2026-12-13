@@ -2,7 +2,7 @@
   "id": "Q81040518",
   "name": "Osaze Urhoghide",
   "sport": "soccer",
-  "reviewed": false,
+  "reviewed": true,
   "description": "Dutch footballer",
   "birth_date": "2000-07-04",
   "birth_place": "Rotterdam",
@@ -53,7 +53,7 @@
       "source_url": "https://en.wikipedia.org/wiki/Osaze_Urhoghide"
     },
     {
-      "text": "Urhoghide joined FC Dallas on 11 February 2025, becoming the club's highest transfer fee ever paid for a defender.",
+      "text": "Urhoghide joined FC Dallas on 11 February 2025 for the club's highest transfer fee ever paid for a defender.",
       "source_url": "https://en.wikipedia.org/wiki/Osaze_Urhoghide"
     }
   ],
@@ -74,7 +74,7 @@
     "https://commons.wikimedia.org/wiki/File:Osaze_Urhoghide_NY_Red_Bulls_v_FC_Dallas_2_May_2026-65_(cropped).jpg"
   ],
   "review": {
-    "status": "checked",
+    "status": "approved",
     "flags": [
       "no_club_stats",
       "record_claim",
@@ -99,8 +99,10 @@
       },
       {
         "type": "fact",
-        "text": "Urhoghide joined FC Dallas on 11 February 2025, becoming the club's highest transfer fee ever paid for a defender.",
-        "quote": "On 11 February 2025, Urhoghide joined MLS side Dallas on a four-year contract, with a one-year club option, occupying an international roster slot and becoming Dallas' highest transfer fee ever paid for a defender."
+        "text": "Urhoghide joined FC Dallas on 11 February 2025 for the club's highest transfer fee ever paid for a defender.",
+        "quote": "On 11 February 2025, Urhoghide joined MLS side Dallas on a four-year contract, with a one-year club option, occupying an international roster slot and becoming Dallas' highest transfer fee ever paid for a defender.",
+        "fixed_from": "Urhoghide joined FC Dallas on 11 February 2025, becoming the club's highest transfer fee ever paid for a defender.",
+        "fix_reason": "spot check (task 830): the player is not a fee"
       },
       {
         "type": "event",
@@ -136,7 +138,8 @@
       }
     ],
     "drafted_by": "qwen3.6-35b-a3b on agenta7",
-    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check",
+    "approved_by": "Opus spot check, task 830"
   },
   "team": "FC Dallas",
   "squad_number": 3

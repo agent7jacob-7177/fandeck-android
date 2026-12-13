@@ -2,7 +2,7 @@
   "id": "Q113416429",
   "name": "Kyle Hiebert",
   "sport": "soccer",
-  "reviewed": false,
+  "reviewed": true,
   "description": "Canadian soccer player",
   "birth_date": "1997-07-30",
   "birth_place": "Winnipeg",
@@ -71,22 +71,14 @@
   "awards": [],
   "facts": [
     {
-      "text": "Hiebert earned his bachelor's and master's degrees in accounting and worked as an accountant.",
-      "source_url": "https://en.wikipedia.org/wiki/Kyle_Hiebert"
-    },
-    {
       "text": "He became the first player to win the MVC Defender of the Year award for three consecutive years.",
-      "source_url": "https://en.wikipedia.org/wiki/Kyle_Hiebert"
-    },
-    {
-      "text": "Hiebert holds a U.S. Green Card, classifying him as a domestic player in U.S. leagues.",
       "source_url": "https://en.wikipedia.org/wiki/Kyle_Hiebert"
     }
   ],
   "events": [
     {
       "date": "2013",
-      "kind": "debut",
+      "kind": "other",
       "text": "Hiebert began playing for WSA Winnipeg in the Premier Development League at age 15.",
       "source_url": "https://en.wikipedia.org/wiki/Kyle_Hiebert"
     }
@@ -100,7 +92,7 @@
     "https://commons.wikimedia.org/wiki/File:Kyle_Hiebert_2026_(cropped).jpg"
   ],
   "review": {
-    "status": "checked",
+    "status": "approved",
     "flags": [
       "record_claim",
       "no_national_spell"
@@ -115,7 +107,9 @@
       {
         "type": "fact",
         "text": "Hiebert earned his bachelor's and master's degrees in accounting and worked as an accountant.",
-        "quote": "After earning his bachelor's and master's degree in accounting, Hiebert worked as an accountant while also playing professionally with St. Louis City 2."
+        "quote": "After earning his bachelor's and master's degree in accounting, Hiebert worked as an accountant while also playing professionally with St. Louis City 2.",
+        "rejected": true,
+        "reason": "spot check (task 830): studies and accounting job, not about football"
       },
       {
         "type": "fact",
@@ -125,12 +119,16 @@
       {
         "type": "fact",
         "text": "Hiebert holds a U.S. Green Card, classifying him as a domestic player in U.S. leagues.",
-        "quote": "Hiebert holds a U.S. Green Card, making him a domestic player for United States soccer leagues."
+        "quote": "Hiebert holds a U.S. Green Card, making him a domestic player for United States soccer leagues.",
+        "rejected": true,
+        "reason": "spot check (task 830): immigration status, present tense"
       },
       {
         "type": "event",
         "text": "Hiebert began playing for WSA Winnipeg in the Premier Development League at age 15.",
-        "quote": "He began playing for WSA Winnipeg in the Premier Development League in 2013 at the age of 15."
+        "quote": "He began playing for WSA Winnipeg in the Premier Development League in 2013 at the age of 15.",
+        "fixed_from": "Hiebert began playing for WSA Winnipeg in the Premier Development League at age 15.",
+        "fix_reason": "spot check (task 830): starting to play for a club is not a debut"
       },
       {
         "type": "event",
@@ -159,7 +157,8 @@
       }
     ],
     "drafted_by": "qwen3.6-35b-a3b on agent07",
-    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check",
+    "approved_by": "Opus spot check, task 830"
   },
   "team": "St. Louis City SC",
   "squad_number": 22

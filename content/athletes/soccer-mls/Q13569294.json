@@ -2,7 +2,7 @@
   "id": "Q13569294",
   "name": "Walker Zimmerman",
   "sport": "soccer",
-  "reviewed": false,
+  "reviewed": true,
   "description": "American soccer player",
   "birth_date": "1993-05-19",
   "birth_place": "Lawrenceville",
@@ -162,7 +162,7 @@
     "https://commons.wikimedia.org/wiki/File:2022_FIFA_World_Cup_England_0-0_USA_-_Walker_Zimmerman_(cropped).jpg"
   ],
   "review": {
-    "status": "checked",
+    "status": "approved",
     "flags": [
       "fewer_than_3_facts",
       "record_claim",
@@ -221,7 +221,8 @@
       }
     ],
     "drafted_by": "qwen3.6-35b-a3b on agent07",
-    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check",
+    "approved_by": "Opus spot check, task 830"
   },
   "team": "Toronto FC",
   "squad_number": 25

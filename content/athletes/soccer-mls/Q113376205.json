@@ -2,7 +2,7 @@
   "id": "Q113376205",
   "name": "Belal Halbouni",
   "sport": "soccer",
-  "reviewed": false,
+  "reviewed": true,
   "description": "Canadian-Syrian footballer",
   "birth_date": "1999-12-30",
   "birth_place": "London",
@@ -36,7 +36,7 @@
       "source_url": "https://en.wikipedia.org/wiki/Belal_Halbouni"
     },
     {
-      "text": "Halbouni made 28 appearances for Werder Bremen II, scoring three goals and providing two assists.",
+      "text": "Halbouni made 28 appearances for Werder II, scoring three goals and providing two assists.",
       "source_url": "https://en.wikipedia.org/wiki/Belal_Halbouni"
     },
     {
@@ -48,25 +48,19 @@
     {
       "date": "2017-10-06",
       "kind": "milestone",
-      "text": "Halbouni scored his first goal for FC London against ProStars FC.",
+      "text": "Halbouni scored his first goal against ProStars FC.",
       "source_url": "https://en.wikipedia.org/wiki/Belal_Halbouni"
     },
     {
       "date": "2022-09-23",
       "kind": "injury",
-      "text": "Halbouni tore his ACL during his international debut for Syria against Jordan.",
+      "text": "Halbouni tore his ACL on his debut, a 2–0 loss against Jordan.",
       "source_url": "https://en.wikipedia.org/wiki/Belal_Halbouni"
     },
     {
       "date": "2025-03-05",
       "kind": "milestone",
       "text": "He scored his first goal for Vancouver Whitecaps FC against Monterrey.",
-      "source_url": "https://en.wikipedia.org/wiki/Belal_Halbouni"
-    },
-    {
-      "date": "2026-11",
-      "kind": "other",
-      "text": "Halbouni was diagnosed with Hodgkin lymphoma and stepped away from football.",
       "source_url": "https://en.wikipedia.org/wiki/Belal_Halbouni"
     }
   ],
@@ -78,7 +72,7 @@
     "https://en.wikipedia.org/wiki/Belal_Halbouni"
   ],
   "review": {
-    "status": "checked",
+    "status": "approved",
     "flags": [
       "no_photo",
       "no_club_stats",
@@ -98,8 +92,10 @@
       },
       {
         "type": "fact",
-        "text": "Halbouni made 28 appearances for Werder Bremen II, scoring three goals and providing two assists.",
-        "quote": "In total, he made 28 appearances for Werder II, scoring three goals and adding two assists."
+        "text": "Halbouni made 28 appearances for Werder II, scoring three goals and providing two assists.",
+        "quote": "In total, he made 28 appearances for Werder II, scoring three goals and adding two assists.",
+        "fixed_from": "Halbouni made 28 appearances for Werder Bremen II, scoring three goals and providing two assists.",
+        "fix_reason": "spot check (task 830): quote says \"Werder II\""
       },
       {
         "type": "fact",
@@ -108,8 +104,10 @@
       },
       {
         "type": "event",
-        "text": "Halbouni scored his first goal for FC London against ProStars FC.",
-        "quote": "He scored his first goal on October 6, 2017 against ProStars FC."
+        "text": "Halbouni scored his first goal against ProStars FC.",
+        "quote": "He scored his first goal on October 6, 2017 against ProStars FC.",
+        "fixed_from": "Halbouni scored his first goal for FC London against ProStars FC.",
+        "fix_reason": "spot check (task 830): FC London is not in the quote"
       },
       {
         "type": "event",
@@ -119,8 +117,10 @@
       },
       {
         "type": "event",
-        "text": "Halbouni tore his ACL during his international debut for Syria against Jordan.",
-        "quote": "He made his debut as a substitute in a 2–0 loss against Jordan on 23 September 2022, but tore his ACL during the match."
+        "text": "Halbouni tore his ACL on his debut, a 2–0 loss against Jordan.",
+        "quote": "He made his debut as a substitute in a 2–0 loss against Jordan on 23 September 2022, but tore his ACL during the match.",
+        "fixed_from": "Halbouni tore his ACL during his international debut for Syria against Jordan.",
+        "fix_reason": "spot check (task 830): quote says \"his debut\", not Syria or international"
       },
       {
         "type": "event",
@@ -130,11 +130,14 @@
       {
         "type": "event",
         "text": "Halbouni was diagnosed with Hodgkin lymphoma and stepped away from football.",
-        "quote": "In November 2026, it was announced that Halbouni was diagnosed with cancer (Hodgkin lymphoma) and would be stepping away from football to recover"
+        "quote": "In November 2026, it was announced that Halbouni was diagnosed with cancer (Hodgkin lymphoma) and would be stepping away from football to recover",
+        "rejected": true,
+        "reason": "spot check (task 830): cancer diagnosis is private health, not football (Jacob to decide)"
       }
     ],
     "drafted_by": "qwen3.6-35b-a3b on agent07",
-    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check",
+    "approved_by": "Opus spot check, task 830"
   },
   "team": "Vancouver Whitecaps FC",
   "squad_number": 12

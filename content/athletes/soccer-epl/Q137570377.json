@@ -2,7 +2,7 @@
   "id": "Q137570377",
   "name": "George Hemmings",
   "sport": "soccer",
-  "reviewed": false,
+  "reviewed": true,
   "description": "English association football player (born 2007)",
   "birth_date": "2007-03-04",
   "birth_place": "Derby",
@@ -30,11 +30,7 @@
   "awards": [],
   "facts": [
     {
-      "text": "Hemmings made his UEFA Champions League debut on 8 September 2026 against Club Brugge.",
-      "source_url": "https://en.wikipedia.org/wiki/George_Hemmings"
-    },
-    {
-      "text": "Hemmings is the first teenager to start for Aston Villa in the Champions League in 43 years.",
+      "text": "Hemmings was the first teenager to start for Aston Villa in Europe's premier club competition for 43 years.",
       "source_url": "https://en.wikipedia.org/wiki/George_Hemmings"
     }
   ],
@@ -60,7 +56,7 @@
     "https://en.wikipedia.org/wiki/George_Hemmings"
   ],
   "review": {
-    "status": "checked",
+    "status": "approved",
     "flags": [
       "no_photo",
       "no_club_stats",
@@ -91,12 +87,16 @@
       {
         "type": "fact",
         "text": "Hemmings made his UEFA Champions League debut on 8 September 2026 against Club Brugge.",
-        "quote": "Hemmings made his debut in the competition on 8 September 2026, starting in a 3–2 away win against Club Brugge"
+        "quote": "Hemmings made his debut in the competition on 8 September 2026, starting in a 3–2 away win against Club Brugge",
+        "rejected": true,
+        "reason": "spot check (task 830): quote says 'the competition'; the first-teenager fact names it"
       },
       {
         "type": "fact",
-        "text": "Hemmings is the first teenager to start for Aston Villa in the Champions League in 43 years.",
-        "quote": "He was the first teenager to start for Aston Villa in Europe's premier club competition (Champions League/European Cup) for 43 years"
+        "text": "Hemmings was the first teenager to start for Aston Villa in Europe's premier club competition for 43 years.",
+        "quote": "He was the first teenager to start for Aston Villa in Europe's premier club competition (Champions League/European Cup) for 43 years",
+        "fixed_from": "Hemmings is the first teenager to start for Aston Villa in the Champions League in 43 years.",
+        "fix_reason": "spot check (task 830): present tense; quote words"
       },
       {
         "type": "event",
@@ -127,7 +127,8 @@
         "quote": "Hemmings went on to make his England U20 debut on 12 November 2026, starting a 6–1 victory over Czech Republic"
       }
     ],
-    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check",
+    "approved_by": "Opus spot check, task 830"
   },
   "team": "Aston Villa",
   "squad_number": 53

@@ -2,7 +2,7 @@
   "id": "Q124339517",
   "name": "Duran Ferree",
   "sport": "soccer",
-  "reviewed": false,
+  "reviewed": true,
   "description": "American soccer player",
   "birth_date": "2006-09-28",
   "birth_place": "San Diego",
@@ -29,10 +29,6 @@
   ],
   "awards": [],
   "facts": [
-    {
-      "text": "Ferree was the inaugural signed player in the history of San Diego FC.",
-      "source_url": "https://en.wikipedia.org/wiki/Duran_Ferree"
-    },
     {
       "text": "Ferree was recognized as the ECNL Boys Southwest Conference U16 Player of the Year for the 2021-22 season.",
       "source_url": "https://en.wikipedia.org/wiki/Duran_Ferree"
@@ -70,7 +66,7 @@
     "https://en.wikipedia.org/wiki/Duran_Ferree"
   ],
   "review": {
-    "status": "checked",
+    "status": "approved",
     "flags": [
       "no_photo",
       "no_club_stats",
@@ -88,7 +84,9 @@
       {
         "type": "fact",
         "text": "Ferree was the inaugural signed player in the history of San Diego FC.",
-        "quote": "becoming the inaugural signed player in the team's history"
+        "quote": "becoming the inaugural signed player in the team's history",
+        "rejected": true,
+        "reason": "spot check (task 830): repeats event E0 (first signing)"
       },
       {
         "type": "fact",
@@ -136,7 +134,8 @@
       }
     ],
     "drafted_by": "qwen3.6-35b-a3b on agent07",
-    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check",
+    "approved_by": "Opus spot check, task 830"
   },
   "team": "San Diego FC",
   "squad_number": 18

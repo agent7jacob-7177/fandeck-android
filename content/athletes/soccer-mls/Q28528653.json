@@ -2,7 +2,7 @@
   "id": "Q28528653",
   "name": "Evan Louro",
   "sport": "soccer",
-  "reviewed": false,
+  "reviewed": true,
   "description": "American soccer player",
   "birth_date": "1996-01-19",
   "birth_place": "South River",
@@ -60,10 +60,6 @@
   "awards": [],
   "facts": [
     {
-      "text": "Louro was the second ever homegrown goalkeeper in New York Red Bulls history.",
-      "source_url": "https://en.wikipedia.org/wiki/Evan_Louro"
-    },
-    {
       "text": "Louro won the USL Championship Golden Glove in 2021 with 14 shutouts.",
       "source_url": "https://en.wikipedia.org/wiki/Evan_Louro"
     }
@@ -72,7 +68,7 @@
     {
       "date": "2011",
       "kind": "milestone",
-      "text": "Louro helped lead the New York Red Bulls to the U16 Generation Adidas MLS Cup.",
+      "text": "Louro helped lead the Red Bulls to the U16 Generation Adidas MLS Cup.",
       "source_url": "https://en.wikipedia.org/wiki/Evan_Louro"
     },
     {
@@ -103,7 +99,7 @@
     "https://commons.wikimedia.org/wiki/File:Evan_Louro_NYCFC_v_Cincinnati_22_Apr_26-1_(cropped).jpg"
   ],
   "review": {
-    "status": "checked",
+    "status": "approved",
     "flags": [
       "no_club_stats",
       "fewer_than_3_facts",
@@ -121,7 +117,9 @@
       {
         "type": "fact",
         "text": "Louro was the second ever homegrown goalkeeper in New York Red Bulls history.",
-        "quote": "The signing made him the second ever homegrown goalkeeper in the club's history after Santiago Castaño."
+        "quote": "The signing made him the second ever homegrown goalkeeper in the club's history after Santiago Castaño.",
+        "rejected": true,
+        "reason": "spot check (task 830): quote says \"the club's history\" with no date, so the club cannot be named"
       },
       {
         "type": "fact",
@@ -136,8 +134,10 @@
       },
       {
         "type": "event",
-        "text": "Louro helped lead the New York Red Bulls to the U16 Generation Adidas MLS Cup.",
-        "quote": "helped lead the Red Bulls to the U16 Generation Adidas MLS Cup in 2011."
+        "text": "Louro helped lead the Red Bulls to the U16 Generation Adidas MLS Cup.",
+        "quote": "helped lead the Red Bulls to the U16 Generation Adidas MLS Cup in 2011.",
+        "fixed_from": "Louro helped lead the New York Red Bulls to the U16 Generation Adidas MLS Cup.",
+        "fix_reason": "spot check (task 830): quote says \"the Red Bulls\""
       },
       {
         "type": "event",
@@ -163,7 +163,8 @@
       }
     ],
     "drafted_by": "qwen3.6-35b-a3b on agenta7",
-    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check",
+    "approved_by": "Opus spot check, task 830"
   },
   "team": "FC Cincinnati",
   "squad_number": 13

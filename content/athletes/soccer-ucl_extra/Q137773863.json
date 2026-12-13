@@ -2,7 +2,7 @@
   "id": "Q137773863",
   "name": "Samuel Isife",
   "sport": "soccer",
-  "reviewed": false,
+  "reviewed": true,
   "description": "Nigerian footballer (born 2004)",
   "birth_date": "2004-07-13",
   "countries": [
@@ -26,10 +26,6 @@
   "teams": [],
   "awards": [],
   "facts": [
-    {
-      "text": "Isife made 12 appearances and scored one goal while playing for Vlašim.",
-      "source_url": "https://en.wikipedia.org/wiki/Samuel_Isife"
-    },
     {
       "text": "Isife signed a contract with Slavia Prague that runs until 31 December 2029.",
       "source_url": "https://en.wikipedia.org/wiki/Samuel_Isife"
@@ -76,7 +72,7 @@
     "https://commons.wikimedia.org/wiki/File:SK_Slavia_Praha_20261019_(11)_(cropped).JPG"
   ],
   "review": {
-    "status": "checked",
+    "status": "approved",
     "flags": [
       "no_teams",
       "fewer_than_3_facts",
@@ -95,7 +91,9 @@
       {
         "type": "fact",
         "text": "Isife made 12 appearances and scored one goal while playing for Vlašim.",
-        "quote": "He made 12 appearances and scored one goal during his spell with the club."
+        "quote": "He made 12 appearances and scored one goal during his spell with the club.",
+        "rejected": true,
+        "reason": "spot check (task 830): quote says 'the club'; teams list is empty, so Vlašim cannot be named"
       },
       {
         "type": "fact",
@@ -135,7 +133,8 @@
       }
     ],
     "drafted_by": "qwen3.6-35b-a3b on agent007",
-    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check",
+    "approved_by": "Opus spot check, task 830"
   },
   "team": "Slavia Prague",
   "squad_number": 14

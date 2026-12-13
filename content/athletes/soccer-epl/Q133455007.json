@@ -2,7 +2,7 @@
   "id": "Q133455007",
   "name": "Luca Williams-Barnett",
   "sport": "soccer",
-  "reviewed": false,
+  "reviewed": true,
   "description": "English footballer",
   "birth_date": "2008-10-01",
   "birth_place": "Luton",
@@ -31,23 +31,9 @@
     {
       "text": "Williams-Barnett joined the Tottenham Hotspur academy in 2018 after playing youth football for Luton Town.",
       "source_url": "https://en.wikipedia.org/wiki/Luca_Williams-Barnett"
-    },
-    {
-      "text": "He became Tottenham's youngest ever player in the EFL Cup at 16 years, 11 months and 24 days.",
-      "source_url": "https://en.wikipedia.org/wiki/Luca_Williams-Barnett"
-    },
-    {
-      "text": "He is the second-youngest player to score and assist in the same Premier League game.",
-      "source_url": "https://en.wikipedia.org/wiki/Luca_Williams-Barnett"
     }
   ],
   "events": [
-    {
-      "date": "2018",
-      "kind": "other",
-      "text": "Williams-Barnett joined the Tottenham Hotspur academy.",
-      "source_url": "https://en.wikipedia.org/wiki/Luca_Williams-Barnett"
-    },
     {
       "date": "2024-11-07",
       "kind": "other",
@@ -71,7 +57,7 @@
     "https://commons.wikimedia.org/wiki/File:Luca_Williams-Barnett_No.1_31.10.26.jpg"
   ],
   "review": {
-    "status": "checked",
+    "status": "approved",
     "flags": [
       "no_teams",
       "record_claim",
@@ -95,7 +81,9 @@
       {
         "type": "fact",
         "text": "He became Tottenham's youngest ever player in the EFL Cup at 16 years, 11 months and 24 days.",
-        "quote": "becoming Spurs' youngest ever player in the competition at 16 years, 11 months and 24 days"
+        "quote": "becoming Spurs' youngest ever player in the competition at 16 years, 11 months and 24 days",
+        "rejected": true,
+        "reason": "spot check (task 830): record or ranking with no date in the quote"
       },
       {
         "type": "fact",
@@ -106,12 +94,16 @@
       {
         "type": "fact",
         "text": "He is the second-youngest player to score and assist in the same Premier League game.",
-        "quote": "thus making him the second-youngest player to score and assist in the same Premier League game."
+        "quote": "thus making him the second-youngest player to score and assist in the same Premier League game.",
+        "rejected": true,
+        "reason": "spot check (task 830): present-tense ranking with no date"
       },
       {
         "type": "event",
         "text": "Williams-Barnett joined the Tottenham Hotspur academy.",
-        "quote": "Williams-Barnett joined the Tottenham Hotspur academy in 2018."
+        "quote": "Williams-Barnett joined the Tottenham Hotspur academy in 2018.",
+        "rejected": true,
+        "reason": "spot check (task 830): repeats the dated fact, which also names Luton Town"
       },
       {
         "type": "event",
@@ -136,7 +128,8 @@
         "rejected": true
       }
     ],
-    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check",
+    "approved_by": "Opus spot check, task 830"
   },
   "team": "Tottenham Hotspur",
   "squad_number": 68

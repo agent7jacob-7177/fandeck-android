@@ -2,7 +2,7 @@
   "id": "Q106778648",
   "name": "Alex Scott",
   "sport": "soccer",
-  "reviewed": false,
+  "reviewed": true,
   "description": "English association football player (born 2003)",
   "birth_date": "2003-08-21",
   "birth_place": "Guernsey",
@@ -53,7 +53,7 @@
     {
       "date": "2023-10-21",
       "kind": "debut",
-      "text": "Scott made his debut for Bournemouth, playing 56 minutes in a 2–1 defeat to Wolverhampton Wanderers.",
+      "text": "Scott made his debut for the Cherries, playing 56 minutes in a 2–1 defeat to Wolverhampton Wanderers.",
       "source_url": "https://en.wikipedia.org/wiki/Alex_Scott_(footballer,_born_2003)"
     }
   ],
@@ -68,7 +68,7 @@
     "https://commons.wikimedia.org/wiki/File:Alex_Scott_Interview_2023.jpg"
   ],
   "review": {
-    "status": "checked",
+    "status": "approved",
     "flags": [
       "no_teams",
       "fewer_than_3_facts",
@@ -123,8 +123,10 @@
       },
       {
         "type": "event",
-        "text": "Scott made his debut for Bournemouth, playing 56 minutes in a 2–1 defeat to Wolverhampton Wanderers.",
-        "quote": "Scott made his debut for the Cherries on 21 October 2023, playing 56 minutes in a 2–1 defeat to Wolverhampton Wanderers."
+        "text": "Scott made his debut for the Cherries, playing 56 minutes in a 2–1 defeat to Wolverhampton Wanderers.",
+        "quote": "Scott made his debut for the Cherries on 21 October 2023, playing 56 minutes in a 2–1 defeat to Wolverhampton Wanderers.",
+        "fixed_from": "Scott made his debut for Bournemouth, playing 56 minutes in a 2–1 defeat to Wolverhampton Wanderers.",
+        "fix_reason": "spot check (task 830): quote says the Cherries; teams list is empty"
       },
       {
         "type": "event",
@@ -133,7 +135,8 @@
         "rejected": true
       }
     ],
-    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check",
+    "approved_by": "Opus spot check, task 830"
   },
   "team": "Bournemouth",
   "squad_number": 8

@@ -2,7 +2,7 @@
   "id": "Q56249910",
   "name": "Josh Atencio",
   "sport": "soccer",
-  "reviewed": false,
+  "reviewed": true,
   "description": "American soccer player",
   "birth_date": "2002-01-31",
   "birth_place": "Bellevue",
@@ -59,10 +59,6 @@
       "source_url": "https://en.wikipedia.org/wiki/Josh_Atencio"
     },
     {
-      "text": "Atencio scored his first MLS goal on April 8, 2023, in a 3–0 home victory over St. Louis City SC.",
-      "source_url": "https://en.wikipedia.org/wiki/Josh_Atencio"
-    },
-    {
       "text": "Atencio was acquired by the Colorado Rapids from the Sounders in a February 15, 2025 transaction.",
       "source_url": "https://en.wikipedia.org/wiki/Josh_Atencio"
     }
@@ -103,7 +99,7 @@
     "https://commons.wikimedia.org/wiki/File:Josh_Atencio_NYCFC_v_Colorado_Mar_14_2026-5_(cropped).jpg"
   ],
   "review": {
-    "status": "checked",
+    "status": "approved",
     "flags": [
       "no_club_stats",
       "no_national_spell"
@@ -123,7 +119,9 @@
       {
         "type": "fact",
         "text": "Atencio scored his first MLS goal on April 8, 2023, in a 3–0 home victory over St. Louis City SC.",
-        "quote": "On April 8, 2023, Atencio scored his first MLS goal, a long-distance strike in a 3–0 home victory over St. Louis City SC."
+        "quote": "On April 8, 2023, Atencio scored his first MLS goal, a long-distance strike in a 3–0 home victory over St. Louis City SC.",
+        "rejected": true,
+        "reason": "spot check (task 830): repeats event E1 (first MLS goal on the same date)"
       },
       {
         "type": "fact",
@@ -159,7 +157,8 @@
       }
     ],
     "drafted_by": "qwen3.6-35b-a3b on agenta7",
-    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check",
+    "approved_by": "Opus spot check, task 830"
   },
   "team": "Colorado Rapids",
   "squad_number": 12

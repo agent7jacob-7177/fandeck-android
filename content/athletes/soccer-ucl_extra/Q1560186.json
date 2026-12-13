@@ -2,7 +2,7 @@
   "id": "Q1560186",
   "name": "Günay Güvenç",
   "sport": "soccer",
-  "reviewed": false,
+  "reviewed": true,
   "description": "Turkish association football player (born 1991)",
   "birth_date": "1991-06-25",
   "birth_place": "Neu-Ulm",
@@ -132,7 +132,7 @@
     "https://commons.wikimedia.org/wiki/File:G%C3%BCnay_G%C3%BCvenc.jpg"
   ],
   "review": {
-    "status": "checked",
+    "status": "approved",
     "flags": [
       "fewer_than_3_facts",
       "no_facts",
@@ -192,7 +192,8 @@
       }
     ],
     "drafted_by": "qwen3.6-35b-a3b on agent007",
-    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check",
+    "approved_by": "Opus spot check, task 830"
   },
   "team": "Galatasaray",
   "squad_number": 19

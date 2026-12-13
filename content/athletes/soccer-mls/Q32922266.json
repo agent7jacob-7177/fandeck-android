@@ -2,7 +2,7 @@
   "id": "Q32922266",
   "name": "Paul Rothrock",
   "sport": "soccer",
-  "reviewed": false,
+  "reviewed": true,
   "description": "American soccer player",
   "birth_date": "1999-01-09",
   "birth_place": "Seattle",
@@ -92,7 +92,7 @@
     "https://commons.wikimedia.org/wiki/File:Paul_Rothrock_NYCFC.Seattle.18.Oct.2025-009_(cropped).jpg"
   ],
   "review": {
-    "status": "checked",
+    "status": "approved",
     "flags": [
       "no_club_stats",
       "fewer_than_3_facts",
@@ -160,7 +160,8 @@
       }
     ],
     "drafted_by": "qwen3.6-35b-a3b on agent07",
-    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check",
+    "approved_by": "Opus spot check, task 830"
   },
   "team": "Seattle Sounders FC",
   "squad_number": 14

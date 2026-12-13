@@ -2,7 +2,7 @@
   "id": "Q118858754",
   "name": "Martim Fernandes",
   "sport": "soccer",
-  "reviewed": false,
+  "reviewed": true,
   "description": "Portuguese footballer",
   "birth_date": "2006-01-18",
   "birth_place": "Valongo",
@@ -38,7 +38,7 @@
     {
       "date": "2022-08-07",
       "kind": "debut",
-      "text": "Martim Fernandes made his senior debut with Porto B, becoming the youngest ever debutant in Liga Portugal 2 at 16 years and six months.",
+      "text": "Fernandes made his senior debut with Porto's B team at 16 years and six months, becoming their youngest ever debutant in Liga Portugal 2.",
       "source_url": "https://en.wikipedia.org/wiki/Martim_Fernandes"
     },
     {
@@ -68,7 +68,7 @@
     "https://en.wikipedia.org/wiki/Martim_Fernandes"
   ],
   "review": {
-    "status": "checked",
+    "status": "approved",
     "flags": [
       "no_photo",
       "no_club_stats",
@@ -103,8 +103,10 @@
       },
       {
         "type": "event",
-        "text": "Martim Fernandes made his senior debut with Porto B, becoming the youngest ever debutant in Liga Portugal 2 at 16 years and six months.",
-        "quote": "Fernandes made his senior debut with the B team on 7 August 2022, starting a 1–0 Liga Portugal 2 home loss against S.C. Covilhã, and at 16 years and six months became their youngest ever debutant in the division"
+        "text": "Fernandes made his senior debut with Porto's B team at 16 years and six months, becoming their youngest ever debutant in Liga Portugal 2.",
+        "quote": "Fernandes made his senior debut with the B team on 7 August 2022, starting a 1–0 Liga Portugal 2 home loss against S.C. Covilhã, and at 16 years and six months became their youngest ever debutant in the division",
+        "fixed_from": "Martim Fernandes made his senior debut with Porto B, becoming the youngest ever debutant in Liga Portugal 2 at 16 years and six months.",
+        "fix_reason": "spot check (task 830): quote says the B team's youngest debutant in the division, not the league's"
       },
       {
         "type": "event",
@@ -130,7 +132,8 @@
       }
     ],
     "drafted_by": "qwen3.6-35b-a3b on agent007",
-    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check",
+    "approved_by": "Opus spot check, task 830"
   },
   "team": "Porto",
   "squad_number": 52

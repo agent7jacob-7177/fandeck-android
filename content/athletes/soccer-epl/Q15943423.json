@@ -2,7 +2,7 @@
   "id": "Q15943423",
   "name": "Joachim Andersen",
   "sport": "soccer",
-  "reviewed": false,
+  "reviewed": true,
   "description": "Danish association football player (born 1996)",
   "birth_date": "1996-05-31",
   "birth_place": "Frederiksberg",
@@ -104,23 +104,13 @@
     {
       "text": "Andersen finished the 2023–24 season with the most clearances in the Premier League.",
       "source_url": "https://en.wikipedia.org/wiki/Joachim_Andersen_(footballer)"
-    },
-    {
-      "text": "Andersen scored his first goal for the Denmark national team in October 2025.",
-      "source_url": "https://en.wikipedia.org/wiki/Joachim_Andersen_(footballer)"
     }
   ],
   "events": [
     {
       "date": "2019-07-12",
-      "kind": "record",
-      "text": "Andersen signed with Lyon for a fee that set a record for a Danish football player.",
-      "source_url": "https://en.wikipedia.org/wiki/Joachim_Andersen_(footballer)"
-    },
-    {
-      "date": "2022-08-15",
       "kind": "other",
-      "text": "Andersen was headbutted by Darwin Núñez during a match against Liverpool.",
+      "text": "On 12 July 2019, Andersen signed for Lyon for €30 million, then a record transfer fee for a Danish football player.",
       "source_url": "https://en.wikipedia.org/wiki/Joachim_Andersen_(footballer)"
     },
     {
@@ -145,7 +135,7 @@
     "https://commons.wikimedia.org/wiki/File:Joachim_Andersen_22122024_(3).jpg"
   ],
   "review": {
-    "status": "checked",
+    "status": "approved",
     "flags": [
       "fewer_than_3_facts",
       "record_claim",
@@ -167,7 +157,9 @@
       {
         "type": "fact",
         "text": "Andersen scored his first goal for the Denmark national team in October 2025.",
-        "quote": "Andersen scored his first goal for the national team in a 3–1 victory over Greece on 12 October 2025."
+        "quote": "Andersen scored his first goal for the national team in a 3–1 victory over Greece on 12 October 2025.",
+        "rejected": true,
+        "reason": "spot check (task 830): repeats a dated event on the same card"
       },
       {
         "type": "event",
@@ -177,13 +169,17 @@
       },
       {
         "type": "event",
-        "text": "Andersen signed with Lyon for a fee that set a record for a Danish football player.",
-        "quote": "On 12 July 2019, Andersen signed a five-year contract with French side Olympique Lyonnais. The transfer fee amounted to €30 million (24 + 6 million in bonuses), meaning Andersen became Lyon's record transfer. It was also a record high transfer fee for a Danish football player."
+        "text": "On 12 July 2019, Andersen signed for Lyon for €30 million, then a record transfer fee for a Danish football player.",
+        "quote": "On 12 July 2019, Andersen signed a five-year contract with French side Olympique Lyonnais. The transfer fee amounted to €30 million (24 + 6 million in bonuses), meaning Andersen became Lyon's record transfer. It was also a record high transfer fee for a Danish football player.",
+        "fixed_from": "Andersen signed with Lyon for a fee that set a record for a Danish football player.",
+        "fix_reason": "spot check (task 830): quote: a record high fee for a Danish player; a transfer, not a record"
       },
       {
         "type": "event",
         "text": "Andersen was headbutted by Darwin Núñez during a match against Liverpool.",
-        "quote": "In the following season, Andersen was headbutted by Darwin Núñez, for which the Uruguayan was sent off on his home debut for Liverpool, a 1–1 draw with Palace on 15 August 2022."
+        "quote": "In the following season, Andersen was headbutted by Darwin Núñez, for which the Uruguayan was sent off on his home debut for Liverpool, a 1–1 draw with Palace on 15 August 2022.",
+        "rejected": true,
+        "reason": "spot check (task 830): disciplinary incident (headbutt, sending-off)"
       },
       {
         "type": "event",
@@ -196,7 +192,8 @@
         "quote": "During 2026 FIFA World Cup qualification, Andersen scored his first goal for the national team in a 3–1 victory over Greece on 12 October 2025."
       }
     ],
-    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check",
+    "approved_by": "Opus spot check, task 830"
   },
   "team": "Fulham",
   "squad_number": 5

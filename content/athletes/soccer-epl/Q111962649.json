@@ -2,7 +2,7 @@
   "id": "Q111962649",
   "name": "António Silva",
   "sport": "soccer",
-  "reviewed": false,
+  "reviewed": true,
   "description": "Portuguese footballer (born 2003)",
   "birth_date": "2003-10-30",
   "birth_place": "Viseu",
@@ -29,11 +29,7 @@
   "awards": [],
   "facts": [
     {
-      "text": "Silva won the UEFA Youth League with Benfica in the 2021–22 season.",
-      "source_url": "https://en.wikipedia.org/wiki/Ant%C3%B3nio_Silva_(footballer)"
-    },
-    {
-      "text": "He became the youngest player to represent Portugal at the World Cup at 19 years, one month and three days old.",
+      "text": "Silva won the UEFA Youth League in 2021–22.",
       "source_url": "https://en.wikipedia.org/wiki/Ant%C3%B3nio_Silva_(footballer)"
     },
     {
@@ -59,7 +55,7 @@
     "https://commons.wikimedia.org/wiki/File:Ant%C3%B3nio_Silva_USMNT_v_Portugal_Mar_31_2026-19_(cropped).jpg"
   ],
   "review": {
-    "status": "checked",
+    "status": "approved",
     "flags": [
       "no_teams",
       "record_claim",
@@ -82,13 +78,17 @@
       },
       {
         "type": "fact",
-        "text": "Silva won the UEFA Youth League with Benfica in the 2021–22 season.",
-        "quote": "winning the UEFA Youth League in 2021–22"
+        "text": "Silva won the UEFA Youth League in 2021–22.",
+        "quote": "winning the UEFA Youth League in 2021–22",
+        "fixed_from": "Silva won the UEFA Youth League with Benfica in the 2021–22 season.",
+        "fix_reason": "spot check (task 830): quote does not name the club"
       },
       {
         "type": "fact",
         "text": "He became the youngest player to represent Portugal at the World Cup at 19 years, one month and three days old.",
-        "quote": "he became the youngest player ever to represent Portugal at the World Cup at 19 years, one months and three days old"
+        "quote": "he became the youngest player ever to represent Portugal at the World Cup at 19 years, one months and three days old",
+        "rejected": true,
+        "reason": "spot check (task 830): record or ranking with no date in the quote"
       },
       {
         "type": "fact",
@@ -125,7 +125,8 @@
         "rejected": true
       }
     ],
-    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check",
+    "approved_by": "Opus spot check, task 830"
   },
   "team": "Bournemouth",
   "squad_number": 14

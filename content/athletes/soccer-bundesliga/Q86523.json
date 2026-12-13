@@ -2,7 +2,7 @@
   "id": "Q86523",
   "name": "Kevin Stöger",
   "sport": "soccer",
-  "reviewed": false,
+  "reviewed": true,
   "description": "Austrian footballer",
   "birth_date": "1993-08-27",
   "birth_place": "Steyr",
@@ -174,10 +174,6 @@
   "awards": [],
   "facts": [
     {
-      "text": "He is the younger brother of footballer Pascal Stöger.",
-      "source_url": "https://en.wikipedia.org/wiki/Kevin_St%C3%B6ger"
-    },
-    {
       "text": "In the 2023–24 season, Stöger created 127 chances, the most in the Bundesliga that season.",
       "source_url": "https://en.wikipedia.org/wiki/Kevin_St%C3%B6ger"
     },
@@ -196,7 +192,7 @@
     {
       "date": "2012-10-31",
       "kind": "debut",
-      "text": "Stöger debuted for the VfB Stuttgart first team in a DFB-Pokal match against FC St. Pauli.",
+      "text": "Stöger debuted in the second round of the 2012–13 DFB-Pokal, a 3–0 home victory against FC St. Pauli.",
       "source_url": "https://en.wikipedia.org/wiki/Kevin_St%C3%B6ger"
     },
     {
@@ -222,7 +218,7 @@
     "https://commons.wikimedia.org/wiki/File:Kevin-St%C3%B6ger-08-2019.jpg"
   ],
   "review": {
-    "status": "checked",
+    "status": "approved",
     "flags": [
       "record_claim",
       "club_not_in_teams",
@@ -239,7 +235,9 @@
       {
         "type": "fact",
         "text": "He is the younger brother of footballer Pascal Stöger.",
-        "quote": "He is the younger brother of fellow footballer Pascal Stöger"
+        "quote": "He is the younger brother of fellow footballer Pascal Stöger",
+        "rejected": true,
+        "reason": "spot check (task 830): family, private life"
       },
       {
         "type": "fact",
@@ -258,8 +256,10 @@
       },
       {
         "type": "event",
-        "text": "Stöger debuted for the VfB Stuttgart first team in a DFB-Pokal match against FC St. Pauli.",
-        "quote": "debuting on 31 October 2012 in the second round of the 2012–13 DFB-Pokal in a 3–0 home victory against FC St. Pauli."
+        "text": "Stöger debuted in the second round of the 2012–13 DFB-Pokal, a 3–0 home victory against FC St. Pauli.",
+        "quote": "debuting on 31 October 2012 in the second round of the 2012–13 DFB-Pokal in a 3–0 home victory against FC St. Pauli.",
+        "fixed_from": "Stöger debuted for the VfB Stuttgart first team in a DFB-Pokal match against FC St. Pauli.",
+        "fix_reason": "spot check (task 830): quote does not name the club; teams list has Stuttgart and Stuttgart II then"
       },
       {
         "type": "event",
@@ -279,7 +279,8 @@
       }
     ],
     "drafted_by": "qwen3.6-35b-a3b on agent07",
-    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check",
+    "approved_by": "Opus spot check, task 830"
   },
   "team": "Borussia Mönchengladbach",
   "squad_number": 7

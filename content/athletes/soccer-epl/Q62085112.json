@@ -2,7 +2,7 @@
   "id": "Q62085112",
   "name": "Tatsuhiro Sakamoto",
   "sport": "soccer",
-  "reviewed": false,
+  "reviewed": true,
   "description": "Japanese association football player",
   "birth_date": "1996-10-22",
   "birth_place": "Tokyo",
@@ -54,7 +54,7 @@
   "awards": [],
   "facts": [
     {
-      "text": "He became the first Japanese player to score for Coventry City.",
+      "text": "Sakamoto became the first Japanese player to score for Coventry.",
       "source_url": "https://en.wikipedia.org/wiki/Tatsuhiro_Sakamoto"
     },
     {
@@ -65,8 +65,8 @@
   "events": [
     {
       "date": "2019",
-      "kind": "debut",
-      "text": "Sakamoto fully joined Montedio Yamagata and played in the J2 League.",
+      "kind": "other",
+      "text": "Sakamoto fully joined Montedio Yamagata for the 2019 season, playing in the J2 League.",
       "source_url": "https://en.wikipedia.org/wiki/Tatsuhiro_Sakamoto"
     },
     {
@@ -87,7 +87,7 @@
     "https://commons.wikimedia.org/wiki/File:Tatshurio_Sakamoto.png"
   ],
   "review": {
-    "status": "checked",
+    "status": "approved",
     "flags": [
       "no_club_stats",
       "fewer_than_3_facts",
@@ -112,8 +112,10 @@
       },
       {
         "type": "fact",
-        "text": "He became the first Japanese player to score for Coventry City.",
-        "quote": "becoming the first Japanese player to score for Coventry"
+        "text": "Sakamoto became the first Japanese player to score for Coventry.",
+        "quote": "becoming the first Japanese player to score for Coventry",
+        "fixed_from": "He became the first Japanese player to score for Coventry City.",
+        "fix_reason": "spot check (task 830): quote says Coventry"
       },
       {
         "type": "fact",
@@ -122,8 +124,10 @@
       },
       {
         "type": "event",
-        "text": "Sakamoto fully joined Montedio Yamagata and played in the J2 League.",
-        "quote": "Sakamoto fully joined Montedio Yamagata for the 2019 season playing in the J2 League"
+        "text": "Sakamoto fully joined Montedio Yamagata for the 2019 season, playing in the J2 League.",
+        "quote": "Sakamoto fully joined Montedio Yamagata for the 2019 season playing in the J2 League",
+        "fixed_from": "Sakamoto fully joined Montedio Yamagata and played in the J2 League.",
+        "fix_reason": "spot check (task 830): joining a club is not a debut"
       },
       {
         "type": "event",
@@ -149,7 +153,8 @@
         "rejected": true
       }
     ],
-    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check",
+    "approved_by": "Opus spot check, task 830"
   },
   "team": "Coventry City",
   "squad_number": 7

@@ -2,7 +2,7 @@
   "id": "Q105756349",
   "name": "Oliver Larraz",
   "sport": "soccer",
-  "reviewed": false,
+  "reviewed": true,
   "description": "American soccer player",
   "birth_date": "2001-09-16",
   "birth_place": "Denver",
@@ -100,7 +100,7 @@
     "https://commons.wikimedia.org/wiki/File:Oliver_Larraz_(240703-X-IN642-1003)_(cropped).jpg"
   ],
   "review": {
-    "status": "checked",
+    "status": "approved",
     "flags": [
       "no_club_stats",
       "no_national_spell"
@@ -164,7 +164,8 @@
       }
     ],
     "drafted_by": "qwen3.6-35b-a3b on agent07",
-    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check",
+    "approved_by": "Opus spot check, task 830"
   },
   "team": "Vancouver Whitecaps FC",
   "squad_number": 8

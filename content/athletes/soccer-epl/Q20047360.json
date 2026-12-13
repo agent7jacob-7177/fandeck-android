@@ -2,7 +2,7 @@
   "id": "Q20047360",
   "name": "Joelinton",
   "sport": "soccer",
-  "reviewed": false,
+  "reviewed": true,
   "description": "Brazilian association football player (born 1996)",
   "birth_date": "1996-08-14",
   "birth_place": "Aliança",
@@ -114,21 +114,15 @@
   ],
   "events": [
     {
-      "date": "2021-22",
+      "date": "2022",
       "kind": "milestone",
-      "text": "Joelinton was awarded the Newcastle United Player of the Year Award.",
+      "text": "Joelinton was awarded the Newcastle United Player of the Year Award for the 2021–22 season.",
       "source_url": "https://en.wikipedia.org/wiki/Joelinton"
     },
     {
-      "date": "2025",
+      "date": "2025-03-17",
       "kind": "milestone",
-      "text": "Joelinton started in the 2025 EFL Cup final win against Liverpool.",
-      "source_url": "https://en.wikipedia.org/wiki/Joelinton"
-    },
-    {
-      "date": "2023-01-12",
-      "kind": "other",
-      "text": "Joelinton was arrested and charged with drunk-driving.",
+      "text": "Joelinton started the 2–1 win in the 2025 EFL Cup final against Liverpool.",
       "source_url": "https://en.wikipedia.org/wiki/Joelinton"
     }
   ],
@@ -142,7 +136,7 @@
     "https://commons.wikimedia.org/wiki/File:Joelinton_(cropped).jpg"
   ],
   "review": {
-    "status": "checked",
+    "status": "approved",
     "flags": [
       "record_claim",
       "no_national_spell"
@@ -190,21 +184,28 @@
       },
       {
         "type": "event",
-        "text": "Joelinton was awarded the Newcastle United Player of the Year Award.",
-        "quote": "He was awarded the Newcastle United Player of the Year Award for the 2021–22 season."
+        "text": "Joelinton was awarded the Newcastle United Player of the Year Award for the 2021–22 season.",
+        "quote": "He was awarded the Newcastle United Player of the Year Award for the 2021–22 season.",
+        "fixed_from": "Joelinton was awarded the Newcastle United Player of the Year Award.",
+        "fix_reason": "spot check (task 830): date was the season string; season end year"
       },
       {
         "type": "event",
-        "text": "Joelinton started in the 2025 EFL Cup final win against Liverpool.",
-        "quote": "On 17 March 2025, Joelinton started the 2–1 win in the 2025 EFL Cup final against Liverpool"
+        "text": "Joelinton started the 2–1 win in the 2025 EFL Cup final against Liverpool.",
+        "quote": "On 17 March 2025, Joelinton started the 2–1 win in the 2025 EFL Cup final against Liverpool",
+        "fixed_from": "Joelinton started in the 2025 EFL Cup final win against Liverpool.",
+        "fix_reason": "spot check (task 830): quote gives 17 March 2025"
       },
       {
         "type": "event",
         "text": "Joelinton was arrested and charged with drunk-driving.",
-        "quote": "Joelinton was arrested in the early hours of 12 January 2023 in Newcastle upon Tyne and charged with drunk-driving in his Mercedes G-Wagen."
+        "quote": "Joelinton was arrested in the early hours of 12 January 2023 in Newcastle upon Tyne and charged with drunk-driving in his Mercedes G-Wagen.",
+        "rejected": true,
+        "reason": "spot check (task 830): arrest, legal matter"
       }
     ],
-    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check",
+    "approved_by": "Opus spot check, task 830"
   },
   "team": "Newcastle United",
   "squad_number": 7

@@ -2,7 +2,7 @@
   "id": "Q110395360",
   "name": "Johaneko Louis-Jean",
   "sport": "soccer",
-  "reviewed": false,
+  "reviewed": true,
   "description": "French footballer",
   "birth_date": "2004-06-28",
   "birth_place": "Bayonne",
@@ -117,16 +117,7 @@
     }
   ],
   "awards": [],
-  "facts": [
-    {
-      "text": "He is of Basque and Martiniquais descent.",
-      "source_url": "https://en.wikipedia.org/wiki/Johaneko_Louis-Jean"
-    },
-    {
-      "text": "He became only the third player born in France to play an official match for Athletic Bilbao.",
-      "source_url": "https://en.wikipedia.org/wiki/Johaneko_Louis-Jean"
-    }
-  ],
+  "facts": [],
   "events": [
     {
       "date": "2022-01-02",
@@ -150,7 +141,7 @@
     "https://en.wikipedia.org/wiki/Johaneko_Louis-Jean"
   ],
   "review": {
-    "status": "checked",
+    "status": "approved",
     "flags": [
       "no_photo",
       "fewer_than_3_facts",
@@ -168,12 +159,16 @@
       {
         "type": "fact",
         "text": "He is of Basque and Martiniquais descent.",
-        "quote": "Louis-Jean is of Basque and Martiniquais descent."
+        "quote": "Louis-Jean is of Basque and Martiniquais descent.",
+        "rejected": true,
+        "reason": "spot check (task 830): ancestry, private life"
       },
       {
         "type": "fact",
         "text": "He became only the third player born in France to play an official match for Athletic Bilbao.",
-        "quote": "He became only the third player born in France to play an official match for Athletic (after Bixente Lizarazu and Aymeric Laporte)."
+        "quote": "He became only the third player born in France to play an official match for Athletic (after Bixente Lizarazu and Aymeric Laporte).",
+        "rejected": true,
+        "reason": "spot check (task 830): 'third player' ranking with no date in the quote"
       },
       {
         "type": "fact",
@@ -205,7 +200,8 @@
         "quote": "made his La Liga debut on 27 August 2026, starting at left-back in place of the suspended Yuri Berchiche against FC Barcelona at Camp Nou"
       }
     ],
-    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check",
+    "approved_by": "Opus spot check, task 830"
   },
   "team": "Athletic Bilbao",
   "squad_number": 31

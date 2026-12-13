@@ -2,7 +2,7 @@
   "id": "Q132859938",
   "name": "Gustavo Caraballo",
   "sport": "soccer",
-  "reviewed": false,
+  "reviewed": true,
   "description": "Venezuelan and American soccer player",
   "birth_date": "2008-08-29",
   "birth_place": "Valencia",
@@ -30,7 +30,7 @@
   "awards": [],
   "facts": [
     {
-      "text": "Caraballo holds the record for being the youngest goalscorer in Orlando City team history at 16 years and 251 days old.",
+      "text": "Caraballo's goals made him the youngest goalscorer in Orlando City history at the time, at 16 years and 251 days.",
       "source_url": "https://en.wikipedia.org/wiki/Gustavo_Caraballo"
     },
     {
@@ -48,7 +48,7 @@
     {
       "date": "2024-08-28",
       "kind": "debut",
-      "text": "Caraballo made his professional debut as a substitute for Orlando City B.",
+      "text": "Caraballo made his professional debut as a 91st-minute substitute in a 5–2 loss to New York City FC II.",
       "source_url": "https://en.wikipedia.org/wiki/Gustavo_Caraballo"
     }
   ],
@@ -60,7 +60,7 @@
     "https://en.wikipedia.org/wiki/Gustavo_Caraballo"
   ],
   "review": {
-    "status": "checked",
+    "status": "approved",
     "flags": [
       "no_photo",
       "no_club_stats",
@@ -84,8 +84,10 @@
       },
       {
         "type": "fact",
-        "text": "Caraballo holds the record for being the youngest goalscorer in Orlando City team history at 16 years and 251 days old.",
-        "quote": "Caraballo's goals also made him the youngest goalscorer in team history at 16 years and 251 days, beating Cyle Larin's previous record of 19 years and 360 days."
+        "text": "Caraballo's goals made him the youngest goalscorer in Orlando City history at the time, at 16 years and 251 days.",
+        "quote": "Caraballo's goals also made him the youngest goalscorer in team history at 16 years and 251 days, beating Cyle Larin's previous record of 19 years and 360 days.",
+        "fixed_from": "Caraballo holds the record for being the youngest goalscorer in Orlando City team history at 16 years and 251 days old.",
+        "fix_reason": "spot check (task 830): \"holds the record\" turned into a past record"
       },
       {
         "type": "fact",
@@ -99,8 +101,10 @@
       },
       {
         "type": "event",
-        "text": "Caraballo made his professional debut as a substitute for Orlando City B.",
-        "quote": "On 28 August 2024, Caraballo made his professional debut when he came on as a 91st-minute substitute for Jorge Almaguer in a 5–2 loss to New York City FC II."
+        "text": "Caraballo made his professional debut as a 91st-minute substitute in a 5–2 loss to New York City FC II.",
+        "quote": "On 28 August 2024, Caraballo made his professional debut when he came on as a 91st-minute substitute for Jorge Almaguer in a 5–2 loss to New York City FC II.",
+        "fixed_from": "Caraballo made his professional debut as a substitute for Orlando City B.",
+        "fix_reason": "spot check (task 830): quote does not name Orlando City B"
       },
       {
         "type": "event",
@@ -122,7 +126,8 @@
       }
     ],
     "drafted_by": "qwen3.6-35b-a3b on agent7",
-    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check",
+    "approved_by": "Opus spot check, task 830"
   },
   "team": "Orlando City SC",
   "squad_number": 65

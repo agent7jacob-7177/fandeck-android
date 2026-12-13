@@ -2,7 +2,7 @@
   "id": "Q4756935",
   "name": "Andrew Farrell",
   "sport": "soccer",
-  "reviewed": false,
+  "reviewed": true,
   "description": "American soccer player",
   "birth_date": "1992-04-02",
   "birth_place": "Louisville",
@@ -67,12 +67,7 @@
     }
   ],
   "awards": [],
-  "facts": [
-    {
-      "text": "Farrell holds the club record for most appearances in New England Revolution history.",
-      "source_url": "https://en.wikipedia.org/wiki/Andrew_Farrell_(soccer)"
-    }
-  ],
+  "facts": [],
   "events": [
     {
       "date": "2013-03-09",
@@ -89,7 +84,7 @@
     {
       "date": "2018-04-06",
       "kind": "milestone",
-      "text": "Farrell scored his first professional goal and tied the club record for career starts with Taylor Twellman.",
+      "text": "Farrell scored his first professional goal in the Revolution's 4–0 win over the Montreal Impact, in his 163rd career start.",
       "source_url": "https://en.wikipedia.org/wiki/Andrew_Farrell_(soccer)"
     },
     {
@@ -114,7 +109,7 @@
     "https://commons.wikimedia.org/wiki/File:Andrew_Farrell_with_Rooney_(cropped).jpg"
   ],
   "review": {
-    "status": "checked",
+    "status": "approved",
     "flags": [
       "fewer_than_3_facts",
       "record_claim",
@@ -137,7 +132,9 @@
       {
         "type": "fact",
         "text": "Farrell holds the club record for most appearances in New England Revolution history.",
-        "quote": "He currently holds the record for most appearances in Revolution club history."
+        "quote": "He currently holds the record for most appearances in Revolution club history.",
+        "rejected": true,
+        "reason": "spot check (task 830): \"currently holds the record\", no date"
       },
       {
         "type": "fact",
@@ -157,8 +154,10 @@
       },
       {
         "type": "event",
-        "text": "Farrell scored his first professional goal and tied the club record for career starts with Taylor Twellman.",
-        "quote": "Farrell's scored his first professional goal on April 6, 2018, in the Revolution's 4–0 win over the Montreal Impact. That game also marked Farrell's 163rd career start, which tied him with Taylor Twellman for 7th-most in club history."
+        "text": "Farrell scored his first professional goal in the Revolution's 4–0 win over the Montreal Impact, in his 163rd career start.",
+        "quote": "Farrell's scored his first professional goal on April 6, 2018, in the Revolution's 4–0 win over the Montreal Impact. That game also marked Farrell's 163rd career start, which tied him with Taylor Twellman for 7th-most in club history.",
+        "fixed_from": "Farrell scored his first professional goal and tied the club record for career starts with Taylor Twellman.",
+        "fix_reason": "spot check (task 830): the 163rd start tied him for 7th-most in club history, not the club record"
       },
       {
         "type": "event",
@@ -172,7 +171,8 @@
       }
     ],
     "drafted_by": "qwen3.6-35b-a3b on agenta7",
-    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check",
+    "approved_by": "Opus spot check, task 830"
   },
   "team": "New England Revolution",
   "squad_number": 88

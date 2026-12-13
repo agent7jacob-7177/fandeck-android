@@ -2,7 +2,7 @@
   "id": "Q46258476",
   "name": "Stanley Nsoki",
   "sport": "soccer",
-  "reviewed": false,
+  "reviewed": true,
   "description": "French association football player",
   "birth_date": "1999-04-09",
   "birth_place": "Poissy",
@@ -49,10 +49,6 @@
     {
       "text": "Nsoki joined Nice in a transfer worth €12.5 million.",
       "source_url": "https://en.wikipedia.org/wiki/Stanley_Nsoki"
-    },
-    {
-      "text": "Nsoki's cousin Noah Nsoki is also a footballer who came through the Paris Saint-Germain Youth Academy.",
-      "source_url": "https://en.wikipedia.org/wiki/Stanley_Nsoki"
     }
   ],
   "events": [
@@ -84,7 +80,7 @@
     "https://commons.wikimedia.org/wiki/File:2019-07-17_SG_Dynamo_Dresden_vs._Paris_Saint-Germain_by_Sandro_Halank%E2%80%93097.jpg"
   ],
   "review": {
-    "status": "checked",
+    "status": "approved",
     "flags": [
       "no_club_stats",
       "fewer_than_3_facts",
@@ -113,7 +109,9 @@
       {
         "type": "fact",
         "text": "Nsoki's cousin Noah Nsoki is also a footballer who came through the Paris Saint-Germain Youth Academy.",
-        "quote": "Nsoki's cousin Noah Nsoki is also a footballer who came through the Paris Saint-Germain Youth Academy."
+        "quote": "Nsoki's cousin Noah Nsoki is also a footballer who came through the Paris Saint-Germain Youth Academy.",
+        "rejected": true,
+        "reason": "spot check (task 830): family, private life"
       },
       {
         "type": "event",
@@ -144,7 +142,8 @@
       }
     ],
     "drafted_by": "qwen3.6-35b-a3b on agent7",
-    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check",
+    "approved_by": "Opus spot check, task 830"
   },
   "team": "Union Berlin",
   "squad_number": 34

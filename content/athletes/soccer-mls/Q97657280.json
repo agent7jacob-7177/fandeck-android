@@ -2,7 +2,7 @@
   "id": "Q97657280",
   "name": "Patrick Schulte",
   "sport": "soccer",
-  "reviewed": false,
+  "reviewed": true,
   "description": "American soccer player",
   "birth_date": "2001-03-13",
   "birth_place": "St. Charles",
@@ -60,7 +60,7 @@
   "awards": [],
   "facts": [
     {
-      "text": "Schulte made 51 appearances and recorded 22 shutouts during his three seasons playing college soccer for Saint Louis University.",
+      "text": "In three seasons with the Billikens, Schulte made 51 appearances and recorded 22 shutouts.",
       "source_url": "https://en.wikipedia.org/wiki/Patrick_Schulte"
     },
     {
@@ -90,7 +90,7 @@
     "https://commons.wikimedia.org/wiki/File:Patrick_Schulte_NYCFC_v_Columbus_10_May_2026-64_(cropped).jpg"
   ],
   "review": {
-    "status": "checked",
+    "status": "approved",
     "flags": [
       "no_national_spell"
     ],
@@ -104,8 +104,10 @@
       },
       {
         "type": "fact",
-        "text": "Schulte made 51 appearances and recorded 22 shutouts during his three seasons playing college soccer for Saint Louis University.",
-        "quote": "In three seasons with the Billikens, Schulte went on to make 51 appearances and record 22 shutouts."
+        "text": "In three seasons with the Billikens, Schulte made 51 appearances and recorded 22 shutouts.",
+        "quote": "In three seasons with the Billikens, Schulte went on to make 51 appearances and record 22 shutouts.",
+        "fixed_from": "Schulte made 51 appearances and recorded 22 shutouts during his three seasons playing college soccer for Saint Louis University.",
+        "fix_reason": "spot check (task 830): quote says \"the Billikens\", not Saint Louis University"
       },
       {
         "type": "fact",
@@ -148,7 +150,8 @@
       }
     ],
     "drafted_by": "qwen3.6-35b-a3b on agenta7",
-    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check",
+    "approved_by": "Opus spot check, task 830"
   },
   "team": "Columbus Crew",
   "squad_number": 28

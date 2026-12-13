@@ -2,7 +2,7 @@
   "id": "Q138607953",
   "name": "Eric Izoita",
   "sport": "soccer",
-  "reviewed": false,
+  "reviewed": true,
   "description": "American soccer player",
   "birth_date": "2007-09-08",
   "birth_place": "Vancouver",
@@ -63,8 +63,8 @@
       "source_url": "https://en.wikipedia.org/wiki/Eric_Izoita"
     },
     {
-      "date": "2026-03-07",
-      "kind": "debut",
+      "date": "2026-02-07",
+      "kind": "other",
       "text": "Izoita made his first appearance with the Portland Timbers senior team in a preseason friendly with D.C. United.",
       "source_url": "https://en.wikipedia.org/wiki/Eric_Izoita"
     }
@@ -78,7 +78,7 @@
     "https://commons.wikimedia.org/wiki/File:Eric_Izoita_at_Timbers_v_Dynamo_1_November_2026_04.jpg"
   ],
   "review": {
-    "status": "checked",
+    "status": "approved",
     "flags": [
       "no_club_stats",
       "record_claim",
@@ -126,7 +126,9 @@
       {
         "type": "event",
         "text": "Izoita made his first appearance with the Portland Timbers senior team in a preseason friendly with D.C. United.",
-        "quote": "On February 7, 2026, Izoita made his first appearance with the Portland Timbers senior team, playing in a scoreless draw during a preseason friendly with D.C. United."
+        "quote": "On February 7, 2026, Izoita made his first appearance with the Portland Timbers senior team, playing in a scoreless draw during a preseason friendly with D.C. United.",
+        "fixed_from": "Izoita made his first appearance with the Portland Timbers senior team in a preseason friendly with D.C. United.",
+        "fix_reason": "spot check (task 830): quote says February 7, 2026; a preseason friendly is not a debut"
       },
       {
         "type": "event",
@@ -143,7 +145,8 @@
       }
     ],
     "drafted_by": "qwen3.6-35b-a3b on agent7",
-    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check",
+    "approved_by": "Opus spot check, task 830"
   },
   "team": "Portland Timbers",
   "squad_number": 73

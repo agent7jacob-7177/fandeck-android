@@ -2,7 +2,7 @@
   "id": "Q97344548",
   "name": "Paul Nebel",
   "sport": "soccer",
-  "reviewed": false,
+  "reviewed": true,
   "description": "German association football player",
   "birth_date": "2002-10-10",
   "birth_place": "Bad Nauheim",
@@ -30,7 +30,7 @@
   "awards": [],
   "facts": [
     {
-      "text": "Nebel made his professional debut for Mainz 05 in the 2020–21 DFB-Pokal.",
+      "text": "Nebel made his debut for Mainz 05 in the first round of the 2020–21 DFB-Pokal.",
       "source_url": "https://en.wikipedia.org/wiki/Paul_Nebel"
     },
     {
@@ -39,12 +39,6 @@
     }
   ],
   "events": [
-    {
-      "date": "2025",
-      "kind": "record",
-      "text": "Nebel received three red cards in 2025, setting a record.",
-      "source_url": "https://en.wikipedia.org/wiki/Paul_Nebel"
-    },
     {
       "date": "2025",
       "kind": "milestone",
@@ -67,7 +61,7 @@
     "https://commons.wikimedia.org/wiki/File:Paul_Nebel_with_Mainz_05_(2026).jpg"
   ],
   "review": {
-    "status": "checked",
+    "status": "approved",
     "flags": [
       "no_teams",
       "fewer_than_3_facts",
@@ -85,8 +79,10 @@
       },
       {
         "type": "fact",
-        "text": "Nebel made his professional debut for Mainz 05 in the 2020–21 DFB-Pokal.",
-        "quote": "Nebel made his debut for Mainz 05 in the first round of the 2020–21 DFB-Pokal"
+        "text": "Nebel made his debut for Mainz 05 in the first round of the 2020–21 DFB-Pokal.",
+        "quote": "Nebel made his debut for Mainz 05 in the first round of the 2020–21 DFB-Pokal",
+        "fixed_from": "Nebel made his professional debut for Mainz 05 in the 2020–21 DFB-Pokal.",
+        "fix_reason": "spot check (task 830): quote does not say 'professional'"
       },
       {
         "type": "fact",
@@ -114,7 +110,9 @@
       {
         "type": "event",
         "text": "Nebel received three red cards in 2025, setting a record.",
-        "quote": "which has, on the other hand, also led to three red cards in 2025, setting a record."
+        "quote": "which has, on the other hand, also led to three red cards in 2025, setting a record.",
+        "rejected": true,
+        "reason": "spot check (task 830): red cards are disciplinary incidents"
       },
       {
         "type": "event",
@@ -128,7 +126,8 @@
       }
     ],
     "drafted_by": "qwen3.6-35b-a3b on agent07",
-    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check",
+    "approved_by": "Opus spot check, task 830"
   },
   "team": "Mainz 05",
   "squad_number": 8

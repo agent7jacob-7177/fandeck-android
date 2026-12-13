@@ -2,7 +2,7 @@
   "id": "Q130776450",
   "name": "Lennart Karl",
   "sport": "soccer",
-  "reviewed": false,
+  "reviewed": true,
   "description": "German association football player",
   "birth_date": "2008-02-22",
   "birth_place": "Frammersbach",
@@ -96,20 +96,9 @@
     {
       "text": "Karl joined the academy of Viktoria Aschaffenburg in 2015 before moving to Eintracht Frankfurt in 2017.",
       "source_url": "https://en.wikipedia.org/wiki/Lennart_Karl"
-    },
-    {
-      "text": "Karl became the youngest player ever to score in three consecutive Champions League matches, breaking Kylian Mbappé's record.",
-      "source_url": "https://en.wikipedia.org/wiki/Lennart_Karl"
     }
   ],
-  "events": [
-    {
-      "date": "2015",
-      "kind": "other",
-      "text": "Karl joined the academy of Viktoria Aschaffenburg.",
-      "source_url": "https://en.wikipedia.org/wiki/Lennart_Karl"
-    }
-  ],
+  "events": [],
   "links": {
     "wikipedia": "https://en.wikipedia.org/wiki/Lennart_Karl",
     "instagram": "lennart.karl"
@@ -119,7 +108,7 @@
     "https://en.wikipedia.org/wiki/Lennart_Karl"
   ],
   "review": {
-    "status": "checked",
+    "status": "approved",
     "flags": [
       "no_photo",
       "fewer_than_3_facts",
@@ -147,7 +136,9 @@
       {
         "type": "fact",
         "text": "Karl became the youngest player ever to score in three consecutive Champions League matches, breaking Kylian Mbappé's record.",
-        "quote": "On 9 December, he netted a goal in a 3–1 victory over Portuguese Primeira Liga club Sporting CP, becoming the youngest player ever to score in three consecutive Champions League matches, breaking the previous record set by Kylian Mbappé."
+        "quote": "On 9 December, he netted a goal in a 3–1 victory over Portuguese Primeira Liga club Sporting CP, becoming the youngest player ever to score in three consecutive Champions League matches, breaking the previous record set by Kylian Mbappé.",
+        "rejected": true,
+        "reason": "spot check (task 830): record dated '9 December' with no year in the quote"
       },
       {
         "type": "fact",
@@ -158,7 +149,9 @@
       {
         "type": "event",
         "text": "Karl joined the academy of Viktoria Aschaffenburg.",
-        "quote": "Karl joined the academy of Viktoria Aschaffenburg in 2015"
+        "quote": "Karl joined the academy of Viktoria Aschaffenburg in 2015",
+        "rejected": true,
+        "reason": "spot check (task 830): repeated by fact 0"
       },
       {
         "type": "event",
@@ -186,7 +179,8 @@
       }
     ],
     "drafted_by": "qwen3.6-35b-a3b on agent07",
-    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check",
+    "approved_by": "Opus spot check, task 830"
   },
   "team": "Bayern Munich",
   "squad_number": 42

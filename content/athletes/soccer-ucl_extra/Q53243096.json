@@ -2,7 +2,7 @@
   "id": "Q53243096",
   "name": "Robert Ljubicic",
   "sport": "soccer",
-  "reviewed": false,
+  "reviewed": true,
   "description": "association football player",
   "birth_date": "1999-07-14",
   "birth_place": "Vienna",
@@ -46,7 +46,7 @@
   "awards": [],
   "facts": [
     {
-      "text": "He joined AEK Athens for a fee of €4 million, becoming the club's second most expensive acquisition.",
+      "text": "Ljubičić joined AEK Athens for a fee of €4 million.",
       "source_url": "https://en.wikipedia.org/wiki/Robert_Ljubi%C4%8Di%C4%87"
     },
     {
@@ -64,7 +64,7 @@
     "https://commons.wikimedia.org/wiki/File:Robert_Ljubi%C4%8Di%C4%87,_SC_Wiener_Neustadt_vs._SKN_St._P%C3%B6lten_2018-05-31.jpg"
   ],
   "review": {
-    "status": "checked",
+    "status": "approved",
     "flags": [
       "no_club_stats",
       "fewer_than_3_facts",
@@ -82,8 +82,10 @@
       },
       {
         "type": "fact",
-        "text": "He joined AEK Athens for a fee of €4 million, becoming the club's second most expensive acquisition.",
-        "quote": "Ljubičić joined Super League Greece side AEK Athens for a fee of €4 million, becoming the club's second most expensive acquisition"
+        "text": "Ljubičić joined AEK Athens for a fee of €4 million.",
+        "quote": "Ljubičić joined Super League Greece side AEK Athens for a fee of €4 million, becoming the club's second most expensive acquisition",
+        "fixed_from": "He joined AEK Athens for a fee of €4 million, becoming the club's second most expensive acquisition.",
+        "fix_reason": "spot check (task 830): 'second most expensive acquisition' ranking has no date in the quote"
       },
       {
         "type": "fact",
@@ -124,7 +126,8 @@
       }
     ],
     "drafted_by": "qwen3.6-35b-a3b on agent007",
-    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check",
+    "approved_by": "Opus spot check, task 830"
   },
   "team": "LASK",
   "squad_number": 10

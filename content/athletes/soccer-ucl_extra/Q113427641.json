@@ -2,7 +2,7 @@
   "id": "Q113427641",
   "name": "Alexsandro",
   "sport": "soccer",
-  "reviewed": false,
+  "reviewed": true,
   "description": "Brazilian footballer",
   "birth_date": "1999-08-09",
   "birth_place": "Rio de Janeiro",
@@ -37,7 +37,7 @@
       "source_url": "https://en.wikipedia.org/wiki/Alexsandro_(footballer,_born_1999)"
     },
     {
-      "text": "He renewed his contract with Lille until 2028 on 15 January 2024.",
+      "text": "On 15 January 2024, Alexsandro renewed his contract until 2028.",
       "source_url": "https://en.wikipedia.org/wiki/Alexsandro_(footballer,_born_1999)"
     },
     {
@@ -49,7 +49,7 @@
     {
       "date": "2022-10-23",
       "kind": "milestone",
-      "text": "Alexsandro scored his first goal for Lille, netting the opener in a 4–3 home win over Monaco.",
+      "text": "Alexsandro scored his first goal for the Dogues, the opener in a 4–3 home win over Monaco.",
       "source_url": "https://en.wikipedia.org/wiki/Alexsandro_(footballer,_born_1999)"
     },
     {
@@ -69,7 +69,7 @@
     "https://commons.wikimedia.org/wiki/File:Alessandro_ASSE_losc_2425_(cropped).jpg"
   ],
   "review": {
-    "status": "checked",
+    "status": "approved",
     "flags": [
       "no_teams",
       "record_claim",
@@ -95,8 +95,10 @@
       },
       {
         "type": "fact",
-        "text": "He renewed his contract with Lille until 2028 on 15 January 2024.",
-        "quote": "On 15 January 2024, after establishing himself as a starter, he renewed his contract until 2028."
+        "text": "On 15 January 2024, Alexsandro renewed his contract until 2028.",
+        "quote": "On 15 January 2024, after establishing himself as a starter, he renewed his contract until 2028.",
+        "fixed_from": "He renewed his contract with Lille until 2028 on 15 January 2024.",
+        "fix_reason": "spot check (task 830): quote does not name the club; teams list is empty"
       },
       {
         "type": "fact",
@@ -123,8 +125,10 @@
       },
       {
         "type": "event",
-        "text": "Alexsandro scored his first goal for Lille, netting the opener in a 4–3 home win over Monaco.",
-        "quote": "Alexsandro scored his first goal for the Dogues on 23 October 2022, netting the opener in a 4–3 home win over Monaco."
+        "text": "Alexsandro scored his first goal for the Dogues, the opener in a 4–3 home win over Monaco.",
+        "quote": "Alexsandro scored his first goal for the Dogues on 23 October 2022, netting the opener in a 4–3 home win over Monaco.",
+        "fixed_from": "Alexsandro scored his first goal for Lille, netting the opener in a 4–3 home win over Monaco.",
+        "fix_reason": "spot check (task 830): quote says 'the Dogues'; teams list is empty"
       },
       {
         "type": "event",
@@ -133,7 +137,8 @@
       }
     ],
     "drafted_by": "qwen3.6-35b-a3b on agent007",
-    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check",
+    "approved_by": "Opus spot check, task 830"
   },
   "team": "Lille",
   "squad_number": 4

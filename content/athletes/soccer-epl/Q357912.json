@@ -2,7 +2,7 @@
   "id": "Q357912",
   "name": "Tom Heaton",
   "sport": "soccer",
-  "reviewed": false,
+  "reviewed": true,
   "description": "English association football player (born 1986)",
   "birth_date": "1986-04-15",
   "birth_place": "Chester",
@@ -257,7 +257,7 @@
   "events": [
     {
       "date": "2002-07-08",
-      "kind": "debut",
+      "kind": "other",
       "text": "Heaton signed for Manchester United as a trainee.",
       "source_url": "https://en.wikipedia.org/wiki/Tom_Heaton"
     },
@@ -285,7 +285,7 @@
     "https://commons.wikimedia.org/wiki/File:Tom_Heaton_playing_for_Burnley_(cropped).jpg"
   ],
   "review": {
-    "status": "checked",
+    "status": "approved",
     "flags": [
       "no_national_spell"
     ],
@@ -321,7 +321,9 @@
       {
         "type": "event",
         "text": "Heaton signed for Manchester United as a trainee.",
-        "quote": "he signed for United as a trainee on 8 July 2002."
+        "quote": "he signed for United as a trainee on 8 July 2002.",
+        "fixed_from": "Heaton signed for Manchester United as a trainee.",
+        "fix_reason": "spot check (task 830): signing as a trainee is not a debut"
       },
       {
         "type": "event",
@@ -346,7 +348,8 @@
         "rejected": true
       }
     ],
-    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check",
+    "approved_by": "Opus spot check, task 830"
   },
   "team": "Manchester United",
   "squad_number": 22

@@ -2,7 +2,7 @@
   "id": "Q108114740",
   "name": "Philipp Treu",
   "sport": "soccer",
-  "reviewed": false,
+  "reviewed": true,
   "description": "German footballer",
   "birth_date": "2000-12-03",
   "birth_place": "Heidelberg",
@@ -33,13 +33,13 @@
       "source_url": "https://en.wikipedia.org/wiki/Philipp_Treu"
     },
     {
-      "text": "Treu was a runner-up in the UEFA Europa League with SC Freiburg in the 2025–26 season.",
+      "text": "Treu was a UEFA Europa League runner-up in 2025–26.",
       "source_url": "https://en.wikipedia.org/wiki/Philipp_Treu"
     }
   ],
   "events": [
     {
-      "date": "2023-06",
+      "date": "2023-05",
       "kind": "other",
       "text": "It was announced that Treu would join FC St. Pauli.",
       "source_url": "https://en.wikipedia.org/wiki/Philipp_Treu"
@@ -66,7 +66,7 @@
     "https://commons.wikimedia.org/wiki/File:2025-04-23_-_FC_St_Pauli_-_Philipp_Treu.jpg"
   ],
   "review": {
-    "status": "checked",
+    "status": "approved",
     "flags": [
       "no_teams",
       "fewer_than_3_facts",
@@ -95,13 +95,17 @@
       },
       {
         "type": "fact",
-        "text": "Treu was a runner-up in the UEFA Europa League with SC Freiburg in the 2025–26 season.",
-        "quote": "UEFA Europa League runner-up: 2025–26"
+        "text": "Treu was a UEFA Europa League runner-up in 2025–26.",
+        "quote": "UEFA Europa League runner-up: 2025–26",
+        "fixed_from": "Treu was a runner-up in the UEFA Europa League with SC Freiburg in the 2025–26 season.",
+        "fix_reason": "spot check (task 830): quote does not name Freiburg"
       },
       {
         "type": "event",
         "text": "It was announced that Treu would join FC St. Pauli.",
-        "quote": "In May 2023 it was announced Treu would join Bundesliga side FC St. Pauli."
+        "quote": "In May 2023 it was announced Treu would join Bundesliga side FC St. Pauli.",
+        "fixed_from": "It was announced that Treu would join FC St. Pauli.",
+        "fix_reason": "spot check (task 830): quote gives May 2023"
       },
       {
         "type": "event",
@@ -115,7 +119,8 @@
       }
     ],
     "drafted_by": "qwen3.6-35b-a3b on agent7",
-    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check",
+    "approved_by": "Opus spot check, task 830"
   },
   "team": "SC Freiburg",
   "squad_number": 29

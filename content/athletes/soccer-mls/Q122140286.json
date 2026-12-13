@@ -2,7 +2,7 @@
   "id": "Q122140286",
   "name": "Andy Rojas",
   "sport": "soccer",
-  "reviewed": false,
+  "reviewed": true,
   "description": "Costa Rican association football player",
   "birth_date": "2005-12-05",
   "birth_place": "Grecia",
@@ -38,10 +38,6 @@
   "awards": [],
   "facts": [
     {
-      "text": "Rojas is the nephew of former Costa Rican international Óscar Rojas.",
-      "source_url": "https://en.wikipedia.org/wiki/Andy_Rojas_(footballer)"
-    },
-    {
       "text": "Rojas became the youngest Costa Rican player to score in World Cup qualifiers at age 18 years, 6 months and 1 day.",
       "source_url": "https://en.wikipedia.org/wiki/Andy_Rojas_(footballer)"
     }
@@ -61,7 +57,7 @@
     },
     {
       "date": "2024-07-07",
-      "kind": "record",
+      "kind": "milestone",
       "text": "Rojas helped Herediano win the 2024 Supercopa de Costa Rica title.",
       "source_url": "https://en.wikipedia.org/wiki/Andy_Rojas_(footballer)"
     },
@@ -81,7 +77,7 @@
     "https://commons.wikimedia.org/wiki/File:Andy_Rojas_Red_Bulls_Revolution-24_(cropped).jpg"
   ],
   "review": {
-    "status": "checked",
+    "status": "approved",
     "flags": [
       "no_club_stats",
       "fewer_than_3_facts",
@@ -100,7 +96,9 @@
       {
         "type": "fact",
         "text": "Rojas is the nephew of former Costa Rican international Óscar Rojas.",
-        "quote": "Rojas is the nephew of the former Costa Rican international Óscar Rojas."
+        "quote": "Rojas is the nephew of the former Costa Rican international Óscar Rojas.",
+        "rejected": true,
+        "reason": "spot check (task 830): family relation, not about the player's football"
       },
       {
         "type": "fact",
@@ -126,7 +124,9 @@
       {
         "type": "event",
         "text": "Rojas helped Herediano win the 2024 Supercopa de Costa Rica title.",
-        "quote": "On 7 July 2024, Rojas helped Herediano to the 2024 Supercopa de Costa Rica title."
+        "quote": "On 7 July 2024, Rojas helped Herediano to the 2024 Supercopa de Costa Rica title.",
+        "fixed_from": "Rojas helped Herediano win the 2024 Supercopa de Costa Rica title.",
+        "fix_reason": "spot check (task 830): a cup title, not a record"
       },
       {
         "type": "event",
@@ -142,7 +142,8 @@
       }
     ],
     "drafted_by": "qwen3.6-35b-a3b on agent07",
-    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check",
+    "approved_by": "Opus spot check, task 830"
   },
   "team": "New York Red Bulls",
   "squad_number": 70

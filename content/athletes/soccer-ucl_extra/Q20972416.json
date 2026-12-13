@@ -2,7 +2,7 @@
   "id": "Q20972416",
   "name": "Pablo Rosario",
   "sport": "soccer",
-  "reviewed": false,
+  "reviewed": true,
   "description": "Dutch-Dominican Republic association football player (born 1997)",
   "birth_date": "1997-01-07",
   "birth_place": "Amsterdam",
@@ -91,7 +91,7 @@
   "awards": [],
   "facts": [
     {
-      "text": "Rosario won the Eredivisie title with PSV during the 2017–18 season.",
+      "text": "Rosario won the 2017–18 Eredivisie title.",
       "source_url": "https://en.wikipedia.org/wiki/Pablo_Rosario"
     },
     {
@@ -117,12 +117,6 @@
       "source_url": "https://en.wikipedia.org/wiki/Pablo_Rosario"
     },
     {
-      "date": "2024-09-20",
-      "kind": "milestone",
-      "text": "Rosario scored his first goal for Nice in a victory over Saint-Étienne.",
-      "source_url": "https://en.wikipedia.org/wiki/Pablo_Rosario"
-    },
-    {
       "date": "2025-05-29",
       "kind": "other",
       "text": "FIFA approved Rosario's request to switch his international allegiance to the Dominican Republic.",
@@ -138,7 +132,7 @@
     "https://commons.wikimedia.org/wiki/File:Rosario_asse_ogcn_2425.png"
   ],
   "review": {
-    "status": "checked",
+    "status": "approved",
     "flags": [
       "no_club_stats",
       "club_not_in_teams",
@@ -154,8 +148,10 @@
       },
       {
         "type": "fact",
-        "text": "Rosario won the Eredivisie title with PSV during the 2017–18 season.",
-        "quote": "He managed to achieve the 2017–18 Eredivisie title with the club."
+        "text": "Rosario won the 2017–18 Eredivisie title.",
+        "quote": "He managed to achieve the 2017–18 Eredivisie title with the club.",
+        "fixed_from": "Rosario won the Eredivisie title with PSV during the 2017–18 season.",
+        "fix_reason": "spot check (task 830): quote says 'the club'; PSV is not in the teams list"
       },
       {
         "type": "fact",
@@ -186,7 +182,9 @@
       {
         "type": "event",
         "text": "Rosario scored his first goal for Nice in a victory over Saint-Étienne.",
-        "quote": "On 20 September 2024, he netted his first goal in an 8–0 victory over Saint-Étienne."
+        "quote": "On 20 September 2024, he netted his first goal in an 8–0 victory over Saint-Étienne.",
+        "rejected": true,
+        "reason": "spot check (task 830): quote does not say whose first goal it was for; Nice is not in the teams list"
       },
       {
         "type": "event",
@@ -195,7 +193,8 @@
       }
     ],
     "drafted_by": "qwen3.6-35b-a3b on agent007",
-    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check",
+    "approved_by": "Opus spot check, task 830"
   },
   "team": "Porto",
   "squad_number": 13

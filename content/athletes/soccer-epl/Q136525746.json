@@ -2,7 +2,7 @@
   "id": "Q136525746",
   "name": "Juan Riquelme Angulo",
   "sport": "soccer",
-  "reviewed": false,
+  "reviewed": true,
   "description": "Ecuadorian footballer (born 2008)",
   "birth_date": "2008-01-12",
   "birth_place": "San Lorenzo Canton",
@@ -19,16 +19,7 @@
   },
   "teams": [],
   "awards": [],
-  "facts": [
-    {
-      "text": "Angulo stands at 1.93 m tall.",
-      "source_url": "https://en.wikipedia.org/wiki/Juan_Riquelme_Angulo"
-    },
-    {
-      "text": "He is the brother of fellow professional footballer José Enrique Angulo.",
-      "source_url": "https://en.wikipedia.org/wiki/Juan_Riquelme_Angulo"
-    }
-  ],
+  "facts": [],
   "events": [
     {
       "date": "2026-03-07",
@@ -57,7 +48,7 @@
     "https://en.wikipedia.org/wiki/Juan_Riquelme_Angulo"
   ],
   "review": {
-    "status": "checked",
+    "status": "approved",
     "flags": [
       "no_photo",
       "no_teams",
@@ -84,12 +75,16 @@
       {
         "type": "fact",
         "text": "Angulo stands at 1.93 m tall.",
-        "quote": "Standing at 1.93 m"
+        "quote": "Standing at 1.93 m",
+        "rejected": true,
+        "reason": "spot check (task 830): height"
       },
       {
         "type": "fact",
         "text": "He is the brother of fellow professional footballer José Enrique Angulo.",
-        "quote": "Angulo is the brother of fellow professional footballer José Enrique Angulo"
+        "quote": "Angulo is the brother of fellow professional footballer José Enrique Angulo",
+        "rejected": true,
+        "reason": "spot check (task 830): family, private life"
       },
       {
         "type": "event",
@@ -113,7 +108,8 @@
         "quote": "On 24 September 2026, Angulo made his senior international debut in a friendly against South Korea."
       }
     ],
-    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check",
+    "approved_by": "Opus spot check, task 830"
   },
   "team": "Sunderland",
   "squad_number": 50

@@ -2,7 +2,7 @@
   "id": "Q16224951",
   "name": "Nick Hagglund",
   "sport": "soccer",
-  "reviewed": false,
+  "reviewed": true,
   "description": "American soccer player",
   "birth_date": "1992-09-14",
   "birth_place": "Cincinnati",
@@ -105,7 +105,7 @@
     "https://commons.wikimedia.org/wiki/File:CINvPOR_2019-03-17_-_Nick_Hagglund_(33624969588)_(cropped).jpg"
   ],
   "review": {
-    "status": "checked",
+    "status": "approved",
     "flags": [
       "fewer_than_3_facts",
       "record_claim",
@@ -169,7 +169,8 @@
       }
     ],
     "drafted_by": "qwen3.6-35b-a3b on agenta7",
-    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check",
+    "approved_by": "Opus spot check, task 830"
   },
   "team": "FC Cincinnati",
   "squad_number": 4

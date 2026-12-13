@@ -2,7 +2,7 @@
   "id": "Q110969381",
   "name": "Kodai Sano",
   "sport": "soccer",
-  "reviewed": false,
+  "reviewed": true,
   "description": "Japanese association football player",
   "birth_date": "2003-09-25",
   "birth_place": "Tsuyama",
@@ -80,8 +80,8 @@
     },
     {
       "date": "2026-01-17",
-      "kind": "record",
-      "text": "Sano scored a dramatic late winner in a 4–3 win over NAC Breda, extending NEC's unbeaten run to nine matches.",
+      "kind": "milestone",
+      "text": "Sano scored a stoppage-time winner in a 4–3 Eredivisie win over NAC Breda, extending NEC's unbeaten run in all competitions to nine matches.",
       "source_url": "https://en.wikipedia.org/wiki/Kodai_Sano_(footballer)"
     }
   ],
@@ -95,7 +95,7 @@
     "https://commons.wikimedia.org/wiki/File:Kodai_Sano.JPG"
   ],
   "review": {
-    "status": "checked",
+    "status": "approved",
     "flags": [
       "no_club_stats",
       "no_national_spell",
@@ -137,8 +137,10 @@
       },
       {
         "type": "event",
-        "text": "Sano scored a dramatic late winner in a 4–3 win over NAC Breda, extending NEC's unbeaten run to nine matches.",
-        "quote": "On 17 Jan 2026, Sano would score a dramatic late winner in the third minute of stoppage time in a 4–3 win over NAC Breda in the Eredivisie. This extended NEC's unbeaten run in all competitions to nine matches"
+        "text": "Sano scored a stoppage-time winner in a 4–3 Eredivisie win over NAC Breda, extending NEC's unbeaten run in all competitions to nine matches.",
+        "quote": "On 17 Jan 2026, Sano would score a dramatic late winner in the third minute of stoppage time in a 4–3 win over NAC Breda in the Eredivisie. This extended NEC's unbeaten run in all competitions to nine matches",
+        "fixed_from": "Sano scored a dramatic late winner in a 4–3 win over NAC Breda, extending NEC's unbeaten run to nine matches.",
+        "fix_reason": "spot check (task 830): a match winner, not a record; 'dramatic' removed"
       },
       {
         "type": "event",
@@ -148,7 +150,8 @@
       }
     ],
     "drafted_by": "qwen3.6-35b-a3b on agent007",
-    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check",
+    "approved_by": "Opus spot check, task 830"
   },
   "team": "PSV Eindhoven",
   "squad_number": 24

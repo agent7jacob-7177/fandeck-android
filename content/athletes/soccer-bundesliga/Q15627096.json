@@ -2,7 +2,7 @@
   "id": "Q15627096",
   "name": "Tim Kleindienst",
   "sport": "soccer",
-  "reviewed": false,
+  "reviewed": true,
   "description": "German footballer",
   "birth_date": "1995-08-31",
   "birth_place": "Jüterbog",
@@ -164,10 +164,6 @@
       "source_url": "https://en.wikipedia.org/wiki/Tim_Kleindienst"
     },
     {
-      "text": "He scored 16 goals in his debut season at Borussia Mönchengladbach.",
-      "source_url": "https://en.wikipedia.org/wiki/Tim_Kleindienst"
-    },
-    {
       "text": "He finished the 2023–24 Bundesliga season with the most aerial duels won, totaling 187.",
       "source_url": "https://en.wikipedia.org/wiki/Tim_Kleindienst"
     }
@@ -187,8 +183,8 @@
     },
     {
       "date": "2024-04-06",
-      "kind": "record",
-      "text": "Kleindienst scored a brace against Bayern Munich, marking their first defeat against a newly promoted side since 2000.",
+      "kind": "milestone",
+      "text": "Kleindienst scored a brace in a 3–2 victory over defending champions Bayern Munich, Bayern's first defeat against a newly promoted side since 2000.",
       "source_url": "https://en.wikipedia.org/wiki/Tim_Kleindienst"
     }
   ],
@@ -202,7 +198,7 @@
     "https://commons.wikimedia.org/wiki/File:Kleindienst,_Tim_Heidenheim_16-17_(3)_WP.jpg"
   ],
   "review": {
-    "status": "checked",
+    "status": "approved",
     "flags": [
       "record_claim",
       "no_national_spell"
@@ -223,7 +219,9 @@
       {
         "type": "fact",
         "text": "He scored 16 goals in his debut season at Borussia Mönchengladbach.",
-        "quote": "In his debut season, he scored 16 goals"
+        "quote": "In his debut season, he scored 16 goals",
+        "rejected": true,
+        "reason": "spot check (task 830): season tally with no date; quote does not name the club"
       },
       {
         "type": "fact",
@@ -255,8 +253,10 @@
       },
       {
         "type": "event",
-        "text": "Kleindienst scored a brace against Bayern Munich, marking their first defeat against a newly promoted side since 2000.",
-        "quote": "On 6 April 2024, he scored a brace in a 3–2 victory over defending champion Bayern Munich, to be the latter's first defeat against a newly promoted side since 2000."
+        "text": "Kleindienst scored a brace in a 3–2 victory over defending champions Bayern Munich, Bayern's first defeat against a newly promoted side since 2000.",
+        "quote": "On 6 April 2024, he scored a brace in a 3–2 victory over defending champion Bayern Munich, to be the latter's first defeat against a newly promoted side since 2000.",
+        "fixed_from": "Kleindienst scored a brace against Bayern Munich, marking their first defeat against a newly promoted side since 2000.",
+        "fix_reason": "spot check (task 830): 'their' was ambiguous; a match, not the player's record"
       },
       {
         "type": "event",
@@ -266,7 +266,8 @@
       }
     ],
     "drafted_by": "qwen3.6-35b-a3b on agent07",
-    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check",
+    "approved_by": "Opus spot check, task 830"
   },
   "team": "Borussia Mönchengladbach",
   "squad_number": 11

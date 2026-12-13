@@ -2,7 +2,7 @@
   "id": "Q124175192",
   "name": "Senny Mayulu",
   "sport": "soccer",
-  "reviewed": false,
+  "reviewed": true,
   "description": "French footballer (born 2006)",
   "birth_date": "2006-05-17",
   "birth_place": "Le Blanc-Mesnil",
@@ -62,12 +62,7 @@
     }
   ],
   "awards": [],
-  "facts": [
-    {
-      "text": "Senny Mayulu is of DR Congolese descent.",
-      "source_url": "https://en.wikipedia.org/wiki/Senny_Mayulu"
-    }
-  ],
+  "facts": [],
   "events": [
     {
       "date": "2024-01-07",
@@ -77,7 +72,7 @@
     },
     {
       "date": "2026-11-11",
-      "kind": "debut",
+      "kind": "other",
       "text": "Mayulu received his first call-up to the senior France national team.",
       "source_url": "https://en.wikipedia.org/wiki/Senny_Mayulu"
     }
@@ -92,7 +87,7 @@
     "https://commons.wikimedia.org/wiki/File:Mayulu_vs_MHSC_18_mars_2024.png"
   ],
   "review": {
-    "status": "checked",
+    "status": "approved",
     "flags": [
       "fewer_than_3_facts",
       "no_national_spell"
@@ -114,7 +109,9 @@
       {
         "type": "fact",
         "text": "Senny Mayulu is of DR Congolese descent.",
-        "quote": "Born in France, Mayulu is of DR Congolese descent."
+        "quote": "Born in France, Mayulu is of DR Congolese descent.",
+        "rejected": true,
+        "reason": "spot check (task 830): family origin is private life"
       },
       {
         "type": "fact",
@@ -148,11 +145,14 @@
       {
         "type": "event",
         "text": "Mayulu received his first call-up to the senior France national team.",
-        "quote": "On 11 November 2026, Mayulu received his first call-up to the senior France national team"
+        "quote": "On 11 November 2026, Mayulu received his first call-up to the senior France national team",
+        "fixed_from": "Mayulu received his first call-up to the senior France national team.",
+        "fix_reason": "spot check (task 830): a call-up, not a debut"
       }
     ],
     "drafted_by": "qwen3.6-35b-a3b on agent007",
-    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check",
+    "approved_by": "Opus spot check, task 830"
   },
   "team": "Paris Saint-Germain",
   "squad_number": 24

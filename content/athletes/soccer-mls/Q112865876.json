@@ -2,7 +2,7 @@
   "id": "Q112865876",
   "name": "Dor Turgeman",
   "sport": "soccer",
-  "reviewed": false,
+  "reviewed": true,
   "description": "Israeli footballer",
   "birth_date": "2003-10-24",
   "birth_place": "Ashdod",
@@ -139,7 +139,7 @@
     {
       "date": "2021-11-01",
       "kind": "milestone",
-      "text": "Turgeman scored his first senior career goal while on loan at Beitar Tel Aviv Bat Yam.",
+      "text": "Turgeman scored his first senior career goal in a 4–2 defeat against Maccabi Ahi Nazareth.",
       "source_url": "https://en.wikipedia.org/wiki/Dor_Turgeman"
     },
     {
@@ -155,7 +155,7 @@
       "source_url": "https://en.wikipedia.org/wiki/Dor_Turgeman"
     },
     {
-      "date": "2023-06",
+      "date": "2023",
       "kind": "milestone",
       "text": "Turgeman scored a goal in extra time against Brazil during the 2023 FIFA U-20 World Cup.",
       "source_url": "https://en.wikipedia.org/wiki/Dor_Turgeman"
@@ -171,7 +171,7 @@
     "https://commons.wikimedia.org/wiki/File:Dor_Turgeman_New_England_v_Orlando_19_September_2026-131.jpg"
   ],
   "review": {
-    "status": "checked",
+    "status": "approved",
     "flags": [
       "fewer_than_3_facts",
       "record_claim",
@@ -207,8 +207,10 @@
       },
       {
         "type": "event",
-        "text": "Turgeman scored his first senior career goal while on loan at Beitar Tel Aviv Bat Yam.",
-        "quote": "He scored his first senior career goal On 1 November 2021, in the 4–2 defeat against to Maccabi Ahi Nazareth."
+        "text": "Turgeman scored his first senior career goal in a 4–2 defeat against Maccabi Ahi Nazareth.",
+        "quote": "He scored his first senior career goal On 1 November 2021, in the 4–2 defeat against to Maccabi Ahi Nazareth.",
+        "fixed_from": "Turgeman scored his first senior career goal while on loan at Beitar Tel Aviv Bat Yam.",
+        "fix_reason": "spot check (task 830): quote names no club; in November 2021 the teams list has both Maccabi and Beitar Tel Aviv"
       },
       {
         "type": "event",
@@ -223,11 +225,14 @@
       {
         "type": "event",
         "text": "Turgeman scored a goal in extra time against Brazil during the 2023 FIFA U-20 World Cup.",
-        "quote": "During the 2023 FIFA U-20 World Cup, Turgeman scored a goal from a solo run in extra time which sealed a 3–2 win over Brazil"
+        "quote": "During the 2023 FIFA U-20 World Cup, Turgeman scored a goal from a solo run in extra time which sealed a 3–2 win over Brazil",
+        "fixed_from": "Turgeman scored a goal in extra time against Brazil during the 2023 FIFA U-20 World Cup.",
+        "fix_reason": "spot check (task 830): quote gives the 2023 U-20 World Cup, no month"
       }
     ],
     "drafted_by": "qwen3.6-35b-a3b on agenta7",
-    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check",
+    "approved_by": "Opus spot check, task 830"
   },
   "team": "New England Revolution",
   "squad_number": 99

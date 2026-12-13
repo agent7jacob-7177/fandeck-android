@@ -2,7 +2,7 @@
   "id": "Q21860037",
   "name": "Isac Lidberg",
   "sport": "soccer",
-  "reviewed": false,
+  "reviewed": true,
   "description": "association football player",
   "birth_date": "1998-09-08",
   "birth_place": "Stockholm",
@@ -79,14 +79,6 @@
   "awards": [],
   "facts": [
     {
-      "text": "He became the youngest player ever to represent Hammarby in Allsvenskan at the age of 16.",
-      "source_url": "https://en.wikipedia.org/wiki/Isac_Lidberg"
-    },
-    {
-      "text": "Lidberg scored 19 goals in 25 appearances during his first season at Gefle IF.",
-      "source_url": "https://en.wikipedia.org/wiki/Isac_Lidberg"
-    },
-    {
       "text": "He made his debut for the Sweden national team on 19 November 2024.",
       "source_url": "https://en.wikipedia.org/wiki/Isac_Lidberg"
     }
@@ -128,7 +120,7 @@
     "https://commons.wikimedia.org/wiki/File:Isac_Lidberg_-_Go_Ahead_Eagles_-_FC_Volendam_-_52914784076_(2023).jpg"
   ],
   "review": {
-    "status": "checked",
+    "status": "approved",
     "flags": [
       "no_club_stats",
       "record_claim",
@@ -147,12 +139,16 @@
       {
         "type": "fact",
         "text": "He became the youngest player ever to represent Hammarby in Allsvenskan at the age of 16.",
-        "quote": "The 16-year-old Lidberg became the youngest player ever to represent Hammarby in Allsvenskan."
+        "quote": "The 16-year-old Lidberg became the youngest player ever to represent Hammarby in Allsvenskan.",
+        "rejected": true,
+        "reason": "spot check (task 830): record with no date in the quote"
       },
       {
         "type": "fact",
         "text": "Lidberg scored 19 goals in 25 appearances during his first season at Gefle IF.",
-        "quote": "making 25 appearances in which he scored 19 goals in his first season at the club."
+        "quote": "making 25 appearances in which he scored 19 goals in his first season at the club.",
+        "rejected": true,
+        "reason": "spot check (task 830): season tally with no date; quote says 'the club', teams list has no dates"
       },
       {
         "type": "fact",
@@ -187,7 +183,8 @@
       }
     ],
     "drafted_by": "qwen3.6-35b-a3b on agent07",
-    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check",
+    "approved_by": "Opus spot check, task 830"
   },
   "team": "Borussia Mönchengladbach",
   "squad_number": 3

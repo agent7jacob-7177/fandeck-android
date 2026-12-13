@@ -2,7 +2,7 @@
   "id": "Q20662083",
   "name": "Andreas Helmersen",
   "sport": "soccer",
-  "reviewed": false,
+  "reviewed": true,
   "description": "Norwegian association football player",
   "birth_date": "1998-03-15",
   "birth_place": "Trondheim",
@@ -73,7 +73,7 @@
     "https://en.wikipedia.org/wiki/Andreas_Helmersen"
   ],
   "review": {
-    "status": "checked",
+    "status": "approved",
     "flags": [
       "no_photo",
       "no_club_stats",
@@ -134,7 +134,8 @@
       }
     ],
     "drafted_by": "qwen3.6-35b-a3b on agent007",
-    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check",
+    "approved_by": "Opus spot check, task 830"
   },
   "team": "Bodø/Glimt",
   "squad_number": 9

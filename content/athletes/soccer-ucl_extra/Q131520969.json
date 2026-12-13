@@ -2,7 +2,7 @@
   "id": "Q131520969",
   "name": "Oskar Pietuszewski",
   "sport": "soccer",
-  "reviewed": false,
+  "reviewed": true,
   "description": "Polish professional footballer",
   "birth_date": "2008-05-20",
   "birth_place": "Białystok",
@@ -80,7 +80,7 @@
     "https://commons.wikimedia.org/wiki/File:OskarPietuszewskiJagiellonia.png"
   ],
   "review": {
-    "status": "checked",
+    "status": "approved",
     "flags": [
       "no_club_stats",
       "fewer_than_3_facts",
@@ -146,7 +146,8 @@
       }
     ],
     "drafted_by": "qwen3.6-35b-a3b on agent007",
-    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check",
+    "approved_by": "Opus spot check, task 830"
   },
   "team": "Porto",
   "squad_number": 77

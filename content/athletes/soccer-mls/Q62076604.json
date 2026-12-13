@@ -2,7 +2,7 @@
   "id": "Q62076604",
   "name": "Ben Lundt",
   "sport": "soccer",
-  "reviewed": false,
+  "reviewed": true,
   "description": "German footballer",
   "birth_date": "1995-09-24",
   "birth_place": "Berlin",
@@ -94,7 +94,7 @@
     "https://en.wikipedia.org/wiki/Ben_Lundt"
   ],
   "review": {
-    "status": "checked",
+    "status": "approved",
     "flags": [
       "no_photo",
       "no_club_stats",
@@ -154,7 +154,8 @@
       }
     ],
     "drafted_by": "qwen3.6-35b-a3b on agent07",
-    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check",
+    "approved_by": "Opus spot check, task 830"
   },
   "team": "St. Louis City SC",
   "squad_number": 39

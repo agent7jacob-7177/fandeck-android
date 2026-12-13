@@ -2,7 +2,7 @@
   "id": "Q89448881",
   "name": "Sota Kawasaki",
   "sport": "soccer",
-  "reviewed": false,
+  "reviewed": true,
   "description": "Japanese association football player",
   "birth_date": "2001-07-30",
   "birth_place": "Kofu",
@@ -22,7 +22,7 @@
   "awards": [],
   "facts": [
     {
-      "text": "Kawasaki won the AFC U-23 Asian Cup with Japan U23 in 2024.",
+      "text": "Kawasaki won the AFC U-23 Asian Cup in 2024.",
       "source_url": "https://en.wikipedia.org/wiki/S%C5%8Dta_Kawasaki"
     }
   ],
@@ -62,7 +62,7 @@
     "https://en.wikipedia.org/wiki/S%C5%8Dta_Kawasaki"
   ],
   "review": {
-    "status": "checked",
+    "status": "approved",
     "flags": [
       "no_photo",
       "no_teams",
@@ -88,8 +88,10 @@
       },
       {
         "type": "fact",
-        "text": "Kawasaki won the AFC U-23 Asian Cup with Japan U23 in 2024.",
-        "quote": "AFC U-23 Asian Cup: 2024"
+        "text": "Kawasaki won the AFC U-23 Asian Cup in 2024.",
+        "quote": "AFC U-23 Asian Cup: 2024",
+        "fixed_from": "Kawasaki won the AFC U-23 Asian Cup with Japan U23 in 2024.",
+        "fix_reason": "spot check (task 830): quote does not name Japan U23"
       },
       {
         "type": "event",
@@ -113,7 +115,8 @@
       }
     ],
     "drafted_by": "qwen3.6-35b-a3b on agent07",
-    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check",
+    "approved_by": "Opus spot check, task 830"
   },
   "team": "Mainz 05",
   "squad_number": 24

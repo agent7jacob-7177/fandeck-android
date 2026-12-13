@@ -2,7 +2,7 @@
   "id": "Q43666",
   "name": "Thomas Müller",
   "sport": "soccer",
-  "reviewed": false,
+  "reviewed": true,
   "description": "German association football player (born 1989)",
   "birth_date": "1989-09-13",
   "birth_place": "Weilheim in Oberbayern",
@@ -137,19 +137,7 @@
   ],
   "facts": [
     {
-      "text": "Thomas Müller is the all-time record appearance holder for Bayern Munich with 756 matches.",
-      "source_url": "https://en.wikipedia.org/wiki/Thomas_M%C3%BCller"
-    },
-    {
-      "text": "Müller holds the record for the most assists in a single Bundesliga season with 21.",
-      "source_url": "https://en.wikipedia.org/wiki/Thomas_M%C3%BCller"
-    },
-    {
-      "text": "He is the all-time German top goalscorer and assist provider in the UEFA Champions League.",
-      "source_url": "https://en.wikipedia.org/wiki/Thomas_M%C3%BCller"
-    },
-    {
-      "text": "He is one of only three players to reach 100 Bundesliga goals and 100 Bundesliga assists.",
+      "text": "In the 2019–20 season, Müller broke the Bundesliga record for assists in a season, with 21.",
       "source_url": "https://en.wikipedia.org/wiki/Thomas_M%C3%BCller"
     }
   ],
@@ -157,13 +145,13 @@
     {
       "date": "2000",
       "kind": "other",
-      "text": "Müller joined Bayern Munich's youth system at age 10.",
+      "text": "Müller joined Bayern Munich at the age of 10.",
       "source_url": "https://en.wikipedia.org/wiki/Thomas_M%C3%BCller"
     },
     {
       "date": "2008-08-15",
       "kind": "debut",
-      "text": "Müller made his full first-team debut for Bayern Munich in the Bundesliga.",
+      "text": "Müller made his full debut as a substitute for Miroslav Klose for the last ten minutes of a Bundesliga match against Hamburger SV.",
       "source_url": "https://en.wikipedia.org/wiki/Thomas_M%C3%BCller"
     }
   ],
@@ -181,7 +169,7 @@
     "https://commons.wikimedia.org/wiki/File:Thomas_M%C3%BCller_2022_(cropped).jpg"
   ],
   "review": {
-    "status": "checked",
+    "status": "approved",
     "flags": [
       "record_claim",
       "no_national_spell"
@@ -190,17 +178,23 @@
       {
         "type": "fact",
         "text": "Thomas Müller is the all-time record appearance holder for Bayern Munich with 756 matches.",
-        "quote": "With 756 matches played across seventeen seasons, Müller is Bayern's all-time record appearance holder"
+        "quote": "With 756 matches played across seventeen seasons, Müller is Bayern's all-time record appearance holder",
+        "rejected": true,
+        "reason": "spot check (task 830): present-tense all-time appearance record, no date"
       },
       {
         "type": "fact",
-        "text": "Müller holds the record for the most assists in a single Bundesliga season with 21.",
-        "quote": "In the 2019–20, he broke the Bundesliga record for assists in a season with 21"
+        "text": "In the 2019–20 season, Müller broke the Bundesliga record for assists in a season, with 21.",
+        "quote": "In the 2019–20, he broke the Bundesliga record for assists in a season with 21",
+        "fixed_from": "Müller holds the record for the most assists in a single Bundesliga season with 21.",
+        "fix_reason": "spot check (task 830): \"holds the record\" turned into the dated event"
       },
       {
         "type": "fact",
         "text": "He is the all-time German top goalscorer and assist provider in the UEFA Champions League.",
-        "quote": "He is both the all-time German top goalscorer and assist provider in the UEFA Champions League."
+        "quote": "He is both the all-time German top goalscorer and assist provider in the UEFA Champions League.",
+        "rejected": true,
+        "reason": "spot check (task 830): present-tense all-time ranking, no date"
       },
       {
         "type": "fact",
@@ -212,17 +206,23 @@
       {
         "type": "fact",
         "text": "He is one of only three players to reach 100 Bundesliga goals and 100 Bundesliga assists.",
-        "quote": "He is one of only three players in league history to reach the landmark of 100 Bundesliga goals and 100 Bundesliga assists each"
+        "quote": "He is one of only three players in league history to reach the landmark of 100 Bundesliga goals and 100 Bundesliga assists each",
+        "rejected": true,
+        "reason": "spot check (task 830): present-tense \"one of only three players\", no date"
       },
       {
         "type": "event",
-        "text": "Müller joined Bayern Munich's youth system at age 10.",
-        "quote": "at the age of 10 he made the 50-kilometre (31 mi) journey to join local Bundesliga side Bayern Munich in 2000."
+        "text": "Müller joined Bayern Munich at the age of 10.",
+        "quote": "at the age of 10 he made the 50-kilometre (31 mi) journey to join local Bundesliga side Bayern Munich in 2000.",
+        "fixed_from": "Müller joined Bayern Munich's youth system at age 10.",
+        "fix_reason": "spot check (task 830): quote does not say \"youth system\""
       },
       {
         "type": "event",
-        "text": "Müller made his full first-team debut for Bayern Munich in the Bundesliga.",
-        "quote": "made his full debut on 15 August 2008, when he came on as a substitute for Miroslav Klose for the last ten minutes of a Bundesliga match against Hamburger SV."
+        "text": "Müller made his full debut as a substitute for Miroslav Klose for the last ten minutes of a Bundesliga match against Hamburger SV.",
+        "quote": "made his full debut on 15 August 2008, when he came on as a substitute for Miroslav Klose for the last ten minutes of a Bundesliga match against Hamburger SV.",
+        "fixed_from": "Müller made his full first-team debut for Bayern Munich in the Bundesliga.",
+        "fix_reason": "spot check (task 830): quote does not name the club; in August 2008 the teams list has Bayern and Bayern II"
       },
       {
         "type": "event",
@@ -244,7 +244,8 @@
       }
     ],
     "drafted_by": "qwen3.6-35b-a3b on agent07",
-    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check",
+    "approved_by": "Opus spot check, task 830"
   },
   "team": "Vancouver Whitecaps FC",
   "squad_number": 13

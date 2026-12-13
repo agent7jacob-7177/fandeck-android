@@ -2,7 +2,7 @@
   "id": "Q20015573",
   "name": "Lucas Hoyos",
   "sport": "soccer",
-  "reviewed": false,
+  "reviewed": true,
   "description": "Argentinian association football player",
   "birth_date": "1990-04-27",
   "birth_place": "Guaymallén",
@@ -45,7 +45,7 @@
   "awards": [],
   "facts": [
     {
-      "text": "Hoyos made seventy-one appearances for Gimnasia y Esgrima over two seasons.",
+      "text": "Hoyos made seventy-one appearances for Gimnasia over two seasons.",
       "source_url": "https://en.wikipedia.org/wiki/Lucas_Hoyos"
     },
     {
@@ -58,12 +58,6 @@
       "date": "2014-11-20",
       "kind": "debut",
       "text": "Hoyos made his Newell's Old Boys debut in a defeat to Defensa y Justicia.",
-      "source_url": "https://en.wikipedia.org/wiki/Lucas_Hoyos"
-    },
-    {
-      "date": "2017-08-21",
-      "kind": "debut",
-      "text": "Hoyos made his second debut for Instituto in the Copa Argentina against River Plate.",
       "source_url": "https://en.wikipedia.org/wiki/Lucas_Hoyos"
     },
     {
@@ -88,7 +82,7 @@
     "https://commons.wikimedia.org/wiki/File:Conferencia_de_Lucas_Hoyos.jpg"
   ],
   "review": {
-    "status": "checked",
+    "status": "approved",
     "flags": [
       "no_club_stats",
       "fewer_than_3_facts",
@@ -104,8 +98,10 @@
       },
       {
         "type": "fact",
-        "text": "Hoyos made seventy-one appearances for Gimnasia y Esgrima over two seasons.",
-        "quote": "He made seventy-one appearances across two seasons for Gimnasia"
+        "text": "Hoyos made seventy-one appearances for Gimnasia over two seasons.",
+        "quote": "He made seventy-one appearances across two seasons for Gimnasia",
+        "fixed_from": "Hoyos made seventy-one appearances for Gimnasia y Esgrima over two seasons.",
+        "fix_reason": "spot check (task 830): quote says \"Gimnasia\""
       },
       {
         "type": "fact",
@@ -127,7 +123,9 @@
       {
         "type": "event",
         "text": "Hoyos made his second debut for Instituto in the Copa Argentina against River Plate.",
-        "quote": "His second debut for the club came on 21 August 2017 in the Copa Argentina against River Plate."
+        "quote": "His second debut for the club came on 21 August 2017 in the Copa Argentina against River Plate.",
+        "rejected": true,
+        "reason": "spot check (task 830): quote says \"the club\"; Instituto is not in the quote or the teams list"
       },
       {
         "type": "event",
@@ -141,7 +139,8 @@
       }
     ],
     "drafted_by": "qwen3.6-35b-a3b on agenta7",
-    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check",
+    "approved_by": "Opus spot check, task 830"
   },
   "team": "Atlanta United FC",
   "squad_number": 1

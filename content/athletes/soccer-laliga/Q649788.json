@@ -2,7 +2,7 @@
   "id": "Q649788",
   "name": "Juanmi Jiménez",
   "sport": "soccer",
-  "reviewed": false,
+  "reviewed": true,
   "description": "Spanish footballer",
   "birth_date": "1993-05-20",
   "birth_place": "Coín",
@@ -163,7 +163,7 @@
     "https://commons.wikimedia.org/wiki/File:Real_Sociedad_-_Red_Bull_Salzburgo_121_(38496627030)_(cropped).jpg"
   ],
   "review": {
-    "status": "checked",
+    "status": "approved",
     "flags": [
       "fewer_than_3_facts",
       "no_national_spell",
@@ -224,7 +224,8 @@
         "quote": "On 8 September 2022, Juanmi suffered a left-ankle ligament break in a Europa League group game at HJK."
       }
     ],
-    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check",
+    "approved_by": "Opus spot check, task 830"
   },
   "team": "Getafe",
   "squad_number": 7

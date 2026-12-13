@@ -2,7 +2,7 @@
   "id": "Q21264946",
   "name": "Mathias Jensen",
   "sport": "soccer",
-  "reviewed": false,
+  "reviewed": true,
   "description": "Danish association football player (born 1996)",
   "birth_date": "1996-01-01",
   "birth_place": "Jerslev",
@@ -104,7 +104,7 @@
       "source_url": "https://en.wikipedia.org/wiki/Mathias_Jensen"
     },
     {
-      "text": "Jensen became Brentford's most-capped international player with 23 caps for Denmark.",
+      "text": "On 23 March 2023, winning his 23rd cap for Denmark, Jensen became Brentford's most-capped international player.",
       "source_url": "https://en.wikipedia.org/wiki/Mathias_Jensen"
     },
     {
@@ -123,7 +123,7 @@
     "https://commons.wikimedia.org/wiki/File:Mathias_Jensen_XXIII_Memorial_Quinocho_(RC_Celta_vs_Mainz_05)_(cropped).jpg"
   ],
   "review": {
-    "status": "checked",
+    "status": "approved",
     "flags": [
       "record_claim",
       "no_national_spell"
@@ -143,8 +143,10 @@
       },
       {
         "type": "fact",
-        "text": "Jensen became Brentford's most-capped international player with 23 caps for Denmark.",
-        "quote": "In the process of winning his 23rd cap for Denmark in a Euro 2024 qualifier versus Finland on 23 March 2023, Jensen became Brentford's most-capped international player."
+        "text": "On 23 March 2023, winning his 23rd cap for Denmark, Jensen became Brentford's most-capped international player.",
+        "quote": "In the process of winning his 23rd cap for Denmark in a Euro 2024 qualifier versus Finland on 23 March 2023, Jensen became Brentford's most-capped international player.",
+        "fixed_from": "Jensen became Brentford's most-capped international player with 23 caps for Denmark.",
+        "fix_reason": "spot check (task 830): dated from the quote"
       },
       {
         "type": "fact",
@@ -182,7 +184,8 @@
         "rejected": true
       }
     ],
-    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check",
+    "approved_by": "Opus spot check, task 830"
   },
   "team": "Brentford",
   "squad_number": 8

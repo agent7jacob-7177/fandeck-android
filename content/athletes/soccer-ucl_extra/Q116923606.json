@@ -2,7 +2,7 @@
   "id": "Q116923606",
   "name": "Samu Aghehowa",
   "sport": "soccer",
-  "reviewed": false,
+  "reviewed": true,
   "description": "Spanish association football player",
   "birth_date": "2004-05-05",
   "birth_place": "Melilla",
@@ -140,14 +140,6 @@
     {
       "text": "He won a gold medal with the Spain under-23 team at the 2024 Summer Olympics.",
       "source_url": "https://en.wikipedia.org/wiki/Samu_Aghehowa"
-    },
-    {
-      "text": "Aghehowa sustained an ACL injury in his right knee on 9 February 2026.",
-      "source_url": "https://en.wikipedia.org/wiki/Samu_Aghehowa"
-    },
-    {
-      "text": "He scored 25 goals during his most prolific campaign for Porto, including 19 in the league.",
-      "source_url": "https://en.wikipedia.org/wiki/Samu_Aghehowa"
     }
   ],
   "events": [
@@ -180,7 +172,7 @@
     "https://commons.wikimedia.org/wiki/File:Uzbekistan_vs._Spain,_2024_Summer_Olympic_men%27s_association_football,_2024-07-24_(471)_-_Samu.jpg"
   ],
   "review": {
-    "status": "checked",
+    "status": "approved",
     "flags": [
       "record_claim",
       "no_national_spell"
@@ -205,12 +197,16 @@
       {
         "type": "fact",
         "text": "Aghehowa sustained an ACL injury in his right knee on 9 February 2026.",
-        "quote": "On 9 February 2026, he sustained an ACL injury in his right knee during a match against Sporting CP"
+        "quote": "On 9 February 2026, he sustained an ACL injury in his right knee during a match against Sporting CP",
+        "rejected": true,
+        "reason": "spot check (task 830): repeats the 9 February 2026 injury event"
       },
       {
         "type": "fact",
         "text": "He scored 25 goals during his most prolific campaign for Porto, including 19 in the league.",
-        "quote": "His performances throughout the season led to Aghehowa achieving his most prolific campaign, scoring 25 goals, including 19 in the league"
+        "quote": "His performances throughout the season led to Aghehowa achieving his most prolific campaign, scoring 25 goals, including 19 in the league",
+        "rejected": true,
+        "reason": "spot check (task 830): season tally with no season or club in the quote"
       },
       {
         "type": "event",
@@ -242,7 +238,8 @@
       }
     ],
     "drafted_by": "qwen3.6-35b-a3b on agent007",
-    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check",
+    "approved_by": "Opus spot check, task 830"
   },
   "team": "Porto",
   "squad_number": 9

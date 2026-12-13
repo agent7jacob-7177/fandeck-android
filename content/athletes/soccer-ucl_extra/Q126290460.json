@@ -2,7 +2,7 @@
   "id": "Q126290460",
   "name": "Alessandro Di Nunzio",
   "sport": "soccer",
-  "reviewed": false,
+  "reviewed": true,
   "description": "Italian footballer",
   "birth_date": "2007-04-21",
   "birth_place": "Rome",
@@ -53,7 +53,7 @@
     "https://en.wikipedia.org/wiki/Alessandro_Di_Nunzio"
   ],
   "review": {
-    "status": "checked",
+    "status": "approved",
     "flags": [
       "no_photo",
       "no_teams",
@@ -123,7 +123,8 @@
       }
     ],
     "drafted_by": "qwen3.6-35b-a3b on agent007",
-    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check",
+    "approved_by": "Opus spot check, task 830"
   },
   "team": "Roma",
   "squad_number": 63

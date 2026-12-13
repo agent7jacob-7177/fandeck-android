@@ -2,7 +2,7 @@
   "id": "Q59913688",
   "name": "Mark Travers",
   "sport": "soccer",
-  "reviewed": false,
+  "reviewed": true,
   "description": "Irish association football player (born 1999)",
   "birth_date": "1999-05-18",
   "birth_place": "West Yorkshire",
@@ -63,7 +63,7 @@
     {
       "date": "2019-05-04",
       "kind": "debut",
-      "text": "Travers made his Premier League debut for Bournemouth in a 1–0 win over Tottenham Hotspur.",
+      "text": "Travers made his debut for Bournemouth in a 1–0 win over Tottenham Hotspur.",
       "source_url": "https://en.wikipedia.org/wiki/Mark_Travers"
     },
     {
@@ -88,7 +88,7 @@
     "https://commons.wikimedia.org/wiki/File:Mark_Travers_2019.jpg"
   ],
   "review": {
-    "status": "checked",
+    "status": "approved",
     "flags": [
       "no_club_stats",
       "record_claim",
@@ -130,8 +130,10 @@
       },
       {
         "type": "event",
-        "text": "Travers made his Premier League debut for Bournemouth in a 1–0 win over Tottenham Hotspur.",
-        "quote": "He made his debut for Bournemouth on 4 May 2019 in a 1–0 win over Tottenham Hotspur."
+        "text": "Travers made his debut for Bournemouth in a 1–0 win over Tottenham Hotspur.",
+        "quote": "He made his debut for Bournemouth on 4 May 2019 in a 1–0 win over Tottenham Hotspur.",
+        "fixed_from": "Travers made his Premier League debut for Bournemouth in a 1–0 win over Tottenham Hotspur.",
+        "fix_reason": "spot check (task 830): quote does not say Premier League"
       },
       {
         "type": "event",
@@ -150,7 +152,8 @@
         "quote": "He made his Everton debut on 27 August 2025 during the 2–0 win against Mansfield Town in the EFL Cup second round."
       }
     ],
-    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check",
+    "approved_by": "Opus spot check, task 830"
   },
   "team": "Everton",
   "squad_number": 12

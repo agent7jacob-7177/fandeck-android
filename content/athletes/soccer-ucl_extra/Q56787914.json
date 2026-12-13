@@ -2,7 +2,7 @@
   "id": "Q56787914",
   "name": "Sem Steijn",
   "sport": "soccer",
-  "reviewed": false,
+  "reviewed": true,
   "description": "Dutch association football player",
   "birth_date": "2001-11-17",
   "birth_place": "The Hague",
@@ -74,7 +74,7 @@
     "https://commons.wikimedia.org/wiki/File:Sem_steijn-1672745571.jpg"
   ],
   "review": {
-    "status": "checked",
+    "status": "approved",
     "flags": [
       "no_club_stats",
       "fewer_than_3_facts",
@@ -135,7 +135,8 @@
       }
     ],
     "drafted_by": "qwen3.6-35b-a3b on agent007",
-    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check",
+    "approved_by": "Opus spot check, task 830"
   },
   "team": "Feyenoord",
   "squad_number": 14

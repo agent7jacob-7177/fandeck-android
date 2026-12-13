@@ -2,7 +2,7 @@
   "id": "Q10552708",
   "name": "Kevin Wimmer",
   "sport": "soccer",
-  "reviewed": false,
+  "reviewed": true,
   "description": "Austrian footballer",
   "birth_date": "1992-11-15",
   "birth_place": "Wels",
@@ -194,7 +194,7 @@
     "https://commons.wikimedia.org/wiki/File:Kevin_Wimmer_(LASK_Linz)_-_Austria_U-21_(01).jpg"
   ],
   "review": {
-    "status": "checked",
+    "status": "approved",
     "flags": [
       "no_national_spell"
     ],
@@ -258,7 +258,8 @@
       }
     ],
     "drafted_by": "qwen3.6-35b-a3b on agent007",
-    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check",
+    "approved_by": "Opus spot check, task 830"
   },
   "team": "Slovan Bratislava",
   "squad_number": 6

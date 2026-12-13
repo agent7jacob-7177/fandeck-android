@@ -2,7 +2,7 @@
   "id": "Q40471152",
   "name": "Joe Willock",
   "sport": "soccer",
-  "reviewed": false,
+  "reviewed": true,
   "description": "English association football player",
   "birth_date": "1999-08-20",
   "birth_place": "London Borough of Waltham Forest",
@@ -65,11 +65,7 @@
   "awards": [],
   "facts": [
     {
-      "text": "Willock joined Newcastle United on a permanent six-year contract in August 2021 for a reported fee of £25 million.",
-      "source_url": "https://en.wikipedia.org/wiki/Joe_Willock"
-    },
-    {
-      "text": "Willock became the youngest player in Premier League history to score in six consecutive league games at age 21 years and 272 days.",
+      "text": "Willock joined Newcastle United on a six-year contract on 13 August 2021, for a reported fee of £25 million.",
       "source_url": "https://en.wikipedia.org/wiki/Joe_Willock"
     },
     {
@@ -107,7 +103,7 @@
     "https://commons.wikimedia.org/wiki/File:1_joe_willock_2018.jpg"
   ],
   "review": {
-    "status": "checked",
+    "status": "approved",
     "flags": [
       "record_claim",
       "no_national_spell"
@@ -122,8 +118,10 @@
       },
       {
         "type": "fact",
-        "text": "Willock joined Newcastle United on a permanent six-year contract in August 2021 for a reported fee of £25 million.",
-        "quote": "On 13 August 2021, Newcastle confirmed the signing of Willock on a six-year contract. The fee was reported to be £25 million."
+        "text": "Willock joined Newcastle United on a six-year contract on 13 August 2021, for a reported fee of £25 million.",
+        "quote": "On 13 August 2021, Newcastle confirmed the signing of Willock on a six-year contract. The fee was reported to be £25 million.",
+        "fixed_from": "Willock joined Newcastle United on a permanent six-year contract in August 2021 for a reported fee of £25 million.",
+        "fix_reason": "spot check (task 830): quote does not say 'permanent'"
       },
       {
         "type": "fact",
@@ -134,7 +132,9 @@
       {
         "type": "fact",
         "text": "Willock became the youngest player in Premier League history to score in six consecutive league games at age 21 years and 272 days.",
-        "quote": "On 19 May, he scored in his sixth consecutive league game, becoming the youngest player in Premier League history to do so at the age of 21 years and 272 days"
+        "quote": "On 19 May, he scored in his sixth consecutive league game, becoming the youngest player in Premier League history to do so at the age of 21 years and 272 days",
+        "rejected": true,
+        "reason": "spot check (task 830): record with no year in the quote"
       },
       {
         "type": "fact",
@@ -169,7 +169,8 @@
         "quote": "On 16 March 2025, Willock came off the bench to appear in the 2025 EFL Cup final and become part of the first Newcastle United team to win a major domestic honour in 70 years."
       }
     ],
-    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check",
+    "approved_by": "Opus spot check, task 830"
   },
   "team": "Newcastle United",
   "squad_number": 28

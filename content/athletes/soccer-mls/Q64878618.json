@@ -2,7 +2,7 @@
   "id": "Q64878618",
   "name": "Pablo Sisniega",
   "sport": "soccer",
-  "reviewed": false,
+  "reviewed": true,
   "description": "Mexican footballer",
   "birth_date": "1995-07-07",
   "birth_place": "Mexico City",
@@ -131,12 +131,7 @@
     }
   ],
   "awards": [],
-  "facts": [
-    {
-      "text": "Sisniega was traded to Charlotte FC on 12 December 2021.",
-      "source_url": "https://en.wikipedia.org/wiki/Pablo_Sisniega"
-    }
-  ],
+  "facts": [],
   "events": [
     {
       "date": "2019-06-11",
@@ -160,7 +155,7 @@
     "https://commons.wikimedia.org/wiki/File:Pablo_Sisniega_Red_Bulls_v_San_Diego_10_October_2026-005.jpg"
   ],
   "review": {
-    "status": "checked",
+    "status": "approved",
     "flags": [
       "fewer_than_3_facts",
       "no_national_spell"
@@ -189,7 +184,9 @@
       {
         "type": "fact",
         "text": "Sisniega was traded to Charlotte FC on 12 December 2021.",
-        "quote": "On 12 December 2021, Sisniega was traded to Charlotte FC"
+        "quote": "On 12 December 2021, Sisniega was traded to Charlotte FC",
+        "rejected": true,
+        "reason": "spot check (task 830): repeats event E1 (same trade)"
       },
       {
         "type": "event",
@@ -224,7 +221,8 @@
       }
     ],
     "drafted_by": "qwen3.6-35b-a3b on agent07",
-    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check",
+    "approved_by": "Opus spot check, task 830"
   },
   "team": "San Diego FC",
   "squad_number": 13

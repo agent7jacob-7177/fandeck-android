@@ -2,7 +2,7 @@
   "id": "Q21191141",
   "name": "Tim Boss",
   "sport": "soccer",
-  "reviewed": false,
+  "reviewed": true,
   "description": "German association football player",
   "birth_date": "1993-06-28",
   "birth_place": "Cologne",
@@ -62,7 +62,7 @@
       "source_url": "https://en.wikipedia.org/wiki/Tim_Boss"
     },
     {
-      "text": "Tim Boss transferred to Fortuna Düsseldorf for the 2012–13 season.",
+      "text": "Boss transferred to Fortuna Düsseldorf's second team for the 2012–13 season.",
       "source_url": "https://en.wikipedia.org/wiki/Tim_Boss"
     },
     {
@@ -71,12 +71,6 @@
     }
   ],
   "events": [
-    {
-      "date": "2018-06-18",
-      "kind": "other",
-      "text": "Tim Boss signed with Dynamo Dresden.",
-      "source_url": "https://en.wikipedia.org/wiki/Tim_Boss"
-    },
     {
       "date": "2020",
       "kind": "other",
@@ -99,7 +93,7 @@
     "https://commons.wikimedia.org/wiki/File:2019-07-17_SG_Dynamo_Dresden_vs._Paris_Saint-Germain_by_Sandro_Halank%E2%80%93149.jpg"
   ],
   "review": {
-    "status": "checked",
+    "status": "approved",
     "flags": [
       "club_not_in_teams",
       "no_national_spell"
@@ -125,8 +119,10 @@
       },
       {
         "type": "fact",
-        "text": "Tim Boss transferred to Fortuna Düsseldorf for the 2012–13 season.",
-        "quote": "In the 2012–13 season he transferred to the second team Fortuna Düsseldorf"
+        "text": "Boss transferred to Fortuna Düsseldorf's second team for the 2012–13 season.",
+        "quote": "In the 2012–13 season he transferred to the second team Fortuna Düsseldorf",
+        "fixed_from": "Tim Boss transferred to Fortuna Düsseldorf for the 2012–13 season.",
+        "fix_reason": "spot check (task 830): quote says the second team"
       },
       {
         "type": "fact",
@@ -149,7 +145,9 @@
       {
         "type": "event",
         "text": "Tim Boss signed with Dynamo Dresden.",
-        "quote": "On 18 June 2018, Dynamo Dresden announced they had signed Boss"
+        "quote": "On 18 June 2018, Dynamo Dresden announced they had signed Boss",
+        "rejected": true,
+        "reason": "spot check (task 830): repeated by fact 2"
       },
       {
         "type": "event",
@@ -163,7 +161,8 @@
       }
     ],
     "drafted_by": "qwen3.6-35b-a3b on agent7",
-    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check",
+    "approved_by": "Opus spot check, task 830"
   },
   "team": "SV Elversberg",
   "squad_number": 28

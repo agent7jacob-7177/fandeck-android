@@ -2,7 +2,7 @@
   "id": "Q122705737",
   "name": "Viktor Tsukanov",
   "sport": "soccer",
-  "reviewed": false,
+  "reviewed": true,
   "description": "Ukrainian footballer",
   "birth_date": "2006-02-04",
   "birth_place": "Kropyvnytskyi",
@@ -65,7 +65,7 @@
     "https://commons.wikimedia.org/wiki/File:%D0%A6%D1%83%D0%BA%D0%B0%D0%BD%D0%BE%D0%B2.jpg"
   ],
   "review": {
-    "status": "checked",
+    "status": "approved",
     "flags": [
       "no_club_stats",
       "fewer_than_3_facts",
@@ -108,7 +108,8 @@
       }
     ],
     "drafted_by": "qwen3.6-35b-a3b on agent007",
-    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check",
+    "approved_by": "Opus spot check, task 830"
   },
   "team": "Shakhtar Donetsk",
   "squad_number": 24

@@ -2,7 +2,7 @@
   "id": "Q28839990",
   "name": "Kye Rowles",
   "sport": "soccer",
-  "reviewed": false,
+  "reviewed": true,
   "description": "Australian association football player",
   "birth_date": "1998-06-24",
   "birth_place": "Kiama",
@@ -43,12 +43,7 @@
     }
   ],
   "awards": [],
-  "facts": [
-    {
-      "text": "He is the only person to consecutively win the Mariners Medal.",
-      "source_url": "https://en.wikipedia.org/wiki/Kye_Rowles"
-    }
-  ],
+  "facts": [],
   "events": [
     {
       "date": "2016-05",
@@ -58,7 +53,7 @@
     },
     {
       "date": "2017-02-28",
-      "kind": "debut",
+      "kind": "milestone",
       "text": "Rowles made his first competitive start for Brisbane Roar in a loss to Ulsan Hyundai in the AFC Champions League.",
       "source_url": "https://en.wikipedia.org/wiki/Kye_Rowles"
     },
@@ -91,7 +86,7 @@
     "https://commons.wikimedia.org/wiki/File:Kye_Rowles_NYCFC_vs_DC_United_on_Aug_30_2025-016_(cropped).jpg"
   ],
   "review": {
-    "status": "checked",
+    "status": "approved",
     "flags": [
       "no_club_stats",
       "fewer_than_3_facts",
@@ -114,7 +109,9 @@
       {
         "type": "fact",
         "text": "He is the only person to consecutively win the Mariners Medal.",
-        "quote": "He is also the only person to consecutively win the Mariners Medal."
+        "quote": "He is also the only person to consecutively win the Mariners Medal.",
+        "rejected": true,
+        "reason": "spot check (task 830): present-tense \"only person\", no date"
       },
       {
         "type": "fact",
@@ -130,7 +127,9 @@
       {
         "type": "event",
         "text": "Rowles made his first competitive start for Brisbane Roar in a loss to Ulsan Hyundai in the AFC Champions League.",
-        "quote": "Rowles made his first competitive start for the Roar in a loss to Ulsan Hyundai in the AFC Champions League on 28 February 2017."
+        "quote": "Rowles made his first competitive start for the Roar in a loss to Ulsan Hyundai in the AFC Champions League on 28 February 2017.",
+        "fixed_from": "Rowles made his first competitive start for Brisbane Roar in a loss to Ulsan Hyundai in the AFC Champions League.",
+        "fix_reason": "spot check (task 830): a first start is not a debut"
       },
       {
         "type": "event",
@@ -149,7 +148,8 @@
       }
     ],
     "drafted_by": "qwen3.6-35b-a3b on agenta7",
-    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check",
+    "approved_by": "Opus spot check, task 830"
   },
   "team": "D.C. United",
   "squad_number": 15

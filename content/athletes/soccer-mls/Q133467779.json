@@ -2,7 +2,7 @@
   "id": "Q133467779",
   "name": "Seymour Reid",
   "sport": "soccer",
-  "reviewed": false,
+  "reviewed": true,
   "description": "Jamaican footballer",
   "birth_date": "2008-03-04",
   "birth_place": "Kingston",
@@ -49,7 +49,7 @@
       "source_url": "https://en.wikipedia.org/wiki/Seymour_Reid_(footballer)"
     },
     {
-      "text": "Reid was loaned to Sporting Kansas City on 2 September 2026 for the remainder of the 2027 season.",
+      "text": "Reid was loaned to Sporting Kansas City on 2 September 2026 until the end of the 2027 season.",
       "source_url": "https://en.wikipedia.org/wiki/Seymour_Reid_(footballer)"
     }
   ],
@@ -88,7 +88,7 @@
     "https://commons.wikimedia.org/wiki/File:Seymour_Reid_NYCvATL-06.12.25-177_(cropped).jpg"
   ],
   "review": {
-    "status": "checked",
+    "status": "approved",
     "flags": [
       "no_club_stats",
       "fewer_than_3_facts",
@@ -109,8 +109,10 @@
       },
       {
         "type": "fact",
-        "text": "Reid was loaned to Sporting Kansas City on 2 September 2026 for the remainder of the 2027 season.",
-        "quote": "On 2 September 2026, Reid was loaned to fellow MLS squad Sporting Kansas City until the end of the 2027 season."
+        "text": "Reid was loaned to Sporting Kansas City on 2 September 2026 until the end of the 2027 season.",
+        "quote": "On 2 September 2026, Reid was loaned to fellow MLS squad Sporting Kansas City until the end of the 2027 season.",
+        "fixed_from": "Reid was loaned to Sporting Kansas City on 2 September 2026 for the remainder of the 2027 season.",
+        "fix_reason": "spot check (task 830): quote says \"until the end of the 2027 season\""
       },
       {
         "type": "event",
@@ -134,7 +136,8 @@
       }
     ],
     "drafted_by": "qwen3.6-35b-a3b on agent07",
-    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check",
+    "approved_by": "Opus spot check, task 830"
   },
   "team": "Sporting Kansas City",
   "squad_number": 29
