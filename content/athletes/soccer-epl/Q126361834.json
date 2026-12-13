@@ -1,0 +1,163 @@
+{
+  "id": "Q126361834",
+  "name": "Giovanni Leoni",
+  "sport": "soccer",
+  "reviewed": false,
+  "description": "Italian association football player (born 2006)",
+  "birth_date": "2006-12-21",
+  "birth_place": "Rome",
+  "countries": [
+    "Italy"
+  ],
+  "positions": [
+    "defender"
+  ],
+  "height_cm": 196,
+  "intro": {
+    "text": "Giovanni Leoni is an Italian professional footballer who plays as a centre-back for Premier League club Liverpool.",
+    "source_url": "https://en.wikipedia.org/wiki/Giovanni_Leoni",
+    "licence": "CC BY-SA 4.0"
+  },
+  "teams": [
+    {
+      "team_id": "Q8428",
+      "team_name": "Calcio Padova",
+      "kind": "club",
+      "start": "2023",
+      "end": "2024",
+      "loan": false,
+      "stats": {
+        "appearances": 4,
+        "goals": 0
+      }
+    },
+    {
+      "team_id": "Q1457",
+      "team_name": "U.C. Sampdoria",
+      "kind": "club",
+      "start": "2024",
+      "end": "2024",
+      "loan": true,
+      "stats": {
+        "appearances": 12,
+        "goals": 1
+      }
+    },
+    {
+      "team_id": "Q2693",
+      "team_name": "Parma Calcio 1913",
+      "kind": "club",
+      "start": "2024",
+      "end": "2025",
+      "loan": false,
+      "stats": {
+        "appearances": 17,
+        "goals": 1
+      }
+    },
+    {
+      "team_id": "Q1130849",
+      "team_name": "Liverpool F.C.",
+      "kind": "club",
+      "start": "2025",
+      "loan": false,
+      "stats": {}
+    }
+  ],
+  "awards": [],
+  "facts": [
+    {
+      "text": "Leoni signed a contract with Sampdoria on 25 June 2024.",
+      "source_url": "https://en.wikipedia.org/wiki/Giovanni_Leoni"
+    }
+  ],
+  "events": [
+    {
+      "date": "2023-03-19",
+      "kind": "debut",
+      "text": "Leoni made his senior and professional debut with Padova as a late substitute in a 3–2 Serie C win over AlbinoLeffe.",
+      "source_url": "https://en.wikipedia.org/wiki/Giovanni_Leoni"
+    },
+    {
+      "date": "2025-02-09",
+      "kind": "milestone",
+      "text": "Leoni scored his first goal for Parma, a powerful header against Cagliari in a 2–1 loss.",
+      "source_url": "https://en.wikipedia.org/wiki/Giovanni_Leoni"
+    }
+  ],
+  "links": {
+    "wikipedia": "https://en.wikipedia.org/wiki/Giovanni_Leoni",
+    "instagram": "giovannileonii"
+  },
+  "sources": [
+    "https://www.wikidata.org/wiki/Q126361834",
+    "https://en.wikipedia.org/wiki/Giovanni_Leoni"
+  ],
+  "review": {
+    "status": "checked",
+    "flags": [
+      "no_photo",
+      "fewer_than_3_facts",
+      "no_national_spell",
+      "position_from_list"
+    ],
+    "evidence": [
+      {
+        "type": "fact",
+        "text": "Giovanni Leoni was born on 21 December 2006 in Rome, Italy.",
+        "quote": "born 21 December 2006",
+        "rejected": true
+      },
+      {
+        "type": "fact",
+        "text": "Leoni made his professional debut at age 16 years and 3 months, becoming the youngest professional footballer in Italy that season.",
+        "quote": "making him the youngest professional footballer in Italy that season",
+        "rejected": true
+      },
+      {
+        "type": "fact",
+        "text": "Leoni transferred to Liverpool for a reported fee of £26 million.",
+        "quote": "reported fee of £26 million",
+        "rejected": true
+      },
+      {
+        "type": "fact",
+        "text": "Leoni signed a contract with Sampdoria on 25 June 2024.",
+        "quote": "On 25 June 2024, he signed a three-year contract with Sampdoria"
+      },
+      {
+        "type": "event",
+        "text": "Leoni made his senior and professional debut with Padova as a late substitute in a 3–2 Serie C win over AlbinoLeffe.",
+        "quote": "He made his senior and professional debut with Padova as a late substitute in a 3–2 Serie C win over AlbinoLeffe on 19 March 2023"
+      },
+      {
+        "type": "event",
+        "text": "Leoni joined Sampdoria on loan until June 2026 with an option to buy for €1.5 million.",
+        "quote": "On 1 February 2024, he joined Sampdoria on loan until June 2026 with an option to buy for €1.5 million",
+        "rejected": true,
+        "reason": "check: transfer that repeats a team spell"
+      },
+      {
+        "type": "event",
+        "text": "Leoni moved to Parma in Serie A.",
+        "quote": "On 27 August 2024, Leoni moved to Parma in Serie A",
+        "rejected": true,
+        "reason": "check: transfer that repeats a team spell"
+      },
+      {
+        "type": "event",
+        "text": "Leoni scored his first goal for Parma, a powerful header against Cagliari in a 2–1 loss.",
+        "quote": "On 9 February 2025, he scored his first goal for Parma, a powerful header against Cagliari in a 2–1 loss"
+      },
+      {
+        "type": "event",
+        "text": "Leoni suffered an anterior cruciate ligament injury during his debut for Liverpool against Southampton, sidelining him for about a year.",
+        "quote": "During this match, he suffered an anterior cruciate ligament injury, sidelining him for \"about a year\"",
+        "rejected": true
+      }
+    ],
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
+  },
+  "team": "Liverpool",
+  "squad_number": 15
+}

@@ -1,0 +1,120 @@
+{
+  "id": "Q130279495",
+  "name": "James Wright",
+  "sport": "soccer",
+  "reviewed": false,
+  "description": "English footballer (born 2004)",
+  "birth_date": "2004-12-02",
+  "countries": [
+    "England"
+  ],
+  "positions": [
+    "goalkeeper"
+  ],
+  "intro": {
+    "text": "James Thomas Wright is an English professional footballer who plays as a goalkeeper for Premier League club Aston Villa.",
+    "source_url": "https://en.wikipedia.org/wiki/James_Wright_(footballer)",
+    "licence": "CC BY-SA 4.0"
+  },
+  "teams": [],
+  "awards": [],
+  "facts": [
+    {
+      "text": "Wright joined Aston Villa as a scholar in 2020 after leaving Manchester City.",
+      "source_url": "https://en.wikipedia.org/wiki/James_Wright_(footballer)"
+    },
+    {
+      "text": "Wright signed his first professional contract at Aston Villa in 2022.",
+      "source_url": "https://en.wikipedia.org/wiki/James_Wright_(footballer)"
+    }
+  ],
+  "events": [
+    {
+      "date": "2024-08",
+      "kind": "other",
+      "text": "Wright joined Real Unión.",
+      "source_url": "https://en.wikipedia.org/wiki/James_Wright_(footballer)"
+    },
+    {
+      "date": "2026-05-20",
+      "kind": "milestone",
+      "text": "Wright was an unused substitute as Aston Villa won the 2026 UEFA Europa League final.",
+      "source_url": "https://en.wikipedia.org/wiki/James_Wright_(footballer)"
+    }
+  ],
+  "links": {
+    "wikipedia": "https://en.wikipedia.org/wiki/James_Wright_(footballer)"
+  },
+  "sources": [
+    "https://www.wikidata.org/wiki/Q130279495",
+    "https://en.wikipedia.org/wiki/James_Wright_(footballer)"
+  ],
+  "review": {
+    "status": "checked",
+    "flags": [
+      "no_photo",
+      "no_teams",
+      "fewer_than_3_facts",
+      "club_not_in_teams",
+      "no_national_spell"
+    ],
+    "evidence": [
+      {
+        "type": "fact",
+        "text": "James Wright was born on 2 December 2004.",
+        "quote": "James Thomas Wright (born 2 December 2004)",
+        "rejected": true,
+        "reason": "check: only repeats the birth date"
+      },
+      {
+        "type": "fact",
+        "text": "Wright joined Aston Villa as a scholar in 2020 after leaving Manchester City.",
+        "quote": "he left the club to join Aston Villa as a scholar in 2020, aged sixteen."
+      },
+      {
+        "type": "fact",
+        "text": "Wright signed his first professional contract at Aston Villa in 2022.",
+        "quote": "Wright signed his first professional contract at Aston Villa in 2022."
+      },
+      {
+        "type": "fact",
+        "text": "Wright won the Birmingham Senior Cup with Aston Villa U21s in the 2023–24 season.",
+        "quote": "Birmingham Senior Cup: 2023–24",
+        "rejected": true
+      },
+      {
+        "type": "event",
+        "text": "Wright joined Aston Villa as a scholar.",
+        "quote": "he left the club to join Aston Villa as a scholar in 2020, aged sixteen.",
+        "rejected": true,
+        "reason": "check: same quote as a kept fact"
+      },
+      {
+        "type": "event",
+        "text": "Wright signed his first professional contract at Aston Villa.",
+        "quote": "Wright signed his first professional contract at Aston Villa in 2022.",
+        "rejected": true,
+        "reason": "check: same quote as a kept fact"
+      },
+      {
+        "type": "event",
+        "text": "Wright joined Real Unión.",
+        "quote": "Wright joined Aston Villa's Spanish sister club, Real Unión in August 2024."
+      },
+      {
+        "type": "event",
+        "text": "Wright made his professional debut in a 2–1 away win against CA Osasuna B.",
+        "quote": "He subsequently made his professional debut on 7 September in a 2–1 away win against CA Osasuna B in the Primera Federación Group 1.",
+        "rejected": true
+      },
+      {
+        "type": "event",
+        "text": "Wright was an unused substitute as Aston Villa won the 2026 UEFA Europa League final.",
+        "quote": "On 20 May 2026, Wright was an unused substitute as Aston Villa won the 2026 UEFA Europa League final, winning their first major trophy for 30 years."
+      }
+    ],
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
+  },
+  "team": "Aston Villa",
+  "squad_number": 42
+}

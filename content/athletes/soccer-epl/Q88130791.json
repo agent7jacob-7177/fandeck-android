@@ -1,0 +1,150 @@
+{
+  "id": "Q88130791",
+  "name": "Carlos Alcaraz",
+  "sport": "soccer",
+  "reviewed": false,
+  "description": "Argentine footballer (born 2002)",
+  "birth_date": "2002-11-30",
+  "birth_place": "La Plata",
+  "countries": [
+    "Argentina"
+  ],
+  "positions": [
+    "midfielder"
+  ],
+  "height_cm": 183,
+  "intro": {
+    "text": "Carlos Jonas \"Charly\" Alcaraz Durán is an Argentine professional footballer who plays as an attacking midfielder for Premier League club Everton.",
+    "source_url": "https://en.wikipedia.org/wiki/Charly_Alcaraz",
+    "licence": "CC BY-SA 4.0"
+  },
+  "photo": {
+    "url": "https://upload.wikimedia.org/wikipedia/commons/f/f9/Charly_Alcaraz_%28cropped%29.jpg",
+    "page_url": "https://commons.wikimedia.org/wiki/File:Charly_Alcaraz_(cropped).jpg",
+    "credit": "User:Furnarius in Wikimedia Commons",
+    "licence": "CC BY-SA 4.0",
+    "licence_url": "https://creativecommons.org/licenses/by-sa/4.0"
+  },
+  "teams": [
+    {
+      "team_id": "Q276533",
+      "team_name": "Racing Club",
+      "kind": "club",
+      "loan": false,
+      "stats": {}
+    },
+    {
+      "team_id": "Q18732",
+      "team_name": "Southampton F.C.",
+      "kind": "club",
+      "loan": false,
+      "stats": {}
+    },
+    {
+      "team_id": "Q1422",
+      "team_name": "Juventus FC",
+      "kind": "club",
+      "loan": false,
+      "stats": {}
+    }
+  ],
+  "awards": [],
+  "facts": [
+    {
+      "text": "Alcaraz joined the youth academy of Racing Club in 2017.",
+      "source_url": "https://en.wikipedia.org/wiki/Charly_Alcaraz"
+    },
+    {
+      "text": "Alcaraz signed a permanent contract with Everton on 31 May 2025.",
+      "source_url": "https://en.wikipedia.org/wiki/Charly_Alcaraz"
+    }
+  ],
+  "events": [
+    {
+      "date": "2020-01-26",
+      "kind": "debut",
+      "text": "Alcaraz made his professional debut with Racing Club in a 1–1 tie with Atlético Tucumán.",
+      "source_url": "https://en.wikipedia.org/wiki/Charly_Alcaraz"
+    },
+    {
+      "date": "2022",
+      "kind": "record",
+      "text": "Alcaraz scored the winning goal in the 2022 Trofeo de Campeones Final against Boca Juniors.",
+      "source_url": "https://en.wikipedia.org/wiki/Charly_Alcaraz"
+    }
+  ],
+  "links": {
+    "wikipedia": "https://en.wikipedia.org/wiki/Charly_Alcaraz"
+  },
+  "sources": [
+    "https://www.wikidata.org/wiki/Q88130791",
+    "https://en.wikipedia.org/wiki/Charly_Alcaraz",
+    "https://commons.wikimedia.org/wiki/File:Charly_Alcaraz_(cropped).jpg"
+  ],
+  "review": {
+    "status": "checked",
+    "flags": [
+      "no_club_stats",
+      "fewer_than_3_facts",
+      "club_not_in_teams",
+      "no_national_spell",
+      "name_differs"
+    ],
+    "evidence": [
+      {
+        "type": "fact",
+        "text": "Carlos Alcaraz was born on 30 November 2002.",
+        "quote": "Carlos Jonas \"Charly\" Alcaraz Durán (born 30 November 2002)",
+        "rejected": true,
+        "reason": "check: only repeats the birth date"
+      },
+      {
+        "type": "fact",
+        "text": "Alcaraz joined the youth academy of Racing Club in 2017.",
+        "quote": "joining the youth academy of Racing Club in 2017"
+      },
+      {
+        "type": "fact",
+        "text": "The transfer to Flamengo was the biggest transfer in the club's history.",
+        "quote": "becoming the biggest transfer in the club's history",
+        "rejected": true
+      },
+      {
+        "type": "fact",
+        "text": "Alcaraz signed a permanent contract with Everton on 31 May 2025.",
+        "quote": "On 31 May 2025, Everton announced they would be signing Alcaraz on a permanent basis."
+      },
+      {
+        "type": "event",
+        "text": "Alcaraz made his professional debut with Racing Club in a 1–1 tie with Atlético Tucumán.",
+        "quote": "Alcaraz made his professional debut with Racing Club in a 1–1 Argentine Primera División tie with Atlético Tucumán on 26 January 2020."
+      },
+      {
+        "type": "event",
+        "text": "Alcaraz made his Premier League debut for Southampton against Everton.",
+        "quote": "On 14 January, Alcaraz made his Premier League debut in a 2–1 away victory against Everton",
+        "rejected": true
+      },
+      {
+        "type": "event",
+        "text": "Alcaraz made his first appearance for Juventus against Inter Milan.",
+        "quote": "He made his first appearance for the club on 4 February 2024 in a 1–0 defeat against Inter Milan",
+        "rejected": true
+      },
+      {
+        "type": "event",
+        "text": "Alcaraz made his first league start for Everton against Crystal Palace.",
+        "quote": "On 15 February, he made his first league start for Everton against Crystal Palace in a 2–1 win.",
+        "rejected": true
+      },
+      {
+        "type": "event",
+        "text": "Alcaraz scored the winning goal in the 2022 Trofeo de Campeones Final against Boca Juniors.",
+        "quote": "He scored the winning goal of the 2022 Trofeo de Campeones Final against Boca Juniors in extra-time"
+      }
+    ],
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
+  },
+  "team": "Everton",
+  "squad_number": 24
+}

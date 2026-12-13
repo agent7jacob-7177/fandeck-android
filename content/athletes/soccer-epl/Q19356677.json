@@ -1,0 +1,155 @@
+{
+  "id": "Q19356677",
+  "name": "Darnell Furlong",
+  "sport": "soccer",
+  "reviewed": false,
+  "description": "English association football player",
+  "birth_date": "1995-10-31",
+  "birth_place": "Luton",
+  "countries": [
+    "England"
+  ],
+  "positions": [
+    "defender"
+  ],
+  "height_cm": 180,
+  "intro": {
+    "text": "Darnell Anthony Furlong is an English professional footballer who plays as a right-back for Premier League club Ipswich Town.",
+    "source_url": "https://en.wikipedia.org/wiki/Darnell_Furlong",
+    "licence": "CC BY-SA 4.0"
+  },
+  "photo": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/49/Darnellfurlongqpr2017.jpg/960px-Darnellfurlongqpr2017.jpg",
+    "page_url": "https://commons.wikimedia.org/wiki/File:Darnellfurlongqpr2017.jpg",
+    "credit": "Jrppezza",
+    "licence": "CC BY-SA 4.0",
+    "licence_url": "https://creativecommons.org/licenses/by-sa/4.0"
+  },
+  "teams": [
+    {
+      "team_id": "Q18723",
+      "team_name": "Queens Park Rangers F.C.",
+      "kind": "club",
+      "start": "2014",
+      "loan": false,
+      "stats": {}
+    },
+    {
+      "team_id": "Q48945",
+      "team_name": "Northampton Town F.C.",
+      "kind": "club",
+      "start": "2015",
+      "end": "2015",
+      "loan": true,
+      "stats": {
+        "appearances": 10,
+        "goals": 0
+      }
+    },
+    {
+      "team_id": "Q18509",
+      "team_name": "Cambridge United F.C.",
+      "kind": "club",
+      "start": "2016",
+      "loan": true,
+      "stats": {}
+    }
+  ],
+  "awards": [],
+  "facts": [
+    {
+      "text": "Furlong made his Premier League and senior debut for Queens Park Rangers on 21 February 2015.",
+      "source_url": "https://en.wikipedia.org/wiki/Darnell_Furlong"
+    },
+    {
+      "text": "Furlong signed for West Bromwich Albion on 23 July 2019.",
+      "source_url": "https://en.wikipedia.org/wiki/Darnell_Furlong"
+    },
+    {
+      "text": "Furlong joined Ipswich Town on 28 August 2025.",
+      "source_url": "https://en.wikipedia.org/wiki/Darnell_Furlong"
+    }
+  ],
+  "events": [],
+  "links": {
+    "wikipedia": "https://en.wikipedia.org/wiki/Darnell_Furlong",
+    "x": "DarnellFurlong"
+  },
+  "sources": [
+    "https://www.wikidata.org/wiki/Q19356677",
+    "https://en.wikipedia.org/wiki/Darnell_Furlong",
+    "https://commons.wikimedia.org/wiki/File:Darnellfurlongqpr2017.jpg"
+  ],
+  "review": {
+    "status": "checked",
+    "flags": [
+      "club_not_in_teams",
+      "no_national_spell"
+    ],
+    "evidence": [
+      {
+        "type": "fact",
+        "text": "Darnell Furlong is an English professional footballer born on 31 October 1995.",
+        "quote": "Darnell Anthony Furlong (born 31 October 1995) is an English professional footballer",
+        "rejected": true,
+        "reason": "check: only repeats the birth date"
+      },
+      {
+        "type": "fact",
+        "text": "Furlong made his Premier League and senior debut for Queens Park Rangers on 21 February 2015.",
+        "quote": "Furlong's Premier League and senior debut for Queens Park Rangers came on 21 February 2015"
+      },
+      {
+        "type": "fact",
+        "text": "Furlong scored his first competitive professional goal for Swindon Town on 13 August 2016.",
+        "quote": "A day later, Furlong made his debut in a 3–1 defeat against Chesterfield, in which he netted Swindon's consolation goal in the 88th minute, the first competitive professional goal of his career.",
+        "rejected": true
+      },
+      {
+        "type": "fact",
+        "text": "Furlong signed for West Bromwich Albion on 23 July 2019.",
+        "quote": "On 23 July 2019, Furlong signed for West Bromwich Albion for an undisclosed fee"
+      },
+      {
+        "type": "fact",
+        "text": "Furlong joined Ipswich Town on 28 August 2025.",
+        "quote": "On 28 August 2025, Furlong joined Ipswich Town on a three-year contract"
+      },
+      {
+        "type": "event",
+        "text": "Furlong made his Premier League and senior debut for Queens Park Rangers against Hull City.",
+        "quote": "Furlong's Premier League and senior debut for Queens Park Rangers came on 21 February 2015",
+        "rejected": true
+      },
+      {
+        "type": "event",
+        "text": "Furlong made his debut for Swindon Town and scored his first professional goal.",
+        "quote": "A day later, Furlong made his debut in a 3–1 defeat against Chesterfield, in which he netted Swindon's consolation goal in the 88th minute",
+        "rejected": true
+      },
+      {
+        "type": "event",
+        "text": "Furlong signed for West Bromwich Albion.",
+        "quote": "On 23 July 2019, Furlong signed for West Bromwich Albion for an undisclosed fee",
+        "rejected": true,
+        "reason": "check: same quote as a kept fact"
+      },
+      {
+        "type": "event",
+        "text": "Furlong scored his first Premier League goal for West Bromwich Albion against Newcastle United.",
+        "quote": "His first Premier League goal came on 12 December 2020, in a 2–1 defeat to Newcastle United.",
+        "rejected": true
+      },
+      {
+        "type": "event",
+        "text": "Furlong joined Ipswich Town.",
+        "quote": "On 28 August 2025, Furlong joined Ipswich Town on a three-year contract",
+        "rejected": true,
+        "reason": "check: same quote as a kept fact"
+      }
+    ],
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
+  },
+  "team": "Ipswich Town",
+  "squad_number": 2
+}
