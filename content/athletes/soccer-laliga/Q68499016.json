@@ -1,0 +1,139 @@
+{
+  "id": "Q68499016",
+  "name": "Raúl García",
+  "sport": "soccer",
+  "reviewed": false,
+  "description": "Spanish association football player (born 2000)",
+  "birth_date": "2000-11-03",
+  "birth_place": "Olesa de Montserrat",
+  "countries": [
+    "Spain"
+  ],
+  "positions": [
+    "forward"
+  ],
+  "height_cm": 191,
+  "intro": {
+    "text": "Raúl García de Haro is a Spanish professional footballer who plays as a striker for La Liga club Osasuna.",
+    "source_url": "https://en.wikipedia.org/wiki/Ra%C3%BAl_Garc%C3%ADa_(footballer%2C_born_2000)",
+    "licence": "CC BY-SA 4.0"
+  },
+  "teams": [
+    {
+      "team_id": "Q8723",
+      "team_name": "Real Betis Balompié",
+      "kind": "club",
+      "loan": false,
+      "stats": {}
+    },
+    {
+      "team_id": "Q2698432",
+      "team_name": "Real Betis B",
+      "kind": "club",
+      "loan": false,
+      "stats": {}
+    }
+  ],
+  "awards": [],
+  "facts": [
+    {
+      "text": "He joined Guadix CF's youth setup in 2009.",
+      "source_url": "https://en.wikipedia.org/wiki/Ra%C3%BAl_Garc%C3%ADa_(footballer,_born_2000)"
+    }
+  ],
+  "events": [
+    {
+      "date": "2018-07-12",
+      "kind": "other",
+      "text": "García joined Real Betis.",
+      "source_url": "https://en.wikipedia.org/wiki/Ra%C3%BAl_Garc%C3%ADa_(footballer,_born_2000)"
+    },
+    {
+      "date": "2023-08-10",
+      "kind": "other",
+      "text": "García signed a five-year contract with Osasuna.",
+      "source_url": "https://en.wikipedia.org/wiki/Ra%C3%BAl_Garc%C3%ADa_(footballer,_born_2000)"
+    }
+  ],
+  "links": {
+    "wikipedia": "https://en.wikipedia.org/wiki/Ra%C3%BAl_Garc%C3%ADa_(footballer,_born_2000)"
+  },
+  "sources": [
+    "https://www.wikidata.org/wiki/Q68499016",
+    "https://en.wikipedia.org/wiki/Ra%C3%BAl_Garc%C3%ADa_(footballer,_born_2000)"
+  ],
+  "review": {
+    "status": "checked",
+    "flags": [
+      "no_photo",
+      "no_club_stats",
+      "fewer_than_3_facts",
+      "position_from_list",
+      "club_not_in_teams",
+      "no_national_spell"
+    ],
+    "evidence": [
+      {
+        "type": "fact",
+        "text": "Raúl García is a Spanish professional footballer born on 3 November 2000.",
+        "quote": "Raúl García de Haro (born 3 November 2000) is a Spanish professional footballer",
+        "rejected": true,
+        "reason": "check: only repeats the birth date"
+      },
+      {
+        "type": "fact",
+        "text": "He joined Guadix CF's youth setup in 2009.",
+        "quote": "joined Guadix CF's youth setup in 2009"
+      },
+      {
+        "type": "fact",
+        "text": "García scored 15 goals for Real Betis B during the 2018–19 campaign.",
+        "quote": "scoring 15 goals",
+        "rejected": true
+      },
+      {
+        "type": "fact",
+        "text": "He ended the 2022–23 season with 19 goals, becoming the Segunda División's top national scorer.",
+        "quote": "He ended the campaign with 19 goals, being the division's top national scorer",
+        "rejected": true
+      },
+      {
+        "type": "fact",
+        "text": "Raúl García won the Copa del Rey with Real Betis in the 2021–22 season.",
+        "quote": "Copa del Rey: 2021–22",
+        "rejected": true
+      },
+      {
+        "type": "event",
+        "text": "García made his senior debut for UD Almería reserves.",
+        "quote": "made his senior debut with the reserves on 29 October 2017",
+        "rejected": true
+      },
+      {
+        "type": "event",
+        "text": "García joined Real Betis.",
+        "quote": "On 12 July 2018, García joined Real Betis"
+      },
+      {
+        "type": "event",
+        "text": "García made his first team and La Liga debut for Real Betis.",
+        "quote": "He made his first team – and La Liga – debut on 24 September of the following year",
+        "rejected": true
+      },
+      {
+        "type": "event",
+        "text": "García scored his first professional goal while on loan at Mirandés.",
+        "quote": "He scored his first professional goal on 13 August",
+        "rejected": true
+      },
+      {
+        "type": "event",
+        "text": "García signed a five-year contract with Osasuna.",
+        "quote": "On 10 August 2023, García signed a five-year contract with Osasuna"
+      }
+    ],
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
+  },
+  "team": "Osasuna",
+  "squad_number": 9
+}

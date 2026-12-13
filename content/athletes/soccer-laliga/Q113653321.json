@@ -1,0 +1,168 @@
+{
+  "id": "Q113653321",
+  "name": "Carlos Romero",
+  "sport": "soccer",
+  "reviewed": false,
+  "description": "Spanish footballer",
+  "birth_date": "2001-10-29",
+  "birth_place": "Torrent",
+  "countries": [
+    "Spain"
+  ],
+  "positions": [
+    "defender"
+  ],
+  "height_cm": 174,
+  "intro": {
+    "text": "Carlos Romero Serrano is a Spanish professional footballer who plays as a left-back for La Liga club Villarreal.",
+    "source_url": "https://en.wikipedia.org/wiki/Carlos_Romero_(footballer%2C_born_2001)",
+    "licence": "CC BY-SA 4.0"
+  },
+  "teams": [
+    {
+      "team_id": "Q48845915",
+      "team_name": "CF Torre Levante",
+      "kind": "club",
+      "start": "2018",
+      "end": "2019",
+      "loan": false,
+      "stats": {}
+    },
+    {
+      "team_id": "Q3321644",
+      "team_name": "Villarreal CF C",
+      "kind": "club",
+      "start": "2019",
+      "end": "2022",
+      "loan": false,
+      "stats": {}
+    },
+    {
+      "team_id": "Q1094113",
+      "team_name": "Villarreal CF B",
+      "kind": "club",
+      "start": "2022",
+      "end": "2024",
+      "loan": false,
+      "stats": {}
+    },
+    {
+      "team_id": "Q12297",
+      "team_name": "Villarreal CF",
+      "kind": "club",
+      "start": "2023",
+      "loan": false,
+      "stats": {}
+    },
+    {
+      "team_id": "Q8780",
+      "team_name": "RCD Espanyol de Barcelona",
+      "kind": "club",
+      "start": "2024",
+      "loan": true,
+      "stats": {}
+    }
+  ],
+  "awards": [],
+  "facts": [
+    {
+      "text": "Romero received the La Liga Team of the Season award for the 2025–26 campaign.",
+      "source_url": "https://en.wikipedia.org/wiki/Carlos_Romero_(footballer,_born_2001)"
+    }
+  ],
+  "events": [
+    {
+      "date": "2018-11-10",
+      "kind": "debut",
+      "text": "He made his first team debut for Torre Levante, coming on as a substitute and being sent off in a 1–0 loss against Atzeneta.",
+      "source_url": "https://en.wikipedia.org/wiki/Carlos_Romero_(footballer,_born_2001)"
+    },
+    {
+      "date": "2022-08-29",
+      "kind": "debut",
+      "text": "He made his professional debut for Villarreal's reserves, replacing Dani Tasende in a 3–0 loss against Granada.",
+      "source_url": "https://en.wikipedia.org/wiki/Carlos_Romero_(footballer,_born_2001)"
+    },
+    {
+      "date": "2023-09-17",
+      "kind": "debut",
+      "text": "Romero made his first team and La Liga debut, starting in a 2–1 home win over Almería.",
+      "source_url": "https://en.wikipedia.org/wiki/Carlos_Romero_(footballer,_born_2001)"
+    }
+  ],
+  "links": {
+    "wikipedia": "https://en.wikipedia.org/wiki/Carlos_Romero_(footballer,_born_2001)"
+  },
+  "sources": [
+    "https://www.wikidata.org/wiki/Q113653321",
+    "https://en.wikipedia.org/wiki/Carlos_Romero_(footballer,_born_2001)"
+  ],
+  "review": {
+    "status": "checked",
+    "flags": [
+      "no_photo",
+      "no_club_stats",
+      "fewer_than_3_facts",
+      "position_from_list",
+      "no_national_spell"
+    ],
+    "evidence": [
+      {
+        "type": "fact",
+        "text": "Carlos Romero Serrano was born on 29 October 2001.",
+        "quote": "Carlos Romero Serrano (born 29 October 2001)",
+        "rejected": true,
+        "reason": "check: only repeats the birth date"
+      },
+      {
+        "type": "fact",
+        "text": "Romero is a Spanish professional footballer who plays as a left-back.",
+        "quote": "is a Spanish professional footballer who plays as a left-back",
+        "rejected": true
+      },
+      {
+        "type": "fact",
+        "text": "He was a youth graduate of Torre Levante.",
+        "quote": "Serrano was a Torre Levante youth graduate.",
+        "rejected": true
+      },
+      {
+        "type": "fact",
+        "text": "Romero received the La Liga Team of the Season award for the 2025–26 campaign.",
+        "quote": "La Liga Team of the Season: 2025–26"
+      },
+      {
+        "type": "event",
+        "text": "He made his first team debut for Torre Levante, coming on as a substitute and being sent off in a 1–0 loss against Atzeneta.",
+        "quote": "He made his first team debut on 10 November 2018, coming on as a late substitute and being sent off in a 1–0 Tercera División home loss against Atzeneta."
+      },
+      {
+        "type": "event",
+        "text": "Romero signed for Villarreal and was initially assigned to the youth sides.",
+        "quote": "On 24 May 2019, Romero signed for Villarreal, and was initially assigned to the youth sides.",
+        "rejected": true,
+        "reason": "check: transfer that repeats a team spell"
+      },
+      {
+        "type": "event",
+        "text": "He made his professional debut for Villarreal's reserves, replacing Dani Tasende in a 3–0 loss against Granada.",
+        "quote": "He made his professional debut on 29 August 2022, replacing Dani Tasende late into a 3–0 away loss against Granada."
+      },
+      {
+        "type": "event",
+        "text": "Romero made his first team and La Liga debut, starting in a 2–1 home win over Almería.",
+        "quote": "Romero made his first team – and La Liga – debut on 17 September 2023, starting in a 2–1 home win over Almería."
+      },
+      {
+        "type": "event",
+        "text": "He was loaned to Espanyol for the season.",
+        "quote": "On 9 July 2024, Romero was loaned to fellow top tier side Espanyol for the season.",
+        "rejected": true,
+        "reason": "check: transfer that repeats a team spell"
+      }
+    ],
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
+  },
+  "team": "Villarreal",
+  "squad_number": 20
+}

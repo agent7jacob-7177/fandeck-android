@@ -1,0 +1,107 @@
+{
+  "id": "Q106860345",
+  "name": "Arouna Sangante",
+  "sport": "soccer",
+  "reviewed": false,
+  "description": "Senegalese footballer",
+  "birth_date": "2002-04-12",
+  "birth_place": "Mbao",
+  "countries": [
+    "Senegal"
+  ],
+  "positions": [
+    "defender"
+  ],
+  "height_cm": 189,
+  "intro": {
+    "text": "Arouna Sangante is a Senegalese professional footballer who plays as a centre-back for La Liga club Sevilla.",
+    "source_url": "https://en.wikipedia.org/wiki/Arouna_Sangante",
+    "licence": "CC BY-SA 4.0"
+  },
+  "teams": [],
+  "awards": [],
+  "facts": [
+    {
+      "text": "He was part of the UNFP Ligue 2 Team of the Year for the 2022–23 season.",
+      "source_url": "https://en.wikipedia.org/wiki/Arouna_Sangante"
+    }
+  ],
+  "events": [
+    {
+      "date": "2021-05-15",
+      "kind": "debut",
+      "text": "He made his Ligue 2 debut for Le Havre against Troyes.",
+      "source_url": "https://en.wikipedia.org/wiki/Arouna_Sangante"
+    },
+    {
+      "date": "2026-06-16",
+      "kind": "other",
+      "text": "Sangante signed a five-year contract with Sevilla.",
+      "source_url": "https://en.wikipedia.org/wiki/Arouna_Sangante"
+    }
+  ],
+  "links": {
+    "wikipedia": "https://en.wikipedia.org/wiki/Arouna_Sangante",
+    "instagram": "sangante.a"
+  },
+  "sources": [
+    "https://www.wikidata.org/wiki/Q106860345",
+    "https://en.wikipedia.org/wiki/Arouna_Sangante"
+  ],
+  "review": {
+    "status": "checked",
+    "flags": [
+      "no_photo",
+      "no_teams",
+      "fewer_than_3_facts",
+      "club_not_in_teams",
+      "no_national_spell"
+    ],
+    "evidence": [
+      {
+        "type": "fact",
+        "text": "Arouna Sangante is a Senegalese professional footballer born on 12 April 2002.",
+        "quote": "Arouna Sangante (born 12 April 2002) is a Senegalese professional footballer",
+        "rejected": true,
+        "reason": "check: only repeats the birth date"
+      },
+      {
+        "type": "fact",
+        "text": "Sangante plays as a centre-back.",
+        "quote": "plays as a centre-back",
+        "rejected": true,
+        "reason": "check: present-tense club or role claim"
+      },
+      {
+        "type": "fact",
+        "text": "He was part of the UNFP Ligue 2 Team of the Year for the 2022–23 season.",
+        "quote": "UNFP Ligue 2 Team of the Year: 2022–23"
+      },
+      {
+        "type": "event",
+        "text": "Sangante joined Le Havre after playing for Cosmos Saint-Denis and Red Star.",
+        "quote": "before joining Le Havre in 2017.",
+        "rejected": true
+      },
+      {
+        "type": "event",
+        "text": "He made his Ligue 2 debut for Le Havre against Troyes.",
+        "quote": "He made his Ligue 2 debut for Le Havre on the 15 May 2021, starting the game against the league champions of Troyes."
+      },
+      {
+        "type": "event",
+        "text": "Sangante signed a five-year contract with Sevilla.",
+        "quote": "On 16 June 2026, Sangante signed a five-year contract with La Liga side Sevilla."
+      },
+      {
+        "type": "event",
+        "text": "He was called up for Senegal's qualification match against Mozambique.",
+        "quote": "called up with the Senegal national team ... for the 2027 Africa Cup of Nations qualification matches against Mozambique and Ethiopia on 25 and 29 September 2026",
+        "rejected": true
+      }
+    ],
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
+  },
+  "team": "Sevilla",
+  "squad_number": 12
+}
