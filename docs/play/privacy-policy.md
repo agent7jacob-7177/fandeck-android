@@ -2,7 +2,7 @@
 
 Effective date: 2026-12-12
 
-FanDeck is a free Android app made by Jacob Benny John (agent7jacob) ("we", "us"). Contact: support@agent7jacob.com. Website: https://agent7jacob.com
+FanDeck is a free app for Android and for iPhone and iPad (App Store, bundle ID `com.code7.fandeck`), made by Jacob Benny John (agent7jacob) ("we", "us"). This policy covers both; the iPhone and iPad section below has the iOS details. Last updated 2026-12-12. Contact: support@agent7jacob.com. Website: https://agent7jacob.com
 
 ## The short version
 FanDeck has no accounts, no ads, and no analytics or crash-reporting tools. We run no server that receives your data. A few requests go from your phone to Wikimedia and GitHub to fetch sports information. Those are described below.
@@ -39,6 +39,17 @@ We do not sell data, share it for advertising, or combine it with other data, be
 
 ## Where the information comes from
 Facts come from Wikidata (CC0). Photos come from Wikimedia Commons, each with its own licence and author, shown on the card. FanDeck is not affiliated with or endorsed by any athlete, team, league or tournament.
+
+## iPhone and iPad
+The iOS version (App Store bundle ID `com.code7.fandeck`) works the same way as the Android version and handles your data the same way. Everything above applies to it, with these iOS details:
+- Same services. It sends the same requests to Wikidata, Wikipedia, Wikimedia Commons and GitHub Pages as described in the table above, and nothing to us.
+- Background work. The daily pack update and the alert check for pinned cards run when iOS lets the app refresh in the background; iOS decides when. You can turn off Background App Refresh for the app in iOS Settings.
+- Notifications. Alerts for pinned cards are local notifications created on your device. iOS asks your permission the first time you turn an alert on. The app does not register for push notifications, so no device token is created or sent anywhere.
+- Permissions. Notifications are the only permission the iOS app asks for, and only when you turn on an alert.
+- No tracking. The app does not use Apple's advertising identifier, does not link anything about you with other companies' data, and does not track you as Apple defines it, so it never shows the "Allow to track" prompt. Its privacy manifest (`PrivacyInfo.xcprivacy`, part of the app) declares that the app does not track and contacts no tracking domains; the only system interfaces it lists are on-device ones that Apple asks apps to declare (reading the app's own settings, file dates inside the app's storage, and the time since the device started, used to measure time inside the app).
+- Backups. The app keeps its data in its private storage on your device. If you use iCloud Backup or back up your device to a computer, iOS may include that data in the backup. That is handled by Apple under your Apple Account, and we cannot see it.
+- Apple. The App Store and TestFlight are run by Apple, and Apple's privacy policy applies to downloading and updating the app: https://www.apple.com/legal/privacy/. If you turn on "Share With App Developers" in your device's privacy settings, Apple may pass us crash reports and usage statistics; that is Apple's feature, controlled by you, and not code in the app.
+- Deleting data. Deleting the app from your iPhone or iPad removes everything it stored on the device.
 
 ## Children
 FanDeck is not directed to children under 13 and does not knowingly collect personal information from anyone. It has no accounts or messaging.
