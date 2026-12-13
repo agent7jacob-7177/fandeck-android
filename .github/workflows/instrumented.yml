@@ -11,7 +11,56 @@ concurrency:
   cancel-in-progress: true
 
 jobs:
+  # Task 874: path filtering happens here, not in `on:`. A workflow skipped by `paths:` never reports its
+  # checks, so a required check would wait forever; a job skipped by `if:` reports "skipped", which counts
+  # as passed. Pushes to main use the compare API; workflow_dispatch always runs.
+  changes:
+    name: changes
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: read
+      pull-requests: read
+    outputs:
+      run: ${{ steps.diff.outputs.run }}
+    steps:
+      - name: Is this more than a docs-only change?
+        id: diff
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REPO: ${{ github.repository }}
+          EVENT: ${{ github.event_name }}
+          PR: ${{ github.event.pull_request.number }}
+          BEFORE: ${{ github.event.before }}
+          AFTER: ${{ github.sha }}
+          # Files that never need the emulator: docs/, Markdown, LICENSE. Anything else runs it.
+          PATTERN: '^docs/|\.md$|^LICENSE'
+          MODE: skip-docs-only
+        run: |
+          set -euo pipefail
+          files=""
+          case "$EVENT" in
+            pull_request) files=$(gh api --paginate "repos/$REPO/pulls/$PR/files" --jq '.[].filename') ;;
+            push)
+              if [ -n "$BEFORE" ] && [ "$BEFORE" != 0000000000000000000000000000000000000000 ]; then
+                files=$(gh api "repos/$REPO/compare/$BEFORE...$AFTER" --jq '.files[].filename')
+                # the compare API lists at most 300 files: treat a bigger push as relevant
+                [ "$(printf '%s\n' "$files" | grep -c .)" -lt 300 ] || files=""
+              fi ;;
+          esac
+          if [ -z "$files" ]; then
+            run=true; why="no file list ($EVENT): run"
+          elif [ "$MODE" = only-matching ]; then
+            if printf '%s\n' "$files" | grep -Eq "$PATTERN"; then run=true; why="relevant files changed"; else run=false; why="no relevant files changed"; fi
+          else
+            if printf '%s\n' "$files" | grep -Evq "$PATTERN"; then run=true; why="non-docs files changed"; else run=false; why="docs-only change"; fi
+          fi
+          echo "run=$run" >> "$GITHUB_OUTPUT"
+          { echo "### changes: run=$run ($why)"; echo '```'; printf '%s\n' "$files" | head -50; echo '```'; } >> "$GITHUB_STEP_SUMMARY"
+
   instrumented:
+    needs: changes
+    if: needs.changes.outputs.run == 'true'
     runs-on: ubuntu-latest
     timeout-minutes: 45
     strategy:
@@ -44,3 +93,21 @@ jobs:
         with:
           name: android-tests-api-${{ matrix.api-level }}
           path: app/build/reports/androidTests
+
+  # One stable check name for branch protection (task 874/875): a skipped matrix job reports a single
+  # "instrumented" check instead of one per API level, so the required check is this gate. It passes when the
+  # matrix passed or was skipped as a docs-only change, and fails otherwise.
+  emulator:
+    name: emulator
+    needs: [changes, instrumented]
+    if: ${{ !cancelled() }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Emulator matrix passed or was skipped
+        env:
+          CHANGES: ${{ needs.changes.result }}
+          RESULT: ${{ needs.instrumented.result }}
+        run: |
+          echo "changes=$CHANGES instrumented=$RESULT"
+          [ "$CHANGES" = success ] && { [ "$RESULT" = success ] || [ "$RESULT" = skipped ]; }
