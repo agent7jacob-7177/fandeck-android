@@ -589,6 +589,7 @@ def build_extra_pack(
     pack_id: str,
     title: str,
     strip_evidence: bool = False,
+    exclude: frozenset[str] = frozenset(),
 ) -> dict:
     """Write content/v1/<path> from the checked/approved drafts in content/athletes/<athletes_dir>/.
 
@@ -597,17 +598,34 @@ def build_extra_pack(
     pack_version is one above the index's entry for pack_id (1 when not listed yet), which is the
     version `--register-extra` gives it. With `strip_evidence`, `review.evidence` (the drafting quotes,
     kept in the drafts and the check report) is left out of the pack to keep the download small.
+
+    `athletes_dir` may name several directories, comma-separated (`soccer-epl,soccer-wc2026,soccer`): a list
+    row is taken from the first one that holds its QID, so a league pack carries the players already drafted
+    for another pack. Only the first directory's drafts are written back by the data rules; a shared draft
+    from a later directory is used as a copy, so its own pack (and its `team`) is not changed. QIDs in
+    `exclude` (cards held at spot check) are left out and reported.
     """
     import csv
 
     with open(BASE / "content" / "lists" / list_csv, newline="", encoding="utf-8") as f:
         rows = list(csv.DictReader(f))
-    by_id = {a.get("id"): a for a in _load_all_athletes(athletes_dir)}
+    dirs = [d.strip() for d in athletes_dir.split(",") if d.strip()]
+    by_id: dict[str, dict] = {}
+    shared: set[str] = set()
+    for i, d in enumerate(dirs):
+        for a in _load_all_athletes(d):
+            if a.get("id") and a["id"] not in by_id:
+                by_id[a["id"]] = a
+                if i:
+                    shared.add(a["id"])
     athletes, left_out = [], []
     sports = set()
     for row in rows:
         ath = by_id.get(row["qid"])
         status = ((ath or {}).get("review") or {}).get("status")
+        if row["qid"] in exclude:
+            left_out.append({"id": row["qid"], "name": row.get("name"), "status": "excluded"})
+            continue
         if ath is None or status not in ("checked", "approved"):
             left_out.append({"id": row["qid"], "name": row.get("name"), "status": status or "missing"})
             continue
@@ -624,7 +642,12 @@ def build_extra_pack(
         raise ValueError(f"no checked or approved drafts in content/athletes/{athletes_dir}/")
     if len(sports) != 1:
         raise ValueError(f"an extra pack holds one sport; drafts have {sorted(map(str, sports))}")
-    changes = normalise_athletes(athletes_dir, athletes)
+    own = [a for a in athletes if a["id"] not in shared]
+    copies = [a for a in athletes if a["id"] in shared]
+    changes = normalise_athletes(dirs[0], own)
+    changes.update(normalise_athletes(dirs[0], copies, write=False))
+    order = {a["id"]: i for i, a in enumerate(athletes)}
+    athletes = sorted(own + copies, key=lambda a: order[a["id"]])
     sport = sports.pop()
     index = _load_json(INDEX_PATH)
     version = 1 + max([r.get("pack_version", 0) for r in index.get("extra_packs", []) if r.get("pack_id") == pack_id] or [0])
@@ -685,13 +708,15 @@ def main() -> None:
     parser.add_argument("--athletes-dir", help="Directory under content/athletes/ with the extra pack's drafts")
     parser.add_argument("--list", help="CSV under content/lists/ with the extra pack's rows (team, squad_number)")
     parser.add_argument("--strip-evidence", action="store_true", help="Leave review.evidence out of the extra pack")
+    parser.add_argument("--exclude", default="", help="Comma-separated QIDs to leave out of --build-extra (held cards)")
     args = parser.parse_args()
 
     if args.build_extra:
         if not (args.athletes_dir and args.list and args.pack_id and args.title):
             parser.error("--build-extra needs --athletes-dir, --list, --pack-id and --title")
         result = build_extra_pack(args.build_extra, args.athletes_dir, args.list, args.pack_id, args.title,
-                                  strip_evidence=args.strip_evidence)
+                                  strip_evidence=args.strip_evidence,
+                                  exclude=frozenset(q.strip() for q in args.exclude.split(",") if q.strip()))
         print(json.dumps({k: v for k, v in result.items() if k != "left_out"} | {"left_out": len(result["left_out"])}, indent=2))
         sys.exit(0)
 

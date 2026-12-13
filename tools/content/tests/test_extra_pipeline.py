@@ -441,6 +441,32 @@ def test_check_build_and_validate_an_extra_pack(extra_env):
     assert draft["review"]["evidence"]
 
 
+def test_build_extra_takes_shared_players_from_a_later_dir(extra_env):
+    ce.run("wc.csv", "soccer-wc2026", extra_env["content"] / "review" / "wc_check", "2026-12-06", "2026-06-11")
+    league = extra_env["content"] / "athletes" / "soccer-epl"
+    league.mkdir()
+    own = json.loads((extra_env["content"] / "athletes" / "soccer-wc2026" / "Q2.json").read_text(encoding="utf-8"))
+    (league / "Q2.json").write_text(json.dumps(own), encoding="utf-8")
+    (extra_env["content"] / "athletes" / "soccer-wc2026" / "Q2.json").unlink()
+    rows = [_row("Q2", "Second", number="2", position="DF"), _row("Q1", "Test Player", number="9"),
+            _row("Q3", "Third", number="3", position="FW")]
+    for r in rows:
+        r["team"] = "Arsenal"
+    with open(extra_env["content"] / "lists" / "epl.csv", "w", newline="", encoding="utf-8") as f:
+        writer = csv.DictWriter(f, fieldnames=LIST_FIELDS)
+        writer.writeheader()
+        writer.writerows(rows)
+    shared_before = (extra_env["content"] / "athletes" / "soccer-wc2026" / "Q1.json").read_text(encoding="utf-8")
+    built = bp.build_extra_pack("soccer/epl.json", "soccer-epl,soccer-wc2026", "epl.csv", "soccer-epl", "Premier League",
+                                strip_evidence=True, exclude=frozenset({"Q3"}))
+    assert built["count"] == 2
+    assert built["left_out"] == [{"id": "Q3", "name": "Third", "status": "excluded"}]
+    pack = json.loads((extra_env["v1"] / "soccer" / "epl.json").read_text(encoding="utf-8"))
+    assert [(a["id"], a["team"]) for a in pack["athletes"]] == [("Q2", "Arsenal"), ("Q1", "Arsenal")]
+    # the shared World Cup draft is read, not rewritten with the league's team
+    assert (extra_env["content"] / "athletes" / "soccer-wc2026" / "Q1.json").read_text(encoding="utf-8") == shared_before
+
+
 def test_build_extra_refuses_when_nothing_is_checked(extra_env):
     with pytest.raises(ValueError):
         bp.build_extra_pack("soccer/wc2026.json", "soccer-wc2026", "wc.csv", "soccer-wc2026", "World Cup 2026")
