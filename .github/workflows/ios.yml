@@ -5,27 +5,7 @@ name: iOS
 on:
   push:
     branches: [main]
-    paths:
-      - 'shared/**'
-      - 'iosApp/**'
-      - 'app/src/main/assets/content/**'
-      - 'gradle/**'
-      - '*.gradle.kts'
-      - 'gradle.properties'
-      - 'gradlew'
-      - 'scripts/ios-screenshots.sh'
-      - '.github/workflows/ios.yml'
   pull_request:
-    paths:
-      - 'shared/**'
-      - 'iosApp/**'
-      - 'app/src/main/assets/content/**'
-      - 'gradle/**'
-      - '*.gradle.kts'
-      - 'gradle.properties'
-      - 'gradlew'
-      - 'scripts/ios-screenshots.sh'
-      - '.github/workflows/ios.yml'
   workflow_dispatch:
 
 concurrency:
@@ -39,9 +19,59 @@ env:
   SIMULATOR: iPhone 18 Pro
 
 jobs:
+  # Task 874: path filtering happens here, not in `on:`. A workflow skipped by `paths:` never reports its
+  # checks, so a required check would wait forever; a job skipped by `if:` reports "skipped", which counts
+  # as passed. Pushes to main use the compare API; workflow_dispatch always runs.
+  changes:
+    name: changes
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: read
+      pull-requests: read
+    outputs:
+      run: ${{ steps.diff.outputs.run }}
+    steps:
+      - name: Did shared/iOS code change?
+        id: diff
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REPO: ${{ github.repository }}
+          EVENT: ${{ github.event_name }}
+          PR: ${{ github.event.pull_request.number }}
+          BEFORE: ${{ github.event.before }}
+          AFTER: ${{ github.sha }}
+          # Same list as the old workflow-level `paths:` filter.
+          PATTERN: '^(shared/|iosApp/|app/src/main/assets/content/|gradle/|[^/]*\.gradle\.kts$|gradle\.properties$|gradlew$|scripts/ios-screenshots\.sh$|\.github/workflows/ios\.yml$)'
+          MODE: only-matching
+        run: |
+          set -euo pipefail
+          files=""
+          case "$EVENT" in
+            pull_request) files=$(gh api --paginate "repos/$REPO/pulls/$PR/files" --jq '.[].filename') ;;
+            push)
+              if [ -n "$BEFORE" ] && [ "$BEFORE" != 0000000000000000000000000000000000000000 ]; then
+                files=$(gh api "repos/$REPO/compare/$BEFORE...$AFTER" --jq '.files[].filename')
+                # the compare API lists at most 300 files: treat a bigger push as relevant
+                [ "$(printf '%s\n' "$files" | grep -c .)" -lt 300 ] || files=""
+              fi ;;
+          esac
+          if [ -z "$files" ]; then
+            run=true; why="no file list ($EVENT): run"
+          elif [ "$MODE" = only-matching ]; then
+            if printf '%s\n' "$files" | grep -Eq "$PATTERN"; then run=true; why="relevant files changed"; else run=false; why="no relevant files changed"; fi
+          else
+            if printf '%s\n' "$files" | grep -Evq "$PATTERN"; then run=true; why="non-docs files changed"; else run=false; why="docs-only change"; fi
+          fi
+          echo "run=$run" >> "$GITHUB_OUTPUT"
+          { echo "### changes: run=$run ($why)"; echo '```'; printf '%s\n' "$files" | head -50; echo '```'; } >> "$GITHUB_STEP_SUMMARY"
+
   ios:
     name: ios
-    if: github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name == github.repository
+    needs: changes
+    if: >-
+      needs.changes.outputs.run == 'true' &&
+      (github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name == github.repository)
     runs-on: [self-hosted, macOS, ARM64, ios]
     timeout-minutes: 60
     steps:
