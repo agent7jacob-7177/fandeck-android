@@ -35,6 +35,7 @@ import argparse
 import base64
 import html
 import json
+import os
 import re
 import sys
 import time
@@ -47,7 +48,7 @@ from check_extra import RECORD, NOT_RECORD, _number_words_ok, _plain  # noqa: E4
 
 BASE = Path(__file__).resolve().parents[2]
 ATHLETES_DIR = BASE / "content" / "athletes"
-APPROVED_BY = "Opus spot check, task 536"
+APPROVED_BY = os.environ.get("FANDECK_APPROVED_BY", "Opus spot check, task 536")
 EVENT_KINDS = {"debut", "milestone", "record", "injury", "retirement", "other"}
 MONTHS = ["january", "february", "march", "april", "may", "june", "july", "august", "september",
           "october", "november", "december"]
@@ -73,6 +74,8 @@ def _date_hint(date: str, quote: str) -> str | None:
     if year not in q and year not in seasons:
         return f"year {year} not in quote"
     if len(parts) >= 2:
+        if not parts[1].isdigit() or not 1 <= int(parts[1]) <= 12:
+            return f"bad month in date {date}"
         month = MONTHS[int(parts[1]) - 1]
         if month not in q and month[:3] + " " not in q:
             return f"month {month} not in quote"
