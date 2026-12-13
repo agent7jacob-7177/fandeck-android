@@ -1,0 +1,101 @@
+{
+  "id": "Q116539321",
+  "name": "Emiro Garcés",
+  "sport": "soccer",
+  "reviewed": false,
+  "description": "Colombian footballer",
+  "birth_date": "2001-10-11",
+  "birth_place": "López de Micay",
+  "countries": [
+    "Colombia"
+  ],
+  "positions": [
+    "defender"
+  ],
+  "height_cm": 186,
+  "intro": {
+    "text": "Carlos Emiro Garcés Torres is a Colombian footballer who plays as a defender for LA Galaxy.",
+    "source_url": "https://en.wikipedia.org/wiki/Carlos_Emiro_Garc%C3%A9s",
+    "licence": "CC BY-SA 4.0"
+  },
+  "teams": [
+    {
+      "team_id": "Q204357",
+      "team_name": "LA Galaxy",
+      "kind": "club",
+      "start": "2024",
+      "loan": false,
+      "stats": {}
+    }
+  ],
+  "awards": [],
+  "facts": [
+    {
+      "text": "He primarily operates as a right-footed defender.",
+      "source_url": "https://en.wikipedia.org/wiki/Carlos_Emiro_Garc%C3%A9s"
+    },
+    {
+      "text": "Garcés is a native of López de Micay, Colombia.",
+      "source_url": "https://en.wikipedia.org/wiki/Carlos_Emiro_Garc%C3%A9s"
+    }
+  ],
+  "events": [],
+  "links": {
+    "wikipedia": "https://en.wikipedia.org/wiki/Carlos_Emiro_Garc%C3%A9s"
+  },
+  "sources": [
+    "https://www.wikidata.org/wiki/Q116539321",
+    "https://en.wikipedia.org/wiki/Carlos_Emiro_Garc%C3%A9s"
+  ],
+  "review": {
+    "status": "checked",
+    "flags": [
+      "no_photo",
+      "no_club_stats",
+      "fewer_than_3_facts",
+      "no_national_spell",
+      "name_differs"
+    ],
+    "evidence": [
+      {
+        "type": "fact",
+        "text": "Emiro Garcés is a Colombian footballer born on 11 October 2001.",
+        "quote": "Carlos Emiro Garcés Torres (born 11 October 2001) is a Colombian footballer",
+        "rejected": true,
+        "reason": "check: only repeats the birth date"
+      },
+      {
+        "type": "fact",
+        "text": "He primarily operates as a right-footed defender.",
+        "quote": "He mainly operates as a defender. He is right-footed."
+      },
+      {
+        "type": "fact",
+        "text": "Garcés is a native of López de Micay, Colombia.",
+        "quote": "He is a native of López de Micay, Colombia."
+      },
+      {
+        "type": "fact",
+        "text": "He helped Deportivo Pereira win the league during his time with the club.",
+        "quote": "He helped the club win the league.",
+        "rejected": true
+      },
+      {
+        "type": "event",
+        "text": "He won the MLS Cup with LA Galaxy.",
+        "quote": "MLS Cup: 2024",
+        "rejected": true
+      },
+      {
+        "type": "event",
+        "text": "He started his career with Colombian side Deportivo Pereira.",
+        "quote": "He started his career with Colombian side Deportivo Pereira.",
+        "rejected": true
+      }
+    ],
+    "drafted_by": "qwen3.6-35b-a3b on agenta7",
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
+  },
+  "team": "LA Galaxy",
+  "squad_number": 25
+}

@@ -1,0 +1,133 @@
+{
+  "id": "Q50628482",
+  "name": "Paul Marie",
+  "sport": "soccer",
+  "reviewed": false,
+  "description": "French footballer",
+  "birth_date": "1995-03-24",
+  "birth_place": "Saint-Aubin-des-Bois",
+  "countries": [
+    "France"
+  ],
+  "positions": [
+    "defender"
+  ],
+  "height_cm": 173,
+  "intro": {
+    "text": "Paul Marie is a French professional footballer who plays as a right-back for Major League Soccer club San Jose Earthquakes.",
+    "source_url": "https://en.wikipedia.org/wiki/Paul_Marie",
+    "licence": "CC BY-SA 4.0"
+  },
+  "teams": [
+    {
+      "team_id": "Q21020900",
+      "team_name": "FIU Panthers men's soccer",
+      "kind": "club",
+      "start": "2015",
+      "end": "2017",
+      "loan": false,
+      "stats": {}
+    },
+    {
+      "team_id": "Q575370",
+      "team_name": "San Jose Earthquakes",
+      "kind": "club",
+      "start": "2018",
+      "loan": false,
+      "stats": {}
+    },
+    {
+      "team_id": "Q21071146",
+      "team_name": "Reno 1868 FC",
+      "kind": "club",
+      "start": "2018",
+      "end": "2018",
+      "loan": true,
+      "stats": {}
+    }
+  ],
+  "awards": [],
+  "facts": [
+    {
+      "text": "Marie was selected 12th overall by the San Jose Earthquakes in the 2018 MLS SuperDraft.",
+      "source_url": "https://en.wikipedia.org/wiki/Paul_Marie"
+    }
+  ],
+  "events": [
+    {
+      "date": "2025-08-29",
+      "kind": "other",
+      "text": "Marie joined the Tampa Bay Rowdies on loan for the remainder of the 2025 season.",
+      "source_url": "https://en.wikipedia.org/wiki/Paul_Marie"
+    }
+  ],
+  "links": {
+    "wikipedia": "https://en.wikipedia.org/wiki/Paul_Marie"
+  },
+  "sources": [
+    "https://www.wikidata.org/wiki/Q50628482",
+    "https://en.wikipedia.org/wiki/Paul_Marie"
+  ],
+  "review": {
+    "status": "checked",
+    "flags": [
+      "no_photo",
+      "no_club_stats",
+      "fewer_than_3_facts",
+      "no_national_spell"
+    ],
+    "evidence": [
+      {
+        "type": "fact",
+        "text": "Paul Marie was born on 24 March 1995 in Saint-Aubin-des-Bois, France.",
+        "quote": "Paul Marie (born 24 March 1995) is a French professional footballer",
+        "rejected": true
+      },
+      {
+        "type": "fact",
+        "text": "Marie was selected 12th overall by the San Jose Earthquakes in the 2018 MLS SuperDraft.",
+        "quote": "On 10 January 2018, Marie was selected 12th overall by the San Jose Earthquakes during the 2018 MLS SuperDraft."
+      },
+      {
+        "type": "fact",
+        "text": "During his senior season in 2017 at Florida International University, Marie earned Third Team All-America honors.",
+        "quote": "earning him Third Team All-America, First Team All-Southeast Region and First Team All-Conference USA honors.",
+        "rejected": true
+      },
+      {
+        "type": "fact",
+        "text": "Marie registered 14 goals and 14 assists in 52 appearances during his three seasons at Florida International University.",
+        "quote": "He played three seasons of Division I soccer for the Panthers, registering 14 goals and 14 assists in 52 appearances.",
+        "rejected": true
+      },
+      {
+        "type": "event",
+        "text": "Marie began playing college soccer at Newberry College.",
+        "quote": "He began at Newberry College in 2014",
+        "rejected": true
+      },
+      {
+        "type": "event",
+        "text": "Marie transferred to Florida International University.",
+        "quote": "Marie transferred to Florida International University in 2015",
+        "rejected": true,
+        "reason": "check: transfer that repeats a team spell"
+      },
+      {
+        "type": "event",
+        "text": "Marie was officially signed by the San Jose Earthquakes.",
+        "quote": "He was officially signed by the club on 16 March 2018",
+        "rejected": true
+      },
+      {
+        "type": "event",
+        "text": "Marie joined the Tampa Bay Rowdies on loan for the remainder of the 2025 season.",
+        "quote": "On 29 August 2025, Marie joined the Tampa Bay Rowdies in the USL Championship on a loan deal for the remainder of the 2025 season."
+      }
+    ],
+    "drafted_by": "qwen3.6-35b-a3b on agent07",
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
+  },
+  "team": "San Jose Earthquakes",
+  "squad_number": 3
+}

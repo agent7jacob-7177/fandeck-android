@@ -1,0 +1,151 @@
+{
+  "id": "Q66311593",
+  "name": "Matty Longstaff",
+  "sport": "soccer",
+  "reviewed": false,
+  "description": "English footballer",
+  "birth_date": "2000-03-21",
+  "birth_place": "Rotherham",
+  "countries": [
+    "England"
+  ],
+  "positions": [
+    "midfielder"
+  ],
+  "height_cm": 171,
+  "intro": {
+    "text": "Matthew Ben Longstaff is an English professional footballer who plays as a midfielder for Major League Soccer club CF Montréal.",
+    "source_url": "https://en.wikipedia.org/wiki/Matty_Longstaff",
+    "licence": "CC BY-SA 4.0"
+  },
+  "teams": [
+    {
+      "team_id": "Q18716",
+      "team_name": "Newcastle United F.C.",
+      "kind": "club",
+      "start": "2019-08",
+      "loan": false,
+      "stats": {
+        "appearances": 3,
+        "goals": 1
+      }
+    },
+    {
+      "team_id": "Q327238",
+      "team_name": "Toronto FC",
+      "kind": "club",
+      "start": "2024",
+      "end": "2025",
+      "loan": false,
+      "stats": {}
+    },
+    {
+      "team_id": "Q167615",
+      "team_name": "CF Montréal",
+      "kind": "club",
+      "start": "2025",
+      "loan": false,
+      "stats": {}
+    }
+  ],
+  "awards": [],
+  "facts": [
+    {
+      "text": "Longstaff scored in the 72nd minute of his Premier League debut against Manchester United.",
+      "source_url": "https://en.wikipedia.org/wiki/Matty_Longstaff"
+    },
+    {
+      "text": "Longstaff was traded to CF Montréal on 13 August 2025.",
+      "source_url": "https://en.wikipedia.org/wiki/Matty_Longstaff"
+    }
+  ],
+  "events": [
+    {
+      "date": "2019-08-28",
+      "kind": "debut",
+      "text": "Longstaff made his first-team debut for Newcastle United in the EFL Cup against Leicester City.",
+      "source_url": "https://en.wikipedia.org/wiki/Matty_Longstaff"
+    },
+    {
+      "date": "2021-08-27",
+      "kind": "other",
+      "text": "Longstaff joined Aberdeen on a season-long loan.",
+      "source_url": "https://en.wikipedia.org/wiki/Matty_Longstaff"
+    }
+  ],
+  "links": {
+    "wikipedia": "https://en.wikipedia.org/wiki/Matty_Longstaff",
+    "x": "mattylobby48",
+    "instagram": "matthewlongstaff"
+  },
+  "sources": [
+    "https://www.wikidata.org/wiki/Q66311593",
+    "https://en.wikipedia.org/wiki/Matty_Longstaff"
+  ],
+  "review": {
+    "status": "checked",
+    "flags": [
+      "no_photo",
+      "fewer_than_3_facts",
+      "no_national_spell"
+    ],
+    "evidence": [
+      {
+        "type": "fact",
+        "text": "Matty Longstaff was born on 21 March 2000.",
+        "quote": "Matthew Ben Longstaff (born 21 March 2000)",
+        "rejected": true,
+        "reason": "check: only repeats the birth date"
+      },
+      {
+        "type": "fact",
+        "text": "Longstaff scored in the 72nd minute of his Premier League debut against Manchester United.",
+        "quote": "He scored in the 72nd minute of his Premier League debut, in a 1–0 win against Manchester United on 6 October."
+      },
+      {
+        "type": "fact",
+        "text": "Longstaff suffered an anterior cruciate ligament injury in December 2022.",
+        "quote": "which Longstaff suffered in December 2022.",
+        "rejected": true
+      },
+      {
+        "type": "fact",
+        "text": "Longstaff was traded to CF Montréal on 13 August 2025.",
+        "quote": "On 13 August 2025, Longstaff was traded to CF Montréal in exchange for Jules-Anthony Vilsaint and up to $275,000 in General Allocation Money."
+      },
+      {
+        "type": "event",
+        "text": "Longstaff made his first-team debut for Newcastle United in the EFL Cup against Leicester City.",
+        "quote": "Longstaff made his first-team debut for Newcastle United on 28 August 2019, starting against Leicester City in the EFL Cup."
+      },
+      {
+        "type": "event",
+        "text": "Longstaff scored on his Premier League debut against Manchester United.",
+        "quote": "He scored in the 72nd minute of his Premier League debut, in a 1–0 win against Manchester United on 6 October.",
+        "rejected": true
+      },
+      {
+        "type": "event",
+        "text": "Longstaff joined Aberdeen on a season-long loan.",
+        "quote": "On 27 August 2021, Longstaff joined Scottish club Aberdeen on a season-long loan."
+      },
+      {
+        "type": "event",
+        "text": "Longstaff signed with Toronto FC as a free agent.",
+        "quote": "On 29 February 2024, Major League Soccer club Toronto FC announced the signing of Longstaff as a free agent on a two-year contract, with an option for an additional year.",
+        "rejected": true,
+        "reason": "check: transfer that repeats a team spell"
+      },
+      {
+        "type": "event",
+        "text": "Longstaff made his debut for the England U20 side against Portugal.",
+        "quote": "He made his debut as a substitute during a 4–0 win over Portugal on 14 November 2019.",
+        "rejected": true
+      }
+    ],
+    "drafted_by": "qwen3.6-35b-a3b on agenta7",
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
+  },
+  "team": "CF Montréal",
+  "squad_number": 8
+}

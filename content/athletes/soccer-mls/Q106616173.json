@@ -1,0 +1,140 @@
+{
+  "id": "Q106616173",
+  "name": "Matthew Corcoran",
+  "sport": "soccer",
+  "reviewed": false,
+  "description": "American soccer player",
+  "birth_date": "2006-02-17",
+  "birth_place": "Dallas",
+  "countries": [
+    "United States"
+  ],
+  "positions": [
+    "midfielder"
+  ],
+  "intro": {
+    "text": "Matthew Corcoran is an American professional soccer player who plays as a midfielder for Major League Soccer club Nashville SC.",
+    "source_url": "https://en.wikipedia.org/wiki/Matthew_Corcoran",
+    "licence": "CC BY-SA 4.0"
+  },
+  "photo": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b1/Matthew_Corcoran_NYCFC_v_Nashville_4_Sep_2026-132_%28cropped%29.jpg/960px-Matthew_Corcoran_NYCFC_v_Nashville_4_Sep_2026-132_%28cropped%29.jpg",
+    "page_url": "https://commons.wikimedia.org/wiki/File:Matthew_Corcoran_NYCFC_v_Nashville_4_Sep_2026-132_(cropped).jpg",
+    "credit": "Bryan Berlin",
+    "licence": "CC BY-SA 4.0",
+    "licence_url": "https://creativecommons.org/licenses/by-sa/4.0"
+  },
+  "teams": [
+    {
+      "team_id": "Q47518754",
+      "team_name": "Nashville SC",
+      "kind": "club",
+      "start": "2025",
+      "loan": false,
+      "stats": {}
+    }
+  ],
+  "awards": [],
+  "facts": [
+    {
+      "text": "Corcoran began his career with the Dallas Texans before joining the FC Dallas youth academy.",
+      "source_url": "https://en.wikipedia.org/wiki/Matthew_Corcoran"
+    },
+    {
+      "text": "Corcoran was transferred to Nashville SC on February 11, 2025.",
+      "source_url": "https://en.wikipedia.org/wiki/Matthew_Corcoran"
+    }
+  ],
+  "events": [
+    {
+      "date": "2021-04-24",
+      "kind": "debut",
+      "text": "Corcoran made his senior debut for North Texas SC against Fort Lauderdale CF.",
+      "source_url": "https://en.wikipedia.org/wiki/Matthew_Corcoran"
+    },
+    {
+      "date": "2022-01-14",
+      "kind": "other",
+      "text": "Corcoran signed with Birmingham Legion FC of the USL Championship.",
+      "source_url": "https://en.wikipedia.org/wiki/Matthew_Corcoran"
+    },
+    {
+      "date": "2025-08-07",
+      "kind": "debut",
+      "text": "Corcoran made his debut for Rhode Island FC against Detroit City FC.",
+      "source_url": "https://en.wikipedia.org/wiki/Matthew_Corcoran"
+    }
+  ],
+  "links": {
+    "wikipedia": "https://en.wikipedia.org/wiki/Matthew_Corcoran"
+  },
+  "sources": [
+    "https://www.wikidata.org/wiki/Q106616173",
+    "https://en.wikipedia.org/wiki/Matthew_Corcoran",
+    "https://commons.wikimedia.org/wiki/File:Matthew_Corcoran_NYCFC_v_Nashville_4_Sep_2026-132_(cropped).jpg"
+  ],
+  "review": {
+    "status": "checked",
+    "flags": [
+      "no_club_stats",
+      "fewer_than_3_facts",
+      "no_national_spell"
+    ],
+    "evidence": [
+      {
+        "type": "fact",
+        "text": "Matthew Corcoran is an American professional soccer player born on February 17, 2006.",
+        "quote": "Matthew Corcoran (born February 17, 2006) is an American professional soccer player",
+        "rejected": true,
+        "reason": "check: only repeats the birth date"
+      },
+      {
+        "type": "fact",
+        "text": "Corcoran began his career with the Dallas Texans before joining the FC Dallas youth academy.",
+        "quote": "Corcoran began his career with the Dallas Texans before joining the youth academy at FC Dallas."
+      },
+      {
+        "type": "fact",
+        "text": "He scored his first senior goal for Birmingham Legion FC against the Pittsburgh Riverhounds on May 14, 2023.",
+        "quote": "He scored his first senior goal against the Pittsburgh Riverhounds on May 14, 2023",
+        "rejected": true
+      },
+      {
+        "type": "fact",
+        "text": "Corcoran was transferred to Nashville SC on February 11, 2025.",
+        "quote": "On February 11, 2025, Corcoran was transferred to Major League Soccer side Nashville SC"
+      },
+      {
+        "type": "event",
+        "text": "Corcoran made his senior debut for North Texas SC against Fort Lauderdale CF.",
+        "quote": "On April 24, 2021, he made his senior debut for North Texas SC in their USL League One opener against Fort Lauderdale CF"
+      },
+      {
+        "type": "event",
+        "text": "Corcoran signed with Birmingham Legion FC of the USL Championship.",
+        "quote": "On January 14, 2022, Corcoran signed with Birmingham Legion FC of the USL Championship."
+      },
+      {
+        "type": "event",
+        "text": "Corcoran made his debut for Birmingham Legion FC against Red Bull New York II.",
+        "quote": "On May 28, 2022, he made his debut against Red Bull New York II as a 88th-minute substitute",
+        "rejected": true
+      },
+      {
+        "type": "event",
+        "text": "Corcoran scored his first senior goal for Birmingham Legion FC against the Pittsburgh Riverhounds.",
+        "quote": "He scored his first senior goal against the Pittsburgh Riverhounds on May 14, 2023",
+        "rejected": true
+      },
+      {
+        "type": "event",
+        "text": "Corcoran made his debut for Rhode Island FC against Detroit City FC.",
+        "quote": "He made his debut for the side on August 7th, 2025 in a 1–0 win against USL Championship side Detroit City FC."
+      }
+    ],
+    "drafted_by": "qwen3.6-35b-a3b on agenta7",
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
+  },
+  "team": "Nashville SC",
+  "squad_number": 16
+}

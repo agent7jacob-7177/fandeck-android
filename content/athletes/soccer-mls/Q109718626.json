@@ -1,0 +1,116 @@
+{
+  "id": "Q109718626",
+  "name": "Tomás Jacob",
+  "sport": "soccer",
+  "reviewed": false,
+  "description": "Argentine footballer",
+  "birth_date": "2004-04-20",
+  "birth_place": "Santa Fe",
+  "countries": [
+    "Argentina"
+  ],
+  "positions": [
+    "defender"
+  ],
+  "height_cm": 180,
+  "intro": {
+    "text": "Tomás Jacob is an Argentine professional footballer who plays as a defensive midfielder and right back for Atlanta United.",
+    "source_url": "https://en.wikipedia.org/wiki/Tom%C3%A1s_Jacob",
+    "licence": "CC BY-SA 4.0"
+  },
+  "teams": [
+    {
+      "team_id": "Q16836317",
+      "team_name": "Atlanta United FC",
+      "kind": "club",
+      "start": "2026",
+      "loan": false,
+      "stats": {}
+    }
+  ],
+  "awards": [],
+  "facts": [
+    {
+      "text": "Jacob came through the Newell's Old Boys academy system before making his first-team debut.",
+      "source_url": "https://en.wikipedia.org/wiki/Tom%C3%A1s_Jacob"
+    },
+    {
+      "text": "Jacob completed a transfer to Mexican club Necaxa on July 15, 2025.",
+      "source_url": "https://en.wikipedia.org/wiki/Tom%C3%A1s_Jacob"
+    },
+    {
+      "text": "Jacob signed with MLS side Atlanta United in December 2025.",
+      "source_url": "https://en.wikipedia.org/wiki/Tom%C3%A1s_Jacob"
+    }
+  ],
+  "events": [],
+  "links": {
+    "wikipedia": "https://en.wikipedia.org/wiki/Tom%C3%A1s_Jacob"
+  },
+  "sources": [
+    "https://www.wikidata.org/wiki/Q109718626",
+    "https://en.wikipedia.org/wiki/Tom%C3%A1s_Jacob"
+  ],
+  "review": {
+    "status": "checked",
+    "flags": [
+      "no_photo",
+      "no_club_stats",
+      "position_differs_from_list",
+      "no_national_spell"
+    ],
+    "evidence": [
+      {
+        "type": "fact",
+        "text": "Tomás Jacob is an Argentine professional footballer who plays as a defensive midfielder and right back.",
+        "quote": "Tomás Jacob is an Argentine professional footballer who plays as a defensive midfielder and right back for Atlanta United.",
+        "rejected": true,
+        "reason": "check: present-tense club or role claim"
+      },
+      {
+        "type": "fact",
+        "text": "Jacob came through the Newell's Old Boys academy system before making his first-team debut.",
+        "quote": "Born in Santa Fe, Argentina, Jacob came through the Newell's Old Boys academy system before making his first-team debut against Independiente on October 31, 2021."
+      },
+      {
+        "type": "fact",
+        "text": "Jacob completed a transfer to Mexican club Necaxa on July 15, 2025.",
+        "quote": "On July 15, 2025, Jacob completed his transfer to Mexican club Necaxa, making his debut just three days later in a league fixture against Querétaro."
+      },
+      {
+        "type": "fact",
+        "text": "Jacob signed with MLS side Atlanta United in December 2025.",
+        "quote": "In December 2025, Jacob signed with MLS side Atlanta United."
+      },
+      {
+        "type": "event",
+        "text": "Tomás Jacob made his first-team debut for Newell's Old Boys against Independiente.",
+        "quote": "making his first-team debut against Independiente on October 31, 2021.",
+        "rejected": true
+      },
+      {
+        "type": "event",
+        "text": "Tomás Jacob recorded his first career assist in a match against Godoy Cruz.",
+        "quote": "notched his first career assist in a match against Godoy Cruz on August 27.",
+        "rejected": true
+      },
+      {
+        "type": "event",
+        "text": "Tomás Jacob made his debut for Necaxa in a league fixture against Querétaro.",
+        "quote": "making his debut just three days later in a league fixture against Querétaro.",
+        "rejected": true
+      },
+      {
+        "type": "event",
+        "text": "Tomás Jacob signed with Atlanta United.",
+        "quote": "In December 2025, Jacob signed with MLS side Atlanta United.",
+        "rejected": true,
+        "reason": "check: same quote as a kept fact"
+      }
+    ],
+    "drafted_by": "qwen3.6-35b-a3b on agenta7",
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
+  },
+  "team": "Atlanta United FC",
+  "squad_number": 55
+}

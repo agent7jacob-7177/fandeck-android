@@ -1,0 +1,136 @@
+{
+  "id": "Q131747488",
+  "name": "Ezekiel Alladoh",
+  "sport": "soccer",
+  "reviewed": false,
+  "description": "Ghanaian association football player",
+  "birth_date": "2005-09-13",
+  "birth_place": "Ghana",
+  "countries": [
+    "Ghana"
+  ],
+  "positions": [
+    "forward"
+  ],
+  "height_cm": 191,
+  "intro": {
+    "text": "Ezekiel Alladoh is a Ghanaian footballer who plays as a forward for the Philadelphia Union of Major League Soccer.",
+    "source_url": "https://en.wikipedia.org/wiki/Ezekiel_Alladoh",
+    "licence": "CC BY-SA 4.0"
+  },
+  "teams": [
+    {
+      "team_id": "Q689874",
+      "team_name": "Philadelphia Union",
+      "kind": "club",
+      "start": "2026",
+      "loan": false,
+      "stats": {}
+    }
+  ],
+  "awards": [],
+  "facts": [
+    {
+      "text": "Alladoh joined Accra Lions from Atlantic Sports Academy on 31 August 2024.",
+      "source_url": "https://en.wikipedia.org/wiki/Ezekiel_Alladoh"
+    },
+    {
+      "text": "Alladoh signed for Swedish club IF Brommapojkarna in January 2025.",
+      "source_url": "https://en.wikipedia.org/wiki/Ezekiel_Alladoh"
+    },
+    {
+      "text": "Alladoh scored the winning goal against Malmö FF in May 2025, marking the first time BP defeated the reigning champions.",
+      "source_url": "https://en.wikipedia.org/wiki/Ezekiel_Alladoh"
+    }
+  ],
+  "events": [
+    {
+      "date": "2025-12-03",
+      "kind": "other",
+      "text": "Alladoh signed with Philadelphia Union for a club record fee.",
+      "source_url": "https://en.wikipedia.org/wiki/Ezekiel_Alladoh"
+    }
+  ],
+  "links": {
+    "wikipedia": "https://en.wikipedia.org/wiki/Ezekiel_Alladoh"
+  },
+  "sources": [
+    "https://www.wikidata.org/wiki/Q131747488",
+    "https://en.wikipedia.org/wiki/Ezekiel_Alladoh"
+  ],
+  "review": {
+    "status": "checked",
+    "flags": [
+      "no_photo",
+      "no_club_stats",
+      "record_claim",
+      "no_national_spell"
+    ],
+    "evidence": [
+      {
+        "type": "fact",
+        "text": "Ezekiel Alladoh was born on 13 September 2005.",
+        "quote": "Ezekiel Alladoh (born 13 September 2005)",
+        "rejected": true,
+        "reason": "check: only repeats the birth date"
+      },
+      {
+        "type": "fact",
+        "text": "Alladoh joined Accra Lions from Atlantic Sports Academy on 31 August 2024.",
+        "quote": "He joined Ghana Premier League outfit Accra Lions from the Atlantic Sports Academy on 31 August 2024."
+      },
+      {
+        "type": "fact",
+        "text": "Alladoh signed for Swedish club IF Brommapojkarna in January 2025.",
+        "quote": "In January 2025 Alladoh moved to Europe as he signed for Swedish Allsvenskan club IF Brommapojkarna."
+      },
+      {
+        "type": "fact",
+        "text": "Alladoh scored the winning goal against Malmö FF in May 2025, marking the first time BP defeated the reigning champions.",
+        "quote": "In May 2025, Alladoh scored the 1–0 goal against reigning champions Malmö FF, as BP defeated Malmö for the first time ever."
+      },
+      {
+        "type": "fact",
+        "text": "Alladoh signed with Philadelphia Union on December 3, 2025, for a club record fee reported to be around $4.5 million.",
+        "quote": "On December 3, 2025, Alladoh was signed by Philadelphia Union of Major League Soccer for a club record fee... The transfer fee was reported to be around $4.5 million.",
+        "rejected": true
+      },
+      {
+        "type": "event",
+        "text": "Alladoh joined Accra Lions from Atlantic Sports Academy.",
+        "quote": "He joined Ghana Premier League outfit Accra Lions from the Atlantic Sports Academy on 31 August 2024.",
+        "rejected": true,
+        "reason": "check: same quote as a kept fact"
+      },
+      {
+        "type": "event",
+        "text": "Alladoh signed for IF Brommapojkarna in Sweden.",
+        "quote": "In January 2025 Alladoh moved to Europe as he signed for Swedish Allsvenskan club IF Brommapojkarna.",
+        "rejected": true,
+        "reason": "check: same quote as a kept fact"
+      },
+      {
+        "type": "event",
+        "text": "Alladoh scored his first Allsvenskan goal in a 3–0 victory over Sirius.",
+        "quote": "His first Allsvenskan goal came in a 3–0 victory over Sirius.",
+        "rejected": true
+      },
+      {
+        "type": "event",
+        "text": "Alladoh scored the goal that secured BP's first-ever victory against reigning champions Malmö FF.",
+        "quote": "In May 2025, Alladoh scored the 1–0 goal against reigning champions Malmö FF, as BP defeated Malmö for the first time ever.",
+        "rejected": true,
+        "reason": "check: same quote as a kept fact"
+      },
+      {
+        "type": "event",
+        "text": "Alladoh signed with Philadelphia Union for a club record fee.",
+        "quote": "On December 3, 2025, Alladoh was signed by Philadelphia Union of Major League Soccer for a club record fee"
+      }
+    ],
+    "drafted_by": "qwen3.6-35b-a3b on agent7",
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
+  },
+  "team": "Philadelphia Union",
+  "squad_number": 23
+}

@@ -1,0 +1,119 @@
+{
+  "id": "Q106846676",
+  "name": "Griffin Dillon",
+  "sport": "soccer",
+  "reviewed": false,
+  "description": "American soccer player",
+  "birth_date": "2003-04-25",
+  "birth_place": "San Diego",
+  "countries": [
+    "United States"
+  ],
+  "positions": [
+    "midfielder"
+  ],
+  "intro": {
+    "text": "Griffin Dillon is an American soccer player who plays as a midfielder for Real Salt Lake in the MLS.",
+    "source_url": "https://en.wikipedia.org/wiki/Griffin_Dillon",
+    "licence": "CC BY-SA 4.0"
+  },
+  "teams": [
+    {
+      "team_id": "Q391353",
+      "team_name": "Real Salt Lake",
+      "kind": "club",
+      "start": "2023",
+      "loan": false,
+      "stats": {}
+    }
+  ],
+  "awards": [],
+  "facts": [
+    {
+      "text": "Dillon began his career with La Roca Football Club in San Diego, California.",
+      "source_url": "https://en.wikipedia.org/wiki/Griffin_Dillon"
+    }
+  ],
+  "events": [
+    {
+      "date": "2021-05-14",
+      "kind": "debut",
+      "text": "Griffin Dillon made his senior debut for Real Monarchs against LA Galaxy II.",
+      "source_url": "https://en.wikipedia.org/wiki/Griffin_Dillon"
+    },
+    {
+      "date": "2023-02-02",
+      "kind": "other",
+      "text": "Dillon left college after two seasons to re-join Real Monarchs.",
+      "source_url": "https://en.wikipedia.org/wiki/Griffin_Dillon"
+    },
+    {
+      "date": "2026-01-09",
+      "kind": "other",
+      "text": "Dillon signed a first team contract with Real Salt Lake.",
+      "source_url": "https://en.wikipedia.org/wiki/Griffin_Dillon"
+    }
+  ],
+  "links": {
+    "wikipedia": "https://en.wikipedia.org/wiki/Griffin_Dillon"
+  },
+  "sources": [
+    "https://www.wikidata.org/wiki/Q106846676",
+    "https://en.wikipedia.org/wiki/Griffin_Dillon"
+  ],
+  "review": {
+    "status": "checked",
+    "flags": [
+      "no_photo",
+      "no_club_stats",
+      "fewer_than_3_facts",
+      "no_national_spell"
+    ],
+    "evidence": [
+      {
+        "type": "fact",
+        "text": "Griffin Dillon was born on April 25, 2003.",
+        "quote": "Griffin Dillon (born April 25, 2003)",
+        "rejected": true,
+        "reason": "check: only repeats the birth date"
+      },
+      {
+        "type": "fact",
+        "text": "Dillon is an American soccer player who plays as a midfielder.",
+        "quote": "is an American soccer player who plays as a midfielder",
+        "rejected": true,
+        "reason": "check: present-tense club or role claim"
+      },
+      {
+        "type": "fact",
+        "text": "Dillon began his career with La Roca Football Club in San Diego, California.",
+        "quote": "Born in San Diego, California, Dillon began his career with La Roca Football Club"
+      },
+      {
+        "type": "fact",
+        "text": "Dillon joined Real Monarchs in 2021 after committing to attend the University of Maryland.",
+        "quote": "In December 2020, Dillon committed verbally that he would attend the University of Maryland... In 2021, Dillon joined Real Monarchs",
+        "rejected": true
+      },
+      {
+        "type": "event",
+        "text": "Griffin Dillon made his senior debut for Real Monarchs against LA Galaxy II.",
+        "quote": "He made his senior debut for the club on May 14, 2021, against LA Galaxy II"
+      },
+      {
+        "type": "event",
+        "text": "Dillon left college after two seasons to re-join Real Monarchs.",
+        "quote": "On February 2, 2023, Dillon left college after two seasons to re-join Real Monarchs."
+      },
+      {
+        "type": "event",
+        "text": "Dillon signed a first team contract with Real Salt Lake.",
+        "quote": "On January 9, 2026, Dillon signed a first team contract with Real Salt Lake."
+      }
+    ],
+    "drafted_by": "qwen3.6-35b-a3b on agent7",
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
+  },
+  "team": "Real Salt Lake",
+  "squad_number": 27
+}

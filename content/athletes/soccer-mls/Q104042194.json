@@ -1,0 +1,134 @@
+{
+  "id": "Q104042194",
+  "name": "Guilherme Biro",
+  "sport": "soccer",
+  "reviewed": false,
+  "description": "Brazilian footballer (born 2000)",
+  "birth_date": "2000-05-01",
+  "birth_place": "Curitiba",
+  "countries": [
+    "Brazil"
+  ],
+  "positions": [
+    "midfielder"
+  ],
+  "height_cm": 188,
+  "intro": {
+    "text": "Guilherme da Trindade Dubas, known as Guilherme Biro, is a Brazilian professional footballer who plays as a defender for Austin FC.",
+    "source_url": "https://en.wikipedia.org/wiki/Guilherme_Biro_(footballer%2C_born_2000)",
+    "licence": "CC BY-SA 4.0"
+  },
+  "photo": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f3/Austin_vs_Houston_Dynamo_%282025_US_Open_Cup%29_02_%28cropped%29.jpg/960px-Austin_vs_Houston_Dynamo_%282025_US_Open_Cup%29_02_%28cropped%29.jpg",
+    "page_url": "https://commons.wikimedia.org/wiki/File:Austin_vs_Houston_Dynamo_(2025_US_Open_Cup)_02_(cropped).jpg",
+    "credit": "u/reepers_hellcat",
+    "licence": "CC BY 4.0",
+    "licence_url": "https://creativecommons.org/licenses/by/4.0"
+  },
+  "teams": [
+    {
+      "team_id": "Q60643348",
+      "team_name": "Austin FC",
+      "kind": "club",
+      "start": "2024",
+      "loan": false,
+      "stats": {}
+    }
+  ],
+  "awards": [],
+  "facts": [
+    {
+      "text": "Guilherme Biro signed with Austin FC on a three year deal with an additional 1-year club option.",
+      "source_url": "https://en.wikipedia.org/wiki/Guilherme_Biro_(footballer,_born_2000)"
+    },
+    {
+      "text": "Guilherme Biro won the Campeonato Paranaense with Coritiba in 2022.",
+      "source_url": "https://en.wikipedia.org/wiki/Guilherme_Biro_(footballer,_born_2000)"
+    }
+  ],
+  "events": [
+    {
+      "date": "2023",
+      "kind": "other",
+      "text": "Guilherme Biro signed with Mirassol for the 2023 season.",
+      "source_url": "https://en.wikipedia.org/wiki/Guilherme_Biro_(footballer,_born_2000)"
+    },
+    {
+      "date": "2025",
+      "kind": "milestone",
+      "text": "Guilherme Biro was named an MLS All-Star.",
+      "source_url": "https://en.wikipedia.org/wiki/Guilherme_Biro_(footballer,_born_2000)"
+    }
+  ],
+  "links": {
+    "wikipedia": "https://en.wikipedia.org/wiki/Guilherme_Biro_(footballer,_born_2000)"
+  },
+  "sources": [
+    "https://www.wikidata.org/wiki/Q104042194",
+    "https://en.wikipedia.org/wiki/Guilherme_Biro_(footballer,_born_2000)",
+    "https://commons.wikimedia.org/wiki/File:Austin_vs_Houston_Dynamo_(2025_US_Open_Cup)_02_(cropped).jpg"
+  ],
+  "review": {
+    "status": "checked",
+    "flags": [
+      "no_club_stats",
+      "fewer_than_3_facts",
+      "position_differs_from_list",
+      "no_national_spell"
+    ],
+    "evidence": [
+      {
+        "type": "fact",
+        "text": "Guilherme Biro was born on 1 May 2000.",
+        "quote": "born 1 May 2000",
+        "rejected": true,
+        "reason": "check: only repeats the birth date"
+      },
+      {
+        "type": "fact",
+        "text": "Guilherme Biro plays as a defender.",
+        "quote": "plays as a defender",
+        "rejected": true,
+        "reason": "check: present-tense club or role claim"
+      },
+      {
+        "type": "fact",
+        "text": "Guilherme Biro signed with Austin FC on a three year deal with an additional 1-year club option.",
+        "quote": "signed with Austin FC on a three year deal with an additional 1-year club option"
+      },
+      {
+        "type": "fact",
+        "text": "Guilherme Biro won the Campeonato Paranaense with Coritiba in 2022.",
+        "quote": "Biro was part of the team that won the 2022 Campeonato Paranaense"
+      },
+      {
+        "type": "event",
+        "text": "Guilherme Biro won the Campeonato Paranaense with Coritiba.",
+        "quote": "Biro was part of the team that won the 2022 Campeonato Paranaense",
+        "rejected": true,
+        "reason": "check: same quote as a kept fact"
+      },
+      {
+        "type": "event",
+        "text": "Guilherme Biro signed with Mirassol for the 2023 season.",
+        "quote": "Biro signed with Mirassol for the 2023 season"
+      },
+      {
+        "type": "event",
+        "text": "Guilherme Biro signed with Austin FC on a three year deal with an additional 1-year club option.",
+        "quote": "In 2024 Biro signed with Austin FC on a three year deal with an additional 1-year club option",
+        "rejected": true,
+        "reason": "check: repeats another item"
+      },
+      {
+        "type": "event",
+        "text": "Guilherme Biro was named an MLS All-Star.",
+        "quote": "MLS All-Star: 2025"
+      }
+    ],
+    "drafted_by": "qwen3.6-35b-a3b on agenta7",
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
+  },
+  "team": "Austin FC",
+  "squad_number": 29
+}

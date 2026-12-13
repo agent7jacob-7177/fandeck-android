@@ -1,0 +1,133 @@
+{
+  "id": "Q124534958",
+  "name": "Zane Monlouis",
+  "sport": "soccer",
+  "reviewed": false,
+  "description": "English footballer",
+  "birth_date": "2003-10-16",
+  "birth_place": "Lewisham",
+  "countries": [
+    "England"
+  ],
+  "positions": [
+    "defender"
+  ],
+  "intro": {
+    "text": "Zane Monlouis is an English professional footballer who plays as a defender for Major League Soccer club Toronto FC.",
+    "source_url": "https://en.wikipedia.org/wiki/Zane_Monlouis",
+    "licence": "CC BY-SA 4.0"
+  },
+  "teams": [
+    {
+      "team_id": "Q327238",
+      "team_name": "Toronto FC",
+      "kind": "club",
+      "start": "2025",
+      "loan": false,
+      "stats": {}
+    }
+  ],
+  "awards": [],
+  "facts": [
+    {
+      "text": "Monlouis began his career with Arsenal in May 2012.",
+      "source_url": "https://en.wikipedia.org/wiki/Zane_Monlouis"
+    },
+    {
+      "text": "He turned professional in October 2020.",
+      "source_url": "https://en.wikipedia.org/wiki/Zane_Monlouis"
+    },
+    {
+      "text": "Monlouis signed a two-year contract with Toronto FC in February 2025.",
+      "source_url": "https://en.wikipedia.org/wiki/Zane_Monlouis"
+    }
+  ],
+  "events": [
+    {
+      "date": "2024-02",
+      "kind": "other",
+      "text": "Monlouis moved on loan to Reading.",
+      "source_url": "https://en.wikipedia.org/wiki/Zane_Monlouis"
+    },
+    {
+      "date": "2025-07-25",
+      "kind": "injury",
+      "text": "Monlouis was placed on the season-ending injury list due to an abductor and rectus injury.",
+      "source_url": "https://en.wikipedia.org/wiki/Zane_Monlouis"
+    }
+  ],
+  "links": {
+    "wikipedia": "https://en.wikipedia.org/wiki/Zane_Monlouis"
+  },
+  "sources": [
+    "https://www.wikidata.org/wiki/Q124534958",
+    "https://en.wikipedia.org/wiki/Zane_Monlouis"
+  ],
+  "review": {
+    "status": "checked",
+    "flags": [
+      "no_photo",
+      "no_club_stats",
+      "no_national_spell"
+    ],
+    "evidence": [
+      {
+        "type": "fact",
+        "text": "Zane Monlouis was born on 16 October 2003.",
+        "quote": "Zane Monlouis (born 16 October 2003)",
+        "rejected": true,
+        "reason": "check: only repeats the birth date"
+      },
+      {
+        "type": "fact",
+        "text": "Monlouis began his career with Arsenal in May 2012.",
+        "quote": "Monlouis began his career with Arsenal in May 2012"
+      },
+      {
+        "type": "fact",
+        "text": "He turned professional in October 2020.",
+        "quote": "turning professional in October 2020"
+      },
+      {
+        "type": "fact",
+        "text": "Monlouis signed a two-year contract with Toronto FC in February 2025.",
+        "quote": "In February 2025, he signed a two-year contract (with options for a further two seasons) with Canadian Major League Soccer club Toronto FC"
+      },
+      {
+        "type": "event",
+        "text": "Monlouis began his career with Arsenal.",
+        "quote": "Monlouis began his career with Arsenal in May 2012",
+        "rejected": true,
+        "reason": "check: same quote as a kept fact"
+      },
+      {
+        "type": "event",
+        "text": "Monlouis turned professional.",
+        "quote": "turning professional in October 2020",
+        "rejected": true,
+        "reason": "check: same quote as a kept fact"
+      },
+      {
+        "type": "event",
+        "text": "Monlouis moved on loan to Reading.",
+        "quote": "He moved on loan to Reading in February 2024"
+      },
+      {
+        "type": "event",
+        "text": "Monlouis signed with Toronto FC.",
+        "quote": "In February 2025, he signed a two-year contract (with options for a further two seasons) with Canadian Major League Soccer club Toronto FC",
+        "rejected": true,
+        "reason": "check: same quote as a kept fact"
+      },
+      {
+        "type": "event",
+        "text": "Monlouis was placed on the season-ending injury list due to an abductor and rectus injury.",
+        "quote": "On 25 July 2025, Monlouis was placed on the season-ending injury list as a result of an abductor and rectus injury picked up in a match against the New York Red Bulls"
+      }
+    ],
+    "drafted_by": "qwen3.6-35b-a3b on agent07",
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
+  },
+  "team": "Toronto FC",
+  "squad_number": 12
+}

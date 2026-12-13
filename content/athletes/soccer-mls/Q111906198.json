@@ -1,0 +1,135 @@
+{
+  "id": "Q111906198",
+  "name": "Joaquín Valiente",
+  "sport": "soccer",
+  "reviewed": false,
+  "description": "Uruguayan footballer",
+  "birth_date": "2001-04-13",
+  "birth_place": "Colonia Valdense",
+  "countries": [
+    "Uruguay"
+  ],
+  "positions": [
+    "midfielder"
+  ],
+  "height_cm": 165,
+  "intro": {
+    "text": "Joaquín Valiente Cioli is a Uruguayan professional footballer who plays as a midfielder or winger for FC Dallas.",
+    "source_url": "https://en.wikipedia.org/wiki/Joaqu%C3%ADn_Valiente",
+    "licence": "CC BY-SA 4.0"
+  },
+  "photo": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/16/Joaquin_Valiente_NY_Red_Bulls_v_FC_Dallas_2_May_2026-35.jpg/960px-Joaquin_Valiente_NY_Red_Bulls_v_FC_Dallas_2_May_2026-35.jpg",
+    "page_url": "https://commons.wikimedia.org/wiki/File:Joaquin_Valiente_NY_Red_Bulls_v_FC_Dallas_2_May_2026-35.jpg",
+    "credit": "Bryan Berlin",
+    "licence": "CC BY-SA 4.0",
+    "licence_url": "https://creativecommons.org/licenses/by-sa/4.0"
+  },
+  "teams": [
+    {
+      "team_id": "Q642291",
+      "team_name": "FC Dallas",
+      "kind": "club",
+      "start": "2026",
+      "loan": false,
+      "stats": {}
+    }
+  ],
+  "awards": [],
+  "facts": [
+    {
+      "text": "Valiente helped Defensor Sporting win the Copa Uruguay in both 2023 and 2024.",
+      "source_url": "https://en.wikipedia.org/wiki/Joaqu%C3%ADn_Valiente"
+    }
+  ],
+  "events": [
+    {
+      "date": "2017",
+      "kind": "other",
+      "text": "Valiente joined the youth academy of Defensor Sporting.",
+      "source_url": "https://en.wikipedia.org/wiki/Joaqu%C3%ADn_Valiente"
+    },
+    {
+      "date": "2020",
+      "kind": "debut",
+      "text": "Valiente was promoted to the senior team of Defensor Sporting.",
+      "source_url": "https://en.wikipedia.org/wiki/Joaqu%C3%ADn_Valiente"
+    }
+  ],
+  "links": {
+    "wikipedia": "https://en.wikipedia.org/wiki/Joaqu%C3%ADn_Valiente",
+    "instagram": "joacovaliente10"
+  },
+  "sources": [
+    "https://www.wikidata.org/wiki/Q111906198",
+    "https://en.wikipedia.org/wiki/Joaqu%C3%ADn_Valiente",
+    "https://commons.wikimedia.org/wiki/File:Joaquin_Valiente_NY_Red_Bulls_v_FC_Dallas_2_May_2026-35.jpg"
+  ],
+  "review": {
+    "status": "checked",
+    "flags": [
+      "no_club_stats",
+      "fewer_than_3_facts",
+      "no_national_spell"
+    ],
+    "evidence": [
+      {
+        "type": "fact",
+        "text": "Joaquín Valiente was born on 13 April 2001 in Colonia Valdense, Uruguay.",
+        "quote": "Valiente was born on 13 April 2001. Born in Colonia Valdense, Uruguay, he is a native of the city.",
+        "rejected": true,
+        "reason": "check: only repeats the birth date"
+      },
+      {
+        "type": "fact",
+        "text": "Valiente made 105 league appearances and scored 13 goals for Defensor Sporting's senior team.",
+        "quote": "he made 105 league appearances and scored 13 goals",
+        "rejected": true
+      },
+      {
+        "type": "fact",
+        "text": "Valiente helped Defensor Sporting win the Copa Uruguay in both 2023 and 2024.",
+        "quote": "helped them win the 2023 Copa Uruguay and the 2024 Copa Uruguay."
+      },
+      {
+        "type": "fact",
+        "text": "Valiente made thirty-eight league appearances and scored five goals while on loan at Barcelona SC.",
+        "quote": "he made thirty-eight league appearances and scored five goals.",
+        "rejected": true
+      },
+      {
+        "type": "event",
+        "text": "Valiente joined the youth academy of Defensor Sporting.",
+        "quote": "he joined the youth academy of Uruguayan side Defensor Sporting in 2017"
+      },
+      {
+        "type": "event",
+        "text": "Valiente was promoted to the senior team of Defensor Sporting.",
+        "quote": "was promoted to the club's senior team in 2020"
+      },
+      {
+        "type": "event",
+        "text": "Valiente won the Copa Uruguay with Defensor Sporting.",
+        "quote": "helped them win the 2023 Copa Uruguay",
+        "rejected": true
+      },
+      {
+        "type": "event",
+        "text": "Valiente won the Copa Uruguay with Defensor Sporting.",
+        "quote": "and the 2024 Copa Uruguay.",
+        "rejected": true
+      },
+      {
+        "type": "event",
+        "text": "Valiente signed for FC Dallas.",
+        "quote": "During February 2026, he signed for American side FC Dallas.",
+        "rejected": true,
+        "reason": "check: transfer that repeats a team spell"
+      }
+    ],
+    "drafted_by": "qwen3.6-35b-a3b on agenta7",
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
+  },
+  "team": "FC Dallas",
+  "squad_number": 21
+}

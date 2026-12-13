@@ -1,0 +1,141 @@
+{
+  "id": "Q64167413",
+  "name": "Joseph Rosales",
+  "sport": "soccer",
+  "reviewed": false,
+  "description": "Honduran footballer",
+  "birth_date": "2000-11-06",
+  "birth_place": "Tegucigalpa",
+  "countries": [
+    "Honduras"
+  ],
+  "positions": [
+    "forward"
+  ],
+  "height_cm": 180,
+  "intro": {
+    "text": "Joseph Yerimid Rosales Erazo is a Honduran professional footballer who plays as a left-back and wide midfielder for Major League Soccer club Austin FC and the Honduras national team.",
+    "source_url": "https://en.wikipedia.org/wiki/Joseph_Rosales",
+    "licence": "CC BY-SA 4.0"
+  },
+  "teams": [
+    {
+      "team_id": "Q19828435",
+      "team_name": "Minnesota United FC",
+      "kind": "club",
+      "start": "2021",
+      "end": "2025",
+      "loan": false,
+      "stats": {}
+    },
+    {
+      "team_id": "Q60643348",
+      "team_name": "Austin FC",
+      "kind": "club",
+      "start": "2026",
+      "loan": false,
+      "stats": {}
+    }
+  ],
+  "awards": [],
+  "facts": [
+    {
+      "text": "Rosales was banned for three games by MLS in 2025 for using discriminatory language.",
+      "source_url": "https://en.wikipedia.org/wiki/Joseph_Rosales"
+    },
+    {
+      "text": "Minnesota United traded Rosales to Austin FC at the end of the 2025 season.",
+      "source_url": "https://en.wikipedia.org/wiki/Joseph_Rosales"
+    }
+  ],
+  "events": [
+    {
+      "date": "2022-03",
+      "kind": "other",
+      "text": "Rosales was called up to play for the Honduras senior national team.",
+      "source_url": "https://en.wikipedia.org/wiki/Joseph_Rosales"
+    },
+    {
+      "date": "2024-07",
+      "kind": "other",
+      "text": "Rosales's contract with Minnesota United was extended.",
+      "source_url": "https://en.wikipedia.org/wiki/Joseph_Rosales"
+    }
+  ],
+  "links": {
+    "wikipedia": "https://en.wikipedia.org/wiki/Joseph_Rosales"
+  },
+  "sources": [
+    "https://www.wikidata.org/wiki/Q64167413",
+    "https://en.wikipedia.org/wiki/Joseph_Rosales"
+  ],
+  "review": {
+    "status": "checked",
+    "flags": [
+      "no_photo",
+      "no_club_stats",
+      "fewer_than_3_facts",
+      "position_differs_from_list",
+      "no_national_spell"
+    ],
+    "evidence": [
+      {
+        "type": "fact",
+        "text": "Joseph Rosales was born on 6 November 2000.",
+        "quote": "Joseph Yerimid Rosales Erazo (born 6 November 2000)",
+        "rejected": true,
+        "reason": "check: only repeats the birth date"
+      },
+      {
+        "type": "fact",
+        "text": "Rosales played for C.A. Independiente de La Chorrera in the Liga Panameña de Fútbol before joining Minnesota United.",
+        "quote": "after three seasons with C.A. Independiente de La Chorrera of Liga Panemeña de Fútbol",
+        "rejected": true
+      },
+      {
+        "type": "fact",
+        "text": "Rosales was banned for three games by MLS in 2025 for using discriminatory language.",
+        "quote": "In 2025, Rosales was banned by MLS for three games for using discriminatory language against Emmanuel Sabbi of the Vancouver Whitecaps."
+      },
+      {
+        "type": "fact",
+        "text": "Minnesota United traded Rosales to Austin FC at the end of the 2025 season.",
+        "quote": "At the end of the 2025 season, Minnesota United traded Rosales to Austin FC for $1.5 million in General Allocation Money."
+      },
+      {
+        "type": "event",
+        "text": "Rosales joined Minnesota United on loan.",
+        "quote": "Rosales joined Minnesota United on loan in August, 2021",
+        "rejected": true,
+        "reason": "check: transfer that repeats a team spell"
+      },
+      {
+        "type": "event",
+        "text": "Rosales made 24 appearances in the MLS season for Minnesota United.",
+        "quote": "After making 24 appearances in the 2022 MLS season",
+        "rejected": true
+      },
+      {
+        "type": "event",
+        "text": "Rosales was called up to play for the Honduras senior national team.",
+        "quote": "In March, 2022, Rosales was called up to play for the senior national team."
+      },
+      {
+        "type": "event",
+        "text": "Rosales's contract with Minnesota United was extended.",
+        "quote": "His contract with Minnesota United was extended in July 2024."
+      },
+      {
+        "type": "event",
+        "text": "Rosales was traded to Austin FC for $1.5 million in General Allocation Money.",
+        "quote": "At the end of the 2025 season, Minnesota United traded Rosales to Austin FC for $1.5 million in General Allocation Money.",
+        "rejected": true,
+        "reason": "check: same quote as a kept fact"
+      }
+    ],
+    "drafted_by": "qwen3.6-35b-a3b on agenta7",
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
+  },
+  "team": "Austin FC",
+  "squad_number": 30
+}

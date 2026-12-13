@@ -1,0 +1,161 @@
+{
+  "id": "Q14831169",
+  "name": "Jamal Thiaré",
+  "sport": "soccer",
+  "reviewed": false,
+  "description": "Senegalese association football player",
+  "birth_date": "1993-03-31",
+  "birth_place": "Kaolack",
+  "countries": [
+    "Senegal"
+  ],
+  "positions": [
+    "forward"
+  ],
+  "height_cm": 181,
+  "intro": {
+    "text": "Jamal Thiaré is a Senegalese professional footballer who plays as a striker for Major League Soccer club Columbus Crew.",
+    "source_url": "https://en.wikipedia.org/wiki/Jamal_Thiar%C3%A9",
+    "licence": "CC BY-SA 4.0"
+  },
+  "photo": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f3/Jamal_Thiare_Red_Bull_Atlanta_5.31.25-13_%28cropped%29.jpg/960px-Jamal_Thiare_Red_Bull_Atlanta_5.31.25-13_%28cropped%29.jpg",
+    "page_url": "https://commons.wikimedia.org/wiki/File:Jamal_Thiare_Red_Bull_Atlanta_5.31.25-13_(cropped).jpg",
+    "credit": "Bryan Berlin",
+    "licence": "CC BY-SA 4.0",
+    "licence_url": "https://creativecommons.org/licenses/by-sa/4.0"
+  },
+  "teams": [
+    {
+      "team_id": "Q19585",
+      "team_name": "Royal Charleroi S.C.",
+      "kind": "club",
+      "start": "2013",
+      "end": "2015",
+      "loan": false,
+      "stats": {
+        "appearances": 15,
+        "goals": 1
+      }
+    },
+    {
+      "team_id": "Q3550489",
+      "team_name": "US Avranches",
+      "kind": "club",
+      "start": "2014",
+      "end": "2015",
+      "loan": true,
+      "stats": {
+        "appearances": 7,
+        "goals": 1
+      }
+    },
+    {
+      "team_id": "Q3550489",
+      "team_name": "US Avranches",
+      "kind": "club",
+      "start": "2015",
+      "loan": false,
+      "stats": {}
+    },
+    {
+      "team_id": "Q16836317",
+      "team_name": "Atlanta United FC",
+      "kind": "club",
+      "start": "2023",
+      "end": "2025",
+      "loan": false,
+      "stats": {}
+    },
+    {
+      "team_id": "Q457163",
+      "team_name": "Columbus Crew",
+      "kind": "club",
+      "start": "2026",
+      "loan": false,
+      "stats": {}
+    }
+  ],
+  "awards": [],
+  "facts": [
+    {
+      "text": "Thiaré secured a loan move to Belgian club Royal Charleroi in January 2013.",
+      "source_url": "https://en.wikipedia.org/wiki/Jamal_Thiar%C3%A9"
+    },
+    {
+      "text": "Thiaré moved to Ligue 2 side Le Havre AC on 25 May 2018.",
+      "source_url": "https://en.wikipedia.org/wiki/Jamal_Thiar%C3%A9"
+    }
+  ],
+  "events": [],
+  "links": {
+    "wikipedia": "https://en.wikipedia.org/wiki/Jamal_Thiar%C3%A9"
+  },
+  "sources": [
+    "https://www.wikidata.org/wiki/Q14831169",
+    "https://en.wikipedia.org/wiki/Jamal_Thiar%C3%A9",
+    "https://commons.wikimedia.org/wiki/File:Jamal_Thiare_Red_Bull_Atlanta_5.31.25-13_(cropped).jpg"
+  ],
+  "review": {
+    "status": "checked",
+    "flags": [
+      "fewer_than_3_facts",
+      "no_national_spell"
+    ],
+    "evidence": [
+      {
+        "type": "fact",
+        "text": "Jamal Thiaré is a Senegalese professional footballer born on 31 March 1993.",
+        "quote": "Jamal Thiaré (born 31 March 1993) is a Senegalese professional footballer",
+        "rejected": true,
+        "reason": "check: only repeats the birth date"
+      },
+      {
+        "type": "fact",
+        "text": "Thiaré won the Championnat National Golden Boot during the 2017–18 season after scoring 14 league goals.",
+        "quote": "scoring 14 league goals and winning the Championnat National Golden Boot",
+        "rejected": true
+      },
+      {
+        "type": "fact",
+        "text": "Thiaré secured a loan move to Belgian club Royal Charleroi in January 2013.",
+        "quote": "before he secured a loan move to Belgian club Royal Charleroi in January 2013"
+      },
+      {
+        "type": "fact",
+        "text": "Thiaré moved to Ligue 2 side Le Havre AC on 25 May 2018.",
+        "quote": "On 25 May 2018, Thiaré moved to Ligue 2 side Le Havre AC"
+      },
+      {
+        "type": "event",
+        "text": "Thiaré made his debut for Royal Charleroi against OH Leuven.",
+        "quote": "He made his debut for the club on 6 April against OH Leuven",
+        "rejected": true
+      },
+      {
+        "type": "event",
+        "text": "Thiaré was transferred permanently to Charleroi on a three-year deal.",
+        "quote": "He was transferred permanently to Charleroi on 14 May 2013 on a three-year deal",
+        "rejected": true,
+        "reason": "check: transfer that repeats a team spell"
+      },
+      {
+        "type": "event",
+        "text": "Thiaré moved to Le Havre AC.",
+        "quote": "On 25 May 2018, Thiaré moved to Ligue 2 side Le Havre AC",
+        "rejected": true,
+        "reason": "check: same quote as a kept fact"
+      },
+      {
+        "type": "event",
+        "text": "Thiaré won the Championnat National Golden Boot.",
+        "quote": "winning the Championnat National Golden Boot",
+        "rejected": true
+      }
+    ],
+    "drafted_by": "qwen3.6-35b-a3b on agenta7",
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
+  },
+  "team": "Columbus Crew",
+  "squad_number": 19
+}

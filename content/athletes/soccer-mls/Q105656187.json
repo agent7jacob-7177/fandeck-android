@@ -1,0 +1,123 @@
+{
+  "id": "Q105656187",
+  "name": "Archie Goodwin",
+  "sport": "soccer",
+  "reviewed": false,
+  "description": "Australian soccer player",
+  "birth_date": "2004-11-07",
+  "birth_place": "Newcastle",
+  "countries": [
+    "Australia"
+  ],
+  "positions": [
+    "forward"
+  ],
+  "intro": {
+    "text": "Archie Stuart Wayne Goodwin is an Australian professional soccer player who plays as a striker for Major League Soccer club Charlotte FC.",
+    "source_url": "https://en.wikipedia.org/wiki/Archie_Goodwin_(soccer)",
+    "licence": "CC BY-SA 4.0"
+  },
+  "photo": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/cd/Archie_Goodwin_NYCFC_v_Charlotte_20_Sep_2025-152.jpg/960px-Archie_Goodwin_NYCFC_v_Charlotte_20_Sep_2025-152.jpg",
+    "page_url": "https://commons.wikimedia.org/wiki/File:Archie_Goodwin_NYCFC_v_Charlotte_20_Sep_2025-152.jpg",
+    "credit": "Bryan Berlin",
+    "licence": "CC BY-SA 4.0",
+    "licence_url": "https://creativecommons.org/licenses/by-sa/4.0"
+  },
+  "teams": [
+    {
+      "team_id": "Q78944434",
+      "team_name": "Charlotte FC",
+      "kind": "club",
+      "start": "2025",
+      "loan": false,
+      "stats": {}
+    }
+  ],
+  "awards": [],
+  "facts": [
+    {
+      "text": "Goodwin signed for Adelaide United on a four-year deal on 6 June 2024.",
+      "source_url": "https://en.wikipedia.org/wiki/Archie_Goodwin_(soccer)"
+    }
+  ],
+  "events": [],
+  "links": {
+    "wikipedia": "https://en.wikipedia.org/wiki/Archie_Goodwin_(soccer)"
+  },
+  "sources": [
+    "https://www.wikidata.org/wiki/Q105656187",
+    "https://en.wikipedia.org/wiki/Archie_Goodwin_(soccer)",
+    "https://commons.wikimedia.org/wiki/File:Archie_Goodwin_NYCFC_v_Charlotte_20_Sep_2025-152.jpg"
+  ],
+  "review": {
+    "status": "checked",
+    "flags": [
+      "no_club_stats",
+      "fewer_than_3_facts",
+      "no_national_spell"
+    ],
+    "evidence": [
+      {
+        "type": "fact",
+        "text": "Archie Goodwin was born on 7 November 2004 in Newcastle, New South Wales.",
+        "quote": "Goodwin was born on 7 November 2004 in Newcastle, New South Wales.",
+        "rejected": true,
+        "reason": "check: only repeats the birth date"
+      },
+      {
+        "type": "fact",
+        "text": "Goodwin became the youngest goalscorer in Newcastle Jets history at the age of 16 years and 151 days.",
+        "quote": "Aged 16 years and 151 days, he became the club's youngest goalscorer",
+        "rejected": true
+      },
+      {
+        "type": "fact",
+        "text": "Goodwin won the A-League Golden Boot in the 2024–25 season with 13 goals, becoming the youngest player to ever win the award.",
+        "quote": "earning the 2024–25 A-League Golden Boot, joint with Adrian Segecic, the youngest player to win the award.",
+        "rejected": true
+      },
+      {
+        "type": "fact",
+        "text": "Goodwin signed for Adelaide United on a four-year deal on 6 June 2024.",
+        "quote": "On 6 June 2024, Goodwin signed for Adelaide United on a four-year deal."
+      },
+      {
+        "type": "event",
+        "text": "Goodwin made his professional debut for Newcastle Jets as a substitute in a 1–0 league win over Melbourne Victory.",
+        "quote": "Goodwin made his professional debut as a substitute on 21 February 2021 in a 1–0 league win over Melbourne Victory",
+        "rejected": true
+      },
+      {
+        "type": "event",
+        "text": "Goodwin scored his first goal for Newcastle Jets, becoming the club's youngest goalscorer.",
+        "quote": "He scored his first goal for the club on 10 June 2021... Aged 16 years and 151 days, he became the club's youngest goalscorer",
+        "rejected": true
+      },
+      {
+        "type": "event",
+        "text": "Goodwin became the youngest player to score a brace in the A-League after scoring two goals against Sydney FC.",
+        "quote": "Goodwin made his return to the first-team four days later, scoring two goals in a 2–0 victory over Sydney FC, and in doing so, became the youngest player to score a brace in the league.",
+        "rejected": true
+      },
+      {
+        "type": "event",
+        "text": "Goodwin signed for Adelaide United on a four-year deal.",
+        "quote": "On 6 June 2024, Goodwin signed for Adelaide United on a four-year deal.",
+        "rejected": true,
+        "reason": "check: same quote as a kept fact"
+      },
+      {
+        "type": "event",
+        "text": "Goodwin signed for Charlotte FC on a three and a half year deal.",
+        "quote": "On 13 August 2025, Goodwin signed for Major League Soccer side Charlotte FC on a three and a half year deal.",
+        "rejected": true,
+        "reason": "check: transfer that repeats a team spell"
+      }
+    ],
+    "drafted_by": "qwen3.6-35b-a3b on agenta7",
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
+  },
+  "team": "Charlotte FC",
+  "squad_number": 7
+}

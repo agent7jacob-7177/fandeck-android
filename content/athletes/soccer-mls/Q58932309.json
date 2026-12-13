@@ -1,0 +1,143 @@
+{
+  "id": "Q58932309",
+  "name": "Thomas Hasal",
+  "sport": "soccer",
+  "reviewed": false,
+  "description": "Canadian soccer player",
+  "birth_date": "1999-07-09",
+  "birth_place": "Cambridge",
+  "countries": [
+    "Canada"
+  ],
+  "positions": [
+    "goalkeeper"
+  ],
+  "height_cm": 191,
+  "intro": {
+    "text": "Thomas Hasal is a Canadian professional soccer player who plays as a goalkeeper for Major League Soccer club Los Angeles FC.",
+    "source_url": "https://en.wikipedia.org/wiki/Thomas_Hasal",
+    "licence": "CC BY-SA 4.0"
+  },
+  "photo": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d0/Thomas_Hasal_NYCFC_v_LAFC_17_October_2026-035.jpg/960px-Thomas_Hasal_NYCFC_v_LAFC_17_October_2026-035.jpg",
+    "page_url": "https://commons.wikimedia.org/wiki/File:Thomas_Hasal_NYCFC_v_LAFC_17_October_2026-035.jpg",
+    "credit": "Bryan Berlin",
+    "licence": "CC BY-SA 4.0",
+    "licence_url": "https://creativecommons.org/licenses/by-sa/4.0"
+  },
+  "teams": [
+    {
+      "team_id": "Q196107",
+      "team_name": "Vancouver Whitecaps FC",
+      "kind": "club",
+      "start": "2020",
+      "end": "2023",
+      "loan": false,
+      "stats": {}
+    },
+    {
+      "team_id": "Q18380286",
+      "team_name": "Los Angeles FC",
+      "kind": "club",
+      "start": "2024",
+      "loan": false,
+      "stats": {}
+    }
+  ],
+  "awards": [],
+  "facts": [
+    {
+      "text": "Hasal signed with Los Angeles FC on June 5, 2024, through 2025 with an option for 2026.",
+      "source_url": "https://en.wikipedia.org/wiki/Thomas_Hasal"
+    },
+    {
+      "text": "Hasal made his MLS debut on July 19, 2020, as a substitute against the Seattle Sounders FC.",
+      "source_url": "https://en.wikipedia.org/wiki/Thomas_Hasal"
+    }
+  ],
+  "events": [],
+  "links": {
+    "wikipedia": "https://en.wikipedia.org/wiki/Thomas_Hasal",
+    "official_site": "http://thomashasal.com",
+    "instagram": "thomashasal"
+  },
+  "sources": [
+    "https://www.wikidata.org/wiki/Q58932309",
+    "https://en.wikipedia.org/wiki/Thomas_Hasal",
+    "https://commons.wikimedia.org/wiki/File:Thomas_Hasal_NYCFC_v_LAFC_17_October_2026-035.jpg"
+  ],
+  "review": {
+    "status": "checked",
+    "flags": [
+      "no_club_stats",
+      "fewer_than_3_facts",
+      "no_national_spell"
+    ],
+    "evidence": [
+      {
+        "type": "fact",
+        "text": "Thomas Hasal was born on July 9, 1999, in Cambridge, Ontario.",
+        "quote": "Thomas Hasal (born July 9, 1999) is a Canadian professional soccer player",
+        "rejected": true
+      },
+      {
+        "type": "fact",
+        "text": "Hasal won the Canadian Championship with Vancouver Whitecaps FC in 2023.",
+        "quote": "Canadian Championship: 2023",
+        "rejected": true
+      },
+      {
+        "type": "fact",
+        "text": "Hasal signed with Los Angeles FC on June 5, 2024, through 2025 with an option for 2026.",
+        "quote": "On June 5, 2024, Hasal signed with Los Angeles FC through 2025 with an option for 2026."
+      },
+      {
+        "type": "fact",
+        "text": "Hasal made his MLS debut on July 19, 2020, as a substitute against the Seattle Sounders FC.",
+        "quote": "he made his debut on July 19, 2020, coming on as a substitute against the Seattle Sounders FC"
+      },
+      {
+        "type": "fact",
+        "text": "Hasal suffered a fractured tibia and concussion in September 2020, causing him to lose his starting role.",
+        "quote": "would lose that role after suffering a fractured tibia and concussion, in September 2020.",
+        "rejected": true
+      },
+      {
+        "type": "event",
+        "text": "Thomas Hasal made his professional MLS debut as a substitute against the Seattle Sounders FC.",
+        "quote": "he made his debut on July 19, 2020, coming on as a substitute against the Seattle Sounders FC",
+        "rejected": true,
+        "reason": "check: same quote as a kept fact"
+      },
+      {
+        "type": "event",
+        "text": "Hasal made his first start, keeping a clean sheet in a 2–0 victory.",
+        "quote": "He made his first start in the next match on July 23, keeping a clean sheet in a 2–0 victory.",
+        "rejected": true
+      },
+      {
+        "type": "event",
+        "text": "Hasal suffered a fractured tibia and concussion, ending his tenure as the starting goalkeeper.",
+        "quote": "would lose that role after suffering a fractured tibia and concussion, in September 2020.",
+        "rejected": true
+      },
+      {
+        "type": "event",
+        "text": "Hasal suffered a fractured finger, putting him out of action.",
+        "quote": "However, on May 8, he suffered a fractured finger, putting him out of action.",
+        "rejected": true
+      },
+      {
+        "type": "event",
+        "text": "Hasal signed with Los Angeles FC through 2025 with an option for 2026.",
+        "quote": "On June 5, 2024, Hasal signed with Los Angeles FC through 2025 with an option for 2026.",
+        "rejected": true,
+        "reason": "check: same quote as a kept fact"
+      }
+    ],
+    "drafted_by": "qwen3.6-35b-a3b on agenta7",
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
+  },
+  "team": "Los Angeles FC",
+  "squad_number": 12
+}

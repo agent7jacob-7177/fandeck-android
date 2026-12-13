@@ -1,0 +1,134 @@
+{
+  "id": "Q121362296",
+  "name": "Mateja Đorđević",
+  "sport": "soccer",
+  "reviewed": false,
+  "description": "Serbian footballer",
+  "birth_date": "2003-01-17",
+  "birth_place": "Kruševac",
+  "countries": [
+    "Serbia"
+  ],
+  "positions": [
+    "defender"
+  ],
+  "height_cm": 191,
+  "intro": {
+    "text": "Mateja Đorđević is a Serbian professional footballer who plays as a defender for Austin FC.",
+    "source_url": "https://en.wikipedia.org/wiki/Mateja_%C4%90or%C4%91evi%C4%87",
+    "licence": "CC BY-SA 4.0"
+  },
+  "teams": [
+    {
+      "team_id": "Q60643348",
+      "team_name": "Austin FC",
+      "kind": "club",
+      "start": "2025",
+      "loan": false,
+      "stats": {}
+    }
+  ],
+  "awards": [],
+  "facts": [
+    {
+      "text": "He joined the youth academy of Partizan in 2018.",
+      "source_url": "https://en.wikipedia.org/wiki/Mateja_%C4%90or%C4%91evi%C4%87"
+    },
+    {
+      "text": "He is a right-footed defender.",
+      "source_url": "https://en.wikipedia.org/wiki/Mateja_%C4%90or%C4%91evi%C4%87"
+    }
+  ],
+  "events": [
+    {
+      "date": "2022",
+      "kind": "other",
+      "text": "He signed for Voždovac ahead of the second half of the 2022–23 season.",
+      "source_url": "https://en.wikipedia.org/wiki/Mateja_%C4%90or%C4%91evi%C4%87"
+    },
+    {
+      "date": "2023",
+      "kind": "other",
+      "text": "He signed for TSC.",
+      "source_url": "https://en.wikipedia.org/wiki/Mateja_%C4%90or%C4%91evi%C4%87"
+    },
+    {
+      "date": "2023",
+      "kind": "other",
+      "text": "He played for the Serbia national under-21 football team during September and November.",
+      "source_url": "https://en.wikipedia.org/wiki/Mateja_%C4%90or%C4%91evi%C4%87"
+    }
+  ],
+  "links": {
+    "wikipedia": "https://en.wikipedia.org/wiki/Mateja_%C4%90or%C4%91evi%C4%87"
+  },
+  "sources": [
+    "https://www.wikidata.org/wiki/Q121362296",
+    "https://en.wikipedia.org/wiki/Mateja_%C4%90or%C4%91evi%C4%87"
+  ],
+  "review": {
+    "status": "checked",
+    "flags": [
+      "no_photo",
+      "no_club_stats",
+      "fewer_than_3_facts",
+      "no_national_spell"
+    ],
+    "evidence": [
+      {
+        "type": "fact",
+        "text": "Mateja Đorđević was born on 17 January 2003 in Serbia.",
+        "quote": "born 17 January 2003",
+        "rejected": true
+      },
+      {
+        "type": "fact",
+        "text": "He joined the youth academy of Partizan in 2018.",
+        "quote": "he joined the youth academy of Serbian side Partizan in 2018"
+      },
+      {
+        "type": "fact",
+        "text": "He signed for the American side Austin FC eighteen months after joining TSC in 2023.",
+        "quote": "Eighteen months later, he signed for American side Austin FC.",
+        "rejected": true
+      },
+      {
+        "type": "fact",
+        "text": "He is a right-footed defender.",
+        "quote": "Đorđević plays as a defender and is right-footed."
+      },
+      {
+        "type": "event",
+        "text": "Đorđević joined the youth academy of Partizan.",
+        "quote": "he joined the youth academy of Serbian side Partizan in 2018",
+        "rejected": true,
+        "reason": "check: same quote as a kept fact"
+      },
+      {
+        "type": "event",
+        "text": "He was promoted to the senior team of Partizan.",
+        "quote": "was promoted to the club's senior team in 2021",
+        "rejected": true
+      },
+      {
+        "type": "event",
+        "text": "He signed for Voždovac ahead of the second half of the 2022–23 season.",
+        "quote": "Ahead of the second half of the 2022–23 season, he signed for Serbian side Voždovac"
+      },
+      {
+        "type": "event",
+        "text": "He signed for TSC.",
+        "quote": "he signed for Serbian side TSC in 2023"
+      },
+      {
+        "type": "event",
+        "text": "He played for the Serbia national under-21 football team during September and November.",
+        "quote": "During September and November 2023, he played for the Serbia national under-21 football team"
+      }
+    ],
+    "drafted_by": "qwen3.6-35b-a3b on agenta7",
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
+  },
+  "team": "Austin FC",
+  "squad_number": 35
+}

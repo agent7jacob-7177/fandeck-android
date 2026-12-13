@@ -1,0 +1,138 @@
+{
+  "id": "Q104835054",
+  "name": "Jimer Fory",
+  "sport": "soccer",
+  "reviewed": false,
+  "description": "Colombian footballer",
+  "birth_date": "2002-05-24",
+  "birth_place": "Santander de Quilichao",
+  "countries": [
+    "Colombia"
+  ],
+  "positions": [
+    "defender"
+  ],
+  "height_cm": 187,
+  "intro": {
+    "text": "Jimer Esteban Fory Mejia is a Colombian professional footballer who plays as a defender for Major League Soccer side Portland Timbers. He is a Colombia U23 international.",
+    "source_url": "https://en.wikipedia.org/wiki/Jimer_Fory",
+    "licence": "CC BY-SA 4.0"
+  },
+  "teams": [
+    {
+      "team_id": "Q7156",
+      "team_name": "FC Barcelona",
+      "kind": "club",
+      "start": "2020",
+      "loan": false,
+      "stats": {}
+    },
+    {
+      "team_id": "Q1031200",
+      "team_name": "Portland Timbers",
+      "kind": "club",
+      "start": "2025",
+      "loan": false,
+      "stats": {}
+    }
+  ],
+  "awards": [],
+  "facts": [
+    {
+      "text": "He is a Colombia U23 international.",
+      "source_url": "https://en.wikipedia.org/wiki/Jimer_Fory"
+    },
+    {
+      "text": "He signed with the Portland Timbers on a four-year deal.",
+      "source_url": "https://en.wikipedia.org/wiki/Jimer_Fory"
+    }
+  ],
+  "events": [
+    {
+      "date": "2022",
+      "kind": "other",
+      "text": "He played on loan at Deportivo Pereira from Atletico Nacional.",
+      "source_url": "https://en.wikipedia.org/wiki/Jimer_Fory"
+    },
+    {
+      "date": "2024-01",
+      "kind": "other",
+      "text": "He joined Independiente Medellin on loan from Atletico Nacional.",
+      "source_url": "https://en.wikipedia.org/wiki/Jimer_Fory"
+    },
+    {
+      "date": "2024-11",
+      "kind": "other",
+      "text": "Atlético Nacional filed a lawsuit against Independiente Medellín regarding alleged lack of payments for Fory.",
+      "source_url": "https://en.wikipedia.org/wiki/Jimer_Fory"
+    }
+  ],
+  "links": {
+    "wikipedia": "https://en.wikipedia.org/wiki/Jimer_Fory"
+  },
+  "sources": [
+    "https://www.wikidata.org/wiki/Q104835054",
+    "https://en.wikipedia.org/wiki/Jimer_Fory"
+  ],
+  "review": {
+    "status": "checked",
+    "flags": [
+      "no_photo",
+      "no_club_stats",
+      "fewer_than_3_facts",
+      "no_national_spell"
+    ],
+    "evidence": [
+      {
+        "type": "fact",
+        "text": "Jimer Fory was born on 24 May 2002.",
+        "quote": "Jimer Esteban Fory Mejia (born 24 May 2002)",
+        "rejected": true,
+        "reason": "check: only repeats the birth date"
+      },
+      {
+        "type": "fact",
+        "text": "He plays as a left back.",
+        "quote": "A left back",
+        "rejected": true,
+        "reason": "check: present-tense club or role claim"
+      },
+      {
+        "type": "fact",
+        "text": "He is a Colombia U23 international.",
+        "quote": "He is a Colombia U23 international."
+      },
+      {
+        "type": "fact",
+        "text": "He signed with the Portland Timbers on a four-year deal.",
+        "quote": "Fory signed with Major League Soccer side Portland Timbers on a four-year deal."
+      },
+      {
+        "type": "event",
+        "text": "He played on loan at Deportivo Pereira from Atletico Nacional.",
+        "quote": "he played on loan at Deportivo Pereira from Atletico Nacional in 2022 and 2023."
+      },
+      {
+        "type": "event",
+        "text": "He joined Independiente Medellin on loan from Atletico Nacional.",
+        "quote": "He joined Independiente Medellin in January 2024 on loan from Atletico Nacional."
+      },
+      {
+        "type": "event",
+        "text": "Atlético Nacional filed a lawsuit against Independiente Medellín regarding alleged lack of payments for Fory.",
+        "quote": "In November 2024, Atlético Nacional were reported to have a filed a lawsuit against Independiente Medellín due to alleged lack of payments from the Fory move."
+      },
+      {
+        "type": "event",
+        "text": "He signed with the Portland Timbers.",
+        "quote": "On 4 February 2025, Fory signed with Major League Soccer side Portland Timbers",
+        "rejected": true,
+        "reason": "check: transfer that repeats a team spell"
+      }
+    ],
+    "drafted_by": "qwen3.6-35b-a3b on agent7",
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
+  },
+  "team": "Portland Timbers",
+  "squad_number": 27
+}

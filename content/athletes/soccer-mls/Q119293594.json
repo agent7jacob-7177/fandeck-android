@@ -1,0 +1,153 @@
+{
+  "id": "Q119293594",
+  "name": "Devin Padelford",
+  "sport": "soccer",
+  "reviewed": false,
+  "description": "American soccer player",
+  "birth_date": "2003-01-03",
+  "birth_place": "Maplewood",
+  "countries": [
+    "United States"
+  ],
+  "positions": [
+    "defender"
+  ],
+  "height_cm": 183,
+  "intro": {
+    "text": "Devin Padelford is an American professional soccer player who plays as a fullback for Major League Soccer club New York Red Bulls, on loan from Minnesota United.",
+    "source_url": "https://en.wikipedia.org/wiki/Devin_Padelford",
+    "licence": "CC BY-SA 4.0"
+  },
+  "photo": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2a/Devin_Padelford_Red_Bulls_v_San_Diego_10_October_2026-073.jpg/960px-Devin_Padelford_Red_Bulls_v_San_Diego_10_October_2026-073.jpg",
+    "page_url": "https://commons.wikimedia.org/wiki/File:Devin_Padelford_Red_Bulls_v_San_Diego_10_October_2026-073.jpg",
+    "credit": "Bryan Berlin",
+    "licence": "CC BY-SA 4.0",
+    "licence_url": "https://creativecommons.org/licenses/by-sa/4.0"
+  },
+  "teams": [
+    {
+      "team_id": "Q19828435",
+      "team_name": "Minnesota United FC",
+      "kind": "club",
+      "start": "2023",
+      "loan": false,
+      "stats": {}
+    },
+    {
+      "team_id": "Q66642491",
+      "team_name": "St. Louis City SC",
+      "kind": "club",
+      "start": "2025",
+      "end": "2025",
+      "loan": false,
+      "stats": {}
+    },
+    {
+      "team_id": "Q204220",
+      "team_name": "Red Bull New York",
+      "kind": "club",
+      "start": "2026",
+      "loan": false,
+      "stats": {}
+    }
+  ],
+  "awards": [],
+  "facts": [
+    {
+      "text": "Padelford graduated from Woodbury High School in 2021, where he was named All-State and Conference Player of the Year.",
+      "source_url": "https://en.wikipedia.org/wiki/Devin_Padelford"
+    },
+    {
+      "text": "He signed a three-year homegrown player contract with Minnesota United on March 10, 2022.",
+      "source_url": "https://en.wikipedia.org/wiki/Devin_Padelford"
+    },
+    {
+      "text": "Padelford made his MLS debut on June 3, 2023, starting in a match against Toronto FC.",
+      "source_url": "https://en.wikipedia.org/wiki/Devin_Padelford"
+    }
+  ],
+  "events": [
+    {
+      "date": "2019",
+      "kind": "milestone",
+      "text": "Padelford helped St. Croix Soccer Club win the Las Vegas Cup.",
+      "source_url": "https://en.wikipedia.org/wiki/Devin_Padelford"
+    }
+  ],
+  "links": {
+    "wikipedia": "https://en.wikipedia.org/wiki/Devin_Padelford"
+  },
+  "sources": [
+    "https://www.wikidata.org/wiki/Q119293594",
+    "https://en.wikipedia.org/wiki/Devin_Padelford",
+    "https://commons.wikimedia.org/wiki/File:Devin_Padelford_Red_Bulls_v_San_Diego_10_October_2026-073.jpg"
+  ],
+  "review": {
+    "status": "checked",
+    "flags": [
+      "no_club_stats",
+      "no_national_spell"
+    ],
+    "evidence": [
+      {
+        "type": "fact",
+        "text": "Devin Padelford is an American professional soccer player born on January 3, 2003.",
+        "quote": "Devin Padelford (born January 3, 2003) is an American professional soccer player",
+        "rejected": true,
+        "reason": "check: only repeats the birth date"
+      },
+      {
+        "type": "fact",
+        "text": "Padelford graduated from Woodbury High School in 2021, where he was named All-State and Conference Player of the Year.",
+        "quote": "He graduated from Woodbury High School in 2021, where he was named All-State and Conference Player of the Year in 2021."
+      },
+      {
+        "type": "fact",
+        "text": "He signed a three-year homegrown player contract with Minnesota United on March 10, 2022.",
+        "quote": "On March 10, 2022, Padelford signed a three-year homegrown player contract with Major League Soccer side Minnesota United."
+      },
+      {
+        "type": "fact",
+        "text": "Padelford made his MLS debut on June 3, 2023, starting in a match against Toronto FC.",
+        "quote": "On June 3, 2023, Padelford made his MLS debut, starting in a 1–1 draw at home to Toronto FC."
+      },
+      {
+        "type": "event",
+        "text": "Padelford helped St. Croix Soccer Club win the Las Vegas Cup.",
+        "quote": "helping the team to win the Las Vegas Cup in 2019"
+      },
+      {
+        "type": "event",
+        "text": "Padelford helped St. Croix Soccer Club become State Champions.",
+        "quote": "become State Champions in 2019 and 2021",
+        "rejected": true
+      },
+      {
+        "type": "event",
+        "text": "Padelford signed a three-year homegrown player contract with Minnesota United.",
+        "quote": "On March 10, 2022, Padelford signed a three-year homegrown player contract with Major League Soccer side Minnesota United.",
+        "rejected": true,
+        "reason": "check: same quote as a kept fact"
+      },
+      {
+        "type": "event",
+        "text": "Padelford made his MLS debut starting in a 1–1 draw against Toronto FC.",
+        "quote": "On June 3, 2023, Padelford made his MLS debut, starting in a 1–1 draw at home to Toronto FC.",
+        "rejected": true,
+        "reason": "check: same quote as a kept fact"
+      },
+      {
+        "type": "event",
+        "text": "St. Louis City announced the signing of Padelford on loan from Minnesota United.",
+        "quote": "On July 22, 2025, St. Louis City announced the signing of Padelford on loan from Minnesota United.",
+        "rejected": true,
+        "reason": "check: transfer that repeats a team spell"
+      }
+    ],
+    "drafted_by": "qwen3.6-35b-a3b on agenta7",
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
+  },
+  "team": "Minnesota United FC",
+  "squad_number": 2
+}

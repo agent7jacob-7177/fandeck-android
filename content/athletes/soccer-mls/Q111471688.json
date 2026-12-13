@@ -1,0 +1,154 @@
+{
+  "id": "Q111471688",
+  "name": "Noah Cobb",
+  "sport": "soccer",
+  "reviewed": false,
+  "description": "American soccer player",
+  "birth_date": "2005-07-20",
+  "birth_place": "Chattanooga",
+  "countries": [
+    "United States"
+  ],
+  "positions": [
+    "defender"
+  ],
+  "height_cm": 185,
+  "intro": {
+    "text": "Noah Cobb is an American professional soccer player who plays as a center-back for Major League Soccer club Colorado Rapids.",
+    "source_url": "https://en.wikipedia.org/wiki/Noah_Cobb",
+    "licence": "CC BY-SA 4.0"
+  },
+  "photo": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1a/Noah_Cobb_Red_Bull_Atlanta_5.31.25-08_%28cropped%29.jpg/960px-Noah_Cobb_Red_Bull_Atlanta_5.31.25-08_%28cropped%29.jpg",
+    "page_url": "https://commons.wikimedia.org/wiki/File:Noah_Cobb_Red_Bull_Atlanta_5.31.25-08_(cropped).jpg",
+    "credit": "Bryan Berlin",
+    "licence": "CC BY-SA 4.0",
+    "licence_url": "https://creativecommons.org/licenses/by-sa/4.0"
+  },
+  "teams": [
+    {
+      "team_id": "Q16836317",
+      "team_name": "Atlanta United FC",
+      "kind": "club",
+      "start": "2022",
+      "end": "2025",
+      "loan": false,
+      "stats": {}
+    },
+    {
+      "team_id": "Q642408",
+      "team_name": "Colorado Rapids",
+      "kind": "club",
+      "start": "2025",
+      "loan": false,
+      "stats": {}
+    }
+  ],
+  "awards": [],
+  "facts": [
+    {
+      "text": "Cobb played club soccer with Chattanooga FC before joining the Atlanta United academy.",
+      "source_url": "https://en.wikipedia.org/wiki/Noah_Cobb"
+    },
+    {
+      "text": "Cobb appeared eleven times for Atlanta United 2 during the 2021 season.",
+      "source_url": "https://en.wikipedia.org/wiki/Noah_Cobb"
+    },
+    {
+      "text": "Cobb signed a full professional contract with Atlanta United 2 on March 23, 2022.",
+      "source_url": "https://en.wikipedia.org/wiki/Noah_Cobb"
+    },
+    {
+      "text": "The Colorado Rapids acquired Cobb in exchange for $525,000 in general allocation money.",
+      "source_url": "https://en.wikipedia.org/wiki/Noah_Cobb"
+    }
+  ],
+  "events": [
+    {
+      "date": "2023",
+      "kind": "other",
+      "text": "Cobb became an Atlanta United player on a homegrown player deal.",
+      "source_url": "https://en.wikipedia.org/wiki/Noah_Cobb"
+    }
+  ],
+  "links": {
+    "wikipedia": "https://en.wikipedia.org/wiki/Noah_Cobb"
+  },
+  "sources": [
+    "https://www.wikidata.org/wiki/Q111471688",
+    "https://en.wikipedia.org/wiki/Noah_Cobb",
+    "https://commons.wikimedia.org/wiki/File:Noah_Cobb_Red_Bull_Atlanta_5.31.25-08_(cropped).jpg"
+  ],
+  "review": {
+    "status": "checked",
+    "flags": [
+      "no_club_stats",
+      "no_national_spell"
+    ],
+    "evidence": [
+      {
+        "type": "fact",
+        "text": "Noah Cobb was born on July 20, 2005.",
+        "quote": "Noah Cobb (born July 20, 2005)",
+        "rejected": true,
+        "reason": "check: only repeats the birth date"
+      },
+      {
+        "type": "fact",
+        "text": "Cobb played club soccer with Chattanooga FC before joining the Atlanta United academy.",
+        "quote": "Cobb played club soccer with Chattanooga FC aka CFC, before joining the Atlanta United academy team's under-12 side."
+      },
+      {
+        "type": "fact",
+        "text": "Cobb appeared eleven times for Atlanta United 2 during the 2021 season.",
+        "quote": "also appearing for the club's USL Championship side Atlanta United 2 eleven times during their 2021 season."
+      },
+      {
+        "type": "fact",
+        "text": "Cobb signed a full professional contract with Atlanta United 2 on March 23, 2022.",
+        "quote": "On March 23, 2022, Cobb signed a full professional contract with Atlanta United 2."
+      },
+      {
+        "type": "fact",
+        "text": "The Colorado Rapids acquired Cobb in exchange for $525,000 in general allocation money.",
+        "quote": "Later, the Rapids would opt to fully acquire Cobb in exchange for $525,000 in general allocation money on December 9."
+      },
+      {
+        "type": "event",
+        "text": "Cobb appeared for Atlanta United 2 in the USL Championship.",
+        "quote": "also appearing for the club's USL Championship side Atlanta United 2 eleven times during their 2021 season.",
+        "rejected": true,
+        "reason": "check: same quote as a kept fact"
+      },
+      {
+        "type": "event",
+        "text": "Cobb signed a full professional contract with Atlanta United 2.",
+        "quote": "On March 23, 2022, Cobb signed a full professional contract with Atlanta United 2.",
+        "rejected": true,
+        "reason": "check: same quote as a kept fact"
+      },
+      {
+        "type": "event",
+        "text": "Cobb became an Atlanta United player on a homegrown player deal.",
+        "quote": "In 2023, Cobb became an Atlanta United player on a homegrown player deal."
+      },
+      {
+        "type": "event",
+        "text": "The Colorado Rapids signed Cobb on loan for the remainder of the 2025 season.",
+        "quote": "On July 25, 2025, the Colorado Rapids signed Cobb on loan for the remainder of the 2025 season.",
+        "rejected": true,
+        "reason": "check: transfer that repeats a team spell"
+      },
+      {
+        "type": "event",
+        "text": "The Colorado Rapids fully acquired Cobb.",
+        "quote": "Later, the Rapids would opt to fully acquire Cobb in exchange for $525,000 in general allocation money on December 9.",
+        "rejected": true
+      }
+    ],
+    "drafted_by": "qwen3.6-35b-a3b on agenta7",
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
+  },
+  "team": "Colorado Rapids",
+  "squad_number": 24
+}

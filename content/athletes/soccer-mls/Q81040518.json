@@ -1,0 +1,143 @@
+{
+  "id": "Q81040518",
+  "name": "Osaze Urhoghide",
+  "sport": "soccer",
+  "reviewed": false,
+  "description": "Dutch footballer",
+  "birth_date": "2000-07-04",
+  "birth_place": "Rotterdam",
+  "countries": [
+    "Netherlands"
+  ],
+  "positions": [
+    "defender"
+  ],
+  "height_cm": 188,
+  "intro": {
+    "text": "Osaze Urhoghide is a Dutch professional footballer who plays as a centre-back for FC Dallas.",
+    "source_url": "https://en.wikipedia.org/wiki/Osaze_Urhoghide",
+    "licence": "CC BY-SA 4.0"
+  },
+  "photo": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/fa/Osaze_Urhoghide_NY_Red_Bulls_v_FC_Dallas_2_May_2026-65_%28cropped%29.jpg/960px-Osaze_Urhoghide_NY_Red_Bulls_v_FC_Dallas_2_May_2026-65_%28cropped%29.jpg",
+    "page_url": "https://commons.wikimedia.org/wiki/File:Osaze_Urhoghide_NY_Red_Bulls_v_FC_Dallas_2_May_2026-65_(cropped).jpg",
+    "credit": "Bryan Berlin",
+    "licence": "CC BY-SA 4.0",
+    "licence_url": "https://creativecommons.org/licenses/by-sa/4.0"
+  },
+  "teams": [
+    {
+      "team_id": "Q642291",
+      "team_name": "FC Dallas",
+      "kind": "club",
+      "start": "2025",
+      "loan": false,
+      "stats": {}
+    },
+    {
+      "team_id": "Q48851",
+      "team_name": "AFC Wimbledon",
+      "kind": "club",
+      "loan": false,
+      "stats": {}
+    }
+  ],
+  "awards": [],
+  "facts": [
+    {
+      "text": "Urhoghide signed his first professional contract with AFC Wimbledon on 6 April 2018.",
+      "source_url": "https://en.wikipedia.org/wiki/Osaze_Urhoghide"
+    },
+    {
+      "text": "He signed a four-year contract with Celtic on 1 July 2021.",
+      "source_url": "https://en.wikipedia.org/wiki/Osaze_Urhoghide"
+    },
+    {
+      "text": "Urhoghide joined FC Dallas on 11 February 2025, becoming the club's highest transfer fee ever paid for a defender.",
+      "source_url": "https://en.wikipedia.org/wiki/Osaze_Urhoghide"
+    }
+  ],
+  "events": [
+    {
+      "date": "2021-12-09",
+      "kind": "debut",
+      "text": "He made his debut for Celtic in a UEFA Europa League tie against Real Betis.",
+      "source_url": "https://en.wikipedia.org/wiki/Osaze_Urhoghide"
+    }
+  ],
+  "links": {
+    "wikipedia": "https://en.wikipedia.org/wiki/Osaze_Urhoghide"
+  },
+  "sources": [
+    "https://www.wikidata.org/wiki/Q81040518",
+    "https://en.wikipedia.org/wiki/Osaze_Urhoghide",
+    "https://commons.wikimedia.org/wiki/File:Osaze_Urhoghide_NY_Red_Bulls_v_FC_Dallas_2_May_2026-65_(cropped).jpg"
+  ],
+  "review": {
+    "status": "checked",
+    "flags": [
+      "no_club_stats",
+      "record_claim",
+      "no_national_spell"
+    ],
+    "evidence": [
+      {
+        "type": "fact",
+        "text": "Osaze Urhoghide was born on 4 July 2000 in Nijmegen, Netherlands.",
+        "quote": "Osaze Urhoghide (born 4 July 2000) is a Dutch professional footballer who plays as a centre-back for FC Dallas.",
+        "rejected": true
+      },
+      {
+        "type": "fact",
+        "text": "Urhoghide signed his first professional contract with AFC Wimbledon on 6 April 2018.",
+        "quote": "Urhoghide signed his first professional contract with AFC Wimbledon on the 6 April 2018."
+      },
+      {
+        "type": "fact",
+        "text": "He signed a four-year contract with Celtic on 1 July 2021.",
+        "quote": "On 1 July 2021, Urhoghide signed a four-year contract with Celtic."
+      },
+      {
+        "type": "fact",
+        "text": "Urhoghide joined FC Dallas on 11 February 2025, becoming the club's highest transfer fee ever paid for a defender.",
+        "quote": "On 11 February 2025, Urhoghide joined MLS side Dallas on a four-year contract, with a one-year club option, occupying an international roster slot and becoming Dallas' highest transfer fee ever paid for a defender."
+      },
+      {
+        "type": "event",
+        "text": "Urhoghide signed his first professional contract with AFC Wimbledon.",
+        "quote": "Urhoghide signed his first professional contract with AFC Wimbledon on the 6 April 2018.",
+        "rejected": true,
+        "reason": "check: same quote as a kept fact"
+      },
+      {
+        "type": "event",
+        "text": "He extended his contract with Sheffield Wednesday for a further season until 2021.",
+        "quote": "On 4 June 2020, he extended his stay a further season by signing a new contract until 2021.",
+        "rejected": true
+      },
+      {
+        "type": "event",
+        "text": "Urhoghide signed a four-year contract with Celtic.",
+        "quote": "On 1 July 2021, Urhoghide signed a four-year contract with Celtic.",
+        "rejected": true,
+        "reason": "check: same quote as a kept fact"
+      },
+      {
+        "type": "event",
+        "text": "He made his debut for Celtic in a UEFA Europa League tie against Real Betis.",
+        "quote": "He made his debut for Celtic in a UEFA Europa League tie against Real Betis on 9 December 2021."
+      },
+      {
+        "type": "event",
+        "text": "Urhoghide joined FC Dallas on a four-year contract.",
+        "quote": "On 11 February 2025, Urhoghide joined MLS side Dallas on a four-year contract, with a one-year club option, occupying an international roster slot and becoming Dallas' highest transfer fee ever paid for a defender.",
+        "rejected": true,
+        "reason": "check: same quote as a kept fact"
+      }
+    ],
+    "drafted_by": "qwen3.6-35b-a3b on agenta7",
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
+  },
+  "team": "FC Dallas",
+  "squad_number": 3
+}

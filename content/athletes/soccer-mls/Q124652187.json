@@ -1,0 +1,130 @@
+{
+  "id": "Q124652187",
+  "name": "Jamar Ricketts",
+  "sport": "soccer",
+  "reviewed": false,
+  "description": "American soccer player",
+  "birth_date": "2001-10-24",
+  "birth_place": "Montclair",
+  "countries": [
+    "United States"
+  ],
+  "positions": [
+    "defender"
+  ],
+  "intro": {
+    "text": "Jamar Ricketts is an American professional soccer player who plays for Major League Soccer club San Jose Earthquakes.",
+    "source_url": "https://en.wikipedia.org/wiki/Jamar_Ricketts",
+    "licence": "CC BY-SA 4.0"
+  },
+  "teams": [
+    {
+      "team_id": "Q575370",
+      "team_name": "San Jose Earthquakes",
+      "kind": "club",
+      "start": "2024",
+      "loan": false,
+      "stats": {}
+    }
+  ],
+  "awards": [],
+  "facts": [
+    {
+      "text": "Ricketts became the second-highest drafted player in California State University, Northridge history.",
+      "source_url": "https://en.wikipedia.org/wiki/Jamar_Ricketts"
+    },
+    {
+      "text": "He scored his first MLS goal on February 22, 2025, in a match against Real Salt Lake.",
+      "source_url": "https://en.wikipedia.org/wiki/Jamar_Ricketts"
+    }
+  ],
+  "events": [
+    {
+      "date": "2020",
+      "kind": "other",
+      "text": "Ricketts graduated from St. Benedict's Preparatory School.",
+      "source_url": "https://en.wikipedia.org/wiki/Jamar_Ricketts"
+    },
+    {
+      "date": "2024-10-27",
+      "kind": "milestone",
+      "text": "He scored his first professional goal in a playoff loss to St. Louis City SC 2.",
+      "source_url": "https://en.wikipedia.org/wiki/Jamar_Ricketts"
+    }
+  ],
+  "links": {
+    "wikipedia": "https://en.wikipedia.org/wiki/Jamar_Ricketts"
+  },
+  "sources": [
+    "https://www.wikidata.org/wiki/Q124652187",
+    "https://en.wikipedia.org/wiki/Jamar_Ricketts"
+  ],
+  "review": {
+    "status": "checked",
+    "flags": [
+      "no_photo",
+      "no_club_stats",
+      "fewer_than_3_facts",
+      "record_claim",
+      "no_national_spell"
+    ],
+    "evidence": [
+      {
+        "type": "fact",
+        "text": "Jamar Ricketts was born on October 24, 2001.",
+        "quote": "Jamar Ricketts (born October 24, 2001)",
+        "rejected": true,
+        "reason": "check: only repeats the birth date"
+      },
+      {
+        "type": "fact",
+        "text": "He was selected 13th overall by the San Jose Earthquakes in the 2024 MLS SuperDraft.",
+        "quote": "In the 2024 MLS SuperDraft, Ricketts was selected in the first round (13th overall) by the San Jose Earthquakes.",
+        "rejected": true
+      },
+      {
+        "type": "fact",
+        "text": "Ricketts became the second-highest drafted player in California State University, Northridge history.",
+        "quote": "He became the school's second-highest drafted player in school history, upon his selection in the 2024 MLS SuperDraft."
+      },
+      {
+        "type": "fact",
+        "text": "He scored his first MLS goal on February 22, 2025, in a match against Real Salt Lake.",
+        "quote": "He scored his first MLS goal on February 22, 2025, in a 4-0 victory over Real Salt Lake."
+      },
+      {
+        "type": "event",
+        "text": "Ricketts graduated from St. Benedict's Preparatory School.",
+        "quote": "Ricketts played prep soccer at St. Benedict's Preparatory School, where he graduated in 2020."
+      },
+      {
+        "type": "event",
+        "text": "He began playing for the California State University, Northridge men's soccer team.",
+        "quote": "In 2020, he began attending California State University, Northridge, where he played for the men's soccer team... so he began playing in the fall of 2021.",
+        "rejected": true
+      },
+      {
+        "type": "event",
+        "text": "Ricketts signed a one-year contract with options for 2025 through 2027 with the San Jose Earthquakes.",
+        "quote": "In February 2024, he signed a one-year contract with options for 2025 through 2027 with the club.",
+        "rejected": true
+      },
+      {
+        "type": "event",
+        "text": "He scored his first professional goal in a playoff loss to St. Louis City SC 2.",
+        "quote": "He scored his first professional goal, while playing with their MLS Next Pro affiliate San Jose Earthquakes II (then named The Town FC), in a playoff loss to St. Louis City SC 2 on October 27, 2024."
+      },
+      {
+        "type": "event",
+        "text": "He scored his first MLS goal in a 4-0 victory over Real Salt Lake.",
+        "quote": "He scored his first MLS goal on February 22, 2025, in a 4-0 victory over Real Salt Lake.",
+        "rejected": true,
+        "reason": "check: same quote as a kept fact"
+      }
+    ],
+    "drafted_by": "qwen3.6-35b-a3b on agent07",
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
+  },
+  "team": "San Jose Earthquakes",
+  "squad_number": 2
+}

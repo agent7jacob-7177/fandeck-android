@@ -1,0 +1,145 @@
+{
+  "id": "Q97573190",
+  "name": "Benji Kikanovic",
+  "sport": "soccer",
+  "reviewed": false,
+  "description": "American soccer player",
+  "birth_date": "2000-01-06",
+  "birth_place": "Sacramento",
+  "countries": [
+    "United States"
+  ],
+  "positions": [
+    "forward"
+  ],
+  "height_cm": 185,
+  "intro": {
+    "text": "Benjamin \"Benji\" Kikanović is an American professional soccer player who plays as a full-back for Major League Soccer club San Jose Earthquakes.",
+    "source_url": "https://en.wikipedia.org/wiki/Benji_Kikanovi%C4%87",
+    "licence": "CC BY-SA 4.0"
+  },
+  "teams": [
+    {
+      "team_id": "Q575370",
+      "team_name": "San Jose Earthquakes",
+      "kind": "club",
+      "start": "2021",
+      "loan": false,
+      "stats": {}
+    },
+    {
+      "team_id": "Q21071146",
+      "team_name": "Reno 1868 FC",
+      "kind": "club",
+      "loan": false,
+      "stats": {}
+    },
+    {
+      "team_id": "Q107879906",
+      "team_name": "Sacramento State Hornets men's soccer",
+      "kind": "club",
+      "loan": false,
+      "stats": {}
+    }
+  ],
+  "awards": [],
+  "facts": [
+    {
+      "text": "Kikanović played college soccer at California State University, Sacramento from 2018 to 2019.",
+      "source_url": "https://en.wikipedia.org/wiki/Benji_Kikanovi%C4%87"
+    },
+    {
+      "text": "He joined Reno 1868 on January 13, 2020.",
+      "source_url": "https://en.wikipedia.org/wiki/Benji_Kikanovi%C4%87"
+    },
+    {
+      "text": "Kikanović signed with San Jose Earthquakes on February 16, 2021.",
+      "source_url": "https://en.wikipedia.org/wiki/Benji_Kikanovi%C4%87"
+    }
+  ],
+  "events": [
+    {
+      "date": "2019",
+      "kind": "other",
+      "text": "Kikanović played for the NPSL side Sacramento Gold.",
+      "source_url": "https://en.wikipedia.org/wiki/Benji_Kikanovi%C4%87"
+    }
+  ],
+  "links": {
+    "wikipedia": "https://en.wikipedia.org/wiki/Benji_Kikanovi%C4%87"
+  },
+  "sources": [
+    "https://www.wikidata.org/wiki/Q97573190",
+    "https://en.wikipedia.org/wiki/Benji_Kikanovi%C4%87"
+  ],
+  "review": {
+    "status": "checked",
+    "flags": [
+      "no_photo",
+      "no_club_stats",
+      "position_differs_from_list",
+      "no_national_spell"
+    ],
+    "evidence": [
+      {
+        "type": "fact",
+        "text": "Benji Kikanović was born on January 6, 2000.",
+        "quote": "Benjamin \"Benji\" Kikanović (born January 6, 2000)",
+        "rejected": true,
+        "reason": "check: only repeats the birth date"
+      },
+      {
+        "type": "fact",
+        "text": "Kikanović played college soccer at California State University, Sacramento from 2018 to 2019.",
+        "quote": "Kikanović played two years of college soccer at California State University, Sacramento between 2018 and 2019"
+      },
+      {
+        "type": "fact",
+        "text": "He joined Reno 1868 on January 13, 2020.",
+        "quote": "On January 13, 2020, Kikanović joined USL Championship side Reno 1868."
+      },
+      {
+        "type": "fact",
+        "text": "Kikanović signed with San Jose Earthquakes on February 16, 2021.",
+        "quote": "On February 16, 2021, Kikanović joined MLS side San Jose Earthquakes"
+      },
+      {
+        "type": "event",
+        "text": "Kikanović began his college soccer career at California State University, Sacramento.",
+        "quote": "Kikanović played two years of college soccer at California State University, Sacramento between 2018 and 2019",
+        "rejected": true,
+        "reason": "check: same quote as a kept fact"
+      },
+      {
+        "type": "event",
+        "text": "Kikanović played for the NPSL side Sacramento Gold.",
+        "quote": "In 2019, Kikanović played with NPSL side Sacramento Gold."
+      },
+      {
+        "type": "event",
+        "text": "Kikanović joined the USL Championship side Reno 1868.",
+        "quote": "On January 13, 2020, Kikanović joined USL Championship side Reno 1868.",
+        "rejected": true,
+        "reason": "check: same quote as a kept fact"
+      },
+      {
+        "type": "event",
+        "text": "Reno 1868 folded their team.",
+        "quote": "Reno folded their team on November 6, 2020",
+        "rejected": true,
+        "reason": "check: number(s) 1868 not in the quote"
+      },
+      {
+        "type": "event",
+        "text": "Kikanović joined the MLS side San Jose Earthquakes.",
+        "quote": "On February 16, 2021, Kikanović joined MLS side San Jose Earthquakes",
+        "rejected": true,
+        "reason": "check: same quote as a kept fact"
+      }
+    ],
+    "drafted_by": "qwen3.6-35b-a3b on agent07",
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
+  },
+  "team": "San Jose Earthquakes",
+  "squad_number": 28
+}

@@ -1,0 +1,114 @@
+{
+  "id": "Q130243212",
+  "name": "Mamadou Dieng",
+  "sport": "soccer",
+  "reviewed": false,
+  "description": "Senegalese association football player",
+  "birth_date": "2004-02-04",
+  "birth_place": "Senegal",
+  "countries": [
+    "Senegal"
+  ],
+  "positions": [
+    "forward"
+  ],
+  "intro": {
+    "text": "Mamadou Dieng is a Senegalese professional footballer who plays as a forward for Major League Soccer club Minnesota United.",
+    "source_url": "https://en.wikipedia.org/wiki/Mamadou_Dieng",
+    "licence": "CC BY-SA 4.0"
+  },
+  "teams": [
+    {
+      "team_id": "Q19828435",
+      "team_name": "Minnesota United FC",
+      "kind": "club",
+      "start": "2025",
+      "loan": false,
+      "stats": {}
+    }
+  ],
+  "awards": [],
+  "facts": [
+    {
+      "text": "Prior to joining Hartford, Dieng played for the Sahel Academy in Senegal.",
+      "source_url": "https://en.wikipedia.org/wiki/Mamadou_Dieng"
+    }
+  ],
+  "events": [
+    {
+      "date": "2024-02-13",
+      "kind": "other",
+      "text": "Dieng joined Hartford Athletic on a long-term contract.",
+      "source_url": "https://en.wikipedia.org/wiki/Mamadou_Dieng"
+    }
+  ],
+  "links": {
+    "wikipedia": "https://en.wikipedia.org/wiki/Mamadou_Dieng"
+  },
+  "sources": [
+    "https://www.wikidata.org/wiki/Q130243212",
+    "https://en.wikipedia.org/wiki/Mamadou_Dieng"
+  ],
+  "review": {
+    "status": "checked",
+    "flags": [
+      "no_photo",
+      "no_club_stats",
+      "fewer_than_3_facts",
+      "no_national_spell"
+    ],
+    "evidence": [
+      {
+        "type": "fact",
+        "text": "Mamadou Dieng was born on February 4, 2004.",
+        "quote": "Mamadou Dieng (born February 4, 2004)",
+        "rejected": true,
+        "reason": "check: only repeats the birth date"
+      },
+      {
+        "type": "fact",
+        "text": "Dieng is a Senegalese professional footballer who plays as a forward.",
+        "quote": "is a Senegalese professional footballer who plays as a forward",
+        "rejected": true
+      },
+      {
+        "type": "fact",
+        "text": "Prior to joining Hartford, Dieng played for the Sahel Academy in Senegal.",
+        "quote": "Prior to joining Hartford, Dieng played for the Sahel Academy in Senegal."
+      },
+      {
+        "type": "fact",
+        "text": "Dieng scored 7 goals in his last 9 games during the 2024 season.",
+        "quote": "This brought his total to 7 goals in his last 9 games.",
+        "rejected": true
+      },
+      {
+        "type": "event",
+        "text": "Dieng joined Hartford Athletic on a long-term contract.",
+        "quote": "On February 13, 2024, it was announced that Dieng had joined Hartford on a long-term contract."
+      },
+      {
+        "type": "event",
+        "text": "Dieng made his debut in Hartford's home opener against Birmingham Legion.",
+        "quote": "He made his debut in Hartford's home opener against Birmingham Legion",
+        "rejected": true
+      },
+      {
+        "type": "event",
+        "text": "Dieng scored his first professional goal against the Charleston Battery.",
+        "quote": "Having gone 12 games goalless, Dieng was able to score his first professional goal against the Charleston Battery",
+        "rejected": true
+      },
+      {
+        "type": "event",
+        "text": "Dieng netted a brace in a 3–0 win over Miami FC and won the Man of the Match award.",
+        "quote": "Dieng would net a brace in the 3–0 win over Miami FC and also win the Man of the Match award.",
+        "rejected": true
+      }
+    ],
+    "drafted_by": "qwen3.6-35b-a3b on agenta7",
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
+  },
+  "team": "Minnesota United FC",
+  "squad_number": 29
+}

@@ -1,0 +1,141 @@
+{
+  "id": "Q97670778",
+  "name": "George Marks",
+  "sport": "soccer",
+  "reviewed": false,
+  "description": "American soccer player",
+  "birth_date": "1999-11-10",
+  "birth_place": "Raleigh",
+  "countries": [
+    "United States"
+  ],
+  "positions": [
+    "goalkeeper"
+  ],
+  "height_cm": 185,
+  "intro": {
+    "text": "George Henry Marks is an American professional soccer player who plays as a goalkeeper for the Philadelphia Union of Major League Soccer.",
+    "source_url": "https://en.wikipedia.org/wiki/George_Marks_(soccer%2C_born_1999)",
+    "licence": "CC BY-SA 4.0"
+  },
+  "photo": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/67/George_Marks_Philadelphia_Union_New_York_City_FC_Nov_23_2025-006_%28cropped%29.jpg/960px-George_Marks_Philadelphia_Union_New_York_City_FC_Nov_23_2025-006_%28cropped%29.jpg",
+    "page_url": "https://commons.wikimedia.org/wiki/File:George_Marks_Philadelphia_Union_New_York_City_FC_Nov_23_2025-006_(cropped).jpg",
+    "credit": "Bryan Berlin",
+    "licence": "CC BY-SA 4.0",
+    "licence_url": "https://creativecommons.org/licenses/by-sa/4.0"
+  },
+  "teams": [
+    {
+      "team_id": "Q78944434",
+      "team_name": "Charlotte FC",
+      "kind": "club",
+      "start": "2022",
+      "end": "2023",
+      "loan": false,
+      "stats": {}
+    },
+    {
+      "team_id": "Q689874",
+      "team_name": "Philadelphia Union",
+      "kind": "club",
+      "start": "2025",
+      "loan": false,
+      "stats": {}
+    }
+  ],
+  "awards": [],
+  "facts": [
+    {
+      "text": "Marks made 69 appearances for Clemson University, ranking 3rd in school history for goalkeeper wins.",
+      "source_url": "https://en.wikipedia.org/wiki/George_Marks_(soccer,_born_1999)"
+    },
+    {
+      "text": "Marks was selected 57th overall in the 2022 MLS SuperDraft by Charlotte FC.",
+      "source_url": "https://en.wikipedia.org/wiki/George_Marks_(soccer,_born_1999)"
+    }
+  ],
+  "events": [
+    {
+      "date": "2015",
+      "kind": "other",
+      "text": "Marks joined the North Carolina FC academy.",
+      "source_url": "https://en.wikipedia.org/wiki/George_Marks_(soccer,_born_1999)"
+    },
+    {
+      "date": "2022-04-20",
+      "kind": "debut",
+      "text": "Marks made his professional debut starting in a Lamar Hunt U.S. Open Cup fixture against Greenville Triumph SC.",
+      "source_url": "https://en.wikipedia.org/wiki/George_Marks_(soccer,_born_1999)"
+    }
+  ],
+  "links": {
+    "wikipedia": "https://en.wikipedia.org/wiki/George_Marks_(soccer,_born_1999)"
+  },
+  "sources": [
+    "https://www.wikidata.org/wiki/Q97670778",
+    "https://en.wikipedia.org/wiki/George_Marks_(soccer,_born_1999)",
+    "https://commons.wikimedia.org/wiki/File:George_Marks_Philadelphia_Union_New_York_City_FC_Nov_23_2025-006_(cropped).jpg"
+  ],
+  "review": {
+    "status": "checked",
+    "flags": [
+      "no_club_stats",
+      "fewer_than_3_facts",
+      "record_claim",
+      "no_national_spell"
+    ],
+    "evidence": [
+      {
+        "type": "fact",
+        "text": "George Marks was born on November 10, 1999.",
+        "quote": "George Henry Marks (born November 10, 1999)",
+        "rejected": true,
+        "reason": "check: only repeats the birth date"
+      },
+      {
+        "type": "fact",
+        "text": "Marks made 69 appearances for Clemson University, ranking 3rd in school history for goalkeeper wins.",
+        "quote": "In four seasons with the Tigers, Marks made 69 appearances, placing him as 3rd in Clemson history for goalkeeper wins (47)"
+      },
+      {
+        "type": "fact",
+        "text": "Marks was selected 57th overall in the 2022 MLS SuperDraft by Charlotte FC.",
+        "quote": "On January 11, 2022, Marks was selected 57th overall in the 2022 MLS SuperDraft by Charlotte FC."
+      },
+      {
+        "type": "fact",
+        "text": "Marks won the Supporters' Shield with the Philadelphia Union in 2025.",
+        "quote": "Supporters' Shield: 2025",
+        "rejected": true
+      },
+      {
+        "type": "event",
+        "text": "Marks joined the North Carolina FC academy.",
+        "quote": "Marks joined the North Carolina FC academy in 2015"
+      },
+      {
+        "type": "event",
+        "text": "Marks made his professional debut starting in a Lamar Hunt U.S. Open Cup fixture against Greenville Triumph SC.",
+        "quote": "He made his professional debut on April 20, 2022, starting in a 2–1 win after extra-time in a Lamar Hunt U.S. Open Cup fixture against Greenville Triumph SC."
+      },
+      {
+        "type": "event",
+        "text": "Marks officially signed with Charlotte FC.",
+        "quote": "Marks officially signed with the Major League Soccer side on February 22, 2022.",
+        "rejected": true
+      },
+      {
+        "type": "event",
+        "text": "Marks signed with Philadelphia Union for the remainder of the 2025 MLS season.",
+        "quote": "On August 27, 2025, Marks signed with Philadelphia Union for the remainder of the 2025 MLS season.",
+        "rejected": true,
+        "reason": "check: transfer that repeats a team spell"
+      }
+    ],
+    "drafted_by": "qwen3.6-35b-a3b on agent7",
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
+  },
+  "team": "Philadelphia Union",
+  "squad_number": 31
+}

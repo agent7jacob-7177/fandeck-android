@@ -1,0 +1,106 @@
+{
+  "id": "Q111247942",
+  "name": "Patrickson Delgado",
+  "sport": "soccer",
+  "reviewed": false,
+  "description": "Ecuadorian footballer",
+  "birth_date": "2003-10-17",
+  "birth_place": "Ibarra",
+  "countries": [
+    "Ecuador"
+  ],
+  "positions": [
+    "midfielder"
+  ],
+  "height_cm": 180,
+  "intro": {
+    "text": "Patrickson Luiggy Delgado Villa is an Ecuadorian footballer who plays as a midfielder for MLS side FC Dallas.",
+    "source_url": "https://en.wikipedia.org/wiki/Patrickson_Delgado",
+    "licence": "CC BY-SA 4.0"
+  },
+  "photo": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/57/Patrickson_Delgado_NY_Red_Bulls_v_FC_Dallas_2_May_2026-26_%28cropped%29.jpg/960px-Patrickson_Delgado_NY_Red_Bulls_v_FC_Dallas_2_May_2026-26_%28cropped%29.jpg",
+    "page_url": "https://commons.wikimedia.org/wiki/File:Patrickson_Delgado_NY_Red_Bulls_v_FC_Dallas_2_May_2026-26_(cropped).jpg",
+    "credit": "Bryan Berlin",
+    "licence": "CC BY-SA 4.0",
+    "licence_url": "https://creativecommons.org/licenses/by-sa/4.0"
+  },
+  "teams": [
+    {
+      "team_id": "Q642291",
+      "team_name": "FC Dallas",
+      "kind": "club",
+      "start": "2024",
+      "loan": false,
+      "stats": {}
+    }
+  ],
+  "awards": [],
+  "facts": [
+    {
+      "text": "Delgado represented Ecuador at the 2019 FIFA U-17 World Cup.",
+      "source_url": "https://en.wikipedia.org/wiki/Patrickson_Delgado"
+    }
+  ],
+  "events": [
+    {
+      "date": "2022-03-11",
+      "kind": "debut",
+      "text": "Delgado made his debut for Jong Ajax in a match against FC Dordrecht.",
+      "source_url": "https://en.wikipedia.org/wiki/Patrickson_Delgado"
+    }
+  ],
+  "links": {
+    "wikipedia": "https://en.wikipedia.org/wiki/Patrickson_Delgado"
+  },
+  "sources": [
+    "https://www.wikidata.org/wiki/Q111247942",
+    "https://en.wikipedia.org/wiki/Patrickson_Delgado",
+    "https://commons.wikimedia.org/wiki/File:Patrickson_Delgado_NY_Red_Bulls_v_FC_Dallas_2_May_2026-26_(cropped).jpg"
+  ],
+  "review": {
+    "status": "checked",
+    "flags": [
+      "no_club_stats",
+      "fewer_than_3_facts",
+      "no_national_spell"
+    ],
+    "evidence": [
+      {
+        "type": "fact",
+        "text": "Patrickson Delgado was born on 17 October 2003.",
+        "quote": "Patrickson Luiggy Delgado Villa (born 17 October 2003)",
+        "rejected": true,
+        "reason": "check: only repeats the birth date"
+      },
+      {
+        "type": "fact",
+        "text": "He plays as a midfielder.",
+        "quote": "plays as a midfielder",
+        "rejected": true,
+        "reason": "check: present-tense club or role claim"
+      },
+      {
+        "type": "fact",
+        "text": "Delgado represented Ecuador at the 2019 FIFA U-17 World Cup.",
+        "quote": "He represented Ecuador at the 2019 FIFA U-17 World Cup."
+      },
+      {
+        "type": "event",
+        "text": "Delgado made his debut for Jong Ajax in a match against FC Dordrecht.",
+        "quote": "On 11 March 2022, he debuted for Jong Ajax during a 3–3 draw with FC Dordrecht."
+      },
+      {
+        "type": "event",
+        "text": "Delgado joined FC Dallas on a season-long loan.",
+        "quote": "On 25 January 2024, Delgado joined Major League Soccer side FC Dallas on a season-long loan.",
+        "rejected": true,
+        "reason": "check: transfer that repeats a team spell"
+      }
+    ],
+    "drafted_by": "qwen3.6-35b-a3b on agenta7",
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
+  },
+  "team": "FC Dallas",
+  "squad_number": 8
+}

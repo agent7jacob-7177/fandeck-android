@@ -1,0 +1,124 @@
+{
+  "id": "Q116004047",
+  "name": "Bryan Ramírez",
+  "sport": "soccer",
+  "reviewed": false,
+  "description": "Ecuadorian footballer",
+  "birth_date": "2000-08-11",
+  "birth_place": "Esmeraldas",
+  "countries": [
+    "Ecuador"
+  ],
+  "positions": [
+    "defender"
+  ],
+  "intro": {
+    "text": "Bryan Josías Ramírez León is an Ecuadorian football player who plays for FC Cincinnati.",
+    "source_url": "https://en.wikipedia.org/wiki/Bryan_Ram%C3%ADrez",
+    "licence": "CC BY-SA 4.0"
+  },
+  "teams": [
+    {
+      "team_id": "Q20855983",
+      "team_name": "FC Cincinnati",
+      "kind": "club",
+      "start": "2026",
+      "loan": false,
+      "stats": {}
+    }
+  ],
+  "awards": [],
+  "facts": [],
+  "events": [
+    {
+      "date": "2022",
+      "kind": "other",
+      "text": "Ramírez signed for L.D.U. Quito at the end of the 2022 season.",
+      "source_url": "https://en.wikipedia.org/wiki/Bryan_Ram%C3%ADrez"
+    },
+    {
+      "date": "2023",
+      "kind": "record",
+      "text": "L.D.U. Quito won the Copa Sudamericana, with Ramírez featuring in the final.",
+      "source_url": "https://en.wikipedia.org/wiki/Bryan_Ram%C3%ADrez"
+    }
+  ],
+  "links": {
+    "wikipedia": "https://en.wikipedia.org/wiki/Bryan_Ram%C3%ADrez"
+  },
+  "sources": [
+    "https://www.wikidata.org/wiki/Q116004047",
+    "https://en.wikipedia.org/wiki/Bryan_Ram%C3%ADrez"
+  ],
+  "review": {
+    "status": "checked",
+    "flags": [
+      "no_photo",
+      "no_club_stats",
+      "fewer_than_3_facts",
+      "position_differs_from_list",
+      "no_national_spell"
+    ],
+    "evidence": [
+      {
+        "type": "fact",
+        "text": "Bryan Ramírez was born on 11 August 2000.",
+        "quote": "Bryan Josías Ramírez León (born 11 August 2000)",
+        "rejected": true,
+        "reason": "check: only repeats the birth date"
+      },
+      {
+        "type": "fact",
+        "text": "Ramírez made his debut in the Ecuadorian Serie A while playing for Cumbayá.",
+        "quote": "making his debut in Ecuadorian Serie A",
+        "rejected": true
+      },
+      {
+        "type": "fact",
+        "text": "Ramírez plays as a full-back, often on the left side of defence.",
+        "quote": "Ramírez plays as a full-back, often on the left side of defence.",
+        "rejected": true,
+        "reason": "check: present-tense club or role claim"
+      },
+      {
+        "type": "fact",
+        "text": "Ramírez signed a five-year contract with L.D.U. Quito.",
+        "quote": "He signed a five-year contract with the club.",
+        "rejected": true
+      },
+      {
+        "type": "event",
+        "text": "Ramírez made his debut in the Ecuadorian Serie A during his season with Cumbayá.",
+        "quote": "making his debut in Ecuadorian Serie A",
+        "rejected": true
+      },
+      {
+        "type": "event",
+        "text": "Ramírez signed for L.D.U. Quito at the end of the 2022 season.",
+        "quote": "Ramirez signed for L.D.U. Quito at the end of the 2022 season."
+      },
+      {
+        "type": "event",
+        "text": "L.D.U. Quito won the Copa Sudamericana, with Ramírez featuring in the final.",
+        "quote": "He featured in the final of the 2023 Copa Sudamericana which L.D.U. Quito won"
+      },
+      {
+        "type": "event",
+        "text": "L.D.U. Quito won the Ecuadorian Serie A title.",
+        "quote": "Ecuadorian Serie A: 2023",
+        "rejected": true
+      },
+      {
+        "type": "event",
+        "text": "Ramírez joined Major League Soccer side FC Cincinnati.",
+        "quote": "On 15 January 2026, Ramirez joined Major League Soccer side FC Cincinnati",
+        "rejected": true,
+        "reason": "check: transfer that repeats a team spell"
+      }
+    ],
+    "drafted_by": "qwen3.6-35b-a3b on agenta7",
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
+  },
+  "team": "FC Cincinnati",
+  "squad_number": 29
+}

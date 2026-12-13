@@ -1,0 +1,114 @@
+{
+  "id": "Q28370762",
+  "name": "Jeisson Palacios",
+  "sport": "soccer",
+  "reviewed": false,
+  "description": "Colombian footballer (born 1994)",
+  "birth_date": "1994-03-20",
+  "birth_place": "Carepa",
+  "countries": [
+    "Colombia"
+  ],
+  "positions": [
+    "defender"
+  ],
+  "height_cm": 186,
+  "intro": {
+    "text": " Jeison Andrés Palacios Murillo (born 20 March 1994) is a Colombian professional footballer who plays as a centre-back for Major League Soccer club Nashville SC.",
+    "source_url": "https://en.wikipedia.org/wiki/Jeisson_Palacios",
+    "licence": "CC BY-SA 4.0"
+  },
+  "photo": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/96/Jeisson_Palacios_Revolution_Nashville_6.25.25-071_%28cropped%29.jpg/960px-Jeisson_Palacios_Revolution_Nashville_6.25.25-071_%28cropped%29.jpg",
+    "page_url": "https://commons.wikimedia.org/wiki/File:Jeisson_Palacios_Revolution_Nashville_6.25.25-071_(cropped).jpg",
+    "credit": "Bryan Berlin",
+    "licence": "CC BY-SA 4.0",
+    "licence_url": "https://creativecommons.org/licenses/by-sa/4.0"
+  },
+  "teams": [
+    {
+      "team_id": "Q47518754",
+      "team_name": "Nashville SC",
+      "kind": "club",
+      "start": "2025",
+      "loan": false,
+      "stats": {}
+    },
+    {
+      "team_id": "Q757418",
+      "team_name": "Atlético Bucaramanga",
+      "kind": "club",
+      "loan": false,
+      "stats": {}
+    }
+  ],
+  "awards": [],
+  "facts": [],
+  "events": [
+    {
+      "date": "2021-06-19",
+      "kind": "other",
+      "text": "Palacios moved to Cyprus to sign for Pafos.",
+      "source_url": "https://en.wikipedia.org/wiki/Jeisson_Palacios"
+    }
+  ],
+  "links": {
+    "wikipedia": "https://en.wikipedia.org/wiki/Jeisson_Palacios"
+  },
+  "sources": [
+    "https://www.wikidata.org/wiki/Q28370762",
+    "https://en.wikipedia.org/wiki/Jeisson_Palacios",
+    "https://commons.wikimedia.org/wiki/File:Jeisson_Palacios_Revolution_Nashville_6.25.25-071_(cropped).jpg"
+  ],
+  "review": {
+    "status": "checked",
+    "flags": [
+      "no_club_stats",
+      "fewer_than_3_facts",
+      "no_national_spell"
+    ],
+    "evidence": [
+      {
+        "type": "fact",
+        "text": "Jeison Andrés Palacios Murillo was born on 20 March 1994.",
+        "quote": "Jeison Andrés Palacios Murillo (born 20 March 1994)",
+        "rejected": true,
+        "reason": "check: only repeats the birth date"
+      },
+      {
+        "type": "fact",
+        "text": "Jeison Palacios plays as a centre-back.",
+        "quote": "plays as a centre-back",
+        "rejected": true,
+        "reason": "check: present-tense club or role claim"
+      },
+      {
+        "type": "fact",
+        "text": "Jeison Palacios won the U.S. Open Cup with Nashville SC in 2025.",
+        "quote": "U.S. Open Cup: 2025",
+        "rejected": true
+      },
+      {
+        "type": "fact",
+        "text": "Jeison Palacios won the Supporters' Shield with Nashville SC in 2026.",
+        "quote": "Supporters' Shield: 2026",
+        "rejected": true
+      },
+      {
+        "type": "fact",
+        "text": "Jeison Palacios was selected for the MLS Best XI in 2026.",
+        "quote": "MLS Best XI: 2026",
+        "rejected": true
+      },
+      {
+        "type": "event",
+        "text": "Palacios moved to Cyprus to sign for Pafos.",
+        "quote": "On 19 June 2021, Palacios moved to Cyprus to sign for Pafos."
+      }
+    ],
+    "drafted_by": "qwen3.6-35b-a3b on agenta7",
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
+  },
+  "team": "Nashville SC",
+  "squad_number": 4
+}

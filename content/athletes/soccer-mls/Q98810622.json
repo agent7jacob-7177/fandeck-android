@@ -1,0 +1,152 @@
+{
+  "id": "Q98810622",
+  "name": "Efrain Morales",
+  "sport": "soccer",
+  "reviewed": false,
+  "description": "Bolivian-American soccer player",
+  "birth_date": "2004-03-04",
+  "birth_place": "Decatur",
+  "countries": [
+    "Bolivia"
+  ],
+  "positions": [
+    "defender"
+  ],
+  "height_cm": 191,
+  "intro": {
+    "text": "Efraín Andrés Morales Badillo is a professional footballer who plays as a centre-back for Major League Soccer club CF Montréal. Born in the United States, he plays for the Bolivia national team.",
+    "source_url": "https://en.wikipedia.org/wiki/Efrain_Morales",
+    "licence": "CC BY-SA 4.0"
+  },
+  "photo": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6f/Efrain_Morales_Scotland_v_Bolivia_6_June_2026-53.jpg/960px-Efrain_Morales_Scotland_v_Bolivia_6_June_2026-53.jpg",
+    "page_url": "https://commons.wikimedia.org/wiki/File:Efrain_Morales_Scotland_v_Bolivia_6_June_2026-53.jpg",
+    "credit": "Bryan Berlin",
+    "licence": "CC BY-SA 4.0",
+    "licence_url": "https://creativecommons.org/licenses/by-sa/4.0"
+  },
+  "teams": [
+    {
+      "team_id": "Q16836317",
+      "team_name": "Atlanta United FC",
+      "kind": "club",
+      "start": "2024",
+      "end": "2025",
+      "loan": false,
+      "stats": {}
+    },
+    {
+      "team_id": "Q167615",
+      "team_name": "CF Montréal",
+      "kind": "club",
+      "start": "2025",
+      "loan": false,
+      "stats": {}
+    }
+  ],
+  "awards": [],
+  "facts": [
+    {
+      "text": "Morales is the son of a Puerto Rican mother and a Bolivian father.",
+      "source_url": "https://en.wikipedia.org/wiki/Efrain_Morales"
+    },
+    {
+      "text": "Morales signed a professional homegrown player contract with Atlanta United on August 13, 2020.",
+      "source_url": "https://en.wikipedia.org/wiki/Efrain_Morales"
+    }
+  ],
+  "events": [
+    {
+      "date": "2020-08-15",
+      "kind": "debut",
+      "text": "Morales made his professional debut for Atlanta United 2 against Charleston Battery.",
+      "source_url": "https://en.wikipedia.org/wiki/Efrain_Morales"
+    },
+    {
+      "date": "2023-11-29",
+      "kind": "other",
+      "text": "Morales signed a contract extension with Atlanta United.",
+      "source_url": "https://en.wikipedia.org/wiki/Efrain_Morales"
+    },
+    {
+      "date": "2024-11-14",
+      "kind": "debut",
+      "text": "Morales made his Bolivia national team debut in a World Cup qualifier against Ecuador.",
+      "source_url": "https://en.wikipedia.org/wiki/Efrain_Morales"
+    }
+  ],
+  "links": {
+    "wikipedia": "https://en.wikipedia.org/wiki/Efrain_Morales"
+  },
+  "sources": [
+    "https://www.wikidata.org/wiki/Q98810622",
+    "https://en.wikipedia.org/wiki/Efrain_Morales",
+    "https://commons.wikimedia.org/wiki/File:Efrain_Morales_Scotland_v_Bolivia_6_June_2026-53.jpg"
+  ],
+  "review": {
+    "status": "checked",
+    "flags": [
+      "no_club_stats",
+      "fewer_than_3_facts",
+      "no_national_spell"
+    ],
+    "evidence": [
+      {
+        "type": "fact",
+        "text": "Efraín Andrés Morales Badillo was born on March 4, 2004.",
+        "quote": "Efraín Andrés Morales Badillo (born March 4, 2004)",
+        "rejected": true,
+        "reason": "check: only repeats the birth date"
+      },
+      {
+        "type": "fact",
+        "text": "Morales plays as a centre-back.",
+        "quote": "plays as a centre-back",
+        "rejected": true,
+        "reason": "check: present-tense club or role claim"
+      },
+      {
+        "type": "fact",
+        "text": "Morales is the son of a Puerto Rican mother and a Bolivian father.",
+        "quote": "Morales is the son of a Puerto Rican mother and a Bolivian father."
+      },
+      {
+        "type": "fact",
+        "text": "Morales signed a professional homegrown player contract with Atlanta United on August 13, 2020.",
+        "quote": "Morales signed a professional homegrown player contract with Atlanta United on August 13, 2020"
+      },
+      {
+        "type": "event",
+        "text": "Morales made his professional debut for Atlanta United 2 against Charleston Battery.",
+        "quote": "On August 15, 2020, Morales made his professional debut for Atlanta United 2, Atlanta United's reserve team in the USL Championship, against Charleston Battery."
+      },
+      {
+        "type": "event",
+        "text": "Morales scored his first professional goal in the 51st minute of his debut match.",
+        "quote": "He came on as a 22nd-minute substitute for Patrick Nielsen and scored his first professional goal in the 51st minute.",
+        "rejected": true
+      },
+      {
+        "type": "event",
+        "text": "Morales signed a contract extension with Atlanta United.",
+        "quote": "Morales signed a contract extension with Atlanta United on November 29, 2023."
+      },
+      {
+        "type": "event",
+        "text": "Morales was transferred to CF Montréal.",
+        "quote": "On July 23, 2025, Morales was transferred to fellow MLS club CF Montréal.",
+        "rejected": true,
+        "reason": "check: transfer that repeats a team spell"
+      },
+      {
+        "type": "event",
+        "text": "Morales made his Bolivia national team debut in a World Cup qualifier against Ecuador.",
+        "quote": "Morales made his Bolivia national team debut on 14 November 2024 in a World Cup qualifier against Ecuador at Estadio Monumental Isidro Romero Carbo."
+      }
+    ],
+    "drafted_by": "qwen3.6-35b-a3b on agenta7",
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
+  },
+  "team": "CF Montréal",
+  "squad_number": 24
+}

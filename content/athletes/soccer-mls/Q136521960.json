@@ -1,0 +1,106 @@
+{
+  "id": "Q136521960",
+  "name": "Jude Terry",
+  "sport": "soccer",
+  "reviewed": false,
+  "description": "American soccer player",
+  "birth_date": "2008-10-08",
+  "birth_place": "Chula Vista",
+  "countries": [
+    "United States"
+  ],
+  "positions": [
+    "midfielder"
+  ],
+  "intro": {
+    "text": "Jude Terry is an American professional soccer player who plays as a midfielder for Major League Soccer club Los Angeles FC.",
+    "source_url": "https://en.wikipedia.org/wiki/Jude_Terry_(soccer)",
+    "licence": "CC BY-SA 4.0"
+  },
+  "photo": {
+    "url": "https://upload.wikimedia.org/wikipedia/commons/4/4a/Houston_Dynamo_vs_LAFC_%28Apr_2025%29_23_%28cropped%29.jpg",
+    "page_url": "https://commons.wikimedia.org/wiki/File:Houston_Dynamo_vs_LAFC_(Apr_2025)_23_(cropped).jpg",
+    "credit": "u/reepers_hellcat",
+    "licence": "CC BY 4.0",
+    "licence_url": "https://creativecommons.org/licenses/by/4.0"
+  },
+  "teams": [
+    {
+      "team_id": "Q18380286",
+      "team_name": "Los Angeles FC",
+      "kind": "club",
+      "start": "2025",
+      "loan": false,
+      "stats": {}
+    }
+  ],
+  "awards": [],
+  "facts": [
+    {
+      "text": "Terry joined the youth academy of Los Angeles FC at the age of twelve.",
+      "source_url": "https://en.wikipedia.org/wiki/Jude_Terry_(soccer)"
+    },
+    {
+      "text": "Terry is of Argentine, English, and Mexican descent.",
+      "source_url": "https://en.wikipedia.org/wiki/Jude_Terry_(soccer)"
+    }
+  ],
+  "events": [
+    {
+      "date": "2025-02",
+      "kind": "other",
+      "text": "Terry played for the United States men's national under-17 soccer team during CONCACAF U-17 World Cup qualification.",
+      "source_url": "https://en.wikipedia.org/wiki/Jude_Terry_(soccer)"
+    }
+  ],
+  "links": {
+    "wikipedia": "https://en.wikipedia.org/wiki/Jude_Terry_(soccer)"
+  },
+  "sources": [
+    "https://www.wikidata.org/wiki/Q136521960",
+    "https://en.wikipedia.org/wiki/Jude_Terry_(soccer)",
+    "https://commons.wikimedia.org/wiki/File:Houston_Dynamo_vs_LAFC_(Apr_2025)_23_(cropped).jpg"
+  ],
+  "review": {
+    "status": "checked",
+    "flags": [
+      "no_club_stats",
+      "fewer_than_3_facts",
+      "no_national_spell"
+    ],
+    "evidence": [
+      {
+        "type": "fact",
+        "text": "Jude Terry was born on October 8, 2008, in Chula Vista, California.",
+        "quote": "Terry was born on October 8, 2008. Born in Chula Vista, California, United States, he is a native of the city.",
+        "rejected": true,
+        "reason": "check: only repeats the birth date"
+      },
+      {
+        "type": "fact",
+        "text": "Terry joined the youth academy of Los Angeles FC at the age of twelve.",
+        "quote": "he joined the youth academy of Los Angeles FC at the age of twelve"
+      },
+      {
+        "type": "fact",
+        "text": "Terry is of Argentine, English, and Mexican descent.",
+        "quote": "He is of Argentine descent through his father, who is partly of English descent, and Mexican descent through his maternal grandparents."
+      },
+      {
+        "type": "event",
+        "text": "Terry was promoted to the senior team of Los Angeles FC.",
+        "quote": "was promoted to the club's senior team in 2025.",
+        "rejected": true
+      },
+      {
+        "type": "event",
+        "text": "Terry played for the United States men's national under-17 soccer team during CONCACAF U-17 World Cup qualification.",
+        "quote": "During February 2025, he played for the United States men's national under-17 soccer team for 2025 CONCACAF U-17 World Cup qualification."
+      }
+    ],
+    "drafted_by": "qwen3.6-35b-a3b on agenta7",
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
+  },
+  "team": "Los Angeles FC",
+  "squad_number": 22
+}

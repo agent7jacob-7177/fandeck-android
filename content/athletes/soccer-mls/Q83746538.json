@@ -1,0 +1,125 @@
+{
+  "id": "Q83746538",
+  "name": "Julián Aude",
+  "sport": "soccer",
+  "reviewed": false,
+  "description": "Argentine footballer",
+  "birth_date": "2003-03",
+  "birth_place": "Lanús",
+  "countries": [
+    "Argentina"
+  ],
+  "positions": [
+    "defender"
+  ],
+  "height_cm": 180,
+  "intro": {
+    "text": "Julián Ezequiel Aude Bernardi is an Argentine professional footballer who plays as a left-back for Major League Soccer club LA Galaxy.",
+    "source_url": "https://en.wikipedia.org/wiki/Juli%C3%A1n_Aude",
+    "licence": "CC BY-SA 4.0"
+  },
+  "teams": [
+    {
+      "team_id": "Q204357",
+      "team_name": "LA Galaxy",
+      "kind": "club",
+      "start": "2023",
+      "loan": false,
+      "stats": {}
+    },
+    {
+      "team_id": "Q324589",
+      "team_name": "Club Atlético Lanús",
+      "kind": "club",
+      "loan": false,
+      "stats": {}
+    }
+  ],
+  "awards": [],
+  "facts": [],
+  "events": [
+    {
+      "date": "2020-11-29",
+      "kind": "debut",
+      "text": "Aude made his senior debut for Lanús against Talleres, replacing Facundo Quignon in the final six minutes.",
+      "source_url": "https://en.wikipedia.org/wiki/Juli%C3%A1n_Aude"
+    },
+    {
+      "date": "2019",
+      "kind": "milestone",
+      "text": "Aude made six appearances at the 2019 South American U-17 Championship, which Argentina won.",
+      "source_url": "https://en.wikipedia.org/wiki/Juli%C3%A1n_Aude"
+    }
+  ],
+  "links": {
+    "wikipedia": "https://en.wikipedia.org/wiki/Juli%C3%A1n_Aude"
+  },
+  "sources": [
+    "https://www.wikidata.org/wiki/Q83746538",
+    "https://en.wikipedia.org/wiki/Juli%C3%A1n_Aude"
+  ],
+  "review": {
+    "status": "checked",
+    "flags": [
+      "no_photo",
+      "no_club_stats",
+      "fewer_than_3_facts",
+      "no_national_spell"
+    ],
+    "evidence": [
+      {
+        "type": "fact",
+        "text": "Julián Aude was born on 24 March 2003.",
+        "quote": "Julián Ezequiel Aude Bernardi (born 24 March 2003)",
+        "rejected": true,
+        "reason": "check: only repeats the birth date"
+      },
+      {
+        "type": "fact",
+        "text": "Aude plays as a left-back for LA Galaxy.",
+        "quote": "plays as a left-back for Major League Soccer club LA Galaxy",
+        "rejected": true,
+        "reason": "check: present-tense club or role claim"
+      },
+      {
+        "type": "fact",
+        "text": "Aude won the MLS Cup with LA Galaxy in 2024.",
+        "quote": "MLS Cup: 2024",
+        "rejected": true
+      },
+      {
+        "type": "fact",
+        "text": "Aude won the South American U-17 Championship with Argentina in 2019.",
+        "quote": "South American U-17 Championship: 2019",
+        "rejected": true
+      },
+      {
+        "type": "event",
+        "text": "Aude made his senior debut for Lanús against Talleres, replacing Facundo Quignon in the final six minutes.",
+        "quote": "Aude's senior debut soon arrived in the former competition on 29 November 2020 against Talleres, as he featured for the final six minutes of a home win after replacing Facundo Quignon."
+      },
+      {
+        "type": "event",
+        "text": "Aude signed a five-year deal with LA Galaxy for an undisclosed fee.",
+        "quote": "On 21 March 2023, Aude signed with Major League Soccer side LA Galaxy on a five-year deal for an undisclosed fee.",
+        "rejected": true,
+        "reason": "check: transfer that repeats a team spell"
+      },
+      {
+        "type": "event",
+        "text": "Aude made six appearances at the 2019 South American U-17 Championship, which Argentina won.",
+        "quote": "Aude made six appearances at the 2019 South American U-17 Championship as they won the trophy."
+      },
+      {
+        "type": "event",
+        "text": "Aude received a call-up from the U17s for the 2019 Granatkin Memorial, which Argentina won.",
+        "quote": "Aude received a call-up from the U17s for the 2019 Granatkin Memorial; which they won.",
+        "rejected": true
+      }
+    ],
+    "drafted_by": "qwen3.6-35b-a3b on agenta7",
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
+  },
+  "team": "LA Galaxy",
+  "squad_number": 3
+}

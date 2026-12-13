@@ -1,0 +1,141 @@
+{
+  "id": "Q108421197",
+  "name": "Agustin Anello",
+  "sport": "soccer",
+  "reviewed": false,
+  "description": "American soccer player",
+  "birth_date": "2002-04-22",
+  "birth_place": "Hialeah",
+  "countries": [
+    "United States"
+  ],
+  "positions": [
+    "winger"
+  ],
+  "height_cm": 182,
+  "intro": {
+    "text": "Agustín Anello Giaquinta is an American professional soccer player who plays as a winger for the Philadelphia Union of Major League Soccer.",
+    "source_url": "https://en.wikipedia.org/wiki/Agustin_Anello",
+    "licence": "CC BY-SA 4.0"
+  },
+  "teams": [
+    {
+      "team_id": "Q1669847",
+      "team_name": "K.F.C. Lommel S.K.",
+      "kind": "club",
+      "start": "2021",
+      "loan": false,
+      "stats": {
+        "appearances": 2,
+        "goals": 0
+      }
+    },
+    {
+      "team_id": "Q689874",
+      "team_name": "Philadelphia Union",
+      "kind": "club",
+      "start": "2026",
+      "loan": false,
+      "stats": {}
+    }
+  ],
+  "awards": [],
+  "facts": [
+    {
+      "text": "He joined the Belgian side Lommel in 2019.",
+      "source_url": "https://en.wikipedia.org/wiki/Agustin_Anello"
+    },
+    {
+      "text": "Anello signed a contract with Sparta Rotterdam on July 2, 2023.",
+      "source_url": "https://en.wikipedia.org/wiki/Agustin_Anello"
+    }
+  ],
+  "events": [
+    {
+      "date": "2023-07-02",
+      "kind": "other",
+      "text": "Anello signed a three-season contract with Sparta Rotterdam.",
+      "source_url": "https://en.wikipedia.org/wiki/Agustin_Anello"
+    },
+    {
+      "date": "2023-11-18",
+      "kind": "debut",
+      "text": "Anello made his debut for the United States under-23 team.",
+      "source_url": "https://en.wikipedia.org/wiki/Agustin_Anello"
+    }
+  ],
+  "links": {
+    "wikipedia": "https://en.wikipedia.org/wiki/Agustin_Anello"
+  },
+  "sources": [
+    "https://www.wikidata.org/wiki/Q108421197",
+    "https://en.wikipedia.org/wiki/Agustin_Anello"
+  ],
+  "review": {
+    "status": "checked",
+    "flags": [
+      "no_photo",
+      "fewer_than_3_facts",
+      "no_national_spell"
+    ],
+    "evidence": [
+      {
+        "type": "fact",
+        "text": "Agustín Anello was born on April 22, 2002.",
+        "quote": "Agustín Anello Giaquinta (born April 22, 2002)",
+        "rejected": true,
+        "reason": "check: only repeats the birth date"
+      },
+      {
+        "type": "fact",
+        "text": "He joined the Belgian side Lommel in 2019.",
+        "quote": "before joining Belgian side Lommel in 2019"
+      },
+      {
+        "type": "fact",
+        "text": "Anello signed a contract with Sparta Rotterdam on July 2, 2023.",
+        "quote": "On July 2, 2023, Anello signed a contract with Sparta Rotterdam"
+      },
+      {
+        "type": "fact",
+        "text": "He won the Croatian Cup with Hajduk Split in the 2022–23 season.",
+        "quote": "Croatian Cup: 2022–23",
+        "rejected": true
+      },
+      {
+        "type": "event",
+        "text": "Anello joined the academy of Belgian side Lommel.",
+        "quote": "before joining Belgian side Lommel in 2019",
+        "rejected": true,
+        "reason": "check: same quote as a kept fact"
+      },
+      {
+        "type": "event",
+        "text": "Anello won the Croatian Cup with Hajduk Split.",
+        "quote": "Croatian Cup: 2022–23",
+        "rejected": true
+      },
+      {
+        "type": "event",
+        "text": "Anello signed a three-season contract with Sparta Rotterdam.",
+        "quote": "On July 2, 2023, Anello signed a contract with Sparta Rotterdam in the Netherlands for the term of three seasons"
+      },
+      {
+        "type": "event",
+        "text": "Anello made his debut for the United States under-23 team.",
+        "quote": "On November 18, 2023, Anello made his debut for United States under-23"
+      },
+      {
+        "type": "event",
+        "text": "Anello signed with the Philadelphia Union.",
+        "quote": "Anello signed with the Philadelphia Union of Major League Soccer in February 2026",
+        "rejected": true,
+        "reason": "check: transfer that repeats a team spell"
+      }
+    ],
+    "drafted_by": "qwen3.6-35b-a3b on agent7",
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
+  },
+  "team": "Philadelphia Union",
+  "squad_number": 28
+}

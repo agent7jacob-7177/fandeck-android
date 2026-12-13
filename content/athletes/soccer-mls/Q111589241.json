@@ -1,0 +1,132 @@
+{
+  "id": "Q111589241",
+  "name": "Alonso Coello Camarero",
+  "sport": "soccer",
+  "reviewed": false,
+  "description": "Spanish footballer",
+  "birth_date": "1999-10-12",
+  "birth_place": "Madrid",
+  "countries": [
+    "Spain"
+  ],
+  "positions": [
+    "midfielder"
+  ],
+  "height_cm": 185,
+  "intro": {
+    "text": "Alonso Coello Camarero is a Spanish professional footballer who plays for Toronto FC in Major League Soccer.",
+    "source_url": "https://en.wikipedia.org/wiki/Alonso_Coello_(footballer)",
+    "licence": "CC BY-SA 4.0"
+  },
+  "photo": {
+    "url": "https://upload.wikimedia.org/wikipedia/commons/8/81/Alonso_Coello_%28cropped%29.jpg",
+    "page_url": "https://commons.wikimedia.org/wiki/File:Alonso_Coello_(cropped).jpg",
+    "credit": "Robin Glover",
+    "licence": "CC BY 4.0",
+    "licence_url": "https://creativecommons.org/licenses/by/4.0"
+  },
+  "teams": [
+    {
+      "team_id": "Q327238",
+      "team_name": "Toronto FC",
+      "kind": "club",
+      "start": "2023",
+      "loan": false,
+      "stats": {}
+    }
+  ],
+  "awards": [],
+  "facts": [
+    {
+      "text": "He joined the Florida Atlantic University men's soccer team in 2018 through the La Liga ProPlayer initiative.",
+      "source_url": "https://en.wikipedia.org/wiki/Alonso_Coello_(footballer)"
+    },
+    {
+      "text": "He scored his first Major League Soccer goal on 19 June 2024 against Nashville SC.",
+      "source_url": "https://en.wikipedia.org/wiki/Alonso_Coello_(footballer)"
+    }
+  ],
+  "events": [
+    {
+      "date": "2018-10-19",
+      "kind": "milestone",
+      "text": "Coello scored his first goal for Florida Atlantic University against the FIU Panthers.",
+      "source_url": "https://en.wikipedia.org/wiki/Alonso_Coello_(footballer)"
+    }
+  ],
+  "links": {
+    "wikipedia": "https://en.wikipedia.org/wiki/Alonso_Coello_(footballer)"
+  },
+  "sources": [
+    "https://www.wikidata.org/wiki/Q111589241",
+    "https://en.wikipedia.org/wiki/Alonso_Coello_(footballer)",
+    "https://commons.wikimedia.org/wiki/File:Alonso_Coello_(cropped).jpg"
+  ],
+  "review": {
+    "status": "checked",
+    "flags": [
+      "no_club_stats",
+      "fewer_than_3_facts",
+      "no_national_spell",
+      "name_differs"
+    ],
+    "evidence": [
+      {
+        "type": "fact",
+        "text": "Alonso Coello Camarero was born on 12 October 1999 in Madrid, Spain.",
+        "quote": "Alonso Coello Camarero (born 12 October 1999) is a Spanish professional footballer",
+        "rejected": true
+      },
+      {
+        "type": "fact",
+        "text": "He joined the Florida Atlantic University men's soccer team in 2018 through the La Liga ProPlayer initiative.",
+        "quote": "In 2018, Coello moved to the United States to attend Florida Atlantic University, where he played for the men's soccer team, joining through the La Liga ProPlayer initiative"
+      },
+      {
+        "type": "fact",
+        "text": "Coello made his professional debut for Toronto FC II on April 3, 2022.",
+        "quote": "He made his debut on April 3 against FC Cincinnati 2.",
+        "rejected": true
+      },
+      {
+        "type": "fact",
+        "text": "He scored his first Major League Soccer goal on 19 June 2024 against Nashville SC.",
+        "quote": "On 19 June 2024, he scored his first MLS goal in a match against Nashville SC."
+      },
+      {
+        "type": "event",
+        "text": "Coello scored his first goal for Florida Atlantic University against the FIU Panthers.",
+        "quote": "He scored his first goal on 19 October 2018, on a free kick, against the FIU Panthers."
+      },
+      {
+        "type": "event",
+        "text": "Coello made his professional debut for Toronto FC II against FC Cincinnati 2.",
+        "quote": "He made his debut on April 3 against FC Cincinnati 2.",
+        "rejected": true
+      },
+      {
+        "type": "event",
+        "text": "Coello scored his first professional goal against New York City FC II.",
+        "quote": "He scored his first professional goal on 8 May, converting a penalty kick against New York City FC II.",
+        "rejected": true
+      },
+      {
+        "type": "event",
+        "text": "Coello made his Major League Soccer debut for Toronto FC against San Jose Earthquakes.",
+        "quote": "He made his Major League Soccer debut on 25 March, starting the match against San Jose, playing the full 90 minutes.",
+        "rejected": true
+      },
+      {
+        "type": "event",
+        "text": "Coello scored his first MLS goal in a match against Nashville SC.",
+        "quote": "On 19 June 2024, he scored his first MLS goal in a match against Nashville SC.",
+        "rejected": true,
+        "reason": "check: same quote as a kept fact"
+      }
+    ],
+    "drafted_by": "qwen3.6-35b-a3b on agent07",
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
+  },
+  "team": "Toronto FC",
+  "squad_number": 14
+}

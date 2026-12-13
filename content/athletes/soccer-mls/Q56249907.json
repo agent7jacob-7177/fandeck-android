@@ -1,0 +1,153 @@
+{
+  "id": "Q56249907",
+  "name": "Peter Kingston",
+  "sport": "soccer",
+  "reviewed": false,
+  "description": "American soccer player",
+  "birth_date": "2001-07-14",
+  "birth_place": "Tukwila",
+  "countries": [
+    "United States"
+  ],
+  "positions": [
+    "midfielder"
+  ],
+  "intro": {
+    "text": "Peter Kingston is an American professional soccer player who plays for Major League Soccer club Seattle Sounders FC.",
+    "source_url": "https://en.wikipedia.org/wiki/Peter_Kingston_(soccer)",
+    "licence": "CC BY-SA 4.0"
+  },
+  "photo": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/ed/Peter_Kingston_NYCFC.Seattle.18.Oct.2025-003_%28cropped%29.jpg/960px-Peter_Kingston_NYCFC.Seattle.18.Oct.2025-003_%28cropped%29.jpg",
+    "page_url": "https://commons.wikimedia.org/wiki/File:Peter_Kingston_NYCFC.Seattle.18.Oct.2025-003_(cropped).jpg",
+    "credit": "Bryan Berlin",
+    "licence": "CC BY-SA 4.0",
+    "licence_url": "https://creativecommons.org/licenses/by-sa/4.0"
+  },
+  "teams": [
+    {
+      "team_id": "Q632511",
+      "team_name": "Seattle Sounders FC",
+      "kind": "club",
+      "start": "2025",
+      "loan": false,
+      "stats": {}
+    },
+    {
+      "team_id": "Q18378129",
+      "team_name": "Tacoma Defiance",
+      "kind": "club",
+      "loan": false,
+      "stats": {}
+    },
+    {
+      "team_id": "Q48769750",
+      "team_name": "Seattle Redhawks men's soccer",
+      "kind": "club",
+      "loan": false,
+      "stats": {}
+    }
+  ],
+  "awards": [],
+  "facts": [
+    {
+      "text": "Kingston joined the Seattle Sounders FC academy in 2015.",
+      "source_url": "https://en.wikipedia.org/wiki/Peter_Kingston_(soccer)"
+    },
+    {
+      "text": "Kingston scored the winning goal for Ballard FC in the USL League Two Championship.",
+      "source_url": "https://en.wikipedia.org/wiki/Peter_Kingston_(soccer)"
+    },
+    {
+      "text": "Kingston signed with Seattle Sounders FC on April 3, 2026, through the end of the 2026 season.",
+      "source_url": "https://en.wikipedia.org/wiki/Peter_Kingston_(soccer)"
+    }
+  ],
+  "events": [
+    {
+      "date": "2018-08",
+      "kind": "debut",
+      "text": "Kingston made his debut for USL club Seattle Sounders FC 2.",
+      "source_url": "https://en.wikipedia.org/wiki/Peter_Kingston_(soccer)"
+    },
+    {
+      "date": "2025-10",
+      "kind": "debut",
+      "text": "Kingston made his Major League Soccer debut against Real Salt Lake.",
+      "source_url": "https://en.wikipedia.org/wiki/Peter_Kingston_(soccer)"
+    }
+  ],
+  "links": {
+    "wikipedia": "https://en.wikipedia.org/wiki/Peter_Kingston_(soccer)"
+  },
+  "sources": [
+    "https://www.wikidata.org/wiki/Q56249907",
+    "https://en.wikipedia.org/wiki/Peter_Kingston_(soccer)",
+    "https://commons.wikimedia.org/wiki/File:Peter_Kingston_NYCFC.Seattle.18.Oct.2025-003_(cropped).jpg"
+  ],
+  "review": {
+    "status": "checked",
+    "flags": [
+      "no_club_stats",
+      "no_national_spell"
+    ],
+    "evidence": [
+      {
+        "type": "fact",
+        "text": "Peter Kingston was born on July 14, 2001.",
+        "quote": "Peter Kingston (born July 14, 2001)",
+        "rejected": true,
+        "reason": "check: only repeats the birth date"
+      },
+      {
+        "type": "fact",
+        "text": "Kingston joined the Seattle Sounders FC academy in 2015.",
+        "quote": "Kingston joined the Seattle Sounders FC academy in 2015."
+      },
+      {
+        "type": "fact",
+        "text": "Kingston scored the winning goal for Ballard FC in the USL League Two Championship.",
+        "quote": "He scored the winning goal for Ballard FC in the USL League Two Championship"
+      },
+      {
+        "type": "fact",
+        "text": "Kingston signed with Seattle Sounders FC on April 3, 2026, through the end of the 2026 season.",
+        "quote": "On April 3, 2026, Kingston signed with Seattle Sounders FC until the end of the 2026 season"
+      },
+      {
+        "type": "event",
+        "text": "Kingston joined the Seattle Sounders FC academy.",
+        "quote": "Kingston joined the Seattle Sounders FC academy in 2015.",
+        "rejected": true,
+        "reason": "check: same quote as a kept fact"
+      },
+      {
+        "type": "event",
+        "text": "Kingston made his debut for USL club Seattle Sounders FC 2.",
+        "quote": "He made his debut for USL club Seattle Sounders FC 2 in August 2018."
+      },
+      {
+        "type": "event",
+        "text": "Kingston scored the winning goal for Ballard FC in the USL League Two Championship.",
+        "quote": "He scored the winning goal for Ballard FC in the USL League Two Championship, which was played in Tukwila, Washington.",
+        "rejected": true
+      },
+      {
+        "type": "event",
+        "text": "Kingston was signed by the Tacoma Defiance.",
+        "quote": "He was signed by the Tacoma Defiance, the reserve team for the Sounders in MLS Next Pro, on March 3, 2025.",
+        "rejected": true,
+        "reason": "check: transfer that repeats a team spell"
+      },
+      {
+        "type": "event",
+        "text": "Kingston made his Major League Soccer debut against Real Salt Lake.",
+        "quote": "Kingston was called up to the Sounders as an emergency signing in October 2025 and made his Major League Soccer debut against Real Salt Lake"
+      }
+    ],
+    "drafted_by": "qwen3.6-35b-a3b on agent07",
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
+  },
+  "team": "Seattle Sounders FC",
+  "squad_number": 45
+}

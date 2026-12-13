@@ -1,0 +1,89 @@
+{
+  "id": "Q110879228",
+  "name": "Novak Mićović",
+  "sport": "soccer",
+  "reviewed": false,
+  "description": "Serbian footballer",
+  "birth_date": "2001-10-25",
+  "birth_place": "Belgrade",
+  "countries": [
+    "Serbia"
+  ],
+  "positions": [
+    "goalkeeper"
+  ],
+  "height_cm": 190,
+  "intro": {
+    "text": "Novak Mićović is a Serbian professional footballer who plays as a goalkeeper for Major League Soccer club LA Galaxy.",
+    "source_url": "https://en.wikipedia.org/wiki/Novak_Mi%C4%87ovi%C4%87",
+    "licence": "CC BY-SA 4.0"
+  },
+  "teams": [
+    {
+      "team_id": "Q204357",
+      "team_name": "LA Galaxy",
+      "kind": "club",
+      "start": "2023",
+      "loan": false,
+      "stats": {}
+    }
+  ],
+  "awards": [],
+  "facts": [],
+  "events": [],
+  "links": {
+    "wikipedia": "https://en.wikipedia.org/wiki/Novak_Mi%C4%87ovi%C4%87"
+  },
+  "sources": [
+    "https://www.wikidata.org/wiki/Q110879228",
+    "https://en.wikipedia.org/wiki/Novak_Mi%C4%87ovi%C4%87"
+  ],
+  "review": {
+    "status": "checked",
+    "flags": [
+      "no_photo",
+      "no_club_stats",
+      "fewer_than_3_facts",
+      "no_facts",
+      "no_national_spell"
+    ],
+    "evidence": [
+      {
+        "type": "fact",
+        "text": "Novak Mićović was born on 25 October 2001.",
+        "quote": "born 25 October 2001",
+        "rejected": true,
+        "reason": "check: only repeats the birth date"
+      },
+      {
+        "type": "fact",
+        "text": "Novak Mićović is a Serbian professional footballer.",
+        "quote": "is a Serbian professional footballer",
+        "rejected": true
+      },
+      {
+        "type": "fact",
+        "text": "Novak Mićović plays as a goalkeeper.",
+        "quote": "plays as a goalkeeper",
+        "rejected": true,
+        "reason": "check: present-tense club or role claim"
+      },
+      {
+        "type": "fact",
+        "text": "Novak Mićović won the MLS Cup in 2024 with LA Galaxy.",
+        "quote": "MLS Cup: 2024",
+        "rejected": true
+      },
+      {
+        "type": "event",
+        "text": "Novak Mićović won the MLS Cup with LA Galaxy.",
+        "quote": "MLS Cup: 2024",
+        "rejected": true
+      }
+    ],
+    "drafted_by": "qwen3.6-35b-a3b on agenta7",
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
+  },
+  "team": "LA Galaxy",
+  "squad_number": 1
+}

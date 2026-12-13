@@ -1,0 +1,119 @@
+{
+  "id": "Q135189834",
+  "name": "Morrison Agyemang",
+  "sport": "soccer",
+  "reviewed": false,
+  "description": "Ghanaian footballer",
+  "birth_date": "2004-12-21",
+  "birth_place": "Accra",
+  "countries": [
+    "Ghana"
+  ],
+  "positions": [
+    "defender"
+  ],
+  "height_cm": 192,
+  "intro": {
+    "text": "Morrison Agyemang is a Ghanaian professional footballer player who plays as a centre-back for Major League Soccer club Charlotte FC.",
+    "source_url": "https://en.wikipedia.org/wiki/Morrison_Agyemang",
+    "licence": "CC BY-SA 4.0"
+  },
+  "teams": [
+    {
+      "team_id": "Q78944434",
+      "team_name": "Charlotte FC",
+      "kind": "club",
+      "start": "2026",
+      "loan": false,
+      "stats": {}
+    }
+  ],
+  "awards": [],
+  "facts": [
+    {
+      "text": "Agyemang made his first overseas transfer to the Croatian club Šibenik in 2024.",
+      "source_url": "https://en.wikipedia.org/wiki/Morrison_Agyemang"
+    },
+    {
+      "text": "Agyemang signed a contract with Charlotte FC valid until 2029.",
+      "source_url": "https://en.wikipedia.org/wiki/Morrison_Agyemang"
+    }
+  ],
+  "events": [
+    {
+      "date": "2025-07-30",
+      "kind": "other",
+      "text": "Agyemang joined Crown Legacy.",
+      "source_url": "https://en.wikipedia.org/wiki/Morrison_Agyemang"
+    },
+    {
+      "date": "2026-03-01",
+      "kind": "debut",
+      "text": "Agyemang made his Major League Soccer debut against LA Galaxy.",
+      "source_url": "https://en.wikipedia.org/wiki/Morrison_Agyemang"
+    }
+  ],
+  "links": {
+    "wikipedia": "https://en.wikipedia.org/wiki/Morrison_Agyemang"
+  },
+  "sources": [
+    "https://www.wikidata.org/wiki/Q135189834",
+    "https://en.wikipedia.org/wiki/Morrison_Agyemang"
+  ],
+  "review": {
+    "status": "checked",
+    "flags": [
+      "no_photo",
+      "no_club_stats",
+      "fewer_than_3_facts",
+      "no_national_spell"
+    ],
+    "evidence": [
+      {
+        "type": "fact",
+        "text": "Morrison Agyemang is a Ghanaian professional footballer who plays as a centre-back.",
+        "quote": "Morrison Agyemang (born 21 December 2004) is a Ghanaian professional footballer player who plays as a centre-back",
+        "rejected": true,
+        "reason": "check: present-tense club or role claim"
+      },
+      {
+        "type": "fact",
+        "text": "Agyemang made his first overseas transfer to the Croatian club Šibenik in 2024.",
+        "quote": "Agyemang made his first overseas transfer on 24 February 2024, moving to the Croatian club Šibenik."
+      },
+      {
+        "type": "fact",
+        "text": "Agyemang signed a contract with Charlotte FC valid until 2029.",
+        "quote": "On 20 February 2026, Agyemang signed a contract valid until 2029 with the Major League Soccer club Charlotte FC."
+      },
+      {
+        "type": "event",
+        "text": "Agyemang moved to the Croatian club Šibenik.",
+        "quote": "Agyemang made his first overseas transfer on 24 February 2024, moving to the Croatian club Šibenik.",
+        "rejected": true,
+        "reason": "check: same quote as a kept fact"
+      },
+      {
+        "type": "event",
+        "text": "Agyemang joined Crown Legacy.",
+        "quote": "Agyemang joined Crown Legacy on 30 July 2025."
+      },
+      {
+        "type": "event",
+        "text": "Agyemang signed a contract with Charlotte FC.",
+        "quote": "On 20 February 2026, Agyemang signed a contract valid until 2029 with the Major League Soccer club Charlotte FC.",
+        "rejected": true,
+        "reason": "check: same quote as a kept fact"
+      },
+      {
+        "type": "event",
+        "text": "Agyemang made his Major League Soccer debut against LA Galaxy.",
+        "quote": "He made his Major League Soccer debut on 1 March 2026, against LA Galaxy."
+      }
+    ],
+    "drafted_by": "qwen3.6-35b-a3b on agenta7",
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
+  },
+  "team": "Charlotte FC",
+  "squad_number": 44
+}

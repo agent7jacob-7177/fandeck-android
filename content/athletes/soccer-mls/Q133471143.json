@@ -1,0 +1,130 @@
+{
+  "id": "Q133471143",
+  "name": "Tristan Brown",
+  "sport": "soccer",
+  "reviewed": false,
+  "description": "American soccer player",
+  "birth_date": "2007-10-17",
+  "birth_place": "Novi",
+  "countries": [
+    "United States"
+  ],
+  "positions": [
+    "defender"
+  ],
+  "intro": {
+    "text": "Tristan Alexander Brown is an American professional soccer player who plays as a wing-back for Major League Soccer club Columbus Crew.",
+    "source_url": "https://en.wikipedia.org/wiki/Tristan_Brown",
+    "licence": "CC BY-SA 4.0"
+  },
+  "photo": {
+    "url": "https://upload.wikimedia.org/wikipedia/commons/c/c6/Tristan_Brown_22_MF_Columbus_Crew-2_%28cropped%29.jpg",
+    "page_url": "https://commons.wikimedia.org/wiki/File:Tristan_Brown_22_MF_Columbus_Crew-2_(cropped).jpg",
+    "credit": "John Manard",
+    "licence": "CC BY-SA 4.0",
+    "licence_url": "https://creativecommons.org/licenses/by-sa/4.0"
+  },
+  "teams": [
+    {
+      "team_id": "Q457163",
+      "team_name": "Columbus Crew",
+      "kind": "club",
+      "start": "2025",
+      "loan": false,
+      "stats": {}
+    }
+  ],
+  "awards": [],
+  "facts": [],
+  "events": [
+    {
+      "date": "2022",
+      "kind": "other",
+      "text": "Brown joined the Crew Academy under-15 team.",
+      "source_url": "https://en.wikipedia.org/wiki/Tristan_Brown"
+    },
+    {
+      "date": "2023-09-08",
+      "kind": "debut",
+      "text": "Brown made his debut with the reserve team as a second-half substitute.",
+      "source_url": "https://en.wikipedia.org/wiki/Tristan_Brown"
+    },
+    {
+      "date": "2025-03-19",
+      "kind": "debut",
+      "text": "Brown made his U.S. Open Cup debut and scored his first career goal.",
+      "source_url": "https://en.wikipedia.org/wiki/Tristan_Brown"
+    }
+  ],
+  "links": {
+    "wikipedia": "https://en.wikipedia.org/wiki/Tristan_Brown"
+  },
+  "sources": [
+    "https://www.wikidata.org/wiki/Q133471143",
+    "https://en.wikipedia.org/wiki/Tristan_Brown",
+    "https://commons.wikimedia.org/wiki/File:Tristan_Brown_22_MF_Columbus_Crew-2_(cropped).jpg"
+  ],
+  "review": {
+    "status": "checked",
+    "flags": [
+      "no_club_stats",
+      "fewer_than_3_facts",
+      "position_differs_from_list",
+      "no_national_spell"
+    ],
+    "evidence": [
+      {
+        "type": "fact",
+        "text": "Tristan Brown was born on October 17, 2007.",
+        "quote": "Tristan Alexander Brown (born October 17, 2007)",
+        "rejected": true,
+        "reason": "check: only repeats the birth date"
+      },
+      {
+        "type": "fact",
+        "text": "Brown plays as a wing-back for the Columbus Crew.",
+        "quote": "plays as a wing-back for Major League Soccer club Columbus Crew",
+        "rejected": true,
+        "reason": "check: present-tense club or role claim"
+      },
+      {
+        "type": "fact",
+        "text": "Brown joined the Crew Academy in 2022 after moving from Novi, Michigan.",
+        "quote": "Brown left for Columbus, Ohio to join the Crew Academy in 2022",
+        "rejected": true
+      },
+      {
+        "type": "event",
+        "text": "Brown joined the Crew Academy under-15 team.",
+        "quote": "Brown left for Columbus, Ohio to join the Crew Academy in 2022, initially joining the under-15 team."
+      },
+      {
+        "type": "event",
+        "text": "Brown made his debut with the reserve team as a second-half substitute.",
+        "quote": "He made his debut with the reserve team on September 8, 2023, coming on as a second-half substitute."
+      },
+      {
+        "type": "event",
+        "text": "Brown signed a professional contract with the reserves.",
+        "quote": "before signing a professional contract with them on August 23, 2024.",
+        "rejected": true
+      },
+      {
+        "type": "event",
+        "text": "Brown made his U.S. Open Cup debut and scored his first career goal.",
+        "quote": "He made his U.S. Open Cup debut on March 19, 2025, where he scored his first career goal in a 4–1 victory over NY Renegades FC."
+      },
+      {
+        "type": "event",
+        "text": "Brown was signed to a first-team contract.",
+        "quote": "He was signed to a first-team contract on June 10, 2025.",
+        "rejected": true,
+        "reason": "check: transfer that repeats a team spell"
+      }
+    ],
+    "drafted_by": "qwen3.6-35b-a3b on agenta7",
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
+  },
+  "team": "Columbus Crew",
+  "squad_number": 22
+}

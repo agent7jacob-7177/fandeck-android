@@ -1,0 +1,137 @@
+{
+  "id": "Q132291859",
+  "name": "Chase Adams",
+  "sport": "soccer",
+  "reviewed": false,
+  "description": "American soccer player",
+  "birth_date": "2008-04-17",
+  "birth_place": "Naperville",
+  "countries": [
+    "United States"
+  ],
+  "positions": [
+    "forward"
+  ],
+  "intro": {
+    "text": "Chase Mesner Adams is an American professional soccer player who plays as a forward for Major League Soccer club Columbus Crew.",
+    "source_url": "https://en.wikipedia.org/wiki/Chase_Adams",
+    "licence": "CC BY-SA 4.0"
+  },
+  "photo": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d1/Chase_Adams_NYCFC_v_Columbus_10_May_2026-37.jpg/960px-Chase_Adams_NYCFC_v_Columbus_10_May_2026-37.jpg",
+    "page_url": "https://commons.wikimedia.org/wiki/File:Chase_Adams_NYCFC_v_Columbus_10_May_2026-37.jpg",
+    "credit": "Bryan Berlin",
+    "licence": "CC BY-SA 4.0",
+    "licence_url": "https://creativecommons.org/licenses/by-sa/4.0"
+  },
+  "teams": [
+    {
+      "team_id": "Q457163",
+      "team_name": "Columbus Crew",
+      "kind": "club",
+      "start": "2025",
+      "loan": false,
+      "stats": {}
+    },
+    {
+      "team_id": "Q109973913",
+      "team_name": "Columbus Crew 2",
+      "kind": "club",
+      "loan": false,
+      "stats": {}
+    }
+  ],
+  "awards": [],
+  "facts": [
+    {
+      "text": "Adams helped Naperville Central High School win their first state title in soccer.",
+      "source_url": "https://en.wikipedia.org/wiki/Chase_Adams"
+    },
+    {
+      "text": "Adams signed a first-team contract with Columbus Crew on January 7, 2026.",
+      "source_url": "https://en.wikipedia.org/wiki/Chase_Adams"
+    }
+  ],
+  "events": [
+    {
+      "date": "2023",
+      "kind": "milestone",
+      "text": "Adams helped the United States boys' national under-15 soccer team win the 2023 CONCACAF Boys' Under-15 Championship.",
+      "source_url": "https://en.wikipedia.org/wiki/Chase_Adams"
+    },
+    {
+      "date": "2025-02-10",
+      "kind": "milestone",
+      "text": "Adams scored 10 goals for the United States U17's against the U.S. Virgin Islands in a 22–0 win.",
+      "source_url": "https://en.wikipedia.org/wiki/Chase_Adams"
+    }
+  ],
+  "links": {
+    "wikipedia": "https://en.wikipedia.org/wiki/Chase_Adams"
+  },
+  "sources": [
+    "https://www.wikidata.org/wiki/Q132291859",
+    "https://en.wikipedia.org/wiki/Chase_Adams",
+    "https://commons.wikimedia.org/wiki/File:Chase_Adams_NYCFC_v_Columbus_10_May_2026-37.jpg"
+  ],
+  "review": {
+    "status": "checked",
+    "flags": [
+      "no_club_stats",
+      "fewer_than_3_facts",
+      "no_national_spell"
+    ],
+    "evidence": [
+      {
+        "type": "fact",
+        "text": "Chase Adams was born on April 17, 2008, in Naperville, Illinois.",
+        "quote": "Chase Mesner Adams (born April 17, 2008) is an American professional soccer player who plays as a forward for Major League Soccer club Columbus Crew.",
+        "rejected": true
+      },
+      {
+        "type": "fact",
+        "text": "Adams helped Naperville Central High School win their first state title in soccer.",
+        "quote": "Adams attended Naperville Central High School in Illinois, where he played on the soccer team, helping them win their first state title."
+      },
+      {
+        "type": "fact",
+        "text": "Adams made nineteen league appearances and scored 9 goals during his first season with the Columbus Crew reserves in 2024.",
+        "quote": "During his first season with the reserves, he made nineteen league appearances and scored 9 goals.",
+        "rejected": true
+      },
+      {
+        "type": "fact",
+        "text": "Adams signed a first-team contract with Columbus Crew on January 7, 2026.",
+        "quote": "On January 7, 2026, it was announced that Adams had signed a first-team contract with the Crew."
+      },
+      {
+        "type": "event",
+        "text": "Adams helped the United States boys' national under-15 soccer team win the 2023 CONCACAF Boys' Under-15 Championship.",
+        "quote": "During the summer of 2023, he helped the United States boys' national under-15 soccer team win the 2023 CONCACAF Boys' Under-15 Championship."
+      },
+      {
+        "type": "event",
+        "text": "Adams was promoted to the Columbus Crew reserve team and made 19 league appearances scoring 9 goals.",
+        "quote": "Adams played for local club Galaxy SC before joining the Columbus Crew Academy, and was promoted to the club's reserve team in 2024. During his first season with the reserves, he made nineteen league appearances and scored 9 goals.",
+        "rejected": true,
+        "reason": "check: number(s) 19 not in the quote"
+      },
+      {
+        "type": "event",
+        "text": "Adams scored 10 goals for the United States U17's against the U.S. Virgin Islands in a 22–0 win.",
+        "quote": "On February 10, 2025, Adams scored 10 goals for the United States U17's against the U.S. Virgin Islands in a 22–0 win."
+      },
+      {
+        "type": "event",
+        "text": "Adams signed a first-team contract with Columbus Crew.",
+        "quote": "On January 7, 2026, it was announced that Adams had signed a first-team contract with the Crew.",
+        "rejected": true,
+        "reason": "check: same quote as a kept fact"
+      }
+    ],
+    "drafted_by": "qwen3.6-35b-a3b on agenta7",
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
+  },
+  "team": "Columbus Crew",
+  "squad_number": 46
+}
