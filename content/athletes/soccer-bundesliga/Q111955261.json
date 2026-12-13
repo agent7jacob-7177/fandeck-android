@@ -1,0 +1,126 @@
+{
+  "id": "Q111955261",
+  "name": "Enzo Leopold",
+  "sport": "soccer",
+  "reviewed": false,
+  "description": "German association football player",
+  "birth_date": "2000-07-23",
+  "birth_place": "Zell am Harmersbach",
+  "countries": [
+    "Germany"
+  ],
+  "positions": [
+    "midfielder"
+  ],
+  "height_cm": 173,
+  "intro": {
+    "text": "Enzo Leopold is a German professional footballer who plays as a midfielder for Bundesliga club Borussia Mönchengladbach.",
+    "source_url": "https://en.wikipedia.org/wiki/Enzo_Leopold",
+    "licence": "CC BY-SA 4.0"
+  },
+  "teams": [
+    {
+      "team_id": "Q20631356",
+      "team_name": "SC Freiburg II",
+      "kind": "club",
+      "loan": false,
+      "stats": {}
+    }
+  ],
+  "awards": [],
+  "facts": [
+    {
+      "text": "Enzo Leopold made his professional debut for SC Freiburg II in the 3. Liga.",
+      "source_url": "https://en.wikipedia.org/wiki/Enzo_Leopold"
+    }
+  ],
+  "events": [
+    {
+      "date": "2021-10-02",
+      "kind": "debut",
+      "text": "Enzo Leopold made his professional debut for SC Freiburg II against Hallescher FC.",
+      "source_url": "https://en.wikipedia.org/wiki/Enzo_Leopold"
+    },
+    {
+      "date": "2022-05-10",
+      "kind": "other",
+      "text": "Enzo Leopold signed a two-year contract with Hannover 96.",
+      "source_url": "https://en.wikipedia.org/wiki/Enzo_Leopold"
+    },
+    {
+      "date": "2026-05-27",
+      "kind": "other",
+      "text": "Enzo Leopold joined Borussia Mönchengladbach on a free transfer.",
+      "source_url": "https://en.wikipedia.org/wiki/Enzo_Leopold"
+    }
+  ],
+  "links": {
+    "wikipedia": "https://en.wikipedia.org/wiki/Enzo_Leopold"
+  },
+  "sources": [
+    "https://www.wikidata.org/wiki/Q111955261",
+    "https://en.wikipedia.org/wiki/Enzo_Leopold"
+  ],
+  "review": {
+    "status": "checked",
+    "flags": [
+      "no_photo",
+      "no_club_stats",
+      "fewer_than_3_facts",
+      "club_not_in_teams",
+      "no_national_spell"
+    ],
+    "evidence": [
+      {
+        "type": "fact",
+        "text": "Enzo Leopold was born on 23 July 2000.",
+        "quote": "Enzo Leopold (born 23 July 2000)",
+        "rejected": true,
+        "reason": "check: only repeats the birth date"
+      },
+      {
+        "type": "fact",
+        "text": "Enzo Leopold plays as a midfielder.",
+        "quote": "plays as a midfielder",
+        "rejected": true,
+        "reason": "check: present-tense club or role claim"
+      },
+      {
+        "type": "fact",
+        "text": "Enzo Leopold signed a four-year contract with Borussia Mönchengladbach that lasted until 2030.",
+        "quote": "signed a four-year contract until 2030",
+        "rejected": true
+      },
+      {
+        "type": "fact",
+        "text": "Enzo Leopold made his professional debut for SC Freiburg II in the 3. Liga.",
+        "quote": "Leopold made his professional debut for SC Freiburg II in the 3. Liga"
+      },
+      {
+        "type": "event",
+        "text": "Enzo Leopold made his professional debut for SC Freiburg II against Hallescher FC.",
+        "quote": "Leopold made his professional debut for SC Freiburg II in the 3. Liga on 2 October 2021 against Hallescher FC."
+      },
+      {
+        "type": "event",
+        "text": "Enzo Leopold signed a two-year contract with Hannover 96.",
+        "quote": "On 10 May 2022, Leopold signed a two-year contract with Hannover 96"
+      },
+      {
+        "type": "event",
+        "text": "Enzo Leopold joined Borussia Mönchengladbach on a free transfer.",
+        "quote": "On 27 May 2026, Leopold joined Borussia Mönchengladbach on a free transfer"
+      },
+      {
+        "type": "event",
+        "text": "Enzo Leopold tore his ACL in training.",
+        "quote": "He tore his ACL in training",
+        "rejected": true
+      }
+    ],
+    "drafted_by": "qwen3.6-35b-a3b on agent07",
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
+  },
+  "team": "Borussia Mönchengladbach",
+  "squad_number": 8
+}

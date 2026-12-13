@@ -1,0 +1,161 @@
+{
+  "id": "Q106766554",
+  "name": "Castello Lukeba",
+  "sport": "soccer",
+  "reviewed": false,
+  "description": "French footballer (born 2002)",
+  "birth_date": "2002-12-17",
+  "birth_place": "Lyon",
+  "countries": [
+    "France"
+  ],
+  "positions": [
+    "defender"
+  ],
+  "height_cm": 184,
+  "intro": {
+    "text": "Junior Castello Lukeba is a French professional footballer who plays as a centre-back for Bundesliga club RB Leipzig.",
+    "source_url": "https://en.wikipedia.org/wiki/Castello_Lukeba",
+    "licence": "CC BY-SA 4.0"
+  },
+  "photo": {
+    "url": "https://upload.wikimedia.org/wikipedia/commons/4/4d/Castello_Lukeba_in_2022.png",
+    "page_url": "https://commons.wikimedia.org/wiki/File:Castello_Lukeba_in_2022.png",
+    "credit": "ESTAC Troyes",
+    "licence": "CC BY-SA 3.0",
+    "licence_url": "https://creativecommons.org/licenses/by-sa/3.0"
+  },
+  "teams": [
+    {
+      "team_id": "Q704",
+      "team_name": "Olympique Lyonnais",
+      "kind": "club",
+      "start": "2021",
+      "loan": false,
+      "stats": {}
+    }
+  ],
+  "awards": [
+    {
+      "name": "Knight of the National Order of Merit",
+      "year": "2024-09-23"
+    }
+  ],
+  "facts": [
+    {
+      "text": "Lukeba signed his first professional contract with Lyon on 1 July 2021.",
+      "source_url": "https://en.wikipedia.org/wiki/Castello_Lukeba"
+    },
+    {
+      "text": "He moved to RB Leipzig for a reported fee of €34 million.",
+      "source_url": "https://en.wikipedia.org/wiki/Castello_Lukeba"
+    },
+    {
+      "text": "He received the Knight of the National Order of Merit in 2024.",
+      "source_url": "https://en.wikipedia.org/wiki/Castello_Lukeba"
+    }
+  ],
+  "events": [
+    {
+      "date": "2021-08-07",
+      "kind": "debut",
+      "text": "Lukeba made his professional debut for Lyon against Brest.",
+      "source_url": "https://en.wikipedia.org/wiki/Castello_Lukeba"
+    },
+    {
+      "date": "2021-12-22",
+      "kind": "milestone",
+      "text": "Lukeba scored his first goal for Lyon against Metz.",
+      "source_url": "https://en.wikipedia.org/wiki/Castello_Lukeba"
+    },
+    {
+      "date": "2023-08-19",
+      "kind": "debut",
+      "text": "Lukeba made his debut for RB Leipzig against Bayer Leverkusen.",
+      "source_url": "https://en.wikipedia.org/wiki/Castello_Lukeba"
+    },
+    {
+      "date": "2023-09-30",
+      "kind": "milestone",
+      "text": "Lukeba scored his first goal for RB Leipzig against Bayern Munich.",
+      "source_url": "https://en.wikipedia.org/wiki/Castello_Lukeba"
+    }
+  ],
+  "links": {
+    "wikipedia": "https://en.wikipedia.org/wiki/Castello_Lukeba",
+    "instagram": "jrcastello_"
+  },
+  "sources": [
+    "https://www.wikidata.org/wiki/Q106766554",
+    "https://en.wikipedia.org/wiki/Castello_Lukeba",
+    "https://commons.wikimedia.org/wiki/File:Castello_Lukeba_in_2022.png"
+  ],
+  "review": {
+    "status": "checked",
+    "flags": [
+      "no_club_stats",
+      "club_not_in_teams",
+      "no_national_spell"
+    ],
+    "evidence": [
+      {
+        "type": "fact",
+        "text": "Castello Lukeba was born on 17 December 2002.",
+        "quote": "Junior Castello Lukeba (born 17 December 2002)",
+        "rejected": true,
+        "reason": "check: only repeats the birth date"
+      },
+      {
+        "type": "fact",
+        "text": "Lukeba signed his first professional contract with Lyon on 1 July 2021.",
+        "quote": "Lukeba signed his first professional contract with the club on 1 July 2021."
+      },
+      {
+        "type": "fact",
+        "text": "He moved to RB Leipzig for a reported fee of €34 million.",
+        "quote": "Lukeba moved to the Bundesliga club RB Leipzig for a total reported fee of €34 million"
+      },
+      {
+        "type": "fact",
+        "text": "Lukeba won the DFL-Supercup with RB Leipzig in 2023.",
+        "quote": "DFL-Supercup: 2023",
+        "rejected": true
+      },
+      {
+        "type": "fact",
+        "text": "He received the Knight of the National Order of Merit in 2024.",
+        "quote": "Knight of the National Order of Merit: 2024"
+      },
+      {
+        "type": "event",
+        "text": "Lukeba made his professional debut for Lyon against Brest.",
+        "quote": "He made his professional debut for Lyon on the 7 August 2021 as a starter against Brest"
+      },
+      {
+        "type": "event",
+        "text": "Lukeba made his European football debut against Brøndby.",
+        "quote": "He made his European football debut on 25 November 2021 on a 3–1 against Brøndby",
+        "rejected": true
+      },
+      {
+        "type": "event",
+        "text": "Lukeba scored his first goal for Lyon against Metz.",
+        "quote": "He scored his first goal for the club on 22 December 2021 against Metz"
+      },
+      {
+        "type": "event",
+        "text": "Lukeba made his debut for RB Leipzig against Bayer Leverkusen.",
+        "quote": "He made his debut for Leipzig on 19 August 2023 in a 3–2 loss against Bayer Leverkusen"
+      },
+      {
+        "type": "event",
+        "text": "Lukeba scored his first goal for RB Leipzig against Bayern Munich.",
+        "quote": "He scored his first goal for RB Leipzig in a 2–2 draw against Bayern Munich on 30 September 2023."
+      }
+    ],
+    "drafted_by": "qwen3.6-35b-a3b on agent07",
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
+  },
+  "team": "RB Leipzig",
+  "squad_number": 23
+}

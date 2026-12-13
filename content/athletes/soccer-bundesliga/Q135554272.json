@@ -1,0 +1,103 @@
+{
+  "id": "Q135554272",
+  "name": "Vitalie Becker",
+  "sport": "soccer",
+  "reviewed": false,
+  "description": "German footballer (born 2005)",
+  "birth_date": "2005-03-03",
+  "birth_place": "Bottrop",
+  "countries": [
+    "Germany"
+  ],
+  "positions": [
+    "defender"
+  ],
+  "intro": {
+    "text": "Vitalie Becker is a German professional footballer who plays as a left-back for Bundesliga club Schalke 04.",
+    "source_url": "https://en.wikipedia.org/wiki/Vitalie_Becker",
+    "licence": "CC BY-SA 4.0"
+  },
+  "teams": [],
+  "awards": [],
+  "facts": [
+    {
+      "text": "Becker signed a professional contract with Schalke 04 on 22 February 2024.",
+      "source_url": "https://en.wikipedia.org/wiki/Vitalie_Becker"
+    }
+  ],
+  "events": [
+    {
+      "date": "2024-02-22",
+      "kind": "other",
+      "text": "Becker signed a professional contract with Schalke 04 lasting until 30 June 2027.",
+      "source_url": "https://en.wikipedia.org/wiki/Vitalie_Becker"
+    }
+  ],
+  "links": {
+    "wikipedia": "https://en.wikipedia.org/wiki/Vitalie_Becker"
+  },
+  "sources": [
+    "https://www.wikidata.org/wiki/Q135554272",
+    "https://en.wikipedia.org/wiki/Vitalie_Becker"
+  ],
+  "review": {
+    "status": "checked",
+    "flags": [
+      "no_photo",
+      "no_teams",
+      "fewer_than_3_facts",
+      "position_from_list",
+      "club_not_in_teams",
+      "no_national_spell"
+    ],
+    "evidence": [
+      {
+        "type": "fact",
+        "text": "Vitalie Becker was born on 3 March 2005.",
+        "quote": "Vitalie Becker (born 3 March 2005)",
+        "rejected": true,
+        "reason": "check: only repeats the birth date"
+      },
+      {
+        "type": "fact",
+        "text": "Becker plays as a left-back for Schalke 04.",
+        "quote": "plays as a left-back for Bundesliga club Schalke 04",
+        "rejected": true,
+        "reason": "check: present-tense club or role claim"
+      },
+      {
+        "type": "fact",
+        "text": "Becker signed a professional contract with Schalke 04 on 22 February 2024.",
+        "quote": "Becker signed a professional contract with Schalke 04 on 22 February 2024"
+      },
+      {
+        "type": "fact",
+        "text": "Becker won the 2. Bundesliga title with Schalke 04 in the 2025–26 season.",
+        "quote": "2. Bundesliga: 2025–26",
+        "rejected": true
+      },
+      {
+        "type": "event",
+        "text": "Becker signed a professional contract with Schalke 04 lasting until 30 June 2027.",
+        "quote": "Becker signed a professional contract with Schalke 04 on 22 February 2024, lasting until 30 June 2027."
+      },
+      {
+        "type": "event",
+        "text": "Becker made his first team debut for Schalke 04 in a 2–1 home win against Hertha BSC.",
+        "quote": "He made his first team debut for the club in the 2. Bundesliga in a 2–1 home win against Hertha BSC on 1 August 2025.",
+        "rejected": true,
+        "reason": "check: number(s) 4 not in the quote"
+      },
+      {
+        "type": "event",
+        "text": "Becker won the 2. Bundesliga title with Schalke 04.",
+        "quote": "2. Bundesliga: 2025–26",
+        "rejected": true
+      }
+    ],
+    "drafted_by": "qwen3.6-35b-a3b on agent07",
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
+  },
+  "team": "Schalke 04",
+  "squad_number": 33
+}

@@ -1,0 +1,122 @@
+{
+  "id": "Q66005227",
+  "name": "Alexander Meyer",
+  "sport": "soccer",
+  "reviewed": false,
+  "description": "German footballer (born 1991)",
+  "birth_date": "1991-04-13",
+  "birth_place": "Bad Oldesloe",
+  "countries": [
+    "Germany"
+  ],
+  "positions": [
+    "goalkeeper"
+  ],
+  "height_cm": 179,
+  "intro": {
+    "text": "Alexander Niklas Meyer-Schade is a German professional footballer who plays as a goalkeeper for Bundesliga club Borussia Dortmund.",
+    "source_url": "https://en.wikipedia.org/wiki/Alexander_Meyer_(footballer%2C_born_1991)",
+    "licence": "CC BY-SA 4.0"
+  },
+  "photo": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4e/2023-08-12_TSV_Schott_Mainz_gegen_Borussia_Dortmund_%28DFB-Pokal_2023-24%29_by_Sandro_Halank%E2%80%93018.jpg/960px-2023-08-12_TSV_Schott_Mainz_gegen_Borussia_Dortmund_%28DFB-Pokal_2023-24%29_by_Sandro_Halank%E2%80%93018.jpg",
+    "page_url": "https://commons.wikimedia.org/wiki/File:2023-08-12_TSV_Schott_Mainz_gegen_Borussia_Dortmund_(DFB-Pokal_2023-24)_by_Sandro_Halank%E2%80%93018.jpg",
+    "credit": "Sandro Halank, Wikimedia Commons",
+    "licence": "CC BY-SA 4.0",
+    "licence_url": "https://creativecommons.org/licenses/by-sa/4.0"
+  },
+  "teams": [
+    {
+      "team_id": "Q4512",
+      "team_name": "VfB Stuttgart",
+      "kind": "club",
+      "loan": false,
+      "stats": {}
+    }
+  ],
+  "awards": [],
+  "facts": [
+    {
+      "text": "Meyer joined VfB Stuttgart in August 2017.",
+      "source_url": "https://en.wikipedia.org/wiki/Alexander_Meyer_(footballer,_born_1991)"
+    },
+    {
+      "text": "Meyer made his professional debut for Jahn Regensburg in the 2. Bundesliga.",
+      "source_url": "https://en.wikipedia.org/wiki/Alexander_Meyer_(footballer,_born_1991)"
+    },
+    {
+      "text": "Meyer joined Borussia Dortmund in 2022.",
+      "source_url": "https://en.wikipedia.org/wiki/Alexander_Meyer_(footballer,_born_1991)"
+    }
+  ],
+  "events": [
+    {
+      "date": "2019-07-28",
+      "kind": "debut",
+      "text": "Alexander Meyer made his professional debut for Jahn Regensburg in a home match against VfL Bochum.",
+      "source_url": "https://en.wikipedia.org/wiki/Alexander_Meyer_(footballer,_born_1991)"
+    }
+  ],
+  "links": {
+    "wikipedia": "https://en.wikipedia.org/wiki/Alexander_Meyer_(footballer,_born_1991)"
+  },
+  "sources": [
+    "https://www.wikidata.org/wiki/Q66005227",
+    "https://en.wikipedia.org/wiki/Alexander_Meyer_(footballer,_born_1991)",
+    "https://commons.wikimedia.org/wiki/File:2023-08-12_TSV_Schott_Mainz_gegen_Borussia_Dortmund_(DFB-Pokal_2023-24)_by_Sandro_Halank%E2%80%93018.jpg"
+  ],
+  "review": {
+    "status": "checked",
+    "flags": [
+      "no_club_stats",
+      "club_not_in_teams",
+      "no_national_spell"
+    ],
+    "evidence": [
+      {
+        "type": "fact",
+        "text": "Alexander Meyer was born on 13 April 1991.",
+        "quote": "Alexander Niklas Meyer-Schade (born 13 April 1991)",
+        "rejected": true,
+        "reason": "check: only repeats the birth date"
+      },
+      {
+        "type": "fact",
+        "text": "Meyer joined VfB Stuttgart in August 2017.",
+        "quote": "In August 2017, Meyer joined Bundesliga club VfB Stuttgart."
+      },
+      {
+        "type": "fact",
+        "text": "Meyer made his professional debut for Jahn Regensburg in the 2. Bundesliga.",
+        "quote": "He made his professional debut for Regensburg in the 2. Bundesliga on 28 July 2019"
+      },
+      {
+        "type": "fact",
+        "text": "Meyer joined Borussia Dortmund in 2022.",
+        "quote": "In 2022, he joined Bundesliga club Borussia Dortmund."
+      },
+      {
+        "type": "event",
+        "text": "Alexander Meyer made his professional debut for Jahn Regensburg in a home match against VfL Bochum.",
+        "quote": "He made his professional debut for Regensburg in the 2. Bundesliga on 28 July 2019, starting in the home match against VfL Bochum."
+      },
+      {
+        "type": "event",
+        "text": "Alexander Meyer joined Borussia Dortmund.",
+        "quote": "In 2022, he joined Bundesliga club Borussia Dortmund.",
+        "rejected": true,
+        "reason": "check: same quote as a kept fact"
+      },
+      {
+        "type": "event",
+        "text": "Alexander Meyer made his debut in a 3–0 win over FC Copenhagen in the 2022–23 UEFA Champions League.",
+        "quote": "He made his debut in a 3–0 win over FC Copenhagen in the 2022–23 UEFA Champions League, keeping a clean sheet in the first top flight match of his career.",
+        "rejected": true
+      }
+    ],
+    "drafted_by": "qwen3.6-35b-a3b on agent7",
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
+  },
+  "team": "Borussia Dortmund",
+  "squad_number": 33
+}

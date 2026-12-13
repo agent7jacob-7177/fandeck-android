@@ -1,0 +1,88 @@
+{
+  "id": "Q97344688",
+  "name": "Ron Schallenberg",
+  "sport": "soccer",
+  "reviewed": false,
+  "description": "German association football player",
+  "birth_date": "1998-10-06",
+  "birth_place": "Paderborn",
+  "countries": [
+    "Germany"
+  ],
+  "positions": [
+    "midfielder"
+  ],
+  "height_cm": 185,
+  "intro": {
+    "text": "Ron Schallenberg is a German professional footballer who plays as a defensive midfielder for Bundesliga club Schalke 04.",
+    "source_url": "https://en.wikipedia.org/wiki/Ron_Schallenberg",
+    "licence": "CC BY-SA 4.0"
+  },
+  "teams": [],
+  "awards": [],
+  "facts": [],
+  "events": [],
+  "links": {
+    "wikipedia": "https://en.wikipedia.org/wiki/Ron_Schallenberg"
+  },
+  "sources": [
+    "https://www.wikidata.org/wiki/Q97344688",
+    "https://en.wikipedia.org/wiki/Ron_Schallenberg"
+  ],
+  "review": {
+    "status": "checked",
+    "flags": [
+      "no_photo",
+      "no_teams",
+      "fewer_than_3_facts",
+      "position_from_list",
+      "no_facts",
+      "club_not_in_teams",
+      "no_national_spell"
+    ],
+    "evidence": [
+      {
+        "type": "fact",
+        "text": "Ron Schallenberg was born on 6 October 1998.",
+        "quote": "Ron Schallenberg (born 6 October 1998)",
+        "rejected": true,
+        "reason": "check: only repeats the birth date"
+      },
+      {
+        "type": "fact",
+        "text": "Schallenberg plays as a defensive midfielder.",
+        "quote": "plays as a defensive midfielder",
+        "rejected": true,
+        "reason": "check: present-tense club or role claim"
+      },
+      {
+        "type": "fact",
+        "text": "Schallenberg won the 2. Bundesliga title with Schalke 04 in the 2025–26 season.",
+        "quote": "2. Bundesliga: 2025–26",
+        "rejected": true
+      },
+      {
+        "type": "event",
+        "text": "Schallenberg made his debut for SC Paderborn in the DFB-Pokal against SC Wiedenbrück.",
+        "quote": "Schallenberg made his debut for SC Paderborn in the first round of the 2020–21 DFB-Pokal on 13 September 2020",
+        "rejected": true
+      },
+      {
+        "type": "event",
+        "text": "Schallenberg made his 2. Bundesliga debut for SC Paderborn against Hamburger SV.",
+        "quote": "He made his 2. Bundesliga debut for the club on 28 September 2020",
+        "rejected": true
+      },
+      {
+        "type": "event",
+        "text": "Schallenberg agreed to join Schalke 04 on a three-year contract.",
+        "quote": "On 19 June 2023, Schallenberg agreed to join Schalke 04",
+        "rejected": true
+      }
+    ],
+    "drafted_by": "qwen3.6-35b-a3b on agent07",
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
+  },
+  "team": "Schalke 04",
+  "squad_number": 6
+}

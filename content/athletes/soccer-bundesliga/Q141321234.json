@@ -1,0 +1,102 @@
+{
+  "id": "Q141321234",
+  "name": "Fritz Fleck",
+  "sport": "soccer",
+  "reviewed": false,
+  "description": "association football player",
+  "birth_date": "2007-05-30",
+  "birth_place": "Bielefeld",
+  "countries": [
+    "Germany"
+  ],
+  "positions": [
+    "midfielder"
+  ],
+  "intro": {
+    "text": "Fritz Fleck is a German professional footballer who plays as a winger for Bundesliga club Borussia Mönchengladbach.",
+    "source_url": "https://en.wikipedia.org/wiki/Fritz_Fleck",
+    "licence": "CC BY-SA 4.0"
+  },
+  "teams": [],
+  "awards": [],
+  "facts": [
+    {
+      "text": "Fleck signed for Borussia Mönchengladbach in July 2024.",
+      "source_url": "https://en.wikipedia.org/wiki/Fritz_Fleck"
+    }
+  ],
+  "events": [
+    {
+      "date": "2026-10-11",
+      "kind": "debut",
+      "text": "Fleck made his professional debut for Borussia Mönchengladbach in a match against 1. FC Köln.",
+      "source_url": "https://en.wikipedia.org/wiki/Fritz_Fleck"
+    }
+  ],
+  "links": {
+    "wikipedia": "https://en.wikipedia.org/wiki/Fritz_Fleck"
+  },
+  "sources": [
+    "https://www.wikidata.org/wiki/Q141321234",
+    "https://en.wikipedia.org/wiki/Fritz_Fleck"
+  ],
+  "review": {
+    "status": "checked",
+    "flags": [
+      "no_photo",
+      "no_teams",
+      "fewer_than_3_facts",
+      "position_from_list",
+      "club_not_in_teams",
+      "no_national_spell"
+    ],
+    "evidence": [
+      {
+        "type": "fact",
+        "text": "Fritz Fleck was born on 30 May 2007.",
+        "quote": "Fritz Fleck (born 30 May 2007)",
+        "rejected": true,
+        "reason": "check: only repeats the birth date"
+      },
+      {
+        "type": "fact",
+        "text": "Fleck is a German professional footballer who plays as a winger.",
+        "quote": "is a German professional footballer who plays as a winger",
+        "rejected": true
+      },
+      {
+        "type": "fact",
+        "text": "Fleck won the 2024 U17 Bundesliga with Borussia Dortmund's academy.",
+        "quote": "With the latter he won the 2024 U17 Bundesliga.",
+        "rejected": true
+      },
+      {
+        "type": "fact",
+        "text": "Fleck signed for Borussia Mönchengladbach in July 2024.",
+        "quote": "In July 2024, he signed for Borussia Mönchengladbach in Bundesliga."
+      },
+      {
+        "type": "event",
+        "text": "Fleck won the U17 Bundesliga with Borussia Dortmund.",
+        "quote": "With the latter he won the 2024 U17 Bundesliga.",
+        "rejected": true
+      },
+      {
+        "type": "event",
+        "text": "Fleck signed for Borussia Mönchengladbach.",
+        "quote": "In July 2024, he signed for Borussia Mönchengladbach in Bundesliga.",
+        "rejected": true,
+        "reason": "check: same quote as a kept fact"
+      },
+      {
+        "type": "event",
+        "text": "Fleck made his professional debut for Borussia Mönchengladbach in a match against 1. FC Köln.",
+        "quote": "Fleck made his professional debut with Borussia Mönchengladbach coming on in a 2–1 Bundesliga away loss to 1. FC Köln on 11 October 2026."
+      }
+    ],
+    "drafted_by": "qwen3.6-35b-a3b on agent07",
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
+  },
+  "team": "Borussia Mönchengladbach",
+  "squad_number": 27
+}

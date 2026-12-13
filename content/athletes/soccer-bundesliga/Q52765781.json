@@ -1,0 +1,145 @@
+{
+  "id": "Q52765781",
+  "name": "Moussa Sylla",
+  "sport": "soccer",
+  "reviewed": false,
+  "description": "French-Malian association football player",
+  "birth_date": "1999-11-25",
+  "birth_place": "Étampes",
+  "countries": [
+    "France"
+  ],
+  "positions": [
+    "attacker"
+  ],
+  "height_cm": 181,
+  "intro": {
+    "text": "Moussa Sylla is a professional footballer who plays as a forward or winger for Bundesliga club Schalke 04. Born in France, he plays for the Mali national team.",
+    "source_url": "https://en.wikipedia.org/wiki/Moussa_Sylla_(footballer%2C_born_1999)",
+    "licence": "CC BY-SA 4.0"
+  },
+  "photo": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/ef/Francia-usa-60.jpg/960px-Francia-usa-60.jpg",
+    "page_url": "https://commons.wikimedia.org/wiki/File:Francia-usa-60.jpg",
+    "credit": "Pedro Semitiel",
+    "licence": "CC BY 2.0",
+    "licence_url": "https://creativecommons.org/licenses/by/2.0"
+  },
+  "teams": [
+    {
+      "team_id": "Q180305",
+      "team_name": "AS Monaco FC",
+      "kind": "club",
+      "loan": false,
+      "stats": {}
+    },
+    {
+      "team_id": "Q1344163",
+      "team_name": "France national under-20 association football team",
+      "kind": "youth",
+      "loan": false,
+      "stats": {}
+    }
+  ],
+  "awards": [],
+  "facts": [
+    {
+      "text": "He is the brother of Malian international Yacouba Sylla.",
+      "source_url": "https://en.wikipedia.org/wiki/Moussa_Sylla_(footballer,_born_1999)"
+    }
+  ],
+  "events": [
+    {
+      "date": "2017-02-10",
+      "kind": "other",
+      "text": "Sylla signed his first professional contract with Monaco.",
+      "source_url": "https://en.wikipedia.org/wiki/Moussa_Sylla_(footballer,_born_1999)"
+    },
+    {
+      "date": "2018-04-21",
+      "kind": "debut",
+      "text": "Sylla made his professional debut for Monaco in a match against Guingamp.",
+      "source_url": "https://en.wikipedia.org/wiki/Moussa_Sylla_(footballer,_born_1999)"
+    },
+    {
+      "date": "2018-05-06",
+      "kind": "milestone",
+      "text": "Sylla scored his first professional goals in a match against Caen.",
+      "source_url": "https://en.wikipedia.org/wiki/Moussa_Sylla_(footballer,_born_1999)"
+    },
+    {
+      "date": "2020-09-15",
+      "kind": "other",
+      "text": "Sylla signed a three-year contract with FC Utrecht.",
+      "source_url": "https://en.wikipedia.org/wiki/Moussa_Sylla_(footballer,_born_1999)"
+    }
+  ],
+  "links": {
+    "wikipedia": "https://en.wikipedia.org/wiki/Moussa_Sylla_(footballer,_born_1999)",
+    "instagram": "msylla_9"
+  },
+  "sources": [
+    "https://www.wikidata.org/wiki/Q52765781",
+    "https://en.wikipedia.org/wiki/Moussa_Sylla_(footballer,_born_1999)",
+    "https://commons.wikimedia.org/wiki/File:Francia-usa-60.jpg"
+  ],
+  "review": {
+    "status": "checked",
+    "flags": [
+      "no_club_stats",
+      "fewer_than_3_facts",
+      "club_not_in_teams",
+      "no_national_spell"
+    ],
+    "evidence": [
+      {
+        "type": "fact",
+        "text": "Moussa Sylla was born on 25 November 1999.",
+        "quote": "Moussa Sylla (born 25 November 1999)",
+        "rejected": true,
+        "reason": "check: only repeats the birth date"
+      },
+      {
+        "type": "fact",
+        "text": "He is the brother of Malian international Yacouba Sylla.",
+        "quote": "He is the brother of the Malian international Yacouba Sylla."
+      },
+      {
+        "type": "fact",
+        "text": "Sylla won the 2. Bundesliga title with Schalke 04 in the 2025–26 season.",
+        "quote": "2. Bundesliga: 2025–26",
+        "rejected": true
+      },
+      {
+        "type": "event",
+        "text": "Sylla signed his first professional contract with Monaco.",
+        "quote": "On 10 February 2017, Sylla signed his first professional contract with Monaco"
+      },
+      {
+        "type": "event",
+        "text": "Sylla made his professional debut for Monaco in a match against Guingamp.",
+        "quote": "He made his professional debut for Monaco in a 3–1 Ligue 1 loss to Guingamp on 21 April 2018."
+      },
+      {
+        "type": "event",
+        "text": "Sylla scored his first professional goals in a match against Caen.",
+        "quote": "He scored his first professional goals on his first start on 6 May 2018, finding the back of the net both times in a 2–1 away victory against Caen in Ligue 1."
+      },
+      {
+        "type": "event",
+        "text": "Sylla signed a three-year contract with FC Utrecht.",
+        "quote": "On 15 September 2020, Sylla signed a three-year contract with Eredivisie side FC Utrecht"
+      },
+      {
+        "type": "event",
+        "text": "Sylla made his debut for the Mali national team against Mauritania.",
+        "quote": "He made his debut on 22 March, coming on as a substitute in a 2–0 home win over Mauritania.",
+        "rejected": true
+      }
+    ],
+    "drafted_by": "qwen3.6-35b-a3b on agent07",
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
+  },
+  "team": "Schalke 04",
+  "squad_number": 9
+}

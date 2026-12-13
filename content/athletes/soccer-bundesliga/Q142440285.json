@@ -1,0 +1,84 @@
+{
+  "id": "Q142440285",
+  "name": "Jan-Luca Riedl",
+  "sport": "soccer",
+  "reviewed": false,
+  "description": "German football player",
+  "birth_date": "2009-05-29",
+  "countries": [
+    "Germany"
+  ],
+  "positions": [
+    "defender"
+  ],
+  "intro": {
+    "text": "Jan-Luca Riedl is a German professional footballer who plays as a defender for Bundesliga club Borussia Dortmund.",
+    "source_url": "https://en.wikipedia.org/wiki/Jan-Luca_Riedl",
+    "licence": "CC BY-SA 4.0"
+  },
+  "teams": [],
+  "awards": [],
+  "facts": [],
+  "events": [
+    {
+      "date": "2026-12-06",
+      "kind": "debut",
+      "text": "Jan-Luca Riedl made his debut with the senior Borussia Dortmund team during the Revierderby against Schalke 04.",
+      "source_url": "https://en.wikipedia.org/wiki/Jan-Luca_Riedl"
+    }
+  ],
+  "links": {
+    "wikipedia": "https://en.wikipedia.org/wiki/Jan-Luca_Riedl"
+  },
+  "sources": [
+    "https://www.wikidata.org/wiki/Q142440285",
+    "https://en.wikipedia.org/wiki/Jan-Luca_Riedl"
+  ],
+  "review": {
+    "status": "checked",
+    "flags": [
+      "no_photo",
+      "no_teams",
+      "fewer_than_3_facts",
+      "position_from_list",
+      "club_not_in_teams",
+      "no_national_spell"
+    ],
+    "evidence": [
+      {
+        "type": "fact",
+        "text": "Jan-Luca Riedl was born on 29 May 2009.",
+        "quote": "Jan-Luca Riedl (born 29 May 2009)",
+        "rejected": true,
+        "reason": "check: only repeats the birth date"
+      },
+      {
+        "type": "fact",
+        "text": "Jan-Luca Riedl is a German professional footballer who plays as a defender.",
+        "quote": "is a German professional footballer who plays as a defender",
+        "rejected": true
+      },
+      {
+        "type": "fact",
+        "text": "Jan-Luca Riedl plays for the Bundesliga club Borussia Dortmund.",
+        "quote": "for Bundesliga club Borussia Dortmund",
+        "rejected": true
+      },
+      {
+        "type": "event",
+        "text": "Jan-Luca Riedl made his debut with the senior Borussia Dortmund team during the Revierderby against Schalke 04.",
+        "quote": "Riedl made his debut with the senior Borussia Dortmund team during the Revierderby against Schalke 04 on December 6, 2026"
+      },
+      {
+        "type": "event",
+        "text": "Jan-Luca Riedl played in a UEFA Champions League game against Inter Milan and proved instrumental to Maximilian Beier's winning goal.",
+        "quote": "in a UEFA Champions League game against Italian Serie A club Inter Milan on December 9, Riedl was again substituted in during stoppage time, in the last minutes of the game, and proved instrumental to Maximilian Beier's winning goal",
+        "rejected": true
+      }
+    ],
+    "drafted_by": "qwen3.6-35b-a3b on agent7",
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
+  },
+  "team": "Borussia Dortmund",
+  "squad_number": 42
+}

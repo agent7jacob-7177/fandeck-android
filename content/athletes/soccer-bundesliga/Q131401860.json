@@ -1,0 +1,121 @@
+{
+  "id": "Q131401860",
+  "name": "Faik Sakar",
+  "sport": "soccer",
+  "reviewed": false,
+  "description": "German association football player",
+  "birth_date": "2008-01-14",
+  "birth_place": "Berlin",
+  "countries": [
+    "Germany"
+  ],
+  "positions": [
+    "forward"
+  ],
+  "intro": {
+    "text": "Faik Gazi Jonas Sakar is a German professional footballer who plays as a midfielder or forward for Bundesliga club FC Augsburg.",
+    "source_url": "https://en.wikipedia.org/wiki/Faik_Sakar",
+    "licence": "CC BY-SA 4.0"
+  },
+  "teams": [],
+  "awards": [],
+  "facts": [
+    {
+      "text": "Sakar is a youth product of SF Charlottenburg-Wilmersdorf.",
+      "source_url": "https://en.wikipedia.org/wiki/Faik_Sakar"
+    },
+    {
+      "text": "Sakar signed a four-year contract with FC Augsburg on 23 April 2026.",
+      "source_url": "https://en.wikipedia.org/wiki/Faik_Sakar"
+    }
+  ],
+  "events": [
+    {
+      "date": "2022",
+      "kind": "other",
+      "text": "Sakar joined the youth academy of RB Leipzig.",
+      "source_url": "https://en.wikipedia.org/wiki/Faik_Sakar"
+    },
+    {
+      "date": "2024-12-07",
+      "kind": "debut",
+      "text": "Sakar made his senior and professional debut with RB Leipzig as a substitute in a 2–0 Bundesliga win over Holstein Kiel.",
+      "source_url": "https://en.wikipedia.org/wiki/Faik_Sakar"
+    },
+    {
+      "date": "2023",
+      "kind": "other",
+      "text": "Sakar was called up to the Germany U16s for friendlies.",
+      "source_url": "https://en.wikipedia.org/wiki/Faik_Sakar"
+    }
+  ],
+  "links": {
+    "wikipedia": "https://en.wikipedia.org/wiki/Faik_Sakar"
+  },
+  "sources": [
+    "https://www.wikidata.org/wiki/Q131401860",
+    "https://en.wikipedia.org/wiki/Faik_Sakar"
+  ],
+  "review": {
+    "status": "checked",
+    "flags": [
+      "no_photo",
+      "no_teams",
+      "fewer_than_3_facts",
+      "position_from_list",
+      "club_not_in_teams",
+      "no_national_spell"
+    ],
+    "evidence": [
+      {
+        "type": "fact",
+        "text": "Faik Sakar was born on 14 January 2008.",
+        "quote": "Faik Gazi Jonas Sakar (born 14 January 2008)",
+        "rejected": true,
+        "reason": "check: only repeats the birth date"
+      },
+      {
+        "type": "fact",
+        "text": "Sakar is a youth product of SF Charlottenburg-Wilmersdorf.",
+        "quote": "A youth product of SF Charlottenburg-Wilmersdorf"
+      },
+      {
+        "type": "fact",
+        "text": "Sakar signed a four-year contract with FC Augsburg on 23 April 2026.",
+        "quote": "On 23 April 2026, Sakar signed a four-year contract with FC Augsburg"
+      },
+      {
+        "type": "event",
+        "text": "Sakar joined the youth academy of RB Leipzig.",
+        "quote": "Sakar joined the youth academy of RB Leipzig in 2022"
+      },
+      {
+        "type": "event",
+        "text": "Sakar started training with the senior team of RB Leipzig.",
+        "quote": "started training with their senior team in 2024",
+        "rejected": true
+      },
+      {
+        "type": "event",
+        "text": "Sakar made his senior and professional debut with RB Leipzig as a substitute in a 2–0 Bundesliga win over Holstein Kiel.",
+        "quote": "He made his senior and professional debut with RB Leipzig as a substitute in a 2–0 Bundesliga win over Holstein Kiel on 7 December 2024."
+      },
+      {
+        "type": "event",
+        "text": "Sakar was called up to the Germany U16s for friendlies.",
+        "quote": "having been called up to the Germany U16s for friendlies in 2023"
+      },
+      {
+        "type": "event",
+        "text": "Sakar signed a four-year contract with FC Augsburg.",
+        "quote": "On 23 April 2026, Sakar signed a four-year contract with FC Augsburg",
+        "rejected": true,
+        "reason": "check: same quote as a kept fact"
+      }
+    ],
+    "drafted_by": "qwen3.6-35b-a3b on agent7",
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
+  },
+  "team": "FC Augsburg",
+  "squad_number": 23
+}

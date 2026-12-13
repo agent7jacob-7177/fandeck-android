@@ -1,0 +1,133 @@
+{
+  "id": "Q502103",
+  "name": "Niklas Lomb",
+  "sport": "soccer",
+  "reviewed": false,
+  "description": "German footballer",
+  "birth_date": "1993-07-28",
+  "birth_place": "Cologne",
+  "countries": [
+    "Germany"
+  ],
+  "positions": [
+    "goalkeeper"
+  ],
+  "height_cm": 188,
+  "intro": {
+    "text": "Niklas Uwe Bernd Lomb is a German professional footballer who plays as a goalkeeper for Bundesliga club Bayer Leverkusen.",
+    "source_url": "https://en.wikipedia.org/wiki/Niklas_Lomb",
+    "licence": "CC BY-SA 4.0"
+  },
+  "photo": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a3/Niklas_Lomb%2C_2022-07-31%2C_Saisoner%C3%B6ffnung_Bayer_04%2C_Leverkusen_%281%29.jpg/960px-Niklas_Lomb%2C_2022-07-31%2C_Saisoner%C3%B6ffnung_Bayer_04%2C_Leverkusen_%281%29.jpg",
+    "page_url": "https://commons.wikimedia.org/wiki/File:Niklas_Lomb,_2022-07-31,_Saisoner%C3%B6ffnung_Bayer_04,_Leverkusen_(1).jpg",
+    "credit": "Pyaet",
+    "licence": "CC BY-SA 4.0",
+    "licence_url": "https://creativecommons.org/licenses/by-sa/4.0"
+  },
+  "teams": [
+    {
+      "team_id": "Q104761",
+      "team_name": "Bayer 04 Leverkusen",
+      "kind": "club",
+      "start": "2012",
+      "end": "2014",
+      "loan": false,
+      "stats": {
+        "appearances": 62,
+        "goals": 0
+      }
+    },
+    {
+      "team_id": "Q316865",
+      "team_name": "SC Preußen Münster",
+      "kind": "club",
+      "start": "2015",
+      "loan": true,
+      "stats": {}
+    },
+    {
+      "team_id": "Q316855",
+      "team_name": "Hallescher FC",
+      "kind": "club",
+      "start": "2015",
+      "end": "2015",
+      "loan": true,
+      "stats": {
+        "appearances": 13,
+        "goals": 0
+      }
+    }
+  ],
+  "awards": [],
+  "facts": [
+    {
+      "text": "Lomb was not credited with winning the 2023–24 Bundesliga because he made no appearances for Bayer Leverkusen during that season.",
+      "source_url": "https://en.wikipedia.org/wiki/Niklas_Lomb"
+    }
+  ],
+  "events": [
+    {
+      "date": "2015",
+      "kind": "record",
+      "text": "Lomb was part of the Hallescher FC team that won the 2015 Saxony-Anhalt Cup.",
+      "source_url": "https://en.wikipedia.org/wiki/Niklas_Lomb"
+    }
+  ],
+  "links": {
+    "wikipedia": "https://en.wikipedia.org/wiki/Niklas_Lomb"
+  },
+  "sources": [
+    "https://www.wikidata.org/wiki/Q502103",
+    "https://en.wikipedia.org/wiki/Niklas_Lomb",
+    "https://commons.wikimedia.org/wiki/File:Niklas_Lomb,_2022-07-31,_Saisoner%C3%B6ffnung_Bayer_04,_Leverkusen_(1).jpg"
+  ],
+  "review": {
+    "status": "checked",
+    "flags": [
+      "fewer_than_3_facts",
+      "no_national_spell"
+    ],
+    "evidence": [
+      {
+        "type": "fact",
+        "text": "Niklas Lomb was born on 28 July 1993.",
+        "quote": "Niklas Uwe Bernd Lomb (born 28 July 1993)",
+        "rejected": true,
+        "reason": "check: only repeats the birth date"
+      },
+      {
+        "type": "fact",
+        "text": "Lomb was loaned to Hallescher FC for the remainder of the 2014–15 season.",
+        "quote": "Subsequently he was loaned to 3. Liga side Hallescher FC for the remainder of the season.",
+        "rejected": true
+      },
+      {
+        "type": "fact",
+        "text": "Lomb was not credited with winning the 2023–24 Bundesliga because he made no appearances for Bayer Leverkusen during that season.",
+        "quote": "he was not credited with winning the 2023–24 Bundesliga with Bayer Leverkusen due to making no appearances for the club during the Bundesliga season."
+      },
+      {
+        "type": "event",
+        "text": "Lomb was part of the Hallescher FC team that won the 2015 Saxony-Anhalt Cup.",
+        "quote": "He was part of the team that defeated VfL Halle 1896 6–0 to win the 2015 Saxony-Anhalt Cup."
+      },
+      {
+        "type": "event",
+        "text": "Lomb made two appearances in the Bundesliga for Bayer Leverkusen.",
+        "quote": "Lomb then made two appearances during the 2020–21 Bundesliga",
+        "rejected": true
+      },
+      {
+        "type": "event",
+        "text": "Lomb made four total appearances in the UEFA Europa League for Bayer Leverkusen.",
+        "quote": "and four total appearances during the 2020–21 and 2023–24 UEFA Europa League for Bayer Leverkusen",
+        "rejected": true
+      }
+    ],
+    "drafted_by": "qwen3.6-35b-a3b on agent07",
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
+  },
+  "team": "Bayer Leverkusen",
+  "squad_number": 36
+}
