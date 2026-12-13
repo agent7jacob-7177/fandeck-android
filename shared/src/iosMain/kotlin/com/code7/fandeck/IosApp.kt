@@ -11,6 +11,7 @@ import coil3.PlatformContext
 import coil3.SingletonImageLoader
 import com.code7.fandeck.data.content.BundleContentSource
 import com.code7.fandeck.data.content.ContentSource
+import com.code7.fandeck.data.content.LaunchContentUpdate
 import com.code7.fandeck.data.image.PhotoImageLoader
 import com.code7.fandeck.data.net.onlineFlow
 import com.code7.fandeck.data.user.FanDeckDatabase
@@ -126,7 +127,14 @@ private class IosAppPlatform(
     override fun startBackgroundWork(
         container: AppContainer,
         scope: CoroutineScope,
-    ) = IosBackgroundRefresh.scheduleIfNeeded()
+    ) {
+        IosBackgroundRefresh.scheduleIfNeeded()
+        // iOS runs the background refresh a day or more after install at the earliest, so the start
+        // fetches newer and downloaded-only packs (World Cup 2026) itself, as Android does (task 872).
+        scope.launch {
+            LaunchContentUpdate.run(container.ready, container.online, container.contentUpdater::update)
+        }
+    }
 }
 
 @OptIn(ExperimentalForeignApi::class)
