@@ -1,6 +1,7 @@
 package com.code7.fandeck.ui.table
 
 import android.content.Context
+import androidx.lifecycle.ViewModelStore
 import androidx.room.Room
 import androidx.test.core.app.ApplicationProvider
 import com.code7.fandeck.data.content.ContentRepository
@@ -21,6 +22,7 @@ import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.test.StandardTestDispatcher
 import kotlinx.coroutines.test.TestScope
+import kotlinx.coroutines.test.advanceUntilIdle
 import kotlinx.coroutines.test.resetMain
 import kotlinx.coroutines.test.runTest
 import kotlinx.coroutines.test.setMain
@@ -46,7 +48,12 @@ class TableDeckViewModelTest {
     private val dispatcher = StandardTestDispatcher()
     private val json = Json { ignoreUnknownKeys = true }
     private val context = ApplicationProvider.getApplicationContext<Context>()
-    private val db = Room.inMemoryDatabaseBuilder(context, FanDeckDatabase::class.java).allowMainThreadQueries().build()
+    private val db =
+        Room
+            .inMemoryDatabaseBuilder(context, FanDeckDatabase::class.java)
+            .allowMainThreadQueries()
+            .setQueryCoroutineContext(dispatcher)
+            .build()
     private lateinit var content: ContentRepository
     private val user = UserRepository(db.userDao())
     private val interests = InterestRepository(db.interestDao(), io = dispatcher)
@@ -68,6 +75,7 @@ class TableDeckViewModelTest {
         seen: SeenCards = InMemorySeenCards(),
         block: suspend TestScope.(TableViewModel, MutableStateFlow<DeckChoice>) -> Unit,
     ) = runTest(dispatcher) {
+        val store = ViewModelStore()
         val files =
             mapOf(
                 "index.json" to fixture("wc2026/index.json"),
@@ -99,9 +107,12 @@ class TableDeckViewModelTest {
                 seen = seen,
             )
         // The deck options are shared while subscribed, as the screen does.
+        store.put("table", vm)
         val watch = backgroundScope.launch { vm.decks.collect {} }
         block(vm, saved)
+        dispatcher.scheduler.advanceUntilIdle()
         watch.cancel()
+        store.clear()
     }
 
     private fun TestScope.deal(

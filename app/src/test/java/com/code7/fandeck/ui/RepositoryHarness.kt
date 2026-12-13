@@ -16,7 +16,6 @@ import io.ktor.client.engine.mock.respond
 import io.ktor.client.request.HttpRequestData
 import io.ktor.http.HttpStatusCode
 import kotlinx.coroutines.flow.MutableStateFlow
-import kotlinx.coroutines.test.StandardTestDispatcher
 import kotlinx.coroutines.test.TestScope
 import kotlinx.coroutines.test.advanceTimeBy
 import kotlinx.coroutines.test.advanceUntilIdle
@@ -32,7 +31,7 @@ import java.util.concurrent.atomic.AtomicInteger
  * `AthleteRepositoryTest`. Nothing here uses the network.
  */
 class RepositoryHarness(
-    val dispatcher: kotlinx.coroutines.test.TestDispatcher = StandardTestDispatcher(),
+    val dispatcher: kotlinx.coroutines.test.TestDispatcher = kotlinx.coroutines.test.StandardTestDispatcher(),
 ) {
     private val json = Json { ignoreUnknownKeys = true }
     val requests = AtomicInteger()
@@ -61,7 +60,10 @@ class RepositoryHarness(
 
     init {
         val context = ApplicationProvider.getApplicationContext<Context>()
-        db = Room.inMemoryDatabaseBuilder(context, FanDeckDatabase::class.java).allowMainThreadQueries().build()
+        db = Room
+            .inMemoryDatabaseBuilder(context, FanDeckDatabase::class.java)
+            .allowMainThreadQueries()
+            .build()
         val engine =
             MockEngine { request ->
                 requests.incrementAndGet()
@@ -138,13 +140,22 @@ class RepositoryHarness(
     }
 }
 
-/** Runs the scheduler until [condition] holds, giving the mock engine's real threads time to answer. */
-@Suppress("MagicNumber")
+/**
+ * Runs the scheduler until [condition] holds.
+ *
+ * Advances virtual time (not real time) so the test remains deterministic.
+ * Uses [advanceTimeBy(Long.MAX_VALUE)] rather than [advanceUntilIdle] because
+ * [StandardTestDispatcher] creates its own [TestCoroutineScheduler] that
+ * [advanceUntilIdle] does not process; the large advance covers any delay
+ * and forces all pending coroutines to complete.  [runCurrent] flushes any
+ * newly ready continuations that [advanceTimeBy] exposed.
+ */
 fun TestScope.until(condition: () -> Boolean) {
     repeat(500) {
-        advanceUntilIdle()
+        advanceTimeBy(Long.MAX_VALUE)
+        runCurrent()
         if (condition()) return
-        Thread.sleep(10)
+        advanceTimeBy(1)
     }
     check(condition()) { "condition not reached" }
 }

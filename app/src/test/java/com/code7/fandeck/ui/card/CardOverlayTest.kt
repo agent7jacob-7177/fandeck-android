@@ -39,6 +39,7 @@ import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.runBlocking
 import kotlinx.coroutines.test.UnconfinedTestDispatcher
+import kotlinx.coroutines.test.advanceUntilIdle
 import org.junit.After
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertNull
@@ -64,8 +65,7 @@ class CardOverlayTest {
 
     private val context = ApplicationProvider.getApplicationContext<Context>()
     private val harness = RepositoryHarness(UnconfinedTestDispatcher())
-    private val db =
-        Room.inMemoryDatabaseBuilder(context, FanDeckDatabase::class.java).allowMainThreadQueries().build()
+    private val db = Room.inMemoryDatabaseBuilder(context, FanDeckDatabase::class.java).allowMainThreadQueries().build()
     private val user = UserRepository(db.userDao())
     private val interests = InterestRepository(db.interestDao(), io = Dispatchers.IO)
     private lateinit var table: TableViewModel

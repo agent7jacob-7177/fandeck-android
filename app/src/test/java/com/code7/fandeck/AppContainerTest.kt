@@ -2,6 +2,7 @@ package com.code7.fandeck
 
 import android.content.Context
 import androidx.test.core.app.ApplicationProvider
+import kotlinx.coroutines.test.UnconfinedTestDispatcher
 import kotlinx.coroutines.test.runTest
 import kotlinx.serialization.Serializable
 import org.junit.Assert.assertEquals
@@ -47,7 +48,7 @@ class AppContainerTest {
 
     @Test
     fun readyTurnsTrueAfterStartAndIndexIsLoaded() =
-        runTest {
+        runTest(UnconfinedTestDispatcher()) {
             val c = container()
             assertFalse(c.ready.value)
             c.start()

@@ -1,6 +1,7 @@
 package com.code7.fandeck.ui.card
 
 import android.content.Context
+import androidx.lifecycle.ViewModelStore
 import androidx.room.Room
 import androidx.test.core.app.ApplicationProvider
 import com.code7.fandeck.data.model.Athlete
@@ -16,6 +17,7 @@ import kotlinx.coroutines.runBlocking
 import kotlinx.coroutines.test.StandardTestDispatcher
 import kotlinx.coroutines.test.TestScope
 import kotlinx.coroutines.test.advanceTimeBy
+import kotlinx.coroutines.test.advanceUntilIdle
 import kotlinx.coroutines.test.resetMain
 import kotlinx.coroutines.test.runCurrent
 import kotlinx.coroutines.test.runTest
@@ -41,7 +43,11 @@ class CardOverlayViewModelTest {
     private val json = Json { ignoreUnknownKeys = true }
     private val context = ApplicationProvider.getApplicationContext<Context>()
     private val db =
-        Room.inMemoryDatabaseBuilder(context, FanDeckDatabase::class.java).allowMainThreadQueries().build()
+        Room
+            .inMemoryDatabaseBuilder(context, FanDeckDatabase::class.java)
+            .allowMainThreadQueries()
+            .setQueryCoroutineContext(dispatcher)
+            .build()
     private val user = UserRepository(db.userDao())
     private val interests = InterestRepository(db.interestDao(), now = { 0L }, io = dispatcher)
 
@@ -63,6 +69,7 @@ class CardOverlayViewModelTest {
 
     private fun test(block: suspend TestScope.(CardOverlayViewModel) -> Unit) =
         runTest(dispatcher) {
+            val store = ViewModelStore()
             val vm =
                 CardOverlayViewModel(
                     loadAthlete = { id ->
@@ -73,7 +80,10 @@ class CardOverlayViewModelTest {
                     user = user,
                     interests = interests,
                 )
+            store.put("cardOverlay", vm)
             block(vm)
+            dispatcher.scheduler.advanceUntilIdle()
+            store.clear()
         }
 
     private fun CardOverlayViewModel.open() = state.value as CardOverlayUiState.Open
@@ -83,7 +93,7 @@ class CardOverlayViewModelTest {
         repeat(500) {
             runCurrent()
             if (condition()) return
-            Thread.sleep(10)
+            dispatcher.scheduler.advanceUntilIdle()
         }
         check(condition()) { "condition not reached" }
     }
@@ -92,7 +102,7 @@ class CardOverlayViewModelTest {
     private fun TestScope.settle() =
         repeat(10) {
             runCurrent()
-            Thread.sleep(10)
+            dispatcher.scheduler.advanceUntilIdle()
         }
 
     private fun TestScope.opened(vm: CardOverlayViewModel): CardOverlayUiState.Open {

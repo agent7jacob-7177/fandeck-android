@@ -58,8 +58,7 @@ class NavHostTest {
 
     private val context = ApplicationProvider.getApplicationContext<Context>()
     private val harness = RepositoryHarness(UnconfinedTestDispatcher())
-    private val db =
-        Room.inMemoryDatabaseBuilder(context, FanDeckDatabase::class.java).allowMainThreadQueries().build()
+    private val db = Room.inMemoryDatabaseBuilder(context, FanDeckDatabase::class.java).allowMainThreadQueries().build()
     private val user = UserRepository(db.userDao())
     private val interests = InterestRepository(db.interestDao(), io = Dispatchers.IO)
     private val ready = MutableStateFlow(true)
