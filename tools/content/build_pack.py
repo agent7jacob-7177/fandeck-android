@@ -57,6 +57,7 @@ REVIEW_DIR = BASE / "content" / "review"
 VALIDATE_PATH = Path(__file__).resolve().parent / "validate.py"
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
+from overrides import apply_overrides, load_overrides  # noqa: E402
 from wikidata_map import normalise_for_pack  # noqa: E402
 
 
@@ -438,6 +439,11 @@ def build_pack(sport: str, approve: bool = False) -> dict:
     approved_athletes = [a for a in _filter_reviewed(all_athletes, ["approved"]) if a.get("reviewed") is True]
     changes = normalise_athletes(sport, approved_athletes)
     result["normalised"] = changes
+    # Curated fixes (content/overrides/<sport>.json) go on a copy, after the drafts are written back,
+    # so the drafts keep the raw Wikidata data and the pack is always drafts + normalise + overrides.
+    overrides = load_overrides(sport, BASE / "content" / "overrides")
+    approved_athletes = [apply_overrides(a, overrides.get(a["id"])) for a in approved_athletes]
+    result["overridden"] = sum(1 for a in approved_athletes if a["id"] in overrides)
     for name, lines in changes.items():
         print(f"Normalised {name}: " + "; ".join(lines))
     # The review page shows everything checked or approved; only approved athletes go in a pack

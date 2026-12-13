@@ -1,0 +1,121 @@
+{
+  "id": "Q134080600",
+  "name": "Dermot Mee",
+  "sport": "soccer",
+  "reviewed": false,
+  "description": "Northern Irish footballer",
+  "birth_date": "2002-11-20",
+  "birth_place": "Birmingham",
+  "countries": [
+    "Northern Ireland"
+  ],
+  "positions": [
+    "goalkeeper"
+  ],
+  "intro": {
+    "text": "Dermot William Mee is a professional footballer who plays as a goalkeeper for Manchester United. Born in England, he is a Northern Ireland youth international.",
+    "source_url": "https://en.wikipedia.org/wiki/Dermot_Mee",
+    "licence": "CC BY-SA 4.0"
+  },
+  "teams": [],
+  "awards": [],
+  "facts": [
+    {
+      "text": "Mee joined the youth academy of Manchester United in 2015.",
+      "source_url": "https://en.wikipedia.org/wiki/Dermot_Mee"
+    },
+    {
+      "text": "Mee played for the Northern Ireland national under-17 football team during the 2019 UEFA European Under-17 Championship qualification.",
+      "source_url": "https://en.wikipedia.org/wiki/Dermot_Mee"
+    }
+  ],
+  "events": [
+    {
+      "date": "2021",
+      "kind": "other",
+      "text": "Mee was sent on loan to Trafford.",
+      "source_url": "https://en.wikipedia.org/wiki/Dermot_Mee"
+    },
+    {
+      "date": "2026-07-03",
+      "kind": "other",
+      "text": "Mee signed a new two-year contract with Manchester United.",
+      "source_url": "https://en.wikipedia.org/wiki/Dermot_Mee"
+    }
+  ],
+  "links": {
+    "wikipedia": "https://en.wikipedia.org/wiki/Dermot_Mee"
+  },
+  "sources": [
+    "https://www.wikidata.org/wiki/Q134080600",
+    "https://en.wikipedia.org/wiki/Dermot_Mee"
+  ],
+  "review": {
+    "status": "checked",
+    "flags": [
+      "no_photo",
+      "no_teams",
+      "fewer_than_3_facts",
+      "club_not_in_teams",
+      "no_national_spell",
+      "position_from_list"
+    ],
+    "evidence": [
+      {
+        "type": "fact",
+        "text": "Dermot Mee was born on 20 November 2002 in Birmingham, England.",
+        "quote": "Mee was born on 20 November 2002 in Birmingham, England.",
+        "rejected": true,
+        "reason": "check: only repeats the birth date"
+      },
+      {
+        "type": "fact",
+        "text": "Mee joined the youth academy of Manchester United in 2015.",
+        "quote": "In 2015, he joined the youth academy of English Premier League side Manchester United."
+      },
+      {
+        "type": "fact",
+        "text": "Mee made four league appearances while on loan at Altrincham.",
+        "quote": "On 9 March 2024, he first made the senior matchday squad for a 2–0 home win over Everton in the league. ... On 3 July 2026, he signed a new two-year contract with Manchester United.",
+        "rejected": true
+      },
+      {
+        "type": "fact",
+        "text": "Mee played for the Northern Ireland national under-17 football team during the 2019 UEFA European Under-17 Championship qualification.",
+        "quote": "During March 2019, he played for the Northern Ireland national under-17 football team for 2019 UEFA European Under-17 Championship qualification."
+      },
+      {
+        "type": "event",
+        "text": "Mee joined the youth academy of Manchester United.",
+        "quote": "In 2015, he joined the youth academy of English Premier League side Manchester United.",
+        "rejected": true,
+        "reason": "check: same quote as a kept fact"
+      },
+      {
+        "type": "event",
+        "text": "Mee was sent on loan to Trafford.",
+        "quote": "Subsequently, he was sent on loan to the English side Trafford in 2021."
+      },
+      {
+        "type": "event",
+        "text": "Mee was sent on loan to Witton Albion.",
+        "quote": "One year later, he was sent on loan to English side Witton Albion.",
+        "rejected": true
+      },
+      {
+        "type": "event",
+        "text": "Mee made his first senior matchday squad appearance for Manchester United.",
+        "quote": "On 9 March 2024, he first made the senior matchday squad for a 2–0 home win over Everton in the league.",
+        "rejected": true
+      },
+      {
+        "type": "event",
+        "text": "Mee signed a new two-year contract with Manchester United.",
+        "quote": "On 3 July 2026, he signed a new two-year contract with Manchester United."
+      }
+    ],
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
+  },
+  "team": "Manchester United",
+  "squad_number": 45
+}

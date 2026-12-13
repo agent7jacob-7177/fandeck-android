@@ -13,6 +13,8 @@ import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.test.assertIsDisplayed
 import androidx.compose.ui.test.getUnclippedBoundsInRoot
 import androidx.compose.ui.test.junit4.v2.createComposeRule
+import androidx.compose.ui.test.onAllNodesWithText
+import androidx.compose.ui.test.onFirst
 import androidx.compose.ui.test.onNodeWithContentDescription
 import androidx.compose.ui.test.onNodeWithTag
 import androidx.compose.ui.test.onNodeWithText
@@ -67,17 +69,24 @@ class LargeTextScreenshotTest {
     }
 
     @Test
-    fun messiFrontFont2Dark() = golden("messi_front_font2_dark", darkTheme = true) { Card(messi) }
+    fun messiFrontFont2Dark() {
+        golden("messi_front_font2_dark", darkTheme = true) { Card(messi) }
+        assertTheEssentialsAreInView()
+    }
 
     @Test
     @Config(fontScale = 1.3f)
     fun messiFront13Light() {
         golden("messi_front_font13_light", darkTheme = false) { Card(messi) }
         composeTestRule.onNodeWithText("Now · Inter Miami CF").assertIsDisplayed()
+        assertTheEssentialsAreInView()
     }
 
     @Test
-    fun noPhotoFont2Light() = golden("no_photo_front_font2_light", darkTheme = false) { Card(messi.copy(photo = null)) }
+    fun noPhotoFont2Light() {
+        golden("no_photo_front_font2_light", darkTheme = false) { Card(messi.copy(photo = null)) }
+        assertTheEssentialsAreInView(photo = false)
+    }
 
     @Test
     fun tableCardsFont2Light() = tableCards("table_cards_font2_light", darkTheme = false)
@@ -93,13 +102,16 @@ class LargeTextScreenshotTest {
     }
 
     /** The photo, the name and both numbers lie inside the card at font scale 2, before any scroll. */
-    private fun assertTheEssentialsAreInView() {
+    private fun assertTheEssentialsAreInView(photo: Boolean = true) {
         val card = composeTestRule.onNodeWithTag(CARD).getUnclippedBoundsInRoot()
-        listOf(
-            composeTestRule.onNodeWithContentDescription("Photo of Lionel Messi"),
+        listOfNotNull(
+            composeTestRule.onNodeWithContentDescription("Photo of Lionel Messi").takeIf { photo },
             composeTestRule.onNodeWithText("Lionel Messi"),
-            composeTestRule.onNodeWithText("682"),
-            composeTestRule.onNodeWithText("575"),
+            composeTestRule.onNodeWithContentDescription("Career apps 890: club 682, country 208"),
+            composeTestRule.onNodeWithContentDescription("Career goals 701: club 575, country 126"),
+            composeTestRule.onAllNodesWithText("Country 208", useUnmergedTree = true).onFirst(),
+            composeTestRule.onAllNodesWithText("Country 126", useUnmergedTree = true).onFirst(),
+            composeTestRule.onNodeWithText("League and international matches", useUnmergedTree = true),
         ).forEach { node ->
             node.assertIsDisplayed()
             val bounds = node.getUnclippedBoundsInRoot()

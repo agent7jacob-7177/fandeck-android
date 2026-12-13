@@ -1,0 +1,178 @@
+{
+  "id": "Q133248014",
+  "name": "Ewen Jaouen",
+  "sport": "soccer",
+  "reviewed": false,
+  "description": "French footballer",
+  "birth_date": "2005-12-29",
+  "birth_place": "Paris",
+  "countries": [
+    "France"
+  ],
+  "positions": [
+    "goalkeeper"
+  ],
+  "intro": {
+    "text": "Ewen Jaouen is a French professional footballer who plays as a goalkeeper for Premier League club Newcastle United.",
+    "source_url": "https://en.wikipedia.org/wiki/Ewen_Jaouen",
+    "licence": "CC BY-SA 4.0"
+  },
+  "teams": [
+    {
+      "team_id": "Q109501272",
+      "team_name": "EA Guingamp II",
+      "kind": "club",
+      "start": "2022",
+      "end": "2023",
+      "loan": false,
+      "stats": {
+        "appearances": 29,
+        "goals": 0
+      }
+    },
+    {
+      "team_id": "Q208228",
+      "team_name": "Stade de Reims",
+      "kind": "club",
+      "start": "2024",
+      "end": "2026",
+      "loan": false,
+      "stats": {
+        "appearances": 34,
+        "goals": 0
+      }
+    },
+    {
+      "team_id": "Q292231",
+      "team_name": "Rodez AF",
+      "kind": "club",
+      "start": "2024",
+      "end": "2024",
+      "loan": true,
+      "stats": {
+        "appearances": 6,
+        "goals": 0
+      }
+    },
+    {
+      "team_id": "Q1815297",
+      "team_name": "USL Dunkerque",
+      "kind": "club",
+      "start": "2024",
+      "end": "2025",
+      "loan": true,
+      "stats": {
+        "appearances": 14,
+        "goals": 0
+      }
+    },
+    {
+      "team_id": "Q18716",
+      "team_name": "Newcastle United F.C.",
+      "kind": "club",
+      "start": "2026",
+      "loan": false,
+      "stats": {
+        "appearances": 0,
+        "goals": 0
+      }
+    }
+  ],
+  "awards": [],
+  "facts": [
+    {
+      "text": "Jaouen signed for the Guingamp academy in 2018 at the age of 12.",
+      "source_url": "https://en.wikipedia.org/wiki/Ewen_Jaouen"
+    },
+    {
+      "text": "Jaouen made his debut for the France under-17s in 2021.",
+      "source_url": "https://en.wikipedia.org/wiki/Ewen_Jaouen"
+    },
+    {
+      "text": "Jaouen has German and Breton descent.",
+      "source_url": "https://en.wikipedia.org/wiki/Ewen_Jaouen"
+    }
+  ],
+  "events": [
+    {
+      "date": "2023-07-03",
+      "kind": "other",
+      "text": "Jaouen signed for Reims's reserve team.",
+      "source_url": "https://en.wikipedia.org/wiki/Ewen_Jaouen"
+    }
+  ],
+  "links": {
+    "wikipedia": "https://en.wikipedia.org/wiki/Ewen_Jaouen"
+  },
+  "sources": [
+    "https://www.wikidata.org/wiki/Q133248014",
+    "https://en.wikipedia.org/wiki/Ewen_Jaouen"
+  ],
+  "review": {
+    "status": "checked",
+    "flags": [
+      "no_photo",
+      "no_national_spell"
+    ],
+    "evidence": [
+      {
+        "type": "fact",
+        "text": "Ewen Jaouen was born on 29 December 2005.",
+        "quote": "Ewen Jaouen (born 29 December 2005)",
+        "rejected": true,
+        "reason": "check: only repeats the birth date"
+      },
+      {
+        "type": "fact",
+        "text": "Jaouen signed for the Guingamp academy in 2018 at the age of 12.",
+        "quote": "He signed for the academy of Guingamp in 2018, aged 12"
+      },
+      {
+        "type": "fact",
+        "text": "Jaouen made his debut for the France under-17s in 2021.",
+        "quote": "He made his debut for the France under-17s in 2021."
+      },
+      {
+        "type": "fact",
+        "text": "Jaouen has German and Breton descent.",
+        "quote": "Jaouen has German and Breton descent."
+      },
+      {
+        "type": "event",
+        "text": "Jaouen signed for the Guingamp academy.",
+        "quote": "He signed for the academy of Guingamp in 2018, aged 12",
+        "rejected": true,
+        "reason": "check: same quote as a kept fact"
+      },
+      {
+        "type": "event",
+        "text": "Jaouen made his debut for the France under-17s.",
+        "quote": "He made his debut for the France under-17s in 2021.",
+        "rejected": true,
+        "reason": "check: same quote as a kept fact"
+      },
+      {
+        "type": "event",
+        "text": "Jaouen signed for Reims's reserve team.",
+        "quote": "On 3 July 2023, Jaouen signed for Reims's reserve team."
+      },
+      {
+        "type": "event",
+        "text": "Jaouen signed for Ligue 2 club Rodez on loan until the end of the season.",
+        "quote": "On 19 April 2024, he signed for Ligue 2 club Rodez on loan until the end of the season",
+        "rejected": true,
+        "reason": "check: transfer that repeats a team spell"
+      },
+      {
+        "type": "event",
+        "text": "Jaouen signed for Newcastle United on a long-term contract.",
+        "quote": "On 10 June 2026, Jaouen signed for Newcastle United on a long-term contract.",
+        "rejected": true,
+        "reason": "check: transfer that repeats a team spell"
+      }
+    ],
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
+  },
+  "team": "Newcastle United",
+  "squad_number": 24
+}

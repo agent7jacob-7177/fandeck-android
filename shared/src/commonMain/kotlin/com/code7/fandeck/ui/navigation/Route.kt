@@ -7,6 +7,10 @@ sealed interface Route {
     @Serializable
     data object Home : Route
 
+    /** About & credits (task 917), opened from the table's overflow menu. */
+    @Serializable
+    data object About : Route
+
     /** The table with card [id] lifted: where links to a card (a notification tap) go. */
     @Serializable
     data class Profile(

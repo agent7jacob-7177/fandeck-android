@@ -115,13 +115,13 @@ class BigCardScreenshotTest {
     private fun flips(reduceMotion: Boolean) {
         var year by mutableStateOf<Int?>(null)
         composeTestRule.setContent { BigCard(messi, sport(messi), year, reduceMotion = reduceMotion) }
-        composeTestRule.onNodeWithText("club career").assertExists()
+        composeTestRule.onNodeWithText("League and international matches").assertExists()
         year = 2009
         composeTestRule.onNodeWithText("turned 22 that year").assertExists()
-        composeTestRule.onNodeWithText("club career").assertDoesNotExist()
+        composeTestRule.onNodeWithText("League and international matches").assertDoesNotExist()
         composeTestRule.onNodeWithText("+5 more").assertExists()
         year = null
-        composeTestRule.onNodeWithText("club career").assertExists()
+        composeTestRule.onNodeWithText("League and international matches").assertExists()
         composeTestRule.onNodeWithText("turned 22 that year").assertDoesNotExist()
     }
 
@@ -227,7 +227,7 @@ class BigCardScreenshotTest {
             }
         }
         composeTestRule.onAllNodes(hasClickAction()).onFirst().performClick()
-        composeTestRule.onNodeWithText("club career").assertExists()
+        composeTestRule.onNodeWithText("League and international matches").assertExists()
     }
 
     @Test

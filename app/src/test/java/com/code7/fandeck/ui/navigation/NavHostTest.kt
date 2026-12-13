@@ -112,6 +112,7 @@ class NavHostTest {
                     viewModelFactory {
                         initializer { SearchViewModel(harness.repository, ready, harness.content).also { search = it } }
                     },
+                versionName = { "9.9.9" },
             )
         rule.setContent {
             back = LocalOnBackPressedDispatcherOwner.current?.onBackPressedDispatcher
@@ -171,6 +172,18 @@ class NavHostTest {
         assertEquals(1, cards().single { it.athlete.id == "Q615" }.landings)
         rule.onNode(card("Lionel Messi")).assertExists()
         rule.onNode(hasSetTextAction()).assertDoesNotExist()
+    }
+
+    @Test
+    fun aboutOpensFromTheOverflowAndBackReturnsToTheTable() {
+        show()
+        waitFor { cards().size == 3 }
+        rule.onNode(hasContentDescription("More options")).performClick()
+        rule.onNode(hasText("About & credits")).performClick()
+        waitFor { count(hasText("Version 9.9.9")) == 1 }
+        rule.onNode(hasContentDescription("Back")).performClick()
+        waitFor { count(hasText("Version 9.9.9")) == 0 && cards().size == 3 }
+        rule.onNode(card("Sunil Chhetri")).assertExists()
     }
 
     @Test

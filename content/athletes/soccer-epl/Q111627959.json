@@ -1,0 +1,160 @@
+{
+  "id": "Q111627959",
+  "name": "Jamie Gittens",
+  "sport": "soccer",
+  "reviewed": false,
+  "description": "English footballer (born 2004)",
+  "birth_date": "2004-08-08",
+  "birth_place": "London",
+  "countries": [
+    "England"
+  ],
+  "positions": [
+    "forward"
+  ],
+  "height_cm": 175,
+  "intro": {
+    "text": "Jamie Jermaine Bynoe-Gittens is an English professional footballer who plays as a winger for Premier League club Chelsea.",
+    "source_url": "https://en.wikipedia.org/wiki/Jamie_Gittens",
+    "licence": "CC BY-SA 4.0"
+  },
+  "teams": [
+    {
+      "team_id": "Q41420",
+      "team_name": "Borussia Dortmund",
+      "kind": "club",
+      "start": "2022",
+      "end": "2025",
+      "loan": false,
+      "stats": {
+        "appearances": 76,
+        "goals": 12
+      }
+    },
+    {
+      "team_id": "Q204238",
+      "team_name": "England national under-21 association football team",
+      "kind": "youth",
+      "start": "2023",
+      "loan": false,
+      "stats": {
+        "appearances": 11,
+        "goals": 1
+      }
+    },
+    {
+      "team_id": "Q9616",
+      "team_name": "Chelsea F.C.",
+      "kind": "club",
+      "start": "2025-07-05",
+      "loan": false,
+      "stats": {}
+    }
+  ],
+  "awards": [],
+  "facts": [
+    {
+      "text": "Gittens signed for Chelsea on 5 July 2025 for a fee of £48.5 million.",
+      "source_url": "https://en.wikipedia.org/wiki/Jamie_Gittens"
+    },
+    {
+      "text": "Gittens became the second-youngest player to score twice in a Champions League match, behind David Trezeguet.",
+      "source_url": "https://en.wikipedia.org/wiki/Jamie_Gittens"
+    }
+  ],
+  "events": [
+    {
+      "date": "2022-04-16",
+      "kind": "debut",
+      "text": "Gittens made his Bundesliga debut in a 6–1 win over VfL Wolfsburg.",
+      "source_url": "https://en.wikipedia.org/wiki/Jamie_Gittens"
+    },
+    {
+      "date": "2022-08-12",
+      "kind": "milestone",
+      "text": "Gittens scored his first Bundesliga goal in a 3–1 away win against SC Freiburg.",
+      "source_url": "https://en.wikipedia.org/wiki/Jamie_Gittens"
+    },
+    {
+      "date": "2023-02-15",
+      "kind": "debut",
+      "text": "Gittens made his Champions League debut coming off the bench in a 1–0 win over Chelsea.",
+      "source_url": "https://en.wikipedia.org/wiki/Jamie_Gittens"
+    }
+  ],
+  "links": {
+    "wikipedia": "https://en.wikipedia.org/wiki/Jamie_Gittens",
+    "x": "jbgittens",
+    "instagram": "jbgittens"
+  },
+  "sources": [
+    "https://www.wikidata.org/wiki/Q111627959",
+    "https://en.wikipedia.org/wiki/Jamie_Gittens"
+  ],
+  "review": {
+    "status": "checked",
+    "flags": [
+      "no_photo",
+      "fewer_than_3_facts",
+      "record_claim",
+      "no_national_spell",
+      "position_from_list"
+    ],
+    "evidence": [
+      {
+        "type": "fact",
+        "text": "Jamie Gittens was born on 8 August 2004.",
+        "quote": "Jamie Jermaine Bynoe-Gittens (born 8 August 2004)",
+        "rejected": true,
+        "reason": "check: only repeats the birth date"
+      },
+      {
+        "type": "fact",
+        "text": "Gittens signed for Chelsea on 5 July 2025 for a fee of £48.5 million.",
+        "quote": "Gittens signed for Premier League club Chelsea on 5 July 2025 on a seven-year contract for a fee of £48.5 million"
+      },
+      {
+        "type": "fact",
+        "text": "Gittens won the 2022 UEFA European Under-19 Championship with England U19.",
+        "quote": "UEFA European Under-19 Championship: 2022",
+        "rejected": true
+      },
+      {
+        "type": "fact",
+        "text": "Gittens became the second-youngest player to score twice in a Champions League match, behind David Trezeguet.",
+        "quote": "Hence, he became the second-youngest player to achieve this feat in the competition, behind only David Trezeguet in 1997."
+      },
+      {
+        "type": "event",
+        "text": "Gittens made his Bundesliga debut in a 6–1 win over VfL Wolfsburg.",
+        "quote": "Gittens made his Bundesliga debut in a 6–1 win over VfL Wolfsburg on 16 April 2022."
+      },
+      {
+        "type": "event",
+        "text": "Gittens scored his first Bundesliga goal in a 3–1 away win against SC Freiburg.",
+        "quote": "On 12 August 2022, he scored his first Bundesliga goal in a 3–1 away win against SC Freiburg."
+      },
+      {
+        "type": "event",
+        "text": "Gittens made his Champions League debut coming off the bench in a 1–0 win over Chelsea.",
+        "quote": "On 15 February 2023, he made his Champions League debut, coming off the bench in the 79th minute in a 1–0 win over Chelsea in the round of 16 first leg."
+      },
+      {
+        "type": "event",
+        "text": "Gittens signed for Chelsea on a seven-year contract.",
+        "quote": "Gittens signed for Premier League club Chelsea on 5 July 2025 on a seven-year contract",
+        "rejected": true,
+        "reason": "check: transfer that repeats a team spell"
+      },
+      {
+        "type": "event",
+        "text": "Gittens made his Premier League debut in a goalless draw with Crystal Palace.",
+        "quote": "He made his Premier League debut in a goalless draw with Crystal Palace on 17 August.",
+        "rejected": true
+      }
+    ],
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
+  },
+  "team": "Chelsea",
+  "squad_number": 11
+}
