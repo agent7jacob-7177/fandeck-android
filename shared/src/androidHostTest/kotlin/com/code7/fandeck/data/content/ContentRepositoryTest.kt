@@ -1,6 +1,7 @@
 package com.code7.fandeck.data.content
 
 import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.test.resetMain
 import kotlinx.coroutines.test.runTest
 import kotlinx.coroutines.test.setMain
 import kotlinx.io.files.Path
@@ -50,6 +51,7 @@ class ContentRepositoryTest {
     @After
     fun tearDown() {
         temporaryFolder.delete()
+        Dispatchers.resetMain()
     }
 
     /**
