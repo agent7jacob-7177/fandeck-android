@@ -1,0 +1,151 @@
+{
+  "id": "Q44845374",
+  "name": "Tyrell Malacia",
+  "sport": "soccer",
+  "reviewed": false,
+  "description": "Dutch association football player",
+  "birth_date": "1999-08-17",
+  "birth_place": "Rotterdam",
+  "countries": [
+    "Netherlands"
+  ],
+  "positions": [
+    "full-back"
+  ],
+  "height_cm": 170,
+  "intro": {
+    "text": "Tyrell Johannes Chicco Malacia is a Dutch professional footballer who plays as a left-back for Major League Soccer club FC Cincinnati.",
+    "source_url": "https://en.wikipedia.org/wiki/Tyrell_Malacia",
+    "licence": "CC BY-SA 4.0"
+  },
+  "photo": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/fb/FC_Red_Bull_Salzburg_gegen_Feyenoord_Rotterdam_%28Testspiel_12._Juli_2019%29_12.jpg/960px-FC_Red_Bull_Salzburg_gegen_Feyenoord_Rotterdam_%28Testspiel_12._Juli_2019%29_12.jpg",
+    "page_url": "https://commons.wikimedia.org/wiki/File:FC_Red_Bull_Salzburg_gegen_Feyenoord_Rotterdam_(Testspiel_12._Juli_2019)_12.jpg",
+    "credit": "Werner100359",
+    "licence": "CC BY-SA 4.0",
+    "licence_url": "https://creativecommons.org/licenses/by-sa/4.0"
+  },
+  "teams": [
+    {
+      "team_id": "Q20855983",
+      "team_name": "FC Cincinnati",
+      "kind": "club",
+      "start": "2026",
+      "loan": false,
+      "stats": {}
+    },
+    {
+      "team_id": "Q134241",
+      "team_name": "Feyenoord Rotterdam",
+      "kind": "club",
+      "loan": false,
+      "stats": {}
+    },
+    {
+      "team_id": "Q18656",
+      "team_name": "Manchester United F.C.",
+      "kind": "club",
+      "loan": false,
+      "stats": {}
+    }
+  ],
+  "awards": [],
+  "facts": [
+    {
+      "text": "Malacia joined Feyenoord's youth academy at the age of nine in 2008.",
+      "source_url": "https://en.wikipedia.org/wiki/Tyrell_Malacia"
+    },
+    {
+      "text": "Malacia signed a four-year contract with Manchester United on 5 July 2022.",
+      "source_url": "https://en.wikipedia.org/wiki/Tyrell_Malacia"
+    }
+  ],
+  "events": [
+    {
+      "date": "2017-12-06",
+      "kind": "debut",
+      "text": "Malacia made his professional debut for Feyenoord in a UEFA Champions League victory against Napoli.",
+      "source_url": "https://en.wikipedia.org/wiki/Tyrell_Malacia"
+    },
+    {
+      "date": "2023-02-26",
+      "kind": "record",
+      "text": "Malacia won the EFL Cup with Manchester United.",
+      "source_url": "https://en.wikipedia.org/wiki/Tyrell_Malacia"
+    }
+  ],
+  "links": {
+    "wikipedia": "https://en.wikipedia.org/wiki/Tyrell_Malacia"
+  },
+  "sources": [
+    "https://www.wikidata.org/wiki/Q44845374",
+    "https://en.wikipedia.org/wiki/Tyrell_Malacia",
+    "https://commons.wikimedia.org/wiki/File:FC_Red_Bull_Salzburg_gegen_Feyenoord_Rotterdam_(Testspiel_12._Juli_2019)_12.jpg"
+  ],
+  "review": {
+    "status": "checked",
+    "flags": [
+      "no_club_stats",
+      "fewer_than_3_facts",
+      "no_national_spell"
+    ],
+    "evidence": [
+      {
+        "type": "fact",
+        "text": "Tyrell Malacia was born on 17 August 1999.",
+        "quote": "Tyrell Johannes Chicco Malacia (born 17 August 1999)",
+        "rejected": true,
+        "reason": "check: only repeats the birth date"
+      },
+      {
+        "type": "fact",
+        "text": "Malacia joined Feyenoord's youth academy at the age of nine in 2008.",
+        "quote": "joined the Feyenoord youth academy at the age of nine in 2008"
+      },
+      {
+        "type": "fact",
+        "text": "Malacia signed a four-year contract with Manchester United on 5 July 2022.",
+        "quote": "On 5 July 2022, Malacia signed a four-year contract with Premier League club Manchester United"
+      },
+      {
+        "type": "fact",
+        "text": "Malacia won the Eredivisie title with PSV in the 2024–25 season.",
+        "quote": "Eredivisie: 2024–25",
+        "rejected": true
+      },
+      {
+        "type": "event",
+        "text": "Malacia made his professional debut for Feyenoord in a UEFA Champions League victory against Napoli.",
+        "quote": "He made his professional debut for Feyenoord in a 2–1 UEFA Champions League victory against Napoli on 6 December 2017"
+      },
+      {
+        "type": "event",
+        "text": "Malacia won the KNVB Cup with Feyenoord.",
+        "quote": "won the KNVB Cup in 2018",
+        "rejected": true
+      },
+      {
+        "type": "event",
+        "text": "Malacia signed with Manchester United for an initial fee of €15 million.",
+        "quote": "On 5 July 2022, Malacia signed a four-year contract with Premier League club Manchester United... The club paid Feyenoord an initial fee of €15 million",
+        "rejected": true
+      },
+      {
+        "type": "event",
+        "text": "Malacia won the EFL Cup with Manchester United.",
+        "quote": "On 26 February 2023, Malacia was a member of the Manchester United squad that won the EFL Cup final 2–0 against Newcastle United"
+      },
+      {
+        "type": "event",
+        "text": "Malacia signed with FC Cincinnati.",
+        "quote": "On 18 September 2026, Malacia signed a contract with FC Cincinnati of Major League Soccer",
+        "rejected": true,
+        "reason": "check: transfer that repeats a team spell"
+      }
+    ],
+    "drafted_by": "qwen3.6-35b-a3b on agenta7",
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
+  },
+  "team": "FC Cincinnati",
+  "squad_number": 3
+}

@@ -1,0 +1,113 @@
+{
+  "id": "Q107741741",
+  "name": "Jackson Hopkins",
+  "sport": "soccer",
+  "reviewed": false,
+  "description": "American soccer player",
+  "birth_date": "2004-07-01",
+  "birth_place": "Fredericksburg",
+  "countries": [
+    "United States"
+  ],
+  "positions": [
+    "midfielder"
+  ],
+  "height_cm": 188,
+  "intro": {
+    "text": "Jackson Paul Lee Hopkins is an American professional soccer player who plays as a midfielder for Major League Soccer club D.C. United.",
+    "source_url": "https://en.wikipedia.org/wiki/Jackson_Hopkins",
+    "licence": "CC BY-SA 4.0"
+  },
+  "photo": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2b/Jackson_Hopkins_NYCFC_vs_DC_United_on_Aug_30_2025-024.jpg/960px-Jackson_Hopkins_NYCFC_vs_DC_United_on_Aug_30_2025-024.jpg",
+    "page_url": "https://commons.wikimedia.org/wiki/File:Jackson_Hopkins_NYCFC_vs_DC_United_on_Aug_30_2025-024.jpg",
+    "credit": "Bryan Berlin",
+    "licence": "CC BY-SA 4.0",
+    "licence_url": "https://creativecommons.org/licenses/by-sa/4.0"
+  },
+  "teams": [
+    {
+      "team_id": "Q238593",
+      "team_name": "D.C. United",
+      "kind": "club",
+      "start": "2022",
+      "loan": false,
+      "stats": {}
+    }
+  ],
+  "awards": [],
+  "facts": [
+    {
+      "text": "D.C. United signed Hopkins as the 18th homegrown player in club history.",
+      "source_url": "https://en.wikipedia.org/wiki/Jackson_Hopkins"
+    }
+  ],
+  "events": [
+    {
+      "date": "2021-07-27",
+      "kind": "debut",
+      "text": "Hopkins appeared for Loudoun United, coming on as an 82nd-minute substitute in a 3–5 loss to Charleston Battery.",
+      "source_url": "https://en.wikipedia.org/wiki/Jackson_Hopkins"
+    }
+  ],
+  "links": {
+    "wikipedia": "https://en.wikipedia.org/wiki/Jackson_Hopkins"
+  },
+  "sources": [
+    "https://www.wikidata.org/wiki/Q107741741",
+    "https://en.wikipedia.org/wiki/Jackson_Hopkins",
+    "https://commons.wikimedia.org/wiki/File:Jackson_Hopkins_NYCFC_vs_DC_United_on_Aug_30_2025-024.jpg"
+  ],
+  "review": {
+    "status": "checked",
+    "flags": [
+      "no_club_stats",
+      "fewer_than_3_facts",
+      "record_claim",
+      "no_national_spell"
+    ],
+    "evidence": [
+      {
+        "type": "fact",
+        "text": "Jackson Hopkins was born on July 1, 2004.",
+        "quote": "Jackson Paul Lee Hopkins (born July 1, 2004)",
+        "rejected": true,
+        "reason": "check: only repeats the birth date"
+      },
+      {
+        "type": "fact",
+        "text": "He is an American professional soccer player who plays as a midfielder.",
+        "quote": "is an American professional soccer player who plays as a midfielder",
+        "rejected": true,
+        "reason": "check: present-tense club or role claim"
+      },
+      {
+        "type": "fact",
+        "text": "D.C. United signed Hopkins as the 18th homegrown player in club history.",
+        "quote": "D.C. United signed Hopkins as the 18th homegrown player in club history."
+      },
+      {
+        "type": "fact",
+        "text": "Hopkins won the CONCACAF U-20 Championship with the United States U20 team in 2022.",
+        "quote": "CONCACAF U-20 Championship: 2022",
+        "rejected": true
+      },
+      {
+        "type": "event",
+        "text": "Hopkins appeared for Loudoun United, coming on as an 82nd-minute substitute in a 3–5 loss to Charleston Battery.",
+        "quote": "On July 27, 2021, Hopkins appeared for D.C. United's USL Championship affiliate side Loudoun United, coming on as an 82nd-minute substitute during a 3–5 loss to Charleston Battery."
+      },
+      {
+        "type": "event",
+        "text": "D.C. United signed Hopkins as the 18th homegrown player in club history.",
+        "quote": "On April 13, 2022, D.C. United signed Hopkins as the 18th homegrown player in club history.",
+        "rejected": true,
+        "reason": "check: repeats another item"
+      }
+    ],
+    "drafted_by": "qwen3.6-35b-a3b on agenta7",
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
+  },
+  "team": "D.C. United",
+  "squad_number": 25
+}

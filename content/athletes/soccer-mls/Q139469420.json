@@ -1,0 +1,125 @@
+{
+  "id": "Q139469420",
+  "name": "Nicholas Simmonds",
+  "sport": "soccer",
+  "reviewed": false,
+  "description": "Jamaican-American soccer player",
+  "birth_date": "2006-12-17",
+  "birth_place": "Midlothian",
+  "countries": [
+    "Jamaica"
+  ],
+  "positions": [
+    "forward"
+  ],
+  "intro": {
+    "text": "Nicholas Gregory Simmonds is a professional footballer who plays as a centre-forward for FC Dallas in Major League Soccer. Born in the United States, he plays for the Jamaica national team.",
+    "source_url": "https://en.wikipedia.org/wiki/Nicholas_Simmonds",
+    "licence": "CC BY-SA 4.0"
+  },
+  "photo": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/eb/Nicholas_Simmonds_NY_Red_Bulls_v_FC_Dallas_2_May_2026-41.jpg/960px-Nicholas_Simmonds_NY_Red_Bulls_v_FC_Dallas_2_May_2026-41.jpg",
+    "page_url": "https://commons.wikimedia.org/wiki/File:Nicholas_Simmonds_NY_Red_Bulls_v_FC_Dallas_2_May_2026-41.jpg",
+    "credit": "Bryan Berlin",
+    "licence": "CC BY-SA 4.0",
+    "licence_url": "https://creativecommons.org/licenses/by-sa/4.0"
+  },
+  "teams": [
+    {
+      "team_id": "Q642291",
+      "team_name": "FC Dallas",
+      "kind": "club",
+      "start": "2026",
+      "loan": false,
+      "stats": {}
+    }
+  ],
+  "awards": [],
+  "facts": [
+    {
+      "text": "Simmonds was selected 3rd overall by FC Dallas in the 2026 MLS SuperDraft.",
+      "source_url": "https://en.wikipedia.org/wiki/Nicholas_Simmonds"
+    },
+    {
+      "text": "Simmonds made his FC Dallas senior debut against the LA Galaxy on 18 April 2026.",
+      "source_url": "https://en.wikipedia.org/wiki/Nicholas_Simmonds"
+    }
+  ],
+  "events": [
+    {
+      "date": "2026-05",
+      "kind": "other",
+      "text": "Simmonds received his first senior call-up to the Jamaica squad for the 2026 Unity Cup Tournament.",
+      "source_url": "https://en.wikipedia.org/wiki/Nicholas_Simmonds"
+    }
+  ],
+  "links": {
+    "wikipedia": "https://en.wikipedia.org/wiki/Nicholas_Simmonds"
+  },
+  "sources": [
+    "https://www.wikidata.org/wiki/Q139469420",
+    "https://en.wikipedia.org/wiki/Nicholas_Simmonds",
+    "https://commons.wikimedia.org/wiki/File:Nicholas_Simmonds_NY_Red_Bulls_v_FC_Dallas_2_May_2026-41.jpg"
+  ],
+  "review": {
+    "status": "checked",
+    "flags": [
+      "no_club_stats",
+      "fewer_than_3_facts",
+      "no_national_spell"
+    ],
+    "evidence": [
+      {
+        "type": "fact",
+        "text": "Nicholas Simmonds was born on 17 December 2006.",
+        "quote": "Nicholas Gregory Simmonds (born 17 December 2006)",
+        "rejected": true
+      },
+      {
+        "type": "fact",
+        "text": "Simmonds scored his first professional goal on his debut for Richmond Kickers on 30 August 2023.",
+        "quote": "he scored his first professional goal on his debut on 30 August 2023",
+        "rejected": true
+      },
+      {
+        "type": "fact",
+        "text": "Simmonds was selected 3rd overall by FC Dallas in the 2026 MLS SuperDraft.",
+        "quote": "selected 3rd overall by FC Dallas in the 2026 MLS SuperDraft"
+      },
+      {
+        "type": "fact",
+        "text": "Simmonds made his FC Dallas senior debut against the LA Galaxy on 18 April 2026.",
+        "quote": "made his FC Dallas senior debut against the LA Galaxy on 18 April 2026"
+      },
+      {
+        "type": "event",
+        "text": "Simmonds made his professional debut for Richmond Kickers and scored his first professional goal.",
+        "quote": "he scored his first professional goal on his debut on 30 August 2023",
+        "rejected": true
+      },
+      {
+        "type": "event",
+        "text": "Simmonds signed a Generation Adidas contract and was selected 3rd overall by FC Dallas in the 2026 MLS SuperDraft.",
+        "quote": "On 17 December 2025, Simmonds signed a Generation Adidas contract and was selected 3rd overall by FC Dallas in the 2026 MLS SuperDraft",
+        "rejected": true,
+        "reason": "check: transfer that repeats a team spell"
+      },
+      {
+        "type": "event",
+        "text": "Simmonds made his senior debut for FC Dallas against the LA Galaxy.",
+        "quote": "made his FC Dallas senior debut against the LA Galaxy on 18 April 2026",
+        "rejected": true,
+        "reason": "check: same quote as a kept fact"
+      },
+      {
+        "type": "event",
+        "text": "Simmonds received his first senior call-up to the Jamaica squad for the 2026 Unity Cup Tournament.",
+        "quote": "In May 2026, he received his first senior call-up to the Jamaica squad for the 2026 Unity Cup Tournament."
+      }
+    ],
+    "drafted_by": "qwen3.6-35b-a3b on agenta7",
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
+  },
+  "team": "FC Dallas",
+  "squad_number": 16
+}

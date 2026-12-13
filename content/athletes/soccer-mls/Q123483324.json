@@ -1,0 +1,129 @@
+{
+  "id": "Q123483324",
+  "name": "Micah Burton",
+  "sport": "soccer",
+  "reviewed": false,
+  "description": "American soccer player",
+  "birth_date": "2006-03-26",
+  "birth_place": "Mounds View",
+  "countries": [
+    "United States"
+  ],
+  "positions": [
+    "midfielder"
+  ],
+  "intro": {
+    "text": "Micah Aiden Burton is an American professional soccer player who plays as a midfielder for Major League Soccer club Austin FC.",
+    "source_url": "https://en.wikipedia.org/wiki/Micah_Burton",
+    "licence": "CC BY-SA 4.0"
+  },
+  "teams": [
+    {
+      "team_id": "Q60643348",
+      "team_name": "Austin FC",
+      "kind": "club",
+      "start": "2024",
+      "loan": false,
+      "stats": {}
+    }
+  ],
+  "awards": [],
+  "facts": [
+    {
+      "text": "Burton signed his first professional contract with Austin FC II on March 23, 2023.",
+      "source_url": "https://en.wikipedia.org/wiki/Micah_Burton"
+    },
+    {
+      "text": "Burton made his first appearance for the Austin FC first team on April 22, 2026.",
+      "source_url": "https://en.wikipedia.org/wiki/Micah_Burton"
+    }
+  ],
+  "events": [
+    {
+      "date": "2023",
+      "kind": "milestone",
+      "text": "Burton was selected for the U.S. under-17 team for the 2023 FIFA U-17 World Cup.",
+      "source_url": "https://en.wikipedia.org/wiki/Micah_Burton"
+    },
+    {
+      "date": "2023",
+      "kind": "milestone",
+      "text": "The United States U-17 team finished as runners-up in the CONCACAF U-17 Championship.",
+      "source_url": "https://en.wikipedia.org/wiki/Micah_Burton"
+    }
+  ],
+  "links": {
+    "wikipedia": "https://en.wikipedia.org/wiki/Micah_Burton"
+  },
+  "sources": [
+    "https://www.wikidata.org/wiki/Q123483324",
+    "https://en.wikipedia.org/wiki/Micah_Burton"
+  ],
+  "review": {
+    "status": "checked",
+    "flags": [
+      "no_photo",
+      "no_club_stats",
+      "fewer_than_3_facts",
+      "no_national_spell"
+    ],
+    "evidence": [
+      {
+        "type": "fact",
+        "text": "Micah Burton was born on March 26, 2006.",
+        "quote": "Micah Aiden Burton (born March 26, 2006)",
+        "rejected": true,
+        "reason": "check: only repeats the birth date"
+      },
+      {
+        "type": "fact",
+        "text": "Burton signed his first professional contract with Austin FC II on March 23, 2023.",
+        "quote": "On March 23, 2023, Burton signed his first professional contract with Austin FC II"
+      },
+      {
+        "type": "fact",
+        "text": "Burton made his first appearance for the Austin FC first team on April 22, 2026.",
+        "quote": "Burton made his first appearance with the first team on April 22, 2026"
+      },
+      {
+        "type": "fact",
+        "text": "Burton scored three goals during the 2023 CONCACAF U-17 Championship.",
+        "quote": "where he made six appearances, scoring three goals",
+        "rejected": true
+      },
+      {
+        "type": "event",
+        "text": "Austin FC II won the MLS Next Pro championship.",
+        "quote": "MLS Next Pro: Champions – 2023",
+        "rejected": true
+      },
+      {
+        "type": "event",
+        "text": "Burton was selected for the U.S. under-17 team for the 2023 FIFA U-17 World Cup.",
+        "quote": "In October 2023, Burton was selected for the under-17 team that would represent the U.S. for the 2023 FIFA U-17 World Cup."
+      },
+      {
+        "type": "event",
+        "text": "Austin FC signed Burton as a homegrown player on a four-year contract.",
+        "quote": "On January 10, 2024, Austin FC announced they had signed Burton as a homegrown player on a four-year contract",
+        "rejected": true,
+        "reason": "check: transfer that repeats a team spell"
+      },
+      {
+        "type": "event",
+        "text": "Austin FC II won the MLS Next Pro regular season championship.",
+        "quote": "MLS Next Pro: Regular Season Champion – 2026",
+        "rejected": true
+      },
+      {
+        "type": "event",
+        "text": "The United States U-17 team finished as runners-up in the CONCACAF U-17 Championship.",
+        "quote": "CONCACAF U-17 Championship: Runners-up – 2023"
+      }
+    ],
+    "drafted_by": "qwen3.6-35b-a3b on agenta7",
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
+  },
+  "team": "Austin FC",
+  "squad_number": 32
+}

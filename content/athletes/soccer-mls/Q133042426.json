@@ -1,0 +1,143 @@
+{
+  "id": "Q133042426",
+  "name": "Malik Henry",
+  "sport": "soccer",
+  "reviewed": false,
+  "description": "Canadian soccer player",
+  "birth_date": "2002-07-23",
+  "birth_place": "Hamilton",
+  "countries": [
+    "Canada"
+  ],
+  "positions": [
+    "midfielder"
+  ],
+  "intro": {
+    "text": "Malik Henry is a Canadian soccer player who most recently played for Toronto FC in Major League Soccer.",
+    "source_url": "https://en.wikipedia.org/wiki/Malik_Henry_(soccer)",
+    "licence": "CC BY-SA 4.0"
+  },
+  "photo": {
+    "url": "https://upload.wikimedia.org/wikipedia/commons/3/3a/Malik_Henry_%28cropped%29.jpg",
+    "page_url": "https://commons.wikimedia.org/wiki/File:Malik_Henry_(cropped).jpg",
+    "credit": "Robin Glover",
+    "licence": "CC BY 4.0",
+    "licence_url": "https://creativecommons.org/licenses/by/4.0"
+  },
+  "teams": [
+    {
+      "team_id": "Q327238",
+      "team_name": "Toronto FC",
+      "kind": "club",
+      "start": "2025",
+      "loan": false,
+      "stats": {}
+    }
+  ],
+  "awards": [],
+  "facts": [
+    {
+      "text": "He was selected in the 2nd round (39th overall) of the 2024 MLS SuperDraft by CF Montréal.",
+      "source_url": "https://en.wikipedia.org/wiki/Malik_Henry_(soccer)"
+    },
+    {
+      "text": "Toronto FC acquired his MLS rights from CF Montréal in July 2025 in exchange for $75,000 in conditional general allocation money and a 2026 MLS SuperDraft third-round pick.",
+      "source_url": "https://en.wikipedia.org/wiki/Malik_Henry_(soccer)"
+    },
+    {
+      "text": "He scored his first career collegiate goal on September 28, 2024, in a 1-0 victory over Georgetown Hoyas.",
+      "source_url": "https://en.wikipedia.org/wiki/Malik_Henry_(soccer)"
+    }
+  ],
+  "events": [
+    {
+      "date": "2017-02",
+      "kind": "debut",
+      "text": "He made his debut in the Canadian national program by attending a camp with the Canada U15 team.",
+      "source_url": "https://en.wikipedia.org/wiki/Malik_Henry_(soccer)"
+    },
+    {
+      "date": "2025-06-25",
+      "kind": "debut",
+      "text": "He made his Major League Soccer debut against the New York Red Bulls.",
+      "source_url": "https://en.wikipedia.org/wiki/Malik_Henry_(soccer)"
+    },
+    {
+      "date": "2026-11",
+      "kind": "other",
+      "text": "His contract option for the 2027 season was declined by Toronto FC.",
+      "source_url": "https://en.wikipedia.org/wiki/Malik_Henry_(soccer)"
+    }
+  ],
+  "links": {
+    "wikipedia": "https://en.wikipedia.org/wiki/Malik_Henry_(soccer)"
+  },
+  "sources": [
+    "https://www.wikidata.org/wiki/Q133042426",
+    "https://en.wikipedia.org/wiki/Malik_Henry_(soccer)",
+    "https://commons.wikimedia.org/wiki/File:Malik_Henry_(cropped).jpg"
+  ],
+  "review": {
+    "status": "checked",
+    "flags": [
+      "no_club_stats",
+      "no_national_spell"
+    ],
+    "evidence": [
+      {
+        "type": "fact",
+        "text": "Malik Henry was born on July 23, 2002.",
+        "quote": "Malik Henry (born July 23, 2002)",
+        "rejected": true,
+        "reason": "check: only repeats the birth date"
+      },
+      {
+        "type": "fact",
+        "text": "He was selected in the 2nd round (39th overall) of the 2024 MLS SuperDraft by CF Montréal.",
+        "quote": "At the 2024 MLS SuperDraft, Henry was selected in the 2nd round (39th overall) by CF Montréal."
+      },
+      {
+        "type": "fact",
+        "text": "Toronto FC acquired his MLS rights from CF Montréal in July 2025 in exchange for $75,000 in conditional general allocation money and a 2026 MLS SuperDraft third-round pick.",
+        "quote": "In July 2025, Toronto FC acquired his MLS rights from CF Montréal, in exchange for $75,000 in conditional general allocation money and a 2026 MLS SuperDraft third-round pick"
+      },
+      {
+        "type": "fact",
+        "text": "He scored his first career collegiate goal on September 28, 2024, in a 1-0 victory over Georgetown Hoyas.",
+        "quote": "On September 28, 2024, he scored his first career collegiate goal in a 1-0 victory over the Gerogetown Hoyas."
+      },
+      {
+        "type": "event",
+        "text": "He made his debut in the Canadian national program by attending a camp with the Canada U15 team.",
+        "quote": "He made his debut in the Canadian national program in February 2017, attending a camp with the Canada U15 team."
+      },
+      {
+        "type": "event",
+        "text": "He scored his first career collegiate goal in a 1-0 victory over Georgetown Hoyas.",
+        "quote": "On September 28, 2024, he scored his first career collegiate goal in a 1-0 victory over the Gerogetown Hoyas.",
+        "rejected": true,
+        "reason": "check: same quote as a kept fact"
+      },
+      {
+        "type": "event",
+        "text": "He made his debut for Toronto FC II against FC Cincinnati 2.",
+        "quote": "He made his debut on March 9 against FC Cincinnati 2.",
+        "rejected": true
+      },
+      {
+        "type": "event",
+        "text": "He made his Major League Soccer debut against the New York Red Bulls.",
+        "quote": "He made his Major League Soccer debut on June 25, 2025 against the New York Red Bulls."
+      },
+      {
+        "type": "event",
+        "text": "His contract option for the 2027 season was declined by Toronto FC.",
+        "quote": "In November 2026, Henry's contract option for the 2027 season would be declined by Toronto."
+      }
+    ],
+    "drafted_by": "qwen3.6-35b-a3b on agent07",
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
+  },
+  "team": "Toronto FC",
+  "squad_number": 78
+}

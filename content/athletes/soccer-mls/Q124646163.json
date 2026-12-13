@@ -1,0 +1,126 @@
+{
+  "id": "Q124646163",
+  "name": "Tyger Smalls",
+  "sport": "soccer",
+  "reviewed": false,
+  "description": "English footballer",
+  "birth_date": "2002-09-18",
+  "birth_place": "London",
+  "countries": [
+    "England"
+  ],
+  "positions": [
+    "forward"
+  ],
+  "height_cm": 185,
+  "intro": {
+    "text": "Tyger Smalls is an English professional footballer who plays as a winger for Major League Soccer club Charlotte FC.",
+    "source_url": "https://en.wikipedia.org/wiki/Tyger_Smalls",
+    "licence": "CC BY-SA 4.0"
+  },
+  "photo": {
+    "url": "https://upload.wikimedia.org/wikipedia/commons/5/56/Tyger_Smalls.jpg",
+    "page_url": "https://commons.wikimedia.org/wiki/File:Tyger_Smalls.jpg",
+    "credit": "TomBradford25",
+    "licence": "CC BY-SA 4.0",
+    "licence_url": "https://creativecommons.org/licenses/by-sa/4.0"
+  },
+  "teams": [
+    {
+      "team_id": "Q78944434",
+      "team_name": "Charlotte FC",
+      "kind": "club",
+      "start": "2024",
+      "loan": false,
+      "stats": {}
+    }
+  ],
+  "awards": [],
+  "facts": [
+    {
+      "text": "Smalls was selected 14th overall by Charlotte FC in the 2024 MLS SuperDraft.",
+      "source_url": "https://en.wikipedia.org/wiki/Tyger_Smalls"
+    },
+    {
+      "text": "Smalls is the older brother of fellow footballer Magic Smalls.",
+      "source_url": "https://en.wikipedia.org/wiki/Tyger_Smalls"
+    }
+  ],
+  "events": [
+    {
+      "date": "2021-11-17",
+      "kind": "milestone",
+      "text": "Smalls scored a double overtime winning goal to help Tyler Junior College reach the knockout rounds of the NCJAA national tournament.",
+      "source_url": "https://en.wikipedia.org/wiki/Tyger_Smalls"
+    }
+  ],
+  "links": {
+    "wikipedia": "https://en.wikipedia.org/wiki/Tyger_Smalls"
+  },
+  "sources": [
+    "https://www.wikidata.org/wiki/Q124646163",
+    "https://en.wikipedia.org/wiki/Tyger_Smalls",
+    "https://commons.wikimedia.org/wiki/File:Tyger_Smalls.jpg"
+  ],
+  "review": {
+    "status": "checked",
+    "flags": [
+      "no_club_stats",
+      "fewer_than_3_facts",
+      "no_national_spell"
+    ],
+    "evidence": [
+      {
+        "type": "fact",
+        "text": "Tyger Smalls was born on 18 September 2002.",
+        "quote": "Tyger Smalls (born 18 September 2002)",
+        "rejected": true,
+        "reason": "check: only repeats the birth date"
+      },
+      {
+        "type": "fact",
+        "text": "Smalls was selected 14th overall by Charlotte FC in the 2024 MLS SuperDraft.",
+        "quote": "At the 2024 MLS SuperDraft, Smalls was selected in the first round (14th overall) by Charlotte FC."
+      },
+      {
+        "type": "fact",
+        "text": "Smalls made his Major League Soccer debut on 27 April 2024.",
+        "quote": "On 27 April, he made his Major League Soccer debut, in a substitute appearance, against New York City FC.",
+        "rejected": true,
+        "reason": "check: number(s) 2024 not in the quote"
+      },
+      {
+        "type": "fact",
+        "text": "Smalls is the older brother of fellow footballer Magic Smalls.",
+        "quote": "Smalls is the older brother of fellow footballer Magic Smalls."
+      },
+      {
+        "type": "event",
+        "text": "Smalls made his debut for Haverhill Rovers in a league match against Godmanchester Rovers.",
+        "quote": "He made his debut for the club on 6 August 2019 in a league match against Godmanchester Rovers",
+        "rejected": true
+      },
+      {
+        "type": "event",
+        "text": "Smalls scored a double overtime winning goal to help Tyler Junior College reach the knockout rounds of the NCJAA national tournament.",
+        "quote": "On 17 November 2021, he scored a double overtime winning goal to help them reach the knockout rounds of the NCJAA national tournament."
+      },
+      {
+        "type": "event",
+        "text": "Smalls scored the only goal in a 1–0 victory over the UCLA Bruins, helping Loyola Marymount reach the Sweet Sixteen for the first time in school history.",
+        "quote": "He scored the only goal in a 1–0 victory over the UCLA Bruins on 19 November to help Loyola reach the Sweet Sixteen for the first time in school history.",
+        "rejected": true
+      },
+      {
+        "type": "event",
+        "text": "Smalls signed a contract with Charlotte FC for the 2024 season with club options from 2025 through 2027.",
+        "quote": "In February 2024, he signed a contract with the Major League Soccer club for the 2024 season, with club options from 2025 through 2027.",
+        "rejected": true
+      }
+    ],
+    "drafted_by": "qwen3.6-35b-a3b on agenta7",
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
+  },
+  "team": "Charlotte FC",
+  "squad_number": 25
+}

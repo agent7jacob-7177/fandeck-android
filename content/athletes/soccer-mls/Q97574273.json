@@ -1,0 +1,161 @@
+{
+  "id": "Q97574273",
+  "name": "Quinn Sullivan",
+  "sport": "soccer",
+  "reviewed": false,
+  "description": "American soccer player (born 2004)",
+  "birth_date": "2004-03-27",
+  "birth_place": "Wayne",
+  "countries": [
+    "United States"
+  ],
+  "positions": [
+    "midfielder"
+  ],
+  "height_cm": 180,
+  "intro": {
+    "text": "Quinn Krippendorff Sullivan is an American professional soccer player who plays as an attacking midfielder or winger for the Philadelphia Union of Major League Soccer and the United States national team.",
+    "source_url": "https://en.wikipedia.org/wiki/Quinn_Sullivan_(soccer)",
+    "licence": "CC BY-SA 4.0"
+  },
+  "teams": [
+    {
+      "team_id": "Q21070839",
+      "team_name": "Philadelphia Union II",
+      "kind": "club",
+      "start": "2020-07",
+      "end": "2020-11",
+      "loan": true,
+      "stats": {}
+    },
+    {
+      "team_id": "Q689874",
+      "team_name": "Philadelphia Union",
+      "kind": "club",
+      "start": "2021",
+      "loan": false,
+      "stats": {
+        "appearances": 27,
+        "goals": 2
+      }
+    },
+    {
+      "team_id": "Q21070839",
+      "team_name": "Philadelphia Union II",
+      "kind": "club",
+      "start": "2021",
+      "loan": false,
+      "stats": {
+        "appearances": 11,
+        "goals": 0
+      }
+    }
+  ],
+  "awards": [],
+  "facts": [
+    {
+      "text": "Sullivan made his professional debut with Philadelphia Union II on July 18, 2020.",
+      "source_url": "https://en.wikipedia.org/wiki/Quinn_Sullivan_(soccer)"
+    },
+    {
+      "text": "Sullivan officially signed with the Philadelphia Union first team on November 12, 2020.",
+      "source_url": "https://en.wikipedia.org/wiki/Quinn_Sullivan_(soccer)"
+    },
+    {
+      "text": "Sullivan scored his first professional goal for the Union against the Chicago Fire on June 26.",
+      "source_url": "https://en.wikipedia.org/wiki/Quinn_Sullivan_(soccer)"
+    }
+  ],
+  "events": [
+    {
+      "date": "2020-07-18",
+      "kind": "debut",
+      "text": "Sullivan made his professional debut for Philadelphia Union II against the Pittsburgh Riverhounds.",
+      "source_url": "https://en.wikipedia.org/wiki/Quinn_Sullivan_(soccer)"
+    },
+    {
+      "date": "2025-05-22",
+      "kind": "other",
+      "text": "Sullivan was called up to the United States national team training camp.",
+      "source_url": "https://en.wikipedia.org/wiki/Quinn_Sullivan_(soccer)"
+    }
+  ],
+  "links": {
+    "wikipedia": "https://en.wikipedia.org/wiki/Quinn_Sullivan_(soccer)",
+    "instagram": "quinn.sullivan33"
+  },
+  "sources": [
+    "https://www.wikidata.org/wiki/Q97574273",
+    "https://en.wikipedia.org/wiki/Quinn_Sullivan_(soccer)"
+  ],
+  "review": {
+    "status": "checked",
+    "flags": [
+      "no_photo",
+      "no_national_spell"
+    ],
+    "evidence": [
+      {
+        "type": "fact",
+        "text": "Quinn Sullivan was born on March 27, 2004.",
+        "quote": "Quinn Krippendorff Sullivan (born March 27, 2004)",
+        "rejected": true,
+        "reason": "check: only repeats the birth date"
+      },
+      {
+        "type": "fact",
+        "text": "Sullivan made his professional debut with Philadelphia Union II on July 18, 2020.",
+        "quote": "He made his professional debut at the age of 16 years old with the club's reserve team, Philadelphia Union II, on July 18, 2020"
+      },
+      {
+        "type": "fact",
+        "text": "Sullivan officially signed with the Philadelphia Union first team on November 12, 2020.",
+        "quote": "Sullivan officially signed for the first team on November 12, 2020, as a homegrown player alongside childhood teammate Brandan Craig."
+      },
+      {
+        "type": "fact",
+        "text": "Sullivan scored his first professional goal for the Union against the Chicago Fire on June 26.",
+        "quote": "Sullivan made his first league start for the Union on June 26 against Chicago Fire, where he scored his first goal to equalize the match at 1–1."
+      },
+      {
+        "type": "fact",
+        "text": "Sullivan won the Supporters' Shield with the Philadelphia Union in 2025.",
+        "quote": "Supporters' Shield: 2025",
+        "rejected": true
+      },
+      {
+        "type": "event",
+        "text": "Sullivan made his professional debut for Philadelphia Union II against the Pittsburgh Riverhounds.",
+        "quote": "He made his professional debut at the age of 16 years old with the club's reserve team, Philadelphia Union II, on July 18, 2020, against the Pittsburgh Riverhounds."
+      },
+      {
+        "type": "event",
+        "text": "Sullivan signed with the Philadelphia Union first team as a homegrown player.",
+        "quote": "Sullivan officially signed for the first team on November 12, 2020, as a homegrown player alongside childhood teammate Brandan Craig.",
+        "rejected": true,
+        "reason": "check: same quote as a kept fact"
+      },
+      {
+        "type": "event",
+        "text": "Sullivan won the CONCACAF U-20 Championship with the United States U20 team.",
+        "quote": "CONCACAF U-20 Championship: 2022",
+        "rejected": true
+      },
+      {
+        "type": "event",
+        "text": "Sullivan won the Supporters' Shield with the Philadelphia Union.",
+        "quote": "Supporters' Shield: 2025",
+        "rejected": true
+      },
+      {
+        "type": "event",
+        "text": "Sullivan was called up to the United States national team training camp.",
+        "quote": "On May 22, 2025, Sullivan was called up by United States national team coach Mauricio Pochettino for training camp in Chicago ahead of matches against Turkey and Switzerland."
+      }
+    ],
+    "drafted_by": "qwen3.6-35b-a3b on agent7",
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
+  },
+  "team": "Philadelphia Union",
+  "squad_number": 33
+}

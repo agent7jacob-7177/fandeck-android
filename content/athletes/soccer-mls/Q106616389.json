@@ -1,0 +1,146 @@
+{
+  "id": "Q106616389",
+  "name": "Bernard Kamungo",
+  "sport": "soccer",
+  "reviewed": false,
+  "description": "Tanzanian-American soccer player",
+  "birth_date": "2002-01-01",
+  "birth_place": "Kasulu",
+  "countries": [
+    "United States"
+  ],
+  "positions": [
+    "forward"
+  ],
+  "height_cm": 175,
+  "intro": {
+    "text": "Bernard Kamungo is a professional soccer player who plays as a winger for Major League Soccer club FC Dallas. Born a Congolese refugee in Tanzania, he has represented the United States national team once in 2024 before switching to the Tanzania national team in 2026.",
+    "source_url": "https://en.wikipedia.org/wiki/Bernard_Kamungo",
+    "licence": "CC BY-SA 4.0"
+  },
+  "teams": [
+    {
+      "team_id": "Q60761240",
+      "team_name": "North Texas SC",
+      "kind": "club",
+      "start": "2021",
+      "loan": false,
+      "stats": {}
+    },
+    {
+      "team_id": "Q642291",
+      "team_name": "FC Dallas",
+      "kind": "club",
+      "start": "2022",
+      "loan": false,
+      "stats": {}
+    }
+  ],
+  "awards": [],
+  "facts": [
+    {
+      "text": "Kamungo was born in Kasulu and lived in a refugee camp after his parents fled the Democratic Republic of the Congo.",
+      "source_url": "https://en.wikipedia.org/wiki/Bernard_Kamungo"
+    },
+    {
+      "text": "Kamungo signed a three-year contract with FC Dallas on January 7, 2025.",
+      "source_url": "https://en.wikipedia.org/wiki/Bernard_Kamungo"
+    }
+  ],
+  "events": [
+    {
+      "date": "2024-01-20",
+      "kind": "debut",
+      "text": "Bernard Kamungo made his debut for the senior United States national team in a friendly against Slovenia.",
+      "source_url": "https://en.wikipedia.org/wiki/Bernard_Kamungo"
+    },
+    {
+      "date": "2026-11-17",
+      "kind": "debut",
+      "text": "Bernard Kamungo debuted for the Tanzania national team in a 2027 AFCON qualifier against Nigeria.",
+      "source_url": "https://en.wikipedia.org/wiki/Bernard_Kamungo"
+    }
+  ],
+  "links": {
+    "wikipedia": "https://en.wikipedia.org/wiki/Bernard_Kamungo"
+  },
+  "sources": [
+    "https://www.wikidata.org/wiki/Q106616389",
+    "https://en.wikipedia.org/wiki/Bernard_Kamungo"
+  ],
+  "review": {
+    "status": "checked",
+    "flags": [
+      "no_photo",
+      "no_club_stats",
+      "fewer_than_3_facts",
+      "position_differs_from_list",
+      "no_national_spell"
+    ],
+    "evidence": [
+      {
+        "type": "fact",
+        "text": "Bernard Kamungo was born on January 1, 2002.",
+        "quote": "Bernard Kamungo (born January 1, 2002)",
+        "rejected": true,
+        "reason": "check: only repeats the birth date"
+      },
+      {
+        "type": "fact",
+        "text": "Kamungo is a professional soccer player who plays as a winger.",
+        "quote": "is a professional soccer player who plays as a winger",
+        "rejected": true,
+        "reason": "check: present-tense club or role claim"
+      },
+      {
+        "type": "fact",
+        "text": "Kamungo was born in Kasulu and lived in a refugee camp after his parents fled the Democratic Republic of the Congo.",
+        "quote": "Born in Kasulu, Kamungo and his family had lived in a refugee camp after his parents fled Democratic Republic of the Congo."
+      },
+      {
+        "type": "fact",
+        "text": "Kamungo signed a professional contract with North Texas SC on March 25, 2021.",
+        "quote": "was signed to a professional contract on March 25.",
+        "rejected": true
+      },
+      {
+        "type": "fact",
+        "text": "Kamungo signed a three-year contract with FC Dallas on January 7, 2025.",
+        "quote": "On January 7, 2025, Kamungo signed a three-year contract with FC Dallas"
+      },
+      {
+        "type": "event",
+        "text": "Bernard Kamungo made his professional debut for North Texas SC against Fort Lauderdale CF.",
+        "quote": "On April 24, 2021, Kamungo made his debut against Fort Lauderdale CF",
+        "rejected": true
+      },
+      {
+        "type": "event",
+        "text": "Bernard Kamungo scored his first professional goal eight minutes after his debut.",
+        "quote": "Eight minutes after coming onto the pitch, Kamungo scored his first professional goal",
+        "rejected": true
+      },
+      {
+        "type": "event",
+        "text": "Bernard Kamungo signed a four-year contract with FC Dallas.",
+        "quote": "On August 30, 2022, Kamungo signed a four-year contract with FC Dallas.",
+        "rejected": true,
+        "reason": "check: transfer that repeats a team spell"
+      },
+      {
+        "type": "event",
+        "text": "Bernard Kamungo made his debut for the senior United States national team in a friendly against Slovenia.",
+        "quote": "Kamungo made his debut for the senior United States national team on January 20, 2024, in a friendly against Slovenia."
+      },
+      {
+        "type": "event",
+        "text": "Bernard Kamungo debuted for the Tanzania national team in a 2027 AFCON qualifier against Nigeria.",
+        "quote": "Kamungo debuted in a 2027 AFCON qualifier against Nigeria on November 17, 2026."
+      }
+    ],
+    "drafted_by": "qwen3.6-35b-a3b on agenta7",
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
+  },
+  "team": "FC Dallas",
+  "squad_number": 77
+}

@@ -1,0 +1,157 @@
+{
+  "id": "Q112117703",
+  "name": "Max Anchor",
+  "sport": "soccer",
+  "reviewed": false,
+  "description": "Canadian soccer player",
+  "birth_date": "2004-07-21",
+  "birth_place": "Surrey",
+  "countries": [
+    "Canada"
+  ],
+  "positions": [
+    "goalkeeper"
+  ],
+  "intro": {
+    "text": "Max Anchor is an Italian-Canadian professional soccer player who plays as a goalkeeper for Seattle Sounders FC in Major League Soccer.",
+    "source_url": "https://en.wikipedia.org/wiki/Max_Anchor",
+    "licence": "CC BY-SA 4.0"
+  },
+  "teams": [
+    {
+      "team_id": "Q196107",
+      "team_name": "Vancouver Whitecaps FC",
+      "kind": "club",
+      "start": "2022",
+      "end": "2022",
+      "loan": false,
+      "stats": {}
+    },
+    {
+      "team_id": "Q196107",
+      "team_name": "Vancouver Whitecaps FC",
+      "kind": "club",
+      "start": "2025",
+      "end": "2025",
+      "loan": false,
+      "stats": {}
+    },
+    {
+      "team_id": "Q632511",
+      "team_name": "Seattle Sounders FC",
+      "kind": "club",
+      "start": "2026",
+      "loan": false,
+      "stats": {}
+    }
+  ],
+  "awards": [],
+  "facts": [
+    {
+      "text": "Anchor obtained Italian citizenship in October 2025 through descent.",
+      "source_url": "https://en.wikipedia.org/wiki/Max_Anchor"
+    },
+    {
+      "text": "Anchor became the second-youngest goalkeeper to start an MLS game upon his professional debut.",
+      "source_url": "https://en.wikipedia.org/wiki/Max_Anchor"
+    }
+  ],
+  "events": [
+    {
+      "date": "2016",
+      "kind": "other",
+      "text": "Anchor joined the Vancouver Whitecaps FC Academy.",
+      "source_url": "https://en.wikipedia.org/wiki/Max_Anchor"
+    },
+    {
+      "date": "2025-04-05",
+      "kind": "debut",
+      "text": "Anchor made his debut for Pacific FC, keeping a clean sheet in a 2-0 victory over Valour FC.",
+      "source_url": "https://en.wikipedia.org/wiki/Max_Anchor"
+    },
+    {
+      "date": "2025-09",
+      "kind": "other",
+      "text": "The Whitecaps recalled Anchor from his loan to Pacific FC.",
+      "source_url": "https://en.wikipedia.org/wiki/Max_Anchor"
+    },
+    {
+      "date": "2025-12",
+      "kind": "other",
+      "text": "Anchor was claimed off of Year-End Waivers by Seattle Sounders FC.",
+      "source_url": "https://en.wikipedia.org/wiki/Max_Anchor"
+    }
+  ],
+  "links": {
+    "wikipedia": "https://en.wikipedia.org/wiki/Max_Anchor"
+  },
+  "sources": [
+    "https://www.wikidata.org/wiki/Q112117703",
+    "https://en.wikipedia.org/wiki/Max_Anchor"
+  ],
+  "review": {
+    "status": "checked",
+    "flags": [
+      "no_photo",
+      "no_club_stats",
+      "fewer_than_3_facts",
+      "record_claim",
+      "no_national_spell"
+    ],
+    "evidence": [
+      {
+        "type": "fact",
+        "text": "Max Anchor was born on July 21, 2004.",
+        "quote": "Max Anchor (born July 21, 2004)",
+        "rejected": true,
+        "reason": "check: only repeats the birth date"
+      },
+      {
+        "type": "fact",
+        "text": "Anchor obtained Italian citizenship in October 2025 through descent.",
+        "quote": "In October 2025, Anchor obtained Italian citizenship through descent"
+      },
+      {
+        "type": "fact",
+        "text": "Anchor became the second-youngest goalkeeper to start an MLS game upon his professional debut.",
+        "quote": "becoming the second-youngest goalkeeper to start an MLS game"
+      },
+      {
+        "type": "fact",
+        "text": "Anchor signed a one-year contract with Seattle Sounders FC in December 2025.",
+        "quote": "Shortly after, he then signed a one-year contract with Seattle",
+        "rejected": true
+      },
+      {
+        "type": "event",
+        "text": "Anchor joined the Vancouver Whitecaps FC Academy.",
+        "quote": "before joining the Vancouver Whitecaps FC Academy in 2016"
+      },
+      {
+        "type": "event",
+        "text": "Anchor made his professional debut against Charlotte FC.",
+        "quote": "He made his professional debut the next day against Charlotte FC",
+        "rejected": true
+      },
+      {
+        "type": "event",
+        "text": "Anchor made his debut for Pacific FC, keeping a clean sheet in a 2-0 victory over Valour FC.",
+        "quote": "He made his debut on April 5, 2025, keeping a clean sheet in a 2-0 victory over Valour FC"
+      },
+      {
+        "type": "event",
+        "text": "The Whitecaps recalled Anchor from his loan to Pacific FC.",
+        "quote": "In September 2025, the Whitecaps recalled Anchor from his loan"
+      },
+      {
+        "type": "event",
+        "text": "Anchor was claimed off of Year-End Waivers by Seattle Sounders FC.",
+        "quote": "In December 2025, after having his option declined by the Whitecaps, he was claimed off of Year-End Waivers by Seattle Sounders FC"
+      }
+    ],
+    "drafted_by": "qwen3.6-35b-a3b on agent07",
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
+  },
+  "team": "Seattle Sounders FC",
+  "squad_number": 50
+}

@@ -1,0 +1,86 @@
+{
+  "id": "Q85872091",
+  "name": "Juan David Mosquera",
+  "sport": "soccer",
+  "reviewed": false,
+  "description": "Colombian footballer",
+  "birth_date": "2002-09-05",
+  "birth_place": "Cali",
+  "countries": [
+    "Colombia"
+  ],
+  "positions": [
+    "defender"
+  ],
+  "height_cm": 180,
+  "intro": {
+    "text": "Juan David Mosquera López is a Colombian professional footballer who plays as a full-back for Major League Soccer club Portland Timbers.",
+    "source_url": "https://en.wikipedia.org/wiki/Juan_David_Mosquera",
+    "licence": "CC BY-SA 4.0"
+  },
+  "teams": [
+    {
+      "team_id": "Q1031200",
+      "team_name": "Portland Timbers",
+      "kind": "club",
+      "start": "2022",
+      "loan": false,
+      "stats": {}
+    }
+  ],
+  "awards": [],
+  "facts": [
+    {
+      "text": "He is a Colombian professional footballer.",
+      "source_url": "https://en.wikipedia.org/wiki/Juan_David_Mosquera"
+    }
+  ],
+  "events": [],
+  "links": {
+    "wikipedia": "https://en.wikipedia.org/wiki/Juan_David_Mosquera"
+  },
+  "sources": [
+    "https://www.wikidata.org/wiki/Q85872091",
+    "https://en.wikipedia.org/wiki/Juan_David_Mosquera"
+  ],
+  "review": {
+    "status": "checked",
+    "flags": [
+      "no_photo",
+      "no_club_stats",
+      "fewer_than_3_facts",
+      "no_national_spell"
+    ],
+    "evidence": [
+      {
+        "type": "fact",
+        "text": "Juan David Mosquera López was born on 5 September 2002.",
+        "quote": "Juan David Mosquera López (born 5 September 2002)",
+        "rejected": true,
+        "reason": "check: only repeats the birth date"
+      },
+      {
+        "type": "fact",
+        "text": "He is a Colombian professional footballer.",
+        "quote": "is a Colombian professional footballer"
+      },
+      {
+        "type": "fact",
+        "text": "He plays as a full-back.",
+        "quote": "plays as a full-back",
+        "rejected": true,
+        "reason": "check: present-tense club or role claim"
+      },
+      {
+        "type": "fact",
+        "text": "He plays for the Major League Soccer club Portland Timbers.",
+        "quote": "for Major League Soccer club Portland Timbers",
+        "rejected": true
+      }
+    ],
+    "drafted_by": "qwen3.6-35b-a3b on agent7",
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
+  },
+  "team": "Portland Timbers",
+  "squad_number": 29
+}

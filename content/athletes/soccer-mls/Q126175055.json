@@ -1,0 +1,127 @@
+{
+  "id": "Q126175055",
+  "name": "Ender Echenique",
+  "sport": "soccer",
+  "reviewed": false,
+  "description": "Venezuelan footballer",
+  "birth_date": "2004-04-02",
+  "birth_place": "Maracay",
+  "countries": [
+    "Venezuela"
+  ],
+  "positions": [
+    "forward"
+  ],
+  "height_cm": 167,
+  "intro": {
+    "text": "Ender Jesús Echenique Peña is a Venezuelan professional footballer who plays as a forward for Major League Soccer club FC Cincinnati and the Venezuela national team.",
+    "source_url": "https://en.wikipedia.org/wiki/Ender_Echenique",
+    "licence": "CC BY-SA 4.0"
+  },
+  "photo": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/42/Ender_Echenique_NYCFC_v_Cincinnati_22_Apr_26-55_%28cropped%29.jpg/960px-Ender_Echenique_NYCFC_v_Cincinnati_22_Apr_26-55_%28cropped%29.jpg",
+    "page_url": "https://commons.wikimedia.org/wiki/File:Ender_Echenique_NYCFC_v_Cincinnati_22_Apr_26-55_(cropped).jpg",
+    "credit": "Bryan Berlin",
+    "licence": "CC BY-SA 4.0",
+    "licence_url": "https://creativecommons.org/licenses/by-sa/4.0"
+  },
+  "teams": [
+    {
+      "team_id": "Q20855983",
+      "team_name": "FC Cincinnati",
+      "kind": "club",
+      "start": "2025",
+      "loan": false,
+      "stats": {}
+    }
+  ],
+  "awards": [],
+  "facts": [
+    {
+      "text": "Echenique won the Venezuelan Primera División title in 2023.",
+      "source_url": "https://en.wikipedia.org/wiki/Ender_Echenique"
+    }
+  ],
+  "events": [
+    {
+      "date": "2020-10-25",
+      "kind": "debut",
+      "text": "Echenique made his debut for Aragua in a 2–2 draw against Metropolitanos.",
+      "source_url": "https://en.wikipedia.org/wiki/Ender_Echenique"
+    },
+    {
+      "date": "2022-07-24",
+      "kind": "milestone",
+      "text": "He scored his first goal in a 2–2 draw against Deportivo Lara.",
+      "source_url": "https://en.wikipedia.org/wiki/Ender_Echenique"
+    },
+    {
+      "date": "2023",
+      "kind": "other",
+      "text": "Caracas purchased Echenique outright from Aragua.",
+      "source_url": "https://en.wikipedia.org/wiki/Ender_Echenique"
+    }
+  ],
+  "links": {
+    "wikipedia": "https://en.wikipedia.org/wiki/Ender_Echenique"
+  },
+  "sources": [
+    "https://www.wikidata.org/wiki/Q126175055",
+    "https://en.wikipedia.org/wiki/Ender_Echenique",
+    "https://commons.wikimedia.org/wiki/File:Ender_Echenique_NYCFC_v_Cincinnati_22_Apr_26-55_(cropped).jpg"
+  ],
+  "review": {
+    "status": "checked",
+    "flags": [
+      "no_club_stats",
+      "fewer_than_3_facts",
+      "no_national_spell"
+    ],
+    "evidence": [
+      {
+        "type": "fact",
+        "text": "Ender Echenique was born on 2 April 2004.",
+        "quote": "Ender Jesús Echenique Peña (born 2 April 2004)",
+        "rejected": true,
+        "reason": "check: only repeats the birth date"
+      },
+      {
+        "type": "fact",
+        "text": "He plays as a forward for the Venezuela national team.",
+        "quote": "plays as a forward for the Venezuela national team",
+        "rejected": true
+      },
+      {
+        "type": "fact",
+        "text": "Echenique won the Venezuelan Primera División title in 2023.",
+        "quote": "Venezuelan Primera División: 2023"
+      },
+      {
+        "type": "event",
+        "text": "Echenique made his debut for Aragua in a 2–2 draw against Metropolitanos.",
+        "quote": "made his debut on 25 October 2020 in a 2–2 Primera División draw against Metropolitanos"
+      },
+      {
+        "type": "event",
+        "text": "He scored his first goal in a 2–2 draw against Deportivo Lara.",
+        "quote": "He scored his first goal on 24 July 2022 in a 2–2 draw against Deportivo Lara"
+      },
+      {
+        "type": "event",
+        "text": "Caracas purchased Echenique outright from Aragua.",
+        "quote": "In 2023 he was purchased outright by Caracas"
+      },
+      {
+        "type": "event",
+        "text": "It was announced that Echenique signed a contract with FC Cincinnati.",
+        "quote": "On 31 July 2025, it was announced that Echenique had signed a contract with FC Cincinnati of Major League Soccer",
+        "rejected": true,
+        "reason": "check: transfer that repeats a team spell"
+      }
+    ],
+    "drafted_by": "qwen3.6-35b-a3b on agenta7",
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
+  },
+  "team": "FC Cincinnati",
+  "squad_number": 66
+}

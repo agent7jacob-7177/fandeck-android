@@ -1,0 +1,137 @@
+{
+  "id": "Q23668580",
+  "name": "Agustín Bouzat",
+  "sport": "soccer",
+  "reviewed": false,
+  "description": "Argentinian association football player",
+  "birth_date": "1994-03-28",
+  "birth_place": "Bahía Blanca",
+  "countries": [
+    "Argentina"
+  ],
+  "positions": [
+    "midfielder"
+  ],
+  "height_cm": 173,
+  "intro": {
+    "text": "Agustín Bouzat is an Argentine professional footballer who plays as a midfielder for Houston Dynamo.",
+    "source_url": "https://en.wikipedia.org/wiki/Agust%C3%ADn_Bouzat",
+    "licence": "CC BY-SA 4.0"
+  },
+  "photo": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/56/Agust%C3%ADn_Bouzat_at_Timbers_v_Dynamo_1_November_2026_05.jpg/960px-Agust%C3%ADn_Bouzat_at_Timbers_v_Dynamo_1_November_2026_05.jpg",
+    "page_url": "https://commons.wikimedia.org/wiki/File:Agust%C3%ADn_Bouzat_at_Timbers_v_Dynamo_1_November_2026_05.jpg",
+    "credit": "Joe Peacock",
+    "licence": "CC BY-SA 4.0",
+    "licence_url": "https://creativecommons.org/licenses/by-sa/4.0"
+  },
+  "teams": [
+    {
+      "team_id": "Q328313",
+      "team_name": "Houston Dynamo FC",
+      "kind": "club",
+      "start": "2026",
+      "loan": false,
+      "stats": {}
+    },
+    {
+      "team_id": "Q170703",
+      "team_name": "Boca Juniors",
+      "kind": "club",
+      "loan": false,
+      "stats": {}
+    }
+  ],
+  "awards": [],
+  "facts": [],
+  "events": [
+    {
+      "date": "2011",
+      "kind": "debut",
+      "text": "Bouzat started his senior career with Liniers in the Torneo Argentino B.",
+      "source_url": "https://en.wikipedia.org/wiki/Agust%C3%ADn_Bouzat"
+    },
+    {
+      "date": "2017-09-23",
+      "kind": "debut",
+      "text": "Bouzat made his league debut for Boca Juniors in a match against Vélez Sarsfield.",
+      "source_url": "https://en.wikipedia.org/wiki/Agust%C3%ADn_Bouzat"
+    }
+  ],
+  "links": {
+    "wikipedia": "https://en.wikipedia.org/wiki/Agust%C3%ADn_Bouzat"
+  },
+  "sources": [
+    "https://www.wikidata.org/wiki/Q23668580",
+    "https://en.wikipedia.org/wiki/Agust%C3%ADn_Bouzat",
+    "https://commons.wikimedia.org/wiki/File:Agust%C3%ADn_Bouzat_at_Timbers_v_Dynamo_1_November_2026_05.jpg"
+  ],
+  "review": {
+    "status": "checked",
+    "flags": [
+      "no_club_stats",
+      "fewer_than_3_facts",
+      "no_national_spell"
+    ],
+    "evidence": [
+      {
+        "type": "fact",
+        "text": "Agustín Bouzat is an Argentine professional footballer born on 28 March 1994.",
+        "quote": "Agustín Bouzat (born 28 March 1994) is an Argentine professional footballer",
+        "rejected": true,
+        "reason": "check: only repeats the birth date"
+      },
+      {
+        "type": "fact",
+        "text": "Bouzat made forty-five appearances and scored three goals during his loan at Defensa y Justicia.",
+        "quote": "In total, Bouzat went on to make forty-five appearances for the club and scored three goals.",
+        "rejected": true
+      },
+      {
+        "type": "fact",
+        "text": "Bouzat won the Chilean Primera División title with Colo-Colo in 2022.",
+        "quote": "Chilean Primera División: 2022",
+        "rejected": true
+      },
+      {
+        "type": "fact",
+        "text": "Bouzat won the Argentine Primera División and Supercopa Internacional titles with Vélez Sarsfield in 2024.",
+        "quote": "Argentine Primera División: 2024\nSupercopa Internacional: 2024",
+        "rejected": true
+      },
+      {
+        "type": "event",
+        "text": "Bouzat started his senior career with Liniers in the Torneo Argentino B.",
+        "quote": "Bouzat started his senior career in 2011 with Liniers, playing twelve times in Torneo Argentino B."
+      },
+      {
+        "type": "event",
+        "text": "Bouzat scored on his professional debut for Defensa y Justicia in a match against Unión Santa Fe.",
+        "quote": "He scored on his professional debut, in a 2–2 draw with Unión Santa Fe on 7 February.",
+        "rejected": true
+      },
+      {
+        "type": "event",
+        "text": "Bouzat made his league debut for Boca Juniors in a match against Vélez Sarsfield.",
+        "quote": "He returned to Boca Juniors ahead of the 2017–18 campaign and made his league debut on 23 September 2017 in a 0–4 win against Vélez Sarsfield."
+      },
+      {
+        "type": "event",
+        "text": "Bouzat made his first appearance for Vélez Sarsfield against Defensa y Justicia.",
+        "quote": "His first appearance for Vélez came versus former club Defensa y Justicia on 27 January.",
+        "rejected": true
+      },
+      {
+        "type": "event",
+        "text": "Bouzat joined Houston Dynamo in Major League Soccer.",
+        "quote": "On 13 January 2026, Bouzat joined Major League Soccer side Houston Dynamo until June 2028.",
+        "rejected": true,
+        "reason": "check: transfer that repeats a team spell"
+      }
+    ],
+    "drafted_by": "qwen3.6-35b-a3b on agenta7",
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
+  },
+  "team": "Houston Dynamo FC",
+  "squad_number": 30
+}

@@ -1,0 +1,149 @@
+{
+  "id": "Q64748396",
+  "name": "Justin Haak",
+  "sport": "soccer",
+  "reviewed": false,
+  "description": "American soccer player",
+  "birth_date": "2002-09-12",
+  "birth_place": "East Village",
+  "countries": [
+    "United States"
+  ],
+  "positions": [
+    "midfielder"
+  ],
+  "height_cm": 183,
+  "intro": {
+    "text": "Justin Haak is an American professional soccer player who plays as a defensive midfielder for Major League Soccer club LA Galaxy.",
+    "source_url": "https://en.wikipedia.org/wiki/Justin_Haak",
+    "licence": "CC BY-SA 4.0"
+  },
+  "photo": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2c/Justin_Haak_CF_Montreal_NYCFC_6.28.25-081_%28cropped%29.jpg/960px-Justin_Haak_CF_Montreal_NYCFC_6.28.25-081_%28cropped%29.jpg",
+    "page_url": "https://commons.wikimedia.org/wiki/File:Justin_Haak_CF_Montreal_NYCFC_6.28.25-081_(cropped).jpg",
+    "credit": "Bryan Berlin",
+    "licence": "CC BY-SA 4.0",
+    "licence_url": "https://creativecommons.org/licenses/by-sa/4.0"
+  },
+  "teams": [
+    {
+      "team_id": "Q13361030",
+      "team_name": "New York City FC",
+      "kind": "club",
+      "start": "2019",
+      "end": "2025",
+      "loan": false,
+      "stats": {}
+    },
+    {
+      "team_id": "Q204357",
+      "team_name": "LA Galaxy",
+      "kind": "club",
+      "start": "2026",
+      "loan": false,
+      "stats": {}
+    }
+  ],
+  "awards": [],
+  "facts": [
+    {
+      "text": "Haak attended the High School for Environmental Studies in New York City from 2015 to 2019.",
+      "source_url": "https://en.wikipedia.org/wiki/Justin_Haak"
+    }
+  ],
+  "events": [
+    {
+      "date": "2019-06-04",
+      "kind": "debut",
+      "text": "Haak made his professional debut as an 86th-minute substitute in a 5–2 win against FC Cincinnati.",
+      "source_url": "https://en.wikipedia.org/wiki/Justin_Haak"
+    },
+    {
+      "date": "2020-09-09",
+      "kind": "other",
+      "text": "Haak joined Hartford Athletic on loan from New York City FC for the rest of the 2020 season.",
+      "source_url": "https://en.wikipedia.org/wiki/Justin_Haak"
+    },
+    {
+      "date": "2021-08-16",
+      "kind": "other",
+      "text": "Haak rejoined Hartford Athletic on loan for the remainder of the 2021 season.",
+      "source_url": "https://en.wikipedia.org/wiki/Justin_Haak"
+    }
+  ],
+  "links": {
+    "wikipedia": "https://en.wikipedia.org/wiki/Justin_Haak"
+  },
+  "sources": [
+    "https://www.wikidata.org/wiki/Q64748396",
+    "https://en.wikipedia.org/wiki/Justin_Haak",
+    "https://commons.wikimedia.org/wiki/File:Justin_Haak_CF_Montreal_NYCFC_6.28.25-081_(cropped).jpg"
+  ],
+  "review": {
+    "status": "checked",
+    "flags": [
+      "no_club_stats",
+      "fewer_than_3_facts",
+      "no_national_spell"
+    ],
+    "evidence": [
+      {
+        "type": "fact",
+        "text": "Justin Haak was born on September 12, 2001.",
+        "quote": "Justin Haak (born September 12, 2001)",
+        "rejected": true,
+        "reason": "check: only repeats the birth date"
+      },
+      {
+        "type": "fact",
+        "text": "Haak attended the High School for Environmental Studies in New York City from 2015 to 2019.",
+        "quote": "the High School for Environmental Studies in New York City from 2015 to 2019"
+      },
+      {
+        "type": "fact",
+        "text": "Haak won the Campeones Cup with New York City FC in 2022.",
+        "quote": "Campeones Cup: 2022",
+        "rejected": true
+      },
+      {
+        "type": "fact",
+        "text": "Haak scored his first professional goal on September 17, 2020, in a 3–1 victory over New York Red Bulls II.",
+        "quote": "On September 17, Haak scored his first professional goal in Hartford's 3–1 victory over New York Red Bulls II.",
+        "rejected": true,
+        "reason": "check: number(s) 2020 not in the quote"
+      },
+      {
+        "type": "event",
+        "text": "Haak signed as a Homegrown Player with New York City FC.",
+        "quote": "On January 24, 2019, Haak signed as a Homegrown Player with Major League Soccer side New York City FC.",
+        "rejected": true,
+        "reason": "check: transfer that repeats a team spell"
+      },
+      {
+        "type": "event",
+        "text": "Haak made his professional debut as an 86th-minute substitute in a 5–2 win against FC Cincinnati.",
+        "quote": "Haak made his professional debut on June 4, 2019, appearing as an 86th-minute substitute during a 5–2 win against FC Cincinnati."
+      },
+      {
+        "type": "event",
+        "text": "Haak joined Hartford Athletic on loan from New York City FC for the rest of the 2020 season.",
+        "quote": "On September 9, 2020, Haak joined USL Championship side Hartford Athletic on loan from New York City for the rest of the 2020 season."
+      },
+      {
+        "type": "event",
+        "text": "Haak rejoined Hartford Athletic on loan for the remainder of the 2021 season.",
+        "quote": "On August 16, 2021, Haak rejoined Hartford Athletic on loan for the remainder of their 2021 season."
+      },
+      {
+        "type": "event",
+        "text": "Haak signed with LA Galaxy after his contract with NYCFC expired.",
+        "quote": "signed with LA Galaxy on December 29, 2025.",
+        "rejected": true
+      }
+    ],
+    "drafted_by": "qwen3.6-35b-a3b on agenta7",
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
+  },
+  "team": "LA Galaxy",
+  "squad_number": 15
+}

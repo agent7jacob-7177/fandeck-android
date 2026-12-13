@@ -1,0 +1,139 @@
+{
+  "id": "Q123483339",
+  "name": "David Vazquez",
+  "sport": "soccer",
+  "reviewed": false,
+  "description": "American soccer player",
+  "birth_date": "2006-02-22",
+  "birth_place": "Los Angeles",
+  "countries": [
+    "United States"
+  ],
+  "positions": [
+    "midfielder"
+  ],
+  "intro": {
+    "text": "David Vazquez is an American professional soccer player who plays as a midfielder for Major League Soccer club San Diego FC.",
+    "source_url": "https://en.wikipedia.org/wiki/David_Vazquez_(soccer%2C_born_2006)",
+    "licence": "CC BY-SA 4.0"
+  },
+  "teams": [
+    {
+      "team_id": "Q689874",
+      "team_name": "Philadelphia Union",
+      "kind": "club",
+      "start": "2024",
+      "end": "2025",
+      "loan": false,
+      "stats": {}
+    },
+    {
+      "team_id": "Q118945347",
+      "team_name": "San Diego FC",
+      "kind": "club",
+      "start": "2025",
+      "loan": false,
+      "stats": {}
+    }
+  ],
+  "awards": [],
+  "facts": [
+    {
+      "text": "Vazquez moved to the Philadelphia Union's youth academy in 2021.",
+      "source_url": "https://en.wikipedia.org/wiki/David_Vazquez_(soccer,_born_2006)"
+    },
+    {
+      "text": "Vazquez tied for top scorer with 3 goals for the United States U20s at the 2024 CONCACAF U-20 Championship.",
+      "source_url": "https://en.wikipedia.org/wiki/David_Vazquez_(soccer,_born_2006)"
+    }
+  ],
+  "events": [
+    {
+      "date": "2022",
+      "kind": "debut",
+      "text": "Vazquez made his first appearance in the MLS Next Pro with Philadelphia Union II.",
+      "source_url": "https://en.wikipedia.org/wiki/David_Vazquez_(soccer,_born_2006)"
+    },
+    {
+      "date": "2025-05-08",
+      "kind": "debut",
+      "text": "Vazquez debuted with the senior Philadelphia Union side in a U.S. Open Cup win over Indy Eleven.",
+      "source_url": "https://en.wikipedia.org/wiki/David_Vazquez_(soccer,_born_2006)"
+    }
+  ],
+  "links": {
+    "wikipedia": "https://en.wikipedia.org/wiki/David_Vazquez_(soccer,_born_2006)"
+  },
+  "sources": [
+    "https://www.wikidata.org/wiki/Q123483339",
+    "https://en.wikipedia.org/wiki/David_Vazquez_(soccer,_born_2006)"
+  ],
+  "review": {
+    "status": "checked",
+    "flags": [
+      "no_photo",
+      "no_club_stats",
+      "fewer_than_3_facts",
+      "no_national_spell"
+    ],
+    "evidence": [
+      {
+        "type": "fact",
+        "text": "David Vazquez was born on February 22, 2006.",
+        "quote": "David Vazquez (Spanish: Vázquez; born February 22, 2006)",
+        "rejected": true,
+        "reason": "check: only repeats the birth date"
+      },
+      {
+        "type": "fact",
+        "text": "Vazquez moved to the Philadelphia Union's youth academy in 2021.",
+        "quote": "He moved to Philadelphia Union's youth academy in 2021"
+      },
+      {
+        "type": "fact",
+        "text": "Vazquez holds dual American-Mexican citizenship.",
+        "quote": "He was of Mexican descent and holds dual American-Mexican citizenship.",
+        "rejected": true
+      },
+      {
+        "type": "fact",
+        "text": "Vazquez tied for top scorer with 3 goals for the United States U20s at the 2024 CONCACAF U-20 Championship.",
+        "quote": "He was tied for top scorer with 3 goals for the United States U20s at the 2024 CONCACAF U-20 Championship."
+      },
+      {
+        "type": "event",
+        "text": "Vazquez made his first appearance in the MLS Next Pro with Philadelphia Union II.",
+        "quote": "in 2022 made his first appearance in the MLS Next Pro with their reserves Philadelphia Union II."
+      },
+      {
+        "type": "event",
+        "text": "Vazquez signed his first professional contract with Philadelphia Union II.",
+        "quote": "On February 29, 2024, he signed his first professional contract with Philadelphia Union II.",
+        "rejected": true,
+        "reason": "check: transfer that repeats a team spell"
+      },
+      {
+        "type": "event",
+        "text": "Vazquez transferred to the senior Philadelphia Union team as a Homegrown Player.",
+        "quote": "On April 29, 2024, he transferred to the senior Philadelphia Union team as a Homegrown Player",
+        "rejected": true,
+        "reason": "check: transfer that repeats a team spell"
+      },
+      {
+        "type": "event",
+        "text": "Vazquez debuted with the senior Philadelphia Union side in a U.S. Open Cup win over Indy Eleven.",
+        "quote": "He debuted with the senior Philadelphia Union side in a 1–1 (6–5) U.S. Open Cup win over Indy Eleven on May 8, 2025."
+      },
+      {
+        "type": "event",
+        "text": "San Diego FC exercised their option to fully acquire Vazquez.",
+        "quote": "On December 9, the club exercised their option to fully acquire Vazquez in exchange for up to $500,000 in general allocation money.",
+        "rejected": true
+      }
+    ],
+    "drafted_by": "qwen3.6-35b-a3b on agent07",
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
+  },
+  "team": "San Diego FC",
+  "squad_number": 19
+}

@@ -1,0 +1,143 @@
+{
+  "id": "Q124339517",
+  "name": "Duran Ferree",
+  "sport": "soccer",
+  "reviewed": false,
+  "description": "American soccer player",
+  "birth_date": "2006-09-28",
+  "birth_place": "San Diego",
+  "countries": [
+    "United States"
+  ],
+  "positions": [
+    "goalkeeper"
+  ],
+  "intro": {
+    "text": "Duran Ferree is an American professional soccer player who plays as a goalkeeper for Major League Soccer club San Diego FC.",
+    "source_url": "https://en.wikipedia.org/wiki/Duran_Ferree",
+    "licence": "CC BY-SA 4.0"
+  },
+  "teams": [
+    {
+      "team_id": "Q118945347",
+      "team_name": "San Diego FC",
+      "kind": "club",
+      "start": "2025",
+      "loan": false,
+      "stats": {}
+    }
+  ],
+  "awards": [],
+  "facts": [
+    {
+      "text": "Ferree was the inaugural signed player in the history of San Diego FC.",
+      "source_url": "https://en.wikipedia.org/wiki/Duran_Ferree"
+    },
+    {
+      "text": "Ferree was recognized as the ECNL Boys Southwest Conference U16 Player of the Year for the 2021-22 season.",
+      "source_url": "https://en.wikipedia.org/wiki/Duran_Ferree"
+    },
+    {
+      "text": "Ferree earned his first MLS clean sheet during a 5–0 victory over CF Montréal on February 21, 2026.",
+      "source_url": "https://en.wikipedia.org/wiki/Duran_Ferree"
+    }
+  ],
+  "events": [
+    {
+      "date": "2023-12",
+      "kind": "other",
+      "text": "Ferree was signed by San Diego FC, becoming the club's first signing.",
+      "source_url": "https://en.wikipedia.org/wiki/Duran_Ferree"
+    },
+    {
+      "date": "2024-01-25",
+      "kind": "other",
+      "text": "Ferree joined Orange County SC on loan for the 2024 season.",
+      "source_url": "https://en.wikipedia.org/wiki/Duran_Ferree"
+    },
+    {
+      "date": "2025-11-29",
+      "kind": "debut",
+      "text": "Ferree made his league debut in the 2025 Western Conference final.",
+      "source_url": "https://en.wikipedia.org/wiki/Duran_Ferree"
+    }
+  ],
+  "links": {
+    "wikipedia": "https://en.wikipedia.org/wiki/Duran_Ferree"
+  },
+  "sources": [
+    "https://www.wikidata.org/wiki/Q124339517",
+    "https://en.wikipedia.org/wiki/Duran_Ferree"
+  ],
+  "review": {
+    "status": "checked",
+    "flags": [
+      "no_photo",
+      "no_club_stats",
+      "record_claim",
+      "no_national_spell"
+    ],
+    "evidence": [
+      {
+        "type": "fact",
+        "text": "Duran Ferree is an American professional soccer player born on September 28, 2006.",
+        "quote": "Duran Ferree (born September 28, 2006) is an American professional soccer player",
+        "rejected": true,
+        "reason": "check: only repeats the birth date"
+      },
+      {
+        "type": "fact",
+        "text": "Ferree was the inaugural signed player in the history of San Diego FC.",
+        "quote": "becoming the inaugural signed player in the team's history"
+      },
+      {
+        "type": "fact",
+        "text": "Ferree was recognized as the ECNL Boys Southwest Conference U16 Player of the Year for the 2021-22 season.",
+        "quote": "For his performance in the 2021-22 youth soccer season, Ferree was recognized as the ECNL Boys Southwest Conference U16 Player of the Year"
+      },
+      {
+        "type": "fact",
+        "text": "Ferree made his professional debut for San Diego Loyal on October 9, 2022.",
+        "quote": "He made his debut on October 9, 2022",
+        "rejected": true
+      },
+      {
+        "type": "fact",
+        "text": "Ferree earned his first MLS clean sheet during a 5–0 victory over CF Montréal on February 21, 2026.",
+        "quote": "On February 21, 2026, Ferree made his first Major League Soccer start for San Diego FC in the club’s season opener, a 5–0 victory over CF Montréal at Snapdragon Stadium. In the match, he recorded two saves and earned his first MLS clean sheet."
+      },
+      {
+        "type": "event",
+        "text": "Ferree made his professional debut for San Diego Loyal.",
+        "quote": "He made his debut on October 9, 2022.",
+        "rejected": true
+      },
+      {
+        "type": "event",
+        "text": "Ferree was signed by San Diego FC, becoming the club's first signing.",
+        "quote": "In December 2023, Ferree was signed by Major League Soccer club San Diego FC, becoming the inaugural signed player in the team's history."
+      },
+      {
+        "type": "event",
+        "text": "Ferree joined Orange County SC on loan for the 2024 season.",
+        "quote": "On January 25, 2024, it was announced that Ferree would join USL Championship side Orange County SC on a loan deal for the 2024 season."
+      },
+      {
+        "type": "event",
+        "text": "Ferree made his league debut in the 2025 Western Conference final.",
+        "quote": "On November 29, 2025, Ferree made his league debut in the 80th-minute of the 2025 Western Conference final."
+      },
+      {
+        "type": "event",
+        "text": "Ferree recorded his first MLS clean sheet in a 5–0 victory over CF Montréal.",
+        "quote": "On February 21, 2026, Ferree made his first Major League Soccer start for San Diego FC in the club’s season opener, a 5–0 victory over CF Montréal at Snapdragon Stadium. In the match, he recorded two saves and earned his first MLS clean sheet.",
+        "rejected": true,
+        "reason": "check: same quote as a kept fact"
+      }
+    ],
+    "drafted_by": "qwen3.6-35b-a3b on agent07",
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
+  },
+  "team": "San Diego FC",
+  "squad_number": 18
+}

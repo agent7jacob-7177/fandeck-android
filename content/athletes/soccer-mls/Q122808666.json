@@ -1,0 +1,136 @@
+{
+  "id": "Q122808666",
+  "name": "Zach Booth",
+  "sport": "soccer",
+  "reviewed": false,
+  "description": "American soccer player",
+  "birth_date": "2004-02-17",
+  "birth_place": "Eden",
+  "countries": [
+    "United States"
+  ],
+  "positions": [
+    "midfielder"
+  ],
+  "height_cm": 184,
+  "intro": {
+    "text": "Chadwick Zachary Booth is an American professional soccer player who plays as a midfielder for Major League Soccer side Real Salt Lake, on loan from Eredivisie side Excelsior.",
+    "source_url": "https://en.wikipedia.org/wiki/Zach_Booth",
+    "licence": "CC BY-SA 4.0"
+  },
+  "photo": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/04/Zach_Booth.jpeg/960px-Zach_Booth.jpeg",
+    "page_url": "https://commons.wikimedia.org/wiki/File:Zach_Booth.jpeg",
+    "credit": "Stefan van Nierop",
+    "licence": "CC BY-SA 4.0",
+    "licence_url": "https://creativecommons.org/licenses/by-sa/4.0"
+  },
+  "teams": [
+    {
+      "team_id": "Q391353",
+      "team_name": "Real Salt Lake",
+      "kind": "club",
+      "start": "2026",
+      "loan": false,
+      "stats": {}
+    }
+  ],
+  "awards": [],
+  "facts": [
+    {
+      "text": "Booth moved to the Leicester City academy in September 2020.",
+      "source_url": "https://en.wikipedia.org/wiki/Zach_Booth"
+    },
+    {
+      "text": "Booth signed a three-season contract with Excelsior on August 28, 2024.",
+      "source_url": "https://en.wikipedia.org/wiki/Zach_Booth"
+    }
+  ],
+  "events": [
+    {
+      "date": "2023-09-01",
+      "kind": "other",
+      "text": "Booth joined Eredivisie club Volendam on a season-long loan.",
+      "source_url": "https://en.wikipedia.org/wiki/Zach_Booth"
+    },
+    {
+      "date": "2024-02-04",
+      "kind": "milestone",
+      "text": "Booth scored his first goal for Volendam in a 4–2 loss against FC Utrecht.",
+      "source_url": "https://en.wikipedia.org/wiki/Zach_Booth"
+    },
+    {
+      "date": "2025-12-28",
+      "kind": "other",
+      "text": "Booth joined MLS club Real Salt Lake on loan.",
+      "source_url": "https://en.wikipedia.org/wiki/Zach_Booth"
+    }
+  ],
+  "links": {
+    "wikipedia": "https://en.wikipedia.org/wiki/Zach_Booth"
+  },
+  "sources": [
+    "https://www.wikidata.org/wiki/Q122808666",
+    "https://en.wikipedia.org/wiki/Zach_Booth",
+    "https://commons.wikimedia.org/wiki/File:Zach_Booth.jpeg"
+  ],
+  "review": {
+    "status": "checked",
+    "flags": [
+      "no_club_stats",
+      "fewer_than_3_facts",
+      "no_national_spell"
+    ],
+    "evidence": [
+      {
+        "type": "fact",
+        "text": "Zach Booth was born on February 17, 2004.",
+        "quote": "Chadwick Zachary Booth (born February 17, 2004)",
+        "rejected": true,
+        "reason": "check: only repeats the birth date"
+      },
+      {
+        "type": "fact",
+        "text": "Booth moved to the Leicester City academy in September 2020.",
+        "quote": "He then moved to the academy of Leicester City in September 2020."
+      },
+      {
+        "type": "fact",
+        "text": "Booth signed a three-season contract with Excelsior on August 28, 2024.",
+        "quote": "On August 28, 2024, Booth returned to the Netherlands and signed a three-season contract with Excelsior."
+      },
+      {
+        "type": "fact",
+        "text": "Booth's older brother Taylor plays for Eredivisie club Utrecht.",
+        "quote": "His older brother, Taylor, plays for Eredivisie club Utrecht and the United States national team.",
+        "rejected": true,
+        "reason": "check: present-tense club or role claim"
+      },
+      {
+        "type": "event",
+        "text": "Booth joined Eredivisie club Volendam on a season-long loan.",
+        "quote": "On September 1, 2023, Booth joined Eredivisie club Volendam on a season-long loan."
+      },
+      {
+        "type": "event",
+        "text": "Booth made his professional debut with Volendam, coming on as a substitute in a 2–2 draw with Heracles Almelo.",
+        "quote": "He made his professional debut with Volendam on September 23, coming on as a substitute in the 72nd minute of a 2–2 draw with Heracles Almelo.",
+        "rejected": true
+      },
+      {
+        "type": "event",
+        "text": "Booth scored his first goal for Volendam in a 4–2 loss against FC Utrecht.",
+        "quote": "He scored his first goal for the club on February 4, 2024, in a 4–2 loss against FC Utrecht"
+      },
+      {
+        "type": "event",
+        "text": "Booth joined MLS club Real Salt Lake on loan.",
+        "quote": "On December 28, 2025, Booth joined MLS club Real Salt Lake on loan."
+      }
+    ],
+    "drafted_by": "qwen3.6-35b-a3b on agent7",
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
+  },
+  "team": "Real Salt Lake",
+  "squad_number": 23
+}

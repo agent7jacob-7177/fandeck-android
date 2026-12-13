@@ -1,0 +1,151 @@
+{
+  "id": "Q116141734",
+  "name": "Jayden Reid",
+  "sport": "soccer",
+  "reviewed": false,
+  "description": "American soccer player",
+  "birth_date": "2001-08-30",
+  "birth_place": "Elmont",
+  "countries": [
+    "United States"
+  ],
+  "positions": [
+    "defender",
+    "midfielder"
+  ],
+  "height_cm": 180,
+  "intro": {
+    "text": "Jayden Reid is an American professional soccer player who plays as a left-back for Major League Soccer club Sporting Kansas City.",
+    "source_url": "https://en.wikipedia.org/wiki/Jayden_Reid_(American_soccer)",
+    "licence": "CC BY-SA 4.0"
+  },
+  "photo": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/fb/Next_-Generation_-_Trophy_13.jpg/960px-Next_-Generation_-_Trophy_13.jpg",
+    "page_url": "https://commons.wikimedia.org/wiki/File:Next_-Generation_-_Trophy_13.jpg",
+    "credit": "Werner100359",
+    "licence": "CC BY-SA 4.0",
+    "licence_url": "https://creativecommons.org/licenses/by-sa/4.0"
+  },
+  "teams": [
+    {
+      "team_id": "Q204220",
+      "team_name": "Red Bull New York",
+      "kind": "club",
+      "start": "2023",
+      "end": "2023",
+      "loan": false,
+      "stats": {}
+    },
+    {
+      "team_id": "Q66642491",
+      "team_name": "St. Louis City SC",
+      "kind": "club",
+      "start": "2024",
+      "end": "2025",
+      "loan": false,
+      "stats": {}
+    },
+    {
+      "team_id": "Q329812",
+      "team_name": "Sporting Kansas City",
+      "kind": "club",
+      "start": "2026",
+      "loan": false,
+      "stats": {}
+    }
+  ],
+  "awards": [],
+  "facts": [
+    {
+      "text": "Reid signed a homegrown player contract with the New York Red Bulls in December 2022.",
+      "source_url": "https://en.wikipedia.org/wiki/Jayden_Reid_(American_soccer)"
+    },
+    {
+      "text": "Reid signed a one-season contract with Sporting Kansas City on February 3, 2026.",
+      "source_url": "https://en.wikipedia.org/wiki/Jayden_Reid_(American_soccer)"
+    }
+  ],
+  "events": [
+    {
+      "date": "2024-06-22",
+      "kind": "debut",
+      "text": "Reid made his first-team debut for St. Louis City SC against Atlanta United FC.",
+      "source_url": "https://en.wikipedia.org/wiki/Jayden_Reid_(American_soccer)"
+    }
+  ],
+  "links": {
+    "wikipedia": "https://en.wikipedia.org/wiki/Jayden_Reid_(American_soccer)"
+  },
+  "sources": [
+    "https://www.wikidata.org/wiki/Q116141734",
+    "https://en.wikipedia.org/wiki/Jayden_Reid_(American_soccer)",
+    "https://commons.wikimedia.org/wiki/File:Next_-Generation_-_Trophy_13.jpg"
+  ],
+  "review": {
+    "status": "checked",
+    "flags": [
+      "no_club_stats",
+      "fewer_than_3_facts",
+      "no_national_spell"
+    ],
+    "evidence": [
+      {
+        "type": "fact",
+        "text": "Jayden Reid was born on August 30, 2001.",
+        "quote": "Jayden Reid (born August 30, 2001)",
+        "rejected": true,
+        "reason": "check: only repeats the birth date"
+      },
+      {
+        "type": "fact",
+        "text": "Reid signed a homegrown player contract with the New York Red Bulls in December 2022.",
+        "quote": "In December 2022, Reid signed a homegrown player contract with Major League Soccer club New York Red Bulls"
+      },
+      {
+        "type": "fact",
+        "text": "Reid was named a team captain for his senior season at the University of Connecticut in 2022.",
+        "quote": "For his senior season in 2022, he was named a team captain.",
+        "rejected": true
+      },
+      {
+        "type": "fact",
+        "text": "Reid signed a one-season contract with Sporting Kansas City on February 3, 2026.",
+        "quote": "On February 3, 2026, Reid signed a one-season contract with Sporting Kansas City"
+      },
+      {
+        "type": "event",
+        "text": "Reid made his professional debut for New York Red Bulls II against Columbus Crew 2.",
+        "quote": "making his professional debut on March 25, 2023, against Columbus Crew 2.",
+        "rejected": true
+      },
+      {
+        "type": "event",
+        "text": "Reid made his MLS debut for the New York Red Bulls against Toronto FC.",
+        "quote": "Reid made his MLS debut on May 17, 2023, against Toronto FC.",
+        "rejected": true
+      },
+      {
+        "type": "event",
+        "text": "Reid made his first-team debut for St. Louis City SC against Atlanta United FC.",
+        "quote": "He made his first-team debut on June 22, 2024, against Atlanta United FC"
+      },
+      {
+        "type": "event",
+        "text": "Reid's contract option with St. Louis City SC was declined.",
+        "quote": "On November 25, 2025, Reid's contract option was declined.",
+        "rejected": true
+      },
+      {
+        "type": "event",
+        "text": "Reid signed a contract with Sporting Kansas City.",
+        "quote": "On February 3, 2026, Reid signed a one-season contract with Sporting Kansas City",
+        "rejected": true,
+        "reason": "check: same quote as a kept fact"
+      }
+    ],
+    "drafted_by": "qwen3.6-35b-a3b on agent07",
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
+  },
+  "team": "Sporting Kansas City",
+  "squad_number": 99
+}

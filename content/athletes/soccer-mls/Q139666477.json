@@ -1,0 +1,122 @@
+{
+  "id": "Q139666477",
+  "name": "Jackson Gilman",
+  "sport": "soccer",
+  "reviewed": false,
+  "description": "American soccer player",
+  "birth_date": "2004-04-29",
+  "birth_place": "Schwenksville",
+  "countries": [
+    "United States"
+  ],
+  "positions": [
+    "defender"
+  ],
+  "intro": {
+    "text": "Jackson Gilman is an American soccer player who plays for Toronto FC in Major League Soccer.",
+    "source_url": "https://en.wikipedia.org/wiki/Jackson_Gilman",
+    "licence": "CC BY-SA 4.0"
+  },
+  "teams": [
+    {
+      "team_id": "Q327238",
+      "team_name": "Toronto FC",
+      "kind": "club",
+      "start": "2026",
+      "loan": false,
+      "stats": {}
+    }
+  ],
+  "awards": [],
+  "facts": [
+    {
+      "text": "Gilman made 75 appearances for the University of Pittsburgh men's soccer team between 2022 and 2025.",
+      "source_url": "https://en.wikipedia.org/wiki/Jackson_Gilman"
+    },
+    {
+      "text": "Gilman was selected 36th overall by Toronto FC in the 2026 MLS SuperDraft.",
+      "source_url": "https://en.wikipedia.org/wiki/Jackson_Gilman"
+    }
+  ],
+  "events": [
+    {
+      "date": "2023-09-09",
+      "kind": "milestone",
+      "text": "Gilman scored his first goal for the University of Pittsburgh in a 3-0 victory over Wake Forest.",
+      "source_url": "https://en.wikipedia.org/wiki/Jackson_Gilman"
+    },
+    {
+      "date": "2026-05-05",
+      "kind": "debut",
+      "text": "Gilman made his first team debut for Toronto FC in a Canadian Championship match against Atlético Ottawa.",
+      "source_url": "https://en.wikipedia.org/wiki/Jackson_Gilman"
+    }
+  ],
+  "links": {
+    "wikipedia": "https://en.wikipedia.org/wiki/Jackson_Gilman"
+  },
+  "sources": [
+    "https://www.wikidata.org/wiki/Q139666477",
+    "https://en.wikipedia.org/wiki/Jackson_Gilman"
+  ],
+  "review": {
+    "status": "checked",
+    "flags": [
+      "no_photo",
+      "no_club_stats",
+      "fewer_than_3_facts",
+      "no_national_spell"
+    ],
+    "evidence": [
+      {
+        "type": "fact",
+        "text": "Jackson Gilman was born on April 29, 2004.",
+        "quote": "Jackson Gilman (born April 29, 2004)",
+        "rejected": true,
+        "reason": "check: only repeats the birth date"
+      },
+      {
+        "type": "fact",
+        "text": "Gilman made 75 appearances for the University of Pittsburgh men's soccer team between 2022 and 2025.",
+        "quote": "Over four seasons with the team from 2022 to 2025, he scored two goals and added seven assists in 75 appearances."
+      },
+      {
+        "type": "fact",
+        "text": "Gilman was selected 36th overall by Toronto FC in the 2026 MLS SuperDraft.",
+        "quote": "At the 2026 MLS SuperDraft, Gilman was selected in the second round (36th overall) by Toronto FC."
+      },
+      {
+        "type": "fact",
+        "text": "Gilman signed a full MLS contract with Toronto FC on May 22, 2026.",
+        "quote": "On May 22, 2026, he signed a full MLS contract with the first team.",
+        "rejected": true
+      },
+      {
+        "type": "event",
+        "text": "Gilman made his debut for Philadelphia Union II in their inaugural match against FC Cincinnati 2.",
+        "quote": "making his debut on March 27, 2022, in the club's inaugural match against FC Cincinnati 2.",
+        "rejected": true
+      },
+      {
+        "type": "event",
+        "text": "Gilman scored his first goal for the University of Pittsburgh in a 3-0 victory over Wake Forest.",
+        "quote": "On September 9, 2023, he scored his first goal in a 3-0 victory over the Wake Forest Demon Deacons."
+      },
+      {
+        "type": "event",
+        "text": "Gilman made his first team debut for Toronto FC in a Canadian Championship match against Atlético Ottawa.",
+        "quote": "he made his first team debut on May 5, 2026 in a 2026 Canadian Championship match against Atlético Ottawa."
+      },
+      {
+        "type": "event",
+        "text": "Gilman made his Major League Soccer debut, starting against Charlotte FC.",
+        "quote": "On May 16, after signing another short-term loan, he made his Major League Soccer debut, starting in a match against Charlotte FC",
+        "rejected": true
+      }
+    ],
+    "drafted_by": "qwen3.6-35b-a3b on agent07",
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
+  },
+  "team": "Toronto FC",
+  "squad_number": 38
+}

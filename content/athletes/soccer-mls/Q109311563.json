@@ -1,0 +1,122 @@
+{
+  "id": "Q109311563",
+  "name": "Nelson Palacio",
+  "sport": "soccer",
+  "reviewed": false,
+  "description": "Colombian footballer",
+  "birth_date": "2001-06-16",
+  "birth_place": "Apartadó",
+  "countries": [
+    "Colombia"
+  ],
+  "positions": [
+    "midfielder"
+  ],
+  "height_cm": 180,
+  "intro": {
+    "text": "Nelson Daniel Palacio Ruiz is a Colombian professional footballer who plays as a midfielder for Major League Soccer club Toronto FC. He has also played for the Colombia national team.",
+    "source_url": "https://en.wikipedia.org/wiki/Nelson_Palacio",
+    "licence": "CC BY-SA 4.0"
+  },
+  "teams": [
+    {
+      "team_id": "Q391353",
+      "team_name": "Real Salt Lake",
+      "kind": "club",
+      "start": "2023",
+      "end": "2025",
+      "loan": false,
+      "stats": {}
+    }
+  ],
+  "awards": [],
+  "facts": [
+    {
+      "text": "Palacio began his senior career on loan with Valledupar from 2020 to 2021.",
+      "source_url": "https://en.wikipedia.org/wiki/Nelson_Palacio"
+    },
+    {
+      "text": "Palacio made his international debut for Colombia in a match against South Korea.",
+      "source_url": "https://en.wikipedia.org/wiki/Nelson_Palacio"
+    }
+  ],
+  "events": [
+    {
+      "date": "2021",
+      "kind": "other",
+      "text": "Palacio returned to Atlético Nacional after his loan spell.",
+      "source_url": "https://en.wikipedia.org/wiki/Nelson_Palacio"
+    }
+  ],
+  "links": {
+    "wikipedia": "https://en.wikipedia.org/wiki/Nelson_Palacio"
+  },
+  "sources": [
+    "https://www.wikidata.org/wiki/Q109311563",
+    "https://en.wikipedia.org/wiki/Nelson_Palacio"
+  ],
+  "review": {
+    "status": "checked",
+    "flags": [
+      "no_photo",
+      "no_club_stats",
+      "fewer_than_3_facts",
+      "club_not_in_teams",
+      "no_national_spell"
+    ],
+    "evidence": [
+      {
+        "type": "fact",
+        "text": "Nelson Palacio was born on 16 June 2001.",
+        "quote": "Nelson Daniel Palacio Ruiz (born 16 June 2001)",
+        "rejected": true,
+        "reason": "check: only repeats the birth date"
+      },
+      {
+        "type": "fact",
+        "text": "Palacio began his senior career on loan with Valledupar from 2020 to 2021.",
+        "quote": "He began his senior career on loan with Valledupar in the Categoría Primera B from 2020 to 2021."
+      },
+      {
+        "type": "fact",
+        "text": "Palacio made his international debut for Colombia in a match against South Korea.",
+        "quote": "He made his debut with Colombia as a late substitute in a 2–2 friendly tie with South Korea on 24 March 2023."
+      },
+      {
+        "type": "event",
+        "text": "Nelson Palacio began his senior career on loan with Valledupar.",
+        "quote": "He began his senior career on loan with Valledupar in the Categoría Primera B from 2020 to 2021.",
+        "rejected": true,
+        "reason": "check: same quote as a kept fact"
+      },
+      {
+        "type": "event",
+        "text": "Palacio returned to Atlético Nacional after his loan spell.",
+        "quote": "He returned to Atlético Nacional in 2021"
+      },
+      {
+        "type": "event",
+        "text": "Palacio helped Atlético Nacional win the Copa Colombia.",
+        "quote": "eventually helping them win a Copa Colombia",
+        "rejected": true
+      },
+      {
+        "type": "event",
+        "text": "Palacio helped Atlético Nacional win the Categoría Primera A Apertura title.",
+        "quote": "Categoría Primera A: 2022 Apertura",
+        "rejected": true
+      },
+      {
+        "type": "event",
+        "text": "Nelson Palacio made his debut for the Colombia national team in a friendly against South Korea.",
+        "quote": "He made his debut with Colombia as a late substitute in a 2–2 friendly tie with South Korea on 24 March 2023.",
+        "rejected": true,
+        "reason": "check: same quote as a kept fact"
+      }
+    ],
+    "drafted_by": "qwen3.6-35b-a3b on agent07",
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
+  },
+  "team": "Toronto FC",
+  "squad_number": 8
+}

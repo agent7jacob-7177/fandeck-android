@@ -1,0 +1,138 @@
+{
+  "id": "Q139906915",
+  "name": "Cristiano Oliveira",
+  "sport": "soccer",
+  "reviewed": false,
+  "description": "American soccer player",
+  "birth_date": "2008-03-30",
+  "countries": [
+    "United States"
+  ],
+  "positions": [
+    "midfielder"
+  ],
+  "intro": {
+    "text": "Cristiano Paulo Santos Oliveira is an American professional soccer player who plays as a midfielder for Major League Soccer club New England Revolution.",
+    "source_url": "https://en.wikipedia.org/wiki/Cristiano_Oliveira",
+    "licence": "CC BY-SA 4.0"
+  },
+  "teams": [
+    {
+      "team_id": "Q309095",
+      "team_name": "New England Revolution",
+      "kind": "club",
+      "start": "2025",
+      "loan": false,
+      "stats": {}
+    }
+  ],
+  "awards": [],
+  "facts": [
+    {
+      "text": "Oliveira signed his first professional contract with New England Revolution II in October 2024.",
+      "source_url": "https://en.wikipedia.org/wiki/Cristiano_Oliveira"
+    },
+    {
+      "text": "Oliveira was signed as a Homegrown Player by New England Revolution on January 14, 2026.",
+      "source_url": "https://en.wikipedia.org/wiki/Cristiano_Oliveira"
+    }
+  ],
+  "events": [
+    {
+      "date": "2025-05-07",
+      "kind": "debut",
+      "text": "Made first-team debut for New England Revolution in a U.S. Open Cup match.",
+      "source_url": "https://en.wikipedia.org/wiki/Cristiano_Oliveira"
+    },
+    {
+      "date": "2026-01-14",
+      "kind": "other",
+      "text": "Signed Homegrown Player contract with New England Revolution through 2029.",
+      "source_url": "https://en.wikipedia.org/wiki/Cristiano_Oliveira"
+    },
+    {
+      "date": "2026-05-23",
+      "kind": "debut",
+      "text": "Made Major League Soccer debut against Charlotte FC.",
+      "source_url": "https://en.wikipedia.org/wiki/Cristiano_Oliveira"
+    }
+  ],
+  "links": {
+    "wikipedia": "https://en.wikipedia.org/wiki/Cristiano_Oliveira"
+  },
+  "sources": [
+    "https://www.wikidata.org/wiki/Q139906915",
+    "https://en.wikipedia.org/wiki/Cristiano_Oliveira"
+  ],
+  "review": {
+    "status": "checked",
+    "flags": [
+      "no_photo",
+      "no_club_stats",
+      "fewer_than_3_facts",
+      "no_national_spell"
+    ],
+    "evidence": [
+      {
+        "type": "fact",
+        "text": "Cristiano Oliveira was born on March 30, 2008, in Cambridge, Massachusetts.",
+        "quote": "Cristiano Paulo Santos Oliveira (born March 30, 2008) is an American professional soccer player",
+        "rejected": true
+      },
+      {
+        "type": "fact",
+        "text": "Oliveira signed his first professional contract with New England Revolution II in October 2024.",
+        "quote": "Oliveira signed his first professional contract with New England Revolution II in October 2024"
+      },
+      {
+        "type": "fact",
+        "text": "He made his first-team debut for New England Revolution on May 7, 2025, scoring the winning goal.",
+        "quote": "Oliveira made his first-team debut on May 7, 2025... He scored the winning goal in the 88th minute",
+        "rejected": true
+      },
+      {
+        "type": "fact",
+        "text": "Oliveira was signed as a Homegrown Player by New England Revolution on January 14, 2026.",
+        "quote": "On January 14, 2026, New England signed Oliveira as the club's 16th Homegrown Player"
+      },
+      {
+        "type": "fact",
+        "text": "He made his Major League Soccer debut on May 23, 2026, as a substitute against Charlotte FC.",
+        "quote": "He made his Major League Soccer debut on May 23, 2026, appearing as a substitute against Charlotte FC.",
+        "rejected": true
+      },
+      {
+        "type": "event",
+        "text": "Signed first professional contract with New England Revolution II.",
+        "quote": "Oliveira signed his first professional contract with New England Revolution II in October 2024",
+        "rejected": true,
+        "reason": "check: same quote as a kept fact"
+      },
+      {
+        "type": "event",
+        "text": "Scored his first professional goal in a 2–1 victory over Columbus Crew 2.",
+        "quote": "On April 23, he scored his first professional goal in a 2–1 victory over Columbus Crew 2.",
+        "rejected": true
+      },
+      {
+        "type": "event",
+        "text": "Made first-team debut for New England Revolution in a U.S. Open Cup match.",
+        "quote": "Oliveira made his first-team debut on May 7, 2025, as a substitute in a Lamar Hunt U.S. Open Cup Round of 32 match"
+      },
+      {
+        "type": "event",
+        "text": "Signed Homegrown Player contract with New England Revolution through 2029.",
+        "quote": "On January 14, 2026, New England signed Oliveira as the club's 16th Homegrown Player on a contract through the 2029 season"
+      },
+      {
+        "type": "event",
+        "text": "Made Major League Soccer debut against Charlotte FC.",
+        "quote": "He made his Major League Soccer debut on May 23, 2026, appearing as a substitute against Charlotte FC."
+      }
+    ],
+    "drafted_by": "qwen3.6-35b-a3b on agenta7",
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
+  },
+  "team": "New England Revolution",
+  "squad_number": 35
+}

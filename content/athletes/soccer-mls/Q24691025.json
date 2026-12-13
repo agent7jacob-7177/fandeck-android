@@ -1,0 +1,140 @@
+{
+  "id": "Q24691025",
+  "name": "Ronaldo Vieira",
+  "sport": "soccer",
+  "reviewed": false,
+  "description": "English association football player",
+  "birth_date": "1998-07-19",
+  "birth_place": "Bissau",
+  "countries": [
+    "England"
+  ],
+  "positions": [
+    "midfielder"
+  ],
+  "height_cm": 178,
+  "intro": {
+    "text": "Ronaldo Augusto Vieira Nan is a Bissau-Guinean professional footballer who plays as a defensive midfielder for Major League Soccer club San Jose Earthquakes and the Guinea-Bissau national team.",
+    "source_url": "https://en.wikipedia.org/wiki/Ronaldo_Vieira_(footballer%2C_born_1998)",
+    "licence": "CC BY-SA 4.0"
+  },
+  "teams": [
+    {
+      "team_id": "Q575370",
+      "team_name": "San Jose Earthquakes",
+      "kind": "club",
+      "start": "2025",
+      "loan": false,
+      "stats": {}
+    },
+    {
+      "team_id": "Q1457",
+      "team_name": "U.C. Sampdoria",
+      "kind": "club",
+      "loan": false,
+      "stats": {}
+    }
+  ],
+  "awards": [],
+  "facts": [
+    {
+      "text": "Vieira signed a two-year professional deal with Leeds United on 5 May 2016.",
+      "source_url": "https://en.wikipedia.org/wiki/Ronaldo_Vieira_(footballer,_born_1998)"
+    },
+    {
+      "text": "Vieira signed with San Jose Earthquakes on 7 August 2025.",
+      "source_url": "https://en.wikipedia.org/wiki/Ronaldo_Vieira_(footballer,_born_1998)"
+    }
+  ],
+  "events": [
+    {
+      "date": "2016-08-07",
+      "kind": "debut",
+      "text": "Vieira made his first start for Leeds United against Queens Park Rangers.",
+      "source_url": "https://en.wikipedia.org/wiki/Ronaldo_Vieira_(footballer,_born_1998)"
+    }
+  ],
+  "links": {
+    "wikipedia": "https://en.wikipedia.org/wiki/Ronaldo_Vieira_(footballer,_born_1998)"
+  },
+  "sources": [
+    "https://www.wikidata.org/wiki/Q24691025",
+    "https://en.wikipedia.org/wiki/Ronaldo_Vieira_(footballer,_born_1998)"
+  ],
+  "review": {
+    "status": "checked",
+    "flags": [
+      "no_photo",
+      "no_club_stats",
+      "fewer_than_3_facts",
+      "no_national_spell"
+    ],
+    "evidence": [
+      {
+        "type": "fact",
+        "text": "Ronaldo Vieira was born on 19 July 1998.",
+        "quote": "born 19 July 1998",
+        "rejected": true,
+        "reason": "check: only repeats the birth date"
+      },
+      {
+        "type": "fact",
+        "text": "Vieira signed a two-year professional deal with Leeds United on 5 May 2016.",
+        "quote": "Vieira signed a two-year professional deal with Leeds on 5 May 2016."
+      },
+      {
+        "type": "fact",
+        "text": "Vieira joined Sampdoria on 1 August 2018 on a five-year contract.",
+        "quote": "On 1 August, the move was made official as he joined Sampdoria on a five-year contract",
+        "rejected": true,
+        "reason": "check: number(s) 2018 not in the quote"
+      },
+      {
+        "type": "fact",
+        "text": "Vieira signed with San Jose Earthquakes on 7 August 2025.",
+        "quote": "On 7 August 2025, Viera signed an 18-month deal with Major League Soccer side San Jose Earthquakes."
+      },
+      {
+        "type": "fact",
+        "text": "Vieira won the Young Player of the Year award at Leeds United for the 2016–17 season.",
+        "quote": "on 30 April 2017 Vieira was named the Young Player Of The Year at Leeds United's end of season awards.",
+        "rejected": true,
+        "reason": "check: number(s) 17, 2016 not in the quote"
+      },
+      {
+        "type": "event",
+        "text": "Vieira made his professional debut for Leeds United coming on as a substitute against Preston North End.",
+        "quote": "made his debut in the same game coming on as a substitute for Stuart Dallas in a 1–1 draw.",
+        "rejected": true
+      },
+      {
+        "type": "event",
+        "text": "Vieira made his first start for Leeds United against Queens Park Rangers.",
+        "quote": "On 7 August, on the opening day of the 2016–17 season Vieira made his first Leeds start against Queens Park Rangers in a 3–0 defeat"
+      },
+      {
+        "type": "event",
+        "text": "Vieira scored his first goal of the 2017–18 season in a 5–1 EFL Cup victory against Newport County.",
+        "quote": "He scored his first goal of the 2017–18 season on 22 August 2017, scoring a goal in Leeds' 5–1 EFL Cup victory against Newport County.",
+        "rejected": true
+      },
+      {
+        "type": "event",
+        "text": "Vieira received his first professional red card when sent off against Wolverhampton Wanderers.",
+        "quote": "On 22 November, Vieira received his first professional red card when he was sent off against Wolverhampton Wanderers.",
+        "rejected": true
+      },
+      {
+        "type": "event",
+        "text": "Vieira signed an 18-month deal with San Jose Earthquakes.",
+        "quote": "On 7 August 2025, Viera signed an 18-month deal with Major League Soccer side San Jose Earthquakes.",
+        "rejected": true,
+        "reason": "check: same quote as a kept fact"
+      }
+    ],
+    "drafted_by": "qwen3.6-35b-a3b on agent07",
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
+  },
+  "team": "San Jose Earthquakes",
+  "squad_number": 14
+}

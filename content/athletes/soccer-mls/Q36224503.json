@@ -1,0 +1,153 @@
+{
+  "id": "Q36224503",
+  "name": "Kai Wagner",
+  "sport": "soccer",
+  "reviewed": false,
+  "description": "German footballer",
+  "birth_date": "1997-02-15",
+  "birth_place": "Geislingen an der Steige",
+  "countries": [
+    "Germany"
+  ],
+  "positions": [
+    "defender"
+  ],
+  "height_cm": 183,
+  "intro": {
+    "text": "Kai Harley Wagner is a German professional footballer who plays as a left-back for the Philadelphia Union of Major League Soccer.",
+    "source_url": "https://en.wikipedia.org/wiki/Kai_Wagner",
+    "licence": "CC BY-SA 4.0"
+  },
+  "photo": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9c/Kai_Wagner_Philadelphia_Chicago_10.26.25-066_%28cropped%29.jpg/960px-Kai_Wagner_Philadelphia_Chicago_10.26.25-066_%28cropped%29.jpg",
+    "page_url": "https://commons.wikimedia.org/wiki/File:Kai_Wagner_Philadelphia_Chicago_10.26.25-066_(cropped).jpg",
+    "credit": "Bryan Berlin",
+    "licence": "CC BY-SA 4.0",
+    "licence_url": "https://creativecommons.org/licenses/by-sa/4.0"
+  },
+  "teams": [
+    {
+      "team_id": "Q689874",
+      "team_name": "Philadelphia Union",
+      "kind": "club",
+      "start": "2019",
+      "loan": false,
+      "stats": {}
+    },
+    {
+      "team_id": "Q32494",
+      "team_name": "Schalke 04",
+      "kind": "club",
+      "loan": false,
+      "stats": {}
+    }
+  ],
+  "awards": [],
+  "facts": [
+    {
+      "text": "Wagner signed his first professional contract with SSV Ulm ahead of the 2015–16 season.",
+      "source_url": "https://en.wikipedia.org/wiki/Kai_Wagner"
+    },
+    {
+      "text": "Wagner helped SSV Ulm earn the Oberliga Baden-Württemberg championship title and promotion.",
+      "source_url": "https://en.wikipedia.org/wiki/Kai_Wagner"
+    },
+    {
+      "text": "Wagner signed a contract with Birmingham City on 2 January 2026.",
+      "source_url": "https://en.wikipedia.org/wiki/Kai_Wagner"
+    }
+  ],
+  "events": [
+    {
+      "date": "2016",
+      "kind": "other",
+      "text": "Wagner transferred to Schalke 04 II.",
+      "source_url": "https://en.wikipedia.org/wiki/Kai_Wagner"
+    },
+    {
+      "date": "2017-06",
+      "kind": "other",
+      "text": "Wagner transferred to Würzburger Kickers.",
+      "source_url": "https://en.wikipedia.org/wiki/Kai_Wagner"
+    }
+  ],
+  "links": {
+    "wikipedia": "https://en.wikipedia.org/wiki/Kai_Wagner"
+  },
+  "sources": [
+    "https://www.wikidata.org/wiki/Q36224503",
+    "https://en.wikipedia.org/wiki/Kai_Wagner",
+    "https://commons.wikimedia.org/wiki/File:Kai_Wagner_Philadelphia_Chicago_10.26.25-066_(cropped).jpg"
+  ],
+  "review": {
+    "status": "checked",
+    "flags": [
+      "no_club_stats",
+      "no_national_spell"
+    ],
+    "evidence": [
+      {
+        "type": "fact",
+        "text": "Kai Wagner was born on 15 February 1997.",
+        "quote": "Kai Harley Wagner (born 15 February 1997)",
+        "rejected": true,
+        "reason": "check: only repeats the birth date"
+      },
+      {
+        "type": "fact",
+        "text": "Wagner signed his first professional contract with SSV Ulm ahead of the 2015–16 season.",
+        "quote": "Ahead of the 2015–16 season, Wagner signed his first professional contract at 18 years old with SSV Ulm"
+      },
+      {
+        "type": "fact",
+        "text": "Wagner helped SSV Ulm earn the Oberliga Baden-Württemberg championship title and promotion.",
+        "quote": "helping earn SSV Ulm the championship title and promotion to the fourth tier Regionalliga"
+      },
+      {
+        "type": "fact",
+        "text": "Wagner contributed to the Philadelphia Union winning the 2020 Supporters' Shield.",
+        "quote": "earning the team's first trophy, the 2020 Supporters' Shield",
+        "rejected": true
+      },
+      {
+        "type": "fact",
+        "text": "Wagner signed a contract with Birmingham City on 2 January 2026.",
+        "quote": "On 2 January 2026, Wagner signed a two-and-a-half-year contract with EFL Championship club Birmingham City"
+      },
+      {
+        "type": "event",
+        "text": "Wagner signed his first professional contract with SSV Ulm.",
+        "quote": "Ahead of the 2015–16 season, Wagner signed his first professional contract at 18 years old with SSV Ulm",
+        "rejected": true,
+        "reason": "check: same quote as a kept fact"
+      },
+      {
+        "type": "event",
+        "text": "Wagner transferred to Schalke 04 II.",
+        "quote": "In summer of 2016, Wagner secured a transfer to Schalke 04 II"
+      },
+      {
+        "type": "event",
+        "text": "Wagner transferred to Würzburger Kickers.",
+        "quote": "In June 2017, Wagner secured a transfer to Würzburger Kickers"
+      },
+      {
+        "type": "event",
+        "text": "Wagner signed with the Philadelphia Union.",
+        "quote": "In February 2019, Wagner signed with Major League Soccer club Philadelphia Union",
+        "rejected": true,
+        "reason": "check: transfer that repeats a team spell"
+      },
+      {
+        "type": "event",
+        "text": "Wagner scored his first goal for the Union in a 2–1 win over Inter Miami.",
+        "quote": "including his first goal for the Union in a 2–1 win over Inter Miami",
+        "rejected": true
+      }
+    ],
+    "drafted_by": "qwen3.6-35b-a3b on agent7",
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
+  },
+  "team": "Philadelphia Union",
+  "squad_number": 27
+}

@@ -1,0 +1,145 @@
+{
+  "id": "Q66809448",
+  "name": "Darius Johnson",
+  "sport": "soccer",
+  "reviewed": false,
+  "description": "Grenadian footballer",
+  "birth_date": "2000-03-15",
+  "birth_place": "Chelsea",
+  "countries": [
+    "Grenada"
+  ],
+  "positions": [
+    "forward"
+  ],
+  "height_cm": 182,
+  "intro": {
+    "text": "Darius Johnson is a professional footballer who plays as a forward for San Jose Earthquakes in Major League Soccer. Born in England, he plays for the Grenada national team.",
+    "source_url": "https://en.wikipedia.org/wiki/Darius_Johnson_(footballer)",
+    "licence": "CC BY-SA 4.0"
+  },
+  "teams": [
+    {
+      "team_id": "Q575370",
+      "team_name": "San Jose Earthquakes",
+      "kind": "club",
+      "start": "2026",
+      "loan": false,
+      "stats": {}
+    },
+    {
+      "team_id": "Q738060",
+      "team_name": "FC Volendam",
+      "kind": "club",
+      "loan": false,
+      "stats": {}
+    }
+  ],
+  "awards": [],
+  "facts": [
+    {
+      "text": "Johnson signed with Phoenix Rising FC on 22 August 2024.",
+      "source_url": "https://en.wikipedia.org/wiki/Darius_Johnson_(footballer)"
+    },
+    {
+      "text": "Johnson transferred to San Jose Earthquakes on 19 May 2026.",
+      "source_url": "https://en.wikipedia.org/wiki/Darius_Johnson_(footballer)"
+    }
+  ],
+  "events": [
+    {
+      "date": "2019-08-23",
+      "kind": "debut",
+      "text": "Darius Johnson made his professional debut for FC Volendam, coming off the bench in a 3-0 loss to De Graafschap.",
+      "source_url": "https://en.wikipedia.org/wiki/Darius_Johnson_(footballer)"
+    },
+    {
+      "date": "2022-10",
+      "kind": "other",
+      "text": "Johnson reappeared for FC Volendam's second team in the Tweede Divisie after his contract ended in summer 2022.",
+      "source_url": "https://en.wikipedia.org/wiki/Darius_Johnson_(footballer)"
+    }
+  ],
+  "links": {
+    "wikipedia": "https://en.wikipedia.org/wiki/Darius_Johnson_(footballer)"
+  },
+  "sources": [
+    "https://www.wikidata.org/wiki/Q66809448",
+    "https://en.wikipedia.org/wiki/Darius_Johnson_(footballer)"
+  ],
+  "review": {
+    "status": "checked",
+    "flags": [
+      "no_photo",
+      "no_club_stats",
+      "fewer_than_3_facts",
+      "no_national_spell"
+    ],
+    "evidence": [
+      {
+        "type": "fact",
+        "text": "Darius Johnson was born on 15 March 2000.",
+        "quote": "Darius Johnson (born 15 March 2000)",
+        "rejected": true,
+        "reason": "check: only repeats the birth date"
+      },
+      {
+        "type": "fact",
+        "text": "Johnson made his professional debut for FC Volendam on 23 August 2019.",
+        "quote": "He made his pro debut on 23 August 2019 during a 3–0 loss away to De Graafschap",
+        "rejected": true
+      },
+      {
+        "type": "fact",
+        "text": "Johnson scored his first FC Volendam league goal on 13 September 2019.",
+        "quote": "Johnson scored his first FC Volendam league goal on 13 September, netting in a home draw against FC Dordrecht.",
+        "rejected": true,
+        "reason": "check: number(s) 2019 not in the quote"
+      },
+      {
+        "type": "fact",
+        "text": "Johnson signed with Phoenix Rising FC on 22 August 2024.",
+        "quote": "Johnson signed with Phoenix Rising FC of the USL Championship on August 22, 2024."
+      },
+      {
+        "type": "fact",
+        "text": "Johnson transferred to San Jose Earthquakes on 19 May 2026.",
+        "quote": "On 19 May 2026, Phoenix Rising announced they had agreed to transfer Johnson to Major League Soccer side San Jose Earthquakes"
+      },
+      {
+        "type": "event",
+        "text": "Darius Johnson made his professional debut for FC Volendam, coming off the bench in a 3-0 loss to De Graafschap.",
+        "quote": "He made his pro debut on 23 August 2019 during a 3–0 loss away to De Graafschap, as he came off the bench to replace Nick Doodeman after seventy-nine minutes."
+      },
+      {
+        "type": "event",
+        "text": "Darius Johnson scored his first league goal for FC Volendam in a draw against FC Dordrecht.",
+        "quote": "Johnson scored his first FC Volendam league goal on 13 September, netting in a home draw against FC Dordrecht.",
+        "rejected": true
+      },
+      {
+        "type": "event",
+        "text": "Johnson reappeared for FC Volendam's second team in the Tweede Divisie after his contract ended in summer 2022.",
+        "quote": "His contract with Volendam ended in the summer of 2022 but he reappeared for the club's second team in October 2022 playing in the Tweede Divisie."
+      },
+      {
+        "type": "event",
+        "text": "Darius Johnson signed with Phoenix Rising FC in the USL Championship.",
+        "quote": "Johnson signed with Phoenix Rising FC of the USL Championship on August 22, 2024.",
+        "rejected": true,
+        "reason": "check: same quote as a kept fact"
+      },
+      {
+        "type": "event",
+        "text": "Phoenix Rising FC announced the transfer of Johnson to San Jose Earthquakes in Major League Soccer.",
+        "quote": "On 19 May 2026, Phoenix Rising announced they had agreed to transfer Johnson to Major League Soccer side San Jose Earthquakes with Johnson subsequently agreeing to a season long contract with the latter.",
+        "rejected": true,
+        "reason": "check: transfer that repeats a team spell"
+      }
+    ],
+    "drafted_by": "qwen3.6-35b-a3b on agent07",
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
+  },
+  "team": "San Jose Earthquakes",
+  "squad_number": 79
+}

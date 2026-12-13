@@ -1,0 +1,106 @@
+{
+  "id": "Q138511235",
+  "name": "Matthew Arana",
+  "sport": "soccer",
+  "reviewed": false,
+  "description": "Mexican-American soccer player",
+  "birth_date": "2010-08-28",
+  "birth_place": "Texas",
+  "countries": [
+    "Mexico"
+  ],
+  "positions": [
+    "midfielder"
+  ],
+  "intro": {
+    "text": "Matthew Arana Ibarra is a professional footballer who plays as a midfielder for Houston Dynamo. Born in the United States, he is a Mexico youth international.",
+    "source_url": "https://en.wikipedia.org/wiki/Matthew_Arana",
+    "licence": "CC BY-SA 4.0"
+  },
+  "teams": [
+    {
+      "team_id": "Q328313",
+      "team_name": "Houston Dynamo FC",
+      "kind": "club",
+      "start": "2026",
+      "loan": false,
+      "stats": {}
+    }
+  ],
+  "awards": [],
+  "facts": [
+    {
+      "text": "Arana is a native of Rosharon, Texas.",
+      "source_url": "https://en.wikipedia.org/wiki/Matthew_Arana"
+    },
+    {
+      "text": "He attended Crawford High School in the United States.",
+      "source_url": "https://en.wikipedia.org/wiki/Matthew_Arana"
+    }
+  ],
+  "events": [
+    {
+      "date": "2026-03-31",
+      "kind": "debut",
+      "text": "Arana made his debut for the Mexico national under-16 football team in a friendly against Portugal.",
+      "source_url": "https://en.wikipedia.org/wiki/Matthew_Arana"
+    }
+  ],
+  "links": {
+    "wikipedia": "https://en.wikipedia.org/wiki/Matthew_Arana"
+  },
+  "sources": [
+    "https://www.wikidata.org/wiki/Q138511235",
+    "https://en.wikipedia.org/wiki/Matthew_Arana"
+  ],
+  "review": {
+    "status": "checked",
+    "flags": [
+      "no_photo",
+      "no_club_stats",
+      "fewer_than_3_facts",
+      "no_national_spell"
+    ],
+    "evidence": [
+      {
+        "type": "fact",
+        "text": "Matthew Arana was born on 28 August 2010 in Texas, United States.",
+        "quote": "Arana was born on 28 August 2010 in Texas, United States",
+        "rejected": true,
+        "reason": "check: only repeats the birth date"
+      },
+      {
+        "type": "fact",
+        "text": "He plays as a midfielder for Houston Dynamo.",
+        "quote": "is a professional footballer who plays as a midfielder for Houston Dynamo.",
+        "rejected": true,
+        "reason": "check: present-tense club or role claim"
+      },
+      {
+        "type": "fact",
+        "text": "Arana is a native of Rosharon, Texas.",
+        "quote": "is a native of Rosharon, Texas, United States."
+      },
+      {
+        "type": "fact",
+        "text": "He attended Crawford High School in the United States.",
+        "quote": "Growing up, he attended Crawford High School in the United States."
+      },
+      {
+        "type": "event",
+        "text": "Arana was promoted to the Houston Dynamo senior team ahead of the 2026 season.",
+        "quote": "was promoted to the club's senior team ahead of the 2026 season.",
+        "rejected": true
+      },
+      {
+        "type": "event",
+        "text": "Arana made his debut for the Mexico national under-16 football team in a friendly against Portugal.",
+        "quote": "On 31 March 2026, he debuted for the Mexico national under-16 football team during a 0–1 away friendly loss to the Portugal national under-16 football team."
+      }
+    ],
+    "drafted_by": "qwen3.6-35b-a3b on agenta7",
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
+  },
+  "team": "Houston Dynamo FC",
+  "squad_number": 22
+}

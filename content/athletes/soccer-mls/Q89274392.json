@@ -1,0 +1,123 @@
+{
+  "id": "Q89274392",
+  "name": "Maximiliano Falcón",
+  "sport": "soccer",
+  "reviewed": false,
+  "description": "Uruguayan footballer",
+  "birth_date": "1997-05-01",
+  "countries": [
+    "Uruguay"
+  ],
+  "positions": [
+    "defender"
+  ],
+  "height_cm": 179,
+  "intro": {
+    "text": "Maximiliano Joel Falcón Picart is a Uruguayan professional footballer who plays as a defender for Major League Soccer club Inter Miami CF.",
+    "source_url": "https://en.wikipedia.org/wiki/Maximiliano_Falc%C3%B3n",
+    "licence": "CC BY-SA 4.0"
+  },
+  "photo": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e9/Maximiliano_Falc%C3%B3n_Everton_v_Colo-Colo_20230806_04.jpg/960px-Maximiliano_Falc%C3%B3n_Everton_v_Colo-Colo_20230806_04.jpg",
+    "page_url": "https://commons.wikimedia.org/wiki/File:Maximiliano_Falc%C3%B3n_Everton_v_Colo-Colo_20230806_04.jpg",
+    "credit": "Carlos yo",
+    "licence": "CC BY-SA 4.0",
+    "licence_url": "https://creativecommons.org/licenses/by-sa/4.0"
+  },
+  "teams": [
+    {
+      "team_id": "Q16844931",
+      "team_name": "Inter Miami CF",
+      "kind": "club",
+      "start": "2025",
+      "loan": false,
+      "stats": {}
+    }
+  ],
+  "awards": [],
+  "facts": [],
+  "events": [
+    {
+      "date": "2019-05-11",
+      "kind": "debut",
+      "text": "Falcón made his professional debut for Rentistas coming on as an early substitute in a 1–0 home victory over Cerrito.",
+      "source_url": "https://en.wikipedia.org/wiki/Maximiliano_Falc%C3%B3n"
+    },
+    {
+      "date": "2020",
+      "kind": "other",
+      "text": "Falcón signed for Chilean Primera División club Colo-Colo.",
+      "source_url": "https://en.wikipedia.org/wiki/Maximiliano_Falc%C3%B3n"
+    }
+  ],
+  "links": {
+    "wikipedia": "https://en.wikipedia.org/wiki/Maximiliano_Falc%C3%B3n"
+  },
+  "sources": [
+    "https://www.wikidata.org/wiki/Q89274392",
+    "https://en.wikipedia.org/wiki/Maximiliano_Falc%C3%B3n",
+    "https://commons.wikimedia.org/wiki/File:Maximiliano_Falc%C3%B3n_Everton_v_Colo-Colo_20230806_04.jpg"
+  ],
+  "review": {
+    "status": "checked",
+    "flags": [
+      "no_club_stats",
+      "fewer_than_3_facts",
+      "no_national_spell"
+    ],
+    "evidence": [
+      {
+        "type": "fact",
+        "text": "Maximiliano Falcón was born on 1 May 1997.",
+        "quote": "born 1 May 1997",
+        "rejected": true,
+        "reason": "check: only repeats the birth date"
+      },
+      {
+        "type": "fact",
+        "text": "Falcón won the Torneo Apertura with Rentistas in 2020.",
+        "quote": "Torneo Apertura: 2020",
+        "rejected": true
+      },
+      {
+        "type": "fact",
+        "text": "Falcón won the Copa Chile with Colo-Colo in 2021 and 2023.",
+        "quote": "Copa Chile: 2021, 2023",
+        "rejected": true
+      },
+      {
+        "type": "fact",
+        "text": "Falcón won the MLS Cup with Inter Miami in 2025.",
+        "quote": "MLS Cup: 2025",
+        "rejected": true
+      },
+      {
+        "type": "event",
+        "text": "Falcón made his professional debut for Rentistas coming on as an early substitute in a 1–0 home victory over Cerrito.",
+        "quote": "He made his professional debut for the club on 11 May 2019, coming on as an early substitute in a 1–0 home victory over Cerrito."
+      },
+      {
+        "type": "event",
+        "text": "Falcón signed for Chilean Primera División club Colo-Colo.",
+        "quote": "In 2020 he would sign for Chilean Primera División club Colo-Colo."
+      },
+      {
+        "type": "event",
+        "text": "Falcón signed a three-year contract for MLS club Inter Miami.",
+        "quote": "On 1 February 2025, Falcón would sign a three-year contract for MLS club Inter Miami.",
+        "rejected": true,
+        "reason": "check: transfer that repeats a team spell"
+      },
+      {
+        "type": "event",
+        "text": "Falcón made his debut for Inter Miami in the CONCACAF Champions Cup first round, second leg game against Sporting Kansas City, which resulted in a 3–1 win.",
+        "quote": "On 25 February, he would make his debut for the club in the CONCACAF Champions Cup first round, second leg game against Sporting Kansas City, which resulted in a 3–1 win.",
+        "rejected": true
+      }
+    ],
+    "drafted_by": "qwen3.6-35b-a3b on agenta7",
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
+  },
+  "team": "Inter Miami CF",
+  "squad_number": 37
+}

@@ -1,0 +1,93 @@
+{
+  "id": "Q135485036",
+  "name": "Aleksa Cvetković",
+  "sport": "soccer",
+  "reviewed": false,
+  "description": "Serbian footballer",
+  "birth_date": "2005-05-13",
+  "birth_place": "Leskovac",
+  "countries": [
+    "Serbia"
+  ],
+  "positions": [
+    "midfielder"
+  ],
+  "intro": {
+    "text": "Aleksa Cvetković is a Serbian professional footballer who plays as a midfielder for Vancouver Whitecaps.",
+    "source_url": "https://en.wikipedia.org/wiki/Aleksa_Cvetkovi%C4%87",
+    "licence": "CC BY-SA 4.0"
+  },
+  "teams": [
+    {
+      "team_id": "Q196107",
+      "team_name": "Vancouver Whitecaps FC",
+      "kind": "club",
+      "start": "2026",
+      "loan": false,
+      "stats": {}
+    }
+  ],
+  "awards": [],
+  "facts": [],
+  "events": [
+    {
+      "date": "2024-11-19",
+      "kind": "debut",
+      "text": "Cvetković made his debut for the Serbia national under-21 football team in a friendly against Turkey.",
+      "source_url": "https://en.wikipedia.org/wiki/Aleksa_Cvetkovi%C4%87"
+    }
+  ],
+  "links": {
+    "wikipedia": "https://en.wikipedia.org/wiki/Aleksa_Cvetkovi%C4%87"
+  },
+  "sources": [
+    "https://www.wikidata.org/wiki/Q135485036",
+    "https://en.wikipedia.org/wiki/Aleksa_Cvetkovi%C4%87"
+  ],
+  "review": {
+    "status": "checked",
+    "flags": [
+      "no_photo",
+      "no_club_stats",
+      "fewer_than_3_facts",
+      "no_national_spell"
+    ],
+    "evidence": [
+      {
+        "type": "fact",
+        "text": "Aleksa Cvetković was born on 13 May 2005 in Vinarce, Serbia.",
+        "quote": "Born in Serbia, he is a native of Vinarce, Serbia.",
+        "rejected": true
+      },
+      {
+        "type": "fact",
+        "text": "Cvetković played for OFK Beograd, making seventy-two league appearances and scoring seven goals.",
+        "quote": "he made seventy-two league appearances and scored seven goals and recorded nine assists",
+        "rejected": true
+      },
+      {
+        "type": "fact",
+        "text": "Cvetković is a Serbian professional footballer who plays as a midfielder.",
+        "quote": "is a Serbian professional footballer who plays as a midfielder",
+        "rejected": true,
+        "reason": "check: present-tense club or role claim"
+      },
+      {
+        "type": "event",
+        "text": "Cvetković made his debut for the Serbia national under-21 football team in a friendly against Turkey.",
+        "quote": "On 19 November 2024, he debuted for the Serbia national under-21 football team during a 2–1 away friendly win over the Turkey national under-21 football team."
+      },
+      {
+        "type": "event",
+        "text": "Cvetković signed for the Canadian side Vancouver Whitecaps during the summer of 2026.",
+        "quote": "During the summer of 2026, he signed for Canadian side Vancouver Whitecaps.",
+        "rejected": true,
+        "reason": "check: transfer that repeats a team spell"
+      }
+    ],
+    "drafted_by": "qwen3.6-35b-a3b on agent07",
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
+  },
+  "team": "Vancouver Whitecaps FC",
+  "squad_number": 23
+}

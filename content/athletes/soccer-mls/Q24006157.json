@@ -1,0 +1,136 @@
+{
+  "id": "Q24006157",
+  "name": "Joaquín Pereyra",
+  "sport": "soccer",
+  "reviewed": false,
+  "description": "Argentinian association football player",
+  "birth_date": "1998-12-01",
+  "birth_place": "Paraná",
+  "countries": [
+    "Argentina"
+  ],
+  "positions": [
+    "midfielder"
+  ],
+  "height_cm": 181,
+  "intro": {
+    "text": "Joaquín Nicolás Pereyra is an Argentine professional footballer who plays as a winger for Minnesota United.",
+    "source_url": "https://en.wikipedia.org/wiki/Joaqu%C3%ADn_Pereyra_(Argentine_footballer)",
+    "licence": "CC BY-SA 4.0"
+  },
+  "teams": [
+    {
+      "team_id": "Q19828435",
+      "team_name": "Minnesota United FC",
+      "kind": "club",
+      "start": "2024",
+      "loan": false,
+      "stats": {}
+    },
+    {
+      "team_id": "Q318307",
+      "team_name": "Club Atlético Rosario Central",
+      "kind": "club",
+      "loan": false,
+      "stats": {}
+    }
+  ],
+  "awards": [],
+  "facts": [
+    {
+      "text": "Pereyra is a youth product of Rosario Central.",
+      "source_url": "https://en.wikipedia.org/wiki/Joaqu%C3%ADn_Pereyra_(Argentine_footballer)"
+    },
+    {
+      "text": "Minnesota United signed Pereyra as a Designated Player on a three-and-a-half-year contract.",
+      "source_url": "https://en.wikipedia.org/wiki/Joaqu%C3%ADn_Pereyra_(Argentine_footballer)"
+    }
+  ],
+  "events": [
+    {
+      "date": "2016-02-28",
+      "kind": "debut",
+      "text": "Pereyra made his league debut for Rosario Central against CA Colón, replacing Walter Montoya after 80 minutes in a 3-0 away win.",
+      "source_url": "https://en.wikipedia.org/wiki/Joaqu%C3%ADn_Pereyra_(Argentine_footballer)"
+    },
+    {
+      "date": "2020-09-10",
+      "kind": "other",
+      "text": "Famalicão announced that Pereyra had joined them on loan until the end of the season.",
+      "source_url": "https://en.wikipedia.org/wiki/Joaqu%C3%ADn_Pereyra_(Argentine_footballer)"
+    },
+    {
+      "date": "2025-05-17",
+      "kind": "milestone",
+      "text": "Pereyra scored and assisted Julian Gressel in a 3-0 win against St. Louis City.",
+      "source_url": "https://en.wikipedia.org/wiki/Joaqu%C3%ADn_Pereyra_(Argentine_footballer)"
+    }
+  ],
+  "links": {
+    "wikipedia": "https://en.wikipedia.org/wiki/Joaqu%C3%ADn_Pereyra_(Argentine_footballer)"
+  },
+  "sources": [
+    "https://www.wikidata.org/wiki/Q24006157",
+    "https://en.wikipedia.org/wiki/Joaqu%C3%ADn_Pereyra_(Argentine_footballer)"
+  ],
+  "review": {
+    "status": "checked",
+    "flags": [
+      "no_photo",
+      "no_club_stats",
+      "fewer_than_3_facts",
+      "no_national_spell"
+    ],
+    "evidence": [
+      {
+        "type": "fact",
+        "text": "Joaquín Nicolás Pereyra was born on 1 December 1998.",
+        "quote": "Joaquín Nicolás Pereyra (born 1 December 1998)",
+        "rejected": true,
+        "reason": "check: only repeats the birth date"
+      },
+      {
+        "type": "fact",
+        "text": "Pereyra is an Argentine professional footballer who plays as a winger.",
+        "quote": "is an Argentine professional footballer who plays as a winger",
+        "rejected": true
+      },
+      {
+        "type": "fact",
+        "text": "Pereyra is a youth product of Rosario Central.",
+        "quote": "Pereyra is a youth exponent from Rosario Central."
+      },
+      {
+        "type": "fact",
+        "text": "Minnesota United signed Pereyra as a Designated Player on a three-and-a-half-year contract.",
+        "quote": "Minnesota United announced they had signed the Argentine midfielder as a Designated Player on a three-and-a-half-year contract."
+      },
+      {
+        "type": "event",
+        "text": "Pereyra made his league debut for Rosario Central against CA Colón, replacing Walter Montoya after 80 minutes in a 3-0 away win.",
+        "quote": "He made his league debut on 28 February 2016 against CA Colón in a 3--0 away win. He replaced Walter Montoya after 80 minutes."
+      },
+      {
+        "type": "event",
+        "text": "Famalicão announced that Pereyra had joined them on loan until the end of the season.",
+        "quote": "On 10 September 2020, the Portuguese top-tier club Famalicão announced that Pereyra had joined them on loan until the end of season."
+      },
+      {
+        "type": "event",
+        "text": "Minnesota United announced they had signed Pereyra.",
+        "quote": "On 15 August 2024, Minnesota United announced they had signed the Argentine midfielder as a Designated Player on a three-and-a-half-year contract.",
+        "rejected": true,
+        "reason": "check: transfer that repeats a team spell"
+      },
+      {
+        "type": "event",
+        "text": "Pereyra scored and assisted Julian Gressel in a 3-0 win against St. Louis City.",
+        "quote": "On 17 May 2025, he scored and assisted Julian Gressel in a 3–0 win against St. Louis City."
+      }
+    ],
+    "drafted_by": "qwen3.6-35b-a3b on agenta7",
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
+  },
+  "team": "Minnesota United FC",
+  "squad_number": 26
+}

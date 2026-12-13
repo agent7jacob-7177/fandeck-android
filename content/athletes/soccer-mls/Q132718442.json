@@ -1,0 +1,115 @@
+{
+  "id": "Q132718442",
+  "name": "Beau Leroux",
+  "sport": "soccer",
+  "reviewed": false,
+  "description": "American soccer player",
+  "birth_date": "2003-08-31",
+  "birth_place": "San Jose",
+  "countries": [
+    "United States"
+  ],
+  "positions": [
+    "midfielder"
+  ],
+  "height_cm": 183,
+  "intro": {
+    "text": "Beau Matthew Lovie Leroux is an American professional soccer player who plays as a midfielder for Major League Soccer club San Jose Earthquakes.",
+    "source_url": "https://en.wikipedia.org/wiki/Beau_Leroux",
+    "licence": "CC BY-SA 4.0"
+  },
+  "teams": [
+    {
+      "team_id": "Q575370",
+      "team_name": "San Jose Earthquakes",
+      "kind": "club",
+      "start": "2024",
+      "loan": false,
+      "stats": {}
+    }
+  ],
+  "awards": [],
+  "facts": [
+    {
+      "text": "Leroux was selected 42nd overall in the 2024 MLS SuperDraft by the San Jose Earthquakes.",
+      "source_url": "https://en.wikipedia.org/wiki/Beau_Leroux"
+    }
+  ],
+  "events": [
+    {
+      "date": "2021",
+      "kind": "milestone",
+      "text": "Leroux was named to the WAC All-Freshman Team.",
+      "source_url": "https://en.wikipedia.org/wiki/Beau_Leroux"
+    },
+    {
+      "date": "2022",
+      "kind": "milestone",
+      "text": "Leroux was named to the United Soccer Coaches All-Region Team and All-WAC First Team.",
+      "source_url": "https://en.wikipedia.org/wiki/Beau_Leroux"
+    }
+  ],
+  "links": {
+    "wikipedia": "https://en.wikipedia.org/wiki/Beau_Leroux"
+  },
+  "sources": [
+    "https://www.wikidata.org/wiki/Q132718442",
+    "https://en.wikipedia.org/wiki/Beau_Leroux"
+  ],
+  "review": {
+    "status": "checked",
+    "flags": [
+      "no_photo",
+      "no_club_stats",
+      "fewer_than_3_facts",
+      "no_national_spell"
+    ],
+    "evidence": [
+      {
+        "type": "fact",
+        "text": "Beau Leroux was born on August 31, 2003.",
+        "quote": "Beau Matthew Lovie Leroux (born August 31, 2003)",
+        "rejected": true,
+        "reason": "check: only repeats the birth date"
+      },
+      {
+        "type": "fact",
+        "text": "Leroux attended San Jose State University and made 43 appearances over three seasons, scoring seven goals.",
+        "quote": "he made 43 appearances over three seasons, scoring seven goals and tallying three assists.",
+        "rejected": true
+      },
+      {
+        "type": "fact",
+        "text": "Leroux was selected 42nd overall in the 2024 MLS SuperDraft by the San Jose Earthquakes.",
+        "quote": "On December 19, 2023, Leroux was selected 42nd overall in the 2024 MLS SuperDraft by San Jose Earthquakes."
+      },
+      {
+        "type": "event",
+        "text": "Leroux was named to the WAC All-Freshman Team.",
+        "quote": "He was named WAC All-Freshman Team in 2021"
+      },
+      {
+        "type": "event",
+        "text": "Leroux was named to the United Soccer Coaches All-Region Team and All-WAC First Team.",
+        "quote": "United Soccer Coaches All-Region Team and All-WAC First Team in 2022."
+      },
+      {
+        "type": "event",
+        "text": "Leroux was selected 42nd overall in the 2024 MLS SuperDraft by San Jose Earthquakes.",
+        "quote": "On December 19, 2023, Leroux was selected 42nd overall in the 2024 MLS SuperDraft by San Jose Earthquakes.",
+        "rejected": true,
+        "reason": "check: same quote as a kept fact"
+      },
+      {
+        "type": "event",
+        "text": "Leroux made his debut for the San Jose Earthquakes, starting in a 4–0 victory over Real Salt Lake.",
+        "quote": "He made his debut for the club the next day, starting in a 4–0 victory over Real Salt Lake",
+        "rejected": true
+      }
+    ],
+    "drafted_by": "qwen3.6-35b-a3b on agent07",
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
+  },
+  "team": "San Jose Earthquakes",
+  "squad_number": 34
+}

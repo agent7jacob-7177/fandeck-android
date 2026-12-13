@@ -1,0 +1,139 @@
+{
+  "id": "Q113625548",
+  "name": "Célio Pompeu",
+  "sport": "soccer",
+  "reviewed": false,
+  "description": "Brazilian footballer",
+  "birth_date": "1999-12-10",
+  "birth_place": "Fortaleza",
+  "countries": [
+    "Brazil"
+  ],
+  "positions": [
+    "midfielder"
+  ],
+  "height_cm": 178,
+  "intro": {
+    "text": "Célio Antônio Pompeu Pinheiro Martins is a Brazilian professional footballer who plays as a winger for St. Louis City in Major League Soccer.",
+    "source_url": "https://en.wikipedia.org/wiki/C%C3%A9lio_Pompeu",
+    "licence": "CC BY-SA 4.0"
+  },
+  "photo": {
+    "url": "https://upload.wikimedia.org/wikipedia/commons/a/a2/C%C3%A9lio_Pompeu%2C_St._Louis_City_2024_%28cropped%29.jpg",
+    "page_url": "https://commons.wikimedia.org/wiki/File:C%C3%A9lio_Pompeu,_St._Louis_City_2024_(cropped).jpg",
+    "credit": "St. Louis City SC",
+    "licence": "CC BY 3.0",
+    "licence_url": "https://creativecommons.org/licenses/by/3.0"
+  },
+  "teams": [
+    {
+      "team_id": "Q66642491",
+      "team_name": "St. Louis City SC",
+      "kind": "club",
+      "start": "2023",
+      "loan": false,
+      "stats": {}
+    }
+  ],
+  "awards": [],
+  "facts": [
+    {
+      "text": "In 2022, Pompeu recorded 49 successful dribbles, the most in the league that year.",
+      "source_url": "https://en.wikipedia.org/wiki/C%C3%A9lio_Pompeu"
+    },
+    {
+      "text": "Pompeu signed a contract extension with St. Louis City SC on April 26, 2024, covering the 2026 season.",
+      "source_url": "https://en.wikipedia.org/wiki/C%C3%A9lio_Pompeu"
+    }
+  ],
+  "events": [
+    {
+      "date": "2022",
+      "kind": "debut",
+      "text": "Pompeu began his professional career with MLS Next Pro team St. Louis City 2.",
+      "source_url": "https://en.wikipedia.org/wiki/C%C3%A9lio_Pompeu"
+    },
+    {
+      "date": "2024-06-15",
+      "kind": "injury",
+      "text": "Pompeu suffered an ankle dislocation and fibula fracture during a match against FC Dallas.",
+      "source_url": "https://en.wikipedia.org/wiki/C%C3%A9lio_Pompeu"
+    }
+  ],
+  "links": {
+    "wikipedia": "https://en.wikipedia.org/wiki/C%C3%A9lio_Pompeu"
+  },
+  "sources": [
+    "https://www.wikidata.org/wiki/Q113625548",
+    "https://en.wikipedia.org/wiki/C%C3%A9lio_Pompeu",
+    "https://commons.wikimedia.org/wiki/File:C%C3%A9lio_Pompeu,_St._Louis_City_2024_(cropped).jpg"
+  ],
+  "review": {
+    "status": "checked",
+    "flags": [
+      "no_club_stats",
+      "fewer_than_3_facts",
+      "record_claim",
+      "no_national_spell"
+    ],
+    "evidence": [
+      {
+        "type": "fact",
+        "text": "Célio Pompeu was born on 10 December 1999.",
+        "quote": "Célio Antônio Pompeu Pinheiro Martins (born 10 December 1999)",
+        "rejected": true,
+        "reason": "check: only repeats the birth date"
+      },
+      {
+        "type": "fact",
+        "text": "In 2022, Pompeu recorded 49 successful dribbles, the most in the league that year.",
+        "quote": "In 2022, Pompeu had the most successful dribbles in the league with 49."
+      },
+      {
+        "type": "fact",
+        "text": "Pompeu signed a contract extension with St. Louis City SC on April 26, 2024, covering the 2026 season.",
+        "quote": "On April 26, 2024, Pompeu signed a new contract with the club through the 2026 season"
+      },
+      {
+        "type": "fact",
+        "text": "Pompeu suffered an ankle dislocation and fibula fracture during a match against FC Dallas.",
+        "quote": "suffering an ankle dislocation and fibula fracture during a match against FC Dallas on June 15, 2024",
+        "rejected": true
+      },
+      {
+        "type": "event",
+        "text": "Pompeu began his professional career with MLS Next Pro team St. Louis City 2.",
+        "quote": "Pompeu began his professional career with MLS Next Pro team St. Louis City 2 in 2022"
+      },
+      {
+        "type": "event",
+        "text": "Pompeu achieved the most successful dribbles in the league with 49.",
+        "quote": "In 2022, Pompeu had the most successful dribbles in the league with 49.",
+        "rejected": true,
+        "reason": "check: same quote as a kept fact"
+      },
+      {
+        "type": "event",
+        "text": "Pompeu joined St. Louis City SC after his MLS option was exercised.",
+        "quote": "On November 18, 2022, Pompeu joined St. Louis City SC after having his MLS option exercised for the 2023 season.",
+        "rejected": true
+      },
+      {
+        "type": "event",
+        "text": "Pompeu signed a new contract with St. Louis City SC through the 2026 season.",
+        "quote": "On April 26, 2024, Pompeu signed a new contract with the club through the 2026 season",
+        "rejected": true,
+        "reason": "check: same quote as a kept fact"
+      },
+      {
+        "type": "event",
+        "text": "Pompeu suffered an ankle dislocation and fibula fracture during a match against FC Dallas.",
+        "quote": "suffering an ankle dislocation and fibula fracture during a match against FC Dallas on June 15, 2024."
+      }
+    ],
+    "drafted_by": "qwen3.6-35b-a3b on agent07",
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
+  },
+  "team": "St. Louis City SC",
+  "squad_number": 12
+}

@@ -1,0 +1,127 @@
+{
+  "id": "Q98030368",
+  "name": "Darren Yapi",
+  "sport": "soccer",
+  "reviewed": false,
+  "description": "American soccer player",
+  "birth_date": "2004-11-19",
+  "birth_place": "Denver",
+  "countries": [
+    "United States"
+  ],
+  "positions": [
+    "midfielder"
+  ],
+  "height_cm": 185,
+  "intro": {
+    "text": "Darren Kissy Yapi is an American professional soccer player who plays as a forward for Major League Soccer club Colorado Rapids.",
+    "source_url": "https://en.wikipedia.org/wiki/Darren_Yapi",
+    "licence": "CC BY-SA 4.0"
+  },
+  "photo": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8a/Darren_Yapi_NYCFC_v_Colorado_Mar_14_2026-42_%28cropped%29.jpg/960px-Darren_Yapi_NYCFC_v_Colorado_Mar_14_2026-42_%28cropped%29.jpg",
+    "page_url": "https://commons.wikimedia.org/wiki/File:Darren_Yapi_NYCFC_v_Colorado_Mar_14_2026-42_(cropped).jpg",
+    "credit": "Bryan Berlin",
+    "licence": "CC BY-SA 4.0",
+    "licence_url": "https://creativecommons.org/licenses/by-sa/4.0"
+  },
+  "teams": [
+    {
+      "team_id": "Q642408",
+      "team_name": "Colorado Rapids",
+      "kind": "club",
+      "start": "2021",
+      "loan": false,
+      "stats": {}
+    }
+  ],
+  "awards": [],
+  "facts": [
+    {
+      "text": "Yapi joined the Colorado Rapids academy in 2016.",
+      "source_url": "https://en.wikipedia.org/wiki/Darren_Yapi"
+    },
+    {
+      "text": "Yapi signed with Colorado as a homegrown player on March 3, 2021.",
+      "source_url": "https://en.wikipedia.org/wiki/Darren_Yapi"
+    }
+  ],
+  "events": [
+    {
+      "date": "2020-07-31",
+      "kind": "other",
+      "text": "Yapi moved to USL Championship side Colorado Springs Switchbacks on loan from the Rapids academy.",
+      "source_url": "https://en.wikipedia.org/wiki/Darren_Yapi"
+    },
+    {
+      "date": "2020-02",
+      "kind": "other",
+      "text": "Yapi represented the United States national under-17 team at the UEFA Development Tournament.",
+      "source_url": "https://en.wikipedia.org/wiki/Darren_Yapi"
+    }
+  ],
+  "links": {
+    "wikipedia": "https://en.wikipedia.org/wiki/Darren_Yapi"
+  },
+  "sources": [
+    "https://www.wikidata.org/wiki/Q98030368",
+    "https://en.wikipedia.org/wiki/Darren_Yapi",
+    "https://commons.wikimedia.org/wiki/File:Darren_Yapi_NYCFC_v_Colorado_Mar_14_2026-42_(cropped).jpg"
+  ],
+  "review": {
+    "status": "checked",
+    "flags": [
+      "no_club_stats",
+      "fewer_than_3_facts",
+      "position_differs_from_list",
+      "no_national_spell"
+    ],
+    "evidence": [
+      {
+        "type": "fact",
+        "text": "Darren Yapi was born on November 19, 2004.",
+        "quote": "Darren Kissy Yapi (born November 19, 2004)",
+        "rejected": true,
+        "reason": "check: only repeats the birth date"
+      },
+      {
+        "type": "fact",
+        "text": "Yapi joined the Colorado Rapids academy in 2016.",
+        "quote": "Yapi joined the Colorado Rapids academy in 2016."
+      },
+      {
+        "type": "fact",
+        "text": "Yapi signed with Colorado as a homegrown player on March 3, 2021.",
+        "quote": "On March 3, 2021, Yapi signed with Colorado as a homegrown player."
+      },
+      {
+        "type": "event",
+        "text": "Yapi joined the Colorado Rapids academy.",
+        "quote": "Yapi joined the Colorado Rapids academy in 2016.",
+        "rejected": true,
+        "reason": "check: same quote as a kept fact"
+      },
+      {
+        "type": "event",
+        "text": "Yapi moved to USL Championship side Colorado Springs Switchbacks on loan from the Rapids academy.",
+        "quote": "On July 31, 2020, Yapi moved to USL Championship side Colorado Springs Switchbacks on loan from the Rapids academy."
+      },
+      {
+        "type": "event",
+        "text": "Yapi signed with Colorado as a homegrown player.",
+        "quote": "On March 3, 2021, Yapi signed with Colorado as a homegrown player.",
+        "rejected": true,
+        "reason": "check: same quote as a kept fact"
+      },
+      {
+        "type": "event",
+        "text": "Yapi represented the United States national under-17 team at the UEFA Development Tournament.",
+        "quote": "In February 2020, Yapi represented the United States national under-17 team at the UEFA Development Tournament."
+      }
+    ],
+    "drafted_by": "qwen3.6-35b-a3b on agenta7",
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
+  },
+  "team": "Colorado Rapids",
+  "squad_number": 77
+}

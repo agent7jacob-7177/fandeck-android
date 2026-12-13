@@ -1,0 +1,144 @@
+{
+  "id": "Q108610355",
+  "name": "Joshua Wynder",
+  "sport": "soccer",
+  "reviewed": false,
+  "description": "American soccer player",
+  "birth_date": "2005-05-02",
+  "birth_place": "Louisville",
+  "countries": [
+    "United States"
+  ],
+  "positions": [
+    "defender"
+  ],
+  "height_cm": 183,
+  "intro": {
+    "text": "Joshua Liam Wynder is an American professional soccer player who plays as a center-back for Major League Soccer club New England Revolution, on loan from Primeira Liga club Benfica.",
+    "source_url": "https://en.wikipedia.org/wiki/Joshua_Wynder",
+    "licence": "CC BY-SA 4.0"
+  },
+  "photo": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/64/Joshua_Wynder_New_England_v_Orlando_19_September_2026-014.jpg/960px-Joshua_Wynder_New_England_v_Orlando_19_September_2026-014.jpg",
+    "page_url": "https://commons.wikimedia.org/wiki/File:Joshua_Wynder_New_England_v_Orlando_19_September_2026-014.jpg",
+    "credit": "Bryan Berlin",
+    "licence": "CC BY-SA 4.0",
+    "licence_url": "https://creativecommons.org/licenses/by-sa/4.0"
+  },
+  "teams": [
+    {
+      "team_id": "Q17182219",
+      "team_name": "Louisville City FC",
+      "kind": "club",
+      "start": "2021",
+      "end": "2023",
+      "loan": false,
+      "stats": {
+        "appearances": 38,
+        "goals": 2
+      }
+    },
+    {
+      "team_id": "Q91906315",
+      "team_name": "United States men's national under-19 soccer team",
+      "kind": "youth",
+      "start": "2022",
+      "end": "2022",
+      "loan": false,
+      "stats": {
+        "appearances": 5,
+        "goals": 0
+      }
+    },
+    {
+      "team_id": "Q309095",
+      "team_name": "New England Revolution",
+      "kind": "club",
+      "start": "2026",
+      "loan": false,
+      "stats": {}
+    }
+  ],
+  "awards": [],
+  "facts": [],
+  "events": [
+    {
+      "date": "2023-06-08",
+      "kind": "other",
+      "text": "Wynder joined Portuguese club Benfica for a fee of $1.2 million and add-ons.",
+      "source_url": "https://en.wikipedia.org/wiki/Joshua_Wynder"
+    }
+  ],
+  "links": {
+    "wikipedia": "https://en.wikipedia.org/wiki/Joshua_Wynder"
+  },
+  "sources": [
+    "https://www.wikidata.org/wiki/Q108610355",
+    "https://en.wikipedia.org/wiki/Joshua_Wynder",
+    "https://commons.wikimedia.org/wiki/File:Joshua_Wynder_New_England_v_Orlando_19_September_2026-014.jpg"
+  ],
+  "review": {
+    "status": "checked",
+    "flags": [
+      "fewer_than_3_facts",
+      "no_national_spell"
+    ],
+    "evidence": [
+      {
+        "type": "fact",
+        "text": "Joshua Wynder was born on May 2, 2005.",
+        "quote": "Joshua Liam Wynder (born May 2, 2005)",
+        "rejected": true,
+        "reason": "check: only repeats the birth date"
+      },
+      {
+        "type": "fact",
+        "text": "Wynder's transfer to Benfica in 2023 was the largest transfer fee to date for a USL player.",
+        "quote": "the largest transfer fee to date for a USL player",
+        "rejected": true
+      },
+      {
+        "type": "fact",
+        "text": "Wynder's brother, Elijah, plays for LA Galaxy.",
+        "quote": "Joshua's brother, Elijah, plays for LA Galaxy.",
+        "rejected": true,
+        "reason": "check: present-tense club or role claim"
+      },
+      {
+        "type": "event",
+        "text": "Wynder signed a USL Academy contract with Louisville City.",
+        "quote": "Wynder signed a USL Academy contract with USL Championship side Louisville City in February 2021.",
+        "rejected": true,
+        "reason": "check: transfer that repeats a team spell"
+      },
+      {
+        "type": "event",
+        "text": "Wynder signed a professional deal with Louisville City.",
+        "quote": "On June 3, 2021, Wynder signed a professional deal with the club.",
+        "rejected": true,
+        "reason": "check: transfer that repeats a team spell"
+      },
+      {
+        "type": "event",
+        "text": "Wynder joined Portuguese club Benfica for a fee of $1.2 million and add-ons.",
+        "quote": "On June 8, 2023, Wynder joined Portuguese club Benfica for a fee of $1.2 million and add-ons"
+      },
+      {
+        "type": "event",
+        "text": "Wynder made his New England Revolution debut as a substitute in a win over Chicago Fire FC.",
+        "quote": "He made his Revolution debut on September 13, coming on as a 69th-minute substitute for Jackson Yueill in a 2–1 win over Chicago Fire FC.",
+        "rejected": true
+      },
+      {
+        "type": "event",
+        "text": "Wynder scored his first goal for the Revolution in a victory over FC Cincinnati.",
+        "quote": "He scored his first goal for the Revolution on October 14 in a 3–2 victory over FC Cincinnati.",
+        "rejected": true
+      }
+    ],
+    "drafted_by": "qwen3.6-35b-a3b on agenta7",
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
+  },
+  "team": "New England Revolution",
+  "squad_number": 66
+}

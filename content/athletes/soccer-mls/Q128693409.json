@@ -1,0 +1,100 @@
+{
+  "id": "Q128693409",
+  "name": "Isaiah Jones",
+  "sport": "soccer",
+  "reviewed": false,
+  "description": "Sierra Leonean footballer",
+  "birth_date": "2006-04-08",
+  "birth_place": "Freetown",
+  "countries": [
+    "Sierra Leone"
+  ],
+  "positions": [
+    "midfielder"
+  ],
+  "intro": {
+    "text": "Isaiah Jones is a Sierra Leonean professional footballer who plays as a midfielder for Major League Soccer club Nashville SC.",
+    "source_url": "https://en.wikipedia.org/wiki/Isaiah_Jones_(footballer%2C_born_2006)",
+    "licence": "CC BY-SA 4.0"
+  },
+  "teams": [
+    {
+      "team_id": "Q47518754",
+      "team_name": "Nashville SC",
+      "kind": "club",
+      "start": "2024",
+      "end": "2024",
+      "loan": false,
+      "stats": {}
+    }
+  ],
+  "awards": [],
+  "facts": [
+    {
+      "text": "Jones grew up in Thompson's Station, Tennessee.",
+      "source_url": "https://en.wikipedia.org/wiki/Isaiah_Jones_(footballer,_born_2006)"
+    },
+    {
+      "text": "He has ten siblings, including New York City FC forward Malachi Jones.",
+      "source_url": "https://en.wikipedia.org/wiki/Isaiah_Jones_(footballer,_born_2006)"
+    }
+  ],
+  "events": [
+    {
+      "date": "2023",
+      "kind": "other",
+      "text": "Jones was sent on loan to American side Huntsville City FC.",
+      "source_url": "https://en.wikipedia.org/wiki/Isaiah_Jones_(footballer,_born_2006)"
+    }
+  ],
+  "links": {
+    "wikipedia": "https://en.wikipedia.org/wiki/Isaiah_Jones_(footballer,_born_2006)"
+  },
+  "sources": [
+    "https://www.wikidata.org/wiki/Q128693409",
+    "https://en.wikipedia.org/wiki/Isaiah_Jones_(footballer,_born_2006)"
+  ],
+  "review": {
+    "status": "checked",
+    "flags": [
+      "no_photo",
+      "no_club_stats",
+      "fewer_than_3_facts",
+      "no_national_spell"
+    ],
+    "evidence": [
+      {
+        "type": "fact",
+        "text": "Isaiah Jones was born on 8 April 2006.",
+        "quote": "Isaiah Jones (born 8 April 2006)",
+        "rejected": true,
+        "reason": "check: only repeats the birth date"
+      },
+      {
+        "type": "fact",
+        "text": "He is a Sierra Leonean professional footballer who plays as a midfielder.",
+        "quote": "is a Sierra Leonean professional footballer who plays as a midfielder",
+        "rejected": true
+      },
+      {
+        "type": "fact",
+        "text": "Jones grew up in Thompson's Station, Tennessee.",
+        "quote": "He grew up in Thompson's Station, Tennessee."
+      },
+      {
+        "type": "fact",
+        "text": "He has ten siblings, including New York City FC forward Malachi Jones.",
+        "quote": "He has ten siblings, including New York City FC forward Malachi Jones."
+      },
+      {
+        "type": "event",
+        "text": "Jones was sent on loan to American side Huntsville City FC.",
+        "quote": "In 2023, he was sent on loan to American side Huntsville City FC."
+      }
+    ],
+    "drafted_by": "qwen3.6-35b-a3b on agenta7",
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
+  },
+  "team": "Nashville SC",
+  "squad_number": 47
+}

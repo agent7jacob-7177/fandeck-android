@@ -1,0 +1,139 @@
+{
+  "id": "Q119860562",
+  "name": "Gerardo Valenzuela",
+  "sport": "soccer",
+  "reviewed": false,
+  "description": "American soccer player",
+  "birth_date": "2004-09-28",
+  "birth_place": "Boca Raton",
+  "countries": [
+    "United States"
+  ],
+  "positions": [
+    "midfielder"
+  ],
+  "height_cm": 183,
+  "intro": {
+    "text": "Gerardo Valenzuela is an American professional soccer player who plays as a midfielder for Major League Soccer club FC Cincinnati.",
+    "source_url": "https://en.wikipedia.org/wiki/Gerardo_Valenzuela",
+    "licence": "CC BY-SA 4.0"
+  },
+  "photo": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/ca/Gerardo_Valenzuela_NYCFC_v_Cincinnati_22_Apr_26-166_%28cropped%29.jpg/960px-Gerardo_Valenzuela_NYCFC_v_Cincinnati_22_Apr_26-166_%28cropped%29.jpg",
+    "page_url": "https://commons.wikimedia.org/wiki/File:Gerardo_Valenzuela_NYCFC_v_Cincinnati_22_Apr_26-166_(cropped).jpg",
+    "credit": "Bryan Berlin",
+    "licence": "CC BY-SA 4.0",
+    "licence_url": "https://creativecommons.org/licenses/by-sa/4.0"
+  },
+  "teams": [
+    {
+      "team_id": "Q20855983",
+      "team_name": "FC Cincinnati",
+      "kind": "club",
+      "start": "2023",
+      "loan": false,
+      "stats": {}
+    }
+  ],
+  "awards": [],
+  "facts": [
+    {
+      "text": "Valenzuela joined the FC Cincinnati academy from Inter Miami in August 2020.",
+      "source_url": "https://en.wikipedia.org/wiki/Gerardo_Valenzuela"
+    },
+    {
+      "text": "He signed a three-year homegrown player contract with FC Cincinnati on May 25, 2023.",
+      "source_url": "https://en.wikipedia.org/wiki/Gerardo_Valenzuela"
+    }
+  ],
+  "events": [
+    {
+      "date": "2022",
+      "kind": "other",
+      "text": "He appeared for the club's MLS Next Pro side.",
+      "source_url": "https://en.wikipedia.org/wiki/Gerardo_Valenzuela"
+    },
+    {
+      "date": "2024-07-06",
+      "kind": "milestone",
+      "text": "He scored his first goal for the first team against Inter Miami.",
+      "source_url": "https://en.wikipedia.org/wiki/Gerardo_Valenzuela"
+    }
+  ],
+  "links": {
+    "wikipedia": "https://en.wikipedia.org/wiki/Gerardo_Valenzuela"
+  },
+  "sources": [
+    "https://www.wikidata.org/wiki/Q119860562",
+    "https://en.wikipedia.org/wiki/Gerardo_Valenzuela",
+    "https://commons.wikimedia.org/wiki/File:Gerardo_Valenzuela_NYCFC_v_Cincinnati_22_Apr_26-166_(cropped).jpg"
+  ],
+  "review": {
+    "status": "checked",
+    "flags": [
+      "no_club_stats",
+      "fewer_than_3_facts",
+      "no_national_spell"
+    ],
+    "evidence": [
+      {
+        "type": "fact",
+        "text": "Gerardo Valenzuela was born on September 28, 2004.",
+        "quote": "Gerardo Valenzuela (born September 28, 2004)",
+        "rejected": true,
+        "reason": "check: only repeats the birth date"
+      },
+      {
+        "type": "fact",
+        "text": "He plays as a midfielder for FC Cincinnati.",
+        "quote": "plays as a midfielder for Major League Soccer club FC Cincinnati",
+        "rejected": true,
+        "reason": "check: present-tense club or role claim"
+      },
+      {
+        "type": "fact",
+        "text": "Valenzuela joined the FC Cincinnati academy from Inter Miami in August 2020.",
+        "quote": "Valenzuela joined the FC Cincinnati academy from Inter Miami in August 2020"
+      },
+      {
+        "type": "fact",
+        "text": "He signed a three-year homegrown player contract with FC Cincinnati on May 25, 2023.",
+        "quote": "signing a three-year homegrown player contract with FC Cincinnati on May 25, 2023"
+      },
+      {
+        "type": "fact",
+        "text": "Valenzuela won the Supporters' Shield with FC Cincinnati in 2023.",
+        "quote": "Supporters' Shield: 2023",
+        "rejected": true
+      },
+      {
+        "type": "event",
+        "text": "Valenzuela joined the FC Cincinnati academy from Inter Miami.",
+        "quote": "Valenzuela joined the FC Cincinnati academy from Inter Miami in August 2020",
+        "rejected": true,
+        "reason": "check: same quote as a kept fact"
+      },
+      {
+        "type": "event",
+        "text": "He appeared for the club's MLS Next Pro side.",
+        "quote": "He appeared for the club's MLS Next Pro side in 2022"
+      },
+      {
+        "type": "event",
+        "text": "Valenzuela signed a three-year homegrown player contract with FC Cincinnati.",
+        "quote": "signing a three-year homegrown player contract with FC Cincinnati on May 25, 2023",
+        "rejected": true,
+        "reason": "check: same quote as a kept fact"
+      },
+      {
+        "type": "event",
+        "text": "He scored his first goal for the first team against Inter Miami.",
+        "quote": "He scored his first goal for the first team on July 6, 2024, netting against his former academy side Inter Miami"
+      }
+    ],
+    "drafted_by": "qwen3.6-35b-a3b on agenta7",
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
+  },
+  "team": "FC Cincinnati",
+  "squad_number": 22
+}

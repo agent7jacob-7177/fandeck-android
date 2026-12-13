@@ -1,0 +1,134 @@
+{
+  "id": "Q117039259",
+  "name": "Nikola Petković",
+  "sport": "soccer",
+  "reviewed": false,
+  "description": "Serbian footballer (born 2003)",
+  "birth_date": "2003-02-23",
+  "birth_place": "Zrenjanin",
+  "countries": [
+    "Serbia"
+  ],
+  "positions": [
+    "midfielder"
+  ],
+  "height_cm": 181,
+  "intro": {
+    "text": "Nikola Petković is a Serbian footballer who plays as a defensive midfielder for Major League Soccer side Seattle Sounders FC, on loan from Charlotte FC.",
+    "source_url": "https://en.wikipedia.org/wiki/Nikola_Petkovi%C4%87_(footballer%2C_born_2003)",
+    "licence": "CC BY-SA 4.0"
+  },
+  "photo": {
+    "url": "https://upload.wikimedia.org/wikipedia/commons/f/ff/Nikola_Petkovi%C4%87_%282025%29.jpg",
+    "page_url": "https://commons.wikimedia.org/wiki/File:Nikola_Petkovi%C4%87_(2025).jpg",
+    "credit": "Hameltion",
+    "licence": "CC BY-SA 4.0",
+    "licence_url": "https://creativecommons.org/licenses/by-sa/4.0"
+  },
+  "teams": [
+    {
+      "team_id": "Q78944434",
+      "team_name": "Charlotte FC",
+      "kind": "club",
+      "start": "2024",
+      "end": "2025",
+      "loan": false,
+      "stats": {}
+    },
+    {
+      "team_id": "Q632511",
+      "team_name": "Seattle Sounders FC",
+      "kind": "club",
+      "start": "2026",
+      "loan": false,
+      "stats": {}
+    }
+  ],
+  "awards": [],
+  "facts": [
+    {
+      "text": "He began playing football at the age of 4.",
+      "source_url": "https://en.wikipedia.org/wiki/Nikola_Petkovi%C4%87_(footballer,_born_2003)"
+    },
+    {
+      "text": "Petković captained the Serbia national under-19 football team.",
+      "source_url": "https://en.wikipedia.org/wiki/Nikola_Petkovi%C4%87_(footballer,_born_2003)"
+    }
+  ],
+  "events": [
+    {
+      "date": "2023-01-25",
+      "kind": "debut",
+      "text": "Petković made his debut for the Serbia national football team in a friendly match against the USA.",
+      "source_url": "https://en.wikipedia.org/wiki/Nikola_Petkovi%C4%87_(footballer,_born_2003)"
+    },
+    {
+      "date": "2023-02-16",
+      "kind": "other",
+      "text": "He joined Crown Legacy FC, the reserve team for Charlotte FC.",
+      "source_url": "https://en.wikipedia.org/wiki/Nikola_Petkovi%C4%87_(footballer,_born_2003)"
+    }
+  ],
+  "links": {
+    "wikipedia": "https://en.wikipedia.org/wiki/Nikola_Petkovi%C4%87_(footballer,_born_2003)"
+  },
+  "sources": [
+    "https://www.wikidata.org/wiki/Q117039259",
+    "https://en.wikipedia.org/wiki/Nikola_Petkovi%C4%87_(footballer,_born_2003)",
+    "https://commons.wikimedia.org/wiki/File:Nikola_Petkovi%C4%87_(2025).jpg"
+  ],
+  "review": {
+    "status": "checked",
+    "flags": [
+      "no_club_stats",
+      "fewer_than_3_facts",
+      "no_national_spell"
+    ],
+    "evidence": [
+      {
+        "type": "fact",
+        "text": "Nikola Petković was born on 23 February 2003.",
+        "quote": "born 23 February 2003",
+        "rejected": true
+      },
+      {
+        "type": "fact",
+        "text": "Petković plays as a defensive midfielder.",
+        "quote": "plays as a defensive midfielder",
+        "rejected": true,
+        "reason": "check: present-tense club or role claim"
+      },
+      {
+        "type": "fact",
+        "text": "He began playing football at the age of 4.",
+        "quote": "At the age of 4, Petkovic began playing football"
+      },
+      {
+        "type": "fact",
+        "text": "Petković captained the Serbia national under-19 football team.",
+        "quote": "He has captained the Serbia national under-19 football team."
+      },
+      {
+        "type": "event",
+        "text": "Petković made his debut for the Serbia national football team in a friendly match against the USA.",
+        "quote": "Petković made his debut for Serbia national football team on 25 January 2023 in a friendly match against USA."
+      },
+      {
+        "type": "event",
+        "text": "He joined Crown Legacy FC, the reserve team for Charlotte FC.",
+        "quote": "On 16 February 2023, he joined Crown Legacy FC, the reserve team for Major League Soccer side Charlotte FC"
+      },
+      {
+        "type": "event",
+        "text": "He was loaned to Seattle Sounders FC for one year in exchange for a 2027 MLS SuperDraft pick.",
+        "quote": "On 8 January 2026, he was loaned to Seattle Sounders FC for one a one-year term in exchange for a 2027 MLS SuperDraft pick.",
+        "rejected": true,
+        "reason": "check: transfer that repeats a team spell"
+      }
+    ],
+    "drafted_by": "qwen3.6-35b-a3b on agent07",
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
+  },
+  "team": "Seattle Sounders FC",
+  "squad_number": 44
+}

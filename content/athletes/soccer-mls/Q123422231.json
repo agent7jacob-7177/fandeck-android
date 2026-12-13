@@ -1,0 +1,132 @@
+{
+  "id": "Q123422231",
+  "name": "Oscar Verhoeven",
+  "sport": "soccer",
+  "reviewed": false,
+  "description": "American soccer player",
+  "birth_date": "2006-05-31",
+  "birth_place": "Pleasant Hill",
+  "countries": [
+    "United States"
+  ],
+  "positions": [
+    "defender"
+  ],
+  "intro": {
+    "text": "Oscar Anthony Verhoeven is an American professional soccer player who plays as a right-back for Major League Soccer club San Diego FC.",
+    "source_url": "https://en.wikipedia.org/wiki/Oscar_Verhoeven",
+    "licence": "CC BY-SA 4.0"
+  },
+  "photo": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/23/Oscar_Verhoeven_Red_Bulls_v_San_Diego_10_October_2026-069.jpg/960px-Oscar_Verhoeven_Red_Bulls_v_San_Diego_10_October_2026-069.jpg",
+    "page_url": "https://commons.wikimedia.org/wiki/File:Oscar_Verhoeven_Red_Bulls_v_San_Diego_10_October_2026-069.jpg",
+    "credit": "Bryan Berlin",
+    "licence": "CC BY-SA 4.0",
+    "licence_url": "https://creativecommons.org/licenses/by-sa/4.0"
+  },
+  "teams": [
+    {
+      "team_id": "Q575370",
+      "team_name": "San Jose Earthquakes",
+      "kind": "club",
+      "start": "2024",
+      "end": "2025",
+      "loan": false,
+      "stats": {}
+    },
+    {
+      "team_id": "Q118945347",
+      "team_name": "San Diego FC",
+      "kind": "club",
+      "start": "2025",
+      "loan": false,
+      "stats": {}
+    }
+  ],
+  "awards": [],
+  "facts": [
+    {
+      "text": "He was part of the United States U17 squad that finished second in the 2023 CONCACAF U-17 Championship.",
+      "source_url": "https://en.wikipedia.org/wiki/Oscar_Verhoeven"
+    }
+  ],
+  "events": [
+    {
+      "date": "2023-05-17",
+      "kind": "other",
+      "text": "Verhoeven signed a professional contract with the San Jose Earthquakes until 2025.",
+      "source_url": "https://en.wikipedia.org/wiki/Oscar_Verhoeven"
+    },
+    {
+      "date": "2024-05-21",
+      "kind": "debut",
+      "text": "Verhoeven made his senior and professional debut with the San Jose Earthquakes.",
+      "source_url": "https://en.wikipedia.org/wiki/Oscar_Verhoeven"
+    }
+  ],
+  "links": {
+    "wikipedia": "https://en.wikipedia.org/wiki/Oscar_Verhoeven"
+  },
+  "sources": [
+    "https://www.wikidata.org/wiki/Q123422231",
+    "https://en.wikipedia.org/wiki/Oscar_Verhoeven",
+    "https://commons.wikimedia.org/wiki/File:Oscar_Verhoeven_Red_Bulls_v_San_Diego_10_October_2026-069.jpg"
+  ],
+  "review": {
+    "status": "checked",
+    "flags": [
+      "no_club_stats",
+      "fewer_than_3_facts",
+      "no_national_spell"
+    ],
+    "evidence": [
+      {
+        "type": "fact",
+        "text": "Oscar Verhoeven was born on May 31, 2006.",
+        "quote": "Oscar Anthony Verhoeven (born May 31, 2006)",
+        "rejected": true,
+        "reason": "check: only repeats the birth date"
+      },
+      {
+        "type": "fact",
+        "text": "Verhoeven plays as a right-back.",
+        "quote": "plays as a right-back",
+        "rejected": true,
+        "reason": "check: present-tense club or role claim"
+      },
+      {
+        "type": "fact",
+        "text": "He was part of the United States U17 squad that finished second in the 2023 CONCACAF U-17 Championship.",
+        "quote": "He was part of the United States U17s that came in second for the 2023 CONCACAF U-17 Championship."
+      },
+      {
+        "type": "fact",
+        "text": "San Diego FC opted to sign Verhoeven on November 19, 2025, in exchange for $350,000 in additional general allocation money.",
+        "quote": "On November 19, San Diego FC opted to sign Verhoeven in exchange for $350,000 in additional general allocation money.",
+        "rejected": true,
+        "reason": "check: number(s) 2025 not in the quote"
+      },
+      {
+        "type": "event",
+        "text": "Verhoeven signed a professional contract with the San Jose Earthquakes until 2025.",
+        "quote": "On May 17, 2023, Verhoeven signed a professional contract with the San Jose Earthquakes until 2025"
+      },
+      {
+        "type": "event",
+        "text": "Verhoeven made his senior and professional debut with the San Jose Earthquakes.",
+        "quote": "He made his senior and professional debut with the San Jose Earthquakes in a 4–3 U.S. Open Cup loss to Sacramento Republic FC on May 21, 2024."
+      },
+      {
+        "type": "event",
+        "text": "Verhoeven was loaned to San Diego FC for the remainder of the 2025 season.",
+        "quote": "On April 21, 2025, Verhoeven was loaned to San Diego FC for the remainder of the 2025 season",
+        "rejected": true,
+        "reason": "check: transfer that repeats a team spell"
+      }
+    ],
+    "drafted_by": "qwen3.6-35b-a3b on agent07",
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
+  },
+  "team": "San Diego FC",
+  "squad_number": 33
+}

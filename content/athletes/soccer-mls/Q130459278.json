@@ -1,0 +1,129 @@
+{
+  "id": "Q130459278",
+  "name": "Ruben Ramos Jr",
+  "sport": "soccer",
+  "reviewed": false,
+  "description": "American soccer player",
+  "birth_date": "2007-01-22",
+  "birth_place": "La Puente",
+  "countries": [
+    "United States"
+  ],
+  "positions": [
+    "midfielder"
+  ],
+  "intro": {
+    "text": "Rubén Ramos Jr is an American professional soccer player who plays as an attacking midfielder for Sporting Kansas City on loan from Major League Soccer club LA Galaxy.",
+    "source_url": "https://en.wikipedia.org/wiki/Ruben_Ramos_Jr",
+    "licence": "CC BY-SA 4.0"
+  },
+  "teams": [
+    {
+      "team_id": "Q204357",
+      "team_name": "LA Galaxy",
+      "kind": "club",
+      "start": "2024",
+      "loan": false,
+      "stats": {}
+    },
+    {
+      "team_id": "Q329812",
+      "team_name": "Sporting Kansas City",
+      "kind": "club",
+      "start": "2026",
+      "loan": false,
+      "stats": {}
+    }
+  ],
+  "awards": [],
+  "facts": [
+    {
+      "text": "He holds dual-citizenship and is of Mexican descent.",
+      "source_url": "https://en.wikipedia.org/wiki/Ruben_Ramos_Jr"
+    },
+    {
+      "text": "He was named the U-15 MLS Next MVP for the 2021–22 season.",
+      "source_url": "https://en.wikipedia.org/wiki/Ruben_Ramos_Jr"
+    }
+  ],
+  "events": [
+    {
+      "date": "2024-06-15",
+      "kind": "debut",
+      "text": "Ramos made his senior and professional debut with LA Galaxy as a substitute in a 4–0 MLS win over Sporting KC.",
+      "source_url": "https://en.wikipedia.org/wiki/Ruben_Ramos_Jr"
+    }
+  ],
+  "links": {
+    "wikipedia": "https://en.wikipedia.org/wiki/Ruben_Ramos_Jr"
+  },
+  "sources": [
+    "https://www.wikidata.org/wiki/Q130459278",
+    "https://en.wikipedia.org/wiki/Ruben_Ramos_Jr"
+  ],
+  "review": {
+    "status": "checked",
+    "flags": [
+      "no_photo",
+      "no_club_stats",
+      "fewer_than_3_facts",
+      "no_national_spell",
+      "name_differs"
+    ],
+    "evidence": [
+      {
+        "type": "fact",
+        "text": "Ruben Ramos Jr is an American professional soccer player born on January 22, 2007.",
+        "quote": "Rubén Ramos Jr (Spanish: Rubén, born January 22, 2007) is an American professional soccer player",
+        "rejected": true,
+        "reason": "check: only repeats the birth date"
+      },
+      {
+        "type": "fact",
+        "text": "He holds dual-citizenship and is of Mexican descent.",
+        "quote": "Born in the United States, Ramos is of Mexican descent and holds dual-citizenship."
+      },
+      {
+        "type": "fact",
+        "text": "Ramos won the MLS Cup with LA Galaxy in 2024.",
+        "quote": "MLS Cup: 2024",
+        "rejected": true
+      },
+      {
+        "type": "fact",
+        "text": "He was named the U-15 MLS Next MVP for the 2021–22 season.",
+        "quote": "Ramos was named the U-15 MLS Next MVP for the 2021–22 season of the MLS Next."
+      },
+      {
+        "type": "event",
+        "text": "Ramos made his senior and professional debut with LA Galaxy as a substitute in a 4–0 MLS win over Sporting KC.",
+        "quote": "He made his senior and professional debut with LA Galaxy as a substitute in a 4–0 MLS win over Sporting KC on 15 June 2024."
+      },
+      {
+        "type": "event",
+        "text": "Ramos signed a contract as a Homegrown Player for LA Galaxy.",
+        "quote": "On 26 February 2024, he signed a contract as a Homegrown Player for La Galaxy",
+        "rejected": true,
+        "reason": "check: transfer that repeats a team spell"
+      },
+      {
+        "type": "event",
+        "text": "Ramos formally signed with LA Galaxy for the remainder of the 2024 Major League Soccer season until 2028.",
+        "quote": "On 30 August 2024, he formally signed with La Galaxy for the remainder 2024 Major League Soccer season until 2028.",
+        "rejected": true,
+        "reason": "check: transfer that repeats a team spell"
+      },
+      {
+        "type": "event",
+        "text": "Ramos moved on loan to Sporting Kansas City for the remainder of the season.",
+        "quote": "On September 3, 2026, Ramos moved on loan to MLS side Sporting Kansas City for the remainder of the season.",
+        "rejected": true,
+        "reason": "check: transfer that repeats a team spell"
+      }
+    ],
+    "drafted_by": "qwen3.6-35b-a3b on agent07",
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
+  },
+  "team": "Sporting Kansas City",
+  "squad_number": 24
+}

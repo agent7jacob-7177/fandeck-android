@@ -1,0 +1,144 @@
+{
+  "id": "Q105688568",
+  "name": "Gabriel Pirani",
+  "sport": "soccer",
+  "reviewed": false,
+  "description": "Brazilian footballer",
+  "birth_date": "2002-04-12",
+  "birth_place": "Penápolis",
+  "countries": [
+    "Brazil"
+  ],
+  "positions": [
+    "midfielder"
+  ],
+  "height_cm": 167,
+  "intro": {
+    "text": "Gabriel Cordeiro Pirani is a Brazilian professional footballer who plays as an attacking midfielder for Major League Soccer club San Diego FC.",
+    "source_url": "https://en.wikipedia.org/wiki/Gabriel_Pirani",
+    "licence": "CC BY-SA 4.0"
+  },
+  "photo": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/59/Gabriel_Pirani_Red_Bulls_v_San_Diego_10_October_2026-089_%28cropped%29.jpg/960px-Gabriel_Pirani_Red_Bulls_v_San_Diego_10_October_2026-089_%28cropped%29.jpg",
+    "page_url": "https://commons.wikimedia.org/wiki/File:Gabriel_Pirani_Red_Bulls_v_San_Diego_10_October_2026-089_(cropped).jpg",
+    "credit": "Bryan Berlin",
+    "licence": "CC BY-SA 4.0",
+    "licence_url": "https://creativecommons.org/licenses/by-sa/4.0"
+  },
+  "teams": [
+    {
+      "team_id": "Q238593",
+      "team_name": "D.C. United",
+      "kind": "club",
+      "start": "2023",
+      "loan": false,
+      "stats": {}
+    },
+    {
+      "team_id": "Q118945347",
+      "team_name": "San Diego FC",
+      "kind": "club",
+      "start": "2026",
+      "loan": false,
+      "stats": {}
+    }
+  ],
+  "awards": [],
+  "facts": [
+    {
+      "text": "Pirani scored his first professional goal on 28 February 2021.",
+      "source_url": "https://en.wikipedia.org/wiki/Gabriel_Pirani"
+    }
+  ],
+  "events": [
+    {
+      "date": "2021-02-28",
+      "kind": "milestone",
+      "text": "He scored his first professional goal in a match against Santo André.",
+      "source_url": "https://en.wikipedia.org/wiki/Gabriel_Pirani"
+    },
+    {
+      "date": "2026-07-09",
+      "kind": "other",
+      "text": "Pirani was traded to San Diego FC.",
+      "source_url": "https://en.wikipedia.org/wiki/Gabriel_Pirani"
+    }
+  ],
+  "links": {
+    "wikipedia": "https://en.wikipedia.org/wiki/Gabriel_Pirani",
+    "instagram": "pirani"
+  },
+  "sources": [
+    "https://www.wikidata.org/wiki/Q105688568",
+    "https://en.wikipedia.org/wiki/Gabriel_Pirani",
+    "https://commons.wikimedia.org/wiki/File:Gabriel_Pirani_Red_Bulls_v_San_Diego_10_October_2026-089_(cropped).jpg"
+  ],
+  "review": {
+    "status": "checked",
+    "flags": [
+      "no_club_stats",
+      "fewer_than_3_facts",
+      "no_national_spell"
+    ],
+    "evidence": [
+      {
+        "type": "fact",
+        "text": "Gabriel Pirani was born on 12 April 2002.",
+        "quote": "born 12 April 2002",
+        "rejected": true,
+        "reason": "check: only repeats the birth date"
+      },
+      {
+        "type": "fact",
+        "text": "He made his first team and Série A debut on 25 February 2020.",
+        "quote": "The following 25 February, he made his first team – and Série A – debut",
+        "rejected": true,
+        "reason": "check: number(s) 2020 not in the quote"
+      },
+      {
+        "type": "fact",
+        "text": "Pirani scored his first professional goal on 28 February 2021.",
+        "quote": "Pirani scored his first professional goal on 28 February 2021"
+      },
+      {
+        "type": "fact",
+        "text": "He won the Copa Libertadores with Fluminense in 2023.",
+        "quote": "Copa Libertadores: 2023",
+        "rejected": true
+      },
+      {
+        "type": "event",
+        "text": "Pirani signed his first professional contract with Santos.",
+        "quote": "On 27 July 2018, he signed his first professional contract with the club",
+        "rejected": true
+      },
+      {
+        "type": "event",
+        "text": "He made his first team and Série A debut coming on as a substitute for Fernando Pileggi.",
+        "quote": "The following 25 February, he made his first team – and Série A – debut, coming on as a half-time substitute for Fernando Pileggi",
+        "rejected": true
+      },
+      {
+        "type": "event",
+        "text": "He scored his first professional goal in a match against Santo André.",
+        "quote": "Pirani scored his first professional goal on 28 February 2021, netting his team's second in a 2–2 Campeonato Paulista away draw against Santo André."
+      },
+      {
+        "type": "event",
+        "text": "Pirani moved to Fluminense on loan until the end of the year.",
+        "quote": "moved to Fluminense also in the first division on 23 February 2023, on loan until the end of the year.",
+        "rejected": true,
+        "reason": "check: transfer that repeats a team spell"
+      },
+      {
+        "type": "event",
+        "text": "Pirani was traded to San Diego FC.",
+        "quote": "On 9 July 2026, Pirani was traded to San Diego FC"
+      }
+    ],
+    "drafted_by": "qwen3.6-35b-a3b on agent07",
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
+  },
+  "team": "San Diego FC",
+  "squad_number": 12
+}

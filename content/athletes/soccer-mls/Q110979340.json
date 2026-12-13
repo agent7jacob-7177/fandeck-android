@@ -1,0 +1,132 @@
+{
+  "id": "Q110979340",
+  "name": "Moisés Mosquera",
+  "sport": "soccer",
+  "reviewed": false,
+  "description": "Colombian footballer",
+  "birth_date": "2001-05-24",
+  "birth_place": "Medellín",
+  "countries": [
+    "Colombia"
+  ],
+  "positions": [
+    "defender"
+  ],
+  "height_cm": 188,
+  "intro": {
+    "text": "Moisés Castillo Mosquera is a Colombian professional footballer who plays as a centre-back for Sporting Kansas City in Major League Soccer.",
+    "source_url": "https://en.wikipedia.org/wiki/Mois%C3%A9s_Mosquera",
+    "licence": "CC BY-SA 4.0"
+  },
+  "teams": [
+    {
+      "team_id": "Q329812",
+      "team_name": "Sporting Kansas City",
+      "kind": "club",
+      "start": "2026",
+      "loan": false,
+      "stats": {}
+    }
+  ],
+  "awards": [],
+  "facts": [
+    {
+      "text": "Mosquera signed his first professional contract with Marítimo on 14 August 2020.",
+      "source_url": "https://en.wikipedia.org/wiki/Mois%C3%A9s_Mosquera"
+    },
+    {
+      "text": "Marítimo announced his permanent transfer to FC Juárez on 8 August 2023.",
+      "source_url": "https://en.wikipedia.org/wiki/Mois%C3%A9s_Mosquera"
+    }
+  ],
+  "events": [
+    {
+      "date": "2022-01-09",
+      "kind": "debut",
+      "text": "Moisés Mosquera made his professional debut with Marítimo in a 2–1 Primeira Liga win over Portimonense.",
+      "source_url": "https://en.wikipedia.org/wiki/Mois%C3%A9s_Mosquera"
+    },
+    {
+      "date": "2023-08-08",
+      "kind": "other",
+      "text": "Mosquera transferred permanently to FC Juárez for a reported fee of around €1.5 million.",
+      "source_url": "https://en.wikipedia.org/wiki/Mois%C3%A9s_Mosquera"
+    }
+  ],
+  "links": {
+    "wikipedia": "https://en.wikipedia.org/wiki/Mois%C3%A9s_Mosquera"
+  },
+  "sources": [
+    "https://www.wikidata.org/wiki/Q110979340",
+    "https://en.wikipedia.org/wiki/Mois%C3%A9s_Mosquera"
+  ],
+  "review": {
+    "status": "checked",
+    "flags": [
+      "no_photo",
+      "no_club_stats",
+      "fewer_than_3_facts",
+      "no_national_spell"
+    ],
+    "evidence": [
+      {
+        "type": "fact",
+        "text": "Moisés Mosquera was born on 24 May 2001.",
+        "quote": "Moisés Castillo Mosquera (born 24 May 2001)",
+        "rejected": true,
+        "reason": "check: only repeats the birth date"
+      },
+      {
+        "type": "fact",
+        "text": "He plays as a centre-back.",
+        "quote": "plays as a centre-back",
+        "rejected": true,
+        "reason": "check: present-tense club or role claim"
+      },
+      {
+        "type": "fact",
+        "text": "Mosquera signed his first professional contract with Marítimo on 14 August 2020.",
+        "quote": "Mosquera signed his first professional contract with Marítimo on 14 August 2020."
+      },
+      {
+        "type": "fact",
+        "text": "Marítimo announced his permanent transfer to FC Juárez on 8 August 2023.",
+        "quote": "On 8 August 2023, Marítimo announced the permanent transfer of Mosquera to Liga MX side FC Juárez"
+      },
+      {
+        "type": "event",
+        "text": "Moisés Mosquera signed his first professional contract with Marítimo.",
+        "quote": "Mosquera signed his first professional contract with Marítimo on 14 August 2020.",
+        "rejected": true,
+        "reason": "check: same quote as a kept fact"
+      },
+      {
+        "type": "event",
+        "text": "Mosquera was sidelined by an injury while playing for Marítimo's reserves.",
+        "quote": "before being sidelined by an injury in April 2021.",
+        "rejected": true
+      },
+      {
+        "type": "event",
+        "text": "Moisés Mosquera made his professional debut with Marítimo in a 2–1 Primeira Liga win over Portimonense.",
+        "quote": "He made his professional debut with Marítimo in a 2–1 Primeira Liga win over Portimonense on 9 January 2022."
+      },
+      {
+        "type": "event",
+        "text": "Mosquera transferred permanently to FC Juárez for a reported fee of around €1.5 million.",
+        "quote": "On 8 August 2023, Marítimo announced the permanent transfer of Mosquera to Liga MX side FC Juárez, for an undisclosed fee, reported to be around €1.5 million."
+      },
+      {
+        "type": "event",
+        "text": "Mosquera signed with Sporting Kansas City for a reported fee of around €3.6 million.",
+        "quote": "On 2 July 2026, Mosquera signed with Sporting Kansas City for a fee reported to be around €3.6 million.",
+        "rejected": true,
+        "reason": "check: transfer that repeats a team spell"
+      }
+    ],
+    "drafted_by": "qwen3.6-35b-a3b on agent07",
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
+  },
+  "team": "Sporting Kansas City",
+  "squad_number": 3
+}

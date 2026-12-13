@@ -1,0 +1,113 @@
+{
+  "id": "Q132907168",
+  "name": "Jacob Bartlett",
+  "sport": "soccer",
+  "reviewed": false,
+  "description": "American soccer player",
+  "birth_date": "2005-10-07",
+  "birth_place": "Kansas City",
+  "countries": [
+    "United States"
+  ],
+  "positions": [
+    "midfielder"
+  ],
+  "height_cm": 188,
+  "intro": {
+    "text": "Jacob Bartlett is an American professional soccer player who plays as a midfielder for Major League Soccer club Sporting Kansas City. Bartlett signed as a homegrown player with the club ahead of the 2025 season.",
+    "source_url": "https://en.wikipedia.org/wiki/Jacob_Bartlett",
+    "licence": "CC BY-SA 4.0"
+  },
+  "teams": [
+    {
+      "team_id": "Q329812",
+      "team_name": "Sporting Kansas City",
+      "kind": "club",
+      "start": "2025",
+      "loan": false,
+      "stats": {}
+    }
+  ],
+  "awards": [],
+  "facts": [
+    {
+      "text": "Bartlett joined the Sporting Kansas City academy in 2017.",
+      "source_url": "https://en.wikipedia.org/wiki/Jacob_Bartlett"
+    },
+    {
+      "text": "Bartlett recorded 30 appearances in his first MLS season, making 22 starts.",
+      "source_url": "https://en.wikipedia.org/wiki/Jacob_Bartlett"
+    }
+  ],
+  "events": [],
+  "links": {
+    "wikipedia": "https://en.wikipedia.org/wiki/Jacob_Bartlett"
+  },
+  "sources": [
+    "https://www.wikidata.org/wiki/Q132907168",
+    "https://en.wikipedia.org/wiki/Jacob_Bartlett"
+  ],
+  "review": {
+    "status": "checked",
+    "flags": [
+      "no_photo",
+      "no_club_stats",
+      "fewer_than_3_facts",
+      "no_national_spell"
+    ],
+    "evidence": [
+      {
+        "type": "fact",
+        "text": "Jacob Bartlett was born on October 7, 2005.",
+        "quote": "Jacob Bartlett (born October 7, 2005)",
+        "rejected": true,
+        "reason": "check: only repeats the birth date"
+      },
+      {
+        "type": "fact",
+        "text": "Bartlett joined the Sporting Kansas City academy in 2017.",
+        "quote": "Bartlett joined the Sporting Kansas City academy in 2017"
+      },
+      {
+        "type": "fact",
+        "text": "Bartlett made 16 appearances for the Notre Dame Fighting Irish during his only season with the team.",
+        "quote": "He made 16 appearances with the Fighting Irish",
+        "rejected": true
+      },
+      {
+        "type": "fact",
+        "text": "Bartlett recorded 30 appearances in his first MLS season, making 22 starts.",
+        "quote": "Bartlett recorded 30 appearances in his first MLS season, making 22 starts"
+      },
+      {
+        "type": "event",
+        "text": "Bartlett made his debut with Sporting Kansas City II while still in high school.",
+        "quote": "make his debut with the second team, Sporting Kansas City II, in 2023",
+        "rejected": true
+      },
+      {
+        "type": "event",
+        "text": "Bartlett signed a homegrown contract with Sporting Kansas City.",
+        "quote": "On January 9, 2025, Bartlett signed a homegrown contract with Sporting Kansas City.",
+        "rejected": true,
+        "reason": "check: transfer that repeats a team spell"
+      },
+      {
+        "type": "event",
+        "text": "Bartlett made his full debut for Sporting Kansas City against Inter Miami CF in the CONCACAF Champions Cup.",
+        "quote": "making his full debut against Inter Miami CF in the CONCACAF Champions Cup on February 19, 2025",
+        "rejected": true
+      },
+      {
+        "type": "event",
+        "text": "Bartlett recorded his first assist in the return leg against Inter Miami CF.",
+        "quote": "Bartlett recorded his first assist in the return leg six days later.",
+        "rejected": true
+      }
+    ],
+    "drafted_by": "qwen3.6-35b-a3b on agent07",
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
+  },
+  "team": "Sporting Kansas City",
+  "squad_number": 16
+}

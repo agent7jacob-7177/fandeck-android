@@ -1,0 +1,100 @@
+{
+  "id": "Q138511157",
+  "name": "Luca Moisa",
+  "sport": "soccer",
+  "reviewed": false,
+  "description": "American soccer player",
+  "birth_date": "2008-04-20",
+  "birth_place": "Las Vegas",
+  "countries": [
+    "United States"
+  ],
+  "positions": [
+    "defender"
+  ],
+  "intro": {
+    "text": "Luca Moisa is an American professional soccer player who plays as a central midfielder for Major League Soccer club Real Salt Lake.",
+    "source_url": "https://en.wikipedia.org/wiki/Luca_Moisa",
+    "licence": "CC BY-SA 4.0"
+  },
+  "teams": [
+    {
+      "team_id": "Q391353",
+      "team_name": "Real Salt Lake",
+      "kind": "club",
+      "start": "2026",
+      "loan": false,
+      "stats": {}
+    }
+  ],
+  "awards": [],
+  "facts": [],
+  "events": [
+    {
+      "date": "2008-04-20",
+      "kind": "other",
+      "text": "Luca Moisa was born.",
+      "source_url": "https://en.wikipedia.org/wiki/Luca_Moisa"
+    }
+  ],
+  "links": {
+    "wikipedia": "https://en.wikipedia.org/wiki/Luca_Moisa"
+  },
+  "sources": [
+    "https://www.wikidata.org/wiki/Q138511157",
+    "https://en.wikipedia.org/wiki/Luca_Moisa"
+  ],
+  "review": {
+    "status": "checked",
+    "flags": [
+      "no_photo",
+      "no_club_stats",
+      "fewer_than_3_facts",
+      "position_differs_from_list",
+      "no_national_spell"
+    ],
+    "evidence": [
+      {
+        "type": "fact",
+        "text": "Luca Moisa was born on 20 April 2008.",
+        "quote": "Luca Moisa (born 20 April 2008)",
+        "rejected": true,
+        "reason": "check: only repeats the birth date"
+      },
+      {
+        "type": "fact",
+        "text": "Luca Moisa plays as a central midfielder.",
+        "quote": "plays as a central midfielder",
+        "rejected": true,
+        "reason": "check: present-tense club or role claim"
+      },
+      {
+        "type": "fact",
+        "text": "Luca Moisa plays for the Major League Soccer club Real Salt Lake.",
+        "quote": "for Major League Soccer club Real Salt Lake",
+        "rejected": true
+      },
+      {
+        "type": "fact",
+        "text": "Luca Moisa won the CONCACAF Boys' Under-15 Championship in 2023 with the United States U15 team.",
+        "quote": "CONCACAF Boys' Under-15 Championship: 2023",
+        "rejected": true
+      },
+      {
+        "type": "event",
+        "text": "Luca Moisa was born.",
+        "quote": "born 20 April 2008"
+      },
+      {
+        "type": "event",
+        "text": "Luca Moisa won the CONCACAF Boys' Under-15 Championship with the United States U15 team.",
+        "quote": "CONCACAF Boys' Under-15 Championship: 2023",
+        "rejected": true
+      }
+    ],
+    "drafted_by": "qwen3.6-35b-a3b on agent7",
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
+  },
+  "team": "Real Salt Lake",
+  "squad_number": 34
+}

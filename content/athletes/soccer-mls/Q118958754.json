@@ -1,0 +1,134 @@
+{
+  "id": "Q118958754",
+  "name": "Daniel Munie",
+  "sport": "soccer",
+  "reviewed": false,
+  "description": "American soccer player",
+  "birth_date": "2000-02-10",
+  "birth_place": "Maryland Heights",
+  "countries": [
+    "United States"
+  ],
+  "positions": [
+    "defender"
+  ],
+  "height_cm": 183,
+  "intro": {
+    "text": "Daniel Munie is an American professional soccer player who plays as a defender for Major League Soccer club San Jose Earthquakes.",
+    "source_url": "https://en.wikipedia.org/wiki/Daniel_Munie",
+    "licence": "CC BY-SA 4.0"
+  },
+  "teams": [
+    {
+      "team_id": "Q575370",
+      "team_name": "San Jose Earthquakes",
+      "kind": "club",
+      "start": "2023",
+      "loan": false,
+      "stats": {}
+    }
+  ],
+  "awards": [],
+  "facts": [],
+  "events": [
+    {
+      "date": "2018",
+      "kind": "other",
+      "text": "Munie attended Indiana University Bloomington to play college soccer.",
+      "source_url": "https://en.wikipedia.org/wiki/Daniel_Munie"
+    },
+    {
+      "date": "2022",
+      "kind": "milestone",
+      "text": "Munie led Indiana to the national championship game.",
+      "source_url": "https://en.wikipedia.org/wiki/Daniel_Munie"
+    },
+    {
+      "date": "2022-12-22",
+      "kind": "other",
+      "text": "Munie was selected 10th overall in the MLS SuperDraft by the San Jose Earthquakes.",
+      "source_url": "https://en.wikipedia.org/wiki/Daniel_Munie"
+    },
+    {
+      "date": "2023-05-31",
+      "kind": "debut",
+      "text": "Munie made his debut for the San Jose Earthquakes first team as a substitute in a 1–0 win against Seattle Sounders FC.",
+      "source_url": "https://en.wikipedia.org/wiki/Daniel_Munie"
+    }
+  ],
+  "links": {
+    "wikipedia": "https://en.wikipedia.org/wiki/Daniel_Munie"
+  },
+  "sources": [
+    "https://www.wikidata.org/wiki/Q118958754",
+    "https://en.wikipedia.org/wiki/Daniel_Munie"
+  ],
+  "review": {
+    "status": "checked",
+    "flags": [
+      "no_photo",
+      "no_club_stats",
+      "fewer_than_3_facts",
+      "no_national_spell"
+    ],
+    "evidence": [
+      {
+        "type": "fact",
+        "text": "Daniel Munie was born on February 10, 2000.",
+        "quote": "Daniel Munie (born February 10, 2000)",
+        "rejected": true,
+        "reason": "check: only repeats the birth date"
+      },
+      {
+        "type": "fact",
+        "text": "Munie became the second player ever to earn back-to-back Big Ten Defensive Player of the Year awards while at Indiana University.",
+        "quote": "Munie became only the second player ever to earn back-to-back Big Ten Defensive Player of the Year awards",
+        "rejected": true
+      },
+      {
+        "type": "fact",
+        "text": "Munie was selected 10th overall in the 2023 MLS SuperDraft by the San Jose Earthquakes.",
+        "quote": "On December 22, 2022, Munie was selected 10th overall in the SuperDraft by the San Jose Earthquakes.",
+        "rejected": true,
+        "reason": "check: number(s) 2023 not in the quote"
+      },
+      {
+        "type": "fact",
+        "text": "Munie made his professional debut for San Jose Earthquakes on May 31, 2023.",
+        "quote": "Munie made his debut for the first team on May 31, 2023",
+        "rejected": true
+      },
+      {
+        "type": "event",
+        "text": "Munie attended Indiana University Bloomington to play college soccer.",
+        "quote": "In 2018, Munie attended Indiana University Bloomington to play college soccer"
+      },
+      {
+        "type": "event",
+        "text": "Munie led Indiana to the national championship game.",
+        "quote": "He also earned United Soccer Coaches Third-Team All-America honors on consecutive occasions and led Indiana to the national championship game in 2020 and 2022."
+      },
+      {
+        "type": "event",
+        "text": "Munie was selected 10th overall in the MLS SuperDraft by the San Jose Earthquakes.",
+        "quote": "On December 22, 2022, Munie was selected 10th overall in the SuperDraft by the San Jose Earthquakes."
+      },
+      {
+        "type": "event",
+        "text": "Munie signed with the San Jose Earthquakes.",
+        "quote": "He signed with San Jose on February 24, 2023.",
+        "rejected": true,
+        "reason": "check: transfer that repeats a team spell"
+      },
+      {
+        "type": "event",
+        "text": "Munie made his debut for the San Jose Earthquakes first team as a substitute in a 1–0 win against Seattle Sounders FC.",
+        "quote": "Munie made his debut for the first team on May 31, 2023, appearing as a 72nd-minute substitute during a 1–0 win at Seattle Sounders FC."
+      }
+    ],
+    "drafted_by": "qwen3.6-35b-a3b on agent07",
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
+  },
+  "team": "San Jose Earthquakes",
+  "squad_number": 5
+}

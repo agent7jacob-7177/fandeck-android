@@ -1,0 +1,128 @@
+{
+  "id": "Q113465720",
+  "name": "Simon Becher",
+  "sport": "soccer",
+  "reviewed": false,
+  "description": "American soccer player",
+  "birth_date": "1999-07-20",
+  "birth_place": "Topeka",
+  "countries": [
+    "United States"
+  ],
+  "positions": [
+    "forward"
+  ],
+  "height_cm": 185,
+  "intro": {
+    "text": "Simon Michael Becher is an American professional soccer player who plays as a forward for Major League Soccer club St. Louis City.",
+    "source_url": "https://en.wikipedia.org/wiki/Simon_Becher",
+    "licence": "CC BY-SA 4.0"
+  },
+  "photo": {
+    "url": "https://upload.wikimedia.org/wikipedia/commons/b/bc/Simon_Becher.jpg",
+    "page_url": "https://commons.wikimedia.org/wiki/File:Simon_Becher.jpg",
+    "credit": "Robin Glover",
+    "licence": "CC BY 4.0",
+    "licence_url": "https://creativecommons.org/licenses/by/4.0"
+  },
+  "teams": [
+    {
+      "team_id": "Q196107",
+      "team_name": "Vancouver Whitecaps FC",
+      "kind": "club",
+      "start": "2022",
+      "end": "2023",
+      "loan": false,
+      "stats": {}
+    },
+    {
+      "team_id": "Q66642491",
+      "team_name": "St. Louis City SC",
+      "kind": "club",
+      "start": "2024",
+      "loan": false,
+      "stats": {}
+    }
+  ],
+  "awards": [],
+  "facts": [
+    {
+      "text": "Becher appeared in 47 games for Saint Louis University, scoring 21 goals and recording 13 assists.",
+      "source_url": "https://en.wikipedia.org/wiki/Simon_Becher"
+    },
+    {
+      "text": "Becher set an MLS record by becoming the fastest player in league history to score his first four goals.",
+      "source_url": "https://en.wikipedia.org/wiki/Simon_Becher"
+    }
+  ],
+  "events": [],
+  "links": {
+    "wikipedia": "https://en.wikipedia.org/wiki/Simon_Becher"
+  },
+  "sources": [
+    "https://www.wikidata.org/wiki/Q113465720",
+    "https://en.wikipedia.org/wiki/Simon_Becher",
+    "https://commons.wikimedia.org/wiki/File:Simon_Becher.jpg"
+  ],
+  "review": {
+    "status": "checked",
+    "flags": [
+      "no_club_stats",
+      "fewer_than_3_facts",
+      "record_claim",
+      "no_national_spell"
+    ],
+    "evidence": [
+      {
+        "type": "fact",
+        "text": "Simon Becher was born on July 20, 1999, in Topeka, Kansas.",
+        "quote": "Simon Michael Becher (born July 20, 1999)",
+        "rejected": true
+      },
+      {
+        "type": "fact",
+        "text": "Becher appeared in 47 games for Saint Louis University, scoring 21 goals and recording 13 assists.",
+        "quote": "Becher appeared in 47 games at Saint Louis University and during that time he scored 21 goals and had 13 assists."
+      },
+      {
+        "type": "fact",
+        "text": "Becher set an MLS record by becoming the fastest player in league history to score his first four goals.",
+        "quote": "he set an MLS record becoming the fastest player in MLS history to score his first four goals – in only 87 minutes of action"
+      },
+      {
+        "type": "fact",
+        "text": "Becher won the Canadian Championship with the Vancouver Whitecaps in 2023.",
+        "quote": "Canadian Championship: 2023",
+        "rejected": true
+      },
+      {
+        "type": "event",
+        "text": "Simon Becher made his Major League Soccer debut and scored his first goal against the Houston Dynamo.",
+        "quote": "He made his Major League Soccer debut on August 5, scoring his first goal as well against the Houston Dynamo.",
+        "rejected": true
+      },
+      {
+        "type": "event",
+        "text": "Becher scored two goals against CF Montreal, setting the record for fastest player to score four MLS goals.",
+        "quote": "Following his two-goal performance on April 1 against CF Montreal, he set an MLS record becoming the fastest player in MLS history to score his first four goals",
+        "rejected": true
+      },
+      {
+        "type": "event",
+        "text": "The Vancouver Whitecaps transferred Becher to Danish club AC Horsens.",
+        "quote": "The Whitecaps transferred Becher to Danish 1st Division club AC Horsens on January 17, 2024.",
+        "rejected": true
+      },
+      {
+        "type": "event",
+        "text": "St. Louis City made Becher's loan deal permanent.",
+        "quote": "On April 25, 2025, St. Louis opted to make the loan permanent.",
+        "rejected": true
+      }
+    ],
+    "drafted_by": "qwen3.6-35b-a3b on agent07",
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
+  },
+  "team": "St. Louis City SC",
+  "squad_number": 11
+}

@@ -1,0 +1,126 @@
+{
+  "id": "Q133825153",
+  "name": "Colin Guske",
+  "sport": "soccer",
+  "reviewed": false,
+  "description": "American soccer player",
+  "birth_date": "2007-01-29",
+  "birth_place": "St. Johns",
+  "countries": [
+    "United States"
+  ],
+  "positions": [
+    "midfielder"
+  ],
+  "intro": {
+    "text": "Colin Guske is an American professional soccer player who plays as a defensive midfielder for Major League Soccer (MLS) club Real Salt Lake, on loan from fellow MLS club Orlando City.",
+    "source_url": "https://en.wikipedia.org/wiki/Colin_Guske",
+    "licence": "CC BY-SA 4.0"
+  },
+  "teams": [
+    {
+      "team_id": "Q15214308",
+      "team_name": "Orlando City SC",
+      "kind": "club",
+      "start": "2025",
+      "loan": false,
+      "stats": {}
+    },
+    {
+      "team_id": "Q391353",
+      "team_name": "Real Salt Lake",
+      "kind": "club",
+      "start": "2026",
+      "loan": false,
+      "stats": {}
+    }
+  ],
+  "awards": [],
+  "facts": [
+    {
+      "text": "Guske began his development with the Jacksonville FC academy before transferring to Orlando City in 2021.",
+      "source_url": "https://en.wikipedia.org/wiki/Colin_Guske"
+    },
+    {
+      "text": "Guske was selected for the 2024 MLS NEXT All-Star Game.",
+      "source_url": "https://en.wikipedia.org/wiki/Colin_Guske"
+    }
+  ],
+  "events": [],
+  "links": {
+    "wikipedia": "https://en.wikipedia.org/wiki/Colin_Guske"
+  },
+  "sources": [
+    "https://www.wikidata.org/wiki/Q133825153",
+    "https://en.wikipedia.org/wiki/Colin_Guske"
+  ],
+  "review": {
+    "status": "checked",
+    "flags": [
+      "no_photo",
+      "no_club_stats",
+      "fewer_than_3_facts",
+      "no_national_spell"
+    ],
+    "evidence": [
+      {
+        "type": "fact",
+        "text": "Colin Guske is an American professional soccer player born on January 29, 2007.",
+        "quote": "Colin Guske (born January 29, 2007) is an American professional soccer player",
+        "rejected": true,
+        "reason": "check: only repeats the birth date"
+      },
+      {
+        "type": "fact",
+        "text": "Guske began his development with the Jacksonville FC academy before transferring to Orlando City in 2021.",
+        "quote": "Guske began his development with the Jacksonville FC academy. In 2021, he transferred to the academy of Major League Soccer franchise Orlando City."
+      },
+      {
+        "type": "fact",
+        "text": "Guske became the 16th homegrown player signed by Orlando City upon signing a contract through 2027.",
+        "quote": "making him the 16th homegrown player signed by the club.",
+        "rejected": true
+      },
+      {
+        "type": "fact",
+        "text": "Guske was selected for the 2024 MLS NEXT All-Star Game.",
+        "quote": "On July 2, Guske was one of two Orlando City B players to be selected for the 2024 MLS NEXT All-Star Game."
+      },
+      {
+        "type": "event",
+        "text": "Guske made his professional debut for Orlando City B in MLS Next Pro.",
+        "quote": "On March 15, 2024, Guske was announced as part of Orlando City B's roster for the 2024 MLS Next Pro season.",
+        "rejected": true
+      },
+      {
+        "type": "event",
+        "text": "Guske scored the winning goal in Orlando City B's 3–2 win against Atlanta United 2.",
+        "quote": "A day later, Guske scored the winning goal of Orlando City B's opener at Atlanta United 2 in a 3–2 win.",
+        "rejected": true
+      },
+      {
+        "type": "event",
+        "text": "Guske made his debut for Orlando City in a match against Philadelphia Union.",
+        "quote": "On April 5, Guske made his debut when he came on as a 90th-minute substitute for Martín Ojeda in a scoreless draw with Philadelphia Union.",
+        "rejected": true
+      },
+      {
+        "type": "event",
+        "text": "Guske was loaned to Real Salt Lake for the 2026 season.",
+        "quote": "Guske was sent on loan to fellow MLS club Real Salt Lake on a season-long loan on August 21, 2026",
+        "rejected": true,
+        "reason": "check: transfer that repeats a team spell"
+      },
+      {
+        "type": "event",
+        "text": "Guske made his debut for Real Salt Lake against the Colorado Rapids.",
+        "quote": "Guske made his debut for Real Salt Lake on September 1 as a substitute in a 1–0 loss to the Colorado Rapids.",
+        "rejected": true
+      }
+    ],
+    "drafted_by": "qwen3.6-35b-a3b on agent7",
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
+  },
+  "team": "Real Salt Lake",
+  "squad_number": 25
+}

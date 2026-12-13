@@ -1,0 +1,138 @@
+{
+  "id": "Q132862071",
+  "name": "Frankie Westfield",
+  "sport": "soccer",
+  "reviewed": false,
+  "description": "American soccer player",
+  "birth_date": "2005-12-09",
+  "birth_place": "Philadelphia",
+  "countries": [
+    "United States"
+  ],
+  "positions": [
+    "defender"
+  ],
+  "height_cm": 170,
+  "intro": {
+    "text": "Francis \"Frankie\" Westfield is an American professional soccer player who plays as a right-back for Major League Soccer club Philadelphia Union and the United States national team.",
+    "source_url": "https://en.wikipedia.org/wiki/Frankie_Westfield",
+    "licence": "CC BY-SA 4.0"
+  },
+  "photo": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/45/Frankie_Westfield_Philadelphia_Union_New_York_City_FC_Nov_23_2025-031_%28cropped%29.jpg/960px-Frankie_Westfield_Philadelphia_Union_New_York_City_FC_Nov_23_2025-031_%28cropped%29.jpg",
+    "page_url": "https://commons.wikimedia.org/wiki/File:Frankie_Westfield_Philadelphia_Union_New_York_City_FC_Nov_23_2025-031_(cropped).jpg",
+    "credit": "Bryan Berlin",
+    "licence": "CC BY-SA 4.0",
+    "licence_url": "https://creativecommons.org/licenses/by-sa/4.0"
+  },
+  "teams": [
+    {
+      "team_id": "Q689874",
+      "team_name": "Philadelphia Union",
+      "kind": "club",
+      "start": "2024",
+      "loan": false,
+      "stats": {}
+    }
+  ],
+  "awards": [],
+  "facts": [
+    {
+      "text": "Westfield joined the Philadelphia Union's youth academy in 2021.",
+      "source_url": "https://en.wikipedia.org/wiki/Frankie_Westfield"
+    }
+  ],
+  "events": [
+    {
+      "date": "2022",
+      "kind": "debut",
+      "text": "Westfield debuted with the Philadelphia Union II team in the MLS Next Pro.",
+      "source_url": "https://en.wikipedia.org/wiki/Frankie_Westfield"
+    },
+    {
+      "date": "2025-02-06",
+      "kind": "other",
+      "text": "Westfield joined the senior Philadelphia Union squad as a Homegrown Player.",
+      "source_url": "https://en.wikipedia.org/wiki/Frankie_Westfield"
+    },
+    {
+      "date": "2025-02-23",
+      "kind": "debut",
+      "text": "Westfield debuted with the senior Philadelphia Union team in a 4–2 win over Orlando City SC.",
+      "source_url": "https://en.wikipedia.org/wiki/Frankie_Westfield"
+    },
+    {
+      "date": "2025",
+      "kind": "milestone",
+      "text": "Westfield made the U20 squad for the 2025 FIFA U-20 World Cup.",
+      "source_url": "https://en.wikipedia.org/wiki/Frankie_Westfield"
+    }
+  ],
+  "links": {
+    "wikipedia": "https://en.wikipedia.org/wiki/Frankie_Westfield"
+  },
+  "sources": [
+    "https://www.wikidata.org/wiki/Q132862071",
+    "https://en.wikipedia.org/wiki/Frankie_Westfield",
+    "https://commons.wikimedia.org/wiki/File:Frankie_Westfield_Philadelphia_Union_New_York_City_FC_Nov_23_2025-031_(cropped).jpg"
+  ],
+  "review": {
+    "status": "checked",
+    "flags": [
+      "no_club_stats",
+      "fewer_than_3_facts",
+      "no_national_spell"
+    ],
+    "evidence": [
+      {
+        "type": "fact",
+        "text": "Francis \"Frankie\" Westfield was born on December 9, 2005.",
+        "quote": "Francis \"Frankie\" Westfield (born December 9, 2005)",
+        "rejected": true,
+        "reason": "check: only repeats the birth date"
+      },
+      {
+        "type": "fact",
+        "text": "Westfield plays as a right-back for the Philadelphia Union.",
+        "quote": "plays as a right-back for Major League Soccer club Philadelphia Union",
+        "rejected": true,
+        "reason": "check: present-tense club or role claim"
+      },
+      {
+        "type": "fact",
+        "text": "Westfield joined the Philadelphia Union's youth academy in 2021.",
+        "quote": "Westfield joined Philadelphia Union's youth academy in 2021"
+      },
+      {
+        "type": "fact",
+        "text": "Westfield won the Supporters' Shield with the Philadelphia Union in 2025.",
+        "quote": "Supporters' Shield: 2025",
+        "rejected": true
+      },
+      {
+        "type": "event",
+        "text": "Westfield debuted with the Philadelphia Union II team in the MLS Next Pro.",
+        "quote": "debuted with the Philadelphia Union II team in the MLS Next Pro in 2022"
+      },
+      {
+        "type": "event",
+        "text": "Westfield joined the senior Philadelphia Union squad as a Homegrown Player.",
+        "quote": "On February 6, 2025, he joined the senior Philadelphia Union squad as a Homegrown Player"
+      },
+      {
+        "type": "event",
+        "text": "Westfield debuted with the senior Philadelphia Union team in a 4–2 win over Orlando City SC.",
+        "quote": "He debuted with the senior Philadelphia Union team in a 4–2 Major League Soccer win over Orlando City SC on February 23, 2025"
+      },
+      {
+        "type": "event",
+        "text": "Westfield made the U20 squad for the 2025 FIFA U-20 World Cup.",
+        "quote": "He made the U20 squad for the 2025 FIFA U-20 World Cup"
+      }
+    ],
+    "drafted_by": "qwen3.6-35b-a3b on agent7",
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
+  },
+  "team": "Philadelphia Union",
+  "squad_number": 39
+}

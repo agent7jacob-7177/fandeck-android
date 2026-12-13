@@ -1,0 +1,132 @@
+{
+  "id": "Q132175329",
+  "name": "Julián Bazán",
+  "sport": "soccer",
+  "reviewed": false,
+  "description": "Colombian footballer",
+  "birth_date": "2005-11-25",
+  "birth_place": "Pereira",
+  "countries": [
+    "Colombia"
+  ],
+  "positions": [
+    "defender"
+  ],
+  "intro": {
+    "text": "Julián Andrés Bazán Medina is a Colombian professional footballer who plays as a defender for Major League Soccer club New York Red Bulls.",
+    "source_url": "https://en.wikipedia.org/wiki/Juli%C3%A1n_Baz%C3%A1n",
+    "licence": "CC BY-SA 4.0"
+  },
+  "photo": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/fb/Julian_Bazan_Red_Bulls_v_San_Diego_10_October_2026-216_%28cropped%29.jpg/960px-Julian_Bazan_Red_Bulls_v_San_Diego_10_October_2026-216_%28cropped%29.jpg",
+    "page_url": "https://commons.wikimedia.org/wiki/File:Julian_Bazan_Red_Bulls_v_San_Diego_10_October_2026-216_(cropped).jpg",
+    "credit": "Bryan Berlin",
+    "licence": "CC BY-SA 4.0",
+    "licence_url": "https://creativecommons.org/licenses/by-sa/4.0"
+  },
+  "teams": [
+    {
+      "team_id": "Q204220",
+      "team_name": "Red Bull New York",
+      "kind": "club",
+      "start": "2026",
+      "loan": false,
+      "stats": {}
+    }
+  ],
+  "awards": [],
+  "facts": [
+    {
+      "text": "He began his career in the youth system of Deportivo Pereira.",
+      "source_url": "https://en.wikipedia.org/wiki/Juli%C3%A1n_Baz%C3%A1n"
+    }
+  ],
+  "events": [
+    {
+      "date": "2024-04-09",
+      "kind": "debut",
+      "text": "Bazán made his professional debut for Deportivo Pereira in a Copa Colombia match against Itagüí Leones F.C.",
+      "source_url": "https://en.wikipedia.org/wiki/Juli%C3%A1n_Baz%C3%A1n"
+    },
+    {
+      "date": "2024-08-06",
+      "kind": "debut",
+      "text": "Bazán made his league debut for Deportivo Pereira against Boyacá Chicó.",
+      "source_url": "https://en.wikipedia.org/wiki/Juli%C3%A1n_Baz%C3%A1n"
+    },
+    {
+      "date": "2026-03-04",
+      "kind": "other",
+      "text": "Bazán was sold to New York Red Bulls for 1.1 million dollars.",
+      "source_url": "https://en.wikipedia.org/wiki/Juli%C3%A1n_Baz%C3%A1n"
+    }
+  ],
+  "links": {
+    "wikipedia": "https://en.wikipedia.org/wiki/Juli%C3%A1n_Baz%C3%A1n"
+  },
+  "sources": [
+    "https://www.wikidata.org/wiki/Q132175329",
+    "https://en.wikipedia.org/wiki/Juli%C3%A1n_Baz%C3%A1n",
+    "https://commons.wikimedia.org/wiki/File:Julian_Bazan_Red_Bulls_v_San_Diego_10_October_2026-216_(cropped).jpg"
+  ],
+  "review": {
+    "status": "checked",
+    "flags": [
+      "no_club_stats",
+      "fewer_than_3_facts",
+      "no_national_spell"
+    ],
+    "evidence": [
+      {
+        "type": "fact",
+        "text": "Julián Bazán is a Colombian professional footballer born on 25 November 2005.",
+        "quote": "Julián Andrés Bazán Medina (born 25 November 2005) is a Colombian professional footballer",
+        "rejected": true,
+        "reason": "check: only repeats the birth date"
+      },
+      {
+        "type": "fact",
+        "text": "Bazán plays as a defender.",
+        "quote": "plays as a defender",
+        "rejected": true,
+        "reason": "check: present-tense club or role claim"
+      },
+      {
+        "type": "fact",
+        "text": "He began his career in the youth system of Deportivo Pereira.",
+        "quote": "Bazan began his career in the youth system of local club Deportivo Pereira."
+      },
+      {
+        "type": "fact",
+        "text": "Bazán helped Colombia finish in third place at the 2025 FIFA U-20 World Cup.",
+        "quote": "He helped his nation to a third-place finish in the tournament",
+        "rejected": true
+      },
+      {
+        "type": "event",
+        "text": "Bazán made his professional debut for Deportivo Pereira in a Copa Colombia match against Itagüí Leones F.C.",
+        "quote": "Bazán made his professional debut with Pereira on 9 April 2024, coming on as a second-half substitute in a 1–1 draw against Itagüí Leones F.C. in a Copa Colombia match."
+      },
+      {
+        "type": "event",
+        "text": "Bazán made his league debut for Deportivo Pereira against Boyacá Chicó.",
+        "quote": "He made his league debut for the club on 6 August 2024, appearing as a starter in a 1–0 home victory against Boyacá Chicó."
+      },
+      {
+        "type": "event",
+        "text": "Bazán started a match for Colombia U20 against France at the 2025 FIFA U-20 World Cup.",
+        "quote": "appearing as a starter in a 1–0 victory over France on 18 October 2025.",
+        "rejected": true
+      },
+      {
+        "type": "event",
+        "text": "Bazán was sold to New York Red Bulls for 1.1 million dollars.",
+        "quote": "On 4 March 2026, it was reported that Bazán had been sold to the New York Red Bulls for 1.1 million dollars."
+      }
+    ],
+    "drafted_by": "qwen3.6-35b-a3b on agent07",
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
+  },
+  "team": "New York Red Bulls",
+  "squad_number": 14
+}

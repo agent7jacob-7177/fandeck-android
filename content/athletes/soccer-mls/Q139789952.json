@@ -1,0 +1,144 @@
+{
+  "id": "Q139789952",
+  "name": "Owen Presthus",
+  "sport": "soccer",
+  "reviewed": false,
+  "description": "American soccer player",
+  "birth_date": "2006-02-21",
+  "birth_place": "Columbus",
+  "countries": [
+    "United States"
+  ],
+  "positions": [
+    "defender"
+  ],
+  "intro": {
+    "text": "Owen Lange Presthus is an American professional soccer player who plays as a defender for Major League Soccer club Nashville SC, on loan from the Columbus Crew.",
+    "source_url": "https://en.wikipedia.org/wiki/Owen_Presthus",
+    "licence": "CC BY-SA 4.0"
+  },
+  "teams": [
+    {
+      "team_id": "Q457163",
+      "team_name": "Columbus Crew",
+      "kind": "club",
+      "start": "2024",
+      "loan": false,
+      "stats": {}
+    },
+    {
+      "team_id": "Q47518754",
+      "team_name": "Nashville SC",
+      "kind": "club",
+      "start": "2026",
+      "loan": false,
+      "stats": {}
+    }
+  ],
+  "awards": [],
+  "facts": [
+    {
+      "text": "Presthus is the son of former professional soccer player Tom Presthus.",
+      "source_url": "https://en.wikipedia.org/wiki/Owen_Presthus"
+    },
+    {
+      "text": "Presthus signed a first team contract with the Columbus Crew on January 7, 2026.",
+      "source_url": "https://en.wikipedia.org/wiki/Owen_Presthus"
+    }
+  ],
+  "events": [
+    {
+      "date": "2025-03-19",
+      "kind": "debut",
+      "text": "Presthus made his U.S. Open Cup debut in a 4–1 victory over NY Renegades FC.",
+      "source_url": "https://en.wikipedia.org/wiki/Owen_Presthus"
+    },
+    {
+      "date": "2025-08-15",
+      "kind": "other",
+      "text": "Presthus was loaned to USL Championship side Hartford Athletic.",
+      "source_url": "https://en.wikipedia.org/wiki/Owen_Presthus"
+    }
+  ],
+  "links": {
+    "wikipedia": "https://en.wikipedia.org/wiki/Owen_Presthus"
+  },
+  "sources": [
+    "https://www.wikidata.org/wiki/Q139789952",
+    "https://en.wikipedia.org/wiki/Owen_Presthus"
+  ],
+  "review": {
+    "status": "checked",
+    "flags": [
+      "no_photo",
+      "no_club_stats",
+      "fewer_than_3_facts",
+      "no_national_spell"
+    ],
+    "evidence": [
+      {
+        "type": "fact",
+        "text": "Owen Presthus was born on February 21, 2006, in Columbus, Ohio.",
+        "quote": "Owen Lange Presthus (born February 21, 2006) is an American professional soccer player",
+        "rejected": true
+      },
+      {
+        "type": "fact",
+        "text": "Presthus is the son of former professional soccer player Tom Presthus.",
+        "quote": "Owen Presthus was born in Columbus, Ohio to former professional soccer player Tom Presthus"
+      },
+      {
+        "type": "fact",
+        "text": "Presthus has an older brother named TJ who plays for Hartford Athletic.",
+        "quote": "He has an older brother, TJ, who plays for Hartford Athletic",
+        "rejected": true,
+        "reason": "check: present-tense club or role claim"
+      },
+      {
+        "type": "fact",
+        "text": "Presthus signed an amateur contract with Columbus Crew 2 on July 7, 2023.",
+        "quote": "On July 7, 2023, while still in the academy system, Presthus signed an amateur contract with the Columbus Crew's second team",
+        "rejected": true,
+        "reason": "check: number(s) 2 not in the quote"
+      },
+      {
+        "type": "fact",
+        "text": "Presthus signed a first team contract with the Columbus Crew on January 7, 2026.",
+        "quote": "On January 7, 2026, Presthus signed a first team contract with the Columbus Crew."
+      },
+      {
+        "type": "event",
+        "text": "Presthus made his debut for Columbus Crew 2 in a 3–2 win versus Toronto FC II.",
+        "quote": "He made his debut the same day in a 3–2 win versus Toronto FC II.",
+        "rejected": true
+      },
+      {
+        "type": "event",
+        "text": "Presthus signed a professional contract with Columbus Crew 2, foregoing his scholarship to the University of Maryland.",
+        "quote": "it was announced on August 8, 2024, that he would forego his scholarship to sign a contract with the Columbus Crew's reserve team.",
+        "rejected": true
+      },
+      {
+        "type": "event",
+        "text": "Presthus made his U.S. Open Cup debut in a 4–1 victory over NY Renegades FC.",
+        "quote": "He made his U.S. Open Cup debut on March 19, 2025, a 4–1 victory over NY Renegades FC."
+      },
+      {
+        "type": "event",
+        "text": "Presthus was loaned to USL Championship side Hartford Athletic.",
+        "quote": "On August 15, 2025, it was announced that Presthus would be loaned to USL Championship side Hartford Athletic until the end of the season."
+      },
+      {
+        "type": "event",
+        "text": "Nashville SC acquired Presthus on loan with a purchase option.",
+        "quote": "On August 31, 2026, Nashville SC acquired Presthus on loan with a purchase option.",
+        "rejected": true,
+        "reason": "check: transfer that repeats a team spell"
+      }
+    ],
+    "drafted_by": "qwen3.6-35b-a3b on agenta7",
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
+  },
+  "team": "Nashville SC",
+  "squad_number": 17
+}

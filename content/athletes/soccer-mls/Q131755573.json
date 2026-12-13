@@ -1,0 +1,135 @@
+{
+  "id": "Q131755573",
+  "name": "Tate Johnson",
+  "sport": "soccer",
+  "reviewed": false,
+  "description": "American soccer player",
+  "birth_date": "2005-07-10",
+  "birth_place": "Salt Lake City",
+  "countries": [
+    "United States"
+  ],
+  "positions": [
+    "defender"
+  ],
+  "height_cm": 170,
+  "intro": {
+    "text": "Tate Johnson is an American soccer player who plays as a defender for Major League Soccer club Vancouver Whitecaps FC.",
+    "source_url": "https://en.wikipedia.org/wiki/Tate_Johnson",
+    "licence": "CC BY-SA 4.0"
+  },
+  "teams": [
+    {
+      "team_id": "Q196107",
+      "team_name": "Vancouver Whitecaps FC",
+      "kind": "club",
+      "start": "2025",
+      "loan": false,
+      "stats": {}
+    }
+  ],
+  "awards": [],
+  "facts": [
+    {
+      "text": "He is the son of former professional soccer player Brian Johnson.",
+      "source_url": "https://en.wikipedia.org/wiki/Tate_Johnson"
+    },
+    {
+      "text": "He signed a contract extension with Vancouver Whitecaps FC on August 28, 2026, through the 2029–30 season.",
+      "source_url": "https://en.wikipedia.org/wiki/Tate_Johnson"
+    }
+  ],
+  "events": [
+    {
+      "date": "2024-10-08",
+      "kind": "milestone",
+      "text": "Johnson scored his first collegiate goal in a match against the Charleston Cougars.",
+      "source_url": "https://en.wikipedia.org/wiki/Tate_Johnson"
+    },
+    {
+      "date": "2025-03-05",
+      "kind": "debut",
+      "text": "Johnson made his debut for Vancouver Whitecaps FC in the 2025 CONCACAF Champions Cup against CF Monterrey.",
+      "source_url": "https://en.wikipedia.org/wiki/Tate_Johnson"
+    },
+    {
+      "date": "2025-03-08",
+      "kind": "milestone",
+      "text": "Johnson scored his first goal in his MLS debut in a victory over CF Montréal.",
+      "source_url": "https://en.wikipedia.org/wiki/Tate_Johnson"
+    }
+  ],
+  "links": {
+    "wikipedia": "https://en.wikipedia.org/wiki/Tate_Johnson"
+  },
+  "sources": [
+    "https://www.wikidata.org/wiki/Q131755573",
+    "https://en.wikipedia.org/wiki/Tate_Johnson"
+  ],
+  "review": {
+    "status": "checked",
+    "flags": [
+      "no_photo",
+      "no_club_stats",
+      "fewer_than_3_facts",
+      "no_national_spell"
+    ],
+    "evidence": [
+      {
+        "type": "fact",
+        "text": "Tate Johnson was born on July 10, 2005.",
+        "quote": "Tate Johnson (born July 10, 2005)",
+        "rejected": true,
+        "reason": "check: only repeats the birth date"
+      },
+      {
+        "type": "fact",
+        "text": "He is the son of former professional soccer player Brian Johnson.",
+        "quote": "Johnson is the son of former professional soccer player Brian Johnson."
+      },
+      {
+        "type": "fact",
+        "text": "Johnson was selected 15th overall by Vancouver Whitecaps FC in the first round of the 2025 MLS SuperDraft.",
+        "quote": "He was then selected the first round (15th overall) by Vancouver Whitecaps FC.",
+        "rejected": true,
+        "reason": "check: number(s) 2025 not in the quote"
+      },
+      {
+        "type": "fact",
+        "text": "He signed a contract extension with Vancouver Whitecaps FC on August 28, 2026, through the 2029–30 season.",
+        "quote": "On August 28, 2026, Johnson signed an extension through the 2029–30 Major League Soccer season"
+      },
+      {
+        "type": "event",
+        "text": "Johnson made his professional debut for Tampa Bay Rowdies in a U.S. Open Cup match against The Villages SC.",
+        "quote": "He made his debut on April 5, 2022, in a U.S. Open Cup match against The Villages SC.",
+        "rejected": true
+      },
+      {
+        "type": "event",
+        "text": "Johnson made his collegiate debut for the University of North Carolina against the UAB Blazers.",
+        "quote": "He made his debut on August 22 against the UAB Blazers.",
+        "rejected": true
+      },
+      {
+        "type": "event",
+        "text": "Johnson scored his first collegiate goal in a match against the Charleston Cougars.",
+        "quote": "On October 8, 2024, he scored his first collegiate goal in a match against the Charleston Cougars."
+      },
+      {
+        "type": "event",
+        "text": "Johnson made his debut for Vancouver Whitecaps FC in the 2025 CONCACAF Champions Cup against CF Monterrey.",
+        "quote": "On March 5, 2025, he made his debut for the club in the 2025 CONCACAF Champions Cup against Mexican side CF Monterrey."
+      },
+      {
+        "type": "event",
+        "text": "Johnson scored his first goal in his MLS debut in a victory over CF Montréal.",
+        "quote": "On March 8, 2025, he scored his first goal in his MLS debut, in a victory over CF Montréal."
+      }
+    ],
+    "drafted_by": "qwen3.6-35b-a3b on agent07",
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
+  },
+  "team": "Vancouver Whitecaps FC",
+  "squad_number": 28
+}

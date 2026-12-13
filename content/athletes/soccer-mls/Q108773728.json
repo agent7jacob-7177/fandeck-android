@@ -1,0 +1,137 @@
+{
+  "id": "Q108773728",
+  "name": "Kwasi Poku",
+  "sport": "soccer",
+  "reviewed": false,
+  "description": "Canadian soccer player",
+  "birth_date": "2003-02-06",
+  "birth_place": "Brampton",
+  "countries": [
+    "Canada"
+  ],
+  "positions": [
+    "forward"
+  ],
+  "intro": {
+    "text": "Kwasi Poku is a Canadian professional soccer player who currently plays for Major League Soccer club Vancouver Whitecaps FC and the Canadian national team.",
+    "source_url": "https://en.wikipedia.org/wiki/Kwasi_Poku",
+    "licence": "CC BY-SA 4.0"
+  },
+  "teams": [
+    {
+      "team_id": "Q196107",
+      "team_name": "Vancouver Whitecaps FC",
+      "kind": "club",
+      "start": "2026",
+      "loan": false,
+      "stats": {}
+    }
+  ],
+  "awards": [],
+  "facts": [
+    {
+      "text": "Poku transferred to RWD Molenbeek in August 2024 for a CPL-record transfer fee.",
+      "source_url": "https://en.wikipedia.org/wiki/Kwasi_Poku"
+    },
+    {
+      "text": "Poku transferred to Vancouver Whitecaps FC on July 30, 2026.",
+      "source_url": "https://en.wikipedia.org/wiki/Kwasi_Poku"
+    }
+  ],
+  "events": [
+    {
+      "date": "2022-02-16",
+      "kind": "debut",
+      "text": "Poku made his debut for Forge FC in a CONCACAF Champions League match against Cruz Azul.",
+      "source_url": "https://en.wikipedia.org/wiki/Kwasi_Poku"
+    },
+    {
+      "date": "2025-01",
+      "kind": "injury",
+      "text": "Poku underwent surgery for a hip injury and missed the remainder of the season.",
+      "source_url": "https://en.wikipedia.org/wiki/Kwasi_Poku"
+    }
+  ],
+  "links": {
+    "wikipedia": "https://en.wikipedia.org/wiki/Kwasi_Poku"
+  },
+  "sources": [
+    "https://www.wikidata.org/wiki/Q108773728",
+    "https://en.wikipedia.org/wiki/Kwasi_Poku"
+  ],
+  "review": {
+    "status": "checked",
+    "flags": [
+      "no_photo",
+      "no_club_stats",
+      "fewer_than_3_facts",
+      "record_claim",
+      "no_national_spell"
+    ],
+    "evidence": [
+      {
+        "type": "fact",
+        "text": "Kwasi Poku was born on February 6, 2003.",
+        "quote": "Kwasi Poku (born February 6, 2003)",
+        "rejected": true,
+        "reason": "check: only repeats the birth date"
+      },
+      {
+        "type": "fact",
+        "text": "Poku transferred to RWD Molenbeek in August 2024 for a CPL-record transfer fee.",
+        "quote": "On August 21, 2024, Poku transferred to RWD Molenbeek of the Challenger Pro League for an undisclosed CPL-record transfer fee."
+      },
+      {
+        "type": "fact",
+        "text": "Poku helped Forge FC win their fourth league title in October 2023.",
+        "quote": "In October of the same year, he helped Forge win their fourth league title, following a 2–1 win over Cavalry FC in the play-off final.",
+        "rejected": true,
+        "reason": "check: number(s) 2023 not in the quote"
+      },
+      {
+        "type": "fact",
+        "text": "Poku made his senior debut for the Canadian national team on October 15, 2024.",
+        "quote": "He made his debut in that match, in a substitute appearance, on October 15.",
+        "rejected": true
+      },
+      {
+        "type": "fact",
+        "text": "Poku transferred to Vancouver Whitecaps FC on July 30, 2026.",
+        "quote": "On July 30, 2026, Poku transferred to Major League Soccer side Vancouver Whitecaps FC for an undisclosed amount."
+      },
+      {
+        "type": "event",
+        "text": "Poku made his debut for Toronto FC III against Alliance United.",
+        "quote": "making his debut on July 31 against Alliance United.",
+        "rejected": true
+      },
+      {
+        "type": "event",
+        "text": "Poku made his debut for Toronto FC II against North Carolina FC.",
+        "quote": "He made his debut on October 1, 2021, against North Carolina FC.",
+        "rejected": true
+      },
+      {
+        "type": "event",
+        "text": "Poku made his debut for Forge FC in a CONCACAF Champions League match against Cruz Azul.",
+        "quote": "He made his debut for his new club on February 16 in a 2022 CONCACAF Champions League  match against Cruz Azul."
+      },
+      {
+        "type": "event",
+        "text": "Poku transferred to RWD Molenbeek.",
+        "quote": "On August 21, 2024, Poku transferred to RWD Molenbeek of the Challenger Pro League for an undisclosed CPL-record transfer fee.",
+        "rejected": true,
+        "reason": "check: same quote as a kept fact"
+      },
+      {
+        "type": "event",
+        "text": "Poku underwent surgery for a hip injury and missed the remainder of the season.",
+        "quote": "In January 2025, he underwent surgery for a hip injury, forcing him to miss the remainder of the season."
+      }
+    ],
+    "drafted_by": "qwen3.6-35b-a3b on agent07",
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
+  },
+  "team": "Vancouver Whitecaps FC",
+  "squad_number": 22
+}

@@ -1,0 +1,154 @@
+{
+  "id": "Q27553588",
+  "name": "Enea Mihaj",
+  "sport": "soccer",
+  "reviewed": false,
+  "description": "Albanian association football player",
+  "birth_date": "1998-07-05",
+  "birth_place": "Rhodes",
+  "countries": [
+    "Albania"
+  ],
+  "positions": [
+    "defender"
+  ],
+  "height_cm": 183,
+  "intro": {
+    "text": "Enea Mihaj is an Albanian professional footballer who plays as a centre-back for Major League Soccer club Atlanta United FC and the Albania national team.",
+    "source_url": "https://en.wikipedia.org/wiki/Enea_Mihaj",
+    "licence": "CC BY-SA 4.0"
+  },
+  "photo": {
+    "url": "https://upload.wikimedia.org/wikipedia/commons/b/b2/Enea_Mihaj_2020.png",
+    "page_url": "https://commons.wikimedia.org/wiki/File:Enea_Mihaj_2020.png",
+    "credit": "PAOK FC / ΠΑΕ ΠΑΟΚ",
+    "licence": "CC BY 3.0",
+    "licence_url": "https://creativecommons.org/licenses/by/3.0"
+  },
+  "teams": [
+    {
+      "team_id": "Q1460053",
+      "team_name": "Panetolikos F.C.",
+      "kind": "club",
+      "start": "2017",
+      "end": "2019",
+      "loan": false,
+      "stats": {}
+    },
+    {
+      "team_id": "Q204888",
+      "team_name": "PAOK FC",
+      "kind": "club",
+      "start": "2019",
+      "end": "2022",
+      "loan": false,
+      "stats": {}
+    },
+    {
+      "team_id": "Q1387105",
+      "team_name": "FC Famalicão",
+      "kind": "club",
+      "start": "2022",
+      "end": "2025",
+      "loan": false,
+      "stats": {}
+    },
+    {
+      "team_id": "Q16836317",
+      "team_name": "Atlanta United FC",
+      "kind": "club",
+      "start": "2025",
+      "loan": false,
+      "stats": {}
+    }
+  ],
+  "awards": [],
+  "facts": [
+    {
+      "text": "Mihaj signed with PAOK on 21 June 2019.",
+      "source_url": "https://en.wikipedia.org/wiki/Enea_Mihaj"
+    },
+    {
+      "text": "Mihaj scored his first goal for PAOK in a 1–0 away victory against Olympiacos.",
+      "source_url": "https://en.wikipedia.org/wiki/Enea_Mihaj"
+    }
+  ],
+  "events": [],
+  "links": {
+    "wikipedia": "https://en.wikipedia.org/wiki/Enea_Mihaj"
+  },
+  "sources": [
+    "https://www.wikidata.org/wiki/Q27553588",
+    "https://en.wikipedia.org/wiki/Enea_Mihaj",
+    "https://commons.wikimedia.org/wiki/File:Enea_Mihaj_2020.png"
+  ],
+  "review": {
+    "status": "checked",
+    "flags": [
+      "no_club_stats",
+      "fewer_than_3_facts",
+      "no_national_spell"
+    ],
+    "evidence": [
+      {
+        "type": "fact",
+        "text": "Enea Mihaj was born on 5 July 1998.",
+        "quote": "born 5 July 1998",
+        "rejected": true,
+        "reason": "check: only repeats the birth date"
+      },
+      {
+        "type": "fact",
+        "text": "Mihaj signed with PAOK on 21 June 2019.",
+        "quote": "On 21 June 2019, Mihaj signed with PAOK."
+      },
+      {
+        "type": "fact",
+        "text": "Mihaj won the Greek Cup with PAOK in the 2020–21 season.",
+        "quote": "Greek Cup: 2020–21",
+        "rejected": true
+      },
+      {
+        "type": "fact",
+        "text": "Mihaj scored his first goal for PAOK in a 1–0 away victory against Olympiacos.",
+        "quote": "On 12 July 2020, he scored his first goal for PAOK in a 1–0 away victory against Olympiacos in the 90th minute."
+      },
+      {
+        "type": "event",
+        "text": "Enea Mihaj made his professional debut for Panetolikos in a cup match against PAOK.",
+        "quote": "he made his professional debut on 11 January 2017 in a cup match against PAOK",
+        "rejected": true
+      },
+      {
+        "type": "event",
+        "text": "Enea Mihaj scored his first goal for PAOK against Olympiacos.",
+        "quote": "On 12 July 2020, he scored his first goal for PAOK in a 1–0 away victory against Olympiacos in the 90th minute.",
+        "rejected": true,
+        "reason": "check: same quote as a kept fact"
+      },
+      {
+        "type": "event",
+        "text": "Enea Mihaj signed a three-year contract with Famalicão.",
+        "quote": "On 15 August 2022, Mihaj signed a three-year contract with Primeira Liga club Famalicão.",
+        "rejected": true,
+        "reason": "check: transfer that repeats a team spell"
+      },
+      {
+        "type": "event",
+        "text": "Enea Mihaj made his international debut for Albania in a match against Scotland.",
+        "quote": "He made his international debut in the 2–0 away loss to Scotland, entering in the last minutes of the match.",
+        "rejected": true
+      },
+      {
+        "type": "event",
+        "text": "Enea Mihaj was part of the PAOK squad that won the Greek Cup.",
+        "quote": "Greek Cup: 2020–21",
+        "rejected": true
+      }
+    ],
+    "drafted_by": "qwen3.6-35b-a3b on agenta7",
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
+  },
+  "team": "Atlanta United FC",
+  "squad_number": 4
+}

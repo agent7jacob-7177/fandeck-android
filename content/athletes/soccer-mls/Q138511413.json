@@ -1,0 +1,127 @@
+{
+  "id": "Q138511413",
+  "name": "Bryan Zamblé",
+  "sport": "soccer",
+  "reviewed": false,
+  "description": "Ivorian footballer",
+  "birth_date": "2008-02-19",
+  "birth_place": "Abidjan",
+  "countries": [
+    "Ivory Coast"
+  ],
+  "positions": [
+    "forward"
+  ],
+  "intro": {
+    "text": "Bi Voli Bryan Christian Zamblé is an Ivorian professional footballer who plays as a winger for Major League Soccer side San Diego FC.",
+    "source_url": "https://en.wikipedia.org/wiki/Bryan_Zambl%C3%A9",
+    "licence": "CC BY-SA 4.0"
+  },
+  "photo": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/93/Bryan_Zamble_Red_Bulls_v_San_Diego_10_October_2026-046.jpg/960px-Bryan_Zamble_Red_Bulls_v_San_Diego_10_October_2026-046.jpg",
+    "page_url": "https://commons.wikimedia.org/wiki/File:Bryan_Zamble_Red_Bulls_v_San_Diego_10_October_2026-046.jpg",
+    "credit": "Bryan Berlin",
+    "licence": "CC BY-SA 4.0",
+    "licence_url": "https://creativecommons.org/licenses/by-sa/4.0"
+  },
+  "teams": [
+    {
+      "team_id": "Q118945347",
+      "team_name": "San Diego FC",
+      "kind": "club",
+      "start": "2026",
+      "loan": false,
+      "stats": {}
+    }
+  ],
+  "awards": [],
+  "facts": [
+    {
+      "text": "Zamblé joined the Right to Dream Academy in Ghana at the age of 11.",
+      "source_url": "https://en.wikipedia.org/wiki/Bryan_Zambl%C3%A9"
+    },
+    {
+      "text": "Zamblé signed a one-year deal with San Diego FC on 19 February 2026.",
+      "source_url": "https://en.wikipedia.org/wiki/Bryan_Zambl%C3%A9"
+    },
+    {
+      "text": "Zamblé scored his first professional goal on 21 February 2026.",
+      "source_url": "https://en.wikipedia.org/wiki/Bryan_Zambl%C3%A9"
+    }
+  ],
+  "events": [
+    {
+      "date": "2026-02-21",
+      "kind": "debut",
+      "text": "Zamblé made his professional debut as a substitute against CF Montréal.",
+      "source_url": "https://en.wikipedia.org/wiki/Bryan_Zambl%C3%A9"
+    }
+  ],
+  "links": {
+    "wikipedia": "https://en.wikipedia.org/wiki/Bryan_Zambl%C3%A9"
+  },
+  "sources": [
+    "https://www.wikidata.org/wiki/Q138511413",
+    "https://en.wikipedia.org/wiki/Bryan_Zambl%C3%A9",
+    "https://commons.wikimedia.org/wiki/File:Bryan_Zamble_Red_Bulls_v_San_Diego_10_October_2026-046.jpg"
+  ],
+  "review": {
+    "status": "checked",
+    "flags": [
+      "no_club_stats",
+      "no_national_spell"
+    ],
+    "evidence": [
+      {
+        "type": "fact",
+        "text": "Bryan Zamblé was born on 19 February 2008.",
+        "quote": "Bi Voli Bryan Christian Zamblé (born 19 February 2008)",
+        "rejected": true,
+        "reason": "check: only repeats the birth date"
+      },
+      {
+        "type": "fact",
+        "text": "Zamblé joined the Right to Dream Academy in Ghana at the age of 11.",
+        "quote": "Zamblé joined the Right to Dream Academy in Ghana when he was 11-years old"
+      },
+      {
+        "type": "fact",
+        "text": "Zamblé signed a one-year deal with San Diego FC on 19 February 2026.",
+        "quote": "On 19 February 2026, Zamblé signed a one-year deal with Major League Soccer side San Diego FC"
+      },
+      {
+        "type": "fact",
+        "text": "Zamblé scored his first professional goal on 21 February 2026.",
+        "quote": "Just two days later on 21 February 2026, Zamblé appeared as an 81st-minute substitute against CF Montréal and scored his first professional goal"
+      },
+      {
+        "type": "event",
+        "text": "Zamblé signed with San Diego FC.",
+        "quote": "On 19 February 2026, Zamblé signed a one-year deal with Major League Soccer side San Diego FC",
+        "rejected": true,
+        "reason": "check: same quote as a kept fact"
+      },
+      {
+        "type": "event",
+        "text": "Zamblé made his professional debut as a substitute against CF Montréal.",
+        "quote": "Just two days later on 21 February 2026, Zamblé appeared as an 81st-minute substitute against CF Montréal"
+      },
+      {
+        "type": "event",
+        "text": "Zamblé scored his first professional goal in a 5–0 win against CF Montréal.",
+        "quote": "scored his first professional goal in a 5–0 win",
+        "rejected": true
+      },
+      {
+        "type": "event",
+        "text": "Zamblé scored the winning goal in a 1–0 Leagues Cup victory over Club Tijuana.",
+        "quote": "He scored his first goal in the Leagues Cup, netting the winning goal in a 1–0 victory over Club Tijuana",
+        "rejected": true
+      }
+    ],
+    "drafted_by": "qwen3.6-35b-a3b on agent07",
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
+  },
+  "team": "San Diego FC",
+  "squad_number": 14
+}

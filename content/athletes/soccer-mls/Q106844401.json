@@ -1,0 +1,133 @@
+{
+  "id": "Q106844401",
+  "name": "Cody Baker",
+  "sport": "soccer",
+  "reviewed": false,
+  "description": "American soccer player",
+  "birth_date": "2004-01-07",
+  "birth_place": "Issaquah",
+  "countries": [
+    "United States"
+  ],
+  "positions": [
+    "defender"
+  ],
+  "height_cm": 178,
+  "intro": {
+    "text": "Cody Baker is an American professional soccer player who plays as a center-back or right-back for Major League Soccer club New England Revolution, on loan from Seattle Sounders FC.",
+    "source_url": "https://en.wikipedia.org/wiki/Cody_Baker",
+    "licence": "CC BY-SA 4.0"
+  },
+  "teams": [
+    {
+      "team_id": "Q632511",
+      "team_name": "Seattle Sounders FC",
+      "kind": "club",
+      "start": "2023",
+      "loan": false,
+      "stats": {}
+    },
+    {
+      "team_id": "Q309095",
+      "team_name": "New England Revolution",
+      "kind": "club",
+      "start": "2026",
+      "loan": false,
+      "stats": {}
+    }
+  ],
+  "awards": [],
+  "facts": [
+    {
+      "text": "Baker joined the Seattle Sounders FC youth academy in 2018, where he converted from center-back to right-back.",
+      "source_url": "https://en.wikipedia.org/wiki/Cody_Baker"
+    },
+    {
+      "text": "Baker made his professional debut for Tacoma Defiance on May 13, 2021, coming on as a substitute in a 3–1 victory.",
+      "source_url": "https://en.wikipedia.org/wiki/Cody_Baker"
+    }
+  ],
+  "events": [
+    {
+      "date": "2021-07-21",
+      "kind": "other",
+      "text": "Baker signed a professional contract with Tacoma Defiance.",
+      "source_url": "https://en.wikipedia.org/wiki/Cody_Baker"
+    }
+  ],
+  "links": {
+    "wikipedia": "https://en.wikipedia.org/wiki/Cody_Baker"
+  },
+  "sources": [
+    "https://www.wikidata.org/wiki/Q106844401",
+    "https://en.wikipedia.org/wiki/Cody_Baker"
+  ],
+  "review": {
+    "status": "checked",
+    "flags": [
+      "no_photo",
+      "no_club_stats",
+      "fewer_than_3_facts",
+      "no_national_spell"
+    ],
+    "evidence": [
+      {
+        "type": "fact",
+        "text": "Cody Baker was born on January 7, 2004, in Issaquah, Washington.",
+        "quote": "Cody Baker (born January 7, 2004) is an American professional soccer player... Baker was born in Issaquah, Washington.",
+        "rejected": true
+      },
+      {
+        "type": "fact",
+        "text": "Baker joined the Seattle Sounders FC youth academy in 2018, where he converted from center-back to right-back.",
+        "quote": "Baker joined the youth academy of Major League Soccer club Seattle Sounders FC in 2018. While in the academy, Baker began as a center-back before converting to right-back."
+      },
+      {
+        "type": "fact",
+        "text": "Baker signed a four-year Homegrown Player contract with Seattle Sounders FC on May 16, 2023.",
+        "quote": "Baker earned his first MLS start the following week against the Houston Dynamo and signed a four-year Homegrown Player contract with the Sounders on May 16.",
+        "rejected": true
+      },
+      {
+        "type": "fact",
+        "text": "Baker made his professional debut for Tacoma Defiance on May 13, 2021, coming on as a substitute in a 3–1 victory.",
+        "quote": "On May 13, 2021, Baker made his professional debut for Sounders FC's USL Championship affiliate Tacoma Defiance against San Diego Loyal, coming on as a 79th-minute substitute in a 3–1 victory."
+      },
+      {
+        "type": "event",
+        "text": "Baker made his professional debut for Tacoma Defiance against San Diego Loyal.",
+        "quote": "On May 13, 2021, Baker made his professional debut for Sounders FC's USL Championship affiliate Tacoma Defiance against San Diego Loyal, coming on as a 79th-minute substitute in a 3–1 victory.",
+        "rejected": true,
+        "reason": "check: same quote as a kept fact"
+      },
+      {
+        "type": "event",
+        "text": "Baker signed a professional contract with Tacoma Defiance.",
+        "quote": "On July 21, 2021, Baker signed a professional contract with Tacoma."
+      },
+      {
+        "type": "event",
+        "text": "Baker made his MLS debut as a substitute against Sporting Kansas City.",
+        "quote": "He signed a short-term agreement with the Sounders the following month and made his MLS debut as a substitute against Sporting Kansas City on May 7.",
+        "rejected": true
+      },
+      {
+        "type": "event",
+        "text": "Baker signed a four-year Homegrown Player contract with Seattle Sounders FC.",
+        "quote": "Baker earned his first MLS start the following week against the Houston Dynamo and signed a four-year Homegrown Player contract with the Sounders on May 16.",
+        "rejected": true
+      },
+      {
+        "type": "event",
+        "text": "Baker was loaned to the New England Revolution for the remainder of the 2026 season.",
+        "quote": "He was loaned to the New England Revolution on July 15, 2026, for the remainder of the 2026 season in exchange for a 2027 MLS SuperDraft first-round pick.",
+        "rejected": true,
+        "reason": "check: transfer that repeats a team spell"
+      }
+    ],
+    "drafted_by": "qwen3.6-35b-a3b on agenta7",
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
+  },
+  "team": "New England Revolution",
+  "squad_number": 15
+}

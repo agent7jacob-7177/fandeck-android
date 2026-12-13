@@ -1,0 +1,89 @@
+{
+  "id": "Q99314924",
+  "name": "Warren Madrigal",
+  "sport": "soccer",
+  "reviewed": false,
+  "description": "Costa Rican footballer",
+  "birth_date": "2004-07-24",
+  "birth_place": "San José",
+  "countries": [
+    "Costa Rica"
+  ],
+  "positions": [
+    "forward"
+  ],
+  "height_cm": 185,
+  "intro": {
+    "text": "Warren Steven Madrigal Molina is a Costa Rican professional footballer who plays as a forward for Major League Soccer club Nashville SC and the Costa Rica national team.",
+    "source_url": "https://en.wikipedia.org/wiki/Warren_Madrigal",
+    "licence": "CC BY-SA 4.0"
+  },
+  "photo": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d7/Warren_Madrigal_entrenando.jpg/960px-Warren_Madrigal_entrenando.jpg",
+    "page_url": "https://commons.wikimedia.org/wiki/File:Warren_Madrigal_entrenando.jpg",
+    "credit": "Jdmunacr",
+    "licence": "CC0",
+    "licence_url": "http://creativecommons.org/publicdomain/zero/1.0/deed.en"
+  },
+  "teams": [
+    {
+      "team_id": "Q47518754",
+      "team_name": "Nashville SC",
+      "kind": "club",
+      "start": "2026",
+      "loan": false,
+      "stats": {}
+    }
+  ],
+  "awards": [],
+  "facts": [],
+  "events": [],
+  "links": {
+    "wikipedia": "https://en.wikipedia.org/wiki/Warren_Madrigal"
+  },
+  "sources": [
+    "https://www.wikidata.org/wiki/Q99314924",
+    "https://en.wikipedia.org/wiki/Warren_Madrigal",
+    "https://commons.wikimedia.org/wiki/File:Warren_Madrigal_entrenando.jpg"
+  ],
+  "review": {
+    "status": "checked",
+    "flags": [
+      "no_club_stats",
+      "fewer_than_3_facts",
+      "no_facts",
+      "no_national_spell"
+    ],
+    "evidence": [
+      {
+        "type": "fact",
+        "text": "Warren Madrigal was born on 24 July 2004.",
+        "quote": "Warren Steven Madrigal Molina (born 24 July 2004)",
+        "rejected": true,
+        "reason": "check: only repeats the birth date"
+      },
+      {
+        "type": "fact",
+        "text": "He plays as a forward for the Costa Rica national team.",
+        "quote": "plays as a forward for ... the Costa Rica national team",
+        "rejected": true
+      },
+      {
+        "type": "fact",
+        "text": "Madrigal won the Liga FPD Clausura 2021 title with Deportivo Saprissa.",
+        "quote": "Liga FPD: Clausura 2021",
+        "rejected": true
+      },
+      {
+        "type": "event",
+        "text": "Warren Madrigal won the Liga FPD Clausura championship with Deportivo Saprissa.",
+        "quote": "Liga FPD: Clausura 2021",
+        "rejected": true
+      }
+    ],
+    "drafted_by": "qwen3.6-35b-a3b on agenta7",
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
+  },
+  "team": "Nashville SC",
+  "squad_number": 41
+}

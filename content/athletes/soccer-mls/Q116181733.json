@@ -1,0 +1,133 @@
+{
+  "id": "Q116181733",
+  "name": "Sergio Oregel",
+  "sport": "soccer",
+  "reviewed": false,
+  "description": "American soccer player",
+  "birth_date": "2005-05-16",
+  "birth_place": "Evergreen Park",
+  "countries": [
+    "United States"
+  ],
+  "positions": [
+    "midfielder"
+  ],
+  "height_cm": 175,
+  "intro": {
+    "text": "Sergio Oregel Jr. is an American professional soccer player who plays as a midfielder for Major League Soccer club Chicago Fire.",
+    "source_url": "https://en.wikipedia.org/wiki/Sergio_Oregel",
+    "licence": "CC BY-SA 4.0"
+  },
+  "photo": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1a/Sergio_Oregel_Philadelphia_Chicago_10.26.25-012_%28cropped%29.jpg/960px-Sergio_Oregel_Philadelphia_Chicago_10.26.25-012_%28cropped%29.jpg",
+    "page_url": "https://commons.wikimedia.org/wiki/File:Sergio_Oregel_Philadelphia_Chicago_10.26.25-012_(cropped).jpg",
+    "credit": "Bryan Berlin",
+    "licence": "CC BY-SA 4.0",
+    "licence_url": "https://creativecommons.org/licenses/by-sa/4.0"
+  },
+  "teams": [
+    {
+      "team_id": "Q308683",
+      "team_name": "Chicago Fire FC",
+      "kind": "club",
+      "start": "2022",
+      "loan": false,
+      "stats": {}
+    }
+  ],
+  "awards": [],
+  "facts": [
+    {
+      "text": "Oregel signed a homegrown player deal with the Chicago Fire senior team on October 23, 2021.",
+      "source_url": "https://en.wikipedia.org/wiki/Sergio_Oregel"
+    }
+  ],
+  "events": [
+    {
+      "date": "2021-07-03",
+      "kind": "milestone",
+      "text": "Oregel helped his academy team win the inaugural MLS NEXT under-19 Championship.",
+      "source_url": "https://en.wikipedia.org/wiki/Sergio_Oregel"
+    },
+    {
+      "date": "2022",
+      "kind": "other",
+      "text": "Oregel made 17 appearances for the club's MLS Next Pro side.",
+      "source_url": "https://en.wikipedia.org/wiki/Sergio_Oregel"
+    },
+    {
+      "date": "2023",
+      "kind": "milestone",
+      "text": "Oregel appeared in the 2023 Pan American Games, finishing 4th with the U.S.",
+      "source_url": "https://en.wikipedia.org/wiki/Sergio_Oregel"
+    }
+  ],
+  "links": {
+    "wikipedia": "https://en.wikipedia.org/wiki/Sergio_Oregel"
+  },
+  "sources": [
+    "https://www.wikidata.org/wiki/Q116181733",
+    "https://en.wikipedia.org/wiki/Sergio_Oregel",
+    "https://commons.wikimedia.org/wiki/File:Sergio_Oregel_Philadelphia_Chicago_10.26.25-012_(cropped).jpg"
+  ],
+  "review": {
+    "status": "checked",
+    "flags": [
+      "no_club_stats",
+      "fewer_than_3_facts",
+      "no_national_spell"
+    ],
+    "evidence": [
+      {
+        "type": "fact",
+        "text": "Sergio Oregel Jr. was born on May 16, 2005.",
+        "quote": "Sergio Oregel Jr. (born May 16, 2005)",
+        "rejected": true,
+        "reason": "check: only repeats the birth date"
+      },
+      {
+        "type": "fact",
+        "text": "Oregel joined the Chicago Fire academy in 2018.",
+        "quote": "Oregel joined the academy in 2018.",
+        "rejected": true
+      },
+      {
+        "type": "fact",
+        "text": "He earned the MLS NEXT U-19 Golden Ball in 2021.",
+        "quote": "Oregel earned the MLS NEXT U-19 Golden Ball",
+        "rejected": true
+      },
+      {
+        "type": "fact",
+        "text": "Oregel signed a homegrown player deal with the Chicago Fire senior team on October 23, 2021.",
+        "quote": "On October 23, 2021, it was announced that Oregel had signed a homegrown player deal with the Chicago Fire senior team"
+      },
+      {
+        "type": "event",
+        "text": "Oregel helped his academy team win the inaugural MLS NEXT under-19 Championship.",
+        "quote": "In his final season with the academy in 2021, Oregel helped the team win the inaugural MLS NEXT under-19 Championship on July 3."
+      },
+      {
+        "type": "event",
+        "text": "It was announced that Oregel signed a homegrown player deal with the Chicago Fire senior team.",
+        "quote": "On October 23, 2021, it was announced that Oregel had signed a homegrown player deal with the Chicago Fire senior team",
+        "rejected": true,
+        "reason": "check: same quote as a kept fact"
+      },
+      {
+        "type": "event",
+        "text": "Oregel made 17 appearances for the club's MLS Next Pro side.",
+        "quote": "In 2022, Oregel spent the majority of the season with the club's MLS Next Pro side, where he made 17 appearances."
+      },
+      {
+        "type": "event",
+        "text": "Oregel appeared in the 2023 Pan American Games, finishing 4th with the U.S.",
+        "quote": "He also appeared in the 2023 Pan American Games, finishing 4th overall with the U.S."
+      }
+    ],
+    "drafted_by": "qwen3.6-35b-a3b on agenta7",
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
+  },
+  "team": "Chicago Fire FC",
+  "squad_number": 35
+}
