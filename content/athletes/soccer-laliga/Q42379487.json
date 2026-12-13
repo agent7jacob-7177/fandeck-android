@@ -2,7 +2,7 @@
   "id": "Q42379487",
   "name": "Roger Brugué",
   "sport": "soccer",
-  "reviewed": false,
+  "reviewed": true,
   "description": "Spanish association football player",
   "birth_date": "1996-11-04",
   "birth_place": "Bàscara",
@@ -45,7 +45,7 @@
     "https://en.wikipedia.org/wiki/Roger_Brugu%C3%A9"
   ],
   "review": {
-    "status": "checked",
+    "status": "approved",
     "flags": [
       "no_photo",
       "no_club_stats",
@@ -105,7 +105,8 @@
         "rejected": true
       }
     ],
-    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check",
+    "approved_by": "Opus spot check, task 830"
   },
   "team": "Levante",
   "squad_number": 7

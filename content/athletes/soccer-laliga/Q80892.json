@@ -2,7 +2,7 @@
   "id": "Q80892",
   "name": "Isco",
   "sport": "soccer",
-  "reviewed": false,
+  "reviewed": true,
   "description": "Spanish association football player",
   "birth_date": "1992-04-21",
   "birth_place": "Benalmádena",
@@ -201,10 +201,6 @@
       "source_url": "https://en.wikipedia.org/wiki/Isco"
     },
     {
-      "text": "Isco won five UEFA Champions League titles with Real Madrid.",
-      "source_url": "https://en.wikipedia.org/wiki/Isco"
-    },
-    {
       "text": "Isco made his senior international debut for Spain on 6 February 2013.",
       "source_url": "https://en.wikipedia.org/wiki/Isco"
     },
@@ -238,7 +234,7 @@
     "https://commons.wikimedia.org/wiki/File:Liver-RM_(5)_(cropped_2).jpg"
   ],
   "review": {
-    "status": "checked",
+    "status": "approved",
     "flags": [
       "no_national_spell"
     ],
@@ -257,7 +253,9 @@
       {
         "type": "fact",
         "text": "Isco won five UEFA Champions League titles with Real Madrid.",
-        "quote": "with whom he won 19 major trophies including five UEFA Champions League titles"
+        "quote": "with whom he won 19 major trophies including five UEFA Champions League titles",
+        "rejected": true,
+        "reason": "spot check (task 536): trophy total with no date; quote does not name the club"
       },
       {
         "type": "fact",
@@ -300,7 +298,8 @@
         "reason": "check: same quote as a kept fact"
       }
     ],
-    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check",
+    "approved_by": "Opus spot check, task 830"
   },
   "team": "Real Betis",
   "squad_number": 22

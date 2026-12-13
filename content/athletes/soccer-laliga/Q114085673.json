@@ -2,7 +2,7 @@
   "id": "Q114085673",
   "name": "Marc Casadó",
   "sport": "soccer",
-  "reviewed": false,
+  "reviewed": true,
   "description": "Spanish footballer",
   "birth_date": "2003-09-14",
   "birth_place": "Sant Pere de Vilamajor",
@@ -103,7 +103,7 @@
   "awards": [],
   "facts": [
     {
-      "text": "Casadó extended his contract with Barcelona until the summer of 2028 on 5 July 2022.",
+      "text": "On 5 July 2022, Casadó extended his contract until the summer of 2028.",
       "source_url": "https://en.wikipedia.org/wiki/Marc_Casad%C3%B3"
     },
     {
@@ -150,7 +150,7 @@
     "https://en.wikipedia.org/wiki/Marc_Casad%C3%B3"
   ],
   "review": {
-    "status": "checked",
+    "status": "approved",
     "flags": [
       "no_photo",
       "no_national_spell"
@@ -165,8 +165,10 @@
       },
       {
         "type": "fact",
-        "text": "Casadó extended his contract with Barcelona until the summer of 2028 on 5 July 2022.",
-        "quote": "On 5 July 2022, he extended his contract with the club until the summer of 2028."
+        "text": "On 5 July 2022, Casadó extended his contract until the summer of 2028.",
+        "quote": "On 5 July 2022, he extended his contract with the club until the summer of 2028.",
+        "fixed_from": "Casadó extended his contract with Barcelona until the summer of 2028 on 5 July 2022.",
+        "fix_reason": "spot check (task 536): quote says 'the club'; teams list has no club for July 2022"
       },
       {
         "type": "fact",
@@ -206,7 +208,8 @@
         "reason": "check: transfer that repeats a team spell"
       }
     ],
-    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check",
+    "approved_by": "Opus spot check, task 830"
   },
   "team": "Deportivo A Coruña",
   "squad_number": 6

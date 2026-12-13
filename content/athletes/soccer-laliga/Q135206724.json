@@ -2,7 +2,7 @@
   "id": "Q135206724",
   "name": "Davinchi",
   "sport": "soccer",
-  "reviewed": false,
+  "reviewed": true,
   "description": "Spanish footballer",
   "birth_date": "2007-10-16",
   "birth_place": "Huelva",
@@ -24,17 +24,13 @@
     {
       "text": "He signed his first professional contract with Recreativo on 6 December 2023 at the age of 16.",
       "source_url": "https://en.wikipedia.org/wiki/Davinchi"
-    },
-    {
-      "text": "He became the third-youngest player to score in the third division since its establishment in 2021.",
-      "source_url": "https://en.wikipedia.org/wiki/Davinchi"
     }
   ],
   "events": [
     {
       "date": "2025-08-17",
       "kind": "debut",
-      "text": "Davinchi made his professional and top-tier debut for Getafe against RC Celta de Vigo.",
+      "text": "Davinchi made his professional and top-tier debut, starting in a 2–0 away win over RC Celta de Vigo.",
       "source_url": "https://en.wikipedia.org/wiki/Davinchi"
     }
   ],
@@ -46,7 +42,7 @@
     "https://en.wikipedia.org/wiki/Davinchi"
   ],
   "review": {
-    "status": "checked",
+    "status": "approved",
     "flags": [
       "no_photo",
       "no_teams",
@@ -79,7 +75,9 @@
       {
         "type": "fact",
         "text": "He became the third-youngest player to score in the third division since its establishment in 2021.",
-        "quote": "aged 16 years, 10 months and 9 days, he became the third-youngest player to score in the third division since its establishment in 2021"
+        "quote": "aged 16 years, 10 months and 9 days, he became the third-youngest player to score in the third division since its establishment in 2021",
+        "rejected": true,
+        "reason": "spot check (task 536): ranking with no date in the quote"
       },
       {
         "type": "fact",
@@ -114,11 +112,14 @@
       },
       {
         "type": "event",
-        "text": "Davinchi made his professional and top-tier debut for Getafe against RC Celta de Vigo.",
-        "quote": "Davinchi made his professional – and top tier – debut on 17 August 2025, starting in a 2–0 away win over RC Celta de Vigo."
+        "text": "Davinchi made his professional and top-tier debut, starting in a 2–0 away win over RC Celta de Vigo.",
+        "quote": "Davinchi made his professional – and top tier – debut on 17 August 2025, starting in a 2–0 away win over RC Celta de Vigo.",
+        "fixed_from": "Davinchi made his professional and top-tier debut for Getafe against RC Celta de Vigo.",
+        "fix_reason": "spot check (task 536): quote does not name Getafe; teams list is empty"
       }
     ],
-    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check",
+    "approved_by": "Opus spot check, task 830"
   },
   "team": "Getafe",
   "squad_number": 3

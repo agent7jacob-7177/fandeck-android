@@ -2,7 +2,7 @@
   "id": "Q65160117",
   "name": "Randy Nteka",
   "sport": "soccer",
-  "reviewed": false,
+  "reviewed": true,
   "description": "Angolan and French footballer",
   "birth_date": "1997-12-06",
   "birth_place": "Paris",
@@ -30,10 +30,6 @@
   "awards": [],
   "facts": [
     {
-      "text": "Nteka represents the Angola national team internationally.",
-      "source_url": "https://en.wikipedia.org/wiki/Randy_Nteka"
-    },
-    {
       "text": "Nteka signed a five-year contract with Rayo Vallecano on 28 July 2021.",
       "source_url": "https://en.wikipedia.org/wiki/Randy_Nteka"
     },
@@ -59,7 +55,7 @@
     "https://en.wikipedia.org/wiki/Randy_Nteka"
   ],
   "review": {
-    "status": "checked",
+    "status": "approved",
     "flags": [
       "no_photo",
       "no_club_stats",
@@ -77,7 +73,9 @@
       {
         "type": "fact",
         "text": "Nteka represents the Angola national team internationally.",
-        "quote": "Born in France, he represents Angola internationally."
+        "quote": "Born in France, he represents Angola internationally.",
+        "rejected": true,
+        "reason": "spot check (task 536): present-tense national team claim, repeats the intro"
       },
       {
         "type": "fact",
@@ -120,7 +118,8 @@
         "rejected": true
       }
     ],
-    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check",
+    "approved_by": "Opus spot check, task 830"
   },
   "team": "Rayo Vallecano",
   "squad_number": 11

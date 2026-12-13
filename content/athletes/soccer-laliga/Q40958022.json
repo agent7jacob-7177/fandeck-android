@@ -2,7 +2,7 @@
   "id": "Q40958022",
   "name": "Andoni Gorosabel",
   "sport": "soccer",
-  "reviewed": false,
+  "reviewed": true,
   "description": "Spanish association football player",
   "birth_date": "1996-08-04",
   "birth_place": "Arrasate/Mondragón",
@@ -184,7 +184,7 @@
     "https://commons.wikimedia.org/wiki/File:Gorosabel.jpg"
   ],
   "review": {
-    "status": "checked",
+    "status": "approved",
     "flags": [
       "fewer_than_3_facts",
       "no_national_spell"
@@ -243,7 +243,8 @@
         "quote": "On 19 June 2024, Athletic Bilbao announced the signing of Gorosabel on a four-year contract."
       }
     ],
-    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check",
+    "approved_by": "Opus spot check, task 830"
   },
   "team": "Espanyol",
   "squad_number": 2

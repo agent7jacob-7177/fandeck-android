@@ -2,7 +2,7 @@
   "id": "Q134995930",
   "name": "Ángel Pérez",
   "sport": "soccer",
-  "reviewed": false,
+  "reviewed": true,
   "description": "Spanish footballer (born 2002)",
   "birth_date": "2002-06-08",
   "birth_place": "Zaragoza",
@@ -51,7 +51,7 @@
     "https://en.wikipedia.org/wiki/%C3%81ngel_P%C3%A9rez_(footballer,_born_2002)"
   ],
   "review": {
-    "status": "checked",
+    "status": "approved",
     "flags": [
       "no_photo",
       "no_teams",
@@ -112,7 +112,8 @@
         "quote": "On 29 November 2026, Pérez made his mark by scoring a goal in a 2–1 victory over Real Madrid CF at the Estadio Santiago Bernabeu by dribbling past Thibaut Courtois to end Madrid’s 10 game winning streak."
       }
     ],
-    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check",
+    "approved_by": "Opus spot check, task 830"
   },
   "team": "Alavés",
   "squad_number": 7

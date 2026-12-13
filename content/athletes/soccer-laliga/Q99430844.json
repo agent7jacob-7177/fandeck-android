@@ -2,7 +2,7 @@
   "id": "Q99430844",
   "name": "Hugo Novoa",
   "sport": "soccer",
-  "reviewed": false,
+  "reviewed": true,
   "description": "Spanish association football player",
   "birth_date": "2003-01-24",
   "birth_place": "Bertamiráns",
@@ -40,10 +40,6 @@
     {
       "text": "In 2019, Novoa joined RB Leipzig after turning down interest from Real Madrid, FC Barcelona, and Valencia CF.",
       "source_url": "https://en.wikipedia.org/wiki/Hugo_Novoa"
-    },
-    {
-      "text": "Novoa became the youngest goalscorer for RB Leipzig, beating Joshua Kimmich by a month.",
-      "source_url": "https://en.wikipedia.org/wiki/Hugo_Novoa"
     }
   ],
   "events": [
@@ -64,7 +60,7 @@
     "https://commons.wikimedia.org/wiki/File:Hugo_Novoa_Training_RB_Leipzig.png"
   ],
   "review": {
-    "status": "checked",
+    "status": "approved",
     "flags": [
       "no_club_stats",
       "fewer_than_3_facts",
@@ -93,7 +89,9 @@
       {
         "type": "fact",
         "text": "Novoa became the youngest goalscorer for RB Leipzig, beating Joshua Kimmich by a month.",
-        "quote": "He became the youngest goalscorer for Leipzig, beating Joshua Kimmich by a month."
+        "quote": "He became the youngest goalscorer for Leipzig, beating Joshua Kimmich by a month.",
+        "rejected": true,
+        "reason": "spot check (task 536): club record with no date in the quote"
       },
       {
         "type": "event",
@@ -119,7 +117,8 @@
         "rejected": true
       }
     ],
-    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check",
+    "approved_by": "Opus spot check, task 830"
   },
   "team": "Alavés",
   "squad_number": 12

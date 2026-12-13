@@ -2,7 +2,7 @@
   "id": "Q112184628",
   "name": "Dean Huijsen",
   "sport": "soccer",
-  "reviewed": false,
+  "reviewed": true,
   "description": "Dutch association football player",
   "birth_date": "2005-04-14",
   "birth_place": "Amsterdam",
@@ -178,10 +178,6 @@
   "awards": [],
   "facts": [
     {
-      "text": "Huijsen became a Spanish citizen in February 2024.",
-      "source_url": "https://en.wikipedia.org/wiki/Dean_Huijsen"
-    },
-    {
       "text": "Huijsen signed for Bournemouth in July 2024 for an initial fee of €15.2 million.",
       "source_url": "https://en.wikipedia.org/wiki/Dean_Huijsen"
     },
@@ -200,7 +196,7 @@
     "https://commons.wikimedia.org/wiki/File:Dean_Huijsen_2024.jpg"
   ],
   "review": {
-    "status": "checked",
+    "status": "approved",
     "flags": [
       "no_national_spell"
     ],
@@ -214,7 +210,9 @@
       {
         "type": "fact",
         "text": "Huijsen became a Spanish citizen in February 2024.",
-        "quote": "he became a Spanish citizen in February 2024"
+        "quote": "he became a Spanish citizen in February 2024",
+        "rejected": true,
+        "reason": "spot check (task 536): citizenship, private life"
       },
       {
         "type": "fact",
@@ -257,7 +255,8 @@
         "rejected": true
       }
     ],
-    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check",
+    "approved_by": "Opus spot check, task 830"
   },
   "team": "Real Madrid",
   "squad_number": 4

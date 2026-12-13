@@ -2,7 +2,7 @@
   "id": "Q121301385",
   "name": "Pablo Cuñat",
   "sport": "soccer",
-  "reviewed": false,
+  "reviewed": true,
   "description": "Spanish footballer",
   "birth_date": "2002-04-28",
   "birth_place": "Valencia",
@@ -30,13 +30,13 @@
     {
       "date": "2017-06-13",
       "kind": "other",
-      "text": "Joined FC Barcelona's La Masia from Levante UD.",
+      "text": "Cuñat joined FC Barcelona's La Masia from Levante UD.",
       "source_url": "https://en.wikipedia.org/wiki/Pablo_Campos_(Spanish_footballer)"
     },
     {
       "date": "2025-08-16",
       "kind": "debut",
-      "text": "Made club debut and first La Liga match for Levante in a 2–1 loss to Deportivo Alavés.",
+      "text": "Cuñat made his club debut, also his first La Liga match, in a 2–1 away loss to Deportivo Alavés.",
       "source_url": "https://en.wikipedia.org/wiki/Pablo_Campos_(Spanish_footballer)"
     }
   ],
@@ -48,7 +48,7 @@
     "https://en.wikipedia.org/wiki/Pablo_Campos_(Spanish_footballer)"
   ],
   "review": {
-    "status": "checked",
+    "status": "approved",
     "flags": [
       "no_photo",
       "no_teams",
@@ -91,8 +91,10 @@
       },
       {
         "type": "event",
-        "text": "Joined FC Barcelona's La Masia from Levante UD.",
-        "quote": "Campos joined FC Barcelona's La Masia on 13 June 2017, from hometown side Levante UD."
+        "text": "Cuñat joined FC Barcelona's La Masia from Levante UD.",
+        "quote": "Campos joined FC Barcelona's La Masia on 13 June 2017, from hometown side Levante UD.",
+        "fixed_from": "Joined FC Barcelona's La Masia from Levante UD.",
+        "fix_reason": "spot check (task 536): no subject"
       },
       {
         "type": "event",
@@ -114,11 +116,14 @@
       },
       {
         "type": "event",
-        "text": "Made club debut and first La Liga match for Levante in a 2–1 loss to Deportivo Alavés.",
-        "quote": "made his club debut on 16 August 2025, in a 2–1 away loss to Deportivo Alavés; it was also his first match in La Liga."
+        "text": "Cuñat made his club debut, also his first La Liga match, in a 2–1 away loss to Deportivo Alavés.",
+        "quote": "made his club debut on 16 August 2025, in a 2–1 away loss to Deportivo Alavés; it was also his first match in La Liga.",
+        "fixed_from": "Made club debut and first La Liga match for Levante in a 2–1 loss to Deportivo Alavés.",
+        "fix_reason": "spot check (task 536): no subject; quote does not name the club and the teams list is empty"
       }
     ],
-    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check",
+    "approved_by": "Opus spot check, task 830"
   },
   "team": "Levante",
   "squad_number": 1

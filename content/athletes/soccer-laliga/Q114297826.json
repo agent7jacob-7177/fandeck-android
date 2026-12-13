@@ -2,7 +2,7 @@
   "id": "Q114297826",
   "name": "Diego Murillo",
   "sport": "soccer",
-  "reviewed": false,
+  "reviewed": true,
   "description": "Spanish association football player",
   "birth_date": "2001-03-14",
   "birth_place": "Malagón",
@@ -21,7 +21,7 @@
   "awards": [],
   "facts": [
     {
-      "text": "Murillo joined Málaga CF's youth setup in 2017 after playing for EM FB Ciudad Real and Albacete Balompié.",
+      "text": "Before joining Málaga CF's youth setup, Murillo represented EM FB Ciudad Real and Albacete Balompié.",
       "source_url": "https://en.wikipedia.org/wiki/Diego_Murillo"
     },
     {
@@ -51,7 +51,7 @@
     "https://en.wikipedia.org/wiki/Diego_Murillo"
   ],
   "review": {
-    "status": "checked",
+    "status": "approved",
     "flags": [
       "no_photo",
       "no_teams",
@@ -70,8 +70,10 @@
       },
       {
         "type": "fact",
-        "text": "Murillo joined Málaga CF's youth setup in 2017 after playing for EM FB Ciudad Real and Albacete Balompié.",
-        "quote": "joined Málaga CF's youth setup in 2017, after representing EM FB Ciudad Real and Albacete Balompié"
+        "text": "Before joining Málaga CF's youth setup, Murillo represented EM FB Ciudad Real and Albacete Balompié.",
+        "quote": "joined Málaga CF's youth setup in 2017, after representing EM FB Ciudad Real and Albacete Balompié",
+        "fixed_from": "Murillo joined Málaga CF's youth setup in 2017 after playing for EM FB Ciudad Real and Albacete Balompié.",
+        "fix_reason": "spot check (task 536): repeats event 0; kept only what the event lacks"
       },
       {
         "type": "fact",
@@ -114,7 +116,8 @@
         "rejected": true
       }
     ],
-    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check",
+    "approved_by": "Opus spot check, task 830"
   },
   "team": "Málaga",
   "squad_number": 16

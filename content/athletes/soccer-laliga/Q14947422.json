@@ -2,7 +2,7 @@
   "id": "Q14947422",
   "name": "Héctor Bellerín",
   "sport": "soccer",
-  "reviewed": false,
+  "reviewed": true,
   "description": "Spanish association football player",
   "birth_date": "1995-03-19",
   "birth_place": "Barcelona",
@@ -161,10 +161,6 @@
   "awards": [],
   "facts": [
     {
-      "text": "He won three FA Cups and two FA Community Shields during his time at Arsenal.",
-      "source_url": "https://en.wikipedia.org/wiki/H%C3%A9ctor_Beller%C3%ADn"
-    },
-    {
       "text": "He broke Theo Walcott's 40-metre Arsenal sprint record by 1/100 of a second at the beginning of the 2014–15 season.",
       "source_url": "https://en.wikipedia.org/wiki/H%C3%A9ctor_Beller%C3%ADn"
     }
@@ -173,7 +169,7 @@
     {
       "date": "2014-09-16",
       "kind": "debut",
-      "text": "Bellerín made his UEFA Champions League debut for Arsenal against Borussia Dortmund.",
+      "text": "Bellerín made his UEFA Champions League debut in a 2–0 defeat away to Borussia Dortmund.",
       "source_url": "https://en.wikipedia.org/wiki/H%C3%A9ctor_Beller%C3%ADn"
     }
   ],
@@ -189,7 +185,7 @@
     "https://commons.wikimedia.org/wiki/File:1_hector_bellerin_2015.jpg"
   ],
   "review": {
-    "status": "checked",
+    "status": "approved",
     "flags": [
       "fewer_than_3_facts",
       "record_claim",
@@ -205,7 +201,9 @@
       {
         "type": "fact",
         "text": "He won three FA Cups and two FA Community Shields during his time at Arsenal.",
-        "quote": "He played 239 games across all competitions, winning three FA Cups and two FA Community Shields"
+        "quote": "He played 239 games across all competitions, winning three FA Cups and two FA Community Shields",
+        "rejected": true,
+        "reason": "spot check (task 536): trophy total with no date; quote does not name the club"
       },
       {
         "type": "fact",
@@ -232,8 +230,10 @@
       },
       {
         "type": "event",
-        "text": "Bellerín made his UEFA Champions League debut for Arsenal against Borussia Dortmund.",
-        "quote": "Bellerín made his UEFA Champions League debut on 16 September 2014 in a 2–0 defeat away to Borussia Dortmund."
+        "text": "Bellerín made his UEFA Champions League debut in a 2–0 defeat away to Borussia Dortmund.",
+        "quote": "Bellerín made his UEFA Champions League debut on 16 September 2014 in a 2–0 defeat away to Borussia Dortmund.",
+        "fixed_from": "Bellerín made his UEFA Champions League debut for Arsenal against Borussia Dortmund.",
+        "fix_reason": "spot check (task 536): quote does not name the club; teams list has Arsenal and Watford in 2014"
       },
       {
         "type": "event",
@@ -249,7 +249,8 @@
         "reason": "check: transfer that repeats a team spell"
       }
     ],
-    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check",
+    "approved_by": "Opus spot check, task 830"
   },
   "team": "Real Betis",
   "squad_number": 2

@@ -2,7 +2,7 @@
   "id": "Q134954030",
   "name": "Salvi Esquivel",
   "sport": "soccer",
-  "reviewed": false,
+  "reviewed": true,
   "description": "Spanish footballer",
   "birth_date": "2005-09-30",
   "birth_place": "Estepona",
@@ -37,19 +37,19 @@
     {
       "date": "2019",
       "kind": "other",
-      "text": "Joined the youth sides of Málaga.",
+      "text": "Esquivel joined the youth sides of Málaga.",
       "source_url": "https://en.wikipedia.org/wiki/Salvi_Esquivel"
     },
     {
       "date": "2023-11-07",
       "kind": "injury",
-      "text": "Suffered a tachycardia episode during a UEFA Europa League match against Celtic.",
+      "text": "Esquivel had a tachycardia episode during a UEFA Europa League match against Celtic.",
       "source_url": "https://en.wikipedia.org/wiki/Salvi_Esquivel"
     },
     {
       "date": "2024-05",
       "kind": "injury",
-      "text": "Suffered a knee injury that sidelined him for most of the season.",
+      "text": "Esquivel suffered a knee injury which sidelined him for most of the season.",
       "source_url": "https://en.wikipedia.org/wiki/Salvi_Esquivel"
     }
   ],
@@ -61,7 +61,7 @@
     "https://en.wikipedia.org/wiki/Salvi_Esquivel"
   ],
   "review": {
-    "status": "checked",
+    "status": "approved",
     "flags": [
       "no_photo",
       "no_teams",
@@ -94,8 +94,10 @@
       },
       {
         "type": "event",
-        "text": "Joined the youth sides of Málaga.",
-        "quote": "joining the youth sides of Málaga in 2019"
+        "text": "Esquivel joined the youth sides of Málaga.",
+        "quote": "joining the youth sides of Málaga in 2019",
+        "fixed_from": "Joined the youth sides of Málaga.",
+        "fix_reason": "spot check (task 536): no subject"
       },
       {
         "type": "event",
@@ -106,13 +108,17 @@
       },
       {
         "type": "event",
-        "text": "Suffered a tachycardia episode during a UEFA Europa League match against Celtic.",
-        "quote": "he had a tachycardia episode during a UEFA Europa League match against Celtic on 7 November 2023"
+        "text": "Esquivel had a tachycardia episode during a UEFA Europa League match against Celtic.",
+        "quote": "he had a tachycardia episode during a UEFA Europa League match against Celtic on 7 November 2023",
+        "fixed_from": "Suffered a tachycardia episode during a UEFA Europa League match against Celtic.",
+        "fix_reason": "spot check (task 536): no subject"
       },
       {
         "type": "event",
-        "text": "Suffered a knee injury that sidelined him for most of the season.",
-        "quote": "In May 2024, Esquivel suffered a knee injury which sidelined him for most of the season."
+        "text": "Esquivel suffered a knee injury which sidelined him for most of the season.",
+        "quote": "In May 2024, Esquivel suffered a knee injury which sidelined him for most of the season.",
+        "fixed_from": "Suffered a knee injury that sidelined him for most of the season.",
+        "fix_reason": "spot check (task 536): no subject"
       },
       {
         "type": "event",
@@ -122,7 +128,8 @@
         "reason": "check: same quote as a kept fact"
       }
     ],
-    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check",
+    "approved_by": "Opus spot check, task 830"
   },
   "team": "Atlético Madrid",
   "squad_number": 25

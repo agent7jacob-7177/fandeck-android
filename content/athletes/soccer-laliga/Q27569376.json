@@ -2,7 +2,7 @@
   "id": "Q27569376",
   "name": "Trent Alexander-Arnold",
   "sport": "soccer",
-  "reviewed": false,
+  "reviewed": true,
   "description": "English association football player (born 1998)",
   "birth_date": "1998-10-07",
   "birth_place": "Liverpool",
@@ -145,7 +145,7 @@
       "source_url": "https://en.wikipedia.org/wiki/Trent_Alexander-Arnold"
     },
     {
-      "date": "2022-05-22",
+      "date": "2022-05",
       "kind": "milestone",
       "text": "Alexander-Arnold became the youngest-ever player to win six major trophies for an English club.",
       "source_url": "https://en.wikipedia.org/wiki/Trent_Alexander-Arnold"
@@ -163,7 +163,7 @@
     "https://commons.wikimedia.org/wiki/File:Trent_Alexander-Arnold_2018_(cropped).jpg"
   ],
   "review": {
-    "status": "checked",
+    "status": "approved",
     "flags": [
       "record_claim",
       "no_national_spell"
@@ -217,7 +217,9 @@
       {
         "type": "event",
         "text": "Alexander-Arnold became the youngest-ever player to win six major trophies for an English club.",
-        "quote": "In May 2022, following Liverpool's victory over Chelsea in the 2022 FA Cup Final, Alexander-Arnold became the youngest-ever player to win six major trophies, namely the FIFA Club World Cup, UEFA Champions League, UEFA Super Cup, Premier League, FA Cup and League Cup, for an English club, doing so at the age of 23 years and 219 days."
+        "quote": "In May 2022, following Liverpool's victory over Chelsea in the 2022 FA Cup Final, Alexander-Arnold became the youngest-ever player to win six major trophies, namely the FIFA Club World Cup, UEFA Champions League, UEFA Super Cup, Premier League, FA Cup and League Cup, for an English club, doing so at the age of 23 years and 219 days.",
+        "fixed_from": "Alexander-Arnold became the youngest-ever player to win six major trophies for an English club.",
+        "fix_reason": "spot check (task 536): quote gives May 2022 only"
       },
       {
         "type": "event",
@@ -226,7 +228,8 @@
         "rejected": true
       }
     ],
-    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check",
+    "approved_by": "Opus spot check, task 830"
   },
   "team": "Real Madrid",
   "squad_number": 12

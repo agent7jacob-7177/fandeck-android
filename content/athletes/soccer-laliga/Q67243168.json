@@ -2,7 +2,7 @@
   "id": "Q67243168",
   "name": "Troy Parrott",
   "sport": "soccer",
-  "reviewed": false,
+  "reviewed": true,
   "description": "Irish association football player (born 2002)",
   "birth_date": "2002-02-04",
   "birth_place": "Dublin",
@@ -162,10 +162,6 @@
     {
       "text": "Parrott signed for AZ Alkmaar from Tottenham Hotspur on 13 July 2024 for a reported fee of £6.7 million.",
       "source_url": "https://en.wikipedia.org/wiki/Troy_Parrott"
-    },
-    {
-      "text": "Parrott became the first Republic of Ireland player to score a hat-trick in an away game for the men's team.",
-      "source_url": "https://en.wikipedia.org/wiki/Troy_Parrott"
     }
   ],
   "events": [
@@ -183,8 +179,8 @@
     },
     {
       "date": "2026-09-04",
-      "kind": "debut",
-      "text": "Parrott scored his first goal for Real Betis in a 1–0 victory over Real Madrid.",
+      "kind": "milestone",
+      "text": "Parrott scored his first goal for Real Betis, an 81st-minute winner in a 1–0 victory over Real Madrid on his home debut.",
       "source_url": "https://en.wikipedia.org/wiki/Troy_Parrott"
     }
   ],
@@ -199,7 +195,7 @@
     "https://commons.wikimedia.org/wiki/File:Troy_Parrott_2025.png"
   ],
   "review": {
-    "status": "checked",
+    "status": "approved",
     "flags": [
       "fewer_than_3_facts",
       "record_claim",
@@ -220,7 +216,9 @@
       {
         "type": "fact",
         "text": "Parrott became the first Republic of Ireland player to score a hat-trick in an away game for the men's team.",
-        "quote": "He became the first ever Republic of Ireland player to score a hat-trick in an away game for the men's team"
+        "quote": "He became the first ever Republic of Ireland player to score a hat-trick in an away game for the men's team",
+        "rejected": true,
+        "reason": "spot check (task 536): 'first ever' record with no date in the quote"
       },
       {
         "type": "fact",
@@ -252,11 +250,14 @@
       },
       {
         "type": "event",
-        "text": "Parrott scored his first goal for Real Betis in a 1–0 victory over Real Madrid.",
-        "quote": "On 4 September 2026, he scored his first goal for the club in his home debut, with an 81st-minute winner in a 1–0 victory over his former manager José Mourinho's Real Madrid side."
+        "text": "Parrott scored his first goal for Real Betis, an 81st-minute winner in a 1–0 victory over Real Madrid on his home debut.",
+        "quote": "On 4 September 2026, he scored his first goal for the club in his home debut, with an 81st-minute winner in a 1–0 victory over his former manager José Mourinho's Real Madrid side.",
+        "fixed_from": "Parrott scored his first goal for Real Betis in a 1–0 victory over Real Madrid.",
+        "fix_reason": "spot check (task 536): a first goal, not a debut"
       }
     ],
-    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check",
+    "approved_by": "Opus spot check, task 830"
   },
   "team": "Real Betis",
   "squad_number": 19

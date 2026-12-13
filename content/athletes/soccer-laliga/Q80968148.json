@@ -2,7 +2,7 @@
   "id": "Q80968148",
   "name": "Germán Valera",
   "sport": "soccer",
-  "reviewed": false,
+  "reviewed": true,
   "description": "Spanish association football player",
   "birth_date": "2002-03-16",
   "birth_place": "Murcia",
@@ -42,7 +42,7 @@
       "source_url": "https://en.wikipedia.org/wiki/Germ%C3%A1n_Valera"
     },
     {
-      "text": "Valera signed a permanent two-year deal with Elche CF on 3 July 2025.",
+      "text": "After helping the Franjiverdes to promotion to the first division, Valera signed a permanent two-year deal with the club on 3 July 2025.",
       "source_url": "https://en.wikipedia.org/wiki/Germ%C3%A1n_Valera"
     }
   ],
@@ -63,7 +63,7 @@
     "https://en.wikipedia.org/wiki/Germ%C3%A1n_Valera"
   ],
   "review": {
-    "status": "checked",
+    "status": "approved",
     "flags": [
       "no_photo",
       "no_club_stats",
@@ -95,8 +95,10 @@
       },
       {
         "type": "fact",
-        "text": "Valera signed a permanent two-year deal with Elche CF on 3 July 2025.",
-        "quote": "On 3 July 2025, after helping the Franjiverdes to achieve promotion to the first division, Valera signed a permanent two-year deal with the club."
+        "text": "After helping the Franjiverdes to promotion to the first division, Valera signed a permanent two-year deal with the club on 3 July 2025.",
+        "quote": "On 3 July 2025, after helping the Franjiverdes to achieve promotion to the first division, Valera signed a permanent two-year deal with the club.",
+        "fixed_from": "Valera signed a permanent two-year deal with Elche CF on 3 July 2025.",
+        "fix_reason": "spot check (task 536): quote says 'the club' and 'the Franjiverdes'; teams list cannot name Elche"
       },
       {
         "type": "event",
@@ -129,7 +131,8 @@
         "reason": "check: same quote as a kept fact"
       }
     ],
-    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check",
+    "approved_by": "Opus spot check, task 830"
   },
   "team": "Elche",
   "squad_number": 11

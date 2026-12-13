@@ -2,7 +2,7 @@
   "id": "Q139073564",
   "name": "Javi Morcillo",
   "sport": "soccer",
-  "reviewed": false,
+  "reviewed": true,
   "description": "Spanish footballer (born 2006)",
   "birth_date": "2006-03-15",
   "birth_place": "Barcelona",
@@ -41,7 +41,7 @@
     {
       "date": "2024-04-14",
       "kind": "debut",
-      "text": "Morcillo made his first team debut for Sabadell as a second-half substitute in a 2–0 Primera Federación away loss to CA Osasuna B.",
+      "text": "Morcillo made his first team debut as a second-half substitute in a 2–0 Primera Federación away loss to CA Osasuna B.",
       "source_url": "https://en.wikipedia.org/wiki/Javi_Morcillo"
     }
   ],
@@ -53,7 +53,7 @@
     "https://en.wikipedia.org/wiki/Javi_Morcillo"
   ],
   "review": {
-    "status": "checked",
+    "status": "approved",
     "flags": [
       "no_photo",
       "no_teams",
@@ -89,8 +89,10 @@
       },
       {
         "type": "event",
-        "text": "Morcillo made his first team debut for Sabadell as a second-half substitute in a 2–0 Primera Federación away loss to CA Osasuna B.",
-        "quote": "On 14 April 2024, while still a youth, he made his first team debut by coming on as a second-half substitute in a 2–0 Primera Federación away loss to CA Osasuna B."
+        "text": "Morcillo made his first team debut as a second-half substitute in a 2–0 Primera Federación away loss to CA Osasuna B.",
+        "quote": "On 14 April 2024, while still a youth, he made his first team debut by coming on as a second-half substitute in a 2–0 Primera Federación away loss to CA Osasuna B.",
+        "fixed_from": "Morcillo made his first team debut for Sabadell as a second-half substitute in a 2–0 Primera Federación away loss to CA Osasuna B.",
+        "fix_reason": "spot check (task 536): quote does not name the club; teams list is empty"
       },
       {
         "type": "event",
@@ -99,7 +101,8 @@
         "rejected": true
       }
     ],
-    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check",
+    "approved_by": "Opus spot check, task 830"
   },
   "team": "Elche",
   "squad_number": 47

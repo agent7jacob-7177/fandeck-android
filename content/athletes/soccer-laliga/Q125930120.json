@@ -2,7 +2,7 @@
   "id": "Q125930120",
   "name": "Rafel Bauzà",
   "sport": "soccer",
-  "reviewed": false,
+  "reviewed": true,
   "description": "Spanish footballer",
   "birth_date": "2005-01-30",
   "birth_place": "Sant Llorenç des Cardassar",
@@ -52,10 +52,6 @@
       "source_url": "https://en.wikipedia.org/wiki/Rafel_Bauz%C3%A0"
     },
     {
-      "text": "Bauzà made his senior debut with the reserves on 3 September 2023.",
-      "source_url": "https://en.wikipedia.org/wiki/Rafel_Bauz%C3%A0"
-    },
-    {
       "text": "Bauzà made his first team debut on 11 May 2024 in a Segunda División match against Real Valladolid.",
       "source_url": "https://en.wikipedia.org/wiki/Rafel_Bauz%C3%A0"
     },
@@ -74,7 +70,7 @@
     {
       "date": "2024-11-03",
       "kind": "debut",
-      "text": "Bauzà made his La Liga debut in a loss to FC Barcelona.",
+      "text": "Bauzà made his debut in the division in a 3–1 away loss to rivals FC Barcelona.",
       "source_url": "https://en.wikipedia.org/wiki/Rafel_Bauz%C3%A0"
     }
   ],
@@ -86,7 +82,7 @@
     "https://en.wikipedia.org/wiki/Rafel_Bauz%C3%A0"
   ],
   "review": {
-    "status": "checked",
+    "status": "approved",
     "flags": [
       "no_photo",
       "no_club_stats",
@@ -109,7 +105,9 @@
       {
         "type": "fact",
         "text": "Bauzà made his senior debut with the reserves on 3 September 2023.",
-        "quote": "Bauzà made his senior debut with the reserves on 3 September 2023"
+        "quote": "Bauzà made his senior debut with the reserves on 3 September 2023",
+        "rejected": true,
+        "reason": "spot check (task 536): repeats event 0"
       },
       {
         "type": "fact",
@@ -135,8 +133,10 @@
       },
       {
         "type": "event",
-        "text": "Bauzà made his La Liga debut in a loss to FC Barcelona.",
-        "quote": "He made his debut in the category on 3 November 2024, starting in a 3–1 away loss to rivals FC Barcelona."
+        "text": "Bauzà made his debut in the division in a 3–1 away loss to rivals FC Barcelona.",
+        "quote": "He made his debut in the category on 3 November 2024, starting in a 3–1 away loss to rivals FC Barcelona.",
+        "fixed_from": "Bauzà made his La Liga debut in a loss to FC Barcelona.",
+        "fix_reason": "spot check (task 536): quote says 'the category', not La Liga"
       },
       {
         "type": "event",
@@ -152,7 +152,8 @@
         "rejected": true
       }
     ],
-    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check",
+    "approved_by": "Opus spot check, task 830"
   },
   "team": "Espanyol",
   "squad_number": 26

@@ -2,7 +2,7 @@
   "id": "Q3467456",
   "name": "Djené",
   "sport": "soccer",
-  "reviewed": false,
+  "reviewed": true,
   "description": "Togolese association football player",
   "birth_date": "1991-12-31",
   "birth_place": "Durum Town",
@@ -90,7 +90,7 @@
     {
       "date": "2017-08-20",
       "kind": "debut",
-      "text": "Djené made his La Liga debut starting in a 0–0 draw against Athletic Bilbao.",
+      "text": "Djené made his top-flight debut, starting in a 0–0 away draw against Athletic Bilbao.",
       "source_url": "https://en.wikipedia.org/wiki/Djen%C3%A9"
     },
     {
@@ -109,7 +109,7 @@
     "https://en.wikipedia.org/wiki/Djen%C3%A9"
   ],
   "review": {
-    "status": "checked",
+    "status": "approved",
     "flags": [
       "no_photo",
       "no_club_stats",
@@ -150,8 +150,10 @@
       },
       {
         "type": "event",
-        "text": "Djené made his La Liga debut starting in a 0–0 draw against Athletic Bilbao.",
-        "quote": "Djené's debut in the top division of Spanish football came on 20 August 2017, starting in a 0–0 away draw against Athletic Bilbao."
+        "text": "Djené made his top-flight debut, starting in a 0–0 away draw against Athletic Bilbao.",
+        "quote": "Djené's debut in the top division of Spanish football came on 20 August 2017, starting in a 0–0 away draw against Athletic Bilbao.",
+        "fixed_from": "Djené made his La Liga debut starting in a 0–0 draw against Athletic Bilbao.",
+        "fix_reason": "spot check (task 536): quote says 'the top division of Spanish football', not La Liga"
       },
       {
         "type": "event",
@@ -165,7 +167,8 @@
         "quote": "On 5 April 2026, Djené became the second-most-capped player in Getafe history, surpassing Angelillo with his 320th official appearance for the club"
       }
     ],
-    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check",
+    "approved_by": "Opus spot check, task 830"
   },
   "team": "Getafe",
   "squad_number": 2

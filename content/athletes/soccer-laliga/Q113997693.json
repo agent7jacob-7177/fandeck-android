@@ -2,7 +2,7 @@
   "id": "Q113997693",
   "name": "Matteo Prati",
   "sport": "soccer",
-  "reviewed": false,
+  "reviewed": true,
   "description": "Italian footballer",
   "birth_date": "2003-12-28",
   "birth_place": "Ravenna",
@@ -27,12 +27,7 @@
   },
   "teams": [],
   "awards": [],
-  "facts": [
-    {
-      "text": "Prati's transfer to Cagliari broke the record for the most lucrative sale from any Serie C team.",
-      "source_url": "https://en.wikipedia.org/wiki/Matteo_Prati"
-    }
-  ],
+  "facts": [],
   "events": [
     {
       "date": "2021-03",
@@ -74,7 +69,7 @@
     "https://commons.wikimedia.org/wiki/File:Matteo_Prati.jpg"
   ],
   "review": {
-    "status": "checked",
+    "status": "approved",
     "flags": [
       "no_teams",
       "fewer_than_3_facts",
@@ -101,7 +96,9 @@
       {
         "type": "fact",
         "text": "Prati's transfer to Cagliari broke the record for the most lucrative sale from any Serie C team.",
-        "quote": "the deal broke the transfer record as the most lucrative sale from any Serie C team"
+        "quote": "the deal broke the transfer record as the most lucrative sale from any Serie C team",
+        "rejected": true,
+        "reason": "spot check (task 536): transfer record with no date in the quote"
       },
       {
         "type": "fact",
@@ -135,7 +132,8 @@
         "quote": "He made his Serie A debut on 17 September 2023, playing as a starter in the match against Udinese."
       }
     ],
-    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check",
+    "approved_by": "Opus spot check, task 830"
   },
   "team": "Racing Santander",
   "squad_number": 18

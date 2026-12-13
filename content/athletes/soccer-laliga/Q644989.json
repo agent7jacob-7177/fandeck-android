@@ -2,7 +2,7 @@
   "id": "Q644989",
   "name": "Nemanja Gudelj",
   "sport": "soccer",
-  "reviewed": false,
+  "reviewed": true,
   "description": "Serbian footballer",
   "birth_date": "1991-11-16",
   "birth_place": "Belgrade",
@@ -158,17 +158,12 @@
     }
   ],
   "awards": [],
-  "facts": [
-    {
-      "text": "Gudelj made 261 official appearances for Sevilla, becoming the club's fifth-most capped foreign player.",
-      "source_url": "https://en.wikipedia.org/wiki/Nemanja_Gudelj"
-    }
-  ],
+  "facts": [],
   "events": [
     {
       "date": "2018-02-21",
       "kind": "debut",
-      "text": "Gudelj made his debut for Guangzhou Evergrande Taobao in a match against Cerezo Osaka.",
+      "text": "Gudelj made his debut for Guangzhou in a 0–0 away draw against Cerezo Osaka.",
       "source_url": "https://en.wikipedia.org/wiki/Nemanja_Gudelj"
     },
     {
@@ -187,7 +182,7 @@
     "https://commons.wikimedia.org/wiki/File:Nemanja_Gudelj.jpg"
   ],
   "review": {
-    "status": "checked",
+    "status": "approved",
     "flags": [
       "fewer_than_3_facts",
       "record_claim",
@@ -204,7 +199,9 @@
       {
         "type": "fact",
         "text": "Gudelj made 261 official appearances for Sevilla, becoming the club's fifth-most capped foreign player.",
-        "quote": "He made 261 official appearances, becoming the club's fifth-most capped foreign player"
+        "quote": "He made 261 official appearances, becoming the club's fifth-most capped foreign player",
+        "rejected": true,
+        "reason": "spot check (task 536): running total and ranking with no date in the quote"
       },
       {
         "type": "fact",
@@ -242,8 +239,10 @@
       },
       {
         "type": "event",
-        "text": "Gudelj made his debut for Guangzhou Evergrande Taobao in a match against Cerezo Osaka.",
-        "quote": "He made his debut for Guangzhou on 21 February 2018 in a 0–0 away draw against Cerezo Osaka"
+        "text": "Gudelj made his debut for Guangzhou in a 0–0 away draw against Cerezo Osaka.",
+        "quote": "He made his debut for Guangzhou on 21 February 2018 in a 0–0 away draw against Cerezo Osaka",
+        "fixed_from": "Gudelj made his debut for Guangzhou Evergrande Taobao in a match against Cerezo Osaka.",
+        "fix_reason": "spot check (task 536): quote says Guangzhou, not Guangzhou Evergrande Taobao"
       },
       {
         "type": "event",
@@ -251,7 +250,8 @@
         "quote": "Following the retirement of Jesús Navas in December 2024, Gudelj succeeded him as Sevilla's club captain"
       }
     ],
-    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check",
+    "approved_by": "Opus spot check, task 830"
   },
   "team": "Getafe",
   "squad_number": 8

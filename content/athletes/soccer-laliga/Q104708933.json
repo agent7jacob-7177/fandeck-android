@@ -2,7 +2,7 @@
   "id": "Q104708933",
   "name": "Haitam Abaida",
   "sport": "soccer",
-  "reviewed": false,
+  "reviewed": true,
   "description": "Spanish moroccan footballer",
   "birth_date": "2002-06-01",
   "birth_place": "Polinyà",
@@ -22,10 +22,6 @@
   "facts": [
     {
       "text": "Abaida joined FC Barcelona's La Masia academy in 2012 from Fundació Calella.",
-      "source_url": "https://en.wikipedia.org/wiki/Haitam_Abaida"
-    },
-    {
-      "text": "Abaida is mainly a left winger but can also play as a right back.",
       "source_url": "https://en.wikipedia.org/wiki/Haitam_Abaida"
     }
   ],
@@ -63,7 +59,7 @@
     "https://en.wikipedia.org/wiki/Haitam_Abaida"
   ],
   "review": {
-    "status": "checked",
+    "status": "approved",
     "flags": [
       "no_photo",
       "no_teams",
@@ -93,7 +89,9 @@
       {
         "type": "fact",
         "text": "Abaida is mainly a left winger but can also play as a right back.",
-        "quote": "Mainly a left winger, he can also play as a right back."
+        "quote": "Mainly a left winger, he can also play as a right back.",
+        "rejected": true,
+        "reason": "spot check (task 536): position, repeats the intro"
       },
       {
         "type": "event",
@@ -123,7 +121,8 @@
         "quote": "He made his top tier debut on 24 August 2026, replacing Joaquín Muñoz in a 1–1 home draw against Deportivo de A Coruña."
       }
     ],
-    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check",
+    "approved_by": "Opus spot check, task 830"
   },
   "team": "Málaga",
   "squad_number": 7

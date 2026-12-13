@@ -2,7 +2,7 @@
   "id": "Q37282560",
   "name": "Marash Kumbulla",
   "sport": "soccer",
-  "reviewed": false,
+  "reviewed": true,
   "description": "Albanian association football player (born 2000)",
   "birth_date": "2000-02-08",
   "birth_place": "Peschiera del Garda",
@@ -102,10 +102,6 @@
   "awards": [],
   "facts": [
     {
-      "text": "Kumbulla became the first defender born in 2000 to score in one of Europe's top five leagues.",
-      "source_url": "https://en.wikipedia.org/wiki/Marash_Kumbulla"
-    },
-    {
       "text": "Kumbulla won the inaugural UEFA Europa Conference League with Roma in the 2021–22 season.",
       "source_url": "https://en.wikipedia.org/wiki/Marash_Kumbulla"
     },
@@ -142,7 +138,7 @@
     "https://en.wikipedia.org/wiki/Marash_Kumbulla"
   ],
   "review": {
-    "status": "checked",
+    "status": "approved",
     "flags": [
       "no_photo",
       "no_club_stats",
@@ -160,7 +156,9 @@
       {
         "type": "fact",
         "text": "Kumbulla became the first defender born in 2000 to score in one of Europe's top five leagues.",
-        "quote": "On 5 October, he scored his first Serie A goal in a 2–0 win over Sampdoria, becoming the first defender born in 2000 to score in one of Europe's top five leagues."
+        "quote": "On 5 October, he scored his first Serie A goal in a 2–0 win over Sampdoria, becoming the first defender born in 2000 to score in one of Europe's top five leagues.",
+        "rejected": true,
+        "reason": "spot check (task 536): record with no year in the quote"
       },
       {
         "type": "fact",
@@ -202,7 +200,8 @@
         "quote": "On 7 August 2026, Kumbulla remained in the Spanish top flight, joining Rayo Vallecano on loan with an option to buy."
       }
     ],
-    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check",
+    "approved_by": "Opus spot check, task 830"
   },
   "team": "Rayo Vallecano",
   "squad_number": 3

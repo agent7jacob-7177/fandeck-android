@@ -2,7 +2,7 @@
   "id": "Q110157458",
   "name": "Petar Ratkov",
   "sport": "soccer",
-  "reviewed": false,
+  "reviewed": true,
   "description": "Serbian association football player",
   "birth_date": "2003-08-18",
   "birth_place": "Belgrade",
@@ -109,20 +109,8 @@
     }
   ],
   "awards": [],
-  "facts": [
-    {
-      "text": "Ratkov holds both Serbian and Bulgarian citizenships.",
-      "source_url": "https://en.wikipedia.org/wiki/Petar_Ratkov"
-    }
-  ],
-  "events": [
-    {
-      "date": "2024-10-14",
-      "kind": "debut",
-      "text": "Ratkov debuted for the Serbian national team in a UEFA Euro 2024 qualifying match against Hungary.",
-      "source_url": "https://en.wikipedia.org/wiki/Petar_Ratkov"
-    }
-  ],
+  "facts": [],
+  "events": [],
   "links": {
     "wikipedia": "https://en.wikipedia.org/wiki/Petar_Ratkov"
   },
@@ -132,7 +120,7 @@
     "https://commons.wikimedia.org/wiki/File:FC_Salzburg_gegen_Club_Br%C3%BCgge_(2025-08-06_Championsleague_Qualifikation_Dritte_Runde)_99.jpg"
   ],
   "review": {
-    "status": "checked",
+    "status": "approved",
     "flags": [
       "fewer_than_3_facts",
       "no_national_spell"
@@ -154,7 +142,9 @@
       {
         "type": "fact",
         "text": "Ratkov holds both Serbian and Bulgarian citizenships.",
-        "quote": "He holds both Serbian and Bulgarian citizenships"
+        "quote": "He holds both Serbian and Bulgarian citizenships",
+        "rejected": true,
+        "reason": "spot check (task 536): citizenship, private life"
       },
       {
         "type": "fact",
@@ -192,10 +182,13 @@
       {
         "type": "event",
         "text": "Ratkov debuted for the Serbian national team in a UEFA Euro 2024 qualifying match against Hungary.",
-        "quote": "On 14 October, Ratkov eventually debuted for the Serbian football team in a UEFA Euro 2024 qualifying match against Hungary."
+        "quote": "On 14 October, Ratkov eventually debuted for the Serbian football team in a UEFA Euro 2024 qualifying match against Hungary.",
+        "rejected": true,
+        "reason": "spot check (task 536): quote gives '14 October' with no year; 2024 is wrong for a Euro 2024 qualifier"
       }
     ],
-    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check",
+    "approved_by": "Opus spot check, task 830"
   },
   "team": "Levante",
   "squad_number": 10

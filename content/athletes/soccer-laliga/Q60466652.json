@@ -2,7 +2,7 @@
   "id": "Q60466652",
   "name": "Aihen Muñoz",
   "sport": "soccer",
-  "reviewed": false,
+  "reviewed": true,
   "description": "Spanish footballer",
   "birth_date": "1997-08-16",
   "birth_place": "Etxauri",
@@ -91,11 +91,7 @@
   "awards": [],
   "facts": [
     {
-      "text": "Muñoz is mainly a left-back who can also play as a left winger.",
-      "source_url": "https://en.wikipedia.org/wiki/Aihen_Mu%C3%B1oz"
-    },
-    {
-      "text": "Muñoz renewed his contract with Real Sociedad until 2022 on 23 April 2019.",
+      "text": "On 23 April 2019, Muñoz renewed his contract until 2022.",
       "source_url": "https://en.wikipedia.org/wiki/Aihen_Mu%C3%B1oz"
     }
   ],
@@ -130,7 +126,7 @@
     "https://commons.wikimedia.org/wiki/File:Aihen_Mu%C3%B1oz.jpg"
   ],
   "review": {
-    "status": "checked",
+    "status": "approved",
     "flags": [
       "fewer_than_3_facts",
       "no_national_spell"
@@ -145,12 +141,16 @@
       {
         "type": "fact",
         "text": "Muñoz is mainly a left-back who can also play as a left winger.",
-        "quote": "Mainly a left-back, he can also play as a left winger."
+        "quote": "Mainly a left-back, he can also play as a left winger.",
+        "rejected": true,
+        "reason": "spot check (task 536): position, repeats the intro"
       },
       {
         "type": "fact",
-        "text": "Muñoz renewed his contract with Real Sociedad until 2022 on 23 April 2019.",
-        "quote": "On 23 April 2019, Muñoz renewed his contract until 2022"
+        "text": "On 23 April 2019, Muñoz renewed his contract until 2022.",
+        "quote": "On 23 April 2019, Muñoz renewed his contract until 2022",
+        "fixed_from": "Muñoz renewed his contract with Real Sociedad until 2022 on 23 April 2019.",
+        "fix_reason": "spot check (task 536): quote does not name the club; teams list has Real Sociedad and Real Sociedad B in 2019"
       },
       {
         "type": "fact",
@@ -180,7 +180,8 @@
         "quote": "He made his debut for the unofficial Basque Country national team in May 2019, in a 0–0 draw away to Panama"
       }
     ],
-    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check",
+    "approved_by": "Opus spot check, task 830"
   },
   "team": "Real Sociedad",
   "squad_number": 3
