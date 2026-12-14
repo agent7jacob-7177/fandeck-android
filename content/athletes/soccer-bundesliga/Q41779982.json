@@ -1,0 +1,182 @@
+{
+  "id": "Q41779982",
+  "name": "Ludovit Reis",
+  "sport": "soccer",
+  "reviewed": true,
+  "description": "Slovak-Dutch professional footballer",
+  "birth_date": "2000-06-01",
+  "birth_place": "Haarlem",
+  "countries": [
+    "Netherlands",
+    "Slovakia"
+  ],
+  "positions": [
+    "midfielder"
+  ],
+  "height_cm": 178,
+  "intro": {
+    "text": "Ludovit Reis is a professional footballer who plays as a midfielder for Bundesliga club Werder Bremen. Born in the Netherlands, he plays for the Slovakia national team.",
+    "source_url": "https://en.wikipedia.org/wiki/Ludovit_Reis",
+    "licence": "CC BY-SA 4.0"
+  },
+  "photo": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/23/2025-03-05_Ludovit_Reis_HSV_pic2.jpg/960px-2025-03-05_Ludovit_Reis_HSV_pic2.jpg",
+    "page_url": "https://commons.wikimedia.org/wiki/File:2025-03-05_Ludovit_Reis_HSV_pic2.jpg",
+    "credit": "Lanthan2003",
+    "licence": "CC BY-SA 4.0",
+    "licence_url": "https://creativecommons.org/licenses/by-sa/4.0"
+  },
+  "teams": [
+    {
+      "team_id": "Q24711",
+      "team_name": "FC Groningen",
+      "kind": "club",
+      "start": "2017",
+      "end": "2019",
+      "loan": false,
+      "stats": {}
+    },
+    {
+      "team_id": "Q10467",
+      "team_name": "FC Barcelona Atlètic",
+      "kind": "club",
+      "start": "2019",
+      "end": "2021-06-30",
+      "loan": false,
+      "stats": {}
+    },
+    {
+      "team_id": "Q160530",
+      "team_name": "VfL Osnabrück",
+      "kind": "club",
+      "start": "2020-10-03",
+      "end": "2021-06-30",
+      "loan": true,
+      "stats": {}
+    },
+    {
+      "team_id": "Q51974",
+      "team_name": "Hamburger SV",
+      "kind": "club",
+      "start": "2021-07-01",
+      "end": "2025-06-30",
+      "loan": false,
+      "stats": {}
+    },
+    {
+      "team_id": "Q190916",
+      "team_name": "Club Brugge K.V.",
+      "kind": "club",
+      "start": "2025-07-01",
+      "loan": false,
+      "stats": {}
+    }
+  ],
+  "awards": [],
+  "facts": [
+    {
+      "text": "Reis made his debut for Slovakia against the Faroe Islands on 13 November 2026.",
+      "source_url": "https://en.wikipedia.org/wiki/Ludovit_Reis"
+    }
+  ],
+  "events": [
+    {
+      "date": "2017-10-29",
+      "kind": "milestone",
+      "text": "Reis scored his first first-team goal in the Eredivisie against Sparta Rotterdam.",
+      "source_url": "https://en.wikipedia.org/wiki/Ludovit_Reis"
+    },
+    {
+      "date": "2020-08-25",
+      "kind": "debut",
+      "text": "Reis made his debut for FC Barcelona's reserves in a Segunda División B match against CF Badalona.",
+      "source_url": "https://en.wikipedia.org/wiki/Ludovit_Reis"
+    },
+    {
+      "date": "2025-05-10",
+      "kind": "milestone",
+      "text": "Hamburger SV secured promotion to the top flight of German football after a 6–1 win over SSV Ulm, with Reis scoring the equaliser.",
+      "source_url": "https://en.wikipedia.org/wiki/Ludovit_Reis"
+    }
+  ],
+  "links": {
+    "wikipedia": "https://en.wikipedia.org/wiki/Ludovit_Reis"
+  },
+  "sources": [
+    "https://www.wikidata.org/wiki/Q41779982",
+    "https://en.wikipedia.org/wiki/Ludovit_Reis",
+    "https://commons.wikimedia.org/wiki/File:2025-03-05_Ludovit_Reis_HSV_pic2.jpg"
+  ],
+  "review": {
+    "status": "approved",
+    "flags": [
+      "no_club_stats",
+      "fewer_than_3_facts",
+      "record_claim",
+      "club_not_in_teams",
+      "no_national_spell"
+    ],
+    "evidence": [
+      {
+        "type": "fact",
+        "text": "Ludovit Reis was born on 1 June 2000.",
+        "quote": "Ludovit Reis (born 1 June 2000)",
+        "rejected": true,
+        "reason": "check: only repeats the birth date"
+      },
+      {
+        "type": "fact",
+        "text": "Reis became the first player born in the 2000s to score in the Dutch first division.",
+        "quote": "Thereby he became the first player to be born in the 2000s to score in the first division of Dutch football.",
+        "rejected": true,
+        "reason": "spot check (task 830): record with no date in the quote"
+      },
+      {
+        "type": "fact",
+        "text": "Reis signed a five-year contract with FC Barcelona after leaving Groningen.",
+        "quote": "Reis signed a five-year contract with FC Barcelona until 2024.",
+        "rejected": true
+      },
+      {
+        "type": "fact",
+        "text": "Reis made his debut for Slovakia against the Faroe Islands on 13 November 2026.",
+        "quote": "He was called up for the matches against the Faroe Islands and Kazachstan in the UEFA Nations League, and made his debut for Slovakia against the Faroe Islands on 13 November 2026.",
+        "fixed_from": "Reis made his senior international debut for Slovakia on 13 November 2026.",
+        "fix_reason": "spot check (task 830): quote does not say 'senior international'"
+      },
+      {
+        "type": "event",
+        "text": "Reis made his professional debut for FC Groningen in a Dutch Cup match against USV Hercules.",
+        "quote": "On 21 September 2017, he made his professional debut for the first team in a Dutch Cup match, starting against USV Hercules.",
+        "rejected": true
+      },
+      {
+        "type": "event",
+        "text": "Reis scored his first first-team goal in the Eredivisie against Sparta Rotterdam.",
+        "quote": "On 29 October 2017, Reis scored his first first-team goal in the Eredivisie against Sparta Rotterdam."
+      },
+      {
+        "type": "event",
+        "text": "Reis became the youngest player ever in the Eredivisie to be sent off after receiving his second yellow card against Vitesse.",
+        "quote": "On 19 November 2017, he received his second yellow card in a match against Vitesse, becoming the youngest player ever in the Eredivisie to be sent off.",
+        "rejected": true,
+        "reason": "spot check (task 830): sending-off is a disciplinary incident"
+      },
+      {
+        "type": "event",
+        "text": "Reis made his debut for FC Barcelona's reserves in a Segunda División B match against CF Badalona.",
+        "quote": "He was assigned to the reserves in Segunda División B, and he made his debut on 25 August 2020 in a 2–0 away win against CF Badalona."
+      },
+      {
+        "type": "event",
+        "text": "Hamburger SV secured promotion to the top flight of German football after a 6–1 win over SSV Ulm, with Reis scoring the equaliser.",
+        "quote": "Hamburg rallied during the campaign, finally clinching promotion back to the top flight of German football on 10 May 2025, thanks to a 6–1 home win over SSV Ulm. Reis played a key role by scoring the equaliser after Hamburg had conceded early to the relegation strugglers."
+      }
+    ],
+    "drafted_by": "qwen3.6-35b-a3b on agent7",
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check",
+    "approved_by": "Opus spot check, task 830"
+  },
+  "team": "Werder Bremen",
+  "squad_number": 15
+}

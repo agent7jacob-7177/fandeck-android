@@ -2,7 +2,7 @@
   "id": "Q276091",
   "name": "Koke",
   "sport": "soccer",
-  "reviewed": false,
+  "reviewed": true,
   "description": "Spanish association football player",
   "birth_date": "1992-01-08",
   "birth_place": "Madrid",
@@ -137,11 +137,7 @@
   "awards": [],
   "facts": [
     {
-      "text": "Koke has spent his entire professional career with Atlético Madrid since his debut in 2009.",
-      "source_url": "https://en.wikipedia.org/wiki/Koke_(footballer,_born_1992)"
-    },
-    {
-      "text": "Koke won the UEFA European Under-21 Championship with Spain in 2013.",
+      "text": "Koke won the 2013 European Championship with the Spain under-21 team.",
       "source_url": "https://en.wikipedia.org/wiki/Koke_(footballer,_born_1992)"
     },
     {
@@ -185,7 +181,7 @@
     "https://commons.wikimedia.org/wiki/File:Koke_2019.jpg"
   ],
   "review": {
-    "status": "checked",
+    "status": "approved",
     "flags": [
       "record_claim",
       "no_national_spell"
@@ -194,12 +190,16 @@
       {
         "type": "fact",
         "text": "Koke has spent his entire professional career with Atlético Madrid since his debut in 2009.",
-        "quote": "He has spent the entirety of his career with Atlético Madrid since making his debut with the first team in 2009"
+        "quote": "He has spent the entirety of his career with Atlético Madrid since making his debut with the first team in 2009",
+        "rejected": true,
+        "reason": "spot check (task 830): present-tense 'has spent his entire career' claim"
       },
       {
         "type": "fact",
-        "text": "Koke won the UEFA European Under-21 Championship with Spain in 2013.",
-        "quote": "Koke won the 2013 European Championship with the Spain under-21 team."
+        "text": "Koke won the 2013 European Championship with the Spain under-21 team.",
+        "quote": "Koke won the 2013 European Championship with the Spain under-21 team.",
+        "fixed_from": "Koke won the UEFA European Under-21 Championship with Spain in 2013.",
+        "fix_reason": "spot check (task 830): quote does not say UEFA"
       },
       {
         "type": "fact",
@@ -239,7 +239,8 @@
         "quote": "Koke featured in his 100th Champions League match on 26 November 2024, in a 6–0 victory at AC Sparta Prague."
       }
     ],
-    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check",
+    "approved_by": "Opus spot check, task 830"
   },
   "team": "Atlético Madrid",
   "squad_number": 6

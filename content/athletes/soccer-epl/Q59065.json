@@ -2,7 +2,7 @@
   "id": "Q59065",
   "name": "Adam Smith",
   "sport": "soccer",
-  "reviewed": false,
+  "reviewed": true,
   "description": "English association football player (born 1991)",
   "birth_date": "1991-04-29",
   "birth_place": "London",
@@ -10,8 +10,8 @@
     "England"
   ],
   "positions": [
-    "defender",
-    "full-back"
+    "full-back",
+    "defender"
   ],
   "height_cm": 174,
   "intro": {
@@ -212,12 +212,6 @@
       "kind": "other",
       "text": "Adam Smith became captain of Bournemouth.",
       "source_url": "https://en.wikipedia.org/wiki/Adam_Smith_(footballer,_born_1991)"
-    },
-    {
-      "date": "2026",
-      "kind": "record",
-      "text": "Bournemouth achieved a record points tally of 57 and qualified for the 2026-27 UEFA Europa League.",
-      "source_url": "https://en.wikipedia.org/wiki/Adam_Smith_(footballer,_born_1991)"
     }
   ],
   "links": {
@@ -230,7 +224,7 @@
     "https://commons.wikimedia.org/wiki/File:Chelsea_0_Bournemouth_1_(4)_-_%D0%BA%D0%BE%D0%BF%D0%B8%D1%8F.jpg"
   ],
   "review": {
-    "status": "checked",
+    "status": "approved",
     "flags": [
       "fewer_than_3_facts",
       "record_claim",
@@ -286,10 +280,13 @@
       {
         "type": "event",
         "text": "Bournemouth achieved a record points tally of 57 and qualified for the 2026-27 UEFA Europa League.",
-        "quote": "These performances resulted in a record sixth-placed finish and a record points tally of 57 for the club in the Premier League, qualifying them for the 2026-27 UEFA Europa League."
+        "quote": "These performances resulted in a record sixth-placed finish and a record points tally of 57 for the club in the Premier League, qualifying them for the 2026-27 UEFA Europa League.",
+        "rejected": true,
+        "reason": "spot check (task 830): about the club's season, not the player"
       }
     ],
-    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check",
+    "approved_by": "Opus spot check, task 830"
   },
   "team": "Bournemouth",
   "squad_number": 15

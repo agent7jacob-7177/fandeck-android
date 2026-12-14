@@ -1,0 +1,105 @@
+{
+  "id": "Q22712561",
+  "name": "Jostein Gundersen",
+  "sport": "soccer",
+  "reviewed": false,
+  "description": "association football player",
+  "birth_date": "1996-04-02",
+  "birth_place": "Bergen",
+  "countries": [
+    "Norway"
+  ],
+  "positions": [
+    "defender"
+  ],
+  "height_cm": 186,
+  "intro": {
+    "text": "Jostein Maurstad Gundersen is a Norwegian professional footballer who plays as a defender for Eliteserien club Bodø/Glimt and the Norway national team.",
+    "source_url": "https://en.wikipedia.org/wiki/Jostein_Gundersen",
+    "licence": "CC BY-SA 4.0"
+  },
+  "teams": [
+    {
+      "team_id": "Q212490",
+      "team_name": "Tromsø IL",
+      "kind": "club",
+      "start": "2014",
+      "loan": false,
+      "stats": {}
+    }
+  ],
+  "awards": [],
+  "facts": [
+    {
+      "text": "He was named Eliteserien Player of the Month in April 2024.",
+      "source_url": "https://en.wikipedia.org/wiki/Jostein_Gundersen"
+    }
+  ],
+  "events": [
+    {
+      "date": "2024-06-05",
+      "kind": "debut",
+      "text": "He made his debut for the Norway national team in a friendly against Kosovo.",
+      "source_url": "https://en.wikipedia.org/wiki/Jostein_Gundersen"
+    }
+  ],
+  "links": {
+    "wikipedia": "https://en.wikipedia.org/wiki/Jostein_Gundersen"
+  },
+  "sources": [
+    "https://www.wikidata.org/wiki/Q22712561",
+    "https://en.wikipedia.org/wiki/Jostein_Gundersen"
+  ],
+  "review": {
+    "status": "checked",
+    "flags": [
+      "no_photo",
+      "no_club_stats",
+      "fewer_than_3_facts",
+      "club_not_in_teams",
+      "no_national_spell"
+    ],
+    "evidence": [
+      {
+        "type": "fact",
+        "text": "Jostein Maurstad Gundersen was born on 2 April 1996.",
+        "quote": "Jostein Maurstad Gundersen (born 2 April 1996)",
+        "rejected": true,
+        "reason": "check: only repeats the birth date"
+      },
+      {
+        "type": "fact",
+        "text": "He plays as a defender for the Norwegian club Bodø/Glimt.",
+        "quote": "plays as a defender for Eliteserien club Bodø/Glimt",
+        "rejected": true,
+        "reason": "check: present-tense club or role claim"
+      },
+      {
+        "type": "fact",
+        "text": "Gundersen won the Eliteserien title with Bodø/Glimt in 2024.",
+        "quote": "Eliteserien: 2024",
+        "rejected": true
+      },
+      {
+        "type": "fact",
+        "text": "He was named Eliteserien Player of the Month in April 2024.",
+        "quote": "Eliteserien Player of the Month: April 2024"
+      },
+      {
+        "type": "event",
+        "text": "Gundersen joined Bodø/Glimt on a permanent transfer.",
+        "quote": "On 2 January 2024, Gundersen joined reigning Eliteserien club Bodø/Glimt on a permanent transfer.",
+        "rejected": true
+      },
+      {
+        "type": "event",
+        "text": "He made his debut for the Norway national team in a friendly against Kosovo.",
+        "quote": "Gundersen made his debut for the Norway national team on 5 June 2024 in a friendly against Kosovo."
+      }
+    ],
+    "drafted_by": "qwen3.6-35b-a3b on agent007",
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
+  },
+  "team": "Bodø/Glimt",
+  "squad_number": 6
+}

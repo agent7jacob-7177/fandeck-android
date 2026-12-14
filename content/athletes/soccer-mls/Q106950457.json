@@ -1,0 +1,139 @@
+{
+  "id": "Q106950457",
+  "name": "Kosi Thompson",
+  "sport": "soccer",
+  "reviewed": false,
+  "description": "Canadian soccer player",
+  "birth_date": "2003-01-27",
+  "birth_place": "Toronto",
+  "countries": [
+    "Canada"
+  ],
+  "positions": [
+    "midfielder"
+  ],
+  "height_cm": 180,
+  "intro": {
+    "text": "Kosi Trevor David Thompson is a Canadian soccer player who plays for Colorado Rapids in Major League Soccer.",
+    "source_url": "https://en.wikipedia.org/wiki/Kosi_Thompson",
+    "licence": "CC BY-SA 4.0"
+  },
+  "teams": [
+    {
+      "team_id": "Q327238",
+      "team_name": "Toronto FC",
+      "kind": "club",
+      "start": "2022",
+      "loan": false,
+      "stats": {}
+    },
+    {
+      "team_id": "Q642408",
+      "team_name": "Colorado Rapids",
+      "kind": "club",
+      "start": "2026",
+      "loan": false,
+      "stats": {}
+    }
+  ],
+  "awards": [],
+  "facts": [
+    {
+      "text": "Thompson was traded to the Colorado Rapids in March 2026.",
+      "source_url": "https://en.wikipedia.org/wiki/Kosi_Thompson"
+    },
+    {
+      "text": "Thompson made his professional debut for Toronto FC II on May 22, 2021.",
+      "source_url": "https://en.wikipedia.org/wiki/Kosi_Thompson"
+    }
+  ],
+  "events": [
+    {
+      "date": "2022-03-12",
+      "kind": "debut",
+      "text": "Thompson made his first appearance for Toronto FC as a late-game substitution against the Columbus Crew.",
+      "source_url": "https://en.wikipedia.org/wiki/Kosi_Thompson"
+    },
+    {
+      "date": "2026-03",
+      "kind": "other",
+      "text": "Thompson was traded to the Colorado Rapids in exchange for General Allocation Money and conditional GAM.",
+      "source_url": "https://en.wikipedia.org/wiki/Kosi_Thompson"
+    }
+  ],
+  "links": {
+    "wikipedia": "https://en.wikipedia.org/wiki/Kosi_Thompson"
+  },
+  "sources": [
+    "https://www.wikidata.org/wiki/Q106950457",
+    "https://en.wikipedia.org/wiki/Kosi_Thompson"
+  ],
+  "review": {
+    "status": "checked",
+    "flags": [
+      "no_photo",
+      "no_club_stats",
+      "fewer_than_3_facts",
+      "position_differs_from_list",
+      "no_national_spell"
+    ],
+    "evidence": [
+      {
+        "type": "fact",
+        "text": "Kosi Thompson was born on January 27, 2003.",
+        "quote": "Kosi Trevor David Thompson (born January 27, 2003)",
+        "rejected": true,
+        "reason": "check: only repeats the birth date"
+      },
+      {
+        "type": "fact",
+        "text": "Thompson won the Canadian Championship with Toronto FC in 2020.",
+        "quote": "Canadian Championship: 2020",
+        "rejected": true
+      },
+      {
+        "type": "fact",
+        "text": "Thompson was traded to the Colorado Rapids in March 2026.",
+        "quote": "In March 2026, he was trade to the Colorado Rapids"
+      },
+      {
+        "type": "fact",
+        "text": "Thompson made his professional debut for Toronto FC II on May 22, 2021.",
+        "quote": "He made his debut for Toronto FC II on May 22, 2021 against North Texas SC."
+      },
+      {
+        "type": "event",
+        "text": "Thompson won the Canadian Championship with Toronto FC.",
+        "quote": "Canadian Championship: 2020",
+        "rejected": true
+      },
+      {
+        "type": "event",
+        "text": "Thompson made his professional debut for Toronto FC II against North Texas SC.",
+        "quote": "He made his debut for Toronto FC II on May 22, 2021 against North Texas SC.",
+        "rejected": true,
+        "reason": "check: same quote as a kept fact"
+      },
+      {
+        "type": "event",
+        "text": "Thompson made his first appearance for Toronto FC as a late-game substitution against the Columbus Crew.",
+        "quote": "He made his first appearance for TFC as a late-game substitution against the Columbus Crew, on March 12, 2022."
+      },
+      {
+        "type": "event",
+        "text": "Thompson made his debut for Lillestrøm against Aalesund.",
+        "quote": "He made his debut on September 3 against Aalesund.",
+        "rejected": true
+      },
+      {
+        "type": "event",
+        "text": "Thompson was traded to the Colorado Rapids in exchange for General Allocation Money and conditional GAM.",
+        "quote": "In March 2026, he was trade to the Colorado Rapids in exchange for up to $200,000 in General Allocation Money and $200,000 in conditional GAM."
+      }
+    ],
+    "drafted_by": "qwen3.6-35b-a3b on agenta7",
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
+  },
+  "team": "Colorado Rapids",
+  "squad_number": 33
+}

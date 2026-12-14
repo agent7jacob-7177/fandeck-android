@@ -1,0 +1,172 @@
+{
+  "id": "Q28871481",
+  "name": "Brooks Lennon",
+  "sport": "soccer",
+  "reviewed": false,
+  "description": "American soccer player",
+  "birth_date": "1997-09-22",
+  "birth_place": "Paradise Valley",
+  "countries": [
+    "United States"
+  ],
+  "positions": [
+    "midfielder",
+    "defender"
+  ],
+  "height_cm": 173,
+  "intro": {
+    "text": "Brooks Howard Lennon is an American professional soccer player who plays as a winger or right-back who plays for Major League Soccer club Columbus Crew.",
+    "source_url": "https://en.wikipedia.org/wiki/Brooks_Lennon",
+    "licence": "CC BY-SA 4.0"
+  },
+  "photo": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/66/Brooks_Lennon_Red_Bull_Atlanta_5.31.25-12_%28cropped%29.jpg/960px-Brooks_Lennon_Red_Bull_Atlanta_5.31.25-12_%28cropped%29.jpg",
+    "page_url": "https://commons.wikimedia.org/wiki/File:Brooks_Lennon_Red_Bull_Atlanta_5.31.25-12_(cropped).jpg",
+    "credit": "Bryan Berlin",
+    "licence": "CC BY-SA 4.0",
+    "licence_url": "https://creativecommons.org/licenses/by-sa/4.0"
+  },
+  "teams": [
+    {
+      "team_id": "Q391353",
+      "team_name": "Real Salt Lake",
+      "kind": "club",
+      "start": "2017",
+      "end": "2019",
+      "loan": false,
+      "stats": {}
+    },
+    {
+      "team_id": "Q16836317",
+      "team_name": "Atlanta United FC",
+      "kind": "club",
+      "start": "2020",
+      "end": "2025",
+      "loan": false,
+      "stats": {}
+    },
+    {
+      "team_id": "Q457163",
+      "team_name": "Columbus Crew",
+      "kind": "club",
+      "start": "2026",
+      "loan": false,
+      "stats": {}
+    },
+    {
+      "team_id": "Q1130849",
+      "team_name": "Liverpool F.C.",
+      "kind": "club",
+      "loan": false,
+      "stats": {}
+    },
+    {
+      "team_id": "Q18157619",
+      "team_name": "Real Monarchs",
+      "kind": "club",
+      "loan": false,
+      "stats": {}
+    }
+  ],
+  "awards": [],
+  "facts": [
+    {
+      "text": "Atlanta United acquired Lennon from Real Salt Lake in December 2019.",
+      "source_url": "https://en.wikipedia.org/wiki/Brooks_Lennon"
+    },
+    {
+      "text": "Lennon won the 2017 CONCACAF U-20 Championship with the United States.",
+      "source_url": "https://en.wikipedia.org/wiki/Brooks_Lennon"
+    }
+  ],
+  "events": [
+    {
+      "date": "2015",
+      "kind": "other",
+      "text": "Lennon signed with English team Liverpool.",
+      "source_url": "https://en.wikipedia.org/wiki/Brooks_Lennon"
+    },
+    {
+      "date": "2022-11",
+      "kind": "other",
+      "text": "Lennon signed a three-year contract extension with Atlanta.",
+      "source_url": "https://en.wikipedia.org/wiki/Brooks_Lennon"
+    }
+  ],
+  "links": {
+    "wikipedia": "https://en.wikipedia.org/wiki/Brooks_Lennon"
+  },
+  "sources": [
+    "https://www.wikidata.org/wiki/Q28871481",
+    "https://en.wikipedia.org/wiki/Brooks_Lennon",
+    "https://commons.wikimedia.org/wiki/File:Brooks_Lennon_Red_Bull_Atlanta_5.31.25-12_(cropped).jpg"
+  ],
+  "review": {
+    "status": "checked",
+    "flags": [
+      "no_club_stats",
+      "fewer_than_3_facts",
+      "no_national_spell"
+    ],
+    "evidence": [
+      {
+        "type": "fact",
+        "text": "Brooks Lennon was born on September 22, 1997.",
+        "quote": "Brooks Howard Lennon (born September 22, 1997)",
+        "rejected": true,
+        "reason": "check: only repeats the birth date"
+      },
+      {
+        "type": "fact",
+        "text": "Lennon signed with Liverpool in 2015 after playing for the Real Salt Lake youth academy.",
+        "quote": "He signed with English team Liverpool in 2015, and joined their youth teams.",
+        "rejected": true
+      },
+      {
+        "type": "fact",
+        "text": "Atlanta United acquired Lennon from Real Salt Lake in December 2019.",
+        "quote": "On December 2, 2019, Atlanta United acquired Lennon from Real Salt Lake"
+      },
+      {
+        "type": "fact",
+        "text": "Lennon won the 2017 CONCACAF U-20 Championship with the United States.",
+        "quote": "Lennon won the 2017 CONCACAF U-20 Championship with the United States."
+      },
+      {
+        "type": "event",
+        "text": "Lennon signed with English team Liverpool.",
+        "quote": "He signed with English team Liverpool in 2015"
+      },
+      {
+        "type": "event",
+        "text": "Lennon joined Real Salt Lake on a permanent basis.",
+        "quote": "On December 20, 2017, it was announced that Lennon would join Real Salt Lake on a permanent basis.",
+        "rejected": true,
+        "reason": "check: transfer that repeats a team spell"
+      },
+      {
+        "type": "event",
+        "text": "Atlanta United acquired Lennon from Real Salt Lake.",
+        "quote": "On December 2, 2019, Atlanta United acquired Lennon from Real Salt Lake",
+        "rejected": true,
+        "reason": "check: same quote as a kept fact"
+      },
+      {
+        "type": "event",
+        "text": "Lennon signed a three-year contract extension with Atlanta.",
+        "quote": "In November 2022, he signed a three-year contract extension with Atlanta."
+      },
+      {
+        "type": "event",
+        "text": "Lennon signed a one-year deal with Columbus Crew as a free agent.",
+        "quote": "On June 9, 2026, Lennon signed a one-year deal with Columbus Crew as a free agent.",
+        "rejected": true,
+        "reason": "check: transfer that repeats a team spell"
+      }
+    ],
+    "drafted_by": "qwen3.6-35b-a3b on agenta7",
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
+  },
+  "team": "Columbus Crew",
+  "squad_number": 11
+}

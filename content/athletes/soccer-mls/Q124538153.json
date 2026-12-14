@@ -1,0 +1,130 @@
+{
+  "id": "Q124538153",
+  "name": "Emilio Aristizábal",
+  "sport": "soccer",
+  "reviewed": false,
+  "description": "Colombian footballer",
+  "birth_date": "2005-08-05",
+  "birth_place": "Medellín",
+  "countries": [
+    "Colombia"
+  ],
+  "positions": [
+    "forward"
+  ],
+  "height_cm": 184,
+  "intro": {
+    "text": "Emilio Aristizábal Chavarriaga is a Colombian professional footballer who plays as a forward for Major League Soccer club Toronto FC, on loan from Categoría Primera A club Atlético Nacional.",
+    "source_url": "https://en.wikipedia.org/wiki/Emilio_Aristiz%C3%A1bal",
+    "licence": "CC BY-SA 4.0"
+  },
+  "teams": [
+    {
+      "team_id": "Q332605",
+      "team_name": "Atlético Nacional",
+      "kind": "club",
+      "start": "2023-07-01",
+      "loan": false,
+      "stats": {}
+    },
+    {
+      "team_id": "Q327238",
+      "team_name": "Toronto FC",
+      "kind": "club",
+      "start": "2026",
+      "loan": false,
+      "stats": {}
+    }
+  ],
+  "awards": [],
+  "facts": [
+    {
+      "text": "He is the son of former Colombian international footballer Víctor Aristizábal.",
+      "source_url": "https://en.wikipedia.org/wiki/Emilio_Aristiz%C3%A1bal"
+    }
+  ],
+  "events": [
+    {
+      "date": "2023-07-08",
+      "kind": "debut",
+      "text": "Emilio Aristizábal made his unofficial debut in a 1–0 friendly loss to Millonarios.",
+      "source_url": "https://en.wikipedia.org/wiki/Emilio_Aristiz%C3%A1bal"
+    },
+    {
+      "date": "2024-01",
+      "kind": "milestone",
+      "text": "Aristizábal scored his first goal for Atlético Nacional in a pre-season friendly against Caracas.",
+      "source_url": "https://en.wikipedia.org/wiki/Emilio_Aristiz%C3%A1bal"
+    }
+  ],
+  "links": {
+    "wikipedia": "https://en.wikipedia.org/wiki/Emilio_Aristiz%C3%A1bal"
+  },
+  "sources": [
+    "https://www.wikidata.org/wiki/Q124538153",
+    "https://en.wikipedia.org/wiki/Emilio_Aristiz%C3%A1bal"
+  ],
+  "review": {
+    "status": "checked",
+    "flags": [
+      "no_photo",
+      "no_club_stats",
+      "fewer_than_3_facts",
+      "no_national_spell"
+    ],
+    "evidence": [
+      {
+        "type": "fact",
+        "text": "Emilio Aristizábal was born on 5 August 2005.",
+        "quote": "Emilio Aristizábal Chavarriaga (born 5 August 2005)",
+        "rejected": true,
+        "reason": "check: only repeats the birth date"
+      },
+      {
+        "type": "fact",
+        "text": "He is the son of former Colombian international footballer Víctor Aristizábal.",
+        "quote": "Aristizábal is the son of former Colombian international footballer Víctor Aristizábal."
+      },
+      {
+        "type": "fact",
+        "text": "Emilio Aristizábal won the FIFA U-20 World Cup third place with Colombia U20 in 2025.",
+        "quote": "FIFA U-20 World Cup third place: 2025",
+        "rejected": true
+      },
+      {
+        "type": "fact",
+        "text": "He joined Atlético Nacional in January 2020 after a two-month trial in late 2019.",
+        "quote": "Having undergone a two-month trial with the club in October and November 2019, he joined the club in January of the following year",
+        "rejected": true,
+        "reason": "check: number(s) 2020 not in the quote"
+      },
+      {
+        "type": "event",
+        "text": "Emilio Aristizábal made his unofficial debut in a 1–0 friendly loss to Millonarios.",
+        "quote": "he made his unofficial debut in a 1–0 friendly loss to Millonarios on 8 July 2023."
+      },
+      {
+        "type": "event",
+        "text": "He made his official debut for Atlético Nacional as a substitute in a Copa Colombia match against Deportivo Pereira.",
+        "quote": "On 2 November of the same year, he made his official debut for the club; coming on as a late second-half substitution for Jefferson Duque, as Atlético Nacional went on to beat Deportivo Pereira on penalties in their Copa Colombia match.",
+        "rejected": true
+      },
+      {
+        "type": "event",
+        "text": "Aristizábal scored his first goal for Atlético Nacional in a pre-season friendly against Caracas.",
+        "quote": "In January 2024, Aristizábal scored his first goal for Atlético Nacional; in the club's last pre-season friendly, he scored a goal from six yards after meeting Carlos Sierra's cross, as Atlético Nacional went on to draw 1–1 with Venezuelan opposition Caracas."
+      },
+      {
+        "type": "event",
+        "text": "He joined Toronto FC on loan for the 2026 season with an option to make the transfer permanent.",
+        "quote": "On 17 February 2026, Aristizábal joined Major League Soccer club Toronto FC on loan for the 2026 season, with an option to make the transfer permanent.",
+        "rejected": true,
+        "reason": "check: transfer that repeats a team spell"
+      }
+    ],
+    "drafted_by": "qwen3.6-35b-a3b on agent07",
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
+  },
+  "team": "Toronto FC",
+  "squad_number": 17
+}

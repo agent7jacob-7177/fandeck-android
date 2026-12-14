@@ -1,0 +1,122 @@
+{
+  "id": "Q66433063",
+  "name": "Maurice Malone",
+  "sport": "soccer",
+  "reviewed": false,
+  "description": "German-American soccer player",
+  "birth_date": "2000-08-17",
+  "birth_place": "Augsburg",
+  "countries": [
+    "Germany"
+  ],
+  "positions": [
+    "forward"
+  ],
+  "height_cm": 186,
+  "intro": {
+    "text": "Maurice Maximilian Malone is a German professional footballer who plays as a centre-forward for Major League Soccer club Minnesota United FC.",
+    "source_url": "https://en.wikipedia.org/wiki/Maurice_Malone",
+    "licence": "CC BY-SA 4.0"
+  },
+  "teams": [
+    {
+      "team_id": "Q19828435",
+      "team_name": "Minnesota United FC",
+      "kind": "club",
+      "start": "2026",
+      "loan": false,
+      "stats": {}
+    }
+  ],
+  "awards": [],
+  "facts": [
+    {
+      "text": "Malone signed a four-year contract with Swiss club FC Basel on 11 August 2023.",
+      "source_url": "https://en.wikipedia.org/wiki/Maurice_Malone"
+    }
+  ],
+  "events": [
+    {
+      "date": "2021-08-30",
+      "kind": "other",
+      "text": "Malone joined 1. FC Heidenheim on loan.",
+      "source_url": "https://en.wikipedia.org/wiki/Maurice_Malone"
+    }
+  ],
+  "links": {
+    "wikipedia": "https://en.wikipedia.org/wiki/Maurice_Malone"
+  },
+  "sources": [
+    "https://www.wikidata.org/wiki/Q66433063",
+    "https://en.wikipedia.org/wiki/Maurice_Malone"
+  ],
+  "review": {
+    "status": "checked",
+    "flags": [
+      "no_photo",
+      "no_club_stats",
+      "fewer_than_3_facts",
+      "no_national_spell"
+    ],
+    "evidence": [
+      {
+        "type": "fact",
+        "text": "Maurice Malone was born on 17 August 2000.",
+        "quote": "Maurice Maximilian Malone (born 17 August 2000)",
+        "rejected": true,
+        "reason": "check: only repeats the birth date"
+      },
+      {
+        "type": "fact",
+        "text": "Malone signed his first professional contract with FC Augsburg in the summer of 2019.",
+        "quote": "signing his first professional contract, in the summer of 2019",
+        "rejected": true
+      },
+      {
+        "type": "fact",
+        "text": "Malone signed a four-year contract with Swiss club FC Basel on 11 August 2023.",
+        "quote": "On 11 August 2023, Swiss club FC Basel announced that they had signed Malone on four-year contract"
+      },
+      {
+        "type": "fact",
+        "text": "Malone is of American descent and is eligible to play for the United States men's national soccer team.",
+        "quote": "Born in Germany, Malone is of American descent. He is also eligible to play the United States men's national soccer team.",
+        "rejected": true
+      },
+      {
+        "type": "event",
+        "text": "Malone made his professional debut for Wehen Wiesbaden in the DFB-Pokal against 1. FC Heidenheim.",
+        "quote": "Malone made his professional debut for Wehen Wiesbaden in the first round of the 2020–21 DFB-Pokal on 13 September 2020",
+        "rejected": true,
+        "reason": "check: number(s) 1 not in the quote"
+      },
+      {
+        "type": "event",
+        "text": "Malone joined 1. FC Heidenheim on loan.",
+        "quote": "On 30 August 2021, Malone joined 2. Bundesliga club 1. FC Heidenheim on loan"
+      },
+      {
+        "type": "event",
+        "text": "Malone joined FC Basel.",
+        "quote": "he joined them on the next day for their 2023–24 FC Basel season",
+        "rejected": true
+      },
+      {
+        "type": "event",
+        "text": "Malone made his debut for FC Basel in the Swiss Cup against FC Saint-Blaise.",
+        "quote": "Malone played his debut for his new club in the Swiss Cup away game on 20 August.",
+        "rejected": true
+      },
+      {
+        "type": "event",
+        "text": "FC Basel announced that Malone had sustained a meniscus injury in his right knee.",
+        "quote": "On 27 November, the club announced that Malone had sustained an injury to the meniscus in his right knee",
+        "rejected": true
+      }
+    ],
+    "drafted_by": "qwen3.6-35b-a3b on agenta7",
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
+  },
+  "team": "Minnesota United FC",
+  "squad_number": 11
+}

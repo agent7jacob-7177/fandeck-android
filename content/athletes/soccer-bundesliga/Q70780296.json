@@ -1,0 +1,141 @@
+{
+  "id": "Q70780296",
+  "name": "Kastriot Imeri",
+  "sport": "soccer",
+  "reviewed": true,
+  "description": "Swiss association football player",
+  "birth_date": "2000-06-27",
+  "birth_place": "Geneva",
+  "countries": [
+    "Switzerland"
+  ],
+  "positions": [
+    "midfielder"
+  ],
+  "height_cm": 173,
+  "intro": {
+    "text": "Kastriot Imeri is a Swiss professional footballer who plays as a midfielder for German Bundesliga club Union Berlin.",
+    "source_url": "https://en.wikipedia.org/wiki/Kastriot_Imeri",
+    "licence": "CC BY-SA 4.0"
+  },
+  "teams": [
+    {
+      "team_id": "Q219235",
+      "team_name": "Servette FC",
+      "kind": "club",
+      "loan": false,
+      "stats": {}
+    }
+  ],
+  "awards": [],
+  "facts": [
+    {
+      "text": "Imeri signed a four-year deal with BSC Young Boys for a Swiss record transfer fee of 3.5m CHF.",
+      "source_url": "https://en.wikipedia.org/wiki/Kastriot_Imeri"
+    },
+    {
+      "text": "Imeri won the Swiss Super League title with Thun in the 2025–26 season.",
+      "source_url": "https://en.wikipedia.org/wiki/Kastriot_Imeri"
+    },
+    {
+      "text": "Imeri received the Swiss Super League Young Player of the Year award for the 2020–21 season.",
+      "source_url": "https://en.wikipedia.org/wiki/Kastriot_Imeri"
+    }
+  ],
+  "events": [
+    {
+      "date": "2018-02-24",
+      "kind": "milestone",
+      "text": "Imeri scored his first goal in a 4-0 victory over FC Aarau.",
+      "source_url": "https://en.wikipedia.org/wiki/Kastriot_Imeri"
+    },
+    {
+      "date": "2021-11-12",
+      "kind": "debut",
+      "text": "Imeri made his debut for the Switzerland national team in a World Cup qualifier against Italy.",
+      "source_url": "https://en.wikipedia.org/wiki/Kastriot_Imeri"
+    },
+    {
+      "date": "2026-09-01",
+      "kind": "other",
+      "text": "Imeri signed with Union Berlin.",
+      "source_url": "https://en.wikipedia.org/wiki/Kastriot_Imeri"
+    }
+  ],
+  "links": {
+    "wikipedia": "https://en.wikipedia.org/wiki/Kastriot_Imeri"
+  },
+  "sources": [
+    "https://www.wikidata.org/wiki/Q70780296",
+    "https://en.wikipedia.org/wiki/Kastriot_Imeri"
+  ],
+  "review": {
+    "status": "approved",
+    "flags": [
+      "no_photo",
+      "no_club_stats",
+      "record_claim",
+      "club_not_in_teams",
+      "no_national_spell"
+    ],
+    "evidence": [
+      {
+        "type": "fact",
+        "text": "Kastriot Imeri was born on 27 June 2000.",
+        "quote": "Kastriot Imeri (born 27 June 2000)",
+        "rejected": true,
+        "reason": "check: only repeats the birth date"
+      },
+      {
+        "type": "fact",
+        "text": "Imeri signed a four-year deal with BSC Young Boys for a Swiss record transfer fee of 3.5m CHF.",
+        "quote": "he signed a four-year deal with fellow Swiss Super League side BSC Young Boys for a Swiss record transfer fee 3.5m CHF."
+      },
+      {
+        "type": "fact",
+        "text": "Imeri won the Swiss Super League title with Thun in the 2025–26 season.",
+        "quote": "He helped Thun win their first ever first division title, the 2025–26 Swiss Super League."
+      },
+      {
+        "type": "fact",
+        "text": "Imeri received the Swiss Super League Young Player of the Year award for the 2020–21 season.",
+        "quote": "Swiss Super League Young Player of the Year: 2020–21"
+      },
+      {
+        "type": "event",
+        "text": "Imeri made his first team debut for Servette in a 1-0 away victory over Le Mont.",
+        "quote": "he debuted in the first team on 6 March 2017 in a 1-0 away victory over Le Mont",
+        "rejected": true
+      },
+      {
+        "type": "event",
+        "text": "Imeri scored his first goal in a 4-0 victory over FC Aarau.",
+        "quote": "He shot his first goal in a 4-0 victory over FC Aarau on 24 February 2018."
+      },
+      {
+        "type": "event",
+        "text": "Imeri signed with BSC Young Boys.",
+        "quote": "On 16 August 2022, despite lucrative interest from foreign leagues, he signed a four-year deal with fellow Swiss Super League side BSC Young Boys",
+        "rejected": true,
+        "reason": "spot check (task 830): repeated by fact 0, which adds the record fee"
+      },
+      {
+        "type": "event",
+        "text": "Imeri made his debut for the Switzerland national team in a World Cup qualifier against Italy.",
+        "quote": "He made his debut for Switzerland national team on 12 November 2021 in a World Cup qualifier against Italy.",
+        "fixed_from": "Imeri made his senior debut for the Switzerland national team in a World Cup qualifier against Italy.",
+        "fix_reason": "spot check (task 830): quote does not say 'senior'"
+      },
+      {
+        "type": "event",
+        "text": "Imeri signed with Union Berlin.",
+        "quote": "On 1 September 2026, Imeri signed with Union Berlin in Germany"
+      }
+    ],
+    "drafted_by": "qwen3.6-35b-a3b on agent7",
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check",
+    "approved_by": "Opus spot check, task 830"
+  },
+  "team": "Union Berlin",
+  "squad_number": 30
+}

@@ -2,7 +2,7 @@
   "id": "Q104733764",
   "name": "Kaine Kesler-Hayden",
   "sport": "soccer",
-  "reviewed": false,
+  "reviewed": true,
   "description": "English association football player (born 2002)",
   "birth_date": "2002-10-23",
   "birth_place": "Birmingham",
@@ -77,7 +77,7 @@
     "https://commons.wikimedia.org/wiki/File:Kaide_Kesler_Hayden.png"
   ],
   "review": {
-    "status": "checked",
+    "status": "approved",
     "flags": [
       "no_club_stats",
       "position_differs_from_list",
@@ -145,7 +145,8 @@
         "reason": "check: same quote as a kept fact"
       }
     ],
-    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check",
+    "approved_by": "Opus spot check, task 830"
   },
   "team": "Coventry City",
   "squad_number": 20

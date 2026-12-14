@@ -1,0 +1,131 @@
+{
+  "id": "Q123422206",
+  "name": "Nimfasha Berchimas",
+  "sport": "soccer",
+  "reviewed": true,
+  "description": "American soccer player",
+  "birth_date": "2008-02-22",
+  "birth_place": "Burundi",
+  "countries": [
+    "United States"
+  ],
+  "positions": [
+    "forward"
+  ],
+  "intro": {
+    "text": "Nimfasha Berchimas is a professional soccer player who plays as a winger or forward for Major League Soccer club Charlotte FC. Born in Tanzania, he represents the United States at youth level.",
+    "source_url": "https://en.wikipedia.org/wiki/Nimfasha_Berchimas",
+    "licence": "CC BY-SA 4.0"
+  },
+  "teams": [
+    {
+      "team_id": "Q78944434",
+      "team_name": "Charlotte FC",
+      "kind": "club",
+      "start": "2024",
+      "end": "2024",
+      "loan": false,
+      "stats": {}
+    }
+  ],
+  "awards": [],
+  "facts": [
+    {
+      "text": "Berchimas signed a homegrown contract in November 2022 at the age of 14 years and 268 days.",
+      "source_url": "https://en.wikipedia.org/wiki/Nimfasha_Berchimas"
+    },
+    {
+      "text": "He became the youngest player to score for the United States at an U-17 World Cup since Freddy Adu in 2003.",
+      "source_url": "https://en.wikipedia.org/wiki/Nimfasha_Berchimas"
+    }
+  ],
+  "events": [
+    {
+      "date": "2020",
+      "kind": "other",
+      "text": "Berchimas signed with professional Major League Soccer franchise Charlotte FC.",
+      "source_url": "https://en.wikipedia.org/wiki/Nimfasha_Berchimas"
+    },
+    {
+      "date": "2023",
+      "kind": "other",
+      "text": "He played eight matches with Charlotte's MLS Next Pro reserve team, Crown Legacy FC.",
+      "source_url": "https://en.wikipedia.org/wiki/Nimfasha_Berchimas"
+    },
+    {
+      "date": "2024-02-24",
+      "kind": "debut",
+      "text": "Berchimas made his senior MLS debut for Charlotte FC in a 1–0 victory against New York City FC.",
+      "source_url": "https://en.wikipedia.org/wiki/Nimfasha_Berchimas"
+    }
+  ],
+  "links": {
+    "wikipedia": "https://en.wikipedia.org/wiki/Nimfasha_Berchimas"
+  },
+  "sources": [
+    "https://www.wikidata.org/wiki/Q123422206",
+    "https://en.wikipedia.org/wiki/Nimfasha_Berchimas"
+  ],
+  "review": {
+    "status": "approved",
+    "flags": [
+      "no_photo",
+      "no_club_stats",
+      "record_claim",
+      "no_national_spell"
+    ],
+    "evidence": [
+      {
+        "type": "fact",
+        "text": "Nimfasha Berchimas was born in Tanzania on February 22, 2008.",
+        "quote": "Nimfasha Berchimas (born February 22, 2008) is a professional soccer player",
+        "rejected": true
+      },
+      {
+        "type": "fact",
+        "text": "Berchimas signed a homegrown contract in November 2022 at the age of 14 years and 268 days.",
+        "quote": "In November 2022, he signed a homegrown contract with the club at the age of 14 years and 268 days old",
+        "fixed_from": "He signed a homegrown contract with Charlotte FC in November 2022 at the age of 14 years and 268 days.",
+        "fix_reason": "spot check (task 830): quote says \"the club\"; the teams list has no club in 2022"
+      },
+      {
+        "type": "fact",
+        "text": "Berchimas is the sixth-youngest player in MLS history to sign professionally.",
+        "quote": "making him the sixth-youngest player in MLS history to sign professionally",
+        "rejected": true,
+        "reason": "spot check (task 830): present-tense ranking with no date in the quote"
+      },
+      {
+        "type": "fact",
+        "text": "He became the youngest player to score for the United States at an U-17 World Cup since Freddy Adu in 2003.",
+        "quote": "In scoring, he became the youngest player to score for the United States at an U-17 World Cup since Freddy Adu in 2003"
+      },
+      {
+        "type": "event",
+        "text": "Berchimas signed with professional Major League Soccer franchise Charlotte FC.",
+        "quote": "he signed with professional Major League Soccer franchise Charlotte FC in 2020"
+      },
+      {
+        "type": "event",
+        "text": "He played eight matches with Charlotte's MLS Next Pro reserve team, Crown Legacy FC.",
+        "quote": "He played eight matches with Charlotte's MLS Next Pro reserve team, Crown Legacy FC, during the 2023 season"
+      },
+      {
+        "type": "event",
+        "text": "Berchimas made his senior MLS debut for Charlotte FC in a 1–0 victory against New York City FC.",
+        "quote": "Berchimas made his senior MLS debut for Charlotte FC on February 24, 2024, in their 1–0 victory against New York City FC"
+      },
+      {
+        "type": "event",
+        "text": "He started the United States' campaign at the 2023 FIFA U-17 World Cup and scored two goals against South Korea.",
+        "quote": "he started the United States' campaign with two goals in a 3–1 victory against South Korea",
+        "rejected": true
+      }
+    ],
+    "drafted_by": "qwen3.6-35b-a3b on agenta7",
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check",
+    "approved_by": "Opus spot check, task 830"
+  },
+  "team": "Charlotte FC",
+  "squad_number": 27
+}

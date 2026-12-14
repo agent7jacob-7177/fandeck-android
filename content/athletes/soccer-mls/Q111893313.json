@@ -1,0 +1,156 @@
+{
+  "id": "Q111893313",
+  "name": "Xavier Valdez",
+  "sport": "soccer",
+  "reviewed": false,
+  "description": "Dominican-American soccer player",
+  "birth_date": "2003-11-23",
+  "countries": [
+    "Dominican Republic"
+  ],
+  "positions": [
+    "goalkeeper"
+  ],
+  "height_cm": 195,
+  "intro": {
+    "text": "Xavier William Valdez Derrig is a professional footballer who plays as a goalkeeper for Major League Soccer club Nashville SC. Born in the United States, he plays for the Dominican Republic national team.",
+    "source_url": "https://en.wikipedia.org/wiki/Xavier_Valdez",
+    "licence": "CC BY-SA 4.0"
+  },
+  "photo": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c0/Xavier_Valdez_Revolution_Nashville_6.25.25-047_%28cropped%29.jpg/960px-Xavier_Valdez_Revolution_Nashville_6.25.25-047_%28cropped%29.jpg",
+    "page_url": "https://commons.wikimedia.org/wiki/File:Xavier_Valdez_Revolution_Nashville_6.25.25-047_(cropped).jpg",
+    "credit": "Bryan Berlin",
+    "licence": "CC BY-SA 4.0",
+    "licence_url": "https://creativecommons.org/licenses/by-sa/4.0"
+  },
+  "teams": [
+    {
+      "team_id": "Q328313",
+      "team_name": "Houston Dynamo FC",
+      "kind": "club",
+      "start": "2022-02",
+      "end": "2024",
+      "loan": false,
+      "stats": {}
+    },
+    {
+      "team_id": "Q110996263",
+      "team_name": "Houston Dynamo 2",
+      "kind": "club",
+      "start": "2022-03",
+      "loan": false,
+      "stats": {}
+    },
+    {
+      "team_id": "Q47518754",
+      "team_name": "Nashville SC",
+      "kind": "club",
+      "start": "2025",
+      "loan": false,
+      "stats": {}
+    }
+  ],
+  "awards": [],
+  "facts": [
+    {
+      "text": "Valdez began his youth career playing as a winger before switching to goalkeeper after a growth spurt.",
+      "source_url": "https://en.wikipedia.org/wiki/Xavier_Valdez"
+    },
+    {
+      "text": "He signed a homegrown contract with Houston Dynamo on 27 February 2022.",
+      "source_url": "https://en.wikipedia.org/wiki/Xavier_Valdez"
+    },
+    {
+      "text": "Valdez made his senior debut for the Dominican Republic national team in a match against Chile.",
+      "source_url": "https://en.wikipedia.org/wiki/Xavier_Valdez"
+    }
+  ],
+  "events": [
+    {
+      "date": "2020-07",
+      "kind": "other",
+      "text": "Valdez joined the youth academy at Houston Dynamo.",
+      "source_url": "https://en.wikipedia.org/wiki/Xavier_Valdez"
+    },
+    {
+      "date": "2024-11-07",
+      "kind": "other",
+      "text": "Houston Dynamo declined Valdez's contract option following the 2024 season.",
+      "source_url": "https://en.wikipedia.org/wiki/Xavier_Valdez"
+    }
+  ],
+  "links": {
+    "wikipedia": "https://en.wikipedia.org/wiki/Xavier_Valdez"
+  },
+  "sources": [
+    "https://www.wikidata.org/wiki/Q111893313",
+    "https://en.wikipedia.org/wiki/Xavier_Valdez",
+    "https://commons.wikimedia.org/wiki/File:Xavier_Valdez_Revolution_Nashville_6.25.25-047_(cropped).jpg"
+  ],
+  "review": {
+    "status": "checked",
+    "flags": [
+      "no_club_stats",
+      "no_national_spell"
+    ],
+    "evidence": [
+      {
+        "type": "fact",
+        "text": "Xavier Valdez was born on 23 November 2003 in New York City.",
+        "quote": "Xavier William Valdez Derrig (born 23 November 2003) ... Born in New York City",
+        "rejected": true
+      },
+      {
+        "type": "fact",
+        "text": "Valdez began his youth career playing as a winger before switching to goalkeeper after a growth spurt.",
+        "quote": "Valdez began his youth career with Manhattan SC where he played as a winger, and after a growth spurt was switched to a goalkeeper."
+      },
+      {
+        "type": "fact",
+        "text": "He signed a homegrown contract with Houston Dynamo on 27 February 2022.",
+        "quote": "On 27 February 2022, he signed a homegrown contract with Houston Dynamo."
+      },
+      {
+        "type": "fact",
+        "text": "Valdez made his senior debut for the Dominican Republic national team in a match against Chile.",
+        "quote": "He made his debut with the senior Dominican Republic national team in a friendly 5–0 loss to Chile on 17 June 2023."
+      },
+      {
+        "type": "event",
+        "text": "Valdez joined the youth academy at Houston Dynamo.",
+        "quote": "he joined the youth academy at Houston Dynamo in July 2020."
+      },
+      {
+        "type": "event",
+        "text": "Valdez signed a homegrown contract with Houston Dynamo.",
+        "quote": "On 27 February 2022, he signed a homegrown contract with Houston Dynamo.",
+        "rejected": true,
+        "reason": "check: same quote as a kept fact"
+      },
+      {
+        "type": "event",
+        "text": "Valdez made his debut for the Dominican Republic senior national team in a friendly against Chile.",
+        "quote": "He made his debut with the senior Dominican Republic national team in a friendly 5–0 loss to Chile on 17 June 2023.",
+        "rejected": true,
+        "reason": "check: same quote as a kept fact"
+      },
+      {
+        "type": "event",
+        "text": "Houston Dynamo declined Valdez's contract option following the 2024 season.",
+        "quote": "On November 7, 2024, his contract option was declined by Houston following their 2024 season."
+      },
+      {
+        "type": "event",
+        "text": "Valdez signed with Nashville SC on a one-year contract.",
+        "quote": "On 10 January 2025, Valdez signed with Nashville SC on a one-year contract with club options for both of the following two years.",
+        "rejected": true,
+        "reason": "check: transfer that repeats a team spell"
+      }
+    ],
+    "drafted_by": "qwen3.6-35b-a3b on agenta7",
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
+  },
+  "team": "Nashville SC",
+  "squad_number": 13
+}

@@ -1,0 +1,124 @@
+{
+  "id": "Q108097823",
+  "name": "Lawrence Ennali",
+  "sport": "soccer",
+  "reviewed": false,
+  "description": "German association football player",
+  "birth_date": "2002-03-07",
+  "birth_place": "Berlin",
+  "countries": [
+    "Germany"
+  ],
+  "positions": [
+    "midfielder"
+  ],
+  "height_cm": 172,
+  "intro": {
+    "text": "Lawrence Ennali is a German professional footballer who plays as a winger for Major League Soccer club Houston Dynamo.",
+    "source_url": "https://en.wikipedia.org/wiki/Lawrence_Ennali",
+    "licence": "CC BY-SA 4.0"
+  },
+  "photo": {
+    "url": "https://upload.wikimedia.org/wikipedia/commons/9/9e/Houston_Dynamo_training_2025%2C_036_%28cropped%29.jpg",
+    "page_url": "https://commons.wikimedia.org/wiki/File:Houston_Dynamo_training_2025,_036_(cropped).jpg",
+    "credit": "u/reepers_hellcat",
+    "licence": "CC BY 4.0",
+    "licence_url": "https://creativecommons.org/licenses/by/4.0"
+  },
+  "teams": [
+    {
+      "team_id": "Q328313",
+      "team_name": "Houston Dynamo FC",
+      "kind": "club",
+      "start": "2024",
+      "loan": false,
+      "stats": {}
+    },
+    {
+      "team_id": "Q97905933",
+      "team_name": "Hannover 96",
+      "kind": "club",
+      "loan": false,
+      "stats": {}
+    }
+  ],
+  "awards": [],
+  "facts": [
+    {
+      "text": "Lawrence Ennali won the Ekstraklasa Player of the Month award in April 2024.",
+      "source_url": "https://en.wikipedia.org/wiki/Lawrence_Ennali"
+    }
+  ],
+  "events": [
+    {
+      "date": "2021-08-14",
+      "kind": "debut",
+      "text": "Lawrence Ennali made his professional debut for Hannover 96 in the 2. Bundesliga against Dynamo Dresden.",
+      "source_url": "https://en.wikipedia.org/wiki/Lawrence_Ennali"
+    },
+    {
+      "date": "2023-06-30",
+      "kind": "other",
+      "text": "Lawrence Ennali joined Polish Ekstraklasa side Górnik Zabrze on a two-year deal.",
+      "source_url": "https://en.wikipedia.org/wiki/Lawrence_Ennali"
+    }
+  ],
+  "links": {
+    "wikipedia": "https://en.wikipedia.org/wiki/Lawrence_Ennali"
+  },
+  "sources": [
+    "https://www.wikidata.org/wiki/Q108097823",
+    "https://en.wikipedia.org/wiki/Lawrence_Ennali",
+    "https://commons.wikimedia.org/wiki/File:Houston_Dynamo_training_2025,_036_(cropped).jpg"
+  ],
+  "review": {
+    "status": "checked",
+    "flags": [
+      "no_club_stats",
+      "fewer_than_3_facts",
+      "no_national_spell"
+    ],
+    "evidence": [
+      {
+        "type": "fact",
+        "text": "Lawrence Ennali was born on 7 March 2002.",
+        "quote": "Lawrence Ennali (born 7 March 2002)",
+        "rejected": true,
+        "reason": "check: only repeats the birth date"
+      },
+      {
+        "type": "fact",
+        "text": "Lawrence Ennali plays as a winger.",
+        "quote": "plays as a winger",
+        "rejected": true,
+        "reason": "check: present-tense club or role claim"
+      },
+      {
+        "type": "fact",
+        "text": "Lawrence Ennali won the Ekstraklasa Player of the Month award in April 2024.",
+        "quote": "Ekstraklasa Player of the Month: April 2024"
+      },
+      {
+        "type": "event",
+        "text": "Lawrence Ennali made his professional debut for Hannover 96 in the 2. Bundesliga against Dynamo Dresden.",
+        "quote": "Ennali made his professional debut for Hannover 96 in the 2. Bundesliga on 14 August 2021 against Dynamo Dresden"
+      },
+      {
+        "type": "event",
+        "text": "Lawrence Ennali joined Polish Ekstraklasa side Górnik Zabrze on a two-year deal.",
+        "quote": "On 30 June 2023, Ennali joined Polish Ekstraklasa side Górnik Zabrze on a two-year deal"
+      },
+      {
+        "type": "event",
+        "text": "Lawrence Ennali joined American Major League Soccer side Houston Dynamo FC on a permanent move.",
+        "quote": "On 18 July 2024, Ennali joined American Major League Soccer side Houston Dynamo FC on a permanent move.",
+        "rejected": true,
+        "reason": "check: transfer that repeats a team spell"
+      }
+    ],
+    "drafted_by": "qwen3.6-35b-a3b on agenta7",
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
+  },
+  "team": "Houston Dynamo FC",
+  "squad_number": 11
+}

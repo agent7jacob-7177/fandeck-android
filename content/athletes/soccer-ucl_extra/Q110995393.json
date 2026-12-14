@@ -1,0 +1,137 @@
+{
+  "id": "Q110995393",
+  "name": "Ethan Mbappé",
+  "sport": "soccer",
+  "reviewed": false,
+  "description": "French footballer (born 2006)",
+  "birth_date": "2006-12-29",
+  "birth_place": "Montreuil",
+  "countries": [
+    "France"
+  ],
+  "positions": [
+    "midfielder"
+  ],
+  "height_cm": 180,
+  "intro": {
+    "text": "Ethan Mbappé Lottin is a French professional footballer who plays as a right winger or midfielder for Ligue 1 club Lille.",
+    "source_url": "https://en.wikipedia.org/wiki/Ethan_Mbapp%C3%A9",
+    "licence": "CC BY-SA 4.0"
+  },
+  "teams": [
+    {
+      "team_id": "Q483020",
+      "team_name": "Paris Saint-Germain FC",
+      "kind": "club",
+      "start": "2021",
+      "loan": false,
+      "stats": {}
+    }
+  ],
+  "awards": [],
+  "facts": [
+    {
+      "text": "Ethan Mbappé signed for Lille on 4 July 2024 on a three-year contract running until 2027.",
+      "source_url": "https://en.wikipedia.org/wiki/Ethan_Mbapp%C3%A9"
+    },
+    {
+      "text": "Ethan Mbappé made his professional debut for Paris Saint-Germain on 20 December 2023.",
+      "source_url": "https://en.wikipedia.org/wiki/Ethan_Mbapp%C3%A9"
+    }
+  ],
+  "events": [
+    {
+      "date": "2017",
+      "kind": "other",
+      "text": "Mbappé joined Paris Saint-Germain after two years with Bondy.",
+      "source_url": "https://en.wikipedia.org/wiki/Ethan_Mbapp%C3%A9"
+    },
+    {
+      "date": "2024-06-18",
+      "kind": "other",
+      "text": "Mbappé announced his departure from PSG.",
+      "source_url": "https://en.wikipedia.org/wiki/Ethan_Mbapp%C3%A9"
+    },
+    {
+      "date": "2024-09",
+      "kind": "injury",
+      "text": "Mbappé suffered an injury in September 2024, missing games including a match against Real Madrid.",
+      "source_url": "https://en.wikipedia.org/wiki/Ethan_Mbapp%C3%A9"
+    }
+  ],
+  "links": {
+    "wikipedia": "https://en.wikipedia.org/wiki/Ethan_Mbapp%C3%A9",
+    "instagram": "ethanmbappe"
+  },
+  "sources": [
+    "https://www.wikidata.org/wiki/Q110995393",
+    "https://en.wikipedia.org/wiki/Ethan_Mbapp%C3%A9"
+  ],
+  "review": {
+    "status": "checked",
+    "flags": [
+      "no_photo",
+      "no_club_stats",
+      "fewer_than_3_facts",
+      "position_differs_from_list",
+      "club_not_in_teams",
+      "no_national_spell"
+    ],
+    "evidence": [
+      {
+        "type": "fact",
+        "text": "Ethan Mbappé was born on 29 December 2006 in Montreuil, Seine-Saint-Denis.",
+        "quote": "Born in Montreuil, Seine-Saint-Denis, Mbappé was raised in a footballing family",
+        "rejected": true
+      },
+      {
+        "type": "fact",
+        "text": "Ethan Mbappé signed for Lille on 4 July 2024 on a three-year contract running until 2027.",
+        "quote": "Mbappé signed for fellow Ligue 1 club Lille on 4 July 2024, on a three-year contract running until 2027."
+      },
+      {
+        "type": "fact",
+        "text": "Ethan Mbappé made his professional debut for Paris Saint-Germain on 20 December 2023.",
+        "quote": "He made his senior and professional debut with PSG as a substitute in a 3–1 Ligue 1 win over Metz on 20 December 2023."
+      },
+      {
+        "type": "fact",
+        "text": "Ethan Mbappé scored his first Ligue 1 goal on 14 September 2024.",
+        "quote": "Later that year, on 14 September, he scored his first Ligue 1 goal, a 98th minute winner in a 2–1 win over Toulouse.",
+        "rejected": true,
+        "reason": "check: number(s) 2024 not in the quote"
+      },
+      {
+        "type": "event",
+        "text": "Mbappé joined Paris Saint-Germain after two years with Bondy.",
+        "quote": "After two years with Bondy, he joined French club Paris Saint-Germain (PSG) in 2017"
+      },
+      {
+        "type": "event",
+        "text": "Mbappé signed a new three-year youth contract with PSG.",
+        "quote": "Mbappé signed a new three-year youth contract with PSG in June 2021.",
+        "rejected": true
+      },
+      {
+        "type": "event",
+        "text": "Mbappé announced his departure from PSG.",
+        "quote": "Mbappé announced his departure from PSG on 18 June 2024."
+      },
+      {
+        "type": "event",
+        "text": "Mbappé made his debut for Lille, coming off the bench against Reims.",
+        "quote": "Mbappé made his debut for his new club on 17 August, coming off the bench in a 2–0 Ligue 1 away win over Reims",
+        "rejected": true
+      },
+      {
+        "type": "event",
+        "text": "Mbappé suffered an injury in September 2024, missing games including a match against Real Madrid.",
+        "quote": "In September 2024, Mbappé suffered an injury, missing games including a match against brother Kylian's Real Madrid."
+      }
+    ],
+    "drafted_by": "qwen3.6-35b-a3b on agent007",
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
+  },
+  "team": "Lille",
+  "squad_number": 8
+}

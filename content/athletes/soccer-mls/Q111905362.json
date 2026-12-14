@@ -1,0 +1,154 @@
+{
+  "id": "Q111905362",
+  "name": "Ryan Sailor",
+  "sport": "soccer",
+  "reviewed": true,
+  "description": "American soccer player",
+  "birth_date": "1998-11-27",
+  "birth_place": "Centennial",
+  "countries": [
+    "United States"
+  ],
+  "positions": [
+    "defender"
+  ],
+  "height_cm": 193,
+  "intro": {
+    "text": "Ryan Joseph Sailor is an American professional soccer player who plays as a defender for Major League Soccer club Seattle Sounders.",
+    "source_url": "https://en.wikipedia.org/wiki/Ryan_Sailor",
+    "licence": "CC BY-SA 4.0"
+  },
+  "photo": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/04/Ryan_Sailor_NE_Revolution_Inter_Miami_7.9.25-031_%28cropped%29.jpg/960px-Ryan_Sailor_NE_Revolution_Inter_Miami_7.9.25-031_%28cropped%29.jpg",
+    "page_url": "https://commons.wikimedia.org/wiki/File:Ryan_Sailor_NE_Revolution_Inter_Miami_7.9.25-031_(cropped).jpg",
+    "credit": "Bryan Berlin",
+    "licence": "CC BY-SA 4.0",
+    "licence_url": "https://creativecommons.org/licenses/by-sa/4.0"
+  },
+  "teams": [
+    {
+      "team_id": "Q16844931",
+      "team_name": "Inter Miami CF",
+      "kind": "club",
+      "start": "2022",
+      "end": "2025",
+      "loan": false,
+      "stats": {}
+    },
+    {
+      "team_id": "Q632511",
+      "team_name": "Seattle Sounders FC",
+      "kind": "club",
+      "start": "2026",
+      "loan": false,
+      "stats": {}
+    }
+  ],
+  "awards": [],
+  "facts": [
+    {
+      "text": "Sailor finished his Husky career with 49 total appearances, including 10 goals and 3 assists.",
+      "source_url": "https://en.wikipedia.org/wiki/Ryan_Sailor"
+    },
+    {
+      "text": "Sailor was selected 9th overall in the 2022 MLS SuperDraft by Inter Miami.",
+      "source_url": "https://en.wikipedia.org/wiki/Ryan_Sailor"
+    }
+  ],
+  "events": [
+    {
+      "date": "2022-05-07",
+      "kind": "debut",
+      "text": "Sailor made his MLS debut starting in a 1–0 loss away to Charlotte FC.",
+      "source_url": "https://en.wikipedia.org/wiki/Ryan_Sailor"
+    },
+    {
+      "date": "2023-04-26",
+      "kind": "milestone",
+      "text": "Sailor scored his first professional goal, an equalizer against Miami FC in the U.S. Open Cup.",
+      "source_url": "https://en.wikipedia.org/wiki/Ryan_Sailor"
+    },
+    {
+      "date": "2025-12-11",
+      "kind": "other",
+      "text": "Inter Miami announced they would allow Sailor's contract to expire.",
+      "source_url": "https://en.wikipedia.org/wiki/Ryan_Sailor"
+    }
+  ],
+  "links": {
+    "wikipedia": "https://en.wikipedia.org/wiki/Ryan_Sailor"
+  },
+  "sources": [
+    "https://www.wikidata.org/wiki/Q111905362",
+    "https://en.wikipedia.org/wiki/Ryan_Sailor",
+    "https://commons.wikimedia.org/wiki/File:Ryan_Sailor_NE_Revolution_Inter_Miami_7.9.25-031_(cropped).jpg"
+  ],
+  "review": {
+    "status": "approved",
+    "flags": [
+      "no_club_stats",
+      "fewer_than_3_facts",
+      "no_national_spell"
+    ],
+    "evidence": [
+      {
+        "type": "fact",
+        "text": "Ryan Sailor was born on November 27, 1998.",
+        "quote": "Ryan Joseph Sailor (born November 27, 1998)",
+        "rejected": true,
+        "reason": "check: only repeats the birth date"
+      },
+      {
+        "type": "fact",
+        "text": "Sailor finished his Husky career with 49 total appearances, including 10 goals and 3 assists.",
+        "quote": "finish his Husky career with 49 total appearances which included 10 goals and 3 assists",
+        "fixed_from": "Sailor made 49 total appearances for the University of Washington, scoring 10 goals and 3 assists.",
+        "fix_reason": "spot check (task 830): quote says \"Husky career\", not University of Washington"
+      },
+      {
+        "type": "fact",
+        "text": "Sailor was selected 9th overall in the 2022 MLS SuperDraft by Inter Miami.",
+        "quote": "On January 11, 2022, Sailor was selected 9th overall in the 2022 MLS SuperDraft by Inter Miami"
+      },
+      {
+        "type": "fact",
+        "text": "Sailor won the Leagues Cup with Inter Miami in 2023.",
+        "quote": "Leagues Cup: 2023",
+        "rejected": true
+      },
+      {
+        "type": "event",
+        "text": "Sailor was selected 9th overall in the 2022 MLS SuperDraft by Inter Miami.",
+        "quote": "On January 11, 2022, Sailor was selected 9th overall in the 2022 MLS SuperDraft by Inter Miami",
+        "rejected": true,
+        "reason": "check: repeats another item"
+      },
+      {
+        "type": "event",
+        "text": "Sailor made his MLS debut starting in a 1–0 loss away to Charlotte FC.",
+        "quote": "Sailor made his MLS debut on May 7, 2022, starting in a 1–0 loss away to Charlotte FC"
+      },
+      {
+        "type": "event",
+        "text": "Sailor scored his first professional goal, an equalizer against Miami FC in the U.S. Open Cup.",
+        "quote": "On April 26, 2023, Sailor scored his first professional goal when he scored the equalizing goal against Miami FC in the U.S. Open Cup"
+      },
+      {
+        "type": "event",
+        "text": "Inter Miami announced they would allow Sailor's contract to expire.",
+        "quote": "On December 11, 2025, Inter Miami announced that they would allow his contract to expire"
+      },
+      {
+        "type": "event",
+        "text": "Sailor was signed by the Seattle Sounders through the 2026 season.",
+        "quote": "Six days later, Sailor was signed by the Seattle Sounders through the 2026 season with a club option for another year",
+        "rejected": true
+      }
+    ],
+    "drafted_by": "qwen3.6-35b-a3b on agent07",
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check",
+    "approved_by": "Opus spot check, task 830"
+  },
+  "team": "Seattle Sounders FC",
+  "squad_number": 4
+}

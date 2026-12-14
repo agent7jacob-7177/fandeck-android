@@ -1,0 +1,106 @@
+{
+  "id": "Q128809304",
+  "name": "Elías Báez",
+  "sport": "soccer",
+  "reviewed": false,
+  "description": "Argentine footballer",
+  "birth_date": "2004-10-18",
+  "birth_place": "Rafael Castillo",
+  "countries": [
+    "Argentina"
+  ],
+  "positions": [
+    "defender"
+  ],
+  "height_cm": 175,
+  "intro": {
+    "text": "Elías de Jesús Báez Sotelo is an Argentine footballer who plays as a left-back for Major League Soccer club Atlanta United FC.",
+    "source_url": "https://en.wikipedia.org/wiki/El%C3%ADas_B%C3%A1ez",
+    "licence": "CC BY-SA 4.0"
+  },
+  "teams": [
+    {
+      "team_id": "Q16836317",
+      "team_name": "Atlanta United FC",
+      "kind": "club",
+      "start": "2026",
+      "loan": false,
+      "stats": {}
+    }
+  ],
+  "awards": [],
+  "facts": [],
+  "events": [
+    {
+      "date": "2024-04-06",
+      "kind": "debut",
+      "text": "Elías Báez made his senior and professional debut for San Lorenzo in a match against Defensa y Justicia.",
+      "source_url": "https://en.wikipedia.org/wiki/El%C3%ADas_B%C3%A1ez"
+    }
+  ],
+  "links": {
+    "wikipedia": "https://en.wikipedia.org/wiki/El%C3%ADas_B%C3%A1ez"
+  },
+  "sources": [
+    "https://www.wikidata.org/wiki/Q128809304",
+    "https://en.wikipedia.org/wiki/El%C3%ADas_B%C3%A1ez"
+  ],
+  "review": {
+    "status": "checked",
+    "flags": [
+      "no_photo",
+      "no_club_stats",
+      "fewer_than_3_facts",
+      "no_national_spell"
+    ],
+    "evidence": [
+      {
+        "type": "fact",
+        "text": "Elías Báez was born on 18 October 2004.",
+        "quote": "Elías de Jesús Báez Sotelo (born 18 October 2004)",
+        "rejected": true,
+        "reason": "check: only repeats the birth date"
+      },
+      {
+        "type": "fact",
+        "text": "He is an Argentine footballer who plays as a left-back.",
+        "quote": "is an Argentine footballer who plays as a left-back",
+        "rejected": true,
+        "reason": "check: present-tense club or role claim"
+      },
+      {
+        "type": "fact",
+        "text": "Báez was promoted to the San Lorenzo reserves in 2021.",
+        "quote": "was promoted to their reserves in 2021",
+        "rejected": true
+      },
+      {
+        "type": "fact",
+        "text": "He signed his first professional contract with San Lorenzo on 14 July 2023.",
+        "quote": "On 14 July 2023, he signed his first professional contract with the club",
+        "rejected": true
+      },
+      {
+        "type": "event",
+        "text": "Elías Báez made his senior and professional debut for San Lorenzo in a match against Defensa y Justicia.",
+        "quote": "He made his senior and professional debut with San Lorenzo in a 10 Copa de la Liga Profesional win over Defensa y Justicia on 6 April 2024."
+      },
+      {
+        "type": "event",
+        "text": "Elías Báez signed his first professional contract with San Lorenzo.",
+        "quote": "On 14 July 2023, he signed his first professional contract with the club",
+        "rejected": true
+      },
+      {
+        "type": "event",
+        "text": "Elías Báez was promoted to the San Lorenzo reserves.",
+        "quote": "was promoted to their reserves in 2021",
+        "rejected": true
+      }
+    ],
+    "drafted_by": "qwen3.6-35b-a3b on agenta7",
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
+  },
+  "team": "Atlanta United FC",
+  "squad_number": 3
+}

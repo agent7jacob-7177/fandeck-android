@@ -1,0 +1,171 @@
+{
+  "id": "Q136118049",
+  "name": "Tobias Moi",
+  "sport": "soccer",
+  "reviewed": false,
+  "description": "Norwegian footballer",
+  "birth_date": "2006-03-03",
+  "countries": [
+    "Norway"
+  ],
+  "positions": [
+    "defender"
+  ],
+  "intro": {
+    "text": "Tobias Saliou Moi Séne is a Norwegian professional footballer who plays as a midfielder for Viking.",
+    "source_url": "https://en.wikipedia.org/wiki/Tobias_Moi",
+    "licence": "CC BY-SA 4.0"
+  },
+  "teams": [
+    {
+      "team_id": "Q211177",
+      "team_name": "Viking FK",
+      "kind": "club",
+      "start": "2024",
+      "loan": false,
+      "stats": {}
+    },
+    {
+      "team_id": "Q217607",
+      "team_name": "Åsane Fotball",
+      "kind": "club",
+      "start": "2025",
+      "end": "2025",
+      "loan": true,
+      "stats": {
+        "appearances": 1,
+        "goals": 0
+      }
+    },
+    {
+      "team_id": "Q3873500",
+      "team_name": "Norway national under-16 association football team",
+      "kind": "youth",
+      "loan": false,
+      "stats": {}
+    },
+    {
+      "team_id": "Q3873512",
+      "team_name": "Norway national under-18 association football team",
+      "kind": "youth",
+      "loan": false,
+      "stats": {}
+    },
+    {
+      "team_id": "Q3873545",
+      "team_name": "Norway national under-20 association football team",
+      "kind": "youth",
+      "loan": false,
+      "stats": {}
+    },
+    {
+      "team_id": "Q2446294",
+      "team_name": "Norway national under-21 association football team",
+      "kind": "youth",
+      "loan": false,
+      "stats": {}
+    }
+  ],
+  "awards": [],
+  "facts": [
+    {
+      "text": "Moi joined the Viking FK academy at the age of 14.",
+      "source_url": "https://en.wikipedia.org/wiki/Tobias_Moi"
+    },
+    {
+      "text": "Moi is of Colombian and Senegalese descent.",
+      "source_url": "https://en.wikipedia.org/wiki/Tobias_Moi"
+    },
+    {
+      "text": "Moi won the Eliteserien Young Player of the Month award in May 2026.",
+      "source_url": "https://en.wikipedia.org/wiki/Tobias_Moi"
+    }
+  ],
+  "events": [
+    {
+      "date": "2024-11-02",
+      "kind": "debut",
+      "text": "Moi made his Eliteserien debut against Sandefjord.",
+      "source_url": "https://en.wikipedia.org/wiki/Tobias_Moi"
+    },
+    {
+      "date": "2026-04-17",
+      "kind": "other",
+      "text": "Moi signed to extend his contract with the club until 2029.",
+      "source_url": "https://en.wikipedia.org/wiki/Tobias_Moi"
+    }
+  ],
+  "links": {
+    "wikipedia": "https://en.wikipedia.org/wiki/Tobias_Moi"
+  },
+  "sources": [
+    "https://www.wikidata.org/wiki/Q136118049",
+    "https://en.wikipedia.org/wiki/Tobias_Moi"
+  ],
+  "review": {
+    "status": "checked",
+    "flags": [
+      "no_photo",
+      "position_differs_from_list",
+      "no_national_spell"
+    ],
+    "evidence": [
+      {
+        "type": "fact",
+        "text": "Tobius Moi was born on 3 March 2006.",
+        "quote": "born 3 March 2006",
+        "rejected": true
+      },
+      {
+        "type": "fact",
+        "text": "Moi joined the Viking FK academy at the age of 14.",
+        "quote": "He joined the academy of Viking FK at the age of 14."
+      },
+      {
+        "type": "fact",
+        "text": "Moi is of Colombian and Senegalese descent.",
+        "quote": "Moi is of Colombian and Senegalese descent."
+      },
+      {
+        "type": "fact",
+        "text": "Moi won the Eliteserien Young Player of the Month award in May 2026.",
+        "quote": "Eliteserien Young Player of the Month: May 2026"
+      },
+      {
+        "type": "event",
+        "text": "Moi signed a two-year contract with Viking.",
+        "quote": "In April 2024, he signed a two-year contract with Viking.",
+        "rejected": true,
+        "reason": "check: transfer that repeats a team spell"
+      },
+      {
+        "type": "event",
+        "text": "Moi made his Eliteserien debut against Sandefjord.",
+        "quote": "On 2 November 2024, he made his Eliteserien debut against Sandefjord."
+      },
+      {
+        "type": "event",
+        "text": "Moi was promoted to the first-team squad and signed a new three-year contract.",
+        "quote": "In January 2025, he was promoted to the first-team squad and signed a new three-year contract.",
+        "rejected": true,
+        "reason": "check: transfer that repeats a team spell"
+      },
+      {
+        "type": "event",
+        "text": "Moi was loaned out to First Division club Åsane.",
+        "quote": "In August 2025, he was loaned out to First Division club Åsane.",
+        "rejected": true,
+        "reason": "check: transfer that repeats a team spell"
+      },
+      {
+        "type": "event",
+        "text": "Moi signed to extend his contract with the club until 2029.",
+        "quote": "On 17 April 2026, Moi signed to extend his contract with the club until 2029"
+      }
+    ],
+    "drafted_by": "qwen3.6-35b-a3b on agent007",
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
+  },
+  "team": "Viking",
+  "squad_number": 29
+}

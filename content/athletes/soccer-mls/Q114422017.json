@@ -1,0 +1,142 @@
+{
+  "id": "Q114422017",
+  "name": "Alec Smir",
+  "sport": "soccer",
+  "reviewed": true,
+  "description": "Jordanian-American soccer player",
+  "birth_date": "1999-04-13",
+  "birth_place": "Greensboro",
+  "countries": [
+    "Jordan"
+  ],
+  "positions": [
+    "goalkeeper"
+  ],
+  "intro": {
+    "text": "Alec Matthew Smir is a soccer player who plays as a goalkeeper for MLS club Minnesota United. Born in the United States, he represents the Jordan national team.",
+    "source_url": "https://en.wikipedia.org/wiki/Alec_Smir",
+    "licence": "CC BY-SA 4.0"
+  },
+  "teams": [
+    {
+      "team_id": "Q19828435",
+      "team_name": "Minnesota United FC",
+      "kind": "club",
+      "start": "2024",
+      "loan": false,
+      "stats": {}
+    }
+  ],
+  "awards": [],
+  "facts": [
+    {
+      "text": "Smir was selected 62nd overall in the 2022 MLS SuperDraft by FC Dallas.",
+      "source_url": "https://en.wikipedia.org/wiki/Alec_Smir"
+    },
+    {
+      "text": "Smir made 68 appearances for the Tar Heels.",
+      "source_url": "https://en.wikipedia.org/wiki/Alec_Smir"
+    }
+  ],
+  "events": [
+    {
+      "date": "2022-03-23",
+      "kind": "other",
+      "text": "Smir signed with MLS Next Pro side Minnesota United 2 ahead of their inaugural season.",
+      "source_url": "https://en.wikipedia.org/wiki/Alec_Smir"
+    },
+    {
+      "date": "2022-08-10",
+      "kind": "milestone",
+      "text": "Smir won Goalie Wars at the 2022 MLS All-Star Game.",
+      "source_url": "https://en.wikipedia.org/wiki/Alec_Smir"
+    },
+    {
+      "date": "2023-03-13",
+      "kind": "other",
+      "text": "Smir was loaned to USL Championship side Colorado Springs Switchbacks for the 2023 season.",
+      "source_url": "https://en.wikipedia.org/wiki/Alec_Smir"
+    },
+    {
+      "date": "2024-06-15",
+      "kind": "other",
+      "text": "Smir made a permanent move to Minnesota United's first team roster.",
+      "source_url": "https://en.wikipedia.org/wiki/Alec_Smir"
+    }
+  ],
+  "links": {
+    "wikipedia": "https://en.wikipedia.org/wiki/Alec_Smir"
+  },
+  "sources": [
+    "https://www.wikidata.org/wiki/Q114422017",
+    "https://en.wikipedia.org/wiki/Alec_Smir"
+  ],
+  "review": {
+    "status": "approved",
+    "flags": [
+      "no_photo",
+      "no_club_stats",
+      "no_national_spell"
+    ],
+    "evidence": [
+      {
+        "type": "fact",
+        "text": "Alec Smir was born on April 13, 1999.",
+        "quote": "Alec Matthew Smir (Arabic: أليك بسام نعيم سمير; born April 13, 1999)",
+        "rejected": true,
+        "reason": "check: only repeats the birth date"
+      },
+      {
+        "type": "fact",
+        "text": "Smir was selected 62nd overall in the 2022 MLS SuperDraft by FC Dallas.",
+        "quote": "On January 11, 2022, Smir was selected 62nd overall in the 2022 MLS SuperDraft by FC Dallas."
+      },
+      {
+        "type": "fact",
+        "text": "Smir made 68 appearances for the Tar Heels.",
+        "quote": "He redshirted his sophomore season in 2018, but went on to make 68 appearances for the Tar Heels.",
+        "fixed_from": "Smir made 68 appearances for the University of North Carolina at Chapel Hill.",
+        "fix_reason": "spot check (task 830): quote says \"the Tar Heels\", not University of North Carolina"
+      },
+      {
+        "type": "fact",
+        "text": "Smir is of Jordanian descent through his father.",
+        "quote": "He is of Jordanian descent through his father.",
+        "rejected": true,
+        "reason": "spot check (task 830): ancestry, not about football"
+      },
+      {
+        "type": "event",
+        "text": "Smir was selected 62nd overall in the 2022 MLS SuperDraft by FC Dallas.",
+        "quote": "On January 11, 2022, Smir was selected 62nd overall in the 2022 MLS SuperDraft by FC Dallas.",
+        "rejected": true,
+        "reason": "check: repeats another item"
+      },
+      {
+        "type": "event",
+        "text": "Smir signed with MLS Next Pro side Minnesota United 2 ahead of their inaugural season.",
+        "quote": "On March 23, 2022, it was announced that Smir had signed with MLS Next Pro side Minnesota United 2 ahead of their inaugural season."
+      },
+      {
+        "type": "event",
+        "text": "Smir won Goalie Wars at the 2022 MLS All-Star Game.",
+        "quote": "He was also the winner of Goalie Wars, part of the MLS NEXT Pro All-Star Skills Challenge at the 2022 MLS All-Star Game on August 10, 2022."
+      },
+      {
+        "type": "event",
+        "text": "Smir was loaned to USL Championship side Colorado Springs Switchbacks for the 2023 season.",
+        "quote": "On March 13, 2023, Smir was loaned to USL Championship side Colorado Springs Switchbacks for the 2023 season."
+      },
+      {
+        "type": "event",
+        "text": "Smir made a permanent move to Minnesota United's first team roster.",
+        "quote": "On June 15, 2024, Smir made a permanent move to Minnesota United's first team roster."
+      }
+    ],
+    "drafted_by": "qwen3.6-35b-a3b on agenta7",
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check",
+    "approved_by": "Opus spot check, task 830"
+  },
+  "team": "Minnesota United FC",
+  "squad_number": 1
+}

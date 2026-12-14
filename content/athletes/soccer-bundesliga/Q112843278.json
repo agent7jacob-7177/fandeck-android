@@ -1,0 +1,132 @@
+{
+  "id": "Q112843278",
+  "name": "Stefano Marino",
+  "sport": "soccer",
+  "reviewed": false,
+  "description": "German footballer",
+  "birth_date": "2004-03-12",
+  "birth_place": "Pforzheim",
+  "countries": [
+    "Germany"
+  ],
+  "positions": [
+    "forward"
+  ],
+  "intro": {
+    "text": "Stefano Marino is a German professional footballer who plays as a forward for Bundesliga club SC Paderborn.",
+    "source_url": "https://en.wikipedia.org/wiki/Stefano_Marino",
+    "licence": "CC BY-SA 4.0"
+  },
+  "teams": [],
+  "awards": [],
+  "facts": [
+    {
+      "text": "Marino signed his first professional contract with Karlsruher SC on 31 May 2022.",
+      "source_url": "https://en.wikipedia.org/wiki/Stefano_Marino"
+    },
+    {
+      "text": "Marino joined Hannover 96 II on a 2-year contract on 1 September 2024.",
+      "source_url": "https://en.wikipedia.org/wiki/Stefano_Marino"
+    },
+    {
+      "text": "Marino extended his contract with SC Paderborn on 5 May 2026.",
+      "source_url": "https://en.wikipedia.org/wiki/Stefano_Marino"
+    }
+  ],
+  "events": [
+    {
+      "date": "2023-09-01",
+      "kind": "other",
+      "text": "Marino joined FC-Astoria Walldorf on a season-long loan.",
+      "source_url": "https://en.wikipedia.org/wiki/Stefano_Marino"
+    },
+    {
+      "date": "2023-09",
+      "kind": "other",
+      "text": "Marino was called up to the Germany U20s.",
+      "source_url": "https://en.wikipedia.org/wiki/Stefano_Marino"
+    }
+  ],
+  "links": {
+    "wikipedia": "https://en.wikipedia.org/wiki/Stefano_Marino"
+  },
+  "sources": [
+    "https://www.wikidata.org/wiki/Q112843278",
+    "https://en.wikipedia.org/wiki/Stefano_Marino"
+  ],
+  "review": {
+    "status": "checked",
+    "flags": [
+      "no_photo",
+      "no_teams",
+      "club_not_in_teams",
+      "no_national_spell",
+      "position_from_list"
+    ],
+    "evidence": [
+      {
+        "type": "fact",
+        "text": "Stefano Marino was born on 12 March 2004.",
+        "quote": "Stefano Marino (born 12 March 2004)",
+        "rejected": true,
+        "reason": "check: only repeats the birth date"
+      },
+      {
+        "type": "fact",
+        "text": "Marino holds dual German and Italian citizenship.",
+        "quote": "He was called up to the Germany U20s in September 2023.",
+        "rejected": true
+      },
+      {
+        "type": "fact",
+        "text": "Marino signed his first professional contract with Karlsruher SC on 31 May 2022.",
+        "quote": "On 31 May 2022, Marino signed his first professional contract with Karlsruher SC"
+      },
+      {
+        "type": "fact",
+        "text": "Marino joined Hannover 96 II on a 2-year contract on 1 September 2024.",
+        "quote": "On 1 September 2024, he joined Hannover 96 II on a 2-year contract."
+      },
+      {
+        "type": "fact",
+        "text": "Marino extended his contract with SC Paderborn on 5 May 2026.",
+        "quote": "On 5 May 2026, he extended his contract with Paderborn"
+      },
+      {
+        "type": "event",
+        "text": "Marino signed his first professional contract with Karlsruher SC.",
+        "quote": "On 31 May 2022, Marino signed his first professional contract with Karlsruher SC",
+        "rejected": true,
+        "reason": "check: same quote as a kept fact"
+      },
+      {
+        "type": "event",
+        "text": "Marino joined FC-Astoria Walldorf on a season-long loan.",
+        "quote": "On 1 September 2023, he joined FC-Astoria Walldorf on a season-long loan in the Regionalliga."
+      },
+      {
+        "type": "event",
+        "text": "Marino was called up to the Germany U20s.",
+        "quote": "He was called up to the Germany U20s in September 2023."
+      },
+      {
+        "type": "event",
+        "text": "Marino joined Hannover 96 II on a 2-year contract.",
+        "quote": "On 1 September 2024, he joined Hannover 96 II on a 2-year contract.",
+        "rejected": true,
+        "reason": "check: same quote as a kept fact"
+      },
+      {
+        "type": "event",
+        "text": "Marino extended his contract with SC Paderborn.",
+        "quote": "On 5 May 2026, he extended his contract with Paderborn",
+        "rejected": true,
+        "reason": "check: same quote as a kept fact"
+      }
+    ],
+    "drafted_by": "qwen3.6-35b-a3b on agent07",
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
+  },
+  "team": "SC Paderborn",
+  "squad_number": 30
+}

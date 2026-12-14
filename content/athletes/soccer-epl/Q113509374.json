@@ -2,7 +2,7 @@
   "id": "Q113509374",
   "name": "Rico Lewis",
   "sport": "soccer",
-  "reviewed": false,
+  "reviewed": true,
   "description": "English footballer (born 2004)",
   "birth_date": "2004-11-21",
   "birth_place": "Bury",
@@ -95,10 +95,6 @@
       "source_url": "https://en.wikipedia.org/wiki/Rico_Lewis"
     },
     {
-      "text": "Lewis became Manchester City's youngest ever Champions League scorer at 17 years and 346 days old.",
-      "source_url": "https://en.wikipedia.org/wiki/Rico_Lewis"
-    },
-    {
       "text": "Lewis signed a new five-year contract with Manchester City on 15 August 2023.",
       "source_url": "https://en.wikipedia.org/wiki/Rico_Lewis"
     }
@@ -126,7 +122,7 @@
     "https://commons.wikimedia.org/wiki/File:ManCity20240722-027.jpg"
   ],
   "review": {
-    "status": "checked",
+    "status": "approved",
     "flags": [
       "no_club_stats",
       "record_claim",
@@ -148,7 +144,9 @@
       {
         "type": "fact",
         "text": "Lewis became Manchester City's youngest ever Champions League scorer at 17 years and 346 days old.",
-        "quote": "In doing so, he became the youngest scorer on a first start in a Champions League match, and City's youngest ever Champions League scorer, aged 17 years and 346 days."
+        "quote": "In doing so, he became the youngest scorer on a first start in a Champions League match, and City's youngest ever Champions League scorer, aged 17 years and 346 days.",
+        "rejected": true,
+        "reason": "spot check (task 830): repeats the dated Sevilla event"
       },
       {
         "type": "fact",
@@ -184,7 +182,8 @@
         "rejected": true
       }
     ],
-    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check",
+    "approved_by": "Opus spot check, task 830"
   },
   "team": "Manchester City",
   "squad_number": 82

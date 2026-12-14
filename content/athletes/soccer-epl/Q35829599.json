@@ -2,7 +2,7 @@
   "id": "Q35829599",
   "name": "Matt O'Riley",
   "sport": "soccer",
-  "reviewed": false,
+  "reviewed": true,
   "description": "English association football player (born 2000)",
   "birth_date": "2000-11-21",
   "birth_place": "London Borough of Hounslow",
@@ -125,7 +125,7 @@
       "source_url": "https://en.wikipedia.org/wiki/Matt_O'Riley"
     },
     {
-      "text": "He won the Scottish Premiership three times with Celtic.",
+      "text": "O'Riley claimed his third successive league title with Celtic.",
       "source_url": "https://en.wikipedia.org/wiki/Matt_O'Riley"
     },
     {
@@ -158,7 +158,7 @@
     "https://commons.wikimedia.org/wiki/File:Matt_O%27Riley,_2023.07.19_Yokohama_F._Marinos_-_Celtic_Glasgow_(6-4)_(cropped).jpg"
   ],
   "review": {
-    "status": "checked",
+    "status": "approved",
     "flags": [
       "no_national_spell"
     ],
@@ -177,8 +177,10 @@
       },
       {
         "type": "fact",
-        "text": "He won the Scottish Premiership three times with Celtic.",
-        "quote": "claim his third successive league title with Celtic"
+        "text": "O'Riley claimed his third successive league title with Celtic.",
+        "quote": "claim his third successive league title with Celtic",
+        "fixed_from": "He won the Scottish Premiership three times with Celtic.",
+        "fix_reason": "spot check (task 830): quote does not say Scottish Premiership"
       },
       {
         "type": "fact",
@@ -215,7 +217,8 @@
         "rejected": true
       }
     ],
-    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check",
+    "approved_by": "Opus spot check, task 830"
   },
   "team": "Brighton & Hove Albion",
   "squad_number": 33

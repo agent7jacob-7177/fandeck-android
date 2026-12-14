@@ -2,7 +2,7 @@
   "id": "Q133462797",
   "name": "Brian Madjo",
   "sport": "soccer",
-  "reviewed": false,
+  "reviewed": true,
   "description": "Luxembourg association football player",
   "birth_date": "2009-01-12",
   "birth_place": "London",
@@ -27,16 +27,7 @@
   },
   "teams": [],
   "awards": [],
-  "facts": [
-    {
-      "text": "Madjo obtained Luxembourgish citizenship in March 2025.",
-      "source_url": "https://en.wikipedia.org/wiki/Brian_Madjo"
-    },
-    {
-      "text": "Madjo became the youngest player ever to score at the UEFA Super Cup at 17 years and 212 days.",
-      "source_url": "https://en.wikipedia.org/wiki/Brian_Madjo"
-    }
-  ],
+  "facts": [],
   "events": [
     {
       "date": "2026-01-12",
@@ -47,7 +38,7 @@
     {
       "date": "2026-08-04",
       "kind": "other",
-      "text": "Aston Villa's appeal to the Court of Arbitration for Sport was upheld, making Madjo eligible for competitive matches.",
+      "text": "Aston Villa's appeal was upheld, and Madjo was deemed eligible to play in competitive matches.",
       "source_url": "https://en.wikipedia.org/wiki/Brian_Madjo"
     }
   ],
@@ -61,7 +52,7 @@
     "https://commons.wikimedia.org/wiki/File:Brian_Madjo_July_2026_(cropped).jpg"
   ],
   "review": {
-    "status": "checked",
+    "status": "approved",
     "flags": [
       "no_teams",
       "fewer_than_3_facts",
@@ -81,7 +72,9 @@
       {
         "type": "fact",
         "text": "Madjo obtained Luxembourgish citizenship in March 2025.",
-        "quote": "He obtained Luxembourgish citizenship in March 2025."
+        "quote": "He obtained Luxembourgish citizenship in March 2025.",
+        "rejected": true,
+        "reason": "spot check (task 830): citizenship is private life, not football"
       },
       {
         "type": "fact",
@@ -92,7 +85,9 @@
       {
         "type": "fact",
         "text": "Madjo became the youngest player ever to score at the UEFA Super Cup at 17 years and 212 days.",
-        "quote": "This goal made him the youngest player ever to score at the UEFA Super Cup, at 17 years and 212 days"
+        "quote": "This goal made him the youngest player ever to score at the UEFA Super Cup, at 17 years and 212 days",
+        "rejected": true,
+        "reason": "spot check (task 830): record or ranking with no date in the quote"
       },
       {
         "type": "fact",
@@ -113,8 +108,10 @@
       },
       {
         "type": "event",
-        "text": "Aston Villa's appeal to the Court of Arbitration for Sport was upheld, making Madjo eligible for competitive matches.",
-        "quote": "On 4 August 2026, Aston Villa's appeal was upheld, and Madjo was deemed eligible to play in competitive matches."
+        "text": "Aston Villa's appeal was upheld, and Madjo was deemed eligible to play in competitive matches.",
+        "quote": "On 4 August 2026, Aston Villa's appeal was upheld, and Madjo was deemed eligible to play in competitive matches.",
+        "fixed_from": "Aston Villa's appeal to the Court of Arbitration for Sport was upheld, making Madjo eligible for competitive matches.",
+        "fix_reason": "spot check (task 830): quote does not name the Court of Arbitration for Sport"
       },
       {
         "type": "event",
@@ -129,7 +126,8 @@
         "rejected": true
       }
     ],
-    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check",
+    "approved_by": "Opus spot check, task 830"
   },
   "team": "Aston Villa",
   "squad_number": 39

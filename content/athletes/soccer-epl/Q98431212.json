@@ -2,7 +2,7 @@
   "id": "Q98431212",
   "name": "Đorđe Petrović",
   "sport": "soccer",
-  "reviewed": false,
+  "reviewed": true,
   "description": "Serbian associstion football player (born 1999)",
   "birth_date": "1999-10-08",
   "birth_place": "Požarevac",
@@ -58,7 +58,7 @@
     {
       "date": "2023-12-10",
       "kind": "debut",
-      "text": "Petrović made his official Premier League debut as a substitute for Chelsea against Everton.",
+      "text": "Petrović made his official Premier League debut as a substitute for the injured Robert Sánchez in an away match against Everton.",
       "source_url": "https://en.wikipedia.org/wiki/%C4%90or%C4%91e_Petrovi%C4%87_(footballer)"
     },
     {
@@ -83,7 +83,7 @@
     "https://commons.wikimedia.org/wiki/File:Petrovic_asse_rcsa_2425.jpg"
   ],
   "review": {
-    "status": "checked",
+    "status": "approved",
     "flags": [
       "no_club_stats",
       "fewer_than_3_facts",
@@ -129,8 +129,10 @@
       },
       {
         "type": "event",
-        "text": "Petrović made his official Premier League debut as a substitute for Chelsea against Everton.",
-        "quote": "On 10 December 2023, Petrović made his official Premier League debut as a substitute to the injured Robert Sánchez in an away match against Everton"
+        "text": "Petrović made his official Premier League debut as a substitute for the injured Robert Sánchez in an away match against Everton.",
+        "quote": "On 10 December 2023, Petrović made his official Premier League debut as a substitute to the injured Robert Sánchez in an away match against Everton",
+        "fixed_from": "Petrović made his official Premier League debut as a substitute for Chelsea against Everton.",
+        "fix_reason": "spot check (task 830): quote does not name the club; teams list has no Chelsea"
       },
       {
         "type": "event",
@@ -143,7 +145,8 @@
         "quote": "On 30 August 2024, Petrović was loaned out to BlueCo-owned Ligue 1 club Strasbourg on a season-long deal."
       }
     ],
-    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check",
+    "approved_by": "Opus spot check, task 830"
   },
   "team": "Bournemouth",
   "squad_number": 1

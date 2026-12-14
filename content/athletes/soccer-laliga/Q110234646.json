@@ -2,7 +2,7 @@
   "id": "Q110234646",
   "name": "Leo Román",
   "sport": "soccer",
-  "reviewed": false,
+  "reviewed": true,
   "description": "Spanish footballer",
   "birth_date": "2000-07-06",
   "birth_place": "Ibiza",
@@ -110,10 +110,6 @@
       "source_url": "https://en.wikipedia.org/wiki/Leo_Rom%C3%A1n"
     },
     {
-      "text": "He became the first player born in Ibiza to play for the Spain national team.",
-      "source_url": "https://en.wikipedia.org/wiki/Leo_Rom%C3%A1n"
-    },
-    {
       "text": "Román won the La Liga Save of the Month award in November 2026.",
       "source_url": "https://en.wikipedia.org/wiki/Leo_Rom%C3%A1n"
     }
@@ -134,7 +130,7 @@
     "https://en.wikipedia.org/wiki/Leo_Rom%C3%A1n"
   ],
   "review": {
-    "status": "checked",
+    "status": "approved",
     "flags": [
       "no_photo",
       "record_claim",
@@ -161,7 +157,9 @@
       {
         "type": "fact",
         "text": "He became the first player born in Ibiza to play for the Spain national team.",
-        "quote": "by doing so, he became the first player born in Ibiza to play for the national team."
+        "quote": "by doing so, he became the first player born in Ibiza to play for the national team.",
+        "rejected": true,
+        "reason": "spot check (task 830): record with no date in the quote"
       },
       {
         "type": "fact",
@@ -200,7 +198,8 @@
         "reason": "check: transfer that repeats a team spell"
       }
     ],
-    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check",
+    "approved_by": "Opus spot check, task 830"
   },
   "team": "Deportivo A Coruña",
   "squad_number": 13

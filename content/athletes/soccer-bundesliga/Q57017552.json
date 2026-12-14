@@ -1,0 +1,95 @@
+{
+  "id": "Q57017552",
+  "name": "Tom Baack",
+  "sport": "soccer",
+  "reviewed": true,
+  "description": "German footballer",
+  "birth_date": "1999-03-13",
+  "birth_place": "Essen",
+  "countries": [
+    "Germany"
+  ],
+  "positions": [
+    "centre-back"
+  ],
+  "intro": {
+    "text": "Tom Baack is a German professional footballer who plays as a centre-back for Bundesliga club Paderborn 07.",
+    "source_url": "https://en.wikipedia.org/wiki/Tom_Baack",
+    "licence": "CC BY-SA 4.0"
+  },
+  "teams": [
+    {
+      "team_id": "Q105861",
+      "team_name": "VfL Bochum",
+      "kind": "club",
+      "loan": false,
+      "stats": {}
+    }
+  ],
+  "awards": [],
+  "facts": [],
+  "events": [],
+  "links": {
+    "wikipedia": "https://en.wikipedia.org/wiki/Tom_Baack"
+  },
+  "sources": [
+    "https://www.wikidata.org/wiki/Q57017552",
+    "https://en.wikipedia.org/wiki/Tom_Baack"
+  ],
+  "review": {
+    "status": "approved",
+    "flags": [
+      "no_photo",
+      "no_club_stats",
+      "fewer_than_3_facts",
+      "position_differs_from_list",
+      "no_facts",
+      "club_not_in_teams",
+      "no_national_spell"
+    ],
+    "evidence": [
+      {
+        "type": "fact",
+        "text": "Tom Baack was born on 13 March 1999.",
+        "quote": "Tom Baack (born 13 March 1999)",
+        "rejected": true,
+        "reason": "check: only repeats the birth date"
+      },
+      {
+        "type": "fact",
+        "text": "Tom Baack plays as a centre-back.",
+        "quote": "plays as a centre-back",
+        "rejected": true
+      },
+      {
+        "type": "fact",
+        "text": "Tom Baack is a German professional footballer.",
+        "quote": "is a German professional footballer",
+        "rejected": true
+      },
+      {
+        "type": "event",
+        "text": "Tom Baack made his professional debut for VfL Bochum in the 2. Bundesliga against Arminia Bielefeld.",
+        "quote": "Baack made his professional debut for VfL Bochum on 5 October 2018 in the 2. Bundesliga",
+        "rejected": true
+      },
+      {
+        "type": "event",
+        "text": "Tom Baack signed with 1. FC Nürnberg.",
+        "quote": "On 28 May 2025, Baack signed with 1. FC Nürnberg.",
+        "rejected": true
+      },
+      {
+        "type": "event",
+        "text": "Tom Baack agreed to join Paderborn 07 in the Bundesliga.",
+        "quote": "On 27 May 2026, Baack agreed to join Paderborn 07 in Bundesliga.",
+        "rejected": true
+      }
+    ],
+    "drafted_by": "qwen3.6-35b-a3b on agent07",
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check",
+    "approved_by": "Opus spot check, task 830"
+  },
+  "team": "SC Paderborn",
+  "squad_number": 6
+}

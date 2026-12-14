@@ -1,0 +1,119 @@
+{
+  "id": "Q118399776",
+  "name": "Leonardo Barroso",
+  "sport": "soccer",
+  "reviewed": false,
+  "description": "Portuguese association football player",
+  "birth_date": "2005-06-12",
+  "birth_place": "Setúbal",
+  "countries": [
+    "Portugal"
+  ],
+  "positions": [
+    "defender"
+  ],
+  "intro": {
+    "text": "Leonardo José Caetano Barroso is a Portuguese professional footballer who plays as a full-back for Major League Soccer club Chicago Fire.",
+    "source_url": "https://en.wikipedia.org/wiki/Leonardo_Barroso",
+    "licence": "CC BY-SA 4.0"
+  },
+  "photo": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/06/Leonardo_Barroso_NYCFC_v_Chicago_25_July_2026-378.jpg/960px-Leonardo_Barroso_NYCFC_v_Chicago_25_July_2026-378.jpg",
+    "page_url": "https://commons.wikimedia.org/wiki/File:Leonardo_Barroso_NYCFC_v_Chicago_25_July_2026-378.jpg",
+    "credit": "Bryan Berlin",
+    "licence": "CC BY-SA 4.0",
+    "licence_url": "https://creativecommons.org/licenses/by-sa/4.0"
+  },
+  "teams": [
+    {
+      "team_id": "Q308683",
+      "team_name": "Chicago Fire FC",
+      "kind": "club",
+      "start": "2025",
+      "loan": false,
+      "stats": {}
+    }
+  ],
+  "awards": [],
+  "facts": [
+    {
+      "text": "Barroso joined Sporting CP from the SL Benfica Academy in 2018 at the U-15 age level.",
+      "source_url": "https://en.wikipedia.org/wiki/Leonardo_Barroso"
+    },
+    {
+      "text": "He holds dual Portuguese-Angolan citizenship.",
+      "source_url": "https://en.wikipedia.org/wiki/Leonardo_Barroso"
+    }
+  ],
+  "events": [
+    {
+      "date": "2022",
+      "kind": "milestone",
+      "text": "He was a starting member of the Portugal U17 side that reached the semi-final of the UEFA European Under-17 Championship.",
+      "source_url": "https://en.wikipedia.org/wiki/Leonardo_Barroso"
+    }
+  ],
+  "links": {
+    "wikipedia": "https://en.wikipedia.org/wiki/Leonardo_Barroso"
+  },
+  "sources": [
+    "https://www.wikidata.org/wiki/Q118399776",
+    "https://en.wikipedia.org/wiki/Leonardo_Barroso",
+    "https://commons.wikimedia.org/wiki/File:Leonardo_Barroso_NYCFC_v_Chicago_25_July_2026-378.jpg"
+  ],
+  "review": {
+    "status": "checked",
+    "flags": [
+      "no_club_stats",
+      "fewer_than_3_facts",
+      "no_national_spell"
+    ],
+    "evidence": [
+      {
+        "type": "fact",
+        "text": "Leonardo Barroso was born on 12 June 2005.",
+        "quote": "Leonardo José Caetano Barroso (born 12 June 2005)",
+        "rejected": true,
+        "reason": "check: only repeats the birth date"
+      },
+      {
+        "type": "fact",
+        "text": "Barroso joined Sporting CP from the SL Benfica Academy in 2018 at the U-15 age level.",
+        "quote": "having joined Sporting in 2018, from the SL Benfica Academy at the U-15 age level."
+      },
+      {
+        "type": "fact",
+        "text": "He holds dual Portuguese-Angolan citizenship.",
+        "quote": "holds dual Portuguese-Angolan citizenship."
+      },
+      {
+        "type": "fact",
+        "text": "Barroso made 27 appearances for Sporting CP B in Portugal's Liga 3.",
+        "quote": "making 27 appearances.",
+        "rejected": true
+      },
+      {
+        "type": "event",
+        "text": "He was a starting member of the Portugal U17 side that reached the semi-final of the UEFA European Under-17 Championship.",
+        "quote": "He was a starting member of the Portugal U17 side which reached the semi-final of the 2022 UEFA European Under-17 Championship"
+      },
+      {
+        "type": "event",
+        "text": "He featured for Sporting CP's first team in pre-season matches prior to the 2023–2024 season.",
+        "quote": "He featured for the club's first team in pre-season matches prior to the 2023–2024 season.",
+        "rejected": true
+      },
+      {
+        "type": "event",
+        "text": "He signed a four-year contract with an option of an extra year with Chicago Fire.",
+        "quote": "In January 2025, he signed a four-year contract with the option of an extra year, with Major League Soccer side Chicago Fire.",
+        "rejected": true,
+        "reason": "check: transfer that repeats a team spell"
+      }
+    ],
+    "drafted_by": "qwen3.6-35b-a3b on agenta7",
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
+  },
+  "team": "Chicago Fire FC",
+  "squad_number": 2
+}

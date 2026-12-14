@@ -2,7 +2,7 @@
   "id": "Q14777639",
   "name": "Álvaro García Rivera",
   "sport": "soccer",
-  "reviewed": false,
+  "reviewed": true,
   "description": "Spanish footballer",
   "birth_date": "1992-10-27",
   "birth_place": "Utrera",
@@ -91,11 +91,7 @@
   "awards": [],
   "facts": [
     {
-      "text": "García became Rayo Vallecano's all-time top scorer in La Liga with 29 goals.",
-      "source_url": "https://en.wikipedia.org/wiki/%C3%81lvaro_Garc%C3%ADa_(footballer,_born_1992)"
-    },
-    {
-      "text": "He surpassed Jesús Diego Cota as the player with the most appearances for Rayo Vallecano in La Liga, reaching 198 matches.",
+      "text": "On 19 October 2025, García became Rayo Vallecano's all-time top scorer in La Liga with his 29th league goal for the club.",
       "source_url": "https://en.wikipedia.org/wiki/%C3%81lvaro_Garc%C3%ADa_(footballer,_born_1992)"
     }
   ],
@@ -109,7 +105,7 @@
     {
       "date": "2026-02-15",
       "kind": "milestone",
-      "text": "García reached 198 La Liga appearances for Rayo Vallecano, becoming the club's top appearance holder in the top flight.",
+      "text": "García surpassed Jesús Diego Cota as the player with the most top-flight appearances for the club, reaching 198 La Liga matches.",
       "source_url": "https://en.wikipedia.org/wiki/%C3%81lvaro_Garc%C3%ADa_(footballer,_born_1992)"
     }
   ],
@@ -121,7 +117,7 @@
     "https://en.wikipedia.org/wiki/%C3%81lvaro_Garc%C3%ADa_(footballer,_born_1992)"
   ],
   "review": {
-    "status": "checked",
+    "status": "approved",
     "flags": [
       "no_photo",
       "fewer_than_3_facts",
@@ -144,13 +140,17 @@
       },
       {
         "type": "fact",
-        "text": "García became Rayo Vallecano's all-time top scorer in La Liga with 29 goals.",
-        "quote": "he became Rayo Vallecano's all-time top scorer in La Liga after scoring in a 3–0 away win over Levante on 19 October 2025, netting his 29th league goal for the club"
+        "text": "On 19 October 2025, García became Rayo Vallecano's all-time top scorer in La Liga with his 29th league goal for the club.",
+        "quote": "he became Rayo Vallecano's all-time top scorer in La Liga after scoring in a 3–0 away win over Levante on 19 October 2025, netting his 29th league goal for the club",
+        "fixed_from": "García became Rayo Vallecano's all-time top scorer in La Liga with 29 goals.",
+        "fix_reason": "spot check (task 830): record carries the quote's date"
       },
       {
         "type": "fact",
         "text": "He surpassed Jesús Diego Cota as the player with the most appearances for Rayo Vallecano in La Liga, reaching 198 matches.",
-        "quote": "he surpassed Jesús Diego Cota as the player with the most appearances for the club in the top flight, reaching 198 matches in La Liga."
+        "quote": "he surpassed Jesús Diego Cota as the player with the most appearances for the club in the top flight, reaching 198 matches in La Liga.",
+        "rejected": true,
+        "reason": "spot check (task 830): repeats event 1"
       },
       {
         "type": "event",
@@ -177,11 +177,14 @@
       },
       {
         "type": "event",
-        "text": "García reached 198 La Liga appearances for Rayo Vallecano, becoming the club's top appearance holder in the top flight.",
-        "quote": "On 15 February 2026, he surpassed Jesús Diego Cota as the player with the most appearances for the club in the top flight, reaching 198 matches in La Liga."
+        "text": "García surpassed Jesús Diego Cota as the player with the most top-flight appearances for the club, reaching 198 La Liga matches.",
+        "quote": "On 15 February 2026, he surpassed Jesús Diego Cota as the player with the most appearances for the club in the top flight, reaching 198 matches in La Liga.",
+        "fixed_from": "García reached 198 La Liga appearances for Rayo Vallecano, becoming the club's top appearance holder in the top flight.",
+        "fix_reason": "spot check (task 830): quote says 'the club'; teams list cannot name it"
       }
     ],
-    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check",
+    "approved_by": "Opus spot check, task 830"
   },
   "team": "Rayo Vallecano",
   "squad_number": 18

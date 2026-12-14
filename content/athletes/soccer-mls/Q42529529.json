@@ -1,0 +1,149 @@
+{
+  "id": "Q42529529",
+  "name": "Edvard Tagseth",
+  "sport": "soccer",
+  "reviewed": false,
+  "description": "Norwegian association football player",
+  "birth_date": "2001-01-23",
+  "birth_place": "Frosta",
+  "countries": [
+    "Norway"
+  ],
+  "positions": [
+    "midfielder"
+  ],
+  "height_cm": 171,
+  "intro": {
+    "text": "Edvard Sandvik Tagseth is a Norwegian professional footballer who plays as a midfielder for Major League Soccer club Nashville SC.",
+    "source_url": "https://en.wikipedia.org/wiki/Edvard_Tagseth",
+    "licence": "CC BY-SA 4.0"
+  },
+  "photo": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0a/Edvard_Tagseth_NYCFC_v_Nashville_4_Sep_2026-042_%28cropped%29.jpg/960px-Edvard_Tagseth_NYCFC_v_Nashville_4_Sep_2026-042_%28cropped%29.jpg",
+    "page_url": "https://commons.wikimedia.org/wiki/File:Edvard_Tagseth_NYCFC_v_Nashville_4_Sep_2026-042_(cropped).jpg",
+    "credit": "Bryan Berlin",
+    "licence": "CC BY-SA 4.0",
+    "licence_url": "https://creativecommons.org/licenses/by-sa/4.0"
+  },
+  "teams": [
+    {
+      "team_id": "Q47518754",
+      "team_name": "Nashville SC",
+      "kind": "club",
+      "start": "2025",
+      "loan": false,
+      "stats": {}
+    },
+    {
+      "team_id": "Q186785",
+      "team_name": "Rosenborg BK",
+      "kind": "club",
+      "loan": false,
+      "stats": {}
+    }
+  ],
+  "awards": [],
+  "facts": [
+    {
+      "text": "Tagseth played for his hometown team Neset in the Norway Cup in 2014.",
+      "source_url": "https://en.wikipedia.org/wiki/Edvard_Tagseth"
+    },
+    {
+      "text": "Tagseth made his first-team debut for Rosenborg on 3 October in a Europa League match against PSV Eindhoven.",
+      "source_url": "https://en.wikipedia.org/wiki/Edvard_Tagseth"
+    },
+    {
+      "text": "Nashville SC announced Tagseth would join the club in January 2025.",
+      "source_url": "https://en.wikipedia.org/wiki/Edvard_Tagseth"
+    }
+  ],
+  "events": [
+    {
+      "date": "2019-08",
+      "kind": "other",
+      "text": "Tagseth joined Rosenborg.",
+      "source_url": "https://en.wikipedia.org/wiki/Edvard_Tagseth"
+    }
+  ],
+  "links": {
+    "wikipedia": "https://en.wikipedia.org/wiki/Edvard_Tagseth",
+    "instagram": "edvardtagseth"
+  },
+  "sources": [
+    "https://www.wikidata.org/wiki/Q42529529",
+    "https://en.wikipedia.org/wiki/Edvard_Tagseth",
+    "https://commons.wikimedia.org/wiki/File:Edvard_Tagseth_NYCFC_v_Nashville_4_Sep_2026-042_(cropped).jpg"
+  ],
+  "review": {
+    "status": "checked",
+    "flags": [
+      "no_club_stats",
+      "no_national_spell"
+    ],
+    "evidence": [
+      {
+        "type": "fact",
+        "text": "Edvard Tagseth was born on 23 January 2001.",
+        "quote": "Edvard Sandvik Tagseth (born 23 January 2001)",
+        "rejected": true,
+        "reason": "check: only repeats the birth date"
+      },
+      {
+        "type": "fact",
+        "text": "Tagseth played for his hometown team Neset in the Norway Cup in 2014.",
+        "quote": "he played Norway Cup in 2014 for his hometown team Neset"
+      },
+      {
+        "type": "fact",
+        "text": "Tagseth joined Rosenborg in August 2019 after leaving Liverpool.",
+        "quote": "Tagseth then later joined Rosenborg in August 2019",
+        "rejected": true
+      },
+      {
+        "type": "fact",
+        "text": "Tagseth made his first-team debut for Rosenborg on 3 October in a Europa League match against PSV Eindhoven.",
+        "quote": "He made his first-team debut on 3 October when he came on as a substitute in Rosenborg's Europa League match against PSV Eindhoven"
+      },
+      {
+        "type": "fact",
+        "text": "Nashville SC announced Tagseth would join the club in January 2025.",
+        "quote": "On 19 November 2024, MLS club Nashville SC announced that Tagseth would join the club in January 2025"
+      },
+      {
+        "type": "event",
+        "text": "Tagseth played for Neset in the Norway Cup.",
+        "quote": "he played Norway Cup in 2014 for his hometown team Neset",
+        "rejected": true,
+        "reason": "check: same quote as a kept fact"
+      },
+      {
+        "type": "event",
+        "text": "Tagseth joined Rosenborg.",
+        "quote": "Tagseth then later joined Rosenborg in August 2019"
+      },
+      {
+        "type": "event",
+        "text": "Tagseth made his first-team debut for Rosenborg against PSV Eindhoven.",
+        "quote": "He made his first-team debut on 3 October when he came on as a substitute in Rosenborg's Europa League match against PSV Eindhoven",
+        "rejected": true
+      },
+      {
+        "type": "event",
+        "text": "Tagseth made his first league start for Rosenborg against Haugesund.",
+        "quote": "Three days later he got his first start in a league match against Haugesund",
+        "rejected": true
+      },
+      {
+        "type": "event",
+        "text": "Nashville SC announced Tagseth would join the club.",
+        "quote": "On 19 November 2024, MLS club Nashville SC announced that Tagseth would join the club in January 2025",
+        "rejected": true,
+        "reason": "check: same quote as a kept fact"
+      }
+    ],
+    "drafted_by": "qwen3.6-35b-a3b on agenta7",
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
+  },
+  "team": "Nashville SC",
+  "squad_number": 20
+}

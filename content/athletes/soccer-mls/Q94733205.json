@@ -1,0 +1,149 @@
+{
+  "id": "Q94733205",
+  "name": "Rafael Navarro",
+  "sport": "soccer",
+  "reviewed": true,
+  "description": "Brazilian footballer",
+  "birth_date": "2000-04-14",
+  "birth_place": "Cabo Frio",
+  "countries": [
+    "Brazil"
+  ],
+  "positions": [
+    "forward"
+  ],
+  "height_cm": 184,
+  "intro": {
+    "text": "Rafael Navarro Leal, also known simply as Rafa Navarro, is a Brazilian professional footballer who plays as a striker for Major League Soccer club St. Louis City.",
+    "source_url": "https://en.wikipedia.org/wiki/Rafael_Navarro_(footballer)",
+    "licence": "CC BY-SA 4.0"
+  },
+  "photo": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/27/Rafael_Navarro_NYCFC_v_Colorado_Mar_14_2026-37_%28cropped%29.jpg/960px-Rafael_Navarro_NYCFC_v_Colorado_Mar_14_2026-37_%28cropped%29.jpg",
+    "page_url": "https://commons.wikimedia.org/wiki/File:Rafael_Navarro_NYCFC_v_Colorado_Mar_14_2026-37_(cropped).jpg",
+    "credit": "Bryan Berlin",
+    "licence": "CC BY-SA 4.0",
+    "licence_url": "https://creativecommons.org/licenses/by-sa/4.0"
+  },
+  "teams": [
+    {
+      "team_id": "Q642408",
+      "team_name": "Colorado Rapids",
+      "kind": "club",
+      "start": "2023",
+      "loan": false,
+      "stats": {}
+    },
+    {
+      "team_id": "Q66642491",
+      "team_name": "St. Louis City SC",
+      "kind": "club",
+      "start": "2026",
+      "loan": false,
+      "stats": {}
+    },
+    {
+      "team_id": "Q80964",
+      "team_name": "Sociedade Esportiva Palmeiras",
+      "kind": "club",
+      "loan": false,
+      "stats": {}
+    }
+  ],
+  "awards": [],
+  "facts": [
+    {
+      "text": "He joined St. Louis City as a Designated Player for a club-record fee of $12 million.",
+      "source_url": "https://en.wikipedia.org/wiki/Rafael_Navarro_(footballer)"
+    }
+  ],
+  "events": [
+    {
+      "date": "2019-10-30",
+      "kind": "other",
+      "text": "Navarro signed for Botafogo on a two-year deal.",
+      "source_url": "https://en.wikipedia.org/wiki/Rafael_Navarro_(footballer)"
+    },
+    {
+      "date": "2020-01-18",
+      "kind": "debut",
+      "text": "Navarro made his professional debut in a 1–0 loss away to Volta Redonda.",
+      "source_url": "https://en.wikipedia.org/wiki/Rafael_Navarro_(footballer)"
+    },
+    {
+      "date": "2021-02-02",
+      "kind": "milestone",
+      "text": "Navarro scored his first goal in a 1–1 draw at Palmeiras.",
+      "source_url": "https://en.wikipedia.org/wiki/Rafael_Navarro_(footballer)"
+    }
+  ],
+  "links": {
+    "wikipedia": "https://en.wikipedia.org/wiki/Rafael_Navarro_(footballer)"
+  },
+  "sources": [
+    "https://www.wikidata.org/wiki/Q94733205",
+    "https://en.wikipedia.org/wiki/Rafael_Navarro_(footballer)",
+    "https://commons.wikimedia.org/wiki/File:Rafael_Navarro_NYCFC_v_Colorado_Mar_14_2026-37_(cropped).jpg"
+  ],
+  "review": {
+    "status": "approved",
+    "flags": [
+      "no_club_stats",
+      "fewer_than_3_facts",
+      "record_claim",
+      "no_national_spell"
+    ],
+    "evidence": [
+      {
+        "type": "fact",
+        "text": "Rafael Navarro was born on 14 April 2000 in Cabo Frio, Rio de Janeiro state.",
+        "quote": "Born in Cabo Frio, Rio de Janeiro state",
+        "rejected": true
+      },
+      {
+        "type": "fact",
+        "text": "Navarro finished as the third-highest scorer in the 2021 Campeonato Brasileiro Série B with 15 goals.",
+        "quote": "Navarro finished as third-highest scorer with 15 goals",
+        "rejected": true
+      },
+      {
+        "type": "fact",
+        "text": "He joined St. Louis City as a Designated Player for a club-record fee of $12 million.",
+        "quote": "Navarro joined St. Louis City as a Designated Player for a club-record fee of $12 million"
+      },
+      {
+        "type": "event",
+        "text": "Navarro signed for Botafogo on a two-year deal.",
+        "quote": "On 30 October 2019, he returned to his home state, signing for Botafogo on a two-year deal"
+      },
+      {
+        "type": "event",
+        "text": "Navarro made his professional debut in a 1–0 loss away to Volta Redonda.",
+        "quote": "Navarro made his professional debut on 18 January 2020 in a 1–0 Campeonato Carioca loss away to Volta Redonda"
+      },
+      {
+        "type": "event",
+        "text": "Navarro scored his first goal in a 1–1 draw at Palmeiras.",
+        "quote": "his first goal was on 2 February 2021 to earn a 1–1 draw at Palmeiras"
+      },
+      {
+        "type": "event",
+        "text": "Navarro scored twice in a 4–0 win against Deportivo Táchira in his first Copa Libertadores game for Palmeiras.",
+        "quote": "he came off the bench at half time to score twice in a 4–0 win at Venezuela's Deportivo Táchira",
+        "rejected": true
+      },
+      {
+        "type": "event",
+        "text": "Navarro joined St. Louis City for a club-record fee.",
+        "quote": "On 3 September 2026, Navarro joined St. Louis City as a Designated Player for a club-record fee of $12 million",
+        "rejected": true,
+        "reason": "check: transfer that repeats a team spell"
+      }
+    ],
+    "drafted_by": "qwen3.6-35b-a3b on agent07",
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check",
+    "approved_by": "Opus spot check, task 830"
+  },
+  "team": "St. Louis City SC",
+  "squad_number": 9
+}

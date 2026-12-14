@@ -1,0 +1,119 @@
+{
+  "id": "Q133758352",
+  "name": "Kaick",
+  "sport": "soccer",
+  "reviewed": false,
+  "description": "Brazilian footballer",
+  "birth_date": "2005-11-29",
+  "birth_place": "Rio de Janeiro",
+  "countries": [
+    "Brazil"
+  ],
+  "positions": [
+    "midfielder"
+  ],
+  "height_cm": 175,
+  "intro": {
+    "text": "Kaick da Silva Ferreira, commonly known as Kaick, is a Brazilian professional footballer who plays as a defensive midfielder for FC Dallas in Major League Soccer.",
+    "source_url": "https://en.wikipedia.org/wiki/Kaick",
+    "licence": "CC BY-SA 4.0"
+  },
+  "photo": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e5/Kaick_NY_Red_Bulls_v_FC_Dallas_2_May_2026-59.jpg/960px-Kaick_NY_Red_Bulls_v_FC_Dallas_2_May_2026-59.jpg",
+    "page_url": "https://commons.wikimedia.org/wiki/File:Kaick_NY_Red_Bulls_v_FC_Dallas_2_May_2026-59.jpg",
+    "credit": "Bryan Berlin",
+    "licence": "CC BY-SA 4.0",
+    "licence_url": "https://creativecommons.org/licenses/by-sa/4.0"
+  },
+  "teams": [
+    {
+      "team_id": "Q642291",
+      "team_name": "FC Dallas",
+      "kind": "club",
+      "start": "2025",
+      "loan": false,
+      "stats": {}
+    }
+  ],
+  "awards": [],
+  "facts": [
+    {
+      "text": "He won the Campeonato Gaúcho under-20 title with Grêmio's U20 side in 2023.",
+      "source_url": "https://en.wikipedia.org/wiki/Kaick"
+    }
+  ],
+  "events": [
+    {
+      "date": "2025-02-25",
+      "kind": "debut",
+      "text": "Kaick made his senior team debut for Grêmio in the 2025 Campeonato Gaúcho against Ypiranga.",
+      "source_url": "https://en.wikipedia.org/wiki/Kaick"
+    }
+  ],
+  "links": {
+    "wikipedia": "https://en.wikipedia.org/wiki/Kaick"
+  },
+  "sources": [
+    "https://www.wikidata.org/wiki/Q133758352",
+    "https://en.wikipedia.org/wiki/Kaick",
+    "https://commons.wikimedia.org/wiki/File:Kaick_NY_Red_Bulls_v_FC_Dallas_2_May_2026-59.jpg"
+  ],
+  "review": {
+    "status": "checked",
+    "flags": [
+      "no_club_stats",
+      "fewer_than_3_facts",
+      "no_national_spell"
+    ],
+    "evidence": [
+      {
+        "type": "fact",
+        "text": "Kaick da Silva Ferreira is a Brazilian professional footballer born on 29 November 2005.",
+        "quote": "Kaick da Silva Ferreira (born 29 November 2005), commonly known as Kaick, is a Brazilian professional footballer",
+        "rejected": true,
+        "reason": "check: only repeats the birth date"
+      },
+      {
+        "type": "fact",
+        "text": "He plays as a defensive midfielder for FC Dallas in Major League Soccer.",
+        "quote": "plays as a defensive midfielder for FC Dallas in Major League Soccer",
+        "rejected": true,
+        "reason": "check: present-tense club or role claim"
+      },
+      {
+        "type": "fact",
+        "text": "Kaick scored three goals in 33 matches for Grêmio's under-20 squad between 2022 and 2025.",
+        "quote": "scoring three goals in 33 matches from 2022 to 2025",
+        "rejected": true
+      },
+      {
+        "type": "fact",
+        "text": "He won the Campeonato Gaúcho under-20 title with Grêmio's U20 side in 2023.",
+        "quote": "In 2023, Kaick won the Campeonato Gaúcho under-20 title with Grêmio's U20 side"
+      },
+      {
+        "type": "event",
+        "text": "Kaick made his senior team debut for Grêmio in the 2025 Campeonato Gaúcho against Ypiranga.",
+        "quote": "Kaick made his senior team debut for Grêmio in the 2025 Campeonato Gaúcho against Ypiranga on 25 February 2025"
+      },
+      {
+        "type": "event",
+        "text": "Kaick won the Campeonato Gaúcho under-20 title with Grêmio's U20 side.",
+        "quote": "In 2023, Kaick won the Campeonato Gaúcho under-20 title with Grêmio's U20 side",
+        "rejected": true,
+        "reason": "check: same quote as a kept fact"
+      },
+      {
+        "type": "event",
+        "text": "Kaick was transferred to FC Dallas on a four-year deal for a reported fee of $4 million.",
+        "quote": "On 5 March 2025, Kaick was transferred to Major League Soccer side FC Dallas on a four-year deal for a reported fee of $4 million",
+        "rejected": true,
+        "reason": "check: transfer that repeats a team spell"
+      }
+    ],
+    "drafted_by": "qwen3.6-35b-a3b on agenta7",
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
+  },
+  "team": "FC Dallas",
+  "squad_number": 55
+}

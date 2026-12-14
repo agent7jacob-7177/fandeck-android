@@ -1,0 +1,147 @@
+{
+  "id": "Q57398922",
+  "name": "Moritz Nicolas",
+  "sport": "soccer",
+  "reviewed": true,
+  "description": "German association football player",
+  "birth_date": "1997-10-21",
+  "birth_place": "Gladbeck",
+  "countries": [
+    "Germany"
+  ],
+  "positions": [
+    "goalkeeper"
+  ],
+  "height_cm": 193,
+  "intro": {
+    "text": "Moritz Nicolas is a German professional footballer who plays as a goalkeeper for Bundesliga club Borussia Mönchengladbach.",
+    "source_url": "https://en.wikipedia.org/wiki/Moritz_Nicolas",
+    "licence": "CC BY-SA 4.0"
+  },
+  "teams": [
+    {
+      "team_id": "Q101959",
+      "team_name": "Borussia Mönchengladbach",
+      "kind": "club",
+      "loan": false,
+      "stats": {}
+    },
+    {
+      "team_id": "Q314851",
+      "team_name": "Germany national under-21 football team",
+      "kind": "youth",
+      "loan": false,
+      "stats": {}
+    }
+  ],
+  "awards": [],
+  "facts": [
+    {
+      "text": "Nicolas joined Rot-Weiss Essen's academy in 2012 after playing for SV Zweckel and VfB Hüls.",
+      "source_url": "https://en.wikipedia.org/wiki/Moritz_Nicolas"
+    },
+    {
+      "text": "During the 2025–26 season, Moritz Nicolas recorded 143 saves, which was the highest number of saves by any goalkeeper in the Bundesliga that season.",
+      "source_url": "https://en.wikipedia.org/wiki/Moritz_Nicolas"
+    }
+  ],
+  "events": [
+    {
+      "date": "2020-06-20",
+      "kind": "debut",
+      "text": "Nicolas made his professional debut for Union in the Bundesliga.",
+      "source_url": "https://en.wikipedia.org/wiki/Moritz_Nicolas"
+    },
+    {
+      "date": "2023-09-02",
+      "kind": "debut",
+      "text": "Nicolas made his Bundesliga debut, starting against Bayern Munich.",
+      "source_url": "https://en.wikipedia.org/wiki/Moritz_Nicolas"
+    },
+    {
+      "date": "2024-11",
+      "kind": "milestone",
+      "text": "Head coach Gerardo Seoane named Nicolas the club's first-choice goalkeeper.",
+      "source_url": "https://en.wikipedia.org/wiki/Moritz_Nicolas"
+    }
+  ],
+  "links": {
+    "wikipedia": "https://en.wikipedia.org/wiki/Moritz_Nicolas"
+  },
+  "sources": [
+    "https://www.wikidata.org/wiki/Q57398922",
+    "https://en.wikipedia.org/wiki/Moritz_Nicolas"
+  ],
+  "review": {
+    "status": "approved",
+    "flags": [
+      "no_photo",
+      "no_club_stats",
+      "fewer_than_3_facts",
+      "record_claim",
+      "no_national_spell"
+    ],
+    "evidence": [
+      {
+        "type": "fact",
+        "text": "Moritz Nicolas was born on 21 October 1997 in Gladbeck, North Rhine-Westphalia, Germany.",
+        "quote": "Moritz Nicolas (born 21 October 1997) is a German professional footballer",
+        "rejected": true
+      },
+      {
+        "type": "fact",
+        "text": "Nicolas joined Rot-Weiss Essen's academy in 2012 after playing for SV Zweckel and VfB Hüls.",
+        "quote": "He continued his youth career with SV Zweckel and VfB Hüls, before joining Rot-Weiss Essen's academy in 2012."
+      },
+      {
+        "type": "fact",
+        "text": "Nicolas signed a contract extension with Borussia Mönchengladbach in March 2024 that runs until June 2029.",
+        "quote": "In March 2024, he signed a contract extension until June 2029.",
+        "rejected": true
+      },
+      {
+        "type": "fact",
+        "text": "During the 2025–26 season, Moritz Nicolas recorded 143 saves, which was the highest number of saves by any goalkeeper in the Bundesliga that season.",
+        "quote": "In the 2025–26 season, Nicolas recorded a league-high 143 saves, the most of any goalkeeper in the Bundesliga."
+      },
+      {
+        "type": "event",
+        "text": "Moritz Nicolas made his debut for Borussia Mönchengladbach's reserve team in the Regionalliga West.",
+        "quote": "he made his debut for the reserve team in the Regionalliga West on 31 October 2015",
+        "rejected": true
+      },
+      {
+        "type": "event",
+        "text": "Nicolas made his professional debut for Union in the Bundesliga.",
+        "quote": "He made his professional debut for Union in the Bundesliga on 20 June 2020",
+        "fixed_from": "Nicolas made his professional debut for Union Berlin in the Bundesliga.",
+        "fix_reason": "spot check (task 830): quote says 'Union', not 'Union Berlin'"
+      },
+      {
+        "type": "event",
+        "text": "Moritz Nicolas made his debut for VfL Osnabrück in the 2. Bundesliga.",
+        "quote": "On 28 February 2021, he made his debut for the club",
+        "rejected": true
+      },
+      {
+        "type": "event",
+        "text": "Nicolas made his Bundesliga debut, starting against Bayern Munich.",
+        "quote": "was named in the starting lineup against Bayern Munich on 2 September 2023, making his Bundesliga debut.",
+        "fixed_from": "Nicolas made his Bundesliga debut for Borussia Mönchengladbach against Bayern Munich.",
+        "fix_reason": "spot check (task 830): quote does not name the club; teams list cannot pin it"
+      },
+      {
+        "type": "event",
+        "text": "Head coach Gerardo Seoane named Nicolas the club's first-choice goalkeeper.",
+        "quote": "head coach Gerardo Seoane named him the club's first-choice goalkeeper in November 2024.",
+        "fixed_from": "Head coach Gerardo Seoane named Moritz Nicolas the first-choice goalkeeper for Borussia Mönchengladbach.",
+        "fix_reason": "spot check (task 830): quote says 'the club'; teams list has no dates"
+      }
+    ],
+    "drafted_by": "qwen3.6-35b-a3b on agent07",
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check",
+    "approved_by": "Opus spot check, task 830"
+  },
+  "team": "Borussia Mönchengladbach",
+  "squad_number": 1
+}

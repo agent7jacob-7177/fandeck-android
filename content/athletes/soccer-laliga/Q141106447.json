@@ -2,7 +2,7 @@
   "id": "Q141106447",
   "name": "Marc Santos",
   "sport": "soccer",
-  "reviewed": false,
+  "reviewed": true,
   "description": "Spanish footballer",
   "birth_date": "2010-11-01",
   "birth_place": "Massanassa",
@@ -23,10 +23,6 @@
     {
       "text": "Santos joined Levante UD's youth sides in 2017 at the age of eight.",
       "source_url": "https://en.wikipedia.org/wiki/Marc_Santos"
-    },
-    {
-      "text": "Santos is the youngest ever debutant for Levante.",
-      "source_url": "https://en.wikipedia.org/wiki/Marc_Santos"
     }
   ],
   "events": [
@@ -39,7 +35,7 @@
     {
       "date": "2026-01-27",
       "kind": "other",
-      "text": "Santos renewed his contract with Levante.",
+      "text": "Santos renewed his contract with the club.",
       "source_url": "https://en.wikipedia.org/wiki/Marc_Santos"
     }
   ],
@@ -51,15 +47,15 @@
     "https://en.wikipedia.org/wiki/Marc_Santos"
   ],
   "review": {
-    "status": "checked",
+    "status": "approved",
     "flags": [
       "no_photo",
       "no_teams",
       "fewer_than_3_facts",
       "record_claim",
-      "position_from_list",
       "club_not_in_teams",
-      "no_national_spell"
+      "no_national_spell",
+      "position_from_list"
     ],
     "evidence": [
       {
@@ -84,7 +80,9 @@
       {
         "type": "fact",
         "text": "Santos is the youngest ever debutant for Levante.",
-        "quote": "he became the club's youngest ever debutant"
+        "quote": "he became the club's youngest ever debutant",
+        "rejected": true,
+        "reason": "spot check (task 830): present-tense club record with no date in the quote"
       },
       {
         "type": "event",
@@ -100,8 +98,10 @@
       },
       {
         "type": "event",
-        "text": "Santos renewed his contract with Levante.",
-        "quote": "On 27 January 2026, he renewed his contract with the club"
+        "text": "Santos renewed his contract with the club.",
+        "quote": "On 27 January 2026, he renewed his contract with the club",
+        "fixed_from": "Santos renewed his contract with Levante.",
+        "fix_reason": "spot check (task 830): quote says 'the club'; teams list is empty"
       },
       {
         "type": "event",
@@ -110,7 +110,8 @@
         "rejected": true
       }
     ],
-    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check",
+    "approved_by": "Opus spot check, task 830"
   },
   "team": "Levante",
   "squad_number": 33

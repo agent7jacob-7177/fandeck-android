@@ -1,0 +1,107 @@
+{
+  "id": "Q111036382",
+  "name": "Amin Ramazanov",
+  "sport": "soccer",
+  "reviewed": false,
+  "description": "Azerbaijani footballer",
+  "birth_date": "2003-01-20",
+  "birth_place": "Moscow",
+  "countries": [
+    "Azerbaijan"
+  ],
+  "positions": [
+    "goalkeeper"
+  ],
+  "intro": {
+    "text": "Amin Raisovich Ramazanov is a footballer who plays as a goalkeeper for Sabah in the Azerbaijan Premier League. Born in Russia, he represents Azerbaijan internationally.",
+    "source_url": "https://en.wikipedia.org/wiki/Amin_Ramazanov",
+    "licence": "CC BY-SA 4.0"
+  },
+  "photo": {
+    "url": "https://upload.wikimedia.org/wikipedia/commons/f/fc/Amin_Ramazanov_2022.jpg",
+    "page_url": "https://commons.wikimedia.org/wiki/File:Amin_Ramazanov_2022.jpg",
+    "credit": "Aykhan Zayedzadeh",
+    "licence": "CC BY 4.0",
+    "licence_url": "https://creativecommons.org/licenses/by/4.0"
+  },
+  "teams": [],
+  "awards": [],
+  "facts": [
+    {
+      "text": "Amin Ramazanov represents Azerbaijan internationally.",
+      "source_url": "https://en.wikipedia.org/wiki/Amin_Ramazanov"
+    },
+    {
+      "text": "Amin Ramazanov signed a two-year contract with Sabah on 7 July 2026.",
+      "source_url": "https://en.wikipedia.org/wiki/Amin_Ramazanov"
+    }
+  ],
+  "events": [
+    {
+      "date": "2022-02-28",
+      "kind": "debut",
+      "text": "Amin Ramazanov made his debut for Qarabağ in a match against Keşla.",
+      "source_url": "https://en.wikipedia.org/wiki/Amin_Ramazanov"
+    }
+  ],
+  "links": {
+    "wikipedia": "https://en.wikipedia.org/wiki/Amin_Ramazanov"
+  },
+  "sources": [
+    "https://www.wikidata.org/wiki/Q111036382",
+    "https://en.wikipedia.org/wiki/Amin_Ramazanov",
+    "https://commons.wikimedia.org/wiki/File:Amin_Ramazanov_2022.jpg"
+  ],
+  "review": {
+    "status": "checked",
+    "flags": [
+      "no_teams",
+      "fewer_than_3_facts",
+      "club_not_in_teams",
+      "no_national_spell",
+      "position_from_list"
+    ],
+    "evidence": [
+      {
+        "type": "fact",
+        "text": "Amin Ramazanov was born on 20 January 2003.",
+        "quote": "born 20 January 2003",
+        "rejected": true,
+        "reason": "check: only repeats the birth date"
+      },
+      {
+        "type": "fact",
+        "text": "Amin Ramazanov plays as a goalkeeper.",
+        "quote": "plays as a goalkeeper",
+        "rejected": true,
+        "reason": "check: present-tense club or role claim"
+      },
+      {
+        "type": "fact",
+        "text": "Amin Ramazanov represents Azerbaijan internationally.",
+        "quote": "represents Azerbaijan internationally"
+      },
+      {
+        "type": "fact",
+        "text": "Amin Ramazanov signed a two-year contract with Sabah on 7 July 2026.",
+        "quote": "On 7 July 2026, Ramazanov signed a two-year contract with Sabah."
+      },
+      {
+        "type": "event",
+        "text": "Amin Ramazanov made his debut for Qarabağ in a match against Keşla.",
+        "quote": "On 28 February 2022, Ramazanov made his debut for Qarabağ in a 0–0 draw against Keşla in the Azerbaijan Premier League."
+      },
+      {
+        "type": "event",
+        "text": "Amin Ramazanov signed a contract with Sabah.",
+        "quote": "On 7 July 2026, Ramazanov signed a two-year contract with Sabah.",
+        "rejected": true,
+        "reason": "check: same quote as a kept fact"
+      }
+    ],
+    "drafted_by": "qwen3.6-35b-a3b on agent007",
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
+  },
+  "team": "Sabah",
+  "squad_number": 1
+}

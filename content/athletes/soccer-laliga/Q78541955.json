@@ -2,7 +2,7 @@
   "id": "Q78541955",
   "name": "Georges Mikautadze",
   "sport": "soccer",
-  "reviewed": false,
+  "reviewed": true,
   "description": "Georgian association football player (born 2000)",
   "birth_date": "2000-10-31",
   "birth_place": "2nd arrondissement of Lyon",
@@ -169,7 +169,7 @@
     "https://commons.wikimedia.org/wiki/File:Mikautadze_asse_ol_2425.png"
   ],
   "review": {
-    "status": "checked",
+    "status": "approved",
     "flags": [
       "fewer_than_3_facts",
       "no_national_spell"
@@ -235,7 +235,8 @@
         "rejected": true
       }
     ],
-    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check",
+    "approved_by": "Opus spot check, task 830"
   },
   "team": "Villarreal",
   "squad_number": 9

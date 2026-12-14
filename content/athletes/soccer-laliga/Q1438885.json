@@ -2,7 +2,7 @@
   "id": "Q1438885",
   "name": "Rubén García Santos",
   "sport": "soccer",
-  "reviewed": false,
+  "reviewed": true,
   "description": "Spanish footballer",
   "birth_date": "1993-07-14",
   "birth_place": "Valencia",
@@ -10,7 +10,7 @@
     "Spain"
   ],
   "positions": [
-    "wing half"
+    "midfielder"
   ],
   "height_cm": 171,
   "intro": {
@@ -119,7 +119,7 @@
     "https://commons.wikimedia.org/wiki/File:Rub%C3%A9n_Garc%C3%ADa_Alcorc%C3%B3n-RSG_2017-18.jpg"
   ],
   "review": {
-    "status": "checked",
+    "status": "approved",
     "flags": [
       "fewer_than_3_facts",
       "record_claim",
@@ -181,7 +181,8 @@
         "quote": "He made his debut for the under-21s on 14 November 2013, replacing Álvaro Morata for the final 20 minutes of a 6–1 away victory over Bosnia and Herzegovina"
       }
     ],
-    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check",
+    "approved_by": "Opus spot check, task 830"
   },
   "team": "Osasuna",
   "squad_number": 14

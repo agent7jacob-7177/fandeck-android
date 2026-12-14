@@ -1,0 +1,141 @@
+{
+  "id": "Q133849194",
+  "name": "Uchenna Ogundu",
+  "sport": "soccer",
+  "reviewed": false,
+  "description": "Nigarian footballer",
+  "birth_date": "2006-05-12",
+  "birth_place": "Nigeria",
+  "countries": [
+    "Nigeria"
+  ],
+  "positions": [
+    "forward"
+  ],
+  "intro": {
+    "text": "Uchenna Ogundu is a Nigerian professional footballer who plays as a forward for Bundesliga club FC Augsburg.",
+    "source_url": "https://en.wikipedia.org/wiki/Uchenna_Ogundu",
+    "licence": "CC BY-SA 4.0"
+  },
+  "teams": [
+    {
+      "team_id": "Q388487",
+      "team_name": "Şanlıurfaspor",
+      "kind": "club",
+      "start": "2025",
+      "end": "2025",
+      "loan": false,
+      "stats": {
+        "appearances": 19,
+        "goals": 6
+      }
+    },
+    {
+      "team_id": "Q1636019",
+      "team_name": "Alanyaspor",
+      "kind": "club",
+      "start": "2025",
+      "end": "2026",
+      "loan": false,
+      "stats": {
+        "appearances": 17,
+        "goals": 2
+      }
+    },
+    {
+      "team_id": "Q15755",
+      "team_name": "FC Augsburg",
+      "kind": "club",
+      "start": "2026",
+      "loan": false,
+      "stats": {
+        "appearances": 5,
+        "goals": 0
+      }
+    }
+  ],
+  "awards": [],
+  "facts": [
+    {
+      "text": "Ogundu joined the youth academy of Şanlıurfaspor during the summer of 2024.",
+      "source_url": "https://en.wikipedia.org/wiki/Uchenna_Ogundu"
+    },
+    {
+      "text": "Ogundu signed a five-and-a-half-year contract with FC Augsburg on 2 February 2026.",
+      "source_url": "https://en.wikipedia.org/wiki/Uchenna_Ogundu"
+    }
+  ],
+  "events": [],
+  "links": {
+    "wikipedia": "https://en.wikipedia.org/wiki/Uchenna_Ogundu"
+  },
+  "sources": [
+    "https://www.wikidata.org/wiki/Q133849194",
+    "https://en.wikipedia.org/wiki/Uchenna_Ogundu"
+  ],
+  "review": {
+    "status": "checked",
+    "flags": [
+      "no_photo",
+      "fewer_than_3_facts",
+      "no_national_spell",
+      "position_from_list"
+    ],
+    "evidence": [
+      {
+        "type": "fact",
+        "text": "Uchenna Ogundu was born on 12 May 2006.",
+        "quote": "Uchenna Ogundu (born 12 May 2006)",
+        "rejected": true,
+        "reason": "check: only repeats the birth date"
+      },
+      {
+        "type": "fact",
+        "text": "Ogundu joined the youth academy of Şanlıurfaspor during the summer of 2024.",
+        "quote": "he joined the youth academy of Turkish side Şanlıurfaspor during the summer of 2024"
+      },
+      {
+        "type": "fact",
+        "text": "Ogundu made nineteen league appearances and scored six goals for Şanlıurfaspor's senior team in 2025.",
+        "quote": "he made nineteen league appearances and scored six goals",
+        "rejected": true
+      },
+      {
+        "type": "fact",
+        "text": "Ogundu signed a five-and-a-half-year contract with FC Augsburg on 2 February 2026.",
+        "quote": "On 2 February 2026, Ogundu signed a five-and-a-half-year contract with FC Augsburg in Germany"
+      },
+      {
+        "type": "event",
+        "text": "Ogundu joined the youth academy of Şanlıurfaspor.",
+        "quote": "he joined the youth academy of Turkish side Şanlıurfaspor during the summer of 2024",
+        "rejected": true,
+        "reason": "check: same quote as a kept fact"
+      },
+      {
+        "type": "event",
+        "text": "Ogundu was promoted to the senior team of Şanlıurfaspor.",
+        "quote": "was promoted to the club's senior team in 2025",
+        "rejected": true
+      },
+      {
+        "type": "event",
+        "text": "Ogundu signed for Turkish side Alanyaspor ahead of the 2025–26 season.",
+        "quote": "Ahead of the 2025–26 season, he signed for Turkish side Alanyaspor",
+        "rejected": true,
+        "reason": "check: transfer that repeats a team spell"
+      },
+      {
+        "type": "event",
+        "text": "Ogundu signed with FC Augsburg.",
+        "quote": "On 2 February 2026, Ogundu signed a five-and-a-half-year contract with FC Augsburg in Germany",
+        "rejected": true,
+        "reason": "check: same quote as a kept fact"
+      }
+    ],
+    "drafted_by": "qwen3.6-35b-a3b on agent7",
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
+  },
+  "team": "FC Augsburg",
+  "squad_number": 39
+}

@@ -2,7 +2,7 @@
   "id": "Q21044405",
   "name": "Gabriel Suazo",
   "sport": "soccer",
-  "reviewed": false,
+  "reviewed": true,
   "description": "Chilean soccer player",
   "birth_date": "1997-08-09",
   "birth_place": "Santiago",
@@ -83,7 +83,7 @@
     "https://commons.wikimedia.org/wiki/File:Audax_Italiano_v_Colo-Colo_20200209_42.jpg"
   ],
   "review": {
-    "status": "checked",
+    "status": "approved",
     "flags": [
       "club_not_in_teams",
       "no_national_spell"
@@ -151,7 +151,8 @@
         "rejected": true
       }
     ],
-    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check",
+    "approved_by": "Opus spot check, task 830"
   },
   "team": "Sevilla",
   "squad_number": 17

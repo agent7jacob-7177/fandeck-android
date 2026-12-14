@@ -1,0 +1,150 @@
+{
+  "id": "Q46258476",
+  "name": "Stanley Nsoki",
+  "sport": "soccer",
+  "reviewed": true,
+  "description": "French association football player",
+  "birth_date": "1999-04-09",
+  "birth_place": "Poissy",
+  "countries": [
+    "France"
+  ],
+  "positions": [
+    "defender"
+  ],
+  "height_cm": 184,
+  "intro": {
+    "text": "Stanley Pierre Nsoki is a French professional footballer who plays as a defender for Bundesliga club Union Berlin.",
+    "source_url": "https://en.wikipedia.org/wiki/Stanley_Nsoki",
+    "licence": "CC BY-SA 4.0"
+  },
+  "photo": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/27/2019-07-17_SG_Dynamo_Dresden_vs._Paris_Saint-Germain_by_Sandro_Halank%E2%80%93097.jpg/960px-2019-07-17_SG_Dynamo_Dresden_vs._Paris_Saint-Germain_by_Sandro_Halank%E2%80%93097.jpg",
+    "page_url": "https://commons.wikimedia.org/wiki/File:2019-07-17_SG_Dynamo_Dresden_vs._Paris_Saint-Germain_by_Sandro_Halank%E2%80%93097.jpg",
+    "credit": "Sandro Halank, Wikimedia Commons",
+    "licence": "CC BY-SA 4.0",
+    "licence_url": "https://creativecommons.org/licenses/by-sa/4.0"
+  },
+  "teams": [
+    {
+      "team_id": "Q483020",
+      "team_name": "Paris Saint-Germain FC",
+      "kind": "club",
+      "start": "2018-07-01",
+      "end": "2019-08-31",
+      "loan": false,
+      "stats": {}
+    },
+    {
+      "team_id": "Q185163",
+      "team_name": "OGC Nice",
+      "kind": "club",
+      "start": "2019-08-31",
+      "loan": false,
+      "stats": {}
+    }
+  ],
+  "awards": [],
+  "facts": [
+    {
+      "text": "Nsoki joined Nice in a transfer worth €12.5 million.",
+      "source_url": "https://en.wikipedia.org/wiki/Stanley_Nsoki"
+    }
+  ],
+  "events": [
+    {
+      "date": "2021-07-24",
+      "kind": "other",
+      "text": "Nsoki joined Club Brugge.",
+      "source_url": "https://en.wikipedia.org/wiki/Stanley_Nsoki"
+    },
+    {
+      "date": "2022-08-04",
+      "kind": "other",
+      "text": "Nsoki joined TSG Hoffenheim.",
+      "source_url": "https://en.wikipedia.org/wiki/Stanley_Nsoki"
+    },
+    {
+      "date": "2026-07-01",
+      "kind": "other",
+      "text": "Nsoki returned to Union Berlin on a permanent basis.",
+      "source_url": "https://en.wikipedia.org/wiki/Stanley_Nsoki"
+    }
+  ],
+  "links": {
+    "wikipedia": "https://en.wikipedia.org/wiki/Stanley_Nsoki"
+  },
+  "sources": [
+    "https://www.wikidata.org/wiki/Q46258476",
+    "https://en.wikipedia.org/wiki/Stanley_Nsoki",
+    "https://commons.wikimedia.org/wiki/File:2019-07-17_SG_Dynamo_Dresden_vs._Paris_Saint-Germain_by_Sandro_Halank%E2%80%93097.jpg"
+  ],
+  "review": {
+    "status": "approved",
+    "flags": [
+      "no_club_stats",
+      "fewer_than_3_facts",
+      "club_not_in_teams",
+      "no_national_spell"
+    ],
+    "evidence": [
+      {
+        "type": "fact",
+        "text": "Stanley Nsoki was born on 9 April 1999.",
+        "quote": "Stanley Pierre Nsoki (born 9 April 1999)",
+        "rejected": true,
+        "reason": "check: only repeats the birth date"
+      },
+      {
+        "type": "fact",
+        "text": "Nsoki joined Nice in a transfer worth €12.5 million.",
+        "quote": "On 31 August 2019, Nsoki joined Nice in a transfer worth €12.5 million."
+      },
+      {
+        "type": "fact",
+        "text": "Nsoki won the Ligue 1 title with Paris Saint-Germain in the 2017–18 and 2018–19 seasons.",
+        "quote": "Ligue 1: 2017–18, 2018–19",
+        "rejected": true
+      },
+      {
+        "type": "fact",
+        "text": "Nsoki's cousin Noah Nsoki is also a footballer who came through the Paris Saint-Germain Youth Academy.",
+        "quote": "Nsoki's cousin Noah Nsoki is also a footballer who came through the Paris Saint-Germain Youth Academy.",
+        "rejected": true,
+        "reason": "spot check (task 830): family, private life"
+      },
+      {
+        "type": "event",
+        "text": "Nsoki made his Ligue 1 debut for Paris Saint-Germain against Caen.",
+        "quote": "He made his Ligue 1 debut on 20 December 2017 in a match against Caen.",
+        "rejected": true
+      },
+      {
+        "type": "event",
+        "text": "Nsoki joined Nice from Paris Saint-Germain.",
+        "quote": "On 31 August 2019, Nsoki joined Nice in a transfer worth €12.5 million.",
+        "rejected": true
+      },
+      {
+        "type": "event",
+        "text": "Nsoki joined Club Brugge.",
+        "quote": "Nsoki joined Belgian champions Club Brugge on 24 July 2021, signing a multi-year deal."
+      },
+      {
+        "type": "event",
+        "text": "Nsoki joined TSG Hoffenheim.",
+        "quote": "On 4 August 2022, Nsoki joined Bundesliga team TSG Hoffenheim."
+      },
+      {
+        "type": "event",
+        "text": "Nsoki returned to Union Berlin on a permanent basis.",
+        "quote": "On 1 July 2026, Nsoki returned to Union Berlin on a permanent basis."
+      }
+    ],
+    "drafted_by": "qwen3.6-35b-a3b on agent7",
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check",
+    "approved_by": "Opus spot check, task 830"
+  },
+  "team": "Union Berlin",
+  "squad_number": 34
+}

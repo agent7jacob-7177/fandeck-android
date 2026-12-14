@@ -1,0 +1,107 @@
+{
+  "id": "Q134460074",
+  "name": "Daniel Job",
+  "sport": "soccer",
+  "reviewed": false,
+  "description": "Nigerian footballer",
+  "birth_date": "2005-08-26",
+  "birth_place": "Nigeria",
+  "countries": [
+    "Nigeria"
+  ],
+  "positions": [
+    "forward"
+  ],
+  "height_cm": 174,
+  "intro": {
+    "text": "Daniel Job is a Nigerian footballer who plays as a winger for Major League Soccer club FC Dallas.",
+    "source_url": "https://en.wikipedia.org/wiki/Daniel_Job",
+    "licence": "CC BY-SA 4.0"
+  },
+  "teams": [
+    {
+      "team_id": "Q642291",
+      "team_name": "FC Dallas",
+      "kind": "club",
+      "start": "2026",
+      "loan": false,
+      "stats": {}
+    }
+  ],
+  "awards": [],
+  "facts": [],
+  "events": [
+    {
+      "date": "2024-08",
+      "kind": "milestone",
+      "text": "Daniel Job scored his first Eliteserien goal against Haugesund.",
+      "source_url": "https://en.wikipedia.org/wiki/Daniel_Job"
+    }
+  ],
+  "links": {
+    "wikipedia": "https://en.wikipedia.org/wiki/Daniel_Job"
+  },
+  "sources": [
+    "https://www.wikidata.org/wiki/Q134460074",
+    "https://en.wikipedia.org/wiki/Daniel_Job"
+  ],
+  "review": {
+    "status": "checked",
+    "flags": [
+      "no_photo",
+      "no_club_stats",
+      "fewer_than_3_facts",
+      "no_national_spell"
+    ],
+    "evidence": [
+      {
+        "type": "fact",
+        "text": "Daniel Job was born on 26 August 2005.",
+        "quote": "Daniel Job (born 26 August 2005)",
+        "rejected": true,
+        "reason": "check: only repeats the birth date"
+      },
+      {
+        "type": "fact",
+        "text": "Job recorded seven goals and seven assists in 19 league appearances during the 2026 season for Kongsvinger.",
+        "quote": "recording seven goals and seven assists in 19 league appearances during the 2026 season",
+        "rejected": true
+      },
+      {
+        "type": "fact",
+        "text": "Job signed a U22 Initiative contract with FC Dallas through the 2029–30 MLS season.",
+        "quote": "He signed a U22 Initiative contract through the 2029–30 MLS season",
+        "rejected": true
+      },
+      {
+        "type": "event",
+        "text": "Daniel Job made his Eliteserien debut for Sarpsborg 08.",
+        "quote": "He made his Eliteserien debut on the next day, on 20 July 2024.",
+        "rejected": true
+      },
+      {
+        "type": "event",
+        "text": "Daniel Job scored his first Eliteserien goal against Haugesund.",
+        "quote": "His first start came in August 2024 against Haugesund, whereupon he also scored his first Eliteserien goal."
+      },
+      {
+        "type": "event",
+        "text": "Daniel Job joined Kongsvinger as part of a deal involving Noa Williams.",
+        "quote": "In February 2026, Job joined Kongsvinger as part of the deal that saw Noa Williams move to Sarpsborg 08.",
+        "rejected": true,
+        "reason": "check: transfer that repeats a team spell"
+      },
+      {
+        "type": "event",
+        "text": "Daniel Job was transferred to FC Dallas.",
+        "quote": "On 2 September 2026, Job was transferred to Major League Soccer club FC Dallas.",
+        "rejected": true,
+        "reason": "check: transfer that repeats a team spell"
+      }
+    ],
+    "drafted_by": "qwen3.6-35b-a3b on agenta7",
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
+  },
+  "team": "FC Dallas",
+  "squad_number": 7
+}

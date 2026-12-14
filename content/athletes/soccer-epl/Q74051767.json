@@ -2,7 +2,7 @@
   "id": "Q74051767",
   "name": "Georginio Rutter",
   "sport": "soccer",
-  "reviewed": false,
+  "reviewed": true,
   "description": "French footballer (born 2002)",
   "birth_date": "2002-04-20",
   "birth_place": "Plescop",
@@ -152,7 +152,7 @@
     "https://commons.wikimedia.org/wiki/File:Georginio_Rutter_(cropped).jpeg"
   ],
   "review": {
-    "status": "checked",
+    "status": "approved",
     "flags": [
       "record_claim",
       "no_national_spell"
@@ -208,7 +208,8 @@
         "rejected": true
       }
     ],
-    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check",
+    "approved_by": "Opus spot check, task 830"
   },
   "team": "Brighton & Hove Albion",
   "squad_number": 10

@@ -1,0 +1,133 @@
+{
+  "id": "Q105811295",
+  "name": "Julián Malatini",
+  "sport": "soccer",
+  "reviewed": false,
+  "description": "Argentine footballer",
+  "birth_date": "2001-05-31",
+  "birth_place": "General Cabrera",
+  "countries": [
+    "Argentina"
+  ],
+  "positions": [
+    "defender"
+  ],
+  "height_cm": 190,
+  "intro": {
+    "text": "Julián Malatini is an Argentine professional footballer who plays as a centre-back or right-back for Major League Soccer (MLS) club FC Cincinnati, on loan from Bundesliga club Werder Bremen.",
+    "source_url": "https://en.wikipedia.org/wiki/Juli%C3%A1n_Malatini",
+    "licence": "CC BY-SA 4.0"
+  },
+  "teams": [
+    {
+      "team_id": "Q20855983",
+      "team_name": "FC Cincinnati",
+      "kind": "club",
+      "start": "2026",
+      "loan": false,
+      "stats": {}
+    }
+  ],
+  "awards": [],
+  "facts": [
+    {
+      "text": "Malatini made his senior debut for Talleres on 6 March 2021 against Sarmiento.",
+      "source_url": "https://en.wikipedia.org/wiki/Juli%C3%A1n_Malatini"
+    },
+    {
+      "text": "He signed for Werder Bremen on 16 January 2024 with a reported transfer fee of €2 million.",
+      "source_url": "https://en.wikipedia.org/wiki/Juli%C3%A1n_Malatini"
+    },
+    {
+      "text": "Malatini scored on his debut for Werder Bremen in a 3–1 win against SC Freiburg.",
+      "source_url": "https://en.wikipedia.org/wiki/Juli%C3%A1n_Malatini"
+    }
+  ],
+  "events": [
+    {
+      "date": "2021-03-06",
+      "kind": "debut",
+      "text": "Malatini made his senior debut for Talleres, replacing Nahuel Tenaglia after sixty-six minutes in a 1–1 draw away to Sarmiento.",
+      "source_url": "https://en.wikipedia.org/wiki/Juli%C3%A1n_Malatini"
+    },
+    {
+      "date": "2023-01-03",
+      "kind": "other",
+      "text": "Malatini joined Defensa y Justicia on loan with an option to make the move permanent.",
+      "source_url": "https://en.wikipedia.org/wiki/Juli%C3%A1n_Malatini"
+    }
+  ],
+  "links": {
+    "wikipedia": "https://en.wikipedia.org/wiki/Juli%C3%A1n_Malatini"
+  },
+  "sources": [
+    "https://www.wikidata.org/wiki/Q105811295",
+    "https://en.wikipedia.org/wiki/Juli%C3%A1n_Malatini"
+  ],
+  "review": {
+    "status": "checked",
+    "flags": [
+      "no_photo",
+      "no_club_stats",
+      "no_national_spell"
+    ],
+    "evidence": [
+      {
+        "type": "fact",
+        "text": "Julián Malatini was born on 31 May 2001.",
+        "quote": "Julián Malatini (born 31 May 2001)",
+        "rejected": true,
+        "reason": "check: only repeats the birth date"
+      },
+      {
+        "type": "fact",
+        "text": "Malatini made his senior debut for Talleres on 6 March 2021 against Sarmiento.",
+        "quote": "Malatini's senior debut did arrive on 6 March 2021 during a 1–1 draw away to Sarmiento"
+      },
+      {
+        "type": "fact",
+        "text": "He signed for Werder Bremen on 16 January 2024 with a reported transfer fee of €2 million.",
+        "quote": "On 16 January 2024, Malatini signed for Bundesliga club Werder Bremen. The transfer fee was reported as €2 million."
+      },
+      {
+        "type": "fact",
+        "text": "Malatini scored on his debut for Werder Bremen in a 3–1 win against SC Freiburg.",
+        "quote": "On 27 January, Malatini scored on his debut for Werder Bremen, getting the last goal in a 3–1 win against SC Freiburg"
+      },
+      {
+        "type": "event",
+        "text": "Malatini made his senior debut for Talleres, replacing Nahuel Tenaglia after sixty-six minutes in a 1–1 draw away to Sarmiento.",
+        "quote": "Malatini's senior debut did arrive on 6 March 2021 during a 1–1 draw away to Sarmiento; he replaced Nahuel Tenaglia after sixty-six minutes."
+      },
+      {
+        "type": "event",
+        "text": "Malatini joined Defensa y Justicia on loan with an option to make the move permanent.",
+        "quote": "On 3 January 2023, Malatini joined Defensa y Justicia on loan with an option to make the move permanent."
+      },
+      {
+        "type": "event",
+        "text": "Malatini signed for Werder Bremen for a reported fee of €2 million.",
+        "quote": "On 16 January 2024, Malatini signed for Bundesliga club Werder Bremen. The transfer fee was reported as €2 million.",
+        "rejected": true,
+        "reason": "check: same quote as a kept fact"
+      },
+      {
+        "type": "event",
+        "text": "Malatini scored on his debut for Werder Bremen in a 3–1 win against SC Freiburg.",
+        "quote": "On 27 January, Malatini scored on his debut for Werder Bremen, getting the last goal in a 3–1 win against SC Freiburg in the third minute of injury time",
+        "rejected": true
+      },
+      {
+        "type": "event",
+        "text": "Malatini was loaned to FC Cincinnati through June 2027.",
+        "quote": "On 3 September 2026, Malatini was loaned to Major League Soccer side FC Cincinnati through June 2027.",
+        "rejected": true,
+        "reason": "check: transfer that repeats a team spell"
+      }
+    ],
+    "drafted_by": "qwen3.6-35b-a3b on agenta7",
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
+  },
+  "team": "FC Cincinnati",
+  "squad_number": 6
+}

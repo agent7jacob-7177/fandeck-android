@@ -2,7 +2,7 @@
   "id": "Q42913004",
   "name": "Kjell Scherpen",
   "sport": "soccer",
-  "reviewed": false,
+  "reviewed": true,
   "description": "Dutch association football player",
   "birth_date": "2000-01-23",
   "birth_place": "Emmen",
@@ -35,12 +35,7 @@
     }
   ],
   "awards": [],
-  "facts": [
-    {
-      "text": "Scherpen is the tallest player in the history of the Premier League.",
-      "source_url": "https://en.wikipedia.org/wiki/Kjell_Scherpen"
-    }
-  ],
+  "facts": [],
   "events": [
     {
       "date": "2016",
@@ -63,7 +58,7 @@
     {
       "date": "2022-01-08",
       "kind": "debut",
-      "text": "Scherpen made his debut for Brighton on 8 January 2022 in an FA Cup match.",
+      "text": "Scherpen made his debut in a 2–1 away win after extra time over West Bromwich Albion in the FA Cup third round.",
       "source_url": "https://en.wikipedia.org/wiki/Kjell_Scherpen"
     },
     {
@@ -83,7 +78,7 @@
     "https://commons.wikimedia.org/wiki/File:Kjell_Scherpen_(Ajax_Amsterdam).jpg"
   ],
   "review": {
-    "status": "checked",
+    "status": "approved",
     "flags": [
       "no_club_stats",
       "fewer_than_3_facts",
@@ -102,7 +97,9 @@
       {
         "type": "fact",
         "text": "Scherpen is the tallest player in the history of the Premier League.",
-        "quote": "He is the tallest player in the history of the Premier League."
+        "quote": "He is the tallest player in the history of the Premier League.",
+        "rejected": true,
+        "reason": "spot check (task 830): present-tense record with no date"
       },
       {
         "type": "fact",
@@ -133,8 +130,10 @@
       },
       {
         "type": "event",
-        "text": "Scherpen made his debut for Brighton on 8 January 2022 in an FA Cup match.",
-        "quote": "He made his debut on 8 January 2022, in a 2–1 (after extra-time) away victory over Championship side West Bromwich Albion in the FA Cup third round."
+        "text": "Scherpen made his debut in a 2–1 away win after extra time over West Bromwich Albion in the FA Cup third round.",
+        "quote": "He made his debut on 8 January 2022, in a 2–1 (after extra-time) away victory over Championship side West Bromwich Albion in the FA Cup third round.",
+        "fixed_from": "Scherpen made his debut for Brighton on 8 January 2022 in an FA Cup match.",
+        "fix_reason": "spot check (task 830): quote does not name the club; teams list has no Brighton"
       },
       {
         "type": "event",
@@ -142,7 +141,8 @@
         "quote": "On 24 July 2025, Scherpen signed for Belgian Pro League club Union SG for an undisclosed fee."
       }
     ],
-    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check",
+    "approved_by": "Opus spot check, task 830"
   },
   "team": "Ipswich Town",
   "squad_number": 37

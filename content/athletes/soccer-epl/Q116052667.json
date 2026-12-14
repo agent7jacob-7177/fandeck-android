@@ -2,7 +2,7 @@
   "id": "Q116052667",
   "name": "Jean-Mattéo Bahoya",
   "sport": "soccer",
-  "reviewed": false,
+  "reviewed": true,
   "description": "Cameroonian and French footballer",
   "birth_date": "2005-05-07",
   "birth_place": "Montfermeil",
@@ -10,7 +10,7 @@
     "France"
   ],
   "positions": [
-    "left winger",
+    "winger",
     "attacking midfielder"
   ],
   "height_cm": 180,
@@ -109,11 +109,7 @@
       "source_url": "https://en.wikipedia.org/wiki/Jean-Matt%C3%A9o_Bahoya"
     },
     {
-      "text": "Bahoya holds both French and Cameroonian nationalities.",
-      "source_url": "https://en.wikipedia.org/wiki/Jean-Matt%C3%A9o_Bahoya"
-    },
-    {
-      "text": "He recorded the fastest sprint in the Bundesliga at 37.16 kilometres per hour during the 2024–25 season.",
+      "text": "In the 2024–25 season, Bahoya recorded the fastest sprint in the league at 37.16 kilometres per hour.",
       "source_url": "https://en.wikipedia.org/wiki/Jean-Matt%C3%A9o_Bahoya"
     }
   ],
@@ -140,7 +136,7 @@
     "https://en.wikipedia.org/wiki/Jean-Matt%C3%A9o_Bahoya"
   ],
   "review": {
-    "status": "checked",
+    "status": "approved",
     "flags": [
       "no_photo",
       "record_claim",
@@ -162,12 +158,16 @@
       {
         "type": "fact",
         "text": "Bahoya holds both French and Cameroonian nationalities.",
-        "quote": "He holds French and Cameroonian nationalities."
+        "quote": "He holds French and Cameroonian nationalities.",
+        "rejected": true,
+        "reason": "spot check (task 830): eligibility/heritage is private life, not football"
       },
       {
         "type": "fact",
-        "text": "He recorded the fastest sprint in the Bundesliga at 37.16 kilometres per hour during the 2024–25 season.",
-        "quote": "In the 2024–25 season, he recorded the fastest sprint in the league at 37.16 kilometres per hour (23.09 mph)."
+        "text": "In the 2024–25 season, Bahoya recorded the fastest sprint in the league at 37.16 kilometres per hour.",
+        "quote": "In the 2024–25 season, he recorded the fastest sprint in the league at 37.16 kilometres per hour (23.09 mph).",
+        "fixed_from": "He recorded the fastest sprint in the Bundesliga at 37.16 kilometres per hour during the 2024–25 season.",
+        "fix_reason": "spot check (task 830): quote says 'the league'"
       },
       {
         "type": "event",
@@ -201,7 +201,8 @@
         "reason": "check: transfer that repeats a team spell"
       }
     ],
-    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check",
+    "approved_by": "Opus spot check, task 830"
   },
   "team": "Leeds United",
   "squad_number": 23

@@ -1,0 +1,110 @@
+{
+  "id": "Q139800265",
+  "name": "Kevin Pierre",
+  "sport": "soccer",
+  "reviewed": false,
+  "description": "Japanese-American soccer player",
+  "birth_date": "2003-06-21",
+  "birth_place": "Okinawa Prefecture",
+  "countries": [
+    "United States"
+  ],
+  "positions": [
+    "midfielder"
+  ],
+  "intro": {
+    "text": "Kevin Gabriel Pierre Jr. is an American professional soccer player who plays as a midfielder for Major League Soccer club New York City FC.",
+    "source_url": "https://en.wikipedia.org/wiki/Kevin_Pierre_Jr.",
+    "licence": "CC BY-SA 4.0"
+  },
+  "photo": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/66/Kevin_Pierre_NYCFC_v_Columbus_10_May_2026-47.jpg/960px-Kevin_Pierre_NYCFC_v_Columbus_10_May_2026-47.jpg",
+    "page_url": "https://commons.wikimedia.org/wiki/File:Kevin_Pierre_NYCFC_v_Columbus_10_May_2026-47.jpg",
+    "credit": "Bryan Berlin",
+    "licence": "CC BY-SA 4.0",
+    "licence_url": "https://creativecommons.org/licenses/by-sa/4.0"
+  },
+  "teams": [
+    {
+      "team_id": "Q13361030",
+      "team_name": "New York City FC",
+      "kind": "club",
+      "start": "2026",
+      "loan": false,
+      "stats": {}
+    }
+  ],
+  "awards": [],
+  "facts": [
+    {
+      "text": "He is eligible to play for Japan, the United States, and Trinidad and Tobago internationally.",
+      "source_url": "https://en.wikipedia.org/wiki/Kevin_Pierre_Jr."
+    }
+  ],
+  "events": [
+    {
+      "date": "2025-04-02",
+      "kind": "other",
+      "text": "He played with Dothan United in USL League Two.",
+      "source_url": "https://en.wikipedia.org/wiki/Kevin_Pierre_Jr."
+    }
+  ],
+  "links": {
+    "wikipedia": "https://en.wikipedia.org/wiki/Kevin_Pierre_Jr."
+  },
+  "sources": [
+    "https://www.wikidata.org/wiki/Q139800265",
+    "https://en.wikipedia.org/wiki/Kevin_Pierre_Jr.",
+    "https://commons.wikimedia.org/wiki/File:Kevin_Pierre_NYCFC_v_Columbus_10_May_2026-47.jpg"
+  ],
+  "review": {
+    "status": "checked",
+    "flags": [
+      "no_club_stats",
+      "fewer_than_3_facts",
+      "no_national_spell"
+    ],
+    "evidence": [
+      {
+        "type": "fact",
+        "text": "Kevin Gabriel Pierre Jr. was born on June 21, 2003.",
+        "quote": "Kevin Gabriel Pierre Jr. (born June 21, 2003)",
+        "rejected": true,
+        "reason": "check: only repeats the birth date"
+      },
+      {
+        "type": "fact",
+        "text": "He is eligible to play for Japan, the United States, and Trinidad and Tobago internationally.",
+        "quote": "Pierre Jr. is eligible to play for Japan through birth along with the United States and the Trinidad and Tobago through parentage."
+      },
+      {
+        "type": "fact",
+        "text": "He plays as a midfielder.",
+        "quote": "plays as a midfielder",
+        "rejected": true,
+        "reason": "check: present-tense club or role claim"
+      },
+      {
+        "type": "event",
+        "text": "He played with Dothan United in USL League Two.",
+        "quote": "In April 2, 2025, he played with Dothan United in USL League Two."
+      },
+      {
+        "type": "event",
+        "text": "He was selected in the first round (57th overall) by New York City FC in the 2026 MLS SuperDraft.",
+        "quote": "At the 2026 MLS SuperDraft, Jones was selected in the first round (57th overall) by New York City FC.",
+        "rejected": true
+      },
+      {
+        "type": "event",
+        "text": "He signed a one-year contract with New York City FC with club options for 2026 and 2027.",
+        "quote": "In February 2026, he signed a one-year contract with the club, with club options for 2026 and 2027.",
+        "rejected": true
+      }
+    ],
+    "drafted_by": "qwen3.6-35b-a3b on agenta7",
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
+  },
+  "team": "New York City FC",
+  "squad_number": 15
+}

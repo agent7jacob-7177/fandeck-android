@@ -1,0 +1,163 @@
+{
+  "id": "Q87335421",
+  "name": "Jonathan Sirois",
+  "sport": "soccer",
+  "reviewed": false,
+  "description": "Canadian soccer player",
+  "birth_date": "2001-06-27",
+  "birth_place": "LaSalle",
+  "countries": [
+    "Canada"
+  ],
+  "positions": [
+    "goalkeeper"
+  ],
+  "intro": {
+    "text": "Jonathan Sirois is a Canadian soccer player who plays as a goalkeeper for Major League Soccer club FC Dallas.",
+    "source_url": "https://en.wikipedia.org/wiki/Jonathan_Sirois",
+    "licence": "CC BY-SA 4.0"
+  },
+  "photo": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/56/Jonathan_Sirois_CF_Montreal_NYCFC_6.28.25-054_%28cropped%29.jpg/960px-Jonathan_Sirois_CF_Montreal_NYCFC_6.28.25-054_%28cropped%29.jpg",
+    "page_url": "https://commons.wikimedia.org/wiki/File:Jonathan_Sirois_CF_Montreal_NYCFC_6.28.25-054_(cropped).jpg",
+    "credit": "Bryan Berlin",
+    "licence": "CC BY-SA 4.0",
+    "licence_url": "https://creativecommons.org/licenses/by-sa/4.0"
+  },
+  "teams": [
+    {
+      "team_id": "Q196107",
+      "team_name": "Vancouver Whitecaps FC",
+      "kind": "club",
+      "start": "2020",
+      "end": "2020",
+      "loan": false,
+      "stats": {}
+    },
+    {
+      "team_id": "Q642291",
+      "team_name": "FC Dallas",
+      "kind": "club",
+      "start": "2026",
+      "loan": false,
+      "stats": {}
+    },
+    {
+      "team_id": "Q167615",
+      "team_name": "CF Montréal",
+      "kind": "club",
+      "loan": false,
+      "stats": {}
+    },
+    {
+      "team_id": "Q55075000",
+      "team_name": "Valour FC",
+      "kind": "club",
+      "loan": false,
+      "stats": {}
+    }
+  ],
+  "awards": [],
+  "facts": [
+    {
+      "text": "Sirois was named the 2021 Canadian Premier League Goalkeeper of the year.",
+      "source_url": "https://en.wikipedia.org/wiki/Jonathan_Sirois"
+    }
+  ],
+  "events": [
+    {
+      "date": "2015",
+      "kind": "other",
+      "text": "Sirois moved to the Montreal Impact Academy.",
+      "source_url": "https://en.wikipedia.org/wiki/Jonathan_Sirois"
+    },
+    {
+      "date": "2023-02-25",
+      "kind": "debut",
+      "text": "Sirois made his competitive debut for Montreal.",
+      "source_url": "https://en.wikipedia.org/wiki/Jonathan_Sirois"
+    }
+  ],
+  "links": {
+    "wikipedia": "https://en.wikipedia.org/wiki/Jonathan_Sirois"
+  },
+  "sources": [
+    "https://www.wikidata.org/wiki/Q87335421",
+    "https://en.wikipedia.org/wiki/Jonathan_Sirois",
+    "https://commons.wikimedia.org/wiki/File:Jonathan_Sirois_CF_Montreal_NYCFC_6.28.25-054_(cropped).jpg"
+  ],
+  "review": {
+    "status": "checked",
+    "flags": [
+      "no_club_stats",
+      "fewer_than_3_facts",
+      "no_national_spell"
+    ],
+    "evidence": [
+      {
+        "type": "fact",
+        "text": "Jonathan Sirois is a Canadian soccer player born on June 27, 2001.",
+        "quote": "Jonathan Sirois (born June 27, 2001) is a Canadian soccer player",
+        "rejected": true,
+        "reason": "check: only repeats the birth date"
+      },
+      {
+        "type": "fact",
+        "text": "Sirois joined the Montreal Impact Academy in 2015 after playing for Chelsea CS St-Hubert.",
+        "quote": "before moving to the Montreal Impact Academy in 2015",
+        "rejected": true
+      },
+      {
+        "type": "fact",
+        "text": "Sirois set a Canadian Premier League record with six consecutive clean sheets during the 2021 season.",
+        "quote": "He began the season with six consecutive clean sheets, setting a league record.",
+        "rejected": true,
+        "reason": "check: number(s) 2021 not in the quote"
+      },
+      {
+        "type": "fact",
+        "text": "Sirois was named the 2021 Canadian Premier League Goalkeeper of the year.",
+        "quote": "Sirois was named the 2021 CPL Goalkeeper of the year."
+      },
+      {
+        "type": "fact",
+        "text": "During the 2023 season, Sirois set a team record with 11 shutouts for CF Montréal.",
+        "quote": "During the 2023 season, Sirois set a team record with 11 shutouts",
+        "rejected": true
+      },
+      {
+        "type": "event",
+        "text": "Sirois moved to the Montreal Impact Academy.",
+        "quote": "before moving to the Montreal Impact Academy in 2015"
+      },
+      {
+        "type": "event",
+        "text": "Sirois signed a first team contract with Montreal Impact.",
+        "quote": "signed a first team contract with the Montreal Impact to serve as the team's third goalkeeper on 6 March 2020.",
+        "rejected": true,
+        "reason": "check: transfer that repeats a team spell"
+      },
+      {
+        "type": "event",
+        "text": "Sirois made his debut for Valour FC against Forge FC.",
+        "quote": "He made his debut for Valour on June 27 against Forge FC",
+        "rejected": true
+      },
+      {
+        "type": "event",
+        "text": "Sirois made his competitive debut for Montreal.",
+        "quote": "On February 25, 2023, Sirois made his competitive debut for Montreal"
+      },
+      {
+        "type": "event",
+        "text": "Sirois set a team record with 11 shutouts for CF Montréal.",
+        "quote": "During the 2023 season, Sirois set a team record with 11 shutouts",
+        "rejected": true
+      }
+    ],
+    "drafted_by": "qwen3.6-35b-a3b on agenta7",
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
+  },
+  "team": "FC Dallas",
+  "squad_number": 40
+}

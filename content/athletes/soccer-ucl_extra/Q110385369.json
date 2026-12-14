@@ -1,0 +1,132 @@
+{
+  "id": "Q110385369",
+  "name": "Junior Kadile",
+  "sport": "soccer",
+  "reviewed": false,
+  "description": "DR Congolese and French footballer",
+  "birth_date": "2002-12-16",
+  "birth_place": "Rennes",
+  "countries": [
+    "France"
+  ],
+  "positions": [
+    "forward"
+  ],
+  "height_cm": 180,
+  "intro": {
+    "text": "Junior-Morau Kadile is a professional footballer who plays as a forward for Ligue 1 club Lens, on loan from Swiss Super League side Servette. Born in France, he represents the DR Congo national team.",
+    "source_url": "https://en.wikipedia.org/wiki/Junior_Kadile",
+    "licence": "CC BY-SA 4.0"
+  },
+  "teams": [
+    {
+      "team_id": "Q760736",
+      "team_name": "Stade Lavallois",
+      "kind": "club",
+      "start": "2023-07-01",
+      "loan": false,
+      "stats": {}
+    }
+  ],
+  "awards": [],
+  "facts": [
+    {
+      "text": "He acquired French nationality on 4 December 2009 due to his parents' naturalization.",
+      "source_url": "https://en.wikipedia.org/wiki/Junior_Kadile"
+    },
+    {
+      "text": "Kadile signed a three-year contract with Laval in Ligue 2 in June 2023.",
+      "source_url": "https://en.wikipedia.org/wiki/Junior_Kadile"
+    },
+    {
+      "text": "He moved to Almere City in the Netherlands on a three-year contract on 30 August 2024.",
+      "source_url": "https://en.wikipedia.org/wiki/Junior_Kadile"
+    }
+  ],
+  "events": [
+    {
+      "date": "2022-01-02",
+      "kind": "debut",
+      "text": "Kadile made his professional debut for Rennes in a Coupe de France match against Nancy.",
+      "source_url": "https://en.wikipedia.org/wiki/Junior_Kadile"
+    },
+    {
+      "date": "2022-01-31",
+      "kind": "other",
+      "text": "Kadile was loaned to Portuguese club FC Famalicão for the rest of the season after extending his contract with Stade Rennais until 2024.",
+      "source_url": "https://en.wikipedia.org/wiki/Junior_Kadile"
+    },
+    {
+      "date": "2026-08-31",
+      "kind": "other",
+      "text": "Kadile joined Lens on loan with an option to buy.",
+      "source_url": "https://en.wikipedia.org/wiki/Junior_Kadile"
+    }
+  ],
+  "links": {
+    "wikipedia": "https://en.wikipedia.org/wiki/Junior_Kadile",
+    "instagram": "junior_kdl"
+  },
+  "sources": [
+    "https://www.wikidata.org/wiki/Q110385369",
+    "https://en.wikipedia.org/wiki/Junior_Kadile"
+  ],
+  "review": {
+    "status": "checked",
+    "flags": [
+      "no_photo",
+      "no_club_stats",
+      "club_not_in_teams",
+      "no_national_spell"
+    ],
+    "evidence": [
+      {
+        "type": "fact",
+        "text": "Junior Kadile was born on 16 December 2002 in Rennes, Brittany.",
+        "quote": "Junior-Morau Kadile (born 16 December 2002) ... Kadile was born in Rennes, Brittany",
+        "rejected": true
+      },
+      {
+        "type": "fact",
+        "text": "He acquired French nationality on 4 December 2009 due to his parents' naturalization.",
+        "quote": "He acquired French nationality on 4 December 2009, through the collective effect of his parents' naturalization."
+      },
+      {
+        "type": "fact",
+        "text": "Kadile signed a three-year contract with Laval in Ligue 2 in June 2023.",
+        "quote": "In June 2023, he signed a three-year contract for Laval in Ligue 2."
+      },
+      {
+        "type": "fact",
+        "text": "He moved to Almere City in the Netherlands on a three-year contract on 30 August 2024.",
+        "quote": "On 30 August 2024, Kadile moved to Almere City in the Netherlands on a three-year contract."
+      },
+      {
+        "type": "event",
+        "text": "Kadile made his professional debut for Rennes in a Coupe de France match against Nancy.",
+        "quote": "Kadile made his professional debut for Rennes in a Coupe de France match against Nancy 2 January 2022."
+      },
+      {
+        "type": "event",
+        "text": "Kadile was loaned to Portuguese club FC Famalicão for the rest of the season after extending his contract with Stade Rennais until 2024.",
+        "quote": "On 31 January 2022, after extending his contract with Stade Rennais until 2024, he was loaned to Portuguese club FC Famalicão in the Primeira Liga for the rest of the season."
+      },
+      {
+        "type": "event",
+        "text": "Kadile transferred to Almere City in the Netherlands.",
+        "quote": "On 30 August 2024, Kadile moved to Almere City in the Netherlands on a three-year contract.",
+        "rejected": true,
+        "reason": "check: same quote as a kept fact"
+      },
+      {
+        "type": "event",
+        "text": "Kadile joined Lens on loan with an option to buy.",
+        "quote": "On 31 August 2026, Kadile joined Lens on loan with an option to buy."
+      }
+    ],
+    "drafted_by": "qwen3.6-35b-a3b on agent007",
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
+  },
+  "team": "Lens",
+  "squad_number": 28
+}

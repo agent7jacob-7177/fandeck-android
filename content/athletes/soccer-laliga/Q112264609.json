@@ -2,7 +2,7 @@
   "id": "Q112264609",
   "name": "Marc Aguado",
   "sport": "soccer",
-  "reviewed": false,
+  "reviewed": true,
   "description": "Spanish football player",
   "birth_date": "2000-02-22",
   "birth_place": "Zaragoza",
@@ -73,17 +73,13 @@
     {
       "text": "Aguado scored his first professional goal on 1 March 2026.",
       "source_url": "https://en.wikipedia.org/wiki/Marc_Aguado"
-    },
-    {
-      "text": "His father, Xavi, was a centre-back who spent most of his career with Zaragoza.",
-      "source_url": "https://en.wikipedia.org/wiki/Marc_Aguado"
     }
   ],
   "events": [
     {
       "date": "2018-08-26",
       "kind": "debut",
-      "text": "Marc Aguado made his senior debut for Real Zaragoza reserves in a 1–0 loss against SD Tarazona.",
+      "text": "Aguado made his senior debut with the reserves in a 1–0 Tercera División loss against SD Tarazona.",
       "source_url": "https://en.wikipedia.org/wiki/Marc_Aguado"
     },
     {
@@ -113,14 +109,14 @@
     "https://en.wikipedia.org/wiki/Marc_Aguado"
   ],
   "review": {
-    "status": "checked",
+    "status": "approved",
     "flags": [
       "no_photo",
       "fewer_than_3_facts",
       "record_claim",
-      "position_from_list",
       "club_not_in_teams",
-      "no_national_spell"
+      "no_national_spell",
+      "position_from_list"
     ],
     "evidence": [
       {
@@ -144,12 +140,16 @@
       {
         "type": "fact",
         "text": "His father, Xavi, was a centre-back who spent most of his career with Zaragoza.",
-        "quote": "Aguado's father Xavi was also a footballer. A centre-back, he spent the most of his career with Zaragoza."
+        "quote": "Aguado's father Xavi was also a footballer. A centre-back, he spent the most of his career with Zaragoza.",
+        "rejected": true,
+        "reason": "spot check (task 830): family, not the player's football"
       },
       {
         "type": "event",
-        "text": "Marc Aguado made his senior debut for Real Zaragoza reserves in a 1–0 loss against SD Tarazona.",
-        "quote": "made his senior debut with the reserves on 26 August 2018 by starting in a 1–0 Tercera División away loss against SD Tarazona."
+        "text": "Aguado made his senior debut with the reserves in a 1–0 Tercera División loss against SD Tarazona.",
+        "quote": "made his senior debut with the reserves on 26 August 2018 by starting in a 1–0 Tercera División away loss against SD Tarazona.",
+        "fixed_from": "Marc Aguado made his senior debut for Real Zaragoza reserves in a 1–0 loss against SD Tarazona.",
+        "fix_reason": "spot check (task 830): quote says 'the reserves', not Real Zaragoza"
       },
       {
         "type": "event",
@@ -174,7 +174,8 @@
         "quote": "Aguado made his debut in the top tier of Spanish football on 18 August 2025, starting in a 1–1 home draw against Real Betis."
       }
     ],
-    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check",
+    "approved_by": "Opus spot check, task 830"
   },
   "team": "Elche",
   "squad_number": 8

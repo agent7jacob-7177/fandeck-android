@@ -1,0 +1,113 @@
+{
+  "id": "Q121262256",
+  "name": "Nino Marcelli",
+  "sport": "soccer",
+  "reviewed": false,
+  "description": "Slovak footballer",
+  "birth_date": "2005-05-29",
+  "birth_place": "Bratislava",
+  "countries": [
+    "Slovakia"
+  ],
+  "positions": [
+    "winger"
+  ],
+  "height_cm": 178,
+  "intro": {
+    "text": "Nino Marcelli is a Slovak professional footballer who plays as a left winger for Slovan Bratislava of the Niké Liga and the Slovakia national team.",
+    "source_url": "https://en.wikipedia.org/wiki/Nino_Marcelli_(Slovak_footballer)",
+    "licence": "CC BY-SA 4.0"
+  },
+  "teams": [],
+  "awards": [],
+  "facts": [
+    {
+      "text": "Marcelli signed a new four-year contract with Slovan Bratislava on 31 July 2023.",
+      "source_url": "https://en.wikipedia.org/wiki/Nino_Marcelli_(Slovak_footballer)"
+    }
+  ],
+  "events": [
+    {
+      "date": "2023-08-12",
+      "kind": "milestone",
+      "text": "Marcelli scored his first goal in the top flight for Slovan Bratislava against MFK Skalica.",
+      "source_url": "https://en.wikipedia.org/wiki/Nino_Marcelli_(Slovak_footballer)"
+    },
+    {
+      "date": "2025",
+      "kind": "other",
+      "text": "Marcelli played with the Slovakia under-21 team in the 2025 under-21s European championship.",
+      "source_url": "https://en.wikipedia.org/wiki/Nino_Marcelli_(Slovak_footballer)"
+    }
+  ],
+  "links": {
+    "wikipedia": "https://en.wikipedia.org/wiki/Nino_Marcelli_(Slovak_footballer)"
+  },
+  "sources": [
+    "https://www.wikidata.org/wiki/Q121262256",
+    "https://en.wikipedia.org/wiki/Nino_Marcelli_(Slovak_footballer)"
+  ],
+  "review": {
+    "status": "checked",
+    "flags": [
+      "no_photo",
+      "no_teams",
+      "fewer_than_3_facts",
+      "club_not_in_teams",
+      "no_national_spell"
+    ],
+    "evidence": [
+      {
+        "type": "fact",
+        "text": "Nino Marcelli was born in Bratislava on 29 May 2005.",
+        "quote": "Marcelli was born in Bratislava on 29 May 2005.",
+        "rejected": true,
+        "reason": "check: only repeats the birth date"
+      },
+      {
+        "type": "fact",
+        "text": "During his debut season with Slovan Bratislava in 2023–24, Marcelli scored 10 goals and provided 2 assists in 26 matches.",
+        "quote": "During his debut season, he played in 26 matches, in which he had 10 goals and 2 assists.",
+        "rejected": true
+      },
+      {
+        "type": "fact",
+        "text": "Marcelli signed a new four-year contract with Slovan Bratislava on 31 July 2023.",
+        "quote": "On 31 July 2023, Marcelli signed a new four-year contract with the club."
+      },
+      {
+        "type": "fact",
+        "text": "Marcelli scored his first goal in European club competitions against AC Milan during the 2024–25 UEFA Champions League.",
+        "quote": "the young winger scored his first goal in European club competitions in the 88th minute with a shot from outside the penalty area",
+        "rejected": true
+      },
+      {
+        "type": "event",
+        "text": "Marcelli signed a new four-year contract with Slovan Bratislava.",
+        "quote": "On 31 July 2023, Marcelli signed a new four-year contract with the club.",
+        "rejected": true,
+        "reason": "check: same quote as a kept fact"
+      },
+      {
+        "type": "event",
+        "text": "Marcelli scored his first goal in the top flight for Slovan Bratislava against MFK Skalica.",
+        "quote": "He scored his first goal in the top flight for Slovan on 12 August 2023 in a match against MFK Skalica, opening the scoring in the 21st minute."
+      },
+      {
+        "type": "event",
+        "text": "Marcelli scored his first goal in European club competitions against AC Milan.",
+        "quote": "the young winger scored his first goal in European club competitions in the 88th minute with a shot from outside the penalty area",
+        "rejected": true
+      },
+      {
+        "type": "event",
+        "text": "Marcelli played with the Slovakia under-21 team in the 2025 under-21s European championship.",
+        "quote": "He has also played with the Slovakia under-21 in the 2025 under-21s European championship."
+      }
+    ],
+    "drafted_by": "qwen3.6-35b-a3b on agent007",
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
+  },
+  "team": "Slovan Bratislava",
+  "squad_number": 10
+}

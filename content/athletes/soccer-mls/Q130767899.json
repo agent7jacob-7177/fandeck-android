@@ -1,0 +1,121 @@
+{
+  "id": "Q130767899",
+  "name": "Andrew Rick",
+  "sport": "soccer",
+  "reviewed": false,
+  "description": "American soccer player",
+  "birth_date": "2006-01-30",
+  "birth_place": "Bethesda",
+  "countries": [
+    "United States"
+  ],
+  "positions": [
+    "goalkeeper"
+  ],
+  "intro": {
+    "text": "Andrew Vincent Rick is an American professional soccer player who plays as a goalkeeper for the Philadelphia Union of Major League Soccer.",
+    "source_url": "https://en.wikipedia.org/wiki/Andrew_Rick",
+    "licence": "CC BY-SA 4.0"
+  },
+  "photo": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e7/Andrew_Rick_Philadelphia_Union_New_York_City_FC_Nov_23_2025-003_%28cropped%29.jpg/960px-Andrew_Rick_Philadelphia_Union_New_York_City_FC_Nov_23_2025-003_%28cropped%29.jpg",
+    "page_url": "https://commons.wikimedia.org/wiki/File:Andrew_Rick_Philadelphia_Union_New_York_City_FC_Nov_23_2025-003_(cropped).jpg",
+    "credit": "Bryan Berlin",
+    "licence": "CC BY-SA 4.0",
+    "licence_url": "https://creativecommons.org/licenses/by-sa/4.0"
+  },
+  "teams": [
+    {
+      "team_id": "Q689874",
+      "team_name": "Philadelphia Union",
+      "kind": "club",
+      "start": "2024",
+      "loan": false,
+      "stats": {}
+    }
+  ],
+  "awards": [],
+  "facts": [
+    {
+      "text": "Rick has been a youth product of the Philadelphia Union since 2016.",
+      "source_url": "https://en.wikipedia.org/wiki/Andrew_Rick"
+    }
+  ],
+  "events": [
+    {
+      "date": "2022",
+      "kind": "debut",
+      "text": "Rick made his debut with Philadelphia Union II in the MLS Next Pro.",
+      "source_url": "https://en.wikipedia.org/wiki/Andrew_Rick"
+    },
+    {
+      "date": "2023-06-24",
+      "kind": "other",
+      "text": "Rick signed his first professional contract with Philadelphia Union II.",
+      "source_url": "https://en.wikipedia.org/wiki/Andrew_Rick"
+    }
+  ],
+  "links": {
+    "wikipedia": "https://en.wikipedia.org/wiki/Andrew_Rick"
+  },
+  "sources": [
+    "https://www.wikidata.org/wiki/Q130767899",
+    "https://en.wikipedia.org/wiki/Andrew_Rick",
+    "https://commons.wikimedia.org/wiki/File:Andrew_Rick_Philadelphia_Union_New_York_City_FC_Nov_23_2025-003_(cropped).jpg"
+  ],
+  "review": {
+    "status": "checked",
+    "flags": [
+      "no_club_stats",
+      "fewer_than_3_facts",
+      "no_national_spell"
+    ],
+    "evidence": [
+      {
+        "type": "fact",
+        "text": "Andrew Rick was born on January 30, 2006.",
+        "quote": "Andrew Vincent Rick (born January 30, 2006)",
+        "rejected": true,
+        "reason": "check: only repeats the birth date"
+      },
+      {
+        "type": "fact",
+        "text": "Rick has been a youth product of the Philadelphia Union since 2016.",
+        "quote": "A youth product of Philadelphia Union since 2016"
+      },
+      {
+        "type": "fact",
+        "text": "Rick won the Supporters' Shield with the Philadelphia Union in 2025.",
+        "quote": "Supporters' Shield: 2025",
+        "rejected": true
+      },
+      {
+        "type": "event",
+        "text": "Rick made his debut with Philadelphia Union II in the MLS Next Pro.",
+        "quote": "Rick debuted with Philadelphia Union II in the MLS Next Pro in 2022."
+      },
+      {
+        "type": "event",
+        "text": "Rick signed his first professional contract with Philadelphia Union II.",
+        "quote": "On June 24, 2023 he signed his first professional contract with Philadelphia Union II."
+      },
+      {
+        "type": "event",
+        "text": "Rick signed a contract with Philadelphia Union as a Homegrown Player until 2028.",
+        "quote": "On May 4, 2024 Rick signed a contract with Philadelphia Union as a Homegrown Player until 2028",
+        "rejected": true,
+        "reason": "check: transfer that repeats a team spell"
+      },
+      {
+        "type": "event",
+        "text": "Rick won the Supporters' Shield with the Philadelphia Union.",
+        "quote": "Supporters' Shield: 2025",
+        "rejected": true
+      }
+    ],
+    "drafted_by": "qwen3.6-35b-a3b on agent7",
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
+  },
+  "team": "Philadelphia Union",
+  "squad_number": 76
+}

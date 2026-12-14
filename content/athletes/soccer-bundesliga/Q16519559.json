@@ -1,0 +1,177 @@
+{
+  "id": "Q16519559",
+  "name": "Fabian Bredlow",
+  "sport": "soccer",
+  "reviewed": false,
+  "description": "German association football player",
+  "birth_date": "1995-03-02",
+  "birth_place": "Berlin",
+  "countries": [
+    "Germany"
+  ],
+  "positions": [
+    "goalkeeper"
+  ],
+  "height_cm": 190,
+  "intro": {
+    "text": "Fabian Bredlow is a German professional footballer who plays as a goalkeeper for Bundesliga club VfB Stuttgart.",
+    "source_url": "https://en.wikipedia.org/wiki/Fabian_Bredlow",
+    "licence": "CC BY-SA 4.0"
+  },
+  "photo": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4d/FC_Liefering_vs.FC_Wacker_Innsbruck_%283.Oktober_2014%29_17.JPG/960px-FC_Liefering_vs.FC_Wacker_Innsbruck_%283.Oktober_2014%29_17.JPG",
+    "page_url": "https://commons.wikimedia.org/wiki/File:FC_Liefering_vs.FC_Wacker_Innsbruck_(3.Oktober_2014)_17.JPG",
+    "credit": "Werner100359",
+    "licence": "CC BY-SA 4.0",
+    "licence_url": "https://creativecommons.org/licenses/by-sa/4.0"
+  },
+  "teams": [
+    {
+      "team_id": "Q324854",
+      "team_name": "Germany national under-19 football team",
+      "kind": "youth",
+      "start": "2013",
+      "end": "2013",
+      "loan": false,
+      "stats": {
+        "appearances": 1,
+        "goals": 0
+      }
+    },
+    {
+      "team_id": "Q702455",
+      "team_name": "RB Leipzig",
+      "kind": "club",
+      "start": "2014",
+      "end": "2015",
+      "loan": false,
+      "stats": {
+        "appearances": 0,
+        "goals": 0
+      }
+    },
+    {
+      "team_id": "Q316497",
+      "team_name": "Germany national under-20 football team",
+      "kind": "youth",
+      "start": "2014",
+      "end": "2014",
+      "loan": false,
+      "stats": {
+        "appearances": 1,
+        "goals": 0
+      }
+    },
+    {
+      "team_id": "Q1387293",
+      "team_name": "FC Liefering",
+      "kind": "club",
+      "start": "2014-07-02",
+      "end": "2015-06-30",
+      "loan": true,
+      "stats": {
+        "appearances": 29,
+        "goals": 0
+      }
+    },
+    {
+      "team_id": "Q316855",
+      "team_name": "Hallescher FC",
+      "kind": "club",
+      "start": "2015-07-01",
+      "end": "2017-06-30",
+      "loan": false,
+      "stats": {}
+    },
+    {
+      "team_id": "Q4512",
+      "team_name": "VfB Stuttgart",
+      "kind": "club",
+      "start": "2019-07-01",
+      "loan": false,
+      "stats": {}
+    },
+    {
+      "team_id": "Q15786",
+      "team_name": "1. FC Nürnberg",
+      "kind": "club",
+      "loan": false,
+      "stats": {}
+    },
+    {
+      "team_id": "Q666155",
+      "team_name": "BFC Preussen",
+      "kind": "club",
+      "loan": false,
+      "stats": {}
+    },
+    {
+      "team_id": "Q1823402",
+      "team_name": "Lichtenrader BC 25",
+      "kind": "club",
+      "loan": false,
+      "stats": {}
+    }
+  ],
+  "awards": [],
+  "facts": [
+    {
+      "text": "He played for Hertha Zehlendorf and RB Leipzig during his youth career.",
+      "source_url": "https://en.wikipedia.org/wiki/Fabian_Bredlow"
+    }
+  ],
+  "events": [],
+  "links": {
+    "wikipedia": "https://en.wikipedia.org/wiki/Fabian_Bredlow"
+  },
+  "sources": [
+    "https://www.wikidata.org/wiki/Q16519559",
+    "https://en.wikipedia.org/wiki/Fabian_Bredlow",
+    "https://commons.wikimedia.org/wiki/File:FC_Liefering_vs.FC_Wacker_Innsbruck_(3.Oktober_2014)_17.JPG"
+  ],
+  "review": {
+    "status": "checked",
+    "flags": [
+      "fewer_than_3_facts",
+      "no_national_spell"
+    ],
+    "evidence": [
+      {
+        "type": "fact",
+        "text": "Fabian Bredlow was born on 2 March 1995.",
+        "quote": "Fabian Bredlow (born 2 March 1995)",
+        "rejected": true,
+        "reason": "check: only repeats the birth date"
+      },
+      {
+        "type": "fact",
+        "text": "He played for Hertha Zehlendorf and RB Leipzig during his youth career.",
+        "quote": "As a youth, he played for Hertha Zehlendorf and RB Leipzig."
+      },
+      {
+        "type": "fact",
+        "text": "Bredlow won the DFB-Pokal with VfB Stuttgart in the 2024–25 season.",
+        "quote": "DFB-Pokal: 2024–25",
+        "rejected": true
+      },
+      {
+        "type": "event",
+        "text": "He was loaned to FC Red Bull Salzburg and subsequently sent to their reserve team FC Liefering.",
+        "quote": "On 10 June 2014, he was loaned out to FC Red Bull Salzburg before sent to their reserve team FC Liefering.",
+        "rejected": true,
+        "reason": "check: transfer that repeats a team spell"
+      },
+      {
+        "type": "event",
+        "text": "He moved to VfB Stuttgart in the summer of 2019.",
+        "quote": "In the summer of 2019, Bredlow moved to VfB Stuttgart.",
+        "rejected": true,
+        "reason": "check: transfer that repeats a team spell"
+      }
+    ],
+    "drafted_by": "qwen3.6-35b-a3b on agent07",
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
+  },
+  "team": "VfB Stuttgart",
+  "squad_number": 1
+}

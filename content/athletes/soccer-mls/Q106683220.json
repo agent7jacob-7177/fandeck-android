@@ -1,0 +1,170 @@
+{
+  "id": "Q106683220",
+  "name": "Zac McGraw",
+  "sport": "soccer",
+  "reviewed": true,
+  "description": "Canadian soccer player",
+  "birth_date": "1997-06-08",
+  "birth_place": "Torrance",
+  "countries": [
+    "Canada"
+  ],
+  "positions": [
+    "defender"
+  ],
+  "height_cm": 193,
+  "intro": {
+    "text": "Zachery Louis McGraw is a professional soccer player who plays as a defender for Major League Soccer team Portland Timbers. Born in the United States, he plays for the Canada national team.",
+    "source_url": "https://en.wikipedia.org/wiki/Zac_McGraw",
+    "licence": "CC BY-SA 4.0"
+  },
+  "teams": [
+    {
+      "team_id": "Q48739452",
+      "team_name": "Army Black Knights men's soccer",
+      "kind": "club",
+      "start": "2016",
+      "end": "2019",
+      "loan": false,
+      "stats": {
+        "appearances": 68,
+        "goals": 1
+      }
+    },
+    {
+      "team_id": "Q1031200",
+      "team_name": "Portland Timbers",
+      "kind": "club",
+      "start": "2020",
+      "loan": false,
+      "stats": {}
+    },
+    {
+      "team_id": "Q18343817",
+      "team_name": "Portland Timbers 2",
+      "kind": "club",
+      "start": "2022",
+      "end": "2022",
+      "loan": true,
+      "stats": {
+        "appearances": 4,
+        "goals": 2
+      }
+    },
+    {
+      "team_id": "Q208635",
+      "team_name": "Canadian men's national soccer team",
+      "kind": "national",
+      "start": "2023",
+      "loan": false,
+      "stats": {}
+    }
+  ],
+  "awards": [],
+  "facts": [
+    {
+      "text": "McGraw made 68 appearances for the Black Knights over four seasons.",
+      "source_url": "https://en.wikipedia.org/wiki/Zac_McGraw"
+    },
+    {
+      "text": "McGraw was the first ever Army player drafted in MLS history.",
+      "source_url": "https://en.wikipedia.org/wiki/Zac_McGraw"
+    }
+  ],
+  "events": [
+    {
+      "date": "2020-01-13",
+      "kind": "other",
+      "text": "McGraw was drafted 68th overall in the 2020 MLS SuperDraft by Portland Timbers.",
+      "source_url": "https://en.wikipedia.org/wiki/Zac_McGraw"
+    },
+    {
+      "date": "2021-05-01",
+      "kind": "debut",
+      "text": "McGraw made his first appearance for Portland, starting in a 4–1 loss to FC Dallas.",
+      "source_url": "https://en.wikipedia.org/wiki/Zac_McGraw"
+    },
+    {
+      "date": "2022-09-01",
+      "kind": "milestone",
+      "text": "McGraw scored his first MLS goal for Portland in a 2–1 victory over Austin FC.",
+      "source_url": "https://en.wikipedia.org/wiki/Zac_McGraw"
+    }
+  ],
+  "links": {
+    "wikipedia": "https://en.wikipedia.org/wiki/Zac_McGraw"
+  },
+  "sources": [
+    "https://www.wikidata.org/wiki/Q106683220",
+    "https://en.wikipedia.org/wiki/Zac_McGraw"
+  ],
+  "review": {
+    "status": "approved",
+    "flags": [
+      "no_photo",
+      "record_claim",
+      "no_national_spell"
+    ],
+    "evidence": [
+      {
+        "type": "fact",
+        "text": "Zac McGraw was born on June 8, 1997.",
+        "quote": "Zachery Louis McGraw (born June 8, 1997)",
+        "rejected": true,
+        "reason": "check: only repeats the birth date"
+      },
+      {
+        "type": "fact",
+        "text": "McGraw made 68 appearances for the Black Knights over four seasons.",
+        "quote": "McGraw made 68 appearances for the Black Knights over four seasons",
+        "fixed_from": "McGraw made 68 appearances for the United States Military Academy over four seasons.",
+        "fix_reason": "spot check (task 830): quote says \"the Black Knights\", not the United States Military Academy"
+      },
+      {
+        "type": "fact",
+        "text": "McGraw was the first ever Army player drafted in MLS history.",
+        "quote": "He became the first ever Army player drafted in MLS history."
+      },
+      {
+        "type": "fact",
+        "text": "McGraw holds both American and Canadian nationality.",
+        "quote": "He holds both American and Canadian nationality.",
+        "rejected": true,
+        "reason": "spot check (task 830): nationality, present tense"
+      },
+      {
+        "type": "event",
+        "text": "McGraw was drafted 68th overall in the 2020 MLS SuperDraft by Portland Timbers.",
+        "quote": "On January 13, 2020, McGraw was drafted 68th overall in the 2020 MLS SuperDraft by Portland Timbers."
+      },
+      {
+        "type": "event",
+        "text": "McGraw signed with the Timbers.",
+        "quote": "McGraw signed with the Timbers on June 22, 2020.",
+        "rejected": true,
+        "reason": "check: transfer that repeats a team spell"
+      },
+      {
+        "type": "event",
+        "text": "McGraw made his first appearance for Portland, starting in a 4–1 loss to FC Dallas.",
+        "quote": "McGraw made his first appearance for Portland on May 1, 2021, starting in a 4–1 loss to FC Dallas."
+      },
+      {
+        "type": "event",
+        "text": "McGraw scored his first MLS goal for Portland in a 2–1 victory over Austin FC.",
+        "quote": "He scored his first MLS goal for Portland on September 1, 2022, netting the game-winner in a 2–1 victory over Austin FC."
+      },
+      {
+        "type": "event",
+        "text": "McGraw made his international debut for Canada in the opening match against Guadeloupe.",
+        "quote": "He made his debut in the opening match on June 27 against Guadeloupe.",
+        "rejected": true
+      }
+    ],
+    "drafted_by": "qwen3.6-35b-a3b on agent7",
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check",
+    "approved_by": "Opus spot check, task 830"
+  },
+  "team": "Portland Timbers",
+  "squad_number": 18
+}

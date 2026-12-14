@@ -1,0 +1,128 @@
+{
+  "id": "Q132891315",
+  "name": "Harbor Miller",
+  "sport": "soccer",
+  "reviewed": true,
+  "description": "American soccer player",
+  "birth_date": "2007-06-21",
+  "birth_place": "Fullerton",
+  "countries": [
+    "United States"
+  ],
+  "positions": [
+    "defender"
+  ],
+  "intro": {
+    "text": "Harbor Miller is an American professional soccer player who plays as a defender and winger for MLS club LA Galaxy.",
+    "source_url": "https://en.wikipedia.org/wiki/Harbor_Miller",
+    "licence": "CC BY-SA 4.0"
+  },
+  "teams": [
+    {
+      "team_id": "Q204357",
+      "team_name": "LA Galaxy",
+      "kind": "club",
+      "start": "2025",
+      "loan": false,
+      "stats": {}
+    }
+  ],
+  "awards": [],
+  "facts": [
+    {
+      "text": "Miller signed a three-year contract with LA Galaxy beginning in 2025 via the Homegrown player slot.",
+      "source_url": "https://en.wikipedia.org/wiki/Harbor_Miller"
+    }
+  ],
+  "events": [
+    {
+      "date": "2024-02",
+      "kind": "other",
+      "text": "Miller joined Ventura County FC, LA Galaxy's reserve team.",
+      "source_url": "https://en.wikipedia.org/wiki/Harbor_Miller"
+    },
+    {
+      "date": "2025",
+      "kind": "other",
+      "text": "Miller joined the LA Galaxy MLS roster.",
+      "source_url": "https://en.wikipedia.org/wiki/Harbor_Miller"
+    },
+    {
+      "date": "2025-08-23",
+      "kind": "milestone",
+      "text": "Miller scored his first goal for the Galaxy against the Colorado Rapids.",
+      "source_url": "https://en.wikipedia.org/wiki/Harbor_Miller"
+    },
+    {
+      "date": "2026-10-19",
+      "kind": "milestone",
+      "text": "Miller was named to his first MLS Team of the Matchday.",
+      "source_url": "https://en.wikipedia.org/wiki/Harbor_Miller"
+    }
+  ],
+  "links": {
+    "wikipedia": "https://en.wikipedia.org/wiki/Harbor_Miller",
+    "official_site": "https://lagalaxy.com/players/harbor-miller/"
+  },
+  "sources": [
+    "https://www.wikidata.org/wiki/Q132891315",
+    "https://en.wikipedia.org/wiki/Harbor_Miller"
+  ],
+  "review": {
+    "status": "approved",
+    "flags": [
+      "no_photo",
+      "no_club_stats",
+      "fewer_than_3_facts",
+      "no_national_spell"
+    ],
+    "evidence": [
+      {
+        "type": "fact",
+        "text": "Harbor Miller was born on June 21, 2007, in Fullerton, California.",
+        "quote": "Miller was born on 21 June 2007 in Fullerton, California.",
+        "rejected": true,
+        "reason": "check: only repeats the birth date"
+      },
+      {
+        "type": "fact",
+        "text": "Miller played as a defender and winger for the MLS club LA Galaxy.",
+        "quote": "Harbor Miller (born June 21, 2007) is an American professional soccer player who plays as a defender and winger for MLS club LA Galaxy.",
+        "rejected": true,
+        "reason": "spot check (task 830): present-tense club and role from the intro"
+      },
+      {
+        "type": "fact",
+        "text": "Miller signed a three-year contract with LA Galaxy beginning in 2025 via the Homegrown player slot.",
+        "quote": "At the same time, he signed a three-year contract beginning in 2025 to join LA Galaxy's first team in their Homegrown player slot."
+      },
+      {
+        "type": "event",
+        "text": "Miller joined Ventura County FC, LA Galaxy's reserve team.",
+        "quote": "In February 2024, Miller joined Ventura County FC, LA Galaxy's reserve team."
+      },
+      {
+        "type": "event",
+        "text": "Miller joined the LA Galaxy MLS roster.",
+        "quote": "Miller joined the LA Galaxy MLS roster in 2025.",
+        "fixed_from": "Miller joined the LA Galaxy MLS roster.",
+        "fix_reason": "spot check (task 830): joining the roster is not a debut"
+      },
+      {
+        "type": "event",
+        "text": "Miller scored his first goal for the Galaxy against the Colorado Rapids.",
+        "quote": "He scored his first goal for the Galaxy on August 23, 2025 against the Colorado Rapids in a 3-0 win."
+      },
+      {
+        "type": "event",
+        "text": "Miller was named to his first MLS Team of the Matchday.",
+        "quote": "On October 19, 2026, Miller was named to his first MLS Team of the Matchday for his performance in a 2-2 draw against San Diego FC, in which he recorded an assist."
+      }
+    ],
+    "drafted_by": "qwen3.6-35b-a3b on agenta7",
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check",
+    "approved_by": "Opus spot check, task 830"
+  },
+  "team": "LA Galaxy",
+  "squad_number": 26
+}

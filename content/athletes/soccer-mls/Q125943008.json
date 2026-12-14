@@ -1,0 +1,156 @@
+{
+  "id": "Q125943008",
+  "name": "Justin Reynolds",
+  "sport": "soccer",
+  "reviewed": false,
+  "description": "American soccer player",
+  "birth_date": "2004-08-04",
+  "birth_place": "Chicago",
+  "countries": [
+    "United States"
+  ],
+  "positions": [
+    "defender"
+  ],
+  "height_cm": 178,
+  "intro": {
+    "text": "Justin Reynolds is an American professional soccer player who plays as a defender for Major League Soccer club Sporting Kansas City.",
+    "source_url": "https://en.wikipedia.org/wiki/Justin_Reynolds_(soccer)",
+    "licence": "CC BY-SA 4.0"
+  },
+  "photo": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/74/Justin_Reynolds_Philadelphia_Chicago_10.26.25-013_%28cropped%29.jpg/960px-Justin_Reynolds_Philadelphia_Chicago_10.26.25-013_%28cropped%29.jpg",
+    "page_url": "https://commons.wikimedia.org/wiki/File:Justin_Reynolds_Philadelphia_Chicago_10.26.25-013_(cropped).jpg",
+    "credit": "Bryan Berlin",
+    "licence": "CC BY-SA 4.0",
+    "licence_url": "https://creativecommons.org/licenses/by-sa/4.0"
+  },
+  "teams": [
+    {
+      "team_id": "Q308683",
+      "team_name": "Chicago Fire FC",
+      "kind": "club",
+      "start": "2023",
+      "end": "2025",
+      "loan": false,
+      "stats": {}
+    },
+    {
+      "team_id": "Q329812",
+      "team_name": "Sporting Kansas City",
+      "kind": "club",
+      "start": "2026",
+      "loan": false,
+      "stats": {}
+    },
+    {
+      "team_id": "Q633521",
+      "team_name": "FC Lugano",
+      "kind": "club",
+      "loan": false,
+      "stats": {}
+    },
+    {
+      "team_id": "Q111195530",
+      "team_name": "Chicago Fire FC II",
+      "kind": "club",
+      "loan": false,
+      "stats": {}
+    }
+  ],
+  "awards": [],
+  "facts": [
+    {
+      "text": "Reynolds helped the U-19 side win the 2021 MLS Next U-19 Championship while with the Fire academy.",
+      "source_url": "https://en.wikipedia.org/wiki/Justin_Reynolds_(soccer)"
+    },
+    {
+      "text": "Reynolds scored his first first-team goal on September 30, 2025, in a 5–3 victory over Inter Miami.",
+      "source_url": "https://en.wikipedia.org/wiki/Justin_Reynolds_(soccer)"
+    }
+  ],
+  "events": [
+    {
+      "date": "2024-03-12",
+      "kind": "other",
+      "text": "Reynolds was loaned to Lugano in Switzerland for the remainder of their season.",
+      "source_url": "https://en.wikipedia.org/wiki/Justin_Reynolds_(soccer)"
+    }
+  ],
+  "links": {
+    "wikipedia": "https://en.wikipedia.org/wiki/Justin_Reynolds_(soccer)"
+  },
+  "sources": [
+    "https://www.wikidata.org/wiki/Q125943008",
+    "https://en.wikipedia.org/wiki/Justin_Reynolds_(soccer)",
+    "https://commons.wikimedia.org/wiki/File:Justin_Reynolds_Philadelphia_Chicago_10.26.25-013_(cropped).jpg"
+  ],
+  "review": {
+    "status": "checked",
+    "flags": [
+      "no_club_stats",
+      "fewer_than_3_facts",
+      "no_national_spell"
+    ],
+    "evidence": [
+      {
+        "type": "fact",
+        "text": "Justin Reynolds was born on August 4, 2004.",
+        "quote": "Justin Reynolds (born August 4, 2004)",
+        "rejected": true,
+        "reason": "check: only repeats the birth date"
+      },
+      {
+        "type": "fact",
+        "text": "Reynolds helped the U-19 side win the 2021 MLS Next U-19 Championship while with the Fire academy.",
+        "quote": "Reynolds would help the U-19 side win the 2021 MLS Next U-19 Championship."
+      },
+      {
+        "type": "fact",
+        "text": "Reynolds signed a first-team Homegrown deal with the Fire on May 12, 2022.",
+        "quote": "Reynolds was signed to a first-team Homegrown deal on May 12 of the same year.",
+        "rejected": true
+      },
+      {
+        "type": "fact",
+        "text": "Reynolds scored his first first-team goal on September 30, 2025, in a 5–3 victory over Inter Miami.",
+        "quote": "On September 30, 2025, Reynolds would score his first goal for the first team, notching the game-winner over Inter Miami in a 5–3 victory"
+      },
+      {
+        "type": "event",
+        "text": "Reynolds won the MLS Next U-19 Championship with the Fire's U-19 side.",
+        "quote": "Reynolds would help the U-19 side win the 2021 MLS Next U-19 Championship.",
+        "rejected": true,
+        "reason": "check: same quote as a kept fact"
+      },
+      {
+        "type": "event",
+        "text": "Reynolds signed a first-team Homegrown contract with the Fire.",
+        "quote": "Reynolds was signed to a first-team Homegrown deal on May 12 of the same year.",
+        "rejected": true
+      },
+      {
+        "type": "event",
+        "text": "Reynolds was loaned to Lugano in Switzerland for the remainder of their season.",
+        "quote": "he was loaned to the Fire's sister club Lugano in Switzerland on March 12, 2024, for the remainder of Lugano's season."
+      },
+      {
+        "type": "event",
+        "text": "Reynolds made his first team debut, coming on for four minutes against Miami.",
+        "quote": "Reynolds made his first team debut on July 20, coming on for four minutes against Miami.",
+        "rejected": true
+      },
+      {
+        "type": "event",
+        "text": "Reynolds scored his first first-team goal, securing a 5–3 victory over Inter Miami.",
+        "quote": "On September 30, 2025, Reynolds would score his first goal for the first team, notching the game-winner over Inter Miami in a 5–3 victory",
+        "rejected": true,
+        "reason": "check: same quote as a kept fact"
+      }
+    ],
+    "drafted_by": "qwen3.6-35b-a3b on agent07",
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
+  },
+  "team": "Sporting Kansas City",
+  "squad_number": 13
+}

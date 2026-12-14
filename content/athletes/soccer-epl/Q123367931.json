@@ -2,7 +2,7 @@
   "id": "Q123367931",
   "name": "Trey Nyoni",
   "sport": "soccer",
-  "reviewed": false,
+  "reviewed": true,
   "description": "English association football player",
   "birth_date": "2007-06-30",
   "birth_place": "Reading",
@@ -38,10 +38,6 @@
   "awards": [],
   "facts": [
     {
-      "text": "Nyoni became Liverpool's youngest-ever player in European competition at the age of 17 years and 213 days.",
-      "source_url": "https://en.wikipedia.org/wiki/Trey_Nyoni"
-    },
-    {
       "text": "Nyoni signed a long-term contract extension with Liverpool on 4 December 2026, keeping him at the club until 2032.",
       "source_url": "https://en.wikipedia.org/wiki/Trey_Nyoni"
     }
@@ -76,7 +72,7 @@
     "https://commons.wikimedia.org/wiki/File:Trey_Nyoni_04012026_(1).jpg"
   ],
   "review": {
-    "status": "checked",
+    "status": "approved",
     "flags": [
       "no_club_stats",
       "fewer_than_3_facts",
@@ -101,7 +97,9 @@
       {
         "type": "fact",
         "text": "Nyoni became Liverpool's youngest-ever player in European competition at the age of 17 years and 213 days.",
-        "quote": "His appearance as a second-half replacement for Andy Robertson at the age of 17 years and 213 days made him the club's youngest-ever player in European competition"
+        "quote": "His appearance as a second-half replacement for Andy Robertson at the age of 17 years and 213 days made him the club's youngest-ever player in European competition",
+        "rejected": true,
+        "reason": "spot check (task 830): record or ranking with no date in the quote"
       },
       {
         "type": "fact",
@@ -136,7 +134,8 @@
         "quote": "Nyoni secured his first senior goal for Liverpool on 4 November 2026 in a 3–2 Champions League defeat to Fenerbahçe"
       }
     ],
-    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check",
+    "approved_by": "Opus spot check, task 830"
   },
   "team": "Liverpool",
   "squad_number": 42

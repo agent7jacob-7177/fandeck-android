@@ -1,0 +1,154 @@
+{
+  "id": "Q51754954",
+  "name": "João Klauss",
+  "sport": "soccer",
+  "reviewed": true,
+  "description": "Brazilian association football player",
+  "birth_date": "1997-03-01",
+  "birth_place": "Criciúma",
+  "countries": [
+    "Brazil"
+  ],
+  "positions": [
+    "forward"
+  ],
+  "height_cm": 190,
+  "intro": {
+    "text": "João Klauss de Mello, sometimes known as just Klauss, is a Brazilian professional footballer who plays as a striker for Major League Soccer club LA Galaxy.",
+    "source_url": "https://en.wikipedia.org/wiki/Jo%C3%A3o_Klauss",
+    "licence": "CC BY-SA 4.0"
+  },
+  "photo": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a9/Klauss_LASK_2020.jpg/960px-Klauss_LASK_2020.jpg",
+    "page_url": "https://commons.wikimedia.org/wiki/File:Klauss_LASK_2020.jpg",
+    "credit": "Werner100359",
+    "licence": "CC BY-SA 4.0",
+    "licence_url": "https://creativecommons.org/licenses/by-sa/4.0"
+  },
+  "teams": [
+    {
+      "team_id": "Q66642491",
+      "team_name": "St. Louis City SC",
+      "kind": "club",
+      "start": "2023",
+      "end": "2025",
+      "loan": false,
+      "stats": {}
+    },
+    {
+      "team_id": "Q204357",
+      "team_name": "LA Galaxy",
+      "kind": "club",
+      "start": "2026",
+      "loan": false,
+      "stats": {}
+    },
+    {
+      "team_id": "Q22707",
+      "team_name": "TSG 1899 Hoffenheim",
+      "kind": "club",
+      "loan": false,
+      "stats": {}
+    }
+  ],
+  "awards": [],
+  "facts": [
+    {
+      "text": "Klauss scored the first hat trick in St. Louis City SC history on June 14, 2025.",
+      "source_url": "https://en.wikipedia.org/wiki/Jo%C3%A3o_Klauss"
+    },
+    {
+      "text": "Klauss won the Veikkausliiga Player of the Year award in 2018.",
+      "source_url": "https://en.wikipedia.org/wiki/Jo%C3%A3o_Klauss"
+    }
+  ],
+  "events": [
+    {
+      "date": "2023-02-25",
+      "kind": "milestone",
+      "text": "Klauss scored the winning goal in St. Louis's franchise history first win.",
+      "source_url": "https://en.wikipedia.org/wiki/Jo%C3%A3o_Klauss"
+    }
+  ],
+  "links": {
+    "wikipedia": "https://en.wikipedia.org/wiki/Jo%C3%A3o_Klauss"
+  },
+  "sources": [
+    "https://www.wikidata.org/wiki/Q51754954",
+    "https://en.wikipedia.org/wiki/Jo%C3%A3o_Klauss",
+    "https://commons.wikimedia.org/wiki/File:Klauss_LASK_2020.jpg"
+  ],
+  "review": {
+    "status": "approved",
+    "flags": [
+      "no_club_stats",
+      "record_claim",
+      "no_national_spell"
+    ],
+    "evidence": [
+      {
+        "type": "fact",
+        "text": "João Klauss was born on 1 March 1997 in Criciúma, Santa Catarina.",
+        "quote": "João Klauss de Mello (born 1 March 1997), sometimes known as just Klauss, is a Brazilian professional footballer who plays as a striker for Major League Soccer club LA Galaxy.",
+        "rejected": true
+      },
+      {
+        "type": "fact",
+        "text": "Klauss holds an Italian passport through his mother.",
+        "quote": "He holds an Italian passport.",
+        "rejected": true
+      },
+      {
+        "type": "fact",
+        "text": "Klauss was the first designated player for St. Louis City SC.",
+        "quote": "He was the club's first designated player.",
+        "rejected": true,
+        "reason": "spot check (task 830): quote says \"the club\" with no date; the teams list has three clubs"
+      },
+      {
+        "type": "fact",
+        "text": "Klauss scored the first hat trick in St. Louis City SC history on June 14, 2025.",
+        "quote": "On June 14, 2025, Klauss scored the first hat trick in St. Louis City SC history in a home match against the Los Angeles Galaxy."
+      },
+      {
+        "type": "fact",
+        "text": "Klauss won the Veikkausliiga Player of the Year award in 2018.",
+        "quote": "Veikkausliiga Player of the Year: 2018"
+      },
+      {
+        "type": "event",
+        "text": "Klauss signed for his first European club, TSG Hoffenheim.",
+        "quote": "Klauss signed for his first European club in January 2017, when he moved to TSG Hoffenheim in Germany.",
+        "rejected": true
+      },
+      {
+        "type": "event",
+        "text": "Klauss scored in his Veikkausliiga debut for HJK against Ilves.",
+        "quote": "On 8 April, he scored in his debut in the Veikkausliiga against Ilves.",
+        "rejected": true
+      },
+      {
+        "type": "event",
+        "text": "Klauss joined St. Louis City SC after his loan at Sint-Truiden ended.",
+        "quote": "Klauss joined Major League Soccer side St. Louis City SC in July 2022, following his loan at Sint-Truiden.",
+        "rejected": true
+      },
+      {
+        "type": "event",
+        "text": "Klauss scored the winning goal in St. Louis's franchise history first win.",
+        "quote": "On February 25, 2023, the opening match of the MLS season, Klauss scored the winning goal in a 3–2 victory over Austin FC, the first win in St. Louis's franchise history."
+      },
+      {
+        "type": "event",
+        "text": "St. Louis City SC traded Klauss to LA Galaxy for $2.375 million.",
+        "quote": "On January 27, 2026, Saint Louis City SC announced that the club had received $2.375 million for Klauss in a trade with LA Galaxy.",
+        "rejected": true
+      }
+    ],
+    "drafted_by": "qwen3.6-35b-a3b on agenta7",
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check",
+    "approved_by": "Opus spot check, task 830"
+  },
+  "team": "LA Galaxy",
+  "squad_number": 99
+}

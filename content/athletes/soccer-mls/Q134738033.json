@@ -1,0 +1,93 @@
+{
+  "id": "Q134738033",
+  "name": "Gavin Turner",
+  "sport": "soccer",
+  "reviewed": true,
+  "description": "American soccer player",
+  "birth_date": "2007-01-05",
+  "birth_place": "Fairfax",
+  "countries": [
+    "United States"
+  ],
+  "positions": [
+    "midfielder"
+  ],
+  "intro": {
+    "text": "Gavin Turner is an American professional soccer player who currently plays as a midfielder for Major League Soccer club D.C. United.",
+    "source_url": "https://en.wikipedia.org/wiki/Gavin_Turner",
+    "licence": "CC BY-SA 4.0"
+  },
+  "teams": [
+    {
+      "team_id": "Q238593",
+      "team_name": "D.C. United",
+      "kind": "club",
+      "start": "2025",
+      "loan": false,
+      "stats": {}
+    }
+  ],
+  "awards": [],
+  "facts": [
+    {
+      "text": "Turner was the 21st homegrown player signing in D.C. United's history.",
+      "source_url": "https://en.wikipedia.org/wiki/Gavin_Turner"
+    }
+  ],
+  "events": [],
+  "links": {
+    "wikipedia": "https://en.wikipedia.org/wiki/Gavin_Turner"
+  },
+  "sources": [
+    "https://www.wikidata.org/wiki/Q134738033",
+    "https://en.wikipedia.org/wiki/Gavin_Turner"
+  ],
+  "review": {
+    "status": "approved",
+    "flags": [
+      "no_photo",
+      "no_club_stats",
+      "fewer_than_3_facts",
+      "record_claim",
+      "no_national_spell"
+    ],
+    "evidence": [
+      {
+        "type": "fact",
+        "text": "Gavin Turner was born on January 5, 2007.",
+        "quote": "Gavin Turner (born January 5, 2007)",
+        "rejected": true,
+        "reason": "check: only repeats the birth date"
+      },
+      {
+        "type": "fact",
+        "text": "Turner is of Vietnamese American heritage, born to an American father and a Vietnamese mother.",
+        "quote": "Turner is a Vietnamese American, born to an American father and a Vietnamese mother.",
+        "rejected": true,
+        "reason": "spot check (task 830): heritage and parents, not about football"
+      },
+      {
+        "type": "fact",
+        "text": "Turner was the 21st homegrown player signing in D.C. United's history.",
+        "quote": "making the 21st homegrown player signing in club's history."
+      },
+      {
+        "type": "event",
+        "text": "Turner played as a youth at D.C. United Academy at age 10.",
+        "quote": "Turner played as a youth at D.C. United Academy while he was 10 years old.",
+        "rejected": true
+      },
+      {
+        "type": "event",
+        "text": "Turner signed a contract with D.C. United.",
+        "quote": "On February 21, 2025, Turner signed a contract to the professional club",
+        "rejected": true
+      }
+    ],
+    "drafted_by": "qwen3.6-35b-a3b on agenta7",
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check",
+    "approved_by": "Opus spot check, task 830"
+  },
+  "team": "D.C. United",
+  "squad_number": 48
+}

@@ -1,0 +1,107 @@
+{
+  "id": "Q138757997",
+  "name": "Malik Jakupović",
+  "sport": "soccer",
+  "reviewed": false,
+  "description": "American soccer player",
+  "birth_date": "2009-06-24",
+  "birth_place": "Sterling Heights",
+  "countries": [
+    "United States"
+  ],
+  "positions": [
+    "forward"
+  ],
+  "intro": {
+    "text": "Malik Jakupovic is an American professional soccer player who plays as a forward for the Philadelphia Union of Major League Soccer.",
+    "source_url": "https://en.wikipedia.org/wiki/Malik_Jakupovic",
+    "licence": "CC BY-SA 4.0"
+  },
+  "teams": [
+    {
+      "team_id": "Q689874",
+      "team_name": "Philadelphia Union",
+      "kind": "club",
+      "start": "2026",
+      "loan": false,
+      "stats": {}
+    }
+  ],
+  "awards": [],
+  "facts": [
+    {
+      "text": "Jakupović is of Bosnian descent through his parents.",
+      "source_url": "https://en.wikipedia.org/wiki/Malik_Jakupovic"
+    },
+    {
+      "text": "Jakupović is a youth international for the United States.",
+      "source_url": "https://en.wikipedia.org/wiki/Malik_Jakupovic"
+    }
+  ],
+  "events": [
+    {
+      "date": "2026-02",
+      "kind": "other",
+      "text": "Jakupović played for the United States men's national under-17 soccer team during the 2026 CONCACAF U-17 World Cup qualification.",
+      "source_url": "https://en.wikipedia.org/wiki/Malik_Jakupovic"
+    }
+  ],
+  "links": {
+    "wikipedia": "https://en.wikipedia.org/wiki/Malik_Jakupovic",
+    "instagram": "malikjakupovic"
+  },
+  "sources": [
+    "https://www.wikidata.org/wiki/Q138757997",
+    "https://en.wikipedia.org/wiki/Malik_Jakupovic"
+  ],
+  "review": {
+    "status": "checked",
+    "flags": [
+      "no_photo",
+      "no_club_stats",
+      "fewer_than_3_facts",
+      "no_national_spell"
+    ],
+    "evidence": [
+      {
+        "type": "fact",
+        "text": "Malik Jakupović was born on June 24, 2009, in Sterling Heights, Michigan.",
+        "quote": "Jakupovic was born on June 24, 2009. Born in Sterling Heights, Michigan, United States",
+        "rejected": true,
+        "reason": "check: only repeats the birth date"
+      },
+      {
+        "type": "fact",
+        "text": "Jakupović is of Bosnian descent through his parents.",
+        "quote": "he is of Bosnian descent through his parents."
+      },
+      {
+        "type": "fact",
+        "text": "Jakupović plays as a forward.",
+        "quote": "Jakupovic plays as a forward.",
+        "rejected": true,
+        "reason": "check: present-tense club or role claim"
+      },
+      {
+        "type": "fact",
+        "text": "Jakupović is a youth international for the United States.",
+        "quote": "Jakupovic is a United States youth international."
+      },
+      {
+        "type": "event",
+        "text": "Jakupović was promoted to the Philadelphia Union's senior team ahead of the 2026 season.",
+        "quote": "Ahead of the 2026 season, he was promoted to the club's senior team.",
+        "rejected": true
+      },
+      {
+        "type": "event",
+        "text": "Jakupović played for the United States men's national under-17 soccer team during the 2026 CONCACAF U-17 World Cup qualification.",
+        "quote": "During February 2026, he played for the United States men's national under-17 soccer team for 2026 CONCACAF U-17 World Cup qualification."
+      }
+    ],
+    "drafted_by": "qwen3.6-35b-a3b on agent7",
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
+  },
+  "team": "Philadelphia Union",
+  "squad_number": 51
+}

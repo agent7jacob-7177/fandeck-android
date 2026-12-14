@@ -1,0 +1,115 @@
+{
+  "id": "Q140855145",
+  "name": "Mekhi Gray",
+  "sport": "soccer",
+  "reviewed": false,
+  "description": "association football player",
+  "birth_date": "2007-02-19",
+  "birth_place": "Kingston",
+  "countries": [
+    "Jamaica"
+  ],
+  "positions": [
+    "forward"
+  ],
+  "intro": {
+    "text": "Mekhi Anthony Gray is a Jamaican professional footballer who plays as a forward for Bundesliga club Union Berlin.",
+    "source_url": "https://en.wikipedia.org/wiki/Mekhi_Gray",
+    "licence": "CC BY-SA 4.0"
+  },
+  "teams": [],
+  "awards": [],
+  "facts": [
+    {
+      "text": "Gray obtained both German and Jamaican citizenship.",
+      "source_url": "https://en.wikipedia.org/wiki/Mekhi_Gray"
+    },
+    {
+      "text": "Gray joined the youth academy of Berliner FC Dynamo in 2019.",
+      "source_url": "https://en.wikipedia.org/wiki/Mekhi_Gray"
+    }
+  ],
+  "events": [
+    {
+      "date": "2021",
+      "kind": "other",
+      "text": "Gray joined the youth academy of Union Berlin ahead of the 2021–22 season.",
+      "source_url": "https://en.wikipedia.org/wiki/Mekhi_Gray"
+    },
+    {
+      "date": "2026-10-10",
+      "kind": "debut",
+      "text": "Gray made his debut for Union Berlin in a 1–0 home win over SV Elversberg.",
+      "source_url": "https://en.wikipedia.org/wiki/Mekhi_Gray"
+    }
+  ],
+  "links": {
+    "wikipedia": "https://en.wikipedia.org/wiki/Mekhi_Gray"
+  },
+  "sources": [
+    "https://www.wikidata.org/wiki/Q140855145",
+    "https://en.wikipedia.org/wiki/Mekhi_Gray"
+  ],
+  "review": {
+    "status": "checked",
+    "flags": [
+      "no_photo",
+      "no_teams",
+      "fewer_than_3_facts",
+      "club_not_in_teams",
+      "no_national_spell",
+      "position_from_list"
+    ],
+    "evidence": [
+      {
+        "type": "fact",
+        "text": "Mekhi Gray was born on 19 February 2007 in Kingston, Jamaica.",
+        "quote": "Gray was born on 19 February 2007... Born in Kingston, Jamaica",
+        "rejected": true
+      },
+      {
+        "type": "fact",
+        "text": "Gray obtained both German and Jamaican citizenship.",
+        "quote": "he obtained German citizenship and Jamaican citizenship."
+      },
+      {
+        "type": "fact",
+        "text": "Gray joined the youth academy of Berliner FC Dynamo in 2019.",
+        "quote": "he joined the youth academy of Berliner FC Dynamo in 2019."
+      },
+      {
+        "type": "fact",
+        "text": "Gray is a right-footed forward known for his strength.",
+        "quote": "Right-footed, he is known for his strength.",
+        "rejected": true
+      },
+      {
+        "type": "event",
+        "text": "Gray joined the youth academy of Berliner FC Dynamo.",
+        "quote": "he joined the youth academy of Berliner FC Dynamo in 2019.",
+        "rejected": true,
+        "reason": "check: same quote as a kept fact"
+      },
+      {
+        "type": "event",
+        "text": "Gray joined the youth academy of Union Berlin ahead of the 2021–22 season.",
+        "quote": "Ahead of the 2021–22 season, he joined the youth academy of Bundesliga side Union Berlin"
+      },
+      {
+        "type": "event",
+        "text": "Gray was promoted to the senior team of Union Berlin.",
+        "quote": "was promoted to the club's senior team in 2026.",
+        "rejected": true
+      },
+      {
+        "type": "event",
+        "text": "Gray made his debut for Union Berlin in a 1–0 home win over SV Elversberg.",
+        "quote": "On 10 October 2026, he debuted for them during a 1–0 home win over SV Elversberg in the league."
+      }
+    ],
+    "drafted_by": "qwen3.6-35b-a3b on agent7",
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
+  },
+  "team": "Union Berlin",
+  "squad_number": 32
+}

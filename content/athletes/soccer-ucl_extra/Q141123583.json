@@ -1,0 +1,169 @@
+{
+  "id": "Q141123583",
+  "name": "Amin Cosic",
+  "sport": "soccer",
+  "reviewed": false,
+  "description": "Icelandic association football player",
+  "birth_date": "2005-10-27",
+  "countries": [
+    "Iceland"
+  ],
+  "positions": [
+    "forward"
+  ],
+  "height_cm": 185,
+  "intro": {
+    "text": "Amin Cosic is an Icelandic professional footballer who plays as a left winger for Norwegian Eliteserien club Viking.",
+    "source_url": "https://en.wikipedia.org/wiki/Amin_Cosic",
+    "licence": "CC BY-SA 4.0"
+  },
+  "teams": [
+    {
+      "team_id": "Q139504898",
+      "team_name": "HK Kópavogur",
+      "kind": "club",
+      "start": "2022",
+      "end": "2024",
+      "loan": false,
+      "stats": {
+        "appearances": 1,
+        "goals": 0
+      }
+    },
+    {
+      "team_id": "Q56833019",
+      "team_name": "Njarðvík FC",
+      "kind": "club",
+      "start": "2024",
+      "end": "2025",
+      "loan": false,
+      "stats": {
+        "appearances": 28,
+        "goals": 6
+      }
+    },
+    {
+      "team_id": "Q221702",
+      "team_name": "KR Reykjavík",
+      "kind": "club",
+      "start": "2025",
+      "end": "2026",
+      "loan": false,
+      "stats": {
+        "appearances": 21,
+        "goals": 5
+      }
+    },
+    {
+      "team_id": "Q2533263",
+      "team_name": "Iceland national under-21 football team",
+      "kind": "youth",
+      "start": "2025",
+      "end": "2025",
+      "loan": false,
+      "stats": {
+        "appearances": 1,
+        "goals": 0
+      }
+    },
+    {
+      "team_id": "Q211177",
+      "team_name": "Viking FK",
+      "kind": "club",
+      "start": "2026",
+      "loan": false,
+      "stats": {}
+    }
+  ],
+  "awards": [],
+  "facts": [
+    {
+      "text": "Cosic made his senior debut while playing for HK in 2022.",
+      "source_url": "https://en.wikipedia.org/wiki/Amin_Cosic"
+    },
+    {
+      "text": "Cosic signed a four-and-a-half-year contract with Viking in July 2026.",
+      "source_url": "https://en.wikipedia.org/wiki/Amin_Cosic"
+    }
+  ],
+  "events": [
+    {
+      "date": "2026-07-26",
+      "kind": "debut",
+      "text": "Cosic made his Eliteserien debut in a match against Aalesund.",
+      "source_url": "https://en.wikipedia.org/wiki/Amin_Cosic"
+    }
+  ],
+  "links": {
+    "wikipedia": "https://en.wikipedia.org/wiki/Amin_Cosic",
+    "instagram": "_cosic7_"
+  },
+  "sources": [
+    "https://www.wikidata.org/wiki/Q141123583",
+    "https://en.wikipedia.org/wiki/Amin_Cosic"
+  ],
+  "review": {
+    "status": "checked",
+    "flags": [
+      "no_photo",
+      "fewer_than_3_facts",
+      "no_national_spell"
+    ],
+    "evidence": [
+      {
+        "type": "fact",
+        "text": "Amin Cosic was born on 27 October 2005.",
+        "quote": "Amin Cosic (born 27 October 2005)",
+        "rejected": true,
+        "reason": "check: only repeats the birth date"
+      },
+      {
+        "type": "fact",
+        "text": "Cosic made his senior debut while playing for HK in 2022.",
+        "quote": "He played youth football for HK, where he made his senior debut in 2022."
+      },
+      {
+        "type": "fact",
+        "text": "Cosic signed a four-and-a-half-year contract with Viking in July 2026.",
+        "quote": "On 6 July 2026, Cosic signed a four-and-a-half-year contract with Norwegian Eliteserien club Viking."
+      },
+      {
+        "type": "event",
+        "text": "Cosic made his senior debut with HK.",
+        "quote": "He played youth football for HK, where he made his senior debut in 2022.",
+        "rejected": true,
+        "reason": "check: same quote as a kept fact"
+      },
+      {
+        "type": "event",
+        "text": "Cosic joined the club Njarðvík.",
+        "quote": "He joined Njarðvík in 2024",
+        "rejected": true,
+        "reason": "check: transfer that repeats a team spell"
+      },
+      {
+        "type": "event",
+        "text": "Cosic moved to the club KR.",
+        "quote": "before moving to KR in 2025.",
+        "rejected": true,
+        "reason": "check: transfer that repeats a team spell"
+      },
+      {
+        "type": "event",
+        "text": "Cosic signed with Viking.",
+        "quote": "On 6 July 2026, Cosic signed a four-and-a-half-year contract with Norwegian Eliteserien club Viking.",
+        "rejected": true,
+        "reason": "check: same quote as a kept fact"
+      },
+      {
+        "type": "event",
+        "text": "Cosic made his Eliteserien debut in a match against Aalesund.",
+        "quote": "He made his Eliteserien debut on 26 July 2026 in a 1–1 draw against Aalesund."
+      }
+    ],
+    "drafted_by": "qwen3.6-35b-a3b on agent007",
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
+  },
+  "team": "Viking",
+  "squad_number": 19
+}

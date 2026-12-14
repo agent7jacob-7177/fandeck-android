@@ -1,0 +1,130 @@
+{
+  "id": "Q99543656",
+  "name": "Mykola Kukharevych",
+  "sport": "soccer",
+  "reviewed": true,
+  "description": "Ukrainian footballer",
+  "birth_date": "2001-07-01",
+  "birth_place": "Udritsk",
+  "countries": [
+    "Ukraine"
+  ],
+  "positions": [
+    "forward"
+  ],
+  "height_cm": 193,
+  "intro": {
+    "text": "Mykola Ihorovych Kukharevych is a Ukrainian professional footballer who plays as a forward for Slovak First League club Slovan Bratislava.",
+    "source_url": "https://en.wikipedia.org/wiki/Mykola_Kukharevych",
+    "licence": "CC BY-SA 4.0"
+  },
+  "photo": {
+    "url": "https://upload.wikimedia.org/wikipedia/commons/6/6b/Mykola_Kukharevych_2021.jpg",
+    "page_url": "https://commons.wikimedia.org/wiki/File:Mykola_Kukharevych_2021.jpg",
+    "credit": "Yuliia Perekopaiko",
+    "licence": "CC BY-SA 4.0",
+    "licence_url": "https://creativecommons.org/licenses/by-sa/4.0"
+  },
+  "teams": [],
+  "awards": [],
+  "facts": [
+    {
+      "text": "He is a product of the Volyn Lutsk sportive school system.",
+      "source_url": "https://en.wikipedia.org/wiki/Mykola_Kukharevych"
+    }
+  ],
+  "events": [
+    {
+      "date": "2023-07",
+      "kind": "other",
+      "text": "Kukharevych joined Swansea City on a permanent signing.",
+      "source_url": "https://en.wikipedia.org/wiki/Mykola_Kukharevych"
+    },
+    {
+      "date": "2024-08-18",
+      "kind": "milestone",
+      "text": "Kukharevych scored his first goal of his second loan spell at Hibs, against Celtic in the Scottish League Cup.",
+      "source_url": "https://en.wikipedia.org/wiki/Mykola_Kukharevych"
+    }
+  ],
+  "links": {
+    "wikipedia": "https://en.wikipedia.org/wiki/Mykola_Kukharevych",
+    "instagram": "kolia_kuharevich"
+  },
+  "sources": [
+    "https://www.wikidata.org/wiki/Q99543656",
+    "https://en.wikipedia.org/wiki/Mykola_Kukharevych",
+    "https://commons.wikimedia.org/wiki/File:Mykola_Kukharevych_2021.jpg"
+  ],
+  "review": {
+    "status": "approved",
+    "flags": [
+      "no_teams",
+      "fewer_than_3_facts",
+      "club_not_in_teams",
+      "no_national_spell"
+    ],
+    "evidence": [
+      {
+        "type": "fact",
+        "text": "Mykola Kukharevych was born on 1 July 2001.",
+        "quote": "born 1 July 2001",
+        "rejected": true,
+        "reason": "check: only repeats the birth date"
+      },
+      {
+        "type": "fact",
+        "text": "He plays as a forward.",
+        "quote": "plays as a forward",
+        "rejected": true,
+        "reason": "check: present-tense club or role claim"
+      },
+      {
+        "type": "fact",
+        "text": "He is a product of the Volyn Lutsk sportive school system.",
+        "quote": "product of the Volyn Lutsk sportive school system"
+      },
+      {
+        "type": "fact",
+        "text": "He won the Fortuna Liga title with Slovan Bratislava in the 2025–26 season.",
+        "quote": "Fortuna Liga: 2025–26",
+        "rejected": true
+      },
+      {
+        "type": "event",
+        "text": "Kukharevych made his Ukrainian Premier League debut for Rukh Lviv in a match against FC Vorskla Poltava.",
+        "quote": "made his debut in the Ukrainian Premier League for Rukh on 23 August 2020",
+        "rejected": true
+      },
+      {
+        "type": "event",
+        "text": "Kukharevych transferred to Troyes AC from Rukh Lviv.",
+        "quote": "deal on Kuharevich transfer to Troyes AC on 1 July 2021",
+        "rejected": true
+      },
+      {
+        "type": "event",
+        "text": "Kukharevych joined Hibernian on loan from Troyes AC.",
+        "quote": "In September 2022, Kukharevych joined Scottish Premiership side Hibernian on loan",
+        "rejected": true
+      },
+      {
+        "type": "event",
+        "text": "Kukharevych joined Swansea City on a permanent signing.",
+        "quote": "In July 2023, Kukharevych joined EFL Championship club Swansea City on a permanent signing"
+      },
+      {
+        "type": "event",
+        "text": "Kukharevych scored his first goal of his second loan spell at Hibs, against Celtic in the Scottish League Cup.",
+        "quote": "He scored his first goal in his second loan period for Hibs against Celtic at Celtic Park in the Scottish League Cup on Sunday 18th August 2024",
+        "fixed_from": "Kukharevych scored his first goal during his second loan spell at Hibernian against Celtic.",
+        "fix_reason": "spot check (task 830): quote says 'Hibs', not 'Hibernian'"
+      }
+    ],
+    "drafted_by": "qwen3.6-35b-a3b on agent007",
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check",
+    "approved_by": "Opus spot check, task 830"
+  },
+  "team": "Slovan Bratislava",
+  "squad_number": 9
+}

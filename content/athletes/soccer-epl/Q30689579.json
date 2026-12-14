@@ -2,7 +2,7 @@
   "id": "Q30689579",
   "name": "Daniel James",
   "sport": "soccer",
-  "reviewed": false,
+  "reviewed": true,
   "description": "Welsh association football player",
   "birth_date": "1997-11-10",
   "birth_place": "Kingston upon Hull",
@@ -10,7 +10,7 @@
     "Wales"
   ],
   "positions": [
-    "wing half"
+    "midfielder"
   ],
   "height_cm": 171,
   "intro": {
@@ -95,11 +95,11 @@
   "awards": [],
   "facts": [
     {
-      "text": "James signed for Manchester United in June 2019 for a reported fee of £15 million.",
+      "text": "In June 2019, James underwent a medical with Manchester United ahead of a transfer for a reported fee of £15 million.",
       "source_url": "https://en.wikipedia.org/wiki/Daniel_James_(footballer)"
     },
     {
-      "text": "James scored a goal that equaled the Premier League record for most goals in a single match during a 9–0 win against Southampton.",
+      "text": "On 2 February 2021, James scored United's Premier League record-equalling goal in a 9–0 home win against Southampton.",
       "source_url": "https://en.wikipedia.org/wiki/Daniel_James_(footballer)"
     }
   ],
@@ -134,7 +134,7 @@
     "https://commons.wikimedia.org/wiki/File:Daniel_James_Wolves_vs_Man_U_2020-01-04_(cropped).jpg"
   ],
   "review": {
-    "status": "checked",
+    "status": "approved",
     "flags": [
       "fewer_than_3_facts",
       "record_claim",
@@ -156,13 +156,17 @@
       },
       {
         "type": "fact",
-        "text": "James signed for Manchester United in June 2019 for a reported fee of £15 million.",
-        "quote": "On 6 June 2019, James underwent a medical with Premier League club Manchester United ahead of a transfer for a reported fee of £15 million"
+        "text": "In June 2019, James underwent a medical with Manchester United ahead of a transfer for a reported fee of £15 million.",
+        "quote": "On 6 June 2019, James underwent a medical with Premier League club Manchester United ahead of a transfer for a reported fee of £15 million",
+        "fixed_from": "James signed for Manchester United in June 2019 for a reported fee of £15 million.",
+        "fix_reason": "spot check (task 830): quote describes a medical ahead of the transfer"
       },
       {
         "type": "fact",
-        "text": "James scored a goal that equaled the Premier League record for most goals in a single match during a 9–0 win against Southampton.",
-        "quote": "On 2 February 2021, he scored United's Premier League record-equalling goal in the 9–0 home win against Southampton."
+        "text": "On 2 February 2021, James scored United's Premier League record-equalling goal in a 9–0 home win against Southampton.",
+        "quote": "On 2 February 2021, he scored United's Premier League record-equalling goal in the 9–0 home win against Southampton.",
+        "fixed_from": "James scored a goal that equaled the Premier League record for most goals in a single match during a 9–0 win against Southampton.",
+        "fix_reason": "spot check (task 830): quote does not say which record"
       },
       {
         "type": "fact",
@@ -200,7 +204,8 @@
         "quote": "On 3 May 2025, James won the Championship title with Leeds and was promoted back to the Premier League with a 2–1 win against Plymouth Argyle at Home Park."
       }
     ],
-    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check",
+    "approved_by": "Opus spot check, task 830"
   },
   "team": "Leeds United",
   "squad_number": 7

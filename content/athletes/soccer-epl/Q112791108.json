@@ -2,7 +2,7 @@
   "id": "Q112791108",
   "name": "Luke Chambers",
   "sport": "soccer",
-  "reviewed": false,
+  "reviewed": true,
   "description": "English association football player",
   "birth_date": "2004-06-24",
   "birth_place": "Preston",
@@ -33,7 +33,7 @@
       "source_url": "https://en.wikipedia.org/wiki/Luke_Chambers_(footballer,_born_2004)"
     },
     {
-      "text": "He signed his first professional contract with Liverpool in July 2022.",
+      "text": "He signed a professional contract with Liverpool in July 2022.",
       "source_url": "https://en.wikipedia.org/wiki/Luke_Chambers_(footballer,_born_2004)"
     },
     {
@@ -64,7 +64,7 @@
     "https://commons.wikimedia.org/wiki/File:Luke_Chambers_07032026_(1).jpg"
   ],
   "review": {
-    "status": "checked",
+    "status": "approved",
     "flags": [
       "no_teams",
       "club_not_in_teams",
@@ -86,8 +86,10 @@
       },
       {
         "type": "fact",
-        "text": "He signed his first professional contract with Liverpool in July 2022.",
-        "quote": "In July 2022, he signed a professional contract with Liverpool."
+        "text": "He signed a professional contract with Liverpool in July 2022.",
+        "quote": "In July 2022, he signed a professional contract with Liverpool.",
+        "fixed_from": "He signed his first professional contract with Liverpool in July 2022.",
+        "fix_reason": "spot check (task 830): quote does not say 'first'"
       },
       {
         "type": "fact",
@@ -117,7 +119,8 @@
         "quote": "Chambers made his UEFA Champions League debut for Liverpool on 14 October 2026, coming on as a late substitute in a 6–3 away win against LASK."
       }
     ],
-    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check",
+    "approved_by": "Opus spot check, task 830"
   },
   "team": "Liverpool",
   "squad_number": 44

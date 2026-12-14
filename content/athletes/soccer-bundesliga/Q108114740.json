@@ -1,0 +1,127 @@
+{
+  "id": "Q108114740",
+  "name": "Philipp Treu",
+  "sport": "soccer",
+  "reviewed": true,
+  "description": "German footballer",
+  "birth_date": "2000-12-03",
+  "birth_place": "Heidelberg",
+  "countries": [
+    "Germany"
+  ],
+  "positions": [
+    "defender"
+  ],
+  "height_cm": 172,
+  "intro": {
+    "text": "Philipp Treu is a German professional footballer who plays as a right-back for Bundesliga club SC Freiburg, and the Germany national team.",
+    "source_url": "https://en.wikipedia.org/wiki/Philipp_Treu",
+    "licence": "CC BY-SA 4.0"
+  },
+  "photo": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/fc/2025-04-23_-_FC_St_Pauli_-_Philipp_Treu.jpg/960px-2025-04-23_-_FC_St_Pauli_-_Philipp_Treu.jpg",
+    "page_url": "https://commons.wikimedia.org/wiki/File:2025-04-23_-_FC_St_Pauli_-_Philipp_Treu.jpg",
+    "credit": "Lanthan2003",
+    "licence": "CC BY-SA 4.0",
+    "licence_url": "https://creativecommons.org/licenses/by-sa/4.0"
+  },
+  "teams": [],
+  "awards": [],
+  "facts": [
+    {
+      "text": "Treu joined the SV Sandhausen youth academy at the age of 11.",
+      "source_url": "https://en.wikipedia.org/wiki/Philipp_Treu"
+    },
+    {
+      "text": "Treu was a UEFA Europa League runner-up in 2025–26.",
+      "source_url": "https://en.wikipedia.org/wiki/Philipp_Treu"
+    }
+  ],
+  "events": [
+    {
+      "date": "2023-05",
+      "kind": "other",
+      "text": "It was announced that Treu would join FC St. Pauli.",
+      "source_url": "https://en.wikipedia.org/wiki/Philipp_Treu"
+    },
+    {
+      "date": "2025-06-30",
+      "kind": "other",
+      "text": "Treu returned to SC Freiburg.",
+      "source_url": "https://en.wikipedia.org/wiki/Philipp_Treu"
+    },
+    {
+      "date": "2026-09-24",
+      "kind": "debut",
+      "text": "Treu made his debut for the Germany national team against the Netherlands.",
+      "source_url": "https://en.wikipedia.org/wiki/Philipp_Treu"
+    }
+  ],
+  "links": {
+    "wikipedia": "https://en.wikipedia.org/wiki/Philipp_Treu"
+  },
+  "sources": [
+    "https://www.wikidata.org/wiki/Q108114740",
+    "https://en.wikipedia.org/wiki/Philipp_Treu",
+    "https://commons.wikimedia.org/wiki/File:2025-04-23_-_FC_St_Pauli_-_Philipp_Treu.jpg"
+  ],
+  "review": {
+    "status": "approved",
+    "flags": [
+      "no_teams",
+      "fewer_than_3_facts",
+      "club_not_in_teams",
+      "no_national_spell",
+      "position_from_list"
+    ],
+    "evidence": [
+      {
+        "type": "fact",
+        "text": "Philipp Treu was born on 3 December 2000.",
+        "quote": "Philipp Treu (born 3 December 2000)",
+        "rejected": true,
+        "reason": "check: only repeats the birth date"
+      },
+      {
+        "type": "fact",
+        "text": "Treu joined the SV Sandhausen youth academy at the age of 11.",
+        "quote": "He joined the SV Sandhausen youth at the age of 11"
+      },
+      {
+        "type": "fact",
+        "text": "Treu won the 2.Bundesliga title with FC St. Pauli in the 2023–24 season.",
+        "quote": "2.Bundesliga : 2023–24",
+        "rejected": true
+      },
+      {
+        "type": "fact",
+        "text": "Treu was a UEFA Europa League runner-up in 2025–26.",
+        "quote": "UEFA Europa League runner-up: 2025–26",
+        "fixed_from": "Treu was a runner-up in the UEFA Europa League with SC Freiburg in the 2025–26 season.",
+        "fix_reason": "spot check (task 830): quote does not name Freiburg"
+      },
+      {
+        "type": "event",
+        "text": "It was announced that Treu would join FC St. Pauli.",
+        "quote": "In May 2023 it was announced Treu would join Bundesliga side FC St. Pauli.",
+        "fixed_from": "It was announced that Treu would join FC St. Pauli.",
+        "fix_reason": "spot check (task 830): quote gives May 2023"
+      },
+      {
+        "type": "event",
+        "text": "Treu returned to SC Freiburg.",
+        "quote": "On 30 June 2025, Treu returned to SC Freiburg."
+      },
+      {
+        "type": "event",
+        "text": "Treu made his debut for the Germany national team against the Netherlands.",
+        "quote": "He made his debut on 24 September 2026 against the Netherlands."
+      }
+    ],
+    "drafted_by": "qwen3.6-35b-a3b on agent7",
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check",
+    "approved_by": "Opus spot check, task 830"
+  },
+  "team": "SC Freiburg",
+  "squad_number": 29
+}

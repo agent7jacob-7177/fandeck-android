@@ -1,0 +1,109 @@
+{
+  "id": "Q123409527",
+  "name": "Bambasé Conté",
+  "sport": "soccer",
+  "reviewed": true,
+  "description": "German-Guinean footballer",
+  "birth_date": "2003-07-07",
+  "birth_place": "Saarbrücken",
+  "countries": [
+    "Germany"
+  ],
+  "positions": [
+    "midfielder"
+  ],
+  "height_cm": 178,
+  "intro": {
+    "text": "Bambasé Conté is a German professional footballer who plays as an attacking midfielder or a winger for Bundesliga club TSG Hoffenheim and the Germany national team.",
+    "source_url": "https://en.wikipedia.org/wiki/Bambas%C3%A9_Cont%C3%A9",
+    "licence": "CC BY-SA 4.0"
+  },
+  "teams": [],
+  "awards": [],
+  "facts": [
+    {
+      "text": "He is a product of the youth academies of 1. FC Saarbrücken, 1. FC Kaiserslautern and TSG Hoffenheim.",
+      "source_url": "https://en.wikipedia.org/wiki/Bambas%C3%A9_Cont%C3%A9"
+    }
+  ],
+  "events": [
+    {
+      "date": "2025-06-18",
+      "kind": "other",
+      "text": "Conté joined SV Elversberg in the 2. Bundesliga on loan.",
+      "source_url": "https://en.wikipedia.org/wiki/Bambas%C3%A9_Cont%C3%A9"
+    },
+    {
+      "date": "2026-09",
+      "kind": "other",
+      "text": "Conté was called up to the Germany national team for the 2026–27 UEFA Nations League matches.",
+      "source_url": "https://en.wikipedia.org/wiki/Bambas%C3%A9_Cont%C3%A9"
+    }
+  ],
+  "links": {
+    "wikipedia": "https://en.wikipedia.org/wiki/Bambas%C3%A9_Cont%C3%A9"
+  },
+  "sources": [
+    "https://www.wikidata.org/wiki/Q123409527",
+    "https://en.wikipedia.org/wiki/Bambas%C3%A9_Cont%C3%A9"
+  ],
+  "review": {
+    "status": "approved",
+    "flags": [
+      "no_photo",
+      "no_teams",
+      "fewer_than_3_facts",
+      "club_not_in_teams",
+      "no_national_spell",
+      "position_from_list"
+    ],
+    "evidence": [
+      {
+        "type": "fact",
+        "text": "Bambasé Conté was born on 7 July 2003.",
+        "quote": "Bambasé Conté (born 7 July 2003)",
+        "rejected": true,
+        "reason": "check: only repeats the birth date"
+      },
+      {
+        "type": "fact",
+        "text": "He is a product of the youth academies of 1. FC Saarbrücken, 1. FC Kaiserslautern and TSG Hoffenheim.",
+        "quote": "Conté is a product of the youth academies of 1. FC Saarbrücken, 1. FC Kaiserslautern and TSG Hoffenheim."
+      },
+      {
+        "type": "fact",
+        "text": "Conté is of Guinean and German descent.",
+        "quote": "Conté is of Guinean and German descent.",
+        "rejected": true,
+        "reason": "spot check (task 830): heritage is private life"
+      },
+      {
+        "type": "event",
+        "text": "Conté made his first appearance on the bench in the Bundesliga.",
+        "quote": "made his first appearance on the bench in the Bundesliga that same year.",
+        "rejected": true
+      },
+      {
+        "type": "event",
+        "text": "Conté moved on loan to Karlsruher SC in the 2. Bundesliga.",
+        "quote": "On 3 July 2024, Conté moved on loan to Karlsruher SC in the 2. Bundesliga.",
+        "rejected": true
+      },
+      {
+        "type": "event",
+        "text": "Conté joined SV Elversberg in the 2. Bundesliga on loan.",
+        "quote": "On 18 June 2025, he joined SV Elversberg in the 2. Bundesliga on loan."
+      },
+      {
+        "type": "event",
+        "text": "Conté was called up to the Germany national team for the 2026–27 UEFA Nations League matches.",
+        "quote": "In September 2026, Conté was one of players who were called up with the Germany national team by head coach Jürgen Klopp for the 2026–27 UEFA Nations League matches"
+      }
+    ],
+    "drafted_by": "qwen3.6-35b-a3b on agent07",
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check",
+    "approved_by": "Opus spot check, task 830"
+  },
+  "team": "TSG Hoffenheim",
+  "squad_number": 20
+}

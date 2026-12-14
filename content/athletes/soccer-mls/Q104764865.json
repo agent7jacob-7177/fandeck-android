@@ -1,0 +1,129 @@
+{
+  "id": "Q104764865",
+  "name": "Lautaro Giaccone",
+  "sport": "soccer",
+  "reviewed": false,
+  "description": "Argentine association football player",
+  "birth_date": "2001-02-01",
+  "birth_place": "San Francisco",
+  "countries": [
+    "Argentina"
+  ],
+  "positions": [
+    "midfielder"
+  ],
+  "height_cm": 172,
+  "intro": {
+    "text": "Lautaro Darío Giaccone is an Argentine professional footballer who plays as an attacking midfielder for Columbus Crew on loan from Argentinos Juniors.",
+    "source_url": "https://en.wikipedia.org/wiki/Lautaro_Giaccone",
+    "licence": "CC BY-SA 4.0"
+  },
+  "teams": [
+    {
+      "team_id": "Q457163",
+      "team_name": "Columbus Crew",
+      "kind": "club",
+      "start": "2026",
+      "loan": false,
+      "stats": {}
+    }
+  ],
+  "awards": [],
+  "facts": [
+    {
+      "text": "Giaccone signed his first professional contract in August 2020.",
+      "source_url": "https://en.wikipedia.org/wiki/Lautaro_Giaccone"
+    },
+    {
+      "text": "Giaccone joined Argentinos Juniors in July 2025 for a fee of $1 million.",
+      "source_url": "https://en.wikipedia.org/wiki/Lautaro_Giaccone"
+    }
+  ],
+  "events": [
+    {
+      "date": "2017-01",
+      "kind": "other",
+      "text": "Giaccone joined the academy of Rosario Central.",
+      "source_url": "https://en.wikipedia.org/wiki/Lautaro_Giaccone"
+    },
+    {
+      "date": "2022-03-10",
+      "kind": "other",
+      "text": "Giaccone joined Ferro Carril Oeste on loan.",
+      "source_url": "https://en.wikipedia.org/wiki/Lautaro_Giaccone"
+    },
+    {
+      "date": "2025-07",
+      "kind": "other",
+      "text": "Giaccone signed a contract with Argentinos Juniors until the end of 2029.",
+      "source_url": "https://en.wikipedia.org/wiki/Lautaro_Giaccone"
+    }
+  ],
+  "links": {
+    "wikipedia": "https://en.wikipedia.org/wiki/Lautaro_Giaccone"
+  },
+  "sources": [
+    "https://www.wikidata.org/wiki/Q104764865",
+    "https://en.wikipedia.org/wiki/Lautaro_Giaccone"
+  ],
+  "review": {
+    "status": "checked",
+    "flags": [
+      "no_photo",
+      "no_club_stats",
+      "fewer_than_3_facts",
+      "no_national_spell"
+    ],
+    "evidence": [
+      {
+        "type": "fact",
+        "text": "Lautaro Giaccone was born on 1 February 2001.",
+        "quote": "Lautaro Darío Giaccone (born 1 February 2001)",
+        "rejected": true,
+        "reason": "check: only repeats the birth date"
+      },
+      {
+        "type": "fact",
+        "text": "Giaccone plays as an attacking midfielder.",
+        "quote": "plays as an attacking midfielder",
+        "rejected": true,
+        "reason": "check: present-tense club or role claim"
+      },
+      {
+        "type": "fact",
+        "text": "Giaccone signed his first professional contract in August 2020.",
+        "quote": "In August 2020, the attacking midfielder signed his first professional contract."
+      },
+      {
+        "type": "fact",
+        "text": "Giaccone joined Argentinos Juniors in July 2025 for a fee of $1 million.",
+        "quote": "In July 2025, Giaccone joined Argentinos Juniors for $1 million"
+      },
+      {
+        "type": "event",
+        "text": "Giaccone joined the academy of Rosario Central.",
+        "quote": "In January 2017, Giaccone joined the academy of Rosario Central"
+      },
+      {
+        "type": "event",
+        "text": "Giaccone made his senior debut in the Copa de la Liga Profesional against Lanús.",
+        "quote": "Giaccone's senior debut arrived on 9 January in the same competition against Lanús.",
+        "rejected": true
+      },
+      {
+        "type": "event",
+        "text": "Giaccone joined Ferro Carril Oeste on loan.",
+        "quote": "On 10 March 2022, Giaccone joined Primera Nacional club Ferro Carril Oeste on loan"
+      },
+      {
+        "type": "event",
+        "text": "Giaccone signed a contract with Argentinos Juniors until the end of 2029.",
+        "quote": "In July 2025, Giaccone joined Argentinos Juniors for $1 million, signing a contract until the end of 2029."
+      }
+    ],
+    "drafted_by": "qwen3.6-35b-a3b on agenta7",
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
+  },
+  "team": "Columbus Crew",
+  "squad_number": 26
+}

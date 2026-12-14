@@ -1,0 +1,122 @@
+{
+  "id": "Q104834242",
+  "name": "Nicolás Fernández Mercau",
+  "sport": "soccer",
+  "reviewed": false,
+  "description": "Argentine footballer",
+  "birth_date": "2000-01-11",
+  "birth_place": "Buenos Aires",
+  "countries": [
+    "Argentina"
+  ],
+  "positions": [
+    "midfielder"
+  ],
+  "height_cm": 172,
+  "intro": {
+    "text": "Nicolás Ezequiel Fernández Mercau is an Argentine professional footballer who plays as a forward, attacking midfielder or right winger for Major League Soccer side New York City FC.",
+    "source_url": "https://en.wikipedia.org/wiki/Nicol%C3%A1s_Fern%C3%A1ndez_(footballer%2C_born_2000)",
+    "licence": "CC BY-SA 4.0"
+  },
+  "photo": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4b/Nicolas_Fernandez_Mercau_NYCFC_v_LAFC_17_October_2026-171_%28cropped%29.jpg/960px-Nicolas_Fernandez_Mercau_NYCFC_v_LAFC_17_October_2026-171_%28cropped%29.jpg",
+    "page_url": "https://commons.wikimedia.org/wiki/File:Nicolas_Fernandez_Mercau_NYCFC_v_LAFC_17_October_2026-171_(cropped).jpg",
+    "credit": "Bryan Berlin",
+    "licence": "CC BY-SA 4.0",
+    "licence_url": "https://creativecommons.org/licenses/by-sa/4.0"
+  },
+  "teams": [
+    {
+      "team_id": "Q13361030",
+      "team_name": "New York City FC",
+      "kind": "club",
+      "start": "2025",
+      "loan": false,
+      "stats": {}
+    }
+  ],
+  "awards": [],
+  "facts": [
+    {
+      "text": "Fernández moved abroad to sign with La Liga side Elche CF on 1 September 2022.",
+      "source_url": "https://en.wikipedia.org/wiki/Nicol%C3%A1s_Fern%C3%A1ndez_(footballer,_born_2000)"
+    },
+    {
+      "text": "He signed with Major League Soccer side New York City FC on 11 July 2025.",
+      "source_url": "https://en.wikipedia.org/wiki/Nicol%C3%A1s_Fern%C3%A1ndez_(footballer,_born_2000)"
+    }
+  ],
+  "events": [],
+  "links": {
+    "wikipedia": "https://en.wikipedia.org/wiki/Nicol%C3%A1s_Fern%C3%A1ndez_(footballer,_born_2000)"
+  },
+  "sources": [
+    "https://www.wikidata.org/wiki/Q104834242",
+    "https://en.wikipedia.org/wiki/Nicol%C3%A1s_Fern%C3%A1ndez_(footballer,_born_2000)",
+    "https://commons.wikimedia.org/wiki/File:Nicolas_Fernandez_Mercau_NYCFC_v_LAFC_17_October_2026-171_(cropped).jpg"
+  ],
+  "review": {
+    "status": "checked",
+    "flags": [
+      "no_club_stats",
+      "fewer_than_3_facts",
+      "position_differs_from_list",
+      "no_national_spell"
+    ],
+    "evidence": [
+      {
+        "type": "fact",
+        "text": "Nicolás Fernández Mercau was born on 11 January 2000.",
+        "quote": "Nicolás Ezequiel Fernández Mercau (born 11 January 2000)",
+        "rejected": true,
+        "reason": "check: only repeats the birth date"
+      },
+      {
+        "type": "fact",
+        "text": "He progressed through all of the youth levels at San Lorenzo before signing his first professional contract.",
+        "quote": "Fernández progressed through all of the youth levels at San Lorenzo. He signed his first professional contract on 5 September 2018",
+        "rejected": true
+      },
+      {
+        "type": "fact",
+        "text": "Fernández moved abroad to sign with La Liga side Elche CF on 1 September 2022.",
+        "quote": "On 1 September 2022, Fernández moved abroad and signed a five-year contract with La Liga side Elche CF."
+      },
+      {
+        "type": "fact",
+        "text": "He signed with Major League Soccer side New York City FC on 11 July 2025.",
+        "quote": "On 11 July 2025, Fernández signed with Major League Soccer side New York City FC for an undisclosed fee."
+      },
+      {
+        "type": "event",
+        "text": "Fernández signed his first professional contract with San Lorenzo.",
+        "quote": "He signed his first professional contract on 5 September 2018",
+        "rejected": true
+      },
+      {
+        "type": "event",
+        "text": "Fernández made his senior debut for San Lorenzo, coming on as a substitute in a victory away to Aldosivi.",
+        "quote": "Fernández's senior debut soon arrived though, with Mariano Soso selecting to come on for Juan Ramírez in a victory away to Aldosivi on 14 November.",
+        "rejected": true
+      },
+      {
+        "type": "event",
+        "text": "Fernández signed a five-year contract with Elche CF.",
+        "quote": "On 1 September 2022, Fernández moved abroad and signed a five-year contract with La Liga side Elche CF.",
+        "rejected": true,
+        "reason": "check: same quote as a kept fact"
+      },
+      {
+        "type": "event",
+        "text": "Fernández signed with New York City FC for an undisclosed fee.",
+        "quote": "On 11 July 2025, Fernández signed with Major League Soccer side New York City FC for an undisclosed fee.",
+        "rejected": true,
+        "reason": "check: same quote as a kept fact"
+      }
+    ],
+    "drafted_by": "qwen3.6-35b-a3b on agenta7",
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
+  },
+  "team": "New York City FC",
+  "squad_number": 7
+}

@@ -1,0 +1,133 @@
+{
+  "id": "Q123466007",
+  "name": "Adam Beaudry",
+  "sport": "soccer",
+  "reviewed": false,
+  "description": "American soccer player",
+  "birth_date": "2006-04-18",
+  "birth_place": "O'Fallon",
+  "countries": [
+    "United States"
+  ],
+  "positions": [
+    "goalkeeper"
+  ],
+  "intro": {
+    "text": "Adam James Beaudry is an American soccer player who plays as a goalkeeper for Major League Soccer club Colorado Rapids.",
+    "source_url": "https://en.wikipedia.org/wiki/Adam_Beaudry",
+    "licence": "CC BY-SA 4.0"
+  },
+  "teams": [
+    {
+      "team_id": "Q642408",
+      "team_name": "Colorado Rapids",
+      "kind": "club",
+      "start": "2024",
+      "loan": false,
+      "stats": {}
+    }
+  ],
+  "awards": [],
+  "facts": [
+    {
+      "text": "Beaudry joined the Colorado Rapids youth academy in 2022.",
+      "source_url": "https://en.wikipedia.org/wiki/Adam_Beaudry"
+    },
+    {
+      "text": "Beaudry made six league appearances while on loan at Colorado Springs Switchbacks FC in 2025.",
+      "source_url": "https://en.wikipedia.org/wiki/Adam_Beaudry"
+    }
+  ],
+  "events": [
+    {
+      "date": "2025",
+      "kind": "other",
+      "text": "Beaudry was sent on loan to Colorado Springs Switchbacks FC.",
+      "source_url": "https://en.wikipedia.org/wiki/Adam_Beaudry"
+    },
+    {
+      "date": "2025",
+      "kind": "other",
+      "text": "Beaudry played for the United States men's national under-20 soccer team at the 2025 FIFA U-20 World Cup.",
+      "source_url": "https://en.wikipedia.org/wiki/Adam_Beaudry"
+    },
+    {
+      "date": "2026",
+      "kind": "other",
+      "text": "Beaudry was acquired on loan by Loudoun United FC for the 2026 USL Championship season.",
+      "source_url": "https://en.wikipedia.org/wiki/Adam_Beaudry"
+    }
+  ],
+  "links": {
+    "wikipedia": "https://en.wikipedia.org/wiki/Adam_Beaudry"
+  },
+  "sources": [
+    "https://www.wikidata.org/wiki/Q123466007",
+    "https://en.wikipedia.org/wiki/Adam_Beaudry"
+  ],
+  "review": {
+    "status": "checked",
+    "flags": [
+      "no_photo",
+      "no_club_stats",
+      "fewer_than_3_facts",
+      "no_national_spell"
+    ],
+    "evidence": [
+      {
+        "type": "fact",
+        "text": "Adam Beaudry was born on April 18, 2006, in O'Fallon, Missouri.",
+        "quote": "Adam James Beaudry (born April 18, 2006) is an American soccer player... Born in O'Fallon, Missouri, United States",
+        "rejected": true
+      },
+      {
+        "type": "fact",
+        "text": "Beaudry joined the Colorado Rapids youth academy in 2022.",
+        "quote": "he joined the youth academy of Colorado Rapids in 2022"
+      },
+      {
+        "type": "fact",
+        "text": "He was promoted to the Colorado Rapids senior team ahead of the 2024 season.",
+        "quote": "was promoted to the club's senior team ahead of the 2024 season.",
+        "rejected": true
+      },
+      {
+        "type": "fact",
+        "text": "Beaudry made six league appearances while on loan at Colorado Springs Switchbacks FC in 2025.",
+        "quote": "he was sent on loan to Colorado Springs Switchbacks FC in 2025, where he made six league appearances."
+      },
+      {
+        "type": "event",
+        "text": "Beaudry joined the youth academy of Colorado Rapids.",
+        "quote": "he joined the youth academy of Colorado Rapids in 2022",
+        "rejected": true,
+        "reason": "check: same quote as a kept fact"
+      },
+      {
+        "type": "event",
+        "text": "Beaudry was promoted to the Colorado Rapids senior team.",
+        "quote": "was promoted to the club's senior team ahead of the 2024 season.",
+        "rejected": true
+      },
+      {
+        "type": "event",
+        "text": "Beaudry was sent on loan to Colorado Springs Switchbacks FC.",
+        "quote": "he was sent on loan to Colorado Springs Switchbacks FC in 2025"
+      },
+      {
+        "type": "event",
+        "text": "Beaudry played for the United States men's national under-20 soccer team at the 2025 FIFA U-20 World Cup.",
+        "quote": "During the autumn of 2025, he played for the United States men's national under-20 soccer team at the 2025 FIFA U-20 World Cup."
+      },
+      {
+        "type": "event",
+        "text": "Beaudry was acquired on loan by Loudoun United FC for the 2026 USL Championship season.",
+        "quote": "In February 2026, Loudoun United FC announced they had acquired Beaudry on loan for the 2026 USL Championship season."
+      }
+    ],
+    "drafted_by": "qwen3.6-35b-a3b on agenta7",
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
+  },
+  "team": "Colorado Rapids",
+  "squad_number": 31
+}

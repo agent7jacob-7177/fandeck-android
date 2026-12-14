@@ -2,7 +2,7 @@
   "id": "Q56877051",
   "name": "Mohammed Kudus",
   "sport": "soccer",
-  "reviewed": false,
+  "reviewed": true,
   "description": "Ghanaian association football player",
   "birth_date": "2000-08-02",
   "birth_place": "Accra",
@@ -118,10 +118,6 @@
     {
       "text": "Kudus joined West Ham United in 2023 for a reported fee of €44.5m plus add-ons.",
       "source_url": "https://en.wikipedia.org/wiki/Mohammed_Kudus"
-    },
-    {
-      "text": "Kudus became the top scoring Ghanaian for West Ham United with 13 goals, surpassing André Ayew's record.",
-      "source_url": "https://en.wikipedia.org/wiki/Mohammed_Kudus"
     }
   ],
   "events": [
@@ -150,7 +146,7 @@
     "https://commons.wikimedia.org/wiki/File:GAE_-_Ajax_-_52788309814_(Mohammed_Kudus).jpg"
   ],
   "review": {
-    "status": "checked",
+    "status": "approved",
     "flags": [
       "record_claim",
       "no_national_spell"
@@ -182,7 +178,9 @@
       {
         "type": "fact",
         "text": "Kudus became the top scoring Ghanaian for West Ham United with 13 goals, surpassing André Ayew's record.",
-        "quote": "Kudus became the top scoring Ghanaian for the club with 13 goals, surpassing André Ayew's record of 12 goals."
+        "quote": "Kudus became the top scoring Ghanaian for the club with 13 goals, surpassing André Ayew's record of 12 goals.",
+        "rejected": true,
+        "reason": "spot check (task 830): record or ranking with no date in the quote"
       },
       {
         "type": "event",
@@ -214,7 +212,8 @@
         "reason": "check: transfer that repeats a team spell"
       }
     ],
-    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check",
+    "approved_by": "Opus spot check, task 830"
   },
   "team": "Tottenham Hotspur",
   "squad_number": 20

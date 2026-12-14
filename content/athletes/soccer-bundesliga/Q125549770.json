@@ -1,0 +1,133 @@
+{
+  "id": "Q125549770",
+  "name": "Saïd El Mala",
+  "sport": "soccer",
+  "reviewed": true,
+  "description": "German association football player",
+  "birth_date": "2006-08-26",
+  "birth_place": "Krefeld",
+  "countries": [
+    "Germany"
+  ],
+  "positions": [
+    "midfielder"
+  ],
+  "height_cm": 183,
+  "intro": {
+    "text": "Said El Mala is a German professional footballer who plays as winger for Bundesliga club 1. FC Köln and the Germany national team.",
+    "source_url": "https://en.wikipedia.org/wiki/Said_El_Mala",
+    "licence": "CC BY-SA 4.0"
+  },
+  "teams": [
+    {
+      "team_id": "Q104770",
+      "team_name": "1. FC Köln",
+      "kind": "club",
+      "loan": false,
+      "stats": {}
+    }
+  ],
+  "awards": [],
+  "facts": [
+    {
+      "text": "El Mala scored his first Bundesliga goal on 31 August 2025 against SC Freiburg.",
+      "source_url": "https://en.wikipedia.org/wiki/Said_El_Mala"
+    }
+  ],
+  "events": [
+    {
+      "date": "2024-06-26",
+      "kind": "other",
+      "text": "El Mala signed a contract with 1. FC Köln but remained on loan at Viktoria Köln for the 2024–25 season.",
+      "source_url": "https://en.wikipedia.org/wiki/Said_El_Mala"
+    }
+  ],
+  "links": {
+    "wikipedia": "https://en.wikipedia.org/wiki/Said_El_Mala",
+    "instagram": "said.elmala"
+  },
+  "sources": [
+    "https://www.wikidata.org/wiki/Q125549770",
+    "https://en.wikipedia.org/wiki/Said_El_Mala"
+  ],
+  "review": {
+    "status": "approved",
+    "flags": [
+      "no_photo",
+      "no_club_stats",
+      "fewer_than_3_facts",
+      "record_claim",
+      "no_national_spell"
+    ],
+    "evidence": [
+      {
+        "type": "fact",
+        "text": "Saïd El Mala was born on 26 August 2006 in Krefeld, Germany.",
+        "quote": "El Mala was born on 26 August 2006 in Krefeld, Germany.",
+        "rejected": true,
+        "reason": "check: only repeats the birth date"
+      },
+      {
+        "type": "fact",
+        "text": "He made his senior debut for Viktoria Köln on 21 February 2024.",
+        "quote": "He made his senior debut two days later in a 3. Liga match against 1. FC Saarbrücken.",
+        "rejected": true
+      },
+      {
+        "type": "fact",
+        "text": "El Mala scored his first Bundesliga goal on 31 August 2025 against SC Freiburg.",
+        "quote": "He scored his first Bundesliga goal on 31 August 2025, in a 4–1 home win against SC Freiburg."
+      },
+      {
+        "type": "fact",
+        "text": "He became the sixth-youngest player in Bundesliga history to reach ten goals in a season.",
+        "quote": "He also became the sixth-youngest player in Bundesliga history to reach ten goals in a season.",
+        "rejected": true,
+        "reason": "spot check (task 830): ranking with no date in the quote"
+      },
+      {
+        "type": "fact",
+        "text": "El Mala made his senior debut for the Germany national team on 1 October 2026 against Serbia.",
+        "quote": "making his debut against Serbia in a 2–0 victory on 1 October.",
+        "rejected": true
+      },
+      {
+        "type": "event",
+        "text": "Made his senior debut for Viktoria Köln in a 3. Liga match against 1. FC Saarbrücken.",
+        "quote": "He made his senior debut two days later in a 3. Liga match against 1. FC Saarbrücken.",
+        "rejected": true
+      },
+      {
+        "type": "event",
+        "text": "El Mala signed a contract with 1. FC Köln but remained on loan at Viktoria Köln for the 2024–25 season.",
+        "quote": "On 26 June 2024, he signed a contract with 1. FC Köln; however, due to the club's transfer ban, he remained on loan at Viktoria Köln for the 2024–25 season.",
+        "fixed_from": "Signed a contract with 1. FC Köln, remaining on loan at Viktoria Köln for the 2024–25 season.",
+        "fix_reason": "spot check (task 830): event had no subject"
+      },
+      {
+        "type": "event",
+        "text": "Scored his first Bundesliga goal in a 4–1 home win against SC Freiburg.",
+        "quote": "He scored his first Bundesliga goal on 31 August 2025, in a 4–1 home win against SC Freiburg.",
+        "rejected": true,
+        "reason": "check: same quote as a kept fact"
+      },
+      {
+        "type": "event",
+        "text": "Became the fourth teenager in Köln's history to reach ten league goals and the sixth-youngest player in Bundesliga history to do so.",
+        "quote": "On 21 March 2026, he scored his tenth league goal of the season in a 3–3 draw against Borussia Mönchengladbach, becoming only the fourth teenager in Köln's history... He also became the sixth-youngest player in Bundesliga history to reach ten goals in a season.",
+        "rejected": true
+      },
+      {
+        "type": "event",
+        "text": "Made his senior debut for the Germany national team in a 2–0 victory against Serbia.",
+        "quote": "making his debut against Serbia in a 2–0 victory on 1 October.",
+        "rejected": true
+      }
+    ],
+    "drafted_by": "qwen3.6-35b-a3b on agent07",
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check",
+    "approved_by": "Opus spot check, task 830"
+  },
+  "team": "1. FC Köln",
+  "squad_number": 10
+}

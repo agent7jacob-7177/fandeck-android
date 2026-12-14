@@ -2,7 +2,7 @@
   "id": "Q107985580",
   "name": "Carl Rushworth",
   "sport": "soccer",
-  "reviewed": false,
+  "reviewed": true,
   "description": "English association football player (born 2001)",
   "birth_date": "2001-07-02",
   "birth_place": "Halifax",
@@ -22,7 +22,7 @@
   "awards": [],
   "facts": [
     {
-      "text": "Rushworth joined Coventry City permanently in August 2026 for a club-record fee of roughly £22.5 million.",
+      "text": "Rushworth joined Coventry permanently on 4 August 2026 for a club-record fee of roughly £22.5 million.",
       "source_url": "https://en.wikipedia.org/wiki/Carl_Rushworth"
     }
   ],
@@ -36,7 +36,7 @@
     {
       "date": "2021-08-07",
       "kind": "debut",
-      "text": "Rushworth made his Football League debut for Walsall in a 1–0 loss to Tranmere.",
+      "text": "Rushworth made his Football League debut in a 1–0 away loss at Tranmere.",
       "source_url": "https://en.wikipedia.org/wiki/Carl_Rushworth"
     },
     {
@@ -50,12 +50,6 @@
       "kind": "debut",
       "text": "Rushworth made his England U21 debut in a 2–0 defeat to Japan.",
       "source_url": "https://en.wikipedia.org/wiki/Carl_Rushworth"
-    },
-    {
-      "date": "2026-08-04",
-      "kind": "other",
-      "text": "Rushworth joined Coventry City permanently.",
-      "source_url": "https://en.wikipedia.org/wiki/Carl_Rushworth"
     }
   ],
   "links": {
@@ -68,7 +62,7 @@
     "https://en.wikipedia.org/wiki/Carl_Rushworth"
   ],
   "review": {
-    "status": "checked",
+    "status": "approved",
     "flags": [
       "no_photo",
       "no_teams",
@@ -94,8 +88,10 @@
       },
       {
         "type": "fact",
-        "text": "Rushworth joined Coventry City permanently in August 2026 for a club-record fee of roughly £22.5 million.",
-        "quote": "Rushworth joined Coventry permanently on 4 August 2026 for a club-record fee of roughly £22.5 million"
+        "text": "Rushworth joined Coventry permanently on 4 August 2026 for a club-record fee of roughly £22.5 million.",
+        "quote": "Rushworth joined Coventry permanently on 4 August 2026 for a club-record fee of roughly £22.5 million",
+        "fixed_from": "Rushworth joined Coventry City permanently in August 2026 for a club-record fee of roughly £22.5 million.",
+        "fix_reason": "spot check (task 830): quote says Coventry"
       },
       {
         "type": "fact",
@@ -116,8 +112,10 @@
       },
       {
         "type": "event",
-        "text": "Rushworth made his Football League debut for Walsall in a 1–0 loss to Tranmere.",
-        "quote": "He made his debut for the club on 7 August 2021 in the 1–0 away loss at Tranmere in the opening game of the 2021–22 season, which was also his Football League debut"
+        "text": "Rushworth made his Football League debut in a 1–0 away loss at Tranmere.",
+        "quote": "He made his debut for the club on 7 August 2021 in the 1–0 away loss at Tranmere in the opening game of the 2021–22 season, which was also his Football League debut",
+        "fixed_from": "Rushworth made his Football League debut for Walsall in a 1–0 loss to Tranmere.",
+        "fix_reason": "spot check (task 830): quote says 'the club'; teams list is empty"
       },
       {
         "type": "event",
@@ -132,10 +130,13 @@
       {
         "type": "event",
         "text": "Rushworth joined Coventry City permanently.",
-        "quote": "Rushworth joined Coventry permanently on 4 August 2026"
+        "quote": "Rushworth joined Coventry permanently on 4 August 2026",
+        "rejected": true,
+        "reason": "spot check (task 830): repeats the dated fact with the fee"
       }
     ],
-    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check",
+    "approved_by": "Opus spot check, task 830"
   },
   "team": "Coventry City",
   "squad_number": 19

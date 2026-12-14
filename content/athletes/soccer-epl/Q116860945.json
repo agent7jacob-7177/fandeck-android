@@ -2,7 +2,7 @@
   "id": "Q116860945",
   "name": "Thierno Barry",
   "sport": "soccer",
-  "reviewed": false,
+  "reviewed": true,
   "description": "French footballer (born 2002)",
   "birth_date": "2002-10-21",
   "birth_place": "Lyon",
@@ -88,16 +88,7 @@
     }
   ],
   "awards": [],
-  "facts": [
-    {
-      "text": "Barry scored 20 goals overall during his season with Beveren.",
-      "source_url": "https://en.wikipedia.org/wiki/Thierno_Barry_(footballer,_born_2002)"
-    },
-    {
-      "text": "Barry is of Guinean descent.",
-      "source_url": "https://en.wikipedia.org/wiki/Thierno_Barry_(footballer,_born_2002)"
-    }
-  ],
+  "facts": [],
   "events": [],
   "links": {
     "wikipedia": "https://en.wikipedia.org/wiki/Thierno_Barry_(footballer,_born_2002)"
@@ -107,7 +98,7 @@
     "https://en.wikipedia.org/wiki/Thierno_Barry_(footballer,_born_2002)"
   ],
   "review": {
-    "status": "checked",
+    "status": "approved",
     "flags": [
       "no_photo",
       "fewer_than_3_facts",
@@ -124,7 +115,9 @@
       {
         "type": "fact",
         "text": "Barry scored 20 goals overall during his season with Beveren.",
-        "quote": "He finished the season with 20 goals overall, as they narrowly missed out on promotion."
+        "quote": "He finished the season with 20 goals overall, as they narrowly missed out on promotion.",
+        "rejected": true,
+        "reason": "spot check (task 830): the season and club are not in the quote"
       },
       {
         "type": "fact",
@@ -135,7 +128,9 @@
       {
         "type": "fact",
         "text": "Barry is of Guinean descent.",
-        "quote": "Born in France, Barry is of Guinean descent."
+        "quote": "Born in France, Barry is of Guinean descent.",
+        "rejected": true,
+        "reason": "spot check (task 830): eligibility/heritage is private life, not football"
       },
       {
         "type": "event",
@@ -168,7 +163,8 @@
         "rejected": true
       }
     ],
-    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check",
+    "approved_by": "Opus spot check, task 830"
   },
   "team": "Everton",
   "squad_number": 11

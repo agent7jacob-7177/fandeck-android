@@ -1,0 +1,132 @@
+{
+  "id": "Q67904997",
+  "name": "André Franco",
+  "sport": "soccer",
+  "reviewed": false,
+  "description": "Portuguese footballer",
+  "birth_date": "1998-04-12",
+  "birth_place": "Lisbon",
+  "countries": [
+    "Portugal"
+  ],
+  "positions": [
+    "forward"
+  ],
+  "height_cm": 177,
+  "intro": {
+    "text": "André Filipe Russo Franco is a Portuguese professional footballer who plays as an attacking midfielder for Major League Soccer club Chicago Fire.",
+    "source_url": "https://en.wikipedia.org/wiki/Andr%C3%A9_Franco",
+    "licence": "CC BY-SA 4.0"
+  },
+  "teams": [
+    {
+      "team_id": "Q308683",
+      "team_name": "Chicago Fire FC",
+      "kind": "club",
+      "start": "2025",
+      "loan": false,
+      "stats": {}
+    },
+    {
+      "team_id": "Q634829",
+      "team_name": "G.D. Estoril Praia",
+      "kind": "club",
+      "loan": false,
+      "stats": {}
+    }
+  ],
+  "awards": [],
+  "facts": [
+    {
+      "text": "Franco joined FC Porto on a five-year contract for €4 million.",
+      "source_url": "https://en.wikipedia.org/wiki/Andr%C3%A9_Franco"
+    },
+    {
+      "text": "Franco helped Estoril return to the Primeira Liga as champions in the 2020–21 season.",
+      "source_url": "https://en.wikipedia.org/wiki/Andr%C3%A9_Franco"
+    }
+  ],
+  "events": [
+    {
+      "date": "2025-10-01",
+      "kind": "injury",
+      "text": "Franco suffered a serious knee injury during a match against Inter Miami CF.",
+      "source_url": "https://en.wikipedia.org/wiki/Andr%C3%A9_Franco"
+    }
+  ],
+  "links": {
+    "wikipedia": "https://en.wikipedia.org/wiki/Andr%C3%A9_Franco"
+  },
+  "sources": [
+    "https://www.wikidata.org/wiki/Q67904997",
+    "https://en.wikipedia.org/wiki/Andr%C3%A9_Franco"
+  ],
+  "review": {
+    "status": "checked",
+    "flags": [
+      "no_photo",
+      "no_club_stats",
+      "fewer_than_3_facts",
+      "position_differs_from_list",
+      "no_national_spell"
+    ],
+    "evidence": [
+      {
+        "type": "fact",
+        "text": "André Franco was born on 12 April 1998 in Lisbon.",
+        "quote": "André Filipe Russo Franco (born 12 April 1998) is a Portuguese professional footballer",
+        "rejected": true
+      },
+      {
+        "type": "fact",
+        "text": "Franco joined FC Porto on a five-year contract for €4 million.",
+        "quote": "On 4 August 2022, Franco joined FC Porto on a five-year contract, for €4 million."
+      },
+      {
+        "type": "fact",
+        "text": "Franco helped Estoril return to the Primeira Liga as champions in the 2020–21 season.",
+        "quote": "In the 2020–21 season, Franco scored once in 20 games to help the club return to the Primeira Liga as champions."
+      },
+      {
+        "type": "fact",
+        "text": "Franco won the Taça de Portugal with Porto in the 2022–23 and 2023–24 seasons.",
+        "quote": "Taça de Portugal: 2022–23, 2023–24",
+        "rejected": true
+      },
+      {
+        "type": "event",
+        "text": "Franco made his competitive debut for Estoril as a substitute in a Taça da Liga match against Paços de Ferreira.",
+        "quote": "Franco made his competitive debut with the main squad on 3 August 2019, coming on as a 69th-minute substitute in a 1–1 away draw against F.C. Paços de Ferreira",
+        "rejected": true
+      },
+      {
+        "type": "event",
+        "text": "Franco made his Primeira Liga debut for Estoril, scoring in a 2–0 win against Arouca.",
+        "quote": "He made his debut in the competition on 7 August 2021, starting and netting in the 2–0 win at F.C. Arouca.",
+        "rejected": true
+      },
+      {
+        "type": "event",
+        "text": "Franco made his debut for FC Porto in a match against Rio Ave.",
+        "quote": "He debuted 24 days later in a 3–1 loss at Rio Ave F.C. as a late replacement for Iván Marcano.",
+        "rejected": true
+      },
+      {
+        "type": "event",
+        "text": "Franco moved to Chicago Fire FC on a season-long loan.",
+        "quote": "On 13 August 2025, Franco moved to the Chicago Fire FC on a season-long loan.",
+        "rejected": true,
+        "reason": "check: transfer that repeats a team spell"
+      },
+      {
+        "type": "event",
+        "text": "Franco suffered a serious knee injury during a match against Inter Miami CF.",
+        "quote": "However, on 1 October 2025, on an away fixture at Inter Miami CF, he suffered a serious knee injury."
+      }
+    ],
+    "drafted_by": "qwen3.6-35b-a3b on agenta7",
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
+  },
+  "team": "Chicago Fire FC",
+  "squad_number": 10
+}

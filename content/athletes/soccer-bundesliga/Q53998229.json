@@ -1,0 +1,144 @@
+{
+  "id": "Q53998229",
+  "name": "Wouter Burger",
+  "sport": "soccer",
+  "reviewed": true,
+  "description": "association football player",
+  "birth_date": "2001-02-16",
+  "birth_place": "Zuid-Beijerland",
+  "countries": [
+    "Netherlands"
+  ],
+  "positions": [
+    "midfielder"
+  ],
+  "height_cm": 190,
+  "intro": {
+    "text": "Wouter Burger is a Dutch professional footballer who plays as a central or defensive midfielder for German Bundesliga club TSG Hoffenheim.",
+    "source_url": "https://en.wikipedia.org/wiki/Wouter_Burger",
+    "licence": "CC BY-SA 4.0"
+  },
+  "teams": [
+    {
+      "team_id": "Q134241",
+      "team_name": "Feyenoord Rotterdam",
+      "kind": "club",
+      "loan": false,
+      "stats": {}
+    }
+  ],
+  "awards": [],
+  "facts": [],
+  "events": [
+    {
+      "date": "2018-08-17",
+      "kind": "debut",
+      "text": "Burger made his first-team debut for Feyenoord in the UEFA Europa League against AS Trenčín.",
+      "source_url": "https://en.wikipedia.org/wiki/Wouter_Burger"
+    },
+    {
+      "date": "2021-08-31",
+      "kind": "other",
+      "text": "Burger signed a four-year contract with Swiss club Basel.",
+      "source_url": "https://en.wikipedia.org/wiki/Wouter_Burger"
+    },
+    {
+      "date": "2023-08-25",
+      "kind": "other",
+      "text": "Burger signed for EFL Championship club Stoke City on a four-year contract for a fee of £4.3 million.",
+      "source_url": "https://en.wikipedia.org/wiki/Wouter_Burger"
+    },
+    {
+      "date": "2025-07",
+      "kind": "other",
+      "text": "Burger joined German Bundesliga side TSG Hoffenheim.",
+      "source_url": "https://en.wikipedia.org/wiki/Wouter_Burger"
+    }
+  ],
+  "links": {
+    "wikipedia": "https://en.wikipedia.org/wiki/Wouter_Burger",
+    "instagram": "wouterburger_"
+  },
+  "sources": [
+    "https://www.wikidata.org/wiki/Q53998229",
+    "https://en.wikipedia.org/wiki/Wouter_Burger"
+  ],
+  "review": {
+    "status": "approved",
+    "flags": [
+      "no_photo",
+      "no_club_stats",
+      "fewer_than_3_facts",
+      "club_not_in_teams",
+      "no_national_spell"
+    ],
+    "evidence": [
+      {
+        "type": "fact",
+        "text": "Wouter Burger was born on 16 February 2001.",
+        "quote": "Wouter Burger (born 16 February 2001)",
+        "rejected": true,
+        "reason": "check: only repeats the birth date"
+      },
+      {
+        "type": "fact",
+        "text": "Burger signed his first professional contract with Feyenoord at the age of 16 on 30 March 2017.",
+        "quote": "On 30 March 2017, Burger signed his first professional contract at the age of 16.",
+        "rejected": true
+      },
+      {
+        "type": "fact",
+        "text": "Burger joined Stoke City from Basel in August 2023 for a fee of £4.3 million.",
+        "quote": "Burger joined English Championship club Stoke City in August 2023 for a fee of £4.3 million.",
+        "rejected": true,
+        "reason": "spot check (task 830): repeats event 2, which now carries the fee; quote does not name Basel"
+      },
+      {
+        "type": "fact",
+        "text": "Burger transferred to TSG Hoffenheim in July 2025.",
+        "quote": "In July 2025, he was transferred to Hoffenheim for an undisclosed fee.",
+        "rejected": true,
+        "reason": "spot check (task 830): repeats event 3"
+      },
+      {
+        "type": "fact",
+        "text": "Burger won the UEFA European Under-17 Championship with the Netherlands U17 team in 2018.",
+        "quote": "The team eventually won the final over Italy after a penalty-shootout.",
+        "rejected": true
+      },
+      {
+        "type": "event",
+        "text": "Burger made his first-team debut for Feyenoord in the UEFA Europa League against AS Trenčín.",
+        "quote": "Burger made his first-team debut for Feyenoord on 17 August 2018 in the 2018–19 UEFA Europa League third round qualifiers against AS Trenčín"
+      },
+      {
+        "type": "event",
+        "text": "Burger scored his first professional goal for Feyenoord against Hapoel Be'er Sheva.",
+        "quote": "On 29 August 2019, Burger scored his first goal in professional football in a 3–0 away win against Hapoel Be'er Sheva",
+        "rejected": true
+      },
+      {
+        "type": "event",
+        "text": "Burger signed a four-year contract with Swiss club Basel.",
+        "quote": "On 31 August 2021 Swiss Super League club Basel announced that Burger had signed a four-year contract with them."
+      },
+      {
+        "type": "event",
+        "text": "Burger signed for EFL Championship club Stoke City on a four-year contract for a fee of £4.3 million.",
+        "quote": "On 25 August 2023, Burger signed for EFL Championship club Stoke City on a four-year contract for a fee of £4.3 million.",
+        "fixed_from": "Burger signed for Stoke City on a four-year contract.",
+        "fix_reason": "spot check (task 830): folds in the fee from the same quote"
+      },
+      {
+        "type": "event",
+        "text": "Burger joined German Bundesliga side TSG Hoffenheim.",
+        "quote": "In July 2025, Burger joined German Bundesliga side TSG Hoffenheim for an undisclosed fee."
+      }
+    ],
+    "drafted_by": "qwen3.6-35b-a3b on agent07",
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check",
+    "approved_by": "Opus spot check, task 830"
+  },
+  "team": "TSG Hoffenheim",
+  "squad_number": 18
+}

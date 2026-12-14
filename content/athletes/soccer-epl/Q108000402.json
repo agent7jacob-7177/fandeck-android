@@ -2,7 +2,7 @@
   "id": "Q108000402",
   "name": "Dango Ouattara",
   "sport": "soccer",
-  "reviewed": false,
+  "reviewed": true,
   "description": "Burkinabè association football player (born 2002)",
   "birth_date": "2002-02-11",
   "birth_place": "Ouagadougou",
@@ -10,8 +10,7 @@
     "Burkina Faso"
   ],
   "positions": [
-    "forward",
-    "wing half"
+    "forward"
   ],
   "height_cm": 177,
   "intro": {
@@ -54,13 +53,13 @@
     {
       "date": "2023-01-21",
       "kind": "debut",
-      "text": "Made his debut for Bournemouth in a 1–1 draw against Nottingham Forest.",
+      "text": "Ouattara made his debut for Bournemouth in a 1–1 draw against Nottingham Forest.",
       "source_url": "https://en.wikipedia.org/wiki/Dango_Ouattara"
     },
     {
       "date": "2025-08-23",
       "kind": "debut",
-      "text": "Scored on his debut for Brentford in a 1–0 win against Aston Villa.",
+      "text": "Ouattara scored on his debut for the club in a 1–0 win against Aston Villa.",
       "source_url": "https://en.wikipedia.org/wiki/Dango_Ouattara"
     }
   ],
@@ -75,7 +74,7 @@
     "https://commons.wikimedia.org/wiki/File:Dango_Ouattara_2023.jpg"
   ],
   "review": {
-    "status": "checked",
+    "status": "approved",
     "flags": [
       "no_club_stats",
       "club_not_in_teams",
@@ -125,13 +124,17 @@
       },
       {
         "type": "event",
-        "text": "Made his debut for Bournemouth in a 1–1 draw against Nottingham Forest.",
-        "quote": "He made his debut for the club two days later on 21 January 2023, in a 1–1 draw against Nottingham Forest."
+        "text": "Ouattara made his debut for Bournemouth in a 1–1 draw against Nottingham Forest.",
+        "quote": "He made his debut for the club two days later on 21 January 2023, in a 1–1 draw against Nottingham Forest.",
+        "fixed_from": "Made his debut for Bournemouth in a 1–1 draw against Nottingham Forest.",
+        "fix_reason": "spot check (task 830): no subject"
       },
       {
         "type": "event",
-        "text": "Scored on his debut for Brentford in a 1–0 win against Aston Villa.",
-        "quote": "On 23 August 2025, he scored on his debut for the club in a 1–0 win against Aston Villa."
+        "text": "Ouattara scored on his debut for the club in a 1–0 win against Aston Villa.",
+        "quote": "On 23 August 2025, he scored on his debut for the club in a 1–0 win against Aston Villa.",
+        "fixed_from": "Scored on his debut for Brentford in a 1–0 win against Aston Villa.",
+        "fix_reason": "spot check (task 830): no subject; quote says 'the club' and teams list has no Brentford"
       },
       {
         "type": "event",
@@ -141,7 +144,8 @@
         "reason": "check: same quote as a kept fact"
       }
     ],
-    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check",
+    "approved_by": "Opus spot check, task 830"
   },
   "team": "Brentford",
   "squad_number": 11

@@ -1,0 +1,133 @@
+{
+  "id": "Q135223351",
+  "name": "Samuel Sarver",
+  "sport": "soccer",
+  "reviewed": false,
+  "description": "American soccer player",
+  "birth_date": "2003-03-03",
+  "birth_place": "Chesterland",
+  "countries": [
+    "United States"
+  ],
+  "positions": [
+    "forward"
+  ],
+  "intro": {
+    "text": "Samuel Sarver is an American professional soccer player who plays as a winger for the Major League Soccer club FC Dallas.",
+    "source_url": "https://en.wikipedia.org/wiki/Samuel_Sarver",
+    "licence": "CC BY-SA 4.0"
+  },
+  "photo": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/67/Samuel_Sarver_NY_Red_Bulls_v_FC_Dallas_2_May_2026-45_%28cropped%29.jpg/960px-Samuel_Sarver_NY_Red_Bulls_v_FC_Dallas_2_May_2026-45_%28cropped%29.jpg",
+    "page_url": "https://commons.wikimedia.org/wiki/File:Samuel_Sarver_NY_Red_Bulls_v_FC_Dallas_2_May_2026-45_(cropped).jpg",
+    "credit": "Bryan Berlin",
+    "licence": "CC BY-SA 4.0",
+    "licence_url": "https://creativecommons.org/licenses/by-sa/4.0"
+  },
+  "teams": [
+    {
+      "team_id": "Q642291",
+      "team_name": "FC Dallas",
+      "kind": "club",
+      "start": "2025",
+      "loan": false,
+      "stats": {}
+    }
+  ],
+  "awards": [],
+  "facts": [
+    {
+      "text": "Sarver was selected 41st in the 2025 MLS SuperDraft by FC Dallas.",
+      "source_url": "https://en.wikipedia.org/wiki/Samuel_Sarver"
+    },
+    {
+      "text": "He made his MLS debut on 4 July 2025 against Minnesota United FC.",
+      "source_url": "https://en.wikipedia.org/wiki/Samuel_Sarver"
+    }
+  ],
+  "events": [
+    {
+      "date": "2021",
+      "kind": "other",
+      "text": "Sarver briefly played with Fort Wayne FC.",
+      "source_url": "https://en.wikipedia.org/wiki/Samuel_Sarver"
+    }
+  ],
+  "links": {
+    "wikipedia": "https://en.wikipedia.org/wiki/Samuel_Sarver"
+  },
+  "sources": [
+    "https://www.wikidata.org/wiki/Q135223351",
+    "https://en.wikipedia.org/wiki/Samuel_Sarver",
+    "https://commons.wikimedia.org/wiki/File:Samuel_Sarver_NY_Red_Bulls_v_FC_Dallas_2_May_2026-45_(cropped).jpg"
+  ],
+  "review": {
+    "status": "checked",
+    "flags": [
+      "no_club_stats",
+      "fewer_than_3_facts",
+      "no_national_spell"
+    ],
+    "evidence": [
+      {
+        "type": "fact",
+        "text": "Samuel Sarver was born on 3 March 2003.",
+        "quote": "Samuel Sarver (born 3 March 2003)",
+        "rejected": true,
+        "reason": "check: only repeats the birth date"
+      },
+      {
+        "type": "fact",
+        "text": "He helped the Indiana Hoosiers win the 2023 Big Ten men's soccer tournament.",
+        "quote": "helped them win the 2023 Big Ten men's soccer tournament",
+        "rejected": true
+      },
+      {
+        "type": "fact",
+        "text": "Sarver was selected 41st in the 2025 MLS SuperDraft by FC Dallas.",
+        "quote": "Sarver was selected 41st in the 2025 MLS SuperDraft by FC Dallas"
+      },
+      {
+        "type": "fact",
+        "text": "He made his MLS debut on 4 July 2025 against Minnesota United FC.",
+        "quote": "On 4 July 2025, he made his MLS debut against Minnesota United FC"
+      },
+      {
+        "type": "event",
+        "text": "Sarver briefly played with Fort Wayne FC.",
+        "quote": "He briefly played with Fort Wayne FC in 2021"
+      },
+      {
+        "type": "event",
+        "text": "Sarver helped the Indiana Hoosiers win the Big Ten men's soccer tournament.",
+        "quote": "helped them win the 2023 Big Ten men's soccer tournament",
+        "rejected": true
+      },
+      {
+        "type": "event",
+        "text": "Sarver was selected 41st in the 2025 MLS SuperDraft by FC Dallas.",
+        "quote": "Sarver was selected 41st in the 2025 MLS SuperDraft by FC Dallas, in the second round, on 19 December 2024",
+        "rejected": true,
+        "reason": "check: repeats another item"
+      },
+      {
+        "type": "event",
+        "text": "Sarver made his MLS debut against Minnesota United FC.",
+        "quote": "On 4 July 2025, he made his MLS debut against Minnesota United FC",
+        "rejected": true,
+        "reason": "check: same quote as a kept fact"
+      },
+      {
+        "type": "event",
+        "text": "Sarver formally signed with FC Dallas on a deal through 2026.",
+        "quote": "On 24 July 2025, he formally signed with FC Dallas on a deal through 2026",
+        "rejected": true,
+        "reason": "check: transfer that repeats a team spell"
+      }
+    ],
+    "drafted_by": "qwen3.6-35b-a3b on agenta7",
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
+  },
+  "team": "FC Dallas",
+  "squad_number": 28
+}

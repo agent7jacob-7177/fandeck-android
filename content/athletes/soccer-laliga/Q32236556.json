@@ -2,7 +2,7 @@
   "id": "Q32236556",
   "name": "Kike Barja",
   "sport": "soccer",
-  "reviewed": false,
+  "reviewed": true,
   "description": "Spanish footballer",
   "birth_date": "1997-04-01",
   "birth_place": "Valle de Elorz / Elortzibar",
@@ -148,7 +148,7 @@
     "https://commons.wikimedia.org/wiki/File:CSC_0149_(29636216028)_Kike_(cropped).jpg"
   ],
   "review": {
-    "status": "checked",
+    "status": "approved",
     "flags": [
       "fewer_than_3_facts",
       "no_national_spell"
@@ -205,7 +205,8 @@
         "quote": "Barja was called up to the Basque Country national team for a friendly match against Palestine on 15 November 2025."
       }
     ],
-    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check",
+    "approved_by": "Opus spot check, task 830"
   },
   "team": "Osasuna",
   "squad_number": 11

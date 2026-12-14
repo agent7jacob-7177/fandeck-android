@@ -1,0 +1,162 @@
+{
+  "id": "Q77670479",
+  "name": "Satoshi Tanaka",
+  "sport": "soccer",
+  "reviewed": true,
+  "description": "Japanese association football player",
+  "birth_date": "2002-08-13",
+  "birth_place": "Nagano",
+  "countries": [
+    "Japan"
+  ],
+  "positions": [
+    "defender"
+  ],
+  "height_cm": 173,
+  "intro": {
+    "text": "Satoshi Tanaka  is a Japanese footballer who plays as a defensive midfielder for German Bundesliga club Schalke 04 and the Japan national team.",
+    "source_url": "https://en.wikipedia.org/wiki/Satoshi_Tanaka",
+    "licence": "CC BY-SA 4.0"
+  },
+  "teams": [
+    {
+      "team_id": "Q692856",
+      "team_name": "Shonan Bellmare",
+      "kind": "club",
+      "loan": false,
+      "stats": {}
+    },
+    {
+      "team_id": "Q618620",
+      "team_name": "K.V. Kortrijk",
+      "kind": "club",
+      "loan": false,
+      "stats": {}
+    },
+    {
+      "team_id": "Q630279",
+      "team_name": "Sanfrecce Hiroshima",
+      "kind": "club",
+      "loan": false,
+      "stats": {}
+    },
+    {
+      "team_id": "Q151747",
+      "team_name": "Fortuna Düsseldorf",
+      "kind": "club",
+      "loan": false,
+      "stats": {}
+    },
+    {
+      "team_id": "Q32494",
+      "team_name": "Schalke 04",
+      "kind": "club",
+      "loan": false,
+      "stats": {}
+    }
+  ],
+  "awards": [],
+  "facts": [],
+  "events": [
+    {
+      "date": "2022-08-28",
+      "kind": "debut",
+      "text": "Tanaka made his league debut against Standard Liège.",
+      "source_url": "https://en.wikipedia.org/wiki/Satoshi_Tanaka"
+    },
+    {
+      "date": "2024",
+      "kind": "milestone",
+      "text": "Tanaka was in the Japan U23 squad that won the 2024 AFC U-23 Asian Cup.",
+      "source_url": "https://en.wikipedia.org/wiki/Satoshi_Tanaka"
+    },
+    {
+      "date": "2026-06-10",
+      "kind": "other",
+      "text": "Tanaka signed a four-year contract with Schalke 04 after they triggered his release clause.",
+      "source_url": "https://en.wikipedia.org/wiki/Satoshi_Tanaka"
+    }
+  ],
+  "links": {
+    "wikipedia": "https://en.wikipedia.org/wiki/Satoshi_Tanaka",
+    "instagram": "satoshi__32"
+  },
+  "sources": [
+    "https://www.wikidata.org/wiki/Q77670479",
+    "https://en.wikipedia.org/wiki/Satoshi_Tanaka"
+  ],
+  "review": {
+    "status": "approved",
+    "flags": [
+      "no_photo",
+      "no_club_stats",
+      "fewer_than_3_facts",
+      "position_differs_from_list",
+      "no_national_spell"
+    ],
+    "evidence": [
+      {
+        "type": "fact",
+        "text": "Satoshi Tanaka was born on 13 August 2002.",
+        "quote": "born 13 August 2002",
+        "rejected": true,
+        "reason": "check: only repeats the birth date"
+      },
+      {
+        "type": "fact",
+        "text": "Tanaka made his professional league debut for Shonan Bellmare against Yokohama F. Marinos.",
+        "quote": "Tanaka made his professional league debut against Yokohama F. Marinos on 8 July 2020.",
+        "rejected": true
+      },
+      {
+        "type": "fact",
+        "text": "He won the 2024 AFC U-23 Asian Cup with the Japan U23 squad.",
+        "quote": "Japan won the competition for the second time in their history.",
+        "rejected": true
+      },
+      {
+        "type": "fact",
+        "text": "Tanaka signed a four-year contract with Schalke 04 on 10 June 2026.",
+        "quote": "On 10 June 2026, Tanaka signed a four-year contract with Schalke 04",
+        "rejected": true,
+        "reason": "spot check (task 830): repeats event 2"
+      },
+      {
+        "type": "event",
+        "text": "Tanaka made his professional league debut for Shonan Bellmare against Yokohama F. Marinos.",
+        "quote": "Tanaka made his professional league debut against Yokohama F. Marinos on 8 July 2020.",
+        "rejected": true
+      },
+      {
+        "type": "event",
+        "text": "Tanaka made his league debut against Standard Liège.",
+        "quote": "He made his league debut for the club against Standard Liège on 28 August 2022.",
+        "fixed_from": "Tanaka made his league debut for Kortrijk against Standard Liège.",
+        "fix_reason": "spot check (task 830): quote says 'the club'; teams list has no dates"
+      },
+      {
+        "type": "event",
+        "text": "Tanaka was in the Japan U23 squad that won the 2024 AFC U-23 Asian Cup.",
+        "quote": "On 4 April 2024, Tanaka was called up to the Japan U23 squad for the 2024 AFC U-23 Asian Cup. Japan won the competition for the second time in their history.",
+        "fixed_from": "Tanaka won the AFC U-23 Asian Cup with the Japan U23 squad.",
+        "fix_reason": "spot check (task 830): a title, not a record; quote says he was called up to the squad"
+      },
+      {
+        "type": "event",
+        "text": "Tanaka made his debut for the Japan national team in a 2–0 win over China.",
+        "quote": "He made his debut on 12 July 2025 in a 2–0 win over China.",
+        "rejected": true
+      },
+      {
+        "type": "event",
+        "text": "Tanaka signed a four-year contract with Schalke 04 after they triggered his release clause.",
+        "quote": "On 10 June 2026, Tanaka signed a four-year contract with Schalke 04, after they had triggered his release clause of an estimated €1 million."
+      }
+    ],
+    "drafted_by": "qwen3.6-35b-a3b on agent07",
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check",
+    "approved_by": "Opus spot check, task 830"
+  },
+  "team": "Schalke 04",
+  "squad_number": 13
+}

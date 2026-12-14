@@ -1,0 +1,110 @@
+{
+  "id": "Q29046828",
+  "name": "Vítor Costa de Brito",
+  "sport": "soccer",
+  "reviewed": false,
+  "description": "Brazilian association football player",
+  "birth_date": "1994-07-01",
+  "birth_place": "Valente",
+  "countries": [
+    "Brazil"
+  ],
+  "positions": [
+    "defender"
+  ],
+  "height_cm": 182,
+  "intro": {
+    "text": "Vítor Costa de Brito is a free agent Brazilian professional footballer who plays as a left-back.",
+    "source_url": "https://en.wikipedia.org/wiki/V%C3%ADtor_Costa_(footballer)",
+    "licence": "CC BY-SA 4.0"
+  },
+  "photo": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/ac/Entra%C3%AEnement_RC_Lens_-_2_juillet_2019_69.jpg/960px-Entra%C3%AEnement_RC_Lens_-_2_juillet_2019_69.jpg",
+    "page_url": "https://commons.wikimedia.org/wiki/File:Entra%C3%AEnement_RC_Lens_-_2_juillet_2019_69.jpg",
+    "credit": "Supporterhéninois",
+    "licence": "CC0",
+    "licence_url": "http://creativecommons.org/publicdomain/zero/1.0/deed.en"
+  },
+  "teams": [
+    {
+      "team_id": "Q575370",
+      "team_name": "San Jose Earthquakes",
+      "kind": "club",
+      "start": "2024",
+      "loan": false,
+      "stats": {}
+    },
+    {
+      "team_id": "Q198032",
+      "team_name": "Esporte Clube Bahia",
+      "kind": "club",
+      "loan": false,
+      "stats": {}
+    }
+  ],
+  "awards": [],
+  "facts": [],
+  "events": [
+    {
+      "date": "2021-07-09",
+      "kind": "other",
+      "text": "Costa joined Portuguese Primeira Liga club Marítimo.",
+      "source_url": "https://en.wikipedia.org/wiki/V%C3%ADtor_Costa_(footballer)"
+    }
+  ],
+  "links": {
+    "wikipedia": "https://en.wikipedia.org/wiki/V%C3%ADtor_Costa_(footballer)"
+  },
+  "sources": [
+    "https://www.wikidata.org/wiki/Q29046828",
+    "https://en.wikipedia.org/wiki/V%C3%ADtor_Costa_(footballer)",
+    "https://commons.wikimedia.org/wiki/File:Entra%C3%AEnement_RC_Lens_-_2_juillet_2019_69.jpg"
+  ],
+  "review": {
+    "status": "checked",
+    "flags": [
+      "no_club_stats",
+      "fewer_than_3_facts",
+      "no_national_spell",
+      "name_differs"
+    ],
+    "evidence": [
+      {
+        "type": "fact",
+        "text": "Vítor Costa de Brito was born on 1 July 1994.",
+        "quote": "Vítor Costa de Brito (born 1 July 1994)",
+        "rejected": true,
+        "reason": "check: only repeats the birth date"
+      },
+      {
+        "type": "fact",
+        "text": "He plays as a left-back.",
+        "quote": "plays as a left-back",
+        "rejected": true,
+        "reason": "check: present-tense club or role claim"
+      },
+      {
+        "type": "fact",
+        "text": "He won the Campeonato Alagoano title with CSA in 2021.",
+        "quote": "CSA\nCampeonato Alagoano: 2021",
+        "rejected": true
+      },
+      {
+        "type": "event",
+        "text": "Costa joined Portuguese Primeira Liga club Marítimo.",
+        "quote": "On 9 July 2021, Costa joined Portuguese Primeira Liga club Marítimo."
+      },
+      {
+        "type": "event",
+        "text": "Costa signed a two-year contract with an option for a further year with Major League Soccer club San Jose Earthquakes.",
+        "quote": "On 7 February 2024, Costa signed a two-year contract, with an option for a further year, with Major League Soccer club San Jose Earthquakes.",
+        "rejected": true,
+        "reason": "check: transfer that repeats a team spell"
+      }
+    ],
+    "drafted_by": "qwen3.6-35b-a3b on agent07",
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
+  },
+  "team": "San Jose Earthquakes",
+  "squad_number": 87
+}

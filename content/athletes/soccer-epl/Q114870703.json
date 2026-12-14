@@ -2,7 +2,7 @@
   "id": "Q114870703",
   "name": "Mateus Fernandes",
   "sport": "soccer",
-  "reviewed": false,
+  "reviewed": true,
   "description": "Portuguese footballer",
   "birth_date": "2004-07-10",
   "birth_place": "Olhão",
@@ -174,13 +174,13 @@
     {
       "date": "2024-08-24",
       "kind": "debut",
-      "text": "Fernandes made his debut for Southampton in a 1–0 home defeat against Nottingham Forest.",
+      "text": "Fernandes made his debut in a 1–0 home defeat against Nottingham Forest, coming on in the 76th minute.",
       "source_url": "https://en.wikipedia.org/wiki/Mateus_Fernandes_(footballer)"
     },
     {
       "date": "2025-12-14",
-      "kind": "record",
-      "text": "Fernandes scored against Aston Villa after 29 seconds, making it the fastest Premier League goal of the season.",
+      "kind": "milestone",
+      "text": "Fernandes scored against Aston Villa after 29 seconds, the fastest Premier League goal of the season at the time.",
       "source_url": "https://en.wikipedia.org/wiki/Mateus_Fernandes_(footballer)"
     },
     {
@@ -200,7 +200,7 @@
     "https://commons.wikimedia.org/wiki/File:Mateus_Fernandes_(Ag%C3%AAncia_Lusa)_cropped.png"
   ],
   "review": {
-    "status": "checked",
+    "status": "approved",
     "flags": [
       "fewer_than_3_facts",
       "record_claim",
@@ -245,13 +245,17 @@
       },
       {
         "type": "event",
-        "text": "Fernandes made his debut for Southampton in a 1–0 home defeat against Nottingham Forest.",
-        "quote": "He made his debut for the club on 24 August 2024 in a 1–0 home defeat against Nottingham Forest after he replaced Taylor Harwood-Bellis in the 76th minute."
+        "text": "Fernandes made his debut in a 1–0 home defeat against Nottingham Forest, coming on in the 76th minute.",
+        "quote": "He made his debut for the club on 24 August 2024 in a 1–0 home defeat against Nottingham Forest after he replaced Taylor Harwood-Bellis in the 76th minute.",
+        "fixed_from": "Fernandes made his debut for Southampton in a 1–0 home defeat against Nottingham Forest.",
+        "fix_reason": "spot check (task 830): quote does not name the club; teams list has three clubs in 2024"
       },
       {
         "type": "event",
-        "text": "Fernandes scored against Aston Villa after 29 seconds, making it the fastest Premier League goal of the season.",
-        "quote": "On 14 December 2025, Fernandes scored against Aston Villa after 29 seconds, making it the fastest Premier League goal of the season."
+        "text": "Fernandes scored against Aston Villa after 29 seconds, the fastest Premier League goal of the season at the time.",
+        "quote": "On 14 December 2025, Fernandes scored against Aston Villa after 29 seconds, making it the fastest Premier League goal of the season.",
+        "fixed_from": "Fernandes scored against Aston Villa after 29 seconds, making it the fastest Premier League goal of the season.",
+        "fix_reason": "spot check (task 830): the season was not over"
       },
       {
         "type": "event",
@@ -259,7 +263,8 @@
         "quote": "On 31 March 2026, Fernandes made his debut for the Portugal senior team, coming on as a late substitute for Bruno Fernandes in a friendly match in Atlanta against the United States, which ended 2–0 to Portugal."
       }
     ],
-    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check",
+    "approved_by": "Opus spot check, task 830"
   },
   "team": "Tottenham Hotspur",
   "squad_number": 18

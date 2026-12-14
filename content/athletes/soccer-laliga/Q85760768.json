@@ -2,7 +2,7 @@
   "id": "Q85760768",
   "name": "Fernando Niño",
   "sport": "soccer",
-  "reviewed": false,
+  "reviewed": true,
   "description": "Spanish association football player",
   "birth_date": "2000-10-24",
   "birth_place": "Rota",
@@ -51,7 +51,7 @@
     "https://en.wikipedia.org/wiki/Fer_Ni%C3%B1o"
   ],
   "review": {
-    "status": "checked",
+    "status": "approved",
     "flags": [
       "no_photo",
       "no_club_stats",
@@ -121,7 +121,8 @@
         "quote": "On 22 June 2023, Niño signed a three-year contract with Burgos CF"
       }
     ],
-    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check",
+    "approved_by": "Opus spot check, task 830"
   },
   "team": "Elche",
   "squad_number": 14

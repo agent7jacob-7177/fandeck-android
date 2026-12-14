@@ -1,0 +1,145 @@
+{
+  "id": "Q25429887",
+  "name": "Viljar Vevatne",
+  "sport": "soccer",
+  "reviewed": false,
+  "description": "Norwegian association football player (born 1994)",
+  "birth_date": "1994-12-07",
+  "birth_place": "Stavanger",
+  "countries": [
+    "Norway"
+  ],
+  "positions": [
+    "defender"
+  ],
+  "height_cm": 183,
+  "intro": {
+    "text": "Viljar Helland Vevatne is a Norwegian footballer who plays as a defender for Viking.",
+    "source_url": "https://en.wikipedia.org/wiki/Viljar_Vevatne",
+    "licence": "CC BY-SA 4.0"
+  },
+  "photo": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a9/Viljar_Vevatne_3_Viking_FK_UECL_20250813_%281%29.jpg/960px-Viljar_Vevatne_3_Viking_FK_UECL_20250813_%281%29.jpg",
+    "page_url": "https://commons.wikimedia.org/wiki/File:Viljar_Vevatne_3_Viking_FK_UECL_20250813_(1).jpg",
+    "credit": "Zafer",
+    "licence": "CC BY 4.0",
+    "licence_url": "https://creativecommons.org/licenses/by/4.0"
+  },
+  "teams": [
+    {
+      "team_id": "Q995313",
+      "team_name": "Bryne FK",
+      "kind": "club",
+      "loan": false,
+      "stats": {}
+    }
+  ],
+  "awards": [],
+  "facts": [
+    {
+      "text": "Vevatne signed his first professional contract with Bryne in 2014.",
+      "source_url": "https://en.wikipedia.org/wiki/Viljar_Vevatne"
+    },
+    {
+      "text": "Vevatne made only three first team appearances during his spell with Brann.",
+      "source_url": "https://en.wikipedia.org/wiki/Viljar_Vevatne"
+    },
+    {
+      "text": "Vevatne made eight appearances while Viking won the 2025 Eliteserien.",
+      "source_url": "https://en.wikipedia.org/wiki/Viljar_Vevatne"
+    }
+  ],
+  "events": [
+    {
+      "date": "2016-07-25",
+      "kind": "other",
+      "text": "Vevatne joined Sandnes Ulf.",
+      "source_url": "https://en.wikipedia.org/wiki/Viljar_Vevatne"
+    },
+    {
+      "date": "2018",
+      "kind": "other",
+      "text": "Vevatne returned to Viking ahead of the 2018 season.",
+      "source_url": "https://en.wikipedia.org/wiki/Viljar_Vevatne"
+    },
+    {
+      "date": "2019-12-13",
+      "kind": "other",
+      "text": "Vevatne signed a contract extension with Viking until the end of the 2022 season.",
+      "source_url": "https://en.wikipedia.org/wiki/Viljar_Vevatne"
+    }
+  ],
+  "links": {
+    "wikipedia": "https://en.wikipedia.org/wiki/Viljar_Vevatne"
+  },
+  "sources": [
+    "https://www.wikidata.org/wiki/Q25429887",
+    "https://en.wikipedia.org/wiki/Viljar_Vevatne",
+    "https://commons.wikimedia.org/wiki/File:Viljar_Vevatne_3_Viking_FK_UECL_20250813_(1).jpg"
+  ],
+  "review": {
+    "status": "checked",
+    "flags": [
+      "no_club_stats",
+      "club_not_in_teams",
+      "no_national_spell"
+    ],
+    "evidence": [
+      {
+        "type": "fact",
+        "text": "Viljar Vevatne is a Norwegian footballer born on 7 December 1994.",
+        "quote": "Viljar Helland Vevatne (born 7 December 1994) is a Norwegian footballer",
+        "rejected": true,
+        "reason": "check: only repeats the birth date"
+      },
+      {
+        "type": "fact",
+        "text": "Vevatne signed his first professional contract with Bryne in 2014.",
+        "quote": "he instead joined Bryne in 2014, where he signed his first professional contract"
+      },
+      {
+        "type": "fact",
+        "text": "Vevatne made only three first team appearances during his spell with Brann.",
+        "quote": "after an unsuccessful spell with Brann, where he only made three first team appearances"
+      },
+      {
+        "type": "fact",
+        "text": "Vevatne made eight appearances while Viking won the 2025 Eliteserien.",
+        "quote": "Vevatne made eight appearances as Viking won the 2025 Eliteserien"
+      },
+      {
+        "type": "event",
+        "text": "Vevatne joined Bryne and signed his first professional contract.",
+        "quote": "he instead joined Bryne in 2014, where he signed his first professional contract",
+        "rejected": true,
+        "reason": "check: same quote as a kept fact"
+      },
+      {
+        "type": "event",
+        "text": "Vevatne joined Sandnes Ulf.",
+        "quote": "On 25 July 2016, he joined Sandnes Ulf"
+      },
+      {
+        "type": "event",
+        "text": "Vevatne returned to Viking ahead of the 2018 season.",
+        "quote": "He returned to Viking ahead of the 2018 season"
+      },
+      {
+        "type": "event",
+        "text": "Vevatne signed a contract extension with Viking until the end of the 2022 season.",
+        "quote": "On 13 December 2019, he signed a contract extension keeping him at the club until the end of the 2022 season"
+      },
+      {
+        "type": "event",
+        "text": "Vevatne won the Eliteserien with Viking.",
+        "quote": "Vevatne made eight appearances as Viking won the 2025 Eliteserien",
+        "rejected": true,
+        "reason": "check: same quote as a kept fact"
+      }
+    ],
+    "drafted_by": "qwen3.6-35b-a3b on agent007",
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
+  },
+  "team": "Viking",
+  "squad_number": 3
+}

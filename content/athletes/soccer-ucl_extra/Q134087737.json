@@ -1,0 +1,129 @@
+{
+  "id": "Q134087737",
+  "name": "Mikkel Bro Hansen",
+  "sport": "soccer",
+  "reviewed": false,
+  "description": "Danish association football player",
+  "birth_date": "2009-01-25",
+  "birth_place": "Lystrup",
+  "countries": [
+    "Denmark"
+  ],
+  "positions": [
+    "forward"
+  ],
+  "intro": {
+    "text": "Mikkel Bro Hansen is a Danish professional footballer who plays as a striker for Eredivisie club PSV.",
+    "source_url": "https://en.wikipedia.org/wiki/Mikkel_Bro_Hansen",
+    "licence": "CC BY-SA 4.0"
+  },
+  "teams": [
+    {
+      "team_id": "Q478167",
+      "team_name": "FK Bodø/Glimt",
+      "kind": "club",
+      "start": "2025",
+      "loan": false,
+      "stats": {}
+    }
+  ],
+  "awards": [],
+  "facts": [
+    {
+      "text": "Bro Hansen joined AGF's youth academy in 2021.",
+      "source_url": "https://en.wikipedia.org/wiki/Mikkel_Bro_Hansen"
+    },
+    {
+      "text": "He signed a three-year contract with Eredivisie club PSV on 3 September 2026.",
+      "source_url": "https://en.wikipedia.org/wiki/Mikkel_Bro_Hansen"
+    }
+  ],
+  "events": [
+    {
+      "date": "2025-04-05",
+      "kind": "debut",
+      "text": "He made his league debut with Bodø/Glimt in a 3–0 Eliteserien win over Hamarkameratene.",
+      "source_url": "https://en.wikipedia.org/wiki/Mikkel_Bro_Hansen"
+    },
+    {
+      "date": "2026-10-13",
+      "kind": "debut",
+      "text": "He made his first appearance for PSV in a Champions League game against RB Leipzig.",
+      "source_url": "https://en.wikipedia.org/wiki/Mikkel_Bro_Hansen"
+    },
+    {
+      "date": "2024-04",
+      "kind": "debut",
+      "text": "He first played for the Denmark U16 national team.",
+      "source_url": "https://en.wikipedia.org/wiki/Mikkel_Bro_Hansen"
+    }
+  ],
+  "links": {
+    "wikipedia": "https://en.wikipedia.org/wiki/Mikkel_Bro_Hansen"
+  },
+  "sources": [
+    "https://www.wikidata.org/wiki/Q134087737",
+    "https://en.wikipedia.org/wiki/Mikkel_Bro_Hansen"
+  ],
+  "review": {
+    "status": "checked",
+    "flags": [
+      "no_photo",
+      "no_club_stats",
+      "fewer_than_3_facts",
+      "club_not_in_teams",
+      "no_national_spell"
+    ],
+    "evidence": [
+      {
+        "type": "fact",
+        "text": "Mikkel Bro Hansen was born on 25 January 2009.",
+        "quote": "Mikkel Bro Hansen (born 25 January 2009)",
+        "rejected": true,
+        "reason": "check: only repeats the birth date"
+      },
+      {
+        "type": "fact",
+        "text": "He is a Danish professional footballer who plays as a striker.",
+        "quote": "is a Danish professional footballer who plays as a striker",
+        "rejected": true,
+        "reason": "check: present-tense club or role claim"
+      },
+      {
+        "type": "fact",
+        "text": "Bro Hansen joined AGF's youth academy in 2021.",
+        "quote": "Bro Hansen joined AGF's youth academy in 2021"
+      },
+      {
+        "type": "fact",
+        "text": "He signed a three-year contract with Eredivisie club PSV on 3 September 2026.",
+        "quote": "On 3 September 2026, Bro Hansen signed a three-year contract with Eredivisie club PSV."
+      },
+      {
+        "type": "event",
+        "text": "Bro Hansen joined the Norwegian club Bodø/Glimt on a contract until 2027.",
+        "quote": "On 25 January 2025, he joined the Norwegian club Bodø/Glimt on a contract until 2027.",
+        "rejected": true
+      },
+      {
+        "type": "event",
+        "text": "He made his league debut with Bodø/Glimt in a 3–0 Eliteserien win over Hamarkameratene.",
+        "quote": "He made his league debut with Bodø/Glimt in a 3–0 Eliteserien win over Hamarkameratene on 5 April 2025."
+      },
+      {
+        "type": "event",
+        "text": "He made his first appearance for PSV in a Champions League game against RB Leipzig.",
+        "quote": "On 13 October 2026, he made his first appearance for PSV in a Champions League game against RB Leipzig."
+      },
+      {
+        "type": "event",
+        "text": "He first played for the Denmark U16 national team.",
+        "quote": "having first played for the Denmark U16 in April 2024."
+      }
+    ],
+    "drafted_by": "qwen3.6-35b-a3b on agent007",
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
+  },
+  "team": "PSV Eindhoven",
+  "squad_number": 23
+}

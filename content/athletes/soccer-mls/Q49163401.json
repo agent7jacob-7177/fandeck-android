@@ -1,0 +1,136 @@
+{
+  "id": "Q49163401",
+  "name": "Pavel Bucha",
+  "sport": "soccer",
+  "reviewed": false,
+  "description": "Czech association football player",
+  "birth_date": "1998-03-11",
+  "birth_place": "Nelahozeves",
+  "countries": [
+    "Czech Republic"
+  ],
+  "positions": [
+    "midfielder"
+  ],
+  "height_cm": 174,
+  "intro": {
+    "text": "Pavel Bucha is a Czech professional footballer who plays as a midfielder for FC Cincinnati in Major League Soccer and the Czech Republic national team.",
+    "source_url": "https://en.wikipedia.org/wiki/Pavel_Bucha",
+    "licence": "CC BY-SA 4.0"
+  },
+  "photo": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8e/Pavel_Bucha_NYCFC_v_Cincinnati_22_Apr_26-167.jpg/960px-Pavel_Bucha_NYCFC_v_Cincinnati_22_Apr_26-167.jpg",
+    "page_url": "https://commons.wikimedia.org/wiki/File:Pavel_Bucha_NYCFC_v_Cincinnati_22_Apr_26-167.jpg",
+    "credit": "Bryan Berlin",
+    "licence": "CC BY-SA 4.0",
+    "licence_url": "https://creativecommons.org/licenses/by-sa/4.0"
+  },
+  "teams": [
+    {
+      "team_id": "Q20855983",
+      "team_name": "FC Cincinnati",
+      "kind": "club",
+      "start": "2024",
+      "loan": false,
+      "stats": {}
+    },
+    {
+      "team_id": "Q194393",
+      "team_name": "SK Slavia Prague",
+      "kind": "club",
+      "loan": false,
+      "stats": {}
+    }
+  ],
+  "awards": [],
+  "facts": [
+    {
+      "text": "He was named the Czech First League Young Player of the Year for the 2019–20 season.",
+      "source_url": "https://en.wikipedia.org/wiki/Pavel_Bucha"
+    }
+  ],
+  "events": [
+    {
+      "date": "2018-02-17",
+      "kind": "debut",
+      "text": "He made his league debut in Slavia's Fortuna Liga 0–1 loss at Jihlava.",
+      "source_url": "https://en.wikipedia.org/wiki/Pavel_Bucha"
+    },
+    {
+      "date": "2021-10",
+      "kind": "other",
+      "text": "He was called up to the senior Czech Republic squad and was on the bench against Belarus.",
+      "source_url": "https://en.wikipedia.org/wiki/Pavel_Bucha"
+    }
+  ],
+  "links": {
+    "wikipedia": "https://en.wikipedia.org/wiki/Pavel_Bucha"
+  },
+  "sources": [
+    "https://www.wikidata.org/wiki/Q49163401",
+    "https://en.wikipedia.org/wiki/Pavel_Bucha",
+    "https://commons.wikimedia.org/wiki/File:Pavel_Bucha_NYCFC_v_Cincinnati_22_Apr_26-167.jpg"
+  ],
+  "review": {
+    "status": "checked",
+    "flags": [
+      "no_club_stats",
+      "fewer_than_3_facts",
+      "no_national_spell"
+    ],
+    "evidence": [
+      {
+        "type": "fact",
+        "text": "Pavel Bucha was born on 11 March 1998.",
+        "quote": "Pavel Bucha (born 11 March 1998)",
+        "rejected": true,
+        "reason": "check: only repeats the birth date"
+      },
+      {
+        "type": "fact",
+        "text": "He plays as a midfielder for FC Cincinnati in Major League Soccer.",
+        "quote": "plays as a midfielder for FC Cincinnati in Major League Soccer",
+        "rejected": true,
+        "reason": "check: present-tense club or role claim"
+      },
+      {
+        "type": "fact",
+        "text": "Bucha won the Czech First League title with Viktoria Plzeň in the 2021–22 season.",
+        "quote": "Czech First League: 2021–22",
+        "rejected": true
+      },
+      {
+        "type": "fact",
+        "text": "He was named the Czech First League Young Player of the Year for the 2019–20 season.",
+        "quote": "Czech First League Young Player of the Year: 2019–20"
+      },
+      {
+        "type": "event",
+        "text": "He made his league debut in Slavia's Fortuna Liga 0–1 loss at Jihlava.",
+        "quote": "He made his league debut in Slavia's Fortuna Liga 0–1 loss at Jihlava on 17 February 2018."
+      },
+      {
+        "type": "event",
+        "text": "He terminated his contract with Slavia Prague and signed a four-year deal with Viktoria Plzeň.",
+        "quote": "In July, Bucha terminated his contract with Slavia Prague on the grounds that removing him from the first team had constituted a breach of contract by the club. Immediately after, he signed a four-year deal with rivals Viktoria Plzeň.",
+        "rejected": true
+      },
+      {
+        "type": "event",
+        "text": "He was called up to the senior Czech Republic squad and was on the bench against Belarus.",
+        "quote": "In October 2021 he was called up to the senior Czech Republic squad and was on the bench against Belarus."
+      },
+      {
+        "type": "event",
+        "text": "He signed a contract with Major League Soccer club FC Cincinnati until 2026.",
+        "quote": "On 7 February 2024, Bucha signed a contract with Major League Soccer club FC Cincinnati until 2026, with a club option for 2027.",
+        "rejected": true,
+        "reason": "check: transfer that repeats a team spell"
+      }
+    ],
+    "drafted_by": "qwen3.6-35b-a3b on agenta7",
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
+  },
+  "team": "FC Cincinnati",
+  "squad_number": 20
+}

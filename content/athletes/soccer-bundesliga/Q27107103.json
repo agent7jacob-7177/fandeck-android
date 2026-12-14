@@ -1,0 +1,119 @@
+{
+  "id": "Q27107103",
+  "name": "Felix Uduokhai",
+  "sport": "soccer",
+  "reviewed": true,
+  "description": "German association football player",
+  "birth_date": "1997-09-09",
+  "birth_place": "Annaberg-Buchholz",
+  "countries": [
+    "Germany"
+  ],
+  "positions": [
+    "centre-back"
+  ],
+  "height_cm": 192,
+  "intro": {
+    "text": "Felix Ohis Uduokhai is a German professional footballer who plays as a centre-back for Bundesliga club Union Berlin.",
+    "source_url": "https://en.wikipedia.org/wiki/Felix_Uduokhai",
+    "licence": "CC BY-SA 4.0"
+  },
+  "teams": [
+    {
+      "team_id": "Q101859",
+      "team_name": "VfL Wolfsburg",
+      "kind": "club",
+      "loan": false,
+      "stats": {}
+    },
+    {
+      "team_id": "Q314851",
+      "team_name": "Germany national under-21 football team",
+      "kind": "youth",
+      "loan": false,
+      "stats": {}
+    }
+  ],
+  "awards": [],
+  "facts": [
+    {
+      "text": "Uduokhai joined Beşiktaş for €5 million after a loan with a mandatory purchase clause.",
+      "source_url": "https://en.wikipedia.org/wiki/Felix_Uduokhai"
+    }
+  ],
+  "events": [],
+  "links": {
+    "wikipedia": "https://en.wikipedia.org/wiki/Felix_Uduokhai",
+    "instagram": "felixuduokhai97"
+  },
+  "sources": [
+    "https://www.wikidata.org/wiki/Q27107103",
+    "https://en.wikipedia.org/wiki/Felix_Uduokhai"
+  ],
+  "review": {
+    "status": "approved",
+    "flags": [
+      "no_photo",
+      "no_club_stats",
+      "fewer_than_3_facts",
+      "club_not_in_teams",
+      "no_national_spell"
+    ],
+    "evidence": [
+      {
+        "type": "fact",
+        "text": "Felix Uduokhai was born on 9 September 1997.",
+        "quote": "Felix Ohis Uduokhai (born 9 September 1997)",
+        "rejected": true,
+        "reason": "check: only repeats the birth date"
+      },
+      {
+        "type": "fact",
+        "text": "Uduokhai completed a permanent transfer to FC Augsburg for a fee of €9 million.",
+        "quote": "He completed a permanent transfer to the club for a fee of €9 million.",
+        "rejected": true,
+        "reason": "spot check (task 830): quote says 'the club' with no date; teams list would wrongly give Wolfsburg"
+      },
+      {
+        "type": "fact",
+        "text": "Uduokhai joined Beşiktaş for €5 million after a loan with a mandatory purchase clause.",
+        "quote": "Uduokhai joined Beşiktaş for €5 million after a loan with a mandatory purchase clause."
+      },
+      {
+        "type": "event",
+        "text": "Uduokhai moved to Bundesliga side VfL Wolfsburg after 1860 Munich was relegated.",
+        "quote": "In June 2017, after his previous team 1860 Munich had been relegated from 2. Bundesliga to fourth tier Regionalliga Bayern, Uduokhai moved to Bundesliga side VfL Wolfsburg",
+        "rejected": true
+      },
+      {
+        "type": "event",
+        "text": "It was announced that Uduokhai would be on loan to FC Augsburg until the end of the season.",
+        "quote": "On 28 August 2019, it was announced that Uduokhai will be on loan to FC Augsburg until the end of the season.",
+        "rejected": true
+      },
+      {
+        "type": "event",
+        "text": "FC Augsburg confirmed they would use the option to buy in Uduokhai’s loan deal.",
+        "quote": "On 4 June 2020, FC Augsburg confirmed they would use the option to buy in Uduokhai’s loan deal.",
+        "rejected": true
+      },
+      {
+        "type": "event",
+        "text": "Uduokhai was loaned to Süper Lig club Beşiktaş for the 2024–25 season with an option to buy.",
+        "quote": "On 27 August 2024, Uduokhai was loaned to Süper Lig club Beşiktaş for the 2024–25 season with an option to buy.",
+        "rejected": true
+      },
+      {
+        "type": "event",
+        "text": "Uduokhai transferred to Union Berlin permanently.",
+        "quote": "On 27 August 2026, Udokhai transferred to Union Berlin permanently.",
+        "rejected": true
+      }
+    ],
+    "drafted_by": "qwen3.6-35b-a3b on agent7",
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check",
+    "approved_by": "Opus spot check, task 830"
+  },
+  "team": "Union Berlin",
+  "squad_number": 2
+}

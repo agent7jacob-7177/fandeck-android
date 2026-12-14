@@ -2,7 +2,7 @@
   "id": "Q117312887",
   "name": "Fermín López",
   "sport": "soccer",
-  "reviewed": false,
+  "reviewed": true,
   "description": "Spanish association football player",
   "birth_date": "2003-05-11",
   "birth_place": "El Campillo",
@@ -157,7 +157,7 @@
     "https://commons.wikimedia.org/wiki/File:Ferm%C3%ADn_L%C3%B3pez.jpg"
   ],
   "review": {
-    "status": "checked",
+    "status": "approved",
     "flags": [
       "no_national_spell"
     ],
@@ -219,7 +219,8 @@
         "rejected": true
       }
     ],
-    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check",
+    "approved_by": "Opus spot check, task 830"
   },
   "team": "Barcelona",
   "squad_number": 7

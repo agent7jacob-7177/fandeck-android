@@ -2,7 +2,7 @@
   "id": "Q135222025",
   "name": "Bright Ede",
   "sport": "soccer",
-  "reviewed": false,
+  "reviewed": true,
   "description": "Polish footballer",
   "birth_date": "2007-02-18",
   "birth_place": "Warsaw",
@@ -83,12 +83,12 @@
     "https://en.wikipedia.org/wiki/Bright_Ede"
   ],
   "review": {
-    "status": "checked",
+    "status": "approved",
     "flags": [
       "no_photo",
       "fewer_than_3_facts",
-      "position_from_list",
-      "no_national_spell"
+      "no_national_spell",
+      "position_from_list"
     ],
     "evidence": [
       {
@@ -134,7 +134,8 @@
         "rejected": true
       }
     ],
-    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check",
+    "approved_by": "Opus spot check, task 830"
   },
   "team": "Deportivo A Coruña",
   "squad_number": 22

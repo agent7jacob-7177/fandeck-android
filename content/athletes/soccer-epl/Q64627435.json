@@ -2,7 +2,7 @@
   "id": "Q64627435",
   "name": "Caoimhín Kelleher",
   "sport": "soccer",
-  "reviewed": false,
+  "reviewed": true,
   "description": "Irish footballer (born 1998)",
   "birth_date": "1998-11-23",
   "birth_place": "Cork",
@@ -103,10 +103,6 @@
       "source_url": "https://en.wikipedia.org/wiki/Caoimh%C3%ADn_Kelleher"
     },
     {
-      "text": "Kelleher holds the record for the most penalty shootout saves (6) and penalty shootout wins (4) in Liverpool's history.",
-      "source_url": "https://en.wikipedia.org/wiki/Caoimh%C3%ADn_Kelleher"
-    },
-    {
       "text": "Kelleher signed for Brentford in 2025 in a transfer reportedly worth £12.5 million.",
       "source_url": "https://en.wikipedia.org/wiki/Caoimh%C3%ADn_Kelleher"
     }
@@ -135,7 +131,7 @@
     "https://commons.wikimedia.org/wiki/File:Liverpool_FC_gegen_1._FSV_Mainz_05_(Testspiel_23._Juli_2021)_10.jpg"
   ],
   "review": {
-    "status": "checked",
+    "status": "approved",
     "flags": [
       "record_claim",
       "no_national_spell"
@@ -161,7 +157,9 @@
       {
         "type": "fact",
         "text": "Kelleher holds the record for the most penalty shootout saves (6) and penalty shootout wins (4) in Liverpool's history.",
-        "quote": "achieved the record for the most penalty shootout saves (6) and penalty shootout wins (4) in the club's history."
+        "quote": "achieved the record for the most penalty shootout saves (6) and penalty shootout wins (4) in the club's history.",
+        "rejected": true,
+        "reason": "spot check (task 830): present-tense club record with no date"
       },
       {
         "type": "fact",
@@ -198,7 +196,8 @@
         "rejected": true
       }
     ],
-    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check",
+    "approved_by": "Opus spot check, task 830"
   },
   "team": "Brentford",
   "squad_number": 1

@@ -2,7 +2,7 @@
   "id": "Q109853508",
   "name": "Bryan Zaragoza",
   "sport": "soccer",
-  "reviewed": false,
+  "reviewed": true,
   "description": "Spanish association football player",
   "birth_date": "2001-09-09",
   "birth_place": "Málaga",
@@ -143,29 +143,25 @@
     {
       "text": "He joined Granada's youth setup in 2019 from CD Conejito de Málaga.",
       "source_url": "https://en.wikipedia.org/wiki/Bryan_Zaragoza"
-    },
-    {
-      "text": "He was the first Granada player to be called up to the Spain national team since Ángel Castellanos in 1974.",
-      "source_url": "https://en.wikipedia.org/wiki/Bryan_Zaragoza"
     }
   ],
   "events": [
     {
       "date": "2023-08-14",
       "kind": "debut",
-      "text": "Zaragoza made his La Liga debut for Granada against Atlético Madrid.",
+      "text": "Zaragoza made his top-flight debut for Granada, playing the last 9 minutes in a 3–1 away loss to Atlético Madrid.",
       "source_url": "https://en.wikipedia.org/wiki/Bryan_Zaragoza"
     },
     {
       "date": "2024-02-19",
       "kind": "debut",
-      "text": "Zaragoza made his debut for Bayern Munich in a match against VfL Bochum.",
+      "text": "Zaragoza made his debut as a 70th-minute substitute for Joshua Kimmich in a 3–2 defeat against VfL Bochum.",
       "source_url": "https://en.wikipedia.org/wiki/Bryan_Zaragoza"
     },
     {
-      "date": "2023-10-12",
+      "date": "2023-10-08",
       "kind": "milestone",
-      "text": "Zaragoza scored a brace against Barcelona, equaling his previous campaign's total of 5 goals in just nine matches.",
+      "text": "Zaragoza scored a brace in a 2–2 home draw against Barcelona, equalling his previous campaign's total of five goals in just nine matches.",
       "source_url": "https://en.wikipedia.org/wiki/Bryan_Zaragoza"
     }
   ],
@@ -177,7 +173,7 @@
     "https://en.wikipedia.org/wiki/Bryan_Zaragoza"
   ],
   "review": {
-    "status": "checked",
+    "status": "approved",
     "flags": [
       "no_photo",
       "fewer_than_3_facts",
@@ -206,7 +202,9 @@
       {
         "type": "fact",
         "text": "He was the first Granada player to be called up to the Spain national team since Ángel Castellanos in 1974.",
-        "quote": "he became the first Granada player to be called up since Ángel Castellanos in 1974."
+        "quote": "he became the first Granada player to be called up since Ángel Castellanos in 1974.",
+        "rejected": true,
+        "reason": "spot check (task 830): 'first since 1974' record with no date for the call-up in the quote"
       },
       {
         "type": "event",
@@ -222,21 +220,28 @@
       },
       {
         "type": "event",
-        "text": "Zaragoza made his La Liga debut for Granada against Atlético Madrid.",
-        "quote": "Zaragoza made his debut in the top tier of Spanish football on 14 August 2023, playing the last 9 minutes in a 3–1 away loss to Atlético Madrid."
+        "text": "Zaragoza made his top-flight debut for Granada, playing the last 9 minutes in a 3–1 away loss to Atlético Madrid.",
+        "quote": "Zaragoza made his debut in the top tier of Spanish football on 14 August 2023, playing the last 9 minutes in a 3–1 away loss to Atlético Madrid.",
+        "fixed_from": "Zaragoza made his La Liga debut for Granada against Atlético Madrid.",
+        "fix_reason": "spot check (task 830): quote says 'the top tier of Spanish football', not La Liga"
       },
       {
         "type": "event",
-        "text": "Zaragoza made his debut for Bayern Munich in a match against VfL Bochum.",
-        "quote": "Zaragoza made his debut in a 3–2 defeat against VfL Bochum on February 19, 2024, as a substitute in the 70th minute to replace Joshua Kimmich."
+        "text": "Zaragoza made his debut as a 70th-minute substitute for Joshua Kimmich in a 3–2 defeat against VfL Bochum.",
+        "quote": "Zaragoza made his debut in a 3–2 defeat against VfL Bochum on February 19, 2024, as a substitute in the 70th minute to replace Joshua Kimmich.",
+        "fixed_from": "Zaragoza made his debut for Bayern Munich in a match against VfL Bochum.",
+        "fix_reason": "spot check (task 830): quote does not name the club; teams list has Granada and Bayern in February 2024"
       },
       {
         "type": "event",
-        "text": "Zaragoza scored a brace against Barcelona, equaling his previous campaign's total of 5 goals in just nine matches.",
-        "quote": "On 8 October 2023, Zaragoza scored a brace in a 2–2 home draw against Barcelona, equaling the number of goals scored in the previous campaign (5) in just nine matches."
+        "text": "Zaragoza scored a brace in a 2–2 home draw against Barcelona, equalling his previous campaign's total of five goals in just nine matches.",
+        "quote": "On 8 October 2023, Zaragoza scored a brace in a 2–2 home draw against Barcelona, equaling the number of goals scored in the previous campaign (5) in just nine matches.",
+        "fixed_from": "Zaragoza scored a brace against Barcelona, equaling his previous campaign's total of 5 goals in just nine matches.",
+        "fix_reason": "spot check (task 830): quote gives 8 October 2023"
       }
     ],
-    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check",
+    "approved_by": "Opus spot check, task 830"
   },
   "team": "Espanyol",
   "squad_number": 15

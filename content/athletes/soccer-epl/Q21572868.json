@@ -2,7 +2,7 @@
   "id": "Q21572868",
   "name": "Jay Dasilva",
   "sport": "soccer",
-  "reviewed": false,
+  "reviewed": true,
   "description": "Welsh footballer",
   "birth_date": "1998-04-22",
   "birth_place": "Luton",
@@ -62,15 +62,15 @@
   ],
   "events": [
     {
-      "date": "2014-15",
-      "kind": "record",
-      "text": "Dasilva won the FA Youth Cup and UEFA Youth League with Chelsea.",
+      "date": "2015",
+      "kind": "milestone",
+      "text": "Dasilva won the 2014–15 FA Youth Cup and the 2014–15 UEFA Youth League with Chelsea.",
       "source_url": "https://en.wikipedia.org/wiki/Jay_Dasilva"
     },
     {
       "date": "2017-01-14",
       "kind": "debut",
-      "text": "Dasilva made his debut for Charlton Athletic against Millwall.",
+      "text": "Dasilva made his debut for The Addicks against Millwall.",
       "source_url": "https://en.wikipedia.org/wiki/Jay_Dasilva"
     }
   ],
@@ -83,7 +83,7 @@
     "https://commons.wikimedia.org/wiki/File:Jay_Dasilva_2015.jpg"
   ],
   "review": {
-    "status": "checked",
+    "status": "approved",
     "flags": [
       "no_club_stats",
       "record_claim",
@@ -127,13 +127,17 @@
       },
       {
         "type": "event",
-        "text": "Dasilva won the FA Youth Cup and UEFA Youth League with Chelsea.",
-        "quote": "During his second full season with the under-18s, Dasilva won the 2014–15 FA Youth Cup, as well as the 2014–15 UEFA Youth League"
+        "text": "Dasilva won the 2014–15 FA Youth Cup and the 2014–15 UEFA Youth League with Chelsea.",
+        "quote": "During his second full season with the under-18s, Dasilva won the 2014–15 FA Youth Cup, as well as the 2014–15 UEFA Youth League",
+        "fixed_from": "Dasilva won the FA Youth Cup and UEFA Youth League with Chelsea.",
+        "fix_reason": "spot check (task 830): date was the season string; a title, not a record"
       },
       {
         "type": "event",
-        "text": "Dasilva made his debut for Charlton Athletic against Millwall.",
-        "quote": "He made his debut for The Addicks on 14 January 2017, coming on as a substitute for Lewis Page against Millwall."
+        "text": "Dasilva made his debut for The Addicks against Millwall.",
+        "quote": "He made his debut for The Addicks on 14 January 2017, coming on as a substitute for Lewis Page against Millwall.",
+        "fixed_from": "Dasilva made his debut for Charlton Athletic against Millwall.",
+        "fix_reason": "spot check (task 830): quote says The Addicks; teams list has no Charlton"
       },
       {
         "type": "event",
@@ -149,7 +153,8 @@
         "rejected": true
       }
     ],
-    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check",
+    "approved_by": "Opus spot check, task 830"
   },
   "team": "Coventry City",
   "squad_number": 3

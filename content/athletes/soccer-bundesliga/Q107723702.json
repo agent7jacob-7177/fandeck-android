@@ -1,0 +1,130 @@
+{
+  "id": "Q107723702",
+  "name": "Jordy Makengo",
+  "sport": "soccer",
+  "reviewed": false,
+  "description": "French footballer",
+  "birth_date": "2001-08-03",
+  "birth_place": "Saint-Denis",
+  "countries": [
+    "France"
+  ],
+  "positions": [
+    "defender"
+  ],
+  "height_cm": 191,
+  "intro": {
+    "text": "Jordy Makengo Basambundu is a professional footballer who plays as a left-back or centre-back for Bundesliga club SC Freiburg. Born in France, he represents the DR Congo national team.",
+    "source_url": "https://en.wikipedia.org/wiki/Jordy_Makengo",
+    "licence": "CC BY-SA 4.0"
+  },
+  "photo": {
+    "url": "https://upload.wikimedia.org/wikipedia/commons/4/4a/MakengoFreiburg2023.jpg",
+    "page_url": "https://commons.wikimedia.org/wiki/File:MakengoFreiburg2023.jpg",
+    "credit": "ANCHE LEAGUE",
+    "licence": "CC BY-SA 4.0",
+    "licence_url": "https://creativecommons.org/licenses/by-sa/4.0"
+  },
+  "teams": [
+    {
+      "team_id": "Q20631356",
+      "team_name": "SC Freiburg II",
+      "kind": "club",
+      "loan": false,
+      "stats": {}
+    },
+    {
+      "team_id": "Q106394",
+      "team_name": "SC Freiburg",
+      "kind": "club",
+      "loan": false,
+      "stats": {}
+    }
+  ],
+  "awards": [],
+  "facts": [
+    {
+      "text": "Makengo represents the DR Congo national team.",
+      "source_url": "https://en.wikipedia.org/wiki/Jordy_Makengo"
+    }
+  ],
+  "events": [
+    {
+      "date": "2026-09-24",
+      "kind": "other",
+      "text": "Makengo was called up for qualification matches against Equatorial Guinea.",
+      "source_url": "https://en.wikipedia.org/wiki/Jordy_Makengo"
+    }
+  ],
+  "links": {
+    "wikipedia": "https://en.wikipedia.org/wiki/Jordy_Makengo"
+  },
+  "sources": [
+    "https://www.wikidata.org/wiki/Q107723702",
+    "https://en.wikipedia.org/wiki/Jordy_Makengo",
+    "https://commons.wikimedia.org/wiki/File:MakengoFreiburg2023.jpg"
+  ],
+  "review": {
+    "status": "checked",
+    "flags": [
+      "no_club_stats",
+      "fewer_than_3_facts",
+      "no_national_spell",
+      "position_from_list"
+    ],
+    "evidence": [
+      {
+        "type": "fact",
+        "text": "Jordy Makengo was born on 3 August 2001.",
+        "quote": "Jordy Makengo Basambundu (born 3 August 2001)",
+        "rejected": true,
+        "reason": "check: only repeats the birth date"
+      },
+      {
+        "type": "fact",
+        "text": "He plays as a left-back or centre-back for SC Freiburg.",
+        "quote": "plays as a left-back or centre-back for Bundesliga club SC Freiburg",
+        "rejected": true,
+        "reason": "check: present-tense club or role claim"
+      },
+      {
+        "type": "fact",
+        "text": "Makengo represents the DR Congo national team.",
+        "quote": "he represents the DR Congo national team"
+      },
+      {
+        "type": "fact",
+        "text": "He was a runner-up in the 2025–26 UEFA Europa League with SC Freiburg.",
+        "quote": "UEFA Europa League runner-up: 2025–26",
+        "rejected": true
+      },
+      {
+        "type": "event",
+        "text": "Makengo made his international debut in a friendly against Uganda.",
+        "quote": "He made his international debut in their first friendly against Uganda",
+        "rejected": true
+      },
+      {
+        "type": "event",
+        "text": "Makengo was called up for qualification matches against Equatorial Guinea.",
+        "quote": "called up with the DR Congo national team by head coach Sébastien Desabre for the 2027 Africa Cup of Nations qualification matches against Equatorial Guinea (24 September 2026)"
+      },
+      {
+        "type": "event",
+        "text": "Makengo was called up for a qualification match against Zimbabwe.",
+        "quote": "Zimbabwe (28 September)",
+        "rejected": true
+      },
+      {
+        "type": "event",
+        "text": "Makengo was called up for a friendly against Uganda.",
+        "quote": "the 2 friendlies against Uganda (2 and 5 October)",
+        "rejected": true
+      }
+    ],
+    "drafted_by": "qwen3.6-35b-a3b on agent7",
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
+  },
+  "team": "SC Freiburg",
+  "squad_number": 33
+}

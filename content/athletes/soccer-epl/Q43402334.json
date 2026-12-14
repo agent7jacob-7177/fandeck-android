@@ -2,7 +2,7 @@
   "id": "Q43402334",
   "name": "Sandro Tonali",
   "sport": "soccer",
-  "reviewed": false,
+  "reviewed": true,
   "description": "Italian association football player",
   "birth_date": "2000-05-08",
   "birth_place": "Lodi",
@@ -162,7 +162,7 @@
     "https://commons.wikimedia.org/wiki/File:Norway_Italy_-_June_2025_B_03.jpg"
   ],
   "review": {
-    "status": "checked",
+    "status": "approved",
     "flags": [
       "fewer_than_3_facts",
       "no_national_spell"
@@ -226,7 +226,8 @@
         "reason": "check: same quote as a kept fact"
       }
     ],
-    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check",
+    "approved_by": "Opus spot check, task 830"
   },
   "team": "Tottenham Hotspur",
   "squad_number": 16

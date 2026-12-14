@@ -1,0 +1,128 @@
+{
+  "id": "Q128797073",
+  "name": "Ramiz Harakaté",
+  "sport": "soccer",
+  "reviewed": false,
+  "description": "French footballer",
+  "birth_date": "2002-07-13",
+  "birth_place": "Toulouse",
+  "countries": [
+    "France"
+  ],
+  "positions": [
+    "forward"
+  ],
+  "intro": {
+    "text": "Ramiz Harakaté is a French professional footballer who plays as a winger or forward for Austrian Bundesliga club LASK.",
+    "source_url": "https://en.wikipedia.org/wiki/Ramiz_Harakat%C3%A9",
+    "licence": "CC BY-SA 4.0"
+  },
+  "teams": [],
+  "awards": [],
+  "facts": [
+    {
+      "text": "He is of Moroccan descent through his parents.",
+      "source_url": "https://en.wikipedia.org/wiki/Ramiz_Harakat%C3%A9"
+    },
+    {
+      "text": "He made one league appearance for Stade Briochin during the summer of 2021.",
+      "source_url": "https://en.wikipedia.org/wiki/Ramiz_Harakat%C3%A9"
+    },
+    {
+      "text": "He scored five goals in seventeen league appearances for Racing Club de France.",
+      "source_url": "https://en.wikipedia.org/wiki/Ramiz_Harakat%C3%A9"
+    }
+  ],
+  "events": [
+    {
+      "date": "2021",
+      "kind": "other",
+      "text": "Harakaté signed for Stade Briochin.",
+      "source_url": "https://en.wikipedia.org/wiki/Ramiz_Harakat%C3%A9"
+    },
+    {
+      "date": "2024",
+      "kind": "other",
+      "text": "French newspaper Le Télégramme published an article describing his playing style.",
+      "source_url": "https://en.wikipedia.org/wiki/Ramiz_Harakat%C3%A9"
+    },
+    {
+      "date": "2026",
+      "kind": "other",
+      "text": "Harakaté moved to LASK in the summer.",
+      "source_url": "https://en.wikipedia.org/wiki/Ramiz_Harakat%C3%A9"
+    }
+  ],
+  "links": {
+    "wikipedia": "https://en.wikipedia.org/wiki/Ramiz_Harakat%C3%A9"
+  },
+  "sources": [
+    "https://www.wikidata.org/wiki/Q128797073",
+    "https://en.wikipedia.org/wiki/Ramiz_Harakat%C3%A9"
+  ],
+  "review": {
+    "status": "checked",
+    "flags": [
+      "no_photo",
+      "no_teams",
+      "club_not_in_teams",
+      "no_national_spell",
+      "position_from_list"
+    ],
+    "evidence": [
+      {
+        "type": "fact",
+        "text": "Ramiz Harakaté was born on 13 July 2002 in Toulouse, France.",
+        "quote": "Ramiz Harakaté (born 13 July 2002) is a French professional footballer... Born in Toulouse, France",
+        "rejected": true
+      },
+      {
+        "type": "fact",
+        "text": "He is of Moroccan descent through his parents.",
+        "quote": "he is of Moroccan descent through his parents."
+      },
+      {
+        "type": "fact",
+        "text": "Harakaté plays as a winger or forward.",
+        "quote": "Harakaté plays as a winger or forward.",
+        "rejected": true,
+        "reason": "check: present-tense club or role claim"
+      },
+      {
+        "type": "fact",
+        "text": "He made one league appearance for Stade Briochin during the summer of 2021.",
+        "quote": "During the summer of 2021, he signed for French side Stade Briochin, where he made one league appearance and scored zero goals."
+      },
+      {
+        "type": "fact",
+        "text": "He scored five goals in seventeen league appearances for Racing Club de France.",
+        "quote": "Following his stint there, he signed for French side Racing Club de France, where he made seventeen league appearances and scored five goals."
+      },
+      {
+        "type": "event",
+        "text": "Harakaté signed for Stade Briochin.",
+        "quote": "During the summer of 2021, he signed for French side Stade Briochin"
+      },
+      {
+        "type": "event",
+        "text": "French newspaper Le Télégramme published an article describing his playing style.",
+        "quote": "French newspaper Le Télégramme wrote in 2024 that he \"is a natural dribbler, a space-devouring player, a lover of skillful moves and moments of inspiration\"."
+      },
+      {
+        "type": "event",
+        "text": "Harakaté moved to LASK in the summer.",
+        "quote": "In the summer of 2026, Harakaté moved to LASK."
+      },
+      {
+        "type": "event",
+        "text": "He suffered an ACL tear during his debut in the Austrian Cup.",
+        "quote": "In his debut in the Austrian Cup game, he suffered an ACL tear and was expected to miss an extensive period of time recovering.",
+        "rejected": true
+      }
+    ],
+    "drafted_by": "qwen3.6-35b-a3b on agent007",
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
+  },
+  "team": "LASK",
+  "squad_number": 22
+}

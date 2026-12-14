@@ -1,0 +1,123 @@
+{
+  "id": "Q65671579",
+  "name": "Santiago Moreno",
+  "sport": "soccer",
+  "reviewed": false,
+  "description": "Colombian association football player",
+  "birth_date": "2000-04-21",
+  "birth_place": "Cali",
+  "countries": [
+    "Colombia"
+  ],
+  "positions": [
+    "midfielder"
+  ],
+  "height_cm": 178,
+  "intro": {
+    "text": "Santiago Moreno is a Colombian professional footballer who plays as a winger for MLS club FC Dallas, on loan from Fluminense.",
+    "source_url": "https://en.wikipedia.org/wiki/Santiago_Moreno_(footballer)",
+    "licence": "CC BY-SA 4.0"
+  },
+  "photo": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/63/Santiago_Moreno_NY_Red_Bulls_v_FC_Dallas_2_May_2026-61_%28cropped%29.jpg/960px-Santiago_Moreno_NY_Red_Bulls_v_FC_Dallas_2_May_2026-61_%28cropped%29.jpg",
+    "page_url": "https://commons.wikimedia.org/wiki/File:Santiago_Moreno_NY_Red_Bulls_v_FC_Dallas_2_May_2026-61_(cropped).jpg",
+    "credit": "Bryan Berlin",
+    "licence": "CC BY-SA 4.0",
+    "licence_url": "https://creativecommons.org/licenses/by-sa/4.0"
+  },
+  "teams": [
+    {
+      "team_id": "Q1031200",
+      "team_name": "Portland Timbers",
+      "kind": "club",
+      "start": "2021",
+      "end": "2025",
+      "loan": false,
+      "stats": {}
+    },
+    {
+      "team_id": "Q642291",
+      "team_name": "FC Dallas",
+      "kind": "club",
+      "start": "2026",
+      "loan": false,
+      "stats": {}
+    },
+    {
+      "team_id": "Q391987",
+      "team_name": "América de Cali",
+      "kind": "club",
+      "loan": false,
+      "stats": {}
+    }
+  ],
+  "awards": [],
+  "facts": [
+    {
+      "text": "He signed with the Portland Timbers on 29 July 2021.",
+      "source_url": "https://en.wikipedia.org/wiki/Santiago_Moreno_(footballer)"
+    }
+  ],
+  "events": [
+    {
+      "date": "2021-12-04",
+      "kind": "milestone",
+      "text": "Moreno scored for the Timbers against Real Salt Lake in the 2021 MLS Cup Playoffs.",
+      "source_url": "https://en.wikipedia.org/wiki/Santiago_Moreno_(footballer)"
+    }
+  ],
+  "links": {
+    "wikipedia": "https://en.wikipedia.org/wiki/Santiago_Moreno_(footballer)"
+  },
+  "sources": [
+    "https://www.wikidata.org/wiki/Q65671579",
+    "https://en.wikipedia.org/wiki/Santiago_Moreno_(footballer)",
+    "https://commons.wikimedia.org/wiki/File:Santiago_Moreno_NY_Red_Bulls_v_FC_Dallas_2_May_2026-61_(cropped).jpg"
+  ],
+  "review": {
+    "status": "checked",
+    "flags": [
+      "no_club_stats",
+      "fewer_than_3_facts",
+      "position_differs_from_list",
+      "no_national_spell"
+    ],
+    "evidence": [
+      {
+        "type": "fact",
+        "text": "Santiago Moreno was born on 21 April 2000.",
+        "quote": "Santiago Moreno (born 21 April 2000)",
+        "rejected": true,
+        "reason": "check: only repeats the birth date"
+      },
+      {
+        "type": "fact",
+        "text": "He is a Colombian professional footballer who plays as a winger.",
+        "quote": "is a Colombian professional footballer who plays as a winger",
+        "rejected": true,
+        "reason": "check: present-tense club or role claim"
+      },
+      {
+        "type": "fact",
+        "text": "He signed with the Portland Timbers on 29 July 2021.",
+        "quote": "On 29 July 2021, Moreno signed with MLS side Portland Timbers"
+      },
+      {
+        "type": "event",
+        "text": "Moreno signed with the MLS side Portland Timbers on a contract until 2025.",
+        "quote": "On 29 July 2021, Moreno signed with MLS side Portland Timbers on a contract until 2025.",
+        "rejected": true,
+        "reason": "check: transfer that repeats a team spell"
+      },
+      {
+        "type": "event",
+        "text": "Moreno scored for the Timbers against Real Salt Lake in the 2021 MLS Cup Playoffs.",
+        "quote": "On 4 December 2021, Moreno scored for the Timbers against MLS side Real Salt Lake in the 2021 MLS Cup Playoffs"
+      }
+    ],
+    "drafted_by": "qwen3.6-35b-a3b on agenta7",
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
+  },
+  "team": "FC Dallas",
+  "squad_number": 10
+}

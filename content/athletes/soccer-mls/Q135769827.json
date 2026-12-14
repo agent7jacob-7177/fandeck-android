@@ -1,0 +1,98 @@
+{
+  "id": "Q135769827",
+  "name": "Robert Turdean",
+  "sport": "soccer",
+  "reviewed": true,
+  "description": "American soccer player",
+  "birth_date": "2010-01-14",
+  "birth_place": "Niles",
+  "countries": [
+    "United States"
+  ],
+  "positions": [
+    "midfielder"
+  ],
+  "intro": {
+    "text": "Robert Turdean is an American professional soccer player who plays as a midfielder. He signed with the Major League Soccer club Chicago Fire FC as a Homegrown Player through 2028 with club options for 2029 and 2030, as announced on 22 January 2025. His initial contract is the second-most expensive Homegrown contract in MLS history.",
+    "source_url": "https://en.wikipedia.org/wiki/Robert_Turdean",
+    "licence": "CC BY-SA 4.0"
+  },
+  "teams": [],
+  "awards": [],
+  "facts": [
+    {
+      "text": "He signed with Chicago Fire FC as a Homegrown Player through 2028.",
+      "source_url": "https://en.wikipedia.org/wiki/Robert_Turdean"
+    }
+  ],
+  "events": [
+    {
+      "date": "2025-07-02",
+      "kind": "milestone",
+      "text": "Turdean was named to the 2025 MLS Next All-Star Game.",
+      "source_url": "https://en.wikipedia.org/wiki/Robert_Turdean"
+    }
+  ],
+  "links": {
+    "wikipedia": "https://en.wikipedia.org/wiki/Robert_Turdean"
+  },
+  "sources": [
+    "https://www.wikidata.org/wiki/Q135769827",
+    "https://en.wikipedia.org/wiki/Robert_Turdean"
+  ],
+  "review": {
+    "status": "approved",
+    "flags": [
+      "no_photo",
+      "no_teams",
+      "fewer_than_3_facts",
+      "record_claim",
+      "club_not_in_teams",
+      "no_national_spell"
+    ],
+    "evidence": [
+      {
+        "type": "fact",
+        "text": "Robert Turdean was born on January 14, 2010.",
+        "quote": "Robert Turdean (born January 14, 2010)",
+        "rejected": true,
+        "reason": "check: only repeats the birth date"
+      },
+      {
+        "type": "fact",
+        "text": "Turdean plays as a midfielder.",
+        "quote": "plays as a midfielder",
+        "rejected": true,
+        "reason": "check: present-tense club or role claim"
+      },
+      {
+        "type": "fact",
+        "text": "He signed with Chicago Fire FC as a Homegrown Player through 2028.",
+        "quote": "signed with the Major League Soccer club Chicago Fire FC as a Homegrown Player through 2028"
+      },
+      {
+        "type": "fact",
+        "text": "His initial contract was the second-most expensive Homegrown contract in MLS history.",
+        "quote": "His initial contract is the second-most expensive Homegrown contract in MLS history.",
+        "rejected": true,
+        "reason": "spot check (task 830): present-tense ranking (\"is the second-most expensive\") with no date in the quote"
+      },
+      {
+        "type": "event",
+        "text": "Robert Turdean's signing with Chicago Fire FC was announced.",
+        "quote": "as announced on 22 January 2025",
+        "rejected": true
+      },
+      {
+        "type": "event",
+        "text": "Turdean was named to the 2025 MLS Next All-Star Game.",
+        "quote": "On 2 July 2025, it was announced that Turdean had been named to the 2025 MLS Next All-Star Game."
+      }
+    ],
+    "drafted_by": "qwen3.6-35b-a3b on agenta7",
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check",
+    "approved_by": "Opus spot check, task 830"
+  },
+  "team": "Chicago Fire FC",
+  "squad_number": 37
+}

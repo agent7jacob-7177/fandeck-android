@@ -1,0 +1,122 @@
+{
+  "id": "Q42303279",
+  "name": "Alessio Castro-Montes",
+  "sport": "soccer",
+  "reviewed": false,
+  "description": "association football player",
+  "birth_date": "1999-05-17",
+  "birth_place": "Sint-Truiden",
+  "countries": [
+    "Belgium"
+  ],
+  "positions": [
+    "midfielder"
+  ],
+  "height_cm": 174,
+  "intro": {
+    "text": "Alessio Daniel Castro-Montes is a Belgian professional footballer who plays as a midfielder for German Bundesliga club 1. FC Köln.",
+    "source_url": "https://en.wikipedia.org/wiki/Alessio_Castro-Montes",
+    "licence": "CC BY-SA 4.0"
+  },
+  "photo": {
+    "url": "https://upload.wikimedia.org/wikipedia/commons/a/ab/Eupen-rupel_boom_2.jpg",
+    "page_url": "https://commons.wikimedia.org/wiki/File:Eupen-rupel_boom_2.jpg",
+    "credit": "KAS Eupen fan",
+    "licence": "CC BY-SA 4.0",
+    "licence_url": "https://creativecommons.org/licenses/by-sa/4.0"
+  },
+  "teams": [
+    {
+      "team_id": "Q138248",
+      "team_name": "Sint-Truidense V.V.",
+      "kind": "club",
+      "loan": false,
+      "stats": {}
+    }
+  ],
+  "awards": [],
+  "facts": [
+    {
+      "text": "Castro-Montes moved to 1. FC Köln on 1 September 2025.",
+      "source_url": "https://en.wikipedia.org/wiki/Alessio_Castro-Montes"
+    }
+  ],
+  "events": [
+    {
+      "date": "2019-06-17",
+      "kind": "other",
+      "text": "Eupen announced they had sold Castro-Montes to KAA Gent.",
+      "source_url": "https://en.wikipedia.org/wiki/Alessio_Castro-Montes"
+    },
+    {
+      "date": "2023-09-01",
+      "kind": "other",
+      "text": "Castro-Montes signed a three-year contract with Union SG.",
+      "source_url": "https://en.wikipedia.org/wiki/Alessio_Castro-Montes"
+    }
+  ],
+  "links": {
+    "wikipedia": "https://en.wikipedia.org/wiki/Alessio_Castro-Montes"
+  },
+  "sources": [
+    "https://www.wikidata.org/wiki/Q42303279",
+    "https://en.wikipedia.org/wiki/Alessio_Castro-Montes",
+    "https://commons.wikimedia.org/wiki/File:Eupen-rupel_boom_2.jpg"
+  ],
+  "review": {
+    "status": "checked",
+    "flags": [
+      "no_club_stats",
+      "fewer_than_3_facts",
+      "club_not_in_teams",
+      "no_national_spell"
+    ],
+    "evidence": [
+      {
+        "type": "fact",
+        "text": "Alessio Castro-Montes was born on 17 May 1997.",
+        "quote": "Alessio Daniel Castro-Montes (born 17 May 1997)",
+        "rejected": true,
+        "reason": "check: only repeats the birth date"
+      },
+      {
+        "type": "fact",
+        "text": "He won the Belgian Cup with Gent in the 2021–22 season.",
+        "quote": "Belgian Cup: 2021–22",
+        "rejected": true
+      },
+      {
+        "type": "fact",
+        "text": "He won the Belgian Pro League with Union SG in the 2024–25 season.",
+        "quote": "Belgian Pro League: 2024–25",
+        "rejected": true
+      },
+      {
+        "type": "fact",
+        "text": "Castro-Montes moved to 1. FC Köln on 1 September 2025.",
+        "quote": "On 1 September 2025, Castro-Montes moved to 1. FC Köln in Germany on a three-season deal."
+      },
+      {
+        "type": "event",
+        "text": "Eupen announced they had sold Castro-Montes to KAA Gent.",
+        "quote": "On 17 June 2019, Eupen announced that they had sold Castro-Montes to KAA Gent."
+      },
+      {
+        "type": "event",
+        "text": "Castro-Montes signed a three-year contract with Union SG.",
+        "quote": "On 1 September 2023, Castro-Montes signed a three-year contract with Union SG."
+      },
+      {
+        "type": "event",
+        "text": "Castro-Montes moved to 1. FC Köln in Germany on a three-season deal.",
+        "quote": "On 1 September 2025, Castro-Montes moved to 1. FC Köln in Germany on a three-season deal.",
+        "rejected": true,
+        "reason": "check: same quote as a kept fact"
+      }
+    ],
+    "drafted_by": "qwen3.6-35b-a3b on agent07",
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
+  },
+  "team": "1. FC Köln",
+  "squad_number": 17
+}

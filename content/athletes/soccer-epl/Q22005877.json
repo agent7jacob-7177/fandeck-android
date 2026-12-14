@@ -2,7 +2,7 @@
   "id": "Q22005877",
   "name": "Kostas Tsimikas",
   "sport": "soccer",
-  "reviewed": false,
+  "reviewed": true,
   "description": "Greek association football player",
   "birth_date": "1996-05-12",
   "birth_place": "Thessaloniki",
@@ -146,7 +146,7 @@
     {
       "date": "2017-02-17",
       "kind": "debut",
-      "text": "Tsimikas scored a goal in his debut for Esbjerg against Sønderjyske.",
+      "text": "Tsimikas scored on his debut with the club, a 3–0 home win against Sønderjyske.",
       "source_url": "https://en.wikipedia.org/wiki/Kostas_Tsimikas"
     },
     {
@@ -172,7 +172,7 @@
     "https://commons.wikimedia.org/wiki/File:2022-07-21_Fu%C3%9Fball,_M%C3%A4nner,Freundschaftsspiel,_RB_Leipzig_-_FC_Liverpool_1DX_2184_by_Stepro.jpg"
   ],
   "review": {
-    "status": "checked",
+    "status": "approved",
     "flags": [
       "record_claim",
       "no_national_spell"
@@ -206,8 +206,10 @@
       },
       {
         "type": "event",
-        "text": "Tsimikas scored a goal in his debut for Esbjerg against Sønderjyske.",
-        "quote": "On 17 February 2017, in his debut with the club, he scored a goal in a 3–0 home win game against Sønderjyske."
+        "text": "Tsimikas scored on his debut with the club, a 3–0 home win against Sønderjyske.",
+        "quote": "On 17 February 2017, in his debut with the club, he scored a goal in a 3–0 home win game against Sønderjyske.",
+        "fixed_from": "Tsimikas scored a goal in his debut for Esbjerg against Sønderjyske.",
+        "fix_reason": "spot check (task 830): quote says 'the club'; teams list has two clubs in February 2017"
       },
       {
         "type": "event",
@@ -226,7 +228,8 @@
         "quote": "On 23 December 2023, he suffered a broken collarbone following a physical challenge with Bukayo Saka in a 1–1 league draw against Arsenal."
       }
     ],
-    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check",
+    "approved_by": "Opus spot check, task 830"
   },
   "team": "Liverpool",
   "squad_number": 21

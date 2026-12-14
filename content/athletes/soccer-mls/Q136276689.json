@@ -1,0 +1,133 @@
+{
+  "id": "Q136276689",
+  "name": "Cooper Sanchez",
+  "sport": "soccer",
+  "reviewed": true,
+  "description": "American soccer player",
+  "birth_date": "2008-03-26",
+  "birth_place": "Seattle",
+  "countries": [
+    "United States"
+  ],
+  "positions": [
+    "midfielder"
+  ],
+  "intro": {
+    "text": "Cooper Wyatt Sanchez is an American professional soccer player who plays as a central midfielder for Atlanta United FC in Major League Soccer.",
+    "source_url": "https://en.wikipedia.org/wiki/Cooper_Sanchez",
+    "licence": "CC BY-SA 4.0"
+  },
+  "photo": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/50/New_York_Red_Bulls_VS_Atlanta_United_FC_-_Cooper_Sanchez_-_Event_photograph_-_2026-11-07_-_056.jpg/960px-New_York_Red_Bulls_VS_Atlanta_United_FC_-_Cooper_Sanchez_-_Event_photograph_-_2026-11-07_-_056.jpg",
+    "page_url": "https://commons.wikimedia.org/wiki/File:New_York_Red_Bulls_VS_Atlanta_United_FC_-_Cooper_Sanchez_-_Event_photograph_-_2026-11-07_-_056.jpg",
+    "credit": "Yang Li",
+    "licence": "CC BY-SA 4.0",
+    "licence_url": "https://creativecommons.org/licenses/by-sa/4.0"
+  },
+  "teams": [
+    {
+      "team_id": "Q16836317",
+      "team_name": "Atlanta United FC",
+      "kind": "club",
+      "start": "2025",
+      "loan": false,
+      "stats": {}
+    }
+  ],
+  "awards": [],
+  "facts": [],
+  "events": [
+    {
+      "date": "2023",
+      "kind": "milestone",
+      "text": "Sanchez became the youngest player in club history to appear for Atlanta United 2.",
+      "source_url": "https://en.wikipedia.org/wiki/Cooper_Sanchez"
+    },
+    {
+      "date": "2024-07-02",
+      "kind": "other",
+      "text": "He signed his first professional contract with Atlanta United 2.",
+      "source_url": "https://en.wikipedia.org/wiki/Cooper_Sanchez"
+    },
+    {
+      "date": "2025-08-06",
+      "kind": "debut",
+      "text": "He made his senior debut with Atlanta United in a 4–1 Leagues Cup win over Atlas F.C.",
+      "source_url": "https://en.wikipedia.org/wiki/Cooper_Sanchez"
+    }
+  ],
+  "links": {
+    "wikipedia": "https://en.wikipedia.org/wiki/Cooper_Sanchez"
+  },
+  "sources": [
+    "https://www.wikidata.org/wiki/Q136276689",
+    "https://en.wikipedia.org/wiki/Cooper_Sanchez",
+    "https://commons.wikimedia.org/wiki/File:New_York_Red_Bulls_VS_Atlanta_United_FC_-_Cooper_Sanchez_-_Event_photograph_-_2026-11-07_-_056.jpg"
+  ],
+  "review": {
+    "status": "approved",
+    "flags": [
+      "no_club_stats",
+      "fewer_than_3_facts",
+      "record_claim",
+      "no_national_spell"
+    ],
+    "evidence": [
+      {
+        "type": "fact",
+        "text": "Cooper Sanchez was born on March 26, 2008.",
+        "quote": "born March 26, 2008",
+        "rejected": true,
+        "reason": "check: only repeats the birth date"
+      },
+      {
+        "type": "fact",
+        "text": "He plays as a central midfielder.",
+        "quote": "plays as a central midfielder",
+        "rejected": true,
+        "reason": "check: present-tense club or role claim"
+      },
+      {
+        "type": "fact",
+        "text": "Sanchez became the youngest player in club history to appear for Atlanta United 2 in 2023.",
+        "quote": "In 2023, Sanchez became the youngest player in club history to appear for Atlanta United 2",
+        "rejected": true,
+        "reason": "spot check (task 830): repeats event E0 (same 2023 club record)"
+      },
+      {
+        "type": "fact",
+        "text": "His brother Dennis is the head coach of New Mexico United.",
+        "quote": "Sanchez's brother, Dennis, is the head coach of USL Championship club New Mexico United.",
+        "rejected": true,
+        "reason": "spot check (task 830): about his brother, not the player; present tense"
+      },
+      {
+        "type": "event",
+        "text": "Sanchez became the youngest player in club history to appear for Atlanta United 2.",
+        "quote": "In 2023, Sanchez became the youngest player in club history to appear for Atlanta United 2, the club's reserve team in the MLS Next Pro."
+      },
+      {
+        "type": "event",
+        "text": "He signed his first professional contract with Atlanta United 2.",
+        "quote": "On July 2, 2024, he signed his first professional contract with Atlanta United 2."
+      },
+      {
+        "type": "event",
+        "text": "He signed a contract with the senior Atlanta United side as a Homegrown Player.",
+        "quote": "On August 5, 2025, he signed a contract with the senior Atlanta United side as a Homegrown Player running through 2026, with options for 2027 and 2028.",
+        "rejected": true,
+        "reason": "check: transfer that repeats a team spell"
+      },
+      {
+        "type": "event",
+        "text": "He made his senior debut with Atlanta United in a 4–1 Leagues Cup win over Atlas F.C.",
+        "quote": "He made his senior debut with Atlanta United in a 4–1 Leagues Cup win over Atlas F.C. on August 6, 2025."
+      }
+    ],
+    "drafted_by": "qwen3.6-35b-a3b on agenta7",
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check",
+    "approved_by": "Opus spot check, task 830"
+  },
+  "team": "Atlanta United FC",
+  "squad_number": 48
+}

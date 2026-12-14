@@ -1,0 +1,115 @@
+{
+  "id": "Q134722733",
+  "name": "Enzo Duarte",
+  "sport": "soccer",
+  "reviewed": false,
+  "description": "Luxembourgish footballer (born 2009)",
+  "birth_date": "2009-01-28",
+  "birth_place": "Luxembourg",
+  "countries": [
+    "Luxembourg"
+  ],
+  "positions": [
+    "midfielder"
+  ],
+  "height_cm": 186,
+  "intro": {
+    "text": "Enzo de Pina Duarte dos Santos is a Luxembourgish professional footballer who plays as a midfielder for Bundesliga club Borussia Dortmund and the Luxembourg national team.",
+    "source_url": "https://en.wikipedia.org/wiki/Enzo_dos_Santos",
+    "licence": "CC BY-SA 4.0"
+  },
+  "teams": [],
+  "awards": [],
+  "facts": [
+    {
+      "text": "He moved to the Borussia Dortmund youth academy in January 2025.",
+      "source_url": "https://en.wikipedia.org/wiki/Enzo_dos_Santos"
+    }
+  ],
+  "events": [
+    {
+      "date": "2025-03",
+      "kind": "other",
+      "text": "He was first called to the Luxembourg senior team for friendlies against Sweden and Switzerland.",
+      "source_url": "https://en.wikipedia.org/wiki/Enzo_dos_Santos"
+    },
+    {
+      "date": "2026-08-19",
+      "kind": "other",
+      "text": "He signed a professional long-term contract with Borussia Dortmund.",
+      "source_url": "https://en.wikipedia.org/wiki/Enzo_dos_Santos"
+    }
+  ],
+  "links": {
+    "wikipedia": "https://en.wikipedia.org/wiki/Enzo_dos_Santos"
+  },
+  "sources": [
+    "https://www.wikidata.org/wiki/Q134722733",
+    "https://en.wikipedia.org/wiki/Enzo_dos_Santos"
+  ],
+  "review": {
+    "status": "checked",
+    "flags": [
+      "no_photo",
+      "no_teams",
+      "fewer_than_3_facts",
+      "club_not_in_teams",
+      "no_national_spell",
+      "name_differs",
+      "position_from_list"
+    ],
+    "evidence": [
+      {
+        "type": "fact",
+        "text": "Enzo Duarte was born on 28 January 2009.",
+        "quote": "born 28 January 2009",
+        "rejected": true,
+        "reason": "check: only repeats the birth date"
+      },
+      {
+        "type": "fact",
+        "text": "He is a midfielder who plays for Borussia Dortmund and the Luxembourg national team.",
+        "quote": "plays as a midfielder for Bundesliga club Borussia Dortmund and the Luxembourg national team",
+        "rejected": true
+      },
+      {
+        "type": "fact",
+        "text": "He moved to the Borussia Dortmund youth academy in January 2025.",
+        "quote": "moving to the youth academy of German club Borussia Dortmund in January 2025"
+      },
+      {
+        "type": "fact",
+        "text": "He made his senior international debut for Luxembourg on 10 June 2025.",
+        "quote": "making his debut against the Republic of Ireland on 10 June 2025",
+        "rejected": true
+      },
+      {
+        "type": "event",
+        "text": "Enzo Duarte joined the youth academy of Borussia Dortmund.",
+        "quote": "moving to the youth academy of German club Borussia Dortmund in January 2025",
+        "rejected": true,
+        "reason": "check: same quote as a kept fact"
+      },
+      {
+        "type": "event",
+        "text": "He was first called to the Luxembourg senior team for friendlies against Sweden and Switzerland.",
+        "quote": "In March 2025, he was first called to the Luxembourg senior team for two friendlies against Sweden and Switzerland"
+      },
+      {
+        "type": "event",
+        "text": "He made his debut for the Luxembourg national team against the Republic of Ireland.",
+        "quote": "making his debut against the Republic of Ireland on 10 June 2025",
+        "rejected": true
+      },
+      {
+        "type": "event",
+        "text": "He signed a professional long-term contract with Borussia Dortmund.",
+        "quote": "On 19 August 2026, he signed a professional long-term contract with Borussia"
+      }
+    ],
+    "drafted_by": "qwen3.6-35b-a3b on agent7",
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
+  },
+  "team": "Borussia Dortmund",
+  "squad_number": 44
+}

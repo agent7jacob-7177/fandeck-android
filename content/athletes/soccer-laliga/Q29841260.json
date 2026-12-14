@@ -2,7 +2,7 @@
   "id": "Q29841260",
   "name": "Juan Foyth",
   "sport": "soccer",
-  "reviewed": false,
+  "reviewed": true,
   "description": "Argentine association football player",
   "birth_date": "1998-01-12",
   "birth_place": "La Plata",
@@ -115,7 +115,7 @@
     "https://commons.wikimedia.org/wiki/File:Juan_Foyth_2017.jpg"
   ],
   "review": {
-    "status": "checked",
+    "status": "approved",
     "flags": [
       "no_national_spell"
     ],
@@ -178,7 +178,8 @@
         "rejected": true
       }
     ],
-    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check",
+    "approved_by": "Opus spot check, task 830"
   },
   "team": "Villarreal",
   "squad_number": 8

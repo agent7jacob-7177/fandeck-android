@@ -2,7 +2,7 @@
   "id": "Q348813",
   "name": "Fraser Forster",
   "sport": "soccer",
-  "reviewed": false,
+  "reviewed": true,
   "description": "English association football player (born 1988)",
   "birth_date": "1988-03-17",
   "birth_place": "Hexham",
@@ -171,12 +171,7 @@
     }
   ],
   "awards": [],
-  "facts": [
-    {
-      "text": "Forster holds the Scottish top division record of 1,256 minutes without conceding a goal.",
-      "source_url": "https://en.wikipedia.org/wiki/Fraser_Forster"
-    }
-  ],
+  "facts": [],
   "events": [
     {
       "date": "2014-02-22",
@@ -194,7 +189,7 @@
     "https://commons.wikimedia.org/wiki/File:Fraser_Forster_09052026_(1).jpg"
   ],
   "review": {
-    "status": "checked",
+    "status": "approved",
     "flags": [
       "fewer_than_3_facts",
       "record_claim",
@@ -211,7 +206,9 @@
       {
         "type": "fact",
         "text": "Forster holds the Scottish top division record of 1,256 minutes without conceding a goal.",
-        "quote": "holds the Scottish top division record of 1,256 minutes without conceding a goal"
+        "quote": "holds the Scottish top division record of 1,256 minutes without conceding a goal",
+        "rejected": true,
+        "reason": "spot check (task 830): present-tense record with no date; the dated event is kept"
       },
       {
         "type": "fact",
@@ -262,7 +259,8 @@
         "reason": "check: transfer that repeats a team spell"
       }
     ],
-    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check",
+    "approved_by": "Opus spot check, task 830"
   },
   "team": "Bournemouth",
   "squad_number": 17

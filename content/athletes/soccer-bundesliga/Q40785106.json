@@ -1,0 +1,111 @@
+{
+  "id": "Q40785106",
+  "name": "Janik Bachmann",
+  "sport": "soccer",
+  "reviewed": false,
+  "description": "German footballer",
+  "birth_date": "1996-05-06",
+  "birth_place": "Groß-Umstadt",
+  "countries": [
+    "Germany"
+  ],
+  "positions": [
+    "midfielder"
+  ],
+  "height_cm": 196,
+  "intro": {
+    "text": "Janik Jay Bachmann is a German professional footballer who plays as a midfielder for Bundesliga club Schalke 04.",
+    "source_url": "https://en.wikipedia.org/wiki/Janik_Bachmann",
+    "licence": "CC BY-SA 4.0"
+  },
+  "photo": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d8/JanikBachmann.jpg/960px-JanikBachmann.jpg",
+    "page_url": "https://commons.wikimedia.org/wiki/File:JanikBachmann.jpg",
+    "credit": "Silesia711",
+    "licence": "CC BY-SA 4.0",
+    "licence_url": "https://creativecommons.org/licenses/by-sa/4.0"
+  },
+  "teams": [
+    {
+      "team_id": "Q33748",
+      "team_name": "Hannover 96",
+      "kind": "club",
+      "loan": false,
+      "stats": {}
+    }
+  ],
+  "awards": [],
+  "facts": [
+    {
+      "text": "Janik Bachmann signed with Schalke 04 on a free transfer on 29 May 2024.",
+      "source_url": "https://en.wikipedia.org/wiki/Janik_Bachmann"
+    }
+  ],
+  "events": [
+    {
+      "date": "2024-05-29",
+      "kind": "other",
+      "text": "Schalke 04 announced the signing of Janik Bachmann on a free transfer until 30 June 2027.",
+      "source_url": "https://en.wikipedia.org/wiki/Janik_Bachmann"
+    }
+  ],
+  "links": {
+    "wikipedia": "https://en.wikipedia.org/wiki/Janik_Bachmann"
+  },
+  "sources": [
+    "https://www.wikidata.org/wiki/Q40785106",
+    "https://en.wikipedia.org/wiki/Janik_Bachmann",
+    "https://commons.wikimedia.org/wiki/File:JanikBachmann.jpg"
+  ],
+  "review": {
+    "status": "checked",
+    "flags": [
+      "no_club_stats",
+      "fewer_than_3_facts",
+      "club_not_in_teams",
+      "no_national_spell"
+    ],
+    "evidence": [
+      {
+        "type": "fact",
+        "text": "Janik Bachmann was born on 6 May 1996.",
+        "quote": "Janik Jay Bachmann (born 6 May 1996)",
+        "rejected": true,
+        "reason": "check: only repeats the birth date"
+      },
+      {
+        "type": "fact",
+        "text": "Janik Bachmann plays as a midfielder.",
+        "quote": "plays as a midfielder",
+        "rejected": true,
+        "reason": "check: present-tense club or role claim"
+      },
+      {
+        "type": "fact",
+        "text": "Janik Bachmann signed with Schalke 04 on a free transfer on 29 May 2024.",
+        "quote": "On 29 May 2024, Schalke 04 announced that they had signed Bachmann on a free transfer"
+      },
+      {
+        "type": "fact",
+        "text": "Janik Bachmann won the 2. Bundesliga title with Schalke 04 in the 2025–26 season.",
+        "quote": "2. Bundesliga: 2025–26",
+        "rejected": true
+      },
+      {
+        "type": "event",
+        "text": "Schalke 04 announced the signing of Janik Bachmann on a free transfer until 30 June 2027.",
+        "quote": "On 29 May 2024, Schalke 04 announced that they had signed Bachmann on a free transfer until 30 June 2027."
+      },
+      {
+        "type": "event",
+        "text": "Career statistics for Janik Bachmann were recorded as of 10 October 2026.",
+        "quote": "As of match played 10 October 2026",
+        "rejected": true
+      }
+    ],
+    "drafted_by": "qwen3.6-35b-a3b on agent07",
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
+  },
+  "team": "Schalke 04",
+  "squad_number": 14
+}

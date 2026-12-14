@@ -1,0 +1,125 @@
+{
+  "id": "Q40854708",
+  "name": "Gijs Smal",
+  "sport": "soccer",
+  "reviewed": false,
+  "description": "Dutch association football player",
+  "birth_date": "1997-08-31",
+  "birth_place": "De Rijp",
+  "countries": [
+    "Netherlands"
+  ],
+  "positions": [
+    "centre-back"
+  ],
+  "height_cm": 183,
+  "intro": {
+    "text": "Gijs Smal is a Dutch professional footballer who plays as a left-back for Eredivisie club Feyenoord.",
+    "source_url": "https://en.wikipedia.org/wiki/Gijs_Smal",
+    "licence": "CC BY-SA 4.0"
+  },
+  "photo": {
+    "url": "https://upload.wikimedia.org/wikipedia/commons/5/5c/Gijs_Smal.jpg",
+    "page_url": "https://commons.wikimedia.org/wiki/File:Gijs_Smal.jpg",
+    "credit": "Basnoordwijk",
+    "licence": "CC BY-SA 4.0",
+    "licence_url": "https://creativecommons.org/licenses/by-sa/4.0"
+  },
+  "teams": [
+    {
+      "team_id": "Q738060",
+      "team_name": "FC Volendam",
+      "kind": "club",
+      "loan": false,
+      "stats": {}
+    }
+  ],
+  "awards": [],
+  "facts": [
+    {
+      "text": "Smal won the Derde Divisie Sunday title with the reserve team Jong Volendam.",
+      "source_url": "https://en.wikipedia.org/wiki/Gijs_Smal"
+    },
+    {
+      "text": "Smal received Eredivisie Team of the Month honors in May, August, November 2022, and January 2023.",
+      "source_url": "https://en.wikipedia.org/wiki/Gijs_Smal"
+    }
+  ],
+  "events": [
+    {
+      "date": "2017-09-22",
+      "kind": "debut",
+      "text": "Smal made his Eerste Divisie debut for FC Volendam against De Graafschap.",
+      "source_url": "https://en.wikipedia.org/wiki/Gijs_Smal"
+    }
+  ],
+  "links": {
+    "wikipedia": "https://en.wikipedia.org/wiki/Gijs_Smal"
+  },
+  "sources": [
+    "https://www.wikidata.org/wiki/Q40854708",
+    "https://en.wikipedia.org/wiki/Gijs_Smal",
+    "https://commons.wikimedia.org/wiki/File:Gijs_Smal.jpg"
+  ],
+  "review": {
+    "status": "checked",
+    "flags": [
+      "no_club_stats",
+      "fewer_than_3_facts",
+      "club_not_in_teams",
+      "no_national_spell"
+    ],
+    "evidence": [
+      {
+        "type": "fact",
+        "text": "Gijs Smal was born on 31 August 1997.",
+        "quote": "Gijs Smal (born 31 August 1997)",
+        "rejected": true,
+        "reason": "check: only repeats the birth date"
+      },
+      {
+        "type": "fact",
+        "text": "Smal won the Derde Divisie Sunday title with the reserve team Jong Volendam.",
+        "quote": "he did become champion of the Derde Divisie Sunday with the reserve team, Jong Volendam."
+      },
+      {
+        "type": "fact",
+        "text": "Smal recorded six goals and ten assists during the 2019–20 season.",
+        "quote": "With six goals and ten assists, he was a key player in the second-tier that season",
+        "rejected": true
+      },
+      {
+        "type": "fact",
+        "text": "Smal received Eredivisie Team of the Month honors in May, August, November 2022, and January 2023.",
+        "quote": "Eredivisie Team of the Month: May 2022, August 2022, November 2022, January 2023,"
+      },
+      {
+        "type": "event",
+        "text": "Smal made his Eerste Divisie debut for FC Volendam against De Graafschap.",
+        "quote": "Smal made his Eerste Divisie debut for FC Volendam on 22 September 2017 in a game against De Graafschap."
+      },
+      {
+        "type": "event",
+        "text": "Smal signed a three-year contract with FC Twente on a free transfer.",
+        "quote": "On 26 June 2020, Smal signed a three-year contract with Eredivisie club FC Twente, coming over on a free transfer.",
+        "rejected": true
+      },
+      {
+        "type": "event",
+        "text": "Smal signed a four-year contract with Feyenoord.",
+        "quote": "On 31 May 2024, Smal signed a four-year contract with Feyenoord.",
+        "rejected": true
+      },
+      {
+        "type": "event",
+        "text": "Smal made his official debut for Feyenoord as a substitute in a win against PEC Zwolle.",
+        "quote": "He made his official debut for the club on 18 August, coming on as a substitute in a 5–1 away win against PEC Zwolle.",
+        "rejected": true
+      }
+    ],
+    "drafted_by": "qwen3.6-35b-a3b on agent007",
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
+  },
+  "team": "Feyenoord",
+  "squad_number": 5
+}

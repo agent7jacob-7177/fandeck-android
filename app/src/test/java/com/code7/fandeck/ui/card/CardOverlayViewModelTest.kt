@@ -9,10 +9,11 @@ import com.code7.fandeck.data.user.FanDeckDatabase
 import com.code7.fandeck.data.user.InterestKind
 import com.code7.fandeck.data.user.InterestRepository
 import com.code7.fandeck.data.user.UserRepository
+import com.code7.fandeck.ui.withClearedViewModel
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.ExperimentalCoroutinesApi
+import kotlinx.coroutines.async
 import kotlinx.coroutines.flow.first
-import kotlinx.coroutines.runBlocking
 import kotlinx.coroutines.test.StandardTestDispatcher
 import kotlinx.coroutines.test.TestScope
 import kotlinx.coroutines.test.advanceTimeBy
@@ -40,8 +41,15 @@ class CardOverlayViewModelTest {
     private val dispatcher = StandardTestDispatcher()
     private val json = Json { ignoreUnknownKeys = true }
     private val context = ApplicationProvider.getApplicationContext<Context>()
+
+    // Room on the test scheduler, not its own thread pool: a pool thread would resume viewModelScope on
+    // Dispatchers.Main at any time, even while tearDown resets it.
     private val db =
-        Room.inMemoryDatabaseBuilder(context, FanDeckDatabase::class.java).allowMainThreadQueries().build()
+        Room
+            .inMemoryDatabaseBuilder(context, FanDeckDatabase::class.java)
+            .allowMainThreadQueries()
+            .setQueryCoroutineContext(dispatcher)
+            .build()
     private val user = UserRepository(db.userDao())
     private val interests = InterestRepository(db.interestDao(), now = { 0L }, io = dispatcher)
 
@@ -54,8 +62,8 @@ class CardOverlayViewModelTest {
 
     @After
     fun tearDown() {
-        Dispatchers.resetMain()
         db.close()
+        Dispatchers.resetMain()
     }
 
     private fun fixture(path: String): String =
@@ -63,7 +71,7 @@ class CardOverlayViewModelTest {
 
     private fun test(block: suspend TestScope.(CardOverlayViewModel) -> Unit) =
         runTest(dispatcher) {
-            val vm =
+            withClearedViewModel({
                 CardOverlayViewModel(
                     loadAthlete = { id ->
                         loads += id
@@ -73,44 +81,39 @@ class CardOverlayViewModelTest {
                     user = user,
                     interests = interests,
                 )
-            block(vm)
+            }) { block(it) }
         }
 
     private fun CardOverlayViewModel.open() = state.value as CardOverlayUiState.Open
 
     /** Like `until`, but never moves the test clock, so the dwell timer only runs when a test says so. */
     private fun TestScope.waitFor(condition: () -> Boolean) {
-        repeat(500) {
-            runCurrent()
-            if (condition()) return
-            Thread.sleep(10)
-        }
+        runCurrent()
         check(condition()) { "condition not reached" }
     }
 
-    /** Room answers on its own threads: let it run, without moving the test clock. */
-    private fun TestScope.settle() =
-        repeat(10) {
-            runCurrent()
-            Thread.sleep(10)
-        }
+    /** Runs everything due now, Room included, without moving the test clock. */
+    private fun TestScope.settle() = runCurrent()
+
+    /**
+     * Reads on the test scheduler without moving the clock: a suspended test body would let runTest skip
+     * ahead and fire the dwell timer.
+     */
+    private fun <T> TestScope.now(block: suspend () -> T): T {
+        val read = async { block() }
+        runCurrent()
+        return read.getCompleted()
+    }
 
     private fun TestScope.opened(vm: CardOverlayViewModel): CardOverlayUiState.Open {
         waitFor { vm.state.value is CardOverlayUiState.Open }
         return vm.open()
     }
 
-    private fun TestScope.weightIs(expected: Double?) {
-        var weight: Double? = null
-        waitFor {
-            weight = sportWeight()
-            weight == expected
-        }
-    }
+    private fun TestScope.weightIs(expected: Double?) = waitFor { sportWeight() == expected }
 
-    // Blocking reads: a suspended test body would let runTest skip ahead and fire the dwell timer.
-    private fun sportWeight(): Double? =
-        runBlocking { interests.weights.first() }
+    private fun TestScope.sportWeight(): Double? =
+        now { interests.weights.first() }
             .firstOrNull { it.kind == InterestKind.SPORT && it.key == "soccer" }
             ?.weight
 
@@ -136,12 +139,9 @@ class CardOverlayViewModelTest {
             assertEquals(2003, open.rows.last().year)
             assertTrue(open.rows.any { it.year == 2009 })
             waitFor {
-                runBlocking {
-                    user.pins
-                        .first()
-                        .single()
-                        .badge
-                } == null
+                now { user.pins.first() }
+                    .single()
+                    .badge == null
             }
             weightIs(1.0)
         }
@@ -228,7 +228,7 @@ class CardOverlayViewModelTest {
             waitFor { vm.state.value == CardOverlayUiState.Failed("Q0") }
             assertNull(vm.close())
             waitFor { vm.state.value == CardOverlayUiState.Closed }
-            assertTrue(runBlocking { interests.weights.first() }.isEmpty())
+            assertTrue(now { interests.weights.first() }.isEmpty())
         }
 
     @Test
@@ -239,7 +239,7 @@ class CardOverlayViewModelTest {
             settle()
             assertEquals(CardOverlayUiState.Closed, vm.state.value)
             assertTrue(loads.isEmpty())
-            assertTrue(runBlocking { interests.weights.first() }.isEmpty())
+            assertTrue(now { interests.weights.first() }.isEmpty())
         }
 
     @Test
@@ -267,19 +267,19 @@ class CardOverlayViewModelTest {
 
             vm.unpin(messi.id)
             waitFor { !vm.open().pinned }
-            assertTrue(runBlocking { user.pins.first() }.isEmpty())
+            assertTrue(now { user.pins.first() }.isEmpty())
         }
 
     @Test
     fun `a pin over the limit is refused`() =
         test { vm ->
-            runBlocking {
+            now {
                 repeat(UserRepository.MAX_PINS) { user.pin(messi.copy(id = "Q$it-other"), notify = false) }
             }
             var full = false
             vm.pin(messi, notify = false) { full = true }
             waitFor { full }
-            assertTrue(runBlocking { user.pins.first() }.none { it.athleteId == messi.id })
+            assertTrue(now { user.pins.first() }.none { it.athleteId == messi.id })
         }
 
     @Test

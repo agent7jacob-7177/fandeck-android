@@ -1,0 +1,96 @@
+{
+  "id": "Q137395975",
+  "name": "Mussa Kaba",
+  "sport": "soccer",
+  "reviewed": true,
+  "description": "German association football player (born 2008)",
+  "birth_date": "2008-11-17",
+  "birth_place": "Bielefeld",
+  "countries": [
+    "Germany"
+  ],
+  "positions": [
+    "midfielder"
+  ],
+  "intro": {
+    "text": "Mussa Kaba is a German professional footballer who plays as a midfielder and centre-back for Bundesliga club Borussia Dortmund.",
+    "source_url": "https://en.wikipedia.org/wiki/Mussa_Kaba",
+    "licence": "CC BY-SA 4.0"
+  },
+  "teams": [],
+  "awards": [],
+  "facts": [],
+  "events": [
+    {
+      "date": "2025-11",
+      "kind": "other",
+      "text": "Kaba played for the Germany under-17 team at the 2025 FIFA U-17 World Cup.",
+      "source_url": "https://en.wikipedia.org/wiki/Mussa_Kaba"
+    }
+  ],
+  "links": {
+    "wikipedia": "https://en.wikipedia.org/wiki/Mussa_Kaba"
+  },
+  "sources": [
+    "https://www.wikidata.org/wiki/Q137395975",
+    "https://en.wikipedia.org/wiki/Mussa_Kaba"
+  ],
+  "review": {
+    "status": "approved",
+    "flags": [
+      "no_photo",
+      "no_teams",
+      "fewer_than_3_facts",
+      "club_not_in_teams",
+      "no_national_spell",
+      "position_from_list"
+    ],
+    "evidence": [
+      {
+        "type": "fact",
+        "text": "Mussa Kaba was born on 17 November 2008.",
+        "quote": "Mussa Kaba (born 17 November 2008)",
+        "rejected": true,
+        "reason": "check: only repeats the birth date"
+      },
+      {
+        "type": "fact",
+        "text": "Kaba plays as a midfielder and centre-back for Borussia Dortmund.",
+        "quote": "plays as a midfielder and centre-back for Bundesliga club Borussia Dortmund",
+        "rejected": true,
+        "reason": "check: present-tense club or role claim"
+      },
+      {
+        "type": "fact",
+        "text": "Kaba helped Borussia Dortmund's under-17 team win the league title during his youth career.",
+        "quote": "helping the club's under-17 team win the league title",
+        "rejected": true
+      },
+      {
+        "type": "fact",
+        "text": "Kaba is of Guinean descent and is a Germany youth international.",
+        "quote": "Kaba is of Guinean descent. He is a Germany youth international.",
+        "rejected": true,
+        "reason": "spot check (task 830): heritage is private life; 'is a youth international' is present tense"
+      },
+      {
+        "type": "event",
+        "text": "Kaba was promoted to Borussia Dortmund's reserve team ahead of the 2025–26 season.",
+        "quote": "Ahead of the 2025–26 season, he was promoted to their reserve team.",
+        "rejected": true
+      },
+      {
+        "type": "event",
+        "text": "Kaba played for the Germany under-17 team at the 2025 FIFA U-17 World Cup.",
+        "quote": "During November 2025, he played for the Germany national under-17 football team at the 2025 FIFA U-17 World Cup.",
+        "fixed_from": "Kaba played for the Germany national under-17 football team at the 2025 FIFA U-17 World Cup during November 2025.",
+        "fix_reason": "spot check (task 830): quote gives November 2025"
+      }
+    ],
+    "drafted_by": "qwen3.6-35b-a3b on agent7",
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check",
+    "approved_by": "Opus spot check, task 830"
+  },
+  "team": "Borussia Dortmund",
+  "squad_number": 48
+}

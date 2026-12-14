@@ -1,0 +1,111 @@
+{
+  "id": "Q78213451",
+  "name": "Rodrigo Fernandes",
+  "sport": "soccer",
+  "reviewed": false,
+  "description": "Portuguese footballer",
+  "birth_date": "2001-03-23",
+  "birth_place": "Lisbon",
+  "countries": [
+    "Portugal"
+  ],
+  "positions": [
+    "midfielder"
+  ],
+  "intro": {
+    "text": "Rodrigo Francisco Pinto Vieira Fernandes is a Portuguese professional footballer who plays as a midfielder for Azerbaijan Premier League club Sabah.",
+    "source_url": "https://en.wikipedia.org/wiki/Rodrigo_Fernandes",
+    "licence": "CC BY-SA 4.0"
+  },
+  "teams": [
+    {
+      "team_id": "Q75729",
+      "team_name": "Sporting CP",
+      "kind": "club",
+      "start": "2019",
+      "loan": false,
+      "stats": {}
+    }
+  ],
+  "awards": [],
+  "facts": [
+    {
+      "text": "Fernandes formed exclusively at Sporting CP.",
+      "source_url": "https://en.wikipedia.org/wiki/Rodrigo_Fernandes"
+    },
+    {
+      "text": "Fernandes signed for FC Porto on 1 September 2021.",
+      "source_url": "https://en.wikipedia.org/wiki/Rodrigo_Fernandes"
+    }
+  ],
+  "events": [
+    {
+      "date": "2019-10-27",
+      "kind": "debut",
+      "text": "Fernandes made his professional debut for Sporting in a 3–1 Primeira Liga win over Vitória de Guimarães.",
+      "source_url": "https://en.wikipedia.org/wiki/Rodrigo_Fernandes"
+    },
+    {
+      "date": "2021-09-01",
+      "kind": "other",
+      "text": "Fernandes transferred to FC Porto in a direct swap with Marco Cruz.",
+      "source_url": "https://en.wikipedia.org/wiki/Rodrigo_Fernandes"
+    }
+  ],
+  "links": {
+    "wikipedia": "https://en.wikipedia.org/wiki/Rodrigo_Fernandes"
+  },
+  "sources": [
+    "https://www.wikidata.org/wiki/Q78213451",
+    "https://en.wikipedia.org/wiki/Rodrigo_Fernandes"
+  ],
+  "review": {
+    "status": "checked",
+    "flags": [
+      "no_photo",
+      "no_club_stats",
+      "fewer_than_3_facts",
+      "club_not_in_teams",
+      "no_national_spell"
+    ],
+    "evidence": [
+      {
+        "type": "fact",
+        "text": "Rodrigo Fernandes was born on 23 March 2001.",
+        "quote": "Rodrigo Francisco Pinto Vieira Fernandes (born 23 March 2001)",
+        "rejected": true,
+        "reason": "check: only repeats the birth date"
+      },
+      {
+        "type": "fact",
+        "text": "Fernandes formed exclusively at Sporting CP.",
+        "quote": "formed exclusively at his hometown's Sporting CP"
+      },
+      {
+        "type": "fact",
+        "text": "Fernandes signed for FC Porto on 1 September 2021.",
+        "quote": "On 1 September 2021, Fernandes signed for Sporting CP's rivals FC Porto"
+      },
+      {
+        "type": "event",
+        "text": "Fernandes made his professional debut for Sporting in a 3–1 Primeira Liga win over Vitória de Guimarães.",
+        "quote": "He made his professional debut for Sporting on 27 October 2019 in a 3–1 Primeira Liga home win over Vitória de Guimarães"
+      },
+      {
+        "type": "event",
+        "text": "Fernandes made his UEFA competitions debut in a 2–0 Europa League victory over Rosenborg.",
+        "quote": "On 7 November of the same year, Fernandes made his debut in UEFA competitions, coming off the bench to replace Idrissa Doumbia in the final minutes of a 2–0 away victory over Rosenborg in the Europa League.",
+        "rejected": true
+      },
+      {
+        "type": "event",
+        "text": "Fernandes transferred to FC Porto in a direct swap with Marco Cruz.",
+        "quote": "On 1 September 2021, Fernandes signed for Sporting CP's rivals FC Porto, in a direct swap with 17-year old Marco Cruz."
+      }
+    ],
+    "drafted_by": "qwen3.6-35b-a3b on agent007",
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
+  },
+  "team": "Sabah",
+  "squad_number": 88
+}

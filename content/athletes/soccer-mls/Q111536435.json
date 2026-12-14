@@ -1,0 +1,159 @@
+{
+  "id": "Q111536435",
+  "name": "Luka Gavran",
+  "sport": "soccer",
+  "reviewed": true,
+  "description": "Canadian soccer player",
+  "birth_date": "2000-05-09",
+  "birth_place": "Hamilton",
+  "countries": [
+    "Canada"
+  ],
+  "positions": [
+    "goalkeeper"
+  ],
+  "intro": {
+    "text": "Luka Robert Gavran is a Canadian professional soccer player who plays as a goalkeeper for Toronto FC in Major League Soccer.",
+    "source_url": "https://en.wikipedia.org/wiki/Luka_Gavran",
+    "licence": "CC BY-SA 4.0"
+  },
+  "photo": {
+    "url": "https://upload.wikimedia.org/wikipedia/commons/1/1d/Luka_Gavran.jpg",
+    "page_url": "https://commons.wikimedia.org/wiki/File:Luka_Gavran.jpg",
+    "credit": "Robin Glover",
+    "licence": "CC BY 4.0",
+    "licence_url": "https://creativecommons.org/licenses/by/4.0"
+  },
+  "teams": [
+    {
+      "team_id": "Q327238",
+      "team_name": "Toronto FC",
+      "kind": "club",
+      "start": "2023",
+      "loan": false,
+      "stats": {}
+    },
+    {
+      "team_id": "Q19931776",
+      "team_name": "Toronto FC II",
+      "kind": "club",
+      "loan": false,
+      "stats": {}
+    },
+    {
+      "team_id": "Q7588821",
+      "team_name": "St. John's Red Storm men's soccer",
+      "kind": "club",
+      "loan": false,
+      "stats": {}
+    }
+  ],
+  "awards": [],
+  "facts": [
+    {
+      "text": "Gavran switched from playing striker to goalkeeper at age 13.",
+      "source_url": "https://en.wikipedia.org/wiki/Luka_Gavran"
+    },
+    {
+      "text": "Gavran was selected 31st overall in the 2nd round of the 2022 MLS SuperDraft by Toronto FC.",
+      "source_url": "https://en.wikipedia.org/wiki/Luka_Gavran"
+    }
+  ],
+  "events": [
+    {
+      "date": "2017",
+      "kind": "milestone",
+      "text": "Gavran won a Vase Cup title in Northern Ireland with GPS.",
+      "source_url": "https://en.wikipedia.org/wiki/Luka_Gavran"
+    },
+    {
+      "date": "2023-09-24",
+      "kind": "debut",
+      "text": "He made his Major League Soccer debut for the Toronto FC first team against New York City FC.",
+      "source_url": "https://en.wikipedia.org/wiki/Luka_Gavran"
+    },
+    {
+      "date": "2026-04-22",
+      "kind": "milestone",
+      "text": "Gavran scored a goal against Philadelphia Union, becoming the third goalkeeper in MLS history to do so.",
+      "source_url": "https://en.wikipedia.org/wiki/Luka_Gavran"
+    }
+  ],
+  "links": {
+    "wikipedia": "https://en.wikipedia.org/wiki/Luka_Gavran"
+  },
+  "sources": [
+    "https://www.wikidata.org/wiki/Q111536435",
+    "https://en.wikipedia.org/wiki/Luka_Gavran",
+    "https://commons.wikimedia.org/wiki/File:Luka_Gavran.jpg"
+  ],
+  "review": {
+    "status": "approved",
+    "flags": [
+      "no_club_stats",
+      "fewer_than_3_facts",
+      "record_claim",
+      "no_national_spell"
+    ],
+    "evidence": [
+      {
+        "type": "fact",
+        "text": "Luka Gavran was born on May 9, 2000, in Hamilton, Ontario.",
+        "quote": "Luka Robert Gavran (born May 9, 2000) is a Canadian professional soccer player",
+        "rejected": true
+      },
+      {
+        "type": "fact",
+        "text": "Gavran switched from playing striker to goalkeeper at age 13.",
+        "quote": "initially playing as a striker, switching to goalkeeper when he was 13"
+      },
+      {
+        "type": "fact",
+        "text": "He became the third goalkeeper in Major League Soccer history to score a goal.",
+        "quote": "with his goal, he became the third goalkeeper in league history to do so",
+        "rejected": true
+      },
+      {
+        "type": "fact",
+        "text": "Gavran was selected 31st overall in the 2nd round of the 2022 MLS SuperDraft by Toronto FC.",
+        "quote": "In 2022, he was selected in the 2nd round (31st overall) in the 2022 MLS SuperDraft by Toronto FC"
+      },
+      {
+        "type": "event",
+        "text": "Gavran won a Vase Cup title in Northern Ireland with GPS.",
+        "quote": "With GPS he won a Vase Cup title in Northern Ireland in 2017",
+        "fixed_from": "Gavran won a Vase Cup title in Northern Ireland with GPS Academy.",
+        "fix_reason": "spot check (task 830): quote says \"GPS\""
+      },
+      {
+        "type": "event",
+        "text": "He made his college debut for St. John's University against Appalachian State.",
+        "quote": "He made his debut on August 30, 2019 against the Appalachian State Mountaineers",
+        "rejected": true
+      },
+      {
+        "type": "event",
+        "text": "Gavran made his professional debut for Toronto FC II against FC Cincinnati 2.",
+        "quote": "He made his debut on April 3 against FC Cincinnati 2",
+        "rejected": true
+      },
+      {
+        "type": "event",
+        "text": "He made his Major League Soccer debut for the Toronto FC first team against New York City FC.",
+        "quote": "He made his Major League Soccer debut for the first team on September 24, 2023 in a loss against New York City FC"
+      },
+      {
+        "type": "event",
+        "text": "Gavran scored a goal against Philadelphia Union, becoming the third goalkeeper in MLS history to do so.",
+        "quote": "On April 22, 2026, Gavran scored against Philadelphia Union in stoppage time to secure a 3–3 home draw; with his goal, he became the third goalkeeper in league history to do so",
+        "fixed_from": "Gavran scored a goal against Philadelphia Union, becoming the third goalkeeper in MLS history to do so.",
+        "fix_reason": "spot check (task 830): a goalkeeper goal, not a record"
+      }
+    ],
+    "drafted_by": "qwen3.6-35b-a3b on agent07",
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check",
+    "approved_by": "Opus spot check, task 830"
+  },
+  "team": "Toronto FC",
+  "squad_number": 1
+}

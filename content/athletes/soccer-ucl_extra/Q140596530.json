@@ -1,0 +1,122 @@
+{
+  "id": "Q140596530",
+  "name": "Isaac Cossier",
+  "sport": "soccer",
+  "reviewed": false,
+  "description": "footballer",
+  "birth_date": "2006-11-30",
+  "birth_place": "Clichy-sous-Bois",
+  "countries": [
+    "France"
+  ],
+  "positions": [
+    "defender"
+  ],
+  "intro": {
+    "text": "Isaac Cossier is a French professional footballer who plays as a centre-back for Ligue 1 club LOSC Lille.",
+    "source_url": "https://en.wikipedia.org/wiki/Isaac_Cossier",
+    "licence": "CC BY-SA 4.0"
+  },
+  "teams": [],
+  "awards": [],
+  "facts": [
+    {
+      "text": "Cossier signed a professional contract with Lille on 26 July 2022 that lasted until 2025.",
+      "source_url": "https://en.wikipedia.org/wiki/Isaac_Cossier"
+    },
+    {
+      "text": "Cossier extended his contract with Lille until 2030 on 17 July 2026.",
+      "source_url": "https://en.wikipedia.org/wiki/Isaac_Cossier"
+    }
+  ],
+  "events": [
+    {
+      "date": "2024",
+      "kind": "other",
+      "text": "Cossier was promoted to Lille's reserves in the Championnat National 2.",
+      "source_url": "https://en.wikipedia.org/wiki/Isaac_Cossier"
+    },
+    {
+      "date": "2025-09-02",
+      "kind": "other",
+      "text": "Cossier's contract with Lille was extended until 2027 and he was loaned to Le Mans.",
+      "source_url": "https://en.wikipedia.org/wiki/Isaac_Cossier"
+    }
+  ],
+  "links": {
+    "wikipedia": "https://en.wikipedia.org/wiki/Isaac_Cossier"
+  },
+  "sources": [
+    "https://www.wikidata.org/wiki/Q140596530",
+    "https://en.wikipedia.org/wiki/Isaac_Cossier"
+  ],
+  "review": {
+    "status": "checked",
+    "flags": [
+      "no_photo",
+      "no_teams",
+      "fewer_than_3_facts",
+      "club_not_in_teams",
+      "no_national_spell",
+      "position_from_list"
+    ],
+    "evidence": [
+      {
+        "type": "fact",
+        "text": "Isaac Cossier was born on 30 November 2006.",
+        "quote": "Isaac Cossier (born 30 November 2006)",
+        "rejected": true,
+        "reason": "check: only repeats the birth date"
+      },
+      {
+        "type": "fact",
+        "text": "Cossier signed a professional contract with Lille on 26 July 2022 that lasted until 2025.",
+        "quote": "moving to Lille on 26 July 2022 where he signed a professional contract until 2025"
+      },
+      {
+        "type": "fact",
+        "text": "Cossier extended his contract with Lille until 2030 on 17 July 2026.",
+        "quote": "on 17 July 2026 extended his contract with the club until 2030"
+      },
+      {
+        "type": "fact",
+        "text": "Cossier was named the Ligue 2 Young Player of the Season for the 2025–26 campaign.",
+        "quote": "2025–26 Ligue 2 Young Player of the Season",
+        "rejected": true
+      },
+      {
+        "type": "event",
+        "text": "Cossier moved to Lille and signed a professional contract.",
+        "quote": "moving to Lille on 26 July 2022 where he signed a professional contract until 2025",
+        "rejected": true,
+        "reason": "check: same quote as a kept fact"
+      },
+      {
+        "type": "event",
+        "text": "Cossier was promoted to Lille's reserves in the Championnat National 2.",
+        "quote": "In 2024, he was promoted to Lille's reserves in the Championnat National 2"
+      },
+      {
+        "type": "event",
+        "text": "Cossier's contract with Lille was extended until 2027 and he was loaned to Le Mans.",
+        "quote": "On 2 September 2025, his contract with Lille was extended until 2027, and he was loaned to newly promoted side Ligue 2 side Le Mans on a season-long loan"
+      },
+      {
+        "type": "event",
+        "text": "Cossier returned to Lille from his loan at Le Mans.",
+        "quote": "He returned to Lille in the summer of 2026",
+        "rejected": true
+      },
+      {
+        "type": "event",
+        "text": "Cossier extended his contract with Lille until 2030.",
+        "quote": "on 17 July 2026 extended his contract with the club until 2030",
+        "rejected": true
+      }
+    ],
+    "drafted_by": "qwen3.6-35b-a3b on agent007",
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
+  },
+  "team": "Lille",
+  "squad_number": 26
+}

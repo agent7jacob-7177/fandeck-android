@@ -2,7 +2,7 @@
   "id": "Q66108160",
   "name": "Brennan Johnson",
   "sport": "soccer",
-  "reviewed": false,
+  "reviewed": true,
   "description": "Welsh-English association football player (born 2001)",
   "birth_date": "2001-05-23",
   "birth_place": "Nottingham",
@@ -10,8 +10,8 @@
     "Wales"
   ],
   "positions": [
-    "forward",
-    "winger"
+    "winger",
+    "forward"
   ],
   "height_cm": 186,
   "intro": {
@@ -85,10 +85,6 @@
     {
       "text": "Johnson switched his international allegiance from England to Wales in 2018.",
       "source_url": "https://en.wikipedia.org/wiki/Brennan_Johnson"
-    },
-    {
-      "text": "Johnson became the first British player to score and be sent off in the same UEFA Champions League match.",
-      "source_url": "https://en.wikipedia.org/wiki/Brennan_Johnson"
     }
   ],
   "events": [
@@ -101,7 +97,7 @@
     {
       "date": "2021-04-13",
       "kind": "milestone",
-      "text": "Johnson scored his first career hat-trick for Lincoln City, scoring three goals in 11 minutes in a 4–0 victory over Milton Keynes Dons.",
+      "text": "Johnson scored his first career hat-trick in a span of 11 minutes in a 4–0 win over Milton Keynes Dons.",
       "source_url": "https://en.wikipedia.org/wiki/Brennan_Johnson"
     }
   ],
@@ -115,7 +111,7 @@
     "https://commons.wikimedia.org/wiki/File:Brennan_Johnson_(cropped).jpg"
   ],
   "review": {
-    "status": "checked",
+    "status": "approved",
     "flags": [
       "fewer_than_3_facts",
       "record_claim",
@@ -138,7 +134,9 @@
       {
         "type": "fact",
         "text": "Johnson became the first British player to score and be sent off in the same UEFA Champions League match.",
-        "quote": "This also made him the first British player to ever score and be sent off in the same Champions League match."
+        "quote": "This also made him the first British player to ever score and be sent off in the same Champions League match.",
+        "rejected": true,
+        "reason": "spot check (task 830): a sending-off (disciplinary), and undated"
       },
       {
         "type": "fact",
@@ -153,8 +151,10 @@
       },
       {
         "type": "event",
-        "text": "Johnson scored his first career hat-trick for Lincoln City, scoring three goals in 11 minutes in a 4–0 victory over Milton Keynes Dons.",
-        "quote": "On 13 April 2021, Johnson scored his first career hat-trick in a span of 11 minutes as his side defeated Milton Keynes Dons 4–0."
+        "text": "Johnson scored his first career hat-trick in a span of 11 minutes in a 4–0 win over Milton Keynes Dons.",
+        "quote": "On 13 April 2021, Johnson scored his first career hat-trick in a span of 11 minutes as his side defeated Milton Keynes Dons 4–0.",
+        "fixed_from": "Johnson scored his first career hat-trick for Lincoln City, scoring three goals in 11 minutes in a 4–0 victory over Milton Keynes Dons.",
+        "fix_reason": "spot check (task 830): quote does not name the club; teams list has two clubs then"
       },
       {
         "type": "event",
@@ -177,7 +177,8 @@
         "reason": "check: transfer that repeats a team spell"
       }
     ],
-    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check",
+    "approved_by": "Opus spot check, task 830"
   },
   "team": "Everton",
   "squad_number": 22

@@ -1,0 +1,109 @@
+{
+  "id": "Q118611120",
+  "name": "Tidiam Gomis",
+  "sport": "soccer",
+  "reviewed": true,
+  "description": "French footballer",
+  "birth_date": "2006-08-08",
+  "birth_place": "Meulan-en-Yvelines",
+  "countries": [
+    "France"
+  ],
+  "positions": [
+    "forward"
+  ],
+  "height_cm": 183,
+  "intro": {
+    "text": "Tidiam Diadie Stephan Gomis is a French professional footballer who plays as a forward for German Bundesliga club RB Leipzig.",
+    "source_url": "https://en.wikipedia.org/wiki/Tidiam_Gomis",
+    "licence": "CC BY-SA 4.0"
+  },
+  "teams": [],
+  "awards": [],
+  "facts": [
+    {
+      "text": "Gomis became the youngest ever professional player for Caen when he signed his first contract in September 2022.",
+      "source_url": "https://en.wikipedia.org/wiki/Tidiam_Gomis"
+    },
+    {
+      "text": "Gomis signed a four-and-a-half-year contract with RB Leipzig in February 2025.",
+      "source_url": "https://en.wikipedia.org/wiki/Tidiam_Gomis"
+    }
+  ],
+  "events": [
+    {
+      "date": "2023-08-12",
+      "kind": "debut",
+      "text": "Gomis made his professional debut in a 2–0 Ligue 2 win over Pau, becoming the fourth-youngest player in Caen history.",
+      "source_url": "https://en.wikipedia.org/wiki/Tidiam_Gomis"
+    }
+  ],
+  "links": {
+    "wikipedia": "https://en.wikipedia.org/wiki/Tidiam_Gomis"
+  },
+  "sources": [
+    "https://www.wikidata.org/wiki/Q118611120",
+    "https://en.wikipedia.org/wiki/Tidiam_Gomis"
+  ],
+  "review": {
+    "status": "approved",
+    "flags": [
+      "no_photo",
+      "no_teams",
+      "record_claim",
+      "club_not_in_teams",
+      "no_national_spell",
+      "position_from_list"
+    ],
+    "evidence": [
+      {
+        "type": "fact",
+        "text": "Tidiam Gomis was born on 8 August 2006.",
+        "quote": "Tidiam Diadie Stephan Gomis (born 8 August 2006)",
+        "rejected": true,
+        "reason": "check: only repeats the birth date"
+      },
+      {
+        "type": "fact",
+        "text": "Gomis became the youngest ever professional player for Caen when he signed his first contract in September 2022.",
+        "quote": "On 13 September 2022, Gomis signed his first professional contract with Caen, a deal until 2025, becoming the club's youngest ever professional."
+      },
+      {
+        "type": "fact",
+        "text": "Gomis is a France youth international with Senegalese descent.",
+        "quote": "Born in France with Senegalese descent, Gomis is a France youth international.",
+        "rejected": true,
+        "reason": "spot check (task 830): heritage is private life; 'is a youth international' is present tense"
+      },
+      {
+        "type": "fact",
+        "text": "Gomis signed a four-and-a-half-year contract with RB Leipzig in February 2025.",
+        "quote": "On 3 February 2025, Gomis signed a four-and-a-half-year contract with RB Leipzig in Germany."
+      },
+      {
+        "type": "event",
+        "text": "Gomis signed his first professional contract with Caen, becoming the club's youngest ever professional.",
+        "quote": "On 13 September 2022, Gomis signed his first professional contract with Caen, a deal until 2025, becoming the club's youngest ever professional.",
+        "rejected": true,
+        "reason": "check: same quote as a kept fact"
+      },
+      {
+        "type": "event",
+        "text": "Gomis made his professional debut in a 2–0 Ligue 2 win over Pau, becoming the fourth-youngest player in Caen history.",
+        "quote": "On 12 August 2023, he made his professional debut in a 2–0 Ligue 2 win over Pau. He became the fourth-youngest player in Caen history."
+      },
+      {
+        "type": "event",
+        "text": "Gomis signed a four-and-a-half-year contract with RB Leipzig.",
+        "quote": "On 3 February 2025, Gomis signed a four-and-a-half-year contract with RB Leipzig in Germany.",
+        "rejected": true,
+        "reason": "check: same quote as a kept fact"
+      }
+    ],
+    "drafted_by": "qwen3.6-35b-a3b on agent07",
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check",
+    "approved_by": "Opus spot check, task 830"
+  },
+  "team": "RB Leipzig",
+  "squad_number": 27
+}

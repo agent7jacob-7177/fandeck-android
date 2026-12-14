@@ -2,7 +2,7 @@
   "id": "Q116464263",
   "name": "Sindre Walle Egeli",
   "sport": "soccer",
-  "reviewed": false,
+  "reviewed": true,
   "description": "Norwegian footballer",
   "birth_date": "2006-06-21",
   "birth_place": "Larvik",
@@ -130,15 +130,7 @@
       "source_url": "https://en.wikipedia.org/wiki/Sindre_Walle_Egeli"
     },
     {
-      "text": "The transfer fee of £17.5 million paid by Ipswich Town for Egeli was a record for a Championship club.",
-      "source_url": "https://en.wikipedia.org/wiki/Sindre_Walle_Egeli"
-    },
-    {
-      "text": "Egeli scored a hat-trick in six minutes for Norway's under-17 team against Armenia.",
-      "source_url": "https://en.wikipedia.org/wiki/Sindre_Walle_Egeli"
-    },
-    {
-      "text": "Egeli is the younger brother of professional footballer Vetle Walle Egeli.",
+      "text": "Egeli scored a six-minute hat-trick against Armenia in qualification for the 2023 UEFA European Under-17 Championship.",
       "source_url": "https://en.wikipedia.org/wiki/Sindre_Walle_Egeli"
     }
   ],
@@ -165,7 +157,7 @@
     "https://commons.wikimedia.org/wiki/File:Sindre_Walle_Eghli.png"
   ],
   "review": {
-    "status": "checked",
+    "status": "approved",
     "flags": [
       "record_claim",
       "no_national_spell",
@@ -186,17 +178,23 @@
       {
         "type": "fact",
         "text": "The transfer fee of £17.5 million paid by Ipswich Town for Egeli was a record for a Championship club.",
-        "quote": "The reported fee of £17.5 million represented a record transfer fee spent by a Championship club."
+        "quote": "The reported fee of £17.5 million represented a record transfer fee spent by a Championship club.",
+        "rejected": true,
+        "reason": "spot check (task 830): undated record, and the quote does not name the club that paid"
       },
       {
         "type": "fact",
-        "text": "Egeli scored a hat-trick in six minutes for Norway's under-17 team against Armenia.",
-        "quote": "scoring a six-minute hat-trick against Armenia in qualification for the 2023 UEFA European Under-17 Championship."
+        "text": "Egeli scored a six-minute hat-trick against Armenia in qualification for the 2023 UEFA European Under-17 Championship.",
+        "quote": "scoring a six-minute hat-trick against Armenia in qualification for the 2023 UEFA European Under-17 Championship.",
+        "fixed_from": "Egeli scored a hat-trick in six minutes for Norway's under-17 team against Armenia.",
+        "fix_reason": "spot check (task 830): quote does not name the team"
       },
       {
         "type": "fact",
         "text": "Egeli is the younger brother of professional footballer Vetle Walle Egeli.",
-        "quote": "Egeli is the younger brother of fellow professional footballer Vetle Walle Egeli."
+        "quote": "Egeli is the younger brother of fellow professional footballer Vetle Walle Egeli.",
+        "rejected": true,
+        "reason": "spot check (task 830): family, private life"
       },
       {
         "type": "event",
@@ -229,7 +227,8 @@
         "rejected": true
       }
     ],
-    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check",
+    "approved_by": "Opus spot check, task 830"
   },
   "team": "Ipswich Town",
   "squad_number": 8

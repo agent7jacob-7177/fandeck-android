@@ -1,0 +1,122 @@
+{
+  "id": "Q137111456",
+  "name": "Kacper Potulski",
+  "sport": "soccer",
+  "reviewed": true,
+  "description": "Polish association football player (born 2007)",
+  "birth_date": "2007-10-19",
+  "birth_place": "Gdańsk",
+  "countries": [
+    "Poland"
+  ],
+  "positions": [
+    "defender"
+  ],
+  "height_cm": 195,
+  "intro": {
+    "text": "Kacper Potulski is a Polish professional footballer who plays as a centre-back for Bundesliga club Mainz 05 and the Poland national team.",
+    "source_url": "https://en.wikipedia.org/wiki/Kacper_Potulski",
+    "licence": "CC BY-SA 4.0"
+  },
+  "teams": [],
+  "awards": [],
+  "facts": [
+    {
+      "text": "Potulski joined the youth academy of Lechia Gdańsk before moving to Legia Warsaw in 2021.",
+      "source_url": "https://en.wikipedia.org/wiki/Kacper_Potulski"
+    },
+    {
+      "text": "He joined the youth setup of Mainz 05 ahead of the 2023–24 season at the age of fifteen.",
+      "source_url": "https://en.wikipedia.org/wiki/Kacper_Potulski"
+    }
+  ],
+  "events": [
+    {
+      "date": "2024-05",
+      "kind": "other",
+      "text": "Potulski played for the Poland under-17 team at the 2024 UEFA European Under-17 Championship.",
+      "source_url": "https://en.wikipedia.org/wiki/Kacper_Potulski"
+    }
+  ],
+  "links": {
+    "wikipedia": "https://en.wikipedia.org/wiki/Kacper_Potulski"
+  },
+  "sources": [
+    "https://www.wikidata.org/wiki/Q137111456",
+    "https://en.wikipedia.org/wiki/Kacper_Potulski"
+  ],
+  "review": {
+    "status": "approved",
+    "flags": [
+      "no_photo",
+      "no_teams",
+      "record_claim",
+      "club_not_in_teams",
+      "no_national_spell",
+      "position_from_list"
+    ],
+    "evidence": [
+      {
+        "type": "fact",
+        "text": "Kacper Potulski was born on 19 October 2007.",
+        "quote": "Kacper Potulski (born 19 October 2007)",
+        "rejected": true,
+        "reason": "check: only repeats the birth date"
+      },
+      {
+        "type": "fact",
+        "text": "Potulski joined the youth academy of Lechia Gdańsk before moving to Legia Warsaw in 2021.",
+        "quote": "As a youth player, Potulski joined the academy of Lechia Gdańsk. In 2021, he moved to the youth academy of Polish side Legia Warsaw."
+      },
+      {
+        "type": "fact",
+        "text": "He joined the youth setup of Mainz 05 ahead of the 2023–24 season at the age of fifteen.",
+        "quote": "Ahead of the 2023–24 season, Potulski joined the youth setup of German Bundesliga side Mainz 05 at the age of fifteen."
+      },
+      {
+        "type": "fact",
+        "text": "Potulski became the fourth youngest goalscorer for Poland at the age of 18 years and 227 days.",
+        "quote": "At the age of 18 years and 227 days, he became the fourth youngest goalscorer for Poland.",
+        "rejected": true,
+        "reason": "spot check (task 830): ranking with no date in the quote"
+      },
+      {
+        "type": "event",
+        "text": "Potulski moved to the youth academy of Legia Warsaw.",
+        "quote": "In 2021, he moved to the youth academy of Polish side Legia Warsaw.",
+        "rejected": true,
+        "reason": "spot check (task 830): repeated by fact 0"
+      },
+      {
+        "type": "event",
+        "text": "Potulski joined the youth setup of Mainz 05.",
+        "quote": "Ahead of the 2023–24 season, Potulski joined the youth setup of German Bundesliga side Mainz 05 at the age of fifteen.",
+        "rejected": true,
+        "reason": "check: same quote as a kept fact"
+      },
+      {
+        "type": "event",
+        "text": "Potulski was promoted to the senior team of Mainz 05.",
+        "quote": "He was promoted to the club's senior team in 2025, where he played in the UEFA Conference League.",
+        "rejected": true,
+        "reason": "check: number(s) 5 not in the quote"
+      },
+      {
+        "type": "event",
+        "text": "Potulski played for the Poland under-17 team at the 2024 UEFA European Under-17 Championship.",
+        "quote": "During May 2024, he played for the Poland under-17 team at the 2024 UEFA European Under-17 Championship."
+      },
+      {
+        "type": "event",
+        "text": "Potulski made his debut for the Poland national team as a substitute in a match against Ukraine.",
+        "quote": "He made his debut as a second-half substitute in a 2–0 loss to Ukraine on 31 May.",
+        "rejected": true
+      }
+    ],
+    "drafted_by": "qwen3.6-35b-a3b on agent07",
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check",
+    "approved_by": "Opus spot check, task 830"
+  },
+  "team": "Mainz 05",
+  "squad_number": 48
+}

@@ -1,0 +1,139 @@
+{
+  "id": "Q130603446",
+  "name": "Adrian Lahdo",
+  "sport": "soccer",
+  "reviewed": false,
+  "description": "Swedish association football player",
+  "birth_date": "2007-12-26",
+  "birth_place": "Stockholm",
+  "countries": [
+    "Sweden"
+  ],
+  "positions": [
+    "midfielder"
+  ],
+  "intro": {
+    "text": "Adrian Adriano Lahdo is a Swedish professional footballer who plays as a midfielder for Serie A club Como.",
+    "source_url": "https://en.wikipedia.org/wiki/Adrian_Lahdo",
+    "licence": "CC BY-SA 4.0"
+  },
+  "teams": [
+    {
+      "team_id": "Q1136967",
+      "team_name": "Hammarby Talang FF",
+      "kind": "club",
+      "loan": false,
+      "stats": {}
+    },
+    {
+      "team_id": "Q460724",
+      "team_name": "Hammarby Fotboll",
+      "kind": "club",
+      "loan": false,
+      "stats": {}
+    }
+  ],
+  "awards": [],
+  "facts": [
+    {
+      "text": "Lahdo signed a permanent contract with Como on 3 February 2026, valid until 2031.",
+      "source_url": "https://en.wikipedia.org/wiki/Adrian_Lahdo"
+    },
+    {
+      "text": "Lahdo made his competitive debut for Hammarby IF in Allsvenskan on 21 October 2024.",
+      "source_url": "https://en.wikipedia.org/wiki/Adrian_Lahdo"
+    },
+    {
+      "text": "Lahdo made his debut for the Swedish under-18s in October 2024.",
+      "source_url": "https://en.wikipedia.org/wiki/Adrian_Lahdo"
+    }
+  ],
+  "events": [
+    {
+      "date": "2024-10-21",
+      "kind": "debut",
+      "text": "Lahdo made his competitive debut for Hammarby IF in a 2–0 home win against Djurgårdens IF.",
+      "source_url": "https://en.wikipedia.org/wiki/Adrian_Lahdo"
+    },
+    {
+      "date": "2026-10-24",
+      "kind": "debut",
+      "text": "Lahdo made his debut for Como as an 88th-minute substitute in a 2–0 win over Sassuolo.",
+      "source_url": "https://en.wikipedia.org/wiki/Adrian_Lahdo"
+    }
+  ],
+  "links": {
+    "wikipedia": "https://en.wikipedia.org/wiki/Adrian_Lahdo"
+  },
+  "sources": [
+    "https://www.wikidata.org/wiki/Q130603446",
+    "https://en.wikipedia.org/wiki/Adrian_Lahdo"
+  ],
+  "review": {
+    "status": "checked",
+    "flags": [
+      "no_photo",
+      "no_club_stats",
+      "club_not_in_teams",
+      "no_national_spell",
+      "position_from_list"
+    ],
+    "evidence": [
+      {
+        "type": "fact",
+        "text": "Adrian Lahdo was born on 26 December 2007 in Stockholm.",
+        "quote": "Adrian Adriano Lahdo (born 26 December 2007) is a Swedish professional footballer",
+        "rejected": true
+      },
+      {
+        "type": "fact",
+        "text": "Lahdo plays as a midfielder for the Serie A club Como.",
+        "quote": "plays as a midfielder for Serie A club Como",
+        "rejected": true,
+        "reason": "check: present-tense club or role claim"
+      },
+      {
+        "type": "fact",
+        "text": "Lahdo signed a permanent contract with Como on 3 February 2026, valid until 2031.",
+        "quote": "On 3 February 2026, Serie A club Como announced the signing of Lahdo on a permanent basis until 2031"
+      },
+      {
+        "type": "fact",
+        "text": "Lahdo made his competitive debut for Hammarby IF in Allsvenskan on 21 October 2024.",
+        "quote": "Lahdo made his competitive debut in Allsvenskan for the club on 21 October 2024"
+      },
+      {
+        "type": "fact",
+        "text": "Lahdo made his debut for the Swedish under-18s in October 2024.",
+        "quote": "In October 2024 he made his debut for the Swedish under-18s"
+      },
+      {
+        "type": "event",
+        "text": "Lahdo signed a new contract with Hammarby IF until the summer of 2027.",
+        "quote": "In July 2024, he signed a new contract until the summer of 2027",
+        "rejected": true
+      },
+      {
+        "type": "event",
+        "text": "Lahdo made his competitive debut for Hammarby IF in a 2–0 home win against Djurgårdens IF.",
+        "quote": "Lahdo made his competitive debut in Allsvenskan for the club on 21 October 2024, in a 2–0 home win against Djurgårdens IF"
+      },
+      {
+        "type": "event",
+        "text": "Como announced the signing of Lahdo on a permanent basis.",
+        "quote": "On 3 February 2026, Serie A club Como announced the signing of Lahdo on a permanent basis until 2031",
+        "rejected": true,
+        "reason": "check: same quote as a kept fact"
+      },
+      {
+        "type": "event",
+        "text": "Lahdo made his debut for Como as an 88th-minute substitute in a 2–0 win over Sassuolo.",
+        "quote": "He made his debut on 24 October 2026, as an 88th-minute substitute in a 2–0 win over Sassuolo"
+      }
+    ],
+    "drafted_by": "qwen3.6-35b-a3b on agent007",
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
+  },
+  "team": "Como",
+  "squad_number": 15
+}

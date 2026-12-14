@@ -1,0 +1,155 @@
+{
+  "id": "Q61721926",
+  "name": "Trey Muse",
+  "sport": "soccer",
+  "reviewed": false,
+  "description": "American soccer player",
+  "birth_date": "1999-07-26",
+  "birth_place": "Louisville",
+  "countries": [
+    "United States"
+  ],
+  "positions": [
+    "goalkeeper"
+  ],
+  "intro": {
+    "text": "Trey Muse is an American professional soccer player who plays as a goalkeeper for Major League Soccer club Portland Timbers.",
+    "source_url": "https://en.wikipedia.org/wiki/Trey_Muse",
+    "licence": "CC BY-SA 4.0"
+  },
+  "teams": [
+    {
+      "team_id": "Q632511",
+      "team_name": "Seattle Sounders FC",
+      "kind": "club",
+      "start": "2019",
+      "end": "2020",
+      "loan": false,
+      "stats": {}
+    },
+    {
+      "team_id": "Q1031200",
+      "team_name": "Portland Timbers",
+      "kind": "club",
+      "start": "2024",
+      "loan": false,
+      "stats": {}
+    },
+    {
+      "team_id": "Q18378129",
+      "team_name": "Tacoma Defiance",
+      "kind": "club",
+      "loan": false,
+      "stats": {}
+    },
+    {
+      "team_id": "Q16820514",
+      "team_name": "Indiana Hoosiers men's soccer",
+      "kind": "club",
+      "loan": false,
+      "stats": {}
+    }
+  ],
+  "awards": [],
+  "facts": [
+    {
+      "text": "Muse was the 11th homegrown player to sign a contract with Seattle Sounders FC.",
+      "source_url": "https://en.wikipedia.org/wiki/Trey_Muse"
+    }
+  ],
+  "events": [
+    {
+      "date": "2015",
+      "kind": "other",
+      "text": "Muse joined the Seattle Sounders FC Academy.",
+      "source_url": "https://en.wikipedia.org/wiki/Trey_Muse"
+    },
+    {
+      "date": "2021-02-02",
+      "kind": "other",
+      "text": "Muse joined San Diego Loyal on loan.",
+      "source_url": "https://en.wikipedia.org/wiki/Trey_Muse"
+    },
+    {
+      "date": "2022-12-29",
+      "kind": "other",
+      "text": "Muse joined Charleston Battery.",
+      "source_url": "https://en.wikipedia.org/wiki/Trey_Muse"
+    }
+  ],
+  "links": {
+    "wikipedia": "https://en.wikipedia.org/wiki/Trey_Muse"
+  },
+  "sources": [
+    "https://www.wikidata.org/wiki/Q61721926",
+    "https://en.wikipedia.org/wiki/Trey_Muse"
+  ],
+  "review": {
+    "status": "checked",
+    "flags": [
+      "no_photo",
+      "no_club_stats",
+      "fewer_than_3_facts",
+      "no_national_spell"
+    ],
+    "evidence": [
+      {
+        "type": "fact",
+        "text": "Trey Muse was born on July 26, 1999.",
+        "quote": "Trey Muse (born July 26, 1999)",
+        "rejected": true,
+        "reason": "check: only repeats the birth date"
+      },
+      {
+        "type": "fact",
+        "text": "Muse was the 11th homegrown player to sign a contract with Seattle Sounders FC.",
+        "quote": "Muse signed the 11th homegrown player contract with Seattle Sounders FC."
+      },
+      {
+        "type": "fact",
+        "text": "Muse led the NCAA in goals against average, shutouts, and save percentage during his freshman season at Indiana University.",
+        "quote": "Muse led the NCAA in goals against average (0.26), shutouts (18) and save percentage (90.3 percent).",
+        "rejected": true
+      },
+      {
+        "type": "fact",
+        "text": "Muse recorded a career-high 12 clean sheets in the regular season during his time with Charleston Battery.",
+        "quote": "The shot-stopper notched a new career-high with 12 clean sheets in the regular season",
+        "rejected": true
+      },
+      {
+        "type": "event",
+        "text": "Muse joined the Seattle Sounders FC Academy.",
+        "quote": "Muse began his youth career with Derby City Rovers before joining the Seattle Sounders FC Academy in 2015"
+      },
+      {
+        "type": "event",
+        "text": "Muse signed with Seattle Sounders FC.",
+        "quote": "On January 15, 2019, Muse signed the 11th homegrown player contract with Seattle Sounders FC.",
+        "rejected": true,
+        "reason": "check: transfer that repeats a team spell"
+      },
+      {
+        "type": "event",
+        "text": "Muse joined San Diego Loyal on loan.",
+        "quote": "On February 2, 2021, Muse joined USL Championship side San Diego Loyal on loan for the 2021 season."
+      },
+      {
+        "type": "event",
+        "text": "Muse joined Charleston Battery.",
+        "quote": "On December 29, 2022, Muse joined USL Championship side Charleston Battery for their 2023 season"
+      },
+      {
+        "type": "event",
+        "text": "Muse transferred to Portland Timbers.",
+        "quote": "he was transferred from Charleston to the Portland Timbers of Major League Soccer on January 5, 2024.",
+        "rejected": true,
+        "reason": "check: transfer that repeats a team spell"
+      }
+    ],
+    "drafted_by": "qwen3.6-35b-a3b on agent7",
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
+  },
+  "team": "Portland Timbers",
+  "squad_number": 25
+}

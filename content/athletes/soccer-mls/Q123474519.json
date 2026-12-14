@@ -1,0 +1,112 @@
+{
+  "id": "Q123474519",
+  "name": "Nicolás Romero",
+  "sport": "soccer",
+  "reviewed": true,
+  "description": "Argentine footballer",
+  "birth_date": "2003-11-28",
+  "birth_place": "Chumbicha",
+  "countries": [
+    "Argentina"
+  ],
+  "positions": [
+    "defender"
+  ],
+  "height_cm": 186,
+  "intro": {
+    "text": "Fernando Nicolás Romero is an Argentine professional footballer who plays as a centre-back for Major League Soccer side Minnesota United.",
+    "source_url": "https://en.wikipedia.org/wiki/Nicol%C3%A1s_Romero_(footballer)",
+    "licence": "CC BY-SA 4.0"
+  },
+  "teams": [
+    {
+      "team_id": "Q19828435",
+      "team_name": "Minnesota United FC",
+      "kind": "club",
+      "start": "2025",
+      "loan": false,
+      "stats": {}
+    }
+  ],
+  "awards": [],
+  "facts": [
+    {
+      "text": "Romero made his debut for Tucumán in a 1–0 away win against Independiente.",
+      "source_url": "https://en.wikipedia.org/wiki/Nicol%C3%A1s_Romero_(footballer)"
+    },
+    {
+      "text": "Romero scored his first career goal in a 3–1 loss to San Lorenzo.",
+      "source_url": "https://en.wikipedia.org/wiki/Nicol%C3%A1s_Romero_(footballer)"
+    },
+    {
+      "text": "Romero signed with Minnesota United on a three-year deal on 30 January 2025.",
+      "source_url": "https://en.wikipedia.org/wiki/Nicol%C3%A1s_Romero_(footballer)"
+    }
+  ],
+  "events": [],
+  "links": {
+    "wikipedia": "https://en.wikipedia.org/wiki/Nicol%C3%A1s_Romero_(footballer)"
+  },
+  "sources": [
+    "https://www.wikidata.org/wiki/Q123474519",
+    "https://en.wikipedia.org/wiki/Nicol%C3%A1s_Romero_(footballer)"
+  ],
+  "review": {
+    "status": "approved",
+    "flags": [
+      "no_photo",
+      "no_club_stats",
+      "no_national_spell"
+    ],
+    "evidence": [
+      {
+        "type": "fact",
+        "text": "Fernando Nicolás Romero was born on 28 November 2003.",
+        "quote": "Fernando Nicolás Romero (born 28 November 2003)",
+        "rejected": true,
+        "reason": "check: only repeats the birth date"
+      },
+      {
+        "type": "fact",
+        "text": "Romero made his debut for Tucumán in a 1–0 away win against Independiente.",
+        "quote": "made his debut in 1–0 away win for Tucumán against Independiente",
+        "fixed_from": "Romero made his debut for Atlético Tucumán in a 1–0 away win against Independiente.",
+        "fix_reason": "spot check (task 830): quote says \"Tucumán\""
+      },
+      {
+        "type": "fact",
+        "text": "Romero scored his first career goal in a 3–1 loss to San Lorenzo.",
+        "quote": "including his first career goal in a 3–1 loss to San Lorenzo"
+      },
+      {
+        "type": "fact",
+        "text": "Romero signed with Minnesota United on a three-year deal on 30 January 2025.",
+        "quote": "On 30 January 2025, Romero signed with Major League Soccer side Minnesota United on a three-year deal."
+      },
+      {
+        "type": "event",
+        "text": "Romero made his debut for Atlético Tucumán coming on as a substitute in the 79th minute against Independiente.",
+        "quote": "made his debut in 1–0 away win for Tucumán against Independiente, coming on as a substitute for Camilo Albornoz in the 79th minute.",
+        "rejected": true
+      },
+      {
+        "type": "event",
+        "text": "Romero scored his first career goal in a match against San Lorenzo.",
+        "quote": "including his first career goal in a 3–1 loss to San Lorenzo.",
+        "rejected": true
+      },
+      {
+        "type": "event",
+        "text": "Romero signed with Minnesota United as part of the club's U22 Initiative.",
+        "quote": "On 30 January 2025, Romero signed with Major League Soccer side Minnesota United on a three-year deal. He joined as part of the club's U22 Initiative and international roster.",
+        "rejected": true,
+        "reason": "check: transfer that repeats a team spell"
+      }
+    ],
+    "drafted_by": "qwen3.6-35b-a3b on agenta7",
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check",
+    "approved_by": "Opus spot check, task 830"
+  },
+  "team": "Minnesota United FC",
+  "squad_number": 5
+}

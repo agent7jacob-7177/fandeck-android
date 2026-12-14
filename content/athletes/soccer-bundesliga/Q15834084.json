@@ -1,0 +1,130 @@
+{
+  "id": "Q15834084",
+  "name": "Markus Kolke",
+  "sport": "soccer",
+  "reviewed": true,
+  "description": "German association football player",
+  "birth_date": "1990-08-18",
+  "birth_place": "Erlenbach am Main",
+  "countries": [
+    "Germany"
+  ],
+  "positions": [
+    "goalkeeper"
+  ],
+  "height_cm": 187,
+  "intro": {
+    "text": "Markus Kolke is a German professional footballer who plays as a goalkeeper for Bundesliga club Werder Bremen.",
+    "source_url": "https://en.wikipedia.org/wiki/Markus_Kolke",
+    "licence": "CC BY-SA 4.0"
+  },
+  "teams": [
+    {
+      "team_id": "Q692571",
+      "team_name": "Viktoria Aschaffenburg",
+      "kind": "club",
+      "loan": false,
+      "stats": {}
+    }
+  ],
+  "awards": [],
+  "facts": [
+    {
+      "text": "Kolke made 232 appearances for Wehen Wiesbaden over an eight-year tenure.",
+      "source_url": "https://en.wikipedia.org/wiki/Markus_Kolke"
+    }
+  ],
+  "events": [
+    {
+      "date": "2019",
+      "kind": "other",
+      "text": "Kolke joined Hansa Rostock for the 2019–20 3. Liga season, signing a two-year contract.",
+      "source_url": "https://en.wikipedia.org/wiki/Markus_Kolke"
+    },
+    {
+      "date": "2024-06-07",
+      "kind": "other",
+      "text": "Kolke signed with Werder Bremen as a third goalkeeper.",
+      "source_url": "https://en.wikipedia.org/wiki/Markus_Kolke"
+    }
+  ],
+  "links": {
+    "wikipedia": "https://en.wikipedia.org/wiki/Markus_Kolke"
+  },
+  "sources": [
+    "https://www.wikidata.org/wiki/Q15834084",
+    "https://en.wikipedia.org/wiki/Markus_Kolke"
+  ],
+  "review": {
+    "status": "approved",
+    "flags": [
+      "no_photo",
+      "no_club_stats",
+      "fewer_than_3_facts",
+      "record_claim",
+      "club_not_in_teams",
+      "no_national_spell"
+    ],
+    "evidence": [
+      {
+        "type": "fact",
+        "text": "Markus Kolke was born on 18 August 1990 in Erlenbach am Main, Bavaria.",
+        "quote": "Born in Erlenbach am Main, Bavaria",
+        "rejected": true
+      },
+      {
+        "type": "fact",
+        "text": "Kolke made 232 appearances for Wehen Wiesbaden over an eight-year tenure.",
+        "quote": "In his eight-year tenure with Wehen Wiesbaden, he made 232 appearances as the main goalkeeper"
+      },
+      {
+        "type": "fact",
+        "text": "He became the record-holding goalkeeper in 3. Liga appearances with 220 appearances.",
+        "quote": "Kolke became the new record-holding goalkeeper in 3. Liga appearances in a 1–1 draw at Mannheim with 220 appearances",
+        "rejected": true,
+        "reason": "spot check (task 830): record with no date in the quote"
+      },
+      {
+        "type": "fact",
+        "text": "Kolke helped Wehen Wiesbaden achieve promotion to the 2. Bundesliga via promotion play-offs in the 2018–19 season.",
+        "quote": "Through promotion play-offs, Kolke... was able to help the club reach promotion to the 2. Bundesliga.",
+        "rejected": true
+      },
+      {
+        "type": "event",
+        "text": "Kolke played all matches for Waldhof Mannheim, helping the club win the championship and promote to the Regionalliga.",
+        "quote": "He immediately became the starting goalkeeper and played all matches for the club during the 2010–11 season, where the club won the championship and promoted to the Regionalliga.",
+        "rejected": true
+      },
+      {
+        "type": "event",
+        "text": "Kolke saved six out of seven penalties during the 2016–17 season.",
+        "quote": "He became notorious for saving penalties while at Wehen, saving six out of seven penalties during the 2016–17 season.",
+        "rejected": true
+      },
+      {
+        "type": "event",
+        "text": "Kolke joined Hansa Rostock for the 2019–20 3. Liga season, signing a two-year contract.",
+        "quote": "Nevertheless, he joined Hansa Rostock for the 2019–20 3. Liga season, where he signed a two-year contract",
+        "fixed_from": "Kolke joined Hansa Rostock for the 2019–20 3. Liga season, signing a two-year contract.",
+        "fix_reason": "spot check (task 830): a transfer, not a debut"
+      },
+      {
+        "type": "event",
+        "text": "Kolke was appointed team captain at Hansa Rostock ahead of the 2020–21 season.",
+        "quote": "Ahead of the 2020–21 season, Kolke was appointed team captain.",
+        "rejected": true
+      },
+      {
+        "type": "event",
+        "text": "Kolke signed with Werder Bremen as a third goalkeeper.",
+        "quote": "On 7 June 2024, Kolke signed with Werder Bremen as a third goalkeeper."
+      }
+    ],
+    "drafted_by": "qwen3.6-35b-a3b on agent7",
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check",
+    "approved_by": "Opus spot check, task 830"
+  },
+  "team": "Werder Bremen",
+  "squad_number": 25
+}

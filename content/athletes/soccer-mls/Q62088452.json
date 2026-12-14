@@ -1,0 +1,157 @@
+{
+  "id": "Q62088452",
+  "name": "Nathan Harriel",
+  "sport": "soccer",
+  "reviewed": false,
+  "description": "American soccer player",
+  "birth_date": "2001-04-23",
+  "birth_place": "Oldsmar",
+  "countries": [
+    "United States"
+  ],
+  "positions": [
+    "defender"
+  ],
+  "height_cm": 180,
+  "intro": {
+    "text": "Nathan Lee William Harriel is an American professional soccer player who plays as a defender for the Philadelphia Union of Major League Soccer and the United States national team.",
+    "source_url": "https://en.wikipedia.org/wiki/Nathan_Harriel",
+    "licence": "CC BY-SA 4.0"
+  },
+  "photo": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0d/Nathan_Harriel_Philadelphia_Union_New_York_City_FC_Nov_23_2025-026_%28cropped%29.jpg/960px-Nathan_Harriel_Philadelphia_Union_New_York_City_FC_Nov_23_2025-026_%28cropped%29.jpg",
+    "page_url": "https://commons.wikimedia.org/wiki/File:Nathan_Harriel_Philadelphia_Union_New_York_City_FC_Nov_23_2025-026_(cropped).jpg",
+    "credit": "Bryan Berlin",
+    "licence": "CC BY-SA 4.0",
+    "licence_url": "https://creativecommons.org/licenses/by-sa/4.0"
+  },
+  "teams": [
+    {
+      "team_id": "Q21070839",
+      "team_name": "Philadelphia Union II",
+      "kind": "club",
+      "start": "2019-03",
+      "end": "2019-11",
+      "loan": false,
+      "stats": {
+        "appearances": 23,
+        "goals": 0
+      }
+    },
+    {
+      "team_id": "Q21070839",
+      "team_name": "Philadelphia Union II",
+      "kind": "club",
+      "start": "2020-07",
+      "loan": false,
+      "stats": {
+        "appearances": 13,
+        "goals": 0
+      }
+    },
+    {
+      "team_id": "Q689874",
+      "team_name": "Philadelphia Union",
+      "kind": "club",
+      "start": "2021",
+      "loan": false,
+      "stats": {
+        "appearances": 16,
+        "goals": 0
+      }
+    }
+  ],
+  "awards": [],
+  "facts": [],
+  "events": [
+    {
+      "date": "2019",
+      "kind": "other",
+      "text": "Harriel appeared as an amateur player for Bethlehem Steel during their 2019 season.",
+      "source_url": "https://en.wikipedia.org/wiki/Nathan_Harriel"
+    },
+    {
+      "date": "2024-01",
+      "kind": "other",
+      "text": "Harriel was selected for the senior United States squad for a match against Slovenia.",
+      "source_url": "https://en.wikipedia.org/wiki/Nathan_Harriel"
+    }
+  ],
+  "links": {
+    "wikipedia": "https://en.wikipedia.org/wiki/Nathan_Harriel",
+    "instagram": "nathanharriel"
+  },
+  "sources": [
+    "https://www.wikidata.org/wiki/Q62088452",
+    "https://en.wikipedia.org/wiki/Nathan_Harriel",
+    "https://commons.wikimedia.org/wiki/File:Nathan_Harriel_Philadelphia_Union_New_York_City_FC_Nov_23_2025-026_(cropped).jpg"
+  ],
+  "review": {
+    "status": "checked",
+    "flags": [
+      "fewer_than_3_facts",
+      "no_national_spell"
+    ],
+    "evidence": [
+      {
+        "type": "fact",
+        "text": "Nathan Harriel was born on April 23, 2001.",
+        "quote": "Nathan Lee William Harriel ( HARR-ee-əl; born April 23, 2001)",
+        "rejected": true,
+        "reason": "check: only repeats the birth date"
+      },
+      {
+        "type": "fact",
+        "text": "Nathan Harriel plays as a defender for the Philadelphia Union.",
+        "quote": "is an American professional soccer player who plays as a defender for the Philadelphia Union",
+        "rejected": true,
+        "reason": "check: present-tense club or role claim"
+      },
+      {
+        "type": "fact",
+        "text": "The Philadelphia Union won the Supporters' Shield in 2025.",
+        "quote": "Supporters' Shield: 2025",
+        "rejected": true
+      },
+      {
+        "type": "fact",
+        "text": "The Philadelphia Union were MLS Cup runners-up in 2022.",
+        "quote": "MLS Cup runner-up: 2022",
+        "rejected": true
+      },
+      {
+        "type": "event",
+        "text": "Harriel appeared as an amateur player for Bethlehem Steel during their 2019 season.",
+        "quote": "Harriel appeared as an amateur player for USL Championship side Bethlehem Steel during their 2019 season"
+      },
+      {
+        "type": "event",
+        "text": "Harriel signed with Philadelphia Union as a homegrown player.",
+        "quote": "on July 17, 2020, Harriel signed with Philadelphia Union as a homegrown player",
+        "rejected": true,
+        "reason": "check: transfer that repeats a team spell"
+      },
+      {
+        "type": "event",
+        "text": "Harriel made his senior debut playing at right back.",
+        "quote": "made his senior debut on September 3, playing at right back",
+        "rejected": true
+      },
+      {
+        "type": "event",
+        "text": "Harriel was part of the Philadelphia Union team that finished as MLS Cup runner-up.",
+        "quote": "MLS Cup runner-up: 2022",
+        "rejected": true
+      },
+      {
+        "type": "event",
+        "text": "Harriel was selected for the senior United States squad for a match against Slovenia.",
+        "quote": "In January 2024 he was selected for the senior United States squad for a match against Slovenia"
+      }
+    ],
+    "drafted_by": "qwen3.6-35b-a3b on agent7",
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
+  },
+  "team": "Philadelphia Union",
+  "squad_number": 26
+}

@@ -1,0 +1,135 @@
+{
+  "id": "Q121328070",
+  "name": "Da’vian Kimbrough",
+  "sport": "soccer",
+  "reviewed": true,
+  "description": "American soccer player",
+  "birth_date": "2010-02-18",
+  "birth_place": "Woodland",
+  "countries": [
+    "United States"
+  ],
+  "positions": [
+    "forward"
+  ],
+  "height_cm": 180,
+  "intro": {
+    "text": "Da'vian Jaleel Kimbrough is a Mexican-American professional soccer player who plays as a forward for FC Dallas in Major League Soccer. He has represented both Mexico and the United States at youth level.",
+    "source_url": "https://en.wikipedia.org/wiki/Da'vian_Kimbrough",
+    "licence": "CC BY-SA 4.0"
+  },
+  "teams": [
+    {
+      "team_id": "Q7397036",
+      "team_name": "Sacramento Republic FC",
+      "kind": "club",
+      "loan": false,
+      "stats": {}
+    }
+  ],
+  "awards": [],
+  "facts": [],
+  "events": [
+    {
+      "date": "2023-08-08",
+      "kind": "other",
+      "text": "Kimbrough signed a professional contract with Sacramento Republic FC, becoming the youngest professional athlete in US sports history at that time.",
+      "source_url": "https://en.wikipedia.org/wiki/Da'vian_Kimbrough"
+    },
+    {
+      "date": "2023-10-01",
+      "kind": "debut",
+      "text": "Kimbrough made his professional debut as a substitute against Las Vegas Lights, becoming the youngest player to appear in an American team sport.",
+      "source_url": "https://en.wikipedia.org/wiki/Da'vian_Kimbrough"
+    },
+    {
+      "date": "2023-09",
+      "kind": "other",
+      "text": "Kimbrough was called up to a training camp with the Mexico U16 team.",
+      "source_url": "https://en.wikipedia.org/wiki/Da'vian_Kimbrough"
+    },
+    {
+      "date": "2026-06-05",
+      "kind": "other",
+      "text": "Sacramento Republic FC loaned Kimbrough to MLS Next Pro club North Texas SC.",
+      "source_url": "https://en.wikipedia.org/wiki/Da'vian_Kimbrough"
+    }
+  ],
+  "links": {
+    "wikipedia": "https://en.wikipedia.org/wiki/Da'vian_Kimbrough"
+  },
+  "sources": [
+    "https://www.wikidata.org/wiki/Q121328070",
+    "https://en.wikipedia.org/wiki/Da'vian_Kimbrough"
+  ],
+  "review": {
+    "status": "approved",
+    "flags": [
+      "no_photo",
+      "no_club_stats",
+      "fewer_than_3_facts",
+      "record_claim",
+      "club_not_in_teams",
+      "no_national_spell",
+      "name_differs"
+    ],
+    "evidence": [
+      {
+        "type": "fact",
+        "text": "Da'vian Kimbrough was born on February 18, 2010, in Woodland, California.",
+        "quote": "Da'vian Jaleel Kimbrough (born February 18, 2010) is a Mexican-American professional soccer player",
+        "rejected": true
+      },
+      {
+        "type": "fact",
+        "text": "Kimbrough is of Mexican-American descent, with an African-American father and a Mexican mother.",
+        "quote": "Kimbrough was born in Woodland, California to an African-American father and Mexican mother.",
+        "rejected": true,
+        "reason": "spot check (task 830): parents and ancestry, not about football"
+      },
+      {
+        "type": "fact",
+        "text": "He holds dual citizenship and has represented both Mexico and the United States at youth levels.",
+        "quote": "He has represented both Mexico and the United States at youth level.",
+        "rejected": true
+      },
+      {
+        "type": "fact",
+        "text": "Kimbrough signed a professional contract with Sacramento Republic FC on August 8, 2023, at age 13 years, 5 months, and 13 days.",
+        "quote": "On August 8, 2023, he signed a professional contract with Sacramento Republic FC of the USL Championship, at the age of 13 years, 5 months, and 13 days",
+        "rejected": true,
+        "reason": "spot check (task 830): repeats event E0 (contract on the same date)"
+      },
+      {
+        "type": "event",
+        "text": "Kimbrough was named tournament MVP while playing as a guest for the New York Red Bulls Academy at the Bassevelde U13 Cup.",
+        "quote": "In June 2023, he was a guest player with the New York Red Bulls Academy at the Bassevelde U13 Cup... and was named tournament MVP.",
+        "rejected": true
+      },
+      {
+        "type": "event",
+        "text": "Kimbrough signed a professional contract with Sacramento Republic FC, becoming the youngest professional athlete in US sports history at that time.",
+        "quote": "On August 8, 2023, he signed a professional contract with Sacramento Republic FC of the USL Championship, at the age of 13 years, 5 months, and 13 days, becoming the youngest professional athlete in US sports history."
+      },
+      {
+        "type": "event",
+        "text": "Kimbrough made his professional debut as a substitute against Las Vegas Lights, becoming the youngest player to appear in an American team sport.",
+        "quote": "On October 1, 2023, Kimbrough made his professional debut, coming on as a substitute against the Las Vegas Lights, becoming the youngest player to appear in an American team sport at the age of 13 years, seven months, and 13 days."
+      },
+      {
+        "type": "event",
+        "text": "Kimbrough was called up to a training camp with the Mexico U16 team.",
+        "quote": "He was called up to a training camp with the Mexico U16 team in September 2023."
+      },
+      {
+        "type": "event",
+        "text": "Sacramento Republic FC loaned Kimbrough to MLS Next Pro club North Texas SC.",
+        "quote": "On June 5, 2026, Sacramento Republic announced they had loaned Kimbrough to MLS Next Pro club North Texas SC."
+      }
+    ],
+    "drafted_by": "qwen3.6-35b-a3b on agenta7",
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check",
+    "approved_by": "Opus spot check, task 830"
+  },
+  "team": "FC Dallas"
+}

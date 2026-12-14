@@ -1,0 +1,123 @@
+{
+  "id": "Q30389082",
+  "name": "Youssef Maziz",
+  "sport": "soccer",
+  "reviewed": false,
+  "description": "Moroccan and French footballer",
+  "birth_date": "1998-06-24",
+  "birth_place": "Thionville",
+  "countries": [
+    "France"
+  ],
+  "positions": [
+    "midfielder"
+  ],
+  "height_cm": 175,
+  "intro": {
+    "text": "Youssef Maziz is a French professional footballer who plays as an attacking midfielder or a winger for Major League Soccer club Colorado Rapids.",
+    "source_url": "https://en.wikipedia.org/wiki/Youssef_Maziz",
+    "licence": "CC BY-SA 4.0"
+  },
+  "photo": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/67/RC_Lens_-_FC_Metz_%2814-03-2021%29_61.jpg/960px-RC_Lens_-_FC_Metz_%2814-03-2021%29_61.jpg",
+    "page_url": "https://commons.wikimedia.org/wiki/File:RC_Lens_-_FC_Metz_(14-03-2021)_61.jpg",
+    "credit": "Supporterhéninois",
+    "licence": "CC0",
+    "licence_url": "http://creativecommons.org/publicdomain/zero/1.0/deed.en"
+  },
+  "teams": [
+    {
+      "team_id": "Q642408",
+      "team_name": "Colorado Rapids",
+      "kind": "club",
+      "start": "2026",
+      "loan": false,
+      "stats": {}
+    },
+    {
+      "team_id": "Q221525",
+      "team_name": "FC Metz",
+      "kind": "club",
+      "loan": false,
+      "stats": {}
+    }
+  ],
+  "awards": [],
+  "facts": [
+    {
+      "text": "Maziz is a former youth international for France.",
+      "source_url": "https://en.wikipedia.org/wiki/Youssef_Maziz"
+    }
+  ],
+  "events": [
+    {
+      "date": "2017-02-26",
+      "kind": "debut",
+      "text": "Maziz made his professional debut for Metz in a 5–0 Ligue 1 loss against Lyon.",
+      "source_url": "https://en.wikipedia.org/wiki/Youssef_Maziz"
+    },
+    {
+      "date": "2019-06-26",
+      "kind": "other",
+      "text": "Maziz agreed to join Le Mans on loan from Metz.",
+      "source_url": "https://en.wikipedia.org/wiki/Youssef_Maziz"
+    }
+  ],
+  "links": {
+    "wikipedia": "https://en.wikipedia.org/wiki/Youssef_Maziz"
+  },
+  "sources": [
+    "https://www.wikidata.org/wiki/Q30389082",
+    "https://en.wikipedia.org/wiki/Youssef_Maziz",
+    "https://commons.wikimedia.org/wiki/File:RC_Lens_-_FC_Metz_(14-03-2021)_61.jpg"
+  ],
+  "review": {
+    "status": "checked",
+    "flags": [
+      "no_club_stats",
+      "fewer_than_3_facts",
+      "no_national_spell"
+    ],
+    "evidence": [
+      {
+        "type": "fact",
+        "text": "Youssef Maziz was born on 24 June 1998.",
+        "quote": "Youssef Maziz (born 24 June 1998)",
+        "rejected": true,
+        "reason": "check: only repeats the birth date"
+      },
+      {
+        "type": "fact",
+        "text": "He is a French professional footballer of Moroccan descent with dual nationality.",
+        "quote": "Born in France, Maziz is of Moroccan descent and has dual nationality.",
+        "rejected": true
+      },
+      {
+        "type": "fact",
+        "text": "Maziz is a former youth international for France.",
+        "quote": "He is a former youth international for France."
+      },
+      {
+        "type": "fact",
+        "text": "He plays as an attacking midfielder or a winger.",
+        "quote": "plays as an attacking midfielder or a winger",
+        "rejected": true,
+        "reason": "check: present-tense club or role claim"
+      },
+      {
+        "type": "event",
+        "text": "Maziz made his professional debut for Metz in a 5–0 Ligue 1 loss against Lyon.",
+        "quote": "Maziz made his professional debut for Metz in a 5–0 Ligue 1 loss against Lyon on 26 February 2017."
+      },
+      {
+        "type": "event",
+        "text": "Maziz agreed to join Le Mans on loan from Metz.",
+        "quote": "On 26 June 2019, he agreed to join Le Mans, newly promoted to Ligue 2, on loan from Metz."
+      }
+    ],
+    "drafted_by": "qwen3.6-35b-a3b on agenta7",
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
+  },
+  "team": "Colorado Rapids",
+  "squad_number": 88
+}

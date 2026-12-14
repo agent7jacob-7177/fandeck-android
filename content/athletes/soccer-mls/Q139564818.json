@@ -1,0 +1,104 @@
+{
+  "id": "Q139564818",
+  "name": "Preston Plambeck",
+  "sport": "soccer",
+  "reviewed": true,
+  "description": "American soccer player",
+  "birth_date": "2005-12-20",
+  "birth_place": "Bradenton",
+  "countries": [
+    "United States"
+  ],
+  "positions": [
+    "midfielder"
+  ],
+  "intro": {
+    "text": "Preston Plambeck is an American professional soccer player who plays as a midfielder for Major League Soccer club Inter Miami.",
+    "source_url": "https://en.wikipedia.org/wiki/Preston_Plambeck",
+    "licence": "CC BY-SA 4.0"
+  },
+  "teams": [
+    {
+      "team_id": "Q16844931",
+      "team_name": "Inter Miami CF",
+      "kind": "club",
+      "start": "2026",
+      "loan": false,
+      "stats": {}
+    }
+  ],
+  "awards": [],
+  "facts": [
+    {
+      "text": "Inter Miami signed Plambeck on a homegrown contract in May 2026 for the 2026 MLS season.",
+      "source_url": "https://en.wikipedia.org/wiki/Preston_Plambeck"
+    }
+  ],
+  "events": [
+    {
+      "date": "2026-07-22",
+      "kind": "milestone",
+      "text": "Plambeck scored his first MLS goal in the 87th minute to win a 3–2 game against Chicago Fire.",
+      "source_url": "https://en.wikipedia.org/wiki/Preston_Plambeck"
+    }
+  ],
+  "links": {
+    "wikipedia": "https://en.wikipedia.org/wiki/Preston_Plambeck"
+  },
+  "sources": [
+    "https://www.wikidata.org/wiki/Q139564818",
+    "https://en.wikipedia.org/wiki/Preston_Plambeck"
+  ],
+  "review": {
+    "status": "approved",
+    "flags": [
+      "no_photo",
+      "no_club_stats",
+      "fewer_than_3_facts",
+      "record_claim",
+      "no_national_spell"
+    ],
+    "evidence": [
+      {
+        "type": "fact",
+        "text": "Preston Plambeck was born on December 20, 2005, in Bradenton, Florida.",
+        "quote": "Preston Plambeck (born December 20, 2005) is an American professional soccer player... Born in Bradenton, Florida, United States",
+        "rejected": true
+      },
+      {
+        "type": "fact",
+        "text": "Plambeck plays as a midfielder for Inter Miami.",
+        "quote": "plays as a midfielder for Major League Soccer club Inter Miami",
+        "rejected": true,
+        "reason": "check: present-tense club or role claim"
+      },
+      {
+        "type": "fact",
+        "text": "Inter Miami signed Plambeck on a homegrown contract in May 2026 for the 2026 MLS season.",
+        "quote": "In May 2026, Inter Miami signed Plambeck on a homegrown contract for the 2026 Major League Soccer season"
+      },
+      {
+        "type": "fact",
+        "text": "Plambeck won the Campeones Cup with Inter Miami in 2026.",
+        "quote": "Campeones Cup: 2026",
+        "rejected": true
+      },
+      {
+        "type": "event",
+        "text": "Plambeck made his first appearance for Inter Miami II, scoring in a 3–2 defeat against Atlanta United 2.",
+        "quote": "He would make his first appearance on April 7, 2025, scoring in a 3–2 defeat against Atlanta United 2.",
+        "rejected": true
+      },
+      {
+        "type": "event",
+        "text": "Plambeck scored his first MLS goal in the 87th minute to win a 3–2 game against Chicago Fire.",
+        "quote": "On July 22, 2026 he would score his first MLS goal to win the game in the 87’ minute in a 3–2 game against Chicago Fire."
+      }
+    ],
+    "drafted_by": "qwen3.6-35b-a3b on agenta7",
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check",
+    "approved_by": "Opus spot check, task 830"
+  },
+  "team": "Inter Miami CF",
+  "squad_number": 59
+}

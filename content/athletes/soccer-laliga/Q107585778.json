@@ -2,7 +2,7 @@
   "id": "Q107585778",
   "name": "José Manuel Arias Copete",
   "sport": "soccer",
-  "reviewed": false,
+  "reviewed": true,
   "description": "Spanish footballer",
   "birth_date": "1999-10-10",
   "birth_place": "Écija",
@@ -124,14 +124,14 @@
     "https://en.wikipedia.org/wiki/Jos%C3%A9_Manuel_Copete"
   ],
   "review": {
-    "status": "checked",
+    "status": "approved",
     "flags": [
       "no_photo",
       "fewer_than_3_facts",
-      "position_from_list",
       "club_not_in_teams",
       "no_national_spell",
-      "name_differs"
+      "name_differs",
+      "position_from_list"
     ],
     "evidence": [
       {
@@ -188,7 +188,8 @@
         "rejected": true
       }
     ],
-    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check",
+    "approved_by": "Opus spot check, task 830"
   },
   "team": "Valencia",
   "squad_number": 3

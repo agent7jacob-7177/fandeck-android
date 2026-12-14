@@ -2,7 +2,7 @@
   "id": "Q27342447",
   "name": "Andriy Lunin",
   "sport": "soccer",
-  "reviewed": false,
+  "reviewed": true,
   "description": "Ukrainian association football player",
   "birth_date": "1999-02-11",
   "birth_place": "Berestyn",
@@ -134,7 +134,7 @@
     {
       "date": "2017-09-14",
       "kind": "debut",
-      "text": "Lunin made his European debut for Zorya Luhansk in a Europa League match against Östersunds.",
+      "text": "Lunin made his European debut in a 0–2 Europa League group stage loss to Östersunds.",
       "source_url": "https://en.wikipedia.org/wiki/Andriy_Lunin"
     },
     {
@@ -146,7 +146,7 @@
     {
       "date": "2022-05-08",
       "kind": "debut",
-      "text": "Lunin made his La Liga debut for Real Madrid in a match against Atlético Madrid.",
+      "text": "Lunin made his league debut for Real Madrid in the Madrid derby against Atlético Madrid.",
       "source_url": "https://en.wikipedia.org/wiki/Andriy_Lunin"
     },
     {
@@ -167,7 +167,7 @@
     "https://commons.wikimedia.org/wiki/File:%D0%90%D0%BD%D0%B4%D1%80%D0%B5%D0%B9_%D0%9B%D1%83%D0%BD%D0%B8%D0%BD._12_%D0%BE%D0%BA%D1%82%D1%8F%D0%B1%D1%80%D1%8F_2018_%D0%B3%D0%BE%D0%B4%D0%B0_%E2%80%94_915374_(cropped).jpg"
   ],
   "review": {
-    "status": "checked",
+    "status": "approved",
     "flags": [
       "fewer_than_3_facts",
       "record_claim",
@@ -205,8 +205,10 @@
       },
       {
         "type": "event",
-        "text": "Lunin made his European debut for Zorya Luhansk in a Europa League match against Östersunds.",
-        "quote": "On 14 September 2017, Lunin made his European debut in a 0–2 Europa League group stage loss to Östersunds at the Arena Lviv."
+        "text": "Lunin made his European debut in a 0–2 Europa League group stage loss to Östersunds.",
+        "quote": "On 14 September 2017, Lunin made his European debut in a 0–2 Europa League group stage loss to Östersunds at the Arena Lviv.",
+        "fixed_from": "Lunin made his European debut for Zorya Luhansk in a Europa League match against Östersunds.",
+        "fix_reason": "spot check (task 830): quote does not name the club; teams list has Dnipro and Zorya in 2017"
       },
       {
         "type": "event",
@@ -215,8 +217,10 @@
       },
       {
         "type": "event",
-        "text": "Lunin made his La Liga debut for Real Madrid in a match against Atlético Madrid.",
-        "quote": "With Madrid confirmed 2021–22 champions, Lunin made his league debut on 8 May 2022 in the Madrid derby against Atlético Madrid, which Real lost 1–0."
+        "text": "Lunin made his league debut for Real Madrid in the Madrid derby against Atlético Madrid.",
+        "quote": "With Madrid confirmed 2021–22 champions, Lunin made his league debut on 8 May 2022 in the Madrid derby against Atlético Madrid, which Real lost 1–0.",
+        "fixed_from": "Lunin made his La Liga debut for Real Madrid in a match against Atlético Madrid.",
+        "fix_reason": "spot check (task 830): quote says 'league debut', not La Liga"
       },
       {
         "type": "event",
@@ -224,7 +228,8 @@
         "quote": "On 13 February 2024, in a standout performance during Real Madrid's Champions League knockout stage match against RB Leipzig at the Red Bull Arena, Lunin equaled Thibaut Courtois' 2022 UEFA Champions League final record by making nine saves in a single match"
       }
     ],
-    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check",
+    "approved_by": "Opus spot check, task 830"
   },
   "team": "Real Madrid",
   "squad_number": 13

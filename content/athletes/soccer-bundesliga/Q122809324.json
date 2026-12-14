@@ -1,0 +1,157 @@
+{
+  "id": "Q122809324",
+  "name": "Bilal Nadir",
+  "sport": "soccer",
+  "reviewed": false,
+  "description": "French footballer (born 2003)",
+  "birth_date": "2003-11-28",
+  "birth_place": "Nice",
+  "countries": [
+    "Morocco"
+  ],
+  "positions": [
+    "midfielder"
+  ],
+  "height_cm": 172,
+  "intro": {
+    "text": "Bilal Nadir is a professional footballer who plays as a midfielder for Bundesliga club Hamburger SV. Born in France, he is a youth international for Morocco.",
+    "source_url": "https://en.wikipedia.org/wiki/Bilal_Nadir",
+    "licence": "CC BY-SA 4.0"
+  },
+  "photo": {
+    "url": "https://upload.wikimedia.org/wikipedia/commons/e/ef/Nadir_asse_om_2425.png",
+    "page_url": "https://commons.wikimedia.org/wiki/File:Nadir_asse_om_2425.png",
+    "credit": "Paté kroute",
+    "licence": "CC0",
+    "licence_url": "http://creativecommons.org/publicdomain/zero/1.0/deed.en"
+  },
+  "teams": [
+    {
+      "team_id": "Q2701714",
+      "team_name": "France national under-19 association football team",
+      "kind": "youth",
+      "start": "2021",
+      "end": "2021",
+      "loan": false,
+      "stats": {}
+    },
+    {
+      "team_id": "Q2686567",
+      "team_name": "Morocco national under-21 football team",
+      "kind": "youth",
+      "start": "2023",
+      "loan": false,
+      "stats": {}
+    },
+    {
+      "team_id": "Q3590033",
+      "team_name": "France national under-16 association football team",
+      "kind": "youth",
+      "end": "2019",
+      "loan": false,
+      "stats": {}
+    },
+    {
+      "team_id": "Q132885",
+      "team_name": "Olympique de Marseille",
+      "kind": "club",
+      "loan": false,
+      "stats": {}
+    }
+  ],
+  "awards": [],
+  "facts": [
+    {
+      "text": "Nadir is a youth international for Morocco.",
+      "source_url": "https://en.wikipedia.org/wiki/Bilal_Nadir"
+    },
+    {
+      "text": "Nadir joined Hamburger SV on a free transfer in July 2026.",
+      "source_url": "https://en.wikipedia.org/wiki/Bilal_Nadir"
+    }
+  ],
+  "events": [
+    {
+      "date": "2023-09-24",
+      "kind": "debut",
+      "text": "Nadir made his professional debut with the senior Marseille team as a substitute.",
+      "source_url": "https://en.wikipedia.org/wiki/Bilal_Nadir"
+    },
+    {
+      "date": "2025-01-05",
+      "kind": "milestone",
+      "text": "Nadir scored his first professional goal in a victory over Le Havre.",
+      "source_url": "https://en.wikipedia.org/wiki/Bilal_Nadir"
+    }
+  ],
+  "links": {
+    "wikipedia": "https://en.wikipedia.org/wiki/Bilal_Nadir"
+  },
+  "sources": [
+    "https://www.wikidata.org/wiki/Q122809324",
+    "https://en.wikipedia.org/wiki/Bilal_Nadir",
+    "https://commons.wikimedia.org/wiki/File:Nadir_asse_om_2425.png"
+  ],
+  "review": {
+    "status": "checked",
+    "flags": [
+      "no_club_stats",
+      "fewer_than_3_facts",
+      "club_not_in_teams",
+      "no_national_spell",
+      "position_from_list"
+    ],
+    "evidence": [
+      {
+        "type": "fact",
+        "text": "Bilal Nadir was born on 28 November 2003.",
+        "quote": "born 28 November 2003",
+        "rejected": true,
+        "reason": "check: only repeats the birth date"
+      },
+      {
+        "type": "fact",
+        "text": "Nadir is a youth international for Morocco.",
+        "quote": "he is a youth international for Morocco"
+      },
+      {
+        "type": "fact",
+        "text": "Nadir joined Hamburger SV on a free transfer in July 2026.",
+        "quote": "On 24 July 2026, Nadir joined Bundesliga club Hamburger SV on a free transfer"
+      },
+      {
+        "type": "event",
+        "text": "Nadir made his senior debut with Nice's reserves.",
+        "quote": "made his senior debut with their reserves in 2020",
+        "rejected": true
+      },
+      {
+        "type": "event",
+        "text": "Nadir transferred to Marseille and signed his first professional contract.",
+        "quote": "He transferred to Marseille on 1 July 2021 signing his first professional contract",
+        "rejected": true,
+        "reason": "check: transfer that repeats a team spell"
+      },
+      {
+        "type": "event",
+        "text": "Nadir made his professional debut with the senior Marseille team as a substitute.",
+        "quote": "He made his professional debut with the senior Marseille team as a late substitute in a 4–0 Ligue 1 loss to Paris Saint-Germain on 24 September 2023"
+      },
+      {
+        "type": "event",
+        "text": "Nadir scored on his debut for the Morocco U23s against the United States U23s.",
+        "quote": "scoring on his debut against the United States U23s on 23 November 2023",
+        "rejected": true
+      },
+      {
+        "type": "event",
+        "text": "Nadir scored his first professional goal in a victory over Le Havre.",
+        "quote": "He scored his first goal in a 5–1 victory over Le Havre on 5 January 2025"
+      }
+    ],
+    "drafted_by": "qwen3.6-35b-a3b on agent7",
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
+  },
+  "team": "Hamburger SV",
+  "squad_number": 4
+}

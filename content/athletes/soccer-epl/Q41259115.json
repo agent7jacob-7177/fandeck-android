@@ -2,7 +2,7 @@
   "id": "Q41259115",
   "name": "Eddie Nketiah",
   "sport": "soccer",
-  "reviewed": false,
+  "reviewed": true,
   "description": "English association football player (born 1999)",
   "birth_date": "1999-05-30",
   "birth_place": "Lewisham",
@@ -66,10 +66,6 @@
   "awards": [],
   "facts": [
     {
-      "text": "Nketiah held the record for most goals for the England U21s.",
-      "source_url": "https://en.wikipedia.org/wiki/Eddie_Nketiah"
-    },
-    {
       "text": "Nketiah made over 150 appearances for Arsenal.",
       "source_url": "https://en.wikipedia.org/wiki/Eddie_Nketiah"
     },
@@ -81,8 +77,8 @@
   "events": [
     {
       "date": "2017-09-28",
-      "kind": "debut",
-      "text": "Nketiah made his senior debut for Arsenal as an 89th-minute substitute in a UEFA Europa League match against BATE Borisov.",
+      "kind": "other",
+      "text": "Nketiah came on as an 89th-minute substitute for Arsenal in a UEFA Europa League match against BATE Borisov.",
       "source_url": "https://en.wikipedia.org/wiki/Eddie_Nketiah"
     },
     {
@@ -108,7 +104,7 @@
     "https://commons.wikimedia.org/wiki/File:1_Eddie_Nketiah_2018.jpg"
   ],
   "review": {
-    "status": "checked",
+    "status": "approved",
     "flags": [
       "record_claim",
       "no_national_spell"
@@ -124,7 +120,9 @@
       {
         "type": "fact",
         "text": "Nketiah held the record for most goals for the England U21s.",
-        "quote": "holding the record for most goals for the England U21s"
+        "quote": "holding the record for most goals for the England U21s",
+        "rejected": true,
+        "reason": "spot check (task 830): record or ranking with no date in the quote"
       },
       {
         "type": "fact",
@@ -138,8 +136,10 @@
       },
       {
         "type": "event",
-        "text": "Nketiah made his senior debut for Arsenal as an 89th-minute substitute in a UEFA Europa League match against BATE Borisov.",
-        "quote": "On 28 September 2017, Nketiah was called up to the first team for Arsenal's UEFA Europa League match against BATE Borisov. He came on as an 89th-minute substitute for Joe Willock as Arsenal won 4–2."
+        "text": "Nketiah came on as an 89th-minute substitute for Arsenal in a UEFA Europa League match against BATE Borisov.",
+        "quote": "On 28 September 2017, Nketiah was called up to the first team for Arsenal's UEFA Europa League match against BATE Borisov. He came on as an 89th-minute substitute for Joe Willock as Arsenal won 4–2.",
+        "fixed_from": "Nketiah made his senior debut for Arsenal as an 89th-minute substitute in a UEFA Europa League match against BATE Borisov.",
+        "fix_reason": "spot check (task 830): quote does not say 'senior debut'"
       },
       {
         "type": "event",
@@ -165,7 +165,8 @@
         "quote": "He came on as a second-half substitute as Palace defeated Manchester City in the 2025 FA Cup final on 17 May, winning their first ever major trophy and Nketiah's second FA Cup title."
       }
     ],
-    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check",
+    "approved_by": "Opus spot check, task 830"
   },
   "team": "Crystal Palace",
   "squad_number": 9

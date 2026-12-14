@@ -1,0 +1,132 @@
+{
+  "id": "Q50625711",
+  "name": "Alen Mustafić",
+  "sport": "soccer",
+  "reviewed": false,
+  "description": "association football player",
+  "birth_date": "1999-07-05",
+  "birth_place": "Tuzla",
+  "countries": [
+    "Bosnia and Herzegovina"
+  ],
+  "positions": [
+    "midfielder"
+  ],
+  "height_cm": 185,
+  "intro": {
+    "text": "Alen Mustafić is a Bosnian professional footballer who plays as a midfielder for Slovak First League club Slovan Bratislava.",
+    "source_url": "https://en.wikipedia.org/wiki/Alen_Mustafi%C4%87",
+    "licence": "CC BY-SA 4.0"
+  },
+  "teams": [
+    {
+      "team_id": "Q239663",
+      "team_name": "FK Sarajevo",
+      "kind": "club",
+      "loan": false,
+      "stats": {}
+    }
+  ],
+  "awards": [],
+  "facts": [
+    {
+      "text": "Mustafić made his professional debut on 25 February 2018 against Radnik Bijeljina.",
+      "source_url": "https://en.wikipedia.org/wiki/Alen_Mustafi%C4%87"
+    }
+  ],
+  "events": [
+    {
+      "date": "2015",
+      "kind": "other",
+      "text": "Mustafić joined Sarajevo's youth academy.",
+      "source_url": "https://en.wikipedia.org/wiki/Alen_Mustafi%C4%87"
+    },
+    {
+      "date": "2019-09-15",
+      "kind": "milestone",
+      "text": "Mustafić scored his first professional goal in a match against Zvijezda 09.",
+      "source_url": "https://en.wikipedia.org/wiki/Alen_Mustafi%C4%87"
+    },
+    {
+      "date": "2024-07-22",
+      "kind": "other",
+      "text": "Mustafić returned to Slovan Bratislava on a three-year contract.",
+      "source_url": "https://en.wikipedia.org/wiki/Alen_Mustafi%C4%87"
+    }
+  ],
+  "links": {
+    "wikipedia": "https://en.wikipedia.org/wiki/Alen_Mustafi%C4%87"
+  },
+  "sources": [
+    "https://www.wikidata.org/wiki/Q50625711",
+    "https://en.wikipedia.org/wiki/Alen_Mustafi%C4%87"
+  ],
+  "review": {
+    "status": "checked",
+    "flags": [
+      "no_photo",
+      "no_club_stats",
+      "fewer_than_3_facts",
+      "club_not_in_teams",
+      "no_national_spell"
+    ],
+    "evidence": [
+      {
+        "type": "fact",
+        "text": "Alen Mustafić was born on 5 July 1999.",
+        "quote": "born 5 July 1999",
+        "rejected": true,
+        "reason": "check: only repeats the birth date"
+      },
+      {
+        "type": "fact",
+        "text": "Mustafić won the Bosnian Premier League and Bosnian Cup with Sarajevo in the 2018–19 season.",
+        "quote": "Bosnian Premier League: 2018–19\nBosnian Cup: 2018–19",
+        "rejected": true
+      },
+      {
+        "type": "fact",
+        "text": "Mustafić won the Slovak First League and Slovak Cup with Slovan Bratislava in the 2019–20 season.",
+        "quote": "Slovak First League: 2019–20, 2021–22\nSlovak Cup: 2019–20",
+        "rejected": true
+      },
+      {
+        "type": "fact",
+        "text": "Mustafić made his professional debut on 25 February 2018 against Radnik Bijeljina.",
+        "quote": "He made his professional debut against Radnik Bijeljina on 25 February 2018"
+      },
+      {
+        "type": "event",
+        "text": "Mustafić joined Sarajevo's youth academy.",
+        "quote": "before joining Sarajevo's youth academy in 2015"
+      },
+      {
+        "type": "event",
+        "text": "Mustafić made his professional debut against Radnik Bijeljina.",
+        "quote": "He made his professional debut against Radnik Bijeljina on 25 February 2018",
+        "rejected": true,
+        "reason": "check: same quote as a kept fact"
+      },
+      {
+        "type": "event",
+        "text": "Mustafić scored his first professional goal in a match against Zvijezda 09.",
+        "quote": "On 15 September 2019, he scored his first professional goal in a triumph over Zvijezda 09"
+      },
+      {
+        "type": "event",
+        "text": "The loan option for Mustafić to join Slovan Bratislava permanently was activated.",
+        "quote": "with an option to make the transfer permanent, which was activated in July",
+        "rejected": true
+      },
+      {
+        "type": "event",
+        "text": "Mustafić returned to Slovan Bratislava on a three-year contract.",
+        "quote": "On 22 July 2024, Mustafić returned to Slovan Bratislava on a three-year contract"
+      }
+    ],
+    "drafted_by": "qwen3.6-35b-a3b on agent007",
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
+  },
+  "team": "Slovan Bratislava",
+  "squad_number": 20
+}

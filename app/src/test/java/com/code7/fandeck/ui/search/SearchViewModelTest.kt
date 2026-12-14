@@ -2,6 +2,7 @@ package com.code7.fandeck.ui.search
 
 import com.code7.fandeck.ui.RepositoryHarness
 import com.code7.fandeck.ui.until
+import com.code7.fandeck.ui.withClearedViewModel
 import kotlinx.coroutines.CompletableDeferred
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.ExperimentalCoroutinesApi
@@ -32,19 +33,24 @@ class SearchViewModelTest {
 
     @After
     fun tearDown() {
-        Dispatchers.resetMain()
         harness.close()
+        Dispatchers.resetMain()
     }
 
     private fun test(block: suspend kotlinx.coroutines.test.TestScope.(SearchViewModel) -> Unit) =
         runTest(harness.dispatcher) {
             harness.content.load()
-            block(SearchViewModel(harness.repository, harness.readyFlow, harness.content))
+            withClearedViewModel({ SearchViewModel(harness.repository, harness.readyFlow, harness.content) }) {
+                block(it)
+            }
         }
 
     @Test
     fun `no request before 400 ms and a search after`() =
         test { vm ->
+            // Hold the answer, so the search is seen in flight: the mock engine runs on the test scheduler.
+            val gate = CompletableDeferred<Unit>()
+            harness.searchHook = { gate.await() }
             vm.onTermChange("Messi")
             assertEquals("Messi", vm.state.value.term)
             advanceTimeBy(399)
@@ -54,6 +60,7 @@ class SearchViewModelTest {
             advanceTimeBy(1)
             runCurrent()
             assertEquals(SearchUiState.Status.Loading, vm.state.value.status)
+            gate.complete(Unit)
             until { vm.state.value.status is SearchUiState.Status.Results }
             assertTrue(harness.requests.get() > 0)
         }
@@ -127,13 +134,11 @@ class SearchViewModelTest {
             until { harness.requests.get() == 1 }
             vm.onTermChange("Messi")
             advanceTimeBy(500)
-            advanceUntilIdle()
-            runCurrent()
-            assertEquals(SearchUiState.Status.Loading, vm.state.value.status)
+            // The newer search answers while the older one is still held.
+            until { vm.state.value.status is SearchUiState.Status.Results }
             gate.complete(Unit)
             advanceUntilIdle()
-            runCurrent()
-            until { vm.state.value.status is SearchUiState.Status.Results }
+            assertTrue(vm.state.value.status is SearchUiState.Status.Results)
             assertEquals("Messi", vm.state.value.term)
             val hits = (vm.state.value.status as SearchUiState.Status.Results).hits
             assertEquals("Q615", hits.first().id)

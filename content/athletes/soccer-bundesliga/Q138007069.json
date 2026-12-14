@@ -1,0 +1,112 @@
+{
+  "id": "Q138007069",
+  "name": "Louis Lemke",
+  "sport": "soccer",
+  "reviewed": false,
+  "description": "German association football player",
+  "birth_date": "2009-10-08",
+  "birth_place": "Hamburg",
+  "countries": [
+    "Germany"
+  ],
+  "positions": [
+    "defender"
+  ],
+  "intro": {
+    "text": "Louis Pepe Lemke is a German professional footballer who plays as a defender for Bundesliga club Hamburger SV.",
+    "source_url": "https://en.wikipedia.org/wiki/Louis_Lemke",
+    "licence": "CC BY-SA 4.0"
+  },
+  "teams": [],
+  "awards": [],
+  "facts": [
+    {
+      "text": "Lemke won the U17 Bronze Medal in the Fritz Walter Medal awards in 2026.",
+      "source_url": "https://en.wikipedia.org/wiki/Louis_Lemke"
+    }
+  ],
+  "events": [
+    {
+      "date": "2026-05-10",
+      "kind": "debut",
+      "text": "Lemke made his debut for the Hamburger SV senior team in a 3–2 home win over SC Freiburg.",
+      "source_url": "https://en.wikipedia.org/wiki/Louis_Lemke"
+    },
+    {
+      "date": "2024-11-15",
+      "kind": "debut",
+      "text": "Lemke made his debut for the Germany national under-16 football team in a 0–1 away friendly loss to Turkey.",
+      "source_url": "https://en.wikipedia.org/wiki/Louis_Lemke"
+    }
+  ],
+  "links": {
+    "wikipedia": "https://en.wikipedia.org/wiki/Louis_Lemke"
+  },
+  "sources": [
+    "https://www.wikidata.org/wiki/Q138007069",
+    "https://en.wikipedia.org/wiki/Louis_Lemke"
+  ],
+  "review": {
+    "status": "checked",
+    "flags": [
+      "no_photo",
+      "no_teams",
+      "fewer_than_3_facts",
+      "club_not_in_teams",
+      "no_national_spell",
+      "position_from_list"
+    ],
+    "evidence": [
+      {
+        "type": "fact",
+        "text": "Louis Lemke was born on 8 October 2009 in Hamburg, Germany.",
+        "quote": "Born in Hamburg, Germany, he is a native of the city.",
+        "rejected": true
+      },
+      {
+        "type": "fact",
+        "text": "Lemke plays as a defender for Hamburger SV.",
+        "quote": "is a German professional footballer who plays as a defender for Bundesliga club Hamburger SV.",
+        "rejected": true,
+        "reason": "check: present-tense club or role claim"
+      },
+      {
+        "type": "fact",
+        "text": "Lemke won the U17 Bronze Medal in the Fritz Walter Medal awards in 2026.",
+        "quote": "Fritz Walter Medal: U17 Bronze Medal 2026"
+      },
+      {
+        "type": "event",
+        "text": "Lemke was promoted to the reserve team of Hamburger SV.",
+        "quote": "was promoted to the club's reserve team in 2025",
+        "rejected": true
+      },
+      {
+        "type": "event",
+        "text": "Lemke made his debut for the Hamburger SV reserve team in a 1–0 away win over Hannover 96 II.",
+        "quote": "On 8 November 2025, he debuted for them during a 1–0 away win over Hannover 96 II in the league.",
+        "rejected": true
+      },
+      {
+        "type": "event",
+        "text": "Lemke made his debut for the Hamburger SV senior team in a 3–2 home win over SC Freiburg.",
+        "quote": "On 10 May 2026, he debuted for them during a 3–2 home win over SC Freiburg in the league."
+      },
+      {
+        "type": "event",
+        "text": "Lemke scored his first goal for the Hamburger SV senior team in a 3–0 away win over SC Verl in the DFB-Pokal.",
+        "quote": "On 24 August 2026, he scored his first goal for them during a 3–0 away win over SC Verl in the DFB-Pokal.",
+        "rejected": true
+      },
+      {
+        "type": "event",
+        "text": "Lemke made his debut for the Germany national under-16 football team in a 0–1 away friendly loss to Turkey.",
+        "quote": "On 15 November 2024, he debuted for the Germany national under-16 football team during a 0–1 away friendly loss to the Turkey national under-16 football team."
+      }
+    ],
+    "drafted_by": "qwen3.6-35b-a3b on agent07",
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
+  },
+  "team": "Hamburger SV",
+  "squad_number": 37
+}

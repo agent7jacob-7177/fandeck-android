@@ -2,7 +2,7 @@
   "id": "Q58494476",
   "name": "Mykhailo Mudryk",
   "sport": "soccer",
-  "reviewed": false,
+  "reviewed": true,
   "description": "Ukrainian association football player (born 2001)",
   "birth_date": "2001-01-05",
   "birth_place": "Berestyn",
@@ -111,11 +111,7 @@
   "awards": [],
   "facts": [
     {
-      "text": "Mudryk served a suspension from football between December 2024 and July 2026 due to a positive doping test.",
-      "source_url": "https://en.wikipedia.org/wiki/Mykhailo_Mudryk"
-    },
-    {
-      "text": "Mudryk won the Ukrainian Premier League title with Shakhtar Donetsk in the 2019–20 and 2022–23 seasons.",
+      "text": "Mudryk won the Ukrainian Premier League in 2019–20 and 2022–23.",
       "source_url": "https://en.wikipedia.org/wiki/Mykhailo_Mudryk"
     }
   ],
@@ -133,15 +129,9 @@
       "source_url": "https://en.wikipedia.org/wiki/Mykhailo_Mudryk"
     },
     {
-      "date": "2026-04-29",
-      "kind": "other",
-      "text": "Mudryk was given a four-year ban from the Premier League for violating anti-doping rules.",
-      "source_url": "https://en.wikipedia.org/wiki/Mykhailo_Mudryk"
-    },
-    {
       "date": "2026-09-07",
       "kind": "injury",
-      "text": "Mudryk sustained an ankle injury during training with Tottenham Hotspur.",
+      "text": "Mudryk sustained an ankle injury in training that kept him sidelined for up to eight weeks.",
       "source_url": "https://en.wikipedia.org/wiki/Mykhailo_Mudryk"
     }
   ],
@@ -155,7 +145,7 @@
     "https://commons.wikimedia.org/wiki/File:%D0%9C%D0%B8%D1%85%D0%B0%D0%B8%D0%BB_%D0%9C%D1%83%D0%B4%D1%80%D0%B8%D0%BA._26_%D0%BC%D0%B0%D1%8F_2021_%D0%B3%D0%BE%D0%B4%D0%B0_%E2%80%94_1233123_(cropped).jpg"
   ],
   "review": {
-    "status": "checked",
+    "status": "approved",
     "flags": [
       "fewer_than_3_facts",
       "no_national_spell"
@@ -177,12 +167,16 @@
       {
         "type": "fact",
         "text": "Mudryk served a suspension from football between December 2024 and July 2026 due to a positive doping test.",
-        "quote": "Between December 2024 and July 2026, he served a suspension from football for testing positive in a doping test."
+        "quote": "Between December 2024 and July 2026, he served a suspension from football for testing positive in a doping test.",
+        "rejected": true,
+        "reason": "spot check (task 830): doping suspension (disciplinary)"
       },
       {
         "type": "fact",
-        "text": "Mudryk won the Ukrainian Premier League title with Shakhtar Donetsk in the 2019–20 and 2022–23 seasons.",
-        "quote": "Ukrainian Premier League: 2019–20, 2022–23"
+        "text": "Mudryk won the Ukrainian Premier League in 2019–20 and 2022–23.",
+        "quote": "Ukrainian Premier League: 2019–20, 2022–23",
+        "fixed_from": "Mudryk won the Ukrainian Premier League title with Shakhtar Donetsk in the 2019–20 and 2022–23 seasons.",
+        "fix_reason": "spot check (task 830): quote does not name the club; teams list has several clubs each season"
       },
       {
         "type": "event",
@@ -204,15 +198,20 @@
       {
         "type": "event",
         "text": "Mudryk was given a four-year ban from the Premier League for violating anti-doping rules.",
-        "quote": "On 29 April 2026, Mudryk was given a four-year ban from the Premier League lasting until 2028."
+        "quote": "On 29 April 2026, Mudryk was given a four-year ban from the Premier League lasting until 2028.",
+        "rejected": true,
+        "reason": "spot check (task 830): doping ban (disciplinary)"
       },
       {
         "type": "event",
-        "text": "Mudryk sustained an ankle injury during training with Tottenham Hotspur.",
-        "quote": "Two days later, on 7 September 2026, Mudryk would sustain an ankle injury during training, requiring a protective boot and keeping him sidelined for up to eight weeks."
+        "text": "Mudryk sustained an ankle injury in training that kept him sidelined for up to eight weeks.",
+        "quote": "Two days later, on 7 September 2026, Mudryk would sustain an ankle injury during training, requiring a protective boot and keeping him sidelined for up to eight weeks.",
+        "fixed_from": "Mudryk sustained an ankle injury during training with Tottenham Hotspur.",
+        "fix_reason": "spot check (task 830): quote does not name the club; teams list has two clubs then"
       }
     ],
-    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check",
+    "approved_by": "Opus spot check, task 830"
   },
   "team": "Tottenham Hotspur",
   "squad_number": 27

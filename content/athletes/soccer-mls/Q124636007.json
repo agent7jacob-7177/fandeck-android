@@ -1,0 +1,112 @@
+{
+  "id": "Q124636007",
+  "name": "Kimani Stewart-Baynes",
+  "sport": "soccer",
+  "reviewed": false,
+  "description": "Canadian soccer player",
+  "birth_date": "2005-01-17",
+  "birth_place": "Kingstown",
+  "countries": [
+    "Canada"
+  ],
+  "positions": [
+    "forward"
+  ],
+  "intro": {
+    "text": "Kimani Aidan Stewart-Baynes is a professional soccer player who plays for Major League Soccer club Colorado Rapids. Born in Saint Vincent and the Grenadines, he represents Canada at youth international level.",
+    "source_url": "https://en.wikipedia.org/wiki/Kimani_Stewart-Baynes",
+    "licence": "CC BY-SA 4.0"
+  },
+  "teams": [
+    {
+      "team_id": "Q642408",
+      "team_name": "Colorado Rapids",
+      "kind": "club",
+      "start": "2024",
+      "loan": false,
+      "stats": {}
+    }
+  ],
+  "awards": [],
+  "facts": [
+    {
+      "text": "He helped Vaughan Azzurri win the League1 Ontario U19 Reserve Division in 2022.",
+      "source_url": "https://en.wikipedia.org/wiki/Kimani_Stewart-Baynes"
+    },
+    {
+      "text": "He is the brother of NFL wide receiver N'Keal Harry.",
+      "source_url": "https://en.wikipedia.org/wiki/Kimani_Stewart-Baynes"
+    }
+  ],
+  "events": [],
+  "links": {
+    "wikipedia": "https://en.wikipedia.org/wiki/Kimani_Stewart-Baynes"
+  },
+  "sources": [
+    "https://www.wikidata.org/wiki/Q124636007",
+    "https://en.wikipedia.org/wiki/Kimani_Stewart-Baynes"
+  ],
+  "review": {
+    "status": "checked",
+    "flags": [
+      "no_photo",
+      "no_club_stats",
+      "fewer_than_3_facts",
+      "no_national_spell"
+    ],
+    "evidence": [
+      {
+        "type": "fact",
+        "text": "Kimani Stewart-Baynes was born on January 17, 2005, in Kingstown, Saint Vincent and the Grenadines.",
+        "quote": "Kimani Aidan Stewart-Baynes (born January 17, 2005) is a professional soccer player... Born in Saint Vincent and the Grenadines",
+        "rejected": true
+      },
+      {
+        "type": "fact",
+        "text": "He helped Vaughan Azzurri win the League1 Ontario U19 Reserve Division in 2022.",
+        "quote": "He played youth soccer with Vaughan Azzurri and helped them win the League1 Ontario U19 Reserve Division in 2022."
+      },
+      {
+        "type": "fact",
+        "text": "Stewart-Baynes was selected fourth overall in the first round of the 2024 MLS SuperDraft by the Colorado Rapids.",
+        "quote": "At the draft, he was selected in the first round (fourth overall) by the Colorado Rapids.",
+        "rejected": true,
+        "reason": "check: number(s) 2024 not in the quote"
+      },
+      {
+        "type": "fact",
+        "text": "He is the brother of NFL wide receiver N'Keal Harry.",
+        "quote": "He is the brother of National Football League wide receiver N'Keal Harry."
+      },
+      {
+        "type": "event",
+        "text": "Stewart-Baynes helped Vaughan Azzurri win the League1 Ontario U19 Reserve Division.",
+        "quote": "He played youth soccer with Vaughan Azzurri and helped them win the League1 Ontario U19 Reserve Division in 2022.",
+        "rejected": true,
+        "reason": "check: same quote as a kept fact"
+      },
+      {
+        "type": "event",
+        "text": "He made his collegiate debut for Maryland University against the Missouri State Bears.",
+        "quote": "He made his collegiate debut in the season opener on August 24 against the Missouri State Bears.",
+        "rejected": true
+      },
+      {
+        "type": "event",
+        "text": "He made his professional debut in MLS Next Pro for Colorado Rapids 2 against St. Louis City 2.",
+        "quote": "Stewart-Baynes made his professional debut in MLS Next Pro for Colorado Rapids 2 on March 17 against St. Louis City 2.",
+        "rejected": true
+      },
+      {
+        "type": "event",
+        "text": "He made his MLS debut against the Houston Dynamo, entering as a late substitute.",
+        "quote": "On March 23, he made his MLS debut against the Houston Dynamo, entering as a late substitute in an eventual 1-0 defeat.",
+        "rejected": true
+      }
+    ],
+    "drafted_by": "qwen3.6-35b-a3b on agenta7",
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
+  },
+  "team": "Colorado Rapids",
+  "squad_number": 27
+}

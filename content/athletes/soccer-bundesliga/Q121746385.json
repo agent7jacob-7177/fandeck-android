@@ -1,0 +1,137 @@
+{
+  "id": "Q121746385",
+  "name": "Mats Rots",
+  "sport": "soccer",
+  "reviewed": true,
+  "description": "Dutch footballer (born 2006)",
+  "birth_date": "2006-03-11",
+  "birth_place": "Groenlo",
+  "countries": [
+    "Netherlands"
+  ],
+  "positions": [
+    "defender"
+  ],
+  "height_cm": 178,
+  "intro": {
+    "text": "Mats Rots is a Dutch professional football player who plays as a left-back for German Bundesliga club TSG Hoffenheim.",
+    "source_url": "https://en.wikipedia.org/wiki/Mats_Rots",
+    "licence": "CC BY-SA 4.0"
+  },
+  "photo": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/fc/Mats_Rots.JPG/960px-Mats_Rots.JPG",
+    "page_url": "https://commons.wikimedia.org/wiki/File:Mats_Rots.JPG",
+    "credit": "Hans Reefman",
+    "licence": "CC BY-SA 4.0",
+    "licence_url": "https://creativecommons.org/licenses/by-sa/4.0"
+  },
+  "teams": [],
+  "awards": [],
+  "facts": [],
+  "events": [
+    {
+      "date": "2022-07-01",
+      "kind": "other",
+      "text": "Mats Rots signed his first professional contract with Twente for three seasons.",
+      "source_url": "https://en.wikipedia.org/wiki/Mats_Rots"
+    },
+    {
+      "date": "2023-08-10",
+      "kind": "debut",
+      "text": "Mats Rots made his senior and professional debut with Twente in a UEFA Conference League qualifier against Riga FC.",
+      "source_url": "https://en.wikipedia.org/wiki/Mats_Rots"
+    },
+    {
+      "date": "2023-08-20",
+      "kind": "debut",
+      "text": "Mats Rots made his Eredivisie debut with Twente in a match against ADO Den Haag.",
+      "source_url": "https://en.wikipedia.org/wiki/Mats_Rots"
+    },
+    {
+      "date": "2025",
+      "kind": "milestone",
+      "text": "Mats Rots was part of the Netherlands U19 squad that won the UEFA European Under-19 Championship.",
+      "source_url": "https://en.wikipedia.org/wiki/Mats_Rots"
+    },
+    {
+      "date": "2026-06-09",
+      "kind": "other",
+      "text": "Hoffenheim agreed to sign Rots from Twente for €16 million, a club-record sale for Twente.",
+      "source_url": "https://en.wikipedia.org/wiki/Mats_Rots"
+    }
+  ],
+  "links": {
+    "wikipedia": "https://en.wikipedia.org/wiki/Mats_Rots"
+  },
+  "sources": [
+    "https://www.wikidata.org/wiki/Q121746385",
+    "https://en.wikipedia.org/wiki/Mats_Rots",
+    "https://commons.wikimedia.org/wiki/File:Mats_Rots.JPG"
+  ],
+  "review": {
+    "status": "approved",
+    "flags": [
+      "no_teams",
+      "fewer_than_3_facts",
+      "record_claim",
+      "club_not_in_teams",
+      "no_national_spell",
+      "position_from_list"
+    ],
+    "evidence": [
+      {
+        "type": "fact",
+        "text": "Mats Rots is a Dutch professional football player who plays as a left-back.",
+        "quote": "Mats Rots (born 11 March 2006) is a Dutch professional football player who plays as a left-back",
+        "rejected": true,
+        "reason": "check: present-tense club or role claim"
+      },
+      {
+        "type": "fact",
+        "text": "Mats Rots is the younger brother of Dutch footballer Daan Rots.",
+        "quote": "Mats is the younger brother of the Dutch footballer Daan Rots.",
+        "rejected": true,
+        "reason": "spot check (task 830): family, private life"
+      },
+      {
+        "type": "fact",
+        "text": "TSG Hoffenheim agreed to sign Mats Rots for €16 million, which was a club-record sale for Twente.",
+        "quote": "Hoffenheim agreed to sign Rots for €16 million, a club-record sale for Twente.",
+        "rejected": true,
+        "reason": "spot check (task 830): repeats event 4, which now carries the fee"
+      },
+      {
+        "type": "event",
+        "text": "Mats Rots signed his first professional contract with Twente for three seasons.",
+        "quote": "Rots signed his first professional contract with Twente on 1 July 2022 for 3 seasons."
+      },
+      {
+        "type": "event",
+        "text": "Mats Rots made his senior and professional debut with Twente in a UEFA Conference League qualifier against Riga FC.",
+        "quote": "He made his senior and professional debut with Twente in a 2–0 UEFA Conference League qualifier win over Riga FC on 10 August 2023."
+      },
+      {
+        "type": "event",
+        "text": "Mats Rots made his Eredivisie debut with Twente in a match against ADO Den Haag.",
+        "quote": "On 20 August 2023, he debuted with Twente in the Eredivisie in a 3–1 win over ADO Den Haag."
+      },
+      {
+        "type": "event",
+        "text": "Mats Rots was part of the Netherlands U19 squad that won the UEFA European Under-19 Championship.",
+        "quote": "He was part of the Netherlands U19s that won the 2025 UEFA European Under-19 Championship."
+      },
+      {
+        "type": "event",
+        "text": "Hoffenheim agreed to sign Rots from Twente for €16 million, a club-record sale for Twente.",
+        "quote": "On 9 June 2026, Hoffenheim agreed to sign Rots for €16 million, a club-record sale for Twente.",
+        "fixed_from": "TSG Hoffenheim agreed to sign Mats Rots from Twente.",
+        "fix_reason": "spot check (task 830): folds in the fee and record from the same quote"
+      }
+    ],
+    "drafted_by": "qwen3.6-35b-a3b on agent07",
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check",
+    "approved_by": "Opus spot check, task 830"
+  },
+  "team": "TSG Hoffenheim",
+  "squad_number": 39
+}

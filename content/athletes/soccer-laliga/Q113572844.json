@@ -2,7 +2,7 @@
   "id": "Q113572844",
   "name": "Quilindschy Hartman",
   "sport": "soccer",
-  "reviewed": false,
+  "reviewed": true,
   "description": "Dutch association football player (born 2001)",
   "birth_date": "2001-11-14",
   "birth_place": "Zwijndrecht",
@@ -99,7 +99,7 @@
     {
       "date": "2022-08-21",
       "kind": "debut",
-      "text": "Hartman made his debut for Feyenoord, starting in a 1–0 win against RKC Waalwijk.",
+      "text": "Hartman made his debut, starting in a 1–0 away win against RKC Waalwijk.",
       "source_url": "https://en.wikipedia.org/wiki/Quilindschy_Hartman"
     },
     {
@@ -131,7 +131,7 @@
     "https://commons.wikimedia.org/wiki/File:Quilindschy_hartman-1680550566.jpeg"
   ],
   "review": {
-    "status": "checked",
+    "status": "approved",
     "flags": [
       "fewer_than_3_facts",
       "record_claim",
@@ -169,8 +169,10 @@
       },
       {
         "type": "event",
-        "text": "Hartman made his debut for Feyenoord, starting in a 1–0 win against RKC Waalwijk.",
-        "quote": "He made his debut for the club on 21 August 2022, starting away against RKC Waalwijk in a 1–0 win."
+        "text": "Hartman made his debut, starting in a 1–0 away win against RKC Waalwijk.",
+        "quote": "He made his debut for the club on 21 August 2022, starting away against RKC Waalwijk in a 1–0 win.",
+        "fixed_from": "Hartman made his debut for Feyenoord, starting in a 1–0 win against RKC Waalwijk.",
+        "fix_reason": "spot check (task 830): quote says 'the club'; teams list has no club for August 2022"
       },
       {
         "type": "event",
@@ -194,7 +196,8 @@
         "quote": "With two assists for Zian Flemming in a 2–3 league win against Wolverhampton Wanderers on 26 October 2025, Hartman became the first-ever Burnley player with an assist in three consecutive away games in the Premier League."
       }
     ],
-    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check",
+    "approved_by": "Opus spot check, task 830"
   },
   "team": "Espanyol",
   "squad_number": 3

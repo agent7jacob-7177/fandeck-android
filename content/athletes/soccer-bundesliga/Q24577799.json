@@ -1,0 +1,145 @@
+{
+  "id": "Q24577799",
+  "name": "Bakery Jatta",
+  "sport": "soccer",
+  "reviewed": true,
+  "description": "Gambian association football player",
+  "birth_date": "1998-06-06",
+  "birth_place": "Gunjur",
+  "countries": [
+    "The Gambia"
+  ],
+  "positions": [
+    "winger"
+  ],
+  "height_cm": 184,
+  "intro": {
+    "text": "Bakery Jatta is a Gambian professional footballer who plays as a winger for Bundesliga club Hamburger SV.",
+    "source_url": "https://en.wikipedia.org/wiki/Bakery_Jatta",
+    "licence": "CC BY-SA 4.0"
+  },
+  "photo": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/41/2025-05-16_Hamburger_SV_Bakery_Jatta.jpg/960px-2025-05-16_Hamburger_SV_Bakery_Jatta.jpg",
+    "page_url": "https://commons.wikimedia.org/wiki/File:2025-05-16_Hamburger_SV_Bakery_Jatta.jpg",
+    "credit": "Lanthan2003",
+    "licence": "CC BY-SA 4.0",
+    "licence_url": "https://creativecommons.org/licenses/by-sa/4.0"
+  },
+  "teams": [
+    {
+      "team_id": "Q51974",
+      "team_name": "Hamburger SV",
+      "kind": "club",
+      "loan": false,
+      "stats": {}
+    }
+  ],
+  "awards": [],
+  "facts": [
+    {
+      "text": "Jatta signed for Hamburger SV in 2016, choosing them over rivals SV Werder Bremen.",
+      "source_url": "https://en.wikipedia.org/wiki/Bakery_Jatta"
+    },
+    {
+      "text": "Jatta scored his first professional goal against FC Erzgebirge Aue in November 2018.",
+      "source_url": "https://en.wikipedia.org/wiki/Bakery_Jatta"
+    },
+    {
+      "text": "Jatta signed a new five-year contract with Hamburg in January 2019.",
+      "source_url": "https://en.wikipedia.org/wiki/Bakery_Jatta"
+    }
+  ],
+  "events": [
+    {
+      "date": "2017-04",
+      "kind": "debut",
+      "text": "Jatta made his first team debut in a Bundesliga match against Bremen.",
+      "source_url": "https://en.wikipedia.org/wiki/Bakery_Jatta"
+    }
+  ],
+  "links": {
+    "wikipedia": "https://en.wikipedia.org/wiki/Bakery_Jatta"
+  },
+  "sources": [
+    "https://www.wikidata.org/wiki/Q24577799",
+    "https://en.wikipedia.org/wiki/Bakery_Jatta",
+    "https://commons.wikimedia.org/wiki/File:2025-05-16_Hamburger_SV_Bakery_Jatta.jpg"
+  ],
+  "review": {
+    "status": "approved",
+    "flags": [
+      "no_club_stats",
+      "record_claim",
+      "no_national_spell"
+    ],
+    "evidence": [
+      {
+        "type": "fact",
+        "text": "Bakery Jatta was born on 6 June 1998.",
+        "quote": "Bakery Jatta (born 6 June 1998)",
+        "rejected": true,
+        "reason": "check: only repeats the birth date"
+      },
+      {
+        "type": "fact",
+        "text": "Jatta signed for Hamburger SV in 2016, choosing them over rivals SV Werder Bremen.",
+        "quote": "Jatta signed for Hamburger SV in 2016, choosing HSV over rivals SV Werder Bremen."
+      },
+      {
+        "type": "fact",
+        "text": "Jatta became the first refugee to play in the Bundesliga.",
+        "quote": "becoming the first refugee to play in the Bundesliga",
+        "rejected": true,
+        "reason": "spot check (task 830): record with no date in the quote; refugee status is private life"
+      },
+      {
+        "type": "fact",
+        "text": "Jatta scored his first professional goal against FC Erzgebirge Aue in November 2018.",
+        "quote": "scored his first professional goal against FC Erzgebirge Aue in November 2018"
+      },
+      {
+        "type": "fact",
+        "text": "Jatta signed a new five-year contract with Hamburg in January 2019.",
+        "quote": "In January 2019, he signed a new five-year contract with Hamburg."
+      },
+      {
+        "type": "event",
+        "text": "Jatta signed for Hamburger SV, choosing HSV over rivals SV Werder Bremen.",
+        "quote": "Jatta signed for Hamburger SV in 2016, choosing HSV over rivals SV Werder Bremen.",
+        "rejected": true,
+        "reason": "check: same quote as a kept fact"
+      },
+      {
+        "type": "event",
+        "text": "Jatta made his first team debut in a Bundesliga match against Bremen.",
+        "quote": "making his first team debut in a Bundesliga match against Bremen in April 2017"
+      },
+      {
+        "type": "event",
+        "text": "Jatta scored his first professional goal against FC Erzgebirge Aue.",
+        "quote": "scored his first professional goal against FC Erzgebirge Aue in November 2018",
+        "rejected": true,
+        "reason": "check: same quote as a kept fact"
+      },
+      {
+        "type": "event",
+        "text": "Jatta signed a new five-year contract with Hamburg.",
+        "quote": "In January 2019, he signed a new five-year contract with Hamburg.",
+        "rejected": true,
+        "reason": "check: same quote as a kept fact"
+      },
+      {
+        "type": "event",
+        "text": "The court in Hamburg-Altona dismissed the case regarding identity suspicions.",
+        "quote": "In March 2022, the court in Hamburg-Altona dismissed the case.",
+        "rejected": true,
+        "reason": "spot check (task 830): legal matter (court case over identity)"
+      }
+    ],
+    "drafted_by": "qwen3.6-35b-a3b on agent7",
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check",
+    "approved_by": "Opus spot check, task 830"
+  },
+  "team": "Hamburger SV",
+  "squad_number": 18
+}

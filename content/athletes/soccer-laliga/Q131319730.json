@@ -2,7 +2,7 @@
   "id": "Q131319730",
   "name": "Ángel Fortuño",
   "sport": "soccer",
-  "reviewed": false,
+  "reviewed": true,
   "description": "Spanish association football player",
   "birth_date": "2001-10-05",
   "birth_place": "Barcelona",
@@ -65,14 +65,14 @@
     "https://en.wikipedia.org/wiki/%C3%81ngel_Fortu%C3%B1o"
   ],
   "review": {
-    "status": "checked",
+    "status": "approved",
     "flags": [
       "no_photo",
       "no_teams",
       "fewer_than_3_facts",
-      "position_from_list",
       "club_not_in_teams",
-      "no_national_spell"
+      "no_national_spell",
+      "position_from_list"
     ],
     "evidence": [
       {
@@ -125,7 +125,8 @@
         "quote": "He first appeared with the Catalonia national team in a friendly 2–1 win over Palestine on 18 November 2025."
       }
     ],
-    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check",
+    "approved_by": "Opus spot check, task 830"
   },
   "team": "Espanyol",
   "squad_number": 1

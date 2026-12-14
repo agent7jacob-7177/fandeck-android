@@ -1,0 +1,127 @@
+{
+  "id": "Q123532613",
+  "name": "Jonah Sticker",
+  "sport": "soccer",
+  "reviewed": false,
+  "description": "German association football player",
+  "birth_date": "2004-05-08",
+  "birth_place": "Cologne",
+  "countries": [
+    "Germany"
+  ],
+  "positions": [
+    "defender"
+  ],
+  "intro": {
+    "text": "Jonah Benedict Sticker is a German professional footballer who plays as a left-back for Bundesliga club Paderborn 07.",
+    "source_url": "https://en.wikipedia.org/wiki/Jonah_Sticker",
+    "licence": "CC BY-SA 4.0"
+  },
+  "teams": [
+    {
+      "team_id": "Q695008",
+      "team_name": "FC Viktoria Köln",
+      "kind": "club",
+      "start": "2023",
+      "end": "2025",
+      "loan": false,
+      "stats": {
+        "appearances": 66,
+        "goals": 2
+      }
+    },
+    {
+      "team_id": "Q160532",
+      "team_name": "SC Paderborn 07",
+      "kind": "club",
+      "start": "2025",
+      "loan": false,
+      "stats": {}
+    }
+  ],
+  "awards": [],
+  "facts": [
+    {
+      "text": "Sticker played for the youth academies of Bayer Leverkusen and Fortuna Köln before joining Viktoria Köln's academy in 2022.",
+      "source_url": "https://en.wikipedia.org/wiki/Jonah_Sticker"
+    }
+  ],
+  "events": [
+    {
+      "date": "2022",
+      "kind": "other",
+      "text": "Sticker moved to Viktoria Köln's academy.",
+      "source_url": "https://en.wikipedia.org/wiki/Jonah_Sticker"
+    },
+    {
+      "date": "2024-12-26",
+      "kind": "other",
+      "text": "Sticker extended his contract with Viktoria Köln.",
+      "source_url": "https://en.wikipedia.org/wiki/Jonah_Sticker"
+    }
+  ],
+  "links": {
+    "wikipedia": "https://en.wikipedia.org/wiki/Jonah_Sticker"
+  },
+  "sources": [
+    "https://www.wikidata.org/wiki/Q123532613",
+    "https://en.wikipedia.org/wiki/Jonah_Sticker"
+  ],
+  "review": {
+    "status": "checked",
+    "flags": [
+      "no_photo",
+      "fewer_than_3_facts",
+      "no_national_spell",
+      "position_from_list"
+    ],
+    "evidence": [
+      {
+        "type": "fact",
+        "text": "Jonah Sticker was born on 8 May 2004.",
+        "quote": "Jonah Benedict Sticker (born 8 May 2004)",
+        "rejected": true,
+        "reason": "check: only repeats the birth date"
+      },
+      {
+        "type": "fact",
+        "text": "Sticker played for the youth academies of Bayer Leverkusen and Fortuna Köln before joining Viktoria Köln's academy in 2022.",
+        "quote": "Sticker is a product of the youth academies of the German clubs Bayer Leverkusen and Fortuna Köln, before moving to Viktoria Köln's academy in 2022."
+      },
+      {
+        "type": "fact",
+        "text": "He won the Verbandspokal with Viktoria Köln in the 2024–25 season.",
+        "quote": "Verbandspokal: 2024–25",
+        "rejected": true
+      },
+      {
+        "type": "event",
+        "text": "Sticker moved to Viktoria Köln's academy.",
+        "quote": "moving to Viktoria Köln's academy in 2022"
+      },
+      {
+        "type": "event",
+        "text": "Sticker signed his first professional contract with Viktoria Köln and was promoted to their senior team.",
+        "quote": "On 22 April 2023, he signed his first professional contract with Viktoria Köln and was promoted to their senior team",
+        "rejected": true,
+        "reason": "check: transfer that repeats a team spell"
+      },
+      {
+        "type": "event",
+        "text": "Sticker extended his contract with Viktoria Köln.",
+        "quote": "On 26 December 2024, he extended his contract with Viktoria Köln"
+      },
+      {
+        "type": "event",
+        "text": "Sticker transferred to Paderborn 07.",
+        "quote": "On 2 September 2025, he transferred to Paderborn 07",
+        "rejected": true,
+        "reason": "check: transfer that repeats a team spell"
+      }
+    ],
+    "drafted_by": "qwen3.6-35b-a3b on agent07",
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
+  },
+  "team": "SC Paderborn",
+  "squad_number": 3
+}

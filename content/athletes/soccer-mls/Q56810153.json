@@ -1,0 +1,155 @@
+{
+  "id": "Q56810153",
+  "name": "Christopher McVey",
+  "sport": "soccer",
+  "reviewed": false,
+  "description": "Swedish association football player",
+  "birth_date": "1997-04-12",
+  "birth_place": "Sparsör",
+  "countries": [
+    "Sweden"
+  ],
+  "positions": [
+    "defender"
+  ],
+  "height_cm": 192,
+  "intro": {
+    "text": "Christopher Donald McVey is a Swedish professional footballer who plays as a defender for Major League Soccer club San Diego FC.",
+    "source_url": "https://en.wikipedia.org/wiki/Christopher_McVey",
+    "licence": "CC BY-SA 4.0"
+  },
+  "photo": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/ab/Christopher_McVey_Red_Bulls_v_San_Diego_10_October_2026-192.jpg/960px-Christopher_McVey_Red_Bulls_v_San_Diego_10_October_2026-192.jpg",
+    "page_url": "https://commons.wikimedia.org/wiki/File:Christopher_McVey_Red_Bulls_v_San_Diego_10_October_2026-192.jpg",
+    "credit": "Bryan Berlin",
+    "licence": "CC BY-SA 4.0",
+    "licence_url": "https://creativecommons.org/licenses/by-sa/4.0"
+  },
+  "teams": [
+    {
+      "team_id": "Q16844931",
+      "team_name": "Inter Miami CF",
+      "kind": "club",
+      "start": "2022",
+      "end": "2023",
+      "loan": false,
+      "stats": {}
+    },
+    {
+      "team_id": "Q238593",
+      "team_name": "D.C. United",
+      "kind": "club",
+      "start": "2024",
+      "end": "2024",
+      "loan": false,
+      "stats": {}
+    },
+    {
+      "team_id": "Q118945347",
+      "team_name": "San Diego FC",
+      "kind": "club",
+      "start": "2025",
+      "loan": false,
+      "stats": {}
+    },
+    {
+      "team_id": "Q211753",
+      "team_name": "IF Elfsborg",
+      "kind": "club",
+      "loan": false,
+      "stats": {}
+    },
+    {
+      "team_id": "Q120705",
+      "team_name": "Dalkurd FF",
+      "kind": "club",
+      "loan": false,
+      "stats": {}
+    }
+  ],
+  "awards": [],
+  "facts": [
+    {
+      "text": "McVey holds both an American and a Swedish passport.",
+      "source_url": "https://en.wikipedia.org/wiki/Christopher_McVey"
+    }
+  ],
+  "events": [
+    {
+      "date": "2017",
+      "kind": "debut",
+      "text": "McVey joined the A-team of IF Elfsborg.",
+      "source_url": "https://en.wikipedia.org/wiki/Christopher_McVey"
+    },
+    {
+      "date": "2019-03-04",
+      "kind": "other",
+      "text": "McVey joined Superettan side Dalkurd on loan.",
+      "source_url": "https://en.wikipedia.org/wiki/Christopher_McVey"
+    }
+  ],
+  "links": {
+    "wikipedia": "https://en.wikipedia.org/wiki/Christopher_McVey"
+  },
+  "sources": [
+    "https://www.wikidata.org/wiki/Q56810153",
+    "https://en.wikipedia.org/wiki/Christopher_McVey",
+    "https://commons.wikimedia.org/wiki/File:Christopher_McVey_Red_Bulls_v_San_Diego_10_October_2026-192.jpg"
+  ],
+  "review": {
+    "status": "checked",
+    "flags": [
+      "no_club_stats",
+      "fewer_than_3_facts",
+      "no_national_spell"
+    ],
+    "evidence": [
+      {
+        "type": "fact",
+        "text": "Christopher McVey was born on 12 April 1997.",
+        "quote": "Christopher Donald McVey (born 12 April 1997)",
+        "rejected": true,
+        "reason": "check: only repeats the birth date"
+      },
+      {
+        "type": "fact",
+        "text": "McVey holds both an American and a Swedish passport.",
+        "quote": "He holds both an American passport and a Swedish passport."
+      },
+      {
+        "type": "fact",
+        "text": "McVey won the Leagues Cup with Inter Miami CF in 2023.",
+        "quote": "Leagues Cup: 2023",
+        "rejected": true
+      },
+      {
+        "type": "event",
+        "text": "McVey joined the A-team of IF Elfsborg.",
+        "quote": "joined IF Elfsborg at the age of 12 and its A-team in 2017."
+      },
+      {
+        "type": "event",
+        "text": "McVey joined Superettan side Dalkurd on loan.",
+        "quote": "On 4 March 2019, McVey joined Superettan side Dalkurd on loan until 15 July 2019."
+      },
+      {
+        "type": "event",
+        "text": "McVey signed a three-year deal with Inter Miami CF.",
+        "quote": "On 14 January 2022, McVey signed a three-year deal with Major League Soccer club Inter Miami CF.",
+        "rejected": true,
+        "reason": "check: transfer that repeats a team spell"
+      },
+      {
+        "type": "event",
+        "text": "McVey was traded to San Diego FC and signed a two-year contract.",
+        "quote": "He was traded to expansion team San Diego FC on 11 December 2024 and signed a two-year contract.",
+        "rejected": true,
+        "reason": "check: transfer that repeats a team spell"
+      }
+    ],
+    "drafted_by": "qwen3.6-35b-a3b on agent07",
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
+  },
+  "team": "San Diego FC",
+  "squad_number": 97
+}

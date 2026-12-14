@@ -1,0 +1,124 @@
+{
+  "id": "Q19201325",
+  "name": "Felix Götze",
+  "sport": "soccer",
+  "reviewed": false,
+  "description": "German footballer",
+  "birth_date": "1998-02-11",
+  "birth_place": "Memmingen",
+  "countries": [
+    "Germany"
+  ],
+  "positions": [
+    "centre-back"
+  ],
+  "height_cm": 185,
+  "intro": {
+    "text": "Felix Götze is a German professional footballer who plays as a midfielder or centre-back for Bundesliga club SC Paderborn.",
+    "source_url": "https://en.wikipedia.org/wiki/Felix_G%C3%B6tze",
+    "licence": "CC BY-SA 4.0"
+  },
+  "teams": [
+    {
+      "team_id": "Q15789",
+      "team_name": "FC Bayern Munich",
+      "kind": "club",
+      "loan": false,
+      "stats": {}
+    }
+  ],
+  "awards": [],
+  "facts": [
+    {
+      "text": "Götze won the 2016–17 A-Junioren Bundesliga Süd/Südwest with Bayern Munich's under-19 team.",
+      "source_url": "https://en.wikipedia.org/wiki/Felix_G%C3%B6tze"
+    },
+    {
+      "text": "Götze is the younger brother of Mario Götze and Fabian Götze.",
+      "source_url": "https://en.wikipedia.org/wiki/Felix_G%C3%B6tze"
+    }
+  ],
+  "events": [
+    {
+      "date": "2022-08-29",
+      "kind": "other",
+      "text": "Götze was loaned to Rot-Weiss Essen by his request.",
+      "source_url": "https://en.wikipedia.org/wiki/Felix_G%C3%B6tze"
+    },
+    {
+      "date": "2024-05-21",
+      "kind": "other",
+      "text": "Götze signed with SC Paderborn in the 2. Bundesliga.",
+      "source_url": "https://en.wikipedia.org/wiki/Felix_G%C3%B6tze"
+    }
+  ],
+  "links": {
+    "wikipedia": "https://en.wikipedia.org/wiki/Felix_G%C3%B6tze",
+    "instagram": "felixgoetze4"
+  },
+  "sources": [
+    "https://www.wikidata.org/wiki/Q19201325",
+    "https://en.wikipedia.org/wiki/Felix_G%C3%B6tze"
+  ],
+  "review": {
+    "status": "checked",
+    "flags": [
+      "no_photo",
+      "no_club_stats",
+      "fewer_than_3_facts",
+      "club_not_in_teams",
+      "no_national_spell"
+    ],
+    "evidence": [
+      {
+        "type": "fact",
+        "text": "Felix Götze was born on 11 February 1998.",
+        "quote": "born 11 February 1998",
+        "rejected": true,
+        "reason": "check: only repeats the birth date"
+      },
+      {
+        "type": "fact",
+        "text": "Götze won the 2016–17 A-Junioren Bundesliga Süd/Südwest with Bayern Munich's under-19 team.",
+        "quote": "In 2017, Götze won the 2016–17 A-Junioren Bundesliga Süd/Südwest with the under-19 team"
+      },
+      {
+        "type": "fact",
+        "text": "Götze is the younger brother of Mario Götze and Fabian Götze.",
+        "quote": "is the younger brother of Mario Götze and Fabian Götze"
+      },
+      {
+        "type": "event",
+        "text": "Götze made his senior debut for Bayern Munich II in the Regionalliga Bayern.",
+        "quote": "making his debut in the Regionalliga Bayern on 29 September 2017",
+        "rejected": true
+      },
+      {
+        "type": "event",
+        "text": "Götze made his Bundesliga debut for FC Augsburg against Borussia Mönchengladbach.",
+        "quote": "On 1 September 2018, he finally made his debut in the Bundesliga in a 1–1 draw against Borussia Mönchengladbach",
+        "rejected": true
+      },
+      {
+        "type": "event",
+        "text": "Götze moved to 1. FC Kaiserslautern on loan for the rest of the season.",
+        "quote": "On 1 February 2021... he moved to 3. Liga club 1. FC Kaiserslautern on loan for the rest of the season",
+        "rejected": true
+      },
+      {
+        "type": "event",
+        "text": "Götze was loaned to Rot-Weiss Essen by his request.",
+        "quote": "On 29 August 2022, Götze was loaned to Rot-Weiss Essen by his request"
+      },
+      {
+        "type": "event",
+        "text": "Götze signed with SC Paderborn in the 2. Bundesliga.",
+        "quote": "On 21 May 2024, Götze signed with SC Paderborn in 2. Bundesliga"
+      }
+    ],
+    "drafted_by": "qwen3.6-35b-a3b on agent07",
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
+  },
+  "team": "SC Paderborn",
+  "squad_number": 20
+}

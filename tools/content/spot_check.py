@@ -35,6 +35,7 @@ import argparse
 import base64
 import html
 import json
+import os
 import re
 import sys
 import time
@@ -47,7 +48,8 @@ from check_extra import RECORD, NOT_RECORD, _number_words_ok, _plain  # noqa: E4
 
 BASE = Path(__file__).resolve().parents[2]
 ATHLETES_DIR = BASE / "content" / "athletes"
-APPROVED_BY = "Opus spot check, task 536"
+APPROVED_BY = os.environ.get("FANDECK_APPROVED_BY", "Opus spot check, task 536")
+REASON_TAG = "spot check (task " + APPROVED_BY.rsplit("task ", 1)[-1] + ")"
 EVENT_KINDS = {"debut", "milestone", "record", "injury", "retirement", "other"}
 MONTHS = ["january", "february", "march", "april", "may", "june", "july", "august", "september",
           "october", "november", "december"]
@@ -73,6 +75,8 @@ def _date_hint(date: str, quote: str) -> str | None:
     if year not in q and year not in seasons:
         return f"year {year} not in quote"
     if len(parts) >= 2:
+        if not parts[1].isdigit() or not 1 <= int(parts[1]) <= 12:
+            return f"bad month in date {date}"
         month = MONTHS[int(parts[1]) - 1]
         if month not in q and month[:3] + " " not in q:
             return f"month {month} not in quote"
@@ -210,7 +214,7 @@ def apply_card(ath: dict, decision: dict) -> dict:
                 reason = d.get("reason") or "unsupported"
                 if ev is not None:
                     ev["rejected"] = True
-                    ev["reason"] = f"spot check (task 536): {reason}"
+                    ev["reason"] = f"{REASON_TAG}: {reason}"
                 log["dropped"].append({"type": kind, "text": item["text"], "cat": d.get("cat", "other"), "reason": reason})
                 continue
             if action == "fix":
@@ -228,7 +232,7 @@ def apply_card(ath: dict, decision: dict) -> dict:
                 if ev is not None:
                     ev.setdefault("fixed_from", item["text"])
                     ev["text"] = new["text"]
-                    ev["fix_reason"] = f"spot check (task 536): {d.get('reason', '')}".rstrip(": ")
+                    ev["fix_reason"] = f"{REASON_TAG}: {d.get('reason', '')}".rstrip(": ")
                 changed = {k: [item.get(k), new.get(k)] for k in ("text", "date", "kind") if item.get(k) != new.get(k)}
                 log["fixed"].append({"type": kind, "text": new["text"], "changed": changed, "cat": d.get("cat", "other"), "reason": d.get("reason", "")})
                 kept.append(new)
@@ -530,7 +534,7 @@ def page(athletes_dir: str, report: Path, log_path: Path, out: Path, count: int)
     }
     chosen = choose_cards(athletes, entries, records, count)
     out.write_text(render_page(chosen, athletes, entries, records, totals, BASE / "content" / ".cache" / "review_thumbs",
-                               "World Cup 2026 pack: spot-check sample"), encoding="utf-8")
+                               f"{rep.get('title') or 'World Cup 2026'} pack: spot-check sample"), encoding="utf-8")
     print(f"wrote {out}: {', '.join(athletes[q]['name'] + ' (' + entries[q]['team'] + ')' for q in chosen)}")
     return chosen
 

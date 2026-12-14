@@ -2,7 +2,7 @@
   "id": "Q117774884",
   "name": "Eli Junior Kroupi",
   "sport": "soccer",
-  "reviewed": false,
+  "reviewed": true,
   "description": "French footballer (born 2006)",
   "birth_date": "2006-06-23",
   "birth_place": "Lorient",
@@ -29,7 +29,7 @@
   "awards": [],
   "facts": [
     {
-      "text": "Kroupi signed his first professional contract with Lorient in the summer of 2022.",
+      "text": "Kroupi signed his first professional contract in the summer of 2022.",
       "source_url": "https://en.wikipedia.org/wiki/Eli_Junior_Kroupi"
     },
     {
@@ -46,8 +46,8 @@
     },
     {
       "date": "2023-09-23",
-      "kind": "record",
-      "text": "Kroupi scored his first Ligue 1 goal against Nantes, becoming the youngest scorer in Lorient's history.",
+      "kind": "milestone",
+      "text": "Kroupi scored his first Ligue 1 goal for Lorient against Nantes, becoming the youngest scorer in the club's history.",
       "source_url": "https://en.wikipedia.org/wiki/Eli_Junior_Kroupi"
     },
     {
@@ -68,7 +68,7 @@
     "https://commons.wikimedia.org/wiki/File:Eli_Kroupi_Jr.png"
   ],
   "review": {
-    "status": "checked",
+    "status": "approved",
     "flags": [
       "no_teams",
       "fewer_than_3_facts",
@@ -85,8 +85,10 @@
       },
       {
         "type": "fact",
-        "text": "Kroupi signed his first professional contract with Lorient in the summer of 2022.",
-        "quote": "He signed his first professional contract with the club on the summer 2022."
+        "text": "Kroupi signed his first professional contract in the summer of 2022.",
+        "quote": "He signed his first professional contract with the club on the summer 2022.",
+        "fixed_from": "Kroupi signed his first professional contract with Lorient in the summer of 2022.",
+        "fix_reason": "spot check (task 830): quote says 'the club'; teams list cannot name it"
       },
       {
         "type": "fact",
@@ -113,8 +115,10 @@
       },
       {
         "type": "event",
-        "text": "Kroupi scored his first Ligue 1 goal against Nantes, becoming the youngest scorer in Lorient's history.",
-        "quote": "On 23 September 2023, he scored his first Ligue 1 goal for Lorient in a 5–3 away defeat against Nantes, to be the youngest scorer in club's history"
+        "text": "Kroupi scored his first Ligue 1 goal for Lorient against Nantes, becoming the youngest scorer in the club's history.",
+        "quote": "On 23 September 2023, he scored his first Ligue 1 goal for Lorient in a 5–3 away defeat against Nantes, to be the youngest scorer in club's history",
+        "fixed_from": "Kroupi scored his first Ligue 1 goal against Nantes, becoming the youngest scorer in Lorient's history.",
+        "fix_reason": "spot check (task 830): a first goal, not a record"
       },
       {
         "type": "event",
@@ -135,7 +139,8 @@
         "rejected": true
       }
     ],
-    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check",
+    "approved_by": "Opus spot check, task 830"
   },
   "team": "Bournemouth",
   "squad_number": 22

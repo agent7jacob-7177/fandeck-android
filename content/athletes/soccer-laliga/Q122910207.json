@@ -2,7 +2,7 @@
   "id": "Q122910207",
   "name": "Rodri Mendoza",
   "sport": "soccer",
-  "reviewed": false,
+  "reviewed": true,
   "description": "Spanish footballer",
   "birth_date": "2005-03-14",
   "birth_place": "Molina de Segura",
@@ -56,14 +56,14 @@
     "https://commons.wikimedia.org/wiki/File:2025-12-03_-_Copa_del_Rey_de_f%C3%BAtbol,_C.D._Quintanar_del_Rey_contra_el_Elche_C.F_-_54962303553_(cropped)_Rodrigo_Mendoza.jpg"
   ],
   "review": {
-    "status": "checked",
+    "status": "approved",
     "flags": [
       "no_teams",
       "fewer_than_3_facts",
-      "position_from_list",
       "club_not_in_teams",
       "no_national_spell",
-      "name_differs"
+      "name_differs",
+      "position_from_list"
     ],
     "evidence": [
       {
@@ -119,7 +119,8 @@
         "quote": "On 2 February 2026, Mendoza joined fellow La Liga club Atlético Madrid"
       }
     ],
-    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check",
+    "approved_by": "Opus spot check, task 830"
   },
   "team": "Atlético Madrid",
   "squad_number": 4

@@ -1,0 +1,110 @@
+{
+  "id": "Q135393007",
+  "name": "Salim Musah",
+  "sport": "soccer",
+  "reviewed": true,
+  "description": "German association football player",
+  "birth_date": "2006-02-22",
+  "birth_place": "Oldenburg",
+  "countries": [
+    "Germany"
+  ],
+  "positions": [
+    "forward"
+  ],
+  "intro": {
+    "text": "Salim Amani Musah is a German professional footballer who plays as a forward for Bundesliga club Werder Bremen.",
+    "source_url": "https://en.wikipedia.org/wiki/Salim_Musah",
+    "licence": "CC BY-SA 4.0"
+  },
+  "teams": [],
+  "awards": [],
+  "facts": [
+    {
+      "text": "As a youth player, Musah joined the academy of VfL Oldenburg.",
+      "source_url": "https://en.wikipedia.org/wiki/Salim_Musah"
+    }
+  ],
+  "events": [
+    {
+      "date": "2017",
+      "kind": "other",
+      "text": "Salim Musah joined the youth academy of Werder Bremen ahead of the 2017–18 season.",
+      "source_url": "https://en.wikipedia.org/wiki/Salim_Musah"
+    },
+    {
+      "date": "2026",
+      "kind": "other",
+      "text": "Musah was promoted to the club's senior team.",
+      "source_url": "https://en.wikipedia.org/wiki/Salim_Musah"
+    },
+    {
+      "date": "2026",
+      "kind": "other",
+      "text": "Salim Musah played for the Germany national under-20 football team in the Under 20 Elite League.",
+      "source_url": "https://en.wikipedia.org/wiki/Salim_Musah"
+    }
+  ],
+  "links": {
+    "wikipedia": "https://en.wikipedia.org/wiki/Salim_Musah"
+  },
+  "sources": [
+    "https://www.wikidata.org/wiki/Q135393007",
+    "https://en.wikipedia.org/wiki/Salim_Musah"
+  ],
+  "review": {
+    "status": "approved",
+    "flags": [
+      "no_photo",
+      "no_teams",
+      "fewer_than_3_facts",
+      "club_not_in_teams",
+      "no_national_spell",
+      "position_from_list"
+    ],
+    "evidence": [
+      {
+        "type": "fact",
+        "text": "Salim Musah was born on 23 February 2006 in Oldenburg, Germany.",
+        "quote": "Born in Oldenburg, Germany, he is a native of the city.",
+        "rejected": true
+      },
+      {
+        "type": "fact",
+        "text": "Salim Musah plays as a forward.",
+        "quote": "Musah plays as a forward.",
+        "rejected": true,
+        "reason": "check: present-tense club or role claim"
+      },
+      {
+        "type": "fact",
+        "text": "As a youth player, Musah joined the academy of VfL Oldenburg.",
+        "quote": "As a youth player, Musah joined the youth academy of VfL Oldenburg. Following his stint there, he joined the youth academy of Bundesliga side Werder Bremen",
+        "fixed_from": "Salim Musah joined the youth academy of VfL Oldenburg before joining Werder Bremen's youth academy.",
+        "fix_reason": "spot check (task 830): the Werder Bremen move repeats event 0"
+      },
+      {
+        "type": "event",
+        "text": "Salim Musah joined the youth academy of Werder Bremen ahead of the 2017–18 season.",
+        "quote": "he joined the youth academy of Bundesliga side Werder Bremen ahead of the 2017–18 season"
+      },
+      {
+        "type": "event",
+        "text": "Musah was promoted to the club's senior team.",
+        "quote": "was promoted to the club's senior team in 2026",
+        "fixed_from": "Salim Musah was promoted to the senior team of Werder Bremen.",
+        "fix_reason": "spot check (task 830): quote says 'the club'; teams list is empty"
+      },
+      {
+        "type": "event",
+        "text": "Salim Musah played for the Germany national under-20 football team in the Under 20 Elite League.",
+        "quote": "During the spring of 2026, he played for the Germany national under-20 football team for the Under 20 Elite League."
+      }
+    ],
+    "drafted_by": "qwen3.6-35b-a3b on agent7",
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check",
+    "approved_by": "Opus spot check, task 830"
+  },
+  "team": "Werder Bremen",
+  "squad_number": 29
+}

@@ -1,0 +1,99 @@
+{
+  "id": "Q118954949",
+  "name": "Caden Glover",
+  "sport": "soccer",
+  "reviewed": false,
+  "description": "American soccer player",
+  "birth_date": "2007-03-08",
+  "birth_place": "Columbia",
+  "countries": [
+    "United States"
+  ],
+  "positions": [
+    "forward"
+  ],
+  "intro": {
+    "text": "Caden Edward Glover is an American professional soccer player who plays as a forward for Major League Soccer club St. Louis City SC. He became the first homegrown player for St. Louis, and the first MLS player born in 2007.",
+    "source_url": "https://en.wikipedia.org/wiki/Caden_Glover",
+    "licence": "CC BY-SA 4.0"
+  },
+  "teams": [
+    {
+      "team_id": "Q66642491",
+      "team_name": "St. Louis City SC",
+      "kind": "club",
+      "start": "2023",
+      "end": "2024",
+      "loan": false,
+      "stats": {}
+    }
+  ],
+  "awards": [],
+  "facts": [
+    {
+      "text": "Glover became the first homegrown player for St. Louis City SC.",
+      "source_url": "https://en.wikipedia.org/wiki/Caden_Glover"
+    }
+  ],
+  "events": [
+    {
+      "date": "2023",
+      "kind": "milestone",
+      "text": "St. Louis City SC won the Western Conference regular season title.",
+      "source_url": "https://en.wikipedia.org/wiki/Caden_Glover"
+    }
+  ],
+  "links": {
+    "wikipedia": "https://en.wikipedia.org/wiki/Caden_Glover"
+  },
+  "sources": [
+    "https://www.wikidata.org/wiki/Q118954949",
+    "https://en.wikipedia.org/wiki/Caden_Glover"
+  ],
+  "review": {
+    "status": "checked",
+    "flags": [
+      "no_photo",
+      "no_club_stats",
+      "fewer_than_3_facts",
+      "no_national_spell"
+    ],
+    "evidence": [
+      {
+        "type": "fact",
+        "text": "Caden Glover was born on March 8, 2007.",
+        "quote": "Caden Edward Glover (born March 8, 2007)",
+        "rejected": true,
+        "reason": "check: only repeats the birth date"
+      },
+      {
+        "type": "fact",
+        "text": "He is an American professional soccer player who plays as a forward.",
+        "quote": "is an American professional soccer player who plays as a forward",
+        "rejected": true,
+        "reason": "check: present-tense club or role claim"
+      },
+      {
+        "type": "fact",
+        "text": "Glover became the first homegrown player for St. Louis City SC.",
+        "quote": "He became the first homegrown player for St. Louis"
+      },
+      {
+        "type": "fact",
+        "text": "He was the first MLS player born in 2007.",
+        "quote": "the first MLS player born in 2007",
+        "rejected": true,
+        "reason": "check: only repeats the birth date"
+      },
+      {
+        "type": "event",
+        "text": "St. Louis City SC won the Western Conference regular season title.",
+        "quote": "Western Conference (regular season): 2023"
+      }
+    ],
+    "drafted_by": "qwen3.6-35b-a3b on agent07",
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
+  },
+  "team": "St. Louis City SC",
+  "squad_number": 46
+}

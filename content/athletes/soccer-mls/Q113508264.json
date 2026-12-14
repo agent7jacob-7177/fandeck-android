@@ -1,0 +1,141 @@
+{
+  "id": "Q113508264",
+  "name": "Lucas Bartlett",
+  "sport": "soccer",
+  "reviewed": true,
+  "description": "American soccer player",
+  "birth_date": "1997-07-26",
+  "birth_place": "Kansas City",
+  "countries": [
+    "United States"
+  ],
+  "positions": [
+    "defender"
+  ],
+  "height_cm": 191,
+  "intro": {
+    "text": "Lucas Allen Bartlett is an American professional soccer player who plays as a defender for Major League Soccer club D.C. United.",
+    "source_url": "https://en.wikipedia.org/wiki/Lucas_Bartlett",
+    "licence": "CC BY-SA 4.0"
+  },
+  "photo": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6d/Lucas_Bartlett_NYCFC_vs_DC_United_on_Aug_30_2025-056_%28cropped%29.jpg/960px-Lucas_Bartlett_NYCFC_vs_DC_United_on_Aug_30_2025-056_%28cropped%29.jpg",
+    "page_url": "https://commons.wikimedia.org/wiki/File:Lucas_Bartlett_NYCFC_vs_DC_United_on_Aug_30_2025-056_(cropped).jpg",
+    "credit": "Bryan Berlin",
+    "licence": "CC BY-SA 4.0",
+    "licence_url": "https://creativecommons.org/licenses/by-sa/4.0"
+  },
+  "teams": [
+    {
+      "team_id": "Q642291",
+      "team_name": "FC Dallas",
+      "kind": "club",
+      "start": "2022",
+      "end": "2022",
+      "loan": false,
+      "stats": {}
+    },
+    {
+      "team_id": "Q66642491",
+      "team_name": "St. Louis City SC",
+      "kind": "club",
+      "start": "2023",
+      "end": "2023",
+      "loan": false,
+      "stats": {}
+    },
+    {
+      "team_id": "Q238593",
+      "team_name": "D.C. United",
+      "kind": "club",
+      "start": "2024",
+      "loan": false,
+      "stats": {}
+    }
+  ],
+  "awards": [],
+  "facts": [
+    {
+      "text": "Bartlett was selected 6th overall in the 2022 MLS SuperDraft by FC Dallas.",
+      "source_url": "https://en.wikipedia.org/wiki/Lucas_Bartlett"
+    },
+    {
+      "text": "Bartlett signed a one-year deal with St. Louis City on March 8, 2023.",
+      "source_url": "https://en.wikipedia.org/wiki/Lucas_Bartlett"
+    }
+  ],
+  "events": [],
+  "links": {
+    "wikipedia": "https://en.wikipedia.org/wiki/Lucas_Bartlett"
+  },
+  "sources": [
+    "https://www.wikidata.org/wiki/Q113508264",
+    "https://en.wikipedia.org/wiki/Lucas_Bartlett",
+    "https://commons.wikimedia.org/wiki/File:Lucas_Bartlett_NYCFC_vs_DC_United_on_Aug_30_2025-056_(cropped).jpg"
+  ],
+  "review": {
+    "status": "approved",
+    "flags": [
+      "no_club_stats",
+      "fewer_than_3_facts",
+      "no_national_spell"
+    ],
+    "evidence": [
+      {
+        "type": "fact",
+        "text": "Lucas Bartlett was born on July 26, 1997.",
+        "quote": "Lucas Allen Bartlett (born July 26, 1997)",
+        "rejected": true,
+        "reason": "check: only repeats the birth date"
+      },
+      {
+        "type": "fact",
+        "text": "Bartlett was selected 6th overall in the 2022 MLS SuperDraft by FC Dallas.",
+        "quote": "On January 11, 2022, Bartlett was selected 6th overall in the 2022 MLS SuperDraft by FC Dallas."
+      },
+      {
+        "type": "fact",
+        "text": "Bartlett won the Western Conference regular season title with St. Louis City SC in 2023.",
+        "quote": "Western Conference (regular season): 2023",
+        "rejected": true
+      },
+      {
+        "type": "fact",
+        "text": "Bartlett signed a one-year deal with St. Louis City on March 8, 2023.",
+        "quote": "On March 8, 2023, Bartlett signed a one-year deal with MLS side St. Louis City."
+      },
+      {
+        "type": "event",
+        "text": "Bartlett was selected 6th overall in the 2022 MLS SuperDraft by FC Dallas.",
+        "quote": "On January 11, 2022, Bartlett was selected 6th overall in the 2022 MLS SuperDraft by FC Dallas.",
+        "rejected": true,
+        "reason": "check: repeats another item"
+      },
+      {
+        "type": "event",
+        "text": "Bartlett officially signed with FC Dallas.",
+        "quote": "He officially signed with Dallas on January 28, 2022.",
+        "rejected": true,
+        "reason": "check: transfer that repeats a team spell"
+      },
+      {
+        "type": "event",
+        "text": "Bartlett signed a one-year deal with St. Louis City.",
+        "quote": "On March 8, 2023, Bartlett signed a one-year deal with MLS side St. Louis City.",
+        "rejected": true,
+        "reason": "check: same quote as a kept fact"
+      },
+      {
+        "type": "event",
+        "text": "Bartlett won the Western Conference regular season title with St. Louis City SC.",
+        "quote": "Western Conference (regular season): 2023",
+        "rejected": true
+      }
+    ],
+    "drafted_by": "qwen3.6-35b-a3b on agenta7",
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check",
+    "approved_by": "Opus spot check, task 830"
+  },
+  "team": "D.C. United",
+  "squad_number": 3
+}

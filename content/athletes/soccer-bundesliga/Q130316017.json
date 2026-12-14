@@ -1,0 +1,132 @@
+{
+  "id": "Q130316017",
+  "name": "Mathis Albert",
+  "sport": "soccer",
+  "reviewed": true,
+  "description": "American soccer player",
+  "birth_date": "2009-05-21",
+  "birth_place": "Greenville",
+  "countries": [
+    "United States"
+  ],
+  "positions": [
+    "midfielder"
+  ],
+  "height_cm": 179,
+  "intro": {
+    "text": "Mathis Albert is an American professional soccer player who plays as a winger and attacking midfielder for Bundesliga club Borussia Dortmund and the United States national team.",
+    "source_url": "https://en.wikipedia.org/wiki/Mathis_Albert",
+    "licence": "CC BY-SA 4.0"
+  },
+  "teams": [],
+  "awards": [],
+  "facts": [],
+  "events": [
+    {
+      "date": "2024",
+      "kind": "other",
+      "text": "Albert joined the youth academy of Borussia Dortmund.",
+      "source_url": "https://en.wikipedia.org/wiki/Mathis_Albert"
+    },
+    {
+      "date": "2025",
+      "kind": "milestone",
+      "text": "Albert was a member of the Dortmund squad for the 2025 FIFA Club World Cup, becoming the youngest player of the tournament.",
+      "source_url": "https://en.wikipedia.org/wiki/Mathis_Albert"
+    },
+    {
+      "date": "2026-04-26",
+      "kind": "record",
+      "text": "At 16 years and 340 days, Albert became the youngest American to play in the Bundesliga, coming on in the final minutes of a 4–0 win against SC Freiburg.",
+      "source_url": "https://en.wikipedia.org/wiki/Mathis_Albert"
+    },
+    {
+      "date": "2026-03-28",
+      "kind": "debut",
+      "text": "Albert made his debut for the United States under-19 team against Wales under-19.",
+      "source_url": "https://en.wikipedia.org/wiki/Mathis_Albert"
+    }
+  ],
+  "links": {
+    "wikipedia": "https://en.wikipedia.org/wiki/Mathis_Albert"
+  },
+  "sources": [
+    "https://www.wikidata.org/wiki/Q130316017",
+    "https://en.wikipedia.org/wiki/Mathis_Albert"
+  ],
+  "review": {
+    "status": "approved",
+    "flags": [
+      "no_photo",
+      "no_teams",
+      "fewer_than_3_facts",
+      "record_claim",
+      "position_differs_from_list",
+      "club_not_in_teams",
+      "no_national_spell"
+    ],
+    "evidence": [
+      {
+        "type": "fact",
+        "text": "Mathis Albert was born on May 21, 2009, in Greenville, South Carolina.",
+        "quote": "Albert was born on May 21, 2009, in Greenville, South Carolina.",
+        "rejected": true,
+        "reason": "check: only repeats the birth date"
+      },
+      {
+        "type": "fact",
+        "text": "Albert holds citizenship in both France and the United States.",
+        "quote": "Albert was born to a French father and an American mother of German descent, giving him citizenship to both countries through Jus sanguinis (right of blood).",
+        "rejected": true,
+        "reason": "spot check (task 830): citizenship and parents are private life, not football"
+      },
+      {
+        "type": "fact",
+        "text": "Albert became the youngest American to play in the Bundesliga on April 26, 2026.",
+        "quote": "On April 26, 2026, at 16 years and 340 days old, he became the youngest American to play in the Bundesliga",
+        "rejected": true,
+        "reason": "spot check (task 830): repeats event 2"
+      },
+      {
+        "type": "fact",
+        "text": "Albert broke Christian Pulisic's record to become the youngest American goalscorer in history on September 29, 2026.",
+        "quote": "On September 29, in a 4―2 win over Chile, he broke the record of Christian Pulisic to become the youngest American goalscorer in history at 17 years and 131 days old.",
+        "rejected": true,
+        "reason": "check: number(s) 2026 not in the quote"
+      },
+      {
+        "type": "event",
+        "text": "Albert joined the youth academy of Borussia Dortmund.",
+        "quote": "In 2024, he joined the youth academy of German side Borussia Dortmund."
+      },
+      {
+        "type": "event",
+        "text": "Albert was a member of the Dortmund squad for the 2025 FIFA Club World Cup, becoming the youngest player of the tournament.",
+        "quote": "Albert was a member of the Dortmund squad that competed in the 2025 FIFA Club World Cup, becoming, at the age of 16 years and 27 days, the youngest player of the tournament"
+      },
+      {
+        "type": "event",
+        "text": "At 16 years and 340 days, Albert became the youngest American to play in the Bundesliga, coming on in the final minutes of a 4–0 win against SC Freiburg.",
+        "quote": "On April 26, 2026, at 16 years and 340 days old, he became the youngest American to play in the Bundesliga by coming onto the pitch in the final minutes of the 4–0 win against SC Freiburg.",
+        "fixed_from": "Albert made his Bundesliga debut against SC Freiburg.",
+        "fix_reason": "spot check (task 830): quote does not say 'debut'; folds in the record from the same quote"
+      },
+      {
+        "type": "event",
+        "text": "Albert made his debut for the United States under-19 team against Wales under-19.",
+        "quote": "He made his debut with the United States under-19 team in a 4–0 victory over Wales under-19 team on March 28, 2026."
+      },
+      {
+        "type": "event",
+        "text": "Albert made his senior debut for the United States national team against Peru.",
+        "quote": "He made his senior debut on September 26 in a 4–1 win over Peru, coming on as a substitute",
+        "rejected": true
+      }
+    ],
+    "drafted_by": "qwen3.6-35b-a3b on agent7",
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check",
+    "approved_by": "Opus spot check, task 830"
+  },
+  "team": "Borussia Dortmund",
+  "squad_number": 41
+}

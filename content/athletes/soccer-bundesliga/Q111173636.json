@@ -1,0 +1,127 @@
+{
+  "id": "Q111173636",
+  "name": "Rodrigo Ribeiro",
+  "sport": "soccer",
+  "reviewed": true,
+  "description": "Portuguese association football player (born 2005)",
+  "birth_date": "2005-04-28",
+  "birth_place": "Viana do Castelo",
+  "countries": [
+    "Portugal"
+  ],
+  "positions": [
+    "forward"
+  ],
+  "height_cm": 185,
+  "intro": {
+    "text": "Rodrigo Duarte Ribeiro is a Portuguese professional footballer who plays as a forward for Bundesliga club FC Augsburg.",
+    "source_url": "https://en.wikipedia.org/wiki/Rodrigo_Ribeiro_(footballer%2C_born_2005)",
+    "licence": "CC BY-SA 4.0"
+  },
+  "teams": [],
+  "awards": [],
+  "facts": [
+    {
+      "text": "Ribeiro signed his first professional contract with Sporting CP on 13 May 2021.",
+      "source_url": "https://en.wikipedia.org/wiki/Rodrigo_Ribeiro_(footballer,_born_2005)"
+    },
+    {
+      "text": "He extended his contract with Sporting CP on 31 January 2024, setting a release clause of €80 million.",
+      "source_url": "https://en.wikipedia.org/wiki/Rodrigo_Ribeiro_(footballer,_born_2005)"
+    },
+    {
+      "text": "FC Augsburg made the transfer of Ribeiro permanent on 27 May 2026.",
+      "source_url": "https://en.wikipedia.org/wiki/Rodrigo_Ribeiro_(footballer,_born_2005)"
+    }
+  ],
+  "events": [
+    {
+      "date": "2022-03-09",
+      "kind": "debut",
+      "text": "Ribeiro made his professional debut for Sporting CP in a UEFA Champions League match against Manchester City.",
+      "source_url": "https://en.wikipedia.org/wiki/Rodrigo_Ribeiro_(footballer,_born_2005)"
+    },
+    {
+      "date": "2026-01-15",
+      "kind": "other",
+      "text": "Ribeiro was sent on loan to Bundesliga club Augsburg.",
+      "source_url": "https://en.wikipedia.org/wiki/Rodrigo_Ribeiro_(footballer,_born_2005)"
+    }
+  ],
+  "links": {
+    "wikipedia": "https://en.wikipedia.org/wiki/Rodrigo_Ribeiro_(footballer,_born_2005)",
+    "instagram": "r_ribeiro20"
+  },
+  "sources": [
+    "https://www.wikidata.org/wiki/Q111173636",
+    "https://en.wikipedia.org/wiki/Rodrigo_Ribeiro_(footballer,_born_2005)"
+  ],
+  "review": {
+    "status": "approved",
+    "flags": [
+      "no_photo",
+      "no_teams",
+      "club_not_in_teams",
+      "no_national_spell"
+    ],
+    "evidence": [
+      {
+        "type": "fact",
+        "text": "Rodrigo Duarte Ribeiro was born on 28 April 2005.",
+        "quote": "Rodrigo Duarte Ribeiro (born 28 April 2005)",
+        "rejected": true,
+        "reason": "check: only repeats the birth date"
+      },
+      {
+        "type": "fact",
+        "text": "He is a Portuguese professional footballer who plays as a forward.",
+        "quote": "is a Portuguese professional footballer who plays as a forward",
+        "rejected": true,
+        "reason": "check: present-tense club or role claim"
+      },
+      {
+        "type": "fact",
+        "text": "Ribeiro signed his first professional contract with Sporting CP on 13 May 2021.",
+        "quote": "Ribeiro signed his first professional contract with Sporting on 13 May 2021."
+      },
+      {
+        "type": "fact",
+        "text": "He extended his contract with Sporting CP on 31 January 2024, setting a release clause of €80 million.",
+        "quote": "On 31 January 2024, Ribeiro extended his contract with Sporting CP until June 2028, with his release clause being set at €80 million."
+      },
+      {
+        "type": "fact",
+        "text": "FC Augsburg made the transfer of Ribeiro permanent on 27 May 2026.",
+        "quote": "On 27 May 2026, Augsburg made the transfer permanent and signed a five-year contract with Ribeiro."
+      },
+      {
+        "type": "event",
+        "text": "Ribeiro made his professional debut for Sporting CP in a UEFA Champions League match against Manchester City.",
+        "quote": "He made his professional debut with Sporting CP in a 0–0 UEFA Champions League tie with Manchester City on 9 March 2022"
+      },
+      {
+        "type": "event",
+        "text": "Ribeiro extended his contract with Sporting CP and was subsequently loaned to Nottingham Forest.",
+        "quote": "On 31 January 2024, Ribeiro extended his contract with Sporting CP until June 2028... He subsequently was loaned to Premier League side Nottingham Forest",
+        "rejected": true
+      },
+      {
+        "type": "event",
+        "text": "Ribeiro was sent on loan to Bundesliga club Augsburg.",
+        "quote": "On 15 January 2026, Ribeiro was sent on loan to Bundesliga club Augsburg until the end of the season"
+      },
+      {
+        "type": "event",
+        "text": "Augsburg signed Ribeiro permanently on a five-year contract.",
+        "quote": "On 27 May 2026, Augsburg made the transfer permanent and signed a five-year contract with Ribeiro.",
+        "rejected": true,
+        "reason": "check: same quote as a kept fact"
+      }
+    ],
+    "drafted_by": "qwen3.6-35b-a3b on agent7",
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check",
+    "approved_by": "Opus spot check, task 830"
+  },
+  "team": "FC Augsburg",
+  "squad_number": 9
+}

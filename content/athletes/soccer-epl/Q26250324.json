@@ -2,7 +2,7 @@
   "id": "Q26250324",
   "name": "Ethan Ampadu",
   "sport": "soccer",
-  "reviewed": false,
+  "reviewed": true,
   "description": "Welsh association football player",
   "birth_date": "2000-09-14",
   "birth_place": "Exeter",
@@ -157,7 +157,7 @@
     "https://commons.wikimedia.org/wiki/File:Ethan_Ampadu_With_Wales_2020_(cropped).jpg"
   ],
   "review": {
-    "status": "checked",
+    "status": "approved",
     "flags": [
       "fewer_than_3_facts",
       "no_facts",
@@ -227,7 +227,8 @@
         "rejected": true
       }
     ],
-    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check",
+    "approved_by": "Opus spot check, task 830"
   },
   "team": "Leeds United",
   "squad_number": 4

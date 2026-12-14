@@ -2,7 +2,7 @@
   "id": "Q110086287",
   "name": "Kasey McAteer",
   "sport": "soccer",
-  "reviewed": false,
+  "reviewed": true,
   "description": "Irish-English footballer (born 2001)",
   "birth_date": "2001-11-22",
   "birth_place": "Northampton",
@@ -46,8 +46,8 @@
     },
     {
       "date": "2023-08-06",
-      "kind": "debut",
-      "text": "McAteer made his first start for Leicester City's senior team in the Championship.",
+      "kind": "milestone",
+      "text": "McAteer made his first start for the senior team in a 2–1 Championship home win against Coventry City.",
       "source_url": "https://en.wikipedia.org/wiki/Kasey_McAteer"
     },
     {
@@ -73,7 +73,7 @@
     "https://commons.wikimedia.org/wiki/File:Kasey_McAteer.jpg"
   ],
   "review": {
-    "status": "checked",
+    "status": "approved",
     "flags": [
       "no_teams",
       "fewer_than_3_facts",
@@ -118,8 +118,10 @@
       },
       {
         "type": "event",
-        "text": "McAteer made his first start for Leicester City's senior team in the Championship.",
-        "quote": "new manager Enzo Maresca handed McAteer his first start for the senior team in the opening game of the season on 6 August 2023, a 2–1 home win against Coventry City in the Championship."
+        "text": "McAteer made his first start for the senior team in a 2–1 Championship home win against Coventry City.",
+        "quote": "new manager Enzo Maresca handed McAteer his first start for the senior team in the opening game of the season on 6 August 2023, a 2–1 home win against Coventry City in the Championship.",
+        "fixed_from": "McAteer made his first start for Leicester City's senior team in the Championship.",
+        "fix_reason": "spot check (task 830): quote does not name the club; a first start is not a debut"
       },
       {
         "type": "event",
@@ -132,7 +134,8 @@
         "quote": "McAteer scored his first international goal on 6 June 2025, opening the scoring in a 1–1 draw with Senegal at the Aviva Stadium."
       }
     ],
-    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check",
+    "approved_by": "Opus spot check, task 830"
   },
   "team": "Ipswich Town",
   "squad_number": 20

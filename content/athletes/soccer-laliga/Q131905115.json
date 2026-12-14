@@ -2,7 +2,7 @@
   "id": "Q131905115",
   "name": "Pablo García",
   "sport": "soccer",
-  "reviewed": false,
+  "reviewed": true,
   "description": "Spanish footballer (born 2006)",
   "birth_date": "2006-06-13",
   "birth_place": "Seville",
@@ -119,12 +119,12 @@
     "https://en.wikipedia.org/wiki/Pablo_Garc%C3%ADa_(footballer,_born_2006)"
   ],
   "review": {
-    "status": "checked",
+    "status": "approved",
     "flags": [
       "no_photo",
       "fewer_than_3_facts",
-      "position_from_list",
-      "no_national_spell"
+      "no_national_spell",
+      "position_from_list"
     ],
     "evidence": [
       {
@@ -186,7 +186,8 @@
         "rejected": true
       }
     ],
-    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check",
+    "approved_by": "Opus spot check, task 830"
   },
   "team": "Racing Santander",
   "squad_number": 15

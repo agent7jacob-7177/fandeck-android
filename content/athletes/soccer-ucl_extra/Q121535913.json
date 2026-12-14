@@ -1,0 +1,159 @@
+{
+  "id": "Q121535913",
+  "name": "Franjo Ivanović",
+  "sport": "soccer",
+  "reviewed": false,
+  "description": "Croatian footballer",
+  "birth_date": "2003-10-01",
+  "birth_place": "Schwaz",
+  "countries": [
+    "Croatia"
+  ],
+  "positions": [
+    "forward"
+  ],
+  "height_cm": 185,
+  "intro": {
+    "text": "Franjo Ivanović is a professional footballer who plays as a forward for Ligue 1 club Lens, on loan from Primeira Liga club Benfica. Born in Austria, he plays for the Croatia national team.",
+    "source_url": "https://en.wikipedia.org/wiki/Franjo_Ivanovi%C4%87",
+    "licence": "CC BY-SA 4.0"
+  },
+  "teams": [
+    {
+      "team_id": "Q318969",
+      "team_name": "HNK Rijeka",
+      "kind": "club",
+      "start": "2023",
+      "end": "2024",
+      "loan": false,
+      "stats": {}
+    },
+    {
+      "team_id": "Q196160",
+      "team_name": "Royale Union Saint-Gilloise",
+      "kind": "club",
+      "start": "2024",
+      "end": "2025",
+      "loan": false,
+      "stats": {}
+    },
+    {
+      "team_id": "Q131499",
+      "team_name": "S.L. Benfica",
+      "kind": "club",
+      "start": "2025",
+      "loan": false,
+      "stats": {}
+    },
+    {
+      "team_id": "Q15755",
+      "team_name": "FC Augsburg",
+      "kind": "club",
+      "end": "2023",
+      "loan": false,
+      "stats": {}
+    }
+  ],
+  "awards": [],
+  "facts": [],
+  "events": [
+    {
+      "date": "2008",
+      "kind": "other",
+      "text": "Ivanović started his football career at the age of five with SVg Mayrhofen.",
+      "source_url": "https://en.wikipedia.org/wiki/Franjo_Ivanovi%C4%87"
+    },
+    {
+      "date": "2016",
+      "kind": "other",
+      "text": "He joined the youth academy of FC Augsburg.",
+      "source_url": "https://en.wikipedia.org/wiki/Franjo_Ivanovi%C4%87"
+    }
+  ],
+  "links": {
+    "wikipedia": "https://en.wikipedia.org/wiki/Franjo_Ivanovi%C4%87",
+    "instagram": "ivanovic_franjo"
+  },
+  "sources": [
+    "https://www.wikidata.org/wiki/Q121535913",
+    "https://en.wikipedia.org/wiki/Franjo_Ivanovi%C4%87"
+  ],
+  "review": {
+    "status": "checked",
+    "flags": [
+      "no_photo",
+      "no_club_stats",
+      "fewer_than_3_facts",
+      "club_not_in_teams",
+      "no_national_spell"
+    ],
+    "evidence": [
+      {
+        "type": "fact",
+        "text": "Franjo Ivanović was born on 1 October 2003 in Schwaz, Austria.",
+        "quote": "Franjo Ivanović (born 1 October 2003) ... Born in Austria",
+        "rejected": true
+      },
+      {
+        "type": "fact",
+        "text": "He plays as a forward for Lens, having joined on loan from Benfica.",
+        "quote": "plays as a forward for Ligue 1 club Lens, on loan from Primeira Liga club Benfica",
+        "rejected": true,
+        "reason": "check: present-tense club or role claim"
+      },
+      {
+        "type": "fact",
+        "text": "Ivanović holds Croatian citizenship and plays for the Croatia national team.",
+        "quote": "holds Croatian citizenship and is eligible to play for Croatia national football team",
+        "rejected": true,
+        "reason": "check: present-tense club or role claim"
+      },
+      {
+        "type": "fact",
+        "text": "He won the Belgian Pro League title with Union SG during the 2024–25 season.",
+        "quote": "winning the league title",
+        "rejected": true
+      },
+      {
+        "type": "fact",
+        "text": "Ivanović scored 20 goals across all competitions during his debut season with Union SG.",
+        "quote": "scoring 20 goals across all competitions",
+        "rejected": true
+      },
+      {
+        "type": "event",
+        "text": "Ivanović started his football career at the age of five with SVg Mayrhofen.",
+        "quote": "Ivanović started his football career at the age of five in 2008 with SVg Mayrhofen"
+      },
+      {
+        "type": "event",
+        "text": "He joined the youth academy of FC Augsburg.",
+        "quote": "joined the youth academy of Germany's FC Augsburg in 2016"
+      },
+      {
+        "type": "event",
+        "text": "Ivanović signed a three-year contract with Croatian side Rijeka.",
+        "quote": "In June 2023, he signed a three-year contract with Croatian side Rijeka",
+        "rejected": true,
+        "reason": "check: transfer that repeats a team spell"
+      },
+      {
+        "type": "event",
+        "text": "Ivanović signed a four-year contract with Union SG in Belgium.",
+        "quote": "On 31 August 2024, Ivanović signed a four-year contract with Union SG in Belgium",
+        "rejected": true,
+        "reason": "check: transfer that repeats a team spell"
+      },
+      {
+        "type": "event",
+        "text": "He made his senior team debut for Croatia in a match against France.",
+        "quote": "making his senior team debut in the 2–0 home victory against said opponent",
+        "rejected": true
+      }
+    ],
+    "drafted_by": "qwen3.6-35b-a3b on agent007",
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
+  },
+  "team": "Lens",
+  "squad_number": 29
+}

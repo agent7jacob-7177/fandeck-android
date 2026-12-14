@@ -2,7 +2,7 @@
   "id": "Q122227001",
   "name": "Jonah Kusi-Asare",
   "sport": "soccer",
-  "reviewed": false,
+  "reviewed": true,
   "description": "Swedish association football player",
   "birth_date": "2007-07-04",
   "birth_place": "Solna Municipality",
@@ -57,33 +57,21 @@
   ],
   "events": [
     {
-      "date": "2023-08-28",
-      "kind": "debut",
-      "text": "Made his senior debut for AIK against Varberg in the Allsvenskan.",
-      "source_url": "https://en.wikipedia.org/wiki/Jonah_Kusi-Asare"
-    },
-    {
-      "date": "2024-02-01",
-      "kind": "other",
-      "text": "Signed for Bayern Munich from AIK.",
-      "source_url": "https://en.wikipedia.org/wiki/Jonah_Kusi-Asare"
-    },
-    {
       "date": "2024-08-30",
       "kind": "debut",
-      "text": "Made his debut with Bayern Munich II in a Regionalliga Bayern match against DJK Vilzing.",
+      "text": "Kusi-Asare made his debut with Bayern Munich II in a Regionalliga Bayern match against DJK Vilzing.",
       "source_url": "https://en.wikipedia.org/wiki/Jonah_Kusi-Asare"
     },
     {
       "date": "2025-04-26",
       "kind": "debut",
-      "text": "Made his debut with the Bayern Munich senior team in a Bundesliga match against Mainz 05.",
+      "text": "Kusi-Asare made his debut with the Bayern Munich senior team in a Bundesliga match against Mainz 05.",
       "source_url": "https://en.wikipedia.org/wiki/Jonah_Kusi-Asare"
     },
     {
       "date": "2025-09-01",
       "kind": "other",
-      "text": "Joined Fulham on an initial one-year loan deal from Bayern Munich.",
+      "text": "Kusi-Asare joined Fulham on an initial one-year loan deal.",
       "source_url": "https://en.wikipedia.org/wiki/Jonah_Kusi-Asare"
     }
   ],
@@ -97,7 +85,7 @@
     "https://commons.wikimedia.org/wiki/File:Jonah_Kusi-Asare_09052026_(6).jpg"
   ],
   "review": {
-    "status": "checked",
+    "status": "approved",
     "flags": [
       "no_club_stats",
       "record_claim",
@@ -137,30 +125,41 @@
       {
         "type": "event",
         "text": "Made his senior debut for AIK against Varberg in the Allsvenskan.",
-        "quote": "On 28 August 2023, he made his senior debut for AIK against Varberg in the Allsvenskan"
+        "quote": "On 28 August 2023, he made his senior debut for AIK against Varberg in the Allsvenskan",
+        "rejected": true,
+        "reason": "spot check (task 830): repeats the dated debut fact, which has the record"
       },
       {
         "type": "event",
         "text": "Signed for Bayern Munich from AIK.",
-        "quote": "On 1 February 2024, Kusi-Asare signed for German Bundesliga side Bayern Munich"
+        "quote": "On 1 February 2024, Kusi-Asare signed for German Bundesliga side Bayern Munich",
+        "rejected": true,
+        "reason": "spot check (task 830): repeats the dated Bayern fact; 'from AIK' is not in the quote"
       },
       {
         "type": "event",
-        "text": "Made his debut with Bayern Munich II in a Regionalliga Bayern match against DJK Vilzing.",
-        "quote": "He made his debut with Bayern Munich II on 30 August 2024, for a 1–1 draw Regionalliga Bayern home match against DJK Vilzing."
+        "text": "Kusi-Asare made his debut with Bayern Munich II in a Regionalliga Bayern match against DJK Vilzing.",
+        "quote": "He made his debut with Bayern Munich II on 30 August 2024, for a 1–1 draw Regionalliga Bayern home match against DJK Vilzing.",
+        "fixed_from": "Made his debut with Bayern Munich II in a Regionalliga Bayern match against DJK Vilzing.",
+        "fix_reason": "spot check (task 830): no subject"
       },
       {
         "type": "event",
-        "text": "Made his debut with the Bayern Munich senior team in a Bundesliga match against Mainz 05.",
-        "quote": "On 26 April 2025, Kusi-Asare made his debut with the Bayern Munich senior team, substituting Harry Kane for a 3–0 home win Bundesliga match against Mainz 05."
+        "text": "Kusi-Asare made his debut with the Bayern Munich senior team in a Bundesliga match against Mainz 05.",
+        "quote": "On 26 April 2025, Kusi-Asare made his debut with the Bayern Munich senior team, substituting Harry Kane for a 3–0 home win Bundesliga match against Mainz 05.",
+        "fixed_from": "Made his debut with the Bayern Munich senior team in a Bundesliga match against Mainz 05.",
+        "fix_reason": "spot check (task 830): no subject"
       },
       {
         "type": "event",
-        "text": "Joined Fulham on an initial one-year loan deal from Bayern Munich.",
-        "quote": "On 1 September 2025, he moved to England and joined Premier League club Fulham, on an initial one-year loan deal"
+        "text": "Kusi-Asare joined Fulham on an initial one-year loan deal.",
+        "quote": "On 1 September 2025, he moved to England and joined Premier League club Fulham, on an initial one-year loan deal",
+        "fixed_from": "Joined Fulham on an initial one-year loan deal from Bayern Munich.",
+        "fix_reason": "spot check (task 830): no subject; quote does not say 'from Bayern Munich'"
       }
     ],
-    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check",
+    "approved_by": "Opus spot check, task 830"
   },
   "team": "Fulham",
   "squad_number": 18

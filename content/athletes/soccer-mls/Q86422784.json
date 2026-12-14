@@ -1,0 +1,133 @@
+{
+  "id": "Q86422784",
+  "name": "Jack Skahan",
+  "sport": "soccer",
+  "reviewed": false,
+  "description": "American soccer player",
+  "birth_date": "1998-02-07",
+  "birth_place": "Memphis",
+  "countries": [
+    "United States"
+  ],
+  "positions": [
+    "midfielder"
+  ],
+  "intro": {
+    "text": "John \"Jack\" Skahan is an American former professional soccer player who played as a midfielder for Major League Soccer club San Jose Earthquakes.",
+    "source_url": "https://en.wikipedia.org/wiki/Jack_Skahan",
+    "licence": "CC BY-SA 4.0"
+  },
+  "teams": [
+    {
+      "team_id": "Q575370",
+      "team_name": "San Jose Earthquakes",
+      "kind": "club",
+      "start": "2020",
+      "loan": false,
+      "stats": {}
+    },
+    {
+      "team_id": "Q201675",
+      "team_name": "Wilmington Hammerheads FC",
+      "kind": "club",
+      "loan": false,
+      "stats": {}
+    },
+    {
+      "team_id": "Q21071146",
+      "team_name": "Reno 1868 FC",
+      "kind": "club",
+      "loan": false,
+      "stats": {}
+    },
+    {
+      "team_id": "Q7054634",
+      "team_name": "North Carolina Tar Heels men's soccer",
+      "kind": "club",
+      "loan": false,
+      "stats": {}
+    }
+  ],
+  "awards": [],
+  "facts": [
+    {
+      "text": "Skahan played college soccer at the University of North Carolina at Chapel Hill from 2016 to 2019.",
+      "source_url": "https://en.wikipedia.org/wiki/Jack_Skahan"
+    },
+    {
+      "text": "He made 71 appearances, scored 12 goals, and recorded 12 assists during his college career.",
+      "source_url": "https://en.wikipedia.org/wiki/Jack_Skahan"
+    }
+  ],
+  "events": [
+    {
+      "date": "2020",
+      "kind": "other",
+      "text": "Skahan was selected by the San Jose Earthquakes with the 27th pick in the second round of the 2020 MLS SuperDraft.",
+      "source_url": "https://en.wikipedia.org/wiki/Jack_Skahan"
+    }
+  ],
+  "links": {
+    "wikipedia": "https://en.wikipedia.org/wiki/Jack_Skahan"
+  },
+  "sources": [
+    "https://www.wikidata.org/wiki/Q86422784",
+    "https://en.wikipedia.org/wiki/Jack_Skahan"
+  ],
+  "review": {
+    "status": "checked",
+    "flags": [
+      "no_photo",
+      "no_club_stats",
+      "fewer_than_3_facts",
+      "no_national_spell"
+    ],
+    "evidence": [
+      {
+        "type": "fact",
+        "text": "Jack Skahan was born on February 7, 1998.",
+        "quote": "John \"Jack\" Skahan (born February 7, 1998)",
+        "rejected": true,
+        "reason": "check: only repeats the birth date"
+      },
+      {
+        "type": "fact",
+        "text": "Skahan played college soccer at the University of North Carolina at Chapel Hill from 2016 to 2019.",
+        "quote": "Skahan went on to play four years of college soccer at the University of North Carolina at Chapel Hill between 2016 and 2019"
+      },
+      {
+        "type": "fact",
+        "text": "He made 71 appearances, scored 12 goals, and recorded 12 assists during his college career.",
+        "quote": "making a total of 71 appearances, scoring 12 goals and tallying 12 assists."
+      },
+      {
+        "type": "fact",
+        "text": "Skahan played for seven professional seasons, all with the San Jose Earthquakes.",
+        "quote": "He played for seven seasons, all with the Earthquakes.",
+        "rejected": true
+      },
+      {
+        "type": "event",
+        "text": "Skahan was selected by the San Jose Earthquakes with the 27th pick in the second round of the 2020 MLS SuperDraft.",
+        "quote": "Skahan was selected by the San Jose Earthquakes with the 27th pick in the second round of the 2020 MLS SuperDraft."
+      },
+      {
+        "type": "event",
+        "text": "The Earthquakes signed Skahan to a multi-year contract.",
+        "quote": "In February 2020, the Earthquakes signed Skahan to a multi-year contract.",
+        "rejected": true,
+        "reason": "check: transfer that repeats a team spell"
+      },
+      {
+        "type": "event",
+        "text": "Following the 2026 MLS season, Skahan elected to retire from professional soccer.",
+        "quote": "Following the 2026 MLS season, Skahan elected to retire.",
+        "rejected": true
+      }
+    ],
+    "drafted_by": "qwen3.6-35b-a3b on agent07",
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
+  },
+  "team": "San Jose Earthquakes",
+  "squad_number": 16
+}

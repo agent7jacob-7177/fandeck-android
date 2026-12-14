@@ -2,7 +2,7 @@
   "id": "Q16000020",
   "name": "Ben Wilson",
   "sport": "soccer",
-  "reviewed": false,
+  "reviewed": true,
   "description": "English footballer (born 1992)",
   "birth_date": "1992-08-09",
   "birth_place": "Stanley",
@@ -120,12 +120,7 @@
     }
   ],
   "awards": [],
-  "facts": [
-    {
-      "text": "Wilson became the first Coventry City goalkeeper to score from open play since 1986.",
-      "source_url": "https://en.wikipedia.org/wiki/Ben_Wilson_(footballer,_born_1992)"
-    }
-  ],
+  "facts": [],
   "events": [
     {
       "date": "2015-08-11",
@@ -142,7 +137,7 @@
     {
       "date": "2023-04-19",
       "kind": "milestone",
-      "text": "Wilson scored a 95th-minute equalizer, becoming the first Coventry goalkeeper to score from open play since 1986.",
+      "text": "Wilson scored a 95th-minute equaliser against Blackburn Rovers, becoming the first Sky Blues keeper to score from open play since 1986.",
       "source_url": "https://en.wikipedia.org/wiki/Ben_Wilson_(footballer,_born_1992)"
     }
   ],
@@ -155,7 +150,7 @@
     "https://commons.wikimedia.org/wiki/File:Ben_Wilson_2018.jpg"
   ],
   "review": {
-    "status": "checked",
+    "status": "approved",
     "flags": [
       "fewer_than_3_facts",
       "record_claim",
@@ -185,7 +180,9 @@
       {
         "type": "fact",
         "text": "Wilson became the first Coventry City goalkeeper to score from open play since 1986.",
-        "quote": "becoming the first Sky Blues keeper to score from open play since club legend Steve Ogrizovic in 1986"
+        "quote": "becoming the first Sky Blues keeper to score from open play since club legend Steve Ogrizovic in 1986",
+        "rejected": true,
+        "reason": "spot check (task 830): repeats a dated event on the same card"
       },
       {
         "type": "event",
@@ -205,8 +202,10 @@
       },
       {
         "type": "event",
-        "text": "Wilson scored a 95th-minute equalizer, becoming the first Coventry goalkeeper to score from open play since 1986.",
-        "quote": "On 19 April 2023, he scored a 95th-minute equalizer from a corner to secure a 1–1 away draw against fellow play-off rivals Blackburn Rovers, becoming the first Sky Blues keeper to score from open play since club legend Steve Ogrizovic in 1986"
+        "text": "Wilson scored a 95th-minute equaliser against Blackburn Rovers, becoming the first Sky Blues keeper to score from open play since 1986.",
+        "quote": "On 19 April 2023, he scored a 95th-minute equalizer from a corner to secure a 1–1 away draw against fellow play-off rivals Blackburn Rovers, becoming the first Sky Blues keeper to score from open play since club legend Steve Ogrizovic in 1986",
+        "fixed_from": "Wilson scored a 95th-minute equalizer, becoming the first Coventry goalkeeper to score from open play since 1986.",
+        "fix_reason": "spot check (task 830): quote says 'Sky Blues', teams list has no Coventry"
       },
       {
         "type": "event",
@@ -215,7 +214,8 @@
         "rejected": true
       }
     ],
-    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check",
+    "approved_by": "Opus spot check, task 830"
   },
   "team": "Coventry City",
   "squad_number": 13

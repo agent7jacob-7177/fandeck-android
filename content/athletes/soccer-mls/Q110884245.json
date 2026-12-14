@@ -1,0 +1,123 @@
+{
+  "id": "Q110884245",
+  "name": "Igor Jesus",
+  "sport": "soccer",
+  "reviewed": false,
+  "description": "Brazilian footballer (born 2003)",
+  "birth_date": "2003-03-07",
+  "birth_place": "Goiânia",
+  "countries": [
+    "Brazil"
+  ],
+  "positions": [
+    "midfielder"
+  ],
+  "height_cm": 179,
+  "intro": {
+    "text": "Igor Jesus Lima is a Brazilian footballer who plays as a defensive midfielder for Los Angeles FC in Major League Soccer.",
+    "source_url": "https://en.wikipedia.org/wiki/Igor_Jesus_(footballer%2C_born_2003)",
+    "licence": "CC BY-SA 4.0"
+  },
+  "photo": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/40/Igor_Jesus_NYCFC_v_LAFC_17_October_2026-085.jpg/960px-Igor_Jesus_NYCFC_v_LAFC_17_October_2026-085.jpg",
+    "page_url": "https://commons.wikimedia.org/wiki/File:Igor_Jesus_NYCFC_v_LAFC_17_October_2026-085.jpg",
+    "credit": "Bryan Berlin",
+    "licence": "CC BY-SA 4.0",
+    "licence_url": "https://creativecommons.org/licenses/by-sa/4.0"
+  },
+  "teams": [
+    {
+      "team_id": "Q18380286",
+      "team_name": "Los Angeles FC",
+      "kind": "club",
+      "start": "2025",
+      "loan": false,
+      "stats": {}
+    }
+  ],
+  "awards": [],
+  "facts": [
+    {
+      "text": "He made 5 appearances for the Brazilian U23 team.",
+      "source_url": "https://en.wikipedia.org/wiki/Igor_Jesus_(footballer,_born_2003)"
+    }
+  ],
+  "events": [
+    {
+      "date": "2022-01-26",
+      "kind": "debut",
+      "text": "Igor Jesus made his debut for Flamengo in a 2–1 home win against Portuguesa (RJ).",
+      "source_url": "https://en.wikipedia.org/wiki/Igor_Jesus_(footballer,_born_2003)"
+    },
+    {
+      "date": "2024-08-30",
+      "kind": "other",
+      "text": "Jesus transferred to Estrela da Amadora for a €2.0m fee.",
+      "source_url": "https://en.wikipedia.org/wiki/Igor_Jesus_(footballer,_born_2003)"
+    }
+  ],
+  "links": {
+    "wikipedia": "https://en.wikipedia.org/wiki/Igor_Jesus_(footballer,_born_2003)"
+  },
+  "sources": [
+    "https://www.wikidata.org/wiki/Q110884245",
+    "https://en.wikipedia.org/wiki/Igor_Jesus_(footballer,_born_2003)",
+    "https://commons.wikimedia.org/wiki/File:Igor_Jesus_NYCFC_v_LAFC_17_October_2026-085.jpg"
+  ],
+  "review": {
+    "status": "checked",
+    "flags": [
+      "no_club_stats",
+      "fewer_than_3_facts",
+      "no_national_spell"
+    ],
+    "evidence": [
+      {
+        "type": "fact",
+        "text": "Igor Jesus is a Brazilian footballer born on 7 March 2003.",
+        "quote": "Igor Jesus Lima (born 7 March 2003) is a Brazilian footballer",
+        "rejected": true,
+        "reason": "check: only repeats the birth date"
+      },
+      {
+        "type": "fact",
+        "text": "He plays as a defensive midfielder.",
+        "quote": "plays as a defensive midfielder",
+        "rejected": true,
+        "reason": "check: present-tense club or role claim"
+      },
+      {
+        "type": "fact",
+        "text": "Igor Jesus won the Campeonato Carioca title with Flamengo in 2024.",
+        "quote": "Campeonato Carioca: 2024",
+        "rejected": true
+      },
+      {
+        "type": "fact",
+        "text": "He made 5 appearances for the Brazilian U23 team.",
+        "quote": "Igor Jesus has made 5 appearances for the Brazilian U23 team."
+      },
+      {
+        "type": "event",
+        "text": "Igor Jesus made his debut for Flamengo in a 2–1 home win against Portuguesa (RJ).",
+        "quote": "Igor Jesus made his debut on 26 January 2022, starting for Flamengo in the Campeonato Carioca 2–1 home win against Portuguesa (RJ)."
+      },
+      {
+        "type": "event",
+        "text": "Jesus transferred to Estrela da Amadora for a €2.0m fee.",
+        "quote": "On 30 August 2024, Jesus moved to Primeira Liga club Estrela da Amadora on a €2.0m transfer fee."
+      },
+      {
+        "type": "event",
+        "text": "Igor Jesus transferred to Los Angeles Football Club for a €4.0m fee.",
+        "quote": "On 21 January 2025, Igor Jesus moved from Estrela da Amadora to Los Angeles Football Club for a €4.0m transfer fee.",
+        "rejected": true,
+        "reason": "check: transfer that repeats a team spell"
+      }
+    ],
+    "drafted_by": "qwen3.6-35b-a3b on agenta7",
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
+  },
+  "team": "Los Angeles FC",
+  "squad_number": 6
+}

@@ -2,7 +2,7 @@
   "id": "Q15696580",
   "name": "Diego Rico",
   "sport": "soccer",
-  "reviewed": false,
+  "reviewed": true,
   "description": "Spanish footballer",
   "birth_date": "1993-02-23",
   "birth_place": "Burgos",
@@ -86,11 +86,11 @@
   "awards": [],
   "facts": [
     {
-      "text": "Rico joined CD Leganés from Real Zaragoza in August 2016 for a fee of €1 million.",
+      "text": "In August 2016, Rico joined CD Leganés for a rumoured fee of €1 million.",
       "source_url": "https://en.wikipedia.org/wiki/Diego_Rico"
     },
     {
-      "text": "During the 2019–20 season, Rico recorded 66 interceptions, the most in the Premier League.",
+      "text": "Late into the 2019–20 season, Rico had the most interceptions of any Premier League player, with 66.",
       "source_url": "https://en.wikipedia.org/wiki/Diego_Rico"
     }
   ],
@@ -106,7 +106,7 @@
     "https://commons.wikimedia.org/wiki/File:Diego_Rico_2019.png"
   ],
   "review": {
-    "status": "checked",
+    "status": "approved",
     "flags": [
       "fewer_than_3_facts",
       "record_claim",
@@ -122,13 +122,17 @@
       },
       {
         "type": "fact",
-        "text": "Rico joined CD Leganés from Real Zaragoza in August 2016 for a fee of €1 million.",
-        "quote": "On 17 August 2016, Rico joined La Liga side CD Leganés on a four-year contract for a rumoured fee of €1 million."
+        "text": "In August 2016, Rico joined CD Leganés for a rumoured fee of €1 million.",
+        "quote": "On 17 August 2016, Rico joined La Liga side CD Leganés on a four-year contract for a rumoured fee of €1 million.",
+        "fixed_from": "Rico joined CD Leganés from Real Zaragoza in August 2016 for a fee of €1 million.",
+        "fix_reason": "spot check (task 830): quote does not say he came from Real Zaragoza"
       },
       {
         "type": "fact",
-        "text": "During the 2019–20 season, Rico recorded 66 interceptions, the most in the Premier League.",
-        "quote": "Late into 2019–20, he had the most interceptions of any player in the Premier League with 66."
+        "text": "Late into the 2019–20 season, Rico had the most interceptions of any Premier League player, with 66.",
+        "quote": "Late into 2019–20, he had the most interceptions of any player in the Premier League with 66.",
+        "fixed_from": "During the 2019–20 season, Rico recorded 66 interceptions, the most in the Premier League.",
+        "fix_reason": "spot check (task 830): quote gives a standing 'late into 2019–20', not the season's final total"
       },
       {
         "type": "fact",
@@ -167,7 +171,8 @@
         "rejected": true
       }
     ],
-    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check",
+    "approved_by": "Opus spot check, task 830"
   },
   "team": "Osasuna",
   "squad_number": 15

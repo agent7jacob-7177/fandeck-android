@@ -1,0 +1,98 @@
+{
+  "id": "Q104630389",
+  "name": "Tim Breithaupt",
+  "sport": "soccer",
+  "reviewed": true,
+  "description": "German association football player",
+  "birth_date": "2002-02-07",
+  "birth_place": "Offenburg",
+  "countries": [
+    "Germany"
+  ],
+  "positions": [
+    "midfielder"
+  ],
+  "height_cm": 192,
+  "intro": {
+    "text": "Tim Breithaupt is a German professional footballer who plays as a defensive midfielder for Bundesliga club FC Augsburg.",
+    "source_url": "https://en.wikipedia.org/wiki/Tim_Breithaupt",
+    "licence": "CC BY-SA 4.0"
+  },
+  "teams": [],
+  "awards": [],
+  "facts": [
+    {
+      "text": "Breithaupt joined the youth academy of Karlsruher SC in 2017.",
+      "source_url": "https://en.wikipedia.org/wiki/Tim_Breithaupt"
+    }
+  ],
+  "events": [
+    {
+      "date": "2021-01-02",
+      "kind": "debut",
+      "text": "Tim Breithaupt made his professional debut for Karlsruher SC's senior team in the 2. Bundesliga.",
+      "source_url": "https://en.wikipedia.org/wiki/Tim_Breithaupt"
+    }
+  ],
+  "links": {
+    "wikipedia": "https://en.wikipedia.org/wiki/Tim_Breithaupt",
+    "instagram": "tim.breithaupt"
+  },
+  "sources": [
+    "https://www.wikidata.org/wiki/Q104630389",
+    "https://en.wikipedia.org/wiki/Tim_Breithaupt"
+  ],
+  "review": {
+    "status": "approved",
+    "flags": [
+      "no_photo",
+      "no_teams",
+      "fewer_than_3_facts",
+      "club_not_in_teams",
+      "no_national_spell"
+    ],
+    "evidence": [
+      {
+        "type": "fact",
+        "text": "Tim Breithaupt was born on 7 February 2002.",
+        "quote": "Tim Breithaupt (born 7 February 2002)",
+        "rejected": true,
+        "reason": "check: only repeats the birth date"
+      },
+      {
+        "type": "fact",
+        "text": "He plays as a defensive midfielder.",
+        "quote": "plays as a defensive midfielder",
+        "rejected": true,
+        "reason": "check: present-tense club or role claim"
+      },
+      {
+        "type": "fact",
+        "text": "Breithaupt joined the youth academy of Karlsruher SC in 2017.",
+        "quote": "moving to the youth academy of Karlsruher SC in 2017"
+      },
+      {
+        "type": "event",
+        "text": "Tim Breithaupt made his professional debut for Karlsruher SC's senior team in the 2. Bundesliga.",
+        "quote": "Breithaupt made his professional debut for Karlsruhe's senior team in the 2. Bundesliga on 2 January 2021"
+      },
+      {
+        "type": "event",
+        "text": "Breithaupt joined 1. FC Kaiserslautern on loan in the 2. Bundesliga.",
+        "quote": "On 3 February 2025, Breithaupt joined 1. FC Kaiserslautern in 2. Bundesliga on loan.",
+        "rejected": true
+      },
+      {
+        "type": "event",
+        "text": "Breithaupt moved to Fortuna Düsseldorf on loan with an option to buy.",
+        "quote": "On 1 September 2025, Breithaupt moved on a new 2. Bundesliga loan, joining Fortuna Düsseldorf for the season, with an option to buy.",
+        "rejected": true
+      }
+    ],
+    "drafted_by": "qwen3.6-35b-a3b on agent7",
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check",
+    "approved_by": "Opus spot check, task 830"
+  },
+  "team": "FC Augsburg",
+  "squad_number": 18
+}

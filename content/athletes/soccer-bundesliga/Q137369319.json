@@ -1,0 +1,136 @@
+{
+  "id": "Q137369319",
+  "name": "Martin James",
+  "sport": "soccer",
+  "reviewed": false,
+  "description": "French association football player (born 2008)",
+  "birth_date": "2008-02-14",
+  "birth_place": "Versailles",
+  "countries": [
+    "France"
+  ],
+  "positions": [
+    "goalkeeper"
+  ],
+  "intro": {
+    "text": "Martin James is a French footballer who plays as a goalkeeper for Bundesliga club 1. FC Köln.",
+    "source_url": "https://en.wikipedia.org/wiki/Martin_James_(French_footballer)",
+    "licence": "CC BY-SA 4.0"
+  },
+  "teams": [],
+  "awards": [],
+  "facts": [
+    {
+      "text": "Martin James signed with 1. FC Köln on 24 July 2026.",
+      "source_url": "https://en.wikipedia.org/wiki/Martin_James_(French_footballer)"
+    }
+  ],
+  "events": [
+    {
+      "date": "2016",
+      "kind": "other",
+      "text": "James joined the youth academy of Versailles during the summer.",
+      "source_url": "https://en.wikipedia.org/wiki/Martin_James_(French_footballer)"
+    },
+    {
+      "date": "2020",
+      "kind": "other",
+      "text": "James joined the youth academy of AS Meudon.",
+      "source_url": "https://en.wikipedia.org/wiki/Martin_James_(French_footballer)"
+    },
+    {
+      "date": "2021-04",
+      "kind": "other",
+      "text": "It was announced that James would join the youth academy of Paris Saint-Germain in July 2023.",
+      "source_url": "https://en.wikipedia.org/wiki/Martin_James_(French_footballer)"
+    },
+    {
+      "date": "2025-11-26",
+      "kind": "debut",
+      "text": "James featured on the bench for a UEFA Champions League match against Tottenham Hotspur.",
+      "source_url": "https://en.wikipedia.org/wiki/Martin_James_(French_footballer)"
+    }
+  ],
+  "links": {
+    "wikipedia": "https://en.wikipedia.org/wiki/Martin_James_(French_footballer)"
+  },
+  "sources": [
+    "https://www.wikidata.org/wiki/Q137369319",
+    "https://en.wikipedia.org/wiki/Martin_James_(French_footballer)"
+  ],
+  "review": {
+    "status": "checked",
+    "flags": [
+      "no_photo",
+      "no_teams",
+      "fewer_than_3_facts",
+      "club_not_in_teams",
+      "no_national_spell",
+      "position_from_list"
+    ],
+    "evidence": [
+      {
+        "type": "fact",
+        "text": "Martin James was born on 14 February 2008 in Versailles.",
+        "quote": "James was born on 14 February 2008 and is a native of Versailles.",
+        "rejected": true,
+        "reason": "check: only repeats the birth date"
+      },
+      {
+        "type": "fact",
+        "text": "Martin James is a French footballer who plays as a goalkeeper.",
+        "quote": "Martin James (born 14 February 2008) is a French footballer who plays as a goalkeeper",
+        "rejected": true,
+        "reason": "check: present-tense club or role claim"
+      },
+      {
+        "type": "fact",
+        "text": "Martin James signed with 1. FC Köln on 24 July 2026.",
+        "quote": "On 24 July 2026, James signed with 1. FC Köln in Germany until June 2029."
+      },
+      {
+        "type": "fact",
+        "text": "Martin James won the Championnat National U19 title with Paris Saint-Germain in the 2024–25 and 2025–26 seasons.",
+        "quote": "Championnat National U19: 2024–25, 2025–26",
+        "rejected": true
+      },
+      {
+        "type": "fact",
+        "text": "Martin James won the Trophée des Champions with Paris Saint-Germain in 2025.",
+        "quote": "Trophée des Champions: 2025",
+        "rejected": true
+      },
+      {
+        "type": "event",
+        "text": "James joined the youth academy of Versailles during the summer.",
+        "quote": "During the summer of 2016, he joined the youth academy of Versailles."
+      },
+      {
+        "type": "event",
+        "text": "James joined the youth academy of AS Meudon.",
+        "quote": "Following his stint there, he joined the youth academy of AS Meudon in 2020."
+      },
+      {
+        "type": "event",
+        "text": "It was announced that James would join the youth academy of Paris Saint-Germain in July 2023.",
+        "quote": "In April 2021, it was announced that James would join the youth academy of Paris Saint-Germain in July 2023."
+      },
+      {
+        "type": "event",
+        "text": "James featured on the bench for a UEFA Champions League match against Tottenham Hotspur.",
+        "quote": "On 26 November 2025, he featured on the bench for a UEFA Champions League match against Tottenham Hotspur"
+      },
+      {
+        "type": "event",
+        "text": "James signed with 1. FC Köln in Germany.",
+        "quote": "On 24 July 2026, James signed with 1. FC Köln in Germany until June 2029.",
+        "rejected": true,
+        "reason": "check: same quote as a kept fact"
+      }
+    ],
+    "drafted_by": "qwen3.6-35b-a3b on agent07",
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
+  },
+  "team": "1. FC Köln",
+  "squad_number": 21
+}

@@ -1,0 +1,137 @@
+{
+  "id": "Q121697012",
+  "name": "Mamadou Diakhon",
+  "sport": "soccer",
+  "reviewed": false,
+  "description": "French footballer",
+  "birth_date": "2005-09-22",
+  "birth_place": "Strasbourg",
+  "countries": [
+    "France"
+  ],
+  "positions": [
+    "forward"
+  ],
+  "height_cm": 180,
+  "intro": {
+    "text": "Mamadou Diakhon is a professional footballer who plays as a forward for Belgian Pro League club Club Brugge. Born in France, he plays for the Senegal national team.",
+    "source_url": "https://en.wikipedia.org/wiki/Mamadou_Diakhon",
+    "licence": "CC BY-SA 4.0"
+  },
+  "photo": {
+    "url": "https://upload.wikimedia.org/wikipedia/commons/b/b1/Diakhon_asse_sr_2425.png",
+    "page_url": "https://commons.wikimedia.org/wiki/File:Diakhon_asse_sr_2425.png",
+    "credit": "Paté kroute",
+    "licence": "CC0",
+    "licence_url": "http://creativecommons.org/publicdomain/zero/1.0/deed.en"
+  },
+  "teams": [],
+  "awards": [],
+  "facts": [
+    {
+      "text": "Diakhon joined Club Brugge from Reims in August 2025 for a reported fee of €8.5 million.",
+      "source_url": "https://en.wikipedia.org/wiki/Mamadou_Diakhon"
+    },
+    {
+      "text": "Diakhon was a runner-up in the Coupe de France with Reims during the 2024–25 season.",
+      "source_url": "https://en.wikipedia.org/wiki/Mamadou_Diakhon"
+    },
+    {
+      "text": "Diakhon made his professional debut for Reims on 27 May 2023 against Olympique Lyon.",
+      "source_url": "https://en.wikipedia.org/wiki/Mamadou_Diakhon"
+    }
+  ],
+  "events": [
+    {
+      "date": "2021",
+      "kind": "other",
+      "text": "Diakhon joined the Reims academy.",
+      "source_url": "https://en.wikipedia.org/wiki/Mamadou_Diakhon"
+    },
+    {
+      "date": "2026-03-30",
+      "kind": "debut",
+      "text": "Diakhon made his debut for the Senegal national team in a friendly against The Gambia.",
+      "source_url": "https://en.wikipedia.org/wiki/Mamadou_Diakhon"
+    }
+  ],
+  "links": {
+    "wikipedia": "https://en.wikipedia.org/wiki/Mamadou_Diakhon"
+  },
+  "sources": [
+    "https://www.wikidata.org/wiki/Q121697012",
+    "https://en.wikipedia.org/wiki/Mamadou_Diakhon",
+    "https://commons.wikimedia.org/wiki/File:Diakhon_asse_sr_2425.png"
+  ],
+  "review": {
+    "status": "checked",
+    "flags": [
+      "no_teams",
+      "club_not_in_teams",
+      "no_national_spell"
+    ],
+    "evidence": [
+      {
+        "type": "fact",
+        "text": "Mamadou Diakhon was born on 22 September 2005 in Strasbourg, France.",
+        "quote": "Born in Strasbourg, Mamadou Diakhon joined the Reims academy in 2021.",
+        "rejected": true
+      },
+      {
+        "type": "fact",
+        "text": "Diakhon joined Club Brugge from Reims in August 2025 for a reported fee of €8.5 million.",
+        "quote": "On 18 August 2025, Diakhon joined Belgian Pro League side Club Brugge for a reported transfer fee of €8.5 million, signing a four-year contract."
+      },
+      {
+        "type": "fact",
+        "text": "Diakhon was a runner-up in the Coupe de France with Reims during the 2024–25 season.",
+        "quote": "Coupe de France runner-up: 2024–25"
+      },
+      {
+        "type": "fact",
+        "text": "Diakhon made his professional debut for Reims on 27 May 2023 against Olympique Lyon.",
+        "quote": "On 27 May 2023, he made his professional debut for Reims in a Ligue 1 match against Olympique Lyon"
+      },
+      {
+        "type": "fact",
+        "text": "Diakhon opted to represent the Senegal national team in March 2026 after previously playing for France youth teams.",
+        "quote": "Diakohn opted to play for the Senegal national team in March 2026.",
+        "rejected": true
+      },
+      {
+        "type": "event",
+        "text": "Diakhon joined the Reims academy.",
+        "quote": "Born in Strasbourg, Mamadou Diakhon joined the Reims academy in 2021."
+      },
+      {
+        "type": "event",
+        "text": "Diakhon made his professional debut for Reims in a Ligue 1 match against Olympique Lyon.",
+        "quote": "On 27 May 2023, he made his professional debut for Reims in a Ligue 1 match against Olympique Lyon",
+        "rejected": true,
+        "reason": "check: same quote as a kept fact"
+      },
+      {
+        "type": "event",
+        "text": "Diakhon signed his first professional contract with Reims.",
+        "quote": "before signing his first professional contract with the club in summer 2023.",
+        "rejected": true
+      },
+      {
+        "type": "event",
+        "text": "Diakhon transferred to Club Brugge for €8.5 million.",
+        "quote": "On 18 August 2025, Diakhon joined Belgian Pro League side Club Brugge for a reported transfer fee of €8.5 million, signing a four-year contract.",
+        "rejected": true,
+        "reason": "check: same quote as a kept fact"
+      },
+      {
+        "type": "event",
+        "text": "Diakhon made his debut for the Senegal national team in a friendly against The Gambia.",
+        "quote": "He debuted for Senegal in a friendly 3–1 win over The Gambia on 30 March 2026."
+      }
+    ],
+    "drafted_by": "qwen3.6-35b-a3b on agent007",
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
+  },
+  "team": "Club Brugge",
+  "squad_number": 67
+}

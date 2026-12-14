@@ -2,7 +2,7 @@
   "id": "Q30134278",
   "name": "Dominik Szoboszlai",
   "sport": "soccer",
-  "reviewed": false,
+  "reviewed": true,
   "description": "Hungarian association football player (born 2000)",
   "birth_date": "2000-10-25",
   "birth_place": "Székesfehérvár",
@@ -121,7 +121,7 @@
   "awards": [],
   "facts": [
     {
-      "text": "Szoboszlai is the first Hungarian footballer to win the Premier League.",
+      "text": "Szoboszlai became the first Hungarian footballer to win the Premier League.",
       "source_url": "https://en.wikipedia.org/wiki/Dominik_Szoboszlai"
     }
   ],
@@ -143,7 +143,7 @@
     "https://commons.wikimedia.org/wiki/File:Dominik_Szoboszlai_04012026_(1).jpg"
   ],
   "review": {
-    "status": "checked",
+    "status": "approved",
     "flags": [
       "fewer_than_3_facts",
       "record_claim",
@@ -165,8 +165,10 @@
       },
       {
         "type": "fact",
-        "text": "Szoboszlai is the first Hungarian footballer to win the Premier League.",
-        "quote": "Szoboszlai became the first Hungarian footballer to win the Premier League"
+        "text": "Szoboszlai became the first Hungarian footballer to win the Premier League.",
+        "quote": "Szoboszlai became the first Hungarian footballer to win the Premier League",
+        "fixed_from": "Szoboszlai is the first Hungarian footballer to win the Premier League.",
+        "fix_reason": "spot check (task 830): quote says 'became'"
       },
       {
         "type": "fact",
@@ -204,7 +206,8 @@
         "rejected": true
       }
     ],
-    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check",
+    "approved_by": "Opus spot check, task 830"
   },
   "team": "Liverpool",
   "squad_number": 8

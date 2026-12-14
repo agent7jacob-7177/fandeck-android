@@ -1,0 +1,102 @@
+{
+  "id": "Q133869020",
+  "name": "Djé D'Avilla",
+  "sport": "soccer",
+  "reviewed": false,
+  "description": "Ivorian footballer",
+  "birth_date": "2003-05-05",
+  "birth_place": "Attecoubé",
+  "countries": [
+    "Ivory Coast"
+  ],
+  "positions": [
+    "midfielder"
+  ],
+  "intro": {
+    "text": "Tah Ange Innocent D'Avilla Djé is an Ivorian professional footballer who plays as a defensive midfielder for Major League Soccer club Chicago Fire.",
+    "source_url": "https://en.wikipedia.org/wiki/Dj%C3%A9_D'Avilla",
+    "licence": "CC BY-SA 4.0"
+  },
+  "photo": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/43/Dj%C3%A9_D%27Avilla_Philadelphia_Chicago_10.26.25-004_%28cropped%29.jpg/960px-Dj%C3%A9_D%27Avilla_Philadelphia_Chicago_10.26.25-004_%28cropped%29.jpg",
+    "page_url": "https://commons.wikimedia.org/wiki/File:Dj%C3%A9_D%27Avilla_Philadelphia_Chicago_10.26.25-004_(cropped).jpg",
+    "credit": "Bryan Berlin",
+    "licence": "CC BY-SA 4.0",
+    "licence_url": "https://creativecommons.org/licenses/by-sa/4.0"
+  },
+  "teams": [
+    {
+      "team_id": "Q308683",
+      "team_name": "Chicago Fire FC",
+      "kind": "club",
+      "start": "2025",
+      "loan": false,
+      "stats": {}
+    }
+  ],
+  "awards": [],
+  "facts": [
+    {
+      "text": "D'Avilla began his career in the Ivory Coast with Stella Club d'Adjamé.",
+      "source_url": "https://en.wikipedia.org/wiki/Dj%C3%A9_D'Avilla"
+    },
+    {
+      "text": "He transferred to Portuguese side União de Leiria after a year in the UAE with Al-Hilal United.",
+      "source_url": "https://en.wikipedia.org/wiki/Dj%C3%A9_D'Avilla"
+    }
+  ],
+  "events": [],
+  "links": {
+    "wikipedia": "https://en.wikipedia.org/wiki/Dj%C3%A9_D'Avilla"
+  },
+  "sources": [
+    "https://www.wikidata.org/wiki/Q133869020",
+    "https://en.wikipedia.org/wiki/Dj%C3%A9_D'Avilla",
+    "https://commons.wikimedia.org/wiki/File:Dj%C3%A9_D%27Avilla_Philadelphia_Chicago_10.26.25-004_(cropped).jpg"
+  ],
+  "review": {
+    "status": "checked",
+    "flags": [
+      "no_club_stats",
+      "fewer_than_3_facts",
+      "no_national_spell"
+    ],
+    "evidence": [
+      {
+        "type": "fact",
+        "text": "Djé D'Avilla was born on 5 May 2003.",
+        "quote": "Tah Ange Innocent D'Avilla Djé (born 5 May 2003)",
+        "rejected": true,
+        "reason": "check: only repeats the birth date"
+      },
+      {
+        "type": "fact",
+        "text": "He plays as a defensive midfielder.",
+        "quote": "plays as a defensive midfielder",
+        "rejected": true,
+        "reason": "check: present-tense club or role claim"
+      },
+      {
+        "type": "fact",
+        "text": "D'Avilla began his career in the Ivory Coast with Stella Club d'Adjamé.",
+        "quote": "D'Avilla began his career in the Ivory Coast with Stella Club d'Adjamé"
+      },
+      {
+        "type": "fact",
+        "text": "He transferred to Portuguese side União de Leiria after a year in the UAE with Al-Hilal United.",
+        "quote": "After a year in the UAE with Al-Hilal United, he transferred to Portuguese side União de Leiria"
+      },
+      {
+        "type": "event",
+        "text": "D'Avilla signed a four-year deal with Major League Soccer side Chicago Fire.",
+        "quote": "On 1 April 2025, D'Avilla signed a four-year deal with Major League Soccer side Chicago Fire",
+        "rejected": true,
+        "reason": "check: transfer that repeats a team spell"
+      }
+    ],
+    "drafted_by": "qwen3.6-35b-a3b on agenta7",
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
+  },
+  "team": "Chicago Fire FC",
+  "squad_number": 42
+}

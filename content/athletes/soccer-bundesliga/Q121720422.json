@@ -1,0 +1,125 @@
+{
+  "id": "Q121720422",
+  "name": "Aljoscha Kemlein",
+  "sport": "soccer",
+  "reviewed": false,
+  "description": "German footballer (born 2000)",
+  "birth_date": "2004-08-02",
+  "birth_place": "Berlin",
+  "countries": [
+    "Germany"
+  ],
+  "positions": [
+    "midfielder"
+  ],
+  "height_cm": 185,
+  "intro": {
+    "text": "Aljoscha Kemlein is a German professional footballer who plays as a defensive midfielder for Bundesliga club Union Berlin.",
+    "source_url": "https://en.wikipedia.org/wiki/Aljoscha_Kemlein",
+    "licence": "CC BY-SA 4.0"
+  },
+  "photo": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/93/Aljoscha_Kemlein_%282022%29.jpg/960px-Aljoscha_Kemlein_%282022%29.jpg",
+    "page_url": "https://commons.wikimedia.org/wiki/File:Aljoscha_Kemlein_(2022).jpg",
+    "credit": "Artur Kraus",
+    "licence": "CC BY-SA 4.0",
+    "licence_url": "https://creativecommons.org/licenses/by-sa/4.0"
+  },
+  "teams": [
+    {
+      "team_id": "Q141971",
+      "team_name": "1. FC Union Berlin",
+      "kind": "club",
+      "start": "2023",
+      "loan": false,
+      "stats": {}
+    }
+  ],
+  "awards": [],
+  "facts": [
+    {
+      "text": "Kemlein is a defensive midfielder.",
+      "source_url": "https://en.wikipedia.org/wiki/Aljoscha_Kemlein"
+    },
+    {
+      "text": "Kemlein signed his first professional contract with Union Berlin on 1 September 2022.",
+      "source_url": "https://en.wikipedia.org/wiki/Aljoscha_Kemlein"
+    }
+  ],
+  "events": [
+    {
+      "date": "2023-08-20",
+      "kind": "debut",
+      "text": "Kemlein made his senior and professional debut for Union Berlin in a 4–1 Bundesliga win over Mainz.",
+      "source_url": "https://en.wikipedia.org/wiki/Aljoscha_Kemlein"
+    },
+    {
+      "date": "2024-01-07",
+      "kind": "other",
+      "text": "Union Berlin sent Kemlein on loan to FC St. Pauli until the end of the season.",
+      "source_url": "https://en.wikipedia.org/wiki/Aljoscha_Kemlein"
+    }
+  ],
+  "links": {
+    "wikipedia": "https://en.wikipedia.org/wiki/Aljoscha_Kemlein"
+  },
+  "sources": [
+    "https://www.wikidata.org/wiki/Q121720422",
+    "https://en.wikipedia.org/wiki/Aljoscha_Kemlein",
+    "https://commons.wikimedia.org/wiki/File:Aljoscha_Kemlein_(2022).jpg"
+  ],
+  "review": {
+    "status": "checked",
+    "flags": [
+      "no_club_stats",
+      "fewer_than_3_facts",
+      "no_national_spell"
+    ],
+    "evidence": [
+      {
+        "type": "fact",
+        "text": "Aljoscha Kemlein was born on 2 August 2004.",
+        "quote": "Aljoscha Kemlein (born 2 August 2004)",
+        "rejected": true,
+        "reason": "check: only repeats the birth date"
+      },
+      {
+        "type": "fact",
+        "text": "Kemlein is a defensive midfielder.",
+        "quote": "plays as a defensive midfielder"
+      },
+      {
+        "type": "fact",
+        "text": "Kemlein signed his first professional contract with Union Berlin on 1 September 2022.",
+        "quote": "On 1 September 2022, he signed his first professional contract with Union Berlin."
+      },
+      {
+        "type": "fact",
+        "text": "Kemlein won the 2. Bundesliga title with FC St. Pauli in the 2023–24 season.",
+        "quote": "2.Bundesliga : 2023–24",
+        "rejected": true
+      },
+      {
+        "type": "event",
+        "text": "Kemlein signed his first professional contract with Union Berlin.",
+        "quote": "On 1 September 2022, he signed his first professional contract with Union Berlin.",
+        "rejected": true,
+        "reason": "check: same quote as a kept fact"
+      },
+      {
+        "type": "event",
+        "text": "Kemlein made his senior and professional debut for Union Berlin in a 4–1 Bundesliga win over Mainz.",
+        "quote": "He made his senior and professional debut with Union Berlin as a late substitute in a 4–1 Bundesliga win over Mainz on 20 August 2023."
+      },
+      {
+        "type": "event",
+        "text": "Union Berlin sent Kemlein on loan to FC St. Pauli until the end of the season.",
+        "quote": "On 7 January 2024, Union Berlin sent Kemlein on loan to 2. Bundesliga club FC St. Pauli until the end of the season."
+      }
+    ],
+    "drafted_by": "qwen3.6-35b-a3b on agent7",
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
+  },
+  "team": "Union Berlin",
+  "squad_number": 6
+}

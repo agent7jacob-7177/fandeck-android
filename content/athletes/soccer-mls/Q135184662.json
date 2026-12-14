@@ -1,0 +1,135 @@
+{
+  "id": "Q135184662",
+  "name": "Neil Pierre",
+  "sport": "soccer",
+  "reviewed": true,
+  "description": "American soccer player",
+  "birth_date": "2007-10-19",
+  "birth_place": "Harrisburg",
+  "countries": [
+    "United States"
+  ],
+  "positions": [
+    "defender"
+  ],
+  "intro": {
+    "text": "Neil Pierre is an American professional soccer player who plays as a center-back for the Philadelphia Union of Major League Soccer and the United States national team. A physically imposing and athletic, ball-playing defender, he has been praised for combining exceptional size with speed, defensive strength, passing ability and has been described as perhaps the best center-back prospect in Union history.",
+    "source_url": "https://en.wikipedia.org/wiki/Neil_Pierre",
+    "licence": "CC BY-SA 4.0"
+  },
+  "photo": {
+    "url": "https://upload.wikimedia.org/wikipedia/commons/c/c9/NeilPierre_%28cropped%29.jpg",
+    "page_url": "https://commons.wikimedia.org/wiki/File:NeilPierre_(cropped).jpg",
+    "credit": "Robin Glover",
+    "licence": "CC BY 4.0",
+    "licence_url": "https://creativecommons.org/licenses/by/4.0"
+  },
+  "teams": [
+    {
+      "team_id": "Q689874",
+      "team_name": "Philadelphia Union",
+      "kind": "club",
+      "start": "2025",
+      "loan": false,
+      "stats": {}
+    }
+  ],
+  "awards": [],
+  "facts": [],
+  "events": [
+    {
+      "date": "2023-06",
+      "kind": "milestone",
+      "text": "Neil Pierre was named to the MLS Next All-Star Game.",
+      "source_url": "https://en.wikipedia.org/wiki/Neil_Pierre"
+    },
+    {
+      "date": "2025-09-13",
+      "kind": "debut",
+      "text": "Neil Pierre made his MLS debut against the Vancouver Whitecaps FC.",
+      "source_url": "https://en.wikipedia.org/wiki/Neil_Pierre"
+    },
+    {
+      "date": "2026-01",
+      "kind": "other",
+      "text": "Neil Pierre joined Danish club Lyngby on a 6-months loan deal.",
+      "source_url": "https://en.wikipedia.org/wiki/Neil_Pierre"
+    }
+  ],
+  "links": {
+    "wikipedia": "https://en.wikipedia.org/wiki/Neil_Pierre"
+  },
+  "sources": [
+    "https://www.wikidata.org/wiki/Q135184662",
+    "https://en.wikipedia.org/wiki/Neil_Pierre",
+    "https://commons.wikimedia.org/wiki/File:NeilPierre_(cropped).jpg"
+  ],
+  "review": {
+    "status": "approved",
+    "flags": [
+      "no_club_stats",
+      "fewer_than_3_facts",
+      "no_national_spell"
+    ],
+    "evidence": [
+      {
+        "type": "fact",
+        "text": "Neil Pierre was born on October 19, 2007.",
+        "quote": "Neil Pierre (born October 19, 2007)",
+        "rejected": true,
+        "reason": "check: only repeats the birth date"
+      },
+      {
+        "type": "fact",
+        "text": "Neil Pierre is the brother of fellow soccer player Nelson Pierre.",
+        "quote": "He is the brother of fellow soccer player Nelson Pierre.",
+        "rejected": true,
+        "reason": "spot check (task 830): about his brother, present tense"
+      },
+      {
+        "type": "fact",
+        "text": "Neil Pierre won the Supporters' Shield with Philadelphia Union in 2025.",
+        "quote": "Supporters' Shield: 2025",
+        "rejected": true
+      },
+      {
+        "type": "fact",
+        "text": "Neil Pierre won the Danish 1st Division title with Lyngby in the 2025–26 season.",
+        "quote": "Danish 1st Division: 2025–26",
+        "rejected": true
+      },
+      {
+        "type": "event",
+        "text": "Neil Pierre was named to the MLS Next All-Star Game.",
+        "quote": "In June 2023, he was named to the MLS Next All-Star Game."
+      },
+      {
+        "type": "event",
+        "text": "Neil Pierre made his professional debut for Philadelphia Union II in a 6–2 victory over Columbus Crew 2.",
+        "quote": "He made his debut on July 23, 2023, in a 6–2 victory over Columbus Crew 2.",
+        "rejected": true
+      },
+      {
+        "type": "event",
+        "text": "Neil Pierre scored his first professional goal in a loss against Huntsville City FC.",
+        "quote": "On August 19, 2023, he scored his first goal in a loss against Huntsville City FC.",
+        "rejected": true
+      },
+      {
+        "type": "event",
+        "text": "Neil Pierre made his MLS debut against the Vancouver Whitecaps FC.",
+        "quote": "He made his MLS debut on September 13, 2025 against the Vancouver Whitecaps FC."
+      },
+      {
+        "type": "event",
+        "text": "Neil Pierre joined Danish club Lyngby on a 6-months loan deal.",
+        "quote": "In January 2026, Pierre joined Danish 1st Division club Lyngby on a 6-months loan deal."
+      }
+    ],
+    "drafted_by": "qwen3.6-35b-a3b on agent7",
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check",
+    "approved_by": "Opus spot check, task 830"
+  },
+  "team": "Philadelphia Union",
+  "squad_number": 44
+}

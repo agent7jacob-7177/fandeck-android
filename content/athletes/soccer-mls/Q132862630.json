@@ -1,0 +1,134 @@
+{
+  "id": "Q132862630",
+  "name": "Jonathan Shore",
+  "sport": "soccer",
+  "reviewed": false,
+  "description": "American soccer player",
+  "birth_date": "2007-04-13",
+  "birth_place": "New York City",
+  "countries": [
+    "United States"
+  ],
+  "positions": [
+    "midfielder"
+  ],
+  "height_cm": 173,
+  "intro": {
+    "text": "Jonathan Shore is an American professional soccer player who plays as a midfielder for Major League Soccer club New York City FC.",
+    "source_url": "https://en.wikipedia.org/wiki/Jonathan_Shore",
+    "licence": "CC BY-SA 4.0"
+  },
+  "photo": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/bc/Jonathan_Shore_CF_Montreal_NYCFC_6.28.25-037_%28cropped%29.jpg/960px-Jonathan_Shore_CF_Montreal_NYCFC_6.28.25-037_%28cropped%29.jpg",
+    "page_url": "https://commons.wikimedia.org/wiki/File:Jonathan_Shore_CF_Montreal_NYCFC_6.28.25-037_(cropped).jpg",
+    "credit": "Bryan Berlin",
+    "licence": "CC BY-SA 4.0",
+    "licence_url": "https://creativecommons.org/licenses/by-sa/4.0"
+  },
+  "teams": [
+    {
+      "team_id": "Q13361030",
+      "team_name": "New York City FC",
+      "kind": "club",
+      "start": "2025",
+      "loan": false,
+      "stats": {}
+    }
+  ],
+  "awards": [],
+  "facts": [
+    {
+      "text": "Shore joined the New York City FC Academy in 2017 at the age of ten.",
+      "source_url": "https://en.wikipedia.org/wiki/Jonathan_Shore"
+    },
+    {
+      "text": "Shore is eligible to represent either the United States or Mexico internationally.",
+      "source_url": "https://en.wikipedia.org/wiki/Jonathan_Shore"
+    },
+    {
+      "text": "Shore was named to the MLS Next All-Star roster in 2023.",
+      "source_url": "https://en.wikipedia.org/wiki/Jonathan_Shore"
+    }
+  ],
+  "events": [
+    {
+      "date": "2023",
+      "kind": "other",
+      "text": "Shore signed a Homegrown Player contract with NYCFC.",
+      "source_url": "https://en.wikipedia.org/wiki/Jonathan_Shore"
+    },
+    {
+      "date": "2025-02-22",
+      "kind": "debut",
+      "text": "Shore made his first-team debut in MLS against Inter Miami.",
+      "source_url": "https://en.wikipedia.org/wiki/Jonathan_Shore"
+    }
+  ],
+  "links": {
+    "wikipedia": "https://en.wikipedia.org/wiki/Jonathan_Shore"
+  },
+  "sources": [
+    "https://www.wikidata.org/wiki/Q132862630",
+    "https://en.wikipedia.org/wiki/Jonathan_Shore",
+    "https://commons.wikimedia.org/wiki/File:Jonathan_Shore_CF_Montreal_NYCFC_6.28.25-037_(cropped).jpg"
+  ],
+  "review": {
+    "status": "checked",
+    "flags": [
+      "no_club_stats",
+      "no_national_spell"
+    ],
+    "evidence": [
+      {
+        "type": "fact",
+        "text": "Jonathan Shore was born on April 13, 2007.",
+        "quote": "Jonathan Shore (born April 13, 2007)",
+        "rejected": true,
+        "reason": "check: only repeats the birth date"
+      },
+      {
+        "type": "fact",
+        "text": "Shore joined the New York City FC Academy in 2017 at the age of ten.",
+        "quote": "Shore joined the New York City FC Academy in 2017 at age ten"
+      },
+      {
+        "type": "fact",
+        "text": "Shore is eligible to represent either the United States or Mexico internationally.",
+        "quote": "Shore is eligible to represent either the United States or Mexico."
+      },
+      {
+        "type": "fact",
+        "text": "Shore was named to the MLS Next All-Star roster in 2023.",
+        "quote": "In 2023, he was named to the MLS Next All‑Star roster."
+      },
+      {
+        "type": "event",
+        "text": "Shore joined the New York City FC Academy.",
+        "quote": "Shore joined the New York City FC Academy in 2017 at age ten",
+        "rejected": true,
+        "reason": "check: same quote as a kept fact"
+      },
+      {
+        "type": "event",
+        "text": "Shore signed a Homegrown Player contract with NYCFC.",
+        "quote": "In March 2023, at age 15, Shore signed a Homegrown Player contract with NYCFC"
+      },
+      {
+        "type": "event",
+        "text": "Shore was named to the MLS Next All-Star roster.",
+        "quote": "In 2023, he was named to the MLS Next All‑Star roster.",
+        "rejected": true,
+        "reason": "check: same quote as a kept fact"
+      },
+      {
+        "type": "event",
+        "text": "Shore made his first-team debut in MLS against Inter Miami.",
+        "quote": "Shore debuted for the first team in MLS on February 22, 2025, coming on at halftime in a 2–2 draw against Inter Miami."
+      }
+    ],
+    "drafted_by": "qwen3.6-35b-a3b on agenta7",
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
+  },
+  "team": "New York City FC",
+  "squad_number": 32
+}

@@ -2,7 +2,7 @@
   "id": "Q110056642",
   "name": "Kevin",
   "sport": "soccer",
-  "reviewed": false,
+  "reviewed": true,
   "description": "Brazilian footballer",
   "birth_date": "2003-01-04",
   "birth_place": "São Paulo",
@@ -41,7 +41,7 @@
       "source_url": "https://en.wikipedia.org/wiki/Kevin_(footballer,_born_2003)"
     },
     {
-      "text": "Kevin won the Campeonato Brasileiro Série A title with Palmeiras in 2023.",
+      "text": "Kevin won the Campeonato Brasileiro Série A in 2023.",
       "source_url": "https://en.wikipedia.org/wiki/Kevin_(footballer,_born_2003)"
     }
   ],
@@ -61,7 +61,7 @@
     {
       "date": "2024-02-15",
       "kind": "debut",
-      "text": "Kevin made his debut for Shakhtar Donetsk against Marseille in the UEFA Europa League.",
+      "text": "Kevin made his Shakhtar debut against Marseille in the UEFA Europa League.",
       "source_url": "https://en.wikipedia.org/wiki/Kevin_(footballer,_born_2003)"
     },
     {
@@ -73,7 +73,7 @@
     {
       "date": "2026-01-10",
       "kind": "milestone",
-      "text": "Kevin scored his first goal for Fulham in a 3–1 FA Cup victory over Middlesbrough.",
+      "text": "Kevin scored his first goal for the club in a 3–1 FA Cup third-round win over Middlesbrough.",
       "source_url": "https://en.wikipedia.org/wiki/Kevin_(footballer,_born_2003)"
     }
   ],
@@ -87,7 +87,7 @@
     "https://commons.wikimedia.org/wiki/File:Kevin_13092025_(3).jpg"
   ],
   "review": {
-    "status": "checked",
+    "status": "approved",
     "flags": [
       "no_teams",
       "record_claim",
@@ -120,8 +120,10 @@
       },
       {
         "type": "fact",
-        "text": "Kevin won the Campeonato Brasileiro Série A title with Palmeiras in 2023.",
-        "quote": "Campeonato Brasileiro Série A: 2023"
+        "text": "Kevin won the Campeonato Brasileiro Série A in 2023.",
+        "quote": "Campeonato Brasileiro Série A: 2023",
+        "fixed_from": "Kevin won the Campeonato Brasileiro Série A title with Palmeiras in 2023.",
+        "fix_reason": "spot check (task 830): quote does not name the club"
       },
       {
         "type": "event",
@@ -135,8 +137,10 @@
       },
       {
         "type": "event",
-        "text": "Kevin made his debut for Shakhtar Donetsk against Marseille in the UEFA Europa League.",
-        "quote": "Kevin made his Shakhtar debut against Marseille in the UEFA Europa League on 15 February 2024."
+        "text": "Kevin made his Shakhtar debut against Marseille in the UEFA Europa League.",
+        "quote": "Kevin made his Shakhtar debut against Marseille in the UEFA Europa League on 15 February 2024.",
+        "fixed_from": "Kevin made his debut for Shakhtar Donetsk against Marseille in the UEFA Europa League.",
+        "fix_reason": "spot check (task 830): quote says Shakhtar"
       },
       {
         "type": "event",
@@ -145,11 +149,14 @@
       },
       {
         "type": "event",
-        "text": "Kevin scored his first goal for Fulham in a 3–1 FA Cup victory over Middlesbrough.",
-        "quote": "On 10 January 2026, he scored his first goal for the club in a 3–1 victory over Middlesbrough in the third round of the FA Cup."
+        "text": "Kevin scored his first goal for the club in a 3–1 FA Cup third-round win over Middlesbrough.",
+        "quote": "On 10 January 2026, he scored his first goal for the club in a 3–1 victory over Middlesbrough in the third round of the FA Cup.",
+        "fixed_from": "Kevin scored his first goal for Fulham in a 3–1 FA Cup victory over Middlesbrough.",
+        "fix_reason": "spot check (task 830): quote says 'the club'; teams list is empty"
       }
     ],
-    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check",
+    "approved_by": "Opus spot check, task 830"
   },
   "team": "Fulham",
   "squad_number": 11

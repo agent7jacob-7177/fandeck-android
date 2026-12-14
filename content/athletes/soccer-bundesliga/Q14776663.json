@@ -1,0 +1,99 @@
+{
+  "id": "Q14776663",
+  "name": "Luca Pascal Schnellbacher",
+  "sport": "soccer",
+  "reviewed": true,
+  "description": "German footballer",
+  "birth_date": "1994-05-06",
+  "birth_place": "Höchst im Odenwald",
+  "countries": [
+    "Germany"
+  ],
+  "positions": [
+    "forward"
+  ],
+  "height_cm": 180,
+  "intro": {
+    "text": "Luca Pascal Schnellbacher is a German professional footballer who plays as a striker for Bundesliga club SV Elversberg.",
+    "source_url": "https://en.wikipedia.org/wiki/Luca_Schnellbacher",
+    "licence": "CC BY-SA 4.0"
+  },
+  "teams": [
+    {
+      "team_id": "Q310621",
+      "team_name": "SV Wehen Wiesbaden",
+      "kind": "club",
+      "start": "2013",
+      "loan": false,
+      "stats": {}
+    }
+  ],
+  "awards": [],
+  "facts": [],
+  "events": [
+    {
+      "date": "2019-05-21",
+      "kind": "other",
+      "text": "SC Preußen Münster announced that they had signed Schnellbacher for the upcoming 2019–20 season.",
+      "source_url": "https://en.wikipedia.org/wiki/Luca_Schnellbacher"
+    }
+  ],
+  "links": {
+    "wikipedia": "https://en.wikipedia.org/wiki/Luca_Schnellbacher",
+    "instagram": "schnelly24"
+  },
+  "sources": [
+    "https://www.wikidata.org/wiki/Q14776663",
+    "https://en.wikipedia.org/wiki/Luca_Schnellbacher"
+  ],
+  "review": {
+    "status": "approved",
+    "flags": [
+      "no_photo",
+      "no_club_stats",
+      "fewer_than_3_facts",
+      "club_not_in_teams",
+      "no_national_spell",
+      "name_differs"
+    ],
+    "evidence": [
+      {
+        "type": "fact",
+        "text": "Luca Pascal Schnellbacher was born on 6 May 1994.",
+        "quote": "Luca Pascal Schnellbacher (born 6 May 1994)",
+        "rejected": true,
+        "reason": "check: only repeats the birth date"
+      },
+      {
+        "type": "fact",
+        "text": "Luca Pascal Schnellbacher is a German professional footballer.",
+        "quote": "is a German professional footballer",
+        "rejected": true
+      },
+      {
+        "type": "fact",
+        "text": "Luca Pascal Schnellbacher plays as a striker.",
+        "quote": "plays as a striker",
+        "rejected": true,
+        "reason": "check: present-tense club or role claim"
+      },
+      {
+        "type": "fact",
+        "text": "Luca Pascal Schnellbacher plays for the Bundesliga club SV Elversberg.",
+        "quote": "for Bundesliga club SV Elversberg",
+        "rejected": true,
+        "reason": "check: present-tense club or role claim"
+      },
+      {
+        "type": "event",
+        "text": "SC Preußen Münster announced that they had signed Schnellbacher for the upcoming 2019–20 season.",
+        "quote": "On 21 May 2019, SC Preußen Münster announced that they had signed Schnellbacher for the upcoming 2019–20 season."
+      }
+    ],
+    "drafted_by": "qwen3.6-35b-a3b on agent7",
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check",
+    "approved_by": "Opus spot check, task 830"
+  },
+  "team": "SV Elversberg",
+  "squad_number": 24
+}

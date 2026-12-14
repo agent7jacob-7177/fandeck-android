@@ -1,6 +1,6 @@
 # App Store listing draft: FanDeck (iOS)
 
-Status: **DRAFT for Jacob's review. Nothing has been entered in or uploaded to App Store Connect.**
+Status: **Approved by Jacob as drafted (task 1001, note N118, 2026-12-13), with the conservative App Privacy answer.** Not yet entered in App Store Connect. App Store version: **1.0.0** (Jacob, 2026-12-13; Android stays 0.1.0).
 Task #762 (sports-fan phase "7 iOS App Store"). Bundle ID `com.code7.fandeck`, app record "FanDeck" (SKU `fandeck-ios`). Character counts computed with
 Python `len()`; every text field below is ASCII, so Apple's counts match.
 Source copy: `docs/play/listing.md` (Play listing), adapted for iOS (no Android-only features, "iPhone and iPad").
@@ -108,9 +108,8 @@ Derived from `docs/play/data-safety.md` (section 6: Search history and App inter
 | Everything else (contact info, location, identifiers, diagnostics, purchases, user content, ...) | Not collected |
 | Tracking | No |
 
-**Mismatch to fix if this answer is chosen:** `PrivacyInfo.xcprivacy` declares no collected data types. Add
-`NSPrivacyCollectedDataTypeSearchHistory` and `NSPrivacyCollectedDataTypeProductInteraction` (linked false,
-tracking false, purpose App Functionality). Alternative: "Data Not Collected" (Wikimedia answers each request in
+Chosen (N118). `PrivacyInfo.xcprivacy` declares `NSPrivacyCollectedDataTypeSearchHistory` and
+`NSPrivacyCollectedDataTypeProductInteraction` (linked false, tracking false, purpose App Functionality) to match. Alternative: "Data Not Collected" (Wikimedia answers each request in
 real time and the developer receives nothing); weaker, and it would contradict the Play Data safety answers.
 Tilt on the card table uses Core Motion device motion, which needs no permission and sends nothing.
 
@@ -158,7 +157,9 @@ Guidelines to watch: 5.2.1/5.2.2 (third-party names and photos: licences shown, 
 4.2 (native features), and the "simulated gambling" reading of the card table.
 
 ## Open items before entering this in App Store Connect
-1. Jacob approves or edits the text above.
-2. Decide App Privacy: conservative "Search History + Product Interaction" (recommended, then update `PrivacyInfo.xcprivacy`) or "Data Not Collected".
+1. ~~Jacob approves or edits the text above.~~ Approved as drafted (N118).
+2. ~~Decide App Privacy.~~ Conservative answer chosen; `PrivacyInfo.xcprivacy` updated to match (task 762).
 3. ~~Add the iOS paragraph to the published privacy policy.~~ Done in task 1004.
-4. Produce the 6.9" iPhone set and the iPad 13" set (consider adding an iPad simulator step to `ios.yml`, note N91), flatten to RGB.
+4. ~~Produce the 6.9" iPhone set and the iPad 13" set, flattened to RGB.~~ Done in task 1005: `ios.yml` artifacts
+   `appstore-iphone-6.3in-1206x2622`, `appstore-iphone-6.9in-1320x2868`, `appstore-ipad-13in-2064x2752`
+   (push to main / Run workflow). Shot 4 (pinned card with alert) has no `-screen` route yet; the listing ships with shots 1-3 (+5).

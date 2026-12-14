@@ -15,6 +15,7 @@ import com.code7.fandeck.domain.table.Dealer
 import com.code7.fandeck.domain.table.InMemorySeenCards
 import com.code7.fandeck.domain.table.SeenCards
 import com.code7.fandeck.ui.until
+import com.code7.fandeck.ui.withClearedViewModel
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.flow.MutableStateFlow
@@ -46,7 +47,14 @@ class TableDeckViewModelTest {
     private val dispatcher = StandardTestDispatcher()
     private val json = Json { ignoreUnknownKeys = true }
     private val context = ApplicationProvider.getApplicationContext<Context>()
-    private val db = Room.inMemoryDatabaseBuilder(context, FanDeckDatabase::class.java).allowMainThreadQueries().build()
+
+    // Room on the test scheduler, not its own thread pool (see TableViewModelTest).
+    private val db =
+        Room
+            .inMemoryDatabaseBuilder(context, FanDeckDatabase::class.java)
+            .allowMainThreadQueries()
+            .setQueryCoroutineContext(dispatcher)
+            .build()
     private lateinit var content: ContentRepository
     private val user = UserRepository(db.userDao())
     private val interests = InterestRepository(db.interestDao(), io = dispatcher)
@@ -56,8 +64,8 @@ class TableDeckViewModelTest {
 
     @After
     fun tearDown() {
-        Dispatchers.resetMain()
         db.close()
+        Dispatchers.resetMain()
     }
 
     private fun fixture(path: String) = checkNotNull(javaClass.getResource("/fixtures/$path")).readText()
@@ -86,7 +94,7 @@ class TableDeckViewModelTest {
             assertTrue(content.installExtraPack(ref, fixture("soccer/wc2026.json")))
         }
         val saved = MutableStateFlow(stored)
-        val vm =
+        withClearedViewModel({
             TableViewModel(
                 content,
                 user,
@@ -98,10 +106,12 @@ class TableDeckViewModelTest {
                 saveDeck = { saved.value = it },
                 seen = seen,
             )
-        // The deck options are shared while subscribed, as the screen does.
-        val watch = backgroundScope.launch { vm.decks.collect {} }
-        block(vm, saved)
-        watch.cancel()
+        }) { vm ->
+            // The deck options are shared while subscribed, as the screen does.
+            val watch = backgroundScope.launch { vm.decks.collect {} }
+            block(vm, saved)
+            watch.cancel()
+        }
     }
 
     private fun TestScope.deal(

@@ -1,0 +1,127 @@
+{
+  "id": "Q46712710",
+  "name": "Jurij Medveděv",
+  "sport": "soccer",
+  "reviewed": true,
+  "description": "Czech association football player",
+  "birth_date": "1996-06-18",
+  "birth_place": "Badamshy",
+  "countries": [
+    "Czech Republic",
+    "Kazakhstan"
+  ],
+  "positions": [
+    "defender"
+  ],
+  "height_cm": 180,
+  "intro": {
+    "text": "Jurij Medveděv is a professional footballer who plays for Slovak club Tatran Prešov on loan from Slovan Bratislava as a right back. Born in Kazakhstan, he has represented the Czech Republic at youth level.",
+    "source_url": "https://en.wikipedia.org/wiki/Jurij_Medved%C4%9Bv",
+    "licence": "CC BY-SA 4.0"
+  },
+  "teams": [
+    {
+      "team_id": "Q1388806",
+      "team_name": "FK Baník Sokolov",
+      "kind": "club",
+      "loan": false,
+      "stats": {}
+    },
+    {
+      "team_id": "Q192253",
+      "team_name": "ŠK Slovan Bratislava",
+      "kind": "club",
+      "loan": false,
+      "stats": {}
+    }
+  ],
+  "awards": [],
+  "facts": [
+    {
+      "text": "He was selected for the Slovak Super Liga Team of the Season in 2019-20 and 2022–23.",
+      "source_url": "https://en.wikipedia.org/wiki/Jurij_Medved%C4%9Bv"
+    }
+  ],
+  "events": [
+    {
+      "date": "2017-07-23",
+      "kind": "debut",
+      "text": "Medveděv made his Fortuna Liga debut for FK Senica against AS Trenčín.",
+      "source_url": "https://en.wikipedia.org/wiki/Jurij_Medved%C4%9Bv"
+    },
+    {
+      "date": "2023-06-20",
+      "kind": "other",
+      "text": "Medveděv signed with the Russian club Sochi.",
+      "source_url": "https://en.wikipedia.org/wiki/Jurij_Medved%C4%9Bv"
+    },
+    {
+      "date": "2024-06-13",
+      "kind": "other",
+      "text": "Medveděv returned to Slovan Bratislava on a three-year contract.",
+      "source_url": "https://en.wikipedia.org/wiki/Jurij_Medved%C4%9Bv"
+    }
+  ],
+  "links": {
+    "wikipedia": "https://en.wikipedia.org/wiki/Jurij_Medved%C4%9Bv"
+  },
+  "sources": [
+    "https://www.wikidata.org/wiki/Q46712710",
+    "https://en.wikipedia.org/wiki/Jurij_Medved%C4%9Bv"
+  ],
+  "review": {
+    "status": "approved",
+    "flags": [
+      "no_photo",
+      "no_club_stats",
+      "fewer_than_3_facts",
+      "no_national_spell"
+    ],
+    "evidence": [
+      {
+        "type": "fact",
+        "text": "Jurij Medveděv was born on 18 June 1996 in Badamsha, Kazakhstan.",
+        "quote": "born 18 June 1996",
+        "rejected": true
+      },
+      {
+        "type": "fact",
+        "text": "He has represented the Czech Republic at youth level.",
+        "quote": "he has represented the Czech Republic at youth level",
+        "rejected": true,
+        "reason": "spot check (task 830): repeats the intro"
+      },
+      {
+        "type": "fact",
+        "text": "Medveděv won four Fortuna Liga titles with Slovan Bratislava between 2018–19 and 2021–22.",
+        "quote": "Fortuna Liga (4): 2018–19, 2019–20, 2020–21, 2021–22",
+        "rejected": true
+      },
+      {
+        "type": "fact",
+        "text": "He was selected for the Slovak Super Liga Team of the Season in 2019-20 and 2022–23.",
+        "quote": "Slovak Super Liga Team of the Season: 2019-20, 2022–23"
+      },
+      {
+        "type": "event",
+        "text": "Medveděv made his Fortuna Liga debut for FK Senica against AS Trenčín.",
+        "quote": "Medveděv made his Fortuna Liga debut for Senica against AS Trenčín on 23 July 2017."
+      },
+      {
+        "type": "event",
+        "text": "Medveděv signed with the Russian club Sochi.",
+        "quote": "On 20 June 2023, Medveděv signed with the Russian club Sochi."
+      },
+      {
+        "type": "event",
+        "text": "Medveděv returned to Slovan Bratislava on a three-year contract.",
+        "quote": "On 13 June 2024, Medveděv returned to Slovan Bratislava on a three-year contract."
+      }
+    ],
+    "drafted_by": "qwen3.6-35b-a3b on agent007",
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check",
+    "approved_by": "Opus spot check, task 830"
+  },
+  "team": "Slovan Bratislava",
+  "squad_number": 17
+}

@@ -1,0 +1,131 @@
+{
+  "id": "Q106367360",
+  "name": "Nnamdi Collins",
+  "sport": "soccer",
+  "reviewed": true,
+  "description": "German association football player (born 2004)",
+  "birth_date": "2004-01-10",
+  "birth_place": "Düsseldorf",
+  "countries": [
+    "Germany"
+  ],
+  "positions": [
+    "defender"
+  ],
+  "height_cm": 191,
+  "intro": {
+    "text": "Pharrell Nnamdi Collins is a German professional footballer who plays as a centre-back or right-back for Bundesliga club Eintracht Frankfurt and the Germany national team.",
+    "source_url": "https://en.wikipedia.org/wiki/Nnamdi_Collins",
+    "licence": "CC BY-SA 4.0"
+  },
+  "teams": [],
+  "awards": [],
+  "facts": [
+    {
+      "text": "Collins signed a five-year contract with Eintracht Frankfurt on 8 August 2023.",
+      "source_url": "https://en.wikipedia.org/wiki/Nnamdi_Collins"
+    }
+  ],
+  "events": [
+    {
+      "date": "2016",
+      "kind": "other",
+      "text": "Collins joined Borussia Dortmund.",
+      "source_url": "https://en.wikipedia.org/wiki/Nnamdi_Collins"
+    },
+    {
+      "date": "2024-04-05",
+      "kind": "debut",
+      "text": "Collins made his senior debut against Werder Bremen, playing 65 minutes of a 1–1 draw.",
+      "source_url": "https://en.wikipedia.org/wiki/Nnamdi_Collins"
+    }
+  ],
+  "links": {
+    "wikipedia": "https://en.wikipedia.org/wiki/Nnamdi_Collins",
+    "instagram": "nnamdi_pnc"
+  },
+  "sources": [
+    "https://www.wikidata.org/wiki/Q106367360",
+    "https://en.wikipedia.org/wiki/Nnamdi_Collins"
+  ],
+  "review": {
+    "status": "approved",
+    "flags": [
+      "no_photo",
+      "no_teams",
+      "fewer_than_3_facts",
+      "record_claim",
+      "club_not_in_teams",
+      "no_national_spell",
+      "position_from_list"
+    ],
+    "evidence": [
+      {
+        "type": "fact",
+        "text": "Pharrell Nnamdi Collins was born on 10 January 2004 in Düsseldorf.",
+        "quote": "Pharrell Nnamdi Collins (born 10 January 2004) is a German professional footballer",
+        "rejected": true
+      },
+      {
+        "type": "fact",
+        "text": "Collins joined Borussia Dortmund in 2016 after spending time in the academy of Fortuna Düsseldorf.",
+        "quote": "Collins joined Borussia Dortmund in 2016, and rose quickly through the youth ranks",
+        "rejected": true
+      },
+      {
+        "type": "fact",
+        "text": "Collins signed a five-year contract with Eintracht Frankfurt on 8 August 2023.",
+        "quote": "On 8 August 2023, Collins joined Eintracht Frankfurt by signing a five-year contract."
+      },
+      {
+        "type": "fact",
+        "text": "Collins made his senior debut for Eintracht Frankfurt on 5 April 2024 against Werder Bremen.",
+        "quote": "On 5 April 2024, he made his senior debut against Werder Bremen and played for 65 minutes in a 1–1 draw.",
+        "rejected": true
+      },
+      {
+        "type": "fact",
+        "text": "Collins received the lowest possible grade from kicker for his Germany debut, making him the weakest Germany debutant in history in terms of grading.",
+        "quote": "He received the lowest possible grade from kicker, which made him the weakest Germany debutant in history in terms of grading.",
+        "rejected": true,
+        "reason": "spot check (task 830): a 'weakest debutant' rating is a put-down, not a record"
+      },
+      {
+        "type": "event",
+        "text": "Collins joined Borussia Dortmund.",
+        "quote": "Collins joined Borussia Dortmund in 2016"
+      },
+      {
+        "type": "event",
+        "text": "Collins joined Eintracht Frankfurt.",
+        "quote": "On 8 August 2023, Collins joined Eintracht Frankfurt by signing a five-year contract.",
+        "rejected": true,
+        "reason": "check: same quote as a kept fact"
+      },
+      {
+        "type": "event",
+        "text": "Collins made his senior debut against Werder Bremen, playing 65 minutes of a 1–1 draw.",
+        "quote": "On 5 April 2024, he made his senior debut against Werder Bremen and played for 65 minutes in a 1–1 draw.",
+        "fixed_from": "Collins made his senior debut for Eintracht Frankfurt against Werder Bremen.",
+        "fix_reason": "spot check (task 830): quote does not name the club; teams list is empty"
+      },
+      {
+        "type": "event",
+        "text": "Collins made his debut for the German senior team in a match against Slovakia.",
+        "quote": "On 4 September that year, he made his debut in a 2–0 away defeat against Slovakia.",
+        "rejected": true
+      },
+      {
+        "type": "event",
+        "text": "Collins was the UEFA European Under-21 Championship runner-up with Germany U21.",
+        "quote": "UEFA European Under-21 Championship runner-up: 2025",
+        "rejected": true
+      }
+    ],
+    "drafted_by": "qwen3.6-35b-a3b on agent7",
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check",
+    "approved_by": "Opus spot check, task 830"
+  },
+  "team": "Eintracht Frankfurt",
+  "squad_number": 34
+}

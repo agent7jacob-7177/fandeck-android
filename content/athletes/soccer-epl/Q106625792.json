@@ -2,7 +2,7 @@
   "id": "Q106625792",
   "name": "Nicolás González Iglesias",
   "sport": "soccer",
-  "reviewed": false,
+  "reviewed": true,
   "description": "Spanish association football player (born 2002)",
   "birth_date": "2002-01-03",
   "birth_place": "A Coruña",
@@ -126,10 +126,6 @@
   "awards": [],
   "facts": [
     {
-      "text": "He made his senior debut for Barcelona's reserves on 19 May 2019.",
-      "source_url": "https://en.wikipedia.org/wiki/Nico_Gonz%C3%A1lez_(footballer,_born_2002)"
-    },
-    {
       "text": "He signed a five-year contract with Porto on 29 July 2023 for a reported fee of €8.5 million.",
       "source_url": "https://en.wikipedia.org/wiki/Nico_Gonz%C3%A1lez_(footballer,_born_2002)"
     }
@@ -138,13 +134,13 @@
     {
       "date": "2019-05-19",
       "kind": "debut",
-      "text": "González made his senior debut for Barcelona B in a Segunda División B match against Castellón.",
+      "text": "González made his senior debut for the reserves, coming on as a late substitute in a 2–1 Segunda División B away loss against Castellón.",
       "source_url": "https://en.wikipedia.org/wiki/Nico_Gonz%C3%A1lez_(footballer,_born_2002)"
     },
     {
       "date": "2021-08-15",
       "kind": "debut",
-      "text": "González made his first-team and La Liga debut for Barcelona against Real Sociedad.",
+      "text": "González made his first-team and La Liga debut in the opening game of the 2021–22 season, a 4–2 win against Real Sociedad.",
       "source_url": "https://en.wikipedia.org/wiki/Nico_Gonz%C3%A1lez_(footballer,_born_2002)"
     },
     {
@@ -170,7 +166,7 @@
     "https://commons.wikimedia.org/wiki/File:Nico_Gonzalez_(cropped).jpg"
   ],
   "review": {
-    "status": "checked",
+    "status": "approved",
     "flags": [
       "fewer_than_3_facts",
       "no_national_spell",
@@ -187,7 +183,9 @@
       {
         "type": "fact",
         "text": "He made his senior debut for Barcelona's reserves on 19 May 2019.",
-        "quote": "On 19 May 2019, aged just 17, González made his senior debut for the reserves"
+        "quote": "On 19 May 2019, aged just 17, González made his senior debut for the reserves",
+        "rejected": true,
+        "reason": "spot check (task 830): repeats a dated event on the same card"
       },
       {
         "type": "fact",
@@ -202,13 +200,17 @@
       },
       {
         "type": "event",
-        "text": "González made his senior debut for Barcelona B in a Segunda División B match against Castellón.",
-        "quote": "On 19 May 2019, aged just 17, González made his senior debut for the reserves, coming on as a late substitute for Kike Saverio in a 2–1 Segunda División B away loss against Castellón."
+        "text": "González made his senior debut for the reserves, coming on as a late substitute in a 2–1 Segunda División B away loss against Castellón.",
+        "quote": "On 19 May 2019, aged just 17, González made his senior debut for the reserves, coming on as a late substitute for Kike Saverio in a 2–1 Segunda División B away loss against Castellón.",
+        "fixed_from": "González made his senior debut for Barcelona B in a Segunda División B match against Castellón.",
+        "fix_reason": "spot check (task 830): quote says 'the reserves'; teams list has the club and its B team"
       },
       {
         "type": "event",
-        "text": "González made his first-team and La Liga debut for Barcelona against Real Sociedad.",
-        "quote": "he made his first team – and La Liga – debut on 15 August, replacing Sergio Busquets in the opening game of the 2021–22 La Liga season, a 4–2 victory against Real Sociedad."
+        "text": "González made his first-team and La Liga debut in the opening game of the 2021–22 season, a 4–2 win against Real Sociedad.",
+        "quote": "he made his first team – and La Liga – debut on 15 August, replacing Sergio Busquets in the opening game of the 2021–22 La Liga season, a 4–2 victory against Real Sociedad.",
+        "fixed_from": "González made his first-team and La Liga debut for Barcelona against Real Sociedad.",
+        "fix_reason": "spot check (task 830): quote does not name the club; teams list has the club and its B team"
       },
       {
         "type": "event",
@@ -228,7 +230,8 @@
         "quote": "On 3 February 2025, in the final hour of the winter transfer window, Premier League club Manchester City announced the signing of Nico on a four-and-a-half-year deal for a reported fee of £50 million."
       }
     ],
-    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check",
+    "approved_by": "Opus spot check, task 830"
   },
   "team": "Newcastle United",
   "squad_number": 6

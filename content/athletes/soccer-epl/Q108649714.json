@@ -2,7 +2,7 @@
   "id": "Q108649714",
   "name": "Roméo Lavia",
   "sport": "soccer",
-  "reviewed": false,
+  "reviewed": true,
   "description": "Belgian association football player",
   "birth_date": "2004-01-06",
   "birth_place": "Brussels",
@@ -62,7 +62,7 @@
   "awards": [],
   "facts": [
     {
-      "text": "Lavia joined Chelsea from Southampton for a reported initial fee of £53 million plus add-ons.",
+      "text": "On 18 August 2023, Lavia joined Chelsea on a seven-year contract for a reported initial fee of £53 million plus add-ons.",
       "source_url": "https://en.wikipedia.org/wiki/Rom%C3%A9o_Lavia"
     },
     {
@@ -80,13 +80,13 @@
     {
       "date": "2022-08-06",
       "kind": "debut",
-      "text": "Lavia made his debut for Southampton in a match against Tottenham Hotspur.",
+      "text": "Lavia made his debut in a 4–1 loss away to Tottenham Hotspur.",
       "source_url": "https://en.wikipedia.org/wiki/Rom%C3%A9o_Lavia"
     },
     {
       "date": "2022-08-30",
       "kind": "milestone",
-      "text": "Lavia scored his first goal for Southampton, becoming the first player born in 2004 to score in the Premier League.",
+      "text": "Lavia scored his first goal for the Saints in a 2–1 win over Chelsea, becoming the first player born in 2004 to score in the Premier League.",
       "source_url": "https://en.wikipedia.org/wiki/Rom%C3%A9o_Lavia"
     },
     {
@@ -106,7 +106,7 @@
     "https://commons.wikimedia.org/wiki/File:Rom%C3%A9o_Lavia_20042025_(1)_cropped.jpg"
   ],
   "review": {
-    "status": "checked",
+    "status": "approved",
     "flags": [
       "fewer_than_3_facts",
       "record_claim",
@@ -122,8 +122,10 @@
       },
       {
         "type": "fact",
-        "text": "Lavia joined Chelsea from Southampton for a reported initial fee of £53 million plus add-ons.",
-        "quote": "On 18 August 2023, Lavia joined Chelsea, signing a seven-year contract, for a reported initial fee of £53 million plus add-ons."
+        "text": "On 18 August 2023, Lavia joined Chelsea on a seven-year contract for a reported initial fee of £53 million plus add-ons.",
+        "quote": "On 18 August 2023, Lavia joined Chelsea, signing a seven-year contract, for a reported initial fee of £53 million plus add-ons.",
+        "fixed_from": "Lavia joined Chelsea from Southampton for a reported initial fee of £53 million plus add-ons.",
+        "fix_reason": "spot check (task 830): quote does not say 'from Southampton'"
       },
       {
         "type": "fact",
@@ -149,13 +151,17 @@
       },
       {
         "type": "event",
-        "text": "Lavia made his debut for Southampton in a match against Tottenham Hotspur.",
-        "quote": "On 6 August 2022, Lavia made his debut in a 4–1 loss away to Tottenham Hotspur."
+        "text": "Lavia made his debut in a 4–1 loss away to Tottenham Hotspur.",
+        "quote": "On 6 August 2022, Lavia made his debut in a 4–1 loss away to Tottenham Hotspur.",
+        "fixed_from": "Lavia made his debut for Southampton in a match against Tottenham Hotspur.",
+        "fix_reason": "spot check (task 830): quote does not name the club; teams list has two clubs in 2022"
       },
       {
         "type": "event",
-        "text": "Lavia scored his first goal for Southampton, becoming the first player born in 2004 to score in the Premier League.",
-        "quote": "He scored his first goal on 30 August 2022 for the Saints in a 2–1 win over Chelsea becoming the first player born in 2004 to score in the Premier League."
+        "text": "Lavia scored his first goal for the Saints in a 2–1 win over Chelsea, becoming the first player born in 2004 to score in the Premier League.",
+        "quote": "He scored his first goal on 30 August 2022 for the Saints in a 2–1 win over Chelsea becoming the first player born in 2004 to score in the Premier League.",
+        "fixed_from": "Lavia scored his first goal for Southampton, becoming the first player born in 2004 to score in the Premier League.",
+        "fix_reason": "spot check (task 830): quote says the Saints"
       },
       {
         "type": "event",
@@ -169,7 +175,8 @@
         "quote": "Lavia made his Chelsea debut on 27 December 2023, coming on as a substitute during a 2–1 Premier League home win over Crystal Palace."
       }
     ],
-    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check",
+    "approved_by": "Opus spot check, task 830"
   },
   "team": "Chelsea",
   "squad_number": 45

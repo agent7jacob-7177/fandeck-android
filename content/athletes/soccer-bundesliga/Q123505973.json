@@ -1,0 +1,122 @@
+{
+  "id": "Q123505973",
+  "name": "Bruno Ogbus",
+  "sport": "soccer",
+  "reviewed": false,
+  "description": "Swiss footballer (born 2005)",
+  "birth_date": "2005-12-17",
+  "birth_place": "Neunkirch",
+  "countries": [
+    "Switzerland"
+  ],
+  "positions": [
+    "defender"
+  ],
+  "intro": {
+    "text": "Bruno Ifechukwu Ogbus is a Swiss professional footballer who plays as a right-back for Bundesliga club SC Freiburg",
+    "source_url": "https://en.wikipedia.org/wiki/Bruno_Ogbus",
+    "licence": "CC BY-SA 4.0"
+  },
+  "teams": [],
+  "awards": [],
+  "facts": [
+    {
+      "text": "Ogbus moved to the youth academy of SC Freiburg on 23 January 2022.",
+      "source_url": "https://en.wikipedia.org/wiki/Bruno_Ogbus"
+    },
+    {
+      "text": "Ogbus was a youth international for Switzerland, playing up to the U20 level.",
+      "source_url": "https://en.wikipedia.org/wiki/Bruno_Ogbus"
+    }
+  ],
+  "events": [
+    {
+      "date": "2023",
+      "kind": "other",
+      "text": "Ogbus was promoted to SC Freiburg II.",
+      "source_url": "https://en.wikipedia.org/wiki/Bruno_Ogbus"
+    },
+    {
+      "date": "2024-08-17",
+      "kind": "debut",
+      "text": "Ogbus made his senior and professional debut with Freiburg in a 4–0 DFB Pokal win over Osnabrück.",
+      "source_url": "https://en.wikipedia.org/wiki/Bruno_Ogbus"
+    }
+  ],
+  "links": {
+    "wikipedia": "https://en.wikipedia.org/wiki/Bruno_Ogbus"
+  },
+  "sources": [
+    "https://www.wikidata.org/wiki/Q123505973",
+    "https://en.wikipedia.org/wiki/Bruno_Ogbus"
+  ],
+  "review": {
+    "status": "checked",
+    "flags": [
+      "no_photo",
+      "no_teams",
+      "fewer_than_3_facts",
+      "club_not_in_teams",
+      "no_national_spell",
+      "position_from_list"
+    ],
+    "evidence": [
+      {
+        "type": "fact",
+        "text": "Bruno Ogbus was born on 17 December 2005.",
+        "quote": "Bruno Ifechukwu Ogbus (born 17 December 2005)",
+        "rejected": true,
+        "reason": "check: only repeats the birth date"
+      },
+      {
+        "type": "fact",
+        "text": "Ogbus is a Swiss professional footballer who plays as a right-back.",
+        "quote": "is a Swiss professional footballer who plays as a right-back",
+        "rejected": true
+      },
+      {
+        "type": "fact",
+        "text": "Ogbus moved to the youth academy of SC Freiburg on 23 January 2022.",
+        "quote": "moving to the youth academy of SC Freiburg on 23 January 2022"
+      },
+      {
+        "type": "fact",
+        "text": "Ogbus was a youth international for Switzerland, playing up to the U20 level.",
+        "quote": "He is a youth international for Switzerland, having played up to the Switzerland U20s"
+      },
+      {
+        "type": "fact",
+        "text": "Ogbus was the UEFA Europa League runner-up with SC Freiburg in the 2025–26 season.",
+        "quote": "UEFA Europa League runner-up: 2025–26",
+        "rejected": true
+      },
+      {
+        "type": "event",
+        "text": "Ogbus moved to the youth academy of SC Freiburg.",
+        "quote": "moving to the youth academy of SC Freiburg on 23 January 2022",
+        "rejected": true,
+        "reason": "check: same quote as a kept fact"
+      },
+      {
+        "type": "event",
+        "text": "Ogbus was promoted to SC Freiburg II.",
+        "quote": "He was promoted to SC Freiburg II in 2023"
+      },
+      {
+        "type": "event",
+        "text": "Ogbus made his senior and professional debut with Freiburg in a 4–0 DFB Pokal win over Osnabrück.",
+        "quote": "He made his senior and professional debut with Freiburg in a 4–0 DFB Pokal win over Osnabrück on 17 August 2024"
+      },
+      {
+        "type": "event",
+        "text": "Ogbus was the UEFA Europa League runner-up with SC Freiburg.",
+        "quote": "UEFA Europa League runner-up: 2025–26",
+        "rejected": true
+      }
+    ],
+    "drafted_by": "qwen3.6-35b-a3b on agent7",
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
+  },
+  "team": "SC Freiburg",
+  "squad_number": 43
+}

@@ -1,0 +1,154 @@
+{
+  "id": "Q86344281",
+  "name": "Henry Kessler",
+  "sport": "soccer",
+  "reviewed": false,
+  "description": "American soccer player",
+  "birth_date": "1998-06-25",
+  "birth_place": "New York City",
+  "countries": [
+    "United States"
+  ],
+  "positions": [
+    "defender"
+  ],
+  "height_cm": 193,
+  "intro": {
+    "text": "Frederick Henry Kessler is an American professional soccer player who plays as a center-back for Major League Soccer club Charlotte FC.",
+    "source_url": "https://en.wikipedia.org/wiki/Henry_Kessler_(soccer)",
+    "licence": "CC BY-SA 4.0"
+  },
+  "teams": [
+    {
+      "team_id": "Q309095",
+      "team_name": "New England Revolution",
+      "kind": "club",
+      "start": "2020",
+      "end": "2024",
+      "loan": false,
+      "stats": {}
+    },
+    {
+      "team_id": "Q66642491",
+      "team_name": "St. Louis City SC",
+      "kind": "club",
+      "start": "2024",
+      "end": "2025",
+      "loan": false,
+      "stats": {}
+    },
+    {
+      "team_id": "Q78944434",
+      "team_name": "Charlotte FC",
+      "kind": "club",
+      "start": "2026",
+      "loan": false,
+      "stats": {}
+    }
+  ],
+  "awards": [],
+  "facts": [
+    {
+      "text": "Kessler was selected 6th overall in the 2020 MLS SuperDraft by the New England Revolution.",
+      "source_url": "https://en.wikipedia.org/wiki/Henry_Kessler_(soccer)"
+    }
+  ],
+  "events": [
+    {
+      "date": "2020-02-29",
+      "kind": "debut",
+      "text": "Kessler made his professional debut for the New England Revolution against the Montreal Impact.",
+      "source_url": "https://en.wikipedia.org/wiki/Henry_Kessler_(soccer)"
+    },
+    {
+      "date": "2020-09-23",
+      "kind": "milestone",
+      "text": "Kessler scored his first career professional goal against the Montreal Impact.",
+      "source_url": "https://en.wikipedia.org/wiki/Henry_Kessler_(soccer)"
+    },
+    {
+      "date": "2021",
+      "kind": "other",
+      "text": "Kessler made his senior debut for the United States national team as an extra-time substitute in the 2021 CONCACAF Gold Cup Final.",
+      "source_url": "https://en.wikipedia.org/wiki/Henry_Kessler_(soccer)"
+    },
+    {
+      "date": "2024-08-03",
+      "kind": "other",
+      "text": "Kessler was traded to St. Louis City SC in exchange for Tim Parker and $600,000 in General Allocation Money.",
+      "source_url": "https://en.wikipedia.org/wiki/Henry_Kessler_(soccer)"
+    }
+  ],
+  "links": {
+    "wikipedia": "https://en.wikipedia.org/wiki/Henry_Kessler_(soccer)"
+  },
+  "sources": [
+    "https://www.wikidata.org/wiki/Q86344281",
+    "https://en.wikipedia.org/wiki/Henry_Kessler_(soccer)"
+  ],
+  "review": {
+    "status": "checked",
+    "flags": [
+      "no_photo",
+      "no_club_stats",
+      "fewer_than_3_facts",
+      "no_national_spell"
+    ],
+    "evidence": [
+      {
+        "type": "fact",
+        "text": "Henry Kessler was born on June 25, 1998.",
+        "quote": "Frederick Henry Kessler (born June 25, 1998)",
+        "rejected": true,
+        "reason": "check: only repeats the birth date"
+      },
+      {
+        "type": "fact",
+        "text": "Kessler was selected 6th overall in the 2020 MLS SuperDraft by the New England Revolution.",
+        "quote": "On January 9, 2020, Kessler was selected 6th overall in the draft by the New England Revolution."
+      },
+      {
+        "type": "fact",
+        "text": "Kessler won the Supporters' Shield with the New England Revolution in 2021.",
+        "quote": "Supporters' Shield: 2021",
+        "rejected": true
+      },
+      {
+        "type": "fact",
+        "text": "Kessler won the CONCACAF Gold Cup with the United States in 2021.",
+        "quote": "CONCACAF Gold Cup: 2021",
+        "rejected": true
+      },
+      {
+        "type": "event",
+        "text": "Kessler made his professional debut for the New England Revolution against the Montreal Impact.",
+        "quote": "Kessler made his professional debut for the Revolution on February 29, 2020, in their opening match against the Montreal Impact."
+      },
+      {
+        "type": "event",
+        "text": "Kessler scored his first career professional goal against the Montreal Impact.",
+        "quote": "He scored his first career professional goal, also against the Montreal Impact, on September 23, 2020."
+      },
+      {
+        "type": "event",
+        "text": "Kessler made his senior debut for the United States national team as an extra-time substitute in the 2021 CONCACAF Gold Cup Final.",
+        "quote": "Kessler was cap-tied to the United States by making his senior debut as an extra-time substitute to close out their 2021 CONCACAF Gold Cup Final victory over Mexico."
+      },
+      {
+        "type": "event",
+        "text": "Kessler was traded to St. Louis City SC in exchange for Tim Parker and $600,000 in General Allocation Money.",
+        "quote": "On August 3, 2024, Kessler was traded to St. Louis City SC, in exchange for Tim Parker plus $600,000 in General Allocation Money."
+      },
+      {
+        "type": "event",
+        "text": "Kessler scored his first goal for St. Louis City SC against his former club, New England.",
+        "quote": "Kessler scored his first goal for St. Louis on September 7, against his former club, New England.",
+        "rejected": true
+      }
+    ],
+    "drafted_by": "qwen3.6-35b-a3b on agenta7",
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
+  },
+  "team": "Charlotte FC",
+  "squad_number": 22
+}

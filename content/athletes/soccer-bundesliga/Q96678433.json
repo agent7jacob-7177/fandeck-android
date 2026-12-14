@@ -1,0 +1,135 @@
+{
+  "id": "Q96678433",
+  "name": "Tim Lemperle",
+  "sport": "soccer",
+  "reviewed": true,
+  "description": "German association football player",
+  "birth_date": "2002-02-05",
+  "birth_place": "Frankfurt",
+  "countries": [
+    "Germany"
+  ],
+  "positions": [
+    "forward"
+  ],
+  "height_cm": 187,
+  "intro": {
+    "text": "Tim Lemperle is a German professional footballer who plays as a forward for Bundesliga club TSG Hoffenheim.",
+    "source_url": "https://en.wikipedia.org/wiki/Tim_Lemperle",
+    "licence": "CC BY-SA 4.0"
+  },
+  "photo": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5e/2021-08-08_FC_Carl_Zeiss_Jena_gegen_1._FC_K%C3%B6ln_%28DFB-Pokal%29_by_Sandro_Halank%E2%80%93100.jpg/960px-2021-08-08_FC_Carl_Zeiss_Jena_gegen_1._FC_K%C3%B6ln_%28DFB-Pokal%29_by_Sandro_Halank%E2%80%93100.jpg",
+    "page_url": "https://commons.wikimedia.org/wiki/File:2021-08-08_FC_Carl_Zeiss_Jena_gegen_1._FC_K%C3%B6ln_(DFB-Pokal)_by_Sandro_Halank%E2%80%93100.jpg",
+    "credit": "Sandro Halank, Wikimedia Commons",
+    "licence": "CC BY-SA 4.0",
+    "licence_url": "https://creativecommons.org/licenses/by-sa/4.0"
+  },
+  "teams": [
+    {
+      "team_id": "Q104770",
+      "team_name": "1. FC Köln",
+      "kind": "club",
+      "loan": false,
+      "stats": {}
+    }
+  ],
+  "awards": [],
+  "facts": [
+    {
+      "text": "Lemperle joined TSG Hoffenheim on a free transfer for the 2025–26 season.",
+      "source_url": "https://en.wikipedia.org/wiki/Tim_Lemperle"
+    }
+  ],
+  "events": [
+    {
+      "date": "2017",
+      "kind": "other",
+      "text": "Lemperle joined 1.FC Köln in the summer of 2017.",
+      "source_url": "https://en.wikipedia.org/wiki/Tim_Lemperle"
+    },
+    {
+      "date": "2023-07",
+      "kind": "other",
+      "text": "Lemperle joined Greuther Fürth on a one-year loan deal.",
+      "source_url": "https://en.wikipedia.org/wiki/Tim_Lemperle"
+    }
+  ],
+  "links": {
+    "wikipedia": "https://en.wikipedia.org/wiki/Tim_Lemperle"
+  },
+  "sources": [
+    "https://www.wikidata.org/wiki/Q96678433",
+    "https://en.wikipedia.org/wiki/Tim_Lemperle",
+    "https://commons.wikimedia.org/wiki/File:2021-08-08_FC_Carl_Zeiss_Jena_gegen_1._FC_K%C3%B6ln_(DFB-Pokal)_by_Sandro_Halank%E2%80%93100.jpg"
+  ],
+  "review": {
+    "status": "approved",
+    "flags": [
+      "no_club_stats",
+      "fewer_than_3_facts",
+      "club_not_in_teams",
+      "no_national_spell"
+    ],
+    "evidence": [
+      {
+        "type": "fact",
+        "text": "Tim Lemperle was born on 5 February 2002.",
+        "quote": "Tim Lemperle (born 5 February 2002)",
+        "rejected": true,
+        "reason": "check: only repeats the birth date"
+      },
+      {
+        "type": "fact",
+        "text": "Lemperle joined 1.FC Köln in the summer of 2017 after stints in the youth academies of Mainz 05 and FSV Frankfurt.",
+        "quote": "he joined 1.FC Köln in the summer of 2017.",
+        "rejected": true
+      },
+      {
+        "type": "fact",
+        "text": "Tim Lemperle won the 2. Bundesliga title with 1.FC Koln in the 2024–25 season.",
+        "quote": "2.Bundesliga: 2024–25",
+        "rejected": true
+      },
+      {
+        "type": "fact",
+        "text": "Lemperle joined TSG Hoffenheim on a free transfer for the 2025–26 season.",
+        "quote": "Lemperle would join TSG Hoffenheim on a free transfer for the 2025–26 season."
+      },
+      {
+        "type": "event",
+        "text": "Lemperle joined 1.FC Köln in the summer of 2017.",
+        "quote": "he joined 1.FC Köln in the summer of 2017."
+      },
+      {
+        "type": "event",
+        "text": "Lemperle was promoted to the first squad of 1.FC Köln.",
+        "quote": "In early 2020, he was promoted to the club's first squad.",
+        "rejected": true
+      },
+      {
+        "type": "event",
+        "text": "Lemperle signed his first professional contract with 1.FC Köln.",
+        "quote": "In May 2020, it was announced that Lemperle had signed his first professional contract",
+        "rejected": true
+      },
+      {
+        "type": "event",
+        "text": "Lemperle's contract with 1.FC Köln was extended until July 2025.",
+        "quote": "In February 2023, his contract was extended until July 2025.",
+        "rejected": true,
+        "reason": "check: number(s) 1 not in the quote"
+      },
+      {
+        "type": "event",
+        "text": "Lemperle joined Greuther Fürth on a one-year loan deal.",
+        "quote": "In July 2023, he joined 2. Bundesliga club Greuther Fürth on a one-year loan deal."
+      }
+    ],
+    "drafted_by": "qwen3.6-35b-a3b on agent07",
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check",
+    "approved_by": "Opus spot check, task 830"
+  },
+  "team": "TSG Hoffenheim",
+  "squad_number": 19
+}

@@ -1,0 +1,80 @@
+{
+  "id": "Q100349887",
+  "name": "Joël Schmied",
+  "sport": "soccer",
+  "reviewed": false,
+  "description": "Swiss footballer",
+  "birth_date": "1998-09-23",
+  "birth_place": "Bern",
+  "countries": [
+    "Switzerland"
+  ],
+  "positions": [
+    "defender"
+  ],
+  "height_cm": 188,
+  "intro": {
+    "text": "Joël Pascal Schmied is a Swiss professional footballer who plays as a centre-back for German Bundesliga club 1. FC Köln.",
+    "source_url": "https://en.wikipedia.org/wiki/Jo%C3%ABl_Schmied",
+    "licence": "CC BY-SA 4.0"
+  },
+  "teams": [],
+  "awards": [],
+  "facts": [],
+  "events": [
+    {
+      "date": "2025-01-13",
+      "kind": "other",
+      "text": "Joël Schmied signed a four-and-a-half-year contract with 1. FC Köln.",
+      "source_url": "https://en.wikipedia.org/wiki/Jo%C3%ABl_Schmied"
+    }
+  ],
+  "links": {
+    "wikipedia": "https://en.wikipedia.org/wiki/Jo%C3%ABl_Schmied"
+  },
+  "sources": [
+    "https://www.wikidata.org/wiki/Q100349887",
+    "https://en.wikipedia.org/wiki/Jo%C3%ABl_Schmied"
+  ],
+  "review": {
+    "status": "checked",
+    "flags": [
+      "no_photo",
+      "no_teams",
+      "fewer_than_3_facts",
+      "club_not_in_teams",
+      "no_national_spell"
+    ],
+    "evidence": [
+      {
+        "type": "fact",
+        "text": "Joël Schmied was born on 23 September 1998.",
+        "quote": "Joël Pascal Schmied (born 23 September 1998)",
+        "rejected": true,
+        "reason": "check: only repeats the birth date"
+      },
+      {
+        "type": "fact",
+        "text": "Joël Schmied plays as a centre-back.",
+        "quote": "plays as a centre-back",
+        "rejected": true,
+        "reason": "check: present-tense club or role claim"
+      },
+      {
+        "type": "fact",
+        "text": "Joël Schmied won the 2. Bundesliga title with 1.FC Koln in the 2024–25 season.",
+        "quote": "2. Bundesliga: 2024–25",
+        "rejected": true
+      },
+      {
+        "type": "event",
+        "text": "Joël Schmied signed a four-and-a-half-year contract with 1. FC Köln.",
+        "quote": "On 13 January 2025, Schmied signed a four-and-a-half-year contract with 1. FC Köln"
+      }
+    ],
+    "drafted_by": "qwen3.6-35b-a3b on agent07",
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
+  },
+  "team": "1. FC Köln",
+  "squad_number": 2
+}

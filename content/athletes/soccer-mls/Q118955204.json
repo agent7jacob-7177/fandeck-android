@@ -1,0 +1,130 @@
+{
+  "id": "Q118955204",
+  "name": "Nolan Norris",
+  "sport": "soccer",
+  "reviewed": true,
+  "description": "American soccer player",
+  "birth_date": "2005-02-17",
+  "birth_place": "Fort Worth",
+  "countries": [
+    "United States"
+  ],
+  "positions": [
+    "defender"
+  ],
+  "intro": {
+    "text": "Nolan Norris is an American professional soccer player who plays as a center-back for Major League Soccer club FC Dallas.",
+    "source_url": "https://en.wikipedia.org/wiki/Nolan_Norris",
+    "licence": "CC BY-SA 4.0"
+  },
+  "photo": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e4/Nolan_Norris_NY_Red_Bulls_v_FC_Dallas_2_May_2026-51.jpg/960px-Nolan_Norris_NY_Red_Bulls_v_FC_Dallas_2_May_2026-51.jpg",
+    "page_url": "https://commons.wikimedia.org/wiki/File:Nolan_Norris_NY_Red_Bulls_v_FC_Dallas_2_May_2026-51.jpg",
+    "credit": "Bryan Berlin",
+    "licence": "CC BY-SA 4.0",
+    "licence_url": "https://creativecommons.org/licenses/by-sa/4.0"
+  },
+  "teams": [
+    {
+      "team_id": "Q642291",
+      "team_name": "FC Dallas",
+      "kind": "club",
+      "start": "2023",
+      "loan": false,
+      "stats": {}
+    }
+  ],
+  "awards": [],
+  "facts": [
+    {
+      "text": "Norris joined the FC Dallas academy in 2017 at the age of 12.",
+      "source_url": "https://en.wikipedia.org/wiki/Nolan_Norris"
+    },
+    {
+      "text": "Norris signed a three-year homegrown player contract with FC Dallas in November 2022.",
+      "source_url": "https://en.wikipedia.org/wiki/Nolan_Norris"
+    }
+  ],
+  "events": [
+    {
+      "date": "2022-04-18",
+      "kind": "debut",
+      "text": "Norris made his debut for North Texas SC in MLS Next Pro.",
+      "source_url": "https://en.wikipedia.org/wiki/Nolan_Norris"
+    },
+    {
+      "date": "2023-06-01",
+      "kind": "debut",
+      "text": "Norris made his Major League Soccer debut for FC Dallas.",
+      "source_url": "https://en.wikipedia.org/wiki/Nolan_Norris"
+    },
+    {
+      "date": "2026-04-25",
+      "kind": "milestone",
+      "text": "Norris scored his first MLS goal.",
+      "source_url": "https://en.wikipedia.org/wiki/Nolan_Norris"
+    }
+  ],
+  "links": {
+    "wikipedia": "https://en.wikipedia.org/wiki/Nolan_Norris"
+  },
+  "sources": [
+    "https://www.wikidata.org/wiki/Q118955204",
+    "https://en.wikipedia.org/wiki/Nolan_Norris",
+    "https://commons.wikimedia.org/wiki/File:Nolan_Norris_NY_Red_Bulls_v_FC_Dallas_2_May_2026-51.jpg"
+  ],
+  "review": {
+    "status": "approved",
+    "flags": [
+      "no_club_stats",
+      "record_claim",
+      "no_national_spell"
+    ],
+    "evidence": [
+      {
+        "type": "fact",
+        "text": "Nolan Norris was born on 17 February 2005.",
+        "quote": "Nolan Norris (born 17 February 2005)",
+        "rejected": true,
+        "reason": "check: only repeats the birth date"
+      },
+      {
+        "type": "fact",
+        "text": "Norris joined the FC Dallas academy in 2017 at the age of 12.",
+        "quote": "Norris joined the academy of FC Dallas in 2017 at the age of 12."
+      },
+      {
+        "type": "fact",
+        "text": "He is the oldest of six siblings, all of whom played in the FC Dallas Academy.",
+        "quote": "Norris is the oldest of six siblings, all of whom have played in the FC Dallas Academy.",
+        "rejected": true,
+        "reason": "spot check (task 830): about his siblings, present tense"
+      },
+      {
+        "type": "fact",
+        "text": "Norris signed a three-year homegrown player contract with FC Dallas in November 2022.",
+        "quote": "In November 2022, Norris signed a homegrown player contract with FC Dallas, agreeing a three-year deal with the option of a further year."
+      },
+      {
+        "type": "event",
+        "text": "Norris made his debut for North Texas SC in MLS Next Pro.",
+        "quote": "On 18 April 2022, he made his debut for North Texas SC in MLS Next Pro"
+      },
+      {
+        "type": "event",
+        "text": "Norris made his Major League Soccer debut for FC Dallas.",
+        "quote": "On 1 June 2023, he made his Major League Soccer debut for FC Dallas"
+      },
+      {
+        "type": "event",
+        "text": "Norris scored his first MLS goal.",
+        "quote": "On 25 April 2026 he scored his first MLS goal"
+      }
+    ],
+    "drafted_by": "qwen3.6-35b-a3b on agenta7",
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check",
+    "approved_by": "Opus spot check, task 830"
+  },
+  "team": "FC Dallas",
+  "squad_number": 32
+}

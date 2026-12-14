@@ -1,0 +1,122 @@
+{
+  "id": "Q135879349",
+  "name": "Wael Mohya",
+  "sport": "soccer",
+  "reviewed": true,
+  "description": "German association football player",
+  "birth_date": "2008-12-31",
+  "birth_place": "Mettmann",
+  "countries": [
+    "Germany"
+  ],
+  "positions": [
+    "midfielder"
+  ],
+  "intro": {
+    "text": "Wael Mohya is a German professional footballer who plays as a attacking midfielder for Bundesliga club Borussia Mönchengladbach.",
+    "source_url": "https://en.wikipedia.org/wiki/Wael_Mohya",
+    "licence": "CC BY-SA 4.0"
+  },
+  "teams": [],
+  "awards": [],
+  "facts": [
+    {
+      "text": "Mohya joined the youth academy of Borussia Mönchengladbach in 2016.",
+      "source_url": "https://en.wikipedia.org/wiki/Wael_Mohya"
+    },
+    {
+      "text": "Mohya made his debut for the Germany under-17 national team on 17 November 2024.",
+      "source_url": "https://en.wikipedia.org/wiki/Wael_Mohya"
+    }
+  ],
+  "events": [
+    {
+      "date": "2026-11",
+      "kind": "other",
+      "text": "Mohya was called up to the Germany national team for the November 2026 Nations League matches against Serbia and the Netherlands.",
+      "source_url": "https://en.wikipedia.org/wiki/Wael_Mohya"
+    }
+  ],
+  "links": {
+    "wikipedia": "https://en.wikipedia.org/wiki/Wael_Mohya",
+    "instagram": "waelmohya"
+  },
+  "sources": [
+    "https://www.wikidata.org/wiki/Q135879349",
+    "https://en.wikipedia.org/wiki/Wael_Mohya"
+  ],
+  "review": {
+    "status": "approved",
+    "flags": [
+      "no_photo",
+      "no_teams",
+      "fewer_than_3_facts",
+      "club_not_in_teams",
+      "no_national_spell",
+      "position_from_list"
+    ],
+    "evidence": [
+      {
+        "type": "fact",
+        "text": "Wael Mohya was born on 31 December 2008 in Mettmann, Germany.",
+        "quote": "Mohya was born on 31 December 2008. Born in Mettmann, Germany",
+        "rejected": true,
+        "reason": "check: only repeats the birth date"
+      },
+      {
+        "type": "fact",
+        "text": "Mohya joined the youth academy of Borussia Mönchengladbach in 2016.",
+        "quote": "he joined the youth academy of Bundesliga side Borussia Mönchengladbach in 2016"
+      },
+      {
+        "type": "fact",
+        "text": "Mohya made his senior team debut for Borussia Mönchengladbach on 28 October 2025.",
+        "quote": "On 28 October 2025, he debuted with the club during a 3–1 home win over Karlsruher SC in the DFB-Pokal.",
+        "rejected": true
+      },
+      {
+        "type": "fact",
+        "text": "Mohya made his debut for the Germany under-17 national team on 17 November 2024.",
+        "quote": "On 17 November 2024, he debuted for the Germany under-17 national team during a 2–2 friendly away draw with the Netherlands."
+      },
+      {
+        "type": "event",
+        "text": "Mohya joined the youth academy of Borussia Mönchengladbach.",
+        "quote": "he joined the youth academy of Bundesliga side Borussia Mönchengladbach in 2016",
+        "rejected": true,
+        "reason": "check: same quote as a kept fact"
+      },
+      {
+        "type": "event",
+        "text": "Mohya was promoted to the senior team of Borussia Mönchengladbach.",
+        "quote": "was promoted to the club's senior team in 2025",
+        "rejected": true
+      },
+      {
+        "type": "event",
+        "text": "Mohya made his senior debut for Borussia Mönchengladbach in the DFB-Pokal against Karlsruher SC.",
+        "quote": "On 28 October 2025, he debuted with the club during a 3–1 home win over Karlsruher SC in the DFB-Pokal.",
+        "rejected": true
+      },
+      {
+        "type": "event",
+        "text": "Mohya made his debut for the Germany under-17 national team in a friendly against the Netherlands.",
+        "quote": "On 17 November 2024, he debuted for the Germany under-17 national team during a 2–2 friendly away draw with the Netherlands.",
+        "rejected": true,
+        "reason": "check: same quote as a kept fact"
+      },
+      {
+        "type": "event",
+        "text": "Mohya was called up to the Germany national team for the November 2026 Nations League matches against Serbia and the Netherlands.",
+        "quote": "He was one of the players who were called up with the Germany national team by head coach Jürgen Klopp for the 2026–27 UEFA Nations League matches against Serbia and the Netherlands on 13 and 16 November 2026, respectively.",
+        "fixed_from": "Mohya was called up to the Germany national team for a match against Serbia.",
+        "fix_reason": "spot check (task 830): 13 November is the match date, not the call-up date"
+      }
+    ],
+    "drafted_by": "qwen3.6-35b-a3b on agent07",
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check",
+    "approved_by": "Opus spot check, task 830"
+  },
+  "team": "Borussia Mönchengladbach",
+  "squad_number": 36
+}

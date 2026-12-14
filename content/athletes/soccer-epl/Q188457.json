@@ -2,7 +2,7 @@
   "id": "Q188457",
   "name": "Danny Welbeck",
   "sport": "soccer",
-  "reviewed": false,
+  "reviewed": true,
   "description": "English association football player (born 1990)",
   "birth_date": "1990-11-26",
   "birth_place": "Manchester",
@@ -191,10 +191,6 @@
     {
       "text": "Welbeck became Brighton & Hove Albion's all-time top scorer in the Premier League in April 2025.",
       "source_url": "https://en.wikipedia.org/wiki/Danny_Welbeck"
-    },
-    {
-      "text": "Welbeck earned 42 caps for the England national team.",
-      "source_url": "https://en.wikipedia.org/wiki/Danny_Welbeck"
     }
   ],
   "events": [
@@ -214,7 +210,7 @@
     "https://commons.wikimedia.org/wiki/File:Danny_Welbeck_2018-06-13_1.jpg"
   ],
   "review": {
-    "status": "checked",
+    "status": "approved",
     "flags": [
       "record_claim",
       "no_national_spell"
@@ -240,7 +236,9 @@
       {
         "type": "fact",
         "text": "Welbeck earned 42 caps for the England national team.",
-        "quote": "Welbeck has gone on to represent England at UEFA Euro 2012, the 2014 FIFA World Cup and the 2018 FIFA World Cup, earning 42 caps."
+        "quote": "Welbeck has gone on to represent England at UEFA Euro 2012, the 2014 FIFA World Cup and the 2018 FIFA World Cup, earning 42 caps.",
+        "rejected": true,
+        "reason": "spot check (task 830): running cap total with no date"
       },
       {
         "type": "event",
@@ -273,7 +271,8 @@
         "reason": "check: transfer that repeats a team spell"
       }
     ],
-    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check",
+    "approved_by": "Opus spot check, task 830"
   },
   "team": "Chelsea",
   "squad_number": 18

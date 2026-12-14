@@ -1,0 +1,140 @@
+{
+  "id": "Q16730715",
+  "name": "Kenan Bajrić",
+  "sport": "soccer",
+  "reviewed": false,
+  "description": "Slovenian footballer",
+  "birth_date": "1994-12-20",
+  "birth_place": "Ljubljana",
+  "countries": [
+    "Slovenia"
+  ],
+  "positions": [
+    "defender"
+  ],
+  "height_cm": 189,
+  "intro": {
+    "text": "Kenan Bajrić is a Slovenian professional footballer who plays as a defender for Slovan Bratislava.",
+    "source_url": "https://en.wikipedia.org/wiki/Kenan_Bajri%C4%87",
+    "licence": "CC BY-SA 4.0"
+  },
+  "photo": {
+    "url": "https://upload.wikimedia.org/wikipedia/commons/b/b3/Kenan_Bajri%C4%87.jpg",
+    "page_url": "https://commons.wikimedia.org/wiki/File:Kenan_Bajri%C4%87.jpg",
+    "credit": "Михайло Масловський",
+    "licence": "CC BY-SA 3.0",
+    "licence_url": "https://creativecommons.org/licenses/by-sa/3.0"
+  },
+  "teams": [
+    {
+      "team_id": "Q31932",
+      "team_name": "NK Olimpija Ljubljana",
+      "kind": "club",
+      "start": "2013",
+      "loan": false,
+      "stats": {}
+    },
+    {
+      "team_id": "Q2661022",
+      "team_name": "Slovenia national under-21 football team",
+      "kind": "youth",
+      "start": "2015",
+      "loan": false,
+      "stats": {}
+    },
+    {
+      "team_id": "Q192253",
+      "team_name": "ŠK Slovan Bratislava",
+      "kind": "club",
+      "loan": false,
+      "stats": {}
+    }
+  ],
+  "awards": [],
+  "facts": [
+    {
+      "text": "He played for his hometown club Olimpija Ljubljana for seven seasons before moving abroad.",
+      "source_url": "https://en.wikipedia.org/wiki/Kenan_Bajri%C4%87"
+    },
+    {
+      "text": "He won five Slovak First League titles with Slovan Bratislava between 2018 and 2025.",
+      "source_url": "https://en.wikipedia.org/wiki/Kenan_Bajri%C4%87"
+    }
+  ],
+  "events": [
+    {
+      "date": "2021-06",
+      "kind": "other",
+      "text": "He was loaned to the Cypriot club Pafos.",
+      "source_url": "https://en.wikipedia.org/wiki/Kenan_Bajri%C4%87"
+    },
+    {
+      "date": "2020-11-11",
+      "kind": "debut",
+      "text": "Bajrić made his senior debut for Slovenia in a friendly against Azerbaijan.",
+      "source_url": "https://en.wikipedia.org/wiki/Kenan_Bajri%C4%87"
+    }
+  ],
+  "links": {
+    "wikipedia": "https://en.wikipedia.org/wiki/Kenan_Bajri%C4%87",
+    "instagram": "kenanbajric"
+  },
+  "sources": [
+    "https://www.wikidata.org/wiki/Q16730715",
+    "https://en.wikipedia.org/wiki/Kenan_Bajri%C4%87",
+    "https://commons.wikimedia.org/wiki/File:Kenan_Bajri%C4%87.jpg"
+  ],
+  "review": {
+    "status": "checked",
+    "flags": [
+      "no_club_stats",
+      "fewer_than_3_facts",
+      "no_national_spell"
+    ],
+    "evidence": [
+      {
+        "type": "fact",
+        "text": "Kenan Bajrić was born on 20 December 1994.",
+        "quote": "Kenan Bajrić (born 20 December 1994)",
+        "rejected": true,
+        "reason": "check: only repeats the birth date"
+      },
+      {
+        "type": "fact",
+        "text": "He played for his hometown club Olimpija Ljubljana for seven seasons before moving abroad.",
+        "quote": "After seven seasons with his hometown club Olimpija Ljubljana, Bajrić moved abroad"
+      },
+      {
+        "type": "fact",
+        "text": "Bajrić won the Slovenian First League title with Olimpija Ljubljana in the 2015–16 season.",
+        "quote": "Slovenian First League: 2015–16",
+        "rejected": true
+      },
+      {
+        "type": "fact",
+        "text": "He won five Slovak First League titles with Slovan Bratislava between 2018 and 2025.",
+        "quote": "Slovak First League: 2018–19, 2019–20, 2020–21, 2023–24, 2024–25"
+      },
+      {
+        "type": "event",
+        "text": "Bajrić joined Slovan Bratislava from Olimpija Ljubljana.",
+        "quote": "joined Slovak powerhouse Slovan Bratislava in January 2018",
+        "rejected": true
+      },
+      {
+        "type": "event",
+        "text": "He was loaned to the Cypriot club Pafos.",
+        "quote": "In summer 2021, he was loaned to Cypriot club Pafos"
+      },
+      {
+        "type": "event",
+        "text": "Bajrić made his senior debut for Slovenia in a friendly against Azerbaijan.",
+        "quote": "On 11 November 2020, Bajrić debuted for the Slovenia senior team in a friendly match against Azerbaijan"
+      }
+    ],
+    "drafted_by": "qwen3.6-35b-a3b on agent007",
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
+  },
+  "team": "Slovan Bratislava",
+  "squad_number": 12
+}

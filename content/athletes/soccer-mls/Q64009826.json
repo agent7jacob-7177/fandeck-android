@@ -1,0 +1,133 @@
+{
+  "id": "Q64009826",
+  "name": "Djibril Diani",
+  "sport": "soccer",
+  "reviewed": true,
+  "description": "French footballer",
+  "birth_date": "1998-02-11",
+  "birth_place": "Créteil",
+  "countries": [
+    "France"
+  ],
+  "positions": [
+    "midfielder"
+  ],
+  "height_cm": 195,
+  "intro": {
+    "text": "Djibril Diani is a French professional footballer who plays as a midfielder for Major League Soccer club Charlotte FC.",
+    "source_url": "https://en.wikipedia.org/wiki/Djibril_Diani",
+    "licence": "CC BY-SA 4.0"
+  },
+  "photo": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/fe/NCFC_vs_Charlotte_%282025_US_Open_Cup%29_079.jpg/960px-NCFC_vs_Charlotte_%282025_US_Open_Cup%29_079.jpg",
+    "page_url": "https://commons.wikimedia.org/wiki/File:NCFC_vs_Charlotte_(2025_US_Open_Cup)_079.jpg",
+    "credit": "Hameltion",
+    "licence": "CC BY-SA 4.0",
+    "licence_url": "https://creativecommons.org/licenses/by-sa/4.0"
+  },
+  "teams": [
+    {
+      "team_id": "Q78944434",
+      "team_name": "Charlotte FC",
+      "kind": "club",
+      "start": "2024",
+      "loan": false,
+      "stats": {}
+    },
+    {
+      "team_id": "Q201360",
+      "team_name": "Grasshopper Club Zürich",
+      "kind": "club",
+      "loan": false,
+      "stats": {}
+    }
+  ],
+  "awards": [],
+  "facts": [
+    {
+      "text": "Diani was a youth international for France.",
+      "source_url": "https://en.wikipedia.org/wiki/Djibril_Diani"
+    }
+  ],
+  "events": [
+    {
+      "date": "2021-02-02",
+      "kind": "other",
+      "text": "Diani joined Scottish Premiership side Livingston on a six-month loan deal with an option to make the deal permanent.",
+      "source_url": "https://en.wikipedia.org/wiki/Djibril_Diani"
+    },
+    {
+      "date": "2022-01-04",
+      "kind": "other",
+      "text": "Diani signed for Ligue 2 club Caen on a contract until 2024.",
+      "source_url": "https://en.wikipedia.org/wiki/Djibril_Diani"
+    }
+  ],
+  "links": {
+    "wikipedia": "https://en.wikipedia.org/wiki/Djibril_Diani"
+  },
+  "sources": [
+    "https://www.wikidata.org/wiki/Q64009826",
+    "https://en.wikipedia.org/wiki/Djibril_Diani",
+    "https://commons.wikimedia.org/wiki/File:NCFC_vs_Charlotte_(2025_US_Open_Cup)_079.jpg"
+  ],
+  "review": {
+    "status": "approved",
+    "flags": [
+      "no_club_stats",
+      "fewer_than_3_facts",
+      "no_national_spell"
+    ],
+    "evidence": [
+      {
+        "type": "fact",
+        "text": "Djibril Diani was born on 11 February 1998.",
+        "quote": "Djibril Diani (born 11 February 1998)",
+        "rejected": true,
+        "reason": "check: only repeats the birth date"
+      },
+      {
+        "type": "fact",
+        "text": "Diani is a French professional footballer who plays as a midfielder.",
+        "quote": "is a French professional footballer who plays as a midfielder",
+        "rejected": true,
+        "reason": "check: present-tense club or role claim"
+      },
+      {
+        "type": "fact",
+        "text": "Diani is of Malian descent.",
+        "quote": "is of Malian descent",
+        "rejected": true
+      },
+      {
+        "type": "fact",
+        "text": "Diani was a youth international for France.",
+        "quote": "He is a youth international for France",
+        "fixed_from": "Diani is a youth international for France.",
+        "fix_reason": "spot check (task 830): present tense"
+      },
+      {
+        "type": "event",
+        "text": "Diani joined Scottish Premiership side Livingston on a six-month loan deal with an option to make the deal permanent.",
+        "quote": "On 2 February 2021, it was confirmed that Diani had joined Scottish Premiership side Livingston on a six-month loan deal with an option to make the deal permanent."
+      },
+      {
+        "type": "event",
+        "text": "Diani signed for Ligue 2 club Caen on a contract until 2024.",
+        "quote": "On 4 January 2022, Diani signed for Ligue 2 club Caen on a contract until 2024."
+      },
+      {
+        "type": "event",
+        "text": "Diani signed with Major League Soccer side Charlotte FC on a two-year deal.",
+        "quote": "On 14 February 2024, Diani signed with Major League Soccer side Charlotte FC on a two-year deal.",
+        "rejected": true,
+        "reason": "check: transfer that repeats a team spell"
+      }
+    ],
+    "drafted_by": "qwen3.6-35b-a3b on agenta7",
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check",
+    "approved_by": "Opus spot check, task 830"
+  },
+  "team": "Charlotte FC",
+  "squad_number": 28
+}

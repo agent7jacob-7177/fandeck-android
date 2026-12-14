@@ -2,7 +2,7 @@
   "id": "Q510401",
   "name": "Martin Dúbravka",
   "sport": "soccer",
-  "reviewed": false,
+  "reviewed": true,
   "description": "Slovak association football player (born 1989)",
   "birth_date": "1989-01-15",
   "birth_place": "Žilina",
@@ -187,21 +187,13 @@
     {
       "text": "He won the Newcastle United Player of the Year award during the 2019–20 season.",
       "source_url": "https://en.wikipedia.org/wiki/Martin_D%C3%BAbravka"
-    },
-    {
-      "text": "Dúbravka became the first goalkeeper in European Championship history to save a penalty and score an own goal in the same match.",
-      "source_url": "https://en.wikipedia.org/wiki/Martin_D%C3%BAbravka"
-    },
-    {
-      "text": "He is a third-generation goalkeeper, with both his father and grandfather playing in the position.",
-      "source_url": "https://en.wikipedia.org/wiki/Martin_D%C3%BAbravka"
     }
   ],
   "events": [
     {
       "date": "2018-01-31",
-      "kind": "debut",
-      "text": "Dúbravka joined Newcastle United on a half-year loan.",
+      "kind": "other",
+      "text": "Dúbravka joined the Premier League side on a half-year loan.",
       "source_url": "https://en.wikipedia.org/wiki/Martin_D%C3%BAbravka"
     }
   ],
@@ -217,7 +209,7 @@
     "https://commons.wikimedia.org/wiki/File:Martin_Dubravka_2018.jpg"
   ],
   "review": {
-    "status": "checked",
+    "status": "approved",
     "flags": [
       "record_claim",
       "no_national_spell"
@@ -238,12 +230,16 @@
       {
         "type": "fact",
         "text": "Dúbravka became the first goalkeeper in European Championship history to save a penalty and score an own goal in the same match.",
-        "quote": "By doing so, he became the first goalkeeper in European Championship history to save a penalty and score an own goal in the same match."
+        "quote": "By doing so, he became the first goalkeeper in European Championship history to save a penalty and score an own goal in the same match.",
+        "rejected": true,
+        "reason": "spot check (task 830): an own-goal 'record'"
       },
       {
         "type": "fact",
         "text": "He is a third-generation goalkeeper, with both his father and grandfather playing in the position.",
-        "quote": "Dúbravka is a third-generation goalkeeper: his father and grandfather also played in the position."
+        "quote": "Dúbravka is a third-generation goalkeeper: his father and grandfather also played in the position.",
+        "rejected": true,
+        "reason": "spot check (task 830): family, private life"
       },
       {
         "type": "event",
@@ -253,8 +249,10 @@
       },
       {
         "type": "event",
-        "text": "Dúbravka joined Newcastle United on a half-year loan.",
-        "quote": "He finally joined the Premier League side on 31 January 2018, the final day of the winter transfer window on a half-year loan"
+        "text": "Dúbravka joined the Premier League side on a half-year loan.",
+        "quote": "He finally joined the Premier League side on 31 January 2018, the final day of the winter transfer window on a half-year loan",
+        "fixed_from": "Dúbravka joined Newcastle United on a half-year loan.",
+        "fix_reason": "spot check (task 830): quote does not name the club; teams list has two clubs then; a loan is not a debut"
       },
       {
         "type": "event",
@@ -275,7 +273,8 @@
         "rejected": true
       }
     ],
-    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check",
+    "approved_by": "Opus spot check, task 830"
   },
   "team": "Tottenham Hotspur",
   "squad_number": 39

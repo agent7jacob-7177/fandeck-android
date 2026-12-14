@@ -1,0 +1,144 @@
+{
+  "id": "Q60661691",
+  "name": "Brayan Vera",
+  "sport": "soccer",
+  "reviewed": true,
+  "description": "Colombian association football player",
+  "birth_date": "1999-01-15",
+  "birth_place": "San Luis",
+  "countries": [
+    "Colombia"
+  ],
+  "positions": [
+    "forward"
+  ],
+  "height_cm": 180,
+  "intro": {
+    "text": "Brayan Emanuel Vera Ramírez is a Colombian professional footballer who plays as a defender for Major League Soccer club CF Montréal.",
+    "source_url": "https://en.wikipedia.org/wiki/Brayan_Vera",
+    "licence": "CC BY-SA 4.0"
+  },
+  "photo": {
+    "url": "https://upload.wikimedia.org/wikipedia/commons/a/a3/Dynamo_vs_Real_Salt_Lake_%28Mar_2025%29_14_%28cropped%29.jpg",
+    "page_url": "https://commons.wikimedia.org/wiki/File:Dynamo_vs_Real_Salt_Lake_(Mar_2025)_14_(cropped).jpg",
+    "credit": "u/reepers_hellcat",
+    "licence": "CC BY 4.0",
+    "licence_url": "https://creativecommons.org/licenses/by/4.0"
+  },
+  "teams": [
+    {
+      "team_id": "Q391353",
+      "team_name": "Real Salt Lake",
+      "kind": "club",
+      "start": "2023",
+      "end": "2025",
+      "loan": false,
+      "stats": {}
+    },
+    {
+      "team_id": "Q167615",
+      "team_name": "CF Montréal",
+      "kind": "club",
+      "start": "2026",
+      "loan": false,
+      "stats": {}
+    },
+    {
+      "team_id": "Q2539776",
+      "team_name": "Leones F.C.",
+      "kind": "club",
+      "loan": false,
+      "stats": {}
+    },
+    {
+      "team_id": "Q13391",
+      "team_name": "US Lecce",
+      "kind": "club",
+      "loan": false,
+      "stats": {}
+    }
+  ],
+  "awards": [],
+  "facts": [],
+  "events": [],
+  "links": {
+    "wikipedia": "https://en.wikipedia.org/wiki/Brayan_Vera"
+  },
+  "sources": [
+    "https://www.wikidata.org/wiki/Q60661691",
+    "https://en.wikipedia.org/wiki/Brayan_Vera",
+    "https://commons.wikimedia.org/wiki/File:Dynamo_vs_Real_Salt_Lake_(Mar_2025)_14_(cropped).jpg"
+  ],
+  "review": {
+    "status": "approved",
+    "flags": [
+      "no_club_stats",
+      "fewer_than_3_facts",
+      "position_differs_from_list",
+      "no_facts",
+      "no_national_spell"
+    ],
+    "evidence": [
+      {
+        "type": "fact",
+        "text": "Brayan Vera is a Colombian professional footballer born on 15 January 1999.",
+        "quote": "Brayan Emanuel Vera Ramírez (born 15 January 1999) is a Colombian professional footballer",
+        "rejected": true,
+        "reason": "check: only repeats the birth date"
+      },
+      {
+        "type": "fact",
+        "text": "Vera won the Serie B title with Lecce during the 2021–22 season.",
+        "quote": "Serie B: 2021–22",
+        "rejected": true
+      },
+      {
+        "type": "fact",
+        "text": "Vera won the Central American and Caribbean Games title in 2018.",
+        "quote": "Central American and Caribbean Games: 2018",
+        "rejected": true
+      },
+      {
+        "type": "fact",
+        "text": "Vera made eight appearances in his first Serie A season after joining Lecce in 2019.",
+        "quote": "He finished his first Serie A season with eight appearances",
+        "rejected": true
+      },
+      {
+        "type": "event",
+        "text": "Brayan Vera left Leones to join Italian side Lecce.",
+        "quote": "On 13 June 2019, he left the club by moving to Italian side Lecce.",
+        "rejected": true
+      },
+      {
+        "type": "event",
+        "text": "Vera joined Serie B club Cosenza on loan.",
+        "quote": "On 5 October 2020, he joined Serie B club Cosenza on loan.",
+        "rejected": true
+      },
+      {
+        "type": "event",
+        "text": "Vera moved on loan to América de Cali until the end of 2022.",
+        "quote": "On 4 March 2022, Vera moved on loan to América de Cali until the end of 2022.",
+        "rejected": true
+      },
+      {
+        "type": "event",
+        "text": "Vera signed with Major League Soccer side Real Salt Lake on a three-year deal.",
+        "quote": "On 13 February 2023, Vera signed with Major League Soccer side Real Salt Lake on a three-year deal.",
+        "rejected": true
+      },
+      {
+        "type": "event",
+        "text": "Vera signed with Major League Soccer club CF Montréal.",
+        "quote": "On 10 December 2025, Vera signed with Major League Soccer club CF Montréal.",
+        "rejected": true
+      }
+    ],
+    "drafted_by": "qwen3.6-35b-a3b on agenta7",
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check",
+    "approved_by": "Opus spot check, task 830"
+  },
+  "team": "CF Montréal",
+  "squad_number": 4
+}

@@ -2,7 +2,7 @@
   "id": "Q13467456",
   "name": "Chuba Akpom",
   "sport": "soccer",
-  "reviewed": false,
+  "reviewed": true,
   "description": "English association football player",
   "birth_date": "1995-10-09",
   "birth_place": "London Borough of Newham",
@@ -231,19 +231,13 @@
     {
       "date": "2013-09-14",
       "kind": "debut",
-      "text": "Akpom made his competitive senior debut for Arsenal in a 3–1 Premier League win over Sunderland.",
+      "text": "Akpom made his competitive debut for Arsenal in a 3–1 Premier League win over Sunderland.",
       "source_url": "https://en.wikipedia.org/wiki/Chuba_Akpom"
     },
     {
       "date": "2015-08-08",
       "kind": "debut",
-      "text": "Akpom made his debut for Hull City, scoring the second goal in a 2–0 win against Huddersfield Town.",
-      "source_url": "https://en.wikipedia.org/wiki/Chuba_Akpom"
-    },
-    {
-      "date": "2019-04-21",
-      "kind": "milestone",
-      "text": "PAOK confirmed their first Super League title in 34 years, with Akpom as an unused substitute.",
+      "text": "Akpom made his debut for the Yorkshire-based club, scoring the second goal in a 2–0 home win over Huddersfield Town.",
       "source_url": "https://en.wikipedia.org/wiki/Chuba_Akpom"
     }
   ],
@@ -257,7 +251,7 @@
     "https://commons.wikimedia.org/wiki/File:ChubaAkpom2024.jpg"
   ],
   "review": {
-    "status": "checked",
+    "status": "approved",
     "flags": [
       "fewer_than_3_facts",
       "record_claim",
@@ -295,18 +289,24 @@
       },
       {
         "type": "event",
-        "text": "Akpom made his competitive senior debut for Arsenal in a 3–1 Premier League win over Sunderland.",
-        "quote": "Akpom made his competitive debut in a 3–1 Premier League win over Sunderland on 14 September 2013."
+        "text": "Akpom made his competitive debut for Arsenal in a 3–1 Premier League win over Sunderland.",
+        "quote": "Akpom made his competitive debut in a 3–1 Premier League win over Sunderland on 14 September 2013.",
+        "fixed_from": "Akpom made his competitive senior debut for Arsenal in a 3–1 Premier League win over Sunderland.",
+        "fix_reason": "spot check (task 830): quote does not say 'senior'"
       },
       {
         "type": "event",
-        "text": "Akpom made his debut for Hull City, scoring the second goal in a 2–0 win against Huddersfield Town.",
-        "quote": "Akpom made his debut for the Yorkshire based club on the opening weekend of the 2015–16 season scoring the second goal in a 2–0 home win to Huddersfield Town on 8 August."
+        "text": "Akpom made his debut for the Yorkshire-based club, scoring the second goal in a 2–0 home win over Huddersfield Town.",
+        "quote": "Akpom made his debut for the Yorkshire based club on the opening weekend of the 2015–16 season scoring the second goal in a 2–0 home win to Huddersfield Town on 8 August.",
+        "fixed_from": "Akpom made his debut for Hull City, scoring the second goal in a 2–0 win against Huddersfield Town.",
+        "fix_reason": "spot check (task 830): quote does not name the club; teams list has three clubs in 2015"
       },
       {
         "type": "event",
         "text": "PAOK confirmed their first Super League title in 34 years, with Akpom as an unused substitute.",
-        "quote": "He was an unused substitute on 21 April 2019 when PAOK beat already relegated Levadiakos to confirm their first Super League title in 34 years."
+        "quote": "He was an unused substitute on 21 April 2019 when PAOK beat already relegated Levadiakos to confirm their first Super League title in 34 years.",
+        "rejected": true,
+        "reason": "spot check (task 830): about the club's title; he was an unused substitute"
       },
       {
         "type": "event",
@@ -321,7 +321,8 @@
         "rejected": true
       }
     ],
-    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check",
+    "approved_by": "Opus spot check, task 830"
   },
   "team": "Ipswich Town",
   "squad_number": 29

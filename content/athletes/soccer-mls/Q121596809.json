@@ -1,0 +1,132 @@
+{
+  "id": "Q121596809",
+  "name": "Dawid Bugaj",
+  "sport": "soccer",
+  "reviewed": false,
+  "description": "Polish association football player",
+  "birth_date": "2004-07-09",
+  "birth_place": "Sosnowiec",
+  "countries": [
+    "Poland"
+  ],
+  "positions": [
+    "defender"
+  ],
+  "height_cm": 185,
+  "intro": {
+    "text": "Dawid Bugaj is a Polish professional footballer who plays as a right-back for Major League Soccer club CF Montréal.",
+    "source_url": "https://en.wikipedia.org/wiki/Dawid_Bugaj",
+    "licence": "CC BY-SA 4.0"
+  },
+  "photo": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/fa/Dawid_Bugaj_CF_Montreal_NYCFC_6.28.25-062.jpg/960px-Dawid_Bugaj_CF_Montreal_NYCFC_6.28.25-062.jpg",
+    "page_url": "https://commons.wikimedia.org/wiki/File:Dawid_Bugaj_CF_Montreal_NYCFC_6.28.25-062.jpg",
+    "credit": "Bryan Berlin",
+    "licence": "CC BY-SA 4.0",
+    "licence_url": "https://creativecommons.org/licenses/by-sa/4.0"
+  },
+  "teams": [
+    {
+      "team_id": "Q167615",
+      "team_name": "CF Montréal",
+      "kind": "club",
+      "start": "2024",
+      "loan": false,
+      "stats": {}
+    }
+  ],
+  "awards": [],
+  "facts": [
+    {
+      "text": "Bugaj holds dual Polish and Norwegian citizenship.",
+      "source_url": "https://en.wikipedia.org/wiki/Dawid_Bugaj"
+    },
+    {
+      "text": "Bugaj joined SPAL on a permanent contract after a trial with Borussia Dortmund in 2020.",
+      "source_url": "https://en.wikipedia.org/wiki/Dawid_Bugaj"
+    }
+  ],
+  "events": [
+    {
+      "date": "2019",
+      "kind": "debut",
+      "text": "Bugaj made his league debut for Molde FK 2 in a match against Eidsvold TF.",
+      "source_url": "https://en.wikipedia.org/wiki/Dawid_Bugaj"
+    },
+    {
+      "date": "2023-07-31",
+      "kind": "other",
+      "text": "Bugaj joined Lechia Gdańsk on loan for the 2023–24 season.",
+      "source_url": "https://en.wikipedia.org/wiki/Dawid_Bugaj"
+    }
+  ],
+  "links": {
+    "wikipedia": "https://en.wikipedia.org/wiki/Dawid_Bugaj"
+  },
+  "sources": [
+    "https://www.wikidata.org/wiki/Q121596809",
+    "https://en.wikipedia.org/wiki/Dawid_Bugaj",
+    "https://commons.wikimedia.org/wiki/File:Dawid_Bugaj_CF_Montreal_NYCFC_6.28.25-062.jpg"
+  ],
+  "review": {
+    "status": "checked",
+    "flags": [
+      "no_club_stats",
+      "fewer_than_3_facts",
+      "no_national_spell"
+    ],
+    "evidence": [
+      {
+        "type": "fact",
+        "text": "Dawid Bugaj was born on 9 July 2004.",
+        "quote": "Dawid Bugaj (born 9 July 2004)",
+        "rejected": true,
+        "reason": "check: only repeats the birth date"
+      },
+      {
+        "type": "fact",
+        "text": "Bugaj holds dual Polish and Norwegian citizenship.",
+        "quote": "He holds dual Polish and Norwegian citizenship."
+      },
+      {
+        "type": "fact",
+        "text": "Bugaj's father, Radosław, played for Zagłębie Sosnowiec in Poland's II liga.",
+        "quote": "most notably with Zagłębie Sosnowiec where he played in the II liga, Poland's second division at the time.",
+        "rejected": true
+      },
+      {
+        "type": "fact",
+        "text": "Bugaj joined SPAL on a permanent contract after a trial with Borussia Dortmund in 2020.",
+        "quote": "In 2020, Bugaj had a trial with Borussia Dortmund, however no offer was made by Borussia and he joined SPAL on a permanent contract."
+      },
+      {
+        "type": "event",
+        "text": "Bugaj made his league debut for Molde FK 2 in a match against Eidsvold TF.",
+        "quote": "In 2019, Bugaj progressed to the Molde FK 2 team, and made his league debut in a match against Eidsvold TF."
+      },
+      {
+        "type": "event",
+        "text": "Bugaj joined SPAL on a permanent contract following a trial with Borussia Dortmund.",
+        "quote": "In 2020, Bugaj had a trial with Borussia Dortmund, however no offer was made by Borussia and he joined SPAL on a permanent contract.",
+        "rejected": true,
+        "reason": "check: same quote as a kept fact"
+      },
+      {
+        "type": "event",
+        "text": "Bugaj joined Lechia Gdańsk on loan for the 2023–24 season.",
+        "quote": "On 31 July 2023, he joined Polish second-tier club Lechia Gdańsk on loan for the 2023–24 season."
+      },
+      {
+        "type": "event",
+        "text": "Bugaj moved to CF Montréal on a two-and-a-half-year deal.",
+        "quote": "On 16 July 2024, Bugaj moved to Major League Soccer club CF Montréal on a two-and-a-half-year deal, with an option for another two years.",
+        "rejected": true,
+        "reason": "check: transfer that repeats a team spell"
+      }
+    ],
+    "drafted_by": "qwen3.6-35b-a3b on agenta7",
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
+  },
+  "team": "CF Montréal",
+  "squad_number": 27
+}

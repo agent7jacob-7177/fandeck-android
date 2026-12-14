@@ -1,0 +1,125 @@
+{
+  "id": "Q140855166",
+  "name": "Paul Erevbenagie",
+  "sport": "soccer",
+  "reviewed": false,
+  "description": "association football player",
+  "birth_date": "2007-08-19",
+  "birth_place": "Bremerhaven",
+  "countries": [
+    "Germany"
+  ],
+  "positions": [
+    "forward"
+  ],
+  "intro": {
+    "text": "Paul Bright Max Erevbenagie is a German professional footballer who plays as a winger or forward for Werder Bremen.",
+    "source_url": "https://en.wikipedia.org/wiki/Paul_Erevbenagie",
+    "licence": "CC BY-SA 4.0"
+  },
+  "teams": [
+    {
+      "team_id": "Q51976",
+      "team_name": "SV Werder Bremen",
+      "kind": "club",
+      "start": "2022-07-01",
+      "loan": false,
+      "stats": {}
+    }
+  ],
+  "awards": [],
+  "facts": [
+    {
+      "text": "He helped the Werder Bremen under-19 team win the 2024–25 DFB-Pokal der Junioren.",
+      "source_url": "https://en.wikipedia.org/wiki/Paul_Erevbenagie"
+    },
+    {
+      "text": "He was promoted to the Werder Bremen senior team in 2026.",
+      "source_url": "https://en.wikipedia.org/wiki/Paul_Erevbenagie"
+    }
+  ],
+  "events": [
+    {
+      "date": "2026-09-25",
+      "kind": "debut",
+      "text": "He debuted for the Germany national under-20 football team in a 1–0 away win over France.",
+      "source_url": "https://en.wikipedia.org/wiki/Paul_Erevbenagie"
+    },
+    {
+      "date": "2026-10-03",
+      "kind": "milestone",
+      "text": "He scored his first goal for the Germany national under-20 football team in a 1–2 away loss to England.",
+      "source_url": "https://en.wikipedia.org/wiki/Paul_Erevbenagie"
+    }
+  ],
+  "links": {
+    "wikipedia": "https://en.wikipedia.org/wiki/Paul_Erevbenagie"
+  },
+  "sources": [
+    "https://www.wikidata.org/wiki/Q140855166",
+    "https://en.wikipedia.org/wiki/Paul_Erevbenagie"
+  ],
+  "review": {
+    "status": "checked",
+    "flags": [
+      "no_photo",
+      "no_club_stats",
+      "fewer_than_3_facts",
+      "no_national_spell",
+      "position_from_list"
+    ],
+    "evidence": [
+      {
+        "type": "fact",
+        "text": "Paul Erevbenagie was born on 19 August 2007 in Bremerhaven, Germany.",
+        "quote": "Erevbenagie was born on 19 August 2007 in Bremerhaven, Germany.",
+        "rejected": true,
+        "reason": "check: only repeats the birth date"
+      },
+      {
+        "type": "fact",
+        "text": "He helped the Werder Bremen under-19 team win the 2024–25 DFB-Pokal der Junioren.",
+        "quote": "helping the club's under-19 team win the 2024–25 DFB-Pokal der Junioren"
+      },
+      {
+        "type": "fact",
+        "text": "He was promoted to the Werder Bremen senior team in 2026.",
+        "quote": "was promoted to their senior team in 2026."
+      },
+      {
+        "type": "fact",
+        "text": "He represented Germany at under-20 level.",
+        "quote": "has represented the country at under-20 level.",
+        "rejected": true
+      },
+      {
+        "type": "event",
+        "text": "He helped the Werder Bremen under-19 team win the 2024–25 DFB-Pokal der Junioren.",
+        "quote": "helping the club's under-19 team win the 2024–25 DFB-Pokal der Junioren",
+        "rejected": true,
+        "reason": "check: repeats another item"
+      },
+      {
+        "type": "event",
+        "text": "He was promoted to the Werder Bremen senior team.",
+        "quote": "was promoted to their senior team in 2026.",
+        "rejected": true,
+        "reason": "check: same quote as a kept fact"
+      },
+      {
+        "type": "event",
+        "text": "He debuted for the Germany national under-20 football team in a 1–0 away win over France.",
+        "quote": "On 25 September 2026, he debuted for the Germany national under-20 football team during a 1–0 away win over France in the Under 20 Elite League."
+      },
+      {
+        "type": "event",
+        "text": "He scored his first goal for the Germany national under-20 football team in a 1–2 away loss to England.",
+        "quote": "On 3 October 2026, he scored his first goal for the Germany national under-20 football team during a 1–2 away loss to England in the Under 20 Elite League."
+      }
+    ],
+    "drafted_by": "qwen3.6-35b-a3b on agent7",
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
+  },
+  "team": "Werder Bremen",
+  "squad_number": 38
+}

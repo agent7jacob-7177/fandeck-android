@@ -1,0 +1,126 @@
+{
+  "id": "Q141315971",
+  "name": "Jerayno Schaken",
+  "sport": "soccer",
+  "reviewed": true,
+  "description": "Dutch footballer (born 2009)",
+  "birth_date": "2009-06-18",
+  "countries": [
+    "Netherlands"
+  ],
+  "positions": [
+    "forward"
+  ],
+  "intro": {
+    "text": "Jerayno Schaken is a Dutch professional footballer who plays as a winger for Eredivisie club Feyenoord.",
+    "source_url": "https://en.wikipedia.org/wiki/Jerayno_Schaken",
+    "licence": "CC BY-SA 4.0"
+  },
+  "teams": [],
+  "awards": [],
+  "facts": [
+    {
+      "text": "Schaken signed a three-year contract with Feyenoord on 1 April 2025.",
+      "source_url": "https://en.wikipedia.org/wiki/Jerayno_Schaken"
+    }
+  ],
+  "events": [
+    {
+      "date": "2025-02",
+      "kind": "debut",
+      "text": "Schaken made his first appearance for a Dutch national youth team, playing for the under-16 team against Portugal.",
+      "source_url": "https://en.wikipedia.org/wiki/Jerayno_Schaken"
+    },
+    {
+      "date": "2026-10-14",
+      "kind": "debut",
+      "text": "Schaken made his UEFA Champions League debut against Como.",
+      "source_url": "https://en.wikipedia.org/wiki/Jerayno_Schaken"
+    },
+    {
+      "date": "2026-11",
+      "kind": "milestone",
+      "text": "Schaken received his first call-up to the under-21 team.",
+      "source_url": "https://en.wikipedia.org/wiki/Jerayno_Schaken"
+    }
+  ],
+  "links": {
+    "wikipedia": "https://en.wikipedia.org/wiki/Jerayno_Schaken"
+  },
+  "sources": [
+    "https://www.wikidata.org/wiki/Q141315971",
+    "https://en.wikipedia.org/wiki/Jerayno_Schaken"
+  ],
+  "review": {
+    "status": "approved",
+    "flags": [
+      "no_photo",
+      "no_teams",
+      "record_claim",
+      "club_not_in_teams",
+      "no_national_spell"
+    ],
+    "evidence": [
+      {
+        "type": "fact",
+        "text": "Jerayno Schaken was born on 18 June 2009.",
+        "quote": "Jerayno Schaken (born 18 June 2009)",
+        "rejected": true,
+        "reason": "check: only repeats the birth date"
+      },
+      {
+        "type": "fact",
+        "text": "Schaken signed a three-year contract with Feyenoord on 1 April 2025.",
+        "quote": "On 1 April 2025, he signed a three-year contract at Feyenoord"
+      },
+      {
+        "type": "fact",
+        "text": "Schaken is the son of former Netherlands international Ruben Schaken.",
+        "quote": "Schaken is the son of former footballer Ruben Schaken, who earned 7 caps for the Netherlands national football team.",
+        "rejected": true,
+        "reason": "spot check (task 830): family, private life"
+      },
+      {
+        "type": "fact",
+        "text": "Schaken became the Eredivisie's youngest-ever player to score on his debut at age 17 years and 79 days.",
+        "quote": "At an age of 17 years and 79 days, he became the league's youngest-ever player to score on his debut",
+        "rejected": true,
+        "reason": "spot check (task 830): 'the league's' record has no date and the quote does not name the league"
+      },
+      {
+        "type": "event",
+        "text": "Schaken made his first appearance for a Dutch national youth team, playing for the under-16 team against Portugal.",
+        "quote": "He has represented Dutch national youth teams for a first time in February 2025, playing for the under-16 team against Portugal."
+      },
+      {
+        "type": "event",
+        "text": "Schaken made his professional debut for Feyenoord in an Eredivisie match against NEC.",
+        "quote": "Schaken made his professional debut for Feyenoord on 5 September 2026.",
+        "rejected": true
+      },
+      {
+        "type": "event",
+        "text": "Schaken made his UEFA Champions League debut against Como.",
+        "quote": "On 14 October 2026, he made his UEFA Champions League debut, replacing Anis Hadj Moussa in injury-time of a 3–2 win against Como."
+      },
+      {
+        "type": "event",
+        "text": "Schaken received his first call-up to the under-21 team.",
+        "quote": "In November 2026, he received his first call-up for the under-21 team.",
+        "fixed_from": "Schaken received his first call-up for the Dutch under-21 national team.",
+        "fix_reason": "spot check (task 830): quote does not say 'Dutch'"
+      },
+      {
+        "type": "event",
+        "text": "Schaken became the youngest-ever Dutchman with a direct goal contribution in the UEFA Champions League.",
+        "quote": "By assisting a goal by Read in the same game, he became the youngest-ever Dutchman with a direct goal contribution in the competition.",
+        "rejected": true
+      }
+    ],
+    "drafted_by": "qwen3.6-35b-a3b on agent007",
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check",
+    "approved_by": "Opus spot check, task 830"
+  },
+  "team": "Feyenoord",
+  "squad_number": 57
+}

@@ -2,7 +2,7 @@
   "id": "Q45034698",
   "name": "Mikkel Damsgaard",
   "sport": "soccer",
-  "reviewed": false,
+  "reviewed": true,
   "description": "Danish association football player",
   "birth_date": "2000-07-03",
   "birth_place": "Jyllinge",
@@ -10,7 +10,6 @@
     "Denmark"
   ],
   "positions": [
-    "wing half",
     "midfielder"
   ],
   "height_cm": 180,
@@ -89,7 +88,7 @@
     "https://commons.wikimedia.org/wiki/File:Mikkel_Damsgaard_29112025_(2)_(cropped).jpg"
   ],
   "review": {
-    "status": "checked",
+    "status": "approved",
     "flags": [
       "no_club_stats",
       "fewer_than_3_facts",
@@ -147,7 +146,8 @@
         "quote": "On 21 June 2021, Damsgaard scored a goal in a 4–1 win over Russia in the UEFA Euro 2020, to become the youngest Danish player to score at the European Championship"
       }
     ],
-    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check",
+    "approved_by": "Opus spot check, task 830"
   },
   "team": "Brentford",
   "squad_number": 24

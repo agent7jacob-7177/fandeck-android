@@ -1,0 +1,137 @@
+{
+  "id": "Q60737114",
+  "name": "Iván Angulo",
+  "sport": "soccer",
+  "reviewed": false,
+  "description": "Colombian footballer",
+  "birth_date": "1999-03-22",
+  "birth_place": "Tumaco",
+  "countries": [
+    "Colombia"
+  ],
+  "positions": [
+    "midfielder"
+  ],
+  "height_cm": 170,
+  "intro": {
+    "text": "Iván Darío Angulo Cortés is a Colombian professional footballer who plays as a winger for Major League Soccer club Orlando City.",
+    "source_url": "https://en.wikipedia.org/wiki/Iv%C3%A1n_Angulo",
+    "licence": "CC BY-SA 4.0"
+  },
+  "photo": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f2/Ivan_Angulo_New_England_v_Orlando_19_September_2026-074_%28cropped%29.jpg/960px-Ivan_Angulo_New_England_v_Orlando_19_September_2026-074_%28cropped%29.jpg",
+    "page_url": "https://commons.wikimedia.org/wiki/File:Ivan_Angulo_New_England_v_Orlando_19_September_2026-074_(cropped).jpg",
+    "credit": "Bryan Berlin",
+    "licence": "CC BY-SA 4.0",
+    "licence_url": "https://creativecommons.org/licenses/by-sa/4.0"
+  },
+  "teams": [
+    {
+      "team_id": "Q15214308",
+      "team_name": "Orlando City SC",
+      "kind": "club",
+      "start": "2022",
+      "loan": false,
+      "stats": {}
+    },
+    {
+      "team_id": "Q332636",
+      "team_name": "Envigado Fútbol Club",
+      "kind": "club",
+      "loan": false,
+      "stats": {}
+    }
+  ],
+  "awards": [],
+  "facts": [
+    {
+      "text": "Angulo joined Orlando City on a permanent deal on 3 January 2024, signing a two-year contract.",
+      "source_url": "https://en.wikipedia.org/wiki/Iv%C3%A1n_Angulo"
+    }
+  ],
+  "events": [
+    {
+      "date": "2019-01-14",
+      "kind": "other",
+      "text": "Angulo was loaned to Palmeiras for one year with an option to buy.",
+      "source_url": "https://en.wikipedia.org/wiki/Iv%C3%A1n_Angulo"
+    }
+  ],
+  "links": {
+    "wikipedia": "https://en.wikipedia.org/wiki/Iv%C3%A1n_Angulo"
+  },
+  "sources": [
+    "https://www.wikidata.org/wiki/Q60737114",
+    "https://en.wikipedia.org/wiki/Iv%C3%A1n_Angulo",
+    "https://commons.wikimedia.org/wiki/File:Ivan_Angulo_New_England_v_Orlando_19_September_2026-074_(cropped).jpg"
+  ],
+  "review": {
+    "status": "checked",
+    "flags": [
+      "no_club_stats",
+      "fewer_than_3_facts",
+      "position_differs_from_list",
+      "no_national_spell"
+    ],
+    "evidence": [
+      {
+        "type": "fact",
+        "text": "Iván Angulo is a Colombian professional footballer who plays as a winger.",
+        "quote": "Iván Darío Angulo Cortés (born 22 March 1999) is a Colombian professional footballer who plays as a winger",
+        "rejected": true,
+        "reason": "check: present-tense club or role claim"
+      },
+      {
+        "type": "fact",
+        "text": "Angulo joined Orlando City on a permanent deal on 3 January 2024, signing a two-year contract.",
+        "quote": "On 3 January 2024, Angulo joined Orlando City on a permanent deal, signing a two-year contract with an option for a further year."
+      },
+      {
+        "type": "fact",
+        "text": "Angulo scored his first international goal in a 1–0 victory over Bolivia on 21 January 2019.",
+        "quote": "On 21 January, Angulo scored his first international goal in a 1–0 victory over Bolivia",
+        "rejected": true,
+        "reason": "check: number(s) 2019 not in the quote"
+      },
+      {
+        "type": "fact",
+        "text": "Angulo tied the club record for the most consecutive league games with a goal scored by scoring in five games in a row in October 2026.",
+        "quote": "extending his league goal scoring streak to five games in a row and tying the club record for the most consecutive league games with a goal scored.",
+        "rejected": true
+      },
+      {
+        "type": "event",
+        "text": "Angulo was loaned to Palmeiras for one year with an option to buy.",
+        "quote": "On 14 January 2019, Angulo was loaned out to Palmeiras for one year with an option to buy at the end of the deal."
+      },
+      {
+        "type": "event",
+        "text": "Angulo made his international debut for Colombia U-20 in a 1–0 loss to Venezuela.",
+        "quote": "Angulo would make his international debut in a 1–0 loss to Venezuela on 17 January in the first match of the group stage of the tournament.",
+        "rejected": true
+      },
+      {
+        "type": "event",
+        "text": "Angulo won the U.S. Open Cup with Orlando City.",
+        "quote": "U.S. Open Cup: 2022",
+        "rejected": true
+      },
+      {
+        "type": "event",
+        "text": "Angulo scored his first competitive goal of the season in a 2–2 draw against CF Montréal.",
+        "quote": "Angulo scored a late equalizer, his first competitive goal of the season, on 20 April in a 2–2 draw against CF Montréal.",
+        "rejected": true
+      },
+      {
+        "type": "event",
+        "text": "Angulo tied the club record for most consecutive league games with a goal scored after scoring in a 3–2 win over Columbus Crew.",
+        "quote": "On 10 October, Angulo scored the final goal of a 3–2 win over the Columbus Crew, extending his league goal scoring streak to five games in a row and tying the club record for the most consecutive league games with a goal scored.",
+        "rejected": true
+      }
+    ],
+    "drafted_by": "qwen3.6-35b-a3b on agent7",
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
+  },
+  "team": "Orlando City SC",
+  "squad_number": 77
+}

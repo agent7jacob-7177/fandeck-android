@@ -1,0 +1,150 @@
+{
+  "id": "Q108199499",
+  "name": "Lorenz Assignon",
+  "sport": "soccer",
+  "reviewed": false,
+  "description": "French footballer (born 2000)",
+  "birth_date": "2000-06-22",
+  "birth_place": "Grasse",
+  "countries": [
+    "France"
+  ],
+  "positions": [
+    "full-back"
+  ],
+  "height_cm": 179,
+  "intro": {
+    "text": "Lorenz Assignon is a French professional footballer who plays as a right-back for German Bundesliga club VfB Stuttgart.",
+    "source_url": "https://en.wikipedia.org/wiki/Lorenz_Assignon",
+    "licence": "CC BY-SA 4.0"
+  },
+  "photo": {
+    "url": "https://upload.wikimedia.org/wikipedia/commons/a/ac/Assignon_asse_srfc_2425.png",
+    "page_url": "https://commons.wikimedia.org/wiki/File:Assignon_asse_srfc_2425.png",
+    "credit": "Paté kroute",
+    "licence": "CC0",
+    "licence_url": "http://creativecommons.org/publicdomain/zero/1.0/deed.en"
+  },
+  "teams": [
+    {
+      "team_id": "Q208399",
+      "team_name": "SC Bastia",
+      "kind": "club",
+      "start": "2021-01-31",
+      "end": "2021-06-30",
+      "loan": true,
+      "stats": {}
+    },
+    {
+      "team_id": "Q19509",
+      "team_name": "Stade Rennais F.C.",
+      "kind": "club",
+      "start": "2021-07-01",
+      "loan": false,
+      "stats": {}
+    }
+  ],
+  "awards": [],
+  "facts": [
+    {
+      "text": "Assignon signed a four-year contract with VfB Stuttgart on 6 June 2025.",
+      "source_url": "https://en.wikipedia.org/wiki/Lorenz_Assignon"
+    },
+    {
+      "text": "Assignon is the son of former footballer Komlan Assignon.",
+      "source_url": "https://en.wikipedia.org/wiki/Lorenz_Assignon"
+    }
+  ],
+  "events": [
+    {
+      "date": "2020-03-03",
+      "kind": "other",
+      "text": "Assignon signed his first professional contract with Rennes.",
+      "source_url": "https://en.wikipedia.org/wiki/Lorenz_Assignon"
+    },
+    {
+      "date": "2021-08-26",
+      "kind": "debut",
+      "text": "Assignon made his professional debut for Rennes in a UEFA Europa Conference League win over Rosenborg.",
+      "source_url": "https://en.wikipedia.org/wiki/Lorenz_Assignon"
+    },
+    {
+      "date": "2022-09-08",
+      "kind": "milestone",
+      "text": "Assignon scored his first professional goal for Rennes in a UEFA Europa League victory over AEK Larnaca.",
+      "source_url": "https://en.wikipedia.org/wiki/Lorenz_Assignon"
+    },
+    {
+      "date": "2024-04-20",
+      "kind": "record",
+      "text": "Assignon became the second Burnley defender to score and assist in a single Premier League game.",
+      "source_url": "https://en.wikipedia.org/wiki/Lorenz_Assignon"
+    }
+  ],
+  "links": {
+    "wikipedia": "https://en.wikipedia.org/wiki/Lorenz_Assignon"
+  },
+  "sources": [
+    "https://www.wikidata.org/wiki/Q108199499",
+    "https://en.wikipedia.org/wiki/Lorenz_Assignon",
+    "https://commons.wikimedia.org/wiki/File:Assignon_asse_srfc_2425.png"
+  ],
+  "review": {
+    "status": "checked",
+    "flags": [
+      "no_club_stats",
+      "fewer_than_3_facts",
+      "club_not_in_teams",
+      "no_national_spell"
+    ],
+    "evidence": [
+      {
+        "type": "fact",
+        "text": "Lorenz Assignon was born on 22 June 2000.",
+        "quote": "Lorenz Assignon (born 22 June 2000)",
+        "rejected": true,
+        "reason": "check: only repeats the birth date"
+      },
+      {
+        "type": "fact",
+        "text": "Assignon helped Bastia win the Championnat National during the 2020–21 season.",
+        "quote": "he helped the club win the Championnat National",
+        "rejected": true
+      },
+      {
+        "type": "fact",
+        "text": "Assignon signed a four-year contract with VfB Stuttgart on 6 June 2025.",
+        "quote": "On 6 June 2025, Assignon signed a four-year contract with VfB Stuttgart in Germany."
+      },
+      {
+        "type": "fact",
+        "text": "Assignon is the son of former footballer Komlan Assignon.",
+        "quote": "Assignon is the son of Togolese former footballer Komlan Assignon."
+      },
+      {
+        "type": "event",
+        "text": "Assignon signed his first professional contract with Rennes.",
+        "quote": "On 3 March 2020, Assignon signed his first professional contract with Rennes."
+      },
+      {
+        "type": "event",
+        "text": "Assignon made his professional debut for Rennes in a UEFA Europa Conference League win over Rosenborg.",
+        "quote": "Assignon made his professional debut for Rennes as a substitute in a 3–1 UEFA Europa Conference League win over Rosenborg on 26 August 2021."
+      },
+      {
+        "type": "event",
+        "text": "Assignon scored his first professional goal for Rennes in a UEFA Europa League victory over AEK Larnaca.",
+        "quote": "On 8 September 2022, he scored his first professional goal for Rennes, a last-minute winner in a 2–1 UEFA Europa League victory over AEK Larnaca."
+      },
+      {
+        "type": "event",
+        "text": "Assignon became the second Burnley defender to score and assist in a single Premier League game.",
+        "quote": "On 20 April 2024 he became just the second Burnley defender to both score and assist in a single Premier League game"
+      }
+    ],
+    "drafted_by": "qwen3.6-35b-a3b on agent07",
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
+  },
+  "team": "VfB Stuttgart",
+  "squad_number": 22
+}

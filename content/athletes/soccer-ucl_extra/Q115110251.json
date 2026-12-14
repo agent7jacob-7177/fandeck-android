@@ -1,0 +1,150 @@
+{
+  "id": "Q115110251",
+  "name": "Aleksandar Stanković",
+  "sport": "soccer",
+  "reviewed": false,
+  "description": "Serbian footballer (born 2005)",
+  "birth_date": "2005-08-03",
+  "birth_place": "Milan",
+  "countries": [
+    "Serbia"
+  ],
+  "positions": [
+    "midfielder"
+  ],
+  "height_cm": 185,
+  "intro": {
+    "text": "Aleksandar Stanković is a professional footballer who plays as a defensive midfielder for Serie A club Inter Milan. Born in Italy, he plays for the Serbia national team. He is a son of former Inter Milan and Serbian international footballer Dejan Stanković.",
+    "source_url": "https://en.wikipedia.org/wiki/Aleksandar_Stankovi%C4%87_(footballer%2C_born_2005)",
+    "licence": "CC BY-SA 4.0"
+  },
+  "teams": [
+    {
+      "team_id": "Q631",
+      "team_name": "Inter Milan",
+      "kind": "club",
+      "start": "2024-07-01",
+      "end": "2025-07-23",
+      "loan": false,
+      "stats": {}
+    },
+    {
+      "team_id": "Q223262",
+      "team_name": "FC Luzern",
+      "kind": "club",
+      "start": "2024-07-03",
+      "end": "2025-06-30",
+      "loan": true,
+      "stats": {}
+    },
+    {
+      "team_id": "Q190916",
+      "team_name": "Club Brugge K.V.",
+      "kind": "club",
+      "start": "2025-07-24",
+      "loan": false,
+      "stats": {}
+    }
+  ],
+  "awards": [],
+  "facts": [
+    {
+      "text": "He is the son of former Inter Milan and Serbian international footballer Dejan Stanković.",
+      "source_url": "https://en.wikipedia.org/wiki/Aleksandar_Stankovi%C4%87_(footballer,_born_2005)"
+    },
+    {
+      "text": "He was named Belgian Young Professional Footballer of the Year for the 2025–26 season.",
+      "source_url": "https://en.wikipedia.org/wiki/Aleksandar_Stankovi%C4%87_(footballer,_born_2005)"
+    }
+  ],
+  "events": [
+    {
+      "date": "2022-10-01",
+      "kind": "debut",
+      "text": "Stanković made his debut in the Inter Milan first team match day squad, being named on the substitute bench.",
+      "source_url": "https://en.wikipedia.org/wiki/Aleksandar_Stankovi%C4%87_(footballer,_born_2005)"
+    },
+    {
+      "date": "2025-10-11",
+      "kind": "debut",
+      "text": "Stanković debuted for the Serbian senior team in a World Cup qualification match against Albania.",
+      "source_url": "https://en.wikipedia.org/wiki/Aleksandar_Stankovi%C4%87_(footballer,_born_2005)"
+    }
+  ],
+  "links": {
+    "wikipedia": "https://en.wikipedia.org/wiki/Aleksandar_Stankovi%C4%87_(footballer,_born_2005)"
+  },
+  "sources": [
+    "https://www.wikidata.org/wiki/Q115110251",
+    "https://en.wikipedia.org/wiki/Aleksandar_Stankovi%C4%87_(footballer,_born_2005)"
+  ],
+  "review": {
+    "status": "checked",
+    "flags": [
+      "no_photo",
+      "no_club_stats",
+      "fewer_than_3_facts",
+      "no_national_spell",
+      "position_from_list"
+    ],
+    "evidence": [
+      {
+        "type": "fact",
+        "text": "Aleksandar Stanković was born on 3 August 2005.",
+        "quote": "born 3 August 2005",
+        "rejected": true,
+        "reason": "check: only repeats the birth date"
+      },
+      {
+        "type": "fact",
+        "text": "He is the son of former Inter Milan and Serbian international footballer Dejan Stanković.",
+        "quote": "He is a son of former Inter Milan and Serbian international footballer Dejan Stanković."
+      },
+      {
+        "type": "fact",
+        "text": "Stanković won the Coppa Italia with Inter Milan in the 2022–23 season.",
+        "quote": "Inter won the 2022–23 Coppa Italia title with a 2–1 victory over Fiorentina.",
+        "rejected": true
+      },
+      {
+        "type": "fact",
+        "text": "He was named Belgian Young Professional Footballer of the Year for the 2025–26 season.",
+        "quote": "Belgian Young Professional Footballer of the Year: 2025–26"
+      },
+      {
+        "type": "event",
+        "text": "Stanković made his debut in the Inter Milan first team match day squad, being named on the substitute bench.",
+        "quote": "On 1 October 2022, Stanković made his debut in the Inter Milan first team match day squad, being named on the substitute bench in Serie A match against Roma at the San Siro."
+      },
+      {
+        "type": "event",
+        "text": "Stanković joined Swiss Super League club Luzern on a season-long loan.",
+        "quote": "On 3 July 2024, Stanković joined Swiss Super League club Luzern on a season-long loan, with an option to buy and a buyback clause in favour of Inter.",
+        "rejected": true,
+        "reason": "check: transfer that repeats a team spell"
+      },
+      {
+        "type": "event",
+        "text": "Stanković scored his first goal for Luzern in a match against Yverdon Sport.",
+        "quote": "The same on 26 October, he scored his first goal in a 3–2 defeat against Yverdon Sport.",
+        "rejected": true
+      },
+      {
+        "type": "event",
+        "text": "Stanković officially joined Belgian Pro League side Club Brugge.",
+        "quote": "On 24 July 2025, Stanković officially joined Belgian Pro League side Club Brugge, signing a contract until 2029.",
+        "rejected": true,
+        "reason": "check: transfer that repeats a team spell"
+      },
+      {
+        "type": "event",
+        "text": "Stanković debuted for the Serbian senior team in a World Cup qualification match against Albania.",
+        "quote": "On 11 October 2025, Stanković debuted for the Serbian senior team in a 0–1 2026 FIFA World Cup qualification home loss against Albania."
+      }
+    ],
+    "drafted_by": "qwen3.6-35b-a3b on agent007",
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
+  },
+  "team": "Inter Milan",
+  "squad_number": 5
+}

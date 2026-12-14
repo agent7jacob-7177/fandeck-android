@@ -1,0 +1,165 @@
+{
+  "id": "Q113416429",
+  "name": "Kyle Hiebert",
+  "sport": "soccer",
+  "reviewed": true,
+  "description": "Canadian soccer player",
+  "birth_date": "1997-07-30",
+  "birth_place": "Winnipeg",
+  "countries": [
+    "Canada"
+  ],
+  "positions": [
+    "defender"
+  ],
+  "height_cm": 183,
+  "intro": {
+    "text": "Kyle Anthony Hiebert is a Canadian professional soccer player who plays for Major League Soccer club St. Louis City SC and the Canada national team.",
+    "source_url": "https://en.wikipedia.org/wiki/Kyle_Hiebert",
+    "licence": "CC BY-SA 4.0"
+  },
+  "photo": {
+    "url": "https://upload.wikimedia.org/wikipedia/commons/3/30/Kyle_Hiebert_2026_%28cropped%29.jpg",
+    "page_url": "https://commons.wikimedia.org/wiki/File:Kyle_Hiebert_2026_(cropped).jpg",
+    "credit": "Robin Glover",
+    "licence": "CC BY 4.0",
+    "licence_url": "https://creativecommons.org/licenses/by/4.0"
+  },
+  "teams": [
+    {
+      "team_id": "Q110937687",
+      "team_name": "St. Louis City SC 2",
+      "kind": "club",
+      "start": "2022-02",
+      "loan": false,
+      "stats": {
+        "appearances": 28,
+        "goals": 4
+      }
+    },
+    {
+      "team_id": "Q66642491",
+      "team_name": "St. Louis City SC",
+      "kind": "club",
+      "start": "2023-01",
+      "loan": false,
+      "stats": {
+        "appearances": 40,
+        "goals": 2
+      }
+    },
+    {
+      "team_id": "Q208635",
+      "team_name": "Canadian men's national soccer team",
+      "kind": "national",
+      "start": "2023-03",
+      "loan": false,
+      "stats": {
+        "appearances": 2,
+        "goals": 0
+      }
+    },
+    {
+      "team_id": "Q7955488",
+      "team_name": "FC Manitoba",
+      "kind": "club",
+      "end": "2015-07",
+      "loan": false,
+      "stats": {}
+    }
+  ],
+  "awards": [],
+  "facts": [
+    {
+      "text": "He became the first player to win the MVC Defender of the Year award for three consecutive years.",
+      "source_url": "https://en.wikipedia.org/wiki/Kyle_Hiebert"
+    }
+  ],
+  "events": [
+    {
+      "date": "2013",
+      "kind": "other",
+      "text": "Hiebert began playing for WSA Winnipeg in the Premier Development League at age 15.",
+      "source_url": "https://en.wikipedia.org/wiki/Kyle_Hiebert"
+    }
+  ],
+  "links": {
+    "wikipedia": "https://en.wikipedia.org/wiki/Kyle_Hiebert"
+  },
+  "sources": [
+    "https://www.wikidata.org/wiki/Q113416429",
+    "https://en.wikipedia.org/wiki/Kyle_Hiebert",
+    "https://commons.wikimedia.org/wiki/File:Kyle_Hiebert_2026_(cropped).jpg"
+  ],
+  "review": {
+    "status": "approved",
+    "flags": [
+      "record_claim",
+      "no_national_spell"
+    ],
+    "evidence": [
+      {
+        "type": "fact",
+        "text": "Kyle Hiebert was born on July 30, 1997, in Winnipeg.",
+        "quote": "Kyle Anthony Hiebert (born July 30, 1997) is a Canadian professional soccer player",
+        "rejected": true
+      },
+      {
+        "type": "fact",
+        "text": "Hiebert earned his bachelor's and master's degrees in accounting and worked as an accountant.",
+        "quote": "After earning his bachelor's and master's degree in accounting, Hiebert worked as an accountant while also playing professionally with St. Louis City 2.",
+        "rejected": true,
+        "reason": "spot check (task 830): studies and accounting job, not about football"
+      },
+      {
+        "type": "fact",
+        "text": "He became the first player to win the MVC Defender of the Year award for three consecutive years.",
+        "quote": "He was also named MVC Defender of the Year for the third-straight year, becoming the first player to do so"
+      },
+      {
+        "type": "fact",
+        "text": "Hiebert holds a U.S. Green Card, classifying him as a domestic player in U.S. leagues.",
+        "quote": "Hiebert holds a U.S. Green Card, making him a domestic player for United States soccer leagues.",
+        "rejected": true,
+        "reason": "spot check (task 830): immigration status, present tense"
+      },
+      {
+        "type": "event",
+        "text": "Hiebert began playing for WSA Winnipeg in the Premier Development League at age 15.",
+        "quote": "He began playing for WSA Winnipeg in the Premier Development League in 2013 at the age of 15.",
+        "fixed_from": "Hiebert began playing for WSA Winnipeg in the Premier Development League at age 15.",
+        "fix_reason": "spot check (task 830): starting to play for a club is not a debut"
+      },
+      {
+        "type": "event",
+        "text": "Hiebert signed a professional contract with St. Louis City 2 in MLS Next Pro.",
+        "quote": "Hiebert signed a professional contract with St. Louis City 2 in MLS Next Pro in February 2022.",
+        "rejected": true,
+        "reason": "check: transfer that repeats a team spell"
+      },
+      {
+        "type": "event",
+        "text": "Hiebert made his MLS debut for St. Louis City SC in their inaugural match against Austin FC.",
+        "quote": "He made his MLS debut in their inaugural match against Austin FC on February 25, 2023.",
+        "rejected": true
+      },
+      {
+        "type": "event",
+        "text": "Hiebert scored his first MLS goal, the winning goal in a 2-1 victory over the Portland Timbers.",
+        "quote": "On March 11 he scored his first MLS goal, scoring the winning goal in a 2-1 victory over the Portland Timbers.",
+        "rejected": true
+      },
+      {
+        "type": "event",
+        "text": "St. Louis City SC won the Western Conference regular season title.",
+        "quote": "Western Conference (regular season): 2023",
+        "rejected": true
+      }
+    ],
+    "drafted_by": "qwen3.6-35b-a3b on agent07",
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check",
+    "approved_by": "Opus spot check, task 830"
+  },
+  "team": "St. Louis City SC",
+  "squad_number": 22
+}

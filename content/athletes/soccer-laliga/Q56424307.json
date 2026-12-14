@@ -2,7 +2,7 @@
   "id": "Q56424307",
   "name": "Karim Adeyemi",
   "sport": "soccer",
-  "reviewed": false,
+  "reviewed": true,
   "description": "Germany footballer (born 2002)",
   "birth_date": "2002-01-18",
   "birth_place": "Munich",
@@ -10,8 +10,8 @@
     "Germany"
   ],
   "positions": [
-    "forward",
-    "winger"
+    "winger",
+    "forward"
   ],
   "height_cm": 176,
   "intro": {
@@ -121,13 +121,13 @@
     {
       "date": "2018-03",
       "kind": "debut",
-      "text": "Adeyemi made his debut for the Unterhaching U19 team in the A-Junioren-Bundesliga.",
+      "text": "Adeyemi made his debut for the U19 team in the A-Junioren-Bundesliga.",
       "source_url": "https://en.wikipedia.org/wiki/Karim_Adeyemi"
     },
     {
       "date": "2018-09-01",
       "kind": "debut",
-      "text": "Adeyemi made his 2. Liga debut for FC Liefering against Austria Lustenau.",
+      "text": "Adeyemi made his 2. Liga debut against Austria Lustenau.",
       "source_url": "https://en.wikipedia.org/wiki/Karim_Adeyemi"
     }
   ],
@@ -141,7 +141,7 @@
     "https://commons.wikimedia.org/wiki/File:FC_RB_Salzburg_gegen_SK_Sturm_Graz_(2022-03-13)_56_(cropped).jpg"
   ],
   "review": {
-    "status": "checked",
+    "status": "approved",
     "flags": [
       "fewer_than_3_facts",
       "record_claim",
@@ -173,13 +173,17 @@
       },
       {
         "type": "event",
-        "text": "Adeyemi made his debut for the Unterhaching U19 team in the A-Junioren-Bundesliga.",
-        "quote": "he made his debut in March 2018 for the U19 team in the A-Junioren-Bundesliga (Under 19 Bundesliga)."
+        "text": "Adeyemi made his debut for the U19 team in the A-Junioren-Bundesliga.",
+        "quote": "he made his debut in March 2018 for the U19 team in the A-Junioren-Bundesliga (Under 19 Bundesliga).",
+        "fixed_from": "Adeyemi made his debut for the Unterhaching U19 team in the A-Junioren-Bundesliga.",
+        "fix_reason": "spot check (task 830): quote does not name Unterhaching"
       },
       {
         "type": "event",
-        "text": "Adeyemi made his 2. Liga debut for FC Liefering against Austria Lustenau.",
-        "quote": "Adeyemi made his 2. Liga debut on 1 September 2018 against Austria Lustenau"
+        "text": "Adeyemi made his 2. Liga debut against Austria Lustenau.",
+        "quote": "Adeyemi made his 2. Liga debut on 1 September 2018 against Austria Lustenau",
+        "fixed_from": "Adeyemi made his 2. Liga debut for FC Liefering against Austria Lustenau.",
+        "fix_reason": "spot check (task 830): quote does not name the club; teams list has Salzburg and Liefering in 2018"
       },
       {
         "type": "event",
@@ -202,7 +206,8 @@
         "reason": "check: transfer that repeats a team spell"
       }
     ],
-    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check",
+    "approved_by": "Opus spot check, task 830"
   },
   "team": "Barcelona",
   "squad_number": 14

@@ -1,0 +1,150 @@
+{
+  "id": "Q106873449",
+  "name": "Samuel Adeniran",
+  "sport": "soccer",
+  "reviewed": false,
+  "description": "American soccer player",
+  "birth_date": "1998-09-30",
+  "birth_place": "Houston",
+  "countries": [
+    "United States"
+  ],
+  "positions": [
+    "forward"
+  ],
+  "height_cm": 196,
+  "intro": {
+    "text": "Samuel Oluwabukunmi Adeniran is an American professional soccer player who plays as a forward for Austrian Football Bundesliga club LASK.",
+    "source_url": "https://en.wikipedia.org/wiki/Samuel_Adeniran",
+    "licence": "CC BY-SA 4.0"
+  },
+  "teams": [
+    {
+      "team_id": "Q632511",
+      "team_name": "Seattle Sounders FC",
+      "kind": "club",
+      "start": "2021",
+      "end": "2022",
+      "loan": false,
+      "stats": {}
+    },
+    {
+      "team_id": "Q66642491",
+      "team_name": "St. Louis City SC",
+      "kind": "club",
+      "start": "2023",
+      "end": "2024",
+      "loan": false,
+      "stats": {}
+    },
+    {
+      "team_id": "Q689874",
+      "team_name": "Philadelphia Union",
+      "kind": "club",
+      "start": "2024",
+      "end": "2024",
+      "loan": false,
+      "stats": {}
+    }
+  ],
+  "awards": [],
+  "facts": [],
+  "events": [
+    {
+      "date": "2021-05-16",
+      "kind": "debut",
+      "text": "Adeniran made his debut for Tacoma Defiance, appearing as a substitute in a 1–0 win over Orange County SC.",
+      "source_url": "https://en.wikipedia.org/wiki/Samuel_Adeniran"
+    },
+    {
+      "date": "2024-07-20",
+      "kind": "debut",
+      "text": "Adeniran made his debut for Philadelphia Union in a 3–0 win over Nashville SC.",
+      "source_url": "https://en.wikipedia.org/wiki/Samuel_Adeniran"
+    }
+  ],
+  "links": {
+    "wikipedia": "https://en.wikipedia.org/wiki/Samuel_Adeniran"
+  },
+  "sources": [
+    "https://www.wikidata.org/wiki/Q106873449",
+    "https://en.wikipedia.org/wiki/Samuel_Adeniran"
+  ],
+  "review": {
+    "status": "checked",
+    "flags": [
+      "no_photo",
+      "no_club_stats",
+      "fewer_than_3_facts",
+      "club_not_in_teams",
+      "no_national_spell"
+    ],
+    "evidence": [
+      {
+        "type": "fact",
+        "text": "Samuel Adeniran was born on September 30, 1998.",
+        "quote": "Samuel Oluwabukunmi Adeniran (born September 30, 1998)",
+        "rejected": true,
+        "reason": "check: only repeats the birth date"
+      },
+      {
+        "type": "fact",
+        "text": "Adeniran scored 7 goals in 13 games during his loan at Guadalajara in 2018.",
+        "quote": "He ultimately scored 7 goals in 13 games",
+        "rejected": true
+      },
+      {
+        "type": "fact",
+        "text": "Adeniran scored the game-winning goal in the 2022 USL Championship title game for San Antonio FC.",
+        "quote": "Adeniran scored the game-winning goal for San Antonio in its 3–1 win over Louisville City FC in the USL Championship title game.",
+        "rejected": true,
+        "reason": "check: number(s) 2022 not in the quote"
+      },
+      {
+        "type": "fact",
+        "text": "Adeniran scored eight goals in 18 games for St. Louis City SC in 2023, tying for the 5th highest goal-scoring rate in MLS.",
+        "quote": "He scored eight goals in 18 games (950 minutes) for 0.76 goals/game, which was tied for 5th highest in MLS.",
+        "rejected": true,
+        "reason": "check: number(s) 2023 not in the quote"
+      },
+      {
+        "type": "fact",
+        "text": "Adeniran achieved a domestic double with LASK in the 2025–26 season.",
+        "quote": "He achieved a domestic double with the club in the 2025–26 season.",
+        "rejected": true
+      },
+      {
+        "type": "event",
+        "text": "Adeniran made his professional debut for Guadalajara in a 3–2 win over Azaqueca.",
+        "quote": "Samuel made his debut on August 26, 2018, in the team's 3–2 win over Azaqueca.",
+        "rejected": true
+      },
+      {
+        "type": "event",
+        "text": "Adeniran scored in his debut for Kickers Emden in a 2–0 win over HSC/BW Tudern.",
+        "quote": "Samuel scored in his debut on September 7, 2019, in a 2–0 win over HSC/BW Tudern.",
+        "rejected": true
+      },
+      {
+        "type": "event",
+        "text": "Adeniran made his debut for Tacoma Defiance, appearing as a substitute in a 1–0 win over Orange County SC.",
+        "quote": "He made his debut for Tacoma on May 16, 2021, appearing as a 75th-minute substitute during a 1–0 win over Orange County SC."
+      },
+      {
+        "type": "event",
+        "text": "Adeniran made his debut for San Antonio FC in a 3–2 win over Monterey Bay FC.",
+        "quote": "He made his debut on June 11, 2022, in a 3–2 win over Monterey Bay FC.",
+        "rejected": true
+      },
+      {
+        "type": "event",
+        "text": "Adeniran made his debut for Philadelphia Union in a 3–0 win over Nashville SC.",
+        "quote": "On July 20, 2024, he made his Union debut in a 3–0 over Nashville SC."
+      }
+    ],
+    "drafted_by": "qwen3.6-35b-a3b on agent007",
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
+  },
+  "team": "LASK",
+  "squad_number": 7
+}

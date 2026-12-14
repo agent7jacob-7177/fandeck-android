@@ -1,0 +1,126 @@
+{
+  "id": "Q100327617",
+  "name": "Lynnt Audoor",
+  "sport": "soccer",
+  "reviewed": false,
+  "description": "Belgian footballer",
+  "birth_date": "2003-10-13",
+  "birth_place": "Merelbeke",
+  "countries": [
+    "Belgium"
+  ],
+  "positions": [
+    "midfielder"
+  ],
+  "height_cm": 182,
+  "intro": {
+    "text": "Lynnt Audoor is a Belgian professional footballer who plays as a midfielder for Belgian Pro League club Club Brugge.",
+    "source_url": "https://en.wikipedia.org/wiki/Lynnt_Audoor",
+    "licence": "CC BY-SA 4.0"
+  },
+  "teams": [
+    {
+      "team_id": "Q190916",
+      "team_name": "Club Brugge K.V.",
+      "kind": "club",
+      "start": "2021-07-21",
+      "end": "2024-06-30",
+      "loan": false,
+      "stats": {}
+    },
+    {
+      "team_id": "Q618620",
+      "team_name": "K.V. Kortrijk",
+      "kind": "club",
+      "start": "2023-07-12",
+      "end": "2024-06-30",
+      "loan": true,
+      "stats": {}
+    },
+    {
+      "team_id": "Q101625593",
+      "team_name": "Club NXT",
+      "kind": "club",
+      "start": "2024-07-01",
+      "end": "2025-06-30",
+      "loan": false,
+      "stats": {}
+    },
+    {
+      "team_id": "Q190916",
+      "team_name": "Club Brugge K.V.",
+      "kind": "club",
+      "start": "2025-07-01",
+      "loan": false,
+      "stats": {}
+    }
+  ],
+  "awards": [],
+  "facts": [
+    {
+      "text": "Audoor began his career at the youth academy of Club Brugge.",
+      "source_url": "https://en.wikipedia.org/wiki/Lynnt_Audoor"
+    }
+  ],
+  "events": [
+    {
+      "date": "2020-09-20",
+      "kind": "debut",
+      "text": "Audoor made his debut for Club NXT against Lierse, coming on as a 78th-minute substitute in a 1–2 loss.",
+      "source_url": "https://en.wikipedia.org/wiki/Lynnt_Audoor"
+    }
+  ],
+  "links": {
+    "wikipedia": "https://en.wikipedia.org/wiki/Lynnt_Audoor"
+  },
+  "sources": [
+    "https://www.wikidata.org/wiki/Q100327617",
+    "https://en.wikipedia.org/wiki/Lynnt_Audoor"
+  ],
+  "review": {
+    "status": "checked",
+    "flags": [
+      "no_photo",
+      "no_club_stats",
+      "fewer_than_3_facts",
+      "no_national_spell",
+      "position_from_list"
+    ],
+    "evidence": [
+      {
+        "type": "fact",
+        "text": "Lynnt Audoor was born on 13 October 2003.",
+        "quote": "Lynnt Audoor (born 13 October 2003)",
+        "rejected": true,
+        "reason": "check: only repeats the birth date"
+      },
+      {
+        "type": "fact",
+        "text": "Audoor began his career at the youth academy of Club Brugge.",
+        "quote": "Audoor began his career at the youth academy of Club Brugge."
+      },
+      {
+        "type": "fact",
+        "text": "Audoor won the Belgian Cup with Club Brugge in the 2024–25 season.",
+        "quote": "Belgian Cup: 2024–25",
+        "rejected": true
+      },
+      {
+        "type": "event",
+        "text": "Audoor made his debut for Club NXT against Lierse, coming on as a 78th-minute substitute in a 1–2 loss.",
+        "quote": "On 20 September 2020, Audoor made his debut for Brugge's reserve side, Club NXT in the Belgian First Division B against Lierse. He came on as a 78th-minute substitute as NXT lost 1–2."
+      },
+      {
+        "type": "event",
+        "text": "Audoor joined Kortrijk on a season-long loan.",
+        "quote": "On 12 July 2023, Audoor joined Kortrijk on a season-long loan.",
+        "rejected": true,
+        "reason": "check: transfer that repeats a team spell"
+      }
+    ],
+    "drafted_by": "qwen3.6-35b-a3b on agent007",
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
+  },
+  "team": "Club Brugge",
+  "squad_number": 62
+}

@@ -1,0 +1,127 @@
+{
+  "id": "Q115937785",
+  "name": "Kaiki",
+  "sport": "soccer",
+  "reviewed": false,
+  "description": "Brazilian footballer",
+  "birth_date": "2003-03-08",
+  "birth_place": "Betim",
+  "countries": [
+    "Brazil"
+  ],
+  "positions": [
+    "defender"
+  ],
+  "height_cm": 172,
+  "intro": {
+    "text": "Kaiki Bruno da Silva, known simply as Kaiki, is a Brazilian professional footballer who plays as a left-back for Serie A club Como, on loan from Campeonato Brasileiro Série A club Cruzeiro, and the Brazil national team.",
+    "source_url": "https://en.wikipedia.org/wiki/Kaiki_Bruno",
+    "licence": "CC BY-SA 4.0"
+  },
+  "photo": {
+    "url": "https://upload.wikimedia.org/wikipedia/commons/2/29/Kaiki-3.png",
+    "page_url": "https://commons.wikimedia.org/wiki/File:Kaiki-3.png",
+    "credit": "Yara Fonseca",
+    "licence": "CC0",
+    "licence_url": "http://creativecommons.org/publicdomain/zero/1.0/deed.en"
+  },
+  "teams": [
+    {
+      "team_id": "Q188277",
+      "team_name": "Cruzeiro E.C.",
+      "kind": "club",
+      "start": "2021",
+      "loan": false,
+      "stats": {}
+    },
+    {
+      "team_id": "Q83459",
+      "team_name": "Brazil men's national football team",
+      "kind": "national",
+      "start": "2026",
+      "loan": false,
+      "stats": {}
+    }
+  ],
+  "awards": [],
+  "facts": [
+    {
+      "text": "Kaiki joined Italian side Como on loan in July 2026 with an obligation to buy.",
+      "source_url": "https://en.wikipedia.org/wiki/Kaiki_Bruno"
+    },
+    {
+      "text": "Kaiki represented Brazil at under-20 level.",
+      "source_url": "https://en.wikipedia.org/wiki/Kaiki_Bruno"
+    }
+  ],
+  "events": [
+    {
+      "date": "2026-03-31",
+      "kind": "debut",
+      "text": "Kaiki made his debut for the senior Brazil national team in a friendly against Croatia.",
+      "source_url": "https://en.wikipedia.org/wiki/Kaiki_Bruno"
+    }
+  ],
+  "links": {
+    "wikipedia": "https://en.wikipedia.org/wiki/Kaiki_Bruno",
+    "instagram": "kaikibruno"
+  },
+  "sources": [
+    "https://www.wikidata.org/wiki/Q115937785",
+    "https://en.wikipedia.org/wiki/Kaiki_Bruno",
+    "https://commons.wikimedia.org/wiki/File:Kaiki-3.png"
+  ],
+  "review": {
+    "status": "checked",
+    "flags": [
+      "no_club_stats",
+      "fewer_than_3_facts",
+      "club_not_in_teams",
+      "no_national_spell",
+      "name_differs",
+      "position_from_list"
+    ],
+    "evidence": [
+      {
+        "type": "fact",
+        "text": "Kaiki Bruno da Silva was born on 8 March 2003.",
+        "quote": "Kaiki Bruno da Silva (born 8 March 2003)",
+        "rejected": true,
+        "reason": "check: only repeats the birth date"
+      },
+      {
+        "type": "fact",
+        "text": "Kaiki plays as a left-back.",
+        "quote": "plays as a left-back",
+        "rejected": true,
+        "reason": "check: present-tense club or role claim"
+      },
+      {
+        "type": "fact",
+        "text": "Kaiki joined Italian side Como on loan in July 2026 with an obligation to buy.",
+        "quote": "Kaiki joined Italian side Como on loan in July 2026, including an obligation to buy at the end of the loan spell."
+      },
+      {
+        "type": "fact",
+        "text": "Kaiki represented Brazil at under-20 level.",
+        "quote": "Kaiki has represented Brazil at under-20 level."
+      },
+      {
+        "type": "event",
+        "text": "Kaiki made his debut for the senior Brazil national team in a friendly against Croatia.",
+        "quote": "On 31 March 2026, he made his debut for the senior national team in a friendly against Croatia"
+      },
+      {
+        "type": "event",
+        "text": "Kaiki joined Como on loan with an obligation to buy.",
+        "quote": "Kaiki joined Italian side Como on loan in July 2026, including an obligation to buy at the end of the loan spell.",
+        "rejected": true,
+        "reason": "check: same quote as a kept fact"
+      }
+    ],
+    "drafted_by": "qwen3.6-35b-a3b on agent007",
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
+  },
+  "team": "Como",
+  "squad_number": 16
+}

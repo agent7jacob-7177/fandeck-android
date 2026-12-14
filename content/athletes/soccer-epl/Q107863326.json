@@ -2,7 +2,7 @@
   "id": "Q107863326",
   "name": "Hákon Valdimarsson",
   "sport": "soccer",
-  "reviewed": false,
+  "reviewed": true,
   "description": "Icelandic association football player (born 2001)",
   "birth_date": "2001-10-13",
   "birth_place": "Iceland",
@@ -36,10 +36,6 @@
   ],
   "awards": [],
   "facts": [
-    {
-      "text": "He played handball as an outfield player for Knattspyrnufélag Reykjavíkur during his childhood.",
-      "source_url": "https://en.wikipedia.org/wiki/H%C3%A1kon_Valdimarsson"
-    },
     {
       "text": "Valdimarsson joined Grótta in 2015, where he transitioned from playing as an outfield player to becoming a goalkeeper.",
       "source_url": "https://en.wikipedia.org/wiki/H%C3%A1kon_Valdimarsson"
@@ -84,7 +80,7 @@
     "https://commons.wikimedia.org/wiki/File:H%C3%A1kon_Rafn_Valdimarsson_(Elfsborg_vs_AIK,_23_October_2023).jpg"
   ],
   "review": {
-    "status": "checked",
+    "status": "approved",
     "flags": [
       "no_club_stats",
       "no_national_spell"
@@ -100,7 +96,9 @@
       {
         "type": "fact",
         "text": "He played handball as an outfield player for Knattspyrnufélag Reykjavíkur during his childhood.",
-        "quote": "As a child, Hákon Valdimarsson played handball in Reykjavík for Knattspyrnufélag Reykjavíkur. He played as an outfield player."
+        "quote": "As a child, Hákon Valdimarsson played handball in Reykjavík for Knattspyrnufélag Reykjavíkur. He played as an outfield player.",
+        "rejected": true,
+        "reason": "spot check (task 830): childhood handball, not football"
       },
       {
         "type": "fact",
@@ -146,7 +144,8 @@
         "quote": "He made his Premier League debut against Brighton & Hove Albion as a first-half substitute on 28 December 2024"
       }
     ],
-    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check",
+    "approved_by": "Opus spot check, task 830"
   },
   "team": "Brentford",
   "squad_number": 12

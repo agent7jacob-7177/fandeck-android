@@ -1,0 +1,146 @@
+{
+  "id": "Q133445032",
+  "name": "Stanislav Lapkes",
+  "sport": "soccer",
+  "reviewed": true,
+  "description": "Belarusian footballer",
+  "birth_date": "2006-03-03",
+  "birth_place": "Minsk",
+  "countries": [
+    "Belarus"
+  ],
+  "positions": [
+    "goalkeeper"
+  ],
+  "intro": {
+    "text": "Stanislav Lapkes is a Belarusian footballer who plays as a goalkeeper for Major League Soccer club Columbus Crew.",
+    "source_url": "https://en.wikipedia.org/wiki/Stanislav_Lapkes",
+    "licence": "CC BY-SA 4.0"
+  },
+  "teams": [
+    {
+      "team_id": "Q109973913",
+      "team_name": "Columbus Crew 2",
+      "kind": "club",
+      "start": "2022",
+      "loan": false,
+      "stats": {}
+    },
+    {
+      "team_id": "Q457163",
+      "team_name": "Columbus Crew",
+      "kind": "club",
+      "start": "2024",
+      "end": "2025",
+      "loan": false,
+      "stats": {}
+    },
+    {
+      "team_id": "Q123481727",
+      "team_name": "Sarasota Paradise",
+      "kind": "club",
+      "start": "2026-03",
+      "loan": true,
+      "stats": {}
+    }
+  ],
+  "awards": [],
+  "facts": [
+    {
+      "text": "Lapkes began playing in the academy of Dinamo Minsk at the age of six.",
+      "source_url": "https://en.wikipedia.org/wiki/Stanislav_Lapkes"
+    },
+    {
+      "text": "Lapkes became the youngest goalkeeper to start in the MLS Next Pro Cup at 17 years, seven months and 19 days old.",
+      "source_url": "https://en.wikipedia.org/wiki/Stanislav_Lapkes"
+    }
+  ],
+  "events": [
+    {
+      "date": "2022",
+      "kind": "other",
+      "text": "Lapkes was part of the academy team that reached the final of the 2022 MLS Next U17 Cup.",
+      "source_url": "https://en.wikipedia.org/wiki/Stanislav_Lapkes"
+    }
+  ],
+  "links": {
+    "wikipedia": "https://en.wikipedia.org/wiki/Stanislav_Lapkes"
+  },
+  "sources": [
+    "https://www.wikidata.org/wiki/Q133445032",
+    "https://en.wikipedia.org/wiki/Stanislav_Lapkes"
+  ],
+  "review": {
+    "status": "approved",
+    "flags": [
+      "no_photo",
+      "no_club_stats",
+      "fewer_than_3_facts",
+      "record_claim",
+      "no_national_spell"
+    ],
+    "evidence": [
+      {
+        "type": "fact",
+        "text": "Stanislav Lapkes is a Belarusian footballer born on 3 March 2006.",
+        "quote": "Stanislav Lapkes (Belarusian: Станіслаў Лапкес; born 3 March 2006) is a Belarusian footballer",
+        "rejected": true,
+        "reason": "check: only repeats the birth date"
+      },
+      {
+        "type": "fact",
+        "text": "Lapkes began playing in the academy of Dinamo Minsk at the age of six.",
+        "quote": "He began playing in the academy of Dinamo Minsk at the age of six"
+      },
+      {
+        "type": "fact",
+        "text": "Lapkes became the youngest goalkeeper to start in the MLS Next Pro Cup at 17 years, seven months and 19 days old.",
+        "quote": "On 22 October 2023, he became the youngest goalkeeper to start in the MLS Next Pro Cup. at 17 years, seven months and 19 days old."
+      },
+      {
+        "type": "fact",
+        "text": "Lapkes signed a Homegrown Player deal with Columbus Crew that kept him at the club through the 2027 season.",
+        "quote": "The Homegrown Player deal would see the player remain at the club through the 2027 season",
+        "rejected": true
+      },
+      {
+        "type": "event",
+        "text": "Lapkes's family moved to the United States, settling in Ohio.",
+        "quote": "He remained with the club until his family moved to the United States in 2019, settling in Ohio.",
+        "rejected": true,
+        "reason": "spot check (task 830): family move, not about football"
+      },
+      {
+        "type": "event",
+        "text": "Lapkes was part of the academy team that reached the final of the 2022 MLS Next U17 Cup.",
+        "quote": "He was part of the academy team that reached the final of the 2022 MLS Next U17 Cup",
+        "fixed_from": "Lapkes was part of the Columbus Crew Academy team that reached the final of the 2022 MLS Next U17 Cup.",
+        "fix_reason": "spot check (task 830): quote says \"the academy team\", not Columbus Crew"
+      },
+      {
+        "type": "event",
+        "text": "Lapkes made his debut for Columbus Crew 2 in a victory over New England Revolution II.",
+        "quote": "He made his debut the following year on 16 April 2023 in a victory over New England Revolution II.",
+        "rejected": true
+      },
+      {
+        "type": "event",
+        "text": "Lapkes signed his first professional contract with Columbus Crew.",
+        "quote": "He signed his first professional contract with the club on 7 September 2023.",
+        "rejected": true
+      },
+      {
+        "type": "event",
+        "text": "Lapkes was loaned to USL League One side Sarasota Paradise.",
+        "quote": "On 5 March 2026, Lapkes was loaned to USL League One side Sarasota Paradise.",
+        "rejected": true,
+        "reason": "check: transfer that repeats a team spell"
+      }
+    ],
+    "drafted_by": "qwen3.6-35b-a3b on agenta7",
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check",
+    "approved_by": "Opus spot check, task 830"
+  },
+  "team": "Columbus Crew",
+  "squad_number": 41
+}

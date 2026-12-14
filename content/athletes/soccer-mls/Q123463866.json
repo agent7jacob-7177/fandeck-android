@@ -1,0 +1,133 @@
+{
+  "id": "Q123463866",
+  "name": "Richard Chukwu",
+  "sport": "soccer",
+  "reviewed": false,
+  "description": "Canadian soccer player",
+  "birth_date": "2008-02-25",
+  "birth_place": "Bradford",
+  "countries": [
+    "Canada"
+  ],
+  "positions": [
+    "defender"
+  ],
+  "intro": {
+    "text": "Mba Richard Mmah Chukwu is a Canadian soccer player who plays for Toronto FC in Major League Soccer and the Canada national team.",
+    "source_url": "https://en.wikipedia.org/wiki/Richard_Chukwu",
+    "licence": "CC BY-SA 4.0"
+  },
+  "teams": [
+    {
+      "team_id": "Q327238",
+      "team_name": "Toronto FC",
+      "kind": "club",
+      "start": "2026",
+      "loan": false,
+      "stats": {}
+    }
+  ],
+  "awards": [],
+  "facts": [
+    {
+      "text": "Chukwu made his professional debut for Toronto FC II on June 30, 2024.",
+      "source_url": "https://en.wikipedia.org/wiki/Richard_Chukwu"
+    },
+    {
+      "text": "He signed a Homegrown Player contract with Toronto FC in July 2026.",
+      "source_url": "https://en.wikipedia.org/wiki/Richard_Chukwu"
+    },
+    {
+      "text": "Chukwu made his debut for the Canada national team on September 26, 2026.",
+      "source_url": "https://en.wikipedia.org/wiki/Richard_Chukwu"
+    }
+  ],
+  "events": [
+    {
+      "date": "2020-01",
+      "kind": "other",
+      "text": "Chukwu joined the Toronto FC Academy.",
+      "source_url": "https://en.wikipedia.org/wiki/Richard_Chukwu"
+    },
+    {
+      "date": "2024-06-30",
+      "kind": "debut",
+      "text": "Chukwu made his professional debut for Toronto FC II against Philadelphia Union 2.",
+      "source_url": "https://en.wikipedia.org/wiki/Richard_Chukwu"
+    }
+  ],
+  "links": {
+    "wikipedia": "https://en.wikipedia.org/wiki/Richard_Chukwu"
+  },
+  "sources": [
+    "https://www.wikidata.org/wiki/Q123463866",
+    "https://en.wikipedia.org/wiki/Richard_Chukwu"
+  ],
+  "review": {
+    "status": "checked",
+    "flags": [
+      "no_photo",
+      "no_club_stats",
+      "no_national_spell"
+    ],
+    "evidence": [
+      {
+        "type": "fact",
+        "text": "Richard Chukwu was born on February 25, 2008.",
+        "quote": "Mba Richard Mmah Chukwu (born February 25, 2008)",
+        "rejected": true,
+        "reason": "check: only repeats the birth date"
+      },
+      {
+        "type": "fact",
+        "text": "Chukwu made his professional debut for Toronto FC II on June 30, 2024.",
+        "quote": "On June 30, 2024, Chukwu made his professional debut, as an academy call-up, with Toronto FC II in MLS Next Pro"
+      },
+      {
+        "type": "fact",
+        "text": "He signed a Homegrown Player contract with Toronto FC in July 2026.",
+        "quote": "In July 2026, he signed a Homegrown Player contract with Toronto FC"
+      },
+      {
+        "type": "fact",
+        "text": "Chukwu made his debut for the Canada national team on September 26, 2026.",
+        "quote": "He debuted with Canada in a friendly 1–0 win over Chile on September 26, 2026."
+      },
+      {
+        "type": "event",
+        "text": "Chukwu joined the Toronto FC Academy.",
+        "quote": "In January 2020, he joined the Toronto FC Academy."
+      },
+      {
+        "type": "event",
+        "text": "Chukwu made his professional debut for Toronto FC II against Philadelphia Union 2.",
+        "quote": "On June 30, 2024, Chukwu made his professional debut, as an academy call-up, with Toronto FC II in MLS Next Pro, in a match against Philadelphia Union 2."
+      },
+      {
+        "type": "event",
+        "text": "Chukwu signed a short-term loan with the Toronto FC first team.",
+        "quote": "On April 11, 2026, he signed a short-term loan with the Toronto FC first team in Major League Soccer.",
+        "rejected": true,
+        "reason": "check: transfer that repeats a team spell"
+      },
+      {
+        "type": "event",
+        "text": "Chukwu signed a Homegrown Player contract with Toronto FC.",
+        "quote": "In July 2026, he signed a Homegrown Player contract with Toronto FC, through the 2029–30 MLS season, with a club option for 2030–31.",
+        "rejected": true,
+        "reason": "check: transfer that repeats a team spell"
+      },
+      {
+        "type": "event",
+        "text": "Chukwu debuted for the Canada national team in a friendly against Chile.",
+        "quote": "He debuted with Canada in a friendly 1–0 win over Chile on September 26, 2026.",
+        "rejected": true,
+        "reason": "check: same quote as a kept fact"
+      }
+    ],
+    "drafted_by": "qwen3.6-35b-a3b on agent07",
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
+  },
+  "team": "Toronto FC",
+  "squad_number": 96
+}

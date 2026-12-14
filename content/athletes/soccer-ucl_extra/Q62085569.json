@@ -1,0 +1,114 @@
+{
+  "id": "Q62085569",
+  "name": "Daiki Matsuoka",
+  "sport": "soccer",
+  "reviewed": false,
+  "description": "Japanese association football player",
+  "birth_date": "2001-06-01",
+  "birth_place": "Kumamoto",
+  "countries": [
+    "Japan"
+  ],
+  "positions": [
+    "midfielder"
+  ],
+  "height_cm": 170,
+  "intro": {
+    "text": "Daiki Matsuoka  is a Japanese footballer currently playing as a defensive midfielder for ŠK Slovan Bratislava in the Niké liga.",
+    "source_url": "https://en.wikipedia.org/wiki/Daiki_Matsuoka",
+    "licence": "CC BY-SA 4.0"
+  },
+  "photo": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0e/Daiki_Matsuoka_2019_%28cropped%29.jpg/960px-Daiki_Matsuoka_2019_%28cropped%29.jpg",
+    "page_url": "https://commons.wikimedia.org/wiki/File:Daiki_Matsuoka_2019_(cropped).jpg",
+    "credit": "Pedro Semitiel",
+    "licence": "CC BY 2.0",
+    "licence_url": "https://creativecommons.org/licenses/by/2.0"
+  },
+  "teams": [
+    {
+      "team_id": "Q1051238",
+      "team_name": "Sagan Tosu",
+      "kind": "club",
+      "loan": false,
+      "stats": {}
+    }
+  ],
+  "awards": [],
+  "facts": [
+    {
+      "text": "Daiki Matsuoka was announced at Shimizu S-Pulse on 2 August 2021.",
+      "source_url": "https://en.wikipedia.org/wiki/Daiki_Matsuoka"
+    }
+  ],
+  "events": [
+    {
+      "date": "2022",
+      "kind": "other",
+      "text": "Matsuoka was part of the Japan squad for the 2022 Asian Games.",
+      "source_url": "https://en.wikipedia.org/wiki/Daiki_Matsuoka"
+    }
+  ],
+  "links": {
+    "wikipedia": "https://en.wikipedia.org/wiki/Daiki_Matsuoka",
+    "x": "D_Matsuoka_41",
+    "instagram": "daiki.matsuoka_41"
+  },
+  "sources": [
+    "https://www.wikidata.org/wiki/Q62085569",
+    "https://en.wikipedia.org/wiki/Daiki_Matsuoka",
+    "https://commons.wikimedia.org/wiki/File:Daiki_Matsuoka_2019_(cropped).jpg"
+  ],
+  "review": {
+    "status": "checked",
+    "flags": [
+      "no_club_stats",
+      "fewer_than_3_facts",
+      "club_not_in_teams",
+      "no_national_spell"
+    ],
+    "evidence": [
+      {
+        "type": "fact",
+        "text": "Daiki Matsuoka was born on 1 June 2001.",
+        "quote": "born 1 June 2001",
+        "rejected": true,
+        "reason": "check: only repeats the birth date"
+      },
+      {
+        "type": "fact",
+        "text": "Daiki Matsuoka plays as a defensive midfielder.",
+        "quote": "playing as a defensive midfielder",
+        "rejected": true,
+        "reason": "check: present-tense club or role claim"
+      },
+      {
+        "type": "fact",
+        "text": "Daiki Matsuoka is a Japanese footballer.",
+        "quote": "is a Japanese footballer",
+        "rejected": true
+      },
+      {
+        "type": "fact",
+        "text": "Daiki Matsuoka was announced at Shimizu S-Pulse on 2 August 2021.",
+        "quote": "On 2 August 2021, Matsuoka was announced at Shimizu S-Pulse."
+      },
+      {
+        "type": "event",
+        "text": "Matsuoka was announced at Shimizu S-Pulse.",
+        "quote": "On 2 August 2021, Matsuoka was announced at Shimizu S-Pulse.",
+        "rejected": true,
+        "reason": "check: same quote as a kept fact"
+      },
+      {
+        "type": "event",
+        "text": "Matsuoka was part of the Japan squad for the 2022 Asian Games.",
+        "quote": "Matsuoka was part of the Japan squad for the 2022 Asian Games."
+      }
+    ],
+    "drafted_by": "qwen3.6-35b-a3b on agent007",
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
+  },
+  "team": "Slovan Bratislava",
+  "squad_number": 88
+}

@@ -1,0 +1,157 @@
+{
+  "id": "Q110537408",
+  "name": "Ben Bender",
+  "sport": "soccer",
+  "reviewed": true,
+  "description": "American soccer player",
+  "birth_date": "2001-10-03",
+  "birth_place": "Baltimore",
+  "countries": [
+    "United States"
+  ],
+  "positions": [
+    "midfielder"
+  ],
+  "height_cm": 182,
+  "intro": {
+    "text": "Benjamin Bender is an American professional soccer player who plays as a midfielder for the Philadelphia Union of Major League Soccer. He was the first overall selection in the 2022 MLS SuperDraft.",
+    "source_url": "https://en.wikipedia.org/wiki/Ben_Bender",
+    "licence": "CC BY-SA 4.0"
+  },
+  "photo": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f5/Ben_Bender_Philadelphia_Union_New_York_City_FC_Nov_23_2025-023_%28cropped%29.jpg/960px-Ben_Bender_Philadelphia_Union_New_York_City_FC_Nov_23_2025-023_%28cropped%29.jpg",
+    "page_url": "https://commons.wikimedia.org/wiki/File:Ben_Bender_Philadelphia_Union_New_York_City_FC_Nov_23_2025-023_(cropped).jpg",
+    "credit": "Bryan Berlin",
+    "licence": "CC BY-SA 4.0",
+    "licence_url": "https://creativecommons.org/licenses/by-sa/4.0"
+  },
+  "teams": [
+    {
+      "team_id": "Q78944434",
+      "team_name": "Charlotte FC",
+      "kind": "club",
+      "start": "2022",
+      "end": "2025",
+      "loan": false,
+      "stats": {}
+    },
+    {
+      "team_id": "Q689874",
+      "team_name": "Philadelphia Union",
+      "kind": "club",
+      "start": "2025",
+      "loan": false,
+      "stats": {}
+    }
+  ],
+  "awards": [],
+  "facts": [
+    {
+      "text": "Bender was the first overall selection in the 2022 MLS SuperDraft by Charlotte FC.",
+      "source_url": "https://en.wikipedia.org/wiki/Ben_Bender"
+    }
+  ],
+  "events": [
+    {
+      "date": "2021-02-19",
+      "kind": "debut",
+      "text": "Ben Bender made his Maryland debut in a 2–3 loss to Penn State.",
+      "source_url": "https://en.wikipedia.org/wiki/Ben_Bender"
+    },
+    {
+      "date": "2021-03-27",
+      "kind": "milestone",
+      "text": "Ben Bender scored his first collegiate goal against Northwestern University.",
+      "source_url": "https://en.wikipedia.org/wiki/Ben_Bender"
+    },
+    {
+      "date": "2024-09-06",
+      "kind": "other",
+      "text": "Ben Bender was loaned to the Tampa Bay Rowdies until the end of the season.",
+      "source_url": "https://en.wikipedia.org/wiki/Ben_Bender"
+    },
+    {
+      "date": "2025-04-25",
+      "kind": "other",
+      "text": "Ben Bender was waived by Charlotte FC.",
+      "source_url": "https://en.wikipedia.org/wiki/Ben_Bender"
+    }
+  ],
+  "links": {
+    "wikipedia": "https://en.wikipedia.org/wiki/Ben_Bender"
+  },
+  "sources": [
+    "https://www.wikidata.org/wiki/Q110537408",
+    "https://en.wikipedia.org/wiki/Ben_Bender",
+    "https://commons.wikimedia.org/wiki/File:Ben_Bender_Philadelphia_Union_New_York_City_FC_Nov_23_2025-023_(cropped).jpg"
+  ],
+  "review": {
+    "status": "approved",
+    "flags": [
+      "no_club_stats",
+      "fewer_than_3_facts",
+      "no_national_spell"
+    ],
+    "evidence": [
+      {
+        "type": "fact",
+        "text": "Ben Bender was born on March 7, 2001.",
+        "quote": "Benjamin Bender (born March 7, 2001)",
+        "rejected": true,
+        "reason": "check: only repeats the birth date"
+      },
+      {
+        "type": "fact",
+        "text": "Bender was the first overall selection in the 2022 MLS SuperDraft by Charlotte FC.",
+        "quote": "Bender was selected first overall in the 2022 MLS SuperDraft by Charlotte FC."
+      },
+      {
+        "type": "fact",
+        "text": "Bender made his collegiate debut for the University of Maryland on February 19, 2021.",
+        "quote": "Bender did not make his Maryland debut until February 19, 2021",
+        "rejected": true,
+        "reason": "spot check (task 830): repeats event E0 (Maryland debut on the same date)"
+      },
+      {
+        "type": "fact",
+        "text": "Bender won the Supporters' Shield with the Philadelphia Union in 2025.",
+        "quote": "Supporters' Shield: 2025",
+        "rejected": true
+      },
+      {
+        "type": "event",
+        "text": "Ben Bender made his Maryland debut in a 2–3 loss to Penn State.",
+        "quote": "Bender did not make his Maryland debut until February 19, 2021, starting in a 2–3 loss to Penn State.",
+        "fixed_from": "Ben Bender made his debut for the University of Maryland Terrapins in a match against Penn State.",
+        "fix_reason": "spot check (task 830): quote says \"Maryland\", not University of Maryland Terrapins"
+      },
+      {
+        "type": "event",
+        "text": "Ben Bender scored his first collegiate goal against Northwestern University.",
+        "quote": "On March 27, 2021, Bender scored his first collegiate goal against Northwestern University."
+      },
+      {
+        "type": "event",
+        "text": "Ben Bender was selected first overall in the MLS SuperDraft by Charlotte FC.",
+        "quote": "Bender was selected first overall in the 2022 MLS SuperDraft by Charlotte FC.",
+        "rejected": true,
+        "reason": "check: same quote as a kept fact"
+      },
+      {
+        "type": "event",
+        "text": "Ben Bender was loaned to the Tampa Bay Rowdies until the end of the season.",
+        "quote": "On September 6, 2024, Bender was loaned out to USL Championship side Tampa Bay Rowdies until the end of the season."
+      },
+      {
+        "type": "event",
+        "text": "Ben Bender was waived by Charlotte FC.",
+        "quote": "On April 25, 2025, Bender was waived by Charlotte."
+      }
+    ],
+    "drafted_by": "qwen3.6-35b-a3b on agent7",
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check",
+    "approved_by": "Opus spot check, task 830"
+  },
+  "team": "Philadelphia Union",
+  "squad_number": 16
+}

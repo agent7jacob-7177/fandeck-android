@@ -1,0 +1,134 @@
+{
+  "id": "Q111321052",
+  "name": "Niko Tsakiris",
+  "sport": "soccer",
+  "reviewed": true,
+  "description": "American soccer player",
+  "birth_date": "2005-06-19",
+  "birth_place": "Saratoga",
+  "countries": [
+    "United States"
+  ],
+  "positions": [
+    "midfielder"
+  ],
+  "height_cm": 178,
+  "intro": {
+    "text": "Nikolas Diego Tsakiris is an American professional soccer player who plays as a midfielder for Major League Soccer club San Jose Earthquakes.",
+    "source_url": "https://en.wikipedia.org/wiki/Niko_Tsakiris",
+    "licence": "CC BY-SA 4.0"
+  },
+  "teams": [
+    {
+      "team_id": "Q575370",
+      "team_name": "San Jose Earthquakes",
+      "kind": "club",
+      "start": "2022",
+      "loan": false,
+      "stats": {}
+    }
+  ],
+  "awards": [],
+  "facts": [
+    {
+      "text": "Tsakiris was the fifth youngest player ever signed by the San Jose Earthquakes.",
+      "source_url": "https://en.wikipedia.org/wiki/Niko_Tsakiris"
+    },
+    {
+      "text": "He received his first professional contract with San Jose at the beginning of 2022.",
+      "source_url": "https://en.wikipedia.org/wiki/Niko_Tsakiris"
+    }
+  ],
+  "events": [
+    {
+      "date": "2022-03-12",
+      "kind": "debut",
+      "text": "Tsakiris made his professional debut in an MLS match against the Philadelphia Union.",
+      "source_url": "https://en.wikipedia.org/wiki/Niko_Tsakiris"
+    },
+    {
+      "date": "2024",
+      "kind": "milestone",
+      "text": "Tsakiris won the CONCACAF U-20 Championship Golden Ball.",
+      "source_url": "https://en.wikipedia.org/wiki/Niko_Tsakiris"
+    }
+  ],
+  "links": {
+    "wikipedia": "https://en.wikipedia.org/wiki/Niko_Tsakiris"
+  },
+  "sources": [
+    "https://www.wikidata.org/wiki/Q111321052",
+    "https://en.wikipedia.org/wiki/Niko_Tsakiris"
+  ],
+  "review": {
+    "status": "approved",
+    "flags": [
+      "no_photo",
+      "no_club_stats",
+      "record_claim",
+      "no_national_spell"
+    ],
+    "evidence": [
+      {
+        "type": "fact",
+        "text": "Niko Tsakiris was born on June 19, 2005.",
+        "quote": "Nikolas Diego Tsakiris (born June 19, 2005)",
+        "rejected": true,
+        "reason": "check: only repeats the birth date"
+      },
+      {
+        "type": "fact",
+        "text": "He is of Greek and Portuguese descent.",
+        "quote": "He is of Greek and Portuguese descent.",
+        "rejected": true,
+        "reason": "spot check (task 830): ancestry, not about football"
+      },
+      {
+        "type": "fact",
+        "text": "Tsakiris was the fifth youngest player ever signed by the San Jose Earthquakes.",
+        "quote": "He was the tenth homegrown signed by the Quakes in their history and the fifth youngest player they had ever signed."
+      },
+      {
+        "type": "fact",
+        "text": "He received his first professional contract with San Jose at the beginning of 2022.",
+        "quote": "until receiving his first professional contract with San Jose at the beginning of 2022."
+      },
+      {
+        "type": "event",
+        "text": "Tsakiris signed as a Homegrown Player for the San Jose Earthquakes.",
+        "quote": "On January 13, 2022, Tsakiris signed as a Homegrown Player for Major League Soccer side San Jose Earthquakes.",
+        "rejected": true,
+        "reason": "check: transfer that repeats a team spell"
+      },
+      {
+        "type": "event",
+        "text": "Tsakiris made his professional debut in an MLS match against the Philadelphia Union.",
+        "quote": "Tsakiris made his professional debut with San Jose on March 12, 2022, in an MLS match away to Philadelphia Union."
+      },
+      {
+        "type": "event",
+        "text": "Tsakiris scored his first professional goal in the 83rd minute against Bay Cities FC.",
+        "quote": "Tsakiris also scored his first professional goal in the 83rd minute of the match.",
+        "rejected": true
+      },
+      {
+        "type": "event",
+        "text": "Tsakiris won the CONCACAF U-20 Championship with the United States U20 team.",
+        "quote": "CONCACAF U-20 Championship: 2022",
+        "rejected": true
+      },
+      {
+        "type": "event",
+        "text": "Tsakiris won the CONCACAF U-20 Championship Golden Ball.",
+        "quote": "CONCACAF U-20 Championship Golden Ball: 2024",
+        "fixed_from": "Tsakiris won the CONCACAF U-20 Championship Golden Ball.",
+        "fix_reason": "spot check (task 830): an award, not a record"
+      }
+    ],
+    "drafted_by": "qwen3.6-35b-a3b on agent07",
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check",
+    "approved_by": "Opus spot check, task 830"
+  },
+  "team": "San Jose Earthquakes",
+  "squad_number": 10
+}

@@ -2,7 +2,7 @@
   "id": "Q113133054",
   "name": "Malick Fofana",
   "sport": "soccer",
-  "reviewed": false,
+  "reviewed": true,
   "description": "Belgian footballer",
   "birth_date": "2005-03-31",
   "birth_place": "Aalst",
@@ -10,7 +10,7 @@
     "Belgium"
   ],
   "positions": [
-    "left winger"
+    "winger"
   ],
   "height_cm": 169,
   "intro": {
@@ -166,7 +166,7 @@
     "https://commons.wikimedia.org/wiki/File:Fofana_asse_ol_2425.png"
   ],
   "review": {
-    "status": "checked",
+    "status": "approved",
     "flags": [
       "fewer_than_3_facts",
       "record_claim",
@@ -234,7 +234,8 @@
         "reason": "check: transfer that repeats a team spell"
       }
     ],
-    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check",
+    "approved_by": "Opus spot check, task 830"
   },
   "team": "Sunderland",
   "squad_number": 39

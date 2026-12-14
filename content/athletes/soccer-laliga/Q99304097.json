@@ -2,7 +2,7 @@
   "id": "Q99304097",
   "name": "David Larrubia",
   "sport": "soccer",
-  "reviewed": false,
+  "reviewed": true,
   "description": "Spanish association football player",
   "birth_date": "2002-04-20",
   "birth_place": "Málaga",
@@ -24,29 +24,25 @@
     {
       "text": "Larrubia joined Málaga's youth setup in 2012 from Roma Luz.",
       "source_url": "https://en.wikipedia.org/wiki/David_Larrubia"
-    },
-    {
-      "text": "Larrubia made his La Liga debut on 19 August 2026.",
-      "source_url": "https://en.wikipedia.org/wiki/David_Larrubia"
     }
   ],
   "events": [
     {
       "date": "2019-09-08",
       "kind": "debut",
-      "text": "Made his senior debut with the reserves in a 1–1 draw against Almería.",
+      "text": "Larrubia made his senior debut with the reserves in a 1–1 Tercera División draw against Almería.",
       "source_url": "https://en.wikipedia.org/wiki/David_Larrubia"
     },
     {
       "date": "2020-09-13",
       "kind": "debut",
-      "text": "Made his first team debut in a 0–2 loss at Tenerife.",
+      "text": "Larrubia made his first team debut in a 0–2 loss at Tenerife.",
       "source_url": "https://en.wikipedia.org/wiki/David_Larrubia"
     },
     {
       "date": "2026-08-19",
       "kind": "debut",
-      "text": "Made his La Liga debut in a 2–0 away loss to Atlético Madrid.",
+      "text": "Larrubia made his top-flight debut in a 2–0 away loss to Atlético Madrid.",
       "source_url": "https://en.wikipedia.org/wiki/David_Larrubia"
     }
   ],
@@ -58,14 +54,14 @@
     "https://en.wikipedia.org/wiki/David_Larrubia"
   ],
   "review": {
-    "status": "checked",
+    "status": "approved",
     "flags": [
       "no_photo",
       "no_teams",
       "fewer_than_3_facts",
-      "position_from_list",
       "club_not_in_teams",
-      "no_national_spell"
+      "no_national_spell",
+      "position_from_list"
     ],
     "evidence": [
       {
@@ -89,7 +85,9 @@
       {
         "type": "fact",
         "text": "Larrubia made his La Liga debut on 19 August 2026.",
-        "quote": "Larrubia made his debut in the main category of Spanish football on 19 August 2026"
+        "quote": "Larrubia made his debut in the main category of Spanish football on 19 August 2026",
+        "rejected": true,
+        "reason": "spot check (task 830): repeats event 2"
       },
       {
         "type": "event",
@@ -100,13 +98,17 @@
       },
       {
         "type": "event",
-        "text": "Made his senior debut with the reserves in a 1–1 draw against Almería.",
-        "quote": "He made his senior debut with the reserves on 8 September 2019, playing the last 26 minutes of a 1–1 Tercera División away draw against Almería."
+        "text": "Larrubia made his senior debut with the reserves in a 1–1 Tercera División draw against Almería.",
+        "quote": "He made his senior debut with the reserves on 8 September 2019, playing the last 26 minutes of a 1–1 Tercera División away draw against Almería.",
+        "fixed_from": "Made his senior debut with the reserves in a 1–1 draw against Almería.",
+        "fix_reason": "spot check (task 830): no subject"
       },
       {
         "type": "event",
-        "text": "Made his first team debut in a 0–2 loss at Tenerife.",
-        "quote": "Larrubia made his first team debut on 13 September 2020, coming on as a late substitute for Cristian Rodríguez in a 0–2 loss at Tenerife in the Segunda División championship."
+        "text": "Larrubia made his first team debut in a 0–2 loss at Tenerife.",
+        "quote": "Larrubia made his first team debut on 13 September 2020, coming on as a late substitute for Cristian Rodríguez in a 0–2 loss at Tenerife in the Segunda División championship.",
+        "fixed_from": "Made his first team debut in a 0–2 loss at Tenerife.",
+        "fix_reason": "spot check (task 830): no subject"
       },
       {
         "type": "event",
@@ -116,11 +118,14 @@
       },
       {
         "type": "event",
-        "text": "Made his La Liga debut in a 2–0 away loss to Atlético Madrid.",
-        "quote": "Larrubia made his debut in the main category of Spanish football on 19 August 2026, starting in a 2–0 away loss to Atlético Madrid."
+        "text": "Larrubia made his top-flight debut in a 2–0 away loss to Atlético Madrid.",
+        "quote": "Larrubia made his debut in the main category of Spanish football on 19 August 2026, starting in a 2–0 away loss to Atlético Madrid.",
+        "fixed_from": "Made his La Liga debut in a 2–0 away loss to Atlético Madrid.",
+        "fix_reason": "spot check (task 830): quote says 'the main category of Spanish football', not La Liga; no subject"
       }
     ],
-    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check",
+    "approved_by": "Opus spot check, task 830"
   },
   "team": "Málaga",
   "squad_number": 10

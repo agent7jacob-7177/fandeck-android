@@ -1,0 +1,94 @@
+{
+  "id": "Q99955340",
+  "name": "Capita",
+  "sport": "soccer",
+  "reviewed": false,
+  "description": "Angolan footballer",
+  "birth_date": "2002-01-10",
+  "birth_place": "Luanda",
+  "countries": [],
+  "positions": [
+    "midfielder"
+  ],
+  "height_cm": 171,
+  "intro": {
+    "text": "Osvaldo Pedro Capemba, commonly known as Capita, is an Angolan professional footballer who plays as a winger for Major League Soccer club Sporting Kansas City.",
+    "source_url": "https://en.wikipedia.org/wiki/Capita_(footballer)",
+    "licence": "CC BY-SA 4.0"
+  },
+  "photo": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/64/%D7%94%D7%A4%D7%95%D7%A2%D7%9C_%D7%99%D7%A8%D7%95%D7%A9%D7%9C%D7%99%D7%9D.jpg/960px-%D7%94%D7%A4%D7%95%D7%A2%D7%9C_%D7%99%D7%A8%D7%95%D7%A9%D7%9C%D7%99%D7%9D.jpg",
+    "page_url": "https://commons.wikimedia.org/wiki/File:%D7%94%D7%A4%D7%95%D7%A2%D7%9C_%D7%99%D7%A8%D7%95%D7%A9%D7%9C%D7%99%D7%9D.jpg",
+    "credit": "Kuint cytter",
+    "licence": "CC0",
+    "licence_url": "http://creativecommons.org/publicdomain/zero/1.0/deed.en"
+  },
+  "teams": [
+    {
+      "team_id": "Q329812",
+      "team_name": "Sporting Kansas City",
+      "kind": "club",
+      "start": "2026",
+      "loan": false,
+      "stats": {}
+    }
+  ],
+  "awards": [],
+  "facts": [],
+  "events": [
+    {
+      "date": "2021-11-12",
+      "kind": "debut",
+      "text": "Capita made his debut for the Angola national team in a World Cup qualifier against Egypt.",
+      "source_url": "https://en.wikipedia.org/wiki/Capita_(footballer)"
+    }
+  ],
+  "links": {
+    "wikipedia": "https://en.wikipedia.org/wiki/Capita_(footballer)"
+  },
+  "sources": [
+    "https://www.wikidata.org/wiki/Q99955340",
+    "https://en.wikipedia.org/wiki/Capita_(footballer)",
+    "https://commons.wikimedia.org/wiki/File:%D7%94%D7%A4%D7%95%D7%A2%D7%9C_%D7%99%D7%A8%D7%95%D7%A9%D7%9C%D7%99%D7%9D.jpg"
+  ],
+  "review": {
+    "status": "checked",
+    "flags": [
+      "no_club_stats",
+      "fewer_than_3_facts",
+      "position_differs_from_list",
+      "no_national_spell"
+    ],
+    "evidence": [
+      {
+        "type": "fact",
+        "text": "Capita was born on 10 January 2002.",
+        "quote": "Osvaldo Pedro Capemba (born 10 January 2002)",
+        "rejected": true,
+        "reason": "check: only repeats the birth date"
+      },
+      {
+        "type": "fact",
+        "text": "Capita plays as a winger.",
+        "quote": "plays as a winger",
+        "rejected": true,
+        "reason": "check: present-tense club or role claim"
+      },
+      {
+        "type": "fact",
+        "text": "Capita plays for the Major League Soccer club Sporting Kansas City.",
+        "quote": "Major League Soccer club Sporting Kansas City",
+        "rejected": true
+      },
+      {
+        "type": "event",
+        "text": "Capita made his debut for the Angola national team in a World Cup qualifier against Egypt.",
+        "quote": "Capita made his debut for Angola national team on 12 November 2021 in a World Cup qualifier against Egypt."
+      }
+    ],
+    "drafted_by": "qwen3.6-35b-a3b on agent07",
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
+  },
+  "team": "Sporting Kansas City",
+  "squad_number": 7
+}

@@ -1,0 +1,121 @@
+{
+  "id": "Q124260635",
+  "name": "Laurin Curda",
+  "sport": "soccer",
+  "reviewed": false,
+  "description": "German footballer (born 2001)",
+  "birth_date": "2001-10-30",
+  "birth_place": "Ludwigsburg",
+  "countries": [
+    "Germany"
+  ],
+  "positions": [
+    "defender"
+  ],
+  "height_cm": 185,
+  "intro": {
+    "text": "Laurin Curda is a German professional footballer who plays as a centre-back for Bundesliga club Paderborn 07.",
+    "source_url": "https://en.wikipedia.org/wiki/Laurin_Curda",
+    "licence": "CC BY-SA 4.0"
+  },
+  "teams": [],
+  "awards": [],
+  "facts": [
+    {
+      "text": "Curda came through the youth systems of VfB Stuttgart and TSG Hoffenheim.",
+      "source_url": "https://en.wikipedia.org/wiki/Laurin_Curda"
+    },
+    {
+      "text": "Curda joined Paderborn 07 from TSG Balingen in the summer of 2023.",
+      "source_url": "https://en.wikipedia.org/wiki/Laurin_Curda"
+    },
+    {
+      "text": "Curda scored his first double on 13 December 2025.",
+      "source_url": "https://en.wikipedia.org/wiki/Laurin_Curda"
+    }
+  ],
+  "events": [
+    {
+      "date": "2026-05-25",
+      "kind": "milestone",
+      "text": "Curda scored an extra-time goal to secure Paderborn's promotion to the Bundesliga.",
+      "source_url": "https://en.wikipedia.org/wiki/Laurin_Curda"
+    }
+  ],
+  "links": {
+    "wikipedia": "https://en.wikipedia.org/wiki/Laurin_Curda"
+  },
+  "sources": [
+    "https://www.wikidata.org/wiki/Q124260635",
+    "https://en.wikipedia.org/wiki/Laurin_Curda"
+  ],
+  "review": {
+    "status": "checked",
+    "flags": [
+      "no_photo",
+      "no_teams",
+      "club_not_in_teams",
+      "no_national_spell",
+      "position_from_list"
+    ],
+    "evidence": [
+      {
+        "type": "fact",
+        "text": "Laurin Curda was born on 30 October 2001.",
+        "quote": "Laurin Curda (born 30 October 2001)",
+        "rejected": true,
+        "reason": "check: only repeats the birth date"
+      },
+      {
+        "type": "fact",
+        "text": "Curda came through the youth systems of VfB Stuttgart and TSG Hoffenheim.",
+        "quote": "Curda came through the youth systems of VfB Stuttgart and TSG Hoffenheim."
+      },
+      {
+        "type": "fact",
+        "text": "Curda joined Paderborn 07 from TSG Balingen in the summer of 2023.",
+        "quote": "Curda left TSG Balingen in summer 2023 to join 2. Bundesliga club Paderborn 07."
+      },
+      {
+        "type": "fact",
+        "text": "Curda scored his first double on 13 December 2025.",
+        "quote": "On 13 December 2025, he scored his first ever double in a 4–0 away win at Karlsruher SC."
+      },
+      {
+        "type": "event",
+        "text": "Curda won the Württemberg Cup with TSG Balingen.",
+        "quote": "In the 2022–23 season he won the Württemberg Cup with Regionalliga Südwest side TSG Balingen.",
+        "rejected": true
+      },
+      {
+        "type": "event",
+        "text": "Curda transferred to Paderborn 07.",
+        "quote": "Curda left TSG Balingen in summer 2023 to join 2. Bundesliga club Paderborn 07.",
+        "rejected": true,
+        "reason": "check: same quote as a kept fact"
+      },
+      {
+        "type": "event",
+        "text": "Curda made 20 appearances for Paderborn 07, starting 16 matches.",
+        "quote": "He had a good first season with Paderborn, making 20 appearances, including 16 as a starter in the 2. Bundesliga.",
+        "rejected": true
+      },
+      {
+        "type": "event",
+        "text": "Curda scored his first double in a 4–0 win against Karlsruher SC.",
+        "quote": "On 13 December 2025, he scored his first ever double in a 4–0 away win at Karlsruher SC.",
+        "rejected": true,
+        "reason": "check: same quote as a kept fact"
+      },
+      {
+        "type": "event",
+        "text": "Curda scored an extra-time goal to secure Paderborn's promotion to the Bundesliga.",
+        "quote": "On 25 May 2026, he netted an extra-time goal in the 100th minute to seal a 2–1 win over VfL Wolfsburg in the promotion play-offs, securing his club's promotion to the Bundesliga."
+      }
+    ],
+    "drafted_by": "qwen3.6-35b-a3b on agent07",
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
+  },
+  "team": "SC Paderborn",
+  "squad_number": 17
+}
