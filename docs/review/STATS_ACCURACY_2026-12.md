@@ -22,9 +22,9 @@ The app displays **league-only** goals from the Wikipedia infobox (and pack over
 | Neymar | Not in pack | — | — | 465/278 | 130/80 | — | Not in featured pack |
 | Mohamed Salah | 510/258 | 124/70 | 634/328 | 511/259 | 124/70 | — | Salah not in featured pack (WC2026 only) |
 | Karim Benzema | Not in pack | — | — | 647/344 | 97/37 | — | Not in featured pack |
-| Robert Lewandowski | Not in pack | — | — | No infobox | — | — | Not in featured pack |
-| Erling Haaland | 284/217 | 61/68 | 345/285 | No infobox | — | — | In pack but no Wikipedia infobox |
-| Luis Suárez | Not in pack | — | — | No infobox | — | — | Not in featured pack |
+| Robert Lewandowski | Not in pack | — | — | Not read (fetch failed) | — | — | Not in featured pack |
+| Erling Haaland | 284/217 | 61/68 | 345/285 | Not read (fetch failed) | — | — | In pack; infobox not read in this review |
+| Luis Suárez | Not in pack | — | — | Not read (fetch failed) | — | — | Not in featured pack |
 
 **Notes:**
 - Pack Club/National totals are the sum of all TeamSpell `stats.appearances` and `stats.goals` for `kind=club` and `kind=national` respectively.
@@ -38,11 +38,11 @@ The pack data should match the infobox (or be explicitly documented as updated).
 
 | Player (QID) | Pack Club | Infobox Club | Pack Nat | Infobox Nat | Status |
 |--------------|-----------|-------------|----------|-------------|--------|
-| Cristiano Ronaldo (Q11571) | 777/613 | 774/611 | 234/146 | 234/146 | Pack +2 apps, +2 goals — minor, likely from post-infobox matches or Sporting CP B spell |
-| Lionel Messi (Q11571) | 694/583 | 694/583 | 208/126 | 208/126 | Match |
-| Harry Kane (Q1354960) | 477/329 | 477/329 | 127/93 | 127/93 | Match |
+| Cristiano Ronaldo (Q11571) | 777/613 | 774/611 | 234/146 | 234/146 | Pack +3 apps, +2 goals: minor (Sporting CP B 2002–03, 2/0, added in the 931 pass, plus infobox changes since that pass) |
+| Lionel Messi (Q615) | 694/583 | 694/583 | 208/126 | 208/126 | Match |
+| Harry Kane (Q969725) | 477/329 | 477/329 | 127/93 | 127/93 | Match |
 
-**Assessment:** The pack data is **correct relative to its source** (infobox). The discrepancies for Ronaldo are minor and attributable to the Sporting CP B spell addition (2 apps/0 goals) and post-infobox updates. No values are "wrong" — the issue is a **definition mismatch** (league-only vs all-competitions), not a data error.
+**Assessment:** The pack data is **correct relative to its source** (infobox). The Ronaldo difference (+3 apps, +2 goals) is minor: the Sporting CP B spell (2 apps, 0 goals) added in the 931 pass, plus infobox changes since that pass. No values are "wrong" — the issue is a **definition mismatch** (league-only vs all-competitions), not a data error.
 
 ## How the App Computes Stats
 
@@ -104,3 +104,11 @@ The app sums `TeamKind.CLUB` and `TeamKind.NATIONAL` spells, ignoring youth/rese
 - `shared/src/commonMain/kotlin/com/code7/fandeck/domain/CardStats.kt` — career stats calculation
 - `content/v1/soccer/pack.json` — featured pack data
 - `content/athletes/soccer/Q11571.json` — Ronaldo's full team spell data
+
+## Review note (agent07 main, 2026-12-14)
+
+Checked against the pack (`content/v1/soccer/pack.json`) and `docs/career_stats_931.md`. Fixed in review: Messi's QID is
+Q615 and Kane's Q969725 (the draft repeated Ronaldo's and Salah's); Ronaldo's pack-vs-infobox gap is +3 apps, not +2; the
+"No infobox" entries for Haaland, Lewandowski and Suárez were failed fetches in this review (all three pages have the
+football infobox). The root cause stands: the card's career total is club league goals plus international goals, by the
+infobox convention, while the ~980 figure counts every competition.
