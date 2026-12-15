@@ -14,6 +14,7 @@ import datetime
 import json
 import re
 import sys
+import urllib.parse
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
@@ -252,6 +253,75 @@ def _validate_athlete(athlete: dict, path: str | Path) -> list[str]:
                 if isinstance(ev, dict) and "source_url" in ev:
                     if ev["source_url"] not in sources_set:
                         problems.append(f"{path}: event {i} source_url '{ev['source_url']}' not in sources")
+
+    # all_competitions (optional)
+    if "all_competitions" in athlete:
+        problems.extend(_validate_all_competitions(athlete, path))
+
+    return problems
+
+
+ISO_DATE_RE = re.compile(r"^\d{4}-\d{2}-\d{2}$")
+
+
+def _is_positive_int(value) -> bool:
+    return isinstance(value, int) and not isinstance(value, bool) and value > 0
+
+
+def _validate_all_competitions(athlete: dict, path: str | Path) -> list[str]:
+    """Validate optional `all_competitions` object on an athlete."""
+    ac = athlete["all_competitions"]
+    if not isinstance(ac, dict):
+        return [f"{path}: 'all_competitions' must be an object"]
+    problems: list[str] = []
+
+    goals = ac.get("goals")
+    if not _is_positive_int(goals):
+        problems.append(f"{path}: all_competitions.goals must be a positive integer")
+
+    if "appearances" in ac and not _is_positive_int(ac["appearances"]):
+        problems.append(f"{path}: all_competitions.appearances must be a positive integer")
+
+    as_of = ac.get("as_of")
+    if not isinstance(as_of, str) or not ISO_DATE_RE.match(as_of):
+        problems.append(f"{path}: all_competitions.as_of must be an ISO date (YYYY-MM-DD)")
+    else:
+        try:
+            parsed_date = datetime.date.fromisoformat(as_of)
+        except ValueError:
+            problems.append(f"{path}: all_competitions.as_of '{as_of}' is not a valid calendar date")
+        else:
+            if parsed_date > datetime.date.today():
+                problems.append(f"{path}: all_competitions.as_of '{as_of}' cannot be in the future")
+
+    source_url = ac.get("source_url")
+    if not isinstance(source_url, str):
+        problems.append(f"{path}: all_competitions.source_url must be an en.wikipedia.org URL")
+    else:
+        parsed_url = urllib.parse.urlparse(source_url)
+        if parsed_url.scheme != "https" or parsed_url.netloc != "en.wikipedia.org" or not parsed_url.path.startswith("/wiki/"):
+            problems.append(f"{path}: all_competitions.source_url must be an https://en.wikipedia.org/wiki/... URL")
+        base_url = source_url.split("#", 1)[0]
+        sources = athlete.get("sources")
+        if isinstance(sources, list) and base_url not in set(sources):
+            problems.append(f"{path}: all_competitions.source_url page '{base_url}' not in sources")
+
+    revid = ac.get("revid")
+    if isinstance(revid, bool) or not isinstance(revid, int):
+        problems.append(f"{path}: all_competitions.revid must be an integer")
+
+    if _is_positive_int(goals) and isinstance(athlete.get("teams"), list):
+        card_goals = sum(
+            t["stats"]["goals"]
+            for t in athlete["teams"]
+            if isinstance(t, dict)
+            and t.get("kind") in ("club", "national")
+            and isinstance(t.get("stats"), dict)
+            and isinstance(t["stats"].get("goals"), int)
+            and not isinstance(t["stats"].get("goals"), bool)
+        )
+        if goals < card_goals:
+            problems.append(f"{path}: all_competitions.goals ({goals}) is less than card goals ({card_goals})")
 
     return problems
 

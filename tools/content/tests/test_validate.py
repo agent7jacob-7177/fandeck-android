@@ -1029,3 +1029,73 @@ def test_bundled_pack_is_byte_identical_to_published():
     v1 = ROOT / "content" / "v1"
     assert (assets / "index.json").read_bytes() == (v1 / "index.json").read_bytes()
     assert (assets / "soccer" / "pack.json").read_bytes() == (v1 / "soccer" / "pack.json").read_bytes()
+
+
+# ── all_competitions (task 1253) ────────────────────────────────────────────
+
+
+def _athlete_with_all_comp(**ac_overrides):
+    ac_data = {
+        "goals": 989,
+        "appearances": 1351,
+        "as_of": "2026-12-12",
+        "source_url": "https://en.wikipedia.org/wiki/Cristiano_Ronaldo#Career_statistics",
+        "revid": 1391448785,
+    }
+    ac_data.update(ac_overrides)
+    return {
+        "id": "Q11571",
+        "name": "Cristiano Ronaldo",
+        "sport": "soccer",
+        "reviewed": False,
+        "countries": ["Portugal"],
+        "positions": ["forward"],
+        "teams": [
+            {"team_id": "Q18656", "team_name": "Man Utd", "kind": "club", "loan": False, "stats": {"goals": 613}},
+            {"team_id": "Q267245", "team_name": "Portugal", "kind": "national", "loan": False, "stats": {"goals": 146}},
+            {"team_id": "Q3590754", "team_name": "Portugal U17", "kind": "youth", "loan": False, "stats": {"goals": 500}},
+        ],
+        "awards": [],
+        "sources": ["https://en.wikipedia.org/wiki/Cristiano_Ronaldo"],
+        "links": {},
+        "all_competitions": ac_data,
+    }
+
+
+def test_all_competitions_optional_and_valid():
+    ath = _athlete_with_all_comp()
+    assert v._validate_athlete(ath, "a.json") == []
+    del ath["all_competitions"]["appearances"]
+    assert v._validate_athlete(ath, "a.json") == []
+    del ath["all_competitions"]
+    assert v._validate_athlete(ath, "a.json") == []
+
+
+@pytest.mark.parametrize("bad_ac, snippet", [
+    ({"goals": 0}, "all_competitions.goals"),
+    ({"goals": -5}, "all_competitions.goals"),
+    ({"goals": True}, "all_competitions.goals"),
+    ({"goals": "989"}, "all_competitions.goals"),
+    ({"appearances": 0}, "all_competitions.appearances"),
+    ({"appearances": -1}, "all_competitions.appearances"),
+    ({"appearances": False}, "all_competitions.appearances"),
+    ({"as_of": "2026-12"}, "all_competitions.as_of"),
+    ({"as_of": "2026-02-30"}, "valid calendar date"),
+    ({"as_of": "2099-01-01"}, "in the future"),
+    ({"source_url": "https://fr.wikipedia.org/wiki/Cristiano_Ronaldo#Career_statistics"}, "en.wikipedia.org"),
+    ({"source_url": "https://en.wikipedia.org/wiki/Lionel_Messi#Career_statistics"}, "not in sources"),
+    ({"revid": "1391448785"}, "all_competitions.revid"),
+    ({"revid": True}, "all_competitions.revid"),
+    ({"goals": 758}, "less than card goals"),
+])
+def test_all_competitions_rejects_invalid_fields(bad_ac, snippet):
+    ath = _athlete_with_all_comp(**bad_ac)
+    problems = v._validate_athlete(ath, "a.json")
+    assert any(snippet in p for p in problems), f"expected {snippet!r} in {problems}"
+
+
+def test_all_competitions_must_be_object():
+    ath = _athlete_with_all_comp()
+    ath["all_competitions"] = "invalid"
+    problems = v._validate_athlete(ath, "a.json")
+    assert any("'all_competitions' must be an object" in p for p in problems)

@@ -182,6 +182,7 @@ The same shape as a pack, plus `pack_id` and `title`, which must equal the index
 | `review` | Review | pack only | |
 | `team` | string | extra packs: yes; otherwise no | The team this pack lists the athlete for, as a display name, e.g. "Argentina". In the World Cup 2026 pack, the national team's country name. The app's deck filter groups by it, exactly as written |
 | `squad_number` | integer | no | Shirt number in that team's squad, 1 to 99. Left out when not known |
+| `all_competitions` | AllCompetitions | no | Career totals across all club competitions plus senior international |
 
 **Text**: `{"text": "...", "source_url": "https://en.wikipedia.org/wiki/...", "licence": "CC BY-SA 4.0"}`
 
@@ -241,6 +242,24 @@ Handles are stored without `@` and without a URL. In a pack, every handle has be
 
 **Review**: `{"status": "approved", "checked_by": "model name", "approved_by": "who approved what", "flags": []}`. `status` is `draft`, `checked` or `approved`.
 
+**AllCompetitions**
+
+```json
+{
+  "goals": 989,
+  "appearances": 1351,
+  "as_of": "2026-12-12",
+  "source_url": "https://en.wikipedia.org/wiki/Cristiano_Ronaldo#Career_statistics",
+  "revid": 1391448785
+}
+```
+
+- `goals`: positive integer; club goals across all competitions (the Career statistics club table's career-total row) plus senior international goals (at least the athlete's card goals).
+- `appearances`: optional positive integer in the same scope; left out when the tables do not give appearances.
+- `as_of`: ISO date (`YYYY-MM-DD`, not in the future) from the article's "As of match played ..." / `{{updated|...}}` line above the tables, or the fetch date when none is present.
+- `source_url`: `https://en.wikipedia.org/wiki/...#Career_statistics` whose base page URL (without `#fragment`) is listed in `sources`.
+- `revid`: integer MediaWiki revision id the numbers were read from.
+
 ### Pack data rules
 
 `build_pack.py` applies these to every athlete it puts in a pack (`wikidata_map.normalise_for_pack`) and writes the result back to the draft; `validate.py` fails a pack that breaks one. Live lookups (section 7) apply the position and photo credit rules too, but not the URL or same-club ones.
@@ -281,6 +300,7 @@ Handles are stored without `@` and without a URL. In a pack, every handle has be
 - `stats` has `appearances` and `goals` as non-negative integers. Club numbers are league matches as the infobox gives them; `national` spells are senior teams only (under-age and Olympic teams stay `youth`).
 - The entry has the article's `source_url`, the `revid` the numbers were read from, its `revision_date` and the `retrieved` date.
 - `tools/content/career_stats.py` fetches the infobox and the Wikidata P54 spells (cached under `content/.cache/`, which is git-ignored) for finding the numbers. `tools/content/career_gaps.py` lists what is still empty. Pack `pack_version` goes up with the normal `build_pack.py` run.
+- `tools/content/all_competitions.py` reuses the `career_stats.py` cache to parse club career-total and senior international total rows for `all_competitions`. Refresh with `python3 tools/content/all_competitions.py fetch content/v1/soccer/pack.json --top 20` and `python3 tools/content/all_competitions.py parse content/v1/soccer/pack.json --top 20`, update the athlete source files, and rebuild with `python3 tools/content/build_pack.py`.
 
 ## 6. Timeline (derived, not stored)
 
