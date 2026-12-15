@@ -18,6 +18,7 @@ import androidx.compose.ui.test.onFirst
 import androidx.compose.ui.test.onNodeWithContentDescription
 import androidx.compose.ui.test.onNodeWithTag
 import androidx.compose.ui.test.onNodeWithText
+import androidx.compose.ui.test.performScrollTo
 import androidx.compose.ui.unit.dp
 import coil3.annotation.ExperimentalCoilApi
 import coil3.asImage
@@ -80,6 +81,22 @@ class LargeTextScreenshotTest {
         golden("messi_front_font13_light", darkTheme = false) { Card(messi) }
         composeTestRule.onNodeWithText("Now · Inter Miami CF").assertIsDisplayed()
         assertTheEssentialsAreInView()
+    }
+
+    /** Task 1254: the all-competitions line and its details (games, as of, source) at font scale 2. */
+    @Test
+    fun allCompetitionsFont2Light() {
+        golden("all_competitions_front_font2_light", darkTheme = false) {
+            Card(messi.copy(allCompetitions = messiAllCompetitions))
+        }
+        composeTestRule
+            .onNodeWithContentDescription(MESSI_ALL_COMPETITIONS_DESCRIPTION)
+            .performScrollTo()
+            .assertIsDisplayed()
+        // The lines sit below the fold at this size: a second golden shows them after the scroll.
+        composeTestRule
+            .onNodeWithTag("table")
+            .captureRoboImage("src/test/screenshots/large_text_all_competitions_front_font2_light_scrolled.png")
     }
 
     @Test
