@@ -87,10 +87,10 @@ class LargeTextScreenshotTest {
     @Test
     fun allCompetitionsFont2Light() {
         golden("all_competitions_front_font2_light", darkTheme = false) {
-            Card(messi.copy(allCompetitions = messiAllCompetitions))
+            Card(messi.copy(allCompetitions = AllCompetitionsFixture.messi))
         }
         composeTestRule
-            .onNodeWithContentDescription(MESSI_ALL_COMPETITIONS_DESCRIPTION)
+            .onNodeWithContentDescription(AllCompetitionsFixture.MESSI_DESCRIPTION)
             .performScrollTo()
             .assertIsDisplayed()
         // The lines sit below the fold at this size: a second golden shows them after the scroll.

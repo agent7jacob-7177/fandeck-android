@@ -76,13 +76,13 @@ class BigCardScreenshotTest {
     @Test
     fun messiFrontDark() = golden("messi_front_dark", darkTheme = true) { Card(messi, null) }
 
-    /** Task 1254: the all-competitions line under the note when the pack has the block, read as one by a screen reader. */
+    /** Task 1254: the all-competitions line under the note, read as one by a screen reader. */
     @Test
     fun allCompetitionsFrontLight() {
         golden("all_competitions_front_light", darkTheme = false) {
-            Card(messi.copy(allCompetitions = messiAllCompetitions), null)
+            Card(messi.copy(allCompetitions = AllCompetitionsFixture.messi), null)
         }
-        composeTestRule.onNodeWithContentDescription(MESSI_ALL_COMPETITIONS_DESCRIPTION).assertIsDisplayed()
+        composeTestRule.onNodeWithContentDescription(AllCompetitionsFixture.MESSI_DESCRIPTION).assertIsDisplayed()
     }
 
     @Test
