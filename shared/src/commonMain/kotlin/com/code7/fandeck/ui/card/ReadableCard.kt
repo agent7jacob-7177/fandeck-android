@@ -25,6 +25,7 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.TextUnit
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import com.code7.fandeck.data.model.AllCompetitions
 import com.code7.fandeck.data.model.Athlete
 import com.code7.fandeck.data.model.SportConfig
 import com.code7.fandeck.data.model.StatKey
@@ -34,6 +35,7 @@ import com.code7.fandeck.domain.YearFaceSpell
 import com.code7.fandeck.domain.cardStats
 import com.code7.fandeck.resources.Res
 import com.code7.fandeck.resources.card_age_turned
+import com.code7.fandeck.resources.card_all_competitions
 import com.code7.fandeck.resources.card_awards_count
 import com.code7.fandeck.resources.card_awards_in
 import com.code7.fandeck.resources.card_career_note
@@ -115,7 +117,7 @@ internal fun ReadableFront(
                 style = Readable.Title,
                 color = TableTokens.CardInk,
             )
-            ReadableTotals(cardStats(athlete, sport))
+            ReadableTotals(cardStats(athlete, sport), athlete.allCompetitions)
             ReadableNow(athlete)
             val places =
                 athlete.positions.map { position -> position.replaceFirstChar { it.titlecase() } } +
@@ -129,7 +131,10 @@ internal fun ReadableFront(
 
 /** The club-career numbers, big, each read as one ("682, APPS"), then "club career". */
 @Composable
-private fun ReadableTotals(stats: List<CareerStat>) {
+private fun ReadableTotals(
+    stats: List<CareerStat>,
+    allCompetitions: AllCompetitions?,
+) {
     if (stats.isEmpty()) return
     Row(
         Modifier.padding(top = Readable.Gap),
@@ -149,6 +154,20 @@ private fun ReadableTotals(stats: List<CareerStat>) {
         style = Readable.Split.copy(fontStyle = FontStyle.Italic),
         color = TableTokens.CardInkSecondary,
     )
+    if (allCompetitions != null) {
+        val description = allCompetitionsDescription(allCompetitions)
+        val detail = allCompetitionsDetail(allCompetitions)
+        Column(Modifier.clearAndSetSemantics { contentDescription = description }) {
+            Text(
+                stringResource(Res.string.card_all_competitions, allCompetitions.goals),
+                style = Readable.Split.copy(fontWeight = FontWeight.Bold),
+                color = CardColors.PitchGreen,
+            )
+            if (detail != null) {
+                Text(detail, style = Readable.Split, color = TableTokens.CardInkSecondary)
+            }
+        }
+    }
 }
 
 /** "Now · Inter Miami CF", "since 15 Jul 2023"; nothing without a current club. */

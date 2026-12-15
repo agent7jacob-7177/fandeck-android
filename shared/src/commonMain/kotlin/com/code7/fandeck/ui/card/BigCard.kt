@@ -56,6 +56,7 @@ import androidx.compose.ui.unit.TextUnit
 import androidx.compose.ui.unit.dp
 import coil3.compose.AsyncImage
 import coil3.compose.AsyncImagePainter
+import com.code7.fandeck.data.model.AllCompetitions
 import com.code7.fandeck.data.model.Athlete
 import com.code7.fandeck.data.model.PartialDate
 import com.code7.fandeck.data.model.Photo
@@ -66,6 +67,7 @@ import com.code7.fandeck.domain.CareerStat
 import com.code7.fandeck.domain.cardStats
 import com.code7.fandeck.domain.yearFace
 import com.code7.fandeck.resources.Res
+import com.code7.fandeck.resources.card_all_competitions
 import com.code7.fandeck.resources.card_born_date
 import com.code7.fandeck.resources.card_born_date_place
 import com.code7.fandeck.resources.card_born_place
@@ -237,7 +239,7 @@ private fun CardFront(
             // Gives up height only when long names and lines would push the rest off the card.
             PhotoPanel(athlete, sport?.name, Modifier.weight(1f, fill = false))
             Identity(athlete)
-            CareerTotals(cardStats(athlete, sport))
+            CareerTotals(cardStats(athlete, sport), athlete.allCompetitions)
             CurrentClub(athlete)
         }
     }
@@ -404,7 +406,10 @@ private fun Identity(athlete: Athlete) {
 }
 
 @Composable
-private fun CareerTotals(stats: List<CareerStat>) {
+private fun CareerTotals(
+    stats: List<CareerStat>,
+    allCompetitions: AllCompetitions?,
+) {
     if (stats.isEmpty()) return
     Column(Modifier.fillMaxWidth().padding(start = 4.dp, top = 7.dp, end = 4.dp)) {
         Row(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalAlignment = Alignment.Bottom) {
@@ -435,7 +440,20 @@ private fun CareerTotals(stats: List<CareerStat>) {
             style = bigCardText(7.dp).copy(fontStyle = FontStyle.Italic),
             color = TableTokens.CardInkSecondary,
         )
+        allCompetitions?.let { AllCompetitionsLine(it) }
     }
+}
+
+@Composable
+private fun AllCompetitionsLine(allCompetitions: AllCompetitions) {
+    val description = allCompetitionsDescription(allCompetitions)
+    Text(
+        text = stringResource(Res.string.card_all_competitions, allCompetitions.goals),
+        modifier = Modifier.clearAndSetSemantics { contentDescription = description },
+        style = bigCardText(7.dp, FontWeight.Bold),
+        color = CardColors.PitchGreen,
+        maxLines = 1,
+    )
 }
 
 /** The open club spell that started last; nothing for an athlete who has died. */
