@@ -67,6 +67,7 @@ The app sums `TeamKind.CLUB` and `TeamKind.NATIONAL` spells, ignoring youth/rese
 - **Effort:** Minimal — just UI label changes, no data changes.
 - **Pros:** Honest labeling, no data refresh needed, immediately resolves user confusion.
 - **Cons:** Users still see lower numbers than expected.
+- **Status:** Done in task 1201 (2026-12-15): card note, screen-reader text and an About line.
 
 ### (b) Add "All competitions" total where sourced
 - Add a new stat field `all_competitions_goals` to the pack format for players where a sourced figure exists (e.g., Ronaldo: 980+, Messi: 930+).

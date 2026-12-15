@@ -49,6 +49,7 @@ import com.code7.fandeck.resources.about_more_heading
 import com.code7.fandeck.resources.about_not_affiliated
 import com.code7.fandeck.resources.about_privacy_link
 import com.code7.fandeck.resources.about_sources_heading
+import com.code7.fandeck.resources.about_stats_note
 import com.code7.fandeck.resources.about_title
 import com.code7.fandeck.resources.about_version
 import com.code7.fandeck.resources.about_wikidata_body
@@ -117,6 +118,7 @@ fun AboutScreen(
                 Res.string.about_wikipedia_link,
                 AboutLinks.WIKIPEDIA,
             )
+            Body(stringResource(Res.string.about_stats_note))
             Source(
                 Res.string.about_commons_name,
                 Res.string.about_commons_body,
