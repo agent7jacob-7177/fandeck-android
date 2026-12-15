@@ -106,26 +106,7 @@ fun AboutScreen(
             verticalArrangement = Arrangement.spacedBy(12.dp),
         ) {
             Header(versionName)
-            Heading(stringResource(Res.string.about_sources_heading))
-            Source(
-                Res.string.about_wikidata_name,
-                Res.string.about_wikidata_body,
-                Res.string.about_wikidata_link,
-                AboutLinks.WIKIDATA,
-            )
-            Source(
-                Res.string.about_wikipedia_name,
-                Res.string.about_wikipedia_body,
-                Res.string.about_wikipedia_link,
-                AboutLinks.WIKIPEDIA,
-            )
-            Note(Res.string.about_stats_name, Res.string.about_stats_note)
-            Source(
-                Res.string.about_commons_name,
-                Res.string.about_commons_body,
-                Res.string.about_commons_link,
-                AboutLinks.COMMONS,
-            )
+            DataSources()
             Heading(stringResource(Res.string.about_legal_heading))
             Body(stringResource(Res.string.about_not_affiliated), Modifier.testTag("about-not-affiliated"))
             Heading(stringResource(Res.string.about_more_heading))
@@ -133,6 +114,31 @@ fun AboutScreen(
             Link(stringResource(Res.string.about_contact_link), AboutLinks.CONTACT)
         }
     }
+}
+
+/** The "Data sources" heading and its entries; emitted straight into the screen's spaced column. */
+@Composable
+private fun DataSources() {
+    Heading(stringResource(Res.string.about_sources_heading))
+    Source(
+        Res.string.about_wikidata_name,
+        Res.string.about_wikidata_body,
+        Res.string.about_wikidata_link,
+        AboutLinks.WIKIDATA,
+    )
+    Source(
+        Res.string.about_wikipedia_name,
+        Res.string.about_wikipedia_body,
+        Res.string.about_wikipedia_link,
+        AboutLinks.WIKIPEDIA,
+    )
+    Note(Res.string.about_stats_name, Res.string.about_stats_note)
+    Source(
+        Res.string.about_commons_name,
+        Res.string.about_commons_body,
+        Res.string.about_commons_link,
+        AboutLinks.COMMONS,
+    )
 }
 
 @Composable
