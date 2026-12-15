@@ -18,10 +18,12 @@ import androidx.compose.ui.platform.LocalUriHandler
 import androidx.compose.ui.platform.UriHandler
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.test.assertHeightIsAtLeast
+import androidx.compose.ui.test.assertIsDisplayed
 import androidx.compose.ui.test.hasClickAction
 import androidx.compose.ui.test.hasText
 import androidx.compose.ui.test.junit4.v2.createComposeRule
 import androidx.compose.ui.test.onFirst
+import androidx.compose.ui.test.onNodeWithContentDescription
 import androidx.compose.ui.test.onNodeWithTag
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
@@ -73,6 +75,15 @@ class BigCardScreenshotTest {
 
     @Test
     fun messiFrontDark() = golden("messi_front_dark", darkTheme = true) { Card(messi, null) }
+
+    /** Task 1254: the all-competitions line under the note, read as one by a screen reader. */
+    @Test
+    fun allCompetitionsFrontLight() {
+        golden("all_competitions_front_light", darkTheme = false) {
+            Card(messi.copy(allCompetitions = AllCompetitionsFixture.messi), null)
+        }
+        composeTestRule.onNodeWithContentDescription(AllCompetitionsFixture.MESSI_DESCRIPTION).assertIsDisplayed()
+    }
 
     @Test
     fun messi2009Light() = golden("messi_2009_light", darkTheme = false) { Card(messi, 2009) }

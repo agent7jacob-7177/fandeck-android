@@ -180,6 +180,24 @@ data class Athlete(
     val team: String? = null,
     @SerialName("squad_number")
     val squadNumber: Int? = null,
+    /** Career totals across all competitions, when the pack provides them. */
+    @SerialName("all_competitions")
+    val allCompetitions: AllCompetitions? = null,
+)
+
+/** Career totals across all club competitions plus senior international (DATA_FORMAT section 5). */
+@Serializable
+data class AllCompetitions(
+    @SerialName("goals")
+    val goals: Int,
+    @SerialName("appearances")
+    val appearances: Int? = null,
+    @SerialName("as_of")
+    val asOf: PartialDate? = null,
+    @SerialName("source_url")
+    val sourceUrl: String? = null,
+    @SerialName("revid")
+    val revid: Long? = null,
 )
 
 @Serializable
