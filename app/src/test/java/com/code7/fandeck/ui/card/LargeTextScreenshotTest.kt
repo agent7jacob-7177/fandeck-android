@@ -111,7 +111,10 @@ class LargeTextScreenshotTest {
             composeTestRule.onNodeWithContentDescription("League and international goals 701: club 575, country 126"),
             composeTestRule.onAllNodesWithText("Country 208", useUnmergedTree = true).onFirst(),
             composeTestRule.onAllNodesWithText("Country 126", useUnmergedTree = true).onFirst(),
-            composeTestRule.onNodeWithText("League + international · not cups or European games", useUnmergedTree = true),
+            composeTestRule.onNodeWithText(
+                "League + international · not cups or European games",
+                useUnmergedTree = true,
+            ),
         ).forEach { node ->
             node.assertIsDisplayed()
             val bounds = node.getUnclippedBoundsInRoot()
