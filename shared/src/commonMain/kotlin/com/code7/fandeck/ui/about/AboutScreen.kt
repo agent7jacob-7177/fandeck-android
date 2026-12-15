@@ -49,6 +49,7 @@ import com.code7.fandeck.resources.about_more_heading
 import com.code7.fandeck.resources.about_not_affiliated
 import com.code7.fandeck.resources.about_privacy_link
 import com.code7.fandeck.resources.about_sources_heading
+import com.code7.fandeck.resources.about_stats_name
 import com.code7.fandeck.resources.about_stats_note
 import com.code7.fandeck.resources.about_title
 import com.code7.fandeck.resources.about_version
@@ -118,7 +119,7 @@ fun AboutScreen(
                 Res.string.about_wikipedia_link,
                 AboutLinks.WIKIPEDIA,
             )
-            Body(stringResource(Res.string.about_stats_note))
+            Note(Res.string.about_stats_name, Res.string.about_stats_note)
             Source(
                 Res.string.about_commons_name,
                 Res.string.about_commons_body,
@@ -188,6 +189,23 @@ private fun Source(
         )
         Body(stringResource(body))
         Link(stringResource(link), url)
+    }
+}
+
+/** A titled paragraph without a link, styled like a [Source] entry (task 1201: what the card numbers count). */
+@Composable
+private fun Note(
+    name: org.jetbrains.compose.resources.StringResource,
+    body: org.jetbrains.compose.resources.StringResource,
+) {
+    Column {
+        Text(
+            text = stringResource(name),
+            style = MaterialTheme.typography.titleSmall,
+            fontWeight = FontWeight.Bold,
+            color = MaterialTheme.colorScheme.onBackground,
+        )
+        Body(stringResource(body))
     }
 }
 
