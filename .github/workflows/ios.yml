@@ -45,7 +45,7 @@ jobs:
           BEFORE: ${{ github.event.before }}
           AFTER: ${{ github.sha }}
           # Same list as the old workflow-level `paths:` filter.
-          PATTERN: '^(shared/|iosApp/|app/src/main/assets/content/|gradle/|[^/]*\.gradle\.kts$|gradle\.properties$|gradlew$|scripts/ios-screenshots\.sh$|scripts/appstore-flatten\.sh$|scripts/flatten-png\.swift$|\.github/workflows/ios\.yml$)'
+          PATTERN: '^(shared/|iosApp/|app/src/main/assets/content/|gradle/|[^/]*\.gradle\.kts$|gradle\.properties$|gradlew$|scripts/ios-screenshots\.sh$|scripts/ios-sim\.sh$|scripts/appstore-flatten\.sh$|scripts/flatten-png\.swift$|\.github/workflows/ios\.yml$)'
           MODE: only-matching
         run: |
           set -euo pipefail
