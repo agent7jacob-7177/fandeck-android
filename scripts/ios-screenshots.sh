@@ -5,7 +5,7 @@
 #
 # usage: scripts/ios-screenshots.sh [app] [out-dir]
 #   IOS_SIMULATOR  simulator device type (default: iPhone 18 Pro; e.g. iPhone 18 Pro Max,
-#                  iPad Pro 13-inch (M5)); a throwaway simulator of that type is created and deleted
+#                  iPad Pro 13-inch (M5)); this runner's own simulator of that type is reused (scripts/ios-sim.sh)
 #   SCREEN_WAIT    seconds to let each screen load (default 10)
 set -euo pipefail
 
@@ -15,14 +15,16 @@ BUNDLE_ID="com.code7.fandeck"
 WAIT="${SCREEN_WAIT:-10}"
 mkdir -p "$OUT"
 
-# Its own simulator of the device type IOS_SIMULATOR (default iPhone 18 Pro), created for this run and
-# deleted on exit, so parallel jobs on one Mac never share a device (tasks 1002/1005; same as WotW).
+# This runner's own simulator of the device type IOS_SIMULATOR (default iPhone 18 Pro), kept between runs:
+# a new simulator downloads about 650 MB of Siri assets on its first boot (task 1474). One per runner, so
+# parallel jobs on one Mac still never share a device (tasks 1002/1005). See scripts/ios-sim.sh.
+# shellcheck source=scripts/ios-sim.sh
+. "$(dirname "$0")/ios-sim.sh"
 SIM_TYPE="${IOS_SIMULATOR:-iPhone 18 Pro}"
-UDID="$(xcrun simctl create "fandeck-shots-$$" "$SIM_TYPE")" || { echo "FAIL: cannot create a '$SIM_TYPE' simulator"; exit 1; }
+UDID="$(ios_sim_reuse fandeck "$SIM_TYPE")" || { echo "FAIL: no '$SIM_TYPE' simulator"; exit 1; }
 cleanup() {
   local rc=$?
-  xcrun simctl shutdown "$UDID" >/dev/null 2>&1 || true
-  xcrun simctl delete "$UDID" >/dev/null 2>&1 || true
+  ios_sim_release "$UDID"
   return "$rc"
 }
 trap cleanup EXIT
@@ -33,6 +35,8 @@ xcrun simctl bootstatus "$UDID" -b >/dev/null
 xcrun simctl spawn "$UDID" defaults write com.apple.keyboard.preferences DidShowContinuousPathIntroduction -bool true
 xcrun simctl status_bar "$UDID" override --time "9:41" --batteryState charged --batteryLevel 100 \
   --cellularBars 4 --wifiBars 3 || true
+# Fresh install every run: the simulator is reused, so remove the last run's app and its data first.
+xcrun simctl uninstall "$UDID" "$BUNDLE_ID" >/dev/null 2>&1 || true
 xcrun simctl install "$UDID" "$APP"
 
 # A bundled athlete (app/src/main/assets/content/soccer/pack.json) for the lifted card.
