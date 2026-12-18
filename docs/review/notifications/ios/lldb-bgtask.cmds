@@ -1,0 +1,3 @@
+process attach --name iosApp
+e -l objc -- (void)[[BGTaskScheduler sharedScheduler] _simulateLaunchForTaskWithIdentifier:@"com.code7.fandeck.refresh"]
+process continue
