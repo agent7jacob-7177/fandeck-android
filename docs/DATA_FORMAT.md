@@ -26,7 +26,7 @@ JSON is UTF-8, snake_case keys, no trailing commas. Unknown keys are ignored by 
 
 - **QID**: a Wikidata id as a string, `"Q615"`. Athlete ids and team ids are QIDs.
 - **Partial date**: a string in one of three forms, `"2004"`, `"2004-07"` or `"2004-07-01"`. Never pad a missing month or day with `01`. Wikidata's precision decides the form: precision 9 gives a year, 10 a month, 11 a day.
-- **Sport id**: lower-case ASCII with underscores. Known ids: `soccer`, `cricket`, `baseball`, `basketball`, `american_football`, and `other` for everything else.
+- **Sport id**: lower-case ASCII with underscores. Known ids: `soccer`, `cricket`, `baseball`, `basketball`, `tennis`, `american_football`, and `other` for everything else.
 - **Missing value**: `null` or the key left out. Never an empty string, never `"unknown"`.
 
 ## 3. `index.json`
@@ -59,6 +59,8 @@ JSON is UTF-8, snake_case keys, no trailing commas. Unknown keys are ignored by 
 - `team_stat_keys` are the numbers shown next to a team in the team list and timeline. `card_stat_keys` are the keys summed over all senior club teams for the sports card. Both may be empty.
 - A sport may be listed in `sports` with no entry in `packs`: live lookup then works for it and Home shows no featured row.
 - `packs` has at most one entry per sport: the featured pack. More packs for a sport go in `extra_packs`.
+- `packs`, `extra_packs` and `club_decks` stay soccer only. The five other sports use `sport_packs` (below).
+- A sport entry may carry `card_profiles`, which says which numbers its card shows (section 5c). It is optional and soccer has none: the soccer card is unchanged.
 
 ### `extra_packs` (optional)
 
@@ -117,6 +119,57 @@ A deck that is not a file: a view over the installed extra packs, offered in the
 
 The deck holds every athlete of those packs whose `team` is one of `clubs`, each QID once (the copy from the pack whose `pack_id` sorts first, or the featured athlete when there is one). The team choice inside it lists the clubs that have athletes. A club deck with no athletes installed is not offered.
 
+### `sport_packs` (optional)
+
+```json
+"sport_packs": [
+  {
+    "sport": "cricket",
+    "pack_id": "cricket-stars",
+    "pack_version": 1,
+    "count": 60,
+    "path": "cricket/stars.json",
+    "title": "Cricket stars",
+    "featured": true
+  },
+  {
+    "sport": "basketball",
+    "pack_id": "basketball-nba-2026-27",
+    "pack_version": 1,
+    "count": 450,
+    "path": "basketball/nba-2026-27.json",
+    "title": "NBA 2026-27",
+    "featured": false
+  }
+]
+```
+
+Every pack of `cricket`, `basketball`, `tennis`, `baseball` and `american_football`, the featured star pack and the league, cup and tournament packs. Soccer is not listed here. The key may be missing or empty.
+
+| Field | Type | Required | Notes |
+|---|---|---|---|
+| `sport` | sport id | yes | One of the five sports above, and listed in `sports` |
+| `pack_id` | string | yes | `^[a-z0-9][a-z0-9-]{0,63}$`, unique in `sport_packs`, and not equal to any `pack_id` of `extra_packs` or `deck_id` of `club_decks`. The app's file name for the pack and its id in the deck choice |
+| `pack_version` | integer | yes | Only goes up, for this pack on its own |
+| `count` | integer | yes | Number of athletes in the file |
+| `path` | string | yes | Relative to the base URL, `<sport>/<name>.json`; the first part equals `sport`; never `pack.json`, never `..` or a leading `/` |
+| `title` | string | yes | Shown in the app's deck choice |
+| `featured` | boolean | yes | `true` for the sport's star pack. At most one `true` per sport; none is allowed |
+
+Sport packs are never bundled in the app: there is no `bundled` field.
+
+**Why a new key and not `packs` or `extra_packs`.** Released apps deal every sport they find in `packs` among the soccer cards, and they download every entry of `packs`. A pack of a new sport that they cannot parse (a decimal in `stats`, an unknown shape) marks the whole update failed, and then the index is never installed, so new soccer entries stop arriving too. One pack they cannot parse stops their index from updating. Unknown keys are ignored by them (`ignoreUnknownKeys`), so `sport_packs` is invisible to every released app, and soccer keeps updating as before.
+
+App rules for sport packs:
+
+- Every sport is on by default, for new and for existing users. The user can switch a sport off. A sport switched off is not downloaded, and its packs are not dealt, searched or listed.
+- Featured packs (`featured: true`) of sports that are on download by default, when the index lists a higher `pack_version` than the installed copy.
+- League packs (`featured: false`) download when the user opens that deck in the deck choice, and are then kept up to date like the featured packs.
+- A pack is installed only if it parses, its `pack_id` and `sport` match the index entry, `athletes` is not empty and its `pack_version` is higher than the installed copy's. It is stored as downloaded at `files/content/sport/<pack_id>.json`; offline, or when a download fails, the last good copy stays.
+- A failed sport pack never blocks the index or the other packs. The index is installed after the soccer packs as before, whether or not any `sport_packs` download failed; a sport pack that failed is tried again at the next update. A sport pack the installed index no longer lists is not loaded.
+- Athletes are merged by `id` within one sport: a featured pack athlete wins over the same QID in a league pack, and between two league packs the `pack_id` that sorts first wins. One person is one card per sport.
+- The featured deal draws only `reviewed: true` athletes, from the featured packs of the sports that are on. A league pack is dealt only when the user picks it as the deck.
+
 ## 4. `pack.json`
 
 ```json
@@ -156,6 +209,23 @@ The same shape as a pack, plus `pack_id` and `title`, which must equal the index
 - `facts` may have fewer than 3 entries, or none.
 - The pack data rules of section 5 apply as to any pack.
 
+## 4b. Sport pack file
+
+```json
+{
+  "schema_version": 1,
+  "pack_id": "cricket-stars",
+  "pack_version": 1,
+  "sport": "cricket",
+  "title": "Cricket stars",
+  "generated_at": "2026-12-22T00:00:00Z",
+  "licence": "CC BY-SA 4.0",
+  "athletes": [ { "...": "Athlete, section 5" } ]
+}
+```
+
+The shape of an extra pack file (4a), for a pack listed in `sport_packs`. `pack_id`, `sport` and `title` must equal the index entry's, and every athlete's `sport` equals the file's `sport`. A featured pack follows the rules of a featured pack (section 4): every athlete `reviewed: true`, `review.status` `approved`, at least 3 facts. A league pack follows 4a, except that `team` is optional (when present, the deck's team filter groups by it).
+
 ## 5. Athlete
 
 | Field | Type | Required | Notes |
@@ -182,7 +252,10 @@ The same shape as a pack, plus `pack_id` and `title`, which must equal the index
 | `review` | Review | pack only | |
 | `team` | string | extra packs: yes; otherwise no | The team this pack lists the athlete for, as a display name, e.g. "Argentina". In the World Cup 2026 pack, the national team's country name. The app's deck filter groups by it, exactly as written |
 | `squad_number` | integer | no | Shirt number in that team's squad, 1 to 99. Left out when not known |
-| `all_competitions` | AllCompetitions | no | Career totals across all club competitions plus senior international |
+| `all_competitions` | AllCompetitions | no | Career totals across all club competitions plus senior international. Soccer only |
+| `career_stats` | array of CareerStats | no | Numbers by scope, for the five sports other than soccer (section 5b). Left out when there are none |
+
+**The sport of a card comes from the player list** (`content/lists/<sport>.csv`), never from Wikidata. A person can be an athlete in two sports on Wikidata (Patrick Mahomes) and is then one card in each list's sport, with that sport's `positions` and `career_stats` only.
 
 **Text**: `{"text": "...", "source_url": "https://en.wikipedia.org/wiki/...", "licence": "CC BY-SA 4.0"}`
 
@@ -308,6 +381,234 @@ Handles are stored without `@` and without a URL. In a pack, every handle has be
 - `tools/content/rebuild_extras.py` copies awards, birthplaces and totals from the drafts into the extra packs and raises the version of each pack that changed.
 - **Award corrections.** An entry in `content/overrides/<sport>.json` can hold `awards`: `{"op": "add" | "remove", "name", "years": ["2016"], "source_url", "note"}`. The year is that of the award's edition; a season award (Golden Boot, PFA, Pichichi) counts for the year the season ended. The major awards of the 60 featured players were checked against the awards' own pages on 2026-12-21.
 
+## 5b. Career stats (cricket, basketball, tennis, baseball, American football)
+
+```json
+"career_stats": [
+  {
+    "scope": "ODI",
+    "stats": {"runs": "15449", "batting_average": "58.74"},
+    "as_of": "2026-12-14",
+    "source_url": "https://en.wikipedia.org/wiki/Virat_Kohli",
+    "revid": 1392413243
+  }
+]
+```
+
+One block per scope (a format, a league, "Singles"). A block has:
+
+- `scope`: one of the sport's allowed scopes below. At most one block per scope.
+- `stats`: a map from the sport's stat keys to strings. The value is plain text exactly as the source shows it, without thousands separators (`"9230"`, not `"9,230"`). Decimals keep the source's form: `".291"` stays `".291"` (no leading zero added), `"2.61"`, `"130.5"`. A win-loss record is written with an ASCII hyphen: `"33-19"`, never an en dash. A missing value is left out of the map, never `""`, never `"0"` for unknown. The map may be empty only if the block is left out instead.
+- `as_of`: partial date the numbers are current to. A date when the source gives one ("As of 14 December 2026"). When it names a season or a year ("through 2025-26", "to 2026 week 15"), the year in which the last counted season ended (`"2026"`); the week is not stored.
+- `source_url`: the Wikipedia article (a `#fragment` is allowed) whose base URL is listed in `sources`.
+- `revid`: integer MediaWiki revision id the numbers were read from.
+
+`TeamSpell.stats` stays whole numbers and is not used for these five sports. `all_competitions` is not used for them.
+
+Stat key kinds: `count` (a whole or half number that adds up, e.g. runs, sacks `130.5`), `average` (an average, rate or rating), `record` (win-loss, ranking). Only `count` keys may be summed over scopes or keys by a card profile (section 5c); an `average` or `record` never is.
+
+The sport's scopes and keys are the whole list: a key or scope not listed is invalid. A card shows what it covers and the `as_of` date.
+
+### Cricket
+
+**Scopes:** `Test`, `ODI`, `T20I` (women's formats use the same names. No IPL or other league scope).
+
+| key | label | kind |
+|---|---|---|
+| `matches` | Matches | count |
+| `runs` | Runs | count |
+| `hundreds` | Hundreds | count |
+| `batting_average` | Batting average | average |
+| `wickets` | Wickets | count |
+| `bowling_average` | Bowling average | average |
+| `five_wicket_hauls` | 5-wicket hauls | count |
+
+### Basketball
+
+**Scopes:** `NBA`, `WNBA` (regular season).
+
+| key | label | kind |
+|---|---|---|
+| `games` | Games | count |
+| `points_per_game` | Points per game | average |
+| `rebounds_per_game` | Rebounds | average |
+| `assists_per_game` | Assists | average |
+
+### Tennis
+
+**Scopes:** `Singles`.
+
+| key | label | kind |
+|---|---|---|
+| `australian_open_titles` | Australian Open titles | count |
+| `french_open_titles` | French Open titles | count |
+| `wimbledon_titles` | Wimbledon titles | count |
+| `us_open_titles` | US Open titles | count |
+| `singles_titles` | Singles titles | count |
+| `win_loss` | Won-lost | record |
+| `best_ranking` | Best ranking | record |
+
+`best_ranking` is the number (`"1"`); the card shows it as "No. 1". A Grand Slam title count of a tournament the player never won is `"0"` when the source says so. A card profile may sum the four Grand Slam keys and counts a missing one as 0, because infoboxes list the Slams won; this rests on the infobox reader (task B3) confirming it.
+
+### Baseball
+
+**Scopes:** `MLB`, `NPB`.
+
+| key | label | kind |
+|---|---|---|
+| `home_runs` | Home runs | count |
+| `batting_average` | Batting average | average |
+| `rbi` | RBI | count |
+| `hits` | Hits | count |
+| `win_loss` | Won-lost | record |
+| `era` | Earned run average | average |
+| `strikeouts` | Strikeouts | count |
+
+### American football
+
+**Scopes:** `NFL`.
+
+| key | label | kind |
+|---|---|---|
+| `games` | Games | count |
+| `passing_yards` | Passing yards | count |
+| `passing_touchdowns` | Passing touchdowns | count |
+| `passing_interceptions` | Interceptions thrown | count |
+| `passer_rating` | Passer rating | average |
+| `rushing_yards` | Rushing yards | count |
+| `rushing_touchdowns` | Rushing touchdowns | count |
+| `carries` | Carries | count |
+| `receiving_yards` | Receiving yards | count |
+| `receiving_touchdowns` | Receiving touchdowns | count |
+| `receptions` | Receptions | count |
+| `tackles` | Tackles | count |
+| `sacks` | Sacks | count |
+| `interceptions` | Interceptions | count |
+| `forced_fumbles` | Forced fumbles | count |
+
+Honours (Pro Bowls, titles, MVPs, All-Star selections) are not `career_stats`. They are `awards`, one entry per year, and a card profile counts them (section 5c).
+
+## 5c. Card profiles
+
+`card_profiles` is a list in a sport's entry of `sports` (section 3). It says which numbers the card shows for which kind of player. The soccer entry has none.
+
+```json
+"card_profiles": [
+  {
+    "id": "bowler",
+    "positions": ["bowler"],
+    "covers": "Internationals",
+    "hero": [
+      {"key": "wickets", "label": "Wickets", "scopes": ["Test", "ODI", "T20I"], "combine": "sum", "split": true}
+    ],
+    "tiles": [
+      {"key": "matches", "label": "Matches", "scopes": ["Test", "ODI", "T20I"], "combine": "sum"},
+      {"key": "bowling_average", "label": "Test average", "scopes": ["Test"], "combine": "single"}
+    ]
+  }
+]
+```
+
+| Field | Type | Required | Notes |
+|---|---|---|---|
+| `id` | string | yes | Unique in the sport |
+| `positions` | array of string | yes | Positions or position groups (section 5d) this profile applies to. Empty = the default profile. At most one default, and it is last |
+| `covers` | string | no | Text under the numbers, shown with the `as_of` date. `{scope}` becomes the scope the number came from. Without it the card shows the scope names |
+| `hero` | array, 1 or 2 | yes | The large numbers |
+| `tiles` | array, 0 to 6 | yes | The smaller numbers, in order. Profiles in this file use 3 or fewer; a card layout for more than 3 needs approved mockups |
+
+A **hero** or **tile** is one of:
+
+- `{"key", "label", "scopes", "combine", "split"}`: `key` is one stat key of the sport; `scopes` is a non-empty list of that sport's scopes; `combine` is `sum` (add the key over the athlete's blocks in `scopes`) or `single` (the value from the first scope in `scopes` the athlete has); `split` (hero only, default `false`) shows the parts, one per scope, under a sum.
+- hero only: `{"keys": [{"key", "label"}, ...], "label", "scopes", "combine": "sum", "split"}`: adds several keys of one scope (tennis: the four Grand Slams); `split` shows one part per key, with the key's `label` as the part's name.
+- tile only: `{"award": "<Award name>", "label"}`: the number of entries in `awards` with exactly that name.
+
+Rules:
+
+- `sum` is allowed only for `count` keys. Averages, rates, ratings and records are `single`, always.
+- A sum is shown only if every block of the athlete in `scopes` has the key (a scope the athlete has no block for adds nothing). Otherwise the number is left out; it is never a partial total presented as the whole. The exception is the tennis Grand Slam keys (section 5b), where a missing key counts as 0.
+- A number the athlete does not have is left out and the tile is skipped. Nothing is guessed.
+- The profile for an athlete is the first one in the list whose `positions` contains one of the athlete's positions or the group of one of them; otherwise the default; otherwise the card has no stats block.
+
+## 5d. Positions of the five sports
+
+Same style as the soccer vocabulary (section 5, pack data rules): lower case, a position may name a group, and a position comes just before its group in an athlete's `positions`. The group is optional in an athlete's list. Tennis has no positions: `positions` is `[]`.
+
+### Cricket
+
+| position | group |
+|---|---|
+| `batter` | |
+| `opening batter` | `batter` |
+| `top-order batter` | `batter` |
+| `middle-order batter` | `batter` |
+| `lower-order batter` | `batter` |
+| `bowler` | |
+| `fast bowler` | `bowler` |
+| `medium-pace bowler` | `bowler` |
+| `spin bowler` | `bowler` |
+| `all-rounder` | |
+| `batting all-rounder` | `all-rounder` |
+| `bowling all-rounder` | `all-rounder` |
+| `wicket-keeper` | |
+
+### Basketball
+
+| position | group |
+|---|---|
+| `guard` | |
+| `point guard` | `guard` |
+| `shooting guard` | `guard` |
+| `forward` | |
+| `small forward` | `forward` |
+| `power forward` | `forward` |
+| `center` | |
+
+### Baseball
+
+| position | group |
+|---|---|
+| `pitcher` | |
+| `starting pitcher` | `pitcher` |
+| `relief pitcher` | `pitcher` |
+| `closer` | `pitcher` |
+| `catcher` | |
+| `infielder` | |
+| `first baseman` | `infielder` |
+| `second baseman` | `infielder` |
+| `third baseman` | `infielder` |
+| `shortstop` | `infielder` |
+| `outfielder` | |
+| `left fielder` | `outfielder` |
+| `center fielder` | `outfielder` |
+| `right fielder` | `outfielder` |
+| `designated hitter` | |
+
+### American football
+
+| position | group |
+|---|---|
+| `quarterback` | |
+| `running back` | |
+| `fullback` | `running back` |
+| `wide receiver` | |
+| `tight end` | |
+| `offensive lineman` | |
+| `offensive tackle` | `offensive lineman` |
+| `offensive guard` | `offensive lineman` |
+| `center` | `offensive lineman` |
+| `defensive lineman` | |
+| `defensive end` | `defensive lineman` |
+| `defensive tackle` | `defensive lineman` |
+| `linebacker` | |
+| `inside linebacker` | `linebacker` |
+| `outside linebacker` | `linebacker` |
+| `defensive back` | |
+| `cornerback` | `defensive back` |
+| `safety` | `defensive back` |
+| `kicker` | |
+| `punter` | |
+
 ## 6. Timeline (derived, not stored)
 
 The app builds the timeline from one athlete. Each entry has a partial date, a kind and a text:
@@ -320,6 +621,8 @@ The app builds the timeline from one athlete. Each entry has a partial date, a k
 6. death, from `death_date`.
 
 Entries sort by date, oldest first. A year-only date sorts before a fuller date in the same year. Entries with the same date keep the order of the list above. Entries without a date are left out of the timeline and stay visible in the team and award lists.
+
+Tennis has no clubs: `teams` may be empty, the card shows the country (`countries`), and the timeline is built from birth, `awards`, `events` and death only. Every other sport with an empty `teams` list is treated the same way.
 
 ## 7. Live lookup mapping (Wikidata to Athlete)
 
