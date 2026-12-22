@@ -58,6 +58,46 @@ def fetch_wikitext(title: str, sleep: float = 2.0) -> dict:
     return out
 
 
+def fetch_many(titles: list[str], sleep: float = 1.5, batch: int = 25) -> dict[str, dict]:
+    """{title: {"title", "revid", "timestamp", "wikitext"}} of the current revisions, uncached, many per request."""
+    out: dict[str, dict] = {}
+    for start in range(0, len(titles), batch):
+        asked = {t.replace("_", " "): t for t in titles[start:start + batch]}
+        params = {"action": "query", "prop": "revisions", "rvprop": "ids|timestamp|content", "rvslots": "main",
+                  "titles": "|".join(asked), "redirects": 1, "format": "json", "formatversion": 2}
+        more: dict = {}
+        while True:
+            data = _post(params | more)
+            source: dict[str, str] = {}
+            for step in data["query"].get("normalized", []) + data["query"].get("redirects", []):
+                source[step["to"]] = source.get(step["from"], step["from"])
+            for page in data["query"]["pages"]:
+                title = asked.get(page["title"]) or asked.get(source.get(page["title"], ""))
+                if title and page.get("revisions"):
+                    rev = page["revisions"][0]
+                    out[title] = {"title": page["title"], "revid": rev["revid"], "timestamp": rev["timestamp"],
+                                  "wikitext": rev["slots"]["main"]["content"]}
+            if "continue" not in data:
+                break
+            more = data["continue"]
+        time.sleep(sleep)
+    return out
+
+
+def _post(params: dict) -> dict:
+    """One MediaWiki API answer; waits when Wikipedia asks for it (429, 503)."""
+    body = urllib.parse.urlencode(params).encode()
+    for attempt in range(6):
+        try:
+            with urllib.request.urlopen(urllib.request.Request(API, data=body, headers={"User-Agent": UA}), timeout=120) as resp:
+                return json.load(resp)
+        except urllib.error.HTTPError as e:
+            if e.code not in (429, 503) or attempt == 5:
+                raise
+            time.sleep(float(e.headers.get("Retry-After") or 0) or 20 * (attempt + 1))
+    raise AssertionError("unreachable")
+
+
 def _infobox(wikitext: str) -> str | None:
     m = re.search(r"\{\{\s*Infobox (football biography|footballer)", wikitext, re.I)
     if not m:

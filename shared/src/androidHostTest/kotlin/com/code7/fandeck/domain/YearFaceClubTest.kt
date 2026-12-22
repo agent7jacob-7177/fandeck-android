@@ -17,7 +17,7 @@ class YearFaceClubTest {
             id = "soccer",
             name = "Soccer",
             positionLabel = "Position",
-            teamStatKeys = listOf(StatKey("appearances", "Apps"), StatKey("goals", "Goals")),
+            teamStatKeys = listOf(StatKey("appearances", "Appearances"), StatKey("goals", "Goals")),
         )
 
     private fun spell(

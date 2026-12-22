@@ -192,6 +192,15 @@ data class AllCompetitions(
     val goals: Int,
     @SerialName("appearances")
     val appearances: Int? = null,
+    /** The league and senior international parts of the totals; the rest is cups. All four or none. */
+    @SerialName("league_goals")
+    val leagueGoals: Int? = null,
+    @SerialName("league_appearances")
+    val leagueAppearances: Int? = null,
+    @SerialName("country_goals")
+    val countryGoals: Int? = null,
+    @SerialName("country_appearances")
+    val countryAppearances: Int? = null,
     @SerialName("as_of")
     val asOf: PartialDate? = null,
     @SerialName("source_url")

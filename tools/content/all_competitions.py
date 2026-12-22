@@ -27,7 +27,13 @@ MONTHS = {
     "september": 9, "october": 10, "november": 11, "december": 12,
 }
 YOUTH_TEAM_RE = re.compile(r"under-\d+|\bu-?\d{2}\b|\bolympic|\bB$", re.IGNORECASE)
+# National rows that are no senior FIFA team: youth, B and Olympic sides, regional selections.
+NOT_COUNTRY_RE = re.compile(
+    YOUTH_TEAM_RE.pattern + r"|\byouth\b|universiade|\bA['\u2019]|\bfutsal\b|\bbeach\b|^great britain"
+    r"|^(catalonia|basque country|galicia|andalusia|brittany|corsica|occitania|canary islands|community of madrid)\b",
+    re.IGNORECASE)
 CARD_STAT_KINDS = {"club", "national"}
+CAREER_TOTAL_LABELS = {"career total", "career totals", "total career"}
 
 
 # ---------------------------------------------------------------------------
@@ -323,20 +329,49 @@ def _extract_apps_goals(cells: list[dict], trailing: int) -> tuple[int | None, i
     return apps, goals
 
 
+def _league_pair(cells: list[dict], state_league: bool = False) -> tuple[int | None, int | None]:
+    """(appearances, goals) of the League columns: the first two numbers side by side in a row.
+
+    A bare season ("2015") in front of them is not a number of games. With `state_league` (Brazil) the next
+    two columns are the state championship, which infoboxes count as league matches too; a dash adds nothing.
+    """
+    values = [_parse_int(c["content"]) for c in cells]
+    for i, (apps, goals) in enumerate(zip(values, values[1:])):
+        if apps is not None and goals is not None and not (i < 2 and apps >= 1850):
+            state = values[i + 2:i + 4] if state_league else []
+            if len(state) == 2 and None not in state:
+                return apps + state[0], goals + state[1]
+            return apps, goals
+    return None, None
+
+
+def _has_state_league(rows: list[dict]) -> bool:
+    """Whether the column right after League is the (Brazilian) state championship."""
+    for row in rows[:3]:
+        labels = [_clean_cell(c["content"]).lower() for c in row["cells"]]
+        if "league" in labels:
+            after = labels[labels.index("league") + 1:]
+            return bool(after) and "state" in after[0]
+    return False
+
+
+def _minus(value: int | None, part: int | None) -> int | None:
+    return value - part if value is not None and part is not None else None
+
+
 # ---------------------------------------------------------------------------
 # Club & international parsers
 # ---------------------------------------------------------------------------
 
 
-def _reserve_totals(rows: list[dict], trailing: int) -> tuple[int | None, int | None]:
-    """(appearances, goals) of the club table's reserve-team season rows.
+def _reserve_totals(rows: list[dict], trailing: int, state: bool = False) -> tuple[int | None, int | None, int | None, int | None]:
+    """(appearances, goals, league appearances, league goals) of the club table's reserve-team season rows.
 
     Wikipedia's "Career total" includes reserve sides (Barcelona B, Monaco II); published career totals do
     not. A club cell covers `rowspan` rows. Its own "Total" header row is skipped, the season rows add up.
     None for a number that can't be read.
     """
-    apps: int | None = 0
-    goals: int | None = 0
+    sums: list[int | None] = [0, 0, 0, 0]
     left = 0
     for row in rows:
         first = row["cells"][0]
@@ -348,14 +383,13 @@ def _reserve_totals(rows: list[dict], trailing: int) -> tuple[int | None, int | 
         left -= 1
         if first["header"]:
             continue
-        row_apps, row_goals = _extract_apps_goals(row["cells"], trailing)
-        apps = apps + row_apps if apps is not None and row_apps is not None else None
-        goals = goals + row_goals if goals is not None and row_goals is not None else None
-    return apps, goals
+        values = (*_extract_apps_goals(row["cells"], trailing), *_league_pair(row["cells"], state))
+        sums = [a + b if a is not None and b is not None else None for a, b in zip(sums, values)]
+    return sums[0], sums[1], sums[2], sums[3]
 
 
 def _parse_club_tables(tables: list[str]) -> dict | None:
-    """Return {apps, goals, raw} of the 'Career total' row less the reserve-team rows, or None."""
+    """The 'Career total' row less the reserve-team rows: {apps, goals, league_apps, league_goals, raw}, or None."""
     for table in tables:
         rows = _parse_rows(table)
         trailing = _header_trailing_non_stat_cols(rows)
@@ -363,14 +397,44 @@ def _parse_club_tables(tables: list[str]) -> dict | None:
             continue
         for row in rows:
             first_label = _clean_cell(row["cells"][0]["content"]).lower()
-            if first_label == "career total":
+            if first_label in CAREER_TOTAL_LABELS:
                 apps, goals = _extract_apps_goals(row["cells"], trailing)
-                reserve_apps, reserve_goals = _reserve_totals(rows, trailing)
-                if goals is None or reserve_goals is None:
+                state = _has_state_league(rows)
+                league_apps, league_goals = _league_pair(row["cells"][1:], state)
+                r_apps, r_goals, r_league_apps, r_league_goals = _reserve_totals(rows, trailing, state)
+                if goals is None or r_goals is None:
                     return None
-                apps = apps - reserve_apps if apps is not None and reserve_apps is not None else None
-                return {"apps": apps, "goals": goals - reserve_goals, "raw": row["raw"]}
+                return {"apps": _minus(apps, r_apps), "goals": goals - r_goals,
+                        "league_apps": _minus(league_apps, r_league_apps),
+                        "league_goals": _minus(league_goals, r_league_goals), "raw": row["raw"]}
     return None
+
+
+def _country(table: dict | None, infobox: dict | None) -> dict | None:
+    """The country numbers: the table's when the infobox agrees, else the infobox's.
+
+    A table can lag behind, or hold a second team in the next columns (Spain and Catalonia). Numbers the
+    infobox does not know at all are not used.
+    """
+    if table is None or infobox is None or table["apps"] is None:
+        return infobox if table is None else table
+    if abs(table["apps"] - infobox["apps"]) <= 3 and abs(table["goals"] - infobox["goals"]) <= 2:
+        return table
+    return infobox if infobox["apps"] else None
+
+
+def _infobox_country(wikitext: str) -> dict | None:
+    """Senior caps and goals from the infobox, for an article without an international table.
+
+    0 and 0 when the infobox lists no senior national team; None when its numbers can't be read.
+    """
+    if cs._infobox(wikitext) is None:
+        return None
+    rows = [r for r in cs.parse_infobox(wikitext)["national"] if r["team"] and not NOT_COUNTRY_RE.search(r["team"])]
+    if any(r["apps"] is None or r["goals"] is None for r in rows):
+        return None
+    return {"apps": sum(r["apps"] for r in rows), "goals": sum(r["goals"] for r in rows),
+            "raw": "; ".join(f"infobox {r['years']} {r['team']} {r['apps']}/{r['goals']}" for r in rows)}
 
 
 def _parse_international_tables(tables: list[str]) -> dict | None:
@@ -438,13 +502,13 @@ def parse_career_stats(
         elif heading in ("international", "international career", "international statistics"):
             intl_texts.append(body)
 
-    if not club_texts or not intl_texts:
+    if not club_texts:
         return None
 
     club_tables = [t for txt in club_texts for t in _extract_tables(txt)]
     intl_tables = [t for txt in intl_texts for t in _extract_tables(txt)]
     club = _parse_club_tables(club_tables)
-    intl = _parse_international_tables(intl_tables)
+    intl = _country(_parse_international_tables(intl_tables), _infobox_country(wikitext))
     if club is None or intl is None:
         return None
 
@@ -469,7 +533,54 @@ def parse_career_stats(
     }
     if club["apps"] is not None and intl["apps"] is not None:
         out["appearances"] = club["apps"] + intl["apps"]
+    parts = {"league_goals": club["league_goals"], "league_appearances": club["league_apps"],
+             "country_goals": intl["goals"], "country_appearances": intl["apps"]}
+    if ("appearances" in out and all(v is not None and v >= 0 for v in parts.values())
+            and club["goals"] >= parts["league_goals"] and club["apps"] >= parts["league_appearances"]):
+        out.update(parts)
     return out
+
+
+# An older table that also has fewer matches than the infobox was not kept up to date.
+MAX_TABLE_AGE_DAYS = 200
+
+
+def missing_seasons(parsed: dict, wikitext: str, known_league: int = 0) -> str | None:
+    """Why the career table looks incomplete, or None.
+
+    Some tables lack whole seasons or clubs, so their total is too low. The infobox lists the league matches
+    and goals of every club: a table that differs by more than 5% (or 3) is not used, unless it covers
+    `known_league`, the league matches of a reviewed card (an infobox can be wrong too).
+    """
+    if "league_appearances" not in parsed:
+        return "no league and country split"
+    rows = [c for c in cs.parse_infobox(wikitext)["clubs"]
+            if is_senior_team(c["team"]) and is_senior_team(c["link"] or "")]
+    infobox = sum(c["apps"] or 0 for c in rows)
+    goals = sum(c["goals"] or 0 for c in rows)
+    league = parsed["league_appearances"]
+    if 0 < known_league <= league <= 1.05 * known_league + 3:
+        return None
+    if abs(league - infobox) > max(3, 0.05 * infobox):
+        return f"table has {league} league matches, infobox {infobox}"
+    if abs(parsed["league_goals"] - goals) > max(3, 0.05 * goals):
+        return f"table has {parsed['league_goals']} league goals, infobox {goals}"
+    age = (datetime.date.today() - datetime.date.fromisoformat(parsed["as_of"])).days
+    if age > MAX_TABLE_AGE_DAYS and league < infobox:
+        return f"table is from {parsed['as_of']} and has {league} league matches, infobox {infobox}"
+    return None
+
+
+# The keys an athlete's `all_competitions` block carries (DATA_FORMAT section 4).
+BLOCK_KEYS = ("goals", "appearances", "league_goals", "league_appearances", "country_goals", "country_appearances",
+              "as_of", "source_url", "revid")
+
+NUMBER_KEYS = BLOCK_KEYS[:6]
+
+
+def block(parsed: dict) -> dict:
+    """The `all_competitions` block of a parsed article."""
+    return {k: parsed[k] for k in BLOCK_KEYS if k in parsed}
 
 
 # ---------------------------------------------------------------------------
@@ -484,6 +595,12 @@ def card_goals(athlete: dict) -> int:
         for t in athlete.get("teams", [])
         if t.get("kind") in CARD_STAT_KINDS and is_senior_team(t.get("team_name", ""))
     )
+
+
+def card_league_appearances(athlete: dict) -> int:
+    """League matches of the card's club spells."""
+    return sum((t.get("stats") or {}).get("appearances") or 0 for t in athlete.get("teams", [])
+               if t.get("kind") == "club" and is_senior_team(t.get("team_name", "")))
 
 
 def select_athletes(pack: dict, top: int | None = None) -> list[dict]:

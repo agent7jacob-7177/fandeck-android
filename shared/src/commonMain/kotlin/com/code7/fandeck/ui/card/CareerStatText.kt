@@ -2,103 +2,63 @@ package com.code7.fandeck.ui.card
 
 import androidx.compose.runtime.Composable
 import com.code7.fandeck.data.model.AllCompetitions
-import com.code7.fandeck.domain.CareerStat
+import com.code7.fandeck.domain.CareerTotal
 import com.code7.fandeck.resources.Res
-import com.code7.fandeck.resources.card_all_competitions
-import com.code7.fandeck.resources.card_all_competitions_as_of
-import com.code7.fandeck.resources.card_all_competitions_description
-import com.code7.fandeck.resources.card_all_competitions_games
-import com.code7.fandeck.resources.card_all_competitions_source
-import com.code7.fandeck.resources.card_career_stat_description
-import com.code7.fandeck.resources.card_career_stat_description_club
-import com.code7.fandeck.resources.card_career_stat_description_country
-import com.code7.fandeck.resources.card_career_stat_description_split
 import com.code7.fandeck.resources.card_photo_separator
-import com.code7.fandeck.resources.card_split_both
-import com.code7.fandeck.resources.card_split_club
-import com.code7.fandeck.resources.card_split_country
+import com.code7.fandeck.resources.card_total_as_of
+import com.code7.fandeck.resources.card_total_description
+import com.code7.fandeck.resources.card_total_description_no_cups
+import com.code7.fandeck.resources.card_total_part_country
+import com.code7.fandeck.resources.card_total_part_cups
+import com.code7.fandeck.resources.card_total_part_league
+import com.code7.fandeck.resources.card_total_source
+import org.jetbrains.compose.resources.StringResource
 import org.jetbrains.compose.resources.stringResource
 
-/** "Club 771 · Country 234", or only the side that has numbers. */
-@Composable
-internal fun splitLine(stat: CareerStat): String {
-    val club = stat.club
-    val country = stat.country
-    return when {
-        club != null && country != null -> stringResource(Res.string.card_split_both, club, country)
-        club != null -> stringResource(Res.string.card_split_club, club)
-        country != null -> stringResource(Res.string.card_split_country, country)
-        else -> ""
-    }
+private const val GROUP = 3
+
+/** "1,351": the app's text is English, so the separator is too. */
+internal fun grouped(value: Int): String =
+    value
+        .toString()
+        .reversed()
+        .chunked(GROUP)
+        .joinToString(",")
+        .reversed()
+
+/** Where a total comes from. */
+internal enum class Part(
+    val label: StringResource,
+) {
+    LEAGUE(Res.string.card_total_part_league),
+    CUPS(Res.string.card_total_part_cups),
+    COUNTRY(Res.string.card_total_part_country),
 }
 
-/** "Club 771" and "Country 234" as separate lines (the large-text face), only the sides that have numbers. */
+/** The parts to show, in order. A part that is 0 says nothing and is left out. */
+internal fun parts(total: CareerTotal): List<Pair<Part, Int>> =
+    listOf(Part.LEAGUE to total.league, Part.CUPS to total.cups, Part.COUNTRY to total.country)
+        .mapNotNull { (part, value) -> value?.takeIf { it > 0 }?.let { part to it } }
+
+/** "League 613". */
 @Composable
-internal fun splitParts(stat: CareerStat): List<String> =
-    listOfNotNull(
-        stat.club?.let { stringResource(Res.string.card_split_club, it) },
-        stat.country?.let { stringResource(Res.string.card_split_country, it) },
-    )
+internal fun partText(part: Pair<Part, Int>): String = stringResource(part.first.label, grouped(part.second))
 
-/** "Career appearances 1005: club 771, country 234". */
+/** "Goals in all competitions 991: League 613, Cups 232, Country 146". */
 @Composable
-internal fun careerDescription(stat: CareerStat): String {
-    val label = stat.key.label.lowercase()
-    val club = stat.club
-    val country = stat.country
-    return when {
-        club != null && country != null -> {
-            stringResource(Res.string.card_career_stat_description_split, label, stat.career, club, country)
-        }
-
-        club != null -> {
-            stringResource(Res.string.card_career_stat_description_club, label, stat.career, club)
-        }
-
-        country != null -> {
-            stringResource(Res.string.card_career_stat_description_country, label, stat.career, country)
-        }
-
-        else -> {
-            stringResource(Res.string.card_career_stat_description, label, stat.career)
-        }
-    }
+internal fun totalDescription(total: CareerTotal): String {
+    val text =
+        if (total.cups == null) Res.string.card_total_description_no_cups else Res.string.card_total_description
+    val sum = stringResource(text, total.key.label, grouped(total.total))
+    val split = parts(total).map { partText(it) }
+    return if (split.isEmpty()) sum else split.joinToString(", ", prefix = "$sum: ")
 }
 
-/** Joins the present all-competitions detail parts with [separator], or null when none exist. */
-internal fun allCompetitionsDetail(
-    games: String?,
-    asOf: String?,
-    source: String?,
-    separator: String = " · ",
-): String? = listOfNotNull(games, asOf, source).takeIf { it.isNotEmpty() }?.joinToString(separator)
-
-/** "1351 games · as of 12 Dec 2026 · Wikipedia", leaving out missing parts, or null if none exist. */
+/** "As of 20 Dec 2026 · Wikipedia", or null without a date. */
 @Composable
-internal fun allCompetitionsDetail(
-    allCompetitions: AllCompetitions,
-    separator: String = " ${stringResource(Res.string.card_photo_separator)} ",
-): String? =
-    allCompetitionsDetail(
-        games = allCompetitions.appearances?.let { stringResource(Res.string.card_all_competitions_games, it) },
-        asOf =
-            allCompetitions.asOf?.let {
-                stringResource(Res.string.card_all_competitions_as_of, formatDate(it, currentLocale()))
-            },
-        source =
-            allCompetitions.sourceUrl
-                ?.takeIf { it.isNotBlank() }
-                ?.let { stringResource(Res.string.card_all_competitions_source) },
-        separator = separator,
-    )
-
-/** "All competitions: 989 goals, 1351 games, as of 12 Dec 2026, Wikipedia". */
-@Composable
-internal fun allCompetitionsDescription(allCompetitions: AllCompetitions): String {
-    val detail = allCompetitionsDetail(allCompetitions, separator = ", ")
-    return if (detail != null) {
-        stringResource(Res.string.card_all_competitions_description, allCompetitions.goals, detail)
-    } else {
-        stringResource(Res.string.card_all_competitions, allCompetitions.goals)
+internal fun totalSource(allCompetitions: AllCompetitions): String? =
+    allCompetitions.asOf?.let {
+        val date = stringResource(Res.string.card_total_as_of, formatDate(it, currentLocale()))
+        val separator = stringResource(Res.string.card_photo_separator)
+        "$date $separator ${stringResource(Res.string.card_total_source)}"
     }
-}

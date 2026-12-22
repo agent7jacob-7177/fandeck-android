@@ -151,3 +151,24 @@ def test_parse_infobox_without_a_box():
 def test_title_from_url():
     assert cs.title_from_url("https://en.wikipedia.org/wiki/Marta_(footballer)") == "Marta_(footballer)"
     assert cs.title_from_url("https://en.wikipedia.org/wiki/Xavi_Hern%C3%A1ndez") == "Xavi_Hernández"
+
+
+def _award(op_name, name, years):
+    return {"op": op_name, "name": name, "years": years, "source_url": "https://en.wikipedia.org/wiki/X", "note": "n"}
+
+
+def test_award_ops_add_missing_years_and_remove_wrong_ones():
+    awards = [{"name": "Ballon d'Or", "year": "2008-12"}, {"name": "Golden Boot", "year": "2007"}, {"name": "Golden Shoe"}]
+    entry = {"awards": [_award("add", "Ballon d'Or", ["2008", "2016"]), _award("remove", "Golden Boot", ["2007"]),
+                        _award("add", "Golden Boot", ["2008"]), _award("add", "Golden Shoe", ["2014"]),
+                        _award("remove", "Not there", ["2001"])]}
+    assert ov.apply_award_overrides(awards, entry) == [
+        {"name": "Ballon d'Or", "year": "2008-12"}, {"name": "Ballon d'Or", "year": "2016"},
+        {"name": "Golden Boot", "year": "2008"}, {"name": "Golden Shoe", "year": "2014"}]
+    assert len(awards) == 3 and ov.apply_award_overrides(awards, None) == awards
+
+
+def test_award_ops_are_validated():
+    assert ov._award_problems({"awards": [_award("add", "A", ["2016"])]}, "x") == []
+    bad = {"op": "set", "name": "A", "years": [], "source_url": "http://x", "note": "n"}
+    assert len(ov._award_problems({"awards": [bad]}, "x")) == 3

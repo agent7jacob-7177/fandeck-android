@@ -65,7 +65,7 @@ class PinnedStatsCheck(
         return labels?.let {
             entities.mapValues { (_, entity) ->
                 val athlete = AthleteMapper.map(entity, labels, sports)
-                PinSnapshot(athlete.teams, athlete.awards)
+                PinSnapshot(athlete.teams, athlete.awards, PinSnapshot.AWARDS_VERSION)
             }
         }
     }
@@ -77,7 +77,7 @@ class PinnedStatsCheck(
     ) {
         val old = pin.snapshot
         // A career that is suddenly empty is a broken item; keep what was known.
-        if (old == current || (old != null && current == PinSnapshot())) return
+        if (old == current || (old != null && current.isEmpty)) return
         if (old != null) {
             val changes = StatsDiff.diff(old, current)
             if (changes.isNotEmpty()) {

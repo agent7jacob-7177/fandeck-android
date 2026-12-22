@@ -8,6 +8,9 @@ the draft, so content/athletes/ keeps the raw Wikidata data and pack.json is alw
 Each op has a `match` ({team_id, kind, start[, end]}) that must select exactly one spell, a
 `source` ("infobox", "wikidata" or "both") and an `as_of` date (the infobox's own "as of" date, or
 null when it gives none). Ops: update (stats and/or fields), add (a whole spell), remove.
+
+An entry's `awards` list fixes the award list: {"op": "add" or "remove", "name", "years": [...],
+"source_url", "note"}. The year is the one the award was given in, for a season award the year it ended.
 """
 from __future__ import annotations
 
@@ -28,6 +31,38 @@ FIELDS = {"start", "end", "loan"}
 
 class OverrideError(ValueError):
     pass
+
+
+def apply_award_overrides(awards: list[dict], entry: dict | None) -> list[dict]:
+    """A copy of `awards` with the entry's award ops applied.
+
+    Adding a year that is already there changes nothing; an undated award of that name gives way to the
+    dated ones. A removal that matches nothing changes nothing either: Wikidata may have been corrected.
+    """
+    out = [dict(a) for a in awards]
+    for op in (entry or {}).get("awards", []):
+        name, years = op["name"], op["years"]
+        if op["op"] == "remove":
+            out = [a for a in out if not (a["name"] == name and a.get("year") in years)]
+            continue
+        out = [a for a in out if a["name"] != name or a.get("year")]
+        have = {a["year"][:4] for a in out if a["name"] == name}
+        out += [{"name": name, "year": y} for y in years if y[:4] not in have]
+    return out
+
+
+def _award_problems(entry: dict, at: str) -> list[str]:
+    problems = []
+    for n, op in enumerate(entry.get("awards", [])):
+        w = f"{at} award op {n}"
+        if op.get("op") not in {"add", "remove"} or not op.get("name") or not op.get("note"):
+            problems.append(f"{w}: needs op add or remove, a name and a note")
+        years = op.get("years")
+        if not isinstance(years, list) or not years or not all(DATE_RE.match(str(y)) for y in years):
+            problems.append(f"{w}: years must be a non-empty list of dates")
+        if not str(op.get("source_url", "")).startswith("https://"):
+            problems.append(f"{w}: source_url must be an https URL")
+    return problems
 
 
 def load_overrides(sport: str, directory: Path | None = None) -> dict:
@@ -51,6 +86,8 @@ def apply_overrides(athlete: dict, entry: dict | None) -> dict:
     if not entry:
         return athlete
     out = copy.deepcopy(athlete)
+    if entry.get("awards"):
+        out["awards"] = apply_award_overrides(out.get("awards") or [], entry)
     teams = out["teams"]
     for n, op in enumerate(entry.get("teams", [])):
         where = f"{athlete.get('id')} op {n} ({op.get('op')})"
@@ -89,6 +126,12 @@ def validate_overrides(sport: str, drafts: dict[str, dict], directory: Path | No
         if qid not in drafts:
             problems.append(f"{at}: no draft athlete with this id")
             continue
+        problems += _award_problems(entry, at)
+        if not entry.get("teams") and entry.get("awards"):
+            continue  # each award op names its own source
+        problems += _award_problems(entry, at)
+        if not entry.get("teams") and entry.get("awards"):
+            continue  # each award op names its own source
         if not str(entry.get("source_url", "")).startswith("https://"):
             problems.append(f"{at}: source_url must be an https URL")
         if not isinstance(entry.get("revid"), int):

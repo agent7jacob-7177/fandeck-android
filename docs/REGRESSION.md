@@ -96,6 +96,7 @@ Test ids are `Modifier.testTag` names in kebab case, prefixed by screen (`table-
 **Expected**
 - The card lifts, the table dims and blurs, and the career rail appears beside the card.
 - The year face shows the club for that year with whole-spell numbers and that year's awards.
+- The front shows goals, then appearances, over all competitions with a bar and League, Cups and Country under each (Ronaldo). A player without a cup total (Pelé) shows league and country and the line "cup games not counted".
 - Closing drops the card back to its place with a short glow. The table is not re-dealt.
 - A photo, when shown, has its credit.
 

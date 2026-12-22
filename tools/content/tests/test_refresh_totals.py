@@ -74,12 +74,14 @@ def test_unreadable_reserve_goals_give_no_value():
 
 
 @pytest.mark.parametrize("name", ["FC Barcelona Atlètic", "Real Madrid Castilla", "Hamburger SV II", "Jong PSV",
-                                  "Columbus Crew 2", "Portugal Olympic football team", "Juventus F.C. Next Gen"])
+                                  "Columbus Crew 2", "Portugal Olympic football team", "Juventus F.C. Next Gen",
+                                  "Stanford Cardinal women's soccer", "→ FC Porto B (loan)", "Bilbao Athletic"])
 def test_reserve_and_olympic_teams(name):
     assert not is_senior_team(name)
 
 
-@pytest.mark.parametrize("name", ["Willem II", "D.C. United", "R.C. Lens", "1. FC Köln", "Athletic Bilbao", "Hannover 96"])
+@pytest.mark.parametrize("name", ["Willem II", "D.C. United", "R.C. Lens", "1. FC Köln", "Athletic Bilbao", "Hannover 96",
+                                  "United States women's national soccer team"])
 def test_first_teams(name):
     assert is_senior_team(name)
 
@@ -113,3 +115,61 @@ def test_implausible_spell_is_held_and_a_transfer_is_skipped():
     assert not changes and len(held) == 1
     assert entry["teams"][0]["stats"]["goals"] == 113
     assert _refresh(122, 115, start="2021")[1] == ([], [])
+
+
+def test_league_and_country_parts_leave_out_reserves():
+    res = ac.parse_career_stats(RESERVES_WIKITEXT, "https://en.wikipedia.org/wiki/X", 1)
+    assert (res["league_goals"], res["league_appearances"]) == (1, 7)
+    assert (res["country_goals"], res["country_appearances"]) == (2, 3)
+
+
+def _career(infobox_caps, updated="20 December 2026"):
+    box = "{{Infobox football biography\n| years1 = 2004– | clubs1 = [[FC Barcelona]] | caps1 = %d | goals1 = 1\n}}\n" % infobox_caps
+    return box + RESERVES_WIKITEXT.replace("20 December 2026", updated)
+
+
+@pytest.mark.parametrize("infobox_caps, updated, known, missing", [
+    (7, "20 December 2026", 0, False),    # the table has every league match
+    (20, "20 December 2026", 0, True),    # seasons are missing
+    (20, "20 December 2026", 7, False),   # the reviewed card agrees with the table: the infobox is wrong
+    (20, "20 December 2026", 20, True),   # the reviewed card has more too
+])
+def test_a_table_with_missing_seasons_is_not_used(infobox_caps, updated, known, missing):
+    text = _career(infobox_caps, updated)
+    parsed = ac.parse_career_stats(text, "https://en.wikipedia.org/wiki/X", 1)
+    assert bool(ac.missing_seasons(parsed, text, known)) is missing
+
+
+def test_a_new_player_gets_a_total_and_a_drop_is_held():
+    athlete = {"id": "Q1", "name": "P", "links": {"wikipedia": "https://en.wikipedia.org/wiki/X"}}
+    wiki = {"wikitext": _career(7), "revid": 5}
+    changes, held = rt.refresh_total(athlete, wiki, LIMITS)
+    assert len(changes) == 1 and not held and athlete["all_competitions"]["league_goals"] == 1
+    assert rt.refresh_total(athlete, wiki, LIMITS) == ([], [])
+    athlete["all_competitions"]["goals"] += 1
+    assert len(rt.refresh_total(athlete, wiki, LIMITS)[1]) == 1
+
+
+@pytest.mark.parametrize("table, infobox, expected", [
+    ((133, 13), (133, 13), (133, 13)),
+    ((66, 33), (65, 32), (66, 33)),    # one match apart: the table is fresher
+    ((3, 1), (150, 43), (150, 43)),    # the table's last columns are Catalonia
+    ((19, 5), (0, 0), None),           # youth caps in the table
+    (None, (12, 1), (12, 1)),
+    ((12, 1), None, (12, 1)),
+])
+def test_country_numbers_must_agree_with_the_infobox(table, infobox, expected):
+    def row(pair):
+        return {"apps": pair[0], "goals": pair[1]} if pair else None
+
+    assert ac._country(row(table), row(infobox)) == row(expected)
+
+
+def test_regional_and_youth_sides_are_no_country():
+    text = """{{Infobox football biography
+| nationalyears1 = 2013– | nationalteam1 = [[Spain national team|Spain]] | nationalcaps1 = 150 | nationalgoals1 = 43
+| nationalyears2 = 2014 | nationalteam2 = [[Catalonia national team|Catalonia]] | nationalcaps2 = 3 | nationalgoals2 = 1
+| nationalyears3 = 2011 | nationalteam3 = [[Spain U19]] | nationalcaps3 = 20 | nationalgoals3 = 13
+}}"""
+    country = ac._infobox_country(text)
+    assert (country["apps"], country["goals"]) == (150, 43)

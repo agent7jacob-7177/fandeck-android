@@ -131,7 +131,7 @@ class PinnedStatsWorkerTest {
         val posted = shadowOf(notifications).allNotifications.single()
         assertEquals("Lionel Messi has new numbers", posted.extras.getString(Notification.EXTRA_TITLE) ?: "")
         assertEquals(
-            "FC Barcelona: 520 apps (+1), 474 goals (+2)",
+            "FC Barcelona: 520 appearances (+1), 474 goals (+2)",
             posted.extras.getCharSequence(Notification.EXTRA_TEXT).toString(),
         )
         assertEquals(listOf("Open card", "Unpin"), posted.actions.map { it.title.toString() })

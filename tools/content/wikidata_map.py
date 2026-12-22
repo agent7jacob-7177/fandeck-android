@@ -30,16 +30,17 @@ METRE, CENTIMETRE = "Q11573", "Q174728"
 HISTORY_PROPS = {"P54", "P166", "P413"}
 
 
-def statements(entity: dict, prop: str) -> list[dict]:
-    """Statements with a value, deprecated rank dropped.
-
-    For history properties all of them; for every other property only the preferred ones when any exist.
-    """
-    out = [
+def all_statements(entity: dict, prop: str) -> list[dict]:
+    """Statements with a value and not deprecated, whatever their rank."""
+    return [
         s
         for s in entity.get("claims", {}).get(prop, [])
         if s.get("rank") != "deprecated" and s.get("mainsnak", {}).get("snaktype") == "value"
     ]
+
+
+def statements(entity: dict, prop: str) -> list[dict]:
+    out = all_statements(entity, prop)
     if prop in HISTORY_PROPS:
         return out
     preferred = [s for s in out if s.get("rank") == "preferred"]
@@ -92,6 +93,13 @@ def _qualifier_date(statement: dict, prop: str) -> str | None:
     return partial_date(_value(snak)) if snak else None
 
 
+def _qualifier_dates(statement: dict, prop: str) -> list[str]:
+    """Every readable date of a qualifier: one award statement often carries all the years it was won."""
+    snaks = statement.get("qualifiers", {}).get(prop, [])
+    dates = [partial_date(_value(s)) for s in snaks if s.get("snaktype") == "value"]
+    return [d for d in dates if d]
+
+
 def _qualifier_int(statement: dict, prop: str) -> int | None:
     snak = _qualifier(statement, prop)
     if not snak:
@@ -106,7 +114,7 @@ def referenced_ids(entity: dict) -> list[str]:
     """Ids whose English labels the mapper needs, in first-seen order."""
     seen: dict[str, None] = {}
     for prop in LABEL_PROPS:
-        for statement in statements(entity, prop):
+        for statement in all_statements(entity, prop) if prop == "P19" else statements(entity, prop):
             item = _item_id(statement["mainsnak"])
             if item:
                 seen.setdefault(item)
@@ -116,7 +124,9 @@ def referenced_ids(entity: dict) -> list[str]:
 # Reserve sides (Barcelona B, Monaco II, Jong Ajax, Castilla), club youth sides and Olympic teams. Their
 # numbers are not senior career numbers. Same rule as `SeniorTeams.kt` in the app.
 NOT_SENIOR = re.compile(
-    r" (B|C|II|III|2)$|^Jong |\bCastilla\b|\bBarcelona Atl[eè]tic$|\bReserves?\b|\bNext Gen$| Youth$|\bOlympic\b.*\bteam$"
+    r" (B|C|II|III|2)$|^Jong |\bCastilla\b|\bBar(celona|ça) Atl[eè]tic$|\bReserves?\b|\bNext Gen$| Youth$"
+    r"|\bOlympic\b.*\bteam$|\bU-?\d{2}s?$|^Bilbao Athletic$|^Sevilla Atl[eé]tico$|^Atl[eé]tico Madrileño$"
+    r"|^Betis Deportivo|^Valencia( CF)? Mestalla$|^Celta Fortuna$|^Milan Futuro$|^RSCA Futures$|^Club NXT$| \(?NPL\)?$| (wo)?men's soccer$"  # the last one: US college teams
 )
 
 SENIOR_CLUBS = {"Willem II"}  # first teams whose name looks like a reserve side's
@@ -124,7 +134,7 @@ SENIOR_CLUBS = {"Willem II"}  # first teams whose name looks like a reserve side
 
 def is_senior_team(name: str) -> bool:
     """False for a reserve, club youth or Olympic team, whose matches no career total counts."""
-    name = name.strip()
+    name = re.sub(r"^→\s*|\s*\(loan\)$", "", name.strip())  # how Wikipedia tables mark a loan
     return name in SENIOR_CLUBS or not NOT_SENIOR.search(name)
 
 
@@ -196,18 +206,40 @@ def _teams(entity: dict, labels: dict[str, str], sport: dict | None) -> list[dic
 
 
 def _awards(entity: dict, labels: dict[str, str]) -> list[dict]:
-    awards = []
+    """One award per date of each `P166` statement, one undated award for a statement without dates."""
+    awards: list[dict] = []
     for statement in statements(entity, "P166"):
         name = labels.get(_item_id(statement["mainsnak"]) or "")
         if not name:
             continue
-        award = {"name": name}
-        year = _qualifier_date(statement, "P585")
-        if year:
-            award["year"] = year
-        if award not in awards:
-            awards.append(award)
-    return awards
+        for year in _qualifier_dates(statement, "P585") or [None]:
+            award = {"name": name, "year": year} if year else {"name": name}
+            if award not in awards:
+                awards.append(award)
+    return drop_year_doubles(awards)
+
+
+def drop_year_doubles(awards: list[dict]) -> list[dict]:
+    """Leave out "2015" when the same award is also there as "2015-11": two statements for one win."""
+    finer = {(a["name"], a["year"][:4]) for a in awards if len(a.get("year", "")) > 4}
+    return [a for a in awards if len(a.get("year", "")) != 4 or (a["name"], a["year"]) not in finer]
+
+
+# "Hospital Dr. Nélio Mendonça", not "L'Hospitalet de Llobregat".
+BUILDING = re.compile(r"\b(hospital|clinic|clínica|clinique|klinik|maternity|infirmary)\b", re.IGNORECASE)
+
+
+def birth_place(entity: dict, labels: dict[str, str]) -> str | None:
+    """The label of `P19`; for a hospital, the town another statement names, when there is one."""
+    preferred = _labels(entity, "P19", labels)
+    if not preferred:
+        return None
+    if BUILDING.search(preferred[0]):
+        for statement in all_statements(entity, "P19"):
+            name = labels.get(_item_id(statement["mainsnak"]) or "")
+            if name and not BUILDING.search(name):
+                return name
+    return preferred[0]
 
 
 def _links(entity: dict) -> dict:
@@ -250,9 +282,9 @@ def map_athlete(
         date = partial_date(_value(found[0]["mainsnak"])) if found else None
         if date:
             athlete[key] = date
-    places = _labels(entity, "P19", labels)
-    if places:
-        athlete["birth_place"] = places[0]
+    place = birth_place(entity, labels)
+    if place:
+        athlete["birth_place"] = place
     athlete["countries"] = _labels(entity, "P1532", labels) or _labels(entity, "P27", labels)
     athlete["positions"] = normalise_positions(_labels(entity, "P413", labels), sport_id)
     height = _height_cm(entity)

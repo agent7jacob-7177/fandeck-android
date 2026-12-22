@@ -12,6 +12,7 @@ import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
@@ -56,22 +57,19 @@ import androidx.compose.ui.unit.TextUnit
 import androidx.compose.ui.unit.dp
 import coil3.compose.AsyncImage
 import coil3.compose.AsyncImagePainter
-import com.code7.fandeck.data.model.AllCompetitions
 import com.code7.fandeck.data.model.Athlete
 import com.code7.fandeck.data.model.PartialDate
 import com.code7.fandeck.data.model.Photo
 import com.code7.fandeck.data.model.SportConfig
 import com.code7.fandeck.data.model.TeamKind
 import com.code7.fandeck.data.model.TeamSpell
-import com.code7.fandeck.domain.CareerStat
-import com.code7.fandeck.domain.cardStats
+import com.code7.fandeck.domain.CareerTotal
+import com.code7.fandeck.domain.careerTotals
 import com.code7.fandeck.domain.yearFace
 import com.code7.fandeck.resources.Res
-import com.code7.fandeck.resources.card_all_competitions
 import com.code7.fandeck.resources.card_born_date
 import com.code7.fandeck.resources.card_born_date_place
 import com.code7.fandeck.resources.card_born_place
-import com.code7.fandeck.resources.card_career_note
 import com.code7.fandeck.resources.card_height
 import com.code7.fandeck.resources.card_join
 import com.code7.fandeck.resources.card_licence_open
@@ -81,6 +79,7 @@ import com.code7.fandeck.resources.card_photo_description
 import com.code7.fandeck.resources.card_photo_open
 import com.code7.fandeck.resources.card_photo_separator
 import com.code7.fandeck.resources.card_since
+import com.code7.fandeck.resources.card_total_no_cups
 import com.code7.fandeck.ui.table.initials
 import com.code7.fandeck.ui.theme.TableTokens
 import com.code7.fandeck.ui.theme.rememberReduceMotion
@@ -98,6 +97,10 @@ internal object CardColors {
     val MintInk = Color(0xFFB5F2D3) // dark onPrimaryContainer
     val PaleInk = Color(0xFFE0E4DF) // dark onSurface
     val DimInk = Color(0xFFC0C9C1) // dark onSurfaceVariant
+
+    // Parts of a career total: both at least 3:1 on the card stock.
+    val CupAmber = Color(0xFFB4720A)
+    val CountryGreen = Color(0xFF4F8F74)
 }
 
 /** Size of the card at rest (`.bigcard`). The lift scales the whole card. */
@@ -239,7 +242,7 @@ private fun CardFront(
             // Gives up height only when long names and lines would push the rest off the card.
             PhotoPanel(athlete, sport?.name, Modifier.weight(1f, fill = false))
             Identity(athlete)
-            CareerTotals(cardStats(athlete, sport), athlete.allCompetitions)
+            CareerTotals(careerTotals(athlete, sport))
             CurrentClub(athlete)
         }
     }
@@ -405,56 +408,78 @@ private fun Identity(athlete: Athlete) {
     }
 }
 
+/** Goals, then appearances: the total, a bar of its parts and the parts in words. */
 @Composable
-private fun CareerTotals(
-    stats: List<CareerStat>,
-    allCompetitions: AllCompetitions?,
-) {
-    if (stats.isEmpty()) return
-    Column(Modifier.fillMaxWidth().padding(start = 4.dp, top = 7.dp, end = 4.dp)) {
-        Row(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalAlignment = Alignment.Bottom) {
-            stats.forEach { stat ->
-                // Read as one: "Career apps 858: club 650, country 208".
-                val description = careerDescription(stat)
-                Column(Modifier.weight(1f).clearAndSetSemantics { contentDescription = description }) {
+private fun CareerTotals(totals: List<CareerTotal>) {
+    if (totals.isEmpty()) return
+    Column(Modifier.fillMaxWidth().padding(start = 4.dp, top = 5.dp, end = 4.dp)) {
+        totals.forEach { total ->
+            val description = totalDescription(total)
+            Column(Modifier.padding(top = 1.dp).clearAndSetSemantics { contentDescription = description }) {
+                Row {
                     Text(
-                        text = stat.career.toString(),
-                        style = bigCardText(23.dp, FontWeight.Black),
+                        text = grouped(total.total),
+                        modifier = Modifier.alignByBaseline(),
+                        style = bigCardText(17.dp, FontWeight.Black),
                         color = CardColors.PitchGreen,
                     )
                     Text(
-                        text = stat.key.label.uppercase(),
-                        style = bigCardText(7.dp, FontWeight.Black, spacing = 0.8.dp),
-                        color = TableTokens.CardInkSecondary,
+                        text = total.key.label.uppercase(),
+                        modifier = Modifier.alignByBaseline().padding(start = 5.dp),
+                        style = bigCardText(7.2.dp, FontWeight.Black, spacing = 0.6.dp),
+                        color = TableTokens.CardInk,
+                        maxLines = 1,
                     )
-                    Text(
-                        text = splitLine(stat),
-                        style = bigCardText(7.dp),
-                        color = TableTokens.CardInkSecondary,
-                    )
+                }
+                PartsBar(parts(total), Modifier.height(4.dp))
+                Row(Modifier.padding(top = 1.dp), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                    parts(total).forEach { part ->
+                        Row(verticalAlignment = Alignment.CenterVertically) {
+                            Box(Modifier.size(4.dp).background(part.first.color, CircleShape))
+                            Text(
+                                text = partText(part),
+                                modifier = Modifier.padding(start = 3.dp),
+                                style = bigCardText(7.2.dp),
+                                color = TableTokens.CardInkSecondary,
+                                maxLines = 1,
+                            )
+                        }
+                    }
                 }
             }
         }
-        Text(
-            text = stringResource(Res.string.card_career_note),
-            style = bigCardText(7.dp).copy(fontStyle = FontStyle.Italic),
-            color = TableTokens.CardInkSecondary,
-        )
-        allCompetitions?.let { AllCompetitionsLine(it) }
+        if (totals.any { it.cups == null }) {
+            Text(
+                text = stringResource(Res.string.card_total_no_cups),
+                style = bigCardText(6.8.dp).copy(fontStyle = FontStyle.Italic),
+                color = TableTokens.CardInkSecondary,
+                maxLines = 1,
+            )
+        }
     }
 }
 
+/** One bar over the full width, cut in proportion to the [parts]. */
 @Composable
-private fun AllCompetitionsLine(allCompetitions: AllCompetitions) {
-    val description = allCompetitionsDescription(allCompetitions)
-    Text(
-        text = stringResource(Res.string.card_all_competitions, allCompetitions.goals),
-        modifier = Modifier.clearAndSetSemantics { contentDescription = description },
-        style = bigCardText(7.dp, FontWeight.Bold),
-        color = CardColors.PitchGreen,
-        maxLines = 1,
-    )
+internal fun PartsBar(
+    parts: List<Pair<Part, Int>>,
+    modifier: Modifier = Modifier,
+) {
+    if (parts.isEmpty()) return
+    Row(modifier.fillMaxWidth().clip(CircleShape), horizontalArrangement = Arrangement.spacedBy(1.dp)) {
+        parts.forEach { (part, value) ->
+            Box(Modifier.weight(value.toFloat()).fillMaxHeight().background(part.color))
+        }
+    }
 }
+
+internal val Part.color: Color
+    get() =
+        when (this) {
+            Part.LEAGUE -> CardColors.PitchGreen
+            Part.CUPS -> CardColors.CupAmber
+            Part.COUNTRY -> CardColors.CountryGreen
+        }
 
 /** The open club spell that started last; nothing for an athlete who has died. */
 internal fun currentClub(athlete: Athlete): TeamSpell? {

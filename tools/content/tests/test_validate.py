@@ -1072,7 +1072,8 @@ def test_all_competitions_optional_and_valid():
 
 
 @pytest.mark.parametrize("bad_ac, snippet", [
-    ({"goals": 0}, "all_competitions.goals"),
+    ({"league_goals": 5}, "or none"),
+    ({"league_goals": 9999, "league_appearances": 1, "country_goals": 1, "country_appearances": 1}, "more than the total"),
     ({"goals": -5}, "all_competitions.goals"),
     ({"goals": True}, "all_competitions.goals"),
     ({"goals": "989"}, "all_competitions.goals"),

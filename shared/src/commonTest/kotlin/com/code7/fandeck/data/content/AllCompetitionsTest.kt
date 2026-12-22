@@ -3,7 +3,6 @@ package com.code7.fandeck.data.content
 import com.code7.fandeck.data.model.AllCompetitions
 import com.code7.fandeck.data.model.Athlete
 import com.code7.fandeck.data.model.PartialDate
-import com.code7.fandeck.ui.card.allCompetitionsDetail
 import kotlinx.serialization.json.Json
 import kotlin.test.Test
 import kotlin.test.assertEquals
@@ -28,6 +27,10 @@ class AllCompetitionsTest {
               "all_competitions": {
                 "goals": 989,
                 "appearances": 1351,
+                "league_goals": 611,
+                "league_appearances": 772,
+                "country_goals": 146,
+                "country_appearances": 234,
                 "as_of": "2026-12-12",
                 "source_url": "https://en.wikipedia.org/wiki/Cristiano_Ronaldo#Career_statistics",
                 "revid": 1391448785
@@ -40,6 +43,10 @@ class AllCompetitionsTest {
             AllCompetitions(
                 goals = 989,
                 appearances = 1351,
+                leagueGoals = 611,
+                leagueAppearances = 772,
+                countryGoals = 146,
+                countryAppearances = 234,
                 asOf = PartialDate("2026-12-12"),
                 sourceUrl = "https://en.wikipedia.org/wiki/Cristiano_Ronaldo#Career_statistics",
                 revid = 1391448785L,
@@ -85,31 +92,5 @@ class AllCompetitionsTest {
 
         val athlete = json.decodeFromString<Athlete>(raw)
         assertNull(athlete.allCompetitions)
-    }
-
-    @Test
-    fun formatsDetailLineForRonaldoAndPartialCases() {
-        val ronaldoDetail =
-            allCompetitionsDetail(
-                games = "1351 games",
-                asOf = "as of 12 Dec 2026",
-                source = "Wikipedia",
-            )
-        assertEquals("1351 games · as of 12 Dec 2026 · Wikipedia", ronaldoDetail)
-
-        val spokenDetail =
-            allCompetitionsDetail(
-                games = "1351 games",
-                asOf = "as of 12 Dec 2026",
-                source = "Wikipedia",
-                separator = ", ",
-            )
-        assertEquals("1351 games, as of 12 Dec 2026, Wikipedia", spokenDetail)
-
-        assertEquals(
-            "1351 games · Wikipedia",
-            allCompetitionsDetail(games = "1351 games", asOf = null, source = "Wikipedia"),
-        )
-        assertNull(allCompetitionsDetail(games = null, asOf = null, source = null))
     }
 }

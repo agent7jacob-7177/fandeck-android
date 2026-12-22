@@ -256,3 +256,32 @@ def test_fetch_uses_the_shared_credit_rules():
         "extmetadata": {"LicenseShortName": {"value": "CC0"}, "Artist": {"value": "Unknown authorUnknown author"}},
     }
     assert fetch.photo_from_imageinfo(info)["credit"] == "Unknown author"
+
+
+def _award_statement(item, *times):
+    snaks = [{"snaktype": "value", "datavalue": {"value": {"time": time, "precision": precision}}} for time, precision in times]
+    return {"rank": "normal", "mainsnak": {"snaktype": "value", "datavalue": {"value": {"id": item}}}, "qualifiers": {"P585": snaks}}
+
+
+def test_an_award_keeps_every_year_of_its_statement():
+    years = [a["year"] for a in mapped("Q615")["awards"] if a["name"] in ("Ballon d'Or", "FIFA Ballon d'Or")]
+    assert len(years) == 8 and "2023" in years
+    entity = {"id": "Q1", "claims": {"P166": [
+        _award_statement("Q2", ("+2009-00-00T00:00:00Z", 9), ("+2015-00-00T00:00:00Z", 9)),
+        _award_statement("Q2", ("+2015-11-00T00:00:00Z", 10)),
+        _award_statement("Q3"),
+    ]}}
+    awards = wm.map_athlete(entity, {"Q2": "Team of the Year", "Q3": "Medal"}, SPORTS)["awards"]
+    assert awards == [{"name": "Team of the Year", "year": "2009"}, {"name": "Team of the Year", "year": "2015-11"}, {"name": "Medal"}]
+
+
+def test_birth_place_is_the_town_not_the_hospital():
+    def place(item, rank="normal"):
+        return {"rank": rank, "mainsnak": {"snaktype": "value", "datavalue": {"value": {"id": item}}}}
+
+    labels = {"Q2": "Hospital Dr. Nélio Mendonça", "Q3": "Funchal", "Q4": "L'Hospitalet de Llobregat"}
+    both = {"id": "Q1", "claims": {"P19": [place("Q3"), place("Q2", "preferred")]}}
+    assert wm.referenced_ids(both) == ["Q3", "Q2"]
+    assert wm.map_athlete(both, labels, SPORTS)["birth_place"] == "Funchal"
+    assert wm.map_athlete({"id": "Q1", "claims": {"P19": [place("Q2")]}}, labels, SPORTS)["birth_place"] == labels["Q2"]
+    assert wm.map_athlete({"id": "Q1", "claims": {"P19": [place("Q4"), place("Q3")]}}, labels, SPORTS)["birth_place"] == labels["Q4"]
