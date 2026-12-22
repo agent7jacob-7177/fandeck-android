@@ -409,8 +409,9 @@ def map_athlete(
     sports: list[dict],
     intro: dict | None = None,
     photo: dict | None = None,
+    sport: str | None = None,
 ) -> dict:
-    sport_id, sport = _sport_for(entity, sports)
+    sport_id, sport_cfg = _sport_for(entity, sports, force=sport)
     athlete: dict = {
         "id": entity["id"],
         "name": entity.get("labels", {}).get("en", {}).get("value", entity["id"]),
@@ -439,7 +440,7 @@ def map_athlete(
         athlete["intro"] = intro
     if photo:
         athlete["photo"] = photo
-    athlete["teams"] = _teams(entity, labels, sport)
+    athlete["teams"] = _teams(entity, labels, sport_cfg)
     athlete["awards"] = _awards(entity, labels)
     athlete["facts"] = []
     athlete["events"] = []
@@ -453,7 +454,12 @@ def map_athlete(
     return athlete
 
 
-def _sport_for(entity: dict, sports: list[dict]) -> tuple[str, dict | None]:
+def _sport_for(entity: dict, sports: list[dict], force: str | None = None) -> tuple[str, dict | None]:
+    if force:
+        for sport in sports:
+            if sport["id"] == force:
+                return force, sport
+        return force, None
     ids = [_item_id(s["mainsnak"]) for s in statements(entity, "P641")]
     for item in ids:
         for sport in sports:
@@ -535,10 +541,11 @@ def write_athlete(athlete: dict, flags: list[str], sport: str, qid: str, athlete
 # ---------------------------------------------------------------------------
 
 
-def fetch_athlete(qid: str, sports: list[dict], out_dir: str | None = None) -> dict:
+def fetch_athlete(qid: str, sports: list[dict], out_dir: str | None = None, sport: str | None = None) -> dict:
     """Fetch a single athlete, map, review, write, and cache article.
 
     The draft goes to content/athletes/<out_dir>/, or content/athletes/<sport>/ when out_dir is None.
+    *sport* overrides the P641-derived sport for the athlete's ``sport`` field and config lookup.
     """
     entity = fetch_entity(qid)
     refs = _referenced_ids(entity)
@@ -559,8 +566,8 @@ def fetch_athlete(qid: str, sports: list[dict], out_dir: str | None = None) -> d
                     break
             if photo:
                 break
-    athlete = map_athlete(entity, labels, sports, intro=intro, photo=photo)
-    flags = _review_flags(athlete, _sport_for(entity, sports)[1])
+    athlete = map_athlete(entity, labels, sports, intro=intro, photo=photo, sport=sport)
+    flags = _review_flags(athlete, _sport_for(entity, sports, force=sport)[1])
     write_athlete(athlete, flags, out_dir or athlete["sport"], qid)
     # Cache the Wikipedia article text
     if title:
@@ -573,9 +580,11 @@ def fetch_athlete(qid: str, sports: list[dict], out_dir: str | None = None) -> d
     return athlete
 
 
-def pipeline(sport_csv: str = "soccer.csv", out_dir: str | None = None, skip_existing: bool = False) -> dict:
+def pipeline(sport_csv: str = "soccer.csv", out_dir: str | None = None, skip_existing: bool = False,
+             sport: str | None = None) -> dict:
     """Draft athlete files for every row of content/lists/<sport_csv> (P2 of the featured pack).
 
+    *sport* overrides the P641-derived sport for the athlete's ``sport`` field and config lookup.
     `out_dir` names the directory under content/athletes/ (an extra pack keeps its drafts apart from
     the featured pack's, e.g. `soccer-wc2026`). `skip_existing` leaves athletes that already have a
     draft file alone, so a re-run never overwrites drafted facts. One athlete failing (a network
@@ -583,6 +592,15 @@ def pipeline(sport_csv: str = "soccer.csv", out_dir: str | None = None, skip_exi
     """
     index = json.loads((BASE / "content/v1/index.json").read_text())
     sports = index["sports"]
+    if sport:
+        sport_cfg = None
+        for s in sports:
+            if s["id"] == sport:
+                sport_cfg = s
+                break
+        if sport_cfg is None:
+            raise ValueError(f"Unknown sport id '{sport}': known ids are "
+                             f"{', '.join(s['id'] for s in sports)}")
     with open(LISTS_DIR / sport_csv, newline="", encoding="utf-8") as f:
         qids = list(dict.fromkeys(row["qid"] for row in csv.DictReader(f)))
 
@@ -600,7 +618,7 @@ def pipeline(sport_csv: str = "soccer.csv", out_dir: str | None = None, skip_exi
     flagged = 0
     errors: dict[str, str] = {}
     with ThreadPoolExecutor(max_workers=MAX_IN_FLIGHT) as pool:
-        futures = {pool.submit(fetch_athlete, qid, sports, out_dir): qid for qid in qids if qid in entities}
+        futures = {pool.submit(fetch_athlete, qid, sports, out_dir, sport): qid for qid in qids if qid in entities}
         for future in as_completed(futures):
             qid = futures[future]
             try:
@@ -609,7 +627,7 @@ def pipeline(sport_csv: str = "soccer.csv", out_dir: str | None = None, skip_exi
                 errors[qid] = f"{type(exc).__name__}: {exc}"
                 print(f"ERROR {qid}: {errors[qid]}", file=sys.stderr)
                 continue
-            if _review_flags(athlete, _sport_for(entities[qid], sports)[1]):
+            if _review_flags(athlete, _sport_for(entities[qid], sports, force=sport)[1]):
                 flagged += 1
 
     print(f"Total athletes: {len(qids) - len(missing) - len(errors)}")
@@ -632,10 +650,12 @@ def main(argv: list[str] | None = None) -> None:
     parser.add_argument("--out-dir", help="directory under content/athletes/ (default: the athlete's sport)")
     parser.add_argument("--skip-existing", action="store_true",
                         help="leave athletes with a draft file in --out-dir alone (never overwrite drafted facts)")
+    parser.add_argument("--sport", default=None,
+                        help="sport id from index.json (default: derive from P641)")
     args = parser.parse_args(argv)
     if args.skip_existing and not args.out_dir:
         parser.error("--skip-existing needs --out-dir")
-    result = pipeline(args.list, out_dir=args.out_dir, skip_existing=args.skip_existing)
+    result = pipeline(args.list, out_dir=args.out_dir, skip_existing=args.skip_existing, sport=args.sport)
     sys.exit(1 if result["errors"] else 0)
 
 

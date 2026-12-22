@@ -26,3 +26,5 @@ Cases worth knowing:
 - Kohli and LeBron have no team stats because their sports define no stat keys.
 
 League packs (task 819): `leagues/index.json` lists the World Cup 2026 pack, three small hand-written league packs (`soccer/{epl,laliga,ucl_extra}.json`) and a `club_decks` entry. The club placements are test data, not facts.
+
+Multi-sport (task 2034): `multi_sport/` is a copy of `docs/fixtures/multi_sport/` (one athlete per new sport and an example index); `MultiSportModelsTest` fails when the two differ.

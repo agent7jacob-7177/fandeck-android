@@ -322,3 +322,30 @@ def test_entities_cached_per_qid_not_per_call(tmp_path, monkeypatch):
 
 def test_user_agent_follows_data_format():
     assert fh.UA.startswith("FanDeck/") and fh.UA.endswith("(https://github.com/agent7jacob-7177/fandeck-android)")
+
+
+# ---------------------------------------------------------------------------
+# Multi-sport / --sport tests
+# ---------------------------------------------------------------------------
+
+
+def test_force_sport_overrides_p641():
+    """When --sport is given, the athlete's sport is that id regardless of P641."""
+    entity = _load_row("wikidata/entity_Q615.json")["entities"]["Q615"]
+    labels_data = _load_row("wikidata/labels_Q615.json")
+    labels = {
+        k: v["labels"]["en"]["value"]
+        for k, v in labels_data["entities"].items()
+        if "en" in v.get("labels", {})
+    }
+    a = fh.map_athlete(entity, labels, SPORTS, sport="cricket")
+    assert a["sport"] == "cricket"
+
+
+def test_unknown_sport_id_raises():
+    """An unknown sport id raises ValueError naming the known ids."""
+    with pytest.raises(ValueError) as exc_info:
+        fh.pipeline("soccer.csv", sport="unknown_sport")
+    assert "unknown_sport" in str(exc_info.value)
+    assert "soccer" in str(exc_info.value)
+    assert "cricket" in str(exc_info.value)
