@@ -414,7 +414,7 @@ private fun CareerTotals(
     Column(Modifier.fillMaxWidth().padding(start = 4.dp, top = 7.dp, end = 4.dp)) {
         Row(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalAlignment = Alignment.Bottom) {
             stats.forEach { stat ->
-                // Read as one: "Career apps 890: club 682, country 208".
+                // Read as one: "Career apps 858: club 650, country 208".
                 val description = careerDescription(stat)
                 Column(Modifier.weight(1f).clearAndSetSemantics { contentDescription = description }) {
                     Text(

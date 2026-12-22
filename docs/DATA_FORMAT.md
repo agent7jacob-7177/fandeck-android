@@ -301,6 +301,8 @@ Handles are stored without `@` and without a URL. In a pack, every handle has be
 - The entry has the article's `source_url`, the `revid` the numbers were read from, its `revision_date` and the `retrieved` date.
 - `tools/content/career_stats.py` fetches the infobox and the Wikidata P54 spells (cached under `content/.cache/`, which is git-ignored) for finding the numbers. `tools/content/career_gaps.py` lists what is still empty. Pack `pack_version` goes up with the normal `build_pack.py` run.
 - `tools/content/all_competitions.py` reuses the `career_stats.py` cache to parse club career-total and senior international total rows for `all_competitions`. Refresh with `python3 tools/content/all_competitions.py fetch content/v1/soccer/pack.json --top 20` and `python3 tools/content/all_competitions.py parse content/v1/soccer/pack.json --top 20`, update the athlete source files, and rebuild with `python3 tools/content/build_pack.py`.
+- **Senior matches only.** Reserve sides (Barcelona B, Monaco II, Castilla), club youth sides and Olympic teams stay in `teams` and on the timeline, but no goal total counts them: not the card's league + international number (`SeniorTeams.kt`), not `all_competitions` (its reserve rows are subtracted from Wikipedia's "Career total"). The name rule is `is_senior_team` in `tools/content/wikidata_map.py`; keep the two copies the same.
+- `tools/content/refresh_totals.py` updates `all_competitions` and the running club and national spell for every player that has the block. It holds a value that goes down or jumps too far (`HELD` lines) and changes nothing else. agent07 runs it daily (`fandeck_totals.sh` in code7): changed numbers become a pull request that merges when the checks pass.
 
 ## 6. Timeline (derived, not stored)
 

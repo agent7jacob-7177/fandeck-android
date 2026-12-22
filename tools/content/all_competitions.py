@@ -19,6 +19,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import career_stats as cs  # noqa: E402
+from wikidata_map import is_senior_team  # noqa: E402
 
 MONTHS = {
     "january": 1, "february": 2, "march": 3, "april": 4,
@@ -327,8 +328,34 @@ def _extract_apps_goals(cells: list[dict], trailing: int) -> tuple[int | None, i
 # ---------------------------------------------------------------------------
 
 
+def _reserve_totals(rows: list[dict], trailing: int) -> tuple[int | None, int | None]:
+    """(appearances, goals) of the club table's reserve-team season rows.
+
+    Wikipedia's "Career total" includes reserve sides (Barcelona B, Monaco II); published career totals do
+    not. A club cell covers `rowspan` rows. Its own "Total" header row is skipped, the season rows add up.
+    None for a number that can't be read.
+    """
+    apps: int | None = 0
+    goals: int | None = 0
+    left = 0
+    for row in rows:
+        first = row["cells"][0]
+        if left == 0:
+            if first["header"] or is_senior_team(_clean_cell(first["content"])):
+                continue
+            span = re.search(r"rowspan\s*=\s*\"?(\d+)", first["attrs"], re.I)
+            left = int(span.group(1)) if span else 1
+        left -= 1
+        if first["header"]:
+            continue
+        row_apps, row_goals = _extract_apps_goals(row["cells"], trailing)
+        apps = apps + row_apps if apps is not None and row_apps is not None else None
+        goals = goals + row_goals if goals is not None and row_goals is not None else None
+    return apps, goals
+
+
 def _parse_club_tables(tables: list[str]) -> dict | None:
-    """Find the club table's 'Career total' row and return {apps, goals, raw} or None."""
+    """Return {apps, goals, raw} of the 'Career total' row less the reserve-team rows, or None."""
     for table in tables:
         rows = _parse_rows(table)
         trailing = _header_trailing_non_stat_cols(rows)
@@ -338,9 +365,11 @@ def _parse_club_tables(tables: list[str]) -> dict | None:
             first_label = _clean_cell(row["cells"][0]["content"]).lower()
             if first_label == "career total":
                 apps, goals = _extract_apps_goals(row["cells"], trailing)
-                if goals is None:
+                reserve_apps, reserve_goals = _reserve_totals(rows, trailing)
+                if goals is None or reserve_goals is None:
                     return None
-                return {"apps": apps, "goals": goals, "raw": row["raw"]}
+                apps = apps - reserve_apps if apps is not None and reserve_apps is not None else None
+                return {"apps": apps, "goals": goals - reserve_goals, "raw": row["raw"]}
     return None
 
 
@@ -453,7 +482,7 @@ def card_goals(athlete: dict) -> int:
     return sum(
         (t.get("stats") or {}).get("goals") or 0
         for t in athlete.get("teams", [])
-        if t.get("kind") in CARD_STAT_KINDS
+        if t.get("kind") in CARD_STAT_KINDS and is_senior_team(t.get("team_name", ""))
     )
 
 

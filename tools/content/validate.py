@@ -21,6 +21,7 @@ ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from overrides import apply_overrides, load_overrides, validate_overrides  # noqa: E402
 from wikidata_map import (  # noqa: E402
+    is_senior_team,
     ARCHAIC_POSITIONS,
     NUMBER,
     POSITIONS,
@@ -316,6 +317,7 @@ def _validate_all_competitions(athlete: dict, path: str | Path) -> list[str]:
             for t in athlete["teams"]
             if isinstance(t, dict)
             and t.get("kind") in ("club", "national")
+            and is_senior_team(str(t.get("team_name", "")))
             and isinstance(t.get("stats"), dict)
             and isinstance(t["stats"].get("goals"), int)
             and not isinstance(t["stats"].get("goals"), bool)

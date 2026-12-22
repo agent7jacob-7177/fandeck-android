@@ -41,9 +41,9 @@ class CardStatsTest {
             val apps = byKey.getValue("appearances")
             val goals = byKey.getValue("goals")
 
-            // Messi: club 682 / 575, country 208 / 126; the two youth spells are left out.
-            assertEquals(CareerStat(StatKey("appearances", "Apps"), 890, 682, 208), apps)
-            assertEquals(CareerStat(StatKey("goals", "Goals"), 701, 575, 126), goals)
+            // Messi: club 650 / 564, country 208 / 126; youth, Barcelona B and C are left out.
+            assertEquals(CareerStat(StatKey("appearances", "Apps"), 858, 650, 208), apps)
+            assertEquals(CareerStat(StatKey("goals", "Goals"), 690, 564, 126), goals)
             assertTrue(goals.career > 500)
         }
 
@@ -175,5 +175,28 @@ class CardStatsTest {
         assertEquals(emptyList<CareerStat>(), cardStats(a, config))
         val b = athlete(spell(TeamKind.CLUB, mapOf("goals" to 1)), spell(TeamKind.YOUTH, mapOf("goals" to 9)))
         assertEquals(CareerStat(StatKey("goals", "Goals"), 1, 1, null), cardStats(b, config).single())
+    }
+
+    @Test
+    fun reserveAndOlympicTeamsAreIgnored() {
+        val senior = athlete(spell(TeamKind.CLUB, mapOf("goals" to 7)))
+        val others =
+            listOf(
+                "FC Barcelona C",
+                "FC Barcelona Atlètic",
+                "AS Monaco FC II",
+                "Atlanta United 2",
+                "Jong Ajax",
+                "Portugal Olympic football team",
+            ).map { spell(TeamKind.CLUB, mapOf("goals" to 5)).copy(teamName = it) }
+        val a = senior.copy(teams = senior.teams + others)
+        assertEquals(CareerStat(StatKey("goals", "Goals"), 7, 7, null), cardStats(a, config).single())
+    }
+
+    @Test
+    fun firstTeamsWithSimilarNamesCount() {
+        listOf("Willem II", "1. FC Köln", "D.C. United", "R.C. Lens", "Athletic Bilbao", "Hannover 96").forEach {
+            assertTrue(it, isSeniorTeam(it))
+        }
     }
 }

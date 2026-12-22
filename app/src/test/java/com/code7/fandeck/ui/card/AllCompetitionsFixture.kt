@@ -7,13 +7,13 @@ import com.code7.fandeck.data.model.PartialDate
 internal object AllCompetitionsFixture {
     val messi =
         AllCompetitions(
-            goals = 948,
-            appearances = 1219,
+            goals = 937,
+            appearances = 1187,
             asOf = PartialDate("2026-11-27"),
             sourceUrl = "https://en.wikipedia.org/wiki/Lionel_Messi#Career_statistics",
             revid = 1391068129,
         )
 
     /** What a screen reader says for [messi]. */
-    const val MESSI_DESCRIPTION = "All competitions: 948 goals, 1219 games, as of 27 Nov 2026, Wikipedia"
+    const val MESSI_DESCRIPTION = "All competitions: 937 goals, 1187 games, as of 27 Nov 2026, Wikipedia"
 }
