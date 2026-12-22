@@ -517,31 +517,17 @@ def test_unsupported_claims_are_dropped():
 # ---------------------------------------------------------------------------
 
 
-def test_default_soccer_prompt_unchanged():
-    """The default soccer prompt must be exactly the old text (with 'soccer' in it)."""
-    athlete = _load_athlete("Q615")
-    article = "Lionel Messi is a great player."
-
-    with patch("draft_facts._llm_call") as mock:
-        mock.return_value = '{"facts":[], "events":[]}'
-        df.draft_for_athlete(athlete, article, "soccer")
-
-    prompt = mock.call_args[0][0]
-    assert "Research the soccer athlete" in prompt
-    assert "Lionel Messi" in prompt
-    assert "Q615" in prompt
-    assert "soccer" not in prompt.split("Research the ")[1].split(" ")[2:]  # not "soccer" as the sport word
+def _prompt(sport_name: str) -> str:
+    with patch("draft_facts._llm_call", return_value='{"facts":[], "events":[]}') as mock:
+        df.draft_for_athlete(_load_athlete("Q615"), "Test article.", sport_name)
+    return mock.call_args[0][0]
 
 
-def test_cricket_prompt_says_cricket():
-    """A cricket prompt says 'cricket' and not 'soccer'."""
-    athlete = _load_athlete("Q615")
-    article = "Test article."
+def test_soccer_prompt_opens_as_before():
+    assert _prompt("soccer").startswith("Research the soccer athlete Lionel Messi (QID: Q615). Write 3-5 facts")
 
-    with patch("draft_facts._llm_call") as mock:
-        mock.return_value = '{"facts":[], "events":[]}'
-        df.draft_for_athlete(athlete, article, "cricket")
 
-    prompt = mock.call_args[0][0]
-    assert "Research the cricket athlete" in prompt
-    assert "Research the soccer athlete" not in prompt
+def test_only_the_sport_differs_between_prompts():
+    prompt = _prompt("cricket")
+    assert "soccer" not in prompt.lower() and "football" not in prompt.lower()
+    assert prompt.replace("cricket", "soccer") == _prompt("soccer")
