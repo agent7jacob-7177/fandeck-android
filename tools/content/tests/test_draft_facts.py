@@ -184,7 +184,7 @@ def test_draft_keeps_valid_facts():
     })
 
     with patch("draft_facts._llm_call", return_value=mock_response):
-        result = df.draft_for_athlete(athlete, article)
+        result = df.draft_for_athlete(athlete, article, "soccer")
 
     assert len(result["facts"]) == 3
     assert len(result["events"]) == 1
@@ -204,7 +204,7 @@ def test_draft_flags_fewer_than_3_facts():
     })
 
     with patch("draft_facts._llm_call", return_value=mock_response):
-        result = df.draft_for_athlete(athlete, article)
+        result = df.draft_for_athlete(athlete, article, "soccer")
 
     assert len(result["facts"]) == 1
     assert "fewer_than_3_facts" in result["review"]["flags"]
@@ -226,7 +226,7 @@ def test_draft_evidence_captured():
     })
 
     with patch("draft_facts._llm_call", return_value=mock_response):
-        result = df.draft_for_athlete(athlete, article)
+        result = df.draft_for_athlete(athlete, article, "soccer")
 
     evidence = result["review"].get("evidence", [])
     assert len(evidence) == 3
@@ -249,7 +249,7 @@ def test_draft_sources_url_in_facts():
     })
 
     with patch("draft_facts._llm_call", return_value=mock_response):
-        result = df.draft_for_athlete(athlete, article)
+        result = df.draft_for_athlete(athlete, article, "soccer")
 
     assert len(result["facts"]) == 1
     assert result["facts"][0]["source_url"] is not None
@@ -268,7 +268,7 @@ def test_draft_events_kind_preserved():
     })
 
     with patch("draft_facts._llm_call", return_value=mock_response):
-        result = df.draft_for_athlete(athlete, article)
+        result = df.draft_for_athlete(athlete, article, "soccer")
 
     assert len(result["events"]) == 1
     assert result["events"][0]["kind"] == "debut"
@@ -281,7 +281,7 @@ def test_draft_empty_llm_response():
     article = "Test article."
 
     with patch("draft_facts._llm_call", return_value="{}"):
-        result = df.draft_for_athlete(athlete, article)
+        result = df.draft_for_athlete(athlete, article, "soccer")
 
     assert result["facts"] == []
     assert result["events"] == []
@@ -295,7 +295,7 @@ def test_draft_preserves_existing_review_flags():
     article = "Test article."
 
     with patch("draft_facts._llm_call", return_value='{"facts":[], "events":[]}'):
-        result = df.draft_for_athlete(athlete, article)
+        result = df.draft_for_athlete(athlete, article, "soccer")
 
     assert "no_photo" in result["review"]["flags"]
     assert "fewer_than_3_facts" in result["review"]["flags"]
@@ -308,7 +308,7 @@ def test_llm_call_structure():
 
     with patch("draft_facts._llm_call") as mock:
         mock.return_value = '{"facts":[], "events":[]}'
-        df.draft_for_athlete(athlete, article)
+        df.draft_for_athlete(athlete, article, "soccer")
 
     mock.assert_called_once()
 
@@ -422,7 +422,7 @@ def test_draft_all_rejected():
     })
 
     with patch("draft_facts._llm_call", return_value=mock_response):
-        result = df.draft_for_athlete(athlete, article)
+        result = df.draft_for_athlete(athlete, article, "soccer")
 
     assert result["facts"] == []
     assert result["events"] == []
@@ -445,7 +445,7 @@ def test_draft_with_no_sources():
     })
 
     with patch("draft_facts._llm_call", return_value=mock_response):
-        result = df.draft_for_athlete(athlete, article)
+        result = df.draft_for_athlete(athlete, article, "soccer")
 
     assert result["facts"] == []
     assert "no_wikipedia_source" in result["review"]["flags"]
@@ -463,7 +463,7 @@ def test_draft_with_no_wikipedia_link():
     })
 
     with patch("draft_facts._llm_call", return_value=mock_response):
-        result = df.draft_for_athlete(athlete, article)
+        result = df.draft_for_athlete(athlete, article, "soccer")
 
     assert len(result["facts"]) == 1
     assert result["facts"][0]["source_url"] == "https://en.wikipedia.org/wiki/Lionel_Messi"
@@ -482,7 +482,7 @@ def test_event_with_bad_date_or_kind_is_rejected():
         ],
     })
     with patch("draft_facts._llm_call", return_value=mock_response):
-        result = df.draft_for_athlete(athlete, article)
+        result = df.draft_for_athlete(athlete, article, "soccer")
     assert [e["text"] for e in result["events"]] == ["Debut."]
 
 
@@ -490,8 +490,8 @@ def test_rerun_does_not_duplicate_flags():
     athlete = _load_athlete("Q615")
     mock_response = json.dumps({"facts": [], "events": []})
     with patch("draft_facts._llm_call", return_value=mock_response):
-        df.draft_for_athlete(athlete, "x")
-        result = df.draft_for_athlete(athlete, "x")
+        df.draft_for_athlete(athlete, "x", "soccer")
+        result = df.draft_for_athlete(athlete, "x", "soccer")
     assert result["review"]["flags"].count("fewer_than_3_facts") == 1
 
 
@@ -508,5 +508,40 @@ def test_unsupported_claims_are_dropped():
     })
     answers = iter([extraction, '{"supported": false}', "YES"])
     with patch("draft_facts._llm_call", side_effect=lambda prompt: next(answers)):
-        result = df.draft_for_athlete(athlete, article)
+        result = df.draft_for_athlete(athlete, article, "soccer")
     assert [f["text"] for f in result["facts"]] == ["She scored 10 goals."]
+
+
+# ---------------------------------------------------------------------------
+# Sport prompt text tests
+# ---------------------------------------------------------------------------
+
+
+def test_default_soccer_prompt_unchanged():
+    """The default soccer prompt must be exactly the old text (with 'soccer' in it)."""
+    athlete = _load_athlete("Q615")
+    article = "Lionel Messi is a great player."
+
+    with patch("draft_facts._llm_call") as mock:
+        mock.return_value = '{"facts":[], "events":[]}'
+        df.draft_for_athlete(athlete, article, "soccer")
+
+    prompt = mock.call_args[0][0]
+    assert "Research the soccer athlete" in prompt
+    assert "Lionel Messi" in prompt
+    assert "Q615" in prompt
+    assert "soccer" not in prompt.split("Research the ")[1].split(" ")[2:]  # not "soccer" as the sport word
+
+
+def test_cricket_prompt_says_cricket():
+    """A cricket prompt says 'cricket' and not 'soccer'."""
+    athlete = _load_athlete("Q615")
+    article = "Test article."
+
+    with patch("draft_facts._llm_call") as mock:
+        mock.return_value = '{"facts":[], "events":[]}'
+        df.draft_for_athlete(athlete, article, "cricket")
+
+    prompt = mock.call_args[0][0]
+    assert "Research the cricket athlete" in prompt
+    assert "Research the soccer athlete" not in prompt
