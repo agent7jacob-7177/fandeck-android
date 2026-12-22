@@ -400,7 +400,7 @@ One block per scope (a format, a league, "Singles"). A block has:
 
 - `scope`: one of the sport's allowed scopes below. At most one block per scope.
 - `stats`: a map from the sport's stat keys to strings. The value is plain text exactly as the source shows it, without thousands separators (`"9230"`, not `"9,230"`). Decimals keep the source's form: `".291"` stays `".291"` (no leading zero added), `"2.61"`, `"130.5"`. A win-loss record is written with an ASCII hyphen: `"33-19"`, never an en dash. A missing value is left out of the map, never `""`, never `"0"` for unknown. The map may be empty only if the block is left out instead.
-- `as_of`: partial date the numbers are current to. A date when the source gives one ("As of 14 December 2026"). When it names a season or a year ("through 2025-26", "to 2026 week 15"), the year in which the last counted season ended, or the season's own year while it is being played (`"2026"`).
+- `as_of`: partial date the numbers are current to. A date when the source gives one ("As of 14 December 2026"). When it names a season or a year ("through 2025-26", "to 2026 week 15"), the year in which the last counted season ended, or the season's own year while it is being played (`"2026"`). When the source gives none, the date of the revision read.
 - `through` (optional): the period as the card words it, when `as_of` cannot say it: `"2025–26"`, `"2026 week 15"`. The card shows it in place of the `as_of` date ("NBA regular season, through 2025–26").
 - `source_url`: the Wikipedia article (a `#fragment` is allowed) whose base URL is listed in `sources`.
 - `revid`: integer MediaWiki revision id the numbers were read from.
@@ -451,7 +451,7 @@ The sport's scopes and keys are the whole list: a key or scope not listed is inv
 | `best_ranking` | Best ranking | record |
 | `current_ranking` | World No. | record |
 
-`current_ranking` is not a profile tile: the card shows it with its date in the line where other sports show the current team ("World No. 3 · 9 Nov 2026"). Left out for retired players. `best_ranking` is the number (`"1"`); the card shows it as "No. 1". A Grand Slam title count of a tournament the player never won is `"0"` when the source says so. A card profile may sum the four Grand Slam keys and counts a missing one as 0, because infoboxes list the Slams won; this rests on the infobox reader (task B3) confirming it.
+`current_ranking` is not a profile tile: the card shows it with its date in the line where other sports show the current team ("World No. 3 · 9 Nov 2026"). Left out for retired players. `best_ranking` is the number (`"1"`); the card shows it as "No. 1". A Grand Slam title count of a tournament the player never won is `"0"` when the source says so. A card profile may sum the four Grand Slam keys and counts a missing one as 0. `tools/content/sport_stats.py` writes `"0"` when the infobox gives a best result short of a title.
 
 ### Baseball
 
@@ -516,7 +516,7 @@ Honours (Pro Bowls, titles, MVPs, All-Star selections) are not `career_stats`. T
 |---|---|---|---|
 | `id` | string | yes | Unique in the sport |
 | `positions` | array of string | yes | Positions or position groups (section 5d) this profile applies to. Empty = the default profile. At most one default, and it is last |
-| `covers` | string | no | Text under the numbers, shown with the `as_of` date. `{scope}` becomes the scope the number came from. Without it the card shows the scope names |
+| `covers` | string | no | Text under the numbers, shown with the `as_of` date. With a summed hero it is used only when the athlete has a block for every scope of that hero; otherwise the card names the scopes it added ("Test and ODI"), since some articles leave out a format. `{scope}` becomes the scope the number came from. Without it the card shows the scope names |
 | `hero` | array, 1 or 2 | yes | The large numbers |
 | `tiles` | array, 0 to 6 | yes | The smaller numbers, in order. One row of 3, or two rows with one hero (basketball), as in `docs/design/multi-sport/cards.jpg` |
 
