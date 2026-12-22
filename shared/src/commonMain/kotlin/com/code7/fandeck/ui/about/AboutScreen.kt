@@ -42,6 +42,7 @@ import com.code7.fandeck.resources.about_commons_body
 import com.code7.fandeck.resources.about_commons_link
 import com.code7.fandeck.resources.about_commons_name
 import com.code7.fandeck.resources.about_contact_link
+import com.code7.fandeck.resources.about_dedication
 import com.code7.fandeck.resources.about_description
 import com.code7.fandeck.resources.about_legal_heading
 import com.code7.fandeck.resources.about_link_open
@@ -157,6 +158,7 @@ private fun Header(versionName: String) {
             color = MaterialTheme.colorScheme.onSurfaceVariant,
         )
         Body(stringResource(Res.string.about_description))
+        Body(stringResource(Res.string.about_dedication))
     }
 }
 
