@@ -22,7 +22,7 @@ from career_stats import _params, fetch_many  # noqa: E402
 BOX = {
     "cricket": r"cricketer(?: biography)?",
     "tennis": r"tennis (?:biography|player)",
-    "baseball": r"(?:baseball biography|MLB player)",
+    "baseball": r"(?:baseball biography|MLB player|NPB player)",
     "american_football": r"(?:gridiron football biography|NFL (?:biography|player))",
 }
 MONTHS = {m: i for i, m in enumerate(
@@ -259,7 +259,26 @@ def basketball(wikitext: str, problems: list[str]) -> list[dict | None]:
                 problems.append(f"{league}: no season in the table")
                 blocks.append(_block(league, stats))
             break
+    if not blocks and not problems:
+        blocks.append(_early_nba(text, problems))
     return blocks
+
+
+def _early_nba(text: str, problems: list[str]) -> dict | None:
+    """Careers before steals and blocks were counted (Wilt Chamberlain): a plain table whose Career row is
+    games, minutes, field goals, free throws, rebounds, assists, points."""
+    section = re.search(r"^==\s*(?:NBA )?Career statistics\s*==\s*$", text, re.I | re.M)
+    if not section or not re.search(r"\bNBA\b", text[section.end():]):
+        return None
+    row = re.search(r"\|\s*'*Career'*[^\n]*\n((?:[^\n]*\|\|[^\n]*\n?)+)", text[section.end():])
+    if not row:
+        return None
+    cells = [plain(re.sub(r"\{\{[^{}]*\}\}", "", c).rsplit("|", 1)[-1]).strip(" †‡°*") for c in row[1].strip().lstrip("|").split("||")]
+    if len(cells) != 7 or None in map(number, cells):
+        problems.append(f"NBA: early Career row has {len(cells)} cells, not 7")
+        return None
+    return _block("NBA", {"games": number(cells[0]), "rebounds_per_game": number(cells[4]),
+                          "assists_per_game": number(cells[5]), "points_per_game": number(cells[6])})
 
 
 READERS = {"cricket": cricket, "tennis": tennis, "baseball": baseball, "american_football": american_football}

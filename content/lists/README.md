@@ -75,3 +75,7 @@ A later `check_extra.py` run keeps approved cards approved (it refreshes their f
 python3 tools/content/league_squads.py --league epl             # clubs, 18-40 a club, QIDs, no duplicates, live Wikidata
 python3 tools/content/league_squads.py --league epl --offline
 ```
+
+## <sport>_stars.csv
+
+The star pack of each of the five other sports: 60 people, core columns only. `tools/content/pick_players.py` ranks the sport's people by English Wikipedia page views (top 700 in `content/review/picks/`, December 2025 to November 2026); the 60 are chosen from that by hand: 50 current players with a mix of women and men where the sport has both, and 10 legends (retired, or retired from internationals). People known mainly for something else, or for criminal cases, are left out. Every player has numbers that `sport_stats.py` can read.

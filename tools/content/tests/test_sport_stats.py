@@ -62,3 +62,15 @@ def test_career_row_of_another_shape_is_refused():
 
 def test_other_infobox_is_a_problem():
     assert ss.read("tennis", "{{Infobox person|name=X}}") == ([], ["no tennis infobox"])
+
+
+def test_early_nba_career_row():
+    page = ("==Career statistics==\n===NBA===\n{|\n|-\n|style=\"text-align:center;\" colspan=\"2\"|Career\n"
+            "|1,045 || style=\"width:3em\"|45.8{{double-dagger}} || .540 || .511 || 22.9{{double-dagger}}||4.4||30.1\n|}")
+    assert ss.read("basketball", page) == ([{"scope": "NBA", "stats": {
+        "games": "1045", "rebounds_per_game": "22.9", "assists_per_game": "4.4", "points_per_game": "30.1"}}], [])
+
+
+def test_npb_infobox_name_is_read():
+    box = "{{Infobox NPB player\n| stat_league = MLB\n| stat_label1 = Home runs\n| stat_value1 = 30\n}}"
+    assert ss.read("baseball", box)[0] == [{"scope": "MLB", "stats": {"home_runs": "30"}}]
