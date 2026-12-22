@@ -19,6 +19,9 @@ data class ContentIndex(
     /** Decks that are a view over the extra packs by club (DATA_FORMAT section 3, `club_decks`). */
     @SerialName("club_decks")
     val clubDecks: List<ClubDeckRef> = emptyList(),
+    /** Packs for the five non-soccer sports (DATA_FORMAT section 3, `sport_packs`). */
+    @SerialName("sport_packs")
+    val sportPacks: List<SportPackRef> = emptyList(),
 )
 
 @Serializable
@@ -35,6 +38,9 @@ data class SportConfig(
     val teamStatKeys: List<StatKey> = emptyList(),
     @SerialName("card_stat_keys")
     val cardStatKeys: List<String> = emptyList(),
+    /** Card profiles for this sport (DATA_FORMAT section 5c). Soccer has none. */
+    @SerialName("card_profiles")
+    val cardProfiles: List<CardProfile> = emptyList(),
 )
 
 @Serializable
@@ -43,6 +49,60 @@ data class StatKey(
     val key: String,
     @SerialName("label")
     val label: String,
+)
+
+/** Combine mode for a card stat (DATA_FORMAT section 5c). */
+@Serializable
+enum class Combine {
+    @SerialName("sum")
+    SUM,
+
+    @SerialName("single")
+    SINGLE,
+}
+
+/** A stat tile for a card profile (DATA_FORMAT section 5c).
+
+ * Three variants distinguished by which field is non-null:
+ * [ByScope] – single key across scopes (hero or tile)
+ * [ByKeys] – several keys of one scope (hero only)
+ * [ByAwards] – count matching awards (tile only)
+ */
+@Serializable
+data class CardStat(
+    /** Single stat key; present when [keys] and [awards] are null. */
+    @SerialName("key")
+    val key: String? = null,
+    /** Multiple stat keys; present when [key] and [awards] are null. */
+    @SerialName("keys")
+    val keys: List<StatKey>? = null,
+    @SerialName("label")
+    val label: String,
+    /** Scopes to look up; present when [awards] is null. */
+    @SerialName("scopes")
+    val scopes: List<String>? = null,
+    @SerialName("combine")
+    val combine: Combine? = null,
+    @SerialName("split")
+    val split: Boolean = false,
+    /** Award names to count; present when [key] and [keys] are null. */
+    @SerialName("awards")
+    val awards: List<String>? = null,
+)
+
+/** A card profile for a sport (DATA_FORMAT section 5c). */
+@Serializable
+data class CardProfile(
+    @SerialName("id")
+    val id: String,
+    @SerialName("positions")
+    val positions: List<String> = emptyList(),
+    @SerialName("covers")
+    val covers: String? = null,
+    @SerialName("hero")
+    val hero: List<CardStat> = emptyList(),
+    @SerialName("tiles")
+    val tiles: List<CardStat> = emptyList(),
 )
 
 @Serializable
@@ -109,6 +169,40 @@ data class ClubDeckRef(
 
     private companion object {
         val DECK_ID = Regex("^[a-z0-9][a-z0-9-]{0,63}$")
+    }
+}
+
+/** A `sport_packs` entry of the index (DATA_FORMAT section 3). */
+@Serializable
+data class SportPackRef(
+    @SerialName("sport")
+    val sport: String,
+    @SerialName("pack_id")
+    val packId: String,
+    @SerialName("pack_version")
+    val packVersion: Int,
+    @SerialName("count")
+    val count: Int,
+    @SerialName("path")
+    val path: String,
+    @SerialName("title")
+    val title: String,
+    @SerialName("featured")
+    val featured: Boolean,
+) {
+    /** Whether the entry is safe to use. */
+    val usable: Boolean
+        get() =
+            PACK_ID.matches(packId) &&
+                PATH.matches(path) &&
+                !path.endsWith("/pack.json") &&
+                path.startsWith("$sport/") &&
+                packVersion > 0 &&
+                title.isNotBlank()
+
+    private companion object {
+        val PACK_ID = Regex("^[a-z0-9][a-z0-9-]{0,63}$")
+        val PATH = Regex("^[a-z0-9_]+/[a-z0-9][a-z0-9_-]*\\.json$")
     }
 }
 
@@ -180,9 +274,15 @@ data class Athlete(
     val team: String? = null,
     @SerialName("squad_number")
     val squadNumber: Int? = null,
+    /** Tennis only: `Right-handed` or `Left-handed` (DATA_FORMAT section 5). */
+    @SerialName("plays")
+    val plays: String? = null,
     /** Career totals across all competitions, when the pack provides them. */
     @SerialName("all_competitions")
     val allCompetitions: AllCompetitions? = null,
+    /** Numbers by scope for the five non-soccer sports (DATA_FORMAT section 5b). */
+    @SerialName("career_stats")
+    val careerStats: List<CareerStats> = emptyList(),
 )
 
 /** Career totals across all club competitions plus senior international (DATA_FORMAT section 5). */
@@ -207,6 +307,23 @@ data class AllCompetitions(
     val sourceUrl: String? = null,
     @SerialName("revid")
     val revid: Long? = null,
+)
+
+/** Career stats for the five non-soccer sports (DATA_FORMAT section 5b). */
+@Serializable
+data class CareerStats(
+    @SerialName("scope")
+    val scope: String,
+    @SerialName("stats")
+    val stats: Map<String, String> = emptyMap(),
+    @SerialName("as_of")
+    val asOf: PartialDate? = null,
+    @SerialName("through")
+    val through: String? = null,
+    @SerialName("source_url")
+    val sourceUrl: String,
+    @SerialName("revid")
+    val revid: Long,
 )
 
 @Serializable
