@@ -124,8 +124,8 @@ class LargeTextScreenshotTest {
         listOfNotNull(
             composeTestRule.onNodeWithContentDescription("Photo of Lionel Messi").takeIf { photo },
             composeTestRule.onNodeWithText("Lionel Messi"),
-            composeTestRule.onNodeWithContentDescription("League and international apps 890: club 682, country 208"),
-            composeTestRule.onNodeWithContentDescription("League and international goals 701: club 575, country 126"),
+            composeTestRule.onNodeWithContentDescription("League and international apps 858: club 650, country 208"),
+            composeTestRule.onNodeWithContentDescription("League and international goals 690: club 564, country 126"),
             composeTestRule.onAllNodesWithText("Country 208", useUnmergedTree = true).onFirst(),
             composeTestRule.onAllNodesWithText("Country 126", useUnmergedTree = true).onFirst(),
             composeTestRule.onNodeWithText(

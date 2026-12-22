@@ -11,7 +11,7 @@ fun cardStats(
 ): List<CareerStat> {
     val cardStatKeys = sport?.cardStatKeys?.takeIf { it.isNotEmpty() } ?: return emptyList()
     val statKeyMap = sport.teamStatKeys.associateBy { it.key }
-    val club = athlete.teams.filter { it.kind == TeamKind.CLUB }
+    val club = athlete.teams.filter { it.kind == TeamKind.CLUB && isSeniorTeam(it.teamName) }
     val country = athlete.teams.filter { it.kind == TeamKind.NATIONAL }
     return cardStatKeys.mapNotNull { key ->
         val clubSum = sumOrNull(club, key)

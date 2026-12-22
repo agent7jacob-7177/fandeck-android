@@ -113,6 +113,21 @@ def referenced_ids(entity: dict) -> list[str]:
     return list(seen)
 
 
+# Reserve sides (Barcelona B, Monaco II, Jong Ajax, Castilla), club youth sides and Olympic teams. Their
+# numbers are not senior career numbers. Same rule as `SeniorTeams.kt` in the app.
+NOT_SENIOR = re.compile(
+    r" (B|C|II|III|2)$|^Jong |\bCastilla\b|\bBarcelona Atl[eè]tic$|\bReserves?\b|\bNext Gen$| Youth$|\bOlympic\b.*\bteam$"
+)
+
+SENIOR_CLUBS = {"Willem II"}  # first teams whose name looks like a reserve side's
+
+
+def is_senior_team(name: str) -> bool:
+    """False for a reserve, club youth or Olympic team, whose matches no career total counts."""
+    name = name.strip()
+    return name in SENIOR_CLUBS or not NOT_SENIOR.search(name)
+
+
 def team_kind(label: str) -> str:
     if YOUTH.search(label):
         return "youth"
