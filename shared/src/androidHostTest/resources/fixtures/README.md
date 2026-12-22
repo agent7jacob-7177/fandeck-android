@@ -25,5 +25,6 @@ Cases worth knowing:
 - Kohli's photo has a licence outside the allowed list, so his expected Athlete has no photo.
 - Kohli and LeBron have no team stats because their sports define no stat keys.
 
-| League packs (task 819): `leagues/index.json` lists the World Cup 2026 pack, three small hand-written league packs (`soccer/{epl,laliga,ucl_extra}.json`) and a `club_decks` entry. The club placements are test data, not facts.
-| `multi_sport/{baseball,tennis,basketball,cricket,american_football,index_example}.json` | Task 2034: five athlete fixtures for the non-soccer sports plus a combined index. Kohli (Q213854) has three career scopes (Test/ODI/T20I), LeBron (Q36159) has 22 NBA All-Star awards, Alcaraz (Q85518537) has `plays: "Right-handed"` and a 329-70 record, Yamamoto (Q30935992) has MLB era 2.61, Mahomes (Q19667998) has through "2026 week 15". The index has ten sport packs (five featured) and card profiles with the baseball `two-way` profile first.
+League packs (task 819): `leagues/index.json` lists the World Cup 2026 pack, three small hand-written league packs (`soccer/{epl,laliga,ucl_extra}.json`) and a `club_decks` entry. The club placements are test data, not facts.
+
+Multi-sport (task 2034): `multi_sport/` is a copy of `docs/fixtures/multi_sport/` (one athlete per new sport and an example index); `MultiSportModelsTest` fails when the two differ.

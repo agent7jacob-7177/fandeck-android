@@ -5,6 +5,7 @@ import org.junit.Assert.assertEquals
 import org.junit.Assert.assertNotNull
 import org.junit.Assert.assertTrue
 import org.junit.Test
+import java.io.File
 
 class MultiSportModelsTest {
     private val json = Json { ignoreUnknownKeys = true }
@@ -125,11 +126,24 @@ class MultiSportModelsTest {
     }
 
     @Test
-    fun `index with empty sportPacks still parses`() {
-        val jsonStr = """{"schema_version":1,"sports":[],"packs":[]}"""
-        val index = json.decodeFromString(ContentIndex.serializer(), jsonStr)
-        assertEquals(emptyList<SportPackRef>(), index.sportPacks)
+    fun `the published index parses and is unchanged for soccer`() {
+        val text = repoFile("content/v1/index.json").readText()
+        val index = json.decodeFromString(ContentIndex.serializer(), text)
+        assertTrue(index.packs.any { it.sport == "soccer" })
+        assertEquals(emptyList<CardProfile>(), index.sports.single { it.id == "soccer" }.cardProfiles)
     }
+
+    @Test
+    fun `the fixtures are the ones of the contract`() {
+        val names = listOf("american_football", "baseball", "basketball", "cricket", "index_example", "tennis")
+        for (name in names) {
+            assertEquals(repoFile("docs/fixtures/multi_sport/$name.json").readText(), readFixture("$name.json"))
+        }
+    }
+
+    /** A file of the repository; Gradle runs the tests in the module's directory. */
+    private fun repoFile(path: String): File =
+        generateSequence(File("").absoluteFile) { it.parentFile }.map { File(it, path) }.first { it.exists() }
 
     @Test
     fun `soccer sport config has no card profiles`() {

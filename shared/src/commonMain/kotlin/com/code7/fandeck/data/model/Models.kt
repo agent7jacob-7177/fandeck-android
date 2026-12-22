@@ -61,12 +61,9 @@ enum class Combine {
     SINGLE,
 }
 
-/** A stat tile for a card profile (DATA_FORMAT section 5c).
-
- * Three variants distinguished by which field is non-null:
- * [ByScope] – single key across scopes (hero or tile)
- * [ByKeys] – several keys of one scope (hero only)
- * [ByAwards] – count matching awards (tile only)
+/**
+ * One large number or small tile of a card profile (DATA_FORMAT section 5c): one stat [key] over
+ * [scopes], several [keys] of one scope added up, or the number of [awards] with one of these names.
  */
 @Serializable
 data class CardStat(
@@ -182,13 +179,13 @@ data class SportPackRef(
     @SerialName("pack_version")
     val packVersion: Int,
     @SerialName("count")
-    val count: Int,
+    val count: Int = 0,
     @SerialName("path")
     val path: String,
     @SerialName("title")
     val title: String,
     @SerialName("featured")
-    val featured: Boolean,
+    val featured: Boolean = false,
 ) {
     /** Whether the entry is safe to use. */
     val usable: Boolean
@@ -321,9 +318,9 @@ data class CareerStats(
     @SerialName("through")
     val through: String? = null,
     @SerialName("source_url")
-    val sourceUrl: String,
+    val sourceUrl: String? = null,
     @SerialName("revid")
-    val revid: Long,
+    val revid: Long? = null,
 )
 
 @Serializable
