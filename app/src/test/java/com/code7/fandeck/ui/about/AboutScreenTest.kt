@@ -93,6 +93,12 @@ class AboutScreenTest {
     }
 
     @Test
+    fun showsDedication() {
+        show()
+        rule.onNodeWithText("For my son, who always knows the stats.").assertIsDisplayed()
+    }
+
+    @Test
     fun linksOpenInTheBrowser() {
         show()
         for (label in listOf(
@@ -133,7 +139,14 @@ class AboutScreenTest {
     fun talkBackWalk() {
         show()
         val walk = rule.assertNamedTargets().record("about")
-        walk.assertReadsInOrder("About & credits", "FanDeck", "Version 1.2.3", "Data sources", "Wikidata")
+        walk.assertReadsInOrder(
+            "About & credits",
+            "FanDeck",
+            "Version 1.2.3",
+            "For my son, who always knows the stats.",
+            "Data sources",
+            "Wikidata",
+        )
     }
 
     private companion object {
