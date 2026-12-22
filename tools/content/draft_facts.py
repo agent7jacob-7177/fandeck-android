@@ -176,12 +176,15 @@ def _write_athlete(athlete: dict, sport: str, qid: str) -> None:
     out_path.write_text(json.dumps(athlete, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
 
 
-def draft_for_athlete(athlete: dict, article: str) -> dict:
-    """Ask the LLM for facts and events, validate quotes, return updated athlete dict."""
+def draft_for_athlete(athlete: dict, article: str, sport_name: str) -> dict:
+    """Ask the LLM for facts and events, validate quotes, return updated athlete dict.
+
+    *sport_name* is the sport config's ``name`` field lowercased (e.g. ``"soccer"``).
+    """
     qid = athlete["id"]
     name = athlete["name"]
     prompt = (
-        f"Research the soccer athlete {name} (QID: {qid}). "
+        f"Research the {sport_name} athlete {name} (QID: {qid}). "
         f"Write 3-5 facts and up to 5 events based ONLY on the article text below.\n"
         f"Prefer dated career facts (debuts, transfers with their year, titles won, records with the year). "
         f"Do not write opinions or praise (\"one of the best\", \"widely regarded\"), and do not write "
@@ -265,8 +268,12 @@ def run(
     list_csv: str = "soccer.csv",
     athletes_dir: str = "soccer",
     skip_drafted: bool = False,
+    sport: str = "soccer",
 ) -> dict:
     """Process athletes and write draft facts/events.
+
+    *sport* is the sport id from ``index.json`` (default ``"soccer"``). The sport config's
+    ``name`` field lowercased is used in the LLM prompt.
 
     `list_csv` is the list under content/lists/ used when `qids` is None, and `athletes_dir` the
     directory under content/athletes/ holding the drafts (an extra pack keeps its own, e.g.
@@ -280,9 +287,13 @@ def run(
     index = json.loads(index_path.read_text(encoding="utf-8"))
     sport_config = None
     for s in index.get("sports", []):
-        if s["id"] == "soccer":
+        if s["id"] == sport:
             sport_config = s
             break
+    if sport_config is None:
+        raise ValueError(f"Unknown sport id '{sport}': known ids are "
+                         f"{', '.join(s['id'] for s in index.get('sports', []))}")
+    sport_name = sport_config["name"].lower()
 
     # Load qid list
     if qids is None:
@@ -317,7 +328,7 @@ def run(
 
         try:
             started = time.monotonic()
-            athlete = draft_for_athlete(athlete, article)
+            athlete = draft_for_athlete(athlete, article, sport_name)
             if os.environ.get("FANDECK_LLM_NAME"):
                 athlete["review"]["drafted_by"] = os.environ["FANDECK_LLM_NAME"]
             _write_athlete(athlete, athletes_dir, qid)
@@ -352,6 +363,8 @@ if __name__ == "__main__":
     parser.add_argument("--qids-file", help="file with one QID per line (a shard); overrides --list")
     parser.add_argument("--skip-drafted", action="store_true",
                         help="skip athletes whose draft already has review.evidence (resume a run)")
+    parser.add_argument("--sport", default="soccer",
+                        help="sport id from index.json (default soccer)")
     args = parser.parse_args()
 
     if args.only:
@@ -362,4 +375,4 @@ if __name__ == "__main__":
         qids = None
 
     run(qids=qids, limit=args.limit, list_csv=args.list, athletes_dir=args.athletes_dir,
-        skip_drafted=args.skip_drafted)
+        skip_drafted=args.skip_drafted, sport=args.sport)

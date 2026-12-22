@@ -87,7 +87,7 @@ def fetch_env(tmp_path, monkeypatch):
     monkeypatch.setattr(fh, "fetch_labels", lambda refs: {})
     calls = []
 
-    def fake_fetch_athlete(qid, sports, out_dir=None):
+    def fake_fetch_athlete(qid, sports, out_dir=None, sport=None):
         calls.append((qid, out_dir))
         if qid == "Q2":
             raise urllib.error.URLError("boom")
@@ -130,7 +130,10 @@ def draft_env(tmp_path, monkeypatch):
     (content / ".cache" / "articles").mkdir(parents=True)
     (content / "lists").mkdir()
     (content / "v1").mkdir()
-    (content / "v1" / "index.json").write_text(json.dumps({"sports": [{"id": "soccer"}]}), encoding="utf-8")
+    (content / "v1" / "index.json").write_text(
+        json.dumps({"sports": [{"id": "soccer", "name": "Soccer", "wikidata_sport_qids": ["Q2736"],
+                              "position_label": "Position", "team_stat_keys": [], "card_stat_keys": []}]}),
+        encoding="utf-8")
     with open(content / "lists" / "wc.csv", "w", newline="", encoding="utf-8") as f:
         writer = csv.writer(f)
         writer.writerow(["qid", "name"])
