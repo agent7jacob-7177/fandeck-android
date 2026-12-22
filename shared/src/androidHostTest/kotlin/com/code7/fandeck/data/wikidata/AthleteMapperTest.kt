@@ -330,4 +330,26 @@ class AthleteMapperTest {
         assertNull(AthleteMapper.wikipediaTitle(obj("""{"sitelinks":{}}""")))
         assertNull(AthleteMapper.wikipediaTitle(obj("""{"sitelinks":{"enwiki":{"title":""}}}""")))
     }
+
+    @Test
+    fun `an award keeps every year of its statement`() {
+        val years =
+            mapped(
+                "Q615",
+            ).awards.filter { it.name in setOf("Ballon d'Or", "FIFA Ballon d'Or") }.map { it.year?.year }
+        assertEquals(listOf(2009, 2010, 2011, 2012, 2015, 2019, 2021, 2023), years.filterNotNull().sorted())
+    }
+
+    @Test
+    fun `birth place is the town and not the hospital`() {
+        fun place(
+            id: String,
+            rank: String,
+        ) = """{"rank":"$rank","mainsnak":{"snaktype":"value","datavalue":{"value":{"id":"$id"}}}}"""
+        val entity = obj("""{"id":"Q1","claims":{"P19":[${place("Q3", "normal")},${place("Q2", "preferred")}]}}""")
+        val labels = mapOf("Q2" to "Hospital Dr. Nélio Mendonça", "Q3" to "Funchal")
+        assertEquals(listOf("Q3", "Q2"), AthleteMapper.referencedIds(entity))
+        assertEquals("Funchal", AthleteMapper.map(entity, labels, sports).birthPlace)
+        assertEquals("Hospital Dr. Nélio Mendonça", AthleteMapper.map(entity, labels - "Q3", sports).birthPlace)
+    }
 }

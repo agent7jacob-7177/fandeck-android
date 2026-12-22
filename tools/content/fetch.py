@@ -19,7 +19,14 @@ from concurrent.futures import ThreadPoolExecutor, as_completed
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from wikidata_map import THUMB_URL, THUMB_WIDTH, credit_from_artist  # noqa: E402
+from wikidata_map import (  # noqa: E402
+    THUMB_URL,
+    THUMB_WIDTH,
+    _awards,
+    birth_place,
+    credit_from_artist,
+    referenced_ids as _referenced_ids,
+)
 
 # ---------------------------------------------------------------------------
 # Constants
@@ -238,7 +245,6 @@ LINK_PROPS = {
     "youtube_channel_id": "P2397",
     "bluesky": "P12361",
 }
-LABEL_PROPS = ("P19", "P27", "P1532", "P413", "P54", "P166")
 YOUTH = re.compile(r"under-\d+|\bU-?\d{2}\b", re.IGNORECASE)
 NATIONAL = re.compile(r"\bnational\b", re.IGNORECASE)
 HISTORY_PROPS = {"P54", "P166", "P413"}
@@ -375,21 +381,6 @@ def _teams(entity: dict, labels: dict[str, str], sport: dict | None) -> list[dic
     return sorted(teams, key=lambda t: date_key(t.get("start")))
 
 
-def _awards(entity: dict, labels: dict[str, str]) -> list[dict]:
-    awards = []
-    for statement in statements(entity, "P166"):
-        name = labels.get(_item_id(statement["mainsnak"]) or "")
-        if not name:
-            continue
-        award = {"name": name}
-        year = _qualifier_date(statement, "P585")
-        if year:
-            award["year"] = year
-        if award not in awards:
-            awards.append(award)
-    return awards
-
-
 def _links(entity: dict) -> dict:
     links = {}
     title = entity.get("sitelinks", {}).get("enwiki", {}).get("title")
@@ -434,9 +425,9 @@ def map_athlete(
         date = partial_date(_value(found[0]["mainsnak"])) if found else None
         if date:
             athlete[key] = date
-    places = _labels(entity, "P19", labels)
-    if places:
-        athlete["birth_place"] = places[0]
+    place = birth_place(entity, labels)
+    if place:
+        athlete["birth_place"] = place
     athlete["countries"] = (
         _labels(entity, "P1532", labels) or _labels(entity, "P27", labels)
     )
@@ -580,16 +571,6 @@ def fetch_athlete(qid: str, sports: list[dict], out_dir: str | None = None) -> d
             article_text, encoding="utf-8"
         )
     return athlete
-
-
-def _referenced_ids(entity: dict) -> list[str]:
-    seen: dict[str, None] = {}
-    for prop in LABEL_PROPS:
-        for statement in statements(entity, prop):
-            item = _item_id(statement["mainsnak"])
-            if item:
-                seen.setdefault(item)
-    return list(seen)
 
 
 def pipeline(sport_csv: str = "soccer.csv", out_dir: str | None = None, skip_existing: bool = False) -> dict:

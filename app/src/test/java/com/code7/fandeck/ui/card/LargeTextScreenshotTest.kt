@@ -49,7 +49,7 @@ import org.robolectric.annotation.GraphicsMode
  *   (1.5x broke "MOHAMED" mid-word on a 3-column phone card),
  *   and the photo gives them the room; the full name is in the content description.
  * - The lifted card's large-text front: the photo with its credit stays; the name and the
- *   club-career numbers are in view without scrolling at font scale 2; the "Now" line, positions
+ *   goals are in view without scrolling at font scale 2; the appearances, the "Now" line, positions
  *   and countries, born line and height follow, scrolling inside the card's margin.
  */
 @RunWith(RobolectricTestRunner::class)
@@ -79,7 +79,6 @@ class LargeTextScreenshotTest {
     @Config(fontScale = 1.3f)
     fun messiFront13Light() {
         golden("messi_front_font13_light", darkTheme = false) { Card(messi) }
-        composeTestRule.onNodeWithText("Now · Inter Miami CF").assertIsDisplayed()
         assertTheEssentialsAreInView()
     }
 
@@ -118,25 +117,23 @@ class LargeTextScreenshotTest {
         assertEquals(1.3f, tableCardTextScale(2f))
     }
 
-    /** The photo, the name and both numbers lie inside the card at font scale 2, before any scroll. */
+    /** The photo, the name and the goals lie inside the card before any scroll; the rest is a scroll away. */
     private fun assertTheEssentialsAreInView(photo: Boolean = true) {
         val card = composeTestRule.onNodeWithTag(CARD).getUnclippedBoundsInRoot()
         listOfNotNull(
             composeTestRule.onNodeWithContentDescription("Photo of Lionel Messi").takeIf { photo },
             composeTestRule.onNodeWithText("Lionel Messi"),
-            composeTestRule.onNodeWithContentDescription("League and international apps 858: club 650, country 208"),
-            composeTestRule.onNodeWithContentDescription("League and international goals 690: club 564, country 126"),
-            composeTestRule.onAllNodesWithText("Country 208", useUnmergedTree = true).onFirst(),
-            composeTestRule.onAllNodesWithText("Country 126", useUnmergedTree = true).onFirst(),
-            composeTestRule.onNodeWithText(
-                "League + international · not cups or European games",
-                useUnmergedTree = true,
-            ),
+            composeTestRule.onNodeWithContentDescription(MESSI_GOALS),
         ).forEach { node ->
             node.assertIsDisplayed()
             val bounds = node.getUnclippedBoundsInRoot()
             assertTrue("$bounds outside $card", bounds.top >= card.top && bounds.bottom <= card.bottom)
         }
+        listOf(
+            composeTestRule.onNodeWithContentDescription(MESSI_APPEARANCES),
+            composeTestRule.onNodeWithText("League and country only · cup games not counted"),
+            composeTestRule.onNodeWithText("Now · Inter Miami CF"),
+        ).forEach { it.performScrollTo().assertIsDisplayed() }
     }
 
     @Composable
@@ -196,5 +193,7 @@ class LargeTextScreenshotTest {
 
     private companion object {
         const val CARD = "card"
+        const val MESSI_GOALS = "Goals in league and international matches 690: League 564, Country 126"
+        const val MESSI_APPEARANCES = "Appearances in league and international matches 858: League 650, Country 208"
     }
 }

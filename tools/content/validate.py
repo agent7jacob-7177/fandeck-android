@@ -266,7 +266,14 @@ ISO_DATE_RE = re.compile(r"^\d{4}-\d{2}-\d{2}$")
 
 
 def _is_positive_int(value) -> bool:
-    return isinstance(value, int) and not isinstance(value, bool) and value > 0
+    return _is_count(value) and value > 0
+
+
+def _is_count(value) -> bool:
+    return isinstance(value, int) and not isinstance(value, bool) and value >= 0
+
+
+ALL_COMPETITIONS_PARTS = ("league_goals", "league_appearances", "country_goals", "country_appearances")
 
 
 def _validate_all_competitions(athlete: dict, path: str | Path) -> list[str]:
@@ -277,11 +284,19 @@ def _validate_all_competitions(athlete: dict, path: str | Path) -> list[str]:
     problems: list[str] = []
 
     goals = ac.get("goals")
-    if not _is_positive_int(goals):
-        problems.append(f"{path}: all_competitions.goals must be a positive integer")
+    if not _is_count(goals):  # a goalkeeper may have none
+        problems.append(f"{path}: all_competitions.goals must be a non-negative integer")
 
     if "appearances" in ac and not _is_positive_int(ac["appearances"]):
         problems.append(f"{path}: all_competitions.appearances must be a positive integer")
+
+    parts = [ac.get(k) for k in ALL_COMPETITIONS_PARTS]
+    if any(p is not None for p in parts):
+        if not all(_is_count(p) for p in parts):
+            problems.append(f"{path}: all_competitions needs all of {', '.join(ALL_COMPETITIONS_PARTS)} as counts, or none")
+        elif _is_count(goals) and _is_count(ac.get("appearances")) and (
+                parts[0] + parts[2] > goals or parts[1] + parts[3] > ac["appearances"]):
+            problems.append(f"{path}: all_competitions league + country is more than the total")
 
     as_of = ac.get("as_of")
     if not isinstance(as_of, str) or not ISO_DATE_RE.match(as_of):
@@ -311,7 +326,7 @@ def _validate_all_competitions(athlete: dict, path: str | Path) -> list[str]:
     if isinstance(revid, bool) or not isinstance(revid, int):
         problems.append(f"{path}: all_competitions.revid must be an integer")
 
-    if _is_positive_int(goals) and isinstance(athlete.get("teams"), list):
+    if _is_count(goals) and isinstance(athlete.get("teams"), list):
         card_goals = sum(
             t["stats"]["goals"]
             for t in athlete["teams"]
@@ -569,7 +584,7 @@ def _validate_extra_file(ref: dict, rpath: str, v1_dir: Path) -> list[str]:
 
 
 def _override_pack_problems(sport: str, drafts: dict[str, dict]) -> list[str]:
-    """The pack's `teams` must equal the normalised draft plus its overrides, so a hand edit of pack.json is caught."""
+    """The pack's `teams` and `awards` must equal the normalised draft plus its overrides, so a hand edit of pack.json is caught."""
     pack_file = ROOT / "content" / "v1" / sport / "pack.json"
     if not pack_file.exists():
         return []
@@ -585,12 +600,13 @@ def _override_pack_problems(sport: str, drafts: dict[str, dict]) -> list[str]:
         if not entry or draft is None:
             continue
         try:
-            expected = apply_overrides(normalise_for_pack(draft), entry)["teams"]
+            expected = apply_overrides(normalise_for_pack(draft), entry)
         except ValueError as exc:
             problems.append(f"content/overrides/{sport}.json: {exc}")
             continue
-        if expected != ath.get("teams"):
-            problems.append(f"content/v1/{sport}/pack.json: {ath['id']} teams differ from draft + overrides; rebuild with build_pack.py")
+        for field in ("teams", "awards"):
+            if expected.get(field) != ath.get(field):
+                problems.append(f"content/v1/{sport}/pack.json: {ath['id']} {field} differ from draft + overrides; rebuild with build_pack.py")
     return problems
 
 

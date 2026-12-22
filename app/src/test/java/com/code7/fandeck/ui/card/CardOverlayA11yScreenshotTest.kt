@@ -76,11 +76,11 @@ class CardOverlayA11yScreenshotTest {
     @Test
     fun turnedTo2009Dark() = golden("2009_dark", darkTheme = true, open(2009))
 
-    /** "+5 more" shows every award of 2009, scrolling inside the card. */
+    /** "+10 more" shows every award of 2009, scrolling inside the card. */
     @Test
     fun allAwardsOf2009() =
         golden("2009_all_awards", darkTheme = true, open(2009)) {
-            composeTestRule.onNodeWithText("+5 more").performClick()
+            composeTestRule.onNodeWithText("+10 more").performClick()
             composeTestRule.onNodeWithText("Show fewer").assertExists()
         }
 
@@ -107,7 +107,7 @@ class CardOverlayA11yScreenshotTest {
             "Photo: Bryan Berlin",
             "CC BY-SA 4.0",
             "LIONEL MESSI",
-            "League and international apps 858: club 650, country 208",
+            "Appearances in league and international matches 858: League 650, Country 208",
             "Now · Inter Miami CF",
             "Tap a year",
             "CAREER",
@@ -126,8 +126,8 @@ class CardOverlayA11yScreenshotTest {
             "Pin card",
             "2009",
             "FC Barcelona",
-            "520, APPS",
-            "+5 more",
+            "520, APPEARANCES",
+            "+10 more",
             "CAREER",
             "Back to today",
         )
@@ -139,7 +139,7 @@ class CardOverlayA11yScreenshotTest {
         show(darkTheme = true, open(2009))
         val walk = composeTestRule.assertNamedTargets().record("overlay_2009_font2")
         // The readable face lists every award: no "+n more" to open.
-        walk.assertReadsInOrder("Close card", "2009", "Lionel Messi", "FC Barcelona", "Awards in 2009: 10", "CAREER")
+        walk.assertReadsInOrder("Close card", "2009", "Lionel Messi", "FC Barcelona", "Awards in 2009: 15", "CAREER")
     }
 
     @OptIn(ExperimentalCoilApi::class)

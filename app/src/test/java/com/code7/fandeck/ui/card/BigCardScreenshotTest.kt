@@ -126,13 +126,13 @@ class BigCardScreenshotTest {
     private fun flips(reduceMotion: Boolean) {
         var year by mutableStateOf<Int?>(null)
         composeTestRule.setContent { BigCard(messi, sport(messi), year, reduceMotion = reduceMotion) }
-        composeTestRule.onNodeWithText("League + international · not cups or European games").assertExists()
+        composeTestRule.onNodeWithText("League and country only · cup games not counted").assertExists()
         year = 2009
         composeTestRule.onNodeWithText("turned 22 that year").assertExists()
-        composeTestRule.onNodeWithText("League + international · not cups or European games").assertDoesNotExist()
-        composeTestRule.onNodeWithText("+5 more").assertExists()
+        composeTestRule.onNodeWithText("League and country only · cup games not counted").assertDoesNotExist()
+        composeTestRule.onNodeWithText("+10 more").assertExists()
         year = null
-        composeTestRule.onNodeWithText("League + international · not cups or European games").assertExists()
+        composeTestRule.onNodeWithText("League and country only · cup games not counted").assertExists()
         composeTestRule.onNodeWithText("turned 22 that year").assertDoesNotExist()
     }
 
@@ -218,12 +218,12 @@ class BigCardScreenshotTest {
     fun moreAwardsShowsThemAllAndBack() {
         composeTestRule.setContent { BigCard(messi, sport(messi), 2009, reduceMotion = true) }
         composeTestRule.onNodeWithText("Show fewer").assertDoesNotExist()
-        composeTestRule.onNodeWithText("+5 more").performClick()
+        composeTestRule.onNodeWithText("+10 more").performClick()
         val face = yearFace(messi, sport(messi), 2009)
         face.awards.forEach { composeTestRule.onNodeWithText(it.name, useUnmergedTree = true).assertExists() }
         // Ten awards fill the card: the list scrolls to "Show fewer".
         composeTestRule.onNodeWithText("Show fewer").performScrollTo().performClick()
-        composeTestRule.onNodeWithText("+5 more").assertExists()
+        composeTestRule.onNodeWithText("+10 more").assertExists()
     }
 
     @Test
@@ -238,7 +238,7 @@ class BigCardScreenshotTest {
             }
         }
         composeTestRule.onAllNodes(hasClickAction()).onFirst().performClick()
-        composeTestRule.onNodeWithText("League + international · not cups or European games").assertExists()
+        composeTestRule.onNodeWithText("League and country only · cup games not counted").assertExists()
     }
 
     @Test

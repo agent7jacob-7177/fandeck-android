@@ -69,4 +69,11 @@ class StatsDiffTest {
         assertEquals(emptyList<StatsChange>(), StatsDiff.diff(base, corrected))
         assertEquals(emptyList<StatsChange>(), StatsDiff.diff(base, PinSnapshot()))
     }
+
+    @Test
+    fun awardYearsFromNewerRulesAreNotNews() {
+        val fuller = base.copy(awards = base.awards + award("2019"), awardsVersion = PinSnapshot.AWARDS_VERSION)
+        assertEquals(emptyList<StatsChange>(), StatsDiff.diff(base, fuller))
+        assertEquals(1, StatsDiff.diff(fuller, fuller.copy(awards = fuller.awards + award("2021"))).size)
+    }
 }

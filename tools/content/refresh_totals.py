@@ -1,16 +1,19 @@
 #!/usr/bin/env python3
-"""Refresh the goal totals that move with every match, for the players with an `all_competitions` total.
+"""Refresh the all-competitions totals from English Wikipedia (tasks 1824, 1831).
 
 Usage:
-    python3 tools/content/refresh_totals.py [--dry-run] [--max-goals N] [--max-apps N]
+    python3 tools/content/refresh_totals.py [--all] [--dry-run] [--max-goals N] [--max-apps N] [--pages DIR]
 
-For each of those players in the featured soccer pack, reads the current English Wikipedia article and
-updates, only when a number changed:
-- `all_competitions` in content/athletes/soccer/<qid>.json (career statistics table, all_competitions.py);
-- the running club and national spell in content/overrides/soccer.json (infobox, career_stats.py).
+Without --all: the featured soccer players. With --all: every drafted soccer player of every pack.
+Reads each player's current article and updates, only when a number changed:
+- `all_competitions` in content/athletes/<dir>/<qid>.json (career table, all_competitions.py). A player
+  without the block gets one when the table has the league and country split and no missing seasons;
+- for featured players, the running club and national spell in content/overrides/soccer.json (infobox).
 
-A value that goes down, jumps by more than the limits or can't be read is held: the old one stays and a
-HELD line says why. Prints one line per change. Rebuild with build_pack.py when anything changed.
+A value that goes down, jumps by more than the limits or can't be read any more is held: the old one stays.
+Prints one line per change; HELD lines name the featured players, other players are only counted.
+--pages reads DIR/<qid>.json (fetch_many entries) instead of the network.
+Rebuild with build_pack.py (and rebuild_extras.py after --all) when anything changed.
 Exit code: 0 = no change, 10 = files changed, 1 = error. HELD lines can come with 0 or 10.
 """
 from __future__ import annotations
@@ -29,6 +32,7 @@ from overrides import apply_overrides  # noqa: E402
 
 ATHLETES = ROOT / "content" / "athletes" / "soccer"
 OVERRIDES = ROOT / "content" / "overrides" / "soccer.json"
+PACK = OVERRIDES.parent.parent / "v1" / "soccer" / "pack.json"
 MAX_GOALS = 8
 MAX_APPS = 10
 
@@ -89,29 +93,58 @@ def refresh_spells(athlete: dict, entry: dict, wiki: dict, limits: tuple[int, in
     return changes, held
 
 
-def refresh_total(athlete: dict, wiki: dict, limits: tuple[int, int]) -> tuple[list[str], list[str]]:
-    """Update athlete["all_competitions"] in place. Returns (changes, held)."""
-    old = athlete["all_competitions"]
+def _card_goals(athlete: dict) -> int:
+    """League and country goals of the senior teams in the draft."""
+    return sum((t.get("stats") or {}).get("goals") or 0 for t in athlete.get("teams", [])
+               if t.get("kind") in ac.CARD_STAT_KINDS and ac.is_senior_team(t.get("team_name", "")))
+
+
+def refresh_total(athlete: dict, wiki: dict, limits: tuple[int, int], known_league: int = 0) -> tuple[list[str], list[str]]:
+    """Update or add athlete["all_competitions"] in place. Returns (changes, held).
+
+    `known_league`: league matches on the reviewed card, 0 when there is none.
+    """
+    old = athlete.get("all_competitions")
     name = athlete["name"]
-    new = ac.parse_career_stats(wiki["wikitext"], athlete["links"]["wikipedia"], wiki["revid"],
-                                fetch_date=datetime.date.today().isoformat())
-    if new is None:
-        return [], [f"{name}: no readable career total"]
-    if (new["goals"], new.get("appearances")) == (old["goals"], old.get("appearances")):
+    parsed = ac.parse_career_stats(wiki["wikitext"], athlete["links"]["wikipedia"], wiki["revid"],
+                                   fetch_date=datetime.date.today().isoformat())
+    problem = "no readable career total" if parsed is None else ac.missing_seasons(parsed, wiki["wikitext"], known_league)
+    if not problem and (not parsed["appearances"] or parsed["goals"] < _card_goals(athlete)):
+        problem = f"total {parsed['goals']}/{parsed['appearances']} is below the card's own goals or games"
+    if problem:
+        return [], [f"{name}: {problem}"] if old else []
+    new = ac.block(parsed)
+    if old and all(new.get(k) == old.get(k) for k in ac.NUMBER_KEYS):
         return [], []
-    reason = hold_reason(old, new, *limits)
+    reason = hold_reason(old, new, *limits) if old else None
     if reason:
         return [], [f"{name}: all competitions {reason}"]
-    athlete["all_competitions"] = {k: new[k] for k in ("goals", "appearances", "as_of", "source_url", "revid") if k in new}
-    return [f"{name}: all competitions {old['goals']} -> {new['goals']} goals, "
-            f"{old.get('appearances')} -> {new.get('appearances')} apps (as of {new['as_of']})"], []
+    athlete["all_competitions"] = new
+    before = f"{old['goals']} goals, {old.get('appearances')} apps" if old else "none"
+    return [f"{name}: all competitions {before} -> {new['goals']} goals, {new['appearances']} apps (as of {new['as_of']})"], []
 
 
-def fetch(url: str) -> dict:
-    """The article's current revision, past the career_stats cache."""
-    title = cs.title_from_url(url)
-    ac.cache_path_for(title).unlink(missing_ok=True)
-    return cs.fetch_wikitext(title)
+def reviewed_league_appearances() -> dict[str, int]:
+    """{qid: league matches} of the published featured cards. The drafts lack the reviewed team corrections."""
+    pack = json.loads(PACK.read_text(encoding="utf-8"))
+    return {a["id"]: ac.card_league_appearances(a) for a in pack["athletes"]}
+
+
+def load_athletes(everyone: bool) -> list[tuple[Path, dict]]:
+    """(file, athlete) of the featured players, or of every drafted soccer player."""
+    dirs = sorted(ATHLETES.parent.glob("soccer*")) if everyone else [ATHLETES]
+    found = [(p, json.loads(p.read_text(encoding="utf-8"))) for d in dirs for p in sorted(d.glob("Q*.json"))]
+    return [(p, a) for p, a in found if (a.get("links") or {}).get("wikipedia")]
+
+
+def load_pages(athletes: list[tuple[Path, dict]], pages: Path | None) -> dict[str, dict]:
+    """{qid: article} from `pages`, or the current revisions from Wikipedia."""
+    if pages:
+        ids = {a["id"] for _, a in athletes}
+        return {i: json.loads((pages / f"{i}.json").read_text(encoding="utf-8")) for i in ids if (pages / f"{i}.json").exists()}
+    titles = {a["id"]: cs.title_from_url(a["links"]["wikipedia"]) for _, a in athletes}
+    got = cs.fetch_many(sorted(set(titles.values())))
+    return {i: got[t] for i, t in titles.items() if t in got}
 
 
 def write_json(path: Path, data: dict) -> None:
@@ -120,33 +153,48 @@ def write_json(path: Path, data: dict) -> None:
 
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description="Refresh all-competitions totals and running spells")
+    parser.add_argument("--all", action="store_true", help="every drafted player, not only the featured ones")
     parser.add_argument("--dry-run", action="store_true")
     parser.add_argument("--max-goals", type=int, default=MAX_GOALS)
     parser.add_argument("--max-apps", type=int, default=MAX_APPS)
+    parser.add_argument("--pages", type=Path, help="folder with saved articles instead of the network")
     args = parser.parse_args(argv)
     limits = (args.max_goals, args.max_apps)
 
     overrides = json.loads(OVERRIDES.read_text(encoding="utf-8"))
+    athletes = load_athletes(args.all)
+    articles = load_pages(athletes, args.pages)
+    reviewed = reviewed_league_appearances()
     changes: list[str] = []
     held: list[str] = []
-    for path in sorted(ATHLETES.glob("Q*.json")):
-        athlete = json.loads(path.read_text(encoding="utf-8"))
-        if "all_competitions" not in athlete:
+    quiet = 0
+    spells_changed = False
+    for path, athlete in athletes:
+        wiki = articles.get(athlete["id"])
+        if wiki is None:
             continue
-        wiki = fetch(athlete["links"]["wikipedia"])
-        total_changes, total_held = refresh_total(athlete, wiki, limits)
-        if total_changes and not args.dry_run:
+        featured = path.parent == ATHLETES
+        new, waiting = refresh_total(athlete, wiki, limits, reviewed.get(athlete["id"], 0) if featured else 0)
+        if new and not args.dry_run:
             write_json(path, athlete)
-        entry = overrides["athletes"].get(athlete["id"])
-        spell_changes, spell_held = refresh_spells(athlete, entry, wiki, limits) if entry else ([], [])
-        changes += total_changes + spell_changes
-        held += total_held + spell_held
-    if changes and not args.dry_run:
+        entry = overrides["athletes"].get(athlete["id"]) if featured else None
+        if entry:
+            spells, spells_held = refresh_spells(athlete, entry, wiki, limits)
+            spells_changed = spells_changed or bool(spells)
+            new, waiting = new + spells, waiting + spells_held
+        changes += new
+        if featured:
+            held += waiting
+        else:
+            quiet += len(waiting)
+    if spells_changed and not args.dry_run:
         write_json(OVERRIDES, overrides)
     for line in changes:
         print(line)
     for line in held:
         print("HELD " + line)
+    print(f"{len(articles)} articles, {len(changes)} changes, {len(held)} held, {quiet} held outside the featured pack",
+          file=sys.stderr)
     return 10 if changes else 0
 
 

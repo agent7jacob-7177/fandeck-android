@@ -50,9 +50,9 @@ class RailRowsTest {
             val rows = railRows(entries)
 
             val row2009 = rows.find { it.year == 2009 }
-            // 2009: no senior team joined, 10 awards
-            assertEquals(10, row2009!!.awardCount)
-            assertEquals("", row2009.label) // the UI formats "10 awards"
+            // 2009: no senior team joined, 15 awards
+            assertEquals(15, row2009!!.awardCount)
+            assertEquals("", row2009.label) // the UI formats "15 awards"
             assertEquals(RailRowType.AWARD, row2009.type)
         }
 
@@ -487,7 +487,7 @@ class YearFaceTest {
                     positionLabel = "Position",
                     teamStatKeys =
                         listOf(
-                            StatKey("appearances", "Apps"),
+                            StatKey("appearances", "Appearances"),
                             StatKey("goals", "Goals"),
                         ),
                 )
@@ -514,7 +514,7 @@ class YearFaceTest {
                     positionLabel = "Position",
                     teamStatKeys =
                         listOf(
-                            StatKey("appearances", "Apps"),
+                            StatKey("appearances", "Appearances"),
                             StatKey("goals", "Goals"),
                         ),
                 )
@@ -544,7 +544,7 @@ class YearFaceTest {
 
             val face = yearFace(athlete, soccerConfig, 2009)
 
-            assertEquals(10, face.awards.size)
+            assertEquals(15, face.awards.size)
         }
 
     @Test
@@ -579,7 +579,7 @@ class YearFaceTest {
                     positionLabel = "Position",
                     teamStatKeys =
                         listOf(
-                            StatKey("appearances", "Apps"),
+                            StatKey("appearances", "Appearances"),
                             StatKey("goals", "Goals"),
                         ),
                 )
@@ -592,7 +592,7 @@ class YearFaceTest {
             assertEquals("Argentina national football team", face.nationalSpell?.teamName)
             assertEquals(208, face.nationalSpell?.stats["appearances"])
             assertEquals(126, face.nationalSpell?.stats["goals"])
-            assertEquals(10, face.awards.size)
+            assertEquals(15, face.awards.size)
             assertEquals(22, face.ageTurned)
         }
 
@@ -681,7 +681,7 @@ class YearFaceTest {
                     positionLabel = "Position",
                     teamStatKeys =
                         listOf(
-                            StatKey("appearances", "Apps"),
+                            StatKey("appearances", "Appearances"),
                             StatKey("goals", "Goals"),
                         ),
                 )
@@ -739,7 +739,7 @@ class YearFaceTest {
                     positionLabel = "Position",
                     teamStatKeys =
                         listOf(
-                            StatKey("appearances", "Apps"),
+                            StatKey("appearances", "Appearances"),
                             StatKey("goals", "Goals"),
                         ),
                 )

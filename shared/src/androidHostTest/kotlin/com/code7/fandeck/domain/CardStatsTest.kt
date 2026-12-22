@@ -42,7 +42,7 @@ class CardStatsTest {
             val goals = byKey.getValue("goals")
 
             // Messi: club 650 / 564, country 208 / 126; youth, Barcelona B and C are left out.
-            assertEquals(CareerStat(StatKey("appearances", "Apps"), 858, 650, 208), apps)
+            assertEquals(CareerStat(StatKey("appearances", "Appearances"), 858, 650, 208), apps)
             assertEquals(CareerStat(StatKey("goals", "Goals"), 690, 564, 126), goals)
             assertTrue(goals.career > 500)
         }

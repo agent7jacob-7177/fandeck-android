@@ -4,8 +4,10 @@ import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
@@ -29,21 +31,20 @@ import com.code7.fandeck.data.model.AllCompetitions
 import com.code7.fandeck.data.model.Athlete
 import com.code7.fandeck.data.model.SportConfig
 import com.code7.fandeck.data.model.StatKey
-import com.code7.fandeck.domain.CareerStat
+import com.code7.fandeck.domain.CareerTotal
 import com.code7.fandeck.domain.YearFace
 import com.code7.fandeck.domain.YearFaceSpell
-import com.code7.fandeck.domain.cardStats
+import com.code7.fandeck.domain.careerTotals
 import com.code7.fandeck.resources.Res
 import com.code7.fandeck.resources.card_age_turned
-import com.code7.fandeck.resources.card_all_competitions
 import com.code7.fandeck.resources.card_awards_count
 import com.code7.fandeck.resources.card_awards_in
-import com.code7.fandeck.resources.card_career_note
 import com.code7.fandeck.resources.card_height
 import com.code7.fandeck.resources.card_join
 import com.code7.fandeck.resources.card_now
 import com.code7.fandeck.resources.card_since
 import com.code7.fandeck.resources.card_stat_inline
+import com.code7.fandeck.resources.card_total_no_cups
 import com.code7.fandeck.resources.card_whole_spell
 import com.code7.fandeck.ui.theme.TableTokens
 import org.jetbrains.compose.resources.stringResource
@@ -75,7 +76,7 @@ private object Readable {
     val Side = 4.dp
     val StatGap = 14.dp
 
-    /** The front's photo band: enough for a face, and room left for the name and numbers at font scale 2. */
+    /** The front's photo band: enough for a face, and room left for the name and the goals at font scale 2. */
     val PhotoHeight = 48.dp
 
     private fun style(
@@ -87,7 +88,7 @@ private object Readable {
 /**
  * The front for large text (task 429): the photo, with its credit, in a band across the top, and
  * under it the facts as text that follows the font scale. What a glance at the card is for comes
- * first and stays in view at font scale 2: the name and the club-career numbers. The current club,
+ * first and stays in view at font scale 2: the name and the goals. The appearances, the current club,
  * positions and countries, the born line and the height follow, scrolling inside the card's
  * margin, so no line sits on the card's edge.
  */
@@ -117,7 +118,7 @@ internal fun ReadableFront(
                 style = Readable.Title,
                 color = TableTokens.CardInk,
             )
-            ReadableTotals(cardStats(athlete, sport), athlete.allCompetitions)
+            ReadableTotals(careerTotals(athlete, sport), athlete.allCompetitions)
             ReadableNow(athlete)
             val places =
                 athlete.positions.map { position -> position.replaceFirstChar { it.titlecase() } } +
@@ -129,44 +130,45 @@ internal fun ReadableFront(
     }
 }
 
-/** The club-career numbers, big, each read as one ("682, APPS"), then "club career". */
+/** Goals, then appearances: the total, its bar and one line per part, each total read as one. */
 @Composable
 private fun ReadableTotals(
-    stats: List<CareerStat>,
+    totals: List<CareerTotal>,
     allCompetitions: AllCompetitions?,
 ) {
-    if (stats.isEmpty()) return
-    Row(
-        Modifier.padding(top = Readable.Gap),
-        horizontalArrangement = Arrangement.spacedBy(Readable.StatGap),
-    ) {
-        stats.forEach { stat ->
-            val description = careerDescription(stat)
-            Column(Modifier.weight(1f).clearAndSetSemantics { contentDescription = description }) {
-                Text(stat.career.toString(), style = Readable.Stat, color = CardColors.PitchGreen)
-                Text(stat.key.label.uppercase(), style = Readable.Label, color = TableTokens.CardInkSecondary)
-                splitParts(stat).forEach { Text(it, style = Readable.Split, color = TableTokens.CardInkSecondary) }
+    if (totals.isEmpty()) return
+    totals.forEach { total ->
+        val description = totalDescription(total)
+        Column(Modifier.padding(top = Readable.Gap).clearAndSetSemantics { contentDescription = description }) {
+            // The label drops under the number when both don't fit on a line.
+            FlowRow(horizontalArrangement = Arrangement.spacedBy(5.dp)) {
+                Text(
+                    grouped(total.total),
+                    Modifier.alignByBaseline(),
+                    style = Readable.Stat,
+                    color = CardColors.PitchGreen,
+                )
+                Text(
+                    total.key.label.uppercase(),
+                    Modifier.alignByBaseline(),
+                    style = Readable.Label,
+                    color = TableTokens.CardInk,
+                )
+            }
+            PartsBar(parts(total), Modifier.padding(vertical = 3.dp).height(6.dp))
+            parts(total).forEach {
+                Text(partText(it), style = Readable.Split, color = TableTokens.CardInkSecondary)
             }
         }
     }
-    Text(
-        stringResource(Res.string.card_career_note),
-        style = Readable.Split.copy(fontStyle = FontStyle.Italic),
-        color = TableTokens.CardInkSecondary,
-    )
-    if (allCompetitions != null) {
-        val description = allCompetitionsDescription(allCompetitions)
-        val detail = allCompetitionsDetail(allCompetitions)
-        Column(Modifier.clearAndSetSemantics { contentDescription = description }) {
-            Text(
-                stringResource(Res.string.card_all_competitions, allCompetitions.goals),
-                style = Readable.Split.copy(fontWeight = FontWeight.Bold),
-                color = CardColors.PitchGreen,
-            )
-            if (detail != null) {
-                Text(detail, style = Readable.Split, color = TableTokens.CardInkSecondary)
-            }
+    val note =
+        if (totals.any { it.cups == null }) {
+            stringResource(Res.string.card_total_no_cups)
+        } else {
+            allCompetitions?.let { totalSource(it) }
         }
+    note?.let {
+        Text(it, style = Readable.Split.copy(fontStyle = FontStyle.Italic), color = TableTokens.CardInkSecondary)
     }
 }
 

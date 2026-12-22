@@ -52,7 +52,9 @@ object AthleteMapper {
     fun referencedIds(entity: JsonObject): List<String> {
         val seen = LinkedHashSet<String>()
         for (prop in labelProps) {
-            for (statement in Claims.statements(entity, prop)) {
+            // Every place of birth: birthPlace may need the town behind a hospital.
+            val statements = if (prop == "P19") Claims.allStatements(entity, prop) else Claims.statements(entity, prop)
+            for (statement in statements) {
                 Claims.itemId(statement.mainsnak())?.let { seen.add(it) }
             }
         }
@@ -115,7 +117,7 @@ object AthleteMapper {
             reviewed = false,
             birthDate = firstDate(entity, "P569"),
             deathDate = firstDate(entity, "P570"),
-            birthPlace = Career.labelsOf(entity, "P19", labels).firstOrNull(),
+            birthPlace = Career.birthPlace(entity, labels),
             countries = Career.labelsOf(entity, "P1532", labels).ifEmpty { Career.labelsOf(entity, "P27", labels) },
             positions =
                 DataRules.normalisePositions(Career.labelsOf(entity, "P413", labels), sport?.id ?: "other"),
@@ -262,17 +264,23 @@ private object Claims {
         entity: JsonObject,
         prop: String,
     ): List<JsonObject> {
-        val kept =
-            (entity.obj("claims")?.get(prop) as? JsonArray)
-                .orEmpty()
-                .mapNotNull { it as? JsonObject }
-                .filter { it.string("rank") != "deprecated" && it.mainsnak().string("snaktype") == "value" }
+        val kept = allStatements(entity, prop)
         return if (prop in historyProps) {
             kept
         } else {
             kept.filter { it.string("rank") == "preferred" }.ifEmpty { kept }
         }
     }
+
+    /** Statements with a value and not deprecated, whatever their rank. */
+    fun allStatements(
+        entity: JsonObject,
+        prop: String,
+    ): List<JsonObject> =
+        (entity.obj("claims")?.get(prop) as? JsonArray)
+            .orEmpty()
+            .mapNotNull { it as? JsonObject }
+            .filter { it.string("rank") != "deprecated" && it.mainsnak().string("snaktype") == "value" }
 
     fun value(snak: JsonObject): JsonElement? = snak.obj("datavalue")?.get("value")
 
@@ -291,6 +299,17 @@ private object Claims {
         statement: JsonObject,
         prop: String,
     ): PartialDate? = qualifier(statement, prop)?.let { partialDate(value(it) as? JsonObject) }
+
+    /** Every readable date of a qualifier: one award statement often carries all the years it was won. */
+    fun qualifierDates(
+        statement: JsonObject,
+        prop: String,
+    ): List<PartialDate> =
+        (statement.obj("qualifiers")?.get(prop) as? JsonArray)
+            .orEmpty()
+            .mapNotNull { it as? JsonObject }
+            .filter { it.string("snaktype") == "value" }
+            .mapNotNull { partialDate(value(it) as? JsonObject) }
 
     fun qualifierInt(
         statement: JsonObject,
@@ -329,6 +348,10 @@ private object Career {
     private const val METRE = "Q11573"
     private const val CENTIMETRE = "Q174728"
     private const val CENTIMETRES_PER_METRE = 100
+
+    // "Hospital Dr. Nélio Mendonça", not "L'Hospitalet de Llobregat".
+    private val building =
+        Regex("""\b(hospital|clinic|clínica|clinique|klinik|maternity|infirmary)\b""", RegexOption.IGNORE_CASE)
     private val statProps = mapOf("appearances" to "P1350", "goals" to "P1351")
 
     fun labelsOf(
@@ -400,14 +423,34 @@ private object Career {
         )
     }
 
+    /** One award per date of each `P166` statement, one undated award for a statement without dates. */
     fun awards(
         entity: JsonObject,
         labels: Map<String, String>,
-    ): List<Award> =
-        Claims
-            .statements(entity, "P166")
-            .mapNotNull { statement ->
-                val name = Claims.itemId(statement.mainsnak())?.let(labels::get)?.takeIf { it.isNotEmpty() }
-                name?.let { Award(it, Claims.qualifierDate(statement, "P585")) }
-            }.distinct()
+    ): List<Award> {
+        val awards =
+            Claims
+                .statements(entity, "P166")
+                .flatMap { statement ->
+                    val name = Claims.itemId(statement.mainsnak())?.let(labels::get)?.takeIf { it.isNotEmpty() }
+                    val dates = Claims.qualifierDates(statement, "P585").ifEmpty { listOf(null) }
+                    if (name == null) emptyList() else dates.map { Award(name, it) }
+                }.distinct()
+        // "2015" next to "2015-11" is a second statement for the same win.
+        val finer = awards.filterNot { it.isYearOnly() }.map { it.name to it.year?.year }.toSet()
+        return awards.filterNot { it.isYearOnly() && (it.name to it.year?.year) in finer }
+    }
+
+    private fun Award.isYearOnly(): Boolean = year != null && year.month == null
+
+    /** The label of `P19`; for a hospital, the town another statement names, when there is one. */
+    fun birthPlace(
+        entity: JsonObject,
+        labels: Map<String, String>,
+    ): String? {
+        val place = labelsOf(entity, "P19", labels).firstOrNull()
+        if (place == null || !building.containsMatchIn(place)) return place
+        val places = Claims.allStatements(entity, "P19").mapNotNull { Claims.itemId(it.mainsnak())?.let(labels::get) }
+        return places.firstOrNull { it.isNotEmpty() && !building.containsMatchIn(it) } ?: place
+    }
 }

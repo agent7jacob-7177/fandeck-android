@@ -18,7 +18,16 @@ data class PinSnapshot(
     val teams: List<TeamSpell> = emptyList(),
     @SerialName("awards")
     val awards: List<Award> = emptyList(),
-)
+    /** How the awards were read. Snapshots of 1.0.0 have none: they kept one year per award statement. */
+    @SerialName("awards_version")
+    val awardsVersion: Int = 1,
+) {
+    val isEmpty: Boolean get() = teams.isEmpty() && awards.isEmpty()
+
+    companion object {
+        const val AWARDS_VERSION = 2
+    }
+}
 
 /**
  * Where a card lies on the table (task 555): its centre as a fraction of the table's width ([x])

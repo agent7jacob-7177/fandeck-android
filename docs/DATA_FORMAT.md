@@ -42,7 +42,7 @@ JSON is UTF-8, snake_case keys, no trailing commas. Unknown keys are ignored by 
       "wikidata_sport_qids": ["Q2736"],
       "position_label": "Position",
       "team_stat_keys": [
-        {"key": "appearances", "label": "Apps"},
+        {"key": "appearances", "label": "Appearances"},
         {"key": "goals", "label": "Goals"}
       ],
       "card_stat_keys": ["appearances", "goals"]
@@ -300,9 +300,13 @@ Handles are stored without `@` and without a URL. In a pack, every handle has be
 - `stats` has `appearances` and `goals` as non-negative integers. Club numbers are league matches as the infobox gives them; `national` spells are senior teams only (under-age and Olympic teams stay `youth`).
 - The entry has the article's `source_url`, the `revid` the numbers were read from, its `revision_date` and the `retrieved` date.
 - `tools/content/career_stats.py` fetches the infobox and the Wikidata P54 spells (cached under `content/.cache/`, which is git-ignored) for finding the numbers. `tools/content/career_gaps.py` lists what is still empty. Pack `pack_version` goes up with the normal `build_pack.py` run.
-- `tools/content/all_competitions.py` reuses the `career_stats.py` cache to parse club career-total and senior international total rows for `all_competitions`. Refresh with `python3 tools/content/all_competitions.py fetch content/v1/soccer/pack.json --top 20` and `python3 tools/content/all_competitions.py parse content/v1/soccer/pack.json --top 20`, update the athlete source files, and rebuild with `python3 tools/content/build_pack.py`.
-- **Senior matches only.** Reserve sides (Barcelona B, Monaco II, Castilla), club youth sides and Olympic teams stay in `teams` and on the timeline, but no goal total counts them: not the card's league + international number (`SeniorTeams.kt`), not `all_competitions` (its reserve rows are subtracted from Wikipedia's "Career total"). The name rule is `is_senior_team` in `tools/content/wikidata_map.py`; keep the two copies the same.
-- `tools/content/refresh_totals.py` updates `all_competitions` and the running club and national spell for every player that has the block. It holds a value that goes down or jumps too far (`HELD` lines) and changes nothing else. agent07 runs it daily (`fandeck_totals.sh` in code7): changed numbers become a pull request that merges when the checks pass.
+- `tools/content/all_competitions.py` reads the career tables of a Wikipedia article: the club "Career total" row, its League columns and the senior international total. Besides `goals` and `appearances`, `all_competitions` holds `league_goals`, `league_appearances`, `country_goals` and `country_appearances` (all four or none). The card shows cups as total - league - country. A block without the four parts is not shown: the card falls back to league and country and says so.
+- A table is used only when the article's infobox agrees: league matches and goals within 5% (or 3), and the country numbers within 3 caps and 2 goals, else the infobox's country numbers are taken (two national sides next to each other in one table misled the parser). A table older than 200 days with fewer matches than the infobox is not used, nor a total below the card's own goals.
+- **Senior matches only.** Reserve sides (Barcelona B, Monaco II, Castilla), club youth sides, US college and Olympic teams stay in `teams` and on the timeline, but no goal total counts them: not the card's league + international number (`SeniorTeams.kt`), not `all_competitions` (its reserve rows are subtracted from Wikipedia's "Career total"). The name rule is `is_senior_team` in `tools/content/wikidata_map.py`; keep the two copies the same.
+- `tools/content/refresh_totals.py` updates `all_competitions` and the running club and national spell of the featured players; `--all` does the totals of every drafted player and adds a block where the table qualifies. It holds a value that goes down or jumps too far (`HELD` lines). agent07 runs it daily, on Mondays with `--all` (`fandeck_totals.sh` in code7): changed numbers become a pull request that merges when the checks pass.
+- `tools/content/refresh_awards.py` rewrites only `awards` and `birth_place` of the drafts from Wikidata. Labels the review dropped as vague stay out, and a list that would get shorter is held.
+- `tools/content/rebuild_extras.py` copies awards, birthplaces and totals from the drafts into the extra packs and raises the version of each pack that changed.
+- **Award corrections.** An entry in `content/overrides/<sport>.json` can hold `awards`: `{"op": "add" | "remove", "name", "years": ["2016"], "source_url", "note"}`. The year is that of the award's edition; a season award (Golden Boot, PFA, Pichichi) counts for the year the season ended. The major awards of the 60 featured players were checked against the awards' own pages on 2026-12-21.
 
 ## 6. Timeline (derived, not stored)
 
@@ -324,12 +328,12 @@ Entries sort by date, oldest first. A year-only date sorts before a fuller date 
 | `name`, `description` | English label and description |
 | `sport` | `P641`, mapped through `wikidata_sport_qids` |
 | `birth_date`, `death_date` | `P569`, `P570` with their precision |
-| `birth_place` | label of `P19` |
+| `birth_place` | label of `P19`; a town named by another statement when the preferred one is a hospital |
 | `countries` | labels of `P1532` (country for sport) if present, else `P27` |
 | `positions` | labels of `P413`, then the position rules of section 5 |
 | `height_cm` | `P2048`, converted to centimetres |
 | `teams` | `P54`, qualifiers `P580` start, `P582` end, `P1350` appearances, `P1351` goals; `loan` when qualifier `P1642` is loan (`Q2914547`) |
-| `awards` | `P166`, qualifier `P585` |
+| `awards` | `P166`, one award per `P585` date of the statement (one statement often carries every year it was won) |
 | `links` | `P2002` X, `P2003` Instagram, `P2013` Facebook, `P2397` YouTube channel, `P12361` Bluesky handle, `P856` official website, English Wikipedia sitelink |
 | `photo` | `P18`, then Commons `imageinfo` with `extmetadata` for credit and licence |
 | `intro` | Wikipedia REST summary of the English sitelink |
