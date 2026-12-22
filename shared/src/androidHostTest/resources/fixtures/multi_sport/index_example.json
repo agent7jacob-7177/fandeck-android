@@ -1,0 +1,840 @@
+{
+  "_note": "Example of the new keys only. A real index also has the soccer entries of `sports`, `packs`, `extra_packs` and `club_decks`. Counts of league packs are the plan's estimates. Unknown keys such as this one are ignored by the app.",
+  "schema_version": 1,
+  "generated_at": "2026-12-22T00:00:00Z",
+  "sports": [
+    {
+      "id": "cricket",
+      "name": "Cricket",
+      "wikidata_sport_qids": [
+        "Q5375"
+      ],
+      "position_label": "Role",
+      "team_stat_keys": [],
+      "card_stat_keys": [],
+      "card_profiles": [
+        {
+          "id": "all-rounder",
+          "positions": [
+            "all-rounder"
+          ],
+          "covers": "Internationals",
+          "hero": [
+            {
+              "key": "runs",
+              "label": "Runs",
+              "scopes": [
+                "Test",
+                "ODI",
+                "T20I"
+              ],
+              "combine": "sum",
+              "split": true
+            },
+            {
+              "key": "wickets",
+              "label": "Wickets",
+              "scopes": [
+                "Test",
+                "ODI",
+                "T20I"
+              ],
+              "combine": "sum",
+              "split": true
+            }
+          ],
+          "tiles": [
+            {
+              "key": "matches",
+              "label": "Matches",
+              "scopes": [
+                "Test",
+                "ODI",
+                "T20I"
+              ],
+              "combine": "sum"
+            },
+            {
+              "key": "hundreds",
+              "label": "Hundreds",
+              "scopes": [
+                "Test",
+                "ODI",
+                "T20I"
+              ],
+              "combine": "sum"
+            }
+          ]
+        },
+        {
+          "id": "bowler",
+          "positions": [
+            "bowler"
+          ],
+          "covers": "Internationals",
+          "hero": [
+            {
+              "key": "wickets",
+              "label": "Wickets",
+              "scopes": [
+                "Test",
+                "ODI",
+                "T20I"
+              ],
+              "combine": "sum",
+              "split": true
+            }
+          ],
+          "tiles": [
+            {
+              "key": "matches",
+              "label": "Matches",
+              "scopes": [
+                "Test",
+                "ODI",
+                "T20I"
+              ],
+              "combine": "sum"
+            },
+            {
+              "key": "bowling_average",
+              "label": "Test average",
+              "scopes": [
+                "Test"
+              ],
+              "combine": "single"
+            },
+            {
+              "key": "five_wicket_hauls",
+              "label": "5-wicket hauls",
+              "scopes": [
+                "Test",
+                "ODI",
+                "T20I"
+              ],
+              "combine": "sum"
+            }
+          ]
+        },
+        {
+          "id": "batter",
+          "positions": [],
+          "covers": "Internationals",
+          "hero": [
+            {
+              "key": "runs",
+              "label": "Runs",
+              "scopes": [
+                "Test",
+                "ODI",
+                "T20I"
+              ],
+              "combine": "sum",
+              "split": true
+            }
+          ],
+          "tiles": [
+            {
+              "key": "hundreds",
+              "label": "Hundreds",
+              "scopes": [
+                "Test",
+                "ODI",
+                "T20I"
+              ],
+              "combine": "sum"
+            },
+            {
+              "key": "matches",
+              "label": "Matches",
+              "scopes": [
+                "Test",
+                "ODI",
+                "T20I"
+              ],
+              "combine": "sum"
+            },
+            {
+              "key": "batting_average",
+              "label": "ODI average",
+              "scopes": [
+                "ODI"
+              ],
+              "combine": "single"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "basketball",
+      "name": "Basketball",
+      "wikidata_sport_qids": [
+        "Q5372"
+      ],
+      "position_label": "Position",
+      "team_stat_keys": [],
+      "card_stat_keys": [],
+      "card_profiles": [
+        {
+          "id": "player",
+          "positions": [],
+          "covers": "{scope} regular season",
+          "hero": [
+            {
+              "key": "points_per_game",
+              "label": "Points per game",
+              "scopes": [
+                "NBA",
+                "WNBA"
+              ],
+              "combine": "single"
+            }
+          ],
+          "tiles": [
+            {
+              "key": "rebounds_per_game",
+              "label": "Rebounds",
+              "scopes": [
+                "NBA",
+                "WNBA"
+              ],
+              "combine": "single"
+            },
+            {
+              "key": "assists_per_game",
+              "label": "Assists",
+              "scopes": [
+                "NBA",
+                "WNBA"
+              ],
+              "combine": "single"
+            },
+            {
+              "key": "games",
+              "label": "Games",
+              "scopes": [
+                "NBA",
+                "WNBA"
+              ],
+              "combine": "single"
+            },
+            {
+              "awards": [
+                "NBA champion",
+                "WNBA champion"
+              ],
+              "label": "Titles"
+            },
+            {
+              "awards": [
+                "NBA Most Valuable Player",
+                "WNBA Most Valuable Player"
+              ],
+              "label": "MVP awards"
+            },
+            {
+              "awards": [
+                "NBA All-Star",
+                "WNBA All-Star"
+              ],
+              "label": "All-Star"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "tennis",
+      "name": "Tennis",
+      "wikidata_sport_qids": [
+        "Q847"
+      ],
+      "position_label": "Position",
+      "team_stat_keys": [],
+      "card_stat_keys": [],
+      "card_profiles": [
+        {
+          "id": "player",
+          "positions": [],
+          "covers": "Singles",
+          "hero": [
+            {
+              "keys": [
+                {
+                  "key": "australian_open_titles",
+                  "label": "Australian"
+                },
+                {
+                  "key": "french_open_titles",
+                  "label": "French"
+                },
+                {
+                  "key": "wimbledon_titles",
+                  "label": "Wimbledon"
+                },
+                {
+                  "key": "us_open_titles",
+                  "label": "US"
+                }
+              ],
+              "label": "Grand Slam titles",
+              "scopes": [
+                "Singles"
+              ],
+              "combine": "sum",
+              "split": true
+            }
+          ],
+          "tiles": [
+            {
+              "key": "singles_titles",
+              "label": "Singles titles",
+              "scopes": [
+                "Singles"
+              ],
+              "combine": "single"
+            },
+            {
+              "key": "win_loss",
+              "label": "Won-lost",
+              "scopes": [
+                "Singles"
+              ],
+              "combine": "single"
+            },
+            {
+              "key": "best_ranking",
+              "label": "Best ranking",
+              "scopes": [
+                "Singles"
+              ],
+              "combine": "single"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "baseball",
+      "name": "Baseball",
+      "wikidata_sport_qids": [
+        "Q5369"
+      ],
+      "position_label": "Position",
+      "team_stat_keys": [],
+      "card_stat_keys": [],
+      "card_profiles": [
+        {
+          "id": "two-way",
+          "positions": [
+            "two-way player"
+          ],
+          "covers": "{scope} regular season",
+          "hero": [
+            {
+              "key": "home_runs",
+              "label": "Home runs",
+              "scopes": [
+                "MLB",
+                "NPB"
+              ],
+              "combine": "single"
+            },
+            {
+              "key": "era",
+              "label": "Earned run average",
+              "scopes": [
+                "MLB",
+                "NPB"
+              ],
+              "combine": "single"
+            }
+          ],
+          "tiles": [
+            {
+              "key": "batting_average",
+              "label": "Batting average",
+              "scopes": [
+                "MLB",
+                "NPB"
+              ],
+              "combine": "single"
+            },
+            {
+              "key": "win_loss",
+              "label": "Won-lost",
+              "scopes": [
+                "MLB",
+                "NPB"
+              ],
+              "combine": "single"
+            },
+            {
+              "key": "strikeouts",
+              "label": "Strikeouts",
+              "scopes": [
+                "MLB",
+                "NPB"
+              ],
+              "combine": "single"
+            }
+          ]
+        },
+        {
+          "id": "pitcher",
+          "positions": [
+            "pitcher"
+          ],
+          "covers": "{scope} regular season",
+          "hero": [
+            {
+              "key": "win_loss",
+              "label": "Won-lost",
+              "scopes": [
+                "MLB",
+                "NPB"
+              ],
+              "combine": "single"
+            },
+            {
+              "key": "era",
+              "label": "Earned run average",
+              "scopes": [
+                "MLB",
+                "NPB"
+              ],
+              "combine": "single"
+            }
+          ],
+          "tiles": [
+            {
+              "key": "strikeouts",
+              "label": "Strikeouts",
+              "scopes": [
+                "MLB",
+                "NPB"
+              ],
+              "combine": "single"
+            },
+            {
+              "awards": [
+                "World Series champion"
+              ],
+              "label": "World Series"
+            },
+            {
+              "awards": [
+                "MLB All-Star"
+              ],
+              "label": "All-Star"
+            }
+          ]
+        },
+        {
+          "id": "hitter",
+          "positions": [],
+          "covers": "{scope} regular season",
+          "hero": [
+            {
+              "key": "home_runs",
+              "label": "Home runs",
+              "scopes": [
+                "MLB",
+                "NPB"
+              ],
+              "combine": "single"
+            },
+            {
+              "key": "batting_average",
+              "label": "Batting average",
+              "scopes": [
+                "MLB",
+                "NPB"
+              ],
+              "combine": "single"
+            }
+          ],
+          "tiles": [
+            {
+              "key": "rbi",
+              "label": "RBI",
+              "scopes": [
+                "MLB",
+                "NPB"
+              ],
+              "combine": "single"
+            },
+            {
+              "awards": [
+                "American League Most Valuable Player",
+                "National League Most Valuable Player"
+              ],
+              "label": "MVP awards"
+            },
+            {
+              "awards": [
+                "MLB All-Star"
+              ],
+              "label": "All-Star"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "american_football",
+      "name": "American football",
+      "wikidata_sport_qids": [
+        "Q41323"
+      ],
+      "position_label": "Position",
+      "team_stat_keys": [],
+      "card_stat_keys": [],
+      "card_profiles": [
+        {
+          "id": "quarterback",
+          "positions": [
+            "quarterback"
+          ],
+          "covers": "NFL regular season",
+          "hero": [
+            {
+              "key": "passing_yards",
+              "label": "Passing yards",
+              "scopes": [
+                "NFL"
+              ],
+              "combine": "single"
+            },
+            {
+              "key": "passing_touchdowns",
+              "label": "Passing touchdowns",
+              "scopes": [
+                "NFL"
+              ],
+              "combine": "single"
+            }
+          ],
+          "tiles": [
+            {
+              "key": "passing_interceptions",
+              "label": "Interceptions",
+              "scopes": [
+                "NFL"
+              ],
+              "combine": "single"
+            },
+            {
+              "key": "passer_rating",
+              "label": "Passer rating",
+              "scopes": [
+                "NFL"
+              ],
+              "combine": "single"
+            },
+            {
+              "awards": [
+                "Super Bowl champion"
+              ],
+              "label": "Super Bowls"
+            }
+          ]
+        },
+        {
+          "id": "runner",
+          "positions": [
+            "running back"
+          ],
+          "covers": "NFL regular season",
+          "hero": [
+            {
+              "key": "rushing_yards",
+              "label": "Rushing yards",
+              "scopes": [
+                "NFL"
+              ],
+              "combine": "single"
+            },
+            {
+              "key": "rushing_touchdowns",
+              "label": "Rushing touchdowns",
+              "scopes": [
+                "NFL"
+              ],
+              "combine": "single"
+            }
+          ],
+          "tiles": [
+            {
+              "key": "carries",
+              "label": "Carries",
+              "scopes": [
+                "NFL"
+              ],
+              "combine": "single"
+            }
+          ]
+        },
+        {
+          "id": "receiver",
+          "positions": [
+            "wide receiver",
+            "tight end"
+          ],
+          "covers": "NFL regular season",
+          "hero": [
+            {
+              "key": "receiving_yards",
+              "label": "Receiving yards",
+              "scopes": [
+                "NFL"
+              ],
+              "combine": "single"
+            },
+            {
+              "key": "receiving_touchdowns",
+              "label": "Receiving touchdowns",
+              "scopes": [
+                "NFL"
+              ],
+              "combine": "single"
+            }
+          ],
+          "tiles": [
+            {
+              "key": "receptions",
+              "label": "Receptions",
+              "scopes": [
+                "NFL"
+              ],
+              "combine": "single"
+            }
+          ]
+        },
+        {
+          "id": "defender",
+          "positions": [
+            "defensive lineman",
+            "linebacker"
+          ],
+          "covers": "NFL regular season",
+          "hero": [
+            {
+              "key": "sacks",
+              "label": "Sacks",
+              "scopes": [
+                "NFL"
+              ],
+              "combine": "single"
+            },
+            {
+              "key": "tackles",
+              "label": "Tackles",
+              "scopes": [
+                "NFL"
+              ],
+              "combine": "single"
+            }
+          ],
+          "tiles": [
+            {
+              "key": "forced_fumbles",
+              "label": "Forced fumbles",
+              "scopes": [
+                "NFL"
+              ],
+              "combine": "single"
+            },
+            {
+              "awards": [
+                "NFL Defensive Player of the Year"
+              ],
+              "label": "Best defender"
+            },
+            {
+              "awards": [
+                "Pro Bowl"
+              ],
+              "label": "Pro Bowls"
+            }
+          ]
+        },
+        {
+          "id": "defensive-back",
+          "positions": [
+            "defensive back"
+          ],
+          "covers": "NFL regular season",
+          "hero": [
+            {
+              "key": "interceptions",
+              "label": "Interceptions",
+              "scopes": [
+                "NFL"
+              ],
+              "combine": "single"
+            },
+            {
+              "key": "tackles",
+              "label": "Tackles",
+              "scopes": [
+                "NFL"
+              ],
+              "combine": "single"
+            }
+          ],
+          "tiles": [
+            {
+              "key": "forced_fumbles",
+              "label": "Forced fumbles",
+              "scopes": [
+                "NFL"
+              ],
+              "combine": "single"
+            },
+            {
+              "awards": [
+                "Pro Bowl"
+              ],
+              "label": "Pro Bowls"
+            }
+          ]
+        },
+        {
+          "id": "offensive-line",
+          "positions": [
+            "offensive lineman"
+          ],
+          "covers": "NFL regular season",
+          "hero": [
+            {
+              "key": "games",
+              "label": "Games",
+              "scopes": [
+                "NFL"
+              ],
+              "combine": "single"
+            }
+          ],
+          "tiles": [
+            {
+              "awards": [
+                "Pro Bowl"
+              ],
+              "label": "Pro Bowls"
+            }
+          ]
+        },
+        {
+          "id": "other",
+          "positions": [],
+          "covers": "NFL regular season",
+          "hero": [
+            {
+              "key": "games",
+              "label": "Games",
+              "scopes": [
+                "NFL"
+              ],
+              "combine": "single"
+            }
+          ],
+          "tiles": []
+        }
+      ]
+    }
+  ],
+  "sport_packs": [
+    {
+      "sport": "cricket",
+      "pack_id": "cricket-stars",
+      "pack_version": 1,
+      "count": 60,
+      "path": "cricket/stars.json",
+      "title": "Cricket stars",
+      "featured": true
+    },
+    {
+      "sport": "cricket",
+      "pack_id": "cricket-ipl-2027",
+      "pack_version": 1,
+      "count": 250,
+      "path": "cricket/ipl-2027.json",
+      "title": "IPL 2027",
+      "featured": false
+    },
+    {
+      "sport": "basketball",
+      "pack_id": "basketball-stars",
+      "pack_version": 1,
+      "count": 60,
+      "path": "basketball/stars.json",
+      "title": "Basketball stars",
+      "featured": true
+    },
+    {
+      "sport": "basketball",
+      "pack_id": "basketball-nba-2026-27",
+      "pack_version": 1,
+      "count": 450,
+      "path": "basketball/nba-2026-27.json",
+      "title": "NBA 2026-27",
+      "featured": false
+    },
+    {
+      "sport": "tennis",
+      "pack_id": "tennis-stars",
+      "pack_version": 1,
+      "count": 60,
+      "path": "tennis/stars.json",
+      "title": "Tennis stars",
+      "featured": true
+    },
+    {
+      "sport": "tennis",
+      "pack_id": "tennis-atp-wta-top-100",
+      "pack_version": 1,
+      "count": 200,
+      "path": "tennis/atp-wta-top-100.json",
+      "title": "ATP and WTA top 100",
+      "featured": false
+    },
+    {
+      "sport": "baseball",
+      "pack_id": "baseball-stars",
+      "pack_version": 1,
+      "count": 60,
+      "path": "baseball/stars.json",
+      "title": "Baseball stars",
+      "featured": true
+    },
+    {
+      "sport": "baseball",
+      "pack_id": "baseball-mlb-2027",
+      "pack_version": 1,
+      "count": 780,
+      "path": "baseball/mlb-2027.json",
+      "title": "MLB 2027",
+      "featured": false
+    },
+    {
+      "sport": "american_football",
+      "pack_id": "american-football-stars",
+      "pack_version": 1,
+      "count": 60,
+      "path": "american_football/stars.json",
+      "title": "American football stars",
+      "featured": true
+    },
+    {
+      "sport": "american_football",
+      "pack_id": "american-football-nfl-key-players",
+      "pack_version": 1,
+      "count": 320,
+      "path": "american_football/nfl-key-players.json",
+      "title": "NFL key players",
+      "featured": false
+    }
+  ]
+}
