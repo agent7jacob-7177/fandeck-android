@@ -253,6 +253,7 @@ The shape of an extra pack file (4a), for a pack listed in `sport_packs`. `pack_
 | `team` | string | extra packs: yes; otherwise no | The team this pack lists the athlete for, as a display name, e.g. "Argentina". In the World Cup 2026 pack, the national team's country name. The app's deck filter groups by it, exactly as written |
 | `squad_number` | integer | no | Shirt number in that team's squad, 1 to 99. Left out when not known |
 | `all_competitions` | AllCompetitions | no | Career totals across all club competitions plus senior international. Soccer only |
+| `plays` | string | no | Tennis only: `Right-handed` or `Left-handed`; the card shows it before the country |
 | `career_stats` | array of CareerStats | no | Numbers by scope, for the five sports other than soccer (section 5b). Left out when there are none |
 
 **The sport of a card comes from the player list** (`content/lists/<sport>.csv`), never from Wikidata. A person can be an athlete in two sports on Wikidata (Patrick Mahomes) and is then one card in each list's sport, with that sport's `positions` and `career_stats` only.
@@ -399,7 +400,8 @@ One block per scope (a format, a league, "Singles"). A block has:
 
 - `scope`: one of the sport's allowed scopes below. At most one block per scope.
 - `stats`: a map from the sport's stat keys to strings. The value is plain text exactly as the source shows it, without thousands separators (`"9230"`, not `"9,230"`). Decimals keep the source's form: `".291"` stays `".291"` (no leading zero added), `"2.61"`, `"130.5"`. A win-loss record is written with an ASCII hyphen: `"33-19"`, never an en dash. A missing value is left out of the map, never `""`, never `"0"` for unknown. The map may be empty only if the block is left out instead.
-- `as_of`: partial date the numbers are current to. A date when the source gives one ("As of 14 December 2026"). When it names a season or a year ("through 2025-26", "to 2026 week 15"), the year in which the last counted season ended (`"2026"`); the week is not stored.
+- `as_of`: partial date the numbers are current to. A date when the source gives one ("As of 14 December 2026"). When it names a season or a year ("through 2025-26", "to 2026 week 15"), the year in which the last counted season ended, or the season's own year while it is being played (`"2026"`).
+- `through` (optional): the period as the card words it, when `as_of` cannot say it: `"2025–26"`, `"2026 week 15"`. The card shows it in place of the `as_of` date ("NBA regular season, through 2025–26").
 - `source_url`: the Wikipedia article (a `#fragment` is allowed) whose base URL is listed in `sources`.
 - `revid`: integer MediaWiki revision id the numbers were read from.
 
@@ -436,7 +438,7 @@ The sport's scopes and keys are the whole list: a key or scope not listed is inv
 
 ### Tennis
 
-**Scopes:** `Singles`.
+**Scopes:** `Singles`, `Ranking` (only `current_ranking`; its `as_of` is the date of that ranking, which differs from the date of the singles numbers).
 
 | key | label | kind |
 |---|---|---|
@@ -447,8 +449,9 @@ The sport's scopes and keys are the whole list: a key or scope not listed is inv
 | `singles_titles` | Singles titles | count |
 | `win_loss` | Won-lost | record |
 | `best_ranking` | Best ranking | record |
+| `current_ranking` | World No. | record |
 
-`best_ranking` is the number (`"1"`); the card shows it as "No. 1". A Grand Slam title count of a tournament the player never won is `"0"` when the source says so. A card profile may sum the four Grand Slam keys and counts a missing one as 0, because infoboxes list the Slams won; this rests on the infobox reader (task B3) confirming it.
+`current_ranking` is not a profile tile: the card shows it with its date in the line where other sports show the current team ("World No. 3 · 9 Nov 2026"). Left out for retired players. `best_ranking` is the number (`"1"`); the card shows it as "No. 1". A Grand Slam title count of a tournament the player never won is `"0"` when the source says so. A card profile may sum the four Grand Slam keys and counts a missing one as 0, because infoboxes list the Slams won; this rests on the infobox reader (task B3) confirming it.
 
 ### Baseball
 
@@ -515,13 +518,13 @@ Honours (Pro Bowls, titles, MVPs, All-Star selections) are not `career_stats`. T
 | `positions` | array of string | yes | Positions or position groups (section 5d) this profile applies to. Empty = the default profile. At most one default, and it is last |
 | `covers` | string | no | Text under the numbers, shown with the `as_of` date. `{scope}` becomes the scope the number came from. Without it the card shows the scope names |
 | `hero` | array, 1 or 2 | yes | The large numbers |
-| `tiles` | array, 0 to 6 | yes | The smaller numbers, in order. Profiles in this file use 3 or fewer; a card layout for more than 3 needs approved mockups |
+| `tiles` | array, 0 to 6 | yes | The smaller numbers, in order. One row of 3, or two rows with one hero (basketball), as in `docs/design/multi-sport/cards.jpg` |
 
 A **hero** or **tile** is one of:
 
 - `{"key", "label", "scopes", "combine", "split"}`: `key` is one stat key of the sport; `scopes` is a non-empty list of that sport's scopes; `combine` is `sum` (add the key over the athlete's blocks in `scopes`) or `single` (the value from the first scope in `scopes` the athlete has); `split` (hero only, default `false`) shows the parts, one per scope, under a sum.
 - hero only: `{"keys": [{"key", "label"}, ...], "label", "scopes", "combine": "sum", "split"}`: adds several keys of one scope (tennis: the four Grand Slams); `split` shows one part per key, with the key's `label` as the part's name.
-- tile only: `{"award": "<Award name>", "label"}`: the number of entries in `awards` with exactly that name.
+- tile only: `{"awards": ["<Award name>", ...], "label"}`: the number of entries in `awards` whose name is one of the list (e.g. the American and National League MVP). With none, the tile is skipped. The content tools must write exactly these names; a tile whose names no athlete of the sport has is a validation warning (task B8).
 
 Rules:
 
@@ -583,6 +586,7 @@ Same style as the soccer vocabulary (section 5, pack data rules): lower case, a 
 | `center fielder` | `outfielder` |
 | `right fielder` | `outfielder` |
 | `designated hitter` | |
+| `two-way player` | |
 
 ### American football
 

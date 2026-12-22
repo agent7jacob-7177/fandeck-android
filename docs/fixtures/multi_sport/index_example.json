@@ -218,6 +218,27 @@
                 "WNBA"
               ],
               "combine": "single"
+            },
+            {
+              "awards": [
+                "NBA champion",
+                "WNBA champion"
+              ],
+              "label": "Titles"
+            },
+            {
+              "awards": [
+                "NBA Most Valuable Player",
+                "WNBA Most Valuable Player"
+              ],
+              "label": "MVP awards"
+            },
+            {
+              "awards": [
+                "NBA All-Star",
+                "WNBA All-Star"
+              ],
+              "label": "All-Star"
             }
           ]
         }
@@ -305,6 +326,62 @@
       "card_stat_keys": [],
       "card_profiles": [
         {
+          "id": "two-way",
+          "positions": [
+            "two-way player"
+          ],
+          "covers": "{scope} regular season",
+          "hero": [
+            {
+              "key": "home_runs",
+              "label": "Home runs",
+              "scopes": [
+                "MLB",
+                "NPB"
+              ],
+              "combine": "single"
+            },
+            {
+              "key": "era",
+              "label": "Earned run average",
+              "scopes": [
+                "MLB",
+                "NPB"
+              ],
+              "combine": "single"
+            }
+          ],
+          "tiles": [
+            {
+              "key": "batting_average",
+              "label": "Batting average",
+              "scopes": [
+                "MLB",
+                "NPB"
+              ],
+              "combine": "single"
+            },
+            {
+              "key": "win_loss",
+              "label": "Won-lost",
+              "scopes": [
+                "MLB",
+                "NPB"
+              ],
+              "combine": "single"
+            },
+            {
+              "key": "strikeouts",
+              "label": "Strikeouts",
+              "scopes": [
+                "MLB",
+                "NPB"
+              ],
+              "combine": "single"
+            }
+          ]
+        },
+        {
           "id": "pitcher",
           "positions": [
             "pitcher"
@@ -339,6 +416,18 @@
                 "NPB"
               ],
               "combine": "single"
+            },
+            {
+              "awards": [
+                "World Series champion"
+              ],
+              "label": "World Series"
+            },
+            {
+              "awards": [
+                "MLB All-Star"
+              ],
+              "label": "All-Star"
             }
           ]
         },
@@ -377,13 +466,17 @@
               "combine": "single"
             },
             {
-              "key": "hits",
-              "label": "Hits",
-              "scopes": [
-                "MLB",
-                "NPB"
+              "awards": [
+                "American League Most Valuable Player",
+                "National League Most Valuable Player"
               ],
-              "combine": "single"
+              "label": "MVP awards"
+            },
+            {
+              "awards": [
+                "MLB All-Star"
+              ],
+              "label": "All-Star"
             }
           ]
         }
@@ -439,6 +532,12 @@
                 "NFL"
               ],
               "combine": "single"
+            },
+            {
+              "awards": [
+                "Super Bowl champion"
+              ],
+              "label": "Super Bowls"
             }
           ]
         },
@@ -517,8 +616,7 @@
           "id": "defender",
           "positions": [
             "defensive lineman",
-            "linebacker",
-            "defensive back"
+            "linebacker"
           ],
           "covers": "NFL regular season",
           "hero": [
@@ -541,6 +639,35 @@
           ],
           "tiles": [
             {
+              "key": "forced_fumbles",
+              "label": "Forced fumbles",
+              "scopes": [
+                "NFL"
+              ],
+              "combine": "single"
+            },
+            {
+              "awards": [
+                "NFL Defensive Player of the Year"
+              ],
+              "label": "Best defender"
+            },
+            {
+              "awards": [
+                "Pro Bowl"
+              ],
+              "label": "Pro Bowls"
+            }
+          ]
+        },
+        {
+          "id": "defensive-back",
+          "positions": [
+            "defensive back"
+          ],
+          "covers": "NFL regular season",
+          "hero": [
+            {
               "key": "interceptions",
               "label": "Interceptions",
               "scopes": [
@@ -549,12 +676,28 @@
               "combine": "single"
             },
             {
+              "key": "tackles",
+              "label": "Tackles",
+              "scopes": [
+                "NFL"
+              ],
+              "combine": "single"
+            }
+          ],
+          "tiles": [
+            {
               "key": "forced_fumbles",
               "label": "Forced fumbles",
               "scopes": [
                 "NFL"
               ],
               "combine": "single"
+            },
+            {
+              "awards": [
+                "Pro Bowl"
+              ],
+              "label": "Pro Bowls"
             }
           ]
         },
@@ -576,7 +719,9 @@
           ],
           "tiles": [
             {
-              "award": "Pro Bowl",
+              "awards": [
+                "Pro Bowl"
+              ],
               "label": "Pro Bowls"
             }
           ]

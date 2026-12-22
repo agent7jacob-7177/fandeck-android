@@ -13,7 +13,14 @@
   ],
   "height_cm": 175,
   "photo": null,
-  "teams": [],
+  "teams": [
+    {
+      "team_id": "Q1156897",
+      "team_name": "Royal Challengers Bengaluru",
+      "kind": "club",
+      "start": "2008"
+    }
+  ],
   "awards": [],
   "facts": [],
   "events": [],
@@ -27,7 +34,11 @@
     {
       "scope": "Test",
       "stats": {
-        "runs": "9230"
+        "matches": "123",
+        "runs": "9230",
+        "hundreds": "30",
+        "batting_average": "46.85",
+        "wickets": "0"
       },
       "as_of": "2026-12-14",
       "source_url": "https://en.wikipedia.org/wiki/Virat_Kohli",
@@ -36,8 +47,13 @@
     {
       "scope": "ODI",
       "stats": {
+        "matches": "325",
         "runs": "15449",
-        "batting_average": "58.74"
+        "hundreds": "57",
+        "batting_average": "58.74",
+        "wickets": "5",
+        "bowling_average": "136.00",
+        "five_wicket_hauls": "0"
       },
       "as_of": "2026-12-14",
       "source_url": "https://en.wikipedia.org/wiki/Virat_Kohli",
@@ -46,7 +62,13 @@
     {
       "scope": "T20I",
       "stats": {
-        "runs": "4188"
+        "matches": "125",
+        "runs": "4188",
+        "hundreds": "1",
+        "batting_average": "48.69",
+        "wickets": "4",
+        "bowling_average": "51.00",
+        "five_wicket_hauls": "0"
       },
       "as_of": "2026-12-14",
       "source_url": "https://en.wikipedia.org/wiki/Virat_Kohli",
