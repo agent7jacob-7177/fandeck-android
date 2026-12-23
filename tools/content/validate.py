@@ -238,6 +238,8 @@ def _validate_athlete(athlete: dict, path: str | Path) -> list[str]:
                     problems.append(f"{path}: events[{i}] missing or invalid '{ef}'")
             if "kind" in ev and ev["kind"] not in VALID_EVENT_KINDS:
                 problems.append(f"{path}: events[{i}].kind must be one of {VALID_EVENT_KINDS}")
+            if ev.get("date") is not None and not _ok_date(ev["date"]):
+                problems.append(f"{path}: events[{i}].date must be a partial date, not '{ev['date']}'")
 
     # sources
     if "sources" in athlete and isinstance(athlete["sources"], list) and len(athlete["sources"]) > 0:
