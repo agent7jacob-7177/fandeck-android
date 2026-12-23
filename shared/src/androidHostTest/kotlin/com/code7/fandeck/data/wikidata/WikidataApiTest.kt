@@ -1,5 +1,6 @@
 package com.code7.fandeck.data.wikidata
 
+import com.code7.fandeck.data.model.SportConfig
 import io.ktor.client.engine.mock.MockEngine
 import io.ktor.client.engine.mock.respond
 import io.ktor.http.HttpStatusCode
@@ -206,6 +207,59 @@ class WikidataApiTest {
                 hits,
             )
         }
+
+    @Test
+    fun `search fills sport from P641 in a single second request and leaves unknown null`() =
+        runTest(testDispatcher) {
+            var requestCount = 0
+            var stepBProps: String? = null
+            val sports =
+                listOf(
+                    SportConfig("cricket", "Cricket", listOf("Q5375"), "Role"),
+                    SportConfig("soccer", "Soccer", listOf("Q2736"), "Position"),
+                )
+            val engine =
+                MockEngine { request ->
+                    requestCount++
+                    if (request.url.toString().contains("list=search")) {
+                        respond(readFixture("search_kohli.json"))
+                    } else {
+                        stepBProps = request.url.parameters["props"]
+                        respond(
+                            """
+                            {
+                              "entities": {
+                                "Q213854": ${entityWithSports("Virat Kohli", "Q5375" to "normal")},
+                                "Q46251": ${entityWithSports("Corina Siegenthaler", "Q1861" to "normal")},
+                                "Q6893596": ${
+                                entityWithSports(
+                                    "Bhawina PateL",
+                                    "Q5375" to "deprecated",
+                                    "Q2736" to "preferred",
+                                )
+                            }
+                              }
+                            }
+                            """.trimIndent(),
+                        )
+                    }
+                }
+            val hits = api(engine).search("kohli", sports = sports).getOrThrow()
+            assertEquals(2, requestCount)
+            assertEquals("labels|descriptions|claims", stepBProps)
+            assertEquals(listOf("cricket", null, "soccer"), hits.map { it.sport })
+        }
+
+    private fun entityWithSports(
+        label: String,
+        vararg claims: Pair<String, String>,
+    ): String {
+        val p641 =
+            claims.joinToString(",") { (qid, rank) ->
+                """{"rank":"$rank","mainsnak":{"snaktype":"value","datavalue":{"value":{"id":"$qid"}}}}"""
+            }
+        return """{"labels":{"en":{"value":"$label"}},"claims":{"P641":[$p641]}}"""
+    }
 
     // ── entities ──
 

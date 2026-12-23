@@ -1,5 +1,7 @@
 package com.code7.fandeck.ui.search
 
+import com.code7.fandeck.data.model.Athlete
+import com.code7.fandeck.data.wikidata.SearchHit
 import com.code7.fandeck.ui.RepositoryHarness
 import com.code7.fandeck.ui.until
 import com.code7.fandeck.ui.withClearedViewModel
@@ -14,6 +16,7 @@ import kotlinx.coroutines.test.runTest
 import kotlinx.coroutines.test.setMain
 import org.junit.After
 import org.junit.Assert.assertEquals
+import org.junit.Assert.assertNull
 import org.junit.Assert.assertTrue
 import org.junit.Before
 import org.junit.Test
@@ -201,4 +204,59 @@ class SearchViewModelTest {
             until { vm.state.value.status is SearchUiState.Status.Results }
             assertEquals(false, (vm.state.value.status as SearchUiState.Status.Results).offline)
         }
+
+    @Test
+    fun `selecting a sport chip filters by sport id and hides hits with unknown sport`() =
+        test { vm ->
+            vm.onTermChange("Messi")
+            advanceTimeBy(400)
+            until { vm.state.value.status is SearchUiState.Status.Results }
+            val results = vm.state.value.status as SearchUiState.Status.Results
+            assertNull(vm.state.value.selectedSport)
+            assertEquals(listOf("Q615", "Q999"), results.filteredHits(vm.state.value.selectedSport).map { it.id })
+
+            vm.onSportSelect("soccer")
+            assertEquals("soccer", vm.state.value.selectedSport)
+            assertEquals(listOf("Q615"), results.filteredHits(vm.state.value.selectedSport).map { it.id })
+
+            vm.onSportSelect("cricket")
+            assertEquals(emptyList<String>(), results.filteredHits(vm.state.value.selectedSport).map { it.id })
+
+            vm.onSportSelect(null)
+            assertEquals(listOf("Q615", "Q999"), results.filteredHits(null).map { it.id })
+        }
+
+    @Test
+    fun `filteredHits filters by sport id never by display name`() {
+        val football = SearchHit("Q10", "Patrick Mahomes", "American football player", sport = "american_football")
+        val mislabelled = SearchHit("Q11", "Fake Hit", "Football", sport = "Football")
+        val unknown = SearchHit("Q12", "Mystery Hit", "American football", sport = null)
+        val results =
+            SearchUiState.Status.Results(
+                hits = listOf(football, mislabelled, unknown),
+                featuredIds = emptySet(),
+            )
+        assertEquals(listOf("Q10", "Q11", "Q12"), results.filteredHits(null).map { it.id })
+        assertEquals(listOf("Q10"), results.filteredHits("american_football").map { it.id })
+        assertEquals(emptyList<String>(), results.filteredHits("soccer").map { it.id })
+    }
+
+    @Test
+    fun `filteredHits matches featured athlete sport even when hit sport is null`() {
+        val featured =
+            Athlete(
+                id = "Q1",
+                name = "Virat Kohli",
+                sport = "cricket",
+                reviewed = true,
+            )
+        val results =
+            SearchUiState.Status.Results(
+                hits = listOf(SearchHit("Q1", "Virat Kohli", null, sport = null)),
+                featuredIds = setOf("Q1"),
+                athletes = mapOf("Q1" to featured),
+            )
+        assertEquals(listOf("Q1"), results.filteredHits("cricket").map { it.id })
+        assertEquals(emptyList<String>(), results.filteredHits("soccer").map { it.id })
+    }
 }

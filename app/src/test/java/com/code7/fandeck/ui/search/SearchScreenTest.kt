@@ -3,12 +3,17 @@ package com.code7.fandeck.ui.search
 import androidx.compose.foundation.layout.height
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.test.assertIsDisplayed
+import androidx.compose.ui.test.assertIsSelected
+import androidx.compose.ui.test.hasContentDescription
 import androidx.compose.ui.test.hasText
 import androidx.compose.ui.test.junit4.v2.createComposeRule
 import androidx.compose.ui.test.onNodeWithContentDescription
+import androidx.compose.ui.test.onNodeWithTag
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
+import androidx.compose.ui.test.performScrollToNode
 import androidx.compose.ui.unit.dp
+import com.code7.fandeck.data.model.Athlete
 import com.code7.fandeck.data.wikidata.SearchHit
 import com.code7.fandeck.resources.Res
 import com.code7.fandeck.resources.search_clear
@@ -43,8 +48,13 @@ class SearchScreenTest {
         onTermChange: (String) -> Unit = {},
         onRetry: () -> Unit = {},
         onHit: (String) -> Unit = {},
+        onSportSelect: (String?) -> Unit = {},
     ) {
-        rule.setContent { FanDeckTheme { SearchContent(state, onTermChange, onRetry, onHit) } }
+        rule.setContent {
+            FanDeckTheme {
+                SearchContent(state, onTermChange, onRetry, onHit, onSportSelect = onSportSelect)
+            }
+        }
         rule.waitForIdle()
     }
 
@@ -211,6 +221,103 @@ class SearchScreenTest {
             }
         }
         rule.onNodeWithText(text(Res.string.search_retry)).assertIsDisplayed()
+    }
+
+    @Test
+    fun `sport chips show above results and select by sport id`() {
+        val selected = mutableListOf<String?>()
+        val hits = listOf(SearchHit("Q1", "Virat Kohli", "Indian cricketer", sport = "cricket"))
+        show(
+            SearchUiState("k", status = SearchUiState.Status.Results(hits, emptySet())),
+            onSportSelect = { selected += it },
+        )
+        rule.onNodeWithTag("search-sport-all").assertIsSelected()
+        rule.onNodeWithText("Cricket").performClick()
+        rule.onNodeWithTag("search-sport-chips").performScrollToNode(hasContentDescription("American football"))
+        rule.onNodeWithContentDescription("American football").performClick()
+        rule.onNodeWithTag("search-sport-chips").performScrollToNode(hasText("All"))
+        rule.onNodeWithText("All").performClick()
+        assertEquals(listOf("cricket", "american_football", null), selected)
+    }
+
+    @Test
+    fun `selecting a sport chip filters hits and hides unknown sports`() {
+        val messi = Athlete(id = "Q1", name = "Lionel Messi", sport = "soccer", reviewed = true)
+        val kohli = Athlete(id = "Q2", name = "Virat Kohli", sport = "cricket", reviewed = true)
+        val hits =
+            listOf(
+                SearchHit("Q1", "Lionel Messi", "Argentine footballer", sport = "soccer"),
+                SearchHit("Q2", "Virat Kohli", "Indian cricketer", sport = "cricket"),
+                SearchHit("Q3", "Live Cricketer", "cricketer", sport = "cricket"),
+                SearchHit("Q4", "Unknown Sport", "athlete", sport = null),
+            )
+        val results =
+            SearchUiState.Status.Results(
+                hits = hits,
+                featuredIds = setOf("Q1", "Q2"),
+                athletes = mapOf("Q1" to messi, "Q2" to kohli),
+            )
+
+        // With "All" selected, every hit including unknown sport is shown.
+        show(SearchUiState("a", selectedSport = null, status = results))
+        rule.onNodeWithTag("search-results-list").performScrollToNode(hasText("Live Cricketer"))
+        rule.onNodeWithText("Live Cricketer").assertIsDisplayed()
+        rule.onNodeWithTag("search-results-list").performScrollToNode(hasText("Unknown Sport"))
+        rule.onNodeWithText("Unknown Sport").assertIsDisplayed()
+    }
+
+    @Test
+    fun `with cricket chip selected only cricket hits show and unknown sport is hidden`() {
+        val messi = Athlete(id = "Q1", name = "Lionel Messi", sport = "soccer", reviewed = true)
+        val kohli = Athlete(id = "Q2", name = "Virat Kohli", sport = "cricket", reviewed = true)
+        val hits =
+            listOf(
+                SearchHit("Q1", "Lionel Messi", "Argentine footballer", sport = "soccer"),
+                SearchHit("Q2", "Virat Kohli", "Indian cricketer", sport = "cricket"),
+                SearchHit("Q3", "Live Cricketer", "cricketer", sport = "cricket"),
+                SearchHit("Q4", "Unknown Sport", "athlete", sport = null),
+            )
+        val results =
+            SearchUiState.Status.Results(
+                hits = hits,
+                featuredIds = setOf("Q1", "Q2"),
+                athletes = mapOf("Q1" to messi, "Q2" to kohli),
+            )
+        show(SearchUiState("a", selectedSport = "cricket", status = results))
+        rule.onNodeWithTag("search-sport-cricket").assertIsSelected()
+        rule.onNodeWithText("Live Cricketer").assertIsDisplayed()
+        rule.onNodeWithText("Unknown Sport").assertDoesNotExist()
+        rule.onNodeWithText(text(Res.string.search_featured, 1).uppercase()).assertIsDisplayed()
+    }
+
+    @Test
+    fun `filtering to a sport with no hits keeps chips visible and shows empty message`() {
+        val hits = listOf(SearchHit("Q1", "Lionel Messi", "Argentine footballer", sport = "soccer"))
+        show(
+            SearchUiState(
+                term = "messi",
+                selectedSport = "tennis",
+                status = SearchUiState.Status.Results(hits, emptySet()),
+            ),
+        )
+        rule.onNodeWithTag("search-sport-tennis").assertIsDisplayed()
+        rule.onNodeWithTag("search-sport-tennis").assertIsSelected()
+        rule.onNodeWithText("No athletes found").assertIsDisplayed()
+    }
+
+    @Test
+    fun `live hit row shows sport badge and content description only for known sports`() {
+        val hits =
+            listOf(
+                SearchHit("Q1", "Patrick Mahomes", "NFL quarterback", sport = "american_football"),
+                SearchHit("Q2", "Unknown Player", "some athlete", sport = null),
+                SearchHit("Q3", "Other Player", "some athlete", sport = "other"),
+            )
+        show(SearchUiState("p", status = SearchUiState.Status.Results(hits, emptySet())))
+        rule.onNodeWithText("FOOTBALL", useUnmergedTree = true).assertIsDisplayed()
+        rule.onNode(hasText("Patrick Mahomes") and hasContentDescription("American football")).assertIsDisplayed()
+        rule.onNodeWithText("OTHER", useUnmergedTree = true).assertDoesNotExist()
+        rule.onNodeWithText("Unknown Player").assertIsDisplayed()
     }
 }
 

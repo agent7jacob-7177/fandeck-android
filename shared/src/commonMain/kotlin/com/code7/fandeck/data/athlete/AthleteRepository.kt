@@ -65,7 +65,11 @@ class AthleteRepository(
             val trimmed = term.trim()
             if (trimmed.isEmpty()) return@withContext Result.success(emptyList())
             val featured = searchFeatured(trimmed)
-            attempt { wikidata.search(trimmed).getOrThrow() }.map { hits ->
+            val sports =
+                content.index.value
+                    ?.sports
+                    .orEmpty()
+            attempt { wikidata.search(trimmed, sports = sports).getOrThrow() }.map { hits ->
                 val known = featured.map { it.id }.toSet()
                 featured + hits.filter { it.id !in known }
             }
@@ -82,7 +86,7 @@ class AthleteRepository(
             .athletes()
             .filter { fold(it.name).contains(wanted) }
             .sortedByDescending { it.reviewed }
-            .map { SearchHit(it.id, it.name, it.description) }
+            .map { SearchHit(it.id, it.name, it.description, it.sport) }
     }
 
     /** "Pelé" and "pele" compare equal. */
