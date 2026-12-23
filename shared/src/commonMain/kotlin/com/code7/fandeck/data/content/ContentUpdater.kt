@@ -9,13 +9,15 @@ import kotlinx.serialization.json.Json
 
 /**
  * What one update run changed, and whether any step failed. [packsUpdated] lists sport ids,
- * [extraPacksUpdated] the `pack_id`s of extra packs.
+ * [extraPacksUpdated] the `pack_id`s of extra packs, [sportPacksUpdated] the `pack_id`s of sport packs.
+ * [failed] is also set by a failed sport pack, but that never holds back the index.
  */
 data class UpdateResult(
     val indexUpdated: Boolean,
     val packsUpdated: List<String>,
     val failed: Boolean,
     val extraPacksUpdated: List<String> = emptyList(),
+    val sportPacksUpdated: List<String> = emptyList(),
 )
 
 /**
@@ -30,6 +32,7 @@ class ContentUpdater(
     private val content: ContentRepository,
     private val json: Json,
     private val baseUrl: String = DEFAULT_BASE_URL,
+    private val followedSports: () -> Set<String>? = { null },
 ) {
     companion object {
         const val DEFAULT_BASE_URL = "https://agent7jacob-7177.github.io/fandeck-android/content/v1/"
@@ -37,6 +40,9 @@ class ContentUpdater(
 
     /**
      * Download the index and any newer packs.
+     *
+     * Sport packs (DATA_FORMAT section 3) are fetched only for sports in [followedSports] (null means
+     * all). Featured ones download when newer; a league pack only when it is already installed.
      *
      * @return the result describing what changed and whether any step failed.
      */
@@ -68,13 +74,39 @@ class ContentUpdater(
         val (extrasUpdated, extrasFailed) = updateExtraPacks(remoteIndex)
         failed = failed || extrasFailed
 
-        // Step c: the index goes in last, and only when every newer pack went in. An index that
-        // runs ahead of its packs would describe content the app does not have; the next run retries.
+        // Step b3: sport packs. A failure here is retried next run and never holds back the index.
+        val (sportsUpdated, sportsFailed) = updateSportPacks(remoteIndex)
+
+        // Step c: the index goes in last, and only when every newer soccer and extra pack went in. An
+        // index that runs ahead of its packs would describe content the app does not have; the next run retries.
         if (!failed && remoteIndex != content.index.value) {
             indexUpdated = content.installIndex(indexText)
             failed = !indexUpdated
         }
-        return UpdateResult(indexUpdated, packsUpdated, failed, extrasUpdated)
+        return UpdateResult(indexUpdated, packsUpdated, failed || sportsFailed, extrasUpdated, sportsUpdated)
+    }
+
+    /**
+     * Downloads each newer sport pack of a followed sport: featured packs, and league packs that are
+     * already installed. Returns the `pack_id`s installed, and whether any download failed.
+     */
+    private suspend fun updateSportPacks(remoteIndex: ContentIndex): Pair<List<String>, Boolean> {
+        val installed = mutableListOf<String>()
+        var failed = false
+        val followed = followedSports()
+        val due =
+            remoteIndex.sportPacks
+                .filter { it.usable && (followed == null || it.sport in followed) }
+                .distinctBy { it.packId }
+                .filter { ref ->
+                    val have = content.sportPacks.value[ref.packId]
+                    (ref.featured || have != null) && ref.packVersion > (have?.packVersion ?: 0)
+                }
+        for (ref in due) {
+            val text = downloadText("$baseUrl${ref.path}")
+            if (text != null && content.installSportPack(ref, text)) installed += ref.packId else failed = true
+        }
+        return installed to failed
     }
 
     /** Downloads and installs each newer extra pack; the `pack_id`s installed, and whether any failed. */
