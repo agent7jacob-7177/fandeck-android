@@ -122,7 +122,17 @@ def _cache_put(prefix: str, key: str, body: str) -> None:
 
 
 def _entity_key(qid: str) -> str:
-    return f"entity_{qid}"
+    return f"entity_en_mul_{qid}"
+
+
+def _pick_label(entity: dict) -> str:
+    """Return the 'en' label value, else 'mul', else empty string."""
+    labels = entity.get("labels", {})
+    for lang in ("en", "mul"):
+        value = (labels.get(lang) or {}).get("value")
+        if value:
+            return value
+    return ""
 
 
 def fetch_entities(qids: list[str]) -> dict[str, dict]:
@@ -141,7 +151,7 @@ def fetch_entities(qids: list[str]) -> dict[str, dict]:
             "action": "wbgetentities",
             "ids": "|".join(batch),
             "props": "labels|descriptions|claims|sitelinks",
-            "languages": "en",
+            "languages": "en|mul",
             "sitefilter": "enwiki",
             "format": "json",
         })
@@ -159,11 +169,11 @@ def fetch_entity(qid: str) -> dict:
 
 
 def fetch_labels(qids: list[str]) -> dict[str, str]:
-    """English labels by QID, cached one file per QID, fetched 50 at a time."""
+    """English (else 'mul') labels by QID, cached one file per QID, fetched 50 at a time."""
     out: dict[str, str] = {}
     missing = []
     for qid in dict.fromkeys(qids):
-        cached = _cache_get("labels", qid)
+        cached = _cache_get("labels_en_mul", qid)
         if cached is not None:
             if cached:
                 out[qid] = cached
@@ -171,11 +181,17 @@ def fetch_labels(qids: list[str]) -> dict[str, str]:
             missing.append(qid)
     for start in range(0, len(missing), BATCH):
         batch = missing[start : start + BATCH]
-        body = _get(WD, {"action": "wbgetentities", "ids": "|".join(batch), "props": "labels", "languages": "en", "format": "json"})
+        body = _get(WD, {
+            "action": "wbgetentities",
+            "ids": "|".join(batch),
+            "props": "labels",
+            "languages": "en|mul",
+            "format": "json",
+        })
         entities = json.loads(body).get("entities", {})
         for qid in batch:
-            label = entities.get(qid, {}).get("labels", {}).get("en", {}).get("value", "")
-            _cache_put("labels", qid, label)
+            label = _pick_label(entities.get(qid, {}))
+            _cache_put("labels_en_mul", qid, label)
             if label:
                 out[qid] = label
     return out
@@ -414,10 +430,12 @@ def map_athlete(
     sport_id, sport_cfg = _sport_for(entity, sports, force=sport)
     athlete: dict = {
         "id": entity["id"],
-        "name": entity.get("labels", {}).get("en", {}).get("value", entity["id"]),
         "sport": sport_id,
         "reviewed": False,
     }
+    name = _pick_label(entity)
+    if name:
+        athlete["name"] = name
     description = entity.get("descriptions", {}).get("en", {}).get("value")
     if description:
         athlete["description"] = description
@@ -508,6 +526,8 @@ def intro_from_summary(summary: dict | None) -> dict | None:
 
 def _review_flags(athlete: dict, sport: dict | None) -> list[str]:
     flags: list[str] = []
+    if not athlete.get("name"):
+        flags.append("no_name")
     if not athlete.get("photo"):
         flags.append("no_photo")
     teams = athlete.get("teams") or []
