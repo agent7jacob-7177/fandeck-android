@@ -8,6 +8,7 @@ import androidx.compose.animation.core.EaseOut
 import androidx.compose.animation.core.snap
 import androidx.compose.animation.core.tween
 import androidx.compose.foundation.Canvas
+import androidx.compose.foundation.ScrollState
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.interaction.DragInteraction
@@ -38,6 +39,7 @@ import androidx.compose.runtime.key
 import androidx.compose.runtime.mutableStateMapOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.rememberUpdatedState
 import androidx.compose.runtime.setValue
 import androidx.compose.runtime.snapshotFlow
 import androidx.compose.ui.Alignment
@@ -84,6 +86,8 @@ import com.code7.fandeck.resources.rail_extra_teams_suffix
 import com.code7.fandeck.resources.rail_left_prefix
 import com.code7.fandeck.resources.rail_loan
 import com.code7.fandeck.resources.rail_title
+import com.code7.fandeck.ui.feedback.FeedbackEvent
+import com.code7.fandeck.ui.feedback.LocalCardFeedback
 import com.code7.fandeck.ui.theme.FanDeckTheme
 import com.code7.fandeck.ui.theme.TableTokens
 import com.code7.fandeck.ui.theme.rememberReduceMotion
@@ -154,10 +158,7 @@ fun CareerRail(
     // Where each row sits in the rail. The scroll is re-applied as the rail's height settles, and
     // when the rail cannot scroll that far (an early year) it stops on a row's top edge instead.
     val rowTops = remember { mutableStateMapOf<Int, Int>() }
-    LaunchedEffect(scroll) {
-        snapshotFlow { if (followOpeningYear) openingScroll(rowTops, openingYear, scroll.maxValue) else null }
-            .collect { target -> if (target != null && scroll.value != target) scroll.scrollTo(target) }
-    }
+    CareerRailScrollEffects(scroll, rowTops, openingYear) { followOpeningYear }
     FanDeckTheme(darkTheme = true) {
         BoxWithConstraints(modifier = modifier.fadeOutBottom()) {
             // Room to scroll the last row up out of the faded area.
@@ -197,6 +198,44 @@ fun CareerRail(
         }
     }
 }
+
+/**
+ * Follows the opening year while [follow] says so, and ticks once per year row that the reader's own
+ * scroll passes. The app only scrolls the rail while it follows, so nothing it does makes a tick.
+ */
+@Composable
+private fun CareerRailScrollEffects(
+    scroll: ScrollState,
+    rowTops: Map<Int, Int>,
+    openingYear: Int?,
+    follow: () -> Boolean,
+) {
+    val feedback by rememberUpdatedState(LocalCardFeedback.current)
+    LaunchedEffect(scroll) {
+        snapshotFlow { if (follow()) openingScroll(rowTops, openingYear, scroll.maxValue) else null }
+            .collect { target -> if (target != null && scroll.value != target) scroll.scrollTo(target) }
+    }
+    LaunchedEffect(scroll) {
+        var last: Int? = null
+        snapshotFlow { currentScrollYear(rowTops, scroll.value) }
+            .collect { year ->
+                val byReader = !follow() && scroll.isScrollInProgress
+                val passedRow = last != null && year != null && year != last
+                if (byReader && passedRow) feedback.play(FeedbackEvent.YEAR_TICK)
+                last = year
+            }
+    }
+}
+
+/** The year whose row is at the top of the rail. */
+private fun currentScrollYear(
+    rowTops: Map<Int, Int>,
+    scrollValue: Int,
+): Int? =
+    rowTops.entries
+        .filter { it.value <= scrollValue }
+        .maxByOrNull { it.value }
+        ?.key
 
 /**
  * The scroll that puts [year]'s row at the top of the rail, or, when the rail cannot scroll that
