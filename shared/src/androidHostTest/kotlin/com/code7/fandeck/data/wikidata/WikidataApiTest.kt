@@ -153,6 +153,60 @@ class WikidataApiTest {
             assertTrue(stepBCalled)
         }
 
+    @Test
+    fun `search step-B requests en and mul languages and resolves en, mul, both, neither`() =
+        runTest(testDispatcher) {
+            var capturedStepBUrl: String? = null
+            val engine =
+                MockEngine { request ->
+                    val url = request.url.toString()
+                    if (url.contains("list=search")) {
+                        respond(
+                            """
+                            {
+                              "query": {
+                                "search": [
+                                  {"title": "Q1"},
+                                  {"title": "Q2"},
+                                  {"title": "Q3"},
+                                  {"title": "Q4"}
+                                ]
+                              }
+                            }
+                            """.trimIndent(),
+                        )
+                    } else {
+                        capturedStepBUrl = url
+                        respond(
+                            """
+                            {
+                              "entities": {
+                                "Q1": {"labels":{"en":{"value":"En Only"}}},
+                                "Q2": {"labels":{"mul":{"value":"Novak Djokovic"}}},
+                                "Q3": {"labels":{"en":{"value":"En Wins"},"mul":{"value":"Mul Loses"}}},
+                                "Q4": {"labels":{"fr":{"value":"Fr Only"}}}
+                              }
+                            }
+                            """.trimIndent(),
+                        )
+                    }
+                }
+            val api = api(engine)
+            val result = api.search("djokovic", 20)
+            assertTrue(result.isSuccess)
+            val decoded = java.net.URLDecoder.decode(capturedStepBUrl!!, "UTF-8")
+            assertTrue(decoded.contains("languages=en|mul"))
+            val hits = result.getOrNull()!!
+            assertEquals(
+                listOf(
+                    SearchHit("Q1", "En Only", null),
+                    SearchHit("Q2", "Novak Djokovic", null),
+                    SearchHit("Q3", "En Wins", null),
+                ),
+                hits,
+            )
+        }
+
     // ── entities ──
 
     @Test
@@ -241,6 +295,41 @@ class WikidataApiTest {
             val map = result.getOrNull()!!
             assertTrue(map.isNotEmpty())
             assertEquals("India national cricket team", map["Q1143793"])
+        }
+
+    @Test
+    fun `labels requests en and mul languages and resolves en, mul, both, neither`() =
+        runTest(testDispatcher) {
+            var capturedUrl: String? = null
+            val engine =
+                MockEngine { request ->
+                    capturedUrl = request.url.toString()
+                    respond(
+                        """
+                        {
+                          "entities": {
+                            "Q1": {"labels":{"en":{"value":"En Only"}}},
+                            "Q2": {"labels":{"mul":{"value":"Mul Only"}}},
+                            "Q3": {"labels":{"en":{"value":"En Wins"},"mul":{"value":"Mul Loses"}}},
+                            "Q4": {"labels":{"fr":{"value":"Fr Only"}}}
+                          }
+                        }
+                        """.trimIndent(),
+                    )
+                }
+            val api = api(engine)
+            val result = api.labels(listOf("Q1", "Q2", "Q3", "Q4"))
+            assertTrue(result.isSuccess)
+            val decoded = java.net.URLDecoder.decode(capturedUrl!!, "UTF-8")
+            assertTrue(decoded.contains("languages=en|mul"))
+            assertEquals(
+                mapOf(
+                    "Q1" to "En Only",
+                    "Q2" to "Mul Only",
+                    "Q3" to "En Wins",
+                ),
+                result.getOrNull(),
+            )
         }
 
     // ── failures ──
