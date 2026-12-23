@@ -814,4 +814,20 @@ class YearFaceTest {
             assertNull(face.nationalSpell)
             assertEquals(22, face.ageTurned)
         }
+
+    /** Task 2041: a sport without per-team numbers names its awards; soccer's rows stay as they were. */
+    @Test
+    fun listAwardsKeepsTheNamesOfTheYear() {
+        val entries =
+            TimelineBuilder.build(
+                json.decodeFromString(Athlete.serializer(), readResource("fixtures/multi_sport/tennis.json")).copy(
+                    awards = listOf(Award("French Open", pd("2024")), Award("Wimbledon", pd("2024"))),
+                ),
+            )
+        assertEquals(emptyList<String>(), railRows(entries).first { it.year == 2024 }.awards)
+        assertEquals(
+            listOf("French Open", "Wimbledon"),
+            railRows(entries, listAwards = true).first { it.year == 2024 }.awards,
+        )
+    }
 }

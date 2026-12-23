@@ -56,6 +56,7 @@ object AppViewModelFactory {
                     sportFilter = container.settingsRepository.sportFilter,
                     saveSportFilter = container.settingsRepository::setSportFilter,
                     seen = seenCards(container.settingsRepository),
+                    downloadSportPack = container.contentUpdater::downloadSportPack,
                 )
             }
         }

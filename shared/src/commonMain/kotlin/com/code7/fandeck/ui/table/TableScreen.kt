@@ -624,7 +624,17 @@ fun TableScreen(
     // The deck choice (task 534) lies over everything else; it is offered once a pack is downloaded.
     var deckOpen by rememberSaveable { mutableStateOf(false) }
     val decks by viewModel.decks.collectAsStateWithLifecycle()
-    DeckSheetHost(decks.takeIf { deckOpen }, viewModel::chooseDeck, { deckOpen = false }, modifier) {
+    val deckDownload by viewModel.deckDownload.collectAsStateWithLifecycle()
+    DeckSheetHost(
+        options = decks.takeIf { deckOpen },
+        onChoose = { choice -> viewModel.chooseDeck(choice) { deckOpen = false } },
+        onDismiss = {
+            viewModel.cancelDeckDownload()
+            deckOpen = false
+        },
+        modifier = modifier,
+        downloadState = deckDownload,
+    ) {
         TableWithSheets(
             viewModel,
             overlayViewModel,
