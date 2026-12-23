@@ -603,7 +603,7 @@ private fun cardDescription(
             athlete.name,
             athlete.positions.firstOrNull(),
             athlete.countries.firstOrNull(),
-            sport?.let { stringResource(it.name) },
+            sport?.let { stringResource(it.longName) },
             if (pinned) stringResource(Res.string.table_card_description_pinned) else null,
             if (wildcard) stringResource(Res.string.table_card_description_wildcard) else null,
             if (!athlete.reviewed) stringResource(Res.string.deck_card_unreviewed_description) else null,
