@@ -34,6 +34,18 @@ class SportsViewModel(
     val followed: StateFlow<Set<String>> =
         settings.followedSports.stateIn(viewModelScope, SharingStarted.Eagerly, Sports.ALL.toSet())
 
+    /** The two feedback switches (CARD_FEEL section 1), both on until the user chooses. */
+    val soundsOn: StateFlow<Boolean> = settings.soundsOn.stateIn(viewModelScope, SharingStarted.Eagerly, true)
+    val vibrationOn: StateFlow<Boolean> = settings.vibrationOn.stateIn(viewModelScope, SharingStarted.Eagerly, true)
+
+    fun setSoundsOn(on: Boolean) {
+        viewModelScope.launch { settings.setSoundsOn(on) }
+    }
+
+    fun setVibrationOn(on: Boolean) {
+        viewModelScope.launch { settings.setVibrationOn(on) }
+    }
+
     /** The picker's choice before it is confirmed: every sport on. */
     private val _picked = MutableStateFlow(Sports.ALL.toSet())
     val picked: StateFlow<Set<String>> = _picked

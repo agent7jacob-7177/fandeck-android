@@ -39,6 +39,7 @@ enum class SportsStep {
     DONE,
 }
 
+@Suppress("TooManyFunctions")
 class SettingsRepository(
     private val dataStore: DataStore<Preferences>,
 ) {
@@ -54,6 +55,8 @@ class SettingsRepository(
         private val DECK_PACK_KEY = stringPreferencesKey("deck_pack")
         private val DECK_TEAM_KEY = stringPreferencesKey("deck_team")
         private val SPORT_FILTER_KEY = stringPreferencesKey("sport_filter")
+        private val SOUNDS_KEY = booleanPreferencesKey("feedback_sounds")
+        private val VIBRATION_KEY = booleanPreferencesKey("feedback_vibration")
 
         /** The seen list's key for [deck] (task 556): `seen/featured`, `seen/<pack>` or `seen/<pack>/<team>`. */
         internal fun seenKey(deck: DeckChoice): Preferences.Key<Set<String>> =
@@ -173,5 +176,25 @@ class SettingsRepository(
         dataStore.edit { preferences ->
             preferences[THEME_MODE_KEY] = mode.name
         }
+    }
+
+    /** Whether the card's sounds are on (CARD_FEEL section 1); on by default. */
+    val soundsOn: Flow<Boolean> =
+        dataStore.data
+            .map { preferences -> preferences[SOUNDS_KEY] ?: true }
+            .onEmpty { emit(true) }
+
+    suspend fun setSoundsOn(on: Boolean) {
+        dataStore.edit { preferences -> preferences[SOUNDS_KEY] = on }
+    }
+
+    /** Whether the card's vibration is on; on by default. */
+    val vibrationOn: Flow<Boolean> =
+        dataStore.data
+            .map { preferences -> preferences[VIBRATION_KEY] ?: true }
+            .onEmpty { emit(true) }
+
+    suspend fun setVibrationOn(on: Boolean) {
+        dataStore.edit { preferences -> preferences[VIBRATION_KEY] = on }
     }
 }
