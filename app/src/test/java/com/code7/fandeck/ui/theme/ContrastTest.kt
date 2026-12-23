@@ -13,7 +13,6 @@ import com.code7.fandeck.ui.card.CardColors
 import com.code7.fandeck.ui.card.Front
 import com.code7.fandeck.ui.card.OverlaySpec
 import com.code7.fandeck.ui.table.InterestSpec
-import com.code7.fandeck.ui.table.PinSpec
 import com.code7.fandeck.ui.table.TableSpec
 import org.junit.Assert.assertTrue
 import org.junit.Rule
@@ -189,8 +188,8 @@ class ContrastTest {
 
     private fun sheets(): List<Check> =
         listOf("light" to light, "dark" to dark).flatMap { (name, colors) ->
-            val sheet = colors.onSurface.copy(alpha = PinSpec.SHEET_TINT).compositeOver(colors.surface)
-            val row = colors.onSurface.copy(alpha = PinSpec.SHEET_TINT).compositeOver(sheet)
+            val sheet = colors.onSurface.copy(alpha = InterestSpec.SHEET_TINT).compositeOver(colors.surface)
+            val row = colors.onSurface.copy(alpha = InterestSpec.SHEET_TINT).compositeOver(sheet)
             val chip =
                 if (name == "dark") {
                     colors.primary.copy(alpha = InterestSpec.CHIP_FILL).compositeOver(sheet)

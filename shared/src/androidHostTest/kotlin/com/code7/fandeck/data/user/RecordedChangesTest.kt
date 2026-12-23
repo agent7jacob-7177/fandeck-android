@@ -50,6 +50,21 @@ class RecordedChangesTest {
     private suspend fun pinned() = repo.pin(Athlete(id = "Q1", name = "A", sport = "cricket", reviewed = true), true)
 
     @Test
+    fun undoingAnUnpinBringsTheChangesBack() =
+        runTest {
+            pinned()
+            repo.recordChanges("Q1", listOf(stat(10, 11)))
+            val kept = repo.recordedChanges("Q1")
+
+            val row = checkNotNull(repo.takeOut("Q1"))
+            assertTrue(repo.recordedChanges("Q1").isEmpty())
+            assertTrue(repo.restore(row))
+
+            assertEquals(1, kept.size)
+            assertEquals(kept, repo.recordedChanges("Q1"))
+        }
+
+    @Test
     fun theSameNumberKeepsItsOldestOldAndNewestNewValue() =
         runTest {
             pinned()

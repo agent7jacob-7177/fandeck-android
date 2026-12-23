@@ -80,12 +80,15 @@ import com.code7.fandeck.resources.overlay_back_to_today
 import com.code7.fandeck.resources.overlay_close
 import com.code7.fandeck.resources.overlay_failed
 import com.code7.fandeck.resources.overlay_loading
-import com.code7.fandeck.resources.overlay_pin
 import com.code7.fandeck.resources.overlay_share
 import com.code7.fandeck.resources.overlay_tap_year
-import com.code7.fandeck.resources.pin_options
 import com.code7.fandeck.ui.layout.TabletWidth
 import com.code7.fandeck.ui.layout.tabletArea
+import com.code7.fandeck.ui.pin.LocalPinControl
+import com.code7.fandeck.ui.pin.PinButton
+import com.code7.fandeck.ui.pin.PinSource
+import com.code7.fandeck.ui.pin.PinState
+import com.code7.fandeck.ui.pin.PinStatusLine
 import com.code7.fandeck.ui.platform.BackHandler
 import com.code7.fandeck.ui.platform.blurSupported
 import com.code7.fandeck.ui.theme.FanDeckTheme
@@ -588,7 +591,8 @@ private fun Lifted(
         }
         if (!state.closing) {
             TopControls(
-                pinned = state.pinned,
+                athleteKey = state.athlete.key,
+                pin = state.pin,
                 shareEnabled = shareEnabled,
                 actions = actions,
                 modifier = Modifier.semantics { traversalIndex = 0f },
@@ -665,42 +669,56 @@ private fun LiftedCard(
     )
 }
 
-/** Close on the left; pin and (behind a flag) share on the right (`.cbar`). */
+/**
+ * Close on the left; pin and (behind a flag) share on the right (`.cbar`). The pin button steps
+ * the card's pin, and the line that names the new state lies under it for a moment.
+ */
 @Composable
 private fun TopControls(
-    pinned: Boolean,
+    athleteKey: String,
+    pin: PinState,
     shareEnabled: Boolean,
     actions: CardOverlayActions,
     modifier: Modifier = Modifier,
 ) {
-    Row(
-        modifier =
-            modifier
-                .fillMaxWidth()
-                .padding(start = OverlaySpec.BarSide, end = OverlaySpec.BarSide, top = OverlaySpec.BarTop),
-        horizontalArrangement = Arrangement.spacedBy(OverlaySpec.BarGap),
-    ) {
-        RoundButton(
-            CloseIcon,
-            stringResource(Res.string.overlay_close),
-            on = false,
-            onClick = actions.close,
-            modifier = Modifier.testTag("card-close-button"),
-        )
-        Spacer(Modifier.weight(1f))
-        RoundButton(
-            icon = PinIcon,
-            label = stringResource(if (pinned) Res.string.pin_options else Res.string.overlay_pin),
-            on = pinned,
-            onClick = actions.pin,
-            modifier = Modifier.testTag("card-pin-button"),
-        )
-        if (shareEnabled) {
+    val control = LocalPinControl.current
+    Box(modifier.fillMaxWidth()) {
+        Row(
+            modifier =
+                Modifier
+                    .fillMaxWidth()
+                    .padding(start = OverlaySpec.BarSide, end = OverlaySpec.BarSide, top = OverlaySpec.BarTop),
+            horizontalArrangement = Arrangement.spacedBy(OverlaySpec.BarGap),
+        ) {
             RoundButton(
-                ShareIcon,
-                stringResource(Res.string.overlay_share),
+                CloseIcon,
+                stringResource(Res.string.overlay_close),
                 on = false,
-                onClick = actions.share,
+                onClick = actions.close,
+                modifier = Modifier.testTag("card-close-button"),
+            )
+            Spacer(Modifier.weight(1f))
+            PinButton(
+                state = control.stateOf(athleteKey, fallback = pin),
+                onClick = actions.pin,
+                modifier = Modifier.testTag("card-pin-button"),
+            )
+            if (shareEnabled) {
+                RoundButton(
+                    ShareIcon,
+                    stringResource(Res.string.overlay_share),
+                    on = false,
+                    onClick = actions.share,
+                )
+            }
+        }
+        control.status?.takeIf { it.key == athleteKey && it.source == PinSource.BUTTON }?.let {
+            PinStatusLine(
+                it,
+                Modifier
+                    .align(
+                        Alignment.TopEnd,
+                    ).padding(top = OverlaySpec.BarTop + OverlaySpec.Button, end = OverlaySpec.BarSide),
             )
         }
     }
@@ -893,10 +911,6 @@ private val CloseIcon: ImageVector by lazy {
             strokeLineCap = StrokeCap.Round,
         )
     }
-}
-
-private val PinIcon: ImageVector by lazy {
-    icon { addPath(path("M9 3h6l-1 6 3 3v2h-4v6l-1 1-1-1v-6H7v-2l3-3z"), fill = SolidColor(Color.Black)) }
 }
 
 private val ShareIcon: ImageVector by lazy {

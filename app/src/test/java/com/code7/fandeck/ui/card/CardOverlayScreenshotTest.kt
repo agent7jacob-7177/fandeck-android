@@ -12,6 +12,7 @@ import com.code7.fandeck.data.model.Athlete
 import com.code7.fandeck.data.model.ContentIndex
 import com.code7.fandeck.domain.TimelineBuilder
 import com.code7.fandeck.domain.railRows
+import com.code7.fandeck.ui.pin.PinState
 import com.code7.fandeck.ui.table.TableContent
 import com.code7.fandeck.ui.table.TableOverlayLink
 import com.code7.fandeck.ui.table.TableSamples
@@ -54,7 +55,7 @@ class CardOverlayScreenshotTest {
             sport = sports.first { it.id == messi.sport },
             rows = railRows(TimelineBuilder.build(messi)),
             year = year,
-            pinned = false,
+            pin = PinState.OFF,
         )
 
     @Test

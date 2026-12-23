@@ -1,5 +1,7 @@
 package com.code7.fandeck.ui.navigation
 
+import android.Manifest
+import android.app.Application
 import android.content.Context
 import android.os.Looper
 import androidx.activity.OnBackPressedDispatcher
@@ -9,12 +11,14 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.platform.LocalInspectionMode
+import androidx.compose.ui.semantics.SemanticsActions
 import androidx.compose.ui.test.hasClickAction
 import androidx.compose.ui.test.hasContentDescription
 import androidx.compose.ui.test.hasSetTextAction
 import androidx.compose.ui.test.hasText
 import androidx.compose.ui.test.junit4.v2.createComposeRule
 import androidx.compose.ui.test.performClick
+import androidx.compose.ui.test.performSemanticsAction
 import androidx.compose.ui.test.performTextInput
 import androidx.lifecycle.viewmodel.initializer
 import androidx.lifecycle.viewmodel.viewModelFactory
@@ -35,6 +39,7 @@ import com.code7.fandeck.ui.theme.FanDeckTheme
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.flow.MutableStateFlow
+import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.runBlocking
 import kotlinx.coroutines.test.UnconfinedTestDispatcher
 import org.junit.After
@@ -173,6 +178,36 @@ class NavHostTest {
         rule.onNode(card("Lionel Messi")).assertExists()
         rule.onNode(hasSetTextAction()).assertDoesNotExist()
     }
+
+    @Test
+    fun holdingASearchResultStepsItsPinThroughTheSharedControl() {
+        shadowOf(context as Application).grantPermissions(Manifest.permission.POST_NOTIFICATIONS)
+        show()
+        waitFor { cards().size == 3 }
+        rule.onNode(hasContentDescription("Search athletes")).performClick()
+        rule.onNode(hasSetTextAction()).performTextInput("messi")
+        waitFor { count(card("Sunil Chhetri")) == 0 && count(card("Lionel Messi")) == 1 }
+        assertEquals("Pin with alerts", holdLabel(card("Lionel Messi")))
+
+        rule.onNode(card("Lionel Messi")).performSemanticsAction(SemanticsActions.OnLongClick)
+        // The label steps while the pin is being saved; the line comes once it is, and leaves after 2 s.
+        waitFor { count(hasText("Pinned · alerts on")) == 1 }
+        waitFor { runBlocking { user.pins.first() }.any { it.athleteId == "Q615" && it.notify } }
+        waitFor { holdLabel(card("Lionel Messi")) == "Turn alerts off" }
+        // No sheet: the search stays as it was.
+        rule.onNode(hasSetTextAction()).assertExists()
+
+        rule.onNode(card("Lionel Messi")).performSemanticsAction(SemanticsActions.OnLongClick)
+        waitFor { holdLabel(card("Lionel Messi")) == "Unpin" }
+        waitFor { runBlocking { user.pins.first() }.singleOrNull()?.notify == false }
+    }
+
+    private fun holdLabel(matcher: androidx.compose.ui.test.SemanticsMatcher) =
+        rule
+            .onNode(matcher)
+            .fetchSemanticsNode()
+            .config[SemanticsActions.OnLongClick]
+            .label
 
     @Test
     fun aboutOpensFromTheOverflowAndBackReturnsToTheTable() {

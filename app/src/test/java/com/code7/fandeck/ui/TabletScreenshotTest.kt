@@ -19,13 +19,11 @@ import com.code7.fandeck.domain.table.DeckPack
 import com.code7.fandeck.ui.card.CardOverlay
 import com.code7.fandeck.ui.card.CardOverlayActions
 import com.code7.fandeck.ui.card.CardOverlayUiState
+import com.code7.fandeck.ui.pin.PinState
 import com.code7.fandeck.ui.table.DeckSheetHost
 import com.code7.fandeck.ui.table.InterestSamples
 import com.code7.fandeck.ui.table.InterestSheetHost
 import com.code7.fandeck.ui.table.InterestSheetState
-import com.code7.fandeck.ui.table.PinRequest
-import com.code7.fandeck.ui.table.PinSheetActions
-import com.code7.fandeck.ui.table.PinSheetHost
 import com.code7.fandeck.ui.table.TableContent
 import com.code7.fandeck.ui.table.TableNotice
 import com.code7.fandeck.ui.table.TableOverlayLink
@@ -74,13 +72,6 @@ class TabletScreenshotTest {
     fun interestSheetLandscape() = interestSheet("landscape")
 
     @Test
-    fun pinSheetPortrait() = pinSheet("portrait")
-
-    @Test
-    @Config(qualifiers = LANDSCAPE)
-    fun pinSheetLandscape() = pinSheet("landscape")
-
-    @Test
     fun deckSheetPortrait() = deckSheet("portrait")
 
     @Test
@@ -100,12 +91,6 @@ class TabletScreenshotTest {
             ) { Table() }
         }
 
-    private fun pinSheet(size: String) =
-        golden("pin_sheet_$size") {
-            val request = PinRequest(TableSamples.athletes.first(), pinned = false, notify = false)
-            PinSheetHost(request = request, actions = PinSheetActions({ _, _, _ -> }, {}, {})) { Table() }
-        }
-
     private fun deckSheet(size: String) =
         golden("deck_sheet_$size") {
             val pack = DeckPack("soccer-wc2026", "World Cup 2026", listOf("Argentina", "Brazil", "England"))
@@ -123,7 +108,7 @@ class TabletScreenshotTest {
                 sport = sports.first { it.id == messi.sport },
                 rows = railRows(TimelineBuilder.build(messi)),
                 year = null,
-                pinned = false,
+                pin = PinState.OFF,
             )
         golden("card_$size") {
             CardOverlay(state = state, actions = CardOverlayActions({}, {}, {}, {}, {}), reduceMotion = false) {
