@@ -39,6 +39,7 @@ object AthleteMapper {
             "bluesky" to "P12361",
         )
     private val labelProps = listOf("P19", "P27", "P1532", "P413", "P54", "P166")
+    private val labelLanguages = listOf("en", "mul")
 
     private val youth = Regex("""under-\d+|\bU-?\d{2}\b""", RegexOption.IGNORE_CASE)
     private val national = Regex("""\bnational\b""", RegexOption.IGNORE_CASE)
@@ -48,7 +49,15 @@ object AthleteMapper {
             RegexOption.IGNORE_CASE,
         )
 
-    /** Ids whose English labels [map] needs, in first-seen order. */
+    /** Returns the `"en"` label value, else `"mul"`, or null when neither is present and non-empty. */
+    internal fun pickLabel(entity: JsonObject?): String? {
+        val labels = entity?.obj("labels") ?: return null
+        return labelLanguages.firstNotNullOfOrNull { lang ->
+            labels.obj(lang)?.string("value")?.takeIf { it.isNotEmpty() }
+        }
+    }
+
+    /** Ids whose English (or `mul`) labels [map] needs, in first-seen order. */
     fun referencedIds(entity: JsonObject): List<String> {
         val seen = LinkedHashSet<String>()
         for (prop in labelProps) {
@@ -106,7 +115,7 @@ object AthleteMapper {
             )
         return Athlete(
             id = id,
-            name = entity.obj("labels")?.obj("en")?.string("value") ?: id,
+            name = pickLabel(entity) ?: id,
             description =
                 entity
                     .obj("descriptions")
