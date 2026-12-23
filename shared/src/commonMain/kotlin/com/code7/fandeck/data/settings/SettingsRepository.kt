@@ -26,10 +26,29 @@ data class DeckChoice(
     val team: String? = null,
 )
 
+/** The six sports, in the order the picker and Settings show them (MULTI_SPORT section 3.3). */
+object Sports {
+    const val SOCCER = "soccer"
+    val ALL: List<String> = listOf(SOCCER, "cricket", "basketball", "tennis", "baseball", "american_football")
+}
+
+/** Where the user is in choosing sports: the picker (first start), the one-time notice (update), or neither. */
+enum class SportsStep {
+    PICK,
+    NOTICE,
+    DONE,
+}
+
 class SettingsRepository(
     private val dataStore: DataStore<Preferences>,
 ) {
     companion object {
+        private val FOLLOWED_KEY = stringSetPreferencesKey("followed_sports")
+        private val SPORTS_STEP_KEY = stringPreferencesKey("sports_step")
+        private const val STEP_PICK = "pick"
+        private const val STEP_NOTICE = "notice"
+        private const val STEP_DONE = "done"
+
         private val THEME_MODE_KEY = stringPreferencesKey("theme_mode")
         private val DEALT_FOR_YOU_HIDDEN_KEY = booleanPreferencesKey("dealt_for_you_hidden")
         private val DECK_PACK_KEY = stringPreferencesKey("deck_pack")
@@ -41,6 +60,53 @@ class SettingsRepository(
                 listOfNotNull("seen", deck.packId ?: "featured", deck.team?.takeIf { deck.packId != null })
                     .joinToString("/"),
             )
+    }
+
+    /**
+     * Decides, once, how the sports choice starts: an empty store is a first start (the picker); a
+     * store with anything in it belongs to an existing user (all sports on, one notice). Call it
+     * before anything else writes settings. Does nothing once a choice or a step is stored.
+     */
+    suspend fun startSports() {
+        dataStore.edit { preferences ->
+            if (preferences[SPORTS_STEP_KEY] == null && preferences[FOLLOWED_KEY] == null) {
+                preferences[SPORTS_STEP_KEY] = if (preferences.asMap().isEmpty()) STEP_PICK else STEP_NOTICE
+            }
+        }
+    }
+
+    /** What the sports choice shows now; [SportsStep.DONE] once the user has been through it. */
+    val sportsStep: Flow<SportsStep> =
+        dataStore.data.map { preferences ->
+            when (preferences[SPORTS_STEP_KEY]) {
+                STEP_PICK -> SportsStep.PICK
+                STEP_NOTICE -> SportsStep.NOTICE
+                else -> SportsStep.DONE
+            }
+        }
+
+    /**
+     * The sports followed. All of them until the user chooses, except at a first start, where only
+     * soccer counts until the picker is confirmed, so nothing of a sport is downloaded before it is chosen.
+     * Never empty.
+     */
+    val followedSports: Flow<Set<String>> =
+        dataStore.data.map { preferences ->
+            preferences[FOLLOWED_KEY]?.filterTo(mutableSetOf()) { it in Sports.ALL }?.takeIf { it.isNotEmpty() }
+                ?: if (preferences[SPORTS_STEP_KEY] == STEP_PICK) setOf(Sports.SOCCER) else Sports.ALL.toSet()
+        }
+
+    /** Stores the followed sports; an empty choice (or one of unknown sports) is ignored: one sport stays on. */
+    suspend fun setFollowedSports(sports: Set<String>) {
+        val valid = sports.filterTo(mutableSetOf()) { it in Sports.ALL }
+        if (valid.isEmpty()) return
+        dataStore.edit { preferences -> preferences[FOLLOWED_KEY] = valid }
+    }
+
+    /** Ends the picker or the notice; with [sports] it also stores them as the choice. */
+    suspend fun finishSportsStep(sports: Set<String>? = null) {
+        sports?.let { setFollowedSports(it) }
+        dataStore.edit { preferences -> preferences[SPORTS_STEP_KEY] = STEP_DONE }
     }
 
     /** The cards dealt so far in [deck]'s current round (task 556); empty at first. */

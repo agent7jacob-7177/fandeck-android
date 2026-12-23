@@ -48,6 +48,12 @@ class ContentRepository(
     val sportPacks: StateFlow<Map<String, Pack>> = _sportPacks
 
     /**
+     * The sports the user follows; null (all of them) until the app sets it. A sport that is off has its
+     * cards hidden ([athletes], [packAthlete], [featured]) and its packs not downloaded (`ContentUpdater`).
+     */
+    val followed = MutableStateFlow<Set<String>?>(null)
+
+    /**
      * Load the index and all packs. Never throws for bad or missing files.
      */
     suspend fun load() =
@@ -186,7 +192,7 @@ class ContentRepository(
      */
     fun featured(id: String): Athlete? =
         (_packs.value.values + sportPacksInOrder()).firstNotNullOfOrNull { pack ->
-            pack.athletes.firstOrNull { it.id == id }
+            pack.athletes.firstOrNull { it.id == id && follows(it.sport) }
         }
 
     /**
@@ -279,6 +285,9 @@ class ContentRepository(
     }
 }
 
+/** Whether the user follows [sport]: every sport counts until the app sets the choice. */
+fun ContentRepository.follows(sport: String): Boolean = followed.value?.contains(sport) ?: true
+
 /** The installed sport packs the index lists: featured ones first, then by `pack_id`. */
 internal fun ContentRepository.sportPacksInOrder(): List<Pack> =
     PackMerge.sportPacksInOrder(
@@ -293,11 +302,11 @@ internal fun ContentRepository.sportPacksInOrder(): List<Pack> =
 
 /** Every pack athlete once, featured, extra and sport packs, the featured copy winning ([PackMerge.athletes]). */
 fun ContentRepository.athletes(): List<Athlete> =
-    PackMerge.athletes(packs.value.values, extraPacks.value, sportPacksInOrder())
+    PackMerge.athletes(packs.value.values, extraPacks.value, sportPacksInOrder()).filter { follows(it.sport) }
 
 /** The pack athlete with [id]: featured first, then the extra packs; null when no pack has it. */
 fun ContentRepository.packAthlete(id: String): Athlete? =
-    PackMerge.athlete(id, packs.value.values, extraPacks.value, sportPacksInOrder())
+    PackMerge.athlete(id, packs.value.values, extraPacks.value, sportPacksInOrder())?.takeIf { follows(it.sport) }
 
 private suspend fun readOrNull(read: suspend () -> String?): String? =
     try {
