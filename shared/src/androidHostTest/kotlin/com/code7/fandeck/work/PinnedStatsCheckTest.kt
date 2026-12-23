@@ -11,9 +11,11 @@ import com.code7.fandeck.data.model.PartialDate
 import com.code7.fandeck.data.model.SportConfig
 import com.code7.fandeck.data.model.TeamKind
 import com.code7.fandeck.data.model.TeamSpell
+import com.code7.fandeck.data.settings.Sports
 import com.code7.fandeck.data.user.FanDeckDatabase
 import com.code7.fandeck.data.user.Pin
 import com.code7.fandeck.data.user.PinSnapshot
+import com.code7.fandeck.data.user.RecordedChange
 import com.code7.fandeck.data.user.UserRepository
 import com.code7.fandeck.data.wikidata.WikidataApi
 import com.code7.fandeck.data.wikidata.WikimediaClient
@@ -59,6 +61,7 @@ class PinnedStatsCheckTest {
         entityJson: String,
         labelsJson: String,
         notifier: PinNotifier,
+        followed: Set<String> = Sports.ALL.toSet(),
         packAthlete: ((String) -> Athlete?)? = null,
     ): PinnedStatsCheck {
         val engine =
@@ -67,11 +70,7 @@ class PinnedStatsCheckTest {
                 respond(if (props == "labels") labelsJson else entityJson)
             }
         val api = WikidataApi(WikimediaClient(engine, "1.0", Dispatchers.IO), json)
-        return if (packAthlete == null) {
-            PinnedStatsCheck(users, api, { sports }, { notifier })
-        } else {
-            PinnedStatsCheck(users, api, { sports }, { notifier }, packAthlete)
-        }
+        return PinnedStatsCheck(users, api, { sports }, { notifier }, packAthlete ?: { null }, { followed })
     }
 
     private class FakeNotifier(
@@ -284,5 +283,86 @@ class PinnedStatsCheckTest {
 
             assertTrue(check(entity, """{"entities":{}}""", notifier) { updated }.run())
             assertEquals(null, pin().badge)
+        }
+
+    /** Kohli pinned with alerts and his first snapshot saved; returns the pack athlete with 214 more Test runs. */
+    private suspend fun kohliWithAChange(): Athlete {
+        val packKohli = json.decodeFromString(Athlete.serializer(), fixture("multi_sport/cricket.json"))
+        users.pin(packKohli, notify = true)
+        val first =
+            check(fixture("wikidata/entity_Q213854.json"), fixture("wikidata/labels_Q213854.json"), FakeNotifier()) {
+                packKohli
+            }
+        assertTrue(first.run())
+        val updated =
+            packKohli.careerStats.map { block ->
+                if (block.scope == "Test") block.copy(stats = block.stats + ("runs" to "9444")) else block
+            }
+        return packKohli.copy(careerStats = updated)
+    }
+
+    @Test
+    fun announcedChangesAreRecordedWithThePinAndTheNextOnesMerge() =
+        runBlocking {
+            val updated = kohliWithAChange()
+            val notifier = FakeNotifier()
+            val runner =
+                check(fixture("wikidata/entity_Q213854.json"), fixture("wikidata/labels_Q213854.json"), notifier) {
+                    updated
+                }
+
+            assertTrue(runner.run())
+
+            val recorded = users.recordedChanges("Q213854").single()
+            assertEquals(RecordedChange.KIND_CAREER, recorded.kind)
+            assertEquals("9230", recorded.old)
+            assertEquals("9444", recorded.new)
+            assertEquals(recorded, pin().recordedChanges.single())
+        }
+
+    @Test
+    fun aChangeTheNotifierDoesNotNameIsNotRecorded() =
+        runBlocking {
+            val updated = kohliWithAChange()
+            val silent =
+                object : PinNotifier {
+                    override fun post(
+                        pin: Pin,
+                        changes: List<StatsChange>,
+                    ) = Unit
+
+                    override fun announces(
+                        pin: Pin,
+                        change: StatsChange,
+                    ) = false
+
+                    override fun badge(changes: List<StatsChange>) = ""
+                }
+
+            check(fixture("wikidata/entity_Q213854.json"), fixture("wikidata/labels_Q213854.json"), silent) {
+                updated
+            }.run()
+
+            assertTrue(users.recordedChanges("Q213854").isEmpty())
+        }
+
+    @Test
+    fun aSwitchedOffSportSendsNothingAndComesBackWhenSwitchedOn() =
+        runBlocking {
+            val updated = kohliWithAChange()
+            val notifier = FakeNotifier()
+            val entity = fixture("wikidata/entity_Q213854.json")
+            val labels = fixture("wikidata/labels_Q213854.json")
+
+            assertTrue(check(entity, labels, notifier, followed = setOf("soccer")) { updated }.run())
+            assertTrue(notifier.posted.isEmpty())
+            assertTrue(users.recordedChanges("Q213854").isEmpty())
+            // The pin, its alerts and its snapshot stay as they were.
+            assertTrue(pin().notify)
+            assertEquals(null, pin().badge)
+
+            assertTrue(check(entity, labels, notifier) { updated }.run())
+            assertEquals(1, notifier.posted.size)
+            assertEquals(1, users.recordedChanges("Q213854").size)
         }
 }

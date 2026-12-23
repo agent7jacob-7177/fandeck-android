@@ -14,7 +14,7 @@ fun createFanDeckDatabase(path: String): FanDeckDatabase =
         .databaseBuilder<FanDeckDatabase>(name = path)
         .setDriver(BundledSQLiteDriver())
         .setQueryCoroutineContext(Dispatchers.IO)
-        .addMigrations(FanDeckDatabase.MIGRATION_1_2, FanDeckDatabase.MIGRATION_2_3)
+        .addMigrations(FanDeckDatabase.MIGRATION_1_2, FanDeckDatabase.MIGRATION_2_3, FanDeckDatabase.MIGRATION_3_4)
         .build()
 
 internal actual fun sqlMigration(
