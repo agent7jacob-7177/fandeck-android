@@ -14,13 +14,17 @@ object PackMerge {
     fun athletes(
         featured: Collection<Pack>,
         extras: Map<String, Pack>,
+        sportPacks: List<Pack> = emptyList(),
     ): List<Athlete> {
         val merged = LinkedHashMap<String, Athlete>()
         featured.flatMap { it.athletes }.forEach { merged.getOrPut(it.id) { it } }
         byPackId(extras)
             .flatMap { it.athletes }
             .forEach { merged.getOrPut(it.id) { it } }
-        return merged.values.toList()
+        val bySport = LinkedHashMap<Pair<String, String>, Athlete>()
+        sportPacks.flatMap { it.athletes }.forEach { bySport.getOrPut(it.sport to it.id) { it } }
+        // The same QID in two sports stays two cards; a soccer card above is never replaced.
+        return merged.values.toList() + bySport.values
     }
 
     /** The athlete with [id], featured first, then the extra packs by `pack_id`; null when none has it. */
@@ -28,9 +32,11 @@ object PackMerge {
         id: String,
         featured: Collection<Pack>,
         extras: Map<String, Pack>,
+        sportPacks: List<Pack> = emptyList(),
     ): Athlete? =
         featured.firstNotNullOfOrNull { pack -> pack.athletes.firstOrNull { it.id == id } }
             ?: byPackId(extras).firstNotNullOfOrNull { pack -> pack.athletes.firstOrNull { it.id == id } }
+            ?: sportPacks.firstNotNullOfOrNull { pack -> pack.athletes.firstOrNull { it.id == id } }
 
     /**
      * The athletes of extra pack [pack] whose `team` is [team] (all of them for null), each QID once,
@@ -57,4 +63,13 @@ object PackMerge {
 
     /** The extra packs in `pack_id` order (as a sorted map gave them). */
     fun byPackId(extras: Map<String, Pack>): List<Pack> = extras.entries.sortedBy { it.key }.map { it.value }
+
+    /** The sport packs with the featured ones ([featuredIds]) first, each group in `pack_id` order. */
+    fun sportPacksInOrder(
+        packs: Map<String, Pack>,
+        featuredIds: Set<String>,
+    ): List<Pack> =
+        packs.entries
+            .sortedWith(compareBy({ it.key !in featuredIds }, { it.key }))
+            .map { it.value }
 }
