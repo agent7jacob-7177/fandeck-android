@@ -345,6 +345,18 @@ data class Photo(
     val licence: String,
     @SerialName("licence_url")
     val licenceUrl: String? = null,
+    /** Centre of the face, each 0 to 1 across the picture; the crop centres on it. Absent: today's crop. */
+    @SerialName("focus")
+    val focus: PhotoFocus? = null,
+)
+
+/** A point in a picture as a fraction of its width and height (DATA_FORMAT `photo.focus`). */
+@Serializable
+data class PhotoFocus(
+    @SerialName("x")
+    val x: Float,
+    @SerialName("y")
+    val y: Float,
 )
 
 @Serializable
