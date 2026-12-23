@@ -64,6 +64,7 @@ import com.code7.fandeck.resources.card_stat_inline
 import com.code7.fandeck.resources.card_stat_part
 import com.code7.fandeck.resources.card_total_no_cups
 import com.code7.fandeck.resources.card_whole_spell
+import com.code7.fandeck.resources.card_world_ranking
 import com.code7.fandeck.ui.theme.TableTokens
 import com.code7.fandeck.ui.theme.sportStyle
 import org.jetbrains.compose.resources.stringResource
@@ -305,7 +306,7 @@ private fun ReadableTotals(
     }
 }
 
-/** "Now · Inter Miami CF", "since 15 Jul 2023", and optional [covers] line below (standing alone with no club). */
+/** "Now · Inter Miami CF", "since 15 Jul 2023", a tennis player's world ranking instead, and the [covers] line. */
 @Composable
 private fun ReadableNow(
     athlete: Athlete,
@@ -313,8 +314,16 @@ private fun ReadableNow(
 ) {
     val club = currentClub(athlete)
     val start = club?.start
+    val ranking = currentRanking(athlete)
     val hasClub = club != null && start != null
-    if (hasClub) {
+    if (ranking != null) {
+        Column(Modifier.semantics(mergeDescendants = true) {}) {
+            Line(stringResource(Res.string.card_world_ranking, ranking.rank), TableTokens.CardInk, Readable.Strong)
+            ranking.asOf?.let {
+                Text(formatDate(it, currentLocale()), style = Readable.Body, color = TableTokens.CardInkSecondary)
+            }
+        }
+    } else if (hasClub) {
         Line(stringResource(Res.string.card_now, club.teamName), TableTokens.CardInk, Readable.Strong)
         Text(
             stringResource(Res.string.card_since, formatDate(start, currentLocale())),
@@ -325,7 +334,7 @@ private fun ReadableNow(
     covers?.let {
         Text(
             it,
-            Modifier.padding(top = if (hasClub) Readable.TileGap else Readable.Gap),
+            Modifier.padding(top = if (ranking != null || hasClub) Readable.TileGap else Readable.Gap),
             style = Readable.Body,
             color = TableTokens.CardInkSecondary,
         )
