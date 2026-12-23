@@ -102,6 +102,10 @@ class PinnedNotifier(
                     context.getString(R.string.pins_line_award_year, change.award.name, year.toString())
                 }
             }
+
+            is StatsChange.CareerStatChanged -> {
+                "${change.key.replace('_', ' ')}: ${change.old} → ${change.new}"
+            }
         }
 
     private fun stat(stat: StatValue): String {
