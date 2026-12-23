@@ -68,6 +68,12 @@ class BigCardScreenshotTest {
 
     private val json = Json { ignoreUnknownKeys = true }
     private val sports = json.decodeFromString<ContentIndex>(fixture("index.json")).sports
+    private val multiSportIndex =
+        json.decodeFromString<ContentIndex>(fixture("multi_sport/index_example.json")).sports
+    private val sportAthletes: List<Athlete> =
+        listOf("cricket", "basketball", "tennis", "baseball", "american_football")
+            .map { athleteFixture("multi_sport/$it.json") } +
+            json.decodeFromString<List<Athlete>>(fixture("multi_sport/card_athletes.json"))
     private val messi = athlete("Q615")
     private val lebron = athlete("Q36159")
 
@@ -117,6 +123,70 @@ class BigCardScreenshotTest {
                 null,
             )
         }
+
+    /** The ten approved cards of `docs/design/multi-sport/cards.json`: the numbers come from the card profiles. */
+    @Test
+    fun cricketBatterFront() = sportGolden("kohli", "Q213854")
+
+    @Test
+    fun cricketBowlerFront() = sportGolden("bumrah", "Q16227998")
+
+    @Test
+    fun basketballNbaFront() = sportGolden("lebron_nba", "Q36159")
+
+    @Test
+    fun basketballWnbaFront() = sportGolden("wilson_wnba", "Q21623331")
+
+    @Test
+    fun tennisMenFront() = sportGolden("alcaraz", "Q85518537")
+
+    @Test
+    fun tennisWomenFront() = sportGolden("swiatek", "Q26840238")
+
+    @Test
+    fun baseballHitterFront() = sportGolden("judge", "Q16234676")
+
+    @Test
+    fun baseballPitcherFront() = sportGolden("yamamoto", "Q30935992")
+
+    @Test
+    fun footballQuarterbackFront() = sportGolden("mahomes", "Q19667998")
+
+    @Test
+    fun footballDefenderFront() = sportGolden("garrett", "Q18207047")
+
+    /** A number the athlete does not have is left out, never guessed: Judge without his average and RBI. */
+    @Test
+    fun missingNumbersAreLeftOut() {
+        val judge = sportAthlete("Q16234676")
+        val partial =
+            judge.copy(
+                careerStats =
+                    judge.careerStats.map { block ->
+                        block.copy(stats = block.stats - setOf("batting_average", "rbi"))
+                    },
+            )
+        golden("missing_numbers_light", darkTheme = false) { Card(partial, null, multiSportIndex) }
+        composeTestRule.onNodeWithContentDescription("Home runs: 386").assertExists()
+        composeTestRule.onNodeWithContentDescription("Batting average", substring = true).assertDoesNotExist()
+        composeTestRule.onNodeWithContentDescription("RBI", substring = true).assertDoesNotExist()
+    }
+
+    /** Soccer has no card profile: its goals and appearances stay as they are. */
+    @Test
+    fun soccerKeepsItsCareerTotals() {
+        composeTestRule.setContent { BigCard(messi, sport(messi), null) }
+        composeTestRule.onNodeWithText("League and country only · cup games not counted").assertExists()
+    }
+
+    @Test
+    fun aSplitNumberIsReadAsOne() {
+        val kohli = sportAthlete("Q213854")
+        composeTestRule.setContent { BigCard(kohli, multiSportIndex.first { it.id == kohli.sport }, null) }
+        composeTestRule
+            .onNodeWithContentDescription("Runs: 28,867 · Test 9,230 · ODI 15,449 · T20I 4,188")
+            .assertExists()
+    }
 
     @Test
     fun flipTurnsToTheYearAndBack() = flips(reduceMotion = false)
@@ -304,6 +374,16 @@ class BigCardScreenshotTest {
 
     private fun athlete(id: String): Athlete = athleteFixture("expected/athlete_$id.json")
 
+    private fun sportAthlete(id: String): Athlete = sportAthletes.first { it.id == id }
+
+    private fun sportGolden(
+        name: String,
+        id: String,
+    ) {
+        val player = sportAthlete(id)
+        golden("${name}_front_light", darkTheme = false) { Card(player, null, multiSportIndex) }
+    }
+
     private fun sport(athlete: Athlete) = sports.first { it.id == athlete.sport }
 
     private fun sportOrNull(athlete: Athlete) = sports.firstOrNull { it.id == athlete.sport }
@@ -312,7 +392,8 @@ class BigCardScreenshotTest {
     private fun Card(
         athlete: Athlete,
         year: Int?,
-    ) = BigCard(athlete, sport(athlete), year, reduceMotion = false)
+        configs: List<SportConfig> = sports,
+    ) = BigCard(athlete, configs.first { it.id == athlete.sport }, year, reduceMotion = false)
 
     /** A stand-in photo in three bands, so the golden shows the crop. Nothing is fetched. */
     private fun testPhoto(): Bitmap {
