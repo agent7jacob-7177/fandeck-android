@@ -115,7 +115,7 @@ class TableScreenTest {
     @Test
     fun `tapping a card picks it up and search opens search`() {
         show(dealt())
-        composeTestRule.onNodeWithContentDescription("Megan Rapinoe, wing half, United States").performClick()
+        composeTestRule.onNodeWithContentDescription("Megan Rapinoe, wing half, United States, Soccer").performClick()
         composeTestRule.onNodeWithContentDescription("Search athletes").performClick()
         assertEquals(listOf("Q2"), clicked)
         assertEquals(1, searches)
@@ -124,7 +124,7 @@ class TableScreenTest {
     @Test
     fun `a card is held for 600 ms to pin it, and a shorter press picks it up`() {
         show(dealt())
-        val card = composeTestRule.onNodeWithContentDescription("Megan Rapinoe, wing half, United States")
+        val card = composeTestRule.onNodeWithContentDescription("Megan Rapinoe, wing half, United States, Soccer")
         composeTestRule.mainClock.autoAdvance = false
         card.performTouchInput { down(center) }
         composeTestRule.mainClock.advanceTimeBy(500L)
@@ -203,7 +203,7 @@ class TableScreenTest {
     @Test
     fun `a card dragged across the table stays where it is left, on top, and is not picked up (task 421)`() {
         show(dealt())
-        val rapinoe = composeTestRule.onNodeWithContentDescription("Megan Rapinoe, wing half, United States")
+        val rapinoe = composeTestRule.onNodeWithContentDescription("Megan Rapinoe, wing half, United States, Soccer")
         val kane = composeTestRule.onNodeWithContentDescription("Harry Kane, forward, England, Soccer")
         val target = kane.getUnclippedBoundsInRoot()
         val start = rapinoe.getUnclippedBoundsInRoot()
@@ -224,7 +224,7 @@ class TableScreenTest {
     @Test
     fun `a card dragged off the table stops at its edge (task 421)`() {
         show(dealt())
-        val card = composeTestRule.onNodeWithContentDescription("Megan Rapinoe, wing half, United States")
+        val card = composeTestRule.onNodeWithContentDescription("Megan Rapinoe, wing half, United States, Soccer")
         card.performTouchInput { swipe(center, center + Offset(-5_000f, -5_000f), 300L) }
         composeTestRule.waitForIdle()
         val bounds = card.getUnclippedBoundsInRoot()
@@ -246,7 +246,7 @@ class TableScreenTest {
                 TableContent(state, {}, {}, {}, {}, reduceMotion = true)
             }
         }
-        val card = composeTestRule.onNodeWithContentDescription("Megan Rapinoe, wing half, United States")
+        val card = composeTestRule.onNodeWithContentDescription("Megan Rapinoe, wing half, United States, Soccer")
         val dealtAt = card.getUnclippedBoundsInRoot()
         card.performTouchInput { swipe(center, center + Offset(0f, 200f), 300L) }
         composeTestRule.waitForIdle()
@@ -274,7 +274,10 @@ class TableScreenTest {
                 .onAllNodes(SemanticsMatcher.keyIsDefined(SemanticsProperties.CollectionItemInfo))
                 .fetchSemanticsNodes()
                 .minBy { it.config[SemanticsProperties.TraversalIndex] }
-        assertEquals("Erling Haaland, forward, Norway, Soccer", first.config[SemanticsProperties.ContentDescription].single())
+        assertEquals(
+            "Erling Haaland, forward, Norway, Soccer",
+            first.config[SemanticsProperties.ContentDescription].single(),
+        )
     }
 
     @Test

@@ -75,7 +75,7 @@ class TableTiltScreenshotTest {
         }
         composeTestRule.waitForIdle()
         composeTestRule
-            .onNodeWithContentDescription("Megan Rapinoe, wing half, United States")
+            .onNodeWithContentDescription("Megan Rapinoe, wing half, United States, Soccer")
             .performTouchInput { swipe(center, center + Offset(60f, 120f), 300L) }
         composeTestRule.waitForIdle()
         send(0f, 0f, G)
