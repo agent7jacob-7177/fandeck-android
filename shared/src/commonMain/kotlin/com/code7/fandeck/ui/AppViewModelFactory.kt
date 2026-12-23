@@ -11,6 +11,7 @@ import com.code7.fandeck.domain.table.Dealer
 import com.code7.fandeck.domain.table.SeenCards
 import com.code7.fandeck.ui.card.CardOverlayViewModel
 import com.code7.fandeck.ui.search.SearchViewModel
+import com.code7.fandeck.ui.settings.SportsViewModel
 import com.code7.fandeck.ui.table.TableViewModel
 import kotlinx.coroutines.flow.first
 
@@ -51,7 +52,23 @@ object AppViewModelFactory {
                     online = container.online,
                     deck = container.settingsRepository.deck,
                     saveDeck = container.settingsRepository::setDeck,
+                    followedSports = container.settingsRepository.followedSports,
+                    sportFilter = container.settingsRepository.sportFilter,
+                    saveSportFilter = container.settingsRepository::setSportFilter,
                     seen = seenCards(container.settingsRepository),
+                )
+            }
+        }
+
+    /** The sports choice: picker, notice and Settings (task 2038). */
+    fun sports(): ViewModelProvider.Factory =
+        viewModelFactory {
+            initializer {
+                val container = container()
+                SportsViewModel(
+                    settings = container.settingsRepository,
+                    apply = { container.contentRepository.followed.value = it },
+                    download = { container.contentUpdater.update() },
                 )
             }
         }

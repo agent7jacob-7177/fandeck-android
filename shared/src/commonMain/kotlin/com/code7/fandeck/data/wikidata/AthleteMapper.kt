@@ -197,7 +197,7 @@ object AthleteMapper {
 
     // Fields
 
-    private fun sportFor(
+    internal fun sportFor(
         entity: JsonObject,
         sports: List<SportConfig>,
     ): SportConfig? {

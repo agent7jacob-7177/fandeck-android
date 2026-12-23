@@ -71,6 +71,7 @@ import androidx.compose.ui.zIndex
 import androidx.lifecycle.compose.LifecycleResumeEffect
 import com.code7.fandeck.data.model.Athlete
 import com.code7.fandeck.data.user.UserRepository
+import com.code7.fandeck.domain.table.key
 import com.code7.fandeck.resources.Res
 import com.code7.fandeck.resources.pin_sheet_alerts
 import com.code7.fandeck.resources.pin_sheet_alerts_detail
@@ -154,7 +155,7 @@ fun PinSheetHost(
         scope.launch { snackbar.showSnackbar(text, duration = SnackbarDuration.Long) }
     }
     // Saved, like the launcher's own key, so an answer given after a rotation still lands.
-    var notify by rememberSaveable(request?.athlete?.id, request?.notify) { mutableStateOf(request?.notify == true) }
+    var notify by rememberSaveable(request?.athlete?.key, request?.notify) { mutableStateOf(request?.notify == true) }
     // Remembered here, not in the sheet, so the permission request is registered whether or not one is up.
     val alerts =
         rememberPinAlerts { granted ->

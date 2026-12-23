@@ -49,9 +49,15 @@ class SearchA11yScreenshotTest {
                 SearchUiState.Status.Results(
                     hits =
                         listOf(
-                            SearchHit(haaland.id, haaland.name, "Norwegian footballer"),
-                            SearchHit(rapinoe.id, rapinoe.name, "American soccer player"),
-                            SearchHit("Q900", "Another Athlete", "a cricketer"),
+                            SearchHit(haaland.id, haaland.name, "Norwegian footballer", sport = "soccer", pack = true),
+                            SearchHit(
+                                rapinoe.id,
+                                rapinoe.name,
+                                "American soccer player",
+                                sport = "soccer",
+                                pack = true,
+                            ),
+                            SearchHit("Q900", "Another Athlete", "a cricketer", sport = "cricket"),
                         ),
                     featuredIds = setOf(haaland.id, rapinoe.id),
                     athletes = mapOf(haaland.id to haaland, rapinoe.id to rapinoe),
