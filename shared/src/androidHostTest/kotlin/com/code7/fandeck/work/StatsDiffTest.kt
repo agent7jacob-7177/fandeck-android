@@ -190,4 +190,44 @@ class StatsDiffTest {
         // Whole scope dropped
         assertEquals(emptyList<StatsChange>(), StatsDiff.diff(nbaOnly, empty))
     }
+
+    @Test
+    fun version2SnapshotAgainstFullerVersion3GivesNoTeamAddedOrAwardAdded() {
+        val old = base.copy(awardsVersion = 2)
+        val fuller =
+            old.copy(
+                teams = old.teams + spell("Q2"),
+                awards = old.awards + award("2021"),
+                awardsVersion = PinSnapshot.AWARDS_VERSION,
+            )
+        assertEquals(3, PinSnapshot.AWARDS_VERSION)
+        assertEquals(emptyList<StatsChange>(), StatsDiff.diff(old, fuller))
+    }
+
+    @Test
+    fun version2AgainstVersion3ReportsKnownTeamStatsButNoTeamAdded() {
+        val old = base.copy(awardsVersion = 2)
+        val fuller =
+            old.copy(
+                teams = listOf(spell("Q1", apps = 11, goals = 7), spell("Q2")),
+                awards = old.awards + award("2021"),
+                awardsVersion = PinSnapshot.AWARDS_VERSION,
+            )
+        val stats = listOf(StatValue("appearances", 11, 1), StatValue("goals", 7, 2))
+        assertEquals(listOf(StatsChange.StatsChanged("Team Q1", stats)), StatsDiff.diff(old, fuller))
+    }
+
+    @Test
+    fun sameVersion3StillReportsTeamAddedAndAwardAdded() {
+        val old = base.copy(awardsVersion = PinSnapshot.AWARDS_VERSION)
+        val fuller =
+            old.copy(
+                teams = old.teams + spell("Q2"),
+                awards = old.awards + award("2021"),
+            )
+        assertEquals(
+            listOf(StatsChange.TeamAdded("Team Q2"), StatsChange.AwardAdded(award("2021"))),
+            StatsDiff.diff(old, fuller),
+        )
+    }
 }

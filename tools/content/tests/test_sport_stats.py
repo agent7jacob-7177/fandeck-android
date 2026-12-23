@@ -74,3 +74,95 @@ def test_early_nba_career_row():
 def test_npb_infobox_name_is_read():
     box = "{{Infobox NPB player\n| stat_league = MLB\n| stat_label1 = Home runs\n| stat_value1 = 30\n}}"
     assert ss.read("baseball", box)[0] == [{"scope": "MLB", "stats": {"home_runs": "30"}}]
+
+
+# --- daily refresh (hold back drops, jumps and missing stats) ---
+
+def _athlete(**stats):
+    block = {"scope": "Test", "stats": stats, "as_of": "2026-01-01", "source_url": "u", "revid": 1}
+    return {"id": "Q1", "name": "A", "sport": "cricket", "career_stats": [block]}
+
+
+def _fresh(**stats):
+    return [{"scope": "Test", "stats": stats, "as_of": "2026-12-01"}]
+
+
+WIKI = {"revid": 9, "timestamp": "2026-12-22T00:00:00Z"}
+
+
+def test_refresh_takes_a_plausible_step():
+    a = _athlete(matches="100", runs="8000")
+    changes, held = ss.refresh_blocks(a, _fresh(matches="104", runs="8300"), WIKI, "url")
+    assert len(changes) == 1 and not held
+    assert a["career_stats"][0] == {"scope": "Test", "stats": {"matches": "104", "runs": "8300"},
+                                    "as_of": "2026-12-01", "source_url": "url", "revid": 9}
+
+
+@pytest.mark.parametrize("fresh", [
+    {"matches": "99", "runs": "8000"},                    # a count drops
+    {"matches": "100", "runs": "9600"},                   # jump beyond the limit of runs
+    {"matches": "100"},                                   # a stat disappears
+    {"matches": "100", "runs": "8000", "hundreds": "9"},  # fine alone, but see below
+])
+def test_refresh_holds_and_keeps_the_last_good_block(fresh):
+    a = _athlete(matches="100", runs="8000")
+    before = json.loads(json.dumps(a))
+    changes, held = ss.refresh_blocks(a, _fresh(**fresh), WIKI, "url")
+    if fresh.get("hundreds"):
+        assert changes and not held  # a new key is no reason to hold
+    else:
+        assert not changes and len(held) == 1 and held[0].startswith("A Test: ")
+        assert a == before  # values, as_of and revid stay together
+
+
+def test_refresh_holds_a_scope_that_disappears_and_adds_a_new_one():
+    a = _athlete(matches="100")
+    odi = {"scope": "ODI", "stats": {"matches": "5"}, "as_of": "2026-12-01"}
+    changes, held = ss.refresh_blocks(a, [odi], WIKI, "url")
+    assert len(held) == 1 and "scope can't be read" in held[0]
+    assert [b["scope"] for b in a["career_stats"]] == ["Test", "ODI"] and len(changes) == 1
+
+
+def test_refresh_unchanged_numbers_keep_their_as_of():
+    a = _athlete(matches="100")
+    assert ss.refresh_blocks(a, _fresh(matches="100"), WIKI, "url") == ([], [])
+    assert a["career_stats"][0]["as_of"] == "2026-01-01"
+
+
+def test_jump_rules_per_kind():
+    j = ss._jump_reason
+    assert j("baseball", "batting_average", ".291", ".285") is None      # an average may fall
+    assert j("baseball", "batting_average", ".291", ".200")              # but not by much
+    assert j("baseball", "win_loss", "33-19", "33-18")                   # a side may not drop
+    assert j("baseball", "win_loss", "33-19", "45-25") is None
+    assert j("tennis", "best_ranking", "2", "3")                         # best ranking only improves
+    assert j("tennis", "best_ranking", "2", "1") is None
+    assert j("tennis", "current_ranking", "3", "250") is None            # a current ranking moves freely
+    assert j("american_football", "sacks", "130.5", "135") is None
+
+
+def test_refresh_command_writes_and_holds(tmp_path, capsys):
+    page = PAGES["Virat Kohli"]
+    root, pages = tmp_path / "athletes", tmp_path / "pages"
+    (root / "cricket").mkdir(parents=True)
+    pages.mkdir()
+    blocks, _ = ss.read("cricket", page["wikitext"])
+    mine = {"id": "Q213854", "name": "Virat Kohli", "sport": "cricket",
+            "links": {"wikipedia": "https://en.wikipedia.org/wiki/Virat_Kohli"},
+            "career_stats": [{**b, "stats": {**b["stats"], "runs": str(int(b["stats"]["runs"]) - 100)}, "source_url": "x", "revid": 1}
+                             for b in blocks if b["scope"] == "Test"]
+            + [{**b, "stats": {**b["stats"], "runs": str(int(b["stats"]["runs"]) - 9000)}, "source_url": "x", "revid": 1}
+               for b in blocks if b["scope"] == "ODI"]}
+    path = root / "cricket" / "Q213854.json"
+    path.write_text(json.dumps(mine), encoding="utf-8")
+    (pages / "Q213854.json").write_text(json.dumps(
+        {"title": "Virat Kohli", "wikitext": page["wikitext"], "revid": page["revid"], "timestamp": "2026-12-22T00:00:00Z"}),
+        encoding="utf-8")
+    assert ss.main(["refresh", "--root", str(root), "--pages", str(pages), "--sport", "cricket", "--dry-run"]) == 10
+    assert json.loads(path.read_text(encoding="utf-8")) == mine
+    assert ss.main(["refresh", "--root", str(root), "--pages", str(pages)]) == 10
+    out = capsys.readouterr().out
+    assert "HELD Virat Kohli ODI: runs" in out
+    saved = {b["scope"]: b for b in json.loads(path.read_text(encoding="utf-8"))["career_stats"]}
+    assert saved["Test"]["revid"] == page["revid"] and saved["ODI"]["revid"] == 1
+    assert ss.main(["refresh", "--root", str(root), "--pages", str(pages)]) == 0

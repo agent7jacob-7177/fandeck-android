@@ -12,6 +12,7 @@ import androidx.work.WorkerFactory
 import androidx.work.WorkerParameters
 import androidx.work.testing.TestListenableWorkerBuilder
 import com.code7.fandeck.data.model.Athlete
+import com.code7.fandeck.data.model.CareerStats
 import com.code7.fandeck.data.model.ContentIndex
 import com.code7.fandeck.data.model.SportConfig
 import com.code7.fandeck.data.user.FanDeckDatabase
@@ -63,7 +64,7 @@ class PinnedStatsWorkerTest {
 
     private fun fixture(name: String): String = javaClass.getResource("/fixtures/$name")!!.readText()
 
-    private fun run(): ListenableWorker.Result {
+    private fun run(packAthlete: (String) -> Athlete? = { null }): ListenableWorker.Result {
         val engine =
             MockEngine { request ->
                 val props = request.url.parameters["props"].orEmpty()
@@ -72,7 +73,11 @@ class PinnedStatsWorkerTest {
                 respond(fixture("wikidata/${kind}_Q615.json"), status)
             }
         val deps =
-            PinnedStatsDeps(users, WikidataApi(WikimediaClient(engine, "1.0", Dispatchers.IO), json)) { sports }
+            PinnedStatsDeps(
+                users,
+                WikidataApi(WikimediaClient(engine, "1.0", Dispatchers.IO), json),
+                packAthlete,
+            ) { sports }
         val factory =
             object : WorkerFactory() {
                 override fun createWorker(
@@ -115,6 +120,14 @@ class PinnedStatsWorkerTest {
         assertNull(pin().badge)
         assertEquals(0, shadowOf(notifications).size())
         assertEquals(1, requests.count { it != "labels" })
+    }
+
+    @Test
+    fun theSnapshotTakesCareerStatsFromThePack() {
+        pinMessi()
+        val stats = listOf(CareerStats("Test", mapOf("runs" to "9230")))
+        run { id -> Athlete(id = id, name = "Pack", sport = "cricket", reviewed = true, careerStats = stats) }
+        assertEquals(stats, pin().snapshot!!.careerStats)
     }
 
     @Test
