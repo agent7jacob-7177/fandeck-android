@@ -154,13 +154,15 @@ internal fun notesLine(notes: List<ChangeNote>): String? {
 private fun noteText(note: ChangeNote): String =
     when (note) {
         is ChangeNote.Number -> {
-            val name = inSentence(note.label)
-            val label = note.where?.let { stringResource(Res.string.marks_note_where, name, it) } ?: name
-            if (note.rise == null) {
-                stringResource(Res.string.marks_note_number, note.value, label)
-            } else {
-                stringResource(Res.string.marks_note_number_up, note.value, label, note.rise)
-            }
+            val label = inSentence(note.label)
+            val number =
+                if (note.rise == null) {
+                    stringResource(Res.string.marks_note_number, note.value, label)
+                } else {
+                    stringResource(Res.string.marks_note_number_up, note.value, label, note.rise)
+                }
+            // Last, so large text shortens the place and not the number.
+            note.where?.let { stringResource(Res.string.marks_note_where, number, it) } ?: number
         }
 
         is ChangeNote.Team -> {
