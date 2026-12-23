@@ -18,6 +18,7 @@ import com.code7.fandeck.ui.table.PinAlertsChannel
 import java.util.Locale
 
 /** Builds and posts the "Pinned cards" notification, one per athlete (screen 9). */
+@Suppress("TooManyFunctions") // one small function per kind of change
 class PinnedNotifier(
     private val context: Context,
     private val sports: List<SportConfig>,
@@ -58,13 +59,18 @@ class PinnedNotifier(
                 .setContentTitle(context.getString(title, pin.name))
                 .setContentText(body)
                 .setStyle(NotificationCompat.BigTextStyle().bigText(body))
-                .setContentIntent(openCard(pin.athleteId))
+                .setContentIntent(openCard(pin))
                 .setAutoCancel(true)
-                .addAction(0, context.getString(R.string.pins_action_open), openCard(pin.athleteId))
+                .addAction(0, context.getString(R.string.pins_action_open), openCard(pin))
                 .addAction(0, context.getString(R.string.pins_action_unpin), unpin(pin.athleteId))
                 .build()
         manager.notify(pin.athleteId, NOTIFICATION_ID, notification)
     }
+
+    override fun announces(
+        pin: Pin,
+        change: StatsChange,
+    ): Boolean = line(pin.sport, change) != null
 
     override fun badge(changes: List<StatsChange>): String {
         val rise = changes.mapNotNull(::statRise).lastOrNull()
@@ -171,13 +177,14 @@ class PinnedNotifier(
     }
 
     // Distinct actions keep one athlete's PendingIntent from replacing another's.
-    private fun openCard(athleteId: String): PendingIntent =
+    private fun openCard(pin: Pin): PendingIntent =
         PendingIntent.getActivity(
             context,
             0,
             Intent(context, MainActivity::class.java)
-                .setAction("$ACTION_OPEN_CARD.$athleteId")
-                .putExtra(EXTRA_ATHLETE_ID, athleteId)
+                .setAction("$ACTION_OPEN_CARD.${pin.athleteId}")
+                .putExtra(EXTRA_ATHLETE_ID, pin.athleteId)
+                .putExtra(EXTRA_SPORT, pin.sport)
                 .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TOP),
             FLAGS,
         )
@@ -196,6 +203,7 @@ class PinnedNotifier(
         const val CHANNEL_ID = PinAlertsChannel.ID
         const val NOTIFICATION_ID = 1
         const val EXTRA_ATHLETE_ID = "com.code7.fandeck.extra.ATHLETE_ID"
+        const val EXTRA_SPORT = "com.code7.fandeck.extra.SPORT"
         private const val ACTION_OPEN_CARD = "com.code7.fandeck.action.OPEN_CARD"
         private const val ACTION_UNPIN = "com.code7.fandeck.action.UNPIN"
         private const val FLAGS = PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE

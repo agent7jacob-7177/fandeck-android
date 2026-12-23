@@ -535,7 +535,12 @@ class TableViewModel(
             table.value = Table.Empty
             return
         }
-        val pins = user.pins.first().mapTo(mutableSetOf()) { it.key }
+        // A pin of a switched-off sport is kept but not dealt; it comes back with the sport.
+        val pins =
+            user.pins
+                .first()
+                .filter { it.sport in followed }
+                .mapTo(mutableSetOf()) { it.key }
         val poolIds = pool.mapTo(mutableSetOf()) { it.key }
         val size = cardCount
         val livePins = pins.filter { it !in poolIds }.mapNotNull { live(it) }.take(size)
