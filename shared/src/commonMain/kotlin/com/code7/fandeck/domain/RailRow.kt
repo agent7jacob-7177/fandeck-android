@@ -37,8 +37,8 @@ data class RailRow(
     /** The text of every event that year, whatever its kind, in date order (task 427). */
     val events: List<String> = emptyList(),
     /**
-     * The name of every award that year, one per line, for a sport that lists its honours
-     * (tennis: titles by year). Empty for soccer, which shows an award count.
+     * The name of every award that year, one per line, for an athlete without teams
+     * (tennis: titles by year). Empty for the others, which show an award count.
      */
     val awards: List<String> = emptyList(),
 )
@@ -78,7 +78,7 @@ data class RowLabelResult(
  * 6. An EVENT row with an empty label when the year has only events (the UI shows [RailRow.events])
  * 7. A DEATH row (the UI writes "Died")
  *
- * With [listAwards] (a sport without per-team numbers) each row also keeps the name of every
+ * With [listAwards] (an athlete without teams) each row also keeps the name of every
  * award of its year in [RailRow.awards], so the rail names them instead of counting them.
  */
 fun railRows(

@@ -327,7 +327,7 @@ internal fun PhotoPanel(
             if (loaded) Credit(photo, Modifier.align(Alignment.BottomStart))
         }
         sportStyle(athlete.sport)?.let { style ->
-            SportTag(style, Modifier.align(Alignment.TopStart))
+            SportTag(style, Modifier.align(Alignment.TopStart).padding(Front.TagOffset))
         }
     }
 }
@@ -342,7 +342,6 @@ internal fun SportTag(
     Row(
         modifier =
             modifier
-                .padding(Front.TagOffset)
                 .background(style.accent, Front.TagShape)
                 .border(Front.TagBorder, Front.TagBorderColor, Front.TagShape)
                 .padding(

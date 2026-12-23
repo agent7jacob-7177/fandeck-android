@@ -97,13 +97,9 @@ class CardOverlayViewModel(
                     return@launch
                 }
                 val config = sport(athlete.sport)
-                // A sport without per-team numbers names its honours on the rail; soccer counts them.
-                val rows =
-                    railRows(
-                        TimelineBuilder.build(athlete),
-                        listAwards =
-                            config != null && config.teamStatKeys.isEmpty(),
-                    )
+                // Without teams (tennis) the titles are the career, so the rail names them; others count them.
+                val listAwards = athlete.teams.isEmpty() && config?.teamStatKeys?.isEmpty() == true
+                val rows = railRows(TimelineBuilder.build(athlete), listAwards)
                 card.value = CardOverlayUiState.Open(athlete, config, rows, year = null, pinned = false)
                 // Started before anything suspends, so a close from here on always cancels it.
                 dwell =
