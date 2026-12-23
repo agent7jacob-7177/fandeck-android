@@ -6,6 +6,9 @@ import androidx.room.Room
 import androidx.room.testing.MigrationTestHelper
 import androidx.test.core.app.ApplicationProvider
 import androidx.test.platform.app.InstrumentationRegistry
+import com.code7.fandeck.data.user.FanDeckDatabase.Companion.MIGRATION_1_2
+import com.code7.fandeck.data.user.FanDeckDatabase.Companion.MIGRATION_2_3
+import com.code7.fandeck.data.user.FanDeckDatabase.Companion.MIGRATION_3_4
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.test.runTest
 import org.junit.Assert.assertEquals
@@ -56,13 +59,13 @@ class MigrationTest {
             }
 
             // Validates the migrated tables against 2.json.
-            helper.runMigrationsAndValidate(NAME, 2, true, FanDeckDatabase.MIGRATION_1_2).close()
+            helper.runMigrationsAndValidate(NAME, 2, true, MIGRATION_1_2).close()
 
             val context = ApplicationProvider.getApplicationContext<Context>()
             val db =
                 Room
                     .databaseBuilder(context, FanDeckDatabase::class.java, NAME)
-                    .addMigrations(FanDeckDatabase.MIGRATION_1_2, FanDeckDatabase.MIGRATION_2_3)
+                    .addMigrations(MIGRATION_1_2, MIGRATION_2_3, MIGRATION_3_4)
                     .allowMainThreadQueries()
                     .build()
             try {
@@ -91,13 +94,13 @@ class MigrationTest {
             }
 
             // Validates the migrated tables against 3.json.
-            helper.runMigrationsAndValidate(NAME, 3, true, FanDeckDatabase.MIGRATION_2_3).close()
+            helper.runMigrationsAndValidate(NAME, 3, true, MIGRATION_2_3).close()
 
             val context = ApplicationProvider.getApplicationContext<Context>()
             val db =
                 Room
                     .databaseBuilder(context, FanDeckDatabase::class.java, NAME)
-                    .addMigrations(FanDeckDatabase.MIGRATION_1_2, FanDeckDatabase.MIGRATION_2_3)
+                    .addMigrations(MIGRATION_1_2, MIGRATION_2_3, MIGRATION_3_4)
                     .allowMainThreadQueries()
                     .build()
             try {
@@ -108,6 +111,59 @@ class MigrationTest {
                     listOf(pinned.copy(spotX = 0.25f, spotY = 0.75f)),
                     db.userDao().favorites().first(),
                 )
+            } finally {
+                db.close()
+            }
+        }
+
+    @Test
+    fun migrationFrom3To4KeepsEveryPinAndStartsWithoutRecordedChanges() =
+        runTest {
+            helper.createDatabase(NAME, 3).use { db ->
+                db.execSQL(
+                    "INSERT INTO favorites (athlete_id, name, sport, added_at, notify, snapshot, slot, badge, " +
+                        "spot_x, spot_y) VALUES " +
+                        "('Q615', 'Lionel Messi', 'soccer', 42, 1, '{}', 5, '+1 goal', 0.25, 0.75)",
+                )
+                db.execSQL(
+                    "INSERT INTO favorites (athlete_id, name, sport, added_at, notify) " +
+                        "VALUES ('Q213854', 'Virat Kohli', 'cricket', 43, 0)",
+                )
+            }
+
+            // Validates the migrated tables against 4.json.
+            helper.runMigrationsAndValidate(NAME, 4, true, MIGRATION_3_4).close()
+
+            val context = ApplicationProvider.getApplicationContext<Context>()
+            val db =
+                Room
+                    .databaseBuilder(context, FanDeckDatabase::class.java, NAME)
+                    .addMigrations(MIGRATION_1_2, MIGRATION_2_3, MIGRATION_3_4)
+                    .allowMainThreadQueries()
+                    .build()
+            try {
+                val pins = db.userDao().favorites().first()
+                assertEquals(
+                    listOf(
+                        Favorite("Q213854", "Virat Kohli", "cricket", 43),
+                        Favorite(
+                            "Q615",
+                            "Lionel Messi",
+                            "soccer",
+                            42,
+                            notify = true,
+                            snapshot = "{}",
+                            slot = 5,
+                            badge = "+1 goal",
+                            spotX = 0.25f,
+                            spotY = 0.75f,
+                        ),
+                    ).sortedByDescending { it.addedAt },
+                    pins,
+                )
+                assertEquals(listOf<String?>(null, null), pins.map { it.recordedChanges })
+                db.userDao().setRecordedChanges("Q615", "[]")
+                assertEquals("[]", db.userDao().recordedChanges("Q615"))
             } finally {
                 db.close()
             }

@@ -7,6 +7,7 @@ import com.code7.fandeck.FanDeckApp
 import com.code7.fandeck.data.content.packAthlete
 import com.code7.fandeck.data.model.Athlete
 import com.code7.fandeck.data.model.SportConfig
+import com.code7.fandeck.data.settings.Sports
 import com.code7.fandeck.data.user.UserRepository
 import com.code7.fandeck.data.wikidata.WikidataApi
 import kotlinx.coroutines.flow.first
@@ -16,6 +17,7 @@ class PinnedStatsDeps(
     val users: UserRepository,
     val wikidata: WikidataApi,
     val packAthlete: (String) -> Athlete? = { null },
+    val followed: suspend () -> Set<String> = { Sports.ALL.toSet() },
     val sports: suspend () -> List<SportConfig>,
 ) {
     companion object {
@@ -25,6 +27,7 @@ class PinnedStatsDeps(
                 container.userRepository,
                 container.wikidataApi,
                 container.contentRepository::packAthlete,
+                { container.settingsRepository.followedSports.first() },
             ) {
                 container.ready.first { it }
                 container.contentRepository.index.value
@@ -53,6 +56,7 @@ class PinnedStatsWorker(
                 deps.sports,
                 { sports -> PinnedNotifier(applicationContext, sports) },
                 deps.packAthlete,
+                deps.followed,
             )
         return if (check.run()) Result.success() else Result.retry()
     }

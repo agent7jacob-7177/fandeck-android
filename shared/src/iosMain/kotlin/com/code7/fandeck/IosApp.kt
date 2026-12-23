@@ -18,6 +18,7 @@ import com.code7.fandeck.data.user.FanDeckDatabase
 import com.code7.fandeck.data.user.createFanDeckDatabase
 import com.code7.fandeck.domain.table.WindowDp
 import com.code7.fandeck.ui.App
+import com.code7.fandeck.ui.navigation.CardLink
 import com.code7.fandeck.ui.navigation.StartScreen
 import com.code7.fandeck.uikit.MainViewController
 import com.code7.fandeck.work.IosBackgroundRefresh
@@ -50,13 +51,13 @@ fun MainViewController(): MainViewController {
     IosApp.start()
     val start = StartScreen.parse(NSProcessInfo.processInfo.arguments.filterIsInstance<String>())
     // A card goes the way a tapped alert's card goes.
-    if (start is StartScreen.Card) IosApp.pendingCardId.value = start.id
+    if (start is StartScreen.Card) IosApp.pendingLink.value = CardLink(start.id)
     val startSearch = (start as? StartScreen.Search)?.term
     return ComposeUIViewController {
-        val linkedCardId by IosApp.pendingCardId.collectAsStateWithLifecycle()
+        val link by IosApp.pendingLink.collectAsStateWithLifecycle()
         App(
-            linkedCardId = linkedCardId,
-            onLinkHandled = { IosApp.pendingCardId.value = null },
+            link = link,
+            onLinkHandled = { IosApp.pendingLink.value = null },
             startSearch = startSearch,
         )
     }
@@ -64,8 +65,8 @@ fun MainViewController(): MainViewController {
 
 /** App-wide iOS state: the [AppContainer], the card a tapped alert asks for, background tasks. */
 object IosApp {
-    /** The card a tapped pinned-card alert asks for, until the table has lifted it. */
-    val pendingCardId = MutableStateFlow<String?>(null)
+    /** The card (and its sport) a tapped pinned-card alert asks for, until the table has lifted it. */
+    val pendingLink = MutableStateFlow<CardLink?>(null)
 
     private var started = false
 

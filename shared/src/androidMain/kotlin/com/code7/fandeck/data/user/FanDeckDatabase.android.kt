@@ -18,7 +18,7 @@ fun FanDeckDatabase.Companion.create(context: Context): FanDeckDatabase =
         ?: synchronized(lock) {
             instance ?: Room
                 .databaseBuilder(context.applicationContext, FanDeckDatabase::class.java, FanDeckDatabase.NAME)
-                .addMigrations(MIGRATION_1_2, MIGRATION_2_3)
+                .addMigrations(MIGRATION_1_2, MIGRATION_2_3, MIGRATION_3_4)
                 .build()
                 .also { instance = it }
         }

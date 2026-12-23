@@ -1,6 +1,7 @@
 package com.code7.fandeck
 
 import android.content.Intent
+import com.code7.fandeck.ui.navigation.CardLink
 import com.code7.fandeck.work.PinnedNotifier
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertNull
@@ -12,11 +13,30 @@ import org.robolectric.annotation.Config
 @RunWith(RobolectricTestRunner::class)
 @Config(sdk = [35])
 class MainActivityTest {
-    private fun intent(id: String) = Intent().putExtra(PinnedNotifier.EXTRA_ATHLETE_ID, id)
+    private fun intent(
+        id: String,
+        sport: String? = null,
+    ) = Intent().putExtra(PinnedNotifier.EXTRA_ATHLETE_ID, id).apply {
+        if (sport != null) putExtra(PinnedNotifier.EXTRA_SPORT, sport)
+    }
 
     @Test
-    fun theNotificationExtraNamesTheCard() {
-        assertEquals("Q615", linkedCard(intent("Q615")))
+    fun theNotificationExtrasNameTheCardAndItsSport() {
+        assertEquals(CardLink("Q615", "soccer"), linkedCard(intent("Q615", "soccer")))
+        assertEquals(CardLink("Q213854", "cricket"), linkedCard(intent("Q213854", "cricket")))
+    }
+
+    @Test
+    fun anAlertWithoutASportStillOpens() {
+        assertEquals(CardLink("Q615", null), linkedCard(intent("Q615")))
+    }
+
+    @Test
+    fun aForgedSportIsIgnoredButTheCardStillOpens() {
+        assertEquals(CardLink("Q615", null), linkedCard(intent("Q615", "../../etc")))
+        assertEquals(CardLink("Q615", null), linkedCard(intent("Q615", "Soccer")))
+        assertEquals(CardLink("Q615", null), linkedCard(intent("Q615", "")))
+        assertNull(linkedCard(intent("Q615|Q1", "soccer")))
     }
 
     @Test

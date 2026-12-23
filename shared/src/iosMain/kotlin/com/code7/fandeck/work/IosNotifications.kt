@@ -5,6 +5,7 @@ import com.code7.fandeck.IosApp
 import com.code7.fandeck.resources.Res
 import com.code7.fandeck.resources.pins_action_open
 import com.code7.fandeck.resources.pins_action_unpin
+import com.code7.fandeck.ui.navigation.CardLink
 import kotlinx.coroutines.MainScope
 import kotlinx.coroutines.launch
 import org.jetbrains.compose.resources.getString
@@ -32,11 +33,9 @@ import platform.darwin.NSObject
 internal object IosNotifications {
     const val CATEGORY_PIN = "pinned_cards"
     const val KEY_ATHLETE_ID = "athlete_id"
+    const val KEY_SPORT = "sport"
     private const val ACTION_OPEN = "open_card"
     private const val ACTION_UNPIN = "unpin"
-
-    /** Only Wikidata item ids are opened, as on Android. */
-    private val EntityId = Regex("Q[0-9]+")
 
     private val delegate = Delegate()
 
@@ -70,7 +69,7 @@ internal object IosNotifications {
 
     private fun respond(
         action: String,
-        athleteId: String,
+        link: CardLink,
         done: () -> Unit,
     ) {
         when (action) {
@@ -78,7 +77,7 @@ internal object IosNotifications {
                 IosApp.start()
                 MainScope().launch {
                     try {
-                        AppGraph.container.userRepository.unpin(athleteId)
+                        AppGraph.container.userRepository.unpin(link.athleteId)
                     } finally {
                         done()
                     }
@@ -87,7 +86,7 @@ internal object IosNotifications {
             }
 
             ACTION_OPEN, UNNotificationDefaultActionIdentifier -> {
-                IosApp.pendingCardId.value = athleteId
+                IosApp.pendingLink.value = link
             }
         }
         done()
@@ -102,11 +101,12 @@ internal object IosNotifications {
             withCompletionHandler: () -> Unit,
         ) {
             val info = didReceiveNotificationResponse.notification.request.content.userInfo
-            val id = (info[KEY_ATHLETE_ID] as? String)?.takeIf(EntityId::matches)
-            if (id == null) {
+            // Only Wikidata item ids are opened and only known sports are kept, as on Android.
+            val link = CardLink.parse(info[KEY_ATHLETE_ID] as? String, info[KEY_SPORT] as? String)
+            if (link == null) {
                 withCompletionHandler()
             } else {
-                respond(didReceiveNotificationResponse.actionIdentifier, id, withCompletionHandler)
+                respond(didReceiveNotificationResponse.actionIdentifier, link, withCompletionHandler)
             }
         }
 

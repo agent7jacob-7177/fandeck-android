@@ -56,7 +56,12 @@ internal class IosPinNotifier private constructor(
                 setSound(UNNotificationSound.defaultSound)
                 setCategoryIdentifier(IosNotifications.CATEGORY_PIN)
                 setThreadIdentifier(IosNotifications.CATEGORY_PIN)
-                setUserInfo(mapOf<Any?, Any>(IosNotifications.KEY_ATHLETE_ID to pin.athleteId))
+                setUserInfo(
+                    mapOf<Any?, Any>(
+                        IosNotifications.KEY_ATHLETE_ID to pin.athleteId,
+                        IosNotifications.KEY_SPORT to pin.sport,
+                    ),
+                )
             }
         val request = UNNotificationRequest.requestWithIdentifier(pin.athleteId, content, trigger = null)
         // Without permission iOS drops the request; the badge on the card is still set.
@@ -65,6 +70,11 @@ internal class IosPinNotifier private constructor(
             withCompletionHandler = null,
         )
     }
+
+    override fun announces(
+        pin: Pin,
+        change: StatsChange,
+    ): Boolean = line(pin.sport, change) != null
 
     override fun badge(changes: List<StatsChange>): String {
         val rise = changes.mapNotNull(::statRise).lastOrNull()
