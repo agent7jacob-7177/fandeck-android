@@ -349,3 +349,128 @@ def test_unknown_sport_id_raises():
     assert "unknown_sport" in str(exc_info.value)
     assert "soccer" in str(exc_info.value)
     assert "cricket" in str(exc_info.value)
+
+
+# ---------------------------------------------------------------------------
+# en|mul label fallback and cache key isolation (no network)
+# ---------------------------------------------------------------------------
+
+
+def _claim_item(qid: str) -> dict:
+    return {"rank": "normal", "mainsnak": {"snaktype": "value", "datavalue": {"value": {"id": qid}}}}
+
+
+def test_fetch_entities_and_labels_request_en_mul_and_ignore_old_cache(tmp_path, monkeypatch):
+    monkeypatch.setattr(fh, "CACHE_DIR", tmp_path)
+    # Seed stale en-only cache entries that must not be reused.
+    (tmp_path / "wikidata").mkdir()
+    (tmp_path / "wikidata" / "entity_Q5812").write_text(
+        json.dumps({"id": "Q5812", "labels": {}}), encoding="utf-8"
+    )
+    (tmp_path / "labels").mkdir()
+    (tmp_path / "labels" / "Q10").write_text("", encoding="utf-8")
+    (tmp_path / "labels" / "Q11").write_text("Old Cached En", encoding="utf-8")
+
+    calls = []
+
+    def fake_get(url, params=None):
+        calls.append(dict(params or {}))
+        ids = params["ids"].split("|")
+        replies = {
+            "Q5812": {"id": "Q5812", "labels": {"mul": {"value": "Michael Jordan"}}},
+            "Q10": {"id": "Q10", "labels": {"mul": {"value": "Mul Only Team"}}},
+            "Q11": {"id": "Q11", "labels": {"en": {"value": "En Wins"}, "mul": {"value": "Mul Loses"}}},
+            "Q12": {"id": "Q12", "labels": {"en": {"value": "En Only"}}},
+            "Q13": {"id": "Q13", "labels": {"fr": {"value": "Fr Only"}}},
+        }
+        return json.dumps({"entities": {q: replies[q] for q in ids if q in replies}})
+
+    monkeypatch.setattr(fh, "_get", fake_get)
+
+    entities = fh.fetch_entities(["Q5812"])
+    assert calls[0]["languages"] == "en|mul"
+    assert entities["Q5812"]["labels"]["mul"]["value"] == "Michael Jordan"
+
+    labels = fh.fetch_labels(["Q10", "Q11", "Q12", "Q13"])
+    assert calls[1]["languages"] == "en|mul"
+    assert labels == {"Q10": "Mul Only Team", "Q11": "En Wins", "Q12": "En Only"}
+
+    # Second call uses the new cache, not the network.
+    assert fh.fetch_entities(["Q5812"])["Q5812"]["labels"]["mul"]["value"] == "Michael Jordan"
+    assert fh.fetch_labels(["Q10", "Q11", "Q12", "Q13"]) == labels
+    assert len(calls) == 2
+
+
+@pytest.mark.parametrize(
+    ("labels_obj", "expected_name"),
+    [
+        ({"en": {"value": "En Name"}}, "En Name"),
+        ({"mul": {"value": "Mul Name"}}, "Mul Name"),
+        ({"en": {"value": "En Name"}, "mul": {"value": "Mul Name"}}, "En Name"),
+    ],
+)
+def test_map_athlete_name_en_mul_variants(labels_obj, expected_name):
+    entity = {"id": "Q5812", "labels": labels_obj, "claims": {}}
+    athlete = fh.map_athlete(entity, {}, SPORTS, sport="basketball")
+    assert athlete["name"] == expected_name
+    assert "no_name" not in fh._review_flags(athlete, None)
+
+
+def test_map_athlete_neither_en_nor_mul_is_flagged_not_named_by_qid(tmp_path, monkeypatch):
+    monkeypatch.setattr(fh, "CACHE_DIR", tmp_path / "cache")
+    monkeypatch.setattr(fh, "ATHLETES_DIR", tmp_path / "athletes")
+    entity = {"id": "Q5812", "labels": {"fr": {"value": "Nom"}}, "claims": {}}
+
+    def fake_get(url, params=None):
+        return json.dumps({"entities": {"Q5812": entity}})
+
+    monkeypatch.setattr(fh, "_get", fake_get)
+
+    athlete = fh.fetch_athlete("Q5812", SPORTS, sport="basketball")
+    assert "name" not in athlete
+    assert athlete.get("name") != "Q5812"
+    assert "no_name" in fh._review_flags(athlete, None)
+
+    saved = json.loads((tmp_path / "athletes" / "basketball" / "Q5812.json").read_text(encoding="utf-8"))
+    assert "name" not in saved
+    assert "no_name" in saved["review"]["flags"]
+
+
+def test_fetch_athlete_applies_en_mul_to_name_team_award_country_and_position(tmp_path, monkeypatch):
+    monkeypatch.setattr(fh, "CACHE_DIR", tmp_path / "cache")
+    monkeypatch.setattr(fh, "ATHLETES_DIR", tmp_path / "athletes")
+
+    entities_by_qid = {
+        "Q5812": {
+            "id": "Q5812",
+            "labels": {"mul": {"value": "Michael Jordan"}},
+            "claims": {
+                "P54": [_claim_item("Q100"), _claim_item("Q101")],
+                "P166": [_claim_item("Q200"), _claim_item("Q201")],
+                "P1532": [_claim_item("Q300")],
+                "P413": [_claim_item("Q400"), _claim_item("Q401")],
+            },
+        },
+        "Q100": {"id": "Q100", "labels": {"mul": {"value": "Chicago Bulls"}}},
+        "Q101": {"id": "Q101", "labels": {"fr": {"value": "Sans label"}}},
+        "Q200": {"id": "Q200", "labels": {"en": {"value": "NBA MVP"}, "mul": {"value": "MVP mul"}}},
+        "Q201": {"id": "Q201", "labels": {"mul": {"value": "Naismith Hall of Fame"}}},
+        "Q300": {"id": "Q300", "labels": {"en": {"value": "United States"}}},
+        "Q400": {"id": "Q400", "labels": {"mul": {"value": "shooting guard"}}},
+        "Q401": {"id": "Q401", "labels": {"en": {"value": "small forward"}, "mul": {"value": "forward mul"}}},
+    }
+
+    def fake_get(url, params=None):
+        ids = params["ids"].split("|")
+        assert params["languages"] == "en|mul"
+        return json.dumps({"entities": {q: entities_by_qid[q] for q in ids if q in entities_by_qid}})
+
+    monkeypatch.setattr(fh, "_get", fake_get)
+
+    athlete = fh.fetch_athlete("Q5812", SPORTS, sport="basketball")
+    assert athlete["name"] == "Michael Jordan"
+    assert [t["team_name"] for t in athlete["teams"]] == ["Chicago Bulls"]
+    assert [a["name"] for a in athlete["awards"]] == ["NBA MVP", "Naismith Hall of Fame"]
+    assert athlete["countries"] == ["United States"]
+    assert athlete["positions"] == ["shooting guard", "small forward"]
+    assert "no_name" not in fh._review_flags(athlete, None)
