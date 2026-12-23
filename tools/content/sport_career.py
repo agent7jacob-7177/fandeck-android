@@ -86,14 +86,14 @@ def resolve_qids(titles: list[str]) -> dict[str, str]:
         asked = wanted[start:start + 50]
         data = _post({"action": "query", "prop": "pageprops", "ppprop": "wikibase_item", "redirects": 1,
                       "titles": "|".join(asked), "format": "json", "formatversion": 2})
-        source: dict[str, str] = {}
-        for step in data["query"].get("normalized", []) + data["query"].get("redirects", []):
-            source[step["to"]] = source.get(step["from"], step["from"])
-        for page in data["query"]["pages"]:
-            qid = page.get("pageprops", {}).get("wikibase_item")
-            title = source.get(page["title"], page["title"])
-            if qid and title in asked:
-                out[title] = qid
+        step_to = {s["from"]: s["to"] for s in data["query"].get("normalized", []) + data["query"].get("redirects", [])}
+        qids = {p["title"]: p.get("pageprops", {}).get("wikibase_item") for p in data["query"]["pages"]}
+        for title in asked:  # two titles may lead to one page: each gets its QID
+            page = title
+            for _ in range(3):
+                page = step_to.get(page, page)
+            if qids.get(page):
+                out[title] = qids[page]
     return out
 
 
@@ -104,6 +104,8 @@ def resolve_qids(titles: list[str]) -> dict[str, str]:
 def wanted_params(sport: str, params: dict[str, str]) -> dict[str, str]:
     """The infobox parameters that carry teams, honours, country and position."""
     keep = {"position", "role", "country", "highlights", "awards", "teams", "past_teams", *SLAMS}
+    if sport == "cricket":
+        keep |= {"female", "country2", "international_span", "international_span2"}
     pattern = re.compile(r"(?:club|year|years|team)\d+")
     return {k: v for k, v in params.items() if v.strip() and (k in keep or pattern.fullmatch(k))}
 
@@ -265,9 +267,21 @@ def current_country(text: str) -> str:
     return next((line for line in reversed(lines) if line), "")
 
 
+def national_cricket_rows(params: dict[str, str]) -> list[tuple[str, str, str]]:
+    """Like `team_rows`, for the national sides: "country = India, international_span = 2013–present, female = true"."""
+    team = "women's cricket team" if params.get("female", "").strip().lower() in ("true", "yes") else "cricket team"
+    rows = []
+    for suffix in ("", "2"):
+        country, span = clean(params.get("country" + suffix, "")), clean(params.get("international_span" + suffix, ""))
+        if country and span:
+            rows.append((f"{country} {team}", country, span))
+    return rows
+
+
 def infobox_teams(sport: str, params: dict[str, str], qids: dict[str, str], problems: list[str]) -> list[dict]:
     spells = []
-    for link, shown, years in team_rows(sport, params):
+    national = national_cricket_rows(params) if sport == "cricket" else []
+    for link, shown, years in team_rows(sport, params) + national:
         qid = qids.get(link)
         if not qid:
             problems.append(f"team '{shown or link}': no Wikidata item for '{link}'")
@@ -277,7 +291,10 @@ def infobox_teams(sport: str, params: dict[str, str], qids: dict[str, str], prob
         if years and len(found) != len([p for p in re.split(r"[,;&]|\band\b", years) if p.strip()]):
             problems.append(f"team '{shown or link}': the years '{years}' are not read in full")
         for start, end in found or [(None, None)]:
-            spell = {"team_id": qid, "team_name": name, "kind": team_kind(name)}
+            kind = team_kind(name)
+            if sport == "cricket" and kind != "youth":  # a "club" row can be Barbados' domestic side
+                kind = "national" if (link, shown, years) in national else "club"
+            spell = {"team_id": qid, "team_name": name, "kind": kind}
             if start:
                 spell["start"] = start
             if end:
@@ -303,6 +320,10 @@ def read(sport: str, wikitext: str, expand: Callable[[str], str] = expand_templa
     else:
         out["awards"] = honours(sport, params.get("highlights") or params.get("awards") or "", problems)
         rows = team_rows(sport, params)
+        if sport == "cricket":
+            rows += national_cricket_rows(params)
+            if country := clean(params.get("country", "")):
+                out["countries"] = [country]
         qids = resolve([link for link, _, _ in rows]) if rows else {}
         out["teams"] = infobox_teams(sport, params, qids, problems)
     labels = [clean(p) for p in re.split(r"/|,|<br\s*/?>|\band\b", params.get("position") or params.get("role") or "")]
@@ -384,6 +405,13 @@ def enrich(athlete: dict, sport: str, page: dict, expand: Callable[[str], str] =
         flags.append(f"positions: {', '.join(found['positions'])} in the infobox, {', '.join(known)} on Wikidata")
     if not found:
         return [f"infobox: {p}" for p in problems]
+    if sport == "cricket" and any(t["kind"] == "national" for t in found.get("teams", [])):
+        # Wikidata often has a wrong national side (the men's team for a woman) or only the Test years.
+        mine = {t["team_id"] for t in found["teams"]}
+        wrong = [t for t in athlete.get("teams", [])
+                 if t["kind"] == "national" and "cricket" in t["team_name"] and t["team_id"] not in mine]
+        flags += [f"teams: {t['team_name']} {_span(t)} on Wikidata left out, the infobox names another national side" for t in wrong]
+        athlete["teams"] = [t for t in athlete.get("teams", []) if t not in wrong]
     if "teams" in found:
         athlete["teams"] = merge_teams(athlete.get("teams", []), found["teams"], flags) if found["teams"] else athlete.get("teams", [])
     elif sport == "tennis":
