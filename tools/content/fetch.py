@@ -219,6 +219,12 @@ def fetch_imageinfo(file_name: str) -> dict:
     return json.loads(body)
 
 
+def chosen_photo(qid: str) -> str | None:
+    """The Commons file chosen by hand for an athlete whose own photo is missing, refused or poor."""
+    path = BASE / "content" / "photos" / "chosen.json"
+    return json.loads(path.read_text(encoding="utf-8")).get(qid, {}).get("file") if path.exists() else None
+
+
 def fetch_summary(title: str) -> dict:
     """Fetch Wikipedia REST summary; cache raw response."""
     encoded = urllib.parse.quote(title.replace(" ", "_"), safe="")
@@ -575,8 +581,8 @@ def fetch_athlete(qid: str, sports: list[dict], out_dir: str | None = None, spor
     summary = fetch_summary(title) if title else None
     intro = intro_from_summary(summary) if summary else None
     photo = None
-    for st in statements(entity, "P18"):
-        fname = _value(st["mainsnak"])
+    chosen = chosen_photo(qid) if sport in FIVE_SPORTS else None
+    for fname in ([chosen] if chosen else []) + [_value(st["mainsnak"]) for st in statements(entity, "P18")]:
         if fname:
             info = fetch_imageinfo(fname)
             pages = info.get("query", {}).get("pages", {})
