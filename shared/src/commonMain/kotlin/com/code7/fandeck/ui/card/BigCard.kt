@@ -254,7 +254,7 @@ private fun CardFront(
     ) {
         Column(Modifier.fillMaxSize()) {
             // Gives up height only when long names and lines would push the rest off the card.
-            PhotoPanel(athlete, sport?.name, Modifier.weight(1f, fill = false))
+            PhotoPanel(athlete, Modifier.weight(1f, fill = false))
             Identity(athlete)
             CareerTotals(careerTotals(athlete, sport))
             CurrentClub(athlete)
@@ -266,11 +266,9 @@ private fun CardFront(
  * The photo over an initials monogram, with the sport tag and the attribution the licence asks for.
  * The large-text face shows it [height] tall (task 429).
  */
-@Suppress("UNUSED_PARAMETER")
 @Composable
 internal fun PhotoPanel(
     athlete: Athlete,
-    sportName: String?,
     modifier: Modifier = Modifier,
     height: Dp = Front.PhotoHeight,
 ) {
