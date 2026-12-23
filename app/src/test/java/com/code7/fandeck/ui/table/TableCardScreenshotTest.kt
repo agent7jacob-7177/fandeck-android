@@ -178,7 +178,7 @@ class TableCardScreenshotTest {
         }
 
     @Test
-    fun descriptionNamesTheSportExceptSoccer() {
+    fun descriptionNamesTheSport() {
         composeTestRule.setContent { TableCard(sportCard("cricket"), WIDTH, pinned = true) }
         composeTestRule.onNodeWithContentDescription("Alex Example, forward, Norway, Cricket, pinned").assertExists()
     }
@@ -190,14 +190,14 @@ class TableCardScreenshotTest {
         }
         composeTestRule
             .onNodeWithContentDescription(
-                "Sunil Chhetri, forward, India, pinned, wildcard, +2 goals",
+                "Sunil Chhetri, forward, India, Soccer, pinned, wildcard, +2 goals",
             ).assertExists()
     }
 
     @Test
     fun descriptionLeavesOutWhatIsMissing() {
         composeTestRule.setContent { TableCard(noPhoto.copy(positions = emptyList()), WIDTH) }
-        composeTestRule.onNodeWithContentDescription("Sunil Chhetri, India").assertExists()
+        composeTestRule.onNodeWithContentDescription("Sunil Chhetri, India, Soccer").assertExists()
     }
 
     @Test

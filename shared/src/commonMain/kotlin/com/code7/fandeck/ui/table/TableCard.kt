@@ -231,8 +231,6 @@ fun TableCard(
     }
 }
 
-private const val SOCCER = "soccer"
-
 /** The back of a card, seen while it is dealt (`.back`). It is decoration and has no semantics. */
 @Composable
 fun TableCardBack(
@@ -589,8 +587,8 @@ private fun metaLine(athlete: Athlete): String? {
 }
 
 /**
- * "Name, position, country[, sport (not soccer)][, pinned][, wildcard][, unreviewed][, badge]"; a missing position or
- * country is left out.
+ * "Name, position, country, sport[, pinned][, wildcard][, unreviewed][, badge]"; a missing position,
+ * country or unknown sport is left out.
  */
 @Composable
 private fun cardDescription(
@@ -605,8 +603,7 @@ private fun cardDescription(
             athlete.name,
             athlete.positions.firstOrNull(),
             athlete.countries.firstOrNull(),
-            // Soccer's description stays as it was; the other sports say theirs.
-            if (sport != null && athlete.sport != SOCCER) stringResource(sport.name) else null,
+            sport?.let { stringResource(it.name) },
             if (pinned) stringResource(Res.string.table_card_description_pinned) else null,
             if (wildcard) stringResource(Res.string.table_card_description_wildcard) else null,
             if (!athlete.reviewed) stringResource(Res.string.deck_card_unreviewed_description) else null,

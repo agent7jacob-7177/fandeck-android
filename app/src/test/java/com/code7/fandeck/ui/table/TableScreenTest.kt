@@ -86,8 +86,8 @@ class TableScreenTest {
                 .fetchSemanticsNodes()
                 .sortedBy { it.config[SemanticsProperties.CollectionItemInfo].rowIndex }
         val names = items.map { it.config[SemanticsProperties.ContentDescription].single() }
-        assertEquals("Erling Haaland, forward, Norway", names.first())
-        assertEquals("Sam Kerr, forward, Australia, pinned", names[4])
+        assertEquals("Erling Haaland, forward, Norway, Soccer", names.first())
+        assertEquals("Sam Kerr, forward, Australia, Soccer, pinned", names[4])
         assertEquals(cards.size, names.size)
         assertEquals(
             items.indices.map { it.toFloat() },
@@ -204,7 +204,7 @@ class TableScreenTest {
     fun `a card dragged across the table stays where it is left, on top, and is not picked up (task 421)`() {
         show(dealt())
         val rapinoe = composeTestRule.onNodeWithContentDescription("Megan Rapinoe, wing half, United States")
-        val kane = composeTestRule.onNodeWithContentDescription("Harry Kane, forward, England")
+        val kane = composeTestRule.onNodeWithContentDescription("Harry Kane, forward, England, Soccer")
         val target = kane.getUnclippedBoundsInRoot()
         val start = rapinoe.getUnclippedBoundsInRoot()
         rapinoe.performTouchInput {
@@ -266,7 +266,7 @@ class TableScreenTest {
     fun `cards keep their deal order for TalkBack after a drag (task 421)`() {
         show(dealt())
         composeTestRule
-            .onNodeWithContentDescription("Erling Haaland, forward, Norway")
+            .onNodeWithContentDescription("Erling Haaland, forward, Norway, Soccer")
             .performTouchInput { swipe(center, center + Offset(150f, 300f), 300L) }
         composeTestRule.waitForIdle()
         val first =
@@ -274,7 +274,7 @@ class TableScreenTest {
                 .onAllNodes(SemanticsMatcher.keyIsDefined(SemanticsProperties.CollectionItemInfo))
                 .fetchSemanticsNodes()
                 .minBy { it.config[SemanticsProperties.TraversalIndex] }
-        assertEquals("Erling Haaland, forward, Norway", first.config[SemanticsProperties.ContentDescription].single())
+        assertEquals("Erling Haaland, forward, Norway, Soccer", first.config[SemanticsProperties.ContentDescription].single())
     }
 
     @Test
