@@ -22,6 +22,7 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.statusBarsPadding
 import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.selection.toggleable
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
@@ -29,9 +30,15 @@ import androidx.compose.material3.Button
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
+import androidx.compose.material3.Switch
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
@@ -52,6 +59,9 @@ import androidx.compose.ui.unit.dp
 import com.code7.fandeck.data.settings.Sports
 import com.code7.fandeck.resources.Res
 import com.code7.fandeck.resources.about_back
+import com.code7.fandeck.resources.settings_feedback_heading
+import com.code7.fandeck.resources.settings_sounds
+import com.code7.fandeck.resources.settings_vibration
 import com.code7.fandeck.resources.sports_notice_body
 import com.code7.fandeck.resources.sports_notice_choose
 import com.code7.fandeck.resources.sports_notice_got_it
@@ -65,6 +75,8 @@ import com.code7.fandeck.resources.sports_settings_heading
 import com.code7.fandeck.resources.sports_settings_title
 import com.code7.fandeck.resources.sports_state_off
 import com.code7.fandeck.resources.sports_state_on
+import com.code7.fandeck.ui.feedback.FeedbackEvent
+import com.code7.fandeck.ui.feedback.LocalCardFeedback
 import com.code7.fandeck.ui.layout.tabletWidth
 import com.code7.fandeck.ui.theme.sportStyle
 import org.jetbrains.compose.resources.stringResource
@@ -187,7 +199,12 @@ fun SportsSettingsScreen(
     onToggle: (String) -> Unit,
     onBack: () -> Unit,
     modifier: Modifier = Modifier,
+    soundsOn: Boolean = true,
+    onSoundsChange: (Boolean) -> Unit = {},
+    vibrationOn: Boolean = true,
+    onVibrationChange: (Boolean) -> Unit = {},
 ) {
+    PlaySelectWhenSoundsComeOn(soundsOn)
     Column(modifier.fillMaxSize().background(MaterialTheme.colorScheme.background).statusBarsPadding()) {
         Row(Modifier.fillMaxWidth().tabletWidth(), verticalAlignment = Alignment.CenterVertically) {
             val back = stringResource(Res.string.about_back)
@@ -231,7 +248,68 @@ fun SportsSettingsScreen(
                 color = MaterialTheme.colorScheme.onBackground,
             )
             SportTiles(selected, onToggle)
+            FeedbackSwitches(soundsOn, onSoundsChange, vibrationOn, onVibrationChange)
         }
+    }
+}
+
+/** The "Feel" heading with the Sounds and Vibration switches. */
+@Composable
+private fun FeedbackSwitches(
+    soundsOn: Boolean,
+    onSoundsChange: (Boolean) -> Unit,
+    vibrationOn: Boolean,
+    onVibrationChange: (Boolean) -> Unit,
+) {
+    Text(
+        text = stringResource(Res.string.settings_feedback_heading),
+        modifier = Modifier.padding(top = 16.dp).semantics { heading() },
+        style = MaterialTheme.typography.titleMedium,
+        fontWeight = FontWeight.Bold,
+        color = MaterialTheme.colorScheme.primary,
+    )
+    SwitchRow(stringResource(Res.string.settings_sounds), soundsOn, onSoundsChange, "settings-sounds")
+    SwitchRow(stringResource(Res.string.settings_vibration), vibrationOn, onVibrationChange, "settings-vibration")
+}
+
+/**
+ * Switching Sounds on plays one, so the user hears it. It runs after the stored value has come back,
+ * so the player's switch is already on.
+ */
+@Composable
+private fun PlaySelectWhenSoundsComeOn(soundsOn: Boolean) {
+    val feedback = LocalCardFeedback.current
+    var heard by remember { mutableStateOf(soundsOn) }
+    LaunchedEffect(soundsOn) {
+        if (soundsOn && !heard) feedback.play(FeedbackEvent.SELECT)
+        heard = soundsOn
+    }
+}
+
+/** A labelled switch; the whole row, 48 dp or more high, toggles it. */
+@Composable
+private fun SwitchRow(
+    label: String,
+    checked: Boolean,
+    onChange: (Boolean) -> Unit,
+    tag: String,
+) {
+    Row(
+        Modifier
+            .fillMaxWidth()
+            .heightIn(min = 56.dp)
+            .testTag(tag)
+            .toggleable(value = checked, role = Role.Switch, onValueChange = onChange),
+        verticalAlignment = Alignment.CenterVertically,
+        horizontalArrangement = Arrangement.SpaceBetween,
+    ) {
+        Text(
+            text = label,
+            modifier = Modifier.weight(1f).padding(end = 16.dp),
+            style = MaterialTheme.typography.bodyLarge,
+            color = MaterialTheme.colorScheme.onBackground,
+        )
+        Switch(checked = checked, onCheckedChange = null)
     }
 }
 

@@ -2,6 +2,7 @@ package com.code7.fandeck.ui
 
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.remember
+import com.code7.fandeck.ui.feedback.ProvideCardFeedback
 import com.code7.fandeck.ui.navigation.FanDeckNavHost
 import com.code7.fandeck.ui.navigation.NavFactories
 import com.code7.fandeck.ui.theme.FanDeckTheme
@@ -18,11 +19,13 @@ fun App(
     startSearch: String? = null,
 ) {
     FanDeckTheme {
-        FanDeckNavHost(
-            linkedCardId = linkedCardId,
-            onLinkHandled = onLinkHandled,
-            startSearch = startSearch,
-            factories = remember { NavFactories(sports = AppViewModelFactory.sports()) },
-        )
+        ProvideCardFeedback {
+            FanDeckNavHost(
+                linkedCardId = linkedCardId,
+                onLinkHandled = onLinkHandled,
+                startSearch = startSearch,
+                factories = remember { NavFactories(sports = AppViewModelFactory.sports()) },
+            )
+        }
     }
 }
