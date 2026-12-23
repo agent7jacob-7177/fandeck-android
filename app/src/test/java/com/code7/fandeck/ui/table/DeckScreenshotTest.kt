@@ -17,8 +17,10 @@ import coil3.asImage
 import coil3.compose.AsyncImagePreviewHandler
 import coil3.compose.LocalAsyncImagePreviewHandler
 import com.code7.fandeck.data.settings.DeckChoice
+import com.code7.fandeck.domain.table.DeckGroup
 import com.code7.fandeck.domain.table.DeckOptions
 import com.code7.fandeck.domain.table.DeckPack
+import com.code7.fandeck.domain.table.Decks
 import com.code7.fandeck.ui.theme.FanDeckTheme
 import com.github.takahirom.roborazzi.captureRoboImage
 import org.junit.Rule
@@ -69,6 +71,25 @@ class DeckScreenshotTest {
     fun sheetNarrowFont2Dark() = sheet("deck_sheet_320_font2_dark", darkTheme = true, DeckChoice(wc.packId))
 
     @Test
+    fun sheetGroupedDark() = groupedSheet("deck_sheet_grouped_dark", darkTheme = true)
+
+    @Test
+    fun sheetGroupedLight() = groupedSheet("deck_sheet_grouped_light", darkTheme = false)
+
+    @Test
+    @Config(qualifiers = "w320dp-h640dp-mdpi", fontScale = 2f)
+    fun sheetGroupedNarrowFont2Dark() = groupedSheet("deck_sheet_grouped_320_font2_dark", darkTheme = true)
+
+    @Test
+    fun sheetDownloadFailedDark() =
+        groupedSheet(
+            "deck_sheet_download_failed_dark",
+            darkTheme = true,
+            current = DeckChoice("cricket-ipl"),
+            downloadState = DeckDownloadState.Failed("cricket-ipl"),
+        )
+
+    @Test
     fun tableDeckDark() = table("deck_table_dark", darkTheme = true)
 
     @Test
@@ -103,6 +124,42 @@ class DeckScreenshotTest {
         current: DeckChoice,
     ) = golden(name, darkTheme) {
         DeckSheetHost(options = DeckOptions(current, listOf(wc)), onChoose = {}, onDismiss = {}) {
+            TableContent(
+                state = TableUiState.Dealt(number = 1, seed = 7L, cards = TableSamples.cards(), notice = null),
+                onSearch = {},
+                onDealAgain = {},
+                onCardClick = {},
+                onDismissNotice = {},
+                reduceMotion = true,
+            )
+        }
+    }
+
+    private fun groupedSheet(
+        name: String,
+        darkTheme: Boolean,
+        current: DeckChoice = DeckChoice("cricket-stars"),
+        downloadState: DeckDownloadState = DeckDownloadState.Idle,
+    ) = golden(name, darkTheme) {
+        val soccerStars = DeckPack(Decks.SOCCER_FEATURED_ID, "", emptyList())
+        val epl = DeckPack("soccer-epl", "Premier League", listOf("Arsenal", "Liverpool"))
+        val cricketStars = DeckPack("cricket-stars", "Cricket stars", emptyList())
+        val ipl = DeckPack("cricket-ipl", "IPL 2027", emptyList(), installed = false)
+        val nba = DeckPack("basketball-nba", "NBA 2026-27", emptyList(), installed = false)
+        val tennis = DeckPack("tennis-stars", "Tennis stars", emptyList())
+        val baseball = DeckPack("baseball-stars", "Baseball stars", emptyList())
+        val football = DeckPack("american_football-stars", "Football stars", emptyList())
+        val groups =
+            listOf(
+                DeckGroup("soccer", listOf(soccerStars, wc, epl)),
+                DeckGroup("cricket", listOf(cricketStars, ipl)),
+                DeckGroup("basketball", listOf(nba)),
+                DeckGroup("tennis", listOf(tennis)),
+                DeckGroup("baseball", listOf(baseball)),
+                DeckGroup("american_football", listOf(football)),
+            )
+        val options = DeckOptions(current, groups.flatMap { it.packs }, groups)
+        DeckSheetHost(options = options, onChoose = {}, onDismiss = {}, downloadState = downloadState) {
             TableContent(
                 state = TableUiState.Dealt(number = 1, seed = 7L, cards = TableSamples.cards(), notice = null),
                 onSearch = {},
