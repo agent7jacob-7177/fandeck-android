@@ -2,6 +2,7 @@ package com.code7.fandeck.work
 
 import com.code7.fandeck.data.model.Athlete
 import com.code7.fandeck.data.model.SportConfig
+import com.code7.fandeck.data.settings.Sports
 import com.code7.fandeck.data.user.Pin
 import com.code7.fandeck.data.user.PinSnapshot
 import com.code7.fandeck.data.user.UserRepository
@@ -19,6 +20,12 @@ interface PinNotifier {
         pin: Pin,
         changes: List<StatsChange>,
     )
+
+    /** Whether [post] names [change] for [pin]; only those are recorded with the pin. */
+    fun announces(
+        pin: Pin,
+        change: StatsChange,
+    ): Boolean = true
 
     /** The short text for the card: the last stat that went up ("+2 goals"), else what was added. */
     fun badge(changes: List<StatsChange>): String
@@ -174,6 +181,7 @@ object CareerStatFormat {
  * @param sports suspends until the content index is loaded.
  * @param notifier the platform's notifier for the sports' stat labels.
  * @param packAthlete returns the installed pack athlete (used for `career_stats`, which Wikidata lacks).
+ * @param followed the sports the user follows; pins of other sports are not checked.
  */
 class PinnedStatsCheck(
     private val users: UserRepository,
@@ -181,6 +189,7 @@ class PinnedStatsCheck(
     private val sports: suspend () -> List<SportConfig>,
     private val notifier: suspend (List<SportConfig>) -> PinNotifier,
     private val packAthlete: (String) -> Athlete?,
+    private val followed: suspend () -> Set<String> = { Sports.ALL.toSet() },
 ) {
     constructor(
         users: UserRepository,
@@ -204,11 +213,14 @@ class PinnedStatsCheck(
         current.forEach { (id, snapshot) -> pins[id]?.let { check(it, snapshot, notifier) } }
     }
 
-    private suspend fun watched(): Map<String, Pin> =
-        users.pins
+    // A pin of a sport that is switched off is not checked; it is again when the sport is on.
+    private suspend fun watched(): Map<String, Pin> {
+        val followed = followed()
+        return users.pins
             .first()
-            .filter { it.notify }
+            .filter { it.notify && it.sport in followed }
             .associateBy { it.athleteId }
+    }
 
     /** Current snapshots by athlete id, or null when the check has to be tried again. */
     private suspend fun fetch(ids: List<String>): Map<String, PinSnapshot>? {
@@ -252,6 +264,7 @@ class PinnedStatsCheck(
             val changes = StatsDiff.diff(old, next)
             if (changes.isNotEmpty()) {
                 notifier.post(pin, changes)
+                users.recordChanges(pin.athleteId, changes.filter { notifier.announces(pin, it) })
                 val badge = notifier.badge(changes)
                 if (badge.isNotEmpty()) users.setBadge(pin.athleteId, badge)
             }

@@ -1,0 +1,160 @@
+{
+  "id": "Q24159",
+  "sport": "tennis",
+  "reviewed": true,
+  "name": "Jessica Pegula",
+  "description": "US American tennis player",
+  "birth_date": "1994-02-24",
+  "birth_place": "Buffalo",
+  "countries": [
+    "United States"
+  ],
+  "positions": [],
+  "height_cm": 170,
+  "intro": {
+    "text": "Jessica Pegula is an American professional tennis player. She has been ranked as high as world No. 3 in women's singles by the Women's Tennis Association (WTA), achieved in October 2022, and as the world No. 1 in women's doubles, achieved in September 2023. Pegula has won eleven WTA Tour singles titles, including four WTA 1000 titles. She has won seven doubles titles, including three WTA 1000 titles.",
+    "source_url": "https://en.wikipedia.org/wiki/Jessica_Pegula",
+    "licence": "CC BY-SA 4.0"
+  },
+  "photo": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4b/Jessica_Pegula_%282025_DC_Open%29_05_%28cropped%29.jpg/960px-Jessica_Pegula_%282025_DC_Open%29_05_%28cropped%29.jpg",
+    "page_url": "https://commons.wikimedia.org/wiki/File:Jessica_Pegula_(2025_DC_Open)_05_(cropped).jpg",
+    "credit": "Hameltion",
+    "licence": "CC BY-SA 4.0",
+    "licence_url": "https://creativecommons.org/licenses/by-sa/4.0",
+    "focus": {
+      "x": 0.475,
+      "y": 0.297
+    }
+  },
+  "teams": [],
+  "awards": [],
+  "facts": [
+    {
+      "text": "Pegula achieved a career-high singles ranking of world No. 3 in October 2022.",
+      "source_url": "https://en.wikipedia.org/wiki/Jessica_Pegula"
+    },
+    {
+      "text": "Pegula reached the world No. 1 ranking in doubles in September 2023.",
+      "source_url": "https://en.wikipedia.org/wiki/Jessica_Pegula"
+    },
+    {
+      "text": "Pegula made her WTA Tour main draw debut in 2012.",
+      "source_url": "https://en.wikipedia.org/wiki/Jessica_Pegula"
+    },
+    {
+      "text": "Pegula won her first WTA Tour singles title at the 2019 Washington DC Open.",
+      "source_url": "https://en.wikipedia.org/wiki/Jessica_Pegula"
+    }
+  ],
+  "events": [
+    {
+      "date": "2015",
+      "kind": "debut",
+      "text": "Pegula made her major main draw debut at the US Open.",
+      "source_url": "https://en.wikipedia.org/wiki/Jessica_Pegula"
+    }
+  ],
+  "links": {
+    "wikipedia": "https://en.wikipedia.org/wiki/Jessica_Pegula",
+    "instagram": "jpegula"
+  },
+  "sources": [
+    "https://www.wikidata.org/wiki/Q24159",
+    "https://en.wikipedia.org/wiki/Jessica_Pegula",
+    "https://commons.wikimedia.org/wiki/File:Jessica_Pegula_(2025_DC_Open)_05_(cropped).jpg"
+  ],
+  "review": {
+    "status": "approved",
+    "flags": [],
+    "evidence": [
+      {
+        "type": "fact",
+        "text": "Jessica Pegula was born on February 24, 1994, in Buffalo, New York.",
+        "quote": "Jessica Pegula (born February 24, 1994) is an American professional tennis player.",
+        "rejected": true
+      },
+      {
+        "type": "fact",
+        "text": "Pegula achieved a career-high singles ranking of world No. 3 in October 2022.",
+        "quote": "She has been ranked as high as world No. 3 in women's singles by the Women's Tennis Association (WTA), achieved in October 2022"
+      },
+      {
+        "type": "fact",
+        "text": "Pegula reached the world No. 1 ranking in doubles in September 2023.",
+        "quote": "and as the world No. 1 in women's doubles, achieved in September 2023."
+      },
+      {
+        "type": "fact",
+        "text": "Pegula made her WTA Tour main draw debut in 2012.",
+        "quote": "Pegula made her WTA Tour main draw debut in 2012"
+      },
+      {
+        "type": "fact",
+        "text": "Pegula won her first WTA Tour singles title at the 2019 Washington DC Open.",
+        "quote": "She won her first Tour title at the 2019 Washington DC Open."
+      },
+      {
+        "type": "event",
+        "text": "Pegula made her WTA Tour main draw debut.",
+        "quote": "Pegula made her WTA Tour main draw debut in 2012",
+        "rejected": true,
+        "reason": "check: same quote as a kept fact"
+      },
+      {
+        "type": "event",
+        "text": "Pegula made her major main draw debut at the US Open.",
+        "quote": "and made her major main draw debut at the 2015 US Open."
+      },
+      {
+        "type": "event",
+        "text": "Pegula won her first WTA Tour singles title at the Washington Open.",
+        "quote": "She won her first Tour title at the 2019 Washington DC Open.",
+        "rejected": true,
+        "reason": "check: same quote as a kept fact"
+      },
+      {
+        "type": "event",
+        "text": "Pegula achieved her career-high singles ranking of world No. 3.",
+        "quote": "As a result, she achieved new career-high rankings of world No. 3, in singles and in doubles, on October 24, 2022.",
+        "rejected": true,
+        "reason": "spot check (task 2065): repeats another item"
+      },
+      {
+        "type": "event",
+        "text": "Pegula attained the world No. 1 ranking in doubles.",
+        "quote": "and as the world No. 1 in women's doubles, achieved in September 2023.",
+        "rejected": true,
+        "reason": "check: same quote as a kept fact"
+      }
+    ],
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check",
+    "approved_by": "local read + Sonnet second read, task 2065"
+  },
+  "career_stats": [
+    {
+      "scope": "Singles",
+      "stats": {
+        "australian_open_titles": "0",
+        "french_open_titles": "0",
+        "wimbledon_titles": "0",
+        "us_open_titles": "0",
+        "singles_titles": "11",
+        "win_loss": "539-287",
+        "best_ranking": "3"
+      },
+      "as_of": "2026-11-16",
+      "source_url": "https://en.wikipedia.org/wiki/Jessica_Pegula",
+      "revid": 1392376816
+    },
+    {
+      "scope": "Ranking",
+      "stats": {
+        "current_ranking": "5"
+      },
+      "as_of": "2026-11-16",
+      "source_url": "https://en.wikipedia.org/wiki/Jessica_Pegula",
+      "revid": 1392376816
+    }
+  ]
+}

@@ -10,7 +10,7 @@
 (`IosApp.startBackgroundWork` -> `scheduleIfNeeded`, `earliestBeginDate` = now + 24 h; iOS picks the real time).
 A pin with alerts on gets a notification only when its snapshot exists and differs from live Wikidata data; its first check only saves the snapshot.
 The baseline lives in `favorites.snapshot` (Room, `fandeck.db`). The permission is asked when the pin sheet's alert switch is turned on while the status is notDetermined (`PinAlerts.ios.kt`).
-Tap / "Open card" set `IosApp.pendingCardId` (card opens); "Unpin" unpins; only ids matching `Q[0-9]+` are used (`IosNotifications.kt`).
+Tap / "Open card" set `IosApp.pendingLink` (a `CardLink`: athlete id and sport; card opens); "Unpin" unpins; only ids matching `Q[0-9]+` and known sports are used (`IosNotifications.kt`).
 
 ## Results
 

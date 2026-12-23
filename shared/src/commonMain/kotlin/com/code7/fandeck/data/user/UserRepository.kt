@@ -5,11 +5,13 @@ import com.code7.fandeck.data.model.Athlete
 import com.code7.fandeck.data.model.Award
 import com.code7.fandeck.data.model.CareerStats
 import com.code7.fandeck.data.model.TeamSpell
+import com.code7.fandeck.work.StatsChange
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.map
 import kotlinx.serialization.SerialName
 import kotlinx.serialization.Serializable
 import kotlinx.serialization.SerializationException
+import kotlinx.serialization.builtins.ListSerializer
 import kotlinx.serialization.json.Json
 
 /** What the daily stats check compares against. */
@@ -51,15 +53,18 @@ data class Pin(
     val slot: Int?,
     val badge: String?,
     val spot: TableSpot? = null,
+    /** Announced changes the user has not looked at yet, oldest first. */
+    val recordedChanges: List<RecordedChange> = emptyList(),
 )
 
 // One entry point per pin column, plus taking a pin out whole and putting it back (Undo).
-@Suppress("TooManyFunctions")
+@Suppress("TooManyFunctions") // the rules for changes live in RecordedChange
 class UserRepository(
     private val dao: UserDao,
     private val now: () -> Long = { currentTimeMillis() },
 ) {
     private val json = Json { ignoreUnknownKeys = true }
+    private val changesSerializer = ListSerializer(RecordedChange.serializer())
 
     val favorites: Flow<List<Favorite>> = dao.favorites()
 
@@ -119,6 +124,38 @@ class UserRepository(
         snapshot: PinSnapshot,
     ) = dao.setSnapshot(id, json.encodeToString(PinSnapshot.serializer(), snapshot))
 
+    /** The changes recorded for [id] and not cleared yet; empty when [id] is not pinned. */
+    suspend fun recordedChanges(id: String): List<RecordedChange> = decodeChanges(dao.recordedChanges(id))
+
+    /**
+     * Adds [changes] (found now) to what is recorded for [id]; see [RecordedChange.merge].
+     * Does nothing when [id] is not pinned.
+     */
+    suspend fun recordChanges(
+        id: String,
+        changes: List<StatsChange>,
+    ) {
+        val added = RecordedChange.of(changes, now())
+        if (added.isEmpty()) return
+        dao.mergeRecordedChanges(id) { stored ->
+            encodeChanges(RecordedChange.merge(decodeChanges(stored), added))
+        }
+    }
+
+    /** Forgets the changes recorded for [id]. */
+    suspend fun clearRecordedChanges(id: String) = dao.setRecordedChanges(id, null)
+
+    private fun encodeChanges(changes: List<RecordedChange>): String? =
+        changes.takeIf { it.isNotEmpty() }?.let { json.encodeToString(changesSerializer, it) }
+
+    // Unreadable changes count as none.
+    private fun decodeChanges(raw: String?): List<RecordedChange> =
+        try {
+            raw?.let { json.decodeFromString(changesSerializer, it) }.orEmpty()
+        } catch (_: SerializationException) {
+            emptyList()
+        }
+
     private fun favorite(
         athlete: Athlete,
         notify: Boolean,
@@ -141,6 +178,7 @@ class UserRepository(
             slot = slot,
             badge = badge,
             spot = if (spotX != null && spotY != null) TableSpot(spotX, spotY) else null,
+            recordedChanges = decodeChanges(recordedChanges),
         )
 
     // An unreadable snapshot counts as none, so the next check saves a fresh one.

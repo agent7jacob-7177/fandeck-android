@@ -68,7 +68,7 @@ class NavHostTest {
     private val user = UserRepository(db.userDao())
     private val interests = InterestRepository(db.interestDao(), io = Dispatchers.IO)
     private val ready = MutableStateFlow(true)
-    private var linked by mutableStateOf<String?>(null)
+    private var linked by mutableStateOf<CardLink?>(null)
     private lateinit var table: TableViewModel
     private lateinit var overlay: CardOverlayViewModel
     private lateinit var search: SearchViewModel
@@ -85,7 +85,7 @@ class NavHostTest {
         harness.close()
     }
 
-    private fun show(link: String? = null) {
+    private fun show(link: CardLink? = null) {
         linked = link
         val factories =
             NavFactories(
@@ -123,7 +123,7 @@ class NavHostTest {
             back = LocalOnBackPressedDispatcherOwner.current?.onBackPressedDispatcher
             CompositionLocalProvider(LocalInspectionMode provides true) {
                 FanDeckTheme(darkTheme = true) {
-                    FanDeckNavHost(linkedCardId = linked, onLinkHandled = { linked = null }, factories = factories)
+                    FanDeckNavHost(link = linked, onLinkHandled = { linked = null }, factories = factories)
                 }
             }
         }
@@ -222,7 +222,7 @@ class NavHostTest {
 
     @Test
     fun aLinkOpensTheTableWithThatCardLiftedAndClosingPutsItDown() {
-        show(link = "Q36159")
+        show(link = CardLink("Q36159", "basketball"))
         waitForLifted("Q36159")
         assertEquals(null, linked)
 
@@ -239,7 +239,7 @@ class NavHostTest {
         rule.onNode(card("Sunil Chhetri")).performClick()
         waitForLifted("Q561004")
 
-        rule.runOnIdle { linked = "Q36159" }
+        rule.runOnIdle { linked = CardLink("Q36159") }
 
         waitForLifted("Q36159")
         assertEquals(1, cards().single { it.athlete.id == "Q561004" }.landings)
@@ -248,7 +248,7 @@ class NavHostTest {
     @Test
     fun aLinkedCardClosedBeforeTheDealStillLandsOnTheTable() {
         ready.value = false
-        show(link = "Q36159")
+        show(link = CardLink("Q36159", "basketball"))
         waitForLifted("Q36159")
         close()
 

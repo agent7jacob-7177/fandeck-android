@@ -70,6 +70,7 @@ object IosBackgroundRefresh {
                         },
                         IosPinNotifier::create,
                         container.contentRepository::packAthlete,
+                        { container.settingsRepository.followedSports.first() },
                     ).run()
                 task.setTaskCompletedWithSuccess(updated && checked)
             }

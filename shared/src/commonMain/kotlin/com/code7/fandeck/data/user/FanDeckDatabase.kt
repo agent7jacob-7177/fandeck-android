@@ -40,6 +40,9 @@ data class Favorite(
     val spotX: Float? = null,
     @ColumnInfo(name = "spot_y")
     val spotY: Float? = null,
+    /** JSON list of [RecordedChange] the user has not looked at yet; null when there are none. */
+    @ColumnInfo(name = "recorded_changes")
+    val recordedChanges: String? = null,
 )
 
 /** Queries on the pin columns of `favorites`. */
@@ -77,6 +80,15 @@ interface PinDao {
     suspend fun setBadge(
         id: String,
         badge: String?,
+    )
+
+    @Query("SELECT recorded_changes FROM favorites WHERE athlete_id = :id")
+    suspend fun recordedChanges(id: String): String?
+
+    @Query("UPDATE favorites SET recorded_changes = :changes WHERE athlete_id = :id")
+    suspend fun setRecordedChanges(
+        id: String,
+        changes: String?,
     )
 
     @Query("UPDATE favorites SET snapshot = :snapshot WHERE athlete_id = :id")
@@ -130,6 +142,15 @@ interface UserDao : PinDao {
         return fits
     }
 
+    /** Replaces the recorded changes of [id] by what [merge] makes of the stored ones, in one step. */
+    @Transaction
+    suspend fun mergeRecordedChanges(
+        id: String,
+        merge: (String?) -> String?,
+    ) {
+        if (isFavorite(id)) setRecordedChanges(id, merge(recordedChanges(id)))
+    }
+
     /**
      * Adds the row, or updates an existing one without losing its slot, badge or date.
      * The snapshot is kept too, except when notify turns on.
@@ -174,7 +195,7 @@ interface AthleteCacheDao {
 
 @Database(
     entities = [Favorite::class, CachedAthlete::class, Interest::class],
-    version = 3,
+    version = 4,
     exportSchema = true,
 )
 @ConstructedBy(FanDeckDatabaseConstructor::class)
@@ -208,6 +229,14 @@ abstract class FanDeckDatabase : RoomDatabase() {
                 3,
                 "ALTER TABLE `favorites` ADD COLUMN `spot_x` REAL",
                 "ALTER TABLE `favorites` ADD COLUMN `spot_y` REAL",
+            )
+
+        /** Task 2260: the changes an alert announced, kept until the card is opened. */
+        val MIGRATION_3_4: Migration =
+            sqlMigration(
+                3,
+                4,
+                "ALTER TABLE `favorites` ADD COLUMN `recorded_changes` TEXT",
             )
     }
 }

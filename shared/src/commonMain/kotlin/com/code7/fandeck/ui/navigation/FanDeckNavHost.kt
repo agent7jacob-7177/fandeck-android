@@ -35,13 +35,13 @@ import com.code7.fandeck.ui.table.TableViewModel
  * a card opened from search or from a link lies over the same table. Search is not a screen of its
  * own: it opens as an overlay over the table (task 420), and back closes it.
  *
- * A non-null [linkedCardId] (a tapped notification) goes to [Route.Profile]; [onLinkHandled] then
+ * A non-null [link] (a tapped notification) goes to [Route.Profile]; [onLinkHandled] then
  * clears it. A non-null [startSearch] opens search with that term once at launch (iOS `-screen`
  * launch argument, see [StartScreen]).
  */
 @Composable
 fun FanDeckNavHost(
-    linkedCardId: String? = null,
+    link: CardLink? = null,
     onLinkHandled: () -> Unit = {},
     startSearch: String? = null,
     factories: NavFactories = remember { NavFactories() },
@@ -92,11 +92,11 @@ fun FanDeckNavHost(
         sports?.let { SportsLayer(it) { navController.navigate(Route.Settings) } }
     }
 
-    LaunchedEffect(linkedCardId) {
-        if (linkedCardId != null) {
+    LaunchedEffect(link) {
+        if (link != null) {
             if (searching) closeSearch()
             // The linked table replaces whatever was showing, so back never leads to a second table.
-            navController.navigate(Route.Profile(linkedCardId)) {
+            navController.navigate(Route.Profile(link.athleteId)) {
                 popUpTo(navController.graph.id) { inclusive = true }
             }
             onLinkHandled()
