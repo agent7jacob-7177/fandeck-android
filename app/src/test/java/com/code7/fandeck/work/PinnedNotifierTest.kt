@@ -154,4 +154,31 @@ class PinnedNotifierTest {
         assertEquals("FC Barcelona: 520 appearances (+1), 474 goals (+2)", body(posted))
         assertEquals("+2 goals", notifier.badge(changes))
     }
+
+    @Test
+    fun theAlertAndItsOpenActionCarryTheAthleteAndTheSport() {
+        val changes = listOf(StatsChange.CareerStatChanged("Test", "runs", "9016", "9230"))
+        notifier.post(pin("Q213854", "Virat Kohli", "cricket"), changes)
+
+        val posted = shadowOf(notifications).allNotifications.single()
+        val tap = shadowOf(posted.contentIntent).savedIntent
+        val open = shadowOf(posted.actions.first().actionIntent).savedIntent
+        for (intent in listOf(tap, open)) {
+            assertEquals("Q213854", intent.getStringExtra(PinnedNotifier.EXTRA_ATHLETE_ID))
+            assertEquals("cricket", intent.getStringExtra(PinnedNotifier.EXTRA_SPORT))
+        }
+    }
+
+    @Test
+    fun onlyWhatTheAlertNamesIsAnnounced() {
+        val pin = pin("Q85518537", "Carlos Alcaraz", "tennis")
+        assertEquals(
+            false,
+            notifier.announces(pin, StatsChange.CareerStatChanged("Ranking", "current_ranking", "3", "2")),
+        )
+        assertEquals(
+            true,
+            notifier.announces(pin, StatsChange.CareerStatChanged("Singles", "australian_open_titles", "1", "2")),
+        )
+    }
 }

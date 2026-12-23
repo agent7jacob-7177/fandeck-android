@@ -30,6 +30,7 @@ import com.code7.fandeck.ui.theme.FanDeckTheme
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.flow.MutableStateFlow
+import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.test.StandardTestDispatcher
 import kotlinx.coroutines.test.TestScope
 import kotlinx.coroutines.test.resetMain
@@ -133,6 +134,7 @@ class TableSportFilterTest {
         saved: MutableList<String?> = mutableListOf(),
         installed: List<String> = listOf("cricket", "tennis"),
         followedFlow: MutableStateFlow<Set<String>> = MutableStateFlow(followed),
+        live: suspend (String) -> Athlete? = { null },
         block: suspend TestScope.(TableViewModel, ContentRepository) -> Unit,
     ) = runTest(dispatcher) {
         val content = content(installed)
@@ -148,6 +150,7 @@ class TableSportFilterTest {
                         Dealer(JavaRandom(1)),
                         ready,
                         random = JavaRandom(2),
+                        live = live,
                         followedSports = followedFlow,
                         sportFilter = kotlinx.coroutines.flow.flowOf(stored),
                         saveSportFilter = { saved += it },
@@ -227,6 +230,36 @@ class TableSportFilterTest {
             assertEquals(SportChips(listOf("soccer", "tennis"), selected = null), deal.sportChips)
             assertEquals(4, deal.cards.size)
         }
+
+    @Test
+    fun `a pin of a switched-off sport is not dealt, and its pin is kept and deals again with the sport`() {
+        val followed = MutableStateFlow(Sports.ALL.toSet())
+        val asked = mutableListOf<String>()
+        test(followedFlow = followed, live = {
+            asked += it
+            null
+        }) { vm, content ->
+            user.pin(tennis.last(), notify = true)
+            assertEquals(listOf("tennis/Q3"), dealt(vm).cards.filter { it.pinned }.map { it.athlete.key })
+
+            followed.set(content, setOf("soccer", "cricket"))
+            testScheduler.advanceTimeBy(TableViewModel.DEAL_DEBOUNCE_MS + 1)
+            testScheduler.advanceUntilIdle()
+
+            assertEquals(emptyList<String>(), (vm.state.value as TableUiState.Dealt).cards.filter { it.pinned })
+            // Not even fetched as a pin outside the deck.
+            assertEquals(emptyList<String>(), asked)
+            assertEquals(listOf(true), user.pins.first().map { it.notify })
+
+            followed.set(content, Sports.ALL.toSet())
+            testScheduler.advanceTimeBy(TableViewModel.DEAL_DEBOUNCE_MS + 1)
+            testScheduler.advanceUntilIdle()
+            assertEquals(
+                listOf("tennis/Q3"),
+                (vm.state.value as TableUiState.Dealt).cards.filter { it.pinned }.map { it.athlete.key },
+            )
+        }
+    }
 
     /** The followed choice changes the way Settings does: the flow and the repository's copy together. */
     private fun MutableStateFlow<Set<String>>.set(
