@@ -52,6 +52,24 @@ class TableCardScreenshotTest {
     @Test
     fun photoLight() = render("photo_light", darkTheme = false) { TableCard(withPhoto, WIDTH) }
 
+    @Test
+    fun pinnedWithAlertsDescription() {
+        composeTestRule.setContent {
+            FanDeckTheme(darkTheme = false) {
+                Row {
+                    TableCard(noPhoto, WIDTH, pinned = true, alertsOn = true)
+                    TableCard(noPhoto, WIDTH, pinned = true, alertsOn = false)
+                }
+            }
+        }
+        composeTestRule
+            .onNodeWithContentDescription("Sunil Chhetri, forward, India, Soccer, pinned, alerts on")
+            .assertExists()
+        composeTestRule
+            .onNodeWithContentDescription("Sunil Chhetri, forward, India, Soccer, pinned")
+            .assertExists()
+    }
+
     /** A photo with a focus low in the picture: the crop follows it (task 2116). */
     @Test
     fun focusLight() =

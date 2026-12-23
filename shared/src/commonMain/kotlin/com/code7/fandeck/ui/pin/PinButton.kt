@@ -19,6 +19,7 @@ import androidx.compose.ui.graphics.vector.PathParser
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import com.code7.fandeck.resources.Res
 import com.code7.fandeck.resources.pin_action_alerts
@@ -98,21 +99,34 @@ fun PinButton(
             tint = if (on) TableTokens.WildcardInk else ink,
         )
         if (state == PinState.ALERTS) {
-            Box(
-                Modifier
-                    .align(Alignment.BottomEnd)
-                    .size(PinButtonSpec.BellSize)
-                    .background(BellRed, CircleShape),
-                contentAlignment = Alignment.Center,
-            ) {
-                Icon(
-                    Bell,
-                    contentDescription = null,
-                    modifier = Modifier.size(PinButtonSpec.BellGlyph),
-                    tint = Color.White,
-                )
-            }
+            PinAlertBell(
+                size = PinButtonSpec.BellSize,
+                glyphSize = PinButtonSpec.BellGlyph,
+                modifier = Modifier.align(Alignment.BottomEnd),
+            )
         }
+    }
+}
+
+/** Small red circle with the white bell icon used on both the open-card pin button and the table card's pin head. */
+@Composable
+internal fun PinAlertBell(
+    size: Dp,
+    glyphSize: Dp,
+    modifier: Modifier = Modifier,
+) {
+    Box(
+        modifier
+            .size(size)
+            .background(BellRed, CircleShape),
+        contentAlignment = Alignment.Center,
+    ) {
+        Icon(
+            Bell,
+            contentDescription = null,
+            modifier = Modifier.size(glyphSize),
+            tint = Color.White,
+        )
     }
 }
 
