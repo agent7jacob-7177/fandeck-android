@@ -446,6 +446,32 @@ def birth_place(known: str | None, infobox_text: str) -> str | None:
     return town
 
 
+POSITION_NAMES = {
+    "baseball": ("catcher", "first baseman", "second baseman", "third baseman", "shortstop", "left fielder", "center fielder",
+                 "right fielder", "infielder", "outfielder", "designated hitter", "pitcher"),
+    "basketball": ("point guard", "shooting guard", "small forward", "power forward", "center"),
+}
+
+
+def positions(sport: str, box: dict, known: list[str]) -> list[str]:
+    """The infobox's positions in its order: Wikidata's are often old (a third baseman listed as a shortstop).
+
+    *known* stays for the other sports, for a two-way player, and when the infobox names no position of the sport.
+    """
+    names = POSITION_NAMES.get(sport)
+    if not names or "two-way player" in known:
+        return known
+    found = []
+    for field in ("position", "career_position"):
+        text = clean(re.sub(r"<!--.*?-->", "", box.get(field) or "", flags=re.S)).lower()
+        for name in re.findall("|".join(names), text):
+            if name not in found:
+                found.append(name)
+        if found:
+            return found
+    return known
+
+
 def enrich(athlete: dict, sport: str, page: dict, expand: Callable[[str], str] = expand_templates,
            resolve: Callable[[list[str]], dict[str, str]] = resolve_qids) -> list[str]:
     """Set teams, awards, countries and positions of a Wikidata-mapped athlete from the Wikipedia page; return review flags."""
@@ -478,6 +504,10 @@ def enrich(athlete: dict, sport: str, page: dict, expand: Callable[[str], str] =
     if place != athlete.get("birth_place"):
         flags.append(f"birth_place: {place} in the infobox, {athlete.get('birth_place')} on Wikidata")
         athlete["birth_place"] = place
+    now = positions(sport, infobox(sport, page["wikitext"]) or {}, athlete.get("positions") or [])
+    if now != athlete.get("positions"):
+        flags.append(f"positions: {', '.join(now)} in the infobox, {', '.join(athlete.get('positions') or [])} on Wikidata")
+        athlete["positions"] = now
     this_year = date.today().year
     athlete["teams"] = [t for t in athlete.get("teams", []) if t["team_name"] not in UNRIVALED
                         and int((t.get("start") or "0")[:4]) <= this_year]
