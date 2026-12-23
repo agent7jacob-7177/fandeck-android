@@ -450,74 +450,6 @@ AVERAGE_RE = re.compile(r"^(?:(?:0|[1-9]\d*)?\.\d+|0|[1-9]\d*)$")
 WIN_LOSS_RE = re.compile(r"^(?:0|[1-9]\d*)-(?:0|[1-9]\d*)$")
 RANK_RE = re.compile(r"^[1-9]\d*$")
 
-# Position -> group mapping from DATA_FORMAT section 5d, used to match card_profiles (5c).
-POSITION_GROUPS: dict[str, dict[str, str | None]] = {
-    "cricket": {
-        "batter": None,
-        "opening batter": "batter",
-        "top-order batter": "batter",
-        "middle-order batter": "batter",
-        "lower-order batter": "batter",
-        "bowler": None,
-        "fast bowler": "bowler",
-        "medium-pace bowler": "bowler",
-        "spin bowler": "bowler",
-        "all-rounder": None,
-        "batting all-rounder": "all-rounder",
-        "bowling all-rounder": "all-rounder",
-        "wicket-keeper": None,
-    },
-    "basketball": {
-        "guard": None,
-        "point guard": "guard",
-        "shooting guard": "guard",
-        "forward": None,
-        "small forward": "forward",
-        "power forward": "forward",
-        "center": None,
-    },
-    "baseball": {
-        "pitcher": None,
-        "starting pitcher": "pitcher",
-        "relief pitcher": "pitcher",
-        "closer": "pitcher",
-        "catcher": None,
-        "infielder": None,
-        "first baseman": "infielder",
-        "second baseman": "infielder",
-        "third baseman": "infielder",
-        "shortstop": "infielder",
-        "outfielder": None,
-        "left fielder": "outfielder",
-        "center fielder": "outfielder",
-        "right fielder": "outfielder",
-        "designated hitter": None,
-        "two-way player": None,
-    },
-    "american_football": {
-        "quarterback": None,
-        "running back": None,
-        "fullback": "running back",
-        "wide receiver": None,
-        "tight end": None,
-        "offensive lineman": None,
-        "offensive tackle": "offensive lineman",
-        "offensive guard": "offensive lineman",
-        "center": "offensive lineman",
-        "defensive lineman": None,
-        "defensive end": "defensive lineman",
-        "defensive tackle": "defensive lineman",
-        "linebacker": None,
-        "inside linebacker": "linebacker",
-        "outside linebacker": "linebacker",
-        "defensive back": None,
-        "cornerback": "defensive back",
-        "safety": "defensive back",
-        "kicker": None,
-        "punter": None,
-    },
-}
-
 
 def _validate_stat_value(sport: str, key: str, val, kind: str, bounds: tuple, bpath: str) -> list[str]:
     """Validate text format and plausible range for one entry in `career_stats[].stats`."""
@@ -634,7 +566,7 @@ def _validate_career_stats(athlete: dict, path: str | Path) -> list[str]:
 def _card_profile_for(athlete: dict, card_profiles: list[dict]) -> dict | None:
     """First card profile matching one of the athlete's positions or its group, else default (DATA_FORMAT 5c)."""
     sport = athlete.get("sport", "")
-    groups = POSITION_GROUPS.get(sport, {})
+    groups = POSITIONS.get(sport, {})
     positions = athlete.get("positions") if isinstance(athlete.get("positions"), list) else []
     ath_pos_and_groups: set[str] = set()
     for pos in positions:
