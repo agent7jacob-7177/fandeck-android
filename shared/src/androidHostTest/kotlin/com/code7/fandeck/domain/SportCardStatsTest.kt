@@ -67,20 +67,12 @@ class SportCardStatsTest {
                     .substringBefore(' ') + " titles"
             }
 
-            "Best ranking" -> {
-                "Best rank"
-            }
-
             "MVP awards" -> {
                 if (card.getValue("sport").jsonPrimitive.content == "baseball") "AL MVP" else label
             }
 
             "Pro Bowls" -> {
                 "Pro Bowl"
-            }
-
-            "Won-lost" -> {
-                "Won–lost"
             }
 
             else -> {
@@ -96,10 +88,6 @@ class SportCardStatsTest {
             val stats = statsOf(athlete) ?: throw AssertionError("no stats for $name")
             val big = card.getValue("big").jsonArray.map { it.jsonArray }
             val tiles = card.getValue("tiles").jsonArray.map { it.jsonArray }
-            if (name == "Jasprit Bumrah") {
-                bumrah(stats)
-                continue
-            }
             assertEquals(
                 name,
                 big.map { it[0].jsonPrimitive.content to it[1].jsonPrimitive.content },
@@ -133,20 +121,6 @@ class SportCardStatsTest {
         } else {
             element.jsonArray.map { it.jsonArray[0].jsonPrimitive.content to it.jsonArray[1].jsonPrimitive.int }
         }
-
-    /**
-     * The approved Bumrah card also shows 248 matches and 18 five-wicket hauls, but no source gives them
-     * by format, so the fixture has only the wickets by format and the Test average: those come out as
-     * designed, the rest is left out.
-     */
-    private fun bumrah(stats: SportCardStats) {
-        val card = cards.map { it.jsonObject }.single { it.getValue("qid").jsonPrimitive.content == "Q16227998" }
-        val hero = stats.hero.single()
-        assertEquals("523", hero.value)
-        assertEquals(listOf("Test" to "241", "ODI" to "156", "T20I" to "126"), hero.parts.map { it.label to it.value })
-        assertEquals(listOf("Test average" to "20.17"), stats.tiles.map { it.label to it.value })
-        assertEquals(card.getValue("scope").jsonPrimitive.content, stats.covers)
-    }
 
     @Test
     fun `a sum names the scopes when the athlete lacks a block`() {

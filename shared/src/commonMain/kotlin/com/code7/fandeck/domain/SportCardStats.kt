@@ -7,6 +7,7 @@ import com.code7.fandeck.data.model.CareerStats
 import com.code7.fandeck.data.model.Combine
 import com.code7.fandeck.data.model.PartialDate
 import com.code7.fandeck.data.model.SportConfig
+import com.code7.fandeck.data.wikidata.DataRules
 
 /** One part of a split hero number, e.g. the Test runs of a batter or the French Open titles. */
 data class SportStatPart(
@@ -90,7 +91,7 @@ private fun profileFor(
     sport: SportConfig,
 ): CardProfile? {
     val names = athlete.positions.map { it.lowercase() }
-    val withGroups = names + names.mapNotNull { SportText.POSITION_GROUPS[sport.id]?.get(it) }
+    val withGroups = names + names.mapNotNull { DataRules.positions[sport.id]?.get(it) }
     return sport.cardProfiles.firstOrNull { p -> p.positions.any { it in withGroups } }
         ?: sport.cardProfiles.firstOrNull { it.positions.isEmpty() }
 }
@@ -296,54 +297,4 @@ private object SportText {
         val whole = groupDigits((tenths / TEN).toString())
         return if (tenths % TEN == 0L) whole else "$whole.${tenths % TEN}"
     }
-
-    /** Position to group by sport (DATA_FORMAT section 5d); only entries that have a group. */
-    val POSITION_GROUPS: Map<String, Map<String, String>> =
-        mapOf(
-            "cricket" to
-                mapOf(
-                    "opening batter" to "batter",
-                    "top-order batter" to "batter",
-                    "middle-order batter" to "batter",
-                    "lower-order batter" to "batter",
-                    "fast bowler" to "bowler",
-                    "medium-pace bowler" to "bowler",
-                    "spin bowler" to "bowler",
-                    "batting all-rounder" to "all-rounder",
-                    "bowling all-rounder" to "all-rounder",
-                ),
-            "basketball" to
-                mapOf(
-                    "point guard" to "guard",
-                    "shooting guard" to "guard",
-                    "small forward" to "forward",
-                    "power forward" to "forward",
-                ),
-            "baseball" to
-                mapOf(
-                    "starting pitcher" to "pitcher",
-                    "relief pitcher" to "pitcher",
-                    "closer" to "pitcher",
-                    "first baseman" to "infielder",
-                    "second baseman" to "infielder",
-                    "third baseman" to "infielder",
-                    "shortstop" to "infielder",
-                    "left fielder" to "outfielder",
-                    "center fielder" to "outfielder",
-                    "right fielder" to "outfielder",
-                ),
-            "american_football" to
-                mapOf(
-                    "fullback" to "running back",
-                    "offensive tackle" to "offensive lineman",
-                    "offensive guard" to "offensive lineman",
-                    "center" to "offensive lineman",
-                    "defensive end" to "defensive lineman",
-                    "defensive tackle" to "defensive lineman",
-                    "inside linebacker" to "linebacker",
-                    "outside linebacker" to "linebacker",
-                    "cornerback" to "defensive back",
-                    "safety" to "defensive back",
-                ),
-        )
 }
