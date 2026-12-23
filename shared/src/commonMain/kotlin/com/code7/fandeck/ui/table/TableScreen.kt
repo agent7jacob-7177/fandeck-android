@@ -1379,6 +1379,7 @@ private fun FlyingCard(
                 card.athlete,
                 cardWidth.dp,
                 pinned = card.pinned,
+                alertsOn = card.alertsOn,
                 wildcard = card.wildcard,
                 badge = card.badge,
                 textScale = tableCardTextScale(density.fontScale),

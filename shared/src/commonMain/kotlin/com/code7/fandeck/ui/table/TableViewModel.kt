@@ -53,6 +53,7 @@ data class TableCardUi(
     val slot: Int?,
     val landings: Int = 0,
     val spot: TableSpot? = null,
+    val alertsOn: Boolean = false,
 )
 
 /** What the table says after a deal: the first-launch toast (screen 1) or the gesture tip (screen 2). */
@@ -636,6 +637,7 @@ class TableViewModel(
                     slot = pin?.slot,
                     landings = card.landings,
                     spot = pin?.spot,
+                    alertsOn = pin?.notify == true,
                 )
             },
         notice = notice,

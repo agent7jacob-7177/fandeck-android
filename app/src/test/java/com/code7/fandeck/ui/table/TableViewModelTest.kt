@@ -229,6 +229,14 @@ class TableViewModelTest {
             val pinned = setOf("Q4", "Q10")
             until { vm.dealt().cards.count { it.pinned } == 2 }
             assertEquals(
+                listOf("Q10"),
+                vm
+                    .dealt()
+                    .cards
+                    .filter { it.alertsOn }
+                    .map { it.athlete.id },
+            )
+            assertEquals(
                 pinned,
                 first.cards
                     .take(2)
