@@ -294,7 +294,10 @@ class TableViewModel(
             dealableChanges().collect {
                 dealing?.join()
                 val choice = chosen.value
-                if (!lifted && choice?.packId == null && it != dealtSports) deal()
+                if (!lifted && choice?.packId == null && it != dealtSports) {
+                    // Kept like a user's deal, so one that is asked for meanwhile waits for this one.
+                    dealing = viewModelScope.launch { deal() }
+                }
             }
         }
     }
