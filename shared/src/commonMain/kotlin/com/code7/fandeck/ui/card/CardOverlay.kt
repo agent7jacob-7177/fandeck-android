@@ -82,6 +82,8 @@ import com.code7.fandeck.resources.overlay_failed
 import com.code7.fandeck.resources.overlay_loading
 import com.code7.fandeck.resources.overlay_share
 import com.code7.fandeck.resources.overlay_tap_year
+import com.code7.fandeck.ui.feedback.FeedbackEvent
+import com.code7.fandeck.ui.feedback.LocalCardFeedback
 import com.code7.fandeck.ui.layout.TabletWidth
 import com.code7.fandeck.ui.layout.tabletArea
 import com.code7.fandeck.ui.pin.LocalPinControl
@@ -383,9 +385,11 @@ fun CardOverlay(
     val open = state !is CardOverlayUiState.Closed
     val closing = (state as? CardOverlayUiState.Open)?.closing == true
     val currentActions by rememberUpdatedState(actions)
+    val feedback = LocalCardFeedback.current
     var landedName by remember { mutableStateOf<String?>(null) }
     val dim =
         rememberDim(state, reduceMotion) { name ->
+            feedback.play(FeedbackEvent.PUT_DOWN)
             landedName = name
             currentActions.dropped()
         }
@@ -570,6 +574,14 @@ private fun Lifted(
                 layout.cardScale,
             )
         val motion = remember(state.athlete.key) { CardMotion(if (reduceMotion) Stage.REST else Stage.LIFT) }
+        val feedback = LocalCardFeedback.current
+        var previousYear by remember(state.athlete.key) { mutableStateOf(state.year) }
+        LaunchedEffect(state.athlete.key, state.year) {
+            if (state.year != previousYear) {
+                previousYear = state.year
+                feedback.play(FeedbackEvent.TURN)
+            }
+        }
         val origin = placement.origin?.let { geometry.pose(it, areaOrigin) } ?: geometry.fromSearch
         val target = placement.target?.let { geometry.pose(it, areaOrigin) }
         CardMotionEffects(motion, state, reduceMotion) { motion.pose(geometry, origin, target) }
@@ -610,7 +622,9 @@ private fun CardMotionEffects(
     reduceMotion: Boolean,
     currentPose: () -> Pose,
 ) {
+    val feedback = LocalCardFeedback.current
     LaunchedEffect(motion) {
+        feedback.play(FeedbackEvent.PICK_UP)
         if (reduceMotion) {
             motion.fade.animateTo(1f, tween(OverlaySpec.FADE_MILLIS))
             return@LaunchedEffect

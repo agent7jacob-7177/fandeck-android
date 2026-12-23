@@ -84,6 +84,8 @@ import com.code7.fandeck.resources.rail_extra_teams_suffix
 import com.code7.fandeck.resources.rail_left_prefix
 import com.code7.fandeck.resources.rail_loan
 import com.code7.fandeck.resources.rail_title
+import com.code7.fandeck.ui.feedback.FeedbackEvent
+import com.code7.fandeck.ui.feedback.LocalCardFeedback
 import com.code7.fandeck.ui.theme.FanDeckTheme
 import com.code7.fandeck.ui.theme.TableTokens
 import com.code7.fandeck.ui.theme.rememberReduceMotion
@@ -141,6 +143,8 @@ fun CareerRail(
 ) {
     val reduceMotion = rememberReduceMotion()
     val scroll = rememberScrollState()
+    val feedback = LocalCardFeedback.current
+    var isAppScrolling by remember { mutableStateOf(false) }
     // A rail that opens on a selected year (the overlay keeps the year on reopening) keeps that
     // row at the top, not half a row below a clipped one (newer years are above it), while rows
     // above it settle, until the reader drags the rail or picks another year.
@@ -154,9 +158,8 @@ fun CareerRail(
     // Where each row sits in the rail. The scroll is re-applied as the rail's height settles, and
     // when the rail cannot scroll that far (an early year) it stops on a row's top edge instead.
     val rowTops = remember { mutableStateMapOf<Int, Int>() }
-    LaunchedEffect(scroll) {
-        snapshotFlow { if (followOpeningYear) openingScroll(rowTops, openingYear, scroll.maxValue) else null }
-            .collect { target -> if (target != null && scroll.value != target) scroll.scrollTo(target) }
+    CareerRailScrollEffects(scroll, rowTops, openingYear, followOpeningYear) {
+        followOpeningYear = false
     }
     FanDeckTheme(darkTheme = true) {
         BoxWithConstraints(modifier = modifier.fadeOutBottom()) {
@@ -197,6 +200,56 @@ fun CareerRail(
         }
     }
 }
+
+@Composable
+private fun CareerRailScrollEffects(
+    scroll: androidx.compose.foundation.ScrollState,
+    rowTops: Map<Int, Int>,
+    openingYear: Int?,
+    followOpeningYear: Boolean,
+    onUserDrag: () -> Unit,
+) {
+    val feedback = LocalCardFeedback.current
+    var isAppScrolling by remember { mutableStateOf(false) }
+    LaunchedEffect(scroll) {
+        scroll.interactionSource.interactions.first { it is DragInteraction.Start }
+        onUserDrag()
+    }
+    LaunchedEffect(scroll) {
+        snapshotFlow { if (followOpeningYear) openingScroll(rowTops, openingYear, scroll.maxValue) else null }
+            .collect { target ->
+                if (target != null && scroll.value != target) {
+                    isAppScrolling = true
+                    try {
+                        scroll.scrollTo(target)
+                    } finally {
+                        isAppScrolling = false
+                    }
+                }
+            }
+    }
+    LaunchedEffect(scroll) {
+        var lastTickYear: Int? = null
+        snapshotFlow { isAppScrolling to currentScrollYear(rowTops, scroll.value) }
+            .collect { (appScrolling, year) ->
+                if (year != null) {
+                    if (!appScrolling && lastTickYear != null && year != lastTickYear) {
+                        feedback.play(FeedbackEvent.YEAR_TICK)
+                    }
+                    lastTickYear = year
+                }
+            }
+    }
+}
+
+private fun currentScrollYear(
+    rowTops: Map<Int, Int>,
+    scrollValue: Int,
+): Int? =
+    rowTops.entries
+        .filter { it.value <= scrollValue }
+        .maxByOrNull { it.value }
+        ?.key
 
 /**
  * The scroll that puts [year]'s row at the top of the rail, or, when the rail cannot scroll that
