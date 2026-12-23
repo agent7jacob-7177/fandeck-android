@@ -136,7 +136,7 @@ Home becomes a table of featured cards on felt (dark) or linen (light), in the a
 | 11 | A pinned card gets update notifications when stats change | Hold to pin, with a sheet that offers alerts (off by default) and the Android 13 permission prompt. A daily check sends a notification and puts a badge on the card (8, 9) | New; pins build on the existing `favorites` table |
 
 ### Data limits the design keeps to
-- **Stats "from that time"** are per club spell (`TeamSpell.stats`: Wikidata `P54` with `P1350`/`P1351`), not per season. The year face says "whole spell". Only soccer has stat keys. Cricket, baseball, basketball and American football year faces show the team, the years and the awards, with no numbers.
+- **Stats "from that time"** are per club spell (`TeamSpell.stats`: Wikidata `P54` with `P1350`/`P1351`), not per season. The year face says "league, whole spell". Only soccer has stat keys. Cricket, baseball, basketball and American football year faces show the team, the years and the awards, with no numbers.
 - **One photo per athlete** (`P18`, licensed per DATA_FORMAT section 5). There are no era photos, and the year face is typographic. Some photos show kit crests; the app never draws a team or league logo itself.
 - **There is no league field.** Jacob's example "more Premier League forwards" can't be built from the data model. The deal uses sport, team, country and position, so the hint reads "Forwards · England · Tottenham Hotspur F.C.". Adding leagues would mean changing DATA_FORMAT.md (league of each team item) and isn't proposed.
 - **Interests stay on the device**: a Room table of weights, with no server, no account and no runtime AI. Reset is in the sheet and in Settings.
