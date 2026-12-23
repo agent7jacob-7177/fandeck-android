@@ -8,6 +8,7 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.test.junit4.v2.createComposeRule
 import androidx.compose.ui.test.onNodeWithTag
 import androidx.compose.ui.test.onNodeWithText
@@ -216,7 +217,10 @@ class CardOverlayFeedbackTest {
         assertTrue(feedback.events.all { it == FeedbackEvent.YEAR_TICK })
     }
 
-    /** Once dragged, the rail stays where the reader left it when its height changes (task 2265). */
+    /**
+     * Once dragged, the rail stays where the reader left it when its height changes. The opening
+     * year is an early one, so where the rail would put it depends on the height (task 2265).
+     */
     @Test
     fun aDraggedRailIsNotPulledBackToItsOpeningYear() {
         val feedback = FakeCardFeedback()
@@ -224,14 +228,14 @@ class CardOverlayFeedbackTest {
         composeTestRule.setContent {
             FanDeckTheme(darkTheme = true) {
                 CompositionLocalProvider(LocalCardFeedback provides feedback) {
-                    Box(Modifier.width(240.dp).height(height)) {
-                        CareerRail(rows = sampleRows(25), selectedYear = 2010, onSelectYear = {}, startDelayMillis = 0)
+                    Box(Modifier.testTag("rail").width(240.dp).height(height)) {
+                        CareerRail(rows = sampleRows(25), selectedYear = 2001, onSelectYear = {}, startDelayMillis = 0)
                     }
                 }
             }
         }
         composeTestRule.waitForIdle()
-        composeTestRule.onNodeWithTag("card-year-15").performTouchInput { swipeDown() }
+        composeTestRule.onNodeWithTag("rail").performTouchInput { swipeDown(startY = centerY, endY = bottom - 1f) }
         composeTestRule.waitForIdle()
         val top =
             composeTestRule
@@ -240,7 +244,7 @@ class CardOverlayFeedbackTest {
                 .positionInRoot.y
         val ticks = feedback.events.size
 
-        height = 300.dp
+        height = 200.dp
         composeTestRule.waitForIdle()
 
         val after =

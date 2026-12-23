@@ -220,7 +220,8 @@ private fun CareerRailScrollEffects(
         snapshotFlow { currentScrollYear(rowTops, scroll.value) }
             .collect { year ->
                 val byReader = !follow() && scroll.isScrollInProgress
-                if (byReader && last != null && year != null && year != last) feedback.play(FeedbackEvent.YEAR_TICK)
+                val passedRow = last != null && year != null && year != last
+                if (byReader && passedRow) feedback.play(FeedbackEvent.YEAR_TICK)
                 last = year
             }
     }
