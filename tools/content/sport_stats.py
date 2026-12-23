@@ -201,13 +201,16 @@ FOOTBALL = {"passing yards": "passing_yards", "passing touchdowns": "passing_tou
             "rushing attempts": "carries", "carries": "carries", "receiving yards": "receiving_yards",
             "receiving touchdowns": "receiving_touchdowns", "receptions": "receptions",
             "total tackles": "tackles", "tackles": "tackles", "sacks": "sacks", "interceptions": "interceptions",
+            "interception": "interceptions",
             "forced fumbles": "forced_fumbles", "games played": "games"}
 
 
 def american_football(p: dict[str, str], problems: list[str]) -> list[dict | None]:
     stats: dict[str, str | None] = {}
     for i in range(1, 16):
-        label = plain(p.get(f"stat_label{i}") or p.get(f"statlabel{i}")).lower().replace("-", "–")
+        label = p.get(f"stat_label{i}") or p.get(f"statlabel{i}") or ""
+        label = re.sub(r"\{\{\s*abbr\s*\|([^|{}]*)\|[^{}]*\}\}", r"\1", label, flags=re.I)  # {{abbr|TD|Touchdowns}} is TD
+        label = plain(label).lower().replace("-", "–")
         value = p.get(f"stat_value{i}") or p.get(f"statvalue{i}")
         if not label or not value:
             continue
