@@ -1,0 +1,55 @@
+<!doctype html>
+<meta charset="utf-8">
+<style>
+  .wrap{display:flex;flex-wrap:wrap;gap:20px;color:var(--foreground,#1d241f);font-size:14px;line-height:1.45}
+  .stage{flex:0 0 250px;height:330px;border-radius:16px;background:radial-gradient(circle at 50% 35%,#2c6b4c,#123524);position:relative;overflow:hidden}
+  .card{position:absolute;left:45px;top:34px;width:160px;height:226px;border-radius:12px;background:#fbfaf4;color:#1d241f;box-shadow:0 5px 10px #0006;transition:transform .28s cubic-bezier(.3,1.5,.5,1),box-shadow .28s;padding:9px;box-sizing:border-box}
+  .card.up{transform:translateY(-8px) scale(1.08) rotate(-1.5deg);box-shadow:0 18px 26px #0007}
+  .photo{height:96px;border-radius:7px;background:linear-gradient(140deg,#1f5fa8,#0f3766);display:grid;place-items:center;color:#fff;font-weight:800;font-size:30px}
+  .name{font-weight:800;margin-top:7px}.sub{font-size:11px;color:#596259}
+  .nums{display:flex;gap:6px;margin-top:8px}.nums div{flex:1;background:#e9ece3;border-radius:7px;padding:5px 6px;font-size:10px;position:relative}
+  .nums b{display:block;font-size:17px}
+  .glow{animation:glow 1.1s ease-in-out 3;outline:2px solid #d79a1b;background:#fff0c9!important}
+  @keyframes glow{50%{box-shadow:0 0 0 7px #d79a1b55}}
+  .up2{position:absolute;right:4px;top:-9px;background:#b8432f;color:#fff;border-radius:9px;padding:0 6px;font-weight:700;font-size:11px}
+  .pin{position:absolute;right:-13px;top:-13px;width:44px;height:44px;border-radius:50%;border:2px solid #cfd5c8;background:#fff;cursor:pointer;display:grid;place-items:center;padding:0}
+  .pin svg{width:22px;height:22px}.pin.on{background:#e7b33d;border-color:#b98614}
+  .bell{position:absolute;right:-5px;bottom:-4px;width:19px;height:19px;border-radius:50%;background:#b8432f;display:grid;place-items:center}
+  .bell svg{width:12px;height:12px}
+  .state{position:absolute;left:0;right:0;bottom:14px;text-align:center;color:#fff;font-weight:600}
+  .side{flex:1 1 280px;min-width:260px}
+  .side p{margin:0 0 10px;color:var(--muted-foreground,#666)}
+  .row{display:flex;align-items:center;gap:10px;padding:5px 0;border-bottom:1px solid var(--border,#ddd)}
+  .row button{flex:0 0 138px;text-align:left;border:1px solid var(--border,#ccc);background:var(--card,#fff);color:inherit;font:inherit;font-weight:600;border-radius:9px;padding:7px 10px;cursor:pointer}
+  .row button:focus-visible,.pin:focus-visible{outline:3px solid #4b8df8;outline-offset:2px}
+  .row span{color:var(--muted-foreground,#666);font-size:13px}
+  .lv{display:flex;gap:8px;margin-bottom:8px}.lv button{border:1px solid var(--border,#ccc);background:none;color:inherit;font:inherit;border-radius:99px;padding:5px 16px;cursor:pointer}.lv button[aria-pressed=true]{background:var(--foreground,#1d241f);color:var(--card,#fff);font-weight:600}
+  @media (prefers-reduced-motion:reduce){.card{transition:none}.glow{animation:none}}
+</style>
+<div class="wrap">
+  <div class="stage"><div class="card" id="card">
+      <div class="photo">SP</div><div class="name">Sample Player</div><div class="sub">Example numbers</div>
+      <div class="nums"><div id="stat"><b id="num">53</b>Hundreds</div><div><b>58.2</b>Average</div></div>
+      <button class="pin" id="pin" aria-label="Pin: off"></button></div>
+    <div class="state" id="state" aria-live="polite">Not pinned</div></div>
+  <div class="side"><p>Turn your sound on. Click the pin on the card three times, then try the rest. A computer can't vibrate, so the vibration is described.</p><div class="lv" role="group" aria-label="Depth"><button data-l="0" aria-pressed="true">Deep</button><button data-l="1" aria-pressed="false">Deeper</button></div><div id="rows"></div></div>
+</div>
+<script>
+let ctx,out,vol,lv=0;const L=[[750,.2],[480,.26]];const $=id=>document.getElementById(id);
+const ac=()=>{ctx=ctx||new (window.AudioContext||window.webkitAudioContext)();if(ctx.state==='suspended')ctx.resume();if(!out){out=ctx.createBiquadFilter();out.type='lowpass';out.Q.value=.3;vol=ctx.createGain();out.connect(vol).connect(ctx.destination)}out.frequency.value=L[lv][0];vol.gain.value=L[lv][1];return ctx};
+function tone(f,d,v=.16,at=0,type='sine',to){const c=ac(),o=c.createOscillator(),g=c.createGain(),t=c.currentTime+at;o.type=type;o.frequency.setValueAtTime(f,t);if(to)o.frequency.exponentialRampToValueAtTime(to,t+d);g.gain.setValueAtTime(.0008,t);g.gain.linearRampToValueAtTime(v,t+.012);g.gain.exponentialRampToValueAtTime(.0008,t+d);o.connect(g).connect(out);o.start(t);o.stop(t+d)}
+function paper(d,v,f,at=0,q=.8){const c=ac(),n=Math.floor(c.sampleRate*d),b=c.createBuffer(1,n,c.sampleRate),x=b.getChannelData(0);for(let i=0;i<n;i++)x[i]=(Math.random()*2-1)*Math.min(1,i/(n*.22))*Math.pow(1-i/n,2.2);const s=c.createBufferSource(),k=c.createBiquadFilter(),g=c.createGain();s.buffer=b;k.type='bandpass';k.frequency.value=f;k.Q.value=q;g.gain.value=v;s.connect(k).connect(g).connect(out);s.start(c.currentTime+at)}
+const thump=(f,d,v,at=0)=>{const k=lv?.8:1;tone(f*k,d,v,at,'sine',f*k*.6);tone(f*k*2,d*.6,v*.35,at,'sine',f*k*1.3)};
+const S={pick:()=>{thump(150,.1,.3);paper(.09,.3,700)},down:()=>{thump(105,.17,.55);paper(.05,.25,500)},flip:()=>{thump(170,.07,.24);thump(120,.1,.34,.1);paper(.08,.25,800)},year:()=>thump(190,.045,.3),
+ deal:()=>{for(let i=0;i<7;i++){thump(125+i*7,.07,.28,i*.085);paper(.05,.18,700,i*.085)}},pin:()=>{thump(120,.13,.5);thump(180,.06,.2,.05)},quiet:()=>thump(150,.07,.28),unpin:()=>{thump(105,.08,.25);thump(150,.09,.28,.07)},alert:()=>{tone(196,.4,.3);tone(392,.3,.1);tone(294,.55,.28,.15);tone(588,.4,.08,.15)}};
+const PIN=c=>`<svg viewBox="0 0 24 24" fill="${c==='off'?'none':'#3b2a00'}" stroke="${c==='off'?'#596259':'#3b2a00'}" stroke-width="1.8" stroke-linejoin="round"><path d="M9 3h6l-1 6 4 4H6l4-4-1-6z"/><path d="M12 13v8" stroke-linecap="round"/></svg>`;
+const BELL='<span class="bell"><svg viewBox="0 0 24 24" fill="#fff"><path d="M12 3a6 6 0 0 0-6 6v5l-2 3h16l-2-3V9a6 6 0 0 0-6-6zm-2 16a2 2 0 0 0 4 0z"/></svg></span>';
+document.querySelectorAll('.lv button').forEach(b=>b.onclick=()=>{lv=+b.dataset.l;document.querySelectorAll('.lv button').forEach(x=>x.setAttribute('aria-pressed',x===b));S.down()});
+let p=0;const T=['Not pinned','Pinned · alerts on','Pinned · alerts off'];
+function draw(){const b=$('pin');b.className='pin'+(p?' on':'');b.innerHTML=PIN(p?'on':'off')+(p===1?BELL:'');b.setAttribute('aria-label',T[p]);$('state').textContent=T[p]}
+$('pin').onclick=()=>{p=(p+1)%3;[S.unpin,S.pin,S.quiet][p]();draw()};draw();
+const card=$('card');const lift=on=>card.classList.toggle('up',on);
+function hit(){S.alert();lift(true);$('stat').classList.remove('glow');void $('stat').offsetWidth;$('num').textContent='54';$('stat').classList.add('glow');if(!document.querySelector('.up2'))$('stat').insertAdjacentHTML('beforeend','<span class="up2">+1</span>')}
+[['Pick up a card','soft paper lift, light tick',()=>{S.pick();lift(true)}],['Put it down','card lands, soft thud',()=>{S.down();lift(false)}],['Turn the card','paper flip, light tick',S.flip],['Next year','tiny click per year, like a dial',S.year],['Deal the deck','quick run of cards, light ticks',S.deal],['Open an alert','the new number glows, gentle double tap',hit]]
+.forEach(([n,d,f])=>{const r=document.createElement('div');r.className='row';const b=document.createElement('button');b.textContent=n;b.onclick=f;const s=document.createElement('span');s.textContent=d;r.append(b,s);$('rows').append(r)});
+</script>

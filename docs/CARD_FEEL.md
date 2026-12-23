@@ -1,0 +1,62 @@
+# Card feel: sounds, vibration, one-button pin, alerts that land on the card
+
+Approved by Jacob on 2026-12-23 for release 1.1. Demo: `docs/design/card-feel/demo.html` (level "Deeper").
+Applies to all six sports, on Android and iOS. Code lives in `shared/` unless a platform API needs otherwise.
+
+## 1. Feedback (sound and vibration)
+
+One interface in commonMain, `com.code7.fandeck.ui.feedback.CardFeedback`, with `fun play(event: FeedbackEvent)`,
+provided by a CompositionLocal whose default does nothing (tests, previews). ViewModels never play feedback; screens do.
+
+| `FeedbackEvent` | Sound file | Vibration (light = a tick, soft = a soft thud) | When |
+|---|---|---|---|
+| `PICK_UP` | pick.wav | light | a card is lifted, or a drag of a table card starts |
+| `PUT_DOWN` | down.wav | soft | a lifted card lands on the table, or a dragged card is dropped |
+| `TURN` | flip.wav | light | the card turns to a year's face or back to today |
+| `YEAR_TICK` | year.wav | light | the timeline passes a year row while the user scrolls it |
+| `DEAL` | deal.wav | three light ticks | the deck deals; once per deal, not per card |
+| `SELECT` | quiet.wav | light | a sport chip, a deck or a switch is chosen |
+| `PIN_ALERTS` | pin.wav | soft | pinned with alerts |
+| `PIN_QUIET` | quiet.wav | light | pinned without alerts |
+| `UNPIN` | unpin.wav | light | unpinned, and Undo |
+| `ALERT_LANDED` | alert.wav | two light ticks | a card opened from an alert shows its highlight |
+
+Rules:
+- The files are in `shared/src/commonMain/composeResources/files/sounds/` and are played at their own level: they are quiet on purpose. No other sounds, no change of pitch.
+- Settings has two switches, "Sounds" and "Vibration", both on by default, stored in `SettingsRepository`.
+- Only what the user does makes feedback. The automatic first deal after a start is silent.
+- Rate limits: `YEAR_TICK` at most every 60 ms; the same event not twice within 40 ms. A missing or late sound is dropped, never queued.
+- Sound is silent when the phone is on silent or vibrate, never stops or lowers other audio and never takes audio focus. Android: `SoundPool`, usage `USAGE_ASSISTANCE_SONIFICATION`, and nothing unless the ringer mode is normal. iOS: ambient audio session, which follows the silent switch and mixes.
+- Vibration uses the system's effects (`View.performHapticFeedback`, `UIImpactFeedbackGenerator`), follows the system's touch-feedback setting, and needs no `VIBRATE` permission. iPads have none: nothing happens.
+- Players load off the main thread, are released with the app, and a failure is silent to the user.
+- No feedback when a screen reader's own gesture only moves focus.
+
+## 2. One pin control, no sheet
+
+States: `OFF` -> `ALERTS` -> `QUIET` -> `OFF`. Every pin control steps to the next: the button on the open card, holding a card on the table
+(600 ms, the ring stays), holding a search result, and their accessibility actions.
+
+- `ALERTS`: gold filled pin with a small red bell. `QUIET`: gold filled pin. `OFF`: outline pin. The pin head on a table card shows the same bell for `ALERTS`.
+- The state is not shown by colour alone, and each state fits its 48 dp target and font scale 2.
+- The button's description says the state and what the next tap does: "Not pinned. Pin with alerts", "Pinned, alerts on. Turn alerts off", "Pinned, alerts off. Unpin".
+- A short line under or beside the button names the new state for about 2 s ("Pinned · alerts on"). No sheet, no dialog of ours.
+- Permission: going to `ALERTS` without the notification permission asks the system once. The pin is saved as `QUIET` until it is granted. Refused or blocked in the system settings: it stays `QUIET`, and a snackbar says so with "Settings". The next tap then unpins.
+- `OFF` shows a snackbar "Unpinned" with "Undo", which restores the pin with its slot, spot, snapshot, badge, recorded changes and state.
+- Fast taps are applied in order; the state shown is always the saved one or one step ahead of it, never skipped.
+- A full table (20 pins) shows the existing full message and stays `OFF`.
+- Existing pins keep their alert setting. `Pin.notify` stays the stored field.
+- `PinSheet` and its strings are removed when nothing uses them.
+
+## 3. Alerts
+
+- Only a pinned card that is on the table sends alerts. A pinned card of a sport that is switched off is not dealt and sends none; its pin and state are kept and return with the sport.
+- The daily check stores the announced changes with the pin (`recorded_changes`, JSON, a new column and migration) with the time they were found. A later alert before the card is opened adds to them; the same number keeps its oldest old value and its newest new value.
+- The alert carries the athlete id and the sport. Both are checked on arrival (the Android activity is exported): the id by the existing pattern, the sport against the known sports. An alert from 1.0 has no sport and still opens.
+- Tapping the alert, or its Open action, opens the app on the table with that card lifted, on its front, from a cold start and while the app runs, with another card open too (that one is put down first). Not on a separate profile screen. A card that is not on the table is lifted as a searched one is.
+- With recorded changes the open card marks each: a changed number has a gold outline, a soft glow (three pulses, or none with reduced motion) and "+1" when it rose; a new team or award marks its timeline row, and the timeline scrolls to the first one. A line names them for screen readers: "New: 54 hundreds, up 1".
+- The marks show when the card is opened any way, not only from the alert, and are cleared when it closes. A change that has no place on the card is named in the line only.
+- `ALERT_LANDED` plays once when the marks appear after an alert was tapped.
+
+## 4. Who may change what
+
+Screens of soccer cards change only as written here. Goldens change only where the pin control, the bell or a mark is visible. No new dependencies.
