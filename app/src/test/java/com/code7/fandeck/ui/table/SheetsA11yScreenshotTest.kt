@@ -12,6 +12,9 @@ import coil3.annotation.ExperimentalCoilApi
 import coil3.asImage
 import coil3.compose.AsyncImagePreviewHandler
 import coil3.compose.LocalAsyncImagePreviewHandler
+import com.code7.fandeck.data.settings.DeckChoice
+import com.code7.fandeck.domain.table.DeckOptions
+import com.code7.fandeck.domain.table.DeckPack
 import com.code7.fandeck.ui.A11yChecks.assertNamedTargets
 import com.code7.fandeck.ui.A11yChecks.assertReadsInOrder
 import com.code7.fandeck.ui.A11yChecks.record
@@ -40,6 +43,13 @@ class SheetsA11yScreenshotTest {
     private val table = InterestSamples.dealt()
     private val pin = PinRequest(TableSamples.athletes.first(), pinned = true, notify = true)
     private val why = InterestSheetState(InterestSamples.rows, forYou = 8, wildcards = 2)
+    private val wc =
+        DeckPack(
+            "soccer-wc2026",
+            "World Cup 2026",
+            listOf("Argentina", "Australia", "Côte d'Ivoire", "United States"),
+        )
+    private val deck = DeckOptions(DeckChoice(wc.packId, "Argentina"), listOf(wc))
 
     @Test
     fun pinSheetLight() = golden("pin_light", darkTheme = false) { PinSheet(it) }
@@ -93,6 +103,34 @@ class SheetsA11yScreenshotTest {
         )
         check(walk.none { it.text.contains("Megan Rapinoe") }) { "The table must be hidden under the sheet" }
     }
+
+    @Test
+    fun deckSheetTalkBackWalk() {
+        show(darkTheme = true) { DeckSheet(it) }
+        val walk = composeTestRule.assertNamedTargets().record("deck_sheet")
+        walk.assertReadsInOrder(
+            "pane: Choose a deck",
+            "Featured",
+            "World Cup 2026",
+            "Team",
+            "All teams",
+            "Argentina",
+            "Deal",
+        )
+        check(walk.none { it.text.contains("Megan Rapinoe") }) { "The table must be hidden under the sheet" }
+    }
+
+    @Test
+    @Config(fontScale = 2f)
+    fun deckSheetFontScale2TalkBackWalk() {
+        show(darkTheme = true) { DeckSheet(it) }
+        val walk = composeTestRule.assertNamedTargets().record("deck_sheet_font2")
+        walk.assertReadsInOrder("pane: Choose a deck", "Featured", "World Cup 2026", "Deal")
+    }
+
+    @Composable
+    private fun DeckSheet(content: @Composable () -> Unit) =
+        DeckSheetHost(options = deck, onChoose = {}, onDismiss = {}, content = content)
 
     @Composable
     private fun PinSheet(content: @Composable () -> Unit) =

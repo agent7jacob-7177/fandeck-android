@@ -21,6 +21,7 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.statusBarsPadding
 import androidx.compose.foundation.layout.systemBars
+import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.layout.windowInsetsPadding
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.selection.selectable
@@ -276,7 +277,7 @@ private fun TeamChip(
         modifier = modifier,
         selected = selected,
         onClick = onClick,
-        label = { Text(label, style = DeckText.Chip, maxLines = 1, overflow = TextOverflow.Ellipsis) },
+        label = { Text(label, Modifier.padding(vertical = 4.dp), style = DeckText.Chip) },
     )
 }
 
@@ -304,6 +305,7 @@ internal fun DeckNote(
     ) {
         Box(
             Modifier
+                .widthIn(min = DeckSpec.Touch)
                 .heightIn(min = DeckSpec.Touch)
                 .clickable(role = Role.Button, onClick = onClick)
                 .testTag("table-deck-note")
