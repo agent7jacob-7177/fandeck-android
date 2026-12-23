@@ -26,6 +26,22 @@ to content/v1/<path>: it bumps the pack's version in `extra_packs`, writes pack_
 pack_version into the pack file, and copies only index.json into the app's assets (extra packs are
 downloaded, never bundled).
 
+`--build-sport-pack` publishes the star pack of cricket, basketball, tennis, baseball or american_football
+(DATA_FORMAT sections 3 `sport_packs` and 4b), in one step, from the approved drafts in content/athletes/<sport>/:
+
+    python3 tools/content/build_pack.py --build-sport-pack cricket --pack-id cricket-stars \\
+        --title "Cricket stars" --featured [--list cricket_stars.csv]
+
+It writes content/v1/<sport>/stars.json with the athletes in the order of the list (default
+content/lists/<sport>_stars.csv), in the format validate.py demands of a featured sport pack: every athlete
+`reviewed: true` and `review.status: approved`, `review.evidence` left out. One player of the list who is not
+approved (or has no draft) stops the build with his name, and nothing is written. Then it adds or bumps the
+`sport_packs` entry in content/v1/index.json (`pack_version` only goes up; count, path, title, featured) and
+copies only index.json to the app's assets: sport packs are never bundled. `packs`, `extra_packs`,
+`club_decks` and every soccer file stay as they are, and soccer is refused. Soccer's normalisation rules and
+curated overrides are not applied: award names, positions and career_stats go out exactly as in the draft.
+It ends by running validate.py; the exit code is not 0 when that fails.
+
 `--register-club-deck` lists a deck that is a view over the extra packs by club (DATA_FORMAT section 3,
 `club_decks`), from the `team` column of a content/lists/ file:
 
@@ -559,6 +575,94 @@ def register_extra_pack(path: str, pack_id: str, title: str) -> dict:
     return {"pack_id": pack_id, "pack_version": version, "count": len(athletes), "validate_ok": _run_validate()}
 
 
+SPORT_PACK_SPORTS = ("cricket", "basketball", "tennis", "baseball", "american_football")
+PACK_ID_RE = re.compile(r"^[a-z0-9][a-z0-9-]{0,63}$")
+
+
+def build_sport_pack(sport: str, pack_id: str, title: str, featured: bool = False, list_csv: str | None = None) -> dict:
+    """Write content/v1/<sport>/stars.json and list it in `sport_packs` (see the module docstring).
+
+    Raises ValueError, before anything is written, for soccer or an unknown sport, a bad pack_id or title, a
+    list player without an approved draft (the message names them), or a clash in index.json. Returns a
+    summary with `pack_version`, `count` and whether validate.py passed (`validate_ok`).
+    """
+    import csv
+
+    if sport == "soccer":
+        raise ValueError("soccer has no sport pack: its packs are packs, extra_packs and club_decks")
+    if sport not in SPORT_PACK_SPORTS:
+        raise ValueError(f"'{sport}' is not one of {', '.join(SPORT_PACK_SPORTS)}")
+    if not PACK_ID_RE.fullmatch(pack_id or "") or not (title or "").strip():
+        raise ValueError("a sport pack needs a pack_id like 'cricket-stars' and a title")
+    with open(BASE / "content" / "lists" / (list_csv or f"{sport}_stars.csv"), newline="", encoding="utf-8") as f:
+        rows = list(csv.DictReader(f))
+    drafts = {a["id"]: a for a in _load_all_athletes(sport) if a.get("id")}
+    athletes, blocked, seen = [], [], set()
+    for row in rows:
+        qid = (row.get("qid") or "").strip()
+        if not qid:
+            blocked.append(f"{row.get('name')} (no QID)")
+            continue
+        if qid in seen:
+            continue
+        seen.add(qid)
+        ath = drafts.get(qid)
+        review = (ath or {}).get("review")
+        status = review.get("status") if isinstance(review, dict) else None
+        if ath is None or status != "approved" or ath.get("reviewed") is not True or ath.get("sport") != sport:
+            blocked.append(f"{row.get('name')} ({qid}: {'no draft' if ath is None else status or 'no review'})")
+            continue
+        athletes.append(dict(ath, review={k: v for k, v in review.items() if k != "evidence"}))
+    if blocked:
+        raise ValueError(f"{len(blocked)} player(s) of the list are not approved, nothing written: " + "; ".join(blocked))
+    if not athletes:
+        raise ValueError("the list is empty")
+
+    index = _load_json(INDEX_PATH)
+    if sport not in {s.get("id") for s in index.get("sports", [])}:
+        raise ValueError(f"sport '{sport}' is not listed in index.json")
+    path = f"{sport}/stars.json"
+    refs = index.get("sport_packs") or []
+    if pack_id in {p.get("pack_id") for p in index.get("extra_packs", [])} | {
+            d.get("deck_id") for d in index.get("club_decks", [])}:
+        raise ValueError(f"{pack_id} is already an extra pack or club deck")
+    mine = next((r for r in refs if r.get("pack_id") == pack_id), None)
+    if mine and (mine.get("sport"), mine.get("path")) != (sport, path):
+        raise ValueError(f"{pack_id} is already listed for {mine.get('sport')} at {mine.get('path')}")
+    if any(r.get("path") == path and r.get("pack_id") != pack_id for r in refs):
+        raise ValueError(f"{path} is already listed under another pack_id")
+    if featured and any(r.get("sport") == sport and r.get("featured") is True and r.get("pack_id") != pack_id
+                        for r in refs):
+        raise ValueError(f"{sport} already has another featured sport pack")
+    pack_path = V1_DIR / path
+    old_file = _load_json(pack_path).get("pack_version", 0) if pack_path.exists() else 0
+    old = max((mine or {}).get("pack_version", 0), old_file if isinstance(old_file, int) else 0)
+    version = old + 1
+    pack = {
+        "schema_version": 1,
+        "pack_id": pack_id,
+        "pack_version": version,
+        "sport": sport,
+        "title": title,
+        "generated_at": datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
+        "licence": "CC BY-SA 4.0",
+        "athletes": athletes,
+    }
+    entry = {"sport": sport, "pack_id": pack_id, "pack_version": version, "count": len(athletes), "path": path,
+             "title": title, "featured": featured}
+    if mine:
+        refs = [entry if r is mine else r for r in refs]
+    else:
+        refs = refs + [entry]
+    index["sport_packs"] = refs
+    _write_json(pack_path, pack)
+    _write_json(INDEX_PATH, index)
+    _copy_to_assets(INDEX_PATH, ASSETS_DIR / "index.json")  # only the index: sport packs are never bundled
+    print(f"Wrote {pack_path} ({len(athletes)} athletes); listed {pack_id} version {version}")
+    return {"pack_id": pack_id, "pack_version": version, "count": len(athletes), "path": path,
+            "validate_ok": _run_validate()}
+
+
 def register_club_deck(deck_id: str, title: str, list_csv: str, sport: str) -> dict:
     """List (or replace) a club deck in index.json from the `team` column of content/lists/<list_csv>."""
     import csv
@@ -683,9 +787,13 @@ def main() -> None:
     parser = argparse.ArgumentParser(description="Build a FanDeck sport pack")
     parser.add_argument(
         "--sport",
-        default="soccer",
+        default=None,
         help="Sport id to build (default: soccer)",
     )
+    parser.add_argument("--build-sport-pack", metavar="SPORT",
+                        help="Write and list the star pack of cricket, basketball, tennis, baseball or "
+                             "american_football (needs --pack-id and --title; --featured, --list optional)")
+    parser.add_argument("--featured", action="store_true", help="--build-sport-pack: the sport's featured star pack")
     parser.add_argument(
         "--approve",
         action="store_true",
@@ -706,10 +814,24 @@ def main() -> None:
         help="Write the extra pack content/v1/PATH from checked drafts (needs --athletes-dir, --list, --pack-id, --title)",
     )
     parser.add_argument("--athletes-dir", help="Directory under content/athletes/ with the extra pack's drafts")
-    parser.add_argument("--list", help="CSV under content/lists/ with the extra pack's rows (team, squad_number)")
+    parser.add_argument("--list", help="CSV under content/lists/ with the pack's rows (--build-extra: team, squad_number; --build-sport-pack: default <sport>_stars.csv)")
     parser.add_argument("--strip-evidence", action="store_true", help="Leave review.evidence out of the extra pack")
     parser.add_argument("--exclude", default="", help="Comma-separated QIDs to leave out of --build-extra (held cards)")
     args = parser.parse_args()
+
+    if args.build_sport_pack:
+        if not (args.pack_id and args.title):
+            parser.error("--build-sport-pack needs --pack-id and --title")
+        if args.sport not in (None, args.build_sport_pack):
+            parser.error("--sport does not go with --build-sport-pack")
+        try:
+            result = build_sport_pack(args.build_sport_pack, args.pack_id, args.title, args.featured, args.list)
+        except ValueError as exc:
+            print(f"error: {exc}", file=sys.stderr)
+            sys.exit(2)
+        print(json.dumps(result, indent=2))
+        sys.exit(0 if result["validate_ok"] else 1)
+    args.sport = args.sport or "soccer"
 
     if args.build_extra:
         if not (args.athletes_dir and args.list and args.pack_id and args.title):

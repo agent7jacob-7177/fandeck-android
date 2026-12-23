@@ -23,6 +23,10 @@ Decision file (one per shard), a JSON list:
                  "text": "...", "date": "YYYY[-MM[-DD]]", "kind": "...", "reason": "..."}]}]
 `n` is the item's index in the export; an item missing from `items` is kept.
 
+A star list (cricket, basketball, tennis, baseball, american_football) has no team: export, apply and page
+work the same with a check report whose entries have `team: null`; the page spreads its sample over the list's
+`group` and shows the card without a team or number.
+
 Usage:
     python3 tools/content/spot_check.py export --athletes-dir soccer-wc2026 \\
         --report content/review/wc2026_check.json --out /tmp/shards --shards 8
@@ -365,24 +369,26 @@ def choose_cards(athletes: dict, entries: dict, records: dict, count: int = 20, 
     ]
     picked: list[str] = []
     teams: set[str] = set()
+    # A star list has no team: spread over the list's group (current, legend) instead.
+    spread = lambda q: entries[q].get("team") or entries[q].get("group") or ""  # noqa: E731
     for wanted, pred in quotas:
         got = 0
         for strict in (True, False):
             for q in approved:
                 if got >= wanted or len(picked) >= count:
                     break
-                if q in picked or (strict and entries[q]["team"] in teams):
+                if q in picked or (strict and spread(q) in teams):
                     continue
                 if pred(athletes[q], entries[q], records[q]):
                     picked.append(q)
-                    teams.add(entries[q]["team"])
+                    teams.add(spread(q))
                     got += 1
     for q in approved:
         if len(picked) >= count:
             break
-        if q not in picked and entries[q]["team"] not in teams:
+        if q not in picked and spread(q) not in teams:
             picked.append(q)
-            teams.add(entries[q]["team"])
+            teams.add(spread(q))
     return picked
 
 
@@ -456,10 +462,12 @@ def _render_card(ath: dict, entry: dict, record: dict, photo_cache: Path) -> str
         tags.append(f'<span class="tag {cls}">{_esc(kind)}</span>')
     number = f' #{ath["squad_number"]}' if ath.get("squad_number") else ""
     flags = ", ".join(entry.get("review_flags", [])) or "none"
+    team = f'{ath["team"]}{number}' if ath.get("team") else ""  # a star list has no team
+    desc = " · ".join(x for x in (team, ", ".join(ath.get("positions", []))) if x)
     parts = [
         '<div class="card">', '<div class="card-header">', img, "<div>",
         f'<div><span class="card-name">{_esc(ath["name"])}</span></div>',
-        f'<div class="card-desc">{_esc(ath.get("team"))}{_esc(number)} · {_esc(", ".join(ath.get("positions", [])))}'
+        f'<div class="card-desc">{_esc(desc)}'
         f' · born {_esc(ath.get("birth_date") or "?")} · {_esc(ath["id"])}</div>',
         f"<div>{''.join(tags)}</div>", "</div>", "</div>",
     ]
@@ -535,7 +543,7 @@ def page(athletes_dir: str, report: Path, log_path: Path, out: Path, count: int)
     chosen = choose_cards(athletes, entries, records, count)
     out.write_text(render_page(chosen, athletes, entries, records, totals, BASE / "content" / ".cache" / "review_thumbs",
                                f"{rep.get('title') or 'World Cup 2026'} pack: spot-check sample"), encoding="utf-8")
-    print(f"wrote {out}: {', '.join(athletes[q]['name'] + ' (' + entries[q]['team'] + ')' for q in chosen)}")
+    print(f"wrote {out}: {', '.join(athletes[q]['name'] + ' (' + (entries[q].get('team') or entries[q].get('group') or '-') + ')' for q in chosen)}")
     return chosen
 
 
