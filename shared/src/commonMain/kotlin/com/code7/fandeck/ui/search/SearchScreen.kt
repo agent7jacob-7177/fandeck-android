@@ -87,6 +87,7 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.code7.fandeck.data.model.Athlete
 import com.code7.fandeck.data.user.Pin
 import com.code7.fandeck.data.wikidata.SearchHit
+import com.code7.fandeck.domain.table.key
 import com.code7.fandeck.resources.Res
 import com.code7.fandeck.resources.pin_hold_action
 import com.code7.fandeck.resources.search_clear
@@ -160,7 +161,7 @@ fun SearchScreen(
     var spot by remember { mutableStateOf<CardSpot?>(null) }
     val request =
         held?.let { athlete ->
-            val pin = pins.firstOrNull { it.athleteId == athlete.id }
+            val pin = pins.firstOrNull { it.key == athlete.key }
             PinRequest(athlete, pinned = pin != null, notify = pin?.notify == true)
         }
     BackHandler(enabled = !covered && held == null, onBack = onClose)
@@ -388,8 +389,8 @@ private fun LazyListScope.results(
     status: SearchUiState.Status.Results,
     actions: CardActions,
 ) {
-    val featured = status.hits.filter { it.id in status.featuredIds }
-    val live = status.hits.filter { it.id !in status.featuredIds }
+    val featured = status.hits.filter { it.key in status.featuredIds }
+    val live = status.hits.filter { it.key !in status.featuredIds }
     if (featured.isNotEmpty()) {
         item { SectionLabel(stringResource(Res.string.search_featured, featured.size)) }
         item {
@@ -398,12 +399,12 @@ private fun LazyListScope.results(
                 contentPadding = PaddingValues(horizontal = 32.dp, vertical = 18.dp),
                 horizontalArrangement = Arrangement.spacedBy(22.dp),
             ) {
-                itemsIndexed(featured, key = { _, hit -> hit.id }) { index, hit ->
+                itemsIndexed(featured, key = { _, hit -> hit.key }) { index, hit ->
                     // The pack athlete, so the card shows what the table's card shows.
                     val tilt = if (index % 2 == 0) SearchSpec.TILT_LEFT else SearchSpec.TILT_RIGHT
                     // A featured hit is a reviewed pack athlete, so a stand-in card carries no "Unreviewed" tag.
                     ResultCard(
-                        status.athletes[hit.id] ?: hit.toAthlete().copy(reviewed = true),
+                        status.athletes[hit.key] ?: hit.toAthlete().copy(reviewed = true),
                         tilt,
                         actions,
                         Modifier.testTag("search-result-$index"),
@@ -414,7 +415,7 @@ private fun LazyListScope.results(
     }
     if (live.isNotEmpty()) {
         item { SectionLabel(stringResource(Res.string.search_live)) }
-        itemsIndexed(live, key = { _, hit -> hit.id }) { index, hit ->
+        itemsIndexed(live, key = { _, hit -> hit.key }) { index, hit ->
             HitRow(hit, actions.open, Modifier.testTag("search-live-result-$index"))
         }
     }
@@ -470,7 +471,7 @@ private fun ResultCard(
                         onLongClick = { actions.hold(athlete) },
                     ) {
                         spot?.let(actions.spot)
-                        actions.open(athlete.id)
+                        actions.open(athlete.key)
                     },
         ) {
             TableCard(athlete = athlete, width = SearchSpec.CardWidth)
@@ -498,7 +499,7 @@ private fun HitRow(
                 .fillMaxWidth()
                 .heightIn(min = SearchSpec.Touch)
                 .background(colors.onBackground.copy(alpha = SearchSpec.ROW_FILL), shape)
-                .clickable(role = Role.Button) { onClick(hit.id) }
+                .clickable(role = Role.Button) { onClick(hit.key) }
                 .padding(horizontal = 14.dp, vertical = 9.dp),
         horizontalArrangement = Arrangement.spacedBy(10.dp),
         verticalAlignment = Alignment.CenterVertically,

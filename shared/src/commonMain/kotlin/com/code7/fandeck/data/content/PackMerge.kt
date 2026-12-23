@@ -3,6 +3,7 @@ package com.code7.fandeck.data.content
 import com.code7.fandeck.data.englishCollator
 import com.code7.fandeck.data.model.Athlete
 import com.code7.fandeck.data.model.Pack
+import com.code7.fandeck.domain.table.CardKey
 
 /**
  * Merges the featured packs with the extra packs (DATA_FORMAT section 3, `extra_packs`): each QID
@@ -27,16 +28,25 @@ object PackMerge {
         return merged.values.toList() + bySport.values
     }
 
-    /** The athlete with [id], featured first, then the extra packs by `pack_id`; null when none has it. */
+    /**
+     * The athlete named by [key] (a [CardKey], so a bare QID is the soccer card, or the first of any
+     * sport when no soccer card has it), featured first, then the extra packs by `pack_id`, then the
+     * sport packs; null when none has it.
+     */
     fun athlete(
-        id: String,
+        key: String,
         featured: Collection<Pack>,
         extras: Map<String, Pack>,
         sportPacks: List<Pack> = emptyList(),
-    ): Athlete? =
-        featured.firstNotNullOfOrNull { pack -> pack.athletes.firstOrNull { it.id == id } }
-            ?: byPackId(extras).firstNotNullOfOrNull { pack -> pack.athletes.firstOrNull { it.id == id } }
-            ?: sportPacks.firstNotNullOfOrNull { pack -> pack.athletes.firstOrNull { it.id == id } }
+    ): Athlete? {
+        val id = CardKey.idOf(key)
+        val sport = CardKey.sportOf(key)
+        val packs = featured + byPackId(extras) + sportPacks
+        return packs.firstNotNullOfOrNull { pack -> pack.athletes.firstOrNull { it.id == id && it.sport == sport } }
+            ?: packs
+                .takeIf { CardKey.SEPARATOR !in key }
+                ?.firstNotNullOfOrNull { pack -> pack.athletes.firstOrNull { it.id == id } }
+    }
 
     /**
      * The athletes of extra pack [pack] whose `team` is [team] (all of them for null), each QID once,

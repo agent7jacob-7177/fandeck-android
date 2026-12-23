@@ -7,6 +7,7 @@ import com.code7.fandeck.data.content.ContentRepository
 import com.code7.fandeck.data.content.athletes
 import com.code7.fandeck.data.model.Athlete
 import com.code7.fandeck.data.wikidata.SearchHit
+import com.code7.fandeck.domain.table.key
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.MutableStateFlow
@@ -26,7 +27,8 @@ data class SearchUiState(
         data object Loading : Status
 
         /**
-         * [athletes] are the featured hits' pack athletes, so their cards match the table's.
+         * [featuredIds] and the keys of [athletes] are `CardKey`s; [athletes] are the featured hits'
+         * pack athletes, so their cards match the table's.
          * [offline]: the live search failed, and these are the bundled matches only.
          */
         data class Results(
@@ -85,21 +87,21 @@ class SearchViewModel(
             }
     }
 
-    /** [hits] with the reviewed pack athletes (by id, not by name) first, as featured. */
+    /** [hits] with the reviewed pack athletes (by card key, not by name) first, as featured. */
     private fun results(
         hits: List<SearchHit>,
         offline: Boolean = false,
     ): SearchUiState.Status.Results {
-        val ids = hits.mapTo(mutableSetOf()) { it.id }
+        val keys = hits.mapTo(mutableSetOf()) { it.key }
         // Only reviewed pack athletes are featured; an extra pack's unreviewed athlete (task 534)
         // is listed like a live hit, with the "Unreviewed" tag.
         val athletes =
             content
                 ?.athletes()
-                ?.filter { it.reviewed && it.id in ids }
-                ?.associateBy { it.id }
+                ?.filter { it.reviewed && it.key in keys }
+                ?.associateBy { it.key }
                 .orEmpty()
-        val (featured, live) = hits.partition { it.id in athletes }
+        val (featured, live) = hits.partition { it.key in athletes }
         return SearchUiState.Status.Results(featured + live, athletes.keys.toSet(), athletes, offline)
     }
 

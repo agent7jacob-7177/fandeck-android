@@ -53,6 +53,7 @@ class SettingsRepository(
         private val DEALT_FOR_YOU_HIDDEN_KEY = booleanPreferencesKey("dealt_for_you_hidden")
         private val DECK_PACK_KEY = stringPreferencesKey("deck_pack")
         private val DECK_TEAM_KEY = stringPreferencesKey("deck_team")
+        private val SPORT_FILTER_KEY = stringPreferencesKey("sport_filter")
 
         /** The seen list's key for [deck] (task 556): `seen/featured`, `seen/<pack>` or `seen/<pack>/<team>`. */
         internal fun seenKey(deck: DeckChoice): Preferences.Key<Set<String>> =
@@ -135,6 +136,18 @@ class SettingsRepository(
             } else {
                 preferences[DECK_TEAM_KEY] = deck.team
             }
+        }
+    }
+
+    /** The sport the table's chips last chose; null is "All". */
+    val sportFilter: Flow<String?> =
+        dataStore.data
+            .map { preferences -> preferences[SPORT_FILTER_KEY] }
+            .onEmpty { emit(null) }
+
+    suspend fun setSportFilter(sport: String?) {
+        dataStore.edit { preferences ->
+            if (sport == null) preferences.remove(SPORT_FILTER_KEY) else preferences[SPORT_FILTER_KEY] = sport
         }
     }
 

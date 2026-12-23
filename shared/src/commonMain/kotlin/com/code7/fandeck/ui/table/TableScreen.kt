@@ -38,6 +38,7 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.SideEffect
 import androidx.compose.runtime.derivedStateOf
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.key
@@ -105,6 +106,7 @@ import com.code7.fandeck.data.model.Athlete
 import com.code7.fandeck.data.user.TableSpot
 import com.code7.fandeck.domain.table.CardPlacement
 import com.code7.fandeck.domain.table.LayoutConfig
+import com.code7.fandeck.domain.table.key
 import com.code7.fandeck.domain.table.layoutTable
 import com.code7.fandeck.resources.Res
 import com.code7.fandeck.resources.about_overflow
@@ -205,6 +207,9 @@ internal object TableSpec {
     const val PHONE_COLUMNS = 4
 
     const val TOP_BAR = 52
+
+    /** The sport chips row's height in dp: 48 for the touch targets, and the gap to the cards. */
+    const val SPORT_CHIPS = 52
     const val DEAL_MILLIS = 850
     const val STAGGER_MILLIS = 300
     const val TOAST_MILLIS = 4_000L
@@ -480,7 +485,7 @@ internal object TableGeometry {
             layoutTable(count, area.width, area.height, seed, pinnedSlots, LayoutConfig(area.columns), area.bottom)
                 .associateBy { it.index }
         return cards.mapIndexed { index, card ->
-            kept[card.athlete.id]?.takeIf { card.pinned } ?: placements.getValue(index).let {
+            kept[card.athlete.key]?.takeIf { card.pinned } ?: placements.getValue(index).let {
                 val x = insideEdges(it.x + (columnWidth - cardWidth) / 2, it.rotation, cardWidth, area)
                 CardBox(x, rowTop(it.y, it.row, count, cardWidth, area), it.rotation, it.column, it.row)
             }
@@ -494,7 +499,7 @@ internal object TableGeometry {
         area: TableArea,
         count: Int,
     ): Pair<Int, Int>? {
-        val keptBox = kept[card.athlete.id]
+        val keptBox = kept[card.athlete.key]
         val slot = card.slot?.takeIf { it >= 0 && it / area.columns < rows(count, area) }
         return keptBox?.let { it.column to it.row } ?: slot?.let { it % area.columns to it / area.columns }
     }
@@ -513,7 +518,7 @@ internal object TableGeometry {
     ): Map<String, Int> {
         if (!animate) return emptyMap()
         return cards
-            .map { it.athlete.id }
+            .map { it.athlete.key }
             .filter { it !in stayed }
             .withIndex()
             .associate { (order, id) -> id to order }
@@ -652,7 +657,8 @@ private fun TableWithSheets(
     val spots = remember { mutableStateMapOf<String, CardSpot>() }
     var origin by remember { mutableStateOf<CardSpot?>(null) }
     val liftedId = liftedId(overlay)
-    val closingId = (overlay as? CardOverlayUiState.Open)?.takeIf { it.closing }?.athlete?.id
+    SideEffect { viewModel.lifted = overlay != CardOverlayUiState.Closed }
+    val closingId = (overlay as? CardOverlayUiState.Open)?.takeIf { it.closing }?.athlete?.key
     var pinId by rememberSaveable { mutableStateOf<String?>(null) }
     val pinRequest = rememberPinRequest(pinId, state, overlayViewModel)
     var why by rememberSaveable { mutableStateOf(false) }
@@ -664,7 +670,7 @@ private fun TableWithSheets(
                     overlayActions(
                         overlayViewModel,
                         close = closeCard(overlayViewModel, viewModel) { if (search != null) onSearchDone() },
-                        pin = { pinId = (overlay as? CardOverlayUiState.Open)?.athlete?.id },
+                        pin = { pinId = (overlay as? CardOverlayUiState.Open)?.athlete?.key },
                     ) { origin = null },
                 origin = origin,
                 target = closingId?.let { spots[it] },
@@ -687,6 +693,7 @@ private fun TableWithSheets(
                     onCardHold = { id -> if (overlay == CardOverlayUiState.Closed) pinId = id },
                     onKeepSlot = viewModel::keepSlot,
                     onKeepSpot = viewModel::keepSpot,
+                    onSportChoose = viewModel::chooseSport,
                     onColumns = { viewModel.columns = it },
                     onCapacity = { viewModel.cardCount = it },
                     interestActions = interestActions(viewModel, openDeck, onAbout, onSettings) { why = true },
@@ -735,7 +742,7 @@ private fun interestActions(
 /** The card that is up off the table, and so drawn there as a gap; null when none is. */
 private fun liftedId(overlay: CardOverlayUiState): String? =
     when (overlay) {
-        is CardOverlayUiState.Open -> overlay.athlete.id.takeUnless { overlay.closing }
+        is CardOverlayUiState.Open -> overlay.athlete.key.takeUnless { overlay.closing }
         is CardOverlayUiState.Loading -> overlay.id
         is CardOverlayUiState.Failed -> overlay.id
         CardOverlayUiState.Closed -> null
@@ -804,9 +811,9 @@ private fun rememberPinRequest(
     val overlay by overlayViewModel.state.collectAsStateWithLifecycle()
     val pins by overlayViewModel.pins.collectAsStateWithLifecycle()
     val athlete =
-        (table as? TableUiState.Dealt)?.cards?.firstOrNull { it.athlete.id == id }?.athlete
-            ?: (overlay as? CardOverlayUiState.Open)?.athlete?.takeIf { it.id == id }
-    val pin = pins.firstOrNull { it.athleteId == id }
+        (table as? TableUiState.Dealt)?.cards?.firstOrNull { it.athlete.key == id }?.athlete
+            ?: (overlay as? CardOverlayUiState.Open)?.athlete?.takeIf { it.key == id }
+    val pin = pins.firstOrNull { it.key == id }
     return athlete?.let { PinRequest(it, pinned = pin != null, notify = pin?.notify == true) }
 }
 
@@ -844,6 +851,7 @@ fun TableContent(
     offline: Boolean = false,
     onCapacity: (Int) -> Unit = {},
     onKeepSpot: (String, TableSpot) -> Unit = { _, _ -> },
+    onSportChoose: (String?) -> Unit = {},
 ) {
     val tilt = rememberTableTilt(enabled = overlay.drift && !reduceMotion)
     CompositionLocalProvider(LocalTableTilt provides tilt) {
@@ -862,6 +870,7 @@ fun TableContent(
             reduceMotion,
             modifier,
             offline,
+            onSportChoose,
         )
     }
 }
@@ -876,6 +885,7 @@ private fun TableLayers(
     reduceMotion: Boolean,
     modifier: Modifier,
     offline: Boolean = false,
+    onSportChoose: (String?) -> Unit = {},
 ) {
     val overlay = actions.overlay
     val darkTheme = MaterialTheme.colorScheme.background.luminance() < TableSpec.DARK_LUMINANCE
@@ -884,7 +894,10 @@ private fun TableLayers(
     // The cards lie below the banner, as in screen 10. Kept while the overlay hides the banner, so
     // the cards do not move under a lifted card; a banner the user hid gives its room back.
     var bannerHeight by remember { mutableFloatStateOf(0f) }
-    val bannerClear = if (banner) (bannerHeight + TableSpec.BANNER_GAP).dp else 0.dp
+    val chips = dealt?.sportChips
+    // The chips take room under the top bar, above the banner, and stay (like the banner) under the overlay.
+    val chipsClear = if (chips != null) TableSpec.SPORT_CHIPS.dp else 0.dp
+    val bannerClear = (if (banner) (bannerHeight + TableSpec.BANNER_GAP).dp else 0.dp) + chipsClear
     Box(modifier = modifier.fillMaxSize()) {
         TableSurface(TableTokens.surface(darkTheme), Modifier.fillMaxSize())
         BoxWithConstraints(
@@ -923,7 +936,9 @@ private fun TableLayers(
             val learned = dealt?.interests?.isNotEmpty() == true
             val hidden = dealt?.personalised == true && dealt.bannerHidden
             val menu = OverflowState(canReset = learned, canShowBanner = learned && hidden)
-            TableBars(dealt?.takeIf { banner }, menu, onSearch, interestActions) { bannerHeight = it }
+            TableBars(dealt?.takeIf { banner }, menu, onSearch, interestActions, chips, onSportChoose) {
+                bannerHeight = it
+            }
         }
     }
 }
@@ -972,8 +987,11 @@ private fun TableBars(
     menu: OverflowState,
     onSearch: () -> Unit,
     interestActions: TableInterestActions,
+    chips: SportChips?,
+    onSportChoose: (String?) -> Unit,
     onBannerHeight: (Float) -> Unit,
 ) {
+    val chipsClear = if (chips != null) TableSpec.SPORT_CHIPS.dp else 0.dp
     if (forYou != null) {
         val density = LocalDensity.current
         DealtForYouBanner(
@@ -985,9 +1003,18 @@ private fun TableBars(
                 Modifier
                     .semantics { traversalIndex = TableSpec.BANNER_ORDER }
                     .statusBarsPadding()
-                    .padding(start = 12.dp, top = TableSpec.TOP_BAR.dp, end = 12.dp)
+                    .padding(start = 12.dp, top = TableSpec.TOP_BAR.dp + chipsClear, end = 12.dp)
                     .tabletWidth()
                     .onSizeChanged { onBannerHeight(with(density) { it.height.toDp().value }) },
+        )
+    }
+    if (chips != null) {
+        SportChipsRow(
+            chips,
+            onSportChoose,
+            Modifier.statusBarsPadding().padding(top = TableSpec.TOP_BAR.dp).semantics {
+                traversalIndex = TableSpec.BAR_ORDER
+            },
         )
     }
     TopBar(
@@ -1094,7 +1121,7 @@ private fun DealtCards(
     val total = state.cards.size
     val deal =
         remember(state.number, area, TableGeometry.rows(total, area)) {
-            val pinnedIds = dealtCards.filter { it.pinned }.mapTo(mutableSetOf()) { it.athlete.id }
+            val pinnedIds = dealtCards.filter { it.pinned }.mapTo(mutableSetOf()) { it.athlete.key }
             val kept = resting.filterKeys { it in pinnedIds }
             val boxes = TableGeometry.boxes(dealtCards, state.seed, area, kept, total)
             resting.clear()
@@ -1102,14 +1129,14 @@ private fun DealtCards(
         }
     // Cards put down from the overlay since the deal, each in a free slot; the dealt cards stay put.
     val extras = state.cards.drop(state.dealtCount)
-    val extraIds = extras.map { it.athlete.id }
+    val extraIds = extras.map { it.athlete.key }
     val landed = remember(deal, extraIds) { TableGeometry.landingBoxes(deal.boxes, extras, state.seed, area) }
     val dealt = DealLayout(deal.boxes + landed, deal.stayed)
-    state.cards.zip(dealt.boxes).forEach { (card, box) -> if (card.pinned) resting[card.athlete.id] = box }
+    state.cards.zip(dealt.boxes).forEach { (card, box) -> if (card.pinned) resting[card.athlete.key] = box }
     // A card pinned without a slot (dealt, put down, or pinned on the overlay) saves the one it lies in.
     val unsaved = state.cards.zip(dealt.boxes).filter { (card, _) -> card.pinned && card.slot == null }
     LaunchedEffect(state.number, unsaved) {
-        unsaved.forEach { (card, box) -> actions.grid.keepSlot(card.athlete.id, TableGeometry.slot(box, area)) }
+        unsaved.forEach { (card, box) -> actions.grid.keepSlot(card.athlete.key, TableGeometry.slot(box, area)) }
     }
     val cardWidth = TableGeometry.cardWidth(state.cards.size, area)
     val deckTop = height - TableSpec.DECK_STRIP
@@ -1148,11 +1175,11 @@ private fun KeepDroppedSpots(
     keepSpot: (String, TableSpot) -> Unit,
 ) {
     val unsaved =
-        cards.filter { (card, _) -> card.pinned && card.spot == null && drag.moved.isMoved(card.athlete.id) }
+        cards.filter { (card, _) -> card.pinned && card.spot == null && drag.moved.isMoved(card.athlete.key) }
     LaunchedEffect(unsaved) {
         unsaved.forEach { (card, box) ->
-            val at = drag.moved.shown(card.athlete.id, box, drag.cardWidth, drag.area)
-            keepSpot(card.athlete.id, TableGeometry.toSpot(at.x, at.y, drag.cardWidth, drag.area))
+            val at = drag.moved.shown(card.athlete.key, box, drag.cardWidth, drag.area)
+            keepSpot(card.athlete.key, TableGeometry.toSpot(at.x, at.y, drag.cardWidth, drag.area))
         }
     }
 }
@@ -1206,9 +1233,9 @@ private fun CardList(
         },
     ) {
         state.cards.zip(boxes).forEachIndexed { index, (card, dealtBox) ->
-            key(state.number, card.athlete.id) {
+            key(state.number, card.athlete.key) {
                 val presses = remember { MutableInteractionSource() }
-                val id = card.athlete.id
+                val id = card.athlete.key
                 // A pinned card lies where it was last dropped, in this deal or an earlier one (task 555).
                 val frame = DragFrame(dealtBox, drag.cardWidth, drag.area, card.spot.takeIf { card.pinned })
                 val box = frame.shown(id, drag.moved)
@@ -1231,8 +1258,8 @@ private fun CardList(
                                     indication = LocalIndication.current,
                                     onClickLabel = pickUp,
                                     onLongClickLabel = pinLabel,
-                                    onLongClick = { actions.cardHold(card.athlete.id) },
-                                ) { actions.cardClick(card.athlete.id) },
+                                    onLongClick = { actions.cardHold(card.athlete.key) },
+                                ) { actions.cardClick(card.athlete.key) },
                     )
                 }
             }
@@ -1286,7 +1313,7 @@ private fun FlyingCard(
     val showBack by remember { derivedStateOf { TableGeometry.flipAngle(time.value) > TableSpec.QUARTER_TURN } }
     val density = LocalDensity.current
     val tilt = LocalTableTilt.current
-    val depth = remember(card.athlete.id) { cardDepth(card.athlete.id) }
+    val depth = remember(card.athlete.key) { cardDepth(card.athlete.key) }
     Box(
         modifier
             .graphicsLayer {

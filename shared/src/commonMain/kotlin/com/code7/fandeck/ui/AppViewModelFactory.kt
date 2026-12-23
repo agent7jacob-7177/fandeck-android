@@ -52,6 +52,9 @@ object AppViewModelFactory {
                     online = container.online,
                     deck = container.settingsRepository.deck,
                     saveDeck = container.settingsRepository::setDeck,
+                    followedSports = container.settingsRepository.followedSports,
+                    sportFilter = container.settingsRepository.sportFilter,
+                    saveSportFilter = container.settingsRepository::setSportFilter,
                     seen = seenCards(container.settingsRepository),
                 )
             }
