@@ -106,18 +106,6 @@
       "kind": "milestone",
       "text": "Sharapova became the first Asian and Russian woman to hold the world No. 1 ranking.",
       "source_url": "https://en.wikipedia.org/wiki/Maria_Sharapova"
-    },
-    {
-      "date": "2012",
-      "kind": "milestone",
-      "text": "Sharapova won the French Open, completing the career Grand Slam.",
-      "source_url": "https://en.wikipedia.org/wiki/Maria_Sharapova"
-    },
-    {
-      "date": "2020",
-      "kind": "retirement",
-      "text": "Maria Sharapova retired from professional tennis.",
-      "source_url": "https://en.wikipedia.org/wiki/Maria_Sharapova"
     }
   ],
   "links": {
@@ -132,7 +120,7 @@
     "https://commons.wikimedia.org/wiki/File:Sharapova2016.jpg"
   ],
   "review": {
-    "status": "draft",
+    "status": "checked",
     "flags": [],
     "evidence": [
       {
@@ -183,12 +171,16 @@
       {
         "type": "event",
         "text": "Sharapova won the French Open, completing the career Grand Slam.",
-        "quote": "Sharapova claimed the 2012 French Open to complete the career Grand Slam"
+        "quote": "Sharapova claimed the 2012 French Open to complete the career Grand Slam",
+        "rejected": true,
+        "reason": "check: same quote as a kept fact"
       },
       {
         "type": "event",
         "text": "Maria Sharapova retired from professional tennis.",
-        "quote": "Sharapova retired from the sport in 2020."
+        "quote": "Sharapova retired from the sport in 2020.",
+        "rejected": true,
+        "reason": "check: same quote as a kept fact"
       },
       {
         "type": "fact",
@@ -200,7 +192,8 @@
         "text": "She completed the career Grand Slam by winning the 2012 French Open.",
         "quote": "Sharapova claimed the 2012 French Open to complete the career Grand Slam"
       }
-    ]
+    ],
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
   },
   "career_stats": [
     {

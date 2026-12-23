@@ -162,10 +162,6 @@
       "source_url": "https://en.wikipedia.org/wiki/Hayley_Matthews"
     },
     {
-      "text": "Matthews was diagnosed with type 1 diabetes at the age of 12.",
-      "source_url": "https://en.wikipedia.org/wiki/Hayley_Matthews"
-    },
-    {
       "text": "Matthews made her international debut for the West Indies in a Twenty20 International against New Zealand in September 2014.",
       "source_url": "https://en.wikipedia.org/wiki/Hayley_Matthews"
     },
@@ -175,18 +171,6 @@
     }
   ],
   "events": [
-    {
-      "date": "2014-09",
-      "kind": "debut",
-      "text": "Matthews made her Twenty20 International debut for the West Indies against New Zealand.",
-      "source_url": "https://en.wikipedia.org/wiki/Hayley_Matthews"
-    },
-    {
-      "date": "2016",
-      "kind": "milestone",
-      "text": "She was a key member of the West Indies team that won the 2016 World Twenty20.",
-      "source_url": "https://en.wikipedia.org/wiki/Hayley_Matthews"
-    },
     {
       "date": "2020-09",
       "kind": "milestone",
@@ -211,7 +195,7 @@
     "https://commons.wikimedia.org/wiki/File:HAYLEY_MATTHEWS_(15519611977).jpg"
   ],
   "review": {
-    "status": "draft",
+    "status": "checked",
     "flags": [
       "teams: Barbados women's national cricket team 2010–present is only in the infobox",
       "teams: Barbados women's cricket team 2022–2022 is only in the infobox",
@@ -250,17 +234,23 @@
       {
         "type": "fact",
         "text": "Matthews was diagnosed with type 1 diabetes at the age of 12.",
-        "quote": "She was diagnosed with the condition at the age of 12, after displaying symptoms during a family vacation."
+        "quote": "She was diagnosed with the condition at the age of 12, after displaying symptoms during a family vacation.",
+        "rejected": true,
+        "reason": "check: number(s) 1 not in the quote"
       },
       {
         "type": "event",
         "text": "Matthews made her Twenty20 International debut for the West Indies against New Zealand.",
-        "quote": "Matthews' international debut for the West Indies came at the age of 16, in a Twenty20 International against New Zealand in September 2014."
+        "quote": "Matthews' international debut for the West Indies came at the age of 16, in a Twenty20 International against New Zealand in September 2014.",
+        "rejected": true,
+        "reason": "check: same quote as a kept fact"
       },
       {
         "type": "event",
         "text": "She was a key member of the West Indies team that won the 2016 World Twenty20.",
-        "quote": "Matthews has been a regular for the West Indies since her debut, and was a key member of the team that won the 2016 World Twenty20"
+        "quote": "Matthews has been a regular for the West Indies since her debut, and was a key member of the team that won the 2016 World Twenty20",
+        "rejected": true,
+        "reason": "check: repeats another item"
       },
       {
         "type": "event",
@@ -288,7 +278,8 @@
         "text": "She was a key member of the West Indies team that won the 2016 World Twenty20.",
         "quote": "Matthews has been a regular for the West Indies since her debut, and was a key member of the team that won the 2016 World Twenty20"
       }
-    ]
+    ],
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
   },
   "career_stats": [
     {

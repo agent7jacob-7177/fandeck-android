@@ -206,14 +206,15 @@
     "https://commons.wikimedia.org/wiki/File:Paul_Goldschmidt_on_the_Yankees%27_opening_series_(uQVe53g4jPg).png"
   ],
   "review": {
-    "status": "draft",
+    "status": "checked",
     "flags": [
       "teams: New York Yankees is 2025–2026 in the infobox, 2025–present on Wikidata",
       "teams: Texas State Bobcats baseball 2007–2009 is only on Wikidata",
       "awards: Major League Baseball All-Star Game (7) is only on Wikidata and left out",
       "awards: Rawlings Gold Glove Award (4) is only on Wikidata and left out",
       "awards: Hank Aaron Award (2) is only on Wikidata and left out",
-      "awards: Major League Baseball Most Valuable Player Award (1) is only on Wikidata and left out"
+      "awards: Major League Baseball Most Valuable Player Award (1) is only on Wikidata and left out",
+      "record_claim"
     ],
     "evidence": [
       {
@@ -269,7 +270,8 @@
         "text": "Paul Goldschmidt was selected by the Arizona Diamondbacks in the eighth round of the 2009 MLB draft.",
         "quote": "The Arizona Diamondbacks selected Goldschmidt in the eighth round, with the 246th overall selection, of the 2009 MLB draft."
       }
-    ]
+    ],
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
   },
   "career_stats": [
     {

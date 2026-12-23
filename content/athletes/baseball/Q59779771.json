@@ -67,10 +67,6 @@
   ],
   "facts": [
     {
-      "text": "Jazz Chisholm Jr. was born on February 1, 1998.",
-      "source_url": "https://en.wikipedia.org/wiki/Jazz_Chisholm_Jr."
-    },
-    {
       "text": "Chisholm signed with the Arizona Diamondbacks as an international free agent in July 2015.",
       "source_url": "https://en.wikipedia.org/wiki/Jazz_Chisholm_Jr."
     },
@@ -84,12 +80,6 @@
     }
   ],
   "events": [
-    {
-      "date": "2015-07",
-      "kind": "other",
-      "text": "Chisholm signed with the Arizona Diamondbacks as an international free agent.",
-      "source_url": "https://en.wikipedia.org/wiki/Jazz_Chisholm_Jr."
-    },
     {
       "date": "2024-07-27",
       "kind": "other",
@@ -108,19 +98,22 @@
     "https://commons.wikimedia.org/wiki/File:Jazz_Chisholm_(53947753964)_(cropped).jpg"
   ],
   "review": {
-    "status": "draft",
+    "status": "checked",
     "flags": [
       "positions: infielder in the infobox, shortstop, second baseman, center fielder, third baseman on Wikidata",
       "teams: Miami Marlins 2020–2024 is only in the infobox",
       "teams: New York Yankees is 2024–2026 in the infobox, 2024–present on Wikidata",
       "teams: Toronto Blue Jays 2026–present is only on Wikidata and left out",
-      "awards: Major League Baseball All-Star Game (2) is only on Wikidata and left out"
+      "awards: Major League Baseball All-Star Game (2) is only on Wikidata and left out",
+      "record_claim"
     ],
     "evidence": [
       {
         "type": "fact",
         "text": "Jazz Chisholm Jr. was born on February 1, 1998.",
-        "quote": "Jasrado Prince Hermis Arrington \"Jazz\" Chisholm Jr. (born February 1, 1998)"
+        "quote": "Jasrado Prince Hermis Arrington \"Jazz\" Chisholm Jr. (born February 1, 1998)",
+        "rejected": true,
+        "reason": "check: only repeats the birth date"
       },
       {
         "type": "fact",
@@ -146,7 +139,9 @@
       {
         "type": "event",
         "text": "Chisholm signed with the Arizona Diamondbacks as an international free agent.",
-        "quote": "Chisholm signed with the Arizona Diamondbacks as an international free agent in July 2015"
+        "quote": "Chisholm signed with the Arizona Diamondbacks as an international free agent in July 2015",
+        "rejected": true,
+        "reason": "check: same quote as a kept fact"
       },
       {
         "type": "event",
@@ -171,7 +166,8 @@
         "quote": "On September 19, Chisholm joined the 30–30 club after hitting his 30th home run of the season",
         "rejected": true
       }
-    ]
+    ],
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
   },
   "career_stats": [
     {

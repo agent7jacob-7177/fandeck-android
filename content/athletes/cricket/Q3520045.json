@@ -130,10 +130,11 @@
     "https://en.wikipedia.org/wiki/Rohit_Sharma"
   ],
   "review": {
-    "status": "draft",
+    "status": "checked",
     "flags": [
       "no_photo",
-      "teams: Mumbai cricket team is 2006–present in the infobox, ?–? on Wikidata"
+      "teams: Mumbai cricket team is 2006–present in the infobox, ?–? on Wikidata",
+      "record_claim"
     ],
     "evidence": [
       {
@@ -187,7 +188,8 @@
         "text": "Rohit Sharma announced his retirement from Test cricket ahead of the England tour.",
         "quote": "On 7 May 2025, ahead of India's England tour, he announced his retirement from Test cricket."
       }
-    ]
+    ],
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
   },
   "career_stats": [
     {

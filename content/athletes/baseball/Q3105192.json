@@ -163,14 +163,15 @@
     "https://commons.wikimedia.org/wiki/File:Giancarlo_Stanton_holds_up_the_T-Mobile_-HRDerby_trophy._(28447846942).jpg"
   ],
   "review": {
-    "status": "draft",
+    "status": "checked",
     "flags": [
       "positions: designated hitter, outfielder in the infobox, left fielder on Wikidata",
       "awards: Major League Baseball Most Valuable Player Award (1) is only on Wikidata and left out",
       "awards: Major League Baseball All-Star Game (5) is only on Wikidata and left out",
       "awards: Hank Aaron Award (2) is only on Wikidata and left out",
       "awards: Major League Baseball All-Star Game Most Valuable Player Award (1) is only on Wikidata and left out",
-      "awards: League Championship Series Most Valuable Player Award (1) is only on Wikidata and left out"
+      "awards: League Championship Series Most Valuable Player Award (1) is only on Wikidata and left out",
+      "record_claim"
     ],
     "evidence": [
       {
@@ -225,7 +226,8 @@
         "text": "Stanton earned American League Championship Series MVP honors as the Yankees advanced to the World Series.",
         "quote": "In the ALCS against the Cleveland Guardians, Stanton hit four home runs and had an OPS of 1.222 in five games, winning the LCS MVP Award as the Yankees advanced to the 2024 World Series."
       }
-    ]
+    ],
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
   },
   "career_stats": [
     {

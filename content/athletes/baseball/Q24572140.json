@@ -69,10 +69,6 @@
   ],
   "facts": [
     {
-      "text": "Bo Bichette was born on March 5, 1998, in Orlando, Florida.",
-      "source_url": "https://en.wikipedia.org/wiki/Bo_Bichette"
-    },
-    {
       "text": "Bichette was selected by the Toronto Blue Jays in the second round of the 2016 MLB draft.",
       "source_url": "https://en.wikipedia.org/wiki/Bo_Bichette"
     },
@@ -122,16 +118,19 @@
     "https://commons.wikimedia.org/wiki/File:Bo_Bichette_March_31_2026_327.png"
   ],
   "review": {
-    "status": "draft",
+    "status": "checked",
     "flags": [
       "positions: infielder in the infobox, shortstop, second baseman, third baseman on Wikidata",
-      "awards: Major League Baseball All-Star Game (2) is only on Wikidata and left out"
+      "awards: Major League Baseball All-Star Game (2) is only on Wikidata and left out",
+      "record_claim"
     ],
     "evidence": [
       {
         "type": "fact",
         "text": "Bo Bichette was born on March 5, 1998, in Orlando, Florida.",
-        "quote": "Bichette was born in Orlando, Florida on March 5, 1998."
+        "quote": "Bichette was born in Orlando, Florida on March 5, 1998.",
+        "rejected": true,
+        "reason": "check: only repeats the birth date"
       },
       {
         "type": "fact",
@@ -174,7 +173,8 @@
         "quote": "On July 7, Bichette notched his 1,000th career hit, a single to center field off of Kansas City Royals pitcher Seth Lugo in the bottom of the first inning.",
         "rejected": true
       }
-    ]
+    ],
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
   },
   "career_stats": [
     {

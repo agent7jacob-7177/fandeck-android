@@ -294,10 +294,6 @@
   ],
   "facts": [
     {
-      "text": "Drew Brees was born on January 15, 1979.",
-      "source_url": "https://en.wikipedia.org/wiki/Drew_Brees"
-    },
-    {
       "text": "Brees played 20 seasons in the NFL, primarily for the New Orleans Saints.",
       "source_url": "https://en.wikipedia.org/wiki/Drew_Brees"
     },
@@ -337,18 +333,21 @@
     "https://commons.wikimedia.org/wiki/File:Drew_Brees_(49396271982)_(1).jpg"
   ],
   "review": {
-    "status": "draft",
+    "status": "checked",
     "flags": [
       "teams: San Diego Chargers is 2001–2005 in the infobox, ?–? on Wikidata",
       "teams: New Orleans Saints is 2006–2020 in the infobox, 2006–present on Wikidata",
       "teams: Purdue Boilermakers football 1997–2000 is only on Wikidata",
-      "birth_place: Dallas in the infobox, Austin on Wikidata"
+      "birth_place: Dallas in the infobox, Austin on Wikidata",
+      "record_claim"
     ],
     "evidence": [
       {
         "type": "fact",
         "text": "Drew Brees was born on January 15, 1979.",
-        "quote": "Drew Christopher Brees  (; born January 15, 1979)"
+        "quote": "Drew Christopher Brees  (; born January 15, 1979)",
+        "rejected": true,
+        "reason": "check: only repeats the birth date"
       },
       {
         "type": "fact",
@@ -399,7 +398,8 @@
         "quote": "With that touchdown pass, Brees broke Johnny Unitas's consecutive game streak with a touchdown pass, and Unitas' son Joe was present at the Superdome to witness his father's 52-year-old record being broken.",
         "rejected": true
       }
-    ]
+    ],
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
   },
   "career_stats": [
     {

@@ -99,8 +99,10 @@
     "https://commons.wikimedia.org/wiki/File:Elena_Rybakina_(2025_DC_Open)_07_(cropped2).jpg"
   ],
   "review": {
-    "status": "draft",
-    "flags": [],
+    "status": "checked",
+    "flags": [
+      "record_claim"
+    ],
     "evidence": [
       {
         "type": "fact",
@@ -161,7 +163,8 @@
         "text": "She became the first player representing Kazakhstan to reach the top 10 in the WTA rankings in 2023.",
         "quote": "She reached the top 10 on 30 January 2023 making her the first player representing Kazakhstan, male or female, ever to reach the top 10 on either the ATP or WTA rankings."
       }
-    ]
+    ],
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
   },
   "career_stats": [
     {

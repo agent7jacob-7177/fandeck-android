@@ -196,10 +196,6 @@
   ],
   "facts": [
     {
-      "text": "Aaron Donald was born on May 23, 1991, in Pittsburgh, Pennsylvania.",
-      "source_url": "https://en.wikipedia.org/wiki/Aaron_Donald"
-    },
-    {
       "text": "Donald was selected 13th overall by the St. Louis Rams in the first round of the 2014 NFL draft.",
       "source_url": "https://en.wikipedia.org/wiki/Aaron_Donald"
     },
@@ -234,17 +230,20 @@
     "https://commons.wikimedia.org/wiki/File:Aaron_Donald_2014_combine.jpg"
   ],
   "review": {
-    "status": "draft",
+    "status": "checked",
     "flags": [
       "teams: Los Angeles Rams 2014–2023 is only in the infobox",
       "teams: Los Angeles Rams 2026–present is only in the infobox",
-      "teams: Pittsburgh Panthers football ?–? is only on Wikidata and left out"
+      "teams: Pittsburgh Panthers football ?–? is only on Wikidata and left out",
+      "record_claim"
     ],
     "evidence": [
       {
         "type": "fact",
         "text": "Aaron Donald was born on May 23, 1991, in Pittsburgh, Pennsylvania.",
-        "quote": "Aaron Charles Donald was born in Pittsburgh, Pennsylvania, on May 23, 1991."
+        "quote": "Aaron Charles Donald was born in Pittsburgh, Pennsylvania, on May 23, 1991.",
+        "rejected": true,
+        "reason": "check: only repeats the birth date"
       },
       {
         "type": "fact",
@@ -295,7 +294,8 @@
         "text": "Aaron Donald announced his retirement from the NFL.",
         "quote": "On March 15, 2024, Donald announced his retirement on social media."
       }
-    ]
+    ],
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
   },
   "career_stats": [
     {

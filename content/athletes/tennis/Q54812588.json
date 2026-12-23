@@ -95,8 +95,10 @@
     "https://commons.wikimedia.org/wiki/File:Jannik_Sinner_US_Open_2025_(cropped).jpg"
   ],
   "review": {
-    "status": "draft",
-    "flags": [],
+    "status": "checked",
+    "flags": [
+      "record_claim"
+    ],
     "evidence": [
       {
         "type": "fact",
@@ -165,7 +167,8 @@
         "text": "He led Italy to Davis Cup titles in 2023 and 2024.",
         "quote": "He led Italy to back-to-back Davis Cup crowns in 2023 and 2024."
       }
-    ]
+    ],
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
   },
   "career_stats": [
     {

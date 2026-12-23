@@ -240,14 +240,15 @@
     "https://commons.wikimedia.org/wiki/File:Roberto_Clemente_marines_shot.jpg"
   ],
   "review": {
-    "status": "draft",
+    "status": "checked",
     "flags": [
       "teams: Montreal Royals 1954–1954 is only on Wikidata",
       "teams: Cangrejeros de Santurce ?–? is only on Wikidata and left out",
       "awards: Rawlings Gold Glove Award (1) is only on Wikidata and left out",
       "awards: Major League Baseball Most Valuable Player Award (1) is only on Wikidata and left out",
       "birth_place: San Antón in the infobox, Italy on Wikidata",
-      "infobox: MLB All-Star: the infobox says 15×, but names 12 years"
+      "infobox: MLB All-Star: the infobox says 15×, but names 12 years",
+      "record_claim"
     ],
     "evidence": [
       {
@@ -303,7 +304,8 @@
         "text": "The Pittsburgh Pirates retired Clemente's uniform number 21.",
         "quote": "Clemente's number 21 was retired by the Pittsburgh Pirates on April 6, 1973"
       }
-    ]
+    ],
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
   },
   "career_stats": [
     {

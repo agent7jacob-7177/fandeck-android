@@ -212,10 +212,11 @@
     "https://commons.wikimedia.org/wiki/File:Aroldis_Chapman_(R9aL4A0TJTo).png"
   ],
   "review": {
-    "status": "draft",
+    "status": "checked",
     "flags": [
       "teams: New York Yankees is 2016–2016 in the infobox, 2015-12-28–2016-07-25 on Wikidata",
-      "teams: New York Yankees is 2017–2022 in the infobox, 2016-12-15–present on Wikidata"
+      "teams: New York Yankees is 2017–2022 in the infobox, 2016-12-15–present on Wikidata",
+      "record_claim"
     ],
     "evidence": [
       {
@@ -271,7 +272,8 @@
         "text": "Chapman surpassed Hoyt Wilhelm to become the all-time career strikeout leader for relief pitchers.",
         "quote": "On July 3, 2026, Chapman recorded his 1,364th career strikeout, surpassing Hoyt Wilhelm and becoming the all-time career strikeout leader for relief pitchers."
       }
-    ]
+    ],
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
   },
   "career_stats": [
     {

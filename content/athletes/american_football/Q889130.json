@@ -144,9 +144,10 @@
     "https://commons.wikimedia.org/wiki/File:Matthew_Stafford_2015.jpg"
   ],
   "review": {
-    "status": "draft",
+    "status": "checked",
     "flags": [
-      "teams: Detroit Lions 2009–2020 is only in the infobox"
+      "teams: Detroit Lions 2009–2020 is only in the infobox",
+      "record_claim"
     ],
     "evidence": [
       {
@@ -195,7 +196,8 @@
         "text": "Stafford led the league in passing yards and touchdowns for the first time in his career.",
         "quote": "In 2025, Stafford led the league in passing yards and touchdowns for the first time in his career"
       }
-    ]
+    ],
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
   },
   "career_stats": [
     {

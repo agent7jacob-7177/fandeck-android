@@ -195,8 +195,10 @@
     "https://commons.wikimedia.org/wiki/File:Novak_Djokovic_Paris_2024_Olympic_Games_(cropped).jpg"
   ],
   "review": {
-    "status": "draft",
-    "flags": [],
+    "status": "checked",
+    "flags": [
+      "record_claim"
+    ],
     "evidence": [
       {
         "type": "fact",
@@ -252,7 +254,8 @@
         "quote": "One year after the Australian visa controversy, he made a successful comeback to reclaim the 2023 Australian Open trophy, and shortly after claimed the all-time record for most men's singles majors titles.",
         "rejected": true
       }
-    ]
+    ],
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
   },
   "career_stats": [
     {

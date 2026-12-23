@@ -374,10 +374,6 @@
   ],
   "facts": [
     {
-      "text": "Timothy Theodore Duncan was born on April 25, 1976.",
-      "source_url": "https://en.wikipedia.org/wiki/Tim_Duncan"
-    },
-    {
       "text": "He was selected with the first overall pick in the 1997 NBA draft.",
       "source_url": "https://en.wikipedia.org/wiki/Tim_Duncan"
     },
@@ -415,7 +411,7 @@
     "https://commons.wikimedia.org/wiki/File:Tim_Duncan.jpg"
   ],
   "review": {
-    "status": "draft",
+    "status": "checked",
     "flags": [
       "teams: Wake Forest Demon Deacons men's basketball 1993–1997 is only on Wikidata",
       "awards: NBA All-Rookie Team (1) is only on Wikidata and left out",
@@ -425,13 +421,16 @@
       "awards: Bill Russell NBA Finals Most Valuable Player Award (3) is only on Wikidata and left out",
       "awards: NBA All-Star Game Kobe Bryant Most Valuable Player Award (1) is only on Wikidata and left out",
       "awards: NBA Most Valuable Player Award (2) is only on Wikidata and left out",
-      "birth_place: Saint Croix in the infobox, Christiansted on Wikidata"
+      "birth_place: Saint Croix in the infobox, Christiansted on Wikidata",
+      "record_claim"
     ],
     "evidence": [
       {
         "type": "fact",
         "text": "Timothy Theodore Duncan was born on April 25, 1976.",
-        "quote": "Timothy Theodore Duncan (born April 25, 1976)"
+        "quote": "Timothy Theodore Duncan (born April 25, 1976)",
+        "rejected": true,
+        "reason": "check: only repeats the birth date"
       },
       {
         "type": "fact",
@@ -488,7 +487,8 @@
         "text": "Tim Duncan spent his entire 19-year professional career with the San Antonio Spurs.",
         "quote": "spent his entire 19-year career with the San Antonio Spurs in the National Basketball Association (NBA)."
       }
-    ]
+    ],
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
   },
   "career_stats": [
     {

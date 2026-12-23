@@ -217,8 +217,10 @@
     "https://commons.wikimedia.org/wiki/File:Steffi_Graf_in_Hamburg_2010_(cropped).jpg"
   ],
   "review": {
-    "status": "draft",
-    "flags": [],
+    "status": "checked",
+    "flags": [
+      "record_claim"
+    ],
     "evidence": [
       {
         "type": "fact",
@@ -272,7 +274,8 @@
         "text": "Graf retired from professional tennis at age 30 after reaching the Wimbledon final.",
         "quote": "Following more injuries in 1997 and 1998, in 1999 Graf captured her 22nd and final major title at the French Open, reached the Wimbledon final, and retired from the sport, aged 30 and ranked as the world No. 3."
       }
-    ]
+    ],
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
   },
   "career_stats": [
     {

@@ -226,14 +226,7 @@
       "source_url": "https://en.wikipedia.org/wiki/Aaron_Rodgers"
     }
   ],
-  "events": [
-    {
-      "date": "2023",
-      "kind": "other",
-      "text": "Rodgers was traded to the New York Jets.",
-      "source_url": "https://en.wikipedia.org/wiki/Aaron_Rodgers"
-    }
-  ],
+  "events": [],
   "links": {
     "wikipedia": "https://en.wikipedia.org/wiki/Aaron_Rodgers",
     "x": "AaronRodgers12",
@@ -246,7 +239,7 @@
     "https://commons.wikimedia.org/wiki/File:Aaron_Rodgers_Packers_OCT2021_(cropped).jpg"
   ],
   "review": {
-    "status": "draft",
+    "status": "checked",
     "flags": [
       "teams: Pittsburgh Steelers is 2025–2026 in the infobox, 2025–present on Wikidata",
       "teams: California Golden Bears football 2003–2004 is only on Wikidata",
@@ -301,7 +294,9 @@
       {
         "type": "event",
         "text": "Rodgers was traded to the New York Jets.",
-        "quote": "In 2023, Rodgers was traded to the New York Jets"
+        "quote": "In 2023, Rodgers was traded to the New York Jets",
+        "rejected": true,
+        "reason": "check: same quote as a kept fact"
       },
       {
         "type": "event",
@@ -309,7 +304,8 @@
         "quote": "where he led the team to a division title in 2025.",
         "rejected": true
       }
-    ]
+    ],
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
   },
   "career_stats": [
     {

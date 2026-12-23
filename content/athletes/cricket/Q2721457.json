@@ -107,10 +107,6 @@
   ],
   "facts": [
     {
-      "text": "Ravindra Jadeja was born on 6 December 1988.",
-      "source_url": "https://en.wikipedia.org/wiki/Ravindra_Jadeja"
-    },
-    {
       "text": "He is an all-rounder who bats left-handed and bowls left-arm orthodox spin.",
       "source_url": "https://en.wikipedia.org/wiki/Ravindra_Jadeja"
     },
@@ -160,17 +156,20 @@
     "https://commons.wikimedia.org/wiki/File:Ravindra_Jadeja_in_2018.jpg"
   ],
   "review": {
-    "status": "draft",
+    "status": "checked",
     "flags": [
       "teams: Rajasthan Royals has 2 spell(s) in the infobox (2008–2009, 2026–present) and 1 on Wikidata (2008–2009)",
       "teams: Chennai Super Kings is 2018–2025 in the infobox, 2018–present on Wikidata",
-      "teams: India cricket team is 2009–present in the infobox, 2012–present on Wikidata"
+      "teams: India cricket team is 2009–present in the infobox, 2012–present on Wikidata",
+      "record_claim"
     ],
     "evidence": [
       {
         "type": "fact",
         "text": "Ravindra Jadeja was born on 6 December 1988.",
-        "quote": "born 6 December 1988"
+        "quote": "born 6 December 1988",
+        "rejected": true,
+        "reason": "check: only repeats the birth date"
       },
       {
         "type": "fact",
@@ -219,7 +218,8 @@
         "text": "Jadeja set an Indian Test record for the highest score by a No. 7 or lower with 175 not out.",
         "quote": "On 5 March 2022, in a Test match against Sri Lanka, Jadeja scored 175* setting an Indian Test record for the highest score made by a No. 7 or lower"
       }
-    ]
+    ],
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
   },
   "career_stats": [
     {

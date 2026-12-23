@@ -143,11 +143,12 @@
     "https://commons.wikimedia.org/wiki/File:Viratkohli.jpg"
   ],
   "review": {
-    "status": "draft",
+    "status": "checked",
     "flags": [
       "positions: top-order batter in the infobox, batter on Wikidata",
       "teams: India cricket team is 2008–present in the infobox, 2011–present on Wikidata",
-      "teams: India Under-19 cricket team 2006–2008 is only on Wikidata"
+      "teams: India Under-19 cricket team 2006–2008 is only on Wikidata",
+      "record_claim"
     ],
     "evidence": [
       {
@@ -203,7 +204,8 @@
         "text": "Kohli announced his retirement from Test cricket.",
         "quote": "On 12 May 2025, at the age of 36, he announced his retirement from the Test cricket."
       }
-    ]
+    ],
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
   },
   "career_stats": [
     {

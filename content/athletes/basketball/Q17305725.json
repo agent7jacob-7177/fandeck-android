@@ -241,12 +241,6 @@
       "source_url": "https://en.wikipedia.org/wiki/Jalen_Brunson"
     },
     {
-      "date": "2022-07-12",
-      "kind": "other",
-      "text": "Jalen Brunson signed a four-year contract with the New York Knicks.",
-      "source_url": "https://en.wikipedia.org/wiki/Jalen_Brunson"
-    },
-    {
       "date": "2024-02-01",
       "kind": "milestone",
       "text": "Jalen Brunson was named a reserve for the 2024 NBA All-Star Game.",
@@ -265,10 +259,11 @@
     "https://commons.wikimedia.org/wiki/File:Jalen_Brunson_2023_(cropped).jpg"
   ],
   "review": {
-    "status": "draft",
+    "status": "checked",
     "flags": [
       "teams: Villanova Wildcats men's basketball 2015–2018 is only on Wikidata",
-      "awards: Bill Russell NBA Finals Most Valuable Player Award (1) is only on Wikidata and left out"
+      "awards: Bill Russell NBA Finals Most Valuable Player Award (1) is only on Wikidata and left out",
+      "record_claim"
     ],
     "evidence": [
       {
@@ -305,7 +300,9 @@
       {
         "type": "event",
         "text": "Jalen Brunson signed a four-year contract with the New York Knicks.",
-        "quote": "On July 12, 2022, Brunson signed a four-year, $104 million contract with the New York Knicks."
+        "quote": "On July 12, 2022, Brunson signed a four-year, $104 million contract with the New York Knicks.",
+        "rejected": true,
+        "reason": "check: transfer that repeats a team spell"
       },
       {
         "type": "event",
@@ -324,7 +321,8 @@
         "quote": "In 2026, he led the franchise to its first NBA Finals appearance since 1999 and its first NBA championship since 1973",
         "rejected": true
       }
-    ]
+    ],
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
   },
   "career_stats": [
     {

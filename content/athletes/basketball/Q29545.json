@@ -347,21 +347,9 @@
   ],
   "events": [
     {
-      "date": "2007",
-      "kind": "debut",
-      "text": "Durant was drafted second overall by the Seattle SuperSonics.",
-      "source_url": "https://en.wikipedia.org/wiki/Kevin_Durant"
-    },
-    {
       "date": "2019-06-30",
       "kind": "other",
       "text": "Durant announced he planned to sign with the Brooklyn Nets.",
-      "source_url": "https://en.wikipedia.org/wiki/Kevin_Durant"
-    },
-    {
-      "date": "2025-07",
-      "kind": "other",
-      "text": "Durant was traded to the Houston Rockets.",
       "source_url": "https://en.wikipedia.org/wiki/Kevin_Durant"
     }
   ],
@@ -378,7 +366,7 @@
     "https://commons.wikimedia.org/wiki/File:Kevin_Durant,_Paris_2024_(cropped).jpg"
   ],
   "review": {
-    "status": "draft",
+    "status": "checked",
     "flags": [
       "teams: Oklahoma City Thunder is 2007–2016 in the infobox, 2008–2016 on Wikidata",
       "teams: Texas Longhorns men's basketball 2006–2007 is only on Wikidata",
@@ -424,7 +412,9 @@
       {
         "type": "event",
         "text": "Durant was drafted second overall by the Seattle SuperSonics.",
-        "quote": "Durant was selected as the second overall pick by the Seattle SuperSonics in the 2007 NBA draft."
+        "quote": "Durant was selected as the second overall pick by the Seattle SuperSonics in the 2007 NBA draft.",
+        "rejected": true,
+        "reason": "check: same quote as a kept fact"
       },
       {
         "type": "event",
@@ -446,14 +436,17 @@
       {
         "type": "event",
         "text": "Durant was traded to the Houston Rockets.",
-        "quote": "After two full seasons with Phoenix, Durant was traded to the Houston Rockets in July 2025."
+        "quote": "After two full seasons with Phoenix, Durant was traded to the Houston Rockets in July 2025.",
+        "rejected": true,
+        "reason": "check: same quote as a kept fact"
       },
       {
         "type": "fact",
         "text": "Durant was named the NBA Rookie of the Year following the 2007–08 season.",
         "quote": "At the end of the 2007–08 NBA season, Durant was named the NBA Rookie of the Year"
       }
-    ]
+    ],
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
   },
   "career_stats": [
     {

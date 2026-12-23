@@ -64,14 +64,7 @@
       "source_url": "https://en.wikipedia.org/wiki/Nick_Kurtz"
     }
   ],
-  "events": [
-    {
-      "date": "2024-07-22",
-      "kind": "other",
-      "text": "Kurtz signed with the Oakland Athletics after being drafted, receiving a $7 million signing bonus.",
-      "source_url": "https://en.wikipedia.org/wiki/Nick_Kurtz"
-    }
-  ],
+  "events": [],
   "links": {
     "wikipedia": "https://en.wikipedia.org/wiki/Nick_Kurtz",
     "instagram": "nickkurtz_8"
@@ -81,11 +74,12 @@
     "https://en.wikipedia.org/wiki/Nick_Kurtz"
   ],
   "review": {
-    "status": "draft",
+    "status": "checked",
     "flags": [
       "no_photo",
       "teams: Wake Forest Demon Deacons baseball 2022–2024 is only on Wikidata",
-      "awards: Major League Baseball Rookie of the Year Award (1) is only on Wikidata and left out"
+      "awards: Major League Baseball Rookie of the Year Award (1) is only on Wikidata and left out",
+      "record_claim"
     ],
     "evidence": [
       {
@@ -113,7 +107,9 @@
       {
         "type": "event",
         "text": "Kurtz signed with the Oakland Athletics after being drafted, receiving a $7 million signing bonus.",
-        "quote": "On July 22, 2024, Kurtz signed with Oakland, receiving a $7 million signing bonus."
+        "quote": "On July 22, 2024, Kurtz signed with Oakland, receiving a $7 million signing bonus.",
+        "rejected": true,
+        "reason": "check: same quote as a kept fact"
       },
       {
         "type": "event",
@@ -144,7 +140,8 @@
         "text": "Kurtz signed with the Oakland Athletics on July 22, 2024, receiving a $7 million signing bonus.",
         "quote": "On July 22, 2024, Kurtz signed with Oakland, receiving a $7 million signing bonus."
       }
-    ]
+    ],
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
   },
   "career_stats": [
     {

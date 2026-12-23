@@ -186,9 +186,10 @@
     "https://commons.wikimedia.org/wiki/File:Joel_Embiid_2019.jpg"
   ],
   "review": {
-    "status": "draft",
+    "status": "checked",
     "flags": [
-      "teams: Kansas Jayhawks men's basketball 2013–2014 is only on Wikidata"
+      "teams: Kansas Jayhawks men's basketball 2013–2014 is only on Wikidata",
+      "record_claim"
     ],
     "evidence": [
       {
@@ -245,7 +246,8 @@
         "quote": "On 22 January, Embiid scored 70 points along with 18 rebounds and five assists in a 133–123 win over the San Antonio Spurs, breaking the Sixers franchise record for most points in a game previously set by Wilt Chamberlain in 1967.",
         "rejected": true
       }
-    ]
+    ],
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
   },
   "career_stats": [
     {

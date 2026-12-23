@@ -112,10 +112,6 @@
   ],
   "facts": [
     {
-      "text": "Jalen Hurts was born on August 7, 1998.",
-      "source_url": "https://en.wikipedia.org/wiki/Jalen_Hurts"
-    },
-    {
       "text": "Hurts committed to the University of Alabama on June 5, 2015.",
       "source_url": "https://en.wikipedia.org/wiki/Jalen_Hurts"
     },
@@ -151,7 +147,7 @@
     "https://commons.wikimedia.org/wiki/File:Jalen_Hurts_11-14-22_(cropped).jpg"
   ],
   "review": {
-    "status": "draft",
+    "status": "checked",
     "flags": [
       "teams: Philadelphia Eagles is 2020–present in the infobox, ?–? on Wikidata",
       "teams: Alabama Crimson Tide football 2016–2018 is only on Wikidata",
@@ -161,7 +157,9 @@
       {
         "type": "fact",
         "text": "Jalen Hurts was born on August 7, 1998.",
-        "quote": "Jalen Alexander Hurts (born August 7, 1998)"
+        "quote": "Jalen Alexander Hurts (born August 7, 1998)",
+        "rejected": true,
+        "reason": "check: only repeats the birth date"
       },
       {
         "type": "fact",
@@ -212,7 +210,8 @@
         "quote": "In Super Bowl LIX, Hurts threw for 221 yards with two touchdowns and an interception while also rushing for 72 yards and a touchdown in the 40–22 win against the Chiefs... He was named Super Bowl MVP for his performance",
         "rejected": true
       }
-    ]
+    ],
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
   },
   "career_stats": [
     {

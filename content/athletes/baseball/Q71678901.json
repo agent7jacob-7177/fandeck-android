@@ -66,10 +66,6 @@
   ],
   "facts": [
     {
-      "text": "Rōki Sasaki was born on November 3, 2001, in Rikuzentakata, Iwate Prefecture.",
-      "source_url": "https://en.wikipedia.org/wiki/Roki_Sasaki"
-    },
-    {
       "text": "Sasaki signed a contract with the Los Angeles Dodgers on January 22, 2025, which included a $6.5 million signing bonus.",
       "source_url": "https://en.wikipedia.org/wiki/Roki_Sasaki"
     },
@@ -88,12 +84,6 @@
   ],
   "events": [
     {
-      "date": "2019",
-      "kind": "debut",
-      "text": "The Chiba Lotte Marines selected Sasaki with the first overall pick in the 2019 NPB draft.",
-      "source_url": "https://en.wikipedia.org/wiki/Roki_Sasaki"
-    },
-    {
       "date": "2025-03-19",
       "kind": "debut",
       "text": "Sasaki made his MLB debut as a starter for the Los Angeles Dodgers against the Chicago Cubs.",
@@ -111,17 +101,20 @@
   ],
   "birth_place": "Rikuzentakata",
   "review": {
-    "status": "draft",
+    "status": "checked",
     "flags": [
       "teams: Chiba Lotte Marines is 2021–2024 in the infobox, 2019–2024 on Wikidata",
       "birth_place: Rikuzentakata in the infobox, None on Wikidata",
-      "name: 'Rōki Sasaki' on Wikidata, 'Roki Sasaki' in the approved list"
+      "name: 'Rōki Sasaki' on Wikidata, 'Roki Sasaki' in the approved list",
+      "record_claim"
     ],
     "evidence": [
       {
         "type": "fact",
         "text": "Rōki Sasaki was born on November 3, 2001, in Rikuzentakata, Iwate Prefecture.",
-        "quote": "Sasaki was born on November 3, 2001, in Rikuzentakata, Iwate Prefecture."
+        "quote": "Sasaki was born on November 3, 2001, in Rikuzentakata, Iwate Prefecture.",
+        "rejected": true,
+        "reason": "check: only repeats the birth date"
       },
       {
         "type": "fact",
@@ -143,7 +136,9 @@
       {
         "type": "event",
         "text": "The Chiba Lotte Marines selected Sasaki with the first overall pick in the 2019 NPB draft.",
-        "quote": "The Marines chose Sasaki with the first overall pick of the 2019 NPB draft"
+        "quote": "The Marines chose Sasaki with the first overall pick of the 2019 NPB draft",
+        "rejected": true,
+        "reason": "check: same quote as a kept fact"
       },
       {
         "type": "event",
@@ -183,7 +178,8 @@
         "text": "Sasaki threw a perfect game on April 10, 2022, tying the NPB record for strikeouts in one game.",
         "quote": "He threw a perfect game on April 10, 2022, in which he tied the NPB record for strikeouts in one game"
       }
-    ]
+    ],
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
   },
   "career_stats": [
     {

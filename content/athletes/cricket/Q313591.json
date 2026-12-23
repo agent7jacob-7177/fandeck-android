@@ -100,6 +100,10 @@
     {
       "text": "Bradman was inducted posthumously into the ICC Cricket Hall of Fame in 2009.",
       "source_url": "https://en.wikipedia.org/wiki/Don_Bradman"
+    },
+    {
+      "text": "In August 1939, Bradman won the South Australian squash championships.",
+      "source_url": "https://en.wikipedia.org/wiki/Don_Bradman"
     }
   ],
   "events": [],
@@ -112,10 +116,8 @@
     "https://commons.wikimedia.org/wiki/File:Don_Bradman_1930.jpg"
   ],
   "review": {
-    "status": "draft",
-    "flags": [
-      "fewer_than_3_facts"
-    ],
+    "status": "checked",
+    "flags": [],
     "evidence": [
       {
         "type": "fact",
@@ -174,8 +176,14 @@
         "text": "Bradman suffered acute appendicitis and peritonitis in London, leading to a statement that he was struggling for his life.",
         "quote": "On 25 September, the hospital issued a statement that Bradman was struggling for his life and that blood donors were needed urgently.",
         "rejected": true
+      },
+      {
+        "type": "fact",
+        "text": "In August 1939, Bradman won the South Australian squash championships.",
+        "quote": "In August 1939, Bradman won the South Australian squash championships, beating Australian Davis Cup tennis player Don Turnbull in the final."
       }
-    ]
+    ],
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
   },
   "career_stats": [
     {

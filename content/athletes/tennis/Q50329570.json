@@ -35,10 +35,6 @@
       "source_url": "https://en.wikipedia.org/wiki/Leylah_Fernandez"
     },
     {
-      "text": "Fernandez won her sixth WTA Tour singles title at the 2026 Singapore Open.",
-      "source_url": "https://en.wikipedia.org/wiki/Leylah_Fernandez"
-    },
-    {
       "text": "Fernandez became the first global brand ambassador in tennis for Lululemon in January 2022.",
       "source_url": "https://en.wikipedia.org/wiki/Leylah_Fernandez"
     },
@@ -73,8 +69,10 @@
     "https://commons.wikimedia.org/wiki/File:Leylah_Fernandez_(2023_DC_Open)_06_(cropped).jpg"
   ],
   "review": {
-    "status": "draft",
-    "flags": [],
+    "status": "checked",
+    "flags": [
+      "record_claim"
+    ],
     "evidence": [
       {
         "type": "fact",
@@ -102,7 +100,9 @@
       {
         "type": "fact",
         "text": "Fernandez won her sixth WTA Tour singles title at the 2026 Singapore Open.",
-        "quote": "In September at the Singapore Open, she defeated qualifier Kyōka Okamura, Alycia Parks, top seed Mirra Andreeva and fifth seed Maja Chwalińska to make it into the final, where she overcame Talia Gibson to win her sixth WTA Tour singles title."
+        "quote": "In September at the Singapore Open, she defeated qualifier Kyōka Okamura, Alycia Parks, top seed Mirra Andreeva and fifth seed Maja Chwalińska to make it into the final, where she overcame Talia Gibson to win her sixth WTA Tour singles title.",
+        "rejected": true,
+        "reason": "check: number(s) 2026 not in the quote"
       },
       {
         "type": "event",
@@ -142,7 +142,8 @@
         "text": "Fernandez is sponsored by Lululemon for apparel and Babolat for racquets.",
         "quote": "Fernandez is sponsored by Canadian brand Lululemon for apparel and by French brand Babolat for racquets"
       }
-    ]
+    ],
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
   },
   "career_stats": [
     {

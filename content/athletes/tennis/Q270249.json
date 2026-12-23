@@ -61,32 +61,7 @@
       "source_url": "https://en.wikipedia.org/wiki/Elina_Svitolina"
     }
   ],
-  "events": [
-    {
-      "date": "2010",
-      "kind": "milestone",
-      "text": "Svitolina won the French Open girls' singles title.",
-      "source_url": "https://en.wikipedia.org/wiki/Elina_Svitolina"
-    },
-    {
-      "date": "2017-09",
-      "kind": "milestone",
-      "text": "Svitolina achieved her career-high singles ranking of world No. 3.",
-      "source_url": "https://en.wikipedia.org/wiki/Elina_Svitolina"
-    },
-    {
-      "date": "2018",
-      "kind": "milestone",
-      "text": "Svitolina won the WTA Finals title.",
-      "source_url": "https://en.wikipedia.org/wiki/Elina_Svitolina"
-    },
-    {
-      "date": "2022",
-      "kind": "other",
-      "text": "Svitolina took a break from professional tennis to give birth to her first child.",
-      "source_url": "https://en.wikipedia.org/wiki/Elina_Svitolina"
-    }
-  ],
+  "events": [],
   "links": {
     "wikipedia": "https://en.wikipedia.org/wiki/Elina_Svitolina",
     "x": "ElinaSvitolina",
@@ -99,7 +74,7 @@
     "https://commons.wikimedia.org/wiki/File:Elina_Svitolina_(2023_DC_Open)_29_(cropped).jpg"
   ],
   "review": {
-    "status": "draft",
+    "status": "checked",
     "flags": [],
     "evidence": [
       {
@@ -130,7 +105,9 @@
       {
         "type": "event",
         "text": "Svitolina won the French Open girls' singles title.",
-        "quote": "Svitolina's greatest achievement as a junior was winning the French Open girls event in 2010"
+        "quote": "Svitolina's greatest achievement as a junior was winning the French Open girls event in 2010",
+        "rejected": true,
+        "reason": "check: same quote as a kept fact"
       },
       {
         "type": "event",
@@ -141,19 +118,26 @@
       {
         "type": "event",
         "text": "Svitolina achieved her career-high singles ranking of world No. 3.",
-        "quote": "She has been ranked as high as world No. 3 in women's singles by the Women's Tennis Association (WTA), achieved in September 2017."
+        "quote": "She has been ranked as high as world No. 3 in women's singles by the Women's Tennis Association (WTA), achieved in September 2017.",
+        "rejected": true,
+        "reason": "check: same quote as a kept fact"
       },
       {
         "type": "event",
         "text": "Svitolina won the WTA Finals title.",
-        "quote": "Svitolina has won 20 WTA Tour singles titles, including the 2018 WTA Finals"
+        "quote": "Svitolina has won 20 WTA Tour singles titles, including the 2018 WTA Finals",
+        "rejected": true,
+        "reason": "check: same quote as a kept fact"
       },
       {
         "type": "event",
         "text": "Svitolina took a break from professional tennis to give birth to her first child.",
-        "quote": "In 2022, Svitolina took a break from professional tennis to give birth to her first child."
+        "quote": "In 2022, Svitolina took a break from professional tennis to give birth to her first child.",
+        "rejected": true,
+        "reason": "check: same quote as a kept fact"
       }
-    ]
+    ],
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
   },
   "career_stats": [
     {

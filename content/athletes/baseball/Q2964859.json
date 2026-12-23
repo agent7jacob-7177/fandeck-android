@@ -167,10 +167,6 @@
   ],
   "facts": [
     {
-      "text": "Chris Sale was born on March 30, 1989, in Lakeland, Florida.",
-      "source_url": "https://en.wikipedia.org/wiki/Chris_Sale"
-    },
-    {
       "text": "Sale was selected 13th overall in the 2010 MLB draft by the Chicago White Sox.",
       "source_url": "https://en.wikipedia.org/wiki/Chris_Sale"
     },
@@ -193,7 +189,7 @@
     "https://commons.wikimedia.org/wiki/File:Chris_Sale_in_2017_(37185846582)_(cropped).jpg"
   ],
   "review": {
-    "status": "draft",
+    "status": "checked",
     "flags": [
       "positions: pitcher in the infobox, starting pitcher on Wikidata",
       "teams: Boston Red Sox has 2 spell(s) in the infobox (2017–2019, 2021–2023) and 1 on Wikidata (2017–2023)",
@@ -201,13 +197,16 @@
       "awards: Major League Baseball All-Star Game (10) is only on Wikidata and left out",
       "awards: Cy Young Award (1) is only on Wikidata and left out",
       "awards: Major League Baseball Comeback Player of the Year Award (1) is only on Wikidata and left out",
-      "awards: Rawlings Gold Glove Award (1) is only on Wikidata and left out"
+      "awards: Rawlings Gold Glove Award (1) is only on Wikidata and left out",
+      "record_claim"
     ],
     "evidence": [
       {
         "type": "fact",
         "text": "Chris Sale was born on March 30, 1989, in Lakeland, Florida.",
-        "quote": "Christopher Allen Sale was born on March 30, 1989, in Lakeland, Florida."
+        "quote": "Christopher Allen Sale was born on March 30, 1989, in Lakeland, Florida.",
+        "rejected": true,
+        "reason": "check: only repeats the birth date"
       },
       {
         "type": "fact",
@@ -266,7 +265,8 @@
         "text": "Sale threw his first complete game since 2019 on August 27, 2026, against the Los Angeles Dodgers.",
         "quote": "On August 27, 2026, Sale pitched his first complete game since 2019 in a 1–0 win over the Los Angeles Dodgers"
       }
-    ]
+    ],
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
   },
   "career_stats": [
     {

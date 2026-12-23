@@ -169,10 +169,11 @@
     "https://commons.wikimedia.org/wiki/File:Manny_Machado_8.27.21_(cropped).jpg"
   ],
   "review": {
-    "status": "draft",
+    "status": "checked",
     "flags": [
       "awards: Rawlings Gold Glove Award (2) is only on Wikidata and left out",
-      "awards: Silver Slugger Award is 2020, 2024, 2025 in the infobox, 2020, 2024 on Wikidata"
+      "awards: Silver Slugger Award is 2020, 2024, 2025 in the infobox, 2020, 2024 on Wikidata",
+      "record_claim"
     ],
     "evidence": [
       {
@@ -227,7 +228,8 @@
         "text": "Machado broke the Padres' career home run record with his 164th home run.",
         "quote": "On September 10, 2024, he became the new Padres' career home run leader with 164 after homering off George Kirby of the Seattle Mariners to break Nate Colbert's record"
       }
-    ]
+    ],
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
   },
   "career_stats": [
     {

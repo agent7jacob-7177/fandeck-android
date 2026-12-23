@@ -36,10 +36,6 @@
   ],
   "facts": [
     {
-      "text": "Daniil Medvedev was born on 11 February 1996.",
-      "source_url": "https://en.wikipedia.org/wiki/Daniil_Medvedev"
-    },
-    {
       "text": "Medvedev made his ATP Tour main draw debut in 2015.",
       "source_url": "https://en.wikipedia.org/wiki/Daniil_Medvedev"
     },
@@ -75,13 +71,17 @@
     "https://commons.wikimedia.org/wiki/File:Danill_Medvedev_Miami_2019_(cropped).jpg"
   ],
   "review": {
-    "status": "draft",
-    "flags": [],
+    "status": "checked",
+    "flags": [
+      "record_claim"
+    ],
     "evidence": [
       {
         "type": "fact",
         "text": "Daniil Medvedev was born on 11 February 1996.",
-        "quote": "Daniil Sergeyevich Medvedev (born 11 February 1996)"
+        "quote": "Daniil Sergeyevich Medvedev (born 11 February 1996)",
+        "rejected": true,
+        "reason": "check: only repeats the birth date"
       },
       {
         "type": "fact",
@@ -150,7 +150,8 @@
         "text": "Medvedev married Daria Chernyshkova on 12 September 2018.",
         "quote": "Medvedev married Daria Chernyshkova, a Moscow State University graduate and former juniors tennis player, in Moscow on 12 September 2018."
       }
-    ]
+    ],
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
   },
   "career_stats": [
     {

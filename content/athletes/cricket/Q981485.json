@@ -136,9 +136,10 @@
     "https://commons.wikimedia.org/wiki/File:Sir_Garry_Sobers_2012.jpg"
   ],
   "review": {
-    "status": "draft",
+    "status": "checked",
     "flags": [
-      "countries: West Indies in the infobox, Barbados on Wikidata"
+      "countries: West Indies in the infobox, Barbados on Wikidata",
+      "record_claim"
     ],
     "evidence": [
       {
@@ -192,7 +193,8 @@
         "text": "Sobers played his last Test match against England at Queen's Park Oval.",
         "quote": "He played his last Test in March 1974 at Queen's Park Oval, Port of Spain, against England."
       }
-    ]
+    ],
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
   },
   "career_stats": [
     {

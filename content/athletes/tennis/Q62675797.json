@@ -31,10 +31,6 @@
   "awards": [],
   "facts": [
     {
-      "text": "Emma Navarro was born on May 18, 2001.",
-      "source_url": "https://en.wikipedia.org/wiki/Emma_Navarro"
-    },
-    {
       "text": "Navarro won the NCAA Singles Championship in 2021 while playing for the University of Virginia.",
       "source_url": "https://en.wikipedia.org/wiki/Emma_Navarro"
     },
@@ -93,13 +89,15 @@
     "https://commons.wikimedia.org/wiki/File:EmmaNavarro_(cropped2).jpg"
   ],
   "review": {
-    "status": "draft",
+    "status": "checked",
     "flags": [],
     "evidence": [
       {
         "type": "fact",
         "text": "Emma Navarro was born on May 18, 2001.",
-        "quote": "Emma Navarro (born May 18, 2001)"
+        "quote": "Emma Navarro (born May 18, 2001)",
+        "rejected": true,
+        "reason": "check: only repeats the birth date"
       },
       {
         "type": "fact",
@@ -146,7 +144,8 @@
         "text": "Navarro achieved her career-high singles ranking of world No. 8.",
         "quote": "She reached the fourth round in a third major in 2024, with a win over 19th seed Marta Kostyuk. Again Navarro upset defending champion and third seed, Gauff, to reach her second major quarterfinal in a row. Navarro advanced to her first major semifinal with a straight-sets victory over Paula Badosa, subsequently rising to a career-high singles ranking of world No. 8."
       }
-    ]
+    ],
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
   },
   "career_stats": [
     {

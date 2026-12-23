@@ -31,10 +31,6 @@
   "awards": [],
   "facts": [
     {
-      "text": "Victoria Mboko was born in Charlotte, North Carolina, on August 26, 2006.",
-      "source_url": "https://en.wikipedia.org/wiki/Victoria_Mboko"
-    },
-    {
       "text": "She is the fourth Canadian woman in WTA Tour history to be ranked in the top 10.",
       "source_url": "https://en.wikipedia.org/wiki/Victoria_Mboko"
     },
@@ -77,13 +73,17 @@
     "https://commons.wikimedia.org/wiki/File:Victoria_Mboko_returning_serve_2025_DC_(cropped).jpg"
   ],
   "review": {
-    "status": "draft",
-    "flags": [],
+    "status": "checked",
+    "flags": [
+      "record_claim"
+    ],
     "evidence": [
       {
         "type": "fact",
         "text": "Victoria Mboko was born in Charlotte, North Carolina, on August 26, 2006.",
-        "quote": "Mboko was born in Charlotte, North Carolina, US, on August 26, 2006."
+        "quote": "Mboko was born in Charlotte, North Carolina, US, on August 26, 2006.",
+        "rejected": true,
+        "reason": "check: only repeats the birth date"
       },
       {
         "type": "fact",
@@ -133,7 +133,8 @@
         "text": "She achieved a career-high singles ranking of world No. 9 in March 2026.",
         "quote": "She has been ranked as high as world No. 9 in women's singles by the Women's Tennis Association (WTA), achieved in March 2026."
       }
-    ]
+    ],
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
   },
   "career_stats": [
     {

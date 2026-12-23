@@ -116,10 +116,6 @@
       "source_url": "https://en.wikipedia.org/wiki/Max_Fried"
     },
     {
-      "text": "In 2021, Fried became the third pitcher in MLB history to win both the Gold Glove and Silver Slugger awards in the same season.",
-      "source_url": "https://en.wikipedia.org/wiki/Max_Fried"
-    },
-    {
       "text": "Fried signed an eight-year, $218 million contract with the New York Yankees on December 17, 2024.",
       "source_url": "https://en.wikipedia.org/wiki/Max_Fried"
     }
@@ -135,12 +131,6 @@
       "date": "2014-08-20",
       "kind": "injury",
       "text": "Fried underwent Tommy John surgery.",
-      "source_url": "https://en.wikipedia.org/wiki/Max_Fried"
-    },
-    {
-      "date": "2021-11-02",
-      "kind": "milestone",
-      "text": "Fried won the 2021 World Series with the Atlanta Braves.",
       "source_url": "https://en.wikipedia.org/wiki/Max_Fried"
     },
     {
@@ -161,7 +151,7 @@
     "https://commons.wikimedia.org/wiki/File:Max_Fried_Press_Conference_(VKIIShN0KY8).png"
   ],
   "review": {
-    "status": "draft",
+    "status": "checked",
     "flags": [
       "awards: Rawlings Gold Glove Award (3) is only on Wikidata and left out",
       "awards: Major League Baseball All-Star Game (3) is only on Wikidata and left out"
@@ -186,7 +176,9 @@
       {
         "type": "fact",
         "text": "In 2021, Fried became the third pitcher in MLB history to win both the Gold Glove and Silver Slugger awards in the same season.",
-        "quote": "Fried became the third MLB pitcher in history to win both the Silver Slugger Award and the Gold Glove Award in the same season"
+        "quote": "Fried became the third MLB pitcher in history to win both the Silver Slugger Award and the Gold Glove Award in the same season",
+        "rejected": true,
+        "reason": "check: number(s) 2021 not in the quote"
       },
       {
         "type": "fact",
@@ -212,14 +204,17 @@
       {
         "type": "event",
         "text": "Fried won the 2021 World Series with the Atlanta Braves.",
-        "quote": "Fried pitched 6 shutout innings in the final game of the 2021 World Series against the Houston Astros, helping lead the Braves to their first championship in 26 years."
+        "quote": "Fried pitched 6 shutout innings in the final game of the 2021 World Series against the Houston Astros, helping lead the Braves to their first championship in 26 years.",
+        "rejected": true,
+        "reason": "check: same quote as a kept fact"
       },
       {
         "type": "event",
         "text": "Fried made his debut for the New York Yankees against the Milwaukee Brewers.",
         "quote": "Fried made his Yankees debut against the Milwaukee Brewers on March 29, 2025."
       }
-    ]
+    ],
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
   },
   "career_stats": [
     {

@@ -105,10 +105,6 @@
   ],
   "facts": [
     {
-      "text": "Tarik Skubal was born on November 20, 1996.",
-      "source_url": "https://en.wikipedia.org/wiki/Tarik_Skubal"
-    },
-    {
       "text": "Skubal was selected by the Detroit Tigers in the ninth round of the 2018 MLB draft.",
       "source_url": "https://en.wikipedia.org/wiki/Tarik_Skubal"
     },
@@ -151,18 +147,21 @@
     "https://commons.wikimedia.org/wiki/File:DET_at_LAA_2025_-_Skubal_(11)_(cropped).jpg"
   ],
   "review": {
-    "status": "draft",
+    "status": "checked",
     "flags": [
       "teams: Los Angeles Dodgers is 2026–2026 in the infobox, 2026–present on Wikidata",
       "teams: Seattle Redhawks baseball 2015–2018 is only on Wikidata",
       "awards: Major League Baseball All-Star Game (2) is only on Wikidata and left out",
-      "awards: Cy Young Award (2) is only on Wikidata and left out"
+      "awards: Cy Young Award (2) is only on Wikidata and left out",
+      "record_claim"
     ],
     "evidence": [
       {
         "type": "fact",
         "text": "Tarik Skubal was born on November 20, 1996.",
-        "quote": "Tarik Daniel Skubal (born November 20, 1996)"
+        "quote": "Tarik Daniel Skubal (born November 20, 1996)",
+        "rejected": true,
+        "reason": "check: only repeats the birth date"
       },
       {
         "type": "fact",
@@ -206,7 +205,8 @@
         "text": "Skubal was traded by the Detroit Tigers to the Los Angeles Dodgers.",
         "quote": "On August 2, 2026, the Tigers traded Skubal to the Los Angeles Dodgers in exchange for Zyhir Hope, River Ryan, and Brady Smith."
       }
-    ]
+    ],
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
   },
   "career_stats": [
     {

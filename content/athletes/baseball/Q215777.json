@@ -282,13 +282,14 @@
     "https://commons.wikimedia.org/wiki/File:Hank_Aaron_1974.jpg"
   ],
   "review": {
-    "status": "draft",
+    "status": "checked",
     "flags": [
       "teams: Atlanta Braves is 1954–1974 in the infobox, 1966–1974 on Wikidata",
       "teams: Milwaukee Braves 1954–1965 is only on Wikidata and left out",
       "awards: Rawlings Gold Glove Award (1) is only on Wikidata and left out",
       "awards: Major League Baseball Most Valuable Player Award (1) is only on Wikidata and left out",
-      "infobox: MLB All-Star: the infobox says 25×, but names 21 years"
+      "infobox: MLB All-Star: the infobox says 25×, but names 21 years",
+      "record_claim"
     ],
     "evidence": [
       {
@@ -338,7 +339,8 @@
         "text": "Aaron hit his final career home run, number 755.",
         "quote": "Aaron hit his 755th and final home run on July 20, 1976, at Milwaukee County Stadium"
       }
-    ]
+    ],
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
   },
   "career_stats": [
     {

@@ -291,12 +291,6 @@
       "kind": "other",
       "text": "San Francisco released Rice in June 2001.",
       "source_url": "https://en.wikipedia.org/wiki/Jerry_Rice"
-    },
-    {
-      "date": "2005",
-      "kind": "retirement",
-      "text": "Rice retired shortly before the start of the 2005 regular season.",
-      "source_url": "https://en.wikipedia.org/wiki/Jerry_Rice"
     }
   ],
   "links": {
@@ -310,14 +304,15 @@
     "https://commons.wikimedia.org/wiki/File:Super_Bowl_44_Miami_Florida_NFL_Network_South_Beach_Set_Deon_Sanders_interviews_Jerry_Rice_(4331549867)_(cropped)_-_Jerry_Rice.jpg"
   ],
   "review": {
-    "status": "draft",
+    "status": "checked",
     "flags": [
       "teams: San Francisco 49ers is 1985–2000 in the infobox, ?–? on Wikidata",
       "teams: Oakland Raiders 2001–2004 is only in the infobox",
       "teams: Seattle Seahawks is 2004–2004 in the infobox, ?–? on Wikidata",
       "teams: Denver Broncos ?–? is only on Wikidata and left out",
       "teams: Las Vegas Raiders ?–? is only on Wikidata and left out",
-      "teams: Mississippi Valley State Delta Devils football ?–? is only on Wikidata and left out"
+      "teams: Mississippi Valley State Delta Devils football ?–? is only on Wikidata and left out",
+      "record_claim"
     ],
     "evidence": [
       {
@@ -371,9 +366,12 @@
       {
         "type": "event",
         "text": "Rice retired shortly before the start of the 2005 regular season.",
-        "quote": "He briefly signed with the Broncos, retiring shortly before the start of the 2005 regular season."
+        "quote": "He briefly signed with the Broncos, retiring shortly before the start of the 2005 regular season.",
+        "rejected": true,
+        "reason": "check: repeats another item"
       }
-    ]
+    ],
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
   },
   "career_stats": [
     {

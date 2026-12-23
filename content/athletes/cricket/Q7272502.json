@@ -211,10 +211,6 @@
   "awards": [],
   "facts": [
     {
-      "text": "Quinton de Kock was born on 17 December 1992.",
-      "source_url": "https://en.wikipedia.org/wiki/Quinton_de_Kock"
-    },
-    {
       "text": "He made his domestic debut for the Highveld Lions during the 2012/2013 season.",
       "source_url": "https://en.wikipedia.org/wiki/Quinton_de_Kock"
     },
@@ -249,18 +245,6 @@
       "kind": "debut",
       "text": "De Kock made his Test debut for South Africa against Australia at St George's Oval.",
       "source_url": "https://en.wikipedia.org/wiki/Quinton_de_Kock"
-    },
-    {
-      "date": "2017-02-10",
-      "kind": "record",
-      "text": "He became the fastest player to complete 12 ODI hundreds in 74 innings.",
-      "source_url": "https://en.wikipedia.org/wiki/Quinton_de_Kock"
-    },
-    {
-      "date": "2021-12-30",
-      "kind": "retirement",
-      "text": "De Kock announced his retirement from Test cricket.",
-      "source_url": "https://en.wikipedia.org/wiki/Quinton_de_Kock"
     }
   ],
   "links": {
@@ -273,7 +257,7 @@
     "https://commons.wikimedia.org/wiki/File:QUINTON_DE_KOCK_(15085160584).jpg"
   ],
   "review": {
-    "status": "draft",
+    "status": "checked",
     "flags": [
       "teams: Gauteng 2009–2012 is only in the infobox",
       "teams: Imperial Lions is 2010–2015 in the infobox, 2009–2011 on Wikidata",
@@ -291,13 +275,16 @@
       "teams: Melbourne Renegades 2023–2024 is only in the infobox",
       "teams: Kolkata Knight Riders 2025–2025 is only in the infobox",
       "teams: MI New York 2025–2025 is only in the infobox",
-      "teams: South Africa cricket team is 2012–present in the infobox, 2014–2018 on Wikidata"
+      "teams: South Africa cricket team is 2012–present in the infobox, 2014–2018 on Wikidata",
+      "record_claim"
     ],
     "evidence": [
       {
         "type": "fact",
         "text": "Quinton de Kock was born on 17 December 1992.",
-        "quote": "Quinton de Kock (born 17 December 1992)"
+        "quote": "Quinton de Kock (born 17 December 1992)",
+        "rejected": true,
+        "reason": "check: only repeats the birth date"
       },
       {
         "type": "fact",
@@ -337,14 +324,19 @@
       {
         "type": "event",
         "text": "He became the fastest player to complete 12 ODI hundreds in 74 innings.",
-        "quote": "In his 74th ODI, against Sri Lanka on 10 February 2017, he became the fastest player to complete 12 ODI hundreds, bettering Hashim Amla, who had achieved the landmark in 81 innings."
+        "quote": "In his 74th ODI, against Sri Lanka on 10 February 2017, he became the fastest player to complete 12 ODI hundreds, bettering Hashim Amla, who had achieved the landmark in 81 innings.",
+        "rejected": true,
+        "reason": "check: same quote as a kept fact"
       },
       {
         "type": "event",
         "text": "De Kock announced his retirement from Test cricket.",
-        "quote": "On 30 December 2021, de Kock announced his retirement from Test cricket."
+        "quote": "On 30 December 2021, de Kock announced his retirement from Test cricket.",
+        "rejected": true,
+        "reason": "check: same quote as a kept fact"
       }
-    ]
+    ],
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
   },
   "career_stats": [
     {

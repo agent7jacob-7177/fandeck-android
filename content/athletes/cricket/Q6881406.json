@@ -108,10 +108,6 @@
   ],
   "facts": [
     {
-      "text": "Mitchell Starc is an Australian international cricketer who plays for the Australian national team and New South Wales.",
-      "source_url": "https://en.wikipedia.org/wiki/Mitchell_Starc"
-    },
-    {
       "text": "Starc is Australia's fourth highest wicket-taker in both Test and One Day International cricket.",
       "source_url": "https://en.wikipedia.org/wiki/Mitchell_Starc"
     },
@@ -165,20 +161,23 @@
     "https://commons.wikimedia.org/wiki/File:RSA_vs_AUS_Day_1_-_Mitchel_Starch_-2.jpg"
   ],
   "review": {
-    "status": "draft",
+    "status": "checked",
     "flags": [
       "teams: New South Wales cricket team is 2008–present in the infobox, ?–? on Wikidata",
       "teams: Sydney Sixers has 2 spell(s) in the infobox (2011–2015, 2025–2026) and 1 on Wikidata (2011–present)",
       "teams: Royal Challengers Bangalore is 2014–2015 in the infobox, 2014–2016 on Wikidata",
       "teams: Kolkata Knight Riders 2024–2024 is only in the infobox",
       "teams: Delhi Capitals 2025–2026 is only in the infobox",
-      "teams: Australia cricket team is 2010–present in the infobox, 2011–2018 on Wikidata"
+      "teams: Australia cricket team is 2010–present in the infobox, 2011–2018 on Wikidata",
+      "record_claim"
     ],
     "evidence": [
       {
         "type": "fact",
         "text": "Mitchell Starc is an Australian international cricketer who plays for the Australian national team and New South Wales.",
-        "quote": "Mitchell Aaron Starc (born 30 January 1990) is an Australian international cricketer who plays for the Australian national team and New South Wales in domestic cricket."
+        "quote": "Mitchell Aaron Starc (born 30 January 1990) is an Australian international cricketer who plays for the Australian national team and New South Wales in domestic cricket.",
+        "rejected": true,
+        "reason": "check: present-tense club or role claim"
       },
       {
         "type": "fact",
@@ -226,7 +225,8 @@
         "text": "Mitchell Starc took 2/14 for Kolkata Knight Riders in the IPL Final victory against Sunrisers Hyderabad.",
         "quote": "on 26 May 2024, Starc bowled 3 overs, taking 2/14 in the eight wicket victory of Kolkata Knight Riders against Sunrisers Hyderabad in the Tata IPL Final."
       }
-    ]
+    ],
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
   },
   "career_stats": [
     {

@@ -234,10 +234,11 @@
     "https://commons.wikimedia.org/wiki/File:Nolan_Ryan_in_Atlanta_close-up.jpg"
   ],
   "review": {
-    "status": "draft",
+    "status": "checked",
     "flags": [
       "teams: New York Mets has 2 spell(s) in the infobox (1966–1966, 1968–1971) and 1 on Wikidata (1966–1971)",
-      "awards: Major League Baseball All-Star Game (8) is only on Wikidata and left out"
+      "awards: Major League Baseball All-Star Game (8) is only on Wikidata and left out",
+      "record_claim"
     ],
     "evidence": [
       {
@@ -287,7 +288,8 @@
         "text": "Ryan tore a ligament in his pitching arm, ending his career at age 46.",
         "quote": "Ryan tore a ligament in his pitching arm in Seattle on September 22, 1993. The injury ended his career two starts earlier than planned, at age 46."
       }
-    ]
+    ],
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
   },
   "career_stats": [
     {

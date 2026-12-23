@@ -186,12 +186,6 @@
       "source_url": "https://en.wikipedia.org/wiki/Harmanpreet_Kaur"
     },
     {
-      "date": "2016-06",
-      "kind": "other",
-      "text": "She became the first Indian woman to be signed by an overseas T20 franchise after joining Sydney Thunder.",
-      "source_url": "https://en.wikipedia.org/wiki/Harmanpreet_Kaur"
-    },
-    {
       "date": "2026-10-06",
       "kind": "retirement",
       "text": "She announced her decision to step down as India's Captain across all formats.",
@@ -210,7 +204,7 @@
     "https://commons.wikimedia.org/wiki/File:2016%E2%80%9317_WBBL_ST_v_PS_17-01-21_Kaur_(03).jpg"
   ],
   "review": {
-    "status": "draft",
+    "status": "checked",
     "flags": [
       "teams: India national cricket team 2014–2014 on Wikidata left out, the infobox names another national side",
       "teams: Punjab women's cricket team 2006–2015 is only in the infobox",
@@ -225,7 +219,8 @@
       "teams: Mumbai Indians 2023–present is only in the infobox",
       "teams: Trent Rockets 2023–2023 is only in the infobox",
       "teams: India women's cricket team 2009–present is only in the infobox",
-      "teams: Leicestershire Women cricket team 2008–2008 is only on Wikidata"
+      "teams: Leicestershire Women cricket team 2008–2008 is only on Wikidata",
+      "record_claim"
     ],
     "evidence": [
       {
@@ -275,7 +270,9 @@
       {
         "type": "event",
         "text": "She became the first Indian woman to be signed by an overseas T20 franchise after joining Sydney Thunder.",
-        "quote": "In 2016, she became the first Indian woman to be signed by an overseas T20 franchise after joining Sydney Thunder in the Australian Women's Big Bash League (WBBL)."
+        "quote": "In 2016, she became the first Indian woman to be signed by an overseas T20 franchise after joining Sydney Thunder in the Australian Women's Big Bash League (WBBL).",
+        "rejected": true,
+        "reason": "check: transfer that repeats a team spell"
       },
       {
         "type": "event",
@@ -287,7 +284,8 @@
         "text": "She is a right-arm off-spin bowler and top order batter.",
         "quote": "She is a top order batter and a right-arm off-spin bowler."
       }
-    ]
+    ],
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
   },
   "career_stats": [
     {

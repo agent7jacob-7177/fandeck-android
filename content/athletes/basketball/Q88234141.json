@@ -109,10 +109,6 @@
   ],
   "facts": [
     {
-      "text": "Chet Holmgren was born on May 1, 2002, in Minneapolis, Minnesota.",
-      "source_url": "https://en.wikipedia.org/wiki/Chet_Holmgren"
-    },
-    {
       "text": "Holmgren earned NBA All-Rookie First Team honors in 2024.",
       "source_url": "https://en.wikipedia.org/wiki/Chet_Holmgren"
     },
@@ -126,12 +122,6 @@
     }
   ],
   "events": [
-    {
-      "date": "2022-07-05",
-      "kind": "other",
-      "text": "Holmgren signed a rookie-scale contract with the Oklahoma City Thunder.",
-      "source_url": "https://en.wikipedia.org/wiki/Chet_Holmgren"
-    },
     {
       "date": "2023-10-25",
       "kind": "debut",
@@ -156,7 +146,7 @@
     "https://commons.wikimedia.org/wiki/File:Chet_Holmgren.jpg"
   ],
   "review": {
-    "status": "draft",
+    "status": "checked",
     "flags": [
       "teams: Oklahoma City Thunder 2022–present is only in the infobox",
       "teams: Gonzaga Bulldogs men's basketball 2021–2022 is only on Wikidata"
@@ -165,7 +155,9 @@
       {
         "type": "fact",
         "text": "Chet Holmgren was born on May 1, 2002, in Minneapolis, Minnesota.",
-        "quote": "Holmgren was born on May 1, 2002, in Minneapolis, Minnesota."
+        "quote": "Holmgren was born on May 1, 2002, in Minneapolis, Minnesota.",
+        "rejected": true,
+        "reason": "check: only repeats the birth date"
       },
       {
         "type": "fact",
@@ -192,7 +184,9 @@
       {
         "type": "event",
         "text": "Holmgren signed a rookie-scale contract with the Oklahoma City Thunder.",
-        "quote": "On July 5, 2022, Holmgren signed a rookie-scale contract with the Thunder."
+        "quote": "On July 5, 2022, Holmgren signed a rookie-scale contract with the Thunder.",
+        "rejected": true,
+        "reason": "check: transfer that repeats a team spell"
       },
       {
         "type": "event",
@@ -215,7 +209,8 @@
         "text": "Holmgren was selected second overall by the Oklahoma City Thunder in the 2022 NBA draft.",
         "quote": "Holmgren was selected by the Oklahoma City Thunder with the second overall pick in the 2022 NBA draft"
       }
-    ]
+    ],
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
   },
   "career_stats": [
     {

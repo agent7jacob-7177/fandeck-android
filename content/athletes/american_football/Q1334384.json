@@ -173,11 +173,12 @@
     "https://commons.wikimedia.org/wiki/File:190326-D-SW162-1977_(46564316465).jpg"
   ],
   "review": {
-    "status": "draft",
+    "status": "checked",
     "flags": [
       "teams: New England Patriots is 2010–2018 in the infobox, 2010–2019-03 on Wikidata",
       "teams: Tampa Bay Buccaneers is 2020–2021 in the infobox, 2020–present on Wikidata",
-      "teams: Arizona Wildcats football ?–? is only on Wikidata and left out"
+      "teams: Arizona Wildcats football ?–? is only on Wikidata and left out",
+      "record_claim"
     ],
     "evidence": [
       {
@@ -227,7 +228,8 @@
         "text": "Gronkowski agreed to come out of retirement and was traded to the Tampa Bay Buccaneers.",
         "quote": "On April 21, 2020, Gronkowski agreed to come out of retirement. The Patriots, which still held Gronkowski's rights, traded him to the Tampa Bay Buccaneers"
       }
-    ]
+    ],
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
   },
   "career_stats": [
     {

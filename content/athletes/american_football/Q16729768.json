@@ -149,11 +149,12 @@
     "https://commons.wikimedia.org/wiki/File:Derrick_Henry_OCT2022_(cropped).jpg"
   ],
   "review": {
-    "status": "draft",
+    "status": "checked",
     "flags": [
       "teams: Alabama Crimson Tide football 2013–2015 is only on Wikidata",
       "awards: National Football League Most Valuable Player Award (1) is only on Wikidata and left out",
-      "infobox: Second-team All-Pro: the infobox says 3×, but names 2 years"
+      "infobox: Second-team All-Pro: the infobox says 3×, but names 2 years",
+      "record_claim"
     ],
     "evidence": [
       {
@@ -212,7 +213,8 @@
         "quote": "During the game, Henry became the eighth running back in NFL history to surpass 2,000 rushing yards.",
         "rejected": true
       }
-    ]
+    ],
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
   },
   "career_stats": [
     {

@@ -121,10 +121,6 @@
   ],
   "facts": [
     {
-      "text": "Jayden Daniels was born on December 18, 2000, in Fontana, California.",
-      "source_url": "https://en.wikipedia.org/wiki/Jayden_Daniels"
-    },
-    {
       "text": "Daniels played college football for Arizona State University and Louisiana State University.",
       "source_url": "https://en.wikipedia.org/wiki/Jayden_Daniels"
     },
@@ -137,14 +133,7 @@
       "source_url": "https://en.wikipedia.org/wiki/Jayden_Daniels"
     }
   ],
-  "events": [
-    {
-      "date": "2022-03",
-      "kind": "other",
-      "text": "Daniels transferred to Louisiana State University.",
-      "source_url": "https://en.wikipedia.org/wiki/Jayden_Daniels"
-    }
-  ],
+  "events": [],
   "links": {
     "wikipedia": "https://en.wikipedia.org/wiki/Jayden_Daniels",
     "official_site": "https://lsusports.net/thatkidjayden/",
@@ -157,7 +146,7 @@
     "https://commons.wikimedia.org/wiki/File:2026_Commanders_vs_Bengals_-_Jayden_Daniel_Post-Game_Interview.jpg"
   ],
   "review": {
-    "status": "draft",
+    "status": "checked",
     "flags": [
       "teams: Arizona State Sun Devils football 2019–2021 is only on Wikidata",
       "teams: LSU Tigers football 2022–2023 is only on Wikidata"
@@ -166,7 +155,9 @@
       {
         "type": "fact",
         "text": "Jayden Daniels was born on December 18, 2000, in Fontana, California.",
-        "quote": "Daniels was born in Fontana, California, on December 18, 2000"
+        "quote": "Daniels was born in Fontana, California, on December 18, 2000",
+        "rejected": true,
+        "reason": "check: only repeats the birth date"
       },
       {
         "type": "fact",
@@ -199,7 +190,9 @@
       {
         "type": "event",
         "text": "Daniels transferred to Louisiana State University.",
-        "quote": "Daniels transferred to Louisiana State University (LSU) in March 2022"
+        "quote": "Daniels transferred to Louisiana State University (LSU) in March 2022",
+        "rejected": true,
+        "reason": "check: transfer that repeats a team spell"
       },
       {
         "type": "event",
@@ -224,7 +217,8 @@
         "text": "Daniels signed a four-year rookie contract worth $37.75 million on June 14, 2024.",
         "quote": "Daniels signed his four-year rookie contract, worth $37.75 million fully guaranteed, on June 14, 2024."
       }
-    ]
+    ],
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
   },
   "career_stats": [
     {

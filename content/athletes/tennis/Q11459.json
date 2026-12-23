@@ -216,10 +216,6 @@
   ],
   "facts": [
     {
-      "text": "Serena Williams was born on September 26, 1981.",
-      "source_url": "https://en.wikipedia.org/wiki/Serena_Williams"
-    },
-    {
       "text": "She turned professional in 1995.",
       "source_url": "https://en.wikipedia.org/wiki/Serena_Williams"
     },
@@ -270,13 +266,17 @@
     "https://commons.wikimedia.org/wiki/File:Serena_Williams_at_2013_US_Open.jpg"
   ],
   "review": {
-    "status": "draft",
-    "flags": [],
+    "status": "checked",
+    "flags": [
+      "record_claim"
+    ],
     "evidence": [
       {
         "type": "fact",
         "text": "Serena Williams was born on September 26, 1981.",
-        "quote": "Serena Jameka Williams (born September 26, 1981)"
+        "quote": "Serena Jameka Williams (born September 26, 1981)",
+        "rejected": true,
+        "reason": "check: only repeats the birth date"
       },
       {
         "type": "fact",
@@ -325,7 +325,8 @@
         "text": "Williams won her 23rd major singles title at the Australian Open, surpassing Steffi Graf's Open Era record.",
         "quote": "At the 2017 Australian Open, she won her 23rd major singles title, surpassing Steffi Graf's Open Era record."
       }
-    ]
+    ],
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
   },
   "career_stats": [
     {

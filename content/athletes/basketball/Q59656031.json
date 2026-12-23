@@ -149,12 +149,6 @@
       "source_url": "https://en.wikipedia.org/wiki/Ja_Morant"
     },
     {
-      "date": "2019-07-02",
-      "kind": "other",
-      "text": "Morant signed a four-year contract with the Memphis Grizzlies.",
-      "source_url": "https://en.wikipedia.org/wiki/Ja_Morant"
-    },
-    {
       "date": "2026-06-29",
       "kind": "other",
       "text": "Morant was traded to the Portland Trail Blazers.",
@@ -173,11 +167,12 @@
     "https://commons.wikimedia.org/wiki/File:Ja_Morant_2021.jpg"
   ],
   "review": {
-    "status": "draft",
+    "status": "checked",
     "flags": [
       "teams: Murray State Racers men's basketball 2017–2019 is only on Wikidata",
       "awards: NBA All-Rookie Team (1) is only on Wikidata and left out",
-      "awards: NBA Rookie of the Year Award (1) is only on Wikidata and left out"
+      "awards: NBA Rookie of the Year Award (1) is only on Wikidata and left out",
+      "record_claim"
     ],
     "evidence": [
       {
@@ -214,7 +209,9 @@
       {
         "type": "event",
         "text": "Morant signed a four-year contract with the Memphis Grizzlies.",
-        "quote": "On July 2, 2019, he signed a four-year contract worth $39.6 million with the Grizzlies."
+        "quote": "On July 2, 2019, he signed a four-year contract worth $39.6 million with the Grizzlies.",
+        "rejected": true,
+        "reason": "check: transfer that repeats a team spell"
       },
       {
         "type": "event",
@@ -233,7 +230,8 @@
         "text": "Morant was traded to the Portland Trail Blazers.",
         "quote": "On June 29, 2026, Morant was traded to the Portland Trail Blazers in exchange for Jerami Grant and Kris Murray."
       }
-    ]
+    ],
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
   },
   "career_stats": [
     {

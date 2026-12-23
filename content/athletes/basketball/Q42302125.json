@@ -115,14 +115,6 @@
   ],
   "facts": [
     {
-      "text": "Deni Avdija was born on 3 January 2001.",
-      "source_url": "https://en.wikipedia.org/wiki/Deni_Avdija"
-    },
-    {
-      "text": "He was selected 9th overall in the 2020 NBA draft by the Washington Wizards.",
-      "source_url": "https://en.wikipedia.org/wiki/Deni_Avdija"
-    },
-    {
       "text": "He was traded to the Portland Trail Blazers on 6 July 2024.",
       "source_url": "https://en.wikipedia.org/wiki/Deni_Avdija"
     },
@@ -140,12 +132,6 @@
       "date": "2017-11-19",
       "kind": "debut",
       "text": "Avdija made his professional debut for Maccabi Tel Aviv against Ironi Nes Ziona.",
-      "source_url": "https://en.wikipedia.org/wiki/Deni_Avdija"
-    },
-    {
-      "date": "2020-12-01",
-      "kind": "other",
-      "text": "Avdija signed a rookie contract with the Washington Wizards.",
       "source_url": "https://en.wikipedia.org/wiki/Deni_Avdija"
     },
     {
@@ -171,13 +157,15 @@
     "https://commons.wikimedia.org/wiki/File:Deni_Avdija_1_(cropped).jpg"
   ],
   "review": {
-    "status": "draft",
+    "status": "checked",
     "flags": [],
     "evidence": [
       {
         "type": "fact",
         "text": "Deni Avdija was born on 3 January 2001.",
-        "quote": "born 3 January 2001"
+        "quote": "born 3 January 2001",
+        "rejected": true,
+        "reason": "check: only repeats the birth date"
       },
       {
         "type": "fact",
@@ -188,7 +176,9 @@
       {
         "type": "fact",
         "text": "He was selected 9th overall in the 2020 NBA draft by the Washington Wizards.",
-        "quote": "Avdija was selected with the ninth overall pick in the 2020 NBA draft by the Washington Wizards."
+        "quote": "Avdija was selected with the ninth overall pick in the 2020 NBA draft by the Washington Wizards.",
+        "rejected": true,
+        "reason": "check: number(s) 9 not in the quote"
       },
       {
         "type": "fact",
@@ -215,7 +205,9 @@
       {
         "type": "event",
         "text": "Avdija signed a rookie contract with the Washington Wizards.",
-        "quote": "He signed a rookie contract with the Wizards on 1 December 2020."
+        "quote": "He signed a rookie contract with the Wizards on 1 December 2020.",
+        "rejected": true,
+        "reason": "check: transfer that repeats a team spell"
       },
       {
         "type": "event",
@@ -237,7 +229,8 @@
         "text": "He won the MVP award at the 2019 FIBA U20 European Championship.",
         "quote": "including at the 2019 FIBA U20 European Championship, where he was named tournament's most valuable player."
       }
-    ]
+    ],
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
   },
   "career_stats": [
     {

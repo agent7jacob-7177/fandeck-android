@@ -218,12 +218,6 @@
       "kind": "other",
       "text": "Moss was traded to the Oakland Raiders.",
       "source_url": "https://en.wikipedia.org/wiki/Randy_Moss"
-    },
-    {
-      "date": "2012",
-      "kind": "other",
-      "text": "Moss signed a one-year contract with the San Francisco 49ers.",
-      "source_url": "https://en.wikipedia.org/wiki/Randy_Moss"
     }
   ],
   "links": {
@@ -239,7 +233,7 @@
     "https://commons.wikimedia.org/wiki/File:Randy_Moss_2016.jpg"
   ],
   "review": {
-    "status": "draft",
+    "status": "checked",
     "flags": [
       "teams: Minnesota Vikings has 2 spell(s) in the infobox (1998–2004, 2010–2010) and 1 on Wikidata (?–?)",
       "teams: Oakland Raiders 2005–2006 is only in the infobox",
@@ -247,7 +241,8 @@
       "teams: Tennessee Titans is 2010–2010 in the infobox, ?–? on Wikidata",
       "teams: San Francisco 49ers is 2012–2012 in the infobox, ?–? on Wikidata",
       "teams: Las Vegas Raiders ?–? is only on Wikidata and left out",
-      "teams: Florida State Seminoles football ?–? is only on Wikidata and left out"
+      "teams: Florida State Seminoles football ?–? is only on Wikidata and left out",
+      "record_claim"
     ],
     "evidence": [
       {
@@ -291,9 +286,12 @@
       {
         "type": "event",
         "text": "Moss signed a one-year contract with the San Francisco 49ers.",
-        "quote": "Moss signed a one-year contract with the San Francisco 49ers in 2012"
+        "quote": "Moss signed a one-year contract with the San Francisco 49ers in 2012",
+        "rejected": true,
+        "reason": "check: transfer that repeats a team spell"
       }
-    ]
+    ],
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
   },
   "career_stats": [
     {

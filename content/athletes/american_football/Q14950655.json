@@ -210,10 +210,11 @@
     "https://commons.wikimedia.org/wiki/File:Baker_Mayfield_2018_(cropped).jpg"
   ],
   "review": {
-    "status": "draft",
+    "status": "checked",
     "flags": [
       "teams: Texas Tech Red Raiders football 2013–2013 is only on Wikidata",
-      "teams: Oklahoma Sooners football 2015–2017 is only on Wikidata"
+      "teams: Oklahoma Sooners football 2015–2017 is only on Wikidata",
+      "record_claim"
     ],
     "evidence": [
       {
@@ -265,7 +266,8 @@
         "text": "Mayfield led the Tampa Bay Buccaneers to two consecutive division titles and a playoff victory.",
         "quote": "Joining the Buccaneers in 2023, Mayfield led the team to two consecutive division titles and a playoff victory."
       }
-    ]
+    ],
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
   },
   "career_stats": [
     {

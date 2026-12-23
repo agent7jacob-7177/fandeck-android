@@ -364,7 +364,7 @@
     "https://commons.wikimedia.org/wiki/File:2_Alyssa_Thomas_(cropped).jpg"
   ],
   "review": {
-    "status": "draft",
+    "status": "checked",
     "flags": [
       "positions: power forward in the infobox, small forward on Wikidata",
       "teams: Connecticut Sun is 2014–2024 in the infobox, ?–? on Wikidata",
@@ -375,7 +375,8 @@
       "teams: Shanxi Flame 2023–2024 is only in the infobox",
       "teams: Laces BC 2025–2026 is only in the infobox",
       "teams: Phoenix Mercury 2025–present is only in the infobox",
-      "infobox: Czech National League Champion: the infobox says 5×, but names 2 years"
+      "infobox: Czech National League Champion: the infobox says 5×, but names 2 years",
+      "record_claim"
     ],
     "evidence": [
       {
@@ -429,7 +430,8 @@
         "quote": "Thomas and the United States defeated France 67–66 in the final, earning Thomas her first Olympic gold medal",
         "rejected": true
       }
-    ]
+    ],
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
   },
   "career_stats": [
     {

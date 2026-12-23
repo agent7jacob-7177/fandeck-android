@@ -206,7 +206,7 @@
       "source_url": "https://en.wikipedia.org/wiki/Mookie_Betts"
     },
     {
-      "text": "Betts signed a 12-year, $365 million contract extension with the Los Angeles Dodgers in July 2020.",
+      "text": "Betts was named the Tennessee Boys Bowler of the Year in 2010.",
       "source_url": "https://en.wikipedia.org/wiki/Mookie_Betts"
     }
   ],
@@ -230,12 +230,13 @@
     "https://commons.wikimedia.org/wiki/File:Dodgers_at_Nationals_(53676957188)_(cropped).jpg"
   ],
   "review": {
-    "status": "draft",
+    "status": "checked",
     "flags": [
       "awards: Major League Baseball Most Valuable Player Award (1) is only on Wikidata and left out",
       "awards: Rawlings Gold Glove Award (6) is only on Wikidata and left out",
       "awards: Major League Baseball All-Star Game (8) is only on Wikidata and left out",
-      "birth_place: Nashville in the infobox, Brentwood on Wikidata"
+      "birth_place: Nashville in the infobox, Brentwood on Wikidata",
+      "record_claim"
     ],
     "evidence": [
       {
@@ -257,7 +258,9 @@
       {
         "type": "fact",
         "text": "Betts signed a 12-year, $365 million contract extension with the Los Angeles Dodgers in July 2020.",
-        "quote": "On July 22, the Dodgers signed Betts to a 12-year contract extension, through the 2032 season. The deal was worth $365 million"
+        "quote": "On July 22, the Dodgers signed Betts to a 12-year contract extension, through the 2032 season. The deal was worth $365 million",
+        "rejected": true,
+        "reason": "check: number(s) 2020 not in the quote"
       },
       {
         "type": "fact",
@@ -293,8 +296,14 @@
         "text": "Mookie Betts won his fourth World Series championship with the Los Angeles Dodgers, defeating the Toronto Blue Jays.",
         "quote": "The Dodgers defeated the Blue Jays in seven games to repeat as champions, Betts' fourth World Series championship.",
         "rejected": true
+      },
+      {
+        "type": "fact",
+        "text": "Betts was named the Tennessee Boys Bowler of the Year in 2010.",
+        "quote": "Betts also excelled in bowling, named the Tennessee Boys Bowler of the Year in 2010 with a high score of 290."
       }
-    ]
+    ],
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
   },
   "career_stats": [
     {

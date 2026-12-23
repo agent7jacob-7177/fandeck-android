@@ -189,12 +189,13 @@
     "https://commons.wikimedia.org/wiki/File:Lou_Gehrig_in_1923_(cropped).jpg"
   ],
   "review": {
-    "status": "draft",
+    "status": "checked",
     "flags": [
       "teams: New York Yankees is 1923–1939 in the infobox, ?–? on Wikidata",
       "teams: Columbia Lions football ?–? is only on Wikidata and left out",
       "teams: Columbia Lions baseball ?–? is only on Wikidata and left out",
-      "awards: Major League Baseball Most Valuable Player Award (1) is only on Wikidata and left out"
+      "awards: Major League Baseball Most Valuable Player Award (1) is only on Wikidata and left out",
+      "record_claim"
     ],
     "evidence": [
       {
@@ -244,7 +245,8 @@
         "text": "Gehrig retired from baseball at age 36.",
         "quote": "Gehrig never played again and retired in 1939 at age 36."
       }
-    ]
+    ],
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
   },
   "career_stats": [
     {

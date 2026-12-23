@@ -191,10 +191,6 @@
   ],
   "facts": [
     {
-      "text": "Aaron Judge was born on April 26, 1992.",
-      "source_url": "https://en.wikipedia.org/wiki/Aaron_Judge"
-    },
-    {
       "text": "Judge holds the American League record for most home runs in a single season with 62.",
       "source_url": "https://en.wikipedia.org/wiki/Aaron_Judge"
     },
@@ -244,20 +240,23 @@
     "https://commons.wikimedia.org/wiki/File:Aaron_Judge_posing_with_Donald_Trump_2025-09-11_(cropped).jpg"
   ],
   "review": {
-    "status": "draft",
+    "status": "checked",
     "flags": [
       "positions: right fielder in the infobox, outfielder on Wikidata",
       "teams: Fresno State Bulldogs baseball 2011–2013 is only on Wikidata",
       "awards: Major League Baseball Rookie of the Year Award (1) is only on Wikidata and left out",
       "awards: All-MLB Team (5) is only on Wikidata and left out",
       "awards: Hank Aaron Award (3) is only on Wikidata and left out",
-      "awards: Major League Baseball Most Valuable Player Award (3) is only on Wikidata and left out"
+      "awards: Major League Baseball Most Valuable Player Award (3) is only on Wikidata and left out",
+      "record_claim"
     ],
     "evidence": [
       {
         "type": "fact",
         "text": "Aaron Judge was born on April 26, 1992.",
-        "quote": "Aaron James Judge (born April 26, 1992)"
+        "quote": "Aaron James Judge (born April 26, 1992)",
+        "rejected": true,
+        "reason": "check: only repeats the birth date"
       },
       {
         "type": "fact",
@@ -300,7 +299,8 @@
         "text": "Judge won his second AL MVP award by unanimous vote.",
         "quote": "In 2024, he won his second MVP by unanimous vote"
       }
-    ]
+    ],
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
   },
   "career_stats": [
     {

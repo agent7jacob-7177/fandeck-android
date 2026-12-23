@@ -223,8 +223,10 @@
     "https://commons.wikimedia.org/wiki/File:Rafael_Nadal_en_2024_(cropped).jpg"
   ],
   "review": {
-    "status": "draft",
-    "flags": [],
+    "status": "checked",
+    "flags": [
+      "record_claim"
+    ],
     "evidence": [
       {
         "type": "fact",
@@ -274,7 +276,8 @@
         "text": "Nadal surpassed the joint record for most major men's singles titles at the Australian Open.",
         "quote": "At the 2022 Australian Open, Nadal surpassed his joint record with Djokovic and Federer for the most major men's singles titles"
       }
-    ]
+    ],
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
   },
   "career_stats": [
     {

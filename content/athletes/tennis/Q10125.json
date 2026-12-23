@@ -72,10 +72,6 @@
   ],
   "facts": [
     {
-      "text": "Andy Murray was born on 15 May 1987.",
-      "source_url": "https://en.wikipedia.org/wiki/Andy_Murray"
-    },
-    {
       "text": "Murray reached the world No. 3 ranking in May 2009, the highest ever for a British male in the Open Era.",
       "source_url": "https://en.wikipedia.org/wiki/Andy_Murray"
     },
@@ -103,17 +99,20 @@
     "https://commons.wikimedia.org/wiki/File:2015_Australian_Open_-_Andy_Murray_12_(cropped).jpg"
   ],
   "review": {
-    "status": "draft",
+    "status": "checked",
     "flags": [
       "countries: Great Britain in the infobox, United Kingdom on Wikidata",
       "birth_place: Glasgow in the infobox, Chiriquí Province on Wikidata",
-      "name: 'Andy Murray Bartoli' on Wikidata, 'Andy Murray' in the approved list"
+      "name: 'Andy Murray Bartoli' on Wikidata, 'Andy Murray' in the approved list",
+      "record_claim"
     ],
     "evidence": [
       {
         "type": "fact",
         "text": "Andy Murray was born on 15 May 1987.",
-        "quote": "Sir Andrew Barron Murray (born 15 May 1987)"
+        "quote": "Sir Andrew Barron Murray (born 15 May 1987)",
+        "rejected": true,
+        "reason": "check: only repeats the birth date"
       },
       {
         "type": "fact",
@@ -178,7 +177,8 @@
         "text": "Murray won the 2004 Junior US Open.",
         "quote": "In September 2004, he won the Junior US Open"
       }
-    ]
+    ],
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
   },
   "career_stats": [
     {

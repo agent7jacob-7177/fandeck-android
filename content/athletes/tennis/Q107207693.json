@@ -31,10 +31,6 @@
   "awards": [],
   "facts": [
     {
-      "text": "Arthur Fils was born on 12 June 2004.",
-      "source_url": "https://en.wikipedia.org/wiki/Arthur_Fils"
-    },
-    {
       "text": "He won five ATP Tour singles titles, including the 2026 Cincinnati Open.",
       "source_url": "https://en.wikipedia.org/wiki/Arthur_Fils"
     },
@@ -48,12 +44,6 @@
     }
   ],
   "events": [
-    {
-      "date": "2022",
-      "kind": "debut",
-      "text": "Fils made his ATP Tour debut at the 2022 Rolex Paris Masters, becoming the youngest French qualifier to enter a Masters 1000 main draw since 2004.",
-      "source_url": "https://en.wikipedia.org/wiki/Arthur_Fils"
-    },
     {
       "date": "2023-05-29",
       "kind": "milestone",
@@ -77,7 +67,7 @@
     "https://commons.wikimedia.org/wiki/File:Arthur_Fils_at_EFG_Swiss_Open_Gstaad_2023_Pic_Gordon_Simmonds.jpg"
   ],
   "review": {
-    "status": "draft",
+    "status": "checked",
     "flags": [
       "birth_place: Courcouronnes in the infobox, Bondoufle on Wikidata"
     ],
@@ -85,7 +75,9 @@
       {
         "type": "fact",
         "text": "Arthur Fils was born on 12 June 2004.",
-        "quote": "born 12 June 2004"
+        "quote": "born 12 June 2004",
+        "rejected": true,
+        "reason": "check: only repeats the birth date"
       },
       {
         "type": "fact",
@@ -113,7 +105,9 @@
       {
         "type": "event",
         "text": "Fils made his ATP Tour debut at the 2022 Rolex Paris Masters, becoming the youngest French qualifier to enter a Masters 1000 main draw since 2004.",
-        "quote": "Fils made his ATP Tour debut at the 2022 Rolex Paris Masters, when he became the youngest French qualifier, at 18 years, 4 months and 18 days, to enter the main-draw of a Masters 1000 tournament"
+        "quote": "Fils made his ATP Tour debut at the 2022 Rolex Paris Masters, when he became the youngest French qualifier, at 18 years, 4 months and 18 days, to enter the main-draw of a Masters 1000 tournament",
+        "rejected": true,
+        "reason": "check: number(s) 2004 not in the quote"
       },
       {
         "type": "event",
@@ -147,7 +141,8 @@
         "text": "Arthur Fils trained at the French National Training Center starting in 2019.",
         "quote": "he has trained at the French National Training Center (indoor) of the French Tennis Federation just next to Stade Roland Garros since 2019."
       }
-    ]
+    ],
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
   },
   "career_stats": [
     {

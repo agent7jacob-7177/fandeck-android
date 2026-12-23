@@ -102,10 +102,6 @@
   ],
   "facts": [
     {
-      "text": "Blake Snell was born on December 4, 1992, in Seattle, Washington.",
-      "source_url": "https://en.wikipedia.org/wiki/Blake_Snell"
-    },
-    {
       "text": "Snell was selected by the Tampa Bay Rays in the first round of the 2011 MLB draft.",
       "source_url": "https://en.wikipedia.org/wiki/Blake_Snell"
     },
@@ -114,24 +110,11 @@
       "source_url": "https://en.wikipedia.org/wiki/Blake_Snell"
     },
     {
-      "text": "Snell struck out a career-high 15 batters in six innings on July 27, 2024, setting an MLB record for most strikeouts in six or fewer innings.",
+      "text": "Snell made his major league debut on April 23, 2016, at Yankee Stadium.",
       "source_url": "https://en.wikipedia.org/wiki/Blake_Snell"
     }
   ],
-  "events": [
-    {
-      "date": "2011",
-      "kind": "debut",
-      "text": "Snell was selected by the Rays in the first round of the MLB draft.",
-      "source_url": "https://en.wikipedia.org/wiki/Blake_Snell"
-    },
-    {
-      "date": "2016-04-23",
-      "kind": "debut",
-      "text": "Snell made his MLB debut with the Tampa Bay Rays at Yankee Stadium.",
-      "source_url": "https://en.wikipedia.org/wiki/Blake_Snell"
-    }
-  ],
+  "events": [],
   "links": {
     "wikipedia": "https://en.wikipedia.org/wiki/Blake_Snell",
     "x": "snellzilla4",
@@ -143,7 +126,7 @@
     "https://commons.wikimedia.org/wiki/File:Blake_Snell,_Wilson_Ramos_(41371609524)_(cropped).jpg"
   ],
   "review": {
-    "status": "draft",
+    "status": "checked",
     "flags": [
       "teams: San Francisco Giants is 2024–2024 in the infobox, ?–? on Wikidata",
       "awards: Major League Baseball All-Star Game (1) is only on Wikidata and left out"
@@ -152,7 +135,9 @@
       {
         "type": "fact",
         "text": "Blake Snell was born on December 4, 1992, in Seattle, Washington.",
-        "quote": "Blake Ashton Snell was born on December 4, 1992, in Seattle, Washington."
+        "quote": "Blake Ashton Snell was born on December 4, 1992, in Seattle, Washington.",
+        "rejected": true,
+        "reason": "check: only repeats the birth date"
       },
       {
         "type": "fact",
@@ -173,17 +158,23 @@
       {
         "type": "fact",
         "text": "Snell struck out a career-high 15 batters in six innings on July 27, 2024, setting an MLB record for most strikeouts in six or fewer innings.",
-        "quote": "On July 27 at Oracle Park, against the Colorado Rockies, Snell struck out a career-high 15 batters over six scoreless innings. It was the most strikeouts in six or fewer innings in MLB history."
+        "quote": "On July 27 at Oracle Park, against the Colorado Rockies, Snell struck out a career-high 15 batters over six scoreless innings. It was the most strikeouts in six or fewer innings in MLB history.",
+        "rejected": true,
+        "reason": "check: number(s) 2024 not in the quote"
       },
       {
         "type": "event",
         "text": "Snell was selected by the Rays in the first round of the MLB draft.",
-        "quote": "The Tampa Bay Rays selected Snell in the first round of the 2011 Major League Baseball draft."
+        "quote": "The Tampa Bay Rays selected Snell in the first round of the 2011 Major League Baseball draft.",
+        "rejected": true,
+        "reason": "check: same quote as a kept fact"
       },
       {
         "type": "event",
         "text": "Snell made his MLB debut with the Tampa Bay Rays at Yankee Stadium.",
-        "quote": "Snell was promoted to the major leagues to make his debut on April 23, 2016, at Yankee Stadium."
+        "quote": "Snell was promoted to the major leagues to make his debut on April 23, 2016, at Yankee Stadium.",
+        "rejected": true,
+        "reason": "check: same quote as a kept fact"
       },
       {
         "type": "event",
@@ -202,8 +193,14 @@
         "text": "Snell won his first career World Series championship with the Los Angeles Dodgers.",
         "quote": "He pitched 1+1⁄3 scoreless innings in relief in Game 7, as the Dodgers clinched the World Series championship to give him his first career championship.",
         "rejected": true
+      },
+      {
+        "type": "fact",
+        "text": "Snell made his major league debut on April 23, 2016, at Yankee Stadium.",
+        "quote": "Snell was promoted to the major leagues to make his debut on April 23, 2016, at Yankee Stadium."
       }
-    ]
+    ],
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
   },
   "career_stats": [
     {

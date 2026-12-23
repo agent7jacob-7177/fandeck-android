@@ -52,10 +52,6 @@
       "source_url": "https://en.wikipedia.org/wiki/Alexander_Zverev"
     },
     {
-      "text": "Zverev won his first ATP singles title at the 2016 St. Petersburg Open.",
-      "source_url": "https://en.wikipedia.org/wiki/Alexander_Zverev"
-    },
-    {
       "text": "He suffered an ankle injury at the 2022 French Open that required an extended recovery period.",
       "source_url": "https://en.wikipedia.org/wiki/Alexander_Zverev"
     },
@@ -84,8 +80,10 @@
     "https://commons.wikimedia.org/wiki/File:Zverev_MCM23_(20).jpg"
   ],
   "review": {
-    "status": "draft",
-    "flags": [],
+    "status": "checked",
+    "flags": [
+      "record_claim"
+    ],
     "evidence": [
       {
         "type": "fact",
@@ -107,7 +105,9 @@
       {
         "type": "fact",
         "text": "Zverev won his first ATP singles title at the 2016 St. Petersburg Open.",
-        "quote": "After the US Open, Zverev returned to Europe and won his first career ATP title at the St. Petersburg Open."
+        "quote": "After the US Open, Zverev returned to Europe and won his first career ATP title at the St. Petersburg Open.",
+        "rejected": true,
+        "reason": "check: number(s) 2016 not in the quote"
       },
       {
         "type": "fact",
@@ -154,7 +154,8 @@
         "text": "He became the first German to win the ATP Finals season-ending championships since Boris Becker in 1995.",
         "quote": "He became the youngest tour champion since Djokovic a decade earlier and the first German to win the season-ending championships since Boris Becker in 1995."
       }
-    ]
+    ],
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
   },
   "career_stats": [
     {

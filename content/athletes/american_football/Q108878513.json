@@ -99,12 +99,6 @@
   ],
   "events": [
     {
-      "date": "2022",
-      "kind": "milestone",
-      "text": "Williams won the Heisman Trophy and was named AP College Football Player of the Year.",
-      "source_url": "https://en.wikipedia.org/wiki/Caleb_Williams"
-    },
-    {
       "date": "2025",
       "kind": "milestone",
       "text": "Williams led the Chicago Bears to their first division title since 2018 and first playoff win since 2010.",
@@ -123,7 +117,7 @@
     "https://commons.wikimedia.org/wiki/File:Caleb_Williams_(54858668366)_(cropped).jpg"
   ],
   "review": {
-    "status": "draft",
+    "status": "checked",
     "flags": [
       "teams: Oklahoma Sooners football 2021–2022 is only on Wikidata",
       "teams: USC Trojans football 2022–2023 is only on Wikidata"
@@ -166,7 +160,9 @@
       {
         "type": "event",
         "text": "Williams won the Heisman Trophy and was named AP College Football Player of the Year.",
-        "quote": "Williams became the AP College Football Player of the Year, USC's first winner since Reggie Bush in 2005, and was named the 2022 Heisman Trophy winner."
+        "quote": "Williams became the AP College Football Player of the Year, USC's first winner since Reggie Bush in 2005, and was named the 2022 Heisman Trophy winner.",
+        "rejected": true,
+        "reason": "check: same quote as a kept fact"
       },
       {
         "type": "event",
@@ -190,7 +186,8 @@
         "text": "Williams won the Heisman Trophy in 2022 while playing for USC.",
         "quote": "Williams became the AP College Football Player of the Year, USC's first winner since Reggie Bush in 2005, and was named the 2022 Heisman Trophy winner."
       }
-    ]
+    ],
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
   },
   "career_stats": [
     {

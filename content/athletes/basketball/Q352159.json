@@ -298,12 +298,6 @@
   ],
   "events": [
     {
-      "date": "2009-06-25",
-      "kind": "debut",
-      "text": "Curry was selected as the seventh overall pick in the 2009 NBA draft by the Golden State Warriors.",
-      "source_url": "https://en.wikipedia.org/wiki/Stephen_Curry"
-    },
-    {
       "date": "2022",
       "kind": "milestone",
       "text": "Curry won his fourth championship and first Finals MVP award, leading the Warriors past the Boston Celtics in the 2022 NBA Finals.",
@@ -323,12 +317,13 @@
     "https://commons.wikimedia.org/wiki/File:Stephen_Curry_Shooting_(cropped)_(cropped).jpg"
   ],
   "review": {
-    "status": "draft",
+    "status": "checked",
     "flags": [
       "teams: Davidson Wildcats men's basketball 2006–2009 is only on Wikidata",
       "awards: NBA Most Valuable Player Award (2) is only on Wikidata and left out",
       "awards: NBA All-Rookie Team (1) is only on Wikidata and left out",
-      "awards: Bill Russell NBA Finals Most Valuable Player Award (1) is only on Wikidata and left out"
+      "awards: Bill Russell NBA Finals Most Valuable Player Award (1) is only on Wikidata and left out",
+      "record_claim"
     ],
     "evidence": [
       {
@@ -361,7 +356,9 @@
       {
         "type": "event",
         "text": "Curry was selected as the seventh overall pick in the 2009 NBA draft by the Golden State Warriors.",
-        "quote": "On June 25, 2009, his father's 45th birthday, Curry was selected as the seventh overall pick in the 2009 NBA draft by the Golden State Warriors."
+        "quote": "On June 25, 2009, his father's 45th birthday, Curry was selected as the seventh overall pick in the 2009 NBA draft by the Golden State Warriors.",
+        "rejected": true,
+        "reason": "check: repeats another item"
       },
       {
         "type": "event",
@@ -386,7 +383,8 @@
         "text": "Curry won his fourth championship and first Finals MVP award, leading the Warriors past the Boston Celtics in the 2022 NBA Finals.",
         "quote": "The following season, Curry won his fourth championship and first Finals MVP award, leading the Warriors past the Boston Celtics in six games in the 2022 NBA Finals."
       }
-    ]
+    ],
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
   },
   "career_stats": [
     {

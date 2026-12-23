@@ -143,28 +143,11 @@
       "source_url": "https://en.wikipedia.org/wiki/Klay_Thompson"
     },
     {
-      "text": "Thompson became the third player in NBA history to reach 3,000 career three-pointers on December 21, 2026.",
-      "source_url": "https://en.wikipedia.org/wiki/Klay_Thompson"
-    },
-    {
       "text": "Thompson won four NBA championships with the Golden State Warriors in 2015, 2017, 2018, and 2022.",
       "source_url": "https://en.wikipedia.org/wiki/Klay_Thompson"
     }
   ],
-  "events": [
-    {
-      "date": "2011",
-      "kind": "debut",
-      "text": "Klay Thompson was drafted by the Golden State Warriors.",
-      "source_url": "https://en.wikipedia.org/wiki/Klay_Thompson"
-    },
-    {
-      "date": "2024-07-06",
-      "kind": "other",
-      "text": "Thompson signed with the Dallas Mavericks.",
-      "source_url": "https://en.wikipedia.org/wiki/Klay_Thompson"
-    }
-  ],
+  "events": [],
   "links": {
     "wikipedia": "https://en.wikipedia.org/wiki/Klay_Thompson",
     "x": "KlayThompson",
@@ -176,7 +159,7 @@
     "https://commons.wikimedia.org/wiki/File:Klay_Thompson_(cropped2).jpg"
   ],
   "review": {
-    "status": "draft",
+    "status": "checked",
     "flags": [
       "teams: Washington State Cougars men's basketball 2008–2011 is only on Wikidata",
       "awards: NBA All-Rookie Team (1) is only on Wikidata and left out"
@@ -201,12 +184,16 @@
       {
         "type": "fact",
         "text": "Thompson became the third player in NBA history to reach 3,000 career three-pointers on December 21, 2026.",
-        "quote": "On December 21, Thompson scored 18 points on 4-of-4 shooting from three-point range in a 128–122 win over the Chicago Bulls, becoming the third player in NBA history to reach 3,000 career three-pointers"
+        "quote": "On December 21, Thompson scored 18 points on 4-of-4 shooting from three-point range in a 128–122 win over the Chicago Bulls, becoming the third player in NBA history to reach 3,000 career three-pointers",
+        "rejected": true,
+        "reason": "check: number(s) 2026 not in the quote"
       },
       {
         "type": "event",
         "text": "Klay Thompson was drafted by the Golden State Warriors.",
-        "quote": "Thompson was selected in the first round of the 2011 NBA draft by Golden State with the 11th overall pick."
+        "quote": "Thompson was selected in the first round of the 2011 NBA draft by Golden State with the 11th overall pick.",
+        "rejected": true,
+        "reason": "check: same quote as a kept fact"
       },
       {
         "type": "event",
@@ -229,14 +216,17 @@
       {
         "type": "event",
         "text": "Thompson signed with the Dallas Mavericks.",
-        "quote": "Thompson signed with the Dallas Mavericks on a three-year, $50 million contract via a six-team sign and trade on July 6, 2024"
+        "quote": "Thompson signed with the Dallas Mavericks on a three-year, $50 million contract via a six-team sign and trade on July 6, 2024",
+        "rejected": true,
+        "reason": "check: transfer that repeats a team spell"
       },
       {
         "type": "fact",
         "text": "Thompson won four NBA championships with the Golden State Warriors in 2015, 2017, 2018, and 2022.",
         "quote": "4× NBA champion: 2015, 2017, 2018, 2022"
       }
-    ]
+    ],
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
   },
   "career_stats": [
     {

@@ -135,10 +135,11 @@
     "https://commons.wikimedia.org/wiki/File:Aidan_Hutchinson.jpg"
   ],
   "review": {
-    "status": "draft",
+    "status": "checked",
     "flags": [
       "teams: Detroit Lions is 2022–present in the infobox, ?–? on Wikidata",
-      "teams: Michigan Wolverines football ?–? is only on Wikidata and left out"
+      "teams: Michigan Wolverines football ?–? is only on Wikidata and left out",
+      "record_claim"
     ],
     "evidence": [
       {
@@ -196,7 +197,8 @@
         "text": "Hutchinson signed a four-year contract extension with the Lions in 2025 that included $141 million in guaranteed money.",
         "quote": "On October 29, 2025, the Lions and Hutchinson agreed to a four-year contract extension for $180 million over four years, with $141 million in total guaranteed money."
       }
-    ]
+    ],
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
   },
   "career_stats": [
     {

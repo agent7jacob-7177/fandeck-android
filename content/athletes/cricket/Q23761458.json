@@ -85,10 +85,6 @@
   "awards": [],
   "facts": [
     {
-      "text": "Mohammed Siraj was born on 13 March 1994 in Hyderabad, Andhra Pradesh, India.",
-      "source_url": "https://en.wikipedia.org/wiki/Mohammed_Siraj"
-    },
-    {
       "text": "Siraj made his first-class debut for Hyderabad on 15 November 2015 in the 2015–16 Ranji Trophy tournament.",
       "source_url": "https://en.wikipedia.org/wiki/Mohammed_Siraj"
     },
@@ -107,21 +103,9 @@
   ],
   "events": [
     {
-      "date": "2015-11-15",
-      "kind": "debut",
-      "text": "Siraj made his first-class debut for Hyderabad in the 2015–16 Ranji Trophy tournament.",
-      "source_url": "https://en.wikipedia.org/wiki/Mohammed_Siraj"
-    },
-    {
       "date": "2017-11-04",
       "kind": "debut",
       "text": "Siraj made his T20I debut for India against New Zealand, taking the wicket of Kane Williamson.",
-      "source_url": "https://en.wikipedia.org/wiki/Mohammed_Siraj"
-    },
-    {
-      "date": "2019-01-15",
-      "kind": "debut",
-      "text": "Siraj made his ODI debut against Australia at the Adelaide Oval.",
       "source_url": "https://en.wikipedia.org/wiki/Mohammed_Siraj"
     },
     {
@@ -146,19 +130,22 @@
     "https://commons.wikimedia.org/wiki/File:Mohammed_Siraj.jpg"
   ],
   "review": {
-    "status": "draft",
+    "status": "checked",
     "flags": [
       "teams: Hyderabad cricket team is 2015–2016 in the infobox, 2015–present on Wikidata",
       "teams: Royal Challengers Bengaluru is 2018–2024 in the infobox, 2018–present on Wikidata",
       "teams: Warwickshire County Cricket Club 2022–2022 is only in the infobox",
       "teams: Gujarat Titans 2025–present is only in the infobox",
-      "teams: India cricket team is 2017–present in the infobox, ?–? on Wikidata"
+      "teams: India cricket team is 2017–present in the infobox, ?–? on Wikidata",
+      "record_claim"
     ],
     "evidence": [
       {
         "type": "fact",
         "text": "Mohammed Siraj was born on 13 March 1994 in Hyderabad, Andhra Pradesh, India.",
-        "quote": "Siraj was born on 13 March 1994 in Hyderabad, Andhra Pradesh, India"
+        "quote": "Siraj was born on 13 March 1994 in Hyderabad, Andhra Pradesh, India",
+        "rejected": true,
+        "reason": "check: only repeats the birth date"
       },
       {
         "type": "fact",
@@ -183,7 +170,9 @@
       {
         "type": "event",
         "text": "Siraj made his first-class debut for Hyderabad in the 2015–16 Ranji Trophy tournament.",
-        "quote": "Siraj made his first-class debut on 15 November 2015 under the coaching of Karthik Udupa playing for Hyderabad in the 2015–16 Ranji Trophy tournament."
+        "quote": "Siraj made his first-class debut on 15 November 2015 under the coaching of Karthik Udupa playing for Hyderabad in the 2015–16 Ranji Trophy tournament.",
+        "rejected": true,
+        "reason": "check: same quote as a kept fact"
       },
       {
         "type": "event",
@@ -193,7 +182,9 @@
       {
         "type": "event",
         "text": "Siraj made his ODI debut against Australia at the Adelaide Oval.",
-        "quote": "He made his ODI debut against Australia at the Adelaide Oval on 15 January 2019."
+        "quote": "He made his ODI debut against Australia at the Adelaide Oval on 15 January 2019.",
+        "rejected": true,
+        "reason": "check: same quote as a kept fact"
       },
       {
         "type": "event",
@@ -205,7 +196,8 @@
         "text": "Siraj took a career-best 6/21 in the Asia Cup final, becoming the joint fastest bowler to take a 6-wicket haul in ODIs and the first Indian to take 4 wickets in an over.",
         "quote": "On 17 September 2023, in the Asia Cup final, Siraj became the joint fastest bowler to take a 6 wicket haul in ODIs equaling Chaminda Vaas's record of taking 5 wicket in 16 balls against Bangladesh in 2003 World Cup. He ended with a career best figure of 6/21 and also became the 1st Indian to take 4 wickets in an over."
       }
-    ]
+    ],
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
   },
   "career_stats": [
     {

@@ -142,13 +142,14 @@
     "https://commons.wikimedia.org/wiki/File:Ronald_Acuna_Jr._HR_from_Nationals_vs._Braves_at_Nationals_Park,_April_6th,_2021_(All-Pro_Reels_Photography)_(51102624580).png"
   ],
   "review": {
-    "status": "draft",
+    "status": "checked",
     "flags": [
       "awards: Major League Baseball Rookie of the Year Award (1) is only on Wikidata and left out",
       "awards: Major League Baseball All-Star Game (5) is only on Wikidata and left out",
       "awards: Hank Aaron Award (1) is only on Wikidata and left out",
       "awards: Major League Baseball Most Valuable Player Award (1) is only on Wikidata and left out",
-      "awards: Major League Baseball Comeback Player of the Year Award (1) is only on Wikidata and left out"
+      "awards: Major League Baseball Comeback Player of the Year Award (1) is only on Wikidata and left out",
+      "record_claim"
     ],
     "evidence": [
       {
@@ -200,7 +201,8 @@
         "text": "Acuña recorded his 1,000th Major League hit.",
         "quote": "On September 6, 2026, Acuña recorded his 1,000th Major League hit"
       }
-    ]
+    ],
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
   },
   "career_stats": [
     {

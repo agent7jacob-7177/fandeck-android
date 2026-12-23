@@ -125,10 +125,6 @@
   ],
   "facts": [
     {
-      "text": "Pat Cummins was born on 8 May 1993.",
-      "source_url": "https://en.wikipedia.org/wiki/Pat_Cummins"
-    },
-    {
       "text": "He was awarded the Allan Border Medal in 2019.",
       "source_url": "https://en.wikipedia.org/wiki/Pat_Cummins"
     },
@@ -184,7 +180,7 @@
     "https://commons.wikimedia.org/wiki/File:Pat_Cummins_fielding_Ashes_2021_(cropped).jpg"
   ],
   "review": {
-    "status": "draft",
+    "status": "checked",
     "flags": [
       "teams: New South Wales cricket team is 2010–present in the infobox, ?–? on Wikidata",
       "teams: Sydney Sixers is 2012–2013 in the infobox, 2011–2012 on Wikidata",
@@ -198,7 +194,9 @@
       {
         "type": "fact",
         "text": "Pat Cummins was born on 8 May 1993.",
-        "quote": "Patrick James Cummins (born 8 May 1993)"
+        "quote": "Patrick James Cummins (born 8 May 1993)",
+        "rejected": true,
+        "reason": "check: only repeats the birth date"
       },
       {
         "type": "fact",
@@ -246,7 +244,8 @@
         "text": "Cummins captained Australia to victory in the ICC World Test Championship Final against India.",
         "quote": "Cummins led Australia to victory in ICC World Test Championship Final 2023 against India, 7–11 June 2023."
       }
-    ]
+    ],
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
   },
   "career_stats": [
     {

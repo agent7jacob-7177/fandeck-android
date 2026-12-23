@@ -169,10 +169,11 @@
     "https://commons.wikimedia.org/wiki/File:LSU_Football_at_the_White_House_(49400533066)_(cropped).jpg"
   ],
   "review": {
-    "status": "draft",
+    "status": "checked",
     "flags": [
       "teams: Ohio State Buckeyes football 2015–2017 is only on Wikidata",
-      "teams: LSU Tigers football 2018–2019 is only on Wikidata"
+      "teams: LSU Tigers football 2018–2019 is only on Wikidata",
+      "record_claim"
     ],
     "evidence": [
       {
@@ -224,7 +225,8 @@
         "text": "Burrow finished the 2024 season with a career-best 4,918 passing yards and 43 touchdowns, leading the NFL in both statistics.",
         "quote": "Returning from wrist surgery, Burrow finished the 2024 season with a career-best 4,918 passing yards and 43 touchdowns, leading the NFL in both statistics."
       }
-    ]
+    ],
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
   },
   "career_stats": [
     {

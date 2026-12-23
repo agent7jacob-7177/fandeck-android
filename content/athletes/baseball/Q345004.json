@@ -221,11 +221,12 @@
     "https://commons.wikimedia.org/wiki/File:1954_Bowman_Mickey_Mantle.jpg"
   ],
   "review": {
-    "status": "draft",
+    "status": "checked",
     "flags": [
       "awards: Rawlings Gold Glove Award (1) is only on Wikidata and left out",
       "awards: Major League Baseball Most Valuable Player Award (3) is only on Wikidata and left out",
-      "infobox: MLB All-Star: the infobox says 20×, but names 16 years"
+      "infobox: MLB All-Star: the infobox says 20×, but names 16 years",
+      "record_claim"
     ],
     "evidence": [
       {
@@ -277,7 +278,8 @@
         "text": "Mantle announced his retirement from baseball at the age of 37.",
         "quote": "Mantle announced his retirement at the age of 37 on March 1, 1969."
       }
-    ]
+    ],
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
   },
   "career_stats": [
     {

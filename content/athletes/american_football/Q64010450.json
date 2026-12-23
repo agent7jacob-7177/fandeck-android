@@ -85,10 +85,6 @@
   ],
   "facts": [
     {
-      "text": "Bo Nix was born on February 25, 2000, in Arkadelphia, Arkansas.",
-      "source_url": "https://en.wikipedia.org/wiki/Bo_Nix"
-    },
-    {
       "text": "Nix won the SEC Freshman of the Year award in 2019 while playing for Auburn.",
       "source_url": "https://en.wikipedia.org/wiki/Bo_Nix"
     },
@@ -120,16 +116,19 @@
     "https://commons.wikimedia.org/wiki/File:Bo_Nix_2019.png"
   ],
   "review": {
-    "status": "draft",
+    "status": "checked",
     "flags": [
       "teams: Auburn Tigers football 2019–2021 is only on Wikidata",
-      "teams: Oregon Ducks football 2022–2023 is only on Wikidata"
+      "teams: Oregon Ducks football 2022–2023 is only on Wikidata",
+      "record_claim"
     ],
     "evidence": [
       {
         "type": "fact",
         "text": "Bo Nix was born on February 25, 2000, in Arkadelphia, Arkansas.",
-        "quote": "Nix was born on February 25, 2000, in Arkadelphia, Arkansas."
+        "quote": "Nix was born on February 25, 2000, in Arkadelphia, Arkansas.",
+        "rejected": true,
+        "reason": "check: only repeats the birth date"
       },
       {
         "type": "fact",
@@ -181,7 +180,8 @@
         "quote": "Most comeback wins in a season by a QB: 12 (2025)",
         "rejected": true
       }
-    ]
+    ],
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
   },
   "career_stats": [
     {

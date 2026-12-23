@@ -374,7 +374,7 @@
     "https://commons.wikimedia.org/wiki/File:Wilt_Chamberlain3.jpg"
   ],
   "review": {
-    "status": "draft",
+    "status": "checked",
     "flags": [
       "teams: Pittsburgh Raiders 1952–1952 is only in the infobox",
       "teams: Kansas Jayhawks men's basketball 1956–1958 is only on Wikidata",
@@ -384,7 +384,8 @@
       "awards: All-NBA Team (7) is only on Wikidata and left out",
       "awards: NBA All-Defensive Team (2) is only on Wikidata and left out",
       "awards: Bill Russell NBA Finals Most Valuable Player Award (1) is only on Wikidata and left out",
-      "infobox: team 'Quakertown Fays': no Wikidata item for 'Quakertown Fays'"
+      "infobox: team 'Quakertown Fays': no Wikidata item for 'Quakertown Fays'",
+      "record_claim"
     ],
     "evidence": [
       {
@@ -439,7 +440,8 @@
         "quote": "suffering a long string of losses before breaking through and winning the 1967 NBA Finals as a member of the 76ers.",
         "rejected": true
       }
-    ]
+    ],
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
   },
   "career_stats": [
     {

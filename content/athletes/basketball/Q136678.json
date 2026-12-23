@@ -256,12 +256,6 @@
   ],
   "events": [
     {
-      "date": "2009",
-      "kind": "debut",
-      "text": "Harden was drafted third overall by the Oklahoma City Thunder.",
-      "source_url": "https://en.wikipedia.org/wiki/James_Harden"
-    },
-    {
       "date": "2012-10-27",
       "kind": "other",
       "text": "Harden was traded to the Houston Rockets.",
@@ -286,7 +280,7 @@
     "https://commons.wikimedia.org/wiki/File:Harden_dribbling_midcourt,_Cavaliers_vs_Nets_on_January_17,_2022_(cropped).jpg"
   ],
   "review": {
-    "status": "draft",
+    "status": "checked",
     "flags": [
       "teams: Arizona State Sun Devils men's basketball 2007–2009 is only on Wikidata",
       "teams: United States men's national basketball team ?–? is only on Wikidata and left out",
@@ -324,7 +318,9 @@
       {
         "type": "event",
         "text": "Harden was drafted third overall by the Oklahoma City Thunder.",
-        "quote": "Harden was selected with the third overall pick in the 2009 NBA draft by the Oklahoma City Thunder."
+        "quote": "Harden was selected with the third overall pick in the 2009 NBA draft by the Oklahoma City Thunder.",
+        "rejected": true,
+        "reason": "check: same quote as a kept fact"
       },
       {
         "type": "event",
@@ -358,7 +354,8 @@
         "text": "Harden was named the NBA Sixth Man of the Year in 2012 during his tenure with the Oklahoma City Thunder.",
         "quote": "In 2012, he was named NBA Sixth Man of the Year and helped Oklahoma City reach the NBA Finals, where they lost to the Miami Heat in five games."
       }
-    ]
+    ],
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
   },
   "career_stats": [
     {

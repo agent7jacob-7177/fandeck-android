@@ -190,8 +190,10 @@
     "https://commons.wikimedia.org/wiki/File:Tennis_Nederland_tegen_Verenigde_Staten_in_Den_Haag_Navratilova_in_aktie,_Bestanddeelnr_930-9118_(cropped).jpg"
   ],
   "review": {
-    "status": "draft",
-    "flags": [],
+    "status": "checked",
+    "flags": [
+      "record_claim"
+    ],
     "evidence": [
       {
         "type": "fact",
@@ -247,7 +249,8 @@
         "quote": "In November that year [1994], after losing to Gabriela Sabatini in the first round of the WTA Tour Championships, she retired from full-time competition on the singles tour.",
         "rejected": true
       }
-    ]
+    ],
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
   },
   "career_stats": [
     {

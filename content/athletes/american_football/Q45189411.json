@@ -148,12 +148,13 @@
     "https://commons.wikimedia.org/wiki/File:A_J_Brown_2019_10-13.jpg"
   ],
   "review": {
-    "status": "draft",
+    "status": "checked",
     "flags": [
       "teams: Tennessee Titans 2019–2021 is only in the infobox",
       "teams: Philadelphia Eagles 2022–2025 is only in the infobox",
       "teams: New England Patriots 2026–present is only in the infobox",
-      "teams: Ole Miss Rebels football ?–? is only on Wikidata and left out"
+      "teams: Ole Miss Rebels football ?–? is only on Wikidata and left out",
+      "record_claim"
     ],
     "evidence": [
       {
@@ -204,7 +205,8 @@
         "quote": "In Super Bowl LIX against the Chiefs, Brown recorded three catches for 43 yards, including a 12-yard touchdown reception, in the Eagles’ 40–22 victory, earning him his first Super Bowl championship.",
         "rejected": true
       }
-    ]
+    ],
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
   },
   "career_stats": [
     {

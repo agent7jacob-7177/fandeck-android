@@ -31,15 +31,15 @@
   "awards": [],
   "facts": [
     {
-      "text": "Jakub Menšík was born on September 1, 2005, in Prostějov, Czech Republic.",
-      "source_url": "https://en.wikipedia.org/wiki/Jakub_Men%C5%A1%C3%ADk"
-    },
-    {
       "text": "He achieved a career-high ATP singles ranking of world No. 12 on March 2, 2026.",
       "source_url": "https://en.wikipedia.org/wiki/Jakub_Men%C5%A1%C3%ADk"
     },
     {
       "text": "Menšík won the mixed doubles title at the 2026 US Open with partner Karolína Muchová.",
+      "source_url": "https://en.wikipedia.org/wiki/Jakub_Men%C5%A1%C3%ADk"
+    },
+    {
+      "text": "Menšík won his first Challenger title at the 2023 Sparta Prague Open.",
       "source_url": "https://en.wikipedia.org/wiki/Jakub_Men%C5%A1%C3%ADk"
     }
   ],
@@ -75,13 +75,15 @@
     "https://commons.wikimedia.org/wiki/File:Jakub_Men%C5%A1%C3%ADk_(2023_US_Open)_02_(cropped).jpg"
   ],
   "review": {
-    "status": "draft",
+    "status": "checked",
     "flags": [],
     "evidence": [
       {
         "type": "fact",
         "text": "Jakub Menšík was born on September 1, 2005, in Prostějov, Czech Republic.",
-        "quote": "Jakub Menšík was born on September 1 2005 in Prostějov, Czech Republic."
+        "quote": "Jakub Menšík was born on September 1 2005 in Prostějov, Czech Republic.",
+        "rejected": true,
+        "reason": "check: only repeats the birth date"
       },
       {
         "type": "fact",
@@ -131,8 +133,14 @@
         "type": "event",
         "text": "Menšík reached a new career-high singles ranking of No. 12 on March 2, 2026.",
         "quote": "As a result, he reached a new career-high singles ranking of No. 12 on 2 March 2026."
+      },
+      {
+        "type": "fact",
+        "text": "Menšík won his first Challenger title at the 2023 Sparta Prague Open.",
+        "quote": "In May 2023, Menšík won his first Challenger title at the 2023 Sparta Prague Open, defeating Dominik Koepfer in the final."
       }
-    ]
+    ],
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
   },
   "career_stats": [
     {

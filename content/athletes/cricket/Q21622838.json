@@ -161,19 +161,9 @@
     {
       "text": "In January 2025, Sharma was appointed as Deputy Superintendent of Police in Uttar Pradesh Police under the sports quota.",
       "source_url": "https://en.wikipedia.org/wiki/Deepti_Sharma"
-    },
-    {
-      "text": "Sharma was the top run scorer in the Senior women's domestic season 2017–18, scoring 312 runs at an average of 104.",
-      "source_url": "https://en.wikipedia.org/wiki/Deepti_Sharma"
     }
   ],
   "events": [
-    {
-      "date": "2014",
-      "kind": "debut",
-      "text": "Sharma made her ODI International debut against South Africa in Bengaluru.",
-      "source_url": "https://en.wikipedia.org/wiki/Deepti_Sharma"
-    },
     {
       "date": "2017",
       "kind": "milestone",
@@ -209,7 +199,7 @@
     "https://commons.wikimedia.org/wiki/File:2020_ICC_W_T20_WC_I_v_B_02-24_Sharma_(02).jpg"
   ],
   "review": {
-    "status": "draft",
+    "status": "checked",
     "flags": [
       "teams: India national cricket team ?–? on Wikidata left out, the infobox names another national side",
       "teams: Uttar Pradesh women's cricket team 2014–2017 is only in the infobox",
@@ -224,7 +214,8 @@
       "teams: UP Warriorz 2023–present is only in the infobox",
       "teams: Melbourne Stars 2024–2024 is only in the infobox",
       "teams: Sunrisers Leeds 2026–present is only in the infobox",
-      "teams: India women's cricket team 2014–present is only in the infobox"
+      "teams: India women's cricket team 2014–present is only in the infobox",
+      "record_claim"
     ],
     "evidence": [
       {
@@ -245,12 +236,16 @@
       {
         "type": "fact",
         "text": "Sharma was the top run scorer in the Senior women's domestic season 2017–18, scoring 312 runs at an average of 104.",
-        "quote": "She was the top run scorer in the season scoring 312 runs at an average of 104 in 6 matches with an impressive strike rate of 65.13."
+        "quote": "She was the top run scorer in the season scoring 312 runs at an average of 104 in 6 matches with an impressive strike rate of 65.13.",
+        "rejected": true,
+        "reason": "check: number(s) 18, 2017 not in the quote"
       },
       {
         "type": "event",
         "text": "Sharma made her ODI International debut against South Africa in Bengaluru.",
-        "quote": "Sharma made her ODI International debut in 2014 against South Africa in Bengaluru."
+        "quote": "Sharma made her ODI International debut in 2014 against South Africa in Bengaluru.",
+        "rejected": true,
+        "reason": "check: same quote as a kept fact"
       },
       {
         "type": "event",
@@ -272,7 +267,8 @@
         "text": "Sharma became the first cricketer to record the double of 200 runs and 20 wickets in a single World Cup edition during the 2025 Women's Cricket World Cup.",
         "quote": "She was named as Player of the Tournament in the 2025 Women's Cricket World Cup, and scored 215 runs and took 22 wickets in 9 matches, becoming the first cricketer (male or female) to record the double of 200 runs and 20 wickets in a single World Cup edition."
       }
-    ]
+    ],
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
   },
   "career_stats": [
     {

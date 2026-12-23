@@ -141,10 +141,6 @@
   ],
   "facts": [
     {
-      "text": "Bryce Harper was born on October 16, 1992.",
-      "source_url": "https://en.wikipedia.org/wiki/Bryce_Harper"
-    },
-    {
       "text": "Harper signed a 13-year, $330 million contract with the Philadelphia Phillies in 2019.",
       "source_url": "https://en.wikipedia.org/wiki/Bryce_Harper"
     },
@@ -189,7 +185,7 @@
     "https://commons.wikimedia.org/wiki/File:Bryce_Harper_(32686597377)_(cropped).jpg"
   ],
   "review": {
-    "status": "draft",
+    "status": "checked",
     "flags": [
       "awards: Major League Baseball Rookie of the Year Award (1) is only on Wikidata and left out",
       "awards: Hank Aaron Award (2) is only on Wikidata and left out",
@@ -200,7 +196,9 @@
       {
         "type": "fact",
         "text": "Bryce Harper was born on October 16, 1992.",
-        "quote": "Bryce Aron Max Harper (born October 16, 1992)"
+        "quote": "Bryce Aron Max Harper (born October 16, 1992)",
+        "rejected": true,
+        "reason": "check: only repeats the birth date"
       },
       {
         "type": "fact",
@@ -250,7 +248,8 @@
         "text": "Harper recorded his 1,000th RBI against the Pittsburgh Pirates.",
         "quote": "On May 16, 2025, Harper recorded his 1,000th RBI against the Pittsburgh Pirates in an 8–4 Phillies comeback victory."
       }
-    ]
+    ],
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
   },
   "career_stats": [
     {

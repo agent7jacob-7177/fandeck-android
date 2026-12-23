@@ -113,10 +113,6 @@
   ],
   "facts": [
     {
-      "text": "Wasim Akram was born on 3 June 1966.",
-      "source_url": "https://en.wikipedia.org/wiki/Wasim_Akram"
-    },
-    {
       "text": "He holds the world record for most wickets in List A cricket with 881.",
       "source_url": "https://en.wikipedia.org/wiki/Wasim_Akram"
     },
@@ -176,16 +172,19 @@
     "https://commons.wikimedia.org/wiki/File:Wasim-akram-gesf-2018-7878.jpg"
   ],
   "review": {
-    "status": "draft",
+    "status": "checked",
     "flags": [
       "teams: Pakistan International Airlines cricket team is 1992–2003 in the infobox, 1992–2002 on Wikidata",
-      "teams: Pakistan cricket team is 1984–2003 in the infobox, 1985–2002 on Wikidata"
+      "teams: Pakistan cricket team is 1984–2003 in the infobox, 1985–2002 on Wikidata",
+      "record_claim"
     ],
     "evidence": [
       {
         "type": "fact",
         "text": "Wasim Akram was born on 3 June 1966.",
-        "quote": "Wasim Akram  (born 3 June 1966)"
+        "quote": "Wasim Akram  (born 3 June 1966)",
+        "rejected": true,
+        "reason": "check: only repeats the birth date"
       },
       {
         "type": "fact",
@@ -232,7 +231,8 @@
         "text": "Akram was inducted into the ICC Cricket Hall of Fame.",
         "quote": "On 30 September 2009, Akram was one of five new members inducted into the ICC Cricket Hall of Fame."
       }
-    ]
+    ],
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
   },
   "career_stats": [
     {

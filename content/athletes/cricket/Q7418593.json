@@ -93,10 +93,6 @@
   "awards": [],
   "facts": [
     {
-      "text": "Sanju Samson was born on 11 November 1994 in Pulluvila, Kerala.",
-      "source_url": "https://en.wikipedia.org/wiki/Sanju_Samson"
-    },
-    {
       "text": "He made his first-class debut for Kerala on 3 November 2011.",
       "source_url": "https://en.wikipedia.org/wiki/Sanju_Samson"
     },
@@ -128,7 +124,7 @@
     "https://commons.wikimedia.org/wiki/File:Sanju.Samson.jpg"
   ],
   "review": {
-    "status": "draft",
+    "status": "checked",
     "flags": [
       "teams: Kolkata Knight Riders is 2012–2012 in the infobox, 2012–2013 on Wikidata",
       "teams: Rajasthan Royals has 2 spell(s) in the infobox (2013–2015, 2018–2025) and 1 on Wikidata (2013–2015)",
@@ -140,7 +136,9 @@
       {
         "type": "fact",
         "text": "Sanju Samson was born on 11 November 1994 in Pulluvila, Kerala.",
-        "quote": "Samson was born on 11 November 1994 into a Malayali Christian family in Pulluvila, a coastal village near Vizhinjam in Thiruvananthapuram district of Kerala."
+        "quote": "Samson was born on 11 November 1994 into a Malayali Christian family in Pulluvila, a coastal village near Vizhinjam in Thiruvananthapuram district of Kerala.",
+        "rejected": true,
+        "reason": "check: only repeats the birth date"
       },
       {
         "type": "fact",
@@ -192,7 +190,8 @@
         "quote": "Subsequently, Samson was named as the Player of the tournament, despite only featuring in 5 games.",
         "rejected": true
       }
-    ]
+    ],
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
   },
   "career_stats": [
     {

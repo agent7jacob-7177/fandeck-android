@@ -201,10 +201,11 @@
     "https://commons.wikimedia.org/wiki/File:Cooper_Kupp.jpg"
   ],
   "review": {
-    "status": "draft",
+    "status": "checked",
     "flags": [
       "teams: Eastern Washington Eagles football 2012–2016 is only on Wikidata",
-      "awards: Super Bowl Most Valuable Player Award (1) is only on Wikidata and left out"
+      "awards: Super Bowl Most Valuable Player Award (1) is only on Wikidata and left out",
+      "record_claim"
     ],
     "evidence": [
       {
@@ -262,7 +263,8 @@
         "quote": "Kupp won his second Super Bowl championship when the Seahawks defeated the Patriots 29–13 in Super Bowl LX.",
         "rejected": true
       }
-    ]
+    ],
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
   },
   "career_stats": [
     {

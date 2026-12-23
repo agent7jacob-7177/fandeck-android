@@ -84,14 +84,6 @@
   "awards": [],
   "facts": [
     {
-      "text": "Richa Ghosh was born on 28 September 2003.",
-      "source_url": "https://en.wikipedia.org/wiki/Richa_Ghosh"
-    },
-    {
-      "text": "She plays as a wicket-keeper-batter for the India women's national team.",
-      "source_url": "https://en.wikipedia.org/wiki/Richa_Ghosh"
-    },
-    {
       "text": "Ghosh was signed by Royal Challengers Bangalore for ₹1.90 crore for the 2023 Women's Premier League.",
       "source_url": "https://en.wikipedia.org/wiki/Richa_Ghosh"
     },
@@ -139,25 +131,30 @@
     "https://commons.wikimedia.org/wiki/File:2020_ICC_W_T20_WC_I_v_B_02-24_Ghosh_(02).jpg"
   ],
   "review": {
-    "status": "draft",
+    "status": "checked",
     "flags": [
       "teams: Bengal women's cricket team 2019–present is only in the infobox",
       "teams: IPL Trailblazers 2020–2022 is only in the infobox",
       "teams: Hobart Hurricanes 2021–2022 is only in the infobox",
       "teams: London Spirit 2023–2023 is only in the infobox",
       "teams: Royal Challengers Bengaluru 2023–present is only in the infobox",
-      "teams: India women's cricket team 2020–present is only in the infobox"
+      "teams: India women's cricket team 2020–present is only in the infobox",
+      "record_claim"
     ],
     "evidence": [
       {
         "type": "fact",
         "text": "Richa Ghosh was born on 28 September 2003.",
-        "quote": "Richa Ghosh (born 28 September 2003)"
+        "quote": "Richa Ghosh (born 28 September 2003)",
+        "rejected": true,
+        "reason": "check: only repeats the birth date"
       },
       {
         "type": "fact",
         "text": "She plays as a wicket-keeper-batter for the India women's national team.",
-        "quote": "She plays in the India women's national team as a wicket-keeper-batter."
+        "quote": "She plays in the India women's national team as a wicket-keeper-batter.",
+        "rejected": true,
+        "reason": "check: present-tense club or role claim"
       },
       {
         "type": "fact",
@@ -200,7 +197,8 @@
         "text": "She made her T20I debut for India on 12 February 2020 against Australia.",
         "quote": "On 12 February 2020, she made her T20I debut for India, against Australia"
       }
-    ]
+    ],
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
   },
   "career_stats": [
     {

@@ -104,10 +104,6 @@
   ],
   "facts": [
     {
-      "text": "Devin Booker was born on October 30, 1996.",
-      "source_url": "https://en.wikipedia.org/wiki/Devin_Booker"
-    },
-    {
       "text": "Booker was selected 13th overall by the Phoenix Suns in the 2015 NBA draft.",
       "source_url": "https://en.wikipedia.org/wiki/Devin_Booker"
     },
@@ -121,12 +117,6 @@
     }
   ],
   "events": [
-    {
-      "date": "2015-06-25",
-      "kind": "other",
-      "text": "Devin Booker was selected as the 13th overall pick by the Phoenix Suns in the 2015 NBA draft.",
-      "source_url": "https://en.wikipedia.org/wiki/Devin_Booker"
-    },
     {
       "date": "2021",
       "kind": "milestone",
@@ -152,15 +142,18 @@
     "https://commons.wikimedia.org/wiki/File:Devin_Booker_(30362063153)_(cropped).jpg"
   ],
   "review": {
-    "status": "draft",
+    "status": "checked",
     "flags": [
-      "teams: Kentucky Wildcats men's basketball 2014–2015 is only on Wikidata"
+      "teams: Kentucky Wildcats men's basketball 2014–2015 is only on Wikidata",
+      "record_claim"
     ],
     "evidence": [
       {
         "type": "fact",
         "text": "Devin Booker was born on October 30, 1996.",
-        "quote": "Devin Armani Booker (born October 30, 1996)"
+        "quote": "Devin Armani Booker (born October 30, 1996)",
+        "rejected": true,
+        "reason": "check: only repeats the birth date"
       },
       {
         "type": "fact",
@@ -187,7 +180,9 @@
       {
         "type": "event",
         "text": "Devin Booker was selected as the 13th overall pick by the Phoenix Suns in the 2015 NBA draft.",
-        "quote": "On June 25, 2015, Booker was selected as the thirteenth overall pick by the Phoenix Suns in the 2015 NBA draft."
+        "quote": "On June 25, 2015, Booker was selected as the thirteenth overall pick by the Phoenix Suns in the 2015 NBA draft.",
+        "rejected": true,
+        "reason": "check: number(s) 13 not in the quote"
       },
       {
         "type": "event",
@@ -216,7 +211,8 @@
         "text": "Booker played one season of college basketball for the Kentucky Wildcats, winning SEC Sixth Man of the Year.",
         "quote": "He played one season of college basketball for the Kentucky Wildcats, winning SEC Sixth Man of the Year"
       }
-    ]
+    ],
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
   },
   "career_stats": [
     {

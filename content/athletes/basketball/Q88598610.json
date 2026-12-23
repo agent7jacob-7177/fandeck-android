@@ -333,10 +333,6 @@
       "source_url": "https://en.wikipedia.org/wiki/Aliyah_Boston"
     },
     {
-      "text": "In 2023, Boston became the first player in WNBA history to lead the league in field goal percentage as a rookie.",
-      "source_url": "https://en.wikipedia.org/wiki/Aliyah_Boston"
-    },
-    {
       "text": "Boston graduated from the University of South Carolina in 2023 with a degree in communications.",
       "source_url": "https://en.wikipedia.org/wiki/Aliyah_Boston"
     }
@@ -346,12 +342,6 @@
       "date": "2019-11-05",
       "kind": "debut",
       "text": "Boston posted the first triple-double by a freshman in program history and the first by any NCAA Division I player in her career debut against Alabama State.",
-      "source_url": "https://en.wikipedia.org/wiki/Aliyah_Boston"
-    },
-    {
-      "date": "2023-04-10",
-      "kind": "debut",
-      "text": "Boston was selected as the first overall pick in the WNBA draft by the Indiana Fever.",
       "source_url": "https://en.wikipedia.org/wiki/Aliyah_Boston"
     },
     {
@@ -370,12 +360,13 @@
     "https://commons.wikimedia.org/wiki/File:Aliyah_Boston_(53029603721)_(cropped).jpg"
   ],
   "review": {
-    "status": "draft",
+    "status": "checked",
     "flags": [
       "teams: Vinyl BC 2025–2025 is only in the infobox",
       "teams: Phantom BC 2026–present is only in the infobox",
       "teams: South Carolina Gamecocks women's basketball 2019–2023 is only on Wikidata",
-      "awards: WNBA Rookie of the Year Award (1) is only on Wikidata and left out"
+      "awards: WNBA Rookie of the Year Award (1) is only on Wikidata and left out",
+      "record_claim"
     ],
     "evidence": [
       {
@@ -403,7 +394,9 @@
       {
         "type": "fact",
         "text": "In 2023, Boston became the first player in WNBA history to lead the league in field goal percentage as a rookie.",
-        "quote": "Furthermore, she became the first player in WNBA history to ever lead the league in field goal percentage (57.8%) as a rookie."
+        "quote": "Furthermore, she became the first player in WNBA history to ever lead the league in field goal percentage (57.8%) as a rookie.",
+        "rejected": true,
+        "reason": "check: number(s) 2023 not in the quote"
       },
       {
         "type": "event",
@@ -425,7 +418,9 @@
       {
         "type": "event",
         "text": "Boston was selected as the first overall pick in the WNBA draft by the Indiana Fever.",
-        "quote": "Boston was the first overall pick in the WNBA draft on April 10, 2023, selected by the Indiana Fever."
+        "quote": "Boston was the first overall pick in the WNBA draft on April 10, 2023, selected by the Indiana Fever.",
+        "rejected": true,
+        "reason": "check: same quote as a kept fact"
       },
       {
         "type": "event",
@@ -437,7 +432,8 @@
         "text": "Boston graduated from the University of South Carolina in 2023 with a degree in communications.",
         "quote": "Boston graduated from the University of South Carolina in 2023 with a degree in communications."
       }
-    ]
+    ],
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
   },
   "career_stats": [
     {

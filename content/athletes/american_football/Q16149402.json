@@ -146,10 +146,6 @@
   ],
   "facts": [
     {
-      "text": "Davante Adams was born on December 24, 1992.",
-      "source_url": "https://en.wikipedia.org/wiki/Davante_Adams"
-    },
-    {
       "text": "Adams was selected in the second round of the 2014 NFL draft by the Green Bay Packers.",
       "source_url": "https://en.wikipedia.org/wiki/Davante_Adams"
     },
@@ -170,12 +166,6 @@
       "source_url": "https://en.wikipedia.org/wiki/Davante_Adams"
     },
     {
-      "date": "2014-06-12",
-      "kind": "other",
-      "text": "Adams signed his first contract with the Green Bay Packers.",
-      "source_url": "https://en.wikipedia.org/wiki/Davante_Adams"
-    },
-    {
       "date": "2026-10-19",
       "kind": "injury",
       "text": "Adams suffered a ruptured semitendinosus and was ruled out for 6–10 weeks.",
@@ -191,19 +181,22 @@
     "https://commons.wikimedia.org/wiki/File:Davante_Adams_Cropped.jpg"
   ],
   "review": {
-    "status": "draft",
+    "status": "checked",
     "flags": [
       "teams: Green Bay Packers is 2014–2021 in the infobox, 2014–present on Wikidata",
       "teams: Las Vegas Raiders is 2022–2024 in the infobox, 2022–present on Wikidata",
       "teams: New York Jets 2024–2024 is only in the infobox",
       "teams: Los Angeles Rams 2025–present is only in the infobox",
-      "teams: Fresno State Bulldogs football ?–? is only on Wikidata and left out"
+      "teams: Fresno State Bulldogs football ?–? is only on Wikidata and left out",
+      "record_claim"
     ],
     "evidence": [
       {
         "type": "fact",
         "text": "Davante Adams was born on December 24, 1992.",
-        "quote": "Davante Lavell Adams (born December 24, 1992)"
+        "quote": "Davante Lavell Adams (born December 24, 1992)",
+        "rejected": true,
+        "reason": "check: only repeats the birth date"
       },
       {
         "type": "fact",
@@ -234,7 +227,9 @@
       {
         "type": "event",
         "text": "Adams signed his first contract with the Green Bay Packers.",
-        "quote": "On June 12, 2014, he signed a contract with the Packers."
+        "quote": "On June 12, 2014, he signed a contract with the Packers.",
+        "rejected": true,
+        "reason": "check: transfer that repeats a team spell"
       },
       {
         "type": "event",
@@ -253,7 +248,8 @@
         "text": "Adams suffered a ruptured semitendinosus and was ruled out for 6–10 weeks.",
         "quote": "On October 19, 2026, Adams was ruled out for 6–to–10 weeks after suffering a ruptured semitendinosus in the team's Week 6 loss to the Arizona Cardinals."
       }
-    ]
+    ],
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
   },
   "career_stats": [
     {

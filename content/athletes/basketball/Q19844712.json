@@ -232,10 +232,6 @@
   ],
   "facts": [
     {
-      "text": "Luka Dončić was born on February 28, 1999.",
-      "source_url": "https://en.wikipedia.org/wiki/Luka_Don%C4%8Di%C4%87"
-    },
-    {
       "text": "Dončić was drafted third overall by the Atlanta Hawks in the 2018 NBA draft and immediately traded to the Dallas Mavericks.",
       "source_url": "https://en.wikipedia.org/wiki/Luka_Don%C4%8Di%C4%87"
     },
@@ -285,7 +281,7 @@
     "https://commons.wikimedia.org/wiki/File:Luka_Doncic_(51914951721)_(cropped1).jpg"
   ],
   "review": {
-    "status": "draft",
+    "status": "checked",
     "flags": [
       "teams: Real Madrid Baloncesto B 2012-09–2015-09 is only on Wikidata",
       "awards: NBA Rookie of the Year Award (1) is only on Wikidata and left out"
@@ -294,7 +290,9 @@
       {
         "type": "fact",
         "text": "Luka Dončić was born on February 28, 1999.",
-        "quote": "born February 28, 1999"
+        "quote": "born February 28, 1999",
+        "rejected": true,
+        "reason": "check: only repeats the birth date"
       },
       {
         "type": "fact",
@@ -343,7 +341,8 @@
         "quote": "Dončić was then traded to the Los Angeles Lakers in the middle of the 2024–25 season in a controversial blockbuster trade",
         "rejected": true
       }
-    ]
+    ],
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
   },
   "career_stats": [
     {

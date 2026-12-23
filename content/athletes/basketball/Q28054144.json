@@ -99,12 +99,6 @@
   ],
   "events": [
     {
-      "date": "2017-06-22",
-      "kind": "debut",
-      "text": "Anunoby was selected by the Toronto Raptors in the 2017 NBA draft.",
-      "source_url": "https://en.wikipedia.org/wiki/OG_Anunoby"
-    },
-    {
       "date": "2023-12-30",
       "kind": "other",
       "text": "Anunoby was traded from the Toronto Raptors to the New York Knicks.",
@@ -127,7 +121,7 @@
     "https://commons.wikimedia.org/wiki/File:OG_Anunoby_(41708749222)_(cropped).jpg"
   ],
   "review": {
-    "status": "draft",
+    "status": "checked",
     "flags": [
       "teams: Toronto Raptors is 2017–2023 in the infobox, ?–? on Wikidata",
       "teams: New York Knicks 2023–present is only in the infobox",
@@ -164,7 +158,9 @@
       {
         "type": "event",
         "text": "Anunoby was selected by the Toronto Raptors in the 2017 NBA draft.",
-        "quote": "On 22 June 2017, he was selected with the 23rd overall pick in the 2017 NBA draft by the Toronto Raptors."
+        "quote": "On 22 June 2017, he was selected with the 23rd overall pick in the 2017 NBA draft by the Toronto Raptors.",
+        "rejected": true,
+        "reason": "check: same quote as a kept fact"
       },
       {
         "type": "event",
@@ -188,7 +184,8 @@
         "quote": "Anunoby had an NBA playoffs 67.2% effective field goal percentage, the most for a player in a single-postseason with at least 150 field goal attempts in NBA history.",
         "rejected": true
       }
-    ]
+    ],
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
   },
   "career_stats": [
     {

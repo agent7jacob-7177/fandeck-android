@@ -75,10 +75,6 @@
   ],
   "facts": [
     {
-      "text": "Andre Agassi was born on April 29, 1970.",
-      "source_url": "https://en.wikipedia.org/wiki/Andre_Agassi"
-    },
-    {
       "text": "Agassi won 60 ATP Tour-level singles titles during his career.",
       "source_url": "https://en.wikipedia.org/wiki/Andre_Agassi"
     },
@@ -122,13 +118,15 @@
     "https://commons.wikimedia.org/wiki/File:Andre_Agassi_(2011).jpg"
   ],
   "review": {
-    "status": "draft",
+    "status": "checked",
     "flags": [],
     "evidence": [
       {
         "type": "fact",
         "text": "Andre Agassi was born on April 29, 1970.",
-        "quote": "Andre Kirk Agassi (  AG-ə-see; born April 29, 1970) is an American former professional tennis player."
+        "quote": "Andre Kirk Agassi (  AG-ə-see; born April 29, 1970) is an American former professional tennis player.",
+        "rejected": true,
+        "reason": "check: only repeats the birth date"
       },
       {
         "type": "fact",
@@ -178,7 +176,8 @@
         "text": "Agassi retired from professional tennis following the US Open.",
         "quote": "Agassi retired from the sport following the 2006 US Open."
       }
-    ]
+    ],
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
   },
   "career_stats": [
     {

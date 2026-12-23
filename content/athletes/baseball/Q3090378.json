@@ -228,13 +228,14 @@
     "https://commons.wikimedia.org/wiki/File:Mike_Trout_(52252097714)_(cropped).jpg"
   ],
   "review": {
-    "status": "draft",
+    "status": "checked",
     "flags": [
       "awards: Major League Baseball Most Valuable Player Award (3) is only on Wikidata and left out",
       "awards: Major League Baseball Rookie of the Year Award (1) is only on Wikidata and left out",
       "awards: Hank Aaron Award (2) is only on Wikidata and left out",
       "awards: Major League Baseball All-Star Game Most Valuable Player Award (2) is only on Wikidata and left out",
-      "birth_place: Vineland in the infobox, Millville on Wikidata"
+      "birth_place: Vineland in the infobox, Millville on Wikidata",
+      "record_claim"
     ],
     "evidence": [
       {
@@ -295,7 +296,8 @@
         "text": "Trout is a three-time American League Most Valuable Player, having won the award in 2014, 2016, and 2019.",
         "quote": "Trout is a 12-time All-Star, three-time American League (AL) Most Valuable Player (MVP) (winning the award in 2014, 2016, and 2019, while finishing second in 2012, 2013, 2015, and 2018)"
       }
-    ]
+    ],
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
   },
   "career_stats": [
     {

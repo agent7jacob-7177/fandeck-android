@@ -297,12 +297,6 @@
       "source_url": "https://en.wikipedia.org/wiki/Kelsey_Plum"
     },
     {
-      "date": "2020-06",
-      "kind": "injury",
-      "text": "Plum suffered an Achilles tendon injury that required surgery and caused her to miss the 2020 season.",
-      "source_url": "https://en.wikipedia.org/wiki/Kelsey_Plum"
-    },
-    {
       "date": "2025-01-31",
       "kind": "other",
       "text": "Plum was traded to the Los Angeles Sparks in a three-team trade involving the Las Vegas Aces and Seattle Storm.",
@@ -318,7 +312,7 @@
     "https://commons.wikimedia.org/wiki/File:Kelsey_Plum_2019_(cropped).jpg"
   ],
   "review": {
-    "status": "draft",
+    "status": "checked",
     "flags": [
       "teams: Las Vegas Aces is 2017–2024 in the infobox, 2018–2024 on Wikidata",
       "teams: Fenerbahçe S.K. is 2017–2021 in the infobox, 2017–2019 on Wikidata",
@@ -327,7 +321,8 @@
       "teams: Phoenix Mercury 2026–present is only in the infobox",
       "teams: Washington Huskies women's basketball 2013–2017 is only on Wikidata",
       "teams: San Antonio Stars 2017–2017 is only on Wikidata and left out",
-      "awards: WNBA All-Star Game Most Valuable Player Award (1) is only on Wikidata and left out"
+      "awards: WNBA All-Star Game Most Valuable Player Award (1) is only on Wikidata and left out",
+      "record_claim"
     ],
     "evidence": [
       {
@@ -368,7 +363,9 @@
       {
         "type": "event",
         "text": "Plum suffered an Achilles tendon injury that required surgery and caused her to miss the 2020 season.",
-        "quote": "In early June, 2020, she suffered an injury to her Achilles tendon. Due to the injury and the surgery to repair it, she missed the 2020 season."
+        "quote": "In early June, 2020, she suffered an injury to her Achilles tendon. Due to the injury and the surgery to repair it, she missed the 2020 season.",
+        "rejected": true,
+        "reason": "check: same quote as a kept fact"
       },
       {
         "type": "event",
@@ -381,7 +378,8 @@
         "text": "Plum was traded to the Los Angeles Sparks in a three-team trade involving the Las Vegas Aces and Seattle Storm.",
         "quote": "On January 31, 2025, Plum was involved in a three-team trade between the Las Vegas Aces, the Los Angeles Sparks, and the Seattle Storm, which resulted in Plum being traded to the Los Angeles Sparks for the 2025 season."
       }
-    ]
+    ],
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
   },
   "career_stats": [
     {

@@ -148,11 +148,11 @@
       "source_url": "https://en.wikipedia.org/wiki/Paul_Skenes"
     },
     {
-      "text": "Skenes won the NL Rookie of the Year award in 2024.",
+      "text": "Skenes won the NL Cy Young Award in 2025, becoming the first player to win Rookie of the Year and Cy Young in consecutive seasons since Dwight Gooden.",
       "source_url": "https://en.wikipedia.org/wiki/Paul_Skenes"
     },
     {
-      "text": "Skenes won the NL Cy Young Award in 2025, becoming the first player to win Rookie of the Year and Cy Young in consecutive seasons since Dwight Gooden.",
+      "text": "In 2022, Skenes won the John Olerud Award as the best two-way player in college baseball.",
       "source_url": "https://en.wikipedia.org/wiki/Paul_Skenes"
     }
   ],
@@ -161,18 +161,6 @@
       "date": "2022",
       "kind": "milestone",
       "text": "Skenes won the John Olerud Award as the best two-way player in college baseball.",
-      "source_url": "https://en.wikipedia.org/wiki/Paul_Skenes"
-    },
-    {
-      "date": "2023-07-18",
-      "kind": "other",
-      "text": "Skenes signed with the Pittsburgh Pirates for a $9.2 million bonus.",
-      "source_url": "https://en.wikipedia.org/wiki/Paul_Skenes"
-    },
-    {
-      "date": "2025",
-      "kind": "record",
-      "text": "Skenes became the first player to win NL Rookie of the Year and NL Cy Young Award in consecutive seasons since Dwight Gooden.",
       "source_url": "https://en.wikipedia.org/wiki/Paul_Skenes"
     }
   ],
@@ -186,7 +174,7 @@
     "https://commons.wikimedia.org/wiki/File:Paul_Skenes_stl_2024.jpg"
   ],
   "review": {
-    "status": "draft",
+    "status": "checked",
     "flags": [
       "teams: Air Force Falcons baseball 2021–2022 is only on Wikidata",
       "teams: LSU Tigers baseball 2023–2023 is only on Wikidata",
@@ -195,7 +183,8 @@
       "teams: Altoona Curve 2023-08-21–2024-03-28 is only on Wikidata",
       "teams: Indianapolis Indians 2024-03-29–2024-05-08 is only on Wikidata",
       "awards: Major League Baseball Rookie of the Year Award (1) is only on Wikidata and left out",
-      "awards: Cy Young Award (1) is only on Wikidata and left out"
+      "awards: Cy Young Award (1) is only on Wikidata and left out",
+      "record_claim"
     ],
     "evidence": [
       {
@@ -218,7 +207,9 @@
       {
         "type": "fact",
         "text": "Skenes won the NL Rookie of the Year award in 2024.",
-        "quote": "After the season, Skenes was named NL Rookie of the Year and finished third for the Cy Young Award losing to Chris Sale of the Atlanta Braves."
+        "quote": "After the season, Skenes was named NL Rookie of the Year and finished third for the Cy Young Award losing to Chris Sale of the Atlanta Braves.",
+        "rejected": true,
+        "reason": "check: number(s) 2024 not in the quote"
       },
       {
         "type": "fact",
@@ -233,7 +224,9 @@
       {
         "type": "event",
         "text": "Skenes signed with the Pittsburgh Pirates for a $9.2 million bonus.",
-        "quote": "He signed with the Pirates on July 18, 2023, for a $9.2 million signing bonus, the highest ever for a drafted player at the time."
+        "quote": "He signed with the Pirates on July 18, 2023, for a $9.2 million signing bonus, the highest ever for a drafted player at the time.",
+        "rejected": true,
+        "reason": "check: transfer that repeats a team spell"
       },
       {
         "type": "event",
@@ -250,9 +243,17 @@
       {
         "type": "event",
         "text": "Skenes became the first player to win NL Rookie of the Year and NL Cy Young Award in consecutive seasons since Dwight Gooden.",
-        "quote": "He won the NL Rookie of the Year award in 2024 and the NL Cy Young Award in 2025, becoming the first player to win those awards in consecutive seasons since Dwight Gooden did it in the 1984 and 1985 seasons."
+        "quote": "He won the NL Rookie of the Year award in 2024 and the NL Cy Young Award in 2025, becoming the first player to win those awards in consecutive seasons since Dwight Gooden did it in the 1984 and 1985 seasons.",
+        "rejected": true,
+        "reason": "check: same quote as a kept fact"
+      },
+      {
+        "type": "fact",
+        "text": "In 2022, Skenes won the John Olerud Award as the best two-way player in college baseball.",
+        "quote": "Skenes initially attended the United States Air Force Academy and won the John Olerud Award, given annually to the best two-way player in college baseball, in 2022."
       }
-    ]
+    ],
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
   },
   "career_stats": [
     {

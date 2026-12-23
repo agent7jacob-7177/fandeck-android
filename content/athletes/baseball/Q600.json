@@ -393,7 +393,7 @@
     "https://commons.wikimedia.org/wiki/File:Ichiro_Suzuki_on_May_11,_2011.jpg"
   ],
   "review": {
-    "status": "draft",
+    "status": "checked",
     "flags": [
       "positions: right fielder in the infobox, outfielder on Wikidata",
       "teams: Orix Buffaloes 1992–2000 is only in the infobox",
@@ -404,7 +404,8 @@
       "awards: Rawlings Gold Glove Award (1) is only on Wikidata and left out",
       "awards: Major League Baseball Rookie of the Year Award (1) is only on Wikidata and left out",
       "awards: Major League Baseball Most Valuable Player Award (1) is only on Wikidata and left out",
-      "birth_place: Nishikasugai-gun in the infobox, Toyoyama on Wikidata"
+      "birth_place: Nishikasugai-gun in the infobox, Toyoyama on Wikidata",
+      "record_claim"
     ],
     "evidence": [
       {
@@ -461,7 +462,8 @@
         "text": "Suzuki was elected to the National Baseball Hall of Fame in his first year of eligibility.",
         "quote": "In 2025, Suzuki was elected to the National Baseball Hall of Fame in his first year of eligibility."
       }
-    ]
+    ],
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
   },
   "career_stats": [
     {

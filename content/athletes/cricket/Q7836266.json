@@ -112,10 +112,6 @@
   "awards": [],
   "facts": [
     {
-      "text": "Travis Head was born on 29 December 1993.",
-      "source_url": "https://en.wikipedia.org/wiki/Travis_Head"
-    },
-    {
       "text": "Head made his first-class cricket debut for South Australia in early 2012.",
       "source_url": "https://en.wikipedia.org/wiki/Travis_Head"
     },
@@ -134,21 +130,9 @@
   ],
   "events": [
     {
-      "date": "2012",
-      "kind": "debut",
-      "text": "Head made his first-class cricket debut for South Australia in the Sheffield Shield.",
-      "source_url": "https://en.wikipedia.org/wiki/Travis_Head"
-    },
-    {
       "date": "2016-06-13",
       "kind": "debut",
       "text": "Head made his ODI debut against the West Indies.",
-      "source_url": "https://en.wikipedia.org/wiki/Travis_Head"
-    },
-    {
-      "date": "2018-10-07",
-      "kind": "debut",
-      "text": "Head made his Test debut for Australia against Pakistan.",
       "source_url": "https://en.wikipedia.org/wiki/Travis_Head"
     },
     {
@@ -167,7 +151,7 @@
     "https://commons.wikimedia.org/wiki/File:Travis_Head_bowling_at_Perth_Stadium,_First_Test_Australia_versus_West_Indies,_2_December_2022_03_(cropped).jpg"
   ],
   "review": {
-    "status": "draft",
+    "status": "checked",
     "flags": [
       "teams: South Australia cricket team is 2011–present in the infobox, ?–? on Wikidata",
       "teams: Adelaide Strikers is 2012–2026 in the infobox, 2013–present on Wikidata",
@@ -176,13 +160,16 @@
       "teams: Sunrisers Hyderabad is 2024–2026 in the infobox, 2024–present on Wikidata",
       "teams: Washington Freedom 2024–2024 is only in the infobox",
       "teams: Australia cricket team is 2016–present in the infobox, ?–? on Wikidata",
-      "teams: Major League Cricket 2024–present is only on Wikidata and left out"
+      "teams: Major League Cricket 2024–present is only on Wikidata and left out",
+      "record_claim"
     ],
     "evidence": [
       {
         "type": "fact",
         "text": "Travis Head was born on 29 December 1993.",
-        "quote": "Travis Michael Head (born 29 December 1993)"
+        "quote": "Travis Michael Head (born 29 December 1993)",
+        "rejected": true,
+        "reason": "check: only repeats the birth date"
       },
       {
         "type": "fact",
@@ -207,7 +194,9 @@
       {
         "type": "event",
         "text": "Head made his first-class cricket debut for South Australia in the Sheffield Shield.",
-        "quote": "Head made his first-class cricket debut for South Australia in the Sheffield Shield at the age of 18 in early 2012."
+        "quote": "Head made his first-class cricket debut for South Australia in the Sheffield Shield at the age of 18 in early 2012.",
+        "rejected": true,
+        "reason": "check: same quote as a kept fact"
       },
       {
         "type": "event",
@@ -217,7 +206,9 @@
       {
         "type": "event",
         "text": "Head made his Test debut for Australia against Pakistan.",
-        "quote": "He made his Test debut for Australia against Pakistan on 7 October 2018."
+        "quote": "He made his Test debut for Australia against Pakistan on 7 October 2018.",
+        "rejected": true,
+        "reason": "check: same quote as a kept fact"
       },
       {
         "type": "event",
@@ -230,7 +221,8 @@
         "text": "Head became the highest ranked T20I batter according to ICC player rankings.",
         "quote": "In June 2024, Head became the highest ranked T20I batter, according to the ICC player rankings."
       }
-    ]
+    ],
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
   },
   "career_stats": [
     {

@@ -128,10 +128,6 @@
   ],
   "facts": [
     {
-      "text": "Cade Cunningham was born on September 25, 2001, in Arlington, Texas.",
-      "source_url": "https://en.wikipedia.org/wiki/Cade_Cunningham"
-    },
-    {
       "text": "Cunningham was selected as the first overall pick in the 2021 NBA draft by the Detroit Pistons.",
       "source_url": "https://en.wikipedia.org/wiki/Cade_Cunningham"
     },
@@ -173,7 +169,7 @@
     "https://commons.wikimedia.org/wiki/File:1_cade_cunningham_2024.jpg"
   ],
   "review": {
-    "status": "draft",
+    "status": "checked",
     "flags": [
       "teams: Oklahoma State Cowboys basketball 2020–2021 is only on Wikidata",
       "awards: NBA All-Rookie Team (1) is only on Wikidata and left out"
@@ -182,7 +178,9 @@
       {
         "type": "fact",
         "text": "Cade Cunningham was born on September 25, 2001, in Arlington, Texas.",
-        "quote": "Cade Parker Cunningham was born on September 25, 2001 in Arlington, Texas"
+        "quote": "Cade Parker Cunningham was born on September 25, 2001 in Arlington, Texas",
+        "rejected": true,
+        "reason": "check: only repeats the birth date"
       },
       {
         "type": "fact",
@@ -232,7 +230,8 @@
         "quote": "Two days later on March 19, he was diagnosed with a collapsed lung and was expected to be reevaluated in two weeks.",
         "rejected": true
       }
-    ]
+    ],
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
   },
   "career_stats": [
     {

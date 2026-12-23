@@ -135,10 +135,6 @@
   ],
   "facts": [
     {
-      "text": "Cooper Flagg was born on December 21, 2006.",
-      "source_url": "https://en.wikipedia.org/wiki/Cooper_Flagg"
-    },
-    {
       "text": "Flagg was selected as the first overall pick in the 2025 NBA draft by the Dallas Mavericks.",
       "source_url": "https://en.wikipedia.org/wiki/Cooper_Flagg"
     },
@@ -176,7 +172,7 @@
     "https://commons.wikimedia.org/wiki/File:Duke_at_UNC,_Mar_2025,_Flagg.jpg"
   ],
   "review": {
-    "status": "draft",
+    "status": "checked",
     "flags": [
       "teams: Duke Blue Devils men's basketball 2024–2025 is only on Wikidata"
     ],
@@ -184,7 +180,9 @@
       {
         "type": "fact",
         "text": "Cooper Flagg was born on December 21, 2006.",
-        "quote": "Cooper Flagg (born December 21, 2006)"
+        "quote": "Cooper Flagg (born December 21, 2006)",
+        "rejected": true,
+        "reason": "check: only repeats the birth date"
       },
       {
         "type": "fact",
@@ -235,7 +233,8 @@
         "quote": "On April 27, it was announced that Flagg had won the Rookie of the Year award, edging out former Duke teammate Kon Knueppel by 12 more first place votes.",
         "rejected": true
       }
-    ]
+    ],
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
   },
   "career_stats": [
     {

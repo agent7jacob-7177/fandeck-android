@@ -303,9 +303,10 @@
     "https://commons.wikimedia.org/wiki/File:Peyton_Manning_(51665689271).jpg"
   ],
   "review": {
-    "status": "draft",
+    "status": "checked",
     "flags": [
-      "teams: Tennessee Volunteers football 1994–1997 is only on Wikidata"
+      "teams: Tennessee Volunteers football 1994–1997 is only on Wikidata",
+      "record_claim"
     ],
     "evidence": [
       {
@@ -364,7 +365,8 @@
         "quote": "Manning's career ended with a victory in Super Bowl 50",
         "rejected": true
       }
-    ]
+    ],
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
   },
   "career_stats": [
     {

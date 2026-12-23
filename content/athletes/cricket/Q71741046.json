@@ -83,14 +83,6 @@
   "awards": [],
   "facts": [
     {
-      "text": "Phoebe Litchfield was born on 18 April 2003.",
-      "source_url": "https://en.wikipedia.org/wiki/Phoebe_Litchfield"
-    },
-    {
-      "text": "She plays for the New South Wales Breakers in the Women's National Cricket League.",
-      "source_url": "https://en.wikipedia.org/wiki/Phoebe_Litchfield"
-    },
-    {
       "text": "Litchfield received her first Cricket Australia national women's contract in April 2023.",
       "source_url": "https://en.wikipedia.org/wiki/Phoebe_Litchfield"
     },
@@ -117,25 +109,30 @@
     "https://commons.wikimedia.org/wiki/File:2022%E2%80%9323_WBBL_ST_v_MS_22-10-23_Litchfield_(02)_(cropped).jpg"
   ],
   "review": {
-    "status": "draft",
+    "status": "checked",
     "flags": [
       "teams: New South Wales Breakers 2019–present is only in the infobox",
       "teams: Sydney Thunder 2019–present is only in the infobox",
       "teams: Sunrisers Leeds 2023–present is only in the infobox",
       "teams: Gujarat Giants 2023–2025 is only in the infobox",
       "teams: UP Warriorz 2026–2026 is only in the infobox",
-      "teams: Australia women's cricket team 2022–present is only in the infobox"
+      "teams: Australia women's cricket team 2022–present is only in the infobox",
+      "record_claim"
     ],
     "evidence": [
       {
         "type": "fact",
         "text": "Phoebe Litchfield was born on 18 April 2003.",
-        "quote": "Phoebe Elizabeth Susan Litchfield (born 18 April 2003)"
+        "quote": "Phoebe Elizabeth Susan Litchfield (born 18 April 2003)",
+        "rejected": true,
+        "reason": "check: only repeats the birth date"
       },
       {
         "type": "fact",
         "text": "She plays for the New South Wales Breakers in the Women's National Cricket League.",
-        "quote": "She plays for the New South Wales Breakers in the Women's National Cricket League (WNCL)"
+        "quote": "She plays for the New South Wales Breakers in the Women's National Cricket League (WNCL)",
+        "rejected": true,
+        "reason": "check: present-tense club or role claim"
       },
       {
         "type": "fact",
@@ -187,7 +184,8 @@
         "text": "Litchfield is the first Australian women's cricketer to start their ODI career with back to back 50s.",
         "quote": "Litchfield became the first Australian women's cricketer to start their ODI career with back to back 50s, hitting 67 (not out)."
       }
-    ]
+    ],
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
   },
   "career_stats": [
     {

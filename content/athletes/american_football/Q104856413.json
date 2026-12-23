@@ -71,15 +71,15 @@
   ],
   "facts": [
     {
-      "text": "C. J. Stroud was born on October 3, 2001, in Rancho Cucamonga, California.",
-      "source_url": "https://en.wikipedia.org/wiki/C._J._Stroud"
-    },
-    {
       "text": "Stroud was selected second overall by the Houston Texans in the 2023 NFL draft.",
       "source_url": "https://en.wikipedia.org/wiki/C._J._Stroud"
     },
     {
       "text": "Stroud is the youngest quarterback to win a playoff game in NFL history.",
+      "source_url": "https://en.wikipedia.org/wiki/C._J._Stroud"
+    },
+    {
+      "text": "Stroud was a Heisman Trophy finalist in 2021 and 2022.",
       "source_url": "https://en.wikipedia.org/wiki/C._J._Stroud"
     }
   ],
@@ -113,17 +113,19 @@
     "https://commons.wikimedia.org/wiki/File:CJ_Stroud_NFL_Combine_(cropped).png"
   ],
   "review": {
-    "status": "draft",
+    "status": "checked",
     "flags": [
       "teams: Houston Texans 2023–present is only in the infobox",
       "teams: Ohio State Buckeyes football ?–? is only on Wikidata and left out",
-      "fewer_than_3_facts"
+      "record_claim"
     ],
     "evidence": [
       {
         "type": "fact",
         "text": "C. J. Stroud was born on October 3, 2001, in Rancho Cucamonga, California.",
-        "quote": "Stroud was born on October 3, 2001, in Rancho Cucamonga, California"
+        "quote": "Stroud was born on October 3, 2001, in Rancho Cucamonga, California",
+        "rejected": true,
+        "reason": "check: only repeats the birth date"
       },
       {
         "type": "fact",
@@ -179,8 +181,14 @@
         "type": "fact",
         "text": "Stroud is the youngest quarterback to win a playoff game in NFL history.",
         "quote": "Stroud tied the rookie record for most passing touchdowns in a playoff game and became the youngest quarterback to win a playoff game in league history"
+      },
+      {
+        "type": "fact",
+        "text": "Stroud was a Heisman Trophy finalist in 2021 and 2022.",
+        "quote": "He was a Heisman Trophy finalist in 2021 and 2022, and was subsequently selected by the Houston Texans second overall in the 2023 NFL draft."
       }
-    ]
+    ],
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
   },
   "career_stats": [
     {

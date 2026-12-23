@@ -129,14 +129,7 @@
       "source_url": "https://en.wikipedia.org/wiki/Pete_Alonso"
     }
   ],
-  "events": [
-    {
-      "date": "2025-12-11",
-      "kind": "other",
-      "text": "Alonso signed a five-year contract with the Baltimore Orioles.",
-      "source_url": "https://en.wikipedia.org/wiki/Pete_Alonso"
-    }
-  ],
+  "events": [],
   "links": {
     "wikipedia": "https://en.wikipedia.org/wiki/Pete_Alonso",
     "x": "Pete_Alonso20",
@@ -148,11 +141,12 @@
     "https://commons.wikimedia.org/wiki/File:Pete_Alonso_fist-bumps_teammates_during_introductions,_March_30,_2023_(cropped).jpg"
   ],
   "review": {
-    "status": "draft",
+    "status": "checked",
     "flags": [
       "teams: Florida Gators baseball 2014–2016 is only on Wikidata",
       "awards: Major League Baseball Rookie of the Year Award (1) is only on Wikidata and left out",
-      "awards: Silver Slugger Award is 2025, 2026 in the infobox, 2025 on Wikidata"
+      "awards: Silver Slugger Award is 2025, 2026 in the infobox, 2025 on Wikidata",
+      "record_claim"
     ],
     "evidence": [
       {
@@ -199,7 +193,9 @@
       {
         "type": "event",
         "text": "Alonso signed a five-year contract with the Baltimore Orioles.",
-        "quote": "On December 11, 2025, Alonso signed a five-year, $155 million contract with the Baltimore Orioles."
+        "quote": "On December 11, 2025, Alonso signed a five-year, $155 million contract with the Baltimore Orioles.",
+        "rejected": true,
+        "reason": "check: same quote as a kept fact"
       },
       {
         "type": "event",
@@ -217,7 +213,8 @@
         "text": "In 2019, Alonso set a major league record for rookies with 53 home runs and won the National League Rookie of the Year Award.",
         "quote": "He made his MLB debut on Opening Day in 2019 and won the National League Rookie of the Year Award that year, setting a major league record for rookies with 53 home runs."
       }
-    ]
+    ],
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
   },
   "career_stats": [
     {

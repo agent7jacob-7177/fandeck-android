@@ -206,10 +206,6 @@
   ],
   "facts": [
     {
-      "text": "Angel Reese was born on May 6, 2002, in Randallstown, Maryland.",
-      "source_url": "https://en.wikipedia.org/wiki/Angel_Reese"
-    },
-    {
       "text": "Reese transferred to LSU in May 2022 after playing for Maryland.",
       "source_url": "https://en.wikipedia.org/wiki/Angel_Reese"
     },
@@ -247,7 +243,7 @@
     "https://commons.wikimedia.org/wiki/File:Angel_Reese_Chicago_Sky_(cropped).jpg"
   ],
   "review": {
-    "status": "draft",
+    "status": "checked",
     "flags": [
       "teams: Rose BC 2025–2026 is only in the infobox",
       "teams: Maryland Terrapins women's basketball 2020–2022 is only on Wikidata",
@@ -257,7 +253,9 @@
       {
         "type": "fact",
         "text": "Angel Reese was born on May 6, 2002, in Randallstown, Maryland.",
-        "quote": "Angel Reese was born on May 6, 2002, in Randallstown, Maryland"
+        "quote": "Angel Reese was born on May 6, 2002, in Randallstown, Maryland",
+        "rejected": true,
+        "reason": "check: only repeats the birth date"
       },
       {
         "type": "fact",
@@ -308,7 +306,8 @@
         "quote": "On June 20, Reese became the fastest player in WNBA history to record 1,000 career rebounds, reaching the mark in 79 games.",
         "rejected": true
       }
-    ]
+    ],
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
   },
   "career_stats": [
     {

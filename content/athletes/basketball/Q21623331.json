@@ -500,10 +500,6 @@
   ],
   "facts": [
     {
-      "text": "A'ja Wilson was born on August 8, 1996.",
-      "source_url": "https://en.wikipedia.org/wiki/A'ja_Wilson"
-    },
-    {
       "text": "Wilson was the first overall pick in the 2018 WNBA draft by the Las Vegas Aces.",
       "source_url": "https://en.wikipedia.org/wiki/A'ja_Wilson"
     },
@@ -549,7 +545,7 @@
     "https://en.wikipedia.org/wiki/A%27ja_Wilson"
   ],
   "review": {
-    "status": "draft",
+    "status": "checked",
     "flags": [
       "teams: Shaanxi Red Wolves 2018–2019 is only in the infobox",
       "teams: South Carolina Gamecocks women's basketball 2014–2018 is only on Wikidata",
@@ -557,13 +553,16 @@
       "awards: WNBA Most Valuable Player Award (3) is only on Wikidata and left out",
       "awards: WNBA Finals Most Valuable Player Award (2) is only on Wikidata and left out",
       "awards: Best WNBA Player ESPY Award is 2023, 2024, 2026 in the infobox, 2023, 2024 on Wikidata",
-      "awards: Best Female Athlete ESPY Award is 2024, 2026 in the infobox, 2024 on Wikidata"
+      "awards: Best Female Athlete ESPY Award is 2024, 2026 in the infobox, 2024 on Wikidata",
+      "record_claim"
     ],
     "evidence": [
       {
         "type": "fact",
         "text": "A'ja Wilson was born on August 8, 1996.",
-        "quote": "A'ja Riyadh Wilson ( AY-zhə; born August 8, 1996)"
+        "quote": "A'ja Riyadh Wilson ( AY-zhə; born August 8, 1996)",
+        "rejected": true,
+        "reason": "check: only repeats the birth date"
       },
       {
         "type": "fact",
@@ -613,7 +612,8 @@
         "text": "A'ja Wilson became the first player in WNBA history to win the MVP award five times.",
         "quote": "On October 8, 2026, Wilson was announced as league MVP, becoming the first player in WNBA history to earn the award five times"
       }
-    ]
+    ],
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
   },
   "career_stats": [
     {

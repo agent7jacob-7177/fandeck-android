@@ -179,10 +179,6 @@
   ],
   "facts": [
     {
-      "text": "Victor Wembanyama was born on 4 January 2004.",
-      "source_url": "https://en.wikipedia.org/wiki/Victor_Wembanyama"
-    },
-    {
       "text": "Wembanyama was selected first overall by the San Antonio Spurs in the 2023 NBA draft.",
       "source_url": "https://en.wikipedia.org/wiki/Victor_Wembanyama"
     },
@@ -221,13 +217,15 @@
     "https://commons.wikimedia.org/wiki/File:Victor_Wembanyama_San_Antonio_Spurs_2024.jpg"
   ],
   "review": {
-    "status": "draft",
+    "status": "checked",
     "flags": [],
     "evidence": [
       {
         "type": "fact",
         "text": "Victor Wembanyama was born on 4 January 2004.",
-        "quote": "born 4 January 2004"
+        "quote": "born 4 January 2004",
+        "rejected": true,
+        "reason": "check: only repeats the birth date"
       },
       {
         "type": "fact",
@@ -278,7 +276,8 @@
         "quote": "On 30 May, in Game 7, the Spurs defeated the Thunder 111–103 to advance to the NBA Finals.",
         "rejected": true
       }
-    ]
+    ],
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
   },
   "career_stats": [
     {

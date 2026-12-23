@@ -320,12 +320,6 @@
   ],
   "events": [
     {
-      "date": "2018",
-      "kind": "debut",
-      "text": "Gabby Williams was selected fourth overall by the Chicago Sky in the WNBA draft.",
-      "source_url": "https://en.wikipedia.org/wiki/Gabby_Williams"
-    },
-    {
       "date": "2022-04-10",
       "kind": "milestone",
       "text": "Williams won the EuroLeague Women championship with Sopron Basket and was named Final Four MVP.",
@@ -348,7 +342,7 @@
     "https://commons.wikimedia.org/wiki/File:Gabby_Williams_15_France_20260904_(1)_(cropped).JPG"
   ],
   "review": {
-    "status": "draft",
+    "status": "checked",
     "flags": [
       "teams: Chicago Sky is 2018–2020 in the infobox, ?–? on Wikidata",
       "teams: Sopron Basket is 2020–2022 in the infobox, 2020-09–present on Wikidata",
@@ -386,7 +380,9 @@
       {
         "type": "event",
         "text": "Gabby Williams was selected fourth overall by the Chicago Sky in the WNBA draft.",
-        "quote": "She was selected fourth overall by the Chicago Sky in the 2018 WNBA draft."
+        "quote": "She was selected fourth overall by the Chicago Sky in the 2018 WNBA draft.",
+        "rejected": true,
+        "reason": "check: same quote as a kept fact"
       },
       {
         "type": "event",
@@ -410,7 +406,8 @@
         "text": "Williams was named captain of the French team for the 2026 FIBA Women's Basketball World Cup.",
         "quote": "On September 1, 2026, Williams was named captain of the French team for the 2026 FIBA Women's Basketball World Cup in Berlin."
       }
-    ]
+    ],
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
   },
   "career_stats": [
     {

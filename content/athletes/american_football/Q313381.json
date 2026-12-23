@@ -317,20 +317,7 @@
       "source_url": "https://en.wikipedia.org/wiki/Tom_Brady"
     }
   ],
-  "events": [
-    {
-      "date": "2000",
-      "kind": "debut",
-      "text": "Tom Brady was drafted by the New England Patriots in the sixth round of the 2000 NFL draft.",
-      "source_url": "https://en.wikipedia.org/wiki/Tom_Brady"
-    },
-    {
-      "date": "2020",
-      "kind": "other",
-      "text": "Tom Brady joined the Tampa Bay Buccaneers and won Super Bowl LV.",
-      "source_url": "https://en.wikipedia.org/wiki/Tom_Brady"
-    }
-  ],
+  "events": [],
   "links": {
     "wikipedia": "https://en.wikipedia.org/wiki/Tom_Brady",
     "official_site": "https://tombrady.com/",
@@ -345,9 +332,10 @@
     "https://commons.wikimedia.org/wiki/File:Tom_Brady_2021.png"
   ],
   "review": {
-    "status": "draft",
+    "status": "checked",
     "flags": [
-      "teams: Michigan Wolverines football 1996–1999 is only on Wikidata"
+      "teams: Michigan Wolverines football 1996–1999 is only on Wikidata",
+      "record_claim"
     ],
     "evidence": [
       {
@@ -379,7 +367,9 @@
       {
         "type": "event",
         "text": "Tom Brady was drafted by the New England Patriots in the sixth round of the 2000 NFL draft.",
-        "quote": "Brady was selected 199th overall by the Patriots in the sixth round of the 2000 NFL draft"
+        "quote": "Brady was selected 199th overall by the Patriots in the sixth round of the 2000 NFL draft",
+        "rejected": true,
+        "reason": "check: same quote as a kept fact"
       },
       {
         "type": "event",
@@ -402,9 +392,12 @@
       {
         "type": "event",
         "text": "Tom Brady joined the Tampa Bay Buccaneers and won Super Bowl LV.",
-        "quote": "He joined the Buccaneers in 2020 and won Super Bowl LV"
+        "quote": "He joined the Buccaneers in 2020 and won Super Bowl LV",
+        "rejected": true,
+        "reason": "check: transfer that repeats a team spell"
       }
-    ]
+    ],
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
   },
   "career_stats": [
     {

@@ -116,8 +116,10 @@
     "https://commons.wikimedia.org/wiki/File:Iga_Swiatek_2023_Cropped_%2B_Retouched.jpg"
   ],
   "review": {
-    "status": "draft",
-    "flags": [],
+    "status": "checked",
+    "flags": [
+      "record_claim"
+    ],
     "evidence": [
       {
         "type": "fact",
@@ -172,7 +174,8 @@
         "text": "Świątek won an Olympic bronze medal at the Paris Olympics.",
         "quote": "She has also won the 2023 WTA Finals and twelve WTA 1000 events, and claimed an Olympic bronze medal at the 2024 Paris Olympics."
       }
-    ]
+    ],
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
   },
   "career_stats": [
     {

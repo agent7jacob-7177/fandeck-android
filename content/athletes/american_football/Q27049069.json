@@ -136,9 +136,10 @@
     "https://commons.wikimedia.org/wiki/File:Sam_Darnold.jpg"
   ],
   "review": {
-    "status": "draft",
+    "status": "checked",
     "flags": [
-      "teams: USC Trojans football 2015–2017 is only on Wikidata"
+      "teams: USC Trojans football 2015–2017 is only on Wikidata",
+      "record_claim"
     ],
     "evidence": [
       {
@@ -197,7 +198,8 @@
         "quote": "In the Super Bowl, Darnold connected on 19 of 38 passes for 202 yards and a touchdown to AJ Barner as the Seahawks won 29–13",
         "rejected": true
       }
-    ]
+    ],
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
   },
   "career_stats": [
     {

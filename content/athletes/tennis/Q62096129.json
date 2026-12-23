@@ -31,10 +31,6 @@
   "awards": [],
   "facts": [
     {
-      "text": "Zheng Qinwen was born on 8 October 2002 in Shiyan, Hubei.",
-      "source_url": "https://en.wikipedia.org/wiki/Zheng_Qinwen"
-    },
-    {
       "text": "Zheng turned professional in 2018.",
       "source_url": "https://en.wikipedia.org/wiki/Zheng_Qinwen"
     },
@@ -58,7 +54,7 @@
     "https://commons.wikimedia.org/wiki/File:Zheng_Qinwen_press_conference.png"
   ],
   "review": {
-    "status": "draft",
+    "status": "checked",
     "flags": [
       "countries: China in the infobox, People's Republic of China on Wikidata"
     ],
@@ -66,7 +62,9 @@
       {
         "type": "fact",
         "text": "Zheng Qinwen was born on 8 October 2002 in Shiyan, Hubei.",
-        "quote": "Zheng was born in Shiyan, Hubei, on 8 October 2002."
+        "quote": "Zheng was born in Shiyan, Hubei, on 8 October 2002.",
+        "rejected": true,
+        "reason": "check: only repeats the birth date"
       },
       {
         "type": "fact",
@@ -119,7 +117,8 @@
         "quote": "Zheng then won her first WTA 1000 title and first title in 2 years by defeating Mirra Andreeva in the final",
         "rejected": true
       }
-    ]
+    ],
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
   },
   "career_stats": [
     {

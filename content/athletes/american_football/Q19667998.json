@@ -203,11 +203,12 @@
     "https://commons.wikimedia.org/wiki/File:Patrick_Mahomes_in_the_Oval_Office_of_the_White_House_on_June_5,_2023_-_P20230605AS-0902_(cropped).jpg"
   ],
   "review": {
-    "status": "draft",
+    "status": "checked",
     "flags": [
       "teams: Texas Tech Red Raiders football 2014–2016 is only on Wikidata",
       "teams: Texas Tech Red Raiders baseball 2015–2016 is only on Wikidata",
-      "awards: National Football League Most Valuable Player Award (2) is only on Wikidata and left out"
+      "awards: National Football League Most Valuable Player Award (2) is only on Wikidata and left out",
+      "record_claim"
     ],
     "evidence": [
       {
@@ -259,7 +260,8 @@
         "quote": "In Week 4 against the Jets, Mahomes passed for his 200th career touchdown, becoming the fastest player in NFL history to reach that milestone",
         "rejected": true
       }
-    ]
+    ],
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
   },
   "career_stats": [
     {

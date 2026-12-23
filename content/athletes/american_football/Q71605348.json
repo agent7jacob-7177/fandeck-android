@@ -119,10 +119,6 @@
   ],
   "facts": [
     {
-      "text": "Ja'Marr Chase was born on March 1, 2000.",
-      "source_url": "https://en.wikipedia.org/wiki/Ja'Marr_Chase"
-    },
-    {
       "text": "Chase was selected fifth overall by the Cincinnati Bengals in the 2021 NFL draft.",
       "source_url": "https://en.wikipedia.org/wiki/Ja'Marr_Chase"
     },
@@ -159,7 +155,7 @@
     "https://en.wikipedia.org/wiki/Ja%27Marr_Chase"
   ],
   "review": {
-    "status": "draft",
+    "status": "checked",
     "flags": [
       "teams: Cincinnati Bengals 2021–present is only in the infobox",
       "teams: LSU Tigers football 2018–present is only on Wikidata and left out"
@@ -168,7 +164,9 @@
       {
         "type": "fact",
         "text": "Ja'Marr Chase was born on March 1, 2000.",
-        "quote": "Ja'Marr Anthony Chase (born March 1, 2000)"
+        "quote": "Ja'Marr Anthony Chase (born March 1, 2000)",
+        "rejected": true,
+        "reason": "check: only repeats the birth date"
       },
       {
         "type": "fact",
@@ -219,7 +217,8 @@
         "quote": "His 16 receptions were a career-high and Bengals franchise record for receptions in a game.",
         "rejected": true
       }
-    ]
+    ],
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
   },
   "career_stats": [
     {

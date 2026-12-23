@@ -651,12 +651,6 @@
       "kind": "injury",
       "text": "Stewart suffered a torn Achilles tendon while playing for Dynamo Kursk.",
       "source_url": "https://en.wikipedia.org/wiki/Breanna_Stewart"
-    },
-    {
-      "date": "2023-02-01",
-      "kind": "other",
-      "text": "Stewart signed with the New York Liberty in free agency.",
-      "source_url": "https://en.wikipedia.org/wiki/Breanna_Stewart"
     }
   ],
   "links": {
@@ -672,7 +666,7 @@
     "https://commons.wikimedia.org/wiki/File:Breanna_Stewart_12_United_States_20260910_(1)_(cropped).JPG"
   ],
   "review": {
-    "status": "draft",
+    "status": "checked",
     "flags": [
       "positions: power forward in the infobox, shooting guard on Wikidata",
       "teams: Seattle Storm is 2016–2022 in the infobox, 2016–present on Wikidata",
@@ -738,9 +732,12 @@
       {
         "type": "event",
         "text": "Stewart signed with the New York Liberty in free agency.",
-        "quote": "On February 1, 2023, Stewart signed with the New York Liberty in free agency."
+        "quote": "On February 1, 2023, Stewart signed with the New York Liberty in free agency.",
+        "rejected": true,
+        "reason": "check: transfer that repeats a team spell"
       }
-    ]
+    ],
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
   },
   "career_stats": [
     {

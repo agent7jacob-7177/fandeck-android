@@ -554,7 +554,7 @@
     "https://commons.wikimedia.org/wiki/File:LeBron_James_(51959977144)_(cropped2).jpg"
   ],
   "review": {
-    "status": "draft",
+    "status": "checked",
     "flags": [
       "awards: Bill Russell NBA Finals Most Valuable Player Award (2) is only on Wikidata and left out",
       "awards: NBA Most Valuable Player Award (4) is only on Wikidata and left out",
@@ -562,7 +562,8 @@
       "awards: NBA Rookie of the Year Award (1) is only on Wikidata and left out",
       "awards: NBA All-Rookie Team (1) is only on Wikidata and left out",
       "awards: NBA All-Defensive Team (5) is only on Wikidata and left out",
-      "awards: All-NBA Team (8) is only on Wikidata and left out"
+      "awards: All-NBA Team (8) is only on Wikidata and left out",
+      "record_claim"
     ],
     "evidence": [
       {
@@ -620,7 +621,8 @@
         "quote": "In Game 7, he posted a triple-double and made a clutch block on the Warriors' Andre Iguodala as Cleveland claimed victory",
         "rejected": true
       }
-    ]
+    ],
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
   },
   "career_stats": [
     {

@@ -102,10 +102,6 @@
   "awards": [],
   "facts": [
     {
-      "text": "KL Rahul was born on 18 April 1992 in Bangalore, Karnataka.",
-      "source_url": "https://en.wikipedia.org/wiki/KL_Rahul"
-    },
-    {
       "text": "KL Rahul is the first and only Indian cricketer to score an ODI century on his debut.",
       "source_url": "https://en.wikipedia.org/wiki/KL_Rahul"
     },
@@ -140,18 +136,21 @@
     "https://commons.wikimedia.org/wiki/File:LOKESH_RAHUL-15573141953_(cropped).JPG"
   ],
   "review": {
-    "status": "draft",
+    "status": "checked",
     "flags": [
       "teams: Royal Challengers Bangalore is 2016–2016 in the infobox, 2016–2017 on Wikidata",
       "teams: Lucknow Super Giants is 2022–2024 in the infobox, 2022–present on Wikidata",
       "teams: Delhi Capitals 2025–present is only in the infobox",
-      "teams: India cricket team is 2014–present in the infobox, 2014–2018 on Wikidata"
+      "teams: India cricket team is 2014–present in the infobox, 2014–2018 on Wikidata",
+      "record_claim"
     ],
     "evidence": [
       {
         "type": "fact",
         "text": "KL Rahul was born on 18 April 1992 in Bangalore, Karnataka.",
-        "quote": "Kannaur Lokesh Rahul was born on 18 April 1992 to KN Lokesh and Rajeshwari in Bangalore, Karnataka ."
+        "quote": "Kannaur Lokesh Rahul was born on 18 April 1992 to KN Lokesh and Rajeshwari in Bangalore, Karnataka .",
+        "rejected": true,
+        "reason": "check: only repeats the birth date"
       },
       {
         "type": "fact",
@@ -202,7 +201,8 @@
         "quote": "During the first Test of the series during India's tour of New Zealand in November 2026, Rahul hit a century in the 2nd innings, making him only the 5th player in ICT history to have hit a century in all 4 SENA nations.",
         "rejected": true
       }
-    ]
+    ],
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
   },
   "career_stats": [
     {

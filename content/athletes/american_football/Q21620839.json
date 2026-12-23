@@ -152,10 +152,6 @@
   ],
   "facts": [
     {
-      "text": "Saquon Barkley was born on February 9, 1997.",
-      "source_url": "https://en.wikipedia.org/wiki/Saquon_Barkley"
-    },
-    {
       "text": "Barkley played college football for the Penn State Nittany Lions for three seasons before entering the NFL draft.",
       "source_url": "https://en.wikipedia.org/wiki/Saquon_Barkley"
     },
@@ -174,18 +170,6 @@
       "kind": "debut",
       "text": "Barkley earned immediate playing time as a true freshman for Penn State.",
       "source_url": "https://en.wikipedia.org/wiki/Saquon_Barkley"
-    },
-    {
-      "date": "2018-03-30",
-      "kind": "debut",
-      "text": "Barkley was selected second overall by the New York Giants in the 2018 NFL draft.",
-      "source_url": "https://en.wikipedia.org/wiki/Saquon_Barkley"
-    },
-    {
-      "date": "2024-03-13",
-      "kind": "other",
-      "text": "Barkley signed a three-year deal with the Philadelphia Eagles.",
-      "source_url": "https://en.wikipedia.org/wiki/Saquon_Barkley"
     }
   ],
   "links": {
@@ -199,7 +183,7 @@
     "https://commons.wikimedia.org/wiki/File:Saquon_Barkley_2018.jpg"
   ],
   "review": {
-    "status": "draft",
+    "status": "checked",
     "flags": [
       "teams: New York Giants 2018–2023 is only in the infobox",
       "teams: Philadelphia Eagles is 2024–present in the infobox, ?–? on Wikidata",
@@ -209,7 +193,9 @@
       {
         "type": "fact",
         "text": "Saquon Barkley was born on February 9, 1997.",
-        "quote": "born February 9, 1997"
+        "quote": "born February 9, 1997",
+        "rejected": true,
+        "reason": "check: only repeats the birth date"
       },
       {
         "type": "fact",
@@ -240,7 +226,9 @@
       {
         "type": "event",
         "text": "Barkley was selected second overall by the New York Giants in the 2018 NFL draft.",
-        "quote": "Barkley was selected second overall by the New York Giants in the 2018 NFL draft"
+        "quote": "Barkley was selected second overall by the New York Giants in the 2018 NFL draft",
+        "rejected": true,
+        "reason": "check: repeats another item"
       },
       {
         "type": "event",
@@ -251,7 +239,9 @@
       {
         "type": "event",
         "text": "Barkley signed a three-year deal with the Philadelphia Eagles.",
-        "quote": "On March 13, 2024, Barkley signed a three-year $37.75 million deal with the Philadelphia Eagles"
+        "quote": "On March 13, 2024, Barkley signed a three-year $37.75 million deal with the Philadelphia Eagles",
+        "rejected": true,
+        "reason": "check: same quote as a kept fact"
       },
       {
         "type": "event",
@@ -259,7 +249,8 @@
         "quote": "In the Super Bowl, which fell on the day of his 28th birthday, Barkley recorded 57 rushing yards and 40 receiving yards as the Eagles beat the Kansas City Chiefs, 40–22",
         "rejected": true
       }
-    ]
+    ],
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
   },
   "career_stats": [
     {

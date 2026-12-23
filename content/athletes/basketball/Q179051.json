@@ -452,12 +452,6 @@
   ],
   "events": [
     {
-      "date": "1969",
-      "kind": "debut",
-      "text": "Abdul-Jabbar was drafted first overall by the Milwaukee Bucks in the 1969 NBA draft.",
-      "source_url": "https://en.wikipedia.org/wiki/Kareem_Abdul-Jabbar"
-    },
-    {
       "date": "1975",
       "kind": "other",
       "text": "Abdul-Jabbar was traded to the Los Angeles Lakers.",
@@ -490,7 +484,7 @@
     "https://commons.wikimedia.org/wiki/File:Kareem_Abdul-Jabbar_May_2014.jpg"
   ],
   "review": {
-    "status": "draft",
+    "status": "checked",
     "flags": [
       "teams: UCLA Bruins men's basketball 1965–1969 is only on Wikidata",
       "awards: NBA Rookie of the Year Award (1) is only on Wikidata and left out",
@@ -498,7 +492,8 @@
       "awards: All-NBA Team (10) is only on Wikidata and left out",
       "awards: Bill Russell NBA Finals Most Valuable Player Award (2) is only on Wikidata and left out",
       "awards: NBA Most Valuable Player Award (6) is only on Wikidata and left out",
-      "awards: NBA All-Defensive Team (5) is only on Wikidata and left out"
+      "awards: NBA All-Defensive Team (5) is only on Wikidata and left out",
+      "record_claim"
     ],
     "evidence": [
       {
@@ -530,7 +525,9 @@
       {
         "type": "event",
         "text": "Abdul-Jabbar was drafted first overall by the Milwaukee Bucks in the 1969 NBA draft.",
-        "quote": "Drafted with the first overall pick by the one-season-old Milwaukee Bucks franchise in the 1969 NBA draft"
+        "quote": "Drafted with the first overall pick by the one-season-old Milwaukee Bucks franchise in the 1969 NBA draft",
+        "rejected": true,
+        "reason": "check: same quote as a kept fact"
       },
       {
         "type": "event",
@@ -553,7 +550,8 @@
         "text": "Abdul-Jabbar retired from professional basketball at age 42.",
         "quote": "At the time of his retirement at age 42 in 1989"
       }
-    ]
+    ],
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
   },
   "career_stats": [
     {

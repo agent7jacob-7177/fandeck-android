@@ -297,12 +297,6 @@
       "kind": "milestone",
       "text": "Chelsea Gray scored a career-high 25 points on May 27, 2017.",
       "source_url": "https://en.wikipedia.org/wiki/Chelsea_Gray"
-    },
-    {
-      "date": "2022",
-      "kind": "record",
-      "text": "Chelsea Gray won her second WNBA title with the Las Vegas Aces and was named Finals MVP.",
-      "source_url": "https://en.wikipedia.org/wiki/Chelsea_Gray"
     }
   ],
   "links": {
@@ -314,7 +308,7 @@
     "https://commons.wikimedia.org/wiki/File:Chelsea_Gray_20161011.jpg"
   ],
   "review": {
-    "status": "draft",
+    "status": "checked",
     "flags": [
       "teams: Hapoel Rishon LeZion 2015–2015 is only in the infobox",
       "teams: Uni Girona CB has 1 spell(s) in the infobox (2015–2015) and 2 on Wikidata (2015–2015, 2020–2021)",
@@ -375,9 +369,12 @@
       {
         "type": "event",
         "text": "Chelsea Gray won her second WNBA title with the Las Vegas Aces and was named Finals MVP.",
-        "quote": "She won her second title with the Las Vegas Aces in the 2022 WNBA Finals, where she was named Finals MVP"
+        "quote": "She won her second title with the Las Vegas Aces in the 2022 WNBA Finals, where she was named Finals MVP",
+        "rejected": true,
+        "reason": "check: same quote as a kept fact"
       }
-    ]
+    ],
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
   },
   "career_stats": [
     {

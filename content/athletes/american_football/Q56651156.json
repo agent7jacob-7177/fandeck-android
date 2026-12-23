@@ -107,11 +107,12 @@
     "https://commons.wikimedia.org/wiki/File:Amon-Ra_St._Brown_FanDuel_Interview.png"
   ],
   "review": {
-    "status": "draft",
+    "status": "checked",
     "flags": [
       "teams: Detroit Lions is 2021–present in the infobox, ?–? on Wikidata",
       "teams: USC Trojans football ?–? is only on Wikidata and left out",
-      "birth_place: Anaheim in the infobox, Anaheim Hills on Wikidata"
+      "birth_place: Anaheim in the infobox, Anaheim Hills on Wikidata",
+      "record_claim"
     ],
     "evidence": [
       {
@@ -182,7 +183,8 @@
         "text": "St. Brown was voted to the Pro Bowl four times between 2022 and 2025.",
         "quote": "St. Brown was voted to the Pro Bowl four times from 2022 to 2025, and was a first-team All-Pro in 2023 and 2024."
       }
-    ]
+    ],
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
   },
   "career_stats": [
     {

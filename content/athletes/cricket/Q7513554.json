@@ -135,12 +135,6 @@
   ],
   "events": [
     {
-      "date": "2007-04-12",
-      "kind": "debut",
-      "text": "Raza made his first-class debut for Northerns against Easterns.",
-      "source_url": "https://en.wikipedia.org/wiki/Sikandar_Raza"
-    },
-    {
       "date": "2013-05",
       "kind": "debut",
       "text": "Raza made his ODI debut for Zimbabwe against Bangladesh.",
@@ -168,7 +162,7 @@
     "https://commons.wikimedia.org/wiki/File:Sikandar_Raza_2022.jpg"
   ],
   "review": {
-    "status": "draft",
+    "status": "checked",
     "flags": [
       "teams: Northerns cricket team 2006–2009 is only in the infobox",
       "teams: Southern Rocks is 2009–2011 in the infobox, 2010–2010 on Wikidata",
@@ -212,7 +206,9 @@
       {
         "type": "event",
         "text": "Raza made his first-class debut for Northerns against Easterns.",
-        "quote": "He made his first-class debut on 12 April 2007 for Northerns against Easterns during the 2007 Logan Cup."
+        "quote": "He made his first-class debut on 12 April 2007 for Northerns against Easterns during the 2007 Logan Cup.",
+        "rejected": true,
+        "reason": "check: same quote as a kept fact"
       },
       {
         "type": "event",
@@ -235,7 +231,8 @@
         "quote": "On 23 October 2024, Raza became the first Zimbabwe player to score a T20I century when he made 133 not out off 43 balls against The Gambia",
         "rejected": true
       }
-    ]
+    ],
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
   },
   "career_stats": [
     {

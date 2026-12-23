@@ -585,12 +585,6 @@
       "kind": "record",
       "text": "Taurasi became the WNBA's all-time leading scorer, passing Tina Thompson's record.",
       "source_url": "https://en.wikipedia.org/wiki/Diana_Taurasi"
-    },
-    {
-      "date": "2025-02",
-      "kind": "retirement",
-      "text": "Taurasi retired from professional basketball at age 42.",
-      "source_url": "https://en.wikipedia.org/wiki/Diana_Taurasi"
     }
   ],
   "links": {
@@ -606,7 +600,7 @@
     "https://commons.wikimedia.org/wiki/File:Diana_Taurasi_2024_(cropped).jpg"
   ],
   "review": {
-    "status": "draft",
+    "status": "checked",
     "flags": [
       "teams: Phoenix Mercury has 2 spell(s) in the infobox (2004–2014, 2016–2024) and 1 on Wikidata (2004–2024)",
       "teams: UConn Huskies women's basketball 2000–2004 is only on Wikidata",
@@ -615,7 +609,8 @@
       "awards: WNBA Finals Most Valuable Player Award (2) is only on Wikidata and left out",
       "awards: Naismith College Player of the Year is 2003, 2004 in the infobox, 2004 on Wikidata",
       "awards: Nancy Lieberman Award is 2003, 2004 in the infobox, 2003 on Wikidata",
-      "awards: Honda Sports Award is 2003, 2004 in the infobox, 2004 on Wikidata"
+      "awards: Honda Sports Award is 2003, 2004 in the infobox, 2004 on Wikidata",
+      "record_claim"
     ],
     "evidence": [
       {
@@ -671,9 +666,12 @@
       {
         "type": "event",
         "text": "Taurasi retired from professional basketball at age 42.",
-        "quote": "In February 2025, Taurasi, who was 42 at the time, retired."
+        "quote": "In February 2025, Taurasi, who was 42 at the time, retired.",
+        "rejected": true,
+        "reason": "check: same quote as a kept fact"
       }
-    ]
+    ],
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
   },
   "career_stats": [
     {

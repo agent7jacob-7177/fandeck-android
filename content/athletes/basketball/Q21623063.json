@@ -188,10 +188,11 @@
     "https://commons.wikimedia.org/wiki/File:Jayson_Tatum_(51688503300)_(cropped).jpg"
   ],
   "review": {
-    "status": "draft",
+    "status": "checked",
     "flags": [
       "teams: Duke Blue Devils men's basketball 2016–2017 is only on Wikidata",
-      "teams: United States men's national basketball team ?–? is only on Wikidata and left out"
+      "teams: United States men's national basketball team ?–? is only on Wikidata and left out",
+      "record_claim"
     ],
     "evidence": [
       {
@@ -247,7 +248,8 @@
         "quote": "Tatum recording 31 points, 11 assists, and eight rebounds during the 106–88 close-out victory in Game 5 on June 17.",
         "rejected": true
       }
-    ]
+    ],
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
   },
   "career_stats": [
     {

@@ -402,12 +402,6 @@
   ],
   "events": [
     {
-      "date": "1992",
-      "kind": "debut",
-      "text": "O'Neal was drafted first overall by the Orlando Magic.",
-      "source_url": "https://en.wikipedia.org/wiki/Shaquille_O'Neal"
-    },
-    {
       "date": "1993",
       "kind": "milestone",
       "text": "O'Neal was named the NBA Rookie of the Year.",
@@ -447,7 +441,7 @@
     "https://en.wikipedia.org/wiki/Shaquille_O%27Neal"
   ],
   "review": {
-    "status": "draft",
+    "status": "checked",
     "flags": [
       "teams: LSU Tigers men's basketball 1989–1992 is only on Wikidata",
       "awards: NBA All-Rookie Team (1) is only on Wikidata and left out",
@@ -455,7 +449,8 @@
       "awards: All-NBA Team (8) is only on Wikidata and left out",
       "awards: NBA Most Valuable Player Award (1) is only on Wikidata and left out",
       "awards: NBA All-Star Game Kobe Bryant Most Valuable Player Award (3) is only on Wikidata and left out",
-      "awards: Bill Russell NBA Finals Most Valuable Player Award (3) is only on Wikidata and left out"
+      "awards: Bill Russell NBA Finals Most Valuable Player Award (3) is only on Wikidata and left out",
+      "record_claim"
     ],
     "evidence": [
       {
@@ -487,7 +482,9 @@
       {
         "type": "event",
         "text": "O'Neal was drafted first overall by the Orlando Magic.",
-        "quote": "The Orlando Magic selected O'Neal with the 1st overall pick in the 1992 NBA draft."
+        "quote": "The Orlando Magic selected O'Neal with the 1st overall pick in the 1992 NBA draft.",
+        "rejected": true,
+        "reason": "check: same quote as a kept fact"
       },
       {
         "type": "event",
@@ -509,7 +506,8 @@
         "text": "O'Neal recorded his second career triple-double with a career-high 10 assists.",
         "quote": "On April 11, 2006, O'Neal recorded his second career triple-double against the Toronto Raptors with 15 points, 11 rebounds and a career-high 10 assists."
       }
-    ]
+    ],
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
   },
   "career_stats": [
     {

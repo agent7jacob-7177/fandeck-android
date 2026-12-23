@@ -99,10 +99,6 @@
       "source_url": "https://en.wikipedia.org/wiki/Kyle_Tucker"
     },
     {
-      "text": "Tucker won his first World Series championship with the Houston Astros in 2022.",
-      "source_url": "https://en.wikipedia.org/wiki/Kyle_Tucker"
-    },
-    {
       "text": "Tucker signed a four-year, $240 million contract with the Los Angeles Dodgers in January 2026.",
       "source_url": "https://en.wikipedia.org/wiki/Kyle_Tucker"
     },
@@ -130,7 +126,7 @@
     "https://commons.wikimedia.org/wiki/File:Kyle_Tucker_visits_Fort_Hood,_Texas_(cropped).png"
   ],
   "review": {
-    "status": "draft",
+    "status": "checked",
     "flags": [
       "positions: right fielder in the infobox, outfielder on Wikidata",
       "awards: Rawlings Gold Glove Award (1) is only on Wikidata and left out"
@@ -144,7 +140,9 @@
       {
         "type": "fact",
         "text": "Tucker won his first World Series championship with the Houston Astros in 2022.",
-        "quote": "the Astros defeated the Phillies in six games to give Tucker his first World Series title"
+        "quote": "the Astros defeated the Phillies in six games to give Tucker his first World Series title",
+        "rejected": true,
+        "reason": "check: number(s) 2022 not in the quote"
       },
       {
         "type": "fact",
@@ -185,7 +183,8 @@
         "quote": "On January 21, 2026, Tucker signed a four year, $240 million contract with the Los Angeles Dodgers.",
         "rejected": true
       }
-    ]
+    ],
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
   },
   "career_stats": [
     {

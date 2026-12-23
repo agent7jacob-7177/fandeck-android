@@ -79,10 +79,6 @@
   ],
   "facts": [
     {
-      "text": "Jahmyr Gibbs was born on March 20, 2002.",
-      "source_url": "https://en.wikipedia.org/wiki/Jahmyr_Gibbs"
-    },
-    {
       "text": "Gibbs was selected 12th overall by the Detroit Lions in the 2023 NFL draft.",
       "source_url": "https://en.wikipedia.org/wiki/Jahmyr_Gibbs"
     },
@@ -105,15 +101,18 @@
     "https://commons.wikimedia.org/wiki/File:JahmyrGibbs_(cropped).jpg"
   ],
   "review": {
-    "status": "draft",
+    "status": "checked",
     "flags": [
-      "teams: Detroit Lions is 2023–present in the infobox, ?–? on Wikidata"
+      "teams: Detroit Lions is 2023–present in the infobox, ?–? on Wikidata",
+      "record_claim"
     ],
     "evidence": [
       {
         "type": "fact",
         "text": "Jahmyr Gibbs was born on March 20, 2002.",
-        "quote": "born March 20, 2002"
+        "quote": "born March 20, 2002",
+        "rejected": true,
+        "reason": "check: only repeats the birth date"
       },
       {
         "type": "fact",
@@ -172,7 +171,8 @@
         "text": "Gibbs transferred to the University of Alabama in 2022.",
         "quote": "In 2022, Gibbs transferred to the University of Alabama"
       }
-    ]
+    ],
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
   },
   "career_stats": [
     {

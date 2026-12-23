@@ -75,10 +75,6 @@
   "awards": [],
   "facts": [
     {
-      "text": "Shubman Gill was born on 8 September 1999.",
-      "source_url": "https://en.wikipedia.org/wiki/Shubman_Gill"
-    },
-    {
       "text": "Gill is the fastest player to reach 2000 ODI runs, achieving the milestone in 38 innings.",
       "source_url": "https://en.wikipedia.org/wiki/Shubman_Gill"
     },
@@ -126,16 +122,19 @@
     "https://commons.wikimedia.org/wiki/File:Shubman_Gill_2023_(cropped).jpg"
   ],
   "review": {
-    "status": "draft",
+    "status": "checked",
     "flags": [
       "teams: Glamorgan County Cricket Club 2022–2022 is only in the infobox",
-      "teams: India cricket team 2019–present is only in the infobox"
+      "teams: India cricket team 2019–present is only in the infobox",
+      "record_claim"
     ],
     "evidence": [
       {
         "type": "fact",
         "text": "Shubman Gill was born on 8 September 1999.",
-        "quote": "Shubman Gill (born 8 September 1999)"
+        "quote": "Shubman Gill (born 8 September 1999)",
+        "rejected": true,
+        "reason": "check: only repeats the birth date"
       },
       {
         "type": "fact",
@@ -184,7 +183,8 @@
         "quote": "In the match against New Zealand, Gill became the fastest batsman to reach 2000 runs in ODIs, achieving this milestone in 38 innings and surpassing the previous record of 40 innings held by South African batsman Hashim Amla.",
         "rejected": true
       }
-    ]
+    ],
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
   },
   "career_stats": [
     {

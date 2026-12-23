@@ -600,9 +600,8 @@
     "https://commons.wikimedia.org/wiki/File:Michael_Jordan_in_2014.jpg"
   ],
   "review": {
-    "status": "draft",
+    "status": "checked",
     "flags": [
-      "teams: North Carolina Tar Heels men's basketball 1981–1984 is only on Wikidata",
       "teams: North Carolina Tar Heels men's basketball 1981–1984 is only on Wikidata",
       "teams: Scottsdale Scorpions 1994–1994 is only on Wikidata",
       "teams: Birmingham Barons 1994-04-08–1995-03-10 is only on Wikidata",
@@ -613,7 +612,8 @@
       "awards: All-NBA Team (10) is only on Wikidata and left out",
       "awards: NBA All-Rookie Team (1) is only on Wikidata and left out",
       "awards: Bill Russell NBA Finals Most Valuable Player Award (6) is only on Wikidata and left out",
-      "birth_place: New York City in the infobox, Brooklyn on Wikidata"
+      "birth_place: New York City in the infobox, Brooklyn on Wikidata",
+      "record_claim"
     ],
     "evidence": [
       {
@@ -668,7 +668,8 @@
         "text": "Jordan retired for the second time.",
         "quote": "Jordan retired for the second time on January 13, 1999."
       }
-    ]
+    ],
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
   },
   "career_stats": [
     {

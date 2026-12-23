@@ -151,10 +151,11 @@
     "https://commons.wikimedia.org/wiki/File:20160330_MCDAAG_Bam_Adebayo_with_the_ball.jpg"
   ],
   "review": {
-    "status": "draft",
+    "status": "checked",
     "flags": [
       "teams: Kentucky Wildcats men's basketball 2016–2017 is only on Wikidata",
-      "birth_place: Newark in the infobox, Pinetown on Wikidata"
+      "birth_place: Newark in the infobox, Pinetown on Wikidata",
+      "record_claim"
     ],
     "evidence": [
       {
@@ -210,7 +211,8 @@
         "text": "Adebayo surpassed Udonis Haslem to become the Heat's all-time leading rebounder.",
         "quote": "On October 28, 2026, Adebayo recorded 24 points and nine rebounds in the Heat’s 129–117 victory over the Atlanta Hawks. During the game, he became the franchise’s all-time leading rebounder, surpassing former teammate Udonis Haslem’s franchise record of 5,791 rebounds and finishing the night with 5,794 career rebounds."
       }
-    ]
+    ],
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
   },
   "career_stats": [
     {

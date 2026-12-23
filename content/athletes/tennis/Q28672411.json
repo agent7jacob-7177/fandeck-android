@@ -67,8 +67,10 @@
     "https://commons.wikimedia.org/wiki/File:Qualifying_TransylvaniaOpen_Maja_Chwalinska_vs_Ilinca_Dalina_Amariei_6-1,6-1_(54320887214)_(cropped_Maja_Chwalinska).jpg"
   ],
   "review": {
-    "status": "draft",
-    "flags": [],
+    "status": "checked",
+    "flags": [
+      "record_claim"
+    ],
     "evidence": [
       {
         "type": "fact",
@@ -125,7 +127,8 @@
         "text": "Chwalińska qualified for her first main draw at the 2022 Wimbledon Championships.",
         "quote": "Chwalińska qualified for her first main draw at the 2022 Wimbledon Championships"
       }
-    ]
+    ],
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
   },
   "career_stats": [
     {

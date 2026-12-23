@@ -55,10 +55,6 @@
   "awards": [],
   "facts": [
     {
-      "text": "Abhishek Sharma was born on 4 September 2000 in Amritsar.",
-      "source_url": "https://en.wikipedia.org/wiki/Abhishek_Sharma"
-    },
-    {
       "text": "He represents Punjab in domestic cricket and Sunrisers Hyderabad in the Indian Premier League.",
       "source_url": "https://en.wikipedia.org/wiki/Abhishek_Sharma"
     },
@@ -116,19 +112,22 @@
     "https://en.wikipedia.org/wiki/Abhishek_Sharma"
   ],
   "review": {
-    "status": "draft",
+    "status": "checked",
     "flags": [
       "no_photo",
       "teams: Punjab cricket team 2017–present is only in the infobox",
       "teams: Delhi Daredevils 2018–2018 is only in the infobox",
       "teams: Sunrisers Hyderabad 2019–present is only in the infobox",
-      "teams: India cricket team 2024–present is only in the infobox"
+      "teams: India cricket team 2024–present is only in the infobox",
+      "record_claim"
     ],
     "evidence": [
       {
         "type": "fact",
         "text": "Abhishek Sharma was born on 4 September 2000 in Amritsar.",
-        "quote": "Sharma was born on 4 September 2000 in Amritsar"
+        "quote": "Sharma was born on 4 September 2000 in Amritsar",
+        "rejected": true,
+        "reason": "check: only repeats the birth date"
       },
       {
         "type": "fact",
@@ -175,7 +174,8 @@
         "text": "Sharma broke the record for the fastest T20I century by any player from a full member nation with a score off 30 balls.",
         "quote": "On 17 September 2026, during the 3rd T20I against Afghanistan, Sharma hit a century off 30 balls, his third in T20I's, and broke the record for the fastest T20I century by any player from a full member nation."
       }
-    ]
+    ],
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
   },
   "career_stats": [
     {

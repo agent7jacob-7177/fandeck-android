@@ -53,8 +53,10 @@
     "https://commons.wikimedia.org/wiki/File:Learner_Tien_(2024_US_Open)_04.jpg"
   ],
   "review": {
-    "status": "draft",
-    "flags": [],
+    "status": "checked",
+    "flags": [
+      "record_claim"
+    ],
     "evidence": [
       {
         "type": "fact",
@@ -119,7 +121,8 @@
         "text": "Tien compiled a 76–23 singles win-loss record on the ITF junior circuit.",
         "quote": "maintaining a 76–23 singles win-loss record"
       }
-    ]
+    ],
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
   },
   "career_stats": [
     {

@@ -73,14 +73,6 @@
   ],
   "facts": [
     {
-      "text": "Jaxson Dart was born on May 13, 2003, in Kaysville, Utah.",
-      "source_url": "https://en.wikipedia.org/wiki/Jaxson_Dart"
-    },
-    {
-      "text": "Dart was selected by the New York Giants with the 25th overall pick in the first round of the 2025 NFL draft.",
-      "source_url": "https://en.wikipedia.org/wiki/Jaxson_Dart"
-    },
-    {
       "text": "As a senior in high school, Dart threw for 4,691 yards with a state record 67 touchdowns.",
       "source_url": "https://en.wikipedia.org/wiki/Jaxson_Dart"
     },
@@ -112,21 +104,26 @@
     "https://commons.wikimedia.org/wiki/File:Jaxson_Dart_1_31_2025.jpg"
   ],
   "review": {
-    "status": "draft",
+    "status": "checked",
     "flags": [
       "teams: USC Trojans football 2021–2021 is only on Wikidata",
-      "teams: Ole Miss Rebels football 2022–2024 is only on Wikidata"
+      "teams: Ole Miss Rebels football 2022–2024 is only on Wikidata",
+      "record_claim"
     ],
     "evidence": [
       {
         "type": "fact",
         "text": "Jaxson Dart was born on May 13, 2003, in Kaysville, Utah.",
-        "quote": "Dart was born on May 13, 2003, in Kaysville, Utah"
+        "quote": "Dart was born on May 13, 2003, in Kaysville, Utah",
+        "rejected": true,
+        "reason": "check: only repeats the birth date"
       },
       {
         "type": "fact",
         "text": "Dart was selected by the New York Giants with the 25th overall pick in the first round of the 2025 NFL draft.",
-        "quote": "Dart was selected by the New York Giants in the first round with the 25th overall pick."
+        "quote": "Dart was selected by the New York Giants in the first round with the 25th overall pick.",
+        "rejected": true,
+        "reason": "check: number(s) 2025 not in the quote"
       },
       {
         "type": "fact",
@@ -178,7 +175,8 @@
         "text": "Dart's 391 passing yards in his USC debut set the record for most passing yards by a USC quarterback in a debut.",
         "quote": "Dart's 391 yards set the record for most passing yards ever by a USC QB in a debut, breaking JT Daniels’ record of 282 in 2018."
       }
-    ]
+    ],
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
   },
   "career_stats": [
     {

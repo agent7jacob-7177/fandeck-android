@@ -30,10 +30,6 @@
   "awards": [],
   "facts": [
     {
-      "text": "Arthur Fery is a British professional tennis player born on 12 July 2002.",
-      "source_url": "https://en.wikipedia.org/wiki/Arthur_Fery"
-    },
-    {
       "text": "He achieved his career-high ATP singles ranking of world No. 32 on 2 November 2026.",
       "source_url": "https://en.wikipedia.org/wiki/Arthur_Fery"
     },
@@ -76,7 +72,7 @@
     "https://commons.wikimedia.org/wiki/File:Fery_WMQ22_(13)_(52191184348).jpg"
   ],
   "review": {
-    "status": "draft",
+    "status": "checked",
     "flags": [
       "countries: Great Britain in the infobox, United Kingdom on Wikidata"
     ],
@@ -84,7 +80,9 @@
       {
         "type": "fact",
         "text": "Arthur Fery is a British professional tennis player born on 12 July 2002.",
-        "quote": "Arthur Fery (French: Arthur Féry; born 12 July 2002) is a British professional tennis player."
+        "quote": "Arthur Fery (French: Arthur Féry; born 12 July 2002) is a British professional tennis player.",
+        "rejected": true,
+        "reason": "check: only repeats the birth date"
       },
       {
         "type": "fact",
@@ -128,7 +126,8 @@
         "quote": "As a result, he reached the top 50 in the singles rankings on 13 July 2026... becoming the British No. 1",
         "rejected": true
       }
-    ]
+    ],
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
   },
   "career_stats": [
     {

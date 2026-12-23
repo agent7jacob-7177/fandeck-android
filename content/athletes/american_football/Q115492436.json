@@ -89,15 +89,15 @@
   ],
   "facts": [
     {
-      "text": "Puka Nacua was born on May 29, 2001, in Las Vegas, Nevada.",
-      "source_url": "https://en.wikipedia.org/wiki/Puka_Nacua"
-    },
-    {
       "text": "Nacua was selected by the Los Angeles Rams in the fifth round (177th overall) of the 2023 NFL draft.",
       "source_url": "https://en.wikipedia.org/wiki/Puka_Nacua"
     },
     {
       "text": "Nacua transferred to Brigham Young University prior to the 2021 college football season.",
+      "source_url": "https://en.wikipedia.org/wiki/Puka_Nacua"
+    },
+    {
+      "text": "Nacua was named the Polynesian High School Football Player of the Year in 2018.",
       "source_url": "https://en.wikipedia.org/wiki/Puka_Nacua"
     }
   ],
@@ -118,7 +118,7 @@
     "https://commons.wikimedia.org/wiki/File:Nacua_731_(cropped).jpg"
   ],
   "review": {
-    "status": "draft",
+    "status": "checked",
     "flags": [
       "teams: Washington Huskies football 2019–2020 is only on Wikidata",
       "teams: BYU Cougars football 2021–2022 is only on Wikidata"
@@ -127,7 +127,9 @@
       {
         "type": "fact",
         "text": "Puka Nacua was born on May 29, 2001, in Las Vegas, Nevada.",
-        "quote": "Nacua was born on May 29, 2001, in Las Vegas, Nevada."
+        "quote": "Nacua was born on May 29, 2001, in Las Vegas, Nevada.",
+        "rejected": true,
+        "reason": "check: only repeats the birth date"
       },
       {
         "type": "fact",
@@ -179,8 +181,14 @@
         "text": "Nacua was placed on the Rams' injured reserve list after suffering right knee ligament sprains and turf toe.",
         "quote": "Though the team considered other options at first, Nacua was ultimately moved to the Rams' injured reserve list on November 12, 2026.",
         "rejected": true
+      },
+      {
+        "type": "fact",
+        "text": "Nacua was named the Polynesian High School Football Player of the Year in 2018.",
+        "quote": "Nacua was named the Polynesian High School Football Player of the Year in 2018."
       }
-    ]
+    ],
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
   },
   "career_stats": [
     {

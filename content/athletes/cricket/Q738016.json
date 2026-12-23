@@ -141,9 +141,10 @@
     "https://commons.wikimedia.org/wiki/File:Vivian_richards_crop.jpg"
   ],
   "review": {
-    "status": "draft",
+    "status": "checked",
     "flags": [
-      "countries: West Indies in the infobox, Australia on Wikidata"
+      "countries: West Indies in the infobox, Australia on Wikidata",
+      "record_claim"
     ],
     "evidence": [
       {
@@ -199,7 +200,8 @@
         "text": "He became the first West Indies player to reach 100 first-class centuries in November 1988.",
         "quote": "In November 1988, while on tour of Australia with the West Indies, Richards became the first West Indies player to reach 100 first-class centuries by scoring 101 against New South Wales."
       }
-    ]
+    ],
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
   },
   "career_stats": [
     {

@@ -116,10 +116,11 @@
     "https://commons.wikimedia.org/wiki/File:Jaxon_Smith-Njigba_FanDuel_Interview_(cropped).png"
   ],
   "review": {
-    "status": "draft",
+    "status": "checked",
     "flags": [
       "teams: Seattle Seahawks 2023–present is only in the infobox",
-      "birth_place: Nacogdoches in the infobox, Dallas on Wikidata"
+      "birth_place: Nacogdoches in the infobox, Dallas on Wikidata",
+      "record_claim"
     ],
     "evidence": [
       {
@@ -183,7 +184,8 @@
         "text": "In the 2025 season, he set a Seahawks franchise record with 1,793 receiving yards and earned Offensive Player of the Year honors.",
         "quote": "In the 2025 season, Smith-Njigba set a Seahawks franchise record with a league-leading 1,793 receiving yards on 119 receptions, earning him Offensive Player of the Year (OPOY) honors."
       }
-    ]
+    ],
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
   },
   "career_stats": [
     {

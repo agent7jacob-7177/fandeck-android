@@ -125,10 +125,6 @@
   ],
   "facts": [
     {
-      "text": "Kyle Schwarber was born on March 5, 1993.",
-      "source_url": "https://en.wikipedia.org/wiki/Kyle_Schwarber"
-    },
-    {
       "text": "Schwarber was selected by the Chicago Cubs in the first round of the 2014 MLB draft.",
       "source_url": "https://en.wikipedia.org/wiki/Kyle_Schwarber"
     },
@@ -173,18 +169,21 @@
     "https://commons.wikimedia.org/wiki/File:Kyle_Schwarber_on_April_8,_2023_(2).jpg"
   ],
   "review": {
-    "status": "draft",
+    "status": "checked",
     "flags": [
       "teams: Indiana Hoosiers baseball 2012–2014 is only on Wikidata",
       "awards: Major League Baseball All-Star Game (4) is only on Wikidata and left out",
       "awards: Silver Slugger Award is 2022, 2026 in the infobox, 2022 on Wikidata",
-      "awards: Major League Baseball All-Star Game Most Valuable Player Award (1) is only on Wikidata and left out"
+      "awards: Major League Baseball All-Star Game Most Valuable Player Award (1) is only on Wikidata and left out",
+      "record_claim"
     ],
     "evidence": [
       {
         "type": "fact",
         "text": "Kyle Schwarber was born on March 5, 1993.",
-        "quote": "Kyle Joseph Schwarber (born March 5, 1993)"
+        "quote": "Kyle Joseph Schwarber (born March 5, 1993)",
+        "rejected": true,
+        "reason": "check: only repeats the birth date"
       },
       {
         "type": "fact",
@@ -228,7 +227,8 @@
         "text": "Schwarber became the 21st player in MLB history to hit four home runs in one game.",
         "quote": "On August 28, 2025, he became the 21st player in MLB history to hit four home runs in one game."
       }
-    ]
+    ],
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
   },
   "career_stats": [
     {

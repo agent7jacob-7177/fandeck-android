@@ -287,7 +287,7 @@
     "https://commons.wikimedia.org/wiki/File:Skylar_Diggins-Smith.jpg"
   ],
   "review": {
-    "status": "draft",
+    "status": "checked",
     "flags": [
       "teams: Dallas Wings 2013–2018 is only in the infobox",
       "teams: Phoenix Mercury 2020–2022 is only in the infobox",
@@ -296,7 +296,8 @@
       "teams: Chicago Sky 2026–present is only in the infobox",
       "teams: Tulsa Shock 2013–present is only on Wikidata and left out",
       "teams: Notre Dame Fighting Irish women's basketball ?–? is only on Wikidata and left out",
-      "name: 'Skylar Diggins-Smith' on Wikidata, 'Skylar Diggins' in the approved list"
+      "name: 'Skylar Diggins-Smith' on Wikidata, 'Skylar Diggins' in the approved list",
+      "record_claim"
     ],
     "evidence": [
       {
@@ -353,7 +354,8 @@
         "quote": "She and Team USA went on to win the gold medal in the tournament, defeating Japan 90–75 in the final.",
         "rejected": true
       }
-    ]
+    ],
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
   },
   "career_stats": [
     {

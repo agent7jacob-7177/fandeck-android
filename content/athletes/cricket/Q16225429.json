@@ -222,7 +222,7 @@
     "https://commons.wikimedia.org/wiki/File:2017%E2%80%9318_WBBL_ST_v_PS_18-01-07_Sciver_(01).jpg"
   ],
   "review": {
-    "status": "draft",
+    "status": "checked",
     "flags": [
       "teams: Surrey Women cricket team 2010–present is only in the infobox",
       "teams: Melbourne Stars 2015–2017 is only in the infobox",
@@ -240,7 +240,8 @@
       "teams: England women's cricket team 2013–present is only in the infobox",
       "teams: England cricket team 2014–2017 is only on Wikidata",
       "teams: Surrey County Cricket Club ?–? is only on Wikidata and left out",
-      "countries: England in the infobox, Japan on Wikidata"
+      "countries: England in the infobox, Japan on Wikidata",
+      "record_claim"
     ],
     "evidence": [
       {
@@ -290,7 +291,8 @@
         "text": "She scored 128 runs off 96 balls against South Africa, setting the record for the fastest century in a women's Test match by balls faced.",
         "quote": "Against South Africa, on 15 December 2024, Sciver-Brunt scored the fastest century in a women's Test match in terms of balls faced, when she brought up the landmark off her 96th delivery, going on to make 128"
       }
-    ]
+    ],
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
   },
   "career_stats": [
     {

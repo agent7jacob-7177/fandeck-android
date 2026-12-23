@@ -139,19 +139,15 @@
   ],
   "facts": [
     {
-      "text": "Gerrit Cole was born on September 8, 1990.",
-      "source_url": "https://en.wikipedia.org/wiki/Gerrit_Cole"
-    },
-    {
       "text": "Cole signed a nine-year, $324 million contract with the New York Yankees on December 16, 2019.",
       "source_url": "https://en.wikipedia.org/wiki/Gerrit_Cole"
     },
     {
-      "text": "Cole won the 2023 American League Cy Young Award via unanimous vote.",
+      "text": "Cole holds the record for most strikeouts by a Houston Astros pitcher in a single season with 326 in 2019.",
       "source_url": "https://en.wikipedia.org/wiki/Gerrit_Cole"
     },
     {
-      "text": "Cole holds the record for most strikeouts by a Houston Astros pitcher in a single season with 326 in 2019.",
+      "text": "Cole won the 2023 American League Cy Young Award in a unanimous vote.",
       "source_url": "https://en.wikipedia.org/wiki/Gerrit_Cole"
     }
   ],
@@ -180,20 +176,23 @@
     "https://commons.wikimedia.org/wiki/File:Gerrit_Cole_with_the_New_York_Yankees_in_2020_spring_training_camp.jpg"
   ],
   "review": {
-    "status": "draft",
+    "status": "checked",
     "flags": [
       "positions: pitcher in the infobox, starting pitcher on Wikidata",
       "teams: New York Yankees has 2 spell(s) in the infobox (2020–2024, 2026–present) and 1 on Wikidata (2020–present)",
       "teams: UCLA Bruins baseball 2009–2011 is only on Wikidata",
       "awards: Major League Baseball All-Star Game (6) is only on Wikidata and left out",
       "awards: Cy Young Award (1) is only on Wikidata and left out",
-      "birth_place: Tustin in the infobox, Newport Beach on Wikidata"
+      "birth_place: Tustin in the infobox, Newport Beach on Wikidata",
+      "record_claim"
     ],
     "evidence": [
       {
         "type": "fact",
         "text": "Gerrit Cole was born on September 8, 1990.",
-        "quote": "Gerrit Alan Cole (born September 8, 1990)"
+        "quote": "Gerrit Alan Cole (born September 8, 1990)",
+        "rejected": true,
+        "reason": "check: only repeats the birth date"
       },
       {
         "type": "fact",
@@ -209,7 +208,9 @@
       {
         "type": "fact",
         "text": "Cole won the 2023 American League Cy Young Award via unanimous vote.",
-        "quote": "After the season, Cole won the AL Cy Young Award by a unanimous vote."
+        "quote": "After the season, Cole won the AL Cy Young Award by a unanimous vote.",
+        "rejected": true,
+        "reason": "check: number(s) 2023 not in the quote"
       },
       {
         "type": "fact",
@@ -243,8 +244,14 @@
         "type": "event",
         "text": "Cole underwent Tommy John surgery and missed the entire 2025 season.",
         "quote": "Cole announced via his Instagram that he would undergo Tommy John surgery after being recommended the procedure by medical personnel. As a result, he missed the entire 2025 season."
+      },
+      {
+        "type": "fact",
+        "text": "Cole won the 2023 American League Cy Young Award in a unanimous vote.",
+        "quote": "Cole won the 2023 American League (AL) Cy Young Award via unanimous vote."
       }
-    ]
+    ],
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
   },
   "career_stats": [
     {

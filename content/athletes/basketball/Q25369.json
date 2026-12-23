@@ -387,13 +387,14 @@
     "https://commons.wikimedia.org/wiki/File:KBryant8.jpg"
   ],
   "review": {
-    "status": "draft",
+    "status": "checked",
     "flags": [
       "awards: NBA All-Defensive Team (9) is only on Wikidata and left out",
       "awards: NBA All-Star Game Kobe Bryant Most Valuable Player Award (4) is only on Wikidata and left out",
       "awards: All-NBA Team (11) is only on Wikidata and left out",
       "awards: NBA Most Valuable Player Award (3) is only on Wikidata and left out",
-      "awards: Bill Russell NBA Finals Most Valuable Player Award (2) is only on Wikidata and left out"
+      "awards: Bill Russell NBA Finals Most Valuable Player Award (2) is only on Wikidata and left out",
+      "record_claim"
     ],
     "evidence": [
       {
@@ -448,7 +449,8 @@
         "quote": "He retired after the 2015–16 season.",
         "rejected": true
       }
-    ]
+    ],
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
   },
   "career_stats": [
     {

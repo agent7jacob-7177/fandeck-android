@@ -69,8 +69,10 @@
     "https://en.wikipedia.org/wiki/Jo%C3%A3o_Fonseca_%28tennis%29"
   ],
   "review": {
-    "status": "draft",
-    "flags": [],
+    "status": "checked",
+    "flags": [
+      "record_claim"
+    ],
     "evidence": [
       {
         "type": "fact",
@@ -121,7 +123,8 @@
         "quote": "That new title boosted his singles ranking to a career-high of world No. 28 on 27 October 2025.",
         "rejected": true
       }
-    ]
+    ],
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
   },
   "career_stats": [
     {

@@ -171,11 +171,12 @@
     "https://commons.wikimedia.org/wiki/File:Christian_McCaffrey_2019.jpg"
   ],
   "review": {
-    "status": "draft",
+    "status": "checked",
     "flags": [
       "teams: Carolina Panthers 2017–2022 is only in the infobox",
       "teams: Stanford Cardinal football 2014–2016 is only on Wikidata",
-      "infobox: First-team All-Pro: the infobox says 4×, but names 3 years"
+      "infobox: First-team All-Pro: the infobox says 4×, but names 3 years",
+      "record_claim"
     ],
     "evidence": [
       {
@@ -233,7 +234,8 @@
         "quote": "The two were married on June 29, 2024, in Watch Hill, Rhode Island.",
         "rejected": true
       }
-    ]
+    ],
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
   },
   "career_stats": [
     {

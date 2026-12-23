@@ -103,10 +103,6 @@
   ],
   "facts": [
     {
-      "text": "Justin Jefferson was born on June 16, 1999.",
-      "source_url": "https://en.wikipedia.org/wiki/Justin_Jefferson"
-    },
-    {
       "text": "Jefferson was selected by the Minnesota Vikings with the 22nd overall pick in the 2020 NFL draft.",
       "source_url": "https://en.wikipedia.org/wiki/Justin_Jefferson"
     },
@@ -136,15 +132,18 @@
     "https://commons.wikimedia.org/wiki/File:Jefferson_2022.jpg"
   ],
   "review": {
-    "status": "draft",
+    "status": "checked",
     "flags": [
-      "teams: LSU Tigers football 2017–present is only on Wikidata and left out"
+      "teams: LSU Tigers football 2017–present is only on Wikidata and left out",
+      "record_claim"
     ],
     "evidence": [
       {
         "type": "fact",
         "text": "Justin Jefferson was born on June 16, 1999.",
-        "quote": "Justin Jamal Jefferson (born June 16, 1999)"
+        "quote": "Justin Jamal Jefferson (born June 16, 1999)",
+        "rejected": true,
+        "reason": "check: only repeats the birth date"
       },
       {
         "type": "fact",
@@ -190,7 +189,8 @@
         "text": "Jefferson was placed on injured reserve due to a hamstring injury.",
         "quote": "On October 11, 2023, the Vikings placed Jefferson on injured reserve, due to a hamstring injury suffered in Week 5 against the Kansas City Chiefs."
       }
-    ]
+    ],
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
   },
   "career_stats": [
     {

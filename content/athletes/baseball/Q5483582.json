@@ -135,9 +135,10 @@
     "https://commons.wikimedia.org/wiki/File:Francisco_Lindor_during_warmups,_March_15,_2024_(1)_(cropped).jpg"
   ],
   "review": {
-    "status": "draft",
+    "status": "checked",
     "flags": [
-      "awards: Rawlings Gold Glove Award (2) is only on Wikidata and left out"
+      "awards: Rawlings Gold Glove Award (2) is only on Wikidata and left out",
+      "record_claim"
     ],
     "evidence": [
       {
@@ -195,7 +196,8 @@
         "quote": "On September 27, during the final game of the season against the Washington Nationals, Lindor hit his 300th career home run, becoming the fifth primary shortstop in MLB history to do so, and the first to hit 300 home runs and steal 200 bases.",
         "rejected": true
       }
-    ]
+    ],
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
   },
   "career_stats": [
     {

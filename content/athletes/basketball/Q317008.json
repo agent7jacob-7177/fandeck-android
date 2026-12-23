@@ -247,14 +247,6 @@
   ],
   "facts": [
     {
-      "text": "Anthony Davis was born on March 11, 1993.",
-      "source_url": "https://en.wikipedia.org/wiki/Anthony_Davis"
-    },
-    {
-      "text": "Davis was selected as the first overall pick in the 2012 NBA draft by the New Orleans Hornets.",
-      "source_url": "https://en.wikipedia.org/wiki/Anthony_Davis"
-    },
-    {
       "text": "Davis won an NBA championship with the Los Angeles Lakers in 2020.",
       "source_url": "https://en.wikipedia.org/wiki/Anthony_Davis"
     },
@@ -285,12 +277,6 @@
       "kind": "other",
       "text": "Davis was traded to the Los Angeles Lakers.",
       "source_url": "https://en.wikipedia.org/wiki/Anthony_Davis"
-    },
-    {
-      "date": "2020",
-      "kind": "record",
-      "text": "Davis won an NBA championship with the Los Angeles Lakers.",
-      "source_url": "https://en.wikipedia.org/wiki/Anthony_Davis"
     }
   ],
   "links": {
@@ -305,7 +291,7 @@
     "https://commons.wikimedia.org/wiki/File:Anthony_Davis_pre-game_(cropped).jpg"
   ],
   "review": {
-    "status": "draft",
+    "status": "checked",
     "flags": [
       "teams: Kentucky Wildcats men's basketball 2011–2012 is only on Wikidata"
     ],
@@ -313,12 +299,16 @@
       {
         "type": "fact",
         "text": "Anthony Davis was born on March 11, 1993.",
-        "quote": "Anthony Marshon Davis Jr. (born March 11, 1993)"
+        "quote": "Anthony Marshon Davis Jr. (born March 11, 1993)",
+        "rejected": true,
+        "reason": "check: only repeats the birth date"
       },
       {
         "type": "fact",
         "text": "Davis was selected as the first overall pick in the 2012 NBA draft by the New Orleans Hornets.",
-        "quote": "On June 28, the New Orleans Hornets selected Davis with the first overall pick."
+        "quote": "On June 28, the New Orleans Hornets selected Davis with the first overall pick.",
+        "rejected": true,
+        "reason": "check: number(s) 2012 not in the quote"
       },
       {
         "type": "fact",
@@ -360,14 +350,17 @@
       {
         "type": "event",
         "text": "Davis won an NBA championship with the Los Angeles Lakers.",
-        "quote": "Davis was traded to the Los Angeles Lakers in 2019, where he won an NBA championship in 2020"
+        "quote": "Davis was traded to the Los Angeles Lakers in 2019, where he won an NBA championship in 2020",
+        "rejected": true,
+        "reason": "check: same quote as a kept fact"
       },
       {
         "type": "fact",
         "text": "Davis was traded to the Dallas Mavericks in February 2025.",
         "quote": "In February 2025, he was traded to the Dallas Mavericks"
       }
-    ]
+    ],
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
   },
   "career_stats": [
     {

@@ -166,12 +166,6 @@
   ],
   "events": [
     {
-      "date": "2017-05-19",
-      "kind": "other",
-      "text": "Garrett signed a fully guaranteed four-year, $30.41 million contract with the Cleveland Browns.",
-      "source_url": "https://en.wikipedia.org/wiki/Myles_Garrett"
-    },
-    {
       "date": "2026-06-01",
       "kind": "other",
       "text": "Garrett was traded to the Los Angeles Rams in exchange for Jared Verse and multiple draft picks.",
@@ -188,12 +182,13 @@
     "https://commons.wikimedia.org/wiki/File:Myles_Garrett_(2021).jpg"
   ],
   "review": {
-    "status": "draft",
+    "status": "checked",
     "flags": [
       "positions: outside linebacker in the infobox, defensive end on Wikidata",
       "teams: Cleveland Browns is 2017–2025 in the infobox, 2017–present on Wikidata",
       "teams: Los Angeles Rams 2026–present is only in the infobox",
-      "teams: Texas A&M Aggies football ?–? is only on Wikidata and left out"
+      "teams: Texas A&M Aggies football ?–? is only on Wikidata and left out",
+      "record_claim"
     ],
     "evidence": [
       {
@@ -219,7 +214,9 @@
       {
         "type": "event",
         "text": "Garrett signed a fully guaranteed four-year, $30.41 million contract with the Cleveland Browns.",
-        "quote": "On May 19, 2017, the Browns signed Garrett to a fully guaranteed four-year, $30.41 million contract that features a $20.25 million signing bonus, offset language options, and a team option for a fifth year."
+        "quote": "On May 19, 2017, the Browns signed Garrett to a fully guaranteed four-year, $30.41 million contract that features a $20.25 million signing bonus, offset language options, and a team option for a fifth year.",
+        "rejected": true,
+        "reason": "check: transfer that repeats a team spell"
       },
       {
         "type": "event",
@@ -244,7 +241,8 @@
         "text": "Garrett was traded to the Los Angeles Rams in exchange for Jared Verse and multiple draft picks.",
         "quote": "On June 1, 2026, Garrett was traded to the Los Angeles Rams in exchange for Jared Verse, a 2027 first-round pick, a 2028 second-round pick, and a 2029 third-round pick."
       }
-    ]
+    ],
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
   },
   "career_stats": [
     {

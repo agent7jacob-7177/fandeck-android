@@ -114,10 +114,6 @@
   ],
   "facts": [
     {
-      "text": "Cody Bellinger was born on July 13, 1995, in Scottsdale, Arizona.",
-      "source_url": "https://en.wikipedia.org/wiki/Cody_Bellinger"
-    },
-    {
       "text": "Bellinger was selected by the Los Angeles Dodgers in the fourth round of the 2013 MLB draft.",
       "source_url": "https://en.wikipedia.org/wiki/Cody_Bellinger"
     },
@@ -155,7 +151,7 @@
     "https://commons.wikimedia.org/wiki/File:20170718_Dodgers-WhiteSox_Cody_Bellinger_rounds_third.jpg"
   ],
   "review": {
-    "status": "draft",
+    "status": "checked",
     "flags": [
       "awards: Major League Baseball Most Valuable Player Award (1) is only on Wikidata and left out",
       "awards: Major League Baseball Rookie of the Year Award (1) is only on Wikidata and left out",
@@ -168,7 +164,9 @@
       {
         "type": "fact",
         "text": "Cody Bellinger was born on July 13, 1995, in Scottsdale, Arizona.",
-        "quote": "Cody James Bellinger was born on July 13, 1995, in Scottsdale, Arizona"
+        "quote": "Cody James Bellinger was born on July 13, 1995, in Scottsdale, Arizona",
+        "rejected": true,
+        "reason": "check: only repeats the birth date"
       },
       {
         "type": "fact",
@@ -225,7 +223,8 @@
         "text": "Bellinger won his first World Series title with the Dodgers in 2020.",
         "quote": "Bellinger won his first World Series title with the Dodgers in 2020 over the Tampa Bay Rays."
       }
-    ]
+    ],
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
   },
   "career_stats": [
     {

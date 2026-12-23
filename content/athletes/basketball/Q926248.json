@@ -246,12 +246,6 @@
   ],
   "events": [
     {
-      "date": "2011-06-23",
-      "kind": "other",
-      "text": "Leonard was selected 15th overall by the Indiana Pacers in the 2011 NBA draft and traded to the San Antonio Spurs on draft night.",
-      "source_url": "https://en.wikipedia.org/wiki/Kawhi_Leonard"
-    },
-    {
       "date": "2026",
       "kind": "other",
       "text": "Leonard was traded back to the Toronto Raptors.",
@@ -268,11 +262,12 @@
     "https://commons.wikimedia.org/wiki/File:1_kawhi_leonard_2019_nba_finals_(cropped).jpg"
   ],
   "review": {
-    "status": "draft",
+    "status": "checked",
     "flags": [
       "teams: San Diego State Aztecs men's basketball 2009–2011 is only on Wikidata",
       "awards: Bill Russell NBA Finals Most Valuable Player Award (2) is only on Wikidata and left out",
-      "birth_place: Los Angeles in the infobox, Riverside on Wikidata"
+      "birth_place: Los Angeles in the infobox, Riverside on Wikidata",
+      "record_claim"
     ],
     "evidence": [
       {
@@ -299,7 +294,9 @@
       {
         "type": "event",
         "text": "Leonard was selected 15th overall by the Indiana Pacers in the 2011 NBA draft and traded to the San Antonio Spurs on draft night.",
-        "quote": "He was selected 15th overall by the Indiana Pacers in the 2011 NBA draft before being traded to the San Antonio Spurs on draft night."
+        "quote": "He was selected 15th overall by the Indiana Pacers in the 2011 NBA draft before being traded to the San Antonio Spurs on draft night.",
+        "rejected": true,
+        "reason": "check: same quote as a kept fact"
       },
       {
         "type": "event",
@@ -324,7 +321,8 @@
         "text": "Leonard was traded back to the Toronto Raptors.",
         "quote": "In 2026, Leonard was traded back to the Raptors."
       }
-    ]
+    ],
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
   },
   "career_stats": [
     {

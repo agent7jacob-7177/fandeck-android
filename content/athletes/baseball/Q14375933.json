@@ -155,12 +155,13 @@
     "https://commons.wikimedia.org/wiki/File:Yelich_4_61824_(cropped).jpg"
   ],
   "review": {
-    "status": "draft",
+    "status": "checked",
     "flags": [
       "awards: Major League Baseball Most Valuable Player Award (1) is only on Wikidata and left out",
       "awards: Rawlings Gold Glove Award (1) is only on Wikidata and left out",
       "awards: Major League Baseball All-Star Game (3) is only on Wikidata and left out",
-      "awards: Hank Aaron Award (2) is only on Wikidata and left out"
+      "awards: Hank Aaron Award (2) is only on Wikidata and left out",
+      "record_claim"
     ],
     "evidence": [
       {
@@ -210,7 +211,8 @@
         "quote": "scoring the third run of the decisive game five — which ended 4-1 and secured the first World Series championship in Brewers franchise history on Oct. 28, 2026.",
         "rejected": true
       }
-    ]
+    ],
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
   },
   "career_stats": [
     {

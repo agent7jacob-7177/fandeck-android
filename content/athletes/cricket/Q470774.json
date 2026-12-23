@@ -122,12 +122,6 @@
   ],
   "events": [
     {
-      "date": "1999",
-      "kind": "debut",
-      "text": "Dhoni made his first-class debut for Bihar.",
-      "source_url": "https://en.wikipedia.org/wiki/MS_Dhoni"
-    },
-    {
       "date": "2004-12-23",
       "kind": "debut",
       "text": "Dhoni made his ODI debut for India against Bangladesh.",
@@ -153,7 +147,7 @@
     "https://commons.wikimedia.org/wiki/File:MS_Dhoni_2016.jpg"
   ],
   "review": {
-    "status": "draft",
+    "status": "checked",
     "flags": [
       "teams: Bihar cricket team is 1999–2004 in the infobox, 1999–2005 on Wikidata",
       "teams: Jharkhand cricket team is 2004–2017 in the infobox, 2004–present on Wikidata",
@@ -193,7 +187,9 @@
       {
         "type": "event",
         "text": "Dhoni made his first-class debut for Bihar.",
-        "quote": "Dhoni made his first-class debut for Bihar in 1999."
+        "quote": "Dhoni made his first-class debut for Bihar in 1999.",
+        "rejected": true,
+        "reason": "check: same quote as a kept fact"
       },
       {
         "type": "event",
@@ -227,7 +223,8 @@
         "text": "Dhoni was inducted into the ICC Cricket Hall of Fame in June 2025.",
         "quote": "In June 2025, he was inducted into the ICC Cricket Hall of Fame."
       }
-    ]
+    ],
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
   },
   "career_stats": [
     {

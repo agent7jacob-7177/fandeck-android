@@ -83,10 +83,6 @@
   ],
   "facts": [
     {
-      "text": "Bijan Robinson was born on January 30, 2002, in Tucson, Arizona.",
-      "source_url": "https://en.wikipedia.org/wiki/Bijan_Robinson"
-    },
-    {
       "text": "Robinson set a state record at Salpointe Catholic High School by rushing for 7,036 yards and 114 touchdowns.",
       "source_url": "https://en.wikipedia.org/wiki/Bijan_Robinson"
     },
@@ -110,15 +106,18 @@
     "https://commons.wikimedia.org/wiki/File:Bijan_Robinson.png"
   ],
   "review": {
-    "status": "draft",
+    "status": "checked",
     "flags": [
-      "teams: Atlanta Falcons 2023–present is only in the infobox"
+      "teams: Atlanta Falcons 2023–present is only in the infobox",
+      "record_claim"
     ],
     "evidence": [
       {
         "type": "fact",
         "text": "Bijan Robinson was born on January 30, 2002, in Tucson, Arizona.",
-        "quote": "Robinson was born on January 30, 2002, in Tucson, Arizona."
+        "quote": "Robinson was born on January 30, 2002, in Tucson, Arizona.",
+        "rejected": true,
+        "reason": "check: only repeats the birth date"
       },
       {
         "type": "fact",
@@ -171,7 +170,8 @@
         "quote": "He also secured 5,000 career rushing yards and 2,000 career receiving yards in the 28-14 loss to the Vikings.",
         "rejected": true
       }
-    ]
+    ],
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
   },
   "career_stats": [
     {

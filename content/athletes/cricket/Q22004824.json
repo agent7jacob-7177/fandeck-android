@@ -136,10 +136,6 @@
   "awards": [],
   "facts": [
     {
-      "text": "Wanindu Hasaranga was born on 29 July 1997.",
-      "source_url": "https://en.wikipedia.org/wiki/Wanindu_Hasaranga"
-    },
-    {
       "text": "Hasaranga took the first ever hat-trick for Sri Lanka in a T20 World Cup during the 2021 edition.",
       "source_url": "https://en.wikipedia.org/wiki/Wanindu_Hasaranga"
     },
@@ -193,7 +189,7 @@
     "https://commons.wikimedia.org/wiki/File:Waniya.jpg"
   ],
   "review": {
-    "status": "draft",
+    "status": "checked",
     "flags": [
       "teams: Sylhet Sixers is 2017–2018 in the infobox, 2017–present on Wikidata",
       "teams: Jaffna Kings 2020–2021 is only in the infobox",
@@ -211,7 +207,9 @@
       {
         "type": "fact",
         "text": "Wanindu Hasaranga was born on 29 July 1997.",
-        "quote": "born 29 July 1997"
+        "quote": "born 29 July 1997",
+        "rejected": true,
+        "reason": "check: only repeats the birth date"
       },
       {
         "type": "fact",
@@ -259,7 +257,8 @@
         "text": "Hasaranga became the first bowler for Sri Lanka to take a hat-trick in a T20 World Cup match against South Africa.",
         "quote": "On 30 October 2021, in Sri Lanka's match against South Africa, Hasaranga became the first bowler for Sri Lanka to take a hat-trick in a T20 World Cup match."
       }
-    ]
+    ],
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
   },
   "career_stats": [
     {

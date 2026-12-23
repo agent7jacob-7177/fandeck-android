@@ -123,18 +123,6 @@
       "kind": "milestone",
       "text": "Surtain earned his first career start and recorded his first career interception against the Jacksonville Jaguars.",
       "source_url": "https://en.wikipedia.org/wiki/Patrick_Surtain_II"
-    },
-    {
-      "date": "2021-11-28",
-      "kind": "milestone",
-      "text": "Surtain scored his first career touchdown with a 70-yard interception return against the Los Angeles Chargers.",
-      "source_url": "https://en.wikipedia.org/wiki/Patrick_Surtain_II"
-    },
-    {
-      "date": "2024-09-04",
-      "kind": "record",
-      "text": "Surtain signed a contract extension that made him the highest-paid defensive back in NFL history.",
-      "source_url": "https://en.wikipedia.org/wiki/Patrick_Surtain_II"
     }
   ],
   "links": {
@@ -146,10 +134,11 @@
     "https://commons.wikimedia.org/wiki/File:Patrick_Surtain_II.jpg"
   ],
   "review": {
-    "status": "draft",
+    "status": "checked",
     "flags": [
       "teams: Denver Broncos is 2021–present in the infobox, ?–? on Wikidata",
-      "teams: Alabama Crimson Tide football ?–? is only on Wikidata and left out"
+      "teams: Alabama Crimson Tide football ?–? is only on Wikidata and left out",
+      "record_claim"
     ],
     "evidence": [
       {
@@ -185,12 +174,16 @@
       {
         "type": "event",
         "text": "Surtain scored his first career touchdown with a 70-yard interception return against the Los Angeles Chargers.",
-        "quote": "On November 28, 2021, Surtain had five combined tackles (four solo), two pass deflections, a career-high two interception, and scored his first career touchdown during a 28–13 win over the Los Angeles Chargers."
+        "quote": "On November 28, 2021, Surtain had five combined tackles (four solo), two pass deflections, a career-high two interception, and scored his first career touchdown during a 28–13 win over the Los Angeles Chargers.",
+        "rejected": true,
+        "reason": "check: number(s) 70 not in the quote"
       },
       {
         "type": "event",
         "text": "Surtain signed a contract extension that made him the highest-paid defensive back in NFL history.",
-        "quote": "On September 4, 2024, the Denver Broncos signed Surtain to a four–year, $96 million contract extension that includes $77.5 million guaranteed with $40.68 million guaranteed upon signing and an initial signing bonus of $15 million. The new deal kept him under contract through the 2029 NFL season and made him the highest paid defensive back in NFL history."
+        "quote": "On September 4, 2024, the Denver Broncos signed Surtain to a four–year, $96 million contract extension that includes $77.5 million guaranteed with $40.68 million guaranteed upon signing and an initial signing bonus of $15 million. The new deal kept him under contract through the 2029 NFL season and made him the highest paid defensive back in NFL history.",
+        "rejected": true,
+        "reason": "check: same quote as a kept fact"
       },
       {
         "type": "event",
@@ -198,7 +191,8 @@
         "quote": "On October 6, 2024, Surtain recorded three combined tackles (two solo), made two pass deflections, had a career–high tying two interceptions, and returned one for his second career touchdown during a 34–18 win against the Las Vegas Raiders.",
         "rejected": true
       }
-    ]
+    ],
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
   },
   "career_stats": [
     {

@@ -31,10 +31,6 @@
   "awards": [],
   "facts": [
     {
-      "text": "Félix Auger-Aliassime was born on August 8, 2000.",
-      "source_url": "https://en.wikipedia.org/wiki/F%C3%A9lix_Auger-Aliassime"
-    },
-    {
       "text": "He became the first Canadian player to reach the quarterfinals of all four Grand Slam tournaments.",
       "source_url": "https://en.wikipedia.org/wiki/F%C3%A9lix_Auger-Aliassime"
     },
@@ -77,13 +73,17 @@
     "https://commons.wikimedia.org/wiki/File:Auger_Aliassime_RG21_(91)_(51377187345).jpg"
   ],
   "review": {
-    "status": "draft",
-    "flags": [],
+    "status": "checked",
+    "flags": [
+      "record_claim"
+    ],
     "evidence": [
       {
         "type": "fact",
         "text": "Félix Auger-Aliassime was born on August 8, 2000.",
-        "quote": "born August 8, 2000"
+        "quote": "born August 8, 2000",
+        "rejected": true,
+        "reason": "check: only repeats the birth date"
       },
       {
         "type": "fact",
@@ -145,7 +145,8 @@
         "text": "Auger-Aliassime won nine ATP Tour singles titles and one doubles title.",
         "quote": "Auger-Aliassime has won nine ATP Tour singles titles and one doubles title."
       }
-    ]
+    ],
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
   },
   "career_stats": [
     {

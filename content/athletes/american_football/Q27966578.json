@@ -127,9 +127,10 @@
     "https://commons.wikimedia.org/wiki/File:Josh_Allen_SEPT2021_(cropped2).jpg"
   ],
   "review": {
-    "status": "draft",
+    "status": "checked",
     "flags": [
-      "teams: Wyoming Cowboys football 2015–2017 is only on Wikidata"
+      "teams: Wyoming Cowboys football 2015–2017 is only on Wikidata",
+      "record_claim"
     ],
     "evidence": [
       {
@@ -180,7 +181,8 @@
         "quote": "The ceremony occurred on November 22, 2025.",
         "rejected": true
       }
-    ]
+    ],
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
   },
   "career_stats": [
     {

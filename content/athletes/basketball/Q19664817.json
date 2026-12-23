@@ -173,10 +173,11 @@
     "https://commons.wikimedia.org/wiki/File:Jaylen_Brown_2017.jpg"
   ],
   "review": {
-    "status": "draft",
+    "status": "checked",
     "flags": [
       "teams: California Golden Bears men's basketball 2015–2016 is only on Wikidata",
-      "teams: United States men's national basketball team ?–? is only on Wikidata and left out"
+      "teams: United States men's national basketball team ?–? is only on Wikidata and left out",
+      "record_claim"
     ],
     "evidence": [
       {
@@ -232,7 +233,8 @@
         "quote": "On October 20, Brown made his 76ers debut, putting up 19 points, eight rebounds, and six assists in a 106–100 win over the New York Knicks.",
         "rejected": true
       }
-    ]
+    ],
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
   },
   "career_stats": [
     {

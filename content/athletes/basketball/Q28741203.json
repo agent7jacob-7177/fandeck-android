@@ -95,10 +95,6 @@
   ],
   "facts": [
     {
-      "text": "LaMelo Ball was born on August 22, 2001.",
-      "source_url": "https://en.wikipedia.org/wiki/LaMelo_Ball"
-    },
-    {
       "text": "Ball was selected third overall by the Charlotte Hornets in the 2020 NBA draft.",
       "source_url": "https://en.wikipedia.org/wiki/LaMelo_Ball"
     },
@@ -128,20 +124,23 @@
     "https://commons.wikimedia.org/wiki/File:LaMelo_Ball_Drew_League_2.jpg"
   ],
   "review": {
-    "status": "draft",
+    "status": "checked",
     "flags": [
       "teams: BC Prienai is 2018–2018 in the infobox, ?–? on Wikidata",
       "teams: Los Angeles Ballers 2018–2018 is only in the infobox",
       "teams: Illawarra Hawks 2019–2020 is only in the infobox",
       "teams: Charlotte Hornets is 2020–2026 in the infobox, ?–? on Wikidata",
       "teams: Minnesota Timberwolves 2026–present is only in the infobox",
-      "birth_place: Anaheim in the infobox, Chino Hills on Wikidata"
+      "birth_place: Anaheim in the infobox, Chino Hills on Wikidata",
+      "record_claim"
     ],
     "evidence": [
       {
         "type": "fact",
         "text": "LaMelo Ball was born on August 22, 2001.",
-        "quote": "LaMelo LaFrance Ball ( lə-MEL-oh; born August 22, 2001)"
+        "quote": "LaMelo LaFrance Ball ( lə-MEL-oh; born August 22, 2001)",
+        "rejected": true,
+        "reason": "check: only repeats the birth date"
       },
       {
         "type": "fact",
@@ -193,7 +192,8 @@
         "quote": "On November 2, Ball put up 34 points with his 1,000th career three-pointer made in his 311th game, becoming the fastest player in NBA history to reach 1,000 career three-pointers",
         "rejected": true
       }
-    ]
+    ],
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
   },
   "career_stats": [
     {

@@ -115,14 +115,7 @@
       "source_url": "https://en.wikipedia.org/wiki/Nick_Bosa"
     }
   ],
-  "events": [
-    {
-      "date": "2019-07-25",
-      "kind": "other",
-      "text": "Nick Bosa signed a four-year deal with the San Francisco 49ers.",
-      "source_url": "https://en.wikipedia.org/wiki/Nick_Bosa"
-    }
-  ],
+  "events": [],
   "links": {
     "wikipedia": "https://en.wikipedia.org/wiki/Nick_Bosa",
     "x": "nbsmallerbear",
@@ -134,10 +127,11 @@
     "https://commons.wikimedia.org/wiki/File:Nick_Bosa_vs_Redskins_2019.jpg"
   ],
   "review": {
-    "status": "draft",
+    "status": "checked",
     "flags": [
       "teams: Ohio State Buckeyes football 2016–2018 is only on Wikidata",
-      "awards: National Football League Defensive Player of the Year Award (1) is only on Wikidata and left out"
+      "awards: National Football League Defensive Player of the Year Award (1) is only on Wikidata and left out",
+      "record_claim"
     ],
     "evidence": [
       {
@@ -158,7 +152,9 @@
       {
         "type": "event",
         "text": "Nick Bosa signed a four-year deal with the San Francisco 49ers.",
-        "quote": "On July 25, 2019, Bosa signed a four-year deal with the 49ers worth $33.5 million featuring a $22.5 million signing bonus and a fifth-year option."
+        "quote": "On July 25, 2019, Bosa signed a four-year deal with the 49ers worth $33.5 million featuring a $22.5 million signing bonus and a fifth-year option.",
+        "rejected": true,
+        "reason": "check: transfer that repeats a team spell"
       },
       {
         "type": "event",
@@ -184,7 +180,8 @@
         "quote": "Bosa was placed on injured reserve on September 25, 2025.",
         "rejected": true
       }
-    ]
+    ],
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
   },
   "career_stats": [
     {

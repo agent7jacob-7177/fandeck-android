@@ -218,10 +218,6 @@
   ],
   "facts": [
     {
-      "text": "He was selected 15th overall by the Milwaukee Bucks in the 2013 NBA draft.",
-      "source_url": "https://en.wikipedia.org/wiki/Giannis_Antetokounmpo"
-    },
-    {
       "text": "Antetokounmpo won consecutive NBA Most Valuable Player awards in 2019 and 2020.",
       "source_url": "https://en.wikipedia.org/wiki/Giannis_Antetokounmpo"
     },
@@ -261,11 +257,12 @@
     "https://commons.wikimedia.org/wiki/File:Giannis_Antetokounmpo_(51915153421)_(cropped).jpg"
   ],
   "review": {
-    "status": "draft",
+    "status": "checked",
     "flags": [
       "teams: EFAO Zografou B.C. is 2011–2013 in the infobox, 2012–2013 on Wikidata",
       "awards: NBA Most Valuable Player Award (2) is only on Wikidata and left out",
-      "awards: NBA All-Star Game Kobe Bryant Most Valuable Player Award (1) is only on Wikidata and left out"
+      "awards: NBA All-Star Game Kobe Bryant Most Valuable Player Award (1) is only on Wikidata and left out",
+      "record_claim"
     ],
     "evidence": [
       {
@@ -277,7 +274,9 @@
       {
         "type": "fact",
         "text": "He was selected 15th overall by the Milwaukee Bucks in the 2013 NBA draft.",
-        "quote": "he was selected 15th overall by the Milwaukee Bucks"
+        "quote": "he was selected 15th overall by the Milwaukee Bucks",
+        "rejected": true,
+        "reason": "check: number(s) 2013 not in the quote"
       },
       {
         "type": "fact",
@@ -328,7 +327,8 @@
         "text": "Antetokounmpo became the first player in NBA history to finish a regular season in the top 20 in all five major statistical categories.",
         "quote": "became the first player in NBA history to finish a regular season in the top 20 in all five statistics: total points, rebounds, assists, steals, and blocks"
       }
-    ]
+    ],
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
   },
   "career_stats": [
     {

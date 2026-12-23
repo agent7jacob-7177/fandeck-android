@@ -177,12 +177,6 @@
       "kind": "other",
       "text": "The Washington Nationals traded Soto to the San Diego Padres.",
       "source_url": "https://en.wikipedia.org/wiki/Juan_Soto"
-    },
-    {
-      "date": "2024-12-11",
-      "kind": "other",
-      "text": "Soto signed with the New York Mets, becoming a free agent for the first time.",
-      "source_url": "https://en.wikipedia.org/wiki/Juan_Soto"
     }
   ],
   "links": {
@@ -196,11 +190,12 @@
     "https://commons.wikimedia.org/wiki/File:Mets_Spring_Training,_March_23,_2025_(Leo_Altes)_-_00010_(cropped).jpg"
   ],
   "review": {
-    "status": "draft",
+    "status": "checked",
     "flags": [
       "positions: outfielder in the infobox, left fielder, right fielder on Wikidata",
       "awards: Silver Slugger Award is 2020, 2021, 2022, 2023, 2024, 2025 in the infobox, 2020, 2021, 2022, 2023, 2024 on Wikidata",
-      "awards: Major League Baseball All-Star Game (4) is only on Wikidata and left out"
+      "awards: Major League Baseball All-Star Game (4) is only on Wikidata and left out",
+      "record_claim"
     ],
     "evidence": [
       {
@@ -253,9 +248,12 @@
       {
         "type": "event",
         "text": "Soto signed with the New York Mets, becoming a free agent for the first time.",
-        "quote": "On December 11, 2024, Soto signed a 15-year, $765 million contract with the New York Mets, the largest contract in professional sports history."
+        "quote": "On December 11, 2024, Soto signed a 15-year, $765 million contract with the New York Mets, the largest contract in professional sports history.",
+        "rejected": true,
+        "reason": "check: same quote as a kept fact"
       }
-    ]
+    ],
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
   },
   "career_stats": [
     {

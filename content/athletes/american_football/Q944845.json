@@ -140,7 +140,7 @@
       "source_url": "https://en.wikipedia.org/wiki/Trent_Williams"
     },
     {
-      "text": "Williams reached his first Super Bowl in the 2023 season, where the 49ers lost to the Kansas City Chiefs.",
+      "text": "As a college junior in 2008, Williams started all 14 games.",
       "source_url": "https://en.wikipedia.org/wiki/Trent_Williams"
     }
   ],
@@ -174,7 +174,7 @@
     "https://commons.wikimedia.org/wiki/File:Trent_williams_2014.jpg"
   ],
   "review": {
-    "status": "draft",
+    "status": "checked",
     "flags": [
       "teams: Washington Redskins 2010–2019 is only in the infobox",
       "teams: Oklahoma Sooners football ?–? is only on Wikidata and left out"
@@ -193,7 +193,9 @@
       {
         "type": "fact",
         "text": "Williams reached his first Super Bowl in the 2023 season, where the 49ers lost to the Kansas City Chiefs.",
-        "quote": "He reached his first Super Bowl, which the 49ers lost 25–22 in overtime to the Kansas City Chiefs."
+        "quote": "He reached his first Super Bowl, which the 49ers lost 25–22 in overtime to the Kansas City Chiefs.",
+        "rejected": true,
+        "reason": "check: number(s) 2023 not in the quote"
       },
       {
         "type": "event",
@@ -215,8 +217,14 @@
         "type": "event",
         "text": "Williams finalized a new three-year, $82.66 million deal with the 49ers.",
         "quote": "On September 3, 2024, Williams finalized a new deal for three years and $82.66 million with the 49ers."
+      },
+      {
+        "type": "fact",
+        "text": "As a college junior in 2008, Williams started all 14 games.",
+        "quote": "As a junior in 2008, he started all 14 games, the first at left tackle and the remaining 13 at right tackle, and registered 131 knockdowns."
       }
-    ]
+    ],
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
   },
   "career_stats": [
     {

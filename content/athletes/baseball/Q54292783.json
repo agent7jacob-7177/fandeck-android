@@ -125,15 +125,7 @@
   ],
   "facts": [
     {
-      "text": "Munetaka Murakami was born on February 2, 2000.",
-      "source_url": "https://en.wikipedia.org/wiki/Munetaka_Murakami"
-    },
-    {
       "text": "Murakami signed a contract with the Tokyo Yakult Swallows for 80 million yen and a 7.2 million yen annual salary.",
-      "source_url": "https://en.wikipedia.org/wiki/Munetaka_Murakami"
-    },
-    {
-      "text": "Murakami hit 56 home runs in the 2022 season, breaking the record for most home runs by a Japanese-born player.",
       "source_url": "https://en.wikipedia.org/wiki/Munetaka_Murakami"
     },
     {
@@ -170,16 +162,19 @@
     "https://commons.wikimedia.org/wiki/File:YS-Munetaka_Murakami20211010_(cropped).jpg"
   ],
   "review": {
-    "status": "draft",
+    "status": "checked",
     "flags": [
       "awards: Nippon Professional Baseball Most Valuable Player Award (2) is only on Wikidata and left out",
-      "awards: Major League Baseball All-Star Game (1) is only on Wikidata and left out"
+      "awards: Major League Baseball All-Star Game (1) is only on Wikidata and left out",
+      "record_claim"
     ],
     "evidence": [
       {
         "type": "fact",
         "text": "Munetaka Murakami was born on February 2, 2000.",
-        "quote": "Munetaka Murakami (村上 宗隆, Murakami Munetaka; born February 2, 2000)"
+        "quote": "Munetaka Murakami (村上 宗隆, Murakami Munetaka; born February 2, 2000)",
+        "rejected": true,
+        "reason": "check: only repeats the birth date"
       },
       {
         "type": "fact",
@@ -189,7 +184,9 @@
       {
         "type": "fact",
         "text": "Murakami hit 56 home runs in the 2022 season, breaking the record for most home runs by a Japanese-born player.",
-        "quote": "Murakami would hit his 56th home run of the season, breaking Oh's record for the most home runs by a Japanese-born player."
+        "quote": "Murakami would hit his 56th home run of the season, breaking Oh's record for the most home runs by a Japanese-born player.",
+        "rejected": true,
+        "reason": "check: number(s) 2022 not in the quote"
       },
       {
         "type": "fact",
@@ -229,7 +226,8 @@
         "quote": "Murakami made his MLB debut on March 26, 2026.",
         "rejected": true
       }
-    ]
+    ],
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
   },
   "career_stats": [
     {

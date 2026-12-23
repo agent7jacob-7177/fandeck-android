@@ -82,10 +82,6 @@
   ],
   "facts": [
     {
-      "text": "Willson Contreras was born on May 13, 1992, in Puerto Cabello, Venezuela.",
-      "source_url": "https://en.wikipedia.org/wiki/Willson_Contreras"
-    },
-    {
       "text": "Contreras signed with the Chicago Cubs as an international free agent in 2009.",
       "source_url": "https://en.wikipedia.org/wiki/Willson_Contreras"
     },
@@ -127,13 +123,15 @@
     "https://commons.wikimedia.org/wiki/File:WilContreas2023.jpg"
   ],
   "review": {
-    "status": "draft",
+    "status": "checked",
     "flags": [],
     "evidence": [
       {
         "type": "fact",
         "text": "Willson Contreras was born on May 13, 1992, in Puerto Cabello, Venezuela.",
-        "quote": "Contreras was born on May 13, 1992, in Puerto Cabello, Venezuela"
+        "quote": "Contreras was born on May 13, 1992, in Puerto Cabello, Venezuela",
+        "rejected": true,
+        "reason": "check: only repeats the birth date"
       },
       {
         "type": "fact",
@@ -183,7 +181,8 @@
         "quote": "Contreras played his 1,000th career game on June 5, 2025, against the Kansas City Royals... he also recorded the 500th RBI of his career.",
         "rejected": true
       }
-    ]
+    ],
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
   },
   "career_stats": [
     {

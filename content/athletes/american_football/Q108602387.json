@@ -83,15 +83,15 @@
   ],
   "facts": [
     {
-      "text": "Kenneth Walker III was born on October 20, 2000, in Memphis, Tennessee.",
-      "source_url": "https://en.wikipedia.org/wiki/Kenneth_Walker_III"
-    },
-    {
       "text": "Walker was selected by the Seattle Seahawks with the 41st overall pick in the second round of the 2022 NFL draft.",
       "source_url": "https://en.wikipedia.org/wiki/Kenneth_Walker_III"
     },
     {
       "text": "He signed with the Kansas City Chiefs on March 12, 2026, on a three-year, $45 million contract.",
+      "source_url": "https://en.wikipedia.org/wiki/Kenneth_Walker_III"
+    },
+    {
+      "text": "Walker won the Walter Camp and Doak Walker Awards in 2021 while playing for the Michigan State Spartans.",
       "source_url": "https://en.wikipedia.org/wiki/Kenneth_Walker_III"
     }
   ],
@@ -113,7 +113,7 @@
     "https://commons.wikimedia.org/wiki/File:Kenneth_Walker_III_being_interviewed_by_Time2Football_2026_(cropped).png"
   ],
   "review": {
-    "status": "draft",
+    "status": "checked",
     "flags": [
       "teams: Seattle Seahawks 2022–2025 is only in the infobox",
       "teams: Kansas City Chiefs 2026–present is only in the infobox",
@@ -123,7 +123,9 @@
       {
         "type": "fact",
         "text": "Kenneth Walker III was born on October 20, 2000, in Memphis, Tennessee.",
-        "quote": "Kenneth Walker was born on October 20, 2000, in Memphis, Tennessee."
+        "quote": "Kenneth Walker was born on October 20, 2000, in Memphis, Tennessee.",
+        "rejected": true,
+        "reason": "check: only repeats the birth date"
       },
       {
         "type": "fact",
@@ -163,8 +165,14 @@
         "text": "Walker earned Super Bowl MVP honors after leading the Seahawks to a 29–13 victory over the New England Patriots.",
         "quote": "Walker amassed 27 carries for a season-high 135 yards and 26 receiving yards, leading the Seahawks to a 29–13 victory over the New England Patriots and earning Super Bowl MVP honors.",
         "rejected": true
+      },
+      {
+        "type": "fact",
+        "text": "Walker won the Walter Camp and Doak Walker Awards in 2021 while playing for the Michigan State Spartans.",
+        "quote": "Nicknamed \"K9\", he played college football for the Wake Forest Demon Deacons and Michigan State Spartans, winning the Walter Camp and Doak Walker Awards in 2021."
       }
-    ]
+    ],
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
   },
   "career_stats": [
     {

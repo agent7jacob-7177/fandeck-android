@@ -37,6 +37,10 @@
     {
       "text": "He won the 2016 Australian Open boys' doubles title with Blake Ellis.",
       "source_url": "https://en.wikipedia.org/wiki/Alex_de_Minaur"
+    },
+    {
+      "text": "De Minaur made his Grand Slam debut at the 2017 Australian Open after receiving a wildcard.",
+      "source_url": "https://en.wikipedia.org/wiki/Alex_de_Minaur"
     }
   ],
   "events": [
@@ -44,12 +48,6 @@
       "date": "2015-07",
       "kind": "debut",
       "text": "De Minaur made his professional debut at the Spain F22 tournament.",
-      "source_url": "https://en.wikipedia.org/wiki/Alex_de_Minaur"
-    },
-    {
-      "date": "2017-01",
-      "kind": "debut",
-      "text": "He made his Grand Slam debut at the 2017 Australian Open.",
       "source_url": "https://en.wikipedia.org/wiki/Alex_de_Minaur"
     },
     {
@@ -76,10 +74,8 @@
     "https://commons.wikimedia.org/wiki/File:De_Minaur_RG19_(23)_(48199315646).jpg"
   ],
   "review": {
-    "status": "draft",
-    "flags": [
-      "fewer_than_3_facts"
-    ],
+    "status": "checked",
+    "flags": [],
     "evidence": [
       {
         "type": "fact",
@@ -117,7 +113,9 @@
       {
         "type": "event",
         "text": "He made his Grand Slam debut at the 2017 Australian Open.",
-        "quote": "De Minaur made his Grand Slam debut at the 2017 Australian Open after receiving a wildcard."
+        "quote": "De Minaur made his Grand Slam debut at the 2017 Australian Open after receiving a wildcard.",
+        "rejected": true,
+        "reason": "check: same quote as a kept fact"
       },
       {
         "type": "event",
@@ -134,8 +132,14 @@
         "type": "event",
         "text": "De Minaur reached a career-high ranking of world No. 7.",
         "quote": "On the way to the title, he did not lose a set and also reached a career high of world No. 7 in the rankings on 17 June 2024."
+      },
+      {
+        "type": "fact",
+        "text": "De Minaur made his Grand Slam debut at the 2017 Australian Open after receiving a wildcard.",
+        "quote": "De Minaur made his Grand Slam debut at the 2017 Australian Open after receiving a wildcard."
       }
-    ]
+    ],
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
   },
   "career_stats": [
     {

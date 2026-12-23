@@ -88,19 +88,11 @@
   ],
   "facts": [
     {
-      "text": "Harry Brook was born on 22 February 1999.",
-      "source_url": "https://en.wikipedia.org/wiki/Harry_Brook"
-    },
-    {
       "text": "He is the first player from England to score a double century in ODIs.",
       "source_url": "https://en.wikipedia.org/wiki/Harry_Brook"
     },
     {
       "text": "Brook was part of the England cricket team that won the 2022 T20 World Cup.",
-      "source_url": "https://en.wikipedia.org/wiki/Harry_Brook"
-    },
-    {
-      "text": "He became the first captain in T20 World Cup history to score a century.",
       "source_url": "https://en.wikipedia.org/wiki/Harry_Brook"
     },
     {
@@ -113,12 +105,6 @@
     }
   ],
   "events": [
-    {
-      "date": "2016-06-26",
-      "kind": "debut",
-      "text": "Brook made his first-class debut for Yorkshire against Pakistan A.",
-      "source_url": "https://en.wikipedia.org/wiki/Harry_Brook"
-    },
     {
       "date": "2022-01",
       "kind": "debut",
@@ -147,20 +133,23 @@
     "https://commons.wikimedia.org/wiki/File:Harry_Brook_(51225504151)_(cropped).jpg"
   ],
   "review": {
-    "status": "draft",
+    "status": "checked",
     "flags": [
       "teams: Sunrisers Leeds 2021–present is only in the infobox",
       "teams: Hobart Hurricanes is 2021–2022 in the infobox, 2021–present on Wikidata",
       "teams: Lahore Qalandars 2022–2022 is only in the infobox",
       "teams: Sunrisers Hyderabad 2023–2023 is only in the infobox",
       "teams: England cricket team 2022–present is only in the infobox",
-      "countries: England in the infobox, United Kingdom on Wikidata"
+      "countries: England in the infobox, United Kingdom on Wikidata",
+      "record_claim"
     ],
     "evidence": [
       {
         "type": "fact",
         "text": "Harry Brook was born on 22 February 1999.",
-        "quote": "Harry Cherrington Brook (born 22 February 1999)"
+        "quote": "Harry Cherrington Brook (born 22 February 1999)",
+        "rejected": true,
+        "reason": "check: only repeats the birth date"
       },
       {
         "type": "fact",
@@ -175,12 +164,16 @@
       {
         "type": "fact",
         "text": "He became the first captain in T20 World Cup history to score a century.",
-        "quote": "He became the first captain in the tournament's history to score a century"
+        "quote": "He became the first captain in the tournament's history to score a century",
+        "rejected": true,
+        "reason": "check: number(s) 20 not in the quote"
       },
       {
         "type": "event",
         "text": "Brook made his first-class debut for Yorkshire against Pakistan A.",
-        "quote": "Brook made his first-class debut for Yorkshire against Pakistan A on 26 June 2016"
+        "quote": "Brook made his first-class debut for Yorkshire against Pakistan A on 26 June 2016",
+        "rejected": true,
+        "reason": "check: same quote as a kept fact"
       },
       {
         "type": "event",
@@ -213,7 +206,8 @@
         "text": "Brook hit the fastest double century in Men's ODI history, off 114 balls.",
         "quote": "This is also the fastest double century in Men's ODI history, off 114 balls."
       }
-    ]
+    ],
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
   },
   "career_stats": [
     {

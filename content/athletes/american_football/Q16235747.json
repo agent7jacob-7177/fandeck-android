@@ -133,9 +133,10 @@
     "https://commons.wikimedia.org/wiki/File:Dak_Prescott_WAS_@_DAL_2021_(cropped).jpg"
   ],
   "review": {
-    "status": "draft",
+    "status": "checked",
     "flags": [
-      "teams: Mississippi State Bulldogs football 2011–2015 is only on Wikidata"
+      "teams: Mississippi State Bulldogs football 2011–2015 is only on Wikidata",
+      "record_claim"
     ],
     "evidence": [
       {
@@ -187,7 +188,8 @@
         "text": "Prescott won the NFL Walter Payton Man of the Year award.",
         "quote": "He won the 2022 NFL Walter Payton Man of the Year."
       }
-    ]
+    ],
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
   },
   "career_stats": [
     {

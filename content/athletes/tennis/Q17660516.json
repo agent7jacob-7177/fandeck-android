@@ -31,14 +31,6 @@
   "awards": [],
   "facts": [
     {
-      "text": "Taylor Fritz was born on October 28, 1997.",
-      "source_url": "https://en.wikipedia.org/wiki/Taylor_Fritz"
-    },
-    {
-      "text": "He won his first ATP Tour singles title at the 2019 Eastbourne International.",
-      "source_url": "https://en.wikipedia.org/wiki/Taylor_Fritz"
-    },
-    {
       "text": "Fritz won the ATP Masters 1000 title at the 2022 Indian Wells Open.",
       "source_url": "https://en.wikipedia.org/wiki/Taylor_Fritz"
     },
@@ -55,20 +47,7 @@
       "source_url": "https://en.wikipedia.org/wiki/Taylor_Fritz"
     }
   ],
-  "events": [
-    {
-      "date": "2015-09",
-      "kind": "other",
-      "text": "Fritz turned professional after winning the Junior US Open.",
-      "source_url": "https://en.wikipedia.org/wiki/Taylor_Fritz"
-    },
-    {
-      "date": "2024-11-18",
-      "kind": "record",
-      "text": "Fritz achieved a new career-high singles ranking of world No. 4.",
-      "source_url": "https://en.wikipedia.org/wiki/Taylor_Fritz"
-    }
-  ],
+  "events": [],
   "links": {
     "wikipedia": "https://en.wikipedia.org/wiki/Taylor_Fritz",
     "x": "taylor_fritz97",
@@ -80,13 +59,15 @@
     "https://commons.wikimedia.org/wiki/File:Fritz_MCM23_(62)_(52882575177).jpg"
   ],
   "review": {
-    "status": "draft",
+    "status": "checked",
     "flags": [],
     "evidence": [
       {
         "type": "fact",
         "text": "Taylor Fritz was born on October 28, 1997.",
-        "quote": "Taylor Harry Fritz (born October 28, 1997)"
+        "quote": "Taylor Harry Fritz (born October 28, 1997)",
+        "rejected": true,
+        "reason": "check: only repeats the birth date"
       },
       {
         "type": "fact",
@@ -97,7 +78,9 @@
       {
         "type": "fact",
         "text": "He won his first ATP Tour singles title at the 2019 Eastbourne International.",
-        "quote": "In June, Fritz won his first ATP Tour title at the Eastbourne International"
+        "quote": "In June, Fritz won his first ATP Tour title at the Eastbourne International",
+        "rejected": true,
+        "reason": "check: number(s) 2019 not in the quote"
       },
       {
         "type": "fact",
@@ -118,7 +101,9 @@
       {
         "type": "event",
         "text": "Fritz turned professional after winning the Junior US Open.",
-        "quote": "In September 2015, Fritz turned pro after winning the Junior US Open."
+        "quote": "In September 2015, Fritz turned pro after winning the Junior US Open.",
+        "rejected": true,
+        "reason": "check: same quote as a kept fact"
       },
       {
         "type": "event",
@@ -135,7 +120,9 @@
       {
         "type": "event",
         "text": "Fritz achieved a new career-high singles ranking of world No. 4.",
-        "quote": "Despite the defeat, Fritz ended the season with a new career-high singles ranking of world No. 4 on November 18, 2024."
+        "quote": "Despite the defeat, Fritz ended the season with a new career-high singles ranking of world No. 4 on November 18, 2024.",
+        "rejected": true,
+        "reason": "check: same quote as a kept fact"
       },
       {
         "type": "fact",
@@ -147,7 +134,8 @@
         "text": "He achieved a career-high singles ranking of world No. 4 in November 2024.",
         "quote": "Despite the defeat, Fritz ended the season with a new career-high singles ranking of world No. 4 on November 18, 2024."
       }
-    ]
+    ],
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
   },
   "career_stats": [
     {

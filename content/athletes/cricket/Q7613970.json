@@ -252,18 +252,6 @@
       "kind": "debut",
       "text": "Steve Smith made his Test debut at Lord's against Pakistan.",
       "source_url": "https://en.wikipedia.org/wiki/Steve_Smith_(cricketer)"
-    },
-    {
-      "date": "2015",
-      "kind": "milestone",
-      "text": "Smith became the youngest player to win the ICC Cricketer of the Year award.",
-      "source_url": "https://en.wikipedia.org/wiki/Steve_Smith_(cricketer)"
-    },
-    {
-      "date": "2025-03-05",
-      "kind": "retirement",
-      "text": "Steve Smith retired from ODI cricket.",
-      "source_url": "https://en.wikipedia.org/wiki/Steve_Smith_(cricketer)"
     }
   ],
   "links": {
@@ -279,7 +267,7 @@
     "https://en.wikipedia.org/wiki/Steve_Smith_%28cricketer%29"
   ],
   "review": {
-    "status": "draft",
+    "status": "checked",
     "flags": [
       "teams: Worcestershire County Cricket Club is 2010–2010 in the infobox, 2011–2011 on Wikidata",
       "teams: Rajasthan Royals has 2 spell(s) in the infobox (2014–2015, 2019–2020) and 1 on Wikidata (2014–2015)",
@@ -298,7 +286,8 @@
       "teams: Royal Challengers Bengaluru 2010–2010 is only on Wikidata",
       "teams: Kochi Tuskers Kerala 2011–2011 is only on Wikidata",
       "teams: Antigua Hawksbills 2013–2013 is only on Wikidata",
-      "birth_place: Kogarah in the infobox, Sydney on Wikidata"
+      "birth_place: Kogarah in the infobox, Sydney on Wikidata",
+      "record_claim"
     ],
     "evidence": [
       {
@@ -340,7 +329,9 @@
       {
         "type": "event",
         "text": "Smith became the youngest player to win the ICC Cricketer of the Year award.",
-        "quote": "Awards he has won include the Sir Garfield Sobers Trophy (ICC Cricketer of the Year) in 2015 becoming the youngest player to ever win the award"
+        "quote": "Awards he has won include the Sir Garfield Sobers Trophy (ICC Cricketer of the Year) in 2015 becoming the youngest player to ever win the award",
+        "rejected": true,
+        "reason": "check: same quote as a kept fact"
       },
       {
         "type": "event",
@@ -351,9 +342,12 @@
       {
         "type": "event",
         "text": "Steve Smith retired from ODI cricket.",
-        "quote": "He retired from ODI cricket on 5 March 2025, leading Australia in his last ODI as captain."
+        "quote": "He retired from ODI cricket on 5 March 2025, leading Australia in his last ODI as captain.",
+        "rejected": true,
+        "reason": "check: same quote as a kept fact"
       }
-    ]
+    ],
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
   },
   "career_stats": [
     {

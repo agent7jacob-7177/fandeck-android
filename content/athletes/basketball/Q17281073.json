@@ -222,11 +222,12 @@
     "https://commons.wikimedia.org/wiki/File:Nikola_Jokic_free_throw_(cropped).jpg"
   ],
   "review": {
-    "status": "draft",
+    "status": "checked",
     "flags": [
       "teams: Serbia men's national basketball team ?–? is only on Wikidata and left out",
       "awards: NBA Most Valuable Player Award (3) is only on Wikidata and left out",
-      "awards: Bill Russell NBA Finals Most Valuable Player Award (1) is only on Wikidata and left out"
+      "awards: Bill Russell NBA Finals Most Valuable Player Award (1) is only on Wikidata and left out",
+      "record_claim"
     ],
     "evidence": [
       {
@@ -284,7 +285,8 @@
         "quote": "In the 2022–23 NBA season, he finished second in MVP voting and was named NBA Finals MVP after leading the Nuggets to their first-ever NBA championship.",
         "rejected": true
       }
-    ]
+    ],
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
   },
   "career_stats": [
     {

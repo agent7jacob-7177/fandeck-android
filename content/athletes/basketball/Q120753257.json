@@ -72,10 +72,6 @@
   ],
   "facts": [
     {
-      "text": "Dylan Harper was born on March 2, 2006, in Englewood, New Jersey.",
-      "source_url": "https://en.wikipedia.org/wiki/Dylan_Harper"
-    },
-    {
       "text": "Harper was the second overall pick in the 2025 NBA draft, selected by the San Antonio Spurs.",
       "source_url": "https://en.wikipedia.org/wiki/Dylan_Harper"
     },
@@ -94,12 +90,6 @@
       "kind": "other",
       "text": "Harper played for the United States under-19 basketball team at the FIBA Under-19 Basketball World Cup, where Team USA finished fourth.",
       "source_url": "https://en.wikipedia.org/wiki/Dylan_Harper"
-    },
-    {
-      "date": "2025-07-03",
-      "kind": "other",
-      "text": "The San Antonio Spurs announced they had signed Harper.",
-      "source_url": "https://en.wikipedia.org/wiki/Dylan_Harper"
     }
   ],
   "links": {
@@ -112,7 +102,7 @@
     "https://commons.wikimedia.org/wiki/File:Dylan_Harper_in_2026.jpg"
   ],
   "review": {
-    "status": "draft",
+    "status": "checked",
     "flags": [
       "teams: San Antonio Spurs 2025–present is only in the infobox",
       "teams: Rutgers Scarlet Knights men's basketball 2024–present is only on Wikidata and left out",
@@ -122,7 +112,9 @@
       {
         "type": "fact",
         "text": "Dylan Harper was born on March 2, 2006, in Englewood, New Jersey.",
-        "quote": "Dylan Robert Harper was born on March 2, 2006 in Englewood, New Jersey"
+        "quote": "Dylan Robert Harper was born on March 2, 2006 in Englewood, New Jersey",
+        "rejected": true,
+        "reason": "check: only repeats the birth date"
       },
       {
         "type": "fact",
@@ -153,7 +145,9 @@
       {
         "type": "event",
         "text": "The San Antonio Spurs announced they had signed Harper.",
-        "quote": "On July 3, 2025, the Spurs announced that they signed Harper."
+        "quote": "On July 3, 2025, the Spurs announced that they signed Harper.",
+        "rejected": true,
+        "reason": "check: transfer that repeats a team spell"
       },
       {
         "type": "event",
@@ -167,7 +161,8 @@
         "quote": "On May 18, in Game 1 of the Western Conference Finals against the Oklahoma City Thunder, Harper recorded 24 points, 11 rebounds, six assists and a franchise playoff-record seven steals in a 122–115 double-overtime victory.",
         "rejected": true
       }
-    ]
+    ],
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
   },
   "career_stats": [
     {

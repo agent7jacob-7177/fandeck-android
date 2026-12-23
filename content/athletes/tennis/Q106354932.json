@@ -35,10 +35,6 @@
   ],
   "facts": [
     {
-      "text": "Linda Nosková was born on 17 November 2004.",
-      "source_url": "https://en.wikipedia.org/wiki/Linda_Noskov%C3%A1"
-    },
-    {
       "text": "She won the girls' singles title at the 2021 French Open.",
       "source_url": "https://en.wikipedia.org/wiki/Linda_Noskov%C3%A1"
     },
@@ -59,12 +55,6 @@
       "source_url": "https://en.wikipedia.org/wiki/Linda_Noskov%C3%A1"
     },
     {
-      "date": "2021-06",
-      "kind": "milestone",
-      "text": "She won the girls' singles title at the French Open.",
-      "source_url": "https://en.wikipedia.org/wiki/Linda_Noskov%C3%A1"
-    },
-    {
       "date": "2024-01-29",
       "kind": "milestone",
       "text": "She reached the top 30 in the singles rankings.",
@@ -82,13 +72,15 @@
     "https://commons.wikimedia.org/wiki/File:Linda_Noskov%C3%A1_(2023_US_Open)_01_(cropped2).jpg"
   ],
   "review": {
-    "status": "draft",
+    "status": "checked",
     "flags": [],
     "evidence": [
       {
         "type": "fact",
         "text": "Linda Nosková was born on 17 November 2004.",
-        "quote": "born 17 November 2004"
+        "quote": "born 17 November 2004",
+        "rejected": true,
+        "reason": "check: only repeats the birth date"
       },
       {
         "type": "fact",
@@ -114,7 +106,9 @@
       {
         "type": "event",
         "text": "She won the girls' singles title at the French Open.",
-        "quote": "Nosková won the 2021 French Open girls' singles title."
+        "quote": "Nosková won the 2021 French Open girls' singles title.",
+        "rejected": true,
+        "reason": "check: same quote as a kept fact"
       },
       {
         "type": "event",
@@ -138,7 +132,8 @@
         "text": "Her mother, Ivana Nosková, passed away in July 2024.",
         "quote": "In July 2024, just a day before she was about to play at the Wimbledon Championships, Nosková's mother, Ivana Nosková, passed away due to cancer."
       }
-    ]
+    ],
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
   },
   "career_stats": [
     {

@@ -74,14 +74,6 @@
   "awards": [],
   "facts": [
     {
-      "text": "Harleen Deol was born on 21 June 1998.",
-      "source_url": "https://en.wikipedia.org/wiki/Harleen_Deol"
-    },
-    {
-      "text": "She plays for the Indian women's national team as a right-handed batter who occasionally bowls right-arm leg spin.",
-      "source_url": "https://en.wikipedia.org/wiki/Harleen_Deol"
-    },
-    {
       "text": "Deol represents Himachal Pradesh in domestic cricket.",
       "source_url": "https://en.wikipedia.org/wiki/Harleen_Deol"
     },
@@ -108,12 +100,6 @@
       "source_url": "https://en.wikipedia.org/wiki/Harleen_Deol"
     },
     {
-      "date": "2023",
-      "kind": "other",
-      "text": "Harleen Deol was acquired by Gujarat Giants for the inaugural season of the Indian Women's Premier League.",
-      "source_url": "https://en.wikipedia.org/wiki/Harleen_Deol"
-    },
-    {
       "date": "2024-12-24",
       "kind": "record",
       "text": "Harleen scored her maiden WODI and International century against West Indies.",
@@ -130,7 +116,7 @@
     "https://en.wikipedia.org/wiki/Harleen_Deol"
   ],
   "review": {
-    "status": "draft",
+    "status": "checked",
     "flags": [
       "no_photo",
       "teams: Himachal Pradesh women's cricket team 2013–present is only in the infobox",
@@ -144,12 +130,16 @@
       {
         "type": "fact",
         "text": "Harleen Deol was born on 21 June 1998.",
-        "quote": "Harleen Kaur Deol (born 21 June 1998)"
+        "quote": "Harleen Kaur Deol (born 21 June 1998)",
+        "rejected": true,
+        "reason": "check: only repeats the birth date"
       },
       {
         "type": "fact",
         "text": "She plays for the Indian women's national team as a right-handed batter who occasionally bowls right-arm leg spin.",
-        "quote": "She plays for the Indian women's national team as a right-handed batter who occasionally bowls right-arm leg spin."
+        "quote": "She plays for the Indian women's national team as a right-handed batter who occasionally bowls right-arm leg spin.",
+        "rejected": true,
+        "reason": "check: present-tense club or role claim"
       },
       {
         "type": "fact",
@@ -174,7 +164,9 @@
       {
         "type": "event",
         "text": "Harleen Deol was acquired by Gujarat Giants for the inaugural season of the Indian Women's Premier League.",
-        "quote": "In the inaugural season of the Indian Women's Premier League in 2023, Harleen Deol was acquired by Gujarat Giants (GG) for INR 40 Lakhs."
+        "quote": "In the inaugural season of the Indian Women's Premier League in 2023, Harleen Deol was acquired by Gujarat Giants (GG) for INR 40 Lakhs.",
+        "rejected": true,
+        "reason": "check: same quote as a kept fact"
       },
       {
         "type": "event",
@@ -186,7 +178,8 @@
         "text": "In the inaugural 2023 Women's Premier League season, she was acquired by Gujarat Giants for INR 40 Lakhs.",
         "quote": "In the inaugural season of the Indian Women's Premier League in 2023, Harleen Deol was acquired by Gujarat Giants (GG) for INR 40 Lakhs."
       }
-    ]
+    ],
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
   },
   "career_stats": [
     {

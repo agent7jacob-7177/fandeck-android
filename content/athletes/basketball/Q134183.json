@@ -340,7 +340,7 @@
     "https://commons.wikimedia.org/wiki/File:Magic_Johnson_at_SXSW_2022_(51958828669)_(cropped).jpg"
   ],
   "review": {
-    "status": "draft",
+    "status": "checked",
     "flags": [
       "teams: Borås Basket 1999–2000 is only in the infobox",
       "teams: Michigan State Spartans men's basketball 1977–1979 is only on Wikidata",
@@ -348,7 +348,8 @@
       "awards: All-NBA Team (9) is only on Wikidata and left out",
       "awards: NBA Most Valuable Player Award (3) is only on Wikidata and left out",
       "awards: NBA All-Star Game Kobe Bryant Most Valuable Player Award (2) is only on Wikidata and left out",
-      "infobox: team 'Magic Great Danes': no Wikidata item for 'Magic Great Danes'"
+      "infobox: team 'Magic Great Danes': no Wikidata item for 'Magic Great Danes'",
+      "record_claim"
     ],
     "evidence": [
       {
@@ -401,7 +402,8 @@
         "quote": "He officially returned to the team on January 29, 1996",
         "rejected": true
       }
-    ]
+    ],
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
   },
   "career_stats": [
     {

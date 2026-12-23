@@ -194,13 +194,14 @@
     "https://commons.wikimedia.org/wiki/File:Jose_Altuve_Astros_in_May_2014.jpg"
   ],
   "review": {
-    "status": "draft",
+    "status": "checked",
     "flags": [
       "awards: Major League Baseball Most Valuable Player Award (1) is only on Wikidata and left out",
       "awards: Rawlings Gold Glove Award (1) is only on Wikidata and left out",
       "awards: Hank Aaron Award (1) is only on Wikidata and left out",
       "birth_place: Maracay in the infobox, Puerto Cabello on Wikidata",
-      "name: 'José Altuve' on Wikidata, 'Jose Altuve' in the approved list"
+      "name: 'José Altuve' on Wikidata, 'Jose Altuve' in the approved list",
+      "record_claim"
     ],
     "evidence": [
       {
@@ -259,7 +260,8 @@
         "quote": "On October 19, 2018, Altuve officially underwent surgery to repair a patella avulsion fracture in his right knee.",
         "rejected": true
       }
-    ]
+    ],
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
   },
   "career_stats": [
     {

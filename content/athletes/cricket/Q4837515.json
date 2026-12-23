@@ -171,35 +171,19 @@
   ],
   "facts": [
     {
-      "text": "Mohammad Babar Azam was born on 15 October 1994.",
-      "source_url": "https://en.wikipedia.org/wiki/Babar_Azam"
-    },
-    {
-      "text": "He is a right-handed top-order batter who captains Peshawar Zalmi in the Pakistan Super League.",
-      "source_url": "https://en.wikipedia.org/wiki/Babar_Azam"
-    },
-    {
       "text": "He was a member of the Pakistan team that won the 2017 ICC Champions Trophy.",
       "source_url": "https://en.wikipedia.org/wiki/Babar_Azam"
     },
     {
-      "text": "He made his ODI debut on 31 May 2015 against Zimbabwe.",
+      "text": "Babar Azam made his Test debut against the West Indies in Dubai on 13 October 2016 and scored 69 runs in his first innings.",
+      "source_url": "https://en.wikipedia.org/wiki/Babar_Azam"
+    },
+    {
+      "text": "He scored his first Test century against New Zealand in November 2018.",
       "source_url": "https://en.wikipedia.org/wiki/Babar_Azam"
     }
   ],
   "events": [
-    {
-      "date": "2016-10-13",
-      "kind": "debut",
-      "text": "He made his Test debut for Pakistan against the West Indies in Dubai, scoring 69 runs.",
-      "source_url": "https://en.wikipedia.org/wiki/Babar_Azam"
-    },
-    {
-      "date": "2017",
-      "kind": "milestone",
-      "text": "He was a member of the Pakistan squad that won the 2017 ICC Champions Trophy.",
-      "source_url": "https://en.wikipedia.org/wiki/Babar_Azam"
-    },
     {
       "date": "2019-06-26",
       "kind": "record",
@@ -225,7 +209,7 @@
     "https://commons.wikimedia.org/wiki/File:Babar_azam_2023.jpg"
   ],
   "review": {
-    "status": "draft",
+    "status": "checked",
     "flags": [
       "teams: State Bank of Pakistan cricket team 2014–2015 is only in the infobox",
       "teams: Sui Southern Gas Corporation cricket team 2015–2018 is only in the infobox",
@@ -235,18 +219,23 @@
       "teams: Sydney Sixers 2025–2026 is only in the infobox",
       "teams: Oil & Gas Development Company Limited cricket team 2026–2027 is only in the infobox",
       "teams: Pakistan cricket team is 2015–present in the infobox, 2016–present on Wikidata",
-      "name: 'Mohammad Babar Azam' on Wikidata, 'Babar Azam' in the approved list"
+      "name: 'Mohammad Babar Azam' on Wikidata, 'Babar Azam' in the approved list",
+      "record_claim"
     ],
     "evidence": [
       {
         "type": "fact",
         "text": "Mohammad Babar Azam was born on 15 October 1994.",
-        "quote": "born 15 October 1994"
+        "quote": "born 15 October 1994",
+        "rejected": true,
+        "reason": "check: only repeats the birth date"
       },
       {
         "type": "fact",
         "text": "He is a right-handed top-order batter who captains Peshawar Zalmi in the Pakistan Super League.",
-        "quote": "A right-handed top-order batter, he captains Peshawar Zalmi in the Pakistan Super League."
+        "quote": "A right-handed top-order batter, he captains Peshawar Zalmi in the Pakistan Super League.",
+        "rejected": true,
+        "reason": "check: present-tense club or role claim"
       },
       {
         "type": "fact",
@@ -256,7 +245,9 @@
       {
         "type": "fact",
         "text": "He made his ODI debut on 31 May 2015 against Zimbabwe.",
-        "quote": "He made his ODI debut in the third ODI on 31 May and scored an impressive fifty scoring 54 runs off 60 balls."
+        "quote": "He made his ODI debut in the third ODI on 31 May and scored an impressive fifty scoring 54 runs off 60 balls.",
+        "rejected": true,
+        "reason": "check: number(s) 2015 not in the quote"
       },
       {
         "type": "event",
@@ -267,12 +258,16 @@
       {
         "type": "event",
         "text": "He made his Test debut for Pakistan against the West Indies in Dubai, scoring 69 runs.",
-        "quote": "He made his Test debut for Pakistan against the West Indies in Dubai on 13 October 2016 and scored 69 runs in his first innings."
+        "quote": "He made his Test debut for Pakistan against the West Indies in Dubai on 13 October 2016 and scored 69 runs in his first innings.",
+        "rejected": true,
+        "reason": "check: same quote as a kept fact"
       },
       {
         "type": "event",
         "text": "He was a member of the Pakistan squad that won the 2017 ICC Champions Trophy.",
-        "quote": "Azam was a member of the Pakistan team that won the 2017 ICC Champions Trophy."
+        "quote": "Azam was a member of the Pakistan team that won the 2017 ICC Champions Trophy.",
+        "rejected": true,
+        "reason": "check: same quote as a kept fact"
       },
       {
         "type": "event",
@@ -283,8 +278,19 @@
         "type": "event",
         "text": "He became the highest run-scorer in T20 Internationals with 4,234 runs, surpassing Rohit Sharma.",
         "quote": "On 31 October 2025, he hit 4,234 runs and became the highest run-scorer in T20 Internationals, surpassing Rohit Sharma's 4,231 during the home series against South Africa."
+      },
+      {
+        "type": "fact",
+        "text": "Babar Azam made his Test debut against the West Indies in Dubai on 13 October 2016 and scored 69 runs in his first innings.",
+        "quote": "He made his Test debut for Pakistan against the West Indies in Dubai on 13 October 2016 and scored 69 runs in his first innings."
+      },
+      {
+        "type": "fact",
+        "text": "He scored his first Test century against New Zealand in November 2018.",
+        "quote": "In November 2018, in the second Test against New Zealand, Azam scored his first century in Test cricket."
       }
-    ]
+    ],
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
   },
   "career_stats": [
     {

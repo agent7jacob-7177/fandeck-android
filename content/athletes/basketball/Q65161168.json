@@ -106,10 +106,6 @@
   ],
   "facts": [
     {
-      "text": "Sophie Cunningham was born on August 16, 1996, in Columbia, Missouri.",
-      "source_url": "https://en.wikipedia.org/wiki/Sophie_Cunningham"
-    },
-    {
       "text": "Cunningham is the all-time leading scorer in Missouri women's basketball history.",
       "source_url": "https://en.wikipedia.org/wiki/Sophie_Cunningham"
     },
@@ -132,12 +128,6 @@
       "kind": "other",
       "text": "Cunningham was traded to the Indiana Fever in a four-team trade involving the Dallas Wings and Connecticut Sun.",
       "source_url": "https://en.wikipedia.org/wiki/Sophie_Cunningham"
-    },
-    {
-      "date": "2026-04-12",
-      "kind": "other",
-      "text": "Sophie Cunningham re-signed with the Indiana Fever.",
-      "source_url": "https://en.wikipedia.org/wiki/Sophie_Cunningham"
     }
   ],
   "links": {
@@ -152,15 +142,18 @@
     "https://commons.wikimedia.org/wiki/File:Sophie_Cunningham_Fever_(cropped).jpg"
   ],
   "review": {
-    "status": "draft",
+    "status": "checked",
     "flags": [
-      "teams: Missouri Tigers women's basketball 2015–2019 is only on Wikidata"
+      "teams: Missouri Tigers women's basketball 2015–2019 is only on Wikidata",
+      "record_claim"
     ],
     "evidence": [
       {
         "type": "fact",
         "text": "Sophie Cunningham was born on August 16, 1996, in Columbia, Missouri.",
-        "quote": "Sophie Elizabeth Cunningham was born in Columbia, Missouri, on August 16, 1996"
+        "quote": "Sophie Elizabeth Cunningham was born in Columbia, Missouri, on August 16, 1996",
+        "rejected": true,
+        "reason": "check: only repeats the birth date"
       },
       {
         "type": "fact",
@@ -208,9 +201,12 @@
       {
         "type": "event",
         "text": "Sophie Cunningham re-signed with the Indiana Fever.",
-        "quote": "On April 12, 2026, it was announced that Cunningham had re-signed with the Fever."
+        "quote": "On April 12, 2026, it was announced that Cunningham had re-signed with the Fever.",
+        "rejected": true,
+        "reason": "check: same quote as a kept fact"
       }
-    ]
+    ],
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
   },
   "career_stats": [
     {

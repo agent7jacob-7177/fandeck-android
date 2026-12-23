@@ -408,10 +408,6 @@
   ],
   "facts": [
     {
-      "text": "Caitlin Clark was born on January 22, 2002, in Des Moines, Iowa.",
-      "source_url": "https://en.wikipedia.org/wiki/Caitlin_Clark"
-    },
-    {
       "text": "Clark became the NCAA Division I all-time leading scorer while playing for the Iowa Hawkeyes.",
       "source_url": "https://en.wikipedia.org/wiki/Caitlin_Clark"
     },
@@ -457,17 +453,20 @@
     "https://commons.wikimedia.org/wiki/File:Caitlin_Clark_12_United_States_20260913_(6)_(cropped).JPG"
   ],
   "review": {
-    "status": "draft",
+    "status": "checked",
     "flags": [
       "teams: Iowa Hawkeyes women's basketball 2020–2024 is only on Wikidata",
       "awards: Wade Trophy is 2023, 2024 in the infobox, 2024 on Wikidata",
-      "awards: WNBA Rookie of the Year Award (1) is only on Wikidata and left out"
+      "awards: WNBA Rookie of the Year Award (1) is only on Wikidata and left out",
+      "record_claim"
     ],
     "evidence": [
       {
         "type": "fact",
         "text": "Caitlin Clark was born on January 22, 2002, in Des Moines, Iowa.",
-        "quote": "Caitlin Elizabeth Clark was born on January 22, 2002, in Des Moines, Iowa."
+        "quote": "Caitlin Elizabeth Clark was born on January 22, 2002, in Des Moines, Iowa.",
+        "rejected": true,
+        "reason": "check: only repeats the birth date"
       },
       {
         "type": "fact",
@@ -517,7 +516,8 @@
         "text": "Clark set the Indiana Fever franchise single-game scoring record with 45 points.",
         "quote": "In 2026, Clark set the Fever franchise single-game scoring record with 45 points."
       }
-    ]
+    ],
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
   },
   "career_stats": [
     {

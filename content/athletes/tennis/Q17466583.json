@@ -82,12 +82,6 @@
   ],
   "events": [
     {
-      "date": "2014",
-      "kind": "debut",
-      "text": "Naomi Osaka made her WTA Tour debut at the Stanford Classic, defeating Samantha Stosur.",
-      "source_url": "https://en.wikipedia.org/wiki/Naomi_Osaka"
-    },
-    {
       "date": "2016",
       "kind": "milestone",
       "text": "Osaka reached her first WTA Tour final at the Pan Pacific Open and entered the top 50 of the WTA rankings.",
@@ -113,8 +107,10 @@
     "https://commons.wikimedia.org/wiki/File:Naomi_Osaka_2017_Wimbledon.jpg"
   ],
   "review": {
-    "status": "draft",
-    "flags": [],
+    "status": "checked",
+    "flags": [
+      "record_claim"
+    ],
     "evidence": [
       {
         "type": "fact",
@@ -144,7 +140,9 @@
       {
         "type": "event",
         "text": "Naomi Osaka made her WTA Tour debut at the Stanford Classic, defeating Samantha Stosur.",
-        "quote": "She came to prominence at age 16 when she defeated former US Open champion Samantha Stosur in her WTA Tour debut at the 2014 Stanford Classic."
+        "quote": "She came to prominence at age 16 when she defeated former US Open champion Samantha Stosur in her WTA Tour debut at the 2014 Stanford Classic.",
+        "rejected": true,
+        "reason": "check: same quote as a kept fact"
       },
       {
         "type": "event",
@@ -168,7 +166,8 @@
         "quote": "The following day, she announced her withdrawal from the tournament, citing mental health issues.",
         "rejected": true
       }
-    ]
+    ],
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
   },
   "career_stats": [
     {

@@ -124,10 +124,6 @@
   ],
   "facts": [
     {
-      "text": "Jofra Archer was born on 1 April 1995 in Bridgetown, Barbados.",
-      "source_url": "https://en.wikipedia.org/wiki/Jofra_Archer"
-    },
-    {
       "text": "Archer was a member of the England squad that won the 2019 Cricket World Cup.",
       "source_url": "https://en.wikipedia.org/wiki/Jofra_Archer"
     },
@@ -178,7 +174,7 @@
     "https://commons.wikimedia.org/wiki/File:Australia_captain_wicketkeeper_Tim_Paine_and_spin_bowler_Nathan_Lyon_of_Australia_discuss_tactics_as_Jofra_Archer_walks_to_the_wicket_on_Day_4_of_the_3rd_Test_of_the_2019_Ashes_at_Headingley_(48630967226)_(Archer_cropped).jpg"
   ],
   "review": {
-    "status": "draft",
+    "status": "checked",
     "flags": [
       "teams: Hobart Hurricanes is 2017–2019 in the infobox, 2017–present on Wikidata",
       "teams: Quetta Gladiators is 2018–2018 in the infobox, 2018–present on Wikidata",
@@ -193,7 +189,9 @@
       {
         "type": "fact",
         "text": "Jofra Archer was born on 1 April 1995 in Bridgetown, Barbados.",
-        "quote": "Jofra Chioke Archer was born on 1 April 1995 in Bridgetown, Barbados."
+        "quote": "Jofra Chioke Archer was born on 1 April 1995 in Bridgetown, Barbados.",
+        "rejected": true,
+        "reason": "check: only repeats the birth date"
       },
       {
         "type": "fact",
@@ -242,7 +240,8 @@
         "quote": "Archer was again named in the twelve-man squad for the second Ashes Test, and made his Test debut in the match.",
         "rejected": true
       }
-    ]
+    ],
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
   },
   "career_stats": [
     {

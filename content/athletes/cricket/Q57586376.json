@@ -104,12 +104,13 @@
     "https://commons.wikimedia.org/wiki/File:Yashasvi_Jaiswal_(cropped).jpg"
   ],
   "review": {
-    "status": "draft",
+    "status": "checked",
     "flags": [
       "positions: opening batter in the infobox, batter on Wikidata",
       "teams: Mumbai cricket team 2018–present is only in the infobox",
       "teams: Rajasthan Royals 2020–present is only in the infobox",
-      "teams: India cricket team 2023–present is only in the infobox"
+      "teams: India cricket team 2023–present is only in the infobox",
+      "record_claim"
     ],
     "evidence": [
       {
@@ -165,7 +166,8 @@
         "text": "He made his ODI debut against England, scoring 15 runs.",
         "quote": "On 6 February 2025, Jaiswal made his ODI debut against England. He made 15 runs off 22 balls."
       }
-    ]
+    ],
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
   },
   "career_stats": [
     {

@@ -102,12 +102,6 @@
   ],
   "events": [
     {
-      "date": "2016-03-01",
-      "kind": "debut",
-      "text": "Ishan Kishan was selected as captain for India's Under-19 Cricket World Cup squad.",
-      "source_url": "https://en.wikipedia.org/wiki/Ishan_Kishan"
-    },
-    {
       "date": "2016-11-06",
       "kind": "record",
       "text": "Kishan scored 273 runs against Delhi in the Ranji Trophy, setting a new record for a player for Jharkhand.",
@@ -131,12 +125,13 @@
     "https://commons.wikimedia.org/wiki/File:Ishan_Kishan.jpg"
   ],
   "review": {
-    "status": "draft",
+    "status": "checked",
     "flags": [
       "teams: Jharkhand cricket team is 2013–present in the infobox, 2014–present on Wikidata",
       "teams: Mumbai Indians is 2018–2024 in the infobox, 2018–present on Wikidata",
       "teams: Sunrisers Hyderabad 2025–present is only in the infobox",
-      "teams: Nottinghamshire County Cricket Club 2025–2025 is only in the infobox"
+      "teams: Nottinghamshire County Cricket Club 2025–2025 is only in the infobox",
+      "record_claim"
     ],
     "evidence": [
       {
@@ -168,7 +163,9 @@
       {
         "type": "event",
         "text": "Ishan Kishan was selected as captain for India's Under-19 Cricket World Cup squad.",
-        "quote": "He was the captain of India's squad for the 2016 Under-19 Cricket World Cup."
+        "quote": "He was the captain of India's squad for the 2016 Under-19 Cricket World Cup.",
+        "rejected": true,
+        "reason": "check: same quote as a kept fact"
       },
       {
         "type": "event",
@@ -192,7 +189,8 @@
         "text": "Kishan made his debut for Nottinghamshire against Yorkshire, scoring 87 off 98 balls.",
         "quote": "He made his debut against Yorkshire at Trent Bridge on 22 June 2025, scoring 87 off 98 balls"
       }
-    ]
+    ],
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
   },
   "career_stats": [
     {

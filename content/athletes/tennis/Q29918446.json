@@ -28,10 +28,6 @@
   ],
   "facts": [
     {
-      "text": "Matteo Berrettini was born on 12 April 1996.",
-      "source_url": "https://en.wikipedia.org/wiki/Matteo_Berrettini"
-    },
-    {
       "text": "He turned professional in 2015.",
       "source_url": "https://en.wikipedia.org/wiki/Matteo_Berrettini"
     },
@@ -45,12 +41,6 @@
     }
   ],
   "events": [
-    {
-      "date": "2015",
-      "kind": "debut",
-      "text": "Berrettini turned professional.",
-      "source_url": "https://en.wikipedia.org/wiki/Matteo_Berrettini"
-    },
     {
       "date": "2018-07",
       "kind": "milestone",
@@ -67,15 +57,18 @@
     "https://en.wikipedia.org/wiki/Matteo_Berrettini"
   ],
   "review": {
-    "status": "draft",
+    "status": "checked",
     "flags": [
-      "no_photo"
+      "no_photo",
+      "record_claim"
     ],
     "evidence": [
       {
         "type": "fact",
         "text": "Matteo Berrettini was born on 12 April 1996.",
-        "quote": "born 12 April 1996"
+        "quote": "born 12 April 1996",
+        "rejected": true,
+        "reason": "check: only repeats the birth date"
       },
       {
         "type": "fact",
@@ -101,7 +94,9 @@
       {
         "type": "event",
         "text": "Berrettini turned professional.",
-        "quote": "After turning professional in 2015"
+        "quote": "After turning professional in 2015",
+        "rejected": true,
+        "reason": "check: same quote as a kept fact"
       },
       {
         "type": "event",
@@ -126,7 +121,8 @@
         "quote": "improved to a career-high ranking of world No. 6",
         "rejected": true
       }
-    ]
+    ],
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
   },
   "career_stats": [
     {

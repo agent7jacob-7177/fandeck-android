@@ -90,10 +90,6 @@
   ],
   "facts": [
     {
-      "text": "Bobby Witt Jr. was born on June 14, 2000.",
-      "source_url": "https://en.wikipedia.org/wiki/Bobby_Witt_Jr."
-    },
-    {
       "text": "He was selected second overall in the 2019 MLB draft by the Kansas City Royals.",
       "source_url": "https://en.wikipedia.org/wiki/Bobby_Witt_Jr."
     },
@@ -122,17 +118,20 @@
     "https://commons.wikimedia.org/wiki/File:Bobbywittjrprofile.png"
   ],
   "review": {
-    "status": "draft",
+    "status": "checked",
     "flags": [
       "awards: Major League Baseball All-Star Game (3) is only on Wikidata and left out",
       "awards: Rawlings Gold Glove Award (2) is only on Wikidata and left out",
-      "awards: Silver Slugger Award is 2024, 2025, 2026 in the infobox, 2024, 2025 on Wikidata"
+      "awards: Silver Slugger Award is 2024, 2025, 2026 in the infobox, 2024, 2025 on Wikidata",
+      "record_claim"
     ],
     "evidence": [
       {
         "type": "fact",
         "text": "Bobby Witt Jr. was born on June 14, 2000.",
-        "quote": "Robert Andrew Witt Jr. (born June 14, 2000)"
+        "quote": "Robert Andrew Witt Jr. (born June 14, 2000)",
+        "rejected": true,
+        "reason": "check: only repeats the birth date"
       },
       {
         "type": "fact",
@@ -184,7 +183,8 @@
         "quote": "On July 22, he was placed on the injured list with back tightness; this marked the first time Witt had been placed on the injured list in his professional career.",
         "rejected": true
       }
-    ]
+    ],
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
   },
   "career_stats": [
     {

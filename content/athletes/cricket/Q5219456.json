@@ -185,10 +185,6 @@
   "awards": [],
   "facts": [
     {
-      "text": "Danielle Wyatt-Hodge was born on 22 April 1991.",
-      "source_url": "https://en.wikipedia.org/wiki/Danni_Wyatt-Hodge"
-    },
-    {
       "text": "She is an all-rounder who bats right-handed and bowls right-arm off break.",
       "source_url": "https://en.wikipedia.org/wiki/Danni_Wyatt-Hodge"
     },
@@ -202,18 +198,6 @@
     }
   ],
   "events": [
-    {
-      "date": "2010-03-01",
-      "kind": "debut",
-      "text": "Danielle Wyatt made her England debut against India in Mumbai.",
-      "source_url": "https://en.wikipedia.org/wiki/Danni_Wyatt-Hodge"
-    },
-    {
-      "date": "2017",
-      "kind": "milestone",
-      "text": "Danielle Wyatt won the Women's Cricket World Cup with England.",
-      "source_url": "https://en.wikipedia.org/wiki/Danni_Wyatt-Hodge"
-    },
     {
       "date": "2024-10-30",
       "kind": "other",
@@ -233,7 +217,7 @@
     "https://commons.wikimedia.org/wiki/File:Danielle_Wyatt.jpg"
   ],
   "review": {
-    "status": "draft",
+    "status": "checked",
     "flags": [
       "teams: Victoria women's cricket team 2011–2012 is only in the infobox",
       "teams: Victoria women's cricket team 2015–2016 is only in the infobox",
@@ -256,7 +240,9 @@
       {
         "type": "fact",
         "text": "Danielle Wyatt-Hodge was born on 22 April 1991.",
-        "quote": "Danielle Nicole Wyatt-Hodge (née Wyatt; born 22 April 1991)"
+        "quote": "Danielle Nicole Wyatt-Hodge (née Wyatt; born 22 April 1991)",
+        "rejected": true,
+        "reason": "check: only repeats the birth date"
       },
       {
         "type": "fact",
@@ -276,12 +262,16 @@
       {
         "type": "event",
         "text": "Danielle Wyatt made her England debut against India in Mumbai.",
-        "quote": "She made her England debut against India in Mumbai on 1 March 2010."
+        "quote": "She made her England debut against India in Mumbai on 1 March 2010.",
+        "rejected": true,
+        "reason": "check: same quote as a kept fact"
       },
       {
         "type": "event",
         "text": "Danielle Wyatt won the Women's Cricket World Cup with England.",
-        "quote": "Wyatt was a member of the winning women's team at the 2017 Women's Cricket World Cup held in England."
+        "quote": "Wyatt was a member of the winning women's team at the 2017 Women's Cricket World Cup held in England.",
+        "rejected": true,
+        "reason": "check: same quote as a kept fact"
       },
       {
         "type": "event",
@@ -300,7 +290,8 @@
         "text": "Danielle Wyatt was traded to Royal Challengers Bangalore from UP Warriorz for the 2025 WPL season.",
         "quote": "On 30 October 2024, she was traded to Royal Challengers Bangalore from UP Warriorz to play for 2025 season WPL."
       }
-    ]
+    ],
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
   },
   "career_stats": [
     {

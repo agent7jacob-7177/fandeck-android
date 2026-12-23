@@ -40,10 +40,6 @@
   ],
   "facts": [
     {
-      "text": "Karen Khachanov was born on 21 May 1996.",
-      "source_url": "https://en.wikipedia.org/wiki/Karen_Khachanov"
-    },
-    {
       "text": "He achieved a career-high singles ranking of world No. 8 in July 2019.",
       "source_url": "https://en.wikipedia.org/wiki/Karen_Khachanov"
     },
@@ -68,13 +64,15 @@
     "https://commons.wikimedia.org/wiki/File:Khachanov_WMQ15_(11)_(19944440142).jpg"
   ],
   "review": {
-    "status": "draft",
+    "status": "checked",
     "flags": [],
     "evidence": [
       {
         "type": "fact",
         "text": "Karen Khachanov was born on 21 May 1996.",
-        "quote": "Karen Abgarovich Khachanov (born 21 May 1996)"
+        "quote": "Karen Abgarovich Khachanov (born 21 May 1996)",
+        "rejected": true,
+        "reason": "check: only repeats the birth date"
       },
       {
         "type": "fact",
@@ -133,7 +131,8 @@
         "text": "Khachanov reached three singles major semifinals: the 2022 US Open, the 2023 Australian Open, and the 2026 US Open.",
         "quote": "He has reached three singles major semifinals at the 2022 US Open, 2023 Australian Open, and 2026 US Open."
       }
-    ]
+    ],
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
   },
   "career_stats": [
     {

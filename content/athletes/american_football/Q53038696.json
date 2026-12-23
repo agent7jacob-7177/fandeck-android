@@ -70,15 +70,13 @@
     {
       "text": "Metcalf finished his college career with 67 receptions for 1,228 yards and 14 touchdowns.",
       "source_url": "https://en.wikipedia.org/wiki/DK_Metcalf"
+    },
+    {
+      "text": "Metcalf made four catches for 89 yards in his first regular season game, on September 8, 2019.",
+      "source_url": "https://en.wikipedia.org/wiki/DK_Metcalf"
     }
   ],
   "events": [
-    {
-      "date": "2019-05-22",
-      "kind": "other",
-      "text": "Metcalf signed a four-year deal with the Seattle Seahawks worth $4.6 million.",
-      "source_url": "https://en.wikipedia.org/wiki/DK_Metcalf"
-    },
     {
       "date": "2019-09-08",
       "kind": "debut",
@@ -103,12 +101,12 @@
     "https://commons.wikimedia.org/wiki/File:D.K._Metcalf_2020.jpg"
   ],
   "review": {
-    "status": "draft",
+    "status": "checked",
     "flags": [
       "teams: Seattle Seahawks is 2019–2024 in the infobox, 2019–present on Wikidata",
       "teams: Pittsburgh Steelers 2025–present is only in the infobox",
       "teams: Ole Miss Rebels football ?–? is only on Wikidata and left out",
-      "fewer_than_3_facts"
+      "record_claim"
     ],
     "evidence": [
       {
@@ -143,7 +141,9 @@
       {
         "type": "event",
         "text": "Metcalf signed a four-year deal with the Seattle Seahawks worth $4.6 million.",
-        "quote": "On May 22, 2019, Metcalf signed a four-year deal with the Seahawks worth $4.6 million."
+        "quote": "On May 22, 2019, Metcalf signed a four-year deal with the Seahawks worth $4.6 million.",
+        "rejected": true,
+        "reason": "check: transfer that repeats a team spell"
       },
       {
         "type": "event",
@@ -171,8 +171,14 @@
         "type": "fact",
         "text": "Metcalf finished his college career with 67 receptions for 1,228 yards and 14 touchdowns.",
         "quote": "He finished his career with 67 receptions for 1,228 yards and 14 touchdowns."
+      },
+      {
+        "type": "fact",
+        "text": "Metcalf made four catches for 89 yards in his first regular season game, on September 8, 2019.",
+        "quote": "Metcalf played his first regular season game on September 8, 2019, against the Cincinnati Bengals, where he made four receptions for 89 receiving yards as the Seahawks won 21–20."
       }
-    ]
+    ],
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
   },
   "career_stats": [
     {

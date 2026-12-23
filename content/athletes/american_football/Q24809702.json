@@ -116,10 +116,6 @@
   ],
   "facts": [
     {
-      "text": "Lamar Jackson was born on January 7, 1997.",
-      "source_url": "https://en.wikipedia.org/wiki/Lamar_Jackson"
-    },
-    {
       "text": "Jackson won the Heisman Trophy in 2016 while playing for the Louisville Cardinals.",
       "source_url": "https://en.wikipedia.org/wiki/Lamar_Jackson"
     },
@@ -144,15 +140,18 @@
     "https://commons.wikimedia.org/wiki/File:Lamar_Jackson_2020.jpg"
   ],
   "review": {
-    "status": "draft",
+    "status": "checked",
     "flags": [
-      "teams: Louisville Cardinals football 2015–2017 is only on Wikidata"
+      "teams: Louisville Cardinals football 2015–2017 is only on Wikidata",
+      "record_claim"
     ],
     "evidence": [
       {
         "type": "fact",
         "text": "Lamar Jackson was born on January 7, 1997.",
-        "quote": "Lamar Demeatrice Jackson Jr. (born January 7, 1997)"
+        "quote": "Lamar Demeatrice Jackson Jr. (born January 7, 1997)",
+        "rejected": true,
+        "reason": "check: only repeats the birth date"
       },
       {
         "type": "fact",
@@ -211,7 +210,8 @@
         "text": "Jackson was selected by the Baltimore Ravens with the final pick in the first round of the 2018 NFL draft.",
         "quote": "was selected by the Ravens with the final pick in the first round of the 2018 NFL draft."
       }
-    ]
+    ],
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
   },
   "career_stats": [
     {

@@ -71,10 +71,6 @@
   ],
   "facts": [
     {
-      "text": "Bryce Young was born on July 25, 2001, in Wynnewood, Pennsylvania.",
-      "source_url": "https://en.wikipedia.org/wiki/Bryce_Young"
-    },
-    {
       "text": "Young set the Alabama Crimson Tide school record for single-game passing yards with 559 yards.",
       "source_url": "https://en.wikipedia.org/wiki/Bryce_Young"
     },
@@ -117,16 +113,19 @@
     "https://commons.wikimedia.org/wiki/File:Bryce_Young_at_W.P.T._Hill_Field_-_2024_-_02_(cropped).jpg"
   ],
   "review": {
-    "status": "draft",
+    "status": "checked",
     "flags": [
       "teams: Alabama Crimson Tide football 2019-04-30–2022-04-30 is only on Wikidata",
-      "birth_place: Wynnewood in the infobox, Philadelphia on Wikidata"
+      "birth_place: Wynnewood in the infobox, Philadelphia on Wikidata",
+      "record_claim"
     ],
     "evidence": [
       {
         "type": "fact",
         "text": "Bryce Young was born on July 25, 2001, in Wynnewood, Pennsylvania.",
-        "quote": "Young was born on July 25, 2001, at Lankenau Hospital in Wynnewood, Pennsylvania"
+        "quote": "Young was born on July 25, 2001, at Lankenau Hospital in Wynnewood, Pennsylvania",
+        "rejected": true,
+        "reason": "check: only repeats the birth date"
       },
       {
         "type": "fact",
@@ -176,7 +175,8 @@
         "text": "Young made his postseason debut in a wild-card loss to the Los Angeles Rams.",
         "quote": "Young made his postseason debut on January 10, 2026, in a 34–31 wild-card loss to the Los Angeles Rams"
       }
-    ]
+    ],
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
   },
   "career_stats": [
     {

@@ -91,10 +91,6 @@
   ],
   "facts": [
     {
-      "text": "CeeDee Lamb was born on April 8, 1999.",
-      "source_url": "https://en.wikipedia.org/wiki/CeeDee_Lamb"
-    },
-    {
       "text": "Lamb was selected by the Dallas Cowboys with the 17th overall pick in the 2020 NFL draft.",
       "source_url": "https://en.wikipedia.org/wiki/CeeDee_Lamb"
     },
@@ -117,17 +113,20 @@
     "https://commons.wikimedia.org/wiki/File:CeeDee_Lamb.jpg"
   ],
   "review": {
-    "status": "draft",
+    "status": "checked",
     "flags": [
       "teams: Dallas Cowboys 2020–present is only in the infobox",
       "teams: Oklahoma Sooners football ?–? is only on Wikidata and left out",
-      "birth_place: Opelousas in the infobox, Richmond on Wikidata"
+      "birth_place: Opelousas in the infobox, Richmond on Wikidata",
+      "record_claim"
     ],
     "evidence": [
       {
         "type": "fact",
         "text": "CeeDee Lamb was born on April 8, 1999.",
-        "quote": "Cedarian DeLeon \"CeeDee\" Lamb (born April 8, 1999)"
+        "quote": "Cedarian DeLeon \"CeeDee\" Lamb (born April 8, 1999)",
+        "rejected": true,
+        "reason": "check: only repeats the birth date"
       },
       {
         "type": "fact",
@@ -180,7 +179,8 @@
         "quote": "He also recorded his sixth consecutive 1,000-yard receiving season, becoming the first player in Cowboys history to do so.",
         "rejected": true
       }
-    ]
+    ],
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
   },
   "career_stats": [
     {

@@ -123,10 +123,6 @@
       "source_url": "https://en.wikipedia.org/wiki/Amelia_Kerr"
     },
     {
-      "text": "Amelia Kerr was born on 13 October 2000.",
-      "source_url": "https://en.wikipedia.org/wiki/Amelia_Kerr"
-    },
-    {
       "text": "Amelia Kerr's mother Jo and father Robbie both played cricket at domestic level representing Wellington.",
       "source_url": "https://en.wikipedia.org/wiki/Amelia_Kerr"
     },
@@ -168,7 +164,7 @@
     "https://commons.wikimedia.org/wiki/File:2020_ICC_W_T20_WC_NZ_v_SL_02-22_A_Kerr_(01).jpg"
   ],
   "review": {
-    "status": "draft",
+    "status": "checked",
     "flags": [
       "teams: New Zealand national cricket team ?–? on Wikidata left out, the infobox names another national side",
       "teams: Wellington Blaze 2014–present is only in the infobox",
@@ -180,7 +176,8 @@
       "teams: Sydney Sixers 2024–present is only in the infobox",
       "teams: Manchester Originals 2025–2025 is only in the infobox",
       "teams: MI London 2026–2026 is only in the infobox",
-      "teams: New Zealand women's cricket team 2016–present is only in the infobox"
+      "teams: New Zealand women's cricket team 2016–present is only in the infobox",
+      "record_claim"
     ],
     "evidence": [
       {
@@ -197,7 +194,9 @@
       {
         "type": "fact",
         "text": "Amelia Kerr was born on 13 October 2000.",
-        "quote": "born 13 October 2000"
+        "quote": "born 13 October 2000",
+        "rejected": true,
+        "reason": "check: only repeats the birth date"
       },
       {
         "type": "fact",
@@ -241,7 +240,8 @@
         "text": "Kerr was signed by the London Spirit for the 2022 season of The Hundred.",
         "quote": "she was signed by the London Spirit for the 2022 season of The Hundred"
       }
-    ]
+    ],
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
   },
   "career_stats": [
     {

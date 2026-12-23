@@ -127,12 +127,6 @@
       "kind": "debut",
       "text": "Gardner made her WNCL debut for New South Wales in the 2015–16 season.",
       "source_url": "https://en.wikipedia.org/wiki/Ashleigh_Gardner"
-    },
-    {
-      "date": "2017-06",
-      "kind": "milestone",
-      "text": "Gardner became the first Indigenous Australian woman to play in a Cricket World Cup.",
-      "source_url": "https://en.wikipedia.org/wiki/Ashleigh_Gardner"
     }
   ],
   "links": {
@@ -144,7 +138,7 @@
     "https://commons.wikimedia.org/wiki/File:2017%E2%80%9318_WBBL_PS_v_SS_17-12-30_Gardner_(01).jpg"
   ],
   "review": {
-    "status": "draft",
+    "status": "checked",
     "flags": [
       "teams: Australia national cricket team ?–? on Wikidata left out, the infobox names another national side",
       "teams: New South Wales Breakers has 2 spell(s) in the infobox (2015–2017, 2018–present) and 1 on Wikidata (?–?)",
@@ -152,7 +146,8 @@
       "teams: South Australian Scorpions 2017–2018 is only in the infobox",
       "teams: Gujarat Giants 2023–present is only in the infobox",
       "teams: Trent Rockets 2025–present is only in the infobox",
-      "teams: Australia women's cricket team 2017–present is only in the infobox"
+      "teams: Australia women's cricket team 2017–present is only in the infobox",
+      "record_claim"
     ],
     "evidence": [
       {
@@ -195,7 +190,9 @@
       {
         "type": "event",
         "text": "Gardner became the first Indigenous Australian woman to play in a Cricket World Cup.",
-        "quote": "In June 2017, Gardner became the first Indigenous Australian woman to appear in a cricket World Cup"
+        "quote": "In June 2017, Gardner became the first Indigenous Australian woman to appear in a cricket World Cup",
+        "rejected": true,
+        "reason": "check: same quote as a kept fact"
       },
       {
         "type": "event",
@@ -209,7 +206,8 @@
         "quote": "On 26 June 2023, Gardner took the match figures of 12 for 165 to give her side an 89-run Ashes Test victory over England at Trent Bridge.",
         "rejected": true
       }
-    ]
+    ],
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
   },
   "career_stats": [
     {

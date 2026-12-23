@@ -82,19 +82,11 @@
   ],
   "facts": [
     {
-      "text": "Pete Crow-Armstrong was born on March 25, 2002.",
-      "source_url": "https://en.wikipedia.org/wiki/Pete_Crow-Armstrong"
-    },
-    {
       "text": "He was selected by the New York Mets with the 19th overall pick in the 2020 MLB draft.",
       "source_url": "https://en.wikipedia.org/wiki/Pete_Crow-Armstrong"
     },
     {
       "text": "He signed a six-year, $115 million contract extension with the Chicago Cubs before the 2026 season.",
-      "source_url": "https://en.wikipedia.org/wiki/Pete_Crow-Armstrong"
-    },
-    {
-      "text": "Crow-Armstrong was unanimously named the National League Most Valuable Player in 2026.",
       "source_url": "https://en.wikipedia.org/wiki/Pete_Crow-Armstrong"
     },
     {
@@ -120,7 +112,7 @@
     "https://commons.wikimedia.org/wiki/File:Pete_Crow-Armstrong_(53104160703)_(cropped).jpg"
   ],
   "review": {
-    "status": "draft",
+    "status": "checked",
     "flags": [
       "positions: center fielder in the infobox, outfielder on Wikidata",
       "awards: Rawlings Gold Glove Award (1) is only on Wikidata and left out",
@@ -131,7 +123,9 @@
       {
         "type": "fact",
         "text": "Pete Crow-Armstrong was born on March 25, 2002.",
-        "quote": "Pete Henry Crow-Armstrong (born March 25, 2002)"
+        "quote": "Pete Henry Crow-Armstrong (born March 25, 2002)",
+        "rejected": true,
+        "reason": "check: only repeats the birth date"
       },
       {
         "type": "fact",
@@ -152,7 +146,9 @@
       {
         "type": "fact",
         "text": "Crow-Armstrong was unanimously named the National League Most Valuable Player in 2026.",
-        "quote": "On November 12, Crow-Armstrong won the Most Valuable Player Award for the first time in his career in the National League, doing so unanimously."
+        "quote": "On November 12, Crow-Armstrong won the Most Valuable Player Award for the first time in his career in the National League, doing so unanimously.",
+        "rejected": true,
+        "reason": "check: number(s) 2026 not in the quote"
       },
       {
         "type": "event",
@@ -188,7 +184,8 @@
         "text": "Crow-Armstrong made his MLB debut on September 11, 2023.",
         "quote": "On September 11, 2023, after recording a combined .876 OPS in the minors, the Cubs called up Crow-Armstrong to the major leagues for the first time."
       }
-    ]
+    ],
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
   },
   "career_stats": [
     {

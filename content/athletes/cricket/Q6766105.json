@@ -154,10 +154,6 @@
   "awards": [],
   "facts": [
     {
-      "text": "Marizanne Kapp was born on 4 January 1990.",
-      "source_url": "https://en.wikipedia.org/wiki/Marizanne_Kapp"
-    },
-    {
       "text": "She was the first female cricketer to take a hat-trick in a T20 match for South Africa.",
       "source_url": "https://en.wikipedia.org/wiki/Marizanne_Kapp"
     },
@@ -205,7 +201,7 @@
     "https://commons.wikimedia.org/wiki/File:2025%E2%80%9326_WBBL_Melbourne_Stars_v_Perth_Scorchers_2025-11-14_Karen_Rolton_Oval_(Marizanne_Kapp).jpg"
   ],
   "review": {
-    "status": "draft",
+    "status": "checked",
     "flags": [
       "teams: South Africa national cricket team 2014–present on Wikidata left out, the infobox names another national side",
       "teams: Eastern Province women's cricket team 2004–present is only in the infobox",
@@ -221,13 +217,16 @@
       "teams: Sydney Thunder 2023–2024 is only in the infobox",
       "teams: Melbourne Stars 2024–present is only in the infobox",
       "teams: London Spirit 2026–present is only in the infobox",
-      "teams: South Africa women's cricket team 2009–present is only in the infobox"
+      "teams: South Africa women's cricket team 2009–present is only in the infobox",
+      "record_claim"
     ],
     "evidence": [
       {
         "type": "fact",
         "text": "Marizanne Kapp was born on 4 January 1990.",
-        "quote": "born 4 January 1990"
+        "quote": "born 4 January 1990",
+        "rejected": true,
+        "reason": "check: only repeats the birth date"
       },
       {
         "type": "fact",
@@ -270,7 +269,8 @@
         "quote": "during the semi-final she took 5-20, which included two double wicket maidens, becoming the highest wicket taker in the history of the ICC women's world cup with 44 wickets.",
         "rejected": true
       }
-    ]
+    ],
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
   },
   "career_stats": [
     {

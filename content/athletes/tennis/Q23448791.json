@@ -56,10 +56,6 @@
       "source_url": "https://en.wikipedia.org/wiki/Aryna_Sabalenka"
     },
     {
-      "text": "She made her Fed Cup debut in April 2016, losing her only match.",
-      "source_url": "https://en.wikipedia.org/wiki/Aryna_Sabalenka"
-    },
-    {
       "text": "Sabalenka became the doubles world No. 1 after winning the 2021 Australian Open with partner Elise Mertens.",
       "source_url": "https://en.wikipedia.org/wiki/Aryna_Sabalenka"
     }
@@ -69,12 +65,6 @@
       "date": "2012",
       "kind": "debut",
       "text": "Sabalenka began playing on the ITF Women's Circuit.",
-      "source_url": "https://en.wikipedia.org/wiki/Aryna_Sabalenka"
-    },
-    {
-      "date": "2021",
-      "kind": "milestone",
-      "text": "Sabalenka rose to world No. 1 in doubles rankings.",
       "source_url": "https://en.wikipedia.org/wiki/Aryna_Sabalenka"
     }
   ],
@@ -91,7 +81,7 @@
     "https://commons.wikimedia.org/wiki/File:Aryna_Sabalenka_Trophy_US_Open_2024_(cropped).jpg"
   ],
   "review": {
-    "status": "draft",
+    "status": "checked",
     "flags": [],
     "evidence": [
       {
@@ -113,7 +103,9 @@
       {
         "type": "fact",
         "text": "She made her Fed Cup debut in April 2016, losing her only match.",
-        "quote": "That year, she made her Fed Cup debut in April, losing her only match."
+        "quote": "That year, she made her Fed Cup debut in April, losing her only match.",
+        "rejected": true,
+        "reason": "check: number(s) 2016 not in the quote"
       },
       {
         "type": "fact",
@@ -140,7 +132,9 @@
       {
         "type": "event",
         "text": "Sabalenka rose to world No. 1 in doubles rankings.",
-        "quote": "After she and Mertens won their second major title at the Australian Open in 2021, Sabalenka became the doubles world No. 1"
+        "quote": "After she and Mertens won their second major title at the Australian Open in 2021, Sabalenka became the doubles world No. 1",
+        "rejected": true,
+        "reason": "check: same quote as a kept fact"
       },
       {
         "type": "event",
@@ -148,7 +142,8 @@
         "quote": "In the final, she defeated No. 25 Elena Rybakina in three sets to win her first major title.",
         "rejected": true
       }
-    ]
+    ],
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
   },
   "career_stats": [
     {

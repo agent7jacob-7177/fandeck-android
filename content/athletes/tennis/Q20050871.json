@@ -31,10 +31,6 @@
   "awards": [],
   "facts": [
     {
-      "text": "Thomas Robert Paul was born on May 17, 1997.",
-      "source_url": "https://en.wikipedia.org/wiki/Tommy_Paul_(tennis)"
-    },
-    {
       "text": "Paul turned professional in 2015.",
       "source_url": "https://en.wikipedia.org/wiki/Tommy_Paul_(tennis)"
     },
@@ -83,13 +79,15 @@
     "https://en.wikipedia.org/wiki/Tommy_Paul_%28tennis%29"
   ],
   "review": {
-    "status": "draft",
+    "status": "checked",
     "flags": [],
     "evidence": [
       {
         "type": "fact",
         "text": "Thomas Robert Paul was born on May 17, 1997.",
-        "quote": "Thomas Robert Paul (born May 17, 1997)"
+        "quote": "Thomas Robert Paul (born May 17, 1997)",
+        "rejected": true,
+        "reason": "check: only repeats the birth date"
       },
       {
         "type": "fact",
@@ -138,7 +136,8 @@
         "quote": "Seeded third, he reached the Paris Olympics semifinals with Taylor Fritz, and won the bronze medal defeating the duo from Czechia, Tomáš Macháč and Adam Pavlásek.",
         "rejected": true
       }
-    ]
+    ],
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
   },
   "career_stats": [
     {

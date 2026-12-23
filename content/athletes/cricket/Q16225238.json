@@ -121,10 +121,6 @@
   "awards": [],
   "facts": [
     {
-      "text": "Kagiso Rabada was born on 25 May 1995.",
-      "source_url": "https://en.wikipedia.org/wiki/Kagiso_Rabada"
-    },
-    {
       "text": "He is a right-arm fast bowler for the South Africa national team.",
       "source_url": "https://en.wikipedia.org/wiki/Kagiso_Rabada"
     },
@@ -177,7 +173,7 @@
     "https://commons.wikimedia.org/wiki/File:Rabada.jpg"
   ],
   "review": {
-    "status": "draft",
+    "status": "checked",
     "flags": [
       "teams: Gauteng cricket team is 2013–2024 in the infobox, ?–? on Wikidata",
       "teams: Highveld Lions cricket team is 2013–2021 in the infobox, ?–? on Wikidata",
@@ -187,13 +183,16 @@
       "teams: MI Cape Town 2023–present is only in the infobox",
       "teams: MI New York 2023–2023 is only in the infobox",
       "teams: Gujarat Titans 2025–present is only in the infobox",
-      "teams: South Africa cricket team is 2014–present in the infobox, 2015–present on Wikidata"
+      "teams: South Africa cricket team is 2014–present in the infobox, 2015–present on Wikidata",
+      "record_claim"
     ],
     "evidence": [
       {
         "type": "fact",
         "text": "Kagiso Rabada was born on 25 May 1995.",
-        "quote": "Kagiso Rabada (born 25 May 1995)"
+        "quote": "Kagiso Rabada (born 25 May 1995)",
+        "rejected": true,
+        "reason": "check: only repeats the birth date"
       },
       {
         "type": "fact",
@@ -241,7 +240,8 @@
         "text": "Rabada received a provisional suspension after testing positive for a recreational drug.",
         "quote": "On 1 April 2025, Rabada was given a provisional suspension after a sample he provided following an SA20 match on 21 January was positive for a recreational drug."
       }
-    ]
+    ],
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
   },
   "career_stats": [
     {

@@ -62,10 +62,6 @@
   ],
   "facts": [
     {
-      "text": "Jasprit Bumrah was born on 6 December 1993.",
-      "source_url": "https://en.wikipedia.org/wiki/Jasprit_Bumrah"
-    },
-    {
       "text": "He is the first bowler to reach the No. 1 position in the ICC Men's Player Rankings across all three formats.",
       "source_url": "https://en.wikipedia.org/wiki/Jasprit_Bumrah"
     },
@@ -83,12 +79,6 @@
     }
   ],
   "events": [
-    {
-      "date": "2013",
-      "kind": "other",
-      "text": "Bumrah was signed by the Mumbai Indians for the 2013 IPL season.",
-      "source_url": "https://en.wikipedia.org/wiki/Jasprit_Bumrah"
-    },
     {
       "date": "2016-01",
       "kind": "debut",
@@ -114,15 +104,18 @@
     "https://commons.wikimedia.org/wiki/File:Jasprit_Bumrah_(2).jpg"
   ],
   "review": {
-    "status": "draft",
+    "status": "checked",
     "flags": [
-      "teams: India cricket team is 2016–present in the infobox, 2018–present on Wikidata"
+      "teams: India cricket team is 2016–present in the infobox, 2018–present on Wikidata",
+      "record_claim"
     ],
     "evidence": [
       {
         "type": "fact",
         "text": "Jasprit Bumrah was born on 6 December 1993.",
-        "quote": "born 6 December 1993"
+        "quote": "born 6 December 1993",
+        "rejected": true,
+        "reason": "check: only repeats the birth date"
       },
       {
         "type": "fact",
@@ -161,7 +154,9 @@
       {
         "type": "event",
         "text": "Bumrah was signed by the Mumbai Indians for the 2013 IPL season.",
-        "quote": "Bumrah was signed by the Mumbai Indians for the 2013 season of IPL"
+        "quote": "Bumrah was signed by the Mumbai Indians for the 2013 season of IPL",
+        "rejected": true,
+        "reason": "check: transfer that repeats a team spell"
       },
       {
         "type": "event",
@@ -183,7 +178,8 @@
         "text": "Bumrah was the fastest Indian fast bowler to reach 200 Test wickets, achieving the milestone in his 44th match.",
         "quote": "Bumrah became the fastest Indian fast bowler to reach 200 Test wickets in his 44th match"
       }
-    ]
+    ],
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
   },
   "career_stats": [
     {

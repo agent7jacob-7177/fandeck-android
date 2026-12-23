@@ -176,12 +176,6 @@
   ],
   "events": [
     {
-      "date": "2018-06-21",
-      "kind": "other",
-      "text": "Gilgeous-Alexander was selected 11th overall by the Charlotte Hornets in the 2018 NBA draft.",
-      "source_url": "https://en.wikipedia.org/wiki/Shai_Gilgeous-Alexander"
-    },
-    {
       "date": "2019-07-10",
       "kind": "other",
       "text": "Gilgeous-Alexander was traded to the Oklahoma City Thunder.",
@@ -211,13 +205,14 @@
     "https://commons.wikimedia.org/wiki/File:2023-08-09_Deutschland_gegen_Kanada_(Basketball-L%C3%A4nderspiel)_by_Sandro_Halank%E2%80%93108.jpg"
   ],
   "review": {
-    "status": "draft",
+    "status": "checked",
     "flags": [
       "teams: Kentucky Wildcats men's basketball 2017–2018 is only on Wikidata",
       "awards: Northern Star Award is 2023, 2025 in the infobox, 2023 on Wikidata",
       "awards: Lionel Conacher Award is 2023, 2025 in the infobox, 2023 on Wikidata",
       "awards: Bill Russell NBA Finals Most Valuable Player Award (1) is only on Wikidata and left out",
-      "awards: NBA Most Valuable Player Award (2) is only on Wikidata and left out"
+      "awards: NBA Most Valuable Player Award (2) is only on Wikidata and left out",
+      "record_claim"
     ],
     "evidence": [
       {
@@ -248,7 +243,9 @@
       {
         "type": "event",
         "text": "Gilgeous-Alexander was selected 11th overall by the Charlotte Hornets in the 2018 NBA draft.",
-        "quote": "Gilgeous-Alexander was selected 11th overall by the Charlotte Hornets in the first round of the 2018 NBA draft on June 21, 2018."
+        "quote": "Gilgeous-Alexander was selected 11th overall by the Charlotte Hornets in the first round of the 2018 NBA draft on June 21, 2018.",
+        "rejected": true,
+        "reason": "check: repeats another item"
       },
       {
         "type": "event",
@@ -271,7 +268,8 @@
         "quote": "For the regular season, Gilgeous-Alexander won his second consecutive NBA Most Valuable Player (MVP) award",
         "rejected": true
       }
-    ]
+    ],
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
   },
   "career_stats": [
     {

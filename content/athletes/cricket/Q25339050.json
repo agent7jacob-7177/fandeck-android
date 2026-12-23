@@ -145,12 +145,6 @@
   ],
   "events": [
     {
-      "date": "2015",
-      "kind": "debut",
-      "text": "Sophie Ecclestone made her top-level domestic debut for Lancashire.",
-      "source_url": "https://en.wikipedia.org/wiki/Sophie_Ecclestone"
-    },
-    {
       "date": "2016-07-03",
       "kind": "debut",
       "text": "She made her WT20I debut for England against Pakistan.",
@@ -180,7 +174,7 @@
     "https://commons.wikimedia.org/wiki/File:Sophie_Ecclestone,_2019_Ashes_Test.jpg"
   ],
   "review": {
-    "status": "draft",
+    "status": "checked",
     "flags": [
       "teams: Cheshire Women cricket team 2013–2014 is only in the infobox",
       "teams: Lancashire Women cricket team 2015–present is only in the infobox",
@@ -220,7 +214,9 @@
       {
         "type": "event",
         "text": "Sophie Ecclestone made her top-level domestic debut for Lancashire.",
-        "quote": "She was then spotted by Lancashire, for which she signed and made her top-level domestic debut in 2015 at the age of 16."
+        "quote": "She was then spotted by Lancashire, for which she signed and made her top-level domestic debut in 2015 at the age of 16.",
+        "rejected": true,
+        "reason": "check: same quote as a kept fact"
       },
       {
         "type": "event",
@@ -243,7 +239,8 @@
         "text": "She took her first five-wicket haul in WODIs during the semi-final of the Women's Cricket World Cup.",
         "quote": "On 31 March 2022, in the semi-final match of the World Cup against South Africa, Ecclestone took her first five-wicket haul in WODIs, with 6/36."
       }
-    ]
+    ],
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
   },
   "career_stats": [
     {

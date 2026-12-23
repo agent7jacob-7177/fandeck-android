@@ -189,10 +189,6 @@
   ],
   "facts": [
     {
-      "text": "Napheesa Collier was born on September 23, 1996.",
-      "source_url": "https://en.wikipedia.org/wiki/Napheesa_Collier"
-    },
-    {
       "text": "Collier was selected as the 6th overall pick in the 2019 WNBA draft by the Minnesota Lynx.",
       "source_url": "https://en.wikipedia.org/wiki/Napheesa_Collier"
     },
@@ -243,19 +239,22 @@
     "https://commons.wikimedia.org/wiki/File:Napheesa_Collier_24_Fenerbah%C3%A7e_Women%27s_Basketball_20231009_(2).jpg"
   ],
   "review": {
-    "status": "draft",
+    "status": "checked",
     "flags": [
       "teams: Basket Lattes Montpellier Agglomération 2020–2021 is only in the infobox",
       "teams: Fenerbahçe S.K. 2023–2024 is only in the infobox",
       "teams: UConn Huskies women's basketball 2015–2019 is only on Wikidata",
       "awards: WNBA Rookie of the Year Award (1) is only on Wikidata and left out",
-      "birth_place: Jefferson City in the infobox, O'Fallon on Wikidata"
+      "birth_place: Jefferson City in the infobox, O'Fallon on Wikidata",
+      "record_claim"
     ],
     "evidence": [
       {
         "type": "fact",
         "text": "Napheesa Collier was born on September 23, 1996.",
-        "quote": "Napheesa Collier ( nə-FEE-sə KOL-yər; born September 23, 1996)"
+        "quote": "Napheesa Collier ( nə-FEE-sə KOL-yər; born September 23, 1996)",
+        "rejected": true,
+        "reason": "check: only repeats the birth date"
       },
       {
         "type": "fact",
@@ -304,7 +303,8 @@
         "text": "Collier won the Unrivaled 1x1 tournament and the $200,000 prize.",
         "quote": "On February 14, 2025, Collier won the Unrivaled 1x1 tournament and the $200,000 prize."
       }
-    ]
+    ],
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
   },
   "career_stats": [
     {

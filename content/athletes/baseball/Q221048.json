@@ -184,7 +184,7 @@
     "https://commons.wikimedia.org/wiki/File:Jackie_Robinson,_NPG_97_135.jpg"
   ],
   "review": {
-    "status": "draft",
+    "status": "checked",
     "flags": [
       "teams: Kansas City Monarchs is 1945–1945 in the infobox, ?–? on Wikidata",
       "teams: Brooklyn Dodgers 1947–1956 is only in the infobox",
@@ -193,7 +193,8 @@
       "teams: UCLA Bruins men's basketball ?–? is only on Wikidata and left out",
       "teams: UCLA Bruins football ?–? is only on Wikidata and left out",
       "awards: Major League Baseball Most Valuable Player Award (1) is only on Wikidata and left out",
-      "awards: Major League Baseball Rookie of the Year Award (1) is only on Wikidata and left out"
+      "awards: Major League Baseball Rookie of the Year Award (1) is only on Wikidata and left out",
+      "record_claim"
     ],
     "evidence": [
       {
@@ -245,7 +246,8 @@
         "text": "Robinson was inducted into the Baseball Hall of Fame.",
         "quote": "He was inducted into the Baseball Hall of Fame in 1962 in his first year of eligibility."
       }
-    ]
+    ],
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
   },
   "career_stats": [
     {

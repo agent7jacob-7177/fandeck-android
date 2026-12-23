@@ -49,33 +49,15 @@
   ],
   "events": [
     {
-      "date": "2012",
-      "kind": "debut",
-      "text": "Pegula made her WTA Tour main draw debut.",
-      "source_url": "https://en.wikipedia.org/wiki/Jessica_Pegula"
-    },
-    {
       "date": "2015",
       "kind": "debut",
       "text": "Pegula made her major main draw debut at the US Open.",
       "source_url": "https://en.wikipedia.org/wiki/Jessica_Pegula"
     },
     {
-      "date": "2019",
-      "kind": "milestone",
-      "text": "Pegula won her first WTA Tour singles title at the Washington Open.",
-      "source_url": "https://en.wikipedia.org/wiki/Jessica_Pegula"
-    },
-    {
       "date": "2022-10",
       "kind": "record",
       "text": "Pegula achieved her career-high singles ranking of world No. 3.",
-      "source_url": "https://en.wikipedia.org/wiki/Jessica_Pegula"
-    },
-    {
-      "date": "2023-09",
-      "kind": "record",
-      "text": "Pegula attained the world No. 1 ranking in doubles.",
       "source_url": "https://en.wikipedia.org/wiki/Jessica_Pegula"
     }
   ],
@@ -89,7 +71,7 @@
     "https://commons.wikimedia.org/wiki/File:Jessica_Pegula_(2025_DC_Open)_05_(cropped).jpg"
   ],
   "review": {
-    "status": "draft",
+    "status": "checked",
     "flags": [],
     "evidence": [
       {
@@ -121,7 +103,9 @@
       {
         "type": "event",
         "text": "Pegula made her WTA Tour main draw debut.",
-        "quote": "Pegula made her WTA Tour main draw debut in 2012"
+        "quote": "Pegula made her WTA Tour main draw debut in 2012",
+        "rejected": true,
+        "reason": "check: same quote as a kept fact"
       },
       {
         "type": "event",
@@ -131,7 +115,9 @@
       {
         "type": "event",
         "text": "Pegula won her first WTA Tour singles title at the Washington Open.",
-        "quote": "She won her first Tour title at the 2019 Washington DC Open."
+        "quote": "She won her first Tour title at the 2019 Washington DC Open.",
+        "rejected": true,
+        "reason": "check: same quote as a kept fact"
       },
       {
         "type": "event",
@@ -141,9 +127,12 @@
       {
         "type": "event",
         "text": "Pegula attained the world No. 1 ranking in doubles.",
-        "quote": "and as the world No. 1 in women's doubles, achieved in September 2023."
+        "quote": "and as the world No. 1 in women's doubles, achieved in September 2023.",
+        "rejected": true,
+        "reason": "check: same quote as a kept fact"
       }
-    ]
+    ],
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
   },
   "career_stats": [
     {

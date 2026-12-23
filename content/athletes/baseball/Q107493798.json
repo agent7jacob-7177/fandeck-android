@@ -80,10 +80,6 @@
   ],
   "facts": [
     {
-      "text": "Cal Raleigh was born on November 26, 1996.",
-      "source_url": "https://en.wikipedia.org/wiki/Cal_Raleigh"
-    },
-    {
       "text": "Raleigh was drafted by the Seattle Mariners in the third round of the 2018 MLB draft.",
       "source_url": "https://en.wikipedia.org/wiki/Cal_Raleigh"
     },
@@ -107,7 +103,7 @@
     "https://commons.wikimedia.org/wiki/File:CalRaleigh2025.png"
   ],
   "review": {
-    "status": "draft",
+    "status": "checked",
     "flags": [
       "teams: Florida State Seminoles baseball 2016–2018 is only on Wikidata",
       "awards: Rawlings Gold Glove Award (1) is only on Wikidata and left out",
@@ -118,7 +114,9 @@
       {
         "type": "fact",
         "text": "Cal Raleigh was born on November 26, 1996.",
-        "quote": "Caleb John Raleigh (born November 26, 1996)"
+        "quote": "Caleb John Raleigh (born November 26, 1996)",
+        "rejected": true,
+        "reason": "check: only repeats the birth date"
       },
       {
         "type": "fact",
@@ -165,7 +163,8 @@
         "quote": "He hit two home runs to reach his final total of 60 home runs... He was the first catcher to hit 60 home runs",
         "rejected": true
       }
-    ]
+    ],
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
   },
   "career_stats": [
     {

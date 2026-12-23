@@ -235,7 +235,7 @@
     "https://commons.wikimedia.org/wiki/File:Deion_Sanders_11-May-2008_cropped.jpg"
   ],
   "review": {
-    "status": "draft",
+    "status": "checked",
     "flags": [
       "teams: Atlanta Falcons is 1989–1993 in the infobox, ?–? on Wikidata",
       "teams: San Francisco 49ers is 1994–1994 in the infobox, ?–? on Wikidata",
@@ -247,7 +247,8 @@
       "teams: Atlanta Braves ?–? is only on Wikidata and left out",
       "teams: Cincinnati Reds ?–? is only on Wikidata and left out",
       "teams: New York Yankees ?–? is only on Wikidata and left out",
-      "teams: Florida State Seminoles football ?–? is only on Wikidata and left out"
+      "teams: Florida State Seminoles football ?–? is only on Wikidata and left out",
+      "record_claim"
     ],
     "evidence": [
       {
@@ -304,7 +305,8 @@
         "quote": "The Ravens failed to qualify for the postseason for the second straight year and he retired in January 2006.",
         "rejected": true
       }
-    ]
+    ],
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
   },
   "career_stats": [
     {

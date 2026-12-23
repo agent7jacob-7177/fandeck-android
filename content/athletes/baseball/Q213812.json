@@ -238,11 +238,12 @@
     "https://commons.wikimedia.org/wiki/File:Babe_Ruth,_1933.jpg"
   ],
   "review": {
-    "status": "draft",
+    "status": "checked",
     "flags": [
       "teams: Boston Braves is 1935–1935 in the infobox, ?–? on Wikidata",
       "awards: Major League Baseball Most Valuable Player Award (1) is only on Wikidata and left out",
-      "awards: Major League Baseball All-Star Game (2) is only on Wikidata and left out"
+      "awards: Major League Baseball All-Star Game (2) is only on Wikidata and left out",
+      "record_claim"
     ],
     "evidence": [
       {
@@ -293,7 +294,8 @@
         "text": "Ruth broke the MLB single-season home run record with 29 home runs.",
         "quote": "With regular playing time, he broke the MLB single-season home run record in 1919 with 29."
       }
-    ]
+    ],
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
   },
   "career_stats": [
     {

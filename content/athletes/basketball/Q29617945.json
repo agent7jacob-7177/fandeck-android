@@ -142,10 +142,6 @@
   ],
   "facts": [
     {
-      "text": "Allisha Gray was born on January 12, 1995.",
-      "source_url": "https://en.wikipedia.org/wiki/Allisha_Gray"
-    },
-    {
       "text": "Gray won the WNBA Rookie of the Year award in 2017.",
       "source_url": "https://en.wikipedia.org/wiki/Allisha_Gray"
     },
@@ -170,12 +166,6 @@
       "source_url": "https://en.wikipedia.org/wiki/Allisha_Gray"
     },
     {
-      "date": "2018-06",
-      "kind": "other",
-      "text": "Allisha Gray signed with Elitzur Ramla of the Israeli League for the 2018-19 off-season.",
-      "source_url": "https://en.wikipedia.org/wiki/Allisha_Gray"
-    },
-    {
       "date": "2023-01",
       "kind": "other",
       "text": "Allisha Gray was traded to the Atlanta Dream in exchange for draft picks.",
@@ -197,7 +187,7 @@
     "https://commons.wikimedia.org/wiki/File:Allisha_Gray_(cropped).jpg"
   ],
   "review": {
-    "status": "draft",
+    "status": "checked",
     "flags": [
       "positions: shooting guard in the infobox, power forward on Wikidata",
       "teams: Dallas Wings is 2017–2022 in the infobox, 2017–present on Wikidata",
@@ -214,7 +204,9 @@
       {
         "type": "fact",
         "text": "Allisha Gray was born on January 12, 1995.",
-        "quote": "Allisha Gray ( AL-lee-shə; born January 12, 1995)"
+        "quote": "Allisha Gray ( AL-lee-shə; born January 12, 1995)",
+        "rejected": true,
+        "reason": "check: only repeats the birth date"
       },
       {
         "type": "fact",
@@ -246,7 +238,9 @@
       {
         "type": "event",
         "text": "Allisha Gray signed with Elitzur Ramla of the Israeli League for the 2018-19 off-season.",
-        "quote": "In June 2018, Gray signed with Elitzur Ramla of the Israeli League for the 2018-19 off-season."
+        "quote": "In June 2018, Gray signed with Elitzur Ramla of the Israeli League for the 2018-19 off-season.",
+        "rejected": true,
+        "reason": "check: transfer that repeats a team spell"
       },
       {
         "type": "event",
@@ -268,7 +262,8 @@
         "text": "Allisha Gray was traded to the Atlanta Dream in January 2023.",
         "quote": "In January 2023, Gray was traded to the Atlanta Dream in exchange for draft picks"
       }
-    ]
+    ],
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
   },
   "career_stats": [
     {

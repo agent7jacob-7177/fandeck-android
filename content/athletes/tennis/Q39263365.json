@@ -44,10 +44,6 @@
   ],
   "facts": [
     {
-      "text": "Coco Gauff was born on March 13, 2004.",
-      "source_url": "https://en.wikipedia.org/wiki/Coco_Gauff"
-    },
-    {
       "text": "Gauff achieved a world No. 2 ranking in women's singles in June 2024.",
       "source_url": "https://en.wikipedia.org/wiki/Coco_Gauff"
     },
@@ -72,15 +68,18 @@
     "https://commons.wikimedia.org/wiki/File:Coco_Gauff_Miami_Open.jpg"
   ],
   "review": {
-    "status": "draft",
+    "status": "checked",
     "flags": [
-      "birth_place: Boca Raton in the infobox, Delray Beach on Wikidata"
+      "birth_place: Boca Raton in the infobox, Delray Beach on Wikidata",
+      "record_claim"
     ],
     "evidence": [
       {
         "type": "fact",
         "text": "Coco Gauff was born on March 13, 2004.",
-        "quote": "Cori Dionne \"Coco\" Gauff ( GAWF; born March 13, 2004) is an American professional tennis player."
+        "quote": "Cori Dionne \"Coco\" Gauff ( GAWF; born March 13, 2004) is an American professional tennis player.",
+        "rejected": true,
+        "reason": "check: only repeats the birth date"
       },
       {
         "type": "fact",
@@ -127,7 +126,8 @@
         "quote": "She came from a set down to defeat world No. 2 Aryna Sabalenka and win her first major title. She became the youngest American player to reach and win the US Open final since Serena Williams in 1999.",
         "rejected": true
       }
-    ]
+    ],
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
   },
   "career_stats": [
     {

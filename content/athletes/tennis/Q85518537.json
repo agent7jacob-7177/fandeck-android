@@ -68,22 +68,11 @@
       "source_url": "https://en.wikipedia.org/wiki/Carlos_Alcaraz"
     },
     {
-      "text": "Alcaraz won his first ATP Tour-level singles title at the 2021 Umag Open.",
-      "source_url": "https://en.wikipedia.org/wiki/Carlos_Alcaraz"
-    },
-    {
       "text": "He finished as the year-end world No. 1 in 2022 and 2025.",
       "source_url": "https://en.wikipedia.org/wiki/Carlos_Alcaraz"
     }
   ],
-  "events": [
-    {
-      "date": "2018-02-26",
-      "kind": "debut",
-      "text": "Alcaraz entered the ATP rankings for the first time at world No. 1414 after his pro debut at the Spain F5 ITF Futures.",
-      "source_url": "https://en.wikipedia.org/wiki/Carlos_Alcaraz"
-    }
-  ],
+  "events": [],
   "links": {
     "wikipedia": "https://en.wikipedia.org/wiki/Carlos_Alcaraz",
     "x": "carlosalcaraz",
@@ -95,8 +84,10 @@
     "https://commons.wikimedia.org/wiki/File:Carlos_Alcaraz_Roland_Garros_2025_(cropped).jpg"
   ],
   "review": {
-    "status": "draft",
-    "flags": [],
+    "status": "checked",
+    "flags": [
+      "record_claim"
+    ],
     "evidence": [
       {
         "type": "fact",
@@ -117,7 +108,9 @@
       {
         "type": "fact",
         "text": "Alcaraz won his first ATP Tour-level singles title at the 2021 Umag Open.",
-        "quote": "In July, Alcaraz won the Umag Open, defeating Richard Gasquet to claim the first ATP title of his career."
+        "quote": "In July, Alcaraz won the Umag Open, defeating Richard Gasquet to claim the first ATP title of his career.",
+        "rejected": true,
+        "reason": "check: number(s) 2021 not in the quote"
       },
       {
         "type": "fact",
@@ -127,7 +120,9 @@
       {
         "type": "event",
         "text": "Alcaraz entered the ATP rankings for the first time at world No. 1414 after his pro debut at the Spain F5 ITF Futures.",
-        "quote": "He collected his first two ATP points from this tournament, and entered the rankings as world No. 1414 on 26 February 2018."
+        "quote": "He collected his first two ATP points from this tournament, and entered the rankings as world No. 1414 on 26 February 2018.",
+        "rejected": true,
+        "reason": "check: number(s) 5 not in the quote"
       },
       {
         "type": "event",
@@ -153,7 +148,8 @@
         "quote": "He became the youngest No. 1 in the history of the ATP Rankings at 19 years, 130 days, breaking Lleyton Hewitt's record, and the second youngest all-time behind Lew Hoad.",
         "rejected": true
       }
-    ]
+    ],
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
   },
   "career_stats": [
     {

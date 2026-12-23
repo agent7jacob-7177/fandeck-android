@@ -529,10 +529,6 @@
       "source_url": "https://en.wikipedia.org/wiki/Brittney_Griner"
     },
     {
-      "text": "Griner was sentenced to nine years in prison in August 2022 but was released in December 2022 in a prisoner exchange.",
-      "source_url": "https://en.wikipedia.org/wiki/Brittney_Griner"
-    },
-    {
       "text": "Griner holds the NCAA record for career dunks with 18 total dunks.",
       "source_url": "https://en.wikipedia.org/wiki/Brittney_Griner"
     }
@@ -576,7 +572,7 @@
     "https://commons.wikimedia.org/wiki/File:Brittney_Griner_3_(cropped2).jpg"
   ],
   "review": {
-    "status": "draft",
+    "status": "checked",
     "flags": [
       "teams: Phoenix Mercury has 1 spell(s) in the infobox (2013–2024) and 2 on Wikidata (2013–2021, 2023–present)",
       "teams: Zhejiang Golden Bulls 2013–2014 is only in the infobox",
@@ -585,7 +581,8 @@
       "teams: Vinyl BC 2026–2026 is only in the infobox",
       "teams: Connecticut Sun 2026–2026 is only in the infobox",
       "teams: Baylor Bears women's basketball 2009–2013 is only on Wikidata",
-      "teams: Zhejiang Far East 2013–2014 is only on Wikidata"
+      "teams: Zhejiang Far East 2013–2014 is only on Wikidata",
+      "record_claim"
     ],
     "evidence": [
       {
@@ -607,7 +604,9 @@
       {
         "type": "fact",
         "text": "Griner was sentenced to nine years in prison in August 2022 but was released in December 2022 in a prisoner exchange.",
-        "quote": "Griner was sentenced to nine years in prison in August, but was released in December in a prisoner exchange for Russian arms dealer Viktor Bout."
+        "quote": "Griner was sentenced to nine years in prison in August, but was released in December in a prisoner exchange for Russian arms dealer Viktor Bout.",
+        "rejected": true,
+        "reason": "check: number(s) 2022 not in the quote"
       },
       {
         "type": "fact",
@@ -640,7 +639,8 @@
         "text": "Griner was arrested on drug smuggling charges in Russia.",
         "quote": "On February 17, 2022, Griner was arrested on drug smuggling charges in Russia."
       }
-    ]
+    ],
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
   },
   "career_stats": [
     {

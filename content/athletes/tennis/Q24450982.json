@@ -31,15 +31,15 @@
   "awards": [],
   "facts": [
     {
-      "text": "Stefanos Tsitsipas was born on 12 August 1998 in Athens, Attica Region.",
-      "source_url": "https://en.wikipedia.org/wiki/Stefanos_Tsitsipas"
-    },
-    {
       "text": "Tsitsipas became the highest-ranked Greek male tennis player in history with a career-high ranking of world No. 3, first achieved in August 2021.",
       "source_url": "https://en.wikipedia.org/wiki/Stefanos_Tsitsipas"
     },
     {
-      "text": "Tsitsipas won the 2019 ATP Finals, becoming the youngest winner of the year-end championship since Lleyton Hewitt in 2001.",
+      "text": "Tsitsipas won the Monte-Carlo Masters in 2021, 2022 and 2024.",
+      "source_url": "https://en.wikipedia.org/wiki/Stefanos_Tsitsipas"
+    },
+    {
+      "text": "He was named the Greek Male Athlete of the Year for 2019.",
       "source_url": "https://en.wikipedia.org/wiki/Stefanos_Tsitsipas"
     }
   ],
@@ -64,13 +64,17 @@
     "https://commons.wikimedia.org/wiki/File:Tsitsipas_S._MCM22_(20)_(52036915350).jpg"
   ],
   "review": {
-    "status": "draft",
-    "flags": [],
+    "status": "checked",
+    "flags": [
+      "record_claim"
+    ],
     "evidence": [
       {
         "type": "fact",
         "text": "Stefanos Tsitsipas was born on 12 August 1998 in Athens, Attica Region.",
-        "quote": "Tsitsipas was born on 12 August 1998 to Apostolos Tsitsipas and Julia Apostoli (née Salnikova) in Athens, Attica Region."
+        "quote": "Tsitsipas was born on 12 August 1998 to Apostolos Tsitsipas and Julia Apostoli (née Salnikova) in Athens, Attica Region.",
+        "rejected": true,
+        "reason": "check: only repeats the birth date"
       },
       {
         "type": "fact",
@@ -92,7 +96,9 @@
       {
         "type": "fact",
         "text": "Tsitsipas won the 2019 ATP Finals, becoming the youngest winner of the year-end championship since Lleyton Hewitt in 2001.",
-        "quote": "Tsitsipas won the championship in a tight match that ended in a third set tiebreak to become the youngest winner of the year-end championship since Lleyton Hewitt in 2001."
+        "quote": "Tsitsipas won the championship in a tight match that ended in a third set tiebreak to become the youngest winner of the year-end championship since Lleyton Hewitt in 2001.",
+        "rejected": true,
+        "reason": "check: number(s) 2019 not in the quote"
       },
       {
         "type": "event",
@@ -122,8 +128,19 @@
         "text": "Tsitsipas won his first Masters 1000 title at the Monte-Carlo Masters, becoming the first Greek player in history to win a Masters title.",
         "quote": "In April, Tsitsipas won his first Masters 1000 title at the Monte-Carlo Masters... In doing so, Tsitsipas became the first Greek player in history to win a Masters title.",
         "rejected": true
+      },
+      {
+        "type": "fact",
+        "text": "Tsitsipas won the Monte-Carlo Masters in 2021, 2022 and 2024.",
+        "quote": "During this time, he won three Masters 1000 titles at the Monte-Carlo Masters (in 2021, 2022, and 2024)."
+      },
+      {
+        "type": "fact",
+        "text": "He was named the Greek Male Athlete of the Year for 2019.",
+        "quote": "He was named the Greek Male Athlete of the Year for 2019."
       }
-    ]
+    ],
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
   },
   "career_stats": [
     {

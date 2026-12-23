@@ -152,12 +152,6 @@
       "kind": "milestone",
       "text": "Mitchell was selected as a Western Conference reserve for his first NBA All-Star Game.",
       "source_url": "https://en.wikipedia.org/wiki/Donovan_Mitchell"
-    },
-    {
-      "date": "2023-01-02",
-      "kind": "record",
-      "text": "Mitchell scored a career-high and Cavaliers-record 71 points in a game against the Chicago Bulls.",
-      "source_url": "https://en.wikipedia.org/wiki/Donovan_Mitchell"
     }
   ],
   "links": {
@@ -172,11 +166,12 @@
     "https://commons.wikimedia.org/wiki/File:Donovan_Mitchell_cavs_2023_(cropped).jpg"
   ],
   "review": {
-    "status": "draft",
+    "status": "checked",
     "flags": [
       "teams: Louisville Cardinals men's basketball 2015–2016 is only on Wikidata",
       "teams: Louisville Cardinals men's basketball 2016–2017 is only on Wikidata",
-      "teams: United States men's national basketball team ?–? is only on Wikidata and left out"
+      "teams: United States men's national basketball team ?–? is only on Wikidata and left out",
+      "record_claim"
     ],
     "evidence": [
       {
@@ -224,7 +219,9 @@
       {
         "type": "event",
         "text": "Mitchell scored a career-high and Cavaliers-record 71 points in a game against the Chicago Bulls.",
-        "quote": "On January 2, 2023, Mitchell scored an NBA season-high, career-high, and Cavaliers-record 71 points, along with eight rebounds and 11 assists, in a 145–134 overtime win over the Chicago Bulls."
+        "quote": "On January 2, 2023, Mitchell scored an NBA season-high, career-high, and Cavaliers-record 71 points, along with eight rebounds and 11 assists, in a 145–134 overtime win over the Chicago Bulls.",
+        "rejected": true,
+        "reason": "check: same quote as a kept fact"
       },
       {
         "type": "event",
@@ -232,7 +229,8 @@
         "quote": "On May 11, in Game 4 of the Eastern Conference semifinals, Mitchell scored 43 points, including 39 in the second half, to lead the Cavaliers to a 112–103 victory over the Detroit Pistons and tie the series at 2–2. His 39 points in the second half tied Sleepy Floyd (1987) for the most points scored in a single playoff half...",
         "rejected": true
       }
-    ]
+    ],
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
   },
   "career_stats": [
     {

@@ -74,15 +74,15 @@
   ],
   "facts": [
     {
-      "text": "Tyler Shough was born on September 28, 1999.",
-      "source_url": "https://en.wikipedia.org/wiki/Tyler_Shough"
-    },
-    {
       "text": "Shough played college football for the Oregon Ducks, Texas Tech Red Raiders, and Louisville Cardinals.",
       "source_url": "https://en.wikipedia.org/wiki/Tyler_Shough"
     },
     {
       "text": "Shough was selected by the New Orleans Saints in the second round of the 2025 NFL draft.",
+      "source_url": "https://en.wikipedia.org/wiki/Tyler_Shough"
+    },
+    {
+      "text": "Shough was among three winners of the Comeback Player of the Year award announced on December 17, 2024.",
       "source_url": "https://en.wikipedia.org/wiki/Tyler_Shough"
     }
   ],
@@ -110,19 +110,20 @@
     "https://commons.wikimedia.org/wiki/File:TylerShough.png"
   ],
   "review": {
-    "status": "draft",
+    "status": "checked",
     "flags": [
       "teams: New Orleans Saints is 2025–present in the infobox, ?–? on Wikidata",
       "teams: Oregon Ducks football 2018–2020 is only on Wikidata",
       "teams: Texas Tech Red Raiders football 2021–2023 is only on Wikidata",
-      "teams: Louisville Cardinals football 2024–2024 is only on Wikidata",
-      "fewer_than_3_facts"
+      "teams: Louisville Cardinals football 2024–2024 is only on Wikidata"
     ],
     "evidence": [
       {
         "type": "fact",
         "text": "Tyler Shough was born on September 28, 1999.",
-        "quote": "Tyler James Shough ( SHUCK; born September 28, 1999)"
+        "quote": "Tyler James Shough ( SHUCK; born September 28, 1999)",
+        "rejected": true,
+        "reason": "check: only repeats the birth date"
       },
       {
         "type": "fact",
@@ -173,8 +174,14 @@
         "type": "fact",
         "text": "Shough was selected by the New Orleans Saints in the second round of the 2025 NFL draft.",
         "quote": "Shough was selected by the Saints in the second round of the 2025 NFL draft."
+      },
+      {
+        "type": "fact",
+        "text": "Shough was among three winners of the Comeback Player of the Year award announced on December 17, 2024.",
+        "quote": "On December 17, 2024, Shough was among three winners for Comeback Player of the Year awarded by the College Sports Communicators (CSC) organization alongside Utah State DB Ike Larsen and South Carolina RB Raheim Sanders."
       }
-    ]
+    ],
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
   },
   "career_stats": [
     {

@@ -135,9 +135,10 @@
     "https://en.wikipedia.org/wiki/Anthony_Edwards_%28basketball%29"
   ],
   "review": {
-    "status": "draft",
+    "status": "checked",
     "flags": [
-      "teams: Georgia Bulldogs basketball 2019–2020 is only on Wikidata"
+      "teams: Georgia Bulldogs basketball 2019–2020 is only on Wikidata",
+      "record_claim"
     ],
     "evidence": [
       {
@@ -195,7 +196,8 @@
         "quote": "On October 29, Edwards underwent arthroscopic surgery on his right knee and was expected to miss up to two months.",
         "rejected": true
       }
-    ]
+    ],
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
   },
   "career_stats": [
     {

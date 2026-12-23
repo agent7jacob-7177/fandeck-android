@@ -109,10 +109,6 @@
   ],
   "facts": [
     {
-      "text": "Trea Turner was born on June 30, 1993.",
-      "source_url": "https://en.wikipedia.org/wiki/Trea_Turner"
-    },
-    {
       "text": "Turner signed an 11-year, $300 million contract with the Philadelphia Phillies.",
       "source_url": "https://en.wikipedia.org/wiki/Trea_Turner"
     },
@@ -150,15 +146,18 @@
     "https://commons.wikimedia.org/wiki/File:Trea_Turner_(5314023)_(cropped).jpg"
   ],
   "review": {
-    "status": "draft",
+    "status": "checked",
     "flags": [
-      "teams: NC State Wolfpack baseball 2012–2014 is only on Wikidata"
+      "teams: NC State Wolfpack baseball 2012–2014 is only on Wikidata",
+      "record_claim"
     ],
     "evidence": [
       {
         "type": "fact",
         "text": "Trea Turner was born on June 30, 1993.",
-        "quote": "Trea Vance Turner (born June 30, 1993)"
+        "quote": "Trea Vance Turner (born June 30, 1993)",
+        "rejected": true,
+        "reason": "check: only repeats the birth date"
       },
       {
         "type": "fact",
@@ -203,7 +202,8 @@
         "quote": "Turner ended the season with 30 stolen bases without being caught, an achievement that set a new record for most steals without being thrown out throughout a single season",
         "rejected": true
       }
-    ]
+    ],
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
   },
   "career_stats": [
     {

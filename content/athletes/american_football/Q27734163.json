@@ -65,6 +65,10 @@
     {
       "text": "In 2021, Herbert became the first quarterback in Chargers history to throw for over 5,000 yards in a season.",
       "source_url": "https://en.wikipedia.org/wiki/Justin_Herbert"
+    },
+    {
+      "text": "Herbert was selected sixth overall by the Los Angeles Chargers in the 2020 NFL draft.",
+      "source_url": "https://en.wikipedia.org/wiki/Justin_Herbert"
     }
   ],
   "events": [
@@ -103,11 +107,11 @@
     "https://commons.wikimedia.org/wiki/File:Justin_Herbert_2021.jpg"
   ],
   "review": {
-    "status": "draft",
+    "status": "checked",
     "flags": [
       "teams: Los Angeles Chargers 2020–present is only in the infobox",
       "teams: Oregon Ducks football ?–? is only on Wikidata and left out",
-      "fewer_than_3_facts"
+      "record_claim"
     ],
     "evidence": [
       {
@@ -157,8 +161,14 @@
         "text": "Herbert signed a five-year contract extension worth $262.5 million, making him the highest-paid player in NFL history at the time.",
         "quote": "On July 25, he signed a five-year extension worth $262.5 million... At the time of the signing, the deal made Herbert the highest-paid player in NFL history",
         "rejected": true
+      },
+      {
+        "type": "fact",
+        "text": "Herbert was selected sixth overall by the Los Angeles Chargers in the 2020 NFL draft.",
+        "quote": "Herbert was selected sixth overall by the Los Angeles Chargers in the first round of the 2020 NFL draft."
       }
-    ]
+    ],
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
   },
   "career_stats": [
     {

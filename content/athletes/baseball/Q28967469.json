@@ -118,10 +118,6 @@
     {
       "text": "In 2021, he tied the MLB lead in home runs with 48, led in runs scored with 123, and led in total bases with 363.",
       "source_url": "https://en.wikipedia.org/wiki/Vladimir_Guerrero_Jr."
-    },
-    {
-      "text": "He signed a 14-year, $500 million contract extension with the Blue Jays in 2025.",
-      "source_url": "https://en.wikipedia.org/wiki/Vladimir_Guerrero_Jr."
     }
   ],
   "events": [
@@ -149,7 +145,7 @@
     "https://commons.wikimedia.org/wiki/File:Blue_Jays_Vladimir_Guerrero_jogs_back_to_dugout_July_27,_2020_(50161781342)_(cropped).jpg"
   ],
   "review": {
-    "status": "draft",
+    "status": "checked",
     "flags": [
       "awards: Hank Aaron Award (1) is only on Wikidata and left out",
       "awards: Rawlings Gold Glove Award (1) is only on Wikidata and left out",
@@ -175,7 +171,9 @@
       {
         "type": "fact",
         "text": "He signed a 14-year, $500 million contract extension with the Blue Jays in 2025.",
-        "quote": "On April 9, Guerrero signed a 14-year, $500 million extension with the Blue Jays."
+        "quote": "On April 9, Guerrero signed a 14-year, $500 million extension with the Blue Jays.",
+        "rejected": true,
+        "reason": "check: number(s) 2025 not in the quote"
       },
       {
         "type": "event",
@@ -205,7 +203,8 @@
         "quote": "On April 9, Guerrero signed a 14-year, $500 million extension with the Blue Jays.",
         "rejected": true
       }
-    ]
+    ],
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
   },
   "career_stats": [
     {

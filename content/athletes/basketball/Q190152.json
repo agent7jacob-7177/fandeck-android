@@ -311,7 +311,7 @@
     "https://commons.wikimedia.org/wiki/File:Larrybird.jpg"
   ],
   "review": {
-    "status": "draft",
+    "status": "checked",
     "flags": [
       "teams: Indiana Hoosiers men's basketball 1974–1974 is only on Wikidata",
       "teams: Indiana State Sycamores men's basketball 1975–1979 is only on Wikidata",
@@ -320,7 +320,8 @@
       "awards: All-NBA Team (10) is only on Wikidata and left out",
       "awards: NBA All-Star Game Kobe Bryant Most Valuable Player Award (1) is only on Wikidata and left out",
       "awards: NBA Most Valuable Player Award (3) is only on Wikidata and left out",
-      "awards: Bill Russell NBA Finals Most Valuable Player Award (2) is only on Wikidata and left out"
+      "awards: Bill Russell NBA Finals Most Valuable Player Award (2) is only on Wikidata and left out",
+      "record_claim"
     ],
     "evidence": [
       {
@@ -377,7 +378,8 @@
         "text": "Bird announced his retirement from the NBA.",
         "quote": "On August 18, 1992, Bird announced his retirement from the NBA."
       }
-    ]
+    ],
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
   },
   "career_stats": [
     {

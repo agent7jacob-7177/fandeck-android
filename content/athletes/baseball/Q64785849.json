@@ -82,10 +82,6 @@
       "source_url": "https://en.wikipedia.org/wiki/Julio_Rodr%C3%ADguez"
     },
     {
-      "text": "He signed a contract extension with the Mariners worth up to $470 million in 2022.",
-      "source_url": "https://en.wikipedia.org/wiki/Julio_Rodr%C3%ADguez"
-    },
-    {
       "text": "Rodríguez became the first player in MLB history to begin his career with five consecutive 20–20 seasons.",
       "source_url": "https://en.wikipedia.org/wiki/Julio_Rodr%C3%ADguez"
     }
@@ -109,10 +105,11 @@
     "https://commons.wikimedia.org/wiki/File:Julio_Rodr%C3%ADguez.png"
   ],
   "review": {
-    "status": "draft",
+    "status": "checked",
     "flags": [
       "awards: Major League Baseball All-Star Game (3) is only on Wikidata and left out",
-      "awards: Major League Baseball Rookie of the Year Award (1) is only on Wikidata and left out"
+      "awards: Major League Baseball Rookie of the Year Award (1) is only on Wikidata and left out",
+      "record_claim"
     ],
     "evidence": [
       {
@@ -133,7 +130,9 @@
       {
         "type": "fact",
         "text": "He signed a contract extension with the Mariners worth up to $470 million in 2022.",
-        "quote": "On August 26, Rodríguez signed a long-term contract extension with Seattle. The contract lasts at least 8 years and, depending a team option in 2028 and a potential player option in 2030, that could last up to 14 years and be worth $470 million."
+        "quote": "On August 26, Rodríguez signed a long-term contract extension with Seattle. The contract lasts at least 8 years and, depending a team option in 2028 and a potential player option in 2030, that could last up to 14 years and be worth $470 million.",
+        "rejected": true,
+        "reason": "check: number(s) 2022 not in the quote"
       },
       {
         "type": "fact",
@@ -169,7 +168,8 @@
         "quote": "He stole two bases on September 27, joining the 30–30 club for the second time.",
         "rejected": true
       }
-    ]
+    ],
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
   },
   "career_stats": [
     {

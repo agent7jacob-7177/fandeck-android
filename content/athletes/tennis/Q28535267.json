@@ -31,15 +31,15 @@
   "awards": [],
   "facts": [
     {
-      "text": "Marta Kostyuk was born on 28 June 2002.",
-      "source_url": "https://en.wikipedia.org/wiki/Marta_Kostyuk"
-    },
-    {
       "text": "Kostyuk married her fiancé Hryhoriy in November 2023.",
       "source_url": "https://en.wikipedia.org/wiki/Marta_Kostyuk"
     },
     {
       "text": "She became the first Ukrainian woman to reach the semifinals at the French Open.",
+      "source_url": "https://en.wikipedia.org/wiki/Marta_Kostyuk"
+    },
+    {
+      "text": "In January 2017, Kostyuk won the girls' singles title at the Australian Open.",
       "source_url": "https://en.wikipedia.org/wiki/Marta_Kostyuk"
     }
   ],
@@ -75,15 +75,17 @@
     "https://commons.wikimedia.org/wiki/File:Marta_Kostyuk_(2023_US_Open)_20_(cropped).jpg"
   ],
   "review": {
-    "status": "draft",
+    "status": "checked",
     "flags": [
-      "fewer_than_3_facts"
+      "record_claim"
     ],
     "evidence": [
       {
         "type": "fact",
         "text": "Marta Kostyuk was born on 28 June 2002.",
-        "quote": "born 28 June 2002"
+        "quote": "born 28 June 2002",
+        "rejected": true,
+        "reason": "check: only repeats the birth date"
       },
       {
         "type": "fact",
@@ -139,8 +141,14 @@
         "type": "fact",
         "text": "She became the first Ukrainian woman to reach the semifinals at the French Open.",
         "quote": "She was the first-ever Ukrainian woman to reach the semifinals at Roland Garros."
+      },
+      {
+        "type": "fact",
+        "text": "In January 2017, Kostyuk won the girls' singles title at the Australian Open.",
+        "quote": "In January 2017, Kostyuk won the girls' singles title at the Australian Open, defeating Rebeka Masarova in the final."
       }
-    ]
+    ],
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
   },
   "career_stats": [
     {

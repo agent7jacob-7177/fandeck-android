@@ -208,7 +208,7 @@
     "https://commons.wikimedia.org/wiki/File:Ellyse_Perry_2014.jpg"
   ],
   "review": {
-    "status": "draft",
+    "status": "checked",
     "flags": [
       "teams: Australia national cricket team 2008–2015 on Wikidata left out, the infobox names another national side",
       "teams: New South Wales Breakers has 2 spell(s) in the infobox (2007–2019, 2025–present) and 1 on Wikidata (2007–present)",
@@ -225,7 +225,8 @@
       "teams: Australia women's national association football team 2007–present is only on Wikidata",
       "teams: Central Coast Mariners FC W-League 2008–2009 is only on Wikidata",
       "teams: Canberra United FC 2009–2012 is only on Wikidata",
-      "teams: Sydney FC 2012–present is only on Wikidata and left out"
+      "teams: Sydney FC 2012–present is only on Wikidata and left out",
+      "record_claim"
     ],
     "evidence": [
       {
@@ -282,7 +283,8 @@
         "quote": "Days later in a T20I also against India, she became Australia's most capped women's international cricketer, appearing in her 252nd match",
         "rejected": true
       }
-    ]
+    ],
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
   },
   "career_stats": [
     {

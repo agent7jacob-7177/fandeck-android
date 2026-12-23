@@ -40,30 +40,19 @@
   ],
   "facts": [
     {
-      "text": "Andreeva won her first WTA Tour singles title at the 2024 Iași Open.",
-      "source_url": "https://en.wikipedia.org/wiki/Mirra_Andreeva"
-    },
-    {
-      "text": "She won the 2026 French Open singles title, becoming the youngest champion of the tournament since 1992.",
-      "source_url": "https://en.wikipedia.org/wiki/Mirra_Andreeva"
-    },
-    {
       "text": "Andreeva reached a career-high singles ranking of world No. 2 in November 2026.",
       "source_url": "https://en.wikipedia.org/wiki/Mirra_Andreeva"
     },
     {
       "text": "She partnered with Diana Shnaider to win the silver medal in women's doubles at the 2024 Paris Olympics.",
       "source_url": "https://en.wikipedia.org/wiki/Mirra_Andreeva"
-    }
-  ],
-  "events": [
+    },
     {
-      "date": "2022-02",
-      "kind": "debut",
-      "text": "Andreeva made her professional debut at an ITF W15 tournament in Sharm El Sheikh, Egypt.",
+      "text": "Andreeva made her professional debut in February 2022 at a tournament in Sharm El Sheikh, Egypt.",
       "source_url": "https://en.wikipedia.org/wiki/Mirra_Andreeva"
     }
   ],
+  "events": [],
   "links": {
     "wikipedia": "https://en.wikipedia.org/wiki/Mirra_Andreeva",
     "instagram": "_mirraandreeva_"
@@ -74,7 +63,7 @@
     "https://commons.wikimedia.org/wiki/File:Andreeva_M._WMQ23_(53062105200).jpg"
   ],
   "review": {
-    "status": "draft",
+    "status": "checked",
     "flags": [],
     "evidence": [
       {
@@ -86,12 +75,16 @@
       {
         "type": "fact",
         "text": "Andreeva won her first WTA Tour singles title at the 2024 Iași Open.",
-        "quote": "Andreeva captured her first WTA Tour title at the Iași Open, when Elina Avanesyan retired due to injury."
+        "quote": "Andreeva captured her first WTA Tour title at the Iași Open, when Elina Avanesyan retired due to injury.",
+        "rejected": true,
+        "reason": "check: number(s) 2024 not in the quote"
       },
       {
         "type": "fact",
         "text": "She won the 2026 French Open singles title, becoming the youngest champion of the tournament since 1992.",
-        "quote": "In the final, she defeated qualifier Maja Chwalińska in straight sets to win her first major title. She became the youngest French Open champion since Monica Seles in 1992."
+        "quote": "In the final, she defeated qualifier Maja Chwalińska in straight sets to win her first major title. She became the youngest French Open champion since Monica Seles in 1992.",
+        "rejected": true,
+        "reason": "check: number(s) 2026 not in the quote"
       },
       {
         "type": "fact",
@@ -106,7 +99,9 @@
       {
         "type": "event",
         "text": "Andreeva made her professional debut at an ITF W15 tournament in Sharm El Sheikh, Egypt.",
-        "quote": "Andreeva made her professional debut in February 2022 at an ITF W15 tournament in Sharm El Sheikh, Egypt."
+        "quote": "Andreeva made her professional debut in February 2022 at an ITF W15 tournament in Sharm El Sheikh, Egypt.",
+        "rejected": true,
+        "reason": "check: same quote as a kept fact"
       },
       {
         "type": "event",
@@ -131,8 +126,14 @@
         "text": "Andreeva won her first Grand Slam singles title at the French Open.",
         "quote": "In the final, she defeated qualifier Maja Chwalińska in straight sets to win her first major title.",
         "rejected": true
+      },
+      {
+        "type": "fact",
+        "text": "Andreeva made her professional debut in February 2022 at a tournament in Sharm El Sheikh, Egypt.",
+        "quote": "Andreeva made her professional debut in February 2022 at an ITF W15 tournament in Sharm El Sheikh, Egypt."
       }
-    ]
+    ],
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
   },
   "career_stats": [
     {

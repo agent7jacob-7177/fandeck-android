@@ -38,10 +38,6 @@
   ],
   "facts": [
     {
-      "text": "Paolini won her first WTA Tour singles title at the Slovenia Open in September 2021.",
-      "source_url": "https://en.wikipedia.org/wiki/Jasmine_Paolini"
-    },
-    {
       "text": "She won the Olympic gold medal in women's doubles at the 2024 Paris Olympics with partner Sara Errani.",
       "source_url": "https://en.wikipedia.org/wiki/Jasmine_Paolini"
     },
@@ -84,8 +80,10 @@
     "https://commons.wikimedia.org/wiki/File:Transylvania_Open_2022_WTA_250_(52503041088)_(Paolini).jpg"
   ],
   "review": {
-    "status": "draft",
-    "flags": [],
+    "status": "checked",
+    "flags": [
+      "record_claim"
+    ],
     "evidence": [
       {
         "type": "fact",
@@ -102,7 +100,9 @@
       {
         "type": "fact",
         "text": "Paolini won her first WTA Tour singles title at the Slovenia Open in September 2021.",
-        "quote": "In September, Paolini won her first career title at the Slovenia Open in Portorož"
+        "quote": "In September, Paolini won her first career title at the Slovenia Open in Portorož",
+        "rejected": true,
+        "reason": "check: number(s) 2021 not in the quote"
       },
       {
         "type": "fact",
@@ -152,7 +152,8 @@
         "text": "Paolini broke with her longtime coach Renzo Furlan in April 2025 and joined Marc López.",
         "quote": "She broke with longtime coach Renzo Furlan (2020 - Apr 2025) and joined with Marc López"
       }
-    ]
+    ],
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
   },
   "career_stats": [
     {

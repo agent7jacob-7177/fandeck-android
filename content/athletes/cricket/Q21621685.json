@@ -207,10 +207,6 @@
   "awards": [],
   "facts": [
     {
-      "text": "Rashid Khan was born on 20 September 1998.",
-      "source_url": "https://en.wikipedia.org/wiki/Rashid_Khan"
-    },
-    {
       "text": "He made his ODI debut for Afghanistan against Zimbabwe on 18 October 2015.",
       "source_url": "https://en.wikipedia.org/wiki/Rashid_Khan"
     },
@@ -221,19 +217,9 @@
     {
       "text": "He took his maiden T20I five-wicket haul on 10 March 2017 against Ireland.",
       "source_url": "https://en.wikipedia.org/wiki/Rashid_Khan"
-    },
-    {
-      "text": "He surpassed Tim Southee's record for the most wickets in Men's Twenty20 International cricket on 1 September 2025.",
-      "source_url": "https://en.wikipedia.org/wiki/Rashid_Khan"
     }
   ],
   "events": [
-    {
-      "date": "2015-10-18",
-      "kind": "debut",
-      "text": "Rashid Khan made his One Day International debut for Afghanistan against Zimbabwe.",
-      "source_url": "https://en.wikipedia.org/wiki/Rashid_Khan"
-    },
     {
       "date": "2018-06-14",
       "kind": "debut",
@@ -256,7 +242,7 @@
     "https://commons.wikimedia.org/wiki/File:Rashid_Khan.jpg"
   ],
   "review": {
-    "status": "draft",
+    "status": "checked",
     "flags": [
       "teams: Adelaide Strikers is 2017–2023 in the infobox, 2017–present on Wikidata",
       "teams: Sussex County Cricket Club has 2 spell(s) in the infobox (2018–2019, 2021–2022) and 1 on Wikidata (2018–2019)",
@@ -270,13 +256,16 @@
       "teams: MI London 2025–present is only in the infobox",
       "teams: Afghanistan cricket team is 2015–present in the infobox, ?–? on Wikidata",
       "teams: Kabul Zwanan 2018–2018 is only on Wikidata",
-      "infobox: team 'Kabul Zwanan': no Wikidata item for 'Kabul Zwanan'"
+      "infobox: team 'Kabul Zwanan': no Wikidata item for 'Kabul Zwanan'",
+      "record_claim"
     ],
     "evidence": [
       {
         "type": "fact",
         "text": "Rashid Khan was born on 20 September 1998.",
-        "quote": "born 20 September 1998"
+        "quote": "born 20 September 1998",
+        "rejected": true,
+        "reason": "check: only repeats the birth date"
       },
       {
         "type": "fact",
@@ -296,12 +285,16 @@
       {
         "type": "fact",
         "text": "He surpassed Tim Southee's record for the most wickets in Men's Twenty20 International cricket on 1 September 2025.",
-        "quote": "He surpassed Tim Southee's previous record of 164 during a match against the United Arab Emirates in Sharjah on September 1, 2025."
+        "quote": "He surpassed Tim Southee's previous record of 164 during a match against the United Arab Emirates in Sharjah on September 1, 2025.",
+        "rejected": true,
+        "reason": "check: number(s) 20 not in the quote"
       },
       {
         "type": "event",
         "text": "Rashid Khan made his One Day International debut for Afghanistan against Zimbabwe.",
-        "quote": "He made his One Day International (ODI) debut for Afghanistan against Zimbabwe on 18 October 2015."
+        "quote": "He made his One Day International (ODI) debut for Afghanistan against Zimbabwe on 18 October 2015.",
+        "rejected": true,
+        "reason": "check: same quote as a kept fact"
       },
       {
         "type": "event",
@@ -325,7 +318,8 @@
         "quote": "He surpassed Tim Southee's previous record of 164 during a match against the United Arab Emirates in Sharjah on September 1, 2025.",
         "rejected": true
       }
-    ]
+    ],
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
   },
   "career_stats": [
     {

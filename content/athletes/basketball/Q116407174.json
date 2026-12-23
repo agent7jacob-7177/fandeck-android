@@ -80,10 +80,6 @@
   ],
   "facts": [
     {
-      "text": "Stephon Castle was born on November 1, 2004.",
-      "source_url": "https://en.wikipedia.org/wiki/Stephon_Castle"
-    },
-    {
       "text": "He was selected fourth overall by the San Antonio Spurs in the 2024 NBA draft.",
       "source_url": "https://en.wikipedia.org/wiki/Stephon_Castle"
     },
@@ -121,7 +117,7 @@
     "https://commons.wikimedia.org/wiki/File:Stephon_Castle.jpg"
   ],
   "review": {
-    "status": "draft",
+    "status": "checked",
     "flags": [
       "teams: San Antonio Spurs 2024–present is only in the infobox",
       "teams: UConn Huskies men's basketball 2023–2024 is only on Wikidata"
@@ -130,7 +126,9 @@
       {
         "type": "fact",
         "text": "Stephon Castle was born on November 1, 2004.",
-        "quote": "born November 1, 2004"
+        "quote": "born November 1, 2004",
+        "rejected": true,
+        "reason": "check: only repeats the birth date"
       },
       {
         "type": "fact",
@@ -193,7 +191,8 @@
         "text": "Castle helped lead the UConn Huskies to win the 2024 NCAA national championship.",
         "quote": "He helped lead the UConn Huskies to win the 2024 NCAA national championship"
       }
-    ]
+    ],
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
   },
   "career_stats": [
     {

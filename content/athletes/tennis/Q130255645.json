@@ -31,10 +31,6 @@
   "awards": [],
   "facts": [
     {
-      "text": "Rafael Jódar Camacho was born on 17 September 2006 in Madrid, Spain.",
-      "source_url": "https://en.wikipedia.org/wiki/Rafael_J%C3%B3dar"
-    },
-    {
       "text": "He attended the University of Virginia in 2024 before turning professional full-time.",
       "source_url": "https://en.wikipedia.org/wiki/Rafael_J%C3%B3dar"
     },
@@ -52,12 +48,6 @@
     }
   ],
   "events": [
-    {
-      "date": "2024-09",
-      "kind": "milestone",
-      "text": "Jódar won the boys' singles title at the 2024 US Open.",
-      "source_url": "https://en.wikipedia.org/wiki/Rafael_J%C3%B3dar"
-    },
     {
       "date": "2026-01",
       "kind": "debut",
@@ -81,7 +71,7 @@
     "https://commons.wikimedia.org/wiki/File:Rafael_J%C3%B3dar_Roland_Garros_2026_(cropped).jpg"
   ],
   "review": {
-    "status": "draft",
+    "status": "checked",
     "flags": [
       "birth_place: Madrid in the infobox, Leganés on Wikidata"
     ],
@@ -89,7 +79,9 @@
       {
         "type": "fact",
         "text": "Rafael Jódar Camacho was born on 17 September 2006 in Madrid, Spain.",
-        "quote": "Rafael Jódar Camacho was born on 17 September 2006 in Madrid, Spain."
+        "quote": "Rafael Jódar Camacho was born on 17 September 2006 in Madrid, Spain.",
+        "rejected": true,
+        "reason": "check: only repeats the birth date"
       },
       {
         "type": "fact",
@@ -114,7 +106,9 @@
       {
         "type": "event",
         "text": "Jódar won the boys' singles title at the 2024 US Open.",
-        "quote": "In September, he was crowned champion in the boys' singles category at the 2024 US Open"
+        "quote": "In September, he was crowned champion in the boys' singles category at the 2024 US Open",
+        "rejected": true,
+        "reason": "check: repeats another item"
       },
       {
         "type": "event",
@@ -138,7 +132,8 @@
         "quote": "On the 2nd of November, just 287 days after his ATP Tour-level debut, Jódar made his debut inside the top 10, breaking the previous record held by Gustavo Kuerten",
         "rejected": true
       }
-    ]
+    ],
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
   },
   "career_stats": [
     {

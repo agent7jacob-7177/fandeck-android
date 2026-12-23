@@ -116,11 +116,12 @@
     "https://commons.wikimedia.org/wiki/File:Rishabh_Pant_(29693622367)_(cropped).jpg"
   ],
   "review": {
-    "status": "draft",
+    "status": "checked",
     "flags": [
       "teams: Delhi Capitals has 2 spell(s) in the infobox (2016–2024, 2027–present) and 1 on Wikidata (2016–present)",
       "teams: Lucknow Super Giants 2025–2026 is only in the infobox",
-      "teams: India cricket team is 2017–present in the infobox, ?–? on Wikidata"
+      "teams: India cricket team is 2017–present in the infobox, ?–? on Wikidata",
+      "record_claim"
     ],
     "evidence": [
       {
@@ -170,7 +171,8 @@
         "quote": "On 30 December 2022, Pant was involved in a near-fatal car crash on the Delhi-Dehradun Expressway at Narsan Kalan village near Roorkee.",
         "rejected": true
       }
-    ]
+    ],
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
   },
   "career_stats": [
     {

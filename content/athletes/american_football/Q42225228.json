@@ -104,10 +104,6 @@
       "source_url": "https://en.wikipedia.org/wiki/Trevor_Lawrence"
     },
     {
-      "text": "Lawrence signed a five-year, $275 million contract extension with the Jaguars on June 14, 2024.",
-      "source_url": "https://en.wikipedia.org/wiki/Trevor_Lawrence"
-    },
-    {
       "text": "Lawrence married Marissa Mowry on April 10, 2021.",
       "source_url": "https://en.wikipedia.org/wiki/Trevor_Lawrence"
     },
@@ -135,7 +131,7 @@
     "https://commons.wikimedia.org/wiki/File:Trevor_Lawrence_SEP2022_(cropped).jpg"
   ],
   "review": {
-    "status": "draft",
+    "status": "checked",
     "flags": [
       "teams: Clemson Tigers football 2018–2020 is only on Wikidata"
     ],
@@ -154,7 +150,9 @@
       {
         "type": "fact",
         "text": "Lawrence signed a five-year, $275 million contract extension with the Jaguars on June 14, 2024.",
-        "quote": "On June 14, he signed a five-year, $275 million contract extension with $142 million guaranteed, which tied him with Joe Burrow as the highest paid player in NFL history at the time of the signing."
+        "quote": "On June 14, he signed a five-year, $275 million contract extension with $142 million guaranteed, which tied him with Joe Burrow as the highest paid player in NFL history at the time of the signing.",
+        "rejected": true,
+        "reason": "check: number(s) 2024 not in the quote"
       },
       {
         "type": "fact",
@@ -195,7 +193,8 @@
         "text": "In 2019, Lawrence won the National Championship Game as a freshman with the Clemson Tigers.",
         "quote": "he won the 2019 National Championship Game as a freshman with the Clemson Tigers"
       }
-    ]
+    ],
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
   },
   "career_stats": [
     {

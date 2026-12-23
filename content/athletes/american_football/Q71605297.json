@@ -100,9 +100,10 @@
     "https://commons.wikimedia.org/wiki/File:Brock_Purdy_2026.jpg"
   ],
   "review": {
-    "status": "draft",
+    "status": "checked",
     "flags": [
-      "teams: Iowa State Cyclones football 2018–2022 is only on Wikidata"
+      "teams: Iowa State Cyclones football 2018–2022 is only on Wikidata",
+      "record_claim"
     ],
     "evidence": [
       {
@@ -162,7 +163,8 @@
         "quote": "In Week 6, Purdy became the NFL career passer rating record holder after surpassing the required minimum 1,500 pass attempts in a 23–17 win over the Commanders on Monday Night Football.",
         "rejected": true
       }
-    ]
+    ],
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
   },
   "career_stats": [
     {

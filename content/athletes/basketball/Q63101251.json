@@ -159,10 +159,6 @@
   ],
   "facts": [
     {
-      "text": "Jacquelyn Young was born on September 16, 1997.",
-      "source_url": "https://en.wikipedia.org/wiki/Jackie_Young"
-    },
-    {
       "text": "Young finished as the leading scorer in Indiana high school history with 3,268 points.",
       "source_url": "https://en.wikipedia.org/wiki/Jackie_Young"
     },
@@ -176,18 +172,6 @@
     }
   ],
   "events": [
-    {
-      "date": "2019",
-      "kind": "debut",
-      "text": "Young was drafted first overall by the Las Vegas Aces in the 2019 WNBA draft.",
-      "source_url": "https://en.wikipedia.org/wiki/Jackie_Young"
-    },
-    {
-      "date": "2021",
-      "kind": "other",
-      "text": "Young signed with the Perth Lynx for the 2021–22 WNBL season.",
-      "source_url": "https://en.wikipedia.org/wiki/Jackie_Young"
-    },
     {
       "date": "2024",
       "kind": "milestone",
@@ -206,20 +190,23 @@
     "https://commons.wikimedia.org/wiki/File:Jackie_Young.jpg"
   ],
   "review": {
-    "status": "draft",
+    "status": "checked",
     "flags": [
       "teams: Elazığ İl Özel İdarespor 2020–2020 is only in the infobox",
       "teams: A.S. Ramat Hasharon 2020–2021 is only in the infobox",
       "teams: Perth Lynx 2021–2022 is only in the infobox",
       "teams: Laces BC 2025–present is only in the infobox",
       "teams: Notre Dame Fighting Irish women's basketball 2015–2019 is only on Wikidata",
-      "infobox: WNBA All-Star: the infobox says 5×, but names 2 years"
+      "infobox: WNBA All-Star: the infobox says 5×, but names 2 years",
+      "record_claim"
     ],
     "evidence": [
       {
         "type": "fact",
         "text": "Jacquelyn Young was born on September 16, 1997.",
-        "quote": "Jacquelyn Young (born September 16, 1997)"
+        "quote": "Jacquelyn Young (born September 16, 1997)",
+        "rejected": true,
+        "reason": "check: only repeats the birth date"
       },
       {
         "type": "fact",
@@ -245,7 +232,9 @@
       {
         "type": "event",
         "text": "Young was drafted first overall by the Las Vegas Aces in the 2019 WNBA draft.",
-        "quote": "She was drafted first overall by the Las Vegas Aces in the 2019 WNBA draft"
+        "quote": "She was drafted first overall by the Las Vegas Aces in the 2019 WNBA draft",
+        "rejected": true,
+        "reason": "check: same quote as a kept fact"
       },
       {
         "type": "event",
@@ -262,14 +251,17 @@
       {
         "type": "event",
         "text": "Young signed with the Perth Lynx for the 2021–22 WNBL season.",
-        "quote": "On August 3, 2021, Young signed with the Perth Lynx in Australia for the 2021–22 WNBL season"
+        "quote": "On August 3, 2021, Young signed with the Perth Lynx in Australia for the 2021–22 WNBL season",
+        "rejected": true,
+        "reason": "check: transfer that repeats a team spell"
       },
       {
         "type": "event",
         "text": "Young won a gold medal in 5x5 basketball at the 2024 Summer Olympics.",
         "quote": "In 2024, she won the gold medal in 5x5 basketball at the 2024 Summer Olympics"
       }
-    ]
+    ],
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
   },
   "career_stats": [
     {

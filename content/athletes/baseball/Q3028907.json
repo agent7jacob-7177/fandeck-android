@@ -217,18 +217,6 @@
   ],
   "events": [
     {
-      "date": "2006",
-      "kind": "other",
-      "text": "Scherzer was selected with the 11th overall pick of the 2006 amateur draft by the Arizona Diamondbacks.",
-      "source_url": "https://en.wikipedia.org/wiki/Max_Scherzer"
-    },
-    {
-      "date": "2008",
-      "kind": "debut",
-      "text": "Scherzer made his MLB debut with the Arizona Diamondbacks.",
-      "source_url": "https://en.wikipedia.org/wiki/Max_Scherzer"
-    },
-    {
       "date": "2009-12",
       "kind": "other",
       "text": "Scherzer was traded to the Detroit Tigers in December 2009.",
@@ -252,7 +240,7 @@
     "https://commons.wikimedia.org/wiki/File:Max_Scherzer_pitching,_March_30,_2023_(1)_(cropped).jpg"
   ],
   "review": {
-    "status": "draft",
+    "status": "checked",
     "flags": [
       "positions: pitcher in the infobox, starting pitcher on Wikidata",
       "teams: Toronto Blue Jays is 2025–2026 in the infobox, 2025–present on Wikidata",
@@ -289,12 +277,16 @@
       {
         "type": "event",
         "text": "Scherzer was selected with the 11th overall pick of the 2006 amateur draft by the Arizona Diamondbacks.",
-        "quote": "The Arizona Diamondbacks selected Scherzer with the 11th overall pick of the 2006 amateur draft."
+        "quote": "The Arizona Diamondbacks selected Scherzer with the 11th overall pick of the 2006 amateur draft.",
+        "rejected": true,
+        "reason": "check: same quote as a kept fact"
       },
       {
         "type": "event",
         "text": "Scherzer made his MLB debut with the Arizona Diamondbacks.",
-        "quote": "He made his MLB debut with the Diamondbacks in 2008."
+        "quote": "He made his MLB debut with the Diamondbacks in 2008.",
+        "rejected": true,
+        "reason": "check: same quote as a kept fact"
       },
       {
         "type": "event",
@@ -312,7 +304,8 @@
         "text": "Scherzer won the World Series with the Washington Nationals.",
         "quote": "winning with the Nationals in 2019"
       }
-    ]
+    ],
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
   },
   "career_stats": [
     {

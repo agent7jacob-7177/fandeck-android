@@ -41,25 +41,9 @@
     {
       "text": "Tiafoe made his ATP Tour main-draw debut at the 2014 Washington Open at age 16 and a half.",
       "source_url": "https://en.wikipedia.org/wiki/Frances_Tiafoe"
-    },
-    {
-      "text": "He won his first ATP Tour title at the 2018 Delray Beach Open.",
-      "source_url": "https://en.wikipedia.org/wiki/Frances_Tiafoe"
     }
   ],
   "events": [
-    {
-      "date": "2013",
-      "kind": "milestone",
-      "text": "Tiafoe won the Orange Bowl, becoming the youngest-ever boys' singles champion.",
-      "source_url": "https://en.wikipedia.org/wiki/Frances_Tiafoe"
-    },
-    {
-      "date": "2014",
-      "kind": "debut",
-      "text": "Tiafoe made his ATP Tour main-draw debut at the Washington Open.",
-      "source_url": "https://en.wikipedia.org/wiki/Frances_Tiafoe"
-    },
     {
       "date": "2026-09-14",
       "kind": "milestone",
@@ -78,8 +62,10 @@
     "https://commons.wikimedia.org/wiki/File:Tiafoe_EBN17_(3)_(35716381482).jpg"
   ],
   "review": {
-    "status": "draft",
-    "flags": [],
+    "status": "checked",
+    "flags": [
+      "record_claim"
+    ],
     "evidence": [
       {
         "type": "fact",
@@ -105,17 +91,23 @@
       {
         "type": "fact",
         "text": "He won his first ATP Tour title at the 2018 Delray Beach Open.",
-        "quote": "The following week, Tiafoe entered the Delray Beach Open as a wildcard and won his first ATP title after beating Peter Gojowczyk in the final."
+        "quote": "The following week, Tiafoe entered the Delray Beach Open as a wildcard and won his first ATP title after beating Peter Gojowczyk in the final.",
+        "rejected": true,
+        "reason": "check: number(s) 2018 not in the quote"
       },
       {
         "type": "event",
         "text": "Tiafoe won the Orange Bowl, becoming the youngest-ever boys' singles champion.",
-        "quote": "At 15, Tiafoe won the 2013 Orange Bowl, the tournament's youngest-ever boys' singles champion."
+        "quote": "At 15, Tiafoe won the 2013 Orange Bowl, the tournament's youngest-ever boys' singles champion.",
+        "rejected": true,
+        "reason": "check: same quote as a kept fact"
       },
       {
         "type": "event",
         "text": "Tiafoe made his ATP Tour main-draw debut at the Washington Open.",
-        "quote": "Tiafoe made his ATP Tour main-draw debut at the age of 16 and a half after being granted a wildcard by his home tournament, the 2014 Washington Open."
+        "quote": "Tiafoe made his ATP Tour main-draw debut at the age of 16 and a half after being granted a wildcard by his home tournament, the 2014 Washington Open.",
+        "rejected": true,
+        "reason": "check: same quote as a kept fact"
       },
       {
         "type": "event",
@@ -134,7 +126,8 @@
         "text": "Tiafoe achieved a career-high ranking of world No. 8.",
         "quote": "His performance in the US Open gave Tiafoe a career-high ranking of world No. 8 on 14 September 2026."
       }
-    ]
+    ],
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
   },
   "career_stats": [
     {

@@ -132,10 +132,6 @@
   ],
   "facts": [
     {
-      "text": "Tatís recorded his first three-homer game in his career on June 25, 2021.",
-      "source_url": "https://en.wikipedia.org/wiki/Fernando_Tat%C3%ADs_Jr."
-    },
-    {
       "text": "Tatís stole his 100th career base on May 3, 2025.",
       "source_url": "https://en.wikipedia.org/wiki/Fernando_Tat%C3%ADs_Jr."
     },
@@ -162,12 +158,6 @@
       "source_url": "https://en.wikipedia.org/wiki/Fernando_Tat%C3%ADs_Jr."
     },
     {
-      "date": "2022-08-12",
-      "kind": "other",
-      "text": "Tatís was suspended for 80 games for using a performance-enhancing substance.",
-      "source_url": "https://en.wikipedia.org/wiki/Fernando_Tat%C3%ADs_Jr."
-    },
-    {
       "date": "2025-05-03",
       "kind": "milestone",
       "text": "Tatís stole his 100th career base.",
@@ -185,7 +175,7 @@
     "https://commons.wikimedia.org/wiki/File:Padres_Visit_3rd_MAW_Marines_at_Miramar_(2)_(cropped).jpg"
   ],
   "review": {
-    "status": "draft",
+    "status": "checked",
     "flags": [
       "teams: Arizona League Padres 2016–2016 is only on Wikidata",
       "teams: Tri-City Dust Devils 2016–2016 is only on Wikidata",
@@ -217,7 +207,9 @@
       {
         "type": "fact",
         "text": "Tatís recorded his first three-homer game in his career on June 25, 2021.",
-        "quote": "On June 25, Tatís had his first three-homer game in his career against the Arizona Diamondbacks"
+        "quote": "On June 25, Tatís had his first three-homer game in his career against the Arizona Diamondbacks",
+        "rejected": true,
+        "reason": "check: number(s) 2021 not in the quote"
       },
       {
         "type": "fact",
@@ -243,7 +235,9 @@
       {
         "type": "event",
         "text": "Tatís was suspended for 80 games for using a performance-enhancing substance.",
-        "quote": "On August 12, 2022, Tatís was suspended for 80 games after testing positive for Clostebol, an anabolic steroid."
+        "quote": "On August 12, 2022, Tatís was suspended for 80 games after testing positive for Clostebol, an anabolic steroid.",
+        "rejected": true,
+        "reason": "check: same quote as a kept fact"
       },
       {
         "type": "event",
@@ -260,7 +254,8 @@
         "text": "Tatís won Platinum Glove Awards in 2023 and 2025.",
         "quote": "Tatís has won Platinum Glove Awards in 2023 and 2025."
       }
-    ]
+    ],
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
   },
   "career_stats": [
     {

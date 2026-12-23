@@ -152,10 +152,6 @@
   ],
   "facts": [
     {
-      "text": "Josh Hart was born on March 6, 1995.",
-      "source_url": "https://en.wikipedia.org/wiki/Josh_Hart"
-    },
-    {
       "text": "Hart was selected 30th overall in the 2017 NBA draft by the Utah Jazz and immediately traded to the Los Angeles Lakers.",
       "source_url": "https://en.wikipedia.org/wiki/Josh_Hart"
     },
@@ -174,12 +170,6 @@
   ],
   "events": [
     {
-      "date": "2017",
-      "kind": "debut",
-      "text": "Josh Hart was selected in the first round of the NBA draft by the Utah Jazz and traded to the Lakers.",
-      "source_url": "https://en.wikipedia.org/wiki/Josh_Hart"
-    },
-    {
       "date": "2019-07-06",
       "kind": "other",
       "text": "Hart was traded to the New Orleans Pelicans as part of a package for Anthony Davis.",
@@ -196,20 +186,23 @@
     "https://commons.wikimedia.org/wiki/File:Josh_Hart_-_52977163784_(cropped).jpg"
   ],
   "review": {
-    "status": "draft",
+    "status": "checked",
     "flags": [
       "teams: Los Angeles Lakers is 2017–2019 in the infobox, ?–? on Wikidata",
       "teams: South Bay Lakers 2017–2018 is only in the infobox",
       "teams: New Orleans Pelicans 2019–2022 is only in the infobox",
       "teams: Portland Trail Blazers 2022–2023 is only in the infobox",
       "teams: New York Knicks 2023–present is only in the infobox",
-      "teams: Villanova Wildcats men's basketball 2013–2017 is only on Wikidata"
+      "teams: Villanova Wildcats men's basketball 2013–2017 is only on Wikidata",
+      "record_claim"
     ],
     "evidence": [
       {
         "type": "fact",
         "text": "Josh Hart was born on March 6, 1995.",
-        "quote": "Joshua Aaron Hart (born March 6, 1995)"
+        "quote": "Joshua Aaron Hart (born March 6, 1995)",
+        "rejected": true,
+        "reason": "check: only repeats the birth date"
       },
       {
         "type": "fact",
@@ -234,7 +227,9 @@
       {
         "type": "event",
         "text": "Josh Hart was selected in the first round of the NBA draft by the Utah Jazz and traded to the Lakers.",
-        "quote": "Hart was selected in the first round of the 2017 NBA draft with the 30th overall pick by the Utah Jazz, but was immediately traded to the Los Angeles Lakers."
+        "quote": "Hart was selected in the first round of the 2017 NBA draft with the 30th overall pick by the Utah Jazz, but was immediately traded to the Los Angeles Lakers.",
+        "rejected": true,
+        "reason": "check: same quote as a kept fact"
       },
       {
         "type": "event",
@@ -259,7 +254,8 @@
         "quote": "In Game 5 of the NBA Finals, Hart helped the Knicks achieve a 94–90 win in Game 5 and close out the NBA Finals against the San Antonio Spurs, 4–1, securing the Knicks' first NBA championship in 53 years.",
         "rejected": true
       }
-    ]
+    ],
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
   },
   "career_stats": [
     {

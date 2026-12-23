@@ -59,15 +59,15 @@
   ],
   "facts": [
     {
-      "text": "Jacob Misiorowski was born on April 3, 2002, in Blue Springs, Missouri.",
-      "source_url": "https://en.wikipedia.org/wiki/Jacob_Misiorowski"
-    },
-    {
       "text": "Misiorowski was selected 63rd overall by the Milwaukee Brewers in the 2022 MLB draft.",
       "source_url": "https://en.wikipedia.org/wiki/Jacob_Misiorowski"
     },
     {
       "text": "In 2026, Misiorowski set the record for the fastest pitch thrown by a starting pitcher since tracking began in 2008.",
+      "source_url": "https://en.wikipedia.org/wiki/Jacob_Misiorowski"
+    },
+    {
+      "text": "Misiorowski was promoted to the Major Leagues for the first time on June 12, 2025.",
       "source_url": "https://en.wikipedia.org/wiki/Jacob_Misiorowski"
     }
   ],
@@ -107,16 +107,19 @@
     "https://commons.wikimedia.org/wiki/File:Jacob_Misiorowski.jpg"
   ],
   "review": {
-    "status": "draft",
+    "status": "checked",
     "flags": [
       "awards: Major League Baseball All-Star Game (1) is only on Wikidata and left out",
-      "no_photo"
+      "no_photo",
+      "record_claim"
     ],
     "evidence": [
       {
         "type": "fact",
         "text": "Jacob Misiorowski was born on April 3, 2002, in Blue Springs, Missouri.",
-        "quote": "Jacob Walter Misiorowski was born to Tom and Crystal Misiorowski on April 3, 2002, in Blue Springs, Missouri."
+        "quote": "Jacob Walter Misiorowski was born to Tom and Crystal Misiorowski on April 3, 2002, in Blue Springs, Missouri.",
+        "rejected": true,
+        "reason": "check: only repeats the birth date"
       },
       {
         "type": "fact",
@@ -165,8 +168,14 @@
         "text": "Misiorowski was announced as the unanimous winner of the National League Cy Young Award.",
         "quote": "On November 11, Misiorowski was announced as the winner of the award in a unanimous vote.",
         "rejected": true
+      },
+      {
+        "type": "fact",
+        "text": "Misiorowski was promoted to the Major Leagues for the first time on June 12, 2025.",
+        "quote": "On June 12, 2025, Misiorowski was promoted to the Major Leagues for the first time."
       }
-    ]
+    ],
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
   },
   "career_stats": [
     {

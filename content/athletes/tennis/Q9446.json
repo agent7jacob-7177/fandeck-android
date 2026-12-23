@@ -110,12 +110,6 @@
   ],
   "events": [
     {
-      "date": "1988",
-      "kind": "debut",
-      "text": "Pete Sampras turned professional at the age of 16.",
-      "source_url": "https://en.wikipedia.org/wiki/Pete_Sampras"
-    },
-    {
       "date": "2003-08",
       "kind": "retirement",
       "text": "Sampras officially announced his retirement from professional tennis.",
@@ -133,8 +127,10 @@
     "https://commons.wikimedia.org/wiki/File:Pete_Sampras_(2008)_1,_cropped.jpg"
   ],
   "review": {
-    "status": "draft",
-    "flags": [],
+    "status": "checked",
+    "flags": [
+      "record_claim"
+    ],
     "evidence": [
       {
         "type": "fact",
@@ -159,7 +155,9 @@
       {
         "type": "event",
         "text": "Pete Sampras turned professional at the age of 16.",
-        "quote": "Sampras turned professional in 1988, at the age of 16"
+        "quote": "Sampras turned professional in 1988, at the age of 16",
+        "rejected": true,
+        "reason": "check: same quote as a kept fact"
       },
       {
         "type": "event",
@@ -184,7 +182,8 @@
         "text": "Sampras officially announced his retirement from professional tennis.",
         "quote": "he did not officially announce his retirement until August 2003"
       }
-    ]
+    ],
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
   },
   "career_stats": [
     {
