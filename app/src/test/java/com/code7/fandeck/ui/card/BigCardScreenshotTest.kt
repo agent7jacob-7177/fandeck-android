@@ -39,12 +39,14 @@ import coil3.request.ErrorResult
 import coil3.request.ImageRequest
 import com.code7.fandeck.data.model.Athlete
 import com.code7.fandeck.data.model.Award
+import com.code7.fandeck.data.model.CareerStats
 import com.code7.fandeck.data.model.ContentIndex
 import com.code7.fandeck.data.model.PartialDate
 import com.code7.fandeck.data.model.SportConfig
 import com.code7.fandeck.data.model.TeamKind
 import com.code7.fandeck.data.model.TeamSpell
 import com.code7.fandeck.domain.yearFace
+import com.code7.fandeck.ui.A11yChecks.talkBackWalk
 import com.code7.fandeck.ui.theme.FanDeckTheme
 import com.code7.fandeck.ui.theme.TableTokens
 import com.code7.fandeck.ui.theme.tableGradient
@@ -197,6 +199,50 @@ class BigCardScreenshotTest {
         composeTestRule
             .onNodeWithContentDescription("Runs: 28,867 · Test 9,230 · ODI 15,449 · T20I 4,188")
             .assertExists()
+    }
+
+    @Test
+    fun tennisRankingShowsAndIsReadAsOne() {
+        val alcaraz = sportAthlete("Q85518537")
+        composeTestRule.setContent { BigCard(alcaraz, multiSportIndex.first { it.id == alcaraz.sport }, null) }
+        composeTestRule.onNodeWithText("World No. 3").assertIsDisplayed()
+        composeTestRule.onNodeWithText("9 Nov 2026").assertIsDisplayed()
+        composeTestRule.onNodeWithText("Singles · 14 Dec 2026").assertIsDisplayed()
+        val stops = composeTestRule.talkBackWalk()
+        val rankingStop = stops.single { it.text.contains("World No. 3") }
+        assertEquals("World No. 3, 9 Nov 2026", rankingStop.text)
+    }
+
+    @Test
+    fun tennisWithoutRankingShowsCoversAlone() {
+        val alcaraz = sportAthlete("Q85518537")
+        val retired = alcaraz.copy(careerStats = alcaraz.careerStats.filter { it.scope != "Ranking" })
+        assertNull(currentRanking(retired))
+        composeTestRule.setContent { BigCard(retired, multiSportIndex.first { it.id == retired.sport }, null) }
+        composeTestRule.onNodeWithText("World No.", substring = true).assertDoesNotExist()
+        composeTestRule.onNodeWithText("Singles · 14 Dec 2026").assertIsDisplayed()
+    }
+
+    @Test
+    fun clubAthleteWithCareerStatsShowsNoRanking() {
+        val kohli = sportAthlete("Q213854")
+        val withRankingBlock =
+            kohli.copy(
+                careerStats =
+                    kohli.careerStats +
+                        CareerStats(
+                            scope = "Ranking",
+                            stats = mapOf("current_ranking" to "1"),
+                            asOf = PartialDate("2026-11-09"),
+                        ),
+            )
+        assertNull(currentRanking(kohli))
+        assertNull(currentRanking(withRankingBlock))
+        composeTestRule.setContent {
+            BigCard(withRankingBlock, multiSportIndex.first { it.id == withRankingBlock.sport }, null)
+        }
+        composeTestRule.onNodeWithText("World No.", substring = true).assertDoesNotExist()
+        composeTestRule.onNodeWithText("Now · Royal Challengers Bengaluru").assertIsDisplayed()
     }
 
     @Test
