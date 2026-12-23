@@ -52,6 +52,24 @@ class TableCardScreenshotTest {
     @Test
     fun photoLight() = render("photo_light", darkTheme = false) { TableCard(withPhoto, WIDTH) }
 
+    @Test
+    fun pinnedWithAlertsDescription() {
+        composeTestRule.setContent {
+            FanDeckTheme(darkTheme = false) {
+                Row {
+                    TableCard(noPhoto, WIDTH, pinned = true, alertsOn = true)
+                    TableCard(noPhoto, WIDTH, pinned = true, alertsOn = false)
+                }
+            }
+        }
+        composeTestRule
+            .onNodeWithContentDescription("Sunil Chhetri, forward, India, Soccer, pinned, alerts on")
+            .assertExists()
+        composeTestRule
+            .onNodeWithContentDescription("Sunil Chhetri, forward, India, Soccer, pinned")
+            .assertExists()
+    }
+
     /** A photo with a focus low in the picture: the crop follows it (task 2116). */
     @Test
     fun focusLight() =
@@ -76,6 +94,26 @@ class TableCardScreenshotTest {
 
     @Test
     fun pinnedDark() = render("pinned_dark", darkTheme = true) { TableCard(noPhoto, WIDTH, pinned = true) }
+
+    /** The bell beside the tags a pinned card can carry, and on the smallest card (task 2261). */
+    @Test
+    fun pinnedAlertsLight() = render("pinned_alerts_light", darkTheme = false) { AlertCards() }
+
+    @Test
+    fun pinnedAlertsDark() = render("pinned_alerts_dark", darkTheme = true) { AlertCards() }
+
+    @Composable
+    private fun AlertCards() {
+        TableCard(sportCard("cricket"), WIDTH, pinned = true, alertsOn = true)
+        TableCard(
+            sportCard("american_football").copy(reviewed = false),
+            WIDTH,
+            pinned = true,
+            alertsOn = true,
+            badge = "+2 goals",
+        )
+        TableCard(noPhoto, 56.dp, pinned = true, alertsOn = true)
+    }
 
     @Test
     fun wildcardLight() = render("wildcard_light", darkTheme = false) { TableCard(withPhoto, WIDTH, wildcard = true) }

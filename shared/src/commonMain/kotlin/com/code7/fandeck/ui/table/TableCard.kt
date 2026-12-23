@@ -58,10 +58,12 @@ import com.code7.fandeck.resources.deck_card_unreviewed_description
 import com.code7.fandeck.resources.table_card_back_letter
 import com.code7.fandeck.resources.table_card_description_part
 import com.code7.fandeck.resources.table_card_description_pinned
+import com.code7.fandeck.resources.table_card_description_pinned_alerts
 import com.code7.fandeck.resources.table_card_description_wildcard
 import com.code7.fandeck.resources.table_card_meta
 import com.code7.fandeck.resources.table_card_wildcard
 import com.code7.fandeck.ui.card.FocusedPhoto
+import com.code7.fandeck.ui.pin.PinAlertBell
 import com.code7.fandeck.ui.theme.EllipseFractions
 import com.code7.fandeck.ui.theme.SportStyle
 import com.code7.fandeck.ui.theme.TableColorStop
@@ -130,6 +132,8 @@ private object Css {
     const val PIN = 2.24f
     const val PIN_RISE = 0.71f
     const val PIN_ICON_SIZE = 1.22f
+    const val PIN_BELL = 1.05f
+    const val PIN_BELL_GLYPH = 0.66f
     const val PIN_SHADOW_BLUR = 0.41f
     const val PIN_SHADOW_DROP = 0.31f
     const val PIN_SHADOW_ALPHA = 0.5f
@@ -197,13 +201,14 @@ fun TableCard(
     width: Dp,
     modifier: Modifier = Modifier,
     pinned: Boolean = false,
+    alertsOn: Boolean = false,
     wildcard: Boolean = false,
     badge: String? = null,
     textScale: Float = 1f,
 ) {
     val em = width / Css.EM_PER_WIDTH
     val sport = sportStyle(athlete.sport)
-    val description = cardDescription(athlete, sport, pinned, wildcard, badge)
+    val description = cardDescription(athlete, sport, pinned, alertsOn, wildcard, badge)
     Box(
         modifier =
             modifier
@@ -225,7 +230,7 @@ fun TableCard(
         }
         // An unreviewed athlete (live, or from a downloaded pack: task 534) carries the search's tag.
         if (wildcard || !athlete.reviewed) with(Overlays) { Tags(em, wildcard, unreviewed = !athlete.reviewed) }
-        if (pinned) with(Overlays) { PinHead(em) }
+        if (pinned) with(Overlays) { PinHead(em, alertsOn) }
         if (badge != null) with(Overlays) { Badge(badge, em) }
     }
 }
@@ -492,7 +497,10 @@ private object Overlays {
     }
 
     @Composable
-    fun BoxScope.PinHead(em: Dp) {
+    fun BoxScope.PinHead(
+        em: Dp,
+        alertsOn: Boolean = false,
+    ) {
         val diameter = em * Css.PIN
         Box(
             modifier =
@@ -523,6 +531,13 @@ private object Overlays {
                 contentDescription = null,
                 modifier = Modifier.size(em * Css.PIN_ICON_SIZE),
             )
+            if (alertsOn) {
+                PinAlertBell(
+                    size = em * Css.PIN_BELL,
+                    glyphSize = em * Css.PIN_BELL_GLYPH,
+                    modifier = Modifier.align(Alignment.BottomEnd),
+                )
+            }
         }
     }
 
@@ -588,6 +603,7 @@ private fun cardDescription(
     athlete: Athlete,
     sport: SportStyle?,
     pinned: Boolean,
+    alertsOn: Boolean,
     wildcard: Boolean,
     badge: String?,
 ): String {
@@ -597,7 +613,11 @@ private fun cardDescription(
             athlete.positions.firstOrNull(),
             athlete.countries.firstOrNull(),
             sport?.let { stringResource(it.longName) },
-            if (pinned) stringResource(Res.string.table_card_description_pinned) else null,
+            when {
+                pinned && alertsOn -> stringResource(Res.string.table_card_description_pinned_alerts)
+                pinned -> stringResource(Res.string.table_card_description_pinned)
+                else -> null
+            },
             if (wildcard) stringResource(Res.string.table_card_description_wildcard) else null,
             if (!athlete.reviewed) stringResource(Res.string.deck_card_unreviewed_description) else null,
             // The badge is what changed since the card was last opened ("+3 goals"): read it too.
