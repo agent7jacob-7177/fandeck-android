@@ -21,7 +21,9 @@ from __future__ import annotations
 
 import re
 import sys
+import unicodedata
 import urllib.parse
+from datetime import date
 from pathlib import Path
 from typing import Callable
 
@@ -63,6 +65,24 @@ CANON = {
 # Parts of an honours list that are not what the athlete won as a professional player.
 SKIPPED_SECTIONS = re.compile(r"record|college|ncaa|international|olympic|high school|coach|executive|owner|manag", re.I)
 LEAGUES = ("MLB", "NPB")
+# Wikidata's names of awards that every infobox lists under its own name. With an honours list they are left out:
+# they would show the award twice, or one the player never won.
+IN_INFOBOX = re.compile(
+    r"(W?NBA|Major League Baseball|National Football League|Nippon Professional Baseball) .*Most Valuable Player( Award)?"
+    r"|Bill Russell NBA Finals Most Valuable Player Award|(League Championship|World) Series Most Valuable Player Award"
+    r"|Super Bowl Most Valuable Player Award|W?NBA Rookie of the Year Award|W?NBA All-Rookie Team|All-W?NBA Team"
+    r"|W?NBA All-Defensive Team|Major League Baseball All-Star Game|Major League Baseball Rookie of the Year Award"
+    r"|Major League Baseball Comeback Player of the Year Award|Rawlings Gold Glove Award|Cy Young Award|Hank Aaron Award"
+    r"|All-MLB Team|National Football League .*Player of the Year Award")
+# Names one club has had. The infobox names the one the athlete played for.
+CLUB_NAMES = (
+    {"Brooklyn Dodgers", "Los Angeles Dodgers"}, {"Milwaukee Braves", "Atlanta Braves", "Boston Braves"},
+    {"Orix BlueWave", "Orix Buffaloes"}, {"Seattle SuperSonics", "Oklahoma City Thunder"},
+    {"Tulsa Shock", "Dallas Wings", "Detroit Shock"}, {"San Antonio Stars", "Las Vegas Aces", "San Antonio Silver Stars"},
+    {"Oakland Raiders", "Los Angeles Raiders", "Las Vegas Raiders"}, {"San Diego Chargers", "Los Angeles Chargers"},
+    {"St. Louis Rams", "Los Angeles Rams"}, {"Washington Redskins", "Washington Football Team", "Washington Commanders"})
+# Unrivaled: a 3-on-3 league of a few winter weeks. Its clubs would replace the WNBA team as the current one.
+UNRIVALED = {"Breeze BC", "Hive BC", "Laces BC", "Lunar Owls BC", "Mist BC", "Phantom BC", "Rose BC", "Vinyl BC"}
 # A player who won it in both leagues has one infobox line, "4× MVP", without the league.
 MLB_MVP = "Major League Baseball Most Valuable Player"
 LEAGUE_MVPS = ("American League Most Valuable Player", "National League Most Valuable Player")
@@ -133,6 +153,8 @@ def first_link(text: str) -> str | None:
 
 
 def roman(text: str) -> int | None:
+    if text == "50":  # Super Bowl 50, the only one written in digits
+        return 50
     values = {"I": 1, "V": 5, "X": 10, "L": 50, "C": 100}
     if not re.fullmatch(r"[IVXLC]+", text):
         return None
@@ -363,8 +385,15 @@ def merge_teams(wikidata: list[dict], infobox_spells: list[dict], flags: list[st
                     a |= {k: b[k] for k in ("start", "end") if k in b}
                 a["team_name"], a["loan"] = b["team_name"], b.get("loan", False)
         out += mine
+    names = {s["team_name"].lower() for s in out}
     for qid, spells in by_id.items():
         if qid not in seen and infobox_spells:
+            # Wikidata-only: another name of a club that is there, a team without years, or one never closed.
+            renamed = any(spells[0]["team_name"].lower() in family and names & family
+                          for family in ({n.lower() for n in f} for f in CLUB_NAMES))
+            left = [s for s in spells if renamed or not s.get("start") or (s["kind"] == "club" and not s.get("end"))]
+            flags += [f"teams: {s['team_name']} {_span(s)} is only on Wikidata and left out" for s in left]
+            spells = [s for s in spells if s not in left]
             flags += [f"teams: {s['team_name']} {_span(s)} is only on Wikidata" for s in spells]
         if qid not in seen:
             out += spells
@@ -386,12 +415,35 @@ def merge_awards(sport: str, wikidata: list[dict], infobox_awards: list[dict], f
             if b and a != b:
                 flags.append(f"awards: {name} is {', '.join(a)} in the infobox, {', '.join(b)} on Wikidata")
         else:
+            if infobox_awards and IN_INFOBOX.fullmatch(name):
+                flags.append(f"awards: {name} ({len(entries)}) is only on Wikidata and left out")
+                continue
             if name in LEAGUE_MVPS and MLB_MVP in mine:
                 continue  # the same awards, by league: counting both would double them
             out += entries
             if name in counted and infobox_awards:
                 flags.append(f"awards: {name} is only on Wikidata ({len(entries)})")
     return out
+
+
+def _plain(text: str) -> str:
+    text = unicodedata.normalize("NFKD", text).encode("ascii", "ignore").decode()
+    return re.sub(r"\W+", " ", text).lower().strip()
+
+
+# Today's name and the one the article uses for the time of birth.
+SAME_PLACE = ({"mumbai", "bombay"}, {"bengaluru", "bangalore"}, {"gqeberha", "port elizabeth"}, {"zhigulyovsk", "zhigulevsk"})
+
+
+def birth_place(known: str | None, infobox_text: str) -> str | None:
+    """Wikidata's place when the infobox has it too, else the infobox's town ("Glasgow" of "Glasgow, Scotland")."""
+    text = clean(re.sub(r"<ref[^>/]*/>|<ref.*?</ref>", "", infobox_text, flags=re.S))
+    town = text.split(",")[0].strip()
+    if not town or "{" in town or (known and _plain(known) in _plain(text)):
+        return known
+    if known and any(_plain(known) in same and _plain(town) in same for same in SAME_PLACE):
+        return known
+    return town
 
 
 def enrich(athlete: dict, sport: str, page: dict, expand: Callable[[str], str] = expand_templates,
@@ -422,6 +474,13 @@ def enrich(athlete: dict, sport: str, page: dict, expand: Callable[[str], str] =
         if athlete.get("countries"):
             flags.append(f"countries: {', '.join(found['countries'])} in the infobox, {', '.join(athlete['countries'])} on Wikidata")
         athlete["countries"] = found["countries"]
+    place = birth_place(athlete.get("birth_place"), (infobox(sport, page["wikitext"]) or {}).get("birth_place", ""))
+    if place != athlete.get("birth_place"):
+        flags.append(f"birth_place: {place} in the infobox, {athlete.get('birth_place')} on Wikidata")
+        athlete["birth_place"] = place
+    this_year = date.today().year
+    athlete["teams"] = [t for t in athlete.get("teams", []) if t["team_name"] not in UNRIVALED
+                        and int((t.get("start") or "0")[:4]) <= this_year]
     url = "https://en.wikipedia.org/wiki/" + urllib.parse.quote(page["title"].replace(" ", "_"))
     if url not in athlete.setdefault("sources", []):
         athlete["sources"].append(url)

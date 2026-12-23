@@ -309,3 +309,34 @@ def test_domestic_side_of_a_country_is_a_club():
     params = {"club1": "[[Barbados women's national cricket team|Barbados]]", "year1": "2010–present"}
     spells = sc.infobox_teams("cricket", params, {"Barbados women's national cricket team": "Q4858985"}, [])
     assert [s["kind"] for s in spells] == ["club"]
+
+
+def test_super_bowl_50_is_read():
+    text = "* 2× [[Super Bowl champion]] ([[Super Bowl XLI|XLI]], [[Super Bowl 50|50]])"
+    assert [a["year"] for a in sc.honours("american_football", text, [])] == ["2007", "2016"]
+
+
+def test_wikidata_award_names_the_infobox_covers_are_left_out():
+    wikidata = [{"name": "National Football League Most Valuable Player Award", "year": "2020"}, {"name": "Bert Bell Award", "year": "2020"}]
+    flags = []
+    merged = sc.merge_awards("american_football", wikidata, [{"name": "Pro Bowl", "year": "2019"}], flags)
+    assert [a["name"] for a in merged] == ["Pro Bowl", "Bert Bell Award"] and "left out" in flags[0]
+    assert sc.merge_awards("american_football", wikidata, [], []) == wikidata
+
+
+def _spell(name, start=None, end=None, qid=None):
+    return {"team_id": qid or name, "team_name": name, "kind": "club"} | ({"start": start} if start else {}) | ({"end": end} if end else {})
+
+
+def test_wikidata_only_teams_that_mislead_are_left_out():
+    wikidata = [_spell("Los Angeles Dodgers", "1947", "1956"), _spell("UCLA Bruins football"), _spell("KOBE CHIBEN", "2019"),
+                _spell("Texas Tech Red Raiders baseball", "2015", "2016")]
+    merged = sc.merge_teams(wikidata, [_spell("Brooklyn Dodgers", "1947", "1956")], [])
+    assert {t["team_name"] for t in merged} == {"Brooklyn Dodgers", "Texas Tech Red Raiders baseball"}
+
+
+@pytest.mark.parametrize("known, infobox, expected", [
+    ("Chiriquí Province", "[[Glasgow]], Scotland", "Glasgow"), ("Mumbai", "[[Bombay]], India", "Mumbai"),
+    ("Holguin", "[[Holguín]], Cuba", "Holguin"), (None, "[[Rikuzentakata]], Iwate, Japan", "Rikuzentakata"), ("Oslo", "", "Oslo")])
+def test_birth_place(known, infobox, expected):
+    assert sc.birth_place(known, infobox) == expected
