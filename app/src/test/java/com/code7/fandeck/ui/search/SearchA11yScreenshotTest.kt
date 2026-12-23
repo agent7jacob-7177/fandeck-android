@@ -78,7 +78,7 @@ class SearchA11yScreenshotTest {
             "Clear search",
             "Featured · 2",
             // The card reads what the table's card reads: name, position, country.
-            "Erling Haaland, forward, Norway",
+            "Erling Haaland, forward, Norway, Soccer",
             "Megan Rapinoe, wing half, United States",
             "Live results",
             "Another Athlete",
@@ -90,7 +90,7 @@ class SearchA11yScreenshotTest {
         val held = mutableListOf<Athlete>()
         show(darkTheme = true, onHold = { held += it })
         composeTestRule
-            .onNodeWithContentDescription("Erling Haaland, forward, Norway")
+            .onNodeWithContentDescription("Erling Haaland, forward, Norway, Soccer")
             .performTouchInput { longClick(durationMillis = 700L) }
         assertEquals(listOf(haaland), held)
     }
