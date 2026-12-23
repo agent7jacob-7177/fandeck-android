@@ -88,6 +88,18 @@ class CareerRailScreenshotTest {
     @Test
     fun selectedLoanRow() = golden("loan_selected", sample, selected = 2019)
 
+    /** A sport without clubs names its honours of the year, one per line (task 2041). */
+    @Test
+    fun honoursAreNamedOnePerLine() =
+        golden(
+            "honours_selected",
+            listOf(
+                RailRow(2024, "", 2, RailRowType.AWARD, awards = listOf("French Open", "Wimbledon")),
+                RailRow(2023, "", 1, RailRowType.AWARD, awards = listOf("Wimbledon")),
+            ),
+            selected = 2024,
+        )
+
     @Test
     fun hegerbergEventsHaveText() = golden("hegerberg_events", hegerberg, selected = null)
 

@@ -28,6 +28,7 @@ import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.drawscope.scale
+import androidx.compose.ui.graphics.lerp
 import androidx.compose.ui.graphics.vector.PathParser
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.semantics
@@ -50,6 +51,7 @@ import com.code7.fandeck.resources.card_stat_inline
 import com.code7.fandeck.resources.card_whole_spell
 import com.code7.fandeck.resources.card_years_open
 import com.code7.fandeck.resources.card_years_range
+import com.code7.fandeck.ui.theme.SportStyle
 import com.code7.fandeck.ui.theme.TableTokens
 import org.jetbrains.compose.resources.stringResource
 
@@ -59,6 +61,8 @@ private object Year {
     const val RULE_ALPHA = 0.35f
     const val STAR_VIEWPORT = 24f
     const val GRADIENT_MID = 0.4f
+    const val ACCENT_TOP_SHADE = 0.2f
+    const val ACCENT_BOTTOM_SHADE = 0.6f
 }
 
 private val StarPath by lazy {
@@ -79,28 +83,46 @@ internal fun YearFaceCard(
     face: YearFace,
     sport: SportConfig?,
     ageKnown: Boolean,
+    style: SportStyle? = null,
     modifier: Modifier = Modifier,
 ) {
+    // A sport without per-team numbers (tennis, cricket...) takes its accent colour and its tag;
+    // soccer keeps the green face as it was.
+    val own = style?.takeIf { sport != null && sport.teamStatKeys.isEmpty() }
+    val brush =
+        if (own == null) {
+            Brush.verticalGradient(
+                0f to CardColors.PitchGreen,
+                Year.GRADIENT_MID to CardColors.DeepGreen,
+                1f to CardColors.NightGreen,
+            )
+        } else {
+            Brush.verticalGradient(
+                0f to lerp(own.accent, Color.Black, Year.ACCENT_TOP_SHADE),
+                1f to lerp(own.accent, Color.Black, Year.ACCENT_BOTTOM_SHADE),
+            )
+        }
     Column(
         modifier
             .fillMaxSize()
-            .background(
-                Brush.verticalGradient(
-                    0f to CardColors.PitchGreen,
-                    Year.GRADIENT_MID to CardColors.DeepGreen,
-                    1f to CardColors.NightGreen,
-                ),
-                BigCardShape,
-            ).border(2.dp, TableTokens.FoilBright, BigCardShape)
+            .background(brush, BigCardShape)
+            .border(2.dp, TableTokens.FoilBright, BigCardShape)
             .padding(12.dp),
     ) {
+        if (own != null) SportTag(own, Modifier.padding(bottom = 4.dp))
         Header(name, year, face.ageTurned.takeIf { ageKnown })
         val statKeys = sport?.teamStatKeys.orEmpty()
         face.clubSpell?.let { Club(it, statKeys) }
         face.nationalSpell?.let { National(it, statKeys) }
         if (face.awards.isNotEmpty()) {
             // Takes what is left of the card and scrolls once every award is shown.
-            Awards(year, face.awards.map { it.name }, Modifier.weight(1f, fill = false))
+            Awards(
+                year,
+                face.awards.map { it.name },
+                Modifier.weight(1f, fill = false),
+                bold = own != null,
+                rule = own == null || face.clubSpell != null || face.nationalSpell != null,
+            )
         }
     }
 }
@@ -222,10 +244,12 @@ private fun Awards(
     year: Int,
     names: List<String>,
     modifier: Modifier = Modifier,
+    bold: Boolean = false,
+    rule: Boolean = true,
 ) {
     var expanded by remember(year, names) { mutableStateOf(false) }
     Column(modifier.verticalScroll(rememberScrollState())) {
-        Rule(Modifier.padding(top = 7.dp))
+        if (rule) Rule(Modifier.padding(top = 7.dp))
         Row(
             modifier = Modifier.fillMaxWidth().padding(top = 6.dp, bottom = 3.dp),
             horizontalArrangement = Arrangement.SpaceBetween,
@@ -252,7 +276,7 @@ private fun Awards(
                 verticalAlignment = Alignment.CenterVertically,
             ) {
                 Star(8.dp)
-                OneLine(name, 8.3.dp, CardColors.PaleInk)
+                OneLine(name, 8.3.dp, CardColors.PaleInk, if (bold) FontWeight.Black else FontWeight.Normal)
             }
         }
         if (names.size > Year.AWARDS_SHOWN) {
