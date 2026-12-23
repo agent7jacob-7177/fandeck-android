@@ -10,6 +10,7 @@ import kotlinx.serialization.json.jsonObject
 import kotlinx.serialization.json.jsonPrimitive
 import org.junit.Assert.assertEquals
 import org.junit.Test
+import java.io.File
 
 /** The same `data_rules.json` is checked against the Python rules in `test_wikidata_map.py`. */
 class DataRulesTest {
@@ -52,6 +53,27 @@ class DataRulesTest {
     }
 
     @Test
+    fun `multi-sport positions fixture matches the docs copy and every case passes`() {
+        val resourceText = checkNotNull(javaClass.getResource("/fixtures/multi_sport/positions.json")).readText()
+        assertEquals(repoFile("docs/fixtures/multi_sport/positions.json").readText(), resourceText)
+        val fixtureCases = Json.parseToJsonElement(resourceText).jsonArray.map { it.jsonObject }
+        for (case in fixtureCases) {
+            val sport = case.getValue("sport").jsonPrimitive.content
+            assertEquals(
+                case.toString(),
+                case.list("expected"),
+                DataRules.normalisePositions(case.list("input"), sport),
+            )
+        }
+    }
+
+    @Test
+    fun `unknown sports keep non-number labels while tennis is always empty`() {
+        assertEquals(listOf("forward"), DataRules.normalisePositions(listOf("10", "forward"), "other"))
+        assertEquals(emptyList<String>(), DataRules.normalisePositions(listOf("singles player", "center"), "tennis"))
+    }
+
+    @Test
     fun `a cached athlete gets the rules`() {
         val photo = Photo("https://c/a.jpg", "https://c/File:A.jpg", "Unknown authorUnknown author", "CC0")
         val raw =
@@ -67,4 +89,8 @@ class DataRulesTest {
         assertEquals(listOf("attacking midfielder"), cleaned.positions)
         assertEquals(photo.copy(credit = "Unknown author"), cleaned.photo)
     }
+
+    /** A file of the repository; Gradle runs the tests in the module's directory. */
+    private fun repoFile(path: String): File =
+        generateSequence(File("").absoluteFile) { it.parentFile }.map { File(it, path) }.first { it.exists() }
 }
