@@ -7,11 +7,13 @@ import androidx.compose.animation.core.CubicBezierEasing
 import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.animation.core.tween
 import androidx.compose.foundation.background
+import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
@@ -22,6 +24,7 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.wrapContentHeight
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -34,6 +37,9 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.BiasAlignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.draw.drawWithContent
+import androidx.compose.ui.geometry.Offset
+import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.graphicsLayer
@@ -64,7 +70,12 @@ import com.code7.fandeck.data.model.SportConfig
 import com.code7.fandeck.data.model.TeamKind
 import com.code7.fandeck.data.model.TeamSpell
 import com.code7.fandeck.domain.CareerTotal
+import com.code7.fandeck.domain.SportCardStats
+import com.code7.fandeck.domain.SportHero
+import com.code7.fandeck.domain.SportStatPart
 import com.code7.fandeck.domain.careerTotals
+import com.code7.fandeck.domain.sportCardStats
+import com.code7.fandeck.domain.table.key
 import com.code7.fandeck.domain.yearFace
 import com.code7.fandeck.resources.Res
 import com.code7.fandeck.resources.card_born_date
@@ -79,10 +90,15 @@ import com.code7.fandeck.resources.card_photo_description
 import com.code7.fandeck.resources.card_photo_open
 import com.code7.fandeck.resources.card_photo_separator
 import com.code7.fandeck.resources.card_since
+import com.code7.fandeck.resources.card_stat_description
+import com.code7.fandeck.resources.card_stat_part
 import com.code7.fandeck.resources.card_total_no_cups
+import com.code7.fandeck.resources.card_world_ranking
 import com.code7.fandeck.ui.table.initials
+import com.code7.fandeck.ui.theme.SportStyle
 import com.code7.fandeck.ui.theme.TableTokens
 import com.code7.fandeck.ui.theme.rememberReduceMotion
+import com.code7.fandeck.ui.theme.sportStyle
 import com.code7.fandeck.ui.theme.tableShadow
 import org.jetbrains.compose.resources.stringResource
 import kotlin.math.PI
@@ -101,6 +117,10 @@ internal object CardColors {
     // Parts of a career total: both at least 3:1 on the card stock.
     val CupAmber = Color(0xFFB4720A)
     val CountryGreen = Color(0xFF4F8F74)
+
+    // Fourth part of a split number (the US Open of a tennis card) and the fill of a small number.
+    val SlateGrey = Color(0xFF6B7280)
+    val TileFill = Color(0xFFE4EBE5)
 }
 
 /** Size of the card at rest (`.bigcard`). The lift scales the whole card. */
@@ -127,9 +147,20 @@ internal object Front {
     val FoilPadding = 7.dp
     val StockInset = 5.dp
     val StockShape = RoundedCornerShape(10.dp)
+    val SportLine = 4.dp
     val PhotoHeight = 150.dp
     val PhotoShape = RoundedCornerShape(8.dp)
     val TagShape = RoundedCornerShape(8.dp)
+    val TagOffset = 5.dp
+    val TagBorder = 1.dp
+    val TagBorderColor = Color(0x99FFFFFF)
+    val TagIconSize = 10.dp
+    val TagIconGap = 4.dp
+    val TagPaddingStart = 5.dp
+    val TagPaddingEnd = 7.dp
+    val TagPaddingVertical = 3.dp
+    val TagTextSize = 7.4.dp
+    val TagTextSpacing = 0.7.dp
     val TouchTarget = 48.dp
     val FlipEasing = CubicBezierEasing(0.4f, 0.1f, 0.2f, 1f)
 
@@ -178,7 +209,14 @@ fun BigCard(
                 if (readable) {
                     ReadableYear(athlete.name, shownYear, face, sport, athlete.birthDate != null)
                 } else {
-                    YearFaceCard(athlete.name, shownYear, face, sport, athlete.birthDate != null)
+                    YearFaceCard(
+                        athlete.name,
+                        shownYear,
+                        face,
+                        sport,
+                        athlete.birthDate != null,
+                        sportStyle(athlete.sport),
+                    )
                 }
             }
         }
@@ -195,7 +233,7 @@ fun BigCard(
     }
 
     // The year face keeps its year while the card turns back to the front.
-    val lastYear = remember(athlete.id) { mutableStateOf(year) }
+    val lastYear = remember(athlete.key) { mutableStateOf(year) }
     if (year != null) lastYear.value = year
     val rotation =
         animateFloatAsState(
@@ -230,20 +268,42 @@ private fun CardFront(
     athlete: Athlete,
     sport: SportConfig?,
 ) {
-    Box(
+    // Only the five new sports draw an accent line at the bottom edge of the stock; soccer stays unchanged.
+    val bottomAccent = sportStyle(athlete.sport)?.accent?.takeIf { athlete.sport != "soccer" }
+    val stock =
         Modifier
             .fillMaxSize()
             .background(TableTokens.FoilBrush, BigCardShape)
             .padding(Front.StockInset)
             .background(TableTokens.StockBrush, Front.StockShape)
-            .padding(Front.FoilPadding - Front.StockInset),
-    ) {
+            .let { base ->
+                if (bottomAccent == null) {
+                    base
+                } else {
+                    base
+                        .clip(Front.StockShape)
+                        .drawWithContent {
+                            drawContent()
+                            val line = Front.SportLine.toPx()
+                            drawRect(bottomAccent, Offset(0f, size.height - line), Size(size.width, line))
+                        }.padding(bottom = Front.SportLine)
+                }
+            }.padding(Front.FoilPadding - Front.StockInset)
+    Box(stock) {
         Column(Modifier.fillMaxSize()) {
             // Gives up height only when long names and lines would push the rest off the card.
-            PhotoPanel(athlete, sport?.name, Modifier.weight(1f, fill = false))
+            PhotoPanel(athlete, Modifier.weight(1f, fill = false))
             Identity(athlete)
-            CareerTotals(careerTotals(athlete, sport))
-            CurrentClub(athlete)
+            // Only a sport with card profiles gets the numbers of its profile; soccer keeps its career totals.
+            if (sport?.cardProfiles.isNullOrEmpty()) {
+                CareerTotals(careerTotals(athlete, sport))
+                StatusLine(athlete)
+            } else {
+                val stats = remember(athlete, sport) { sportCardStats(athlete, sport) }
+                val accent = sportStyle(athlete.sport)?.accent ?: CardColors.PitchGreen
+                stats?.let { SportStats(it, accent) }
+                StatusLine(athlete, stats?.covers, accent)
+            }
         }
     }
 }
@@ -255,7 +315,6 @@ private fun CardFront(
 @Composable
 internal fun PhotoPanel(
     athlete: Athlete,
-    sportName: String?,
     modifier: Modifier = Modifier,
     height: Dp = Front.PhotoHeight,
 ) {
@@ -286,18 +345,45 @@ internal fun PhotoPanel(
             )
             if (loaded) Credit(photo, Modifier.align(Alignment.BottomStart))
         }
-        if (sportName != null) {
-            Text(
-                text = sportName.uppercase(),
-                modifier =
-                    Modifier
-                        .padding(6.dp)
-                        .background(CardColors.DeepGreen, Front.TagShape)
-                        .padding(horizontal = 6.dp, vertical = 3.dp),
-                style = bigCardText(7.dp, FontWeight.Black, spacing = 1.dp),
-                color = CardColors.MintInk,
-            )
+        sportStyle(athlete.sport)?.let { style ->
+            SportTag(style, Modifier.align(Alignment.TopStart).padding(Front.TagOffset))
         }
+    }
+}
+
+/** Sport pill at top left of the photo (`.tag` in `docs/design/multi-sport/main.html`). */
+@Composable
+internal fun SportTag(
+    style: SportStyle,
+    modifier: Modifier = Modifier,
+) {
+    val description = stringResource(style.longName)
+    Row(
+        modifier =
+            modifier
+                .background(style.accent, Front.TagShape)
+                .border(Front.TagBorder, Front.TagBorderColor, Front.TagShape)
+                .padding(
+                    start = Front.TagPaddingStart,
+                    top = Front.TagPaddingVertical,
+                    end = Front.TagPaddingEnd,
+                    bottom = Front.TagPaddingVertical,
+                ).clearAndSetSemantics { contentDescription = description },
+        verticalAlignment = Alignment.CenterVertically,
+        horizontalArrangement = Arrangement.spacedBy(Front.TagIconGap),
+    ) {
+        Icon(
+            imageVector = style.icon,
+            contentDescription = null,
+            modifier = Modifier.size(Front.TagIconSize),
+            tint = Color.White,
+        )
+        Text(
+            text = stringResource(style.name).uppercase(),
+            style = bigCardText(Front.TagTextSize, FontWeight.Black, spacing = Front.TagTextSpacing),
+            color = Color.White,
+            maxLines = 1,
+        )
     }
 }
 
@@ -489,10 +575,66 @@ internal fun currentClub(athlete: Athlete): TeamSpell? {
         .maxByOrNull { checkNotNull(it.start) }
 }
 
+/** Current world ranking of a tennis player from `career_stats`, or null for retired players and other sports. */
+internal data class WorldRanking(
+    val rank: String,
+    val asOf: PartialDate?,
+)
+
+/** Returns [athlete]'s `current_ranking` from `career_stats` (`Ranking` scope) for tennis, or null. */
+internal fun currentRanking(athlete: Athlete): WorldRanking? {
+    if (athlete.sport != "tennis" || athlete.deathDate != null) return null
+    val block = athlete.careerStats.firstOrNull { it.scope == "Ranking" }
+    return block
+        ?.stats
+        ?.get("current_ranking")
+        ?.takeIf { it.isNotBlank() }
+        ?.let { WorldRanking(rank = it, asOf = block.asOf) }
+}
+
+private data class CardStatus(
+    val title: String,
+    val subtitle: String?,
+    val mergeForAccessibility: Boolean,
+)
+
 @Composable
-private fun CurrentClub(athlete: Athlete) {
-    val spell = currentClub(athlete) ?: return
-    val start = spell.start ?: return
+private fun cardStatus(athlete: Athlete): CardStatus? =
+    if (athlete.sport == "tennis") {
+        currentRanking(athlete)?.let { ranking ->
+            CardStatus(
+                title = stringResource(Res.string.card_world_ranking, ranking.rank),
+                subtitle = ranking.asOf?.let { formatDate(it, currentLocale()) },
+                mergeForAccessibility = true,
+            )
+        }
+    } else {
+        currentClub(athlete)?.let { spell ->
+            spell.start?.let { start ->
+                CardStatus(
+                    title = stringResource(Res.string.card_now, spell.teamName),
+                    subtitle = stringResource(Res.string.card_since, formatDate(start, currentLocale())),
+                    mergeForAccessibility = false,
+                )
+            }
+        }
+    }
+
+/**
+ * The current club and since when, or a tennis player's current world ranking and its date. With [covers]
+ * (a sport with card profiles) the line under it says what the numbers cover, and stands alone otherwise.
+ */
+@Composable
+private fun StatusLine(
+    athlete: Athlete,
+    covers: String? = null,
+    accent: Color = CardColors.PitchGreen,
+) {
+    val status = cardStatus(athlete)
+    if (status == null) {
+        covers?.let { CoversLine(it, Modifier.padding(start = 6.dp, top = 5.dp, end = 4.dp)) }
+        return
+    }
     Row(
         modifier = Modifier.padding(start = 6.dp, top = 7.dp, end = 4.dp),
         verticalAlignment = Alignment.CenterVertically,
@@ -503,23 +645,200 @@ private fun CurrentClub(athlete: Athlete) {
                 .size(10.dp)
                 .background(CardColors.MintInk, CircleShape)
                 .padding(2.dp)
-                .background(CardColors.PitchGreen, CircleShape),
+                .background(accent, CircleShape),
         )
         Column {
+            val textModifier =
+                if (status.mergeForAccessibility) Modifier.semantics(mergeDescendants = true) {} else Modifier
+            Column(textModifier) {
+                Text(
+                    text = status.title,
+                    style = bigCardText(8.2.dp, FontWeight.Black),
+                    color = TableTokens.CardInk,
+                    maxLines = 1,
+                    overflow = TextOverflow.Ellipsis,
+                )
+                status.subtitle?.let { subtitle ->
+                    Text(
+                        text = subtitle,
+                        style = bigCardText(8.2.dp),
+                        color = TableTokens.CardInkSecondary,
+                        maxLines = 1,
+                    )
+                }
+            }
+            covers?.let { CoversLine(it, Modifier.padding(top = 1.dp)) }
+        }
+    }
+}
+
+@Composable
+private fun CoversLine(
+    text: String,
+    modifier: Modifier = Modifier,
+) {
+    Text(
+        text = text,
+        modifier = modifier,
+        style = bigCardText(6.6.dp),
+        color = TableTokens.CardInkSecondary,
+        maxLines = 2,
+        overflow = TextOverflow.Ellipsis,
+    )
+}
+
+/** The numbers of a sport's card profile (`.bigs` and `.tiles` in `docs/design/multi-sport/main.html`). */
+@Composable
+private fun SportStats(
+    stats: SportCardStats,
+    accent: Color,
+) {
+    // A hero that splits into parts is stacked with its bar; heroes without parts sit side by side.
+    val row = stats.hero.none { it.parts.isNotEmpty() }
+    if (stats.hero.isNotEmpty()) {
+        if (row) {
+            Row(
+                Modifier.fillMaxWidth().padding(start = 4.dp, top = 5.dp, end = 4.dp),
+                horizontalArrangement = Arrangement.spacedBy(14.dp),
+            ) {
+                stats.hero.forEach { RowHero(it, accent) }
+            }
+        } else {
+            Column(Modifier.fillMaxWidth().padding(start = 4.dp, top = 5.dp, end = 4.dp)) {
+                stats.hero.forEach { SplitHero(it, accent) }
+            }
+        }
+    }
+    if (stats.tiles.isNotEmpty()) {
+        Column(
+            Modifier.fillMaxWidth().padding(start = 4.dp, top = 5.dp, end = 4.dp),
+            verticalArrangement = Arrangement.spacedBy(3.dp),
+        ) {
+            stats.tiles.chunked(SportGrid.TILES_PER_ROW).forEach { line ->
+                Row(horizontalArrangement = Arrangement.spacedBy(3.dp)) {
+                    line.forEach { tile ->
+                        StatTile(tile.label, tile.value, Modifier.weight(1f))
+                    }
+                    // The grid keeps three equal columns when the last row is short.
+                    repeat(SportGrid.TILES_PER_ROW - line.size) { Spacer(Modifier.weight(1f)) }
+                }
+            }
+        }
+    }
+}
+
+private object SportGrid {
+    const val TILES_PER_ROW = 3
+}
+
+/** A hero without parts: the number over its label. */
+@Composable
+private fun RowHero(
+    hero: SportHero,
+    accent: Color,
+) {
+    val description = stringResource(Res.string.card_stat_description, hero.label, hero.value)
+    Column(Modifier.clearAndSetSemantics { contentDescription = description }) {
+        Text(
+            text = hero.value,
+            style = bigCardText(23.dp, FontWeight.Black),
+            color = accent,
+            maxLines = 1,
+        )
+        Text(
+            text = hero.label.uppercase(),
+            style = bigCardText(7.2.dp, FontWeight.Black, spacing = 0.5.dp),
+            color = TableTokens.CardInk,
+            maxLines = 1,
+        )
+    }
+}
+
+/** A hero with parts: the total and its label on a line, a bar of the parts and the parts in words. */
+@Composable
+private fun SplitHero(
+    hero: SportHero,
+    accent: Color,
+) {
+    val colors = listOf(accent, CardColors.CupAmber, CardColors.CountryGreen, CardColors.SlateGrey)
+    val parts = hero.parts.mapIndexed { index, part -> part to colors[index % colors.size] }
+    val texts = hero.parts.map { stringResource(Res.string.card_stat_part, it.label, it.value) }
+    val description = joined(listOf(stringResource(Res.string.card_stat_description, hero.label, hero.value)) + texts)
+    Column(Modifier.padding(top = 2.dp).clearAndSetSemantics { contentDescription = description.orEmpty() }) {
+        Row {
             Text(
-                text = stringResource(Res.string.card_now, spell.teamName),
-                style = bigCardText(8.2.dp, FontWeight.Black),
-                color = TableTokens.CardInk,
+                text = hero.value,
+                modifier = Modifier.alignByBaseline(),
+                style = bigCardText(18.dp, FontWeight.Black),
+                color = accent,
                 maxLines = 1,
-                overflow = TextOverflow.Ellipsis,
             )
             Text(
-                text = stringResource(Res.string.card_since, formatDate(start, currentLocale())),
-                style = bigCardText(8.2.dp),
-                color = TableTokens.CardInkSecondary,
+                text = hero.label.uppercase(),
+                modifier = Modifier.alignByBaseline().padding(start = 5.dp),
+                style = bigCardText(7.2.dp, FontWeight.Black, spacing = 0.5.dp),
+                color = TableTokens.CardInk,
                 maxLines = 1,
             )
         }
+        val weights = parts.map { (part, color) -> partWeight(part) to color }.filter { it.first > 0f }
+        if (weights.isNotEmpty()) {
+            Row(
+                Modifier
+                    .fillMaxWidth()
+                    .padding(top = 1.dp)
+                    .height(4.dp)
+                    .clip(CircleShape),
+                horizontalArrangement = Arrangement.spacedBy(1.dp),
+            ) {
+                weights.forEach { (weight, color) -> Box(Modifier.weight(weight).fillMaxHeight().background(color)) }
+            }
+        }
+        Row(Modifier.padding(top = 2.dp), horizontalArrangement = Arrangement.spacedBy(7.dp)) {
+            parts.forEachIndexed { index, (_, color) ->
+                Row(verticalAlignment = Alignment.CenterVertically) {
+                    Box(Modifier.size(4.dp).background(color, CircleShape))
+                    Text(
+                        text = texts[index],
+                        modifier = Modifier.padding(start = 3.dp),
+                        style = bigCardText(7.dp),
+                        color = TableTokens.CardInkSecondary,
+                        maxLines = 1,
+                    )
+                }
+            }
+        }
+    }
+}
+
+/** The size of a part in the bar, from its text ("9,230"); 0 for a part with no count. */
+private fun partWeight(part: SportStatPart): Float = part.value.replace(",", "").toFloatOrNull() ?: 0f
+
+@Composable
+private fun StatTile(
+    label: String,
+    value: String,
+    modifier: Modifier = Modifier,
+) {
+    val description = stringResource(Res.string.card_stat_description, label, value)
+    Column(
+        modifier
+            .background(CardColors.TileFill, RoundedCornerShape(5.dp))
+            .padding(start = 4.dp, top = 2.dp, end = 4.dp, bottom = 3.dp)
+            .clearAndSetSemantics { contentDescription = description },
+    ) {
+        Text(
+            text = value,
+            style = bigCardText(10.dp, FontWeight.Bold),
+            color = TableTokens.CardInk,
+            maxLines = 1,
+        )
+        Text(
+            text = label,
+            style = bigCardText(6.6.dp),
+            color = TableTokens.CardInkSecondary,
+            maxLines = 1,
+        )
     }
 }
 

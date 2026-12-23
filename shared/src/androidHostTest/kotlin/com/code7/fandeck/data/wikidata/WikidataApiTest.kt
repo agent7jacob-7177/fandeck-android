@@ -1,5 +1,6 @@
 package com.code7.fandeck.data.wikidata
 
+import com.code7.fandeck.data.model.SportConfig
 import io.ktor.client.engine.mock.MockEngine
 import io.ktor.client.engine.mock.respond
 import io.ktor.http.HttpStatusCode
@@ -153,6 +154,113 @@ class WikidataApiTest {
             assertTrue(stepBCalled)
         }
 
+    @Test
+    fun `search step-B requests en and mul languages and resolves en, mul, both, neither`() =
+        runTest(testDispatcher) {
+            var capturedStepBUrl: String? = null
+            val engine =
+                MockEngine { request ->
+                    val url = request.url.toString()
+                    if (url.contains("list=search")) {
+                        respond(
+                            """
+                            {
+                              "query": {
+                                "search": [
+                                  {"title": "Q1"},
+                                  {"title": "Q2"},
+                                  {"title": "Q3"},
+                                  {"title": "Q4"}
+                                ]
+                              }
+                            }
+                            """.trimIndent(),
+                        )
+                    } else {
+                        capturedStepBUrl = url
+                        respond(
+                            """
+                            {
+                              "entities": {
+                                "Q1": {"labels":{"en":{"value":"En Only"}}},
+                                "Q2": {"labels":{"mul":{"value":"Novak Djokovic"}}},
+                                "Q3": {"labels":{"en":{"value":"En Wins"},"mul":{"value":"Mul Loses"}}},
+                                "Q4": {"labels":{"fr":{"value":"Fr Only"}}}
+                              }
+                            }
+                            """.trimIndent(),
+                        )
+                    }
+                }
+            val api = api(engine)
+            val result = api.search("djokovic", 20)
+            assertTrue(result.isSuccess)
+            val decoded = java.net.URLDecoder.decode(capturedStepBUrl!!, "UTF-8")
+            assertTrue(decoded.contains("languages=en|mul"))
+            val hits = result.getOrNull()!!
+            assertEquals(
+                listOf(
+                    SearchHit("Q1", "En Only", null),
+                    SearchHit("Q2", "Novak Djokovic", null),
+                    SearchHit("Q3", "En Wins", null),
+                ),
+                hits,
+            )
+        }
+
+    @Test
+    fun `search fills sport from P641 in a single second request and leaves unknown null`() =
+        runTest(testDispatcher) {
+            var requestCount = 0
+            var stepBProps: String? = null
+            val sports =
+                listOf(
+                    SportConfig("cricket", "Cricket", listOf("Q5375"), "Role"),
+                    SportConfig("soccer", "Soccer", listOf("Q2736"), "Position"),
+                )
+            val engine =
+                MockEngine { request ->
+                    requestCount++
+                    if (request.url.toString().contains("list=search")) {
+                        respond(readFixture("search_kohli.json"))
+                    } else {
+                        stepBProps = request.url.parameters["props"]
+                        respond(
+                            """
+                            {
+                              "entities": {
+                                "Q213854": ${entityWithSports("Virat Kohli", "Q5375" to "normal")},
+                                "Q46251": ${entityWithSports("Corina Siegenthaler", "Q1861" to "normal")},
+                                "Q6893596": ${
+                                entityWithSports(
+                                    "Bhawina PateL",
+                                    "Q5375" to "deprecated",
+                                    "Q2736" to "preferred",
+                                )
+                            }
+                              }
+                            }
+                            """.trimIndent(),
+                        )
+                    }
+                }
+            val hits = api(engine).search("kohli", sports = sports).getOrThrow()
+            assertEquals(2, requestCount)
+            assertEquals("labels|descriptions|claims", stepBProps)
+            assertEquals(listOf("cricket", null, "soccer"), hits.map { it.sport })
+        }
+
+    private fun entityWithSports(
+        label: String,
+        vararg claims: Pair<String, String>,
+    ): String {
+        val p641 =
+            claims.joinToString(",") { (qid, rank) ->
+                """{"rank":"$rank","mainsnak":{"snaktype":"value","datavalue":{"value":{"id":"$qid"}}}}"""
+            }
+        return """{"labels":{"en":{"value":"$label"}},"claims":{"P641":[$p641]}}"""
+    }
+
     // ── entities ──
 
     @Test
@@ -241,6 +349,41 @@ class WikidataApiTest {
             val map = result.getOrNull()!!
             assertTrue(map.isNotEmpty())
             assertEquals("India national cricket team", map["Q1143793"])
+        }
+
+    @Test
+    fun `labels requests en and mul languages and resolves en, mul, both, neither`() =
+        runTest(testDispatcher) {
+            var capturedUrl: String? = null
+            val engine =
+                MockEngine { request ->
+                    capturedUrl = request.url.toString()
+                    respond(
+                        """
+                        {
+                          "entities": {
+                            "Q1": {"labels":{"en":{"value":"En Only"}}},
+                            "Q2": {"labels":{"mul":{"value":"Mul Only"}}},
+                            "Q3": {"labels":{"en":{"value":"En Wins"},"mul":{"value":"Mul Loses"}}},
+                            "Q4": {"labels":{"fr":{"value":"Fr Only"}}}
+                          }
+                        }
+                        """.trimIndent(),
+                    )
+                }
+            val api = api(engine)
+            val result = api.labels(listOf("Q1", "Q2", "Q3", "Q4"))
+            assertTrue(result.isSuccess)
+            val decoded = java.net.URLDecoder.decode(capturedUrl!!, "UTF-8")
+            assertTrue(decoded.contains("languages=en|mul"))
+            assertEquals(
+                mapOf(
+                    "Q1" to "En Only",
+                    "Q2" to "Mul Only",
+                    "Q3" to "En Wins",
+                ),
+                result.getOrNull(),
+            )
         }
 
     // ── failures ──

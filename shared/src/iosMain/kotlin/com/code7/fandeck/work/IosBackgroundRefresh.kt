@@ -2,6 +2,7 @@ package com.code7.fandeck.work
 
 import com.code7.fandeck.AppGraph
 import com.code7.fandeck.IosApp
+import com.code7.fandeck.data.content.packAthlete
 import kotlinx.cinterop.ExperimentalForeignApi
 import kotlinx.coroutines.MainScope
 import kotlinx.coroutines.flow.first
@@ -68,6 +69,7 @@ object IosBackgroundRefresh {
                                 .orEmpty()
                         },
                         IosPinNotifier::create,
+                        container.contentRepository::packAthlete,
                     ).run()
                 task.setTaskCompletedWithSuccess(updated && checked)
             }

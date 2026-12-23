@@ -3,6 +3,7 @@ package com.code7.fandeck.data.user
 import com.code7.fandeck.data.currentTimeMillis
 import com.code7.fandeck.data.model.Athlete
 import com.code7.fandeck.data.model.Award
+import com.code7.fandeck.data.model.CareerStats
 import com.code7.fandeck.data.model.TeamSpell
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.map
@@ -21,11 +22,13 @@ data class PinSnapshot(
     /** How the awards were read. Snapshots of 1.0.0 have none: they kept one year per award statement. */
     @SerialName("awards_version")
     val awardsVersion: Int = 1,
+    @SerialName("career_stats")
+    val careerStats: List<CareerStats> = emptyList(),
 ) {
-    val isEmpty: Boolean get() = teams.isEmpty() && awards.isEmpty()
+    val isEmpty: Boolean get() = teams.isEmpty() && awards.isEmpty() && careerStats.isEmpty()
 
     companion object {
-        const val AWARDS_VERSION = 2
+        const val AWARDS_VERSION = 3
     }
 }
 

@@ -38,11 +38,15 @@ import coil3.compose.LocalAsyncImagePreviewHandler
 import coil3.request.ErrorResult
 import coil3.request.ImageRequest
 import com.code7.fandeck.data.model.Athlete
+import com.code7.fandeck.data.model.Award
+import com.code7.fandeck.data.model.CareerStats
 import com.code7.fandeck.data.model.ContentIndex
 import com.code7.fandeck.data.model.PartialDate
+import com.code7.fandeck.data.model.SportConfig
 import com.code7.fandeck.data.model.TeamKind
 import com.code7.fandeck.data.model.TeamSpell
 import com.code7.fandeck.domain.yearFace
+import com.code7.fandeck.ui.A11yChecks.talkBackWalk
 import com.code7.fandeck.ui.theme.FanDeckTheme
 import com.code7.fandeck.ui.theme.TableTokens
 import com.code7.fandeck.ui.theme.tableGradient
@@ -67,6 +71,12 @@ class BigCardScreenshotTest {
 
     private val json = Json { ignoreUnknownKeys = true }
     private val sports = json.decodeFromString<ContentIndex>(fixture("index.json")).sports
+    private val multiSportIndex =
+        json.decodeFromString<ContentIndex>(fixture("multi_sport/index_example.json")).sports
+    private val sportAthletes: List<Athlete> =
+        listOf("cricket", "basketball", "tennis", "baseball", "american_football")
+            .map { athleteFixture("multi_sport/$it.json") } +
+            json.decodeFromString<List<Athlete>>(fixture("multi_sport/card_athletes.json"))
     private val messi = athlete("Q615")
     private val lebron = athlete("Q36159")
 
@@ -116,6 +126,124 @@ class BigCardScreenshotTest {
                 null,
             )
         }
+
+    /** The ten approved cards of `docs/design/multi-sport/cards.json`: the numbers come from the card profiles. */
+    @Test
+    fun cricketBatterFront() = sportGolden("kohli", "Q213854")
+
+    @Test
+    fun cricketBowlerFront() = sportGolden("bumrah", "Q16227998")
+
+    @Test
+    fun basketballNbaFront() = sportGolden("lebron_nba", "Q36159")
+
+    @Test
+    fun basketballWnbaFront() = sportGolden("wilson_wnba", "Q21623331")
+
+    @Test
+    fun tennisMenFront() = sportGolden("alcaraz", "Q85518537")
+
+    /** Tennis has no clubs: the year face names the honours of the year (task 2041). */
+    @Test
+    fun tennisYearFace() {
+        val player =
+            sportAthlete("Q85518537").copy(
+                awards = listOf(Award("French Open", PartialDate("2024")), Award("Wimbledon", PartialDate("2024"))),
+            )
+        golden("alcaraz_2024_light", darkTheme = false) { Card(player, 2024, multiSportIndex) }
+    }
+
+    @Test
+    fun tennisWomenFront() = sportGolden("swiatek", "Q26840238")
+
+    @Test
+    fun baseballHitterFront() = sportGolden("judge", "Q16234676")
+
+    @Test
+    fun baseballPitcherFront() = sportGolden("yamamoto", "Q30935992")
+
+    @Test
+    fun footballQuarterbackFront() = sportGolden("mahomes", "Q19667998")
+
+    @Test
+    fun footballDefenderFront() = sportGolden("garrett", "Q18207047")
+
+    /** A number the athlete does not have is left out, never guessed: Judge without his average and RBI. */
+    @Test
+    fun missingNumbersAreLeftOut() {
+        val judge = sportAthlete("Q16234676")
+        val partial =
+            judge.copy(
+                careerStats =
+                    judge.careerStats.map { block ->
+                        block.copy(stats = block.stats - setOf("batting_average", "rbi"))
+                    },
+            )
+        golden("missing_numbers_light", darkTheme = false) { Card(partial, null, multiSportIndex) }
+        composeTestRule.onNodeWithContentDescription("Home runs: 386").assertExists()
+        composeTestRule.onNodeWithContentDescription("Batting average", substring = true).assertDoesNotExist()
+        composeTestRule.onNodeWithContentDescription("RBI", substring = true).assertDoesNotExist()
+    }
+
+    /** Soccer has no card profile: its goals and appearances stay as they are. */
+    @Test
+    fun soccerKeepsItsCareerTotals() {
+        composeTestRule.setContent { BigCard(messi, sport(messi), null) }
+        composeTestRule.onNodeWithText("League and country only · cup games not counted").assertExists()
+    }
+
+    @Test
+    fun aSplitNumberIsReadAsOne() {
+        val kohli = sportAthlete("Q213854")
+        composeTestRule.setContent { BigCard(kohli, multiSportIndex.first { it.id == kohli.sport }, null) }
+        composeTestRule
+            .onNodeWithContentDescription("Runs: 28,867 · Test 9,230 · ODI 15,449 · T20I 4,188")
+            .assertExists()
+    }
+
+    @Test
+    fun tennisRankingShowsAndIsReadAsOne() {
+        val alcaraz = sportAthlete("Q85518537")
+        composeTestRule.setContent { BigCard(alcaraz, multiSportIndex.first { it.id == alcaraz.sport }, null) }
+        composeTestRule.onNodeWithText("World No. 3").assertIsDisplayed()
+        composeTestRule.onNodeWithText("9 Nov 2026").assertIsDisplayed()
+        composeTestRule.onNodeWithText("Singles · 14 Dec 2026").assertIsDisplayed()
+        val stops = composeTestRule.talkBackWalk()
+        val rankingStop = stops.single { it.text.contains("World No. 3") }
+        assertEquals("World No. 3, 9 Nov 2026", rankingStop.text)
+    }
+
+    @Test
+    fun tennisWithoutRankingShowsCoversAlone() {
+        val alcaraz = sportAthlete("Q85518537")
+        val retired = alcaraz.copy(careerStats = alcaraz.careerStats.filter { it.scope != "Ranking" })
+        assertNull(currentRanking(retired))
+        composeTestRule.setContent { BigCard(retired, multiSportIndex.first { it.id == retired.sport }, null) }
+        composeTestRule.onNodeWithText("World No.", substring = true).assertDoesNotExist()
+        composeTestRule.onNodeWithText("Singles · 14 Dec 2026").assertIsDisplayed()
+    }
+
+    @Test
+    fun clubAthleteWithCareerStatsShowsNoRanking() {
+        val kohli = sportAthlete("Q213854")
+        val withRankingBlock =
+            kohli.copy(
+                careerStats =
+                    kohli.careerStats +
+                        CareerStats(
+                            scope = "Ranking",
+                            stats = mapOf("current_ranking" to "1"),
+                            asOf = PartialDate("2026-11-09"),
+                        ),
+            )
+        assertNull(currentRanking(kohli))
+        assertNull(currentRanking(withRankingBlock))
+        composeTestRule.setContent {
+            BigCard(withRankingBlock, multiSportIndex.first { it.id == withRankingBlock.sport }, null)
+        }
+        composeTestRule.onNodeWithText("World No.", substring = true).assertDoesNotExist()
+        composeTestRule.onNodeWithText("Now · Royal Challengers Bengaluru").assertIsDisplayed()
+    }
 
     @Test
     fun flipTurnsToTheYearAndBack() = flips(reduceMotion = false)
@@ -264,18 +392,65 @@ class BigCardScreenshotTest {
         assertEquals("1987-02-31", formatDate(PartialDate("1987-02-31"), ComposeLocale("en-GB")))
     }
 
+    @Test
+    fun sportBadgeShowsForEveryKnownSportAndExposesLongName() {
+        val cases =
+            listOf(
+                Triple(messi, "SOCCER", "Soccer"),
+                Triple(athleteFixture("multi_sport/cricket.json"), "CRICKET", "Cricket"),
+                Triple(lebron, "BASKETBALL", "Basketball"),
+                Triple(athleteFixture("multi_sport/tennis.json"), "TENNIS", "Tennis"),
+                Triple(athleteFixture("multi_sport/baseball.json"), "BASEBALL", "Baseball"),
+                Triple(athleteFixture("multi_sport/american_football.json"), "FOOTBALL", "American football"),
+            )
+        var current by mutableStateOf(cases.first().first)
+        composeTestRule.setContent { PhotoLoads { BigCard(current, sportOrNull(current), null) } }
+        for ((player, badgeText, contentDesc) in cases) {
+            current = player
+            composeTestRule.onNodeWithText(badgeText, useUnmergedTree = true).assertIsDisplayed()
+            composeTestRule.onNodeWithContentDescription(contentDesc).assertIsDisplayed()
+        }
+    }
+
+    @Test
+    fun unknownSportShowsNoBadge() {
+        val otherSport = SportConfig(id = "other", name = "Other", positionLabel = "Position")
+        var current by mutableStateOf(messi.copy(sport = "other"))
+        composeTestRule.setContent { PhotoLoads { BigCard(current, otherSport, null) } }
+        composeTestRule.onNodeWithText("OTHER", useUnmergedTree = true).assertDoesNotExist()
+        composeTestRule.onNodeWithContentDescription("Other").assertDoesNotExist()
+        current = messi.copy(sport = "unknown", photo = null)
+        composeTestRule.onNodeWithText("UNKNOWN", useUnmergedTree = true).assertDoesNotExist()
+        composeTestRule.onNodeWithContentDescription("Unknown").assertDoesNotExist()
+    }
+
     private fun fixture(path: String): String =
         checkNotNull(javaClass.classLoader?.getResource("fixtures/$path")).readText()
 
-    private fun athlete(id: String): Athlete = json.decodeFromString(fixture("expected/athlete_$id.json"))
+    private fun athleteFixture(path: String): Athlete = json.decodeFromString(fixture(path))
+
+    private fun athlete(id: String): Athlete = athleteFixture("expected/athlete_$id.json")
+
+    private fun sportAthlete(id: String): Athlete = sportAthletes.first { it.id == id }
+
+    private fun sportGolden(
+        name: String,
+        id: String,
+    ) {
+        val player = sportAthlete(id)
+        golden("${name}_front_light", darkTheme = false) { Card(player, null, multiSportIndex) }
+    }
 
     private fun sport(athlete: Athlete) = sports.first { it.id == athlete.sport }
+
+    private fun sportOrNull(athlete: Athlete) = sports.firstOrNull { it.id == athlete.sport }
 
     @Composable
     private fun Card(
         athlete: Athlete,
         year: Int?,
-    ) = BigCard(athlete, sport(athlete), year, reduceMotion = false)
+        configs: List<SportConfig> = sports,
+    ) = BigCard(athlete, configs.first { it.id == athlete.sport }, year, reduceMotion = false)
 
     /** A stand-in photo in three bands, so the golden shows the crop. Nothing is fetched. */
     private fun testPhoto(): Bitmap {

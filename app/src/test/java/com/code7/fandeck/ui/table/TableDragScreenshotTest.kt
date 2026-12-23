@@ -64,10 +64,10 @@ class TableDragScreenshotTest {
         }
         composeTestRule.waitForIdle()
         composeTestRule
-            .onNodeWithContentDescription("Harry Kane, forward, England")
+            .onNodeWithContentDescription("Harry Kane, forward, England, Soccer")
             .performTouchInput { swipe(center, center + Offset(2_000f, 2_000f), 300L) }
         composeTestRule
-            .onNodeWithContentDescription("Erling Haaland, forward, Norway")
+            .onNodeWithContentDescription("Erling Haaland, forward, Norway, Soccer")
             .performTouchInput { swipe(center, center + Offset(40f, 60f), 300L) }
         composeTestRule.waitForIdle()
         composeTestRule.onRoot().captureRoboImage("src/test/screenshots/table_drag_$name.png")

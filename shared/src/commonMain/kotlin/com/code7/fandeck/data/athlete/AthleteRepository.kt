@@ -12,6 +12,7 @@ import com.code7.fandeck.data.wikidata.CommonsApi
 import com.code7.fandeck.data.wikidata.SearchHit
 import com.code7.fandeck.data.wikidata.WikidataApi
 import com.code7.fandeck.data.wikidata.WikipediaApi
+import com.code7.fandeck.domain.table.CardKey
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.CoroutineDispatcher
 import kotlinx.coroutines.withContext
@@ -42,10 +43,12 @@ class AthleteRepository(
         val MARKS = Regex("\\p{M}+")
     }
 
-    suspend fun athlete(id: String): Result<Athlete> =
+    /** The athlete named by [key], a [CardKey]: a bare QID, or `<sport>/<qid>` for a sport pack's card. */
+    suspend fun athlete(key: String): Result<Athlete> =
         withContext(io) {
+            val id = CardKey.idOf(key)
             // Featured packs, then extra packs (offline too); an extra-pack athlete keeps reviewed = false.
-            content.packAthlete(id)?.let { return@withContext Result.success(it) }
+            content.packAthlete(key)?.let { return@withContext Result.success(it) }
             val cached = attempt { cache.get(id) }.getOrNull()
             val cachedAthlete = cached?.let { decode(it) }
             if (cached != null && cachedAthlete != null && now() - cached.fetchedAt < FRESH_MS) {
@@ -65,9 +68,12 @@ class AthleteRepository(
             val trimmed = term.trim()
             if (trimmed.isEmpty()) return@withContext Result.success(emptyList())
             val featured = searchFeatured(trimmed)
-            attempt { wikidata.search(trimmed).getOrThrow() }.map { hits ->
-                val known = featured.map { it.id }.toSet()
-                featured + hits.filter { it.id !in known }
+            val sports =
+                content.index.value
+                    ?.sports
+                    .orEmpty()
+            attempt { wikidata.search(trimmed, sports = sports).getOrThrow() }.map { hits ->
+                mergeHits(featured, hits)
             }
         }
 
@@ -82,7 +88,7 @@ class AthleteRepository(
             .athletes()
             .filter { fold(it.name).contains(wanted) }
             .sortedByDescending { it.reviewed }
-            .map { SearchHit(it.id, it.name, it.description) }
+            .map { SearchHit(it.id, it.name, it.description, it.sport, pack = true) }
     }
 
     /** "Pelé" and "pele" compare equal. */
@@ -119,4 +125,18 @@ class AthleteRepository(
         } catch (e: Exception) {
             Result.failure(e)
         }
+}
+
+/**
+ * The pack hits, then the live hits. A live hit is dropped when a pack card of the same QID and sport is
+ * listed; one QID in two sports stays two results. A live hit of an unknown sport cannot be told apart, so a
+ * pack card of its QID drops it too.
+ */
+internal fun mergeHits(
+    featured: List<SearchHit>,
+    live: List<SearchHit>,
+): List<SearchHit> {
+    val known = featured.mapTo(mutableSetOf()) { it.id to it.sport }
+    val knownIds = known.mapTo(mutableSetOf()) { it.first }
+    return featured + live.filterNot { if (it.sport == null) it.id in knownIds else (it.id to it.sport) in known }
 }

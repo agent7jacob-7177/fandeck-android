@@ -219,6 +219,12 @@ def fetch_imageinfo(file_name: str) -> dict:
     return json.loads(body)
 
 
+def chosen_photo(qid: str) -> str | None:
+    """The Commons file chosen by hand for an athlete whose own photo is missing, refused or poor."""
+    path = BASE / "content" / "photos" / "chosen.json"
+    return json.loads(path.read_text(encoding="utf-8")).get(qid, {}).get("file") if path.exists() else None
+
+
 def fetch_summary(title: str) -> dict:
     """Fetch Wikipedia REST summary; cache raw response."""
     encoded = urllib.parse.quote(title.replace(" ", "_"), safe="")
@@ -261,6 +267,7 @@ LINK_PROPS = {
     "youtube_channel_id": "P2397",
     "bluesky": "P12361",
 }
+FIVE_SPORTS = ("cricket", "basketball", "tennis", "baseball", "american_football")
 YOUTH = re.compile(r"under-\d+|\bU-?\d{2}\b", re.IGNORECASE)
 NATIONAL = re.compile(r"\bnational\b", re.IGNORECASE)
 HISTORY_PROPS = {"P54", "P166", "P413"}
@@ -574,8 +581,8 @@ def fetch_athlete(qid: str, sports: list[dict], out_dir: str | None = None, spor
     summary = fetch_summary(title) if title else None
     intro = intro_from_summary(summary) if summary else None
     photo = None
-    for st in statements(entity, "P18"):
-        fname = _value(st["mainsnak"])
+    chosen = chosen_photo(qid) if sport in FIVE_SPORTS else None
+    for fname in ([chosen] if chosen else []) + [_value(st["mainsnak"]) for st in statements(entity, "P18")]:
         if fname:
             info = fetch_imageinfo(fname)
             pages = info.get("query", {}).get("pages", {})
@@ -587,7 +594,14 @@ def fetch_athlete(qid: str, sports: list[dict], out_dir: str | None = None, spor
             if photo:
                 break
     athlete = map_athlete(entity, labels, sports, intro=intro, photo=photo, sport=sport)
+    extra: list[str] = []
+    if sport in FIVE_SPORTS and title:
+        # Teams, honours, country and position from the Wikipedia infobox (task 2053); soccer is not touched.
+        import sport_career
+        extra = sport_career.enrich_from_wikipedia(athlete, sport, title)
     flags = _review_flags(athlete, _sport_for(entity, sports, force=sport)[1])
+    if sport in FIVE_SPORTS:  # these sports have no team stats, and tennis has no teams
+        flags = [f for f in flags if f != "no_club_stats" and not (f == "no_teams" and sport == "tennis")] + extra
     write_athlete(athlete, flags, out_dir or athlete["sport"], qid)
     # Cache the Wikipedia article text
     if title:
