@@ -22,6 +22,7 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
+import androidx.compose.runtime.rememberUpdatedState
 import androidx.compose.runtime.setValue
 import androidx.compose.runtime.staticCompositionLocalOf
 import androidx.compose.ui.Alignment
@@ -49,6 +50,8 @@ import com.code7.fandeck.resources.pin_status_alerts
 import com.code7.fandeck.resources.pin_status_quiet
 import com.code7.fandeck.resources.pin_undo
 import com.code7.fandeck.resources.pin_unpinned
+import com.code7.fandeck.ui.feedback.FeedbackEvent
+import com.code7.fandeck.ui.feedback.LocalCardFeedback
 import com.code7.fandeck.ui.layout.tabletWidth
 import com.code7.fandeck.ui.table.AlertsBlock
 import com.code7.fandeck.ui.table.PinAlerts
@@ -80,6 +83,7 @@ fun PinHost(
         onPauseOrDispose {}
     }
     PinMessages(stepper, alerts, snackbar)
+    PinFeedback(stepper)
     val states by stepper.shown.collectAsStateWithLifecycle()
     val status by stepper.status.collectAsStateWithLifecycle()
     val control = remember(states, status, stepper) { PinControl(states, status) { a, s -> stepper.tap(a, s) } }
@@ -128,6 +132,25 @@ fun PinStatusLine(
     )
 }
 
+/** Plays each state that was saved, once. Unpinning has no status line: [PinMessages] plays that, and Undo. */
+@Composable
+private fun PinFeedback(stepper: PinStepper) {
+    val feedback by rememberUpdatedState(LocalCardFeedback.current)
+    LaunchedEffect(stepper) {
+        // The line may still be up when the screen is made again: it was heard then.
+        var heard = stepper.status.value?.serial
+        stepper.status.collect { status ->
+            if (status == null || status.serial == heard) return@collect
+            heard = status.serial
+            when (status.state) {
+                PinState.ALERTS -> feedback.play(FeedbackEvent.PIN_ALERTS)
+                PinState.QUIET -> feedback.play(FeedbackEvent.PIN_QUIET)
+                PinState.OFF -> Unit
+            }
+        }
+    }
+}
+
 /** Shows what [PinStepper.events] says in [snackbar], with Undo or Settings as the action. One at a time. */
 @Composable
 private fun PinMessages(
@@ -136,6 +159,7 @@ private fun PinMessages(
     snackbar: SnackbarHostState,
 ) {
     val scope = rememberCoroutineScope()
+    val feedback by rememberUpdatedState(LocalCardFeedback.current)
     val unpinned = stringResource(Res.string.pin_unpinned)
     val full = stringResource(Res.string.pin_full, UserRepository.MAX_PINS)
     val refused = stringResource(Res.string.pin_refused)
@@ -146,6 +170,7 @@ private fun PinMessages(
     val undo = stringResource(Res.string.pin_undo)
     LaunchedEffect(stepper, alerts) {
         stepper.events.collect { event ->
+            if (event is PinEvent.Unpinned) feedback.play(FeedbackEvent.UNPIN)
             // A new message replaces the last, and a stale Undo goes with it.
             snackbar.currentSnackbarData?.dismiss()
             val (text, action) =
@@ -174,6 +199,7 @@ private fun PinMessages(
                 val result = snackbar.showSnackbar(text, action, duration = SnackbarDuration.Long)
                 if (result != SnackbarResult.ActionPerformed) return@launch
                 if (event is PinEvent.Unpinned) {
+                    feedback.play(FeedbackEvent.UNPIN)
                     stepper.undo(
                         event.token,
                     )
