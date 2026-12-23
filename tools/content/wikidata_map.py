@@ -349,6 +349,7 @@ def intro_from_summary(summary: dict | None) -> dict | None:
 
 # Position vocabulary per sport id. A sport without an entry keeps its Wikidata labels, minus numbers.
 # Each value is the group the position belongs to (None for a group itself).
+# Tennis has an empty vocabulary ({}) so normalise_positions always yields [].
 POSITIONS: dict[str, dict[str, str | None]] = {
     "soccer": {
         "goalkeeper": None,
@@ -366,9 +367,75 @@ POSITIONS: dict[str, dict[str, str | None]] = {
         "centre-forward": "forward",
         "striker": "forward",
     },
+    "cricket": {
+        "batter": None,
+        "opening batter": "batter",
+        "top-order batter": "batter",
+        "middle-order batter": "batter",
+        "lower-order batter": "batter",
+        "bowler": None,
+        "fast bowler": "bowler",
+        "medium-pace bowler": "bowler",
+        "spin bowler": "bowler",
+        "all-rounder": None,
+        "batting all-rounder": "all-rounder",
+        "bowling all-rounder": "all-rounder",
+        "wicket-keeper": None,
+    },
+    "basketball": {
+        "guard": None,
+        "point guard": "guard",
+        "shooting guard": "guard",
+        "forward": None,
+        "small forward": "forward",
+        "power forward": "forward",
+        "center": None,
+    },
+    "tennis": {},
+    "baseball": {
+        "pitcher": None,
+        "starting pitcher": "pitcher",
+        "relief pitcher": "pitcher",
+        "closer": "pitcher",
+        "catcher": None,
+        "infielder": None,
+        "first baseman": "infielder",
+        "second baseman": "infielder",
+        "third baseman": "infielder",
+        "shortstop": "infielder",
+        "outfielder": None,
+        "left fielder": "outfielder",
+        "center fielder": "outfielder",
+        "right fielder": "outfielder",
+        "designated hitter": None,
+        "two-way player": None,
+    },
+    "american_football": {
+        "quarterback": None,
+        "running back": None,
+        "fullback": "running back",
+        "wide receiver": None,
+        "tight end": None,
+        "offensive lineman": None,
+        "offensive tackle": "offensive lineman",
+        "offensive guard": "offensive lineman",
+        "center": "offensive lineman",
+        "defensive lineman": None,
+        "defensive end": "defensive lineman",
+        "defensive tackle": "defensive lineman",
+        "linebacker": None,
+        "inside linebacker": "linebacker",
+        "outside linebacker": "linebacker",
+        "defensive back": None,
+        "cornerback": "defensive back",
+        "safety": "defensive back",
+        "kicker": None,
+        "punter": None,
+    },
 }
 
-# Wikidata labels that name a vocabulary position in other words.
+# Wikidata and Wikipedia labels that name a vocabulary position in other words.
+# Kept per sport because 'center' and 'forward' mean different things per sport.
 POSITION_ALIASES: dict[str, dict[str, str]] = {
     "soccer": {
         "10": "attacking midfielder",  # Q23806, the number ten, used as a position for a playmaker
@@ -395,6 +462,126 @@ POSITION_ALIASES: dict[str, dict[str, str]] = {
         "attacker": "forward",
         "stopper": "centre-back",
     },
+    "cricket": {
+        "batsman": "batter",
+        "batswoman": "batter",
+        "opening batsman": "opening batter",
+        "opening batswoman": "opening batter",
+        "top-order batsman": "top-order batter",
+        "top-order batswoman": "top-order batter",
+        "top order batter": "top-order batter",
+        "top order batsman": "top-order batter",
+        "middle-order batsman": "middle-order batter",
+        "middle-order batswoman": "middle-order batter",
+        "middle order batter": "middle-order batter",
+        "middle order batsman": "middle-order batter",
+        "lower-order batsman": "lower-order batter",
+        "lower-order batswoman": "lower-order batter",
+        "lower order batter": "lower-order batter",
+        "lower order batsman": "lower-order batter",
+        "wicketkeeper": "wicket-keeper",
+        "wicket keeper": "wicket-keeper",
+        "wicket-keeper-batter": "wicket-keeper",
+        "wicket-keeper batter": "wicket-keeper",
+        "wicketkeeper-batter": "wicket-keeper",
+        "wicketkeeper batter": "wicket-keeper",
+        "wicket-keeper-batsman": "wicket-keeper",
+        "wicket-keeper batsman": "wicket-keeper",
+        "wicketkeeper-batsman": "wicket-keeper",
+        "wicketkeeper batsman": "wicket-keeper",
+        "wicket-keeper-batswoman": "wicket-keeper",
+        "wicketkeeper-batswoman": "wicket-keeper",
+        "allrounder": "all-rounder",
+        "all rounder": "all-rounder",
+        "batting allrounder": "batting all-rounder",
+        "batting all rounder": "batting all-rounder",
+        "bowling allrounder": "bowling all-rounder",
+        "bowling all rounder": "bowling all-rounder",
+        "pace bowler": "fast bowler",
+        "medium bowler": "medium-pace bowler",
+        "medium pace bowler": "medium-pace bowler",
+        "spinner": "spin bowler",
+        "off-spin bowler": "spin bowler",
+        "leg-spin bowler": "spin bowler",
+    },
+    "basketball": {
+        "centre": "center",
+        "basketball center": "center",
+        "basketball centre": "center",
+        "point-guard": "point guard",
+        "shooting-guard": "shooting guard",
+        "small-forward": "small forward",
+        "power-forward": "power forward",
+        "combo guard": "guard",
+    },
+    "baseball": {
+        "centre fielder": "center fielder",
+        "centre-fielder": "center fielder",
+        "center-fielder": "center fielder",
+        "left-fielder": "left fielder",
+        "right-fielder": "right fielder",
+        "first-baseman": "first baseman",
+        "second-baseman": "second baseman",
+        "third-baseman": "third baseman",
+        "short stop": "shortstop",
+        "short-stop": "shortstop",
+        "starting-pitcher": "starting pitcher",
+        "starter": "starting pitcher",
+        "relief-pitcher": "relief pitcher",
+        "reliever": "relief pitcher",
+        "closing pitcher": "closer",
+        "designated-hitter": "designated hitter",
+        "dh": "designated hitter",
+        "two way player": "two-way player",
+        "corner infielder": "infielder",
+        "middle infielder": "infielder",
+        "corner outfielder": "outfielder",
+    },
+    "american_football": {
+        "centre": "center",
+        "quarter-back": "quarterback",
+        "quarter back": "quarterback",
+        "running-back": "running back",
+        "halfback": "running back",
+        "half-back": "running back",
+        "half back": "running back",
+        "tailback": "running back",
+        "full-back": "fullback",
+        "full back": "fullback",
+        "wide-receiver": "wide receiver",
+        "tight-end": "tight end",
+        "offensive-lineman": "offensive lineman",
+        "offensive line": "offensive lineman",
+        "offensive-tackle": "offensive tackle",
+        "left tackle": "offensive tackle",
+        "right tackle": "offensive tackle",
+        "offensive-guard": "offensive guard",
+        "left guard": "offensive guard",
+        "right guard": "offensive guard",
+        "guard": "offensive guard",
+        "defensive-lineman": "defensive lineman",
+        "defensive line": "defensive lineman",
+        "defensive-end": "defensive end",
+        "defensive-tackle": "defensive tackle",
+        "nose tackle": "defensive tackle",
+        "nose guard": "defensive tackle",
+        "line-backer": "linebacker",
+        "inside-linebacker": "inside linebacker",
+        "middle linebacker": "inside linebacker",
+        "outside-linebacker": "outside linebacker",
+        "strongside linebacker": "outside linebacker",
+        "strong-side linebacker": "outside linebacker",
+        "weakside linebacker": "outside linebacker",
+        "weak-side linebacker": "outside linebacker",
+        "defensive-back": "defensive back",
+        "corner-back": "cornerback",
+        "corner back": "cornerback",
+        "free safety": "safety",
+        "strong safety": "safety",
+        "placekicker": "kicker",
+        "place-kicker": "kicker",
+        "place kicker": "kicker",
+    },
 }
 
 # Archaic positions (the 2-3-5 era) and the modern position used only when no modern one is listed.
@@ -416,13 +603,16 @@ def normalise_positions(positions: list[str], sport: str) -> list[str]:
 
     1. Aliases map to their vocabulary position ("10" -> "attacking midfielder").
     2. Archaic positions are dropped when a modern one is listed, else replaced by their modern position.
-    3. Bare numbers are dropped (a sport without a vocabulary keeps its other labels).
+    3. Bare numbers are dropped; for sports in POSITIONS other than soccer, unknown labels are also
+       dropped (tennis has an empty vocabulary and always yields []).
     4. Duplicates are dropped; a position is moved just before its group ("sweeper" before "defender").
        Otherwise the Wikidata order is kept.
     """
     aliases = POSITION_ALIASES.get(sport, {})
     archaic = ARCHAIC_POSITIONS.get(sport, {})
-    groups = POSITIONS.get(sport, {})
+    groups = POSITIONS.get(sport)
+    drop_unknown = groups is not None and sport != "soccer"
+    vocab = groups or {}
     modern: list[str] = []
     fallback: list[str] = []
     for label in positions:
@@ -430,6 +620,9 @@ def normalise_positions(positions: list[str], sport: str) -> list[str]:
         key = aliases.get(key, key)
         if key in archaic:
             fallback.append(archaic[key])
+        elif drop_unknown:
+            if key in vocab:
+                modern.append(key)
         elif not NUMBER.match(key):
             modern.append(key)
     chosen = list(dict.fromkeys(modern or fallback))
@@ -437,7 +630,7 @@ def normalise_positions(positions: list[str], sport: str) -> list[str]:
     for position in chosen:
         if position in out:
             continue
-        out += [c for c in chosen if groups.get(c) == position and c not in out]
+        out += [c for c in chosen if vocab.get(c) == position and c not in out]
         out.append(position)
     return out
 
