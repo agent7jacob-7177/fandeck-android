@@ -526,7 +526,7 @@ Honours (Pro Bowls, titles, MVPs, All-Star selections) are not `career_stats`. T
 A **hero** or **tile** is one of:
 
 - `{"key", "label", "scopes", "combine", "split"}`: `key` is one stat key of the sport; `scopes` is a non-empty list of that sport's scopes; `combine` is `sum` (add the key over the athlete's blocks in `scopes`) or `single` (the value from the first scope in `scopes` the athlete has); `split` (hero only, default `false`) shows the parts, one per scope, under a sum.
-- hero only: `{"keys": [{"key", "label"}, ...], "label", "scopes", "combine": "sum", "split"}`: adds several keys of one scope (tennis: the four Grand Slams); `split` shows one part per key, with the key's `label` as the part's name.
+- hero only: `{"keys": [{"key", "label"}, ...], "label", "scopes", "combine": "sum", "split"}`: adds several keys of one scope (tennis: the four Grand Slams); `split` shows one part per key, with the key's `label` as the part's name. When the sum is 0 the card leads with the first tile that is not 0 instead (tennis: singles titles, else the won–lost record), and that tile is not repeated.
 - tile only: `{"awards": ["<Award name>", ...], "label"}`: the number of entries in `awards` whose name is one of the list (e.g. the American and National League MVP). With none, the tile is skipped. The content tools must write exactly these names; a tile whose names no athlete of the sport has is a validation warning (task B8).
 
 Rules:
