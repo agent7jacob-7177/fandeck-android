@@ -36,6 +36,11 @@ data class RailRow(
     val extraTeams: Int = 0,
     /** The text of every event that year, whatever its kind, in date order (task 427). */
     val events: List<String> = emptyList(),
+    /**
+     * The name of every award that year, one per line, for a sport that lists its honours
+     * (tennis: titles by year). Empty for soccer, which shows an award count.
+     */
+    val awards: List<String> = emptyList(),
 )
 
 /**
@@ -72,8 +77,14 @@ data class RowLabelResult(
  * 5. The team left, as a LEFT row (the UI adds "Left")
  * 6. An EVENT row with an empty label when the year has only events (the UI shows [RailRow.events])
  * 7. A DEATH row (the UI writes "Died")
+ *
+ * With [listAwards] (a sport without per-team numbers) each row also keeps the name of every
+ * award of its year in [RailRow.awards], so the rail names them instead of counting them.
  */
-fun railRows(entries: List<TimelineEntry>): List<RailRow> {
+fun railRows(
+    entries: List<TimelineEntry>,
+    listAwards: Boolean = false,
+): List<RailRow> {
     val byYear = entries.filter { it.kind != TimelineKind.BIRTH }.groupBy { it.date.year }
     val years = byYear.keys.sortedDescending()
 
@@ -131,6 +142,7 @@ fun railRows(entries: List<TimelineEntry>): List<RailRow> {
                     0
                 },
             events = events,
+            awards = if (listAwards) awards.mapNotNull { it.subject } else emptyList(),
         )
     }
 }

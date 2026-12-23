@@ -38,6 +38,7 @@ import coil3.compose.LocalAsyncImagePreviewHandler
 import coil3.request.ErrorResult
 import coil3.request.ImageRequest
 import com.code7.fandeck.data.model.Athlete
+import com.code7.fandeck.data.model.Award
 import com.code7.fandeck.data.model.ContentIndex
 import com.code7.fandeck.data.model.PartialDate
 import com.code7.fandeck.data.model.SportConfig
@@ -139,6 +140,16 @@ class BigCardScreenshotTest {
 
     @Test
     fun tennisMenFront() = sportGolden("alcaraz", "Q85518537")
+
+    /** Tennis has no clubs: the year face names the honours of the year (task 2041). */
+    @Test
+    fun tennisYearFace() {
+        val player =
+            sportAthlete("Q85518537").copy(
+                awards = listOf(Award("French Open", PartialDate("2024")), Award("Wimbledon", PartialDate("2024"))),
+            )
+        golden("alcaraz_2024_light", darkTheme = false) { Card(player, 2024, multiSportIndex) }
+    }
 
     @Test
     fun tennisWomenFront() = sportGolden("swiatek", "Q26840238")

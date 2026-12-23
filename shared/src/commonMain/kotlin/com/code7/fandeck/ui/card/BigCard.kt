@@ -203,7 +203,14 @@ fun BigCard(
                 if (readable) {
                     ReadableYear(athlete.name, shownYear, face, sport, athlete.birthDate != null)
                 } else {
-                    YearFaceCard(athlete.name, shownYear, face, sport, athlete.birthDate != null)
+                    YearFaceCard(
+                        athlete.name,
+                        shownYear,
+                        face,
+                        sport,
+                        athlete.birthDate != null,
+                        sportStyle(athlete.sport),
+                    )
                 }
             }
         }
@@ -326,7 +333,7 @@ internal fun PhotoPanel(
 
 /** Sport pill at top left of the photo (`.tag` in `docs/design/multi-sport/main.html`). */
 @Composable
-private fun SportTag(
+internal fun SportTag(
     style: SportStyle,
     modifier: Modifier = Modifier,
 ) {
