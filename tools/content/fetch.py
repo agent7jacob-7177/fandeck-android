@@ -225,6 +225,13 @@ def chosen_photo(qid: str) -> str | None:
     return json.loads(path.read_text(encoding="utf-8")).get(qid, {}).get("file") if path.exists() else None
 
 
+def chosen_focus(qid: str) -> dict | None:
+    """The hand-set focus {x, y} (0-1) of a chosen photo, or None."""
+    path = BASE / "content" / "photos" / "chosen.json"
+    focus = json.loads(path.read_text(encoding="utf-8")).get(qid, {}).get("focus") if path.exists() else None
+    return {"x": focus["x"], "y": focus["y"]} if isinstance(focus, dict) else None
+
+
 def fetch_summary(title: str) -> dict:
     """Fetch Wikipedia REST summary; cache raw response."""
     encoded = urllib.parse.quote(title.replace(" ", "_"), safe="")
@@ -595,6 +602,8 @@ def fetch_athlete(qid: str, sports: list[dict], out_dir: str | None = None, spor
                     photo = photo_from_imageinfo(images[0])
                     break
             if photo:
+                if chosen and fname == chosen and chosen_focus(qid):
+                    photo["focus"] = chosen_focus(qid)
                 break
     athlete = map_athlete(entity, labels, sports, intro=intro, photo=photo, sport=sport)
     extra: list[str] = []

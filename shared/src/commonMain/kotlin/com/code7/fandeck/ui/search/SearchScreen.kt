@@ -110,6 +110,7 @@ import com.code7.fandeck.resources.search_offline
 import com.code7.fandeck.resources.search_retry
 import com.code7.fandeck.resources.search_unreviewed
 import com.code7.fandeck.resources.table_pick_up
+import com.code7.fandeck.resources.table_sport_filter
 import com.code7.fandeck.ui.card.CardSpot
 import com.code7.fandeck.ui.platform.BackHandler
 import com.code7.fandeck.ui.table.PinRequest
@@ -538,6 +539,7 @@ private fun SportChips(
     onSelect: (String?) -> Unit,
 ) {
     val all = stringResource(Res.string.search_all_sports)
+    val filter = stringResource(Res.string.table_sport_filter)
     Row(
         modifier =
             Modifier
@@ -545,6 +547,7 @@ private fun SportChips(
                 .padding(top = SearchSpec.ChipRowTopPadding)
                 .horizontalScroll(rememberScrollState())
                 .selectableGroup()
+                .semantics { contentDescription = filter }
                 .padding(horizontal = SearchSpec.ChipRowHorizontalPadding)
                 .testTag("search-sport-chips"),
         horizontalArrangement = Arrangement.spacedBy(2.dp),

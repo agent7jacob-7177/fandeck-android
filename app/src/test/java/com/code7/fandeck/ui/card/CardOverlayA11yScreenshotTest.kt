@@ -48,7 +48,10 @@ class CardOverlayA11yScreenshotTest {
 
     private val json = Json { ignoreUnknownKeys = true }
     private val sports = json.decodeFromString<ContentIndex>(fixture("index.json")).sports
+    private val multiSports = json.decodeFromString<ContentIndex>(fixture("multi_sport/index_example.json")).sports
     private val messi: Athlete = json.decodeFromString(fixture("expected/athlete_Q615.json"))
+    private val kohli: Athlete = json.decodeFromString(fixture("multi_sport/cricket.json"))
+    private val alcaraz: Athlete = json.decodeFromString(fixture("multi_sport/tennis.json"))
     private val table = TableUiState.Dealt(number = 1, seed = 7L, cards = TableSamples.cards(), notice = null)
     private var state by mutableStateOf<CardOverlayUiState>(CardOverlayUiState.Closed)
 
@@ -141,6 +144,61 @@ class CardOverlayA11yScreenshotTest {
         val walk = composeTestRule.assertNamedTargets().record("overlay_2009_font2")
         // The readable face lists every award: no "+n more" to open.
         walk.assertReadsInOrder("Close card", "2009", "Lionel Messi", "FC Barcelona", "Awards in 2009: 15", "CAREER")
+    }
+
+    @Test
+    fun multiSportFrontTalkBackWalk() {
+        val state =
+            CardOverlayUiState.Open(
+                athlete = kohli,
+                sport = multiSports.first { it.id == kohli.sport },
+                rows = railRows(TimelineBuilder.build(kohli)),
+                year = null,
+                pinned = false,
+            )
+        show(darkTheme = true, state)
+        val walk = composeTestRule.assertNamedTargets().record("overlay_cricket")
+        walk.assertReadsInOrder(
+            "Close card",
+            "Pin card",
+            "Cricket",
+            "VIRAT KOHLI",
+            "Runs: 28,867 · Test 9,230 · ODI 15,449 · T20I 4,188",
+            "Hundreds: 88",
+            "Matches: 573",
+            "ODI average: 58.74",
+            "Now · Royal Challengers Bengaluru",
+            "Internationals · 14 Dec 2026",
+            "CAREER",
+        )
+    }
+
+    @Test
+    @Config(fontScale = 2f)
+    fun multiSportFrontFontScale2TalkBackWalk() {
+        val state =
+            CardOverlayUiState.Open(
+                athlete = alcaraz,
+                sport = multiSports.first { it.id == alcaraz.sport },
+                rows = railRows(TimelineBuilder.build(alcaraz)),
+                year = null,
+                pinned = false,
+            )
+        show(darkTheme = true, state)
+        val walk = composeTestRule.assertNamedTargets().record("overlay_tennis_font2")
+        walk.assertReadsInOrder(
+            "Close card",
+            "Pin card",
+            "Tennis",
+            "Carlos Alcaraz",
+            "7 Grand Slam titles: Australian 1, French 2, Wimbledon 2, US 2",
+            "Singles titles: 30",
+            "Won–lost: 329–70",
+            "Best rank: No. 1",
+            "World No. 3, 9 Nov 2026",
+            "Singles · 14 Dec 2026",
+            "CAREER",
+        )
     }
 
     @OptIn(ExperimentalCoilApi::class)

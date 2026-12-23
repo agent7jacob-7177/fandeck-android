@@ -22,6 +22,7 @@ import coil3.compose.AsyncImagePreviewHandler
 import coil3.compose.LocalAsyncImagePreviewHandler
 import com.code7.fandeck.data.model.Athlete
 import com.code7.fandeck.data.model.Photo
+import com.code7.fandeck.data.model.PhotoFocus
 import com.code7.fandeck.ui.theme.FanDeckTheme
 import com.code7.fandeck.ui.theme.TableTokens
 import com.code7.fandeck.ui.theme.tableGradient
@@ -50,6 +51,16 @@ class TableCardScreenshotTest {
 
     @Test
     fun photoLight() = render("photo_light", darkTheme = false) { TableCard(withPhoto, WIDTH) }
+
+    /** A photo with a focus low in the picture: the crop follows it (task 2116). */
+    @Test
+    fun focusLight() =
+        render("focus_light", darkTheme = false) {
+            TableCard(
+                withPhoto.copy(photo = checkNotNull(withPhoto.photo).copy(focus = PhotoFocus(0.5f, 0.85f))),
+                WIDTH,
+            )
+        }
 
     @Test
     fun photoDark() = render("photo_dark", darkTheme = true) { TableCard(withPhoto, WIDTH) }
@@ -181,6 +192,14 @@ class TableCardScreenshotTest {
     fun descriptionNamesTheSport() {
         composeTestRule.setContent { TableCard(sportCard("cricket"), WIDTH, pinned = true) }
         composeTestRule.onNodeWithContentDescription("Alex Example, forward, Norway, Cricket, pinned").assertExists()
+    }
+
+    @Test
+    fun descriptionUsesLongNameForAmericanFootball() {
+        composeTestRule.setContent { TableCard(sportCard("american_football"), WIDTH, pinned = true) }
+        composeTestRule
+            .onNodeWithContentDescription("Alex Example, forward, Norway, American football, pinned")
+            .assertExists()
     }
 
     @Test

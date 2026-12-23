@@ -5,16 +5,22 @@ import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.FlowRow
+import androidx.compose.foundation.layout.IntrinsicSize
 import androidx.compose.foundation.layout.Row
-import androidx.compose.foundation.layout.aspectRatio
+import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.navigationBarsPadding
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.statusBarsPadding
+import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
@@ -157,7 +163,11 @@ fun SportsNotice(
                     fontWeight = FontWeight.Bold,
                 )
                 Text(stringResource(Res.string.sports_notice_body), style = MaterialTheme.typography.bodyLarge)
-                Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.End) {
+                FlowRow(
+                    Modifier.fillMaxWidth(),
+                    horizontalArrangement = Arrangement.spacedBy(0.dp, Alignment.End),
+                    verticalArrangement = Arrangement.spacedBy(4.dp),
+                ) {
                     TextButton(onClick = onChoose, modifier = Modifier.testTag("sports-notice-choose")) {
                         Text(stringResource(Res.string.sports_notice_choose), fontWeight = FontWeight.Bold)
                     }
@@ -204,7 +214,7 @@ fun SportsSettingsScreen(
                 .weight(1f)
                 .verticalScroll(rememberScrollState())
                 .tabletWidth()
-                .padding(horizontal = 20.dp)
+                .padding(start = 20.dp, end = 20.dp, bottom = 24.dp)
                 .navigationBarsPadding(),
             verticalArrangement = Arrangement.spacedBy(12.dp),
         ) {
@@ -231,13 +241,25 @@ private fun SportTiles(
     selected: Set<String>,
     onToggle: (String) -> Unit,
 ) {
-    Column(Modifier.padding(top = 8.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
-        Sports.ALL.chunked(2).forEach { row ->
-            Row(horizontalArrangement = Arrangement.spacedBy(12.dp)) {
-                row.forEach { id ->
-                    // The last sport left on cannot be switched off.
-                    val on = id in selected
-                    SportTile(id, on, !(on && selected.size == 1), onToggle, Modifier.weight(1f))
+    BoxWithConstraints(Modifier.padding(top = 8.dp)) {
+        val tileMinHeight = ((maxWidth - 12.dp) / 2) / TileSpec.ASPECT
+        Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
+            Sports.ALL.chunked(2).forEach { row ->
+                Row(Modifier.height(IntrinsicSize.Min), horizontalArrangement = Arrangement.spacedBy(12.dp)) {
+                    row.forEach { id ->
+                        // The last sport left on cannot be switched off.
+                        val on = id in selected
+                        SportTile(
+                            id,
+                            on,
+                            !(on && selected.size == 1),
+                            onToggle,
+                            Modifier
+                                .weight(1f)
+                                .fillMaxHeight()
+                                .heightIn(min = tileMinHeight),
+                        )
+                    }
                 }
             }
         }
@@ -260,7 +282,7 @@ private fun SportTile(
         onClick = { onToggle(id) },
         modifier =
             modifier
-                .aspectRatio(TileSpec.ASPECT)
+                .widthIn(min = 48.dp)
                 .testTag("sport-tile-$id")
                 .semantics {
                     role = Role.Switch
@@ -272,22 +294,27 @@ private fun SportTile(
         contentColor = foreground,
         border = BorderStroke(2.dp, if (on) Color.White.copy(alpha = 0.7f) else style.accent),
     ) {
-        Box(Modifier.padding(16.dp)) {
-            Icon(style.icon, null, Modifier.size(44.dp).align(Alignment.TopStart))
-            if (on) {
-                Box(
-                    Modifier
-                        .align(Alignment.TopEnd)
-                        .size(28.dp)
-                        .background(Color.White, CircleShape),
-                    contentAlignment = Alignment.Center,
-                ) {
-                    Icon(CheckIcon, null, Modifier.size(16.dp), tint = style.accent)
+        Column(Modifier.fillMaxSize().padding(16.dp), verticalArrangement = Arrangement.SpaceBetween) {
+            Row(
+                Modifier.fillMaxWidth(),
+                horizontalArrangement = Arrangement.SpaceBetween,
+                verticalAlignment = Alignment.Top,
+            ) {
+                Icon(style.icon, null, Modifier.size(44.dp))
+                if (on) {
+                    Box(
+                        Modifier
+                            .size(28.dp)
+                            .background(Color.White, CircleShape),
+                        contentAlignment = Alignment.Center,
+                    ) {
+                        Icon(CheckIcon, null, Modifier.size(16.dp), tint = style.accent)
+                    }
                 }
             }
+            Spacer(Modifier.height(8.dp))
             Text(
                 text = stringResource(style.longName),
-                modifier = Modifier.align(Alignment.BottomStart),
                 style = MaterialTheme.typography.titleMedium,
                 fontWeight = FontWeight.Bold,
             )

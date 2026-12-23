@@ -82,12 +82,43 @@ class SearchA11yScreenshotTest {
             "Close search",
             "Search athletes",
             "Clear search",
+            "Sport",
+            "All",
+            "Soccer",
             "Featured · 2",
             // The card reads what the table's card reads: name, position, country.
             "Erling Haaland, forward, Norway, Soccer",
             "Megan Rapinoe, wing half, United States",
             "Live results",
             "Another Athlete",
+        )
+    }
+
+    @Test
+    @Config(fontScale = 2f)
+    fun multiSportFontScale2TalkBackWalk() {
+        val football =
+            SearchHit(
+                id = "Q901",
+                label = "Patrick Mahomes",
+                description = "American football quarterback",
+                sport = "american_football",
+            )
+        val existing = results.status as SearchUiState.Status.Results
+        val multi = results.copy(status = existing.copy(hits = existing.hits + football))
+        show(darkTheme = false, state = multi)
+        val walk = composeTestRule.assertNamedTargets().record("search_font2")
+        walk.assertReadsInOrder(
+            "Close search",
+            "Search athletes",
+            "Clear search",
+            "Sport",
+            "All",
+            "Soccer",
+            "Featured · 2",
+            "Live results",
+            "Cricket, Another Athlete",
+            "American football, Patrick Mahomes",
         )
     }
 
@@ -104,6 +135,7 @@ class SearchA11yScreenshotTest {
     @OptIn(ExperimentalCoilApi::class)
     private fun show(
         darkTheme: Boolean,
+        state: SearchUiState = results,
         onHold: (Athlete) -> Unit = {},
     ) {
         val image = TableSamples.photo().asImage()
@@ -113,7 +145,7 @@ class SearchA11yScreenshotTest {
                 LocalAsyncImagePreviewHandler provides AsyncImagePreviewHandler { image },
             ) {
                 FanDeckTheme(darkTheme = darkTheme) {
-                    OverTable { SearchContent(results, {}, {}, {}, onCardHold = onHold) }
+                    OverTable { SearchContent(state, {}, {}, {}, onCardHold = onHold) }
                 }
             }
         }

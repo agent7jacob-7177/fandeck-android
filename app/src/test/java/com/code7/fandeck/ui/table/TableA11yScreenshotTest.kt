@@ -2,17 +2,23 @@ package com.code7.fandeck.ui.table
 
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.ui.platform.LocalInspectionMode
+import androidx.compose.ui.semantics.SemanticsProperties
+import androidx.compose.ui.test.SemanticsMatcher
+import androidx.compose.ui.test.getUnclippedBoundsInRoot
 import androidx.compose.ui.test.junit4.v2.createComposeRule
+import androidx.compose.ui.test.onNodeWithTag
 import androidx.compose.ui.test.onRoot
 import coil3.annotation.ExperimentalCoilApi
 import coil3.asImage
 import coil3.compose.AsyncImagePreviewHandler
 import coil3.compose.LocalAsyncImagePreviewHandler
+import com.code7.fandeck.data.settings.Sports
 import com.code7.fandeck.ui.A11yChecks.assertNamedTargets
 import com.code7.fandeck.ui.A11yChecks.assertReadsInOrder
 import com.code7.fandeck.ui.A11yChecks.record
 import com.code7.fandeck.ui.theme.FanDeckTheme
 import com.github.takahirom.roborazzi.captureRoboImage
+import org.junit.Assert.assertTrue
 import org.junit.Rule
 import org.junit.Test
 import org.junit.runner.RunWith
@@ -87,6 +93,53 @@ class TableA11yScreenshotTest {
     fun talkBackWalkAtFontScale2() {
         show(firstDeal, darkTheme = false, reduceMotion = true)
         composeTestRule.assertNamedTargets().record("table_font2")
+    }
+
+    @Test
+    fun sportChipsAndBadgesTalkBackWalk() {
+        val multiSport = multiSportState()
+        show(multiSport, darkTheme = true, reduceMotion = true)
+        val walk = composeTestRule.assertNamedTargets().record("table_sport_chips")
+        walk.assertReadsInOrder(
+            "Search",
+            "More options",
+            "Sport",
+            "All",
+            "Soccer",
+            "Cricket",
+            "Basketball",
+            "Tennis",
+            "Dealt for you",
+            "American football",
+            "Deck: NBA",
+            "Deal again",
+        )
+    }
+
+    @Test
+    @Config(fontScale = 2f)
+    fun sportChipsFontScale2TalkBackWalk() {
+        show(multiSportState(), darkTheme = false, reduceMotion = true)
+        composeTestRule.assertNamedTargets().record("table_sport_chips_font2")
+        val chipBottom = composeTestRule.onNodeWithTag("sport-chip-all").getUnclippedBoundsInRoot().bottom
+        val cardTop =
+            composeTestRule
+                .onAllNodes(SemanticsMatcher.keyIsDefined(SemanticsProperties.CollectionItemInfo))
+                .fetchSemanticsNodes()
+                .minOf { node -> composeTestRule.density.run { node.boundsInRoot.top.toDp() } }
+        assertTrue("chips end at $chipBottom, card starts at $cardTop", chipBottom <= cardTop)
+    }
+
+    private fun multiSportState(): TableUiState.Dealt {
+        val cards =
+            TableSamples.cards().mapIndexed { i, card ->
+                card.copy(athlete = card.athlete.copy(sport = Sports.ALL[i % Sports.ALL.size]))
+            }
+        return forYou.copy(
+            cards = cards,
+            sportChips = SportChips(Sports.ALL, selected = null),
+            deck = DeckLabel("NBA", team = null),
+        )
     }
 
     @OptIn(ExperimentalCoilApi::class)

@@ -40,7 +40,6 @@ import androidx.compose.ui.graphics.shadow.Shadow
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.graphics.vector.PathParser
 import androidx.compose.ui.graphics.vector.rememberVectorPainter
-import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.semantics.contentDescription
@@ -52,7 +51,6 @@ import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.DpOffset
 import androidx.compose.ui.unit.TextUnit
 import androidx.compose.ui.unit.dp
-import coil3.compose.AsyncImage
 import com.code7.fandeck.data.model.Athlete
 import com.code7.fandeck.resources.Res
 import com.code7.fandeck.resources.deck_card_unreviewed
@@ -63,6 +61,7 @@ import com.code7.fandeck.resources.table_card_description_pinned
 import com.code7.fandeck.resources.table_card_description_wildcard
 import com.code7.fandeck.resources.table_card_meta
 import com.code7.fandeck.resources.table_card_wildcard
+import com.code7.fandeck.ui.card.FocusedPhoto
 import com.code7.fandeck.ui.theme.EllipseFractions
 import com.code7.fandeck.ui.theme.SportStyle
 import com.code7.fandeck.ui.theme.TableColorStop
@@ -390,13 +389,7 @@ private object Artwork {
                 color = MintInk,
             )
             athlete.photo?.let {
-                AsyncImage(
-                    model = it.url,
-                    contentDescription = null,
-                    modifier = Modifier.fillMaxSize(),
-                    alignment = PhotoAlignment,
-                    contentScale = ContentScale.Crop,
-                )
+                FocusedPhoto(it, null, PhotoAlignment)
             }
             if (sport != null) {
                 with(Overlays) { SportTag(sport, em) }
@@ -603,7 +596,7 @@ private fun cardDescription(
             athlete.name,
             athlete.positions.firstOrNull(),
             athlete.countries.firstOrNull(),
-            sport?.let { stringResource(it.name) },
+            sport?.let { stringResource(it.longName) },
             if (pinned) stringResource(Res.string.table_card_description_pinned) else null,
             if (wildcard) stringResource(Res.string.table_card_description_wildcard) else null,
             if (!athlete.reviewed) stringResource(Res.string.deck_card_unreviewed_description) else null,

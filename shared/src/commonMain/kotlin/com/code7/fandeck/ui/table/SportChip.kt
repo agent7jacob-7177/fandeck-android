@@ -7,6 +7,7 @@ import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.selection.selectable
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.Icon
@@ -45,6 +46,7 @@ internal fun SportChip(
     val colors = MaterialTheme.colorScheme
     Box(
         Modifier
+            .widthIn(min = 48.dp)
             .heightIn(min = 48.dp)
             .selectable(selected = selected, role = Role.RadioButton, onClick = onClick)
             // Screen readers get the long sport name; the chip shows the short one.
@@ -64,7 +66,7 @@ internal fun SportChip(
             shape = RoundedCornerShape(16.dp),
             color = if (selected) colors.primary else colors.surface.copy(alpha = 0f),
             contentColor = if (selected) colors.onPrimary else colors.onBackground,
-            border = if (selected) null else BorderStroke(1.dp, colors.onBackground.copy(alpha = 0.5f)),
+            border = if (selected) null else BorderStroke(1.dp, colors.onBackground.copy(alpha = 0.7f)),
             modifier =
                 Modifier.heightIn(min = 32.dp).then(
                     if (accessibilityLabel !=
@@ -77,7 +79,7 @@ internal fun SportChip(
                 ),
         ) {
             Row(
-                Modifier.padding(horizontal = 10.dp),
+                Modifier.padding(horizontal = 10.dp, vertical = 4.dp),
                 horizontalArrangement = Arrangement.spacedBy(5.dp),
                 verticalAlignment = Alignment.CenterVertically,
             ) {

@@ -159,6 +159,15 @@ def _validate_athlete(athlete: dict, path: str | Path) -> list[str]:
             for pfield in ("url", "page_url", "credit", "licence"):
                 if pfield not in photo or not isinstance(photo.get(pfield), str):
                     problems.append(f"{path}: 'photo.{pfield}' must be a string")
+            if "focus" in photo:
+                focus = photo["focus"]
+                if not isinstance(focus, dict) or set(focus) != {"x", "y"}:
+                    problems.append(f"{path}: 'photo.focus' must be an object with x and y")
+                else:
+                    for axis in ("x", "y"):
+                        value = focus[axis]
+                        if isinstance(value, bool) or not isinstance(value, (int, float)) or not 0 <= value <= 1:
+                            problems.append(f"{path}: 'photo.focus.{axis}' must be a number from 0 to 1")
             if "licence" in photo:
                 lic = photo["licence"]
                 if not ALLOWED_LICENCE.match(lic):

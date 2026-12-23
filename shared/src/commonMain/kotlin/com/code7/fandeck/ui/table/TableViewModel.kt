@@ -3,6 +3,7 @@ package com.code7.fandeck.ui.table
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.code7.fandeck.data.content.ContentRepository
+import com.code7.fandeck.data.content.SportPackDownload
 import com.code7.fandeck.data.model.Athlete
 import com.code7.fandeck.data.model.Pack
 import com.code7.fandeck.data.settings.DeckChoice
@@ -113,6 +114,19 @@ data class DeckLabel(
     val team: String?,
 )
 
+/** State of an on-demand sport pack download triggered from the deck sheet (task 2043). */
+sealed interface DeckDownloadState {
+    data object Idle : DeckDownloadState
+
+    data class Downloading(
+        val packId: String,
+    ) : DeckDownloadState
+
+    data class Failed(
+        val packId: String,
+    ) : DeckDownloadState
+}
+
 /**
  * The card table (Home). Deals [cardCount] cards from the reviewed pack athletes once content is
  * [ready], and again on [dealAgain]. Pinned cards are dealt every time (they count toward
@@ -158,18 +172,96 @@ class TableViewModel(
     private val followedSports: Flow<Set<String>> = flowOf(Sports.ALL.toSet()),
     private val sportFilter: Flow<String?> = flowOf(null),
     private val saveSportFilter: suspend (String?) -> Unit = {},
+    private val downloadSportPack: suspend (String) -> SportPackDownload = { SportPackDownload.Unknown },
 ) : ViewModel() {
     /** The deck the user chose in this session; null until it is read from [deck]. */
     private val chosen = MutableStateFlow<DeckChoice?>(null)
 
-    /** What the deck choice offers; null while no extra pack is installed. */
+    private val _deckDownload = MutableStateFlow<DeckDownloadState>(DeckDownloadState.Idle)
+
+    /** Progress or failure of an on-demand league sport pack download from the deck sheet. */
+    val deckDownload: StateFlow<DeckDownloadState> = _deckDownload
+    private var deckDownloadJob: Job? = null
+
+    /** What the deck choice offers; null while no extra pack or sport pack is listed. */
     val decks: StateFlow<DeckOptions?> =
-        combine(content.extraPacks, content.index, chosen) { extras, index, choice ->
-            Decks.options(choice ?: DeckChoice(), Decks.available(extras, index?.clubDecks.orEmpty()))
+        combine(
+            combine(content.extraPacks, content.sportPacks, content.packs) { extras, sportPacks, packs ->
+                Triple(extras, sportPacks, packs)
+            },
+            combine(content.index, followedSports, chosen) { index, followed, choice ->
+                Triple(index, followed, choice)
+            },
+        ) { (extras, sportPacks, packs), (index, followed, choice) ->
+            val available = Decks.available(extras, index?.clubDecks.orEmpty())
+            Decks.groupedOptions(
+                choice = choice ?: DeckChoice(),
+                extras = available,
+                sportPackRefs = index?.sportPacks.orEmpty(),
+                sportPacks = sportPacks,
+                featuredSoccer = packs[Sports.SOCCER],
+                followed = followed,
+            )
         }.stateIn(viewModelScope, SharingStarted.WhileSubscribed(), null)
 
-    /** Deals from [choice] at once and keeps it for the next start. */
-    fun chooseDeck(choice: DeckChoice) {
+    /**
+     * Deals from [choice] at once and keeps it for the next start. When [choice] names a sport pack
+     * not yet installed, fetches it with [downloadSportPack] first and invokes [onReady] on success.
+     */
+    fun chooseDeck(
+        choice: DeckChoice,
+        onReady: () -> Unit = {},
+    ) {
+        val packId = choice.packId
+        if (packId != null && needsSportPackDownload(packId)) {
+            startSportPackDownload(choice, packId, onReady)
+            return
+        }
+        cancelDeckDownload()
+        applyDeck(choice)
+        onReady()
+    }
+
+    /** Cancels any in-flight sport pack download and clears any failed download error. */
+    fun cancelDeckDownload() {
+        deckDownloadJob?.cancel()
+        deckDownloadJob = null
+        _deckDownload.value = DeckDownloadState.Idle
+    }
+
+    private fun needsSportPackDownload(packId: String): Boolean =
+        packId !in content.sportPacks.value &&
+            packId !in content.extraPacks.value &&
+            content.index.value
+                ?.sportPacks
+                .orEmpty()
+                .any { it.usable && it.sport != Sports.SOCCER && it.packId == packId }
+
+    private fun startSportPackDownload(
+        choice: DeckChoice,
+        packId: String,
+        onReady: () -> Unit,
+    ) {
+        deckDownloadJob?.cancel()
+        _deckDownload.value = DeckDownloadState.Downloading(packId)
+        deckDownloadJob =
+            viewModelScope.launch {
+                when (downloadSportPack(packId)) {
+                    SportPackDownload.Installed, SportPackDownload.AlreadyInstalled -> {
+                        _deckDownload.value = DeckDownloadState.Idle
+                        applyDeck(choice)
+                        dealing?.join()
+                        onReady()
+                    }
+
+                    SportPackDownload.Failed, SportPackDownload.Unknown -> {
+                        _deckDownload.value = DeckDownloadState.Failed(packId)
+                    }
+                }
+            }
+    }
+
+    private fun applyDeck(choice: DeckChoice) {
         chosen.value = choice
         viewModelScope.launch { saveDeck(choice) }
         val previous = dealing
@@ -276,9 +368,10 @@ class TableViewModel(
 
     /**
      * The sports the featured deck dealt last (null before the first deal): what [dealableSports] said
-     * then. A change in it deals again once (task 2158); a deal from an extra pack's deck leaves it as it was.
+     * then, and the effective deck last dealt. A change deals again once (task 2158 / 2043).
      */
     private var dealtSports: Set<String>? = null
+    private var dealtDeck: DeckChoice? = null
 
     /** Whether a card is lifted off the table; the table screen sets it. The table does not deal by itself then. */
     var lifted: Boolean = false
@@ -291,15 +384,41 @@ class TableViewModel(
             }
         viewModelScope.launch {
             ready.first { it }
-            dealableChanges().collect {
+            dealableChanges().collect { (followed, sports) ->
                 dealing?.join()
-                val choice = chosen.value
-                if (!lifted && choice?.packId == null && it != dealtSports) {
+                if (shouldRedealOnChange(followed, sports)) {
                     // Kept like a user's deal, so one that is asked for meanwhile waits for this one.
                     dealing = viewModelScope.launch { deal() }
                 }
             }
         }
+    }
+
+    private fun shouldRedealOnChange(
+        followed: Set<String>,
+        sports: Set<String>,
+    ): Boolean {
+        if (lifted) return false
+        val packId = dealtDeck?.packId
+        return if (packId == null) sports != dealtSports else packId !in currentInstalledDecks(followed)
+    }
+
+    private fun currentInstalledDecks(followed: Set<String>): Map<String, Pack> {
+        val clubDecks =
+            content.index.value
+                ?.clubDecks
+                .orEmpty()
+        val extras = Decks.available(content.extraPacks.value, clubDecks)
+        return Decks.installedDecks(
+            extras = extras,
+            sportPackRefs =
+                content.index.value
+                    ?.sportPacks
+                    .orEmpty(),
+            sportPacks = content.sportPacks.value,
+            featuredSoccer = content.packs.value[Sports.SOCCER],
+            followed = followed,
+        )
     }
 
     /**
@@ -308,9 +427,9 @@ class TableViewModel(
      * taken after [DEAL_DEBOUNCE_MS] of quiet; a newer version of an installed pack changes nothing.
      */
     @OptIn(FlowPreview::class)
-    private fun dealableChanges(): Flow<Set<String>> =
+    private fun dealableChanges(): Flow<Pair<Set<String>, Set<String>>> =
         combine(followedSports, content.packs, content.sportPacks, content.index) { followed, _, _, _ ->
-            dealableSports(followed)
+            followed to dealableSports(followed)
         }.distinctUntilChanged().debounce(DEAL_DEBOUNCE_MS)
 
     private fun dealableSports(followed: Set<String>): Set<String> {
@@ -400,17 +519,14 @@ class TableViewModel(
 
     private suspend fun deal() {
         val choice = chosen.value ?: deck.first().also { chosen.compareAndSet(null, it) }
-        val clubDecks =
-            content.index.value
-                ?.clubDecks
-                .orEmpty()
-        val extras = Decks.available(content.extraPacks.value, clubDecks)
-        val used = Decks.effective(choice, extras)
         val followed = followedSports.first()
+        val installedDecks = currentInstalledDecks(followed)
+        val used = Decks.effective(choice, installedDecks)
+        dealtDeck = used
         dealtSports = if (used.packId == null) dealableSports(followed) else dealtSports
         val deckPool =
             Decks
-                .pool(used, content.packs.value.values, extras, featuredSportPacks())
+                .pool(used, content.packs.value.values, installedDecks, featuredSportPacks())
                 .filter { it.sport in followed }
         val pick = pickedSport.value ?: SportPick(sportFilter.first()).also { pickedSport.compareAndSet(null, it) }
         val chips = sportChips(deckPool, pick.sport)
@@ -480,12 +596,23 @@ class TableViewModel(
     }
 
     private fun deckTitle(id: String): String =
-        content.extraPacks.value[id]?.title
-            ?: content.index.value
-                ?.clubDecks
-                ?.firstOrNull { it.deckId == id }
+        if (id == Decks.SOCCER_FEATURED_ID) {
+            content.packs.value[Sports.SOCCER]
                 ?.title
-            ?: id
+                .orEmpty()
+        } else {
+            content.extraPacks.value[id]?.title
+                ?: content.sportPacks.value[id]?.title
+                ?: content.index.value
+                    ?.clubDecks
+                    ?.firstOrNull { it.deckId == id }
+                    ?.title
+                ?: content.index.value
+                    ?.sportPacks
+                    ?.firstOrNull { it.packId == id }
+                    ?.title
+                ?: id
+        }
 
     private fun Deal.toUi(
         pins: Map<String, Pin>,
