@@ -186,10 +186,7 @@ class ContentRepository(
      */
     fun featured(id: String): Athlete? =
         (_packs.value.values + sportPacksInOrder()).firstNotNullOfOrNull { pack ->
-            pack.athletes.firstOrNull {
-                it.id ==
-                    id
-            }
+            pack.athletes.firstOrNull { it.id == id }
         }
 
     /**
