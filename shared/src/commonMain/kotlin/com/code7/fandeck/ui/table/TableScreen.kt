@@ -135,6 +135,8 @@ import com.code7.fandeck.ui.card.CardOverlayActions
 import com.code7.fandeck.ui.card.CardOverlayUiState
 import com.code7.fandeck.ui.card.CardOverlayViewModel
 import com.code7.fandeck.ui.card.CardSpot
+import com.code7.fandeck.ui.feedback.FeedbackEvent
+import com.code7.fandeck.ui.feedback.LocalCardFeedback
 import com.code7.fandeck.ui.layout.tabletWidth
 import com.code7.fandeck.ui.pin.LocalPinControl
 import com.code7.fandeck.ui.pin.PinControl
@@ -871,11 +873,16 @@ fun TableContent(
     onSportChoose: (String?) -> Unit = {},
 ) {
     val tilt = rememberTableTilt(enabled = overlay.drift && !reduceMotion)
+    val feedback = LocalCardFeedback.current
     CompositionLocalProvider(LocalTableTilt provides tilt) {
         TableLayers(
             state,
             TableActions(
-                onDealAgain,
+                {
+                    // The user's own deal, from the deck or its accessibility action; an automatic one is silent.
+                    feedback.play(FeedbackEvent.DEAL)
+                    onDealAgain()
+                },
                 onCardClick,
                 onCardHold,
                 onDismissNotice,

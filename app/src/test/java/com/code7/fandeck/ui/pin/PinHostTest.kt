@@ -29,6 +29,9 @@ import com.code7.fandeck.data.user.InterestRepository
 import com.code7.fandeck.data.user.Pin
 import com.code7.fandeck.data.user.UserRepository
 import com.code7.fandeck.domain.table.key
+import com.code7.fandeck.ui.feedback.CardFeedback
+import com.code7.fandeck.ui.feedback.FeedbackEvent
+import com.code7.fandeck.ui.feedback.LocalCardFeedback
 import com.code7.fandeck.ui.table.TableSamples
 import com.code7.fandeck.ui.theme.FanDeckTheme
 import com.code7.fandeck.work.PinnedNotifier
@@ -73,6 +76,13 @@ class PinHostTest {
     private val athlete: Athlete = TableSamples.athletes.first()
     private val asked = mutableListOf<String>()
     private var answer = true
+    private val heard = mutableListOf<FeedbackEvent>()
+    private val feedback =
+        object : CardFeedback {
+            override fun play(event: FeedbackEvent) {
+                heard += event
+            }
+        }
 
     /** Answers the permission request at once with [answer], as the system dialog would. */
     private val registry =
@@ -96,7 +106,10 @@ class PinHostTest {
         scope.launch { user.pins.collect { latest = it } }
         val stepper = PinStepper(user, InterestRepository(db.interestDao(), io = Dispatchers.Main), scope)
         composeTestRule.setContent {
-            CompositionLocalProvider(LocalActivityResultRegistryOwner provides registry) {
+            CompositionLocalProvider(
+                LocalActivityResultRegistryOwner provides registry,
+                LocalCardFeedback provides feedback,
+            ) {
                 FanDeckTheme(darkTheme = true) {
                     PinHost(stepper) {
                         val pins = LocalPinControl.current
@@ -149,6 +162,34 @@ class PinHostTest {
         waitFor(OFF)
         composeTestRule.onNodeWithText("Unpinned").assertExists()
         assertEquals(emptyList<String>(), pins().map { it.athleteId })
+    }
+
+    @Test
+    fun `every step is heard once, unpinning and Undo too (task 2263)`() {
+        grant()
+        tap(OFF)
+        waitFor(ALERTS)
+        composeTestRule.waitUntil(WAIT_MILLIS) { heard == listOf(FeedbackEvent.PIN_ALERTS) }
+        tap(ALERTS)
+        waitFor(QUIET)
+        composeTestRule.waitUntil(WAIT_MILLIS) { heard.drop(1) == listOf(FeedbackEvent.PIN_QUIET) }
+        tap(QUIET)
+        waitFor(OFF)
+        composeTestRule.waitUntil(WAIT_MILLIS) { heard.drop(2) == listOf(FeedbackEvent.UNPIN) }
+        composeTestRule.onNodeWithText("Undo").performClick()
+        waitFor(QUIET)
+        composeTestRule.waitForIdle()
+        assertEquals(listOf(FeedbackEvent.UNPIN, FeedbackEvent.UNPIN), heard.drop(2))
+    }
+
+    @Test
+    fun `a refused permission is heard as a quiet pin (task 2263)`() {
+        answer = false
+        tap(OFF)
+        waitFor(QUIET)
+        composeTestRule.waitUntil(WAIT_MILLIS) { heard.isNotEmpty() }
+        composeTestRule.waitForIdle()
+        assertEquals(listOf(FeedbackEvent.PIN_QUIET), heard)
     }
 
     @Test

@@ -1,5 +1,6 @@
 package com.code7.fandeck.ui.table
 
+import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
@@ -24,6 +25,9 @@ import androidx.compose.ui.test.performSemanticsAction
 import androidx.compose.ui.test.performTouchInput
 import androidx.compose.ui.test.swipe
 import androidx.compose.ui.unit.DpRect
+import com.code7.fandeck.ui.feedback.CardFeedback
+import com.code7.fandeck.ui.feedback.FeedbackEvent
+import com.code7.fandeck.ui.feedback.LocalCardFeedback
 import com.code7.fandeck.ui.theme.FanDeckTheme
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertTrue
@@ -45,23 +49,32 @@ class TableScreenTest {
     private val clicked = mutableListOf<String>()
     private val held = mutableListOf<String>()
     private val kept = mutableListOf<Pair<String, Int>>()
+    private val heard = mutableListOf<FeedbackEvent>()
+    private val feedback =
+        object : CardFeedback {
+            override fun play(event: FeedbackEvent) {
+                heard += event
+            }
+        }
 
     private fun show(
         state: TableUiState,
         reduceMotion: Boolean = true,
     ) {
         composeTestRule.setContent {
-            FanDeckTheme(darkTheme = true) {
-                TableContent(
-                    state = state,
-                    onSearch = { searches++ },
-                    onDealAgain = { deals++ },
-                    onCardClick = { clicked += it },
-                    onDismissNotice = { dismissed++ },
-                    onKeepSlot = { id, slot -> kept += id to slot },
-                    reduceMotion = reduceMotion,
-                    onCardHold = { held += it },
-                )
+            CompositionLocalProvider(LocalCardFeedback provides feedback) {
+                FanDeckTheme(darkTheme = true) {
+                    TableContent(
+                        state = state,
+                        onSearch = { searches++ },
+                        onDealAgain = { deals++ },
+                        onCardClick = { clicked += it },
+                        onDismissNotice = { dismissed++ },
+                        onKeepSlot = { id, slot -> kept += id to slot },
+                        reduceMotion = reduceMotion,
+                        onCardHold = { held += it },
+                    )
+                }
             }
         }
     }
@@ -107,9 +120,13 @@ class TableScreenTest {
                 .orEmpty()
                 .single()
         assertEquals("Deal again", action.label)
+        // The first deal, made by the app, was silent; the user's own are heard, whichever way.
+        composeTestRule.waitForIdle()
+        assertEquals(emptyList<FeedbackEvent>(), heard)
         action.action()
         composeTestRule.onNode(hasContentDescription("Deal again") and hasClickAction()).performClick()
         assertEquals(2, deals)
+        assertEquals(listOf(FeedbackEvent.DEAL, FeedbackEvent.DEAL), heard)
     }
 
     @Test
