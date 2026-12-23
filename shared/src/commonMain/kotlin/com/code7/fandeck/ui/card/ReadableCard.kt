@@ -105,7 +105,7 @@ internal fun ReadableFront(
             .background(TableTokens.StockBrush, BigCardShape)
             .padding(Readable.Margin),
     ) {
-        PhotoPanel(athlete, sport?.name, height = Readable.PhotoHeight)
+        PhotoPanel(athlete, height = Readable.PhotoHeight)
         Column(
             Modifier
                 .weight(1f)

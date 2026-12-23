@@ -7,6 +7,7 @@ import androidx.compose.animation.core.CubicBezierEasing
 import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.animation.core.tween
 import androidx.compose.foundation.background
+import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -22,6 +23,7 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.wrapContentHeight
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -81,8 +83,10 @@ import com.code7.fandeck.resources.card_photo_separator
 import com.code7.fandeck.resources.card_since
 import com.code7.fandeck.resources.card_total_no_cups
 import com.code7.fandeck.ui.table.initials
+import com.code7.fandeck.ui.theme.SportStyle
 import com.code7.fandeck.ui.theme.TableTokens
 import com.code7.fandeck.ui.theme.rememberReduceMotion
+import com.code7.fandeck.ui.theme.sportStyle
 import com.code7.fandeck.ui.theme.tableShadow
 import org.jetbrains.compose.resources.stringResource
 import kotlin.math.PI
@@ -130,6 +134,16 @@ internal object Front {
     val PhotoHeight = 150.dp
     val PhotoShape = RoundedCornerShape(8.dp)
     val TagShape = RoundedCornerShape(8.dp)
+    val TagOffset = 5.dp
+    val TagBorder = 1.dp
+    val TagBorderColor = Color(0x99FFFFFF)
+    val TagIconSize = 10.dp
+    val TagIconGap = 4.dp
+    val TagPaddingStart = 5.dp
+    val TagPaddingEnd = 7.dp
+    val TagPaddingVertical = 3.dp
+    val TagTextSize = 7.4.dp
+    val TagTextSpacing = 0.7.dp
     val TouchTarget = 48.dp
     val FlipEasing = CubicBezierEasing(0.4f, 0.1f, 0.2f, 1f)
 
@@ -240,7 +254,7 @@ private fun CardFront(
     ) {
         Column(Modifier.fillMaxSize()) {
             // Gives up height only when long names and lines would push the rest off the card.
-            PhotoPanel(athlete, sport?.name, Modifier.weight(1f, fill = false))
+            PhotoPanel(athlete, Modifier.weight(1f, fill = false))
             Identity(athlete)
             CareerTotals(careerTotals(athlete, sport))
             CurrentClub(athlete)
@@ -255,7 +269,6 @@ private fun CardFront(
 @Composable
 internal fun PhotoPanel(
     athlete: Athlete,
-    sportName: String?,
     modifier: Modifier = Modifier,
     height: Dp = Front.PhotoHeight,
 ) {
@@ -286,18 +299,46 @@ internal fun PhotoPanel(
             )
             if (loaded) Credit(photo, Modifier.align(Alignment.BottomStart))
         }
-        if (sportName != null) {
-            Text(
-                text = sportName.uppercase(),
-                modifier =
-                    Modifier
-                        .padding(6.dp)
-                        .background(CardColors.DeepGreen, Front.TagShape)
-                        .padding(horizontal = 6.dp, vertical = 3.dp),
-                style = bigCardText(7.dp, FontWeight.Black, spacing = 1.dp),
-                color = CardColors.MintInk,
-            )
+        sportStyle(athlete.sport)?.let { style ->
+            SportTag(style, Modifier.align(Alignment.TopStart))
         }
+    }
+}
+
+/** Sport pill at top left of the photo (`.tag` in `docs/design/multi-sport/main.html`). */
+@Composable
+private fun SportTag(
+    style: SportStyle,
+    modifier: Modifier = Modifier,
+) {
+    val description = stringResource(style.longName)
+    Row(
+        modifier =
+            modifier
+                .padding(Front.TagOffset)
+                .background(style.accent, Front.TagShape)
+                .border(Front.TagBorder, Front.TagBorderColor, Front.TagShape)
+                .padding(
+                    start = Front.TagPaddingStart,
+                    top = Front.TagPaddingVertical,
+                    end = Front.TagPaddingEnd,
+                    bottom = Front.TagPaddingVertical,
+                ).clearAndSetSemantics { contentDescription = description },
+        verticalAlignment = Alignment.CenterVertically,
+        horizontalArrangement = Arrangement.spacedBy(Front.TagIconGap),
+    ) {
+        Icon(
+            imageVector = style.icon,
+            contentDescription = null,
+            modifier = Modifier.size(Front.TagIconSize),
+            tint = Color.White,
+        )
+        Text(
+            text = stringResource(style.name).uppercase(),
+            style = bigCardText(Front.TagTextSize, FontWeight.Black, spacing = Front.TagTextSpacing),
+            color = Color.White,
+            maxLines = 1,
+        )
     }
 }
 

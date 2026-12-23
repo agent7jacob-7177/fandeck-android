@@ -40,6 +40,7 @@ import coil3.request.ImageRequest
 import com.code7.fandeck.data.model.Athlete
 import com.code7.fandeck.data.model.ContentIndex
 import com.code7.fandeck.data.model.PartialDate
+import com.code7.fandeck.data.model.SportConfig
 import com.code7.fandeck.data.model.TeamKind
 import com.code7.fandeck.data.model.TeamSpell
 import com.code7.fandeck.domain.yearFace
@@ -264,12 +265,48 @@ class BigCardScreenshotTest {
         assertEquals("1987-02-31", formatDate(PartialDate("1987-02-31"), ComposeLocale("en-GB")))
     }
 
+    @Test
+    fun sportBadgeShowsForEveryKnownSportAndExposesLongName() {
+        val cases =
+            listOf(
+                Triple(messi, "SOCCER", "Soccer"),
+                Triple(athleteFixture("multi_sport/cricket.json"), "CRICKET", "Cricket"),
+                Triple(lebron, "BASKETBALL", "Basketball"),
+                Triple(athleteFixture("multi_sport/tennis.json"), "TENNIS", "Tennis"),
+                Triple(athleteFixture("multi_sport/baseball.json"), "BASEBALL", "Baseball"),
+                Triple(athleteFixture("multi_sport/american_football.json"), "FOOTBALL", "American football"),
+            )
+        var current by mutableStateOf(cases.first().first)
+        composeTestRule.setContent { PhotoLoads { BigCard(current, sportOrNull(current), null) } }
+        for ((player, badgeText, contentDesc) in cases) {
+            current = player
+            composeTestRule.onNodeWithText(badgeText, useUnmergedTree = true).assertIsDisplayed()
+            composeTestRule.onNodeWithContentDescription(contentDesc).assertIsDisplayed()
+        }
+    }
+
+    @Test
+    fun unknownSportShowsNoBadge() {
+        val otherSport = SportConfig(id = "other", name = "Other", positionLabel = "Position")
+        var current by mutableStateOf(messi.copy(sport = "other"))
+        composeTestRule.setContent { PhotoLoads { BigCard(current, otherSport, null) } }
+        composeTestRule.onNodeWithText("OTHER", useUnmergedTree = true).assertDoesNotExist()
+        composeTestRule.onNodeWithContentDescription("Other").assertDoesNotExist()
+        current = messi.copy(sport = "unknown", photo = null)
+        composeTestRule.onNodeWithText("UNKNOWN", useUnmergedTree = true).assertDoesNotExist()
+        composeTestRule.onNodeWithContentDescription("Unknown").assertDoesNotExist()
+    }
+
     private fun fixture(path: String): String =
         checkNotNull(javaClass.classLoader?.getResource("fixtures/$path")).readText()
 
-    private fun athlete(id: String): Athlete = json.decodeFromString(fixture("expected/athlete_$id.json"))
+    private fun athleteFixture(path: String): Athlete = json.decodeFromString(fixture(path))
+
+    private fun athlete(id: String): Athlete = athleteFixture("expected/athlete_$id.json")
 
     private fun sport(athlete: Athlete) = sports.first { it.id == athlete.sport }
+
+    private fun sportOrNull(athlete: Athlete) = sports.firstOrNull { it.id == athlete.sport }
 
     @Composable
     private fun Card(

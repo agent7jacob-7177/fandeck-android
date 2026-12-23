@@ -106,6 +106,7 @@ class CardOverlayA11yScreenshotTest {
             "Pin card",
             "Photo: Bryan Berlin",
             "CC BY-SA 4.0",
+            "Soccer",
             "LIONEL MESSI",
             "Appearances in league and international matches 858: League 650, Country 208",
             "Now · Inter Miami CF",
