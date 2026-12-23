@@ -282,3 +282,61 @@ def test_fetch_calls_it_for_the_five_sports_only(tmp_path, monkeypatch):
     assert calls == [("tennis", "Test Player")] and athlete["countries"] == ["Spain"]
     saved = json.loads((tmp_path / "athletes" / "tennis" / "Q1.json").read_text())
     assert "countries: test flag" in saved["review"]["flags"] and "no_teams" not in saved["review"]["flags"]
+
+
+def test_national_cricket_side_comes_from_country_and_span():
+    params = {"female": "true", "country": "India", "international_span": "2013–Present", "country2": "Barbados"}
+    assert sc.national_cricket_rows(params) == [("India women's cricket team", "India", "2013–Present")]
+    spells = sc.infobox_teams("cricket", params, {"India women's cricket team": "Q6019705"}, problems := [])
+    assert spells == [{"team_id": "Q6019705", "team_name": "India women's cricket team", "kind": "national",
+                       "start": "2013", "loan": False, "stats": {}}]
+    assert problems == []
+
+
+def test_wrong_national_side_on_wikidata_is_left_out():
+    text = "{{Infobox cricketer\n| female = true\n| country = England\n| international = true\n| international_span = 2013–present\n}}"
+    athlete = {"countries": ["Japan"], "positions": [], "teams": [
+        {"team_id": "Q1", "team_name": "Japan national cricket team", "kind": "national", "stats": {}},
+        {"team_id": "Q2", "team_name": "Surrey Stars", "kind": "club", "stats": {}}]}
+    page = {"wikitext": text, "title": "Example"}
+    flags = sc.enrich(athlete, "cricket", page, lambda x: x, lambda titles: {"England women's cricket team": "Q5378062"})
+    assert athlete["countries"] == ["England"]
+    assert [t["team_name"] for t in athlete["teams"] if t["kind"] == "national"] == ["England women's cricket team"]
+    assert any("Japan national cricket team" in f and "left out" in f for f in flags)
+
+
+def test_domestic_side_of_a_country_is_a_club():
+    params = {"club1": "[[Barbados women's national cricket team|Barbados]]", "year1": "2010–present"}
+    spells = sc.infobox_teams("cricket", params, {"Barbados women's national cricket team": "Q4858985"}, [])
+    assert [s["kind"] for s in spells] == ["club"]
+
+
+def test_super_bowl_50_is_read():
+    text = "* 2× [[Super Bowl champion]] ([[Super Bowl XLI|XLI]], [[Super Bowl 50|50]])"
+    assert [a["year"] for a in sc.honours("american_football", text, [])] == ["2007", "2016"]
+
+
+def test_wikidata_award_names_the_infobox_covers_are_left_out():
+    wikidata = [{"name": "National Football League Most Valuable Player Award", "year": "2020"}, {"name": "Bert Bell Award", "year": "2020"}]
+    flags = []
+    merged = sc.merge_awards("american_football", wikidata, [{"name": "Pro Bowl", "year": "2019"}], flags)
+    assert [a["name"] for a in merged] == ["Pro Bowl", "Bert Bell Award"] and "left out" in flags[0]
+    assert sc.merge_awards("american_football", wikidata, [], []) == wikidata
+
+
+def _spell(name, start=None, end=None, qid=None):
+    return {"team_id": qid or name, "team_name": name, "kind": "club"} | ({"start": start} if start else {}) | ({"end": end} if end else {})
+
+
+def test_wikidata_only_teams_that_mislead_are_left_out():
+    wikidata = [_spell("Los Angeles Dodgers", "1947", "1956"), _spell("UCLA Bruins football"), _spell("KOBE CHIBEN", "2019"),
+                _spell("Texas Tech Red Raiders baseball", "2015", "2016")]
+    merged = sc.merge_teams(wikidata, [_spell("Brooklyn Dodgers", "1947", "1956")], [])
+    assert {t["team_name"] for t in merged} == {"Brooklyn Dodgers", "Texas Tech Red Raiders baseball"}
+
+
+@pytest.mark.parametrize("known, infobox, expected", [
+    ("Chiriquí Province", "[[Glasgow]], Scotland", "Glasgow"), ("Mumbai", "[[Bombay]], India", "Mumbai"),
+    ("Holguin", "[[Holguín]], Cuba", "Holguin"), (None, "[[Rikuzentakata]], Iwate, Japan", "Rikuzentakata"), ("Oslo", "", "Oslo")])
+def test_birth_place(known, infobox, expected):
+    assert sc.birth_place(known, infobox) == expected

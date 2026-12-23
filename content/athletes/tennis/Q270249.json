@@ -1,0 +1,167 @@
+{
+  "id": "Q270249",
+  "sport": "tennis",
+  "reviewed": true,
+  "name": "Elina Svitolina",
+  "description": "Ukrainian tennis player (born 1994)",
+  "birth_date": "1994-09-12",
+  "birth_place": "Odesa",
+  "countries": [
+    "Ukraine"
+  ],
+  "positions": [],
+  "height_cm": 174,
+  "intro": {
+    "text": "Elina Mykhailivna Svitolina is a Ukrainian professional tennis player. She has been ranked as high as world No. 3 in women's singles by the Women's Tennis Association (WTA), achieved in September 2017. Svitolina has won 20 WTA Tour singles titles, including the 2018 WTA Finals and five WTA 1000–level tournaments, and has reached four major semifinals.",
+    "source_url": "https://en.wikipedia.org/wiki/Elina_Svitolina",
+    "licence": "CC BY-SA 4.0"
+  },
+  "photo": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/89/Elina_Svitolina_%282023_DC_Open%29_29_%28cropped%29.jpg/960px-Elina_Svitolina_%282023_DC_Open%29_29_%28cropped%29.jpg",
+    "page_url": "https://commons.wikimedia.org/wiki/File:Elina_Svitolina_(2023_DC_Open)_29_(cropped).jpg",
+    "credit": "Hameltion",
+    "licence": "CC BY-SA 4.0",
+    "licence_url": "https://creativecommons.org/licenses/by-sa/4.0",
+    "focus": {
+      "x": 0.593,
+      "y": 0.264
+    }
+  },
+  "teams": [],
+  "awards": [
+    {
+      "name": "Order of Merit (Ukraine), 3rd class"
+    },
+    {
+      "name": "Order of Merit (Ukraine), 2nd class"
+    },
+    {
+      "name": "Order of Princess Olga, 3rd class"
+    }
+  ],
+  "facts": [
+    {
+      "text": "Elina Svitolina won the French Open girls' singles title in 2010.",
+      "source_url": "https://en.wikipedia.org/wiki/Elina_Svitolina"
+    },
+    {
+      "text": "She reached a career-high singles ranking of world No. 3 in September 2017.",
+      "source_url": "https://en.wikipedia.org/wiki/Elina_Svitolina"
+    },
+    {
+      "text": "Svitolina won the 2018 WTA Finals title.",
+      "source_url": "https://en.wikipedia.org/wiki/Elina_Svitolina"
+    },
+    {
+      "text": "She won an Olympic bronze medal in women's singles at the 2020 Tokyo Olympics.",
+      "source_url": "https://en.wikipedia.org/wiki/Elina_Svitolina"
+    }
+  ],
+  "events": [],
+  "links": {
+    "wikipedia": "https://en.wikipedia.org/wiki/Elina_Svitolina",
+    "x": "ElinaSvitolina",
+    "instagram": "elisvitolina",
+    "facebook": "elinasvitolinaofficial"
+  },
+  "sources": [
+    "https://www.wikidata.org/wiki/Q270249",
+    "https://en.wikipedia.org/wiki/Elina_Svitolina",
+    "https://commons.wikimedia.org/wiki/File:Elina_Svitolina_(2023_DC_Open)_29_(cropped).jpg"
+  ],
+  "review": {
+    "status": "approved",
+    "flags": [],
+    "evidence": [
+      {
+        "type": "fact",
+        "text": "Elina Svitolina won the French Open girls' singles title in 2010.",
+        "quote": "Svitolina's greatest achievement as a junior was winning the French Open girls event in 2010"
+      },
+      {
+        "type": "fact",
+        "text": "She reached a career-high singles ranking of world No. 3 in September 2017.",
+        "quote": "She has been ranked as high as world No. 3 in women's singles by the Women's Tennis Association (WTA), achieved in September 2017."
+      },
+      {
+        "type": "fact",
+        "text": "Svitolina won the 2018 WTA Finals title.",
+        "quote": "Svitolina has won 20 WTA Tour singles titles, including the 2018 WTA Finals"
+      },
+      {
+        "type": "fact",
+        "text": "She won an Olympic bronze medal in women's singles at the 2020 Tokyo Olympics.",
+        "quote": "In 2021, she won an Olympic bronze medal in the women's singles tournament at the 2020 Tokyo Olympics."
+      },
+      {
+        "type": "fact",
+        "text": "Svitolina took a break from professional tennis in 2022 to give birth to her first child.",
+        "quote": "In 2022, Svitolina took a break from professional tennis to give birth to her first child.",
+        "rejected": true,
+        "reason": "spot check (task 2065): children"
+      },
+      {
+        "type": "event",
+        "text": "Svitolina won the French Open girls' singles title.",
+        "quote": "Svitolina's greatest achievement as a junior was winning the French Open girls event in 2010",
+        "rejected": true,
+        "reason": "check: same quote as a kept fact"
+      },
+      {
+        "type": "event",
+        "text": "Svitolina reached a career-high ranking of No. 49 after winning her first WTA title in Baku.",
+        "quote": "The victory led to a jump of 32 spots in the WTA rankings, landing her at No. 49 on 29 July 2013.",
+        "rejected": true
+      },
+      {
+        "type": "event",
+        "text": "Svitolina achieved her career-high singles ranking of world No. 3.",
+        "quote": "She has been ranked as high as world No. 3 in women's singles by the Women's Tennis Association (WTA), achieved in September 2017.",
+        "rejected": true,
+        "reason": "check: same quote as a kept fact"
+      },
+      {
+        "type": "event",
+        "text": "Svitolina won the WTA Finals title.",
+        "quote": "Svitolina has won 20 WTA Tour singles titles, including the 2018 WTA Finals",
+        "rejected": true,
+        "reason": "check: same quote as a kept fact"
+      },
+      {
+        "type": "event",
+        "text": "Svitolina took a break from professional tennis to give birth to her first child.",
+        "quote": "In 2022, Svitolina took a break from professional tennis to give birth to her first child.",
+        "rejected": true,
+        "reason": "check: same quote as a kept fact"
+      }
+    ],
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check",
+    "approved_by": "local read + Sonnet second read, task 2065"
+  },
+  "career_stats": [
+    {
+      "scope": "Singles",
+      "stats": {
+        "australian_open_titles": "0",
+        "french_open_titles": "0",
+        "wimbledon_titles": "0",
+        "us_open_titles": "0",
+        "singles_titles": "20",
+        "win_loss": "560-285",
+        "best_ranking": "3"
+      },
+      "as_of": "2026-08-25",
+      "source_url": "https://en.wikipedia.org/wiki/Elina_Svitolina",
+      "revid": 1390948967
+    },
+    {
+      "scope": "Ranking",
+      "stats": {
+        "current_ranking": "6"
+      },
+      "as_of": "2026-11-16",
+      "source_url": "https://en.wikipedia.org/wiki/Elina_Svitolina",
+      "revid": 1390948967
+    }
+  ]
+}
