@@ -7,6 +7,7 @@ import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.BoxScope
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
@@ -15,6 +16,7 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -23,6 +25,7 @@ import androidx.compose.ui.BiasAlignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.draw.drawBehind
+import androidx.compose.ui.draw.drawWithContent
 import androidx.compose.ui.draw.dropShadow
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.geometry.Size
@@ -61,10 +64,12 @@ import com.code7.fandeck.resources.table_card_description_wildcard
 import com.code7.fandeck.resources.table_card_meta
 import com.code7.fandeck.resources.table_card_wildcard
 import com.code7.fandeck.ui.theme.EllipseFractions
+import com.code7.fandeck.ui.theme.SportStyle
 import com.code7.fandeck.ui.theme.TableColorStop
 import com.code7.fandeck.ui.theme.TableTokens
 import com.code7.fandeck.ui.theme.circleBrush
 import com.code7.fandeck.ui.theme.radialBrush
+import com.code7.fandeck.ui.theme.sportStyle
 import com.code7.fandeck.ui.theme.tableShadow
 import org.jetbrains.compose.resources.stringResource
 import androidx.compose.ui.text.intl.Locale as ComposeLocale
@@ -142,6 +147,20 @@ private object Css {
     const val BADGE_SHADOW_ALPHA = 0.45f
     const val BADGE_SIDE = 0.71f
     const val BADGE_PAD = 0.41f
+
+    // `.mini .tag` and `.mini>div`'s border-bottom in docs/design/multi-sport/main.html
+    const val SPORT_LINE = 0.4f
+    const val SPORT_TAG_TEXT = 0.65f
+    const val SPORT_TAG_SPACING = 0.07f
+    const val SPORT_TAG_ICON = 1f
+    const val SPORT_TAG_GAP = 0.4f
+    const val SPORT_TAG_CORNER = 0.8f
+    const val SPORT_TAG_START = 0.4f
+    const val SPORT_TAG_END = 0.5f
+    const val SPORT_TAG_PAD = 0.2f
+    const val SPORT_TAG_OUTSET = 0.3f
+    const val SPORT_TAG_RING = 0.1f
+    const val SPORT_TAG_RING_ALPHA = 0.6f
 }
 
 /** `background-position: 50% 16%`: the crop keeps more of the top of a photo. */
@@ -184,7 +203,8 @@ fun TableCard(
     textScale: Float = 1f,
 ) {
     val em = width / Css.EM_PER_WIDTH
-    val description = cardDescription(athlete, pinned, wildcard, badge)
+    val sport = sportStyle(athlete.sport)
+    val description = cardDescription(athlete, sport, pinned, wildcard, badge)
     Box(
         modifier =
             modifier
@@ -198,6 +218,7 @@ fun TableCard(
         ) {
             CardStock(
                 athlete,
+                sport,
                 em,
                 textScale.coerceIn(1f, Css.MAX_TEXT_SCALE),
                 Modifier.padding(TableTokens.foilInset(width)),
@@ -209,6 +230,8 @@ fun TableCard(
         if (badge != null) with(Overlays) { Badge(badge, em) }
     }
 }
+
+private const val SOCCER = "soccer"
 
 /** The back of a card, seen while it is dealt (`.back`). It is decoration and has no semantics. */
 @Composable
@@ -259,6 +282,7 @@ fun tableCardTextScale(fontScale: Float): Float = fontScale.coerceIn(1f, Css.MAX
 @Composable
 private fun CardStock(
     athlete: Athlete,
+    sport: SportStyle?,
     em: Dp,
     textScale: Float,
     modifier: Modifier = Modifier,
@@ -267,9 +291,18 @@ private fun CardStock(
         modifier =
             modifier
                 .fillMaxSize()
-                .background(TableTokens.StockBrush, TableTokens.StockShape),
+                .background(TableTokens.StockBrush, TableTokens.StockShape)
+                .clip(TableTokens.StockShape)
+                .drawWithContent {
+                    drawContent()
+                    // The sport's accent line under the card (`border-bottom`).
+                    if (sport != null) {
+                        val line = (em * Css.SPORT_LINE).toPx()
+                        drawRect(sport.accent, Offset(0f, size.height - line), Size(size.width, line))
+                    }
+                },
     ) {
-        Artwork.Portrait(athlete, em, em * (Css.PHOTO_HEIGHT - Css.TEXT_HEIGHT * (textScale - 1f)))
+        Artwork.Portrait(athlete, sport, em, em * (Css.PHOTO_HEIGHT - Css.TEXT_HEIGHT * (textScale - 1f)))
         val nameSize = em * Css.NAME * textScale
         Text(
             text = athlete.name.uppercase(),
@@ -332,6 +365,7 @@ private object Artwork {
     @Composable
     fun Portrait(
         athlete: Athlete,
+        sport: SportStyle?,
         em: Dp,
         height: Dp,
     ) {
@@ -365,6 +399,9 @@ private object Artwork {
                     alignment = PhotoAlignment,
                     contentScale = ContentScale.Crop,
                 )
+            }
+            if (sport != null) {
+                with(Overlays) { SportTag(sport, em) }
             }
         }
     }
@@ -419,6 +456,48 @@ private object Overlays {
             color = color,
             maxLines = 1,
         )
+    }
+
+    /** Icon and sport name on the sport's accent, at the photo's bottom left (`.mini .tag`). */
+    @Composable
+    fun BoxScope.SportTag(
+        sport: SportStyle,
+        em: Dp,
+    ) {
+        val shape = RoundedCornerShape(em * Css.SPORT_TAG_CORNER)
+        val outset = em * Css.SPORT_TAG_OUTSET
+        Row(
+            modifier =
+                Modifier
+                    .align(Alignment.BottomStart)
+                    .padding(start = outset, bottom = outset)
+                    .border(em * Css.SPORT_TAG_RING, Color.White.copy(alpha = Css.SPORT_TAG_RING_ALPHA), shape)
+                    .background(sport.accent, shape)
+                    .padding(
+                        start = em * Css.SPORT_TAG_START,
+                        end = em * Css.SPORT_TAG_END,
+                        top = em * Css.SPORT_TAG_PAD,
+                        bottom = em * Css.SPORT_TAG_PAD,
+                    ),
+            horizontalArrangement = Arrangement.spacedBy(em * Css.SPORT_TAG_GAP),
+            verticalAlignment = Alignment.CenterVertically,
+        ) {
+            Icon(
+                imageVector = sport.icon,
+                contentDescription = null,
+                modifier = Modifier.size(em * Css.SPORT_TAG_ICON),
+                tint = Color.White,
+            )
+            val size = em * Css.SPORT_TAG_TEXT
+            Text(
+                text = stringResource(sport.name).toUpperCase(ComposeLocale.current),
+                style =
+                    cardTextStyle(size, FontWeight.Black)
+                        .copy(letterSpacing = (em * Css.SPORT_TAG_SPACING).toFixedSp()),
+                color = Color.White,
+                maxLines = 1,
+            )
+        }
     }
 
     @Composable
@@ -510,12 +589,13 @@ private fun metaLine(athlete: Athlete): String? {
 }
 
 /**
- * "Name, position, country[, pinned][, wildcard][, unreviewed][, badge]"; a missing position or
+ * "Name, position, country[, sport (not soccer)][, pinned][, wildcard][, unreviewed][, badge]"; a missing position or
  * country is left out.
  */
 @Composable
 private fun cardDescription(
     athlete: Athlete,
+    sport: SportStyle?,
     pinned: Boolean,
     wildcard: Boolean,
     badge: String?,
@@ -525,6 +605,8 @@ private fun cardDescription(
             athlete.name,
             athlete.positions.firstOrNull(),
             athlete.countries.firstOrNull(),
+            // Soccer's description stays as it was; the other sports say theirs.
+            if (sport != null && athlete.sport != SOCCER) stringResource(sport.name) else null,
             if (pinned) stringResource(Res.string.table_card_description_pinned) else null,
             if (wildcard) stringResource(Res.string.table_card_description_wildcard) else null,
             if (!athlete.reviewed) stringResource(Res.string.deck_card_unreviewed_description) else null,

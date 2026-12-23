@@ -89,6 +89,101 @@ class TableCardScreenshotTest {
         }
 
     @Test
+    fun sportSoccerLight() = render("sport_soccer_light", darkTheme = false) { TableCard(sportCard("soccer"), WIDTH) }
+
+    @Test
+    fun sportSoccerDark() = render("sport_soccer_dark", darkTheme = true) { TableCard(sportCard("soccer"), WIDTH) }
+
+    @Test
+    fun sportSoccerLargeText() =
+        render("sport_soccer_text_1_3", darkTheme = false) { TableCard(sportCard("soccer"), WIDTH, textScale = 1.3f) }
+
+    @Test
+    fun sportCricketLight() =
+        render("sport_cricket_light", darkTheme = false) { TableCard(sportCard("cricket"), WIDTH) }
+
+    @Test
+    fun sportCricketDark() = render("sport_cricket_dark", darkTheme = true) { TableCard(sportCard("cricket"), WIDTH) }
+
+    @Test
+    fun sportCricketLargeText() =
+        render("sport_cricket_text_1_3", darkTheme = false) { TableCard(sportCard("cricket"), WIDTH, textScale = 1.3f) }
+
+    @Test
+    fun sportBasketballLight() =
+        render("sport_basketball_light", darkTheme = false) {
+            TableCard(sportCard("basketball"), WIDTH)
+        }
+
+    @Test
+    fun sportBasketballDark() =
+        render("sport_basketball_dark", darkTheme = true) {
+            TableCard(sportCard("basketball"), WIDTH)
+        }
+
+    @Test
+    fun sportBasketballLargeText() =
+        render(
+            "sport_basketball_text_1_3",
+            darkTheme = false,
+        ) { TableCard(sportCard("basketball"), WIDTH, textScale = 1.3f) }
+
+    @Test
+    fun sportTennisLight() = render("sport_tennis_light", darkTheme = false) { TableCard(sportCard("tennis"), WIDTH) }
+
+    @Test
+    fun sportTennisDark() = render("sport_tennis_dark", darkTheme = true) { TableCard(sportCard("tennis"), WIDTH) }
+
+    @Test
+    fun sportTennisLargeText() =
+        render("sport_tennis_text_1_3", darkTheme = false) { TableCard(sportCard("tennis"), WIDTH, textScale = 1.3f) }
+
+    @Test
+    fun sportBaseballLight() =
+        render("sport_baseball_light", darkTheme = false) { TableCard(sportCard("baseball"), WIDTH) }
+
+    @Test
+    fun sportBaseballDark() =
+        render("sport_baseball_dark", darkTheme = true) { TableCard(sportCard("baseball"), WIDTH) }
+
+    @Test
+    fun sportBaseballLargeText() =
+        render(
+            "sport_baseball_text_1_3",
+            darkTheme = false,
+        ) { TableCard(sportCard("baseball"), WIDTH, textScale = 1.3f) }
+
+    @Test
+    fun sportAmericanFootballLight() =
+        render("sport_american_football_light", darkTheme = false) {
+            TableCard(sportCard("american_football"), WIDTH)
+        }
+
+    @Test
+    fun sportAmericanFootballDark() =
+        render("sport_american_football_dark", darkTheme = true) {
+            TableCard(sportCard("american_football"), WIDTH)
+        }
+
+    @Test
+    fun sportAmericanFootballLargeText() =
+        render("sport_american_football_text_1_3", darkTheme = false) {
+            TableCard(sportCard("american_football"), WIDTH, textScale = 1.3f)
+        }
+
+    @Test
+    fun sportWithWildcardUnreviewedAndBadge() =
+        render("sport_cricket_tags", darkTheme = false) {
+            TableCard(sportCard("cricket").copy(reviewed = false), WIDTH, wildcard = true, badge = "+2 runs")
+        }
+
+    @Test
+    fun descriptionNamesTheSportExceptSoccer() {
+        composeTestRule.setContent { TableCard(sportCard("cricket"), WIDTH, pinned = true) }
+        composeTestRule.onNodeWithContentDescription("Alex Example, forward, Norway, Cricket, pinned").assertExists()
+    }
+
+    @Test
     fun descriptionListsPinnedWildcardAndBadge() {
         composeTestRule.setContent {
             TableCard(noPhoto, WIDTH, pinned = true, wildcard = true, badge = "+2 goals")
@@ -112,6 +207,8 @@ class TableCardScreenshotTest {
         assertEquals("N", initials("Neymar"))
         assertEquals("", initials(" "))
     }
+
+    private fun sportCard(sport: String) = withPhoto.copy(sport = sport)
 
     private fun athlete(
         name: String,
