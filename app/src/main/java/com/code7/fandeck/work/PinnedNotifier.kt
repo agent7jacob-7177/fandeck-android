@@ -20,7 +20,7 @@ import java.util.Locale
 /** Builds and posts the "Pinned cards" notification, one per athlete (screen 9). */
 class PinnedNotifier(
     private val context: Context,
-    sports: List<SportConfig>,
+    private val sports: List<SportConfig>,
 ) : PinNotifier {
     private val statLabels =
         sports.flatMap { it.teamStatKeys }.associate { it.key to it.label.lowercase(Locale.ROOT) }
@@ -29,6 +29,8 @@ class PinnedNotifier(
         pin: Pin,
         changes: List<StatsChange>,
     ) {
+        val announced = announced(pin.sport, changes)
+        if (announced.isEmpty()) return
         // Without the permission nothing is shown; the badge on the card still is.
         val denied =
             Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU &&
@@ -42,9 +44,9 @@ class PinnedNotifier(
                 .setName(context.getString(R.string.pins_channel_name))
                 .build(),
         )
-        val body = changes.joinToString("\n", transform = ::line)
+        val body = announced.joinToString("\n") { it.second }
         val title =
-            if (changes.any { it is StatsChange.StatsChanged }) {
+            if (announced.any { it.first is StatsChange.StatsChanged || it.first is StatsChange.CareerStatChanged }) {
                 R.string.pins_title_numbers
             } else {
                 R.string.pins_title_update
@@ -65,22 +67,51 @@ class PinnedNotifier(
     }
 
     override fun badge(changes: List<StatsChange>): String {
-        val rise =
-            changes
-                .filterIsInstance<StatsChange.StatsChanged>()
-                .flatMap { it.stats }
-                .lastOrNull { (it.delta ?: 0) > 0 }
+        val rise = changes.mapNotNull(::statRise).lastOrNull()
+        val hasAnnounced =
+            changes.any {
+                it !is StatsChange.CareerStatChanged || CareerStatFormat.describe(sports, null, it) != null
+            }
         return when {
-            rise != null -> context.getString(R.string.pins_badge_stat, rise.delta, label(rise.key))
+            rise != null -> rise
             changes.any { it is StatsChange.TeamAdded } -> context.getString(R.string.pins_badge_team)
             changes.any { it is StatsChange.AwardAdded } -> context.getString(R.string.pins_badge_award)
-            else -> context.getString(R.string.pins_badge_update)
+            hasAnnounced -> context.getString(R.string.pins_badge_update)
+            else -> ""
         }
     }
 
+    private fun announced(
+        sportId: String,
+        changes: List<StatsChange>,
+    ): List<Pair<StatsChange, String>> = changes.mapNotNull { change -> line(sportId, change)?.let { change to it } }
+
+    private fun statRise(change: StatsChange): String? =
+        when (change) {
+            is StatsChange.StatsChanged -> {
+                change.stats.lastOrNull { (it.delta ?: 0) > 0 }?.let {
+                    context.getString(R.string.pins_badge_stat, it.delta, label(it.key))
+                }
+            }
+
+            is StatsChange.CareerStatChanged -> {
+                val info = CareerStatFormat.describe(sports, null, change)
+                info?.positiveDelta?.let {
+                    context.getString(R.string.pins_badge_career_stat, it, info.inSentence)
+                }
+            }
+
+            else -> {
+                null
+            }
+        }
+
     private fun label(key: String) = statLabels[key] ?: key
 
-    private fun line(change: StatsChange): String =
+    private fun line(
+        sportId: String,
+        change: StatsChange,
+    ): String? =
         when (change) {
             is StatsChange.TeamAdded -> {
                 context.getString(R.string.pins_line_team, change.teamName)
@@ -104,9 +135,31 @@ class PinnedNotifier(
             }
 
             is StatsChange.CareerStatChanged -> {
-                "${change.key.replace('_', ' ')}: ${change.old} → ${change.new}"
+                careerStatLine(sportId, change)
             }
         }
+
+    private fun careerStatLine(
+        sportId: String,
+        change: StatsChange.CareerStatChanged,
+    ): String? {
+        val info = CareerStatFormat.describe(sports, sportId, change) ?: return null
+        val statText =
+            if (info.isCount) {
+                if (info.signedDelta != null) {
+                    context.getString(R.string.pins_career_stat_delta, info.new, info.inSentence, info.signedDelta)
+                } else {
+                    context.getString(R.string.pins_career_stat, info.new, info.inSentence)
+                }
+            } else {
+                context.getString(R.string.pins_career_stat_changed, info.label, info.old, info.new)
+            }
+        return if (info.scope.isNotBlank()) {
+            context.getString(R.string.pins_line_stats, info.scope, statText)
+        } else {
+            statText
+        }
+    }
 
     private fun stat(stat: StatValue): String {
         val delta = stat.delta
