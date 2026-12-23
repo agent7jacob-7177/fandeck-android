@@ -1,11 +1,11 @@
 {
   "id": "Q130255645",
-  "name": "Rafael Jódar",
   "sport": "tennis",
   "reviewed": false,
+  "name": "Rafael Jódar",
   "description": "Spanish tennis player (born 2006)",
   "birth_date": "2006-09-17",
-  "birth_place": "Leganés",
+  "birth_place": "Madrid",
   "countries": [
     "Spain"
   ],
@@ -79,7 +79,7 @@
   "review": {
     "status": "draft",
     "flags": [
-      "no_teams"
+      "birth_place: Madrid in the infobox, Leganés on Wikidata"
     ],
     "evidence": [
       {
@@ -135,5 +135,31 @@
         "rejected": true
       }
     ]
-  }
+  },
+  "career_stats": [
+    {
+      "scope": "Singles",
+      "stats": {
+        "australian_open_titles": "0",
+        "french_open_titles": "0",
+        "wimbledon_titles": "0",
+        "us_open_titles": "0",
+        "singles_titles": "1",
+        "win_loss": "49-24",
+        "best_ranking": "10"
+      },
+      "as_of": "2026-12-14",
+      "source_url": "https://en.wikipedia.org/wiki/Rafael_J%C3%B3dar",
+      "revid": 1392924436
+    },
+    {
+      "scope": "Ranking",
+      "stats": {
+        "current_ranking": "10"
+      },
+      "as_of": "2026-11-16",
+      "source_url": "https://en.wikipedia.org/wiki/Rafael_J%C3%B3dar",
+      "revid": 1392924436
+    }
+  ]
 }

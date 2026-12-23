@@ -31,18 +31,33 @@
       "team_name": "Seattle Seahawks",
       "kind": "club",
       "start": "2019",
+      "end": "2024",
       "loan": false,
       "stats": {}
     },
     {
-      "team_id": "Q7085897",
-      "team_name": "Ole Miss Rebels football",
+      "team_id": "Q191477",
+      "team_name": "Pittsburgh Steelers",
       "kind": "club",
+      "start": "2025",
       "loan": false,
       "stats": {}
     }
   ],
-  "awards": [],
+  "awards": [
+    {
+      "name": "Second-team All-Pro",
+      "year": "2020"
+    },
+    {
+      "name": "Pro Bowl",
+      "year": "2020"
+    },
+    {
+      "name": "Pro Bowl",
+      "year": "2023"
+    }
+  ],
   "facts": [
     {
       "text": "Metcalf was traded to the Pittsburgh Steelers in 2025 after six seasons with the Seattle Seahawks.",
@@ -82,7 +97,9 @@
   "review": {
     "status": "draft",
     "flags": [
-      "no_club_stats",
+      "teams: Seattle Seahawks is 2019–2024 in the infobox, 2019–present on Wikidata",
+      "teams: Pittsburgh Steelers 2025–present is only in the infobox",
+      "teams: Ole Miss Rebels football ?–? is only on Wikidata and left out",
       "fewer_than_3_facts"
     ],
     "evidence": [
@@ -143,5 +160,19 @@
         "rejected": true
       }
     ]
-  }
+  },
+  "career_stats": [
+    {
+      "scope": "NFL",
+      "stats": {
+        "receptions": "543",
+        "receiving_yards": "7794",
+        "receiving_touchdowns": "57"
+      },
+      "as_of": "2026",
+      "through": "2026 week 14",
+      "source_url": "https://en.wikipedia.org/wiki/DK_Metcalf",
+      "revid": 1391965508
+    }
+  ]
 }

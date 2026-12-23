@@ -31,6 +31,15 @@
       "team_name": "New York Mets",
       "kind": "club",
       "start": "2013",
+      "end": "2014",
+      "loan": false,
+      "stats": {}
+    },
+    {
+      "team_id": "Q692417",
+      "team_name": "New York Mets",
+      "kind": "club",
+      "start": "2017",
       "end": "2019",
       "loan": false,
       "stats": {}
@@ -46,24 +55,32 @@
   ],
   "awards": [
     {
-      "name": "Major League Baseball All-Star Game",
+      "name": "MLB All-Star",
       "year": "2021"
     },
     {
-      "name": "Major League Baseball All-Star Game",
+      "name": "MLB All-Star",
       "year": "2024"
     },
     {
-      "name": "Major League Baseball All-Star Game",
+      "name": "MLB All-Star",
       "year": "2025"
     },
     {
-      "name": "Rawlings Gold Glove Award",
+      "name": "All-MLB First Team",
+      "year": "2024"
+    },
+    {
+      "name": "NL Comeback Player of the Year",
+      "year": "2026"
+    },
+    {
+      "name": "Gold Glove Award",
       "year": "2023"
     },
     {
-      "name": "Major League Baseball Comeback Player of the Year Award",
-      "year": "2026"
+      "name": "NL strikeout leader",
+      "year": "2021"
     }
   ],
   "facts": [
@@ -107,7 +124,10 @@
   "review": {
     "status": "draft",
     "flags": [
-      "no_club_stats"
+      "teams: New York Mets has 2 spell(s) in the infobox (2013–2014, 2017–2019) and 1 on Wikidata (2013–2019)",
+      "awards: Major League Baseball All-Star Game (3) is only on Wikidata and left out",
+      "awards: Rawlings Gold Glove Award (1) is only on Wikidata and left out",
+      "awards: Major League Baseball Comeback Player of the Year Award (1) is only on Wikidata and left out"
     ],
     "evidence": [
       {
@@ -166,5 +186,19 @@
         "rejected": true
       }
     ]
-  }
+  },
+  "career_stats": [
+    {
+      "scope": "MLB",
+      "stats": {
+        "win_loss": "127-80",
+        "era": "3.26",
+        "strikeouts": "2013"
+      },
+      "as_of": "2026",
+      "through": "2026",
+      "source_url": "https://en.wikipedia.org/wiki/Zack_Wheeler",
+      "revid": 1387843812
+    }
+  ]
 }

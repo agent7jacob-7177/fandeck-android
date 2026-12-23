@@ -1,16 +1,17 @@
 {
   "id": "Q4886521",
-  "name": "Ben Stokes",
   "sport": "cricket",
   "reviewed": false,
+  "name": "Ben Stokes",
   "description": "cricketer (born 1991)",
   "birth_date": "1991-06-04",
   "birth_place": "Christchurch",
   "countries": [
-    "United Kingdom",
-    "New Zealand"
+    "England"
   ],
-  "positions": [],
+  "positions": [
+    "all-rounder"
+  ],
   "intro": {
     "text": "Benjamin Andrew Stokes is an English former international cricketer who captained the England Test team from 2022 to 2026. Stokes played for England in all three formats and is regarded as one of England's greatest all-rounders. In domestic cricket, he represents Durham and has played in multiple Twenty20 leagues around the world. He was part of the England team that won the 2019 Cricket World Cup and the 2022 T20 World Cup.",
     "source_url": "https://en.wikipedia.org/wiki/Ben_Stokes",
@@ -35,9 +36,9 @@
     {
       "team_id": "Q1321565",
       "team_name": "England cricket team",
-      "kind": "club",
-      "start": "2013",
-      "end": "2018",
+      "kind": "national",
+      "start": "2011",
+      "end": "2026",
       "loan": false,
       "stats": {}
     },
@@ -45,7 +46,7 @@
       "team_id": "Q6811864",
       "team_name": "Melbourne Renegades",
       "kind": "club",
-      "start": "2015",
+      "start": "2014",
       "end": "2015",
       "loan": false,
       "stats": {}
@@ -64,7 +65,7 @@
       "team_name": "Canterbury cricket team",
       "kind": "club",
       "start": "2017",
-      "end": "2017",
+      "end": "2018",
       "loan": false,
       "stats": {}
     },
@@ -73,6 +74,33 @@
       "team_name": "Rajasthan Royals",
       "kind": "club",
       "start": "2018",
+      "end": "2021",
+      "loan": false,
+      "stats": {}
+    },
+    {
+      "team_id": "Q74123829",
+      "team_name": "Northern Superchargers",
+      "kind": "club",
+      "start": "2021",
+      "end": "2024",
+      "loan": false,
+      "stats": {}
+    },
+    {
+      "team_id": "Q1292535",
+      "team_name": "Chennai Super Kings",
+      "kind": "club",
+      "start": "2023",
+      "end": "2023",
+      "loan": false,
+      "stats": {}
+    },
+    {
+      "team_id": "Q4681792",
+      "team_name": "Adelaide Strikers",
+      "kind": "club",
+      "start": "2026",
       "loan": false,
       "stats": {}
     }
@@ -128,7 +156,15 @@
   "review": {
     "status": "draft",
     "flags": [
-      "no_club_stats"
+      "teams: Melbourne Renegades is 2014–2015 in the infobox, 2015–2015 on Wikidata",
+      "teams: Canterbury cricket team is 2017–2018 in the infobox, 2017–2017 on Wikidata",
+      "teams: Rajasthan Royals is 2018–2021 in the infobox, 2018–present on Wikidata",
+      "teams: Northern Superchargers 2021–2024 is only in the infobox",
+      "teams: Chennai Super Kings 2023–2023 is only in the infobox",
+      "teams: Adelaide Strikers 2026–present is only in the infobox",
+      "teams: Kolkata Knight Riders 2027–present is only in the infobox",
+      "teams: England cricket team is 2011–2026 in the infobox, 2013–2018 on Wikidata",
+      "countries: England in the infobox, United Kingdom, New Zealand on Wikidata"
     ],
     "evidence": [
       {
@@ -181,5 +217,52 @@
         "quote": "On 28 June 2026, Stokes announced his retirement from international cricket, effective following the end of the then-ongoing third Test between England and New Zealand at Trent Bridge."
       }
     ]
-  }
+  },
+  "career_stats": [
+    {
+      "scope": "Test",
+      "stats": {
+        "matches": "122",
+        "runs": "7273",
+        "hundreds": "14",
+        "batting_average": "34.46",
+        "wickets": "252",
+        "bowling_average": "30.98",
+        "five_wicket_hauls": "6"
+      },
+      "source_url": "https://en.wikipedia.org/wiki/Ben_Stokes",
+      "revid": 1392691917,
+      "as_of": "2026-12-21"
+    },
+    {
+      "scope": "ODI",
+      "stats": {
+        "matches": "114",
+        "runs": "3463",
+        "hundreds": "5",
+        "batting_average": "41.22",
+        "wickets": "74",
+        "bowling_average": "42.39",
+        "five_wicket_hauls": "1"
+      },
+      "source_url": "https://en.wikipedia.org/wiki/Ben_Stokes",
+      "revid": 1392691917,
+      "as_of": "2026-12-21"
+    },
+    {
+      "scope": "T20I",
+      "stats": {
+        "matches": "43",
+        "runs": "585",
+        "hundreds": "0",
+        "batting_average": "21.66",
+        "wickets": "26",
+        "bowling_average": "32.92",
+        "five_wicket_hauls": "0"
+      },
+      "source_url": "https://en.wikipedia.org/wiki/Ben_Stokes",
+      "revid": 1392691917,
+      "as_of": "2026-12-21"
+    }
+  ]
 }

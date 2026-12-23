@@ -5,7 +5,7 @@
   "name": "Amon-Ra St. Brown",
   "description": "American football player (born 1999)",
   "birth_date": "1999-10-24",
-  "birth_place": "Anaheim Hills",
+  "birth_place": "Anaheim",
   "countries": [
     "United States",
     "Germany"
@@ -28,21 +28,52 @@
   },
   "teams": [
     {
-      "team_id": "Q7866357",
-      "team_name": "USC Trojans football",
-      "kind": "club",
-      "loan": false,
-      "stats": {}
-    },
-    {
       "team_id": "Q271880",
       "team_name": "Detroit Lions",
       "kind": "club",
+      "start": "2021",
       "loan": false,
       "stats": {}
     }
   ],
-  "awards": [],
+  "awards": [
+    {
+      "name": "First-team All-Pro",
+      "year": "2023"
+    },
+    {
+      "name": "First-team All-Pro",
+      "year": "2024"
+    },
+    {
+      "name": "Second-team All-Pro",
+      "year": "2025"
+    },
+    {
+      "name": "Pro Bowl",
+      "year": "2022"
+    },
+    {
+      "name": "Pro Bowl",
+      "year": "2023"
+    },
+    {
+      "name": "Pro Bowl",
+      "year": "2024"
+    },
+    {
+      "name": "Pro Bowl",
+      "year": "2025"
+    },
+    {
+      "name": "First-team All-Pac-12",
+      "year": "2020"
+    },
+    {
+      "name": "Second-team All-Pac-12",
+      "year": "2019"
+    }
+  ],
   "facts": [
     {
       "text": "Amon-Ra St. Brown was selected by the Detroit Lions in the fourth round (112th overall) of the 2021 NFL Draft.",
@@ -66,7 +97,9 @@
   "review": {
     "status": "draft",
     "flags": [
-      "no_club_stats",
+      "teams: Detroit Lions is 2021–present in the infobox, ?–? on Wikidata",
+      "teams: USC Trojans football ?–? is only on Wikidata and left out",
+      "birth_place: Anaheim in the infobox, Anaheim Hills on Wikidata",
       "fewer_than_3_facts"
     ],
     "evidence": [
@@ -129,5 +162,19 @@
         "rejected": true
       }
     ]
-  }
+  },
+  "career_stats": [
+    {
+      "scope": "NFL",
+      "stats": {
+        "receptions": "643",
+        "receiving_yards": "7377",
+        "receiving_touchdowns": "53"
+      },
+      "as_of": "2026",
+      "through": "2026 week 15",
+      "source_url": "https://en.wikipedia.org/wiki/Amon-Ra_St._Brown",
+      "revid": 1392875284
+    }
+  ]
 }

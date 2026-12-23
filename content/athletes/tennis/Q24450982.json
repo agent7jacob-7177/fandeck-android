@@ -1,8 +1,8 @@
 {
   "id": "Q24450982",
-  "name": "Stefanos Tsitsipas",
   "sport": "tennis",
   "reviewed": false,
+  "name": "Stefanos Tsitsipas",
   "description": "Greek tennis player",
   "birth_date": "1998-08-12",
   "birth_place": "Athens",
@@ -61,9 +61,7 @@
   ],
   "review": {
     "status": "draft",
-    "flags": [
-      "no_teams"
-    ],
+    "flags": [],
     "evidence": [
       {
         "type": "fact",
@@ -122,5 +120,31 @@
         "rejected": true
       }
     ]
-  }
+  },
+  "career_stats": [
+    {
+      "scope": "Singles",
+      "stats": {
+        "australian_open_titles": "0",
+        "french_open_titles": "0",
+        "wimbledon_titles": "0",
+        "us_open_titles": "0",
+        "singles_titles": "13",
+        "win_loss": "404-206",
+        "best_ranking": "3"
+      },
+      "as_of": "2026-10-26",
+      "source_url": "https://en.wikipedia.org/wiki/Stefanos_Tsitsipas",
+      "revid": 1392858289
+    },
+    {
+      "scope": "Ranking",
+      "stats": {
+        "current_ranking": "36"
+      },
+      "as_of": "2026-11-09",
+      "source_url": "https://en.wikipedia.org/wiki/Stefanos_Tsitsipas",
+      "revid": 1392858289
+    }
+  ]
 }

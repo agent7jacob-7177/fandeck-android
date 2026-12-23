@@ -1,15 +1,17 @@
 {
   "id": "Q28542240",
-  "name": "Ashleigh Gardner",
   "sport": "cricket",
   "reviewed": false,
+  "name": "Ashleigh Gardner",
   "description": "Australian cricketer",
   "birth_date": "1997-04-15",
   "birth_place": "Bankstown",
   "countries": [
     "Australia"
   ],
-  "positions": [],
+  "positions": [
+    "all-rounder"
+  ],
   "intro": {
     "text": "Ashleigh Katherine Gardner is an Australian cricketer who currently plays for the Australia women's national team as an all-rounder. A right-handed batter and right-arm off spinner, Gardner also plays for New South Wales in the Women's National Cricket League (WNCL), for the Sydney Sixers in the Women's Big Bash League (WBBL) and for the Gujarat Giants in the Women's Premier League (WPL). She has won three world championships and four national titles with her respective teams, while also gaining numerous individual honours, including the Belinda Clark Award.",
     "source_url": "https://en.wikipedia.org/wiki/Ashleigh_Gardner",
@@ -24,6 +26,23 @@
   },
   "teams": [
     {
+      "team_id": "Q7011672",
+      "team_name": "New South Wales Breakers",
+      "kind": "club",
+      "start": "2015",
+      "end": "2017",
+      "loan": false,
+      "stats": {}
+    },
+    {
+      "team_id": "Q22080080",
+      "team_name": "Sydney Sixers",
+      "kind": "club",
+      "start": "2015",
+      "loan": false,
+      "stats": {}
+    },
+    {
       "team_id": "Q7058313",
       "team_name": "Northern Districts Spirit",
       "kind": "club",
@@ -33,16 +52,43 @@
       "stats": {}
     },
     {
-      "team_id": "Q7011672",
-      "team_name": "New South Wales Breakers",
+      "team_id": "Q7566159",
+      "team_name": "South Australian Scorpions",
       "kind": "club",
+      "start": "2017",
+      "end": "2018",
       "loan": false,
       "stats": {}
     },
     {
-      "team_id": "Q142555",
-      "team_name": "Australia national cricket team",
+      "team_id": "Q4823736",
+      "team_name": "Australia women's cricket team",
       "kind": "national",
+      "start": "2017",
+      "loan": false,
+      "stats": {}
+    },
+    {
+      "team_id": "Q7011672",
+      "team_name": "New South Wales Breakers",
+      "kind": "club",
+      "start": "2018",
+      "loan": false,
+      "stats": {}
+    },
+    {
+      "team_id": "Q116811591",
+      "team_name": "Gujarat Giants",
+      "kind": "club",
+      "start": "2023",
+      "loan": false,
+      "stats": {}
+    },
+    {
+      "team_id": "Q85810647",
+      "team_name": "Trent Rockets",
+      "kind": "club",
+      "start": "2025",
       "loan": false,
       "stats": {}
     }
@@ -96,7 +142,13 @@
   "review": {
     "status": "draft",
     "flags": [
-      "no_club_stats"
+      "teams: Australia national cricket team ?–? on Wikidata left out, the infobox names another national side",
+      "teams: New South Wales Breakers has 2 spell(s) in the infobox (2015–2017, 2018–present) and 1 on Wikidata (?–?)",
+      "teams: Sydney Sixers 2015–present is only in the infobox",
+      "teams: South Australian Scorpions 2017–2018 is only in the infobox",
+      "teams: Gujarat Giants 2023–present is only in the infobox",
+      "teams: Trent Rockets 2025–present is only in the infobox",
+      "teams: Australia women's cricket team 2017–present is only in the infobox"
     ],
     "evidence": [
       {
@@ -154,5 +206,52 @@
         "rejected": true
       }
     ]
-  }
+  },
+  "career_stats": [
+    {
+      "scope": "Test",
+      "stats": {
+        "matches": "7",
+        "runs": "325",
+        "hundreds": "0",
+        "batting_average": "32.50",
+        "wickets": "28",
+        "bowling_average": "19.71",
+        "five_wicket_hauls": "1"
+      },
+      "as_of": "2026-01-05",
+      "source_url": "https://en.wikipedia.org/wiki/Ashleigh_Gardner",
+      "revid": 1389312138
+    },
+    {
+      "scope": "ODI",
+      "stats": {
+        "matches": "87",
+        "runs": "1654",
+        "hundreds": "3",
+        "batting_average": "33.08",
+        "wickets": "111",
+        "bowling_average": "23.05",
+        "five_wicket_hauls": "1"
+      },
+      "as_of": "2026-01-05",
+      "source_url": "https://en.wikipedia.org/wiki/Ashleigh_Gardner",
+      "revid": 1389312138
+    },
+    {
+      "scope": "T20I",
+      "stats": {
+        "matches": "96",
+        "runs": "1411",
+        "hundreds": "0",
+        "batting_average": "24.75",
+        "wickets": "78",
+        "bowling_average": "20.64",
+        "five_wicket_hauls": "1"
+      },
+      "as_of": "2026-01-05",
+      "source_url": "https://en.wikipedia.org/wiki/Ashleigh_Gardner",
+      "revid": 1389312138
+    }
+  ]
 }

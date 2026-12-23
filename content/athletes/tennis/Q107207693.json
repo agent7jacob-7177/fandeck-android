@@ -1,11 +1,11 @@
 {
   "id": "Q107207693",
-  "name": "Arthur Fils",
   "sport": "tennis",
   "reviewed": false,
+  "name": "Arthur Fils",
   "description": "French tennis player",
   "birth_date": "2004-06-12",
-  "birth_place": "Bondoufle",
+  "birth_place": "Courcouronnes",
   "countries": [
     "France"
   ],
@@ -23,15 +23,7 @@
     "licence": "CC BY-SA 4.0",
     "licence_url": "https://creativecommons.org/licenses/by-sa/4.0"
   },
-  "teams": [
-    {
-      "team_id": "Q575550",
-      "team_name": "France Davis Cup team",
-      "kind": "club",
-      "loan": false,
-      "stats": {}
-    }
-  ],
+  "teams": [],
   "awards": [],
   "facts": [
     {
@@ -75,7 +67,7 @@
   "review": {
     "status": "draft",
     "flags": [
-      "no_club_stats",
+      "birth_place: Courcouronnes in the infobox, Bondoufle on Wikidata",
       "fewer_than_3_facts"
     ],
     "evidence": [
@@ -135,5 +127,31 @@
         "quote": "At the 2026 ATP Finals, Fils made his official debut."
       }
     ]
-  }
+  },
+  "career_stats": [
+    {
+      "scope": "Singles",
+      "stats": {
+        "australian_open_titles": "0",
+        "french_open_titles": "0",
+        "wimbledon_titles": "0",
+        "us_open_titles": "0",
+        "singles_titles": "5",
+        "win_loss": "123-76",
+        "best_ranking": "6"
+      },
+      "as_of": "2026-11-23",
+      "source_url": "https://en.wikipedia.org/wiki/Arthur_Fils",
+      "revid": 1392764691
+    },
+    {
+      "scope": "Ranking",
+      "stats": {
+        "current_ranking": "6"
+      },
+      "as_of": "2026-11-23",
+      "source_url": "https://en.wikipedia.org/wiki/Arthur_Fils",
+      "revid": 1392764691
+    }
+  ]
 }

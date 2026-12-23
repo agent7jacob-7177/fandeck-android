@@ -37,16 +37,16 @@
   ],
   "awards": [
     {
+      "name": "MLB All-Star",
+      "year": "2024"
+    },
+    {
+      "name": "AL Rookie of the Year",
+      "year": "2023"
+    },
+    {
       "name": "Silver Slugger Award",
       "year": "2023"
-    },
-    {
-      "name": "Major League Baseball Rookie of the Year Award",
-      "year": "2023"
-    },
-    {
-      "name": "Major League Baseball All-Star Game",
-      "year": "2024"
     }
   ],
   "facts": [
@@ -105,7 +105,8 @@
   "review": {
     "status": "draft",
     "flags": [
-      "no_club_stats"
+      "awards: Major League Baseball Rookie of the Year Award (1) is only on Wikidata and left out",
+      "awards: Major League Baseball All-Star Game (1) is only on Wikidata and left out"
     ],
     "evidence": [
       {
@@ -161,5 +162,19 @@
         "quote": "On January 28, 2025, Henderson, along with Elly De La Cruz and Paul Skenes was named on the cover for MLB The Show 25, becoming the first Orioles player to make the cover since Cal Ripken Jr. in 1999."
       }
     ]
-  }
+  },
+  "career_stats": [
+    {
+      "scope": "MLB",
+      "stats": {
+        "batting_average": ".259",
+        "home_runs": "110",
+        "rbi": "320"
+      },
+      "as_of": "2026",
+      "through": "2026",
+      "source_url": "https://en.wikipedia.org/wiki/Gunnar_Henderson",
+      "revid": 1390012326
+    }
+  ]
 }

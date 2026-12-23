@@ -1,8 +1,8 @@
 {
   "id": "Q16225238",
-  "name": "Q16225238",
   "sport": "cricket",
   "reviewed": false,
+  "name": "Kagiso Rabada",
   "description": "South African cricketer",
   "birth_date": "1995-05-25",
   "birth_place": "Johannesburg",
@@ -27,10 +27,28 @@
   },
   "teams": [
     {
+      "team_id": "Q5527911",
+      "team_name": "Gauteng cricket team",
+      "kind": "club",
+      "start": "2013",
+      "end": "2024",
+      "loan": false,
+      "stats": {}
+    },
+    {
+      "team_id": "Q5759755",
+      "team_name": "Highveld Lions cricket team",
+      "kind": "club",
+      "start": "2013",
+      "end": "2021",
+      "loan": false,
+      "stats": {}
+    },
+    {
       "team_id": "Q1423651",
       "team_name": "South Africa national cricket team",
       "kind": "national",
-      "start": "2015",
+      "start": "2014",
       "loan": false,
       "stats": {}
     },
@@ -48,21 +66,50 @@
       "team_name": "Delhi Capitals",
       "kind": "club",
       "start": "2017",
-      "end": "2017",
+      "end": "2021",
       "loan": false,
       "stats": {}
     },
     {
-      "team_id": "Q5527911",
-      "team_name": "Gauteng cricket team",
+      "team_id": "Q60750682",
+      "team_name": "Jozi Stars",
       "kind": "club",
+      "start": "2018",
+      "end": "2019",
       "loan": false,
       "stats": {}
     },
     {
-      "team_id": "Q5759755",
-      "team_name": "Highveld Lions cricket team",
+      "team_id": "Q537658",
+      "team_name": "Punjab Kings",
       "kind": "club",
+      "start": "2022",
+      "end": "2024",
+      "loan": false,
+      "stats": {}
+    },
+    {
+      "team_id": "Q115516370",
+      "team_name": "MI Cape Town",
+      "kind": "club",
+      "start": "2023",
+      "loan": false,
+      "stats": {}
+    },
+    {
+      "team_id": "Q119716960",
+      "team_name": "MI New York",
+      "kind": "club",
+      "start": "2023",
+      "end": "2023",
+      "loan": false,
+      "stats": {}
+    },
+    {
+      "team_id": "Q110835368",
+      "team_name": "Gujarat Titans",
+      "kind": "club",
+      "start": "2025",
       "loan": false,
       "stats": {}
     }
@@ -128,7 +175,15 @@
   "review": {
     "status": "draft",
     "flags": [
-      "no_club_stats"
+      "teams: Gauteng cricket team is 2013–2024 in the infobox, ?–? on Wikidata",
+      "teams: Highveld Lions cricket team is 2013–2021 in the infobox, ?–? on Wikidata",
+      "teams: Delhi Capitals is 2017–2021 in the infobox, 2017–2017 on Wikidata",
+      "teams: Jozi Stars 2018–2019 is only in the infobox",
+      "teams: Punjab Kings 2022–2024 is only in the infobox",
+      "teams: MI Cape Town 2023–present is only in the infobox",
+      "teams: MI New York 2023–2023 is only in the infobox",
+      "teams: Gujarat Titans 2025–present is only in the infobox",
+      "teams: South Africa cricket team is 2014–present in the infobox, 2015–present on Wikidata"
     ],
     "evidence": [
       {
@@ -183,5 +238,52 @@
         "quote": "On 1 April 2025, Rabada was given a provisional suspension after a sample he provided following an SA20 match on 21 January was positive for a recreational drug."
       }
     ]
-  }
+  },
+  "career_stats": [
+    {
+      "scope": "Test",
+      "stats": {
+        "matches": "76",
+        "runs": "1176",
+        "hundreds": "0",
+        "batting_average": "12.78",
+        "wickets": "362",
+        "bowling_average": "21.87",
+        "five_wicket_hauls": "18"
+      },
+      "source_url": "https://en.wikipedia.org/wiki/Kagiso_Rabada",
+      "revid": 1392584797,
+      "as_of": "2026-12-20"
+    },
+    {
+      "scope": "ODI",
+      "stats": {
+        "matches": "106",
+        "runs": "401",
+        "hundreds": "0",
+        "batting_average": "14.85",
+        "wickets": "168",
+        "bowling_average": "27.45",
+        "five_wicket_hauls": "2"
+      },
+      "source_url": "https://en.wikipedia.org/wiki/Kagiso_Rabada",
+      "revid": 1392584797,
+      "as_of": "2026-12-20"
+    },
+    {
+      "scope": "T20I",
+      "stats": {
+        "matches": "79",
+        "runs": "184",
+        "hundreds": "0",
+        "batting_average": "14.15",
+        "wickets": "83",
+        "bowling_average": "28.65",
+        "five_wicket_hauls": "0"
+      },
+      "source_url": "https://en.wikipedia.org/wiki/Kagiso_Rabada",
+      "revid": 1392584797,
+      "as_of": "2026-12-20"
+    }
+  ]
 }

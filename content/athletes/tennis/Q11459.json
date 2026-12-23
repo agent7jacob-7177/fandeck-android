@@ -1,8 +1,8 @@
 {
   "id": "Q11459",
-  "name": "Serena Williams",
   "sport": "tennis",
   "reviewed": false,
+  "name": "Serena Williams",
   "description": "American tennis player (born 1981)",
   "birth_date": "1981-09-26",
   "birth_place": "Saginaw",
@@ -23,42 +23,114 @@
     "licence": "CC BY 2.0",
     "licence_url": "https://creativecommons.org/licenses/by/2.0"
   },
-  "teams": [
+  "teams": [],
+  "awards": [
     {
-      "team_id": "Q1619662",
-      "team_name": "United States Billie Jean King Cup team",
-      "kind": "club",
-      "start": "1999",
-      "loan": false,
-      "stats": {}
+      "name": "Australian Open champion",
+      "year": "2003"
     },
     {
-      "team_id": "Q4105531",
-      "team_name": "Washington Kastles",
-      "kind": "club",
-      "loan": false,
-      "stats": {}
-    }
-  ],
-  "awards": [
+      "name": "Australian Open champion",
+      "year": "2005"
+    },
+    {
+      "name": "Australian Open champion",
+      "year": "2007"
+    },
+    {
+      "name": "Australian Open champion",
+      "year": "2009"
+    },
+    {
+      "name": "Australian Open champion",
+      "year": "2010"
+    },
+    {
+      "name": "Australian Open champion",
+      "year": "2015"
+    },
+    {
+      "name": "Australian Open champion",
+      "year": "2017"
+    },
+    {
+      "name": "French Open champion",
+      "year": "2002"
+    },
+    {
+      "name": "French Open champion",
+      "year": "2013"
+    },
+    {
+      "name": "French Open champion",
+      "year": "2015"
+    },
+    {
+      "name": "Wimbledon champion",
+      "year": "2002"
+    },
+    {
+      "name": "Wimbledon champion",
+      "year": "2003"
+    },
+    {
+      "name": "Wimbledon champion",
+      "year": "2009"
+    },
+    {
+      "name": "Wimbledon champion",
+      "year": "2010"
+    },
+    {
+      "name": "Wimbledon champion",
+      "year": "2012"
+    },
+    {
+      "name": "Wimbledon champion",
+      "year": "2015"
+    },
+    {
+      "name": "Wimbledon champion",
+      "year": "2016"
+    },
+    {
+      "name": "US Open champion",
+      "year": "1999"
+    },
+    {
+      "name": "US Open champion",
+      "year": "2002"
+    },
+    {
+      "name": "US Open champion",
+      "year": "2008"
+    },
+    {
+      "name": "US Open champion",
+      "year": "2012"
+    },
+    {
+      "name": "US Open champion",
+      "year": "2013"
+    },
+    {
+      "name": "US Open champion",
+      "year": "2014"
+    },
     {
       "name": "Laureus World Sports Award for Sportswoman of the Year",
       "year": "2000"
     },
     {
-      "name": "Best Female Tennis Player ESPY Award",
-      "year": "2003"
-    },
-    {
       "name": "Laureus World Sports Award for Sportswoman of the Year",
       "year": "2003"
     },
     {
-      "name": "Best Female Athlete ESPY Award",
-      "year": "2003"
+      "name": "Laureus World Sports Award for Sportswoman of the Year",
+      "year": "2010"
     },
     {
-      "name": "NAACP Image Award – President's Award",
+      "name": "Best Female Tennis Player ESPY Award",
       "year": "2003"
     },
     {
@@ -66,19 +138,11 @@
       "year": "2004"
     },
     {
-      "name": "Laureus World Sports Award for Comeback of the Year",
-      "year": "2007"
-    },
-    {
       "name": "Best Female Tennis Player ESPY Award",
       "year": "2009"
     },
     {
       "name": "Best Female Tennis Player ESPY Award",
-      "year": "2010"
-    },
-    {
-      "name": "Laureus World Sports Award for Sportswoman of the Year",
       "year": "2010"
     },
     {
@@ -90,12 +154,24 @@
       "year": "2013"
     },
     {
+      "name": "Best Female Tennis Player ESPY Award",
+      "year": "2015"
+    },
+    {
+      "name": "Best Female Athlete ESPY Award",
+      "year": "2003"
+    },
+    {
       "name": "Best Female Athlete ESPY Award",
       "year": "2013"
     },
     {
-      "name": "Best Female Tennis Player ESPY Award",
-      "year": "2015"
+      "name": "NAACP Image Award – President's Award",
+      "year": "2003"
+    },
+    {
+      "name": "Laureus World Sports Award for Comeback of the Year",
+      "year": "2007"
     },
     {
       "name": "Michigan Women's Hall of Fame",
@@ -191,9 +267,7 @@
   ],
   "review": {
     "status": "draft",
-    "flags": [
-      "no_club_stats"
-    ],
+    "flags": [],
     "evidence": [
       {
         "type": "fact",
@@ -248,5 +322,31 @@
         "quote": "At the 2017 Australian Open, she won her 23rd major singles title, surpassing Steffi Graf's Open Era record."
       }
     ]
-  }
+  },
+  "career_stats": [
+    {
+      "scope": "Singles",
+      "stats": {
+        "australian_open_titles": "7",
+        "french_open_titles": "3",
+        "wimbledon_titles": "7",
+        "us_open_titles": "6",
+        "singles_titles": "73",
+        "win_loss": "858-156",
+        "best_ranking": "1"
+      },
+      "source_url": "https://en.wikipedia.org/wiki/Serena_Williams",
+      "revid": 1392375219,
+      "as_of": "2026-12-19"
+    },
+    {
+      "scope": "Ranking",
+      "stats": {
+        "current_ranking": "1221"
+      },
+      "as_of": "2026-08-31",
+      "source_url": "https://en.wikipedia.org/wiki/Serena_Williams",
+      "revid": 1392375219
+    }
+  ]
 }

@@ -1,8 +1,8 @@
 {
   "id": "Q9488",
-  "name": "Q9488",
   "sport": "cricket",
   "reviewed": false,
+  "name": "Sachin Tendulkar",
   "description": "Indian cricket player (born 1973)",
   "birth_date": "1973-04-24",
   "birth_place": "Mumbai",
@@ -68,6 +68,15 @@
       "kind": "club",
       "start": "1992",
       "end": "1992",
+      "loan": false,
+      "stats": {}
+    },
+    {
+      "team_id": "Q85758270",
+      "team_name": "East Bengal Club",
+      "kind": "club",
+      "start": "1994",
+      "end": "1994",
       "loan": false,
       "stats": {}
     },
@@ -181,7 +190,10 @@
   "review": {
     "status": "draft",
     "flags": [
-      "no_club_stats"
+      "positions: top-order batter in the infobox, batter on Wikidata",
+      "teams: East Bengal Club 1994–1994 is only in the infobox",
+      "teams: Cricket Club of India 1988–1988 is only on Wikidata",
+      "teams: Marylebone Cricket Club 1989–2014 is only on Wikidata"
     ],
     "evidence": [
       {
@@ -237,5 +249,37 @@
         "quote": "upon receiving the Bharat Ratna in February 2014 at age 40, he also became the youngest recipient of India's highest civilian award."
       }
     ]
-  }
+  },
+  "career_stats": [
+    {
+      "scope": "Test",
+      "stats": {
+        "matches": "200",
+        "runs": "15921",
+        "hundreds": "51",
+        "batting_average": "53.78",
+        "wickets": "46",
+        "bowling_average": "54.17",
+        "five_wicket_hauls": "0"
+      },
+      "source_url": "https://en.wikipedia.org/wiki/Sachin_Tendulkar",
+      "revid": 1392387699,
+      "as_of": "2026-12-19"
+    },
+    {
+      "scope": "ODI",
+      "stats": {
+        "matches": "463",
+        "runs": "18426",
+        "hundreds": "49",
+        "batting_average": "44.83",
+        "wickets": "154",
+        "bowling_average": "44.48",
+        "five_wicket_hauls": "2"
+      },
+      "source_url": "https://en.wikipedia.org/wiki/Sachin_Tendulkar",
+      "revid": 1392387699,
+      "as_of": "2026-12-19"
+    }
+  ]
 }

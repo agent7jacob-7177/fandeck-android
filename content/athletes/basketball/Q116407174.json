@@ -1,8 +1,8 @@
 {
   "id": "Q116407174",
-  "name": "Stephon Castle",
   "sport": "basketball",
   "reviewed": false,
+  "name": "Stephon Castle",
   "description": "American basketball player (born 2004)",
   "birth_date": "2004-11-01",
   "birth_place": "Covington",
@@ -33,9 +33,46 @@
       "end": "2024",
       "loan": false,
       "stats": {}
+    },
+    {
+      "team_id": "Q159729",
+      "team_name": "San Antonio Spurs",
+      "kind": "club",
+      "start": "2024",
+      "loan": false,
+      "stats": {}
     }
   ],
-  "awards": [],
+  "awards": [
+    {
+      "name": "NBA Rookie of the Year",
+      "year": "2025"
+    },
+    {
+      "name": "NBA All-Rookie First Team",
+      "year": "2025"
+    },
+    {
+      "name": "NBA Rising Stars Challenge Champion",
+      "year": "2026"
+    },
+    {
+      "name": "NCAA champion",
+      "year": "2024"
+    },
+    {
+      "name": "Big East Freshman of the Year",
+      "year": "2024"
+    },
+    {
+      "name": "Big East All-Freshman team",
+      "year": "2024"
+    },
+    {
+      "name": "McDonald's All-American",
+      "year": "2023"
+    }
+  ],
   "facts": [
     {
       "text": "Stephon Castle was born on November 1, 2004.",
@@ -73,7 +110,8 @@
   "review": {
     "status": "draft",
     "flags": [
-      "no_club_stats",
+      "teams: San Antonio Spurs 2024–present is only in the infobox",
+      "teams: UConn Huskies men's basketball 2023–2024 is only on Wikidata",
       "fewer_than_3_facts"
     ],
     "evidence": [
@@ -134,5 +172,20 @@
         "rejected": true
       }
     ]
-  }
+  },
+  "career_stats": [
+    {
+      "scope": "NBA",
+      "stats": {
+        "games": "149",
+        "rebounds_per_game": "4.4",
+        "assists_per_game": "5.6",
+        "points_per_game": "15.6"
+      },
+      "as_of": "2026",
+      "through": "2025–26",
+      "source_url": "https://en.wikipedia.org/wiki/Stephon_Castle",
+      "revid": 1386328921
+    }
+  ]
 }

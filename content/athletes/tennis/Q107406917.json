@@ -1,13 +1,13 @@
 {
   "id": "Q107406917",
-  "name": "Arthur Fery",
   "sport": "tennis",
   "reviewed": false,
+  "name": "Arthur Fery",
   "description": "British tennis player (born 2002)",
   "birth_date": "2002-07-12",
   "birth_place": "Sèvres",
   "countries": [
-    "United Kingdom"
+    "Great Britain"
   ],
   "positions": [],
   "intro": {
@@ -22,15 +22,7 @@
     "licence": "CC BY-SA 2.0",
     "licence_url": "https://creativecommons.org/licenses/by-sa/2.0"
   },
-  "teams": [
-    {
-      "team_id": "Q107881483",
-      "team_name": "Stanford Cardinal men's tennis",
-      "kind": "club",
-      "loan": false,
-      "stats": {}
-    }
-  ],
+  "teams": [],
   "awards": [],
   "facts": [
     {
@@ -82,7 +74,7 @@
   "review": {
     "status": "draft",
     "flags": [
-      "no_club_stats"
+      "countries: Great Britain in the infobox, United Kingdom on Wikidata"
     ],
     "evidence": [
       {
@@ -133,5 +125,31 @@
         "rejected": true
       }
     ]
-  }
+  },
+  "career_stats": [
+    {
+      "scope": "Singles",
+      "stats": {
+        "australian_open_titles": "0",
+        "french_open_titles": "0",
+        "wimbledon_titles": "0",
+        "us_open_titles": "0",
+        "singles_titles": "0",
+        "win_loss": "20-16",
+        "best_ranking": "32"
+      },
+      "as_of": "2026-11-29",
+      "source_url": "https://en.wikipedia.org/wiki/Arthur_Fery",
+      "revid": 1391650744
+    },
+    {
+      "scope": "Ranking",
+      "stats": {
+        "current_ranking": "34"
+      },
+      "as_of": "2026-11-30",
+      "source_url": "https://en.wikipedia.org/wiki/Arthur_Fery",
+      "revid": 1391650744
+    }
+  ]
 }

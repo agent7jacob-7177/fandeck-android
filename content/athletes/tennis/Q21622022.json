@@ -1,8 +1,8 @@
 {
   "id": "Q21622022",
-  "name": "Daniil Medvedev",
   "sport": "tennis",
   "reviewed": false,
+  "name": "Daniil Medvedev",
   "description": "Russian tennis player",
   "birth_date": "1996-02-11",
   "birth_place": "Moscow",
@@ -24,7 +24,12 @@
     "licence_url": "https://creativecommons.org/licenses/by-sa/4.0"
   },
   "teams": [],
-  "awards": [],
+  "awards": [
+    {
+      "name": "US Open champion",
+      "year": "2021"
+    }
+  ],
   "facts": [
     {
       "text": "Daniil Medvedev was born on 11 February 1996.",
@@ -56,7 +61,6 @@
   "review": {
     "status": "draft",
     "flags": [
-      "no_teams",
       "fewer_than_3_facts"
     ],
     "evidence": [
@@ -118,5 +122,31 @@
         "rejected": true
       }
     ]
-  }
+  },
+  "career_stats": [
+    {
+      "scope": "Singles",
+      "stats": {
+        "australian_open_titles": "0",
+        "french_open_titles": "0",
+        "wimbledon_titles": "0",
+        "us_open_titles": "1",
+        "singles_titles": "25",
+        "win_loss": "474-202",
+        "best_ranking": "1"
+      },
+      "as_of": "2026-12-14",
+      "source_url": "https://en.wikipedia.org/wiki/Daniil_Medvedev",
+      "revid": 1391463036
+    },
+    {
+      "scope": "Ranking",
+      "stats": {
+        "current_ranking": "5"
+      },
+      "as_of": "2026-10-19",
+      "source_url": "https://en.wikipedia.org/wiki/Daniil_Medvedev",
+      "revid": 1391463036
+    }
+  ]
 }

@@ -11,8 +11,8 @@
     "United States"
   ],
   "positions": [
-    "outfielder",
-    "right fielder"
+    "right fielder",
+    "outfielder"
   ],
   "height_cm": 183,
   "intro": {
@@ -28,19 +28,10 @@
   },
   "teams": [
     {
-      "team_id": "Q127777377",
-      "team_name": "Milwaukee Braves",
-      "kind": "club",
-      "start": "1954",
-      "end": "1965",
-      "loan": false,
-      "stats": {}
-    },
-    {
       "team_id": "Q461595",
       "team_name": "Atlanta Braves",
       "kind": "club",
-      "start": "1966",
+      "start": "1954",
       "end": "1974",
       "loan": false,
       "stats": {}
@@ -57,15 +48,156 @@
   ],
   "awards": [
     {
+      "name": "MLB All-Star",
+      "year": "1955"
+    },
+    {
+      "name": "MLB All-Star",
+      "year": "1956"
+    },
+    {
+      "name": "MLB All-Star",
+      "year": "1957"
+    },
+    {
+      "name": "MLB All-Star",
+      "year": "1958"
+    },
+    {
+      "name": "MLB All-Star",
+      "year": "1959"
+    },
+    {
+      "name": "MLB All-Star",
+      "year": "1960"
+    },
+    {
+      "name": "MLB All-Star",
+      "year": "1961"
+    },
+    {
+      "name": "MLB All-Star",
+      "year": "1962"
+    },
+    {
+      "name": "MLB All-Star",
+      "year": "1963"
+    },
+    {
+      "name": "MLB All-Star",
+      "year": "1964"
+    },
+    {
+      "name": "MLB All-Star",
+      "year": "1965"
+    },
+    {
+      "name": "MLB All-Star",
+      "year": "1966"
+    },
+    {
+      "name": "MLB All-Star",
+      "year": "1967"
+    },
+    {
+      "name": "MLB All-Star",
+      "year": "1968"
+    },
+    {
+      "name": "MLB All-Star",
+      "year": "1969"
+    },
+    {
+      "name": "MLB All-Star",
+      "year": "1970"
+    },
+    {
+      "name": "MLB All-Star",
+      "year": "1971"
+    },
+    {
+      "name": "MLB All-Star",
+      "year": "1972"
+    },
+    {
+      "name": "MLB All-Star",
+      "year": "1973"
+    },
+    {
+      "name": "MLB All-Star",
+      "year": "1974"
+    },
+    {
+      "name": "MLB All-Star",
+      "year": "1975"
+    },
+    {
+      "name": "World Series champion",
+      "year": "1957"
+    },
+    {
+      "name": "National League Most Valuable Player",
+      "year": "1957"
+    },
+    {
+      "name": "Gold Glove Award",
+      "year": "1958"
+    },
+    {
+      "name": "Gold Glove Award",
+      "year": "1959"
+    },
+    {
+      "name": "Gold Glove Award",
+      "year": "1960"
+    },
+    {
+      "name": "NL batting champion",
+      "year": "1956"
+    },
+    {
+      "name": "NL batting champion",
+      "year": "1959"
+    },
+    {
+      "name": "NL home run leader",
+      "year": "1957"
+    },
+    {
+      "name": "NL home run leader",
+      "year": "1963"
+    },
+    {
+      "name": "NL home run leader",
+      "year": "1966"
+    },
+    {
+      "name": "NL home run leader",
+      "year": "1967"
+    },
+    {
+      "name": "NL RBI leader",
+      "year": "1957"
+    },
+    {
+      "name": "NL RBI leader",
+      "year": "1960"
+    },
+    {
+      "name": "NL RBI leader",
+      "year": "1963"
+    },
+    {
+      "name": "NL RBI leader",
+      "year": "1966"
+    },
+    {
       "name": "Spingarn Medal",
       "year": "1975"
     },
     {
       "name": "Presidential Citizens Medal",
       "year": "2001-01-08"
-    },
-    {
-      "name": "Rawlings Gold Glove Award"
     },
     {
       "name": "Presidential Medal of Freedom",
@@ -76,10 +208,6 @@
     },
     {
       "name": "Horatio Alger Award"
-    },
-    {
-      "name": "Major League Baseball Most Valuable Player Award",
-      "year": "1957"
     },
     {
       "name": "honorary degree from Spelman College",
@@ -152,7 +280,11 @@
   "review": {
     "status": "draft",
     "flags": [
-      "no_club_stats"
+      "teams: Atlanta Braves is 1954–1974 in the infobox, 1966–1974 on Wikidata",
+      "teams: Milwaukee Braves 1954–1965 is only on Wikidata and left out",
+      "awards: Rawlings Gold Glove Award (1) is only on Wikidata and left out",
+      "awards: Major League Baseball Most Valuable Player Award (1) is only on Wikidata and left out",
+      "infobox: MLB All-Star: the infobox says 25×, but names 21 years"
     ],
     "evidence": [
       {
@@ -203,5 +335,19 @@
         "quote": "Aaron hit his 755th and final home run on July 20, 1976, at Milwaukee County Stadium"
       }
     ]
-  }
+  },
+  "career_stats": [
+    {
+      "scope": "MLB",
+      "stats": {
+        "batting_average": ".305",
+        "hits": "3771",
+        "home_runs": "755",
+        "rbi": "2297"
+      },
+      "source_url": "https://en.wikipedia.org/wiki/Hank_Aaron",
+      "revid": 1388303373,
+      "as_of": "2026-11-27"
+    }
+  ]
 }

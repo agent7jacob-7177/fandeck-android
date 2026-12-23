@@ -1,15 +1,17 @@
 {
   "id": "Q71741046",
-  "name": "Phoebe Litchfield",
   "sport": "cricket",
   "reviewed": false,
+  "name": "Phoebe Litchfield",
   "description": "Australian cricketer",
   "birth_date": "2003-04-18",
   "birth_place": "Orange",
   "countries": [
     "Australia"
   ],
-  "positions": [],
+  "positions": [
+    "batter"
+  ],
   "intro": {
     "text": "Phoebe Elizabeth Susan Litchfield is an Australian international cricketer who plays as a left-handed batter representing Australia in all three formats of the game. She plays for the New South Wales Breakers in the Women's National Cricket League (WNCL) and captains the Sydney Thunder in the Women's Big Bash League (WBBL). She also plays for the UP Warriorz (WPL) and Sunrisers Leeds (W100).",
     "source_url": "https://en.wikipedia.org/wiki/Phoebe_Litchfield",
@@ -22,7 +24,58 @@
     "licence": "CC BY-SA 4.0",
     "licence_url": "https://creativecommons.org/licenses/by-sa/4.0"
   },
-  "teams": [],
+  "teams": [
+    {
+      "team_id": "Q7011672",
+      "team_name": "New South Wales Breakers",
+      "kind": "club",
+      "start": "2019",
+      "loan": false,
+      "stats": {}
+    },
+    {
+      "team_id": "Q22080084",
+      "team_name": "Sydney Thunder",
+      "kind": "club",
+      "start": "2019",
+      "loan": false,
+      "stats": {}
+    },
+    {
+      "team_id": "Q4823736",
+      "team_name": "Australia women's cricket team",
+      "kind": "national",
+      "start": "2022",
+      "loan": false,
+      "stats": {}
+    },
+    {
+      "team_id": "Q74123829",
+      "team_name": "Sunrisers Leeds",
+      "kind": "club",
+      "start": "2023",
+      "loan": false,
+      "stats": {}
+    },
+    {
+      "team_id": "Q116811591",
+      "team_name": "Gujarat Giants",
+      "kind": "club",
+      "start": "2023",
+      "end": "2025",
+      "loan": false,
+      "stats": {}
+    },
+    {
+      "team_id": "Q116810878",
+      "team_name": "UP Warriorz",
+      "kind": "club",
+      "start": "2026",
+      "end": "2026",
+      "loan": false,
+      "stats": {}
+    }
+  ],
   "awards": [],
   "facts": [
     {
@@ -54,7 +107,12 @@
   "review": {
     "status": "draft",
     "flags": [
-      "no_teams"
+      "teams: New South Wales Breakers 2019–present is only in the infobox",
+      "teams: Sydney Thunder 2019–present is only in the infobox",
+      "teams: Sunrisers Leeds 2023–present is only in the infobox",
+      "teams: Gujarat Giants 2023–2025 is only in the infobox",
+      "teams: UP Warriorz 2026–2026 is only in the infobox",
+      "teams: Australia women's cricket team 2022–present is only in the infobox"
     ],
     "evidence": [
       {
@@ -108,5 +166,43 @@
         "rejected": true
       }
     ]
-  }
+  },
+  "career_stats": [
+    {
+      "scope": "Test",
+      "stats": {
+        "matches": "5",
+        "runs": "156",
+        "hundreds": "0",
+        "batting_average": "22.28"
+      },
+      "source_url": "https://en.wikipedia.org/wiki/Phoebe_Litchfield",
+      "revid": 1392843591,
+      "as_of": "2026-12-22"
+    },
+    {
+      "scope": "ODI",
+      "stats": {
+        "matches": "47",
+        "runs": "2007",
+        "hundreds": "4",
+        "batting_average": "48.95"
+      },
+      "source_url": "https://en.wikipedia.org/wiki/Phoebe_Litchfield",
+      "revid": 1392843591,
+      "as_of": "2026-12-22"
+    },
+    {
+      "scope": "T20I",
+      "stats": {
+        "matches": "39",
+        "runs": "687",
+        "hundreds": "0",
+        "batting_average": "27.48"
+      },
+      "source_url": "https://en.wikipedia.org/wiki/Phoebe_Litchfield",
+      "revid": 1392843591,
+      "as_of": "2026-12-22"
+    }
+  ]
 }

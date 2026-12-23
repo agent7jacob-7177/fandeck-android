@@ -1,15 +1,17 @@
 {
   "id": "Q21621458",
-  "name": "Hayley Matthews",
   "sport": "cricket",
   "reviewed": false,
+  "name": "Hayley Matthews",
   "description": "cricketer",
   "birth_date": "1998-03-19",
   "birth_place": "Barbados",
   "countries": [
-    "Barbados"
+    "West Indies"
   ],
-  "positions": [],
+  "positions": [
+    "all-rounder"
+  ],
   "intro": {
     "text": "Hayley Kristen Matthews is a Barbadian sportswoman. She plays international cricket for the West Indies as an all-rounder, batting right-handed and bowling right-arm off break. She plays domestic cricket for Barbados, Barbados Royals, Melbourne Renegades, and Mumbai Indians, and has previously played for Tasmania, Lancashire Thunder, Southern Vipers, Loughborough Lightning, Velocity and Hobart Hurricanes. She has also represented Barbados in the javelin throw at several international track and field competitions. In June 2022, Matthews was named as the captain of the West Indies women's cricket team, taking over from Stafanie Taylor.",
     "source_url": "https://en.wikipedia.org/wiki/Hayley_Matthews",
@@ -24,9 +26,123 @@
   },
   "teams": [
     {
-      "team_id": "Q912881",
-      "team_name": "West Indies cricket team",
+      "team_id": "Q106797855",
+      "team_name": "Barbados women's national cricket team",
       "kind": "club",
+      "start": "2010",
+      "loan": false,
+      "stats": {}
+    },
+    {
+      "team_id": "Q7985551",
+      "team_name": "West Indies women's cricket team",
+      "kind": "national",
+      "start": "2014",
+      "loan": false,
+      "stats": {}
+    },
+    {
+      "team_id": "Q7687477",
+      "team_name": "Tasmanian Tigers",
+      "kind": "club",
+      "start": "2015",
+      "end": "2016",
+      "loan": false,
+      "stats": {}
+    },
+    {
+      "team_id": "Q22079921",
+      "team_name": "Hobart Hurricanes",
+      "kind": "club",
+      "start": "2015",
+      "end": "2021",
+      "loan": false,
+      "stats": {}
+    },
+    {
+      "team_id": "Q24039376",
+      "team_name": "Lancashire Thunder",
+      "kind": "club",
+      "start": "2016",
+      "end": "2016",
+      "loan": false,
+      "stats": {}
+    },
+    {
+      "team_id": "Q24083541",
+      "team_name": "Southern Vipers",
+      "kind": "club",
+      "start": "2017",
+      "end": "2017",
+      "loan": false,
+      "stats": {}
+    },
+    {
+      "team_id": "Q104839484",
+      "team_name": "IPL Velocity",
+      "kind": "club",
+      "start": "2019",
+      "end": "2019",
+      "loan": false,
+      "stats": {}
+    },
+    {
+      "team_id": "Q24185265",
+      "team_name": "Loughborough Lightning",
+      "kind": "club",
+      "start": "2019",
+      "end": "2019",
+      "loan": false,
+      "stats": {}
+    },
+    {
+      "team_id": "Q74123712",
+      "team_name": "Welsh Fire",
+      "kind": "club",
+      "start": "2021",
+      "loan": false,
+      "stats": {}
+    },
+    {
+      "team_id": "Q106797855",
+      "team_name": "Barbados women's cricket team",
+      "kind": "national",
+      "start": "2022",
+      "end": "2022",
+      "loan": false,
+      "stats": {}
+    },
+    {
+      "team_id": "Q104839483",
+      "team_name": "IPL Trailblazers",
+      "kind": "club",
+      "start": "2022",
+      "end": "2022",
+      "loan": false,
+      "stats": {}
+    },
+    {
+      "team_id": "Q112860848",
+      "team_name": "Barbados Royals",
+      "kind": "club",
+      "start": "2022",
+      "loan": false,
+      "stats": {}
+    },
+    {
+      "team_id": "Q22079974",
+      "team_name": "Melbourne Renegades",
+      "kind": "club",
+      "start": "2022",
+      "end": "2023",
+      "loan": false,
+      "stats": {}
+    },
+    {
+      "team_id": "Q116811586",
+      "team_name": "Mumbai Indians",
+      "kind": "club",
+      "start": "2023",
       "loan": false,
       "stats": {}
     }
@@ -85,7 +201,22 @@
   "review": {
     "status": "draft",
     "flags": [
-      "no_club_stats"
+      "teams: Barbados women's national cricket team 2010–present is only in the infobox",
+      "teams: Barbados women's cricket team 2022–2022 is only in the infobox",
+      "teams: Tasmanian Tigers 2015–2016 is only in the infobox",
+      "teams: Hobart Hurricanes 2015–2021 is only in the infobox",
+      "teams: Lancashire Thunder 2016–2016 is only in the infobox",
+      "teams: Southern Vipers 2017–2017 is only in the infobox",
+      "teams: IPL Velocity 2019–2019 is only in the infobox",
+      "teams: Loughborough Lightning 2019–2019 is only in the infobox",
+      "teams: Welsh Fire 2021–present is only in the infobox",
+      "teams: IPL Trailblazers 2022–2022 is only in the infobox",
+      "teams: Barbados Royals 2022–present is only in the infobox",
+      "teams: Melbourne Renegades 2022–2023 is only in the infobox",
+      "teams: Mumbai Indians 2023–present is only in the infobox",
+      "teams: West Indies women's cricket team 2014–present is only in the infobox",
+      "teams: West Indies cricket team ?–? is only on Wikidata and left out",
+      "countries: West Indies in the infobox, Barbados on Wikidata"
     ],
     "evidence": [
       {
@@ -136,5 +267,37 @@
         "rejected": true
       }
     ]
-  }
+  },
+  "career_stats": [
+    {
+      "scope": "ODI",
+      "stats": {
+        "matches": "111",
+        "runs": "3892",
+        "hundreds": "14",
+        "batting_average": "38.15",
+        "wickets": "142",
+        "bowling_average": "24.07",
+        "five_wicket_hauls": "0"
+      },
+      "as_of": "2026-10-01",
+      "source_url": "https://en.wikipedia.org/wiki/Hayley_Matthews",
+      "revid": 1392823239
+    },
+    {
+      "scope": "T20I",
+      "stats": {
+        "matches": "127",
+        "runs": "3382",
+        "hundreds": "3",
+        "batting_average": "29.15",
+        "wickets": "130",
+        "bowling_average": "18.97",
+        "five_wicket_hauls": "0"
+      },
+      "as_of": "2026-10-01",
+      "source_url": "https://en.wikipedia.org/wiki/Hayley_Matthews",
+      "revid": 1392823239
+    }
+  ]
 }

@@ -27,14 +27,32 @@
   },
   "teams": [
     {
-      "team_id": "Q7101185",
-      "team_name": "Oregon Ducks football",
+      "team_id": "Q272220",
+      "team_name": "Los Angeles Chargers",
       "kind": "club",
+      "start": "2020",
       "loan": false,
       "stats": {}
     }
   ],
-  "awards": [],
+  "awards": [
+    {
+      "name": "NFL Offensive Rookie of the Year",
+      "year": "2020"
+    },
+    {
+      "name": "Pro Bowl",
+      "year": "2021"
+    },
+    {
+      "name": "Pro Bowl",
+      "year": "2025"
+    },
+    {
+      "name": "William V. Campbell Trophy",
+      "year": "2019"
+    }
+  ],
   "facts": [
     {
       "text": "Herbert won the 2019 Pac-12 Championship while playing college football for the Oregon Ducks.",
@@ -83,7 +101,8 @@
   "review": {
     "status": "draft",
     "flags": [
-      "no_club_stats",
+      "teams: Los Angeles Chargers 2020–present is only in the infobox",
+      "teams: Oregon Ducks football ?–? is only on Wikidata and left out",
       "fewer_than_3_facts"
     ],
     "evidence": [
@@ -136,5 +155,22 @@
         "rejected": true
       }
     ]
-  }
+  },
+  "career_stats": [
+    {
+      "scope": "NFL",
+      "stats": {
+        "passing_touchdowns": "176",
+        "passing_interceptions": "72",
+        "passing_yards": "27423",
+        "passer_rating": "94.7",
+        "rushing_yards": "2067",
+        "rushing_touchdowns": "18"
+      },
+      "as_of": "2026",
+      "through": "2026 week 15",
+      "source_url": "https://en.wikipedia.org/wiki/Justin_Herbert",
+      "revid": 1392333501
+    }
+  ]
 }

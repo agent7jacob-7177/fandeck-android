@@ -1,19 +1,28 @@
 {
   "id": "Q19895060",
-  "name": "Hardik Pandya",
   "sport": "cricket",
   "reviewed": false,
+  "name": "Hardik Pandya",
   "description": "Indian cricketer",
   "birth_date": "1993-10-11",
-  "birth_place": "Surat",
+  "birth_place": "Choryasi",
   "countries": [
     "India"
   ],
-  "positions": [],
+  "positions": [
+    "all-rounder"
+  ],
   "intro": {
     "text": "Hardik Himanshu Pandya is an Indian international cricketer who plays for the Indian cricket team. He is an all-rounder who is a right-handed middle-order batsman and right arm fast-medium bowler. He is considered one of the best all-rounders in the world in white-ball cricket. Pandya is the first fast-bowling all-rounder in T20Is to complete 1,000 runs and 100 wickets. He plays for Punjab Kings in the Indian Premier League and occasionally plays for Baroda in domestic cricket. He has captained the Indian team in white-ball cricket and was the vice-captain of the team that won the 2024 T20 World Cup.",
     "source_url": "https://en.wikipedia.org/wiki/Hardik_Pandya",
     "licence": "CC BY-SA 4.0"
+  },
+  "photo": {
+    "url": "https://upload.wikimedia.org/wikipedia/commons/5/5b/Hardik_Pandya_2020.jpg",
+    "page_url": "https://commons.wikimedia.org/wiki/File:Hardik_Pandya_2020.jpg",
+    "credit": "Bollywood Hungama",
+    "licence": "CC BY 3.0",
+    "licence_url": "https://creativecommons.org/licenses/by/3.0"
   },
   "teams": [
     {
@@ -22,6 +31,14 @@
       "kind": "club",
       "start": "2000",
       "end": "2016",
+      "loan": false,
+      "stats": {}
+    },
+    {
+      "team_id": "Q1381954",
+      "team_name": "Baroda cricket team",
+      "kind": "club",
+      "start": "2012",
       "loan": false,
       "stats": {}
     },
@@ -38,8 +55,7 @@
       "team_id": "Q1143793",
       "team_name": "India national cricket team",
       "kind": "national",
-      "start": "2017",
-      "end": "2018",
+      "start": "2016",
       "loan": false,
       "stats": {}
     },
@@ -48,13 +64,16 @@
       "team_name": "Gujarat Titans",
       "kind": "club",
       "start": "2022",
+      "end": "2023",
       "loan": false,
       "stats": {}
     },
     {
-      "team_id": "Q1381954",
-      "team_name": "Baroda cricket team",
+      "team_id": "Q1195237",
+      "team_name": "Mumbai Indians",
       "kind": "club",
+      "start": "2024",
+      "end": "2026",
       "loan": false,
       "stats": {}
     }
@@ -102,13 +121,19 @@
   },
   "sources": [
     "https://www.wikidata.org/wiki/Q19895060",
-    "https://en.wikipedia.org/wiki/Hardik_Pandya"
+    "https://en.wikipedia.org/wiki/Hardik_Pandya",
+    "https://commons.wikimedia.org/wiki/File:Hardik_Pandya_2020.jpg"
   ],
   "review": {
     "status": "draft",
     "flags": [
-      "no_photo",
-      "no_club_stats"
+      "teams: Baroda cricket team is 2012–present in the infobox, ?–? on Wikidata",
+      "teams: Mumbai Indians has 2 spell(s) in the infobox (2015–2021, 2024–2026) and 1 on Wikidata (2015–2021)",
+      "teams: Gujarat Titans is 2022–2023 in the infobox, 2022–present on Wikidata",
+      "teams: Punjab Kings 2027–2027 is only in the infobox",
+      "teams: India cricket team is 2016–present in the infobox, 2017–2018 on Wikidata",
+      "teams: India A cricket team 2000–2016 is only on Wikidata",
+      "birth_place: Choryasi in the infobox, Surat on Wikidata"
     ],
     "evidence": [
       {
@@ -160,5 +185,52 @@
         "rejected": true
       }
     ]
-  }
+  },
+  "career_stats": [
+    {
+      "scope": "Test",
+      "stats": {
+        "matches": "11",
+        "runs": "532",
+        "hundreds": "1",
+        "batting_average": "31.29",
+        "wickets": "17",
+        "bowling_average": "31.05",
+        "five_wicket_hauls": "1"
+      },
+      "as_of": "2026-01-24",
+      "source_url": "https://en.wikipedia.org/wiki/Hardik_Pandya",
+      "revid": 1391647559
+    },
+    {
+      "scope": "ODI",
+      "stats": {
+        "matches": "94",
+        "runs": "1904",
+        "hundreds": "0",
+        "batting_average": "32.82",
+        "wickets": "91",
+        "bowling_average": "35.50",
+        "five_wicket_hauls": "0"
+      },
+      "as_of": "2026-01-24",
+      "source_url": "https://en.wikipedia.org/wiki/Hardik_Pandya",
+      "revid": 1391647559
+    },
+    {
+      "scope": "T20I",
+      "stats": {
+        "matches": "131",
+        "runs": "2128",
+        "hundreds": "0",
+        "batting_average": "29.15",
+        "wickets": "107",
+        "bowling_average": "26.7",
+        "five_wicket_hauls": "0"
+      },
+      "as_of": "2026-01-24",
+      "source_url": "https://en.wikipedia.org/wiki/Hardik_Pandya",
+      "revid": 1391647559
+    }
+  ]
 }

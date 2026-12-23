@@ -1,8 +1,8 @@
 {
   "id": "Q24456716",
-  "name": "Amanda Anisimova",
   "sport": "tennis",
   "reviewed": false,
+  "name": "Amanda Anisimova",
   "description": "American tennis player",
   "birth_date": "2001-08-31",
   "birth_place": "Freehold Township",
@@ -57,7 +57,6 @@
   "review": {
     "status": "draft",
     "flags": [
-      "no_teams",
       "fewer_than_3_facts"
     ],
     "evidence": [
@@ -119,5 +118,31 @@
         "quote": "On January 5, 2026, Anisimova reached a new career-high of world No. 3 in the WTA rankings."
       }
     ]
-  }
+  },
+  "career_stats": [
+    {
+      "scope": "Singles",
+      "stats": {
+        "australian_open_titles": "0",
+        "french_open_titles": "0",
+        "wimbledon_titles": "0",
+        "us_open_titles": "0",
+        "singles_titles": "4",
+        "win_loss": "230-128",
+        "best_ranking": "3"
+      },
+      "as_of": "2026-10-19",
+      "source_url": "https://en.wikipedia.org/wiki/Amanda_Anisimova",
+      "revid": 1391145950
+    },
+    {
+      "scope": "Ranking",
+      "stats": {
+        "current_ranking": "18"
+      },
+      "as_of": "2026-10-19",
+      "source_url": "https://en.wikipedia.org/wiki/Amanda_Anisimova",
+      "revid": 1391145950
+    }
+  ]
 }

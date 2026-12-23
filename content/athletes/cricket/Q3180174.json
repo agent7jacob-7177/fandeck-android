@@ -1,15 +1,17 @@
 {
   "id": "Q3180174",
-  "name": "Joe Root",
   "sport": "cricket",
   "reviewed": false,
+  "name": "Joe Root",
   "description": "England cricketer",
   "birth_date": "1990-12-30",
-  "birth_place": "Dore",
+  "birth_place": "Sheffield",
   "countries": [
-    "United Kingdom"
+    "England"
   ],
-  "positions": [],
+  "positions": [
+    "top-order batter"
+  ],
   "intro": {
     "text": "Joseph Edward Root is an English international cricketer who plays for England in Tests and ODIs. He is the current captain of the Test team, reappointed in 2026 having previously held the role from 2017 to 2022. He plays for Yorkshire in English domestic cricket. Root is currently the leading run-scorer among active batsmen, the second highest run-scorer of all time in Test cricket and the highest run scorer for England. Root is widely regarded as one of the greatest cricketers of his era and among the finest England has produced. He was part of the England team that won the 2019 Cricket World Cup, where he top scored for England. As of June 2026, he has topped the ICC rankings for Test batsmen on eleven occasions.",
     "source_url": "https://en.wikipedia.org/wiki/Joe_Root",
@@ -34,9 +36,8 @@
     {
       "team_id": "Q1321565",
       "team_name": "England cricket team",
-      "kind": "club",
+      "kind": "national",
       "start": "2012",
-      "end": "2018",
       "loan": false,
       "stats": {}
     },
@@ -45,6 +46,52 @@
       "team_name": "Sydney Thunder",
       "kind": "club",
       "start": "2018",
+      "end": "2019",
+      "loan": false,
+      "stats": {}
+    },
+    {
+      "team_id": "Q85810647",
+      "team_name": "Trent Rockets",
+      "kind": "club",
+      "start": "2021",
+      "end": "2025",
+      "loan": false,
+      "stats": {}
+    },
+    {
+      "team_id": "Q122697326",
+      "team_name": "Dubai Capitals",
+      "kind": "club",
+      "start": "2023",
+      "end": "2023",
+      "loan": false,
+      "stats": {}
+    },
+    {
+      "team_id": "Q1209990",
+      "team_name": "Rajasthan Royals",
+      "kind": "club",
+      "start": "2023",
+      "end": "2023",
+      "loan": false,
+      "stats": {}
+    },
+    {
+      "team_id": "Q115516405",
+      "team_name": "Paarl Royals",
+      "kind": "club",
+      "start": "2024",
+      "end": "2025",
+      "loan": false,
+      "stats": {}
+    },
+    {
+      "team_id": "Q74123712",
+      "team_name": "Welsh Fire",
+      "kind": "club",
+      "start": "2026",
+      "end": "2026",
       "loan": false,
       "stats": {}
     }
@@ -120,7 +167,15 @@
   "review": {
     "status": "draft",
     "flags": [
-      "no_club_stats"
+      "teams: Sydney Thunder is 2018–2019 in the infobox, 2018–present on Wikidata",
+      "teams: Trent Rockets 2021–2025 is only in the infobox",
+      "teams: Dubai Capitals 2023–2023 is only in the infobox",
+      "teams: Rajasthan Royals 2023–2023 is only in the infobox",
+      "teams: Paarl Royals 2024–2025 is only in the infobox",
+      "teams: Welsh Fire 2026–2026 is only in the infobox",
+      "teams: England cricket team is 2012–present in the infobox, 2012–2018 on Wikidata",
+      "countries: England in the infobox, United Kingdom on Wikidata",
+      "birth_place: Sheffield in the infobox, Dore on Wikidata"
     ],
     "evidence": [
       {
@@ -175,5 +230,37 @@
         "quote": "He captained England's Test team between February 2017 and April 2022"
       }
     ]
-  }
+  },
+  "career_stats": [
+    {
+      "scope": "Test",
+      "stats": {
+        "matches": "170",
+        "runs": "14445",
+        "hundreds": "42",
+        "batting_average": "50.86",
+        "wickets": "74",
+        "bowling_average": "48.33",
+        "five_wicket_hauls": "1"
+      },
+      "source_url": "https://en.wikipedia.org/wiki/Joe_Root",
+      "revid": 1392691334,
+      "as_of": "2026-12-21"
+    },
+    {
+      "scope": "ODI",
+      "stats": {
+        "matches": "202",
+        "runs": "8101",
+        "hundreds": "20",
+        "batting_average": "50.00",
+        "wickets": "32",
+        "bowling_average": "57.21",
+        "five_wicket_hauls": "0"
+      },
+      "source_url": "https://en.wikipedia.org/wiki/Joe_Root",
+      "revid": 1392691334,
+      "as_of": "2026-12-21"
+    }
+  ]
 }

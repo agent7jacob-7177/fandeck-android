@@ -5,7 +5,7 @@
   "name": "CeeDee Lamb",
   "description": "American football player (born 1999)",
   "birth_date": "1999-04-08",
-  "birth_place": "Richmond",
+  "birth_place": "Opelousas",
   "countries": [
     "United States"
   ],
@@ -27,14 +27,64 @@
   },
   "teams": [
     {
-      "team_id": "Q10608114",
-      "team_name": "Oklahoma Sooners football",
+      "team_id": "Q204862",
+      "team_name": "Dallas Cowboys",
       "kind": "club",
+      "start": "2020",
       "loan": false,
       "stats": {}
     }
   ],
-  "awards": [],
+  "awards": [
+    {
+      "name": "First-team All-Pro",
+      "year": "2023"
+    },
+    {
+      "name": "Second-team All-Pro",
+      "year": "2022"
+    },
+    {
+      "name": "Second-team All-Pro",
+      "year": "2024"
+    },
+    {
+      "name": "Pro Bowl",
+      "year": "2021"
+    },
+    {
+      "name": "Pro Bowl",
+      "year": "2022"
+    },
+    {
+      "name": "Pro Bowl",
+      "year": "2023"
+    },
+    {
+      "name": "Pro Bowl",
+      "year": "2024"
+    },
+    {
+      "name": "Pro Bowl",
+      "year": "2025"
+    },
+    {
+      "name": "NFL receptions leader",
+      "year": "2023"
+    },
+    {
+      "name": "Consensus All-American",
+      "year": "2019"
+    },
+    {
+      "name": "First-team All-Big 12",
+      "year": "2019"
+    },
+    {
+      "name": "Second-team All-Big 12",
+      "year": "2018"
+    }
+  ],
   "facts": [
     {
       "text": "CeeDee Lamb was born on April 8, 1999.",
@@ -65,7 +115,9 @@
   "review": {
     "status": "draft",
     "flags": [
-      "no_club_stats"
+      "teams: Dallas Cowboys 2020–present is only in the infobox",
+      "teams: Oklahoma Sooners football ?–? is only on Wikidata and left out",
+      "birth_place: Opelousas in the infobox, Richmond on Wikidata"
     ],
     "evidence": [
       {
@@ -125,5 +177,19 @@
         "rejected": true
       }
     ]
-  }
+  },
+  "career_stats": [
+    {
+      "scope": "NFL",
+      "stats": {
+        "receptions": "671",
+        "receiving_yards": "8757",
+        "receiving_touchdowns": "51"
+      },
+      "as_of": "2026",
+      "through": "2026 week 13",
+      "source_url": "https://en.wikipedia.org/wiki/CeeDee_Lamb",
+      "revid": 1391844931
+    }
+  ]
 }

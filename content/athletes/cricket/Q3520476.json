@@ -1,8 +1,8 @@
 {
   "id": "Q3520476",
-  "name": "Mithali Raj",
   "sport": "cricket",
   "reviewed": false,
+  "name": "Mithali Raj",
   "description": "Indian women's cricketer",
   "birth_date": "1982-12-03",
   "birth_place": "Jodhpur",
@@ -26,19 +26,56 @@
   },
   "teams": [
     {
-      "team_id": "Q1143793",
-      "team_name": "India national cricket team",
-      "kind": "national",
-      "start": "2002",
-      "end": "2014",
+      "team_id": "Q28408425",
+      "team_name": "Andhra women's cricket team",
+      "kind": "club",
+      "start": "1996",
+      "end": "1999",
       "loan": false,
       "stats": {}
     },
     {
-      "team_id": "Q1705918",
-      "team_name": "Railways cricket team",
+      "team_id": "Q69906",
+      "team_name": "Air India",
       "kind": "club",
-      "start": "2006",
+      "start": "1999",
+      "end": "2000",
+      "loan": false,
+      "stats": {}
+    },
+    {
+      "team_id": "Q6019705",
+      "team_name": "India women's cricket team",
+      "kind": "national",
+      "start": "1999",
+      "end": "2022",
+      "loan": false,
+      "stats": {}
+    },
+    {
+      "team_id": "Q28419308",
+      "team_name": "Railways women's cricket team",
+      "kind": "club",
+      "start": "2000",
+      "end": "2022",
+      "loan": false,
+      "stats": {}
+    },
+    {
+      "team_id": "Q104839482",
+      "team_name": "IPL Supernovas",
+      "kind": "club",
+      "start": "2018",
+      "end": "2018",
+      "loan": false,
+      "stats": {}
+    },
+    {
+      "team_id": "Q104839484",
+      "team_name": "IPL Velocity",
+      "kind": "club",
+      "start": "2019",
+      "end": "2022",
       "loan": false,
       "stats": {}
     }
@@ -114,7 +151,15 @@
   "review": {
     "status": "draft",
     "flags": [
-      "no_club_stats"
+      "positions: top-order batter in the infobox, batter on Wikidata",
+      "teams: India national cricket team 2002–2014 on Wikidata left out, the infobox names another national side",
+      "teams: Andhra women's cricket team 1996–1999 is only in the infobox",
+      "teams: Air India 1999–2000 is only in the infobox",
+      "teams: Railways women's cricket team 2000–2022 is only in the infobox",
+      "teams: IPL Supernovas 2018–2018 is only in the infobox",
+      "teams: IPL Velocity 2019–2022 is only in the infobox",
+      "teams: India women's cricket team 1999–2022 is only in the infobox",
+      "teams: Railways cricket team 2006–present is only on Wikidata and left out"
     ],
     "evidence": [
       {
@@ -171,5 +216,48 @@
         "quote": "On 8 June 2022, Raj announced her retirement from all formats of international cricket."
       }
     ]
-  }
+  },
+  "career_stats": [
+    {
+      "scope": "Test",
+      "stats": {
+        "matches": "12",
+        "runs": "699",
+        "hundreds": "1",
+        "batting_average": "43.68",
+        "wickets": "0"
+      },
+      "source_url": "https://en.wikipedia.org/wiki/Mithali_Raj",
+      "revid": 1388960273,
+      "as_of": "2026-12-01"
+    },
+    {
+      "scope": "ODI",
+      "stats": {
+        "matches": "232",
+        "runs": "7805",
+        "hundreds": "7",
+        "batting_average": "50.68",
+        "wickets": "8",
+        "bowling_average": "11.37",
+        "five_wicket_hauls": "0"
+      },
+      "source_url": "https://en.wikipedia.org/wiki/Mithali_Raj",
+      "revid": 1388960273,
+      "as_of": "2026-12-01"
+    },
+    {
+      "scope": "T20I",
+      "stats": {
+        "matches": "89",
+        "runs": "2364",
+        "hundreds": "0",
+        "batting_average": "37.52",
+        "wickets": "0"
+      },
+      "source_url": "https://en.wikipedia.org/wiki/Mithali_Raj",
+      "revid": 1388960273,
+      "as_of": "2026-12-01"
+    }
+  ]
 }

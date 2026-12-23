@@ -29,28 +29,112 @@
       "team_id": "Q213417",
       "team_name": "New York Yankees",
       "kind": "club",
-      "loan": false,
-      "stats": {}
-    },
-    {
-      "team_id": "Q5149756",
-      "team_name": "Columbia Lions football",
-      "kind": "club",
-      "loan": false,
-      "stats": {}
-    },
-    {
-      "team_id": "Q16822709",
-      "team_name": "Columbia Lions baseball",
-      "kind": "club",
+      "start": "1923",
+      "end": "1939",
       "loan": false,
       "stats": {}
     }
   ],
   "awards": [
     {
-      "name": "Major League Baseball Most Valuable Player Award",
+      "name": "MLB All-Star",
+      "year": "1933"
+    },
+    {
+      "name": "MLB All-Star",
+      "year": "1934"
+    },
+    {
+      "name": "MLB All-Star",
       "year": "1935"
+    },
+    {
+      "name": "MLB All-Star",
+      "year": "1936"
+    },
+    {
+      "name": "MLB All-Star",
+      "year": "1937"
+    },
+    {
+      "name": "MLB All-Star",
+      "year": "1938"
+    },
+    {
+      "name": "MLB All-Star",
+      "year": "1939"
+    },
+    {
+      "name": "World Series champion",
+      "year": "1927"
+    },
+    {
+      "name": "World Series champion",
+      "year": "1928"
+    },
+    {
+      "name": "World Series champion",
+      "year": "1932"
+    },
+    {
+      "name": "World Series champion",
+      "year": "1936"
+    },
+    {
+      "name": "World Series champion",
+      "year": "1937"
+    },
+    {
+      "name": "World Series champion",
+      "year": "1938"
+    },
+    {
+      "name": "American League Most Valuable Player",
+      "year": "1927"
+    },
+    {
+      "name": "American League Most Valuable Player",
+      "year": "1936"
+    },
+    {
+      "name": "Triple Crown",
+      "year": "1934"
+    },
+    {
+      "name": "AL batting champion",
+      "year": "1934"
+    },
+    {
+      "name": "AL home run leader",
+      "year": "1931"
+    },
+    {
+      "name": "AL home run leader",
+      "year": "1934"
+    },
+    {
+      "name": "AL home run leader",
+      "year": "1936"
+    },
+    {
+      "name": "AL RBI leader",
+      "year": "1927"
+    },
+    {
+      "name": "AL RBI leader",
+      "year": "1928"
+    },
+    {
+      "name": "AL RBI leader",
+      "year": "1930"
+    },
+    {
+      "name": "AL RBI leader",
+      "year": "1931"
+    },
+    {
+      "name": "AL RBI leader",
+      "year": "1934"
     }
   ],
   "facts": [
@@ -103,7 +187,10 @@
   "review": {
     "status": "draft",
     "flags": [
-      "no_club_stats"
+      "teams: New York Yankees is 1923–1939 in the infobox, ?–? on Wikidata",
+      "teams: Columbia Lions football ?–? is only on Wikidata and left out",
+      "teams: Columbia Lions baseball ?–? is only on Wikidata and left out",
+      "awards: Major League Baseball Most Valuable Player Award (1) is only on Wikidata and left out"
     ],
     "evidence": [
       {
@@ -154,5 +241,19 @@
         "quote": "Gehrig never played again and retired in 1939 at age 36."
       }
     ]
-  }
+  },
+  "career_stats": [
+    {
+      "scope": "MLB",
+      "stats": {
+        "batting_average": ".340",
+        "hits": "2721",
+        "home_runs": "493",
+        "rbi": "1995"
+      },
+      "source_url": "https://en.wikipedia.org/wiki/Lou_Gehrig",
+      "revid": 1389255477,
+      "as_of": "2026-12-02"
+    }
+  ]
 }

@@ -1,15 +1,17 @@
 {
   "id": "Q982801",
-  "name": "Wasim Akram",
   "sport": "cricket",
   "reviewed": false,
+  "name": "Wasim Akram",
   "description": "Pakistani cricketer",
   "birth_date": "1966-06-03",
   "birth_place": "Lahore",
   "countries": [
     "Pakistan"
   ],
-  "positions": [],
+  "positions": [
+    "bowling all-rounder"
+  ],
   "intro": {
     "text": "Wasim Akram is a Pakistani cricket commentator, coach, and former cricketer and captain of the Pakistan national cricket team. Known as the \"Sultan of Swing\", Akram is regarded as one of the greatest bowlers of all time. In October 2013, Wasim Akram was the only Pakistani cricketer to be named in an all-time Test World XI to mark the 150th anniversary of Wisden Cricketers' Almanack. As captain, he led Pakistan to the finals of the 1999 Cricket World Cup, where they lost to Australia by 8 wickets. He was a part of the Pakistani squad which won the 1992 Cricket World Cup.",
     "source_url": "https://en.wikipedia.org/wiki/Wasim_Akram",
@@ -36,8 +38,8 @@
       "team_id": "Q182538",
       "team_name": "Pakistan national cricket team",
       "kind": "national",
-      "start": "1985",
-      "end": "2002",
+      "start": "1984",
+      "end": "2003",
       "loan": false,
       "stats": {}
     },
@@ -64,7 +66,7 @@
       "team_name": "Pakistan International Airlines cricket team",
       "kind": "club",
       "start": "1992",
-      "end": "2002",
+      "end": "2003",
       "loan": false,
       "stats": {}
     },
@@ -172,7 +174,8 @@
   "review": {
     "status": "draft",
     "flags": [
-      "no_club_stats"
+      "teams: Pakistan International Airlines cricket team is 1992–2003 in the infobox, 1992–2002 on Wikidata",
+      "teams: Pakistan cricket team is 1984–2003 in the infobox, 1985–2002 on Wikidata"
     ],
     "evidence": [
       {
@@ -226,5 +229,37 @@
         "quote": "On 30 September 2009, Akram was one of five new members inducted into the ICC Cricket Hall of Fame."
       }
     ]
-  }
+  },
+  "career_stats": [
+    {
+      "scope": "Test",
+      "stats": {
+        "matches": "104",
+        "runs": "2898",
+        "hundreds": "3",
+        "batting_average": "22.64",
+        "wickets": "414",
+        "bowling_average": "23.62",
+        "five_wicket_hauls": "25"
+      },
+      "source_url": "https://en.wikipedia.org/wiki/Wasim_Akram",
+      "revid": 1390318685,
+      "as_of": "2026-12-08"
+    },
+    {
+      "scope": "ODI",
+      "stats": {
+        "matches": "356",
+        "runs": "3717",
+        "hundreds": "0",
+        "batting_average": "16.52",
+        "wickets": "502",
+        "bowling_average": "23.52",
+        "five_wicket_hauls": "6"
+      },
+      "source_url": "https://en.wikipedia.org/wiki/Wasim_Akram",
+      "revid": 1390318685,
+      "as_of": "2026-12-08"
+    }
+  ]
 }

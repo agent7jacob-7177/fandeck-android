@@ -1,8 +1,8 @@
 {
   "id": "Q213854",
-  "name": "Virat Kohli",
   "sport": "cricket",
   "reviewed": false,
+  "name": "Virat Kohli",
   "description": "Indian cricket player",
   "birth_date": "1988-11-05",
   "birth_place": "Delhi",
@@ -17,6 +17,13 @@
     "text": "Virat Kohli is an Indian international cricketer and former all-format captain of the Indian national team. He is a right-handed batter and an occasional right-arm medium-pace bowler. Considered one of the greatest batters in cricket, he has been acclaimed for his batting skills and records. Kohli has the most centuries in ODIs and the second-most centuries in international cricket with 88 tons across all formats. He is also the leading run-scorer in the Indian Premier League.",
     "source_url": "https://en.wikipedia.org/wiki/Virat_Kohli",
     "licence": "CC BY-SA 4.0"
+  },
+  "photo": {
+    "url": "https://upload.wikimedia.org/wikipedia/commons/0/0d/Viratkohli.jpg",
+    "page_url": "https://commons.wikimedia.org/wiki/File:Viratkohli.jpg",
+    "credit": "Bollywood Hungama",
+    "licence": "CC BY 3.0",
+    "licence_url": "https://creativecommons.org/licenses/by/3.0"
   },
   "teams": [
     {
@@ -48,7 +55,7 @@
       "team_id": "Q1143793",
       "team_name": "India national cricket team",
       "kind": "national",
-      "start": "2011",
+      "start": "2008",
       "loan": false,
       "stats": {}
     }
@@ -128,13 +135,15 @@
   },
   "sources": [
     "https://www.wikidata.org/wiki/Q213854",
-    "https://en.wikipedia.org/wiki/Virat_Kohli"
+    "https://en.wikipedia.org/wiki/Virat_Kohli",
+    "https://commons.wikimedia.org/wiki/File:Viratkohli.jpg"
   ],
   "review": {
     "status": "draft",
     "flags": [
-      "no_photo",
-      "no_club_stats"
+      "positions: top-order batter in the infobox, batter on Wikidata",
+      "teams: India cricket team is 2008–present in the infobox, 2011–present on Wikidata",
+      "teams: India Under-19 cricket team 2006–2008 is only on Wikidata"
     ],
     "evidence": [
       {
@@ -191,5 +200,50 @@
         "quote": "On 12 May 2025, at the age of 36, he announced his retirement from the Test cricket."
       }
     ]
-  }
+  },
+  "career_stats": [
+    {
+      "scope": "Test",
+      "stats": {
+        "matches": "123",
+        "runs": "9230",
+        "hundreds": "30",
+        "batting_average": "46.85",
+        "wickets": "0"
+      },
+      "as_of": "2026-12-14",
+      "source_url": "https://en.wikipedia.org/wiki/Virat_Kohli",
+      "revid": 1392413243
+    },
+    {
+      "scope": "ODI",
+      "stats": {
+        "matches": "325",
+        "runs": "15449",
+        "hundreds": "57",
+        "batting_average": "58.74",
+        "wickets": "5",
+        "bowling_average": "136.00",
+        "five_wicket_hauls": "0"
+      },
+      "as_of": "2026-12-14",
+      "source_url": "https://en.wikipedia.org/wiki/Virat_Kohli",
+      "revid": 1392413243
+    },
+    {
+      "scope": "T20I",
+      "stats": {
+        "matches": "125",
+        "runs": "4188",
+        "hundreds": "1",
+        "batting_average": "48.69",
+        "wickets": "4",
+        "bowling_average": "51.00",
+        "five_wicket_hauls": "0"
+      },
+      "as_of": "2026-12-14",
+      "source_url": "https://en.wikipedia.org/wiki/Virat_Kohli",
+      "revid": 1392413243
+    }
+  ]
 }

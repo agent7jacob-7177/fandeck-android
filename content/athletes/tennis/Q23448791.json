@@ -1,8 +1,8 @@
 {
   "id": "Q23448791",
-  "name": "Aryna Sabalenka",
   "sport": "tennis",
   "reviewed": false,
+  "name": "Aryna Sabalenka",
   "description": "Belarusian tennis player",
   "birth_date": "1998-05-05",
   "birth_place": "Minsk",
@@ -23,17 +23,25 @@
     "licence": "CC0",
     "licence_url": "http://creativecommons.org/publicdomain/zero/1.0/deed.en"
   },
-  "teams": [
+  "teams": [],
+  "awards": [
     {
-      "team_id": "Q1548316",
-      "team_name": "Belarus Billie Jean King Cup team",
-      "kind": "club",
-      "start": "2016",
-      "loan": false,
-      "stats": {}
+      "name": "Australian Open champion",
+      "year": "2023"
+    },
+    {
+      "name": "Australian Open champion",
+      "year": "2024"
+    },
+    {
+      "name": "US Open champion",
+      "year": "2024"
+    },
+    {
+      "name": "US Open champion",
+      "year": "2025"
     }
   ],
-  "awards": [],
   "facts": [
     {
       "text": "She has won 24 WTA Tour-level singles titles, including four major championships.",
@@ -80,9 +88,7 @@
   ],
   "review": {
     "status": "draft",
-    "flags": [
-      "no_club_stats"
-    ],
+    "flags": [],
     "evidence": [
       {
         "type": "fact",
@@ -139,5 +145,31 @@
         "rejected": true
       }
     ]
-  }
+  },
+  "career_stats": [
+    {
+      "scope": "Singles",
+      "stats": {
+        "australian_open_titles": "2",
+        "french_open_titles": "0",
+        "wimbledon_titles": "0",
+        "us_open_titles": "2",
+        "singles_titles": "24",
+        "win_loss": "506-203",
+        "best_ranking": "1"
+      },
+      "as_of": "2026-09-13",
+      "source_url": "https://en.wikipedia.org/wiki/Aryna_Sabalenka",
+      "revid": 1392643896
+    },
+    {
+      "scope": "Ranking",
+      "stats": {
+        "current_ranking": "3"
+      },
+      "as_of": "2026-11-16",
+      "source_url": "https://en.wikipedia.org/wiki/Aryna_Sabalenka",
+      "revid": 1392643896
+    }
+  ]
 }

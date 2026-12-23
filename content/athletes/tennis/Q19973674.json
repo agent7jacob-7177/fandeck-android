@@ -1,8 +1,8 @@
 {
   "id": "Q19973674",
-  "name": "Jasmine Paolini",
   "sport": "tennis",
   "reviewed": false,
+  "name": "Jasmine Paolini",
   "description": "Italian tennis player",
   "birth_date": "1996-01-04",
   "birth_place": "Castelnuovo di Garfagnana",
@@ -23,16 +23,7 @@
     "licence": "CC BY-SA 2.0",
     "licence_url": "https://creativecommons.org/licenses/by-sa/2.0"
   },
-  "teams": [
-    {
-      "team_id": "Q71880",
-      "team_name": "Italy Billie Jean King Cup team",
-      "kind": "club",
-      "start": "2017",
-      "loan": false,
-      "stats": {}
-    }
-  ],
+  "teams": [],
   "awards": [
     {
       "name": "Officer of the Order of Merit of the Italian Republic"
@@ -83,7 +74,6 @@
   "review": {
     "status": "draft",
     "flags": [
-      "no_club_stats",
       "fewer_than_3_facts"
     ],
     "evidence": [
@@ -143,5 +133,31 @@
         "quote": "As a result, she reached a new career-high ranking of world No. 4 tying the record for the highest-ranked Italian singles female player with Francesca Schiavone on 28 October 2024."
       }
     ]
-  }
+  },
+  "career_stats": [
+    {
+      "scope": "Singles",
+      "stats": {
+        "australian_open_titles": "0",
+        "french_open_titles": "0",
+        "wimbledon_titles": "0",
+        "us_open_titles": "0",
+        "singles_titles": "3",
+        "win_loss": "452-309",
+        "best_ranking": "4"
+      },
+      "as_of": "2026-12-15",
+      "source_url": "https://en.wikipedia.org/wiki/Jasmine_Paolini",
+      "revid": 1391646239
+    },
+    {
+      "scope": "Ranking",
+      "stats": {
+        "current_ranking": "35"
+      },
+      "as_of": "2026-11-16",
+      "source_url": "https://en.wikipedia.org/wiki/Jasmine_Paolini",
+      "revid": 1391646239
+    }
+  ]
 }

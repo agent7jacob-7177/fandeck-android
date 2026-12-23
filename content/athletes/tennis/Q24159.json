@@ -1,8 +1,8 @@
 {
   "id": "Q24159",
-  "name": "Jessica Pegula",
   "sport": "tennis",
   "reviewed": false,
+  "name": "Jessica Pegula",
   "description": "US American tennis player",
   "birth_date": "1994-02-24",
   "birth_place": "Buffalo",
@@ -23,16 +23,7 @@
     "licence": "CC BY-SA 4.0",
     "licence_url": "https://creativecommons.org/licenses/by-sa/4.0"
   },
-  "teams": [
-    {
-      "team_id": "Q1619662",
-      "team_name": "United States Billie Jean King Cup team",
-      "kind": "club",
-      "start": "2019",
-      "loan": false,
-      "stats": {}
-    }
-  ],
+  "teams": [],
   "awards": [],
   "facts": [
     {
@@ -95,9 +86,7 @@
   ],
   "review": {
     "status": "draft",
-    "flags": [
-      "no_club_stats"
-    ],
+    "flags": [],
     "evidence": [
       {
         "type": "fact",
@@ -151,5 +140,31 @@
         "quote": "and as the world No. 1 in women's doubles, achieved in September 2023."
       }
     ]
-  }
+  },
+  "career_stats": [
+    {
+      "scope": "Singles",
+      "stats": {
+        "australian_open_titles": "0",
+        "french_open_titles": "0",
+        "wimbledon_titles": "0",
+        "us_open_titles": "0",
+        "singles_titles": "11",
+        "win_loss": "539-287",
+        "best_ranking": "3"
+      },
+      "as_of": "2026-11-16",
+      "source_url": "https://en.wikipedia.org/wiki/Jessica_Pegula",
+      "revid": 1392376816
+    },
+    {
+      "scope": "Ranking",
+      "stats": {
+        "current_ranking": "5"
+      },
+      "as_of": "2026-11-16",
+      "source_url": "https://en.wikipedia.org/wiki/Jessica_Pegula",
+      "revid": 1392376816
+    }
+  ]
 }

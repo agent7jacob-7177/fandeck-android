@@ -1,15 +1,17 @@
 {
   "id": "Q28840013",
-  "name": "Shubman Gill",
   "sport": "cricket",
   "reviewed": false,
+  "name": "Shubman Gill",
   "description": "Indian cricketer",
   "birth_date": "1999-09-08",
   "birth_place": "Fazilka",
   "countries": [
     "India"
   ],
-  "positions": [],
+  "positions": [
+    "top-order batter"
+  ],
   "intro": {
     "text": "Shubman Gill is an Indian international cricketer who captains the Indian national team in Test and ODI cricket. A right-handed top-order batter, he also captains the Gujarat Titans in the Indian Premier League and represents Punjab in domestic cricket.",
     "source_url": "https://en.wikipedia.org/wiki/Shubman_Gill",
@@ -37,6 +39,23 @@
       "kind": "club",
       "start": "2018",
       "end": "2021",
+      "loan": false,
+      "stats": {}
+    },
+    {
+      "team_id": "Q1143793",
+      "team_name": "India cricket team",
+      "kind": "national",
+      "start": "2019",
+      "loan": false,
+      "stats": {}
+    },
+    {
+      "team_id": "Q3107254",
+      "team_name": "Glamorgan County Cricket Club",
+      "kind": "club",
+      "start": "2022",
+      "end": "2022",
       "loan": false,
       "stats": {}
     },
@@ -105,7 +124,8 @@
   "review": {
     "status": "draft",
     "flags": [
-      "no_club_stats"
+      "teams: Glamorgan County Cricket Club 2022–2022 is only in the infobox",
+      "teams: India cricket team 2019–present is only in the infobox"
     ],
     "evidence": [
       {
@@ -161,5 +181,45 @@
         "rejected": true
       }
     ]
-  }
+  },
+  "career_stats": [
+    {
+      "scope": "Test",
+      "stats": {
+        "matches": "45",
+        "runs": "3158",
+        "hundreds": "11",
+        "batting_average": "43.26",
+        "wickets": "0"
+      },
+      "source_url": "https://en.wikipedia.org/wiki/Shubman_Gill",
+      "revid": 1392467660,
+      "as_of": "2026-12-20"
+    },
+    {
+      "scope": "ODI",
+      "stats": {
+        "matches": "76",
+        "runs": "3976",
+        "hundreds": "12",
+        "batting_average": "64.13",
+        "wickets": "0"
+      },
+      "source_url": "https://en.wikipedia.org/wiki/Shubman_Gill",
+      "revid": 1392467660,
+      "as_of": "2026-12-20"
+    },
+    {
+      "scope": "T20I",
+      "stats": {
+        "matches": "36",
+        "runs": "869",
+        "hundreds": "1",
+        "batting_average": "28.03"
+      },
+      "source_url": "https://en.wikipedia.org/wiki/Shubman_Gill",
+      "revid": 1392467660,
+      "as_of": "2026-12-20"
+    }
+  ]
 }

@@ -1,15 +1,17 @@
 {
   "id": "Q58008279",
-  "name": "Rachin Ravindra",
   "sport": "cricket",
   "reviewed": false,
+  "name": "Rachin Ravindra",
   "description": "New Zealand cricketer",
   "birth_date": "1999-11-18",
   "birth_place": "Wellington",
   "countries": [
     "New Zealand"
   ],
-  "positions": [],
+  "positions": [
+    "batting all-rounder"
+  ],
   "intro": {
     "text": "Rachin Ravindra is a New Zealand professional cricketer who bats left-handed and bowls left-arm orthodox spin. He represents the New Zealand national team and Wellington. As of November 2026, he is signed with the Washington Freedom in Major League Cricket (MLC).",
     "source_url": "https://en.wikipedia.org/wiki/Rachin_Ravindra",
@@ -22,7 +24,85 @@
     "licence": "CC BY-SA 4.0",
     "licence_url": "https://creativecommons.org/licenses/by-sa/4.0"
   },
-  "teams": [],
+  "teams": [
+    {
+      "team_id": "Q7981556",
+      "team_name": "Wellington cricket team",
+      "kind": "club",
+      "start": "2018",
+      "loan": false,
+      "stats": {}
+    },
+    {
+      "team_id": "Q1143797",
+      "team_name": "New Zealand cricket team",
+      "kind": "national",
+      "start": "2021",
+      "loan": false,
+      "stats": {}
+    },
+    {
+      "team_id": "Q3041569",
+      "team_name": "Durham County Cricket Club",
+      "kind": "club",
+      "start": "2022",
+      "end": "2022",
+      "loan": false,
+      "stats": {}
+    },
+    {
+      "team_id": "Q1292535",
+      "team_name": "Chennai Super Kings",
+      "kind": "club",
+      "start": "2024",
+      "end": "2025",
+      "loan": false,
+      "stats": {}
+    },
+    {
+      "team_id": "Q117455339",
+      "team_name": "Washington Freedom",
+      "kind": "club",
+      "start": "2024",
+      "loan": false,
+      "stats": {}
+    },
+    {
+      "team_id": "Q85783571",
+      "team_name": "Manchester Originals",
+      "kind": "club",
+      "start": "2025",
+      "end": "2025",
+      "loan": false,
+      "stats": {}
+    },
+    {
+      "team_id": "Q1156894",
+      "team_name": "Kolkata Knight Riders",
+      "kind": "club",
+      "start": "2026",
+      "end": "2026",
+      "loan": false,
+      "stats": {}
+    },
+    {
+      "team_id": "Q74123712",
+      "team_name": "Welsh Fire",
+      "kind": "club",
+      "start": "2026",
+      "end": "2026",
+      "loan": false,
+      "stats": {}
+    },
+    {
+      "team_id": "Q1518836",
+      "team_name": "Sunrisers Hyderabad",
+      "kind": "club",
+      "start": "2026",
+      "loan": false,
+      "stats": {}
+    }
+  ],
   "awards": [],
   "facts": [
     {
@@ -75,7 +155,15 @@
   "review": {
     "status": "draft",
     "flags": [
-      "no_teams"
+      "teams: Wellington cricket team 2018–present is only in the infobox",
+      "teams: Durham County Cricket Club 2022–2022 is only in the infobox",
+      "teams: Chennai Super Kings 2024–2025 is only in the infobox",
+      "teams: Washington Freedom 2024–present is only in the infobox",
+      "teams: Manchester Originals 2025–2025 is only in the infobox",
+      "teams: Kolkata Knight Riders 2026–2026 is only in the infobox",
+      "teams: Welsh Fire 2026–2026 is only in the infobox",
+      "teams: Sunrisers Hyderabad 2026–present is only in the infobox",
+      "teams: New Zealand cricket team 2021–present is only in the infobox"
     ],
     "evidence": [
       {
@@ -126,5 +214,52 @@
         "quote": "He made his ODI debut for New Zealand against Sri Lanka, on 25 March 2023"
       }
     ]
-  }
+  },
+  "career_stats": [
+    {
+      "scope": "Test",
+      "stats": {
+        "matches": "28",
+        "runs": "2127",
+        "hundreds": "6",
+        "batting_average": "46.23",
+        "wickets": "19",
+        "bowling_average": "38.10",
+        "five_wicket_hauls": "0"
+      },
+      "as_of": "2026-12-17",
+      "source_url": "https://en.wikipedia.org/wiki/Rachin_Ravindra",
+      "revid": 1392663336
+    },
+    {
+      "scope": "ODI",
+      "stats": {
+        "matches": "39",
+        "runs": "1424",
+        "hundreds": "5",
+        "batting_average": "41.88",
+        "wickets": "21",
+        "bowling_average": "45.28",
+        "five_wicket_hauls": "0"
+      },
+      "as_of": "2026-12-17",
+      "source_url": "https://en.wikipedia.org/wiki/Rachin_Ravindra",
+      "revid": 1392663336
+    },
+    {
+      "scope": "T20I",
+      "stats": {
+        "matches": "52",
+        "runs": "759",
+        "hundreds": "0",
+        "batting_average": "20.51",
+        "wickets": "26",
+        "bowling_average": "17.46",
+        "five_wicket_hauls": "0"
+      },
+      "as_of": "2026-12-17",
+      "source_url": "https://en.wikipedia.org/wiki/Rachin_Ravindra",
+      "revid": 1392663336
+    }
+  ]
 }

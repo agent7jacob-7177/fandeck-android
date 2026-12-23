@@ -1,8 +1,8 @@
 {
   "id": "Q313591",
-  "name": "Don Bradman",
   "sport": "cricket",
   "reviewed": false,
+  "name": "Don Bradman",
   "description": "Australian cricketer (1908–2001)",
   "birth_date": "1908-08-27",
   "death_date": "2001-02-25",
@@ -110,7 +110,6 @@
   "review": {
     "status": "draft",
     "flags": [
-      "no_club_stats",
       "fewer_than_3_facts"
     ],
     "evidence": [
@@ -173,5 +172,22 @@
         "rejected": true
       }
     ]
-  }
+  },
+  "career_stats": [
+    {
+      "scope": "Test",
+      "stats": {
+        "matches": "52",
+        "runs": "6996",
+        "hundreds": "29",
+        "batting_average": "99.94",
+        "wickets": "2",
+        "bowling_average": "36.00",
+        "five_wicket_hauls": "0"
+      },
+      "source_url": "https://en.wikipedia.org/wiki/Don_Bradman",
+      "revid": 1392495620,
+      "as_of": "2026-12-20"
+    }
+  ]
 }

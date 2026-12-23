@@ -27,23 +27,20 @@
   },
   "teams": [
     {
-      "team_id": "Q223507",
-      "team_name": "Denver Broncos",
-      "kind": "club",
-      "loan": false,
-      "stats": {}
-    },
-    {
-      "team_id": "Q324523",
-      "team_name": "Las Vegas Raiders",
-      "kind": "club",
-      "loan": false,
-      "stats": {}
-    },
-    {
       "team_id": "Q337758",
       "team_name": "San Francisco 49ers",
       "kind": "club",
+      "start": "1985",
+      "end": "2000",
+      "loan": false,
+      "stats": {}
+    },
+    {
+      "team_id": "Q5870124",
+      "team_name": "Oakland Raiders",
+      "kind": "club",
+      "start": "2001",
+      "end": "2004",
       "loan": false,
       "stats": {}
     },
@@ -51,18 +48,213 @@
       "team_id": "Q221878",
       "team_name": "Seattle Seahawks",
       "kind": "club",
-      "loan": false,
-      "stats": {}
-    },
-    {
-      "team_id": "Q6879359",
-      "team_name": "Mississippi Valley State Delta Devils football",
-      "kind": "club",
+      "start": "2004",
+      "end": "2004",
       "loan": false,
       "stats": {}
     }
   ],
   "awards": [
+    {
+      "name": "Super Bowl champion",
+      "year": "1989"
+    },
+    {
+      "name": "Super Bowl champion",
+      "year": "1990"
+    },
+    {
+      "name": "Super Bowl champion",
+      "year": "1995"
+    },
+    {
+      "name": "Super Bowl MVP",
+      "year": "1989"
+    },
+    {
+      "name": "NFL Offensive Player of the Year",
+      "year": "1987"
+    },
+    {
+      "name": "NFL Offensive Player of the Year",
+      "year": "1993"
+    },
+    {
+      "name": "First-team All-Pro",
+      "year": "1986"
+    },
+    {
+      "name": "First-team All-Pro",
+      "year": "1987"
+    },
+    {
+      "name": "First-team All-Pro",
+      "year": "1988"
+    },
+    {
+      "name": "First-team All-Pro",
+      "year": "1989"
+    },
+    {
+      "name": "First-team All-Pro",
+      "year": "1990"
+    },
+    {
+      "name": "First-team All-Pro",
+      "year": "1992"
+    },
+    {
+      "name": "First-team All-Pro",
+      "year": "1993"
+    },
+    {
+      "name": "First-team All-Pro",
+      "year": "1994"
+    },
+    {
+      "name": "First-team All-Pro",
+      "year": "1995"
+    },
+    {
+      "name": "First-team All-Pro",
+      "year": "1996"
+    },
+    {
+      "name": "Second-team All-Pro",
+      "year": "2002"
+    },
+    {
+      "name": "Pro Bowl",
+      "year": "1986"
+    },
+    {
+      "name": "Pro Bowl",
+      "year": "1987"
+    },
+    {
+      "name": "Pro Bowl",
+      "year": "1988"
+    },
+    {
+      "name": "Pro Bowl",
+      "year": "1989"
+    },
+    {
+      "name": "Pro Bowl",
+      "year": "1990"
+    },
+    {
+      "name": "Pro Bowl",
+      "year": "1991"
+    },
+    {
+      "name": "Pro Bowl",
+      "year": "1992"
+    },
+    {
+      "name": "Pro Bowl",
+      "year": "1993"
+    },
+    {
+      "name": "Pro Bowl",
+      "year": "1994"
+    },
+    {
+      "name": "Pro Bowl",
+      "year": "1995"
+    },
+    {
+      "name": "Pro Bowl",
+      "year": "1996"
+    },
+    {
+      "name": "Pro Bowl",
+      "year": "1998"
+    },
+    {
+      "name": "Pro Bowl",
+      "year": "2002"
+    },
+    {
+      "name": "NFL receptions leader",
+      "year": "1990"
+    },
+    {
+      "name": "NFL receptions leader",
+      "year": "1996"
+    },
+    {
+      "name": "NFL receiving yards leader",
+      "year": "1986"
+    },
+    {
+      "name": "NFL receiving yards leader",
+      "year": "1989"
+    },
+    {
+      "name": "NFL receiving yards leader",
+      "year": "1990"
+    },
+    {
+      "name": "NFL receiving yards leader",
+      "year": "1993"
+    },
+    {
+      "name": "NFL receiving yards leader",
+      "year": "1994"
+    },
+    {
+      "name": "NFL receiving yards leader",
+      "year": "1995"
+    },
+    {
+      "name": "NFL receiving touchdowns leader",
+      "year": "1986"
+    },
+    {
+      "name": "NFL receiving touchdowns leader",
+      "year": "1987"
+    },
+    {
+      "name": "NFL receiving touchdowns leader",
+      "year": "1989"
+    },
+    {
+      "name": "NFL receiving touchdowns leader",
+      "year": "1990"
+    },
+    {
+      "name": "NFL receiving touchdowns leader",
+      "year": "1991"
+    },
+    {
+      "name": "NFL receiving touchdowns leader",
+      "year": "1993"
+    },
+    {
+      "name": "NFL scoring leader",
+      "year": "1987"
+    },
+    {
+      "name": "Bert Bell Award",
+      "year": "1987"
+    },
+    {
+      "name": "PFWA NFL MVP",
+      "year": "1987"
+    },
+    {
+      "name": "PFWA All-Rookie Team",
+      "year": "1985"
+    },
+    {
+      "name": "First-team I-AA All-American",
+      "year": "1983"
+    },
+    {
+      "name": "First-team I-AA All-American",
+      "year": "1984"
+    },
     {
       "name": "Pro Football Hall of Fame"
     }
@@ -116,7 +308,12 @@
   "review": {
     "status": "draft",
     "flags": [
-      "no_club_stats"
+      "teams: San Francisco 49ers is 1985–2000 in the infobox, ?–? on Wikidata",
+      "teams: Oakland Raiders 2001–2004 is only in the infobox",
+      "teams: Seattle Seahawks is 2004–2004 in the infobox, ?–? on Wikidata",
+      "teams: Denver Broncos ?–? is only on Wikidata and left out",
+      "teams: Las Vegas Raiders ?–? is only on Wikidata and left out",
+      "teams: Mississippi Valley State Delta Devils football ?–? is only on Wikidata and left out"
     ],
     "evidence": [
       {
@@ -173,5 +370,18 @@
         "quote": "He briefly signed with the Broncos, retiring shortly before the start of the 2005 regular season."
       }
     ]
-  }
+  },
+  "career_stats": [
+    {
+      "scope": "NFL",
+      "stats": {
+        "receptions": "1549",
+        "receiving_yards": "22895",
+        "receiving_touchdowns": "197"
+      },
+      "source_url": "https://en.wikipedia.org/wiki/Jerry_Rice",
+      "revid": 1389072894,
+      "as_of": "2026-12-01"
+    }
+  ]
 }

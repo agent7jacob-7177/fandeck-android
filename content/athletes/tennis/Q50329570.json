@@ -1,8 +1,8 @@
 {
   "id": "Q50329570",
-  "name": "Q50329570",
   "sport": "tennis",
   "reviewed": false,
+  "name": "Leylah Fernandez",
   "description": "Canadian tennis player (born 2002)",
   "birth_date": "2002-09-06",
   "birth_place": "Montreal",
@@ -23,16 +23,7 @@
     "licence": "CC BY-SA 4.0",
     "licence_url": "https://creativecommons.org/licenses/by-sa/4.0"
   },
-  "teams": [
-    {
-      "team_id": "Q1575750",
-      "team_name": "Canada Billie Jean King Cup team",
-      "kind": "club",
-      "start": "2019",
-      "loan": false,
-      "stats": {}
-    }
-  ],
+  "teams": [],
   "awards": [],
   "facts": [
     {
@@ -72,7 +63,6 @@
   "review": {
     "status": "draft",
     "flags": [
-      "no_club_stats",
       "fewer_than_3_facts"
     ],
     "evidence": [
@@ -133,5 +123,31 @@
         "rejected": true
       }
     ]
-  }
+  },
+  "career_stats": [
+    {
+      "scope": "Singles",
+      "stats": {
+        "australian_open_titles": "0",
+        "french_open_titles": "0",
+        "wimbledon_titles": "0",
+        "us_open_titles": "0",
+        "singles_titles": "6",
+        "win_loss": "262-180",
+        "best_ranking": "13"
+      },
+      "as_of": "2026-11-02",
+      "source_url": "https://en.wikipedia.org/wiki/Leylah_Fernandez",
+      "revid": 1390085348
+    },
+    {
+      "scope": "Ranking",
+      "stats": {
+        "current_ranking": "18"
+      },
+      "as_of": "2026-11-02",
+      "source_url": "https://en.wikipedia.org/wiki/Leylah_Fernandez",
+      "revid": 1390085348
+    }
+  ]
 }

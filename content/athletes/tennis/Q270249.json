@@ -1,8 +1,8 @@
 {
   "id": "Q270249",
-  "name": "Elina Svitolina",
   "sport": "tennis",
   "reviewed": false,
+  "name": "Elina Svitolina",
   "description": "Ukrainian tennis player (born 1994)",
   "birth_date": "1994-09-12",
   "birth_place": "Odesa",
@@ -23,16 +23,7 @@
     "licence": "CC BY-SA 4.0",
     "licence_url": "https://creativecommons.org/licenses/by-sa/4.0"
   },
-  "teams": [
-    {
-      "team_id": "Q1293156",
-      "team_name": "Ukraine Billie Jean King Cup team",
-      "kind": "club",
-      "start": "2012",
-      "loan": false,
-      "stats": {}
-    }
-  ],
+  "teams": [],
   "awards": [
     {
       "name": "Order of Merit (Ukraine), 3rd class"
@@ -105,9 +96,7 @@
   ],
   "review": {
     "status": "draft",
-    "flags": [
-      "no_club_stats"
-    ],
+    "flags": [],
     "evidence": [
       {
         "type": "fact",
@@ -161,5 +150,31 @@
         "quote": "In 2022, Svitolina took a break from professional tennis to give birth to her first child."
       }
     ]
-  }
+  },
+  "career_stats": [
+    {
+      "scope": "Singles",
+      "stats": {
+        "australian_open_titles": "0",
+        "french_open_titles": "0",
+        "wimbledon_titles": "0",
+        "us_open_titles": "0",
+        "singles_titles": "20",
+        "win_loss": "560-285",
+        "best_ranking": "3"
+      },
+      "as_of": "2026-08-25",
+      "source_url": "https://en.wikipedia.org/wiki/Elina_Svitolina",
+      "revid": 1390948967
+    },
+    {
+      "scope": "Ranking",
+      "stats": {
+        "current_ranking": "6"
+      },
+      "as_of": "2026-11-16",
+      "source_url": "https://en.wikipedia.org/wiki/Elina_Svitolina",
+      "revid": 1390948967
+    }
+  ]
 }

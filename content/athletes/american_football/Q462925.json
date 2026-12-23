@@ -27,9 +27,29 @@
   },
   "teams": [
     {
+      "team_id": "Q221150",
+      "team_name": "Minnesota Vikings",
+      "kind": "club",
+      "start": "1998",
+      "end": "2004",
+      "loan": false,
+      "stats": {}
+    },
+    {
+      "team_id": "Q5870124",
+      "team_name": "Oakland Raiders",
+      "kind": "club",
+      "start": "2005",
+      "end": "2006",
+      "loan": false,
+      "stats": {}
+    },
+    {
       "team_id": "Q193390",
       "team_name": "New England Patriots",
       "kind": "club",
+      "start": "2007",
+      "end": "2010",
       "loan": false,
       "stats": {}
     },
@@ -37,20 +57,8 @@
       "team_id": "Q221150",
       "team_name": "Minnesota Vikings",
       "kind": "club",
-      "loan": false,
-      "stats": {}
-    },
-    {
-      "team_id": "Q324523",
-      "team_name": "Las Vegas Raiders",
-      "kind": "club",
-      "loan": false,
-      "stats": {}
-    },
-    {
-      "team_id": "Q337758",
-      "team_name": "San Francisco 49ers",
-      "kind": "club",
+      "start": "2010",
+      "end": "2010",
       "loan": false,
       "stats": {}
     },
@@ -58,18 +66,130 @@
       "team_id": "Q320484",
       "team_name": "Tennessee Titans",
       "kind": "club",
+      "start": "2010",
+      "end": "2010",
       "loan": false,
       "stats": {}
     },
     {
-      "team_id": "Q5461626",
-      "team_name": "Florida State Seminoles football",
+      "team_id": "Q337758",
+      "team_name": "San Francisco 49ers",
       "kind": "club",
+      "start": "2012",
+      "end": "2012",
       "loan": false,
       "stats": {}
     }
   ],
   "awards": [
+    {
+      "name": "NFL Offensive Rookie of the Year",
+      "year": "1998"
+    },
+    {
+      "name": "NFL Comeback Player of the Year",
+      "year": "2007"
+    },
+    {
+      "name": "First-team All-Pro",
+      "year": "1998"
+    },
+    {
+      "name": "First-team All-Pro",
+      "year": "2000"
+    },
+    {
+      "name": "First-team All-Pro",
+      "year": "2003"
+    },
+    {
+      "name": "First-team All-Pro",
+      "year": "2007"
+    },
+    {
+      "name": "Pro Bowl",
+      "year": "1998"
+    },
+    {
+      "name": "Pro Bowl",
+      "year": "1999"
+    },
+    {
+      "name": "Pro Bowl",
+      "year": "2000"
+    },
+    {
+      "name": "Pro Bowl",
+      "year": "2002"
+    },
+    {
+      "name": "Pro Bowl",
+      "year": "2003"
+    },
+    {
+      "name": "Pro Bowl",
+      "year": "2007"
+    },
+    {
+      "name": "NFL receiving touchdowns leader",
+      "year": "1998"
+    },
+    {
+      "name": "NFL receiving touchdowns leader",
+      "year": "2000"
+    },
+    {
+      "name": "NFL receiving touchdowns leader",
+      "year": "2003"
+    },
+    {
+      "name": "NFL receiving touchdowns leader",
+      "year": "2007"
+    },
+    {
+      "name": "NFL receiving touchdowns leader",
+      "year": "2009"
+    },
+    {
+      "name": "NCAA I-AA national champion",
+      "year": "1996"
+    },
+    {
+      "name": "Fred Biletnikoff Award",
+      "year": "1997"
+    },
+    {
+      "name": "Paul Warfield Trophy",
+      "year": "1997"
+    },
+    {
+      "name": "Unanimous All-American",
+      "year": "1997"
+    },
+    {
+      "name": "NCAA receiving touchdowns leader",
+      "year": "1997"
+    },
+    {
+      "name": "NCAA scoring co-leader",
+      "year": "1997"
+    },
+    {
+      "name": "MAC Most Valuable Player",
+      "year": "1997"
+    },
+    {
+      "name": "MAC Offensive Player of the Year",
+      "year": "1997"
+    },
+    {
+      "name": "First-team All-MAC",
+      "year": "1997"
+    },
+    {
+      "name": "First-team AP All-Time All-American",
+      "year": "2025"
+    },
     {
       "name": "Pro Football Hall of Fame"
     }
@@ -117,7 +237,13 @@
   "review": {
     "status": "draft",
     "flags": [
-      "no_club_stats"
+      "teams: Minnesota Vikings has 2 spell(s) in the infobox (1998–2004, 2010–2010) and 1 on Wikidata (?–?)",
+      "teams: Oakland Raiders 2005–2006 is only in the infobox",
+      "teams: New England Patriots is 2007–2010 in the infobox, ?–? on Wikidata",
+      "teams: Tennessee Titans is 2010–2010 in the infobox, ?–? on Wikidata",
+      "teams: San Francisco 49ers is 2012–2012 in the infobox, ?–? on Wikidata",
+      "teams: Las Vegas Raiders ?–? is only on Wikidata and left out",
+      "teams: Florida State Seminoles football ?–? is only on Wikidata and left out"
     ],
     "evidence": [
       {
@@ -164,5 +290,18 @@
         "quote": "Moss signed a one-year contract with the San Francisco 49ers in 2012"
       }
     ]
-  }
+  },
+  "career_stats": [
+    {
+      "scope": "NFL",
+      "stats": {
+        "receptions": "983",
+        "receiving_yards": "15295",
+        "receiving_touchdowns": "156"
+      },
+      "source_url": "https://en.wikipedia.org/wiki/Randy_Moss",
+      "revid": 1390552380,
+      "as_of": "2026-12-09"
+    }
+  ]
 }

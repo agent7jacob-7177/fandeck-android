@@ -1,19 +1,28 @@
 {
   "id": "Q16227998",
-  "name": "Jasprit Bumrah",
   "sport": "cricket",
   "reviewed": false,
+  "name": "Jasprit Bumrah",
   "description": "Indian cricketer (born 1993)",
   "birth_date": "1993-12-06",
   "birth_place": "Ahmedabad",
   "countries": [
     "India"
   ],
-  "positions": [],
+  "positions": [
+    "bowler"
+  ],
   "intro": {
     "text": "Jasprit Jasbir Singh Bumrah is an Indian International cricketer who plays for the Indian national team in all formats of this game and has captained India in Tests and T20Is. Bumrah became the first bowler to reach the No. 1 position in the ICC Men's Player Rankings across all three formats and the first Indian bowler to take 100 wickets in Tests, One Day Internationals, and Twenty20 Internationals. He is widely considered one of the greatest bowlers in the history of cricket. He represents Gujarat in domestic cricket and the Mumbai Indians in the Indian Premier League (IPL).",
     "source_url": "https://en.wikipedia.org/wiki/Jasprit_Bumrah",
     "licence": "CC BY-SA 4.0"
+  },
+  "photo": {
+    "url": "https://upload.wikimedia.org/wikipedia/commons/1/1f/Jasprit_Bumrah_%282%29.jpg",
+    "page_url": "https://commons.wikimedia.org/wiki/File:Jasprit_Bumrah_(2).jpg",
+    "credit": "CRICKETNEXT",
+    "licence": "CC BY 3.0",
+    "licence_url": "https://creativecommons.org/licenses/by/3.0"
   },
   "teams": [
     {
@@ -36,7 +45,7 @@
       "team_id": "Q1143793",
       "team_name": "India national cricket team",
       "kind": "national",
-      "start": "2018",
+      "start": "2016",
       "loan": false,
       "stats": {}
     }
@@ -89,13 +98,13 @@
   },
   "sources": [
     "https://www.wikidata.org/wiki/Q16227998",
-    "https://en.wikipedia.org/wiki/Jasprit_Bumrah"
+    "https://en.wikipedia.org/wiki/Jasprit_Bumrah",
+    "https://commons.wikimedia.org/wiki/File:Jasprit_Bumrah_(2).jpg"
   ],
   "review": {
     "status": "draft",
     "flags": [
-      "no_photo",
-      "no_club_stats"
+      "teams: India cricket team is 2016–present in the infobox, 2018–present on Wikidata"
     ],
     "evidence": [
       {
@@ -153,5 +162,52 @@
         "quote": "He made his Test debut for India against South Africa at Newlands in Cape Town on 5 January 2018"
       }
     ]
-  }
+  },
+  "career_stats": [
+    {
+      "scope": "Test",
+      "stats": {
+        "matches": "54",
+        "runs": "359",
+        "hundreds": "0",
+        "batting_average": "6.77",
+        "wickets": "241",
+        "bowling_average": "20.17",
+        "five_wicket_hauls": "16"
+      },
+      "as_of": "2026-12-22",
+      "source_url": "https://en.wikipedia.org/wiki/Jasprit_Bumrah",
+      "revid": 1392840101
+    },
+    {
+      "scope": "ODI",
+      "stats": {
+        "matches": "94",
+        "runs": "111",
+        "hundreds": "0",
+        "batting_average": "8.53",
+        "wickets": "156",
+        "bowling_average": "23.93",
+        "five_wicket_hauls": "2"
+      },
+      "as_of": "2026-12-22",
+      "source_url": "https://en.wikipedia.org/wiki/Jasprit_Bumrah",
+      "revid": 1392840101
+    },
+    {
+      "scope": "T20I",
+      "stats": {
+        "matches": "100",
+        "runs": "12",
+        "hundreds": "0",
+        "batting_average": "2.00",
+        "wickets": "126",
+        "bowling_average": "18.21",
+        "five_wicket_hauls": "0"
+      },
+      "as_of": "2026-12-22",
+      "source_url": "https://en.wikipedia.org/wiki/Jasprit_Bumrah",
+      "revid": 1392840101
+    }
+  ]
 }

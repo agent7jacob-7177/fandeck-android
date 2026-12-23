@@ -9,7 +9,9 @@
   "countries": [
     "United States"
   ],
-  "positions": [],
+  "positions": [
+    "quarterback"
+  ],
   "height_cm": 190,
   "intro": {
     "text": "Coleridge Bernard \"C. J.\" Stroud IV is an American professional football quarterback for the Houston Texans of the National Football League (NFL). Stroud played college football for the Ohio State Buckeyes, where he holds several school records, including most passing yards in a single game with 573, as well as being the first player to throw for six touchdowns three times. He was a Heisman Trophy finalist in 2021 and 2022, and was subsequently selected by the Houston Texans second overall in the 2023 NFL draft. In his rookie season, he led the Texans to a division title and playoff victory en route to winning the Offensive Rookie of the Year Award.",
@@ -25,14 +27,39 @@
   },
   "teams": [
     {
-      "team_id": "Q7080909",
-      "team_name": "Ohio State Buckeyes football",
+      "team_id": "Q223514",
+      "team_name": "Houston Texans",
       "kind": "club",
+      "start": "2023",
       "loan": false,
       "stats": {}
     }
   ],
   "awards": [
+    {
+      "name": "NFL Offensive Rookie of the Year",
+      "year": "2023"
+    },
+    {
+      "name": "Pro Bowl",
+      "year": "2023"
+    },
+    {
+      "name": "NCAA passer rating leader",
+      "year": "2022"
+    },
+    {
+      "name": "Second-team All-American",
+      "year": "2022"
+    },
+    {
+      "name": "Big Ten Offensive Player of the Year",
+      "year": "2021"
+    },
+    {
+      "name": "Big Ten Offensive Player of the Year",
+      "year": "2022"
+    },
     {
       "name": "AP NFL Rookie of the Year Award",
       "year": "2023"
@@ -76,7 +103,8 @@
   "review": {
     "status": "draft",
     "flags": [
-      "no_club_stats",
+      "teams: Houston Texans 2023–present is only in the infobox",
+      "teams: Ohio State Buckeyes football ?–? is only on Wikidata and left out",
       "fewer_than_3_facts"
     ],
     "evidence": [
@@ -131,5 +159,22 @@
         "quote": "On April 8, 2026, the Texans exercised the fifth-year option on Stroud’s contract"
       }
     ]
-  }
+  },
+  "career_stats": [
+    {
+      "scope": "NFL",
+      "stats": {
+        "passing_touchdowns": "89",
+        "passing_interceptions": "33",
+        "passing_yards": "14605",
+        "passer_rating": "94.0",
+        "rushing_yards": "812",
+        "rushing_touchdowns": "5"
+      },
+      "as_of": "2026",
+      "through": "2026 week 15",
+      "source_url": "https://en.wikipedia.org/wiki/C._J._Stroud",
+      "revid": 1392781238
+    }
+  ]
 }

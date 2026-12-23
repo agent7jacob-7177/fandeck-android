@@ -1,8 +1,8 @@
 {
   "id": "Q107183075",
-  "name": "Diana Shnaider",
   "sport": "tennis",
   "reviewed": false,
+  "name": "Diana Shnaider",
   "description": "Russian tennis player",
   "birth_date": "2004-04-02",
   "birth_place": "Zhigulyovsk",
@@ -64,9 +64,7 @@
   ],
   "review": {
     "status": "draft",
-    "flags": [
-      "no_teams"
-    ],
+    "flags": [],
     "evidence": [
       {
         "type": "fact",
@@ -124,5 +122,31 @@
         "rejected": true
       }
     ]
-  }
+  },
+  "career_stats": [
+    {
+      "scope": "Singles",
+      "stats": {
+        "australian_open_titles": "0",
+        "french_open_titles": "0",
+        "wimbledon_titles": "0",
+        "us_open_titles": "0",
+        "singles_titles": "6",
+        "win_loss": "216-114",
+        "best_ranking": "11"
+      },
+      "as_of": "2026-11-19",
+      "source_url": "https://en.wikipedia.org/wiki/Diana_Shnaider",
+      "revid": 1390752158
+    },
+    {
+      "scope": "Ranking",
+      "stats": {
+        "current_ranking": "11"
+      },
+      "as_of": "2026-11-16",
+      "source_url": "https://en.wikipedia.org/wiki/Diana_Shnaider",
+      "revid": 1390752158
+    }
+  ]
 }

@@ -1,16 +1,18 @@
 {
   "id": "Q981485",
-  "name": "Q981485",
   "sport": "cricket",
   "reviewed": false,
+  "name": "Garfield Sobers",
   "description": "Barbadian cricketer (1936–2026)",
   "birth_date": "1936-07-28",
   "death_date": "2026-07-17",
   "birth_place": "Bridgetown",
   "countries": [
-    "Barbados"
+    "West Indies"
   ],
-  "positions": [],
+  "positions": [
+    "all-rounder"
+  ],
   "intro": {
     "text": "Sir Garfield St Auburn Sobers, also known as Gary or Garry Sobers, was a Barbadian cricketer who played for the West Indies between 1954 and 1974. A highly skilled and aggressive batsman, a versatile bowler and an excellent fielder, he is widely considered to be cricket's greatest ever all-rounder and one of the greatest cricketers of all time.",
     "source_url": "https://en.wikipedia.org/wiki/Garfield_Sobers",
@@ -27,7 +29,7 @@
     {
       "team_id": "Q3590497",
       "team_name": "Barbados national cricket team",
-      "kind": "national",
+      "kind": "club",
       "start": "1952",
       "end": "1974",
       "loan": false,
@@ -36,7 +38,7 @@
     {
       "team_id": "Q912881",
       "team_name": "West Indies cricket team",
-      "kind": "club",
+      "kind": "national",
       "start": "1954",
       "end": "1974",
       "loan": false,
@@ -132,7 +134,7 @@
   "review": {
     "status": "draft",
     "flags": [
-      "no_club_stats"
+      "countries: West Indies in the infobox, Barbados on Wikidata"
     ],
     "evidence": [
       {
@@ -187,5 +189,37 @@
         "quote": "He played his last Test in March 1974 at Queen's Park Oval, Port of Spain, against England."
       }
     ]
-  }
+  },
+  "career_stats": [
+    {
+      "scope": "Test",
+      "stats": {
+        "matches": "93",
+        "runs": "8032",
+        "hundreds": "26",
+        "batting_average": "57.78",
+        "wickets": "235",
+        "bowling_average": "34.03",
+        "five_wicket_hauls": "6"
+      },
+      "source_url": "https://en.wikipedia.org/wiki/Garfield_Sobers",
+      "revid": 1389654368,
+      "as_of": "2026-12-04"
+    },
+    {
+      "scope": "ODI",
+      "stats": {
+        "matches": "1",
+        "runs": "0",
+        "hundreds": "0",
+        "batting_average": "0.00",
+        "wickets": "1",
+        "bowling_average": "31.00",
+        "five_wicket_hauls": "0"
+      },
+      "source_url": "https://en.wikipedia.org/wiki/Garfield_Sobers",
+      "revid": 1389654368,
+      "as_of": "2026-12-04"
+    }
+  ]
 }

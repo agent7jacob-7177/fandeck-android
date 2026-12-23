@@ -27,14 +27,77 @@
   },
   "teams": [
     {
-      "team_id": "Q7707428",
-      "team_name": "Texas A&M Aggies football",
+      "team_id": "Q320476",
+      "team_name": "Tampa Bay Buccaneers",
       "kind": "club",
+      "start": "2014",
+      "end": "2025",
+      "loan": false,
+      "stats": {}
+    },
+    {
+      "team_id": "Q337758",
+      "team_name": "San Francisco 49ers",
+      "kind": "club",
+      "start": "2026",
       "loan": false,
       "stats": {}
     }
   ],
-  "awards": [],
+  "awards": [
+    {
+      "name": "Super Bowl champion",
+      "year": "2021"
+    },
+    {
+      "name": "Second-team All-Pro",
+      "year": "2016"
+    },
+    {
+      "name": "Second-team All-Pro",
+      "year": "2023"
+    },
+    {
+      "name": "Pro Bowl",
+      "year": "2016"
+    },
+    {
+      "name": "Pro Bowl",
+      "year": "2018"
+    },
+    {
+      "name": "Pro Bowl",
+      "year": "2019"
+    },
+    {
+      "name": "Pro Bowl",
+      "year": "2021"
+    },
+    {
+      "name": "Pro Bowl",
+      "year": "2023"
+    },
+    {
+      "name": "Pro Bowl",
+      "year": "2024"
+    },
+    {
+      "name": "NFL receiving touchdowns co-leader",
+      "year": "2023"
+    },
+    {
+      "name": "PFWA All-Rookie Team",
+      "year": "2014"
+    },
+    {
+      "name": "Consensus All-American",
+      "year": "2013"
+    },
+    {
+      "name": "First-team All-SEC",
+      "year": "2013"
+    }
+  ],
   "facts": [
     {
       "text": "Mike Evans was selected seventh overall by the Tampa Bay Buccaneers in the 2014 NFL draft.",
@@ -78,12 +141,15 @@
   "sources": [
     "https://www.wikidata.org/wiki/Q14951064",
     "https://en.wikipedia.org/wiki/Mike_Evans_(wide_receiver)",
-    "https://commons.wikimedia.org/wiki/File:Mike_Evans_face_shot_vs_Washington_Redskins_November_16_2014.jpg"
+    "https://commons.wikimedia.org/wiki/File:Mike_Evans_face_shot_vs_Washington_Redskins_November_16_2014.jpg",
+    "https://en.wikipedia.org/wiki/Mike_Evans_%28wide_receiver%29"
   ],
   "review": {
     "status": "draft",
     "flags": [
-      "no_club_stats"
+      "teams: Tampa Bay Buccaneers 2014–2025 is only in the infobox",
+      "teams: San Francisco 49ers 2026–present is only in the infobox",
+      "teams: Texas A&M Aggies football ?–? is only on Wikidata and left out"
     ],
     "evidence": [
       {
@@ -135,5 +201,19 @@
         "rejected": true
       }
     ]
-  }
+  },
+  "career_stats": [
+    {
+      "scope": "NFL",
+      "stats": {
+        "receptions": "911",
+        "receiving_yards": "13798",
+        "receiving_touchdowns": "112"
+      },
+      "as_of": "2026",
+      "through": "2026 week 15",
+      "source_url": "https://en.wikipedia.org/wiki/Mike_Evans_%28wide_receiver%29",
+      "revid": 1392245370
+    }
+  ]
 }

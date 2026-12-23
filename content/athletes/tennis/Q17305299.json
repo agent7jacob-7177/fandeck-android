@@ -1,8 +1,8 @@
 {
   "id": "Q17305299",
-  "name": "Frances Tiafoe",
   "sport": "tennis",
   "reviewed": false,
+  "name": "Frances Tiafoe",
   "description": "American tennis player",
   "birth_date": "1998-01-20",
   "birth_place": "Hyattsville",
@@ -75,9 +75,7 @@
   ],
   "review": {
     "status": "draft",
-    "flags": [
-      "no_teams"
-    ],
+    "flags": [],
     "evidence": [
       {
         "type": "fact",
@@ -133,5 +131,31 @@
         "quote": "His performance in the US Open gave Tiafoe a career-high ranking of world No. 8 on 14 September 2026."
       }
     ]
-  }
+  },
+  "career_stats": [
+    {
+      "scope": "Singles",
+      "stats": {
+        "australian_open_titles": "0",
+        "french_open_titles": "0",
+        "wimbledon_titles": "0",
+        "us_open_titles": "0",
+        "singles_titles": "4",
+        "win_loss": "278-231",
+        "best_ranking": "8"
+      },
+      "as_of": "2026-09-14",
+      "source_url": "https://en.wikipedia.org/wiki/Frances_Tiafoe",
+      "revid": 1392858014
+    },
+    {
+      "scope": "Ranking",
+      "stats": {
+        "current_ranking": "8"
+      },
+      "as_of": "2026-11-09",
+      "source_url": "https://en.wikipedia.org/wiki/Frances_Tiafoe",
+      "revid": 1392858014
+    }
+  ]
 }

@@ -45,22 +45,32 @@
       "stats": {}
     },
     {
+      "team_id": "Q308966",
+      "team_name": "San Francisco Giants",
+      "kind": "club",
+      "start": "2024",
+      "end": "2024",
+      "loan": false,
+      "stats": {}
+    },
+    {
       "team_id": "Q334634",
       "team_name": "Los Angeles Dodgers",
       "kind": "club",
       "start": "2025",
       "loan": false,
       "stats": {}
-    },
-    {
-      "team_id": "Q308966",
-      "team_name": "San Francisco Giants",
-      "kind": "club",
-      "loan": false,
-      "stats": {}
     }
   ],
   "awards": [
+    {
+      "name": "MLB All-Star",
+      "year": "2018"
+    },
+    {
+      "name": "World Series champion",
+      "year": "2025"
+    },
     {
       "name": "Cy Young Award",
       "year": "2018"
@@ -70,8 +80,20 @@
       "year": "2023"
     },
     {
-      "name": "Major League Baseball All-Star Game",
+      "name": "All-MLB First Team",
+      "year": "2023"
+    },
+    {
+      "name": "AL wins leader",
       "year": "2018"
+    },
+    {
+      "name": "ERA leader",
+      "year": "2018"
+    },
+    {
+      "name": "ERA leader",
+      "year": "2023"
     }
   ],
   "facts": [
@@ -119,7 +141,8 @@
   "review": {
     "status": "draft",
     "flags": [
-      "no_club_stats"
+      "teams: San Francisco Giants is 2024–2024 in the infobox, ?–? on Wikidata",
+      "awards: Major League Baseball All-Star Game (1) is only on Wikidata and left out"
     ],
     "evidence": [
       {
@@ -177,5 +200,19 @@
         "rejected": true
       }
     ]
-  }
+  },
+  "career_stats": [
+    {
+      "scope": "MLB",
+      "stats": {
+        "win_loss": "85-63",
+        "era": "3.10",
+        "strikeouts": "1495"
+      },
+      "as_of": "2026",
+      "through": "2026",
+      "source_url": "https://en.wikipedia.org/wiki/Blake_Snell",
+      "revid": 1392444168
+    }
+  ]
 }

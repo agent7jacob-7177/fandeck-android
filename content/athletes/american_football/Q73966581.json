@@ -27,21 +27,68 @@
   },
   "teams": [
     {
-      "team_id": "Q4705216",
-      "team_name": "Alabama Crimson Tide football",
-      "kind": "club",
-      "loan": false,
-      "stats": {}
-    },
-    {
       "team_id": "Q223507",
       "team_name": "Denver Broncos",
       "kind": "club",
+      "start": "2021",
       "loan": false,
       "stats": {}
     }
   ],
-  "awards": [],
+  "awards": [
+    {
+      "name": "NFL Defensive Player of the Year",
+      "year": "2024"
+    },
+    {
+      "name": "First-team All-Pro",
+      "year": "2022"
+    },
+    {
+      "name": "First-team All-Pro",
+      "year": "2024"
+    },
+    {
+      "name": "Second-team All-Pro",
+      "year": "2025"
+    },
+    {
+      "name": "Pro Bowl",
+      "year": "2022"
+    },
+    {
+      "name": "Pro Bowl",
+      "year": "2023"
+    },
+    {
+      "name": "Pro Bowl",
+      "year": "2024"
+    },
+    {
+      "name": "Pro Bowl",
+      "year": "2025"
+    },
+    {
+      "name": "PFWA All-Rookie Team",
+      "year": "2021"
+    },
+    {
+      "name": "CFP national champion",
+      "year": "2020"
+    },
+    {
+      "name": "SEC Defensive Player of the Year",
+      "year": "2020"
+    },
+    {
+      "name": "Unanimous All-American",
+      "year": "2020"
+    },
+    {
+      "name": "First-team All-SEC",
+      "year": "2020"
+    }
+  ],
   "facts": [
     {
       "text": "Patrick Surtain II was selected ninth overall by the Denver Broncos in the 2021 NFL draft.",
@@ -97,7 +144,8 @@
   "review": {
     "status": "draft",
     "flags": [
-      "no_club_stats"
+      "teams: Denver Broncos is 2021–present in the infobox, ?–? on Wikidata",
+      "teams: Alabama Crimson Tide football ?–? is only on Wikidata and left out"
     ],
     "evidence": [
       {
@@ -147,5 +195,19 @@
         "rejected": true
       }
     ]
-  }
+  },
+  "career_stats": [
+    {
+      "scope": "NFL",
+      "stats": {
+        "tackles": "319",
+        "forced_fumbles": "2",
+        "interceptions": "12"
+      },
+      "as_of": "2026",
+      "through": "2026 week 14",
+      "source_url": "https://en.wikipedia.org/wiki/Patrick_Surtain_II",
+      "revid": 1392487433
+    }
+  ]
 }

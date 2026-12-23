@@ -1,13 +1,13 @@
 {
   "id": "Q10125",
-  "name": "Andy Murray Bartoli",
   "sport": "tennis",
   "reviewed": false,
+  "name": "Andy Murray",
   "description": "British tennis player",
   "birth_date": "1987-05-15",
-  "birth_place": "Chiriquí Province",
+  "birth_place": "Glasgow",
   "countries": [
-    "United Kingdom"
+    "Great Britain"
   ],
   "positions": [],
   "height_cm": 191,
@@ -26,6 +26,18 @@
   "teams": [],
   "awards": [
     {
+      "name": "Wimbledon champion",
+      "year": "2013"
+    },
+    {
+      "name": "Wimbledon champion",
+      "year": "2016"
+    },
+    {
+      "name": "US Open champion",
+      "year": "2012"
+    },
+    {
       "name": "Officer of the Order of the British Empire",
       "year": "2012-12-29"
     },
@@ -38,20 +50,20 @@
       "year": "2013"
     },
     {
-      "name": "Laureus World Sports Award for Breakthrough of the Year",
-      "year": "2013"
-    },
-    {
-      "name": "Knight Bachelor",
-      "year": "2016-12-31"
-    },
-    {
       "name": "BBC Sports Personality of the Year Award",
       "year": "2015"
     },
     {
       "name": "BBC Sports Personality of the Year Award",
       "year": "2016"
+    },
+    {
+      "name": "Laureus World Sports Award for Breakthrough of the Year",
+      "year": "2013"
+    },
+    {
+      "name": "Knight Bachelor",
+      "year": "2016-12-31"
     }
   ],
   "facts": [
@@ -81,7 +93,9 @@
   "review": {
     "status": "draft",
     "flags": [
-      "no_teams",
+      "countries: Great Britain in the infobox, United Kingdom on Wikidata",
+      "birth_place: Glasgow in the infobox, Chiriquí Province on Wikidata",
+      "name: 'Andy Murray Bartoli' on Wikidata, 'Andy Murray' in the approved list",
       "fewer_than_3_facts"
     ],
     "evidence": [
@@ -144,5 +158,22 @@
         "rejected": true
       }
     ]
-  }
+  },
+  "career_stats": [
+    {
+      "scope": "Singles",
+      "stats": {
+        "australian_open_titles": "0",
+        "french_open_titles": "0",
+        "wimbledon_titles": "2",
+        "us_open_titles": "1",
+        "singles_titles": "46",
+        "win_loss": "739-262",
+        "best_ranking": "1"
+      },
+      "source_url": "https://en.wikipedia.org/wiki/Andy_Murray",
+      "revid": 1392339280,
+      "as_of": "2026-12-19"
+    }
+  ]
 }

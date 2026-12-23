@@ -1,15 +1,17 @@
 {
   "id": "Q7836266",
-  "name": "Travis Head",
   "sport": "cricket",
   "reviewed": false,
+  "name": "Travis Head",
   "description": "Australian cricketer",
   "birth_date": "1993-12-29",
   "birth_place": "Adelaide",
   "countries": [
     "Australia"
   ],
-  "positions": [],
+  "positions": [
+    "batter"
+  ],
   "intro": {
     "text": "Travis Michael Head is an Australian international cricketer who represents the Australia national team in all formats and is the current Test vice-captain. Known for his high strike rate, Head is a left-handed batter and part-time right arm off-spin bowler. He is contracted to South Australia at the state level and the Adelaide Strikers for the Big Bash League. Head has served as both a co vice-captain and vice-captain in Tests in multiple stints. Head captained Australia in T20Is and served as vice-captain in ODIs in 2024.",
     "source_url": "https://en.wikipedia.org/wiki/Travis_Head",
@@ -24,10 +26,19 @@
   },
   "teams": [
     {
+      "team_id": "Q2726598",
+      "team_name": "South Australia cricket team",
+      "kind": "club",
+      "start": "2011",
+      "loan": false,
+      "stats": {}
+    },
+    {
       "team_id": "Q4681792",
       "team_name": "Adelaide Strikers",
       "kind": "club",
-      "start": "2013",
+      "start": "2012",
+      "end": "2026",
       "loan": false,
       "stats": {}
     },
@@ -50,10 +61,28 @@
       "stats": {}
     },
     {
+      "team_id": "Q142555",
+      "team_name": "Australia national cricket team",
+      "kind": "national",
+      "start": "2016",
+      "loan": false,
+      "stats": {}
+    },
+    {
       "team_id": "Q2725667",
       "team_name": "Worcestershire County Cricket Club",
       "kind": "club",
       "start": "2018",
+      "end": "2018",
+      "loan": false,
+      "stats": {}
+    },
+    {
+      "team_id": "Q3505744",
+      "team_name": "Sussex County Cricket Club",
+      "kind": "club",
+      "start": "2021",
+      "end": "2021",
       "loan": false,
       "stats": {}
     },
@@ -62,28 +91,16 @@
       "team_name": "Sunrisers Hyderabad",
       "kind": "club",
       "start": "2024",
+      "end": "2026",
       "loan": false,
       "stats": {}
     },
     {
-      "team_id": "Q104864362",
-      "team_name": "Major League Cricket",
+      "team_id": "Q117455339",
+      "team_name": "Washington Freedom",
       "kind": "club",
       "start": "2024",
-      "loan": false,
-      "stats": {}
-    },
-    {
-      "team_id": "Q2726598",
-      "team_name": "South Australia cricket team",
-      "kind": "club",
-      "loan": false,
-      "stats": {}
-    },
-    {
-      "team_id": "Q142555",
-      "team_name": "Australia national cricket team",
-      "kind": "national",
+      "end": "2024",
       "loan": false,
       "stats": {}
     }
@@ -148,7 +165,14 @@
   "review": {
     "status": "draft",
     "flags": [
-      "no_club_stats"
+      "teams: South Australia cricket team is 2011–present in the infobox, ?–? on Wikidata",
+      "teams: Adelaide Strikers is 2012–2026 in the infobox, 2013–present on Wikidata",
+      "teams: Worcestershire County Cricket Club is 2018–2018 in the infobox, 2018–present on Wikidata",
+      "teams: Sussex County Cricket Club 2021–2021 is only in the infobox",
+      "teams: Sunrisers Hyderabad is 2024–2026 in the infobox, 2024–present on Wikidata",
+      "teams: Washington Freedom 2024–2024 is only in the infobox",
+      "teams: Australia cricket team is 2016–present in the infobox, ?–? on Wikidata",
+      "teams: Major League Cricket 2024–present is only on Wikidata and left out"
     ],
     "evidence": [
       {
@@ -203,5 +227,52 @@
         "quote": "In June 2024, Head became the highest ranked T20I batter, according to the ICC player rankings."
       }
     ]
-  }
+  },
+  "career_stats": [
+    {
+      "scope": "Test",
+      "stats": {
+        "matches": "72",
+        "runs": "5096",
+        "hundreds": "14",
+        "batting_average": "43.18",
+        "wickets": "16",
+        "bowling_average": "43.56",
+        "five_wicket_hauls": "0"
+      },
+      "source_url": "https://en.wikipedia.org/wiki/Travis_Head",
+      "revid": 1392682555,
+      "as_of": "2026-12-21"
+    },
+    {
+      "scope": "ODI",
+      "stats": {
+        "matches": "88",
+        "runs": "3284",
+        "hundreds": "8",
+        "batting_average": "42.10",
+        "wickets": "29",
+        "bowling_average": "41.20",
+        "five_wicket_hauls": "0"
+      },
+      "source_url": "https://en.wikipedia.org/wiki/Travis_Head",
+      "revid": 1392682555,
+      "as_of": "2026-12-21"
+    },
+    {
+      "scope": "T20I",
+      "stats": {
+        "matches": "53",
+        "runs": "1335",
+        "hundreds": "0",
+        "batting_average": "28.40",
+        "wickets": "1",
+        "bowling_average": "56.00",
+        "five_wicket_hauls": "0"
+      },
+      "source_url": "https://en.wikipedia.org/wiki/Travis_Head",
+      "revid": 1392682555,
+      "as_of": "2026-12-21"
+    }
+  ]
 }

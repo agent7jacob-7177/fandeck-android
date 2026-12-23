@@ -1,21 +1,82 @@
 {
   "id": "Q83719779",
-  "name": "Richa Ghosh",
   "sport": "cricket",
   "reviewed": false,
+  "name": "Richa Ghosh",
   "description": "Indian cricketer",
   "birth_date": "2003-09-28",
   "birth_place": "Siliguri",
   "countries": [
     "India"
   ],
-  "positions": [],
+  "positions": [
+    "wicket-keeper"
+  ],
   "intro": {
     "text": "Richa Ghosh is an Indian international cricketer. She plays in the India women's national team as a wicket-keeper-batter. She represents Bengal in domestic cricket and Royal Challengers Bengaluru in the Women's Premier League. Ghosh was part of the Indian team that won the 2025 Women's Cricket World Cup, 2022 Women's Asia Cup, and gold medal at the 2022 Asian Games.",
     "source_url": "https://en.wikipedia.org/wiki/Richa_Ghosh",
     "licence": "CC BY-SA 4.0"
   },
-  "teams": [],
+  "photo": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b3/2020_ICC_W_T20_WC_I_v_B_02-24_Ghosh_%2802%29.jpg/960px-2020_ICC_W_T20_WC_I_v_B_02-24_Ghosh_%2802%29.jpg",
+    "page_url": "https://commons.wikimedia.org/wiki/File:2020_ICC_W_T20_WC_I_v_B_02-24_Ghosh_(02).jpg",
+    "credit": "Bahnfrend",
+    "licence": "CC BY-SA 4.0",
+    "licence_url": "https://creativecommons.org/licenses/by-sa/4.0"
+  },
+  "teams": [
+    {
+      "team_id": "Q28408427",
+      "team_name": "Bengal women's cricket team",
+      "kind": "club",
+      "start": "2019",
+      "loan": false,
+      "stats": {}
+    },
+    {
+      "team_id": "Q104839483",
+      "team_name": "IPL Trailblazers",
+      "kind": "club",
+      "start": "2020",
+      "end": "2022",
+      "loan": false,
+      "stats": {}
+    },
+    {
+      "team_id": "Q6019705",
+      "team_name": "India women's cricket team",
+      "kind": "national",
+      "start": "2020",
+      "loan": false,
+      "stats": {}
+    },
+    {
+      "team_id": "Q22079921",
+      "team_name": "Hobart Hurricanes",
+      "kind": "club",
+      "start": "2021",
+      "end": "2022",
+      "loan": false,
+      "stats": {}
+    },
+    {
+      "team_id": "Q85781984",
+      "team_name": "London Spirit",
+      "kind": "club",
+      "start": "2023",
+      "end": "2023",
+      "loan": false,
+      "stats": {}
+    },
+    {
+      "team_id": "Q116811580",
+      "team_name": "Royal Challengers Bengaluru",
+      "kind": "club",
+      "start": "2023",
+      "loan": false,
+      "stats": {}
+    }
+  ],
   "awards": [],
   "facts": [
     {
@@ -66,13 +127,18 @@
   },
   "sources": [
     "https://www.wikidata.org/wiki/Q83719779",
-    "https://en.wikipedia.org/wiki/Richa_Ghosh"
+    "https://en.wikipedia.org/wiki/Richa_Ghosh",
+    "https://commons.wikimedia.org/wiki/File:2020_ICC_W_T20_WC_I_v_B_02-24_Ghosh_(02).jpg"
   ],
   "review": {
     "status": "draft",
     "flags": [
-      "no_photo",
-      "no_teams"
+      "teams: Bengal women's cricket team 2019–present is only in the infobox",
+      "teams: IPL Trailblazers 2020–2022 is only in the infobox",
+      "teams: Hobart Hurricanes 2021–2022 is only in the infobox",
+      "teams: London Spirit 2023–2023 is only in the infobox",
+      "teams: Royal Challengers Bengaluru 2023–present is only in the infobox",
+      "teams: India women's cricket team 2020–present is only in the infobox"
     ],
     "evidence": [
       {
@@ -122,5 +188,43 @@
         "rejected": true
       }
     ]
-  }
+  },
+  "career_stats": [
+    {
+      "scope": "Test",
+      "stats": {
+        "matches": "2",
+        "runs": "151",
+        "hundreds": "0",
+        "batting_average": "50.33"
+      },
+      "as_of": "2025-12-04",
+      "source_url": "https://en.wikipedia.org/wiki/Richa_Ghosh",
+      "revid": 1388963095
+    },
+    {
+      "scope": "ODI",
+      "stats": {
+        "matches": "46",
+        "runs": "1041",
+        "hundreds": "0",
+        "batting_average": "29.74"
+      },
+      "as_of": "2025-12-04",
+      "source_url": "https://en.wikipedia.org/wiki/Richa_Ghosh",
+      "revid": 1388963095
+    },
+    {
+      "scope": "T20I",
+      "stats": {
+        "matches": "67",
+        "runs": "1067",
+        "hundreds": "0",
+        "batting_average": "27.35"
+      },
+      "as_of": "2025-12-04",
+      "source_url": "https://en.wikipedia.org/wiki/Richa_Ghosh",
+      "revid": 1388963095
+    }
+  ]
 }

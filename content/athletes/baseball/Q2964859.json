@@ -49,6 +49,15 @@
       "team_name": "Boston Red Sox",
       "kind": "club",
       "start": "2017",
+      "end": "2019",
+      "loan": false,
+      "stats": {}
+    },
+    {
+      "team_id": "Q213959",
+      "team_name": "Boston Red Sox",
+      "kind": "club",
+      "start": "2021",
       "end": "2023",
       "loan": false,
       "stats": {}
@@ -64,55 +73,91 @@
   ],
   "awards": [
     {
-      "name": "Major League Baseball All-Star Game",
+      "name": "MLB All-Star",
       "year": "2012"
     },
     {
-      "name": "Major League Baseball All-Star Game",
+      "name": "MLB All-Star",
       "year": "2013"
     },
     {
-      "name": "Major League Baseball All-Star Game",
+      "name": "MLB All-Star",
       "year": "2014"
     },
     {
-      "name": "Major League Baseball All-Star Game",
+      "name": "MLB All-Star",
       "year": "2015"
     },
     {
-      "name": "Major League Baseball All-Star Game",
+      "name": "MLB All-Star",
       "year": "2016"
     },
     {
-      "name": "Major League Baseball All-Star Game",
+      "name": "MLB All-Star",
       "year": "2017"
     },
     {
-      "name": "Major League Baseball All-Star Game",
+      "name": "MLB All-Star",
       "year": "2018"
     },
     {
-      "name": "Major League Baseball All-Star Game",
+      "name": "MLB All-Star",
       "year": "2024"
     },
     {
-      "name": "Major League Baseball All-Star Game",
+      "name": "MLB All-Star",
       "year": "2025"
     },
     {
-      "name": "Major League Baseball All-Star Game",
+      "name": "MLB All-Star",
       "year": "2026"
     },
     {
-      "name": "Cy Young Award",
+      "name": "World Series champion",
+      "year": "2018"
+    },
+    {
+      "name": "NL Cy Young Award",
       "year": "2024"
     },
     {
-      "name": "Major League Baseball Comeback Player of the Year Award",
+      "name": "Triple Crown",
       "year": "2024"
     },
     {
-      "name": "Rawlings Gold Glove Award",
+      "name": "All-MLB First Team",
+      "year": "2024"
+    },
+    {
+      "name": "All-MLB First Team",
+      "year": "2026"
+    },
+    {
+      "name": "Gold Glove Award",
+      "year": "2024"
+    },
+    {
+      "name": "NL Comeback Player of the Year",
+      "year": "2024"
+    },
+    {
+      "name": "NL wins leader",
+      "year": "2024"
+    },
+    {
+      "name": "NL ERA leader",
+      "year": "2024"
+    },
+    {
+      "name": "strikeout leader",
+      "year": "2015"
+    },
+    {
+      "name": "strikeout leader",
+      "year": "2017"
+    },
+    {
+      "name": "strikeout leader",
       "year": "2024"
     }
   ],
@@ -142,7 +187,13 @@
   "review": {
     "status": "draft",
     "flags": [
-      "no_club_stats"
+      "positions: pitcher in the infobox, starting pitcher on Wikidata",
+      "teams: Boston Red Sox has 2 spell(s) in the infobox (2017–2019, 2021–2023) and 1 on Wikidata (2017–2023)",
+      "teams: Florida Gulf Coast Eagles baseball 2008–2010 is only on Wikidata",
+      "awards: Major League Baseball All-Star Game (10) is only on Wikidata and left out",
+      "awards: Cy Young Award (1) is only on Wikidata and left out",
+      "awards: Major League Baseball Comeback Player of the Year Award (1) is only on Wikidata and left out",
+      "awards: Rawlings Gold Glove Award (1) is only on Wikidata and left out"
     ],
     "evidence": [
       {
@@ -203,5 +254,19 @@
         "rejected": true
       }
     ]
-  }
+  },
+  "career_stats": [
+    {
+      "scope": "MLB",
+      "stats": {
+        "win_loss": "159-97",
+        "era": "2.95",
+        "strikeouts": "2779"
+      },
+      "as_of": "2026",
+      "through": "2026",
+      "source_url": "https://en.wikipedia.org/wiki/Chris_Sale",
+      "revid": 1388896788
+    }
+  ]
 }

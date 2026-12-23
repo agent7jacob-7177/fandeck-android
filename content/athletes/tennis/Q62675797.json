@@ -1,8 +1,8 @@
 {
   "id": "Q62675797",
-  "name": "Emma Navarro",
   "sport": "tennis",
   "reviewed": false,
+  "name": "Emma Navarro",
   "description": "US American tennis player",
   "birth_date": "2001-05-18",
   "birth_place": "New York City",
@@ -23,16 +23,7 @@
     "licence": "CC BY-SA 4.0",
     "licence_url": "https://creativecommons.org/licenses/by-sa/4.0"
   },
-  "teams": [
-    {
-      "team_id": "Q1619662",
-      "team_name": "United States Billie Jean King Cup team",
-      "kind": "club",
-      "start": "2024",
-      "loan": false,
-      "stats": {}
-    }
-  ],
+  "teams": [],
   "awards": [],
   "facts": [
     {
@@ -99,9 +90,7 @@
   ],
   "review": {
     "status": "draft",
-    "flags": [
-      "no_club_stats"
-    ],
+    "flags": [],
     "evidence": [
       {
         "type": "fact",
@@ -154,5 +143,31 @@
         "quote": "She reached the fourth round in a third major in 2024, with a win over 19th seed Marta Kostyuk. Again Navarro upset defending champion and third seed, Gauff, to reach her second major quarterfinal in a row. Navarro advanced to her first major semifinal with a straight-sets victory over Paula Badosa, subsequently rising to a career-high singles ranking of world No. 8."
       }
     ]
-  }
+  },
+  "career_stats": [
+    {
+      "scope": "Singles",
+      "stats": {
+        "australian_open_titles": "0",
+        "french_open_titles": "0",
+        "wimbledon_titles": "0",
+        "us_open_titles": "0",
+        "singles_titles": "3",
+        "win_loss": "261-158",
+        "best_ranking": "8"
+      },
+      "as_of": "2026-12-12",
+      "source_url": "https://en.wikipedia.org/wiki/Emma_Navarro",
+      "revid": 1391218307
+    },
+    {
+      "scope": "Ranking",
+      "stats": {
+        "current_ranking": "27"
+      },
+      "as_of": "2026-12-07",
+      "source_url": "https://en.wikipedia.org/wiki/Emma_Navarro",
+      "revid": 1391218307
+    }
+  ]
 }

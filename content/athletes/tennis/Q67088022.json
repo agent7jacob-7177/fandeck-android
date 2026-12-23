@@ -1,8 +1,8 @@
 {
   "id": "Q67088022",
-  "name": "Alexandra Eala",
   "sport": "tennis",
   "reviewed": false,
+  "name": "Alexandra Eala",
   "description": "Filipino tennis player",
   "birth_date": "2005-05-23",
   "birth_place": "Quezon City",
@@ -22,16 +22,7 @@
     "credit": "Philippine Sports Commission",
     "licence": "Public domain"
   },
-  "teams": [
-    {
-      "team_id": "Q2120312",
-      "team_name": "Philippines Billie Jean King Cup team",
-      "kind": "club",
-      "start": "2024",
-      "loan": false,
-      "stats": {}
-    }
-  ],
+  "teams": [],
   "awards": [
     {
       "name": "Asia's Most Influential Philippines",
@@ -68,7 +59,6 @@
   "review": {
     "status": "draft",
     "flags": [
-      "no_club_stats",
       "fewer_than_3_facts"
     ],
     "evidence": [
@@ -130,5 +120,31 @@
         "rejected": true
       }
     ]
-  }
+  },
+  "career_stats": [
+    {
+      "scope": "Singles",
+      "stats": {
+        "australian_open_titles": "0",
+        "french_open_titles": "0",
+        "wimbledon_titles": "0",
+        "us_open_titles": "0",
+        "singles_titles": "1",
+        "win_loss": "235-141",
+        "best_ranking": "15"
+      },
+      "as_of": "2026-09-14",
+      "source_url": "https://en.wikipedia.org/wiki/Alexandra_Eala",
+      "revid": 1391833581
+    },
+    {
+      "scope": "Ranking",
+      "stats": {
+        "current_ranking": "15"
+      },
+      "as_of": "2026-11-09",
+      "source_url": "https://en.wikipedia.org/wiki/Alexandra_Eala",
+      "revid": 1391833581
+    }
+  ]
 }

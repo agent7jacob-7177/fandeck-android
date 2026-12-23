@@ -1,8 +1,8 @@
 {
   "id": "Q21621436",
-  "name": "Josh Hart",
   "sport": "basketball",
   "reviewed": false,
+  "name": "Josh Hart",
   "description": "American basketball player (born 1995)",
   "birth_date": "1995-03-06",
   "birth_place": "Silver Spring",
@@ -39,11 +39,113 @@
       "team_id": "Q121783",
       "team_name": "Los Angeles Lakers",
       "kind": "club",
+      "start": "2017",
+      "end": "2019",
+      "loan": false,
+      "stats": {}
+    },
+    {
+      "team_id": "Q1781055",
+      "team_name": "South Bay Lakers",
+      "kind": "club",
+      "start": "2017",
+      "end": "2018",
+      "loan": false,
+      "stats": {}
+    },
+    {
+      "team_id": "Q172339",
+      "team_name": "New Orleans Pelicans",
+      "kind": "club",
+      "start": "2019",
+      "end": "2022",
+      "loan": false,
+      "stats": {}
+    },
+    {
+      "team_id": "Q167253",
+      "team_name": "Portland Trail Blazers",
+      "kind": "club",
+      "start": "2022",
+      "end": "2023",
+      "loan": false,
+      "stats": {}
+    },
+    {
+      "team_id": "Q131364",
+      "team_name": "New York Knicks",
+      "kind": "club",
+      "start": "2023",
       "loan": false,
       "stats": {}
     }
   ],
-  "awards": [],
+  "awards": [
+    {
+      "name": "NBA champion",
+      "year": "2026"
+    },
+    {
+      "name": "NBA Cup champion",
+      "year": "2025"
+    },
+    {
+      "name": "NCAA champion",
+      "year": "2016"
+    },
+    {
+      "name": "Consensus first-team All-American",
+      "year": "2017"
+    },
+    {
+      "name": "Third-team All-American – NABC",
+      "year": "2016"
+    },
+    {
+      "name": "Senior CLASS Award",
+      "year": "2017"
+    },
+    {
+      "name": "Julius Erving Award",
+      "year": "2017"
+    },
+    {
+      "name": "Big East Player of the Year",
+      "year": "2017"
+    },
+    {
+      "name": "Big East co-Defensive Player of the Year",
+      "year": "2017"
+    },
+    {
+      "name": "First-team All-Big East",
+      "year": "2016"
+    },
+    {
+      "name": "First-team All-Big East",
+      "year": "2017"
+    },
+    {
+      "name": "Big East Sixth Man of the Year",
+      "year": "2015"
+    },
+    {
+      "name": "Big East All-Freshman Team",
+      "year": "2014"
+    },
+    {
+      "name": "Big East tournament MOP",
+      "year": "2015"
+    },
+    {
+      "name": "Big East tournament MOP",
+      "year": "2017"
+    },
+    {
+      "name": "Robert V. Geasey Trophy",
+      "year": "2017"
+    }
+  ],
   "facts": [
     {
       "text": "Josh Hart was born on March 6, 1995.",
@@ -92,7 +194,12 @@
   "review": {
     "status": "draft",
     "flags": [
-      "no_club_stats"
+      "teams: Los Angeles Lakers is 2017–2019 in the infobox, ?–? on Wikidata",
+      "teams: South Bay Lakers 2017–2018 is only in the infobox",
+      "teams: New Orleans Pelicans 2019–2022 is only in the infobox",
+      "teams: Portland Trail Blazers 2022–2023 is only in the infobox",
+      "teams: New York Knicks 2023–present is only in the infobox",
+      "teams: Villanova Wildcats men's basketball 2013–2017 is only on Wikidata"
     ],
     "evidence": [
       {
@@ -149,5 +256,20 @@
         "rejected": true
       }
     ]
-  }
+  },
+  "career_stats": [
+    {
+      "scope": "NBA",
+      "stats": {
+        "games": "596",
+        "rebounds_per_game": "7.0",
+        "assists_per_game": "3.4",
+        "points_per_game": "10.5"
+      },
+      "as_of": "2026",
+      "through": "2025–26",
+      "source_url": "https://en.wikipedia.org/wiki/Josh_Hart",
+      "revid": 1392947478
+    }
+  ]
 }

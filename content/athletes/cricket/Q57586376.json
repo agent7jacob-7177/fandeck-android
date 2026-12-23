@@ -1,8 +1,8 @@
 {
   "id": "Q57586376",
-  "name": "Yashasvi Jaiswal",
   "sport": "cricket",
   "reviewed": false,
+  "name": "Yashasvi Jaiswal",
   "description": "Indian cricketer",
   "birth_date": "2001-12-28",
   "birth_place": "Suriyawan",
@@ -17,7 +17,39 @@
     "source_url": "https://en.wikipedia.org/wiki/Yashasvi_Jaiswal",
     "licence": "CC BY-SA 4.0"
   },
-  "teams": [],
+  "photo": {
+    "url": "https://upload.wikimedia.org/wikipedia/commons/f/fd/Yashasvi_Jaiswal_%28cropped%29.jpg",
+    "page_url": "https://commons.wikimedia.org/wiki/File:Yashasvi_Jaiswal_(cropped).jpg",
+    "credit": "Dee03",
+    "licence": "CC BY-SA 4.0",
+    "licence_url": "https://creativecommons.org/licenses/by-sa/4.0"
+  },
+  "teams": [
+    {
+      "team_id": "Q1378539",
+      "team_name": "Mumbai cricket team",
+      "kind": "club",
+      "start": "2018",
+      "loan": false,
+      "stats": {}
+    },
+    {
+      "team_id": "Q1209990",
+      "team_name": "Rajasthan Royals",
+      "kind": "club",
+      "start": "2020",
+      "loan": false,
+      "stats": {}
+    },
+    {
+      "team_id": "Q1143793",
+      "team_name": "India cricket team",
+      "kind": "national",
+      "start": "2023",
+      "loan": false,
+      "stats": {}
+    }
+  ],
   "awards": [],
   "facts": [
     {
@@ -64,13 +96,16 @@
   },
   "sources": [
     "https://www.wikidata.org/wiki/Q57586376",
-    "https://en.wikipedia.org/wiki/Yashasvi_Jaiswal"
+    "https://en.wikipedia.org/wiki/Yashasvi_Jaiswal",
+    "https://commons.wikimedia.org/wiki/File:Yashasvi_Jaiswal_(cropped).jpg"
   ],
   "review": {
     "status": "draft",
     "flags": [
-      "no_photo",
-      "no_teams"
+      "positions: opening batter in the infobox, batter on Wikidata",
+      "teams: Mumbai cricket team 2018–present is only in the infobox",
+      "teams: Rajasthan Royals 2020–present is only in the infobox",
+      "teams: India cricket team 2023–present is only in the infobox"
     ],
     "evidence": [
       {
@@ -127,5 +162,48 @@
         "quote": "On 6 February 2025, Jaiswal made his ODI debut against England. He made 15 runs off 22 balls."
       }
     ]
-  }
+  },
+  "career_stats": [
+    {
+      "scope": "Test",
+      "stats": {
+        "matches": "32",
+        "runs": "2697",
+        "hundreds": "7",
+        "batting_average": "48.14",
+        "wickets": "0"
+      },
+      "source_url": "https://en.wikipedia.org/wiki/Yashasvi_Jaiswal",
+      "revid": 1390742122,
+      "as_of": "2026-12-10"
+    },
+    {
+      "scope": "ODI",
+      "stats": {
+        "matches": "6",
+        "runs": "285",
+        "hundreds": "2",
+        "batting_average": "71.25",
+        "wickets": "0",
+        "five_wicket_hauls": "0"
+      },
+      "source_url": "https://en.wikipedia.org/wiki/Yashasvi_Jaiswal",
+      "revid": 1390742122,
+      "as_of": "2026-12-10"
+    },
+    {
+      "scope": "T20I",
+      "stats": {
+        "matches": "23",
+        "runs": "723",
+        "hundreds": "1",
+        "batting_average": "36.15",
+        "wickets": "0",
+        "five_wicket_hauls": "0"
+      },
+      "source_url": "https://en.wikipedia.org/wiki/Yashasvi_Jaiswal",
+      "revid": 1390742122,
+      "as_of": "2026-12-10"
+    }
+  ]
 }

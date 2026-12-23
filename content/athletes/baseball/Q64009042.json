@@ -36,23 +36,35 @@
   ],
   "awards": [
     {
-      "name": "Major League Baseball All-Star Game",
+      "name": "MLB All-Star",
       "year": "2024"
     },
     {
-      "name": "Major League Baseball All-Star Game",
+      "name": "MLB All-Star",
       "year": "2025"
     },
     {
-      "name": "Major League Baseball All-Star Game",
+      "name": "MLB All-Star",
       "year": "2026"
     },
     {
-      "name": "Rawlings Gold Glove Award",
+      "name": "All-MLB First Team",
       "year": "2024"
     },
     {
-      "name": "Rawlings Gold Glove Award",
+      "name": "All-MLB First Team",
+      "year": "2025"
+    },
+    {
+      "name": "All-MLB First Team",
+      "year": "2026"
+    },
+    {
+      "name": "Gold Glove Award",
+      "year": "2024"
+    },
+    {
+      "name": "Gold Glove Award",
       "year": "2025"
     },
     {
@@ -62,6 +74,14 @@
     {
       "name": "Silver Slugger Award",
       "year": "2025"
+    },
+    {
+      "name": "Silver Slugger Award",
+      "year": "2026"
+    },
+    {
+      "name": "MLB batting champion",
+      "year": "2024"
     }
   ],
   "facts": [
@@ -100,7 +120,9 @@
   "review": {
     "status": "draft",
     "flags": [
-      "no_club_stats"
+      "awards: Major League Baseball All-Star Game (3) is only on Wikidata and left out",
+      "awards: Rawlings Gold Glove Award (2) is only on Wikidata and left out",
+      "awards: Silver Slugger Award is 2024, 2025, 2026 in the infobox, 2024, 2025 on Wikidata"
     ],
     "evidence": [
       {
@@ -159,5 +181,19 @@
         "rejected": true
       }
     ]
-  }
+  },
+  "career_stats": [
+    {
+      "scope": "MLB",
+      "stats": {
+        "batting_average": ".288",
+        "home_runs": "123",
+        "rbi": "427"
+      },
+      "as_of": "2026",
+      "through": "2026",
+      "source_url": "https://en.wikipedia.org/wiki/Bobby_Witt_Jr.",
+      "revid": 1389501979
+    }
+  ]
 }

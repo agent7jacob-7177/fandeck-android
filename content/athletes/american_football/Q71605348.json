@@ -27,15 +27,92 @@
   },
   "teams": [
     {
-      "team_id": "Q6460028",
-      "team_name": "LSU Tigers football",
+      "team_id": "Q223511",
+      "team_name": "Cincinnati Bengals",
       "kind": "club",
-      "start": "2018",
+      "start": "2021",
       "loan": false,
       "stats": {}
     }
   ],
-  "awards": [],
+  "awards": [
+    {
+      "name": "NFL Offensive Rookie of the Year",
+      "year": "2021"
+    },
+    {
+      "name": "First-team All-Pro",
+      "year": "2024"
+    },
+    {
+      "name": "First-team All-Pro",
+      "year": "2025"
+    },
+    {
+      "name": "Second-team All-Pro",
+      "year": "2021"
+    },
+    {
+      "name": "Pro Bowl",
+      "year": "2021"
+    },
+    {
+      "name": "Pro Bowl",
+      "year": "2022"
+    },
+    {
+      "name": "Pro Bowl",
+      "year": "2023"
+    },
+    {
+      "name": "Pro Bowl",
+      "year": "2024"
+    },
+    {
+      "name": "Pro Bowl",
+      "year": "2025"
+    },
+    {
+      "name": "NFL receptions leader",
+      "year": "2024"
+    },
+    {
+      "name": "NFL receiving yards leader",
+      "year": "2024"
+    },
+    {
+      "name": "NFL receiving touchdowns leader",
+      "year": "2024"
+    },
+    {
+      "name": "PFWA All-Rookie Team",
+      "year": "2021"
+    },
+    {
+      "name": "CFP national champion",
+      "year": "2019"
+    },
+    {
+      "name": "Fred Biletnikoff Award",
+      "year": "2019"
+    },
+    {
+      "name": "Unanimous All-American",
+      "year": "2019"
+    },
+    {
+      "name": "NCAA receiving yards leader",
+      "year": "2019"
+    },
+    {
+      "name": "NCAA receiving touchdowns leader",
+      "year": "2019"
+    },
+    {
+      "name": "First-team All-SEC",
+      "year": "2019"
+    }
+  ],
   "facts": [
     {
       "text": "Ja'Marr Chase was born on March 1, 2000.",
@@ -74,12 +151,14 @@
   "sources": [
     "https://www.wikidata.org/wiki/Q71605348",
     "https://en.wikipedia.org/wiki/Ja'Marr_Chase",
-    "https://commons.wikimedia.org/wiki/File:Ja%27Marr_Chase.jpg"
+    "https://commons.wikimedia.org/wiki/File:Ja%27Marr_Chase.jpg",
+    "https://en.wikipedia.org/wiki/Ja%27Marr_Chase"
   ],
   "review": {
     "status": "draft",
     "flags": [
-      "no_club_stats"
+      "teams: Cincinnati Bengals 2021–present is only in the infobox",
+      "teams: LSU Tigers football 2018–present is only on Wikidata and left out"
     ],
     "evidence": [
       {
@@ -137,5 +216,19 @@
         "rejected": true
       }
     ]
-  }
+  },
+  "career_stats": [
+    {
+      "scope": "NFL",
+      "stats": {
+        "receptions": "618",
+        "receiving_yards": "8134",
+        "receiving_touchdowns": "62"
+      },
+      "as_of": "2026",
+      "through": "2026 week 15",
+      "source_url": "https://en.wikipedia.org/wiki/Ja%27Marr_Chase",
+      "revid": 1392756879
+    }
+  ]
 }

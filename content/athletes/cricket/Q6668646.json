@@ -1,15 +1,17 @@
 {
   "id": "Q6668646",
-  "name": "KL Rahul",
   "sport": "cricket",
   "reviewed": false,
+  "name": "KL Rahul",
   "description": "Indian cricket player",
   "birth_date": "1992-04-18",
   "birth_place": "Bengaluru",
   "countries": [
     "India"
   ],
-  "positions": [],
+  "positions": [
+    "wicket-keeper"
+  ],
   "intro": {
     "text": "Kannaur Lokesh Rahul is an Indian cricketer who plays for the Indian national team. He is currently the vice-captain of the Indian cricket team in the Test and ODI formats. Rahul represents the Karnataka cricket team in Indian domestic cricket and is the captain of Delhi Capitals in the Indian Premier League.",
     "source_url": "https://en.wikipedia.org/wiki/KL_Rahul",
@@ -41,15 +43,6 @@
       "stats": {}
     },
     {
-      "team_id": "Q1143793",
-      "team_name": "India national cricket team",
-      "kind": "national",
-      "start": "2014",
-      "end": "2018",
-      "loan": false,
-      "stats": {}
-    },
-    {
       "team_id": "Q1518836",
       "team_name": "Sunrisers Hyderabad",
       "kind": "club",
@@ -59,11 +52,19 @@
       "stats": {}
     },
     {
+      "team_id": "Q1143793",
+      "team_name": "India national cricket team",
+      "kind": "national",
+      "start": "2014",
+      "loan": false,
+      "stats": {}
+    },
+    {
       "team_id": "Q1156897",
       "team_name": "Royal Challengers Bengaluru",
       "kind": "club",
       "start": "2016",
-      "end": "2017",
+      "end": "2016",
       "loan": false,
       "stats": {}
     },
@@ -81,6 +82,15 @@
       "team_name": "Lucknow Super Giants",
       "kind": "club",
       "start": "2022",
+      "end": "2024",
+      "loan": false,
+      "stats": {}
+    },
+    {
+      "team_id": "Q738648",
+      "team_name": "Delhi Capitals",
+      "kind": "club",
+      "start": "2025",
       "loan": false,
       "stats": {}
     }
@@ -128,7 +138,10 @@
   "review": {
     "status": "draft",
     "flags": [
-      "no_club_stats"
+      "teams: Royal Challengers Bangalore is 2016–2016 in the infobox, 2016–2017 on Wikidata",
+      "teams: Lucknow Super Giants is 2022–2024 in the infobox, 2022–present on Wikidata",
+      "teams: Delhi Capitals 2025–present is only in the infobox",
+      "teams: India cricket team is 2014–present in the infobox, 2014–2018 on Wikidata"
     ],
     "evidence": [
       {
@@ -186,5 +199,43 @@
         "rejected": true
       }
     ]
-  }
+  },
+  "career_stats": [
+    {
+      "scope": "Test",
+      "stats": {
+        "matches": "71",
+        "runs": "4424",
+        "hundreds": "13",
+        "batting_average": "37.49"
+      },
+      "source_url": "https://en.wikipedia.org/wiki/KL_Rahul",
+      "revid": 1392053453,
+      "as_of": "2026-12-17"
+    },
+    {
+      "scope": "ODI",
+      "stats": {
+        "matches": "104",
+        "runs": "3570",
+        "hundreds": "9",
+        "batting_average": "51.73"
+      },
+      "source_url": "https://en.wikipedia.org/wiki/KL_Rahul",
+      "revid": 1392053453,
+      "as_of": "2026-12-17"
+    },
+    {
+      "scope": "T20I",
+      "stats": {
+        "matches": "72",
+        "runs": "2265",
+        "hundreds": "2",
+        "batting_average": "37.75"
+      },
+      "source_url": "https://en.wikipedia.org/wiki/KL_Rahul",
+      "revid": 1392053453,
+      "as_of": "2026-12-17"
+    }
+  ]
 }

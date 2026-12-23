@@ -1,8 +1,8 @@
 {
   "id": "Q13990552",
-  "name": "Q13990552",
   "sport": "tennis",
   "reviewed": false,
+  "name": "Alexander Zverev",
   "description": "German tennis player (born 1997)",
   "birth_date": "1997-04-20",
   "birth_place": "Hamburg",
@@ -23,23 +23,16 @@
     "licence": "CC BY-SA 2.0",
     "licence_url": "https://creativecommons.org/licenses/by-sa/2.0"
   },
-  "teams": [
+  "teams": [],
+  "awards": [
     {
-      "team_id": "Q401869",
-      "team_name": "Germany Davis Cup team",
-      "kind": "club",
-      "loan": false,
-      "stats": {}
+      "name": "French Open champion",
+      "year": "2026"
     },
     {
-      "team_id": "Q2045554",
-      "team_name": "Uhlenhorster HC",
-      "kind": "club",
-      "loan": false,
-      "stats": {}
-    }
-  ],
-  "awards": [
+      "name": "US Open champion",
+      "year": "2026"
+    },
     {
       "name": "ATP Tour Awards",
       "year": "2015"
@@ -81,7 +74,6 @@
   "review": {
     "status": "draft",
     "flags": [
-      "no_club_stats",
       "fewer_than_3_facts"
     ],
     "evidence": [
@@ -143,5 +135,31 @@
         "rejected": true
       }
     ]
-  }
+  },
+  "career_stats": [
+    {
+      "scope": "Singles",
+      "stats": {
+        "australian_open_titles": "0",
+        "french_open_titles": "1",
+        "wimbledon_titles": "0",
+        "us_open_titles": "1",
+        "singles_titles": "26",
+        "win_loss": "590-242",
+        "best_ranking": "1"
+      },
+      "as_of": "2026-12-14",
+      "source_url": "https://en.wikipedia.org/wiki/Alexander_Zverev",
+      "revid": 1392926852
+    },
+    {
+      "scope": "Ranking",
+      "stats": {
+        "current_ranking": "1"
+      },
+      "as_of": "2026-11-02",
+      "source_url": "https://en.wikipedia.org/wiki/Alexander_Zverev",
+      "revid": 1392926852
+    }
+  ]
 }

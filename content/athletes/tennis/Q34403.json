@@ -1,8 +1,8 @@
 {
   "id": "Q34403",
-  "name": "Madison Keys",
   "sport": "tennis",
   "reviewed": false,
+  "name": "Madison Keys",
   "description": "US American tennis player",
   "birth_date": "1995-02-17",
   "birth_place": "Rock Island",
@@ -23,17 +23,13 @@
     "licence": "CC BY-SA 4.0",
     "licence_url": "https://creativecommons.org/licenses/by-sa/4.0"
   },
-  "teams": [
+  "teams": [],
+  "awards": [
     {
-      "team_id": "Q1619662",
-      "team_name": "United States Billie Jean King Cup team",
-      "kind": "club",
-      "start": "2014",
-      "loan": false,
-      "stats": {}
+      "name": "Australian Open champion",
+      "year": "2025"
     }
   ],
-  "awards": [],
   "facts": [
     {
       "text": "Madison Keys was born on February 17, 1995, in Rock Island, Illinois.",
@@ -79,9 +75,7 @@
   ],
   "review": {
     "status": "draft",
-    "flags": [
-      "no_club_stats"
-    ],
+    "flags": [],
     "evidence": [
       {
         "type": "fact",
@@ -138,5 +132,31 @@
         "quote": "Keys won her first major title at the 2025 Australian Open, defeating world No. 2 Iga Świątek and world No. 1 Aryna Sabalenka consecutively."
       }
     ]
-  }
+  },
+  "career_stats": [
+    {
+      "scope": "Singles",
+      "stats": {
+        "australian_open_titles": "1",
+        "french_open_titles": "0",
+        "wimbledon_titles": "0",
+        "us_open_titles": "0",
+        "singles_titles": "11",
+        "win_loss": "456-249",
+        "best_ranking": "5"
+      },
+      "as_of": "2026-11-16",
+      "source_url": "https://en.wikipedia.org/wiki/Madison_Keys",
+      "revid": 1392520829
+    },
+    {
+      "scope": "Ranking",
+      "stats": {
+        "current_ranking": "19"
+      },
+      "as_of": "2026-11-16",
+      "source_url": "https://en.wikipedia.org/wiki/Madison_Keys",
+      "revid": 1392520829
+    }
+  ]
 }

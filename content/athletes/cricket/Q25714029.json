@@ -1,15 +1,17 @@
 {
   "id": "Q25714029",
-  "name": "Jofra Archer",
   "sport": "cricket",
   "reviewed": false,
+  "name": "Jofra Archer",
   "description": "Barbadian-English cricketer",
   "birth_date": "1995-04-01",
   "birth_place": "Bridgetown",
   "countries": [
-    "Barbados"
+    "England"
   ],
-  "positions": [],
+  "positions": [
+    "bowler"
+  ],
   "intro": {
     "text": "Jofra Chioke Archer is an English cricketer who represents England in all formats as a right-arm fast bowler. In domestic cricket he plays for Sussex as well as a number of T20 franchises. Archer was a member of the England squad that won the 2019 Cricket World Cup. In April 2020, Archer was named as one of the Wisden Cricketers of the Year.",
     "source_url": "https://en.wikipedia.org/wiki/Jofra_Archer",
@@ -45,6 +47,7 @@
       "team_name": "Hobart Hurricanes",
       "kind": "club",
       "start": "2017",
+      "end": "2019",
       "loan": false,
       "stats": {}
     },
@@ -53,6 +56,7 @@
       "team_name": "Quetta Gladiators",
       "kind": "club",
       "start": "2018",
+      "end": "2018",
       "loan": false,
       "stats": {}
     },
@@ -61,6 +65,49 @@
       "team_name": "Rajasthan Royals",
       "kind": "club",
       "start": "2018",
+      "end": "2020",
+      "loan": false,
+      "stats": {}
+    },
+    {
+      "team_id": "Q1321565",
+      "team_name": "England cricket team",
+      "kind": "national",
+      "start": "2019",
+      "loan": false,
+      "stats": {}
+    },
+    {
+      "team_id": "Q85802359",
+      "team_name": "Southern Brave",
+      "kind": "club",
+      "start": "2021",
+      "loan": false,
+      "stats": {}
+    },
+    {
+      "team_id": "Q115516370",
+      "team_name": "MI Cape Town",
+      "kind": "club",
+      "start": "2022",
+      "end": "2023",
+      "loan": false,
+      "stats": {}
+    },
+    {
+      "team_id": "Q1195237",
+      "team_name": "Mumbai Indians",
+      "kind": "club",
+      "start": "2022",
+      "end": "2023",
+      "loan": false,
+      "stats": {}
+    },
+    {
+      "team_id": "Q1209990",
+      "team_name": "Rajasthan Royals",
+      "kind": "club",
+      "start": "2025",
       "loan": false,
       "stats": {}
     }
@@ -129,7 +176,14 @@
   "review": {
     "status": "draft",
     "flags": [
-      "no_club_stats"
+      "teams: Hobart Hurricanes is 2017–2019 in the infobox, 2017–present on Wikidata",
+      "teams: Quetta Gladiators is 2018–2018 in the infobox, 2018–present on Wikidata",
+      "teams: Rajasthan Royals has 2 spell(s) in the infobox (2018–2020, 2025–present) and 1 on Wikidata (2018–present)",
+      "teams: Southern Brave 2021–present is only in the infobox",
+      "teams: MI Cape Town 2022–2023 is only in the infobox",
+      "teams: Mumbai Indians 2022–2023 is only in the infobox",
+      "teams: England cricket team 2019–present is only in the infobox",
+      "countries: England in the infobox, Barbados on Wikidata"
     ],
     "evidence": [
       {
@@ -185,5 +239,52 @@
         "rejected": true
       }
     ]
-  }
+  },
+  "career_stats": [
+    {
+      "scope": "Test",
+      "stats": {
+        "matches": "24",
+        "runs": "374",
+        "hundreds": "0",
+        "batting_average": "11.68",
+        "wickets": "84",
+        "bowling_average": "29.34",
+        "five_wicket_hauls": "4"
+      },
+      "source_url": "https://en.wikipedia.org/wiki/Jofra_Archer",
+      "revid": 1392693348,
+      "as_of": "2026-12-21"
+    },
+    {
+      "scope": "ODI",
+      "stats": {
+        "matches": "45",
+        "runs": "239",
+        "hundreds": "0",
+        "batting_average": "15.93",
+        "wickets": "73",
+        "bowling_average": "27.27",
+        "five_wicket_hauls": "1"
+      },
+      "source_url": "https://en.wikipedia.org/wiki/Jofra_Archer",
+      "revid": 1392693348,
+      "as_of": "2026-12-21"
+    },
+    {
+      "scope": "T20I",
+      "stats": {
+        "matches": "51",
+        "runs": "129",
+        "hundreds": "0",
+        "batting_average": "11.72",
+        "wickets": "68",
+        "bowling_average": "23.00",
+        "five_wicket_hauls": "0"
+      },
+      "source_url": "https://en.wikipedia.org/wiki/Jofra_Archer",
+      "revid": 1392693348,
+      "as_of": "2026-12-21"
+    }
+  ]
 }

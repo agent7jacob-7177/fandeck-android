@@ -1,15 +1,17 @@
 {
   "id": "Q21621705",
-  "name": "Ishan Kishan",
   "sport": "cricket",
   "reviewed": false,
+  "name": "Ishan Kishan",
   "description": "Indian cricketer",
   "birth_date": "1998-07-18",
   "birth_place": "Patna",
   "countries": [
     "India"
   ],
-  "positions": [],
+  "positions": [
+    "wicket-keeper"
+  ],
   "intro": {
     "text": "Ishan Pranav Kumar Pandey Kishan is an Indian International cricketer who plays for the Indian national cricket team. He plays as for the Sunrisers Hyderabad In the Indian Premier League. He made his international debut in March 2021 against England. He captains Jharkhand in domestic cricket and was stand-in captain for Sunrisers Hyderabad in Indian Premier League in the absence of full-time captain Pat Cummins for the first half of the 2026 season.",
     "source_url": "https://en.wikipedia.org/wiki/Ishan_Kishan",
@@ -27,7 +29,7 @@
       "team_id": "Q1705938",
       "team_name": "Jharkhand cricket team",
       "kind": "club",
-      "start": "2014",
+      "start": "2013",
       "loan": false,
       "stats": {}
     },
@@ -45,6 +47,7 @@
       "team_name": "Mumbai Indians",
       "kind": "club",
       "start": "2018",
+      "end": "2024",
       "loan": false,
       "stats": {}
     },
@@ -53,6 +56,23 @@
       "team_name": "India national cricket team",
       "kind": "national",
       "start": "2021",
+      "loan": false,
+      "stats": {}
+    },
+    {
+      "team_id": "Q1518836",
+      "team_name": "Sunrisers Hyderabad",
+      "kind": "club",
+      "start": "2025",
+      "loan": false,
+      "stats": {}
+    },
+    {
+      "team_id": "Q3344790",
+      "team_name": "Nottinghamshire County Cricket Club",
+      "kind": "club",
+      "start": "2025",
+      "end": "2025",
       "loan": false,
       "stats": {}
     }
@@ -109,7 +129,10 @@
   "review": {
     "status": "draft",
     "flags": [
-      "no_club_stats"
+      "teams: Jharkhand cricket team is 2013–present in the infobox, 2014–present on Wikidata",
+      "teams: Mumbai Indians is 2018–2024 in the infobox, 2018–present on Wikidata",
+      "teams: Sunrisers Hyderabad 2025–present is only in the infobox",
+      "teams: Nottinghamshire County Cricket Club 2025–2025 is only in the infobox"
     ],
     "evidence": [
       {
@@ -166,5 +189,43 @@
         "quote": "He made his debut against Yorkshire at Trent Bridge on 22 June 2025, scoring 87 off 98 balls"
       }
     ]
-  }
+  },
+  "career_stats": [
+    {
+      "scope": "Test",
+      "stats": {
+        "matches": "2",
+        "runs": "78",
+        "hundreds": "0",
+        "batting_average": "78.00"
+      },
+      "source_url": "https://en.wikipedia.org/wiki/Ishan_Kishan",
+      "revid": 1392846011,
+      "as_of": "2026-12-22"
+    },
+    {
+      "scope": "ODI",
+      "stats": {
+        "matches": "32",
+        "runs": "1107",
+        "hundreds": "2",
+        "batting_average": "42.57"
+      },
+      "source_url": "https://en.wikipedia.org/wiki/Ishan_Kishan",
+      "revid": 1392846011,
+      "as_of": "2026-12-22"
+    },
+    {
+      "scope": "T20I",
+      "stats": {
+        "matches": "69",
+        "runs": "2016",
+        "hundreds": "1",
+        "batting_average": "31.01"
+      },
+      "source_url": "https://en.wikipedia.org/wiki/Ishan_Kishan",
+      "revid": 1392846011,
+      "as_of": "2026-12-22"
+    }
+  ]
 }

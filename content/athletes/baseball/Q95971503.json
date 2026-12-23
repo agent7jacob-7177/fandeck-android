@@ -36,19 +36,44 @@
   ],
   "awards": [
     {
-      "name": "Rawlings Gold Glove Award"
+      "name": "MLB All-Star",
+      "year": "2025"
+    },
+    {
+      "name": "MLB All-Star",
+      "year": "2026"
+    },
+    {
+      "name": "National League Most Valuable Player",
+      "year": "2026"
+    },
+    {
+      "name": "All-MLB First Team",
+      "year": "2026"
+    },
+    {
+      "name": "Gold Glove Award",
+      "year": "2025"
+    },
+    {
+      "name": "Gold Glove Award",
+      "year": "2026"
+    },
+    {
+      "name": "Silver Slugger Award",
+      "year": "2026"
+    },
+    {
+      "name": "NL Hank Aaron Award",
+      "year": "2026"
+    },
+    {
+      "name": "NL home run leader",
+      "year": "2026"
     },
     {
       "name": "Player of the Year",
       "year": "2026-10-28"
-    },
-    {
-      "name": "Hank Aaron Award",
-      "year": "2026-11-11"
-    },
-    {
-      "name": "Major League Baseball Most Valuable Player Award",
-      "year": "2026-11-12"
     }
   ],
   "facts": [
@@ -89,7 +114,10 @@
   "review": {
     "status": "draft",
     "flags": [
-      "no_club_stats"
+      "positions: center fielder in the infobox, outfielder on Wikidata",
+      "awards: Rawlings Gold Glove Award (1) is only on Wikidata and left out",
+      "awards: Hank Aaron Award (1) is only on Wikidata and left out",
+      "awards: Major League Baseball Most Valuable Player Award (1) is only on Wikidata and left out"
     ],
     "evidence": [
       {
@@ -148,5 +176,19 @@
         "rejected": true
       }
     ]
-  }
+  },
+  "career_stats": [
+    {
+      "scope": "MLB",
+      "stats": {
+        "batting_average": ".255",
+        "home_runs": "86",
+        "rbi": "250"
+      },
+      "as_of": "2026",
+      "through": "2026",
+      "source_url": "https://en.wikipedia.org/wiki/Pete_Crow-Armstrong",
+      "revid": 1391813594
+    }
+  ]
 }

@@ -1,13 +1,13 @@
 {
   "id": "Q64849968",
-  "name": "Emma Raducanu",
   "sport": "tennis",
   "reviewed": false,
+  "name": "Emma Raducanu",
   "description": "British tennis player (born 2002)",
   "birth_date": "2002-11-13",
   "birth_place": "Toronto",
   "countries": [
-    "United Kingdom"
+    "Great Britain"
   ],
   "positions": [],
   "height_cm": 175,
@@ -23,16 +23,12 @@
     "licence": "CC BY-SA 4.0",
     "licence_url": "https://creativecommons.org/licenses/by-sa/4.0"
   },
-  "teams": [
-    {
-      "team_id": "Q744870",
-      "team_name": "Great Britain Billie Jean King Cup team",
-      "kind": "club",
-      "loan": false,
-      "stats": {}
-    }
-  ],
+  "teams": [],
   "awards": [
+    {
+      "name": "US Open champion",
+      "year": "2021"
+    },
     {
       "name": "BBC Sports Personality of the Year Award",
       "year": "2021"
@@ -90,7 +86,7 @@
   "review": {
     "status": "draft",
     "flags": [
-      "no_club_stats",
+      "countries: Great Britain in the infobox, United Kingdom on Wikidata",
       "fewer_than_3_facts"
     ],
     "evidence": [
@@ -150,5 +146,31 @@
         "quote": "In February, Raducanu played as the top-seed at the 2026 Transylvania Open and reached her first final at a WTA Tour event, and a new professional final since her triumph at 2021 US Open."
       }
     ]
-  }
+  },
+  "career_stats": [
+    {
+      "scope": "Singles",
+      "stats": {
+        "australian_open_titles": "0",
+        "french_open_titles": "0",
+        "wimbledon_titles": "0",
+        "us_open_titles": "1",
+        "singles_titles": "1",
+        "win_loss": "158-94",
+        "best_ranking": "10"
+      },
+      "as_of": "2026-12-21",
+      "source_url": "https://en.wikipedia.org/wiki/Emma_Raducanu",
+      "revid": 1392673548
+    },
+    {
+      "scope": "Ranking",
+      "stats": {
+        "current_ranking": "107"
+      },
+      "as_of": "2026-12-21",
+      "source_url": "https://en.wikipedia.org/wiki/Emma_Raducanu",
+      "revid": 1392673548
+    }
+  ]
 }

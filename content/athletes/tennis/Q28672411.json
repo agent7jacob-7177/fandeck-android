@@ -1,8 +1,8 @@
 {
   "id": "Q28672411",
-  "name": "Maja Chwalińska",
   "sport": "tennis",
   "reviewed": false,
+  "name": "Maja Chwalińska",
   "description": "Polish female tennis player",
   "birth_date": "2001-10-11",
   "birth_place": "Miechów",
@@ -23,16 +23,7 @@
     "licence": "CC BY-SA 2.0",
     "licence_url": "https://creativecommons.org/licenses/by-sa/2.0"
   },
-  "teams": [
-    {
-      "team_id": "Q1568997",
-      "team_name": "Polnische Billie-Jean-King-Cup-Mannschaft",
-      "kind": "club",
-      "start": "2019",
-      "loan": false,
-      "stats": {}
-    }
-  ],
+  "teams": [],
   "awards": [],
   "facts": [
     {
@@ -73,9 +64,7 @@
   ],
   "review": {
     "status": "draft",
-    "flags": [
-      "no_club_stats"
-    ],
+    "flags": [],
     "evidence": [
       {
         "type": "fact",
@@ -133,5 +122,31 @@
         "quote": "Chwalińska qualified for her first main draw at the 2022 Wimbledon Championships"
       }
     ]
-  }
+  },
+  "career_stats": [
+    {
+      "scope": "Singles",
+      "stats": {
+        "australian_open_titles": "0",
+        "french_open_titles": "0",
+        "wimbledon_titles": "0",
+        "us_open_titles": "0",
+        "singles_titles": "1",
+        "win_loss": "287-147",
+        "best_ranking": "11"
+      },
+      "as_of": "2026-11-11",
+      "source_url": "https://en.wikipedia.org/wiki/Maja_Chwali%C5%84ska",
+      "revid": 1390032270
+    },
+    {
+      "scope": "Ranking",
+      "stats": {
+        "current_ranking": "12"
+      },
+      "as_of": "2026-11-09",
+      "source_url": "https://en.wikipedia.org/wiki/Maja_Chwali%C5%84ska",
+      "revid": 1390032270
+    }
+  ]
 }

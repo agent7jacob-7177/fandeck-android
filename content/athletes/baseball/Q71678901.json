@@ -2,13 +2,15 @@
   "id": "Q71678901",
   "sport": "baseball",
   "reviewed": false,
-  "name": "Rōki Sasaki",
+  "name": "Roki Sasaki",
   "description": "Japanese baseball player",
   "birth_date": "2001-11-03",
   "countries": [
     "Japan"
   ],
-  "positions": [],
+  "positions": [
+    "pitcher"
+  ],
   "intro": {
     "text": "Roki Sasaki  is a Japanese professional baseball pitcher for the Los Angeles Dodgers of Major League Baseball (MLB). Nicknamed \"The Monster of the Reiwa Era\" , he had previously played in Nippon Professional Baseball (NPB) for the Chiba Lotte Marines. He made his NPB debut in 2021 for the Marines.",
     "source_url": "https://en.wikipedia.org/wiki/Roki_Sasaki",
@@ -26,7 +28,7 @@
       "team_id": "Q484151",
       "team_name": "Chiba Lotte Marines",
       "kind": "club",
-      "start": "2019",
+      "start": "2021",
       "end": "2024",
       "loan": false,
       "stats": {}
@@ -40,7 +42,24 @@
       "stats": {}
     }
   ],
-  "awards": [],
+  "awards": [
+    {
+      "name": "NPB All-Star",
+      "year": "2022"
+    },
+    {
+      "name": "NPB All-Star",
+      "year": "2023"
+    },
+    {
+      "name": "Chiba City Special Award \"New Era Hometown Impressive Award\"",
+      "year": "2022"
+    },
+    {
+      "name": "World Series champion",
+      "year": "2025"
+    }
+  ],
   "facts": [
     {
       "text": "Rōki Sasaki was born on November 3, 2001, in Rikuzentakata, Iwate Prefecture.",
@@ -74,10 +93,13 @@
     "https://en.wikipedia.org/wiki/Roki_Sasaki",
     "https://commons.wikimedia.org/wiki/File:%E4%BD%90%E3%80%85%E6%9C%A8%E6%9C%97%E5%B8%8C_MLB_Tokyo_Series_by_Guggenheim_Pre-season_games_Los_Angeles_Dodgers_vs_%E8%AA%AD%E5%A3%B2%E3%82%B8%E3%83%A3%E3%82%A4%E3%82%A2%E3%83%B3%E3%83%84_%E6%9D%B1%E4%BA%AC%E3%83%89%E3%83%BC%E3%83%A0_2025%E5%B9%B43%E6%9C%8815%E6%97%A5%E3%81%AE%E6%9D%B1%E4%BA%AC_202503151741_DSCN2909.jpg"
   ],
+  "birth_place": "Rikuzentakata",
   "review": {
     "status": "draft",
     "flags": [
-      "no_club_stats",
+      "teams: Chiba Lotte Marines is 2021–2024 in the infobox, 2019–2024 on Wikidata",
+      "birth_place: Rikuzentakata in the infobox, None on Wikidata",
+      "name: 'Rōki Sasaki' on Wikidata, 'Roki Sasaki' in the approved list",
       "fewer_than_3_facts"
     ],
     "evidence": [
@@ -132,5 +154,31 @@
         "rejected": true
       }
     ]
-  }
+  },
+  "career_stats": [
+    {
+      "scope": "NPB",
+      "stats": {
+        "win_loss": "29-15",
+        "era": "2.10",
+        "strikeouts": "505"
+      },
+      "as_of": "2024",
+      "through": "2024",
+      "source_url": "https://en.wikipedia.org/wiki/Roki_Sasaki",
+      "revid": 1387879569
+    },
+    {
+      "scope": "MLB",
+      "stats": {
+        "win_loss": "6-6",
+        "era": "4.48",
+        "strikeouts": "151"
+      },
+      "as_of": "2026",
+      "through": "2026",
+      "source_url": "https://en.wikipedia.org/wiki/Roki_Sasaki",
+      "revid": 1387879569
+    }
+  ]
 }

@@ -27,6 +27,15 @@
   },
   "teams": [
     {
+      "team_id": "Q271880",
+      "team_name": "Detroit Lions",
+      "kind": "club",
+      "start": "2009",
+      "end": "2020",
+      "loan": false,
+      "stats": {}
+    },
+    {
       "team_id": "Q337377",
       "team_name": "Los Angeles Rams",
       "kind": "club",
@@ -35,7 +44,48 @@
       "stats": {}
     }
   ],
-  "awards": [],
+  "awards": [
+    {
+      "name": "Super Bowl champion",
+      "year": "2022"
+    },
+    {
+      "name": "NFL Most Valuable Player",
+      "year": "2025"
+    },
+    {
+      "name": "NFL Comeback Player of the Year",
+      "year": "2011"
+    },
+    {
+      "name": "First-team All-Pro",
+      "year": "2025"
+    },
+    {
+      "name": "Pro Bowl",
+      "year": "2014"
+    },
+    {
+      "name": "Pro Bowl",
+      "year": "2023"
+    },
+    {
+      "name": "Pro Bowl",
+      "year": "2025"
+    },
+    {
+      "name": "NFL passing touchdowns leader",
+      "year": "2025"
+    },
+    {
+      "name": "NFL passing yards leader",
+      "year": "2025"
+    },
+    {
+      "name": "First-team All-American",
+      "year": "2008"
+    }
+  ],
   "facts": [
     {
       "text": "Matthew Stafford was selected first overall by the Detroit Lions in the 2009 NFL draft.",
@@ -92,7 +142,7 @@
   "review": {
     "status": "draft",
     "flags": [
-      "no_club_stats"
+      "teams: Detroit Lions 2009–2020 is only in the infobox"
     ],
     "evidence": [
       {
@@ -142,5 +192,22 @@
         "quote": "In 2025, Stafford led the league in passing yards and touchdowns for the first time in his career"
       }
     ]
-  }
+  },
+  "career_stats": [
+    {
+      "scope": "NFL",
+      "stats": {
+        "passing_touchdowns": "445",
+        "passing_interceptions": "209",
+        "passing_yards": "67821",
+        "passer_rating": "92.3",
+        "rushing_yards": "1380",
+        "rushing_touchdowns": "15"
+      },
+      "as_of": "2026",
+      "through": "2026 week 15",
+      "source_url": "https://en.wikipedia.org/wiki/Matthew_Stafford",
+      "revid": 1392782640
+    }
+  ]
 }

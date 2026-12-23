@@ -1,19 +1,28 @@
 {
   "id": "Q7418593",
-  "name": "Sanju Samson",
   "sport": "cricket",
   "reviewed": false,
+  "name": "Sanju Samson",
   "description": "Indian cricketer",
   "birth_date": "1994-11-11",
   "birth_place": "Thiruvananthapuram",
   "countries": [
     "India"
   ],
-  "positions": [],
+  "positions": [
+    "wicket-keeper"
+  ],
   "intro": {
     "text": "Sanju Viswanath Samson is an Indian cricketer who plays for the India national cricket team in the T20I format. He was part of the 2024 and 2026 T20 World Cup winning teams, including a Player of the Tournament performance in 2026. He plays for Chennai Super Kings in the IPL and for the Kerala cricket team domestically.",
     "source_url": "https://en.wikipedia.org/wiki/Sanju_Samson",
     "licence": "CC BY-SA 4.0"
+  },
+  "photo": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/03/Sanju.Samson.jpg/960px-Sanju.Samson.jpg",
+    "page_url": "https://commons.wikimedia.org/wiki/File:Sanju.Samson.jpg",
+    "credit": "Anand Anil",
+    "licence": "CC BY-SA 4.0",
+    "licence_url": "https://creativecommons.org/licenses/by-sa/4.0"
   },
   "teams": [
     {
@@ -29,7 +38,7 @@
       "team_name": "Kolkata Knight Riders",
       "kind": "club",
       "start": "2012",
-      "end": "2013",
+      "end": "2012",
       "loan": false,
       "stats": {}
     },
@@ -43,6 +52,14 @@
       "stats": {}
     },
     {
+      "team_id": "Q1143793",
+      "team_name": "India national cricket team",
+      "kind": "national",
+      "start": "2015",
+      "loan": false,
+      "stats": {}
+    },
+    {
       "team_id": "Q738648",
       "team_name": "Delhi Capitals",
       "kind": "club",
@@ -52,9 +69,19 @@
       "stats": {}
     },
     {
-      "team_id": "Q1143793",
-      "team_name": "India national cricket team",
-      "kind": "national",
+      "team_id": "Q1209990",
+      "team_name": "Rajasthan Royals",
+      "kind": "club",
+      "start": "2018",
+      "end": "2025",
+      "loan": false,
+      "stats": {}
+    },
+    {
+      "team_id": "Q1292535",
+      "team_name": "Chennai Super Kings",
+      "kind": "club",
+      "start": "2026",
       "loan": false,
       "stats": {}
     }
@@ -93,13 +120,17 @@
   },
   "sources": [
     "https://www.wikidata.org/wiki/Q7418593",
-    "https://en.wikipedia.org/wiki/Sanju_Samson"
+    "https://en.wikipedia.org/wiki/Sanju_Samson",
+    "https://commons.wikimedia.org/wiki/File:Sanju.Samson.jpg"
   ],
   "review": {
     "status": "draft",
     "flags": [
-      "no_photo",
-      "no_club_stats"
+      "teams: Kolkata Knight Riders is 2012–2012 in the infobox, 2012–2013 on Wikidata",
+      "teams: Rajasthan Royals has 2 spell(s) in the infobox (2013–2015, 2018–2025) and 1 on Wikidata (2013–2015)",
+      "teams: Chennai Super Kings 2026–present is only in the infobox",
+      "teams: India cricket team is 2015–present in the infobox, ?–? on Wikidata",
+      "infobox: team 'Kochi Blue Tigers': no Wikidata item for 'Kochi Blue Tigers'"
     ],
     "evidence": [
       {
@@ -158,5 +189,31 @@
         "rejected": true
       }
     ]
-  }
+  },
+  "career_stats": [
+    {
+      "scope": "ODI",
+      "stats": {
+        "matches": "16",
+        "runs": "510",
+        "hundreds": "1",
+        "batting_average": "56.66"
+      },
+      "source_url": "https://en.wikipedia.org/wiki/Sanju_Samson",
+      "revid": 1390304887,
+      "as_of": "2026-12-08"
+    },
+    {
+      "scope": "T20I",
+      "stats": {
+        "matches": "82",
+        "runs": "1842",
+        "hundreds": "3",
+        "batting_average": "26.69"
+      },
+      "source_url": "https://en.wikipedia.org/wiki/Sanju_Samson",
+      "revid": 1390304887,
+      "as_of": "2026-12-08"
+    }
+  ]
 }

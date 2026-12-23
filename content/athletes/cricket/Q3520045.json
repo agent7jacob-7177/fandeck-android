@@ -1,21 +1,31 @@
 {
   "id": "Q3520045",
-  "name": "Rohit Sharma",
   "sport": "cricket",
   "reviewed": false,
+  "name": "Rohit Sharma",
   "description": "Indian cricketer (Captain)",
   "birth_date": "1987-04-30",
   "birth_place": "Nagpur",
   "countries": [
     "India"
   ],
-  "positions": [],
+  "positions": [
+    "top-order batter"
+  ],
   "intro": {
     "text": "Rohit Gurunath Sharma is an Indian international cricketer and the former captain of the India national cricket team in all formats of the game. He is a right-handed top-order batter. He represents Mumbai in domestic cricket and is the captain of the Mumbai Indians in the Indian Premier League. Sharma was a member of the teams that won the 2007 T20 World Cup, the 2013 ICC Champions Trophy and was the winning captain of the 2024 T20 World Cup and the 2025 ICC Champions Trophy. Sharma is widely regarded as a modern-day great, known for his leadership and explosive batting.",
     "source_url": "https://en.wikipedia.org/wiki/Rohit_Sharma",
     "licence": "CC BY-SA 4.0"
   },
   "teams": [
+    {
+      "team_id": "Q1378539",
+      "team_name": "Mumbai cricket team",
+      "kind": "club",
+      "start": "2006",
+      "loan": false,
+      "stats": {}
+    },
     {
       "team_id": "Q1143793",
       "team_name": "India national cricket team",
@@ -38,13 +48,6 @@
       "team_name": "Mumbai Indians",
       "kind": "club",
       "start": "2011",
-      "loan": false,
-      "stats": {}
-    },
-    {
-      "team_id": "Q1378539",
-      "team_name": "Mumbai cricket team",
-      "kind": "club",
       "loan": false,
       "stats": {}
     }
@@ -130,7 +133,7 @@
     "status": "draft",
     "flags": [
       "no_photo",
-      "no_club_stats"
+      "teams: Mumbai cricket team is 2006–present in the infobox, ?–? on Wikidata"
     ],
     "evidence": [
       {
@@ -185,5 +188,52 @@
         "quote": "On 7 May 2025, ahead of India's England tour, he announced his retirement from Test cricket."
       }
     ]
-  }
+  },
+  "career_stats": [
+    {
+      "scope": "Test",
+      "stats": {
+        "matches": "67",
+        "runs": "4301",
+        "hundreds": "12",
+        "batting_average": "40.57",
+        "wickets": "2",
+        "bowling_average": "112.00",
+        "five_wicket_hauls": "0"
+      },
+      "as_of": "2026-10-03",
+      "source_url": "https://en.wikipedia.org/wiki/Rohit_Sharma",
+      "revid": 1392412770
+    },
+    {
+      "scope": "ODI",
+      "stats": {
+        "matches": "299",
+        "runs": "12470",
+        "hundreds": "37",
+        "batting_average": "49.28",
+        "wickets": "9",
+        "bowling_average": "59.22",
+        "five_wicket_hauls": "0"
+      },
+      "as_of": "2026-10-03",
+      "source_url": "https://en.wikipedia.org/wiki/Rohit_Sharma",
+      "revid": 1392412770
+    },
+    {
+      "scope": "T20I",
+      "stats": {
+        "matches": "159",
+        "runs": "4231",
+        "hundreds": "5",
+        "batting_average": "32.05",
+        "wickets": "1",
+        "bowling_average": "113.00",
+        "five_wicket_hauls": "0"
+      },
+      "as_of": "2026-10-03",
+      "source_url": "https://en.wikipedia.org/wiki/Rohit_Sharma",
+      "revid": 1392412770
+    }
+  ]
 }

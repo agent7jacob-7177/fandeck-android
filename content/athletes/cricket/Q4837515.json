@@ -1,8 +1,8 @@
 {
   "id": "Q4837515",
-  "name": "Mohammad Babar Azam",
   "sport": "cricket",
   "reviewed": false,
+  "name": "Babar Azam",
   "description": "Pakistani cricketer",
   "birth_date": "1994-10-15",
   "birth_place": "Lahore",
@@ -44,25 +44,34 @@
       "stats": {}
     },
     {
+      "team_id": "Q17021748",
+      "team_name": "State Bank of Pakistan cricket team",
+      "kind": "club",
+      "start": "2014",
+      "end": "2015",
+      "loan": false,
+      "stats": {}
+    },
+    {
+      "team_id": "Q16266431",
+      "team_name": "Sui Southern Gas Corporation cricket team",
+      "kind": "club",
+      "start": "2015",
+      "end": "2018",
+      "loan": false,
+      "stats": {}
+    },
+    {
       "team_id": "Q182538",
       "team_name": "Pakistan national cricket team",
       "kind": "national",
-      "start": "2016",
+      "start": "2015",
       "loan": false,
       "stats": {}
     },
     {
       "team_id": "Q21811978",
       "team_name": "Islamabad United",
-      "kind": "club",
-      "start": "2016",
-      "end": "2016",
-      "loan": false,
-      "stats": {}
-    },
-    {
-      "team_id": "Q1518790",
-      "team_name": "Rangpur Riders",
       "kind": "club",
       "start": "2016",
       "end": "2016",
@@ -97,10 +106,55 @@
       "stats": {}
     },
     {
+      "team_id": "Q3489807",
+      "team_name": "Somerset County Cricket Club",
+      "kind": "club",
+      "start": "2019",
+      "end": "2020",
+      "loan": false,
+      "stats": {}
+    },
+    {
+      "team_id": "Q72576560",
+      "team_name": "Central Punjab cricket team",
+      "kind": "club",
+      "start": "2019",
+      "end": "2023",
+      "loan": false,
+      "stats": {}
+    },
+    {
       "team_id": "Q21820715",
       "team_name": "Peshawar Zalmi",
       "kind": "club",
       "start": "2023",
+      "loan": false,
+      "stats": {}
+    },
+    {
+      "team_id": "Q1518790",
+      "team_name": "Rangpur Riders",
+      "kind": "club",
+      "start": "2024",
+      "end": "2024",
+      "loan": false,
+      "stats": {}
+    },
+    {
+      "team_id": "Q7660147",
+      "team_name": "Sydney Sixers",
+      "kind": "club",
+      "start": "2025",
+      "end": "2026",
+      "loan": false,
+      "stats": {}
+    },
+    {
+      "team_id": "Q132126794",
+      "team_name": "Oil & Gas Development Company Limited cricket team",
+      "kind": "club",
+      "start": "2026",
+      "end": "2027",
       "loan": false,
       "stats": {}
     }
@@ -169,7 +223,15 @@
   "review": {
     "status": "draft",
     "flags": [
-      "no_club_stats"
+      "teams: State Bank of Pakistan cricket team 2014–2015 is only in the infobox",
+      "teams: Sui Southern Gas Corporation cricket team 2015–2018 is only in the infobox",
+      "teams: Somerset County Cricket Club 2019–2020 is only in the infobox",
+      "teams: Central Punjab cricket team 2019–2023 is only in the infobox",
+      "teams: Rangpur Riders is 2024–2024 in the infobox, 2016–2016 on Wikidata",
+      "teams: Sydney Sixers 2025–2026 is only in the infobox",
+      "teams: Oil & Gas Development Company Limited cricket team 2026–2027 is only in the infobox",
+      "teams: Pakistan cricket team is 2015–present in the infobox, 2016–present on Wikidata",
+      "name: 'Mohammad Babar Azam' on Wikidata, 'Babar Azam' in the approved list"
     ],
     "evidence": [
       {
@@ -219,5 +281,46 @@
         "quote": "On 31 October 2025, he hit 4,234 runs and became the highest run-scorer in T20 Internationals, surpassing Rohit Sharma's 4,231 during the home series against South Africa."
       }
     ]
-  }
+  },
+  "career_stats": [
+    {
+      "scope": "Test",
+      "stats": {
+        "matches": "68",
+        "runs": "4863",
+        "hundreds": "9",
+        "batting_average": "42.65",
+        "wickets": "2",
+        "bowling_average": "23.00",
+        "five_wicket_hauls": "0"
+      },
+      "as_of": "2026-10-18",
+      "source_url": "https://en.wikipedia.org/wiki/Babar_Azam",
+      "revid": 1389333132
+    },
+    {
+      "scope": "ODI",
+      "stats": {
+        "matches": "148",
+        "runs": "6744",
+        "hundreds": "20",
+        "batting_average": "52.27"
+      },
+      "as_of": "2026-10-18",
+      "source_url": "https://en.wikipedia.org/wiki/Babar_Azam",
+      "revid": 1389333132
+    },
+    {
+      "scope": "T20I",
+      "stats": {
+        "matches": "145",
+        "runs": "4596",
+        "hundreds": "3",
+        "batting_average": "38.94"
+      },
+      "as_of": "2026-10-18",
+      "source_url": "https://en.wikipedia.org/wiki/Babar_Azam",
+      "revid": 1389333132
+    }
+  ]
 }

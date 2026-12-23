@@ -1,15 +1,17 @@
 {
   "id": "Q6279104",
-  "name": "Jos Buttler",
   "sport": "cricket",
   "reviewed": false,
+  "name": "Jos Buttler",
   "description": "English cricketer",
   "birth_date": "1990-09-08",
   "birth_place": "Taunton",
   "countries": [
-    "Australia"
+    "England"
   ],
-  "positions": [],
+  "positions": [
+    "wicket-keeper"
+  ],
   "intro": {
     "text": "Joseph Charles Buttler is an English international cricketer and the former captain of the England cricket team. He plays for Lancashire in domestic cricket and has played in multiple T20 leagues. Widely regarded as England's greatest-ever white-ball cricketer, he is known for his innovative and aggressive batting style. He was part of the England team that won the 2019 ODI World Cup and led the team to victory at the 2022 T20 World Cup.",
     "source_url": "https://en.wikipedia.org/wiki/Jos_Buttler",
@@ -33,20 +35,19 @@
       "stats": {}
     },
     {
+      "team_id": "Q1321565",
+      "team_name": "England cricket team",
+      "kind": "national",
+      "start": "2011",
+      "loan": false,
+      "stats": {}
+    },
+    {
       "team_id": "Q6811864",
       "team_name": "Melbourne Renegades",
       "kind": "club",
       "start": "2013",
       "end": "2014",
-      "loan": false,
-      "stats": {}
-    },
-    {
-      "team_id": "Q1321565",
-      "team_name": "England cricket team",
-      "kind": "club",
-      "start": "2014",
-      "end": "2016",
       "loan": false,
       "stats": {}
     },
@@ -81,7 +82,7 @@
       "team_name": "Sydney Thunder",
       "kind": "club",
       "start": "2017",
-      "end": "2018",
+      "end": "2019",
       "loan": false,
       "stats": {}
     },
@@ -90,6 +91,40 @@
       "team_name": "Rajasthan Royals",
       "kind": "club",
       "start": "2018",
+      "end": "2024",
+      "loan": false,
+      "stats": {}
+    },
+    {
+      "team_id": "Q85783571",
+      "team_name": "Manchester Super Giants",
+      "kind": "club",
+      "start": "2021",
+      "loan": false,
+      "stats": {}
+    },
+    {
+      "team_id": "Q115516405",
+      "team_name": "Paarl Royals",
+      "kind": "club",
+      "start": "2023",
+      "end": "2024",
+      "loan": false,
+      "stats": {}
+    },
+    {
+      "team_id": "Q110835368",
+      "team_name": "Gujarat Titans",
+      "kind": "club",
+      "start": "2025",
+      "loan": false,
+      "stats": {}
+    },
+    {
+      "team_id": "Q115804283",
+      "team_name": "Durban's Super Giants",
+      "kind": "club",
+      "start": "2025",
       "loan": false,
       "stats": {}
     }
@@ -141,7 +176,14 @@
   "review": {
     "status": "draft",
     "flags": [
-      "no_club_stats",
+      "teams: Sydney Thunder is 2017–2019 in the infobox, 2017–2018 on Wikidata",
+      "teams: Rajasthan Royals is 2018–2024 in the infobox, 2018–present on Wikidata",
+      "teams: Manchester Super Giants 2021–present is only in the infobox",
+      "teams: Paarl Royals 2023–2024 is only in the infobox",
+      "teams: Gujarat Titans 2025–present is only in the infobox",
+      "teams: Durban's Super Giants 2025–present is only in the infobox",
+      "teams: England cricket team is 2011–present in the infobox, 2014–2016 on Wikidata",
+      "countries: England in the infobox, Australia on Wikidata",
       "fewer_than_3_facts"
     ],
     "evidence": [
@@ -202,5 +244,43 @@
         "quote": "He captained England to victory at the 2022 T20 World Cup"
       }
     ]
-  }
+  },
+  "career_stats": [
+    {
+      "scope": "Test",
+      "stats": {
+        "matches": "57",
+        "runs": "2907",
+        "hundreds": "2",
+        "batting_average": "31.94"
+      },
+      "as_of": "2026-09-25",
+      "source_url": "https://en.wikipedia.org/wiki/Jos_Buttler",
+      "revid": 1388538263
+    },
+    {
+      "scope": "ODI",
+      "stats": {
+        "matches": "204",
+        "runs": "5678",
+        "hundreds": "11",
+        "batting_average": "39.15"
+      },
+      "as_of": "2026-09-25",
+      "source_url": "https://en.wikipedia.org/wiki/Jos_Buttler",
+      "revid": 1388538263
+    },
+    {
+      "scope": "T20I",
+      "stats": {
+        "matches": "163",
+        "runs": "4384",
+        "hundreds": "2",
+        "batting_average": "34.79"
+      },
+      "as_of": "2026-09-25",
+      "source_url": "https://en.wikipedia.org/wiki/Jos_Buttler",
+      "revid": 1388538263
+    }
+  ]
 }

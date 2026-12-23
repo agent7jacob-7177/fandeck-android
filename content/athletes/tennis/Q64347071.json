@@ -1,8 +1,8 @@
 {
   "id": "Q64347071",
-  "name": "Flavio Cobolli",
   "sport": "tennis",
   "reviewed": false,
+  "name": "Flavio Cobolli",
   "description": "Italian tennis player",
   "birth_date": "2002-05-06",
   "birth_place": "Florence",
@@ -74,9 +74,7 @@
   ],
   "review": {
     "status": "draft",
-    "flags": [
-      "no_teams"
-    ],
+    "flags": [],
     "evidence": [
       {
         "type": "fact",
@@ -132,5 +130,31 @@
         "rejected": true
       }
     ]
-  }
+  },
+  "career_stats": [
+    {
+      "scope": "Singles",
+      "stats": {
+        "australian_open_titles": "0",
+        "french_open_titles": "0",
+        "wimbledon_titles": "0",
+        "us_open_titles": "0",
+        "singles_titles": "3",
+        "win_loss": "111-92",
+        "best_ranking": "6"
+      },
+      "as_of": "2026-11-29",
+      "source_url": "https://en.wikipedia.org/wiki/Flavio_Cobolli",
+      "revid": 1392868918
+    },
+    {
+      "scope": "Ranking",
+      "stats": {
+        "current_ranking": "7"
+      },
+      "as_of": "2026-11-23",
+      "source_url": "https://en.wikipedia.org/wiki/Flavio_Cobolli",
+      "revid": 1392868918
+    }
+  ]
 }

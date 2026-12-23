@@ -1,19 +1,28 @@
 {
   "id": "Q21622311",
-  "name": "Rishabh Pant",
   "sport": "cricket",
   "reviewed": false,
+  "name": "Rishabh Pant",
   "description": "Indian cricketer",
   "birth_date": "1997-10-04",
   "birth_place": "Haridwar",
   "countries": [
     "India"
   ],
-  "positions": [],
+  "positions": [
+    "wicket-keeper"
+  ],
   "intro": {
     "text": "Rishabh Rajendra Pant is an Indian international cricketer who plays for the Indian national team as a wicket-keeper batter. He plays for the Delhi Capitals in the Indian Premier League and Delhi in domestic cricket.",
     "source_url": "https://en.wikipedia.org/wiki/Rishabh_Pant",
     "licence": "CC BY-SA 4.0"
+  },
+  "photo": {
+    "url": "https://upload.wikimedia.org/wikipedia/commons/0/02/Rishabh_Pant_%2829693622367%29_%28cropped%29.jpg",
+    "page_url": "https://commons.wikimedia.org/wiki/File:Rishabh_Pant_(29693622367)_(cropped).jpg",
+    "credit": "Ben Sutherland from Crystal Palace, London, UK",
+    "licence": "CC BY 2.0",
+    "licence_url": "https://creativecommons.org/licenses/by/2.0"
   },
   "teams": [
     {
@@ -29,6 +38,7 @@
       "team_name": "Delhi Capitals",
       "kind": "club",
       "start": "2016",
+      "end": "2024",
       "loan": false,
       "stats": {}
     },
@@ -36,6 +46,16 @@
       "team_id": "Q1143793",
       "team_name": "India national cricket team",
       "kind": "national",
+      "start": "2017",
+      "loan": false,
+      "stats": {}
+    },
+    {
+      "team_id": "Q110665476",
+      "team_name": "Lucknow Super Giants",
+      "kind": "club",
+      "start": "2025",
+      "end": "2026",
       "loan": false,
       "stats": {}
     }
@@ -88,13 +108,15 @@
   },
   "sources": [
     "https://www.wikidata.org/wiki/Q21622311",
-    "https://en.wikipedia.org/wiki/Rishabh_Pant"
+    "https://en.wikipedia.org/wiki/Rishabh_Pant",
+    "https://commons.wikimedia.org/wiki/File:Rishabh_Pant_(29693622367)_(cropped).jpg"
   ],
   "review": {
     "status": "draft",
     "flags": [
-      "no_photo",
-      "no_club_stats"
+      "teams: Delhi Capitals has 2 spell(s) in the infobox (2016–2024, 2027–present) and 1 on Wikidata (2016–present)",
+      "teams: Lucknow Super Giants 2025–2026 is only in the infobox",
+      "teams: India cricket team is 2017–present in the infobox, ?–? on Wikidata"
     ],
     "evidence": [
       {
@@ -145,5 +167,43 @@
         "rejected": true
       }
     ]
-  }
+  },
+  "career_stats": [
+    {
+      "scope": "Test",
+      "stats": {
+        "matches": "53",
+        "runs": "3853",
+        "hundreds": "9",
+        "batting_average": "44.80"
+      },
+      "source_url": "https://en.wikipedia.org/wiki/Rishabh_Pant",
+      "revid": 1392719637,
+      "as_of": "2026-12-21"
+    },
+    {
+      "scope": "ODI",
+      "stats": {
+        "matches": "31",
+        "runs": "871",
+        "hundreds": "1",
+        "batting_average": "33.50"
+      },
+      "source_url": "https://en.wikipedia.org/wiki/Rishabh_Pant",
+      "revid": 1392719637,
+      "as_of": "2026-12-21"
+    },
+    {
+      "scope": "T20I",
+      "stats": {
+        "matches": "76",
+        "runs": "1209",
+        "hundreds": "0",
+        "batting_average": "23.25"
+      },
+      "source_url": "https://en.wikipedia.org/wiki/Rishabh_Pant",
+      "revid": 1392719637,
+      "as_of": "2026-12-21"
+    }
+  ]
 }

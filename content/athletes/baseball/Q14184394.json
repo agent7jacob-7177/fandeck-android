@@ -5,7 +5,7 @@
   "name": "Sonny Gray",
   "description": "American baseball player (born 1989)",
   "birth_date": "1989-11-07",
-  "birth_place": "Nashville",
+  "birth_place": "Smyrna",
   "countries": [
     "United States"
   ],
@@ -82,16 +82,20 @@
   ],
   "awards": [
     {
-      "name": "Major League Baseball All-Star Game",
+      "name": "MLB All-Star",
       "year": "2015"
     },
     {
-      "name": "Major League Baseball All-Star Game",
+      "name": "MLB All-Star",
       "year": "2019"
     },
     {
-      "name": "Major League Baseball All-Star Game",
+      "name": "MLB All-Star",
       "year": "2023"
+    },
+    {
+      "name": "AL wins leader",
+      "year": "2026"
     }
   ],
   "facts": [
@@ -130,7 +134,9 @@
   "review": {
     "status": "draft",
     "flags": [
-      "no_club_stats",
+      "positions: pitcher in the infobox, starting pitcher on Wikidata",
+      "awards: Major League Baseball All-Star Game (3) is only on Wikidata and left out",
+      "birth_place: Smyrna in the infobox, Nashville on Wikidata",
       "fewer_than_3_facts"
     ],
     "evidence": [
@@ -191,5 +197,19 @@
         "rejected": true
       }
     ]
-  }
+  },
+  "career_stats": [
+    {
+      "scope": "MLB",
+      "stats": {
+        "win_loss": "143-107",
+        "era": "3.51",
+        "strikeouts": "2074"
+      },
+      "as_of": "2026",
+      "through": "2026",
+      "source_url": "https://en.wikipedia.org/wiki/Sonny_Gray",
+      "revid": 1388310326
+    }
+  ]
 }

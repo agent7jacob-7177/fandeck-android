@@ -1,8 +1,8 @@
 {
   "id": "Q42055714",
-  "name": "Elena Rybakina",
   "sport": "tennis",
   "reviewed": false,
+  "name": "Elena Rybakina",
   "description": "Kazakhstani tennis player",
   "birth_date": "1999-06-17",
   "birth_place": "Moscow",
@@ -23,17 +23,20 @@
     "licence": "CC BY-SA 4.0",
     "licence_url": "https://creativecommons.org/licenses/by-sa/4.0"
   },
-  "teams": [
-    {
-      "team_id": "Q2045975",
-      "team_name": "Kazakhstan Billie Jean King Cup team",
-      "kind": "club",
-      "start": "2021",
-      "loan": false,
-      "stats": {}
-    }
-  ],
+  "teams": [],
   "awards": [
+    {
+      "name": "Australian Open champion",
+      "year": "2026"
+    },
+    {
+      "name": "Wimbledon champion",
+      "year": "2022"
+    },
+    {
+      "name": "US Open champion",
+      "year": "2026"
+    },
     {
       "name": "Dostyk Order of grade II"
     },
@@ -86,7 +89,6 @@
   "review": {
     "status": "draft",
     "flags": [
-      "no_club_stats",
       "fewer_than_3_facts"
     ],
     "evidence": [
@@ -140,5 +142,31 @@
         "quote": "She later secured the year end No. 1 ranking for 2026, becoming the first woman representing an Asian nation to do so."
       }
     ]
-  }
+  },
+  "career_stats": [
+    {
+      "scope": "Singles",
+      "stats": {
+        "australian_open_titles": "1",
+        "french_open_titles": "0",
+        "wimbledon_titles": "1",
+        "us_open_titles": "1",
+        "singles_titles": "15",
+        "win_loss": "444-176",
+        "best_ranking": "1"
+      },
+      "as_of": "2026-11-16",
+      "source_url": "https://en.wikipedia.org/wiki/Elena_Rybakina",
+      "revid": 1392406094
+    },
+    {
+      "scope": "Ranking",
+      "stats": {
+        "current_ranking": "1"
+      },
+      "as_of": "2026-09-14",
+      "source_url": "https://en.wikipedia.org/wiki/Elena_Rybakina",
+      "revid": 1392406094
+    }
+  ]
 }

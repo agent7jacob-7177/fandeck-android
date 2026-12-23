@@ -1,11 +1,11 @@
 {
   "id": "Q28741203",
-  "name": "Q28741203",
   "sport": "basketball",
   "reviewed": false,
+  "name": "LaMelo Ball",
   "description": "American basketball player (born 2001)",
   "birth_date": "2001-08-22",
-  "birth_place": "Chino Hills",
+  "birth_place": "Anaheim",
   "countries": [
     "United States"
   ],
@@ -30,6 +30,26 @@
       "team_id": "Q1718765",
       "team_name": "BC Prienai",
       "kind": "club",
+      "start": "2018",
+      "end": "2018",
+      "loan": false,
+      "stats": {}
+    },
+    {
+      "team_id": "Q55075028",
+      "team_name": "Los Angeles Ballers",
+      "kind": "club",
+      "start": "2018",
+      "end": "2018",
+      "loan": false,
+      "stats": {}
+    },
+    {
+      "team_id": "Q2307447",
+      "team_name": "Illawarra Hawks",
+      "kind": "club",
+      "start": "2019",
+      "end": "2020",
       "loan": false,
       "stats": {}
     },
@@ -37,11 +57,38 @@
       "team_id": "Q163480",
       "team_name": "Charlotte Hornets",
       "kind": "club",
+      "start": "2020",
+      "end": "2026",
+      "loan": false,
+      "stats": {}
+    },
+    {
+      "team_id": "Q170558",
+      "team_name": "Minnesota Timberwolves",
+      "kind": "club",
+      "start": "2026",
       "loan": false,
       "stats": {}
     }
   ],
-  "awards": [],
+  "awards": [
+    {
+      "name": "NBA All-Star",
+      "year": "2022"
+    },
+    {
+      "name": "NBA Rookie of the Year",
+      "year": "2021"
+    },
+    {
+      "name": "NBA All-Rookie First Team",
+      "year": "2021"
+    },
+    {
+      "name": "NBL Rookie of the Year",
+      "year": "2020"
+    }
+  ],
   "facts": [
     {
       "text": "LaMelo Ball was born on August 22, 2001.",
@@ -79,7 +126,12 @@
   "review": {
     "status": "draft",
     "flags": [
-      "no_club_stats"
+      "teams: BC Prienai is 2018–2018 in the infobox, ?–? on Wikidata",
+      "teams: Los Angeles Ballers 2018–2018 is only in the infobox",
+      "teams: Illawarra Hawks 2019–2020 is only in the infobox",
+      "teams: Charlotte Hornets is 2020–2026 in the infobox, ?–? on Wikidata",
+      "teams: Minnesota Timberwolves 2026–present is only in the infobox",
+      "birth_place: Anaheim in the infobox, Chino Hills on Wikidata"
     ],
     "evidence": [
       {
@@ -138,5 +190,20 @@
         "rejected": true
       }
     ]
-  }
+  },
+  "career_stats": [
+    {
+      "scope": "NBA",
+      "stats": {
+        "games": "303",
+        "rebounds_per_game": "5.7",
+        "assists_per_game": "7.3",
+        "points_per_game": "20.8"
+      },
+      "as_of": "2026",
+      "through": "2025–26",
+      "source_url": "https://en.wikipedia.org/wiki/LaMelo_Ball",
+      "revid": 1389074224
+    }
+  ]
 }

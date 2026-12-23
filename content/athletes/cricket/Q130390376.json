@@ -1,15 +1,17 @@
 {
   "id": "Q130390376",
-  "name": "Vaibhav Suryavanshi",
   "sport": "cricket",
   "reviewed": false,
+  "name": "Vaibhav Sooryavanshi",
   "description": "Indian cricketer (born 2011)",
   "birth_date": "2011-03-27",
-  "birth_place": "Tajpur block",
+  "birth_place": "Tajpur",
   "countries": [
     "India"
   ],
-  "positions": [],
+  "positions": [
+    "top-order batter"
+  ],
   "intro": {
     "text": "Vaibhav Sooryavanshi, also spelled Vaibhav Suryavanshi, is an Indian cricketer who plays for the Indian national team. He is a left-handed top-order batter and an occasional slow left-arm orthodox bowler. He represents Bihar in domestic cricket and Rajasthan Royals in the Indian Premier League. Vaibhav was part of the Indian team that medalled gold at the 2026 Asian Games. He is the current fastest double century holder in List A cricket",
     "source_url": "https://en.wikipedia.org/wiki/Vaibhav_Sooryavanshi",
@@ -20,13 +22,7 @@
       "team_id": "Q4907083",
       "team_name": "Bihar cricket team",
       "kind": "club",
-      "loan": false,
-      "stats": {}
-    },
-    {
-      "team_id": "Q6019440",
-      "team_name": "India Under-19 cricket team",
-      "kind": "youth",
+      "start": "2024",
       "loan": false,
       "stats": {}
     },
@@ -34,6 +30,15 @@
       "team_id": "Q1209990",
       "team_name": "Rajasthan Royals",
       "kind": "club",
+      "start": "2025",
+      "loan": false,
+      "stats": {}
+    },
+    {
+      "team_id": "Q1143793",
+      "team_name": "India cricket team",
+      "kind": "national",
+      "start": "2026",
       "loan": false,
       "stats": {}
     }
@@ -100,7 +105,12 @@
     "status": "draft",
     "flags": [
       "no_photo",
-      "no_club_stats"
+      "teams: Bihar cricket team is 2024–present in the infobox, ?–? on Wikidata",
+      "teams: Rajasthan Royals is 2025–present in the infobox, ?–? on Wikidata",
+      "teams: India cricket team 2026–present is only in the infobox",
+      "teams: India Under-19 cricket team ?–? is only on Wikidata and left out",
+      "birth_place: Tajpur in the infobox, Tajpur block on Wikidata",
+      "name: 'Vaibhav Suryavanshi' on Wikidata, 'Vaibhav Sooryavanshi' in the approved list"
     ],
     "evidence": [
       {
@@ -149,5 +159,19 @@
         "quote": "In November 2026, playing for India A against the United Arab Emirates at the ACC Men's Asia Cup Rising Stars in Doha, Sooryavanshi scored 204 from 53 balls, setting List A records for the fastest century (28 balls), fastest 150 (40 balls), fastest double century (52 balls), and the most sixes in an innings in all professional cricket (28)."
       }
     ]
-  }
+  },
+  "career_stats": [
+    {
+      "scope": "T20I",
+      "stats": {
+        "matches": "11",
+        "runs": "318",
+        "hundreds": "0",
+        "batting_average": "28.90"
+      },
+      "source_url": "https://en.wikipedia.org/wiki/Vaibhav_Sooryavanshi",
+      "revid": 1392924178,
+      "as_of": "2026-12-23"
+    }
+  ]
 }

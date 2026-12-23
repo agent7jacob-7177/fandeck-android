@@ -46,11 +46,31 @@
   ],
   "awards": [
     {
-      "name": "Major League Baseball Most Valuable Player Award",
+      "name": "MLB All-Star",
       "year": "2018"
     },
     {
-      "name": "Rawlings Gold Glove Award",
+      "name": "MLB All-Star",
+      "year": "2019"
+    },
+    {
+      "name": "MLB All-Star",
+      "year": "2024"
+    },
+    {
+      "name": "World Series champion",
+      "year": "2026"
+    },
+    {
+      "name": "National League Most Valuable Player",
+      "year": "2018"
+    },
+    {
+      "name": "All-MLB First Team",
+      "year": "2019"
+    },
+    {
+      "name": "Gold Glove Award",
       "year": "2014"
     },
     {
@@ -66,23 +86,19 @@
       "year": "2019"
     },
     {
-      "name": "Major League Baseball All-Star Game",
+      "name": "NL Hank Aaron Award",
       "year": "2018"
     },
     {
-      "name": "Major League Baseball All-Star Game",
+      "name": "NL Hank Aaron Award",
       "year": "2019"
     },
     {
-      "name": "Major League Baseball All-Star Game",
-      "year": "2024"
-    },
-    {
-      "name": "Hank Aaron Award",
+      "name": "NL batting champion",
       "year": "2018"
     },
     {
-      "name": "Hank Aaron Award",
+      "name": "NL batting champion",
       "year": "2019"
     }
   ],
@@ -137,7 +153,10 @@
   "review": {
     "status": "draft",
     "flags": [
-      "no_club_stats"
+      "awards: Major League Baseball Most Valuable Player Award (1) is only on Wikidata and left out",
+      "awards: Rawlings Gold Glove Award (1) is only on Wikidata and left out",
+      "awards: Major League Baseball All-Star Game (3) is only on Wikidata and left out",
+      "awards: Hank Aaron Award (2) is only on Wikidata and left out"
     ],
     "evidence": [
       {
@@ -188,5 +207,20 @@
         "rejected": true
       }
     ]
-  }
+  },
+  "career_stats": [
+    {
+      "scope": "MLB",
+      "stats": {
+        "batting_average": ".282",
+        "hits": "1845",
+        "home_runs": "245",
+        "rbi": "910"
+      },
+      "as_of": "2026",
+      "through": "2026",
+      "source_url": "https://en.wikipedia.org/wiki/Christian_Yelich",
+      "revid": 1392476009
+    }
+  ]
 }

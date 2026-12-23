@@ -1,8 +1,8 @@
 {
   "id": "Q29918446",
-  "name": "Matteo Berrettini",
   "sport": "tennis",
   "reviewed": false,
+  "name": "Matteo Berrettini",
   "description": "Italian tennis player (born 1996)",
   "birth_date": "1996-04-12",
   "birth_place": "Rome",
@@ -69,8 +69,7 @@
   "review": {
     "status": "draft",
     "flags": [
-      "no_photo",
-      "no_teams"
+      "no_photo"
     ],
     "evidence": [
       {
@@ -128,5 +127,31 @@
         "rejected": true
       }
     ]
-  }
+  },
+  "career_stats": [
+    {
+      "scope": "Singles",
+      "stats": {
+        "australian_open_titles": "0",
+        "french_open_titles": "0",
+        "wimbledon_titles": "0",
+        "us_open_titles": "0",
+        "singles_titles": "10",
+        "win_loss": "225-128",
+        "best_ranking": "6"
+      },
+      "as_of": "2026-11-29",
+      "source_url": "https://en.wikipedia.org/wiki/Matteo_Berrettini",
+      "revid": 1392763544
+    },
+    {
+      "scope": "Ranking",
+      "stats": {
+        "current_ranking": "43"
+      },
+      "as_of": "2026-11-09",
+      "source_url": "https://en.wikipedia.org/wiki/Matteo_Berrettini",
+      "revid": 1392763544
+    }
+  ]
 }

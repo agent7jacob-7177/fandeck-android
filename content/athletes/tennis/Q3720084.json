@@ -1,8 +1,8 @@
 {
   "id": "Q3720084",
-  "name": "Nick Kyrgios",
   "sport": "tennis",
   "reviewed": false,
+  "name": "Nick Kyrgios",
   "description": "Australian tennis player (born 1995)",
   "birth_date": "1995-04-27",
   "birth_place": "Canberra",
@@ -61,9 +61,7 @@
   ],
   "review": {
     "status": "draft",
-    "flags": [
-      "no_teams"
-    ],
+    "flags": [],
     "evidence": [
       {
         "type": "fact",
@@ -122,5 +120,31 @@
         "quote": "In August 2026 Kyrgios was suspended from tennis for a month after testing positive for cocaine."
       }
     ]
-  }
+  },
+  "career_stats": [
+    {
+      "scope": "Singles",
+      "stats": {
+        "australian_open_titles": "0",
+        "french_open_titles": "0",
+        "wimbledon_titles": "0",
+        "us_open_titles": "0",
+        "singles_titles": "7",
+        "win_loss": "207-121",
+        "best_ranking": "13"
+      },
+      "as_of": "2026-11-02",
+      "source_url": "https://en.wikipedia.org/wiki/Nick_Kyrgios",
+      "revid": 1390235806
+    },
+    {
+      "scope": "Ranking",
+      "stats": {
+        "current_ranking": "912"
+      },
+      "as_of": "2026-11-02",
+      "source_url": "https://en.wikipedia.org/wiki/Nick_Kyrgios",
+      "revid": 1390235806
+    }
+  ]
 }

@@ -1,21 +1,57 @@
 {
   "id": "Q19803999",
-  "name": "Abhishek Sharma",
   "sport": "cricket",
   "reviewed": false,
+  "name": "Abhishek Sharma",
   "description": "Indian cricketer",
   "birth_date": "2000-09-04",
   "birth_place": "Amritsar",
   "countries": [
     "India"
   ],
-  "positions": [],
+  "positions": [
+    "batting all-rounder"
+  ],
   "intro": {
     "text": "Abhishek Sharma is an Indian cricketer who plays for the Indian national team. He is a batting all-rounder, who bats left-handed and bowls slow left-arm orthodox spin. He represents Punjab in domestic cricket and Sunrisers Hyderabad in the Indian Premier League. Sharma was a member of the Indian squad that won the 2026 T20 World Cup and the 2025 Asia Cup.",
     "source_url": "https://en.wikipedia.org/wiki/Abhishek_Sharma",
     "licence": "CC BY-SA 4.0"
   },
-  "teams": [],
+  "teams": [
+    {
+      "team_id": "Q7260319",
+      "team_name": "Punjab cricket team",
+      "kind": "club",
+      "start": "2017",
+      "loan": false,
+      "stats": {}
+    },
+    {
+      "team_id": "Q738648",
+      "team_name": "Delhi Daredevils",
+      "kind": "club",
+      "start": "2018",
+      "end": "2018",
+      "loan": false,
+      "stats": {}
+    },
+    {
+      "team_id": "Q1518836",
+      "team_name": "Sunrisers Hyderabad",
+      "kind": "club",
+      "start": "2019",
+      "loan": false,
+      "stats": {}
+    },
+    {
+      "team_id": "Q1143793",
+      "team_name": "India cricket team",
+      "kind": "national",
+      "start": "2024",
+      "loan": false,
+      "stats": {}
+    }
+  ],
   "awards": [],
   "facts": [
     {
@@ -83,7 +119,10 @@
     "status": "draft",
     "flags": [
       "no_photo",
-      "no_teams"
+      "teams: Punjab cricket team 2017–present is only in the infobox",
+      "teams: Delhi Daredevils 2018–2018 is only in the infobox",
+      "teams: Sunrisers Hyderabad 2019–present is only in the infobox",
+      "teams: India cricket team 2024–present is only in the infobox"
     ],
     "evidence": [
       {
@@ -137,5 +176,22 @@
         "quote": "On 17 September 2026, during the 3rd T20I against Afghanistan, Sharma hit a century off 30 balls, his third in T20I's, and broke the record for the fastest T20I century by any player from a full member nation."
       }
     ]
-  }
+  },
+  "career_stats": [
+    {
+      "scope": "T20I",
+      "stats": {
+        "matches": "70",
+        "runs": "2240",
+        "hundreds": "4",
+        "batting_average": "33.43",
+        "wickets": "12",
+        "bowling_average": "25.58",
+        "five_wicket_hauls": "0"
+      },
+      "as_of": "2026-10-27",
+      "source_url": "https://en.wikipedia.org/wiki/Abhishek_Sharma",
+      "revid": 1391681499
+    }
+  ]
 }

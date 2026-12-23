@@ -1,15 +1,17 @@
 {
   "id": "Q738016",
-  "name": "Viv Richards",
   "sport": "cricket",
   "reviewed": false,
+  "name": "Viv Richards",
   "description": "West Indian cricketer",
   "birth_date": "1952-03-07",
   "birth_place": "St. John's",
   "countries": [
-    "Australia"
+    "West Indies"
   ],
-  "positions": [],
+  "positions": [
+    "batting all-rounder"
+  ],
   "intro": {
     "text": "Sir Isaac Vivian Alexander Richards is an Antiguan retired cricketer who represented the West Indies cricket team between 1974 and 1991. Usually batting at number three in a dominant West Indies team, Richards is widely regarded as one of the greatest batters of all time. Richards was part of the squads that won the 1975 Cricket World Cup and 1979 Cricket World Cup and finished as runners-up in the 1983 Cricket World Cup.",
     "source_url": "https://en.wikipedia.org/wiki/Viv_Richards",
@@ -41,20 +43,20 @@
       "stats": {}
     },
     {
-      "team_id": "Q912881",
-      "team_name": "West Indies cricket team",
-      "kind": "club",
-      "start": "1974",
-      "end": "1991",
-      "loan": false,
-      "stats": {}
-    },
-    {
       "team_id": "Q3489807",
       "team_name": "Somerset County Cricket Club",
       "kind": "club",
       "start": "1974",
       "end": "1986",
+      "loan": false,
+      "stats": {}
+    },
+    {
+      "team_id": "Q912881",
+      "team_name": "West Indies cricket team",
+      "kind": "national",
+      "start": "1974",
+      "end": "1991",
       "loan": false,
       "stats": {}
     },
@@ -133,7 +135,7 @@
   "review": {
     "status": "draft",
     "flags": [
-      "no_club_stats",
+      "countries: West Indies in the infobox, Australia on Wikidata",
       "fewer_than_3_facts"
     ],
     "evidence": [
@@ -186,5 +188,37 @@
         "quote": "Richards scored the fastest century in Test history (56 balls) in 1986"
       }
     ]
-  }
+  },
+  "career_stats": [
+    {
+      "scope": "Test",
+      "stats": {
+        "matches": "121",
+        "runs": "8540",
+        "hundreds": "24",
+        "batting_average": "50.23",
+        "wickets": "32",
+        "bowling_average": "61.37",
+        "five_wicket_hauls": "0"
+      },
+      "source_url": "https://en.wikipedia.org/wiki/Viv_Richards",
+      "revid": 1392370200,
+      "as_of": "2026-12-19"
+    },
+    {
+      "scope": "ODI",
+      "stats": {
+        "matches": "187",
+        "runs": "6721",
+        "hundreds": "11",
+        "batting_average": "47.00",
+        "wickets": "118",
+        "bowling_average": "35.83",
+        "five_wicket_hauls": "2"
+      },
+      "source_url": "https://en.wikipedia.org/wiki/Viv_Richards",
+      "revid": 1392370200,
+      "as_of": "2026-12-19"
+    }
+  ]
 }

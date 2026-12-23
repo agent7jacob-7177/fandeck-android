@@ -7,7 +7,7 @@
   "birth_date": "1998-03-05",
   "birth_place": "Orlando",
   "countries": [
-    "Brazil"
+    "United States"
   ],
   "positions": [
     "shortstop",
@@ -47,12 +47,20 @@
   ],
   "awards": [
     {
-      "name": "Major League Baseball All-Star Game",
+      "name": "MLB All-Star",
       "year": "2021"
     },
     {
-      "name": "Major League Baseball All-Star Game",
+      "name": "MLB All-Star",
       "year": "2023"
+    },
+    {
+      "name": "AL hit leader",
+      "year": "2021"
+    },
+    {
+      "name": "AL hit leader",
+      "year": "2022"
     }
   ],
   "facts": [
@@ -112,7 +120,8 @@
   "review": {
     "status": "draft",
     "flags": [
-      "no_club_stats"
+      "positions: infielder in the infobox, shortstop, second baseman, third baseman on Wikidata",
+      "awards: Major League Baseball All-Star Game (2) is only on Wikidata and left out"
     ],
     "evidence": [
       {
@@ -162,5 +171,20 @@
         "rejected": true
       }
     ]
-  }
+  },
+  "career_stats": [
+    {
+      "scope": "MLB",
+      "stats": {
+        "batting_average": ".288",
+        "hits": "1070",
+        "home_runs": "129",
+        "rbi": "515"
+      },
+      "as_of": "2026",
+      "through": "2026",
+      "source_url": "https://en.wikipedia.org/wiki/Bo_Bichette",
+      "revid": 1387864164
+    }
+  ]
 }

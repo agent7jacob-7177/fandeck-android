@@ -1,8 +1,8 @@
 {
   "id": "Q600090",
-  "name": "Ellyse Perry",
   "sport": "cricket",
   "reviewed": false,
+  "name": "Ellyse Perry",
   "description": "Born 1990, Australian sportswoman",
   "birth_date": "1990-11-03",
   "birth_place": "Wahroonga",
@@ -10,7 +10,7 @@
     "Australia"
   ],
   "positions": [
-    "defender"
+    "all-rounder"
   ],
   "height_cm": 169,
   "intro": {
@@ -26,6 +26,23 @@
     "licence_url": "https://creativecommons.org/licenses/by/4.0"
   },
   "teams": [
+    {
+      "team_id": "Q7011672",
+      "team_name": "New South Wales Breakers",
+      "kind": "club",
+      "start": "2007",
+      "end": "2019",
+      "loan": false,
+      "stats": {}
+    },
+    {
+      "team_id": "Q4823736",
+      "team_name": "Australia women's cricket team",
+      "kind": "national",
+      "start": "2007",
+      "loan": false,
+      "stats": {}
+    },
     {
       "team_id": "Q4823750",
       "team_name": "Australia women's national under-20 association football team",
@@ -44,28 +61,11 @@
       "stats": {}
     },
     {
-      "team_id": "Q7011672",
-      "team_name": "New South Wales Breakers",
-      "kind": "club",
-      "start": "2007",
-      "loan": false,
-      "stats": {}
-    },
-    {
       "team_id": "Q15668112",
       "team_name": "Central Coast Mariners FC W-League",
       "kind": "club",
       "start": "2008",
       "end": "2009",
-      "loan": false,
-      "stats": {}
-    },
-    {
-      "team_id": "Q142555",
-      "team_name": "Australia national cricket team",
-      "kind": "national",
-      "start": "2008",
-      "end": "2015",
       "loan": false,
       "stats": {}
     },
@@ -79,10 +79,79 @@
       "stats": {}
     },
     {
-      "team_id": "Q15649515",
-      "team_name": "Sydney FC",
+      "team_id": "Q22080080",
+      "team_name": "Sydney Sixers",
       "kind": "club",
-      "start": "2012",
+      "start": "2015",
+      "loan": false,
+      "stats": {}
+    },
+    {
+      "team_id": "Q24185265",
+      "team_name": "Loughborough Lightning",
+      "kind": "club",
+      "start": "2016",
+      "end": "2017",
+      "loan": false,
+      "stats": {}
+    },
+    {
+      "team_id": "Q104839482",
+      "team_name": "IPL Supernovas",
+      "kind": "club",
+      "start": "2018",
+      "end": "2018",
+      "loan": false,
+      "stats": {}
+    },
+    {
+      "team_id": "Q7927322",
+      "team_name": "Victoria women's cricket team",
+      "kind": "club",
+      "start": "2019",
+      "end": "2024",
+      "loan": false,
+      "stats": {}
+    },
+    {
+      "team_id": "Q85747367",
+      "team_name": "Birmingham Phoenix",
+      "kind": "club",
+      "start": "2022",
+      "loan": false,
+      "stats": {}
+    },
+    {
+      "team_id": "Q116811580",
+      "team_name": "Royal Challengers Bengaluru",
+      "kind": "club",
+      "start": "2023",
+      "loan": false,
+      "stats": {}
+    },
+    {
+      "team_id": "Q7981334",
+      "team_name": "Wellington women's cricket team",
+      "kind": "club",
+      "start": "2024",
+      "end": "2025",
+      "loan": false,
+      "stats": {}
+    },
+    {
+      "team_id": "Q7011672",
+      "team_name": "New South Wales Breakers",
+      "kind": "club",
+      "start": "2025",
+      "loan": false,
+      "stats": {}
+    },
+    {
+      "team_id": "Q5646078",
+      "team_name": "Hampshire women's cricket team",
+      "kind": "club",
+      "start": "2025",
+      "end": "2025",
       "loan": false,
       "stats": {}
     }
@@ -137,7 +206,22 @@
   "review": {
     "status": "draft",
     "flags": [
-      "no_club_stats"
+      "teams: Australia national cricket team 2008–2015 on Wikidata left out, the infobox names another national side",
+      "teams: New South Wales Breakers has 2 spell(s) in the infobox (2007–2019, 2025–present) and 1 on Wikidata (2007–present)",
+      "teams: Sydney Sixers 2015–present is only in the infobox",
+      "teams: Loughborough Lightning 2016–2017 is only in the infobox",
+      "teams: IPL Supernovas 2018–2018 is only in the infobox",
+      "teams: Victoria women's cricket team 2019–2024 is only in the infobox",
+      "teams: Birmingham Phoenix 2022–present is only in the infobox",
+      "teams: Royal Challengers Bengaluru 2023–present is only in the infobox",
+      "teams: Wellington women's cricket team 2024–2025 is only in the infobox",
+      "teams: Hampshire women's cricket team 2025–2025 is only in the infobox",
+      "teams: Australia women's cricket team 2007–present is only in the infobox",
+      "teams: Australia women's national under-20 association football team 2007–2007 is only on Wikidata",
+      "teams: Australia women's national association football team 2007–present is only on Wikidata",
+      "teams: Central Coast Mariners FC W-League 2008–2009 is only on Wikidata",
+      "teams: Canberra United FC 2009–2012 is only on Wikidata",
+      "teams: Sydney FC 2012–present is only on Wikidata and left out"
     ],
     "evidence": [
       {
@@ -195,5 +279,52 @@
         "rejected": true
       }
     ]
-  }
+  },
+  "career_stats": [
+    {
+      "scope": "Test",
+      "stats": {
+        "matches": "15",
+        "runs": "1006",
+        "hundreds": "2",
+        "batting_average": "59.17",
+        "wickets": "39",
+        "bowling_average": "21.82",
+        "five_wicket_hauls": "2"
+      },
+      "source_url": "https://en.wikipedia.org/wiki/Ellyse_Perry",
+      "revid": 1392513559,
+      "as_of": "2026-12-20"
+    },
+    {
+      "scope": "ODI",
+      "stats": {
+        "matches": "165",
+        "runs": "4504",
+        "hundreds": "3",
+        "batting_average": "48.43",
+        "wickets": "166",
+        "bowling_average": "25.56",
+        "five_wicket_hauls": "3"
+      },
+      "source_url": "https://en.wikipedia.org/wiki/Ellyse_Perry",
+      "revid": 1392513559,
+      "as_of": "2026-12-20"
+    },
+    {
+      "scope": "T20I",
+      "stats": {
+        "matches": "171",
+        "runs": "2201",
+        "hundreds": "0",
+        "batting_average": "30.15",
+        "wickets": "126",
+        "bowling_average": "18.92",
+        "five_wicket_hauls": "0"
+      },
+      "source_url": "https://en.wikipedia.org/wiki/Ellyse_Perry",
+      "revid": 1392513559,
+      "as_of": "2026-12-20"
+    }
+  ]
 }

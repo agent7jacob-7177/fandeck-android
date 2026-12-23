@@ -30,6 +30,15 @@
       "team_name": "New York Mets",
       "kind": "club",
       "start": "1966",
+      "end": "1966",
+      "loan": false,
+      "stats": {}
+    },
+    {
+      "team_id": "Q692417",
+      "team_name": "New York Mets",
+      "kind": "club",
+      "start": "1968",
       "end": "1971",
       "loan": false,
       "stats": {}
@@ -64,36 +73,92 @@
   ],
   "awards": [
     {
-      "name": "Major League Baseball All-Star Game",
+      "name": "MLB All-Star",
       "year": "1972"
     },
     {
-      "name": "Major League Baseball All-Star Game",
+      "name": "MLB All-Star",
       "year": "1973"
     },
     {
-      "name": "Major League Baseball All-Star Game",
+      "name": "MLB All-Star",
       "year": "1975"
     },
     {
-      "name": "Major League Baseball All-Star Game",
+      "name": "MLB All-Star",
       "year": "1977"
     },
     {
-      "name": "Major League Baseball All-Star Game",
+      "name": "MLB All-Star",
       "year": "1979"
     },
     {
-      "name": "Major League Baseball All-Star Game",
+      "name": "MLB All-Star",
       "year": "1981"
     },
     {
-      "name": "Major League Baseball All-Star Game",
+      "name": "MLB All-Star",
       "year": "1985"
     },
     {
-      "name": "Major League Baseball All-Star Game",
+      "name": "MLB All-Star",
       "year": "1989"
+    },
+    {
+      "name": "World Series champion",
+      "year": "1969"
+    },
+    {
+      "name": "NL ERA leader",
+      "year": "1981"
+    },
+    {
+      "name": "NL ERA leader",
+      "year": "1987"
+    },
+    {
+      "name": "Strikeout leader",
+      "year": "1972"
+    },
+    {
+      "name": "Strikeout leader",
+      "year": "1973"
+    },
+    {
+      "name": "Strikeout leader",
+      "year": "1974"
+    },
+    {
+      "name": "Strikeout leader",
+      "year": "1976"
+    },
+    {
+      "name": "Strikeout leader",
+      "year": "1977"
+    },
+    {
+      "name": "Strikeout leader",
+      "year": "1978"
+    },
+    {
+      "name": "Strikeout leader",
+      "year": "1979"
+    },
+    {
+      "name": "Strikeout leader",
+      "year": "1987"
+    },
+    {
+      "name": "Strikeout leader",
+      "year": "1988"
+    },
+    {
+      "name": "Strikeout leader",
+      "year": "1989"
+    },
+    {
+      "name": "Strikeout leader",
+      "year": "1990"
     },
     {
       "name": "The Sporting News Pitcher of the Year Award",
@@ -167,7 +232,8 @@
   "review": {
     "status": "draft",
     "flags": [
-      "no_club_stats"
+      "teams: New York Mets has 2 spell(s) in the infobox (1966–1966, 1968–1971) and 1 on Wikidata (1966–1971)",
+      "awards: Major League Baseball All-Star Game (8) is only on Wikidata and left out"
     ],
     "evidence": [
       {
@@ -218,5 +284,18 @@
         "quote": "Ryan tore a ligament in his pitching arm in Seattle on September 22, 1993. The injury ended his career two starts earlier than planned, at age 46."
       }
     ]
-  }
+  },
+  "career_stats": [
+    {
+      "scope": "MLB",
+      "stats": {
+        "win_loss": "324-292",
+        "era": "3.19",
+        "strikeouts": "5714"
+      },
+      "source_url": "https://en.wikipedia.org/wiki/Nolan_Ryan",
+      "revid": 1392123637,
+      "as_of": "2026-12-17"
+    }
+  ]
 }

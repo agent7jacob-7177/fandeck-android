@@ -1,15 +1,17 @@
 {
   "id": "Q15864307",
-  "name": "Suryakumar Yadav",
   "sport": "cricket",
   "reviewed": false,
+  "name": "Suryakumar Yadav",
   "description": "Indian cricketer",
   "birth_date": "1990-09-14",
   "birth_place": "Mumbai",
   "countries": [
     "India"
   ],
-  "positions": [],
+  "positions": [
+    "batter"
+  ],
   "intro": {
     "text": "Suryakumar Ashok Yadav, also known by his initials SKY, is an Indian cricketer and former captain of the Twenty20 International team, a role he held as India won the 2026 Men's T20 World Cup and the 2025 Asia Cup. He was part of the national team that won the 2024 Men's T20 World Cup and the 2023 Asia Cup.",
     "source_url": "https://en.wikipedia.org/wiki/Suryakumar_Yadav",
@@ -24,11 +26,27 @@
   },
   "teams": [
     {
+      "team_id": "Q7139974",
+      "team_name": "Parsi Gymkhana",
+      "kind": "club",
+      "start": "2009",
+      "loan": false,
+      "stats": {}
+    },
+    {
       "team_id": "Q1378539",
       "team_name": "Mumbai cricket team",
       "kind": "club",
       "start": "2010",
-      "end": "2011",
+      "loan": false,
+      "stats": {}
+    },
+    {
+      "team_id": "Q1195237",
+      "team_name": "Mumbai Indians",
+      "kind": "club",
+      "start": "2012",
+      "end": "2013",
       "loan": false,
       "stats": {}
     },
@@ -45,6 +63,16 @@
       "team_id": "Q1195237",
       "team_name": "Mumbai Indians",
       "kind": "club",
+      "start": "2018",
+      "loan": false,
+      "stats": {}
+    },
+    {
+      "team_id": "Q1143793",
+      "team_name": "India cricket team",
+      "kind": "national",
+      "start": "2021",
+      "end": "2026",
       "loan": false,
       "stats": {}
     }
@@ -95,7 +123,10 @@
   "review": {
     "status": "draft",
     "flags": [
-      "no_club_stats"
+      "teams: Parsi Gymkhana 2009–present is only in the infobox",
+      "teams: Mumbai cricket team is 2010–present in the infobox, 2010–2011 on Wikidata",
+      "teams: Mumbai Indians has 2 spell(s) in the infobox (2012–2013, 2018–present) and 1 on Wikidata (?–?)",
+      "teams: India cricket team 2021–2026 is only in the infobox"
     ],
     "evidence": [
       {
@@ -147,5 +178,47 @@
         "quote": "On 9 February 2023, Yadav made his Test debut against Australia at Nagpur"
       }
     ]
-  }
+  },
+  "career_stats": [
+    {
+      "scope": "Test",
+      "stats": {
+        "matches": "1",
+        "runs": "8",
+        "hundreds": "0",
+        "batting_average": "8.00"
+      },
+      "source_url": "https://en.wikipedia.org/wiki/Suryakumar_Yadav",
+      "revid": 1389330235,
+      "as_of": "2026-12-03"
+    },
+    {
+      "scope": "ODI",
+      "stats": {
+        "matches": "37",
+        "runs": "773",
+        "hundreds": "0",
+        "batting_average": "25.76",
+        "wickets": "0"
+      },
+      "source_url": "https://en.wikipedia.org/wiki/Suryakumar_Yadav",
+      "revid": 1389330235,
+      "as_of": "2026-12-03"
+    },
+    {
+      "scope": "T20I",
+      "stats": {
+        "matches": "113",
+        "runs": "3272",
+        "hundreds": "4",
+        "batting_average": "36.35",
+        "wickets": "2",
+        "bowling_average": "2.50",
+        "five_wicket_hauls": "0"
+      },
+      "source_url": "https://en.wikipedia.org/wiki/Suryakumar_Yadav",
+      "revid": 1389330235,
+      "as_of": "2026-12-03"
+    }
+  ]
 }

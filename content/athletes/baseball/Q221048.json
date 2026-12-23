@@ -28,6 +28,15 @@
   },
   "teams": [
     {
+      "team_id": "Q731544",
+      "team_name": "Kansas City Monarchs",
+      "kind": "club",
+      "start": "1945",
+      "end": "1945",
+      "loan": false,
+      "stats": {}
+    },
+    {
       "team_id": "Q3446304",
       "team_name": "Montreal Royals",
       "kind": "club",
@@ -37,37 +46,72 @@
       "stats": {}
     },
     {
-      "team_id": "Q334634",
-      "team_name": "Los Angeles Dodgers",
+      "team_id": "Q5869184",
+      "team_name": "Brooklyn Dodgers",
       "kind": "club",
       "start": "1947",
       "end": "1956",
       "loan": false,
       "stats": {}
-    },
-    {
-      "team_id": "Q731544",
-      "team_name": "Kansas City Monarchs",
-      "kind": "club",
-      "loan": false,
-      "stats": {}
-    },
-    {
-      "team_id": "Q3615392",
-      "team_name": "UCLA Bruins men's basketball",
-      "kind": "club",
-      "loan": false,
-      "stats": {}
-    },
-    {
-      "team_id": "Q7864004",
-      "team_name": "UCLA Bruins football",
-      "kind": "club",
-      "loan": false,
-      "stats": {}
     }
   ],
   "awards": [
+    {
+      "name": "NgL All-Star",
+      "year": "1945"
+    },
+    {
+      "name": "MLB All-Star",
+      "year": "1949"
+    },
+    {
+      "name": "MLB All-Star",
+      "year": "1950"
+    },
+    {
+      "name": "MLB All-Star",
+      "year": "1951"
+    },
+    {
+      "name": "MLB All-Star",
+      "year": "1952"
+    },
+    {
+      "name": "MLB All-Star",
+      "year": "1953"
+    },
+    {
+      "name": "MLB All-Star",
+      "year": "1954"
+    },
+    {
+      "name": "World Series champion",
+      "year": "1955"
+    },
+    {
+      "name": "National League Most Valuable Player",
+      "year": "1949"
+    },
+    {
+      "name": "Rookie of the Year",
+      "year": "1947"
+    },
+    {
+      "name": "NL batting champion",
+      "year": "1949"
+    },
+    {
+      "name": "NAL home run leader",
+      "year": "1945"
+    },
+    {
+      "name": "NL stolen base leader",
+      "year": "1947"
+    },
+    {
+      "name": "NL stolen base leader",
+      "year": "1949"
+    },
     {
       "name": "Spingarn Medal",
       "year": "1956"
@@ -85,20 +129,12 @@
       "year": "1991"
     },
     {
-      "name": "Major League Baseball Most Valuable Player Award",
-      "year": "1949"
-    },
-    {
       "name": "Presidential Medal of Freedom",
       "year": "1984"
     },
     {
       "name": "Congressional Gold Medal",
       "year": "2005"
-    },
-    {
-      "name": "Major League Baseball Rookie of the Year Award",
-      "year": "1947"
     },
     {
       "name": "National Baseball Hall of Fame and Museum",
@@ -146,7 +182,14 @@
   "review": {
     "status": "draft",
     "flags": [
-      "no_club_stats"
+      "teams: Kansas City Monarchs is 1945–1945 in the infobox, ?–? on Wikidata",
+      "teams: Brooklyn Dodgers 1947–1956 is only in the infobox",
+      "teams: Montreal Royals 1946–1946 is only on Wikidata",
+      "teams: Los Angeles Dodgers 1947–1956 is only on Wikidata and left out",
+      "teams: UCLA Bruins men's basketball ?–? is only on Wikidata and left out",
+      "teams: UCLA Bruins football ?–? is only on Wikidata and left out",
+      "awards: Major League Baseball Most Valuable Player Award (1) is only on Wikidata and left out",
+      "awards: Major League Baseball Rookie of the Year Award (1) is only on Wikidata and left out"
     ],
     "evidence": [
       {
@@ -199,5 +242,18 @@
         "quote": "He was inducted into the Baseball Hall of Fame in 1962 in his first year of eligibility."
       }
     ]
-  }
+  },
+  "career_stats": [
+    {
+      "scope": "MLB",
+      "stats": {
+        "batting_average": ".313",
+        "home_runs": "141",
+        "rbi": "761"
+      },
+      "source_url": "https://en.wikipedia.org/wiki/Jackie_Robinson",
+      "revid": 1388303822,
+      "as_of": "2026-11-27"
+    }
+  ]
 }

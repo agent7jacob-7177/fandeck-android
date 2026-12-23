@@ -1,15 +1,17 @@
 {
   "id": "Q27898955",
-  "name": "Amelia Kerr",
   "sport": "cricket",
   "reviewed": false,
+  "name": "Amelia Kerr",
   "description": "New Zealand cricketer",
   "birth_date": "2000-10-13",
   "birth_place": "Wellington",
   "countries": [
     "New Zealand"
   ],
-  "positions": [],
+  "positions": [
+    "all-rounder"
+  ],
   "intro": {
     "text": "Amelia Charlotte Kerr is a New Zealand cricketer and the captain of the New Zealand women's national team. She is the youngest female cricketer to score a double century in One Day International cricket and holds the record for the highest individual score in a women's One Day International match. Kerr was named player of the tournament at the 2024 Women's T20 World Cup after helping New Zealand win the trophy for the first time.",
     "source_url": "https://en.wikipedia.org/wiki/Amelia_Kerr",
@@ -24,9 +26,88 @@
   },
   "teams": [
     {
-      "team_id": "Q1143797",
-      "team_name": "New Zealand national cricket team",
+      "team_id": "Q7981334",
+      "team_name": "Wellington Blaze",
+      "kind": "club",
+      "start": "2014",
+      "loan": false,
+      "stats": {}
+    },
+    {
+      "team_id": "Q7016279",
+      "team_name": "New Zealand women's cricket team",
       "kind": "national",
+      "start": "2016",
+      "loan": false,
+      "stats": {}
+    },
+    {
+      "team_id": "Q24083541",
+      "team_name": "Southern Vipers",
+      "kind": "club",
+      "start": "2018",
+      "end": "2018",
+      "loan": false,
+      "stats": {}
+    },
+    {
+      "team_id": "Q104839484",
+      "team_name": "IPL Velocity",
+      "kind": "club",
+      "start": "2019",
+      "end": "2019",
+      "loan": false,
+      "stats": {}
+    },
+    {
+      "team_id": "Q22079840",
+      "team_name": "Brisbane Heat",
+      "kind": "club",
+      "start": "2019",
+      "end": "2024",
+      "loan": false,
+      "stats": {}
+    },
+    {
+      "team_id": "Q85781984",
+      "team_name": "London Spirit",
+      "kind": "club",
+      "start": "2022",
+      "end": "2023",
+      "loan": false,
+      "stats": {}
+    },
+    {
+      "team_id": "Q116811586",
+      "team_name": "Mumbai Indians",
+      "kind": "club",
+      "start": "2023",
+      "loan": false,
+      "stats": {}
+    },
+    {
+      "team_id": "Q22080080",
+      "team_name": "Sydney Sixers",
+      "kind": "club",
+      "start": "2024",
+      "loan": false,
+      "stats": {}
+    },
+    {
+      "team_id": "Q85783571",
+      "team_name": "Manchester Originals",
+      "kind": "club",
+      "start": "2025",
+      "end": "2025",
+      "loan": false,
+      "stats": {}
+    },
+    {
+      "team_id": "Q85791480",
+      "team_name": "MI London",
+      "kind": "club",
+      "start": "2026",
+      "end": "2026",
       "loan": false,
       "stats": {}
     }
@@ -77,7 +158,17 @@
   "review": {
     "status": "draft",
     "flags": [
-      "no_club_stats"
+      "teams: New Zealand national cricket team ?–? on Wikidata left out, the infobox names another national side",
+      "teams: Wellington Blaze 2014–present is only in the infobox",
+      "teams: Southern Vipers 2018–2018 is only in the infobox",
+      "teams: IPL Velocity 2019–2019 is only in the infobox",
+      "teams: Brisbane Heat 2019–2024 is only in the infobox",
+      "teams: London Spirit 2022–2023 is only in the infobox",
+      "teams: Mumbai Indians 2023–present is only in the infobox",
+      "teams: Sydney Sixers 2024–present is only in the infobox",
+      "teams: Manchester Originals 2025–2025 is only in the infobox",
+      "teams: MI London 2026–2026 is only in the infobox",
+      "teams: New Zealand women's cricket team 2016–present is only in the infobox"
     ],
     "evidence": [
       {
@@ -129,5 +220,37 @@
         "quote": "In March 2026, Kerr took a hat-trick in a WODI against Zimbabwe, becoming the third New Zealand women's player to achieve the feat"
       }
     ]
-  }
+  },
+  "career_stats": [
+    {
+      "scope": "ODI",
+      "stats": {
+        "matches": "90",
+        "runs": "2659",
+        "hundreds": "5",
+        "batting_average": "43.59",
+        "wickets": "126",
+        "bowling_average": "27.15",
+        "five_wicket_hauls": "3"
+      },
+      "source_url": "https://en.wikipedia.org/wiki/Amelia_Kerr",
+      "revid": 1390146995,
+      "as_of": "2026-12-07"
+    },
+    {
+      "scope": "T20I",
+      "stats": {
+        "matches": "96",
+        "runs": "1912",
+        "hundreds": "2",
+        "batting_average": "32.96",
+        "wickets": "104",
+        "bowling_average": "20.12",
+        "five_wicket_hauls": "0"
+      },
+      "source_url": "https://en.wikipedia.org/wiki/Amelia_Kerr",
+      "revid": 1390146995,
+      "as_of": "2026-12-07"
+    }
+  ]
 }

@@ -1,15 +1,17 @@
 {
   "id": "Q7143348",
-  "name": "Pat Cummins",
   "sport": "cricket",
   "reviewed": false,
+  "name": "Pat Cummins",
   "description": "Australian cricketer",
   "birth_date": "1993-05-08",
   "birth_place": "Westmead",
   "countries": [
     "Australia"
   ],
-  "positions": [],
+  "positions": [
+    "bowler"
+  ],
   "intro": {
     "text": "Patrick James Cummins is an Australian international cricketer who plays for the Australia national team in all three formats, captaining the team in both Test and One Day International cricket. He is a right-armed pace bowler.",
     "source_url": "https://en.wikipedia.org/wiki/Pat_Cummins",
@@ -24,11 +26,18 @@
   },
   "teams": [
     {
+      "team_id": "Q3177241",
+      "team_name": "New South Wales cricket team",
+      "kind": "club",
+      "start": "2010",
+      "loan": false,
+      "stats": {}
+    },
+    {
       "team_id": "Q142555",
       "team_name": "Australia national cricket team",
       "kind": "national",
       "start": "2011",
-      "end": "2018",
       "loan": false,
       "stats": {}
     },
@@ -36,8 +45,17 @@
       "team_id": "Q7660147",
       "team_name": "Sydney Sixers",
       "kind": "club",
-      "start": "2011",
-      "end": "2012",
+      "start": "2012",
+      "end": "2013",
+      "loan": false,
+      "stats": {}
+    },
+    {
+      "team_id": "Q7170891",
+      "team_name": "Perth Scorchers",
+      "kind": "club",
+      "start": "2013",
+      "end": "2014",
       "loan": false,
       "stats": {}
     },
@@ -55,6 +73,7 @@
       "team_name": "Sydney Thunder",
       "kind": "club",
       "start": "2014",
+      "end": "2019",
       "loan": false,
       "stats": {}
     },
@@ -68,6 +87,15 @@
       "stats": {}
     },
     {
+      "team_id": "Q1156894",
+      "team_name": "Kolkata Knight Riders",
+      "kind": "club",
+      "start": "2020",
+      "end": "2022",
+      "loan": false,
+      "stats": {}
+    },
+    {
       "team_id": "Q1518836",
       "team_name": "Sunrisers Hyderabad",
       "kind": "club",
@@ -76,16 +104,11 @@
       "stats": {}
     },
     {
-      "team_id": "Q3177241",
-      "team_name": "New South Wales cricket team",
+      "team_id": "Q119347793",
+      "team_name": "San Francisco Unicorns",
       "kind": "club",
-      "loan": false,
-      "stats": {}
-    },
-    {
-      "team_id": "Q7170891",
-      "team_name": "Perth Scorchers",
-      "kind": "club",
+      "start": "2024",
+      "end": "2024",
       "loan": false,
       "stats": {}
     }
@@ -159,7 +182,13 @@
   "review": {
     "status": "draft",
     "flags": [
-      "no_club_stats"
+      "teams: New South Wales cricket team is 2010–present in the infobox, ?–? on Wikidata",
+      "teams: Sydney Sixers is 2012–2013 in the infobox, 2011–2012 on Wikidata",
+      "teams: Perth Scorchers is 2013–2014 in the infobox, ?–? on Wikidata",
+      "teams: Kolkata Knight Riders has 2 spell(s) in the infobox (2014–2015, 2020–2022) and 1 on Wikidata (2014–2015)",
+      "teams: Sydney Thunder is 2014–2019 in the infobox, 2014–present on Wikidata",
+      "teams: San Francisco Unicorns 2024–2024 is only in the infobox",
+      "teams: Australia cricket team is 2011–present in the infobox, 2011–2018 on Wikidata"
     ],
     "evidence": [
       {
@@ -214,5 +243,52 @@
         "quote": "Cummins led Australia to victory in ICC World Test Championship Final 2023 against India, 7–11 June 2023."
       }
     ]
-  }
+  },
+  "career_stats": [
+    {
+      "scope": "Test",
+      "stats": {
+        "matches": "78",
+        "runs": "1748",
+        "hundreds": "0",
+        "batting_average": "16.97",
+        "wickets": "330",
+        "bowling_average": "22.70",
+        "five_wicket_hauls": "14"
+      },
+      "source_url": "https://en.wikipedia.org/wiki/Pat_Cummins",
+      "revid": 1392683323,
+      "as_of": "2026-12-21"
+    },
+    {
+      "scope": "ODI",
+      "stats": {
+        "matches": "91",
+        "runs": "548",
+        "hundreds": "0",
+        "batting_average": "14.42",
+        "wickets": "143",
+        "bowling_average": "28.90",
+        "five_wicket_hauls": "1"
+      },
+      "source_url": "https://en.wikipedia.org/wiki/Pat_Cummins",
+      "revid": 1392683323,
+      "as_of": "2026-12-21"
+    },
+    {
+      "scope": "T20I",
+      "stats": {
+        "matches": "57",
+        "runs": "158",
+        "hundreds": "0",
+        "batting_average": "10.53",
+        "wickets": "66",
+        "bowling_average": "23.57",
+        "five_wicket_hauls": "0"
+      },
+      "source_url": "https://en.wikipedia.org/wiki/Pat_Cummins",
+      "revid": 1392683323,
+      "as_of": "2026-12-21"
+    }
+  ]
 }

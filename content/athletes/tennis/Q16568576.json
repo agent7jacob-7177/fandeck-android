@@ -1,8 +1,8 @@
 {
   "id": "Q16568576",
-  "name": "Karen Khachanov",
   "sport": "tennis",
   "reviewed": false,
+  "name": "Karen Khachanov",
   "description": "Russian tennis player (born 1996)",
   "birth_date": "1996-05-21",
   "birth_place": "Moscow",
@@ -61,9 +61,7 @@
   ],
   "review": {
     "status": "draft",
-    "flags": [
-      "no_teams"
-    ],
+    "flags": [],
     "evidence": [
       {
         "type": "fact",
@@ -123,5 +121,31 @@
         "rejected": true
       }
     ]
-  }
+  },
+  "career_stats": [
+    {
+      "scope": "Singles",
+      "stats": {
+        "australian_open_titles": "0",
+        "french_open_titles": "0",
+        "wimbledon_titles": "0",
+        "us_open_titles": "0",
+        "singles_titles": "7",
+        "win_loss": "336-244",
+        "best_ranking": "8"
+      },
+      "as_of": "2026-10-03",
+      "source_url": "https://en.wikipedia.org/wiki/Karen_Khachanov",
+      "revid": 1392855367
+    },
+    {
+      "scope": "Ranking",
+      "stats": {
+        "current_ranking": "24"
+      },
+      "as_of": "2026-11-09",
+      "source_url": "https://en.wikipedia.org/wiki/Karen_Khachanov",
+      "revid": 1392855367
+    }
+  ]
 }

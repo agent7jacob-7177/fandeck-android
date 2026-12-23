@@ -2,14 +2,16 @@
   "id": "Q123653630",
   "sport": "american_football",
   "reviewed": false,
-  "name": "Cameron Skattebo",
+  "name": "Cam Skattebo",
   "description": "American football player (born 2002)",
   "birth_date": "2002-02-05",
   "birth_place": "Rio Linda",
   "countries": [
     "United States"
   ],
-  "positions": [],
+  "positions": [
+    "running back"
+  ],
   "height_cm": 180,
   "intro": {
     "text": "Cam Skattebo is an American professional football running back for the New York Giants of the National Football League (NFL). He played college football for the Sacramento State Hornets and Arizona State Sun Devils. Skattebo was selected by the Giants in the fourth round of the 2025 NFL draft.",
@@ -25,14 +27,32 @@
   },
   "teams": [
     {
-      "team_id": "Q4791426",
-      "team_name": "Arizona State Sun Devils football",
+      "team_id": "Q190618",
+      "team_name": "New York Giants",
       "kind": "club",
+      "start": "2025",
       "loan": false,
       "stats": {}
     }
   ],
-  "awards": [],
+  "awards": [
+    {
+      "name": "First-team All-American",
+      "year": "2024"
+    },
+    {
+      "name": "First-team All-Big 12",
+      "year": "2024"
+    },
+    {
+      "name": "Big Sky Offensive Player of the Year",
+      "year": "2022"
+    },
+    {
+      "name": "First-team All-Big Sky",
+      "year": "2022"
+    }
+  ],
   "facts": [
     {
       "text": "Cam Skattebo was born on February 5, 2002.",
@@ -72,7 +92,9 @@
   "review": {
     "status": "draft",
     "flags": [
-      "no_club_stats"
+      "teams: New York Giants 2025–present is only in the infobox",
+      "teams: Arizona State Sun Devils football ?–? is only on Wikidata and left out",
+      "name: 'Cameron Skattebo' on Wikidata, 'Cam Skattebo' in the approved list"
     ],
     "evidence": [
       {
@@ -131,5 +153,21 @@
         "rejected": true
       }
     ]
-  }
+  },
+  "career_stats": [
+    {
+      "scope": "NFL",
+      "stats": {
+        "rushing_yards": "1038",
+        "rushing_touchdowns": "9",
+        "receptions": "43",
+        "receiving_yards": "358",
+        "receiving_touchdowns": "2"
+      },
+      "as_of": "2026",
+      "through": "2026 week 14",
+      "source_url": "https://en.wikipedia.org/wiki/Cam_Skattebo",
+      "revid": 1392198025
+    }
+  ]
 }

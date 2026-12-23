@@ -1,11 +1,11 @@
 {
   "id": "Q39263365",
-  "name": "Coco Gauff",
   "sport": "tennis",
   "reviewed": false,
+  "name": "Coco Gauff",
   "description": "American tennis player (born 2004)",
   "birth_date": "2004-03-13",
-  "birth_place": "Delray Beach",
+  "birth_place": "Boca Raton",
   "countries": [
     "United States"
   ],
@@ -23,17 +23,16 @@
     "licence": "CC BY-SA 4.0",
     "licence_url": "https://creativecommons.org/licenses/by-sa/4.0"
   },
-  "teams": [
-    {
-      "team_id": "Q1619662",
-      "team_name": "United States Billie Jean King Cup team",
-      "kind": "club",
-      "start": "2022",
-      "loan": false,
-      "stats": {}
-    }
-  ],
+  "teams": [],
   "awards": [
+    {
+      "name": "French Open champion",
+      "year": "2025"
+    },
+    {
+      "name": "US Open champion",
+      "year": "2023"
+    },
     {
       "name": "Women of the Year",
       "year": "2024"
@@ -71,7 +70,7 @@
   "review": {
     "status": "draft",
     "flags": [
-      "no_club_stats"
+      "birth_place: Boca Raton in the infobox, Delray Beach on Wikidata"
     ],
     "evidence": [
       {
@@ -125,5 +124,31 @@
         "rejected": true
       }
     ]
-  }
+  },
+  "career_stats": [
+    {
+      "scope": "Singles",
+      "stats": {
+        "australian_open_titles": "0",
+        "french_open_titles": "1",
+        "wimbledon_titles": "0",
+        "us_open_titles": "1",
+        "singles_titles": "12",
+        "win_loss": "326-131",
+        "best_ranking": "2"
+      },
+      "as_of": "2026-11-19",
+      "source_url": "https://en.wikipedia.org/wiki/Coco_Gauff",
+      "revid": 1392799979
+    },
+    {
+      "scope": "Ranking",
+      "stats": {
+        "current_ranking": "4"
+      },
+      "as_of": "2026-11-16",
+      "source_url": "https://en.wikipedia.org/wiki/Coco_Gauff",
+      "revid": 1392799979
+    }
+  ]
 }

@@ -1,19 +1,28 @@
 {
   "id": "Q23761458",
-  "name": "Mohammed Siraj",
   "sport": "cricket",
   "reviewed": false,
+  "name": "Mohammed Siraj",
   "description": "Indian cricketer",
   "birth_date": "1994-03-13",
   "birth_place": "Hyderabad",
   "countries": [
     "India"
   ],
-  "positions": [],
+  "positions": [
+    "bowler"
+  ],
   "intro": {
     "text": "Mohammed Siraj is an Indian international cricketer who plays as a right-arm fast bowler for the India national team. He plays for Gujarat Titans in the Indian Premier League and Hyderabad in domestic cricket. He was a part of the squad which won the 2023 Asia Cup and was the Player of the Match in the final. Siraj was also a member of the team that won the 2024 and 2026 T20 World Cups. He was named as one of the Wisden Cricketers of the Year in the 2026 Wisden Cricketers' Almanack. He is also an honorary Deputy Superintendent of Police in Hyderabad.",
     "source_url": "https://en.wikipedia.org/wiki/Mohammed_Siraj",
     "licence": "CC BY-SA 4.0"
+  },
+  "photo": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/ac/Mohammed_Siraj.jpg/960px-Mohammed_Siraj.jpg",
+    "page_url": "https://commons.wikimedia.org/wiki/File:Mohammed_Siraj.jpg",
+    "credit": "Anand Anil",
+    "licence": "CC BY-SA 4.0",
+    "licence_url": "https://creativecommons.org/licenses/by-sa/4.0"
   },
   "teams": [
     {
@@ -21,6 +30,7 @@
       "team_name": "Hyderabad cricket team",
       "kind": "club",
       "start": "2015",
+      "end": "2016",
       "loan": false,
       "stats": {}
     },
@@ -34,17 +44,36 @@
       "stats": {}
     },
     {
-      "team_id": "Q1156897",
-      "team_name": "Royal Challengers Bengaluru",
-      "kind": "club",
-      "start": "2018",
+      "team_id": "Q1143793",
+      "team_name": "India national cricket team",
+      "kind": "national",
+      "start": "2017",
       "loan": false,
       "stats": {}
     },
     {
-      "team_id": "Q1143793",
-      "team_name": "India national cricket team",
-      "kind": "national",
+      "team_id": "Q1156897",
+      "team_name": "Royal Challengers Bengaluru",
+      "kind": "club",
+      "start": "2018",
+      "end": "2024",
+      "loan": false,
+      "stats": {}
+    },
+    {
+      "team_id": "Q2725705",
+      "team_name": "Warwickshire County Cricket Club",
+      "kind": "club",
+      "start": "2022",
+      "end": "2022",
+      "loan": false,
+      "stats": {}
+    },
+    {
+      "team_id": "Q110835368",
+      "team_name": "Gujarat Titans",
+      "kind": "club",
+      "start": "2025",
       "loan": false,
       "stats": {}
     }
@@ -109,13 +138,17 @@
   },
   "sources": [
     "https://www.wikidata.org/wiki/Q23761458",
-    "https://en.wikipedia.org/wiki/Mohammed_Siraj"
+    "https://en.wikipedia.org/wiki/Mohammed_Siraj",
+    "https://commons.wikimedia.org/wiki/File:Mohammed_Siraj.jpg"
   ],
   "review": {
     "status": "draft",
     "flags": [
-      "no_photo",
-      "no_club_stats"
+      "teams: Hyderabad cricket team is 2015–2016 in the infobox, 2015–present on Wikidata",
+      "teams: Royal Challengers Bengaluru is 2018–2024 in the infobox, 2018–present on Wikidata",
+      "teams: Warwickshire County Cricket Club 2022–2022 is only in the infobox",
+      "teams: Gujarat Titans 2025–present is only in the infobox",
+      "teams: India cricket team is 2017–present in the infobox, ?–? on Wikidata"
     ],
     "evidence": [
       {
@@ -169,5 +202,52 @@
         "quote": "On 17 September 2023, in the Asia Cup final, Siraj became the joint fastest bowler to take a 6 wicket haul in ODIs equaling Chaminda Vaas's record of taking 5 wicket in 16 balls against Bangladesh in 2003 World Cup. He ended with a career best figure of 6/21 and also became the 1st Indian to take 4 wickets in an over."
       }
     ]
-  }
+  },
+  "career_stats": [
+    {
+      "scope": "Test",
+      "stats": {
+        "matches": "46",
+        "runs": "176",
+        "hundreds": "0",
+        "batting_average": "4.88",
+        "wickets": "140",
+        "bowling_average": "29.74",
+        "five_wicket_hauls": "5"
+      },
+      "as_of": "2026-06-08",
+      "source_url": "https://en.wikipedia.org/wiki/Mohammed_Siraj",
+      "revid": 1392705072
+    },
+    {
+      "scope": "ODI",
+      "stats": {
+        "matches": "50",
+        "runs": "57",
+        "hundreds": "0",
+        "batting_average": "7.12",
+        "wickets": "76",
+        "bowling_average": "25.32",
+        "five_wicket_hauls": "1"
+      },
+      "as_of": "2026-06-08",
+      "source_url": "https://en.wikipedia.org/wiki/Mohammed_Siraj",
+      "revid": 1392705072
+    },
+    {
+      "scope": "T20I",
+      "stats": {
+        "matches": "17",
+        "runs": "14",
+        "hundreds": "0",
+        "batting_average": "7.00",
+        "wickets": "17",
+        "bowling_average": "28.29",
+        "five_wicket_hauls": "0"
+      },
+      "as_of": "2026-06-08",
+      "source_url": "https://en.wikipedia.org/wiki/Mohammed_Siraj",
+      "revid": 1392705072
+    }
+  ]
 }

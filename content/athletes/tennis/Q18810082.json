@@ -1,8 +1,8 @@
 {
   "id": "Q18810082",
-  "name": "Casper Ruud",
   "sport": "tennis",
   "reviewed": false,
+  "name": "Casper Ruud",
   "description": "Norwegian tennis player",
   "birth_date": "1998-12-22",
   "birth_place": "Oslo",
@@ -23,15 +23,7 @@
     "licence": "CC BY 4.0",
     "licence_url": "https://creativecommons.org/licenses/by/4.0"
   },
-  "teams": [
-    {
-      "team_id": "Q1891792",
-      "team_name": "Norway Davis Cup team",
-      "kind": "club",
-      "loan": false,
-      "stats": {}
-    }
-  ],
+  "teams": [],
   "awards": [],
   "facts": [
     {
@@ -72,7 +64,6 @@
   "review": {
     "status": "draft",
     "flags": [
-      "no_club_stats",
       "fewer_than_3_facts"
     ],
     "evidence": [
@@ -127,5 +118,31 @@
         "rejected": true
       }
     ]
-  }
+  },
+  "career_stats": [
+    {
+      "scope": "Singles",
+      "stats": {
+        "australian_open_titles": "0",
+        "french_open_titles": "0",
+        "wimbledon_titles": "0",
+        "us_open_titles": "0",
+        "singles_titles": "14",
+        "win_loss": "333-177",
+        "best_ranking": "2"
+      },
+      "as_of": "2026-12-17",
+      "source_url": "https://en.wikipedia.org/wiki/Casper_Ruud",
+      "revid": 1392541782
+    },
+    {
+      "scope": "Ranking",
+      "stats": {
+        "current_ranking": "18"
+      },
+      "as_of": "2026-11-09",
+      "source_url": "https://en.wikipedia.org/wiki/Casper_Ruud",
+      "revid": 1392541782
+    }
+  ]
 }

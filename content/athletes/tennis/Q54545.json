@@ -1,15 +1,13 @@
 {
   "id": "Q54545",
-  "name": "Martina Navratilova",
   "sport": "tennis",
   "reviewed": false,
+  "name": "Martina Navratilova",
   "description": "Czech-American tennis player",
   "birth_date": "1956-10-18",
   "birth_place": "Prague",
   "countries": [
-    "Czechoslovakia",
-    "United States",
-    "Czech Republic"
+    "United States"
   ],
   "positions": [],
   "height_cm": 173,
@@ -25,27 +23,80 @@
     "licence": "CC0",
     "licence_url": "http://creativecommons.org/publicdomain/zero/1.0/deed.en"
   },
-  "teams": [
+  "teams": [],
+  "awards": [
     {
-      "team_id": "Q3590424",
-      "team_name": "Czechoslovakia Federation Cup team",
-      "kind": "club",
-      "start": "1975",
-      "end": "1975",
-      "loan": false,
-      "stats": {}
+      "name": "Australian Open champion",
+      "year": "1981"
     },
     {
-      "team_id": "Q1619662",
-      "team_name": "United States Billie Jean King Cup team",
-      "kind": "club",
-      "start": "1982",
-      "end": "1989",
-      "loan": false,
-      "stats": {}
-    }
-  ],
-  "awards": [
+      "name": "Australian Open champion",
+      "year": "1983"
+    },
+    {
+      "name": "Australian Open champion",
+      "year": "1985"
+    },
+    {
+      "name": "French Open champion",
+      "year": "1982"
+    },
+    {
+      "name": "French Open champion",
+      "year": "1984"
+    },
+    {
+      "name": "Wimbledon champion",
+      "year": "1978"
+    },
+    {
+      "name": "Wimbledon champion",
+      "year": "1979"
+    },
+    {
+      "name": "Wimbledon champion",
+      "year": "1982"
+    },
+    {
+      "name": "Wimbledon champion",
+      "year": "1983"
+    },
+    {
+      "name": "Wimbledon champion",
+      "year": "1984"
+    },
+    {
+      "name": "Wimbledon champion",
+      "year": "1985"
+    },
+    {
+      "name": "Wimbledon champion",
+      "year": "1986"
+    },
+    {
+      "name": "Wimbledon champion",
+      "year": "1987"
+    },
+    {
+      "name": "Wimbledon champion",
+      "year": "1990"
+    },
+    {
+      "name": "US Open champion",
+      "year": "1983"
+    },
+    {
+      "name": "US Open champion",
+      "year": "1984"
+    },
+    {
+      "name": "US Open champion",
+      "year": "1986"
+    },
+    {
+      "name": "US Open champion",
+      "year": "1987"
+    },
     {
       "name": "Czech Medal of Merit",
       "year": "1998"
@@ -136,9 +187,7 @@
   ],
   "review": {
     "status": "draft",
-    "flags": [
-      "no_club_stats"
-    ],
+    "flags": [],
     "evidence": [
       {
         "type": "fact",
@@ -195,5 +244,22 @@
         "rejected": true
       }
     ]
-  }
+  },
+  "career_stats": [
+    {
+      "scope": "Singles",
+      "stats": {
+        "australian_open_titles": "3",
+        "french_open_titles": "2",
+        "wimbledon_titles": "9",
+        "us_open_titles": "4",
+        "singles_titles": "167",
+        "win_loss": "1442-219",
+        "best_ranking": "1"
+      },
+      "source_url": "https://en.wikipedia.org/wiki/Martina_Navratilova",
+      "revid": 1391676922,
+      "as_of": "2026-12-15"
+    }
+  ]
 }

@@ -48,16 +48,28 @@
   ],
   "awards": [
     {
+      "name": "MLB All-Star",
+      "year": "2021"
+    },
+    {
+      "name": "MLB All-Star",
+      "year": "2022"
+    },
+    {
+      "name": "MLB All-Star",
+      "year": "2024"
+    },
+    {
+      "name": "World Series champion",
+      "year": "2018"
+    },
+    {
       "name": "Silver Slugger Award",
       "year": "2021"
     },
     {
       "name": "Silver Slugger Award",
       "year": "2023"
-    },
-    {
-      "name": "All-MLB Team",
-      "year": "2021"
     }
   ],
   "facts": [
@@ -105,7 +117,7 @@
   "review": {
     "status": "draft",
     "flags": [
-      "no_club_stats"
+      "awards: All-MLB Team (1) is only on Wikidata and left out"
     ],
     "evidence": [
       {
@@ -157,5 +169,20 @@
         "rejected": true
       }
     ]
-  }
+  },
+  "career_stats": [
+    {
+      "scope": "MLB",
+      "stats": {
+        "batting_average": ".274",
+        "hits": "1359",
+        "home_runs": "272",
+        "rbi": "845"
+      },
+      "as_of": "2026",
+      "through": "2026",
+      "source_url": "https://en.wikipedia.org/wiki/Rafael_Devers",
+      "revid": 1387973590
+    }
+  ]
 }

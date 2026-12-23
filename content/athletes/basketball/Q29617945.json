@@ -1,8 +1,8 @@
 {
   "id": "Q29617945",
-  "name": "Allisha Gray",
   "sport": "basketball",
   "reviewed": false,
+  "name": "Allisha Gray",
   "description": "American basketball player (born 1995)",
   "birth_date": "1995-01-12",
   "birth_place": "Greenwood",
@@ -48,6 +48,7 @@
       "team_name": "Dallas Wings",
       "kind": "club",
       "start": "2017",
+      "end": "2022",
       "loan": false,
       "stats": {}
     },
@@ -56,14 +57,83 @@
       "team_name": "Elitzur Ramla",
       "kind": "club",
       "start": "2018",
+      "end": "2019",
+      "loan": false,
+      "stats": {}
+    },
+    {
+      "team_id": "Q756160",
+      "team_name": "Atlanta Dream",
+      "kind": "club",
+      "start": "2023",
       "loan": false,
       "stats": {}
     }
   ],
   "awards": [
     {
-      "name": "WNBA Rookie of the Year Award",
+      "name": "WNBA All-Star",
+      "year": "2023"
+    },
+    {
+      "name": "WNBA All-Star",
+      "year": "2024"
+    },
+    {
+      "name": "WNBA All-Star",
+      "year": "2025"
+    },
+    {
+      "name": "WNBA All-Star",
+      "year": "2026"
+    },
+    {
+      "name": "All-WNBA First Team",
+      "year": "2025"
+    },
+    {
+      "name": "WNBA Three-Point Shootout champion",
+      "year": "2024"
+    },
+    {
+      "name": "WNBA Skills Challenge Champion",
+      "year": "2024"
+    },
+    {
+      "name": "Unrivaled champion",
+      "year": "2026"
+    },
+    {
+      "name": "Unrivaled Second Team",
+      "year": "2026"
+    },
+    {
+      "name": "Athletes Unlimited Champion",
+      "year": "2024"
+    },
+    {
+      "name": "USA Basketball 3x3 Athlete of the Year",
+      "year": "2020"
+    },
+    {
+      "name": "WNBA Rookie of the Year",
       "year": "2017"
+    },
+    {
+      "name": "NCAA champion",
+      "year": "2017"
+    },
+    {
+      "name": "First-team All-ACC",
+      "year": "2015"
+    },
+    {
+      "name": "ACC All-Freshman Team",
+      "year": "2014"
+    },
+    {
+      "name": "Gatorade Georgia Player of the Year",
+      "year": "2012"
     }
   ],
   "facts": [
@@ -117,7 +187,16 @@
   "review": {
     "status": "draft",
     "flags": [
-      "no_club_stats"
+      "positions: shooting guard in the infobox, power forward on Wikidata",
+      "teams: Dallas Wings is 2017–2022 in the infobox, 2017–present on Wikidata",
+      "teams: Elitzur Ramla is 2018–2019 in the infobox, 2018–present on Wikidata",
+      "teams: Atlanta Dream 2023–present is only in the infobox",
+      "teams: Lunar Owls BC 2025–2025 is only in the infobox",
+      "teams: Mist BC 2026–2026 is only in the infobox",
+      "teams: Vinyl BC 2027–2027 is only in the infobox",
+      "teams: North Carolina Tar Heels women's basketball 2013–2015 is only on Wikidata",
+      "teams: South Carolina Gamecocks women's basketball 2016–2017 is only on Wikidata",
+      "awards: WNBA Rookie of the Year Award (1) is only on Wikidata and left out"
     ],
     "evidence": [
       {
@@ -168,5 +247,20 @@
         "quote": "On June 15, 2025, she had a career high 32 points in the blowout win vs the Washington Mystics."
       }
     ]
-  }
+  },
+  "career_stats": [
+    {
+      "scope": "WNBA",
+      "stats": {
+        "games": "344",
+        "rebounds_per_game": "4.4",
+        "assists_per_game": "2.5",
+        "points_per_game": "14.5"
+      },
+      "as_of": "2026",
+      "through": "2026",
+      "source_url": "https://en.wikipedia.org/wiki/Allisha_Gray",
+      "revid": 1391902718
+    }
+  ]
 }

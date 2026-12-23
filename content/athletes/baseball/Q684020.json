@@ -6,7 +6,7 @@
   "description": "Puerto Rican baseball player (1934–1972)",
   "birth_date": "1934-08-18",
   "death_date": "1972-12-31",
-  "birth_place": "Italy",
+  "birth_place": "San Antón",
   "countries": [
     "Puerto Rico"
   ],
@@ -43,16 +43,137 @@
       "end": "1972",
       "loan": false,
       "stats": {}
-    },
-    {
-      "team_id": "Q870737",
-      "team_name": "Cangrejeros de Santurce",
-      "kind": "club",
-      "loan": false,
-      "stats": {}
     }
   ],
   "awards": [
+    {
+      "name": "MLB All-Star",
+      "year": "1960"
+    },
+    {
+      "name": "MLB All-Star",
+      "year": "1961"
+    },
+    {
+      "name": "MLB All-Star",
+      "year": "1962"
+    },
+    {
+      "name": "MLB All-Star",
+      "year": "1963"
+    },
+    {
+      "name": "MLB All-Star",
+      "year": "1964"
+    },
+    {
+      "name": "MLB All-Star",
+      "year": "1965"
+    },
+    {
+      "name": "MLB All-Star",
+      "year": "1966"
+    },
+    {
+      "name": "MLB All-Star",
+      "year": "1967"
+    },
+    {
+      "name": "MLB All-Star",
+      "year": "1969"
+    },
+    {
+      "name": "MLB All-Star",
+      "year": "1970"
+    },
+    {
+      "name": "MLB All-Star",
+      "year": "1971"
+    },
+    {
+      "name": "MLB All-Star",
+      "year": "1972"
+    },
+    {
+      "name": "World Series champion",
+      "year": "1960"
+    },
+    {
+      "name": "World Series champion",
+      "year": "1971"
+    },
+    {
+      "name": "National League Most Valuable Player",
+      "year": "1966"
+    },
+    {
+      "name": "World Series MVP",
+      "year": "1971"
+    },
+    {
+      "name": "Gold Glove Award",
+      "year": "1961"
+    },
+    {
+      "name": "Gold Glove Award",
+      "year": "1962"
+    },
+    {
+      "name": "Gold Glove Award",
+      "year": "1963"
+    },
+    {
+      "name": "Gold Glove Award",
+      "year": "1964"
+    },
+    {
+      "name": "Gold Glove Award",
+      "year": "1965"
+    },
+    {
+      "name": "Gold Glove Award",
+      "year": "1966"
+    },
+    {
+      "name": "Gold Glove Award",
+      "year": "1967"
+    },
+    {
+      "name": "Gold Glove Award",
+      "year": "1968"
+    },
+    {
+      "name": "Gold Glove Award",
+      "year": "1969"
+    },
+    {
+      "name": "Gold Glove Award",
+      "year": "1970"
+    },
+    {
+      "name": "Gold Glove Award",
+      "year": "1971"
+    },
+    {
+      "name": "Gold Glove Award",
+      "year": "1972"
+    },
+    {
+      "name": "NL batting champion",
+      "year": "1961"
+    },
+    {
+      "name": "NL batting champion",
+      "year": "1964"
+    },
+    {
+      "name": "NL batting champion",
+      "year": "1965"
+    },
+    {
+      "name": "NL batting champion",
+      "year": "1967"
+    },
     {
       "name": "Babe Ruth Award"
     },
@@ -63,18 +184,11 @@
       "name": "Presidential Citizens Medal"
     },
     {
-      "name": "Rawlings Gold Glove Award"
-    },
-    {
       "name": "Presidential Medal of Freedom",
       "year": "2003"
     },
     {
       "name": "Congressional Gold Medal"
-    },
-    {
-      "name": "Major League Baseball Most Valuable Player Award",
-      "year": "1966"
     }
   ],
   "facts": [
@@ -124,7 +238,12 @@
   "review": {
     "status": "draft",
     "flags": [
-      "no_club_stats"
+      "teams: Montreal Royals 1954–1954 is only on Wikidata",
+      "teams: Cangrejeros de Santurce ?–? is only on Wikidata and left out",
+      "awards: Rawlings Gold Glove Award (1) is only on Wikidata and left out",
+      "awards: Major League Baseball Most Valuable Player Award (1) is only on Wikidata and left out",
+      "birth_place: San Antón in the infobox, Italy on Wikidata",
+      "infobox: MLB All-Star: the infobox says 15×, but names 12 years"
     ],
     "evidence": [
       {
@@ -181,5 +300,19 @@
         "quote": "Clemente's number 21 was retired by the Pittsburgh Pirates on April 6, 1973"
       }
     ]
-  }
+  },
+  "career_stats": [
+    {
+      "scope": "MLB",
+      "stats": {
+        "batting_average": ".317",
+        "hits": "3000",
+        "home_runs": "240",
+        "rbi": "1305"
+      },
+      "source_url": "https://en.wikipedia.org/wiki/Roberto_Clemente",
+      "revid": 1391483591,
+      "as_of": "2026-12-14"
+    }
+  ]
 }

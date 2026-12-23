@@ -1,26 +1,78 @@
 {
   "id": "Q68462628",
-  "name": "Shafali Verma",
   "sport": "cricket",
   "reviewed": false,
+  "name": "Shafali Verma",
   "description": "Indian Woman Cricket Player",
   "birth_date": "2004-01-28",
   "birth_place": "Rohtak",
   "countries": [
     "India"
   ],
-  "positions": [],
+  "positions": [
+    "batter"
+  ],
   "intro": {
     "text": "Shafali Verma is an Indian cricketer who plays for the Indian women's national team. In 2019, at the age of 15, she became the youngest cricketer to play in a Women's Twenty20 International (WT20I) match for India. In June 2021, she became the youngest player, male or female, to represent India in all three formats of international cricket. On 8 October 2022, she became the youngest cricketer to complete 1,000 runs in T20 Internationals. Under her captaincy, India won the 2023 Under-19 Women's T20 World Cup. She was named as Player of the Match in the finals of the 2025 Women's Cricket World Cup.",
     "source_url": "https://en.wikipedia.org/wiki/Shafali_Verma",
     "licence": "CC BY-SA 4.0"
   },
+  "photo": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/ff/2020_ICC_W_T20_WC_I_v_B_02-24_Verma_%2802%29.jpg/960px-2020_ICC_W_T20_WC_I_v_B_02-24_Verma_%2802%29.jpg",
+    "page_url": "https://commons.wikimedia.org/wiki/File:2020_ICC_W_T20_WC_I_v_B_02-24_Verma_(02).jpg",
+    "credit": "Bahnfrend",
+    "licence": "CC BY-SA 4.0",
+    "licence_url": "https://creativecommons.org/licenses/by-sa/4.0"
+  },
   "teams": [
     {
-      "team_id": "Q1143793",
-      "team_name": "India national cricket team",
+      "team_id": "Q28408430",
+      "team_name": "Haryana women's cricket team",
+      "kind": "club",
+      "start": "2017",
+      "loan": false,
+      "stats": {}
+    },
+    {
+      "team_id": "Q104839484",
+      "team_name": "IPL Velocity",
+      "kind": "club",
+      "start": "2019",
+      "end": "2022",
+      "loan": false,
+      "stats": {}
+    },
+    {
+      "team_id": "Q6019705",
+      "team_name": "India women's cricket team",
       "kind": "national",
       "start": "2019",
+      "loan": false,
+      "stats": {}
+    },
+    {
+      "team_id": "Q85747367",
+      "team_name": "Birmingham Phoenix",
+      "kind": "club",
+      "start": "2021",
+      "end": "2021",
+      "loan": false,
+      "stats": {}
+    },
+    {
+      "team_id": "Q22080080",
+      "team_name": "Sydney Sixers",
+      "kind": "club",
+      "start": "2021",
+      "end": "2022",
+      "loan": false,
+      "stats": {}
+    },
+    {
+      "team_id": "Q116811593",
+      "team_name": "Delhi Capitals",
+      "kind": "club",
+      "start": "2023",
       "loan": false,
       "stats": {}
     }
@@ -68,13 +120,19 @@
   },
   "sources": [
     "https://www.wikidata.org/wiki/Q68462628",
-    "https://en.wikipedia.org/wiki/Shafali_Verma"
+    "https://en.wikipedia.org/wiki/Shafali_Verma",
+    "https://commons.wikimedia.org/wiki/File:2020_ICC_W_T20_WC_I_v_B_02-24_Verma_(02).jpg"
   ],
   "review": {
     "status": "draft",
     "flags": [
-      "no_photo",
-      "no_club_stats",
+      "teams: India national cricket team 2019–present on Wikidata left out, the infobox names another national side",
+      "teams: Haryana women's cricket team 2017–present is only in the infobox",
+      "teams: IPL Velocity 2019–2022 is only in the infobox",
+      "teams: Birmingham Phoenix 2021–2021 is only in the infobox",
+      "teams: Sydney Sixers 2021–2022 is only in the infobox",
+      "teams: Delhi Capitals 2023–present is only in the infobox",
+      "teams: India women's cricket team 2019–present is only in the infobox",
       "fewer_than_3_facts"
     ],
     "evidence": [
@@ -127,5 +185,49 @@
         "quote": "She was named as Player of the Match in the finals of the 2025 Women's Cricket World Cup."
       }
     ]
-  }
+  },
+  "career_stats": [
+    {
+      "scope": "Test",
+      "stats": {
+        "matches": "7",
+        "runs": "640",
+        "hundreds": "1",
+        "batting_average": "49.23"
+      },
+      "as_of": "2026-10-30",
+      "source_url": "https://en.wikipedia.org/wiki/Shafali_Verma",
+      "revid": 1388108832
+    },
+    {
+      "scope": "ODI",
+      "stats": {
+        "matches": "35",
+        "runs": "868",
+        "hundreds": "0",
+        "batting_average": "27.12",
+        "wickets": "3",
+        "bowling_average": "37.33",
+        "five_wicket_hauls": "0"
+      },
+      "as_of": "2026-10-30",
+      "source_url": "https://en.wikipedia.org/wiki/Shafali_Verma",
+      "revid": 1388108832
+    },
+    {
+      "scope": "T20I",
+      "stats": {
+        "matches": "122",
+        "runs": "3453",
+        "hundreds": "1",
+        "batting_average": "30.55",
+        "wickets": "10",
+        "bowling_average": "18.80",
+        "five_wicket_hauls": "0"
+      },
+      "as_of": "2026-10-30",
+      "source_url": "https://en.wikipedia.org/wiki/Shafali_Verma",
+      "revid": 1388108832
+    }
+  ]
 }

@@ -1,8 +1,8 @@
 {
   "id": "Q54812588",
-  "name": "Jannik Sinner",
   "sport": "tennis",
   "reviewed": false,
+  "name": "Jannik Sinner",
   "description": "Italian tennis player (born 2001)",
   "birth_date": "2001-08-16",
   "birth_place": "Innichen",
@@ -24,6 +24,26 @@
   },
   "teams": [],
   "awards": [
+    {
+      "name": "Australian Open champion",
+      "year": "2024"
+    },
+    {
+      "name": "Australian Open champion",
+      "year": "2025"
+    },
+    {
+      "name": "Wimbledon champion",
+      "year": "2025"
+    },
+    {
+      "name": "Wimbledon champion",
+      "year": "2026"
+    },
+    {
+      "name": "US Open champion",
+      "year": "2024"
+    },
     {
       "name": "Gold Collar for Sports Merit",
       "year": "2023"
@@ -65,7 +85,6 @@
   "review": {
     "status": "draft",
     "flags": [
-      "no_teams",
       "fewer_than_3_facts"
     ],
     "evidence": [
@@ -127,5 +146,31 @@
         "quote": "In 2026, Sinner defended his Wimbledon title and won a record five consecutive ATP Masters 1000 titles, becoming the second and youngest player to complete the career Golden Masters"
       }
     ]
-  }
+  },
+  "career_stats": [
+    {
+      "scope": "Singles",
+      "stats": {
+        "australian_open_titles": "2",
+        "french_open_titles": "0",
+        "wimbledon_titles": "2",
+        "us_open_titles": "1",
+        "singles_titles": "30",
+        "win_loss": "365-89",
+        "best_ranking": "1"
+      },
+      "as_of": "2026-11-02",
+      "source_url": "https://en.wikipedia.org/wiki/Jannik_Sinner",
+      "revid": 1392096819
+    },
+    {
+      "scope": "Ranking",
+      "stats": {
+        "current_ranking": "2"
+      },
+      "as_of": "2026-11-02",
+      "source_url": "https://en.wikipedia.org/wiki/Jannik_Sinner",
+      "revid": 1392096819
+    }
+  ]
 }

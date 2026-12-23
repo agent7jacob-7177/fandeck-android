@@ -1,21 +1,76 @@
 {
   "id": "Q61796492",
-  "name": "Harleen Deol",
   "sport": "cricket",
   "reviewed": false,
+  "name": "Harleen Deol",
   "description": "Indian cricketer",
   "birth_date": "1998-06-21",
   "birth_place": "Chandigarh",
   "countries": [
     "India"
   ],
-  "positions": [],
+  "positions": [
+    "batter"
+  ],
   "intro": {
     "text": "Harleen Kaur Deol is an Indian international cricketer. She plays for the Indian women's national team as a right-handed batter who occasionally bowls right-arm leg spin. Deol represents Himachal Pradesh in domestic cricket and UP Warriorz in the Women's Premier League. She was part of the Indian team that won the 2025 Women's Cricket World Cup.",
     "source_url": "https://en.wikipedia.org/wiki/Harleen_Deol",
     "licence": "CC BY-SA 4.0"
   },
-  "teams": [],
+  "teams": [
+    {
+      "team_id": "Q28319984",
+      "team_name": "Himachal Pradesh women's cricket team",
+      "kind": "club",
+      "start": "2013",
+      "loan": false,
+      "stats": {}
+    },
+    {
+      "team_id": "Q104839483",
+      "team_name": "IPL Trailblazers",
+      "kind": "club",
+      "start": "2019",
+      "end": "2020",
+      "loan": false,
+      "stats": {}
+    },
+    {
+      "team_id": "Q6019705",
+      "team_name": "India women's cricket team",
+      "kind": "national",
+      "start": "2019",
+      "loan": false,
+      "stats": {}
+    },
+    {
+      "team_id": "Q104839482",
+      "team_name": "IPL Supernovas",
+      "kind": "club",
+      "start": "2022",
+      "end": "2022",
+      "loan": false,
+      "stats": {}
+    },
+    {
+      "team_id": "Q116811591",
+      "team_name": "Gujarat Giants",
+      "kind": "club",
+      "start": "2023",
+      "end": "2025",
+      "loan": false,
+      "stats": {}
+    },
+    {
+      "team_id": "Q116810878",
+      "team_name": "UP Warriorz",
+      "kind": "club",
+      "start": "2026",
+      "end": "2026",
+      "loan": false,
+      "stats": {}
+    }
+  ],
   "awards": [],
   "facts": [
     {
@@ -74,7 +129,12 @@
     "status": "draft",
     "flags": [
       "no_photo",
-      "no_teams"
+      "teams: Himachal Pradesh women's cricket team 2013–present is only in the infobox",
+      "teams: IPL Trailblazers 2019–2020 is only in the infobox",
+      "teams: IPL Supernovas 2022–2022 is only in the infobox",
+      "teams: Gujarat Giants 2023–2025 is only in the infobox",
+      "teams: UP Warriorz 2026–2026 is only in the infobox",
+      "teams: India women's cricket team 2019–present is only in the infobox"
     ],
     "evidence": [
       {
@@ -118,5 +178,37 @@
         "quote": "On 24 December 2024, Harleen scored her maiden WODI and International century (115 off 103) for India during the 2nd WODI against West Indies."
       }
     ]
-  }
+  },
+  "career_stats": [
+    {
+      "scope": "ODI",
+      "stats": {
+        "matches": "37",
+        "runs": "1050",
+        "hundreds": "1",
+        "batting_average": "32.81",
+        "wickets": "2",
+        "bowling_average": "40.50",
+        "five_wicket_hauls": "0"
+      },
+      "as_of": "2026-02-02",
+      "source_url": "https://en.wikipedia.org/wiki/Harleen_Deol",
+      "revid": 1388954150
+    },
+    {
+      "scope": "T20I",
+      "stats": {
+        "matches": "26",
+        "runs": "298",
+        "hundreds": "0",
+        "batting_average": "17.53",
+        "wickets": "6",
+        "bowling_average": "23.33",
+        "five_wicket_hauls": "0"
+      },
+      "as_of": "2026-02-02",
+      "source_url": "https://en.wikipedia.org/wiki/Harleen_Deol",
+      "revid": 1388954150
+    }
+  ]
 }

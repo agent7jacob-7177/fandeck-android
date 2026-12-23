@@ -1,8 +1,8 @@
 {
   "id": "Q5812",
-  "name": "Q5812",
   "sport": "tennis",
   "reviewed": false,
+  "name": "Novak Djokovic",
   "description": "Serbian tennis player (born 1987)",
   "birth_date": "1987-05-22",
   "birth_place": "Belgrade",
@@ -23,17 +23,104 @@
     "licence": "CC BY-SA 4.0",
     "licence_url": "https://creativecommons.org/licenses/by-sa/4.0"
   },
-  "teams": [
-    {
-      "team_id": "Q1415056",
-      "team_name": "Serbia Davis Cup team",
-      "kind": "club",
-      "start": "2004",
-      "loan": false,
-      "stats": {}
-    }
-  ],
+  "teams": [],
   "awards": [
+    {
+      "name": "Australian Open champion",
+      "year": "2008"
+    },
+    {
+      "name": "Australian Open champion",
+      "year": "2011"
+    },
+    {
+      "name": "Australian Open champion",
+      "year": "2012"
+    },
+    {
+      "name": "Australian Open champion",
+      "year": "2013"
+    },
+    {
+      "name": "Australian Open champion",
+      "year": "2015"
+    },
+    {
+      "name": "Australian Open champion",
+      "year": "2016"
+    },
+    {
+      "name": "Australian Open champion",
+      "year": "2019"
+    },
+    {
+      "name": "Australian Open champion",
+      "year": "2020"
+    },
+    {
+      "name": "Australian Open champion",
+      "year": "2021"
+    },
+    {
+      "name": "Australian Open champion",
+      "year": "2023"
+    },
+    {
+      "name": "French Open champion",
+      "year": "2016"
+    },
+    {
+      "name": "French Open champion",
+      "year": "2021"
+    },
+    {
+      "name": "French Open champion",
+      "year": "2023"
+    },
+    {
+      "name": "Wimbledon champion",
+      "year": "2011"
+    },
+    {
+      "name": "Wimbledon champion",
+      "year": "2014"
+    },
+    {
+      "name": "Wimbledon champion",
+      "year": "2015"
+    },
+    {
+      "name": "Wimbledon champion",
+      "year": "2018"
+    },
+    {
+      "name": "Wimbledon champion",
+      "year": "2019"
+    },
+    {
+      "name": "Wimbledon champion",
+      "year": "2021"
+    },
+    {
+      "name": "Wimbledon champion",
+      "year": "2022"
+    },
+    {
+      "name": "US Open champion",
+      "year": "2011"
+    },
+    {
+      "name": "US Open champion",
+      "year": "2015"
+    },
+    {
+      "name": "US Open champion",
+      "year": "2018"
+    },
+    {
+      "name": "US Open champion",
+      "year": "2023"
+    },
     {
       "name": "Order of St. Sava",
       "year": "2011-04-28"
@@ -105,9 +192,7 @@
   ],
   "review": {
     "status": "draft",
-    "flags": [
-      "no_club_stats"
-    ],
+    "flags": [],
     "evidence": [
       {
         "type": "fact",
@@ -164,5 +249,31 @@
         "rejected": true
       }
     ]
-  }
+  },
+  "career_stats": [
+    {
+      "scope": "Singles",
+      "stats": {
+        "australian_open_titles": "10",
+        "french_open_titles": "3",
+        "wimbledon_titles": "7",
+        "us_open_titles": "4",
+        "singles_titles": "102",
+        "win_loss": "1184-243",
+        "best_ranking": "1"
+      },
+      "as_of": "2026-12-14",
+      "source_url": "https://en.wikipedia.org/wiki/Novak_Djokovic",
+      "revid": 1392900918
+    },
+    {
+      "scope": "Ranking",
+      "stats": {
+        "current_ranking": "12"
+      },
+      "as_of": "2026-11-09",
+      "source_url": "https://en.wikipedia.org/wiki/Novak_Djokovic",
+      "revid": 1392900918
+    }
+  ]
 }

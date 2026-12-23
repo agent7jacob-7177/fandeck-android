@@ -1,8 +1,8 @@
 {
   "id": "Q20050871",
-  "name": "Tommy Paul",
   "sport": "tennis",
   "reviewed": false,
+  "name": "Tommy Paul",
   "description": "American tennis player (born 1997)",
   "birth_date": "1997-05-17",
   "birth_place": "Voorhees Township",
@@ -23,16 +23,7 @@
     "licence": "CC BY-SA 2.0",
     "licence_url": "https://creativecommons.org/licenses/by-sa/2.0"
   },
-  "teams": [
-    {
-      "team_id": "Q1389353",
-      "team_name": "United States Davis Cup team",
-      "kind": "club",
-      "start": "2020",
-      "loan": false,
-      "stats": {}
-    }
-  ],
+  "teams": [],
   "awards": [],
   "facts": [
     {
@@ -84,13 +75,12 @@
   "sources": [
     "https://www.wikidata.org/wiki/Q20050871",
     "https://en.wikipedia.org/wiki/Tommy_Paul_(tennis)",
-    "https://commons.wikimedia.org/wiki/File:Paul_RG21_(2)_(51376841649).jpg"
+    "https://commons.wikimedia.org/wiki/File:Paul_RG21_(2)_(51376841649).jpg",
+    "https://en.wikipedia.org/wiki/Tommy_Paul_%28tennis%29"
   ],
   "review": {
     "status": "draft",
-    "flags": [
-      "no_club_stats"
-    ],
+    "flags": [],
     "evidence": [
       {
         "type": "fact",
@@ -145,5 +135,31 @@
         "rejected": true
       }
     ]
-  }
+  },
+  "career_stats": [
+    {
+      "scope": "Singles",
+      "stats": {
+        "australian_open_titles": "0",
+        "french_open_titles": "0",
+        "wimbledon_titles": "0",
+        "us_open_titles": "0",
+        "singles_titles": "5",
+        "win_loss": "241-154",
+        "best_ranking": "8"
+      },
+      "as_of": "2026-08-31",
+      "source_url": "https://en.wikipedia.org/wiki/Tommy_Paul_%28tennis%29",
+      "revid": 1392857609
+    },
+    {
+      "scope": "Ranking",
+      "stats": {
+        "current_ranking": "13"
+      },
+      "as_of": "2026-11-09",
+      "source_url": "https://en.wikipedia.org/wiki/Tommy_Paul_%28tennis%29",
+      "revid": 1392857609
+    }
+  ]
 }

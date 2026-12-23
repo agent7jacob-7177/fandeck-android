@@ -1,8 +1,8 @@
 {
   "id": "Q102228055",
-  "name": "Jakub Menšík",
   "sport": "tennis",
   "reviewed": false,
+  "name": "Jakub Menšík",
   "description": "Czech tennis player (born 2005)",
   "birth_date": "2005-09-01",
   "birth_place": "Prostějov",
@@ -23,15 +23,7 @@
     "licence": "CC BY-SA 4.0",
     "licence_url": "https://creativecommons.org/licenses/by-sa/4.0"
   },
-  "teams": [
-    {
-      "team_id": "Q1507541",
-      "team_name": "Czech Republic Davis Cup team",
-      "kind": "club",
-      "loan": false,
-      "stats": {}
-    }
-  ],
+  "teams": [],
   "awards": [],
   "facts": [
     {
@@ -80,9 +72,7 @@
   ],
   "review": {
     "status": "draft",
-    "flags": [
-      "no_club_stats"
-    ],
+    "flags": [],
     "evidence": [
       {
         "type": "fact",
@@ -139,5 +129,31 @@
         "quote": "As a result, he reached a new career-high singles ranking of No. 12 on 2 March 2026."
       }
     ]
-  }
+  },
+  "career_stats": [
+    {
+      "scope": "Singles",
+      "stats": {
+        "australian_open_titles": "0",
+        "french_open_titles": "0",
+        "wimbledon_titles": "0",
+        "us_open_titles": "0",
+        "singles_titles": "2",
+        "win_loss": "98-62",
+        "best_ranking": "12"
+      },
+      "as_of": "2026-11-16",
+      "source_url": "https://en.wikipedia.org/wiki/Jakub_Men%C5%A1%C3%ADk",
+      "revid": 1390872273
+    },
+    {
+      "scope": "Ranking",
+      "stats": {
+        "current_ranking": "15"
+      },
+      "as_of": "2026-11-16",
+      "source_url": "https://en.wikipedia.org/wiki/Jakub_Men%C5%A1%C3%ADk",
+      "revid": 1390872273
+    }
+  ]
 }

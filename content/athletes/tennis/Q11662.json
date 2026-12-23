@@ -1,8 +1,8 @@
 {
   "id": "Q11662",
-  "name": "Steffi Graf",
   "sport": "tennis",
   "reviewed": false,
+  "name": "Steffi Graf",
   "description": "German tennis player",
   "birth_date": "1969-06-14",
   "birth_place": "Mannheim",
@@ -23,18 +23,96 @@
     "licence": "CC BY-SA 2.0",
     "licence_url": "https://creativecommons.org/licenses/by-sa/2.0"
   },
-  "teams": [
-    {
-      "team_id": "Q551743",
-      "team_name": "Germany Billie Jean King Cup team",
-      "kind": "club",
-      "start": "1986",
-      "end": "1996",
-      "loan": false,
-      "stats": {}
-    }
-  ],
+  "teams": [],
   "awards": [
+    {
+      "name": "Australian Open champion",
+      "year": "1988"
+    },
+    {
+      "name": "Australian Open champion",
+      "year": "1989"
+    },
+    {
+      "name": "Australian Open champion",
+      "year": "1990"
+    },
+    {
+      "name": "Australian Open champion",
+      "year": "1994"
+    },
+    {
+      "name": "French Open champion",
+      "year": "1987"
+    },
+    {
+      "name": "French Open champion",
+      "year": "1988"
+    },
+    {
+      "name": "French Open champion",
+      "year": "1993"
+    },
+    {
+      "name": "French Open champion",
+      "year": "1995"
+    },
+    {
+      "name": "French Open champion",
+      "year": "1996"
+    },
+    {
+      "name": "French Open champion",
+      "year": "1999"
+    },
+    {
+      "name": "Wimbledon champion",
+      "year": "1988"
+    },
+    {
+      "name": "Wimbledon champion",
+      "year": "1989"
+    },
+    {
+      "name": "Wimbledon champion",
+      "year": "1991"
+    },
+    {
+      "name": "Wimbledon champion",
+      "year": "1992"
+    },
+    {
+      "name": "Wimbledon champion",
+      "year": "1993"
+    },
+    {
+      "name": "Wimbledon champion",
+      "year": "1995"
+    },
+    {
+      "name": "Wimbledon champion",
+      "year": "1996"
+    },
+    {
+      "name": "US Open champion",
+      "year": "1988"
+    },
+    {
+      "name": "US Open champion",
+      "year": "1989"
+    },
+    {
+      "name": "US Open champion",
+      "year": "1993"
+    },
+    {
+      "name": "US Open champion",
+      "year": "1995"
+    },
+    {
+      "name": "US Open champion",
+      "year": "1996"
+    },
     {
       "name": "Silbernes Lorbeerblatt"
     },
@@ -136,9 +214,7 @@
   ],
   "review": {
     "status": "draft",
-    "flags": [
-      "no_club_stats"
-    ],
+    "flags": [],
     "evidence": [
       {
         "type": "fact",
@@ -193,5 +269,22 @@
         "quote": "Following more injuries in 1997 and 1998, in 1999 Graf captured her 22nd and final major title at the French Open, reached the Wimbledon final, and retired from the sport, aged 30 and ranked as the world No. 3."
       }
     ]
-  }
+  },
+  "career_stats": [
+    {
+      "scope": "Singles",
+      "stats": {
+        "australian_open_titles": "4",
+        "french_open_titles": "6",
+        "wimbledon_titles": "7",
+        "us_open_titles": "5",
+        "singles_titles": "107",
+        "win_loss": "900-115",
+        "best_ranking": "1"
+      },
+      "source_url": "https://en.wikipedia.org/wiki/Steffi_Graf",
+      "revid": 1392390604,
+      "as_of": "2026-12-19"
+    }
+  ]
 }

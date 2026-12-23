@@ -5,7 +5,7 @@
   "name": "Cal Raleigh",
   "description": "American baseball player (born 1996)",
   "birth_date": "1996-11-26",
-  "birth_place": "Cullowhee",
+  "birth_place": "Harrisonburg",
   "countries": [
     "United States"
   ],
@@ -46,15 +46,27 @@
   ],
   "awards": [
     {
-      "name": "Rawlings Gold Glove Award",
-      "year": "2024"
-    },
-    {
-      "name": "Major League Baseball All-Star Game",
+      "name": "MLB All-Star",
       "year": "2025"
     },
     {
+      "name": "All-MLB First Team",
+      "year": "2025"
+    },
+    {
+      "name": "Gold Glove Award",
+      "year": "2024"
+    },
+    {
       "name": "Silver Slugger Award",
+      "year": "2025"
+    },
+    {
+      "name": "MLB home run leader",
+      "year": "2025"
+    },
+    {
+      "name": "AL RBI leader",
       "year": "2025"
     },
     {
@@ -93,7 +105,10 @@
   "review": {
     "status": "draft",
     "flags": [
-      "no_club_stats"
+      "teams: Florida State Seminoles baseball 2016–2018 is only on Wikidata",
+      "awards: Rawlings Gold Glove Award (1) is only on Wikidata and left out",
+      "awards: Major League Baseball All-Star Game (1) is only on Wikidata and left out",
+      "birth_place: Harrisonburg in the infobox, Cullowhee on Wikidata"
     ],
     "evidence": [
       {
@@ -147,5 +162,19 @@
         "rejected": true
       }
     ]
-  }
+  },
+  "career_stats": [
+    {
+      "scope": "MLB",
+      "stats": {
+        "batting_average": ".218",
+        "home_runs": "176",
+        "rbi": "445"
+      },
+      "as_of": "2026",
+      "through": "2026",
+      "source_url": "https://en.wikipedia.org/wiki/Cal_Raleigh",
+      "revid": 1390535364
+    }
+  ]
 }

@@ -1,8 +1,8 @@
 {
   "id": "Q337681",
-  "name": "Grigor Dimitrov",
   "sport": "tennis",
   "reviewed": false,
+  "name": "Grigor Dimitrov",
   "description": "Bulgarian tennis player",
   "birth_date": "1991-05-16",
   "birth_place": "Haskovo",
@@ -57,9 +57,7 @@
   ],
   "review": {
     "status": "draft",
-    "flags": [
-      "no_teams"
-    ],
+    "flags": [],
     "evidence": [
       {
         "type": "fact",
@@ -118,5 +116,31 @@
         "rejected": true
       }
     ]
-  }
+  },
+  "career_stats": [
+    {
+      "scope": "Singles",
+      "stats": {
+        "australian_open_titles": "0",
+        "french_open_titles": "0",
+        "wimbledon_titles": "0",
+        "us_open_titles": "0",
+        "singles_titles": "9",
+        "win_loss": "485-313",
+        "best_ranking": "3"
+      },
+      "as_of": "2026-11-30",
+      "source_url": "https://en.wikipedia.org/wiki/Grigor_Dimitrov",
+      "revid": 1388989072
+    },
+    {
+      "scope": "Ranking",
+      "stats": {
+        "current_ranking": "135"
+      },
+      "as_of": "2026-11-09",
+      "source_url": "https://en.wikipedia.org/wiki/Grigor_Dimitrov",
+      "revid": 1388989072
+    }
+  ]
 }

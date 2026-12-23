@@ -1,15 +1,17 @@
 {
   "id": "Q4738765",
-  "name": "Alyssa Healy",
   "sport": "cricket",
   "reviewed": false,
+  "name": "Alyssa Healy",
   "description": "Australian cricketer",
   "birth_date": "1990-03-24",
   "birth_place": "Gold Coast",
   "countries": [
     "Australia"
   ],
-  "positions": [],
+  "positions": [
+    "wicket-keeper"
+  ],
   "intro": {
     "text": "Alyssa Jean Healy is an Australian former cricketer who played for and captained the Australian women's national team. She also played for New South Wales in domestic cricket, as well as the Sydney Sixers in the WBBL. She made her international debut in February 2010 and retired in March 2026.",
     "source_url": "https://en.wikipedia.org/wiki/Alyssa_Healy",
@@ -24,11 +26,29 @@
   },
   "teams": [
     {
+      "team_id": "Q7011672",
+      "team_name": "New South Wales Breakers",
+      "kind": "club",
+      "start": "2007",
+      "end": "2026",
+      "loan": false,
+      "stats": {}
+    },
+    {
       "team_id": "Q4823736",
       "team_name": "Australia women's national cricket team",
       "kind": "national",
-      "start": "2011",
-      "end": "2017",
+      "start": "2010",
+      "end": "2026",
+      "loan": false,
+      "stats": {}
+    },
+    {
+      "team_id": "Q8055769",
+      "team_name": "Yorkshire Women cricket team",
+      "kind": "club",
+      "start": "2012",
+      "end": "2012",
       "loan": false,
       "stats": {}
     },
@@ -37,13 +57,43 @@
       "team_name": "Sydney Sixers",
       "kind": "club",
       "start": "2015",
+      "end": "2026",
       "loan": false,
       "stats": {}
     },
     {
-      "team_id": "Q7011672",
-      "team_name": "New South Wales Breakers",
+      "team_id": "Q104839483",
+      "team_name": "IPL Trailblazers",
       "kind": "club",
+      "start": "2018",
+      "end": "2018",
+      "loan": false,
+      "stats": {}
+    },
+    {
+      "team_id": "Q24039398",
+      "team_name": "Yorkshire Diamonds",
+      "kind": "club",
+      "start": "2019",
+      "end": "2019",
+      "loan": false,
+      "stats": {}
+    },
+    {
+      "team_id": "Q74123829",
+      "team_name": "Northern Superchargers",
+      "kind": "club",
+      "start": "2022",
+      "end": "2023",
+      "loan": false,
+      "stats": {}
+    },
+    {
+      "team_id": "Q116810878",
+      "team_name": "UP Warriorz",
+      "kind": "club",
+      "start": "2023",
+      "end": "2025",
       "loan": false,
       "stats": {}
     }
@@ -101,7 +151,14 @@
   "review": {
     "status": "draft",
     "flags": [
-      "no_club_stats"
+      "teams: New South Wales Breakers is 2007–2026 in the infobox, ?–? on Wikidata",
+      "teams: Yorkshire Women cricket team 2012–2012 is only in the infobox",
+      "teams: Sydney Sixers is 2015–2026 in the infobox, 2015–present on Wikidata",
+      "teams: IPL Trailblazers 2018–2018 is only in the infobox",
+      "teams: Yorkshire Diamonds 2019–2019 is only in the infobox",
+      "teams: Northern Superchargers 2022–2023 is only in the infobox",
+      "teams: UP Warriorz 2023–2025 is only in the infobox",
+      "teams: Australia women's cricket team is 2010–2026 in the infobox, 2011–2017 on Wikidata"
     ],
     "evidence": [
       {
@@ -158,5 +215,43 @@
         "quote": "She announced her retirement from professional cricket in 2026."
       }
     ]
-  }
+  },
+  "career_stats": [
+    {
+      "scope": "Test",
+      "stats": {
+        "matches": "10",
+        "runs": "489",
+        "hundreds": "0",
+        "batting_average": "29.52"
+      },
+      "as_of": "2026-03-04",
+      "source_url": "https://en.wikipedia.org/wiki/Alyssa_Healy",
+      "revid": 1391819946
+    },
+    {
+      "scope": "ODI",
+      "stats": {
+        "matches": "126",
+        "runs": "3777",
+        "hundreds": "8",
+        "batting_average": "37.02"
+      },
+      "as_of": "2026-03-04",
+      "source_url": "https://en.wikipedia.org/wiki/Alyssa_Healy",
+      "revid": 1391819946
+    },
+    {
+      "scope": "T20I",
+      "stats": {
+        "matches": "162",
+        "runs": "3054",
+        "hundreds": "1",
+        "batting_average": "25.24"
+      },
+      "as_of": "2026-03-04",
+      "source_url": "https://en.wikipedia.org/wiki/Alyssa_Healy",
+      "revid": 1391819946
+    }
+  ]
 }

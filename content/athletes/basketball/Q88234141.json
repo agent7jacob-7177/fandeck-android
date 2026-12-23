@@ -1,15 +1,18 @@
 {
   "id": "Q88234141",
-  "name": "Chet Holmgren",
   "sport": "basketball",
   "reviewed": false,
+  "name": "Chet Holmgren",
   "description": "American basketball player (born 2002)",
   "birth_date": "2002-05-01",
   "birth_place": "Minneapolis",
   "countries": [
     "United States"
   ],
-  "positions": [],
+  "positions": [
+    "center",
+    "power forward"
+  ],
   "height_cm": 216,
   "intro": {
     "text": "Chet Thomas Holmgren is an American professional basketball player for the Oklahoma City Thunder of the National Basketball Association (NBA). A consensus five-star recruit and the top-ranked player of the 2021 class, he played college basketball for the Gonzaga Bulldogs and was drafted second overall by the Thunder in the 2022 NBA draft. After missing the 2022–23 season due to an offseason injury, Holmgren returned to earn NBA All-Rookie First Team honors in 2024. In his second season, his team won the 2025 NBA Finals. Holmgren was selected as an All-Star for the first time in 2026. Holmgren stands 7 ft 1 in (2.16 m) and plays the center and power forward positions.",
@@ -32,9 +35,74 @@
       "end": "2022",
       "loan": false,
       "stats": {}
+    },
+    {
+      "team_id": "Q180950",
+      "team_name": "Oklahoma City Thunder",
+      "kind": "club",
+      "start": "2022",
+      "loan": false,
+      "stats": {}
     }
   ],
-  "awards": [],
+  "awards": [
+    {
+      "name": "NBA champion",
+      "year": "2025"
+    },
+    {
+      "name": "NBA All-Star",
+      "year": "2026"
+    },
+    {
+      "name": "All-NBA Third Team",
+      "year": "2026"
+    },
+    {
+      "name": "NBA All-Defensive First Team",
+      "year": "2026"
+    },
+    {
+      "name": "NBA All-Rookie First Team",
+      "year": "2024"
+    },
+    {
+      "name": "Consensus second-team All-American",
+      "year": "2022"
+    },
+    {
+      "name": "WCC Defensive Player of the Year",
+      "year": "2022"
+    },
+    {
+      "name": "WCC Newcomer of the Year",
+      "year": "2022"
+    },
+    {
+      "name": "First-team All-WCC",
+      "year": "2022"
+    },
+    {
+      "name": "WCC All-Freshman Team",
+      "year": "2022"
+    },
+    {
+      "name": "National high school player of the yearCategory:All articles with specifically marked weasel-worded phrasesCategory:Articles with specifically marked weasel-worded phrases from August 2026 &#91; which? &#93;",
+      "year": "2021"
+    },
+    {
+      "name": "McDonald's All-American",
+      "year": "2021"
+    },
+    {
+      "name": "Minnesota Mr. Basketball",
+      "year": "2021"
+    },
+    {
+      "name": "FIBA Under-19 World Cup MVP",
+      "year": "2021"
+    }
+  ],
   "facts": [
     {
       "text": "Chet Holmgren was born on May 1, 2002, in Minneapolis, Minnesota.",
@@ -82,7 +150,8 @@
   "review": {
     "status": "draft",
     "flags": [
-      "no_club_stats"
+      "teams: Oklahoma City Thunder 2022–present is only in the infobox",
+      "teams: Gonzaga Bulldogs men's basketball 2021–2022 is only on Wikidata"
     ],
     "evidence": [
       {
@@ -134,5 +203,20 @@
         "quote": "On February 1, 2026, Holmgren was named to his first All-Star Game as a Western Conference reserve."
       }
     ]
-  }
+  },
+  "career_stats": [
+    {
+      "scope": "NBA",
+      "stats": {
+        "games": "183",
+        "rebounds_per_game": "8.3",
+        "assists_per_game": "2.1",
+        "points_per_game": "16.5"
+      },
+      "as_of": "2026",
+      "through": "2025–26",
+      "source_url": "https://en.wikipedia.org/wiki/Chet_Holmgren",
+      "revid": 1391917018
+    }
+  ]
 }

@@ -1,8 +1,8 @@
 {
   "id": "Q10132",
-  "name": "Rafael Nadal",
   "sport": "tennis",
   "reviewed": false,
+  "name": "Rafael Nadal",
   "description": "Spanish tennis player (born 1986)",
   "birth_date": "1986-06-03",
   "birth_place": "Manacor",
@@ -23,18 +23,96 @@
     "licence": "CC BY-SA 4.0",
     "licence_url": "https://creativecommons.org/licenses/by-sa/4.0"
   },
-  "teams": [
-    {
-      "team_id": "Q586825",
-      "team_name": "Spain Davis Cup team",
-      "kind": "club",
-      "start": "2004",
-      "end": "2024",
-      "loan": false,
-      "stats": {}
-    }
-  ],
+  "teams": [],
   "awards": [
+    {
+      "name": "Australian Open champion",
+      "year": "2009"
+    },
+    {
+      "name": "Australian Open champion",
+      "year": "2022"
+    },
+    {
+      "name": "French Open champion",
+      "year": "2005"
+    },
+    {
+      "name": "French Open champion",
+      "year": "2006"
+    },
+    {
+      "name": "French Open champion",
+      "year": "2007"
+    },
+    {
+      "name": "French Open champion",
+      "year": "2008"
+    },
+    {
+      "name": "French Open champion",
+      "year": "2010"
+    },
+    {
+      "name": "French Open champion",
+      "year": "2011"
+    },
+    {
+      "name": "French Open champion",
+      "year": "2012"
+    },
+    {
+      "name": "French Open champion",
+      "year": "2013"
+    },
+    {
+      "name": "French Open champion",
+      "year": "2014"
+    },
+    {
+      "name": "French Open champion",
+      "year": "2017"
+    },
+    {
+      "name": "French Open champion",
+      "year": "2018"
+    },
+    {
+      "name": "French Open champion",
+      "year": "2019"
+    },
+    {
+      "name": "French Open champion",
+      "year": "2020"
+    },
+    {
+      "name": "French Open champion",
+      "year": "2022"
+    },
+    {
+      "name": "Wimbledon champion",
+      "year": "2008"
+    },
+    {
+      "name": "Wimbledon champion",
+      "year": "2010"
+    },
+    {
+      "name": "US Open champion",
+      "year": "2010"
+    },
+    {
+      "name": "US Open champion",
+      "year": "2013"
+    },
+    {
+      "name": "US Open champion",
+      "year": "2017"
+    },
+    {
+      "name": "US Open champion",
+      "year": "2019"
+    },
     {
       "name": "Princess of Asturias Award for Sports",
       "year": "2008"
@@ -142,9 +220,7 @@
   ],
   "review": {
     "status": "draft",
-    "flags": [
-      "no_club_stats"
-    ],
+    "flags": [],
     "evidence": [
       {
         "type": "fact",
@@ -195,5 +271,22 @@
         "quote": "At the 2022 Australian Open, Nadal surpassed his joint record with Djokovic and Federer for the most major men's singles titles"
       }
     ]
-  }
+  },
+  "career_stats": [
+    {
+      "scope": "Singles",
+      "stats": {
+        "australian_open_titles": "2",
+        "french_open_titles": "14",
+        "wimbledon_titles": "2",
+        "us_open_titles": "4",
+        "singles_titles": "92",
+        "win_loss": "1080-228",
+        "best_ranking": "1"
+      },
+      "source_url": "https://en.wikipedia.org/wiki/Rafael_Nadal",
+      "revid": 1391257492,
+      "as_of": "2026-12-13"
+    }
+  ]
 }

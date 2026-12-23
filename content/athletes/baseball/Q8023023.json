@@ -54,7 +54,28 @@
       "stats": {}
     }
   ],
-  "awards": [],
+  "awards": [
+    {
+      "name": "MLB All-Star",
+      "year": "2018"
+    },
+    {
+      "name": "MLB All-Star",
+      "year": "2019"
+    },
+    {
+      "name": "MLB All-Star",
+      "year": "2022"
+    },
+    {
+      "name": "MLB All-Star",
+      "year": "2026"
+    },
+    {
+      "name": "World Series champion",
+      "year": "2016"
+    }
+  ],
   "facts": [
     {
       "text": "Willson Contreras was born on May 13, 1992, in Puerto Cabello, Venezuela.",
@@ -103,9 +124,7 @@
   ],
   "review": {
     "status": "draft",
-    "flags": [
-      "no_club_stats"
-    ],
+    "flags": [],
     "evidence": [
       {
         "type": "fact",
@@ -161,5 +180,20 @@
         "rejected": true
       }
     ]
-  }
+  },
+  "career_stats": [
+    {
+      "scope": "MLB",
+      "stats": {
+        "batting_average": ".260",
+        "hits": "1077",
+        "home_runs": "199",
+        "rbi": "629"
+      },
+      "as_of": "2026",
+      "through": "2026",
+      "source_url": "https://en.wikipedia.org/wiki/Willson_Contreras",
+      "revid": 1387863073
+    }
+  ]
 }

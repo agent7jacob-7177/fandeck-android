@@ -1,15 +1,17 @@
 {
   "id": "Q7613970",
-  "name": "Steve Smith",
   "sport": "cricket",
   "reviewed": false,
+  "name": "Steve Smith",
   "description": "Australian international cricketer",
   "birth_date": "1989-06-02",
-  "birth_place": "Sydney",
+  "birth_place": "Kogarah",
   "countries": [
     "Australia"
   ],
-  "positions": [],
+  "positions": [
+    "top-order batter"
+  ],
   "intro": {
     "text": "Steven Peter Devereux Smith is an Australian international cricketer, former captain of the Australia national team in all three formats of the game and since 2021, the vice-captain of the Australian Test team. He is regarded as one of the greatest Test batsmen of his generation, scoring over 11,000 Test runs, having reached an ICC Test batting rating of 947, the second-highest figure of all time, only behind Don Bradman's 961 and was named ICC Men's Test Player of the Decade for 2011–2020.",
     "source_url": "https://en.wikipedia.org/wiki/Steve_Smith_(cricketer)",
@@ -32,11 +34,19 @@
       "stats": {}
     },
     {
+      "team_id": "Q2725667",
+      "team_name": "Worcestershire County Cricket Club",
+      "kind": "club",
+      "start": "2010",
+      "end": "2010",
+      "loan": false,
+      "stats": {}
+    },
+    {
       "team_id": "Q142555",
       "team_name": "Australia national cricket team",
       "kind": "national",
       "start": "2010",
-      "end": "2016",
       "loan": false,
       "stats": {}
     },
@@ -50,11 +60,10 @@
       "stats": {}
     },
     {
-      "team_id": "Q2725667",
-      "team_name": "Worcestershire County Cricket Club",
+      "team_id": "Q7660147",
+      "team_name": "Sydney Sixers",
       "kind": "club",
       "start": "2011",
-      "end": "2011",
       "loan": false,
       "stats": {}
     },
@@ -64,14 +73,6 @@
       "kind": "club",
       "start": "2011",
       "end": "2011",
-      "loan": false,
-      "stats": {}
-    },
-    {
-      "team_id": "Q7660147",
-      "team_name": "Sydney Sixers",
-      "kind": "club",
-      "start": "2011",
       "loan": false,
       "stats": {}
     },
@@ -99,6 +100,114 @@
       "kind": "club",
       "start": "2014",
       "end": "2015",
+      "loan": false,
+      "stats": {}
+    },
+    {
+      "team_id": "Q22080090",
+      "team_name": "Rising Pune Supergiant",
+      "kind": "club",
+      "start": "2016",
+      "end": "2017",
+      "loan": false,
+      "stats": {}
+    },
+    {
+      "team_id": "Q15895747",
+      "team_name": "Barbados Tridents",
+      "kind": "club",
+      "start": "2018",
+      "end": "2018",
+      "loan": false,
+      "stats": {}
+    },
+    {
+      "team_id": "Q55074814",
+      "team_name": "Global T20 Canada",
+      "kind": "club",
+      "start": "2018",
+      "end": "2018",
+      "loan": false,
+      "stats": {}
+    },
+    {
+      "team_id": "Q1209990",
+      "team_name": "Rajasthan Royals",
+      "kind": "club",
+      "start": "2019",
+      "end": "2020",
+      "loan": false,
+      "stats": {}
+    },
+    {
+      "team_id": "Q21205379",
+      "team_name": "Comilla Victorians",
+      "kind": "club",
+      "start": "2019",
+      "end": "2019",
+      "loan": false,
+      "stats": {}
+    },
+    {
+      "team_id": "Q738648",
+      "team_name": "Delhi Capitals",
+      "kind": "club",
+      "start": "2021",
+      "end": "2021",
+      "loan": false,
+      "stats": {}
+    },
+    {
+      "team_id": "Q3505744",
+      "team_name": "Sussex County Cricket Club",
+      "kind": "club",
+      "start": "2023",
+      "end": "2023",
+      "loan": false,
+      "stats": {}
+    },
+    {
+      "team_id": "Q117455339",
+      "team_name": "Washington Freedom",
+      "kind": "club",
+      "start": "2024",
+      "end": "2024",
+      "loan": false,
+      "stats": {}
+    },
+    {
+      "team_id": "Q74123712",
+      "team_name": "Welsh Fire",
+      "kind": "club",
+      "start": "2025",
+      "end": "2025",
+      "loan": false,
+      "stats": {}
+    },
+    {
+      "team_id": "Q117455339",
+      "team_name": "Washington Freedom",
+      "kind": "club",
+      "start": "2026",
+      "end": "2026",
+      "loan": false,
+      "stats": {}
+    },
+    {
+      "team_id": "Q39057201",
+      "team_name": "Multan Sultans",
+      "kind": "club",
+      "start": "2026",
+      "end": "2026",
+      "loan": false,
+      "stats": {}
+    },
+    {
+      "team_id": "Q141130382",
+      "team_name": "Amsterdam Flames",
+      "kind": "club",
+      "start": "2026",
+      "end": "2026",
       "loan": false,
       "stats": {}
     }
@@ -162,12 +271,30 @@
   "sources": [
     "https://www.wikidata.org/wiki/Q7613970",
     "https://en.wikipedia.org/wiki/Steve_Smith_(cricketer)",
-    "https://commons.wikimedia.org/wiki/File:STEVE_SMITH_(11705303043).jpg"
+    "https://commons.wikimedia.org/wiki/File:STEVE_SMITH_(11705303043).jpg",
+    "https://en.wikipedia.org/wiki/Steve_Smith_%28cricketer%29"
   ],
   "review": {
     "status": "draft",
     "flags": [
-      "no_club_stats"
+      "teams: Worcestershire County Cricket Club is 2010–2010 in the infobox, 2011–2011 on Wikidata",
+      "teams: Rajasthan Royals has 2 spell(s) in the infobox (2014–2015, 2019–2020) and 1 on Wikidata (2014–2015)",
+      "teams: Rising Pune Supergiant 2016–2017 is only in the infobox",
+      "teams: Barbados Tridents 2018–2018 is only in the infobox",
+      "teams: Global T20 Canada 2018–2018 is only in the infobox",
+      "teams: Comilla Victorians 2019–2019 is only in the infobox",
+      "teams: Delhi Capitals 2021–2021 is only in the infobox",
+      "teams: Sussex County Cricket Club 2023–2023 is only in the infobox",
+      "teams: Washington Freedom 2024–2024 is only in the infobox",
+      "teams: Washington Freedom 2026–2026 is only in the infobox",
+      "teams: Welsh Fire 2025–2025 is only in the infobox",
+      "teams: Multan Sultans 2026–2026 is only in the infobox",
+      "teams: Amsterdam Flames 2026–2026 is only in the infobox",
+      "teams: Australia cricket team is 2010–present in the infobox, 2010–2016 on Wikidata",
+      "teams: Royal Challengers Bengaluru 2010–2010 is only on Wikidata",
+      "teams: Kochi Tuskers Kerala 2011–2011 is only on Wikidata",
+      "teams: Antigua Hawksbills 2013–2013 is only on Wikidata",
+      "birth_place: Kogarah in the infobox, Sydney on Wikidata"
     ],
     "evidence": [
       {
@@ -223,5 +350,37 @@
         "quote": "He retired from ODI cricket on 5 March 2025, leading Australia in his last ODI as captain."
       }
     ]
-  }
+  },
+  "career_stats": [
+    {
+      "scope": "Test",
+      "stats": {
+        "matches": "129",
+        "runs": "11178",
+        "hundreds": "37",
+        "batting_average": "55.06",
+        "wickets": "19",
+        "bowling_average": "53.05",
+        "five_wicket_hauls": "0"
+      },
+      "as_of": "2026-12-17",
+      "source_url": "https://en.wikipedia.org/wiki/Steve_Smith_%28cricketer%29",
+      "revid": 1392777860
+    },
+    {
+      "scope": "ODI",
+      "stats": {
+        "matches": "170",
+        "runs": "5800",
+        "hundreds": "12",
+        "batting_average": "43.28",
+        "wickets": "28",
+        "bowling_average": "34.67",
+        "five_wicket_hauls": "0"
+      },
+      "as_of": "2026-12-17",
+      "source_url": "https://en.wikipedia.org/wiki/Steve_Smith_%28cricketer%29",
+      "revid": 1392777860
+    }
+  ]
 }

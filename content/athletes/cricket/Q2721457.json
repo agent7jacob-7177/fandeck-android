@@ -1,15 +1,17 @@
 {
   "id": "Q2721457",
-  "name": "Ravindra Jadeja",
   "sport": "cricket",
   "reviewed": false,
+  "name": "Ravindra Jadeja",
   "description": "Indian cricketer (born 1988)",
   "birth_date": "1988-12-06",
   "birth_place": "Navagam Ghed",
   "countries": [
     "India"
   ],
-  "positions": [],
+  "positions": [
+    "all-rounder"
+  ],
   "intro": {
     "text": "Ravindrasinh Anirudhsinh Jadeja is an Indian cricketer who represents the India national team currently in ODI and Test formats. He is an all-rounder, who bats left-handed and bowls left-arm orthodox spin. He is widely regarded as one of the greatest all-rounders and among the finest fielders of his generation. He represents Saurashtra in domestic cricket and Rajasthan Royals in the Indian Premier League. Jadeja was a crucial member of the Indian teams that won the 2013 and 2025 ICC Champions Trophy, becoming leading wicket-taker and player of the final in the former and hitting the winning boundary in the latter final. He was also a part of the Indian squad that won the 2024 ICC T20 World Cup, after which he announced his retirement from T20Is.",
     "source_url": "https://en.wikipedia.org/wiki/Ravindra_Jadeja",
@@ -41,19 +43,19 @@
       "stats": {}
     },
     {
+      "team_id": "Q1143793",
+      "team_name": "India national cricket team",
+      "kind": "national",
+      "start": "2009",
+      "loan": false,
+      "stats": {}
+    },
+    {
       "team_id": "Q3140364",
       "team_name": "Kochi Tuskers Kerala",
       "kind": "club",
       "start": "2011",
       "end": "2011",
-      "loan": false,
-      "stats": {}
-    },
-    {
-      "team_id": "Q1143793",
-      "team_name": "India national cricket team",
-      "kind": "national",
-      "start": "2012",
       "loan": false,
       "stats": {}
     },
@@ -80,6 +82,15 @@
       "team_name": "Chennai Super Kings",
       "kind": "club",
       "start": "2018",
+      "end": "2025",
+      "loan": false,
+      "stats": {}
+    },
+    {
+      "team_id": "Q1209990",
+      "team_name": "Rajasthan Royals",
+      "kind": "club",
+      "start": "2026",
       "loan": false,
       "stats": {}
     }
@@ -147,7 +158,9 @@
   "review": {
     "status": "draft",
     "flags": [
-      "no_club_stats"
+      "teams: Rajasthan Royals has 2 spell(s) in the infobox (2008–2009, 2026–present) and 1 on Wikidata (2008–2009)",
+      "teams: Chennai Super Kings is 2018–2025 in the infobox, 2018–present on Wikidata",
+      "teams: India cricket team is 2009–present in the infobox, 2012–present on Wikidata"
     ],
     "evidence": [
       {
@@ -203,5 +216,52 @@
         "quote": "On 5 March 2022, in a Test match against Sri Lanka, Jadeja scored 175* setting an Indian Test record for the highest score made by a No. 7 or lower"
       }
     ]
-  }
+  },
+  "career_stats": [
+    {
+      "scope": "Test",
+      "stats": {
+        "matches": "91",
+        "runs": "4160",
+        "hundreds": "6",
+        "batting_average": "37.81",
+        "wickets": "356",
+        "bowling_average": "25.30",
+        "five_wicket_hauls": "15"
+      },
+      "as_of": "2026-01-18",
+      "source_url": "https://en.wikipedia.org/wiki/Ravindra_Jadeja",
+      "revid": 1391697852
+    },
+    {
+      "scope": "ODI",
+      "stats": {
+        "matches": "212",
+        "runs": "2905",
+        "hundreds": "0",
+        "batting_average": "32.27",
+        "wickets": "234",
+        "bowling_average": "36.78",
+        "five_wicket_hauls": "2"
+      },
+      "as_of": "2026-01-18",
+      "source_url": "https://en.wikipedia.org/wiki/Ravindra_Jadeja",
+      "revid": 1391697852
+    },
+    {
+      "scope": "T20I",
+      "stats": {
+        "matches": "74",
+        "runs": "515",
+        "hundreds": "0",
+        "batting_average": "21.45",
+        "wickets": "54",
+        "bowling_average": "29.85",
+        "five_wicket_hauls": "0"
+      },
+      "as_of": "2026-01-18",
+      "source_url": "https://en.wikipedia.org/wiki/Ravindra_Jadeja",
+      "revid": 1391697852
+    }
+  ]
 }

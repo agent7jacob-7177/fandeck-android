@@ -1,8 +1,8 @@
 {
   "id": "Q28535267",
-  "name": "Marta Kostyuk",
   "sport": "tennis",
   "reviewed": false,
+  "name": "Marta Kostyuk",
   "description": "Ukrainian tennis player (born 2002)",
   "birth_date": "2002-06-28",
   "birth_place": "Kyiv",
@@ -23,16 +23,7 @@
     "licence": "CC BY-SA 4.0",
     "licence_url": "https://creativecommons.org/licenses/by-sa/4.0"
   },
-  "teams": [
-    {
-      "team_id": "Q1293156",
-      "team_name": "Ukraine Billie Jean King Cup team",
-      "kind": "club",
-      "start": "2018",
-      "loan": false,
-      "stats": {}
-    }
-  ],
+  "teams": [],
   "awards": [],
   "facts": [
     {
@@ -78,7 +69,6 @@
   "review": {
     "status": "draft",
     "flags": [
-      "no_club_stats",
       "fewer_than_3_facts"
     ],
     "evidence": [
@@ -138,5 +128,31 @@
         "quote": "She reached a new career-high ranking of world No. 11 on 13 July 2026."
       }
     ]
-  }
+  },
+  "career_stats": [
+    {
+      "scope": "Singles",
+      "stats": {
+        "australian_open_titles": "0",
+        "french_open_titles": "0",
+        "wimbledon_titles": "0",
+        "us_open_titles": "0",
+        "singles_titles": "3",
+        "win_loss": "276-163",
+        "best_ranking": "10"
+      },
+      "as_of": "2026-11-19",
+      "source_url": "https://en.wikipedia.org/wiki/Marta_Kostyuk",
+      "revid": 1391128686
+    },
+    {
+      "scope": "Ranking",
+      "stats": {
+        "current_ranking": "10"
+      },
+      "as_of": "2026-11-16",
+      "source_url": "https://en.wikipedia.org/wiki/Marta_Kostyuk",
+      "revid": 1391128686
+    }
+  ]
 }

@@ -1,8 +1,8 @@
 {
   "id": "Q20752045",
-  "name": "Félix Auger-Aliassime",
   "sport": "tennis",
   "reviewed": false,
+  "name": "Félix Auger-Aliassime",
   "description": "Canadian tennis player",
   "birth_date": "2000-08-08",
   "birth_place": "Montreal",
@@ -23,15 +23,7 @@
     "licence": "CC BY-SA 2.0",
     "licence_url": "https://creativecommons.org/licenses/by-sa/2.0"
   },
-  "teams": [
-    {
-      "team_id": "Q1723515",
-      "team_name": "Canada Davis Cup team",
-      "kind": "club",
-      "loan": false,
-      "stats": {}
-    }
-  ],
+  "teams": [],
   "awards": [],
   "facts": [
     {
@@ -71,7 +63,6 @@
   "review": {
     "status": "draft",
     "flags": [
-      "no_club_stats",
       "fewer_than_3_facts"
     ],
     "evidence": [
@@ -126,5 +117,31 @@
         "rejected": true
       }
     ]
-  }
+  },
+  "career_stats": [
+    {
+      "scope": "Singles",
+      "stats": {
+        "australian_open_titles": "0",
+        "french_open_titles": "0",
+        "wimbledon_titles": "0",
+        "us_open_titles": "0",
+        "singles_titles": "9",
+        "win_loss": "302-189",
+        "best_ranking": "4"
+      },
+      "as_of": "2026-08-24",
+      "source_url": "https://en.wikipedia.org/wiki/F%C3%A9lix_Auger-Aliassime",
+      "revid": 1392603438
+    },
+    {
+      "scope": "Ranking",
+      "stats": {
+        "current_ranking": "17"
+      },
+      "as_of": "2026-11-16",
+      "source_url": "https://en.wikipedia.org/wiki/F%C3%A9lix_Auger-Aliassime",
+      "revid": 1392603438
+    }
+  ]
 }

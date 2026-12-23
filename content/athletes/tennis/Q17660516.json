@@ -1,8 +1,8 @@
 {
   "id": "Q17660516",
-  "name": "Taylor Fritz",
   "sport": "tennis",
   "reviewed": false,
+  "name": "Taylor Fritz",
   "description": "American tennis player (born 1997)",
   "birth_date": "1997-10-28",
   "birth_place": "Rancho Santa Fe",
@@ -23,16 +23,7 @@
     "licence": "CC BY-SA 2.0",
     "licence_url": "https://creativecommons.org/licenses/by-sa/2.0"
   },
-  "teams": [
-    {
-      "team_id": "Q1389353",
-      "team_name": "United States Davis Cup team",
-      "kind": "club",
-      "start": "2019",
-      "loan": false,
-      "stats": {}
-    }
-  ],
+  "teams": [],
   "awards": [],
   "facts": [
     {
@@ -78,9 +69,7 @@
   ],
   "review": {
     "status": "draft",
-    "flags": [
-      "no_club_stats"
-    ],
+    "flags": [],
     "evidence": [
       {
         "type": "fact",
@@ -137,5 +126,31 @@
         "quote": "Despite the defeat, Fritz ended the season with a new career-high singles ranking of world No. 4 on November 18, 2024."
       }
     ]
-  }
+  },
+  "career_stats": [
+    {
+      "scope": "Singles",
+      "stats": {
+        "australian_open_titles": "0",
+        "french_open_titles": "0",
+        "wimbledon_titles": "0",
+        "us_open_titles": "0",
+        "singles_titles": "12",
+        "win_loss": "383-235",
+        "best_ranking": "4"
+      },
+      "as_of": "2026-11-16",
+      "source_url": "https://en.wikipedia.org/wiki/Taylor_Fritz",
+      "revid": 1392848463
+    },
+    {
+      "scope": "Ranking",
+      "stats": {
+        "current_ranking": "9"
+      },
+      "as_of": "2026-11-16",
+      "source_url": "https://en.wikipedia.org/wiki/Taylor_Fritz",
+      "revid": 1392848463
+    }
+  ]
 }

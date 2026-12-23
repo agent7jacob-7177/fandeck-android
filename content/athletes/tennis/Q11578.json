@@ -1,8 +1,8 @@
 {
   "id": "Q11578",
-  "name": "Venus Williams",
   "sport": "tennis",
   "reviewed": false,
+  "name": "Venus Williams",
   "description": "American tennis player (born 1980)",
   "birth_date": "1980-06-17",
   "birth_place": "Lynwood",
@@ -23,17 +23,36 @@
     "licence": "CC BY-SA 2.0",
     "licence_url": "https://creativecommons.org/licenses/by-sa/2.0"
   },
-  "teams": [
-    {
-      "team_id": "Q1619662",
-      "team_name": "United States Billie Jean King Cup team",
-      "kind": "club",
-      "start": "1999",
-      "loan": false,
-      "stats": {}
-    }
-  ],
+  "teams": [],
   "awards": [
+    {
+      "name": "Wimbledon champion",
+      "year": "2000"
+    },
+    {
+      "name": "Wimbledon champion",
+      "year": "2001"
+    },
+    {
+      "name": "Wimbledon champion",
+      "year": "2005"
+    },
+    {
+      "name": "Wimbledon champion",
+      "year": "2007"
+    },
+    {
+      "name": "Wimbledon champion",
+      "year": "2008"
+    },
+    {
+      "name": "US Open champion",
+      "year": "2000"
+    },
+    {
+      "name": "US Open champion",
+      "year": "2001"
+    },
     {
       "name": "Best Female Tennis Player ESPY Award",
       "year": "2001"
@@ -43,16 +62,16 @@
       "year": "2002"
     },
     {
+      "name": "Best Female Tennis Player ESPY Award",
+      "year": "2006"
+    },
+    {
       "name": "Best Female Athlete ESPY Award",
       "year": "2002"
     },
     {
       "name": "NAACP Image Award – President's Award",
       "year": "2003"
-    },
-    {
-      "name": "Best Female Tennis Player ESPY Award",
-      "year": "2006"
     }
   ],
   "facts": [
@@ -92,9 +111,7 @@
   ],
   "review": {
     "status": "draft",
-    "flags": [
-      "no_club_stats"
-    ],
+    "flags": [],
     "evidence": [
       {
         "type": "fact",
@@ -153,5 +170,31 @@
         "rejected": true
       }
     ]
-  }
+  },
+  "career_stats": [
+    {
+      "scope": "Singles",
+      "stats": {
+        "australian_open_titles": "0",
+        "french_open_titles": "0",
+        "wimbledon_titles": "5",
+        "us_open_titles": "2",
+        "singles_titles": "49",
+        "win_loss": "819-295",
+        "best_ranking": "1"
+      },
+      "as_of": "2025-11-24",
+      "source_url": "https://en.wikipedia.org/wiki/Venus_Williams",
+      "revid": 1391742338
+    },
+    {
+      "scope": "Ranking",
+      "stats": {
+        "current_ranking": "597"
+      },
+      "as_of": "2026-11-29",
+      "source_url": "https://en.wikipedia.org/wiki/Venus_Williams",
+      "revid": 1391742338
+    }
+  ]
 }

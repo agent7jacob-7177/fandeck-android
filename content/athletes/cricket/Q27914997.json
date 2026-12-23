@@ -1,15 +1,17 @@
 {
   "id": "Q27914997",
-  "name": "Harry Brook",
   "sport": "cricket",
   "reviewed": false,
+  "name": "Harry Brook",
   "description": "cricketer (born 1999)",
   "birth_date": "1999-02-22",
   "birth_place": "Keighley",
   "countries": [
-    "United Kingdom"
+    "England"
   ],
-  "positions": [],
+  "positions": [
+    "middle-order batter"
+  ],
   "intro": {
     "text": "Harry Cherrington Brook is an English international cricketer who plays for England in all three formats of the game and is the Test vice-captain, ODI and T20I captain. Brook plays domestic cricket for Yorkshire. Primarily a right-handed batsman, he also bowls right-arm medium pace. He made his international debut for England in January 2022.\nHe is the first player from England to score a double century in ODIs and the fastest to do so internationally.",
     "source_url": "https://en.wikipedia.org/wiki/Harry_Brook",
@@ -31,10 +33,45 @@
       "stats": {}
     },
     {
+      "team_id": "Q74123829",
+      "team_name": "Sunrisers Leeds",
+      "kind": "club",
+      "start": "2021",
+      "loan": false,
+      "stats": {}
+    },
+    {
       "team_id": "Q5874717",
       "team_name": "Hobart Hurricanes",
       "kind": "club",
       "start": "2021",
+      "end": "2022",
+      "loan": false,
+      "stats": {}
+    },
+    {
+      "team_id": "Q21818620",
+      "team_name": "Lahore Qalandars",
+      "kind": "club",
+      "start": "2022",
+      "end": "2022",
+      "loan": false,
+      "stats": {}
+    },
+    {
+      "team_id": "Q1321565",
+      "team_name": "England cricket team",
+      "kind": "national",
+      "start": "2022",
+      "loan": false,
+      "stats": {}
+    },
+    {
+      "team_id": "Q1518836",
+      "team_name": "Sunrisers Hyderabad",
+      "kind": "club",
+      "start": "2023",
+      "end": "2023",
       "loan": false,
       "stats": {}
     }
@@ -100,7 +137,12 @@
   "review": {
     "status": "draft",
     "flags": [
-      "no_club_stats"
+      "teams: Sunrisers Leeds 2021–present is only in the infobox",
+      "teams: Hobart Hurricanes is 2021–2022 in the infobox, 2021–present on Wikidata",
+      "teams: Lahore Qalandars 2022–2022 is only in the infobox",
+      "teams: Sunrisers Hyderabad 2023–2023 is only in the infobox",
+      "teams: England cricket team 2022–present is only in the infobox",
+      "countries: England in the infobox, United Kingdom on Wikidata"
     ],
     "evidence": [
       {
@@ -150,5 +192,49 @@
         "rejected": true
       }
     ]
-  }
+  },
+  "career_stats": [
+    {
+      "scope": "Test",
+      "stats": {
+        "matches": "42",
+        "runs": "3619",
+        "hundreds": "10",
+        "batting_average": "51.70",
+        "wickets": "1",
+        "bowling_average": "127.00",
+        "five_wicket_hauls": "0"
+      },
+      "source_url": "https://en.wikipedia.org/wiki/Harry_Brook",
+      "revid": 1392691468,
+      "as_of": "2026-12-21"
+    },
+    {
+      "scope": "ODI",
+      "stats": {
+        "matches": "51",
+        "runs": "1805",
+        "hundreds": "4",
+        "batting_average": "38.40",
+        "wickets": "1",
+        "bowling_average": "7.00",
+        "five_wicket_hauls": "0"
+      },
+      "source_url": "https://en.wikipedia.org/wiki/Harry_Brook",
+      "revid": 1392691468,
+      "as_of": "2026-12-21"
+    },
+    {
+      "scope": "T20I",
+      "stats": {
+        "matches": "75",
+        "runs": "1805",
+        "hundreds": "2",
+        "batting_average": "35.90"
+      },
+      "source_url": "https://en.wikipedia.org/wiki/Harry_Brook",
+      "revid": 1392691468,
+      "as_of": "2026-12-21"
+    }
+  ]
 }

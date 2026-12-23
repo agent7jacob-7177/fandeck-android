@@ -1,8 +1,8 @@
 {
   "id": "Q113548256",
-  "name": "Learner Tien",
   "sport": "tennis",
   "reviewed": false,
+  "name": "Learner Tien",
   "description": "US American tennis player",
   "birth_date": "2005-12-02",
   "birth_place": "Irvine",
@@ -47,7 +47,6 @@
   "review": {
     "status": "draft",
     "flags": [
-      "no_teams",
       "fewer_than_3_facts"
     ],
     "evidence": [
@@ -110,5 +109,31 @@
         "rejected": true
       }
     ]
-  }
+  },
+  "career_stats": [
+    {
+      "scope": "Singles",
+      "stats": {
+        "australian_open_titles": "0",
+        "french_open_titles": "0",
+        "wimbledon_titles": "0",
+        "us_open_titles": "0",
+        "singles_titles": "2",
+        "win_loss": "75-51",
+        "best_ranking": "12"
+      },
+      "as_of": "2026-11-02",
+      "source_url": "https://en.wikipedia.org/wiki/Learner_Tien",
+      "revid": 1390872144
+    },
+    {
+      "scope": "Ranking",
+      "stats": {
+        "current_ranking": "22"
+      },
+      "as_of": "2026-11-09",
+      "source_url": "https://en.wikipedia.org/wiki/Learner_Tien",
+      "revid": 1390872144
+    }
+  ]
 }

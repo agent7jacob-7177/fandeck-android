@@ -1,8 +1,8 @@
 {
   "id": "Q114402278",
-  "name": "Mirra Andreeva",
   "sport": "tennis",
   "reviewed": false,
+  "name": "Mirra Andreeva",
   "description": "Russian tennis player",
   "birth_date": "2007-04-29",
   "birth_place": "Krasnoyarsk",
@@ -25,6 +25,10 @@
   },
   "teams": [],
   "awards": [
+    {
+      "name": "French Open champion",
+      "year": "2026"
+    },
     {
       "name": "Honoured Master of Sports of Russia",
       "year": "2024"
@@ -67,9 +71,7 @@
   ],
   "review": {
     "status": "draft",
-    "flags": [
-      "no_teams"
-    ],
+    "flags": [],
     "evidence": [
       {
         "type": "fact",
@@ -127,5 +129,31 @@
         "rejected": true
       }
     ]
-  }
+  },
+  "career_stats": [
+    {
+      "scope": "Singles",
+      "stats": {
+        "australian_open_titles": "0",
+        "french_open_titles": "1",
+        "wimbledon_titles": "0",
+        "us_open_titles": "0",
+        "singles_titles": "7",
+        "win_loss": "204-66",
+        "best_ranking": "2"
+      },
+      "as_of": "2026-11-16",
+      "source_url": "https://en.wikipedia.org/wiki/Mirra_Andreeva",
+      "revid": 1391143401
+    },
+    {
+      "scope": "Ranking",
+      "stats": {
+        "current_ranking": "2"
+      },
+      "as_of": "2026-11-16",
+      "source_url": "https://en.wikipedia.org/wiki/Mirra_Andreeva",
+      "revid": 1391143401
+    }
+  ]
 }

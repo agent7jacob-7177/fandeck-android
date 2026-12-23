@@ -27,28 +27,161 @@
   },
   "teams": [
     {
-      "team_id": "Q223522",
-      "team_name": "Kansas City Chiefs",
-      "kind": "club",
-      "loan": false,
-      "stats": {}
-    },
-    {
       "team_id": "Q337758",
       "team_name": "San Francisco 49ers",
       "kind": "club",
+      "start": "1979",
+      "end": "1992",
       "loan": false,
       "stats": {}
     },
     {
-      "team_id": "Q16147495",
-      "team_name": "Notre Dame Fighting Irish football",
+      "team_id": "Q223522",
+      "team_name": "Kansas City Chiefs",
       "kind": "club",
+      "start": "1993",
+      "end": "1994",
       "loan": false,
       "stats": {}
     }
   ],
   "awards": [
+    {
+      "name": "Super Bowl champion",
+      "year": "1982"
+    },
+    {
+      "name": "Super Bowl champion",
+      "year": "1985"
+    },
+    {
+      "name": "Super Bowl champion",
+      "year": "1989"
+    },
+    {
+      "name": "Super Bowl champion",
+      "year": "1990"
+    },
+    {
+      "name": "Super Bowl MVP",
+      "year": "1982"
+    },
+    {
+      "name": "Super Bowl MVP",
+      "year": "1985"
+    },
+    {
+      "name": "Super Bowl MVP",
+      "year": "1990"
+    },
+    {
+      "name": "NFL Most Valuable Player",
+      "year": "1989"
+    },
+    {
+      "name": "NFL Most Valuable Player",
+      "year": "1990"
+    },
+    {
+      "name": "NFL Offensive Player of the Year",
+      "year": "1989"
+    },
+    {
+      "name": "NFL Co-Comeback Player of the Year",
+      "year": "1986"
+    },
+    {
+      "name": "First-team All-Pro",
+      "year": "1987"
+    },
+    {
+      "name": "First-team All-Pro",
+      "year": "1989"
+    },
+    {
+      "name": "First-team All-Pro",
+      "year": "1990"
+    },
+    {
+      "name": "Second-team All-Pro",
+      "year": "1981"
+    },
+    {
+      "name": "Second-team All-Pro",
+      "year": "1984"
+    },
+    {
+      "name": "Pro Bowl",
+      "year": "1981"
+    },
+    {
+      "name": "Pro Bowl",
+      "year": "1983"
+    },
+    {
+      "name": "Pro Bowl",
+      "year": "1984"
+    },
+    {
+      "name": "Pro Bowl",
+      "year": "1985"
+    },
+    {
+      "name": "Pro Bowl",
+      "year": "1987"
+    },
+    {
+      "name": "Pro Bowl",
+      "year": "1989"
+    },
+    {
+      "name": "Pro Bowl",
+      "year": "1990"
+    },
+    {
+      "name": "Pro Bowl",
+      "year": "1993"
+    },
+    {
+      "name": "NFL passing touchdowns leader",
+      "year": "1982"
+    },
+    {
+      "name": "NFL passing touchdowns leader",
+      "year": "1987"
+    },
+    {
+      "name": "NFL passer rating leader",
+      "year": "1987"
+    },
+    {
+      "name": "NFL passer rating leader",
+      "year": "1989"
+    },
+    {
+      "name": "NFL completion percentage leader",
+      "year": "1980"
+    },
+    {
+      "name": "NFL completion percentage leader",
+      "year": "1981"
+    },
+    {
+      "name": "NFL completion percentage leader",
+      "year": "1985"
+    },
+    {
+      "name": "NFL completion percentage leader",
+      "year": "1987"
+    },
+    {
+      "name": "NFL completion percentage leader",
+      "year": "1989"
+    },
+    {
+      "name": "National champion",
+      "year": "1977"
+    },
     {
       "name": "California Hall of Fame",
       "year": "2012"
@@ -114,7 +247,9 @@
   "review": {
     "status": "draft",
     "flags": [
-      "no_club_stats"
+      "teams: San Francisco 49ers is 1979–1992 in the infobox, ?–? on Wikidata",
+      "teams: Kansas City Chiefs is 1993–1994 in the infobox, ?–? on Wikidata",
+      "teams: Notre Dame Fighting Irish football ?–? is only on Wikidata and left out"
     ],
     "evidence": [
       {
@@ -165,5 +300,21 @@
         "quote": "Montana was inducted to the Pro Football Hall of Fame in 2000"
       }
     ]
-  }
+  },
+  "career_stats": [
+    {
+      "scope": "NFL",
+      "stats": {
+        "passing_touchdowns": "273",
+        "passing_interceptions": "139",
+        "passing_yards": "40551",
+        "passer_rating": "92.3",
+        "rushing_yards": "1676",
+        "rushing_touchdowns": "20"
+      },
+      "source_url": "https://en.wikipedia.org/wiki/Joe_Montana",
+      "revid": 1392246454,
+      "as_of": "2026-12-18"
+    }
+  ]
 }

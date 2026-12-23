@@ -1,15 +1,17 @@
 {
   "id": "Q6881406",
-  "name": "Mitchell Starc",
   "sport": "cricket",
   "reviewed": false,
+  "name": "Mitchell Starc",
   "description": "Australian international cricketer",
   "birth_date": "1990-01-30",
   "birth_place": "Baulkham Hills",
   "countries": [
     "Australia"
   ],
-  "positions": [],
+  "positions": [
+    "bowler"
+  ],
   "intro": {
     "text": "Mitchell Aaron Starc is an Australian international cricketer who plays for the Australian national team and New South Wales in domestic cricket. A left-arm fast bowler and a lower order left-handed batsman, he is Australia's fourth highest wicket-taker in both Test and One Day International (ODI) cricket.",
     "source_url": "https://en.wikipedia.org/wiki/Mitchell_Starc",
@@ -24,11 +26,18 @@
   },
   "teams": [
     {
+      "team_id": "Q3177241",
+      "team_name": "New South Wales cricket team",
+      "kind": "club",
+      "start": "2008",
+      "loan": false,
+      "stats": {}
+    },
+    {
       "team_id": "Q142555",
       "team_name": "Australia national cricket team",
       "kind": "national",
-      "start": "2011",
-      "end": "2018",
+      "start": "2010",
       "loan": false,
       "stats": {}
     },
@@ -37,6 +46,7 @@
       "team_name": "Sydney Sixers",
       "kind": "club",
       "start": "2011",
+      "end": "2015",
       "loan": false,
       "stats": {}
     },
@@ -54,14 +64,34 @@
       "team_name": "Royal Challengers Bengaluru",
       "kind": "club",
       "start": "2014",
-      "end": "2016",
+      "end": "2015",
       "loan": false,
       "stats": {}
     },
     {
-      "team_id": "Q3177241",
-      "team_name": "New South Wales cricket team",
+      "team_id": "Q1156894",
+      "team_name": "Kolkata Knight Riders",
       "kind": "club",
+      "start": "2024",
+      "end": "2024",
+      "loan": false,
+      "stats": {}
+    },
+    {
+      "team_id": "Q7660147",
+      "team_name": "Sydney Sixers",
+      "kind": "club",
+      "start": "2025",
+      "end": "2026",
+      "loan": false,
+      "stats": {}
+    },
+    {
+      "team_id": "Q738648",
+      "team_name": "Delhi Capitals",
+      "kind": "club",
+      "start": "2025",
+      "end": "2026",
       "loan": false,
       "stats": {}
     }
@@ -133,7 +163,12 @@
   "review": {
     "status": "draft",
     "flags": [
-      "no_club_stats"
+      "teams: New South Wales cricket team is 2008–present in the infobox, ?–? on Wikidata",
+      "teams: Sydney Sixers has 2 spell(s) in the infobox (2011–2015, 2025–2026) and 1 on Wikidata (2011–present)",
+      "teams: Royal Challengers Bangalore is 2014–2015 in the infobox, 2014–2016 on Wikidata",
+      "teams: Kolkata Knight Riders 2024–2024 is only in the infobox",
+      "teams: Delhi Capitals 2025–2026 is only in the infobox",
+      "teams: Australia cricket team is 2010–present in the infobox, 2011–2018 on Wikidata"
     ],
     "evidence": [
       {
@@ -188,5 +223,52 @@
         "quote": "on 26 May 2024, Starc bowled 3 overs, taking 2/14 in the eight wicket victory of Kolkata Knight Riders against Sunrisers Hyderabad in the Tata IPL Final."
       }
     ]
-  }
+  },
+  "career_stats": [
+    {
+      "scope": "Test",
+      "stats": {
+        "matches": "110",
+        "runs": "2527",
+        "hundreds": "0",
+        "batting_average": "19.58",
+        "wickets": "460",
+        "bowling_average": "25.97",
+        "five_wicket_hauls": "20"
+      },
+      "source_url": "https://en.wikipedia.org/wiki/Mitchell_Starc",
+      "revid": 1392364398,
+      "as_of": "2026-12-19"
+    },
+    {
+      "scope": "ODI",
+      "stats": {
+        "matches": "132",
+        "runs": "610",
+        "hundreds": "0",
+        "batting_average": "11.96",
+        "wickets": "247",
+        "bowling_average": "23.96",
+        "five_wicket_hauls": "9"
+      },
+      "source_url": "https://en.wikipedia.org/wiki/Mitchell_Starc",
+      "revid": 1392364398,
+      "as_of": "2026-12-19"
+    },
+    {
+      "scope": "T20I",
+      "stats": {
+        "matches": "65",
+        "runs": "98",
+        "hundreds": "0",
+        "batting_average": "9.80",
+        "wickets": "79",
+        "bowling_average": "23.81",
+        "five_wicket_hauls": "0"
+      },
+      "source_url": "https://en.wikipedia.org/wiki/Mitchell_Starc",
+      "revid": 1392364398,
+      "as_of": "2026-12-19"
+    }
+  ]
 }

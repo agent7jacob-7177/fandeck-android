@@ -1,20 +1,29 @@
 {
   "id": "Q470774",
-  "name": "Q470774",
   "sport": "cricket",
   "reviewed": false,
+  "name": "MS Dhoni",
   "description": "Indian cricket player (born 1981)",
   "birth_date": "1981-07-07",
   "birth_place": "Ranchi",
   "countries": [
     "India"
   ],
-  "positions": [],
+  "positions": [
+    "wicket-keeper"
+  ],
   "height_cm": 175,
   "intro": {
     "text": "Mahendra Singh Dhoni is an Indian former cricketer who played as a right-handed batter and a wicket-keeper. Widely regarded as one of the most prolific wicket-keeper batsmen and captains, he represented the Indian cricket team and was the captain of the team in limited overs formats from 2007 to 2017 and in Test cricket from 2008 to 2014. Dhoni has captained the most number of international matches and is the most successful Indian captain. He has led India to victory in the 2007 ICC World Twenty20, the 2011 Cricket World Cup, and the 2013 ICC Champions Trophy, being the only captain to win three different limited overs ICC tournaments. He also led the teams that won the Asia Cup in 2010 and 2016, and was a member of the title-winning squad in 2018.",
     "source_url": "https://en.wikipedia.org/wiki/MS_Dhoni",
     "licence": "CC BY-SA 4.0"
+  },
+  "photo": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5e/MS_Dhoni_2016.jpg/960px-MS_Dhoni_2016.jpg",
+    "page_url": "https://commons.wikimedia.org/wiki/File:MS_Dhoni_2016.jpg",
+    "credit": "Amardeep Singh",
+    "licence": "CC BY-SA 4.0",
+    "licence_url": "https://creativecommons.org/licenses/by-sa/4.0"
   },
   "teams": [
     {
@@ -22,7 +31,7 @@
       "team_name": "Bihar cricket team",
       "kind": "club",
       "start": "1999",
-      "end": "2005",
+      "end": "2004",
       "loan": false,
       "stats": {}
     },
@@ -31,6 +40,7 @@
       "team_name": "Jharkhand cricket team",
       "kind": "club",
       "start": "2004",
+      "end": "2017",
       "loan": false,
       "stats": {}
     },
@@ -38,8 +48,8 @@
       "team_id": "Q1143793",
       "team_name": "India national cricket team",
       "kind": "national",
-      "start": "2004-12-23",
-      "end": "2020-08-15",
+      "start": "2004",
+      "end": "2019",
       "loan": false,
       "stats": {}
     },
@@ -48,6 +58,7 @@
       "team_name": "Chennai Super Kings",
       "kind": "club",
       "start": "2008",
+      "end": "2015",
       "loan": false,
       "stats": {}
     },
@@ -57,6 +68,15 @@
       "kind": "club",
       "start": "2016",
       "end": "2017",
+      "loan": false,
+      "stats": {}
+    },
+    {
+      "team_id": "Q1292535",
+      "team_name": "Chennai Super Kings",
+      "kind": "club",
+      "start": "2018",
+      "end": "2026",
       "loan": false,
       "stats": {}
     }
@@ -117,13 +137,16 @@
   },
   "sources": [
     "https://www.wikidata.org/wiki/Q470774",
-    "https://en.wikipedia.org/wiki/MS_Dhoni"
+    "https://en.wikipedia.org/wiki/MS_Dhoni",
+    "https://commons.wikimedia.org/wiki/File:MS_Dhoni_2016.jpg"
   ],
   "review": {
     "status": "draft",
     "flags": [
-      "no_photo",
-      "no_club_stats",
+      "teams: Bihar cricket team is 1999–2004 in the infobox, 1999–2005 on Wikidata",
+      "teams: Jharkhand cricket team is 2004–2017 in the infobox, 2004–present on Wikidata",
+      "teams: Chennai Super Kings has 2 spell(s) in the infobox (2008–2015, 2018–2026) and 1 on Wikidata (2008–present)",
+      "teams: India cricket team is 2004–2019 in the infobox, 2004-12-23–2020-08-15 on Wikidata",
       "fewer_than_3_facts"
     ],
     "evidence": [
@@ -184,5 +207,47 @@
         "quote": "Dhoni announced his retirement from IPL on 17 November 2026"
       }
     ]
-  }
+  },
+  "career_stats": [
+    {
+      "scope": "Test",
+      "stats": {
+        "matches": "90",
+        "runs": "4876",
+        "hundreds": "6",
+        "batting_average": "38.09",
+        "wickets": "0"
+      },
+      "source_url": "https://en.wikipedia.org/wiki/MS_Dhoni",
+      "revid": 1390060328,
+      "as_of": "2026-12-07"
+    },
+    {
+      "scope": "ODI",
+      "stats": {
+        "matches": "350",
+        "runs": "10773",
+        "hundreds": "10",
+        "batting_average": "50.57",
+        "wickets": "1",
+        "bowling_average": "31.00",
+        "five_wicket_hauls": "0"
+      },
+      "source_url": "https://en.wikipedia.org/wiki/MS_Dhoni",
+      "revid": 1390060328,
+      "as_of": "2026-12-07"
+    },
+    {
+      "scope": "T20I",
+      "stats": {
+        "matches": "98",
+        "runs": "1617",
+        "hundreds": "0",
+        "batting_average": "37.60"
+      },
+      "source_url": "https://en.wikipedia.org/wiki/MS_Dhoni",
+      "revid": 1390060328,
+      "as_of": "2026-12-07"
+    }
+  ]
 }

@@ -75,27 +75,47 @@
   ],
   "awards": [
     {
-      "name": "Major League Baseball All-Star Game",
+      "name": "MLB All-Star",
       "year": "2021"
     },
     {
-      "name": "Major League Baseball All-Star Game",
+      "name": "MLB All-Star",
       "year": "2022"
     },
     {
-      "name": "Major League Baseball All-Star Game",
+      "name": "MLB All-Star",
       "year": "2025"
     },
     {
-      "name": "Major League Baseball All-Star Game",
+      "name": "MLB All-Star",
       "year": "2026"
+    },
+    {
+      "name": "World Series champion",
+      "year": "2016"
     },
     {
       "name": "Silver Slugger Award",
       "year": "2022"
     },
     {
-      "name": "Major League Baseball All-Star Game Most Valuable Player Award",
+      "name": "Silver Slugger Award",
+      "year": "2026"
+    },
+    {
+      "name": "NL home run leader",
+      "year": "2022"
+    },
+    {
+      "name": "NL home run leader",
+      "year": "2025"
+    },
+    {
+      "name": "NL home run leader",
+      "year": "2026"
+    },
+    {
+      "name": "MLB RBI leader",
       "year": "2025"
     }
   ],
@@ -151,7 +171,10 @@
   "review": {
     "status": "draft",
     "flags": [
-      "no_club_stats"
+      "teams: Indiana Hoosiers baseball 2012–2014 is only on Wikidata",
+      "awards: Major League Baseball All-Star Game (4) is only on Wikidata and left out",
+      "awards: Silver Slugger Award is 2022, 2026 in the infobox, 2022 on Wikidata",
+      "awards: Major League Baseball All-Star Game Most Valuable Player Award (1) is only on Wikidata and left out"
     ],
     "evidence": [
       {
@@ -202,5 +225,19 @@
         "quote": "On August 28, 2025, he became the 21st player in MLB history to hit four home runs in one game."
       }
     ]
-  }
+  },
+  "career_stats": [
+    {
+      "scope": "MLB",
+      "stats": {
+        "batting_average": ".231",
+        "home_runs": "385",
+        "rbi": "881"
+      },
+      "as_of": "2026",
+      "through": "2026",
+      "source_url": "https://en.wikipedia.org/wiki/Kyle_Schwarber",
+      "revid": 1391544679
+    }
+  ]
 }

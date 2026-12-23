@@ -27,14 +27,78 @@
   },
   "teams": [
     {
-      "team_id": "Q7085897",
-      "team_name": "Ole Miss Rebels football",
+      "team_id": "Q320484",
+      "team_name": "Tennessee Titans",
       "kind": "club",
+      "start": "2019",
+      "end": "2021",
+      "loan": false,
+      "stats": {}
+    },
+    {
+      "team_id": "Q219714",
+      "team_name": "Philadelphia Eagles",
+      "kind": "club",
+      "start": "2022",
+      "end": "2025",
+      "loan": false,
+      "stats": {}
+    },
+    {
+      "team_id": "Q193390",
+      "team_name": "New England Patriots",
+      "kind": "club",
+      "start": "2026",
       "loan": false,
       "stats": {}
     }
   ],
-  "awards": [],
+  "awards": [
+    {
+      "name": "Super Bowl champion",
+      "year": "2025"
+    },
+    {
+      "name": "Second-team All-Pro",
+      "year": "2022"
+    },
+    {
+      "name": "Second-team All-Pro",
+      "year": "2023"
+    },
+    {
+      "name": "Second-team All-Pro",
+      "year": "2024"
+    },
+    {
+      "name": "Pro Bowl",
+      "year": "2020"
+    },
+    {
+      "name": "Pro Bowl",
+      "year": "2022"
+    },
+    {
+      "name": "Pro Bowl",
+      "year": "2023"
+    },
+    {
+      "name": "PFWA All-Rookie Team",
+      "year": "2019"
+    },
+    {
+      "name": "Conerly Trophy",
+      "year": "2017"
+    },
+    {
+      "name": "First-team All-SEC",
+      "year": "2017"
+    },
+    {
+      "name": "First-team All-SEC",
+      "year": "2018"
+    }
+  ],
   "facts": [
     {
       "text": "A. J. Brown was selected by the Tennessee Titans in the second round of the 2019 NFL draft.",
@@ -82,7 +146,10 @@
   "review": {
     "status": "draft",
     "flags": [
-      "no_club_stats"
+      "teams: Tennessee Titans 2019–2021 is only in the infobox",
+      "teams: Philadelphia Eagles 2022–2025 is only in the infobox",
+      "teams: New England Patriots 2026–present is only in the infobox",
+      "teams: Ole Miss Rebels football ?–? is only on Wikidata and left out"
     ],
     "evidence": [
       {
@@ -134,5 +201,19 @@
         "rejected": true
       }
     ]
-  }
+  },
+  "career_stats": [
+    {
+      "scope": "NFL",
+      "stats": {
+        "receptions": "535",
+        "receiving_yards": "8157",
+        "receiving_touchdowns": "56"
+      },
+      "as_of": "2026",
+      "through": "2026",
+      "source_url": "https://en.wikipedia.org/wiki/A._J._Brown",
+      "revid": 1391965576
+    }
+  ]
 }

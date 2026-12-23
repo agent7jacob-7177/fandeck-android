@@ -1,8 +1,8 @@
 {
   "id": "Q11666",
-  "name": "Maria Sharapova",
   "sport": "tennis",
   "reviewed": false,
+  "name": "Maria Sharapova",
   "description": "Russian tennis player",
   "birth_date": "1987-04-19",
   "birth_place": "Nyagan",
@@ -23,17 +23,28 @@
     "licence": "CC BY 2.0",
     "licence_url": "https://creativecommons.org/licenses/by/2.0"
   },
-  "teams": [
-    {
-      "team_id": "Q376011",
-      "team_name": "Russia Billie Jean King Cup team",
-      "kind": "club",
-      "start": "2008",
-      "loan": false,
-      "stats": {}
-    }
-  ],
+  "teams": [],
   "awards": [
+    {
+      "name": "Australian Open champion",
+      "year": "2008"
+    },
+    {
+      "name": "French Open champion",
+      "year": "2012"
+    },
+    {
+      "name": "French Open champion",
+      "year": "2014"
+    },
+    {
+      "name": "Wimbledon champion",
+      "year": "2004"
+    },
+    {
+      "name": "US Open champion",
+      "year": "2006"
+    },
     {
       "name": "Medal of the Order \"For Merit to the Fatherland\", 1st class"
     },
@@ -111,7 +122,6 @@
   "review": {
     "status": "draft",
     "flags": [
-      "no_club_stats",
       "fewer_than_3_facts"
     ],
     "evidence": [
@@ -171,5 +181,22 @@
         "quote": "Sharapova retired from the sport in 2020."
       }
     ]
-  }
+  },
+  "career_stats": [
+    {
+      "scope": "Singles",
+      "stats": {
+        "australian_open_titles": "1",
+        "french_open_titles": "2",
+        "wimbledon_titles": "1",
+        "us_open_titles": "1",
+        "singles_titles": "36",
+        "win_loss": "645-171",
+        "best_ranking": "1"
+      },
+      "source_url": "https://en.wikipedia.org/wiki/Maria_Sharapova",
+      "revid": 1391573419,
+      "as_of": "2026-12-15"
+    }
+  ]
 }

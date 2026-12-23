@@ -5,7 +5,7 @@
   "name": "Jaxon Smith-Njigba",
   "description": "American football player (born 2002)",
   "birth_date": "2002-02-14",
-  "birth_place": "Dallas",
+  "birth_place": "Nacogdoches",
   "countries": [
     "United States"
   ],
@@ -25,8 +25,54 @@
     "licence": "CC BY 3.0",
     "licence_url": "https://creativecommons.org/licenses/by/3.0"
   },
-  "teams": [],
-  "awards": [],
+  "teams": [
+    {
+      "team_id": "Q221878",
+      "team_name": "Seattle Seahawks",
+      "kind": "club",
+      "start": "2023",
+      "loan": false,
+      "stats": {}
+    }
+  ],
+  "awards": [
+    {
+      "name": "Super Bowl champion",
+      "year": "2026"
+    },
+    {
+      "name": "NFL Offensive Player of the Year",
+      "year": "2025"
+    },
+    {
+      "name": "First-team All-Pro",
+      "year": "2025"
+    },
+    {
+      "name": "Pro Bowl",
+      "year": "2024"
+    },
+    {
+      "name": "Pro Bowl",
+      "year": "2025"
+    },
+    {
+      "name": "NFL receiving yards leader",
+      "year": "2025"
+    },
+    {
+      "name": "Rose Bowl Offensive MVP",
+      "year": "2022"
+    },
+    {
+      "name": "Third-team All-American",
+      "year": "2021"
+    },
+    {
+      "name": "Third-team All-Big Ten",
+      "year": "2021"
+    }
+  ],
   "facts": [
     {
       "text": "Smith-Njigba set Ohio State school records for receptions in a single game (15, twice) and receiving yards in a season (1,606 in 2021).",
@@ -64,7 +110,8 @@
   "review": {
     "status": "draft",
     "flags": [
-      "no_teams",
+      "teams: Seattle Seahawks 2023–present is only in the infobox",
+      "birth_place: Nacogdoches in the infobox, Dallas on Wikidata",
       "fewer_than_3_facts"
     ],
     "evidence": [
@@ -125,5 +172,19 @@
         "quote": "On November 23, 2025, Smith-Njigba broke the Seahawks single-season receiving yard record in a game against the Tennessee Titans"
       }
     ]
-  }
+  },
+  "career_stats": [
+    {
+      "scope": "NFL",
+      "stats": {
+        "receptions": "382",
+        "receiving_yards": "5164",
+        "receiving_touchdowns": "35"
+      },
+      "as_of": "2026",
+      "through": "2026 week 15",
+      "source_url": "https://en.wikipedia.org/wiki/Jaxon_Smith-Njigba",
+      "revid": 1392538089
+    }
+  ]
 }

@@ -5,7 +5,7 @@
   "name": "Gerrit Cole",
   "description": "American professional baseball player (born 1990)",
   "birth_date": "1990-09-08",
-  "birth_place": "Newport Beach",
+  "birth_place": "Tustin",
   "countries": [
     "United States"
   ],
@@ -58,38 +58,79 @@
       "team_name": "New York Yankees",
       "kind": "club",
       "start": "2020",
+      "end": "2024",
+      "loan": false,
+      "stats": {}
+    },
+    {
+      "team_id": "Q213417",
+      "team_name": "New York Yankees",
+      "kind": "club",
+      "start": "2026",
       "loan": false,
       "stats": {}
     }
   ],
   "awards": [
     {
-      "name": "Major League Baseball All-Star Game",
+      "name": "MLB All-Star",
       "year": "2015"
     },
     {
-      "name": "Major League Baseball All-Star Game",
+      "name": "MLB All-Star",
       "year": "2018"
     },
     {
-      "name": "Major League Baseball All-Star Game",
+      "name": "MLB All-Star",
       "year": "2019"
     },
     {
-      "name": "Major League Baseball All-Star Game",
+      "name": "MLB All-Star",
       "year": "2021"
     },
     {
-      "name": "Major League Baseball All-Star Game",
+      "name": "MLB All-Star",
       "year": "2022"
     },
     {
-      "name": "Major League Baseball All-Star Game",
+      "name": "MLB All-Star",
       "year": "2023"
     },
     {
-      "name": "Cy Young Award",
+      "name": "AL Cy Young Award",
       "year": "2023"
+    },
+    {
+      "name": "All-MLB First Team",
+      "year": "2019"
+    },
+    {
+      "name": "All-MLB First Team",
+      "year": "2021"
+    },
+    {
+      "name": "All-MLB First Team",
+      "year": "2023"
+    },
+    {
+      "name": "AL wins leader",
+      "year": "2021"
+    },
+    {
+      "name": "AL ERA leader",
+      "year": "2019"
+    },
+    {
+      "name": "AL ERA leader",
+      "year": "2023"
+    },
+    {
+      "name": "MLB strikeout leader",
+      "year": "2019"
+    },
+    {
+      "name": "MLB strikeout leader",
+      "year": "2022"
     }
   ],
   "facts": [
@@ -137,7 +178,12 @@
   "review": {
     "status": "draft",
     "flags": [
-      "no_club_stats"
+      "positions: pitcher in the infobox, starting pitcher on Wikidata",
+      "teams: New York Yankees has 2 spell(s) in the infobox (2020–2024, 2026–present) and 1 on Wikidata (2020–present)",
+      "teams: UCLA Bruins baseball 2009–2011 is only on Wikidata",
+      "awards: Major League Baseball All-Star Game (6) is only on Wikidata and left out",
+      "awards: Cy Young Award (1) is only on Wikidata and left out",
+      "birth_place: Tustin in the infobox, Newport Beach on Wikidata"
     ],
     "evidence": [
       {
@@ -195,5 +241,19 @@
         "quote": "Cole announced via his Instagram that he would undergo Tommy John surgery after being recommended the procedure by medical personnel. As a result, he missed the entire 2025 season."
       }
     ]
-  }
+  },
+  "career_stats": [
+    {
+      "scope": "MLB",
+      "stats": {
+        "win_loss": "163-89",
+        "era": "3.20",
+        "strikeouts": "2382"
+      },
+      "as_of": "2026",
+      "through": "2026",
+      "source_url": "https://en.wikipedia.org/wiki/Gerrit_Cole",
+      "revid": 1388303156
+    }
+  ]
 }

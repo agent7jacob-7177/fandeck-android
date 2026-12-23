@@ -1,8 +1,8 @@
 {
   "id": "Q555240",
-  "name": "Shane Warne",
   "sport": "cricket",
   "reviewed": false,
+  "name": "Shane Warne",
   "description": "Australian cricketer (1969–2022)",
   "birth_date": "1969-09-13",
   "death_date": "2022-03-04",
@@ -59,7 +59,7 @@
       "team_name": "Rajasthan Royals",
       "kind": "club",
       "start": "2008",
-      "end": "2011",
+      "end": "2012",
       "loan": false,
       "stats": {}
     },
@@ -147,7 +147,7 @@
   "review": {
     "status": "draft",
     "flags": [
-      "no_club_stats"
+      "teams: Rajasthan Royals is 2008–2012 in the infobox, 2008–2011 on Wikidata"
     ],
     "evidence": [
       {
@@ -203,5 +203,37 @@
         "quote": "In front of his home crowd at the Melbourne Cricket Ground in his penultimate Test, he took his 700th Test wicket on 26 December 2006 by bowling English batsman Andrew St"
       }
     ]
-  }
+  },
+  "career_stats": [
+    {
+      "scope": "Test",
+      "stats": {
+        "matches": "145",
+        "runs": "3154",
+        "hundreds": "0",
+        "batting_average": "17.32",
+        "wickets": "708",
+        "bowling_average": "25.41",
+        "five_wicket_hauls": "37"
+      },
+      "source_url": "https://en.wikipedia.org/wiki/Shane_Warne",
+      "revid": 1392032687,
+      "as_of": "2026-12-17"
+    },
+    {
+      "scope": "ODI",
+      "stats": {
+        "matches": "194",
+        "runs": "1018",
+        "hundreds": "0",
+        "batting_average": "13.05",
+        "wickets": "293",
+        "bowling_average": "25.73",
+        "five_wicket_hauls": "1"
+      },
+      "source_url": "https://en.wikipedia.org/wiki/Shane_Warne",
+      "revid": 1392032687,
+      "as_of": "2026-12-17"
+    }
+  ]
 }
