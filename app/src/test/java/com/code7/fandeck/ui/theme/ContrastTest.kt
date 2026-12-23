@@ -8,6 +8,7 @@ import androidx.compose.ui.graphics.lerp
 import androidx.compose.ui.graphics.luminance
 import androidx.compose.ui.graphics.toArgb
 import androidx.compose.ui.test.junit4.v2.createComposeRule
+import com.code7.fandeck.data.settings.Sports
 import com.code7.fandeck.ui.card.CardColors
 import com.code7.fandeck.ui.card.Front
 import com.code7.fandeck.ui.card.OverlaySpec
@@ -59,7 +60,9 @@ class ContrastTest {
             FanDeckTheme(darkTheme = true) { dark = MaterialTheme.colorScheme }
         }
         composeTestRule.waitForIdle()
-        val checks = table() + cards() + bigCard() + overlay() + banner() + sheets() + search()
+        val checks =
+            table() + cards() + bigCard() + overlay() + banner() + sheets() + search() +
+                sportAccentsAndStats() + sportPickerAndChips()
         File("build/a11y").mkdirs()
         File("build/a11y/contrast.md").writeText(report(checks))
         val failing = checks.filter { it.ratio < it.needed }
@@ -208,6 +211,40 @@ class ContrastTest {
             listOf(
                 Check("Search, $name", "results, headings", colors.onSurface, listOf(colors.background)),
                 Check("Search, $name", "field label", colors.onSurfaceVariant, listOf(colors.background)),
+            )
+        }
+
+    private fun sportAccentsAndStats(): List<Check> {
+        val accentChecks =
+            Sports.ALL.flatMap { id ->
+                val accent = checkNotNull(sportStyle(id)).accent
+                listOf(
+                    Check("Sport $id", "white on badge / active tile", Color.White, listOf(accent)),
+                    Check("Sport $id", "accent hero number on stock", accent, stock),
+                )
+            }
+        return accentChecks +
+            listOf(
+                Check("Big card, front", "stat tile value", TableTokens.CardInk, listOf(CardColors.TileFill)),
+                Check("Big card, front", "stat tile label", TableTokens.CardInkSecondary, listOf(CardColors.TileFill)),
+            )
+    }
+
+    private fun sportPickerAndChips(): List<Check> =
+        listOf("light" to light, "dark" to dark).flatMap { (name, colors) ->
+            val chipSurface = if (name == "light") linenDim else feltLit
+            listOf(
+                Check("Picker, $name", "off tile label", colors.onSurfaceVariant, listOf(colors.surfaceVariant)),
+                Check("Notice, $name", "banner text", colors.onPrimaryContainer, listOf(colors.primaryContainer)),
+                Check("Chips, $name", "selected chip", colors.onPrimary, listOf(colors.primary)),
+                Check("Chips, $name", "unselected chip", colors.onBackground, listOf(chipSurface)),
+                Check(
+                    "Chips, $name",
+                    "unselected chip border",
+                    colors.onBackground.copy(alpha = 0.7f).compositeOver(chipSurface),
+                    listOf(chipSurface),
+                    large = true,
+                ),
             )
         }
 

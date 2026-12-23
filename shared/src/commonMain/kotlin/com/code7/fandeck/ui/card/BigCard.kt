@@ -12,6 +12,7 @@ import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxHeight
@@ -789,7 +790,11 @@ private fun SplitHero(
                 weights.forEach { (weight, color) -> Box(Modifier.weight(weight).fillMaxHeight().background(color)) }
             }
         }
-        Row(Modifier.padding(top = 2.dp), horizontalArrangement = Arrangement.spacedBy(7.dp)) {
+        FlowRow(
+            Modifier.padding(top = 2.dp),
+            horizontalArrangement = Arrangement.spacedBy(7.dp),
+            verticalArrangement = Arrangement.spacedBy(1.dp),
+        ) {
             parts.forEachIndexed { index, (_, color) ->
                 Row(verticalAlignment = Alignment.CenterVertically) {
                     Box(Modifier.size(4.dp).background(color, CircleShape))

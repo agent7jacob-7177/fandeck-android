@@ -195,6 +195,14 @@ class TableCardScreenshotTest {
     }
 
     @Test
+    fun descriptionUsesLongNameForAmericanFootball() {
+        composeTestRule.setContent { TableCard(sportCard("american_football"), WIDTH, pinned = true) }
+        composeTestRule
+            .onNodeWithContentDescription("Alex Example, forward, Norway, American football, pinned")
+            .assertExists()
+    }
+
+    @Test
     fun descriptionListsPinnedWildcardAndBadge() {
         composeTestRule.setContent {
             TableCard(noPhoto, WIDTH, pinned = true, wildcard = true, badge = "+2 goals")

@@ -904,9 +904,10 @@ private fun TableLayers(
     // The cards lie below the banner, as in screen 10. Kept while the overlay hides the banner, so
     // the cards do not move under a lifted card; a banner the user hid gives its room back.
     var bannerHeight by remember { mutableFloatStateOf(0f) }
+    var chipsHeight by remember { mutableFloatStateOf(0f) }
     val chips = dealt?.sportChips
     // The chips take room under the top bar, above the banner, and stay (like the banner) under the overlay.
-    val chipsClear = if (chips != null) TableSpec.SPORT_CHIPS.dp else 0.dp
+    val chipsClear = if (chips != null) maxOf(TableSpec.SPORT_CHIPS.toFloat(), chipsHeight).dp else 0.dp
     val bannerClear = (if (banner) (bannerHeight + TableSpec.BANNER_GAP).dp else 0.dp) + chipsClear
     Box(modifier = modifier.fillMaxSize()) {
         TableSurface(TableTokens.surface(darkTheme), Modifier.fillMaxSize())
@@ -946,9 +947,17 @@ private fun TableLayers(
             val learned = dealt?.interests?.isNotEmpty() == true
             val hidden = dealt?.personalised == true && dealt.bannerHidden
             val menu = OverflowState(canReset = learned, canShowBanner = learned && hidden)
-            TableBars(dealt?.takeIf { banner }, menu, onSearch, interestActions, chips, onSportChoose) {
-                bannerHeight = it
-            }
+            TableBars(
+                dealt?.takeIf { banner },
+                menu,
+                onSearch,
+                interestActions,
+                chips,
+                chipsClear,
+                onSportChoose,
+                onChipsHeight = { chipsHeight = it },
+                onBannerHeight = { bannerHeight = it },
+            )
         }
     }
 }
@@ -998,12 +1007,13 @@ private fun TableBars(
     onSearch: () -> Unit,
     interestActions: TableInterestActions,
     chips: SportChips?,
+    chipsClear: Dp,
     onSportChoose: (String?) -> Unit,
+    onChipsHeight: (Float) -> Unit,
     onBannerHeight: (Float) -> Unit,
 ) {
-    val chipsClear = if (chips != null) TableSpec.SPORT_CHIPS.dp else 0.dp
+    val density = LocalDensity.current
     if (forYou != null) {
-        val density = LocalDensity.current
         DealtForYouBanner(
             rows = forYou.interests,
             wildcards = forYou.cards.count { it.wildcard },
@@ -1022,9 +1032,13 @@ private fun TableBars(
         SportChipsRow(
             chips,
             onSportChoose,
-            Modifier.statusBarsPadding().padding(top = TableSpec.TOP_BAR.dp).semantics {
-                traversalIndex = TableSpec.BAR_ORDER
-            },
+            Modifier
+                .statusBarsPadding()
+                .padding(top = TableSpec.TOP_BAR.dp)
+                .onSizeChanged { onChipsHeight(with(density) { it.height.toDp().value }) }
+                .semantics {
+                    traversalIndex = TableSpec.BAR_ORDER
+                },
         )
     }
     TopBar(
