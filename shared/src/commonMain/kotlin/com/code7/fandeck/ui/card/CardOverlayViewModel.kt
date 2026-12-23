@@ -11,6 +11,7 @@ import com.code7.fandeck.data.user.UserRepository
 import com.code7.fandeck.domain.RailRow
 import com.code7.fandeck.domain.TimelineBuilder
 import com.code7.fandeck.domain.railRows
+import com.code7.fandeck.domain.table.key
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.MutableStateFlow
@@ -77,14 +78,14 @@ class CardOverlayViewModel(
         combine(card, user.pins) { card, pins ->
             if (card is CardOverlayUiState.Open) {
                 card.copy(
-                    pinned = pins.any { it.athleteId == card.athlete.id },
+                    pinned = pins.any { it.key == card.athlete.key },
                 )
             } else {
                 card
             }
         }.stateIn(viewModelScope, SharingStarted.Eagerly, CardOverlayUiState.Closed)
 
-    /** Lifts the card of athlete [id]. Does nothing while another card is open. */
+    /** Lifts the card named by [id], a `CardKey` (a bare QID for soccer). Does nothing while another card is open. */
     fun open(id: String) {
         if (card.value !is CardOverlayUiState.Closed) return
         card.value = CardOverlayUiState.Loading(id)
@@ -131,7 +132,7 @@ class CardOverlayViewModel(
         onFull: () -> Unit,
     ) {
         viewModelScope.launch {
-            val new = user.pins.first().none { it.athleteId == athlete.id }
+            val new = user.pins.first().none { it.key == athlete.key }
             when {
                 !user.pin(athlete, notify) -> onFull()
                 new -> interests.record(athlete, Signal.PIN)

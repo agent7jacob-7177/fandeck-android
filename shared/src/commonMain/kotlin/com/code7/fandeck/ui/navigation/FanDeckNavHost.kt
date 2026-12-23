@@ -1,5 +1,6 @@
 package com.code7.fandeck.ui.navigation
 
+import androidx.compose.foundation.layout.Box
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.MutableState
@@ -15,11 +16,17 @@ import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
 import androidx.navigation.compose.rememberNavController
 import androidx.navigation.toRoute
+import com.code7.fandeck.data.settings.SportsStep
+import com.code7.fandeck.domain.table.key
 import com.code7.fandeck.ui.about.AboutScreen
 import com.code7.fandeck.ui.card.CardOverlayUiState
 import com.code7.fandeck.ui.card.CardOverlayViewModel
 import com.code7.fandeck.ui.search.SearchScreen
 import com.code7.fandeck.ui.search.SearchViewModel
+import com.code7.fandeck.ui.settings.SportPicker
+import com.code7.fandeck.ui.settings.SportsNotice
+import com.code7.fandeck.ui.settings.SportsSettingsScreen
+import com.code7.fandeck.ui.settings.SportsViewModel
 import com.code7.fandeck.ui.table.TableScreen
 import com.code7.fandeck.ui.table.TableViewModel
 
@@ -50,6 +57,7 @@ fun FanDeckNavHost(
         // The next search starts empty, as the mockup's does.
         search.onTermChange("")
     }
+    val sports: SportsViewModel? = factories.sports?.let { viewModel(factory = it) }
     val tableScreen: @Composable () -> Unit = {
         val pins by overlay.pins.collectAsStateWithLifecycle()
         TableScreen(
@@ -75,13 +83,18 @@ fun FanDeckNavHost(
                 },
             onSearchDone = closeSearch,
             onAbout = { navController.navigate(Route.About) },
+            onSettings = sports?.let { { navController.navigate(Route.Settings) } },
         )
     }
 
-    NavHost(navController = navController, startDestination = Route.Home) {
-        composable<Route.Home> { tableScreen() }
-        aboutRoute(factories.versionName) { navController.popBackStack() }
-        profileRoute(table, overlay, tableScreen)
+    Box {
+        NavHost(navController = navController, startDestination = Route.Home) {
+            composable<Route.Home> { tableScreen() }
+            aboutRoute(factories.versionName) { navController.popBackStack() }
+            sports?.let { settingsRoute(it) { navController.popBackStack() } }
+            profileRoute(table, overlay, tableScreen)
+        }
+        sports?.let { SportsLayer(it) { navController.navigate(Route.Settings) } }
     }
 
     LaunchedEffect(linkedCardId) {
@@ -122,7 +135,7 @@ private fun lift(
     overlay: CardOverlayViewModel,
 ) {
     val current = overlay.state.value
-    val up = current is CardOverlayUiState.Open && current.athlete.id == id && !current.closing
+    val up = current is CardOverlayUiState.Open && current.athlete.key == id && !current.closing
     if (up) return
     overlay.close()?.let(table::putDown)
     overlay.dropped()
@@ -135,6 +148,49 @@ private fun NavGraphBuilder.aboutRoute(
     onBack: () -> Unit,
 ) {
     composable<Route.About> { AboutScreen(versionName = remember { versionName() }, onBack = onBack) }
+}
+
+/** Settings (task 2038): the sports choice. */
+private fun NavGraphBuilder.settingsRoute(
+    sports: SportsViewModel,
+    onBack: () -> Unit,
+) {
+    composable<Route.Settings> {
+        val followed by sports.followed.collectAsStateWithLifecycle()
+        SportsSettingsScreen(followed, sports::toggleFollowed, onBack)
+    }
+}
+
+/**
+ * Over everything: the sports picker at a first start (it must be answered), or the one-time notice
+ * for an existing user, whose "Choose sports" opens Settings.
+ */
+@Composable
+private fun SportsLayer(
+    sports: SportsViewModel,
+    openSettings: () -> Unit,
+) {
+    val step by sports.step.collectAsStateWithLifecycle()
+    when (step) {
+        SportsStep.PICK -> {
+            val picked by sports.picked.collectAsStateWithLifecycle()
+            SportPicker(picked, sports::togglePicked, sports::confirmPicked)
+        }
+
+        SportsStep.NOTICE -> {
+            SportsNotice(
+                onChoose = {
+                    sports.dismissNotice()
+                    openSettings()
+                },
+                onGotIt = sports::dismissNotice,
+            )
+        }
+
+        SportsStep.DONE -> {
+            Unit
+        }
+    }
 }
 
 /** The table with the linked card lifted, once per visit. */

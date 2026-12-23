@@ -122,7 +122,7 @@ class RepositoryHarness(
                 """{"query":{"search":[$titles]}}"""
             }
 
-            request.url.parameters["props"] == "labels|descriptions" -> {
+            request.url.parameters["props"] == "labels|descriptions|claims" -> {
                 val body = ids.joinToString(",") { """"$it":{"id":"$it","labels":{"en":{"value":"Hit $it"}}}""" }
                 """{"entities":{$body}}"""
             }

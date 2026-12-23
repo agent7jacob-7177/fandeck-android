@@ -73,6 +73,7 @@ import androidx.compose.ui.unit.DpOffset
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.compose.ui.util.lerp
+import com.code7.fandeck.domain.table.key
 import com.code7.fandeck.resources.Res
 import com.code7.fandeck.resources.overlay_back_on_table
 import com.code7.fandeck.resources.overlay_back_to_today
@@ -565,7 +566,7 @@ private fun Lifted(
                 layout.card,
                 layout.cardScale,
             )
-        val motion = remember(state.athlete.id) { CardMotion(if (reduceMotion) Stage.REST else Stage.LIFT) }
+        val motion = remember(state.athlete.key) { CardMotion(if (reduceMotion) Stage.REST else Stage.LIFT) }
         val origin = placement.origin?.let { geometry.pose(it, areaOrigin) } ?: geometry.fromSearch
         val target = placement.target?.let { geometry.pose(it, areaOrigin) }
         CardMotionEffects(motion, state, reduceMotion) { motion.pose(geometry, origin, target) }
