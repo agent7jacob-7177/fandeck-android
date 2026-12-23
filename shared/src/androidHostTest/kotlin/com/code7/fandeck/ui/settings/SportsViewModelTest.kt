@@ -76,6 +76,20 @@ class SportsViewModelTest {
         }
 
     @Test
+    fun theFeedbackSwitchesAreStoredAndReadBack() =
+        runBlocking {
+            val (model, settings) = viewModel()
+            assertEquals(true, model.soundsOn.value)
+            model.setSoundsOn(false)
+            await { !model.soundsOn.value }
+            assertEquals(false, settings.soundsOn.first())
+            assertEquals(true, settings.vibrationOn.first())
+            model.setVibrationOn(false)
+            await { !model.vibrationOn.value }
+            assertEquals(false, settings.vibrationOn.first())
+        }
+
+    @Test
     fun switchingASportOffStopsItAndOnDownloadsItsStarPack() =
         runBlocking {
             val (model, settings) = viewModel()

@@ -152,7 +152,17 @@ private fun NavGraphBuilder.settingsRoute(
 ) {
     composable<Route.Settings> {
         val followed by sports.followed.collectAsStateWithLifecycle()
-        SportsSettingsScreen(followed, sports::toggleFollowed, onBack)
+        val soundsOn by sports.soundsOn.collectAsStateWithLifecycle()
+        val vibrationOn by sports.vibrationOn.collectAsStateWithLifecycle()
+        SportsSettingsScreen(
+            selected = followed,
+            onToggle = sports::toggleFollowed,
+            onBack = onBack,
+            soundsOn = soundsOn,
+            onSoundsChange = sports::setSoundsOn,
+            vibrationOn = vibrationOn,
+            onVibrationChange = sports::setVibrationOn,
+        )
     }
 }
 

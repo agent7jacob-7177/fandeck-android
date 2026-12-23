@@ -3,6 +3,9 @@ package com.code7.fandeck.ui.settings
 import androidx.compose.foundation.layout.Box
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.platform.LocalInspectionMode
 import androidx.compose.ui.test.assertIsDisplayed
 import androidx.compose.ui.test.getUnclippedBoundsInRoot
@@ -10,6 +13,7 @@ import androidx.compose.ui.test.junit4.v2.createComposeRule
 import androidx.compose.ui.test.onNodeWithTag
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.onRoot
+import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performScrollTo
 import coil3.annotation.ExperimentalCoilApi
 import coil3.asImage
@@ -19,11 +23,15 @@ import com.code7.fandeck.data.settings.Sports
 import com.code7.fandeck.ui.A11yChecks.assertNamedTargets
 import com.code7.fandeck.ui.A11yChecks.assertReadsInOrder
 import com.code7.fandeck.ui.A11yChecks.record
+import com.code7.fandeck.ui.feedback.CardFeedback
+import com.code7.fandeck.ui.feedback.FeedbackEvent
+import com.code7.fandeck.ui.feedback.LocalCardFeedback
 import com.code7.fandeck.ui.table.TableContent
 import com.code7.fandeck.ui.table.TableSamples
 import com.code7.fandeck.ui.table.TableUiState
 import com.code7.fandeck.ui.theme.FanDeckTheme
 import com.github.takahirom.roborazzi.captureRoboImage
+import org.junit.Assert.assertEquals
 import org.junit.Rule
 import org.junit.Test
 import org.junit.runner.RunWith
@@ -63,6 +71,15 @@ class SportsScreenshotTest {
 
     @Test
     fun settingsLight() = golden("sports_settings_light", dark = false) { SportsSettingsScreen(all, {}, {}) }
+
+    @Test
+    fun settingsDark() = golden("sports_settings_dark", dark = true) { SportsSettingsScreen(all, {}, {}) }
+
+    @Test
+    fun settingsSwitchesOff() =
+        golden("sports_settings_switches_off", dark = false) {
+            SportsSettingsScreen(all, {}, {}, soundsOn = false, vibrationOn = false)
+        }
 
     @Test
     fun pickerTalkBackWalk() {
@@ -109,6 +126,32 @@ class SportsScreenshotTest {
         show(dark = false) { SportsSettingsScreen(all, {}, {}) }
         val walk = composeTestRule.assertNamedTargets().record("sports_settings_320_font2")
         walk.assertReadsInOrder("Back", "Settings", "Sports you follow", "Soccer, On", "American football, On")
+    }
+
+    @Test
+    fun switchingSoundsOnPlaysOneSelectAndSwitchingItOffPlaysNone() {
+        val played = mutableListOf<FeedbackEvent>()
+        val feedback =
+            object : CardFeedback {
+                override fun play(event: FeedbackEvent) {
+                    played += event
+                }
+            }
+        var sounds by mutableStateOf(false)
+        show(dark = false) {
+            CompositionLocalProvider(LocalCardFeedback provides feedback) {
+                SportsSettingsScreen(all, {}, {}, soundsOn = sounds, onSoundsChange = { sounds = it })
+            }
+        }
+        composeTestRule.onNodeWithTag("settings-sounds").performScrollTo().performClick()
+        composeTestRule.waitForIdle()
+        assertEquals(listOf(FeedbackEvent.SELECT), played)
+        composeTestRule.onNodeWithTag("settings-sounds").performClick()
+        composeTestRule.waitForIdle()
+        assertEquals(listOf(FeedbackEvent.SELECT), played)
+        composeTestRule.onNodeWithTag("settings-vibration").performScrollTo().performClick()
+        composeTestRule.waitForIdle()
+        assertEquals(listOf(FeedbackEvent.SELECT), played)
     }
 
     @OptIn(ExperimentalCoilApi::class)

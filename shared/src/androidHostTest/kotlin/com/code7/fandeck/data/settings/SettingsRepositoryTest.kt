@@ -104,4 +104,19 @@ class SettingsRepositoryTest {
             // A team on the featured deck is not a deck of its own.
             assertEquals(setOf("Q1", "Q2"), repository.seen(DeckChoice(null, "France")))
         }
+
+    @Test
+    fun soundsAndVibrationAreOnByDefaultAndStoredSeparately() =
+        runTest {
+            val repository = createRepository(createDataStore())
+            assertEquals(true, repository.soundsOn.first())
+            assertEquals(true, repository.vibrationOn.first())
+            repository.setSoundsOn(false)
+            assertEquals(false, repository.soundsOn.first())
+            assertEquals(true, repository.vibrationOn.first())
+            repository.setVibrationOn(false)
+            repository.setSoundsOn(true)
+            assertEquals(true, repository.soundsOn.first())
+            assertEquals(false, repository.vibrationOn.first())
+        }
 }
