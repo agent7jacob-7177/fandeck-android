@@ -49,8 +49,19 @@ fun sportCardStats(
 ): SportCardStats? {
     val profile = sport?.let { profileFor(athlete, it) }
     val blocks = athlete.careerStats.associateBy { it.scope }
-    val heroes = profile?.hero.orEmpty().mapNotNull { heroNumber(it, blocks) }
-    val tiles = profile?.tiles.orEmpty().mapNotNull { tileNumber(it, blocks, athlete) }
+    val allTiles = profile?.tiles.orEmpty().mapNotNull { tileNumber(it, blocks, athlete) }
+    // No Grand Slam title yet: the card leads with the first other number that is not 0, not with a large 0.
+    val instead = allTiles.firstOrNull { it.source != null && it.value != "0" }
+    val heroes =
+        profile?.hero.orEmpty().mapNotNull { stat ->
+            val hero = heroNumber(stat, blocks)
+            if (stat.keys != null && hero?.hero?.value == "0" && instead?.source != null) {
+                HeroResult(SportHero(instead.label, instead.value), instead.source)
+            } else {
+                hero
+            }
+        }
+    val tiles = allTiles.filterNot { it === instead && heroes.any { h -> h.source === it.source } }
     val source = heroes.firstOrNull()?.source ?: tiles.firstNotNullOfOrNull { it.source }
     return if (profile == null || (heroes.isEmpty() && tiles.isEmpty())) {
         null

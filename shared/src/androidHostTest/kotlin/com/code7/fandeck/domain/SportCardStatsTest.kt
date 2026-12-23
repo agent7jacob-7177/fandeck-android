@@ -186,6 +186,25 @@ class SportCardStatsTest {
     }
 
     @Test
+    fun `without a Grand Slam title the card leads with singles titles, then the record`() {
+        val swiatek = athletes.getValue("Q26840238")
+        val singles = swiatek.careerStats.single { it.scope == "Singles" }
+        val none = singles.stats.mapValues { (key, value) -> if (key in SLAMS) "0" else value }
+
+        fun card(stats: Map<String, String>) =
+            statsOf(swiatek.copy(careerStats = listOf(singles.copy(stats = stats + ("win_loss" to "20-16")))))!!
+
+        val titles = card(none + ("singles_titles" to "11"))
+        assertEquals(listOf(SportHero("Singles titles", "11")), titles.hero)
+        assertEquals(listOf("Won–lost", "Best rank"), titles.tiles.map { it.label })
+        assertEquals("Singles", titles.covers.substringBefore(" · "))
+
+        val record = card(none + ("singles_titles" to "0"))
+        assertEquals(listOf(SportHero("Won–lost", "20–16")), record.hero)
+        assertEquals(listOf("Singles titles", "Best rank"), record.tiles.map { it.label })
+    }
+
+    @Test
     fun `the date of a partial as_of is shown as month or year`() {
         val judge = athletes.getValue("Q16234676")
         val mlb = judge.careerStats.single().copy(asOf = PartialDate("2026-12"), through = null)
@@ -193,6 +212,7 @@ class SportCardStatsTest {
     }
 
     private companion object {
+        val SLAMS = setOf("australian_open_titles", "french_open_titles", "wimbledon_titles", "us_open_titles")
         val ListSerializer = kotlinx.serialization.builtins.ListSerializer(Athlete.serializer())
     }
 }
