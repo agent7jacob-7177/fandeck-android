@@ -42,7 +42,9 @@ import com.code7.fandeck.data.model.AllCompetitions
 import com.code7.fandeck.data.model.Athlete
 import com.code7.fandeck.data.model.SportConfig
 import com.code7.fandeck.data.model.StatKey
+import com.code7.fandeck.domain.CardMarks
 import com.code7.fandeck.domain.CareerTotal
+import com.code7.fandeck.domain.MarkedNumber
 import com.code7.fandeck.domain.SportCardStats
 import com.code7.fandeck.domain.SportHero
 import com.code7.fandeck.domain.SportStatPart
@@ -120,6 +122,8 @@ private object Readable {
 internal fun ReadableFront(
     athlete: Athlete,
     sport: SportConfig?,
+    marks: CardMarks = CardMarks.None,
+    reduceMotion: Boolean = false,
 ) {
     Column(
         Modifier
@@ -144,12 +148,12 @@ internal fun ReadableFront(
             )
             // Only a sport with card profiles gets the numbers of its profile; soccer keeps its career totals.
             if (sport?.cardProfiles.isNullOrEmpty()) {
-                ReadableTotals(careerTotals(athlete, sport), athlete.allCompetitions)
+                ReadableTotals(careerTotals(athlete, sport), athlete.allCompetitions, marks, reduceMotion)
                 ReadableNow(athlete)
             } else {
                 val stats = remember(athlete, sport) { sportCardStats(athlete, sport) }
                 val accent = sportStyle(athlete.sport)?.accent ?: CardColors.PitchGreen
-                stats?.let { ReadableSportStats(it, accent) }
+                stats?.let { ReadableSportStats(it, accent, marks, reduceMotion) }
                 ReadableNow(athlete, stats?.covers)
             }
             val places =
@@ -167,10 +171,17 @@ internal fun ReadableFront(
 private fun ReadableSportStats(
     stats: SportCardStats,
     accent: Color,
+    marks: CardMarks,
+    reduceMotion: Boolean,
 ) {
-    stats.hero.forEach { hero -> ReadableSportHero(hero, accent) }
+    stats.hero.forEachIndexed { index, hero -> ReadableSportHero(hero, accent, marks.hero(index), reduceMotion) }
     stats.tiles.forEachIndexed { index, tile ->
-        ReadableSportTile(tile, topPadding = if (index == 0) Readable.Gap else Readable.TileGap)
+        ReadableSportTile(
+            tile,
+            topPadding = if (index == 0) Readable.Gap else Readable.TileGap,
+            mark = marks.tile(index),
+            reduceMotion = reduceMotion,
+        )
     }
 }
 
@@ -178,6 +189,8 @@ private fun ReadableSportStats(
 private fun ReadableSportHero(
     hero: SportHero,
     accent: Color,
+    mark: MarkedNumber?,
+    reduceMotion: Boolean,
 ) {
     val partTexts = hero.parts.map { stringResource(Res.string.card_stat_part, it.label, it.value) }
     val description =
@@ -186,29 +199,31 @@ private fun ReadableSportHero(
         } else {
             "${hero.value} ${hero.label}: ${partTexts.joinToString(", ")}"
         }
-    Column(Modifier.padding(top = Readable.Gap).clearAndSetSemantics { contentDescription = description }) {
-        FlowRow(horizontalArrangement = Arrangement.spacedBy(5.dp)) {
-            Text(
-                hero.value,
-                Modifier.alignByBaseline(),
-                style = Readable.Stat,
-                color = accent,
-            )
-            Text(
-                hero.label.uppercase(),
-                Modifier.alignByBaseline(),
-                style = Readable.Label,
-                color = TableTokens.CardInk,
-            )
-        }
-        if (hero.parts.isNotEmpty()) {
-            SportPartsBar(
-                hero.parts,
-                accent,
-                Modifier.padding(vertical = Readable.BarPadding).height(Readable.BarHeight),
-            )
-            partTexts.forEach {
-                Text(it, style = Readable.Split, color = TableTokens.CardInkSecondary)
+    Marked(mark != null, mark?.rise, reduceMotion, Modifier.padding(top = Readable.Gap)) {
+        Column(Modifier.clearAndSetSemantics { contentDescription = description }) {
+            FlowRow(horizontalArrangement = Arrangement.spacedBy(5.dp)) {
+                Text(
+                    hero.value,
+                    Modifier.alignByBaseline(),
+                    style = Readable.Stat,
+                    color = accent,
+                )
+                Text(
+                    hero.label.uppercase(),
+                    Modifier.alignByBaseline(),
+                    style = Readable.Label,
+                    color = TableTokens.CardInk,
+                )
+            }
+            if (hero.parts.isNotEmpty()) {
+                SportPartsBar(
+                    hero.parts,
+                    accent,
+                    Modifier.padding(vertical = Readable.BarPadding).height(Readable.BarHeight),
+                )
+                partTexts.forEach {
+                    Text(it, style = Readable.Split, color = TableTokens.CardInkSecondary)
+                }
             }
         }
     }
@@ -242,6 +257,8 @@ private fun partWeight(part: SportStatPart): Float = part.value.replace(",", "")
 private fun ReadableSportTile(
     tile: SportTile,
     topPadding: Dp,
+    mark: MarkedNumber?,
+    reduceMotion: Boolean,
 ) {
     val text = stringResource(Res.string.card_stat_description, tile.label, tile.value)
     val valueStart = text.lastIndexOf(tile.value)
@@ -256,12 +273,13 @@ private fun ReadableSportTile(
                 )
             }
         }
-    Text(
-        text = annotated,
-        modifier = Modifier.padding(top = topPadding),
-        style = Readable.Body,
-        color = TableTokens.CardInkSecondary,
-    )
+    Marked(mark != null, mark?.rise, reduceMotion, Modifier.padding(top = topPadding)) {
+        Text(
+            text = annotated,
+            style = Readable.Body,
+            color = TableTokens.CardInkSecondary,
+        )
+    }
 }
 
 /** Goals, then appearances: the total, its bar and one line per part, each total read as one. */
@@ -269,29 +287,34 @@ private fun ReadableSportTile(
 private fun ReadableTotals(
     totals: List<CareerTotal>,
     allCompetitions: AllCompetitions?,
+    marks: CardMarks,
+    reduceMotion: Boolean,
 ) {
     if (totals.isEmpty()) return
     totals.forEach { total ->
         val description = totalDescription(total)
-        Column(Modifier.padding(top = Readable.Gap).clearAndSetSemantics { contentDescription = description }) {
-            // The label drops under the number when both don't fit on a line.
-            FlowRow(horizontalArrangement = Arrangement.spacedBy(5.dp)) {
-                Text(
-                    grouped(total.total),
-                    Modifier.alignByBaseline(),
-                    style = Readable.Stat,
-                    color = CardColors.PitchGreen,
-                )
-                Text(
-                    total.key.label.uppercase(),
-                    Modifier.alignByBaseline(),
-                    style = Readable.Label,
-                    color = TableTokens.CardInk,
-                )
-            }
-            PartsBar(parts(total), Modifier.padding(vertical = 3.dp).height(6.dp))
-            parts(total).forEach {
-                Text(partText(it), style = Readable.Split, color = TableTokens.CardInkSecondary)
+        val mark = marks.total(total.key.key)
+        Marked(mark != null, mark?.rise, reduceMotion, Modifier.padding(top = Readable.Gap)) {
+            Column(Modifier.clearAndSetSemantics { contentDescription = description }) {
+                // The label drops under the number when both don't fit on a line.
+                FlowRow(horizontalArrangement = Arrangement.spacedBy(5.dp)) {
+                    Text(
+                        grouped(total.total),
+                        Modifier.alignByBaseline(),
+                        style = Readable.Stat,
+                        color = CardColors.PitchGreen,
+                    )
+                    Text(
+                        total.key.label.uppercase(),
+                        Modifier.alignByBaseline(),
+                        style = Readable.Label,
+                        color = TableTokens.CardInk,
+                    )
+                }
+                PartsBar(parts(total), Modifier.padding(vertical = 3.dp).height(6.dp))
+                parts(total).forEach {
+                    Text(partText(it), style = Readable.Split, color = TableTokens.CardInkSecondary)
+                }
             }
         }
     }

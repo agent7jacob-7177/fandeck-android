@@ -60,9 +60,11 @@ import androidx.compose.ui.layout.onGloballyPositioned
 import androidx.compose.ui.layout.positionInRoot
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.testTag
+import androidx.compose.ui.semantics.LiveRegionMode
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.liveRegion
 import androidx.compose.ui.semantics.paneTitle
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.semantics.traversalIndex
@@ -594,15 +596,13 @@ private fun Lifted(
                 rows = state.rows,
                 selectedYear = state.year,
                 onSelectYear = actions.selectYear,
-                modifier =
-                    Modifier
-                        .fillMaxSize()
-                        .padding(layout.rail)
-                        .semantics { traversalIndex = OverlaySpec.BACK_ORDER - 1f },
+                modifier = railModifier(layout.rail),
                 startDelayMillis = if (reduceMotion) 0 else OverlaySpec.RAIL_DELAY_MILLIS,
+                markedYears = state.marks.rowYears,
             )
         }
         if (!state.closing) {
+            MarksAnnouncement(state, resting)
             TopControls(
                 athleteKey = state.athlete.key,
                 pin = state.pin,
@@ -612,6 +612,44 @@ private fun Lifted(
             )
         }
         UnderCard(year = state.year, visible = resting, layout = layout, onBackToToday = actions.backToToday)
+    }
+}
+
+private fun railModifier(padding: PaddingValues) =
+    Modifier
+        .fillMaxSize()
+        .padding(padding)
+        .semantics { traversalIndex = OverlaySpec.BACK_ORDER - 1f }
+
+/**
+ * Names what changed for a screen reader, once the card is at rest, and plays `ALERT_LANDED` when the
+ * card was opened from an alert (CARD_FEEL section 3). Saved, so a screen turn does not play it again.
+ */
+@Composable
+private fun MarksAnnouncement(
+    state: CardOverlayUiState.Open,
+    resting: Boolean,
+) {
+    val line = markLine(state.marks)
+    val feedback = LocalCardFeedback.current
+    var landed by rememberSaveable(state.athlete.key, state.marks) { mutableStateOf(false) }
+    val fromAlert = state.fromAlert && line != null
+    LaunchedEffect(resting, fromAlert) {
+        if (resting && fromAlert && !landed) {
+            landed = true
+            feedback.play(FeedbackEvent.ALERT_LANDED)
+        }
+    }
+    if (line != null && resting) {
+        Box(
+            Modifier
+                .size(1.dp)
+                .testTag("card-marks-line")
+                .semantics {
+                    contentDescription = line
+                    liveRegion = LiveRegionMode.Polite
+                },
+        )
     }
 }
 
@@ -667,6 +705,7 @@ private fun LiftedCard(
         year = state.year,
         elevation = motion.elevation(),
         reduceMotion = reduceMotion,
+        marks = state.marks,
         modifier =
             Modifier
                 .semantics { traversalIndex = OverlaySpec.BACK_ORDER - 2f }

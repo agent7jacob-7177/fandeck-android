@@ -8,8 +8,10 @@ import com.code7.fandeck.data.user.InterestRepository
 import com.code7.fandeck.data.user.Pin
 import com.code7.fandeck.data.user.Signal
 import com.code7.fandeck.data.user.UserRepository
+import com.code7.fandeck.domain.CardMarks
 import com.code7.fandeck.domain.RailRow
 import com.code7.fandeck.domain.TimelineBuilder
+import com.code7.fandeck.domain.cardMarks
 import com.code7.fandeck.domain.railRows
 import com.code7.fandeck.domain.table.key
 import com.code7.fandeck.ui.pin.PinState
@@ -50,6 +52,10 @@ sealed interface CardOverlayUiState {
         val year: Int?,
         val pin: PinState,
         val closing: Boolean = false,
+        /** What the changes recorded for this card mark on it (CARD_FEEL section 3). */
+        val marks: CardMarks = CardMarks.None,
+        /** Opened from a tapped alert: the card plays `ALERT_LANDED` when its [marks] show. */
+        val fromAlert: Boolean = false,
     ) : CardOverlayUiState
 }
 
@@ -87,8 +93,14 @@ class CardOverlayViewModel(
             }
         }.stateIn(viewModelScope, SharingStarted.Eagerly, CardOverlayUiState.Closed)
 
-    /** Lifts the card named by [id], a `CardKey` (a bare QID for soccer). Does nothing while another card is open. */
-    fun open(id: String) {
+    /**
+     * Lifts the card named by [id], a `CardKey` (a bare QID for soccer). Does nothing while another card is open.
+     * [fromAlert] is true for a card opened from a tapped alert.
+     */
+    fun open(
+        id: String,
+        fromAlert: Boolean = false,
+    ) {
         if (card.value !is CardOverlayUiState.Closed) return
         card.value = CardOverlayUiState.Loading(id)
         opening =
@@ -101,8 +113,19 @@ class CardOverlayViewModel(
                 val config = sport(athlete.sport)
                 // Without teams (tennis) the titles are the career, so the rail names them; others count them.
                 val listAwards = athlete.teams.isEmpty() && config?.teamStatKeys?.isEmpty() == true
-                val rows = railRows(TimelineBuilder.build(athlete), listAwards)
-                card.value = CardOverlayUiState.Open(athlete, config, rows, year = null, pin = PinState.OFF)
+                val entries = TimelineBuilder.build(athlete)
+                val rows = railRows(entries, listAwards)
+                val marks = cardMarks(athlete, config, entries, rows, user.recordedChanges(athlete.id))
+                card.value =
+                    CardOverlayUiState.Open(
+                        athlete,
+                        config,
+                        rows,
+                        year = null,
+                        pin = PinState.OFF,
+                        marks = marks,
+                        fromAlert = fromAlert,
+                    )
                 // Started before anything suspends, so a close from here on always cancels it.
                 dwell =
                     launch {
@@ -112,6 +135,33 @@ class CardOverlayViewModel(
                 user.setBadge(athlete.id, null)
                 interests.record(athlete, Signal.OPEN)
             }
+    }
+
+    /**
+     * An alert for the card that is already up: shows what was recorded since it opened and lets
+     * it play `ALERT_LANDED` again.
+     */
+    fun alertLanded() {
+        val current = card.value as? CardOverlayUiState.Open ?: return
+        if (current.closing) return
+        viewModelScope.launch {
+            val entries = TimelineBuilder.build(current.athlete)
+            val marks =
+                cardMarks(
+                    current.athlete,
+                    current.sport,
+                    entries,
+                    current.rows,
+                    user.recordedChanges(current.athlete.id),
+                )
+            card.update {
+                if (it is CardOverlayUiState.Open && it.athlete.key == current.athlete.key && !it.closing) {
+                    it.copy(marks = marks, fromAlert = true)
+                } else {
+                    it
+                }
+            }
+        }
     }
 
     /** Turns the card to [year]'s face (a rail row was tapped). */
@@ -131,6 +181,8 @@ class CardOverlayViewModel(
             is CardOverlayUiState.Open -> {
                 if (current.closing) return null
                 card.value = current.copy(year = null, closing = true)
+                // The marks are gone with the card: the next opening has none.
+                if (!current.marks.isEmpty) viewModelScope.launch { user.clearRecordedChanges(current.athlete.id) }
                 current.athlete
             }
 

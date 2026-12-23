@@ -12,11 +12,14 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.platform.LocalInspectionMode
 import androidx.compose.ui.semantics.SemanticsActions
+import androidx.compose.ui.semantics.SemanticsProperties
 import androidx.compose.ui.test.hasClickAction
 import androidx.compose.ui.test.hasContentDescription
 import androidx.compose.ui.test.hasSetTextAction
 import androidx.compose.ui.test.hasText
 import androidx.compose.ui.test.junit4.v2.createComposeRule
+import androidx.compose.ui.test.onAllNodesWithTag
+import androidx.compose.ui.test.onFirst
 import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performSemanticsAction
 import androidx.compose.ui.test.performTextInput
@@ -32,10 +35,14 @@ import com.code7.fandeck.domain.table.Dealer
 import com.code7.fandeck.ui.RepositoryHarness
 import com.code7.fandeck.ui.card.CardOverlayUiState
 import com.code7.fandeck.ui.card.CardOverlayViewModel
+import com.code7.fandeck.ui.feedback.CardFeedback
+import com.code7.fandeck.ui.feedback.FeedbackEvent
+import com.code7.fandeck.ui.feedback.LocalCardFeedback
 import com.code7.fandeck.ui.search.SearchViewModel
 import com.code7.fandeck.ui.table.TableUiState
 import com.code7.fandeck.ui.table.TableViewModel
 import com.code7.fandeck.ui.theme.FanDeckTheme
+import com.code7.fandeck.work.StatsChange
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.flow.MutableStateFlow
@@ -44,6 +51,8 @@ import kotlinx.coroutines.runBlocking
 import kotlinx.coroutines.test.UnconfinedTestDispatcher
 import org.junit.After
 import org.junit.Assert.assertEquals
+import org.junit.Assert.assertFalse
+import org.junit.Assert.assertTrue
 import org.junit.Before
 import org.junit.Rule
 import org.junit.Test
@@ -54,6 +63,14 @@ import org.robolectric.annotation.Config
 import java.time.Duration
 
 /** The real nav host over the fixture pack and recorded responses. Nothing uses the network. */
+private class RecordingFeedback : CardFeedback {
+    val events = mutableListOf<FeedbackEvent>()
+
+    override fun play(event: FeedbackEvent) {
+        events += event
+    }
+}
+
 @OptIn(ExperimentalCoroutinesApi::class)
 @RunWith(RobolectricTestRunner::class)
 @Config(sdk = [35], qualifiers = "w411dp-h891dp")
@@ -73,6 +90,7 @@ class NavHostTest {
     private lateinit var overlay: CardOverlayViewModel
     private lateinit var search: SearchViewModel
     private var back: OnBackPressedDispatcher? = null
+    private val feedback = RecordingFeedback()
 
     @Before
     fun setUp() {
@@ -121,7 +139,7 @@ class NavHostTest {
             )
         rule.setContent {
             back = LocalOnBackPressedDispatcherOwner.current?.onBackPressedDispatcher
-            CompositionLocalProvider(LocalInspectionMode provides true) {
+            CompositionLocalProvider(LocalInspectionMode provides true, LocalCardFeedback provides feedback) {
                 FanDeckTheme(darkTheme = true) {
                     FanDeckNavHost(link = linked, onLinkHandled = { linked = null }, factories = factories)
                 }
@@ -281,5 +299,124 @@ class NavHostTest {
         rule.onNode(hasClickAction() and hasContentDescription("Close search")).performClick()
         waitFor { count(hasSetTextAction()) == 0 }
         rule.onNode(card("Sunil Chhetri")).assertExists()
+    }
+
+    // A tapped alert lands on the card and marks what changed (CARD_FEEL section 3).
+
+    private fun lebronPinnedWithAChange() {
+        runBlocking {
+            val lebron = harness.repository.athlete("basketball/Q36159").getOrThrow()
+            user.pin(lebron, notify = true)
+            user.recordChanges(lebron.id, listOf(StatsChange.CareerStatChanged("NBA", "games", "1621", "1622")))
+        }
+    }
+
+    /** Waits for [condition] on the compose clock and the main looper, without sleeping. */
+    private fun await(condition: () -> Boolean) {
+        rule.waitUntil(timeoutMillis = AWAIT_MILLIS) {
+            shadowOf(Looper.getMainLooper()).idle()
+            condition()
+        }
+    }
+
+    private fun markLine() = rule.onAllNodesWithTag("card-marks-line", useUnmergedTree = true)
+
+    private fun lineText(): String =
+        markLine()
+            .onFirst()
+            .fetchSemanticsNode()
+            .config[SemanticsProperties.ContentDescription]
+            .single()
+
+    @Test
+    fun aLinkFromAColdStartLiftsTheCardAndMarksWhatChanged() {
+        lebronPinnedWithAChange()
+
+        show(link = CardLink("Q36159", "basketball"))
+
+        await { openId() == "Q36159" }
+        await { markLine().fetchSemanticsNodes().isNotEmpty() }
+        assertEquals("New: 1,622 games, up 1", lineText())
+        await { feedback.events.contains(FeedbackEvent.ALERT_LANDED) }
+        assertEquals(1, feedback.events.count { it == FeedbackEvent.ALERT_LANDED })
+    }
+
+    @Test
+    fun aLinkWhileTheAppRunsDoesTheSame() {
+        lebronPinnedWithAChange()
+        show()
+        waitFor { cards().size == 3 }
+
+        rule.runOnIdle { linked = CardLink("Q36159", "basketball") }
+        rule.waitForIdle()
+
+        await { openId() == "Q36159" }
+        await { markLine().fetchSemanticsNodes().isNotEmpty() }
+        assertEquals("New: 1,622 games, up 1", lineText())
+        assertEquals(null, linked)
+    }
+
+    @Test
+    fun aLinkPutsDownTheCardThatIsUpAndLiftsTheMarkedOne() {
+        lebronPinnedWithAChange()
+        show()
+        waitFor { cards().size == 3 }
+        rule.onNode(card("Sunil Chhetri")).performClick()
+        waitForLifted("Q561004")
+        assertEquals(0, markLine().fetchSemanticsNodes().size)
+
+        rule.runOnIdle { linked = CardLink("Q36159", "basketball") }
+        rule.waitForIdle()
+
+        await { openId() == "Q36159" }
+        await { markLine().fetchSemanticsNodes().isNotEmpty() }
+        assertEquals(1, cards().single { it.athlete.id == "Q561004" }.landings)
+    }
+
+    @Test
+    fun aLinkToACardThatIsNotOnTheTableLiftsItWithoutMarksOrSound() {
+        show()
+        waitFor { cards().size == 3 }
+        val off = listOf("Q615", "Q213854").first { id -> cards().none { it.athlete.id == id } }
+
+        rule.runOnIdle { linked = CardLink(off, if (off == "Q615") null else "cricket") }
+
+        await { openId() == off }
+        assertEquals(0, markLine().fetchSemanticsNodes().size)
+        assertFalse(feedback.events.contains(FeedbackEvent.ALERT_LANDED))
+    }
+
+    @Test
+    fun theMarksAreGoneAfterTheCardIsClosed() {
+        lebronPinnedWithAChange()
+        show(link = CardLink("Q36159", "basketball"))
+        await { markLine().fetchSemanticsNodes().isNotEmpty() }
+
+        close()
+
+        await { runBlocking { user.recordedChanges("Q36159") }.isEmpty() }
+        rule.runOnIdle { linked = CardLink("Q36159", "basketball") }
+        await { openId() == "Q36159" }
+        assertEquals(0, markLine().fetchSemanticsNodes().size)
+    }
+
+    @Test
+    fun aLinkClosesAboutAndSettingsAndLiftsTheCardOverTheTable() {
+        lebronPinnedWithAChange()
+        show()
+        waitFor { cards().size == 3 }
+        rule.onNode(hasContentDescription("More options")).performClick()
+        rule.onNode(hasText("About & credits")).performClick()
+        waitFor { count(hasText("Version 9.9.9")) == 1 }
+
+        rule.runOnIdle { linked = CardLink("Q36159", "basketball") }
+        rule.waitForIdle()
+
+        await { openId() == "Q36159" }
+        await { count(hasText("Version 9.9.9")) == 0 }
+    }
+
+    private companion object {
+        const val AWAIT_MILLIS = 20_000L
     }
 }
