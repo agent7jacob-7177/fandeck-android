@@ -53,10 +53,11 @@ class AppContainerTest {
             c.start()
             assertTrue(c.ready.value)
             assertEquals(
-                5,
+                setOf("soccer", "cricket", "basketball", "tennis", "baseball", "american_football"),
                 c.contentRepository.index.value
                     ?.sports
-                    ?.size,
+                    ?.map { it.id }
+                    ?.toSet(),
             )
         }
 }
