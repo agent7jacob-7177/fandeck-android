@@ -3,8 +3,11 @@ package com.code7.fandeck.domain.table
 import com.code7.fandeck.data.content.PackMerge
 import com.code7.fandeck.data.model.Athlete
 import com.code7.fandeck.data.model.Pack
+import com.code7.fandeck.data.model.SportPackRef
 import com.code7.fandeck.data.settings.DeckChoice
+import com.code7.fandeck.data.settings.Sports
 import org.junit.Assert.assertEquals
+import org.junit.Assert.assertFalse
 import org.junit.Assert.assertNull
 import org.junit.Assert.assertTrue
 import org.junit.Test
@@ -159,5 +162,109 @@ class DecksTest {
     fun `a pack with no title is offered by its id`() {
         val options = Decks.options(DeckChoice(), mapOf("x" to wc.copy(title = null)))!!
         assertEquals("x", options.packs.single().title)
+    }
+
+    // ── Multi-sport grouped decks (task 2043) ──
+
+    @Test
+    fun `groupedOptions stays flat when no sport pack is listed for followed sports`() {
+        val cricketRef = SportPackRef("cricket", "cricket-stars", 1, 2, "cricket/stars.json", "Cricket stars", true)
+        val flat =
+            Decks.groupedOptions(
+                choice = DeckChoice(),
+                extras = extras,
+                sportPackRefs = listOf(cricketRef),
+                sportPacks = emptyMap(),
+                featuredSoccer = featured,
+                followed = setOf(Sports.SOCCER),
+            )!!
+        assertTrue(flat.groups.isEmpty())
+        assertEquals(listOf("soccer-wc2026"), flat.packs.map { it.packId })
+    }
+
+    @Test
+    fun `groupedOptions orders sports, puts featured first, and marks uninstalled league packs`() {
+        val cricketStarsRef =
+            SportPackRef("cricket", "cricket-stars", 1, 2, "cricket/stars.json", "Cricket stars", featured = true)
+        val iplRef =
+            SportPackRef("cricket", "cricket-ipl", 1, 10, "cricket/ipl.json", "IPL 2027", featured = false)
+        val nbaRef =
+            SportPackRef("basketball", "basketball-nba", 1, 10, "basketball/nba.json", "NBA 2026-27", featured = false)
+        val cricketStars =
+            Pack(
+                packVersion = 1,
+                sport = "cricket",
+                packId = "cricket-stars",
+                title = "Cricket stars",
+                athletes = listOf(athlete("Q99", reviewed = true).copy(sport = "cricket")),
+            )
+
+        val options =
+            Decks.groupedOptions(
+                choice = DeckChoice("cricket-ipl"),
+                extras = extras,
+                sportPackRefs = listOf(nbaRef, iplRef, cricketStarsRef),
+                sportPacks = mapOf("cricket-stars" to cricketStars),
+                featuredSoccer = featured,
+                followed = Sports.ALL.toSet(),
+            )!!
+
+        // IPL is not installed yet so current falls back to featured.
+        assertEquals(DeckChoice(), options.current)
+        assertEquals(listOf("soccer", "cricket", "basketball"), options.groups.map { it.sport })
+
+        val soccerGroup = options.groups[0]
+        assertEquals(listOf(Decks.SOCCER_FEATURED_ID, "soccer-wc2026"), soccerGroup.packs.map { it.packId })
+        assertTrue(soccerGroup.packs.all { it.installed })
+
+        val cricketGroup = options.groups[1]
+        assertEquals(listOf("cricket-stars", "cricket-ipl"), cricketGroup.packs.map { it.packId })
+        assertTrue(cricketGroup.packs[0].installed)
+        assertFalse(cricketGroup.packs[1].installed)
+
+        val nbaGroup = options.groups[2]
+        assertEquals(listOf("basketball-nba"), nbaGroup.packs.map { it.packId })
+        assertFalse(nbaGroup.packs.single().installed)
+    }
+
+    @Test
+    fun `sport pack pool uses same-sport featured cards only, and soccer featured deals only soccer`() {
+        val cricketFeatured =
+            Pack(
+                packVersion = 1,
+                sport = "cricket",
+                packId = "cricket-stars",
+                athletes = listOf(athlete("Q615", reviewed = true, name = "Cricket Q615").copy(sport = "cricket")),
+            )
+        val ipl =
+            Pack(
+                packVersion = 1,
+                sport = "cricket",
+                packId = "cricket-ipl",
+                athletes =
+                    listOf(
+                        athlete("Q615", team = "MI", name = "IPL Q615").copy(sport = "cricket"),
+                        athlete("Q700", team = "RCB", name = "IPL Q700").copy(sport = "cricket"),
+                    ),
+            )
+        val installed =
+            Decks.installedDecks(
+                extras = extras,
+                sportPackRefs =
+                    listOf(
+                        SportPackRef("cricket", "cricket-stars", 1, 1, "cricket/stars.json", "Cricket stars", true),
+                        SportPackRef("cricket", "cricket-ipl", 1, 2, "cricket/ipl.json", "IPL 2027", false),
+                    ),
+                sportPacks = mapOf("cricket-stars" to cricketFeatured, "cricket-ipl" to ipl),
+                featuredSoccer = featured,
+                followed = Sports.ALL.toSet(),
+            )
+
+        val iplPool = Decks.pool(DeckChoice("cricket-ipl"), listOf(featured), installed, listOf(cricketFeatured))
+        assertEquals(listOf("Cricket Q615", "IPL Q700"), iplPool.map { it.name })
+
+        val soccerPool =
+            Decks.pool(DeckChoice(Decks.SOCCER_FEATURED_ID), listOf(featured), installed, listOf(cricketFeatured))
+        assertEquals(listOf("Messi (featured)", "Q2"), soccerPool.map { it.name })
     }
 }

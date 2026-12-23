@@ -4,23 +4,39 @@ import com.code7.fandeck.data.content.PackMerge
 import com.code7.fandeck.data.model.Athlete
 import com.code7.fandeck.data.model.ClubDeckRef
 import com.code7.fandeck.data.model.Pack
+import com.code7.fandeck.data.model.SportPackRef
 import com.code7.fandeck.data.settings.DeckChoice
+import com.code7.fandeck.data.settings.Sports
 
-/** One deck besides the featured one (an extra pack or a club deck), and its teams (task 534). */
+/** One deck besides the featured one (an extra pack, club deck or sport pack), and its teams (task 534). */
 data class DeckPack(
     val packId: String,
     val title: String,
     val teams: List<String>,
+    val installed: Boolean = true,
 )
 
-/** The decks on offer, and the one in use; [current] is always one of them (the featured deck at worst). */
+/** One sport's section of the deck sheet (`screens.html` screen 4, task 2043). */
+data class DeckGroup(
+    val sport: String,
+    val packs: List<DeckPack>,
+)
+
+/**
+ * The decks on offer, and the one in use; [current] is always one of them (the featured deck at worst).
+ * When [groups] is empty, the sheet shows the flat soccer list [packs] as before multi-sport.
+ */
 data class DeckOptions(
     val current: DeckChoice,
     val packs: List<DeckPack>,
+    val groups: List<DeckGroup> = emptyList(),
 )
 
 /** Which athletes a deck deals, and what the deck choice offers. Pure, so the rules are tested alone. */
 object Decks {
+    /** Synthetic deck id for soccer's featured pack when the deck list is grouped by sport. */
+    const val SOCCER_FEATURED_ID = "soccer"
+
     /**
      * The featured deal's pool: reviewed featured athletes only (PLAN.md section 11, decision 3), those
      * of the featured sport packs [sportPacks] after the soccer ones. A person is one card per sport.
@@ -77,8 +93,9 @@ object Decks {
     }
 
     /**
-     * The pool [choice] deals from. An extra pack's athletes are dealt whether reviewed or not, each
-     * QID once and as its featured card when there is one; an empty result falls back to [featured].
+     * The pool [choice] deals from. An extra or sport pack's athletes are dealt whether reviewed or not,
+     * each QID once and as its same-sport featured card when there is one; an empty result falls back
+     * to [featured].
      */
     fun pool(
         choice: DeckChoice,
@@ -88,7 +105,39 @@ object Decks {
     ): List<Athlete> {
         val deck = effective(choice, extras)
         val pack = deck.packId?.let(extras::get) ?: return featured(featured, featuredSportPacks)
-        return PackMerge.deck(pack, deck.team, featured).ifEmpty { featured(featured, featuredSportPacks) }
+        val sameSportFeatured = (featured + featuredSportPacks).filter { it.sport == pack.sport }
+        return PackMerge.deck(pack, deck.team, sameSportFeatured).ifEmpty { featured(featured, featuredSportPacks) }
+    }
+
+    /**
+     * Installed decks that can be dealt as a deck choice: followed extra/club decks, followed
+     * installed sport packs listed in [sportPackRefs], and (when grouped by sport) soccer's featured pack.
+     */
+    fun installedDecks(
+        extras: Map<String, Pack>,
+        sportPackRefs: List<SportPackRef>,
+        sportPacks: Map<String, Pack>,
+        featuredSoccer: Pack?,
+        followed: Set<String>,
+    ): Map<String, Pack> {
+        val followedExtras = extras.filterValues { it.sport in followed }
+        val refs = usableSportRefs(sportPackRefs, followed)
+        if (refs.isEmpty()) return followedExtras
+        val decks = LinkedHashMap(followedExtras)
+        if (Sports.SOCCER in followed && featuredSoccer != null && SOCCER_FEATURED_ID !in decks) {
+            decks[SOCCER_FEATURED_ID] =
+                Pack(
+                    packVersion = featuredSoccer.packVersion,
+                    sport = Sports.SOCCER,
+                    athletes = featuredSoccer.athletes.filter { it.reviewed },
+                    packId = SOCCER_FEATURED_ID,
+                    title = featuredSoccer.title,
+                )
+        }
+        refs.forEach { ref ->
+            sportPacks[ref.packId]?.let { pack -> decks[ref.packId] = pack }
+        }
+        return decks
     }
 
     /**
@@ -105,5 +154,81 @@ object Decks {
                 DeckPack(id, pack.title?.takeIf { it.isNotBlank() } ?: id, PackMerge.teams(pack))
             }
         return DeckOptions(effective(choice, extras), packs)
+    }
+
+    /**
+     * The deck choice to show: flat [options] when no usable sport pack exists for [followed] sports,
+     * or grouped by sport in [Sports.ALL] order (`screens.html` screen 4, task 2043).
+     */
+    fun groupedOptions(
+        choice: DeckChoice,
+        extras: Map<String, Pack>,
+        sportPackRefs: List<SportPackRef>,
+        sportPacks: Map<String, Pack>,
+        featuredSoccer: Pack?,
+        followed: Set<String> = Sports.ALL.toSet(),
+    ): DeckOptions? {
+        val followedExtras = extras.filterValues { it.sport in followed }
+        val refs = usableSportRefs(sportPackRefs, followed)
+        if (refs.isEmpty()) return options(choice, followedExtras)
+        val installed = installedDecks(extras, sportPackRefs, sportPacks, featuredSoccer, followed)
+        val groups =
+            Sports.ALL
+                .filter { it in followed }
+                .mapNotNull { sport ->
+                    val packs = groupPacks(sport, followedExtras, refs, sportPacks, featuredSoccer)
+                    if (packs.isEmpty()) null else DeckGroup(sport, packs)
+                }
+        return groups.takeIf { it.isNotEmpty() }?.let {
+            DeckOptions(effective(choice, installed), it.flatMap { g -> g.packs }, it)
+        }
+    }
+
+    private fun usableSportRefs(
+        refs: List<SportPackRef>,
+        followed: Set<String>,
+    ): List<SportPackRef> =
+        refs
+            .filter { it.usable && it.sport != Sports.SOCCER && it.sport in followed }
+            .distinctBy { it.packId }
+
+    private fun groupPacks(
+        sport: String,
+        followedExtras: Map<String, Pack>,
+        refs: List<SportPackRef>,
+        sportPacks: Map<String, Pack>,
+        featuredSoccer: Pack?,
+    ): List<DeckPack> {
+        if (sport == Sports.SOCCER) {
+            val list = mutableListOf<DeckPack>()
+            if (featuredSoccer != null && SOCCER_FEATURED_ID !in followedExtras) {
+                list +=
+                    DeckPack(
+                        packId = SOCCER_FEATURED_ID,
+                        title = featuredSoccer.title?.takeIf { it.isNotBlank() } ?: "",
+                        teams = emptyList(),
+                        installed = true,
+                    )
+            }
+            followedExtras.entries
+                .filter { it.value.sport == Sports.SOCCER }
+                .sortedBy { it.key }
+                .forEach { (id, pack) ->
+                    list += DeckPack(id, pack.title?.takeIf { it.isNotBlank() } ?: id, PackMerge.teams(pack))
+                }
+            return list
+        }
+        return refs
+            .filter { it.sport == sport }
+            .sortedWith(compareBy({ !it.featured }, { it.packId }))
+            .map { ref ->
+                val installed = sportPacks[ref.packId]
+                DeckPack(
+                    packId = ref.packId,
+                    title = ref.title,
+                    teams = installed?.let(PackMerge::teams).orEmpty(),
+                    installed = installed != null,
+                )
+            }
     }
 }
