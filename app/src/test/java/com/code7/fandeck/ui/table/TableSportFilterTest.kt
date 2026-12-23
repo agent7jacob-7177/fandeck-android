@@ -19,6 +19,7 @@ import com.code7.fandeck.data.model.ContentIndex
 import com.code7.fandeck.data.model.Pack
 import com.code7.fandeck.data.model.PackRef
 import com.code7.fandeck.data.model.SportPackRef
+import com.code7.fandeck.data.settings.Sports
 import com.code7.fandeck.data.user.FanDeckDatabase
 import com.code7.fandeck.data.user.InterestRepository
 import com.code7.fandeck.data.user.UserRepository
@@ -88,12 +89,24 @@ class TableSportFilterTest {
     private val cricket = listOf(athlete("Q7", "cricket"), athlete("Q2", "cricket"))
     private val tennis = listOf(athlete("Q7", "tennis"), athlete("Q3", "tennis"))
 
-    private suspend fun content(): ContentRepository {
-        val refs =
-            listOf(
-                SportPackRef("cricket", "cricket-stars", 1, 2, "cricket/stars.json", "Cricket stars", featured = true),
-                SportPackRef("tennis", "tennis-stars", 1, 2, "tennis/stars.json", "Tennis stars", featured = true),
-            )
+    private fun ref(
+        sport: String,
+        version: Int = 1,
+    ) = SportPackRef(sport, "$sport-stars", version, 2, "$sport/stars.json", "$sport stars", featured = true)
+
+    private val refs = listOf(ref("cricket"), ref("tennis"))
+
+    /** Installs the star pack of [sport] at [version], as the updater does. */
+    private suspend fun ContentRepository.install(
+        sport: String,
+        version: Int = 1,
+    ) {
+        val athletes = if (sport == "cricket") cricket else tennis
+        val pack = Pack(packVersion = version, sport = sport, athletes = athletes, packId = "$sport-stars")
+        check(installSportPack(ref(sport, version), json.encodeToString(Pack.serializer(), pack)))
+    }
+
+    private suspend fun content(installed: List<String> = listOf("cricket", "tennis")): ContentRepository {
         val index =
             ContentIndex(packs = listOf(PackRef("soccer", 1, soccer.size, "soccer/pack.json")), sportPacks = refs)
         val files =
@@ -110,20 +123,20 @@ class TableSportFilterTest {
                 dispatcher,
             )
         content.load()
-        listOf(refs[0] to cricket, refs[1] to tennis).forEach { (ref, athletes) ->
-            val pack = Pack(packVersion = 1, sport = ref.sport, athletes = athletes, packId = ref.packId)
-            check(content.installSportPack(ref, json.encodeToString(Pack.serializer(), pack)))
-        }
+        installed.forEach { content.install(it) }
         return content
     }
 
     private fun test(
-        followed: Set<String>? = null,
+        followed: Set<String> = Sports.ALL.toSet(),
         stored: String? = null,
         saved: MutableList<String?> = mutableListOf(),
-        block: suspend TestScope.(TableViewModel) -> Unit,
+        installed: List<String> = listOf("cricket", "tennis"),
+        followedFlow: MutableStateFlow<Set<String>> = MutableStateFlow(followed),
+        block: suspend TestScope.(TableViewModel, ContentRepository) -> Unit,
     ) = runTest(dispatcher) {
-        val content = content()
+        val content = content(installed)
+        content.followed.value = followedFlow.value
         val store = ViewModelStore()
         val factory =
             viewModelFactory {
@@ -135,14 +148,14 @@ class TableSportFilterTest {
                         Dealer(JavaRandom(1)),
                         ready,
                         random = JavaRandom(2),
-                        followedSports = kotlinx.coroutines.flow.flowOf(followed),
+                        followedSports = followedFlow,
                         sportFilter = kotlinx.coroutines.flow.flowOf(stored),
                         saveSportFilter = { saved += it },
                     )
                 }
             }
         try {
-            block(ViewModelProvider.create(store, factory)[TableViewModel::class])
+            block(ViewModelProvider.create(store, factory)[TableViewModel::class], content)
         } finally {
             store.clear()
         }
@@ -156,7 +169,7 @@ class TableSportFilterTest {
 
     @Test
     fun `one QID in three sports is three cards, and a pin holds only its own`() =
-        test { vm ->
+        test { vm, _ ->
             user.pin(cricket.first(), notify = false)
             val deal = dealt(vm)
 
@@ -176,7 +189,7 @@ class TableSportFilterTest {
     @Test
     fun `chips list the sports in the deck, and a choice deals that sport only and is kept`() {
         val saved = mutableListOf<String?>()
-        test(saved = saved) { vm ->
+        test(saved = saved) { vm, _ ->
             val all = dealt(vm)
             assertEquals(SportChips(listOf("cricket", "soccer", "tennis"), selected = null), all.sportChips)
             assertEquals(6, all.cards.size)
@@ -193,7 +206,7 @@ class TableSportFilterTest {
 
     @Test
     fun `the stored sport is dealt at the first deal`() =
-        test(stored = "cricket") { vm ->
+        test(stored = "cricket") { vm, _ ->
             val deal = dealt(vm)
             assertEquals(setOf("cricket"), deal.cards.map { it.athlete.sport }.toSet())
             assertEquals("cricket", deal.sportChips?.selected)
@@ -201,7 +214,7 @@ class TableSportFilterTest {
 
     @Test
     fun `only followed sports are dealt and offered, and with one there are no chips`() =
-        test(followed = setOf("soccer")) { vm ->
+        test(followed = setOf("soccer")) { vm, _ ->
             val deal = dealt(vm)
             assertEquals(setOf("soccer"), deal.cards.map { it.athlete.sport }.toSet())
             assertNull(deal.sportChips)
@@ -209,11 +222,97 @@ class TableSportFilterTest {
 
     @Test
     fun `a stored sport that is not followed counts as All`() =
-        test(followed = setOf("soccer", "tennis"), stored = "cricket") { vm ->
+        test(followed = setOf("soccer", "tennis"), stored = "cricket") { vm, _ ->
             val deal = dealt(vm)
             assertEquals(SportChips(listOf("soccer", "tennis"), selected = null), deal.sportChips)
             assertEquals(4, deal.cards.size)
         }
+
+    /** The followed choice changes the way Settings does: the flow and the repository's copy together. */
+    private fun MutableStateFlow<Set<String>>.set(
+        content: ContentRepository,
+        sports: Set<String>,
+    ) {
+        content.followed.value = sports
+        value = sports
+    }
+
+    @Test
+    fun `a sport switched off while its chip is chosen falls back to All and loses its cards and chip`() {
+        val followed = MutableStateFlow(Sports.ALL.toSet())
+        test(stored = "tennis", followedFlow = followed) { vm, content ->
+            assertEquals("tennis", dealt(vm).sportChips?.selected)
+
+            followed.set(content, setOf("soccer", "cricket"))
+            testScheduler.advanceTimeBy(TableViewModel.DEAL_DEBOUNCE_MS + 1)
+            testScheduler.advanceUntilIdle()
+
+            val deal = vm.state.value as TableUiState.Dealt
+            assertEquals(2, deal.number)
+            assertEquals(SportChips(listOf("cricket", "soccer"), selected = null), deal.sportChips)
+            assertEquals(setOf("soccer", "cricket"), deal.cards.map { it.athlete.sport }.toSet())
+        }
+    }
+
+    @Test
+    fun `first start, then the picker, then star packs one by one deal once with the new sports`() {
+        val followed = MutableStateFlow(setOf(Sports.SOCCER))
+        test(installed = emptyList(), followedFlow = followed) { vm, content ->
+            val first = dealt(vm)
+            assertEquals(1, first.number)
+            assertEquals(setOf("soccer"), first.cards.map { it.athlete.sport }.toSet())
+
+            followed.set(content, Sports.ALL.toSet())
+            testScheduler.advanceTimeBy(300)
+            content.install("cricket")
+            testScheduler.advanceTimeBy(300)
+            content.install("tennis")
+            testScheduler.advanceTimeBy(TableViewModel.DEAL_DEBOUNCE_MS - 1)
+            assertEquals(1, (vm.state.value as TableUiState.Dealt).number)
+
+            testScheduler.advanceTimeBy(2)
+            testScheduler.advanceUntilIdle()
+            val second = vm.state.value as TableUiState.Dealt
+            assertEquals(2, second.number)
+            assertEquals(setOf("soccer", "cricket", "tennis"), second.cards.map { it.athlete.sport }.toSet())
+
+            testScheduler.advanceTimeBy(10 * TableViewModel.DEAL_DEBOUNCE_MS)
+            assertEquals(2, (vm.state.value as TableUiState.Dealt).number)
+        }
+    }
+
+    @Test
+    fun `a newer version of an installed pack does not deal again`() =
+        test { vm, content ->
+            assertEquals(1, dealt(vm).number)
+
+            content.install("cricket", version = 2)
+            testScheduler.advanceTimeBy(5 * TableViewModel.DEAL_DEBOUNCE_MS)
+            testScheduler.advanceUntilIdle()
+
+            assertEquals(1, (vm.state.value as TableUiState.Dealt).number)
+        }
+
+    @Test
+    fun `no deal by itself while a card is lifted, the next deal picks the change up`() {
+        val followed = MutableStateFlow(Sports.ALL.toSet())
+        test(followedFlow = followed) { vm, content ->
+            dealt(vm)
+            vm.lifted = true
+
+            followed.set(content, setOf("soccer"))
+            testScheduler.advanceTimeBy(5 * TableViewModel.DEAL_DEBOUNCE_MS)
+            testScheduler.advanceUntilIdle()
+            assertEquals(1, (vm.state.value as TableUiState.Dealt).number)
+
+            vm.lifted = false
+            vm.dealAgain()
+            testScheduler.advanceUntilIdle()
+            val deal = vm.state.value as TableUiState.Dealt
+            assertEquals(2, deal.number)
+            assertEquals(setOf("soccer"), deal.cards.map { it.athlete.sport }.toSet())
+        }
+    }
 
     @Test
     fun `the table shows two cards of one QID, and a chip chooses its sport`() {

@@ -9,6 +9,7 @@ import com.code7.fandeck.data.model.Athlete
 import com.code7.fandeck.data.user.CachedAthlete
 import com.code7.fandeck.data.user.FanDeckDatabase
 import com.code7.fandeck.data.wikidata.CommonsApi
+import com.code7.fandeck.data.wikidata.SearchHit
 import com.code7.fandeck.data.wikidata.WikidataApi
 import com.code7.fandeck.data.wikidata.WikimediaClient
 import com.code7.fandeck.data.wikidata.WikipediaApi
@@ -21,6 +22,8 @@ import kotlinx.coroutines.test.TestScope
 import kotlinx.coroutines.test.runTest
 import kotlinx.io.files.Path
 import kotlinx.serialization.json.Json
+import kotlinx.serialization.json.JsonObject
+import kotlinx.serialization.json.jsonObject
 import org.junit.After
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertNotNull
@@ -46,6 +49,7 @@ class AthleteRepositoryTest {
     private var summaryDown = false
     private var commonsDown = false
     private var searchDown = false
+    private var searchTitles = listOf("Q615", "Q999")
     private lateinit var db: FanDeckDatabase
     private lateinit var content: ContentRepository
     private lateinit var repo: AthleteRepository
@@ -59,8 +63,24 @@ class AthleteRepositoryTest {
                 .split("|")
         val props = request.url.parameters["props"]
         return when {
-            props == "labels|descriptions" -> {
-                val body = ids.joinToString(",") { """"$it":{"id":"$it","labels":{"en":{"value":"Messi $it"}}}""" }
+            props == "labels|descriptions|claims" -> {
+                val body =
+                    ids.joinToString(",") { id ->
+                        when (id) {
+                            "Q213854" -> {
+                                val entity =
+                                    json
+                                        .parseToJsonElement(text("wikidata/entity_Q213854.json"))
+                                        .jsonObject["entities"]!!
+                                        .jsonObject["Q213854"] as JsonObject
+                                """"$id":$entity"""
+                            }
+
+                            else -> {
+                                """"$id":{"id":"$id","labels":{"en":{"value":"Messi $id"}}}"""
+                            }
+                        }
+                    }
                 """{"entities":{$body}}"""
             }
 
@@ -81,7 +101,12 @@ class AthleteRepositoryTest {
     }
 
     private fun searchAnswer(): String? =
-        if (searchDown) null else """{"query":{"search":[{"title":"Q615"},{"title":"Q999"}]}}"""
+        if (searchDown) {
+            null
+        } else {
+            val items = searchTitles.joinToString(",") { """{"title":"$it"}""" }
+            """{"query":{"search":[$items]}}"""
+        }
 
     private fun summaryAnswer(request: HttpRequestData): String? {
         val qid =
@@ -263,6 +288,29 @@ class AthleteRepositoryTest {
             val hits = repo.search(" messi ").getOrThrow()
             assertEquals(listOf("Q615", "Q999"), hits.map { it.id })
             assertEquals("Lionel Messi", hits.first().label)
+            assertEquals("soccer", hits.first().sport)
+            assertNull(hits[1].sport)
+        }
+
+    @Test
+    fun `a live hit of the same QID and sport as a pack card is dropped, one of another sport stays`() {
+        val soccer = SearchHit("Q7", "Pack Soccer", null, "soccer", pack = true)
+        val tennis = SearchHit("Q7", "Pack Tennis", null, "tennis", pack = true)
+        val live = listOf(SearchHit("Q7", "Live", null, "soccer"), SearchHit("Q7", "Live", null, "cricket"))
+        val merged = mergeHits(listOf(soccer, tennis), live)
+        assertEquals(listOf("Q7", "tennis/Q7", "Q7"), merged.map { it.key })
+        assertEquals(listOf(true, true, false), merged.map { it.pack })
+        assertEquals("cricket", merged.last().sport)
+    }
+
+    @Test
+    fun `search maps live hit sport from P641 via index`() =
+        test {
+            searchTitles = listOf("Q213854", "Q999")
+            val hits = repo.search("kohli").getOrThrow()
+            val kohli = hits.single { it.id == "Q213854" }
+            assertEquals("cricket", kohli.sport)
+            assertNull(hits.single { it.id == "Q999" }.sport)
         }
 
     @Test

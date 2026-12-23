@@ -8,6 +8,7 @@ import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.combinedClickable
 import androidx.compose.foundation.gestures.detectTapGestures
+import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.interaction.MutableInteractionSource
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -27,7 +28,11 @@ import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.LazyListScope
 import androidx.compose.foundation.lazy.LazyRow
+import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.lazy.itemsIndexed
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.selection.selectable
+import androidx.compose.foundation.selection.selectableGroup
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.text.BasicTextField
@@ -73,6 +78,7 @@ import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.paneTitle
+import androidx.compose.ui.semantics.selected
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.font.FontFamily
@@ -90,6 +96,7 @@ import com.code7.fandeck.data.wikidata.SearchHit
 import com.code7.fandeck.domain.table.key
 import com.code7.fandeck.resources.Res
 import com.code7.fandeck.resources.pin_hold_action
+import com.code7.fandeck.resources.search_all_sports
 import com.code7.fandeck.resources.search_clear
 import com.code7.fandeck.resources.search_close
 import com.code7.fandeck.resources.search_empty
@@ -109,11 +116,14 @@ import com.code7.fandeck.ui.table.PinRequest
 import com.code7.fandeck.ui.table.PinSheetActions
 import com.code7.fandeck.ui.table.PinSheetHost
 import com.code7.fandeck.ui.table.PinSpec
+import com.code7.fandeck.ui.table.SportChip
 import com.code7.fandeck.ui.table.TableCard
 import com.code7.fandeck.ui.table.holdRing
 import com.code7.fandeck.ui.theme.FanDeckTheme
+import com.code7.fandeck.ui.theme.SportStyle
 import com.code7.fandeck.ui.theme.TableTokens
 import com.code7.fandeck.ui.theme.rememberReduceMotion
+import com.code7.fandeck.ui.theme.sportStyle
 import kotlinx.coroutines.flow.drop
 import org.jetbrains.compose.resources.StringResource
 import org.jetbrains.compose.resources.stringResource
@@ -134,6 +144,23 @@ private object SearchSpec {
     val Touch = 48.dp
     val Avatar = 32.dp
     val MaxWidth = 640.dp
+    val ChipRowTopPadding = 4.dp
+    val ChipRowHorizontalPadding = 12.dp
+    val ChipRowListTopPadding = 4.dp
+    val ListTopPadding = 12.dp
+    val ListBottomPadding = 16.dp
+    val RowCorner = 14.dp
+    val RowOuterHorizontal = 16.dp
+    val RowOuterVertical = 2.dp
+    val RowInnerHorizontal = 14.dp
+    val RowInnerVertical = 9.dp
+    val RowGap = 10.dp
+    val BadgeTopPadding = 4.dp
+    val BadgeCorner = 8.dp
+    val BadgeHorizontalPadding = 6.dp
+    val BadgeVerticalPadding = 2.dp
+    val BadgeIconGap = 4.dp
+    val BadgeIconSize = 11.dp
 }
 
 /**
@@ -175,6 +202,7 @@ fun SearchScreen(
                 onOpenCard(id, spot)
                 spot = null
             },
+            onSportSelect = viewModel::onSportSelect,
             onCardSpot = { spot = it },
             onCardHold = { held = it },
             onClose = onClose,
@@ -195,6 +223,7 @@ fun SearchContent(
     onRetry: () -> Unit,
     onHitClick: (String) -> Unit,
     modifier: Modifier = Modifier,
+    onSportSelect: (String?) -> Unit = {},
     onCardSpot: (CardSpot) -> Unit = {},
     onCardHold: (Athlete) -> Unit = {},
     onClose: () -> Unit = {},
@@ -219,13 +248,25 @@ fun SearchContent(
                     .statusBarsPadding()
                     .imePadding(),
             ) {
+                val showChips = state.status is SearchUiState.Status.Results && state.sports.size > 1
                 SearchBar(state.term, onTermChange, onClose, focus)
+                if (showChips) {
+                    SportChips(
+                        sports = state.sports,
+                        selectedSport = state.selectedSport,
+                        onSelect = onSportSelect,
+                    )
+                }
                 LazyColumn(
                     // Only as tall as its content, so Retry follows it, or stays above the keyboard.
-                    modifier = Modifier.fillMaxWidth().weight(1f, fill = false),
-                    contentPadding = PaddingValues(top = 12.dp, bottom = 16.dp),
+                    modifier = Modifier.fillMaxWidth().weight(1f, fill = false).testTag("search-results-list"),
+                    contentPadding =
+                        PaddingValues(
+                            top = if (showChips) SearchSpec.ChipRowListTopPadding else SearchSpec.ListTopPadding,
+                            bottom = SearchSpec.ListBottomPadding,
+                        ),
                 ) {
-                    status(state.status, CardActions(onHitClick, onCardSpot, onCardHold))
+                    status(state.status, state.selectedSport, CardActions(onHitClick, onCardSpot, onCardHold))
                     item { Box(Modifier.navigationBarsPadding()) }
                 }
                 // Outside the list: in landscape the keyboard leaves it too little room to show a button.
@@ -339,6 +380,7 @@ private class CardActions(
 
 private fun LazyListScope.status(
     status: SearchUiState.Status,
+    selectedSport: String?,
     actions: CardActions,
 ) {
     when (status) {
@@ -372,7 +414,7 @@ private fun LazyListScope.status(
         }
 
         is SearchUiState.Status.Results -> {
-            results(status, actions)
+            results(status, selectedSport, actions)
         }
     }
 }
@@ -387,10 +429,15 @@ private fun Message(
 
 private fun LazyListScope.results(
     status: SearchUiState.Status.Results,
+    selectedSport: String?,
     actions: CardActions,
 ) {
-    val featured = status.hits.filter { it.key in status.featuredIds }
-    val live = status.hits.filter { it.key !in status.featuredIds }
+    val filtered = status.filteredHits(selectedSport)
+    val featured = filtered.filter { it.pack && it.key in status.featuredIds }
+    val live = filtered.filterNot { it.pack && it.key in status.featuredIds }
+    if (featured.isEmpty() && live.isEmpty()) {
+        item { Message(Res.string.search_empty) }
+    }
     if (featured.isNotEmpty()) {
         item { SectionLabel(stringResource(Res.string.search_featured, featured.size)) }
         item {
@@ -415,7 +462,7 @@ private fun LazyListScope.results(
     }
     if (live.isNotEmpty()) {
         item { SectionLabel(stringResource(Res.string.search_live)) }
-        itemsIndexed(live, key = { _, hit -> hit.key }) { index, hit ->
+        itemsIndexed(live, key = { _, hit -> "${hit.pack}:${hit.key}" }) { index, hit ->
             HitRow(hit, actions.open, Modifier.testTag("search-live-result-$index"))
         }
     }
@@ -483,7 +530,37 @@ private fun ResultCard(
 private fun SearchHit.toAthlete(): Athlete =
     Athlete(id = id, name = label, description = description, sport = "other", reviewed = false)
 
-/** `.live`: a live hit, with an initials avatar, its description and the "unreviewed" tag. */
+/** The sport filter of the search: the table's chips ([SportChip]), filtering by sport id. */
+@Composable
+private fun SportChips(
+    sports: List<String>,
+    selectedSport: String?,
+    onSelect: (String?) -> Unit,
+) {
+    val all = stringResource(Res.string.search_all_sports)
+    Row(
+        modifier =
+            Modifier
+                .fillMaxWidth()
+                .padding(top = SearchSpec.ChipRowTopPadding)
+                .horizontalScroll(rememberScrollState())
+                .selectableGroup()
+                .padding(horizontal = SearchSpec.ChipRowHorizontalPadding)
+                .testTag("search-sport-chips"),
+        horizontalArrangement = Arrangement.spacedBy(2.dp),
+    ) {
+        SportChip(all, all, null, selectedSport == null, "search-sport-all") { onSelect(null) }
+        sports.forEach { sportId ->
+            val style = sportStyle(sportId) ?: return@forEach
+            val name = stringResource(style.name)
+            SportChip(name, stringResource(style.longName), style, selectedSport == sportId, "search-sport-$sportId") {
+                onSelect(sportId)
+            }
+        }
+    }
+}
+
+/** `.live`: a live hit, with an initials avatar, its description, sport badge and "unreviewed" tag. */
 @Composable
 private fun HitRow(
     hit: SearchHit,
@@ -491,44 +568,91 @@ private fun HitRow(
     modifier: Modifier = Modifier,
 ) {
     val colors = MaterialTheme.colorScheme
-    val shape = RoundedCornerShape(14.dp)
-    Row(
+    val shape = RoundedCornerShape(SearchSpec.RowCorner)
+    val style = hit.sport?.let(::sportStyle)
+    Column(
         modifier =
             modifier
-                .padding(horizontal = 16.dp, vertical = 2.dp)
+                .padding(horizontal = SearchSpec.RowOuterHorizontal, vertical = SearchSpec.RowOuterVertical)
                 .fillMaxWidth()
                 .heightIn(min = SearchSpec.Touch)
                 .background(colors.onBackground.copy(alpha = SearchSpec.ROW_FILL), shape)
                 .clickable(role = Role.Button) { onClick(hit.key) }
-                .padding(horizontal = 14.dp, vertical = 9.dp),
-        horizontalArrangement = Arrangement.spacedBy(10.dp),
-        verticalAlignment = Alignment.CenterVertically,
+                .padding(horizontal = SearchSpec.RowInnerHorizontal, vertical = SearchSpec.RowInnerVertical),
     ) {
-        Box(
-            Modifier.size(SearchSpec.Avatar).background(colors.primaryContainer, CircleShape).clearAndSetSemantics {},
-            contentAlignment = Alignment.Center,
+        Row(
+            horizontalArrangement = Arrangement.spacedBy(SearchSpec.RowGap),
+            verticalAlignment = Alignment.CenterVertically,
         ) {
-            Text(initials(hit.label), style = SearchText.Initials, color = colors.onPrimaryContainer)
-        }
-        Column(Modifier.weight(1f)) {
-            Text(
-                hit.label,
-                style = SearchText.Name,
-                color = colors.onBackground,
-                maxLines = 2,
-                overflow = TextOverflow.Ellipsis,
-            )
-            hit.description?.let {
+            Box(
+                Modifier
+                    .size(SearchSpec.Avatar)
+                    .background(colors.primaryContainer, CircleShape)
+                    .clearAndSetSemantics {},
+                contentAlignment = Alignment.Center,
+            ) {
+                Text(initials(hit.label), style = SearchText.Initials, color = colors.onPrimaryContainer)
+            }
+            Column(Modifier.weight(1f)) {
                 Text(
-                    it,
-                    style = SearchText.Description,
-                    color = colors.onSurfaceVariant,
+                    hit.label,
+                    style = SearchText.Name,
+                    color = colors.onBackground,
                     maxLines = 2,
                     overflow = TextOverflow.Ellipsis,
                 )
+                hit.description?.let {
+                    Text(
+                        it,
+                        style = SearchText.Description,
+                        color = colors.onSurfaceVariant,
+                        maxLines = 2,
+                        overflow = TextOverflow.Ellipsis,
+                    )
+                }
             }
+            Text(
+                stringResource(Res.string.search_unreviewed).uppercase(),
+                style = SearchText.Tag,
+                color = colors.tertiary,
+            )
         }
-        Text(stringResource(Res.string.search_unreviewed).uppercase(), style = SearchText.Tag, color = colors.tertiary)
+        if (style != null) {
+            HitSportBadge(
+                style,
+                Modifier.padding(start = SearchSpec.Avatar + SearchSpec.RowGap, top = SearchSpec.BadgeTopPadding),
+            )
+        }
+    }
+}
+
+@Composable
+private fun HitSportBadge(
+    style: SportStyle,
+    modifier: Modifier = Modifier,
+) {
+    val description = stringResource(style.longName)
+    Row(
+        modifier =
+            modifier
+                .background(style.accent, RoundedCornerShape(SearchSpec.BadgeCorner))
+                .padding(horizontal = SearchSpec.BadgeHorizontalPadding, vertical = SearchSpec.BadgeVerticalPadding)
+                .clearAndSetSemantics { contentDescription = description },
+        verticalAlignment = Alignment.CenterVertically,
+        horizontalArrangement = Arrangement.spacedBy(SearchSpec.BadgeIconGap),
+    ) {
+        Icon(
+            imageVector = style.icon,
+            contentDescription = null,
+            modifier = Modifier.size(SearchSpec.BadgeIconSize),
+            tint = Color.White,
+        )
+        Text(
+            text = stringResource(style.name).uppercase(),
+            style = SearchText.Badge,
+            color = Color.White,
+            maxLines = 1,
+        )
     }
 }
 
@@ -554,6 +678,13 @@ private object SearchText {
     val Description = TextStyle(fontFamily = TableTokens.CardFont, fontSize = 12.sp)
     val Initials = TextStyle(fontFamily = TableTokens.CardFont, fontWeight = FontWeight.Black, fontSize = 13.sp)
     val Tag = TextStyle(fontFamily = FontFamily.Monospace, fontWeight = FontWeight.Bold, fontSize = 10.sp)
+    val Badge =
+        TextStyle(
+            fontFamily = TableTokens.CardFont,
+            fontWeight = FontWeight.Black,
+            fontSize = 9.5.sp,
+            letterSpacing = 0.05.em,
+        )
 }
 
 /** `.bk2`: a chevron back. */

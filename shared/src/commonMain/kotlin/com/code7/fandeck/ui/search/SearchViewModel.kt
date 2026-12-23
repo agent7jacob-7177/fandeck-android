@@ -6,13 +6,17 @@ import com.code7.fandeck.data.athlete.AthleteRepository
 import com.code7.fandeck.data.content.ContentRepository
 import com.code7.fandeck.data.content.athletes
 import com.code7.fandeck.data.model.Athlete
+import com.code7.fandeck.data.model.ContentIndex
+import com.code7.fandeck.data.settings.Sports
 import com.code7.fandeck.data.wikidata.SearchHit
 import com.code7.fandeck.domain.table.key
+import com.code7.fandeck.ui.theme.sportStyle
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
+import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
@@ -20,6 +24,8 @@ import kotlinx.coroutines.launch
 data class SearchUiState(
     val term: String = "",
     val status: Status = Status.Idle,
+    val selectedSport: String? = null,
+    val sports: List<String> = DEFAULT_SPORTS,
 ) {
     sealed interface Status {
         data object Idle : Status
@@ -36,11 +42,25 @@ data class SearchUiState(
             val featuredIds: Set<String> = emptySet(),
             val athletes: Map<String, Athlete> = emptyMap(),
             val offline: Boolean = false,
-        ) : Status
+        ) : Status {
+            /** Hits matching [sportId], or all hits when [sportId] is null ("All"). */
+            fun filteredHits(sportId: String?): List<SearchHit> =
+                if (sportId == null) {
+                    hits
+                } else {
+                    hits.filter { hit -> hit.sport == sportId }
+                }
+        }
 
         data object Empty : Status
 
         data object Error : Status
+    }
+
+    companion object {
+        /** Default sport chip order (`docs/MULTI_SPORT.md` section 3.3 and `screens.html`). */
+        val DEFAULT_SPORTS: List<String> =
+            Sports.ALL
     }
 }
 
@@ -49,14 +69,36 @@ class SearchViewModel(
     private val ready: StateFlow<Boolean>,
     private val content: ContentRepository? = null,
 ) : ViewModel() {
-    private val _state = MutableStateFlow(SearchUiState())
+    private val _state =
+        MutableStateFlow(
+            SearchUiState(sports = availableSports(content?.index?.value, content?.followed?.value)),
+        )
     val state: StateFlow<SearchUiState> = _state.asStateFlow()
 
     private var job: Job? = null
 
+    init {
+        if (content != null) {
+            viewModelScope.launch {
+                // Chips are for the followed sports; one that is switched off while chosen falls back to "All".
+                combine(content.index, content.followed, ::availableSports).collect { sports ->
+                    _state.update { current ->
+                        val selected = current.selectedSport?.takeIf { it in sports }
+                        current.copy(sports = sports, selectedSport = selected)
+                    }
+                }
+            }
+        }
+    }
+
     fun onTermChange(term: String) {
         _state.update { it.copy(term = term) }
         start(debounce = true)
+    }
+
+    /** Filter search results by sport id ([sportId]), or pass `null` for "All". */
+    fun onSportSelect(sportId: String?) {
+        _state.update { it.copy(selectedSport = sportId) }
     }
 
     fun retry() = start(debounce = false)
@@ -92,7 +134,8 @@ class SearchViewModel(
         hits: List<SearchHit>,
         offline: Boolean = false,
     ): SearchUiState.Status.Results {
-        val keys = hits.mapTo(mutableSetOf()) { it.key }
+        // A live hit's key is its bare QID, which is also the key of a soccer pack card: only pack hits count.
+        val keys = hits.filter { it.pack }.mapTo(mutableSetOf()) { it.key }
         // Only reviewed pack athletes are featured; an extra pack's unreviewed athlete (task 534)
         // is listed like a live hit, with the "Unreviewed" tag.
         val athletes =
@@ -101,11 +144,29 @@ class SearchViewModel(
                 ?.filter { it.reviewed && it.key in keys }
                 ?.associateBy { it.key }
                 .orEmpty()
-        val (featured, live) = hits.partition { it.key in athletes }
+        val (featured, live) = hits.partition { it.pack && it.key in athletes }
         return SearchUiState.Status.Results(featured + live, athletes.keys.toSet(), athletes, offline)
     }
 
     private companion object {
         const val DEBOUNCE_MS = 400L
+
+        fun availableSports(
+            index: ContentIndex?,
+            followed: Set<String>?,
+        ): List<String> {
+            val known =
+                if (index == null) {
+                    SearchUiState.DEFAULT_SPORTS
+                } else {
+                    val ids = index.sports.mapTo(mutableSetOf()) { it.id }
+                    SearchUiState.DEFAULT_SPORTS.filter { it in ids } +
+                        index.sports
+                            .map { it.id }
+                            .filter { it !in SearchUiState.DEFAULT_SPORTS && sportStyle(it) != null }
+                }
+            val ordered = known.filter { followed == null || it in followed }
+            return if (ordered.size <= 1) emptyList() else ordered
+        }
     }
 }

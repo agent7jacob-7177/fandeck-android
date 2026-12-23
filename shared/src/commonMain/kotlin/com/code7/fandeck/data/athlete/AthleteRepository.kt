@@ -68,9 +68,12 @@ class AthleteRepository(
             val trimmed = term.trim()
             if (trimmed.isEmpty()) return@withContext Result.success(emptyList())
             val featured = searchFeatured(trimmed)
-            attempt { wikidata.search(trimmed).getOrThrow() }.map { hits ->
-                val known = featured.map { it.id }.toSet()
-                featured + hits.filter { it.id !in known }
+            val sports =
+                content.index.value
+                    ?.sports
+                    .orEmpty()
+            attempt { wikidata.search(trimmed, sports = sports).getOrThrow() }.map { hits ->
+                mergeHits(featured, hits)
             }
         }
 
@@ -85,7 +88,7 @@ class AthleteRepository(
             .athletes()
             .filter { fold(it.name).contains(wanted) }
             .sortedByDescending { it.reviewed }
-            .map { SearchHit(it.id, it.name, it.description, it.sport.takeIf { sport -> sport != "soccer" }) }
+            .map { SearchHit(it.id, it.name, it.description, it.sport, pack = true) }
     }
 
     /** "Pelé" and "pele" compare equal. */
@@ -122,4 +125,18 @@ class AthleteRepository(
         } catch (e: Exception) {
             Result.failure(e)
         }
+}
+
+/**
+ * The pack hits, then the live hits. A live hit is dropped when a pack card of the same QID and sport is
+ * listed; one QID in two sports stays two results. A live hit of an unknown sport cannot be told apart, so a
+ * pack card of its QID drops it too.
+ */
+internal fun mergeHits(
+    featured: List<SearchHit>,
+    live: List<SearchHit>,
+): List<SearchHit> {
+    val known = featured.mapTo(mutableSetOf()) { it.id to it.sport }
+    val knownIds = known.mapTo(mutableSetOf()) { it.first }
+    return featured + live.filterNot { if (it.sport == null) it.id in knownIds else (it.id to it.sport) in known }
 }

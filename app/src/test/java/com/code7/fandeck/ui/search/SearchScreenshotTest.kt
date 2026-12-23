@@ -85,19 +85,30 @@ class SearchScreenshotTest {
             featuredIds = setOf("Q1"),
         )
 
+    @Test
+    fun resultsFilteredToCricket() =
+        render(
+            name = "search_results_filtered_cricket",
+            darkTheme = true,
+            fontScale = 1f,
+            featuredIds = emptySet(),
+            selectedSport = "cricket",
+        )
+
     @OptIn(ExperimentalCoilApi::class)
     private fun render(
         name: String,
         darkTheme: Boolean,
         fontScale: Float,
         featuredIds: Set<String>,
+        selectedSport: String? = null,
     ) {
         val hits =
             listOf(
-                SearchHit("Q1", "First Athlete", "a footballer"),
+                SearchHit("Q1", "First Athlete", "a footballer", sport = "soccer"),
                 SearchHit("Q2", "Second Athlete", null),
-                SearchHit("Q3", "Third Athlete", "a cricketer"),
-            )
+                SearchHit("Q3", "Third Athlete", "a cricketer", sport = "cricket"),
+            ).map { it.copy(pack = it.id in featuredIds) }
         val image = TableSamples.photo().asImage()
         composeTestRule.setContent {
             val density = LocalDensity.current
@@ -110,8 +121,9 @@ class SearchScreenshotTest {
                     OverTable {
                         SearchContent(
                             SearchUiState(
-                                "ath",
-                                SearchUiState.Status.Results(hits, featuredIds),
+                                term = "ath",
+                                selectedSport = selectedSport,
+                                status = SearchUiState.Status.Results(hits, featuredIds),
                             ),
                             {},
                             {},

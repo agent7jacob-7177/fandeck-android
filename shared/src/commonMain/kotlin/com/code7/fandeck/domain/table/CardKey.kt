@@ -1,6 +1,7 @@
 package com.code7.fandeck.domain.table
 
 import com.code7.fandeck.data.model.Athlete
+import com.code7.fandeck.data.settings.Sports
 import com.code7.fandeck.data.user.Pin
 
 /**
@@ -11,19 +12,18 @@ import com.code7.fandeck.data.user.Pin
  * working); another sport's is `<sport>/<qid>`.
  */
 object CardKey {
-    private const val SOCCER = "soccer"
     const val SEPARATOR = '/'
 
     fun of(
         sport: String,
         id: String,
-    ): String = if (sport == SOCCER) id else "$sport$SEPARATOR$id"
+    ): String = if (sport == Sports.SOCCER) id else "$sport$SEPARATOR$id"
 
     /** The QID in [key]. */
     fun idOf(key: String): String = key.substringAfter(SEPARATOR)
 
     /** The sport in [key]; soccer for a bare QID. */
-    fun sportOf(key: String): String = if (SEPARATOR in key) key.substringBefore(SEPARATOR) else SOCCER
+    fun sportOf(key: String): String = if (SEPARATOR in key) key.substringBefore(SEPARATOR) else Sports.SOCCER
 }
 
 /** This card's [CardKey]. */
