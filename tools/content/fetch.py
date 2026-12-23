@@ -248,6 +248,100 @@ def fetch_article_text(title: str) -> str:
 
 
 # ---------------------------------------------------------------------------
+# Commons category fallback
+# ---------------------------------------------------------------------------
+
+# Patterns that disqualify a category member as a portrait photo.
+_DISQUALIFIED = re.compile(
+    r"(signature|autograph|logo|statue|map|stamp|cartoon|illustration|diagram|chart|graph|screenshot|cover)",
+    re.IGNORECASE,
+)
+
+
+def fetch_category_files(category_qid: str) -> list[dict]:
+    """List files in a Commons category (P373), sorted newest first.
+
+    Uses the CategoryJSON API (generator) to enumerate files, then fetches
+    imageinfo for each to get metadata.  Cached per category QID.
+    Returns a list of ``{"file_name": ..., "info": ...}`` dicts, ordered by
+    ``timestamp`` descending (newest first).
+    """
+    cached = _cache_get("category", category_qid)
+    if cached:
+        return json.loads(cached)
+
+    pages: list[dict] = []
+    gen = "allcategoryfiles"
+    params = {
+        "action": "query",
+        "generator": gen,
+        "gcmtitle": "Category:" + category_qid,
+        "gcmtype": "file",
+        "gcmlimit": "max",
+        "format": "json",
+    }
+    body = _get(COMMONS, params)
+    for page in body.get("query", {}).get("pages", {}).values():
+        pages.append(page)
+
+    # Fetch imageinfo for each file
+    file_names = [p["title"].removeprefix("File:") for p in pages]
+    infos: list[dict] = []
+    for start in range(0, len(file_names), BATCH):
+        batch = file_names[start : start + BATCH]
+        body = _get(COMMONS, {
+            "action": "query",
+            "titles": "|".join(f"File:{fn}" for fn in batch),
+            "prop": "imageinfo",
+            "iiprop": "url|extmetadata|timestamp|size",
+            "iiurlwidth": 640,
+            "format": "json",
+            "iiextmetadatafilter": "Artist|LicenseShortName|LicenseUrl",
+        })
+        for page in body.get("query", {}).get("pages", {}).values():
+            images = page.get("imageinfo") or []
+            if images:
+                infos.append({"file_name": page["title"].removeprefix("File:"), "info": images[0]})
+
+    # Sort newest first by timestamp
+    infos.sort(key=lambda x: x["info"].get("timestamp", ""), reverse=True)
+
+    _cache_put("category", category_qid, json.dumps(infos))
+    return infos
+
+
+def _is_allowed_file(info: dict) -> bool:
+    """Return True when the file has an allowed licence and passes size/name filters."""
+    meta = info.get("extmetadata", {})
+    licence = (meta.get("LicenseShortName", {}).get("value") or "").strip()
+    if not ALLOWED_LICENCE.match(licence):
+        return False
+    # Width / height: at least 600 px on the short side.
+    width = info.get("thumbwidth") or info.get("width")
+    height = info.get("thumbheight") or info.get("height")
+    if width and height:
+        if min(int(width), int(height)) < 600:
+            return False
+    # Extension: jpg or png only
+    url = (info.get("thumburl") or info.get("url") or "")
+    if not (url.lower().endswith((".jpg", ".jpeg", ".png"))):
+        return False
+    # Name filter: disqualify names with signature, autograph, logo, statue, map, stamp
+    file_name = (info.get("descriptionurl") or "").split("/")[-1]  # e.g. "File:Foo.jpg"
+    if _DISQUALIFIED.search(file_name):
+        return False
+    return True
+
+
+def _best_from_category(category_files: list[dict]) -> dict | None:
+    """Pick the first allowed file from a category listing."""
+    for entry in category_files:
+        if _is_allowed_file(entry["info"]):
+            return entry
+    return None
+
+
+# ---------------------------------------------------------------------------
 # Mapper helpers (from wikidata_map.py)
 # ---------------------------------------------------------------------------
 
@@ -562,23 +656,30 @@ def write_athlete(athlete: dict, flags: list[str], sport: str, qid: str, athlete
 # ---------------------------------------------------------------------------
 
 
-def fetch_athlete(qid: str, sports: list[dict], out_dir: str | None = None, sport: str | None = None) -> dict:
+def fetch_athlete(qid: str, sports: list[dict], out_dir: str | None = None, sport: str | None = None,
+                  entity_override: dict | None = None, labels_override: dict | None = None,
+                  summary_override: dict | None = None, imageinfo_override: dict | None = None,
+                  category_files_override: list[dict] | None = None,
+                  category_qid_override: str | None = None) -> dict:
     """Fetch a single athlete, map, review, write, and cache article.
 
     The draft goes to content/athletes/<out_dir>/, or content/athletes/<sport>/ when out_dir is None.
     *sport* overrides the P641-derived sport for the athlete's ``sport`` field and config lookup.
+
+    Override parameters allow tests to inject recorded responses without hitting the network.
     """
-    entity = fetch_entity(qid)
+    entity = entity_override or fetch_entity(qid)
     refs = _referenced_ids(entity)
-    labels = fetch_labels(refs)
+    labels = labels_override or fetch_labels(refs)
     title = entity.get("sitelinks", {}).get("enwiki", {}).get("title")
-    summary = fetch_summary(title) if title else None
+    summary = summary_override or (fetch_summary(title) if title else None)
     intro = intro_from_summary(summary) if summary else None
     photo = None
+    fallback_used = False
     for st in statements(entity, "P18"):
         fname = _value(st["mainsnak"])
         if fname:
-            info = fetch_imageinfo(fname)
+            info = imageinfo_override or fetch_imageinfo(fname)
             pages = info.get("query", {}).get("pages", {})
             for page in pages.values():
                 images = page.get("imageinfo") or []
@@ -587,6 +688,21 @@ def fetch_athlete(qid: str, sports: list[dict], out_dir: str | None = None, spor
                     break
             if photo:
                 break
+    # Category fallback: P18 missing or licence refused, try P373
+    if not photo:
+        cat_qid = category_qid_override or None
+        if cat_qid is None:
+            for st in statements(entity, "P373"):
+                cat_qid = _item_id(st["mainsnak"])
+                break
+        if cat_qid:
+            cat_files = category_files_override or fetch_category_files(cat_qid)
+            best = _best_from_category(cat_files)
+            if best:
+                info = best["info"]
+                photo = photo_from_imageinfo(info)
+                if photo:
+                    fallback_used = True
     athlete = map_athlete(entity, labels, sports, intro=intro, photo=photo, sport=sport)
     extra: list[str] = []
     if sport in FIVE_SPORTS and title:
@@ -594,6 +710,8 @@ def fetch_athlete(qid: str, sports: list[dict], out_dir: str | None = None, spor
         import sport_career
         extra = sport_career.enrich_from_wikipedia(athlete, sport, title)
     flags = _review_flags(athlete, _sport_for(entity, sports, force=sport)[1])
+    if fallback_used:
+        flags.append("photo_fallback")
     if sport in FIVE_SPORTS:  # these sports have no team stats, and tennis has no teams
         flags = [f for f in flags if f != "no_club_stats" and not (f == "no_teams" and sport == "tennis")] + extra
     write_athlete(athlete, flags, out_dir or athlete["sport"], qid)
