@@ -37,6 +37,9 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.BiasAlignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.draw.drawWithContent
+import androidx.compose.ui.geometry.Offset
+import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.graphicsLayer
@@ -90,6 +93,7 @@ import com.code7.fandeck.resources.card_since
 import com.code7.fandeck.resources.card_stat_description
 import com.code7.fandeck.resources.card_stat_part
 import com.code7.fandeck.resources.card_total_no_cups
+import com.code7.fandeck.resources.card_world_ranking
 import com.code7.fandeck.ui.table.initials
 import com.code7.fandeck.ui.theme.SportStyle
 import com.code7.fandeck.ui.theme.TableTokens
@@ -143,6 +147,7 @@ internal object Front {
     val FoilPadding = 7.dp
     val StockInset = 5.dp
     val StockShape = RoundedCornerShape(10.dp)
+    val SportLine = 4.dp
     val PhotoHeight = 150.dp
     val PhotoShape = RoundedCornerShape(8.dp)
     val TagShape = RoundedCornerShape(8.dp)
@@ -204,7 +209,14 @@ fun BigCard(
                 if (readable) {
                     ReadableYear(athlete.name, shownYear, face, sport, athlete.birthDate != null)
                 } else {
-                    YearFaceCard(athlete.name, shownYear, face, sport, athlete.birthDate != null)
+                    YearFaceCard(
+                        athlete.name,
+                        shownYear,
+                        face,
+                        sport,
+                        athlete.birthDate != null,
+                        sportStyle(athlete.sport),
+                    )
                 }
             }
         }
@@ -256,14 +268,28 @@ private fun CardFront(
     athlete: Athlete,
     sport: SportConfig?,
 ) {
-    Box(
+    // Only the five new sports draw an accent line at the bottom edge of the stock; soccer stays unchanged.
+    val bottomAccent = sportStyle(athlete.sport)?.accent?.takeIf { athlete.sport != "soccer" }
+    val stock =
         Modifier
             .fillMaxSize()
             .background(TableTokens.FoilBrush, BigCardShape)
             .padding(Front.StockInset)
             .background(TableTokens.StockBrush, Front.StockShape)
-            .padding(Front.FoilPadding - Front.StockInset),
-    ) {
+            .let { base ->
+                if (bottomAccent == null) {
+                    base
+                } else {
+                    base
+                        .clip(Front.StockShape)
+                        .drawWithContent {
+                            drawContent()
+                            val line = Front.SportLine.toPx()
+                            drawRect(bottomAccent, Offset(0f, size.height - line), Size(size.width, line))
+                        }.padding(bottom = Front.SportLine)
+                }
+            }.padding(Front.FoilPadding - Front.StockInset)
+    Box(stock) {
         Column(Modifier.fillMaxSize()) {
             // Gives up height only when long names and lines would push the rest off the card.
             PhotoPanel(athlete, Modifier.weight(1f, fill = false))
@@ -271,12 +297,12 @@ private fun CardFront(
             // Only a sport with card profiles gets the numbers of its profile; soccer keeps its career totals.
             if (sport?.cardProfiles.isNullOrEmpty()) {
                 CareerTotals(careerTotals(athlete, sport))
-                CurrentClub(athlete)
+                StatusLine(athlete)
             } else {
                 val stats = remember(athlete, sport) { sportCardStats(athlete, sport) }
                 val accent = sportStyle(athlete.sport)?.accent ?: CardColors.PitchGreen
                 stats?.let { SportStats(it, accent) }
-                CurrentClub(athlete, stats?.covers, accent)
+                StatusLine(athlete, stats?.covers, accent)
             }
         }
     }
@@ -320,14 +346,14 @@ internal fun PhotoPanel(
             if (loaded) Credit(photo, Modifier.align(Alignment.BottomStart))
         }
         sportStyle(athlete.sport)?.let { style ->
-            SportTag(style, Modifier.align(Alignment.TopStart))
+            SportTag(style, Modifier.align(Alignment.TopStart).padding(Front.TagOffset))
         }
     }
 }
 
 /** Sport pill at top left of the photo (`.tag` in `docs/design/multi-sport/main.html`). */
 @Composable
-private fun SportTag(
+internal fun SportTag(
     style: SportStyle,
     modifier: Modifier = Modifier,
 ) {
@@ -335,7 +361,6 @@ private fun SportTag(
     Row(
         modifier =
             modifier
-                .padding(Front.TagOffset)
                 .background(style.accent, Front.TagShape)
                 .border(Front.TagBorder, Front.TagBorderColor, Front.TagShape)
                 .padding(
@@ -550,19 +575,63 @@ internal fun currentClub(athlete: Athlete): TeamSpell? {
         .maxByOrNull { checkNotNull(it.start) }
 }
 
+/** Current world ranking of a tennis player from `career_stats`, or null for retired players and other sports. */
+internal data class WorldRanking(
+    val rank: String,
+    val asOf: PartialDate?,
+)
+
+/** Returns [athlete]'s `current_ranking` from `career_stats` (`Ranking` scope) for tennis, or null. */
+internal fun currentRanking(athlete: Athlete): WorldRanking? {
+    if (athlete.sport != "tennis" || athlete.deathDate != null) return null
+    val block = athlete.careerStats.firstOrNull { it.scope == "Ranking" }
+    return block
+        ?.stats
+        ?.get("current_ranking")
+        ?.takeIf { it.isNotBlank() }
+        ?.let { WorldRanking(rank = it, asOf = block.asOf) }
+}
+
+private data class CardStatus(
+    val title: String,
+    val subtitle: String?,
+    val mergeForAccessibility: Boolean,
+)
+
+@Composable
+private fun cardStatus(athlete: Athlete): CardStatus? =
+    if (athlete.sport == "tennis") {
+        currentRanking(athlete)?.let { ranking ->
+            CardStatus(
+                title = stringResource(Res.string.card_world_ranking, ranking.rank),
+                subtitle = ranking.asOf?.let { formatDate(it, currentLocale()) },
+                mergeForAccessibility = true,
+            )
+        }
+    } else {
+        currentClub(athlete)?.let { spell ->
+            spell.start?.let { start ->
+                CardStatus(
+                    title = stringResource(Res.string.card_now, spell.teamName),
+                    subtitle = stringResource(Res.string.card_since, formatDate(start, currentLocale())),
+                    mergeForAccessibility = false,
+                )
+            }
+        }
+    }
+
 /**
- * The current club and since when. With [covers] (a sport with card profiles) the line under it says what the
- * numbers cover, and stands alone when the athlete has no club.
+ * The current club and since when, or a tennis player's current world ranking and its date. With [covers]
+ * (a sport with card profiles) the line under it says what the numbers cover, and stands alone otherwise.
  */
 @Composable
-private fun CurrentClub(
+private fun StatusLine(
     athlete: Athlete,
     covers: String? = null,
     accent: Color = CardColors.PitchGreen,
 ) {
-    val spell = currentClub(athlete)
-    val start = spell?.start
-    if (spell == null || start == null) {
+    val status = cardStatus(athlete)
+    if (status == null) {
         covers?.let { CoversLine(it, Modifier.padding(start = 6.dp, top = 5.dp, end = 4.dp)) }
         return
     }
@@ -579,19 +648,25 @@ private fun CurrentClub(
                 .background(accent, CircleShape),
         )
         Column {
-            Text(
-                text = stringResource(Res.string.card_now, spell.teamName),
-                style = bigCardText(8.2.dp, FontWeight.Black),
-                color = TableTokens.CardInk,
-                maxLines = 1,
-                overflow = TextOverflow.Ellipsis,
-            )
-            Text(
-                text = stringResource(Res.string.card_since, formatDate(start, currentLocale())),
-                style = bigCardText(8.2.dp),
-                color = TableTokens.CardInkSecondary,
-                maxLines = 1,
-            )
+            val textModifier =
+                if (status.mergeForAccessibility) Modifier.semantics(mergeDescendants = true) {} else Modifier
+            Column(textModifier) {
+                Text(
+                    text = status.title,
+                    style = bigCardText(8.2.dp, FontWeight.Black),
+                    color = TableTokens.CardInk,
+                    maxLines = 1,
+                    overflow = TextOverflow.Ellipsis,
+                )
+                status.subtitle?.let { subtitle ->
+                    Text(
+                        text = subtitle,
+                        style = bigCardText(8.2.dp),
+                        color = TableTokens.CardInkSecondary,
+                        maxLines = 1,
+                    )
+                }
+            }
             covers?.let { CoversLine(it, Modifier.padding(top = 1.dp)) }
         }
     }

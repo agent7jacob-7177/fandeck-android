@@ -10,6 +10,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.LocalInspectionMode
 import androidx.compose.ui.platform.testTag
+import androidx.compose.ui.test.SemanticsNodeInteraction
 import androidx.compose.ui.test.assertIsDisplayed
 import androidx.compose.ui.test.getUnclippedBoundsInRoot
 import androidx.compose.ui.test.junit4.v2.createComposeRule
@@ -26,6 +27,7 @@ import coil3.compose.AsyncImagePreviewHandler
 import coil3.compose.LocalAsyncImagePreviewHandler
 import com.code7.fandeck.data.model.Athlete
 import com.code7.fandeck.data.model.ContentIndex
+import com.code7.fandeck.data.model.SportConfig
 import com.code7.fandeck.ui.table.TableCard
 import com.code7.fandeck.ui.table.TableSamples
 import com.code7.fandeck.ui.table.tableCardTextScale
@@ -61,7 +63,12 @@ class LargeTextScreenshotTest {
 
     private val json = Json { ignoreUnknownKeys = true }
     private val sports = json.decodeFromString<ContentIndex>(fixture("index.json")).sports
+    private val multiSportIndex =
+        json.decodeFromString<ContentIndex>(fixture("multi_sport/index_example.json")).sports
     private val messi = athlete("Q615")
+    private val kohli: Athlete = json.decodeFromString(fixture("multi_sport/cricket.json"))
+    private val alcaraz: Athlete = json.decodeFromString(fixture("multi_sport/tennis.json"))
+    private val cardAthletes: List<Athlete> = json.decodeFromString(fixture("multi_sport/card_athletes.json"))
 
     @Test
     fun messiFrontFont2Light() {
@@ -105,6 +112,59 @@ class LargeTextScreenshotTest {
     }
 
     @Test
+    fun kohliFrontFont2Light() {
+        golden("kohli_front_font2_light", darkTheme = false) { Card(kohli, multiSportIndex) }
+        assertInCard(
+            composeTestRule.onNodeWithText("Virat Kohli"),
+            composeTestRule.onNodeWithContentDescription(KOHLI_RUNS),
+        )
+        listOf(
+            composeTestRule.onNodeWithText("Hundreds: 88"),
+            composeTestRule.onNodeWithText("Matches: 573"),
+            composeTestRule.onNodeWithText("ODI average: 58.74"),
+            composeTestRule.onNodeWithText("Now · Royal Challengers Bengaluru"),
+            composeTestRule.onNodeWithText("Internationals · 14 Dec 2026"),
+            composeTestRule.onNodeWithText("Top-order batter · India"),
+        ).forEach { it.performScrollTo().assertIsDisplayed() }
+    }
+
+    @Test
+    fun alcarazFrontFont2Light() {
+        golden("alcaraz_front_font2_light", darkTheme = false) { Card(alcaraz, multiSportIndex) }
+        assertInCard(composeTestRule.onNodeWithText("Carlos Alcaraz"))
+        composeTestRule
+            .onNodeWithContentDescription(ALCARAZ_SLAMS)
+            .performScrollTo()
+            .assertIsDisplayed()
+        listOf(
+            composeTestRule.onNodeWithText("Singles titles: 30"),
+            composeTestRule.onNodeWithText("Won–lost: 329–70"),
+            composeTestRule.onNodeWithText("Best rank: No. 1"),
+            composeTestRule.onNodeWithText("Singles · 14 Dec 2026"),
+            composeTestRule.onNodeWithText("Spain"),
+        ).forEach { it.performScrollTo().assertIsDisplayed() }
+    }
+
+    @Test
+    fun missingSportNumbersAreLeftOutAtFont2() {
+        val judge = cardAthletes.first { it.id == "Q16234676" }
+        val partial =
+            judge.copy(
+                careerStats =
+                    judge.careerStats.map { block ->
+                        block.copy(stats = block.stats - setOf("batting_average", "rbi"))
+                    },
+            )
+        composeTestRule.setContent {
+            FanDeckTheme(darkTheme = false) { Card(partial, multiSportIndex) }
+        }
+        composeTestRule.onNodeWithContentDescription("Home runs: 386").assertIsDisplayed()
+        composeTestRule.onNodeWithContentDescription("Batting average", substring = true).assertDoesNotExist()
+        composeTestRule.onNodeWithText("RBI", substring = true).assertDoesNotExist()
+        composeTestRule.onNodeWithText("MVP awards: 3").performScrollTo().assertIsDisplayed()
+    }
+
+    @Test
     fun tableCardsFont2Light() = tableCards("table_cards_font2_light", darkTheme = false)
 
     @Test
@@ -119,16 +179,13 @@ class LargeTextScreenshotTest {
 
     /** The photo, the name and the goals lie inside the card before any scroll; the rest is a scroll away. */
     private fun assertTheEssentialsAreInView(photo: Boolean = true) {
-        val card = composeTestRule.onNodeWithTag(CARD).getUnclippedBoundsInRoot()
-        listOfNotNull(
-            composeTestRule.onNodeWithContentDescription("Photo of Lionel Messi").takeIf { photo },
-            composeTestRule.onNodeWithText("Lionel Messi"),
-            composeTestRule.onNodeWithContentDescription(MESSI_GOALS),
-        ).forEach { node ->
-            node.assertIsDisplayed()
-            val bounds = node.getUnclippedBoundsInRoot()
-            assertTrue("$bounds outside $card", bounds.top >= card.top && bounds.bottom <= card.bottom)
-        }
+        assertInCard(
+            *listOfNotNull(
+                composeTestRule.onNodeWithContentDescription("Photo of Lionel Messi").takeIf { photo },
+                composeTestRule.onNodeWithText("Lionel Messi"),
+                composeTestRule.onNodeWithContentDescription(MESSI_GOALS),
+            ).toTypedArray(),
+        )
         listOf(
             composeTestRule.onNodeWithContentDescription(MESSI_APPEARANCES),
             composeTestRule.onNodeWithText("League and country only · cup games not counted"),
@@ -136,15 +193,26 @@ class LargeTextScreenshotTest {
         ).forEach { it.performScrollTo().assertIsDisplayed() }
     }
 
+    private fun assertInCard(vararg nodes: SemanticsNodeInteraction) {
+        val card = composeTestRule.onNodeWithTag(CARD).getUnclippedBoundsInRoot()
+        nodes.forEach { node ->
+            node.assertIsDisplayed()
+            val bounds = node.getUnclippedBoundsInRoot()
+            assertTrue("$bounds outside $card", bounds.top >= card.top && bounds.bottom <= card.bottom)
+        }
+    }
+
     @Composable
-    private fun Card(athlete: Athlete) =
-        BigCard(
-            athlete,
-            sports.first { it.id == athlete.sport },
-            year = null,
-            modifier = Modifier.testTag(CARD),
-            reduceMotion = true,
-        )
+    private fun Card(
+        athlete: Athlete,
+        configs: List<SportConfig> = sports,
+    ) = BigCard(
+        athlete,
+        configs.first { it.id == athlete.sport },
+        year = null,
+        modifier = Modifier.testTag(CARD),
+        reduceMotion = true,
+    )
 
     private fun tableCards(
         name: String,
@@ -195,5 +263,7 @@ class LargeTextScreenshotTest {
         const val CARD = "card"
         const val MESSI_GOALS = "Goals in league and international matches 690: League 564, Country 126"
         const val MESSI_APPEARANCES = "Appearances in league and international matches 858: League 650, Country 208"
+        const val KOHLI_RUNS = "28,867 Runs: Test 9,230, ODI 15,449, T20I 4,188"
+        const val ALCARAZ_SLAMS = "7 Grand Slam titles: Australian 1, French 2, Wimbledon 2, US 2"
     }
 }
