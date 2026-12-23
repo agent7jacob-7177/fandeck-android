@@ -79,7 +79,12 @@ def number(value: str | None) -> str | None:
 
 
 def record(value: str | None) -> str | None:
-    """'33–19' as '33-19'."""
+    """'33–19', '{{tennis record|won=33|lost=19}}' or '{{tennis win loss percentage|W=33|L=19}}' as '33-19'."""
+    template = re.match(r"\s*\{\{\s*tennis (?:record|win loss percentage)\s*\|(.*?)\}\}", value or "", re.I | re.S)
+    if template:
+        given = {k.lower(): v.replace(",", "") for k, v in re.findall(r"\b(won|lost|W|L)\s*=\s*(\d[\d,]*)", template[1])}
+        won, lost = given.get("won", given.get("w")), given.get("lost", given.get("l"))
+        return f"{won}-{lost}" if won and lost else None
     m = re.match(r"(\d[\d,]*)\s*[–—−-]\s*(\d[\d,]*)", plain(value))
     return f"{m[1]}-{m[2]}".replace(",", "") if m else None
 
@@ -196,13 +201,16 @@ FOOTBALL = {"passing yards": "passing_yards", "passing touchdowns": "passing_tou
             "rushing attempts": "carries", "carries": "carries", "receiving yards": "receiving_yards",
             "receiving touchdowns": "receiving_touchdowns", "receptions": "receptions",
             "total tackles": "tackles", "tackles": "tackles", "sacks": "sacks", "interceptions": "interceptions",
+            "interception": "interceptions",
             "forced fumbles": "forced_fumbles", "games played": "games"}
 
 
 def american_football(p: dict[str, str], problems: list[str]) -> list[dict | None]:
     stats: dict[str, str | None] = {}
     for i in range(1, 16):
-        label = plain(p.get(f"stat_label{i}") or p.get(f"statlabel{i}")).lower().replace("-", "–")
+        label = p.get(f"stat_label{i}") or p.get(f"statlabel{i}") or ""
+        label = re.sub(r"\{\{\s*abbr\s*\|([^|{}]*)\|[^{}]*\}\}", r"\1", label, flags=re.I)  # {{abbr|TD|Touchdowns}} is TD
+        label = plain(label).lower().replace("-", "–")
         value = p.get(f"stat_value{i}") or p.get(f"statvalue{i}")
         if not label or not value:
             continue

@@ -225,6 +225,12 @@ def chosen_photo(qid: str) -> str | None:
     return json.loads(path.read_text(encoding="utf-8")).get(qid, {}).get("file") if path.exists() else None
 
 
+def no_photo(qid: str) -> bool:
+    """True when chosen.json says {"file": null}: every permitted photo is unusable, the card shows initials."""
+    path = BASE / "content" / "photos" / "chosen.json"
+    return path.exists() and json.loads(path.read_text(encoding="utf-8")).get(qid, {}).get("file", "") is None
+
+
 def chosen_focus(qid: str) -> dict | None:
     """The hand-set focus {x, y} (0-1) of a chosen photo, or None."""
     path = BASE / "content" / "photos" / "chosen.json"
@@ -575,11 +581,14 @@ def write_athlete(athlete: dict, flags: list[str], sport: str, qid: str, athlete
 # ---------------------------------------------------------------------------
 
 
-def fetch_athlete(qid: str, sports: list[dict], out_dir: str | None = None, sport: str | None = None) -> dict:
+def fetch_athlete(qid: str, sports: list[dict], out_dir: str | None = None, sport: str | None = None,
+                  listed: dict | None = None) -> dict:
     """Fetch a single athlete, map, review, write, and cache article.
 
     The draft goes to content/athletes/<out_dir>/, or content/athletes/<sport>/ when out_dir is None.
     *sport* overrides the P641-derived sport for the athlete's ``sport`` field and config lookup.
+    *listed* is the athlete's row of the approved list. For the five sports its name wins over Wikidata's
+    label (which can be out of date or vandalised), and so does its country when the row gives one.
     """
     entity = fetch_entity(qid)
     refs = _referenced_ids(entity)
@@ -589,7 +598,8 @@ def fetch_athlete(qid: str, sports: list[dict], out_dir: str | None = None, spor
     intro = intro_from_summary(summary) if summary else None
     photo = None
     chosen = chosen_photo(qid) if sport in FIVE_SPORTS else None
-    for fname in ([chosen] if chosen else []) + [_value(st["mainsnak"]) for st in statements(entity, "P18")]:
+    refused = sport in FIVE_SPORTS and no_photo(qid)
+    for fname in [] if refused else ([chosen] if chosen else []) + [_value(st["mainsnak"]) for st in statements(entity, "P18")]:
         if fname:
             info = fetch_imageinfo(fname)
             pages = info.get("query", {}).get("pages", {})
@@ -608,6 +618,14 @@ def fetch_athlete(qid: str, sports: list[dict], out_dir: str | None = None, spor
         # Teams, honours, country and position from the Wikipedia infobox (task 2053); soccer is not touched.
         import sport_career
         extra = sport_career.enrich_from_wikipedia(athlete, sport, title)
+    if sport in FIVE_SPORTS and listed:
+        if listed.get("name") and listed["name"] != athlete["name"]:
+            extra.append(f"name: '{athlete['name']}' on Wikidata, '{listed['name']}' in the approved list")
+            athlete["name"] = listed["name"]
+        if listed.get("country"):
+            athlete["countries"] = [listed["country"]]
+        if listed.get("position"):  # decides which numbers the card leads with
+            athlete["positions"] = [listed["position"]]
     flags = _review_flags(athlete, _sport_for(entity, sports, force=sport)[1])
     if sport in FIVE_SPORTS:  # these sports have no team stats, and tennis has no teams
         flags = [f for f in flags if f != "no_club_stats" and not (f == "no_teams" and sport == "tennis")] + extra
@@ -645,7 +663,8 @@ def pipeline(sport_csv: str = "soccer.csv", out_dir: str | None = None, skip_exi
             raise ValueError(f"Unknown sport id '{sport}': known ids are "
                              f"{', '.join(s['id'] for s in sports)}")
     with open(LISTS_DIR / sport_csv, newline="", encoding="utf-8") as f:
-        qids = list(dict.fromkeys(row["qid"] for row in csv.DictReader(f)))
+        rows = {row["qid"]: row for row in csv.DictReader(f)}
+    qids = list(rows)
 
     if skip_existing and out_dir:
         done = {p.stem for p in (ATHLETES_DIR / out_dir).glob("*.json")}
@@ -661,7 +680,8 @@ def pipeline(sport_csv: str = "soccer.csv", out_dir: str | None = None, skip_exi
     flagged = 0
     errors: dict[str, str] = {}
     with ThreadPoolExecutor(max_workers=MAX_IN_FLIGHT) as pool:
-        futures = {pool.submit(fetch_athlete, qid, sports, out_dir, sport): qid for qid in qids if qid in entities}
+        approved = {qid: {"listed": rows[qid]} if sport in FIVE_SPORTS else {} for qid in qids}
+        futures = {pool.submit(fetch_athlete, qid, sports, out_dir, sport, **approved[qid]): qid for qid in qids if qid in entities}
         for future in as_completed(futures):
             qid = futures[future]
             try:
