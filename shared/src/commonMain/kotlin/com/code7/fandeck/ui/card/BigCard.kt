@@ -209,7 +209,14 @@ fun BigCard(
                 if (readable) {
                     ReadableYear(athlete.name, shownYear, face, sport, athlete.birthDate != null)
                 } else {
-                    YearFaceCard(athlete.name, shownYear, face, sport, athlete.birthDate != null)
+                    YearFaceCard(
+                        athlete.name,
+                        shownYear,
+                        face,
+                        sport,
+                        athlete.birthDate != null,
+                        sportStyle(athlete.sport),
+                    )
                 }
             }
         }
@@ -339,14 +346,14 @@ internal fun PhotoPanel(
             if (loaded) Credit(photo, Modifier.align(Alignment.BottomStart))
         }
         sportStyle(athlete.sport)?.let { style ->
-            SportTag(style, Modifier.align(Alignment.TopStart))
+            SportTag(style, Modifier.align(Alignment.TopStart).padding(Front.TagOffset))
         }
     }
 }
 
 /** Sport pill at top left of the photo (`.tag` in `docs/design/multi-sport/main.html`). */
 @Composable
-private fun SportTag(
+internal fun SportTag(
     style: SportStyle,
     modifier: Modifier = Modifier,
 ) {
@@ -354,7 +361,6 @@ private fun SportTag(
     Row(
         modifier =
             modifier
-                .padding(Front.TagOffset)
                 .background(style.accent, Front.TagShape)
                 .border(Front.TagBorder, Front.TagBorderColor, Front.TagShape)
                 .padding(

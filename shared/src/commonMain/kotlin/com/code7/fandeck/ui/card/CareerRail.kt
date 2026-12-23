@@ -269,13 +269,29 @@ private fun RailItem(
                 Dot(row.type)
             }
         }
-        Column(modifier = Modifier.weight(1f)) {
-            val label = railLabelText(row)
-            if (label.isNotEmpty()) Label(row, label, selected, isAward)
-            row.events.forEach { event -> EventText(event, selected, alone = label.isEmpty()) }
-            if (!isAward && row.awardCount > 0) {
-                StarCount(row.awardCount, if (selected) colors.onTertiary else colors.tertiary)
-            }
+        RowText(row, selected, isAward, Modifier.weight(1f))
+    }
+}
+
+/** The row's label, events and awards (named, or counted). */
+@Composable
+private fun RowText(
+    row: RailRow,
+    selected: Boolean,
+    isAward: Boolean,
+    modifier: Modifier,
+) {
+    val colors = MaterialTheme.colorScheme
+    Column(modifier = modifier) {
+        val listed = row.awards.isNotEmpty()
+        // Named honours are the row's text; an award row then has no label of its own.
+        val label = if (listed && isAward) "" else railLabelText(row)
+        if (label.isNotEmpty()) Label(row, label, selected, isAward)
+        row.events.forEach { event -> EventText(event, selected, alone = label.isEmpty() && !listed) }
+        if (listed) {
+            row.awards.forEach { HonourText(it, selected, star = !isAward) }
+        } else if (!isAward && row.awardCount > 0) {
+            StarCount(row.awardCount, if (selected) colors.onTertiary else colors.tertiary)
         }
     }
 }
@@ -354,6 +370,29 @@ private fun EventText(
                 lineHeight = 1.2.em,
             ),
     )
+}
+
+/** One honour of the year (tennis: a title) on a line of its own. */
+@Composable
+private fun HonourText(
+    name: String,
+    selected: Boolean,
+    star: Boolean,
+) {
+    val colors = MaterialTheme.colorScheme
+    Row(
+        modifier = Modifier.padding(top = 1.dp),
+        horizontalArrangement = Arrangement.spacedBy(3.dp),
+        verticalAlignment = Alignment.Top,
+    ) {
+        // An award row already has its star in the glyph column.
+        if (star) Star(if (selected) colors.onTertiary else colors.tertiary, Modifier.padding(top = 1.dp).size(8.dp))
+        Text(
+            text = name,
+            color = if (selected) colors.onTertiary else colors.onSurface,
+            style = sansStyle(TextSize).copy(lineHeight = 1.2.em),
+        )
+    }
 }
 
 /**
