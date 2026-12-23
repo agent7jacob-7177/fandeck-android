@@ -28,6 +28,8 @@ import kotlinx.coroutines.SupervisorJob
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
+import kotlinx.coroutines.flow.first
+import kotlinx.coroutines.launch
 import kotlinx.io.files.Path
 import kotlinx.serialization.json.Json
 import com.code7.fandeck.data.net.httpEngine as defaultHttpEngine
@@ -119,7 +121,9 @@ class AppContainer(
     val online: Flow<Boolean> by lazy { platform.online() }
 
     /** Downloads newer packs (featured and extra) and the index from GitHub Pages. */
-    val contentUpdater: ContentUpdater by lazy { ContentUpdater(wikimediaClient, contentRepository, json) }
+    val contentUpdater: ContentUpdater by lazy {
+        ContentUpdater(wikimediaClient, contentRepository, json, followedSports = { contentRepository.followed.value })
+    }
 
     val wikidataApi: WikidataApi by lazy { WikidataApi(wikimediaClient, json) }
 
@@ -149,6 +153,10 @@ class AppContainer(
 
     /** Loads the bundled content, then marks the container ready (also when nothing could be loaded). */
     suspend fun start() {
+        // Before anything writes settings: an empty store is a first start (the sports picker).
+        settingsRepository.startSports()
+        contentRepository.followed.value = settingsRepository.followedSports.first()
+        scope.launch { settingsRepository.followedSports.collect { contentRepository.followed.value = it } }
         platform.startBackgroundWork(this, scope)
         contentRepository.load()
         _ready.value = true
