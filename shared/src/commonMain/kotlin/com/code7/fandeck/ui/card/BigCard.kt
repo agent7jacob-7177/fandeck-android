@@ -71,8 +71,8 @@ import com.code7.fandeck.domain.SportCardStats
 import com.code7.fandeck.domain.SportHero
 import com.code7.fandeck.domain.SportStatPart
 import com.code7.fandeck.domain.careerTotals
-import com.code7.fandeck.domain.table.key
 import com.code7.fandeck.domain.sportCardStats
+import com.code7.fandeck.domain.table.key
 import com.code7.fandeck.domain.yearFace
 import com.code7.fandeck.resources.Res
 import com.code7.fandeck.resources.card_born_date

@@ -191,7 +191,7 @@ class TableSportFilterTest {
         val saved = mutableListOf<String?>()
         test(saved = saved) { vm, _ ->
             val all = dealt(vm)
-            assertEquals(SportChips(listOf("cricket", "soccer", "tennis"), selected = null), all.sportChips)
+            assertEquals(SportChips(listOf("soccer", "cricket", "tennis"), selected = null), all.sportChips)
             assertEquals(6, all.cards.size)
 
             vm.chooseSport("tennis")
@@ -249,7 +249,7 @@ class TableSportFilterTest {
 
             val deal = vm.state.value as TableUiState.Dealt
             assertEquals(2, deal.number)
-            assertEquals(SportChips(listOf("cricket", "soccer"), selected = null), deal.sportChips)
+            assertEquals(SportChips(listOf("soccer", "cricket"), selected = null), deal.sportChips)
             assertEquals(setOf("soccer", "cricket"), deal.cards.map { it.athlete.sport }.toSet())
         }
     }

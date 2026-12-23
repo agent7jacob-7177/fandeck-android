@@ -14,6 +14,7 @@ import coil3.annotation.ExperimentalCoilApi
 import coil3.asImage
 import coil3.compose.AsyncImagePreviewHandler
 import coil3.compose.LocalAsyncImagePreviewHandler
+import com.code7.fandeck.data.settings.Sports
 import com.code7.fandeck.ui.theme.FanDeckTheme
 import com.github.takahirom.roborazzi.captureRoboImage
 import org.junit.Assert.assertTrue
@@ -38,7 +39,7 @@ class TableSportChipsScreenshotTest {
     private fun cards() =
         TableSamples.cards().mapIndexed { i, card -> card.copy(athlete = card.athlete.copy(sport = sports[i % 6])) }
 
-    private val chips = SportChips(sports.sorted(), selected = null)
+    private val chips = SportChips(Sports.ALL, selected = null)
 
     private val plain = TableUiState.Dealt(number = 1, seed = 7L, cards = cards(), notice = null, sportChips = chips)
 

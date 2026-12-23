@@ -99,7 +99,7 @@ sealed interface TableUiState {
 }
 
 /**
- * The table's sport chips (MULTI_SPORT.md section 3.3): the [sports] to choose from, in the index's
+ * The table's sport chips (MULTI_SPORT.md section 3.3): the [sports] to choose from, in the picker's
  * order, and the [selected] one; null is "All". Only there are two or more sports to choose from.
  */
 data class SportChips(
@@ -467,7 +467,7 @@ class TableViewModel(
     }
 
     /**
-     * The chips for [pool]'s sports, in the index's order; null while it holds fewer than two sports the app
+     * The chips for [pool]'s sports, in the picker's order; null while it holds fewer than two sports the app
      * knows. A [picked] sport that is not in the pool counts as "All".
      */
     private fun sportChips(
@@ -475,19 +475,7 @@ class TableViewModel(
         picked: String?,
     ): SportChips? {
         val present = pool.mapTo(mutableSetOf()) { it.sport }.filter { sportStyle(it) != null }
-        val order =
-            content.index.value
-                ?.sports
-                .orEmpty()
-                .map { it.id }
-        val sports =
-            present.sortedWith(
-                compareBy({
-                    order.indexOf(it).takeIf { i ->
-                        i >= 0
-                    } ?: Int.MAX_VALUE
-                }, { it }),
-            )
+        val sports = Sports.ALL.filter { it in present }
         return if (sports.size < 2) null else SportChips(sports, picked?.takeIf { it in sports })
     }
 
