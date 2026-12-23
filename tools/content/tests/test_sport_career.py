@@ -340,3 +340,14 @@ def test_wikidata_only_teams_that_mislead_are_left_out():
     ("Holguin", "[[Holguín]], Cuba", "Holguin"), (None, "[[Rikuzentakata]], Iwate, Japan", "Rikuzentakata"), ("Oslo", "", "Oslo")])
 def test_birth_place(known, infobox, expected):
     assert sc.birth_place(known, infobox) == expected
+
+
+@pytest.mark.parametrize("sport, box, known, expected", [
+    ("baseball", {"position": "[[Third baseman]]"}, ["shortstop"], ["third baseman"]),
+    ("baseball", {"position": "[[Left fielder]] / [[Designated hitter]]"}, ["catcher"], ["left fielder", "designated hitter"]),
+    ("baseball", {"position": "[[Pitcher]]"}, ["two-way player"], ["two-way player"]),
+    ("basketball", {"position": "Consultant", "career_position": "[[Small forward]] / [[Power forward (basketball)|Power forward]]"},
+     ["power forward"], ["small forward", "power forward"]),
+    ("basketball", {}, ["center"], ["center"]), ("tennis", {"position": "center"}, [], [])])
+def test_positions_of_the_infobox(sport, box, known, expected):
+    assert sc.positions(sport, box, known) == expected
