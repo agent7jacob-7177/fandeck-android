@@ -79,7 +79,12 @@ def number(value: str | None) -> str | None:
 
 
 def record(value: str | None) -> str | None:
-    """'33–19' as '33-19'."""
+    """'33–19', '{{tennis record|won=33|lost=19}}' or '{{tennis win loss percentage|W=33|L=19}}' as '33-19'."""
+    template = re.match(r"\s*\{\{\s*tennis (?:record|win loss percentage)\s*\|(.*?)\}\}", value or "", re.I | re.S)
+    if template:
+        given = {k.lower(): v.replace(",", "") for k, v in re.findall(r"\b(won|lost|W|L)\s*=\s*(\d[\d,]*)", template[1])}
+        won, lost = given.get("won", given.get("w")), given.get("lost", given.get("l"))
+        return f"{won}-{lost}" if won and lost else None
     m = re.match(r"(\d[\d,]*)\s*[–—−-]\s*(\d[\d,]*)", plain(value))
     return f"{m[1]}-{m[2]}".replace(",", "") if m else None
 

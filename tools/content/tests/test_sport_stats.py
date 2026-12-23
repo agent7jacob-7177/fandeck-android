@@ -166,3 +166,11 @@ def test_refresh_command_writes_and_holds(tmp_path, capsys):
     saved = {b["scope"]: b for b in json.loads(path.read_text(encoding="utf-8"))["career_stats"]}
     assert saved["Test"]["revid"] == page["revid"] and saved["ODI"]["revid"] == 1
     assert ss.main(["refresh", "--root", str(root), "--pages", str(pages)]) == 0
+
+
+@pytest.mark.parametrize("text, expected", [
+    ("{{tennis record|won=444|lost=176}}", "444-176"), ("{{tennis record |won=870 |lost=274}} (76.0%)", "870-274"),
+    ("{{tennis win loss percentage|dec=1|W=158|L=98}}", "158-98"), ("{{tennis win loss percentage|W=1442|L=219|dec=2}}", "1442-219"),
+    ("{{tennis record|won=404|lost=206}}{{efn|in [[ATP Tour]]}}", "404-206"), ("33–19", "33-19"), ("{{tennis record|won=4}}", None)])
+def test_record(text, expected):
+    assert ss.record(text) == expected

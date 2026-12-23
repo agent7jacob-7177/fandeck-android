@@ -19,3 +19,15 @@ def test_every_choice_names_a_player_and_a_picture():
     for qid, choice in choices.items():
         assert qid[1:].isdigit() and choice["name"]
         assert choice["file"].lower().endswith((".jpg", ".jpeg", ".png"))
+
+
+def test_name_and_country_of_the_approved_list_win(monkeypatch, tmp_path):
+    entity = {"id": "Q1", "labels": {"en": {"value": "Andy Example Bartoli"}}, "claims": {}, "sitelinks": {}}
+    written = {}
+    monkeypatch.setattr(fh, "fetch_entity", lambda qid: entity)
+    monkeypatch.setattr(fh, "fetch_labels", lambda refs: {})
+    monkeypatch.setattr(fh, "write_athlete", lambda a, flags, out, qid: written.update(a, flags=flags))
+    sports = [{"id": "tennis", "wikidata_sport_qids": [], "team_stat_keys": []}]
+    fh.fetch_athlete("Q1", sports, "tennis", "tennis", {"name": "Andy Example", "country": "United States"})
+    assert written["name"] == "Andy Example" and written["countries"] == ["United States"]
+    assert any("Bartoli" in f for f in written["flags"])
