@@ -190,15 +190,16 @@ class NavHostTest {
         assertEquals("Pin with alerts", holdLabel(card("Lionel Messi")))
 
         rule.onNode(card("Lionel Messi")).performSemanticsAction(SemanticsActions.OnLongClick)
+        // The label steps while the pin is being saved; the line comes once it is, and leaves after 2 s.
+        waitFor { count(hasText("Pinned · alerts on")) == 1 }
         waitFor { runBlocking { user.pins.first() }.any { it.athleteId == "Q615" && it.notify } }
         waitFor { holdLabel(card("Lionel Messi")) == "Turn alerts off" }
-        // No sheet: the search stays as it was, and the line names the new state.
+        // No sheet: the search stays as it was.
         rule.onNode(hasSetTextAction()).assertExists()
-        rule.onNode(hasText("Pinned · alerts on")).assertExists()
 
         rule.onNode(card("Lionel Messi")).performSemanticsAction(SemanticsActions.OnLongClick)
         waitFor { holdLabel(card("Lionel Messi")) == "Unpin" }
-        assertEquals(false, runBlocking { user.pins.first() }.single().notify)
+        waitFor { runBlocking { user.pins.first() }.singleOrNull()?.notify == false }
     }
 
     private fun holdLabel(matcher: androidx.compose.ui.test.SemanticsMatcher) =
