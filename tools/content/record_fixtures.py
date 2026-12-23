@@ -48,7 +48,7 @@ def write(path: str, data) -> None:
 
 def entity(qid: str) -> dict:
     data = get(WD, {"action": "wbgetentities", "ids": qid, "props": "labels|descriptions|claims|sitelinks",
-                    "languages": "en", "sitefilter": "enwiki", "format": "json"})
+                    "languages": "en|mul", "sitefilter": "enwiki", "format": "json"})
     item = data["entities"][qid]
     item["claims"] = {p: v for p, v in item["claims"].items() if p in KEEP}
     for group in item["claims"].values():
@@ -63,7 +63,7 @@ def labels(ids: list[str]) -> dict:
     merged: dict = {"entities": {}}
     for start in range(0, len(ids), 50):
         data = get(WD, {"action": "wbgetentities", "ids": "|".join(ids[start:start + 50]), "props": "labels",
-                        "languages": "en", "format": "json"})
+                        "languages": "en|mul", "format": "json"})
         for qid, item in data["entities"].items():
             merged["entities"][qid] = {"id": qid, "labels": item.get("labels", {})}
     return merged
@@ -95,7 +95,12 @@ def record_athlete(qid: str, sports: list[dict]) -> dict:
     write(f"wikidata/entity_{qid}.json", raw)
     label_response = labels(wm.referenced_ids(item))
     write(f"wikidata/labels_{qid}.json", label_response)
-    label_map = {k: v["labels"]["en"]["value"] for k, v in label_response["entities"].items() if "en" in v["labels"]}
+    label_map = {}
+    for k, v in label_response["entities"].items():
+        found = v.get("labels", {})
+        val = (found.get("en") or found.get("mul") or {}).get("value")
+        if val:
+            label_map[k] = val
     intro = photo = None
     title = item.get("sitelinks", {}).get("enwiki", {}).get("title")
     if title:
