@@ -1,10 +1,13 @@
 """photo_focus.py with a stub detector: no OpenCV, no network."""
 import json
 import sys
+from pathlib import Path
 
 import pytest
 
-import photo_focus as pf
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+
+import photo_focus as pf  # noqa: E402
 
 PHOTO = {"url": "https://upload.wikimedia.org/a.jpg", "page_url": "p", "credit": "c", "licence": "CC BY 4.0"}
 
@@ -73,3 +76,9 @@ def test_missing_detector_says_so(monkeypatch, capsys):
     monkeypatch.setitem(sys.modules, "cv2", None)  # makes `import cv2` fail
     assert pf.main(["cricket"]) == 1
     assert "OpenCV" in capsys.readouterr().err
+
+
+def test_the_face_clearly_in_front_counts():
+    crowd = [(10, 10, 10, 10), (40, 20, 40, 40), (90, 10, 12, 12)]
+    assert pf.focus_of(100, 100, crowd) == {"x": 0.6, "y": 0.4}
+    assert pf.focus_of(100, 100, [(0, 0, 30, 30), (50, 0, 28, 28)]) is None
