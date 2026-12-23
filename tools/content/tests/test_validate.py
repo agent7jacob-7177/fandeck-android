@@ -234,6 +234,35 @@ def test_photo_good():
     assert problems == []
 
 
+def _athlete_with_photo(**extra):
+    photo = {
+        "url": "https://upload.wikimedia.org/thumb.jpg",
+        "page_url": "https://commons.wikimedia.org/wiki/File:Test.jpg",
+        "credit": "Jane Doe",
+        "licence": "CC BY-SA 4.0",
+        **extra,
+    }
+    return {
+        "id": "Q1", "name": "Test", "sport": "cricket", "reviewed": False, "countries": [], "positions": [],
+        "teams": [], "awards": [], "sources": [], "links": {}, "photo": photo,
+    }
+
+
+def test_photo_focus_valid():
+    assert v._validate_athlete(_athlete_with_photo(focus={"x": 0, "y": 1}), "t.json") == []
+    assert v._validate_athlete(_athlete_with_photo(focus={"x": 0.4, "y": 0.25}), "t.json") == []
+
+
+@pytest.mark.parametrize(
+    "focus",
+    [{"x": 1.2, "y": 0.5}, {"x": 0.5, "y": -0.1}, {"x": 0.5}, {"x": "a", "y": 0.5}, {"x": True, "y": 0.5}, [0.5, 0.5], None,
+     {"x": 0.5, "y": 0.5, "z": 1}],
+)
+def test_photo_focus_invalid(focus):
+    problems = v._validate_athlete(_athlete_with_photo(focus=focus), "t.json")
+    assert any("photo.focus" in p for p in problems)
+
+
 def test_photo_missing_credit():
     photo = {
         "url": "https://upload.wikimedia.org/thumb.jpg",

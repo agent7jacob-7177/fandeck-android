@@ -45,7 +45,6 @@ import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.graphics.luminance
-import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.LocalUriHandler
 import androidx.compose.ui.platform.UriHandler
@@ -62,8 +61,6 @@ import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.TextUnit
 import androidx.compose.ui.unit.dp
-import coil3.compose.AsyncImage
-import coil3.compose.AsyncImagePainter
 import com.code7.fandeck.data.model.Athlete
 import com.code7.fandeck.data.model.PartialDate
 import com.code7.fandeck.data.model.Photo
@@ -336,13 +333,11 @@ internal fun PhotoPanel(
         athlete.photo?.let { photo ->
             // The credit belongs to the photo: over the initials (loading, failed) it would credit nothing.
             var loaded by remember(photo.url) { mutableStateOf(false) }
-            AsyncImage(
-                model = photo.url,
+            FocusedPhoto(
+                photo = photo,
                 contentDescription = stringResource(Res.string.card_photo_description, athlete.name),
-                modifier = Modifier.fillMaxSize(),
-                alignment = Front.PhotoAlignment,
-                contentScale = ContentScale.Crop,
-                onState = { loaded = it is AsyncImagePainter.State.Success },
+                defaultAlignment = Front.PhotoAlignment,
+                onLoaded = { loaded = it },
             )
             if (loaded) Credit(photo, Modifier.align(Alignment.BottomStart))
         }

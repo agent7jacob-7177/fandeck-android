@@ -42,6 +42,7 @@ import com.code7.fandeck.data.model.Award
 import com.code7.fandeck.data.model.CareerStats
 import com.code7.fandeck.data.model.ContentIndex
 import com.code7.fandeck.data.model.PartialDate
+import com.code7.fandeck.data.model.PhotoFocus
 import com.code7.fandeck.data.model.SportConfig
 import com.code7.fandeck.data.model.TeamKind
 import com.code7.fandeck.data.model.TeamSpell
@@ -82,6 +83,13 @@ class BigCardScreenshotTest {
 
     @Test
     fun messiFrontLight() = golden("messi_front_light", darkTheme = false) { Card(messi, null) }
+
+    /** A photo with a focus low in the picture: the crop follows it (task 2116). */
+    @Test
+    fun focusFrontLight() =
+        golden("focus_front_light", darkTheme = false) {
+            Card(messi.copy(photo = checkNotNull(messi.photo).copy(focus = PhotoFocus(0.5f, 0.85f))), null)
+        }
 
     @Test
     fun messiFrontDark() = golden("messi_front_dark", darkTheme = true) { Card(messi, null) }
