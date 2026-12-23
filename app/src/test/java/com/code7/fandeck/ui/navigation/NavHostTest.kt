@@ -336,7 +336,7 @@ class NavHostTest {
 
         await { openId() == "Q36159" }
         await { markLine().fetchSemanticsNodes().isNotEmpty() }
-        assertEquals("New: 1,622 games, up 1", lineText())
+        assertEquals("New: 1,622 games, up 1 (NBA)", lineText())
         await { feedback.events.contains(FeedbackEvent.ALERT_LANDED) }
         assertEquals(1, feedback.events.count { it == FeedbackEvent.ALERT_LANDED })
     }
@@ -352,7 +352,7 @@ class NavHostTest {
 
         await { openId() == "Q36159" }
         await { markLine().fetchSemanticsNodes().isNotEmpty() }
-        assertEquals("New: 1,622 games, up 1", lineText())
+        assertEquals("New: 1,622 games, up 1 (NBA)", lineText())
         assertEquals(null, linked)
     }
 

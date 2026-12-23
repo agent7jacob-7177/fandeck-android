@@ -612,13 +612,7 @@ private fun Lifted(
                 modifier = Modifier.semantics { traversalIndex = 0f },
             )
         }
-        UnderCard(
-            state.year,
-            visible = resting,
-            layout = layout,
-            offCard = notesLine(state.marks.offCard),
-            onBackToToday = actions.backToToday,
-        )
+        UnderCard(state, visible = resting, layout = layout, onBackToToday = actions.backToToday)
     }
 }
 
@@ -819,16 +813,17 @@ private fun RoundButton(
 
 /**
  * Under the resting card: the hint (`.tapnote`) on the front, "Back to today" (`.backto`) on a year face.
- * [offCard] takes the hint's place: what is new and not on the card itself (CARD_FEEL section 3).
+ * What is new and not on the card itself takes the hint's place (CARD_FEEL section 3).
  */
 @Composable
 private fun UnderCard(
-    year: Int?,
+    state: CardOverlayUiState.Open,
     visible: Boolean,
     layout: RestLayout,
-    offCard: String?,
     onBackToToday: () -> Unit,
 ) {
+    val year = state.year
+    val offCard = notesLine(state.marks.offCard)
     val fade = tween<Float>(OverlaySpec.NOTE_FADE_MILLIS)
     AnimatedVisibility(
         visible = visible && year == null,

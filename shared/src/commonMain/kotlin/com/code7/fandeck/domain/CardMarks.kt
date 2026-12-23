@@ -6,7 +6,7 @@ import com.code7.fandeck.data.user.RecordedChange
 
 /** What the open card names about one change: a number with its new value, a team or an award. */
 sealed interface ChangeNote {
-    /** A number that changed: "54 hundreds", how much it [rise]s and, off the card, [where]: a club or a competition. */
+    /** A number that changed: "54 hundreds", how much it [rise]s and, off the card, [where] (club or competition). */
     data class Number(
         val value: String,
         val label: String,
