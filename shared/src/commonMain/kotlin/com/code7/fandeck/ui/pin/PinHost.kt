@@ -49,6 +49,8 @@ import com.code7.fandeck.resources.pin_status_alerts
 import com.code7.fandeck.resources.pin_status_quiet
 import com.code7.fandeck.resources.pin_undo
 import com.code7.fandeck.resources.pin_unpinned
+import com.code7.fandeck.ui.feedback.FeedbackEvent
+import com.code7.fandeck.ui.feedback.LocalCardFeedback
 import com.code7.fandeck.ui.layout.tabletWidth
 import com.code7.fandeck.ui.table.AlertsBlock
 import com.code7.fandeck.ui.table.PinAlerts
@@ -80,6 +82,22 @@ fun PinHost(
         onPauseOrDispose {}
     }
     PinMessages(stepper, alerts, snackbar)
+    val feedback = LocalCardFeedback.current
+    LaunchedEffect(stepper) {
+        var lastSerial = stepper.status.value?.serial
+        stepper.status.collect { current ->
+            if (current != null && current.serial != lastSerial) {
+                lastSerial = current.serial
+                val event =
+                    when (current.state) {
+                        PinState.ALERTS -> FeedbackEvent.PIN_ALERTS
+                        PinState.QUIET -> FeedbackEvent.PIN_QUIET
+                        PinState.OFF -> FeedbackEvent.UNPIN
+                    }
+                feedback.play(event)
+            }
+        }
+    }
     val states by stepper.shown.collectAsStateWithLifecycle()
     val status by stepper.status.collectAsStateWithLifecycle()
     val control = remember(states, status, stepper) { PinControl(states, status) { a, s -> stepper.tap(a, s) } }
@@ -136,6 +154,7 @@ private fun PinMessages(
     snackbar: SnackbarHostState,
 ) {
     val scope = rememberCoroutineScope()
+    val feedback = LocalCardFeedback.current
     val unpinned = stringResource(Res.string.pin_unpinned)
     val full = stringResource(Res.string.pin_full, UserRepository.MAX_PINS)
     val refused = stringResource(Res.string.pin_refused)
@@ -174,6 +193,7 @@ private fun PinMessages(
                 val result = snackbar.showSnackbar(text, action, duration = SnackbarDuration.Long)
                 if (result != SnackbarResult.ActionPerformed) return@launch
                 if (event is PinEvent.Unpinned) {
+                    feedback.play(FeedbackEvent.UNPIN)
                     stepper.undo(
                         event.token,
                     )

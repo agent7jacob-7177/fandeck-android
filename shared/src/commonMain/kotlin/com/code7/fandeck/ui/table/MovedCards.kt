@@ -18,6 +18,8 @@ import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.input.pointer.positionChange
 import androidx.compose.ui.zIndex
 import com.code7.fandeck.data.user.TableSpot
+import com.code7.fandeck.ui.feedback.FeedbackEvent
+import com.code7.fandeck.ui.feedback.LocalCardFeedback
 import kotlin.math.PI
 import kotlin.math.abs
 import kotlin.math.cos
@@ -135,6 +137,7 @@ internal fun Modifier.dragAround(
 ): Modifier {
     val current by rememberUpdatedState(frame)
     val drop by rememberUpdatedState(onDrop)
+    val feedback by rememberUpdatedState(LocalCardFeedback.current)
     return zIndex(moved.z(id)).pointerInput(id, moved) {
         fun moveBy(amount: Offset) {
             val frame = current
@@ -156,6 +159,7 @@ internal fun Modifier.dragAround(
             val down = awaitFirstDown(requireUnconsumed = false)
             val pickedUp = awaitTouchSlopOrCancellation(down.id) { change, _ -> change.consume() }
             if (pickedUp != null) {
+                feedback.play(FeedbackEvent.PICK_UP)
                 moved.raise(id)
                 // The card follows the finger from where it went down, the touch slop included.
                 moveBy(pickedUp.position - down.position)
@@ -163,6 +167,7 @@ internal fun Modifier.dragAround(
                     moveBy(change.positionChange())
                     change.consume()
                 }
+                feedback.play(FeedbackEvent.PUT_DOWN)
                 val left = current.shown(id, moved)
                 drop(TableGeometry.toSpot(left.x, left.y, current.cardWidth, current.area))
             }

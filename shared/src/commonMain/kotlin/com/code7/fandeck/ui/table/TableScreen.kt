@@ -135,6 +135,8 @@ import com.code7.fandeck.ui.card.CardOverlayActions
 import com.code7.fandeck.ui.card.CardOverlayUiState
 import com.code7.fandeck.ui.card.CardOverlayViewModel
 import com.code7.fandeck.ui.card.CardSpot
+import com.code7.fandeck.ui.feedback.FeedbackEvent
+import com.code7.fandeck.ui.feedback.LocalCardFeedback
 import com.code7.fandeck.ui.layout.tabletWidth
 import com.code7.fandeck.ui.pin.LocalPinControl
 import com.code7.fandeck.ui.pin.PinControl
@@ -1619,14 +1621,21 @@ private fun Deck(
     onDealAgain: () -> Unit,
     modifier: Modifier = Modifier,
 ) {
+    val feedback = LocalCardFeedback.current
     val label = stringResource(Res.string.table_deal_again)
     val shape = RoundedCornerShape(TableSpec.DECK_CORNER.dp)
     val shadow = TableTokens.surface(MaterialTheme.colorScheme.background.luminance() < TableSpec.DARK_LUMINANCE)
     Box(
         modifier
             .size(cardWidth, cardWidth * TableSpec.CARD_ASPECT)
-            .clickable(role = Role.Button, onClickLabel = label, onClick = onDealAgain)
-            .testTag("table-deck")
+            .clickable(
+                role = Role.Button,
+                onClickLabel = label,
+                onClick = {
+                    feedback.play(FeedbackEvent.DEAL)
+                    onDealAgain()
+                },
+            ).testTag("table-deck")
             .semantics { contentDescription = label },
     ) {
         repeat(TableSpec.DECK_CARDS) { k ->

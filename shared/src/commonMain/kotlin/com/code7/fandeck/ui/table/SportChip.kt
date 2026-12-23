@@ -26,6 +26,8 @@ import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import com.code7.fandeck.ui.feedback.FeedbackEvent
+import com.code7.fandeck.ui.feedback.LocalCardFeedback
 import com.code7.fandeck.ui.theme.SportStyle
 import com.code7.fandeck.ui.theme.TableTokens
 
@@ -43,12 +45,16 @@ internal fun SportChip(
     tag: String,
     onClick: () -> Unit,
 ) {
+    val feedback = LocalCardFeedback.current
     val colors = MaterialTheme.colorScheme
     Box(
         Modifier
             .widthIn(min = 48.dp)
             .heightIn(min = 48.dp)
-            .selectable(selected = selected, role = Role.RadioButton, onClick = onClick)
+            .selectable(selected = selected, role = Role.RadioButton) {
+                feedback.play(FeedbackEvent.SELECT)
+                onClick()
+            }
             // Screen readers get the long sport name; the chip shows the short one.
             .then(
                 if (accessibilityLabel !=

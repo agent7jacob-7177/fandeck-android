@@ -98,6 +98,8 @@ import com.code7.fandeck.resources.deck_sheet_subtitle_multi
 import com.code7.fandeck.resources.deck_sheet_title
 import com.code7.fandeck.resources.deck_soccer_stars
 import com.code7.fandeck.resources.deck_team_label
+import com.code7.fandeck.ui.feedback.FeedbackEvent
+import com.code7.fandeck.ui.feedback.LocalCardFeedback
 import com.code7.fandeck.ui.layout.tabletWidth
 import com.code7.fandeck.ui.platform.BackHandler
 import com.code7.fandeck.ui.theme.TableTokens
@@ -126,15 +128,20 @@ fun DeckSheetHost(
             BackHandler(onBack = onDismiss)
             DeckScrim(onDismiss)
             val packMap = remember(options) { options.packs.associateBy { it.packId } }
+            val feedback = LocalCardFeedback.current
             DeckSheet(
                 options = options,
                 downloadState = downloadState,
                 onDeal = { picked ->
                     val pack = picked.packId?.let(packMap::get)
                     if (pack != null && !pack.installed) {
+                        feedback.play(FeedbackEvent.SELECT)
                         onChoose(picked)
                     } else {
-                        if (picked != options.current) onChoose(picked)
+                        if (picked != options.current) {
+                            feedback.play(FeedbackEvent.SELECT)
+                            onChoose(picked)
+                        }
                         onDismiss()
                     }
                 },
