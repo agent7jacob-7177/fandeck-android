@@ -114,6 +114,7 @@ import com.code7.fandeck.resources.interest_overflow
 import com.code7.fandeck.resources.interest_overflow_why
 import com.code7.fandeck.resources.interest_reset
 import com.code7.fandeck.resources.pin_hold_action
+import com.code7.fandeck.resources.sports_overflow
 import com.code7.fandeck.resources.table_card_back_letter
 import com.code7.fandeck.resources.table_cards
 import com.code7.fandeck.resources.table_deal_again
@@ -613,6 +614,7 @@ fun TableScreen(
     search: (@Composable (SearchLayer) -> Unit)? = null,
     onSearchDone: () -> Unit = {},
     onAbout: (() -> Unit)? = null,
+    onSettings: (() -> Unit)? = null,
 ) {
     // The deck choice (task 534) lies over everything else; it is offered once a pack is downloaded.
     var deckOpen by rememberSaveable { mutableStateOf(false) }
@@ -627,6 +629,7 @@ fun TableScreen(
             onSearchDone,
             openDeck = { deckOpen = true }.takeIf { decks != null },
             onAbout = onAbout,
+            onSettings = onSettings,
         )
     }
 }
@@ -642,6 +645,7 @@ private fun TableWithSheets(
     onSearchDone: () -> Unit,
     openDeck: (() -> Unit)?,
     onAbout: (() -> Unit)?,
+    onSettings: (() -> Unit)?,
 ) {
     val state by viewModel.state.collectAsStateWithLifecycle()
     val overlay by overlayViewModel.state.collectAsStateWithLifecycle()
@@ -685,7 +689,7 @@ private fun TableWithSheets(
                     onKeepSpot = viewModel::keepSpot,
                     onColumns = { viewModel.columns = it },
                     onCapacity = { viewModel.cardCount = it },
-                    interestActions = interestActions(viewModel, openDeck, onAbout) { why = true },
+                    interestActions = interestActions(viewModel, openDeck, onAbout, onSettings) { why = true },
                     reduceMotion = reduceMotion,
                     overlay = TableOverlayLink(inView, liftedId, drift = inView) { id, spot -> spots[id] = spot },
                 )
@@ -716,6 +720,7 @@ private fun interestActions(
     viewModel: TableViewModel,
     deck: (() -> Unit)?,
     about: (() -> Unit)?,
+    settings: (() -> Unit)?,
     why: () -> Unit,
 ) = TableInterestActions(
     why = why,
@@ -724,6 +729,7 @@ private fun interestActions(
     show = { viewModel.setBannerHidden(false) },
     deck = deck,
     about = about,
+    settings = settings,
 )
 
 /** The card that is up off the table, and so drawn there as a gap; null when none is. */
@@ -785,6 +791,7 @@ class TableInterestActions(
     val show: () -> Unit = {},
     val deck: (() -> Unit)? = null,
     val about: (() -> Unit)? = null,
+    val settings: (() -> Unit)? = null,
 )
 
 /** The pin sheet for athlete [id], as the table or the lifted card shows them; null for no sheet. */
@@ -1519,6 +1526,7 @@ private fun Overflow(
             item(Res.string.interest_overflow_why, menu.canReset, actions.why)
             if (menu.canShowBanner) item(Res.string.interest_banner_show, true, actions.show)
             item(Res.string.interest_reset, menu.canReset, actions.reset)
+            actions.settings?.let { item(Res.string.sports_overflow, true, it) }
             actions.about?.let { item(Res.string.about_overflow, true, it) }
         }
     }

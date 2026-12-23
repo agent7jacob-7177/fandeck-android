@@ -3,8 +3,10 @@ package com.code7.fandeck.ui.table
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.code7.fandeck.data.content.ContentRepository
+import com.code7.fandeck.data.content.follows
 import com.code7.fandeck.data.model.Athlete
 import com.code7.fandeck.data.settings.DeckChoice
+import com.code7.fandeck.data.settings.Sports
 import com.code7.fandeck.data.user.Interest
 import com.code7.fandeck.data.user.InterestRepository
 import com.code7.fandeck.data.user.Pin
@@ -229,12 +231,24 @@ class TableViewModel(
             }
         }.stateIn(viewModelScope, SharingStarted.Eagerly, TableUiState.Loading)
 
+    /** Whether the last deal drew soccer cards: switching soccer on or off in Settings deals again. */
+    private var dealtSoccer = true
+
     init {
         dealing =
             viewModelScope.launch {
                 ready.first { it }
                 deal()
             }
+        viewModelScope.launch {
+            ready.first { it }
+            content.followed.collect {
+                if (content.follows(Sports.SOCCER) != dealtSoccer) {
+                    dealing?.join()
+                    deal()
+                }
+            }
+        }
     }
 
     /** Tapping the deck, or the "Deal again" accessibility action. */
@@ -324,7 +338,9 @@ class TableViewModel(
                 .orEmpty()
         val extras = Decks.available(content.extraPacks.value, clubDecks)
         val used = Decks.effective(choice, extras)
-        val pool = Decks.pool(used, content.packs.value.values, extras)
+        dealtSoccer = content.follows(Sports.SOCCER)
+        // A sport switched off in Settings is not dealt (task 2038).
+        val pool = Decks.pool(used, content.packs.value.values, extras).filter { content.follows(it.sport) }
         if (pool.isEmpty()) {
             table.value = Table.Empty
             return

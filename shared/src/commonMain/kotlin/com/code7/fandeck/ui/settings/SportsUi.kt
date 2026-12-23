@@ -1,0 +1,321 @@
+package com.code7.fandeck.ui.settings
+
+import androidx.compose.foundation.BorderStroke
+import androidx.compose.foundation.background
+import androidx.compose.foundation.clickable
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.aspectRatio
+import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.heightIn
+import androidx.compose.foundation.layout.navigationBarsPadding
+import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.statusBarsPadding
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.shape.CircleShape
+import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.foundation.verticalScroll
+import androidx.compose.material3.Button
+import androidx.compose.material3.Icon
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.Surface
+import androidx.compose.material3.Text
+import androidx.compose.material3.TextButton
+import androidx.compose.runtime.Composable
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.SolidColor
+import androidx.compose.ui.graphics.StrokeCap
+import androidx.compose.ui.graphics.StrokeJoin
+import androidx.compose.ui.graphics.vector.ImageVector
+import androidx.compose.ui.graphics.vector.PathParser
+import androidx.compose.ui.platform.testTag
+import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.heading
+import androidx.compose.ui.semantics.role
+import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.semantics.stateDescription
+import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.unit.dp
+import com.code7.fandeck.data.settings.Sports
+import com.code7.fandeck.resources.Res
+import com.code7.fandeck.resources.about_back
+import com.code7.fandeck.resources.sports_notice_body
+import com.code7.fandeck.resources.sports_notice_choose
+import com.code7.fandeck.resources.sports_notice_got_it
+import com.code7.fandeck.resources.sports_notice_title
+import com.code7.fandeck.resources.sports_picker_body
+import com.code7.fandeck.resources.sports_picker_start_many
+import com.code7.fandeck.resources.sports_picker_start_one
+import com.code7.fandeck.resources.sports_picker_title
+import com.code7.fandeck.resources.sports_settings_body
+import com.code7.fandeck.resources.sports_settings_heading
+import com.code7.fandeck.resources.sports_settings_title
+import com.code7.fandeck.resources.sports_state_off
+import com.code7.fandeck.resources.sports_state_on
+import com.code7.fandeck.ui.layout.tabletWidth
+import com.code7.fandeck.ui.theme.sportStyle
+import org.jetbrains.compose.resources.stringResource
+
+private object TileSpec {
+    const val ASPECT = 1.2f
+}
+
+private val TileShape = RoundedCornerShape(20.dp)
+
+/**
+ * Screen 1 of the multi-sport design: "Which sports do you follow?", every sport on, over the whole
+ * app until [onStart] confirms the [selected] ones.
+ */
+@Composable
+fun SportPicker(
+    selected: Set<String>,
+    onToggle: (String) -> Unit,
+    onStart: () -> Unit,
+    modifier: Modifier = Modifier,
+) {
+    Column(
+        modifier
+            .fillMaxSize()
+            .background(MaterialTheme.colorScheme.background)
+            .statusBarsPadding()
+            .navigationBarsPadding()
+            .testTag("sport-picker"),
+    ) {
+        Column(
+            Modifier
+                .weight(1f)
+                .verticalScroll(rememberScrollState())
+                .tabletWidth()
+                .padding(horizontal = 20.dp, vertical = 24.dp),
+            verticalArrangement = Arrangement.spacedBy(12.dp),
+        ) {
+            Text(
+                text = stringResource(Res.string.sports_picker_title),
+                modifier = Modifier.semantics { heading() },
+                style = MaterialTheme.typography.headlineMedium,
+                fontWeight = FontWeight.Bold,
+                color = MaterialTheme.colorScheme.onBackground,
+            )
+            Text(
+                text = stringResource(Res.string.sports_picker_body),
+                style = MaterialTheme.typography.bodyLarge,
+                color = MaterialTheme.colorScheme.onSurfaceVariant,
+            )
+            SportTiles(selected, onToggle)
+        }
+        Button(
+            onClick = onStart,
+            modifier =
+                Modifier
+                    .tabletWidth()
+                    .fillMaxWidth()
+                    .padding(horizontal = 20.dp, vertical = 16.dp)
+                    .heightIn(min = 56.dp)
+                    .testTag("sport-picker-start"),
+        ) {
+            Text(
+                text =
+                    if (selected.size == 1) {
+                        stringResource(Res.string.sports_picker_start_one)
+                    } else {
+                        stringResource(Res.string.sports_picker_start_many, selected.size)
+                    },
+                style = MaterialTheme.typography.titleMedium,
+                fontWeight = FontWeight.Bold,
+            )
+        }
+    }
+}
+
+/** Screen 2's one-time notice for an existing user: where to switch sports off. Lies at the bottom. */
+@Composable
+fun SportsNotice(
+    onChoose: () -> Unit,
+    onGotIt: () -> Unit,
+    modifier: Modifier = Modifier,
+) {
+    Box(modifier.fillMaxSize().navigationBarsPadding().padding(16.dp), contentAlignment = Alignment.BottomCenter) {
+        Surface(
+            modifier = Modifier.tabletWidth().fillMaxWidth().testTag("sports-notice"),
+            shape = RoundedCornerShape(24.dp),
+            color = MaterialTheme.colorScheme.primaryContainer,
+            contentColor = MaterialTheme.colorScheme.onPrimaryContainer,
+            shadowElevation = 8.dp,
+        ) {
+            Column(Modifier.padding(20.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                Text(
+                    text = stringResource(Res.string.sports_notice_title),
+                    modifier = Modifier.semantics { heading() },
+                    style = MaterialTheme.typography.titleLarge,
+                    fontWeight = FontWeight.Bold,
+                )
+                Text(stringResource(Res.string.sports_notice_body), style = MaterialTheme.typography.bodyLarge)
+                Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.End) {
+                    TextButton(onClick = onChoose, modifier = Modifier.testTag("sports-notice-choose")) {
+                        Text(stringResource(Res.string.sports_notice_choose), fontWeight = FontWeight.Bold)
+                    }
+                    Button(onClick = onGotIt, modifier = Modifier.testTag("sports-notice-got-it")) {
+                        Text(stringResource(Res.string.sports_notice_got_it), fontWeight = FontWeight.Bold)
+                    }
+                }
+            }
+        }
+    }
+}
+
+/** Settings (task 2038): for now the sports choice only, the same tiles as the picker, changed at once. */
+@Composable
+fun SportsSettingsScreen(
+    selected: Set<String>,
+    onToggle: (String) -> Unit,
+    onBack: () -> Unit,
+    modifier: Modifier = Modifier,
+) {
+    Column(modifier.fillMaxSize().background(MaterialTheme.colorScheme.background).statusBarsPadding()) {
+        Row(Modifier.fillMaxWidth().tabletWidth(), verticalAlignment = Alignment.CenterVertically) {
+            val back = stringResource(Res.string.about_back)
+            Box(
+                Modifier
+                    .testTag("settings-back-button")
+                    .size(48.dp)
+                    .clickable(role = Role.Button, onClick = onBack)
+                    .semantics { contentDescription = back },
+                contentAlignment = Alignment.Center,
+            ) {
+                Icon(BackIcon, null, Modifier.size(20.dp), tint = MaterialTheme.colorScheme.onBackground)
+            }
+            Text(
+                text = stringResource(Res.string.sports_settings_title),
+                modifier = Modifier.padding(end = 16.dp).semantics { heading() },
+                style = MaterialTheme.typography.titleLarge,
+                fontWeight = FontWeight.Bold,
+                color = MaterialTheme.colorScheme.onBackground,
+            )
+        }
+        Column(
+            Modifier
+                .weight(1f)
+                .verticalScroll(rememberScrollState())
+                .tabletWidth()
+                .padding(horizontal = 20.dp)
+                .navigationBarsPadding(),
+            verticalArrangement = Arrangement.spacedBy(12.dp),
+        ) {
+            Text(
+                text = stringResource(Res.string.sports_settings_heading),
+                modifier = Modifier.padding(top = 8.dp).semantics { heading() },
+                style = MaterialTheme.typography.titleMedium,
+                fontWeight = FontWeight.Bold,
+                color = MaterialTheme.colorScheme.primary,
+            )
+            Text(
+                text = stringResource(Res.string.sports_settings_body),
+                style = MaterialTheme.typography.bodyMedium,
+                color = MaterialTheme.colorScheme.onBackground,
+            )
+            SportTiles(selected, onToggle)
+        }
+    }
+}
+
+/** The six sports as tiles, two to a row: accent colour, icon and name; a check on those that are on. */
+@Composable
+private fun SportTiles(
+    selected: Set<String>,
+    onToggle: (String) -> Unit,
+) {
+    Column(Modifier.padding(top = 8.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
+        Sports.ALL.chunked(2).forEach { row ->
+            Row(horizontalArrangement = Arrangement.spacedBy(12.dp)) {
+                row.forEach { id ->
+                    // The last sport left on cannot be switched off.
+                    val on = id in selected
+                    SportTile(id, on, !(on && selected.size == 1), onToggle, Modifier.weight(1f))
+                }
+            }
+        }
+    }
+}
+
+@Composable
+private fun SportTile(
+    id: String,
+    on: Boolean,
+    enabled: Boolean,
+    onToggle: (String) -> Unit,
+    modifier: Modifier = Modifier,
+) {
+    val style = sportStyle(id) ?: return
+    val state = stringResource(if (on) Res.string.sports_state_on else Res.string.sports_state_off)
+    val background = if (on) style.accent else MaterialTheme.colorScheme.surfaceVariant
+    val foreground = if (on) Color.White else MaterialTheme.colorScheme.onSurfaceVariant
+    Surface(
+        onClick = { onToggle(id) },
+        modifier =
+            modifier
+                .aspectRatio(TileSpec.ASPECT)
+                .testTag("sport-tile-$id")
+                .semantics {
+                    role = Role.Switch
+                    stateDescription = state
+                },
+        enabled = enabled,
+        shape = TileShape,
+        color = background,
+        contentColor = foreground,
+        border = BorderStroke(2.dp, if (on) Color.White.copy(alpha = 0.7f) else style.accent),
+    ) {
+        Box(Modifier.padding(16.dp)) {
+            Icon(style.icon, null, Modifier.size(44.dp).align(Alignment.TopStart))
+            if (on) {
+                Box(
+                    Modifier
+                        .align(Alignment.TopEnd)
+                        .size(28.dp)
+                        .background(Color.White, CircleShape),
+                    contentAlignment = Alignment.Center,
+                ) {
+                    Icon(CheckIcon, null, Modifier.size(16.dp), tint = style.accent)
+                }
+            }
+            Text(
+                text = stringResource(style.longName),
+                modifier = Modifier.align(Alignment.BottomStart),
+                style = MaterialTheme.typography.titleMedium,
+                fontWeight = FontWeight.Bold,
+            )
+        }
+    }
+}
+
+private val CheckIcon: ImageVector by lazy {
+    ImageVector
+        .Builder(defaultWidth = 16.dp, defaultHeight = 16.dp, viewportWidth = 16f, viewportHeight = 16f)
+        .addPath(
+            pathData = PathParser().parsePathString("M3 8.5l3.2 3.2L13 4.8").toNodes(),
+            stroke = SolidColor(Color.Black),
+            strokeLineWidth = 2f,
+            strokeLineCap = StrokeCap.Round,
+            strokeLineJoin = StrokeJoin.Round,
+        ).build()
+}
+
+/** A chevron back, as About's. */
+private val BackIcon: ImageVector by lazy {
+    ImageVector
+        .Builder(defaultWidth = 24.dp, defaultHeight = 24.dp, viewportWidth = 24f, viewportHeight = 24f)
+        .addPath(
+            pathData = PathParser().parsePathString("M15 5l-7 7 7 7").toNodes(),
+            stroke = SolidColor(Color.Black),
+            strokeLineWidth = 2.4f,
+            strokeLineCap = StrokeCap.Round,
+            strokeLineJoin = StrokeJoin.Round,
+        ).build()
+}
