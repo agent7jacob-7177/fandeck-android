@@ -873,11 +873,16 @@ fun TableContent(
     onSportChoose: (String?) -> Unit = {},
 ) {
     val tilt = rememberTableTilt(enabled = overlay.drift && !reduceMotion)
+    val feedback = LocalCardFeedback.current
     CompositionLocalProvider(LocalTableTilt provides tilt) {
         TableLayers(
             state,
             TableActions(
-                onDealAgain,
+                {
+                    // The user's own deal, from the deck or its accessibility action; an automatic one is silent.
+                    feedback.play(FeedbackEvent.DEAL)
+                    onDealAgain()
+                },
                 onCardClick,
                 onCardHold,
                 onDismissNotice,
@@ -1621,21 +1626,14 @@ private fun Deck(
     onDealAgain: () -> Unit,
     modifier: Modifier = Modifier,
 ) {
-    val feedback = LocalCardFeedback.current
     val label = stringResource(Res.string.table_deal_again)
     val shape = RoundedCornerShape(TableSpec.DECK_CORNER.dp)
     val shadow = TableTokens.surface(MaterialTheme.colorScheme.background.luminance() < TableSpec.DARK_LUMINANCE)
     Box(
         modifier
             .size(cardWidth, cardWidth * TableSpec.CARD_ASPECT)
-            .clickable(
-                role = Role.Button,
-                onClickLabel = label,
-                onClick = {
-                    feedback.play(FeedbackEvent.DEAL)
-                    onDealAgain()
-                },
-            ).testTag("table-deck")
+            .clickable(role = Role.Button, onClickLabel = label, onClick = onDealAgain)
+            .testTag("table-deck")
             .semantics { contentDescription = label },
     ) {
         repeat(TableSpec.DECK_CARDS) { k ->

@@ -1,60 +1,29 @@
 package com.code7.fandeck.ui.table
 
-import android.Manifest
-import android.app.Application
-import android.app.NotificationChannel
-import android.app.NotificationManager
-import androidx.activity.compose.LocalActivityResultRegistryOwner
-import androidx.activity.result.ActivityResultRegistry
-import androidx.activity.result.ActivityResultRegistryOwner
-import androidx.activity.result.contract.ActivityResultContract
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.size
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.platform.testTag
-import androidx.compose.ui.test.hasContentDescription
 import androidx.compose.ui.test.junit4.v2.createComposeRule
-import androidx.compose.ui.test.onNodeWithContentDescription
 import androidx.compose.ui.test.onNodeWithTag
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performTouchInput
 import androidx.compose.ui.test.swipeRight
 import androidx.compose.ui.unit.dp
-import androidx.core.app.ActivityOptionsCompat
-import androidx.room.Room
-import androidx.test.core.app.ApplicationProvider
 import com.code7.fandeck.data.settings.DeckChoice
-import com.code7.fandeck.data.user.FanDeckDatabase
-import com.code7.fandeck.data.user.InterestRepository
-import com.code7.fandeck.data.user.UserRepository
 import com.code7.fandeck.domain.table.DeckOptions
 import com.code7.fandeck.domain.table.DeckPack
-import com.code7.fandeck.domain.table.key
 import com.code7.fandeck.ui.feedback.CardFeedback
 import com.code7.fandeck.ui.feedback.FeedbackEvent
 import com.code7.fandeck.ui.feedback.LocalCardFeedback
-import com.code7.fandeck.ui.pin.LocalPinControl
-import com.code7.fandeck.ui.pin.PinButton
-import com.code7.fandeck.ui.pin.PinHost
-import com.code7.fandeck.ui.pin.PinSource
-import com.code7.fandeck.ui.pin.PinStepper
 import com.code7.fandeck.ui.theme.FanDeckTheme
-import com.code7.fandeck.work.PinnedNotifier
-import kotlinx.coroutines.CoroutineScope
-import kotlinx.coroutines.Dispatchers
-import kotlinx.coroutines.SupervisorJob
-import kotlinx.coroutines.cancel
-import org.junit.After
 import org.junit.Assert.assertEquals
-import org.junit.Before
 import org.junit.Rule
 import org.junit.Test
 import org.junit.runner.RunWith
 import org.robolectric.RobolectricTestRunner
-import org.robolectric.Shadows.shadowOf
 import org.robolectric.annotation.Config
 
 private class FakeCardFeedback : CardFeedback {
@@ -70,31 +39,6 @@ private class FakeCardFeedback : CardFeedback {
 class TableFeedbackTest {
     @get:Rule
     val rule = createComposeRule()
-
-    private lateinit var app: Application
-    private lateinit var db: FanDeckDatabase
-    private lateinit var repo: UserRepository
-    private lateinit var scope: CoroutineScope
-
-    @Before
-    fun setUp() {
-        app = ApplicationProvider.getApplicationContext()
-        db =
-            Room
-                .inMemoryDatabaseBuilder(app, FanDeckDatabase::class.java)
-                .allowMainThreadQueries()
-                .setQueryExecutor { it.run() }
-                .setTransactionExecutor { it.run() }
-                .build()
-        repo = UserRepository(db.userDao())
-        scope = CoroutineScope(SupervisorJob() + Dispatchers.Main.immediate)
-    }
-
-    @After
-    fun tearDown() {
-        scope.cancel()
-        db.close()
-    }
 
     @Test
     fun dragTableCard_playsPickUpThenPutDownOnce() {
