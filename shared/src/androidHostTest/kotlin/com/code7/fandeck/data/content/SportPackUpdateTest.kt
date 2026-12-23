@@ -5,7 +5,12 @@ import com.code7.fandeck.data.wikidata.WikimediaClient
 import io.ktor.client.engine.mock.MockEngine
 import io.ktor.client.engine.mock.respond
 import io.ktor.http.HttpStatusCode
+import kotlinx.coroutines.CompletableDeferred
 import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.ExperimentalCoroutinesApi
+import kotlinx.coroutines.async
+import kotlinx.coroutines.cancelAndJoin
+import kotlinx.coroutines.test.runCurrent
 import kotlinx.coroutines.test.runTest
 import kotlinx.io.files.Path
 import kotlinx.serialization.json.Json
@@ -23,8 +28,10 @@ import org.junit.Test
 import org.junit.rules.TemporaryFolder
 import java.io.File
 import java.io.IOException
+import java.util.concurrent.atomic.AtomicInteger
 
 /** The updater's sport pack step (task 2117, DATA_FORMAT section 3 `sport_packs`). */
+@OptIn(ExperimentalCoroutinesApi::class)
 class SportPackUpdateTest {
     @get:Rule
     val temporaryFolder = TemporaryFolder()
@@ -202,5 +209,242 @@ class SportPackUpdateTest {
             assertTrue(result.indexUpdated)
             val kept = content.sportPacks.value.getValue("cricket-stars")
             assertEquals(1, kept.packVersion)
+        }
+
+    @Test
+    fun `downloadSportPack returns Unknown for missing, unusable or unloaded index`() =
+        runTest {
+            val content = repository()
+            val requested = mutableListOf<String>()
+            val updater = updater(emptyMap(), requested, content)
+            assertEquals(SportPackDownload.Unknown, updater.downloadSportPack(nba.packId))
+
+            content.load()
+            val badRef = ref("basketball", "bad id!", false)
+            assertTrue(content.installIndex(indexWith(badRef)))
+            assertEquals(SportPackDownload.Unknown, updater.downloadSportPack("unknown-pack"))
+            assertEquals(SportPackDownload.Unknown, updater.downloadSportPack("bad id!"))
+            assertTrue(requested.isEmpty())
+        }
+
+    @Test
+    fun `downloadSportPack installs, returns AlreadyInstalled, and upgrades when index version rises`() =
+        runTest {
+            val content = repository().also { it.load() }
+            assertTrue(content.installIndex(indexWith(nba)))
+            val newer = nba.copy(packVersion = 2)
+            val requested = mutableListOf<String>()
+            val files = mutableMapOf(nba.path to packFile(nba))
+            val updater = updater(files, requested, content)
+
+            assertEquals(SportPackDownload.Installed, updater.downloadSportPack(nba.packId))
+            assertEquals(listOf(nba.path), requested)
+            assertEquals(1, content.sportPacks.value[nba.packId]?.packVersion)
+            assertTrue(File(cacheDir, "sport/${nba.packId}.json").exists())
+
+            assertEquals(SportPackDownload.AlreadyInstalled, updater.downloadSportPack(nba.packId))
+            assertEquals(listOf(nba.path), requested)
+
+            assertTrue(content.installIndex(indexWith(newer)))
+            files[newer.path] = packFile(newer)
+            assertEquals(SportPackDownload.Installed, updater.downloadSportPack(nba.packId))
+            assertEquals(2, content.sportPacks.value[nba.packId]?.packVersion)
+            assertEquals(listOf(nba.path, newer.path), requested)
+        }
+
+    @Test
+    fun `downloadSportPack returns Failed on http or parse error and keeps installed copy`() =
+        runTest {
+            val content = repository().also { it.load() }
+            assertTrue(content.installIndex(indexWith(nba)))
+            val requested = mutableListOf<String>()
+            val updater404 = updater(emptyMap(), requested, content)
+            assertEquals(SportPackDownload.Failed, updater404.downloadSportPack(nba.packId))
+            assertFalse(File(cacheDir, "sport/${nba.packId}.json").exists())
+
+            assertTrue(content.installSportPack(nba, packFile(nba)))
+            val newer = nba.copy(packVersion = 2)
+            assertTrue(content.installIndex(indexWith(newer)))
+            val updaterBad = updater(mapOf(newer.path to "corrupt"), requested, content)
+            assertEquals(SportPackDownload.Failed, updaterBad.downloadSportPack(nba.packId))
+            assertEquals(1, content.sportPacks.value[nba.packId]?.packVersion)
+        }
+
+    @Test
+    fun `two concurrent downloadSportPack calls for one id make one request`() =
+        runTest {
+            val content = repository().also { it.load() }
+            assertTrue(content.installIndex(indexWith(nba)))
+            val started = CompletableDeferred<Unit>()
+            val release = CompletableDeferred<Unit>()
+            val requests = AtomicInteger(0)
+            val client =
+                WikimediaClient(
+                    MockEngine {
+                        requests.incrementAndGet()
+                        started.complete(Unit)
+                        release.await()
+                        respond(packFile(nba))
+                    },
+                    "1.0",
+                    Dispatchers.Unconfined,
+                )
+            val updater = ContentUpdater(client, content, json, "https://example.test/v1/")
+
+            val first = async { updater.downloadSportPack(nba.packId) }
+            started.await()
+            val second = async { updater.downloadSportPack(nba.packId) }
+            runCurrent()
+            assertEquals(1, requests.get())
+
+            release.complete(Unit)
+            assertEquals(SportPackDownload.Installed, first.await())
+            assertEquals(SportPackDownload.Installed, second.await())
+            assertEquals(1, requests.get())
+            assertEquals(SportPackDownload.AlreadyInstalled, updater.downloadSportPack(nba.packId))
+            assertEquals(1, requests.get())
+        }
+
+    @Test
+    fun `two concurrent failing downloadSportPack calls for one id make one request`() =
+        runTest {
+            val content = repository().also { it.load() }
+            assertTrue(content.installIndex(indexWith(nba)))
+            val started = CompletableDeferred<Unit>()
+            val release = CompletableDeferred<Unit>()
+            val requests = AtomicInteger(0)
+            val client =
+                WikimediaClient(
+                    MockEngine {
+                        requests.incrementAndGet()
+                        started.complete(Unit)
+                        release.await()
+                        respond("", HttpStatusCode.InternalServerError)
+                    },
+                    "1.0",
+                    Dispatchers.Unconfined,
+                )
+            val updater = ContentUpdater(client, content, json, "https://example.test/v1/")
+
+            val first = async { updater.downloadSportPack(nba.packId) }
+            started.await()
+            val second = async { updater.downloadSportPack(nba.packId) }
+            runCurrent()
+            assertEquals(1, requests.get())
+
+            release.complete(Unit)
+            assertEquals(SportPackDownload.Failed, first.await())
+            assertEquals(SportPackDownload.Failed, second.await())
+            assertEquals(1, requests.get())
+        }
+
+    @Test
+    fun `cancelling downloadSportPack mid-request leaves no partial file and recovers`() =
+        runTest {
+            val content = repository().also { it.load() }
+            assertTrue(content.installIndex(indexWith(nba)))
+            val started = CompletableDeferred<Unit>()
+            val release = CompletableDeferred<Unit>()
+            val attempts = AtomicInteger(0)
+            val client =
+                WikimediaClient(
+                    MockEngine {
+                        if (attempts.incrementAndGet() == 1) {
+                            started.complete(Unit)
+                            release.await()
+                        }
+                        respond(packFile(nba))
+                    },
+                    "1.0",
+                    Dispatchers.Unconfined,
+                )
+            val updater = ContentUpdater(client, content, json, "https://example.test/v1/")
+
+            val job = async { updater.downloadSportPack(nba.packId) }
+            started.await()
+            job.cancelAndJoin()
+            assertTrue(job.isCancelled)
+            assertFalse(File(cacheDir, "sport/${nba.packId}.json").exists())
+            assertFalse(File(cacheDir, "sport/${nba.packId}.json.tmp").exists())
+            assertFalse(nba.packId in content.sportPacks.value)
+
+            assertEquals(SportPackDownload.Installed, updater.downloadSportPack(nba.packId))
+            assertTrue(File(cacheDir, "sport/${nba.packId}.json").exists())
+        }
+
+    @Test
+    fun `cancelling leader of two concurrent downloadSportPack calls lets follower finish`() =
+        runTest {
+            val content = repository().also { it.load() }
+            assertTrue(content.installIndex(indexWith(nba)))
+            val firstStarted = CompletableDeferred<Unit>()
+            val holdFirst = CompletableDeferred<Unit>()
+            val attempts = AtomicInteger(0)
+            val client =
+                WikimediaClient(
+                    MockEngine {
+                        if (attempts.incrementAndGet() == 1) {
+                            firstStarted.complete(Unit)
+                            holdFirst.await()
+                        }
+                        respond(packFile(nba))
+                    },
+                    "1.0",
+                    Dispatchers.Unconfined,
+                )
+            val updater = ContentUpdater(client, content, json, "https://example.test/v1/")
+
+            val leader = async { updater.downloadSportPack(nba.packId) }
+            firstStarted.await()
+            val follower = async { updater.downloadSportPack(nba.packId) }
+            runCurrent()
+
+            leader.cancelAndJoin()
+            assertTrue(leader.isCancelled)
+            assertEquals(SportPackDownload.Installed, follower.await())
+            assertEquals(2, attempts.get())
+            assertTrue(File(cacheDir, "sport/${nba.packId}.json").exists())
+        }
+
+    @Test
+    fun `concurrent downloadSportPack calls for different ids run independently`() =
+        runTest {
+            val content = repository().also { it.load() }
+            assertTrue(content.installIndex(indexWith(stars, nba)))
+            val starsStarted = CompletableDeferred<Unit>()
+            val releaseStars = CompletableDeferred<Unit>()
+            val requested = mutableListOf<String>()
+            val client =
+                WikimediaClient(
+                    MockEngine { request ->
+                        val path = request.url.encodedPath.substringAfter("/v1/")
+                        requested += path
+                        when (path) {
+                            stars.path -> {
+                                starsStarted.complete(Unit)
+                                releaseStars.await()
+                                respond(packFile(stars))
+                            }
+
+                            nba.path -> {
+                                respond(packFile(nba))
+                            }
+
+                            else -> {
+                                respond("", HttpStatusCode.NotFound)
+                            }
+                        }
+                    },
+                    "1.0",
+                    Dispatchers.Unconfined,
+                )
+            val updater = ContentUpdater(client, content, json, "https://example.test/v1/")
+
+            val starsJob = async { updater.downloadSportPack(stars.packId) }
+            starsStarted.await()
+            assertEquals(SportPackDownload.Installed, updater.downloadSportPack(nba.packId))
+            releaseStars.complete(Unit)
+            assertEquals(SportPackDownload.Installed, starsJob.await())
+            assertEquals(listOf(stars.path, nba.path), requested)
         }
 }

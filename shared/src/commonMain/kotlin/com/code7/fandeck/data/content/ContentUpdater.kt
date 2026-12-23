@@ -3,9 +3,25 @@ package com.code7.fandeck.data.content
 import com.code7.fandeck.data.model.ContentIndex
 import com.code7.fandeck.data.model.Pack
 import com.code7.fandeck.data.model.PackRef
+import com.code7.fandeck.data.model.SportPackRef
 import com.code7.fandeck.data.wikidata.WikimediaClient
 import kotlinx.coroutines.CancellationException
+import kotlinx.coroutines.CompletableDeferred
+import kotlinx.coroutines.NonCancellable
+import kotlinx.coroutines.currentCoroutineContext
+import kotlinx.coroutines.ensureActive
+import kotlinx.coroutines.sync.Mutex
+import kotlinx.coroutines.sync.withLock
+import kotlinx.coroutines.withContext
 import kotlinx.serialization.json.Json
+
+/** Outcome of an on-demand [ContentUpdater.downloadSportPack] call. */
+enum class SportPackDownload {
+    Installed,
+    AlreadyInstalled,
+    Failed,
+    Unknown,
+}
 
 /**
  * What one update run changed, and whether any step failed. [packsUpdated] lists sport ids,
@@ -36,6 +52,62 @@ class ContentUpdater(
 ) {
     companion object {
         const val DEFAULT_BASE_URL = "https://agent7jacob-7177.github.io/fandeck-android/content/v1/"
+    }
+
+    private val sportPackMutex = Mutex()
+    private val inFlightSportPacks = mutableMapOf<String, CompletableDeferred<SportPackDownload>>()
+    private val sportInstallMutex = Mutex()
+
+    private sealed interface SportPackPlan {
+        data object Unknown : SportPackPlan
+
+        data object AlreadyInstalled : SportPackPlan
+
+        data class Follow(
+            val deferred: CompletableDeferred<SportPackDownload>,
+        ) : SportPackPlan
+
+        data class Lead(
+            val ref: SportPackRef,
+            val deferred: CompletableDeferred<SportPackDownload>,
+        ) : SportPackPlan
+    }
+
+    /**
+     * Download and install a sport pack by [packId] from the currently loaded index.
+     *
+     * Concurrent calls for the same [packId] share a single network request. Cancellation is
+     * rethrown without leaving a partial file on disk.
+     */
+    suspend fun downloadSportPack(packId: String): SportPackDownload {
+        var result: SportPackDownload? = null
+        while (result == null) {
+            currentCoroutineContext().ensureActive()
+            result =
+                when (val plan = planSportPackDownload(packId)) {
+                    SportPackPlan.Unknown -> {
+                        SportPackDownload.Unknown
+                    }
+
+                    SportPackPlan.AlreadyInstalled -> {
+                        SportPackDownload.AlreadyInstalled
+                    }
+
+                    is SportPackPlan.Follow -> {
+                        try {
+                            plan.deferred.await()
+                        } catch (_: CancellationException) {
+                            currentCoroutineContext().ensureActive()
+                            null
+                        }
+                    }
+
+                    is SportPackPlan.Lead -> {
+                        runSportPackDownload(packId, plan.ref, plan.deferred)
+                    }
+                }
+        }
+        return result
     }
 
     /**
@@ -103,10 +175,76 @@ class ContentUpdater(
                     (ref.featured || have != null) && ref.packVersion > (have?.packVersion ?: 0)
                 }
         for (ref in due) {
-            val text = downloadText("$baseUrl${ref.path}")
-            if (text != null && content.installSportPack(ref, text)) installed += ref.packId else failed = true
+            if (installSportPack(ref)) installed += ref.packId else failed = true
         }
         return installed to failed
+    }
+
+    private suspend fun planSportPackDownload(packId: String): SportPackPlan =
+        sportPackMutex.withLock {
+            val ref =
+                content.index.value
+                    ?.sportPacks
+                    ?.firstOrNull { it.usable && it.packId == packId }
+            val installed = content.sportPacks.value[packId]
+            when {
+                ref == null -> {
+                    SportPackPlan.Unknown
+                }
+
+                installed != null && installed.packVersion >= ref.packVersion -> {
+                    SportPackPlan.AlreadyInstalled
+                }
+
+                else -> {
+                    val existing = inFlightSportPacks[packId]
+                    if (existing != null) {
+                        SportPackPlan.Follow(existing)
+                    } else {
+                        val created = CompletableDeferred<SportPackDownload>()
+                        inFlightSportPacks[packId] = created
+                        SportPackPlan.Lead(ref, created)
+                    }
+                }
+            }
+        }
+
+    private suspend fun runSportPackDownload(
+        packId: String,
+        ref: SportPackRef,
+        deferred: CompletableDeferred<SportPackDownload>,
+    ): SportPackDownload {
+        var outcome: SportPackDownload? = null
+        var cancelled: CancellationException? = null
+        try {
+            val result = if (installSportPack(ref)) SportPackDownload.Installed else SportPackDownload.Failed
+            outcome = result
+            return result
+        } catch (e: CancellationException) {
+            cancelled = e
+            throw e
+        } finally {
+            withContext(NonCancellable) {
+                sportPackMutex.withLock {
+                    if (inFlightSportPacks[packId] === deferred) {
+                        inFlightSportPacks.remove(packId)
+                    }
+                }
+            }
+            val cancelCause = cancelled
+            if (cancelCause != null) {
+                deferred.cancel(cancelCause)
+            } else {
+                deferred.complete(outcome ?: SportPackDownload.Failed)
+            }
+        }
+    }
+
+    private suspend fun installSportPack(ref: SportPackRef): Boolean {
+        val text = downloadText("$baseUrl${ref.path}") ?: return false
+        return sportInstallMutex.withLock {
+            content.installSportPack(ref, text)
+        }
     }
 
     /** Downloads and installs each newer extra pack; the `pack_id`s installed, and whether any failed. */
