@@ -32,9 +32,24 @@ It writes `team` and `squad_number` from the list into each draft, sets review.s
 (reviewed stays false), and writes a JSON + Markdown report for the spot check, including a
 deterministic sample of --sample-share of the athletes spread over the teams.
 
+Star lists (content/lists/<sport>_stars.csv of cricket, basketball, tennis, baseball, american_football:
+columns qid,name,group,gender,note and sometimes country, position) have no `team` column. Then:
+  - `team` and `squad_number` are neither read nor written (an old value in a draft is left alone);
+  - the soccer-only checks are skipped: the squad's national team (no_national_spell), the list's
+    GK/DF/MF/FW position (position_from_list, position_differs_from_list) and the club (no `club` column);
+  - the age check is not the tournament one (15-45 at --tournament-start). birth_date_odd then means: no birth
+    date, a birth date after --today, a death before the birth, or a living person under 15 (--today). There is
+    no upper age, so a legend who has died or retired long ago is not flagged;
+  - a tennis player with no teams is not flagged `no_teams`;
+  - the sample is spread over the list's `group` (current, legend, ...) instead of the teams.
+The item rules (numbers, opinions, present-tense claims, future events, duplicates, quotes), the record
+claim, name, intro and fact-count flags run as for any list. A list with a `team` column behaves as before.
+
 Usage:
     python3 tools/content/check_extra.py --list wc2026.csv --athletes-dir soccer-wc2026 \\
         --report content/review/wc2026_check
+    python3 tools/content/check_extra.py --list cricket_stars.csv --athletes-dir cricket \\
+        --report content/review/cricket_check --title "Cricket stars"
 """
 from __future__ import annotations
 
@@ -250,13 +265,28 @@ def _same_club_name(a: str, b: str) -> bool:
     return bool(words(sa) & words(sb))
 
 
-def athlete_flags(athlete: dict, row: dict, tournament_start: str) -> list[str]:
-    """Review and info flags this step owns (see the module docstring)."""
+def _birth_date_odd(athlete: dict, today: str) -> bool:
+    """Star lists: no birth date, a date in the future, a death before the birth, or a living person under 15."""
+    birth, death = athlete.get("birth_date", ""), athlete.get("death_date", "")
+    if not birth or len(birth) < 4 or birth[:10] > today[:len(birth[:10])]:
+        return True
+    if death and death[:len(birth)] < birth[:len(death)]:
+        return True
+    age = _age(birth, death or today)
+    return age is None or age < 15 or (not death and age > 120)
+
+
+def athlete_flags(athlete: dict, row: dict, tournament_start: str, today: str | None = None) -> list[str]:
+    """Review and info flags this step owns (see the module docstring).
+
+    A row without a `team` key (a star list) skips the squad checks and uses `_birth_date_odd` with `today`.
+    """
+    star = "team" not in row
     flags: list[str] = []
     text = " ".join(i.get("text", "") for i in athlete.get("facts", []) + athlete.get("events", []))
     if RECORD.search(NOT_RECORD.sub(" ", text)):
         flags.append("record_claim")
-    group = LIST_GROUP.get((row.get("position") or "").strip().upper())
+    group = None if star else LIST_GROUP.get((row.get("position") or "").strip().upper())
     sport = athlete.get("sport", "")
     positions = normalise_positions(athlete.get("positions") or [], sport)
     vocab = POSITIONS.get(sport) or {}
@@ -265,9 +295,13 @@ def athlete_flags(athlete: dict, row: dict, tournament_start: str) -> list[str]:
         flags.append("position_from_list")
     elif group and group not in groups:
         flags.append("position_differs_from_list")
-    age = _age(athlete.get("birth_date", ""), tournament_start)
-    if age is None or not 15 <= age <= 45:
-        flags.append("birth_date_odd")
+    if star:
+        if _birth_date_odd(athlete, today or date.today().isoformat()):
+            flags.append("birth_date_odd")
+    else:
+        age = _age(athlete.get("birth_date", ""), tournament_start)
+        if age is None or not 15 <= age <= 45:
+            flags.append("birth_date_odd")
     if not athlete.get("facts") and not athlete.get("events"):
         flags.append("no_facts")
     if not athlete.get("intro"):
@@ -279,7 +313,7 @@ def athlete_flags(athlete: dict, row: dict, tournament_start: str) -> list[str]:
     team = _plain(row.get("team", ""))
     names = [team] + TEAM_ALIASES.get(team, [])
     national = [_plain(t.get("team_name", "")) for t in athlete.get("teams", []) if t.get("kind") == "national"]
-    if team and not any(name in n for n in national for name in names):
+    if not star and team and not any(name in n for n in national for name in names):
         flags.append("no_national_spell")
     if _plain(row.get("name", "")) != _plain(athlete.get("name", "")):
         flags.append("name_differs")
@@ -289,13 +323,16 @@ def athlete_flags(athlete: dict, row: dict, tournament_start: str) -> list[str]:
 def check_athlete(athlete: dict, row: dict, today: str, tournament_start: str) -> dict:
     """Apply the item and athlete rules in place; return the report entry."""
     review = athlete.setdefault("review", {})
+    star = "team" not in row
     had_list_position = "position_from_list" in review.get("flags", [])
     check_items(athlete, today)
     kept = [f for f in review.get("flags", []) if f not in OWN_FLAGS and f != "fewer_than_3_facts"]
+    if star and athlete.get("sport") == "tennis":
+        kept = [f for f in kept if f != "no_teams"]  # tennis has no teams
     if len(athlete.get("facts", [])) < 3:
         kept.append("fewer_than_3_facts")
-    flags = list(dict.fromkeys(kept + athlete_flags(athlete, row, tournament_start)))
-    group = LIST_GROUP.get((row.get("position") or "").strip().upper())
+    flags = list(dict.fromkeys(kept + athlete_flags(athlete, row, tournament_start, today)))
+    group = None if star else LIST_GROUP.get((row.get("position") or "").strip().upper())
     if had_list_position and athlete.get("positions") == [group]:
         flags.append("position_from_list")  # set by an earlier run; keep saying where it came from
     if "position_from_list" in flags:
@@ -308,12 +345,13 @@ def check_athlete(athlete: dict, row: dict, today: str, tournament_start: str) -
     else:
         review.update({"status": "checked", "checked_by": CHECKED_BY, "flags": flags})
         athlete["reviewed"] = False
-    athlete["team"] = row["team"]
-    number = (row.get("squad_number") or "").strip()
-    if number.isdigit() and 1 <= int(number) <= 99:
-        athlete["squad_number"] = int(number)
-    else:
-        athlete.pop("squad_number", None)
+    if not star:
+        athlete["team"] = row["team"]
+        number = (row.get("squad_number") or "").strip()
+        if number.isdigit() and 1 <= int(number) <= 99:
+            athlete["squad_number"] = int(number)
+        else:
+            athlete.pop("squad_number", None)
     evidence = review.get("evidence", [])
     # Everything this step ever dropped, so a re-run reports the same list (the drops live in evidence).
     dropped = [
@@ -323,8 +361,9 @@ def check_athlete(athlete: dict, row: dict, today: str, tournament_start: str) -
     return {
         "id": athlete["id"],
         "name": athlete.get("name"),
-        "team": row["team"],
-        "squad_number": athlete.get("squad_number"),
+        "team": None if star else row["team"],
+        "group": (row.get("group") or "").strip() or None,
+        "squad_number": None if star else athlete.get("squad_number"),
         "list_position": row.get("position"),
         "list_club": row.get("club"),
         "positions": athlete.get("positions"),
@@ -360,8 +399,8 @@ def spot_check_sample(entries: list[dict], share: float, seed: str) -> list[str]
     rng = random.Random(seed)
     want = max(1, round(len(entries) * share))
     by_team: dict[str, list[dict]] = {}
-    for entry in entries:
-        by_team.setdefault(entry["team"], []).append(entry)
+    for entry in entries:  # a star list has no team: spread over its groups instead
+        by_team.setdefault(entry["team"] or entry.get("group") or "", []).append(entry)
     picked: list[str] = []
     teams = sorted(by_team)
     rng.shuffle(teams)
@@ -419,9 +458,13 @@ def write_report(entries: list[dict], sample: list[str], base: Path, meta: dict)
     for flag, n in sorted(counts.items(), key=lambda kv: (kv[0] not in REVIEW_FLAGS, kv[0])):
         lines.append(f"| {flag} | {'review' if flag in REVIEW_FLAGS else 'info'} | {n} |")
     lines += ["", "## Flagged athletes", ""]
-    for entry in sorted(flagged, key=lambda e: (e["team"], e["squad_number"] or 0)):
-        lines.append(f"- {entry['team']} #{entry['squad_number']} {entry['name']} ({entry['id']}): "
-                     + ", ".join(entry["review_flags"]))
+    for entry in sorted(flagged, key=lambda e: (e["team"] or e.get("group") or "", e["squad_number"] or 0,
+                                                e["name"] or "")):
+        if entry["team"] is None:
+            where = entry.get("group") or "-"
+        else:
+            where = f"{entry['team']} #{entry['squad_number']}"
+        lines.append(f"- {where} {entry['name']} ({entry['id']}): " + ", ".join(entry["review_flags"]))
     base.with_suffix(".md").write_text("\n".join(lines) + "\n", encoding="utf-8")
 
 
@@ -457,7 +500,7 @@ def run(list_csv: str, athletes_dir: str, report: Path, today: str, tournament_s
 
 def main(argv: list[str] | None = None) -> None:
     parser = argparse.ArgumentParser(description="Machine fact check of an extra pack's drafts")
-    parser.add_argument("--list", required=True, help="CSV under content/lists/ with team and squad_number columns")
+    parser.add_argument("--list", required=True, help="CSV under content/lists/; team and squad_number columns optional (a star list has none)")
     parser.add_argument("--athletes-dir", required=True, help="directory under content/athletes/ with the drafts")
     parser.add_argument("--report", required=True, help="report path without suffix; writes .json and .md")
     parser.add_argument("--today", default=date.today().isoformat(), help="events after this date are dropped")
