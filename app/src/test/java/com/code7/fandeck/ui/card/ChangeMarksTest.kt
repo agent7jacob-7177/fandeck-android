@@ -14,6 +14,7 @@ import androidx.compose.ui.test.assertIsDisplayed
 import androidx.compose.ui.test.junit4.v2.createComposeRule
 import androidx.compose.ui.test.onAllNodesWithTag
 import androidx.compose.ui.test.onNodeWithTag
+import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.unit.dp
 import com.code7.fandeck.data.model.Athlete
 import com.code7.fandeck.data.model.ContentIndex
@@ -107,10 +108,10 @@ class ChangeMarksTest {
                     RecordedChange(
                         RecordedChange.KIND_STAT,
                         1L,
-                        team = "Inter Miami",
+                        team = "Inter Miami CF",
                         key = "goals",
-                        old = "9",
-                        new = "10",
+                        old = "67",
+                        new = "68",
                     ),
                 "Q213854" to career("Test", "hundreds", "29", "30"),
                 "Q36159" to career("NBA", "games", "1621", "1622"),
@@ -241,6 +242,23 @@ class ChangeMarksTest {
         state = (state as CardOverlayUiState.Open).copy(year = 2009)
         composeTestRule.waitForIdle()
         assertEquals(1, feedback.events.count { it == FeedbackEvent.ALERT_LANDED })
+    }
+
+    @Test
+    fun whatIsNotOnTheCardIsWrittenUnderItInPlaceOfTheHint() {
+        val messi = athletes.getValue("Q615")
+        val goal =
+            RecordedChange(RecordedChange.KIND_STAT, 1L, team = "Inter Miami CF", key = "goals", old = "68", new = "69")
+        var state by mutableStateOf<CardOverlayUiState>(open(marksOf(messi, goal), fromAlert = true))
+        overlay(FakeCardFeedback()) { state }
+
+        composeTestRule.onNodeWithTag("card-news-line", useUnmergedTree = true).assertIsDisplayed()
+        composeTestRule.onNodeWithText("Tap a year to turn the card to it").assertDoesNotExist()
+        assertEquals(0, marked().fetchSemanticsNodes().size)
+
+        state = open(teamMarks, fromAlert = true)
+        composeTestRule.waitForIdle()
+        composeTestRule.onNodeWithText("Tap a year to turn the card to it").assertExists()
     }
 
     @Test

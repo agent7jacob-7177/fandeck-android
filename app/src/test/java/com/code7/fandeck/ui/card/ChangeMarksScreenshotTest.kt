@@ -23,6 +23,7 @@ import com.code7.fandeck.data.user.RecordedChange
 import com.code7.fandeck.domain.TimelineBuilder
 import com.code7.fandeck.domain.cardMarks
 import com.code7.fandeck.domain.railRows
+import com.code7.fandeck.ui.pin.PinState
 import com.code7.fandeck.ui.theme.FanDeckTheme
 import com.code7.fandeck.ui.theme.TableTokens
 import com.code7.fandeck.ui.theme.tableGradient
@@ -97,6 +98,48 @@ class ChangeMarksScreenshotTest {
     @Test
     @Config(fontScale = 2f)
     fun markedRowFont2() = row("marked_row_font2", darkTheme = true)
+
+    @Test
+    fun newsLineLight() = news("news_line_light", darkTheme = false)
+
+    @Test
+    fun newsLineDark() = news("news_line_dark", darkTheme = true)
+
+    @Test
+    @Config(fontScale = 2f)
+    fun newsLineFont2() = news("news_line_font2", darkTheme = true)
+
+    /** The whole overlay: a goal and a club that the pack's card does not have yet (task 2267). */
+    private fun news(
+        name: String,
+        darkTheme: Boolean,
+    ) {
+        val soccer = json.decodeFromString<ContentIndex>(fixture("index.json")).sports.first { it.id == "soccer" }
+        val entries = TimelineBuilder.build(messi)
+        val changes =
+            listOf(
+                RecordedChange(
+                    RecordedChange.KIND_STAT,
+                    1L,
+                    team = "Inter Miami CF",
+                    key = "goals",
+                    old = "68",
+                    new = "69",
+                ),
+            )
+        val open =
+            CardOverlayUiState.Open(
+                messi,
+                soccer,
+                messiRows,
+                year = null,
+                pin = PinState.ALERTS,
+                marks = cardMarks(messi, soccer, entries, messiRows, changes),
+            )
+        golden(name, darkTheme) {
+            CardOverlay(open, CardOverlayActions({}, {}, {}, {}, {}), reduceMotion = true) { Box(Modifier) }
+        }
+    }
 
     private fun number(
         name: String,

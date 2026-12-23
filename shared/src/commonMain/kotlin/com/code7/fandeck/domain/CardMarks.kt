@@ -6,11 +6,12 @@ import com.code7.fandeck.data.user.RecordedChange
 
 /** What the open card names about one change: a number with its new value, a team or an award. */
 sealed interface ChangeNote {
-    /** A number that changed: "54 hundreds", and how much it [rise]s. */
+    /** A number that changed: "54 hundreds", how much it [rise]s and, off the card, [where]: a club or a competition. */
     data class Number(
         val value: String,
         val label: String,
         val rise: String?,
+        val where: String? = null,
     ) : ChangeNote
 
     data class Team(
@@ -31,13 +32,15 @@ data class MarkedTotal(
 /**
  * What the open card marks for the changes recorded with its pin (CARD_FEEL section 3): the numbers
  * and totals, the timeline rows ([rowYears], latest first) and [notes], which name every change,
- * also one that has no place on the card.
+ * also one that has no place on the card. [offCard] are the notes the card itself does not show: a number
+ * it has no place for, or whose pack still has the old value (alerts read live data, a pack card does not).
  */
 data class CardMarks(
     val numbers: List<MarkedNumber> = emptyList(),
     val totals: List<MarkedTotal> = emptyList(),
     val rowYears: List<Int> = emptyList(),
     val notes: List<ChangeNote> = emptyList(),
+    val offCard: List<ChangeNote> = emptyList(),
 ) {
     val isEmpty: Boolean get() = notes.isEmpty()
 
@@ -57,7 +60,8 @@ data class CardMarks(
 /**
  * The marks for [changes] on [athlete]'s card. A number finds its place by scope and key (a sport with
  * card profiles, through [markedSportNumbers]) or by key (a soccer total, through [careerTotals]); a team or
- * an award finds the row of the rail ([rows], built by [railRows] from [entries]) that shows it.
+ * an award finds the row of the rail ([rows], built by [railRows] from [entries]) that shows it. A number is
+ * marked only when [athlete] already has the new value, so an old number never gets a "+1".
  */
 fun cardMarks(
     athlete: Athlete,
@@ -75,22 +79,34 @@ fun cardMarks(
     val stats =
         changes
             .filter { it.kind == RecordedChange.KIND_STAT && it.key != null && it.new != null }
-            .map { NumberChange("", it.key.orEmpty(), it.old, it.new.orEmpty()) }
-    val numbers = if (profiled) markedSportNumbers(athlete, sport, career) else emptyList()
-    val totals = if (profiled) emptyList() else markedTotals(careerTotals(athlete, sport), stats)
+            .map { NumberChange(it.team.orEmpty(), it.key.orEmpty(), it.old, it.new.orEmpty()) }
+    val shownCareer = career.filter { athlete.hasCareerNumber(it) }
+    val shownStats = stats.filter { athlete.hasTeamNumber(it) }
+    val numbers = if (profiled) markedSportNumbers(athlete, sport, shownCareer) else emptyList()
+    val totals = if (profiled) emptyList() else markedTotals(careerTotals(athlete, sport), shownStats)
     val notes = mutableListOf<ChangeNote>()
     numbers.mapTo(notes) { ChangeNote.Number(it.value, it.label, it.rise) }
     totals.mapTo(notes) { ChangeNote.Number(it.value, it.label, it.rise) }
     val placed = numbers.flatMap { it.changes }.toSet() + totals.flatMap { it.changes }.toSet()
-    (career + stats).filter { it !in placed }.mapTo(notes) { it.unplaced() }
+    val offCard = mutableListOf<ChangeNote>()
+    (career + stats).filter { it !in placed }.mapTo(offCard) { it.unplaced() }
+    notes += offCard
     val years = rows.map { it.year }.toSet()
     val rowYears = mutableSetOf<Int>()
     for (change in changes) {
-        val note = rowNote(change, entries, years, rowYears)
-        if (note != null) notes += note
+        val note = change.note() ?: continue
+        notes += note
+        val year = rowYear(change, entries)?.takeIf { it in years }
+        if (year != null) rowYears += year else offCard += note
     }
-    return CardMarks(numbers, totals.map { MarkedTotal(it.key, it.rise) }, rowYears.sortedDescending(), notes)
+    return CardMarks(numbers, totals.map { MarkedTotal(it.key, it.rise) }, rowYears.sortedDescending(), notes, offCard)
 }
+
+private fun Athlete.hasCareerNumber(change: NumberChange) =
+    careerStats.any { it.scope == change.scope && it.stats[change.key] == change.new }
+
+private fun Athlete.hasTeamNumber(change: NumberChange) =
+    teams.any { it.teamName == change.scope && it.stats[change.key]?.toString() == change.new }
 
 private class TotalHit(
     val key: String,
@@ -118,40 +134,35 @@ private fun markedTotals(
         }
     }
 
-/** The note of a team or an award [change], and the row of the rail that shows it, added to [rowYears]. */
-private fun rowNote(
+/** The year of the timeline entry that a team or an award [change] is about. */
+private fun rowYear(
     change: RecordedChange,
     entries: List<TimelineEntry>,
-    years: Set<Int>,
-    rowYears: MutableSet<Int>,
-): ChangeNote? {
-    val year =
-        when (change.kind) {
-            RecordedChange.KIND_TEAM -> {
-                entries
-                    .filter { it.kind == TimelineKind.JOINED && it.subject == change.team }
-                    .maxOfOrNull { it.date.year }
+): Int? =
+    entries
+        .filter {
+            if (change.kind == RecordedChange.KIND_TEAM) {
+                it.kind == TimelineKind.JOINED && it.subject == change.team
+            } else {
+                it.kind == TimelineKind.AWARD &&
+                    it.subject == change.name &&
+                    (change.year == null || it.date.year == change.year)
             }
+        }.maxOfOrNull { it.date.year }
 
-            RecordedChange.KIND_AWARD -> {
-                entries
-                    .filter { it.kind == TimelineKind.AWARD && it.subject == change.name }
-                    .filter { change.year == null || it.date.year == change.year }
-                    .maxOfOrNull { it.date.year }
-            }
-
-            else -> {
-                null
-            }
-        }
-    if (year != null && year in years) rowYears += year
-    return when (change.kind) {
-        RecordedChange.KIND_TEAM -> ChangeNote.Team(change.team.orEmpty())
-        RecordedChange.KIND_AWARD -> ChangeNote.Award(change.name.orEmpty())
+/** The note of a team or an award; null for a number. */
+private fun RecordedChange.note(): ChangeNote? =
+    when (kind) {
+        RecordedChange.KIND_TEAM -> ChangeNote.Team(team.orEmpty())
+        RecordedChange.KIND_AWARD -> ChangeNote.Award(name.orEmpty())
         else -> null
     }
-}
 
-/** A change with no place on the card, named by its key and new value. */
+/** A change the card does not show, named by its key, its new value and where it was. */
 private fun NumberChange.unplaced() =
-    ChangeNote.Number(sportNumberText(key, new), key.replace('_', ' '), sportRise(old, new))
+    ChangeNote.Number(
+        sportNumberText(key, new),
+        key.replace('_', ' '),
+        sportRise(old, new),
+        scope.takeIf { it.isNotEmpty() },
+    )

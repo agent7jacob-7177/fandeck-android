@@ -34,6 +34,7 @@ import com.code7.fandeck.resources.marks_note_award
 import com.code7.fandeck.resources.marks_note_number
 import com.code7.fandeck.resources.marks_note_number_up
 import com.code7.fandeck.resources.marks_note_team
+import com.code7.fandeck.resources.marks_note_where
 import com.code7.fandeck.resources.marks_rise
 import com.code7.fandeck.resources.marks_separator
 import org.jetbrains.compose.resources.stringResource
@@ -139,9 +140,13 @@ internal fun RiseTag(
 
 /** The line a screen reader gets: "New: 54 hundreds, up 1". Null when nothing changed. */
 @Composable
-internal fun markLine(marks: CardMarks): String? {
-    if (marks.isEmpty) return null
-    val items = marks.notes.map { noteText(it) }
+internal fun markLine(marks: CardMarks): String? = notesLine(marks.notes)
+
+/** [notes] in one line; null when there are none. */
+@Composable
+internal fun notesLine(notes: List<ChangeNote>): String? {
+    if (notes.isEmpty()) return null
+    val items = notes.map { noteText(it) }
     return stringResource(Res.string.marks_line, items.joinToString(stringResource(Res.string.marks_separator)))
 }
 
@@ -149,7 +154,8 @@ internal fun markLine(marks: CardMarks): String? {
 private fun noteText(note: ChangeNote): String =
     when (note) {
         is ChangeNote.Number -> {
-            val label = inSentence(note.label)
+            val name = inSentence(note.label)
+            val label = note.where?.let { stringResource(Res.string.marks_note_where, name, it) } ?: name
             if (note.rise == null) {
                 stringResource(Res.string.marks_note_number, note.value, label)
             } else {

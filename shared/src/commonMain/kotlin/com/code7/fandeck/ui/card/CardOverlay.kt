@@ -71,6 +71,7 @@ import androidx.compose.ui.semantics.traversalIndex
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
+import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.DpOffset
 import androidx.compose.ui.unit.dp
@@ -611,7 +612,13 @@ private fun Lifted(
                 modifier = Modifier.semantics { traversalIndex = 0f },
             )
         }
-        UnderCard(year = state.year, visible = resting, layout = layout, onBackToToday = actions.backToToday)
+        UnderCard(
+            state.year,
+            visible = resting,
+            layout = layout,
+            offCard = notesLine(state.marks.offCard),
+            onBackToToday = actions.backToToday,
+        )
     }
 }
 
@@ -810,12 +817,16 @@ private fun RoundButton(
     }
 }
 
-/** Under the resting card: the hint (`.tapnote`) on the front, "Back to today" (`.backto`) on a year face. */
+/**
+ * Under the resting card: the hint (`.tapnote`) on the front, "Back to today" (`.backto`) on a year face.
+ * [offCard] takes the hint's place: what is new and not on the card itself (CARD_FEEL section 3).
+ */
 @Composable
 private fun UnderCard(
     year: Int?,
     visible: Boolean,
     layout: RestLayout,
+    offCard: String?,
     onBackToToday: () -> Unit,
 ) {
     val fade = tween<Float>(OverlaySpec.NOTE_FADE_MILLIS)
@@ -829,6 +840,10 @@ private fun UnderCard(
                 .width(BigCardSize.Width * layout.cardScale)
                 .semantics { traversalIndex = OverlaySpec.NOTE_ORDER },
     ) {
+        if (offCard != null) {
+            NewsLine(offCard)
+            return@AnimatedVisibility
+        }
         Text(
             text = stringResource(Res.string.overlay_tap_year),
             style =
@@ -853,6 +868,33 @@ private fun UnderCard(
     ) {
         BackToToday(onBackToToday)
     }
+}
+
+/** What is new and not on the card, in the gold of the marks. Screen readers get it from [MarksAnnouncement]. */
+@Composable
+private fun NewsLine(text: String) {
+    val shape = RoundedCornerShape(OverlaySpec.BackHeight / 2)
+    Text(
+        text = text,
+        modifier =
+            Modifier
+                .testTag("card-news-line")
+                .background(ChangeMark.Tint, shape)
+                .border(ChangeMark.Outline, ChangeMark.Gold, shape)
+                .padding(horizontal = 12.dp, vertical = 5.dp)
+                .clearAndSetSemantics {},
+        style =
+            TextStyle(
+                fontFamily = TableTokens.CardFont,
+                fontWeight = FontWeight.Bold,
+                fontSize = 12.sp,
+                lineHeight = 15.4.sp,
+            ),
+        color = TableTokens.CardInk,
+        textAlign = TextAlign.Center,
+        maxLines = 2,
+        overflow = TextOverflow.Ellipsis,
+    )
 }
 
 @Composable

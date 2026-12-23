@@ -3,7 +3,7 @@ package com.code7.fandeck.domain
 import com.code7.fandeck.data.model.Athlete
 import com.code7.fandeck.data.model.SportConfig
 
-/** A career number a change is about: [scope] and [key] (CARD_FEEL section 3). */
+/** A number a change is about: [scope] (a competition, or the club of a soccer number) and [key] (CARD_FEEL section 3). */
 data class NumberChange(
     val scope: String,
     val key: String,

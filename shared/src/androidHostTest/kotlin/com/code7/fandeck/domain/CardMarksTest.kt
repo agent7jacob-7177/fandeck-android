@@ -110,10 +110,10 @@ class CardMarksTest {
                 RecordedChange(
                     RecordedChange.KIND_STAT,
                     1L,
-                    team = "Inter Miami",
+                    team = "Inter Miami CF",
                     key = "goals",
-                    old = "9",
-                    new = "10",
+                    old = "67",
+                    new = "68",
                 ),
             )
 
@@ -172,10 +172,36 @@ class CardMarksTest {
         assertTrue(marks.numbers.isEmpty())
         assertTrue(marks.rowYears.isEmpty())
         assertEquals(
-            listOf(ChangeNote.Number("0.8", "blocks per game", "0.1"), ChangeNote.Team("Nowhere FC")),
+            listOf(ChangeNote.Number("0.8", "blocks per game", "0.1", "NBA"), ChangeNote.Team("Nowhere FC")),
             marks.notes,
         )
+        assertEquals(marks.notes, marks.offCard)
         assertTrue(!marks.isEmpty)
+    }
+
+    /** An alert reads live data; the pack's card may still have the old number (task 2267). */
+    @Test
+    fun aNumberTheCardDoesNotHaveYetIsNotMarkedButNamedUnderIt() {
+        val goal = RecordedChange(RecordedChange.KIND_STAT, 1L)
+        val marks = marks(messi, goal.copy(team = "Inter Miami CF", key = "goals", old = "68", new = "69"))
+        val kohli = marks(athletes.getValue("Q213854"), career("Test", "hundreds", "30", "31"))
+
+        assertNull(marks.total("goals"))
+        assertEquals(listOf(ChangeNote.Number("69", "goals", "1", "Inter Miami CF")), marks.offCard)
+        assertTrue(kohli.numbers.isEmpty())
+        assertEquals(listOf(ChangeNote.Number("31", "hundreds", "1", "Test")), kohli.offCard)
+    }
+
+    @Test
+    fun whatTheCardShowsIsNotRepeatedUnderIt() {
+        val marks =
+            marks(
+                athletes.getValue("Q213854"),
+                career("Test", "hundreds", "29", "30"),
+            )
+
+        assertEquals(1, marks.notes.size)
+        assertTrue(marks.offCard.isEmpty())
     }
 
     @Test
