@@ -1,7 +1,7 @@
 {
   "id": "Q2654539",
   "sport": "basketball",
-  "reviewed": false,
+  "reviewed": true,
   "name": "Breanna Stewart",
   "description": "American basketball player (born 1994)",
   "birth_date": "1994-08-27",
@@ -633,7 +633,7 @@
       "source_url": "https://en.wikipedia.org/wiki/Breanna_Stewart"
     },
     {
-      "text": "Stewart is a co-founder of the Unrivaled basketball league.",
+      "text": "Stewart co-founded the Unrivaled basketball league with Napheesa Collier.",
       "source_url": "https://en.wikipedia.org/wiki/Breanna_Stewart"
     },
     {
@@ -666,7 +666,7 @@
     "https://commons.wikimedia.org/wiki/File:Breanna_Stewart_12_United_States_20260910_(1)_(cropped).JPG"
   ],
   "review": {
-    "status": "checked",
+    "status": "approved",
     "flags": [
       "positions: power forward in the infobox, shooting guard on Wikidata",
       "teams: Seattle Storm is 2016–2022 in the infobox, 2016–present on Wikidata",
@@ -693,8 +693,10 @@
       },
       {
         "type": "fact",
-        "text": "Stewart is a co-founder of the Unrivaled basketball league.",
-        "quote": "Stewart is a co-founder of the Unrivaled basketball league together with Napheesa Collier."
+        "text": "Stewart co-founded the Unrivaled basketball league with Napheesa Collier.",
+        "quote": "Stewart is a co-founder of the Unrivaled basketball league together with Napheesa Collier.",
+        "fixed_from": "Stewart is a co-founder of the Unrivaled basketball league.",
+        "fix_reason": "spot check (task 2065): lasting wording"
       },
       {
         "type": "fact",
@@ -737,7 +739,8 @@
         "reason": "check: transfer that repeats a team spell"
       }
     ],
-    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check",
+    "approved_by": "local read + Sonnet second read, task 2065"
   },
   "career_stats": [
     {

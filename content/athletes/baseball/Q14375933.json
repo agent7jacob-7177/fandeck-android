@@ -1,7 +1,7 @@
 {
   "id": "Q14375933",
   "sport": "baseball",
-  "reviewed": false,
+  "reviewed": true,
   "name": "Christian Yelich",
   "description": "American baseball player (born 1991)",
   "birth_date": "1991-12-05",
@@ -116,7 +116,7 @@
       "source_url": "https://en.wikipedia.org/wiki/Christian_Yelich"
     },
     {
-      "text": "He is the only player in MLB history to have consecutive seasons with a batting average of .325 or higher, 35 or more home runs, and 20 or more stolen bases.",
+      "text": "After the 2019 season, Yelich became the only MLB player with back-to-back seasons of .325 hitting, 35 home runs and 20 steals, or better.",
       "source_url": "https://en.wikipedia.org/wiki/Christian_Yelich"
     },
     {
@@ -155,7 +155,7 @@
     "https://commons.wikimedia.org/wiki/File:Yelich_4_61824_(cropped).jpg"
   ],
   "review": {
-    "status": "checked",
+    "status": "approved",
     "flags": [
       "awards: Major League Baseball Most Valuable Player Award (1) is only on Wikidata and left out",
       "awards: Rawlings Gold Glove Award (1) is only on Wikidata and left out",
@@ -176,8 +176,10 @@
       },
       {
         "type": "fact",
-        "text": "He is the only player in MLB history to have consecutive seasons with a batting average of .325 or higher, 35 or more home runs, and 20 or more stolen bases.",
-        "quote": "After the 2019 season, Yelich became the only player in Major League Baseball history to have consecutive seasons hitting .325 or higher with 35 or more homers and 20 or more steals."
+        "text": "After the 2019 season, Yelich became the only MLB player with back-to-back seasons of .325 hitting, 35 home runs and 20 steals, or better.",
+        "quote": "After the 2019 season, Yelich became the only player in Major League Baseball history to have consecutive seasons hitting .325 or higher with 35 or more homers and 20 or more steals.",
+        "fixed_from": "He is the only player in MLB history to have consecutive seasons with a batting average of .325 or higher, 35 or more home runs, and 20 or more stolen bases.",
+        "fix_reason": "spot check (task 2065): present-tense only-claim; dated, shortened"
       },
       {
         "type": "fact",
@@ -212,7 +214,8 @@
         "rejected": true
       }
     ],
-    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check",
+    "approved_by": "local read + Sonnet second read, task 2065"
   },
   "career_stats": [
     {

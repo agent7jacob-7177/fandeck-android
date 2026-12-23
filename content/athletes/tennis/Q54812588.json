@@ -1,7 +1,7 @@
 {
   "id": "Q54812588",
   "sport": "tennis",
-  "reviewed": false,
+  "reviewed": true,
   "name": "Jannik Sinner",
   "description": "Italian tennis player (born 2001)",
   "birth_date": "2001-08-16",
@@ -69,12 +69,6 @@
   ],
   "events": [
     {
-      "date": "2019-02",
-      "kind": "milestone",
-      "text": "Sinner won his first ATP Challenger title in Bergamo.",
-      "source_url": "https://en.wikipedia.org/wiki/Jannik_Sinner"
-    },
-    {
       "date": "2026",
       "kind": "record",
       "text": "Sinner won five consecutive ATP Masters 1000 titles, completing the career Golden Masters.",
@@ -95,7 +89,7 @@
     "https://commons.wikimedia.org/wiki/File:Jannik_Sinner_US_Open_2025_(cropped).jpg"
   ],
   "review": {
-    "status": "checked",
+    "status": "approved",
     "flags": [
       "record_claim"
     ],
@@ -132,7 +126,9 @@
       {
         "type": "event",
         "text": "Sinner won his first ATP Challenger title in Bergamo.",
-        "quote": "Sinner won his first ATP Challenger title in Bergamo in February 2019"
+        "quote": "Sinner won his first ATP Challenger title in Bergamo in February 2019",
+        "rejected": true,
+        "reason": "spot check (task 2065): Repeats fact 0"
       },
       {
         "type": "event",
@@ -168,7 +164,8 @@
         "quote": "He led Italy to back-to-back Davis Cup crowns in 2023 and 2024."
       }
     ],
-    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check",
+    "approved_by": "local read + Sonnet second read, task 2065"
   },
   "career_stats": [
     {

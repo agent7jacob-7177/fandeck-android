@@ -1,7 +1,7 @@
 {
   "id": "Q107207693",
   "sport": "tennis",
-  "reviewed": false,
+  "reviewed": true,
   "name": "Arthur Fils",
   "description": "French tennis player",
   "birth_date": "2004-06-12",
@@ -31,7 +31,7 @@
   "awards": [],
   "facts": [
     {
-      "text": "He won five ATP Tour singles titles, including the 2026 Cincinnati Open.",
+      "text": "Fils won a Masters 1000 title at the 2026 Cincinnati Open.",
       "source_url": "https://en.wikipedia.org/wiki/Arthur_Fils"
     },
     {
@@ -67,7 +67,7 @@
     "https://commons.wikimedia.org/wiki/File:Arthur_Fils_at_EFG_Swiss_Open_Gstaad_2023_Pic_Gordon_Simmonds.jpg"
   ],
   "review": {
-    "status": "checked",
+    "status": "approved",
     "flags": [
       "birth_place: Courcouronnes in the infobox, Bondoufle on Wikidata"
     ],
@@ -93,8 +93,10 @@
       },
       {
         "type": "fact",
-        "text": "He won five ATP Tour singles titles, including the 2026 Cincinnati Open.",
-        "quote": "Fils has won five ATP Tour singles titles, including a Masters 1000 event at the 2026 Cincinnati Open."
+        "text": "Fils won a Masters 1000 title at the 2026 Cincinnati Open.",
+        "quote": "Fils has won five ATP Tour singles titles, including a Masters 1000 event at the 2026 Cincinnati Open.",
+        "fixed_from": "He won five ATP Tour singles titles, including the 2026 Cincinnati Open.",
+        "fix_reason": "spot check (task 2065): undated title count would go stale"
       },
       {
         "type": "fact",
@@ -142,7 +144,8 @@
         "quote": "he has trained at the French National Training Center (indoor) of the French Tennis Federation just next to Stade Roland Garros since 2019."
       }
     ],
-    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check",
+    "approved_by": "local read + Sonnet second read, task 2065"
   },
   "career_stats": [
     {

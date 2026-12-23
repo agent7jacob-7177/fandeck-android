@@ -1,7 +1,7 @@
 {
   "id": "Q213812",
   "sport": "baseball",
-  "reviewed": false,
+  "reviewed": true,
   "name": "Babe Ruth",
   "description": "American baseball player (1895–1948)",
   "birth_date": "1895-02-06",
@@ -238,7 +238,7 @@
     "https://commons.wikimedia.org/wiki/File:Babe_Ruth,_1933.jpg"
   ],
   "review": {
-    "status": "checked",
+    "status": "approved",
     "flags": [
       "teams: Boston Braves is 1935–1935 in the infobox, ?–? on Wikidata",
       "awards: Major League Baseball Most Valuable Player Award (1) is only on Wikidata and left out",
@@ -295,7 +295,8 @@
         "quote": "With regular playing time, he broke the MLB single-season home run record in 1919 with 29."
       }
     ],
-    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check",
+    "approved_by": "local read + Sonnet second read, task 2065"
   },
   "career_stats": [
     {

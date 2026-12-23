@@ -1,7 +1,7 @@
 {
   "id": "Q17466583",
   "sport": "tennis",
-  "reviewed": false,
+  "reviewed": true,
   "name": "Naomi Osaka",
   "description": "Japanese tennis player (born 1997)",
   "birth_date": "1997-10-16",
@@ -60,15 +60,11 @@
   ],
   "facts": [
     {
-      "text": "Naomi Osaka is the first Asian player to hold the world No. 1 singles ranking.",
+      "text": "Naomi Osaka became the first Asian player to hold the world No. 1 singles ranking.",
       "source_url": "https://en.wikipedia.org/wiki/Naomi_Osaka"
     },
     {
-      "text": "Osaka has won four major singles titles: two at the Australian Open and two at the US Open.",
-      "source_url": "https://en.wikipedia.org/wiki/Naomi_Osaka"
-    },
-    {
-      "text": "She is the first Japanese player to win a major singles title.",
+      "text": "She became the first Japanese player to win a major singles title.",
       "source_url": "https://en.wikipedia.org/wiki/Naomi_Osaka"
     },
     {
@@ -107,25 +103,31 @@
     "https://commons.wikimedia.org/wiki/File:Naomi_Osaka_2017_Wimbledon.jpg"
   ],
   "review": {
-    "status": "checked",
+    "status": "approved",
     "flags": [
       "record_claim"
     ],
     "evidence": [
       {
         "type": "fact",
-        "text": "Naomi Osaka is the first Asian player to hold the world No. 1 singles ranking.",
-        "quote": "She has been ranked as the world No. 1 in women's singles by the Women's Tennis Association (WTA), the first Asian player to hold the top singles ranking."
+        "text": "Naomi Osaka became the first Asian player to hold the world No. 1 singles ranking.",
+        "quote": "She has been ranked as the world No. 1 in women's singles by the Women's Tennis Association (WTA), the first Asian player to hold the top singles ranking.",
+        "fixed_from": "Naomi Osaka is the first Asian player to hold the world No. 1 singles ranking.",
+        "fix_reason": "spot check (task 2065): Past event wording"
       },
       {
         "type": "fact",
         "text": "Osaka has won four major singles titles: two at the Australian Open and two at the US Open.",
-        "quote": "Osaka has won seven WTA Tour–level singles titles, including four majors: two each at the Australian Open and the US Open."
+        "quote": "Osaka has won seven WTA Tour–level singles titles, including four majors: two each at the Australian Open and the US Open.",
+        "rejected": true,
+        "reason": "spot check (task 2065): Running total for an active player goes out of date"
       },
       {
         "type": "fact",
-        "text": "She is the first Japanese player to win a major singles title.",
-        "quote": "She is the first Japanese player to win a major singles title."
+        "text": "She became the first Japanese player to win a major singles title.",
+        "quote": "She is the first Japanese player to win a major singles title.",
+        "fixed_from": "She is the first Japanese player to win a major singles title.",
+        "fix_reason": "spot check (task 2065): Past event wording"
       },
       {
         "type": "fact",
@@ -167,7 +169,8 @@
         "rejected": true
       }
     ],
-    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check",
+    "approved_by": "local read + Sonnet second read, task 2065"
   },
   "career_stats": [
     {

@@ -1,7 +1,7 @@
 {
   "id": "Q470774",
   "sport": "cricket",
-  "reviewed": false,
+  "reviewed": true,
   "name": "MS Dhoni",
   "description": "Indian cricket player (born 1981)",
   "birth_date": "1981-07-07",
@@ -147,7 +147,7 @@
     "https://commons.wikimedia.org/wiki/File:MS_Dhoni_2016.jpg"
   ],
   "review": {
-    "status": "checked",
+    "status": "approved",
     "flags": [
       "teams: Bihar cricket team is 1999–2004 in the infobox, 1999–2005 on Wikidata",
       "teams: Jharkhand cricket team is 2004–2017 in the infobox, 2004–present on Wikidata",
@@ -224,7 +224,8 @@
         "quote": "In June 2025, he was inducted into the ICC Cricket Hall of Fame."
       }
     ],
-    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check",
+    "approved_by": "local read + Sonnet second read, task 2065"
   },
   "career_stats": [
     {

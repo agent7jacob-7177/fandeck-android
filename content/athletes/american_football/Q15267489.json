@@ -1,7 +1,7 @@
 {
   "id": "Q15267489",
   "sport": "american_football",
-  "reviewed": false,
+  "reviewed": true,
   "name": "Aaron Donald",
   "description": "American football player (born 1991)",
   "birth_date": "1991-05-23",
@@ -200,26 +200,19 @@
       "source_url": "https://en.wikipedia.org/wiki/Aaron_Donald"
     },
     {
-      "text": "Donald retired in 2023 after 10 seasons with the Rams before returning in 2026.",
-      "source_url": "https://en.wikipedia.org/wiki/Aaron_Donald"
-    },
-    {
-      "text": "Donald won the NFL Defensive Player of the Year award three times, a record for the position.",
+      "text": "Donald played 10 seasons for the Rams, retired, and then returned to the team in 2026.",
       "source_url": "https://en.wikipedia.org/wiki/Aaron_Donald"
     },
     {
       "text": "Donald's jersey number 97 was retired by the University of Pittsburgh in 2025.",
       "source_url": "https://en.wikipedia.org/wiki/Aaron_Donald"
-    }
-  ],
-  "events": [
+    },
     {
-      "date": "2024-03-15",
-      "kind": "retirement",
-      "text": "Aaron Donald announced his retirement from the NFL.",
+      "text": "In 2018, Donald led the NFL with 20.5 sacks.",
       "source_url": "https://en.wikipedia.org/wiki/Aaron_Donald"
     }
   ],
+  "events": [],
   "links": {
     "wikipedia": "https://en.wikipedia.org/wiki/Aaron_Donald",
     "x": "AaronDonald97"
@@ -230,7 +223,7 @@
     "https://commons.wikimedia.org/wiki/File:Aaron_Donald_2014_combine.jpg"
   ],
   "review": {
-    "status": "checked",
+    "status": "approved",
     "flags": [
       "teams: Los Angeles Rams 2014–2023 is only in the infobox",
       "teams: Los Angeles Rams 2026–present is only in the infobox",
@@ -252,13 +245,17 @@
       },
       {
         "type": "fact",
-        "text": "Donald retired in 2023 after 10 seasons with the Rams before returning in 2026.",
-        "quote": "Donald spent his first 10 seasons with the franchise before retiring in 2023, but returned in 2026."
+        "text": "Donald played 10 seasons for the Rams, retired, and then returned to the team in 2026.",
+        "quote": "Donald spent his first 10 seasons with the franchise before retiring in 2023, but returned in 2026.",
+        "fixed_from": "Donald retired in 2023 after 10 seasons with the Rams before returning in 2026.",
+        "fix_reason": "spot check (task 2065): retirement was announced in 2024, so retired in 2023 misleads"
       },
       {
         "type": "fact",
         "text": "Donald won the NFL Defensive Player of the Year award three times, a record for the position.",
-        "quote": "He has been named Defensive Player of the Year a record three times"
+        "quote": "He has been named Defensive Player of the Year a record three times",
+        "rejected": true,
+        "reason": "spot check (task 2065): present-perfect record with no date; dated facts added"
       },
       {
         "type": "fact",
@@ -292,10 +289,18 @@
       {
         "type": "event",
         "text": "Aaron Donald announced his retirement from the NFL.",
-        "quote": "On March 15, 2024, Donald announced his retirement on social media."
+        "quote": "On March 15, 2024, Donald announced his retirement on social media.",
+        "rejected": true,
+        "reason": "spot check (task 2065): repeats fact 1 (retirement)"
+      },
+      {
+        "type": "fact",
+        "text": "In 2018, Donald led the NFL with 20.5 sacks.",
+        "quote": "Donald finished the 2018 season with 59 combined tackles (41 solo), a league-leading 20.5 sacks"
       }
     ],
-    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check",
+    "approved_by": "local read + Sonnet second read, task 2065"
   },
   "career_stats": [
     {

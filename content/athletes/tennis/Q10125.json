@@ -1,7 +1,7 @@
 {
   "id": "Q10125",
   "sport": "tennis",
-  "reviewed": false,
+  "reviewed": true,
   "name": "Andy Murray",
   "description": "British tennis player",
   "birth_date": "1987-05-15",
@@ -99,7 +99,7 @@
     "https://commons.wikimedia.org/wiki/File:2015_Australian_Open_-_Andy_Murray_12_(cropped).jpg"
   ],
   "review": {
-    "status": "checked",
+    "status": "approved",
     "flags": [
       "countries: Great Britain in the infobox, United Kingdom on Wikidata",
       "birth_place: Glasgow in the infobox, Chiriquí Province on Wikidata",
@@ -178,7 +178,8 @@
         "quote": "In September 2004, he won the Junior US Open"
       }
     ],
-    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check",
+    "approved_by": "local read + Sonnet second read, task 2065"
   },
   "career_stats": [
     {

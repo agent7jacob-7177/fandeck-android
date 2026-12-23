@@ -1,7 +1,7 @@
 {
   "id": "Q41421",
   "sport": "basketball",
-  "reviewed": false,
+  "reviewed": true,
   "name": "Michael Jordan",
   "description": "American basketball player and businessman (born 1963)",
   "birth_date": "1963-02-17",
@@ -550,11 +550,7 @@
       "source_url": "https://en.wikipedia.org/wiki/Michael_Jordan"
     },
     {
-      "text": "Jordan holds the NBA records for career regular season scoring average (30.1 points per game) and career playoff scoring average (33.4 points per game).",
-      "source_url": "https://en.wikipedia.org/wiki/Michael_Jordan"
-    },
-    {
-      "text": "Jordan won six Finals MVP awards and ten scoring titles, both of which are all-time records.",
+      "text": "Jordan won six Finals MVP awards and 10 NBA scoring titles.",
       "source_url": "https://en.wikipedia.org/wiki/Michael_Jordan"
     },
     {
@@ -600,7 +596,7 @@
     "https://commons.wikimedia.org/wiki/File:Michael_Jordan_in_2014.jpg"
   ],
   "review": {
-    "status": "checked",
+    "status": "approved",
     "flags": [
       "teams: North Carolina Tar Heels men's basketball 1981–1984 is only on Wikidata",
       "teams: Scottsdale Scorpions 1994–1994 is only on Wikidata",
@@ -624,12 +620,16 @@
       {
         "type": "fact",
         "text": "Jordan holds the NBA records for career regular season scoring average (30.1 points per game) and career playoff scoring average (33.4 points per game).",
-        "quote": "He holds the NBA records for career regular season scoring average (30.1 points per game) and career playoff scoring average (33.4 points per game)."
+        "quote": "He holds the NBA records for career regular season scoring average (30.1 points per game) and career playoff scoring average (33.4 points per game).",
+        "rejected": true,
+        "reason": "spot check (task 2065): undated standing records"
       },
       {
         "type": "fact",
-        "text": "Jordan won six Finals MVP awards and ten scoring titles, both of which are all-time records.",
-        "quote": "Jordan's individual NBA accolades include six Finals Most Valuable Player (MVP) awards, 10 scoring titles (both all-time records)"
+        "text": "Jordan won six Finals MVP awards and 10 NBA scoring titles.",
+        "quote": "Jordan's individual NBA accolades include six Finals Most Valuable Player (MVP) awards, 10 scoring titles (both all-time records)",
+        "fixed_from": "Jordan won six Finals MVP awards and ten scoring titles, both of which are all-time records.",
+        "fix_reason": "spot check (task 2065): drops the all-time record claim"
       },
       {
         "type": "fact",
@@ -669,7 +669,8 @@
         "quote": "Jordan retired for the second time on January 13, 1999."
       }
     ],
-    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check",
+    "approved_by": "local read + Sonnet second read, task 2065"
   },
   "career_stats": [
     {

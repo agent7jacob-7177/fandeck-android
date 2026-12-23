@@ -1,7 +1,7 @@
 {
   "id": "Q71741046",
   "sport": "cricket",
-  "reviewed": false,
+  "reviewed": true,
   "name": "Phoebe Litchfield",
   "description": "Australian cricketer",
   "birth_date": "2003-04-18",
@@ -95,7 +95,7 @@
       "source_url": "https://en.wikipedia.org/wiki/Phoebe_Litchfield"
     },
     {
-      "text": "Litchfield is the first Australian women's cricketer to start their ODI career with back to back 50s.",
+      "text": "Litchfield became the first Australian women's cricketer to start their ODI career with back to back 50s.",
       "source_url": "https://en.wikipedia.org/wiki/Phoebe_Litchfield"
     }
   ],
@@ -109,7 +109,7 @@
     "https://commons.wikimedia.org/wiki/File:2022%E2%80%9323_WBBL_ST_v_MS_22-10-23_Litchfield_(02)_(cropped).jpg"
   ],
   "review": {
-    "status": "checked",
+    "status": "approved",
     "flags": [
       "teams: New South Wales Breakers 2019–present is only in the infobox",
       "teams: Sydney Thunder 2019–present is only in the infobox",
@@ -181,11 +181,14 @@
       },
       {
         "type": "fact",
-        "text": "Litchfield is the first Australian women's cricketer to start their ODI career with back to back 50s.",
-        "quote": "Litchfield became the first Australian women's cricketer to start their ODI career with back to back 50s, hitting 67 (not out)."
+        "text": "Litchfield became the first Australian women's cricketer to start their ODI career with back to back 50s.",
+        "quote": "Litchfield became the first Australian women's cricketer to start their ODI career with back to back 50s, hitting 67 (not out).",
+        "fixed_from": "Litchfield is the first Australian women's cricketer to start their ODI career with back to back 50s.",
+        "fix_reason": "spot check (task 2065): past tense"
       }
     ],
-    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check",
+    "approved_by": "local read + Sonnet second read, task 2065"
   },
   "career_stats": [
     {

@@ -1,7 +1,7 @@
 {
   "id": "Q21622022",
   "sport": "tennis",
-  "reviewed": false,
+  "reviewed": true,
   "name": "Daniil Medvedev",
   "description": "Russian tennis player",
   "birth_date": "1996-02-11",
@@ -46,17 +46,13 @@
     {
       "text": "Medvedev became the world No. 1 for the first time in 2022.",
       "source_url": "https://en.wikipedia.org/wiki/Daniil_Medvedev"
-    },
-    {
-      "text": "Medvedev married Daria Chernyshkova on 12 September 2018.",
-      "source_url": "https://en.wikipedia.org/wiki/Daniil_Medvedev"
     }
   ],
   "events": [
     {
       "date": "2018",
       "kind": "record",
-      "text": "Medvedev finished the season with the most hard court match wins (38) on the ATP Tour.",
+      "text": "Medvedev finished 2018 with the most hard court match wins of any player on the ATP Tour (38 wins).",
       "source_url": "https://en.wikipedia.org/wiki/Daniil_Medvedev"
     }
   ],
@@ -71,7 +67,7 @@
     "https://commons.wikimedia.org/wiki/File:Danill_Medvedev_Miami_2019_(cropped).jpg"
   ],
   "review": {
-    "status": "checked",
+    "status": "approved",
     "flags": [
       "record_claim"
     ],
@@ -114,8 +110,10 @@
       },
       {
         "type": "event",
-        "text": "Medvedev finished the season with the most hard court match wins (38) on the ATP Tour.",
-        "quote": "Medvedev finished 2018 with the most hard court match wins of any player on the ATP Tour (38 wins)."
+        "text": "Medvedev finished 2018 with the most hard court match wins of any player on the ATP Tour (38 wins).",
+        "quote": "Medvedev finished 2018 with the most hard court match wins of any player on the ATP Tour (38 wins).",
+        "fixed_from": "Medvedev finished the season with the most hard court match wins (38) on the ATP Tour.",
+        "fix_reason": "spot check (task 2065): Adds the season to the record"
       },
       {
         "type": "event",
@@ -148,10 +146,13 @@
       {
         "type": "fact",
         "text": "Medvedev married Daria Chernyshkova on 12 September 2018.",
-        "quote": "Medvedev married Daria Chernyshkova, a Moscow State University graduate and former juniors tennis player, in Moscow on 12 September 2018."
+        "quote": "Medvedev married Daria Chernyshkova, a Moscow State University graduate and former juniors tennis player, in Moscow on 12 September 2018.",
+        "rejected": true,
+        "reason": "spot check (task 2065): Marriage"
       }
     ],
-    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check",
+    "approved_by": "local read + Sonnet second read, task 2065"
   },
   "career_stats": [
     {

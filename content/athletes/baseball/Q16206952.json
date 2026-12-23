@@ -1,7 +1,7 @@
 {
   "id": "Q16206952",
   "sport": "baseball",
-  "reviewed": false,
+  "reviewed": true,
   "name": "Alex Bregman",
   "description": "American baseball player (born 1994)",
   "birth_date": "1994-03-30",
@@ -147,7 +147,7 @@
     "https://commons.wikimedia.org/wiki/File:Alex_Bregman_during_his_at-bat,_March_2,_2019_(cropped_2).jpg"
   ],
   "review": {
-    "status": "checked",
+    "status": "approved",
     "flags": [
       "positions: third baseman in the infobox, infielder on Wikidata",
       "teams: LSU Tigers baseball 2013–2015 is only on Wikidata",
@@ -215,7 +215,8 @@
         "rejected": true
       }
     ],
-    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check",
+    "approved_by": "local read + Sonnet second read, task 2065"
   },
   "career_stats": [
     {

@@ -1,7 +1,7 @@
 {
   "id": "Q108602387",
   "sport": "american_football",
-  "reviewed": false,
+  "reviewed": true,
   "name": "Kenneth Walker III",
   "description": "American football player (born 2000)",
   "birth_date": "2000-10-20",
@@ -113,7 +113,7 @@
     "https://commons.wikimedia.org/wiki/File:Kenneth_Walker_III_being_interviewed_by_Time2Football_2026_(cropped).png"
   ],
   "review": {
-    "status": "checked",
+    "status": "approved",
     "flags": [
       "teams: Seattle Seahawks 2022–2025 is only in the infobox",
       "teams: Kansas City Chiefs 2026–present is only in the infobox",
@@ -172,7 +172,8 @@
         "quote": "Nicknamed \"K9\", he played college football for the Wake Forest Demon Deacons and Michigan State Spartans, winning the Walter Camp and Doak Walker Awards in 2021."
       }
     ],
-    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check",
+    "approved_by": "local read + Sonnet second read, task 2065"
   },
   "career_stats": [
     {

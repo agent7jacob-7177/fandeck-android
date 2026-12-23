@@ -1,7 +1,7 @@
 {
   "id": "Q111112050",
   "sport": "baseball",
-  "reviewed": false,
+  "reviewed": true,
   "name": "Elly De La Cruz",
   "description": "Dominican baseball player (born 2002)",
   "birth_date": "2002-01-11",
@@ -63,7 +63,7 @@
       "source_url": "https://en.wikipedia.org/wiki/Elly_De_La_Cruz"
     },
     {
-      "text": "He led the MLB league in stolen bases during the 2024 season.",
+      "text": "De La Cruz led the league in stolen bases in 2024.",
       "source_url": "https://en.wikipedia.org/wiki/Elly_De_La_Cruz"
     },
     {
@@ -76,12 +76,6 @@
     }
   ],
   "events": [
-    {
-      "date": "2018-07-02",
-      "kind": "other",
-      "text": "De La Cruz signed with the Cincinnati Reds as an international free agent.",
-      "source_url": "https://en.wikipedia.org/wiki/Elly_De_La_Cruz"
-    },
     {
       "date": "2023-06-06",
       "kind": "debut",
@@ -100,7 +94,7 @@
     "https://commons.wikimedia.org/wiki/File:Elly_De_La_Cruz_(52871797088)_(cropped).jpg"
   ],
   "review": {
-    "status": "checked",
+    "status": "approved",
     "flags": [
       "awards: Major League Baseball All-Star Game (2) is only on Wikidata and left out"
     ],
@@ -112,8 +106,10 @@
       },
       {
         "type": "fact",
-        "text": "He led the MLB league in stolen bases during the 2024 season.",
-        "quote": "He led the league in stolen bases in 2024"
+        "text": "De La Cruz led the league in stolen bases in 2024.",
+        "quote": "He led the league in stolen bases in 2024",
+        "fixed_from": "He led the MLB league in stolen bases during the 2024 season.",
+        "fix_reason": "spot check (task 2065): awkward 'MLB league'"
       },
       {
         "type": "fact",
@@ -128,7 +124,9 @@
       {
         "type": "event",
         "text": "De La Cruz signed with the Cincinnati Reds as an international free agent.",
-        "quote": "On July 2, 2018, De La Cruz signed with the Cincinnati Reds as an international free agent."
+        "quote": "On July 2, 2018, De La Cruz signed with the Cincinnati Reds as an international free agent.",
+        "rejected": true,
+        "reason": "spot check (task 2065): repeats another item"
       },
       {
         "type": "event",
@@ -154,7 +152,8 @@
         "rejected": true
       }
     ],
-    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check",
+    "approved_by": "local read + Sonnet second read, task 2065"
   },
   "career_stats": [
     {

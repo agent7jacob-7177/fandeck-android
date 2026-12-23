@@ -1,7 +1,7 @@
 {
   "id": "Q650445",
   "sport": "baseball",
-  "reviewed": false,
+  "reviewed": true,
   "name": "Zack Wheeler",
   "description": "American professional baseball player (born 1990)",
   "birth_date": "1990-05-30",
@@ -97,13 +97,13 @@
       "source_url": "https://en.wikipedia.org/wiki/Zack_Wheeler"
     },
     {
-      "text": "Wheeler announced he will retire from baseball when his contract with the Phillies expires following the 2027 season.",
+      "text": "Wheeler was named an All-Star in 2021, 2024 and 2025.",
       "source_url": "https://en.wikipedia.org/wiki/Zack_Wheeler"
     }
   ],
   "events": [
     {
-      "date": "2009-06",
+      "date": "2009",
       "kind": "other",
       "text": "Wheeler pitched a no-hitter against Mill Creek High School during the second round of the 2009 Class 5A state playoffs.",
       "source_url": "https://en.wikipedia.org/wiki/Zack_Wheeler"
@@ -126,7 +126,7 @@
     "https://commons.wikimedia.org/wiki/File:Zack_Wheeler_on_July_25,_2013.jpg"
   ],
   "review": {
-    "status": "checked",
+    "status": "approved",
     "flags": [
       "teams: New York Mets has 2 spell(s) in the infobox (2013–2014, 2017–2019) and 1 on Wikidata (2013–2019)",
       "awards: Major League Baseball All-Star Game (3) is only on Wikidata and left out",
@@ -159,12 +159,16 @@
       {
         "type": "fact",
         "text": "Wheeler announced he will retire from baseball when his contract with the Phillies expires following the 2027 season.",
-        "quote": "Wheeler has announced that he will retire from baseball when his contract with the Phillies expires following the 2027 season."
+        "quote": "Wheeler has announced that he will retire from baseball when his contract with the Phillies expires following the 2027 season.",
+        "rejected": true,
+        "reason": "spot check (task 2065): future retirement plan, goes stale"
       },
       {
         "type": "event",
         "text": "Wheeler pitched a no-hitter against Mill Creek High School during the second round of the 2009 Class 5A state playoffs.",
-        "quote": "During the second round of 2009 Class 5A state playoffs, Wheeler pitched his first no-hitter, against Mill Creek High School."
+        "quote": "During the second round of 2009 Class 5A state playoffs, Wheeler pitched his first no-hitter, against Mill Creek High School.",
+        "fixed_from": "Wheeler pitched a no-hitter against Mill Creek High School during the second round of the 2009 Class 5A state playoffs.",
+        "fix_reason": "spot check (task 2065): month not in quote"
       },
       {
         "type": "event",
@@ -188,9 +192,15 @@
         "text": "Wheeler underwent season-ending thoracic outlet decompression surgery after being diagnosed with venous thoracic outlet syndrome.",
         "quote": "On August 23, he was officially diagnosed with venous thoracic outlet syndrome and underwent season-ending thoracic outlet decompression surgery.",
         "rejected": true
+      },
+      {
+        "type": "fact",
+        "text": "Wheeler was named an All-Star in 2021, 2024 and 2025.",
+        "quote": "being named an All-Star in 2021, 2024, and 2025"
       }
     ],
-    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check",
+    "approved_by": "local read + Sonnet second read, task 2065"
   },
   "career_stats": [
     {

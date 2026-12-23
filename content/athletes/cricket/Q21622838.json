@@ -1,7 +1,7 @@
 {
   "id": "Q21622838",
   "sport": "cricket",
-  "reviewed": false,
+  "reviewed": true,
   "name": "Deepti Sharma",
   "description": "Indian woman cricketer",
   "birth_date": "1997-08-24",
@@ -151,15 +151,15 @@
   ],
   "facts": [
     {
-      "text": "Deepti Sharma is an all-rounder who bats left-handed and bowls right-arm off break.",
-      "source_url": "https://en.wikipedia.org/wiki/Deepti_Sharma"
-    },
-    {
       "text": "Sharma made her ODI International debut in 2014 against South Africa in Bengaluru.",
       "source_url": "https://en.wikipedia.org/wiki/Deepti_Sharma"
     },
     {
       "text": "In January 2025, Sharma was appointed as Deputy Superintendent of Police in Uttar Pradesh Police under the sports quota.",
+      "source_url": "https://en.wikipedia.org/wiki/Deepti_Sharma"
+    },
+    {
+      "text": "In March 2024, Deepti Sharma became the first Indian bowler to take a hat-trick in the WPL.",
       "source_url": "https://en.wikipedia.org/wiki/Deepti_Sharma"
     }
   ],
@@ -199,7 +199,7 @@
     "https://commons.wikimedia.org/wiki/File:2020_ICC_W_T20_WC_I_v_B_02-24_Sharma_(02).jpg"
   ],
   "review": {
-    "status": "checked",
+    "status": "approved",
     "flags": [
       "teams: India national cricket team ?–? on Wikidata left out, the infobox names another national side",
       "teams: Uttar Pradesh women's cricket team 2014–2017 is only in the infobox",
@@ -221,7 +221,9 @@
       {
         "type": "fact",
         "text": "Deepti Sharma is an all-rounder who bats left-handed and bowls right-arm off break.",
-        "quote": "She is an all-rounder who bats left-handed and bowls right-arm off break."
+        "quote": "She is an all-rounder who bats left-handed and bowls right-arm off break.",
+        "rejected": true,
+        "reason": "spot check (task 2065): present-tense role"
       },
       {
         "type": "fact",
@@ -266,9 +268,15 @@
         "type": "event",
         "text": "Sharma became the first cricketer to record the double of 200 runs and 20 wickets in a single World Cup edition during the 2025 Women's Cricket World Cup.",
         "quote": "She was named as Player of the Tournament in the 2025 Women's Cricket World Cup, and scored 215 runs and took 22 wickets in 9 matches, becoming the first cricketer (male or female) to record the double of 200 runs and 20 wickets in a single World Cup edition."
+      },
+      {
+        "type": "fact",
+        "text": "In March 2024, Deepti Sharma became the first Indian bowler to take a hat-trick in the WPL.",
+        "quote": "On 8 March 2024, she became the first Indian bowler to take a hat-trick in the WPL"
       }
     ],
-    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check",
+    "approved_by": "local read + Sonnet second read, task 2065"
   },
   "career_stats": [
     {

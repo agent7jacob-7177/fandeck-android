@@ -1,7 +1,7 @@
 {
   "id": "Q26923572",
   "sport": "american_football",
-  "reviewed": false,
+  "reviewed": true,
   "name": "Jalen Hurts",
   "description": "American football player (born 1998)",
   "birth_date": "1998-08-07",
@@ -122,15 +122,11 @@
     {
       "text": "Hurts signed a five-year contract extension worth $255 million on April 17, 2023.",
       "source_url": "https://en.wikipedia.org/wiki/Jalen_Hurts"
-    },
-    {
-      "text": "Hurts married Bryonna \"Bry\" Rivera Burrows on June 14, 2025.",
-      "source_url": "https://en.wikipedia.org/wiki/Jalen_Hurts"
     }
   ],
   "events": [
     {
-      "date": "2020-12-08",
+      "date": "2020-12",
       "kind": "debut",
       "text": "Hurts made his first NFL start, leading the Eagles to a 24–21 win over the New Orleans Saints.",
       "source_url": "https://en.wikipedia.org/wiki/Jalen_Hurts"
@@ -147,7 +143,7 @@
     "https://commons.wikimedia.org/wiki/File:Jalen_Hurts_11-14-22_(cropped).jpg"
   ],
   "review": {
-    "status": "checked",
+    "status": "approved",
     "flags": [
       "teams: Philadelphia Eagles is 2020–present in the infobox, ?–? on Wikidata",
       "teams: Alabama Crimson Tide football 2016–2018 is only on Wikidata",
@@ -179,7 +175,9 @@
       {
         "type": "fact",
         "text": "Hurts married Bryonna \"Bry\" Rivera Burrows on June 14, 2025.",
-        "quote": "On June 14, 2025, Hurts married Bryonna \"Bry\" Rivera Burrows, his college sweetheart."
+        "quote": "On June 14, 2025, Hurts married Bryonna \"Bry\" Rivera Burrows, his college sweetheart.",
+        "rejected": true,
+        "reason": "spot check (task 2065): marriage"
       },
       {
         "type": "event",
@@ -202,7 +200,9 @@
       {
         "type": "event",
         "text": "Hurts made his first NFL start, leading the Eagles to a 24–21 win over the New Orleans Saints.",
-        "quote": "On December 8, 2020, Hurts was named the starter for their Week 14 game against the New Orleans Saints. In his first NFL start, Hurts completed 17 of 30 passing attempts for 167 passing yards and one touchdown, leading the Eagles to a 24–21 win."
+        "quote": "On December 8, 2020, Hurts was named the starter for their Week 14 game against the New Orleans Saints. In his first NFL start, Hurts completed 17 of 30 passing attempts for 167 passing yards and one touchdown, leading the Eagles to a 24–21 win.",
+        "fixed_from": "Hurts made his first NFL start, leading the Eagles to a 24–21 win over the New Orleans Saints.",
+        "fix_reason": "spot check (task 2065): Dec 8 is when he was named starter, not the game day"
       },
       {
         "type": "event",
@@ -211,7 +211,8 @@
         "rejected": true
       }
     ],
-    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check",
+    "approved_by": "local read + Sonnet second read, task 2065"
   },
   "career_stats": [
     {

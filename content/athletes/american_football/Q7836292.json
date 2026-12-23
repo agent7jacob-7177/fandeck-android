@@ -1,7 +1,7 @@
 {
   "id": "Q7836292",
   "sport": "american_football",
-  "reviewed": false,
+  "reviewed": true,
   "name": "Travis Kelce",
   "description": "American football player (born 1989)",
   "birth_date": "1989-10-05",
@@ -142,7 +142,7 @@
       "source_url": "https://en.wikipedia.org/wiki/Travis_Kelce"
     },
     {
-      "text": "Kelce holds the NFL record for most receiving yards by a tight end in a single season with 1,416 yards set in 2020.",
+      "text": "In 2020, Kelce set a single-season record for a tight end with 1,416 receiving yards.",
       "source_url": "https://en.wikipedia.org/wiki/Travis_Kelce"
     },
     {
@@ -156,15 +156,9 @@
   ],
   "events": [
     {
-      "date": "2013-04-27",
-      "kind": "debut",
-      "text": "Travis Kelce was selected by the Kansas City Chiefs in the third round (63rd pick overall) of the 2013 NFL draft.",
-      "source_url": "https://en.wikipedia.org/wiki/Travis_Kelce"
-    },
-    {
       "date": "2013-10-12",
       "kind": "injury",
-      "text": "Kelce was placed on injured reserve after undergoing microfracture surgery on his knee.",
+      "text": "Kelce was placed on injured reserve after knee surgery.",
       "source_url": "https://en.wikipedia.org/wiki/Travis_Kelce"
     },
     {
@@ -186,7 +180,7 @@
     "https://commons.wikimedia.org/wiki/File:Travis_Kelce_in_the_Oval_Office_of_the_White_House_on_June_5,_2023_-_P20230605AS-0902_(cropped).jpg"
   ],
   "review": {
-    "status": "checked",
+    "status": "approved",
     "flags": [
       "teams: Cincinnati Bearcats football 2008–2012 is only on Wikidata",
       "record_claim"
@@ -199,8 +193,10 @@
       },
       {
         "type": "fact",
-        "text": "Kelce holds the NFL record for most receiving yards by a tight end in a single season with 1,416 yards set in 2020.",
-        "quote": "He holds the record for most receiving yards by a tight end in a single season with 1,416 in 2020"
+        "text": "In 2020, Kelce set a single-season record for a tight end with 1,416 receiving yards.",
+        "quote": "He holds the record for most receiving yards by a tight end in a single season with 1,416 in 2020",
+        "fixed_from": "Kelce holds the NFL record for most receiving yards by a tight end in a single season with 1,416 yards set in 2020.",
+        "fix_reason": "spot check (task 2065): present-tense record reworded as dated past event"
       },
       {
         "type": "fact",
@@ -215,12 +211,16 @@
       {
         "type": "event",
         "text": "Travis Kelce was selected by the Kansas City Chiefs in the third round (63rd pick overall) of the 2013 NFL draft.",
-        "quote": "Kelce was selected by the Kansas City Chiefs in the third round (63rd pick overall) of the 2013 NFL draft."
+        "quote": "Kelce was selected by the Kansas City Chiefs in the third round (63rd pick overall) of the 2013 NFL draft.",
+        "rejected": true,
+        "reason": "spot check (task 2065): repeats fact 0"
       },
       {
         "type": "event",
-        "text": "Kelce was placed on injured reserve after undergoing microfracture surgery on his knee.",
-        "quote": "Kelce was placed on injured reserve on October 12, 2013, after having a microfracture surgery performed on his knee."
+        "text": "Kelce was placed on injured reserve after knee surgery.",
+        "quote": "Kelce was placed on injured reserve on October 12, 2013, after having a microfracture surgery performed on his knee.",
+        "fixed_from": "Kelce was placed on injured reserve after undergoing microfracture surgery on his knee.",
+        "fix_reason": "gentler wording for children"
       },
       {
         "type": "event",
@@ -240,7 +240,8 @@
         "quote": "Kelce announced on February 27, 2025, that he would play in the 2025 season in his final year under contract with Kansas City."
       }
     ],
-    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check",
+    "approved_by": "local read + Sonnet second read, task 2065"
   },
   "career_stats": [
     {

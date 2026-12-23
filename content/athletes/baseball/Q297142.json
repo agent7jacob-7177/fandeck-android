@@ -1,7 +1,7 @@
 {
   "id": "Q297142",
   "sport": "baseball",
-  "reviewed": false,
+  "reviewed": true,
   "name": "Joe DiMaggio",
   "description": "American baseball player (1914–1999)",
   "birth_date": "1914-11-25",
@@ -221,7 +221,7 @@
     "https://commons.wikimedia.org/wiki/File:1939_Playball_Joe_Dimaggio_(minus_halftone).jpg"
   ],
   "review": {
-    "status": "checked",
+    "status": "approved",
     "flags": [
       "awards: Major League Baseball Most Valuable Player Award (3) is only on Wikidata and left out"
     ],
@@ -276,7 +276,8 @@
         "quote": "DiMaggio announced his retirement at age 37 on December 11, 1951."
       }
     ],
-    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check",
+    "approved_by": "local read + Sonnet second read, task 2065"
   },
   "career_stats": [
     {

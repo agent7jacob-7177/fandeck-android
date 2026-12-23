@@ -1,7 +1,7 @@
 {
   "id": "Q20752045",
   "sport": "tennis",
-  "reviewed": false,
+  "reviewed": true,
   "name": "Félix Auger-Aliassime",
   "description": "Canadian tennis player",
   "birth_date": "2000-08-08",
@@ -41,19 +41,9 @@
     {
       "text": "He won the boys' singles title at the 2016 US Open.",
       "source_url": "https://en.wikipedia.org/wiki/F%C3%A9lix_Auger-Aliassime"
-    },
-    {
-      "text": "Auger-Aliassime won nine ATP Tour singles titles and one doubles title.",
-      "source_url": "https://en.wikipedia.org/wiki/F%C3%A9lix_Auger-Aliassime"
     }
   ],
   "events": [
-    {
-      "date": "2016-09",
-      "kind": "milestone",
-      "text": "He won the boys' singles title at the US Open.",
-      "source_url": "https://en.wikipedia.org/wiki/F%C3%A9lix_Auger-Aliassime"
-    },
     {
       "date": "2022-01-10",
       "kind": "record",
@@ -73,7 +63,7 @@
     "https://commons.wikimedia.org/wiki/File:Auger_Aliassime_RG21_(91)_(51377187345).jpg"
   ],
   "review": {
-    "status": "checked",
+    "status": "approved",
     "flags": [
       "record_claim"
     ],
@@ -111,7 +101,9 @@
       {
         "type": "event",
         "text": "He won the boys' singles title at the US Open.",
-        "quote": "At the US Open in September 2016, he won the boys' singles title"
+        "quote": "At the US Open in September 2016, he won the boys' singles title",
+        "rejected": true,
+        "reason": "spot check (task 2065): Repeats fact 2"
       },
       {
         "type": "event",
@@ -143,10 +135,13 @@
       {
         "type": "fact",
         "text": "Auger-Aliassime won nine ATP Tour singles titles and one doubles title.",
-        "quote": "Auger-Aliassime has won nine ATP Tour singles titles and one doubles title."
+        "quote": "Auger-Aliassime has won nine ATP Tour singles titles and one doubles title.",
+        "rejected": true,
+        "reason": "spot check (task 2065): Running title total for an active player goes out of date"
       }
     ],
-    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check",
+    "approved_by": "local read + Sonnet second read, task 2065"
   },
   "career_stats": [
     {

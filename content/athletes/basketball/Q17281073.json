@@ -1,7 +1,7 @@
 {
   "id": "Q17281073",
   "sport": "basketball",
-  "reviewed": false,
+  "reviewed": true,
   "name": "Nikola Jokić",
   "description": "Serbian basketball player (born 1995)",
   "birth_date": "1995-02-19",
@@ -198,12 +198,6 @@
   ],
   "events": [
     {
-      "date": "2014-06-26",
-      "kind": "other",
-      "text": "Jokić was selected by the Denver Nuggets with the 41st overall pick in the 2014 NBA draft.",
-      "source_url": "https://en.wikipedia.org/wiki/Nikola_Joki%C4%87"
-    },
-    {
       "date": "2015-03-26",
       "kind": "milestone",
       "text": "Jokić was named the Adriatic League regular season MVP.",
@@ -222,7 +216,7 @@
     "https://commons.wikimedia.org/wiki/File:Nikola_Jokic_free_throw_(cropped).jpg"
   ],
   "review": {
-    "status": "checked",
+    "status": "approved",
     "flags": [
       "teams: Serbia men's national basketball team ?–? is only on Wikidata and left out",
       "awards: NBA Most Valuable Player Award (3) is only on Wikidata and left out",
@@ -260,7 +254,9 @@
       {
         "type": "event",
         "text": "Jokić was selected by the Denver Nuggets with the 41st overall pick in the 2014 NBA draft.",
-        "quote": "On June 26, 2014, Jokić was selected by the Denver Nuggets with the 41st overall pick in the 2014 NBA draft."
+        "quote": "On June 26, 2014, Jokić was selected by the Denver Nuggets with the 41st overall pick in the 2014 NBA draft.",
+        "rejected": true,
+        "reason": "spot check (task 2065): repeats fact 0"
       },
       {
         "type": "event",
@@ -286,7 +282,8 @@
         "rejected": true
       }
     ],
-    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check",
+    "approved_by": "local read + Sonnet second read, task 2065"
   },
   "career_stats": [
     {

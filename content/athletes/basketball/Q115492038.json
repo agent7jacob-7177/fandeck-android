@@ -1,7 +1,7 @@
 {
   "id": "Q115492038",
   "sport": "basketball",
-  "reviewed": false,
+  "reviewed": true,
   "name": "Cooper Flagg",
   "description": "American basketball player (born 2006)",
   "birth_date": "2006-12-21",
@@ -143,7 +143,7 @@
       "source_url": "https://en.wikipedia.org/wiki/Cooper_Flagg"
     },
     {
-      "text": "Flagg recorded the first career triple-double of his NBA career with 19 points, 13 rebounds, and 13 assists against the Philadelphia 76ers.",
+      "text": "Flagg recorded his first NBA triple-double, with 19 points, 13 rebounds and 13 assists against the Philadelphia 76ers.",
       "source_url": "https://en.wikipedia.org/wiki/Cooper_Flagg"
     }
   ],
@@ -172,7 +172,7 @@
     "https://commons.wikimedia.org/wiki/File:Duke_at_UNC,_Mar_2025,_Flagg.jpg"
   ],
   "review": {
-    "status": "checked",
+    "status": "approved",
     "flags": [
       "teams: Duke Blue Devils men's basketball 2024–2025 is only on Wikidata"
     ],
@@ -202,8 +202,10 @@
       },
       {
         "type": "fact",
-        "text": "Flagg recorded the first career triple-double of his NBA career with 19 points, 13 rebounds, and 13 assists against the Philadelphia 76ers.",
-        "quote": "On December 17, Flagg recorded his first career triple-double with 19 points, 13 rebounds, and 13 assists in a 111–108 loss to the Philadelphia 76ers."
+        "text": "Flagg recorded his first NBA triple-double, with 19 points, 13 rebounds and 13 assists against the Philadelphia 76ers.",
+        "quote": "On December 17, Flagg recorded his first career triple-double with 19 points, 13 rebounds, and 13 assists in a 111–108 loss to the Philadelphia 76ers.",
+        "fixed_from": "Flagg recorded the first career triple-double of his NBA career with 19 points, 13 rebounds, and 13 assists against the Philadelphia 76ers.",
+        "fix_reason": "spot check (task 2065): removed doubled wording"
       },
       {
         "type": "event",
@@ -234,7 +236,8 @@
         "rejected": true
       }
     ],
-    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check",
+    "approved_by": "local read + Sonnet second read, task 2065"
   },
   "career_stats": [
     {

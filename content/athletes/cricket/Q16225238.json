@@ -1,7 +1,7 @@
 {
   "id": "Q16225238",
   "sport": "cricket",
-  "reviewed": false,
+  "reviewed": true,
   "name": "Kagiso Rabada",
   "description": "South African cricketer",
   "birth_date": "1995-05-25",
@@ -121,19 +121,15 @@
   "awards": [],
   "facts": [
     {
-      "text": "He is a right-arm fast bowler for the South Africa national team.",
-      "source_url": "https://en.wikipedia.org/wiki/Kagiso_Rabada"
-    },
-    {
-      "text": "Rabada holds the record for the fastest bowler to 50 and 100 IPL wickets in terms of matches.",
-      "source_url": "https://en.wikipedia.org/wiki/Kagiso_Rabada"
-    },
-    {
-      "text": "He was the youngest bowler to take 150 wickets in Test cricket as of July 2018.",
+      "text": "In July 2018, Rabada became the youngest bowler to take 150 wickets in Test cricket.",
       "source_url": "https://en.wikipedia.org/wiki/Kagiso_Rabada"
     },
     {
       "text": "Rabada took his 300th Test wicket on 21 October 2024.",
+      "source_url": "https://en.wikipedia.org/wiki/Kagiso_Rabada"
+    },
+    {
+      "text": "In July 2015, Rabada took 6 wickets for 16 runs on his One Day International debut against Bangladesh.",
       "source_url": "https://en.wikipedia.org/wiki/Kagiso_Rabada"
     }
   ],
@@ -149,18 +145,6 @@
       "kind": "debut",
       "text": "Rabada made his Test debut for South Africa against India.",
       "source_url": "https://en.wikipedia.org/wiki/Kagiso_Rabada"
-    },
-    {
-      "date": "2018-07",
-      "kind": "record",
-      "text": "Rabada became the youngest bowler to take 150 wickets in Test cricket.",
-      "source_url": "https://en.wikipedia.org/wiki/Kagiso_Rabada"
-    },
-    {
-      "date": "2025-04-01",
-      "kind": "injury",
-      "text": "Rabada received a provisional suspension after testing positive for a recreational drug.",
-      "source_url": "https://en.wikipedia.org/wiki/Kagiso_Rabada"
     }
   ],
   "links": {
@@ -173,7 +157,7 @@
     "https://commons.wikimedia.org/wiki/File:Rabada.jpg"
   ],
   "review": {
-    "status": "checked",
+    "status": "approved",
     "flags": [
       "teams: Gauteng cricket team is 2013–2024 in the infobox, ?–? on Wikidata",
       "teams: Highveld Lions cricket team is 2013–2021 in the infobox, ?–? on Wikidata",
@@ -197,17 +181,23 @@
       {
         "type": "fact",
         "text": "He is a right-arm fast bowler for the South Africa national team.",
-        "quote": "plays as a right-arm fast bowler for the South Africa national team"
+        "quote": "plays as a right-arm fast bowler for the South Africa national team",
+        "rejected": true,
+        "reason": "spot check (task 2065): present-tense role"
       },
       {
         "type": "fact",
         "text": "Rabada holds the record for the fastest bowler to 50 and 100 IPL wickets in terms of matches.",
-        "quote": "Rabada holds the record for fastest bowler to 50 and 100 IPL wickets, in terms of matches."
+        "quote": "Rabada holds the record for fastest bowler to 50 and 100 IPL wickets, in terms of matches.",
+        "rejected": true,
+        "reason": "spot check (task 2065): undated standing record"
       },
       {
         "type": "fact",
-        "text": "He was the youngest bowler to take 150 wickets in Test cricket as of July 2018.",
-        "quote": "In July 2018, he became the youngest bowler to take 150 wickets in Tests."
+        "text": "In July 2018, Rabada became the youngest bowler to take 150 wickets in Test cricket.",
+        "quote": "In July 2018, he became the youngest bowler to take 150 wickets in Tests.",
+        "fixed_from": "He was the youngest bowler to take 150 wickets in Test cricket as of July 2018.",
+        "fix_reason": "spot check (task 2065): dated, past"
       },
       {
         "type": "fact",
@@ -233,15 +223,25 @@
       {
         "type": "event",
         "text": "Rabada became the youngest bowler to take 150 wickets in Test cricket.",
-        "quote": "In July 2018 during the first test against Sri Lanka, Rabada surpassed the record of Harbhajan Singh to become the youngest ever bowler to take 150 wickets in Test cricket"
+        "quote": "In July 2018 during the first test against Sri Lanka, Rabada surpassed the record of Harbhajan Singh to become the youngest ever bowler to take 150 wickets in Test cricket",
+        "rejected": true,
+        "reason": "spot check (task 2065): repeats fact 2"
       },
       {
         "type": "event",
         "text": "Rabada received a provisional suspension after testing positive for a recreational drug.",
-        "quote": "On 1 April 2025, Rabada was given a provisional suspension after a sample he provided following an SA20 match on 21 January was positive for a recreational drug."
+        "quote": "On 1 April 2025, Rabada was given a provisional suspension after a sample he provided following an SA20 match on 21 January was positive for a recreational drug.",
+        "rejected": true,
+        "reason": "spot check (task 2065): doping"
+      },
+      {
+        "type": "fact",
+        "text": "In July 2015, Rabada took 6 wickets for 16 runs on his One Day International debut against Bangladesh.",
+        "quote": "Rabada made his One Day International debut for South Africa against Bangladesh on 10 July 2015, achieving best figures of 6/16 on debut."
       }
     ],
-    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check",
+    "approved_by": "local read + Sonnet second read, task 2065"
   },
   "career_stats": [
     {

@@ -1,7 +1,7 @@
 {
   "id": "Q108878513",
   "sport": "american_football",
-  "reviewed": false,
+  "reviewed": true,
   "name": "Caleb Williams",
   "description": "American football player (born 2002)",
   "birth_date": "2001-11-18",
@@ -117,7 +117,7 @@
     "https://commons.wikimedia.org/wiki/File:Caleb_Williams_(54858668366)_(cropped).jpg"
   ],
   "review": {
-    "status": "checked",
+    "status": "approved",
     "flags": [
       "teams: Oklahoma Sooners football 2021–2022 is only on Wikidata",
       "teams: USC Trojans football 2022–2023 is only on Wikidata"
@@ -187,7 +187,8 @@
         "quote": "Williams became the AP College Football Player of the Year, USC's first winner since Reggie Bush in 2005, and was named the 2022 Heisman Trophy winner."
       }
     ],
-    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check",
+    "approved_by": "local read + Sonnet second read, task 2065"
   },
   "career_stats": [
     {

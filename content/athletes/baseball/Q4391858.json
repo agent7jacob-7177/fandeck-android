@@ -1,7 +1,7 @@
 {
   "id": "Q4391858",
   "sport": "baseball",
-  "reviewed": false,
+  "reviewed": true,
   "name": "Shohei Ohtani",
   "description": "Japanese baseball player (born 1994)",
   "birth_date": "1994-07-05",
@@ -326,7 +326,7 @@
     "https://commons.wikimedia.org/wiki/File:Shohei_Ohtani_on_April_23,_2024_(2)_53677091634.jpg"
   ],
   "review": {
-    "status": "checked",
+    "status": "approved",
     "flags": [
       "awards: Major League Baseball Most Valuable Player Award (4) is only on Wikidata and left out",
       "awards: Major League Baseball Rookie of the Year Award (1) is only on Wikidata and left out",
@@ -395,7 +395,8 @@
         "quote": "He was unanimously named the 2024 National League (NL) MVP after becoming the first player in MLB history to record 50 home runs and 50 stolen bases in a season"
       }
     ],
-    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check",
+    "approved_by": "local read + Sonnet second read, task 2065"
   },
   "career_stats": [
     {

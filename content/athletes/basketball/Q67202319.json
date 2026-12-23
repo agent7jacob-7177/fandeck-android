@@ -1,7 +1,7 @@
 {
   "id": "Q67202319",
   "sport": "basketball",
-  "reviewed": false,
+  "reviewed": true,
   "name": "Paige Bueckers",
   "description": "American basketball player (born 2001)",
   "birth_date": "2001-10-20",
@@ -286,7 +286,7 @@
       "source_url": "https://en.wikipedia.org/wiki/Paige_Bueckers"
     },
     {
-      "text": "Bueckers holds the highest career scoring average in UConn history at 19.9 points per game.",
+      "text": "When Bueckers left UConn, her 19.9 points per game was the highest career average in program history.",
       "source_url": "https://en.wikipedia.org/wiki/Paige_Bueckers"
     },
     {
@@ -308,12 +308,6 @@
       "source_url": "https://en.wikipedia.org/wiki/Paige_Bueckers"
     },
     {
-      "date": "2025-04-06",
-      "kind": "record",
-      "text": "Bueckers won her first national championship with UConn, scoring 17 points in an 82–59 win over South Carolina.",
-      "source_url": "https://en.wikipedia.org/wiki/Paige_Bueckers"
-    },
-    {
       "date": "2026-01-05",
       "kind": "debut",
       "text": "Bueckers made her Unrivaled debut with Breeze, scoring 24 points in a 69–62 win over Phantom BC.",
@@ -331,7 +325,7 @@
     "https://commons.wikimedia.org/wiki/File:Paige_Bueckers_Dallas_Wings_2_(cropped).jpg"
   ],
   "review": {
-    "status": "checked",
+    "status": "approved",
     "flags": [
       "teams: Breeze BC 2026–present is only in the infobox",
       "teams: Hopkins High School 2016–2020 is only on Wikidata",
@@ -362,8 +356,10 @@
       },
       {
         "type": "fact",
-        "text": "Bueckers holds the highest career scoring average in UConn history at 19.9 points per game.",
-        "quote": "has the highest career scoring average in UConn history (19.9)"
+        "text": "When Bueckers left UConn, her 19.9 points per game was the highest career average in program history.",
+        "quote": "has the highest career scoring average in UConn history (19.9)",
+        "fixed_from": "Bueckers holds the highest career scoring average in UConn history at 19.9 points per game.",
+        "fix_reason": "spot check (task 2065): past wording"
       },
       {
         "type": "fact",
@@ -390,7 +386,9 @@
       {
         "type": "event",
         "text": "Bueckers won her first national championship with UConn, scoring 17 points in an 82–59 win over South Carolina.",
-        "quote": "Bueckers won her first national championship, scoring 17 points in an 82–59 win over top-seeded South Carolina in the title game on April 6, 2025."
+        "quote": "Bueckers won her first national championship, scoring 17 points in an 82–59 win over top-seeded South Carolina in the title game on April 6, 2025.",
+        "rejected": true,
+        "reason": "spot check (task 2065): repeats fact 2"
       },
       {
         "type": "event",
@@ -403,7 +401,8 @@
         "quote": "winning her first national championship and receiving the Wade Trophy as a senior in 2025"
       }
     ],
-    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check",
+    "approved_by": "local read + Sonnet second read, task 2065"
   },
   "career_stats": [
     {

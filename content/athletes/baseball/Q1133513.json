@@ -1,7 +1,7 @@
 {
   "id": "Q1133513",
   "sport": "baseball",
-  "reviewed": false,
+  "reviewed": true,
   "name": "Aroldis Chapman",
   "description": "Cuban-born American baseball player (born 1988)",
   "birth_date": "1988-02-28",
@@ -163,15 +163,15 @@
   ],
   "facts": [
     {
-      "text": "Aroldis Chapman is the all-time career leader in strikeouts for relief pitchers.",
+      "text": "Chapman's 105.8 miles per hour pitch earned the Guinness World Record for fastest baseball pitch.",
       "source_url": "https://en.wikipedia.org/wiki/Aroldis_Chapman"
     },
     {
-      "text": "Chapman holds the Guinness World Record for the fastest baseball pitch at 105.8 miles per hour.",
+      "text": "In July 2026, Chapman passed Hoyt Wilhelm to become the career strikeout leader among relief pitchers.",
       "source_url": "https://en.wikipedia.org/wiki/Aroldis_Chapman"
     },
     {
-      "text": "Chapman successfully defected from Cuba in July 2009 while the national team was in Rotterdam.",
+      "text": "With the Cubs, Chapman won Game 7 of the 2016 World Series.",
       "source_url": "https://en.wikipedia.org/wiki/Aroldis_Chapman"
     }
   ],
@@ -193,12 +193,6 @@
       "kind": "milestone",
       "text": "Chapman recorded his 300th career save against the Oakland Athletics.",
       "source_url": "https://en.wikipedia.org/wiki/Aroldis_Chapman"
-    },
-    {
-      "date": "2026-07-03",
-      "kind": "milestone",
-      "text": "Chapman surpassed Hoyt Wilhelm to become the all-time career strikeout leader for relief pitchers.",
-      "source_url": "https://en.wikipedia.org/wiki/Aroldis_Chapman"
     }
   ],
   "links": {
@@ -212,7 +206,7 @@
     "https://commons.wikimedia.org/wiki/File:Aroldis_Chapman_(R9aL4A0TJTo).png"
   ],
   "review": {
-    "status": "checked",
+    "status": "approved",
     "flags": [
       "teams: New York Yankees is 2016–2016 in the infobox, 2015-12-28–2016-07-25 on Wikidata",
       "teams: New York Yankees is 2017–2022 in the infobox, 2016-12-15–present on Wikidata",
@@ -222,12 +216,16 @@
       {
         "type": "fact",
         "text": "Aroldis Chapman is the all-time career leader in strikeouts for relief pitchers.",
-        "quote": "Chapman is the all-time career leader in strikeouts for relievers."
+        "quote": "Chapman is the all-time career leader in strikeouts for relievers.",
+        "rejected": true,
+        "reason": "spot check (task 2065): undated record; dated replacement added"
       },
       {
         "type": "fact",
-        "text": "Chapman holds the Guinness World Record for the fastest baseball pitch at 105.8 miles per hour.",
-        "quote": "Chapman currently has the record for the fastest recorded pitch speed in MLB history, at 105.8 miles per hour (170.3 km/h), as well as the Guinness World Record for fastest baseball pitch."
+        "text": "Chapman's 105.8 miles per hour pitch earned the Guinness World Record for fastest baseball pitch.",
+        "quote": "Chapman currently has the record for the fastest recorded pitch speed in MLB history, at 105.8 miles per hour (170.3 km/h), as well as the Guinness World Record for fastest baseball pitch.",
+        "fixed_from": "Chapman holds the Guinness World Record for the fastest baseball pitch at 105.8 miles per hour.",
+        "fix_reason": "spot check (task 2065): present-tense record"
       },
       {
         "type": "fact",
@@ -244,7 +242,9 @@
       {
         "type": "fact",
         "text": "Chapman successfully defected from Cuba in July 2009 while the national team was in Rotterdam.",
-        "quote": "Chapman successfully defected from Cuba while in Rotterdam, Netherlands, where the Cuban national team was participating in the World Port Tournament on July 1, 2009"
+        "quote": "Chapman successfully defected from Cuba while in Rotterdam, Netherlands, where the Cuban national team was participating in the World Port Tournament on July 1, 2009",
+        "rejected": true,
+        "reason": "spot check (task 2065): defection from Cuba is political and private life"
       },
       {
         "type": "event",
@@ -270,10 +270,23 @@
       {
         "type": "event",
         "text": "Chapman surpassed Hoyt Wilhelm to become the all-time career strikeout leader for relief pitchers.",
+        "quote": "On July 3, 2026, Chapman recorded his 1,364th career strikeout, surpassing Hoyt Wilhelm and becoming the all-time career strikeout leader for relief pitchers.",
+        "rejected": true,
+        "reason": "spot check (task 2065): repeat or private life, as first reader said"
+      },
+      {
+        "type": "fact",
+        "text": "In July 2026, Chapman passed Hoyt Wilhelm to become the career strikeout leader among relief pitchers.",
         "quote": "On July 3, 2026, Chapman recorded his 1,364th career strikeout, surpassing Hoyt Wilhelm and becoming the all-time career strikeout leader for relief pitchers."
+      },
+      {
+        "type": "fact",
+        "text": "With the Cubs, Chapman won Game 7 of the 2016 World Series.",
+        "quote": "With the Cubs, Chapman won Game 7 of the 2016 World Series."
       }
     ],
-    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check",
+    "approved_by": "local read + Sonnet second read, task 2065"
   },
   "career_stats": [
     {

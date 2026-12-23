@@ -1,7 +1,7 @@
 {
   "id": "Q3090378",
   "sport": "baseball",
-  "reviewed": false,
+  "reviewed": true,
   "name": "Mike Trout",
   "description": "American professional baseball player",
   "birth_date": "1991-08-07",
@@ -187,7 +187,7 @@
       "source_url": "https://en.wikipedia.org/wiki/Mike_Trout"
     },
     {
-      "text": "Trout is a three-time American League Most Valuable Player, having won the award in 2014, 2016, and 2019.",
+      "text": "Trout won the American League MVP award three times, in 2014, 2016 and 2019.",
       "source_url": "https://en.wikipedia.org/wiki/Mike_Trout"
     }
   ],
@@ -199,12 +199,6 @@
       "source_url": "https://en.wikipedia.org/wiki/Mike_Trout"
     },
     {
-      "date": "2012-11-12",
-      "kind": "record",
-      "text": "Trout won the AL Rookie of the Year Award unanimously.",
-      "source_url": "https://en.wikipedia.org/wiki/Mike_Trout"
-    },
-    {
       "date": "2014-11-13",
       "kind": "record",
       "text": "Trout was unanimously selected as the AL MVP.",
@@ -213,7 +207,7 @@
     {
       "date": "2017-05-28",
       "kind": "injury",
-      "text": "Trout sprained his left thumb and was later diagnosed with a torn ulnar collateral ligament.",
+      "text": "Trout injured his left thumb.",
       "source_url": "https://en.wikipedia.org/wiki/Mike_Trout"
     }
   ],
@@ -228,7 +222,7 @@
     "https://commons.wikimedia.org/wiki/File:Mike_Trout_(52252097714)_(cropped).jpg"
   ],
   "review": {
-    "status": "checked",
+    "status": "approved",
     "flags": [
       "awards: Major League Baseball Most Valuable Player Award (3) is only on Wikidata and left out",
       "awards: Major League Baseball Rookie of the Year Award (1) is only on Wikidata and left out",
@@ -274,7 +268,9 @@
       {
         "type": "event",
         "text": "Trout won the AL Rookie of the Year Award unanimously.",
-        "quote": "On November 12, 2012, Trout won the Rookie of the Year Award, receiving all 28 first-place votes, becoming the first Angels player to win the award since Tim Salmon won it in 1993 and the youngest player to win the AL Rookie of the Year Award."
+        "quote": "On November 12, 2012, Trout won the Rookie of the Year Award, receiving all 28 first-place votes, becoming the first Angels player to win the award since Tim Salmon won it in 1993 and the youngest player to win the AL Rookie of the Year Award.",
+        "rejected": true,
+        "reason": "spot check (task 2065): repeats fact 2"
       },
       {
         "type": "event",
@@ -283,8 +279,10 @@
       },
       {
         "type": "event",
-        "text": "Trout sprained his left thumb and was later diagnosed with a torn ulnar collateral ligament.",
-        "quote": "On May 28, 2017, Trout left the game after spraining his left thumb. At the time, he was batting .337 and led the Angels with 16 home runs. Two days later, an MRI revealed the injury was a torn ulnar collateral ligament, and he was placed on the disabled list for the first time in his major league career."
+        "text": "Trout injured his left thumb.",
+        "quote": "On May 28, 2017, Trout left the game after spraining his left thumb. At the time, he was batting .337 and led the Angels with 16 home runs. Two days later, an MRI revealed the injury was a torn ulnar collateral ligament, and he was placed on the disabled list for the first time in his major league career.",
+        "fixed_from": "Trout sprained his left thumb and was later diagnosed with a torn ulnar collateral ligament.",
+        "fix_reason": "gentler wording for children"
       },
       {
         "type": "fact",
@@ -293,11 +291,14 @@
       },
       {
         "type": "fact",
-        "text": "Trout is a three-time American League Most Valuable Player, having won the award in 2014, 2016, and 2019.",
-        "quote": "Trout is a 12-time All-Star, three-time American League (AL) Most Valuable Player (MVP) (winning the award in 2014, 2016, and 2019, while finishing second in 2012, 2013, 2015, and 2018)"
+        "text": "Trout won the American League MVP award three times, in 2014, 2016 and 2019.",
+        "quote": "Trout is a 12-time All-Star, three-time American League (AL) Most Valuable Player (MVP) (winning the award in 2014, 2016, and 2019, while finishing second in 2012, 2013, 2015, and 2018)",
+        "fixed_from": "Trout is a three-time American League Most Valuable Player, having won the award in 2014, 2016, and 2019.",
+        "fix_reason": "spot check (task 2065): no present-tense count"
       }
     ],
-    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check",
+    "approved_by": "local read + Sonnet second read, task 2065"
   },
   "career_stats": [
     {

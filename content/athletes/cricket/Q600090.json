@@ -1,7 +1,7 @@
 {
   "id": "Q600090",
   "sport": "cricket",
-  "reviewed": false,
+  "reviewed": true,
   "name": "Ellyse Perry",
   "description": "Born 1990, Australian sportswoman",
   "birth_date": "1990-11-03",
@@ -168,11 +168,7 @@
   ],
   "facts": [
     {
-      "text": "Ellyse Perry is the youngest Australian to play international cricket.",
-      "source_url": "https://en.wikipedia.org/wiki/Ellyse_Perry"
-    },
-    {
-      "text": "She holds the record for the highest score by an Australian woman in Test matches with 213 not out.",
+      "text": "Ellyse Perry became the youngest Australian to play international cricket.",
       "source_url": "https://en.wikipedia.org/wiki/Ellyse_Perry"
     },
     {
@@ -180,11 +176,11 @@
       "source_url": "https://en.wikipedia.org/wiki/Ellyse_Perry"
     },
     {
-      "text": "She has won eight world championships with Australia across various formats.",
+      "text": "Perry became the first woman to score 5,000 runs and take 300 wickets in international cricket.",
       "source_url": "https://en.wikipedia.org/wiki/Ellyse_Perry"
     },
     {
-      "text": "Perry became the first woman to score 5,000 runs and take 300 wickets in international cricket.",
+      "text": "In the 2017–18 Ashes day-night Test in Sydney, Perry scored 213 not out.",
       "source_url": "https://en.wikipedia.org/wiki/Ellyse_Perry"
     }
   ],
@@ -208,7 +204,7 @@
     "https://commons.wikimedia.org/wiki/File:Ellyse_Perry_2014.jpg"
   ],
   "review": {
-    "status": "checked",
+    "status": "approved",
     "flags": [
       "teams: Australia national cricket team 2008–2015 on Wikidata left out, the infobox names another national side",
       "teams: New South Wales Breakers has 2 spell(s) in the infobox (2007–2019, 2025–present) and 1 on Wikidata (2007–present)",
@@ -231,13 +227,17 @@
     "evidence": [
       {
         "type": "fact",
-        "text": "Ellyse Perry is the youngest Australian to play international cricket.",
-        "quote": "she is the youngest Australian to play international cricket"
+        "text": "Ellyse Perry became the youngest Australian to play international cricket.",
+        "quote": "she is the youngest Australian to play international cricket",
+        "fixed_from": "Ellyse Perry is the youngest Australian to play international cricket.",
+        "fix_reason": "spot check (task 2065): past tense"
       },
       {
         "type": "fact",
         "text": "She holds the record for the highest score by an Australian woman in Test matches with 213 not out.",
-        "quote": "she holds the record for the highest score by an Australian woman in Test matches (213 not out)"
+        "quote": "she holds the record for the highest score by an Australian woman in Test matches (213 not out)",
+        "rejected": true,
+        "reason": "spot check (task 2065): standing record; replaced with dated version"
       },
       {
         "type": "fact",
@@ -247,7 +247,9 @@
       {
         "type": "fact",
         "text": "She has won eight world championships with Australia across various formats.",
-        "quote": "winning eight world championships with Australia"
+        "quote": "winning eight world championships with Australia",
+        "rejected": true,
+        "reason": "spot check (task 2065): running total"
       },
       {
         "type": "fact",
@@ -282,9 +284,15 @@
         "text": "Perry became Australia's most capped women's international cricketer with her 252nd match appearance.",
         "quote": "Days later in a T20I also against India, she became Australia's most capped women's international cricketer, appearing in her 252nd match",
         "rejected": true
+      },
+      {
+        "type": "fact",
+        "text": "In the 2017–18 Ashes day-night Test in Sydney, Perry scored 213 not out.",
+        "quote": "during the 2017–18 Women's Ashes, especially in the day-night Test at North Sydney Oval when she played a historic innings of 213 not out"
       }
     ],
-    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check",
+    "approved_by": "local read + Sonnet second read, task 2065"
   },
   "career_stats": [
     {

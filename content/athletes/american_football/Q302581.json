@@ -1,7 +1,7 @@
 {
   "id": "Q302581",
   "sport": "american_football",
-  "reviewed": false,
+  "reviewed": true,
   "name": "Aaron Rodgers",
   "description": "American football player (born 1983)",
   "birth_date": "1983-12-02",
@@ -239,7 +239,7 @@
     "https://commons.wikimedia.org/wiki/File:Aaron_Rodgers_Packers_OCT2021_(cropped).jpg"
   ],
   "review": {
-    "status": "checked",
+    "status": "approved",
     "flags": [
       "teams: Pittsburgh Steelers is 2025–2026 in the infobox, 2025–present on Wikidata",
       "teams: California Golden Bears football 2003–2004 is only on Wikidata",
@@ -305,7 +305,8 @@
         "rejected": true
       }
     ],
-    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check",
+    "approved_by": "local read + Sonnet second read, task 2065"
   },
   "career_stats": [
     {

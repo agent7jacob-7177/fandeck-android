@@ -1,7 +1,7 @@
 {
   "id": "Q190152",
   "sport": "basketball",
-  "reviewed": false,
+  "reviewed": true,
   "name": "Larry Bird",
   "description": "American basketball player and coach (born 1956)",
   "birth_date": "1956-12-07",
@@ -282,10 +282,6 @@
       "source_url": "https://en.wikipedia.org/wiki/Larry_Bird"
     },
     {
-      "text": "Larry Bird was the only person in NBA history to be named Rookie of the Year, MVP, Finals MVP, All-Star MVP, Coach of the Year, and Executive of the Year.",
-      "source_url": "https://en.wikipedia.org/wiki/Larry_Bird"
-    },
-    {
       "text": "Bird served as head coach of the Indiana Pacers from 1997 to 2000.",
       "source_url": "https://en.wikipedia.org/wiki/Larry_Bird"
     },
@@ -311,7 +307,7 @@
     "https://commons.wikimedia.org/wiki/File:Larrybird.jpg"
   ],
   "review": {
-    "status": "checked",
+    "status": "approved",
     "flags": [
       "teams: Indiana Hoosiers men's basketball 1974–1974 is only on Wikidata",
       "teams: Indiana State Sycamores men's basketball 1975–1979 is only on Wikidata",
@@ -337,7 +333,9 @@
       {
         "type": "fact",
         "text": "Larry Bird was the only person in NBA history to be named Rookie of the Year, MVP, Finals MVP, All-Star MVP, Coach of the Year, and Executive of the Year.",
-        "quote": "He is the only person in NBA history to be named Rookie of the Year, Most Valuable Player, Finals MVP, All-Star MVP, Coach of the Year, and Executive of the Year."
+        "quote": "He is the only person in NBA history to be named Rookie of the Year, Most Valuable Player, Finals MVP, All-Star MVP, Coach of the Year, and Executive of the Year.",
+        "rejected": true,
+        "reason": "spot check (task 2065): still true and undated; was/became wording misleads"
       },
       {
         "type": "fact",
@@ -379,7 +377,8 @@
         "quote": "On August 18, 1992, Bird announced his retirement from the NBA."
       }
     ],
-    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check",
+    "approved_by": "local read + Sonnet second read, task 2065"
   },
   "career_stats": [
     {

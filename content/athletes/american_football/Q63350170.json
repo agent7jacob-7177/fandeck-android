@@ -1,7 +1,7 @@
 {
   "id": "Q63350170",
   "sport": "american_football",
-  "reviewed": false,
+  "reviewed": true,
   "name": "Maxx Crosby",
   "description": "American football player (born 1997)",
   "birth_date": "1997-08-22",
@@ -87,7 +87,7 @@
       "source_url": "https://en.wikipedia.org/wiki/Maxx_Crosby"
     },
     {
-      "text": "Crosby was traded to the Baltimore Ravens on March 7, 2026, but the deal was voided after he failed his physical.",
+      "text": "In 2022, Crosby led the NFL in tackles for loss and was named to the Pro Bowl.",
       "source_url": "https://en.wikipedia.org/wiki/Maxx_Crosby"
     }
   ],
@@ -102,7 +102,7 @@
     "https://commons.wikimedia.org/wiki/File:Maxx_Crosby_2025.jpg"
   ],
   "review": {
-    "status": "checked",
+    "status": "approved",
     "flags": [
       "teams: Las Vegas Raiders 2019–present is only in the infobox",
       "teams: Eastern Michigan Eagles football ?–? is only on Wikidata and left out"
@@ -163,10 +163,18 @@
       {
         "type": "fact",
         "text": "Crosby was traded to the Baltimore Ravens on March 7, 2026, but the deal was voided after he failed his physical.",
-        "quote": "On March 7, 2026, the Raiders and the Baltimore Ravens mutually agreed to trade Crosby to Baltimore in exchange for the Ravens' first-round selections in the 2026 and 2027 NFL draft before the NFL's new year on March 11. However, three days later, the Ravens backed out of the agreement after Crosby failed his physical"
+        "quote": "On March 7, 2026, the Raiders and the Baltimore Ravens mutually agreed to trade Crosby to Baltimore in exchange for the Ravens' first-round selections in the 2026 and 2027 NFL draft before the NFL's new year on March 11. However, three days later, the Ravens backed out of the agreement after Crosby failed his physical",
+        "rejected": true,
+        "reason": "spot check (task 2065): turns on a failed physical (health); trade never happened"
+      },
+      {
+        "type": "fact",
+        "text": "In 2022, Crosby led the NFL in tackles for loss and was named to the Pro Bowl.",
+        "quote": "Crosby led the NFL in tackles for loss with 22, and was named a 2022 Pro Bowler for his season performance."
       }
     ],
-    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check",
+    "approved_by": "local read + Sonnet second read, task 2065"
   },
   "career_stats": [
     {

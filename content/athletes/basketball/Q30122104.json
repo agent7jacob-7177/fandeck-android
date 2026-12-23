@@ -1,7 +1,7 @@
 {
   "id": "Q30122104",
   "sport": "basketball",
-  "reviewed": false,
+  "reviewed": true,
   "name": "Donovan Mitchell",
   "description": "American basketball player (born 1996)",
   "birth_date": "1996-09-07",
@@ -126,7 +126,7 @@
       "source_url": "https://en.wikipedia.org/wiki/Donovan_Mitchell"
     },
     {
-      "text": "Mitchell holds the Cleveland Cavaliers franchise record for most points in a single game with 71.",
+      "text": "On January 2, 2023, Mitchell scored 71 points against the Chicago Bulls, a Cleveland Cavaliers record.",
       "source_url": "https://en.wikipedia.org/wiki/Donovan_Mitchell"
     },
     {
@@ -142,7 +142,7 @@
       "source_url": "https://en.wikipedia.org/wiki/Donovan_Mitchell"
     },
     {
-      "date": "2018-02-05",
+      "date": "2018",
       "kind": "milestone",
       "text": "Mitchell won the 2018 NBA Slam Dunk Contest.",
       "source_url": "https://en.wikipedia.org/wiki/Donovan_Mitchell"
@@ -166,7 +166,7 @@
     "https://commons.wikimedia.org/wiki/File:Donovan_Mitchell_cavs_2023_(cropped).jpg"
   ],
   "review": {
-    "status": "checked",
+    "status": "approved",
     "flags": [
       "teams: Louisville Cardinals men's basketball 2015–2016 is only on Wikidata",
       "teams: Louisville Cardinals men's basketball 2016–2017 is only on Wikidata",
@@ -181,8 +181,10 @@
       },
       {
         "type": "fact",
-        "text": "Mitchell holds the Cleveland Cavaliers franchise record for most points in a single game with 71.",
-        "quote": "On January 2, 2023, Mitchell scored an NBA season-high, career-high, and Cavaliers-record 71 points, along with eight rebounds and 11 assists, in a 145–134 overtime win over the Chicago Bulls."
+        "text": "On January 2, 2023, Mitchell scored 71 points against the Chicago Bulls, a Cleveland Cavaliers record.",
+        "quote": "On January 2, 2023, Mitchell scored an NBA season-high, career-high, and Cavaliers-record 71 points, along with eight rebounds and 11 assists, in a 145–134 overtime win over the Chicago Bulls.",
+        "fixed_from": "Mitchell holds the Cleveland Cavaliers franchise record for most points in a single game with 71.",
+        "fix_reason": "spot check (task 2065): dated past event"
       },
       {
         "type": "fact",
@@ -209,7 +211,9 @@
       {
         "type": "event",
         "text": "Mitchell won the 2018 NBA Slam Dunk Contest.",
-        "quote": "On February 5, 2018, Mitchell was named by the NBA as an injury replacement for Orlando Magic forward Aaron Gordon (strained left hip flexor) for the 2018 NBA Slam Dunk Contest. He won the contest scoring a 48 and 50 in the first round, then a 50 and 48 in the final round being the first rookie to win the contest since Zach LaVine."
+        "quote": "On February 5, 2018, Mitchell was named by the NBA as an injury replacement for Orlando Magic forward Aaron Gordon (strained left hip flexor) for the 2018 NBA Slam Dunk Contest. He won the contest scoring a 48 and 50 in the first round, then a 50 and 48 in the final round being the first rookie to win the contest since Zach LaVine.",
+        "fixed_from": "Mitchell won the 2018 NBA Slam Dunk Contest.",
+        "fix_reason": "spot check (task 2065): 2018-02-05 is the day he was added, not the contest"
       },
       {
         "type": "event",
@@ -230,7 +234,8 @@
         "rejected": true
       }
     ],
-    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check",
+    "approved_by": "local read + Sonnet second read, task 2065"
   },
   "career_stats": [
     {

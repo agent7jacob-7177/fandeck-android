@@ -1,7 +1,7 @@
 {
   "id": "Q20031362",
   "sport": "basketball",
-  "reviewed": false,
+  "reviewed": true,
   "name": "Devin Booker",
   "description": "American basketball player (born 1996)",
   "birth_date": "1996-10-30",
@@ -108,7 +108,7 @@
       "source_url": "https://en.wikipedia.org/wiki/Devin_Booker"
     },
     {
-      "text": "Booker has won gold medals with the U.S. Olympic teams in 2020 and 2024.",
+      "text": "Booker won gold medals with the U.S. Olympic teams in 2020 and 2024.",
       "source_url": "https://en.wikipedia.org/wiki/Devin_Booker"
     },
     {
@@ -142,7 +142,7 @@
     "https://commons.wikimedia.org/wiki/File:Devin_Booker_(30362063153)_(cropped).jpg"
   ],
   "review": {
-    "status": "checked",
+    "status": "approved",
     "flags": [
       "teams: Kentucky Wildcats men's basketball 2014–2015 is only on Wikidata",
       "record_claim"
@@ -174,8 +174,10 @@
       },
       {
         "type": "fact",
-        "text": "Booker has won gold medals with the U.S. Olympic teams in 2020 and 2024.",
-        "quote": "He has also won gold medals with the 2020 and 2024 U.S. Olympic teams."
+        "text": "Booker won gold medals with the U.S. Olympic teams in 2020 and 2024.",
+        "quote": "He has also won gold medals with the 2020 and 2024 U.S. Olympic teams.",
+        "fixed_from": "Booker has won gold medals with the U.S. Olympic teams in 2020 and 2024.",
+        "fix_reason": "spot check (task 2065): past tense"
       },
       {
         "type": "event",
@@ -212,7 +214,8 @@
         "quote": "He played one season of college basketball for the Kentucky Wildcats, winning SEC Sixth Man of the Year"
       }
     ],
-    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check",
+    "approved_by": "local read + Sonnet second read, task 2065"
   },
   "career_stats": [
     {

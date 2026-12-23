@@ -1,7 +1,7 @@
 {
   "id": "Q50425487",
   "sport": "basketball",
-  "reviewed": false,
+  "reviewed": true,
   "name": "Sabrina Ionescu",
   "description": "American basketball player (born 1997)",
   "birth_date": "1997-12-06",
@@ -264,15 +264,11 @@
       "source_url": "https://en.wikipedia.org/wiki/Sabrina_Ionescu"
     },
     {
-      "text": "Ionescu holds the NCAA Division I career triple-doubles record.",
+      "text": "Ionescu set the NCAA Division I career triple-doubles record.",
       "source_url": "https://en.wikipedia.org/wiki/Sabrina_Ionescu"
     },
     {
       "text": "She won a gold medal with the United States women's national basketball team at the 2024 Summer Olympics.",
-      "source_url": "https://en.wikipedia.org/wiki/Sabrina_Ionescu"
-    },
-    {
-      "text": "Ionescu married NFL center Hroniss Grasu on March 10, 2024.",
       "source_url": "https://en.wikipedia.org/wiki/Sabrina_Ionescu"
     }
   ],
@@ -287,12 +283,6 @@
       "date": "2018-12-20",
       "kind": "record",
       "text": "Ionescu broke the NCAA triple-double record for both men's and women's basketball with her 13th triple-double against Air Force.",
-      "source_url": "https://en.wikipedia.org/wiki/Sabrina_Ionescu"
-    },
-    {
-      "date": "2020-04-17",
-      "kind": "other",
-      "text": "The New York Liberty selected Ionescu with the first overall pick in the 2020 WNBA draft.",
       "source_url": "https://en.wikipedia.org/wiki/Sabrina_Ionescu"
     },
     {
@@ -313,7 +303,7 @@
     "https://commons.wikimedia.org/wiki/File:Sabrina_Ionescu_2024.jpg"
   ],
   "review": {
-    "status": "checked",
+    "status": "approved",
     "flags": [
       "teams: Phantom BC is 2025–2025 in the infobox, 2025–present on Wikidata",
       "teams: Oregon Ducks women's basketball 2016–2020 is only on Wikidata",
@@ -335,8 +325,10 @@
       },
       {
         "type": "fact",
-        "text": "Ionescu holds the NCAA Division I career triple-doubles record.",
-        "quote": "Ionescu set the Division I career triple-doubles record"
+        "text": "Ionescu set the NCAA Division I career triple-doubles record.",
+        "quote": "Ionescu set the Division I career triple-doubles record",
+        "fixed_from": "Ionescu holds the NCAA Division I career triple-doubles record.",
+        "fix_reason": "spot check (task 2065): past event; NCAA is right"
       },
       {
         "type": "fact",
@@ -346,7 +338,9 @@
       {
         "type": "fact",
         "text": "Ionescu married NFL center Hroniss Grasu on March 10, 2024.",
-        "quote": "On March 10, 2024, Ionescu married NFL center and former University of Oregon football player Hroniss Grasu"
+        "quote": "On March 10, 2024, Ionescu married NFL center and former University of Oregon football player Hroniss Grasu",
+        "rejected": true,
+        "reason": "spot check (task 2065): marriage"
       },
       {
         "type": "event",
@@ -361,7 +355,9 @@
       {
         "type": "event",
         "text": "The New York Liberty selected Ionescu with the first overall pick in the 2020 WNBA draft.",
-        "quote": "On April 17, 2020, the New York Liberty selected Ionescu with the first overall pick in the 2020 WNBA draft."
+        "quote": "On April 17, 2020, the New York Liberty selected Ionescu with the first overall pick in the 2020 WNBA draft.",
+        "rejected": true,
+        "reason": "spot check (task 2065): repeats fact 0"
       },
       {
         "type": "event",
@@ -375,7 +371,8 @@
         "rejected": true
       }
     ],
-    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check",
+    "approved_by": "local read + Sonnet second read, task 2065"
   },
   "career_stats": [
     {

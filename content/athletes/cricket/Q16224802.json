@@ -1,7 +1,7 @@
 {
   "id": "Q16224802",
   "sport": "cricket",
-  "reviewed": false,
+  "reviewed": true,
   "name": "Smriti Mandhana",
   "description": "Indian cricketer",
   "birth_date": "1996-07-18",
@@ -141,33 +141,9 @@
   ],
   "events": [
     {
-      "date": "2013-04",
-      "kind": "debut",
-      "text": "Mandhana made her WODI and WT20I debuts for India against Bangladesh.",
-      "source_url": "https://en.wikipedia.org/wiki/Smriti_Mandhana"
-    },
-    {
-      "date": "2013-10",
-      "kind": "record",
-      "text": "She became the first Indian woman to score a double-century in a List A match.",
-      "source_url": "https://en.wikipedia.org/wiki/Smriti_Mandhana"
-    },
-    {
       "date": "2014-08",
       "kind": "debut",
       "text": "Mandhana made her Test debut against England, scoring 22 and 51 in the two innings.",
-      "source_url": "https://en.wikipedia.org/wiki/Smriti_Mandhana"
-    },
-    {
-      "date": "2016",
-      "kind": "milestone",
-      "text": "She scored her first international century against Australia in Hobart.",
-      "source_url": "https://en.wikipedia.org/wiki/Smriti_Mandhana"
-    },
-    {
-      "date": "2017-01",
-      "kind": "injury",
-      "text": "Mandhana sustained an anterior cruciate ligament injury and missed five months of play.",
       "source_url": "https://en.wikipedia.org/wiki/Smriti_Mandhana"
     }
   ],
@@ -182,7 +158,7 @@
     "https://en.wikipedia.org/wiki/Smriti_Mandhana"
   ],
   "review": {
-    "status": "checked",
+    "status": "approved",
     "flags": [
       "no_photo",
       "teams: India national cricket team 2014–2014 on Wikidata left out, the infobox names another national side",
@@ -230,12 +206,16 @@
       {
         "type": "event",
         "text": "Mandhana made her WODI and WT20I debuts for India against Bangladesh.",
-        "quote": "Mandhana made her Women's One Day International (WODI) and Women's Twenty20 International (WT20I) debut for the India women's national team in April 2013, when Bangladesh toured India."
+        "quote": "Mandhana made her Women's One Day International (WODI) and Women's Twenty20 International (WT20I) debut for the India women's national team in April 2013, when Bangladesh toured India.",
+        "rejected": true,
+        "reason": "spot check (task 2065): repeats fact 0"
       },
       {
         "type": "event",
         "text": "She became the first Indian woman to score a double-century in a List A match.",
-        "quote": "Her breakthrough came in October 2013, when she became the first Indian woman to score a double-century in a List A match against Gujarat under-19 team"
+        "quote": "Her breakthrough came in October 2013, when she became the first Indian woman to score a double-century in a List A match against Gujarat under-19 team",
+        "rejected": true,
+        "reason": "spot check (task 2065): repeats fact 1"
       },
       {
         "type": "event",
@@ -245,15 +225,20 @@
       {
         "type": "event",
         "text": "She scored her first international century against Australia in Hobart.",
-        "quote": "During India's tour of Australia in 2016, Mandhana scored her first international century against Australia in the second WODI game of the series. Held at the Bellerive Oval in Hobart, she scored 102 off 109 balls"
+        "quote": "During India's tour of Australia in 2016, Mandhana scored her first international century against Australia in the second WODI game of the series. Held at the Bellerive Oval in Hobart, she scored 102 off 109 balls",
+        "rejected": true,
+        "reason": "spot check (task 2065): repeats fact 2"
       },
       {
         "type": "event",
         "text": "Mandhana sustained an anterior cruciate ligament injury and missed five months of play.",
-        "quote": "Mandhana sustained an anterior cruciate ligament injury in January 2017, and missed the World Cup Qualifier and the Quadrangular Series in South Africa during her five-month recovery period."
+        "quote": "Mandhana sustained an anterior cruciate ligament injury in January 2017, and missed the World Cup Qualifier and the Quadrangular Series in South Africa during her five-month recovery period.",
+        "rejected": true,
+        "reason": "spot check (task 2065): injury"
       }
     ],
-    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check",
+    "approved_by": "local read + Sonnet second read, task 2065"
   },
   "career_stats": [
     {

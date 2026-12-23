@@ -1,7 +1,7 @@
 {
   "id": "Q2524302",
   "sport": "baseball",
-  "reviewed": false,
+  "reviewed": true,
   "name": "Bryce Harper",
   "description": "American professional baseball player (born 1992)",
   "birth_date": "1992-10-16",
@@ -149,13 +149,13 @@
       "source_url": "https://en.wikipedia.org/wiki/Bryce_Harper"
     },
     {
-      "text": "Harper transitioned from outfielder to first baseman in April 2022.",
+      "text": "Harper won his second National League MVP award in 2021 with the Phillies.",
       "source_url": "https://en.wikipedia.org/wiki/Bryce_Harper"
     }
   ],
   "events": [
     {
-      "date": "2010-06-01",
+      "date": "2010-06",
       "kind": "other",
       "text": "Harper was selected as the first overall pick in the 2010 MLB draft by the Washington Nationals.",
       "source_url": "https://en.wikipedia.org/wiki/Bryce_Harper"
@@ -185,7 +185,7 @@
     "https://commons.wikimedia.org/wiki/File:Bryce_Harper_(32686597377)_(cropped).jpg"
   ],
   "review": {
-    "status": "checked",
+    "status": "approved",
     "flags": [
       "awards: Major League Baseball Rookie of the Year Award (1) is only on Wikidata and left out",
       "awards: Hank Aaron Award (2) is only on Wikidata and left out",
@@ -213,7 +213,9 @@
       {
         "type": "fact",
         "text": "Harper transitioned from outfielder to first baseman in April 2022.",
-        "quote": "Since April 2022, Harper transitioned from playing as an outfielder to a first baseman."
+        "quote": "Since April 2022, Harper transitioned from playing as an outfielder to a first baseman.",
+        "rejected": true,
+        "reason": "spot check (task 2065): unclear: article also dates the first start at first base to 2023"
       },
       {
         "type": "fact",
@@ -224,7 +226,9 @@
       {
         "type": "event",
         "text": "Harper was selected as the first overall pick in the 2010 MLB draft by the Washington Nationals.",
-        "quote": "The Nationals selected Harper as the first overall pick in the 2010 MLB draft."
+        "quote": "The Nationals selected Harper as the first overall pick in the 2010 MLB draft.",
+        "fixed_from": "Harper was selected as the first overall pick in the 2010 MLB draft by the Washington Nationals.",
+        "fix_reason": "spot check (task 2065): quote gives only the year; article says June 2010"
       },
       {
         "type": "event",
@@ -247,9 +251,15 @@
         "type": "event",
         "text": "Harper recorded his 1,000th RBI against the Pittsburgh Pirates.",
         "quote": "On May 16, 2025, Harper recorded his 1,000th RBI against the Pittsburgh Pirates in an 8–4 Phillies comeback victory."
+      },
+      {
+        "type": "fact",
+        "text": "Harper won his second National League MVP award in 2021 with the Phillies.",
+        "quote": "He won his second NL MVP award in 2021 with the Phillies."
       }
     ],
-    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check",
+    "approved_by": "local read + Sonnet second read, task 2065"
   },
   "career_stats": [
     {

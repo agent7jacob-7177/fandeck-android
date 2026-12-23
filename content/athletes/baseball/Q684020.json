@@ -1,7 +1,7 @@
 {
   "id": "Q684020",
   "sport": "baseball",
-  "reviewed": false,
+  "reviewed": true,
   "name": "Roberto Clemente",
   "description": "Puerto Rican baseball player (1934–1972)",
   "birth_date": "1934-08-18",
@@ -197,10 +197,6 @@
   ],
   "facts": [
     {
-      "text": "Roberto Clemente played 18 seasons in Major League Baseball for the Pittsburgh Pirates.",
-      "source_url": "https://en.wikipedia.org/wiki/Roberto_Clemente"
-    },
-    {
       "text": "Clemente won the National League Most Valuable Player award in 1966.",
       "source_url": "https://en.wikipedia.org/wiki/Roberto_Clemente"
     },
@@ -240,7 +236,7 @@
     "https://commons.wikimedia.org/wiki/File:Roberto_Clemente_marines_shot.jpg"
   ],
   "review": {
-    "status": "checked",
+    "status": "approved",
     "flags": [
       "teams: Montreal Royals 1954–1954 is only on Wikidata",
       "teams: Cangrejeros de Santurce ?–? is only on Wikidata and left out",
@@ -254,7 +250,9 @@
       {
         "type": "fact",
         "text": "Roberto Clemente played 18 seasons in Major League Baseball for the Pittsburgh Pirates.",
-        "quote": "played 18 seasons in Major League Baseball (MLB) for the Pittsburgh Pirates"
+        "quote": "played 18 seasons in Major League Baseball (MLB) for the Pittsburgh Pirates",
+        "rejected": true,
+        "reason": "spot check (task 2065): card had five facts; weakest one"
       },
       {
         "type": "fact",
@@ -305,7 +303,8 @@
         "quote": "Clemente's number 21 was retired by the Pittsburgh Pirates on April 6, 1973"
       }
     ],
-    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check",
+    "approved_by": "local read + Sonnet second read, task 2065"
   },
   "career_stats": [
     {

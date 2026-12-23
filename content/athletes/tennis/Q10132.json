@@ -1,7 +1,7 @@
 {
   "id": "Q10132",
   "sport": "tennis",
-  "reviewed": false,
+  "reviewed": true,
   "name": "Rafael Nadal",
   "description": "Spanish tennis player (born 1986)",
   "birth_date": "1986-06-03",
@@ -223,7 +223,7 @@
     "https://commons.wikimedia.org/wiki/File:Rafael_Nadal_en_2024_(cropped).jpg"
   ],
   "review": {
-    "status": "checked",
+    "status": "approved",
     "flags": [
       "record_claim"
     ],
@@ -277,7 +277,8 @@
         "quote": "At the 2022 Australian Open, Nadal surpassed his joint record with Djokovic and Federer for the most major men's singles titles"
       }
     ],
-    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check",
+    "approved_by": "local read + Sonnet second read, task 2065"
   },
   "career_stats": [
     {

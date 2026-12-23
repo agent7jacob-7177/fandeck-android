@@ -1,7 +1,7 @@
 {
   "id": "Q3520476",
   "sport": "cricket",
-  "reviewed": false,
+  "reviewed": true,
   "name": "Mithali Raj",
   "description": "Indian women's cricketer",
   "birth_date": "1982-12-03",
@@ -103,15 +103,15 @@
   ],
   "facts": [
     {
-      "text": "She is the only female cricketer to surpass 7,000 runs in Women's One Day International matches.",
-      "source_url": "https://en.wikipedia.org/wiki/Mithali_Raj"
-    },
-    {
       "text": "Raj received the Arjuna Award in 2003.",
       "source_url": "https://en.wikipedia.org/wiki/Mithali_Raj"
     },
     {
       "text": "Raj became the player with the most runs in women's international cricket in July 2021.",
+      "source_url": "https://en.wikipedia.org/wiki/Mithali_Raj"
+    },
+    {
+      "text": "In February 2019, Mithali Raj became the first woman to play in 200 ODI matches.",
       "source_url": "https://en.wikipedia.org/wiki/Mithali_Raj"
     }
   ],
@@ -153,7 +153,7 @@
     "https://commons.wikimedia.org/wiki/File:Mithali_Raj.png"
   ],
   "review": {
-    "status": "checked",
+    "status": "approved",
     "flags": [
       "positions: top-order batter in the infobox, batter on Wikidata",
       "teams: India national cricket team 2002–2014 on Wikidata left out, the infobox names another national side",
@@ -176,7 +176,9 @@
       {
         "type": "fact",
         "text": "She is the only female cricketer to surpass 7,000 runs in Women's One Day International matches.",
-        "quote": "She is the only female cricketer to surpass 7,000 runs in Women's One Day International (WODI) matches."
+        "quote": "She is the only female cricketer to surpass 7,000 runs in Women's One Day International (WODI) matches.",
+        "rejected": true,
+        "reason": "spot check (task 2065): only-claim, no date"
       },
       {
         "type": "fact",
@@ -219,9 +221,15 @@
         "type": "event",
         "text": "Raj announced her retirement from all formats of international cricket.",
         "quote": "On 8 June 2022, Raj announced her retirement from all formats of international cricket."
+      },
+      {
+        "type": "fact",
+        "text": "In February 2019, Mithali Raj became the first woman to play in 200 ODI matches.",
+        "quote": "On 1 February 2019, during India's series against New Zealand Women, Mithali Raj became the first woman to play in 200 ODI matches."
       }
     ],
-    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check",
+    "approved_by": "local read + Sonnet second read, task 2065"
   },
   "career_stats": [
     {

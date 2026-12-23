@@ -1,7 +1,7 @@
 {
   "id": "Q6881406",
   "sport": "cricket",
-  "reviewed": false,
+  "reviewed": true,
   "name": "Mitchell Starc",
   "description": "Australian international cricketer",
   "birth_date": "1990-01-30",
@@ -108,19 +108,15 @@
   ],
   "facts": [
     {
-      "text": "Starc is Australia's fourth highest wicket-taker in both Test and One Day International cricket.",
+      "text": "At the 2019 World Cup, Starc took 27 wickets, setting a record for a single edition of the tournament.",
       "source_url": "https://en.wikipedia.org/wiki/Mitchell_Starc"
     },
     {
-      "text": "Starc holds the record for the most wickets taken in a single edition of the Cricket World Cup with 27 wickets.",
+      "text": "Starc became the fastest bowler to reach 150 and 200 ODI wickets, taking 77 and 102 matches.",
       "source_url": "https://en.wikipedia.org/wiki/Mitchell_Starc"
     },
     {
-      "text": "Starc is the fastest bowler in ODI history to reach 150 and 200 wickets, achieving these milestones in 77 and 102 matches respectively.",
-      "source_url": "https://en.wikipedia.org/wiki/Mitchell_Starc"
-    },
-    {
-      "text": "Starc is one of five players to win an ICC trophy in all three formats of the game.",
+      "text": "Starc was Player of the Tournament when Australia won the 2015 Cricket World Cup.",
       "source_url": "https://en.wikipedia.org/wiki/Mitchell_Starc"
     }
   ],
@@ -161,7 +157,7 @@
     "https://commons.wikimedia.org/wiki/File:RSA_vs_AUS_Day_1_-_Mitchel_Starch_-2.jpg"
   ],
   "review": {
-    "status": "checked",
+    "status": "approved",
     "flags": [
       "teams: New South Wales cricket team is 2008–present in the infobox, ?–? on Wikidata",
       "teams: Sydney Sixers has 2 spell(s) in the infobox (2011–2015, 2025–2026) and 1 on Wikidata (2011–present)",
@@ -182,22 +178,30 @@
       {
         "type": "fact",
         "text": "Starc is Australia's fourth highest wicket-taker in both Test and One Day International cricket.",
-        "quote": "he is Australia's fourth highest wicket-taker in both Test and One Day International (ODI) cricket."
+        "quote": "he is Australia's fourth highest wicket-taker in both Test and One Day International (ODI) cricket.",
+        "rejected": true,
+        "reason": "spot check (task 2065): current ranking"
       },
       {
         "type": "fact",
-        "text": "Starc holds the record for the most wickets taken in a single edition of the Cricket World Cup with 27 wickets.",
-        "quote": "At the 2019 Cricket World Cup, he picked up 27 wickets, which is an all-time record for the most wickets taken in a single edition of the tournament."
+        "text": "At the 2019 World Cup, Starc took 27 wickets, setting a record for a single edition of the tournament.",
+        "quote": "At the 2019 Cricket World Cup, he picked up 27 wickets, which is an all-time record for the most wickets taken in a single edition of the tournament.",
+        "fixed_from": "Starc holds the record for the most wickets taken in a single edition of the Cricket World Cup with 27 wickets.",
+        "fix_reason": "spot check (task 2065): past, dated"
       },
       {
         "type": "fact",
-        "text": "Starc is the fastest bowler in ODI history to reach 150 and 200 wickets, achieving these milestones in 77 and 102 matches respectively.",
-        "quote": "He is the fastest bowler in the history of ODI cricket to reach 150 and 200 wickets, taking 77 and 102 matches respectively to reach the milestone."
+        "text": "Starc became the fastest bowler to reach 150 and 200 ODI wickets, taking 77 and 102 matches.",
+        "quote": "He is the fastest bowler in the history of ODI cricket to reach 150 and 200 wickets, taking 77 and 102 matches respectively to reach the milestone.",
+        "fixed_from": "Starc is the fastest bowler in ODI history to reach 150 and 200 wickets, achieving these milestones in 77 and 102 matches respectively.",
+        "fix_reason": "spot check (task 2065): past tense"
       },
       {
         "type": "fact",
         "text": "Starc is one of five players to win an ICC trophy in all three formats of the game.",
-        "quote": "He is one of five players who have managed to win an ICC trophy in all three formats of the game."
+        "quote": "He is one of five players who have managed to win an ICC trophy in all three formats of the game.",
+        "rejected": true,
+        "reason": "spot check (task 2065): one of five can go out of date"
       },
       {
         "type": "event",
@@ -224,9 +228,15 @@
         "type": "event",
         "text": "Mitchell Starc took 2/14 for Kolkata Knight Riders in the IPL Final victory against Sunrisers Hyderabad.",
         "quote": "on 26 May 2024, Starc bowled 3 overs, taking 2/14 in the eight wicket victory of Kolkata Knight Riders against Sunrisers Hyderabad in the Tata IPL Final."
+      },
+      {
+        "type": "fact",
+        "text": "Starc was Player of the Tournament when Australia won the 2015 Cricket World Cup.",
+        "quote": "He came to worldwide attention as a prominent member of the Australian squad that won the 2015 Cricket World Cup, and was declared Player of the Tournament as a result of his consistent performances throughout the matches."
       }
     ],
-    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check",
+    "approved_by": "local read + Sonnet second read, task 2065"
   },
   "career_stats": [
     {

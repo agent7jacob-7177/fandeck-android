@@ -1,7 +1,7 @@
 {
   "id": "Q62096129",
   "sport": "tennis",
-  "reviewed": false,
+  "reviewed": true,
   "name": "Zheng Qinwen",
   "description": "Chinese tennis player",
   "birth_date": "2002-10-08",
@@ -54,7 +54,7 @@
     "https://commons.wikimedia.org/wiki/File:Zheng_Qinwen_press_conference.png"
   ],
   "review": {
-    "status": "checked",
+    "status": "approved",
     "flags": [
       "countries: China in the infobox, People's Republic of China on Wikidata"
     ],
@@ -118,7 +118,8 @@
         "rejected": true
       }
     ],
-    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check",
+    "approved_by": "local read + Sonnet second read, task 2065"
   },
   "career_stats": [
     {

@@ -1,7 +1,7 @@
 {
   "id": "Q3087003",
   "sport": "baseball",
-  "reviewed": false,
+  "reviewed": true,
   "name": "Freddie Freeman",
   "description": "Canadian-American professional baseball player (born 1989)",
   "birth_date": "1989-09-12",
@@ -198,7 +198,7 @@
     "https://commons.wikimedia.org/wiki/File:Freddie_Freeman_on_April_23,_2024_(2).jpg"
   ],
   "review": {
-    "status": "checked",
+    "status": "approved",
     "flags": [
       "awards: Major League Baseball All-Star Game (10) is only on Wikidata and left out",
       "awards: Rawlings Gold Glove Award (1) is only on Wikidata and left out",
@@ -264,7 +264,8 @@
         "quote": "Freeman, along with Anthony Rizzo of the Chicago Cubs, won the 2018 Gold Glove for first base in the National League."
       }
     ],
-    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check",
+    "approved_by": "local read + Sonnet second read, task 2065"
   },
   "career_stats": [
     {

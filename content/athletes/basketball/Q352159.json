@@ -1,7 +1,7 @@
 {
   "id": "Q352159",
   "sport": "basketball",
-  "reviewed": false,
+  "reviewed": true,
   "name": "Stephen Curry",
   "description": "American basketball player (born 1988)",
   "birth_date": "1988-03-14",
@@ -288,11 +288,11 @@
       "source_url": "https://en.wikipedia.org/wiki/Stephen_Curry"
     },
     {
-      "text": "Curry holds the NBA record for the highest career free-throw percentage at .912.",
+      "text": "Curry became the NBA's all-time leader in three-pointers made, surpassing Ray Allen.",
       "source_url": "https://en.wikipedia.org/wiki/Stephen_Curry"
     },
     {
-      "text": "Curry became the NBA's all-time leader in three-pointers made, surpassing Ray Allen.",
+      "text": "Curry finished a season with a record 402 three-pointers after making 10 in the last game against Memphis.",
       "source_url": "https://en.wikipedia.org/wiki/Stephen_Curry"
     }
   ],
@@ -317,7 +317,7 @@
     "https://commons.wikimedia.org/wiki/File:Stephen_Curry_Shooting_(cropped)_(cropped).jpg"
   ],
   "review": {
-    "status": "checked",
+    "status": "approved",
     "flags": [
       "teams: Davidson Wildcats men's basketball 2006–2009 is only on Wikidata",
       "awards: NBA Most Valuable Player Award (2) is only on Wikidata and left out",
@@ -340,7 +340,9 @@
       {
         "type": "fact",
         "text": "Curry holds the NBA record for the highest career free-throw percentage at .912.",
-        "quote": "Curry has the highest career free-throw percentage in NBA history (.912)"
+        "quote": "Curry has the highest career free-throw percentage in NBA history (.912)",
+        "rejected": true,
+        "reason": "spot check (task 2065): undated standing record"
       },
       {
         "type": "fact",
@@ -382,9 +384,15 @@
         "type": "event",
         "text": "Curry won his fourth championship and first Finals MVP award, leading the Warriors past the Boston Celtics in the 2022 NBA Finals.",
         "quote": "The following season, Curry won his fourth championship and first Finals MVP award, leading the Warriors past the Boston Celtics in six games in the 2022 NBA Finals."
+      },
+      {
+        "type": "fact",
+        "text": "Curry finished a season with a record 402 three-pointers after making 10 in the last game against Memphis.",
+        "quote": "In the Warriors' regular-season finale on April 13 against the Memphis Grizzlies, Curry scored 46 points with 10 made three-pointers, finishing with a record 402 three-pointers on the season."
       }
     ],
-    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check",
+    "approved_by": "local read + Sonnet second read, task 2065"
   },
   "career_stats": [
     {

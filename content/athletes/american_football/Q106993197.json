@@ -1,7 +1,7 @@
 {
   "id": "Q106993197",
   "sport": "american_football",
-  "reviewed": false,
+  "reviewed": true,
   "name": "Jaxson Dart",
   "description": "American football quarterback",
   "birth_date": "2003-05-13",
@@ -104,7 +104,7 @@
     "https://commons.wikimedia.org/wiki/File:Jaxson_Dart_1_31_2025.jpg"
   ],
   "review": {
-    "status": "checked",
+    "status": "approved",
     "flags": [
       "teams: USC Trojans football 2021–2021 is only on Wikidata",
       "teams: Ole Miss Rebels football 2022–2024 is only on Wikidata",
@@ -176,7 +176,8 @@
         "quote": "Dart's 391 yards set the record for most passing yards ever by a USC QB in a debut, breaking JT Daniels’ record of 282 in 2018."
       }
     ],
-    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check",
+    "approved_by": "local read + Sonnet second read, task 2065"
   },
   "career_stats": [
     {

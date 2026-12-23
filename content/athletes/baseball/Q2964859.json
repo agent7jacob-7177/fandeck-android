@@ -1,7 +1,7 @@
 {
   "id": "Q2964859",
   "sport": "baseball",
-  "reviewed": false,
+  "reviewed": true,
   "name": "Chris Sale",
   "description": "American professional baseball player",
   "birth_date": "1989-03-30",
@@ -171,7 +171,7 @@
       "source_url": "https://en.wikipedia.org/wiki/Chris_Sale"
     },
     {
-      "text": "Sale is the fastest pitcher to reach 2,000 career strikeouts, achieving the milestone in 1,626 innings pitched.",
+      "text": "When Sale reached 2,000 career strikeouts, his 1,626 innings were the fewest any pitcher had needed.",
       "source_url": "https://en.wikipedia.org/wiki/Chris_Sale"
     },
     {
@@ -189,7 +189,7 @@
     "https://commons.wikimedia.org/wiki/File:Chris_Sale_in_2017_(37185846582)_(cropped).jpg"
   ],
   "review": {
-    "status": "checked",
+    "status": "approved",
     "flags": [
       "positions: pitcher in the infobox, starting pitcher on Wikidata",
       "teams: Boston Red Sox has 2 spell(s) in the infobox (2017–2019, 2021–2023) and 1 on Wikidata (2017–2023)",
@@ -215,8 +215,10 @@
       },
       {
         "type": "fact",
-        "text": "Sale is the fastest pitcher to reach 2,000 career strikeouts, achieving the milestone in 1,626 innings pitched.",
-        "quote": "Sale was the quickest to reach 2,000 career strikeouts in the fewest innings pitched (1,626)."
+        "text": "When Sale reached 2,000 career strikeouts, his 1,626 innings were the fewest any pitcher had needed.",
+        "quote": "Sale was the quickest to reach 2,000 career strikeouts in the fewest innings pitched (1,626).",
+        "fixed_from": "Sale is the fastest pitcher to reach 2,000 career strikeouts, achieving the milestone in 1,626 innings pitched.",
+        "fix_reason": "spot check (task 2065): present-tense record"
       },
       {
         "type": "fact",
@@ -266,7 +268,8 @@
         "quote": "On August 27, 2026, Sale pitched his first complete game since 2019 in a 1–0 win over the Los Angeles Dodgers"
       }
     ],
-    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check",
+    "approved_by": "local read + Sonnet second read, task 2065"
   },
   "career_stats": [
     {

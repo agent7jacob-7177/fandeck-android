@@ -1,7 +1,7 @@
 {
   "id": "Q50345083",
   "sport": "baseball",
-  "reviewed": false,
+  "reviewed": true,
   "name": "Fernando Tatís Jr.",
   "description": "Dominican baseball player (born 1999)",
   "birth_date": "1999-01-02",
@@ -136,11 +136,11 @@
       "source_url": "https://en.wikipedia.org/wiki/Fernando_Tat%C3%ADs_Jr."
     },
     {
-      "text": "Tatís was suspended for 80 games in August 2022 after testing positive for Clostebol.",
+      "text": "Tatís won Platinum Glove Awards in 2023 and 2025.",
       "source_url": "https://en.wikipedia.org/wiki/Fernando_Tat%C3%ADs_Jr."
     },
     {
-      "text": "Tatís won Platinum Glove Awards in 2023 and 2025.",
+      "text": "Tatís hit 42 home runs in 2021, the most in the National League.",
       "source_url": "https://en.wikipedia.org/wiki/Fernando_Tat%C3%ADs_Jr."
     }
   ],
@@ -156,12 +156,6 @@
       "kind": "other",
       "text": "The White Sox traded Tatís to the San Diego Padres for James Shields.",
       "source_url": "https://en.wikipedia.org/wiki/Fernando_Tat%C3%ADs_Jr."
-    },
-    {
-      "date": "2025-05-03",
-      "kind": "milestone",
-      "text": "Tatís stole his 100th career base.",
-      "source_url": "https://en.wikipedia.org/wiki/Fernando_Tat%C3%ADs_Jr."
     }
   ],
   "links": {
@@ -175,7 +169,7 @@
     "https://commons.wikimedia.org/wiki/File:Padres_Visit_3rd_MAW_Marines_at_Miramar_(2)_(cropped).jpg"
   ],
   "review": {
-    "status": "checked",
+    "status": "approved",
     "flags": [
       "teams: Arizona League Padres 2016–2016 is only on Wikidata",
       "teams: Tri-City Dust Devils 2016–2016 is only on Wikidata",
@@ -242,20 +236,30 @@
       {
         "type": "event",
         "text": "Tatís stole his 100th career base.",
-        "quote": "On May 3, 2025 against the Pittsburgh Pirates, Tatís stole his 100th career base when he stole third base in the top of the ninth inning."
+        "quote": "On May 3, 2025 against the Pittsburgh Pirates, Tatís stole his 100th career base when he stole third base in the top of the ninth inning.",
+        "rejected": true,
+        "reason": "spot check (task 2065): repeats another item"
       },
       {
         "type": "fact",
         "text": "Tatís was suspended for 80 games in August 2022 after testing positive for Clostebol.",
-        "quote": "On August 12, 2022, Tatís was suspended for 80 games after testing positive for Clostebol, an anabolic steroid."
+        "quote": "On August 12, 2022, Tatís was suspended for 80 games after testing positive for Clostebol, an anabolic steroid.",
+        "rejected": true,
+        "reason": "spot check (task 2065): doping"
       },
       {
         "type": "fact",
         "text": "Tatís won Platinum Glove Awards in 2023 and 2025.",
         "quote": "Tatís has won Platinum Glove Awards in 2023 and 2025."
+      },
+      {
+        "type": "fact",
+        "text": "Tatís hit 42 home runs in 2021, the most in the National League.",
+        "quote": "Tatís finished the 2021 season hitting .282/.364/.611 with 97 RBIs, 25 stolen bases, and an NL-leading 42 home runs."
       }
     ],
-    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check",
+    "approved_by": "local read + Sonnet second read, task 2065"
   },
   "career_stats": [
     {

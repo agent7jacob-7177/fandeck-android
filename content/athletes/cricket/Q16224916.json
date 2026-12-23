@@ -1,7 +1,7 @@
 {
   "id": "Q16224916",
   "sport": "cricket",
-  "reviewed": false,
+  "reviewed": true,
   "name": "Beth Mooney",
   "description": "Australian cricketer (born 1994)",
   "birth_date": "1994-01-14",
@@ -185,12 +185,6 @@
       "kind": "milestone",
       "text": "Mooney became the world's number one batter in Women's Twenty20 International cricket.",
       "source_url": "https://en.wikipedia.org/wiki/Beth_Mooney"
-    },
-    {
-      "date": "2025-02-01",
-      "kind": "milestone",
-      "text": "Mooney scored her maiden Test century, becoming the first Australian woman to score a century in all three international formats.",
-      "source_url": "https://en.wikipedia.org/wiki/Beth_Mooney"
     }
   ],
   "links": {
@@ -202,7 +196,7 @@
     "https://commons.wikimedia.org/wiki/File:2021%E2%80%9322_WBBL_PS_v_AS_21-10-30_Mooney_(01).jpg"
   ],
   "review": {
-    "status": "checked",
+    "status": "approved",
     "flags": [
       "teams: Queensland Fire is 2009–2022 in the infobox, ?–? on Wikidata",
       "teams: Northern Spirit 2014–2015 is only in the infobox",
@@ -272,10 +266,13 @@
       {
         "type": "event",
         "text": "Mooney scored her maiden Test century, becoming the first Australian woman to score a century in all three international formats.",
-        "quote": "On 1 February 2025, Mooney became the fourth woman, and first Australian woman, to score a century in all three international formats, when she completed the maiden Test century (of 106 runs) she had started the previous day"
+        "quote": "On 1 February 2025, Mooney became the fourth woman, and first Australian woman, to score a century in all three international formats, when she completed the maiden Test century (of 106 runs) she had started the previous day",
+        "rejected": true,
+        "reason": "spot check (task 2065): repeats fact 2"
       }
     ],
-    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check",
+    "approved_by": "local read + Sonnet second read, task 2065"
   },
   "career_stats": [
     {

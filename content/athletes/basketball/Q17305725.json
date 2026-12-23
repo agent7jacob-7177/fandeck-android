@@ -1,7 +1,7 @@
 {
   "id": "Q17305725",
   "sport": "basketball",
-  "reviewed": false,
+  "reviewed": true,
   "name": "Jalen Brunson",
   "description": "American basketball player (born 1996)",
   "birth_date": "1996-08-31",
@@ -259,7 +259,7 @@
     "https://commons.wikimedia.org/wiki/File:Jalen_Brunson_2023_(cropped).jpg"
   ],
   "review": {
-    "status": "checked",
+    "status": "approved",
     "flags": [
       "teams: Villanova Wildcats men's basketball 2015–2018 is only on Wikidata",
       "awards: Bill Russell NBA Finals Most Valuable Player Award (1) is only on Wikidata and left out",
@@ -322,7 +322,8 @@
         "rejected": true
       }
     ],
-    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check",
+    "approved_by": "local read + Sonnet second read, task 2065"
   },
   "career_stats": [
     {

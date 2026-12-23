@@ -1,7 +1,7 @@
 {
   "id": "Q17403431",
   "sport": "baseball",
-  "reviewed": false,
+  "reviewed": true,
   "name": "Corey Seager",
   "description": "American baseball player (born 1994)",
   "birth_date": "1994-04-27",
@@ -119,7 +119,7 @@
       "source_url": "https://en.wikipedia.org/wiki/Corey_Seager"
     },
     {
-      "text": "Seager is the first left-handed-hitting shortstop to reach 200 career home runs.",
+      "text": "In August 2024, Seager became the first left-handed-hitting shortstop to reach 200 home runs.",
       "source_url": "https://en.wikipedia.org/wiki/Corey_Seager"
     },
     {
@@ -143,7 +143,7 @@
     {
       "date": "2018-04-30",
       "kind": "injury",
-      "text": "Seager was diagnosed with a strain in the ulnar collateral ligament of his right elbow, requiring Tommy John surgery.",
+      "text": "Seager was found to need surgery on his right elbow.",
       "source_url": "https://en.wikipedia.org/wiki/Corey_Seager"
     },
     {
@@ -164,7 +164,7 @@
     "https://commons.wikimedia.org/wiki/File:Corey_Seager_.jpg"
   ],
   "review": {
-    "status": "checked",
+    "status": "approved",
     "flags": [
       "awards: Major League Baseball Rookie of the Year Award (1) is only on Wikidata and left out",
       "awards: League Championship Series Most Valuable Player Award (1) is only on Wikidata and left out",
@@ -191,8 +191,10 @@
       },
       {
         "type": "fact",
-        "text": "Seager is the first left-handed-hitting shortstop to reach 200 career home runs.",
-        "quote": "First left-handed-hitting shortstop to reach 200 home runs (August 29, 2024, against Chicago White Sox)"
+        "text": "In August 2024, Seager became the first left-handed-hitting shortstop to reach 200 home runs.",
+        "quote": "First left-handed-hitting shortstop to reach 200 home runs (August 29, 2024, against Chicago White Sox)",
+        "fixed_from": "Seager is the first left-handed-hitting shortstop to reach 200 career home runs.",
+        "fix_reason": "spot check (task 2065): present-tense first; dated"
       },
       {
         "type": "fact",
@@ -217,8 +219,10 @@
       },
       {
         "type": "event",
-        "text": "Seager was diagnosed with a strain in the ulnar collateral ligament of his right elbow, requiring Tommy John surgery.",
-        "quote": "On April 30, Seager was diagnosed with a strain in the ulnar collateral ligament of his right elbow, requiring Tommy John surgery, which caused him to miss the remainder of the 2018 season."
+        "text": "Seager was found to need surgery on his right elbow.",
+        "quote": "On April 30, Seager was diagnosed with a strain in the ulnar collateral ligament of his right elbow, requiring Tommy John surgery, which caused him to miss the remainder of the 2018 season.",
+        "fixed_from": "Seager was diagnosed with a strain in the ulnar collateral ligament of his right elbow, requiring Tommy John surgery.",
+        "fix_reason": "gentler wording for children"
       },
       {
         "type": "event",
@@ -226,7 +230,8 @@
         "quote": "He helped Texas claim their first World Series championship in 2023 and was named World Series MVP for the second time"
       }
     ],
-    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check",
+    "approved_by": "local read + Sonnet second read, task 2065"
   },
   "career_stats": [
     {

@@ -1,7 +1,7 @@
 {
   "id": "Q2925780",
   "sport": "basketball",
-  "reviewed": false,
+  "reviewed": true,
   "name": "Brittney Griner",
   "description": "American basketball player (born 1990)",
   "birth_date": "1990-10-18",
@@ -525,11 +525,15 @@
       "source_url": "https://en.wikipedia.org/wiki/Brittney_Griner"
     },
     {
-      "text": "Griner is the only NCAA basketball player to score 2,000 points and block 500 shots.",
+      "text": "Griner set the NCAA career record for dunks with 18.",
       "source_url": "https://en.wikipedia.org/wiki/Brittney_Griner"
     },
     {
-      "text": "Griner holds the NCAA record for career dunks with 18 total dunks.",
+      "text": "In 2012, Griner led Baylor to the National Championship and was named the Most Outstanding Player of the Final Four.",
+      "source_url": "https://en.wikipedia.org/wiki/Brittney_Griner"
+    },
+    {
+      "text": "Griner won the 2014 WNBA championship with the Phoenix Mercury.",
       "source_url": "https://en.wikipedia.org/wiki/Brittney_Griner"
     }
   ],
@@ -551,12 +555,6 @@
       "kind": "milestone",
       "text": "Griner became the first WNBA player to dunk in a playoff game.",
       "source_url": "https://en.wikipedia.org/wiki/Brittney_Griner"
-    },
-    {
-      "date": "2022-02-17",
-      "kind": "injury",
-      "text": "Griner was arrested on drug smuggling charges in Russia.",
-      "source_url": "https://en.wikipedia.org/wiki/Brittney_Griner"
     }
   ],
   "links": {
@@ -572,7 +570,7 @@
     "https://commons.wikimedia.org/wiki/File:Brittney_Griner_3_(cropped2).jpg"
   ],
   "review": {
-    "status": "checked",
+    "status": "approved",
     "flags": [
       "teams: Phoenix Mercury has 1 spell(s) in the infobox (2013–2024) and 2 on Wikidata (2013–2021, 2023–present)",
       "teams: Zhejiang Golden Bulls 2013–2014 is only in the infobox",
@@ -593,7 +591,9 @@
       {
         "type": "fact",
         "text": "Griner is the only NCAA basketball player to score 2,000 points and block 500 shots.",
-        "quote": "Griner is also the only NCAA basketball player to both score 2,000 points and block 500 shots."
+        "quote": "Griner is also the only NCAA basketball player to both score 2,000 points and block 500 shots.",
+        "rejected": true,
+        "reason": "spot check (task 2065): still true and undated; no lasting wording"
       },
       {
         "type": "fact",
@@ -610,8 +610,10 @@
       },
       {
         "type": "fact",
-        "text": "Griner holds the NCAA record for career dunks with 18 total dunks.",
-        "quote": "She holds the NCAA record for dunks in a career with 18 total dunks."
+        "text": "Griner set the NCAA career record for dunks with 18.",
+        "quote": "She holds the NCAA record for dunks in a career with 18 total dunks.",
+        "fixed_from": "Griner holds the NCAA record for career dunks with 18 total dunks.",
+        "fix_reason": "spot check (task 2065): past event, not held"
       },
       {
         "type": "event",
@@ -637,10 +639,23 @@
       {
         "type": "event",
         "text": "Griner was arrested on drug smuggling charges in Russia.",
-        "quote": "On February 17, 2022, Griner was arrested on drug smuggling charges in Russia."
+        "quote": "On February 17, 2022, Griner was arrested on drug smuggling charges in Russia.",
+        "rejected": true,
+        "reason": "spot check (task 2065): crime"
+      },
+      {
+        "type": "fact",
+        "text": "In 2012, Griner led Baylor to the National Championship and was named the Most Outstanding Player of the Final Four.",
+        "quote": "She had a breakout junior year in 2012, as the three-time All-American was named the AP Player of the Year, the Most Outstanding Player of the Final Four, led Baylor in winning the National Championship"
+      },
+      {
+        "type": "fact",
+        "text": "Griner won the 2014 WNBA championship with the Phoenix Mercury.",
+        "quote": "Professionally, Griner was selected as the first overall pick in 2013 WNBA draft by the Phoenix Mercury, with whom she won the 2014 WNBA championship."
       }
     ],
-    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check",
+    "approved_by": "local read + Sonnet second read, task 2065"
   },
   "career_stats": [
     {

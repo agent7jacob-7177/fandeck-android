@@ -1,7 +1,7 @@
 {
   "id": "Q16566940",
   "sport": "baseball",
-  "reviewed": false,
+  "reviewed": true,
   "name": "Jacob deGrom",
   "description": "American baseball player",
   "birth_date": "1988-06-19",
@@ -125,7 +125,7 @@
     {
       "date": "2023-06-06",
       "kind": "injury",
-      "text": "DeGrom underwent Tommy John surgery after suffering a torn UCL in his right elbow.",
+      "text": "DeGrom had surgery on his right elbow.",
       "source_url": "https://en.wikipedia.org/wiki/Jacob_deGrom"
     },
     {
@@ -145,7 +145,7 @@
     "https://commons.wikimedia.org/wiki/File:Jacob_deGrom_pitches_in_the_2nd_inning_from_Nationals_vs._Mets_at_Nationals_Park,_September_26th,_2020_(All-Pro_Reels_Photography)_(50389894478)_(cropped).jpg"
   ],
   "review": {
-    "status": "checked",
+    "status": "approved",
     "flags": [
       "teams: New York Mets is 2014–2022 in the infobox, ?–? on Wikidata",
       "teams: Texas Rangers 2023–present is only in the infobox",
@@ -210,8 +210,10 @@
       },
       {
         "type": "event",
-        "text": "DeGrom underwent Tommy John surgery after suffering a torn UCL in his right elbow.",
-        "quote": "the Rangers announced, on June 6, 2023, that deGrom would require Tommy John surgery after suffering a torn UCL in his right elbow."
+        "text": "DeGrom had surgery on his right elbow.",
+        "quote": "the Rangers announced, on June 6, 2023, that deGrom would require Tommy John surgery after suffering a torn UCL in his right elbow.",
+        "fixed_from": "DeGrom underwent Tommy John surgery after suffering a torn UCL in his right elbow.",
+        "fix_reason": "gentler wording for children"
       },
       {
         "type": "event",
@@ -219,7 +221,8 @@
         "quote": "DeGrom returned from Tommy John surgery on September 13, 2024 and made his first major league start since April 28, 2023"
       }
     ],
-    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check",
+    "approved_by": "local read + Sonnet second read, task 2065"
   },
   "career_stats": [
     {

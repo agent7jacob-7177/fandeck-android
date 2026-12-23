@@ -1,7 +1,7 @@
 {
   "id": "Q56860229",
   "sport": "american_football",
-  "reviewed": false,
+  "reviewed": true,
   "name": "Joe Burrow",
   "description": "American football player (born 1996)",
   "birth_date": "1996-12-10",
@@ -146,15 +146,9 @@
   ],
   "events": [
     {
-      "date": "2023-09-07",
+      "date": "2024",
       "kind": "record",
-      "text": "Burrow signed a five-year, $275 million contract extension, becoming the highest-paid player in NFL history on an annual basis.",
-      "source_url": "https://en.wikipedia.org/wiki/Joe_Burrow"
-    },
-    {
-      "date": "2024-12-22",
-      "kind": "record",
-      "text": "Burrow finished the 2024 season with a career-best 4,918 passing yards and 43 touchdowns, leading the NFL in both statistics.",
+      "text": "Burrow led the NFL in 2024 with 4,918 passing yards and 43 touchdown passes.",
       "source_url": "https://en.wikipedia.org/wiki/Joe_Burrow"
     }
   ],
@@ -169,7 +163,7 @@
     "https://commons.wikimedia.org/wiki/File:LSU_Football_at_the_White_House_(49400533066)_(cropped).jpg"
   ],
   "review": {
-    "status": "checked",
+    "status": "approved",
     "flags": [
       "teams: Ohio State Buckeyes football 2015–2017 is only on Wikidata",
       "teams: LSU Tigers football 2018–2019 is only on Wikidata",
@@ -218,15 +212,20 @@
       {
         "type": "event",
         "text": "Burrow signed a five-year, $275 million contract extension, becoming the highest-paid player in NFL history on an annual basis.",
-        "quote": "On September 7, 2023, Burrow signed a five-year, $275 million contract extension, surpassing Justin Herbert to become the highest-paid player in NFL history on an annual basis, with an average annual salary of $55 million."
+        "quote": "On September 7, 2023, Burrow signed a five-year, $275 million contract extension, surpassing Justin Herbert to become the highest-paid player in NFL history on an annual basis, with an average annual salary of $55 million.",
+        "rejected": true,
+        "reason": "spot check (task 2065): repeats fact 2"
       },
       {
         "type": "event",
-        "text": "Burrow finished the 2024 season with a career-best 4,918 passing yards and 43 touchdowns, leading the NFL in both statistics.",
-        "quote": "Returning from wrist surgery, Burrow finished the 2024 season with a career-best 4,918 passing yards and 43 touchdowns, leading the NFL in both statistics."
+        "text": "Burrow led the NFL in 2024 with 4,918 passing yards and 43 touchdown passes.",
+        "quote": "Returning from wrist surgery, Burrow finished the 2024 season with a career-best 4,918 passing yards and 43 touchdowns, leading the NFL in both statistics.",
+        "fixed_from": "Burrow finished the 2024 season with a career-best 4,918 passing yards and 43 touchdowns, leading the NFL in both statistics.",
+        "fix_reason": "spot check (task 2065): date is not in quote; career-best can go out of date"
       }
     ],
-    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check",
+    "approved_by": "local read + Sonnet second read, task 2065"
   },
   "career_stats": [
     {

@@ -1,7 +1,7 @@
 {
   "id": "Q64785849",
   "sport": "baseball",
-  "reviewed": false,
+  "reviewed": true,
   "name": "Julio Rodríguez",
   "description": "Dominican professional baseball center fielder (born 2000)",
   "birth_date": "2000-12-29",
@@ -105,7 +105,7 @@
     "https://commons.wikimedia.org/wiki/File:Julio_Rodr%C3%ADguez.png"
   ],
   "review": {
-    "status": "checked",
+    "status": "approved",
     "flags": [
       "awards: Major League Baseball All-Star Game (3) is only on Wikidata and left out",
       "awards: Major League Baseball Rookie of the Year Award (1) is only on Wikidata and left out",
@@ -169,7 +169,8 @@
         "rejected": true
       }
     ],
-    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check",
+    "approved_by": "local read + Sonnet second read, task 2065"
   },
   "career_stats": [
     {

@@ -1,7 +1,7 @@
 {
   "id": "Q21622311",
   "sport": "cricket",
-  "reviewed": false,
+  "reviewed": true,
   "name": "Rishabh Pant",
   "description": "Indian cricketer",
   "birth_date": "1997-10-04",
@@ -71,11 +71,11 @@
       "source_url": "https://en.wikipedia.org/wiki/Rishabh_Pant"
     },
     {
-      "text": "Pant holds the record for the most sixes hit by an Indian batter in Test cricket.",
+      "text": "Pant was the vice-captain of the India U19 team that finished as runner-up at the 2016 U19 Cricket World Cup.",
       "source_url": "https://en.wikipedia.org/wiki/Rishabh_Pant"
     },
     {
-      "text": "Pant was the vice-captain of the India U19 team that finished as runner-up at the 2016 U19 Cricket World Cup.",
+      "text": "In September 2018, Pant became the first Indian wicket-keeper to score a Test century in England.",
       "source_url": "https://en.wikipedia.org/wiki/Rishabh_Pant"
     }
   ],
@@ -116,7 +116,7 @@
     "https://commons.wikimedia.org/wiki/File:Rishabh_Pant_(29693622367)_(cropped).jpg"
   ],
   "review": {
-    "status": "checked",
+    "status": "approved",
     "flags": [
       "teams: Delhi Capitals has 2 spell(s) in the infobox (2016–2024, 2027–present) and 1 on Wikidata (2016–present)",
       "teams: Lucknow Super Giants 2025–2026 is only in the infobox",
@@ -138,7 +138,9 @@
       {
         "type": "fact",
         "text": "Pant holds the record for the most sixes hit by an Indian batter in Test cricket.",
-        "quote": "He holds the record for most sixes hit by an Indian batter in Test cricket"
+        "quote": "He holds the record for most sixes hit by an Indian batter in Test cricket",
+        "rejected": true,
+        "reason": "spot check (task 2065): undated standing record"
       },
       {
         "type": "fact",
@@ -170,9 +172,15 @@
         "text": "Pant was involved in a car crash on the Delhi-Dehradun Expressway, sustaining injuries to his head, back, and feet.",
         "quote": "On 30 December 2022, Pant was involved in a near-fatal car crash on the Delhi-Dehradun Expressway at Narsan Kalan village near Roorkee.",
         "rejected": true
+      },
+      {
+        "type": "fact",
+        "text": "In September 2018, Pant became the first Indian wicket-keeper to score a Test century in England.",
+        "quote": "On 11 September 2018, Pant scored his maiden Test century, against England also becoming the second-youngest wicket-keeper and the first Indian wicket-keeper to score a Test century in England."
       }
     ],
-    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check",
+    "approved_by": "local read + Sonnet second read, task 2065"
   },
   "career_stats": [
     {

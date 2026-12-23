@@ -1,7 +1,7 @@
 {
   "id": "Q42898219",
   "sport": "cricket",
-  "reviewed": false,
+  "reviewed": true,
   "name": "Jemimah Rodrigues",
   "description": "Indian cricketer",
   "birth_date": "2000-09-05",
@@ -186,7 +186,7 @@
     "https://commons.wikimedia.org/wiki/File:2020_ICC_W_T20_WC_I_v_B_02-24_Rodrigues_(01)_(cropped).jpg"
   ],
   "review": {
-    "status": "checked",
+    "status": "approved",
     "flags": [
       "teams: India national cricket team ?–? on Wikidata left out, the infobox names another national side",
       "teams: Mumbai women's cricket team 2014–present is only in the infobox",
@@ -254,7 +254,8 @@
         "rejected": true
       }
     ],
-    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check",
+    "approved_by": "local read + Sonnet second read, task 2065"
   },
   "career_stats": [
     {

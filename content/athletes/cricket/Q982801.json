@@ -1,7 +1,7 @@
 {
   "id": "Q982801",
   "sport": "cricket",
-  "reviewed": false,
+  "reviewed": true,
   "name": "Wasim Akram",
   "description": "Pakistani cricketer",
   "birth_date": "1966-06-03",
@@ -113,15 +113,11 @@
   ],
   "facts": [
     {
-      "text": "He holds the world record for most wickets in List A cricket with 881.",
-      "source_url": "https://en.wikipedia.org/wiki/Wasim_Akram"
-    },
-    {
       "text": "He was the first bowler to reach the 500-wicket mark in ODI cricket.",
       "source_url": "https://en.wikipedia.org/wiki/Wasim_Akram"
     },
     {
-      "text": "He scored 257 not out against Zimbabwe in 1996, which is the highest innings by a number-8 batsman in Tests.",
+      "text": "In 1996, Akram scored 257 not out against Zimbabwe, setting a record for a number-8 batter in Tests.",
       "source_url": "https://en.wikipedia.org/wiki/Wasim_Akram"
     },
     {
@@ -149,12 +145,6 @@
       "source_url": "https://en.wikipedia.org/wiki/Wasim_Akram"
     },
     {
-      "date": "2003",
-      "kind": "record",
-      "text": "Akram became the first bowler to reach 500 ODI wickets during the 2003 World Cup.",
-      "source_url": "https://en.wikipedia.org/wiki/Wasim_Akram"
-    },
-    {
       "date": "2009-09-30",
       "kind": "milestone",
       "text": "Akram was inducted into the ICC Cricket Hall of Fame.",
@@ -172,7 +162,7 @@
     "https://commons.wikimedia.org/wiki/File:Wasim-akram-gesf-2018-7878.jpg"
   ],
   "review": {
-    "status": "checked",
+    "status": "approved",
     "flags": [
       "teams: Pakistan International Airlines cricket team is 1992–2003 in the infobox, 1992–2002 on Wikidata",
       "teams: Pakistan cricket team is 1984–2003 in the infobox, 1985–2002 on Wikidata",
@@ -189,7 +179,9 @@
       {
         "type": "fact",
         "text": "He holds the world record for most wickets in List A cricket with 881.",
-        "quote": "he holds the world record for most wickets in List A cricket, with 881"
+        "quote": "he holds the world record for most wickets in List A cricket, with 881",
+        "rejected": true,
+        "reason": "spot check (task 2065): undated standing record"
       },
       {
         "type": "fact",
@@ -198,8 +190,10 @@
       },
       {
         "type": "fact",
-        "text": "He scored 257 not out against Zimbabwe in 1996, which is the highest innings by a number-8 batsman in Tests.",
-        "quote": "His 257 not-out against Zimbabwe in 1996 is the highest innings by a number-8 batsman in Tests."
+        "text": "In 1996, Akram scored 257 not out against Zimbabwe, setting a record for a number-8 batter in Tests.",
+        "quote": "His 257 not-out against Zimbabwe in 1996 is the highest innings by a number-8 batsman in Tests.",
+        "fixed_from": "He scored 257 not out against Zimbabwe in 1996, which is the highest innings by a number-8 batsman in Tests.",
+        "fix_reason": "spot check (task 2065): past, dated"
       },
       {
         "type": "fact",
@@ -224,7 +218,9 @@
       {
         "type": "event",
         "text": "Akram became the first bowler to reach 500 ODI wickets during the 2003 World Cup.",
-        "quote": "He was the first bowler to reach the 500-wicket mark in ODI cricket, and he did so during the 2003 World Cup."
+        "quote": "He was the first bowler to reach the 500-wicket mark in ODI cricket, and he did so during the 2003 World Cup.",
+        "rejected": true,
+        "reason": "spot check (task 2065): repeats fact 1"
       },
       {
         "type": "event",
@@ -232,7 +228,8 @@
         "quote": "On 30 September 2009, Akram was one of five new members inducted into the ICC Cricket Hall of Fame."
       }
     ],
-    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check",
+    "approved_by": "local read + Sonnet second read, task 2065"
   },
   "career_stats": [
     {

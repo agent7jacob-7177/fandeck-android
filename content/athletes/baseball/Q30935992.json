@@ -1,7 +1,7 @@
 {
   "id": "Q30935992",
   "sport": "baseball",
-  "reviewed": false,
+  "reviewed": true,
   "name": "Yoshinobu Yamamoto",
   "description": "Japanese baseball player",
   "birth_date": "1998-08-17",
@@ -275,7 +275,7 @@
     "https://commons.wikimedia.org/wiki/File:MLB_Tokyo_Series_by_Guggenheim_Pre-season_games_Los_Angeles_Dodgers_vs_%E8%AA%AD%E5%A3%B2%E3%82%B8%E3%83%A3%E3%82%A4%E3%82%A2%E3%83%B3%E3%83%84_%E6%9D%B1%E4%BA%AC%E3%83%89%E3%83%BC%E3%83%A0_2025%E5%B9%B43%E6%9C%8815%E6%97%A5%E3%81%AE%E6%9D%B1%E4%BA%AC_202503151733_DSCN2810.jpg"
   ],
   "review": {
-    "status": "checked",
+    "status": "approved",
     "flags": [
       "awards: Nippon Professional Baseball Most Valuable Player Award (3) is only on Wikidata and left out",
       "awards: Major League Baseball All-Star Game (2) is only on Wikidata and left out",
@@ -339,7 +339,8 @@
         "rejected": true
       }
     ],
-    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check",
+    "approved_by": "local read + Sonnet second read, task 2065"
   },
   "career_stats": [
     {

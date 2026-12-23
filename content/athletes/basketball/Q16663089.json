@@ -1,7 +1,7 @@
 {
   "id": "Q16663089",
   "sport": "basketball",
-  "reviewed": false,
+  "reviewed": true,
   "name": "Marine Johannès",
   "description": "French basketball player (born 1995)",
   "birth_date": "1995-01-21",
@@ -142,7 +142,7 @@
     {
       "date": "2017",
       "kind": "milestone",
-      "text": "She won her first French Cup title with Bourges.",
+      "text": "She won the French Cup with Bourges in 2017.",
       "source_url": "https://en.wikipedia.org/wiki/Marine_Johann%C3%A8s"
     }
   ],
@@ -157,7 +157,7 @@
     "https://commons.wikimedia.org/wiki/File:France_vs_Finlande_-_EuroBasket_Women_2019_qualification_2018_-_12.jpg"
   ],
   "review": {
-    "status": "checked",
+    "status": "approved",
     "flags": [
       "positions: guard in the infobox, shooting guard on Wikidata",
       "teams: USO Mondeville is 2011–2016 in the infobox, ?–? on Wikidata",
@@ -209,8 +209,10 @@
       },
       {
         "type": "event",
-        "text": "She won her first French Cup title with Bourges.",
-        "quote": "She had good individual and team achievements with Bourges, winning the French Cup in 2017, 2018, and 2019"
+        "text": "She won the French Cup with Bourges in 2017.",
+        "quote": "She had good individual and team achievements with Bourges, winning the French Cup in 2017, 2018, and 2019",
+        "fixed_from": "She won her first French Cup title with Bourges.",
+        "fix_reason": "spot check (task 2065): 'first' is not stated"
       },
       {
         "type": "event",
@@ -237,7 +239,8 @@
         "quote": "In a game against her former club Bourges on October 29, 2024, Johannès suffered a ligament injury in her left ankle."
       }
     ],
-    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check",
+    "approved_by": "local read + Sonnet second read, task 2065"
   },
   "career_stats": [
     {

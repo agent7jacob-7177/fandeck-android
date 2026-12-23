@@ -1,7 +1,7 @@
 {
   "id": "Q106354932",
   "sport": "tennis",
-  "reviewed": false,
+  "reviewed": true,
   "name": "Linda Nosková",
   "description": "Czech tennis player (born 2004)",
   "birth_date": "2004-11-17",
@@ -43,7 +43,7 @@
       "source_url": "https://en.wikipedia.org/wiki/Linda_Noskov%C3%A1"
     },
     {
-      "text": "Her mother, Ivana Nosková, passed away in July 2024.",
+      "text": "Nosková won her first major singles title at Wimbledon in 2026.",
       "source_url": "https://en.wikipedia.org/wiki/Linda_Noskov%C3%A1"
     }
   ],
@@ -72,7 +72,7 @@
     "https://commons.wikimedia.org/wiki/File:Linda_Noskov%C3%A1_(2023_US_Open)_01_(cropped2).jpg"
   ],
   "review": {
-    "status": "checked",
+    "status": "approved",
     "flags": [],
     "evidence": [
       {
@@ -130,10 +130,18 @@
       {
         "type": "fact",
         "text": "Her mother, Ivana Nosková, passed away in July 2024.",
-        "quote": "In July 2024, just a day before she was about to play at the Wimbledon Championships, Nosková's mother, Ivana Nosková, passed away due to cancer."
+        "quote": "In July 2024, just a day before she was about to play at the Wimbledon Championships, Nosková's mother, Ivana Nosková, passed away due to cancer.",
+        "rejected": true,
+        "reason": "spot check (task 2065): family death"
+      },
+      {
+        "type": "fact",
+        "text": "Nosková won her first major singles title at Wimbledon in 2026.",
+        "quote": "In 2026, she won her first major title at Wimbledon and broke into the top 10."
       }
     ],
-    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check",
+    "approved_by": "local read + Sonnet second read, task 2065"
   },
   "career_stats": [
     {

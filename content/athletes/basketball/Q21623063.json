@@ -1,7 +1,7 @@
 {
   "id": "Q21623063",
   "sport": "basketball",
-  "reviewed": false,
+  "reviewed": true,
   "name": "Jayson Tatum",
   "description": "American basketball player (born 1998)",
   "birth_date": "1998-03-03",
@@ -148,11 +148,11 @@
       "source_url": "https://en.wikipedia.org/wiki/Jayson_Tatum"
     },
     {
-      "text": "Tatum holds the record for most points scored in an NBA All-Star Game with 55 points.",
+      "text": "Tatum signed a five-year contract extension worth up to $314 million in July 2024.",
       "source_url": "https://en.wikipedia.org/wiki/Jayson_Tatum"
     },
     {
-      "text": "Tatum signed a five-year contract extension worth up to $314 million in July 2024.",
+      "text": "Tatum scored 55 points in an NBA All-Star Game, breaking Anthony Davis's record of 52, and won the game's MVP award.",
       "source_url": "https://en.wikipedia.org/wiki/Jayson_Tatum"
     }
   ],
@@ -188,7 +188,7 @@
     "https://commons.wikimedia.org/wiki/File:Jayson_Tatum_(51688503300)_(cropped).jpg"
   ],
   "review": {
-    "status": "checked",
+    "status": "approved",
     "flags": [
       "teams: Duke Blue Devils men's basketball 2016–2017 is only on Wikidata",
       "teams: United States men's national basketball team ?–? is only on Wikidata and left out",
@@ -214,7 +214,9 @@
       {
         "type": "fact",
         "text": "Tatum holds the record for most points scored in an NBA All-Star Game with 55 points.",
-        "quote": "He holds the records for most points scored in an NBA All-Star Game (55)"
+        "quote": "He holds the records for most points scored in an NBA All-Star Game (55)",
+        "rejected": true,
+        "reason": "spot check (task 2065): present-tense record; replaced"
       },
       {
         "type": "fact",
@@ -247,9 +249,15 @@
         "text": "Tatum recorded 31 points, 11 assists, and 8 rebounds in the championship-clinching Game 5.",
         "quote": "Tatum recording 31 points, 11 assists, and eight rebounds during the 106–88 close-out victory in Game 5 on June 17.",
         "rejected": true
+      },
+      {
+        "type": "fact",
+        "text": "Tatum scored 55 points in an NBA All-Star Game, breaking Anthony Davis's record of 52, and won the game's MVP award.",
+        "quote": "On February 19, playing for the NBA All-Star Game, Tatum tallied 55 points, 10 rebounds, and six assists, breaking Anthony Davis's previous All-Star record high of 52 points, and also won the game's Most Valuable Player award."
       }
     ],
-    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check",
+    "approved_by": "local read + Sonnet second read, task 2065"
   },
   "career_stats": [
     {

@@ -1,7 +1,7 @@
 {
   "id": "Q19867079",
   "sport": "basketball",
-  "reviewed": false,
+  "reviewed": true,
   "name": "Gabby Williams",
   "description": "French basketball player (born 1996)",
   "birth_date": "1996-09-09",
@@ -320,12 +320,6 @@
   ],
   "events": [
     {
-      "date": "2022-04-10",
-      "kind": "milestone",
-      "text": "Williams won the EuroLeague Women championship with Sopron Basket and was named Final Four MVP.",
-      "source_url": "https://en.wikipedia.org/wiki/Gabby_Williams"
-    },
-    {
       "date": "2026-09-01",
       "kind": "milestone",
       "text": "Williams was named captain of the French team for the 2026 FIBA Women's Basketball World Cup.",
@@ -342,7 +336,7 @@
     "https://commons.wikimedia.org/wiki/File:Gabby_Williams_15_France_20260904_(1)_(cropped).JPG"
   ],
   "review": {
-    "status": "checked",
+    "status": "approved",
     "flags": [
       "teams: Chicago Sky is 2018–2020 in the infobox, ?–? on Wikidata",
       "teams: Sopron Basket is 2020–2022 in the infobox, 2020-09–present on Wikidata",
@@ -387,7 +381,9 @@
       {
         "type": "event",
         "text": "Williams won the EuroLeague Women championship with Sopron Basket and was named Final Four MVP.",
-        "quote": "On April 10, 2022, Williams won the 2021–22 EuroLeague Women championship with Sopron Basket, while being named Final Four MVP after the final."
+        "quote": "On April 10, 2022, Williams won the 2021–22 EuroLeague Women championship with Sopron Basket, while being named Final Four MVP after the final.",
+        "rejected": true,
+        "reason": "spot check (task 2065): repeats another item"
       },
       {
         "type": "event",
@@ -407,7 +403,8 @@
         "quote": "On September 1, 2026, Williams was named captain of the French team for the 2026 FIBA Women's Basketball World Cup in Berlin."
       }
     ],
-    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check",
+    "approved_by": "local read + Sonnet second read, task 2065"
   },
   "career_stats": [
     {

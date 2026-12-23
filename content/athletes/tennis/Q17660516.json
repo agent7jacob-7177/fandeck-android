@@ -1,7 +1,7 @@
 {
   "id": "Q17660516",
   "sport": "tennis",
-  "reviewed": false,
+  "reviewed": true,
   "name": "Taylor Fritz",
   "description": "American tennis player (born 1997)",
   "birth_date": "1997-10-28",
@@ -59,7 +59,7 @@
     "https://commons.wikimedia.org/wiki/File:Fritz_MCM23_(62)_(52882575177).jpg"
   ],
   "review": {
-    "status": "checked",
+    "status": "approved",
     "flags": [],
     "evidence": [
       {
@@ -135,7 +135,8 @@
         "quote": "Despite the defeat, Fritz ended the season with a new career-high singles ranking of world No. 4 on November 18, 2024."
       }
     ],
-    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check",
+    "approved_by": "local read + Sonnet second read, task 2065"
   },
   "career_stats": [
     {

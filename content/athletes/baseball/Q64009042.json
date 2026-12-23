@@ -1,7 +1,7 @@
 {
   "id": "Q64009042",
   "sport": "baseball",
-  "reviewed": false,
+  "reviewed": true,
   "name": "Bobby Witt Jr.",
   "description": "American baseball player (born 2000)",
   "birth_date": "2000-06-14",
@@ -94,15 +94,11 @@
       "source_url": "https://en.wikipedia.org/wiki/Bobby_Witt_Jr."
     },
     {
-      "text": "Witt is the first shortstop in MLB history to achieve two 30–30 seasons.",
+      "text": "Witt became the first shortstop in MLB history with two 30–30 seasons.",
       "source_url": "https://en.wikipedia.org/wiki/Bobby_Witt_Jr."
     },
     {
       "text": "He signed an 11-year, $288.7 million contract extension with the Royals on February 5, 2024.",
-      "source_url": "https://en.wikipedia.org/wiki/Bobby_Witt_Jr."
-    },
-    {
-      "text": "Witt married Maggie Black on December 14, 2024.",
       "source_url": "https://en.wikipedia.org/wiki/Bobby_Witt_Jr."
     }
   ],
@@ -118,7 +114,7 @@
     "https://commons.wikimedia.org/wiki/File:Bobbywittjrprofile.png"
   ],
   "review": {
-    "status": "checked",
+    "status": "approved",
     "flags": [
       "awards: Major League Baseball All-Star Game (3) is only on Wikidata and left out",
       "awards: Rawlings Gold Glove Award (2) is only on Wikidata and left out",
@@ -140,8 +136,10 @@
       },
       {
         "type": "fact",
-        "text": "Witt is the first shortstop in MLB history to achieve two 30–30 seasons.",
-        "quote": "Witt was the first shortstop in MLB history to have achieved two 30–30 seasons"
+        "text": "Witt became the first shortstop in MLB history with two 30–30 seasons.",
+        "quote": "Witt was the first shortstop in MLB history to have achieved two 30–30 seasons",
+        "fixed_from": "Witt is the first shortstop in MLB history to achieve two 30–30 seasons.",
+        "fix_reason": "spot check (task 2065): present-tense first"
       },
       {
         "type": "fact",
@@ -151,7 +149,9 @@
       {
         "type": "fact",
         "text": "Witt married Maggie Black on December 14, 2024.",
-        "quote": "On December 14, 2024, Witt married Maggie Black."
+        "quote": "On December 14, 2024, Witt married Maggie Black.",
+        "rejected": true,
+        "reason": "spot check (task 2065): repeat or private life, as first reader said"
       },
       {
         "type": "event",
@@ -184,7 +184,8 @@
         "rejected": true
       }
     ],
-    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check",
+    "approved_by": "local read + Sonnet second read, task 2065"
   },
   "career_stats": [
     {

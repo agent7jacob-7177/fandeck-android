@@ -1,7 +1,7 @@
 {
   "id": "Q85518537",
   "sport": "tennis",
-  "reviewed": false,
+  "reviewed": true,
   "name": "Carlos Alcaraz",
   "description": "Spanish tennis player (born 2003)",
   "birth_date": "2003-05-05",
@@ -64,7 +64,7 @@
       "source_url": "https://en.wikipedia.org/wiki/Carlos_Alcaraz"
     },
     {
-      "text": "He became the youngest man in Open Era history to complete a Career Grand Slam at 22 years, 272 days old.",
+      "text": "In 2026, Alcaraz became the youngest man to complete the Career Grand Slam, at 22 years, 272 days old.",
       "source_url": "https://en.wikipedia.org/wiki/Carlos_Alcaraz"
     },
     {
@@ -84,7 +84,7 @@
     "https://commons.wikimedia.org/wiki/File:Carlos_Alcaraz_Roland_Garros_2025_(cropped).jpg"
   ],
   "review": {
-    "status": "checked",
+    "status": "approved",
     "flags": [
       "record_claim"
     ],
@@ -102,8 +102,10 @@
       },
       {
         "type": "fact",
-        "text": "He became the youngest man in Open Era history to complete a Career Grand Slam at 22 years, 272 days old.",
-        "quote": "In 2026, Alcaraz won his seventh major at the Australian Open, becoming the youngest man to complete the Career Grand Slam at 22 years, 272 days old."
+        "text": "In 2026, Alcaraz became the youngest man to complete the Career Grand Slam, at 22 years, 272 days old.",
+        "quote": "In 2026, Alcaraz won his seventh major at the Australian Open, becoming the youngest man to complete the Career Grand Slam at 22 years, 272 days old.",
+        "fixed_from": "He became the youngest man in Open Era history to complete a Career Grand Slam at 22 years, 272 days old.",
+        "fix_reason": "spot check (task 2065): Dated record"
       },
       {
         "type": "fact",
@@ -149,7 +151,8 @@
         "rejected": true
       }
     ],
-    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check",
+    "approved_by": "local read + Sonnet second read, task 2065"
   },
   "career_stats": [
     {

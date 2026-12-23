@@ -1,7 +1,7 @@
 {
   "id": "Q21621685",
   "sport": "cricket",
-  "reviewed": false,
+  "reviewed": true,
   "name": "Rashid Khan",
   "description": "Afghan cricketer",
   "birth_date": "1998-09-20",
@@ -242,7 +242,7 @@
     "https://commons.wikimedia.org/wiki/File:Rashid_Khan.jpg"
   ],
   "review": {
-    "status": "checked",
+    "status": "approved",
     "flags": [
       "teams: Adelaide Strikers is 2017–2023 in the infobox, 2017–present on Wikidata",
       "teams: Sussex County Cricket Club has 2 spell(s) in the infobox (2018–2019, 2021–2022) and 1 on Wikidata (2018–2019)",
@@ -319,7 +319,8 @@
         "rejected": true
       }
     ],
-    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check",
+    "approved_by": "local read + Sonnet second read, task 2065"
   },
   "career_stats": [
     {

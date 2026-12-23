@@ -1,7 +1,7 @@
 {
   "id": "Q5552563",
   "sport": "baseball",
-  "reviewed": false,
+  "reviewed": true,
   "name": "Gerrit Cole",
   "description": "American professional baseball player (born 1990)",
   "birth_date": "1990-09-08",
@@ -143,7 +143,7 @@
       "source_url": "https://en.wikipedia.org/wiki/Gerrit_Cole"
     },
     {
-      "text": "Cole holds the record for most strikeouts by a Houston Astros pitcher in a single season with 326 in 2019.",
+      "text": "In 2019, Cole struck out 326 batters, setting a Houston Astros record for one season.",
       "source_url": "https://en.wikipedia.org/wiki/Gerrit_Cole"
     },
     {
@@ -176,7 +176,7 @@
     "https://commons.wikimedia.org/wiki/File:Gerrit_Cole_with_the_New_York_Yankees_in_2020_spring_training_camp.jpg"
   ],
   "review": {
-    "status": "checked",
+    "status": "approved",
     "flags": [
       "positions: pitcher in the infobox, starting pitcher on Wikidata",
       "teams: New York Yankees has 2 spell(s) in the infobox (2020–2024, 2026–present) and 1 on Wikidata (2020–present)",
@@ -214,8 +214,10 @@
       },
       {
         "type": "fact",
-        "text": "Cole holds the record for most strikeouts by a Houston Astros pitcher in a single season with 326 in 2019.",
-        "quote": "Most strikeouts by a Houston Astros pitcher in a single season (326) – 2019"
+        "text": "In 2019, Cole struck out 326 batters, setting a Houston Astros record for one season.",
+        "quote": "Most strikeouts by a Houston Astros pitcher in a single season (326) – 2019",
+        "fixed_from": "Cole holds the record for most strikeouts by a Houston Astros pitcher in a single season with 326 in 2019.",
+        "fix_reason": "spot check (task 2065): present-tense record"
       },
       {
         "type": "event",
@@ -251,7 +253,8 @@
         "quote": "Cole won the 2023 American League (AL) Cy Young Award via unanimous vote."
       }
     ],
-    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check",
+    "approved_by": "local read + Sonnet second read, task 2065"
   },
   "career_stats": [
     {

@@ -1,7 +1,7 @@
 {
   "id": "Q7613970",
   "sport": "cricket",
-  "reviewed": false,
+  "reviewed": true,
   "name": "Steve Smith",
   "description": "Australian international cricketer",
   "birth_date": "1989-06-02",
@@ -232,11 +232,11 @@
       "source_url": "https://en.wikipedia.org/wiki/Steve_Smith_(cricketer)"
     },
     {
-      "text": "Smith has the most BBL centuries of all time with four.",
+      "text": "Smith retired from ODI cricket on 5 March 2025.",
       "source_url": "https://en.wikipedia.org/wiki/Steve_Smith_(cricketer)"
     },
     {
-      "text": "Smith retired from ODI cricket on 5 March 2025.",
+      "text": "In January 2026, Smith hit his fourth BBL century, scoring 100 runs off just 41 balls.",
       "source_url": "https://en.wikipedia.org/wiki/Steve_Smith_(cricketer)"
     }
   ],
@@ -267,7 +267,7 @@
     "https://en.wikipedia.org/wiki/Steve_Smith_%28cricketer%29"
   ],
   "review": {
-    "status": "checked",
+    "status": "approved",
     "flags": [
       "teams: Worcestershire County Cricket Club is 2010–2010 in the infobox, 2011–2011 on Wikidata",
       "teams: Rajasthan Royals has 2 spell(s) in the infobox (2014–2015, 2019–2020) and 1 on Wikidata (2014–2015)",
@@ -309,7 +309,9 @@
       {
         "type": "fact",
         "text": "Smith has the most BBL centuries of all time with four.",
-        "quote": "Smith has the most BBL centuries of all time with 4 from 35 innings"
+        "quote": "Smith has the most BBL centuries of all time with 4 from 35 innings",
+        "rejected": true,
+        "reason": "spot check (task 2065): standing record; replaced"
       },
       {
         "type": "fact",
@@ -345,9 +347,15 @@
         "quote": "He retired from ODI cricket on 5 March 2025, leading Australia in his last ODI as captain.",
         "rejected": true,
         "reason": "check: same quote as a kept fact"
+      },
+      {
+        "type": "fact",
+        "text": "In January 2026, Smith hit his fourth BBL century, scoring 100 runs off just 41 balls.",
+        "quote": "In January 2026, Smith scored his 4th BBL century, in BBL15, against the Thunder at the SCG, scoring 100 runs from 41 deliveries in a 5-wicket victory."
       }
     ],
-    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check",
+    "approved_by": "local read + Sonnet second read, task 2065"
   },
   "career_stats": [
     {

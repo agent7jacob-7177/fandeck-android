@@ -1,7 +1,7 @@
 {
   "id": "Q29617945",
   "sport": "basketball",
-  "reviewed": false,
+  "reviewed": true,
   "name": "Allisha Gray",
   "description": "American basketball player (born 1995)",
   "birth_date": "1995-01-12",
@@ -160,21 +160,9 @@
   ],
   "events": [
     {
-      "date": "2017-09-19",
-      "kind": "milestone",
-      "text": "Allisha Gray was announced as the winner of the 2017 WNBA Rookie of the Year Award.",
-      "source_url": "https://en.wikipedia.org/wiki/Allisha_Gray"
-    },
-    {
-      "date": "2023-01",
-      "kind": "other",
-      "text": "Allisha Gray was traded to the Atlanta Dream in exchange for draft picks.",
-      "source_url": "https://en.wikipedia.org/wiki/Allisha_Gray"
-    },
-    {
       "date": "2025-06-15",
       "kind": "record",
-      "text": "Allisha Gray scored a career-high 32 points in a win against the Washington Mystics.",
+      "text": "Allisha Gray scored 32 points in a win against the Washington Mystics on June 15, 2025.",
       "source_url": "https://en.wikipedia.org/wiki/Allisha_Gray"
     }
   ],
@@ -187,7 +175,7 @@
     "https://commons.wikimedia.org/wiki/File:Allisha_Gray_(cropped).jpg"
   ],
   "review": {
-    "status": "checked",
+    "status": "approved",
     "flags": [
       "positions: shooting guard in the infobox, power forward on Wikidata",
       "teams: Dallas Wings is 2017–2022 in the infobox, 2017–present on Wikidata",
@@ -233,7 +221,9 @@
       {
         "type": "event",
         "text": "Allisha Gray was announced as the winner of the 2017 WNBA Rookie of the Year Award.",
-        "quote": "On September 19, 2017, it was announced by the WNBA that Gray won the 2017 Rookie of the Year Award."
+        "quote": "On September 19, 2017, it was announced by the WNBA that Gray won the 2017 Rookie of the Year Award.",
+        "rejected": true,
+        "reason": "spot check (task 2065): repeats another item"
       },
       {
         "type": "event",
@@ -245,12 +235,16 @@
       {
         "type": "event",
         "text": "Allisha Gray was traded to the Atlanta Dream in exchange for draft picks.",
-        "quote": "In January 2023, Gray was traded to the Atlanta Dream in exchange for draft picks."
+        "quote": "In January 2023, Gray was traded to the Atlanta Dream in exchange for draft picks.",
+        "rejected": true,
+        "reason": "spot check (task 2065): repeats another item"
       },
       {
         "type": "event",
-        "text": "Allisha Gray scored a career-high 32 points in a win against the Washington Mystics.",
-        "quote": "On June 15, 2025, she had a career high 32 points in the blowout win vs the Washington Mystics."
+        "text": "Allisha Gray scored 32 points in a win against the Washington Mystics on June 15, 2025.",
+        "quote": "On June 15, 2025, she had a career high 32 points in the blowout win vs the Washington Mystics.",
+        "fixed_from": "Allisha Gray scored a career-high 32 points in a win against the Washington Mystics.",
+        "fix_reason": "spot check (task 2065): career high would go stale"
       },
       {
         "type": "fact",
@@ -263,7 +257,8 @@
         "quote": "In January 2023, Gray was traded to the Atlanta Dream in exchange for draft picks"
       }
     ],
-    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check",
+    "approved_by": "local read + Sonnet second read, task 2065"
   },
   "career_stats": [
     {

@@ -1,7 +1,7 @@
 {
   "id": "Q112581490",
   "sport": "baseball",
-  "reviewed": false,
+  "reviewed": true,
   "name": "Paul Skenes",
   "description": "American professional baseball player (born 2002)",
   "birth_date": "2002-05-29",
@@ -156,14 +156,7 @@
       "source_url": "https://en.wikipedia.org/wiki/Paul_Skenes"
     }
   ],
-  "events": [
-    {
-      "date": "2022",
-      "kind": "milestone",
-      "text": "Skenes won the John Olerud Award as the best two-way player in college baseball.",
-      "source_url": "https://en.wikipedia.org/wiki/Paul_Skenes"
-    }
-  ],
+  "events": [],
   "links": {
     "wikipedia": "https://en.wikipedia.org/wiki/Paul_Skenes",
     "instagram": "paulskenes"
@@ -174,7 +167,7 @@
     "https://commons.wikimedia.org/wiki/File:Paul_Skenes_stl_2024.jpg"
   ],
   "review": {
-    "status": "checked",
+    "status": "approved",
     "flags": [
       "teams: Air Force Falcons baseball 2021–2022 is only on Wikidata",
       "teams: LSU Tigers baseball 2023–2023 is only on Wikidata",
@@ -219,7 +212,9 @@
       {
         "type": "event",
         "text": "Skenes won the John Olerud Award as the best two-way player in college baseball.",
-        "quote": "In 2022, Skenes won the John Olerud Award as the nation's best two-way player."
+        "quote": "In 2022, Skenes won the John Olerud Award as the nation's best two-way player.",
+        "rejected": true,
+        "reason": "spot check (task 2065): repeat or private life, as first reader said"
       },
       {
         "type": "event",
@@ -253,7 +248,8 @@
         "quote": "Skenes initially attended the United States Air Force Academy and won the John Olerud Award, given annually to the best two-way player in college baseball, in 2022."
       }
     ],
-    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check",
+    "approved_by": "local read + Sonnet second read, task 2065"
   },
   "career_stats": [
     {

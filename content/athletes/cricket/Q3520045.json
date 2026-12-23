@@ -1,7 +1,7 @@
 {
   "id": "Q3520045",
   "sport": "cricket",
-  "reviewed": false,
+  "reviewed": true,
   "name": "Rohit Sharma",
   "description": "Indian cricketer (Captain)",
   "birth_date": "1987-04-30",
@@ -72,23 +72,15 @@
   ],
   "facts": [
     {
-      "text": "Rohit Sharma holds the world record for the highest individual score in a One Day International with 264 runs.",
-      "source_url": "https://en.wikipedia.org/wiki/Rohit_Sharma"
-    },
-    {
-      "text": "He is the only player to have scored three double-centuries in ODI cricket.",
-      "source_url": "https://en.wikipedia.org/wiki/Rohit_Sharma"
-    },
-    {
-      "text": "Rohit Sharma is the only Indian player to have won two T20 World Cups.",
-      "source_url": "https://en.wikipedia.org/wiki/Rohit_Sharma"
-    },
-    {
-      "text": "He was appointed captain of the Mumbai Indians in 2013 and led the team to five IPL titles.",
+      "text": "Rohit Sharma captained Mumbai Indians from 2013 to 2023, and the team won IPL titles in 2013, 2015, 2017, 2019 and 2020.",
       "source_url": "https://en.wikipedia.org/wiki/Rohit_Sharma"
     },
     {
       "text": "Rohit Sharma received the Padma Shri award in 2026 for his contribution to Indian cricket.",
+      "source_url": "https://en.wikipedia.org/wiki/Rohit_Sharma"
+    },
+    {
+      "text": "In 2019, Rohit Sharma scored five centuries in a single Cricket World Cup, a record for one edition.",
       "source_url": "https://en.wikipedia.org/wiki/Rohit_Sharma"
     }
   ],
@@ -130,7 +122,7 @@
     "https://en.wikipedia.org/wiki/Rohit_Sharma"
   ],
   "review": {
-    "status": "checked",
+    "status": "approved",
     "flags": [
       "no_photo",
       "teams: Mumbai cricket team is 2006–present in the infobox, ?–? on Wikidata",
@@ -140,22 +132,30 @@
       {
         "type": "fact",
         "text": "Rohit Sharma holds the world record for the highest individual score in a One Day International with 264 runs.",
-        "quote": "He also holds the world record for the highest individual score (264) in a One Day International (ODI) against Sri Lanka in 2014"
+        "quote": "He also holds the world record for the highest individual score (264) in a One Day International (ODI) against Sri Lanka in 2014",
+        "rejected": true,
+        "reason": "spot check (task 2065): repeats event 1"
       },
       {
         "type": "fact",
         "text": "He is the only player to have scored three double-centuries in ODI cricket.",
-        "quote": "He is the only player to have scored three double-centuries in ODIs."
+        "quote": "He is the only player to have scored three double-centuries in ODIs.",
+        "rejected": true,
+        "reason": "spot check (task 2065): only-claim without date"
       },
       {
         "type": "fact",
         "text": "Rohit Sharma is the only Indian player to have won two T20 World Cups.",
-        "quote": "He is the only Indian player to win two T20 World Cups."
+        "quote": "He is the only Indian player to win two T20 World Cups.",
+        "rejected": true,
+        "reason": "spot check (task 2065): only-claim, can go out of date"
       },
       {
         "type": "fact",
-        "text": "He was appointed captain of the Mumbai Indians in 2013 and led the team to five IPL titles.",
-        "quote": "He formerly captained the Mumbai Indians from 2013 to 2023 and the team has won five Indian Premier League titles in 2013, 2015, 2017, 2019 and 2020 under him"
+        "text": "Rohit Sharma captained Mumbai Indians from 2013 to 2023, and the team won IPL titles in 2013, 2015, 2017, 2019 and 2020.",
+        "quote": "He formerly captained the Mumbai Indians from 2013 to 2023 and the team has won five Indian Premier League titles in 2013, 2015, 2017, 2019 and 2020 under him",
+        "fixed_from": "He was appointed captain of the Mumbai Indians in 2013 and led the team to five IPL titles.",
+        "fix_reason": "spot check (task 2065): past, limits kept"
       },
       {
         "type": "fact",
@@ -187,9 +187,15 @@
         "type": "event",
         "text": "Rohit Sharma announced his retirement from Test cricket ahead of the England tour.",
         "quote": "On 7 May 2025, ahead of India's England tour, he announced his retirement from Test cricket."
+      },
+      {
+        "type": "fact",
+        "text": "In 2019, Rohit Sharma scored five centuries in a single Cricket World Cup, a record for one edition.",
+        "quote": "In 2019, Sharma became the only batsman to scored five centuries in a single edition of the Cricket World Cup."
       }
     ],
-    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check",
+    "approved_by": "local read + Sonnet second read, task 2065"
   },
   "career_stats": [
     {

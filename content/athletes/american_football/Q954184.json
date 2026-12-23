@@ -1,7 +1,7 @@
 {
   "id": "Q954184",
   "sport": "american_football",
-  "reviewed": false,
+  "reviewed": true,
   "name": "Deion Sanders",
   "description": "American football and baseball player and football coach",
   "birth_date": "1967-08-09",
@@ -191,7 +191,7 @@
   ],
   "facts": [
     {
-      "text": "Deion Sanders was the only athlete to play in both a Super Bowl and a World Series.",
+      "text": "Deion Sanders became the first athlete to play in both a Super Bowl and a World Series.",
       "source_url": "https://en.wikipedia.org/wiki/Deion_Sanders"
     },
     {
@@ -235,7 +235,7 @@
     "https://commons.wikimedia.org/wiki/File:Deion_Sanders_11-May-2008_cropped.jpg"
   ],
   "review": {
-    "status": "checked",
+    "status": "approved",
     "flags": [
       "teams: Atlanta Falcons is 1989–1993 in the infobox, ?–? on Wikidata",
       "teams: San Francisco 49ers is 1994–1994 in the infobox, ?–? on Wikidata",
@@ -253,8 +253,10 @@
     "evidence": [
       {
         "type": "fact",
-        "text": "Deion Sanders was the only athlete to play in both a Super Bowl and a World Series.",
-        "quote": "making him the only athlete to play in both a Super Bowl and a World Series."
+        "text": "Deion Sanders became the first athlete to play in both a Super Bowl and a World Series.",
+        "quote": "making him the only athlete to play in both a Super Bowl and a World Series.",
+        "fixed_from": "Deion Sanders was the only athlete to play in both a Super Bowl and a World Series.",
+        "fix_reason": "spot check (task 2065): was the only reads as if no longer true"
       },
       {
         "type": "fact",
@@ -306,7 +308,8 @@
         "rejected": true
       }
     ],
-    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check",
+    "approved_by": "local read + Sonnet second read, task 2065"
   },
   "career_stats": [
     {

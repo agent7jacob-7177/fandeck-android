@@ -1,7 +1,7 @@
 {
   "id": "Q19803999",
   "sport": "cricket",
-  "reviewed": false,
+  "reviewed": true,
   "name": "Abhishek Sharma",
   "description": "Indian cricketer",
   "birth_date": "2000-09-04",
@@ -55,19 +55,15 @@
   "awards": [],
   "facts": [
     {
-      "text": "He represents Punjab in domestic cricket and Sunrisers Hyderabad in the Indian Premier League.",
-      "source_url": "https://en.wikipedia.org/wiki/Abhishek_Sharma"
-    },
-    {
-      "text": "Sharma is a batting all-rounder who bats left-handed and bowls slow left-arm orthodox spin.",
-      "source_url": "https://en.wikipedia.org/wiki/Abhishek_Sharma"
-    },
-    {
       "text": "He was a member of the Indian squad that won the 2026 T20 World Cup and the 2025 Asia Cup.",
       "source_url": "https://en.wikipedia.org/wiki/Abhishek_Sharma"
     },
     {
-      "text": "On 28 February 2021, he scored the fastest hundred by an Indian in List A cricket, in 42 balls.",
+      "text": "On 28 February 2021, Sharma hit a 42-ball hundred, then the fastest by an Indian in List A cricket.",
+      "source_url": "https://en.wikipedia.org/wiki/Abhishek_Sharma"
+    },
+    {
+      "text": "In 2025, Sharma hit 135 off 54 balls against England, then India's highest individual score in T20 internationals.",
       "source_url": "https://en.wikipedia.org/wiki/Abhishek_Sharma"
     }
   ],
@@ -93,7 +89,7 @@
     {
       "date": "2024",
       "kind": "record",
-      "text": "Sharma scored the fastest fifty for Sunrisers Hyderabad against Mumbai Indians.",
+      "text": "In 2024, Sharma set a Sunrisers Hyderabad record for the fastest fifty, against Mumbai Indians.",
       "source_url": "https://en.wikipedia.org/wiki/Abhishek_Sharma"
     },
     {
@@ -112,7 +108,7 @@
     "https://en.wikipedia.org/wiki/Abhishek_Sharma"
   ],
   "review": {
-    "status": "checked",
+    "status": "approved",
     "flags": [
       "no_photo",
       "teams: Punjab cricket team 2017–present is only in the infobox",
@@ -132,12 +128,16 @@
       {
         "type": "fact",
         "text": "He represents Punjab in domestic cricket and Sunrisers Hyderabad in the Indian Premier League.",
-        "quote": "He represents Punjab in domestic cricket and Sunrisers Hyderabad in the Indian Premier League."
+        "quote": "He represents Punjab in domestic cricket and Sunrisers Hyderabad in the Indian Premier League.",
+        "rejected": true,
+        "reason": "spot check (task 2065): present-tense club"
       },
       {
         "type": "fact",
         "text": "Sharma is a batting all-rounder who bats left-handed and bowls slow left-arm orthodox spin.",
-        "quote": "He is a batting all-rounder, who bats left-handed and bowls slow left-arm orthodox spin."
+        "quote": "He is a batting all-rounder, who bats left-handed and bowls slow left-arm orthodox spin.",
+        "rejected": true,
+        "reason": "spot check (task 2065): present-tense role"
       },
       {
         "type": "fact",
@@ -146,8 +146,10 @@
       },
       {
         "type": "fact",
-        "text": "On 28 February 2021, he scored the fastest hundred by an Indian in List A cricket, in 42 balls.",
-        "quote": "On 28 February 2021, playing for Punjab against Madhya Pradesh, he scored the fastest hundred by an Indian in List A cricket, in 42 balls."
+        "text": "On 28 February 2021, Sharma hit a 42-ball hundred, then the fastest by an Indian in List A cricket.",
+        "quote": "On 28 February 2021, playing for Punjab against Madhya Pradesh, he scored the fastest hundred by an Indian in List A cricket, in 42 balls.",
+        "fixed_from": "On 28 February 2021, he scored the fastest hundred by an Indian in List A cricket, in 42 balls.",
+        "fix_reason": "spot check (task 2065): record may be broken"
       },
       {
         "type": "event",
@@ -166,16 +168,24 @@
       },
       {
         "type": "event",
-        "text": "Sharma scored the fastest fifty for Sunrisers Hyderabad against Mumbai Indians.",
-        "quote": "In 2024, he scored the fastest fifty for SRH against Mumbai Indians at the Rajiv Gandhi International Cricket Stadium."
+        "text": "In 2024, Sharma set a Sunrisers Hyderabad record for the fastest fifty, against Mumbai Indians.",
+        "quote": "In 2024, he scored the fastest fifty for SRH against Mumbai Indians at the Rajiv Gandhi International Cricket Stadium.",
+        "fixed_from": "Sharma scored the fastest fifty for Sunrisers Hyderabad against Mumbai Indians.",
+        "fix_reason": "spot check (task 2065): dated"
       },
       {
         "type": "event",
         "text": "Sharma broke the record for the fastest T20I century by any player from a full member nation with a score off 30 balls.",
         "quote": "On 17 September 2026, during the 3rd T20I against Afghanistan, Sharma hit a century off 30 balls, his third in T20I's, and broke the record for the fastest T20I century by any player from a full member nation."
+      },
+      {
+        "type": "fact",
+        "text": "In 2025, Sharma hit 135 off 54 balls against England, then India's highest individual score in T20 internationals.",
+        "quote": "In 2025, he hit the highest individual score for India in T20Is by scoring 135 runs from 54 balls against England."
       }
     ],
-    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check",
+    "approved_by": "local read + Sonnet second read, task 2065"
   },
   "career_stats": [
     {

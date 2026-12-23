@@ -1,7 +1,7 @@
 {
   "id": "Q6668646",
   "sport": "cricket",
-  "reviewed": false,
+  "reviewed": true,
   "name": "KL Rahul",
   "description": "Indian cricket player",
   "birth_date": "1992-04-18",
@@ -102,7 +102,7 @@
   "awards": [],
   "facts": [
     {
-      "text": "KL Rahul is the first and only Indian cricketer to score an ODI century on his debut.",
+      "text": "KL Rahul became the first Indian to score a century on his ODI debut.",
       "source_url": "https://en.wikipedia.org/wiki/KL_Rahul"
     },
     {
@@ -118,14 +118,7 @@
       "source_url": "https://en.wikipedia.org/wiki/KL_Rahul"
     }
   ],
-  "events": [
-    {
-      "date": "2016",
-      "kind": "debut",
-      "text": "KL Rahul made his One-Day International debut against Zimbabwe, scoring a century.",
-      "source_url": "https://en.wikipedia.org/wiki/KL_Rahul"
-    }
-  ],
+  "events": [],
   "links": {
     "wikipedia": "https://en.wikipedia.org/wiki/KL_Rahul",
     "x": "klrahul11"
@@ -136,7 +129,7 @@
     "https://commons.wikimedia.org/wiki/File:LOKESH_RAHUL-15573141953_(cropped).JPG"
   ],
   "review": {
-    "status": "checked",
+    "status": "approved",
     "flags": [
       "teams: Royal Challengers Bangalore is 2016–2016 in the infobox, 2016–2017 on Wikidata",
       "teams: Lucknow Super Giants is 2022–2024 in the infobox, 2022–present on Wikidata",
@@ -154,8 +147,10 @@
       },
       {
         "type": "fact",
-        "text": "KL Rahul is the first and only Indian cricketer to score an ODI century on his debut.",
-        "quote": "Rahul scored an unbeaten 100*(115) on debut, thus becoming the first Indian cricketer to score a century on an ODI debut."
+        "text": "KL Rahul became the first Indian to score a century on his ODI debut.",
+        "quote": "Rahul scored an unbeaten 100*(115) on debut, thus becoming the first Indian cricketer to score a century on an ODI debut.",
+        "fixed_from": "KL Rahul is the first and only Indian cricketer to score an ODI century on his debut.",
+        "fix_reason": "spot check (task 2065): past, no only"
       },
       {
         "type": "fact",
@@ -181,7 +176,9 @@
       {
         "type": "event",
         "text": "KL Rahul made his One-Day International debut against Zimbabwe, scoring a century.",
-        "quote": "Two years after his Test debut, Rahul made his One-Day International debut in 2016 against Zimbabwe, where he scored his first century by hitting a six on the last ball to reach 100* (115) from 94 (114)"
+        "quote": "Two years after his Test debut, Rahul made his One-Day International debut in 2016 against Zimbabwe, where he scored his first century by hitting a six on the last ball to reach 100* (115) from 94 (114)",
+        "rejected": true,
+        "reason": "spot check (task 2065): repeats fact 0"
       },
       {
         "type": "event",
@@ -202,7 +199,8 @@
         "rejected": true
       }
     ],
-    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check",
+    "approved_by": "local read + Sonnet second read, task 2065"
   },
   "career_stats": [
     {

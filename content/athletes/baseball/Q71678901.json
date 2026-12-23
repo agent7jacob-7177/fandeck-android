@@ -1,7 +1,7 @@
 {
   "id": "Q71678901",
   "sport": "baseball",
-  "reviewed": false,
+  "reviewed": true,
   "name": "Roki Sasaki",
   "description": "Japanese baseball player",
   "birth_date": "2001-11-03",
@@ -101,7 +101,7 @@
   ],
   "birth_place": "Rikuzentakata",
   "review": {
-    "status": "checked",
+    "status": "approved",
     "flags": [
       "teams: Chiba Lotte Marines is 2021–2024 in the infobox, 2019–2024 on Wikidata",
       "birth_place: Rikuzentakata in the infobox, None on Wikidata",
@@ -179,7 +179,8 @@
         "quote": "He threw a perfect game on April 10, 2022, in which he tied the NPB record for strikeouts in one game"
       }
     ],
-    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check",
+    "approved_by": "local read + Sonnet second read, task 2065"
   },
   "career_stats": [
     {

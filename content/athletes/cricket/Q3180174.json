@@ -1,7 +1,7 @@
 {
   "id": "Q3180174",
   "sport": "cricket",
-  "reviewed": false,
+  "reviewed": true,
   "name": "Joe Root",
   "description": "England cricketer",
   "birth_date": "1990-12-30",
@@ -111,19 +111,15 @@
   ],
   "facts": [
     {
-      "text": "Root holds the record for the most Test matches (65) and wins (28) as England captain.",
-      "source_url": "https://en.wikipedia.org/wiki/Joe_Root"
-    },
-    {
-      "text": "Root is England's highest run-scorer in both Tests and ODIs.",
-      "source_url": "https://en.wikipedia.org/wiki/Joe_Root"
-    },
-    {
-      "text": "Root holds the record for the most Test centuries (42) and most ODI centuries (20) for England.",
-      "source_url": "https://en.wikipedia.org/wiki/Joe_Root"
-    },
-    {
       "text": "Root was part of the England team that won the 2019 Cricket World Cup.",
+      "source_url": "https://en.wikipedia.org/wiki/Joe_Root"
+    },
+    {
+      "text": "In October 2024, Root passed Sir Alastair Cook to become England's highest Test run-scorer.",
+      "source_url": "https://en.wikipedia.org/wiki/Joe_Root"
+    },
+    {
+      "text": "Root was named the ICC Men's Test Cricketer of the Year for 2021.",
       "source_url": "https://en.wikipedia.org/wiki/Joe_Root"
     }
   ],
@@ -165,7 +161,7 @@
     "https://commons.wikimedia.org/wiki/File:England_captain_Joe_Root_2019.jpg"
   ],
   "review": {
-    "status": "checked",
+    "status": "approved",
     "flags": [
       "teams: Sydney Thunder is 2018–2019 in the infobox, 2018–present on Wikidata",
       "teams: Trent Rockets 2021–2025 is only in the infobox",
@@ -189,17 +185,23 @@
       {
         "type": "fact",
         "text": "Root holds the record for the most Test matches (65) and wins (28) as England captain.",
-        "quote": "holds the records for most Test matches (65), wins (28) as England captain"
+        "quote": "holds the records for most Test matches (65), wins (28) as England captain",
+        "rejected": true,
+        "reason": "spot check (task 2065): standing record"
       },
       {
         "type": "fact",
         "text": "Root is England's highest run-scorer in both Tests and ODIs.",
-        "quote": "He is both England's highest run-scorer in Tests and in ODIs"
+        "quote": "He is both England's highest run-scorer in Tests and in ODIs",
+        "rejected": true,
+        "reason": "spot check (task 2065): current ranking"
       },
       {
         "type": "fact",
         "text": "Root holds the record for the most Test centuries (42) and most ODI centuries (20) for England.",
-        "quote": "He holds the record for both most Test (42) and most ODI (20) centuries for England"
+        "quote": "He holds the record for both most Test (42) and most ODI (20) centuries for England",
+        "rejected": true,
+        "reason": "spot check (task 2065): standing record"
       },
       {
         "type": "fact",
@@ -231,9 +233,20 @@
         "type": "event",
         "text": "Root ended his tenure as England Test captain.",
         "quote": "He captained England's Test team between February 2017 and April 2022"
+      },
+      {
+        "type": "fact",
+        "text": "In October 2024, Root passed Sir Alastair Cook to become England's highest Test run-scorer.",
+        "quote": "On the third day of the first Test of the series against Pakistan at Multan in October 2024, Root overtook Sir Alastair Cook as England's highest Test run-scorer"
+      },
+      {
+        "type": "fact",
+        "text": "Root was named the ICC Men's Test Cricketer of the Year for 2021.",
+        "quote": "He was named both the ICC Men's Test Cricketer of the Year and the Wisden Leading Cricketer in the World for 2021."
       }
     ],
-    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check",
+    "approved_by": "local read + Sonnet second read, task 2065"
   },
   "career_stats": [
     {

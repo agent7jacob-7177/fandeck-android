@@ -1,7 +1,7 @@
 {
   "id": "Q27914997",
   "sport": "cricket",
-  "reviewed": false,
+  "reviewed": true,
   "name": "Harry Brook",
   "description": "cricketer (born 1999)",
   "birth_date": "1999-02-22",
@@ -88,7 +88,7 @@
   ],
   "facts": [
     {
-      "text": "He is the first player from England to score a double century in ODIs.",
+      "text": "Brook became the first player from England to score a double century in ODIs.",
       "source_url": "https://en.wikipedia.org/wiki/Harry_Brook"
     },
     {
@@ -100,7 +100,7 @@
       "source_url": "https://en.wikipedia.org/wiki/Harry_Brook"
     },
     {
-      "text": "Brook hit the fastest double century in Men's ODI history, off 114 balls.",
+      "text": "In October 2026, Brook hit 202, with a 114-ball double century that was then the fastest in men's ODIs.",
       "source_url": "https://en.wikipedia.org/wiki/Harry_Brook"
     }
   ],
@@ -133,7 +133,7 @@
     "https://commons.wikimedia.org/wiki/File:Harry_Brook_(51225504151)_(cropped).jpg"
   ],
   "review": {
-    "status": "checked",
+    "status": "approved",
     "flags": [
       "teams: Sunrisers Leeds 2021–present is only in the infobox",
       "teams: Hobart Hurricanes is 2021–2022 in the infobox, 2021–present on Wikidata",
@@ -153,8 +153,10 @@
       },
       {
         "type": "fact",
-        "text": "He is the first player from England to score a double century in ODIs.",
-        "quote": "He is the first player from England to score a double century in ODIs"
+        "text": "Brook became the first player from England to score a double century in ODIs.",
+        "quote": "He is the first player from England to score a double century in ODIs",
+        "fixed_from": "He is the first player from England to score a double century in ODIs.",
+        "fix_reason": "spot check (task 2065): past tense"
       },
       {
         "type": "fact",
@@ -204,10 +206,18 @@
       {
         "type": "fact",
         "text": "Brook hit the fastest double century in Men's ODI history, off 114 balls.",
-        "quote": "This is also the fastest double century in Men's ODI history, off 114 balls."
+        "quote": "This is also the fastest double century in Men's ODI history, off 114 balls.",
+        "rejected": true,
+        "reason": "spot check (task 2065): replaced with dated version of the record"
+      },
+      {
+        "type": "fact",
+        "text": "In October 2026, Brook hit 202, with a 114-ball double century that was then the fastest in men's ODIs.",
+        "quote": "On 22nd October, 2026, during the 3rd Match of the 2026–27 Pakistan ODI Tri-Series, Brook hit 202 runs off 116 deliveries, making it the first double century by an English batter in ODI's. This is also the fastest double century in Men's ODI history, off 114 balls."
       }
     ],
-    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check",
+    "approved_by": "local read + Sonnet second read, task 2065"
   },
   "career_stats": [
     {

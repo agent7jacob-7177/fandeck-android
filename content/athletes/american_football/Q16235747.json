@@ -1,7 +1,7 @@
 {
   "id": "Q16235747",
   "sport": "american_football",
-  "reviewed": false,
+  "reviewed": true,
   "name": "Dak Prescott",
   "description": "American football player (born 1993)",
   "birth_date": "1993-07-29",
@@ -104,7 +104,7 @@
       "source_url": "https://en.wikipedia.org/wiki/Dak_Prescott"
     },
     {
-      "text": "Prescott holds the franchise record for completions in a single game with 42.",
+      "text": "Prescott set a Cowboys franchise record with 42 completions in a 29–23 victory.",
       "source_url": "https://en.wikipedia.org/wiki/Dak_Prescott"
     }
   ],
@@ -112,7 +112,7 @@
     {
       "date": "2020-10-19",
       "kind": "injury",
-      "text": "Prescott was placed on season-ending injured reserve after suffering a compound fracture and dislocation to his right ankle.",
+      "text": "Prescott injured his right ankle, which ended his 2020 season.",
       "source_url": "https://en.wikipedia.org/wiki/Dak_Prescott"
     },
     {
@@ -133,7 +133,7 @@
     "https://commons.wikimedia.org/wiki/File:Dak_Prescott_WAS_@_DAL_2021_(cropped).jpg"
   ],
   "review": {
-    "status": "checked",
+    "status": "approved",
     "flags": [
       "teams: Mississippi State Bulldogs football 2011–2015 is only on Wikidata",
       "record_claim"
@@ -151,8 +151,10 @@
       },
       {
         "type": "fact",
-        "text": "Prescott holds the franchise record for completions in a single game with 42.",
-        "quote": "ending with a career-high 455 yards, a 104.9 passer rating, and a franchise-record 42 completions in the 29–23 victory."
+        "text": "Prescott set a Cowboys franchise record with 42 completions in a 29–23 victory.",
+        "quote": "ending with a career-high 455 yards, a 104.9 passer rating, and a franchise-record 42 completions in the 29–23 victory.",
+        "fixed_from": "Prescott holds the franchise record for completions in a single game with 42.",
+        "fix_reason": "spot check (task 2065): present-tense record"
       },
       {
         "type": "fact",
@@ -174,8 +176,10 @@
       },
       {
         "type": "event",
-        "text": "Prescott was placed on season-ending injured reserve after suffering a compound fracture and dislocation to his right ankle.",
-        "quote": "It was revealed that he had suffered a compound fracture and dislocation to his right ankle, and he underwent surgery the same night, ending his season. Prescott was placed on season-ending injured reserve on October 19, 2020."
+        "text": "Prescott injured his right ankle, which ended his 2020 season.",
+        "quote": "It was revealed that he had suffered a compound fracture and dislocation to his right ankle, and he underwent surgery the same night, ending his season. Prescott was placed on season-ending injured reserve on October 19, 2020.",
+        "fixed_from": "Prescott was placed on season-ending injured reserve after suffering a compound fracture and dislocation to his right ankle.",
+        "fix_reason": "gentler wording for children"
       },
       {
         "type": "event",
@@ -189,7 +193,8 @@
         "quote": "He won the 2022 NFL Walter Payton Man of the Year."
       }
     ],
-    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check",
+    "approved_by": "local read + Sonnet second read, task 2065"
   },
   "career_stats": [
     {

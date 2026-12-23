@@ -1,7 +1,7 @@
 {
   "id": "Q13990552",
   "sport": "tennis",
-  "reviewed": false,
+  "reviewed": true,
   "name": "Alexander Zverev",
   "description": "German tennis player (born 1997)",
   "birth_date": "1997-04-20",
@@ -48,15 +48,19 @@
   ],
   "facts": [
     {
-      "text": "He became the youngest player to win a Challenger title since Bernard Tomic in 2009 at the age of 17.",
-      "source_url": "https://en.wikipedia.org/wiki/Alexander_Zverev"
-    },
-    {
-      "text": "He suffered an ankle injury at the 2022 French Open that required an extended recovery period.",
+      "text": "At the age of 17, he became the youngest player to win a Challenger title since Bernard Tomic in 2009.",
       "source_url": "https://en.wikipedia.org/wiki/Alexander_Zverev"
     },
     {
       "text": "He became the first German to win the ATP Finals season-ending championships since Boris Becker in 1995.",
+      "source_url": "https://en.wikipedia.org/wiki/Alexander_Zverev"
+    },
+    {
+      "text": "Zverev became an Olympic gold medalist in 2021.",
+      "source_url": "https://en.wikipedia.org/wiki/Alexander_Zverev"
+    },
+    {
+      "text": "In 2026, Zverev won both the French Open and the US Open.",
       "source_url": "https://en.wikipedia.org/wiki/Alexander_Zverev"
     }
   ],
@@ -80,7 +84,7 @@
     "https://commons.wikimedia.org/wiki/File:Zverev_MCM23_(20).jpg"
   ],
   "review": {
-    "status": "checked",
+    "status": "approved",
     "flags": [
       "record_claim"
     ],
@@ -99,8 +103,10 @@
       },
       {
         "type": "fact",
-        "text": "He became the youngest player to win a Challenger title since Bernard Tomic in 2009 at the age of 17.",
-        "quote": "At the age of 17 years and 2 months, he became the youngest player to win a Challenger title since Bernard Tomic in 2009 and the twelfth youngest in history."
+        "text": "At the age of 17, he became the youngest player to win a Challenger title since Bernard Tomic in 2009.",
+        "quote": "At the age of 17 years and 2 months, he became the youngest player to win a Challenger title since Bernard Tomic in 2009 and the twelfth youngest in history.",
+        "fixed_from": "He became the youngest player to win a Challenger title since Bernard Tomic in 2009 at the age of 17.",
+        "fix_reason": "spot check (task 2065): Age was attached to 2009"
       },
       {
         "type": "fact",
@@ -147,15 +153,28 @@
       {
         "type": "fact",
         "text": "He suffered an ankle injury at the 2022 French Open that required an extended recovery period.",
-        "quote": "He suffered an ankle injury at the 2022 French Open, which required an extended recovery period."
+        "quote": "He suffered an ankle injury at the 2022 French Open, which required an extended recovery period.",
+        "rejected": true,
+        "reason": "spot check (task 2065): Injury: health matter"
       },
       {
         "type": "fact",
         "text": "He became the first German to win the ATP Finals season-ending championships since Boris Becker in 1995.",
         "quote": "He became the youngest tour champion since Djokovic a decade earlier and the first German to win the season-ending championships since Boris Becker in 1995."
+      },
+      {
+        "type": "fact",
+        "text": "Zverev became an Olympic gold medalist in 2021.",
+        "quote": "he became an Olympic gold medalist in 2021."
+      },
+      {
+        "type": "fact",
+        "text": "In 2026, Zverev won both the French Open and the US Open.",
+        "quote": "In 2026, Zverev enjoyed his most successful season, winning the French Open and US Open."
       }
     ],
-    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check",
+    "approved_by": "local read + Sonnet second read, task 2065"
   },
   "career_stats": [
     {

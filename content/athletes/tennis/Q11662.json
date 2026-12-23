@@ -1,7 +1,7 @@
 {
   "id": "Q11662",
   "sport": "tennis",
-  "reviewed": false,
+  "reviewed": true,
   "name": "Steffi Graf",
   "description": "German tennis player",
   "birth_date": "1969-06-14",
@@ -166,15 +166,11 @@
   ],
   "facts": [
     {
-      "text": "Steffi Graf was ranked world No. 1 by the WTA for a record 377 weeks.",
+      "text": "Steffi Graf was ranked world No. 1 by the WTA for 377 weeks.",
       "source_url": "https://en.wikipedia.org/wiki/Steffi_Graf"
     },
     {
-      "text": "Graf won 22 women's singles major titles, the second-most since the start of the Open Era.",
-      "source_url": "https://en.wikipedia.org/wiki/Steffi_Graf"
-    },
-    {
-      "text": "She is the only tennis player to have won each major singles tournament at least four times.",
+      "text": "Graf won 22 women's singles major titles during her career.",
       "source_url": "https://en.wikipedia.org/wiki/Steffi_Graf"
     },
     {
@@ -196,7 +192,7 @@
     {
       "date": "1983",
       "kind": "milestone",
-      "text": "Graf became the youngest player to appear in the main draw of a major at the French Open, aged 13.",
+      "text": "Graf became the youngest player to appear in the main draw of a major at the 1983 French Open, aged 13.",
       "source_url": "https://en.wikipedia.org/wiki/Steffi_Graf"
     },
     {
@@ -217,25 +213,31 @@
     "https://commons.wikimedia.org/wiki/File:Steffi_Graf_in_Hamburg_2010_(cropped).jpg"
   ],
   "review": {
-    "status": "checked",
+    "status": "approved",
     "flags": [
       "record_claim"
     ],
     "evidence": [
       {
         "type": "fact",
-        "text": "Steffi Graf was ranked world No. 1 by the WTA for a record 377 weeks.",
-        "quote": "She was ranked as the world No. 1 in women's singles by the Women's Tennis Association (WTA) for a record 377 weeks"
+        "text": "Steffi Graf was ranked world No. 1 by the WTA for 377 weeks.",
+        "quote": "She was ranked as the world No. 1 in women's singles by the Women's Tennis Association (WTA) for a record 377 weeks",
+        "fixed_from": "Steffi Graf was ranked world No. 1 by the WTA for a record 377 weeks.",
+        "fix_reason": "spot check (task 2065): Record could be broken; keep the lasting total"
       },
       {
         "type": "fact",
-        "text": "Graf won 22 women's singles major titles, the second-most since the start of the Open Era.",
-        "quote": "Graf won 107 WTA Tour–level singles titles, including 22 women's singles majors, the second-most since the start of the Open Era in 1968"
+        "text": "Graf won 22 women's singles major titles during her career.",
+        "quote": "Graf won 107 WTA Tour–level singles titles, including 22 women's singles majors, the second-most since the start of the Open Era in 1968",
+        "fixed_from": "Graf won 22 women's singles major titles, the second-most since the start of the Open Era.",
+        "fix_reason": "spot check (task 2065): Second-most rank can go out of date"
       },
       {
         "type": "fact",
         "text": "She is the only tennis player to have won each major singles tournament at least four times.",
-        "quote": "Graf is the only tennis player to have won each major singles tournament at least four times—a quadruple career Grand Slam."
+        "quote": "Graf is the only tennis player to have won each major singles tournament at least four times—a quadruple career Grand Slam.",
+        "rejected": true,
+        "reason": "spot check (task 2065): Still-true only claim with no datable wording"
       },
       {
         "type": "fact",
@@ -254,8 +256,10 @@
       },
       {
         "type": "event",
-        "text": "Graf became the youngest player to appear in the main draw of a major at the French Open, aged 13.",
-        "quote": "A teenage phenomenon, Graf became the youngest player to appear in the main draw of a major at the 1983 French Open aged 13."
+        "text": "Graf became the youngest player to appear in the main draw of a major at the 1983 French Open, aged 13.",
+        "quote": "A teenage phenomenon, Graf became the youngest player to appear in the main draw of a major at the 1983 French Open aged 13.",
+        "fixed_from": "Graf became the youngest player to appear in the main draw of a major at the French Open, aged 13.",
+        "fix_reason": "spot check (task 2065): Adds the year to the age record"
       },
       {
         "type": "event",
@@ -275,7 +279,8 @@
         "quote": "Following more injuries in 1997 and 1998, in 1999 Graf captured her 22nd and final major title at the French Open, reached the Wimbledon final, and retired from the sport, aged 30 and ranked as the world No. 3."
       }
     ],
-    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check",
+    "approved_by": "local read + Sonnet second read, task 2065"
   },
   "career_stats": [
     {

@@ -1,7 +1,7 @@
 {
   "id": "Q9488",
   "sport": "cricket",
-  "reviewed": false,
+  "reviewed": true,
   "name": "Sachin Tendulkar",
   "description": "Indian cricket player (born 1973)",
   "birth_date": "1973-04-24",
@@ -138,15 +138,7 @@
   ],
   "facts": [
     {
-      "text": "Sachin Tendulkar made his Test debut on 15 November 1989 against Pakistan in Karachi at the age of sixteen.",
-      "source_url": "https://en.wikipedia.org/wiki/Sachin_Tendulkar"
-    },
-    {
       "text": "Tendulkar scored 34,357 runs in 664 international cricket matches.",
-      "source_url": "https://en.wikipedia.org/wiki/Sachin_Tendulkar"
-    },
-    {
-      "text": "He was the only batsman to score 100 international centuries.",
       "source_url": "https://en.wikipedia.org/wiki/Sachin_Tendulkar"
     },
     {
@@ -156,6 +148,10 @@
     {
       "text": "He was the first sportsman to receive the Bharat Ratna, India's highest civilian award, in February 2014.",
       "source_url": "https://en.wikipedia.org/wiki/Sachin_Tendulkar"
+    },
+    {
+      "text": "On 16 March 2012, Tendulkar scored his 100th international century, against Bangladesh at Mirpur.",
+      "source_url": "https://en.wikipedia.org/wiki/Sachin_Tendulkar"
     }
   ],
   "events": [
@@ -163,12 +159,6 @@
       "date": "1989-11-15",
       "kind": "debut",
       "text": "Tendulkar made his Test debut against Pakistan in Karachi.",
-      "source_url": "https://en.wikipedia.org/wiki/Sachin_Tendulkar"
-    },
-    {
-      "date": "2014-02",
-      "kind": "milestone",
-      "text": "Tendulkar became the youngest recipient of the Bharat Ratna at age 40.",
       "source_url": "https://en.wikipedia.org/wiki/Sachin_Tendulkar"
     }
   ],
@@ -186,7 +176,7 @@
     "https://commons.wikimedia.org/wiki/File:Sachin_at_Castrol_Golden_Spanner_Awards_(crop).jpg"
   ],
   "review": {
-    "status": "checked",
+    "status": "approved",
     "flags": [
       "positions: top-order batter in the infobox, batter on Wikidata",
       "teams: East Bengal Club 1994–1994 is only in the infobox",
@@ -198,7 +188,9 @@
       {
         "type": "fact",
         "text": "Sachin Tendulkar made his Test debut on 15 November 1989 against Pakistan in Karachi at the age of sixteen.",
-        "quote": "made his Test match debut on 15 November 1989 against Pakistan in Karachi at the age of sixteen"
+        "quote": "made his Test match debut on 15 November 1989 against Pakistan in Karachi at the age of sixteen",
+        "rejected": true,
+        "reason": "spot check (task 2065): repeats event 0"
       },
       {
         "type": "fact",
@@ -208,7 +200,9 @@
       {
         "type": "fact",
         "text": "He was the only batsman to score 100 international centuries.",
-        "quote": "being the only batsman to score 100 international centuries"
+        "quote": "being the only batsman to score 100 international centuries",
+        "rejected": true,
+        "reason": "spot check (task 2065): was the only; replaced"
       },
       {
         "type": "fact",
@@ -247,10 +241,18 @@
       {
         "type": "event",
         "text": "Tendulkar became the youngest recipient of the Bharat Ratna at age 40.",
-        "quote": "upon receiving the Bharat Ratna in February 2014 at age 40, he also became the youngest recipient of India's highest civilian award."
+        "quote": "upon receiving the Bharat Ratna in February 2014 at age 40, he also became the youngest recipient of India's highest civilian award.",
+        "rejected": true,
+        "reason": "spot check (task 2065): repeats fact 4"
+      },
+      {
+        "type": "fact",
+        "text": "On 16 March 2012, Tendulkar scored his 100th international century, against Bangladesh at Mirpur.",
+        "quote": "On 16 March 2012, Tendulkar accomplished a remarkable feat by scoring his 100th international century in a match against Bangladesh in the Asia Cup, held at Mirpur."
       }
     ],
-    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check",
+    "approved_by": "local read + Sonnet second read, task 2065"
   },
   "career_stats": [
     {

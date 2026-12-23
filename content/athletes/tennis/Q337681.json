@@ -1,7 +1,7 @@
 {
   "id": "Q337681",
   "sport": "tennis",
-  "reviewed": false,
+  "reviewed": true,
   "name": "Grigor Dimitrov",
   "description": "Bulgarian tennis player",
   "birth_date": "1991-05-16",
@@ -39,7 +39,7 @@
       "source_url": "https://en.wikipedia.org/wiki/Grigor_Dimitrov"
     },
     {
-      "text": "He holds the fifth-longest streak of consecutive major appearances, spanning 58 tournaments.",
+      "text": "Dimitrov played 58 major tournaments in a row, from the 2011 Australian Open to the 2025 Wimbledon Championships.",
       "source_url": "https://en.wikipedia.org/wiki/Grigor_Dimitrov"
     },
     {
@@ -60,7 +60,7 @@
     "https://commons.wikimedia.org/wiki/File:Grigor_Dimitrov_(2023_DC_Open)_01.jpg"
   ],
   "review": {
-    "status": "checked",
+    "status": "approved",
     "flags": [],
     "evidence": [
       {
@@ -81,8 +81,10 @@
       },
       {
         "type": "fact",
-        "text": "He holds the fifth-longest streak of consecutive major appearances, spanning 58 tournaments.",
-        "quote": "He holds the fifth-longest streak of consecutive major appearances at 58, which ran from the 2011 Australian Open to the 2025 Wimbledon Championships."
+        "text": "Dimitrov played 58 major tournaments in a row, from the 2011 Australian Open to the 2025 Wimbledon Championships.",
+        "quote": "He holds the fifth-longest streak of consecutive major appearances at 58, which ran from the 2011 Australian Open to the 2025 Wimbledon Championships.",
+        "fixed_from": "He holds the fifth-longest streak of consecutive major appearances, spanning 58 tournaments.",
+        "fix_reason": "spot check (task 2065): present-tense ranking of streaks"
       },
       {
         "type": "fact",
@@ -120,7 +122,8 @@
         "rejected": true
       }
     ],
-    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check",
+    "approved_by": "local read + Sonnet second read, task 2065"
   },
   "career_stats": [
     {

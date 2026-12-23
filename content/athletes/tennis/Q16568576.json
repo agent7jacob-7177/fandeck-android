@@ -1,7 +1,7 @@
 {
   "id": "Q16568576",
   "sport": "tennis",
-  "reviewed": false,
+  "reviewed": true,
   "name": "Karen Khachanov",
   "description": "Russian tennis player (born 1996)",
   "birth_date": "1996-05-21",
@@ -64,7 +64,7 @@
     "https://commons.wikimedia.org/wiki/File:Khachanov_WMQ15_(11)_(19944440142).jpg"
   ],
   "review": {
-    "status": "checked",
+    "status": "approved",
     "flags": [],
     "evidence": [
       {
@@ -132,7 +132,8 @@
         "quote": "He has reached three singles major semifinals at the 2022 US Open, 2023 Australian Open, and 2026 US Open."
       }
     ],
-    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check",
+    "approved_by": "local read + Sonnet second read, task 2065"
   },
   "career_stats": [
     {

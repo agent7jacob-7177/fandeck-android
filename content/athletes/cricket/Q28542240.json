@@ -1,7 +1,7 @@
 {
   "id": "Q28542240",
   "sport": "cricket",
-  "reviewed": false,
+  "reviewed": true,
   "name": "Ashleigh Gardner",
   "description": "Australian cricketer",
   "birth_date": "1997-04-15",
@@ -105,19 +105,15 @@
   ],
   "facts": [
     {
-      "text": "Gardner holds the record for the best bowling figures in Australian women's cricket with 8/66.",
-      "source_url": "https://en.wikipedia.org/wiki/Ashleigh_Gardner"
-    },
-    {
-      "text": "She was the first Indigenous Australian woman to appear in a Cricket World Cup.",
-      "source_url": "https://en.wikipedia.org/wiki/Ashleigh_Gardner"
-    },
-    {
-      "text": "Gardner is the only woman to score a six in all three formats of international cricket.",
+      "text": "In June 2017, Gardner became the first Indigenous Australian woman to appear in a cricket World Cup.",
       "source_url": "https://en.wikipedia.org/wiki/Ashleigh_Gardner"
     },
     {
       "text": "Gardner won the WPL Most Sixes Award in 2025.",
+      "source_url": "https://en.wikipedia.org/wiki/Ashleigh_Gardner"
+    },
+    {
+      "text": "In June 2023, Gardner took 8 wickets for 66 in an innings against England, then the best figures in Australian women's cricket.",
       "source_url": "https://en.wikipedia.org/wiki/Ashleigh_Gardner"
     }
   ],
@@ -138,7 +134,7 @@
     "https://commons.wikimedia.org/wiki/File:2017%E2%80%9318_WBBL_PS_v_SS_17-12-30_Gardner_(01).jpg"
   ],
   "review": {
-    "status": "checked",
+    "status": "approved",
     "flags": [
       "teams: Australia national cricket team ?–? on Wikidata left out, the infobox names another national side",
       "teams: New South Wales Breakers has 2 spell(s) in the infobox (2015–2017, 2018–present) and 1 on Wikidata (?–?)",
@@ -159,17 +155,23 @@
       {
         "type": "fact",
         "text": "Gardner holds the record for the best bowling figures in Australian women's cricket with 8/66.",
-        "quote": "She took 8/66 in the second innings, the best bowling figures in Australian women's cricket."
+        "quote": "She took 8/66 in the second innings, the best bowling figures in Australian women's cricket.",
+        "rejected": true,
+        "reason": "spot check (task 2065): record would go out of date; replaced with dated version"
       },
       {
         "type": "fact",
-        "text": "She was the first Indigenous Australian woman to appear in a Cricket World Cup.",
-        "quote": "In June 2017, Gardner became the first Indigenous Australian woman to appear in a cricket World Cup"
+        "text": "In June 2017, Gardner became the first Indigenous Australian woman to appear in a cricket World Cup.",
+        "quote": "In June 2017, Gardner became the first Indigenous Australian woman to appear in a cricket World Cup",
+        "fixed_from": "She was the first Indigenous Australian woman to appear in a Cricket World Cup.",
+        "fix_reason": "spot check (task 2065): dated, past"
       },
       {
         "type": "fact",
         "text": "Gardner is the only woman to score a six in all three formats of international cricket.",
-        "quote": "she became the only woman to get off the mark with a six in all three formats of international cricket"
+        "quote": "she became the only woman to get off the mark with a six in all three formats of international cricket",
+        "rejected": true,
+        "reason": "spot check (task 2065): undated only-claim"
       },
       {
         "type": "fact",
@@ -205,9 +207,15 @@
         "text": "Gardner took match figures of 12 for 165 in an Ashes Test, including the best bowling figures in Australian women's cricket.",
         "quote": "On 26 June 2023, Gardner took the match figures of 12 for 165 to give her side an 89-run Ashes Test victory over England at Trent Bridge.",
         "rejected": true
+      },
+      {
+        "type": "fact",
+        "text": "In June 2023, Gardner took 8 wickets for 66 in an innings against England, then the best figures in Australian women's cricket.",
+        "quote": "On 26 June 2023, Gardner took the match figures of 12 for 165 to give her side an 89-run Ashes Test victory over England at Trent Bridge. She took 8/66 in the second innings, the best bowling figures in Australian women's cricket."
       }
     ],
-    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check",
+    "approved_by": "local read + Sonnet second read, task 2065"
   },
   "career_stats": [
     {

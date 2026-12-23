@@ -1,7 +1,7 @@
 {
   "id": "Q34403",
   "sport": "tennis",
-  "reviewed": false,
+  "reviewed": true,
   "name": "Madison Keys",
   "description": "US American tennis player",
   "birth_date": "1995-02-17",
@@ -68,7 +68,7 @@
     "https://commons.wikimedia.org/wiki/File:Madison_Keys_(2023_DC_Open)_01a_(cropped2).jpg"
   ],
   "review": {
-    "status": "checked",
+    "status": "approved",
     "flags": [
       "record_claim"
     ],
@@ -139,7 +139,8 @@
         "quote": "Keys' first victory over Kerber came in the final of the 2014 Eastbourne International to give Keys her first ever WTA title."
       }
     ],
-    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check",
+    "approved_by": "local read + Sonnet second read, task 2065"
   },
   "career_stats": [
     {

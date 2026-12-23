@@ -1,7 +1,7 @@
 {
   "id": "Q8023023",
   "sport": "baseball",
-  "reviewed": false,
+  "reviewed": true,
   "name": "Willson Contreras",
   "description": "Venezuelan professional baseball catcher",
   "birth_date": "1992-05-13",
@@ -102,13 +102,13 @@
     {
       "date": "2017-10-18",
       "kind": "record",
-      "text": "Contreras hit the longest postseason home run since Statcast started recording data in 2015.",
+      "text": "In October 2017, Contreras hit a 491-foot home run, then the longest postseason homer Statcast had recorded.",
       "source_url": "https://en.wikipedia.org/wiki/Willson_Contreras"
     },
     {
       "date": "2024-05-07",
       "kind": "injury",
-      "text": "Contreras fractured his left forearm after being hit by a swing from J. D. Martinez.",
+      "text": "Contreras injured his left forearm when he was hit by a swing from J. D. Martinez.",
       "source_url": "https://en.wikipedia.org/wiki/Willson_Contreras"
     }
   ],
@@ -123,7 +123,7 @@
     "https://commons.wikimedia.org/wiki/File:WilContreas2023.jpg"
   ],
   "review": {
-    "status": "checked",
+    "status": "approved",
     "flags": [],
     "evidence": [
       {
@@ -161,8 +161,10 @@
       },
       {
         "type": "event",
-        "text": "Contreras hit the longest postseason home run since Statcast started recording data in 2015.",
-        "quote": "On October 18, 2017, in Game Four of the NLCS, Contreras hit the longest postseason home run, at 491 feet (150 m), since Statcast started recording such data in 2015."
+        "text": "In October 2017, Contreras hit a 491-foot home run, then the longest postseason homer Statcast had recorded.",
+        "quote": "On October 18, 2017, in Game Four of the NLCS, Contreras hit the longest postseason home run, at 491 feet (150 m), since Statcast started recording such data in 2015.",
+        "fixed_from": "Contreras hit the longest postseason home run since Statcast started recording data in 2015.",
+        "fix_reason": "spot check (task 2065): standing record dated"
       },
       {
         "type": "event",
@@ -172,8 +174,10 @@
       },
       {
         "type": "event",
-        "text": "Contreras fractured his left forearm after being hit by a swing from J. D. Martinez.",
-        "quote": "On May 7, 2024, Contreras' left forearm was fractured during a game when he was hit by a swing by New York Mets outfielder J. D. Martinez."
+        "text": "Contreras injured his left forearm when he was hit by a swing from J. D. Martinez.",
+        "quote": "On May 7, 2024, Contreras' left forearm was fractured during a game when he was hit by a swing by New York Mets outfielder J. D. Martinez.",
+        "fixed_from": "Contreras fractured his left forearm after being hit by a swing from J. D. Martinez.",
+        "fix_reason": "gentler wording for children"
       },
       {
         "type": "event",
@@ -182,7 +186,8 @@
         "rejected": true
       }
     ],
-    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check",
+    "approved_by": "local read + Sonnet second read, task 2065"
   },
   "career_stats": [
     {

@@ -1,7 +1,7 @@
 {
   "id": "Q24159",
   "sport": "tennis",
-  "reviewed": false,
+  "reviewed": true,
   "name": "Jessica Pegula",
   "description": "US American tennis player",
   "birth_date": "1994-02-24",
@@ -53,12 +53,6 @@
       "kind": "debut",
       "text": "Pegula made her major main draw debut at the US Open.",
       "source_url": "https://en.wikipedia.org/wiki/Jessica_Pegula"
-    },
-    {
-      "date": "2022-10",
-      "kind": "record",
-      "text": "Pegula achieved her career-high singles ranking of world No. 3.",
-      "source_url": "https://en.wikipedia.org/wiki/Jessica_Pegula"
     }
   ],
   "links": {
@@ -71,7 +65,7 @@
     "https://commons.wikimedia.org/wiki/File:Jessica_Pegula_(2025_DC_Open)_05_(cropped).jpg"
   ],
   "review": {
-    "status": "checked",
+    "status": "approved",
     "flags": [],
     "evidence": [
       {
@@ -122,7 +116,9 @@
       {
         "type": "event",
         "text": "Pegula achieved her career-high singles ranking of world No. 3.",
-        "quote": "As a result, she achieved new career-high rankings of world No. 3, in singles and in doubles, on October 24, 2022."
+        "quote": "As a result, she achieved new career-high rankings of world No. 3, in singles and in doubles, on October 24, 2022.",
+        "rejected": true,
+        "reason": "spot check (task 2065): repeats another item"
       },
       {
         "type": "event",
@@ -132,7 +128,8 @@
         "reason": "check: same quote as a kept fact"
       }
     ],
-    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check",
+    "approved_by": "local read + Sonnet second read, task 2065"
   },
   "career_stats": [
     {

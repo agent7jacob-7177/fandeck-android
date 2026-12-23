@@ -1,7 +1,7 @@
 {
   "id": "Q28054144",
   "sport": "basketball",
-  "reviewed": false,
+  "reviewed": true,
   "name": "OG Anunoby",
   "description": "British basketball player (born 1997)",
   "birth_date": "1997-07-17",
@@ -121,7 +121,7 @@
     "https://commons.wikimedia.org/wiki/File:OG_Anunoby_(41708749222)_(cropped).jpg"
   ],
   "review": {
-    "status": "checked",
+    "status": "approved",
     "flags": [
       "teams: Toronto Raptors is 2017–2023 in the infobox, ?–? on Wikidata",
       "teams: New York Knicks 2023–present is only in the infobox",
@@ -185,7 +185,8 @@
         "rejected": true
       }
     ],
-    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check",
+    "approved_by": "local read + Sonnet second read, task 2065"
   },
   "career_stats": [
     {

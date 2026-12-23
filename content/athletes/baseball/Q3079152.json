@@ -1,7 +1,7 @@
 {
   "id": "Q3079152",
   "sport": "baseball",
-  "reviewed": false,
+  "reviewed": true,
   "name": "Manny Machado",
   "description": "Dominican-American baseball player (born 1992)",
   "birth_date": "1992-07-06",
@@ -127,10 +127,6 @@
     {
       "text": "Machado became the San Diego Padres' all-time home run leader in 2024.",
       "source_url": "https://en.wikipedia.org/wiki/Manny_Machado"
-    },
-    {
-      "text": "Machado represents the Dominican Republic in international baseball competition.",
-      "source_url": "https://en.wikipedia.org/wiki/Manny_Machado"
     }
   ],
   "events": [
@@ -151,12 +147,6 @@
       "kind": "other",
       "text": "Machado was traded to the Los Angeles Dodgers.",
       "source_url": "https://en.wikipedia.org/wiki/Manny_Machado"
-    },
-    {
-      "date": "2024-09-10",
-      "kind": "record",
-      "text": "Machado broke the Padres' career home run record with his 164th home run.",
-      "source_url": "https://en.wikipedia.org/wiki/Manny_Machado"
     }
   ],
   "links": {
@@ -169,7 +159,7 @@
     "https://commons.wikimedia.org/wiki/File:Manny_Machado_8.27.21_(cropped).jpg"
   ],
   "review": {
-    "status": "checked",
+    "status": "approved",
     "flags": [
       "awards: Rawlings Gold Glove Award (2) is only on Wikidata and left out",
       "awards: Silver Slugger Award is 2020, 2024, 2025 in the infobox, 2020, 2024 on Wikidata",
@@ -200,7 +190,9 @@
       {
         "type": "fact",
         "text": "Machado represents the Dominican Republic in international baseball competition.",
-        "quote": "Born in the United States, he represents the Dominican Republic internationally"
+        "quote": "Born in the United States, he represents the Dominican Republic internationally",
+        "rejected": true,
+        "reason": "spot check (task 2065): present-tense role"
       },
       {
         "type": "event",
@@ -226,10 +218,13 @@
       {
         "type": "event",
         "text": "Machado broke the Padres' career home run record with his 164th home run.",
-        "quote": "On September 10, 2024, he became the new Padres' career home run leader with 164 after homering off George Kirby of the Seattle Mariners to break Nate Colbert's record"
+        "quote": "On September 10, 2024, he became the new Padres' career home run leader with 164 after homering off George Kirby of the Seattle Mariners to break Nate Colbert's record",
+        "rejected": true,
+        "reason": "spot check (task 2065): repeat or private life, as first reader said"
       }
     ],
-    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check",
+    "approved_by": "local read + Sonnet second read, task 2065"
   },
   "career_stats": [
     {

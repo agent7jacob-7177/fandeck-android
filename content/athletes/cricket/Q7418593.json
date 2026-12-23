@@ -1,7 +1,7 @@
 {
   "id": "Q7418593",
   "sport": "cricket",
-  "reviewed": false,
+  "reviewed": true,
   "name": "Sanju Samson",
   "description": "Indian cricketer",
   "birth_date": "1994-11-11",
@@ -124,7 +124,7 @@
     "https://commons.wikimedia.org/wiki/File:Sanju.Samson.jpg"
   ],
   "review": {
-    "status": "checked",
+    "status": "approved",
     "flags": [
       "teams: Kolkata Knight Riders is 2012–2012 in the infobox, 2012–2013 on Wikidata",
       "teams: Rajasthan Royals has 2 spell(s) in the infobox (2013–2015, 2018–2025) and 1 on Wikidata (2013–2015)",
@@ -191,7 +191,8 @@
         "rejected": true
       }
     ],
-    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check",
+    "approved_by": "local read + Sonnet second read, task 2065"
   },
   "career_stats": [
     {

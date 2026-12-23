@@ -1,7 +1,7 @@
 {
   "id": "Q57586376",
   "sport": "cricket",
-  "reviewed": false,
+  "reviewed": true,
   "name": "Yashasvi Jaiswal",
   "description": "Indian cricketer",
   "birth_date": "2001-12-28",
@@ -57,15 +57,15 @@
   "awards": [],
   "facts": [
     {
-      "text": "He is the youngest double centurion in the history of List A cricket.",
-      "source_url": "https://en.wikipedia.org/wiki/Yashasvi_Jaiswal"
-    },
-    {
       "text": "He was a member of the Indian squad that won the gold medal at the 2022 Asian Games.",
       "source_url": "https://en.wikipedia.org/wiki/Yashasvi_Jaiswal"
     },
     {
       "text": "He was part of the Indian team that won the 2024 T20 World Cup.",
+      "source_url": "https://en.wikipedia.org/wiki/Yashasvi_Jaiswal"
+    },
+    {
+      "text": "In October 2019, Jaiswal scored 203 and became the youngest List A double centurion at that time, aged 17.",
       "source_url": "https://en.wikipedia.org/wiki/Yashasvi_Jaiswal"
     }
   ],
@@ -74,12 +74,6 @@
       "date": "2019-01-07",
       "kind": "debut",
       "text": "Jaiswal made his first-class debut for Mumbai in the 2018–19 Ranji Trophy.",
-      "source_url": "https://en.wikipedia.org/wiki/Yashasvi_Jaiswal"
-    },
-    {
-      "date": "2019-10-16",
-      "kind": "record",
-      "text": "He scored 203 runs against Jharkhand, becoming the youngest double centurion in List A cricket history.",
       "source_url": "https://en.wikipedia.org/wiki/Yashasvi_Jaiswal"
     },
     {
@@ -104,7 +98,7 @@
     "https://commons.wikimedia.org/wiki/File:Yashasvi_Jaiswal_(cropped).jpg"
   ],
   "review": {
-    "status": "checked",
+    "status": "approved",
     "flags": [
       "positions: opening batter in the infobox, batter on Wikidata",
       "teams: Mumbai cricket team 2018–present is only in the infobox",
@@ -122,7 +116,9 @@
       {
         "type": "fact",
         "text": "He is the youngest double centurion in the history of List A cricket.",
-        "quote": "became the youngest double centurion in the history of List A cricket at 17 years, 292 days."
+        "quote": "became the youngest double centurion in the history of List A cricket at 17 years, 292 days.",
+        "rejected": true,
+        "reason": "spot check (task 2065): Jaiswal no longer youngest; replaced with dated version"
       },
       {
         "type": "fact",
@@ -148,7 +144,9 @@
       {
         "type": "event",
         "text": "He scored 203 runs against Jharkhand, becoming the youngest double centurion in List A cricket history.",
-        "quote": "On 16 October 2019, he scored 203 runs from 154 balls in a Vijay Hazare Trophy match against Jharkhand and became the youngest double centurion in the history of List A cricket at 17 years, 292 days."
+        "quote": "On 16 October 2019, he scored 203 runs from 154 balls in a Vijay Hazare Trophy match against Jharkhand and became the youngest double centurion in the history of List A cricket at 17 years, 292 days.",
+        "rejected": true,
+        "reason": "spot check (task 2065): covered by the replacement fact"
       },
       {
         "type": "event",
@@ -165,9 +163,15 @@
         "type": "event",
         "text": "He made his ODI debut against England, scoring 15 runs.",
         "quote": "On 6 February 2025, Jaiswal made his ODI debut against England. He made 15 runs off 22 balls."
+      },
+      {
+        "type": "fact",
+        "text": "In October 2019, Jaiswal scored 203 and became the youngest List A double centurion at that time, aged 17.",
+        "quote": "On 16 October 2019, he scored 203 runs from 154 balls in a Vijay Hazare Trophy match against Jharkhand and became the youngest double centurion in the history of List A cricket at 17 years, 292 days."
       }
     ],
-    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check",
+    "approved_by": "local read + Sonnet second read, task 2065"
   },
   "career_stats": [
     {

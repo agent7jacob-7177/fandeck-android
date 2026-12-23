@@ -1,7 +1,7 @@
 {
   "id": "Q505423",
   "sport": "american_football",
-  "reviewed": false,
+  "reviewed": true,
   "name": "Jerry Rice",
   "description": "American football player (born 1962)",
   "birth_date": "1962-10-13",
@@ -279,10 +279,6 @@
     {
       "text": "Rice played college football at Mississippi Valley State University from 1981 to 1984.",
       "source_url": "https://en.wikipedia.org/wiki/Jerry_Rice"
-    },
-    {
-      "text": "Rice retired shortly before the start of the 2005 regular season.",
-      "source_url": "https://en.wikipedia.org/wiki/Jerry_Rice"
     }
   ],
   "events": [
@@ -304,7 +300,7 @@
     "https://commons.wikimedia.org/wiki/File:Super_Bowl_44_Miami_Florida_NFL_Network_South_Beach_Set_Deon_Sanders_interviews_Jerry_Rice_(4331549867)_(cropped)_-_Jerry_Rice.jpg"
   ],
   "review": {
-    "status": "checked",
+    "status": "approved",
     "flags": [
       "teams: San Francisco 49ers is 1985–2000 in the infobox, ?–? on Wikidata",
       "teams: Oakland Raiders 2001–2004 is only in the infobox",
@@ -338,7 +334,9 @@
       {
         "type": "fact",
         "text": "Rice retired shortly before the start of the 2005 regular season.",
-        "quote": "He briefly signed with the Broncos, retiring shortly before the start of the 2005 regular season."
+        "quote": "He briefly signed with the Broncos, retiring shortly before the start of the 2005 regular season.",
+        "rejected": true,
+        "reason": "spot check (task 2065): more than 4 facts; least interesting"
       },
       {
         "type": "event",
@@ -371,7 +369,8 @@
         "reason": "check: repeats another item"
       }
     ],
-    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check",
+    "approved_by": "local read + Sonnet second read, task 2065"
   },
   "career_stats": [
     {

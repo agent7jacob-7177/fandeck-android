@@ -1,7 +1,7 @@
 {
   "id": "Q59656031",
   "sport": "basketball",
-  "reviewed": false,
+  "reviewed": true,
   "name": "Ja Morant",
   "description": "American basketball player (born 1999)",
   "birth_date": "1999-08-10",
@@ -167,7 +167,7 @@
     "https://commons.wikimedia.org/wiki/File:Ja_Morant_2021.jpg"
   ],
   "review": {
-    "status": "checked",
+    "status": "approved",
     "flags": [
       "teams: Murray State Racers men's basketball 2017–2019 is only on Wikidata",
       "awards: NBA All-Rookie Team (1) is only on Wikidata and left out",
@@ -231,7 +231,8 @@
         "quote": "On June 29, 2026, Morant was traded to the Portland Trail Blazers in exchange for Jerami Grant and Kris Murray."
       }
     ],
-    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check",
+    "approved_by": "local read + Sonnet second read, task 2065"
   },
   "career_stats": [
     {

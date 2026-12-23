@@ -1,7 +1,7 @@
 {
   "id": "Q39263365",
   "sport": "tennis",
-  "reviewed": false,
+  "reviewed": true,
   "name": "Coco Gauff",
   "description": "American tennis player (born 2004)",
   "birth_date": "2004-03-13",
@@ -68,7 +68,7 @@
     "https://commons.wikimedia.org/wiki/File:Coco_Gauff_Miami_Open.jpg"
   ],
   "review": {
-    "status": "checked",
+    "status": "approved",
     "flags": [
       "birth_place: Boca Raton in the infobox, Delray Beach on Wikidata",
       "record_claim"
@@ -127,7 +127,8 @@
         "rejected": true
       }
     ],
-    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check",
+    "approved_by": "local read + Sonnet second read, task 2065"
   },
   "career_stats": [
     {

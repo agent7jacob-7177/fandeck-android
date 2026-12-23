@@ -1,7 +1,7 @@
 {
   "id": "Q5551564",
   "sport": "tennis",
-  "reviewed": false,
+  "reviewed": true,
   "name": "Jeļena Ostapenko",
   "description": "Latvian tennis player",
   "birth_date": "1997-06-08",
@@ -36,15 +36,15 @@
   ],
   "facts": [
     {
-      "text": "Ostapenko won the junior singles title at the 2014 Wimbledon Championships.",
-      "source_url": "https://en.wikipedia.org/wiki/Je%C4%BCena_Ostapenko"
-    },
-    {
       "text": "She reached a career-high singles ranking of world No. 5 in March 2018.",
       "source_url": "https://en.wikipedia.org/wiki/Je%C4%BCena_Ostapenko"
     },
     {
       "text": "She reached a career-high doubles ranking of world No. 3 in July 2025.",
+      "source_url": "https://en.wikipedia.org/wiki/Je%C4%BCena_Ostapenko"
+    },
+    {
+      "text": "Ostapenko won the junior singles title at the 2014 Wimbledon Championships.",
       "source_url": "https://en.wikipedia.org/wiki/Je%C4%BCena_Ostapenko"
     }
   ],
@@ -67,7 +67,7 @@
     "https://commons.wikimedia.org/wiki/File:Ostapenko_RG22_(4)_(52144317609).jpg"
   ],
   "review": {
-    "status": "checked",
+    "status": "approved",
     "flags": [],
     "evidence": [
       {
@@ -79,7 +79,9 @@
       {
         "type": "fact",
         "text": "Ostapenko won the junior singles title at the 2014 Wimbledon Championships.",
-        "quote": "Ostapenko won the singles event at the junior Wimbledon Championships and was ranked the No. 2 junior tennis player in the world in September 2014."
+        "quote": "Ostapenko won the singles event at the junior Wimbledon Championships and was ranked the No. 2 junior tennis player in the world in September 2014.",
+        "rejected": true,
+        "reason": "spot check (task 2065): year not in quote; re-added with a quote that has it"
       },
       {
         "type": "fact",
@@ -125,9 +127,15 @@
         "text": "Ostapenko won her first Grand Slam doubles title at the US Open with partner Lyudmyla Kichenok.",
         "quote": "Ostapenko and Kichenok defeated Kristina Mladenovic and Zhang Shuai in the final in straight sets to lift their first a Grand Slam trophy together",
         "rejected": true
+      },
+      {
+        "type": "fact",
+        "text": "Ostapenko won the junior singles title at the 2014 Wimbledon Championships.",
+        "quote": "the junior singles event at the 2014 Wimbledon Championships"
       }
     ],
-    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check",
+    "approved_by": "local read + Sonnet second read, task 2065"
   },
   "career_stats": [
     {

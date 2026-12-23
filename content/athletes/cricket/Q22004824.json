@@ -1,7 +1,7 @@
 {
   "id": "Q22004824",
   "sport": "cricket",
-  "reviewed": false,
+  "reviewed": true,
   "name": "Wanindu Hasaranga",
   "description": "Sri Lankan cricketer",
   "birth_date": "1997-07-29",
@@ -172,12 +172,6 @@
       "kind": "debut",
       "text": "Hasaranga made his Test debut against South Africa.",
       "source_url": "https://en.wikipedia.org/wiki/Wanindu_Hasaranga"
-    },
-    {
-      "date": "2021-10-30",
-      "kind": "milestone",
-      "text": "Hasaranga became the first bowler for Sri Lanka to take a hat-trick in a T20 World Cup match against South Africa.",
-      "source_url": "https://en.wikipedia.org/wiki/Wanindu_Hasaranga"
     }
   ],
   "links": {
@@ -189,7 +183,7 @@
     "https://commons.wikimedia.org/wiki/File:Waniya.jpg"
   ],
   "review": {
-    "status": "checked",
+    "status": "approved",
     "flags": [
       "teams: Sylhet Sixers is 2017–2018 in the infobox, 2017–present on Wikidata",
       "teams: Jaffna Kings 2020–2021 is only in the infobox",
@@ -255,10 +249,13 @@
       {
         "type": "event",
         "text": "Hasaranga became the first bowler for Sri Lanka to take a hat-trick in a T20 World Cup match against South Africa.",
-        "quote": "On 30 October 2021, in Sri Lanka's match against South Africa, Hasaranga became the first bowler for Sri Lanka to take a hat-trick in a T20 World Cup match."
+        "quote": "On 30 October 2021, in Sri Lanka's match against South Africa, Hasaranga became the first bowler for Sri Lanka to take a hat-trick in a T20 World Cup match.",
+        "rejected": true,
+        "reason": "spot check (task 2065): repeats another item"
       }
     ],
-    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check",
+    "approved_by": "local read + Sonnet second read, task 2065"
   },
   "career_stats": [
     {

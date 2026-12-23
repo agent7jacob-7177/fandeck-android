@@ -1,7 +1,7 @@
 {
   "id": "Q58008279",
   "sport": "cricket",
-  "reviewed": false,
+  "reviewed": true,
   "name": "Rachin Ravindra",
   "description": "New Zealand cricketer",
   "birth_date": "1999-11-18",
@@ -157,7 +157,7 @@
     "https://commons.wikimedia.org/wiki/File:Rachin_Ravindra.jpg"
   ],
   "review": {
-    "status": "checked",
+    "status": "approved",
     "flags": [
       "teams: Wellington cricket team 2018–present is only in the infobox",
       "teams: Durham County Cricket Club 2022–2022 is only in the infobox",
@@ -218,7 +218,8 @@
         "quote": "He made his ODI debut for New Zealand against Sri Lanka, on 25 March 2023"
       }
     ],
-    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check",
+    "approved_by": "local read + Sonnet second read, task 2065"
   },
   "career_stats": [
     {

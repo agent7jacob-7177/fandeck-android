@@ -1,7 +1,7 @@
 {
   "id": "Q357444",
   "sport": "baseball",
-  "reviewed": false,
+  "reviewed": true,
   "name": "Lou Gehrig",
   "description": "American baseball player (1903–1941)",
   "birth_date": "1903-06-19",
@@ -189,7 +189,7 @@
     "https://commons.wikimedia.org/wiki/File:Lou_Gehrig_in_1923_(cropped).jpg"
   ],
   "review": {
-    "status": "checked",
+    "status": "approved",
     "flags": [
       "teams: New York Yankees is 1923–1939 in the infobox, ?–? on Wikidata",
       "teams: Columbia Lions football ?–? is only on Wikidata and left out",
@@ -246,7 +246,8 @@
         "quote": "Gehrig never played again and retired in 1939 at age 36."
       }
     ],
-    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check",
+    "approved_by": "local read + Sonnet second read, task 2065"
   },
   "career_stats": [
     {

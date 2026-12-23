@@ -1,7 +1,7 @@
 {
   "id": "Q11459",
   "sport": "tennis",
-  "reviewed": false,
+  "reviewed": true,
   "name": "Serena Williams",
   "description": "American tennis player (born 1981)",
   "birth_date": "1981-09-26",
@@ -220,15 +220,15 @@
       "source_url": "https://en.wikipedia.org/wiki/Serena_Williams"
     },
     {
-      "text": "Williams won 23 major women's singles titles, the most in the Open Era.",
+      "text": "Williams won 23 major women's singles titles.",
       "source_url": "https://en.wikipedia.org/wiki/Serena_Williams"
     },
     {
-      "text": "She is the only player to accomplish a career Golden Slam in both singles and doubles.",
+      "text": "In 2012, Williams won Olympic gold, completing the career Golden Slam in singles.",
       "source_url": "https://en.wikipedia.org/wiki/Serena_Williams"
     },
     {
-      "text": "Williams holds the all-time record for career prize money earnings by a women's tennis player.",
+      "text": "From the 2002 French Open to the 2003 Australian Open, Williams won all four major singles titles in a row.",
       "source_url": "https://en.wikipedia.org/wiki/Serena_Williams"
     }
   ],
@@ -236,7 +236,7 @@
     {
       "date": "1995-10",
       "kind": "debut",
-      "text": "Williams made her first professional event at the Bell Challenge in Quebec.",
+      "text": "Williams played her first professional event at the Bell Challenge in Quebec.",
       "source_url": "https://en.wikipedia.org/wiki/Serena_Williams"
     },
     {
@@ -266,7 +266,7 @@
     "https://commons.wikimedia.org/wiki/File:Serena_Williams_at_2013_US_Open.jpg"
   ],
   "review": {
-    "status": "checked",
+    "status": "approved",
     "flags": [
       "record_claim"
     ],
@@ -285,23 +285,31 @@
       },
       {
         "type": "fact",
-        "text": "Williams won 23 major women's singles titles, the most in the Open Era.",
-        "quote": "including 23 major women's singles titles—the most in the Open Era"
+        "text": "Williams won 23 major women's singles titles.",
+        "quote": "including 23 major women's singles titles—the most in the Open Era",
+        "fixed_from": "Williams won 23 major women's singles titles, the most in the Open Era.",
+        "fix_reason": "spot check (task 2065): Most in the Open Era can go out of date"
       },
       {
         "type": "fact",
         "text": "She is the only player to accomplish a career Golden Slam in both singles and doubles.",
-        "quote": "Williams is the only player to accomplish a career Golden Slam in both singles and doubles"
+        "quote": "Williams is the only player to accomplish a career Golden Slam in both singles and doubles",
+        "rejected": true,
+        "reason": "spot check (task 2065): Present-tense only claim"
       },
       {
         "type": "fact",
         "text": "Williams holds the all-time record for career prize money earnings by a women's tennis player.",
-        "quote": "She has the all-time record for career prize money earnings by a women's tennis player."
+        "quote": "She has the all-time record for career prize money earnings by a women's tennis player.",
+        "rejected": true,
+        "reason": "spot check (task 2065): Present-tense record"
       },
       {
         "type": "event",
-        "text": "Williams made her first professional event at the Bell Challenge in Quebec.",
-        "quote": "Her first professional event was in October 1995 at the Bell Challenge in Quebec"
+        "text": "Williams played her first professional event at the Bell Challenge in Quebec.",
+        "quote": "Her first professional event was in October 1995 at the Bell Challenge in Quebec",
+        "fixed_from": "Williams made her first professional event at the Bell Challenge in Quebec.",
+        "fix_reason": "spot check (task 2065): Grammar: played, not made, an event"
       },
       {
         "type": "event",
@@ -324,9 +332,20 @@
         "type": "event",
         "text": "Williams won her 23rd major singles title at the Australian Open, surpassing Steffi Graf's Open Era record.",
         "quote": "At the 2017 Australian Open, she won her 23rd major singles title, surpassing Steffi Graf's Open Era record."
+      },
+      {
+        "type": "fact",
+        "text": "In 2012, Williams won Olympic gold, completing the career Golden Slam in singles.",
+        "quote": "Williams returned to dominance in 2012, claiming Olympic gold (completing the career Golden Slam in singles)"
+      },
+      {
+        "type": "fact",
+        "text": "From the 2002 French Open to the 2003 Australian Open, Williams won all four major singles titles in a row.",
+        "quote": "From the 2002 French Open to the 2003 Australian Open she was dominant, winning all four major singles titles consecutively"
       }
     ],
-    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check",
+    "approved_by": "local read + Sonnet second read, task 2065"
   },
   "career_stats": [
     {

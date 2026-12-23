@@ -1,7 +1,7 @@
 {
   "id": "Q14951064",
   "sport": "american_football",
-  "reviewed": false,
+  "reviewed": true,
   "name": "Mike Evans",
   "description": "American football player",
   "birth_date": "1993-08-21",
@@ -149,7 +149,7 @@
     "https://en.wikipedia.org/wiki/Mike_Evans_%28wide_receiver%29"
   ],
   "review": {
-    "status": "checked",
+    "status": "approved",
     "flags": [
       "teams: Tampa Bay Buccaneers 2014–2025 is only in the infobox",
       "teams: San Francisco 49ers 2026–present is only in the infobox",
@@ -205,7 +205,8 @@
         "rejected": true
       }
     ],
-    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check",
+    "approved_by": "local read + Sonnet second read, task 2065"
   },
   "career_stats": [
     {

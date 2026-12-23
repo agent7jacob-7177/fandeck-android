@@ -1,7 +1,7 @@
 {
   "id": "Q16149402",
   "sport": "american_football",
-  "reviewed": false,
+  "reviewed": true,
   "name": "Davante Adams",
   "description": "American football player (born 1992)",
   "birth_date": "1992-12-24",
@@ -150,11 +150,11 @@
       "source_url": "https://en.wikipedia.org/wiki/Davante_Adams"
     },
     {
-      "text": "Adams is the only player in NFL history to lead the league in receiving touchdowns with three different teams.",
+      "text": "Adams agreed to a two-year, $44 million deal with the Los Angeles Rams in March 2025.",
       "source_url": "https://en.wikipedia.org/wiki/Davante_Adams"
     },
     {
-      "text": "Adams agreed to a two-year, $44 million deal with the Los Angeles Rams in March 2025.",
+      "text": "In 2025, Adams became the first player to lead the NFL in touchdown catches with three different teams.",
       "source_url": "https://en.wikipedia.org/wiki/Davante_Adams"
     }
   ],
@@ -168,7 +168,7 @@
     {
       "date": "2026-10-19",
       "kind": "injury",
-      "text": "Adams suffered a ruptured semitendinosus and was ruled out for 6–10 weeks.",
+      "text": "Adams was ruled out for 6 to 10 weeks with a muscle injury in October 2026.",
       "source_url": "https://en.wikipedia.org/wiki/Davante_Adams"
     }
   ],
@@ -181,7 +181,7 @@
     "https://commons.wikimedia.org/wiki/File:Davante_Adams_Cropped.jpg"
   ],
   "review": {
-    "status": "checked",
+    "status": "approved",
     "flags": [
       "teams: Green Bay Packers is 2014–2021 in the infobox, 2014–present on Wikidata",
       "teams: Las Vegas Raiders is 2022–2024 in the infobox, 2022–present on Wikidata",
@@ -206,7 +206,9 @@
       {
         "type": "fact",
         "text": "Adams is the only player in NFL history to lead the league in receiving touchdowns with three different teams.",
-        "quote": "He is the only player in NFL history to lead the league in receiving touchdowns with three different teams."
+        "quote": "He is the only player in NFL history to lead the league in receiving touchdowns with three different teams.",
+        "rejected": true,
+        "reason": "spot check (task 2065): present-tense only claim; dated version added"
       },
       {
         "type": "fact",
@@ -245,11 +247,19 @@
       },
       {
         "type": "event",
-        "text": "Adams suffered a ruptured semitendinosus and was ruled out for 6–10 weeks.",
-        "quote": "On October 19, 2026, Adams was ruled out for 6–to–10 weeks after suffering a ruptured semitendinosus in the team's Week 6 loss to the Arizona Cardinals."
+        "text": "Adams was ruled out for 6 to 10 weeks with a muscle injury in October 2026.",
+        "quote": "On October 19, 2026, Adams was ruled out for 6–to–10 weeks after suffering a ruptured semitendinosus in the team's Week 6 loss to the Arizona Cardinals.",
+        "fixed_from": "Adams suffered a ruptured semitendinosus and was ruled out for 6–10 weeks.",
+        "fix_reason": "spot check (task 2065): plain English"
+      },
+      {
+        "type": "fact",
+        "text": "In 2025, Adams became the first player to lead the NFL in touchdown catches with three different teams.",
+        "quote": "He is the first player in league history to lead the NFL in touchdown receptions with three different teams (Packers in 2020, Raiders in 2022, Rams in 2025)."
       }
     ],
-    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check",
+    "approved_by": "local read + Sonnet second read, task 2065"
   },
   "career_stats": [
     {

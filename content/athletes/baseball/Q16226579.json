@@ -1,7 +1,7 @@
 {
   "id": "Q16226579",
   "sport": "baseball",
-  "reviewed": false,
+  "reviewed": true,
   "name": "Mookie Betts",
   "description": "American professional baseball player (born 1992)",
   "birth_date": "1992-10-07",
@@ -214,7 +214,7 @@
     {
       "date": "2020-02-10",
       "kind": "other",
-      "text": "The Boston Red Sox traded Mookie Betts to the Los Angeles Dodgers in exchange for Alex Verdugo, Connor Wong, and Jeter Downs.",
+      "text": "The Red Sox traded Betts and David Price to the Dodgers for Alex Verdugo, Connor Wong and Jeter Downs.",
       "source_url": "https://en.wikipedia.org/wiki/Mookie_Betts"
     }
   ],
@@ -230,7 +230,7 @@
     "https://commons.wikimedia.org/wiki/File:Dodgers_at_Nationals_(53676957188)_(cropped).jpg"
   ],
   "review": {
-    "status": "checked",
+    "status": "approved",
     "flags": [
       "awards: Major League Baseball Most Valuable Player Award (1) is only on Wikidata and left out",
       "awards: Rawlings Gold Glove Award (6) is only on Wikidata and left out",
@@ -282,8 +282,10 @@
       },
       {
         "type": "event",
-        "text": "The Boston Red Sox traded Mookie Betts to the Los Angeles Dodgers in exchange for Alex Verdugo, Connor Wong, and Jeter Downs.",
-        "quote": "On February 10, 2020, the Red Sox traded Betts, David Price, and $48 million to the Los Angeles Dodgers in exchange for Alex Verdugo, Connor Wong and Jeter Downs."
+        "text": "The Red Sox traded Betts and David Price to the Dodgers for Alex Verdugo, Connor Wong and Jeter Downs.",
+        "quote": "On February 10, 2020, the Red Sox traded Betts, David Price, and $48 million to the Los Angeles Dodgers in exchange for Alex Verdugo, Connor Wong and Jeter Downs.",
+        "fixed_from": "The Boston Red Sox traded Mookie Betts to the Los Angeles Dodgers in exchange for Alex Verdugo, Connor Wong, and Jeter Downs.",
+        "fix_reason": "spot check (task 2065): Price was part of the trade"
       },
       {
         "type": "event",
@@ -303,7 +305,8 @@
         "quote": "Betts also excelled in bowling, named the Tennessee Boys Bowler of the Year in 2010 with a high score of 290."
       }
     ],
-    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check",
+    "approved_by": "local read + Sonnet second read, task 2065"
   },
   "career_stats": [
     {

@@ -1,7 +1,7 @@
 {
   "id": "Q42225228",
   "sport": "american_football",
-  "reviewed": false,
+  "reviewed": true,
   "name": "Trevor Lawrence",
   "description": "American football player (born 1999)",
   "birth_date": "1999-10-06",
@@ -104,22 +104,15 @@
       "source_url": "https://en.wikipedia.org/wiki/Trevor_Lawrence"
     },
     {
-      "text": "Lawrence married Marissa Mowry on April 10, 2021.",
+      "text": "In 2019, Lawrence won the National Championship Game as a freshman with the Clemson Tigers.",
       "source_url": "https://en.wikipedia.org/wiki/Trevor_Lawrence"
     },
     {
-      "text": "In 2019, Lawrence won the National Championship Game as a freshman with the Clemson Tigers.",
+      "text": "In his second season, Lawrence led the Jaguars to their first division title since 2017 and earned Pro Bowl honors.",
       "source_url": "https://en.wikipedia.org/wiki/Trevor_Lawrence"
     }
   ],
-  "events": [
-    {
-      "date": "2019-01-21",
-      "kind": "milestone",
-      "text": "Lawrence led Clemson to a 44–16 victory over Alabama in the 2019 College Football Playoff National Championship game.",
-      "source_url": "https://en.wikipedia.org/wiki/Trevor_Lawrence"
-    }
-  ],
+  "events": [],
   "links": {
     "wikipedia": "https://en.wikipedia.org/wiki/Trevor_Lawrence",
     "x": "Trevorlawrencee",
@@ -131,7 +124,7 @@
     "https://commons.wikimedia.org/wiki/File:Trevor_Lawrence_SEP2022_(cropped).jpg"
   ],
   "review": {
-    "status": "checked",
+    "status": "approved",
     "flags": [
       "teams: Clemson Tigers football 2018–2020 is only on Wikidata"
     ],
@@ -157,12 +150,16 @@
       {
         "type": "fact",
         "text": "Lawrence married Marissa Mowry on April 10, 2021.",
-        "quote": "On April 10, 2021, Lawrence married Marissa Mowry, whom he had been dating since high school."
+        "quote": "On April 10, 2021, Lawrence married Marissa Mowry, whom he had been dating since high school.",
+        "rejected": true,
+        "reason": "spot check (task 2065): marriage"
       },
       {
         "type": "event",
         "text": "Lawrence led Clemson to a 44–16 victory over Alabama in the 2019 College Football Playoff National Championship game.",
-        "quote": "They advanced to the 2019 College Football Playoff National Championship game, where they defeated Alabama, 44–16, handing the Crimson Tide their worst loss of the Nick Saban era."
+        "quote": "They advanced to the 2019 College Football Playoff National Championship game, where they defeated Alabama, 44–16, handing the Crimson Tide their worst loss of the Nick Saban era.",
+        "rejected": true,
+        "reason": "spot check (task 2065): repeats another item"
       },
       {
         "type": "event",
@@ -192,9 +189,15 @@
         "type": "fact",
         "text": "In 2019, Lawrence won the National Championship Game as a freshman with the Clemson Tigers.",
         "quote": "he won the 2019 National Championship Game as a freshman with the Clemson Tigers"
+      },
+      {
+        "type": "fact",
+        "text": "In his second season, Lawrence led the Jaguars to their first division title since 2017 and earned Pro Bowl honors.",
+        "quote": "In his second season, Lawrence led the Jaguars to their first division title since 2017 and earned Pro Bowl honors."
       }
     ],
-    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check",
+    "approved_by": "local read + Sonnet second read, task 2065"
   },
   "career_stats": [
     {

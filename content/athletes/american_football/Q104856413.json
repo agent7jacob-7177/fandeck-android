@@ -1,7 +1,7 @@
 {
   "id": "Q104856413",
   "sport": "american_football",
-  "reviewed": false,
+  "reviewed": true,
   "name": "C. J. Stroud",
   "description": "American football player (born 2001)",
   "birth_date": "2001-10-03",
@@ -75,7 +75,7 @@
       "source_url": "https://en.wikipedia.org/wiki/C._J._Stroud"
     },
     {
-      "text": "Stroud is the youngest quarterback to win a playoff game in NFL history.",
+      "text": "Stroud became the youngest quarterback to win a playoff game in NFL history.",
       "source_url": "https://en.wikipedia.org/wiki/C._J._Stroud"
     },
     {
@@ -84,12 +84,6 @@
     }
   ],
   "events": [
-    {
-      "date": "2023-04-27",
-      "kind": "other",
-      "text": "Stroud was selected by the Houston Texans with the second overall pick in the 2023 NFL draft.",
-      "source_url": "https://en.wikipedia.org/wiki/C._J._Stroud"
-    },
     {
       "date": "2023-09-10",
       "kind": "debut",
@@ -113,7 +107,7 @@
     "https://commons.wikimedia.org/wiki/File:CJ_Stroud_NFL_Combine_(cropped).png"
   ],
   "review": {
-    "status": "checked",
+    "status": "approved",
     "flags": [
       "teams: Houston Texans 2023–present is only in the infobox",
       "teams: Ohio State Buckeyes football ?–? is only on Wikidata and left out",
@@ -148,7 +142,9 @@
       {
         "type": "event",
         "text": "Stroud was selected by the Houston Texans with the second overall pick in the 2023 NFL draft.",
-        "quote": "Stroud was selected by the Houston Texans with the second overall pick in the 2023 NFL draft on April 27, 2023"
+        "quote": "Stroud was selected by the Houston Texans with the second overall pick in the 2023 NFL draft on April 27, 2023",
+        "rejected": true,
+        "reason": "spot check (task 2065): repeats fact 0"
       },
       {
         "type": "event",
@@ -179,8 +175,10 @@
       },
       {
         "type": "fact",
-        "text": "Stroud is the youngest quarterback to win a playoff game in NFL history.",
-        "quote": "Stroud tied the rookie record for most passing touchdowns in a playoff game and became the youngest quarterback to win a playoff game in league history"
+        "text": "Stroud became the youngest quarterback to win a playoff game in NFL history.",
+        "quote": "Stroud tied the rookie record for most passing touchdowns in a playoff game and became the youngest quarterback to win a playoff game in league history",
+        "fixed_from": "Stroud is the youngest quarterback to win a playoff game in NFL history.",
+        "fix_reason": "spot check (task 2065): present tense"
       },
       {
         "type": "fact",
@@ -188,7 +186,8 @@
         "quote": "He was a Heisman Trophy finalist in 2021 and 2022, and was subsequently selected by the Houston Texans second overall in the 2023 NFL draft."
       }
     ],
-    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check",
+    "approved_by": "local read + Sonnet second read, task 2065"
   },
   "career_stats": [
     {

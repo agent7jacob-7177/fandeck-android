@@ -1,7 +1,7 @@
 {
   "id": "Q111441021",
   "sport": "baseball",
-  "reviewed": false,
+  "reviewed": true,
   "name": "Gunnar Henderson",
   "description": "American baseball player (born 2001)",
   "birth_date": "2001-06-29",
@@ -63,7 +63,7 @@
       "source_url": "https://en.wikipedia.org/wiki/Gunnar_Henderson"
     },
     {
-      "text": "In 2024, Henderson recorded career highs with 37 home runs, 92 RBI, and 21 stolen bases.",
+      "text": "In 2024, Henderson hit 37 home runs, drove in 92 runs and stole 21 bases.",
       "source_url": "https://en.wikipedia.org/wiki/Gunnar_Henderson"
     },
     {
@@ -73,21 +73,9 @@
   ],
   "events": [
     {
-      "date": "2019",
-      "kind": "other",
-      "text": "Henderson was drafted by the Baltimore Orioles and signed for a $2.3 million bonus.",
-      "source_url": "https://en.wikipedia.org/wiki/Gunnar_Henderson"
-    },
-    {
       "date": "2022-08-31",
       "kind": "debut",
       "text": "Henderson's contract was selected by the Orioles and he was promoted to the active roster.",
-      "source_url": "https://en.wikipedia.org/wiki/Gunnar_Henderson"
-    },
-    {
-      "date": "2023-10-26",
-      "kind": "record",
-      "text": "The Sporting News announced Henderson as the AL Rookie of the Year.",
       "source_url": "https://en.wikipedia.org/wiki/Gunnar_Henderson"
     },
     {
@@ -107,7 +95,7 @@
     "https://commons.wikimedia.org/wiki/File:GunnarHenderson.jpg"
   ],
   "review": {
-    "status": "checked",
+    "status": "approved",
     "flags": [
       "awards: Major League Baseball Rookie of the Year Award (1) is only on Wikidata and left out",
       "awards: Major League Baseball All-Star Game (1) is only on Wikidata and left out"
@@ -131,8 +119,10 @@
       },
       {
         "type": "fact",
-        "text": "In 2024, Henderson recorded career highs with 37 home runs, 92 RBI, and 21 stolen bases.",
-        "quote": "He finished the 2024 regular season with 37 HRs, 92 RBI, .893 OPS, .281 AVG, and 21 stolen bases, all career highs."
+        "text": "In 2024, Henderson hit 37 home runs, drove in 92 runs and stole 21 bases.",
+        "quote": "He finished the 2024 regular season with 37 HRs, 92 RBI, .893 OPS, .281 AVG, and 21 stolen bases, all career highs.",
+        "fixed_from": "In 2024, Henderson recorded career highs with 37 home runs, 92 RBI, and 21 stolen bases.",
+        "fix_reason": "spot check (task 2065): career highs would go stale"
       },
       {
         "type": "fact",
@@ -142,7 +132,9 @@
       {
         "type": "event",
         "text": "Henderson was drafted by the Baltimore Orioles and signed for a $2.3 million bonus.",
-        "quote": "The Baltimore Orioles selected Henderson in the second round of the 2019 Major League Baseball draft with the 42nd overall pick. Henderson signed with the club for a $2.3 million signing bonus."
+        "quote": "The Baltimore Orioles selected Henderson in the second round of the 2019 Major League Baseball draft with the 42nd overall pick. Henderson signed with the club for a $2.3 million signing bonus.",
+        "rejected": true,
+        "reason": "spot check (task 2065): repeats another item"
       },
       {
         "type": "event",
@@ -158,7 +150,9 @@
       {
         "type": "event",
         "text": "The Sporting News announced Henderson as the AL Rookie of the Year.",
-        "quote": "On October 26, 2023, The Sporting News announced Henderson as their AL Rookie of the Year."
+        "quote": "On October 26, 2023, The Sporting News announced Henderson as their AL Rookie of the Year.",
+        "rejected": true,
+        "reason": "spot check (task 2065): repeats another item"
       },
       {
         "type": "event",
@@ -166,7 +160,8 @@
         "quote": "On January 28, 2025, Henderson, along with Elly De La Cruz and Paul Skenes was named on the cover for MLB The Show 25, becoming the first Orioles player to make the cover since Cal Ripken Jr. in 1999."
       }
     ],
-    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check",
+    "approved_by": "local read + Sonnet second read, task 2065"
   },
   "career_stats": [
     {

@@ -1,7 +1,7 @@
 {
   "id": "Q24809702",
   "sport": "american_football",
-  "reviewed": false,
+  "reviewed": true,
   "name": "Lamar Jackson",
   "description": "American football player (born 1997)",
   "birth_date": "1997-01-07",
@@ -120,7 +120,7 @@
       "source_url": "https://en.wikipedia.org/wiki/Lamar_Jackson"
     },
     {
-      "text": "Jackson is a two-time recipient of the NFL Most Valuable Player award.",
+      "text": "Jackson won the NFL Most Valuable Player award twice.",
       "source_url": "https://en.wikipedia.org/wiki/Lamar_Jackson"
     },
     {
@@ -140,7 +140,7 @@
     "https://commons.wikimedia.org/wiki/File:Lamar_Jackson_2020.jpg"
   ],
   "review": {
-    "status": "checked",
+    "status": "approved",
     "flags": [
       "teams: Louisville Cardinals football 2015–2017 is only on Wikidata",
       "record_claim"
@@ -172,8 +172,10 @@
       },
       {
         "type": "fact",
-        "text": "Jackson is a two-time recipient of the NFL Most Valuable Player award.",
-        "quote": "A two-time recipient of the NFL Most Valuable Player (MVP) award"
+        "text": "Jackson won the NFL Most Valuable Player award twice.",
+        "quote": "A two-time recipient of the NFL Most Valuable Player (MVP) award",
+        "fixed_from": "Jackson is a two-time recipient of the NFL Most Valuable Player award.",
+        "fix_reason": "spot check (task 2065): lasting wording; was a recipient suggests it was lost"
       },
       {
         "type": "event",
@@ -211,7 +213,8 @@
         "quote": "was selected by the Ravens with the final pick in the first round of the 2018 NFL draft."
       }
     ],
-    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check",
+    "approved_by": "local read + Sonnet second read, task 2065"
   },
   "career_stats": [
     {

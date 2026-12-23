@@ -1,7 +1,7 @@
 {
   "id": "Q24084269",
   "sport": "cricket",
-  "reviewed": false,
+  "reviewed": true,
   "name": "Laura Wolvaardt",
   "description": "cricketer",
   "birth_date": "1999-04-26",
@@ -129,10 +129,6 @@
   "awards": [],
   "facts": [
     {
-      "text": "Laura Wolvaardt is a right-handed opening batter who has scored 5,695 career runs in women's One Day Internationals.",
-      "source_url": "https://en.wikipedia.org/wiki/Laura_Wolvaardt"
-    },
-    {
       "text": "She became the captain of the South Africa national team in 2024.",
       "source_url": "https://en.wikipedia.org/wiki/Laura_Wolvaardt"
     },
@@ -141,7 +137,7 @@
       "source_url": "https://en.wikipedia.org/wiki/Laura_Wolvaardt"
     },
     {
-      "text": "She is the second player to become a direct signing for Southern Brave in the 2025 The Hundred season.",
+      "text": "She became the second player to become a direct signing for Southern Brave in the 2025 The Hundred season.",
       "source_url": "https://en.wikipedia.org/wiki/Laura_Wolvaardt"
     }
   ],
@@ -181,7 +177,7 @@
     "https://commons.wikimedia.org/wiki/File:Laura_Wolvaardt_after_match_5_November_2026_(cropped2).jpg"
   ],
   "review": {
-    "status": "checked",
+    "status": "approved",
     "flags": [
       "teams: Western Province women's cricket team 2013–2023 is only in the infobox",
       "teams: Brisbane Heat 2017–2019 is only in the infobox",
@@ -200,7 +196,9 @@
       {
         "type": "fact",
         "text": "Laura Wolvaardt is a right-handed opening batter who has scored 5,695 career runs in women's One Day Internationals.",
-        "quote": "A right-handed opening batter, she has scored 5,695 career runs in women's One Day Internationals (WODIs)"
+        "quote": "A right-handed opening batter, she has scored 5,695 career runs in women's One Day Internationals (WODIs)",
+        "rejected": true,
+        "reason": "spot check (task 2065): career total goes out of date"
       },
       {
         "type": "fact",
@@ -214,8 +212,10 @@
       },
       {
         "type": "fact",
-        "text": "She is the second player to become a direct signing for Southern Brave in the 2025 The Hundred season.",
-        "quote": "In 2025, she became the second player to become a direct signing for the Southern Brave In the 2025 The Hundred season."
+        "text": "She became the second player to become a direct signing for Southern Brave in the 2025 The Hundred season.",
+        "quote": "In 2025, she became the second player to become a direct signing for the Southern Brave In the 2025 The Hundred season.",
+        "fixed_from": "She is the second player to become a direct signing for Southern Brave in the 2025 The Hundred season.",
+        "fix_reason": "spot check (task 2065): past tense"
       },
       {
         "type": "event",
@@ -244,7 +244,8 @@
         "quote": "On 1 July 2024, Wolvaardt scored her maiden Test century, against India, becoming only the third woman to score a century in all three international formats"
       }
     ],
-    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check",
+    "approved_by": "local read + Sonnet second read, task 2065"
   },
   "career_stats": [
     {

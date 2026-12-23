@@ -1,7 +1,7 @@
 {
   "id": "Q15921346",
   "sport": "baseball",
-  "reviewed": false,
+  "reviewed": true,
   "name": "José Ramírez",
   "description": "Dominican professional baseball second baseman",
   "birth_date": "1992-09-17",
@@ -139,7 +139,7 @@
     "https://en.wikipedia.org/wiki/Jos%C3%A9_Ram%C3%ADrez_%28third_baseman%29"
   ],
   "review": {
-    "status": "checked",
+    "status": "approved",
     "flags": [
       "positions: third baseman in the infobox, shortstop on Wikidata",
       "awards: Silver Slugger Award is 2017, 2018, 2020, 2022, 2024, 2025 in the infobox, 2017, 2018, 2020, 2022, 2024 on Wikidata",
@@ -196,7 +196,8 @@
         "rejected": true
       }
     ],
-    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check",
+    "approved_by": "local read + Sonnet second read, task 2065"
   },
   "career_stats": [
     {

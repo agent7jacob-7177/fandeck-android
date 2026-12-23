@@ -1,7 +1,7 @@
 {
   "id": "Q17385826",
   "sport": "baseball",
-  "reviewed": false,
+  "reviewed": true,
   "name": "Rafael Devers",
   "description": "Dominican professional baseball player",
   "birth_date": "1996-10-24",
@@ -82,11 +82,11 @@
       "source_url": "https://en.wikipedia.org/wiki/Rafael_Devers"
     },
     {
-      "text": "Devers is a two-time Silver Slugger Award winner and a three-time All-Star.",
+      "text": "Devers made his MLB debut in 2017 with the Boston Red Sox.",
       "source_url": "https://en.wikipedia.org/wiki/Rafael_Devers"
     },
     {
-      "text": "Devers made his MLB debut in 2017 with the Boston Red Sox.",
+      "text": "Devers was a member of the Boston Red Sox team that won the 2018 World Series.",
       "source_url": "https://en.wikipedia.org/wiki/Rafael_Devers"
     }
   ],
@@ -115,7 +115,7 @@
     "https://commons.wikimedia.org/wiki/File:Rafael_Devers.jpg"
   ],
   "review": {
-    "status": "checked",
+    "status": "approved",
     "flags": [
       "awards: All-MLB Team (1) is only on Wikidata and left out"
     ],
@@ -135,7 +135,9 @@
       {
         "type": "fact",
         "text": "Devers is a two-time Silver Slugger Award winner and a three-time All-Star.",
-        "quote": "He is a two-time Silver Slugger Award winner and a three-time All-Star."
+        "quote": "He is a two-time Silver Slugger Award winner and a three-time All-Star.",
+        "rejected": true,
+        "reason": "spot check (task 2065): undated award count"
       },
       {
         "type": "fact",
@@ -169,9 +171,15 @@
         "text": "Devers made his Giants debut as the designated hitter.",
         "quote": "He made his Giants debut on June 17 as the designated hitter against the Cleveland Guardians.",
         "rejected": true
+      },
+      {
+        "type": "fact",
+        "text": "Devers was a member of the Boston Red Sox team that won the 2018 World Series.",
+        "quote": "Devers made his MLB debut in 2017 with the Red Sox, and was a member of their 2018 World Series championship team."
       }
     ],
-    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check",
+    "approved_by": "local read + Sonnet second read, task 2065"
   },
   "career_stats": [
     {

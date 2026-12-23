@@ -1,7 +1,7 @@
 {
   "id": "Q14950655",
   "sport": "american_football",
-  "reviewed": false,
+  "reviewed": true,
   "name": "Baker Mayfield",
   "description": "American football player (born 1995)",
   "birth_date": "1995-04-14",
@@ -176,21 +176,15 @@
       "source_url": "https://en.wikipedia.org/wiki/Baker_Mayfield"
     },
     {
-      "text": "Mayfield is the leader in playoff passer rating with at least 150 attempts.",
+      "text": "Mayfield became the fourth player in NFL history to have at least 4,000 passing yards, 40 passing touchdowns, and at least a 70% completion percentage in a single season.",
       "source_url": "https://en.wikipedia.org/wiki/Baker_Mayfield"
     },
     {
-      "text": "Mayfield became the fourth player in NFL history to have at least 4,000 passing yards, 40 passing touchdowns, and at least a 70% completion percentage in a single season.",
+      "text": "In his first NFL season, Mayfield set a rookie quarterback record for passing touchdowns.",
       "source_url": "https://en.wikipedia.org/wiki/Baker_Mayfield"
     }
   ],
   "events": [
-    {
-      "date": "2017",
-      "kind": "milestone",
-      "text": "Mayfield won the Heisman Trophy.",
-      "source_url": "https://en.wikipedia.org/wiki/Baker_Mayfield"
-    },
     {
       "date": "2023",
       "kind": "milestone",
@@ -210,7 +204,7 @@
     "https://commons.wikimedia.org/wiki/File:Baker_Mayfield_2018_(cropped).jpg"
   ],
   "review": {
-    "status": "checked",
+    "status": "approved",
     "flags": [
       "teams: Texas Tech Red Raiders football 2013–2013 is only on Wikidata",
       "teams: Oklahoma Sooners football 2015–2017 is only on Wikidata",
@@ -231,7 +225,9 @@
       {
         "type": "fact",
         "text": "Mayfield is the leader in playoff passer rating with at least 150 attempts.",
-        "quote": "Mayfield is the leader in playoff passer rating with at least 150 attempts."
+        "quote": "Mayfield is the leader in playoff passer rating with at least 150 attempts.",
+        "rejected": true,
+        "reason": "spot check (task 2065): present-tense record with no date"
       },
       {
         "type": "fact",
@@ -247,7 +243,9 @@
       {
         "type": "event",
         "text": "Mayfield won the Heisman Trophy.",
-        "quote": "One week later, Mayfield won the 2017 Heisman Trophy."
+        "quote": "One week later, Mayfield won the 2017 Heisman Trophy.",
+        "rejected": true,
+        "reason": "spot check (task 2065): repeats fact 0 (Heisman)"
       },
       {
         "type": "event",
@@ -265,9 +263,15 @@
         "type": "event",
         "text": "Mayfield led the Tampa Bay Buccaneers to two consecutive division titles and a playoff victory.",
         "quote": "Joining the Buccaneers in 2023, Mayfield led the team to two consecutive division titles and a playoff victory."
+      },
+      {
+        "type": "fact",
+        "text": "In his first NFL season, Mayfield set a rookie quarterback record for passing touchdowns.",
+        "quote": "Mayfield set the NFL rookie quarterback record for passing touchdowns during his first year"
       }
     ],
-    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check",
+    "approved_by": "local read + Sonnet second read, task 2065"
   },
   "career_stats": [
     {

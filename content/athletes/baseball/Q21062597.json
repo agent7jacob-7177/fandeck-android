@@ -1,7 +1,7 @@
 {
   "id": "Q21062597",
   "sport": "baseball",
-  "reviewed": false,
+  "reviewed": true,
   "name": "Blake Snell",
   "description": "American baseball pitcher (born 1992)",
   "birth_date": "1992-12-04",
@@ -106,11 +106,11 @@
       "source_url": "https://en.wikipedia.org/wiki/Blake_Snell"
     },
     {
-      "text": "Snell signed a five-year contract with the Los Angeles Dodgers in 2025.",
+      "text": "Snell made his major league debut on April 23, 2016, at Yankee Stadium.",
       "source_url": "https://en.wikipedia.org/wiki/Blake_Snell"
     },
     {
-      "text": "Snell made his major league debut on April 23, 2016, at Yankee Stadium.",
+      "text": "Snell won his second Cy Young Award in 2023.",
       "source_url": "https://en.wikipedia.org/wiki/Blake_Snell"
     }
   ],
@@ -126,7 +126,7 @@
     "https://commons.wikimedia.org/wiki/File:Blake_Snell,_Wilson_Ramos_(41371609524)_(cropped).jpg"
   ],
   "review": {
-    "status": "checked",
+    "status": "approved",
     "flags": [
       "teams: San Francisco Giants is 2024–2024 in the infobox, ?–? on Wikidata",
       "awards: Major League Baseball All-Star Game (1) is only on Wikidata and left out"
@@ -153,7 +153,9 @@
       {
         "type": "fact",
         "text": "Snell signed a five-year contract with the Los Angeles Dodgers in 2025.",
-        "quote": "He began a five-year contract with the Dodgers in 2025."
+        "quote": "He began a five-year contract with the Dodgers in 2025.",
+        "rejected": true,
+        "reason": "spot check (task 2065): contract was signed in November 2024, not 2025"
       },
       {
         "type": "fact",
@@ -198,9 +200,15 @@
         "type": "fact",
         "text": "Snell made his major league debut on April 23, 2016, at Yankee Stadium.",
         "quote": "Snell was promoted to the major leagues to make his debut on April 23, 2016, at Yankee Stadium."
+      },
+      {
+        "type": "fact",
+        "text": "Snell won his second Cy Young Award in 2023.",
+        "quote": "The Rays traded Snell to the Padres before the 2021 season and he won his second Cy Young Award in 2023."
       }
     ],
-    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check",
+    "approved_by": "local read + Sonnet second read, task 2065"
   },
   "career_stats": [
     {

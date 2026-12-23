@@ -1,7 +1,7 @@
 {
   "id": "Q16234676",
   "sport": "baseball",
-  "reviewed": false,
+  "reviewed": true,
   "name": "Aaron Judge",
   "description": "American professional baseball player (born 1992)",
   "birth_date": "1992-04-26",
@@ -191,15 +191,19 @@
   ],
   "facts": [
     {
-      "text": "Judge holds the American League record for most home runs in a single season with 62.",
-      "source_url": "https://en.wikipedia.org/wiki/Aaron_Judge"
-    },
-    {
       "text": "Judge was selected by the New York Yankees with the 32nd pick in the first round of the 2013 MLB draft.",
       "source_url": "https://en.wikipedia.org/wiki/Aaron_Judge"
     },
     {
       "text": "Judge signed a nine-year, $360-million contract with the Yankees following the 2022 season.",
+      "source_url": "https://en.wikipedia.org/wiki/Aaron_Judge"
+    },
+    {
+      "text": "In 2022, Judge set the AL record for home runs in a season, breaking the 61-year-old mark held by Roger Maris.",
+      "source_url": "https://en.wikipedia.org/wiki/Aaron_Judge"
+    },
+    {
+      "text": "Judge hit 52 home runs as a rookie and became the first rookie to win the Home Run Derby.",
       "source_url": "https://en.wikipedia.org/wiki/Aaron_Judge"
     }
   ],
@@ -214,12 +218,6 @@
       "date": "2017",
       "kind": "milestone",
       "text": "Judge won the AL Rookie of the Year award by unanimous vote.",
-      "source_url": "https://en.wikipedia.org/wiki/Aaron_Judge"
-    },
-    {
-      "date": "2022-12-20",
-      "kind": "other",
-      "text": "Judge signed a nine-year, $360-million contract with the Yankees.",
       "source_url": "https://en.wikipedia.org/wiki/Aaron_Judge"
     },
     {
@@ -240,7 +238,7 @@
     "https://commons.wikimedia.org/wiki/File:Aaron_Judge_posing_with_Donald_Trump_2025-09-11_(cropped).jpg"
   ],
   "review": {
-    "status": "checked",
+    "status": "approved",
     "flags": [
       "positions: right fielder in the infobox, outfielder on Wikidata",
       "teams: Fresno State Bulldogs baseball 2011–2013 is only on Wikidata",
@@ -261,7 +259,9 @@
       {
         "type": "fact",
         "text": "Judge holds the American League record for most home runs in a single season with 62.",
-        "quote": "He holds the AL record for most home runs in a season with 62."
+        "quote": "He holds the AL record for most home runs in a season with 62.",
+        "rejected": true,
+        "reason": "spot check (task 2065): undated record; dated replacement added"
       },
       {
         "type": "fact",
@@ -292,15 +292,28 @@
       {
         "type": "event",
         "text": "Judge signed a nine-year, $360-million contract with the Yankees.",
-        "quote": "That became the foundation of an agreement that the Yankees, and Judge signed on December 20, 2022, with the nine-year, $360 million deal breaking the record for the largest free agent deal in MLB history."
+        "quote": "That became the foundation of an agreement that the Yankees, and Judge signed on December 20, 2022, with the nine-year, $360 million deal breaking the record for the largest free agent deal in MLB history.",
+        "rejected": true,
+        "reason": "spot check (task 2065): repeats fact 2"
       },
       {
         "type": "event",
         "text": "Judge won his second AL MVP award by unanimous vote.",
         "quote": "In 2024, he won his second MVP by unanimous vote"
+      },
+      {
+        "type": "fact",
+        "text": "In 2022, Judge set the AL record for home runs in a season, breaking the 61-year-old mark held by Roger Maris.",
+        "quote": "In 2022, Judge won his first MVP after setting the AL single-season home run record, breaking the 61-year-old mark held by Roger Maris."
+      },
+      {
+        "type": "fact",
+        "text": "Judge hit 52 home runs as a rookie and became the first rookie to win the Home Run Derby.",
+        "quote": "He hit an AL-leading 52 home runs, temporarily setting a new MLB rookie record, and became the first rookie to win the Home Run Derby."
       }
     ],
-    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check",
+    "approved_by": "local read + Sonnet second read, task 2065"
   },
   "career_stats": [
     {

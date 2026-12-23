@@ -1,7 +1,7 @@
 {
   "id": "Q19844712",
   "sport": "basketball",
-  "reviewed": false,
+  "reviewed": true,
   "name": "Luka Dončić",
   "description": "Slovenian basketball player (born 1999)",
   "birth_date": "1999-02-28",
@@ -256,12 +256,6 @@
       "source_url": "https://en.wikipedia.org/wiki/Luka_Don%C4%8Di%C4%87"
     },
     {
-      "date": "2018-06-21",
-      "kind": "other",
-      "text": "Dončić was selected third overall by the Atlanta Hawks in the 2018 NBA draft.",
-      "source_url": "https://en.wikipedia.org/wiki/Luka_Don%C4%8Di%C4%87"
-    },
-    {
       "date": "2021-08-10",
       "kind": "other",
       "text": "Dončić signed a five-year, $207 million rookie extension with the Dallas Mavericks.",
@@ -281,7 +275,7 @@
     "https://commons.wikimedia.org/wiki/File:Luka_Doncic_(51914951721)_(cropped1).jpg"
   ],
   "review": {
-    "status": "checked",
+    "status": "approved",
     "flags": [
       "teams: Real Madrid Baloncesto B 2012-09–2015-09 is only on Wikidata",
       "awards: NBA Rookie of the Year Award (1) is only on Wikidata and left out"
@@ -322,7 +316,9 @@
       {
         "type": "event",
         "text": "Dončić was selected third overall by the Atlanta Hawks in the 2018 NBA draft.",
-        "quote": "On June 21, 2018, Dončić was selected with the third overall pick by the Atlanta Hawks in the 2018 NBA draft."
+        "quote": "On June 21, 2018, Dončić was selected with the third overall pick by the Atlanta Hawks in the 2018 NBA draft.",
+        "rejected": true,
+        "reason": "spot check (task 2065): repeats fact 0"
       },
       {
         "type": "event",
@@ -342,7 +338,8 @@
         "rejected": true
       }
     ],
-    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check",
+    "approved_by": "local read + Sonnet second read, task 2065"
   },
   "career_stats": [
     {

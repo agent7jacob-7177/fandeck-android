@@ -1,7 +1,7 @@
 {
   "id": "Q113548256",
   "sport": "tennis",
-  "reviewed": false,
+  "reviewed": true,
   "name": "Learner Tien",
   "description": "US American tennis player",
   "birth_date": "2005-12-02",
@@ -34,7 +34,7 @@
       "source_url": "https://en.wikipedia.org/wiki/Learner_Tien"
     },
     {
-      "text": "Tien reached the quarterfinals of the 2026 Australian Open, his best result at a major.",
+      "text": "Tien reached the quarterfinals of the 2026 Australian Open.",
       "source_url": "https://en.wikipedia.org/wiki/Learner_Tien"
     },
     {
@@ -53,7 +53,7 @@
     "https://commons.wikimedia.org/wiki/File:Learner_Tien_(2024_US_Open)_04.jpg"
   ],
   "review": {
-    "status": "checked",
+    "status": "approved",
     "flags": [
       "record_claim"
     ],
@@ -77,8 +77,10 @@
       },
       {
         "type": "fact",
-        "text": "Tien reached the quarterfinals of the 2026 Australian Open, his best result at a major.",
-        "quote": "his best result at the majors is reaching the quarterfinals of the 2026 Australian Open"
+        "text": "Tien reached the quarterfinals of the 2026 Australian Open.",
+        "quote": "his best result at the majors is reaching the quarterfinals of the 2026 Australian Open",
+        "fixed_from": "Tien reached the quarterfinals of the 2026 Australian Open, his best result at a major.",
+        "fix_reason": "spot check (task 2065): Best result at a major goes out of date"
       },
       {
         "type": "fact",
@@ -122,7 +124,8 @@
         "quote": "maintaining a 76–23 singles win-loss record"
       }
     ],
-    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check",
+    "approved_by": "local read + Sonnet second read, task 2065"
   },
   "career_stats": [
     {

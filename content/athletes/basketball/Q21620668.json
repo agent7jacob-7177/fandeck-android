@@ -1,7 +1,7 @@
 {
   "id": "Q21620668",
   "sport": "basketball",
-  "reviewed": false,
+  "reviewed": true,
   "name": "Bam Adebayo",
   "description": "American basketball player (born 1997)",
   "birth_date": "1997-07-18",
@@ -122,12 +122,6 @@
   ],
   "events": [
     {
-      "date": "2017-06-22",
-      "kind": "debut",
-      "text": "Adebayo was selected by the Miami Heat with the 14th overall pick in the 2017 NBA draft.",
-      "source_url": "https://en.wikipedia.org/wiki/Bam_Adebayo"
-    },
-    {
       "date": "2019-12-10",
       "kind": "milestone",
       "text": "Adebayo recorded his first career triple-double with 30 points, 11 rebounds, and 11 assists.",
@@ -151,7 +145,7 @@
     "https://commons.wikimedia.org/wiki/File:20160330_MCDAAG_Bam_Adebayo_with_the_ball.jpg"
   ],
   "review": {
-    "status": "checked",
+    "status": "approved",
     "flags": [
       "teams: Kentucky Wildcats men's basketball 2016–2017 is only on Wikidata",
       "birth_place: Newark in the infobox, Pinetown on Wikidata",
@@ -187,7 +181,9 @@
       {
         "type": "event",
         "text": "Adebayo was selected by the Miami Heat with the 14th overall pick in the 2017 NBA draft.",
-        "quote": "On June 22, 2017, Adebayo was selected with the 14th overall pick in the 2017 NBA draft by the Miami Heat."
+        "quote": "On June 22, 2017, Adebayo was selected with the 14th overall pick in the 2017 NBA draft by the Miami Heat.",
+        "rejected": true,
+        "reason": "spot check (task 2065): repeats fact 0"
       },
       {
         "type": "event",
@@ -212,7 +208,8 @@
         "quote": "On October 28, 2026, Adebayo recorded 24 points and nine rebounds in the Heat’s 129–117 victory over the Atlanta Hawks. During the game, he became the franchise’s all-time leading rebounder, surpassing former teammate Udonis Haslem’s franchise record of 5,791 rebounds and finishing the night with 5,794 career rebounds."
       }
     ],
-    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check",
+    "approved_by": "local read + Sonnet second read, task 2065"
   },
   "career_stats": [
     {

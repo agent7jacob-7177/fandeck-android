@@ -1,7 +1,7 @@
 {
   "id": "Q27734163",
   "sport": "american_football",
-  "reviewed": false,
+  "reviewed": true,
   "name": "Justin Herbert",
   "description": "American football player (born 1998)",
   "birth_date": "1998-03-10",
@@ -75,7 +75,7 @@
     {
       "date": "2016-10-08",
       "kind": "debut",
-      "text": "Herbert started his first college game against the Washington Huskies, becoming the first true freshman at Oregon to start at quarterback since 1983.",
+      "text": "In 2016, Herbert became Oregon's first true freshman since 1983 to start at quarterback.",
       "source_url": "https://en.wikipedia.org/wiki/Justin_Herbert"
     },
     {
@@ -89,12 +89,6 @@
       "kind": "record",
       "text": "Herbert broke the NFL record for most passing touchdowns by a rookie with his 28th touchdown of the season.",
       "source_url": "https://en.wikipedia.org/wiki/Justin_Herbert"
-    },
-    {
-      "date": "2021",
-      "kind": "milestone",
-      "text": "Herbert was named to his first Pro Bowl after becoming the first Chargers quarterback to throw for over 5,000 yards.",
-      "source_url": "https://en.wikipedia.org/wiki/Justin_Herbert"
     }
   ],
   "links": {
@@ -107,7 +101,7 @@
     "https://commons.wikimedia.org/wiki/File:Justin_Herbert_2021.jpg"
   ],
   "review": {
-    "status": "checked",
+    "status": "approved",
     "flags": [
       "teams: Los Angeles Chargers 2020–present is only in the infobox",
       "teams: Oregon Ducks football ?–? is only on Wikidata and left out",
@@ -138,8 +132,10 @@
       },
       {
         "type": "event",
-        "text": "Herbert started his first college game against the Washington Huskies, becoming the first true freshman at Oregon to start at quarterback since 1983.",
-        "quote": "Herbert became the first true freshman at Oregon to start at quarterback since Chris Miller in 1983 when the Ducks took on their arch-rivals, the Washington Huskies, on October 8, 2016."
+        "text": "In 2016, Herbert became Oregon's first true freshman since 1983 to start at quarterback.",
+        "quote": "Herbert became the first true freshman at Oregon to start at quarterback since Chris Miller in 1983 when the Ducks took on their arch-rivals, the Washington Huskies, on October 8, 2016.",
+        "fixed_from": "Herbert started his first college game against the Washington Huskies, becoming the first true freshman at Oregon to start at quarterback since 1983.",
+        "fix_reason": "spot check (task 2065): was a first college start, not clearly first college game"
       },
       {
         "type": "event",
@@ -154,7 +150,9 @@
       {
         "type": "event",
         "text": "Herbert was named to his first Pro Bowl after becoming the first Chargers quarterback to throw for over 5,000 yards.",
-        "quote": "In 2021, he became the first quarterback in Chargers history to throw for over 5,000 yards and was named to his first Pro Bowl."
+        "quote": "In 2021, he became the first quarterback in Chargers history to throw for over 5,000 yards and was named to his first Pro Bowl.",
+        "rejected": true,
+        "reason": "spot check (task 2065): repeats fact 1"
       },
       {
         "type": "event",
@@ -168,7 +166,8 @@
         "quote": "Herbert was selected sixth overall by the Los Angeles Chargers in the first round of the 2020 NFL draft."
       }
     ],
-    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check",
+    "approved_by": "local read + Sonnet second read, task 2065"
   },
   "career_stats": [
     {

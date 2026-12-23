@@ -1,7 +1,7 @@
 {
   "id": "Q555240",
   "sport": "cricket",
-  "reviewed": false,
+  "reviewed": true,
   "name": "Shane Warne",
   "description": "Australian cricketer (1969–2022)",
   "birth_date": "1969-09-13",
@@ -97,10 +97,6 @@
   ],
   "facts": [
     {
-      "text": "Shane Warne took 708 wickets in Test cricket, setting the record for the most wickets by any bowler in Test cricket.",
-      "source_url": "https://en.wikipedia.org/wiki/Shane_Warne"
-    },
-    {
       "text": "Warne captained the Rajasthan Royals to victory in the inaugural season of the IPL.",
       "source_url": "https://en.wikipedia.org/wiki/Shane_Warne"
     },
@@ -113,7 +109,7 @@
       "source_url": "https://en.wikipedia.org/wiki/Shane_Warne"
     },
     {
-      "text": "Warne was fined and given a two-match suspended ban by the ICC before the 1999 World Cup for comments about Sri Lankan captain Arjuna Ranatunga.",
+      "text": "Warne took 708 Test wickets and set a world record for most Test wickets that he held until 2007.",
       "source_url": "https://en.wikipedia.org/wiki/Shane_Warne"
     }
   ],
@@ -143,7 +139,7 @@
     "https://commons.wikimedia.org/wiki/File:Shane_Warne_February_2015.jpg"
   ],
   "review": {
-    "status": "checked",
+    "status": "approved",
     "flags": [
       "teams: Rajasthan Royals is 2008–2012 in the infobox, 2008–2011 on Wikidata",
       "record_claim"
@@ -152,7 +148,9 @@
       {
         "type": "fact",
         "text": "Shane Warne took 708 wickets in Test cricket, setting the record for the most wickets by any bowler in Test cricket.",
-        "quote": "He made 145 Test appearances, taking 708 wickets, and set the record for the most wickets taken by any bowler in Test cricket"
+        "quote": "He made 145 Test appearances, taking 708 wickets, and set the record for the most wickets taken by any bowler in Test cricket",
+        "rejected": true,
+        "reason": "spot check (task 2065): record was broken in 2007; replaced"
       },
       {
         "type": "fact",
@@ -172,7 +170,9 @@
       {
         "type": "fact",
         "text": "Warne was fined and given a two-match suspended ban by the ICC before the 1999 World Cup for comments about Sri Lankan captain Arjuna Ranatunga.",
-        "quote": "Just before the start of the 1999 World Cup, the International Cricket Council (ICC) fined Warne and gave him a two-match suspended ban after being quoted in the media speaking about Sri Lankan captain Arjuna Ranatunga"
+        "quote": "Just before the start of the 1999 World Cup, the International Cricket Council (ICC) fined Warne and gave him a two-match suspended ban after being quoted in the media speaking about Sri Lankan captain Arjuna Ranatunga",
+        "rejected": true,
+        "reason": "spot check (task 2065): disciplinary ban"
       },
       {
         "type": "event",
@@ -202,9 +202,15 @@
         "type": "event",
         "text": "Warne took his 700th Test wicket by bowling Andrew Strauss.",
         "quote": "In front of his home crowd at the Melbourne Cricket Ground in his penultimate Test, he took his 700th Test wicket on 26 December 2006 by bowling English batsman Andrew St"
+      },
+      {
+        "type": "fact",
+        "text": "Warne took 708 Test wickets and set a world record for most Test wickets that he held until 2007.",
+        "quote": "taking 708 wickets, and set the record for the most wickets taken by any bowler in Test cricket, a record he held until 2007."
       }
     ],
-    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check",
+    "approved_by": "local read + Sonnet second read, task 2065"
   },
   "career_stats": [
     {

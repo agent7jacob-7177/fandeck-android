@@ -1,7 +1,7 @@
 {
   "id": "Q79416176",
   "sport": "american_football",
-  "reviewed": false,
+  "reviewed": true,
   "name": "Bryce Young",
   "description": "American football player (born 2001)",
   "birth_date": "2001-07-25",
@@ -113,7 +113,7 @@
     "https://commons.wikimedia.org/wiki/File:Bryce_Young_at_W.P.T._Hill_Field_-_2024_-_02_(cropped).jpg"
   ],
   "review": {
-    "status": "checked",
+    "status": "approved",
     "flags": [
       "teams: Alabama Crimson Tide football 2019-04-30–2022-04-30 is only on Wikidata",
       "birth_place: Wynnewood in the infobox, Philadelphia on Wikidata",
@@ -176,7 +176,8 @@
         "quote": "Young made his postseason debut on January 10, 2026, in a 34–31 wild-card loss to the Los Angeles Rams"
       }
     ],
-    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check",
+    "approved_by": "local read + Sonnet second read, task 2065"
   },
   "career_stats": [
     {

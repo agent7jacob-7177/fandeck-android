@@ -1,7 +1,7 @@
 {
   "id": "Q52717515",
   "sport": "baseball",
-  "reviewed": false,
+  "reviewed": true,
   "name": "Juan Soto",
   "description": "Dominican baseball player (born 1998)",
   "birth_date": "1998-10-25",
@@ -143,7 +143,7 @@
   ],
   "facts": [
     {
-      "text": "Juan Soto signed a 15-year, $765 million contract with the New York Mets in December 2024, which was the largest contract in professional sports history.",
+      "text": "In December 2024, Soto signed a 15-year, $765 million contract with the Mets, the largest in pro sports history at the time.",
       "source_url": "https://en.wikipedia.org/wiki/Juan_Soto"
     },
     {
@@ -151,11 +151,11 @@
       "source_url": "https://en.wikipedia.org/wiki/Juan_Soto"
     },
     {
-      "text": "Soto is a six-time Silver Slugger Award winner and a five-time All-Star.",
+      "text": "In 2025, Soto became the fifth Met in history to finish a season with at least 30 home runs and 30 stolen bases.",
       "source_url": "https://en.wikipedia.org/wiki/Juan_Soto"
     },
     {
-      "text": "In 2025, Soto became the fifth Met in history to finish a season with at least 30 home runs and 30 stolen bases.",
+      "text": "Soto won Silver Slugger Awards in three consecutive years with three different teams.",
       "source_url": "https://en.wikipedia.org/wiki/Juan_Soto"
     }
   ],
@@ -190,7 +190,7 @@
     "https://commons.wikimedia.org/wiki/File:Mets_Spring_Training,_March_23,_2025_(Leo_Altes)_-_00010_(cropped).jpg"
   ],
   "review": {
-    "status": "checked",
+    "status": "approved",
     "flags": [
       "positions: outfielder in the infobox, left fielder, right fielder on Wikidata",
       "awards: Silver Slugger Award is 2020, 2021, 2022, 2023, 2024, 2025 in the infobox, 2020, 2021, 2022, 2023, 2024 on Wikidata",
@@ -200,8 +200,10 @@
     "evidence": [
       {
         "type": "fact",
-        "text": "Juan Soto signed a 15-year, $765 million contract with the New York Mets in December 2024, which was the largest contract in professional sports history.",
-        "quote": "On December 11, 2024, Soto signed a 15-year, $765 million contract with the New York Mets, the largest contract in professional sports history."
+        "text": "In December 2024, Soto signed a 15-year, $765 million contract with the Mets, the largest in pro sports history at the time.",
+        "quote": "On December 11, 2024, Soto signed a 15-year, $765 million contract with the New York Mets, the largest contract in professional sports history.",
+        "fixed_from": "Juan Soto signed a 15-year, $765 million contract with the New York Mets in December 2024, which was the largest contract in professional sports history.",
+        "fix_reason": "spot check (task 2065): \"was the largest\" suggests the record is gone"
       },
       {
         "type": "fact",
@@ -217,7 +219,9 @@
       {
         "type": "fact",
         "text": "Soto is a six-time Silver Slugger Award winner and a five-time All-Star.",
-        "quote": "Soto is a six-time Silver Slugger Award winner and five-time All-Star."
+        "quote": "Soto is a six-time Silver Slugger Award winner and five-time All-Star.",
+        "rejected": true,
+        "reason": "spot check (task 2065): present-tense award count goes out of date"
       },
       {
         "type": "fact",
@@ -251,9 +255,15 @@
         "quote": "On December 11, 2024, Soto signed a 15-year, $765 million contract with the New York Mets, the largest contract in professional sports history.",
         "rejected": true,
         "reason": "check: same quote as a kept fact"
+      },
+      {
+        "type": "fact",
+        "text": "Soto won Silver Slugger Awards in three consecutive years with three different teams.",
+        "quote": "he won his sixth career Silver Slugger Award, becoming the second player in MLB history after Mike Hampton to win in three consecutive years with three different teams."
       }
     ],
-    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check",
+    "approved_by": "local read + Sonnet second read, task 2065"
   },
   "career_stats": [
     {

@@ -1,7 +1,7 @@
 {
   "id": "Q23761458",
   "sport": "cricket",
-  "reviewed": false,
+  "reviewed": true,
   "name": "Mohammed Siraj",
   "description": "Indian cricketer",
   "birth_date": "1994-03-13",
@@ -103,21 +103,9 @@
   ],
   "events": [
     {
-      "date": "2017-11-04",
-      "kind": "debut",
-      "text": "Siraj made his T20I debut for India against New Zealand, taking the wicket of Kane Williamson.",
-      "source_url": "https://en.wikipedia.org/wiki/Mohammed_Siraj"
-    },
-    {
-      "date": "2020-12-26",
-      "kind": "debut",
-      "text": "Siraj made his Test debut for India against Australia, taking his first Test wicket of Marnus Labuschagne.",
-      "source_url": "https://en.wikipedia.org/wiki/Mohammed_Siraj"
-    },
-    {
       "date": "2023-09-17",
       "kind": "record",
-      "text": "Siraj took a career-best 6/21 in the Asia Cup final, becoming the joint fastest bowler to take a 6-wicket haul in ODIs and the first Indian to take 4 wickets in an over.",
+      "text": "In the 2023 Asia Cup final, Siraj took 6 for 21 and became the first Indian to take 4 wickets in an over in ODIs.",
       "source_url": "https://en.wikipedia.org/wiki/Mohammed_Siraj"
     }
   ],
@@ -130,7 +118,7 @@
     "https://commons.wikimedia.org/wiki/File:Mohammed_Siraj.jpg"
   ],
   "review": {
-    "status": "checked",
+    "status": "approved",
     "flags": [
       "teams: Hyderabad cricket team is 2015–2016 in the infobox, 2015–present on Wikidata",
       "teams: Royal Challengers Bengaluru is 2018–2024 in the infobox, 2018–present on Wikidata",
@@ -177,7 +165,9 @@
       {
         "type": "event",
         "text": "Siraj made his T20I debut for India against New Zealand, taking the wicket of Kane Williamson.",
-        "quote": "He made his T20I debut for India against New Zealand on 4 November 2017, taking the wicket of Kane Williamson"
+        "quote": "He made his T20I debut for India against New Zealand on 4 November 2017, taking the wicket of Kane Williamson",
+        "rejected": true,
+        "reason": "spot check (task 2065): repeats fact 1"
       },
       {
         "type": "event",
@@ -189,15 +179,20 @@
       {
         "type": "event",
         "text": "Siraj made his Test debut for India against Australia, taking his first Test wicket of Marnus Labuschagne.",
-        "quote": "he made his Test debut for India on 26 December 2020, against Australia. His first Test wicket was of Marnus Labuschagne."
+        "quote": "he made his Test debut for India on 26 December 2020, against Australia. His first Test wicket was of Marnus Labuschagne.",
+        "rejected": true,
+        "reason": "spot check (task 2065): repeats fact 3"
       },
       {
         "type": "event",
-        "text": "Siraj took a career-best 6/21 in the Asia Cup final, becoming the joint fastest bowler to take a 6-wicket haul in ODIs and the first Indian to take 4 wickets in an over.",
-        "quote": "On 17 September 2023, in the Asia Cup final, Siraj became the joint fastest bowler to take a 6 wicket haul in ODIs equaling Chaminda Vaas's record of taking 5 wicket in 16 balls against Bangladesh in 2003 World Cup. He ended with a career best figure of 6/21 and also became the 1st Indian to take 4 wickets in an over."
+        "text": "In the 2023 Asia Cup final, Siraj took 6 for 21 and became the first Indian to take 4 wickets in an over in ODIs.",
+        "quote": "On 17 September 2023, in the Asia Cup final, Siraj became the joint fastest bowler to take a 6 wicket haul in ODIs equaling Chaminda Vaas's record of taking 5 wicket in 16 balls against Bangladesh in 2003 World Cup. He ended with a career best figure of 6/21 and also became the 1st Indian to take 4 wickets in an over.",
+        "fixed_from": "Siraj took a career-best 6/21 in the Asia Cup final, becoming the joint fastest bowler to take a 6-wicket haul in ODIs and the first Indian to take 4 wickets in an over.",
+        "fix_reason": "spot check (task 2065): dated; drops career-best"
       }
     ],
-    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check",
+    "approved_by": "local read + Sonnet second read, task 2065"
   },
   "career_stats": [
     {

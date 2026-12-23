@@ -1,7 +1,7 @@
 {
   "id": "Q56651156",
   "sport": "american_football",
-  "reviewed": false,
+  "reviewed": true,
   "name": "Amon-Ra St. Brown",
   "description": "American football player (born 1999)",
   "birth_date": "1999-10-24",
@@ -88,7 +88,7 @@
       "source_url": "https://en.wikipedia.org/wiki/Amon-Ra_St._Brown"
     },
     {
-      "text": "St. Brown is the youngest receiver in Lions' franchise history to accumulate 1,000 receiving yards in a single season.",
+      "text": "In 2022, St. Brown became the youngest receiver in Lions history to reach 1,000 receiving yards in a season.",
       "source_url": "https://en.wikipedia.org/wiki/Amon-Ra_St._Brown"
     },
     {
@@ -107,7 +107,7 @@
     "https://commons.wikimedia.org/wiki/File:Amon-Ra_St._Brown_FanDuel_Interview.png"
   ],
   "review": {
-    "status": "checked",
+    "status": "approved",
     "flags": [
       "teams: Detroit Lions is 2021–present in the infobox, ?–? on Wikidata",
       "teams: USC Trojans football ?–? is only on Wikidata and left out",
@@ -175,8 +175,10 @@
       },
       {
         "type": "fact",
-        "text": "St. Brown is the youngest receiver in Lions' franchise history to accumulate 1,000 receiving yards in a single season.",
-        "quote": "St. Brown topped 1,000 receiving yards for the 2022 season, becoming the youngest receiver in Lions' franchise history to accumulate 1,000 receiving yards in a single season, beating out Calvin Johnson's record by eight days."
+        "text": "In 2022, St. Brown became the youngest receiver in Lions history to reach 1,000 receiving yards in a season.",
+        "quote": "St. Brown topped 1,000 receiving yards for the 2022 season, becoming the youngest receiver in Lions' franchise history to accumulate 1,000 receiving yards in a single season, beating out Calvin Johnson's record by eight days.",
+        "fixed_from": "St. Brown is the youngest receiver in Lions' franchise history to accumulate 1,000 receiving yards in a single season.",
+        "fix_reason": "spot check (task 2065): present tense; season added from quote"
       },
       {
         "type": "fact",
@@ -184,7 +186,8 @@
         "quote": "St. Brown was voted to the Pro Bowl four times from 2022 to 2025, and was a first-team All-Pro in 2023 and 2024."
       }
     ],
-    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check",
+    "approved_by": "local read + Sonnet second read, task 2065"
   },
   "career_stats": [
     {

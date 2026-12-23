@@ -1,7 +1,7 @@
 {
   "id": "Q182455",
   "sport": "basketball",
-  "reviewed": false,
+  "reviewed": true,
   "name": "Wilt Chamberlain",
   "description": "American basketball player (1936–1999)",
   "birth_date": "1936-08-21",
@@ -325,15 +325,7 @@
   ],
   "facts": [
     {
-      "text": "Wilt Chamberlain was the only player to score 100 points in a single game.",
-      "source_url": "https://en.wikipedia.org/wiki/Wilt_Chamberlain"
-    },
-    {
-      "text": "Chamberlain holds 72 NBA records, including several regular season records in scoring, rebounding, and durability.",
-      "source_url": "https://en.wikipedia.org/wiki/Wilt_Chamberlain"
-    },
-    {
-      "text": "He was the only player to average 30 points and 20 rebounds per game in a season, accomplishing this feat seven times.",
+      "text": "Chamberlain averaged at least 30 points and 20 rebounds per game in a season seven times.",
       "source_url": "https://en.wikipedia.org/wiki/Wilt_Chamberlain"
     },
     {
@@ -374,7 +366,7 @@
     "https://commons.wikimedia.org/wiki/File:Wilt_Chamberlain3.jpg"
   ],
   "review": {
-    "status": "checked",
+    "status": "approved",
     "flags": [
       "teams: Pittsburgh Raiders 1952–1952 is only in the infobox",
       "teams: Kansas Jayhawks men's basketball 1956–1958 is only on Wikidata",
@@ -391,17 +383,23 @@
       {
         "type": "fact",
         "text": "Wilt Chamberlain was the only player to score 100 points in a single game.",
-        "quote": "He remains the only player to score 100 points in a single game."
+        "quote": "He remains the only player to score 100 points in a single game.",
+        "rejected": true,
+        "reason": "spot check (task 2065): still true; repeats event 1"
       },
       {
         "type": "fact",
         "text": "Chamberlain holds 72 NBA records, including several regular season records in scoring, rebounding, and durability.",
-        "quote": "Chamberlain holds 72 NBA records, including several regular season records in scoring, rebounding, and durability"
+        "quote": "Chamberlain holds 72 NBA records, including several regular season records in scoring, rebounding, and durability",
+        "rejected": true,
+        "reason": "spot check (task 2065): undated record count"
       },
       {
         "type": "fact",
-        "text": "He was the only player to average 30 points and 20 rebounds per game in a season, accomplishing this feat seven times.",
-        "quote": "Chamberlain is the only player to average 30 points and 20 rebounds per game in a season, a feat he accomplished seven times."
+        "text": "Chamberlain averaged at least 30 points and 20 rebounds per game in a season seven times.",
+        "quote": "Chamberlain is the only player to average 30 points and 20 rebounds per game in a season, a feat he accomplished seven times.",
+        "fixed_from": "He was the only player to average 30 points and 20 rebounds per game in a season, accomplishing this feat seven times.",
+        "fix_reason": "spot check (task 2065): lasting wording without only"
       },
       {
         "type": "fact",
@@ -441,7 +439,8 @@
         "rejected": true
       }
     ],
-    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check",
+    "approved_by": "local read + Sonnet second read, task 2065"
   },
   "career_stats": [
     {

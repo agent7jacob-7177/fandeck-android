@@ -1,7 +1,7 @@
 {
   "id": "Q215777",
   "sport": "baseball",
-  "reviewed": false,
+  "reviewed": true,
   "name": "Hank Aaron",
   "description": "American baseball player (1934–2021)",
   "birth_date": "1934-02-05",
@@ -240,15 +240,15 @@
       "source_url": "https://en.wikipedia.org/wiki/Hank_Aaron"
     },
     {
-      "text": "Aaron holds the MLB record for the most career runs batted in (RBIs) with 2,297.",
-      "source_url": "https://en.wikipedia.org/wiki/Hank_Aaron"
-    },
-    {
       "text": "He was inducted into the National Baseball Hall of Fame in 1982.",
       "source_url": "https://en.wikipedia.org/wiki/Hank_Aaron"
     },
     {
       "text": "Aaron hit his 755th and final home run on July 20, 1976.",
+      "source_url": "https://en.wikipedia.org/wiki/Hank_Aaron"
+    },
+    {
+      "text": "Aaron's record-breaking 715th career home run came off Dodgers pitcher Al Downing, who also wore number 44.",
       "source_url": "https://en.wikipedia.org/wiki/Hank_Aaron"
     }
   ],
@@ -264,12 +264,6 @@
       "kind": "record",
       "text": "Aaron broke the all-time RBI record previously held by Babe Ruth.",
       "source_url": "https://en.wikipedia.org/wiki/Hank_Aaron"
-    },
-    {
-      "date": "1976-07-20",
-      "kind": "milestone",
-      "text": "Aaron hit his final career home run, number 755.",
-      "source_url": "https://en.wikipedia.org/wiki/Hank_Aaron"
     }
   ],
   "links": {
@@ -282,7 +276,7 @@
     "https://commons.wikimedia.org/wiki/File:Hank_Aaron_1974.jpg"
   ],
   "review": {
-    "status": "checked",
+    "status": "approved",
     "flags": [
       "teams: Atlanta Braves is 1954–1974 in the infobox, 1966–1974 on Wikidata",
       "teams: Milwaukee Braves 1954–1965 is only on Wikidata and left out",
@@ -300,7 +294,9 @@
       {
         "type": "fact",
         "text": "Aaron holds the MLB record for the most career runs batted in (RBIs) with 2,297.",
-        "quote": "Aaron holds the MLB records for the most career runs batted in (RBIs) (2,297)"
+        "quote": "Aaron holds the MLB records for the most career runs batted in (RBIs) (2,297)",
+        "rejected": true,
+        "reason": "spot check (task 2065): repeat or private life, as first reader said"
       },
       {
         "type": "fact",
@@ -337,10 +333,18 @@
       {
         "type": "event",
         "text": "Aaron hit his final career home run, number 755.",
-        "quote": "Aaron hit his 755th and final home run on July 20, 1976, at Milwaukee County Stadium"
+        "quote": "Aaron hit his 755th and final home run on July 20, 1976, at Milwaukee County Stadium",
+        "rejected": true,
+        "reason": "spot check (task 2065): repeats fact 3"
+      },
+      {
+        "type": "fact",
+        "text": "Aaron's record-breaking 715th career home run came off Dodgers pitcher Al Downing, who also wore number 44.",
+        "quote": "he hit his record-breaking 715th career home run off Dodgers pitcher Al Downing, who coincidentally also wore number 44."
       }
     ],
-    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check",
+    "approved_by": "local read + Sonnet second read, task 2065"
   },
   "career_stats": [
     {

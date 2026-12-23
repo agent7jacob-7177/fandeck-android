@@ -1,7 +1,7 @@
 {
   "id": "Q5219456",
   "sport": "cricket",
-  "reviewed": false,
+  "reviewed": true,
   "name": "Danni Wyatt-Hodge",
   "description": "English cricketer (born 1991)",
   "birth_date": "1991-04-22",
@@ -185,15 +185,15 @@
   "awards": [],
   "facts": [
     {
-      "text": "She is an all-rounder who bats right-handed and bowls right-arm off break.",
-      "source_url": "https://en.wikipedia.org/wiki/Danni_Wyatt-Hodge"
-    },
-    {
       "text": "Wyatt was a member of the winning team at the 2017 Women's Cricket World Cup.",
       "source_url": "https://en.wikipedia.org/wiki/Danni_Wyatt-Hodge"
     },
     {
       "text": "She made her England debut against India in Mumbai on 1 March 2010.",
+      "source_url": "https://en.wikipedia.org/wiki/Danni_Wyatt-Hodge"
+    },
+    {
+      "text": "In December 2019, Wyatt scored her first century in a Women's One Day International, against Pakistan.",
       "source_url": "https://en.wikipedia.org/wiki/Danni_Wyatt-Hodge"
     }
   ],
@@ -217,7 +217,7 @@
     "https://commons.wikimedia.org/wiki/File:Danielle_Wyatt.jpg"
   ],
   "review": {
-    "status": "checked",
+    "status": "approved",
     "flags": [
       "teams: Victoria women's cricket team 2011–2012 is only in the infobox",
       "teams: Victoria women's cricket team 2015–2016 is only in the infobox",
@@ -247,7 +247,9 @@
       {
         "type": "fact",
         "text": "She is an all-rounder who bats right-handed and bowls right-arm off break.",
-        "quote": "She plays as an all-rounder, batting right-handed and bowling right-arm off break."
+        "quote": "She plays as an all-rounder, batting right-handed and bowling right-arm off break.",
+        "rejected": true,
+        "reason": "spot check (task 2065): present-tense playing role"
       },
       {
         "type": "fact",
@@ -289,9 +291,15 @@
         "type": "event",
         "text": "Danielle Wyatt was traded to Royal Challengers Bangalore from UP Warriorz for the 2025 WPL season.",
         "quote": "On 30 October 2024, she was traded to Royal Challengers Bangalore from UP Warriorz to play for 2025 season WPL."
+      },
+      {
+        "type": "fact",
+        "text": "In December 2019, Wyatt scored her first century in a Women's One Day International, against Pakistan.",
+        "quote": "In December 2019, in England's opening match against Pakistan in Malaysia, Wyatt scored her first century in a WODI match."
       }
     ],
-    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check",
+    "approved_by": "local read + Sonnet second read, task 2065"
   },
   "career_stats": [
     {

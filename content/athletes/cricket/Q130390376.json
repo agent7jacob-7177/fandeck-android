@@ -1,7 +1,7 @@
 {
   "id": "Q130390376",
   "sport": "cricket",
-  "reviewed": false,
+  "reviewed": true,
   "name": "Vaibhav Sooryavanshi",
   "description": "Indian cricketer (born 2011)",
   "birth_date": "2011-03-27",
@@ -46,19 +46,15 @@
   "awards": [],
   "facts": [
     {
-      "text": "Vaibhav Suryavanshi was born on 27 March 2011 in Tajpur, Samastipur district in the Mithila region of Bihar.",
+      "text": "Vaibhav Sooryavanshi was born on 27 March 2011 in Tajpur, Samastipur district in the Mithila region of Bihar.",
       "source_url": "https://en.wikipedia.org/wiki/Vaibhav_Sooryavanshi"
     },
     {
-      "text": "He is a left-handed top-order batter and an occasional slow left-arm orthodox bowler.",
+      "text": "In the 2026 Under-19 World Cup final, Sooryavanshi hit 175 runs off 80 balls against England as India won the title.",
       "source_url": "https://en.wikipedia.org/wiki/Vaibhav_Sooryavanshi"
     },
     {
-      "text": "Vaibhav Suryavanshi represents Bihar in domestic cricket and Rajasthan Royals in the Indian Premier League.",
-      "source_url": "https://en.wikipedia.org/wiki/Vaibhav_Sooryavanshi"
-    },
-    {
-      "text": "He is the current fastest double century holder in List A cricket.",
+      "text": "In November 2024, at 13 years and 241 days, Sooryavanshi became the youngest Indian to make a T20 debut.",
       "source_url": "https://en.wikipedia.org/wiki/Vaibhav_Sooryavanshi"
     }
   ],
@@ -102,7 +98,7 @@
     "https://en.wikipedia.org/wiki/Vaibhav_Sooryavanshi"
   ],
   "review": {
-    "status": "checked",
+    "status": "approved",
     "flags": [
       "no_photo",
       "teams: Bihar cricket team is 2024–present in the infobox, ?–? on Wikidata",
@@ -116,23 +112,31 @@
     "evidence": [
       {
         "type": "fact",
-        "text": "Vaibhav Suryavanshi was born on 27 March 2011 in Tajpur, Samastipur district in the Mithila region of Bihar.",
-        "quote": "Vaibhav Sooryavanshi was born on 27 March 2011 in Tajpur, Samastipur district in the Mithila region of Bihar."
+        "text": "Vaibhav Sooryavanshi was born on 27 March 2011 in Tajpur, Samastipur district in the Mithila region of Bihar.",
+        "quote": "Vaibhav Sooryavanshi was born on 27 March 2011 in Tajpur, Samastipur district in the Mithila region of Bihar.",
+        "fixed_from": "Vaibhav Suryavanshi was born on 27 March 2011 in Tajpur, Samastipur district in the Mithila region of Bihar.",
+        "fix_reason": "spot check (task 2065): spelling matches card name"
       },
       {
         "type": "fact",
         "text": "He is a left-handed top-order batter and an occasional slow left-arm orthodox bowler.",
-        "quote": "He is a left-handed top-order batter and an occasional slow left-arm orthodox bowler."
+        "quote": "He is a left-handed top-order batter and an occasional slow left-arm orthodox bowler.",
+        "rejected": true,
+        "reason": "spot check (task 2065): present-tense role"
       },
       {
         "type": "fact",
         "text": "Vaibhav Suryavanshi represents Bihar in domestic cricket and Rajasthan Royals in the Indian Premier League.",
-        "quote": "He represents Bihar in domestic cricket and Rajasthan Royals in the Indian Premier League."
+        "quote": "He represents Bihar in domestic cricket and Rajasthan Royals in the Indian Premier League.",
+        "rejected": true,
+        "reason": "spot check (task 2065): present-tense club"
       },
       {
         "type": "fact",
         "text": "He is the current fastest double century holder in List A cricket.",
-        "quote": "He is the current fastest double century holder in List A cricket"
+        "quote": "He is the current fastest double century holder in List A cricket",
+        "rejected": true,
+        "reason": "spot check (task 2065): current record"
       },
       {
         "type": "event",
@@ -158,9 +162,20 @@
         "type": "event",
         "text": "Vaibhav broke world records for the fastest century (28 balls) and fastest double century (52 balls) in List A cricket while scoring 204 off 53 balls for India A against UAE.",
         "quote": "In November 2026, playing for India A against the United Arab Emirates at the ACC Men's Asia Cup Rising Stars in Doha, Sooryavanshi scored 204 from 53 balls, setting List A records for the fastest century (28 balls), fastest 150 (40 balls), fastest double century (52 balls), and the most sixes in an innings in all professional cricket (28)."
+      },
+      {
+        "type": "fact",
+        "text": "In the 2026 Under-19 World Cup final, Sooryavanshi hit 175 runs off 80 balls against England as India won the title.",
+        "quote": "In the final of the 2026 Under-19 Cricket World Cup, he scored 175 runs off 80 balls against England, helping India win the tournament."
+      },
+      {
+        "type": "fact",
+        "text": "In November 2024, at 13 years and 241 days, Sooryavanshi became the youngest Indian to make a T20 debut.",
+        "quote": "In November 2024, he became the youngest Indian to make his debut in T20 cricket at the age of 13 years and 241 days"
       }
     ],
-    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check",
+    "approved_by": "local read + Sonnet second read, task 2065"
   },
   "career_stats": [
     {

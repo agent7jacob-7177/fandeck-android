@@ -1,7 +1,7 @@
 {
   "id": "Q28535267",
   "sport": "tennis",
-  "reviewed": false,
+  "reviewed": true,
   "name": "Marta Kostyuk",
   "description": "Ukrainian tennis player (born 2002)",
   "birth_date": "2002-06-28",
@@ -31,15 +31,15 @@
   "awards": [],
   "facts": [
     {
-      "text": "Kostyuk married her fiancé Hryhoriy in November 2023.",
-      "source_url": "https://en.wikipedia.org/wiki/Marta_Kostyuk"
-    },
-    {
       "text": "She became the first Ukrainian woman to reach the semifinals at the French Open.",
       "source_url": "https://en.wikipedia.org/wiki/Marta_Kostyuk"
     },
     {
       "text": "In January 2017, Kostyuk won the girls' singles title at the Australian Open.",
+      "source_url": "https://en.wikipedia.org/wiki/Marta_Kostyuk"
+    },
+    {
+      "text": "Kostyuk won her first WTA Tour singles title at the ATX Open in Austin, Texas.",
       "source_url": "https://en.wikipedia.org/wiki/Marta_Kostyuk"
     }
   ],
@@ -75,7 +75,7 @@
     "https://commons.wikimedia.org/wiki/File:Marta_Kostyuk_(2023_US_Open)_20_(cropped).jpg"
   ],
   "review": {
-    "status": "checked",
+    "status": "approved",
     "flags": [
       "record_claim"
     ],
@@ -108,7 +108,9 @@
       {
         "type": "fact",
         "text": "Kostyuk married her fiancé Hryhoriy in November 2023.",
-        "quote": "in November 2023, she married her fiancé Hryhoriy."
+        "quote": "in November 2023, she married her fiancé Hryhoriy.",
+        "rejected": true,
+        "reason": "spot check (task 2065): Marriage"
       },
       {
         "type": "event",
@@ -146,9 +148,15 @@
         "type": "fact",
         "text": "In January 2017, Kostyuk won the girls' singles title at the Australian Open.",
         "quote": "In January 2017, Kostyuk won the girls' singles title at the Australian Open, defeating Rebeka Masarova in the final."
+      },
+      {
+        "type": "fact",
+        "text": "Kostyuk won her first WTA Tour singles title at the ATX Open in Austin, Texas.",
+        "quote": "ATX Open in Austin, Texas, defeating Dalma Gálfi and Madison Brengle. Next, she defeated Anna-Lena Friedsam to reach the semifinals, and fourth seed Danielle Collins, to reach her first WTA Tour final. She won her maiden title"
       }
     ],
-    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check",
+    "approved_by": "local read + Sonnet second read, task 2065"
   },
   "career_stats": [
     {

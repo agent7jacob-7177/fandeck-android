@@ -1,7 +1,7 @@
 {
   "id": "Q23882821",
   "sport": "basketball",
-  "reviewed": false,
+  "reviewed": true,
   "name": "Napheesa Collier",
   "description": "American basketball player (born 1996)",
   "birth_date": "1996-09-23",
@@ -203,12 +203,6 @@
   ],
   "events": [
     {
-      "date": "2022-05",
-      "kind": "other",
-      "text": "Collier gave birth to her daughter, Mila Sarah Bazzell.",
-      "source_url": "https://en.wikipedia.org/wiki/Napheesa_Collier"
-    },
-    {
       "date": "2023-06-29",
       "kind": "record",
       "text": "Collier became the second player in WNBA history to record a stat line with 30+ points, 5+ rebounds, 5+ assists, and 5+ blocks.",
@@ -239,7 +233,7 @@
     "https://commons.wikimedia.org/wiki/File:Napheesa_Collier_24_Fenerbah%C3%A7e_Women%27s_Basketball_20231009_(2).jpg"
   ],
   "review": {
-    "status": "checked",
+    "status": "approved",
     "flags": [
       "teams: Basket Lattes Montpellier Agglomération 2020–2021 is only in the infobox",
       "teams: Fenerbahçe S.K. 2023–2024 is only in the infobox",
@@ -286,7 +280,9 @@
       {
         "type": "event",
         "text": "Collier gave birth to her daughter, Mila Sarah Bazzell.",
-        "quote": "On May 25, 2022, Collier gave birth to their daughter, Mila Sarah Bazzell."
+        "quote": "On May 25, 2022, Collier gave birth to their daughter, Mila Sarah Bazzell.",
+        "rejected": true,
+        "reason": "spot check (task 2065): children"
       },
       {
         "type": "event",
@@ -304,7 +300,8 @@
         "quote": "On February 14, 2025, Collier won the Unrivaled 1x1 tournament and the $200,000 prize."
       }
     ],
-    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check",
+    "approved_by": "local read + Sonnet second read, task 2065"
   },
   "career_stats": [
     {

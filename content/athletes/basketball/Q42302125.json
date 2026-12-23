@@ -1,7 +1,7 @@
 {
   "id": "Q42302125",
   "sport": "basketball",
-  "reviewed": false,
+  "reviewed": true,
   "name": "Deni Avdija",
   "description": "Israeli basketball player (born 2001)",
   "birth_date": "2001-01-03",
@@ -157,7 +157,7 @@
     "https://commons.wikimedia.org/wiki/File:Deni_Avdija_1_(cropped).jpg"
   ],
   "review": {
-    "status": "checked",
+    "status": "approved",
     "flags": [],
     "evidence": [
       {
@@ -230,7 +230,8 @@
         "quote": "including at the 2019 FIBA U20 European Championship, where he was named tournament's most valuable player."
       }
     ],
-    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check",
+    "approved_by": "local read + Sonnet second read, task 2065"
   },
   "career_stats": [
     {

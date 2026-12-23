@@ -1,7 +1,7 @@
 {
   "id": "Q22958938",
   "sport": "tennis",
-  "reviewed": false,
+  "reviewed": true,
   "name": "Alex de Minaur",
   "description": "Australian tennis player",
   "birth_date": "1999-02-17",
@@ -59,7 +59,7 @@
     {
       "date": "2024-06-17",
       "kind": "milestone",
-      "text": "De Minaur reached a career-high ranking of world No. 7.",
+      "text": "De Minaur reached world No. 7 in the rankings on 17 June 2024.",
       "source_url": "https://en.wikipedia.org/wiki/Alex_de_Minaur"
     }
   ],
@@ -74,7 +74,7 @@
     "https://commons.wikimedia.org/wiki/File:De_Minaur_RG19_(23)_(48199315646).jpg"
   ],
   "review": {
-    "status": "checked",
+    "status": "approved",
     "flags": [],
     "evidence": [
       {
@@ -130,8 +130,10 @@
       },
       {
         "type": "event",
-        "text": "De Minaur reached a career-high ranking of world No. 7.",
-        "quote": "On the way to the title, he did not lose a set and also reached a career high of world No. 7 in the rankings on 17 June 2024."
+        "text": "De Minaur reached world No. 7 in the rankings on 17 June 2024.",
+        "quote": "On the way to the title, he did not lose a set and also reached a career high of world No. 7 in the rankings on 17 June 2024.",
+        "fixed_from": "De Minaur reached a career-high ranking of world No. 7.",
+        "fix_reason": "spot check (task 2065): No. 7 is no longer the career high"
       },
       {
         "type": "fact",
@@ -139,7 +141,8 @@
         "quote": "De Minaur made his Grand Slam debut at the 2017 Australian Open after receiving a wildcard."
       }
     ],
-    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check",
+    "approved_by": "local read + Sonnet second read, task 2065"
   },
   "career_stats": [
     {

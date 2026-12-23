@@ -1,7 +1,7 @@
 {
   "id": "Q17708794",
   "sport": "basketball",
-  "reviewed": false,
+  "reviewed": true,
   "name": "Chelsea Gray",
   "description": "American basketball player (born 1992)",
   "birth_date": "1992-10-08",
@@ -287,15 +287,9 @@
   ],
   "events": [
     {
-      "date": "2014",
-      "kind": "debut",
-      "text": "Chelsea Gray was drafted 11th overall by the Connecticut Sun in the 2014 WNBA draft.",
-      "source_url": "https://en.wikipedia.org/wiki/Chelsea_Gray"
-    },
-    {
       "date": "2017-05-27",
       "kind": "milestone",
-      "text": "Chelsea Gray scored a career-high 25 points on May 27, 2017.",
+      "text": "Chelsea Gray scored 25 points on May 27, 2017, a career high at the time.",
       "source_url": "https://en.wikipedia.org/wiki/Chelsea_Gray"
     }
   ],
@@ -308,7 +302,7 @@
     "https://commons.wikimedia.org/wiki/File:Chelsea_Gray_20161011.jpg"
   ],
   "review": {
-    "status": "checked",
+    "status": "approved",
     "flags": [
       "teams: Hapoel Rishon LeZion 2015–2015 is only in the infobox",
       "teams: Uni Girona CB has 1 spell(s) in the infobox (2015–2015) and 2 on Wikidata (2015–2015, 2020–2021)",
@@ -347,7 +341,9 @@
       {
         "type": "event",
         "text": "Chelsea Gray was drafted 11th overall by the Connecticut Sun in the 2014 WNBA draft.",
-        "quote": "Chelsea was drafted 11th overall by the Connecticut Sun in the 2014 WNBA draft."
+        "quote": "Chelsea was drafted 11th overall by the Connecticut Sun in the 2014 WNBA draft.",
+        "rejected": true,
+        "reason": "spot check (task 2065): repeats another item"
       },
       {
         "type": "event",
@@ -363,8 +359,10 @@
       },
       {
         "type": "event",
-        "text": "Chelsea Gray scored a career-high 25 points on May 27, 2017.",
-        "quote": "Gray would have a breakout season in 2017 as she scored a career-high 25 points on May 27, 2017"
+        "text": "Chelsea Gray scored 25 points on May 27, 2017, a career high at the time.",
+        "quote": "Gray would have a breakout season in 2017 as she scored a career-high 25 points on May 27, 2017",
+        "fixed_from": "Chelsea Gray scored a career-high 25 points on May 27, 2017.",
+        "fix_reason": "spot check (task 2065): career high dated so it cannot go stale"
       },
       {
         "type": "event",
@@ -374,7 +372,8 @@
         "reason": "check: same quote as a kept fact"
       }
     ],
-    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check",
+    "approved_by": "local read + Sonnet second read, task 2065"
   },
   "career_stats": [
     {

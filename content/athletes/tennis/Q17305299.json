@@ -1,7 +1,7 @@
 {
   "id": "Q17305299",
   "sport": "tennis",
-  "reviewed": false,
+  "reviewed": true,
   "name": "Frances Tiafoe",
   "description": "American tennis player",
   "birth_date": "1998-01-20",
@@ -43,14 +43,7 @@
       "source_url": "https://en.wikipedia.org/wiki/Frances_Tiafoe"
     }
   ],
-  "events": [
-    {
-      "date": "2026-09-14",
-      "kind": "milestone",
-      "text": "Tiafoe achieved a career-high ranking of world No. 8.",
-      "source_url": "https://en.wikipedia.org/wiki/Frances_Tiafoe"
-    }
-  ],
+  "events": [],
   "links": {
     "wikipedia": "https://en.wikipedia.org/wiki/Frances_Tiafoe",
     "x": "ftiafoe",
@@ -62,7 +55,7 @@
     "https://commons.wikimedia.org/wiki/File:Tiafoe_EBN17_(3)_(35716381482).jpg"
   ],
   "review": {
-    "status": "checked",
+    "status": "approved",
     "flags": [
       "record_claim"
     ],
@@ -124,10 +117,13 @@
       {
         "type": "event",
         "text": "Tiafoe achieved a career-high ranking of world No. 8.",
-        "quote": "His performance in the US Open gave Tiafoe a career-high ranking of world No. 8 on 14 September 2026."
+        "quote": "His performance in the US Open gave Tiafoe a career-high ranking of world No. 8 on 14 September 2026.",
+        "rejected": true,
+        "reason": "spot check (task 2065): Repeats fact 0"
       }
     ],
-    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check",
+    "approved_by": "local read + Sonnet second read, task 2065"
   },
   "career_stats": [
     {

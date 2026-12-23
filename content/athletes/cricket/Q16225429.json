@@ -1,7 +1,7 @@
 {
   "id": "Q16225429",
   "sport": "cricket",
-  "reviewed": false,
+  "reviewed": true,
   "name": "Nat Sciver-Brunt",
   "description": "English cricketer",
   "birth_date": "1992-08-20",
@@ -179,35 +179,25 @@
       "source_url": "https://en.wikipedia.org/wiki/Nat_Sciver-Brunt"
     },
     {
-      "text": "She is the holder of one of the first tranche of 18 ECB central contracts for women players, announced in April 2014.",
-      "source_url": "https://en.wikipedia.org/wiki/Nat_Sciver-Brunt"
-    },
-    {
-      "text": "She scored the fastest century in a women's Test match in terms of balls faced, reaching the landmark off 96 deliveries.",
-      "source_url": "https://en.wikipedia.org/wiki/Nat_Sciver-Brunt"
-    },
-    {
       "text": "She was the first player to score 500+ runs in a single season of the Women's Premier League, scoring 523 runs for Mumbai Indians in 2025.",
+      "source_url": "https://en.wikipedia.org/wiki/Nat_Sciver-Brunt"
+    },
+    {
+      "text": "In December 2024, Sciver-Brunt hit a century off 96 balls against South Africa, then the fastest in a women's Test.",
       "source_url": "https://en.wikipedia.org/wiki/Nat_Sciver-Brunt"
     }
   ],
   "events": [
     {
-      "date": "2017-07-02",
+      "date": "2017",
       "kind": "record",
-      "text": "She and Heather Knight set the highest 3rd wicket stand in Women's Cricket World Cup history with 213 runs.",
+      "text": "At the 2017 World Cup, she and Heather Knight set a tournament record third-wicket stand of 213 runs.",
       "source_url": "https://en.wikipedia.org/wiki/Nat_Sciver-Brunt"
     },
     {
       "date": "2017-07",
       "kind": "milestone",
       "text": "She was a member of the winning team at the 2017 World Cup held in England.",
-      "source_url": "https://en.wikipedia.org/wiki/Nat_Sciver-Brunt"
-    },
-    {
-      "date": "2024-12-15",
-      "kind": "record",
-      "text": "She scored 128 runs off 96 balls against South Africa, setting the record for the fastest century in a women's Test match by balls faced.",
       "source_url": "https://en.wikipedia.org/wiki/Nat_Sciver-Brunt"
     }
   ],
@@ -222,7 +212,7 @@
     "https://commons.wikimedia.org/wiki/File:2017%E2%80%9318_WBBL_ST_v_PS_18-01-07_Sciver_(01).jpg"
   ],
   "review": {
-    "status": "checked",
+    "status": "approved",
     "flags": [
       "teams: Surrey Women cricket team 2010–present is only in the infobox",
       "teams: Melbourne Stars 2015–2017 is only in the infobox",
@@ -252,12 +242,16 @@
       {
         "type": "fact",
         "text": "She is the holder of one of the first tranche of 18 ECB central contracts for women players, announced in April 2014.",
-        "quote": "She is the holder of one of the first tranche of 18 ECB central contracts for women players, which were announced in April 2014."
+        "quote": "She is the holder of one of the first tranche of 18 ECB central contracts for women players, which were announced in April 2014.",
+        "rejected": true,
+        "reason": "spot check (task 2065): contract detail, present-tense source"
       },
       {
         "type": "fact",
         "text": "She scored the fastest century in a women's Test match in terms of balls faced, reaching the landmark off 96 deliveries.",
-        "quote": "Sciver-Brunt scored the fastest century in a women's Test match in terms of balls faced, when she brought up the landmark off her 96th delivery"
+        "quote": "Sciver-Brunt scored the fastest century in a women's Test match in terms of balls faced, when she brought up the landmark off her 96th delivery",
+        "rejected": true,
+        "reason": "spot check (task 2065): undated; replaced with dated version"
       },
       {
         "type": "fact",
@@ -272,8 +266,10 @@
       },
       {
         "type": "event",
-        "text": "She and Heather Knight set the highest 3rd wicket stand in Women's Cricket World Cup history with 213 runs.",
-        "quote": "She, along with Heather Knight, set the highest 3rd wicket stand in the history of the Women's Cricket World Cup (213) during the 2017 edition."
+        "text": "At the 2017 World Cup, she and Heather Knight set a tournament record third-wicket stand of 213 runs.",
+        "quote": "She, along with Heather Knight, set the highest 3rd wicket stand in the history of the Women's Cricket World Cup (213) during the 2017 edition.",
+        "fixed_from": "She and Heather Knight set the highest 3rd wicket stand in Women's Cricket World Cup history with 213 runs.",
+        "fix_reason": "spot check (task 2065): 2017 is in quote; day not in article"
       },
       {
         "type": "event",
@@ -289,10 +285,18 @@
       {
         "type": "event",
         "text": "She scored 128 runs off 96 balls against South Africa, setting the record for the fastest century in a women's Test match by balls faced.",
-        "quote": "Against South Africa, on 15 December 2024, Sciver-Brunt scored the fastest century in a women's Test match in terms of balls faced, when she brought up the landmark off her 96th delivery, going on to make 128"
+        "quote": "Against South Africa, on 15 December 2024, Sciver-Brunt scored the fastest century in a women's Test match in terms of balls faced, when she brought up the landmark off her 96th delivery, going on to make 128",
+        "rejected": true,
+        "reason": "spot check (task 2065): replaced by a dated fact"
+      },
+      {
+        "type": "fact",
+        "text": "In December 2024, Sciver-Brunt hit a century off 96 balls against South Africa, then the fastest in a women's Test.",
+        "quote": "Against South Africa, on 15 December 2024, Sciver-Brunt scored the fastest century in a women's Test match in terms of balls faced, when she brought up the landmark off her 96th delivery"
       }
     ],
-    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check",
+    "approved_by": "local read + Sonnet second read, task 2065"
   },
   "career_stats": [
     {

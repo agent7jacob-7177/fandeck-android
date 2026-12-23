@@ -1,7 +1,7 @@
 {
   "id": "Q313381",
   "sport": "american_football",
-  "reviewed": false,
+  "reviewed": true,
   "name": "Tom Brady",
   "description": "American football player (born 1977)",
   "birth_date": "1977-08-03",
@@ -305,15 +305,11 @@
       "source_url": "https://en.wikipedia.org/wiki/Tom_Brady"
     },
     {
-      "text": "Brady holds the record for the most Super Bowl appearances with 10.",
+      "text": "Brady won Super Bowl LV with the Buccaneers, extending his own records to 10 Super Bowl appearances and seven wins.",
       "source_url": "https://en.wikipedia.org/wiki/Tom_Brady"
     },
     {
-      "text": "Brady is the only quarterback to win a Super Bowl in three separate decades.",
-      "source_url": "https://en.wikipedia.org/wiki/Tom_Brady"
-    },
-    {
-      "text": "Brady holds the record for the most Super Bowl MVP awards with five.",
+      "text": "Brady became the first quarterback to win a Super Bowl in three separate decades.",
       "source_url": "https://en.wikipedia.org/wiki/Tom_Brady"
     }
   ],
@@ -332,7 +328,7 @@
     "https://commons.wikimedia.org/wiki/File:Tom_Brady_2021.png"
   ],
   "review": {
-    "status": "checked",
+    "status": "approved",
     "flags": [
       "teams: Michigan Wolverines football 1996–1999 is only on Wikidata",
       "record_claim"
@@ -346,12 +342,16 @@
       {
         "type": "fact",
         "text": "Brady holds the record for the most Super Bowl appearances with 10.",
-        "quote": "He appeared in a record 10 Super Bowls"
+        "quote": "He appeared in a record 10 Super Bowls",
+        "rejected": true,
+        "reason": "spot check (task 2065): replaced with Super Bowl LV version that has its date context"
       },
       {
         "type": "fact",
         "text": "Brady is the only quarterback to win a Super Bowl in three separate decades.",
-        "quote": "The only quarterback to win a Super Bowl in three separate decades"
+        "quote": "The only quarterback to win a Super Bowl in three separate decades",
+        "rejected": true,
+        "reason": "spot check (task 2065): present-tense only claim; replaced with a past version"
       },
       {
         "type": "fact",
@@ -362,7 +362,9 @@
       {
         "type": "fact",
         "text": "Brady holds the record for the most Super Bowl MVP awards with five.",
-        "quote": "Brady holds the record for Super Bowl MVP awards with five"
+        "quote": "Brady holds the record for Super Bowl MVP awards with five",
+        "rejected": true,
+        "reason": "spot check (task 2065): present-tense record"
       },
       {
         "type": "event",
@@ -395,9 +397,20 @@
         "quote": "He joined the Buccaneers in 2020 and won Super Bowl LV",
         "rejected": true,
         "reason": "check: transfer that repeats a team spell"
+      },
+      {
+        "type": "fact",
+        "text": "Brady won Super Bowl LV with the Buccaneers, extending his own records to 10 Super Bowl appearances and seven wins.",
+        "quote": "He joined the Buccaneers in 2020 and won Super Bowl LV, extending his individual records to 10 Super Bowl appearances and seven victories."
+      },
+      {
+        "type": "fact",
+        "text": "Brady became the first quarterback to win a Super Bowl in three separate decades.",
+        "quote": "The only quarterback to win a Super Bowl in three separate decades, Brady is also noted for the longevity of his success."
       }
     ],
-    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check",
+    "approved_by": "local read + Sonnet second read, task 2065"
   },
   "career_stats": [
     {

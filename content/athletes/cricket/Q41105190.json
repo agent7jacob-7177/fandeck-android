@@ -1,7 +1,7 @@
 {
   "id": "Q41105190",
   "sport": "cricket",
-  "reviewed": false,
+  "reviewed": true,
   "name": "Shaheen Shah Afridi",
   "description": "Pakistani cricketer",
   "birth_date": "2000-04-06",
@@ -156,15 +156,15 @@
   "awards": [],
   "facts": [
     {
-      "text": "Shaheen Afridi is a left-arm fast bowler who made his international debut in 2018.",
+      "text": "Shaheen Afridi became the first captain to win three PSL championships.",
       "source_url": "https://en.wikipedia.org/wiki/Shaheen_Shah_Afridi"
     },
     {
-      "text": "Shaheen Afridi is the first captain to win three Pakistan Super League championships.",
+      "text": "In December 2024, Afridi became the youngest bowler to reach 100 wickets in all three formats of international cricket.",
       "source_url": "https://en.wikipedia.org/wiki/Shaheen_Shah_Afridi"
     },
     {
-      "text": "He is the youngest bowler to achieve 100 wickets in all formats of international cricket.",
+      "text": "At the 2019 World Cup, Afridi became the youngest bowler to take five wickets in a World Cup match, with 6 for 35.",
       "source_url": "https://en.wikipedia.org/wiki/Shaheen_Shah_Afridi"
     }
   ],
@@ -198,7 +198,7 @@
     "https://commons.wikimedia.org/wiki/File:Shaheen_Afridi_(2).jpg"
   ],
   "review": {
-    "status": "checked",
+    "status": "approved",
     "flags": [
       "teams: Khan Research Laboratories cricket team is 2017–2018 in the infobox, 2017–present on Wikidata",
       "teams: Balochistan cricket team 2018–2018 is only in the infobox",
@@ -219,7 +219,9 @@
       {
         "type": "fact",
         "text": "Shaheen Afridi is a left-arm fast bowler who made his international debut in 2018.",
-        "quote": "A left-arm fast bowler, he made his international debut against West Indies in 2018"
+        "quote": "A left-arm fast bowler, he made his international debut against West Indies in 2018",
+        "rejected": true,
+        "reason": "spot check (task 2065): present-tense role; debut repeats events"
       },
       {
         "type": "fact",
@@ -229,13 +231,17 @@
       },
       {
         "type": "fact",
-        "text": "Shaheen Afridi is the first captain to win three Pakistan Super League championships.",
-        "quote": "becoming the first captain to win three PSL championships"
+        "text": "Shaheen Afridi became the first captain to win three PSL championships.",
+        "quote": "becoming the first captain to win three PSL championships",
+        "fixed_from": "Shaheen Afridi is the first captain to win three Pakistan Super League championships.",
+        "fix_reason": "spot check (task 2065): past tense"
       },
       {
         "type": "fact",
         "text": "He is the youngest bowler to achieve 100 wickets in all formats of international cricket.",
-        "quote": "Afridi also became the youngest ever to achieve 100 wickets in all-format of cricket history"
+        "quote": "Afridi also became the youngest ever to achieve 100 wickets in all-format of cricket history",
+        "rejected": true,
+        "reason": "spot check (task 2065): undated; replaced with dated version"
       },
       {
         "type": "event",
@@ -263,9 +269,20 @@
         "type": "event",
         "text": "Shaheen Afridi was appointed as the ODI captain of the Pakistan team.",
         "quote": "On 20 October 2025, Afridi was appointed as ODI captain of Pakistan team."
+      },
+      {
+        "type": "fact",
+        "text": "In December 2024, Afridi became the youngest bowler to reach 100 wickets in all three formats of international cricket.",
+        "quote": "In December 2024, he completed 100 T20Is wickets against South Africa, becoming only the third Pakistani to reach the mark, Additionally, he was the first Pakistani to reach 100 wickets in all three formats of international cricket, and the youngest bowler to do so."
+      },
+      {
+        "type": "fact",
+        "text": "At the 2019 World Cup, Afridi became the youngest bowler to take five wickets in a World Cup match, with 6 for 35.",
+        "quote": "In April 2019, he was named in Pakistan's squad for the 2019 Cricket World Cup. On 5 July 2019, in the match against Bangladesh, Shaheen became the youngest bowler to take a five-wicket haul in a World Cup match, finishing with figures of 6/35."
       }
     ],
-    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check",
+    "approved_by": "local read + Sonnet second read, task 2065"
   },
   "career_stats": [
     {

@@ -1,7 +1,7 @@
 {
   "id": "Q29342",
   "sport": "basketball",
-  "reviewed": false,
+  "reviewed": true,
   "name": "Klay Thompson",
   "description": "American basketball player (born 1990)",
   "birth_date": "1990-02-08",
@@ -159,7 +159,7 @@
     "https://commons.wikimedia.org/wiki/File:Klay_Thompson_(cropped2).jpg"
   ],
   "review": {
-    "status": "checked",
+    "status": "approved",
     "flags": [
       "teams: Washington State Cougars men's basketball 2008–2011 is only on Wikidata",
       "awards: NBA All-Rookie Team (1) is only on Wikidata and left out"
@@ -226,7 +226,8 @@
         "quote": "4× NBA champion: 2015, 2017, 2018, 2022"
       }
     ],
-    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check",
+    "approved_by": "local read + Sonnet second read, task 2065"
   },
   "career_stats": [
     {

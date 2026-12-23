@@ -1,7 +1,7 @@
 {
   "id": "Q348011",
   "sport": "american_football",
-  "reviewed": false,
+  "reviewed": true,
   "name": "Joe Montana",
   "description": "American football player (born 1956)",
   "birth_date": "1956-06-11",
@@ -212,7 +212,7 @@
       "source_url": "https://en.wikipedia.org/wiki/Joe_Montana"
     },
     {
-      "text": "Montana holds the Super Bowl record for the highest passer rating at 127.8.",
+      "text": "Across four Super Bowl games, Montana set the career record for passer rating with 127.8.",
       "source_url": "https://en.wikipedia.org/wiki/Joe_Montana"
     },
     {
@@ -243,7 +243,7 @@
     "https://commons.wikimedia.org/wiki/File:Joe_Montana_ESPN_cropped2.jpg"
   ],
   "review": {
-    "status": "checked",
+    "status": "approved",
     "flags": [
       "teams: San Francisco 49ers is 1979–1992 in the infobox, ?–? on Wikidata",
       "teams: Kansas City Chiefs is 1993–1994 in the infobox, ?–? on Wikidata",
@@ -263,8 +263,10 @@
       },
       {
         "type": "fact",
-        "text": "Montana holds the Super Bowl record for the highest passer rating at 127.8.",
-        "quote": "holds Super Bowl career records for most passes without an interception (122 in four games) and the all-time highest passer rating of 127.8"
+        "text": "Across four Super Bowl games, Montana set the career record for passer rating with 127.8.",
+        "quote": "holds Super Bowl career records for most passes without an interception (122 in four games) and the all-time highest passer rating of 127.8",
+        "fixed_from": "Montana holds the Super Bowl record for the highest passer rating at 127.8.",
+        "fix_reason": "spot check (task 2065): present-tense record; keeps career limit"
       },
       {
         "type": "fact",
@@ -301,7 +303,8 @@
         "reason": "check: same quote as a kept fact"
       }
     ],
-    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check",
+    "approved_by": "local read + Sonnet second read, task 2065"
   },
   "career_stats": [
     {

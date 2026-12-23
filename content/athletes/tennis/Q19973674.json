@@ -1,7 +1,7 @@
 {
   "id": "Q19973674",
   "sport": "tennis",
-  "reviewed": false,
+  "reviewed": true,
   "name": "Jasmine Paolini",
   "description": "Italian tennis player",
   "birth_date": "1996-01-04",
@@ -42,7 +42,7 @@
       "source_url": "https://en.wikipedia.org/wiki/Jasmine_Paolini"
     },
     {
-      "text": "She achieved a career-high singles ranking of world No. 4 in October 2024, tying the record for the highest-ranked Italian woman.",
+      "text": "In October 2024, she reached world No. 4 in singles, matching Francesca Schiavone's best for an Italian woman.",
       "source_url": "https://en.wikipedia.org/wiki/Jasmine_Paolini"
     },
     {
@@ -62,12 +62,6 @@
       "kind": "record",
       "text": "Paolini reached a new career-high ranking of world No. 5.",
       "source_url": "https://en.wikipedia.org/wiki/Jasmine_Paolini"
-    },
-    {
-      "date": "2024-10-28",
-      "kind": "record",
-      "text": "Paolini reached a new career-high ranking of world No. 4, tying the record for the highest-ranked Italian singles female player.",
-      "source_url": "https://en.wikipedia.org/wiki/Jasmine_Paolini"
     }
   ],
   "links": {
@@ -80,7 +74,7 @@
     "https://commons.wikimedia.org/wiki/File:Transylvania_Open_2022_WTA_250_(52503041088)_(Paolini).jpg"
   ],
   "review": {
-    "status": "checked",
+    "status": "approved",
     "flags": [
       "record_claim"
     ],
@@ -140,12 +134,16 @@
       {
         "type": "event",
         "text": "Paolini reached a new career-high ranking of world No. 4, tying the record for the highest-ranked Italian singles female player.",
-        "quote": "As a result, she reached a new career-high ranking of world No. 4 tying the record for the highest-ranked Italian singles female player with Francesca Schiavone on 28 October 2024."
+        "quote": "As a result, she reached a new career-high ranking of world No. 4 tying the record for the highest-ranked Italian singles female player with Francesca Schiavone on 28 October 2024.",
+        "rejected": true,
+        "reason": "spot check (task 2065): Repeats fact 1"
       },
       {
         "type": "fact",
-        "text": "She achieved a career-high singles ranking of world No. 4 in October 2024, tying the record for the highest-ranked Italian woman.",
-        "quote": "She has been ranked as high as world No. 4 in women's singles (the joint-highest-ranked Italian woman in history, alongside Francesca Schiavone) by the WTA, achieved in October 2024"
+        "text": "In October 2024, she reached world No. 4 in singles, matching Francesca Schiavone's best for an Italian woman.",
+        "quote": "She has been ranked as high as world No. 4 in women's singles (the joint-highest-ranked Italian woman in history, alongside Francesca Schiavone) by the WTA, achieved in October 2024",
+        "fixed_from": "She achieved a career-high singles ranking of world No. 4 in October 2024, tying the record for the highest-ranked Italian woman.",
+        "fix_reason": "spot check (task 2065): Joint record can go out of date"
       },
       {
         "type": "fact",
@@ -153,7 +151,8 @@
         "quote": "She broke with longtime coach Renzo Furlan (2020 - Apr 2025) and joined with Marc López"
       }
     ],
-    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check",
+    "approved_by": "local read + Sonnet second read, task 2065"
   },
   "career_stats": [
     {

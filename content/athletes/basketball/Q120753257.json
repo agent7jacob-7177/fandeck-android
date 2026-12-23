@@ -1,7 +1,7 @@
 {
   "id": "Q120753257",
   "sport": "basketball",
-  "reviewed": false,
+  "reviewed": true,
   "name": "Dylan Harper",
   "description": "American basketball player (born 2006)",
   "birth_date": "2006-03-02",
@@ -102,7 +102,7 @@
     "https://commons.wikimedia.org/wiki/File:Dylan_Harper_in_2026.jpg"
   ],
   "review": {
-    "status": "checked",
+    "status": "approved",
     "flags": [
       "teams: San Antonio Spurs 2025–present is only in the infobox",
       "teams: Rutgers Scarlet Knights men's basketball 2024–present is only on Wikidata and left out",
@@ -162,7 +162,8 @@
         "rejected": true
       }
     ],
-    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check",
+    "approved_by": "local read + Sonnet second read, task 2065"
   },
   "career_stats": [
     {

@@ -1,7 +1,7 @@
 {
   "id": "Q27898955",
   "sport": "cricket",
-  "reviewed": false,
+  "reviewed": true,
   "name": "Amelia Kerr",
   "description": "New Zealand cricketer",
   "birth_date": "2000-10-13",
@@ -119,19 +119,19 @@
   "awards": [],
   "facts": [
     {
-      "text": "Amelia Kerr is the youngest female cricketer to score a double century in One Day International cricket.",
-      "source_url": "https://en.wikipedia.org/wiki/Amelia_Kerr"
-    },
-    {
       "text": "Amelia Kerr's mother Jo and father Robbie both played cricket at domestic level representing Wellington.",
       "source_url": "https://en.wikipedia.org/wiki/Amelia_Kerr"
     },
     {
-      "text": "She holds the record for the highest individual score in a women's One Day International match.",
+      "text": "Kerr was signed by the London Spirit for the 2022 season of The Hundred.",
       "source_url": "https://en.wikipedia.org/wiki/Amelia_Kerr"
     },
     {
-      "text": "Kerr was signed by the London Spirit for the 2022 season of The Hundred.",
+      "text": "Kerr was Player of the Tournament at the 2024 Women's T20 World Cup, which New Zealand won for the first time.",
+      "source_url": "https://en.wikipedia.org/wiki/Amelia_Kerr"
+    },
+    {
+      "text": "In the 2024 T20 World Cup final, Kerr scored 43 and took 3 wickets for 24 to win New Zealand's first title.",
       "source_url": "https://en.wikipedia.org/wiki/Amelia_Kerr"
     }
   ],
@@ -139,7 +139,7 @@
     {
       "date": "2018-06-13",
       "kind": "debut",
-      "text": "Amelia Kerr made her women's ODI debut and scored 232 not out against Ireland.",
+      "text": "Kerr scored 232 not out against Ireland, becoming the youngest cricketer to hit an ODI double century.",
       "source_url": "https://en.wikipedia.org/wiki/Amelia_Kerr"
     },
     {
@@ -164,7 +164,7 @@
     "https://commons.wikimedia.org/wiki/File:2020_ICC_W_T20_WC_NZ_v_SL_02-22_A_Kerr_(01).jpg"
   ],
   "review": {
-    "status": "checked",
+    "status": "approved",
     "flags": [
       "teams: New Zealand national cricket team ?–? on Wikidata left out, the infobox names another national side",
       "teams: Wellington Blaze 2014–present is only in the infobox",
@@ -183,7 +183,9 @@
       {
         "type": "fact",
         "text": "Amelia Kerr is the youngest female cricketer to score a double century in One Day International cricket.",
-        "quote": "She is the youngest female cricketer to score a double century in One Day International cricket"
+        "quote": "She is the youngest female cricketer to score a double century in One Day International cricket",
+        "rejected": true,
+        "reason": "spot check (task 2065): repeats event 0"
       },
       {
         "type": "fact",
@@ -205,8 +207,10 @@
       },
       {
         "type": "event",
-        "text": "Amelia Kerr made her women's ODI debut and scored 232 not out against Ireland.",
-        "quote": "On 13 June 2018, Kerr made the women's ODI, and became the youngest cricketer, male or female, to score a double century in One Day International cricket, when she scored 232 not out against Ireland"
+        "text": "Kerr scored 232 not out against Ireland, becoming the youngest cricketer to hit an ODI double century.",
+        "quote": "On 13 June 2018, Kerr made the women's ODI, and became the youngest cricketer, male or female, to score a double century in One Day International cricket, when she scored 232 not out against Ireland",
+        "fixed_from": "Amelia Kerr made her women's ODI debut and scored 232 not out against Ireland.",
+        "fix_reason": "spot check (task 2065): it was not her ODI debut"
       },
       {
         "type": "event",
@@ -233,15 +237,28 @@
       {
         "type": "fact",
         "text": "She holds the record for the highest individual score in a women's One Day International match.",
-        "quote": "holds the record for the highest individual score in a women's One Day International match"
+        "quote": "holds the record for the highest individual score in a women's One Day International match",
+        "rejected": true,
+        "reason": "spot check (task 2065): repeats event 0"
       },
       {
         "type": "fact",
         "text": "Kerr was signed by the London Spirit for the 2022 season of The Hundred.",
         "quote": "she was signed by the London Spirit for the 2022 season of The Hundred"
+      },
+      {
+        "type": "fact",
+        "text": "Kerr was Player of the Tournament at the 2024 Women's T20 World Cup, which New Zealand won for the first time.",
+        "quote": "Kerr was named player of the tournament at the 2024 Women's T20 World Cup after helping New Zealand win the trophy for the first time."
+      },
+      {
+        "type": "fact",
+        "text": "In the 2024 T20 World Cup final, Kerr scored 43 and took 3 wickets for 24 to win New Zealand's first title.",
+        "quote": "In the 2024 Women's T20 World Cup final against South Africa, her 43 off 38 and 3/24 led her team to win their maiden Women's T20 World Cup and she was the Player of the Match in the finals."
       }
     ],
-    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check",
+    "approved_by": "local read + Sonnet second read, task 2065"
   },
   "career_stats": [
     {

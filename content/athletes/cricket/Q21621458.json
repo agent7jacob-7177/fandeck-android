@@ -1,7 +1,7 @@
 {
   "id": "Q21621458",
   "sport": "cricket",
-  "reviewed": false,
+  "reviewed": true,
   "name": "Hayley Matthews",
   "description": "cricketer",
   "birth_date": "1998-03-19",
@@ -154,10 +154,6 @@
   "awards": [],
   "facts": [
     {
-      "text": "Hayley Matthews is a Barbadian all-rounder who bats right-handed and bowls right-arm off break.",
-      "source_url": "https://en.wikipedia.org/wiki/Hayley_Matthews"
-    },
-    {
       "text": "Matthews made her domestic debut for the Barbadian cricket team at the age of 12.",
       "source_url": "https://en.wikipedia.org/wiki/Hayley_Matthews"
     },
@@ -195,7 +191,7 @@
     "https://commons.wikimedia.org/wiki/File:HAYLEY_MATTHEWS_(15519611977).jpg"
   ],
   "review": {
-    "status": "checked",
+    "status": "approved",
     "flags": [
       "teams: Barbados women's national cricket team 2010–present is only in the infobox",
       "teams: Barbados women's cricket team 2022–2022 is only in the infobox",
@@ -218,7 +214,9 @@
       {
         "type": "fact",
         "text": "Hayley Matthews is a Barbadian all-rounder who bats right-handed and bowls right-arm off break.",
-        "quote": "She plays international cricket for the West Indies as an all-rounder, batting right-handed and bowling right-arm off break."
+        "quote": "She plays international cricket for the West Indies as an all-rounder, batting right-handed and bowling right-arm off break.",
+        "rejected": true,
+        "reason": "spot check (task 2065): present-tense playing role"
       },
       {
         "type": "fact",
@@ -279,7 +277,8 @@
         "quote": "Matthews has been a regular for the West Indies since her debut, and was a key member of the team that won the 2016 World Twenty20"
       }
     ],
-    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check",
+    "approved_by": "local read + Sonnet second read, task 2065"
   },
   "career_stats": [
     {

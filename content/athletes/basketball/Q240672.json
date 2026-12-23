@@ -1,7 +1,7 @@
 {
   "id": "Q240672",
   "sport": "basketball",
-  "reviewed": false,
+  "reviewed": true,
   "name": "Sue Bird",
   "description": "American basketball player (born 1980)",
   "birth_date": "1980-10-16",
@@ -420,11 +420,11 @@
       "source_url": "https://en.wikipedia.org/wiki/Sue_Bird"
     },
     {
-      "text": "Bird won four WNBA championships, tying a joint record at the time of her retirement.",
+      "text": "Bird won four WNBA championships.",
       "source_url": "https://en.wikipedia.org/wiki/Sue_Bird"
     },
     {
-      "text": "She is one of only two basketball players of any gender to win five Olympic gold medals.",
+      "text": "Bird won five Olympic gold medals in basketball.",
       "source_url": "https://en.wikipedia.org/wiki/Sue_Bird"
     },
     {
@@ -444,12 +444,6 @@
       "kind": "record",
       "text": "Bird played her 500th WNBA regular-season game, breaking the record for most games played.",
       "source_url": "https://en.wikipedia.org/wiki/Sue_Bird"
-    },
-    {
-      "date": "2022-06-16",
-      "kind": "retirement",
-      "text": "Sue Bird announced her retirement from professional basketball.",
-      "source_url": "https://en.wikipedia.org/wiki/Sue_Bird"
     }
   ],
   "links": {
@@ -465,7 +459,7 @@
     "https://commons.wikimedia.org/wiki/File:SXSW-2024-alih-OB7A0246-Sue_Bird.jpg"
   ],
   "review": {
-    "status": "checked",
+    "status": "approved",
     "flags": [
       "teams: Dynamo Moscow is 2004–2006 in the infobox, 2005–2006 on Wikidata",
       "teams: WBC Spartak Moscow Region is 2006–2011 in the infobox, 2007–2011 on Wikidata",
@@ -482,13 +476,17 @@
       },
       {
         "type": "fact",
-        "text": "Bird won four WNBA championships, tying a joint record at the time of her retirement.",
-        "quote": "Bird has won a joint-record four WNBA championships"
+        "text": "Bird won four WNBA championships.",
+        "quote": "Bird has won a joint-record four WNBA championships",
+        "fixed_from": "Bird won four WNBA championships, tying a joint record at the time of her retirement.",
+        "fix_reason": "spot check (task 2065): drops the joint-record claim"
       },
       {
         "type": "fact",
-        "text": "She is one of only two basketball players of any gender to win five Olympic gold medals.",
-        "quote": "is one of two basketball players—of any gender—to win five Olympic gold medals"
+        "text": "Bird won five Olympic gold medals in basketball.",
+        "quote": "is one of two basketball players—of any gender—to win five Olympic gold medals",
+        "fixed_from": "She is one of only two basketball players of any gender to win five Olympic gold medals.",
+        "fix_reason": "spot check (task 2065): drops the one-of-two claim"
       },
       {
         "type": "fact",
@@ -526,10 +524,13 @@
       {
         "type": "event",
         "text": "Sue Bird announced her retirement from professional basketball.",
-        "quote": "On June 16, 2022, Bird announced that she would be retiring following the 2022 WNBA season."
+        "quote": "On June 16, 2022, Bird announced that she would be retiring following the 2022 WNBA season.",
+        "rejected": true,
+        "reason": "spot check (task 2065): repeats fact 3 (retirement)"
       }
     ],
-    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check",
+    "approved_by": "local read + Sonnet second read, task 2065"
   },
   "career_stats": [
     {

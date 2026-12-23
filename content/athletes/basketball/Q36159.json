@@ -1,7 +1,7 @@
 {
   "id": "Q36159",
   "sport": "basketball",
-  "reviewed": false,
+  "reviewed": true,
   "name": "LeBron James",
   "description": "American basketball player (born 1984)",
   "birth_date": "1984-12-30",
@@ -517,19 +517,19 @@
   ],
   "facts": [
     {
-      "text": "James is the NBA's all-time leading scorer.",
-      "source_url": "https://en.wikipedia.org/wiki/LeBron_James"
-    },
-    {
-      "text": "James has won four NBA championships.",
-      "source_url": "https://en.wikipedia.org/wiki/LeBron_James"
-    },
-    {
-      "text": "James holds the record for the most All-Star roster selections with 22.",
+      "text": "James won four NBA championships.",
       "source_url": "https://en.wikipedia.org/wiki/LeBron_James"
     },
     {
       "text": "James was the first player in NBA history to accumulate $1 billion in earnings as an active player.",
+      "source_url": "https://en.wikipedia.org/wiki/LeBron_James"
+    },
+    {
+      "text": "In February 2023, James passed Kareem Abdul-Jabbar to become the NBA's all-time leading scorer.",
+      "source_url": "https://en.wikipedia.org/wiki/LeBron_James"
+    },
+    {
+      "text": "James became the first player in NBA history to reach 40,000 career points.",
       "source_url": "https://en.wikipedia.org/wiki/LeBron_James"
     }
   ],
@@ -554,7 +554,7 @@
     "https://commons.wikimedia.org/wiki/File:LeBron_James_(51959977144)_(cropped2).jpg"
   ],
   "review": {
-    "status": "checked",
+    "status": "approved",
     "flags": [
       "awards: Bill Russell NBA Finals Most Valuable Player Award (2) is only on Wikidata and left out",
       "awards: NBA Most Valuable Player Award (4) is only on Wikidata and left out",
@@ -575,17 +575,23 @@
       {
         "type": "fact",
         "text": "James is the NBA's all-time leading scorer.",
-        "quote": "he is the NBA's all-time leading scorer"
+        "quote": "he is the NBA's all-time leading scorer",
+        "rejected": true,
+        "reason": "spot check (task 2065): undated; replaced with dated version"
       },
       {
         "type": "fact",
-        "text": "James has won four NBA championships.",
-        "quote": "has won four NBA championships from 10 NBA Finals appearances"
+        "text": "James won four NBA championships.",
+        "quote": "has won four NBA championships from 10 NBA Finals appearances",
+        "fixed_from": "James has won four NBA championships.",
+        "fix_reason": "spot check (task 2065): past tense"
       },
       {
         "type": "fact",
         "text": "James holds the record for the most All-Star roster selections with 22.",
-        "quote": "He has been selected for the All-Star roster a record 22 times"
+        "quote": "He has been selected for the All-Star roster a record 22 times",
+        "rejected": true,
+        "reason": "spot check (task 2065): All-Star count can still grow and has no date"
       },
       {
         "type": "fact",
@@ -620,9 +626,20 @@
         "text": "James led the Cleveland Cavaliers to their first NBA championship.",
         "quote": "In Game 7, he posted a triple-double and made a clutch block on the Warriors' Andre Iguodala as Cleveland claimed victory",
         "rejected": true
+      },
+      {
+        "type": "fact",
+        "text": "In February 2023, James passed Kareem Abdul-Jabbar to become the NBA's all-time leading scorer.",
+        "quote": "2023 NBA All-Star Game, tying Kareem Abdul-Jabbar's record for the most All-Star selections with 19; and became the first player in NBA history to post a triple-double in his 20th season. On February 7, James passed Abdul-Jabbar as the all-time leading scorer in NBA history."
+      },
+      {
+        "type": "fact",
+        "text": "James became the first player in NBA history to reach 40,000 career points.",
+        "quote": "Three days later, James became the first player in NBA history to reach 40,000 career points."
       }
     ],
-    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check",
+    "approved_by": "local read + Sonnet second read, task 2065"
   },
   "career_stats": [
     {

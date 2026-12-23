@@ -1,7 +1,7 @@
 {
   "id": "Q4837515",
   "sport": "cricket",
-  "reviewed": false,
+  "reviewed": true,
   "name": "Babar Azam",
   "description": "Pakistani cricketer",
   "birth_date": "1994-10-15",
@@ -209,7 +209,7 @@
     "https://commons.wikimedia.org/wiki/File:Babar_azam_2023.jpg"
   ],
   "review": {
-    "status": "checked",
+    "status": "approved",
     "flags": [
       "teams: State Bank of Pakistan cricket team 2014–2015 is only in the infobox",
       "teams: Sui Southern Gas Corporation cricket team 2015–2018 is only in the infobox",
@@ -290,7 +290,8 @@
         "quote": "In November 2018, in the second Test against New Zealand, Azam scored his first century in Test cricket."
       }
     ],
-    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check",
+    "approved_by": "local read + Sonnet second read, task 2065"
   },
   "career_stats": [
     {

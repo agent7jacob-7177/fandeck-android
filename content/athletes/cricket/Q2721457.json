@@ -1,7 +1,7 @@
 {
   "id": "Q2721457",
   "sport": "cricket",
-  "reviewed": false,
+  "reviewed": true,
   "name": "Ravindra Jadeja",
   "description": "Indian cricketer (born 1988)",
   "birth_date": "1988-12-06",
@@ -107,15 +107,15 @@
   ],
   "facts": [
     {
-      "text": "He is an all-rounder who bats left-handed and bowls left-arm orthodox spin.",
-      "source_url": "https://en.wikipedia.org/wiki/Ravindra_Jadeja"
-    },
-    {
       "text": "Jadeja was the vice-captain of the Indian U-19 cricket team that won the World Cup in 2008.",
       "source_url": "https://en.wikipedia.org/wiki/Ravindra_Jadeja"
     },
     {
       "text": "He became the first Indian player to score three first-class triple centuries.",
+      "source_url": "https://en.wikipedia.org/wiki/Ravindra_Jadeja"
+    },
+    {
+      "text": "At the 2013 Champions Trophy, Jadeja was the leading wicket-taker and the player of the final as India won.",
       "source_url": "https://en.wikipedia.org/wiki/Ravindra_Jadeja"
     }
   ],
@@ -156,7 +156,7 @@
     "https://commons.wikimedia.org/wiki/File:Ravindra_Jadeja_in_2018.jpg"
   ],
   "review": {
-    "status": "checked",
+    "status": "approved",
     "flags": [
       "teams: Rajasthan Royals has 2 spell(s) in the infobox (2008–2009, 2026–present) and 1 on Wikidata (2008–2009)",
       "teams: Chennai Super Kings is 2018–2025 in the infobox, 2018–present on Wikidata",
@@ -174,7 +174,9 @@
       {
         "type": "fact",
         "text": "He is an all-rounder who bats left-handed and bowls left-arm orthodox spin.",
-        "quote": "He is an all-rounder, who bats left-handed and bowls left-arm orthodox spin."
+        "quote": "He is an all-rounder, who bats left-handed and bowls left-arm orthodox spin.",
+        "rejected": true,
+        "reason": "spot check (task 2065): present-tense role"
       },
       {
         "type": "fact",
@@ -217,9 +219,15 @@
         "type": "event",
         "text": "Jadeja set an Indian Test record for the highest score by a No. 7 or lower with 175 not out.",
         "quote": "On 5 March 2022, in a Test match against Sri Lanka, Jadeja scored 175* setting an Indian Test record for the highest score made by a No. 7 or lower"
+      },
+      {
+        "type": "fact",
+        "text": "At the 2013 Champions Trophy, Jadeja was the leading wicket-taker and the player of the final as India won.",
+        "quote": "Jadeja was a crucial member of the Indian teams that won the 2013 and 2025 ICC Champions Trophy, becoming leading wicket-taker and player of the final in the former and hitting the winning boundary in the latter final."
       }
     ],
-    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check",
+    "approved_by": "local read + Sonnet second read, task 2065"
   },
   "career_stats": [
     {

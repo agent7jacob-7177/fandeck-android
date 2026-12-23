@@ -1,7 +1,7 @@
 {
   "id": "Q270249",
   "sport": "tennis",
-  "reviewed": false,
+  "reviewed": true,
   "name": "Elina Svitolina",
   "description": "Ukrainian tennis player (born 1994)",
   "birth_date": "1994-09-12",
@@ -55,10 +55,6 @@
     {
       "text": "She won an Olympic bronze medal in women's singles at the 2020 Tokyo Olympics.",
       "source_url": "https://en.wikipedia.org/wiki/Elina_Svitolina"
-    },
-    {
-      "text": "Svitolina took a break from professional tennis in 2022 to give birth to her first child.",
-      "source_url": "https://en.wikipedia.org/wiki/Elina_Svitolina"
     }
   ],
   "events": [],
@@ -74,7 +70,7 @@
     "https://commons.wikimedia.org/wiki/File:Elina_Svitolina_(2023_DC_Open)_29_(cropped).jpg"
   ],
   "review": {
-    "status": "checked",
+    "status": "approved",
     "flags": [],
     "evidence": [
       {
@@ -100,7 +96,9 @@
       {
         "type": "fact",
         "text": "Svitolina took a break from professional tennis in 2022 to give birth to her first child.",
-        "quote": "In 2022, Svitolina took a break from professional tennis to give birth to her first child."
+        "quote": "In 2022, Svitolina took a break from professional tennis to give birth to her first child.",
+        "rejected": true,
+        "reason": "spot check (task 2065): children"
       },
       {
         "type": "event",
@@ -137,7 +135,8 @@
         "reason": "check: same quote as a kept fact"
       }
     ],
-    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check",
+    "approved_by": "local read + Sonnet second read, task 2065"
   },
   "career_stats": [
     {

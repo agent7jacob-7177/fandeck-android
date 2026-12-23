@@ -1,7 +1,7 @@
 {
   "id": "Q24450982",
   "sport": "tennis",
-  "reviewed": false,
+  "reviewed": true,
   "name": "Stefanos Tsitsipas",
   "description": "Greek tennis player",
   "birth_date": "1998-08-12",
@@ -64,7 +64,7 @@
     "https://commons.wikimedia.org/wiki/File:Tsitsipas_S._MCM22_(20)_(52036915350).jpg"
   ],
   "review": {
-    "status": "checked",
+    "status": "approved",
     "flags": [
       "record_claim"
     ],
@@ -140,7 +140,8 @@
         "quote": "He was named the Greek Male Athlete of the Year for 2019."
       }
     ],
-    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check",
+    "approved_by": "local read + Sonnet second read, task 2065"
   },
   "career_stats": [
     {

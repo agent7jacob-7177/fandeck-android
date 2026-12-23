@@ -1,7 +1,7 @@
 {
   "id": "Q6766105",
   "sport": "cricket",
-  "reviewed": false,
+  "reviewed": true,
   "name": "Marizanne Kapp",
   "description": "International cricketer who plays for South Africa national women's cricket team",
   "birth_date": "1990-01-04",
@@ -158,11 +158,11 @@
       "source_url": "https://en.wikipedia.org/wiki/Marizanne_Kapp"
     },
     {
-      "text": "She married her teammate Dane van Niekerk in July 2018.",
+      "text": "In June 2022, Kapp scored 150 against England, setting a South African record for a women's Test.",
       "source_url": "https://en.wikipedia.org/wiki/Marizanne_Kapp"
     },
     {
-      "text": "She scored 150 runs in a Test match against England in June 2022, which was the highest individual score for South Africa in a women's Test match.",
+      "text": "In a World Cup semi-final, Kapp took 5 wickets for 20 runs and became the top wicket-taker in women's World Cup history.",
       "source_url": "https://en.wikipedia.org/wiki/Marizanne_Kapp"
     }
   ],
@@ -184,12 +184,6 @@
       "kind": "milestone",
       "text": "She took her first five-wicket haul in WODI cricket during a World Cup match against England.",
       "source_url": "https://en.wikipedia.org/wiki/Marizanne_Kapp"
-    },
-    {
-      "date": "2022-06",
-      "kind": "record",
-      "text": "She scored her first Test century with 150 runs against England.",
-      "source_url": "https://en.wikipedia.org/wiki/Marizanne_Kapp"
     }
   ],
   "links": {
@@ -201,7 +195,7 @@
     "https://commons.wikimedia.org/wiki/File:2025%E2%80%9326_WBBL_Melbourne_Stars_v_Perth_Scorchers_2025-11-14_Karen_Rolton_Oval_(Marizanne_Kapp).jpg"
   ],
   "review": {
-    "status": "checked",
+    "status": "approved",
     "flags": [
       "teams: South Africa national cricket team 2014–present on Wikidata left out, the infobox names another national side",
       "teams: Eastern Province women's cricket team 2004–present is only in the infobox",
@@ -236,12 +230,16 @@
       {
         "type": "fact",
         "text": "She married her teammate Dane van Niekerk in July 2018.",
-        "quote": "In July 2018, she married her teammate and former captain of the South African Women's cricket team Dane van Niekerk."
+        "quote": "In July 2018, she married her teammate and former captain of the South African Women's cricket team Dane van Niekerk.",
+        "rejected": true,
+        "reason": "spot check (task 2065): marriage"
       },
       {
         "type": "fact",
-        "text": "She scored 150 runs in a Test match against England in June 2022, which was the highest individual score for South Africa in a women's Test match.",
-        "quote": "In June 2022, in the one-off Test against England, Kapp scored her first century in Test cricket, with 150 runs. Her total was also  the highest individual score for South Africa in a women's Test match."
+        "text": "In June 2022, Kapp scored 150 against England, setting a South African record for a women's Test.",
+        "quote": "In June 2022, in the one-off Test against England, Kapp scored her first century in Test cricket, with 150 runs. Her total was also  the highest individual score for South Africa in a women's Test match.",
+        "fixed_from": "She scored 150 runs in a Test match against England in June 2022, which was the highest individual score for South Africa in a women's Test match.",
+        "fix_reason": "spot check (task 2065): past, not was"
       },
       {
         "type": "event",
@@ -261,16 +259,24 @@
       {
         "type": "event",
         "text": "She scored her first Test century with 150 runs against England.",
-        "quote": "In June 2022, in the one-off Test against England, Kapp scored her first century in Test cricket, with 150 runs."
+        "quote": "In June 2022, in the one-off Test against England, Kapp scored her first century in Test cricket, with 150 runs.",
+        "rejected": true,
+        "reason": "spot check (task 2065): repeats fact 2"
       },
       {
         "type": "event",
         "text": "She became the highest wicket taker in the history of the ICC women's world cup with 44 wickets.",
         "quote": "during the semi-final she took 5-20, which included two double wicket maidens, becoming the highest wicket taker in the history of the ICC women's world cup with 44 wickets.",
         "rejected": true
+      },
+      {
+        "type": "fact",
+        "text": "In a World Cup semi-final, Kapp took 5 wickets for 20 runs and became the top wicket-taker in women's World Cup history.",
+        "quote": "during the semi-final she took 5-20, which included two double wicket maidens, becoming the highest wicket taker in the history of the ICC women's world cup with 44 wickets."
       }
     ],
-    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check",
+    "approved_by": "local read + Sonnet second read, task 2065"
   },
   "career_stats": [
     {

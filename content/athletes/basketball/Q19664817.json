@@ -1,7 +1,7 @@
 {
   "id": "Q19664817",
   "sport": "basketball",
-  "reviewed": false,
+  "reviewed": true,
   "name": "Jaylen Brown",
   "description": "American basketball player (born 1996)",
   "birth_date": "1996-10-24",
@@ -137,7 +137,7 @@
       "source_url": "https://en.wikipedia.org/wiki/Jaylen_Brown"
     },
     {
-      "text": "Brown converted to Islam in 2021.",
+      "text": "Brown was named Eastern Conference finals MVP after the Celtics swept the Pacers, averaging 29.8 points a game.",
       "source_url": "https://en.wikipedia.org/wiki/Jaylen_Brown"
     }
   ],
@@ -153,12 +153,6 @@
       "kind": "debut",
       "text": "Brown made his debut for the Celtics, scoring nine points in a victory over the Brooklyn Nets.",
       "source_url": "https://en.wikipedia.org/wiki/Jaylen_Brown"
-    },
-    {
-      "date": "2026-07-06",
-      "kind": "other",
-      "text": "Brown was traded to the Philadelphia 76ers in exchange for Paul George and draft picks.",
-      "source_url": "https://en.wikipedia.org/wiki/Jaylen_Brown"
     }
   ],
   "links": {
@@ -173,7 +167,7 @@
     "https://commons.wikimedia.org/wiki/File:Jaylen_Brown_2017.jpg"
   ],
   "review": {
-    "status": "checked",
+    "status": "approved",
     "flags": [
       "teams: California Golden Bears men's basketball 2015–2016 is only on Wikidata",
       "teams: United States men's national basketball team ?–? is only on Wikidata and left out",
@@ -204,7 +198,9 @@
       {
         "type": "fact",
         "text": "Brown converted to Islam in 2021.",
-        "quote": "Brown is a practicing Muslim, having converted in 2021."
+        "quote": "Brown is a practicing Muslim, having converted in 2021.",
+        "rejected": true,
+        "reason": "spot check (task 2065): religion"
       },
       {
         "type": "event",
@@ -225,16 +221,24 @@
       {
         "type": "event",
         "text": "Brown was traded to the Philadelphia 76ers in exchange for Paul George and draft picks.",
-        "quote": "On July 6, 2026, Brown was traded to the Philadelphia 76ers in exchange for Paul George, two first-round picks (in the 2028 and 2031 NBA drafts) and two second-round picks (2028 and 2030 NBA drafts)."
+        "quote": "On July 6, 2026, Brown was traded to the Philadelphia 76ers in exchange for Paul George, two first-round picks (in the 2028 and 2031 NBA drafts) and two second-round picks (2028 and 2030 NBA drafts).",
+        "rejected": true,
+        "reason": "spot check (task 2065): repeats fact 1"
       },
       {
         "type": "event",
         "text": "Brown made his debut for the Philadelphia 76ers, recording 19 points, eight rebounds, and six assists in a win over the New York Knicks.",
         "quote": "On October 20, Brown made his 76ers debut, putting up 19 points, eight rebounds, and six assists in a 106–100 win over the New York Knicks.",
         "rejected": true
+      },
+      {
+        "type": "fact",
+        "text": "Brown was named Eastern Conference finals MVP after the Celtics swept the Pacers, averaging 29.8 points a game.",
+        "quote": "The Celtics swept the Pacers in four games, and Brown was named the Eastern Conference finals MVP after averaging 29.8 points"
       }
     ],
-    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check",
+    "approved_by": "local read + Sonnet second read, task 2065"
   },
   "career_stats": [
     {

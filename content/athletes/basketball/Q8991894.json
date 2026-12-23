@@ -1,7 +1,7 @@
 {
   "id": "Q8991894",
   "sport": "basketball",
-  "reviewed": false,
+  "reviewed": true,
   "name": "Giannis Antetokounmpo",
   "description": "Nigerian-Greek basketball player (born 1994)",
   "birth_date": "1994-12-06",
@@ -257,7 +257,7 @@
     "https://commons.wikimedia.org/wiki/File:Giannis_Antetokounmpo_(51915153421)_(cropped).jpg"
   ],
   "review": {
-    "status": "checked",
+    "status": "approved",
     "flags": [
       "teams: EFAO Zografou B.C. is 2011–2013 in the infobox, 2012–2013 on Wikidata",
       "awards: NBA Most Valuable Player Award (2) is only on Wikidata and left out",
@@ -328,7 +328,8 @@
         "quote": "became the first player in NBA history to finish a regular season in the top 20 in all five statistics: total points, rebounds, assists, steals, and blocks"
       }
     ],
-    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check",
+    "approved_by": "local read + Sonnet second read, task 2065"
   },
   "career_stats": [
     {

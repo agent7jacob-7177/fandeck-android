@@ -1,7 +1,7 @@
 {
   "id": "Q7836266",
   "sport": "cricket",
-  "reviewed": false,
+  "reviewed": true,
   "name": "Travis Head",
   "description": "Australian cricketer",
   "birth_date": "1993-12-29",
@@ -151,7 +151,7 @@
     "https://commons.wikimedia.org/wiki/File:Travis_Head_bowling_at_Perth_Stadium,_First_Test_Australia_versus_West_Indies,_2_December_2022_03_(cropped).jpg"
   ],
   "review": {
-    "status": "checked",
+    "status": "approved",
     "flags": [
       "teams: South Australia cricket team is 2011–present in the infobox, ?–? on Wikidata",
       "teams: Adelaide Strikers is 2012–2026 in the infobox, 2013–present on Wikidata",
@@ -222,7 +222,8 @@
         "quote": "In June 2024, Head became the highest ranked T20I batter, according to the ICC player rankings."
       }
     ],
-    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check",
+    "approved_by": "local read + Sonnet second read, task 2065"
   },
   "career_stats": [
     {

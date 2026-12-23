@@ -1,7 +1,7 @@
 {
   "id": "Q6279104",
   "sport": "cricket",
-  "reviewed": false,
+  "reviewed": true,
   "name": "Jos Buttler",
   "description": "English cricketer",
   "birth_date": "1990-09-08",
@@ -156,7 +156,7 @@
       "source_url": "https://en.wikipedia.org/wiki/Jos_Buttler"
     },
     {
-      "text": "Buttler holds the world record for the highest seventh-wicket stand in ODIs with 177 runs against New Zealand in 2015.",
+      "text": "In 2015, Buttler and Adil Rashid set an ODI world record seventh-wicket stand of 177 against New Zealand.",
       "source_url": "https://en.wikipedia.org/wiki/Jos_Buttler"
     }
   ],
@@ -186,7 +186,7 @@
     "https://commons.wikimedia.org/wiki/File:Jos_buttler.JPG"
   ],
   "review": {
-    "status": "checked",
+    "status": "approved",
     "flags": [
       "teams: Sydney Thunder is 2017–2019 in the infobox, 2017–2018 on Wikidata",
       "teams: Rajasthan Royals is 2018–2024 in the infobox, 2018–present on Wikidata",
@@ -262,11 +262,14 @@
       },
       {
         "type": "fact",
-        "text": "Buttler holds the world record for the highest seventh-wicket stand in ODIs with 177 runs against New Zealand in 2015.",
-        "quote": "Along with Adil Rashid, he holds the world record for highest seventh-wicket stand in ODIs: 177 against New Zealand during their 2015 tour of England."
+        "text": "In 2015, Buttler and Adil Rashid set an ODI world record seventh-wicket stand of 177 against New Zealand.",
+        "quote": "Along with Adil Rashid, he holds the world record for highest seventh-wicket stand in ODIs: 177 against New Zealand during their 2015 tour of England.",
+        "fixed_from": "Buttler holds the world record for the highest seventh-wicket stand in ODIs with 177 runs against New Zealand in 2015.",
+        "fix_reason": "spot check (task 2065): past, co-holder named"
       }
     ],
-    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check",
+    "approved_by": "local read + Sonnet second read, task 2065"
   },
   "career_stats": [
     {

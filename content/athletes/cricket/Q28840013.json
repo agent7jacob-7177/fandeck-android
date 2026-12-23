@@ -1,7 +1,7 @@
 {
   "id": "Q28840013",
   "sport": "cricket",
-  "reviewed": false,
+  "reviewed": true,
   "name": "Shubman Gill",
   "description": "Indian cricketer",
   "birth_date": "1999-09-08",
@@ -75,19 +75,19 @@
   "awards": [],
   "facts": [
     {
-      "text": "Gill is the fastest player to reach 2000 ODI runs, achieving the milestone in 38 innings.",
-      "source_url": "https://en.wikipedia.org/wiki/Shubman_Gill"
-    },
-    {
-      "text": "Gill was the youngest cricketer to score a double century in ODIs at the age of 23.",
-      "source_url": "https://en.wikipedia.org/wiki/Shubman_Gill"
-    },
-    {
-      "text": "Gill was the first male player to win the ICC Men's Player of the Month award four times.",
-      "source_url": "https://en.wikipedia.org/wiki/Shubman_Gill"
-    },
-    {
       "text": "Gill scored 890 runs in the 2023 IPL season, becoming the second-highest run-scorer ever in a single IPL season.",
+      "source_url": "https://en.wikipedia.org/wiki/Shubman_Gill"
+    },
+    {
+      "text": "At the 2023 World Cup, Gill became the fastest batter to reach 2000 ODI runs, getting there in 38 innings.",
+      "source_url": "https://en.wikipedia.org/wiki/Shubman_Gill"
+    },
+    {
+      "text": "In January 2023, Gill scored 208 against New Zealand and became the fifth Indian to hit an ODI double century.",
+      "source_url": "https://en.wikipedia.org/wiki/Shubman_Gill"
+    },
+    {
+      "text": "By July 2025, Gill had become the first male player to win the ICC Men's Player of the Month award four times.",
       "source_url": "https://en.wikipedia.org/wiki/Shubman_Gill"
     }
   ],
@@ -122,7 +122,7 @@
     "https://commons.wikimedia.org/wiki/File:Shubman_Gill_2023_(cropped).jpg"
   ],
   "review": {
-    "status": "checked",
+    "status": "approved",
     "flags": [
       "teams: Glamorgan County Cricket Club 2022–2022 is only in the infobox",
       "teams: India cricket team 2019–present is only in the infobox",
@@ -139,17 +139,23 @@
       {
         "type": "fact",
         "text": "Gill is the fastest player to reach 2000 ODI runs, achieving the milestone in 38 innings.",
-        "quote": "In ODI cricket, he is the fastest player to reach 2000 runs, in 38 innings"
+        "quote": "In ODI cricket, he is the fastest player to reach 2000 runs, in 38 innings",
+        "rejected": true,
+        "reason": "spot check (task 2065): undated record; replaced"
       },
       {
         "type": "fact",
         "text": "Gill was the youngest cricketer to score a double century in ODIs at the age of 23.",
-        "quote": "He also holds the record for the youngest cricketer to score a double century in ODIs at the age of 23."
+        "quote": "He also holds the record for the youngest cricketer to score a double century in ODIs at the age of 23.",
+        "rejected": true,
+        "reason": "spot check (task 2065): standing youngest record; replaced"
       },
       {
         "type": "fact",
         "text": "Gill was the first male player to win the ICC Men's Player of the Month award four times.",
-        "quote": "He is also the first male player to win the award four times."
+        "quote": "He is also the first male player to win the award four times.",
+        "rejected": true,
+        "reason": "spot check (task 2065): undated; replaced with dated version"
       },
       {
         "type": "fact",
@@ -182,9 +188,25 @@
         "text": "Gill became the fastest batsman to reach 2000 runs in ODIs, surpassing Hashim Amla's previous record of 40 innings.",
         "quote": "In the match against New Zealand, Gill became the fastest batsman to reach 2000 runs in ODIs, achieving this milestone in 38 innings and surpassing the previous record of 40 innings held by South African batsman Hashim Amla.",
         "rejected": true
+      },
+      {
+        "type": "fact",
+        "text": "At the 2023 World Cup, Gill became the fastest batter to reach 2000 ODI runs, getting there in 38 innings.",
+        "quote": "In the 2023 Cricket World Cup, Gill missed the first two matches due to suffering from dengue. He returned in the third match against Pakistan. In the match against New Zealand, Gill became the fastest batsman to reach 2000 runs in ODIs, achieving this milestone in 38 innings"
+      },
+      {
+        "type": "fact",
+        "text": "In January 2023, Gill scored 208 against New Zealand and became the fifth Indian to hit an ODI double century.",
+        "quote": "On 18 January 2023, in the first match of the series against New Zealand, Gill scored a double century, tallying a total of 208 runs. He became the fifth Indian batsman to hit a double century in ODIs"
+      },
+      {
+        "type": "fact",
+        "text": "By July 2025, Gill had become the first male player to win the ICC Men's Player of the Month award four times.",
+        "quote": "Shubman Gill was named ICC Men's Player of the Month four times — in January 2023, September 2023, February 2025, and July 2025. He is also the first male player to win the award four times."
       }
     ],
-    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check",
+    "approved_by": "local read + Sonnet second read, task 2065"
   },
   "career_stats": [
     {

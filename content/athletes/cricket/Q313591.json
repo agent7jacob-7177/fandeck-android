@@ -1,7 +1,7 @@
 {
   "id": "Q313591",
   "sport": "cricket",
-  "reviewed": false,
+  "reviewed": true,
   "name": "Don Bradman",
   "description": "Australian cricketer (1908–2001)",
   "birth_date": "1908-08-27",
@@ -98,11 +98,15 @@
       "source_url": "https://en.wikipedia.org/wiki/Don_Bradman"
     },
     {
-      "text": "Bradman was inducted posthumously into the ICC Cricket Hall of Fame in 2009.",
+      "text": "In 2009, Bradman was inducted into the ICC Cricket Hall of Fame as one of its first members.",
       "source_url": "https://en.wikipedia.org/wiki/Don_Bradman"
     },
     {
       "text": "In August 1939, Bradman won the South Australian squash championships.",
+      "source_url": "https://en.wikipedia.org/wiki/Don_Bradman"
+    },
+    {
+      "text": "Bradman finished his Test career with a batting average of 99.94.",
       "source_url": "https://en.wikipedia.org/wiki/Don_Bradman"
     }
   ],
@@ -116,7 +120,7 @@
     "https://commons.wikimedia.org/wiki/File:Don_Bradman_1930.jpg"
   ],
   "review": {
-    "status": "checked",
+    "status": "approved",
     "flags": [],
     "evidence": [
       {
@@ -144,8 +148,10 @@
       },
       {
         "type": "fact",
-        "text": "Bradman was inducted posthumously into the ICC Cricket Hall of Fame in 2009.",
-        "quote": "In 2009, he was inducted posthumously as an inaugural member into the ICC Cricket Hall of Fame."
+        "text": "In 2009, Bradman was inducted into the ICC Cricket Hall of Fame as one of its first members.",
+        "quote": "In 2009, he was inducted posthumously as an inaugural member into the ICC Cricket Hall of Fame.",
+        "fixed_from": "Bradman was inducted posthumously into the ICC Cricket Hall of Fame in 2009.",
+        "fix_reason": "spot check (task 2065): avoids death reference"
       },
       {
         "type": "event",
@@ -181,9 +187,15 @@
         "type": "fact",
         "text": "In August 1939, Bradman won the South Australian squash championships.",
         "quote": "In August 1939, Bradman won the South Australian squash championships, beating Australian Davis Cup tennis player Don Turnbull in the final."
+      },
+      {
+        "type": "fact",
+        "text": "Bradman finished his Test career with a batting average of 99.94.",
+        "quote": "denying Bradman the opportunity to bat again and so his career average finished at 99.94"
       }
     ],
-    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check",
+    "approved_by": "local read + Sonnet second read, task 2065"
   },
   "career_stats": [
     {

@@ -1,7 +1,7 @@
 {
   "id": "Q738016",
   "sport": "cricket",
-  "reviewed": false,
+  "reviewed": true,
   "name": "Viv Richards",
   "description": "West Indian cricketer",
   "birth_date": "1952-03-07",
@@ -120,15 +120,9 @@
       "source_url": "https://en.wikipedia.org/wiki/Viv_Richards"
     },
     {
-      "date": "1984",
-      "kind": "injury",
-      "text": "Richards suffered from pterygium and underwent eye surgery which affected his eyesight and reflexes.",
-      "source_url": "https://en.wikipedia.org/wiki/Viv_Richards"
-    },
-    {
       "date": "1986",
       "kind": "record",
-      "text": "Richards scored the fastest century in Test history, taking 56 balls against England.",
+      "text": "In 1986, Richards hit a 56-ball century, then the fastest in Test history.",
       "source_url": "https://en.wikipedia.org/wiki/Viv_Richards"
     }
   ],
@@ -141,7 +135,7 @@
     "https://commons.wikimedia.org/wiki/File:Vivian_richards_crop.jpg"
   ],
   "review": {
-    "status": "checked",
+    "status": "approved",
     "flags": [
       "countries: West Indies in the infobox, Australia on Wikidata",
       "record_claim"
@@ -188,12 +182,16 @@
       {
         "type": "event",
         "text": "Richards suffered from pterygium and underwent eye surgery which affected his eyesight and reflexes.",
-        "quote": "In 1984 he suffered from pterygium and had eye surgery which affected his eyesight and reflexes."
+        "quote": "In 1984 he suffered from pterygium and had eye surgery which affected his eyesight and reflexes.",
+        "rejected": true,
+        "reason": "spot check (task 2065): medical matter"
       },
       {
         "type": "event",
-        "text": "Richards scored the fastest century in Test history, taking 56 balls against England.",
-        "quote": "Richards scored the fastest century in Test history (56 balls) in 1986"
+        "text": "In 1986, Richards hit a 56-ball century, then the fastest in Test history.",
+        "quote": "Richards scored the fastest century in Test history (56 balls) in 1986",
+        "fixed_from": "Richards scored the fastest century in Test history, taking 56 balls against England.",
+        "fix_reason": "spot check (task 2065): record since broken"
       },
       {
         "type": "fact",
@@ -201,7 +199,8 @@
         "quote": "In November 1988, while on tour of Australia with the West Indies, Richards became the first West Indies player to reach 100 first-class centuries by scoring 101 against New South Wales."
       }
     ],
-    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check",
+    "approved_by": "local read + Sonnet second read, task 2065"
   },
   "career_stats": [
     {

@@ -1,7 +1,7 @@
 {
   "id": "Q67088022",
   "sport": "tennis",
-  "reviewed": false,
+  "reviewed": true,
   "name": "Alexandra Eala",
   "description": "Filipino tennis player",
   "birth_date": "2005-05-23",
@@ -45,10 +45,6 @@
     {
       "text": "She won her first WTA Tour title at the Washington Open, defeating top seed Pegula in the final.",
       "source_url": "https://en.wikipedia.org/wiki/Alexandra_Eala"
-    },
-    {
-      "text": "Eala turned professional in March 2020.",
-      "source_url": "https://en.wikipedia.org/wiki/Alexandra_Eala"
     }
   ],
   "events": [
@@ -69,7 +65,7 @@
     "https://commons.wikimedia.org/wiki/File:Ealas_and_Patrick_Gregorio_(cropped_Alexandra_Eala).jpg"
   ],
   "review": {
-    "status": "checked",
+    "status": "approved",
     "flags": [
       "record_claim"
     ],
@@ -139,10 +135,13 @@
       {
         "type": "fact",
         "text": "Eala turned professional in March 2020.",
-        "quote": "Eala turned professional in March 2020"
+        "quote": "Eala turned professional in March 2020",
+        "rejected": true,
+        "reason": "spot check (task 2065): Repeats event 0"
       }
     ],
-    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check",
+    "approved_by": "local read + Sonnet second read, task 2065"
   },
   "career_stats": [
     {

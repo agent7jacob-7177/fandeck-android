@@ -1,7 +1,7 @@
 {
   "id": "Q21621436",
   "sport": "basketball",
-  "reviewed": false,
+  "reviewed": true,
   "name": "Josh Hart",
   "description": "American basketball player (born 1995)",
   "birth_date": "1995-03-06",
@@ -156,15 +156,15 @@
       "source_url": "https://en.wikipedia.org/wiki/Josh_Hart"
     },
     {
-      "text": "Hart holds the Knicks franchise record for the most triple-doubles in a single season.",
-      "source_url": "https://en.wikipedia.org/wiki/Josh_Hart"
-    },
-    {
       "text": "Hart and the Knicks won the 2026 NBA Finals, securing New York's first championship in 53 years.",
       "source_url": "https://en.wikipedia.org/wiki/Josh_Hart"
     },
     {
       "text": "Hart reached the level of Eagle Scout in 2013.",
+      "source_url": "https://en.wikipedia.org/wiki/Josh_Hart"
+    },
+    {
+      "text": "Hart set a franchise record with nine triple-doubles in a single season.",
       "source_url": "https://en.wikipedia.org/wiki/Josh_Hart"
     }
   ],
@@ -186,7 +186,7 @@
     "https://commons.wikimedia.org/wiki/File:Josh_Hart_-_52977163784_(cropped).jpg"
   ],
   "review": {
-    "status": "checked",
+    "status": "approved",
     "flags": [
       "teams: Los Angeles Lakers is 2017–2019 in the infobox, ?–? on Wikidata",
       "teams: South Bay Lakers 2017–2018 is only in the infobox",
@@ -212,7 +212,9 @@
       {
         "type": "fact",
         "text": "Hart holds the Knicks franchise record for the most triple-doubles in a single season.",
-        "quote": "He holds the Knicks franchise record for the most triple-doubles in a single season."
+        "quote": "He holds the Knicks franchise record for the most triple-doubles in a single season.",
+        "rejected": true,
+        "reason": "spot check (task 2065): undated standing record; replaced with past wording"
       },
       {
         "type": "fact",
@@ -253,9 +255,15 @@
         "text": "Hart helped the Knicks win the NBA Finals, securing the franchise's first championship in 53 years.",
         "quote": "In Game 5 of the NBA Finals, Hart helped the Knicks achieve a 94–90 win in Game 5 and close out the NBA Finals against the San Antonio Spurs, 4–1, securing the Knicks' first NBA championship in 53 years.",
         "rejected": true
+      },
+      {
+        "type": "fact",
+        "text": "Hart set a franchise record with nine triple-doubles in a single season.",
+        "quote": "On March 25, Hart recorded 16 points, 12 rebounds, and 11 assists in a 128–113 victory over the Dallas Mavericks, setting a franchise record for the most triple-doubles in a season with nine."
       }
     ],
-    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check",
+    "approved_by": "local read + Sonnet second read, task 2065"
   },
   "career_stats": [
     {

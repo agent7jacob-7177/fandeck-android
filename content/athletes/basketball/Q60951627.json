@@ -1,7 +1,7 @@
 {
   "id": "Q60951627",
   "sport": "basketball",
-  "reviewed": false,
+  "reviewed": true,
   "name": "Anthony Edwards",
   "description": "American basketball player (born 2001)",
   "birth_date": "2001-08-05",
@@ -135,7 +135,7 @@
     "https://en.wikipedia.org/wiki/Anthony_Edwards_%28basketball%29"
   ],
   "review": {
-    "status": "checked",
+    "status": "approved",
     "flags": [
       "teams: Georgia Bulldogs basketball 2019–2020 is only on Wikidata",
       "record_claim"
@@ -197,7 +197,8 @@
         "rejected": true
       }
     ],
-    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check",
+    "approved_by": "local read + Sonnet second read, task 2065"
   },
   "career_stats": [
     {

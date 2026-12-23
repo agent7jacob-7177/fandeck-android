@@ -1,7 +1,7 @@
 {
   "id": "Q95971503",
   "sport": "baseball",
-  "reviewed": false,
+  "reviewed": true,
   "name": "Pete Crow-Armstrong",
   "description": "American professional baseball player (born 2002)",
   "birth_date": "2002-03-25",
@@ -112,7 +112,7 @@
     "https://commons.wikimedia.org/wiki/File:Pete_Crow-Armstrong_(53104160703)_(cropped).jpg"
   ],
   "review": {
-    "status": "checked",
+    "status": "approved",
     "flags": [
       "positions: center fielder in the infobox, outfielder on Wikidata",
       "awards: Rawlings Gold Glove Award (1) is only on Wikidata and left out",
@@ -185,7 +185,8 @@
         "quote": "On September 11, 2023, after recording a combined .876 OPS in the minors, the Cubs called up Crow-Armstrong to the major leagues for the first time."
       }
     ],
-    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check",
+    "approved_by": "local read + Sonnet second read, task 2065"
   },
   "career_stats": [
     {

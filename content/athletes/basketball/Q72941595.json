@@ -1,7 +1,7 @@
 {
   "id": "Q72941595",
   "sport": "basketball",
-  "reviewed": false,
+  "reviewed": true,
   "name": "Victor Wembanyama",
   "description": "French basketball player (born 2004)",
   "birth_date": "2004-01-04",
@@ -197,12 +197,6 @@
       "kind": "debut",
       "text": "Wembanyama made his professional debut playing 31 seconds against Brescia in the EuroCup.",
       "source_url": "https://en.wikipedia.org/wiki/Victor_Wembanyama"
-    },
-    {
-      "date": "2024-05-06",
-      "kind": "record",
-      "text": "Wembanyama was named the 2024 NBA Rookie of the Year by a unanimous vote.",
-      "source_url": "https://en.wikipedia.org/wiki/Victor_Wembanyama"
     }
   ],
   "links": {
@@ -217,7 +211,7 @@
     "https://commons.wikimedia.org/wiki/File:Victor_Wembanyama_San_Antonio_Spurs_2024.jpg"
   ],
   "review": {
-    "status": "checked",
+    "status": "approved",
     "flags": [],
     "evidence": [
       {
@@ -262,7 +256,9 @@
       {
         "type": "event",
         "text": "Wembanyama was named the 2024 NBA Rookie of the Year by a unanimous vote.",
-        "quote": "On 6 May 2024, Wembanyama was named the 2024 NBA Rookie of the Year, becoming the sixth rookie to ever win the award by a unanimous vote."
+        "quote": "On 6 May 2024, Wembanyama was named the 2024 NBA Rookie of the Year, becoming the sixth rookie to ever win the award by a unanimous vote.",
+        "rejected": true,
+        "reason": "spot check (task 2065): repeats fact 1"
       },
       {
         "type": "event",
@@ -277,7 +273,8 @@
         "rejected": true
       }
     ],
-    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check",
+    "approved_by": "local read + Sonnet second read, task 2065"
   },
   "career_stats": [
     {

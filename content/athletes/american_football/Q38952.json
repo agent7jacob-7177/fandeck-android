@@ -1,7 +1,7 @@
 {
   "id": "Q38952",
   "sport": "american_football",
-  "reviewed": false,
+  "reviewed": true,
   "name": "Drew Brees",
   "description": "American football player and television analyst (born 1979)",
   "birth_date": "1979-01-15",
@@ -298,7 +298,7 @@
       "source_url": "https://en.wikipedia.org/wiki/Drew_Brees"
     },
     {
-      "text": "He holds the record for consecutive games with a touchdown pass, breaking Johnny Unitas's 52-year-old record.",
+      "text": "Brees broke Johnny Unitas's 52-year-old record for consecutive games with a touchdown pass.",
       "source_url": "https://en.wikipedia.org/wiki/Drew_Brees"
     },
     {
@@ -316,7 +316,7 @@
     {
       "date": "2005",
       "kind": "injury",
-      "text": "Brees tore his labrum in his right shoulder during the final game of the season against the Denver Broncos.",
+      "text": "Brees injured his right shoulder in the final game of the season, against the Denver Broncos.",
       "source_url": "https://en.wikipedia.org/wiki/Drew_Brees"
     }
   ],
@@ -333,7 +333,7 @@
     "https://commons.wikimedia.org/wiki/File:Drew_Brees_(49396271982)_(1).jpg"
   ],
   "review": {
-    "status": "checked",
+    "status": "approved",
     "flags": [
       "teams: San Diego Chargers is 2001–2005 in the infobox, ?–? on Wikidata",
       "teams: New Orleans Saints is 2006–2020 in the infobox, 2006–present on Wikidata",
@@ -356,8 +356,10 @@
       },
       {
         "type": "fact",
-        "text": "He holds the record for consecutive games with a touchdown pass, breaking Johnny Unitas's 52-year-old record.",
-        "quote": "Brees also holds the record of consecutive games with a touchdown pass, breaking the record held by Johnny Unitas for 52 years."
+        "text": "Brees broke Johnny Unitas's 52-year-old record for consecutive games with a touchdown pass.",
+        "quote": "Brees also holds the record of consecutive games with a touchdown pass, breaking the record held by Johnny Unitas for 52 years.",
+        "fixed_from": "He holds the record for consecutive games with a touchdown pass, breaking Johnny Unitas's 52-year-old record.",
+        "fix_reason": "spot check (task 2065): present tense; keeps what was broken"
       },
       {
         "type": "fact",
@@ -377,8 +379,10 @@
       },
       {
         "type": "event",
-        "text": "Brees tore his labrum in his right shoulder during the final game of the season against the Denver Broncos.",
-        "quote": "in the last game of the 2005 season against the Denver Broncos, Brees tore his labrum while trying to pick up his own fumble after being hit by Broncos safety John Lynch."
+        "text": "Brees injured his right shoulder in the final game of the season, against the Denver Broncos.",
+        "quote": "in the last game of the 2005 season against the Denver Broncos, Brees tore his labrum while trying to pick up his own fumble after being hit by Broncos safety John Lynch.",
+        "fixed_from": "Brees tore his labrum in his right shoulder during the final game of the season against the Denver Broncos.",
+        "fix_reason": "gentler wording for children"
       },
       {
         "type": "event",
@@ -399,7 +403,8 @@
         "rejected": true
       }
     ],
-    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check",
+    "approved_by": "local read + Sonnet second read, task 2065"
   },
   "career_stats": [
     {

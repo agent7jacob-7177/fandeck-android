@@ -1,7 +1,7 @@
 {
   "id": "Q1334384",
   "sport": "american_football",
-  "reviewed": false,
+  "reviewed": true,
   "name": "Rob Gronkowski",
   "description": "American football player (born 1989)",
   "birth_date": "1989-05-14",
@@ -129,7 +129,7 @@
       "source_url": "https://en.wikipedia.org/wiki/Rob_Gronkowski"
     },
     {
-      "text": "He holds the Patriots franchise record for total receiving touchdowns with 79.",
+      "text": "Gronkowski set a Patriots franchise record with 79 receiving touchdowns.",
       "source_url": "https://en.wikipedia.org/wiki/Rob_Gronkowski"
     },
     {
@@ -143,7 +143,7 @@
   ],
   "events": [
     {
-      "date": "2010-04-24",
+      "date": "2010",
       "kind": "debut",
       "text": "Gronkowski was selected by the New England Patriots in the second round of the 2010 NFL draft with the 42nd overall pick.",
       "source_url": "https://en.wikipedia.org/wiki/Rob_Gronkowski"
@@ -173,7 +173,7 @@
     "https://commons.wikimedia.org/wiki/File:190326-D-SW162-1977_(46564316465).jpg"
   ],
   "review": {
-    "status": "checked",
+    "status": "approved",
     "flags": [
       "teams: New England Patriots is 2010–2018 in the infobox, 2010–2019-03 on Wikidata",
       "teams: Tampa Bay Buccaneers is 2020–2021 in the infobox, 2020–present on Wikidata",
@@ -188,8 +188,10 @@
       },
       {
         "type": "fact",
-        "text": "He holds the Patriots franchise record for total receiving touchdowns with 79.",
-        "quote": "Gronkowski also holds the Patriots franchise record of total receiving touchdowns (79)."
+        "text": "Gronkowski set a Patriots franchise record with 79 receiving touchdowns.",
+        "quote": "Gronkowski also holds the Patriots franchise record of total receiving touchdowns (79).",
+        "fixed_from": "He holds the Patriots franchise record for total receiving touchdowns with 79.",
+        "fix_reason": "spot check (task 2065): present-tense record; held would say it is gone"
       },
       {
         "type": "fact",
@@ -204,7 +206,9 @@
       {
         "type": "event",
         "text": "Gronkowski was selected by the New England Patriots in the second round of the 2010 NFL draft with the 42nd overall pick.",
-        "quote": "Gronkowski was drafted by the New England Patriots in the second round with the 42nd overall pick in the 2010 NFL draft"
+        "quote": "Gronkowski was drafted by the New England Patriots in the second round with the 42nd overall pick in the 2010 NFL draft",
+        "fixed_from": "Gronkowski was selected by the New England Patriots in the second round of the 2010 NFL draft with the 42nd overall pick.",
+        "fix_reason": "spot check (task 2065): event date day is not in the article; year only"
       },
       {
         "type": "event",
@@ -229,7 +233,8 @@
         "quote": "On April 21, 2020, Gronkowski agreed to come out of retirement. The Patriots, which still held Gronkowski's rights, traded him to the Tampa Bay Buccaneers"
       }
     ],
-    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check",
+    "approved_by": "local read + Sonnet second read, task 2065"
   },
   "career_stats": [
     {

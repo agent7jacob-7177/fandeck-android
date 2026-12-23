@@ -1,7 +1,7 @@
 {
   "id": "Q15920046",
   "sport": "basketball",
-  "reviewed": false,
+  "reviewed": true,
   "name": "Joel Embiid",
   "description": "Cameroonian and French basketball player (born 1994)",
   "birth_date": "1994-03-16",
@@ -164,7 +164,7 @@
     {
       "date": "2014-06-20",
       "kind": "injury",
-      "text": "Embiid underwent surgery on a broken navicular bone in his right foot.",
+      "text": "Embiid had surgery on his right foot.",
       "source_url": "https://en.wikipedia.org/wiki/Joel_Embiid"
     },
     {
@@ -186,7 +186,7 @@
     "https://commons.wikimedia.org/wiki/File:Joel_Embiid_2019.jpg"
   ],
   "review": {
-    "status": "checked",
+    "status": "approved",
     "flags": [
       "teams: Kansas Jayhawks men's basketball 2013–2014 is only on Wikidata",
       "record_claim"
@@ -220,8 +220,10 @@
       },
       {
         "type": "event",
-        "text": "Embiid underwent surgery on a broken navicular bone in his right foot.",
-        "quote": "On 20 June 2014, he underwent surgery on a broken navicular bone in his right foot"
+        "text": "Embiid had surgery on his right foot.",
+        "quote": "On 20 June 2014, he underwent surgery on a broken navicular bone in his right foot",
+        "fixed_from": "Embiid underwent surgery on a broken navicular bone in his right foot.",
+        "fix_reason": "gentler wording for children"
       },
       {
         "type": "event",
@@ -247,7 +249,8 @@
         "rejected": true
       }
     ],
-    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check",
+    "approved_by": "local read + Sonnet second read, task 2065"
   },
   "career_stats": [
     {

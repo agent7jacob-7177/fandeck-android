@@ -1,7 +1,7 @@
 {
   "id": "Q110718470",
   "sport": "tennis",
-  "reviewed": false,
+  "reviewed": true,
   "name": "Victoria Mboko",
   "description": "Canadian tennis player",
   "birth_date": "2006-08-26",
@@ -73,7 +73,7 @@
     "https://commons.wikimedia.org/wiki/File:Victoria_Mboko_returning_serve_2025_DC_(cropped).jpg"
   ],
   "review": {
-    "status": "checked",
+    "status": "approved",
     "flags": [
       "record_claim"
     ],
@@ -134,7 +134,8 @@
         "quote": "She has been ranked as high as world No. 9 in women's singles by the Women's Tennis Association (WTA), achieved in March 2026."
       }
     ],
-    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check",
+    "approved_by": "local read + Sonnet second read, task 2065"
   },
   "career_stats": [
     {

@@ -1,7 +1,7 @@
 {
   "id": "Q62675797",
   "sport": "tennis",
-  "reviewed": false,
+  "reviewed": true,
   "name": "Emma Navarro",
   "description": "US American tennis player",
   "birth_date": "2001-05-18",
@@ -41,10 +41,6 @@
     {
       "text": "Navarro won her first WTA Tour title at the 2024 Hobart International.",
       "source_url": "https://en.wikipedia.org/wiki/Emma_Navarro"
-    },
-    {
-      "text": "She was diagnosed with Hashimoto's thyroiditis and relative energy deficiency in sport (RED-S) in 2025.",
-      "source_url": "https://en.wikipedia.org/wiki/Emma_Navarro"
     }
   ],
   "events": [
@@ -56,12 +52,6 @@
     },
     {
       "date": "2021",
-      "kind": "milestone",
-      "text": "Navarro won the NCAA Singles Championship, defeating Estela Perez-Somarriba in the final.",
-      "source_url": "https://en.wikipedia.org/wiki/Emma_Navarro"
-    },
-    {
-      "date": "2021",
       "kind": "debut",
       "text": "Navarro made her Grand Slam main-draw debut at the 2021 US Open.",
       "source_url": "https://en.wikipedia.org/wiki/Emma_Navarro"
@@ -69,13 +59,7 @@
     {
       "date": "2024-01-29",
       "kind": "record",
-      "text": "Navarro reached a career-high singles ranking of No. 23.",
-      "source_url": "https://en.wikipedia.org/wiki/Emma_Navarro"
-    },
-    {
-      "date": "2024-09",
-      "kind": "record",
-      "text": "Navarro achieved her career-high singles ranking of world No. 8.",
+      "text": "Navarro reached No. 23 in the singles rankings on January 29, 2024.",
       "source_url": "https://en.wikipedia.org/wiki/Emma_Navarro"
     }
   ],
@@ -89,7 +73,7 @@
     "https://commons.wikimedia.org/wiki/File:EmmaNavarro_(cropped2).jpg"
   ],
   "review": {
-    "status": "checked",
+    "status": "approved",
     "flags": [],
     "evidence": [
       {
@@ -117,7 +101,9 @@
       {
         "type": "fact",
         "text": "She was diagnosed with Hashimoto's thyroiditis and relative energy deficiency in sport (RED-S) in 2025.",
-        "quote": "In 2025, Navarro was diagnosed with Hashimoto's thyroiditis and relative energy deficiency in sport (RED-S)."
+        "quote": "In 2025, Navarro was diagnosed with Hashimoto's thyroiditis and relative energy deficiency in sport (RED-S).",
+        "rejected": true,
+        "reason": "spot check (task 2065): illness"
       },
       {
         "type": "event",
@@ -127,7 +113,9 @@
       {
         "type": "event",
         "text": "Navarro won the NCAA Singles Championship, defeating Estela Perez-Somarriba in the final.",
-        "quote": "She avenged her only loss of the season in the final of the 2021 NCAA singles championship, beating defending champion Estela Perez-Somarriba of the University of Miami."
+        "quote": "She avenged her only loss of the season in the final of the 2021 NCAA singles championship, beating defending champion Estela Perez-Somarriba of the University of Miami.",
+        "rejected": true,
+        "reason": "spot check (task 2065): repeats another item"
       },
       {
         "type": "event",
@@ -136,16 +124,21 @@
       },
       {
         "type": "event",
-        "text": "Navarro reached a career-high singles ranking of No. 23.",
-        "quote": "As a result, Navarro reached the top 25 in the singles rankings at No. 23, on January 29, 2024."
+        "text": "Navarro reached No. 23 in the singles rankings on January 29, 2024.",
+        "quote": "As a result, Navarro reached the top 25 in the singles rankings at No. 23, on January 29, 2024.",
+        "fixed_from": "Navarro reached a career-high singles ranking of No. 23.",
+        "fix_reason": "spot check (task 2065): No. 23 is no longer the career high"
       },
       {
         "type": "event",
         "text": "Navarro achieved her career-high singles ranking of world No. 8.",
-        "quote": "She reached the fourth round in a third major in 2024, with a win over 19th seed Marta Kostyuk. Again Navarro upset defending champion and third seed, Gauff, to reach her second major quarterfinal in a row. Navarro advanced to her first major semifinal with a straight-sets victory over Paula Badosa, subsequently rising to a career-high singles ranking of world No. 8."
+        "quote": "She reached the fourth round in a third major in 2024, with a win over 19th seed Marta Kostyuk. Again Navarro upset defending champion and third seed, Gauff, to reach her second major quarterfinal in a row. Navarro advanced to her first major semifinal with a straight-sets victory over Paula Badosa, subsequently rising to a career-high singles ranking of world No. 8.",
+        "rejected": true,
+        "reason": "spot check (task 2065): repeats another item"
       }
     ],
-    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check",
+    "approved_by": "local read + Sonnet second read, task 2065"
   },
   "career_stats": [
     {

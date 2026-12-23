@@ -1,7 +1,7 @@
 {
   "id": "Q3186148",
   "sport": "baseball",
-  "reviewed": false,
+  "reviewed": true,
   "name": "Jose Altuve",
   "description": "Venezuelan baseball player",
   "birth_date": "1990-05-06",
@@ -171,7 +171,11 @@
       "source_url": "https://en.wikipedia.org/wiki/Jose_Altuve"
     },
     {
-      "text": "He is the only player to have recorded 120 hits and 25 home runs in a postseason career.",
+      "text": "Altuve was the first MLB hitter to lead his league in hits by himself for four years in a row.",
+      "source_url": "https://en.wikipedia.org/wiki/Jose_Altuve"
+    },
+    {
+      "text": "Altuve won a batting title, the MVP award and the World Series in the same season.",
       "source_url": "https://en.wikipedia.org/wiki/Jose_Altuve"
     }
   ],
@@ -194,7 +198,7 @@
     "https://commons.wikimedia.org/wiki/File:Jose_Altuve_Astros_in_May_2014.jpg"
   ],
   "review": {
-    "status": "checked",
+    "status": "approved",
     "flags": [
       "awards: Major League Baseball Most Valuable Player Award (1) is only on Wikidata and left out",
       "awards: Rawlings Gold Glove Award (1) is only on Wikidata and left out",
@@ -229,7 +233,9 @@
       {
         "type": "fact",
         "text": "He is the only player to have recorded 120 hits and 25 home runs in a postseason career.",
-        "quote": "He is the only player to have recorded 120 hits and 25 home runs for a postseason career."
+        "quote": "He is the only player to have recorded 120 hits and 25 home runs for a postseason career.",
+        "rejected": true,
+        "reason": "spot check (task 2065): undated career total that can go out of date"
       },
       {
         "type": "event",
@@ -259,9 +265,20 @@
         "text": "Altuve underwent surgery to repair a patella avulsion fracture in his right knee.",
         "quote": "On October 19, 2018, Altuve officially underwent surgery to repair a patella avulsion fracture in his right knee.",
         "rejected": true
+      },
+      {
+        "type": "fact",
+        "text": "Altuve was the first MLB hitter to lead his league in hits by himself for four years in a row.",
+        "quote": "He also became the first hitter in Major League history to solely lead his respective league in hits for four years in a row"
+      },
+      {
+        "type": "fact",
+        "text": "Altuve won a batting title, the MVP award and the World Series in the same season.",
+        "quote": "Altuve became the first player since Buster Posey in 2012—and the eighth player overall—to win a batting title, regular season MVP, and World Series in the same season."
       }
     ],
-    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check",
+    "approved_by": "local read + Sonnet second read, task 2065"
   },
   "career_stats": [
     {

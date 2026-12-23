@@ -1,7 +1,7 @@
 {
   "id": "Q88598610",
   "sport": "basketball",
-  "reviewed": false,
+  "reviewed": true,
   "name": "Aliyah Boston",
   "description": "American basketball player (born 2001)",
   "birth_date": "2001-12-11",
@@ -360,7 +360,7 @@
     "https://commons.wikimedia.org/wiki/File:Aliyah_Boston_(53029603721)_(cropped).jpg"
   ],
   "review": {
-    "status": "checked",
+    "status": "approved",
     "flags": [
       "teams: Vinyl BC 2025–2025 is only in the infobox",
       "teams: Phantom BC 2026–present is only in the infobox",
@@ -433,7 +433,8 @@
         "quote": "Boston graduated from the University of South Carolina in 2023 with a degree in communications."
       }
     ],
-    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check",
+    "approved_by": "local read + Sonnet second read, task 2065"
   },
   "career_stats": [
     {

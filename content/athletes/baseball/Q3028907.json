@@ -1,7 +1,7 @@
 {
   "id": "Q3028907",
   "sport": "baseball",
-  "reviewed": false,
+  "reviewed": true,
   "name": "Max Scherzer",
   "description": "American baseball player (born 1984)",
   "birth_date": "1984-07-27",
@@ -195,15 +195,7 @@
   ],
   "facts": [
     {
-      "text": "Max Scherzer is an eight-time MLB All-Star.",
-      "source_url": "https://en.wikipedia.org/wiki/Max_Scherzer"
-    },
-    {
-      "text": "Scherzer won three Cy Young Awards during his career.",
-      "source_url": "https://en.wikipedia.org/wiki/Max_Scherzer"
-    },
-    {
-      "text": "He is a two-time World Series champion, winning with the Nationals in 2019 and the Rangers in 2023.",
+      "text": "Scherzer won the World Series with the Nationals in 2019 and the Rangers in 2023.",
       "source_url": "https://en.wikipedia.org/wiki/Max_Scherzer"
     },
     {
@@ -213,6 +205,10 @@
     {
       "text": "He made his MLB debut in 2008 with the Arizona Diamondbacks.",
       "source_url": "https://en.wikipedia.org/wiki/Max_Scherzer"
+    },
+    {
+      "text": "Scherzer won the National League Cy Young Award in 2016 and 2017.",
+      "source_url": "https://en.wikipedia.org/wiki/Max_Scherzer"
     }
   ],
   "events": [
@@ -220,12 +216,6 @@
       "date": "2009-12",
       "kind": "other",
       "text": "Scherzer was traded to the Detroit Tigers in December 2009.",
-      "source_url": "https://en.wikipedia.org/wiki/Max_Scherzer"
-    },
-    {
-      "date": "2019",
-      "kind": "record",
-      "text": "Scherzer won the World Series with the Washington Nationals.",
       "source_url": "https://en.wikipedia.org/wiki/Max_Scherzer"
     }
   ],
@@ -240,7 +230,7 @@
     "https://commons.wikimedia.org/wiki/File:Max_Scherzer_pitching,_March_30,_2023_(1)_(cropped).jpg"
   ],
   "review": {
-    "status": "checked",
+    "status": "approved",
     "flags": [
       "positions: pitcher in the infobox, starting pitcher on Wikidata",
       "teams: Toronto Blue Jays is 2025–2026 in the infobox, 2025–present on Wikidata",
@@ -252,17 +242,23 @@
       {
         "type": "fact",
         "text": "Max Scherzer is an eight-time MLB All-Star.",
-        "quote": "A right-handed starting pitcher, Scherzer is an eight-time MLB All-Star"
+        "quote": "A right-handed starting pitcher, Scherzer is an eight-time MLB All-Star",
+        "rejected": true,
+        "reason": "spot check (task 2065): undated All-Star count"
       },
       {
         "type": "fact",
         "text": "Scherzer won three Cy Young Awards during his career.",
-        "quote": "has won three Cy Young Awards"
+        "quote": "has won three Cy Young Awards",
+        "rejected": true,
+        "reason": "spot check (task 2065): undated award count; dated fact added"
       },
       {
         "type": "fact",
-        "text": "He is a two-time World Series champion, winning with the Nationals in 2019 and the Rangers in 2023.",
-        "quote": "is a two-time World Series champion, winning with the Nationals in 2019 and the Rangers in 2023"
+        "text": "Scherzer won the World Series with the Nationals in 2019 and the Rangers in 2023.",
+        "quote": "is a two-time World Series champion, winning with the Nationals in 2019 and the Rangers in 2023",
+        "fixed_from": "He is a two-time World Series champion, winning with the Nationals in 2019 and the Rangers in 2023.",
+        "fix_reason": "spot check (task 2065): past events, no standing count"
       },
       {
         "type": "fact",
@@ -302,10 +298,18 @@
       {
         "type": "event",
         "text": "Scherzer won the World Series with the Washington Nationals.",
-        "quote": "winning with the Nationals in 2019"
+        "quote": "winning with the Nationals in 2019",
+        "rejected": true,
+        "reason": "spot check (task 2065): repeats another item"
+      },
+      {
+        "type": "fact",
+        "text": "Scherzer won the National League Cy Young Award in 2016 and 2017.",
+        "quote": "Scherzer won the NL Cy Young Award in 2016 and 2017"
       }
     ],
-    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check",
+    "approved_by": "local read + Sonnet second read, task 2065"
   },
   "career_stats": [
     {

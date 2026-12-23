@@ -1,7 +1,7 @@
 {
   "id": "Q18705305",
   "sport": "cricket",
-  "reviewed": false,
+  "reviewed": true,
   "name": "Shreyas Iyer",
   "description": "Indian cricketer",
   "birth_date": "1994-12-06",
@@ -87,7 +87,7 @@
       "source_url": "https://en.wikipedia.org/wiki/Shreyas_Iyer"
     },
     {
-      "text": "Iyer is the only captain in IPL history to lead three different teams to the finals.",
+      "text": "Iyer became the first captain to lead two different teams to IPL finals.",
       "source_url": "https://en.wikipedia.org/wiki/Shreyas_Iyer"
     }
   ],
@@ -121,7 +121,7 @@
     "https://commons.wikimedia.org/wiki/File:Shreyas_Iyer_2021.jpg"
   ],
   "review": {
-    "status": "checked",
+    "status": "approved",
     "flags": [
       "teams: Mumbai cricket team is 2013–present in the infobox, ?–? on Wikidata",
       "teams: Delhi Capitals is 2015–2021 in the infobox, 2015–present on Wikidata",
@@ -194,10 +194,18 @@
       {
         "type": "fact",
         "text": "Iyer is the only captain in IPL history to lead three different teams to the finals.",
-        "quote": "He became the second captain in Punjab Kings' history to lead them to the finals of the tournament, and the only captain in IPL history to lead three different teams to the finals."
+        "quote": "He became the second captain in Punjab Kings' history to lead them to the finals of the tournament, and the only captain in IPL history to lead three different teams to the finals.",
+        "rejected": true,
+        "reason": "spot check (task 2065): only-claim without lasting wording"
+      },
+      {
+        "type": "fact",
+        "text": "Iyer became the first captain to lead two different teams to IPL finals.",
+        "quote": "He became the first captain to lead two teams in the IPL finals."
       }
     ],
-    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check",
+    "approved_by": "local read + Sonnet second read, task 2065"
   },
   "career_stats": [
     {

@@ -1,7 +1,7 @@
 {
   "id": "Q123411920",
   "sport": "american_football",
-  "reviewed": false,
+  "reviewed": true,
   "name": "Fernando Mendoza",
   "description": "American football quarterback (born 2003)",
   "birth_date": "2003-10-01",
@@ -129,11 +129,15 @@
       "source_url": "https://en.wikipedia.org/wiki/Fernando_Mendoza"
     },
     {
-      "text": "Mendoza transferred from the California Golden Bears to the Indiana Hoosiers in December 2024.",
+      "text": "Mendoza was selected first overall by the Las Vegas Raiders in the 2026 NFL draft.",
       "source_url": "https://en.wikipedia.org/wiki/Fernando_Mendoza"
     },
     {
-      "text": "Mendoza was selected first overall by the Las Vegas Raiders in the 2026 NFL draft.",
+      "text": "Mendoza became the first player in Indiana school history to win the Heisman Trophy.",
+      "source_url": "https://en.wikipedia.org/wiki/Fernando_Mendoza"
+    },
+    {
+      "text": "Mendoza led the Hoosiers to a 27–21 win over Miami in the 2026 national championship game, the school's first national title.",
       "source_url": "https://en.wikipedia.org/wiki/Fernando_Mendoza"
     }
   ],
@@ -160,7 +164,7 @@
     "https://commons.wikimedia.org/wiki/File:2026-0117_Fernando_Mendoza.jpeg"
   ],
   "review": {
-    "status": "checked",
+    "status": "approved",
     "flags": [
       "teams: California Golden Bears football 2022–2024 is only on Wikidata",
       "teams: Indiana Hoosiers football 2025–2026 is only on Wikidata"
@@ -222,15 +226,28 @@
       {
         "type": "fact",
         "text": "Mendoza transferred from the California Golden Bears to the Indiana Hoosiers in December 2024.",
-        "quote": "On December 23, 2024, Mendoza announced that he would transfer to Indiana University Bloomington to play for the Hoosiers."
+        "quote": "On December 23, 2024, Mendoza announced that he would transfer to Indiana University Bloomington to play for the Hoosiers.",
+        "rejected": true,
+        "reason": "spot check (task 2065): repeats another item"
       },
       {
         "type": "fact",
         "text": "Mendoza was selected first overall by the Las Vegas Raiders in the 2026 NFL draft.",
         "quote": "He was selected by the Raiders first overall in the 2026 NFL draft."
+      },
+      {
+        "type": "fact",
+        "text": "Mendoza became the first player in Indiana school history to win the Heisman Trophy.",
+        "quote": "Mendoza became the first player in Indiana school history to win the Heisman Trophy."
+      },
+      {
+        "type": "fact",
+        "text": "Mendoza led the Hoosiers to a 27–21 win over Miami in the 2026 national championship game, the school's first national title.",
+        "quote": "In the 2026 College Football Playoff National Championship against the Miami Hurricanes, he completed 16 passes for 186 yards while also rushing for a 12-yard touchdown, leading the Hoosiers to a 27–21 victory and the school's first-ever national title."
       }
     ],
-    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check",
+    "approved_by": "local read + Sonnet second read, task 2065"
   },
   "career_stats": [
     {

@@ -1,7 +1,7 @@
 {
   "id": "Q19895060",
   "sport": "cricket",
-  "reviewed": false,
+  "reviewed": true,
   "name": "Hardik Pandya",
   "description": "Indian cricketer",
   "birth_date": "1993-10-11",
@@ -85,15 +85,15 @@
   "awards": [],
   "facts": [
     {
-      "text": "Hardik Pandya is a right-handed middle-order batsman and right arm fast-medium bowler.",
-      "source_url": "https://en.wikipedia.org/wiki/Hardik_Pandya"
-    },
-    {
-      "text": "He is the first fast-bowling all-rounder in T20Is to complete 1,000 runs and 100 wickets.",
+      "text": "Hardik Pandya became the first fast-bowling all-rounder in T20Is to complete 1,000 runs and 100 wickets.",
       "source_url": "https://en.wikipedia.org/wiki/Hardik_Pandya"
     },
     {
       "text": "He captained the Indian team in white-ball cricket.",
+      "source_url": "https://en.wikipedia.org/wiki/Hardik_Pandya"
+    },
+    {
+      "text": "Pandya hit 76 runs from 43 balls in the 2017 Champions Trophy final at the Oval.",
       "source_url": "https://en.wikipedia.org/wiki/Hardik_Pandya"
     }
   ],
@@ -129,7 +129,7 @@
     "https://commons.wikimedia.org/wiki/File:Hardik_Pandya_2020.jpg"
   ],
   "review": {
-    "status": "checked",
+    "status": "approved",
     "flags": [
       "teams: Baroda cricket team is 2012–present in the infobox, ?–? on Wikidata",
       "teams: Mumbai Indians has 2 spell(s) in the infobox (2015–2021, 2024–2026) and 1 on Wikidata (2015–2021)",
@@ -143,12 +143,16 @@
       {
         "type": "fact",
         "text": "Hardik Pandya is a right-handed middle-order batsman and right arm fast-medium bowler.",
-        "quote": "He is an all-rounder who is a right-handed middle-order batsman and right arm fast-medium bowler."
+        "quote": "He is an all-rounder who is a right-handed middle-order batsman and right arm fast-medium bowler.",
+        "rejected": true,
+        "reason": "spot check (task 2065): present-tense playing role"
       },
       {
         "type": "fact",
-        "text": "He is the first fast-bowling all-rounder in T20Is to complete 1,000 runs and 100 wickets.",
-        "quote": "Pandya is the first fast-bowling all-rounder in T20Is to complete 1,000 runs and 100 wickets."
+        "text": "Hardik Pandya became the first fast-bowling all-rounder in T20Is to complete 1,000 runs and 100 wickets.",
+        "quote": "Pandya is the first fast-bowling all-rounder in T20Is to complete 1,000 runs and 100 wickets.",
+        "fixed_from": "He is the first fast-bowling all-rounder in T20Is to complete 1,000 runs and 100 wickets.",
+        "fix_reason": "spot check (task 2065): worded as a past event"
       },
       {
         "type": "fact",
@@ -187,9 +191,15 @@
         "text": "Pandya led Gujarat Titans to their maiden IPL title in his debut season as captain.",
         "quote": "He led Gujarat Titans to their maiden IPL title that year, becoming the first captain after Shane Warne in 2008 to lead a team to the title in its debut season.",
         "rejected": true
+      },
+      {
+        "type": "fact",
+        "text": "Pandya hit 76 runs from 43 balls in the 2017 Champions Trophy final at the Oval.",
+        "quote": "On 18 June 2017, in the final of the Champions Trophy at the Oval, he struck a 43-ball 76 in a losing cause"
       }
     ],
-    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check",
+    "approved_by": "local read + Sonnet second read, task 2065"
   },
   "career_stats": [
     {

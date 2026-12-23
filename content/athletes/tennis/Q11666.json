@@ -1,7 +1,7 @@
 {
   "id": "Q11666",
   "sport": "tennis",
-  "reviewed": false,
+  "reviewed": true,
   "name": "Maria Sharapova",
   "description": "Russian tennis player",
   "birth_date": "1987-04-19",
@@ -120,7 +120,7 @@
     "https://commons.wikimedia.org/wiki/File:Sharapova2016.jpg"
   ],
   "review": {
-    "status": "checked",
+    "status": "approved",
     "flags": [],
     "evidence": [
       {
@@ -193,7 +193,8 @@
         "quote": "Sharapova claimed the 2012 French Open to complete the career Grand Slam"
       }
     ],
-    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check",
+    "approved_by": "local read + Sonnet second read, task 2065"
   },
   "career_stats": [
     {

@@ -1,7 +1,7 @@
 {
   "id": "Q16980697",
   "sport": "baseball",
-  "reviewed": false,
+  "reviewed": true,
   "name": "Kyle Schwarber",
   "description": "American professional baseball player (born 1993)",
   "birth_date": "1993-03-05",
@@ -129,7 +129,7 @@
       "source_url": "https://en.wikipedia.org/wiki/Kyle_Schwarber"
     },
     {
-      "text": "Schwarber holds the all-time record for most postseason home runs by a left-handed batter with 23.",
+      "text": "After the 2025 postseason, Schwarber had 23 postseason home runs, the all-time record for a left-handed batter at the time.",
       "source_url": "https://en.wikipedia.org/wiki/Kyle_Schwarber"
     },
     {
@@ -169,7 +169,7 @@
     "https://commons.wikimedia.org/wiki/File:Kyle_Schwarber_on_April_8,_2023_(2).jpg"
   ],
   "review": {
-    "status": "checked",
+    "status": "approved",
     "flags": [
       "teams: Indiana Hoosiers baseball 2012–2014 is only on Wikidata",
       "awards: Major League Baseball All-Star Game (4) is only on Wikidata and left out",
@@ -192,8 +192,10 @@
       },
       {
         "type": "fact",
-        "text": "Schwarber holds the all-time record for most postseason home runs by a left-handed batter with 23.",
-        "quote": "Following the 2025 postseason, he holds the all-time records for most National League Championship Series home runs (11), most postseason home runs by a left-handed batter (23), and most postseason leadoff home runs (5)."
+        "text": "After the 2025 postseason, Schwarber had 23 postseason home runs, the all-time record for a left-handed batter at the time.",
+        "quote": "Following the 2025 postseason, he holds the all-time records for most National League Championship Series home runs (11), most postseason home runs by a left-handed batter (23), and most postseason leadoff home runs (5).",
+        "fixed_from": "Schwarber holds the all-time record for most postseason home runs by a left-handed batter with 23.",
+        "fix_reason": "spot check (task 2065): present-tense record; dated"
       },
       {
         "type": "fact",
@@ -228,7 +230,8 @@
         "quote": "On August 28, 2025, he became the 21st player in MLB history to hit four home runs in one game."
       }
     ],
-    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check",
+    "approved_by": "local read + Sonnet second read, task 2065"
   },
   "career_stats": [
     {

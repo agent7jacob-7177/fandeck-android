@@ -1,7 +1,7 @@
 {
   "id": "Q213854",
   "sport": "cricket",
-  "reviewed": false,
+  "reviewed": true,
   "name": "Virat Kohli",
   "description": "Indian cricket player",
   "birth_date": "1988-11-05",
@@ -92,15 +92,15 @@
   ],
   "facts": [
     {
-      "text": "Kohli holds the record for the most centuries in One Day Internationals.",
-      "source_url": "https://en.wikipedia.org/wiki/Virat_Kohli"
-    },
-    {
-      "text": "He is the leading run-scorer in the Indian Premier League.",
-      "source_url": "https://en.wikipedia.org/wiki/Virat_Kohli"
-    },
-    {
       "text": "Kohli was the captain of the Indian team that won the 2008 U19 World Cup.",
+      "source_url": "https://en.wikipedia.org/wiki/Virat_Kohli"
+    },
+    {
+      "text": "At the 2023 World Cup, Kohli scored his 50th ODI century, passing Sachin Tendulkar's long-standing record.",
+      "source_url": "https://en.wikipedia.org/wiki/Virat_Kohli"
+    },
+    {
+      "text": "Kohli was Player of the Tournament at the 2023 World Cup after scoring a record 765 runs in a single edition.",
       "source_url": "https://en.wikipedia.org/wiki/Virat_Kohli"
     }
   ],
@@ -143,7 +143,7 @@
     "https://commons.wikimedia.org/wiki/File:Viratkohli.jpg"
   ],
   "review": {
-    "status": "checked",
+    "status": "approved",
     "flags": [
       "positions: top-order batter in the infobox, batter on Wikidata",
       "teams: India cricket team is 2008–present in the infobox, 2011–present on Wikidata",
@@ -160,12 +160,16 @@
       {
         "type": "fact",
         "text": "Kohli holds the record for the most centuries in One Day Internationals.",
-        "quote": "Kohli has the most centuries in ODIs"
+        "quote": "Kohli has the most centuries in ODIs",
+        "rejected": true,
+        "reason": "spot check (task 2065): undated standing record"
       },
       {
         "type": "fact",
         "text": "He is the leading run-scorer in the Indian Premier League.",
-        "quote": "He is also the leading run-scorer in the Indian Premier League."
+        "quote": "He is also the leading run-scorer in the Indian Premier League.",
+        "rejected": true,
+        "reason": "spot check (task 2065): current ranking"
       },
       {
         "type": "fact",
@@ -203,9 +207,20 @@
         "type": "event",
         "text": "Kohli announced his retirement from Test cricket.",
         "quote": "On 12 May 2025, at the age of 36, he announced his retirement from the Test cricket."
+      },
+      {
+        "type": "fact",
+        "text": "At the 2023 World Cup, Kohli scored his 50th ODI century, passing Sachin Tendulkar's long-standing record.",
+        "quote": "His peak resurgence came at the 2023 World Cup on home soil where he was named the Player of the Tournament for scoring a record 765 runs in a single edition. During the tournament, he scored his 50th ODI hundred, surpassing Tendulkar's long-standing record."
+      },
+      {
+        "type": "fact",
+        "text": "Kohli was Player of the Tournament at the 2023 World Cup after scoring a record 765 runs in a single edition.",
+        "quote": "His peak resurgence came at the 2023 World Cup on home soil where he was named the Player of the Tournament for scoring a record 765 runs in a single edition."
       }
     ],
-    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check",
+    "approved_by": "local read + Sonnet second read, task 2065"
   },
   "career_stats": [
     {

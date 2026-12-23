@@ -1,7 +1,7 @@
 {
   "id": "Q28967469",
   "sport": "baseball",
-  "reviewed": false,
+  "reviewed": true,
   "name": "Vladimir Guerrero Jr.",
   "description": "Canadian-Dominican baseball player (born 1999)",
   "birth_date": "1999-03-16",
@@ -108,25 +108,19 @@
   ],
   "facts": [
     {
-      "text": "Vladimir Guerrero Jr. is a Dominican-Canadian professional baseball first baseman for the Toronto Blue Jays.",
-      "source_url": "https://en.wikipedia.org/wiki/Vladimir_Guerrero_Jr."
-    },
-    {
       "text": "He was signed by the Toronto Blue Jays as an international free agent in 2015.",
       "source_url": "https://en.wikipedia.org/wiki/Vladimir_Guerrero_Jr."
     },
     {
       "text": "In 2021, he tied the MLB lead in home runs with 48, led in runs scored with 123, and led in total bases with 363.",
       "source_url": "https://en.wikipedia.org/wiki/Vladimir_Guerrero_Jr."
+    },
+    {
+      "text": "Guerrero won the MLB Home Run Derby in Seattle in July 2023.",
+      "source_url": "https://en.wikipedia.org/wiki/Vladimir_Guerrero_Jr."
     }
   ],
   "events": [
-    {
-      "date": "2015-07-02",
-      "kind": "other",
-      "text": "Guerrero signed with the Toronto Blue Jays for $3.9 million.",
-      "source_url": "https://en.wikipedia.org/wiki/Vladimir_Guerrero_Jr."
-    },
     {
       "date": "2019-04-26",
       "kind": "debut",
@@ -145,7 +139,7 @@
     "https://commons.wikimedia.org/wiki/File:Blue_Jays_Vladimir_Guerrero_jogs_back_to_dugout_July_27,_2020_(50161781342)_(cropped).jpg"
   ],
   "review": {
-    "status": "checked",
+    "status": "approved",
     "flags": [
       "awards: Hank Aaron Award (1) is only on Wikidata and left out",
       "awards: Rawlings Gold Glove Award (1) is only on Wikidata and left out",
@@ -156,7 +150,9 @@
       {
         "type": "fact",
         "text": "Vladimir Guerrero Jr. is a Dominican-Canadian professional baseball first baseman for the Toronto Blue Jays.",
-        "quote": "Vladimir Guerrero Ramos (born March 16, 1999), also known as Vladdy, is a Dominican-Canadian professional baseball first baseman for the Toronto Blue Jays of Major League Baseball (MLB)."
+        "quote": "Vladimir Guerrero Ramos (born March 16, 1999), also known as Vladdy, is a Dominican-Canadian professional baseball first baseman for the Toronto Blue Jays of Major League Baseball (MLB).",
+        "rejected": true,
+        "reason": "spot check (task 2065): present-tense club"
       },
       {
         "type": "fact",
@@ -178,7 +174,9 @@
       {
         "type": "event",
         "text": "Guerrero signed with the Toronto Blue Jays for $3.9 million.",
-        "quote": "He signed with the Toronto Blue Jays on July 2, 2015, for $3.9 million at age 16."
+        "quote": "He signed with the Toronto Blue Jays on July 2, 2015, for $3.9 million at age 16.",
+        "rejected": true,
+        "reason": "spot check (task 2065): repeats another item"
       },
       {
         "type": "event",
@@ -202,9 +200,15 @@
         "text": "Guerrero signed a 14-year, $500 million contract extension with the Blue Jays.",
         "quote": "On April 9, Guerrero signed a 14-year, $500 million extension with the Blue Jays.",
         "rejected": true
+      },
+      {
+        "type": "fact",
+        "text": "Guerrero won the MLB Home Run Derby in Seattle in July 2023.",
+        "quote": "On July 10, 2023, Guerrero won the MLB Home Run Derby in Seattle."
       }
     ],
-    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check",
+    "approved_by": "local read + Sonnet second read, task 2065"
   },
   "career_stats": [
     {

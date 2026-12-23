@@ -1,7 +1,7 @@
 {
   "id": "Q99707767",
   "sport": "american_football",
-  "reviewed": false,
+  "reviewed": true,
   "name": "Aidan Hutchinson",
   "description": "American football player (born 2000)",
   "birth_date": "2000-08-09",
@@ -121,7 +121,7 @@
     {
       "date": "2024-10-13",
       "kind": "injury",
-      "text": "Hutchinson fractured both his tibia and fibula during a game against the Dallas Cowboys.",
+      "text": "Hutchinson injured his leg in a game against the Dallas Cowboys.",
       "source_url": "https://en.wikipedia.org/wiki/Aidan_Hutchinson"
     }
   ],
@@ -135,7 +135,7 @@
     "https://commons.wikimedia.org/wiki/File:Aidan_Hutchinson.jpg"
   ],
   "review": {
-    "status": "checked",
+    "status": "approved",
     "flags": [
       "teams: Detroit Lions is 2022–present in the infobox, ?–? on Wikidata",
       "teams: Michigan Wolverines football ?–? is only on Wikidata and left out",
@@ -177,8 +177,10 @@
       },
       {
         "type": "event",
-        "text": "Hutchinson fractured both his tibia and fibula during a game against the Dallas Cowboys.",
-        "quote": "On October 13, 2024, against the Dallas Cowboys in week 6, Hutchinson suffered a severe leg injury in the third quarter, fracturing both his tibia and fibula."
+        "text": "Hutchinson injured his leg in a game against the Dallas Cowboys.",
+        "quote": "On October 13, 2024, against the Dallas Cowboys in week 6, Hutchinson suffered a severe leg injury in the third quarter, fracturing both his tibia and fibula.",
+        "fixed_from": "Hutchinson fractured both his tibia and fibula during a game against the Dallas Cowboys.",
+        "fix_reason": "gentler wording for children"
       },
       {
         "type": "event",
@@ -198,7 +200,8 @@
         "quote": "On October 29, 2025, the Lions and Hutchinson agreed to a four-year contract extension for $180 million over four years, with $141 million in total guaranteed money."
       }
     ],
-    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check",
+    "approved_by": "local read + Sonnet second read, task 2065"
   },
   "career_stats": [
     {

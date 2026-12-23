@@ -1,7 +1,7 @@
 {
   "id": "Q23448791",
   "sport": "tennis",
-  "reviewed": false,
+  "reviewed": true,
   "name": "Aryna Sabalenka",
   "description": "Belarusian tennis player",
   "birth_date": "1998-05-05",
@@ -48,26 +48,19 @@
   ],
   "facts": [
     {
-      "text": "She has won 24 WTA Tour-level singles titles, including four major championships.",
-      "source_url": "https://en.wikipedia.org/wiki/Aryna_Sabalenka"
-    },
-    {
       "text": "Sabalenka began playing on the ITF Women's Circuit in 2012.",
       "source_url": "https://en.wikipedia.org/wiki/Aryna_Sabalenka"
     },
     {
       "text": "Sabalenka became the doubles world No. 1 after winning the 2021 Australian Open with partner Elise Mertens.",
       "source_url": "https://en.wikipedia.org/wiki/Aryna_Sabalenka"
-    }
-  ],
-  "events": [
+    },
     {
-      "date": "2012",
-      "kind": "debut",
-      "text": "Sabalenka began playing on the ITF Women's Circuit.",
+      "text": "Sabalenka won her fourth major singles title at the 2025 US Open.",
       "source_url": "https://en.wikipedia.org/wiki/Aryna_Sabalenka"
     }
   ],
+  "events": [],
   "links": {
     "wikipedia": "https://en.wikipedia.org/wiki/Aryna_Sabalenka",
     "official_site": "https://arynasabalenka.com/",
@@ -81,7 +74,7 @@
     "https://commons.wikimedia.org/wiki/File:Aryna_Sabalenka_Trophy_US_Open_2024_(cropped).jpg"
   ],
   "review": {
-    "status": "checked",
+    "status": "approved",
     "flags": [],
     "evidence": [
       {
@@ -93,7 +86,9 @@
       {
         "type": "fact",
         "text": "She has won 24 WTA Tour-level singles titles, including four major championships.",
-        "quote": "Sabalenka has won 24 WTA Tour–level singles titles, including four majors (two titles at the Australian Open and two at the US Open)"
+        "quote": "Sabalenka has won 24 WTA Tour–level singles titles, including four majors (two titles at the Australian Open and two at the US Open)",
+        "rejected": true,
+        "reason": "spot check (task 2065): undated title count; dated fact added"
       },
       {
         "type": "fact",
@@ -115,7 +110,9 @@
       {
         "type": "event",
         "text": "Sabalenka began playing on the ITF Women's Circuit.",
-        "quote": "Sabalenka began playing on the ITF Women's Circuit in 2012"
+        "quote": "Sabalenka began playing on the ITF Women's Circuit in 2012",
+        "rejected": true,
+        "reason": "spot check (task 2065): repeats another item"
       },
       {
         "type": "event",
@@ -141,9 +138,15 @@
         "text": "Sabalenka won her first major singles title at the Australian Open.",
         "quote": "In the final, she defeated No. 25 Elena Rybakina in three sets to win her first major title.",
         "rejected": true
+      },
+      {
+        "type": "fact",
+        "text": "Sabalenka won her fourth major singles title at the 2025 US Open.",
+        "quote": "They met in the final of 2025 US Open where Sabalenka won 6–3, 7–6(7–3) to win her fourth major."
       }
     ],
-    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check",
+    "approved_by": "local read + Sonnet second read, task 2065"
   },
   "career_stats": [
     {

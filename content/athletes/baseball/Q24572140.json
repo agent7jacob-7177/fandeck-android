@@ -1,7 +1,7 @@
 {
   "id": "Q24572140",
   "sport": "baseball",
-  "reviewed": false,
+  "reviewed": true,
   "name": "Bo Bichette",
   "description": "American professional baseball player (born 1998)",
   "birth_date": "1998-03-05",
@@ -118,7 +118,7 @@
     "https://commons.wikimedia.org/wiki/File:Bo_Bichette_March_31_2026_327.png"
   ],
   "review": {
-    "status": "checked",
+    "status": "approved",
     "flags": [
       "positions: infielder in the infobox, shortstop, second baseman, third baseman on Wikidata",
       "awards: Major League Baseball All-Star Game (2) is only on Wikidata and left out",
@@ -174,7 +174,8 @@
         "rejected": true
       }
     ],
-    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check",
+    "approved_by": "local read + Sonnet second read, task 2065"
   },
   "career_stats": [
     {

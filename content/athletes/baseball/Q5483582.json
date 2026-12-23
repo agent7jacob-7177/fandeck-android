@@ -1,7 +1,7 @@
 {
   "id": "Q5483582",
   "sport": "baseball",
-  "reviewed": false,
+  "reviewed": true,
   "name": "Francisco Lindor",
   "description": "Puerto Rican baseball player",
   "birth_date": "1993-11-14",
@@ -112,7 +112,7 @@
       "source_url": "https://en.wikipedia.org/wiki/Francisco_Lindor"
     },
     {
-      "text": "Lindor became the fifth primary shortstop in MLB history to hit 300 career home runs and steal 200 bases.",
+      "text": "Lindor became the first primary shortstop in MLB history to hit 300 home runs and steal 200 bases.",
       "source_url": "https://en.wikipedia.org/wiki/Francisco_Lindor"
     }
   ],
@@ -135,7 +135,7 @@
     "https://commons.wikimedia.org/wiki/File:Francisco_Lindor_during_warmups,_March_15,_2024_(1)_(cropped).jpg"
   ],
   "review": {
-    "status": "checked",
+    "status": "approved",
     "flags": [
       "awards: Rawlings Gold Glove Award (2) is only on Wikidata and left out",
       "record_claim"
@@ -164,8 +164,10 @@
       },
       {
         "type": "fact",
-        "text": "Lindor became the fifth primary shortstop in MLB history to hit 300 career home runs and steal 200 bases.",
-        "quote": "On September 27, during the final game of the season against the Washington Nationals, Lindor hit his 300th career home run, becoming the fifth primary shortstop in MLB history to do so, and the first to hit 300 home runs and steal 200 bases."
+        "text": "Lindor became the first primary shortstop in MLB history to hit 300 home runs and steal 200 bases.",
+        "quote": "On September 27, during the final game of the season against the Washington Nationals, Lindor hit his 300th career home run, becoming the fifth primary shortstop in MLB history to do so, and the first to hit 300 home runs and steal 200 bases.",
+        "fixed_from": "Lindor became the fifth primary shortstop in MLB history to hit 300 career home runs and steal 200 bases.",
+        "fix_reason": "spot check (task 2065): fifth applies to 300 homers only"
       },
       {
         "type": "event",
@@ -197,7 +199,8 @@
         "rejected": true
       }
     ],
-    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check",
+    "approved_by": "local read + Sonnet second read, task 2065"
   },
   "career_stats": [
     {

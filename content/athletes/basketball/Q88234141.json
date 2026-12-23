@@ -1,7 +1,7 @@
 {
   "id": "Q88234141",
   "sport": "basketball",
-  "reviewed": false,
+  "reviewed": true,
   "name": "Chet Holmgren",
   "description": "American basketball player (born 2002)",
   "birth_date": "2002-05-01",
@@ -146,7 +146,7 @@
     "https://commons.wikimedia.org/wiki/File:Chet_Holmgren.jpg"
   ],
   "review": {
-    "status": "checked",
+    "status": "approved",
     "flags": [
       "teams: Oklahoma City Thunder 2022–present is only in the infobox",
       "teams: Gonzaga Bulldogs men's basketball 2021–2022 is only on Wikidata"
@@ -210,7 +210,8 @@
         "quote": "Holmgren was selected by the Oklahoma City Thunder with the second overall pick in the 2022 NBA draft"
       }
     ],
-    "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check",
+    "approved_by": "local read + Sonnet second read, task 2065"
   },
   "career_stats": [
     {
