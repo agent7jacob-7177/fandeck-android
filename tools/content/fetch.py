@@ -225,6 +225,12 @@ def chosen_photo(qid: str) -> str | None:
     return json.loads(path.read_text(encoding="utf-8")).get(qid, {}).get("file") if path.exists() else None
 
 
+def no_photo(qid: str) -> bool:
+    """True when chosen.json says {"file": null}: every permitted photo is unusable, the card shows initials."""
+    path = BASE / "content" / "photos" / "chosen.json"
+    return path.exists() and json.loads(path.read_text(encoding="utf-8")).get(qid, {}).get("file", "") is None
+
+
 def chosen_focus(qid: str) -> dict | None:
     """The hand-set focus {x, y} (0-1) of a chosen photo, or None."""
     path = BASE / "content" / "photos" / "chosen.json"
@@ -592,7 +598,8 @@ def fetch_athlete(qid: str, sports: list[dict], out_dir: str | None = None, spor
     intro = intro_from_summary(summary) if summary else None
     photo = None
     chosen = chosen_photo(qid) if sport in FIVE_SPORTS else None
-    for fname in ([chosen] if chosen else []) + [_value(st["mainsnak"]) for st in statements(entity, "P18")]:
+    refused = sport in FIVE_SPORTS and no_photo(qid)
+    for fname in [] if refused else ([chosen] if chosen else []) + [_value(st["mainsnak"]) for st in statements(entity, "P18")]:
         if fname:
             info = fetch_imageinfo(fname)
             pages = info.get("query", {}).get("pages", {})
@@ -617,6 +624,8 @@ def fetch_athlete(qid: str, sports: list[dict], out_dir: str | None = None, spor
             athlete["name"] = listed["name"]
         if listed.get("country"):
             athlete["countries"] = [listed["country"]]
+        if listed.get("position"):  # decides which numbers the card leads with
+            athlete["positions"] = [listed["position"]]
     flags = _review_flags(athlete, _sport_for(entity, sports, force=sport)[1])
     if sport in FIVE_SPORTS:  # these sports have no team stats, and tennis has no teams
         flags = [f for f in flags if f != "no_club_stats" and not (f == "no_teams" and sport == "tennis")] + extra
