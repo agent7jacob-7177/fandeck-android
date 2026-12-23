@@ -103,6 +103,33 @@ interface UserDao : PinDao {
     @Query("DELETE FROM favorites WHERE athlete_id = :id")
     suspend fun remove(id: String)
 
+    /** The whole row, every column, as stored. */
+    @Query("SELECT * FROM favorites WHERE athlete_id = :id LIMIT 1")
+    suspend fun find(id: String): Favorite?
+
+    /** Deletes the row and returns it whole, so [restore] can put back every column. */
+    @Transaction
+    suspend fun takeOut(id: String): Favorite? {
+        val row = find(id)
+        if (row != null) remove(id)
+        return row
+    }
+
+    /**
+     * Puts [favorite] back as it was taken out; an existing row with the same id is kept as it is.
+     * Returns false, changing nothing, when there are already [max] rows.
+     */
+    @Transaction
+    suspend fun restore(
+        favorite: Favorite,
+        max: Int,
+    ): Boolean {
+        val exists = isFavorite(favorite.athleteId)
+        val fits = exists || count() < max
+        if (fits && !exists) add(favorite)
+        return fits
+    }
+
     /**
      * Adds the row, or updates an existing one without losing its slot, badge or date.
      * The snapshot is kept too, except when notify turns on.

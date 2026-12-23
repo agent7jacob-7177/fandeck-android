@@ -1,16 +1,17 @@
 package com.code7.fandeck.ui.card
 
+import android.Manifest
+import android.app.Application
 import android.content.Context
 import android.graphics.Bitmap
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.ui.platform.LocalInspectionMode
 import androidx.compose.ui.semantics.SemanticsActions
+import androidx.compose.ui.test.SemanticsMatcher
 import androidx.compose.ui.test.assertHeightIsAtLeast
-import androidx.compose.ui.test.assertIsOff
 import androidx.compose.ui.test.assertWidthIsAtLeast
 import androidx.compose.ui.test.hasClickAction
 import androidx.compose.ui.test.hasContentDescription
-import androidx.compose.ui.test.isToggleable
 import androidx.compose.ui.test.junit4.v2.createComposeRule
 import androidx.compose.ui.test.onNodeWithContentDescription
 import androidx.compose.ui.test.onNodeWithText
@@ -29,6 +30,8 @@ import coil3.compose.AsyncImagePreviewHandler
 import coil3.compose.LocalAsyncImagePreviewHandler
 import com.code7.fandeck.data.user.FanDeckDatabase
 import com.code7.fandeck.data.user.InterestRepository
+import com.code7.fandeck.data.user.PinSnapshot
+import com.code7.fandeck.data.user.TableSpot
 import com.code7.fandeck.data.user.UserRepository
 import com.code7.fandeck.domain.JavaRandom
 import com.code7.fandeck.domain.table.Dealer
@@ -45,6 +48,7 @@ import kotlinx.coroutines.runBlocking
 import kotlinx.coroutines.test.UnconfinedTestDispatcher
 import org.junit.After
 import org.junit.Assert.assertEquals
+import org.junit.Assert.assertFalse
 import org.junit.Assert.assertNull
 import org.junit.Assert.assertTrue
 import org.junit.Before
@@ -52,6 +56,7 @@ import org.junit.Rule
 import org.junit.Test
 import org.junit.runner.RunWith
 import org.robolectric.RobolectricTestRunner
+import org.robolectric.Shadows.shadowOf
 import org.robolectric.annotation.Config
 
 /**
@@ -80,6 +85,8 @@ class CardOverlayTest {
 
     @Before
     fun setUp() {
+        // Granted, so a first step goes straight to alerts; the permission's own tests are PinHostTest.
+        shadowOf(context as Application).grantPermissions(Manifest.permission.POST_NOTIFICATIONS)
         runBlocking { harness.content.load() }
         val factory =
             viewModelFactory {
@@ -166,7 +173,10 @@ class CardOverlayTest {
                 "Close card",
             ).assertWidthIsAtLeast(48.dp)
             .assertHeightIsAtLeast(48.dp)
-        composeTestRule.onNodeWithContentDescription("Pin card").assertExists()
+        composeTestRule
+            .onNodeWithContentDescription("Not pinned. Pin with alerts")
+            .assertWidthIsAtLeast(48.dp)
+            .assertHeightIsAtLeast(48.dp)
         composeTestRule.onNodeWithContentDescription("Share card").assertDoesNotExist()
         // The table under the card is out of TalkBack's reach while the card is up.
         composeTestRule.onNode(tableCard("Megan Rapinoe")).assertDoesNotExist()
@@ -211,17 +221,19 @@ class CardOverlayTest {
     }
 
     @Test
-    fun thePinButtonPinsTheCardAndTheTableShowsIt() {
+    fun thePinButtonStepsThePinAndTheTableShowsIt() {
         waitForTable(3)
         composeTestRule.onNode(tableCard("Sunil Chhetri")).performClick()
         waitForText("Tap a year to turn the card to it")
 
-        composeTestRule.onNodeWithContentDescription("Pin card").performClick()
-        composeTestRule.onNodeWithText("Pin Sunil Chhetri").assertExists()
-        composeTestRule.onNode(isToggleable()).assertIsOff()
-        composeTestRule.onNodeWithText("Pin to table").performClick()
-        waitFor { composeTestRule.onAllNodes(hasContentDescription("Pin options")).fetchSemanticsNodes().isNotEmpty() }
-        assertTrue(runBlocking { user.pins.first() }.any { it.athleteId == "Q561004" })
+        composeTestRule.onNodeWithContentDescription("Not pinned. Pin with alerts").performClick()
+        waitForDescription("Pinned, alerts on. Turn alerts off")
+        waitForText("Pinned · alerts on")
+        assertTrue(runBlocking { user.pins.first() }.single { it.athleteId == "Q561004" }.notify)
+
+        composeTestRule.onNodeWithContentDescription("Pinned, alerts on. Turn alerts off").performClick()
+        waitForDescription("Pinned, alerts off. Unpin")
+        assertFalse(runBlocking { user.pins.first() }.single().notify)
 
         composeTestRule.onNodeWithContentDescription("Close card").performClick()
         waitFor { overlay.state.value == CardOverlayUiState.Closed }
@@ -229,6 +241,60 @@ class CardOverlayTest {
         waitFor { runBlocking { user.pins.first() }.single().slot != null }
         assertTrue(cards().single { it.athlete.id == "Q561004" }.pinned)
     }
+
+    @Test
+    fun holdingATableCardStepsItsPinAndTheLabelNamesTheNextStep() {
+        waitForTable(3)
+        val card = tableCard("Sunil Chhetri")
+        assertEquals("Pin with alerts", holdLabel(card))
+        composeTestRule.onNode(card).performSemanticsAction(SemanticsActions.OnLongClick)
+        waitFor { cards().single { it.athlete.id == "Q561004" }.pinned }
+        assertEquals(CardOverlayUiState.Closed, overlay.state.value)
+        assertTrue(runBlocking { user.pins.first() }.single().notify)
+        waitForText("Pinned · alerts on")
+
+        waitFor { holdLabel(card) == "Turn alerts off" }
+        composeTestRule.onNode(card).performSemanticsAction(SemanticsActions.OnLongClick)
+        waitFor { holdLabel(card) == "Unpin" }
+        assertFalse(runBlocking { user.pins.first() }.single().notify)
+
+        composeTestRule.onNode(card).performSemanticsAction(SemanticsActions.OnLongClick)
+        waitFor { cards().none { it.pinned } }
+        waitForText("Unpinned")
+    }
+
+    @Test
+    fun undoPutsBackThePinWithItsSlotSpotSnapshotAndBadge() {
+        waitForTable(3)
+        val chhetri = cards().single { it.athlete.id == "Q561004" }.athlete
+        runBlocking {
+            user.pin(chhetri, notify = false)
+            user.setSlot(chhetri.id, 2)
+            user.setSpot(chhetri.id, TableSpot(0.4f, 0.6f))
+            user.setBadge(chhetri.id, "+1 goal")
+            user.setSnapshot(chhetri.id, PinSnapshot(awardsVersion = 3))
+        }
+        val before = runBlocking { db.userDao().find(chhetri.id) }
+        waitFor { cards().single { it.athlete.id == "Q561004" }.pinned }
+
+        composeTestRule.onNode(tableCard("Sunil Chhetri")).performSemanticsAction(SemanticsActions.OnLongClick)
+        waitFor { cards().none { it.pinned } }
+        waitForText("Undo")
+        composeTestRule.onNodeWithText("Undo").performClick()
+        waitFor { cards().single { it.athlete.id == "Q561004" }.pinned }
+        assertEquals(before, runBlocking { db.userDao().find(chhetri.id) })
+    }
+
+    private fun waitForDescription(text: String) =
+        waitFor { composeTestRule.onAllNodes(hasContentDescription(text)).fetchSemanticsNodes().isNotEmpty() }
+
+    /** The label of the card's hold action, which a screen reader lists. */
+    private fun holdLabel(card: SemanticsMatcher) =
+        composeTestRule
+            .onNode(card)
+            .fetchSemanticsNode()
+            .config[SemanticsActions.OnLongClick]
+            .label
 
     @Test
     fun anAthleteThatCannotBeLoadedSaysSoAndCloses() {
@@ -239,19 +305,5 @@ class CardOverlayTest {
         composeTestRule.onNodeWithContentDescription("Close card").performClick()
         waitFor { overlay.state.value == CardOverlayUiState.Closed }
         assertEquals(3, cards().size)
-    }
-
-    @Test
-    fun holdingATableCardOpensItsPinSheetAndAPinnedOneCanBeUnpinned() {
-        waitForTable(3)
-        composeTestRule.onNode(tableCard("Sunil Chhetri")).performSemanticsAction(SemanticsActions.OnLongClick)
-        composeTestRule.onNodeWithText("Pin to table").performClick()
-        waitFor { cards().single { it.athlete.id == "Q561004" }.pinned }
-        assertEquals(CardOverlayUiState.Closed, overlay.state.value)
-
-        composeTestRule.onNode(tableCard("Sunil Chhetri")).performSemanticsAction(SemanticsActions.OnLongClick)
-        composeTestRule.onNodeWithText("Sunil Chhetri is pinned").assertExists()
-        composeTestRule.onNodeWithText("Unpin card").performClick()
-        waitFor { cards().none { it.pinned } }
     }
 }

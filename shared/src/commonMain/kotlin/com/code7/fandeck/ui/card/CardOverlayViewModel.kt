@@ -12,13 +12,14 @@ import com.code7.fandeck.domain.RailRow
 import com.code7.fandeck.domain.TimelineBuilder
 import com.code7.fandeck.domain.railRows
 import com.code7.fandeck.domain.table.key
+import com.code7.fandeck.ui.pin.PinState
+import com.code7.fandeck.ui.pin.PinStepper
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.combine
-import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
@@ -47,15 +48,15 @@ sealed interface CardOverlayUiState {
         val sport: SportConfig?,
         val rows: List<RailRow>,
         val year: Int?,
-        val pinned: Boolean,
+        val pin: PinState,
         val closing: Boolean = false,
     ) : CardOverlayUiState
 }
 
 /**
  * The lifted card (`main.html` screens 4–7): opens an athlete, turns the card to a rail year and
- * back, and closes it. It also saves the pin sheet's choices, for this card or one held on the
- * table. Opening clears the card's badge and records an open signal; a card that stays open for
+ * back, and closes it. Its [pinning] saves the pin for this card or one held on the table or in
+ * search. Opening clears the card's badge and records an open signal; a card that stays open for
  * [dwellMillis] also records a dwell signal, once per opening.
  *
  * [loadAthlete] returns the athlete (featured pack first, then live) or null when it can't be had.
@@ -71,15 +72,16 @@ class CardOverlayViewModel(
     private var opening: Job? = null
     private var dwell: Job? = null
 
-    /** Every pin, for the pin sheet. */
+    /** The one place that steps a pin, for the button on the card, a hold on the table and in search. */
+    val pinning = PinStepper(user, interests, viewModelScope)
+
+    /** Every pin. */
     val pins: StateFlow<List<Pin>> = user.pins.stateIn(viewModelScope, SharingStarted.Eagerly, emptyList())
 
     val state: StateFlow<CardOverlayUiState> =
         combine(card, user.pins) { card, pins ->
             if (card is CardOverlayUiState.Open) {
-                card.copy(
-                    pinned = pins.any { it.key == card.athlete.key },
-                )
+                card.copy(pin = PinState.of(pins.firstOrNull { it.key == card.athlete.key }))
             } else {
                 card
             }
@@ -100,7 +102,7 @@ class CardOverlayViewModel(
                 // Without teams (tennis) the titles are the career, so the rail names them; others count them.
                 val listAwards = athlete.teams.isEmpty() && config?.teamStatKeys?.isEmpty() == true
                 val rows = railRows(TimelineBuilder.build(athlete), listAwards)
-                card.value = CardOverlayUiState.Open(athlete, config, rows, year = null, pinned = false)
+                card.value = CardOverlayUiState.Open(athlete, config, rows, year = null, pin = PinState.OFF)
                 // Started before anything suspends, so a close from here on always cancels it.
                 dwell =
                     launch {
@@ -117,28 +119,6 @@ class CardOverlayViewModel(
 
     /** "Back to today": turns the card back to its front. */
     fun backToToday() = updateOpen { it.copy(year = null) }
-
-    /**
-     * Pins [athlete] with alerts [notify], or changes them on an existing pin. A new pin is an
-     * interest signal. Calls [onFull], saving nothing, when no more cards can be pinned.
-     */
-    fun pin(
-        athlete: Athlete,
-        notify: Boolean,
-        onFull: () -> Unit,
-    ) {
-        viewModelScope.launch {
-            val new = user.pins.first().none { it.key == athlete.key }
-            when {
-                !user.pin(athlete, notify) -> onFull()
-                new -> interests.record(athlete, Signal.PIN)
-            }
-        }
-    }
-
-    fun unpin(athleteId: String) {
-        viewModelScope.launch { user.unpin(athleteId) }
-    }
 
     /**
      * Starts putting the card down: it turns back to its front and drops onto the table. Returns

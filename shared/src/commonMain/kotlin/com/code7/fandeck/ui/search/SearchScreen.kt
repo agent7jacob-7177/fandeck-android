@@ -91,11 +91,9 @@ import androidx.compose.ui.unit.sp
 import androidx.compose.ui.unit.toSize
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.code7.fandeck.data.model.Athlete
-import com.code7.fandeck.data.user.Pin
 import com.code7.fandeck.data.wikidata.SearchHit
 import com.code7.fandeck.domain.table.key
 import com.code7.fandeck.resources.Res
-import com.code7.fandeck.resources.pin_hold_action
 import com.code7.fandeck.resources.search_all_sports
 import com.code7.fandeck.resources.search_clear
 import com.code7.fandeck.resources.search_close
@@ -112,10 +110,10 @@ import com.code7.fandeck.resources.search_unreviewed
 import com.code7.fandeck.resources.table_pick_up
 import com.code7.fandeck.resources.table_sport_filter
 import com.code7.fandeck.ui.card.CardSpot
+import com.code7.fandeck.ui.pin.LocalPinControl
+import com.code7.fandeck.ui.pin.PinSource
+import com.code7.fandeck.ui.pin.pinActionLabel
 import com.code7.fandeck.ui.platform.BackHandler
-import com.code7.fandeck.ui.table.PinRequest
-import com.code7.fandeck.ui.table.PinSheetActions
-import com.code7.fandeck.ui.table.PinSheetHost
 import com.code7.fandeck.ui.table.PinSpec
 import com.code7.fandeck.ui.table.SportChip
 import com.code7.fandeck.ui.table.TableCard
@@ -167,8 +165,8 @@ private object SearchSpec {
 /**
  * Search as an overlay over the table (`main.html` screen 3, task 420): the pill search bar and
  * the results lie on a scrim over the blurred table, which the caller draws. Featured hits are
- * cards; live hits are rows with an initials avatar. Holding a card opens the pin sheet, as on the
- * table: [pins] are the saved pins and [onPin] and [onUnpin] save the sheet's choice.
+ * cards; live hits are rows with an initials avatar. Holding a card steps its pin, as on the
+ * table, through the [LocalPinControl] of the host around it.
  *
  * [onOpenCard] gets the athlete and, for a card, where it lay. Back and the bar's arrow call
  * [onClose], unless [covered] (a card lifted from search is up over it and back puts it down).
@@ -180,36 +178,27 @@ fun SearchScreen(
     onClose: () -> Unit,
     modifier: Modifier = Modifier,
     covered: Boolean = false,
-    pins: List<Pin> = emptyList(),
-    onPin: (athlete: Athlete, notify: Boolean, onFull: () -> Unit) -> Unit = { _, _, _ -> },
-    onUnpin: (String) -> Unit = {},
 ) {
     val state by viewModel.state.collectAsStateWithLifecycle()
-    var held by remember { mutableStateOf<Athlete?>(null) }
     var spot by remember { mutableStateOf<CardSpot?>(null) }
-    val request =
-        held?.let { athlete ->
-            val pin = pins.firstOrNull { it.key == athlete.key }
-            PinRequest(athlete, pinned = pin != null, notify = pin?.notify == true)
-        }
-    BackHandler(enabled = !covered && held == null, onBack = onClose)
-    PinSheetHost(request = request, actions = PinSheetActions(onPin, onUnpin) { held = null }, modifier = modifier) {
-        SearchContent(
-            state = state,
-            onTermChange = viewModel::onTermChange,
-            onRetry = viewModel::retry,
-            onHitClick = { id ->
-                // A card reports its spot just before; a live row has none.
-                onOpenCard(id, spot)
-                spot = null
-            },
-            onSportSelect = viewModel::onSportSelect,
-            onCardSpot = { spot = it },
-            onCardHold = { held = it },
-            onClose = onClose,
-            focus = !covered,
-        )
-    }
+    val pins = LocalPinControl.current
+    BackHandler(enabled = !covered, onBack = onClose)
+    SearchContent(
+        state = state,
+        onTermChange = viewModel::onTermChange,
+        onRetry = viewModel::retry,
+        onHitClick = { id ->
+            // A card reports its spot just before; a live row has none.
+            onOpenCard(id, spot)
+            spot = null
+        },
+        modifier = modifier,
+        onSportSelect = viewModel::onSportSelect,
+        onCardSpot = { spot = it },
+        onCardHold = { pins.step(it, PinSource.HOLD) },
+        onClose = onClose,
+        focus = !covered,
+    )
 }
 
 /**
@@ -486,7 +475,7 @@ private fun SectionLabel(text: String) {
     )
 }
 
-/** A featured hit as a card: a tap lifts it, a hold fills the ring and opens the pin sheet. */
+/** A featured hit as a card: a tap lifts it, a hold fills the ring and steps its pin. */
 @Composable
 private fun ResultCard(
     athlete: Athlete,
@@ -515,7 +504,7 @@ private fun ResultCard(
                         interactionSource = presses,
                         indication = LocalIndication.current,
                         onClickLabel = stringResource(Res.string.table_pick_up),
-                        onLongClickLabel = stringResource(Res.string.pin_hold_action),
+                        onLongClickLabel = pinActionLabel(LocalPinControl.current.stateOf(athlete.key)),
                         onLongClick = { actions.hold(athlete) },
                     ) {
                         spot?.let(actions.spot)

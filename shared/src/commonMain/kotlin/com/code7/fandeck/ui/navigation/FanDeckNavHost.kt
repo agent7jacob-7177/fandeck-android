@@ -59,7 +59,6 @@ fun FanDeckNavHost(
     }
     val sports: SportsViewModel? = factories.sports?.let { viewModel(factory = it) }
     val tableScreen: @Composable () -> Unit = {
-        val pins by overlay.pins.collectAsStateWithLifecycle()
         TableScreen(
             viewModel = table,
             overlayViewModel = overlay,
@@ -72,10 +71,6 @@ fun FanDeckNavHost(
                             onOpenCard = layer.openCard,
                             onClose = closeSearch,
                             covered = layer.covered,
-                            // Holding a result card pins it, as on the table.
-                            pins = pins,
-                            onPin = overlay::pin,
-                            onUnpin = overlay::unpin,
                         )
                     }
                 } else {

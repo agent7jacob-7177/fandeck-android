@@ -20,6 +20,7 @@ import com.code7.fandeck.domain.railRows
 import com.code7.fandeck.ui.A11yChecks.assertNamedTargets
 import com.code7.fandeck.ui.A11yChecks.assertReadsInOrder
 import com.code7.fandeck.ui.A11yChecks.record
+import com.code7.fandeck.ui.pin.PinState
 import com.code7.fandeck.ui.table.TableContent
 import com.code7.fandeck.ui.table.TableOverlayLink
 import com.code7.fandeck.ui.table.TableSamples
@@ -64,7 +65,7 @@ class CardOverlayA11yScreenshotTest {
             sport = sports.first { it.id == messi.sport },
             rows = railRows(TimelineBuilder.build(messi)),
             year = year,
-            pinned = false,
+            pin = PinState.OFF,
         )
 
     @Test
@@ -106,7 +107,7 @@ class CardOverlayA11yScreenshotTest {
         val walk = composeTestRule.assertNamedTargets().record("overlay_front")
         walk.assertReadsInOrder(
             "Close card",
-            "Pin card",
+            "Not pinned. Pin with alerts",
             "Photo: Bryan Berlin",
             "CC BY-SA 4.0",
             "Soccer",
@@ -127,7 +128,7 @@ class CardOverlayA11yScreenshotTest {
         val walk = composeTestRule.assertNamedTargets().record("overlay_2009")
         walk.assertReadsInOrder(
             "Close card",
-            "Pin card",
+            "Not pinned. Pin with alerts",
             "2009",
             "FC Barcelona",
             "520, APPEARANCES",
@@ -154,13 +155,13 @@ class CardOverlayA11yScreenshotTest {
                 sport = multiSports.first { it.id == kohli.sport },
                 rows = railRows(TimelineBuilder.build(kohli)),
                 year = null,
-                pinned = false,
+                pin = PinState.OFF,
             )
         show(darkTheme = true, state)
         val walk = composeTestRule.assertNamedTargets().record("overlay_cricket")
         walk.assertReadsInOrder(
             "Close card",
-            "Pin card",
+            "Not pinned. Pin with alerts",
             "Cricket",
             "VIRAT KOHLI",
             "Runs: 28,867 · Test 9,230 · ODI 15,449 · T20I 4,188",
@@ -182,13 +183,13 @@ class CardOverlayA11yScreenshotTest {
                 sport = multiSports.first { it.id == alcaraz.sport },
                 rows = railRows(TimelineBuilder.build(alcaraz)),
                 year = null,
-                pinned = false,
+                pin = PinState.OFF,
             )
         show(darkTheme = true, state)
         val walk = composeTestRule.assertNamedTargets().record("overlay_tennis_font2")
         walk.assertReadsInOrder(
             "Close card",
-            "Pin card",
+            "Not pinned. Pin with alerts",
             "Tennis",
             "Carlos Alcaraz",
             "7 Grand Slam titles: Australian 1, French 2, Wimbledon 2, US 2",

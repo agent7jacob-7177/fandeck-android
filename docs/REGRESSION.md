@@ -157,7 +157,7 @@ Test ids are `Modifier.testTag` names in kebab case, prefixed by screen (`table-
 **Also check (full run):** pinning from the lifted card's pin button and from a search result; the 21st pin is refused ("You can pin up to 20 cards").
 **Platform:** the same on both.
 **Tablet/iPad:** the sheet is centred and at most 640 dp wide. Rotate after dropping a card: it stays on the same part of the table, fully visible.
-**Covered by:** `PinSheetTest`, `CardOverlayTest`, `TableSpotTest`, `UserRepositoryTest`, `TableViewModelTest`, `PinSheetScreenshotTest`.
+**Covered by:** `PinStepperTest`, `PinHostTest`, `PinButtonScreenshotTest`, `CardOverlayTest`, `TableSpotTest`, `UserRepositoryTest`, `TableViewModelTest`.
 
 ### R6. Deal again and move cards
 
@@ -218,7 +218,7 @@ Test ids are `Modifier.testTag` names in kebab case, prefixed by screen (`table-
 
 1. Hold a card, turn on "Tell me when the stats change", answer the permission prompt, and pin.
 2. Repeat with a clean install and deny the permission.
-3. Turn notifications off in system settings and open the pin sheet.
+3. Turn notifications off in system settings and tap the pin button (it saves "alerts off" and a snackbar offers "Settings").
 4. When an alert arrives: tap it; on another, use "Unpin". Try both with the app closed.
 
 **Expected**
@@ -229,13 +229,13 @@ Test ids are `Modifier.testTag` names in kebab case, prefixed by screen (`table-
 
 **Platform:** Android asks for the permission on API 33 and later only, and has a "Pinned cards" channel. iOS asks the first time, and the system chooses when the daily check runs.
 **Tablet/iPad:** nothing extra.
-**Covered by:** `PinSheetTest`, `PinnedStatsWorkerTest`, `PinnedStatsScheduleTest`, `StatsDiffTest`, `MainActivityTest`, `NavHostTest` (linked card). Nothing covers the iOS notification code.
+**Covered by:** `PinHostTest`, `PinnedStatsWorkerTest`, `PinnedStatsScheduleTest`, `StatsDiffTest`, `MainActivityTest`, `NavHostTest` (linked card). Nothing covers the iOS notification code.
 
 ### R10. Rotation, window size and tablet layout
 
 **Data:** bundled only.
 
-1. On the table, rotate. Repeat with a card lifted on a year face, with search open and with a pin sheet open.
+1. On the table, rotate. Repeat with a card lifted on a year face, with search open and with the "Unpinned" snackbar showing.
 2. Background the app and return.
 3. iPad: run in Split View or Stage Manager and resize. Android: use split screen.
 

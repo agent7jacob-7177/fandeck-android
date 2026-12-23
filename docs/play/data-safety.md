@@ -36,7 +36,7 @@ Links opened in the system browser, only when the user taps them: the photo's Co
 |---|---|---|
 | INTERNET | app manifest:4 | Live search, photos, daily content updates |
 | ACCESS_NETWORK_STATE | app manifest:5, shared manifest | Shows the "Offline" state (`S/data/net/Online.kt`) and WorkManager network constraint |
-| POST_NOTIFICATIONS | app manifest:6 | Pinned-card alerts; requested at runtime only when the user turns alerts on (`S/ui/table/PinSheet.kt:188`) |
+| POST_NOTIFICATIONS | app manifest:6 | Pinned-card alerts; requested at runtime only when the user steps a pin to "alerts on" (`S/ui/pin/PinStepper.kt`, asked by `PinHost`) |
 | WAKE_LOCK | WorkManager (library) | Keeps the device awake while a background job runs |
 | RECEIVE_BOOT_COMPLETED | WorkManager (library) | Reschedules the daily jobs after reboot |
 | FOREGROUND_SERVICE | WorkManager (library) | Declared by `SystemForegroundService`; no `foregroundServiceType` in the merged manifest, and the app code starts no foreground service. UNVERIFIED: Play may ask about it; check in Console pre-launch report |

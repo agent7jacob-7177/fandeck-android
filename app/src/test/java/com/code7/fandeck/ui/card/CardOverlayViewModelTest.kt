@@ -9,6 +9,7 @@ import com.code7.fandeck.data.user.FanDeckDatabase
 import com.code7.fandeck.data.user.InterestKind
 import com.code7.fandeck.data.user.InterestRepository
 import com.code7.fandeck.data.user.UserRepository
+import com.code7.fandeck.ui.pin.PinState
 import com.code7.fandeck.ui.withClearedViewModel
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.ExperimentalCoroutinesApi
@@ -128,12 +129,12 @@ class CardOverlayViewModelTest {
                     vm.state.value is CardOverlayUiState.Open
             }
 
-            waitFor { (vm.state.value as? CardOverlayUiState.Open)?.pinned == true }
+            waitFor { (vm.state.value as? CardOverlayUiState.Open)?.pin == PinState.QUIET }
             val open = vm.open()
             assertEquals(messi, open.athlete)
             assertEquals("soccer", open.sport?.id)
             assertNull(open.year)
-            assertTrue(open.pinned)
+            assertEquals(PinState.QUIET, open.pin)
             // Most recent year first (task 417), back to the birth year.
             // Most recent year first (task 417), back to the first career year (no birth row, task 427).
             assertEquals(2003, open.rows.last().year)
@@ -243,43 +244,32 @@ class CardOverlayViewModelTest {
         }
 
     @Test
-    fun `a pin is saved and recorded once, its alerts change, and it unpins`() =
+    fun `a pin steps through alerts and quiet to off, and is recorded once`() =
         test { vm ->
             vm.open(messi.id)
-            assertFalse(opened(vm).pinned)
+            assertEquals(PinState.OFF, opened(vm).pin)
 
-            vm.pin(messi, notify = false) { error("not full") }
-            waitFor { vm.open().pinned }
-            assertFalse(
+            vm.pinning.tap(messi)
+            waitFor { vm.open().pin == PinState.ALERTS }
+            assertTrue(
                 vm.pins.value
                     .single()
                     .notify,
             )
             weightIs(4.0) // open 1 + pin 3
 
-            vm.pin(messi, notify = true) { error("not full") }
-            waitFor {
+            vm.pinning.tap(messi)
+            waitFor { vm.open().pin == PinState.QUIET }
+            assertFalse(
                 vm.pins.value
                     .single()
-                    .notify
-            }
+                    .notify,
+            )
             weightIs(4.0) // changing the alerts is not a new pin
 
-            vm.unpin(messi.id)
-            waitFor { !vm.open().pinned }
+            vm.pinning.tap(messi)
+            waitFor { vm.open().pin == PinState.OFF }
             assertTrue(now { user.pins.first() }.isEmpty())
-        }
-
-    @Test
-    fun `a pin over the limit is refused`() =
-        test { vm ->
-            now {
-                repeat(UserRepository.MAX_PINS) { user.pin(messi.copy(id = "Q$it-other"), notify = false) }
-            }
-            var full = false
-            vm.pin(messi, notify = false) { full = true }
-            waitFor { full }
-            assertTrue(now { user.pins.first() }.none { it.athleteId == messi.id })
         }
 
     @Test

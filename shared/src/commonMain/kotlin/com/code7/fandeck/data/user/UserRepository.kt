@@ -53,6 +53,8 @@ data class Pin(
     val spot: TableSpot? = null,
 )
 
+// One entry point per pin column, plus taking a pin out whole and putting it back (Undo).
+@Suppress("TooManyFunctions")
 class UserRepository(
     private val dao: UserDao,
     private val now: () -> Long = { currentTimeMillis() },
@@ -84,6 +86,15 @@ class UserRepository(
     ): Boolean = dao.pin(favorite(athlete, notify), MAX_PINS)
 
     suspend fun unpin(id: String) = dao.remove(id)
+
+    /**
+     * Unpins [id] and returns its row whole (null when it was not pinned), for [restore]. The row
+     * is the stored entity, so a column added later is carried along without a change here.
+     */
+    suspend fun takeOut(id: String): Favorite? = dao.takeOut(id)
+
+    /** Puts a row from [takeOut] back. Returns false when [MAX_PINS] other cards are pinned now. */
+    suspend fun restore(row: Favorite): Boolean = dao.restore(row, MAX_PINS)
 
     /** A null [slot] frees the position. Does nothing when [id] is not pinned. */
     suspend fun setSlot(

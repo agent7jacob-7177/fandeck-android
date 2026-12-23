@@ -115,7 +115,6 @@ import com.code7.fandeck.resources.interest_banner_show
 import com.code7.fandeck.resources.interest_overflow
 import com.code7.fandeck.resources.interest_overflow_why
 import com.code7.fandeck.resources.interest_reset
-import com.code7.fandeck.resources.pin_hold_action
 import com.code7.fandeck.resources.sports_overflow
 import com.code7.fandeck.resources.table_card_back_letter
 import com.code7.fandeck.resources.table_cards
@@ -137,6 +136,12 @@ import com.code7.fandeck.ui.card.CardOverlayUiState
 import com.code7.fandeck.ui.card.CardOverlayViewModel
 import com.code7.fandeck.ui.card.CardSpot
 import com.code7.fandeck.ui.layout.tabletWidth
+import com.code7.fandeck.ui.pin.LocalPinControl
+import com.code7.fandeck.ui.pin.PinControl
+import com.code7.fandeck.ui.pin.PinHost
+import com.code7.fandeck.ui.pin.PinSource
+import com.code7.fandeck.ui.pin.PinState
+import com.code7.fandeck.ui.pin.pinActionLabel
 import com.code7.fandeck.ui.platform.blurSupported
 import com.code7.fandeck.ui.platform.boldHtml
 import com.code7.fandeck.ui.platform.smallestScreenWidthDp
@@ -603,7 +608,7 @@ internal object TableGeometry {
  * The table with the card overlay over it. Tapping a card lifts it from its spot; closing the
  * overlay puts the card down on the table ([TableViewModel.putDown]). A card opened elsewhere
  * (search, a deep link) is lifted with [CardOverlayViewModel.open] and lands on the table too.
- * Holding a table card, or the overlay's pin button, opens the pin sheet.
+ * Holding a table card, or the overlay's pin button, steps its pin.
  *
  * While [search] is set, it is drawn over the table, which blurs and drops its top bar (task 420);
  * a card opened from it lifts over search, and closing that card puts it down and calls
@@ -649,7 +654,7 @@ fun TableScreen(
     }
 }
 
-/** [TableScreen] under the deck sheet: the table, the card overlay, and the pin and interest sheets. */
+/** [TableScreen] under the deck sheet: the table, the card overlay, the pin control and the interest sheet. */
 @Composable
 private fun TableWithSheets(
     viewModel: TableViewModel,
@@ -669,18 +674,17 @@ private fun TableWithSheets(
     val liftedId = liftedId(overlay)
     SideEffect { viewModel.lifted = overlay != CardOverlayUiState.Closed }
     val closingId = (overlay as? CardOverlayUiState.Open)?.takeIf { it.closing }?.athlete?.key
-    var pinId by rememberSaveable { mutableStateOf<String?>(null) }
-    val pinRequest = rememberPinRequest(pinId, state, overlayViewModel)
     var why by rememberSaveable { mutableStateOf(false) }
     InterestSheetHost(interestSheet(state).takeIf { why }, viewModel::resetInterests, { why = false }, reduceMotion) {
-        PinSheetHost(pinRequest, PinSheetActions(overlayViewModel::pin, overlayViewModel::unpin) { pinId = null }) {
+        PinHost(overlayViewModel.pinning) {
+            val pins = LocalPinControl.current
             CardOverlay(
                 state = overlay,
                 actions =
                     overlayActions(
                         overlayViewModel,
                         close = closeCard(overlayViewModel, viewModel) { if (search != null) onSearchDone() },
-                        pin = { pinId = (overlay as? CardOverlayUiState.Open)?.athlete?.key },
+                        pin = { stepOpenCard(overlay, pins) },
                     ) { origin = null },
                 origin = origin,
                 target = closingId?.let { spots[it] },
@@ -700,7 +704,7 @@ private fun TableWithSheets(
                         }
                     },
                     onDismissNotice = viewModel::dismissNotice,
-                    onCardHold = { id -> if (overlay == CardOverlayUiState.Closed) pinId = id },
+                    onCardHold = { id -> holdCard(state, overlay, id, pins) },
                     onKeepSlot = viewModel::keepSlot,
                     onKeepSpot = viewModel::keepSpot,
                     onSportChoose = viewModel::chooseSport,
@@ -758,7 +762,26 @@ private fun liftedId(overlay: CardOverlayUiState): String? =
         CardOverlayUiState.Closed -> null
     }
 
-/** The overlay's actions: [close] puts the card down, [pin] opens the pin sheet, [dropped] follows the landing. */
+/** The overlay's pin button steps the lifted card's pin. */
+private fun stepOpenCard(
+    overlay: CardOverlayUiState,
+    pins: PinControl,
+) {
+    (overlay as? CardOverlayUiState.Open)?.let { pins.step(it.athlete, PinSource.BUTTON) }
+}
+
+/** Holding table card [id] steps its pin, unless a card is lifted. */
+private fun holdCard(
+    table: TableUiState,
+    overlay: CardOverlayUiState,
+    id: String,
+    pins: PinControl,
+) {
+    val card = (table as? TableUiState.Dealt)?.cards?.firstOrNull { it.athlete.key == id }
+    if (overlay == CardOverlayUiState.Closed && card != null) pins.step(card.athlete, PinSource.HOLD)
+}
+
+/** The overlay's actions: [close] puts the card down, [pin] steps the card's pin, [dropped] follows the landing. */
 private fun overlayActions(
     overlayViewModel: CardOverlayViewModel,
     close: () -> Unit,
@@ -810,22 +833,6 @@ class TableInterestActions(
     val about: (() -> Unit)? = null,
     val settings: (() -> Unit)? = null,
 )
-
-/** The pin sheet for athlete [id], as the table or the lifted card shows them; null for no sheet. */
-@Composable
-private fun rememberPinRequest(
-    id: String?,
-    table: TableUiState,
-    overlayViewModel: CardOverlayViewModel,
-): PinRequest? {
-    val overlay by overlayViewModel.state.collectAsStateWithLifecycle()
-    val pins by overlayViewModel.pins.collectAsStateWithLifecycle()
-    val athlete =
-        (table as? TableUiState.Dealt)?.cards?.firstOrNull { it.athlete.key == id }?.athlete
-            ?: (overlay as? CardOverlayUiState.Open)?.athlete?.takeIf { it.key == id }
-    val pin = pins.firstOrNull { it.key == id }
-    return athlete?.let { PinRequest(it, pinned = pin != null, notify = pin?.notify == true) }
-}
 
 /**
  * What the table shares with the card overlay: whether to show its [topBar] (the overlay has its
@@ -1233,8 +1240,7 @@ private fun CardList(
     val listLabel = stringResource(Res.string.table_cards)
     val dealAgainLabel = stringResource(Res.string.table_deal_again)
     val pickUp = stringResource(Res.string.table_pick_up)
-    val pinLabel = stringResource(Res.string.pin_hold_action)
-    // A card is held for longer than the system's long press before the pin sheet opens.
+    // A card is held for longer than the system's long press before its pin steps.
     val system = LocalViewConfiguration.current
     val holding =
         remember(system) {
@@ -1281,7 +1287,7 @@ private fun CardList(
                                     interactionSource = presses,
                                     indication = LocalIndication.current,
                                     onClickLabel = pickUp,
-                                    onLongClickLabel = pinLabel,
+                                    onLongClickLabel = holdLabel(id, card.pinned),
                                     onLongClick = { actions.cardHold(card.athlete.key) },
                                 ) { actions.cardClick(card.athlete.key) },
                     )
@@ -1290,6 +1296,13 @@ private fun CardList(
         }
     }
 }
+
+/** The accessibility action of a held card: its pin's next step. [pinned] is the table's view when no host is above. */
+@Composable
+private fun holdLabel(
+    key: String,
+    pinned: Boolean,
+): String = pinActionLabel(LocalPinControl.current.stateOf(key, if (pinned) PinState.QUIET else PinState.OFF))
 
 /** A card's place on the table: where it lies, its turn in deal order, and its spot for the overlay. */
 private fun Modifier.tableSlot(
