@@ -1,0 +1,999 @@
+{
+ "by": "local read + Sonnet second read, task 2065",
+ "totals": {
+  "cards": 60,
+  "approved": 60,
+  "held": 0,
+  "items_kept": 237,
+  "items_fixed": 19,
+  "items_dropped": 29,
+  "cards_changed": 31
+ },
+ "cards": [
+  {
+   "id": "Q889130",
+   "name": "Matthew Stafford",
+   "card": "approve",
+   "note": "",
+   "kept": 5,
+   "fixed": [],
+   "dropped": [
+    {
+     "type": "fact",
+     "text": "Matthew Stafford was traded to the Los Angeles Rams in 2021 after parting ways with the Detroit Lions.",
+     "cat": "other",
+     "reason": "repeats event 2 (trade to Rams)"
+    },
+    {
+     "type": "event",
+     "text": "Stafford agreed to contract terms to become the first overall pick of the 2009 NFL draft.",
+     "cat": "other",
+     "reason": "repeats fact 0 (first overall pick)"
+    },
+    {
+     "type": "event",
+     "text": "Stafford led the league in passing yards and touchdowns for the first time in his career.",
+     "cat": "other",
+     "reason": "repeats fact 3"
+    }
+   ]
+  },
+  {
+   "id": "Q18207047",
+   "name": "Myles Garrett",
+   "card": "approve",
+   "note": "",
+   "kept": 5,
+   "fixed": [],
+   "dropped": []
+  },
+  {
+   "id": "Q56860229",
+   "name": "Joe Burrow",
+   "card": "approve",
+   "note": "",
+   "kept": 3,
+   "fixed": [
+    {
+     "type": "event",
+     "text": "Burrow led the NFL in 2024 with 4,918 passing yards and 43 touchdown passes.",
+     "changed": {
+      "text": [
+       "Burrow finished the 2024 season with a career-best 4,918 passing yards and 43 touchdowns, leading the NFL in both statistics.",
+       "Burrow led the NFL in 2024 with 4,918 passing yards and 43 touchdown passes."
+      ],
+      "date": [
+       "2024-12-22",
+       "2024"
+      ]
+     },
+     "cat": "other",
+     "reason": "date is not in quote; career-best can go out of date"
+    }
+   ],
+   "dropped": [
+    {
+     "type": "event",
+     "text": "Burrow signed a five-year, $275 million contract extension, becoming the highest-paid player in NFL history on an annual basis.",
+     "cat": "other",
+     "reason": "repeats fact 2"
+    }
+   ]
+  },
+  {
+   "id": "Q16729768",
+   "name": "Derrick Henry",
+   "card": "approve",
+   "note": "",
+   "kept": 3,
+   "fixed": [],
+   "dropped": [
+    {
+     "type": "fact",
+     "text": "Derrick Henry is the only player to have rushed for at least 2,000 yards in a season at the high school, college, and professional levels.",
+     "cat": "other",
+     "reason": "present-tense only claim; replaced with a lasting version"
+    }
+   ]
+  },
+  {
+   "id": "Q45189411",
+   "name": "A. J. Brown",
+   "card": "approve",
+   "note": "",
+   "kept": 6,
+   "fixed": [],
+   "dropped": []
+  },
+  {
+   "id": "Q53038696",
+   "name": "DK Metcalf",
+   "card": "approve",
+   "note": "",
+   "kept": 4,
+   "fixed": [],
+   "dropped": [
+    {
+     "type": "fact",
+     "text": "Metcalf made four catches for 89 yards in his first regular season game, on September 8, 2019.",
+     "cat": "other",
+     "reason": "repeats event 0 (debut 89 yards)"
+    }
+   ]
+  },
+  {
+   "id": "Q57313601",
+   "name": "CeeDee Lamb",
+   "card": "approve",
+   "note": "",
+   "kept": 3,
+   "fixed": [],
+   "dropped": []
+  },
+  {
+   "id": "Q313381",
+   "name": "Tom Brady",
+   "card": "approve",
+   "note": "",
+   "kept": 1,
+   "fixed": [],
+   "dropped": [
+    {
+     "type": "fact",
+     "text": "Brady holds the record for the most Super Bowl appearances with 10.",
+     "cat": "other",
+     "reason": "replaced with Super Bowl LV version that has its date context"
+    },
+    {
+     "type": "fact",
+     "text": "Brady is the only quarterback to win a Super Bowl in three separate decades.",
+     "cat": "other",
+     "reason": "present-tense only claim; replaced with a past version"
+    },
+    {
+     "type": "fact",
+     "text": "Brady holds the record for the most Super Bowl MVP awards with five.",
+     "cat": "other",
+     "reason": "present-tense record"
+    }
+   ]
+  },
+  {
+   "id": "Q954184",
+   "name": "Deion Sanders",
+   "card": "approve",
+   "note": "",
+   "kept": 5,
+   "fixed": [
+    {
+     "type": "fact",
+     "text": "Deion Sanders became the first athlete to play in both a Super Bowl and a World Series.",
+     "changed": {
+      "text": [
+       "Deion Sanders was the only athlete to play in both a Super Bowl and a World Series.",
+       "Deion Sanders became the first athlete to play in both a Super Bowl and a World Series."
+      ]
+     },
+     "cat": "other",
+     "reason": "was the only reads as if no longer true"
+    }
+   ],
+   "dropped": []
+  },
+  {
+   "id": "Q15267489",
+   "name": "Aaron Donald",
+   "card": "approve",
+   "note": "",
+   "kept": 2,
+   "fixed": [
+    {
+     "type": "fact",
+     "text": "Donald played 10 seasons for the Rams, retired, and then returned to the team in 2026.",
+     "changed": {
+      "text": [
+       "Donald retired in 2023 after 10 seasons with the Rams before returning in 2026.",
+       "Donald played 10 seasons for the Rams, retired, and then returned to the team in 2026."
+      ]
+     },
+     "cat": "other",
+     "reason": "retirement was announced in 2024, so retired in 2023 misleads"
+    }
+   ],
+   "dropped": [
+    {
+     "type": "fact",
+     "text": "Donald won the NFL Defensive Player of the Year award three times, a record for the position.",
+     "cat": "other",
+     "reason": "present-perfect record with no date; dated facts added"
+    },
+    {
+     "type": "event",
+     "text": "Aaron Donald announced his retirement from the NFL.",
+     "cat": "other",
+     "reason": "repeats fact 1 (retirement)"
+    }
+   ]
+  },
+  {
+   "id": "Q115492436",
+   "name": "Puka Nacua",
+   "card": "approve",
+   "note": "",
+   "kept": 4,
+   "fixed": [],
+   "dropped": []
+  },
+  {
+   "id": "Q7836292",
+   "name": "Travis Kelce",
+   "card": "approve",
+   "note": "",
+   "kept": 5,
+   "fixed": [
+    {
+     "type": "fact",
+     "text": "In 2020, Kelce set a single-season record for a tight end with 1,416 receiving yards.",
+     "changed": {
+      "text": [
+       "Kelce holds the NFL record for most receiving yards by a tight end in a single season with 1,416 yards set in 2020.",
+       "In 2020, Kelce set a single-season record for a tight end with 1,416 receiving yards."
+      ]
+     },
+     "cat": "other",
+     "reason": "present-tense record reworded as dated past event"
+    }
+   ],
+   "dropped": [
+    {
+     "type": "event",
+     "text": "Travis Kelce was selected by the Kansas City Chiefs in the third round (63rd pick overall) of the 2013 NFL draft.",
+     "cat": "other",
+     "reason": "repeats fact 0"
+    }
+   ]
+  },
+  {
+   "id": "Q108576604",
+   "name": "Jaxon Smith-Njigba",
+   "card": "approve",
+   "note": "",
+   "kept": 3,
+   "fixed": [],
+   "dropped": [
+    {
+     "type": "event",
+     "text": "Smith-Njigba recorded 15 receptions for 240 yards against Nebraska, setting a single-game school record for receptions.",
+     "cat": "other",
+     "reason": "repeats fact 0 (15-reception record)"
+    },
+    {
+     "type": "event",
+     "text": "Smith-Njigba broke the Seahawks single-season receiving yard record against the Tennessee Titans.",
+     "cat": "other",
+     "reason": "repeats fact 2 (team season yardage record)"
+    }
+   ]
+  },
+  {
+   "id": "Q71605297",
+   "name": "Brock Purdy",
+   "card": "approve",
+   "note": "",
+   "kept": 3,
+   "fixed": [],
+   "dropped": []
+  },
+  {
+   "id": "Q16235552",
+   "name": "Cooper Kupp",
+   "card": "approve",
+   "note": "",
+   "kept": 5,
+   "fixed": [],
+   "dropped": []
+  },
+  {
+   "id": "Q24809702",
+   "name": "Lamar Jackson",
+   "card": "approve",
+   "note": "",
+   "kept": 2,
+   "fixed": [
+    {
+     "type": "fact",
+     "text": "Jackson won the NFL Most Valuable Player award twice.",
+     "changed": {
+      "text": [
+       "Jackson is a two-time recipient of the NFL Most Valuable Player award.",
+       "Jackson won the NFL Most Valuable Player award twice."
+      ]
+     },
+     "cat": "other",
+     "reason": "lasting wording; was a recipient suggests it was lost"
+    }
+   ],
+   "dropped": []
+  },
+  {
+   "id": "Q56651156",
+   "name": "Amon-Ra St. Brown",
+   "card": "approve",
+   "note": "",
+   "kept": 3,
+   "fixed": [
+    {
+     "type": "fact",
+     "text": "In 2022, St. Brown became the youngest receiver in Lions history to reach 1,000 receiving yards in a season.",
+     "changed": {
+      "text": [
+       "St. Brown is the youngest receiver in Lions' franchise history to accumulate 1,000 receiving yards in a single season.",
+       "In 2022, St. Brown became the youngest receiver in Lions history to reach 1,000 receiving yards in a season."
+      ]
+     },
+     "cat": "other",
+     "reason": "present tense; season added from quote"
+    }
+   ],
+   "dropped": []
+  },
+  {
+   "id": "Q16149402",
+   "name": "Davante Adams",
+   "card": "approve",
+   "note": "",
+   "kept": 3,
+   "fixed": [
+    {
+     "type": "event",
+     "text": "Adams was ruled out for 6 to 10 weeks with a muscle injury in October 2026.",
+     "changed": {
+      "text": [
+       "Adams suffered a ruptured semitendinosus and was ruled out for 6–10 weeks.",
+       "Adams was ruled out for 6 to 10 weeks with a muscle injury in October 2026."
+      ]
+     },
+     "cat": "other",
+     "reason": "plain English"
+    }
+   ],
+   "dropped": [
+    {
+     "type": "fact",
+     "text": "Adams is the only player in NFL history to lead the league in receiving touchdowns with three different teams.",
+     "cat": "other",
+     "reason": "present-tense only claim; dated version added"
+    }
+   ]
+  },
+  {
+   "id": "Q42165049",
+   "name": "Nick Bosa",
+   "card": "approve",
+   "note": "",
+   "kept": 3,
+   "fixed": [],
+   "dropped": []
+  },
+  {
+   "id": "Q7539",
+   "name": "Peyton Manning",
+   "card": "approve",
+   "note": "",
+   "kept": 3,
+   "fixed": [],
+   "dropped": [
+    {
+     "type": "fact",
+     "text": "Manning holds the NFL record for most MVP awards.",
+     "cat": "other",
+     "reason": "present-tense record; dated facts added"
+    }
+   ]
+  },
+  {
+   "id": "Q348011",
+   "name": "Joe Montana",
+   "card": "approve",
+   "note": "",
+   "kept": 5,
+   "fixed": [
+    {
+     "type": "fact",
+     "text": "Across four Super Bowl games, Montana set the career record for passer rating with 127.8.",
+     "changed": {
+      "text": [
+       "Montana holds the Super Bowl record for the highest passer rating at 127.8.",
+       "Across four Super Bowl games, Montana set the career record for passer rating with 127.8."
+      ]
+     },
+     "cat": "other",
+     "reason": "present-tense record; keeps career limit"
+    }
+   ],
+   "dropped": []
+  },
+  {
+   "id": "Q38952",
+   "name": "Drew Brees",
+   "card": "approve",
+   "note": "",
+   "kept": 4,
+   "fixed": [
+    {
+     "type": "fact",
+     "text": "Brees broke Johnny Unitas's 52-year-old record for consecutive games with a touchdown pass.",
+     "changed": {
+      "text": [
+       "He holds the record for consecutive games with a touchdown pass, breaking Johnny Unitas's 52-year-old record.",
+       "Brees broke Johnny Unitas's 52-year-old record for consecutive games with a touchdown pass."
+      ]
+     },
+     "cat": "other",
+     "reason": "present tense; keeps what was broken"
+    }
+   ],
+   "dropped": []
+  },
+  {
+   "id": "Q809097",
+   "name": "Barry Sanders",
+   "card": "approve",
+   "note": "",
+   "kept": 7,
+   "fixed": [],
+   "dropped": []
+  },
+  {
+   "id": "Q27049069",
+   "name": "Sam Darnold",
+   "card": "approve",
+   "note": "",
+   "kept": 4,
+   "fixed": [],
+   "dropped": []
+  },
+  {
+   "id": "Q27966578",
+   "name": "Josh Allen",
+   "card": "approve",
+   "note": "",
+   "kept": 5,
+   "fixed": [
+    {
+     "type": "event",
+     "text": "Allen made his first regular season appearance in a 2018 game against the Baltimore Ravens.",
+     "changed": {
+      "text": [
+       "Allen made his first regular season appearance against the Baltimore Ravens after being benched starter Nathan Peterman.",
+       "Allen made his first regular season appearance in a 2018 game against the Baltimore Ravens."
+      ]
+     },
+     "cat": "other",
+     "reason": "original is garbled; no need to mention the benching"
+    }
+   ],
+   "dropped": []
+  },
+  {
+   "id": "Q64010450",
+   "name": "Bo Nix",
+   "card": "approve",
+   "note": "",
+   "kept": 3,
+   "fixed": [],
+   "dropped": [
+    {
+     "type": "fact",
+     "text": "Nix started 61 games between Auburn and Oregon, which is the most in NCAA history for a quarterback.",
+     "cat": "other",
+     "reason": "record with no date in item quote; dated version added"
+    }
+   ]
+  },
+  {
+   "id": "Q27734163",
+   "name": "Justin Herbert",
+   "card": "approve",
+   "note": "",
+   "kept": 5,
+   "fixed": [
+    {
+     "type": "event",
+     "text": "In 2016, Herbert became Oregon's first true freshman since 1983 to start at quarterback.",
+     "changed": {
+      "text": [
+       "Herbert started his first college game against the Washington Huskies, becoming the first true freshman at Oregon to start at quarterback since 1983.",
+       "In 2016, Herbert became Oregon's first true freshman since 1983 to start at quarterback."
+      ]
+     },
+     "cat": "other",
+     "reason": "was a first college start, not clearly first college game"
+    }
+   ],
+   "dropped": [
+    {
+     "type": "event",
+     "text": "Herbert was named to his first Pro Bowl after becoming the first Chargers quarterback to throw for over 5,000 yards.",
+     "cat": "other",
+     "reason": "repeats fact 1"
+    }
+   ]
+  },
+  {
+   "id": "Q14950655",
+   "name": "Baker Mayfield",
+   "card": "approve",
+   "note": "",
+   "kept": 3,
+   "fixed": [],
+   "dropped": [
+    {
+     "type": "fact",
+     "text": "Mayfield is the leader in playoff passer rating with at least 150 attempts.",
+     "cat": "other",
+     "reason": "present-tense record with no date"
+    },
+    {
+     "type": "event",
+     "text": "Mayfield won the Heisman Trophy.",
+     "cat": "other",
+     "reason": "repeats fact 0 (Heisman)"
+    }
+   ]
+  },
+  {
+   "id": "Q104856413",
+   "name": "C. J. Stroud",
+   "card": "approve",
+   "note": "",
+   "kept": 4,
+   "fixed": [
+    {
+     "type": "fact",
+     "text": "Stroud became the youngest quarterback to win a playoff game in NFL history.",
+     "changed": {
+      "text": [
+       "Stroud is the youngest quarterback to win a playoff game in NFL history.",
+       "Stroud became the youngest quarterback to win a playoff game in NFL history."
+      ]
+     },
+     "cat": "other",
+     "reason": "present tense"
+    }
+   ],
+   "dropped": [
+    {
+     "type": "event",
+     "text": "Stroud was selected by the Houston Texans with the second overall pick in the 2023 NFL draft.",
+     "cat": "other",
+     "reason": "repeats fact 0"
+    }
+   ]
+  },
+  {
+   "id": "Q104531137",
+   "name": "Bijan Robinson",
+   "card": "approve",
+   "note": "",
+   "kept": 3,
+   "fixed": [],
+   "dropped": []
+  },
+  {
+   "id": "Q69807017",
+   "name": "Justin Jefferson",
+   "card": "approve",
+   "note": "",
+   "kept": 4,
+   "fixed": [],
+   "dropped": []
+  },
+  {
+   "id": "Q27671277",
+   "name": "T. J. Watt",
+   "card": "approve",
+   "note": "",
+   "kept": 4,
+   "fixed": [
+    {
+     "type": "fact",
+     "text": "Watt reached 100 career sacks in 109 games, a pace only Reggie White had beaten.",
+     "changed": {
+      "text": [
+       "Watt is the second-fastest player in NFL history to record 100 career sacks, behind Reggie White.",
+       "Watt reached 100 career sacks in 109 games, a pace only Reggie White had beaten."
+      ]
+     },
+     "cat": "other",
+     "reason": "present tense reworded as past event"
+    }
+   ],
+   "dropped": []
+  },
+  {
+   "id": "Q462925",
+   "name": "Randy Moss",
+   "card": "approve",
+   "note": "",
+   "kept": 4,
+   "fixed": [],
+   "dropped": []
+  },
+  {
+   "id": "Q505423",
+   "name": "Jerry Rice",
+   "card": "approve",
+   "note": "",
+   "kept": 5,
+   "fixed": [],
+   "dropped": [
+    {
+     "type": "fact",
+     "text": "Rice retired shortly before the start of the 2005 regular season.",
+     "cat": "other",
+     "reason": "more than 4 facts; least interesting"
+    }
+   ]
+  },
+  {
+   "id": "Q63350170",
+   "name": "Maxx Crosby",
+   "card": "approve",
+   "note": "",
+   "kept": 2,
+   "fixed": [],
+   "dropped": [
+    {
+     "type": "fact",
+     "text": "Crosby was traded to the Baltimore Ravens on March 7, 2026, but the deal was voided after he failed his physical.",
+     "cat": "other",
+     "reason": "turns on a failed physical (health); trade never happened"
+    }
+   ]
+  },
+  {
+   "id": "Q19667998",
+   "name": "Patrick Mahomes",
+   "card": "approve",
+   "note": "",
+   "kept": 5,
+   "fixed": [],
+   "dropped": []
+  },
+  {
+   "id": "Q21621996",
+   "name": "Christian McCaffrey",
+   "card": "approve",
+   "note": "",
+   "kept": 5,
+   "fixed": [],
+   "dropped": []
+  },
+  {
+   "id": "Q106993197",
+   "name": "Jaxson Dart",
+   "card": "approve",
+   "note": "",
+   "kept": 4,
+   "fixed": [],
+   "dropped": []
+  },
+  {
+   "id": "Q79416176",
+   "name": "Bryce Young",
+   "card": "approve",
+   "note": "",
+   "kept": 6,
+   "fixed": [],
+   "dropped": []
+  },
+  {
+   "id": "Q16235747",
+   "name": "Dak Prescott",
+   "card": "approve",
+   "note": "",
+   "kept": 4,
+   "fixed": [
+    {
+     "type": "fact",
+     "text": "Prescott set a Cowboys franchise record with 42 completions in a 29–23 victory.",
+     "changed": {
+      "text": [
+       "Prescott holds the franchise record for completions in a single game with 42.",
+       "Prescott set a Cowboys franchise record with 42 completions in a 29–23 victory."
+      ]
+     },
+     "cat": "other",
+     "reason": "present-tense record"
+    }
+   ],
+   "dropped": []
+  },
+  {
+   "id": "Q100193610",
+   "name": "Jahmyr Gibbs",
+   "card": "approve",
+   "note": "",
+   "kept": 3,
+   "fixed": [],
+   "dropped": []
+  },
+  {
+   "id": "Q46351183",
+   "name": "Micah Parsons",
+   "card": "approve",
+   "note": "",
+   "kept": 2,
+   "fixed": [
+    {
+     "type": "fact",
+     "text": "Parsons joined Reggie White as the second player with at least 12 sacks in each of his first four NFL seasons.",
+     "changed": {
+      "text": [
+       "Parsons recorded 12 sacks in each of his first four NFL seasons, joining Reggie White as one of only two players in NFL history to achieve this.",
+       "Parsons joined Reggie White as the second player with at least 12 sacks in each of his first four NFL seasons."
+      ]
+     },
+     "cat": "other",
+     "reason": "only two can go out of date"
+    }
+   ],
+   "dropped": [
+    {
+     "type": "event",
+     "text": "Parsons signed a multi-year extension with Warner Bros. Discovery to become president of their American football digital sports media division, B/R Gridiron.",
+     "cat": "other",
+     "reason": "media business role, not sport"
+    }
+   ]
+  },
+  {
+   "id": "Q99707767",
+   "name": "Aidan Hutchinson",
+   "card": "approve",
+   "note": "",
+   "kept": 5,
+   "fixed": [],
+   "dropped": []
+  },
+  {
+   "id": "Q73966581",
+   "name": "Patrick Surtain II",
+   "card": "approve",
+   "note": "",
+   "kept": 6,
+   "fixed": [],
+   "dropped": []
+  },
+  {
+   "id": "Q1334384",
+   "name": "Rob Gronkowski",
+   "card": "approve",
+   "note": "",
+   "kept": 5,
+   "fixed": [
+    {
+     "type": "fact",
+     "text": "Gronkowski set a Patriots franchise record with 79 receiving touchdowns.",
+     "changed": {
+      "text": [
+       "He holds the Patriots franchise record for total receiving touchdowns with 79.",
+       "Gronkowski set a Patriots franchise record with 79 receiving touchdowns."
+      ]
+     },
+     "cat": "other",
+     "reason": "present-tense record; held would say it is gone"
+    },
+    {
+     "type": "event",
+     "text": "Gronkowski was selected by the New England Patriots in the second round of the 2010 NFL draft with the 42nd overall pick.",
+     "changed": {
+      "date": [
+       "2010-04-24",
+       "2010"
+      ]
+     },
+     "cat": "other",
+     "reason": "event date day is not in the article; year only"
+    }
+   ],
+   "dropped": []
+  },
+  {
+   "id": "Q123653630",
+   "name": "Cam Skattebo",
+   "card": "approve",
+   "note": "",
+   "kept": 3,
+   "fixed": [],
+   "dropped": [
+    {
+     "type": "event",
+     "text": "Skattebo was selected by the New York Giants in the fourth round (105th overall) of the 2025 NFL draft.",
+     "cat": "other",
+     "reason": "repeats fact 1; date is wrong"
+    }
+   ]
+  },
+  {
+   "id": "Q108602387",
+   "name": "Kenneth Walker III",
+   "card": "approve",
+   "note": "",
+   "kept": 4,
+   "fixed": [],
+   "dropped": []
+  },
+  {
+   "id": "Q108878513",
+   "name": "Caleb Williams",
+   "card": "approve",
+   "note": "",
+   "kept": 4,
+   "fixed": [],
+   "dropped": []
+  },
+  {
+   "id": "Q113363657",
+   "name": "Drake Maye",
+   "card": "approve",
+   "note": "",
+   "kept": 4,
+   "fixed": [],
+   "dropped": []
+  },
+  {
+   "id": "Q123411920",
+   "name": "Fernando Mendoza",
+   "card": "approve",
+   "note": "",
+   "kept": 4,
+   "fixed": [],
+   "dropped": [
+    {
+     "type": "fact",
+     "text": "Mendoza transferred from the California Golden Bears to the Indiana Hoosiers in December 2024.",
+     "cat": "other",
+     "reason": "repeats another item"
+    }
+   ]
+  },
+  {
+   "id": "Q14951064",
+   "name": "Mike Evans",
+   "card": "approve",
+   "note": "",
+   "kept": 6,
+   "fixed": [],
+   "dropped": []
+  },
+  {
+   "id": "Q21620839",
+   "name": "Saquon Barkley",
+   "card": "approve",
+   "note": "",
+   "kept": 4,
+   "fixed": [],
+   "dropped": []
+  },
+  {
+   "id": "Q26923572",
+   "name": "Jalen Hurts",
+   "card": "approve",
+   "note": "",
+   "kept": 3,
+   "fixed": [
+    {
+     "type": "event",
+     "text": "Hurts made his first NFL start, leading the Eagles to a 24–21 win over the New Orleans Saints.",
+     "changed": {
+      "date": [
+       "2020-12-08",
+       "2020-12"
+      ]
+     },
+     "cat": "other",
+     "reason": "Dec 8 is when he was named starter, not the game day"
+    }
+   ],
+   "dropped": [
+    {
+     "type": "fact",
+     "text": "Hurts married Bryonna \"Bry\" Rivera Burrows on June 14, 2025.",
+     "cat": "other",
+     "reason": "marriage"
+    }
+   ]
+  },
+  {
+   "id": "Q29558759",
+   "name": "George Kittle",
+   "card": "approve",
+   "note": "",
+   "kept": 2,
+   "fixed": [
+    {
+     "type": "fact",
+     "text": "Kittle was a first-team All-Pro in 2019 and 2023.",
+     "changed": {
+      "text": [
+       "Kittle is a seven-time Pro Bowler who earned first-team All-Pro honors in 2019 and 2023.",
+       "Kittle was a first-team All-Pro in 2019 and 2023."
+      ]
+     },
+     "cat": "other",
+     "reason": "dropped undated Pro Bowl count"
+    }
+   ],
+   "dropped": []
+  },
+  {
+   "id": "Q302581",
+   "name": "Aaron Rodgers",
+   "card": "approve",
+   "note": "",
+   "kept": 4,
+   "fixed": [],
+   "dropped": []
+  },
+  {
+   "id": "Q42225228",
+   "name": "Trevor Lawrence",
+   "card": "approve",
+   "note": "",
+   "kept": 2,
+   "fixed": [],
+   "dropped": [
+    {
+     "type": "fact",
+     "text": "Lawrence married Marissa Mowry on April 10, 2021.",
+     "cat": "other",
+     "reason": "marriage"
+    },
+    {
+     "type": "event",
+     "text": "Lawrence led Clemson to a 44–16 victory over Alabama in the 2019 College Football Playoff National Championship game.",
+     "cat": "other",
+     "reason": "repeats another item"
+    }
+   ]
+  },
+  {
+   "id": "Q66825384",
+   "name": "Jayden Daniels",
+   "card": "approve",
+   "note": "",
+   "kept": 3,
+   "fixed": [],
+   "dropped": []
+  },
+  {
+   "id": "Q71605348",
+   "name": "Ja'Marr Chase",
+   "card": "approve",
+   "note": "",
+   "kept": 5,
+   "fixed": [],
+   "dropped": []
+  },
+  {
+   "id": "Q90415917",
+   "name": "Tyler Shough",
+   "card": "approve",
+   "note": "",
+   "kept": 5,
+   "fixed": [],
+   "dropped": []
+  },
+  {
+   "id": "Q944845",
+   "name": "Trent Williams",
+   "card": "approve",
+   "note": "",
+   "kept": 6,
+   "fixed": [],
+   "dropped": []
+  }
+ ]
+}

@@ -1,0 +1,161 @@
+{
+  "id": "Q123375539",
+  "sport": "baseball",
+  "reviewed": true,
+  "name": "Nick Kurtz",
+  "description": "American baseball player (born 2003)",
+  "birth_date": "2003-03-12",
+  "birth_place": "Lancaster",
+  "countries": [
+    "United States"
+  ],
+  "positions": [
+    "first baseman"
+  ],
+  "intro": {
+    "text": "Nicholas Jeffrey Kurtz, nicknamed \"Big Amish\", is an American professional baseball first baseman for the Athletics of Major League Baseball (MLB). He played college baseball for the Wake Forest Demon Deacons and was selected by the Athletics in the first round of the 2024 MLB draft. He made his MLB debut in 2025 and was named American League Rookie of the Year. Kurtz was named to his first All-Star game in 2026.",
+    "source_url": "https://en.wikipedia.org/wiki/Nick_Kurtz",
+    "licence": "CC BY-SA 4.0"
+  },
+  "teams": [
+    {
+      "team_id": "Q7960910",
+      "team_name": "Wake Forest Demon Deacons baseball",
+      "kind": "club",
+      "start": "2022",
+      "end": "2024",
+      "loan": false,
+      "stats": {}
+    },
+    {
+      "team_id": "Q504339",
+      "team_name": "Athletics",
+      "kind": "club",
+      "start": "2025",
+      "loan": false,
+      "stats": {}
+    }
+  ],
+  "awards": [
+    {
+      "name": "MLB All-Star",
+      "year": "2026"
+    },
+    {
+      "name": "AL Rookie of the Year",
+      "year": "2025"
+    },
+    {
+      "name": "Silver Slugger Award",
+      "year": "2025"
+    }
+  ],
+  "facts": [
+    {
+      "text": "Kurtz left Wake Forest University as the program's all-time leader in walks with 189.",
+      "source_url": "https://en.wikipedia.org/wiki/Nick_Kurtz"
+    },
+    {
+      "text": "Kurtz was named the American League Rookie of the Year in 2025.",
+      "source_url": "https://en.wikipedia.org/wiki/Nick_Kurtz"
+    },
+    {
+      "text": "Kurtz signed with the Oakland Athletics on July 22, 2024, receiving a $7 million signing bonus.",
+      "source_url": "https://en.wikipedia.org/wiki/Nick_Kurtz"
+    }
+  ],
+  "events": [],
+  "links": {
+    "wikipedia": "https://en.wikipedia.org/wiki/Nick_Kurtz",
+    "instagram": "nickkurtz_8"
+  },
+  "sources": [
+    "https://www.wikidata.org/wiki/Q123375539",
+    "https://en.wikipedia.org/wiki/Nick_Kurtz"
+  ],
+  "review": {
+    "status": "approved",
+    "flags": [
+      "no_photo",
+      "teams: Wake Forest Demon Deacons baseball 2022–2024 is only on Wikidata",
+      "awards: Major League Baseball Rookie of the Year Award (1) is only on Wikidata and left out",
+      "record_claim"
+    ],
+    "evidence": [
+      {
+        "type": "fact",
+        "text": "Nick Kurtz was selected fourth overall by the Oakland Athletics in the 2024 MLB draft.",
+        "quote": "the Oakland Athletics selected him in the first round, with the fourth overall selection.",
+        "rejected": true
+      },
+      {
+        "type": "fact",
+        "text": "Kurtz left Wake Forest University as the program's all-time leader in walks with 189.",
+        "quote": "Kurtz left Wake Forest as the program's all-time leader in walks (189)."
+      },
+      {
+        "type": "fact",
+        "text": "In July 2025, Kurtz became the first rookie in MLB history to hit four home runs in a single game.",
+        "quote": "Kurtz became the first rookie in MLB history and the first Athletics player to hit four home runs in a game",
+        "rejected": true
+      },
+      {
+        "type": "fact",
+        "text": "Kurtz was named the American League Rookie of the Year in 2025.",
+        "quote": "Kurtz was named AL Rookie of the Year in 2025."
+      },
+      {
+        "type": "event",
+        "text": "Kurtz signed with the Oakland Athletics after being drafted, receiving a $7 million signing bonus.",
+        "quote": "On July 22, 2024, Kurtz signed with Oakland, receiving a $7 million signing bonus.",
+        "rejected": true,
+        "reason": "check: same quote as a kept fact"
+      },
+      {
+        "type": "event",
+        "text": "Kurtz made his MLB debut against the Texas Rangers, going 1-for-4 with an RBI single.",
+        "quote": "He made his MLB debut two days later against the Texas Rangers, where he went 1-for-4 with an RBI single.",
+        "rejected": true
+      },
+      {
+        "type": "event",
+        "text": "Kurtz tied Shawn Green's MLB record for total bases in a game with 19 while hitting four home runs.",
+        "quote": "The other two hits were a double and a single, thus tying Shawn Green's 23-year-old MLB record for total bases in a game with 19.",
+        "rejected": true
+      },
+      {
+        "type": "event",
+        "text": "Kurtz reached base for the 48th straight game, tying Mark McGwire's 1996 Athletics record for longest on-base streak.",
+        "quote": "On May 25, Kurtz reached base for the 48th straight game which tied Mark McGwire in 1996 for the longest on-base streak in Athletics history.",
+        "rejected": true
+      },
+      {
+        "type": "event",
+        "text": "Kurtz was placed on the 10-day injured list with a right thumb strain, causing him to miss the All-Star Game.",
+        "quote": "However, on July 11, Kurtz announced that he would not be able to participate in the All-Star Game after the Athletics placed him on the 10-day IL with a right thumb strain.",
+        "rejected": true
+      },
+      {
+        "type": "fact",
+        "text": "Kurtz signed with the Oakland Athletics on July 22, 2024, receiving a $7 million signing bonus.",
+        "quote": "On July 22, 2024, Kurtz signed with Oakland, receiving a $7 million signing bonus."
+      }
+    ],
+    "checked_by": "machine check (check_extra.py) after quote match + local-model support check",
+    "approved_by": "local read + Sonnet second read, task 2065"
+  },
+  "career_stats": [
+    {
+      "scope": "MLB",
+      "stats": {
+        "batting_average": ".275",
+        "home_runs": "57",
+        "rbi": "155"
+      },
+      "as_of": "2026",
+      "through": "2026",
+      "source_url": "https://en.wikipedia.org/wiki/Nick_Kurtz",
+      "revid": 1391556449
+    }
+  ]
+}
