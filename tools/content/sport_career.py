@@ -1,0 +1,384 @@
+#!/usr/bin/env python3
+"""Teams, honours, country and position from the English Wikipedia infobox, for the five sports besides soccer.
+
+Usage (prints what would be set; fetch.py calls `enrich` for --sport cricket|basketball|tennis|baseball|american_football):
+    python3 tools/content/sport_career.py basketball "LeBron James"
+
+docs/DATA_FORMAT.md section 5 (teams, awards, positions), 5c (the award names a card profile counts), 5d.
+
+- Teams (not tennis): the infobox's team rows with their years, each team link resolved to a Wikidata QID.
+- Honours: every line of the infobox's honours list that names years becomes one award per year, with the
+  names the card profiles count ("NBA All-Star", "MLB All-Star", "Pro Bowl"...). Tennis: each Grand Slam title
+  is an award with its year, and `countries` replaces teams.
+- Position: from the infobox when Wikidata has none usable (through `wikidata_map.normalise_positions`).
+- Against Wikidata: where both have the same team or award and differ, the infobox wins and a review flag
+  names the difference. A date the infobox does not give is never filled in.
+
+Templates (`{{nbay|2008|end}}`, `{{NFL Year|2017|2025}}`, `{{POL}}`) are expanded by MediaWiki's own
+`expandtemplates`, so the years are the ones a reader sees.
+"""
+from __future__ import annotations
+
+import re
+import sys
+import urllib.parse
+from pathlib import Path
+from typing import Callable
+
+sys.path.insert(0, str(Path(__file__).parent))
+import sport_stats  # noqa: E402
+from career_stats import _post, fetch_wikitext  # noqa: E402
+from sport_stats import infobox, plain  # noqa: E402
+from wikidata_map import date_key, normalise_positions, team_kind  # noqa: E402
+
+SPORTS = ("cricket", "basketball", "tennis", "baseball", "american_football")
+# sport_stats.infobox knows no basketball box: its basketball reader works on the statistics table instead.
+sport_stats.BOX.setdefault("basketball", r"basketball biography")
+
+SLAMS = {"australian_open": "Australian Open", "french_open": "French Open",
+         "wimbledon": "Wimbledon", "us_open": "US Open"}
+
+# Infobox label (lower case, as a reader sees it) to the award name a card profile counts (section 5c).
+CANON = {
+    "basketball": {
+        "nba champion": "NBA champion", "wnba champion": "WNBA champion",
+        "nba most valuable player": "NBA Most Valuable Player", "nba mvp": "NBA Most Valuable Player",
+        "wnba most valuable player": "WNBA Most Valuable Player", "wnba mvp": "WNBA Most Valuable Player",
+        "nba all-star": "NBA All-Star", "wnba all-star": "WNBA All-Star",
+    },
+    "baseball": {
+        "mlb all-star": "MLB All-Star", "world series champion": "World Series champion",
+        "al mvp": "American League Most Valuable Player",
+        "american league mvp": "American League Most Valuable Player",
+        "american league most valuable player": "American League Most Valuable Player",
+        "nl mvp": "National League Most Valuable Player",
+        "national league mvp": "National League Most Valuable Player",
+        "national league most valuable player": "National League Most Valuable Player",
+    },
+    "american_football": {
+        "super bowl champion": "Super Bowl champion", "pro bowl": "Pro Bowl",
+        "nfl defensive player of the year": "NFL Defensive Player of the Year",
+    },
+}
+LEAGUES = ("MLB", "NPB")
+
+
+# ---------------------------------------------------------------------------
+# MediaWiki
+# ---------------------------------------------------------------------------
+
+def expand_templates(text: str) -> str:
+    """`text` with every template replaced by what it renders as (still wikitext)."""
+    data = _post({"action": "expandtemplates", "text": text, "prop": "wikitext", "format": "json", "formatversion": 2})
+    return data["expandtemplates"]["wikitext"]
+
+
+def resolve_qids(titles: list[str]) -> dict[str, str]:
+    """{page title: Wikidata QID} for the titles that have one (redirects followed)."""
+    out: dict[str, str] = {}
+    wanted = list(dict.fromkeys(titles))
+    for start in range(0, len(wanted), 50):
+        asked = wanted[start:start + 50]
+        data = _post({"action": "query", "prop": "pageprops", "ppprop": "wikibase_item", "redirects": 1,
+                      "titles": "|".join(asked), "format": "json", "formatversion": 2})
+        source: dict[str, str] = {}
+        for step in data["query"].get("normalized", []) + data["query"].get("redirects", []):
+            source[step["to"]] = source.get(step["from"], step["from"])
+        for page in data["query"]["pages"]:
+            qid = page.get("pageprops", {}).get("wikibase_item")
+            title = source.get(page["title"], page["title"])
+            if qid and title in asked:
+                out[title] = qid
+    return out
+
+
+# ---------------------------------------------------------------------------
+# Reading the infobox
+# ---------------------------------------------------------------------------
+
+def wanted_params(sport: str, params: dict[str, str]) -> dict[str, str]:
+    """The infobox parameters that carry teams, honours, country and position."""
+    keep = {"position", "role", "country", "highlights", "awards", "teams", "past_teams", *SLAMS}
+    pattern = re.compile(r"(?:club|year|years|team)\d+")
+    return {k: v for k, v in params.items() if v.strip() and (k in keep or pattern.fullmatch(k))}
+
+
+def expand_params(params: dict[str, str], expand: Callable[[str], str]) -> dict[str, str]:
+    """One `expand` call for all parameters, split again by marker lines."""
+    sent = "".join(f"\n@@{k}@@\n{v}" for k, v in params.items())
+    parts = re.split(r"^@@(\w+)@@$", expand(sent), flags=re.M)
+    return {parts[i]: parts[i + 1].strip() for i in range(1, len(parts) - 1, 2)}
+
+
+def clean(text: str) -> str:
+    """Rendered wikitext as one line of text: no footnote markers, no flag images."""
+    text = re.sub(r"'\"`UNIQ--.*?-QINU`\"'", "", text)
+    text = re.sub(r"\[\[(?:File|Image):[^\]]*\]\]", "", text, flags=re.I)
+    return plain(text).strip(" ,;")
+
+
+def first_link(text: str) -> str | None:
+    """The page a team entry links to, without a #section."""
+    text = re.sub(r"\[\[(?:File|Image):[^\]]*\]\]", "", text, flags=re.I)
+    m = re.search(r"\[\[([^\[\]|#]+)", text)
+    return " ".join(m[1].split()) if m else None
+
+
+def roman(text: str) -> int | None:
+    values = {"I": 1, "V": 5, "X": 10, "L": 50, "C": 100}
+    if not re.fullmatch(r"[IVXLC]+", text):
+        return None
+    total = 0
+    for a, b in zip(text, text[1:] + " "):
+        total += -values[a] if values.get(b, 0) > values[a] else values[a]
+    return total
+
+
+def years_of(text: str, problems: list[str], label: str = "") -> list[str]:
+    """Every year named in `text` ("2005–2026", "2018, 2021–2026"), ranges spelled out, in order, once each."""
+    text = text.replace("−", "–").replace("—", "–")
+    years: list[int] = []
+    for m in re.finditer(r"(?<!\d)((?:19|20)\d\d)(?![\ds])(?:\s*–\s*(\d{4}|\d{2})(?![\ds]))?", text):
+        start, end = int(m[1]), m[2]
+        if end and len(end) == 2:
+            problems.append(f"{label}: season range '{m[0]}' is not read")
+        elif end and int(end) >= start:
+            years += range(start, int(end) + 1)
+        else:
+            years.append(start)
+    return [str(y) for y in dict.fromkeys(years)]
+
+
+def honours(sport: str, text: str, problems: list[str]) -> list[dict]:
+    """Awards, one per year, from the honours list of an expanded infobox."""
+    canon = CANON.get(sport, {})
+    out: list[dict] = []
+    section = None
+    skipping = False
+    for line in text.splitlines():
+        line = line.strip()
+        if line.startswith(";"):
+            section = clean(line.lstrip(";:")) or None
+            skipping = bool(re.search(r"record|college|ncaa|international|olympic", section or "", re.I))
+            continue
+        if not line.startswith("*") or skipping:
+            continue
+        body = clean(line.lstrip("* "))
+        m = re.match(r"(?:(\d+)\s*[×xX]\s*|(Two|Three|Four|Five)\s+)?(.*?)\s*\(([^()]*)\)$", body)
+        if not m:
+            continue
+        count = int(m[1]) if m[1] else {"Two": 2, "Three": 3, "Four": 4, "Five": 5}.get(m[2] or "", 0)
+        label, inner = m[3], m[4]
+        if re.search(r"January|February|March|April|May|June|July|August|September|October|November|December", inner):
+            continue
+        parts = re.split(r"\s*[,;]\s*", inner)
+        if sport == "american_football" and "Super Bowl" in label and all(roman(p) for p in parts):
+            years = [str(1966 + roman(p)) for p in parts]  # Super Bowl N is played in the season of 1966 + N
+        else:
+            years = years_of(inner, problems, label)
+        if not years:
+            continue
+        if sport == "baseball" and label.lower() == "all-star":
+            name = f"{section if section in LEAGUES else 'MLB'} All-Star"
+        else:
+            name = canon.get(label.lower()) or label
+        if count and count != len(years):
+            problems.append(f"{name}: the infobox says {count}×, but names {len(years)} years")
+        out += [{"name": name, "year": y} for y in years if {"name": name, "year": y} not in out]
+    return out
+
+
+def slam_titles(params: dict[str, str]) -> list[dict]:
+    """A title is a "W (year, year)" entry of the Grand Slam rows."""
+    out = []
+    for key, tournament in SLAMS.items():
+        text = clean(params.get(key, ""))
+        for m in re.finditer(r"(?<![A-Za-z])W\s*\(([^)]*)\)", text):
+            out += [{"name": f"{tournament} champion", "year": y} for y in years_of(m[1], [])]
+    return out
+
+
+def team_rows(sport: str, params: dict[str, str]) -> list[tuple[str, str | None, str]]:
+    """(link target or name, display text, years text) per team row."""
+    rows: list[tuple[str, str | None, str]] = []
+    if sport in ("cricket", "basketball"):
+        names = ("club", "year") if sport == "cricket" else ("team", "years")
+        for i in range(1, 30):
+            team, years = params.get(f"{names[0]}{i}", ""), params.get(f"{names[1]}{i}", "")
+            if team and (link := first_link(team) or clean(team)):
+                rows.append((link, clean(team), clean(years)))
+    elif sport in ("baseball", "american_football"):
+        for line in (params.get("teams") or params.get("past_teams") or "").splitlines():
+            if not line.strip().startswith("*"):
+                if line.strip().startswith(";") and re.search(r"minor|coach|manager|staff", line, re.I):
+                    break
+                continue
+            m = re.match(r"\*\s*(.*?)\s*(?:\(([^()]*)\))?\s*$", line.strip())
+            if m and (link := first_link(m[1]) or clean(m[1])):
+                rows.append((link, clean(m[1]), clean(m[2] or "")))
+    return rows
+
+
+def spell_years(text: str) -> tuple[str | None, str | None]:
+    """"2003–2010" as ("2003", "2010"); "2026–present" as ("2026", None); "2008" as ("2008", "2008")."""
+    text = text.replace("−", "–").replace("—", "–")
+    m = re.match(r"\s*((?:19|20)\d\d)(?:\s*–\s*((?:19|20)\d\d|\d\d(?!\d)|present|current))?", text, re.I)
+    if not m:
+        return None, None
+    end = (m[2] or m[1]).lower()
+    if end in ("present", "current"):
+        return m[1], None
+    if len(end) == 2:  # "1999–00": the next year of that century
+        end = m[1][:2] + end
+        end = end if int(end) >= int(m[1]) else str(int(end) + 100)
+    return m[1], end
+
+
+def infobox_teams(sport: str, params: dict[str, str], qids: dict[str, str], problems: list[str]) -> list[dict]:
+    spells = []
+    for link, shown, years in team_rows(sport, params):
+        qid = qids.get(link)
+        if not qid:
+            problems.append(f"team '{shown or link}': no Wikidata item for '{link}'")
+            continue
+        name = re.sub(r"\s*\([^)]*\)$", "", link)
+        spell = {"team_id": qid, "team_name": name, "kind": team_kind(name)}
+        start, end = spell_years(years)
+        if start:
+            spell["start"] = start
+            if end:
+                spell["end"] = end
+        spell |= {"loan": False, "stats": {}}
+        spells.append(spell)
+    return spells
+
+
+def read(sport: str, wikitext: str, expand: Callable[[str], str] = expand_templates,
+         resolve: Callable[[list[str]], dict[str, str]] = resolve_qids) -> tuple[dict, list[str]]:
+    """What the infobox says: {"teams", "awards", "countries", "positions"} (keys only when read) and problems."""
+    problems: list[str] = []
+    raw = infobox(sport, wikitext)
+    if raw is None:
+        return {}, [f"no {sport} infobox"]
+    params = expand_params(wanted_params(sport, raw), expand)
+    out: dict = {}
+    if sport == "tennis":
+        out["awards"] = slam_titles(params)
+        country = clean(params.get("country", ""))
+        if country:
+            out["countries"] = [country]
+    else:
+        out["awards"] = honours(sport, params.get("highlights") or params.get("awards") or "", problems)
+        rows = team_rows(sport, params)
+        qids = resolve([link for link, _, _ in rows]) if rows else {}
+        out["teams"] = infobox_teams(sport, params, qids, problems)
+    labels = [clean(p) for p in re.split(r"/|,|<br\s*/?>|\band\b", params.get("position") or params.get("role") or "")]
+    out["positions"] = normalise_positions([p for p in labels if p], sport)
+    return out, problems
+
+
+# ---------------------------------------------------------------------------
+# Against Wikidata
+# ---------------------------------------------------------------------------
+
+def _span(spell: dict) -> str:
+    return f"{spell.get('start', '?')}–{spell.get('end', 'present' if spell.get('start') else '?')}"
+
+
+def merge_teams(wikidata: list[dict], infobox_spells: list[dict], flags: list[str]) -> list[dict]:
+    """Infobox spells win where both sources have the team; Wikidata-only teams stay, and every difference is flagged."""
+    by_id: dict[str, list[dict]] = {}
+    for spell in wikidata:
+        by_id.setdefault(spell["team_id"], []).append(spell)
+    out: list[dict] = []
+    seen: set[str] = set()
+    for qid in dict.fromkeys(s["team_id"] for s in infobox_spells):
+        mine = [s for s in infobox_spells if s["team_id"] == qid]
+        theirs = by_id.get(qid)
+        seen.add(qid)
+        if theirs is None:
+            flags += [f"teams: {s['team_name']} {_span(s)} is only in the infobox" for s in mine]
+        elif len(mine) != len(theirs):
+            flags.append(f"teams: {mine[0]['team_name']} has {len(mine)} spell(s) in the infobox "
+                         f"({', '.join(map(_span, mine))}) and {len(theirs)} on Wikidata ({', '.join(map(_span, theirs))})")
+        else:
+            for a, b in zip(mine, sorted(theirs, key=lambda s: date_key(s.get("start")))):
+                if (a.get("start"), a.get("end")) != (b.get("start", "")[:4] or None, b.get("end", "")[:4] or None):
+                    flags.append(f"teams: {a['team_name']} is {_span(a)} in the infobox, {_span(b)} on Wikidata")
+                else:  # the same years: keep Wikidata's finer dates ("2010-07-10")
+                    a |= {k: b[k] for k in ("start", "end") if k in b}
+                a["team_name"], a["loan"] = b["team_name"], b.get("loan", False)
+        out += mine
+    for qid, spells in by_id.items():
+        if qid not in seen and infobox_spells:
+            flags += [f"teams: {s['team_name']} {_span(s)} is only on Wikidata" for s in spells]
+        if qid not in seen:
+            out += spells
+    return sorted(out, key=lambda s: date_key(s.get("start")))
+
+
+def merge_awards(sport: str, wikidata: list[dict], infobox_awards: list[dict], flags: list[str]) -> list[dict]:
+    mine: dict[str, list[str]] = {}
+    for a in infobox_awards:
+        mine.setdefault(a["name"], []).append(a["year"])
+    theirs: dict[str, list[dict]] = {}
+    for a in wikidata:
+        theirs.setdefault(a["name"], []).append(a)
+    counted = set(CANON.get(sport, {}).values()) | {f"{t} champion" for t in SLAMS.values()}
+    out = [{"name": n, "year": y} for n, years in mine.items() for y in sorted(years)]
+    for name, entries in theirs.items():
+        if name in mine:
+            a, b = sorted(set(mine[name])), sorted({e["year"][:4] for e in entries if e.get("year")})
+            if b and a != b:
+                flags.append(f"awards: {name} is {', '.join(a)} in the infobox, {', '.join(b)} on Wikidata")
+        else:
+            out += entries
+            if name in counted and infobox_awards:
+                flags.append(f"awards: {name} is only on Wikidata ({len(entries)})")
+    return out
+
+
+def enrich(athlete: dict, sport: str, page: dict, expand: Callable[[str], str] = expand_templates,
+           resolve: Callable[[list[str]], dict[str, str]] = resolve_qids) -> list[str]:
+    """Set teams, awards, countries and positions of a Wikidata-mapped athlete from the Wikipedia page; return review flags."""
+    flags: list[str] = []
+    found, problems = read(sport, page["wikitext"], expand, resolve)
+    known = normalise_positions(athlete.get("positions", []), sport)
+    athlete["positions"] = known or found.get("positions", [])
+    if known and found.get("positions") and not set(known) & set(found["positions"]):
+        flags.append(f"positions: {', '.join(found['positions'])} in the infobox, {', '.join(known)} on Wikidata")
+    if not found:
+        return [f"infobox: {p}" for p in problems]
+    if "teams" in found:
+        athlete["teams"] = merge_teams(athlete.get("teams", []), found["teams"], flags) if found["teams"] else athlete.get("teams", [])
+    elif sport == "tennis":
+        athlete["teams"] = []
+    if found.get("awards"):
+        athlete["awards"] = merge_awards(sport, athlete.get("awards", []), found["awards"], flags)
+    if found.get("countries") and found["countries"] != athlete.get("countries"):
+        if athlete.get("countries"):
+            flags.append(f"countries: {', '.join(found['countries'])} in the infobox, {', '.join(athlete['countries'])} on Wikidata")
+        athlete["countries"] = found["countries"]
+    url = "https://en.wikipedia.org/wiki/" + urllib.parse.quote(page["title"].replace(" ", "_"))
+    if url not in athlete.setdefault("sources", []):
+        athlete["sources"].append(url)
+    return flags + [f"infobox: {p}" for p in problems]
+
+
+def enrich_from_wikipedia(athlete: dict, sport: str, title: str) -> list[str]:
+    """`enrich` with the live article (cached under content/.cache/career_stats)."""
+    return enrich(athlete, sport, fetch_wikitext(title, sleep=1.0))
+
+
+def main(argv: list[str]) -> None:
+    import json
+    sport, titles = argv[0], argv[1:]
+    for title in titles:
+        page = fetch_wikitext(title)
+        athlete = {"positions": [], "teams": [], "awards": [], "countries": []}
+        flags = enrich(athlete, sport, page)
+        print(json.dumps({"title": title, **athlete, "flags": flags}, ensure_ascii=False))
+
+
+if __name__ == "__main__":
+    main(sys.argv[1:])
