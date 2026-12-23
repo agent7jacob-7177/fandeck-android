@@ -15,6 +15,7 @@ import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
 import androidx.navigation.compose.rememberNavController
 import androidx.navigation.toRoute
+import com.code7.fandeck.domain.table.key
 import com.code7.fandeck.ui.about.AboutScreen
 import com.code7.fandeck.ui.card.CardOverlayUiState
 import com.code7.fandeck.ui.card.CardOverlayViewModel
@@ -122,7 +123,7 @@ private fun lift(
     overlay: CardOverlayViewModel,
 ) {
     val current = overlay.state.value
-    val up = current is CardOverlayUiState.Open && current.athlete.id == id && !current.closing
+    val up = current is CardOverlayUiState.Open && current.athlete.key == id && !current.closing
     if (up) return
     overlay.close()?.let(table::putDown)
     overlay.dropped()

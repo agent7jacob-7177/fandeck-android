@@ -21,9 +21,14 @@ data class DeckOptions(
 
 /** Which athletes a deck deals, and what the deck choice offers. Pure, so the rules are tested alone. */
 object Decks {
-    /** The featured deal's pool: reviewed featured athletes only (PLAN.md section 11, decision 3). */
-    fun featured(packs: Collection<Pack>): List<Athlete> =
-        packs.flatMap { it.athletes }.filter { it.reviewed }.distinctBy { it.id }
+    /**
+     * The featured deal's pool: reviewed featured athletes only (PLAN.md section 11, decision 3), those
+     * of the featured sport packs [sportPacks] after the soccer ones. A person is one card per sport.
+     */
+    fun featured(
+        packs: Collection<Pack>,
+        sportPacks: Collection<Pack> = emptyList(),
+    ): List<Athlete> = (packs + sportPacks).flatMap { it.athletes }.filter { it.reviewed }.distinctBy { it.key }
 
     /**
      * Everything that can be chosen besides the featured deck, by id: the installed extra packs, and
@@ -79,10 +84,11 @@ object Decks {
         choice: DeckChoice,
         featured: Collection<Pack>,
         extras: Map<String, Pack>,
+        featuredSportPacks: Collection<Pack> = emptyList(),
     ): List<Athlete> {
         val deck = effective(choice, extras)
-        val pack = deck.packId?.let(extras::get) ?: return featured(featured)
-        return PackMerge.deck(pack, deck.team, featured).ifEmpty { featured(featured) }
+        val pack = deck.packId?.let(extras::get) ?: return featured(featured, featuredSportPacks)
+        return PackMerge.deck(pack, deck.team, featured).ifEmpty { featured(featured, featuredSportPacks) }
     }
 
     /**

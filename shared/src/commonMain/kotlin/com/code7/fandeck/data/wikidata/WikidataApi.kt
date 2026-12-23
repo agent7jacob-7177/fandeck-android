@@ -1,5 +1,6 @@
 package com.code7.fandeck.data.wikidata
 
+import com.code7.fandeck.domain.table.CardKey
 import kotlinx.coroutines.CancellationException
 import kotlinx.serialization.json.Json
 import kotlinx.serialization.json.JsonArray
@@ -15,7 +16,12 @@ data class SearchHit(
     val id: String,
     val label: String,
     val description: String?,
-)
+    /** The sport of a pack athlete's hit; null for a live hit, whose sport is not known. */
+    val sport: String? = null,
+) {
+    /** The card this hit stands for (a `CardKey`); a live hit is a bare QID. */
+    val key: String get() = CardKey.of(sport ?: "soccer", id)
+}
 
 /**
  * API client for Wikidata operations (see docs/DATA_FORMAT.md section 8).

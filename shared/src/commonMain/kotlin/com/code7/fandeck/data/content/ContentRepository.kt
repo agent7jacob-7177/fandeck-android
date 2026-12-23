@@ -295,9 +295,9 @@ internal fun ContentRepository.sportPacksInOrder(): List<Pack> =
 fun ContentRepository.athletes(): List<Athlete> =
     PackMerge.athletes(packs.value.values, extraPacks.value, sportPacksInOrder())
 
-/** The pack athlete with [id]: featured first, then the extra packs; null when no pack has it. */
-fun ContentRepository.packAthlete(id: String): Athlete? =
-    PackMerge.athlete(id, packs.value.values, extraPacks.value, sportPacksInOrder())
+/** The pack athlete named by [key] (a `CardKey`): featured first, then the extra packs; null when no pack has it. */
+fun ContentRepository.packAthlete(key: String): Athlete? =
+    PackMerge.athlete(key, packs.value.values, extraPacks.value, sportPacksInOrder())
 
 private suspend fun readOrNull(read: suspend () -> String?): String? =
     try {

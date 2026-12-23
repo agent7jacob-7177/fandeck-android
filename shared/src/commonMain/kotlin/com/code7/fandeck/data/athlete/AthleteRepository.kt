@@ -12,6 +12,7 @@ import com.code7.fandeck.data.wikidata.CommonsApi
 import com.code7.fandeck.data.wikidata.SearchHit
 import com.code7.fandeck.data.wikidata.WikidataApi
 import com.code7.fandeck.data.wikidata.WikipediaApi
+import com.code7.fandeck.domain.table.CardKey
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.CoroutineDispatcher
 import kotlinx.coroutines.withContext
@@ -42,10 +43,12 @@ class AthleteRepository(
         val MARKS = Regex("\\p{M}+")
     }
 
-    suspend fun athlete(id: String): Result<Athlete> =
+    /** The athlete named by [key], a [CardKey]: a bare QID, or `<sport>/<qid>` for a sport pack's card. */
+    suspend fun athlete(key: String): Result<Athlete> =
         withContext(io) {
+            val id = CardKey.idOf(key)
             // Featured packs, then extra packs (offline too); an extra-pack athlete keeps reviewed = false.
-            content.packAthlete(id)?.let { return@withContext Result.success(it) }
+            content.packAthlete(key)?.let { return@withContext Result.success(it) }
             val cached = attempt { cache.get(id) }.getOrNull()
             val cachedAthlete = cached?.let { decode(it) }
             if (cached != null && cachedAthlete != null && now() - cached.fetchedAt < FRESH_MS) {
@@ -82,7 +85,7 @@ class AthleteRepository(
             .athletes()
             .filter { fold(it.name).contains(wanted) }
             .sortedByDescending { it.reviewed }
-            .map { SearchHit(it.id, it.name, it.description) }
+            .map { SearchHit(it.id, it.name, it.description, it.sport.takeIf { sport -> sport != "soccer" }) }
     }
 
     /** "Pelé" and "pele" compare equal. */

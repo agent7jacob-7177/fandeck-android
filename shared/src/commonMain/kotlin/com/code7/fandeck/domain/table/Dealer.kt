@@ -44,11 +44,11 @@ class Dealer(
      * Deal cards from the reviewed pack.
      *
      * @param pool the reviewed pack athletes (only).
-     * @param pins the athlete IDs that are pinned and must always be dealt.
+     * @param pins the [card keys][key] of the pinned cards, which and must always be dealt.
      * @param weights the interest weights used for scoring.
      * @param count the total number of cards to deal.
      * @param wildcards the number of wildcard cards to add from the remaining pool.
-     * @param seen the unpinned cards already dealt in this round of the deck; they are dealt only
+     * @param seen the card keys of the unpinned cards already dealt in this round of the deck; they are dealt only
      * when the unseen ones run out.
      * @return a list of [DealtCard] with pinned cards first, then scored or random picks.
      */
@@ -69,10 +69,10 @@ class Dealer(
         if (count == 0 || pool.isEmpty()) return result
 
         val pinnedCards = extractPinned(pool, pins)
-        val remaining = pool.filter { it.id !in pinnedIds(pinnedCards) }
+        val remaining = pool.filter { it.key !in pinnedIds(pinnedCards) }
 
         if (remaining.isNotEmpty()) {
-            val (stale, fresh) = remaining.partition { it.id in seen }
+            val (stale, fresh) = remaining.partition { it.key in seen }
             val picked = pickNonWildcards(fresh, weights, count, pinnedCards, wildcards)
             val topUp = pickNonWildcards(stale, weights, count - picked.size, pinnedCards, wildcards)
             val wildcardCards = pickWildcards(fresh, pinnedCards, picked + topUp, wildcards)
@@ -89,10 +89,10 @@ class Dealer(
     private fun extractPinned(
         pool: List<Athlete>,
         pins: Set<String>,
-    ): List<Athlete> = pool.filter { it.id in pins }
+    ): List<Athlete> = pool.filter { it.key in pins }
 
     /** Collect IDs of pinned athletes. */
-    private fun pinnedIds(cards: List<Athlete>): Set<String> = cards.mapTo(mutableSetOf()) { it.id }
+    private fun pinnedIds(cards: List<Athlete>): Set<String> = cards.mapTo(mutableSetOf()) { it.key }
 
     /** Pick non-wildcard cards: random when no weights, scored otherwise. */
     private fun pickNonWildcards(
@@ -192,8 +192,8 @@ class Dealer(
         picked: List<Athlete>,
         wildcards: Int,
     ): List<Athlete> {
-        val dealtIds = pinnedIds(pinnedCards) + picked.map { it.id }.toSet()
-        val notDealt = remaining.filter { it.id !in dealtIds }
+        val dealtIds = pinnedIds(pinnedCards) + picked.map { it.key }.toSet()
+        val notDealt = remaining.filter { it.key !in dealtIds }
 
         if (wildcards <= 0 || notDealt.isEmpty()) return emptyList()
 
@@ -228,8 +228,8 @@ class Dealer(
             seen: Set<String>,
             dealt: List<DealtCard>,
         ): Set<String> {
-            val deck = pool.mapTo(mutableSetOf()) { it.id } - pins
-            val justDealt = dealt.mapTo(mutableSetOf()) { it.athlete.id } intersect deck
+            val deck = pool.mapTo(mutableSetOf()) { it.key } - pins
+            val justDealt = dealt.mapTo(mutableSetOf()) { it.athlete.key } intersect deck
             val shown = (seen intersect deck) + justDealt
             return if (shown.containsAll(deck)) justDealt else shown
         }
