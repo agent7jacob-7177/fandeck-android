@@ -28,7 +28,7 @@ data class PinSnapshot(
     val isEmpty: Boolean get() = teams.isEmpty() && awards.isEmpty() && careerStats.isEmpty()
 
     companion object {
-        const val AWARDS_VERSION = 2
+        const val AWARDS_VERSION = 3
     }
 }
 

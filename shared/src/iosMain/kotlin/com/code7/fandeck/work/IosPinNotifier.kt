@@ -4,9 +4,13 @@ import com.code7.fandeck.data.model.SportConfig
 import com.code7.fandeck.data.user.Pin
 import com.code7.fandeck.resources.Res
 import com.code7.fandeck.resources.pins_badge_award
+import com.code7.fandeck.resources.pins_badge_career_stat
 import com.code7.fandeck.resources.pins_badge_stat
 import com.code7.fandeck.resources.pins_badge_team
 import com.code7.fandeck.resources.pins_badge_update
+import com.code7.fandeck.resources.pins_career_stat
+import com.code7.fandeck.resources.pins_career_stat_changed
+import com.code7.fandeck.resources.pins_career_stat_delta
 import com.code7.fandeck.resources.pins_line_award
 import com.code7.fandeck.resources.pins_line_award_year
 import com.code7.fandeck.resources.pins_line_stats
@@ -27,7 +31,7 @@ import platform.UserNotifications.UNUserNotificationCenter
  * texts as Android's notifier. A tap opens the card; the Unpin action unpins it ([IosNotifications]).
  */
 internal class IosPinNotifier private constructor(
-    sports: List<SportConfig>,
+    private val sports: List<SportConfig>,
     private val texts: Map<StringResource, String>,
 ) : PinNotifier {
     private val statLabels =
@@ -37,11 +41,10 @@ internal class IosPinNotifier private constructor(
         pin: Pin,
         changes: List<StatsChange>,
     ) {
+        val announced = changes.mapNotNull { change -> line(pin.sport, change)?.let { change to it } }
+        if (announced.isEmpty()) return
         val title =
-            if (changes.any {
-                    it is StatsChange.StatsChanged
-                }
-            ) {
+            if (announced.any { it.first is StatsChange.StatsChanged || it.first is StatsChange.CareerStatChanged }) {
                 Res.string.pins_title_numbers
             } else {
                 Res.string.pins_title_update
@@ -49,7 +52,7 @@ internal class IosPinNotifier private constructor(
         val content =
             UNMutableNotificationContent().apply {
                 setTitle(text(title, pin.name))
-                setBody(changes.joinToString("\n", transform = ::line))
+                setBody(announced.joinToString("\n") { it.second })
                 setSound(UNNotificationSound.defaultSound)
                 setCategoryIdentifier(IosNotifications.CATEGORY_PIN)
                 setThreadIdentifier(IosNotifications.CATEGORY_PIN)
@@ -64,22 +67,46 @@ internal class IosPinNotifier private constructor(
     }
 
     override fun badge(changes: List<StatsChange>): String {
-        val rise =
-            changes
-                .filterIsInstance<StatsChange.StatsChanged>()
-                .flatMap { it.stats }
-                .lastOrNull { (it.delta ?: 0) > 0 }
+        val rise = changes.mapNotNull(::statRise).lastOrNull()
+        val hasAnnounced =
+            changes.any {
+                it !is StatsChange.CareerStatChanged || CareerStatFormat.describe(sports, null, it) != null
+            }
         return when {
-            rise != null -> text(Res.string.pins_badge_stat, rise.delta, label(rise.key))
+            rise != null -> rise
             changes.any { it is StatsChange.TeamAdded } -> text(Res.string.pins_badge_team)
             changes.any { it is StatsChange.AwardAdded } -> text(Res.string.pins_badge_award)
-            else -> text(Res.string.pins_badge_update)
+            hasAnnounced -> text(Res.string.pins_badge_update)
+            else -> ""
         }
     }
 
+    private fun statRise(change: StatsChange): String? =
+        when (change) {
+            is StatsChange.StatsChanged -> {
+                change.stats.lastOrNull { (it.delta ?: 0) > 0 }?.let {
+                    text(Res.string.pins_badge_stat, it.delta, label(it.key))
+                }
+            }
+
+            is StatsChange.CareerStatChanged -> {
+                val info = CareerStatFormat.describe(sports, null, change)
+                info?.positiveDelta?.let {
+                    text(Res.string.pins_badge_career_stat, it, info.label.lowercase())
+                }
+            }
+
+            else -> {
+                null
+            }
+        }
+
     private fun label(key: String) = statLabels[key] ?: key
 
-    private fun line(change: StatsChange): String =
+    private fun line(
+        sportId: String,
+        change: StatsChange,
+    ): String? =
         when (change) {
             is StatsChange.TeamAdded -> {
                 text(Res.string.pins_line_team, change.teamName)
@@ -99,9 +126,28 @@ internal class IosPinNotifier private constructor(
             }
 
             is StatsChange.CareerStatChanged -> {
-                "${change.key.replace('_', ' ')}: ${change.old} → ${change.new}"
+                careerStatLine(sportId, change)
             }
         }
+
+    private fun careerStatLine(
+        sportId: String,
+        change: StatsChange.CareerStatChanged,
+    ): String? {
+        val info = CareerStatFormat.describe(sports, sportId, change) ?: return null
+        val statText =
+            if (info.isCount) {
+                val lower = info.label.lowercase()
+                if (info.signedDelta != null) {
+                    text(Res.string.pins_career_stat_delta, info.new, lower, info.signedDelta)
+                } else {
+                    text(Res.string.pins_career_stat, info.new, lower)
+                }
+            } else {
+                text(Res.string.pins_career_stat_changed, info.label, info.old, info.new)
+            }
+        return if (info.scope.isNotBlank()) text(Res.string.pins_line_stats, info.scope, statText) else statText
+    }
 
     private fun stat(stat: StatValue): String {
         val delta = stat.delta
@@ -136,6 +182,10 @@ internal class IosPinNotifier private constructor(
                 Res.string.pins_badge_team,
                 Res.string.pins_badge_award,
                 Res.string.pins_badge_update,
+                Res.string.pins_career_stat_changed,
+                Res.string.pins_career_stat,
+                Res.string.pins_career_stat_delta,
+                Res.string.pins_badge_career_stat,
             )
 
         /** Loads the texts (Compose resources read them asynchronously), then builds the notifier. */
