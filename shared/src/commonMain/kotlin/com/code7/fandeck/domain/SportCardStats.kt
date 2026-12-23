@@ -46,7 +46,18 @@ data class SportCardStats(
 fun sportCardStats(
     athlete: Athlete,
     sport: SportConfig?,
-): SportCardStats? {
+): SportCardStats? = build(athlete, sport)?.stats
+
+internal class Built(
+    val stats: SportCardStats,
+    val heroes: List<HeroResult>,
+    val tiles: List<TileResult>,
+)
+
+internal fun build(
+    athlete: Athlete,
+    sport: SportConfig?,
+): Built? {
     val profile = sport?.let { profileFor(athlete, it) }
     val blocks = athlete.careerStats.associateBy { it.scope }
     val allTiles = profile?.tiles.orEmpty().mapNotNull { tileNumber(it, blocks, athlete) }
@@ -66,27 +77,33 @@ fun sportCardStats(
     return if (profile == null || (heroes.isEmpty() && tiles.isEmpty())) {
         null
     } else {
-        SportCardStats(
-            profileId = profile.id,
-            hero = heroes.map { it.hero },
-            tiles = tiles.map { SportTile(it.label, it.value) },
-            covers = coversText(profile, source),
+        Built(
+            SportCardStats(
+                profileId = profile.id,
+                hero = heroes.map { it.hero },
+                tiles = tiles.map { SportTile(it.label, it.value) },
+                covers = coversText(profile, source),
+            ),
+            heroes,
+            tiles,
         )
     }
 }
 
-private class Source(
+internal class Source(
     val blocks: List<CareerStats>,
     val scopes: List<String>,
     val summed: Boolean,
+    /** The keys of the stored numbers this one is made of. */
+    val keys: Set<String> = emptySet(),
 )
 
-private class HeroResult(
+internal class HeroResult(
     val hero: SportHero,
     val source: Source,
 )
 
-private class TileResult(
+internal class TileResult(
     val label: String,
     val value: String,
     val source: Source?,
@@ -153,7 +170,7 @@ private fun slamHero(
                 ),
                 shown,
             ),
-            Source(used, scopes, true),
+            Source(used, scopes, true, keys.map { it.first }.toSet()),
         )
     }
 }
@@ -214,7 +231,7 @@ private fun number(
             } else {
                 Number(
                     SportText.count(values.sumOf { it ?: 0L }),
-                    Source(used, scopes, true),
+                    Source(used, scopes, true, setOf(key)),
                 )
             }
         }
@@ -223,7 +240,7 @@ private fun number(
             used.first().stats[key]?.let {
                 Number(
                     SportText.display(key, it),
-                    Source(listOf(used.first()), scopes, false),
+                    Source(listOf(used.first()), scopes, false, setOf(key)),
                 )
             }
         }
@@ -254,7 +271,7 @@ fun sportNumberText(
     value: String,
 ): String = SportText.display(key, value)
 
-private object SportText {
+internal object SportText {
     private const val TEN = 10L
     private const val GROUP = 3
     private const val WEEK = "week"

@@ -67,7 +67,9 @@ import com.code7.fandeck.data.model.Photo
 import com.code7.fandeck.data.model.SportConfig
 import com.code7.fandeck.data.model.TeamKind
 import com.code7.fandeck.data.model.TeamSpell
+import com.code7.fandeck.domain.CardMarks
 import com.code7.fandeck.domain.CareerTotal
+import com.code7.fandeck.domain.MarkedNumber
 import com.code7.fandeck.domain.SportCardStats
 import com.code7.fandeck.domain.SportHero
 import com.code7.fandeck.domain.SportStatPart
@@ -183,6 +185,7 @@ fun BigCard(
     modifier: Modifier = Modifier,
     elevation: Dp = TableTokens.RestElevation,
     reduceMotion: Boolean = rememberReduceMotion(),
+    marks: CardMarks = CardMarks.None,
 ) {
     val darkTheme = MaterialTheme.colorScheme.background.luminance() < Front.DARK_LUMINANCE
     val shadow = Modifier.tableShadow(elevation, TableTokens.surface(darkTheme).cardShadow, BigCardShape)
@@ -195,11 +198,11 @@ fun BigCard(
     fun Face(shownYear: Int?) {
         when {
             shownYear == null && readable -> {
-                ReadableFront(athlete, sport)
+                ReadableFront(athlete, sport, marks, reduceMotion)
             }
 
             shownYear == null -> {
-                CardFront(athlete, sport)
+                CardFront(athlete, sport, marks, reduceMotion)
             }
 
             else -> {
@@ -265,6 +268,8 @@ fun BigCard(
 private fun CardFront(
     athlete: Athlete,
     sport: SportConfig?,
+    marks: CardMarks,
+    reduceMotion: Boolean,
 ) {
     // Only the five new sports draw an accent line at the bottom edge of the stock; soccer stays unchanged.
     val bottomAccent = sportStyle(athlete.sport)?.accent?.takeIf { athlete.sport != "soccer" }
@@ -294,12 +299,12 @@ private fun CardFront(
             Identity(athlete)
             // Only a sport with card profiles gets the numbers of its profile; soccer keeps its career totals.
             if (sport?.cardProfiles.isNullOrEmpty()) {
-                CareerTotals(careerTotals(athlete, sport))
+                CareerTotals(careerTotals(athlete, sport), marks, reduceMotion)
                 StatusLine(athlete)
             } else {
                 val stats = remember(athlete, sport) { sportCardStats(athlete, sport) }
                 val accent = sportStyle(athlete.sport)?.accent ?: CardColors.PitchGreen
-                stats?.let { SportStats(it, accent) }
+                stats?.let { SportStats(it, accent, marks, reduceMotion) }
                 StatusLine(athlete, stats?.covers, accent)
             }
         }
@@ -492,39 +497,46 @@ private fun Identity(athlete: Athlete) {
 
 /** Goals, then appearances: the total, a bar of its parts and the parts in words. */
 @Composable
-private fun CareerTotals(totals: List<CareerTotal>) {
+private fun CareerTotals(
+    totals: List<CareerTotal>,
+    marks: CardMarks,
+    reduceMotion: Boolean,
+) {
     if (totals.isEmpty()) return
     Column(Modifier.fillMaxWidth().padding(start = 4.dp, top = 5.dp, end = 4.dp)) {
         totals.forEach { total ->
             val description = totalDescription(total)
-            Column(Modifier.padding(top = 1.dp).clearAndSetSemantics { contentDescription = description }) {
-                Row {
-                    Text(
-                        text = grouped(total.total),
-                        modifier = Modifier.alignByBaseline(),
-                        style = bigCardText(17.dp, FontWeight.Black),
-                        color = CardColors.PitchGreen,
-                    )
-                    Text(
-                        text = total.key.label.uppercase(),
-                        modifier = Modifier.alignByBaseline().padding(start = 5.dp),
-                        style = bigCardText(7.2.dp, FontWeight.Black, spacing = 0.6.dp),
-                        color = TableTokens.CardInk,
-                        maxLines = 1,
-                    )
-                }
-                PartsBar(parts(total), Modifier.height(4.dp))
-                Row(Modifier.padding(top = 1.dp), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                    parts(total).forEach { part ->
-                        Row(verticalAlignment = Alignment.CenterVertically) {
-                            Box(Modifier.size(4.dp).background(part.first.color, CircleShape))
-                            Text(
-                                text = partText(part),
-                                modifier = Modifier.padding(start = 3.dp),
-                                style = bigCardText(7.2.dp),
-                                color = TableTokens.CardInkSecondary,
-                                maxLines = 1,
-                            )
+            val mark = marks.total(total.key.key)
+            Marked(mark != null, mark?.rise, reduceMotion, Modifier.padding(top = 1.dp)) {
+                Column(Modifier.clearAndSetSemantics { contentDescription = description }) {
+                    Row {
+                        Text(
+                            text = grouped(total.total),
+                            modifier = Modifier.alignByBaseline(),
+                            style = bigCardText(17.dp, FontWeight.Black),
+                            color = CardColors.PitchGreen,
+                        )
+                        Text(
+                            text = total.key.label.uppercase(),
+                            modifier = Modifier.alignByBaseline().padding(start = 5.dp),
+                            style = bigCardText(7.2.dp, FontWeight.Black, spacing = 0.6.dp),
+                            color = TableTokens.CardInk,
+                            maxLines = 1,
+                        )
+                    }
+                    PartsBar(parts(total), Modifier.height(4.dp))
+                    Row(Modifier.padding(top = 1.dp), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                        parts(total).forEach { part ->
+                            Row(verticalAlignment = Alignment.CenterVertically) {
+                                Box(Modifier.size(4.dp).background(part.first.color, CircleShape))
+                                Text(
+                                    text = partText(part),
+                                    modifier = Modifier.padding(start = 3.dp),
+                                    style = bigCardText(7.2.dp),
+                                    color = TableTokens.CardInkSecondary,
+                                    maxLines = 1,
+                                )
+                            }
                         }
                     }
                 }
@@ -688,6 +700,8 @@ private fun CoversLine(
 private fun SportStats(
     stats: SportCardStats,
     accent: Color,
+    marks: CardMarks,
+    reduceMotion: Boolean,
 ) {
     // A hero that splits into parts is stacked with its bar; heroes without parts sit side by side.
     val row = stats.hero.none { it.parts.isNotEmpty() }
@@ -697,11 +711,11 @@ private fun SportStats(
                 Modifier.fillMaxWidth().padding(start = 4.dp, top = 5.dp, end = 4.dp),
                 horizontalArrangement = Arrangement.spacedBy(14.dp),
             ) {
-                stats.hero.forEach { RowHero(it, accent) }
+                stats.hero.forEachIndexed { i, hero -> RowHero(hero, accent, marks.hero(i), reduceMotion) }
             }
         } else {
             Column(Modifier.fillMaxWidth().padding(start = 4.dp, top = 5.dp, end = 4.dp)) {
-                stats.hero.forEach { SplitHero(it, accent) }
+                stats.hero.forEachIndexed { i, hero -> SplitHero(hero, accent, marks.hero(i), reduceMotion) }
             }
         }
     }
@@ -712,8 +726,9 @@ private fun SportStats(
         ) {
             stats.tiles.chunked(SportGrid.TILES_PER_ROW).forEach { line ->
                 Row(horizontalArrangement = Arrangement.spacedBy(3.dp)) {
-                    line.forEach { tile ->
-                        StatTile(tile.label, tile.value, Modifier.weight(1f))
+                    line.forEachIndexed { column, tile ->
+                        val mark = marks.tile(stats.tiles.indexOf(tile).takeIf { it >= 0 } ?: column)
+                        StatTile(tile.label, tile.value, mark, reduceMotion, Modifier.weight(1f))
                     }
                     // The grid keeps three equal columns when the last row is short.
                     repeat(SportGrid.TILES_PER_ROW - line.size) { Spacer(Modifier.weight(1f)) }
@@ -732,21 +747,25 @@ private object SportGrid {
 private fun RowHero(
     hero: SportHero,
     accent: Color,
+    mark: MarkedNumber?,
+    reduceMotion: Boolean,
 ) {
     val description = stringResource(Res.string.card_stat_description, hero.label, hero.value)
-    Column(Modifier.clearAndSetSemantics { contentDescription = description }) {
-        Text(
-            text = hero.value,
-            style = bigCardText(23.dp, FontWeight.Black),
-            color = accent,
-            maxLines = 1,
-        )
-        Text(
-            text = hero.label.uppercase(),
-            style = bigCardText(7.2.dp, FontWeight.Black, spacing = 0.5.dp),
-            color = TableTokens.CardInk,
-            maxLines = 1,
-        )
+    Marked(mark != null, mark?.rise, reduceMotion) {
+        Column(Modifier.clearAndSetSemantics { contentDescription = description }) {
+            Text(
+                text = hero.value,
+                style = bigCardText(23.dp, FontWeight.Black),
+                color = accent,
+                maxLines = 1,
+            )
+            Text(
+                text = hero.label.uppercase(),
+                style = bigCardText(7.2.dp, FontWeight.Black, spacing = 0.5.dp),
+                color = TableTokens.CardInk,
+                maxLines = 1,
+            )
+        }
     }
 }
 
@@ -755,56 +774,62 @@ private fun RowHero(
 private fun SplitHero(
     hero: SportHero,
     accent: Color,
+    mark: MarkedNumber?,
+    reduceMotion: Boolean,
 ) {
     val colors = listOf(accent, CardColors.CupAmber, CardColors.CountryGreen, CardColors.SlateGrey)
     val parts = hero.parts.mapIndexed { index, part -> part to colors[index % colors.size] }
     val texts = hero.parts.map { stringResource(Res.string.card_stat_part, it.label, it.value) }
     val description = joined(listOf(stringResource(Res.string.card_stat_description, hero.label, hero.value)) + texts)
-    Column(Modifier.padding(top = 2.dp).clearAndSetSemantics { contentDescription = description.orEmpty() }) {
-        Row {
-            Text(
-                text = hero.value,
-                modifier = Modifier.alignByBaseline(),
-                style = bigCardText(18.dp, FontWeight.Black),
-                color = accent,
-                maxLines = 1,
-            )
-            Text(
-                text = hero.label.uppercase(),
-                modifier = Modifier.alignByBaseline().padding(start = 5.dp),
-                style = bigCardText(7.2.dp, FontWeight.Black, spacing = 0.5.dp),
-                color = TableTokens.CardInk,
-                maxLines = 1,
-            )
-        }
-        val weights = parts.map { (part, color) -> partWeight(part) to color }.filter { it.first > 0f }
-        if (weights.isNotEmpty()) {
-            Row(
-                Modifier
-                    .fillMaxWidth()
-                    .padding(top = 1.dp)
-                    .height(4.dp)
-                    .clip(CircleShape),
-                horizontalArrangement = Arrangement.spacedBy(1.dp),
-            ) {
-                weights.forEach { (weight, color) -> Box(Modifier.weight(weight).fillMaxHeight().background(color)) }
+    Marked(mark != null, mark?.rise, reduceMotion, Modifier.padding(top = 2.dp)) {
+        Column(Modifier.clearAndSetSemantics { contentDescription = description.orEmpty() }) {
+            Row {
+                Text(
+                    text = hero.value,
+                    modifier = Modifier.alignByBaseline(),
+                    style = bigCardText(18.dp, FontWeight.Black),
+                    color = accent,
+                    maxLines = 1,
+                )
+                Text(
+                    text = hero.label.uppercase(),
+                    modifier = Modifier.alignByBaseline().padding(start = 5.dp),
+                    style = bigCardText(7.2.dp, FontWeight.Black, spacing = 0.5.dp),
+                    color = TableTokens.CardInk,
+                    maxLines = 1,
+                )
             }
-        }
-        FlowRow(
-            Modifier.padding(top = 2.dp),
-            horizontalArrangement = Arrangement.spacedBy(7.dp),
-            verticalArrangement = Arrangement.spacedBy(1.dp),
-        ) {
-            parts.forEachIndexed { index, (_, color) ->
-                Row(verticalAlignment = Alignment.CenterVertically) {
-                    Box(Modifier.size(4.dp).background(color, CircleShape))
-                    Text(
-                        text = texts[index],
-                        modifier = Modifier.padding(start = 3.dp),
-                        style = bigCardText(7.dp),
-                        color = TableTokens.CardInkSecondary,
-                        maxLines = 1,
-                    )
+            val weights = parts.map { (part, color) -> partWeight(part) to color }.filter { it.first > 0f }
+            if (weights.isNotEmpty()) {
+                Row(
+                    Modifier
+                        .fillMaxWidth()
+                        .padding(top = 1.dp)
+                        .height(4.dp)
+                        .clip(CircleShape),
+                    horizontalArrangement = Arrangement.spacedBy(1.dp),
+                ) {
+                    weights.forEach { (weight, color) ->
+                        Box(Modifier.weight(weight).fillMaxHeight().background(color))
+                    }
+                }
+            }
+            FlowRow(
+                Modifier.padding(top = 2.dp),
+                horizontalArrangement = Arrangement.spacedBy(7.dp),
+                verticalArrangement = Arrangement.spacedBy(1.dp),
+            ) {
+                parts.forEachIndexed { index, (_, color) ->
+                    Row(verticalAlignment = Alignment.CenterVertically) {
+                        Box(Modifier.size(4.dp).background(color, CircleShape))
+                        Text(
+                            text = texts[index],
+                            modifier = Modifier.padding(start = 3.dp),
+                            style = bigCardText(7.dp),
+                            color = TableTokens.CardInkSecondary,
+                            maxLines = 1,
+                        )
+                    }
                 }
             }
         }
@@ -818,27 +843,32 @@ private fun partWeight(part: SportStatPart): Float = part.value.replace(",", "")
 private fun StatTile(
     label: String,
     value: String,
+    mark: MarkedNumber?,
+    reduceMotion: Boolean,
     modifier: Modifier = Modifier,
 ) {
     val description = stringResource(Res.string.card_stat_description, label, value)
-    Column(
-        modifier
-            .background(CardColors.TileFill, RoundedCornerShape(5.dp))
-            .padding(start = 4.dp, top = 2.dp, end = 4.dp, bottom = 3.dp)
-            .clearAndSetSemantics { contentDescription = description },
-    ) {
-        Text(
-            text = value,
-            style = bigCardText(10.dp, FontWeight.Bold),
-            color = TableTokens.CardInk,
-            maxLines = 1,
-        )
-        Text(
-            text = label,
-            style = bigCardText(6.6.dp),
-            color = TableTokens.CardInkSecondary,
-            maxLines = 1,
-        )
+    Marked(mark != null, mark?.rise, reduceMotion, modifier) {
+        Column(
+            Modifier
+                .fillMaxWidth()
+                .background(CardColors.TileFill, RoundedCornerShape(5.dp))
+                .padding(start = 4.dp, top = 2.dp, end = 4.dp, bottom = 3.dp)
+                .clearAndSetSemantics { contentDescription = description },
+        ) {
+            Text(
+                text = value,
+                style = bigCardText(10.dp, FontWeight.Bold),
+                color = TableTokens.CardInk,
+                maxLines = 1,
+            )
+            Text(
+                text = label,
+                style = bigCardText(6.6.dp),
+                color = TableTokens.CardInkSecondary,
+                maxLines = 1,
+            )
+        }
     }
 }
 

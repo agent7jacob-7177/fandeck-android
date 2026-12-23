@@ -64,6 +64,7 @@ import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.semantics.stateDescription
 import androidx.compose.ui.semantics.text
 import androidx.compose.ui.text.AnnotatedString
 import androidx.compose.ui.text.TextStyle
@@ -80,6 +81,7 @@ import androidx.compose.ui.unit.sp
 import com.code7.fandeck.domain.RailRow
 import com.code7.fandeck.domain.RailRowType
 import com.code7.fandeck.resources.Res
+import com.code7.fandeck.resources.marks_new
 import com.code7.fandeck.resources.rail_award_count
 import com.code7.fandeck.resources.rail_died
 import com.code7.fandeck.resources.rail_extra_teams_suffix
@@ -142,15 +144,18 @@ fun CareerRail(
     onSelectYear: (Int) -> Unit,
     modifier: Modifier = Modifier,
     startDelayMillis: Int = 0,
+    markedYears: List<Int> = emptyList(),
 ) {
     val reduceMotion = rememberReduceMotion()
     val scroll = rememberScrollState()
     // A rail that opens on a selected year (the overlay keeps the year on reopening) keeps that
     // row at the top, not half a row below a clipped one (newer years are above it), while rows
     // above it settle, until the reader drags the rail or picks another year.
-    val openingYear = remember { selectedYear }
+    // The first marked row (the latest year) is what the rail opens on, when no year is selected.
+    val firstSelected = remember { selectedYear }
+    val openingYear = remember { selectedYear ?: markedYears.firstOrNull() }
     var followOpeningYear by remember { mutableStateOf(openingYear != null) }
-    if (selectedYear != openingYear) followOpeningYear = false
+    if (selectedYear != firstSelected) followOpeningYear = false
     LaunchedEffect(scroll) {
         scroll.interactionSource.interactions.first { it is DragInteraction.Start }
         followOpeningYear = false
@@ -185,6 +190,7 @@ fun CareerRail(
                                         },
                                     yearWidth = yearWidth,
                                     selected = row.year == selectedYear,
+                                    marked = row.year in markedYears,
                                     onClick = { onSelectYear(row.year) },
                                     reduceMotion = reduceMotion,
                                     delayMillis = startDelayMillis + index * RailSpec.STAGGER_MILLIS,
@@ -256,6 +262,7 @@ private fun RailItem(
     modifier: Modifier,
     yearWidth: Dp,
     selected: Boolean,
+    marked: Boolean,
     onClick: () -> Unit,
     reduceMotion: Boolean,
     delayMillis: Int,
@@ -276,17 +283,21 @@ private fun RailItem(
     )
 
     val isAward = row.type == RailRowType.AWARD
+    // Not by colour alone: a screen reader says the row is new.
+    val newText = if (marked) stringResource(Res.string.marks_new) else null
 
     Row(
         modifier =
             modifier
                 .fillMaxWidth()
+                .changeMark(marked, reduceMotion, RowShape, tinted = false)
                 .graphicsLayer {
                     alpha = entrance.value
                     translationX = (1f - entrance.value) * 24.dp.toPx()
                 }.clip(RowShape)
                 .background(pill)
                 .selectable(selected = selected, role = Role.Tab, onClick = onClick)
+                .semantics { if (newText != null) stateDescription = newText }
                 .heightIn(min = 48.dp)
                 .padding(start = 2.dp, top = 3.dp, end = 4.dp, bottom = 3.dp),
         horizontalArrangement = Arrangement.spacedBy(2.dp),

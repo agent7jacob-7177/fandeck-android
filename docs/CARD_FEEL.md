@@ -54,7 +54,7 @@ States: `OFF` -> `ALERTS` -> `QUIET` -> `OFF`. Every pin control steps to the ne
 - The alert carries the athlete id and the sport. Both are checked on arrival (the Android activity is exported): the id by the existing pattern, the sport against the known sports. An alert from 1.0 has no sport and still opens.
 - Tapping the alert, or its Open action, opens the app on the table with that card lifted, on its front, from a cold start and while the app runs, with another card open too (that one is put down first). Not on a separate profile screen. A card that is not on the table is lifted as a searched one is.
 - With recorded changes the open card marks each: a changed number has a gold outline, a soft glow (three pulses, or none with reduced motion) and "+1" when it rose; a new team or award marks its timeline row, and the timeline scrolls to the first one. A line names them for screen readers: "New: 54 hundreds, up 1".
-- The marks show when the card is opened any way, not only from the alert, and are cleared when it closes. A change that has no place on the card is named in the line only.
+- The marks show when the card is opened any way, not only from the alert, and are cleared when it closes. A number is marked only when the card already has the new value: alerts read live data, and a downloaded pack may be older. A change the card does not show is written in a gold line under it, in place of the hint ("New: 69 goals, up 1 (Inter Miami CF)").
 - `ALERT_LANDED` plays once when the marks appear after an alert was tapped.
 
 ## 4. Who may change what

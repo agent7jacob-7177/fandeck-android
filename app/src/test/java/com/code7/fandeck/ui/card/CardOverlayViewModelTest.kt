@@ -9,8 +9,10 @@ import com.code7.fandeck.data.user.FanDeckDatabase
 import com.code7.fandeck.data.user.InterestKind
 import com.code7.fandeck.data.user.InterestRepository
 import com.code7.fandeck.data.user.UserRepository
+import com.code7.fandeck.domain.ChangeNote
 import com.code7.fandeck.ui.pin.PinState
 import com.code7.fandeck.ui.withClearedViewModel
+import com.code7.fandeck.work.StatsChange
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.async
@@ -145,6 +147,62 @@ class CardOverlayViewModelTest {
                     .badge == null
             }
             weightIs(1.0)
+        }
+
+    @Test
+    fun `a pinned card opens with its recorded changes marked and closing clears them`() =
+        test { vm ->
+            user.pin(messi, notify = true)
+            user.recordChanges(messi.id, listOf(StatsChange.TeamAdded("FC Barcelona C")))
+            vm.open(messi.id, fromAlert = true)
+
+            val open = opened(vm)
+            assertEquals(listOf(2003), open.marks.rowYears)
+            assertEquals(listOf(ChangeNote.Team("FC Barcelona C")), open.marks.notes)
+            assertTrue(open.fromAlert)
+            assertEquals(1, now { user.recordedChanges(messi.id) }.size)
+
+            vm.close()
+            vm.dropped()
+            waitFor { now { user.recordedChanges(messi.id) }.isEmpty() }
+            vm.open(messi.id)
+            assertTrue(opened(vm).marks.isEmpty)
+        }
+
+    @Test
+    fun `a card opened any other way shows the marks too, without the alert flag`() =
+        test { vm ->
+            user.pin(messi, notify = true)
+            user.recordChanges(messi.id, listOf(StatsChange.TeamAdded("FC Barcelona C")))
+            vm.open(messi.id)
+
+            val open = opened(vm)
+            assertFalse(open.fromAlert)
+            assertFalse(open.marks.isEmpty)
+        }
+
+    @Test
+    fun `a card that is not pinned has no marks`() =
+        test { vm ->
+            vm.open(messi.id, fromAlert = true)
+
+            val open = opened(vm)
+            assertTrue(open.marks.isEmpty)
+            assertTrue(open.fromAlert)
+        }
+
+    @Test
+    fun `an alert for the card that is up shows what was recorded since it opened`() =
+        test { vm ->
+            user.pin(messi, notify = true)
+            vm.open(messi.id)
+            opened(vm)
+            user.recordChanges(messi.id, listOf(StatsChange.TeamAdded("FC Barcelona C")))
+
+            vm.alertLanded()
+
+            waitFor { vm.open().marks.rowYears == listOf(2003) }
+            assertTrue(vm.open().fromAlert)
         }
 
     @Test

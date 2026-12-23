@@ -15,8 +15,9 @@ import androidx.navigation.NavGraphBuilder
 import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
 import androidx.navigation.compose.rememberNavController
-import androidx.navigation.toRoute
+import com.code7.fandeck.data.settings.Sports
 import com.code7.fandeck.data.settings.SportsStep
+import com.code7.fandeck.domain.table.CardKey
 import com.code7.fandeck.domain.table.key
 import com.code7.fandeck.ui.about.AboutScreen
 import com.code7.fandeck.ui.card.CardOverlayUiState
@@ -35,9 +36,9 @@ import com.code7.fandeck.ui.table.TableViewModel
  * a card opened from search or from a link lies over the same table. Search is not a screen of its
  * own: it opens as an overlay over the table (task 420), and back closes it.
  *
- * A non-null [link] (a tapped notification) goes to [Route.Profile]; [onLinkHandled] then
- * clears it. A non-null [startSearch] opens search with that term once at launch (iOS `-screen`
- * launch argument, see [StartScreen]).
+ * A non-null [link] (a tapped notification) lifts that card over the table, on its front, with what changed
+ * marked on it; [onLinkHandled] then clears it. A non-null [startSearch] opens search with that term once at
+ * launch (iOS `-screen` launch argument, see [StartScreen]).
  */
 @Composable
 fun FanDeckNavHost(
@@ -87,7 +88,6 @@ fun FanDeckNavHost(
             composable<Route.Home> { tableScreen() }
             aboutRoute(factories.versionName) { navController.popBackStack() }
             sports?.let { settingsRoute(it) { navController.popBackStack() } }
-            profileRoute(table, overlay, tableScreen)
         }
         sports?.let { SportsLayer(it) { navController.navigate(Route.Settings) } }
     }
@@ -95,10 +95,9 @@ fun FanDeckNavHost(
     LaunchedEffect(link) {
         if (link != null) {
             if (searching) closeSearch()
-            // The linked table replaces whatever was showing, so back never leads to a second table.
-            navController.navigate(Route.Profile(link.athleteId)) {
-                popUpTo(navController.graph.id) { inclusive = true }
-            }
+            // Whatever was showing (About, Settings) goes: the card lifts over the table itself.
+            navController.popBackStack(Route.Home, inclusive = false)
+            lift(CardKey.of(link.sport ?: Sports.SOCCER, link.athleteId), table, overlay)
             onLinkHandled()
         }
     }
@@ -123,7 +122,7 @@ private fun rememberSearching(
     return searching
 }
 
-/** Lifts card [id], first putting down any other card that is up. */
+/** Lifts card [id] from a tapped alert, first putting down any other card that is up. */
 private fun lift(
     id: String,
     table: TableViewModel,
@@ -131,10 +130,13 @@ private fun lift(
 ) {
     val current = overlay.state.value
     val up = current is CardOverlayUiState.Open && current.athlete.key == id && !current.closing
-    if (up) return
+    if (up) {
+        overlay.alertLanded()
+        return
+    }
     overlay.close()?.let(table::putDown)
     overlay.dropped()
-    overlay.open(id)
+    overlay.open(id, fromAlert = true)
 }
 
 /** About & credits (task 917); [versionName] is read once per visit. */
@@ -195,25 +197,5 @@ private fun SportsLayer(
         SportsStep.DONE -> {
             Unit
         }
-    }
-}
-
-/** The table with the linked card lifted, once per visit. */
-private fun NavGraphBuilder.profileRoute(
-    table: TableViewModel,
-    overlay: CardOverlayViewModel,
-    tableScreen: @Composable () -> Unit,
-) {
-    composable<Route.Profile> { entry ->
-        val id = entry.toRoute<Route.Profile>().id
-        // Once per visit: coming back from search must not lift a card that was put down.
-        var lifted by rememberSaveable { mutableStateOf(false) }
-        LaunchedEffect(id) {
-            if (!lifted) {
-                lifted = true
-                lift(id, table, overlay)
-            }
-        }
-        tableScreen()
     }
 }
