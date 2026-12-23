@@ -24,14 +24,8 @@ def mapped(qid):
 
 
 def test_fixtures_match_expected_output():
-    for qid in ("Q615", "Q213854"):
+    for qid in ("Q615", "Q213854", "Q36159"):
         assert mapped(qid) == load(f"expected/athlete_{qid}.json"), qid
-    # Q36159 (LeBron James, basketball): expected/athlete_Q36159.json is the pre-multi-sport Android
-    # golden which still includes Wikidata's non-vocabulary label "point forward".
-    expected_lebron = load("expected/athlete_Q36159.json")
-    actual_lebron = mapped("Q36159")
-    assert actual_lebron["positions"] == ["power forward", "small forward", "point guard"]
-    assert {**actual_lebron, "positions": expected_lebron["positions"]} == expected_lebron
 
 
 def test_messi_keeps_whole_career_although_current_team_is_preferred():
@@ -237,10 +231,8 @@ RULES = json.loads(
 
 
 def test_rule_tables_match_the_fixture_the_app_is_tested_with():
-    for sport, table in RULES["positions"].items():
-        assert wm.POSITIONS[sport] == table
-    for sport, table in RULES["aliases"].items():
-        assert wm.POSITION_ALIASES[sport] == table
+    assert wm.POSITIONS == RULES["positions"]
+    assert wm.POSITION_ALIASES == RULES["aliases"]
     assert wm.ARCHAIC_POSITIONS == RULES["archaic"]
 
 

@@ -531,6 +531,8 @@ Rules:
 - `sum` is allowed only for `count` keys. Averages, rates, ratings and records are `single`, always.
 - A sum is shown only if every block of the athlete in `scopes` has the key (a scope the athlete has no block for adds nothing). Otherwise the number is left out; it is never a partial total presented as the whole. The exception is the tennis Grand Slam keys (section 5b), where a missing key counts as 0.
 - A number the athlete does not have is left out and the tile is skipped. Nothing is guessed.
+- How numbers are written: digits grouped with commas; a win-loss record with an en dash (`329–70`); a ranking as `No. 1`; averages exactly as stored. A split leaves out parts that are 0 only for the Grand Slams.
+- The text under the numbers ends with how current they are: `, through <through>` when one scope names a period (`, to <through>` when it names a week), else `, through <year>` for a year-only `as_of`, else ` · 14 Dec 2026` with the latest `as_of` of the scopes added.
 - The profile for an athlete is the first one in the list whose `positions` contains one of the athlete's positions or the group of one of them; otherwise the default; otherwise the card has no stats block.
 
 ## 5d. Positions of the five sports
