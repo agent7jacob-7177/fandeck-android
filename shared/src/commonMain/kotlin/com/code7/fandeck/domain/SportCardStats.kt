@@ -237,6 +237,12 @@ private fun coversText(
     return what + SportText.currency(source?.blocks.orEmpty())
 }
 
+/** The stored [value] of [key] as the cards write it: digits grouped, a win-loss dash, "No." before a ranking. */
+fun sportNumberText(
+    key: String,
+    value: String,
+): String = SportText.display(key, value)
+
 private object SportText {
     private const val TEN = 10L
     private const val GROUP = 3
