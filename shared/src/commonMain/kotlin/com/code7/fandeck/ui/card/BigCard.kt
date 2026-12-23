@@ -72,6 +72,7 @@ import com.code7.fandeck.domain.SportHero
 import com.code7.fandeck.domain.SportStatPart
 import com.code7.fandeck.domain.careerTotals
 import com.code7.fandeck.domain.sportCardStats
+import com.code7.fandeck.domain.table.key
 import com.code7.fandeck.domain.yearFace
 import com.code7.fandeck.resources.Res
 import com.code7.fandeck.resources.card_born_date
@@ -220,7 +221,7 @@ fun BigCard(
     }
 
     // The year face keeps its year while the card turns back to the front.
-    val lastYear = remember(athlete.id) { mutableStateOf(year) }
+    val lastYear = remember(athlete.key) { mutableStateOf(year) }
     if (year != null) lastYear.value = year
     val rotation =
         animateFloatAsState(

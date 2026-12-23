@@ -4,25 +4,33 @@ import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.code7.fandeck.data.content.ContentRepository
 import com.code7.fandeck.data.model.Athlete
+import com.code7.fandeck.data.model.Pack
 import com.code7.fandeck.data.settings.DeckChoice
+import com.code7.fandeck.data.settings.Sports
 import com.code7.fandeck.data.user.Interest
 import com.code7.fandeck.data.user.InterestRepository
 import com.code7.fandeck.data.user.Pin
 import com.code7.fandeck.data.user.TableSpot
 import com.code7.fandeck.data.user.UserRepository
 import com.code7.fandeck.domain.JavaRandom
+import com.code7.fandeck.domain.table.CardKey
 import com.code7.fandeck.domain.table.Dealer
 import com.code7.fandeck.domain.table.DeckOptions
 import com.code7.fandeck.domain.table.Decks
 import com.code7.fandeck.domain.table.InMemorySeenCards
 import com.code7.fandeck.domain.table.SeenCards
 import com.code7.fandeck.domain.table.WindowDp
+import com.code7.fandeck.domain.table.key
+import com.code7.fandeck.ui.theme.sportStyle
+import kotlinx.coroutines.FlowPreview
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.combine
+import kotlinx.coroutines.flow.debounce
+import kotlinx.coroutines.flow.distinctUntilChanged
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.flow.flowOf
 import kotlinx.coroutines.flow.map
@@ -83,11 +91,21 @@ sealed interface TableUiState {
         val forYou: Int = TableViewModel.PHONE_CARDS - TableViewModel.WILDCARDS,
         val bannerHidden: Boolean = false,
         val deck: DeckLabel? = null,
+        val sportChips: SportChips? = null,
     ) : TableUiState {
         /** Whether the table shows the "Dealt for you" banner: a personalised deal it is not hidden on. */
         val banner: Boolean get() = personalised && interests.isNotEmpty() && !bannerHidden
     }
 }
+
+/**
+ * The table's sport chips (MULTI_SPORT.md section 3.3): the [sports] to choose from, in the picker's
+ * order, and the [selected] one; null is "All". Only there are two or more sports to choose from.
+ */
+data class SportChips(
+    val sports: List<String>,
+    val selected: String?,
+)
 
 /** The extra deck a deal came from: the pack's [title], and [team] when the deck is one team's. */
 data class DeckLabel(
@@ -113,6 +131,10 @@ data class DeckLabel(
  * [deck] is the stored deck choice and [saveDeck] stores a new one (task 534). The featured deck
  * deals reviewed athletes only; an extra pack's deck deals its athletes, reviewed or not.
  *
+ * [followedSports] are the sports the user follows (never empty); the table deals from those only. With
+ * two or more of them in the deck, [sportFilter] is the stored chip choice (null is "All") and
+ * [saveSportFilter] stores a new one; see [chooseSport].
+ *
  * [seen] keeps each deck's cards already dealt in this round (task 556): a deal shows the deck's
  * unseen cards first, and the round starts again once the whole deck has been shown.
  */
@@ -133,6 +155,9 @@ class TableViewModel(
     private val deck: Flow<DeckChoice> = flowOf(DeckChoice()),
     private val saveDeck: suspend (DeckChoice) -> Unit = {},
     private val seen: SeenCards = InMemorySeenCards(),
+    private val followedSports: Flow<Set<String>> = flowOf(Sports.ALL.toSet()),
+    private val sportFilter: Flow<String?> = flowOf(null),
+    private val saveSportFilter: suspend (String?) -> Unit = {},
 ) : ViewModel() {
     /** The deck the user chose in this session; null until it is read from [deck]. */
     private val chosen = MutableStateFlow<DeckChoice?>(null)
@@ -147,6 +172,25 @@ class TableViewModel(
     fun chooseDeck(choice: DeckChoice) {
         chosen.value = choice
         viewModelScope.launch { saveDeck(choice) }
+        val previous = dealing
+        dealing =
+            viewModelScope.launch {
+                previous?.join()
+                deal()
+            }
+    }
+
+    /** The sport chosen in this session; null until it is read from [sportFilter], then a [SportPick]. */
+    private val pickedSport = MutableStateFlow<SportPick?>(null)
+
+    private data class SportPick(
+        val sport: String?,
+    )
+
+    /** Deals from [sport] only (null: all sports) at once and keeps it for the next start. */
+    fun chooseSport(sport: String?) {
+        pickedSport.value = SportPick(sport)
+        viewModelScope.launch { saveSportFilter(sport) }
         val previous = dealing
         dealing =
             viewModelScope.launch {
@@ -193,6 +237,7 @@ class TableViewModel(
         val personalised: Boolean = false,
         val deck: DeckChoice = DeckChoice(),
         val size: Int = cards.size,
+        val chips: SportChips? = null,
     )
 
     private sealed interface Table {
@@ -222,12 +267,21 @@ class TableViewModel(
                 is Table.Dealt -> {
                     table.deal
                         .toUi(
-                            pins.associateBy { it.athleteId },
+                            pins.associateBy { it.key },
                             weights,
                         ).copy(bannerHidden = hidden)
                 }
             }
         }.stateIn(viewModelScope, SharingStarted.Eagerly, TableUiState.Loading)
+
+    /**
+     * The sports the featured deck dealt last (null before the first deal): what [dealableSports] said
+     * then. A change in it deals again once (task 2158); a deal from an extra pack's deck leaves it as it was.
+     */
+    private var dealtSports: Set<String>? = null
+
+    /** Whether a card is lifted off the table; the table screen sets it. The table does not deal by itself then. */
+    var lifted: Boolean = false
 
     init {
         dealing =
@@ -235,6 +289,34 @@ class TableViewModel(
                 ready.first { it }
                 deal()
             }
+        viewModelScope.launch {
+            ready.first { it }
+            dealableChanges().collect {
+                dealing?.join()
+                val choice = chosen.value
+                if (!lifted && choice?.packId == null && it != dealtSports) {
+                    // Kept like a user's deal, so one that is asked for meanwhile waits for this one.
+                    dealing = viewModelScope.launch { deal() }
+                }
+            }
+        }
+    }
+
+    /**
+     * The sports the featured deck can deal now: followed ones that have an installed featured pack
+     * (soccer: its bundled pack). Several star packs arrive one after another, so a change is
+     * taken after [DEAL_DEBOUNCE_MS] of quiet; a newer version of an installed pack changes nothing.
+     */
+    @OptIn(FlowPreview::class)
+    private fun dealableChanges(): Flow<Set<String>> =
+        combine(followedSports, content.packs, content.sportPacks, content.index) { followed, _, _, _ ->
+            dealableSports(followed)
+        }.distinctUntilChanged().debounce(DEAL_DEBOUNCE_MS)
+
+    private fun dealableSports(followed: Set<String>): Set<String> {
+        val installed = featuredSportPacks().mapTo(mutableSetOf()) { it.sport }
+        if (Sports.SOCCER in content.packs.value) installed += Sports.SOCCER
+        return followed.filterTo(mutableSetOf()) { it in installed }
     }
 
     /** Tapping the deck, or the "Deal again" accessibility action. */
@@ -263,7 +345,7 @@ class TableViewModel(
         viewModelScope.launch {
             // A linked card can be closed before the first deal is on the table.
             dealing?.join()
-            val pinned = user.pins.first().mapTo(mutableSetOf()) { it.athleteId }
+            val pinned = user.pins.first().mapTo(mutableSetOf()) { it.key }
             table.update { table ->
                 if (table is Table.Dealt) Table.Dealt(table.deal.putDown(athlete, pinned)) else table
             }
@@ -274,7 +356,7 @@ class TableViewModel(
         athlete: Athlete,
         pinned: Set<String>,
     ): Deal {
-        val index = cards.indexOfFirst { it.athlete.id == athlete.id }
+        val index = cards.indexOfFirst { it.athlete.key == athlete.key }
         if (index >= 0) {
             return copy(
                 cards =
@@ -289,7 +371,7 @@ class TableViewModel(
         val capacity = (maxOf(cards.size, size) + columns - 1) / columns * columns
         val replaced =
             cards.indices.take(dealtCount).lastOrNull { i ->
-                cards[i].landings == 0 && cards[i].athlete.id !in pinned
+                cards[i].landings == 0 && cards[i].athlete.key !in pinned
             }
         return when {
             cards.size < capacity || replaced == null -> copy(cards = cards + landed)
@@ -302,7 +384,7 @@ class TableViewModel(
         athleteId: String,
         slot: Int,
     ) {
-        viewModelScope.launch { user.setSlot(athleteId, slot) }
+        viewModelScope.launch { user.setSlot(CardKey.idOf(athleteId), slot) }
     }
 
     /**
@@ -313,7 +395,7 @@ class TableViewModel(
         athleteId: String,
         spot: TableSpot,
     ) {
-        viewModelScope.launch { user.setSpot(athleteId, spot) }
+        viewModelScope.launch { user.setSpot(CardKey.idOf(athleteId), spot) }
     }
 
     private suspend fun deal() {
@@ -324,13 +406,21 @@ class TableViewModel(
                 .orEmpty()
         val extras = Decks.available(content.extraPacks.value, clubDecks)
         val used = Decks.effective(choice, extras)
-        val pool = Decks.pool(used, content.packs.value.values, extras)
+        val followed = followedSports.first()
+        dealtSports = if (used.packId == null) dealableSports(followed) else dealtSports
+        val deckPool =
+            Decks
+                .pool(used, content.packs.value.values, extras, featuredSportPacks())
+                .filter { it.sport in followed }
+        val pick = pickedSport.value ?: SportPick(sportFilter.first()).also { pickedSport.compareAndSet(null, it) }
+        val chips = sportChips(deckPool, pick.sport)
+        val pool = chips?.selected?.let { sport -> deckPool.filter { it.sport == sport } } ?: deckPool
         if (pool.isEmpty()) {
             table.value = Table.Empty
             return
         }
-        val pins = user.pins.first().mapTo(mutableSetOf()) { it.athleteId }
-        val poolIds = pool.mapTo(mutableSetOf()) { it.id }
+        val pins = user.pins.first().mapTo(mutableSetOf()) { it.key }
+        val poolIds = pool.mapTo(mutableSetOf()) { it.key }
         val size = cardCount
         val livePins = pins.filter { it !in poolIds }.mapNotNull { live(it) }.take(size)
         val weights = interests.weights.first()
@@ -357,8 +447,36 @@ class TableViewModel(
                     personalised = weights.isNotEmpty(),
                     deck = used,
                     size = size,
+                    chips = chips,
                 ),
             )
+    }
+
+    /** The installed featured sport packs, by `pack_id`: what the featured deal draws the five other sports from. */
+    private fun featuredSportPacks(): List<Pack> {
+        val featured =
+            content.index.value
+                ?.sportPacks
+                .orEmpty()
+                .filter { it.featured }
+                .mapTo(mutableSetOf()) { it.packId }
+        return content.sportPacks.value.entries
+            .filter { it.key in featured }
+            .sortedBy { it.key }
+            .map { it.value }
+    }
+
+    /**
+     * The chips for [pool]'s sports, in the picker's order; null while it holds fewer than two sports the app
+     * knows. A [picked] sport that is not in the pool counts as "All".
+     */
+    private fun sportChips(
+        pool: List<Athlete>,
+        picked: String?,
+    ): SportChips? {
+        val present = pool.mapTo(mutableSetOf()) { it.sport }.filter { sportStyle(it) != null }
+        val sports = Sports.ALL.filter { it in present }
+        return if (sports.size < 2) null else SportChips(sports, picked?.takeIf { it in sports })
     }
 
     private fun deckTitle(id: String): String =
@@ -377,7 +495,7 @@ class TableViewModel(
         seed = seed,
         cards =
             cards.map { card ->
-                val pin = pins[card.athlete.id]
+                val pin = pins[card.athlete.key]
                 TableCardUi(
                     card.athlete,
                     card.wildcard,
@@ -397,6 +515,7 @@ class TableViewModel(
             deck.packId?.let { id ->
                 DeckLabel(deckTitle(id), deck.team)
             },
+        sportChips = chips,
     )
 
     companion object {
@@ -407,6 +526,7 @@ class TableViewModel(
         const val PHONE_CARDS = 10
         const val TABLET_CARDS = 16
         const val WILDCARDS = 2
+        const val DEAL_DEBOUNCE_MS = 1_000L
         const val TABLET_MIN_WIDTH_DP = 600
         const val PHONE_COLUMNS = 4
         const val NARROW_COLUMNS = 3
