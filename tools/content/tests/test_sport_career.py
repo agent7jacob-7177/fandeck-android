@@ -175,11 +175,71 @@ def test_slam_titles_ignore_other_results():
         ("French Open champion", "2020"), ("French Open champion", "2022"), ("French Open champion", "2023")]
 
 
-@pytest.mark.parametrize("text, expected", [
-    ("2003–2010", ("2003", "2010")), ("2026–present", ("2026", None)), ("2008", ("2008", "2008")),
-    ("2018−2019", ("2018", "2019")), ("1999–00", ("1999", "2000")), ("", (None, None))])
+@pytest.mark.parametrize("text, expected", [  # every form found on the pages of the 300 star players
+    ("2003–2010", [("2003", "2010")]), ("2026–present", [("2026", None)]), ("2008", [("2008", "2008")]),
+    ("2018−2019", [("2018", "2019")]), ("1999–00", [("1999", "2000")]), ("2015–16", [("2015", "2016")]), ("", []),
+    ("1984–1993, 1995–1998", [("1984", "1993"), ("1995", "1998")]),
+    ("2017–2020, 2022", [("2017", "2020"), ("2022", "2022")]), ("2024; 2026", [("2024", "2024"), ("2026", "2026")]),
+    ("2015/16", [("2015", "2016")]), ("1999/00", [("1999", "2000")]), ("2007/08–2018/19", [("2007", "2019")]),
+    ("2019/20–2023", [("2019", "2023")]), ("2020/21–present", [("2020", None)]),
+    ("2014/15–2016/17, 2024/25–present", [("2014", "2017"), ("2024", None)]),
+    ("2023-2024", [("2023", "2024")]), ("2026 - present", [("2026", None)]), ("2023–Present", [("2023", None)]),
+    ("2026–", [("2026", None)]), ("2025-", [("2025", None)])])
 def test_spell_years(text, expected):
     assert sc.spell_years(text) == expected
+
+
+def test_two_stays_at_one_team_are_two_spells():
+    params = {"team1": "[[Chicago Bulls]]", "years1": "1984–1993,<br />1995–1998"}
+    spells = sc.infobox_teams("basketball", params, {"Chicago Bulls": "Q128109"}, problems := [])
+    assert [(s["start"], s["end"]) for s in spells] == [("1984", "1993"), ("1995", "1998")]
+    assert problems == []
+
+
+def test_years_that_are_not_read_are_named():
+    params = {"club1": "[[Example Club]]", "year1": "2015–2017, summer 2019"}
+    spells = sc.infobox_teams("cricket", params, {"Example Club": "Q1"}, problems := [])
+    assert len(spells) == 1 and "not read in full" in problems[0]
+
+
+def test_offseason_only_team_is_left_out():
+    rows = sc.team_rows("american_football", {"teams": "* [[Seattle Seahawks]] (2004)\n* [[Denver Broncos]] (2005)*"})
+    assert [r[0] for r in rows] == ["Seattle Seahawks"]
+
+
+@pytest.mark.parametrize("text, expected", [
+    ("[[Serbia and Montenegro]] (2003–2006)<br>[[Serbia]] (2006–present)", "Serbia"),
+    ("[[Russia]] (2014–2018)<br>[[Kazakhstan]] (2018–)", "Kazakhstan"),
+    ("[[Great Britain Davis Cup team|Great Britain]]", "Great Britain"), ("", "")])
+def test_current_country(text, expected):
+    assert sc.current_country(text) == expected
+
+
+@pytest.mark.parametrize("heading", ["; As coach:", "'''As assistant coach:'''", "'''NASCAR team owner:'''", ";NFL records"])
+def test_only_honours_as_a_player_count(heading):
+    text = f"'''As player:'''\n* NBA champion (1971)\n{heading}\n* 2× NBA champion (2009, 2010)"
+    assert sc.honours("basketball", text, []) == [{"name": "NBA champion", "year": "1971"}]
+
+
+def test_bold_league_headings_are_sections():
+    text = "'''NPB'''\n* 2× All-Star (1994, 1995)\n'''MLB'''\n* All-Star (2001)"
+    assert [a["name"] for a in sc.honours("baseball", text, [])] == ["NPB All-Star", "NPB All-Star", "MLB All-Star"]
+
+
+@pytest.mark.parametrize("text, expected", [
+    ("[[St. Louis Rams|St. Louis]] / [[Los Angeles Rams]]", "Los Angeles Rams"),
+    ("[[Seattle SuperSonics]] / <br />[[Oklahoma City Thunder]]", "Oklahoma City Thunder"),
+    ("[[Boston Celtics]]", "Boston Celtics")])
+def test_a_club_that_moved_has_its_name_of_today(text, expected):
+    assert sc.first_link(text) == expected
+
+
+def test_mvp_without_a_league_is_counted_once():
+    awards = sc.honours("baseball", ";MLB\n* 4× MVP (2021, 2023–2025)\n;NPB\n* MVP (2016)", [])
+    assert [a["year"] for a in awards if a["name"] == sc.MLB_MVP] == ["2021", "2023", "2024", "2025"]
+    wikidata = [{"name": n, "year": y} for n, y in zip(sc.LEAGUE_MVPS, ("2021", "2024"))]
+    merged = sc.merge_awards("baseball", wikidata, awards, [])
+    assert not [a for a in merged if a["name"] in sc.LEAGUE_MVPS]
 
 
 def test_team_without_wikidata_item_is_left_out_and_named():

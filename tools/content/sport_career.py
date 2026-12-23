@@ -60,7 +60,12 @@ CANON = {
         "nfl defensive player of the year": "NFL Defensive Player of the Year",
     },
 }
+# Parts of an honours list that are not what the athlete won as a professional player.
+SKIPPED_SECTIONS = re.compile(r"record|college|ncaa|international|olympic|high school|coach|executive|owner|manag", re.I)
 LEAGUES = ("MLB", "NPB")
+# A player who won it in both leagues has one infobox line, "4× MVP", without the league.
+MLB_MVP = "Major League Baseball Most Valuable Player"
+LEAGUE_MVPS = ("American League Most Valuable Player", "National League Most Valuable Player")
 
 
 # ---------------------------------------------------------------------------
@@ -118,10 +123,11 @@ def clean(text: str) -> str:
 
 
 def first_link(text: str) -> str | None:
-    """The page a team entry links to, without a #section."""
+    """The page a team entry links to, without a #section. "St. Louis / Los Angeles Rams" is one club that moved: its name today."""
     text = re.sub(r"\[\[(?:File|Image):[^\]]*\]\]", "", text, flags=re.I)
-    m = re.search(r"\[\[([^\[\]|#]+)", text)
-    return " ".join(m[1].split()) if m else None
+    links = re.findall(r"\[\[([^\[\]|#]+)", text)
+    moved = re.search(r"\]\]\s*/\s*(?:<br\s*/?>)?\s*\[\[", text)
+    return " ".join(links[-1 if moved else 0].split()) if links else None
 
 
 def roman(text: str) -> int | None:
@@ -157,9 +163,9 @@ def honours(sport: str, text: str, problems: list[str]) -> list[dict]:
     skipping = False
     for line in text.splitlines():
         line = line.strip()
-        if line.startswith(";"):
-            section = clean(line.lstrip(";:")) or None
-            skipping = bool(re.search(r"record|college|ncaa|international|olympic", section or "", re.I))
+        if line.startswith(";") or "'''" in line and not line.startswith("*"):
+            section = clean(line.lstrip(";:").replace("'''", "")).strip(" :") or None
+            skipping = bool(SKIPPED_SECTIONS.search(section or ""))
             continue
         if not line.startswith("*") or skipping:
             continue
@@ -182,6 +188,8 @@ def honours(sport: str, text: str, problems: list[str]) -> list[dict]:
             name = f"{section if section in LEAGUES else 'MLB'} All-Star"
         else:
             name = canon.get(label.lower()) or label
+            if sport == "baseball" and name == "MVP" and section in (None, "MLB"):
+                name = MLB_MVP
         if count and count != len(years):
             problems.append(f"{name}: the infobox says {count}×, but names {len(years)} years")
         out += [{"name": name, "year": y} for y in years if {"name": name, "year": y} not in out]
@@ -213,25 +221,48 @@ def team_rows(sport: str, params: dict[str, str]) -> list[tuple[str, str | None,
                 if line.strip().startswith(";") and re.search(r"minor|coach|manager|staff", line, re.I):
                     break
                 continue
+            if re.search(r"\)\s*\*$", line.strip()):
+                continue  # "(2005)*": offseason or practice squad only, never played for the team
             m = re.match(r"\*\s*(.*?)\s*(?:\(([^()]*)\))?\s*$", line.strip())
             if m and (link := first_link(m[1]) or clean(m[1])):
                 rows.append((link, clean(m[1]), clean(m[2] or "")))
     return rows
 
 
-def spell_years(text: str) -> tuple[str | None, str | None]:
-    """"2003–2010" as ("2003", "2010"); "2026–present" as ("2026", None); "2008" as ("2008", "2008")."""
-    text = text.replace("−", "–").replace("—", "–")
-    m = re.match(r"\s*((?:19|20)\d\d)(?:\s*–\s*((?:19|20)\d\d|\d\d(?!\d)|present|current))?", text, re.I)
-    if not m:
-        return None, None
-    end = (m[2] or m[1]).lower()
-    if end in ("present", "current"):
-        return m[1], None
-    if len(end) == 2:  # "1999–00": the next year of that century
-        end = m[1][:2] + end
-        end = end if int(end) >= int(m[1]) else str(int(end) + 100)
-    return m[1], end
+def spell_years(text: str) -> list[tuple[str, str | None]]:
+    """Every (start, end) of a team row, in order; end None while the player is still there.
+
+    "1984–1993, 1995–1998" is two spells; "2008" is ("2008", "2008"). A season written over two years ends in the
+    second one: "2015/16" is ("2015", "2016"), "2007/08–2018/19" is ("2007", "2019"). "2026–" is open.
+    """
+    text = re.sub(r"[−—-]", "–", text)
+    year = r"((?:19|20)\d\d)(?:/(\d\d))?(?!\d)"
+    spells: list[tuple[str, str | None]] = []
+    for part in re.split(r"[,;&]|\band\b", text):
+        m = re.fullmatch(rf"\s*{year}(?:\s*(–)\s*(?:{year}|(\d\d)|(present|current))?)?\s*", part, re.I)
+        if not m:
+            continue
+        start, season, dash, end, end_season, short, _ = m.groups()
+        if end or short or season and not dash:
+            end = _season_end(end or start, end_season or short or (season if not end else None))
+        elif not dash:
+            end = start
+        spells.append((start, end))
+    return spells
+
+
+def _season_end(year: str, short: str | None) -> str:
+    """"2015", "16" as "2016"; "1999", "00" as "2000"; without a second year the year itself."""
+    if not short:
+        return year
+    end = int(year[:2] + short)
+    return str(end if end >= int(year) else end + 100)
+
+
+def current_country(text: str) -> str:
+    """The country a player represents now: the last one of "Serbia and Montenegro (2003–2006)<br>Serbia (2006–present)"."""
+    lines = [clean(re.sub(r"\([^()]*\d{4}[^()]*\)", "", part)) for part in re.split(r"<br\s*/?>|\n", text)]
+    return next((line for line in reversed(lines) if line), "")
 
 
 def infobox_teams(sport: str, params: dict[str, str], qids: dict[str, str], problems: list[str]) -> list[dict]:
@@ -242,14 +273,16 @@ def infobox_teams(sport: str, params: dict[str, str], qids: dict[str, str], prob
             problems.append(f"team '{shown or link}': no Wikidata item for '{link}'")
             continue
         name = re.sub(r"\s*\([^)]*\)$", "", link)
-        spell = {"team_id": qid, "team_name": name, "kind": team_kind(name)}
-        start, end = spell_years(years)
-        if start:
-            spell["start"] = start
+        found = spell_years(years)
+        if years and len(found) != len([p for p in re.split(r"[,;&]|\band\b", years) if p.strip()]):
+            problems.append(f"team '{shown or link}': the years '{years}' are not read in full")
+        for start, end in found or [(None, None)]:
+            spell = {"team_id": qid, "team_name": name, "kind": team_kind(name)}
+            if start:
+                spell["start"] = start
             if end:
                 spell["end"] = end
-        spell |= {"loan": False, "stats": {}}
-        spells.append(spell)
+            spells.append(spell | {"loan": False, "stats": {}})
     return spells
 
 
@@ -264,7 +297,7 @@ def read(sport: str, wikitext: str, expand: Callable[[str], str] = expand_templa
     out: dict = {}
     if sport == "tennis":
         out["awards"] = slam_titles(params)
-        country = clean(params.get("country", ""))
+        country = current_country(params.get("country", ""))
         if country:
             out["countries"] = [country]
     else:
@@ -332,6 +365,8 @@ def merge_awards(sport: str, wikidata: list[dict], infobox_awards: list[dict], f
             if b and a != b:
                 flags.append(f"awards: {name} is {', '.join(a)} in the infobox, {', '.join(b)} on Wikidata")
         else:
+            if name in LEAGUE_MVPS and MLB_MVP in mine:
+                continue  # the same awards, by league: counting both would double them
             out += entries
             if name in counted and infobox_awards:
                 flags.append(f"awards: {name} is only on Wikidata ({len(entries)})")
