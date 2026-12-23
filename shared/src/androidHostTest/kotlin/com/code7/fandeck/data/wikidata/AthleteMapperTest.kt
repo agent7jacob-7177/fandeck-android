@@ -352,4 +352,28 @@ class AthleteMapperTest {
         assertEquals("Funchal", AthleteMapper.map(entity, labels, sports).birthPlace)
         assertEquals("Hospital Dr. Nélio Mendonça", AthleteMapper.map(entity, labels - "Q3", sports).birthPlace)
     }
+
+    @Test
+    fun `name resolves en only, mul only, both (en wins), and neither`() {
+        assertEquals(
+            "En Only",
+            map("""{"id":"Q1","labels":{"en":{"value":"En Only"}}}""").name,
+        )
+        assertEquals(
+            "Novak Djokovic",
+            map("""{"id":"Q5812","labels":{"mul":{"value":"Novak Djokovic"}}}""").name,
+        )
+        assertEquals(
+            "En Wins",
+            map("""{"id":"Q2","labels":{"en":{"value":"En Wins"},"mul":{"value":"Mul Loses"}}}""").name,
+        )
+        assertEquals(
+            "Q3",
+            map("""{"id":"Q3","labels":{"fr":{"value":"Fr Only"}}}""").name,
+        )
+        assertEquals(
+            "Mul Fallback",
+            map("""{"id":"Q4","labels":{"en":{"value":""},"mul":{"value":"Mul Fallback"}}}""").name,
+        )
+    }
 }
