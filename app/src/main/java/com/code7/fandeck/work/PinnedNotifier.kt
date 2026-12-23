@@ -97,7 +97,7 @@ class PinnedNotifier(
             is StatsChange.CareerStatChanged -> {
                 val info = CareerStatFormat.describe(sports, null, change)
                 info?.positiveDelta?.let {
-                    context.getString(R.string.pins_badge_career_stat, it, info.label.lowercase(Locale.ROOT))
+                    context.getString(R.string.pins_badge_career_stat, it, info.inSentence)
                 }
             }
 
@@ -146,11 +146,10 @@ class PinnedNotifier(
         val info = CareerStatFormat.describe(sports, sportId, change) ?: return null
         val statText =
             if (info.isCount) {
-                val lower = info.label.lowercase(Locale.ROOT)
                 if (info.signedDelta != null) {
-                    context.getString(R.string.pins_career_stat_delta, info.new, lower, info.signedDelta)
+                    context.getString(R.string.pins_career_stat_delta, info.new, info.inSentence, info.signedDelta)
                 } else {
-                    context.getString(R.string.pins_career_stat, info.new, lower)
+                    context.getString(R.string.pins_career_stat, info.new, info.inSentence)
                 }
             } else {
                 context.getString(R.string.pins_career_stat_changed, info.label, info.old, info.new)

@@ -63,7 +63,7 @@ class PinnedNotifierTest {
 
         val posted = shadowOf(notifications).allNotifications.single()
         assertEquals("Virat Kohli has new numbers", title(posted))
-        assertEquals("Test: 9230 runs (+214)", body(posted))
+        assertEquals("Test: 9,230 runs (+214)", body(posted))
         assertEquals("+214 runs", notifier.badge(changes))
     }
 
@@ -84,7 +84,7 @@ class PinnedNotifierTest {
         notifier.post(pin("Q85518537", "Carlos Alcaraz", "tennis"), changes)
 
         val posted = shadowOf(notifications).allNotifications.single()
-        assertEquals("Singles: Won-lost 329-70 → 335-71", body(posted))
+        assertEquals("Singles: Won–lost 329–70 → 335–71", body(posted))
         assertEquals("Updated", notifier.badge(changes))
     }
 
@@ -107,7 +107,7 @@ class PinnedNotifierTest {
         notifier.post(pin("Q2", "Aaron Judge", "baseball"), baseballChange)
 
         val posted = shadowOf(notifications).allNotifications.associateBy { title(it) }
-        assertEquals("ODI: ODI average 58.20 → 58.74", body(posted.getValue("Virat Kohli has new numbers")))
+        assertEquals("ODI average 58.20 → 58.74", body(posted.getValue("Virat Kohli has new numbers")))
         assertEquals("MLB: Batting average .291 → .295", body(posted.getValue("Aaron Judge has new numbers")))
     }
 
@@ -134,8 +134,8 @@ class PinnedNotifierTest {
         notifier.post(pin("Q85518537", "Carlos Alcaraz", "tennis"), mixed)
 
         val posted = shadowOf(notifications).allNotifications.single()
-        assertEquals("Singles: 2 australian (+1)", body(posted))
-        assertEquals("+1 australian", notifier.badge(mixed))
+        assertEquals("Singles: 2 Australian Open titles (+1)", body(posted))
+        assertEquals("+1 Australian Open titles", notifier.badge(mixed))
     }
 
     @Test

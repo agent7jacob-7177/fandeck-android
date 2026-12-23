@@ -92,7 +92,7 @@ internal class IosPinNotifier private constructor(
             is StatsChange.CareerStatChanged -> {
                 val info = CareerStatFormat.describe(sports, null, change)
                 info?.positiveDelta?.let {
-                    text(Res.string.pins_badge_career_stat, it, info.label.lowercase())
+                    text(Res.string.pins_badge_career_stat, it, info.inSentence)
                 }
             }
 
@@ -137,11 +137,10 @@ internal class IosPinNotifier private constructor(
         val info = CareerStatFormat.describe(sports, sportId, change) ?: return null
         val statText =
             if (info.isCount) {
-                val lower = info.label.lowercase()
                 if (info.signedDelta != null) {
-                    text(Res.string.pins_career_stat_delta, info.new, lower, info.signedDelta)
+                    text(Res.string.pins_career_stat_delta, info.new, info.inSentence, info.signedDelta)
                 } else {
-                    text(Res.string.pins_career_stat, info.new, lower)
+                    text(Res.string.pins_career_stat, info.new, info.inSentence)
                 }
             } else {
                 text(Res.string.pins_career_stat_changed, info.label, info.old, info.new)

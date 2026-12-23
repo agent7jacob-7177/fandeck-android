@@ -7,6 +7,7 @@ import com.code7.fandeck.data.user.PinSnapshot
 import com.code7.fandeck.data.user.UserRepository
 import com.code7.fandeck.data.wikidata.AthleteMapper
 import com.code7.fandeck.data.wikidata.WikidataApi
+import com.code7.fandeck.domain.sportNumberText
 import kotlinx.coroutines.flow.first
 import kotlinx.serialization.json.JsonObject
 import kotlin.math.abs
@@ -23,10 +24,14 @@ interface PinNotifier {
     fun badge(changes: List<StatsChange>): String
 }
 
-/** Display details for a profiled [StatsChange.CareerStatChanged]. */
+/**
+ * Display details for a profiled [StatsChange.CareerStatChanged]. [scope] is empty when [label] already starts
+ * with it ("ODI average"); [inSentence] is the label after a number ("214 runs", "2 French Open titles").
+ */
 data class CareerStatPresentation(
     val scope: String,
     val label: String,
+    val inSentence: String,
     val isCount: Boolean,
     val old: String,
     val new: String,
@@ -37,6 +42,15 @@ data class CareerStatPresentation(
 /** Looks up `card_profiles` labels and count differences for [StatsChange.CareerStatChanged]. */
 object CareerStatFormat {
     private const val HALF_UNITS = 2
+
+    // The card names only the tournament, as a part of "Grand Slam titles".
+    private val slamTitles =
+        mapOf(
+            "australian_open_titles" to "Australian Open titles",
+            "french_open_titles" to "French Open titles",
+            "wimbledon_titles" to "Wimbledon titles",
+            "us_open_titles" to "US Open titles",
+        )
 
     private val countKeys =
         setOf(
@@ -79,19 +93,27 @@ object CareerStatFormat {
         sportId: String?,
         change: StatsChange.CareerStatChanged,
     ): CareerStatPresentation? {
-        val label = label(sports, sportId, change.scope, change.key) ?: return null
+        val profiled = label(sports, sportId, change.scope, change.key) ?: return null
+        val label = slamTitles[change.key] ?: profiled
         val isCount = change.key in countKeys
         val (positive, signed) = if (isCount) countDeltas(change.old, change.new) else null to null
         return CareerStatPresentation(
-            scope = change.scope,
+            scope = if (label.startsWith("${change.scope} ")) "" else change.scope,
             label = label,
+            inSentence = if (change.key in slamTitles) label else inSentence(label),
             isCount = isCount,
-            old = change.old,
-            new = change.new,
+            old = sportNumberText(change.key, change.old),
+            new = sportNumberText(change.key, change.new),
             positiveDelta = positive,
             signedDelta = signed,
         )
     }
+
+    /** Lower case, but an abbreviation stays: "Home runs" is "home runs", "RBI" is "RBI". */
+    private fun inSentence(label: String): String =
+        label.split(" ").joinToString(" ") { word ->
+            if (word.drop(1).any { it.isUpperCase() }) word else word.lowercase()
+        }
 
     private fun label(
         sports: List<SportConfig>,
@@ -220,7 +242,8 @@ class PinnedStatsCheck(
         // When Wikidata returns no teams/awards while the pack still supplies career_stats, keep the old teams/awards.
         val next =
             if (old != null && current.teams.isEmpty() && current.awards.isEmpty()) {
-                current.copy(teams = old.teams, awards = old.awards)
+                // The version stays too: the next full answer is still compared by the rules of the old one.
+                current.copy(teams = old.teams, awards = old.awards, awardsVersion = old.awardsVersion)
             } else {
                 current
             }

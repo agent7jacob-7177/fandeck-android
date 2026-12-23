@@ -195,6 +195,26 @@ class PinnedStatsCheckTest {
             assertTrue(recoveryNotifier.posted.isEmpty())
         }
 
+    @Test
+    fun anEmptyAnswerRightAfterTheUpdateKeepsTheOldVersionSoRecoveryIsQuiet() =
+        runBlocking {
+            val packKohli = json.decodeFromString(Athlete.serializer(), fixture("multi_sport/cricket.json"))
+            users.pin(packKohli, notify = true)
+            users.setSnapshot(
+                "Q213854",
+                PinSnapshot(awards = listOf(Award("Padma Shri", PartialDate("2017"))), awardsVersion = 2),
+            )
+            val brokenEntity = """{"entities":{"Q213854":{"id":"Q213854","type":"item","claims":{}}}}"""
+            val notifier = FakeNotifier()
+
+            assertTrue(check(brokenEntity, """{"entities":{}}""", notifier) { packKohli }.run())
+            val (entity, labels) = recoveredKohliPayload()
+            assertTrue(check(entity, labels, notifier) { packKohli }.run())
+
+            assertTrue(notifier.posted.isEmpty())
+            assertEquals(PinSnapshot.AWARDS_VERSION, pin().snapshot!!.awardsVersion)
+        }
+
     private fun recoveredKohliPayload(): Pair<String, String> {
         val entity =
             """

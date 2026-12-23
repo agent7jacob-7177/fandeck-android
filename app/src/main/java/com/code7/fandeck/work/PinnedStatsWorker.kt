@@ -4,21 +4,28 @@ import android.content.Context
 import androidx.work.CoroutineWorker
 import androidx.work.WorkerParameters
 import com.code7.fandeck.FanDeckApp
+import com.code7.fandeck.data.content.packAthlete
+import com.code7.fandeck.data.model.Athlete
 import com.code7.fandeck.data.model.SportConfig
 import com.code7.fandeck.data.user.UserRepository
 import com.code7.fandeck.data.wikidata.WikidataApi
 import kotlinx.coroutines.flow.first
 
-/** What the check needs from the app. [sports] suspends until the content index is loaded. */
+/** What the check needs. [sports] suspends until the content index is loaded; [packAthlete] is read after it. */
 class PinnedStatsDeps(
     val users: UserRepository,
     val wikidata: WikidataApi,
+    val packAthlete: (String) -> Athlete? = { null },
     val sports: suspend () -> List<SportConfig>,
 ) {
     companion object {
         fun from(context: Context): PinnedStatsDeps {
             val container = (context.applicationContext as FanDeckApp).container
-            return PinnedStatsDeps(container.userRepository, container.wikidataApi) {
+            return PinnedStatsDeps(
+                container.userRepository,
+                container.wikidataApi,
+                container.contentRepository::packAthlete,
+            ) {
                 container.ready.first { it }
                 container.contentRepository.index.value
                     ?.sports
@@ -44,7 +51,9 @@ class PinnedStatsWorker(
                 deps.users,
                 deps.wikidata,
                 deps.sports,
-            ) { sports -> PinnedNotifier(applicationContext, sports) }
+                { sports -> PinnedNotifier(applicationContext, sports) },
+                deps.packAthlete,
+            )
         return if (check.run()) Result.success() else Result.retry()
     }
 }
