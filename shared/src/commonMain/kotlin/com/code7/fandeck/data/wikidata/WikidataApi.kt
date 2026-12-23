@@ -34,6 +34,7 @@ class WikidataApi(
         private const val ENTITY_PROPS_LABELS_DESCRIPTIONS = "labels|descriptions"
         private const val ENTITY_PROPS_LABELS = "labels"
         private const val ENTITY_PROPS_DEFAULT = "labels|descriptions|claims|sitelinks"
+        private const val ENTITY_LANGUAGES = "en|mul"
     }
 
     /**
@@ -92,7 +93,7 @@ class WikidataApi(
                         "action" to "wbgetentities",
                         "ids" to chunk.joinToString("|"),
                         "props" to props,
-                        "languages" to "en",
+                        "languages" to ENTITY_LANGUAGES,
                         "sitefilter" to "enwiki",
                         "format" to "json",
                     )
@@ -122,13 +123,13 @@ class WikidataApi(
         }
 
     /**
-     * Fetch English labels for the given [ids].
+     * Fetch English (or multilingual `mul`) labels for the given [ids].
      *
-     * Calls [entities] with props = "labels" and maps each id to its English label.
-     * IDs without an English label are left out.
+     * Calls [entities] with props = "labels" and maps each id to its `"en"` or `"mul"` label.
+     * IDs without either label are left out.
      *
      * @param ids List of entity IDs.
-     * @return Map of id to English label string, or failure.
+     * @return Map of id to label string, or failure.
      */
     suspend fun labels(ids: List<String>): Result<Map<String, String>> =
         runCatching {
@@ -136,8 +137,7 @@ class WikidataApi(
             entitiesResult.mapCatching { entities ->
                 val labelMap = mutableMapOf<String, String>()
                 for ((id, entity) in entities) {
-                    val labelObj = entity["labels"]?.jsonObject?.get("en")?.jsonObject
-                    val label = labelObj?.get("value")?.jsonPrimitive?.contentOrNull
+                    val label = AthleteMapper.pickLabel(entity)
                     if (label != null) {
                         labelMap[id] = label
                     }
@@ -185,7 +185,7 @@ class WikidataApi(
                 "action" to "wbgetentities",
                 "ids" to ids.joinToString("|"),
                 "props" to props,
-                "languages" to "en",
+                "languages" to ENTITY_LANGUAGES,
                 "format" to "json",
             )
 
@@ -215,14 +215,7 @@ class WikidataApi(
         entities: Map<String, JsonObject>,
     ): SearchHit? {
         val entity = entities[id]
-        val labelObj =
-            entity
-                ?.get("labels")
-                ?.jsonObject
-                ?.get("en")
-                ?.jsonObject
-        val label = labelObj?.get("value")?.jsonPrimitive?.contentOrNull
-        if (label == null) return null
+        val label = AthleteMapper.pickLabel(entity) ?: return null
         val descObj =
             entity
                 ?.get("descriptions")
