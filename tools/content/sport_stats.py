@@ -3,13 +3,22 @@
 
 Usage:
     python3 tools/content/sport_stats.py cricket "Virat Kohli" "Pat Cummins"
+    python3 tools/content/sport_stats.py refresh [--sport S] [--dry-run] [--pages DIR]
 
 `read(sport, wikitext)` returns (blocks, problems). A block has scope, stats, as_of and through when the
 article states them; the caller adds source_url and revid, and the revision date where as_of is missing. A value that cannot be read is left out and named
 in `problems`; nothing is guessed.
+
+`refresh` (the daily refresh of the five sports) rereads every drafted athlete of content/athletes/<sport>/
+and updates `career_stats` only where a block changed. A block is HELD, and keeps its last good values, as_of,
+through, source_url and revid, when a stat disappears (or its whole scope), a count or a win-loss side drops,
+a best ranking gets worse, or a value jumps by more than the limit of its key (LIMITS). Prints one line per
+change and one HELD line per held block. --pages reads DIR/<qid>.json (fetch_many entries) instead of the
+network. Exit code: 0 = no change, 10 = files changed, 1 = error. Rebuild the packs when anything changed.
 """
 from __future__ import annotations
 
+import argparse
 import json
 import re
 import sys
@@ -17,7 +26,10 @@ import urllib.parse
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).parent))
-from career_stats import _params, fetch_many  # noqa: E402
+from career_stats import _params, fetch_many, title_from_url  # noqa: E402
+
+ROOT = Path(__file__).resolve().parents[2]
+ATHLETES = ROOT / "content" / "athletes"
 
 BOX = {
     "cricket": r"cricketer(?: biography)?",
@@ -299,7 +311,142 @@ def read(sport: str, wikitext: str) -> tuple[list[dict], list[str]]:
     return kept, problems
 
 
-def main(argv: list[str]) -> None:
+# Largest step one refresh may take, per sport and key. A count may also never go down; an average or a rating
+# may move either way by at most the limit; win_loss is (wins, losses), each may only grow by its limit.
+LIMITS: dict[str, dict[str, float | tuple[int, int]]] = {
+    "cricket": {"matches": 30, "runs": 1500, "hundreds": 8, "batting_average": 5, "wickets": 100,
+                "bowling_average": 5, "five_wicket_hauls": 6},
+    "basketball": {"games": 90, "points_per_game": 3, "rebounds_per_game": 2, "assists_per_game": 2},
+    "tennis": {"australian_open_titles": 2, "french_open_titles": 2, "wimbledon_titles": 2, "us_open_titles": 2,
+               "singles_titles": 6, "win_loss": (80, 40), "best_ranking": 0},
+    "baseball": {"home_runs": 70, "batting_average": 0.03, "rbi": 200, "hits": 300, "win_loss": (30, 25),
+                 "era": 1.0, "strikeouts": 400},
+    "american_football": {"games": 25, "passing_yards": 7000, "passing_touchdowns": 70,
+                          "passing_interceptions": 35, "passer_rating": 10, "rushing_yards": 3000,
+                          "rushing_touchdowns": 30, "carries": 600, "receiving_yards": 2500,
+                          "receiving_touchdowns": 25, "receptions": 200, "tackles": 250, "sacks": 30,
+                          "interceptions": 15, "forced_fumbles": 12},
+}
+# Keys that move freely or are not compared by size: only their disappearance is held.
+FREE = {"current_ranking"}
+
+
+def _jump_reason(sport: str, key: str, old: str, new: str) -> str | None:
+    """Why `new` must not replace `old` for this key, or None when it is a plausible step."""
+    limit = LIMITS[sport].get(key)
+    if key in FREE or limit is None or old == new:
+        return None
+    if key == "win_loss":
+        pairs = [(int(a), int(b), int(lim)) for a, b, lim in zip(old.split("-"), new.split("-"), limit)]
+        if any(n < o or n - o > lim for o, n, lim in pairs):
+            return f"{key} {old} -> {new}"
+        return None
+    o, n = float(old), float(new)
+    if key == "best_ranking":
+        return f"{key} {old} -> {new}" if n > o else None
+    averages = {"batting_average", "bowling_average", "points_per_game", "rebounds_per_game", "assists_per_game",
+                "passer_rating", "era"}
+    if key in averages:
+        return f"{key} {old} -> {new}" if abs(n - o) > limit + 1e-9 else None
+    return f"{key} {old} -> {new}" if not 0 <= n - o <= limit else None
+
+
+def hold_reason(sport: str, old: dict, new: dict | None) -> str | None:
+    """Why block `new` must not replace block `old` (both career_stats blocks of one scope), or None."""
+    if new is None:
+        return "scope can't be read any more"
+    for key, value in old["stats"].items():
+        if key not in new["stats"]:
+            return f"{key} can't be read (was {value})"
+        if reason := _jump_reason(sport, key, value, new["stats"][key]):
+            return reason
+    return None
+
+
+def refresh_blocks(athlete: dict, blocks: list[dict], wiki: dict, url: str) -> tuple[list[str], list[str]]:
+    """Update athlete["career_stats"] in place from the freshly read `blocks`. Returns (changes, held).
+
+    An athlete with no block yet gets the blocks as read; the validator checks them. A held block keeps
+    everything it had, so values, as_of and revid always belong together.
+    """
+    sport, name = athlete["sport"], athlete["name"]
+    old = athlete.get("career_stats") or []
+    fresh = {b["scope"]: b for b in blocks}
+    changes: list[str] = []
+    held: list[str] = []
+    result: list[dict] = []
+    for block in old:
+        new = fresh.pop(block["scope"], None)
+        reason = hold_reason(sport, block, new)
+        if reason:
+            held.append(f"{name} {block['scope']}: {reason}")
+            result.append(block)
+        elif new["stats"] == block["stats"]:
+            result.append(block)
+        else:
+            new = {**new, "source_url": url, "revid": wiki["revid"]}
+            new.setdefault("as_of", wiki["timestamp"][:10])
+            result.append(new)
+            diff = ", ".join(f"{k} {block['stats'].get(k, 'none')} -> {v}" for k, v in new["stats"].items()
+                             if block["stats"].get(k) != v)
+            changes.append(f"{name} {block['scope']}: {diff} (as of {new['as_of']})")
+    for scope, new in fresh.items():
+        new = {**new, "source_url": url, "revid": wiki["revid"]}
+        new.setdefault("as_of", wiki["timestamp"][:10])
+        result.append(new)
+        changes.append(f"{name} {scope}: new block {new['stats']} (as of {new['as_of']})")
+    if changes:
+        athlete["career_stats"] = result
+    return changes, held
+
+
+def load_athletes(sports: list[str], root: Path = ATHLETES) -> list[tuple[Path, dict]]:
+    """(file, athlete) of every drafted athlete of the sports that has a Wikipedia article."""
+    found = [(p, json.loads(p.read_text(encoding="utf-8"))) for s in sports for p in sorted((root / s).glob("Q*.json"))]
+    return [(p, a) for p, a in found if (a.get("links") or {}).get("wikipedia")]
+
+
+def refresh(args: argparse.Namespace) -> int:
+    sports = [args.sport] if args.sport else sorted(LIMITS)
+    athletes = load_athletes(sports, args.root)
+    if args.pages:
+        articles = {a["id"]: json.loads((args.pages / f"{a['id']}.json").read_text(encoding="utf-8"))
+                    for _, a in athletes if (args.pages / f"{a['id']}.json").exists()}
+    else:
+        titles = {a["id"]: title_from_url(a["links"]["wikipedia"]) for _, a in athletes}
+        got = fetch_many(sorted(set(titles.values())))
+        articles = {i: got[t] for i, t in titles.items() if t in got}
+    changes: list[str] = []
+    held: list[str] = []
+    for path, athlete in athletes:
+        wiki = articles.get(athlete["id"])
+        if wiki is None:
+            continue
+        blocks, problems = read(athlete["sport"], wiki["wikitext"])
+        url = "https://en.wikipedia.org/wiki/" + urllib.parse.quote(wiki["title"].replace(" ", "_"))
+        new, waiting = refresh_blocks(athlete, blocks, wiki, url)
+        if not blocks and athlete.get("career_stats"):
+            waiting = [f"{athlete['name']}: {'; '.join(problems)}"]
+        if new and not args.dry_run:
+            path.write_text(json.dumps(athlete, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
+        changes += new
+        held += waiting
+    for line in changes:
+        print(line)
+    for line in held:
+        print("HELD " + line)
+    print(f"{len(articles)} articles, {len(changes)} changes, {len(held)} held", file=sys.stderr)
+    return 10 if changes else 0
+
+
+def main(argv: list[str]) -> int:
+    if argv and argv[0] == "refresh":
+        parser = argparse.ArgumentParser(prog="sport_stats.py refresh", description="Refresh career_stats")
+        parser.add_argument("--sport", choices=sorted(LIMITS))
+        parser.add_argument("--dry-run", action="store_true")
+        parser.add_argument("--pages", type=Path, help="folder with saved articles instead of the network")
+        parser.add_argument("--root", type=Path, default=ATHLETES, help=argparse.SUPPRESS)
+        return refresh(parser.parse_args(argv[1:]))
     sport, titles = argv[0], argv[1:]
     for title, page in fetch_many(titles).items():
         blocks, problems = read(sport, page["wikitext"])
@@ -308,7 +455,8 @@ def main(argv: list[str]) -> None:
             block.setdefault("as_of", page["timestamp"][:10])
             block |= {"source_url": url, "revid": page["revid"]}
         print(json.dumps({"title": title, "career_stats": blocks, "problems": problems}, ensure_ascii=False))
+    return 0
 
 
 if __name__ == "__main__":
-    main(sys.argv[1:])
+    sys.exit(main(sys.argv[1:]))
