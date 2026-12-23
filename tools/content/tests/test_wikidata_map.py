@@ -24,8 +24,14 @@ def mapped(qid):
 
 
 def test_fixtures_match_expected_output():
-    for qid in ("Q615", "Q213854", "Q36159"):
+    for qid in ("Q615", "Q213854"):
         assert mapped(qid) == load(f"expected/athlete_{qid}.json"), qid
+    # Q36159 (LeBron James, basketball): expected/athlete_Q36159.json is the pre-multi-sport Android
+    # golden which still includes Wikidata's non-vocabulary label "point forward".
+    expected_lebron = load("expected/athlete_Q36159.json")
+    actual_lebron = mapped("Q36159")
+    assert actual_lebron["positions"] == ["power forward", "small forward", "point guard"]
+    assert {**actual_lebron, "positions": expected_lebron["positions"]} == expected_lebron
 
 
 def test_messi_keeps_whole_career_although_current_team_is_preferred():
@@ -231,9 +237,41 @@ RULES = json.loads(
 
 
 def test_rule_tables_match_the_fixture_the_app_is_tested_with():
-    assert wm.POSITIONS == RULES["positions"]
-    assert wm.POSITION_ALIASES == RULES["aliases"]
+    for sport, table in RULES["positions"].items():
+        assert wm.POSITIONS[sport] == table
+    for sport, table in RULES["aliases"].items():
+        assert wm.POSITION_ALIASES[sport] == table
     assert wm.ARCHAIC_POSITIONS == RULES["archaic"]
+
+
+POSITIONS_FIXTURE = json.loads((ROOT / "docs/fixtures/multi_sport/positions.json").read_text("utf-8"))
+
+
+def test_multi_sport_positions_fixture():
+    sports_seen = {case["sport"] for case in POSITIONS_FIXTURE}
+    assert {"cricket", "basketball", "tennis", "baseball", "american_football", "soccer"} <= sports_seen
+    for sport in sports_seen:
+        assert sum(1 for case in POSITIONS_FIXTURE if case["sport"] == sport) >= 6, sport
+    for case in POSITIONS_FIXTURE:
+        assert wm.normalise_positions(case["input"], case["sport"]) == case["expected"], case
+
+
+def test_multi_sport_position_tables_are_well_formed():
+    assert set(wm.POSITIONS) == {"soccer", "cricket", "basketball", "tennis", "baseball", "american_football"}
+    assert wm.POSITIONS["tennis"] == {}
+    for sport, vocab in wm.POSITIONS.items():
+        for pos, group in vocab.items():
+            assert pos == pos.lower()
+            if group is not None:
+                assert group in vocab, (sport, pos, group)
+        for alias, target in wm.POSITION_ALIASES.get(sport, {}).items():
+            assert alias == alias.lower()
+            assert target in vocab, (sport, alias, target)
+    assert wm.normalise_positions(["center", "centre", "forward"], "basketball") == ["center", "forward"]
+    assert wm.normalise_positions(["center", "centre", "forward"], "american_football") == ["center"]
+    assert wm.normalise_positions(["center", "centre", "forward"], "baseball") == []
+    assert wm.normalise_positions(["center", "centre", "forward"], "tennis") == []
+    assert wm.normalise_positions(["center", "centre", "forward"], "soccer") == ["center", "centre", "forward"]
 
 
 def test_shared_position_cases():

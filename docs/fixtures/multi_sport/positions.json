@@ -1,0 +1,192 @@
+[
+  {
+    "sport": "cricket",
+    "input": ["batsman", "bowler"],
+    "expected": ["batter", "bowler"]
+  },
+  {
+    "sport": "cricket",
+    "input": ["Batswoman", "wicketkeeper", "wicket-keeper-batter"],
+    "expected": ["batter", "wicket-keeper"]
+  },
+  {
+    "sport": "cricket",
+    "input": ["batter", "top-order batsman", "Opening Batter"],
+    "expected": ["top-order batter", "opening batter", "batter"]
+  },
+  {
+    "sport": "cricket",
+    "input": ["all-rounder", "bowling allrounder", "batting all-rounder"],
+    "expected": ["bowling all-rounder", "batting all-rounder", "all-rounder"]
+  },
+  {
+    "sport": "cricket",
+    "input": ["Batter", "batsman", "  batter "],
+    "expected": ["batter"]
+  },
+  {
+    "sport": "cricket",
+    "input": ["cricketer", "10", "spin bowler", "centre"],
+    "expected": ["spin bowler"]
+  },
+  {
+    "sport": "cricket",
+    "input": ["bowler", "pace bowler", "medium bowler"],
+    "expected": ["fast bowler", "medium-pace bowler", "bowler"]
+  },
+  {
+    "sport": "basketball",
+    "input": ["centre", "power forward"],
+    "expected": ["center", "power forward"]
+  },
+  {
+    "sport": "basketball",
+    "input": ["guard", "point guard", "shooting-guard"],
+    "expected": ["point guard", "shooting guard", "guard"]
+  },
+  {
+    "sport": "basketball",
+    "input": ["forward", "small forward", "power-forward"],
+    "expected": ["small forward", "power forward", "forward"]
+  },
+  {
+    "sport": "basketball",
+    "input": ["Center", "centre", "center"],
+    "expected": ["center"]
+  },
+  {
+    "sport": "basketball",
+    "input": ["point forward", "small forward", "23"],
+    "expected": ["small forward"]
+  },
+  {
+    "sport": "basketball",
+    "input": ["combo guard", "forward"],
+    "expected": ["guard", "forward"]
+  },
+  {
+    "sport": "tennis",
+    "input": [],
+    "expected": []
+  },
+  {
+    "sport": "tennis",
+    "input": ["singles player"],
+    "expected": []
+  },
+  {
+    "sport": "tennis",
+    "input": ["Right-handed", "singles", "doubles"],
+    "expected": []
+  },
+  {
+    "sport": "tennis",
+    "input": ["tennis player", "tennis player"],
+    "expected": []
+  },
+  {
+    "sport": "tennis",
+    "input": ["center", "centre", "forward"],
+    "expected": []
+  },
+  {
+    "sport": "tennis",
+    "input": ["1", "10"],
+    "expected": []
+  },
+  {
+    "sport": "baseball",
+    "input": ["centre fielder", "DH"],
+    "expected": ["center fielder", "designated hitter"]
+  },
+  {
+    "sport": "baseball",
+    "input": ["outfielder", "left fielder", "centre-fielder"],
+    "expected": ["left fielder", "center fielder", "outfielder"]
+  },
+  {
+    "sport": "baseball",
+    "input": ["pitcher", "starter", "reliever", "closing pitcher"],
+    "expected": ["starting pitcher", "relief pitcher", "closer", "pitcher"]
+  },
+  {
+    "sport": "baseball",
+    "input": ["infielder", "short stop", "first-baseman"],
+    "expected": ["shortstop", "first baseman", "infielder"]
+  },
+  {
+    "sport": "baseball",
+    "input": ["designated hitter", "designated-hitter", "DH"],
+    "expected": ["designated hitter"]
+  },
+  {
+    "sport": "baseball",
+    "input": ["two way player", "forward", "center", "99"],
+    "expected": ["two-way player"]
+  },
+  {
+    "sport": "american_football",
+    "input": ["centre", "left tackle", "right guard"],
+    "expected": ["center", "offensive tackle", "offensive guard"]
+  },
+  {
+    "sport": "american_football",
+    "input": ["offensive lineman", "offensive tackle", "centre"],
+    "expected": ["offensive tackle", "center", "offensive lineman"]
+  },
+  {
+    "sport": "american_football",
+    "input": ["linebacker", "middle linebacker", "weak-side linebacker"],
+    "expected": ["inside linebacker", "outside linebacker", "linebacker"]
+  },
+  {
+    "sport": "american_football",
+    "input": ["defensive lineman", "nose tackle", "defensive-end"],
+    "expected": ["defensive tackle", "defensive end", "defensive lineman"]
+  },
+  {
+    "sport": "american_football",
+    "input": ["placekicker", "kicker", "Free Safety", "safety"],
+    "expected": ["kicker", "safety"]
+  },
+  {
+    "sport": "american_football",
+    "input": ["halfback", "tailback", "running back"],
+    "expected": ["running back"]
+  },
+  {
+    "sport": "american_football",
+    "input": ["quarterback", "forward", "long snapper", "12"],
+    "expected": ["quarterback"]
+  },
+  {
+    "sport": "soccer",
+    "input": ["center forward", "forward"],
+    "expected": ["centre-forward", "forward"]
+  },
+  {
+    "sport": "soccer",
+    "input": ["center-back", "fullback", "defender"],
+    "expected": ["centre-back", "full-back", "defender"]
+  },
+  {
+    "sport": "soccer",
+    "input": ["Midfielder", "10", "attacking midfielder"],
+    "expected": ["attacking midfielder", "midfielder"]
+  },
+  {
+    "sport": "soccer",
+    "input": ["inside left", "7", "winger"],
+    "expected": ["inside left", "winger"]
+  },
+  {
+    "sport": "soccer",
+    "input": ["wing half", "forward", "winger"],
+    "expected": ["winger", "forward"]
+  },
+  {
+    "sport": "soccer",
+    "input": ["defender", "centre-back", "centre back"],
+    "expected": ["centre-back", "defender"]
+  }
+]
