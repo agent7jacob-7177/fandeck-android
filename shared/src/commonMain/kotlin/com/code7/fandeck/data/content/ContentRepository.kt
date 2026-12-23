@@ -6,6 +6,7 @@ import com.code7.fandeck.data.model.ExtraPackRef
 import com.code7.fandeck.data.model.Pack
 import com.code7.fandeck.data.model.PackRef
 import com.code7.fandeck.data.model.SportConfig
+import com.code7.fandeck.data.model.SportPackRef
 import kotlinx.coroutines.CoroutineDispatcher
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
@@ -41,12 +42,20 @@ class ContentRepository(
     /** The installed extra packs (DATA_FORMAT section 3, `extra_packs`), keyed by `pack_id`. */
     val extraPacks: StateFlow<Map<String, Pack>> = _extraPacks
 
+    private val _sportPacks = MutableStateFlow<Map<String, Pack>>(emptyMap())
+
+    /** The installed sport packs (DATA_FORMAT section 3, `sport_packs`), keyed by `pack_id`. */
+    val sportPacks: StateFlow<Map<String, Pack>> = _sportPacks
+
     /**
      * Load the index and all packs. Never throws for bad or missing files.
      */
     suspend fun load() =
         withContext(io) {
-            val contentIndex = loadIndex() ?: return@withContext
+            val cachedIndex = parseOrNull<ContentIndex>(readOrNull { Path(cacheDir, "index.json").readText() })
+            val contentIndex =
+                cachedIndex ?: parseOrNull<ContentIndex>(readOrNull { bundled.read("index.json") })
+                    ?: return@withContext
             _index.value = contentIndex
 
             val packsMap = mutableMapOf<String, Pack>()
@@ -72,6 +81,16 @@ class ContentRepository(
                     ?.let { extras[ref.packId] = it }
             }
             _extraPacks.value = extras
+
+            // Sport packs are never bundled: only the cached copy, and only for entries the index lists.
+            val sportMap = mutableMapOf<String, Pack>()
+            for (ref in contentIndex.sportPacks.filter { it.usable }.distinctBy { it.packId }) {
+                val file = sportFile(cacheDir, ref)
+                parseOrNull<Pack>(readOrNull { if (SystemFileSystem.exists(file)) file.readText() else null })
+                    ?.takeIf { it.fits(ref) }
+                    ?.let { sportMap[ref.packId] = it }
+            }
+            _sportPacks.value = sportMap
         }
 
     /**
@@ -144,16 +163,31 @@ class ContentRepository(
         }
 
     /**
+     * Install a downloaded sport pack for index entry [ref] (DATA_FORMAT section 3, `sport_packs`): it
+     * must parse, carry [ref]'s `pack_id` and sport, have athletes, and a higher `pack_version` than the
+     * installed copy. Written as downloaded to `sport/<pack_id>.json`; on any failure the last good copy stays.
+     */
+    suspend fun installSportPack(
+        ref: SportPackRef,
+        raw: String,
+    ): Boolean =
+        withContext(io) {
+            if (!ref.usable) return@withContext false
+            val parsed = parseOrNull<Pack>(raw)?.takeIf { it.fits(ref) } ?: return@withContext false
+            val installed = _sportPacks.value[ref.packId]
+            if (installed != null && parsed.packVersion <= installed.packVersion) return@withContext false
+            if (!writeAtomically(sportFile(cacheDir, ref), raw)) return@withContext false
+            _sportPacks.value += ref.packId to parsed
+            true
+        }
+
+    /**
      * Find a featured athlete by id across all loaded packs.
      */
-    fun featured(id: String): Athlete? {
-        for (pack in _packs.value.values) {
-            for (athlete in pack.athletes) {
-                if (athlete.id == id) return athlete
-            }
+    fun featured(id: String): Athlete? =
+        (_packs.value.values + sportPacksInOrder()).firstNotNullOfOrNull { pack ->
+            pack.athletes.firstOrNull { it.id == id }
         }
-        return null
-    }
 
     /**
      * Get the SportConfig for a sport id from the loaded index.
@@ -164,12 +198,6 @@ class ContentRepository(
     }
 
     // ── Internal helpers ──
-
-    /** The cached index when it parses, else the bundled one; null when neither can be read. */
-    private suspend fun loadIndex(): ContentIndex? {
-        val cached = parseOrNull<ContentIndex>(readOrNull { Path(cacheDir, "index.json").readText() })
-        return cached ?: parseOrNull<ContentIndex>(readOrNull { bundled.read("index.json") })
-    }
 
     private inline fun <reified T> parseOrNull(text: String?): T? =
         try {
@@ -251,11 +279,25 @@ class ContentRepository(
     }
 }
 
-/** Every pack athlete once, featured and extra, the featured copy winning ([PackMerge.athletes]). */
-fun ContentRepository.athletes(): List<Athlete> = PackMerge.athletes(packs.value.values, extraPacks.value)
+/** The installed sport packs the index lists: featured ones first, then by `pack_id`. */
+internal fun ContentRepository.sportPacksInOrder(): List<Pack> =
+    PackMerge.sportPacksInOrder(
+        sportPacks.value,
+        index.value
+            ?.sportPacks
+            .orEmpty()
+            .filter { it.featured }
+            .map { it.packId }
+            .toSet(),
+    )
+
+/** Every pack athlete once, featured, extra and sport packs, the featured copy winning ([PackMerge.athletes]). */
+fun ContentRepository.athletes(): List<Athlete> =
+    PackMerge.athletes(packs.value.values, extraPacks.value, sportPacksInOrder())
 
 /** The pack athlete with [id]: featured first, then the extra packs; null when no pack has it. */
-fun ContentRepository.packAthlete(id: String): Athlete? = PackMerge.athlete(id, packs.value.values, extraPacks.value)
+fun ContentRepository.packAthlete(id: String): Athlete? =
+    PackMerge.athlete(id, packs.value.values, extraPacks.value, sportPacksInOrder())
 
 private suspend fun readOrNull(read: suspend () -> String?): String? =
     try {
@@ -271,3 +313,11 @@ private fun extraFile(
 
 /** Whether a parsed extra pack is the one [ref] describes, with athletes to deal. */
 private fun Pack.fits(ref: ExtraPackRef): Boolean = packId == ref.packId && sport == ref.sport && athletes.isNotEmpty()
+
+private fun sportFile(
+    cacheDir: Path,
+    ref: SportPackRef,
+) = Path(cacheDir, "sport", "${ref.packId}.json")
+
+/** Whether a parsed sport pack is the one [ref] describes, with athletes to deal. */
+private fun Pack.fits(ref: SportPackRef): Boolean = packId == ref.packId && sport == ref.sport && athletes.isNotEmpty()
