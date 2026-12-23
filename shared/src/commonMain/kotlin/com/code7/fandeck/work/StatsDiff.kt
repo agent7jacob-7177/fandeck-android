@@ -1,6 +1,7 @@
 package com.code7.fandeck.work
 
 import com.code7.fandeck.data.model.Award
+import com.code7.fandeck.data.model.CareerStats
 import com.code7.fandeck.data.model.TeamSpell
 import com.code7.fandeck.data.user.PinSnapshot
 
@@ -26,6 +27,13 @@ sealed interface StatsChange {
     data class AwardAdded(
         val award: Award,
     ) : StatsChange
+
+    data class CareerStatChanged(
+        val scope: String,
+        val key: String,
+        val old: String,
+        val new: String,
+    ) : StatsChange
 }
 
 /**
@@ -42,7 +50,25 @@ object StatsDiff {
         // A snapshot read by older rules lacks award years that are not news; it only becomes the new baseline.
         val awards =
             if (old.awardsVersion == new.awardsVersion) awardChanges(old.awards, new.awards) else emptyList()
-        return teamChanges(old.teams, new.teams) + awards
+        return teamChanges(old.teams, new.teams) + careerStatChanges(old.careerStats, new.careerStats) + awards
+    }
+
+    private fun careerStatChanges(
+        old: List<CareerStats>,
+        new: List<CareerStats>,
+    ): List<StatsChange> {
+        val before = old.associateBy { it.scope }
+        return new.flatMap { block ->
+            val previous = before[block.scope] ?: return@flatMap emptyList()
+            block.stats.mapNotNull { (key, newValue) ->
+                val oldValue = previous.stats[key]
+                if (oldValue != null && oldValue != newValue) {
+                    StatsChange.CareerStatChanged(block.scope, key, oldValue, newValue)
+                } else {
+                    null
+                }
+            }
+        }
     }
 
     private fun teamChanges(

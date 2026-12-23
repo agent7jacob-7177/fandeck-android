@@ -1,10 +1,12 @@
 package com.code7.fandeck.work
 
 import com.code7.fandeck.data.model.Award
+import com.code7.fandeck.data.model.CareerStats
 import com.code7.fandeck.data.model.PartialDate
 import com.code7.fandeck.data.model.TeamKind
 import com.code7.fandeck.data.model.TeamSpell
 import com.code7.fandeck.data.user.PinSnapshot
+import kotlinx.serialization.json.Json
 import org.junit.Assert.assertEquals
 import org.junit.Test
 
@@ -75,5 +77,117 @@ class StatsDiffTest {
         val fuller = base.copy(awards = base.awards + award("2019"), awardsVersion = PinSnapshot.AWARDS_VERSION)
         assertEquals(emptyList<StatsChange>(), StatsDiff.diff(base, fuller))
         assertEquals(1, StatsDiff.diff(fuller, fuller.copy(awards = fuller.awards + award("2021"))).size)
+    }
+
+    @Test
+    fun oldSnapshotJsonWithoutCareerStatsParses() {
+        val json = Json { ignoreUnknownKeys = true }
+        val raw =
+            """
+            {
+              "teams": [
+                {
+                  "team_id": "Q1",
+                  "team_name": "Team Q1",
+                  "kind": "club",
+                  "start": "2020",
+                  "stats": {"appearances": 10, "goals": 5}
+                }
+              ],
+              "awards": [{"name": "Cup", "year": "2020"}],
+              "awards_version": 2
+            }
+            """.trimIndent()
+        val parsed = json.decodeFromString(PinSnapshot.serializer(), raw)
+        assertEquals(base.copy(awardsVersion = 2), parsed)
+        assertEquals(emptyList<CareerStats>(), parsed.careerStats)
+    }
+
+    @Test
+    fun careerStatChangedWhenScopeAndKeyInBothAndTextDiffers() {
+        val old =
+            PinSnapshot(
+                careerStats =
+                    listOf(
+                        CareerStats("NBA", mapOf("points_per_game" to "26.8", "games" to "1500")),
+                        CareerStats("Test", mapOf("runs" to "9230")),
+                    ),
+            )
+        val new =
+            PinSnapshot(
+                careerStats =
+                    listOf(
+                        CareerStats("NBA", mapOf("points_per_game" to "27.0", "games" to "1500")),
+                        CareerStats("Test", mapOf("runs" to "9230")),
+                    ),
+            )
+        assertEquals(
+            listOf(StatsChange.CareerStatChanged("NBA", "points_per_game", "26.8", "27.0")),
+            StatsDiff.diff(old, new),
+        )
+    }
+
+    @Test
+    fun careerStatAsOfChangeAloneIsNotReported() {
+        val old =
+            PinSnapshot(
+                careerStats =
+                    listOf(
+                        CareerStats(
+                            scope = "NBA",
+                            stats = mapOf("points_per_game" to "26.8"),
+                            asOf = PartialDate("2026-12-01"),
+                        ),
+                    ),
+            )
+        val new =
+            PinSnapshot(
+                careerStats =
+                    listOf(
+                        CareerStats(
+                            scope = "NBA",
+                            stats = mapOf("points_per_game" to "26.8"),
+                            asOf = PartialDate("2026-12-15"),
+                            through = "2026-27",
+                            revid = 12345L,
+                        ),
+                    ),
+            )
+        assertEquals(emptyList<StatsChange>(), StatsDiff.diff(old, new))
+    }
+
+    @Test
+    fun careerStatNewScopeMissingBlockOrDroppedOrNewKeyNotReported() {
+        val nbaOnly =
+            PinSnapshot(
+                careerStats =
+                    listOf(
+                        CareerStats("NBA", mapOf("points_per_game" to "26.8", "games" to "1500")),
+                    ),
+            )
+        val empty = PinSnapshot()
+        // Missing old block
+        assertEquals(emptyList<StatsChange>(), StatsDiff.diff(empty, nbaOnly))
+
+        // New scope added
+        val withSecondScope =
+            PinSnapshot(
+                careerStats =
+                    nbaOnly.careerStats + CareerStats("ODI", mapOf("runs" to "15449")),
+            )
+        assertEquals(emptyList<StatsChange>(), StatsDiff.diff(nbaOnly, withSecondScope))
+
+        // Key dropped in new block and new key added in existing block
+        val droppedAndAddedKey =
+            PinSnapshot(
+                careerStats =
+                    listOf(
+                        CareerStats("NBA", mapOf("points_per_game" to "26.8", "assists_per_game" to "7.4")),
+                    ),
+            )
+        assertEquals(emptyList<StatsChange>(), StatsDiff.diff(nbaOnly, droppedAndAddedKey))
+
+        // Whole scope dropped
+        assertEquals(emptyList<StatsChange>(), StatsDiff.diff(nbaOnly, empty))
     }
 }
