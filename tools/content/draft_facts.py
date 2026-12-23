@@ -42,7 +42,7 @@ LLM_RETRY_WAIT = 20.0
 # The lead and early sections hold the facts we want; long articles would crowd the context window.
 ARTICLE_CHARS = 30000
 EVENT_KINDS = {"debut", "milestone", "record", "injury", "retirement", "other"}
-DATE = re.compile(r"^\d{4}(-\d{2}(-\d{2})?)?$")
+DATE = re.compile(r"^\d{4}(-(0[1-9]|1[0-2])(-(0[1-9]|[12]\d|3[01]))?)?$")  # the app's rule: "2012-13" is no month
 
 
 # ---------------------------------------------------------------------------
