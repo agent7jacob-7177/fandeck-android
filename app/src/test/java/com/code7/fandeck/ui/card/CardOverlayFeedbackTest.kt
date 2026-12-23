@@ -215,4 +215,40 @@ class CardOverlayFeedbackTest {
         assertTrue(feedback.events.contains(FeedbackEvent.YEAR_TICK))
         assertTrue(feedback.events.all { it == FeedbackEvent.YEAR_TICK })
     }
+
+    /** Once dragged, the rail stays where the reader left it when its height changes (task 2265). */
+    @Test
+    fun aDraggedRailIsNotPulledBackToItsOpeningYear() {
+        val feedback = FakeCardFeedback()
+        var height by mutableStateOf(260.dp)
+        composeTestRule.setContent {
+            FanDeckTheme(darkTheme = true) {
+                CompositionLocalProvider(LocalCardFeedback provides feedback) {
+                    Box(Modifier.width(240.dp).height(height)) {
+                        CareerRail(rows = sampleRows(25), selectedYear = 2010, onSelectYear = {}, startDelayMillis = 0)
+                    }
+                }
+            }
+        }
+        composeTestRule.waitForIdle()
+        composeTestRule.onNodeWithTag("card-year-15").performTouchInput { swipeDown() }
+        composeTestRule.waitForIdle()
+        val top =
+            composeTestRule
+                .onNodeWithTag("card-year-0")
+                .fetchSemanticsNode()
+                .positionInRoot.y
+        val ticks = feedback.events.size
+
+        height = 300.dp
+        composeTestRule.waitForIdle()
+
+        val after =
+            composeTestRule
+                .onNodeWithTag("card-year-0")
+                .fetchSemanticsNode()
+                .positionInRoot.y
+        assertEquals(top, after, 1f)
+        assertEquals(ticks, feedback.events.size)
+    }
 }

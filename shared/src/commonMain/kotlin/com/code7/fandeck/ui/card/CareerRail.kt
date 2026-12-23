@@ -8,6 +8,7 @@ import androidx.compose.animation.core.EaseOut
 import androidx.compose.animation.core.snap
 import androidx.compose.animation.core.tween
 import androidx.compose.foundation.Canvas
+import androidx.compose.foundation.ScrollState
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.interaction.DragInteraction
@@ -38,6 +39,7 @@ import androidx.compose.runtime.key
 import androidx.compose.runtime.mutableStateMapOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.rememberUpdatedState
 import androidx.compose.runtime.setValue
 import androidx.compose.runtime.snapshotFlow
 import androidx.compose.ui.Alignment
@@ -143,8 +145,6 @@ fun CareerRail(
 ) {
     val reduceMotion = rememberReduceMotion()
     val scroll = rememberScrollState()
-    val feedback = LocalCardFeedback.current
-    var isAppScrolling by remember { mutableStateOf(false) }
     // A rail that opens on a selected year (the overlay keeps the year on reopening) keeps that
     // row at the top, not half a row below a clipped one (newer years are above it), while rows
     // above it settle, until the reader drags the rail or picks another year.
@@ -158,9 +158,7 @@ fun CareerRail(
     // Where each row sits in the rail. The scroll is re-applied as the rail's height settles, and
     // when the rail cannot scroll that far (an early year) it stops on a row's top edge instead.
     val rowTops = remember { mutableStateMapOf<Int, Int>() }
-    CareerRailScrollEffects(scroll, rowTops, openingYear, followOpeningYear) {
-        followOpeningYear = false
-    }
+    CareerRailScrollEffects(scroll, rowTops, openingYear) { followOpeningYear }
     FanDeckTheme(darkTheme = true) {
         BoxWithConstraints(modifier = modifier.fadeOutBottom()) {
             // Room to scroll the last row up out of the faded area.
@@ -201,47 +199,34 @@ fun CareerRail(
     }
 }
 
+/**
+ * Follows the opening year while [follow] says so, and ticks once per year row that the reader's own
+ * scroll passes. The app only scrolls the rail while it follows, so nothing it does makes a tick.
+ */
 @Composable
 private fun CareerRailScrollEffects(
-    scroll: androidx.compose.foundation.ScrollState,
+    scroll: ScrollState,
     rowTops: Map<Int, Int>,
     openingYear: Int?,
-    followOpeningYear: Boolean,
-    onUserDrag: () -> Unit,
+    follow: () -> Boolean,
 ) {
-    val feedback = LocalCardFeedback.current
-    var isAppScrolling by remember { mutableStateOf(false) }
+    val feedback by rememberUpdatedState(LocalCardFeedback.current)
     LaunchedEffect(scroll) {
-        scroll.interactionSource.interactions.first { it is DragInteraction.Start }
-        onUserDrag()
+        snapshotFlow { if (follow()) openingScroll(rowTops, openingYear, scroll.maxValue) else null }
+            .collect { target -> if (target != null && scroll.value != target) scroll.scrollTo(target) }
     }
     LaunchedEffect(scroll) {
-        snapshotFlow { if (followOpeningYear) openingScroll(rowTops, openingYear, scroll.maxValue) else null }
-            .collect { target ->
-                if (target != null && scroll.value != target) {
-                    isAppScrolling = true
-                    try {
-                        scroll.scrollTo(target)
-                    } finally {
-                        isAppScrolling = false
-                    }
-                }
-            }
-    }
-    LaunchedEffect(scroll) {
-        var lastTickYear: Int? = null
-        snapshotFlow { isAppScrolling to currentScrollYear(rowTops, scroll.value) }
-            .collect { (appScrolling, year) ->
-                if (year != null) {
-                    if (!appScrolling && lastTickYear != null && year != lastTickYear) {
-                        feedback.play(FeedbackEvent.YEAR_TICK)
-                    }
-                    lastTickYear = year
-                }
+        var last: Int? = null
+        snapshotFlow { currentScrollYear(rowTops, scroll.value) }
+            .collect { year ->
+                val byReader = !follow() && scroll.isScrollInProgress
+                if (byReader && last != null && year != null && year != last) feedback.play(FeedbackEvent.YEAR_TICK)
+                last = year
             }
     }
 }
 
+/** The year whose row is at the top of the rail. */
 private fun currentScrollYear(
     rowTops: Map<Int, Int>,
     scrollValue: Int,

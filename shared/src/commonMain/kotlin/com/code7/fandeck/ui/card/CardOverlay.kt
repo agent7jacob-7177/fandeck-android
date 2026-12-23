@@ -42,6 +42,7 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberUpdatedState
+import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -623,8 +624,11 @@ private fun CardMotionEffects(
     currentPose: () -> Pose,
 ) {
     val feedback = LocalCardFeedback.current
+    // Saved, so a card that is up when the screen turns is not picked up again.
+    var pickedUp by rememberSaveable(state.athlete.key) { mutableStateOf(false) }
     LaunchedEffect(motion) {
-        feedback.play(FeedbackEvent.PICK_UP)
+        if (!pickedUp) feedback.play(FeedbackEvent.PICK_UP)
+        pickedUp = true
         if (reduceMotion) {
             motion.fade.animateTo(1f, tween(OverlaySpec.FADE_MILLIS))
             return@LaunchedEffect
