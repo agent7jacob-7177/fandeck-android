@@ -1,0 +1,48 @@
+appId: com.code7.fandeck
+name: R15 One card per sport
+tags:
+  - full
+---
+- runFlow: common/launch-clean-all.yaml
+- runFlow:
+    file: common/check-sport-card.yaml
+    env:
+      QUERY: "Messi"
+      SPORT: "Soccer"
+      LABEL_1: "Goals in .*"
+      LABEL_2: "Appearances in .*"
+- runFlow:
+    file: common/check-sport-card.yaml
+    env:
+      QUERY: "Kohli"
+      SPORT: "Cricket"
+      LABEL_1: "Runs: .*"
+      LABEL_2: "Matches: .*"
+- runFlow:
+    file: common/check-sport-card.yaml
+    env:
+      QUERY: "LeBron"
+      SPORT: "Basketball"
+      LABEL_1: "Points per game: .*"
+      LABEL_2: "Rebounds: .*"
+- runFlow:
+    file: common/check-sport-card.yaml
+    env:
+      QUERY: "Djokovic"
+      SPORT: "Tennis"
+      LABEL_1: "Grand Slam titles: .*"
+      LABEL_2: "Singles titles: .*"
+- runFlow:
+    file: common/check-sport-card.yaml
+    env:
+      QUERY: "Aaron Judge"
+      SPORT: "Baseball"
+      LABEL_1: "Home runs: .*"
+      LABEL_2: "RBI: .*"
+- runFlow:
+    file: common/check-sport-card.yaml
+    env:
+      QUERY: "Mahomes"
+      SPORT: "American football"
+      LABEL_1: "Passing yards: .*"
+      LABEL_2: "Passing touchdowns: .*"

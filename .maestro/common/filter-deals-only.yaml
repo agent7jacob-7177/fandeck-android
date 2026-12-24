@@ -1,0 +1,15 @@
+appId: com.code7.fandeck
+---
+# env: SPORT_ID (chip id), SPORT (the sport's long name on a card), OTHERS (the other sports' long names, "|" between).
+# The chip deals that sport's cards only: card 0 and card 9 are its, and no other sport's card shows.
+- runFlow:
+    file: choose-chip.yaml
+    env:
+      CHIP_ID: "sport-chip-${SPORT_ID}"
+- extendedWaitUntil:
+    visible:
+      text: ".*, ${SPORT}(, .*)?"
+    timeout: 20000
+- runFlow: deal-settled.yaml
+- assertVisible: ".*, ${SPORT}(, .*)?"
+- assertNotVisible: ".*, (${OTHERS})(, .*)?"

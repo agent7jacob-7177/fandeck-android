@@ -1,10 +1,42 @@
 appId: com.code7.fandeck
 ---
-# Cleared data, and the first deal has landed (its toast shows only then).
-- launchApp:
-    clearState: true
-    permissions:
-      notifications: unset
+# Cleared data, soccer only, and the first deal has landed. The five new
+# sports are switched off in the picker, so the deal is the bundled featured pack: no network, and
+# the same cards in every run of a smoke flow.
+- runFlow: launch-to-picker.yaml
+- scrollUntilVisible:
+    element:
+      id: "sport-tile-cricket"
+- tapOn:
+    id: "sport-tile-cricket"
+- scrollUntilVisible:
+    element:
+      id: "sport-tile-basketball"
+- tapOn:
+    id: "sport-tile-basketball"
+- scrollUntilVisible:
+    element:
+      id: "sport-tile-tennis"
+- tapOn:
+    id: "sport-tile-tennis"
+- scrollUntilVisible:
+    element:
+      id: "sport-tile-baseball"
+- tapOn:
+    id: "sport-tile-baseball"
+- scrollUntilVisible:
+    element:
+      id: "sport-tile-american_football"
+- tapOn:
+    id: "sport-tile-american_football"
+# The tiles lie in a scrolling column on a small window: the start button is below them.
+- assertVisible: "Start with 1 sport"
+- tapOn:
+    id: "sport-picker-start"
+# The first deal's toast is not waited for: it runs its 4 s while the picker still covers the table.
 - extendedWaitUntil:
-    visible: "Dealt [0-9]+ cards at random"
+    visible:
+      id: "table-card-9"
     timeout: 30000
+- waitForAnimationToEnd:
+    timeout: 8000

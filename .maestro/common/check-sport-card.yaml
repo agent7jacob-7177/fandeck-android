@@ -1,0 +1,41 @@
+appId: com.code7.fandeck
+---
+# env: QUERY (a well-known star's name), SPORT (long sport name), LABEL_1 and LABEL_2 (regex of the
+# spoken text of two numbers on the card's front, "<label>: <value>"; the values change daily, so
+# only the labels are checked).
+- tapOn:
+    id: "table-search-button"
+- inputText: "${QUERY}"
+- extendedWaitUntil:
+    visible:
+      text: ".*${QUERY}.*, ${SPORT}(, .*)?"
+    timeout: 60000
+- tapOn:
+    id: "search-result-0"
+- extendedWaitUntil:
+    visible:
+      id: "card-year-0"
+    timeout: 20000
+# The keyboard stays up over the lifted card (seen on the tablet): put it away to read the numbers.
+- hideKeyboard
+# The sport badge on the photo says the sport.
+- assertVisible: "${SPORT}"
+- assertVisible: "${LABEL_1}"
+- assertVisible: "${LABEL_2}"
+# The career rail: a year turns the card to that year, and back.
+- scrollUntilVisible:
+    element:
+      id: "card-year-1"
+    direction: DOWN
+- tapOn:
+    id: "card-year-1"
+- extendedWaitUntil:
+    visible:
+      id: "card-back-to-today-button"
+    timeout: 10000
+- tapOn:
+    id: "card-back-to-today-button"
+- assertVisible: "Tap a year to turn the card to it"
+- tapOn:
+    id: "card-close-button"
+- runFlow: card-is-down.yaml

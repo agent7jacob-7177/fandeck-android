@@ -1,11 +1,11 @@
 # FanDeck regression suite
 
-Critical user journeys to check on Android and iOS. Written against `main` at `a65966f`.
+Critical user journeys to check on Android and iOS. Written for release 1.1 (six sports, the one-button pin).
 
 - **Smoke** (R1, R2, R3, R4, R5): run on every build, on one Android phone and one iPhone.
-- **Full** (all of R1-R12): run before a release, on the four devices below.
+- **Full** (all of R1-R16): run before a release, on the four devices below. R13-R16 are Maestro flows tagged `full` (not `smoke`): R13, R14 and R15 need the network, because the star packs of the five new sports are downloaded, not bundled.
 
-Smoke uses bundled data only, so a network fault at Wikimedia or GitHub Pages can't fail a build.
+Smoke uses bundled data only, so a network fault at Wikimedia or GitHub Pages can't fail a build. To keep it so, the smoke flows switch the five new sports off in the first-start picker (`common/launch-clean.yaml`), which leaves the bundled soccer deck.
 
 ## Devices
 
@@ -21,6 +21,7 @@ The app's minimum versions are Android API 26 and iOS 18.0. Run smoke on API 26 
 | Data | Where it comes from | Offline |
 |---|---|---|
 | Featured pack (60 soccer athletes, reviewed) and the index | Bundled in the app | Yes, from first launch |
+| Star packs of cricket, basketball, tennis, baseball and American football (60 each, `sport_packs`) | Downloaded when the sport is followed: at first start (after the picker), or when it is switched on in Settings. Flows wait for the sport's chip, which appears with its pack | Only after they have been downloaded |
 | World Cup 2026 pack (1248 athletes) | Downloaded from GitHub Pages by the daily content update | Only after it has been downloaded |
 | Athletes outside the packs | Wikidata, Wikipedia and Commons, live | Only from the cache of cards opened earlier |
 | Athlete photos | Wikimedia Commons | Only if cached; otherwise initials |
@@ -38,15 +39,18 @@ What runs on a real device or simulator today:
 
 ## Running the regression flows
 
-The smoke journeys (R1-R5) are [Maestro](https://maestro.mobile.dev) 2.13 flows in `.maestro/`, one set of YAML for Android and iOS. Install Maestro once with `curl -fsSL https://get.maestro.mobile.dev | bash`. The flows clear the app's data.
+The smoke journeys (R1-R5) and the full-run journeys R13-R16 are [Maestro](https://maestro.mobile.dev) 2.13 flows in `.maestro/`, one set of YAML for Android and iOS. Install Maestro once with `curl -fsSL https://get.maestro.mobile.dev | bash`. The flows clear the app's data.
 
 Android (a booted emulator or device):
 
 ```
 ./gradlew assembleDebug
 adb install -r app/build/outputs/apk/debug/*.apk
-maestro test .maestro/
+maestro test --include-tags smoke .maestro/    # R1-R5, bundled data only
+maestro test --include-tags full .maestro/     # R13-R16, needs the network (several minutes each)
 ```
+
+The tablet is the AVD `tu_tablet35` (2560 x 1600). Reset any leftover `adb shell wm size` / `wm density` override before a run: a landscape phone size left on it makes the window 337 dp high, and the keyboard then covers the results.
 
 iOS (a Mac with a booted iPhone simulator):
 
@@ -60,8 +64,11 @@ maestro test .maestro/
 What the flows do not check:
 
 - iOS runs online (a flow cannot switch the simulator's network off), so R1 and R4's offline messages are only checked on Android.
-- R5: the dropped card's position is not compared after the new deal or the restart.
+- R5: the dropped card's position is not compared after the new deal or the restart. The "Pinned · alerts on/off" line is checked only under the open card's button: it shows for 2 s, which is shorter than a Maestro hold. Holding a search result, the permission "Don't allow" and "blocked in system settings" paths, and the 20-pin limit are by hand.
+- R13-R16 do not check the one-time notice for an existing user (it needs an upgrade, see R12), the values on the cards (they change daily; only the labels), photos, sounds or vibration (R16 checks the switches only), or league packs.
+- R14: the search filter is checked with the term "ar" (it is in star players' names of all six sports); a change of the packs may need another term.
 - Layout points: blur, clipping, keyboard cover, card counts above ten.
+- The first-deal toast ("Dealt n cards at random") is checked only in R1; the other flows do not wait for it, because it can run out while the picker still covers the table.
 
 Test ids are `Modifier.testTag` names in kebab case, prefixed by screen (`table-card-0`, `card-pin-button`). Compose exposes them as the accessibility identifier on iOS, and `MainActivity` turns them into resource ids on Android. Match visible text where it is stable.
 
@@ -72,9 +79,11 @@ Test ids are `Modifier.testTag` names in kebab case, prefixed by screen (`table-
 **Data:** bundled only.
 
 1. Clean install, go offline, open the app.
-2. Wait for the deal to land.
+2. The sports picker "Which sports do you follow?" shows first, all six sports on ("Start with 6 sports"). Tap Start.
+3. Wait for the deal to land.
 
 **Expected**
+- The picker works offline. With only the bundled pack, every card is a soccer card.
 - No crash. The table deals reviewed cards from the featured pack: 10 on a small phone, more where the window has room.
 - A "Dealt n cards at random" toast shows for about 4 s. No "Dealt for you" banner and no "Wildcard" tags.
 - Cards without a cached photo show initials. An "Offline" chip sits beside the deck.
@@ -140,23 +149,25 @@ Test ids are `Modifier.testTag` names in kebab case, prefixed by screen (`table-
 **Tablet/iPad:** nothing extra.
 **Covered by:** `SearchViewModelTest`, `SearchExtraPackTest`, `AthleteRepositoryTest`, `OnlineTest`.
 
-### R5. Pin a card, keep it, unpin it (smoke)
+### R5. Pin a card in three states, keep it, unpin it (smoke)
 
-**Data:** bundled only.
+**Data:** bundled only (soccer only: the flow switches the other sports off in the picker).
 
-1. Hold a table card until the sheet opens. Leave alerts off and tap "Pin to table".
-2. Drag the pinned card somewhere else. Tap the deck.
-3. Force-stop the app and open it again.
-4. Hold the card and tap "Unpin card".
+1. Hold a table card (600 ms, the ring stays). The system asks to send notifications: tap "Allow". The card is pinned with alerts.
+2. Hold again: pinned without alerts. Hold again: unpinned, with an "Unpinned" snackbar and "Undo". Tap Undo: the pin is back as it was (alerts off).
+3. Hold twice more (off, then alerts). No second permission question.
+4. Tap the deck. Force-stop the app and open it again.
+5. Drag the pinned card elsewhere, tap it. On the open card step the pin button: alerts on, alerts off (a line "Pinned · alerts off" shows for 2 s), off (snackbar, Undo, back to alerts off), off again. Close the card.
 
 **Expected**
-- The card shows as pinned. No notification permission prompt appears.
-- After the new deal and after the restart the pinned card is on the table, where it was dropped.
-- After unpinning it is an ordinary card again and may be gone at the next deal.
+- The pin control steps OFF, ALERTS, QUIET, OFF. The table card's spoken name says "pinned, alerts on", "pinned" or neither; the open card's button says "Not pinned. Pin with alerts", "Pinned, alerts on. Turn alerts off" or "Pinned, alerts off. Unpin".
+- The permission is asked once, at the first step to ALERTS.
+- After the new deal and after the restart the pinned card is on the table with its alerts state.
+- Unpinning shows "Unpinned" with Undo; Undo restores the pin and its state.
 
-**Also check (full run):** pinning from the lifted card's pin button and from a search result; the 21st pin is refused ("You can pin up to 20 cards").
-**Platform:** the same on both.
-**Tablet/iPad:** the sheet is centred and at most 640 dp wide. Rotate after dropping a card: it stays on the same part of the table, fully visible.
+**Also check by hand:** holding a search result; refusing the permission ("Pinned without alerts", snackbar "Settings"); notifications blocked in system settings; the 21st pin is refused ("You can pin up to 20 cards"); the dropped card's position after the deal and restart.
+**Platform:** the permission dialog is Android 13+ and iOS. The flow taps the button "Allow" on both.
+**Tablet/iPad:** nothing extra. Rotate after dropping a card: it stays on the same part of the table, fully visible.
 **Covered by:** `PinStepperTest`, `PinHostTest`, `PinButtonScreenshotTest`, `CardOverlayTest`, `TableSpotTest`, `UserRepositoryTest`, `TableViewModelTest`.
 
 ### R6. Deal again and move cards
@@ -281,6 +292,67 @@ Test ids are `Modifier.testTag` names in kebab case, prefixed by screen (`table-
 **Tablet/iPad:** nothing extra.
 **Covered by:** `MigrationTest` (database 1 to 3), `SettingsRepositoryTest`, `ContentRepositoryTest`.
 
+### R13. Sports picker and Settings (full)
+
+**Data:** network (the star packs).
+
+1. Clean install. The picker shows six tiles, all on. Switch cricket off ("Start with 5 sports"), tap Start.
+2. Wait for the other star packs: chips appear for them. Deal several times.
+3. Restart. Open the overflow menu > "Sports" (Settings). Switch cricket on, go back.
+
+**Expected**
+- Cricket has no chip and no card, in any deal. The picker does not come back after a restart.
+- After switching it on, its pack downloads, a Cricket chip appears, and that chip deals cricket cards.
+
+**Platform:** the same on both. **Tablet/iPad:** the tiles fit the window; the picker scrolls on a small window.
+**Covered by:** `SportsViewModelTest`, `SettingsRepositoryTest`, `SportPickerScreenshotTest`. Flow: `.maestro/r13-sports-picker.yaml`.
+
+### R14. Sport filter (full)
+
+**Data:** network (the star packs).
+
+1. Clean install, accept all sports, wait for the five packs.
+2. Tap each chip in turn: Soccer, Cricket, Basketball, Tennis, Baseball, Football. Tap All.
+3. Choose Tennis, restart, deal again.
+4. Search `ar`. Tap each chip of the search.
+5. Overflow > "Choose deck".
+
+**Expected**
+- Each chip deals only that sport's cards. The choice survives a restart and a new deal.
+- Search shows the same chips and filters the results by sport.
+- The deck list has a group per sport; the Cricket group opens to "Cricket stars", which deals cricket only.
+
+**Platform:** on a phone the chip row scrolls sideways; the flow scrolls it. **Tablet/iPad:** all chips show.
+**Covered by:** `TableViewModelTest`, `SearchViewModelTest`, `DeckSheetTest`, `DecksTest`. Flow: `.maestro/r14-sport-filter.yaml`.
+
+### R15. One card per sport (full)
+
+**Data:** network (packs and live search).
+
+1. Search and open: Lionel Messi (soccer), Virat Kohli (cricket), LeBron James (basketball), Novak Djokovic (tennis), Aaron Judge (baseball), Patrick Mahomes (American football).
+2. On each: the sport badge, two large numbers' labels, the career rail, a year, "Back to today", close.
+
+**Expected** (labels per `docs/MULTI_SPORT.md` 3.2; the values change daily and are not checked)
+- Soccer "Goals in..." and "Appearances in..."; cricket Runs, Matches; basketball Points per game, Rebounds; tennis Grand Slam titles, Singles titles; baseball Home runs, RBI; football Passing yards, Passing touchdowns.
+- The badge names the sport.
+
+**Platform:** the same on both. **Tablet/iPad:** the keyboard stays up over the lifted card after a search; the flow hides it (see the bug list of task 2076).
+**Covered by:** `BigCardScreenshotTest`, `SportCardStatsTest`. Flow: `.maestro/r15-one-card-per-sport.yaml`.
+
+### R16. Settings: Sounds and Vibration (full)
+
+**Data:** bundled only.
+
+1. Overflow > "Sports" (Settings). Scroll to "Feel".
+2. Both switches are on. Switch Sounds off, restart, look again. Switch Sounds on and Vibration off, restart, look again.
+
+**Expected**
+- Both on by default; each keeps its own setting through a restart.
+
+**Platform:** the flow reads the switch state (`checked`); not tried on iOS. Whether a sound plays or the phone vibrates is by hand.
+**Tablet/iPad:** nothing extra.
+**Covered by:** `SettingsRepositoryTest`, `SportsViewModelTest`. Flow: `.maestro/r16-settings.yaml`.
+
 ## Smoke checklist
 
 | Id | Journey | Automated on every build today | Still by hand |
@@ -289,7 +361,8 @@ Test ids are `Modifier.testTag` names in kebab case, prefixed by screen (`table-
 | R2 | Pick up, career, put back | JVM tests. iOS: lifted card screenshot | Taps on a device |
 | R3 | Search and open | JVM tests. iOS: search screenshot | Taps on a device |
 | R4 | Offline search and cards | JVM tests | All on a device |
-| R5 | Pin, keep, unpin | JVM tests | All on a device, restart included |
+| R5 | Pin (three states), keep, unpin | JVM tests | Maestro on Android; iOS by the reviewer |
+| R13-R16 | Picker, filter, one card per sport, Settings | JVM tests | Full run, Maestro (`full` tag, network) |
 
 Any crash in a smoke journey blocks the build.
 

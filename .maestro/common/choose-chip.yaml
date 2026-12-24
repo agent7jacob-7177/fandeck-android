@@ -1,0 +1,29 @@
+appId: com.code7.fandeck
+---
+# env: CHIP_ID, the test tag of a sport chip ("sport-chip-tennis", "search-sport-tennis"). The chips
+# lie in a row that scrolls sideways on a phone: scroll it until the chip shows, then tap it. The row is
+# found by its spoken name "Sport".
+- runFlow:
+    when:
+      notVisible:
+        id: "${CHIP_ID}"
+    commands:
+      - swipe:
+          from:
+            text: "Sport"
+          direction: LEFT
+- runFlow:
+    when:
+      notVisible:
+        id: "${CHIP_ID}"
+    commands:
+      - swipe:
+          from:
+            text: "Sport"
+          direction: RIGHT
+      - swipe:
+          from:
+            text: "Sport"
+          direction: RIGHT
+- tapOn:
+    id: "${CHIP_ID}"

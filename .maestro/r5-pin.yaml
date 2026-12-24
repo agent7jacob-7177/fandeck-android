@@ -4,49 +4,104 @@ tags:
   - smoke
 ---
 - runFlow: common/launch-clean.yaml
-# The card's spoken name is "Name, position, country[, pinned]".
+# The card's spoken name is "Name, position, country, sport[, pinned[, alerts on]]".
 - copyTextFrom:
     id: "table-card-0"
 - evalScript: ${output.name = maestro.copiedText.split(',')[0]}
+- assertNotVisible: "${output.name}.*, pinned.*"
+
+# OFF -> ALERTS by a hold. The system asks for the notification permission, once.
 - longPressOn:
     id: "table-card-0"
 - extendedWaitUntil:
-    visible:
-      id: "pin-confirm-button"
+    visible: "Allow"
     timeout: 10000
-- tapOn:
-    id: "pin-confirm-button"
+- tapOn: "Allow"
 - extendedWaitUntil:
-    visible: "${output.name}.*, pinned.*"
+    visible: "${output.name}.*, pinned, alerts on.*"
     timeout: 10000
-# Alerts were left off, so no permission prompt.
-- assertNotVisible: ".*send you notifications.*"
-# It stays through a new deal.
+
+# ALERTS -> QUIET.
+- longPressOn: "${output.name}.*, pinned, alerts on.*"
+- extendedWaitUntil:
+    visible: "${output.name}.*, pinned"
+    timeout: 10000
+- assertNotVisible: "${output.name}.*, alerts on.*"
+
+# QUIET -> OFF: the snackbar offers Undo, and Undo brings the pin back as it was (alerts off).
+- longPressOn: "${output.name}.*, pinned"
+- extendedWaitUntil:
+    visible: "Unpinned"
+    timeout: 10000
+- assertVisible: "Undo"
+- assertNotVisible: "${output.name}.*, pinned.*"
+- tapOn: "Undo"
+- extendedWaitUntil:
+    visible: "${output.name}.*, pinned"
+    timeout: 10000
+- assertNotVisible: "${output.name}.*, alerts on.*"
+
+# Unpin for good, then OFF -> ALERTS again: the question is not asked a second time.
+- longPressOn: "${output.name}.*, pinned"
+- extendedWaitUntil:
+    visible: "Unpinned"
+    timeout: 10000
+- longPressOn: "${output.name}.*, Soccer"
+- extendedWaitUntil:
+    visible: "${output.name}.*, pinned, alerts on.*"
+    timeout: 10000
+- assertNotVisible: "Allow"
+
+# It stays, with its alerts, through a new deal.
 - tapOn:
     id: "table-deck"
 - runFlow: common/deal-settled.yaml
-- assertVisible: "${output.name}.*, pinned.*"
+- assertVisible: "${output.name}.*, pinned, alerts on.*"
 # It survives a force stop.
 - stopApp
 - launchApp:
     stopApp: true
 - extendedWaitUntil:
-    visible: "${output.name}.*, pinned.*"
+    visible: "${output.name}.*, pinned, alerts on.*"
     timeout: 30000
 - runFlow: common/deal-settled.yaml
 # Drag it elsewhere. Only after the restart: a card dropped before a new deal can end up under a
 # dealt card, where it cannot be held (a dragged card is on top for the rest of its deal).
 - swipe:
     from:
-      text: "${output.name}.*, pinned.*"
+      text: "${output.name}.*, pinned, alerts on.*"
     direction: UP
-- longPressOn: "${output.name}.*, pinned.*"
+
+# The button on the open card steps the same way: ALERTS -> QUIET -> OFF, with Undo.
+- tapOn: "${output.name}.*, pinned, alerts on.*"
 - extendedWaitUntil:
-    visible:
-      id: "pin-unpin-button"
+    visible: "Pinned, alerts on. Turn alerts off"
+    timeout: 15000
+- tapOn:
+    id: "card-pin-button"
+# The line that names the new state shows for 2 s under the button.
+- extendedWaitUntil:
+    visible: "Pinned · alerts off"
+    timeout: 5000
+- extendedWaitUntil:
+    visible: "Pinned, alerts off. Unpin"
     timeout: 10000
 - tapOn:
-    id: "pin-unpin-button"
+    id: "card-pin-button"
 - extendedWaitUntil:
-    notVisible: ".*, pinned.*"
+    visible: "Not pinned. Pin with alerts"
     timeout: 10000
+- assertVisible: "Unpinned"
+- tapOn: "Undo"
+- extendedWaitUntil:
+    visible: "Pinned, alerts off. Unpin"
+    timeout: 10000
+- tapOn:
+    id: "card-pin-button"
+- extendedWaitUntil:
+    visible: "Not pinned. Pin with alerts"
+    timeout: 10000
+- tapOn:
+    id: "card-close-button"
+- runFlow: common/card-is-down.yaml
+- assertNotVisible: "${output.name}.*, pinned.*"

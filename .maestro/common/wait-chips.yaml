@@ -1,0 +1,24 @@
+appId: com.code7.fandeck
+---
+# Waits until the star packs of all five new sports are in: the last chip, "Football", comes with the
+# last pack. On a phone it lies off the right edge of the row, so scroll the row while waiting.
+- extendedWaitUntil:
+    visible:
+      id: "sport-chip-tennis"
+    timeout: 180000
+- repeat:
+    while:
+      notVisible:
+        id: "sport-chip-american_football"
+    times: 150
+    commands:
+      - swipe:
+          from:
+            text: "Sport"
+          direction: LEFT
+- assertVisible:
+    id: "sport-chip-american_football"
+- runFlow:
+    file: choose-chip.yaml
+    env:
+      CHIP_ID: "sport-chip-all"

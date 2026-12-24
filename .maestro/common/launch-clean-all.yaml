@@ -1,0 +1,14 @@
+appId: com.code7.fandeck
+---
+# Cleared data; the picker is accepted as it stands (all six sports), and the first deal has landed.
+# Star packs of the five new sports download in the background.
+- runFlow: launch-to-picker.yaml
+- tapOn:
+    id: "sport-picker-start"
+# The first deal's toast is not waited for: it runs its 4 s while the picker still covers the table.
+- extendedWaitUntil:
+    visible:
+      id: "table-card-9"
+    timeout: 30000
+- waitForAnimationToEnd:
+    timeout: 8000

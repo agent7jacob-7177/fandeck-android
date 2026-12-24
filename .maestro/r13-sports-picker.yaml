@@ -1,0 +1,72 @@
+appId: com.code7.fandeck
+name: R13 Sports picker and Settings
+tags:
+  - full
+---
+# First start: all six sports on. Switch cricket off, start.
+- runFlow: common/launch-to-picker.yaml
+- assertVisible: "Which sports do you follow?"
+- assertVisible: "Start with 6 sports"
+- tapOn:
+    id: "sport-tile-cricket"
+- assertVisible: "Start with 5 sports"
+- tapOn:
+    id: "sport-picker-start"
+- extendedWaitUntil:
+    visible:
+      id: "table-card-9"
+    timeout: 30000
+- assertNotVisible:
+    id: "sport-picker"
+# The star packs of the sports that are on download in the background; their chips appear with them.
+- runFlow: common/wait-chips.yaml
+- assertVisible:
+    id: "sport-chip-soccer"
+- assertVisible:
+    id: "sport-chip-basketball"
+- assertVisible:
+    id: "sport-chip-tennis"
+# Cricket is off: no chip, no card, in several deals.
+- assertNotVisible:
+    id: "sport-chip-cricket"
+- repeat:
+    times: 3
+    commands:
+      - tapOn:
+          id: "table-deck"
+      - runFlow: common/deal-settled.yaml
+      - assertNotVisible: ".*, Cricket(, .*)?"
+# It was asked for once: the picker does not come back after a restart.
+- stopApp
+- launchApp:
+    stopApp: true
+- extendedWaitUntil:
+    visible:
+      id: "table-card-0"
+    timeout: 30000
+- assertNotVisible:
+    id: "sport-picker"
+- assertNotVisible:
+    id: "sport-chip-cricket"
+
+# Switch cricket on again in Settings.
+- runFlow: common/open-settings.yaml
+- assertVisible: "Sports you follow"
+- tapOn:
+    id: "sport-tile-cricket"
+# Its star pack downloads now; back on the table its chip appears, and the chip deals cricket.
+- runFlow: common/close-settings.yaml
+- extendedWaitUntil:
+    visible:
+      id: "sport-chip-cricket"
+    timeout: 120000
+- runFlow:
+    file: common/choose-chip.yaml
+    env:
+      CHIP_ID: "sport-chip-cricket"
+- extendedWaitUntil:
+    visible:
+      text: ".*, Cricket.*"
+    timeout: 20000
+- runFlow: common/deal-settled.yaml
+- assertNotVisible: ".*, (Soccer|Basketball|Tennis|Baseball|American football)(, .*)?"

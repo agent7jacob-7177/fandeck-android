@@ -6,7 +6,17 @@ onFlowComplete:
   - runFlow: common/go-online.yaml
 ---
 - runFlow: common/go-offline.yaml
-- runFlow: common/launch-clean.yaml
+# First start: the sports picker comes first, every sport on, and answers offline too.
+- runFlow: common/launch-to-picker.yaml
+- assertVisible: "Which sports do you follow?"
+- assertVisible: "Start with 6 sports"
+- tapOn:
+    id: "sport-picker-start"
+- extendedWaitUntil:
+    visible: "Dealt [0-9]+ cards at random"
+    timeout: 30000
+- assertNotVisible:
+    id: "sport-picker"
 - runFlow:
     when:
       platform: Android
@@ -19,5 +29,8 @@ onFlowComplete:
     id: "table-card-9"
 - assertVisible:
     id: "table-deck"
+# Offline only the bundled soccer pack exists: every card is a soccer card.
+- assertVisible: ".*, Soccer.*"
+- assertNotVisible: ".*, (Cricket|Basketball|Tennis|Baseball|American football)(, .*)?"
 - assertNotVisible: "Dealt for you"
 - assertNotVisible: ".*, wildcard.*"
