@@ -7,9 +7,10 @@ import com.code7.fandeck.data.settings.Sports
 import com.code7.fandeck.data.settings.SportsStep
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.ExperimentalCoroutinesApi
-import kotlinx.coroutines.cancel
+import kotlinx.coroutines.cancelAndJoin
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.first
+import kotlinx.coroutines.job
 import kotlinx.coroutines.runBlocking
 import kotlinx.coroutines.test.UnconfinedTestDispatcher
 import kotlinx.coroutines.test.resetMain
@@ -37,8 +38,14 @@ class SportsViewModelTest {
 
     @After
     fun tearDown() {
-        // Stop the ViewModel's work before Main goes: a late store must not touch a missing Main.
-        models.forEach { it.viewModelScope.cancel() }
+        // Wait for the ViewModel's work to end before Main goes: a cancelled store still comes back from
+        // DataStore's thread, and without Main its exception fails whichever test runs next.
+        runBlocking {
+            models.forEach {
+                it.viewModelScope.coroutineContext.job
+                    .cancelAndJoin()
+            }
+        }
         Dispatchers.resetMain()
     }
 

@@ -9,8 +9,10 @@ import kotlinx.cinterop.addressOf
 import kotlinx.cinterop.usePinned
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.CoroutineScope
+import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
+import kotlinx.coroutines.withContext
 import platform.AVFAudio.AVAudioPlayer
 import platform.AVFAudio.AVAudioSession
 import platform.AVFAudio.AVAudioSessionCategoryAmbient
@@ -35,19 +37,17 @@ internal class IosFeedbackOutput(
     private val hasHaptics = UIDevice.currentDevice.userInterfaceIdiom != UIUserInterfaceIdiomPad
 
     init {
-        runCatching { AVAudioSession.sharedInstance().setCategory(AVAudioSessionCategoryAmbient, error = null) }
         scope.launch { load() }
     }
 
+    /** Off the main thread: each prepared player waits for the audio session (about 45 ms on the simulator). */
     private suspend fun load() {
+        withContext(Dispatchers.Default) {
+            runCatching { AVAudioSession.sharedInstance().setCategory(AVAudioSessionCategoryAmbient, error = null) }
+        }
         FeedbackEvent.soundFiles.forEach { name ->
             try {
-                val bytes = Res.readBytes("${FeedbackEvent.SOUND_DIR}/$name")
-                val data = bytes.usePinned { NSData.create(bytes = it.addressOf(0), length = bytes.size.toULong()) }
-                AVAudioPlayer(data = data, error = null)?.let {
-                    it.prepareToPlay()
-                    players[name] = it
-                }
+                withContext(Dispatchers.Default) { prepare(name) }?.let { players[name] = it }
             } catch (e: CancellationException) {
                 throw e
             } catch (
@@ -56,6 +56,12 @@ internal class IosFeedbackOutput(
                 // A sound that cannot be loaded is silent to the user.
             }
         }
+    }
+
+    private suspend fun prepare(name: String): AVAudioPlayer? {
+        val bytes = Res.readBytes("${FeedbackEvent.SOUND_DIR}/$name")
+        val data = bytes.usePinned { NSData.create(bytes = it.addressOf(0), length = bytes.size.toULong()) }
+        return AVAudioPlayer(data = data, error = null)?.also { it.prepareToPlay() }
     }
 
     override fun playSound(file: String) {
