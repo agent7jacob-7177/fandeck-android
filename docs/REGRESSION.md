@@ -68,7 +68,7 @@ What the flows do not check:
 - R13-R16 do not check the one-time notice for an existing user (it needs an upgrade, see R12), the values on the cards (they change daily; only the labels), photos, sounds or vibration (R16 checks the switches only), or league packs.
 - R14: the search filter is checked with the term "ar" (it is in star players' names of all six sports); a change of the packs may need another term.
 - Layout points: blur, clipping, keyboard cover, card counts above ten.
-- The first-deal toast ("Dealt n cards at random") is checked only in R1 and only on Android: Maestro needs about 9 s for one look at the iOS screen, and the toast shows for 4 s. On iOS check it by eye or from a screen recording.
+- The first-deal toast ("Dealt n cards at random") is checked only in R1 and only on Android: Maestro needs about 9 s for one look at the iOS screen, and the toast shows for 4 s. The same goes for the messages in R5 (the "Unpinned" snackbar with Undo, the line under the pin button). On iOS check them by eye or from a screen recording.
 
 Test ids are `Modifier.testTag` names in kebab case, prefixed by screen (`table-card-0`, `card-pin-button`). Compose exposes them as the accessibility identifier on iOS, and `MainActivity` turns them into resource ids on Android. Match visible text where it is stable.
 

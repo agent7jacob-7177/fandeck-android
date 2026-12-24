@@ -15,41 +15,67 @@ tags:
     id: "table-card-0"
 - extendedWaitUntil:
     visible: "Allow"
-    timeout: 10000
+    timeout: 20000
 - tapOn: "Allow"
 - extendedWaitUntil:
     visible: "${output.name}.*, pinned, alerts on.*"
-    timeout: 10000
+    timeout: 20000
 
 # ALERTS -> QUIET.
 - longPressOn: "${output.name}.*, pinned, alerts on.*"
 - extendedWaitUntil:
     visible: "${output.name}.*, pinned"
-    timeout: 10000
+    timeout: 20000
 - assertNotVisible: "${output.name}.*, alerts on.*"
 
 # QUIET -> OFF: the snackbar offers Undo, and Undo brings the pin back as it was (alerts off).
+# The short messages (the snackbar, the line under the button) are Android only: on iOS Maestro needs
+# about 9 s for one look at the screen, and they are gone by then. iOS steps back to QUIET by holding.
 - longPressOn: "${output.name}.*, pinned"
-- extendedWaitUntil:
-    visible: "Unpinned"
-    timeout: 10000
-- assertVisible: "Undo"
+- runFlow:
+    when:
+      platform: Android
+    commands:
+      - extendedWaitUntil:
+          visible: "Unpinned"
+          timeout: 20000
+      - assertVisible: "Undo"
 - assertNotVisible: "${output.name}.*, pinned.*"
-- tapOn: "Undo"
+- runFlow:
+    when:
+      platform: Android
+    commands:
+      - tapOn: "Undo"
+- runFlow:
+    when:
+      platform: iOS
+    commands:
+      - longPressOn: "${output.name}.*, Soccer"
+      - extendedWaitUntil:
+          visible: "${output.name}.*, pinned, alerts on.*"
+          timeout: 20000
+      - longPressOn: "${output.name}.*, pinned, alerts on.*"
 - extendedWaitUntil:
     visible: "${output.name}.*, pinned"
-    timeout: 10000
+    timeout: 20000
 - assertNotVisible: "${output.name}.*, alerts on.*"
 
 # Unpin for good, then OFF -> ALERTS again: the question is not asked a second time.
 - longPressOn: "${output.name}.*, pinned"
+- runFlow:
+    when:
+      platform: Android
+    commands:
+      - extendedWaitUntil:
+          visible: "Unpinned"
+          timeout: 20000
 - extendedWaitUntil:
-    visible: "Unpinned"
-    timeout: 10000
+    notVisible: "${output.name}.*, pinned.*"
+    timeout: 20000
 - longPressOn: "${output.name}.*, Soccer"
 - extendedWaitUntil:
     visible: "${output.name}.*, pinned, alerts on.*"
-    timeout: 10000
+    timeout: 20000
 - assertNotVisible: "Allow"
 
 # It stays, with its alerts, through a new deal.
@@ -80,27 +106,35 @@ tags:
 - tapOn:
     id: "card-pin-button"
 # The line that names the new state shows for 2 s under the button.
-- extendedWaitUntil:
-    visible: "Pinned · alerts off"
-    timeout: 5000
+- runFlow:
+    when:
+      platform: Android
+    commands:
+      - extendedWaitUntil:
+          visible: "Pinned · alerts off"
+          timeout: 5000
 - extendedWaitUntil:
     visible: "Pinned, alerts off. Unpin"
-    timeout: 10000
+    timeout: 20000
 - tapOn:
     id: "card-pin-button"
 - extendedWaitUntil:
     visible: "Not pinned. Pin with alerts"
-    timeout: 10000
-- assertVisible: "Unpinned"
-- tapOn: "Undo"
-- extendedWaitUntil:
-    visible: "Pinned, alerts off. Unpin"
-    timeout: 10000
-- tapOn:
-    id: "card-pin-button"
-- extendedWaitUntil:
-    visible: "Not pinned. Pin with alerts"
-    timeout: 10000
+    timeout: 20000
+- runFlow:
+    when:
+      platform: Android
+    commands:
+      - assertVisible: "Unpinned"
+      - tapOn: "Undo"
+      - extendedWaitUntil:
+          visible: "Pinned, alerts off. Unpin"
+          timeout: 20000
+      - tapOn:
+          id: "card-pin-button"
+      - extendedWaitUntil:
+          visible: "Not pinned. Pin with alerts"
+          timeout: 20000
 - tapOn:
     id: "card-close-button"
 - runFlow: common/card-is-down.yaml
