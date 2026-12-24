@@ -38,8 +38,13 @@ onFlowComplete:
     id: "table-card-9"
 - assertVisible:
     id: "table-deck"
-# Offline only the bundled soccer pack exists: every card is a soccer card.
-- assertVisible: ".*, Soccer.*"
-- assertNotVisible: ".*, (Cricket|Basketball|Tennis|Baseball|American football)(, .*)?"
+# Offline only the bundled soccer pack exists: every card is a soccer card. iOS runs online, where the
+# other sports' star packs may have arrived already.
+- runFlow:
+    when:
+      platform: Android
+    commands:
+      - assertVisible: ".*, Soccer.*"
+      - assertNotVisible: ".*, (Cricket|Basketball|Tennis|Baseball|American football)(, .*)?"
 - assertNotVisible: "Dealt for you"
 - assertNotVisible: ".*, wildcard.*"
