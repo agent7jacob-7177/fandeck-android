@@ -56,6 +56,9 @@ shot() { # name, route
   echo "ios-$1.png <- $2"
 }
 
+# First a start that is not kept: it downloads the other sports' packs, so the table shows all six.
+xcrun simctl launch "$UDID" "$BUNDLE_ID" -screen table >/dev/null
+sleep "${PACK_WAIT:-40}"
 shot table table
 shot card "card/$CARD_ID"
 shot search-empty search

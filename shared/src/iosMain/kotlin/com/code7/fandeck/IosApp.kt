@@ -14,6 +14,7 @@ import com.code7.fandeck.data.content.ContentSource
 import com.code7.fandeck.data.content.LaunchContentUpdate
 import com.code7.fandeck.data.image.PhotoImageLoader
 import com.code7.fandeck.data.net.onlineFlow
+import com.code7.fandeck.data.settings.Sports
 import com.code7.fandeck.data.user.FanDeckDatabase
 import com.code7.fandeck.data.user.createFanDeckDatabase
 import com.code7.fandeck.domain.table.WindowDp
@@ -51,7 +52,7 @@ import kotlin.math.roundToInt
  */
 fun MainViewController(): MainViewController {
     IosApp.start()
-    val start = StartScreen.parse(NSProcessInfo.processInfo.arguments.filterIsInstance<String>())
+    val start = startScreen()
     // A card goes the way a tapped alert's card goes.
     if (start is StartScreen.Card) IosApp.pendingLink.value = CardLink(start.id)
     val startSearch = (start as? StartScreen.Search)?.term
@@ -64,6 +65,10 @@ fun MainViewController(): MainViewController {
         )
     }
 }
+
+/** The screen the `-screen` launch argument names, if any. */
+private fun startScreen(): StartScreen? =
+    StartScreen.parse(NSProcessInfo.processInfo.arguments.filterIsInstance<String>())
 
 /** App-wide iOS state: the [AppContainer], the card a tapped alert asks for, background tasks. */
 object IosApp {
@@ -84,7 +89,11 @@ object IosApp {
         AppGraph.container = container
         SingletonImageLoader.setSafe { container.imageLoader }
         IosNotifications.install()
-        MainScope().launch { container.start() }
+        MainScope().launch {
+            // A screen asked for by name (screenshots) must not lie under the first start's sports picker.
+            if (startScreen() != null) container.settingsRepository.finishSportsStep(Sports.ALL.toSet())
+            container.start()
+        }
     }
 
     /** Registers the background refresh task; call before the app finishes launching. */
