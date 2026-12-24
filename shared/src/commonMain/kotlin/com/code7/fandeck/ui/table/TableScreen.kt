@@ -49,6 +49,7 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
+import androidx.compose.runtime.staticCompositionLocalOf
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.blur
@@ -1666,9 +1667,13 @@ private fun Deck(
     }
 }
 
+/** True while the first start's sports picker covers the table: the deal's note waits for it to go. */
+val LocalTableCovered = staticCompositionLocalOf { false }
+
 /**
  * The first-launch toast (`.toast`) or the tip (`.tip`), shown once the deal has landed
- * ([settle] milliseconds). The toast hides itself after a few seconds; either hides on tap.
+ * ([settle] milliseconds) and nothing covers the table ([LocalTableCovered]). The toast hides
+ * itself after a few seconds; either hides on tap.
  */
 @Composable
 private fun Notice(
@@ -1678,7 +1683,9 @@ private fun Notice(
 ) {
     val notice = state.notice ?: return
     var shown by remember(state.number) { mutableStateOf(settle == 0L) }
-    LaunchedEffect(state.number, notice) {
+    val covered = LocalTableCovered.current
+    LaunchedEffect(state.number, notice, covered) {
+        if (covered) return@LaunchedEffect
         delay(settle)
         shown = true
         if (notice == TableNotice.RANDOM_DEAL) {

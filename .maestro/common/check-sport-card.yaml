@@ -16,8 +16,7 @@ appId: com.code7.fandeck
     visible:
       id: "card-year-0"
     timeout: 20000
-# The keyboard stays up over the lifted card (seen on the tablet): put it away to read the numbers.
-- hideKeyboard
+# No hideKeyboard here: the keyboard must go by itself when the card lifts.
 # The sport badge on the photo says the sport.
 - assertVisible: "${SPORT}"
 - assertVisible: "${LABEL_1}"

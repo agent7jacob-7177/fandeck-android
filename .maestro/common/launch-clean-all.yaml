@@ -5,7 +5,7 @@ appId: com.code7.fandeck
 - runFlow: launch-to-picker.yaml
 - tapOn:
     id: "sport-picker-start"
-# The first deal's toast is not waited for: it runs its 4 s while the picker still covers the table.
+# R1 checks the first deal's toast; here the cards are enough.
 - extendedWaitUntil:
     visible:
       id: "table-card-9"

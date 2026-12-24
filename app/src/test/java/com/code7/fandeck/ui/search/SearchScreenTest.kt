@@ -1,8 +1,13 @@
 package com.code7.fandeck.ui.search
 
 import androidx.compose.foundation.layout.height
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.test.assertIsDisplayed
+import androidx.compose.ui.test.assertIsFocused
+import androidx.compose.ui.test.assertIsNotFocused
 import androidx.compose.ui.test.assertIsSelected
 import androidx.compose.ui.test.hasContentDescription
 import androidx.compose.ui.test.hasText
@@ -56,6 +61,17 @@ class SearchScreenTest {
             }
         }
         rule.waitForIdle()
+    }
+
+    @Test
+    fun `the field gives up the focus, and so the keyboard, while a card lies over search`() {
+        var focus by mutableStateOf(true)
+        rule.setContent { FanDeckTheme { SearchContent(SearchUiState(), {}, {}, {}, focus = focus) } }
+        rule.onNodeWithTag("search-field").assertIsFocused()
+        focus = false
+        rule.onNodeWithTag("search-field").assertIsNotFocused()
+        focus = true
+        rule.onNodeWithTag("search-field").assertIsFocused()
     }
 
     @Test

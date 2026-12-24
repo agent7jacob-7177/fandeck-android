@@ -68,7 +68,7 @@ What the flows do not check:
 - R13-R16 do not check the one-time notice for an existing user (it needs an upgrade, see R12), the values on the cards (they change daily; only the labels), photos, sounds or vibration (R16 checks the switches only), or league packs.
 - R14: the search filter is checked with the term "ar" (it is in star players' names of all six sports); a change of the packs may need another term.
 - Layout points: blur, clipping, keyboard cover, card counts above ten.
-- The first-deal toast ("Dealt n cards at random") is checked only in R1; the other flows do not wait for it, because it can run out while the picker still covers the table.
+- The first-deal toast ("Dealt n cards at random") is checked only in R1; the other flows do not wait for it.
 
 Test ids are `Modifier.testTag` names in kebab case, prefixed by screen (`table-card-0`, `card-pin-button`). Compose exposes them as the accessibility identifier on iOS, and `MainActivity` turns them into resource ids on Android. Match visible text where it is stable.
 
@@ -336,7 +336,7 @@ Test ids are `Modifier.testTag` names in kebab case, prefixed by screen (`table-
 - Soccer "Goals in..." and "Appearances in..."; cricket Runs, Matches; basketball Points per game, Rebounds; tennis Grand Slam titles, Singles titles; baseball Home runs, RBI; football Passing yards, Passing touchdowns.
 - The badge names the sport.
 
-**Platform:** the same on both. **Tablet/iPad:** the keyboard stays up over the lifted card after a search; the flow hides it (see the bug list of task 2076).
+**Platform:** the same on both. **Tablet/iPad:** the keyboard goes away by itself when a card is lifted from search; the flow fails if it stays over the numbers.
 **Covered by:** `BigCardScreenshotTest`, `SportCardStatsTest`. Flow: `.maestro/r15-one-card-per-sport.yaml`.
 
 ### R16. Settings: Sounds and Vibration (full)

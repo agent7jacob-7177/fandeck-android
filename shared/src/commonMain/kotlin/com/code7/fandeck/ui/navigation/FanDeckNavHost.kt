@@ -2,6 +2,7 @@ package com.code7.fandeck.ui.navigation
 
 import androidx.compose.foundation.layout.Box
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.MutableState
 import androidx.compose.runtime.getValue
@@ -28,6 +29,7 @@ import com.code7.fandeck.ui.settings.SportPicker
 import com.code7.fandeck.ui.settings.SportsNotice
 import com.code7.fandeck.ui.settings.SportsSettingsScreen
 import com.code7.fandeck.ui.settings.SportsViewModel
+import com.code7.fandeck.ui.table.LocalTableCovered
 import com.code7.fandeck.ui.table.TableScreen
 import com.code7.fandeck.ui.table.TableViewModel
 
@@ -84,10 +86,13 @@ fun FanDeckNavHost(
     }
 
     Box {
-        NavHost(navController = navController, startDestination = Route.Home) {
-            composable<Route.Home> { tableScreen() }
-            aboutRoute(factories.versionName) { navController.popBackStack() }
-            sports?.let { settingsRoute(it) { navController.popBackStack() } }
+        val picking = sports?.step?.collectAsStateWithLifecycle()?.value == SportsStep.PICK
+        CompositionLocalProvider(LocalTableCovered provides picking) {
+            NavHost(navController = navController, startDestination = Route.Home) {
+                composable<Route.Home> { tableScreen() }
+                aboutRoute(factories.versionName) { navController.popBackStack() }
+                sports?.let { settingsRoute(it) { navController.popBackStack() } }
+            }
         }
         sports?.let { SportsLayer(it) { navController.navigate(Route.Settings) } }
     }
