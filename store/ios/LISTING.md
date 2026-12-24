@@ -1,6 +1,6 @@
 # App Store listing draft: FanDeck (iOS)
 
-> **1.1.0 text (task 2079): DRAFT, waits for Jacob.** The live 1.0.0 page still has the text approved in N118 (see the git history).
+> **1.1.0 text (task 2079): approved by Jacob 2026-12-24.** The live 1.0.0 page still has the text approved in N118 (see the git history).
 
 Status: **Approved by Jacob as drafted (task 1001, note N118, 2026-12-13), with the conservative App Privacy answer.** Not yet entered in App Store Connect. App Store version: **1.0.0** (Jacob, 2026-12-13; Android stays 0.1.0).
 Task #762 (sports-fan phase "7 iOS App Store"). Bundle ID `com.code7.fandeck`, app record "FanDeck" (SKU `fandeck-ios`). Character counts computed with
