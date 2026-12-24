@@ -590,7 +590,7 @@ def missing_seasons(parsed: dict, wikitext: str, known_league: int = 0) -> str |
     infobox = sum(c["apps"] or 0 for c in rows)
     goals = sum(c["goals"] or 0 for c in rows)
     league = parsed["league_appearances"]
-    if known_league and known_league - 3 <= league <= 1.05 * known_league + 3:  # a table's sum can be a match off
+    if known_league and known_league - 1 <= league <= 1.05 * known_league + 3:  # a table's sum can be one match off
         return None
     if abs(league - infobox) > max(3, 0.05 * infobox):
         return f"table has {league} league matches, infobox {infobox}"
