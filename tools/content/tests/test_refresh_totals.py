@@ -132,6 +132,7 @@ def _career(infobox_caps, updated="20 December 2026"):
     (7, "20 December 2026", 0, False),    # the table has every league match
     (20, "20 December 2026", 0, True),    # seasons are missing
     (20, "20 December 2026", 7, False),   # the reviewed card agrees with the table: the infobox is wrong
+    (20, "20 December 2026", 8, False),   # and so it does when the table's own sum is one match short
     (20, "20 December 2026", 20, True),   # the reviewed card has more too
 ])
 def test_a_table_with_missing_seasons_is_not_used(infobox_caps, updated, known, missing):
@@ -173,3 +174,64 @@ def test_regional_and_youth_sides_are_no_country():
 }}"""
     country = ac._infobox_country(text)
     assert (country["apps"], country["goals"]) == (150, 43)
+
+
+TABLE_WIKITEXT = """{{Infobox football biography
+| years1 = 2015–2018 | clubs1 = [[Old FC]] | caps1 = 48 | goals1 = 22
+| years2 = 2018– | clubs2 = [[New FC]] | caps2 = %s | goals2 = %s
+| club_update = 18 December 2026
+}}
+==Career statistics==
+===Club===
+{{updated|22 December 2026}}
+{| class="wikitable"
+!rowspan="2"|Club!!rowspan="2"|Season!!colspan="3"|League!!colspan="2"|Cup!!colspan="2"|Total
+|-
+!Division!!Apps!!Goals!!Apps!!Goals!!Apps!!Goals
+|-
+|rowspan="2"|[[Old FC]]
+|2015
+|Liga
+|48||22||14||5||62||27
+|-
+!colspan="2"|Total
+!48!!22!!14!!5!!62!!27
+|-
+|rowspan="3"|[[New FC]]
+|2018
+|Serie A
+|267||132||111||46||378||178
+|-
+|2026
+|Serie A
+|10||7||4||0||14||7
+|-
+!colspan="2"|Total
+!277!!139!!115!!46!!392!!185
+|-
+!colspan="3"|Career total
+!325!!161!!129!!51!!454!!212
+|}
+"""
+
+
+def _refresh_table(caps, goals, old, text=TABLE_WIKITEXT):
+    match = {"team_id": "Q2", "kind": "club", "start": "2018"}
+    athlete = {"id": "Q1", "name": "P", "teams": [dict(match, team_name="New FC", loan=False, stats={})]}
+    entry = {"teams": [{"op": "update", "match": match, "stats": dict(zip(("appearances", "goals"), old)), "source": "both"}]}
+    wiki = {"wikitext": text % (caps, goals), "revid": 7, "timestamp": "2026-12-23T10:00:00Z"}
+    return entry["teams"][0], rt.refresh_spells(athlete, entry, wiki, LIMITS)
+
+
+def test_an_infobox_row_with_all_competitions_gives_way_to_the_career_table():
+    op, (changes, held) = _refresh_table(386, 185, (275, 137))
+    assert op["stats"] == {"appearances": 277, "goals": 139} and op["as_of"] == "2026-12-22"
+    assert len(changes) == 1 and not held
+    assert _refresh_table(386, 185, (277, 139))[1] == ([], [])  # nothing new: no change and no daily report
+
+
+def test_other_jumps_and_a_second_spell_at_the_club_stay_held():
+    assert len(_refresh_table(330, 160, (275, 137))[1][1]) == 1       # neither the league nor all competitions
+    assert len(_refresh_table(386, 185, (240, 110))[1][1]) == 1       # the table jumps too far as well
+    twice = TABLE_WIKITEXT.replace("[[Old FC]]\n|2015", "[[New FC]]\n|2015")
+    assert len(_refresh_table(386, 185, (275, 137), twice)[1][1]) == 1

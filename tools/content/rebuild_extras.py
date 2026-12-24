@@ -5,12 +5,14 @@ Usage:
     python3 tools/content/rebuild_extras.py [--dry-run]
 
 For every athlete of every extra pack in index.json: `awards` (with content/overrides/<sport>.json applied),
-`birth_place` and `all_competitions` are taken from the draft. Nothing else changes, so the reviewed text and
-the pack's own `team` and `squad_number` stay. A pack with a change gets the next pack_version.
+`birth_place` and `all_competitions` are taken from the draft. A player who is also in the sport's featured pack
+gets that pack's `teams`: its spells are corrected and refreshed daily, the extra packs' are Wikidata's (task 2283).
+Nothing else changes, so the reviewed text and the pack's own `team` and `squad_number` stay. A pack with a change gets the next pack_version.
 """
 from __future__ import annotations
 
 import argparse
+import copy
 import json
 import sys
 from datetime import datetime, timezone
@@ -33,10 +35,19 @@ def load_drafts(sport: str) -> dict[str, dict]:
     return drafts
 
 
-def update_athlete(athlete: dict, draft: dict, entry: dict | None) -> bool:
-    """Copy FIELDS from the draft; True when something changed."""
+def featured_teams(index: dict, sport: str) -> dict[str, list[dict]]:
+    """{qid: teams} of the sport's published featured pack."""
+    paths = [V1_DIR / ref["path"] for ref in index.get("packs", []) if ref["sport"] == sport]
+    return {a["id"]: a["teams"] for path in paths for a in _load_json(path)["athletes"]}
+
+
+def update_athlete(athlete: dict, draft: dict, entry: dict | None, teams: list[dict] | None = None) -> bool:
+    """Copy FIELDS from the draft, and the featured pack's `teams` when given; True when something changed."""
     source = dict(draft, awards=apply_award_overrides(draft.get("awards") or [], entry))
     changed = False
+    if teams is not None and athlete.get("teams") != teams:
+        athlete["teams"] = copy.deepcopy(teams)
+        changed = True
     for field in FIELDS:
         value = source.get(field)
         if value is not None and athlete.get(field) != value:
@@ -62,10 +73,11 @@ def main(argv: list[str] | None = None) -> int:
         if sport not in drafts:
             drafts[sport] = load_drafts(sport)
         overrides = load_overrides(sport)
+        teams = featured_teams(index, sport)
         path = V1_DIR / ref["path"]
         pack = _load_json(path)
         changed = sum(
-            update_athlete(a, drafts[sport][a["id"]], overrides.get(a["id"]))
+            update_athlete(a, drafts[sport][a["id"]], overrides.get(a["id"]), teams.get(a["id"]))
             for a in pack["athletes"] if a["id"] in drafts[sport]
         )
         totals = sum("all_competitions" in a for a in pack["athletes"])
