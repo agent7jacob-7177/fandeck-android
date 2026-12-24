@@ -34,3 +34,13 @@ def test_extra_pack_takes_only_the_refreshed_fields():
 def test_the_review_decisions_on_award_names_stay():
     awards = [{"name": "gold medal", "year": "2019"}, {"name": "European Golden boot", "year": "2010"}, {"name": "FIFPRO"}]
     assert ra.reviewed_names(awards, {"FIFPRO"}) == [{"name": "European Golden Shoe", "year": "2010"}, {"name": "FIFPRO"}]
+
+
+def test_a_featured_player_gets_the_featured_teams_and_the_others_keep_theirs():
+    old, new = [{"team_id": "Q2", "stats": {"goals": 68}}], [{"team_id": "Q2", "stats": {"goals": 76}}]
+    draft = {"id": "Q1", "awards": [], "teams": old}
+    athlete = {"id": "Q1", "awards": [], "team": "Pack FC", "teams": old}
+    assert not rx.update_athlete(athlete, draft, None)
+    assert rx.update_athlete(athlete, draft, None, new)
+    assert athlete["teams"] == new and athlete["teams"] is not new and athlete["team"] == "Pack FC"
+    assert not rx.update_athlete(athlete, draft, None, new)

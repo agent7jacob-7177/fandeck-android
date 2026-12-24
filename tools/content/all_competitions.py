@@ -410,6 +410,37 @@ def _parse_club_tables(tables: list[str]) -> dict | None:
     return None
 
 
+def club_spell(wikitext: str, club: str) -> dict | None:
+    """The career table's "Total" row of `club` (its article title): league and all-competitions numbers.
+
+    {"apps", "goals", "all_apps", "all_goals", "as_of"}; None unless the club has exactly one block of season
+    rows with a readable total. Two spells at one club are two blocks, so they give None as well.
+    """
+    section = _career_statistics_section(wikitext) or ""
+    texts = [body for heading, body in _split_subsections(section) if heading in ("club", "club career", "club statistics")]
+    dates = _extract_as_of_dates("\n".join(texts))
+    for table in (t for text in texts for t in _extract_tables(text)):
+        rows = _parse_rows(table)
+        trailing = _header_trailing_non_stat_cols(rows)
+        if trailing is None:
+            continue
+        blocks = [i for i, row in enumerate(rows) if cs._link(row["cells"][0]["content"]) == club]
+        if len(blocks) != 1:
+            return None
+        span = re.search(r"rowspan\s*=\s*\"?(\d+)", rows[blocks[0]]["cells"][0]["attrs"], re.I)
+        block = rows[blocks[0]:blocks[0] + int(span.group(1))] if span else []
+        total = next((r["cells"] for r in block if _clean_cell(r["cells"][0]["content"]).lower() == "total"), None)
+        if total is None:
+            return None
+        apps, goals = _league_pair(total[1:], _has_state_league(rows))
+        all_apps, all_goals = _extract_apps_goals(total, trailing)
+        if None in (apps, goals, all_apps, all_goals):
+            return None
+        return {"apps": apps, "goals": goals, "all_apps": all_apps, "all_goals": all_goals,
+                "as_of": max(dates) if dates else None}
+    return None
+
+
 def _country(table: dict | None, infobox: dict | None) -> dict | None:
     """The country numbers: the table's when the infobox agrees, else the infobox's.
 
@@ -559,7 +590,7 @@ def missing_seasons(parsed: dict, wikitext: str, known_league: int = 0) -> str |
     infobox = sum(c["apps"] or 0 for c in rows)
     goals = sum(c["goals"] or 0 for c in rows)
     league = parsed["league_appearances"]
-    if 0 < known_league <= league <= 1.05 * known_league + 3:
+    if known_league and known_league - 1 <= league <= 1.05 * known_league + 3:  # a table's sum can be one match off
         return None
     if abs(league - infobox) > max(3, 0.05 * infobox):
         return f"table has {league} league matches, infobox {infobox}"
