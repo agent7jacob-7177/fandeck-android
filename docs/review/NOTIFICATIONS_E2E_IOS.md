@@ -36,9 +36,9 @@ Payload used: title `Andrés Iniesta has new numbers` (`pins_title_numbers`), bo
 | 14 | "Open card" action | long-press the banner or the list entry, tap Open card | NOT TESTED | the actions never showed in the automation: long-press/drag on the banner hit the home screen (the banner had gone: XCUITest was too slow), and in the notification list the long look shows only a system "Open" label that SpringBoard's XCUI tree gave no "Open card" button for. 4 variants tried. Needs a device (or a manual tap). Same code path as the default tap (`respond`, `ACTION_OPEN`) |
 | 15 | "Unpin" action | same | NOT TESTED | same reason; pin and DB row untouched (`Q43729`, notify=1 at the end) |
 | 16 | Invalid id ignored | **simctl push** with `"athlete_id":"abc"`, tap the banner | PASS | app comes to the foreground on the table, no card overlay (`11-invalid-id-no-card.png`; the XCUI tree has no card elements). Same payload with a valid id opens the card |
-| 17 | iOS-vs-Android trigger gap | code + DB | FAIL | see below |
+| 17 | iOS-vs-Android trigger gap | code + DB | PASS after task 1639 | see below |
 
-Counts: PASS 10, FAIL 1, NOT TESTED 6 (rows 5, 6, 7, 8, 14, 15).
+Counts of the run: PASS 10, FAIL 1 (row 17, fixed and re-run on 2026-12-23, see below), NOT TESTED 6 (rows 5, 6, 7, 8, 14, 15).
 
 ## FAIL
 
@@ -48,6 +48,14 @@ Android takes the baseline with a one-off job right after the pin gets alerts (`
 iOS runs `PinnedStatsCheck` only in the BG task (`IosBackgroundRefresh.run`): the first run (24 h+ away, at the system's discretion) only saves the snapshot (`PinnedStatsCheck.check`: `old == null` -> `setSnapshot`), the first possible alert is the second run, 2 or more days after pinning, and only if a change falls in that window.
 Suspected code path for the follow-up row: `IosApp.startBackgroundWork` / `IosBackgroundRefresh` (no foreground or at-pin check); fix idea: run `PinnedStatsCheck` once when a pin gets alerts or when the app starts and a notify pin has no snapshot.
 Also worth a follow-up: `IosBackgroundRefresh.scheduleNext` ignores the `submitTaskRequest` error (`error = null`), so a refused request is silent.
+
+**Fix (task 1639), checked on the iPhone 18 Pro simulator (iOS 27.2) on 2026-12-23.** The text above describes the tested commit.
+While the app runs, `PinnedBaseline` (started by `IosApp.startBackgroundWork`) now runs `PinnedStatsCheck` when a pin with alerts on, of a
+followed sport, has no snapshot and the device is online: 3 tries 30 s apart, then again on reconnect or for another such pin.
+The background refresh and the baseline share `IosPinnedStats.check`, one at a time. `scheduleNext` now logs a refused request with NSLog.
+Checked: pinned Messi (`Q615`) with alerts on and allowed notifications; `favorites.snapshot` was filled (11,009 characters) by the time the flow ended, without a BG refresh.
+Then his saved Argentina goals were set one lower and a second player was pinned with the app open: the baseline check posted the app's own alert
+for Messi (request id `Q615`, `willPresent` in the log), which also covers row 8's posting code. The BG refresh itself still needs a device (rows 5-7).
 
 ## Needs a device (TestFlight build on a real iPhone)
 
