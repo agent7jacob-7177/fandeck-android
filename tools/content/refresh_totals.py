@@ -58,6 +58,20 @@ def running_row(rows: list[dict]) -> dict | None:
     return open_rows[0] if len(open_rows) == 1 else None
 
 
+def league_from_table(row: dict, wikitext: str) -> dict | None:
+    """The career table's row of the club, when the infobox row holds its all-competitions numbers by mistake.
+
+    An editor can put every match into the infobox, which counts league matches only (Lautaro Martínez,
+    December 2026: 386/185 where the league is 277/139). None when that is not what happened.
+    """
+    table = ac.club_spell(wikitext, row["link"]) if row.get("link") else None
+    if table is None or row["apps"] is None or row["goals"] is None or table["all_apps"] == table["apps"]:
+        return None
+    near_all = abs(row["apps"] - table["all_apps"]) <= MAX_APPS and abs(row["goals"] - table["all_goals"]) <= 3
+    nearer = abs(row["apps"] - table["all_apps"]) < abs(row["apps"] - table["apps"])
+    return table if near_all and nearer else None
+
+
 def refresh_spells(athlete: dict, entry: dict, wiki: dict, limits: tuple[int, int]) -> tuple[list[str], list[str]]:
     """Update the override ops of the running club and national spell in `entry`. Returns (changes, held)."""
     changes: list[str] = []
@@ -81,12 +95,23 @@ def refresh_spells(athlete: dict, entry: dict, wiki: dict, limits: tuple[int, in
             continue
         label = f"{athlete['name']} {spell['team_name']}"
         reason = hold_reason(old, new, *limits)
+        as_of = ac._parse_date_text(box.get(update_key) or "")
+        note = f"infobox row {row['years']} {row['team']} {row['apps']}/{row['goals']}; running spell, refresh_totals.py"
+        table = league_from_table(row, wiki["wikitext"]) if reason and kind == "club" else None
+        if table:
+            new = {"appearances": table["apps"], "goals": table["goals"]}
+            if new == old:
+                continue
+            reason = hold_reason(old, new, *limits)
+            as_of = table["as_of"]
+            note = (f"career table, league {table['apps']}/{table['goals']}: the infobox row {row['apps']}/{row['goals']} "
+                    "counts all competitions; running spell, refresh_totals.py")
         if reason:
             held.append(f"{label}: {reason}")
             continue
         op["stats"] = new
-        op["as_of"] = ac._parse_date_text(box.get(update_key) or "") or wiki["timestamp"][:10]
-        op["note"] = f"infobox row {row['years']} {row['team']} {row['apps']}/{row['goals']}; running spell, refresh_totals.py"
+        op["as_of"] = as_of or wiki["timestamp"][:10]
+        op["note"] = note
         changes.append(f"{label}: {old.get('goals')} -> {new['goals']} goals, {old.get('appearances')} -> {new['appearances']} apps")
     if changes:
         entry.update(revid=wiki["revid"], revision_date=wiki["timestamp"][:10], retrieved=datetime.date.today().isoformat())
