@@ -1,0 +1,52 @@
+appId: com.code7.fandeck
+name: "R16 Settings, Sounds and Vibration"
+tags:
+  - full
+---
+- runFlow: common/launch-clean.yaml
+- runFlow: common/open-settings.yaml
+- scrollUntilVisible:
+    element:
+      id: "settings-vibration"
+    direction: DOWN
+# Both are on by default.
+- assertVisible:
+    id: "settings-sounds"
+    checked: true
+- assertVisible:
+    id: "settings-vibration"
+    checked: true
+# Sounds off, Vibration still on; they stay so after a restart.
+- tapOn:
+    id: "settings-sounds"
+- assertVisible:
+    id: "settings-sounds"
+    checked: false
+- assertVisible:
+    id: "settings-vibration"
+    checked: true
+- runFlow: common/restart-to-settings.yaml
+- assertVisible:
+    id: "settings-sounds"
+    checked: false
+- assertVisible:
+    id: "settings-vibration"
+    checked: true
+# The other way round: Sounds on, Vibration off.
+- tapOn:
+    id: "settings-sounds"
+- tapOn:
+    id: "settings-vibration"
+- assertVisible:
+    id: "settings-sounds"
+    checked: true
+- assertVisible:
+    id: "settings-vibration"
+    checked: false
+- runFlow: common/restart-to-settings.yaml
+- assertVisible:
+    id: "settings-sounds"
+    checked: true
+- assertVisible:
+    id: "settings-vibration"
+    checked: false

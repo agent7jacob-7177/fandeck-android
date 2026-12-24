@@ -1,0 +1,12 @@
+appId: com.code7.fandeck
+---
+# env: SPORT_ID, SPORT, OTHERS as in filter-deals-only.yaml. Search is open with results on screen.
+- runFlow:
+    file: choose-chip.yaml
+    env:
+      CHIP_ID: "search-sport-${SPORT_ID}"
+- extendedWaitUntil:
+    visible:
+      text: ".*, ${SPORT}(, .*)?"
+    timeout: 15000
+- assertNotVisible: ".*, (${OTHERS})(, .*)?"

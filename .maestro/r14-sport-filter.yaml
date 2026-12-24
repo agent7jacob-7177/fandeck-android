@@ -1,0 +1,176 @@
+appId: com.code7.fandeck
+name: R14 Sport filter on the table, in search and in the decks
+tags:
+  - full
+---
+- runFlow: common/launch-clean-all.yaml
+# Wait for the star packs: the chips come with them.
+- runFlow: common/wait-chips.yaml
+
+# Each chip deals only that sport's cards.
+- runFlow:
+    file: common/filter-deals-only.yaml
+    env:
+      SPORT_ID: soccer
+      SPORT: Soccer
+      OTHERS: Cricket|Basketball|Tennis|Baseball|American football
+- runFlow:
+    file: common/filter-deals-only.yaml
+    env:
+      SPORT_ID: cricket
+      SPORT: Cricket
+      OTHERS: Soccer|Basketball|Tennis|Baseball|American football
+- runFlow:
+    file: common/filter-deals-only.yaml
+    env:
+      SPORT_ID: basketball
+      SPORT: Basketball
+      OTHERS: Soccer|Cricket|Tennis|Baseball|American football
+- runFlow:
+    file: common/filter-deals-only.yaml
+    env:
+      SPORT_ID: tennis
+      SPORT: Tennis
+      OTHERS: Soccer|Cricket|Basketball|Baseball|American football
+- runFlow:
+    file: common/filter-deals-only.yaml
+    env:
+      SPORT_ID: baseball
+      SPORT: Baseball
+      OTHERS: Soccer|Cricket|Basketball|Tennis|American football
+- runFlow:
+    file: common/filter-deals-only.yaml
+    env:
+      SPORT_ID: american_football
+      SPORT: American football
+      OTHERS: Soccer|Cricket|Basketball|Tennis|Baseball
+# "All" deals every sport again.
+- runFlow:
+    file: common/choose-chip.yaml
+    env:
+      CHIP_ID: "sport-chip-all"
+- runFlow: common/deal-settled.yaml
+- assertVisible:
+    id: "table-card-9"
+
+# The choice survives a restart: pick tennis, stop the app, start it again.
+- runFlow:
+    file: common/choose-chip.yaml
+    env:
+      CHIP_ID: "sport-chip-tennis"
+- runFlow: common/deal-settled.yaml
+- stopApp
+- launchApp:
+    stopApp: true
+- extendedWaitUntil:
+    visible:
+      text: ".*, Tennis(, .*)?"
+    timeout: 30000
+- runFlow: common/deal-settled.yaml
+- assertNotVisible: ".*, (Soccer|Cricket|Basketball|Baseball|American football)(, .*)?"
+# A new deal after the restart still deals tennis.
+- tapOn:
+    id: "table-deck"
+- runFlow: common/deal-settled.yaml
+- assertVisible: ".*, Tennis(, .*)?"
+- assertNotVisible: ".*, (Soccer|Cricket|Basketball|Baseball|American football)(, .*)?"
+- runFlow:
+    file: common/choose-chip.yaml
+    env:
+      CHIP_ID: "sport-chip-all"
+- runFlow: common/deal-settled.yaml
+
+# The same filter in search. "ar" is in the names of star players of every sport.
+- tapOn:
+    id: "table-search-button"
+- inputText: "ar"
+- extendedWaitUntil:
+    visible:
+      id: "search-sport-chips"
+    timeout: 60000
+- assertVisible:
+    id: "search-sport-all"
+- runFlow:
+    file: common/search-filter-only.yaml
+    env:
+      SPORT_ID: soccer
+      SPORT: Soccer
+      OTHERS: Cricket|Basketball|Tennis|Baseball|American football
+- runFlow:
+    file: common/search-filter-only.yaml
+    env:
+      SPORT_ID: cricket
+      SPORT: Cricket
+      OTHERS: Soccer|Basketball|Tennis|Baseball|American football
+- runFlow:
+    file: common/search-filter-only.yaml
+    env:
+      SPORT_ID: basketball
+      SPORT: Basketball
+      OTHERS: Soccer|Cricket|Tennis|Baseball|American football
+- runFlow:
+    file: common/search-filter-only.yaml
+    env:
+      SPORT_ID: tennis
+      SPORT: Tennis
+      OTHERS: Soccer|Cricket|Basketball|Baseball|American football
+- runFlow:
+    file: common/search-filter-only.yaml
+    env:
+      SPORT_ID: baseball
+      SPORT: Baseball
+      OTHERS: Soccer|Cricket|Basketball|Tennis|American football
+- runFlow:
+    file: common/search-filter-only.yaml
+    env:
+      SPORT_ID: american_football
+      SPORT: American football
+      OTHERS: Soccer|Cricket|Basketball|Tennis|Baseball
+- tapOn:
+    id: "search-back-button"
+- assertNotVisible:
+    id: "search-field"
+
+# Decks are grouped by sport.
+- tapOn:
+    id: "table-overflow-button"
+- tapOn: "Choose deck"
+- extendedWaitUntil:
+    visible: "Choose a deck"
+    timeout: 10000
+- assertVisible: "Deal cards from one sport, league or tournament."
+- assertVisible: ".*All star players.*"
+- scrollUntilVisible:
+    element:
+      id: "deck-group-soccer"
+- scrollUntilVisible:
+    element:
+      id: "deck-group-cricket"
+- scrollUntilVisible:
+    element:
+      id: "deck-group-basketball"
+- scrollUntilVisible:
+    element:
+      id: "deck-group-tennis"
+- scrollUntilVisible:
+    element:
+      id: "deck-group-baseball"
+- scrollUntilVisible:
+    element:
+      id: "deck-group-american_football"
+# A group opens to its packs; its star pack deals that sport only.
+- tapOn:
+    id: "deck-group-cricket"
+- scrollUntilVisible:
+    element:
+      id: "deck-option-cricket-stars"
+- tapOn:
+    id: "deck-option-cricket-stars"
+- tapOn:
+    id: "deck-done-button"
+- extendedWaitUntil:
+    visible:
+      text: ".*, Cricket(, .*)?"
+    timeout: 30000
+- runFlow: common/deal-settled.yaml
+- assertNotVisible: ".*, (Soccer|Basketball|Tennis|Baseball|American football)(, .*)?"

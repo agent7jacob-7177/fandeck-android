@@ -1,0 +1,15 @@
+appId: com.code7.fandeck
+---
+# Force stop, start again (data kept) and open Settings down to the Feel switches.
+- stopApp
+- launchApp:
+    stopApp: true
+- extendedWaitUntil:
+    visible:
+      id: "table-card-0"
+    timeout: 30000
+- runFlow: open-settings.yaml
+- scrollUntilVisible:
+    element:
+      id: "settings-vibration"
+    direction: DOWN

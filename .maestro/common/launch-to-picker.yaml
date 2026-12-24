@@ -1,0 +1,11 @@
+appId: com.code7.fandeck
+---
+# Cleared data, and the first start has shown "Which sports do you follow?" with every sport on.
+- launchApp:
+    clearState: true
+    permissions:
+      notifications: unset
+- extendedWaitUntil:
+    visible:
+      id: "sport-picker"
+    timeout: 30000

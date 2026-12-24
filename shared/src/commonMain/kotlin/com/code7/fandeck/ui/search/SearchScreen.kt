@@ -59,6 +59,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.rotate
 import androidx.compose.ui.focus.FocusRequester
 import androidx.compose.ui.focus.focusRequester
+import androidx.compose.ui.focus.onFocusChanged
 import androidx.compose.ui.geometry.Rect
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.SolidColor
@@ -70,6 +71,7 @@ import androidx.compose.ui.graphics.vector.PathParser
 import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.layout.onGloballyPositioned
 import androidx.compose.ui.layout.positionInRoot
+import androidx.compose.ui.platform.LocalFocusManager
 import androidx.compose.ui.platform.LocalViewConfiguration
 import androidx.compose.ui.platform.ViewConfiguration
 import androidx.compose.ui.platform.testTag
@@ -204,7 +206,7 @@ fun SearchScreen(
 /**
  * The overlay itself, stateless: scrim, search bar and results. It uses the dark colours in both
  * themes, as the card overlay does: it lies on the dimmed table. With [focus], the field takes the
- * focus (and the keyboard) when it opens.
+ * focus (and the keyboard) when it opens, and gives it up when a card lifts over the search.
  */
 @Composable
 fun SearchContent(
@@ -275,6 +277,25 @@ fun SearchContent(
     }
 }
 
+/**
+ * The field takes the focus while [focus], and gives it up when that ends. Without the focus the
+ * keyboard goes too: it must not lie over the lifted card.
+ */
+@Composable
+private fun Modifier.takesFocus(focus: Boolean): Modifier {
+    val requester = remember { FocusRequester() }
+    val manager = LocalFocusManager.current
+    var focused by remember { mutableStateOf(false) }
+    LaunchedEffect(focus) {
+        if (focus) {
+            requester.requestFocus()
+        } else if (focused) {
+            manager.clearFocus()
+        }
+    }
+    return focusRequester(requester).onFocusChanged { focused = it.isFocused }
+}
+
 /** `.sbar`: back, the field, and clear once there is a term. */
 @Composable
 private fun SearchBar(
@@ -285,8 +306,6 @@ private fun SearchBar(
 ) {
     val colors = MaterialTheme.colorScheme
     val shape = RoundedCornerShape(SearchSpec.BarHeight / 2)
-    val focusRequester = remember { FocusRequester() }
-    LaunchedEffect(focus) { if (focus) focusRequester.requestFocus() }
     // The field edits its own text and the term follows it; a term set from outside (clear) is shown.
     val field = rememberTextFieldState(term)
     val currentOnTermChange by rememberUpdatedState(onTermChange)
@@ -321,9 +340,8 @@ private fun SearchBar(
                 modifier =
                     Modifier
                         .fillMaxWidth()
-                        .focusRequester(
-                            focusRequester,
-                        ).testTag("search-field")
+                        .takesFocus(focus)
+                        .testTag("search-field")
                         .semantics { contentDescription = label },
                 textStyle = SearchText.Field.copy(color = colors.onBackground),
                 lineLimits = TextFieldLineLimits.SingleLine,

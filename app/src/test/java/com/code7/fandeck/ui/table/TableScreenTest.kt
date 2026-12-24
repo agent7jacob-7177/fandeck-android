@@ -171,6 +171,39 @@ class TableScreenTest {
         assertEquals(1, dismissed)
     }
 
+    @Test
+    fun `the toast waits for the sports picker to go and then has its full time`() {
+        var covered by mutableStateOf(true)
+        val state = dealt(notice = TableNotice.RANDOM_DEAL)
+        composeTestRule.mainClock.autoAdvance = false
+        composeTestRule.setContent {
+            CompositionLocalProvider(LocalTableCovered provides covered) {
+                FanDeckTheme(darkTheme = true) {
+                    TableContent(
+                        state = state,
+                        onSearch = {},
+                        onDealAgain = {},
+                        onCardClick = {},
+                        onDismissNotice = { dismissed++ },
+                        onKeepSlot = { _, _ -> },
+                        reduceMotion = false,
+                        onCardHold = {},
+                    )
+                }
+            }
+        }
+        composeTestRule.mainClock.advanceTimeBy(20_000L)
+        composeTestRule.onAllNodesWithText("Dealt 10 cards at random").assertCountEquals(0)
+        assertEquals(0, dismissed)
+        composeTestRule.runOnIdle { covered = false }
+        composeTestRule.mainClock.advanceTimeByFrame()
+        composeTestRule.waitForIdle()
+        composeTestRule.mainClock.advanceTimeBy(4_000L)
+        composeTestRule.onNodeWithText("Dealt 10 cards at random").assertIsDisplayed()
+        composeTestRule.mainClock.advanceTimeBy(5_000L)
+        assertEquals(1, dismissed)
+    }
+
     /**
      * Back from search the table is composed again from its saved state: the deal lies at rest
      * at once, with its tip, instead of flying from the deck again (agent07, T17 review).
