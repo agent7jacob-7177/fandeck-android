@@ -12,8 +12,17 @@ onFlowComplete:
 - assertVisible: "Start with 6 sports"
 - tapOn:
     id: "sport-picker-start"
+# Android only: on iOS Maestro needs about 9 s to read the screen once, and the note shows for 4 s.
+- runFlow:
+    when:
+      platform: Android
+    commands:
+      - extendedWaitUntil:
+          visible: "Dealt [0-9]+ cards at random"
+          timeout: 30000
 - extendedWaitUntil:
-    visible: "Dealt [0-9]+ cards at random"
+    visible:
+      id: "table-card-9"
     timeout: 30000
 - assertNotVisible:
     id: "sport-picker"
