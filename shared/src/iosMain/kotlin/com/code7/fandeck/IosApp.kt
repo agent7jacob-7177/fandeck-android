@@ -23,6 +23,8 @@ import com.code7.fandeck.ui.navigation.StartScreen
 import com.code7.fandeck.uikit.MainViewController
 import com.code7.fandeck.work.IosBackgroundRefresh
 import com.code7.fandeck.work.IosNotifications
+import com.code7.fandeck.work.IosPinnedStats
+import com.code7.fandeck.work.PinnedBaseline
 import kotlinx.cinterop.ExperimentalForeignApi
 import kotlinx.cinterop.useContents
 import kotlinx.coroutines.CoroutineScope
@@ -134,6 +136,16 @@ private class IosAppPlatform(
         // fetches newer and downloaded-only packs (World Cup 2026) itself, as Android does (task 872).
         scope.launch {
             LaunchContentUpdate.run(container.ready, container.online, container.contentUpdater::update)
+        }
+        // A new alert's baseline, as Android's one-off job takes it (task 1639).
+        scope.launch {
+            PinnedBaseline.run(
+                container.ready,
+                container.online,
+                container.userRepository.pins,
+                container.settingsRepository.followedSports,
+                { IosPinnedStats.check(container) },
+            )
         }
     }
 }
