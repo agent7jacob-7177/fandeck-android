@@ -1,5 +1,7 @@
 # App Store listing draft: FanDeck (iOS)
 
+> **1.1.0 text (task 2079): DRAFT, waits for Jacob.** The live 1.0.0 page still has the text approved in N118 (see the git history).
+
 Status: **Approved by Jacob as drafted (task 1001, note N118, 2026-12-13), with the conservative App Privacy answer.** Not yet entered in App Store Connect. App Store version: **1.0.0** (Jacob, 2026-12-13; Android stays 0.1.0).
 Task #762 (sports-fan phase "7 iOS App Store"). Bundle ID `com.code7.fandeck`, app record "FanDeck" (SKU `fandeck-ios`). Character counts computed with
 Python `len()`; every text field below is ASCII, so Apple's counts match.
@@ -18,33 +20,37 @@ FanDeck
 Sports stars as career cards
 ```
 
-### Promotional text (151/170, can be changed without a new build)
+### Promotional text (140/170, can be changed without a new build)
 ```
-Look up sports stars and see their career as a card: teams with years, stats and awards on a timeline. Built-in cards work offline. No account, no ads.
+Now with six sports: soccer, cricket, basketball, tennis, baseball and American football. See a star's career as a card. No account, no ads.
 ```
 
 ### Keywords (94/100, comma-separated, no spaces after commas)
 ```
-football,soccer,athlete,player,stats,trivia,teams,timeline,footballer,reference,awards,careers
+soccer,football,cricket,basketball,tennis,baseball,athlete,player,stats,trivia,timeline,awards
 ```
 No league, club or player names in the keywords (trademarks and people's names; guideline 2.3.7). The description names leagues only in the not-affiliated sentence, as the Play listing does.
 
-### Description (2548/4000)
+### Description (2920/4000)
 ```
-FanDeck turns sports stars into cards. Search for an athlete and pick up their card to see who they are, the teams they played for, and a timeline of their career.
+FanDeck turns sports stars into cards. Search for an athlete and pick up their card to see who they are, their numbers, and a timeline of their career.
+
+SIX SPORTS
+Soccer, cricket, basketball, tennis, baseball and American football. Choose the sports you follow, and show all of them or just one on the table.
 
 WHAT YOU CAN DO
 - Browse a table of cards and deal again for a new hand. Tap a card to pick it up, hold a card to pin it so it stays on the table.
-- Open a card for the athlete's photo, country, positions, birth details, height, teams with years and (where the source has them) appearances and goals, and awards.
+- Open a card for the athlete's photo, country, positions, birth details, height, teams with years and awards, and the numbers that matter in their sport where the source has them.
 - Tap a year on the career timeline to turn the card to that year.
 - Search by name. Cards from the built-in set are found without a connection. Results for other athletes are looked up live and marked as unreviewed.
 - Choose a deck to deal from, such as the featured cards or one team.
-- Pin a card and, if you want, turn on an alert. FanDeck checks from time to time on your device and notifies you when the source data shows new teams, stats or awards. Alerts are off unless you turn them on.
+- Pin a card with one tap, with or without alerts. With alerts, FanDeck checks from time to time on your device and notifies you when the source data shows new teams, stats or awards. Tap the alert to see the change marked on the card. Notifications are only sent if you allow them.
 - Dealt for you: FanDeck learns which sports, teams, countries and positions you open and pin, on your device only. You can see why cards were dealt and reset it.
+- Soft sounds and light vibration as you handle the cards. Switch them off in Settings.
 - Light and dark themes, on iPhone and iPad.
 
 WORKS OFFLINE
-A set of reviewed soccer cards is built into the app, with photos you have already seen saved on your device. Offline, those cards and your pinned cards still work, and the table tells you that you are offline. Looking up other athletes, fetching new photos and content updates need a connection.
+A set of reviewed soccer cards is built into the app. The cards of the other sports are downloaded, and photos you have already seen are saved on your device. Offline, those cards and your pinned cards still work, and the table tells you that you are offline. Looking up other athletes, fetching new photos and content updates need a connection.
 
 NO ACCOUNT, NO ADS, NO TRACKING
 There is no sign-in and there are no ads. FanDeck has no analytics or crash-reporting service. What you pin and open stays on your device. When you search for an athlete who is not in the built-in set, the name you typed is sent to Wikidata to find them; see the privacy policy for details.
@@ -56,6 +62,18 @@ NOT AFFILIATED
 FanDeck is an independent fan app. It is not affiliated with, endorsed or sponsored by FIFA, UEFA, the Premier League, LaLiga, the Bundesliga, MLS or any club or player. Names are used only to describe the content. FanDeck shows no team or league logos. Some photos taken at matches may show kit badges.
 
 Questions: support@agent7jacob.com
+```
+
+### What's New in 1.1.0
+```
+FanDeck now covers six sports.
+
+- New: cricket, basketball, tennis, baseball and American football, next to soccer.
+- Choose the sports you follow, and filter the table and search by sport.
+- Pin a card with one tap: with alerts, without alerts, or not pinned.
+- Tap an alert to open the card with the change marked.
+- Soft sounds and light vibration. Switch them off in Settings.
+- Corrected career numbers for many soccer players.
 ```
 
 ## URLs
