@@ -4,19 +4,27 @@ tags:
   - smoke
 ---
 - runFlow: common/launch-clean.yaml
-# The card's spoken name is "Name, position, country, sport[, pinned[, alerts on]]".
+# The card's spoken name is "Name, position, country, sport[, pinned[, alerts on]]". It is on a child
+# of the tagged node: the node itself has no text.
 - copyTextFrom:
-    id: "table-card-0"
+    childOf:
+      id: "table-card-0"
+    text: ".*, .*"
 - evalScript: ${output.name = maestro.copiedText.split(',')[0]}
 - assertNotVisible: "${output.name}.*, pinned.*"
 
 # OFF -> ALERTS by a hold. The system asks for the notification permission, once.
 - longPressOn:
     id: "table-card-0"
-- extendedWaitUntil:
-    visible: "Allow"
-    timeout: 20000
-- tapOn: "Allow"
+# Android before 13 has no prompt: run there with -e PERMISSION_PROMPT=none.
+- runFlow:
+    when:
+      true: ${typeof PERMISSION_PROMPT === 'undefined'}
+    commands:
+      - extendedWaitUntil:
+          visible: "Allow"
+          timeout: 20000
+      - tapOn: "Allow"
 - extendedWaitUntil:
     visible: "${output.name}.*, pinned, alerts on.*"
     timeout: 20000
@@ -31,25 +39,23 @@ tags:
 # QUIET -> OFF: the snackbar offers Undo, and Undo brings the pin back as it was (alerts off).
 # The short messages (the snackbar, the line under the button) are Android only: on iOS Maestro needs
 # about 9 s for one look at the screen, and they are gone by then. iOS steps back to QUIET by holding.
-- longPressOn: "${output.name}.*, pinned"
+- longPressOn:
+    text: "${output.name}.*, pinned"
+    waitToSettleTimeoutMs: 500
+# Android taps Undo at once: the snackbar stays about 4 s, and another look at the screen first can outlast
+# it on a slow emulator.
 - runFlow:
     when:
       platform: Android
     commands:
-      - extendedWaitUntil:
-          visible: "Unpinned"
-          timeout: 20000
-      - assertVisible: "Undo"
-- assertNotVisible: "${output.name}.*, pinned.*"
-- runFlow:
-    when:
-      platform: Android
-    commands:
-      - tapOn: "Undo"
+      - tapOn:
+          text: "Undo"
+          waitToSettleTimeoutMs: 500
 - runFlow:
     when:
       platform: iOS
     commands:
+      - assertNotVisible: "${output.name}.*, pinned.*"
       - longPressOn: "${output.name}.*, Soccer"
       - extendedWaitUntil:
           visible: "${output.name}.*, pinned, alerts on.*"
@@ -91,8 +97,8 @@ tags:
     visible: "${output.name}.*, pinned, alerts on.*"
     timeout: 30000
 - runFlow: common/deal-settled.yaml
-# Drag it elsewhere. Only after the restart: a card dropped before a new deal can end up under a
-# dealt card, where it cannot be held (a dragged card is on top for the rest of its deal).
+# Drag it elsewhere. Here only the drop itself is checked (the card stays in reach); what the next deal
+# does with a moved pin is R17.
 - swipe:
     from:
       text: "${output.name}.*, pinned, alerts on.*"
