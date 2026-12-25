@@ -7,10 +7,15 @@ tags:
 # Four pins with alerts, each by a hold. The permission is asked at the first one only.
 - longPressOn:
     id: "table-card-0"
-- extendedWaitUntil:
-    visible: "Allow"
-    timeout: 20000
-- tapOn: "Allow"
+# Android before 13 has no prompt: run there with -e PERMISSION_PROMPT=none.
+- runFlow:
+    when:
+      true: ${typeof PERMISSION_PROMPT === 'undefined'}
+    commands:
+      - extendedWaitUntil:
+          visible: "Allow"
+          timeout: 20000
+      - tapOn: "Allow"
 - longPressOn:
     id: "table-card-1"
 - assertNotVisible: "Allow"

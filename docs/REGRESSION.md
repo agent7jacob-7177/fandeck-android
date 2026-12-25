@@ -166,7 +166,7 @@ Test ids are `Modifier.testTag` names in kebab case, prefixed by screen (`table-
 - Unpinning shows "Unpinned" with Undo; Undo restores the pin and its state.
 
 **Also check by hand:** holding a search result; refusing the permission ("Pinned without alerts", snackbar "Settings"); notifications blocked in system settings; the 21st pin is refused ("You can pin up to 20 cards"); the dropped card's position after the deal and restart.
-**Platform:** the permission dialog is Android 13+ and iOS. The flow taps the button "Allow" on both.
+**Platform:** the permission dialog is Android 13+ and iOS. The flow taps the button "Allow" on both. On older Android (the API 26 smoke run) there is no dialog: run R5 and R17 with `maestro test -e PERMISSION_PROMPT=none`.
 **Tablet/iPad:** nothing extra. Rotate after dropping a card: it stays on the same part of the table, fully visible.
 **Covered by:** `PinStepperTest`, `PinHostTest`, `PinButtonScreenshotTest`, `CardOverlayTest`, `TableSpotTest`, `UserRepositoryTest`, `TableViewModelTest`.
 
@@ -402,3 +402,4 @@ The JVM tests and screenshot check run in CI (`ci.yml`) with:
 - **Not in the app, so no journey:** videos, social links, share (hidden by a flag), a favourites screen, a settings screen. PLAN.md still lists some of them.
 - **The Maestro flows are not part of CI yet.** They are run by hand (see above); CI's only device test checks that the table appears.
 - **A moved pinned card can still end up under new cards** after a new deal or a restart (seen on an API 35 phone emulator). The free-place rule (task 2518) limits how much of each new card's place the pins hide (25%), not how much of a pin new cards cover, and new cards are drawn over pins. A pin left between places, away from a corner, can show only a strip; drag a covering card away to reach it. R17's pile in the corner stayed in reach.
+- **R1 and R5 fail on an API 26 emulator** (1080 x 2340, three-button navigation): `table-deck` is not found, though the deck shows, partly under the navigation bar. Whether the app or the flows are wrong is not yet known.

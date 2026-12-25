@@ -16,10 +16,15 @@ tags:
 # OFF -> ALERTS by a hold. The system asks for the notification permission, once.
 - longPressOn:
     id: "table-card-0"
-- extendedWaitUntil:
-    visible: "Allow"
-    timeout: 20000
-- tapOn: "Allow"
+# Android before 13 has no prompt: run there with -e PERMISSION_PROMPT=none.
+- runFlow:
+    when:
+      true: ${typeof PERMISSION_PROMPT === 'undefined'}
+    commands:
+      - extendedWaitUntil:
+          visible: "Allow"
+          timeout: 20000
+      - tapOn: "Allow"
 - extendedWaitUntil:
     visible: "${output.name}.*, pinned, alerts on.*"
     timeout: 20000
