@@ -1,0 +1,272 @@
+appId: com.code7.fandeck
+name: R17 Moved pins make room for new cards
+tags:
+  - smoke
+---
+- runFlow: common/launch-clean.yaml
+# Four pins with alerts, each by a hold. The permission is asked at the first one only.
+- longPressOn:
+    id: "table-card-0"
+- extendedWaitUntil:
+    visible: "Allow"
+    timeout: 20000
+- tapOn: "Allow"
+- longPressOn:
+    id: "table-card-1"
+- assertNotVisible: "Allow"
+- longPressOn:
+    id: "table-card-2"
+- longPressOn:
+    id: "table-card-3"
+- assertNotVisible: "Allow"
+
+# Pins teach interests, so the next deal has the "Dealt for you" banner, which leaves room for fewer
+# cards. Hide it, so that every count below is made on the same table. A card's limit is measured after
+# a deal and used by the next one, hence the second deal.
+- tapOn:
+    id: "table-deck"
+- runFlow: common/deal-settled.yaml
+- tapOn:
+    id: "interest-banner-hide-button"
+- tapOn:
+    id: "table-deck"
+- runFlow: common/deal-settled.yaml
+
+# The deal's cards are table-card-0 to table-card-(limit - 1), pins first. A card's spoken name is on a
+# child of the tagged node.
+- evalScript: ${output.n = 0}
+- repeat:
+    while:
+      visible:
+        id: "table-card-${output.n}"
+    commands:
+      - evalScript: ${output.n = output.n + 1}
+- evalScript: ${output.limit = output.n}
+# At least the ten cards of the smallest deal, or the count is wrong.
+- assertTrue: ${output.limit >= 10}
+- assertVisible:
+    childOf:
+      id: "table-card-0"
+    text: ".*, pinned, alerts on"
+- assertVisible:
+    childOf:
+      id: "table-card-1"
+    text: ".*, pinned, alerts on"
+- assertVisible:
+    childOf:
+      id: "table-card-2"
+    text: ".*, pinned, alerts on"
+- assertVisible:
+    childOf:
+      id: "table-card-3"
+    text: ".*, pinned, alerts on"
+
+# Each pinned card: down, left, then by position into the bottom left corner, on top of the last one.
+# The point 7%,80% lies on a card left there by the first two swipes, on a phone and a tablet.
+- swipe:
+    from:
+      id: "table-card-0"
+    direction: DOWN
+- swipe:
+    from:
+      id: "table-card-0"
+    direction: LEFT
+- swipe:
+    start: "7%,80%"
+    end: "1%,99%"
+- swipe:
+    from:
+      id: "table-card-1"
+    direction: DOWN
+- swipe:
+    from:
+      id: "table-card-1"
+    direction: LEFT
+- swipe:
+    start: "7%,80%"
+    end: "1%,99%"
+- swipe:
+    from:
+      id: "table-card-2"
+    direction: DOWN
+- swipe:
+    from:
+      id: "table-card-2"
+    direction: LEFT
+- swipe:
+    start: "7%,80%"
+    end: "1%,99%"
+- swipe:
+    from:
+      id: "table-card-3"
+    direction: DOWN
+- swipe:
+    from:
+      id: "table-card-3"
+    direction: LEFT
+- swipe:
+    start: "7%,80%"
+    end: "1%,99%"
+
+# The new deal has more cards than the limit, so more unpinned ones than before (limit less four).
+# Fails before task 2518, where a deal never had more than the limit.
+- tapOn:
+    id: "table-deck"
+- runFlow: common/deal-settled.yaml
+- assertVisible:
+    id: "table-card-${output.limit}"
+- assertNotVisible:
+    childOf:
+      id: "table-card-${output.limit}"
+    text: ".*, pinned.*"
+
+# (common/card-is-down.yaml waits for table-card-0, which the pile can hide, so the flow waits for the
+# close button to go.)
+# The pins are dealt first and drawn in that order: card 3 is the top of the pile. The three under it
+# are hidden whole or in part, and are checked at the end.
+- copyTextFrom:
+    childOf:
+      id: "table-card-3"
+    text: ".*, .*"
+- evalScript: ${output.top = maestro.copiedText.split(',')[0]}
+- assertVisible:
+    childOf:
+      id: "table-card-3"
+    text: "${output.top}, .*, pinned, alerts on"
+# It is still in the corner: a tap there opens it.
+- tapOn:
+    point: "10%,82%"
+- extendedWaitUntil:
+    visible:
+      id: "card-pin-button"
+    timeout: 15000
+- assertVisible: ".*${output.top}.*"
+- tapOn:
+    id: "card-close-button"
+- extendedWaitUntil:
+    notVisible:
+      id: "card-close-button"
+    timeout: 10000
+
+# Restart: the pin is there, and a deal still has more cards than the limit.
+- stopApp
+- launchApp:
+    stopApp: true
+- extendedWaitUntil:
+    visible:
+      childOf:
+        id: "table-card-3"
+      text: "${output.top}, .*, pinned, alerts on"
+    timeout: 30000
+- runFlow: common/deal-settled.yaml
+- tapOn:
+    id: "table-deck"
+- runFlow: common/deal-settled.yaml
+- assertVisible:
+    id: "table-card-${output.limit}"
+- assertVisible:
+    childOf:
+      id: "table-card-3"
+    text: "${output.top}, .*, pinned, alerts on"
+
+# Unpin the top card. It stays where it lies: the same two points still open it, also after search.
+- tapOn:
+    point: "10%,82%"
+- extendedWaitUntil:
+    visible: "Pinned, alerts on. Turn alerts off"
+    timeout: 15000
+- assertVisible: ".*${output.top}.*"
+- tapOn:
+    id: "card-pin-button"
+- extendedWaitUntil:
+    visible: "Pinned, alerts off. Unpin"
+    timeout: 20000
+- tapOn:
+    id: "card-pin-button"
+- extendedWaitUntil:
+    visible: "Not pinned. Pin with alerts"
+    timeout: 20000
+- tapOn:
+    id: "card-close-button"
+- extendedWaitUntil:
+    notVisible:
+      id: "card-close-button"
+    timeout: 10000
+- assertNotVisible:
+    childOf:
+      id: "table-card-3"
+    text: ".*, pinned.*"
+- tapOn:
+    point: "10%,82%"
+- extendedWaitUntil:
+    visible:
+      id: "card-pin-button"
+    timeout: 15000
+- assertVisible: ".*${output.top}.*"
+- tapOn:
+    id: "card-close-button"
+- extendedWaitUntil:
+    notVisible:
+      id: "card-close-button"
+    timeout: 10000
+- tapOn:
+    id: "table-search-button"
+- tapOn:
+    id: "search-back-button"
+- extendedWaitUntil:
+    notVisible:
+      id: "search-field"
+    timeout: 10000
+- tapOn:
+    point: "10%,82%"
+- extendedWaitUntil:
+    visible:
+      id: "card-pin-button"
+    timeout: 15000
+- assertVisible: ".*${output.top}.*"
+- tapOn:
+    id: "card-close-button"
+- extendedWaitUntil:
+    notVisible:
+      id: "card-close-button"
+    timeout: 10000
+
+# After the next deal it is gone from the corner, where the next pin of the pile now lies on top.
+- tapOn:
+    id: "table-deck"
+- runFlow: common/deal-settled.yaml
+- tapOn:
+    point: "10%,82%"
+- extendedWaitUntil:
+    visible: "Pinned, alerts on. Turn alerts off"
+    timeout: 15000
+- assertNotVisible: ".*${output.top}.*"
+- tapOn:
+    id: "card-close-button"
+- extendedWaitUntil:
+    notVisible:
+      id: "card-close-button"
+    timeout: 10000
+
+# All three other pins came through: take them off the pile one by one, to the top of the table.
+# scripts/moved-pins-rotate.sh runs on the table this leaves (Android).
+- assertVisible:
+    childOf:
+      id: "table-card-2"
+    text: ".*, pinned, alerts on"
+- swipe:
+    from:
+      id: "table-card-2"
+    direction: UP
+- assertVisible:
+    childOf:
+      id: "table-card-1"
+    text: ".*, pinned, alerts on"
+- swipe:
+    from:
+      id: "table-card-1"
+    direction: UP
+- assertVisible:
+    childOf:
+      id: "table-card-0"
+    text: ".*, pinned, alerts on"

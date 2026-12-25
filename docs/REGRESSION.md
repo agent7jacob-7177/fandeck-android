@@ -2,8 +2,8 @@
 
 Critical user journeys to check on Android and iOS. Written for release 1.1 (six sports, the one-button pin).
 
-- **Smoke** (R1, R2, R3, R4, R5): run on every build, on one Android phone and one iPhone.
-- **Full** (all of R1-R16): run before a release, on the four devices below. R13-R16 are Maestro flows tagged `full` (not `smoke`): R13, R14 and R15 need the network, because the star packs of the five new sports are downloaded, not bundled.
+- **Smoke** (R1, R2, R3, R4, R5, R17): run on every build, on one Android phone and one iPhone.
+- **Full** (all of R1-R17): run before a release, on the four devices below. R13-R16 are Maestro flows tagged `full` (not `smoke`): R13, R14 and R15 need the network, because the star packs of the five new sports are downloaded, not bundled.
 
 Smoke uses bundled data only, so a network fault at Wikimedia or GitHub Pages can't fail a build. To keep it so, the smoke flows switch the five new sports off in the first-start picker (`common/launch-clean.yaml`), which leaves the bundled soccer deck.
 
@@ -39,14 +39,14 @@ What runs on a real device or simulator today:
 
 ## Running the regression flows
 
-The smoke journeys (R1-R5) and the full-run journeys R13-R16 are [Maestro](https://maestro.mobile.dev) 2.13 flows in `.maestro/`, one set of YAML for Android and iOS. Install Maestro once with `curl -fsSL https://get.maestro.mobile.dev | bash`. The flows clear the app's data.
+The smoke journeys (R1-R5 and R17) and the full-run journeys R13-R16 are [Maestro](https://maestro.mobile.dev) 2.13 flows in `.maestro/`, one set of YAML for Android and iOS. Install Maestro once with `curl -fsSL https://get.maestro.mobile.dev | bash`. The flows clear the app's data.
 
 Android (a booted emulator or device):
 
 ```
 ./gradlew assembleDebug
 adb install -r app/build/outputs/apk/debug/*.apk
-maestro test --include-tags smoke .maestro/    # R1-R5, bundled data only
+maestro test --include-tags smoke .maestro/    # R1-R5 and R17, bundled data only
 maestro test --include-tags full .maestro/     # R13-R16, needs the network (several minutes each)
 ```
 
@@ -64,7 +64,7 @@ maestro test .maestro/
 What the flows do not check:
 
 - iOS runs online (a flow cannot switch the simulator's network off), so R1 and R4's offline messages are only checked on Android.
-- R5: the dropped card's position is not compared after the new deal or the restart. The "Pinned · alerts on/off" line is checked only under the open card's button: it shows for 2 s, which is shorter than a Maestro hold. Holding a search result, the permission "Don't allow" and "blocked in system settings" paths, and the 20-pin limit are by hand.
+- R5: the dropped card is only checked to be in reach; what a deal does with it is R17. The "Pinned · alerts on/off" line is checked only under the open card's button: it shows for 2 s, which is shorter than a Maestro hold. Holding a search result, the permission "Don't allow" and "blocked in system settings" paths, and the 20-pin limit are by hand.
 - R13-R16 do not check the one-time notice for an existing user (it needs an upgrade, see R12), the values on the cards (they change daily; only the labels), photos, sounds or vibration (R16 checks the switches only), or league packs.
 - R14: the search filter is checked with the term "ar" (it is in star players' names of all six sports); a change of the packs may need another term.
 - Layout points: blur, clipping, keyboard cover, card counts above ten.
@@ -353,6 +353,28 @@ Test ids are `Modifier.testTag` names in kebab case, prefixed by screen (`table-
 **Tablet/iPad:** nothing extra.
 **Covered by:** `SettingsRepositoryTest`, `SportsViewModelTest`. Flow: `.maestro/r16-settings.yaml`.
 
+### R17. Moved pins make room for new cards (smoke)
+
+**Data:** bundled only (soccer only).
+
+1. Note how many cards a deal has. Pin four of them (the permission is asked once).
+2. Drag all four into the bottom left corner, on top of each other.
+3. Deal again. Tap the top card of the pile, then close it.
+4. Restart the app and deal again.
+5. Unpin the top card of the pile and close it. Tap it again, also after opening search and coming back.
+6. Deal again.
+7. (Android) Rotate with moved pins and rotate back.
+
+**Expected**
+- After the pins are moved a deal has more cards than before, so more unpinned ones than the old limit less the pins.
+- The top pinned card is still in the corner and opens. After the restart the pins are there and the deal still has more cards.
+- The unpinned card stays where it lies until the next deal, then it is gone from the corner.
+- Rotating loses no card and deals none.
+
+**Platform:** the same on both. The flow hides the "Dealt for you" banner first: with it the table holds fewer cards (16 instead of 20 on the API 35 phone), which would blur the count.
+**Tablet/iPad:** nothing extra.
+**Covered by:** `TableMovedPinsViewModelTest`, `TableMovedPinsScreenTest`, `TableMovedPinsRotationTest`, `TableMovedPinsScreenshotTest`, `TablePlacesTest`, `FreePlacesTest`. Flow: `.maestro/r17-moved-pins.yaml`; Android rotation: `scripts/moved-pins-rotate.sh`, run after the flow.
+
 ## Smoke checklist
 
 | Id | Journey | Automated on every build today | Still by hand |
@@ -362,6 +384,7 @@ Test ids are `Modifier.testTag` names in kebab case, prefixed by screen (`table-
 | R3 | Search and open | JVM tests. iOS: search screenshot | Taps on a device |
 | R4 | Offline search and cards | JVM tests | All on a device |
 | R5 | Pin (three states), keep, unpin | JVM tests | Maestro on Android; iOS by the reviewer |
+| R17 | Moved pins | JVM tests | Maestro on Android, plus the rotation script; iOS by the reviewer |
 | R13-R16 | Picker, filter, one card per sport, Settings | JVM tests | Full run, Maestro (`full` tag, network) |
 
 Any crash in a smoke journey blocks the build.
@@ -378,4 +401,4 @@ The JVM tests and screenshot check run in CI (`ci.yml`) with:
 - **League and Champions League packs** (`docs/LEAGUE_PACKS.md`) are supported by the app but are not in the published index yet. When they are, add them to R8.
 - **Not in the app, so no journey:** videos, social links, share (hidden by a flag), a favourites screen, a settings screen. PLAN.md still lists some of them.
 - **The Maestro flows are not part of CI yet.** They are run by hand (see above); CI's only device test checks that the table appears.
-- **A dropped pinned card can end up under a dealt card** after a new deal or a restart (seen on an API 35 phone emulator), where it cannot be tapped or held at its centre.
+- **A moved pinned card can still end up under new cards** after a new deal or a restart (seen on an API 35 phone emulator). The free-place rule (task 2518) limits how much of each new card's place the pins hide (25%), not how much of a pin new cards cover, and new cards are drawn over pins. A pin left between places, away from a corner, can show only a strip; drag a covering card away to reach it. R17's pile in the corner stayed in reach.
