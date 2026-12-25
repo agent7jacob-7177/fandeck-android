@@ -367,13 +367,14 @@ Test ids are `Modifier.testTag` names in kebab case, prefixed by screen (`table-
 
 **Expected**
 - After the pins are moved a deal has more cards than before, so more unpinned ones than the old limit less the pins.
+- No new card buries a moved pin: at least half of what shows of it from under other pins stays in view.
 - The top pinned card is still in the corner and opens. After the restart the pins are there and the deal still has more cards.
 - The unpinned card stays where it lies until the next deal, then it is gone from the corner.
 - Rotating loses no card and deals none.
 
 **Platform:** the same on both. The flow hides the "Dealt for you" banner first: with it the table holds fewer cards (16 instead of 20 on the API 35 phone), which would blur the count.
 **Tablet/iPad:** nothing extra.
-**Covered by:** `TableMovedPinsViewModelTest`, `TableMovedPinsScreenTest`, `TableMovedPinsRotationTest`, `TableMovedPinsScreenshotTest`, `TablePlacesTest`, `FreePlacesTest`. Flow: `.maestro/r17-moved-pins.yaml`; Android rotation: `scripts/moved-pins-rotate.sh`, run after the flow.
+**Covered by:** `TableMovedPinsViewModelTest`, `TableMovedPinsScreenTest`, `TableMovedPinsRotationTest`, `TableMovedPinsScreenshotTest`, `TablePlacesTest`, `TablePinsInSightTest`, `FreePlacesTest`, `PinsInSightTest`. Flow: `.maestro/r17-moved-pins.yaml`; Android rotation: `scripts/moved-pins-rotate.sh`, run after the flow.
 
 ## Smoke checklist
 
@@ -401,5 +402,5 @@ The JVM tests and screenshot check run in CI (`ci.yml`) with:
 - **League and Champions League packs** (`docs/LEAGUE_PACKS.md`) are supported by the app but are not in the published index yet. When they are, add them to R8.
 - **Not in the app, so no journey:** videos, social links, share (hidden by a flag), a favourites screen, a settings screen. PLAN.md still lists some of them.
 - **The Maestro flows are not part of CI yet.** They are run by hand (see above); CI's only device test checks that the table appears.
-- **A moved pinned card can still end up under new cards** after a new deal or a restart (seen on an API 35 phone emulator). The free-place rule (task 2518) limits how much of each new card's place the pins hide (25%), not how much of a pin new cards cover, and new cards are drawn over pins. A pin left between places, away from a corner, can show only a strip; drag a covering card away to reach it. R17's pile in the corner stayed in reach.
+- **New cards can cover up to half of a moved pin's showing part** (task 2565; a pin with less than a quarter showing from under its own pile is not protected). More can still happen on the first deal that brings the "Dealt for you" banner or the sport chips onto the table, on the first deal after the window or text size changed and the app restarted, when a card is put down from the overlay onto a full table, and after the table is rotated or resized until the next deal. Drag the covering card away to reach the pin.
 - **R1 and R5 fail on an API 26 emulator** (1080 x 2340, three-button navigation): `table-deck` is not found, though the deck shows, partly under the navigation bar. Whether the app or the flows are wrong is not yet known.

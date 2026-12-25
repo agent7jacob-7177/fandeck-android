@@ -28,6 +28,7 @@ import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.MutableStateFlow
+import kotlinx.coroutines.flow.flowOf
 import kotlinx.coroutines.test.StandardTestDispatcher
 import kotlinx.coroutines.test.TestScope
 import kotlinx.coroutines.test.resetMain
@@ -117,6 +118,9 @@ class TableMovedPinsViewModelTest {
         }
     }
 
+    /** What the table saved for the next start. */
+    private var stored: String? = null
+
     private fun test(
         limit: Int = 16,
         window: TableWindow = phone,
@@ -142,6 +146,8 @@ class TableMovedPinsViewModelTest {
                         live = live,
                         seen = seen,
                         tableWindow = window,
+                        measuredTable = flowOf(stored),
+                        saveMeasuredTable = { stored = it },
                     )
                 }
             }
@@ -311,6 +317,60 @@ class TableMovedPinsViewModelTest {
             assertEquals(16, same.places)
             vm.dealAgain()
             assertEquals(10, dealt(vm, 2).places)
+        }
+
+    @Test
+    fun `before the table is measured, moved pins are dealt round on the last start's table`() {
+        stored = MeasuredTable(411f, 700f, 1f, noteBottom = 140f, limit = 12).encode()
+        test(before = { pin(MovedPinsSamples.pile(6)) }) { vm ->
+            assertEquals(12, dealt(vm).places)
+        }
+    }
+
+    @Test
+    fun `a table of another window is not dealt on`() {
+        stored = MeasuredTable(891f, 320f, 1f, noteBottom = 140f, limit = 12).encode()
+        test(before = { pin(MovedPinsSamples.pile(6)) }) { vm ->
+            assertEquals(16, dealt(vm).places)
+        }
+    }
+
+    @Test
+    fun `without a moved pin the last start's table changes nothing`() {
+        stored = MeasuredTable(411f, 700f, 1f, noteBottom = 140f, limit = 12).encode()
+        test(before = { pin(listOf(null)) }) { vm ->
+            assertEquals(16, dealt(vm).cards.size)
+        }
+    }
+
+    @Test
+    fun `a measured table is saved, with the room its note took`() =
+        test { vm ->
+            dealt(vm)
+            vm.tableWindow = TableWindow(411f, 700f, bottom = 140f)
+            vm.tableWindow = TableWindow(411f, 700f)
+            testScheduler.advanceUntilIdle()
+
+            assertEquals(MeasuredTable(411f, 700f, 1f, 140f, 16), MeasuredTable.decode(stored))
+        }
+
+    @Test
+    fun `a card put down does not take a place given up to keep a pin in sight`() =
+        test(limit = 20, before = { pin(MovedPinsSamples.scattered()) }) { vm ->
+            // Each deal has its own tilts and jitter; take the first that gives a place up.
+            var first = dealt(vm)
+            while (first.givenUp.isEmpty() && first.number < 20) {
+                vm.dealAgain()
+                first = dealt(vm, first.number + 1)
+            }
+            assertTrue(first.givenUp.isNotEmpty())
+            // As many cards as there are places left fill the grid; one more replaces a dealt card.
+            val room = 20 - first.givenUp.size - first.cards.count { it.offGrid == null }
+            (0 until room).forEach { vm.putDown(pool[60 + it]) }
+
+            vm.putDown(pool[75])
+
+            assertEquals(first.cards.size + room, dealt(vm, first.number).cards.size)
         }
 
     @Test
