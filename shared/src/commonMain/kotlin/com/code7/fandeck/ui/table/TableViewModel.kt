@@ -86,7 +86,8 @@ sealed interface TableUiState {
      * [bannerHidden] is true when the user has hidden the "Dealt for you" banner.
      * [deck] names the extra deck the cards came from (task 534); null for the featured deck.
      * [places] is set on a deal made while pins lay moved (task 2518): the number of grid places,
-     * which sets the columns, rows and card size however many cards there are.
+     * which sets the columns, rows and card size however many cards there are. [givenUp] are those
+     * left empty so no card buries a moved pin (task 2565).
      */
     data class Dealt(
         val number: Int,
@@ -101,6 +102,7 @@ sealed interface TableUiState {
         val deck: DeckLabel? = null,
         val sportChips: SportChips? = null,
         val places: Int? = null,
+        val givenUp: List<Int> = emptyList(),
     ) : TableUiState {
         /** Whether the table shows the "Dealt for you" banner: a personalised deal it is not hidden on. */
         val banner: Boolean get() = personalised && interests.isNotEmpty() && !bannerHidden
@@ -163,6 +165,8 @@ sealed interface DeckDownloadState {
  *
  * [tableWindow] is a first guess at the table's size, until the screen reports the one it measured.
  * A deal made while pinned cards lie moved fills the places they leave free on it ([placePlan]).
+ * Before the screen has measured, such a deal uses the table of the last start if it still fits the
+ * window: [measuredTable] holds it and [saveMeasuredTable] stores a new one (task 2565).
  */
 @Suppress("TooManyFunctions") // one entry point per table action; the deal rules live in Dealer and Decks
 class TableViewModel(
@@ -186,6 +190,8 @@ class TableViewModel(
     private val saveSportFilter: suspend (String?) -> Unit = {},
     private val downloadSportPack: suspend (String) -> SportPackDownload = { SportPackDownload.Unknown },
     tableWindow: TableWindow? = null,
+    private val measuredTable: Flow<String?> = flowOf(null),
+    private val saveMeasuredTable: suspend (String) -> Unit = {},
 ) : ViewModel() {
     /** The deck the user chose in this session; null until it is read from [deck]. */
     private val chosen = MutableStateFlow<DeckChoice?>(null)
@@ -324,6 +330,46 @@ class TableViewModel(
 
     /** The table as last measured; like [cardCount], a new one takes effect at the next deal. */
     var tableWindow: TableWindow? = tableWindow
+        set(value) {
+            field = value
+            if (value != null) remember(value)
+        }
+
+    /** The tilts the pinned cards lie at on the screen, by card key: they keep them at the next deal. */
+    var pinTilts: Map<String, Float> = emptyMap()
+
+    /** Whether the screen has reported a table yet; until then [tableWindow] is the first guess. */
+    private var measured = false
+
+    /** The band at the bottom the last note took, in dp; the deck strip while no note was seen. */
+    private var noteBottom = TableSpec.DECK_STRIP
+    private var tableSave: Job? = null
+
+    private fun remember(window: TableWindow) {
+        measured = true
+        if (window.bottom > TableSpec.DECK_STRIP) noteBottom = window.bottom
+        val table = MeasuredTable(window.width, window.height, window.fontScale, noteBottom, cardCount)
+        val previous = tableSave
+        tableSave =
+            viewModelScope.launch {
+                previous?.join()
+                saveMeasuredTable(table.encode())
+            }
+    }
+
+    /**
+     * The table and the limit a deal with moved pins is planned on: the measured one, and before
+     * that the last start's if it fits, else the guess. Its bottom is what [notice] will take.
+     */
+    private suspend fun planTable(notice: TableNotice?): Pair<TableWindow, Int>? {
+        val window = tableWindow ?: return null
+        val last =
+            if (measured) null else MeasuredTable.decode(measuredTable.first())?.takeIf { it.fits(window) }
+        last?.let { noteBottom = it.noteBottom }
+        val table = last?.let { window.copy(height = it.height) } ?: window
+        val bottom = if (notice == null) TableSpec.DECK_STRIP else maxOf(table.bottom, noteBottom)
+        return table.copy(bottom = bottom) to (last?.limit ?: cardCount)
+    }
 
     /** The latest drop being saved, after the ones before it: a deal waits for it. */
     private var spotSave: Job? = null
@@ -352,6 +398,7 @@ class TableViewModel(
         val size: Int = cards.size,
         val chips: SportChips? = null,
         val places: Int? = null,
+        val givenUp: List<Int> = emptyList(),
     )
 
     private sealed interface Table {
@@ -512,7 +559,8 @@ class TableViewModel(
         val spot = places?.let { pins[athlete.key]?.spot }
         val landed = Card(athlete, wildcard = false, landings = 1, offGrid = spot)
         // The grid has room for a full deal, rounded up to whole rows (10 cards: 12 slots on phones).
-        val taken = cards.count { it.offGrid == null }
+        // A place given up to keep a moved pin in sight counts as taken.
+        val taken = cards.count { it.offGrid == null } + givenUp.size
         val capacity = (maxOf(taken, size) + columns - 1) / columns * columns
         val replaced =
             cards.indices.take(dealtCount).lastOrNull { i ->
@@ -572,9 +620,7 @@ class TableViewModel(
             table.value = Table.Empty
             return
         }
-        val size = cardCount
         val weights = interests.weights.first()
-        val (cards, places) = dealCards(pool, followed, used, weights, size)
         val previous = (table.value as? Table.Dealt)?.deal
         val notice =
             when {
@@ -582,33 +628,50 @@ class TableViewModel(
                 previous == null -> TableNotice.TIP
                 else -> null
             }
+        val seed = random.nextLong()
+        val hand = dealCards(pool, followed, used, weights, Look(notice, seed))
         table.value =
             Table.Dealt(
                 Deal(
                     number = (previous?.number ?: 0) + 1,
-                    seed = random.nextLong(),
-                    cards = cards,
+                    seed = seed,
+                    cards = hand.cards,
                     notice = notice,
                     personalised = weights.isNotEmpty(),
                     deck = used,
-                    size = size,
+                    size = hand.size,
                     chips = chips,
-                    places = places,
+                    places = hand.places,
+                    givenUp = hand.givenUp,
                 ),
             )
     }
 
+    /** What a deal shows besides its cards, and so what they are planned with. */
+    private data class Look(
+        val notice: TableNotice?,
+        val seed: Long,
+    )
+
+    /** A deal's [cards], its limit, and how they lie on places; see [Deal]. */
+    private data class Hand(
+        val cards: List<Card>,
+        val size: Int,
+        val places: Int? = null,
+        val givenUp: List<Int> = emptyList(),
+    )
+
     /**
-     * The cards of a new deal of [size] from [pool], the pins first, and the number of grid places
-     * when they were laid on places: once a pinned card lies moved (task 2518).
+     * The cards of a new deal from [pool], the pins first. Once a pinned card lies moved they are
+     * laid on grid places (task 2518), as the table will draw them with [look].
      */
     private suspend fun dealCards(
         pool: List<Athlete>,
         followed: Set<String>,
         used: DeckChoice,
         weights: List<Interest>,
-        size: Int,
-    ): Pair<List<Card>, Int?> {
+        look: Look,
+    ): Hand {
         // A card dropped just before this deal must be seen where it was dropped.
         spotSave?.join()
         // A pin of a switched-off sport is kept but not dealt; it comes back with the sport.
@@ -623,7 +686,9 @@ class TableViewModel(
         // Pins in the order they are dealt: those outside the pool first, then the pool's.
         val onTable = (fetched.keys + pool.map { it.key }.filter { it in pins }).mapNotNull { pinned[it] }
         // Only moved pins change the deal; until one is, every pin takes one of the `size` places.
-        val plan = tableWindow?.takeIf { onTable.any { it.spot != null } }?.let { placePlan(size, it, onTable) }
+        val planned = if (onTable.any { it.spot != null }) planTable(look.notice) else null
+        val size = planned?.second ?: cardCount
+        val plan = planned?.let { placePlan(size, it.first, onTable, look.seed, pinTilts) }
         val leftOut = plan?.leftOut.orEmpty()
         val outside = fetched.filterKeys { it !in leftOut }.values
         val livePins = if (plan == null) outside.take(size) else outside.toList()
@@ -636,7 +701,11 @@ class TableViewModel(
             livePins.map { Card(it, wildcard = false) } +
                 // A deal with no interests to go on is all random: no card is a wildcard.
                 dealt.map { Card(it.athlete, wildcard = it.wildcard && weights.isNotEmpty()) }
-        return if (plan == null) cards to null else placed(cards, plan, pinned) to size
+        return if (plan == null) {
+            Hand(cards, size)
+        } else {
+            Hand(placed(cards, plan, pinned), size, places = size, givenUp = plan.givenUp)
+        }
     }
 
     /** [cards] with where each lies under [plan]: a moved pin at its spot, a kept one in its slot, the rest placed. */
@@ -730,6 +799,7 @@ class TableViewModel(
         interests = interestRows(weights, withSports = sportCount(content) > 1) { content.sport(it)?.name },
         forYou = maxOf(size, dealtCount) - WILDCARDS,
         places = places,
+        givenUp = givenUp,
         deck =
             deck.packId?.let { id ->
                 DeckLabel(deckTitle(id), deck.team)

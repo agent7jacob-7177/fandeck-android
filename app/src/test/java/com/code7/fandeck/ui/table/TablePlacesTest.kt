@@ -61,12 +61,22 @@ class TablePlacesTest {
     }
 
     @Test
-    fun `scattered pins never leave fewer new cards than the limit less the pins`() {
+    fun `scattered pins leave the limit less the pins, but for places that would bury one`() {
         listOf(10 to small, 16 to phone, 20 to large, 24 to tablet).forEach { (limit, window) ->
             val plan = placePlan(limit, window, scattered())
-            assertTrue("$limit: ${plan.newCards}", plan.newCards >= limit - 6)
+            assertTrue("$limit: ${plan.newCards}", plan.newCards + plan.givenUp.size >= limit - 6)
+            assertTrue("$limit: ${plan.givenUp}", plan.givenUp.size <= 2)
             assertEquals(plan.open.size, plan.open.toSet().size)
         }
+    }
+
+    @Test
+    fun `no card is dealt where it would bury a pin left between places`() {
+        val pins = MovedPinsSamples.scattered().mapIndexed { i, spot -> pin(i, spot) }
+        val plan = placePlan(20, TableWindow(411f, 891f), pins, seed = 7L)
+
+        assertTrue("${plan.givenUp}", plan.givenUp.size in 1..2)
+        assertTrue(plan.open.none { it in plan.givenUp })
     }
 
     @Test

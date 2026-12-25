@@ -641,8 +641,9 @@ internal object TableGeometry {
      * Boxes for the cards put down after the deal ([extras]), one free slot each: a pinned card's
      * saved slot when it is free, else the free slot nearest the middle of the table (as in screen
      * 7). `layoutTable` places each one with every other card held in its slot, so nothing moves.
-     * A slot mostly under a moved pin ([covers]) is taken only when no other is free, and a moved
-     * pin put down lies at its spot (task 2518). [count] is the grid's size.
+     * A slot mostly under a moved pin ([covers]), or one the deal [givenUp] to keep such a pin in
+     * sight (task 2565), is taken only when no other is free, and a moved pin put down lies at its
+     * spot (task 2518). [count] is the grid's size.
      */
     fun landingBoxes(
         dealt: List<CardBox>,
@@ -651,6 +652,7 @@ internal object TableGeometry {
         area: TableArea,
         count: Int = dealt.size + extras.size,
         covers: List<PlaceRect> = emptyList(),
+        givenUp: List<Int> = emptyList(),
     ): List<CardBox> {
         if (extras.isEmpty() || area.width <= 0f || area.height <= 0f) return emptyList()
         val total = count
@@ -658,7 +660,8 @@ internal object TableGeometry {
         val columnWidth = area.width / area.columns
         val rows = rows(total, area)
         val boxes = dealt.toMutableList()
-        val covered = coveredCells(covers, total, area)
+        val grid = evenSlots(total, area.columns)
+        val covered = coveredCells(covers, total, area) + givenUp.mapNotNull { grid.getOrNull(it) }
         extras.forEach { card ->
             if (card.offGrid != null) {
                 boxes += offGridBox(card.offGrid, 0f, cardWidth, area)
@@ -834,19 +837,28 @@ private fun TableWithSheets(
                     onColumns = { viewModel.columns = it },
                     onCapacity = { viewModel.cardCount = it },
                     onTableWindow = { viewModel.tableWindow = it },
+                    onPinTilts = { viewModel.pinTilts = it },
                     interestActions = interestActions(viewModel, openDeck, onAbout, onSettings) { why = true },
                     reduceMotion = reduceMotion,
                     overlay = TableOverlayLink(inView, liftedId, drift = inView) { id, spot -> spots[id] = spot },
                 )
-                search?.invoke(
-                    SearchLayer(covered) { id, spot ->
-                        origin = spot
-                        overlayViewModel.open(id)
-                    },
-                )
+                SearchOverTable(search, covered) { id, spot ->
+                    origin = spot
+                    overlayViewModel.open(id)
+                }
             }
         }
     }
+}
+
+/** [search], if it is open, over the table; [openCard] lifts a result from where it lay. */
+@Composable
+private fun SearchOverTable(
+    search: (@Composable (SearchLayer) -> Unit)?,
+    covered: Boolean,
+    openCard: (id: String, from: CardSpot?) -> Unit,
+) {
+    search?.invoke(SearchLayer(covered, openCard))
 }
 
 /** Closing the lifted card: it is put down on the table, then [after] runs (search is closed). */
@@ -994,6 +1006,7 @@ fun TableContent(
     onKeepSpot: (String, TableSpot) -> Unit = { _, _ -> },
     onSportChoose: (String?) -> Unit = {},
     onTableWindow: (TableWindow) -> Unit = {},
+    onPinTilts: (Map<String, Float>) -> Unit = {},
 ) {
     val tilt = rememberTableTilt(enabled = overlay.drift && !reduceMotion)
     val feedback = LocalCardFeedback.current
@@ -1009,7 +1022,7 @@ fun TableContent(
                 onCardClick,
                 onCardHold,
                 onDismissNotice,
-                GridLink(onKeepSlot, onColumns, onCapacity, onKeepSpot, onTableWindow),
+                GridLink(onKeepSlot, onColumns, onCapacity, onKeepSpot, onTableWindow, onPinTilts),
                 overlay,
             ),
             onSearch,
@@ -1209,6 +1222,7 @@ private class GridLink(
     val capacity: (Int) -> Unit,
     val keepSpot: (String, TableSpot) -> Unit,
     val window: (TableWindow) -> Unit,
+    val tilts: (Map<String, Float>) -> Unit,
 )
 
 /** What [DealtTable] lays out first: the deal's note, measured but not drawn, then the table. */
@@ -1295,13 +1309,14 @@ private fun DealtCards(
         }
     // Cards put down from the overlay since the deal, each in a free slot; the dealt cards stay put.
     val extras = state.cards.drop(state.dealtCount)
-    val extraIds = extras.map { it.athlete.key }
     val landed =
-        remember(deal, extraIds) {
-            TableGeometry.landingBoxes(deal.boxes, extras, state.seed, area, total, movedPinRects(state, total, area))
+        remember(deal, extras.map { it.athlete.key }) {
+            val covers = movedPinRects(state, total, area)
+            TableGeometry.landingBoxes(deal.boxes, extras, state.seed, area, total, covers, state.givenUp)
         }
     val dealt = DealLayout(deal.boxes + landed, deal.stayed)
     state.cards.zip(dealt.boxes).forEach { (card, box) -> if (card.pinned) resting[card.athlete.key] = box }
+    ReportTilts(resting, actions.grid.tilts)
     val unsaved = unsavedSlots(state.cards.zip(dealt.boxes), area)
     LaunchedEffect(state.number, unsaved) {
         unsaved.forEach { (card, box) -> actions.grid.keepSlot(card.athlete.key, TableGeometry.slot(box, area)) }
@@ -1330,6 +1345,16 @@ private fun DealtCards(
     CardList(state, dealt.boxes, flights, CardDrag(cardWidth, area, moved), deckLeft to deckTop, actions, reduceMotion)
     val settle = if (flights.isEmpty()) 0L else (flights.size - 1L) * TableSpec.STAGGER_MILLIS + TableSpec.DEAL_MILLIS
     Notice(state, settle, actions.dismissNotice)
+}
+
+/** Tells the tilts the pins rest at, which the next deal is planned with (task 2565). */
+@Composable
+private fun ReportTilts(
+    resting: Map<String, CardBox>,
+    report: (Map<String, Float>) -> Unit,
+) {
+    val tilts = resting.mapValues { it.value.rotation }
+    LaunchedEffect(tilts) { report(tilts) }
 }
 
 /** Where the pins that take no grid place lie now, on a grid of [count] (task 2518). */
