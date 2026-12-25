@@ -107,6 +107,7 @@ import com.code7.fandeck.data.model.Athlete
 import com.code7.fandeck.data.user.TableSpot
 import com.code7.fandeck.domain.table.CardPlacement
 import com.code7.fandeck.domain.table.LayoutConfig
+import com.code7.fandeck.domain.table.PlaceRect
 import com.code7.fandeck.domain.table.key
 import com.code7.fandeck.domain.table.layoutTable
 import com.code7.fandeck.resources.Res
@@ -467,6 +468,24 @@ internal object TableGeometry {
         count: Int,
         area: TableArea,
     ): Int = ceil(count.coerceAtLeast(1) / area.columns.toFloat()).toInt()
+
+    /**
+     * The card-sized rectangle of grid [cell] (column, row) with [count] places on [area]: where
+     * [boxes] puts a card, without its jitter and tilt.
+     */
+    fun placeRect(
+        cell: Pair<Int, Int>,
+        count: Int,
+        area: TableArea,
+    ): PlaceRect {
+        val (column, row) = cell
+        val width = cardWidth(count, area)
+        val columnWidth = area.width / area.columns
+        val slot = (area.height - TableSpec.TOP_CLEAR - area.bottom) / rows(count, area)
+        val x = insideEdges(column * columnWidth + (columnWidth - width) / 2, 0f, width, area)
+        val y = rowTop(TableSpec.TOP_CLEAR + row * slot, row, count, width, area)
+        return PlaceRect(x, y, width, width * TableSpec.CARD_ASPECT)
+    }
 
     /**
      * Places the dealt [cards] with `layoutTable`. A pinned card goes back to its saved slot, and one
