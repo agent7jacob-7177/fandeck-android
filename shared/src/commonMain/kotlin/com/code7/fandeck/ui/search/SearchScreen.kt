@@ -38,6 +38,8 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.text.BasicTextField
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.foundation.text.input.TextFieldLineLimits
+import androidx.compose.foundation.text.input.TextFieldState
+import androidx.compose.foundation.text.input.clearText
 import androidx.compose.foundation.text.input.rememberTextFieldState
 import androidx.compose.foundation.text.input.setTextAndPlaceCursorAtEnd
 import androidx.compose.material3.Button
@@ -296,6 +298,29 @@ private fun Modifier.takesFocus(focus: Boolean): Modifier {
     return focusRequester(requester).onFocusChanged { focused = it.isFocused }
 }
 
+/**
+ * The field's state. The field owns its text: each edit is reported through [onTermChange], and
+ * [term] is put into the field only when it is not one of those reports coming back (task 2566).
+ */
+@Composable
+private fun rememberSearchField(
+    term: String,
+    onTermChange: (String) -> Unit,
+): TextFieldState {
+    // Saved over rotation and process death; a fresh field starts with the term.
+    val field = rememberTextFieldState(term)
+    val echoes = remember(field) { TermEchoes(term) }
+    val currentOnTermChange by rememberUpdatedState(onTermChange)
+    // A restored text the owner does not have yet (after process death) is reported too.
+    LaunchedEffect(field) {
+        snapshotFlow { field.text.toString() }.collect { if (echoes.report(it)) currentOnTermChange(it) }
+    }
+    LaunchedEffect(term) {
+        if (echoes.isFromOutside(term, field.text.toString())) field.setTextAndPlaceCursorAtEnd(term)
+    }
+    return field
+}
+
 /** `.sbar`: back, the field, and clear once there is a term. */
 @Composable
 private fun SearchBar(
@@ -306,13 +331,7 @@ private fun SearchBar(
 ) {
     val colors = MaterialTheme.colorScheme
     val shape = RoundedCornerShape(SearchSpec.BarHeight / 2)
-    // The field edits its own text and the term follows it; a term set from outside (clear) is shown.
-    val field = rememberTextFieldState(term)
-    val currentOnTermChange by rememberUpdatedState(onTermChange)
-    LaunchedEffect(field) {
-        snapshotFlow { field.text.toString() }.drop(1).collect { currentOnTermChange(it) }
-    }
-    LaunchedEffect(term) { if (field.text.toString() != term) field.setTextAndPlaceCursorAtEnd(term) }
+    val field = rememberSearchField(term, onTermChange)
     Row(
         Modifier
             .padding(start = 10.dp, top = 8.dp, end = 10.dp)
@@ -350,7 +369,7 @@ private fun SearchBar(
             )
         }
         if (term.isNotEmpty()) {
-            BarButton(ClearIcon, stringResource(Res.string.search_clear), "search-clear-button") { onTermChange("") }
+            BarButton(ClearIcon, stringResource(Res.string.search_clear), "search-clear-button") { field.clearText() }
         }
     }
 }
