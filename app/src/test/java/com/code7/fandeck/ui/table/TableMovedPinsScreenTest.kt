@@ -31,6 +31,7 @@ class TableMovedPinsScreenTest {
     private var state by mutableStateOf<TableUiState.Dealt?>(null)
     private var shown by mutableStateOf(true)
     private val keptSlots = mutableListOf<Pair<String, Int>>()
+    private var tilts = emptyMap<String, Float>()
     private val keptSpots = mutableListOf<Pair<String, TableSpot>>()
 
     private fun show(dealt: TableUiState.Dealt) {
@@ -47,6 +48,7 @@ class TableMovedPinsScreenTest {
                         reduceMotion = true,
                         onKeepSlot = { id, slot -> keptSlots += id to slot },
                         onKeepSpot = { id, spot -> keptSpots += id to spot },
+                        onPinTilts = { tilts = it },
                     )
                 }
             }
@@ -64,6 +66,14 @@ class TableMovedPinsScreenTest {
     }
 
     private fun withPile() = MovedPinsSamples.deal(20, window, MovedPinsSamples.pile(6))
+
+    @Test
+    fun `the tilts the pins rest at are reported for the next deal`() {
+        show(withPile())
+        val pinned = checkNotNull(state).cards.filter { it.pinned }.map { it.athlete.key }
+
+        assertEquals(pinned.toSet(), tilts.keys)
+    }
 
     @Test
     fun `the places set the card size, not the number of cards`() {

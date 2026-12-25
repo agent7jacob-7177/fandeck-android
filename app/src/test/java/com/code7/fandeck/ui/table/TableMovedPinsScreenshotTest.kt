@@ -39,6 +39,11 @@ class TableMovedPinsScreenshotTest {
     @Config(qualifiers = "sw411dp-w411dp-h820dp-xhdpi")
     fun fanOfTwelve() = golden("table_pins_fan_phone", 16, TableWindow(411f, 820f), MovedPinsSamples.fan(12), 14)
 
+    /** Task 2565: places are given up so that no pin is buried. */
+    @Test
+    fun fourScatteredPhone() =
+        golden("table_pins_scattered_phone", 20, TableWindow(411f, 891f), MovedPinsSamples.scattered(), 15)
+
     @OptIn(ExperimentalCoilApi::class)
     private fun golden(
         name: String,

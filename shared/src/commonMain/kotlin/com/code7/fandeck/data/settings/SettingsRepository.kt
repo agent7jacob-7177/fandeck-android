@@ -55,6 +55,7 @@ class SettingsRepository(
         private val DECK_PACK_KEY = stringPreferencesKey("deck_pack")
         private val DECK_TEAM_KEY = stringPreferencesKey("deck_team")
         private val SPORT_FILTER_KEY = stringPreferencesKey("sport_filter")
+        private val TABLE_KEY = stringPreferencesKey("measured_table")
         private val SOUNDS_KEY = booleanPreferencesKey("feedback_sounds")
         private val VIBRATION_KEY = booleanPreferencesKey("feedback_vibration")
 
@@ -152,6 +153,16 @@ class SettingsRepository(
         dataStore.edit { preferences ->
             if (sport == null) preferences.remove(SPORT_FILTER_KEY) else preferences[SPORT_FILTER_KEY] = sport
         }
+    }
+
+    /** The card table as last measured, as the table wrote it (task 2565); null before the first. */
+    val measuredTable: Flow<String?> =
+        dataStore.data
+            .map { preferences -> preferences[TABLE_KEY] }
+            .onEmpty { emit(null) }
+
+    suspend fun setMeasuredTable(table: String) {
+        dataStore.edit { preferences -> preferences[TABLE_KEY] = table }
     }
 
     /** True once the user has hidden the table's "Dealt for you" banner (task 418); false by default. */

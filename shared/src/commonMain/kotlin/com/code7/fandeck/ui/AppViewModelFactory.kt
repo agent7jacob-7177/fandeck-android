@@ -58,6 +58,8 @@ object AppViewModelFactory {
                     seen = seenCards(container.settingsRepository),
                     downloadSportPack = container.contentUpdater::downloadSportPack,
                     tableWindow = TableViewModel.firstTableWindow(window),
+                    measuredTable = container.settingsRepository.measuredTable,
+                    saveMeasuredTable = container.settingsRepository::setMeasuredTable,
                 )
             }
         }
