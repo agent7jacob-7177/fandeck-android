@@ -63,6 +63,8 @@ data class LayoutConfig(
  * @param pinnedSlots map from card index to (column, row) to force placement.
  * @param bottomClear the band at the bottom kept clear, in dp: the deck strip (66 dp) by default,
  * more when a note lies above the deck (task 426), so no card lies under it.
+ * @param places the number of grid places that sets the slot height: [count], unless the table
+ * holds more or fewer cards than it has places (task 2518).
  * @return a list of [CardPlacement] sorted by z (back to front), then column, then row.
  *
  * The layout uses a column-based grid:
@@ -80,6 +82,7 @@ fun layoutTable(
     pinnedSlots: Map<Int, Pair<Int, Int>> = emptyMap(),
     config: LayoutConfig = LayoutConfig(),
     bottomClear: Float = LayoutConfig.DECK_STRIP,
+    places: Int = count,
 ): List<CardPlacement> {
     require(count >= 0) { "count must be non-negative" }
     require(bottomClear >= 0) { "bottomClear must not be negative" }
@@ -88,7 +91,7 @@ fun layoutTable(
 
     val columnCount = config.columns
     val usableHeight = height - L.TOP_BAR_DP - bottomClear
-    val cardHeight = computeCardHeight(count, columnCount, usableHeight)
+    val cardHeight = computeCardHeight(places, columnCount, usableHeight)
     val slotHeight = cardHeight * L.OVERLAP_MARGIN
 
     val grid = buildGrid(count, columnCount, pinnedSlots)

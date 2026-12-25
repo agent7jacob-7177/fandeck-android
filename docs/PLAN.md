@@ -145,7 +145,7 @@ Home becomes a table of featured cards on felt (dark) or linen (light), in the a
 
 ### Open decisions (recommendation first)
 1. **Theme.** *Recommend: follow the system setting, using dark felt and daylight linen (screen 12), with the existing theme setting as the override.* The alternative is dark-only, which keeps the "card room" mood but ignores the setting that already exists.
-2. **Cards per deal.** *Recommend 10 on phones and 16 on tablets, with 2 wildcards per deal (20%) and no slider.* Pinned cards count toward the 10.
+2. **Cards per deal.** *Recommend 10 on phones and 16 on tablets, with 2 wildcards per deal (20%) and no slider.* Pinned cards count toward the 10. (Since task 2518, a pin moved aside takes no place: new cards fill the room it leaves. See APP_ARCHITECTURE.md, "Moved pins".)
 3. **Which athletes a deal can draw.** *Recommend reviewed pack athletes only.* Live (unreviewed) athletes can be opened, put on the table and pinned, but are never dealt.
 4. **Pins and favourites.** *Recommend that pins replace the planned Favourites screen (PLAN screen 8).* The `favorites` table gains `notify` and a stats snapshot in one Room migration. Cap pins at 20 so the daily check stays one request.
 5. **Notification default.** *Recommend off, with opt-in per pin* (screen 8). Pinning works without the permission.
