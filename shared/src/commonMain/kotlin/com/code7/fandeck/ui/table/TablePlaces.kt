@@ -53,7 +53,8 @@ internal fun placePlan(
     val rows = TableGeometry.rows(limit, area)
     dealt.forEach { pin ->
         val slot = pin.slot?.takeIf { it >= 0 && it / area.columns < rows } ?: return@forEach
-        held.getOrPut(slot % area.columns to slot / area.columns) { pin.key }
+        val cell = slot % area.columns to slot / area.columns
+        if (cell !in held) held[cell] = pin.key
     }
     val unplaced = dealt.map { it.key }.toSet() - held.values.toSet()
     val covers =

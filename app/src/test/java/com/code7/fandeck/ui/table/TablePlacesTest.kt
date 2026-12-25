@@ -87,13 +87,19 @@ class TablePlacesTest {
     }
 
     @Test
-    fun `a kept slot is not dealt into, though a moved pile hides other places as much`() {
-        // Twelve moved pins heaped on the top left, over the places before the held one.
-        val heap = List(12) { pin(it, TableSpot(0.12f + 0.25f * (it % 4), 0.15f + 0.22f * (it / 4))) }
-        val held = pin(20, slot = 15)
-        val cells = evenSlots(16, 4)
-        val plan = placePlan(16, phone, heap + held)
-        assertTrue(plan.open.none { cells[it] == (3 to 3) })
+    fun `a kept slot is not dealt into, though a moved card hides another place as much`() {
+        // One pin keeps the first place, a moved one lies squarely on the sixth, and fifteen more
+        // never-moved pins want every place there is. Over many widths, as rounding decides whether
+        // the two places come out exactly as hidden.
+        val still = listOf(pin(2, slot = 0)) + List(15) { pin(10 + it) }
+        for (width in 360..460) {
+            val window = TableWindow(width.toFloat(), 819f)
+            val area = window.area(16)
+            val covered = TableGeometry.placeRect(1 to 1, 16, area)
+            val moved = pin(1, TableGeometry.toSpot(covered.left, covered.top, covered.width, area))
+            val plan = placePlan(16, window, listOf(moved) + still)
+            assertTrue("$width: ${plan.open}", 0 !in plan.open)
+        }
     }
 
     @Test

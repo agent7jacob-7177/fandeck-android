@@ -317,4 +317,18 @@ class TableGeometryTest {
     private companion object {
         const val EDGE = 0.01
     }
+
+    @Test
+    fun `a card put down keeps off moved pins while another slot is free`() {
+        val area = TableArea(411f, 891f, columns = 4)
+        val dealt = TableGeometry.boxes(TableSamples.cards(count = 8), 5L, area, emptyMap(), count = 12, places = null)
+        val extra = TableSamples.cards(count = 9).takeLast(1)
+        val free = TableGeometry.landingBoxes(dealt, extra, 5L, area, count = 12).single()
+        val pin = TableGeometry.placeRect(free.column to free.row, 12, area)
+
+        val clear = TableGeometry.landingBoxes(dealt, extra, 5L, area, count = 12, covers = listOf(pin)).single()
+
+        assertTrue(clear.column to clear.row != free.column to free.row)
+        assertTrue(clear.row < TableGeometry.rows(12, area))
+    }
 }
