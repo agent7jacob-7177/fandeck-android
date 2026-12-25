@@ -179,6 +179,28 @@ class TableViewModelTest {
         }
 
     @Test
+    fun `a pin never moved whose slot is off the grid takes a free place, not a new card's`() =
+        test { vm ->
+            user.pin(reviewed[0], notify = false)
+            user.setSlot(reviewed[0].id, 99)
+            user.pin(reviewed[1], notify = false)
+            user.setSpot(reviewed[1].id, TableSpot(0f, 1f))
+            vm.tableWindow = TableWindow(411f, 800f)
+            ready.value = true
+            val deal = dealtNumber(vm, 1)
+
+            val places = checkNotNull(deal.places)
+            // Every card but the moved pin has a place of its own.
+            assertEquals(deal.cards.size - 1, places.of.size)
+            assertEquals(
+                places.of.size,
+                places.of.values
+                    .toSet()
+                    .size,
+            )
+        }
+
+    @Test
     fun `reset clears the weights and the next deal is random`() =
         test { vm ->
             interests.record(reviewed[0], Signal.OPEN)

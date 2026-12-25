@@ -69,6 +69,17 @@ class TableSpotTest {
     }
 
     @Test
+    fun `a moved card that is unpinned stays where it lies until the next deal`() {
+        val samples = TableSamples.cards(pinned = setOf("Q5"))
+        show(samples.map { if (it.pinned) it.copy(spot = TableSpot(0.5f, 0.5f), slot = 0) else it })
+        val name = samples.first { it.pinned }.athlete.name
+        val lay = centre(name)
+        cards = samples.map { it.copy(pinned = false) }
+        composeTestRule.waitForIdle()
+        assertEquals(lay, centre(name))
+    }
+
+    @Test
     fun `an unpinned card ignores a spot`() {
         val samples = TableSamples.cards()
         show(samples)

@@ -19,8 +19,11 @@ import com.code7.fandeck.domain.table.Dealer
 import com.code7.fandeck.domain.table.DeckOptions
 import com.code7.fandeck.domain.table.Decks
 import com.code7.fandeck.domain.table.InMemorySeenCards
+import com.code7.fandeck.domain.table.PlaceRect
 import com.code7.fandeck.domain.table.SeenCards
 import com.code7.fandeck.domain.table.WindowDp
+import com.code7.fandeck.domain.table.evenSlots
+import com.code7.fandeck.domain.table.freePlaces
 import com.code7.fandeck.domain.table.key
 import com.code7.fandeck.ui.theme.sportStyle
 import kotlinx.coroutines.FlowPreview
@@ -94,6 +97,7 @@ sealed interface TableUiState {
         val bannerHidden: Boolean = false,
         val deck: DeckLabel? = null,
         val sportChips: SportChips? = null,
+        val places: TablePlaces? = null,
     ) : TableUiState {
         /** Whether the table shows the "Dealt for you" banner: a personalised deal it is not hidden on. */
         val banner: Boolean get() = personalised && interests.isNotEmpty() && !bannerHidden
@@ -174,6 +178,7 @@ class TableViewModel(
     private val sportFilter: Flow<String?> = flowOf(null),
     private val saveSportFilter: suspend (String?) -> Unit = {},
     private val downloadSportPack: suspend (String) -> SportPackDownload = { SportPackDownload.Unknown },
+    tableWindow: TableWindow? = null,
 ) : ViewModel() {
     /** The deck the user chose in this session; null until it is read from [deck]. */
     private val chosen = MutableStateFlow<DeckChoice?>(null)
@@ -310,6 +315,15 @@ class TableViewModel(
             if (value > 0) field = value
         }
 
+    /**
+     * The table as last measured, a guess from the window before that (task 2515). The next deal
+     * finds its free places on it; the cards on the table stay.
+     */
+    var tableWindow: TableWindow? = tableWindow
+
+    /** The drop being saved: a deal asked for right after it must see it (task 2515). */
+    private var spotSave: Job? = null
+
     /** Hides the "Dealt for you" banner, or with false brings it back; the choice is kept. */
     fun setBannerHidden(hidden: Boolean) {
         viewModelScope.launch { saveBannerHidden(hidden) }
@@ -331,6 +345,7 @@ class TableViewModel(
         val deck: DeckChoice = DeckChoice(),
         val size: Int = cards.size,
         val chips: SportChips? = null,
+        val places: TablePlaces? = null,
     )
 
     private sealed interface Table {
@@ -465,9 +480,11 @@ class TableViewModel(
         viewModelScope.launch {
             // A linked card can be closed before the first deal is on the table.
             dealing?.join()
-            val pinned = user.pins.first().mapTo(mutableSetOf()) { it.key }
+            val pins = user.pins.first()
+            val pinned = pins.mapTo(mutableSetOf()) { it.key }
+            val spotted = pins.filter { it.spot != null }.mapTo(mutableSetOf()) { it.key }
             table.update { table ->
-                if (table is Table.Dealt) Table.Dealt(table.deal.putDown(athlete, pinned)) else table
+                if (table is Table.Dealt) Table.Dealt(table.deal.putDown(athlete, pinned, spotted)) else table
             }
         }
     }
@@ -475,6 +492,7 @@ class TableViewModel(
     private fun Deal.putDown(
         athlete: Athlete,
         pinned: Set<String>,
+        spotted: Set<String>,
     ): Deal {
         val index = cards.indexOfFirst { it.athlete.key == athlete.key }
         if (index >= 0) {
@@ -493,9 +511,27 @@ class TableViewModel(
             cards.indices.take(dealtCount).lastOrNull { i ->
                 cards[i].landings == 0 && cards[i].athlete.key !in pinned
             }
+        // Pins moved off the grid take no slot, however many of them there are.
+        val offGrid =
+            places?.let { grid ->
+                cards.count { it.athlete.key in spotted && it.athlete.key !in grid.of }
+            } ?: 0
         return when {
-            cards.size < capacity || replaced == null -> copy(cards = cards + landed)
-            else -> copy(cards = cards.toMutableList().also { it[replaced] = landed })
+            cards.size - offGrid < capacity || replaced == null -> {
+                copy(cards = cards + landed)
+            }
+
+            else -> {
+                val old = cards[replaced].athlete.key
+                copy(
+                    cards = cards.toMutableList().also { it[replaced] = landed },
+                    places =
+                        places?.let { grid ->
+                            val place = grid.of[old] ?: return@let grid
+                            grid.copy(of = grid.of - old + (athlete.key to place))
+                        },
+                )
+            }
         }
     }
 
@@ -515,7 +551,12 @@ class TableViewModel(
         athleteId: String,
         spot: TableSpot,
     ) {
-        viewModelScope.launch { user.setSpot(CardKey.idOf(athleteId), spot) }
+        val previous = spotSave
+        spotSave =
+            viewModelScope.launch {
+                previous?.join()
+                user.setSpot(CardKey.idOf(athleteId), spot)
+            }
     }
 
     private suspend fun deal() {
@@ -536,26 +577,26 @@ class TableViewModel(
             table.value = Table.Empty
             return
         }
+        spotSave?.join()
         // A pin of a switched-off sport is kept but not dealt; it comes back with the sport.
-        val pins =
+        val pinned =
             user.pins
                 .first()
                 .filter { it.sport in followed }
-                .mapTo(mutableSetOf()) { it.key }
+                .associateBy { it.key }
+        val pins = pinned.keys
         val poolIds = pool.mapTo(mutableSetOf()) { it.key }
         val size = cardCount
         val livePins = pins.filter { it !in poolIds }.mapNotNull { live(it) }.take(size)
         val weights = interests.weights.first()
         val seenBefore = seen.get(used)
-        val dealt = dealer.deal(pool, pins, weights, size - livePins.size, WILDCARDS, seenBefore)
+        val onTable = livePins.mapNotNull { pinned[it.key] } + pinned.values.filter { it.key in poolIds }
+        val free = freeGrid(size, onTable)
+        val count = dealerCount(size, free, livePins.size)
+        val dealt = dealer.deal(pool, pins, weights, count, WILDCARDS, seenBefore)
         seen.set(used, Dealer.nextSeen(pool, pins, seenBefore, dealt))
         val previous = (table.value as? Table.Dealt)?.deal
-        val notice =
-            when {
-                weights.isEmpty() -> TableNotice.RANDOM_DEAL
-                previous == null -> TableNotice.TIP
-                else -> null
-            }
+        val notice = dealNotice(random = weights.isEmpty(), first = previous == null)
         table.value =
             Table.Dealt(
                 Deal(
@@ -570,9 +611,97 @@ class TableViewModel(
                     deck = used,
                     size = size,
                     chips = chips,
+                    places = free?.let { tablePlaces(size, it, livePins + dealt.map { card -> card.athlete }, pinned) },
                 ),
             )
     }
+
+    /** Every card on the table but the pins that keep a slot or lie off the grid gets a free place. */
+    private fun tablePlaces(
+        size: Int,
+        grid: FreeGrid,
+        cards: List<Athlete>,
+        pins: Map<String, Pin>,
+    ): TablePlaces {
+        val placed =
+            cards.map { it.key }.filter { key ->
+                pins[key]?.let { it.spot == null && key !in grid.heldKeys } ?: true
+            }
+        return TablePlaces(size, placed.zip(grid.places).toMap())
+    }
+
+    /**
+     * The cards the dealer picks, the deck's pins among them: one for each free place and each pin
+     * that needs none, or with no [free] grid the deal's [size]; less the pins outside the deck.
+     */
+    private fun dealerCount(
+        size: Int,
+        free: FreeGrid?,
+        livePins: Int,
+    ): Int = ((free?.let { it.places.size + it.heldKeys.size + it.moved } ?: size) - livePins).coerceAtLeast(0)
+
+    /**
+     * The places free for the new cards and for any pin without a slot on this grid, the pins that
+     * keep their slot, and how many pins were [moved] off the grid.
+     */
+    private data class FreeGrid(
+        val places: List<Int>,
+        val heldKeys: Set<String>,
+        val moved: Int,
+    )
+
+    /**
+     * The free places among [size] grid places, with [pins] on the table (task 2515). A pin never
+     * moved keeps its slot; a moved one hides what it lies on. Null while no pin was moved (or the
+     * table was never measured): the deal then counts every pin against [size], as before.
+     */
+    private fun freeGrid(
+        size: Int,
+        pins: List<Pin>,
+    ): FreeGrid? {
+        val spots = pins.mapNotNull { it.spot }
+        val window = tableWindow?.takeIf { spots.isNotEmpty() && it.width > 0f && it.height > 0f } ?: return null
+        val columns =
+            TableGeometry.columns(window.width, window.height, size, window.fontScale, window.bottom)
+        val area = TableArea(window.width, window.height, columns, window.bottom)
+        val cardWidth = TableGeometry.cardWidth(size, area)
+        val slots = evenSlots(size, columns)
+        val places = slots.map { (column, row) -> TableGeometry.placeRect(column, row, size, area) }
+        val moved =
+            spots.map { spot ->
+                val (x, y) = TableGeometry.fromSpot(spot, 0f, cardWidth, area)
+                PlaceRect(x, y, cardWidth, cardWidth * TableSpec.CARD_ASPECT)
+            }
+        val rows = TableGeometry.rows(size, area)
+        val held =
+            pins.filter { pin -> pin.spot == null && pin.slot?.let { it >= 0 && it / columns < rows } == true }
+        val still =
+            held.map { pin ->
+                val slot = checkNotNull(pin.slot)
+                TableGeometry.placeRect(slot % columns, slot / columns, size, area)
+            }
+        // A pin never moved whose slot is not on this grid (it shrank) takes one of the free places.
+        val slotless = pins.size - held.size - moved.size
+        val free =
+            freePlaces(
+                places,
+                moved + still,
+                atLeast = size - pins.size + slotless,
+                atMost = size - held.size,
+            )
+        return FreeGrid(free, held.mapTo(mutableSetOf()) { it.key }, moved.size)
+    }
+
+    /** The note after a deal: a [random] one says so; else the [first] one gives the tip. */
+    private fun dealNotice(
+        random: Boolean,
+        first: Boolean,
+    ): TableNotice? =
+        when {
+            random -> TableNotice.RANDOM_DEAL
+            first -> TableNotice.TIP
+            else -> null
+        }
 
     /** The installed featured sport packs, by `pack_id`: what the featured deal draws the five other sports from. */
     private fun featuredSportPacks(): List<Pack> {
@@ -644,7 +773,8 @@ class TableViewModel(
         dealtCount = dealtCount,
         personalised = personalised,
         interests = interestRows(weights, withSports = sportCount(content) > 1) { content.sport(it)?.name },
-        forYou = size - WILDCARDS,
+        forYou = maxOf(size, dealtCount) - WILDCARDS,
+        places = places,
         deck =
             deck.packId?.let { id ->
                 DeckLabel(deckTitle(id), deck.team)
@@ -677,6 +807,14 @@ class TableViewModel(
 
         /** The system bars a window's height includes, guessed (dp), until the table is measured. */
         private const val BARS_GUESS_DP = 80
+
+        /** The table of a window of [window]'s size before it is measured: less a guess at the system bars. */
+        fun firstTableWindow(window: WindowDp): TableWindow =
+            TableWindow(
+                window.widthDp.toFloat(),
+                (window.heightDp - BARS_GUESS_DP).toFloat(),
+                fontScale = window.fontScale,
+            )
 
         /**
          * Cards for the first deal, before the table screen has measured the table: what a window

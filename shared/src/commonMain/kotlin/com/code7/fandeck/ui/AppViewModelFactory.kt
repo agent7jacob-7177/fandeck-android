@@ -57,6 +57,7 @@ object AppViewModelFactory {
                     saveSportFilter = container.settingsRepository::setSportFilter,
                     seen = seenCards(container.settingsRepository),
                     downloadSportPack = container.contentUpdater::downloadSportPack,
+                    tableWindow = TableViewModel.firstTableWindow(window),
                 )
             }
         }

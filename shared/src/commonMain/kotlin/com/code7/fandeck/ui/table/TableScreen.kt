@@ -107,6 +107,8 @@ import com.code7.fandeck.data.model.Athlete
 import com.code7.fandeck.data.user.TableSpot
 import com.code7.fandeck.domain.table.CardPlacement
 import com.code7.fandeck.domain.table.LayoutConfig
+import com.code7.fandeck.domain.table.PlaceRect
+import com.code7.fandeck.domain.table.evenSlots
 import com.code7.fandeck.domain.table.key
 import com.code7.fandeck.domain.table.layoutTable
 import com.code7.fandeck.resources.Res
@@ -308,6 +310,23 @@ internal data class TableArea(
     val bottom: Float = TableSpec.DECK_STRIP,
 )
 
+/**
+ * The grid places of a deal made while pinned cards lay off the grid (task 2515): [count] places set
+ * the columns, rows and card size; [of] is the index, in `evenSlots(count)`, of each card dealt into one.
+ */
+data class TablePlaces(
+    val count: Int,
+    val of: Map<String, Int>,
+)
+
+/** The table as the screen last measured it (dp), for the next deal's free places (task 2515). */
+data class TableWindow(
+    val width: Float,
+    val height: Float,
+    val bottom: Float = TableSpec.DECK_STRIP,
+    val fontScale: Float = 1f,
+)
+
 /** Where the dealt cards go, and how they move as they are dealt. */
 internal object TableGeometry {
     /** Card width for [count] cards, from the slot height `layoutTable` uses and the column width. */
@@ -469,6 +488,24 @@ internal object TableGeometry {
     ): Int = ceil(count.coerceAtLeast(1) / area.columns.toFloat()).toInt()
 
     /**
+     * The card sized rectangle of grid place ([column], [row]) when [count] places are laid out on
+     * [area]: where `boxes` puts a card, without its jitter and tilt (task 2515).
+     */
+    fun placeRect(
+        column: Int,
+        row: Int,
+        count: Int,
+        area: TableArea,
+    ): PlaceRect {
+        val cardWidth = cardWidth(count, area)
+        val columnWidth = area.width / area.columns
+        val slot = (area.height - TableSpec.TOP_CLEAR - area.bottom) / rows(count, area)
+        val x = column * columnWidth + (columnWidth - cardWidth) / 2
+        val y = rowTop(TableSpec.TOP_CLEAR + row * slot, row, count, cardWidth, area)
+        return PlaceRect(x, y, cardWidth, cardWidth * TableSpec.CARD_ASPECT)
+    }
+
+    /**
      * Places the dealt [cards] with `layoutTable`. A pinned card goes back to its saved slot, and one
      * that rested on the table in the last deal ([kept]) keeps its exact spot and tilt. [count] is
      * every card on the table, put-down ones included: it sets the rows, and so the card size.
@@ -479,25 +516,51 @@ internal object TableGeometry {
         area: TableArea,
         kept: Map<String, CardBox>,
         count: Int = cards.size,
+        places: TablePlaces? = null,
     ): List<CardBox> {
         if (cards.isEmpty() || area.width <= 0f || area.height <= 0f) return emptyList()
-        val pinnedSlots =
-            cards
-                .withIndex()
-                .filter { (_, card) -> card.pinned }
-                .mapNotNull { (index, card) -> pinnedSlot(card, kept, area, count)?.let { index to it } }
-                .toMap()
+        val pinnedSlots = heldSlots(cards, kept, area, count, places)
         val cardWidth = cardWidth(count, area)
         val columnWidth = area.width / area.columns
         val placements: Map<Int, CardPlacement> =
-            layoutTable(count, area.width, area.height, seed, pinnedSlots, LayoutConfig(area.columns), area.bottom)
-                .associateBy { it.index }
+            layoutTable(
+                if (places == null) count else cards.size,
+                area.width,
+                area.height,
+                seed,
+                pinnedSlots,
+                LayoutConfig(area.columns),
+                area.bottom,
+                places = count,
+            ).associateBy { it.index }
         return cards.mapIndexed { index, card ->
-            kept[card.athlete.key]?.takeIf { card.pinned } ?: placements.getValue(index).let {
-                val x = insideEdges(it.x + (columnWidth - cardWidth) / 2, it.rotation, cardWidth, area)
-                CardBox(x, rowTop(it.y, it.row, count, cardWidth, area), it.rotation, it.column, it.row)
-            }
+            kept[card.athlete.key]?.takeIf { card.pinned && places?.of?.containsKey(card.athlete.key) != true }
+                ?: placements.getValue(index).let {
+                    val x = insideEdges(it.x + (columnWidth - cardWidth) / 2, it.rotation, cardWidth, area)
+                    CardBox(x, rowTop(it.y, it.row, count, cardWidth, area), it.rotation, it.column, it.row)
+                }
         }
+    }
+
+    /** The (column, row) of each card, by index, that does not simply fill the slots left over. */
+    private fun heldSlots(
+        cards: List<TableCardUi>,
+        kept: Map<String, CardBox>,
+        area: TableArea,
+        count: Int,
+        places: TablePlaces?,
+    ): Map<Int, Pair<Int, Int>> {
+        val grid = places?.let { evenSlots(it.count, area.columns) }.orEmpty()
+        return cards
+            .withIndex()
+            .mapNotNull { (index, card) ->
+                val slot =
+                    places?.of?.get(card.athlete.key)?.let { grid[it] }
+                        ?: card.takeIf { it.pinned }?.let { pinnedSlot(it, kept, area, count) }
+                        // A pin moved off the grid holds no place; it is drawn at its spot.
+                        ?: (0 to 0).takeIf { places != null && card.pinned && card.spot != null }
+                slot?.let { index to it }
+            }.toMap()
     }
 
     /** The (column, row) a pinned card keeps; a saved slot below the last row (another screen size) is dropped. */
@@ -550,9 +613,10 @@ internal object TableGeometry {
         extras: List<TableCardUi>,
         seed: Long,
         area: TableArea,
+        count: Int = dealt.size + extras.size,
     ): List<CardBox> {
         if (extras.isEmpty() || area.width <= 0f || area.height <= 0f) return emptyList()
-        val total = dealt.size + extras.size
+        val total = maxOf(count, dealt.size + extras.size)
         val cardWidth = cardWidth(total, area)
         val columnWidth = area.width / area.columns
         val rows = rows(total, area)
@@ -713,6 +777,7 @@ private fun TableWithSheets(
                     onSportChoose = viewModel::chooseSport,
                     onColumns = { viewModel.columns = it },
                     onCapacity = { viewModel.cardCount = it },
+                    onTableWindow = { viewModel.tableWindow = it },
                     interestActions = interestActions(viewModel, openDeck, onAbout, onSettings) { why = true },
                     reduceMotion = reduceMotion,
                     overlay = TableOverlayLink(inView, liftedId, drift = inView) { id, spot -> spots[id] = spot },
@@ -872,6 +937,7 @@ fun TableContent(
     onCapacity: (Int) -> Unit = {},
     onKeepSpot: (String, TableSpot) -> Unit = { _, _ -> },
     onSportChoose: (String?) -> Unit = {},
+    onTableWindow: (TableWindow) -> Unit = {},
 ) {
     val tilt = rememberTableTilt(enabled = overlay.drift && !reduceMotion)
     val feedback = LocalCardFeedback.current
@@ -887,7 +953,7 @@ fun TableContent(
                 onCardClick,
                 onCardHold,
                 onDismissNotice,
-                GridLink(onKeepSlot, onColumns, onCapacity, onKeepSpot),
+                GridLink(onKeepSlot, onColumns, onCapacity, onKeepSpot, onTableWindow),
                 overlay,
             ),
             onSearch,
@@ -1086,6 +1152,7 @@ private class GridLink(
     val columns: (Int) -> Unit,
     val capacity: (Int) -> Unit,
     val keepSpot: (String, TableSpot) -> Unit,
+    val window: (TableWindow) -> Unit,
 )
 
 /** What [DealtTable] lays out first: the deal's note, measured but not drawn, then the table. */
@@ -1147,37 +1214,43 @@ private fun DealtCards(
     val (width, height) = size
     // Sized from the window (task 419). Chosen for the deal, so a card put down never reflows the grid.
     val fontScale = LocalDensity.current.fontScale
+    val gridCount = state.places?.count ?: state.dealtCount // places, not cards, set the card size
     val columns =
-        remember(width, height, bottom, state.dealtCount, fontScale) {
-            TableGeometry.columns(width, height, state.dealtCount, fontScale, bottom)
+        remember(width, height, bottom, gridCount, fontScale) {
+            TableGeometry.columns(width, height, gridCount, fontScale, bottom)
         }
+    ReportWindow(TableWindow(width, height, bottom, fontScale), actions.grid.window)
     LaunchedEffect(columns) { actions.grid.columns(columns) }
     val area = TableArea(width, height, columns, bottom)
     // Pinned cards resting on the table: they stay put when the deck deals again.
     val resting = remember { mutableMapOf<String, CardBox>() }
     val dealtCards = state.cards.take(state.dealtCount)
+    val extras = state.cards.drop(state.dealtCount)
+    val offGrid = offGrid(dealtCards, state.places)
     // Laid out for every card on the table: a card put down into a new row resizes the rest.
-    val total = state.cards.size
+    val total = state.places?.let { maxOf(it.count, state.cards.size - offGrid.size) } ?: state.cards.size
     val deal =
         remember(state.number, area, TableGeometry.rows(total, area)) {
             val pinnedIds = dealtCards.filter { it.pinned }.mapTo(mutableSetOf()) { it.athlete.key }
             val kept = resting.filterKeys { it in pinnedIds }
-            val boxes = TableGeometry.boxes(dealtCards, state.seed, area, kept, total)
+            val boxes = TableGeometry.boxes(dealtCards, state.seed, area, kept, total, state.places)
             resting.clear()
             DealLayout(boxes, stayed = kept.keys)
         }
     // Cards put down from the overlay since the deal, each in a free slot; the dealt cards stay put.
-    val extras = state.cards.drop(state.dealtCount)
     val extraIds = extras.map { it.athlete.key }
-    val landed = remember(deal, extraIds) { TableGeometry.landingBoxes(deal.boxes, extras, state.seed, area) }
+    val landed =
+        remember(deal, extraIds) {
+            val held = deal.boxes.filterIndexed { i, _ -> dealtCards[i].athlete.key !in offGrid }
+            TableGeometry.landingBoxes(held, extras, state.seed, area, total)
+        }
     val dealt = DealLayout(deal.boxes + landed, deal.stayed)
     state.cards.zip(dealt.boxes).forEach { (card, box) -> if (card.pinned) resting[card.athlete.key] = box }
-    // A card pinned without a slot (dealt, put down, or pinned on the overlay) saves the one it lies in.
-    val unsaved = state.cards.zip(dealt.boxes).filter { (card, _) -> card.pinned && card.slot == null }
+    val unsaved = unsavedSlots(state.cards.zip(dealt.boxes), area, state.places)
     LaunchedEffect(state.number, unsaved) {
         unsaved.forEach { (card, box) -> actions.grid.keepSlot(card.athlete.key, TableGeometry.slot(box, area)) }
     }
-    val cardWidth = TableGeometry.cardWidth(state.cards.size, area)
+    val cardWidth = TableGeometry.cardWidth(total, area)
     val deckTop = height - TableSpec.DECK_STRIP
     val deckLeft = (width - cardWidth) / 2
     Deck(
@@ -1201,6 +1274,53 @@ private fun DealtCards(
     CardList(state, dealt.boxes, flights, CardDrag(cardWidth, area, moved), deckLeft to deckTop, actions, reduceMotion)
     val settle = if (flights.isEmpty()) 0L else (flights.size - 1L) * TableSpec.STAGGER_MILLIS + TableSpec.DEAL_MILLIS
     Notice(state, settle, actions.dismissNotice)
+}
+
+/**
+ * The pinned cards that save the slot they lie in: one pinned without a slot (dealt, put down, or
+ * pinned on the overlay), and one never moved that was given a free place (task 2515).
+ */
+private fun unsavedSlots(
+    cards: List<Pair<TableCardUi, CardBox>>,
+    area: TableArea,
+    places: TablePlaces?,
+): List<Pair<TableCardUi, CardBox>> =
+    cards.filter { (card, box) ->
+        val placed = card.spot == null && places?.of?.containsKey(card.athlete.key) == true
+        card.pinned && (card.slot == null || (placed && card.slot != TableGeometry.slot(box, area)))
+    }
+
+/** Tells the ViewModel the table it can find free places on at the next deal. */
+@Composable
+private fun ReportWindow(
+    window: TableWindow,
+    report: (TableWindow) -> Unit,
+) {
+    LaunchedEffect(window) { report(window) }
+}
+
+/** The pins among [dealt] that hold no grid place: moved off it before this deal (task 2515). */
+private fun offGrid(
+    dealt: List<TableCardUi>,
+    places: TablePlaces?,
+): Set<String> =
+    if (places == null) {
+        emptySet()
+    } else {
+        dealt.filter { it.athlete.key !in places.of && it.spot != null }.mapTo(mutableSetOf()) { it.athlete.key }
+    }
+
+/**
+ * Where [card] was saved: its pin's spot, noted in [lay], or once unpinned the one noted there, so
+ * that unpinning leaves it lying until the next deal, whose place its old box may now be.
+ */
+private fun savedSpot(
+    card: TableCardUi,
+    lay: MutableMap<String, TableSpot>,
+): TableSpot? {
+    if (!card.pinned) return lay[card.athlete.key]
+    card.spot?.let { lay[card.athlete.key] = it }
+    return card.spot
 }
 
 /**
@@ -1270,12 +1390,13 @@ private fun CardList(
                 )
         },
     ) {
+        val lay = remember(state.number) { mutableMapOf<String, TableSpot>() }
         state.cards.zip(boxes).forEachIndexed { index, (card, dealtBox) ->
             key(state.number, card.athlete.key) {
                 val presses = remember { MutableInteractionSource() }
                 val id = card.athlete.key
                 // A pinned card lies where it was last dropped, in this deal or an earlier one (task 555).
-                val frame = DragFrame(dealtBox, drag.cardWidth, drag.area, card.spot.takeIf { card.pinned })
+                val frame = DragFrame(dealtBox, drag.cardWidth, drag.area, savedSpot(card, lay))
                 val box = frame.shown(id, drag.moved)
                 CompositionLocalProvider(LocalViewConfiguration provides holding) {
                     FlyingCard(
