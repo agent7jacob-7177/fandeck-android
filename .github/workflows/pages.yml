@@ -9,6 +9,7 @@ on:
     paths:
       - "content/v1/**"
       - ".github/workflows/pages.yml"
+      - "tools/content/stats_json.py"
   workflow_dispatch:
 
 permissions:
@@ -34,6 +35,10 @@ jobs:
           mkdir -p _site/content
           cp -r content/v1 _site/content/v1
           touch _site/.nojekyll
+      - name: Build stats.json
+        run: |
+          python3 tools/content/stats_json.py --check
+          python3 tools/content/stats_json.py --out _site/content/v1/stats/base.json --watch _site/content/v1/stats/watch.json
       - uses: actions/configure-pages@v6
       - uses: actions/upload-pages-artifact@v5
         with:
