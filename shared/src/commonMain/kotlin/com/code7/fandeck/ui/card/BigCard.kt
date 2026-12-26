@@ -770,7 +770,7 @@ private fun RowHero(
     }
 }
 
-/** A hero with parts: the total and its label on a line, a bar of the parts and the parts in words. */
+/** What TalkBack and VoiceOver say for a [SplitHero]: the total with its label, then the parts. */
 @Composable
 private fun splitHeroDescription(
     label: String,
@@ -778,6 +778,7 @@ private fun splitHeroDescription(
     texts: List<String>,
 ): String? = joined(listOf(stringResource(Res.string.card_stat_description, label, hero.value)) + texts)
 
+/** A hero with parts: the total and its label on a line, a bar of the parts and the parts in words. */
 @Composable
 private fun SplitHero(
     hero: SportHero,
