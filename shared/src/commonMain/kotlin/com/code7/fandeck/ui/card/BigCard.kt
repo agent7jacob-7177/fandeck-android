@@ -517,7 +517,7 @@ private fun CareerTotals(
                             color = CardColors.PitchGreen,
                         )
                         Text(
-                            text = total.key.label.uppercase(),
+                            text = statLabel(total.key.label, total.total).uppercase(),
                             modifier = Modifier.alignByBaseline().padding(start = 5.dp),
                             style = bigCardText(7.2.dp, FontWeight.Black, spacing = 0.6.dp),
                             color = TableTokens.CardInk,
@@ -750,7 +750,8 @@ private fun RowHero(
     mark: MarkedNumber?,
     reduceMotion: Boolean,
 ) {
-    val description = stringResource(Res.string.card_stat_description, hero.label, hero.value)
+    val label = statLabel(hero.label, hero.value)
+    val description = stringResource(Res.string.card_stat_description, label, hero.value)
     Marked(mark != null, mark?.rise, reduceMotion) {
         Column(Modifier.clearAndSetSemantics { contentDescription = description }) {
             Text(
@@ -760,7 +761,7 @@ private fun RowHero(
                 maxLines = 1,
             )
             Text(
-                text = hero.label.uppercase(),
+                text = label.uppercase(),
                 style = bigCardText(7.2.dp, FontWeight.Black, spacing = 0.5.dp),
                 color = TableTokens.CardInk,
                 maxLines = 1,
@@ -768,6 +769,14 @@ private fun RowHero(
         }
     }
 }
+
+/** What TalkBack and VoiceOver say for a [SplitHero]: the total with its label, then the parts. */
+@Composable
+private fun splitHeroDescription(
+    label: String,
+    hero: SportHero,
+    texts: List<String>,
+): String? = joined(listOf(stringResource(Res.string.card_stat_description, label, hero.value)) + texts)
 
 /** A hero with parts: the total and its label on a line, a bar of the parts and the parts in words. */
 @Composable
@@ -780,7 +789,7 @@ private fun SplitHero(
     val colors = listOf(accent, CardColors.CupAmber, CardColors.CountryGreen, CardColors.SlateGrey)
     val parts = hero.parts.mapIndexed { index, part -> part to colors[index % colors.size] }
     val texts = hero.parts.map { stringResource(Res.string.card_stat_part, it.label, it.value) }
-    val description = joined(listOf(stringResource(Res.string.card_stat_description, hero.label, hero.value)) + texts)
+    val description = splitHeroDescription(statLabel(hero.label, hero.value), hero, texts)
     Marked(mark != null, mark?.rise, reduceMotion, Modifier.padding(top = 2.dp)) {
         Column(Modifier.clearAndSetSemantics { contentDescription = description.orEmpty() }) {
             Row {
@@ -792,7 +801,7 @@ private fun SplitHero(
                     maxLines = 1,
                 )
                 Text(
-                    text = hero.label.uppercase(),
+                    text = statLabel(hero.label, hero.value).uppercase(),
                     modifier = Modifier.alignByBaseline().padding(start = 5.dp),
                     style = bigCardText(7.2.dp, FontWeight.Black, spacing = 0.5.dp),
                     color = TableTokens.CardInk,
@@ -847,7 +856,8 @@ private fun StatTile(
     reduceMotion: Boolean,
     modifier: Modifier = Modifier,
 ) {
-    val description = stringResource(Res.string.card_stat_description, label, value)
+    val displayLabel = statLabel(label, value)
+    val description = stringResource(Res.string.card_stat_description, displayLabel, value)
     Marked(mark != null, mark?.rise, reduceMotion, modifier) {
         Column(
             Modifier
@@ -863,7 +873,7 @@ private fun StatTile(
                 maxLines = 1,
             )
             Text(
-                text = label,
+                text = displayLabel,
                 style = bigCardText(6.6.dp),
                 color = TableTokens.CardInkSecondary,
                 maxLines = 1,

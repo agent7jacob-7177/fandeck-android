@@ -16,6 +16,28 @@ import org.jetbrains.compose.resources.StringResource
 import org.jetbrains.compose.resources.stringResource
 
 private const val GROUP = 3
+private val INVARIANT_LABELS = setOf("World Series")
+private val ES_ENDINGS = listOf("ches", "shes", "xes", "sses", "zes")
+
+/** Singularizes [label] when [count] is 1, leaving invariant labels and other counts unchanged. */
+internal fun statLabel(
+    label: String,
+    count: Int,
+): String {
+    if (count != 1 || label in INVARIANT_LABELS) return label
+    return when {
+        ES_ENDINGS.any { label.endsWith(it) } -> label.removeSuffix("es")
+        label.endsWith("ies") -> "${label.removeSuffix("ies")}y"
+        label.endsWith("s") && !label.endsWith("ss") -> label.removeSuffix("s")
+        else -> label
+    }
+}
+
+/** Singularizes [label] when [value] is `"1"`. */
+internal fun statLabel(
+    label: String,
+    value: String,
+): String = if (value == "1") statLabel(label, 1) else label
 
 /** "1,351": the app's text is English, so the separator is too. */
 internal fun grouped(value: Int): String =
@@ -49,7 +71,7 @@ internal fun partText(part: Pair<Part, Int>): String = stringResource(part.first
 internal fun totalDescription(total: CareerTotal): String {
     val text =
         if (total.cups == null) Res.string.card_total_description_no_cups else Res.string.card_total_description
-    val sum = stringResource(text, total.key.label, grouped(total.total))
+    val sum = stringResource(text, statLabel(total.key.label, total.total), grouped(total.total))
     val split = parts(total).map { partText(it) }
     return if (split.isEmpty()) sum else split.joinToString(", ", prefix = "$sum: ")
 }
