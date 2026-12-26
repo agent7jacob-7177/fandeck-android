@@ -330,7 +330,8 @@ def run(
             started = time.monotonic()
             athlete = draft_for_athlete(athlete, article, sport_name)
             if os.environ.get("FANDECK_LLM_NAME"):
-                athlete["review"]["drafted_by"] = os.environ["FANDECK_LLM_NAME"]
+                llm_name = re.sub(r"\s+(?:on\s+\S+|\([^)]*\))$", "", os.environ["FANDECK_LLM_NAME"].strip()).strip()
+                athlete["review"]["drafted_by"] = llm_name
             _write_athlete(athlete, athletes_dir, qid)
             print(f"{qid} {len(athlete['facts'])} facts {len(athlete['events'])} events "
                   f"{time.monotonic() - started:.1f}s", flush=True)

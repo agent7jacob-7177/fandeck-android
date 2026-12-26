@@ -1129,3 +1129,28 @@ def test_all_competitions_must_be_object():
     ath["all_competitions"] = "invalid"
     problems = v._validate_athlete(ath, "a.json")
     assert any("'all_competitions' must be an object" in p for p in problems)
+
+
+@pytest.mark.parametrize("field, bad_value", [
+    ("drafted_by", "qwen3.6-35b-a3b on worker01"),
+    ("drafted_by", "qwen3.6-35b-a3b (worker01)"),
+    ("checked_by", "claude-sonnet (worker2)"),
+    ("approved_by", "alice"),
+    ("approved_by", "   "),
+])
+def test_review_actor_rejects_host_and_personal_names(field, bad_value):
+    ath = _athlete_with_all_comp()
+    ath["review"] = {"status": "approved", field: bad_value, "flags": []}
+    problems = v._validate_athlete(ath, "a.json")
+    assert problems, f"expected {field}={bad_value!r} to be rejected"
+
+
+@pytest.mark.parametrize("review", [
+    {"status": "approved", "drafted_by": "qwen3.6-35b-a3b", "checked_by": "claude-sonnet", "approved_by": "owner", "flags": []},
+    {"status": "approved", "checked_by": "machine check (check_extra.py) after quote match", "approved_by": "Opus spot check, task 536", "flags": []},
+    {"status": "approved", "checked_by": "fixture", "approved_by": "fixture", "flags": []},
+])
+def test_review_actor_allows_neutral_names(review):
+    ath = _athlete_with_all_comp()
+    ath["review"] = review
+    assert v._validate_athlete(ath, "a.json") == []

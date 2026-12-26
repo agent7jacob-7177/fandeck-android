@@ -278,6 +278,33 @@ def _validate_athlete(athlete: dict, path: str | Path) -> list[str]:
     if "career_stats" in athlete:
         problems.extend(_validate_career_stats(athlete, path))
 
+    # review actor fields: neutral model/role names only (no hostnames or personal names)
+    if isinstance(athlete.get("review"), dict):
+        problems.extend(_review_actor_problems(athlete["review"], path))
+
+    return problems
+
+
+_HOST_SUFFIX_RE = re.compile(r"(?:\s+on\s+[a-z0-9_-]+|\s*\([^)]*\d[^)]*\))$", re.IGNORECASE)
+_SINGLE_WORD_RE = re.compile(r"^[a-zA-Z]{2,}$")
+_NEUTRAL_SINGLE_APPROVERS = frozenset({"owner", "fixture", "human", "test", "editor", "reviewer", "bot"})
+
+
+def _review_actor_problems(review: dict, path: str | Path) -> list[str]:
+    """Reject machine hostnames and personal names in review.drafted_by/checked_by/approved_by."""
+    problems: list[str] = []
+    for field in ("drafted_by", "checked_by", "approved_by"):
+        val = review.get(field)
+        if val is None:
+            continue
+        if not isinstance(val, str) or not val.strip():
+            problems.append(f"{path}: review.{field} must be a non-empty string")
+            continue
+        stripped = val.strip()
+        if _HOST_SUFFIX_RE.search(stripped):
+            problems.append(f"{path}: review.{field} must not include a machine hostname ({stripped!r})")
+        elif field == "approved_by" and _SINGLE_WORD_RE.match(stripped) and stripped.lower() not in _NEUTRAL_SINGLE_APPROVERS:
+            problems.append(f"{path}: review.approved_by must use a neutral role/tool name, not {stripped!r}")
     return problems
 
 

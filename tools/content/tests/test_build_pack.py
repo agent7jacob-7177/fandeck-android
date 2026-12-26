@@ -99,7 +99,7 @@ def tmp_content(tmp_path: Path):
             "awards": [],
             "sources": ["https://wikidata.org/wiki/Q3"],
             "links": {},
-            "review": {"status": "approved", "flags": [], "checked_by": "model", "approved_by": "jacob"},
+            "review": {"status": "approved", "flags": [], "checked_by": "model", "approved_by": "owner"},
         },
     ]
     for ath in athletes:
@@ -302,7 +302,7 @@ def test_approve_athletes(tmp_content):
     q2_data = json.loads(q2_path.read_text())
     assert q2_data["review"]["status"] == "approved"
     assert q2_data["reviewed"] is True
-    assert q2_data["review"]["approved_by"] == "jacob"
+    assert q2_data["review"]["approved_by"] == "owner"
 
 
 def test_approve_athletes_no_checked(tmp_content):
@@ -534,11 +534,11 @@ def test_review_html_shows_approved_by():
         "id": "Q1", "name": "Approved", "sport": "soccer", "reviewed": True,
         "countries": [], "positions": [], "teams": [], "awards": [],
         "sources": [], "links": {},
-        "review": {"status": "approved", "flags": [], "approved_by": "jacob"},
+        "review": {"status": "approved", "flags": [], "approved_by": "owner"},
     }
     card = bp._build_card(ath)
     html = bp._render_review_html("Test", [ath], [card])
-    assert "jacob" in html
+    assert "owner" in html
 
 
 def test_review_html_shows_checked_by():
