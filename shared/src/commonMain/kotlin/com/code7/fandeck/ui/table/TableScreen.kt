@@ -1473,7 +1473,9 @@ private fun CardList(
             }
         }
     Box(
-        Modifier.fillMaxSize().semantics {
+        // The list ends where the deck begins: the screen reader is given only what of a node
+        // nothing above it covers, and a full table list hid the deck from it (task 2558).
+        Modifier.fillMaxWidth().height(deck.second.coerceAtLeast(0f).dp).semantics {
             paneTitle = listLabel
             isTraversalGroup = true
             collectionInfo = CollectionInfo(rowCount = state.cards.size, columnCount = 1)
