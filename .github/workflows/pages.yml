@@ -37,6 +37,7 @@ jobs:
           touch _site/.nojekyll
       - name: Build stats.json
         run: |
+          mkdir -p _site/content/v1/stats
           python3 tools/content/stats_json.py --check
           python3 tools/content/stats_json.py --out _site/content/v1/stats/base.json --watch _site/content/v1/stats/watch.json
       - uses: actions/configure-pages@v6
