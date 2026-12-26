@@ -1,10 +1,12 @@
 package com.code7.fandeck.ui.table
 
+import android.graphics.Rect
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.geometry.Offset
+import androidx.compose.ui.platform.ViewRootForTest
 import androidx.compose.ui.semantics.SemanticsActions
 import androidx.compose.ui.semantics.SemanticsProperties
 import androidx.compose.ui.semantics.getOrNull
@@ -18,6 +20,7 @@ import androidx.compose.ui.test.junit4.StateRestorationTester
 import androidx.compose.ui.test.junit4.v2.createComposeRule
 import androidx.compose.ui.test.onAllNodesWithText
 import androidx.compose.ui.test.onNodeWithContentDescription
+import androidx.compose.ui.test.onNodeWithTag
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.onRoot
 import androidx.compose.ui.test.performClick
@@ -36,6 +39,8 @@ import org.junit.Test
 import org.junit.runner.RunWith
 import org.robolectric.RobolectricTestRunner
 import org.robolectric.annotation.Config
+import org.robolectric.annotation.GraphicsMode
+import kotlin.math.roundToInt
 
 @RunWith(RobolectricTestRunner::class)
 @Config(sdk = [35], qualifiers = "w411dp-h891dp")
@@ -127,6 +132,30 @@ class TableScreenTest {
         composeTestRule.onNode(hasContentDescription("Deal again") and hasClickAction()).performClick()
         assertEquals(2, deals)
         assertEquals(listOf(FeedbackEvent.DEAL, FeedbackEvent.DEAL), heard)
+    }
+
+    /**
+     * Compose gives the accessibility tree only the part of a node that nothing drawn above it
+     * covers, and the card list once covered the whole deck (task 2558). The test window has no
+     * navigation bar, so the deck then had no part left at all.
+     */
+    @Test
+    @GraphicsMode(GraphicsMode.Mode.NATIVE) // The pruning needs a real android.graphics.Region.
+    fun `the card list leaves the whole deck to the screen reader`() {
+        show(dealt())
+        val deck = composeTestRule.onNodeWithTag("table-deck").fetchSemanticsNode()
+        val root = deck.root as ViewRootForTest
+        val view = root.view
+        val heard = Rect()
+        composeTestRule.runOnIdle {
+            val info = view.accessibilityNodeProvider.createAccessibilityNodeInfo(deck.id)
+            checkNotNull(info) { "the deck is not in the accessibility tree" }.getBoundsInScreen(heard)
+        }
+        // All of the deck that is on the screen: it reaches below the bottom edge.
+        val screen = root.semanticsOwner.rootSemanticsNode.boundsInRoot
+        val shown = deck.boundsInRoot.intersect(screen)
+        assertEquals(shown.height.roundToInt(), heard.height())
+        assertEquals(shown.width.roundToInt(), heard.width())
     }
 
     @Test
