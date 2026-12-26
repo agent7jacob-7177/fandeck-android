@@ -91,6 +91,23 @@ data class RecordedChange(
                             ),
                         )
                     }
+
+                    is StatsChange.ClubAdded -> {
+                        listOf(RecordedChange(KIND_TEAM, foundAt, team = change.teamName))
+                    }
+
+                    is StatsChange.StatsRise -> {
+                        listOf(
+                            RecordedChange(
+                                KIND_STAT,
+                                foundAt,
+                                team = change.teamName,
+                                key = change.key,
+                                old = change.old.toString(),
+                                new = change.new.toString(),
+                            ),
+                        )
+                    }
                 }
             }
 

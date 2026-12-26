@@ -5,6 +5,7 @@ import com.code7.fandeck.data.model.Athlete
 import com.code7.fandeck.data.model.Award
 import com.code7.fandeck.data.model.CareerStats
 import com.code7.fandeck.data.model.TeamSpell
+import com.code7.fandeck.data.model.AllCompetitions
 import com.code7.fandeck.work.StatsChange
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.map
@@ -26,8 +27,14 @@ data class PinSnapshot(
     val awardsVersion: Int = 1,
     @SerialName("career_stats")
     val careerStats: List<CareerStats> = emptyList(),
+    /** Career totals from stats.json (task 2850). Null for old snapshots from Wikidata. */
+    @SerialName("all_competitions")
+    val allCompetitions: AllCompetitions? = null,
+    /** Where the numbers come from: "stats" for stats.json, "wikidata" for Wikidata, null for old snapshots. */
+    @SerialName("numbers_source")
+    val numbersSource: String? = null,
 ) {
-    val isEmpty: Boolean get() = teams.isEmpty() && awards.isEmpty() && careerStats.isEmpty()
+    val isEmpty: Boolean get() = teams.isEmpty() && awards.isEmpty() && careerStats.isEmpty() && allCompetitions == null
 
     companion object {
         const val AWARDS_VERSION = 3
@@ -123,6 +130,35 @@ class UserRepository(
         id: String,
         snapshot: PinSnapshot,
     ) = dao.setSnapshot(id, json.encodeToString(PinSnapshot.serializer(), snapshot))
+
+    /**
+     * Update only the numbers (all_competitions) part of a snapshot, in one database transaction.
+     * Used when stats.json stores numbers; the awards part stays from the old snapshot.
+     */
+    suspend fun updateSnapshotNumbers(
+        id: String,
+        allCompetitions: AllCompetitions,
+    ) {
+        val current = dao.find(id) ?: return
+        val oldSnapshot = current.snapshot?.let(::decodeSnapshot) ?: PinSnapshot()
+        val updated = oldSnapshot.copy(allCompetitions = allCompetitions)
+        dao.setSnapshot(id, json.encodeToString(PinSnapshot.serializer(), updated))
+    }
+
+    /**
+     * Update only the awards part of a snapshot, in one database transaction.
+     * Used when the daily Wikidata check updates awards; the numbers part stays from the old snapshot.
+     */
+    suspend fun updateSnapshotAwards(
+        id: String,
+        awards: List<Award>,
+        awardsVersion: Int,
+    ) {
+        val current = dao.find(id) ?: return
+        val oldSnapshot = current.snapshot?.let(::decodeSnapshot) ?: PinSnapshot()
+        val updated = oldSnapshot.copy(awards = awards, awardsVersion = awardsVersion)
+        dao.setSnapshot(id, json.encodeToString(PinSnapshot.serializer(), updated))
+    }
 
     /** The changes recorded for [id] and not cleared yet; empty when [id] is not pinned. */
     suspend fun recordedChanges(id: String): List<RecordedChange> = decodeChanges(dao.recordedChanges(id))

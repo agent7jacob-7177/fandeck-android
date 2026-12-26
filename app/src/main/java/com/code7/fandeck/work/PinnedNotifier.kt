@@ -82,6 +82,8 @@ class PinnedNotifier(
             rise != null -> rise
             changes.any { it is StatsChange.TeamAdded } -> context.getString(R.string.pins_badge_team)
             changes.any { it is StatsChange.AwardAdded } -> context.getString(R.string.pins_badge_award)
+            changes.any { it is StatsChange.ClubAdded } -> context.getString(R.string.pins_badge_team)
+            changes.any { it is StatsChange.StatsRise } -> rise ?: context.getString(R.string.pins_badge_update)
             hasAnnounced -> context.getString(R.string.pins_badge_update)
             else -> ""
         }
@@ -142,6 +144,18 @@ class PinnedNotifier(
 
             is StatsChange.CareerStatChanged -> {
                 careerStatLine(sportId, change)
+            }
+
+            is StatsChange.ClubAdded -> {
+                context.getString(R.string.pins_line_team, change.teamName)
+            }
+
+            is StatsChange.StatsRise -> {
+                context.getString(
+                    R.string.pins_line_stats,
+                    change.teamName,
+                    context.getString(R.string.pins_stat_delta, change.new, label(change.key), "+${change.new - change.old}"),
+                )
             }
         }
 

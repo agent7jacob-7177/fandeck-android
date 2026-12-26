@@ -34,6 +34,20 @@ sealed interface StatsChange {
         val old: String,
         val new: String,
     ) : StatsChange
+
+    /** A new club from stats.json (decision 18). */
+    data class ClubAdded(
+        val teamName: String,
+    ) : StatsChange
+
+    /** A rise in goals or appearances from stats.json (decision 18). */
+    data class StatsRise(
+        val teamName: String,
+        val key: String,
+        val old: Int,
+        val new: Int,
+        val threshold: Int,
+    ) : StatsChange
 }
 
 /**

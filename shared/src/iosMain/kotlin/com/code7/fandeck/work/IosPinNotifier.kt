@@ -86,6 +86,8 @@ internal class IosPinNotifier private constructor(
             rise != null -> rise
             changes.any { it is StatsChange.TeamAdded } -> text(Res.string.pins_badge_team)
             changes.any { it is StatsChange.AwardAdded } -> text(Res.string.pins_badge_award)
+            changes.any { it is StatsChange.ClubAdded } -> text(Res.string.pins_badge_team)
+            changes.any { it is StatsChange.StatsRise } -> rise ?: text(Res.string.pins_badge_update)
             hasAnnounced -> text(Res.string.pins_badge_update)
             else -> ""
         }
@@ -137,6 +139,14 @@ internal class IosPinNotifier private constructor(
 
             is StatsChange.CareerStatChanged -> {
                 careerStatLine(sportId, change)
+            }
+
+            is StatsChange.ClubAdded -> {
+                text(Res.string.pins_line_team, change.teamName)
+            }
+
+            is StatsChange.StatsRise -> {
+                text(Res.string.pins_line_stats, change.teamName, text(Res.string.pins_stat_delta, change.new, label(change.key), "+${change.new - change.old}"))
             }
         }
 

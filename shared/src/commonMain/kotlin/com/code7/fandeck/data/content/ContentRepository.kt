@@ -7,6 +7,8 @@ import com.code7.fandeck.data.model.Pack
 import com.code7.fandeck.data.model.PackRef
 import com.code7.fandeck.data.model.SportConfig
 import com.code7.fandeck.data.model.SportPackRef
+import com.code7.fandeck.data.model.StatsJson
+import com.code7.fandeck.data.model.StatsJsonParser
 import kotlinx.coroutines.CoroutineDispatcher
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
@@ -18,6 +20,7 @@ import kotlinx.io.files.SystemFileSystem
 import kotlinx.io.writeString
 import kotlinx.serialization.SerializationException
 import kotlinx.serialization.json.Json
+import kotlin.math.max
 
 /** The directory under the cache that holds the extra packs, one `<pack_id>.json` each. */
 private const val EXTRAS = "extra"
@@ -27,9 +30,9 @@ private const val EXTRAS = "extra"
  */
 class ContentRepository(
     private val bundled: ContentSource,
-    private val cacheDir: Path,
+    internal val cacheDir: Path,
     private val json: Json,
-    private val io: CoroutineDispatcher,
+    internal val io: CoroutineDispatcher,
 ) {
     private val _index = MutableStateFlow<ContentIndex?>(null)
     val index: StateFlow<ContentIndex?> = _index
@@ -46,6 +49,18 @@ class ContentRepository(
 
     /** The installed sport packs (DATA_FORMAT section 3, `sport_packs`), keyed by `pack_id`. */
     val sportPacks: StateFlow<Map<String, Pack>> = _sportPacks
+
+    /** The last loaded stats.json, or null if none has been stored. */
+    internal val _statsJson = MutableStateFlow<StatsJson?>(null)
+
+    /** The stats.json file loaded from cache. Null until a fetch succeeds. */
+    val statsJson: StateFlow<StatsJson?> = _statsJson
+
+    /** The last ETag received for stats.json. */
+    internal val _statsEtag = MutableStateFlow<String?>(null)
+
+    /** The ETag of the stored stats.json. */
+    val statsEtag: StateFlow<String?> = _statsEtag
 
     /**
      * The sports the user follows; null (all of them) until the app sets it. A sport that is off has its
@@ -215,7 +230,7 @@ class ContentRepository(
         }
 
     /** Writes the downloaded text as it came, so fields this version does not know are kept. */
-    private fun writeAtomically(
+    internal fun writeAtomically(
         target: Path,
         text: String,
     ): Boolean =
@@ -307,6 +322,59 @@ fun ContentRepository.athletes(): List<Athlete> =
 /** The pack athlete named by [key] (a `CardKey`): featured first, then the extra packs; null when no pack has it. */
 fun ContentRepository.packAthlete(key: String): Athlete? =
     PackMerge.athlete(key, packs.value.values, extraPacks.value, sportPacksInOrder())?.takeIf { follows(it.sport) }
+
+/**
+ * Get the merged athlete for display. If stats.json has a newer entry, returns the merged athlete;
+ * otherwise returns the pack athlete.
+ */
+fun ContentRepository.mergedAthlete(key: String): Athlete? {
+    val packAthlete = packAthlete(key) ?: return null
+    val stats = statsJson.value ?: return packAthlete
+    val entry = stats.players[key] ?: return packAthlete
+    if (entry.isEmpty) return packAthlete
+
+    val packRevid = packAthlete.allCompetitions?.revid ?: 0L
+    val statsRevid = packAthlete.statsRevid ?: 0L
+    val packThreshold = max(packRevid, statsRevid)
+
+    if (entry.revid == null || entry.revid <= packThreshold) {
+        return packAthlete
+    }
+
+    val mergedTeams = StatsJsonMerger.mergeTeams(entry, packAthlete, stats.teams)
+    return packAthlete.copy(teams = mergedTeams, allCompetitions = entry.allCompetitions)
+}
+
+/**
+ * Install a new stats.json file. Writes atomically; emits on success.
+ * Returns false and changes nothing when it does not parse.
+ */
+suspend fun ContentRepository.installStatsJson(raw: String): Boolean =
+    withContext(this.io) {
+        val parsed =
+            try {
+                StatsJsonParser.parse(raw)
+            } catch (_: IllegalArgumentException) {
+                return@withContext false
+            } catch (_: SerializationException) {
+                return@withContext false
+            }
+
+        if (parsed.version != 1) return@withContext false
+
+        // Write atomically
+        if (!writeAtomically(Path(cacheDir, "stats.json"), raw)) return@withContext false
+
+        _statsJson.value = parsed
+        true
+    }
+
+/**
+ * Update the ETag for the stored stats.json.
+ */
+suspend fun ContentRepository.updateStatsEtag(etag: String) {
+    _statsEtag.value = etag
+}
 
 private suspend fun readOrNull(read: suspend () -> String?): String? =
     try {
