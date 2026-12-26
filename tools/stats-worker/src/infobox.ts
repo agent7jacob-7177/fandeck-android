@@ -30,7 +30,7 @@ export interface InfoboxResult {
 }
 
 /** The infobox template with everything nested in it, null without one. */
-function extractInfobox(wikitext: string): string | null {
+export function extractInfobox(wikitext: string): string | null {
   const start = wikitext.search(/\{\{\s*Infobox (?:football biography|footballer)/i);
   if (start < 0) return null;
 
@@ -113,7 +113,7 @@ function extractText(value: string | null): string {
 }
 
 /** Target page of the cell's first wikilink (the club's article). */
-function extractLink(value: string | null): string | null {
+export function extractLink(value: string | null): string | null {
   if (!value) return null;
   const m = value.match(/\[\[([^\]|#]+)/);
   return m ? m[1].trim().replaceAll("_", " ") : null;
