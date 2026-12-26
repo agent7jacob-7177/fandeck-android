@@ -192,12 +192,13 @@ private fun ReadableSportHero(
     mark: MarkedNumber?,
     reduceMotion: Boolean,
 ) {
+    val label = statLabel(hero.label, hero.value)
     val partTexts = hero.parts.map { stringResource(Res.string.card_stat_part, it.label, it.value) }
     val description =
         if (partTexts.isEmpty()) {
-            stringResource(Res.string.card_stat_description, hero.label, hero.value)
+            stringResource(Res.string.card_stat_description, label, hero.value)
         } else {
-            "${hero.value} ${hero.label}: ${partTexts.joinToString(", ")}"
+            "${hero.value} $label: ${partTexts.joinToString(", ")}"
         }
     Marked(mark != null, mark?.rise, reduceMotion, Modifier.padding(top = Readable.Gap)) {
         Column(Modifier.clearAndSetSemantics { contentDescription = description }) {
@@ -209,7 +210,7 @@ private fun ReadableSportHero(
                     color = accent,
                 )
                 Text(
-                    hero.label.uppercase(),
+                    label.uppercase(),
                     Modifier.alignByBaseline(),
                     style = Readable.Label,
                     color = TableTokens.CardInk,
@@ -260,7 +261,7 @@ private fun ReadableSportTile(
     mark: MarkedNumber?,
     reduceMotion: Boolean,
 ) {
-    val text = stringResource(Res.string.card_stat_description, tile.label, tile.value)
+    val text = stringResource(Res.string.card_stat_description, statLabel(tile.label, tile.value), tile.value)
     val valueStart = text.lastIndexOf(tile.value)
     val annotated =
         buildAnnotatedString {
@@ -305,7 +306,7 @@ private fun ReadableTotals(
                         color = CardColors.PitchGreen,
                     )
                     Text(
-                        total.key.label.uppercase(),
+                        statLabel(total.key.label, total.total).uppercase(),
                         Modifier.alignByBaseline(),
                         style = Readable.Label,
                         color = TableTokens.CardInk,
@@ -443,7 +444,7 @@ private fun SpellLines(
 private fun statLine(stats: List<Pair<StatKey, Int>>): String? =
     joined(
         stats.map { (key, value) ->
-            stringResource(Res.string.card_stat_inline, value, key.label.lowercase())
+            stringResource(Res.string.card_stat_inline, value, statLabel(key.label, value).lowercase())
         },
     )
 
