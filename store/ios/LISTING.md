@@ -1,8 +1,8 @@
 # App Store listing draft: FanDeck (iOS)
 
-> **1.1.0 text (task 2079): approved by Jacob 2026-12-24.** The live 1.0.0 page still has the text approved in N118 (see the git history).
+> **1.1.0 text (task 2079): approved by Jacob 2026-12-24.** Released 2026-12-26 (build 10) on Jacob's word (task 2356).
 
-Status: **Approved by Jacob as drafted (task 1001, note N118, 2026-12-13), with the conservative App Privacy answer.** Not yet entered in App Store Connect. App Store version: **1.0.0** (Jacob, 2026-12-13; Android stays 0.1.0).
+Status: **Approved by Jacob as drafted (task 1001, note N118, 2026-12-13), with the conservative App Privacy answer.** App Store version: **1.1.0**, released 2026-12-26; before it 1.0.0 and 1.0.1. Android has its own version numbers.
 Task #762 (sports-fan phase "7 iOS App Store"). Bundle ID `com.code7.fandeck`, app record "FanDeck" (SKU `fandeck-ios`). Character counts computed with
 Python `len()`; every text field below is ASCII, so Apple's counts match.
 Source copy: `docs/play/listing.md` (Play listing), adapted for iOS (no Android-only features, "iPhone and iPad").
