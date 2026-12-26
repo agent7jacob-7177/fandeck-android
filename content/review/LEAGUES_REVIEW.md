@@ -1,6 +1,6 @@
 # League packs: Opus spot check (task 830)
 
-Claude Code Opus read every review-flagged card plus a 10% sample in each league pack, with the World Cup rubric (`WC2026_REVIEW.md`). Jacob's decision (2026-12-13): cards with few or no facts ship as they are, so no card was held for being thin. Cost: $12.44 API-equivalent, billed to the Max subscription.
+Claude Code Opus read every review-flagged card plus a 10% sample in each league pack, with the World Cup rubric (`WC2026_REVIEW.md`). The owner's decision (2026-12-13): cards with few or no facts ship as they are, so no card was held for being thin. Cost: $12.44 API-equivalent, billed to the Max subscription.
 
 | Pack | Players | Read | Approved | Held | Kept | Fixed | Dropped |
 |---|---|---|---|---|---|---|---|
@@ -29,6 +29,6 @@ The common problems match the World Cup check: the drafting model added detail t
 ## Files
 
 - `content/review/<pack>_spot_check.json`: every card read, with its decisions.
-- `content/review/<pack>_sample.html`: 20 approved cards per league for Jacob's sample (#831). Each opens from the file system.
+- `content/review/<pack>_sample.html`: 20 approved cards per league for the owner's sample (#831). Each opens from the file system.
 - `content/review/leagues_sample.pdf`: the five pages in one PDF.
 - Packs are not built or registered yet; that is #832.

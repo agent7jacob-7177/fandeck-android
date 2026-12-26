@@ -62,7 +62,7 @@ Both need a re-fetch of the Wikidata description or Wikipedia intro (or a hand e
 
 **Fixed outside the facts:** Federico Valverde (Q19509544) had the bare QID as his `name` (a fetch bug, since the Wikidata label was missing). I set it to "Federico Valverde" from `wc2026.csv` and approved the card. The same bug hit one card outside the spot check, Haissem Hassan (Q58303188, Egypt). I set his name from the list too, and his card stays unreviewed. `grep -l '"name": "Q[0-9]*"' content/athletes/soccer-wc2026/*.json` now finds none. `validate.py` does not catch a name equal to the QID (a gap worth closing before task 538).
 
-## For Jacob to decide
+## For the owner to decide
 
 1. **Intros are not edited.** 237 of the 414 cards' Wikipedia intros say "plays for X" / "captains X" (stale after transfers) or carry praise ("widely regarded as one of the best"). The spot check judged facts and events only; intros are the article's first paragraph, verbatim, and the featured pack's intros are the same. Keep as is, or trim intros to the first sentence for the extra pack?
 2. **Strictness costs famous facts.** The "dated, against the quote only" rule removed things like Messi's eight Ballons d'Or and Barcelona's first treble (the quote gives only the 2008–09 season). They were not wrong, just undated. If you prefer, a later pass could re-draft such items with a date ("by 2023"), using a quote that has one.

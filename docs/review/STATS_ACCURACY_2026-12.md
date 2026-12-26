@@ -1,10 +1,10 @@
 # Fan Deck: Player Stats Accuracy Review — League vs All-Competition Goals
 
-**Task:** #924 | **Date:** 2026-12-14 | **Author:** Agent007
+**Task:** #924 | **Date:** 2026-12-14 | **Author:** local agent
 
 ## Problem Statement
 
-User (Jacob) reported: "The player stats doesn't seem accurate, example Cristiano Ronaldo has close to 1000 goals - but the stats in the app shows a different value."
+The owner reported: "The player stats doesn't seem accurate, example Cristiano Ronaldo has close to 1000 goals - but the stats in the app shows a different value."
 
 The app shows ~759 career goals for Ronaldo (club + national), while external sources cite ~1000 career goals. This review diagnoses the root cause and proposes fixes.
 
@@ -84,7 +84,7 @@ The app sums `TeamKind.CLUB` and `TeamKind.NATIONAL` spells, ignoring youth/rese
 
 ### (d) Bigger change: rows 928/932 (full-career stats)
 - Rows 928 and 932 in the backlog cover a more comprehensive stats overhaul: adding all-competition totals, cup/continental breakdowns, and a richer stat schema. This is the proper long-term fix but requires significant effort.
-- **Status:** On hold pending Jacob's decision on card design.
+- **Status:** On hold pending the owner's decision on card design.
 
 ## Recommendation
 
@@ -106,7 +106,7 @@ The app sums `TeamKind.CLUB` and `TeamKind.NATIONAL` spells, ignoring youth/rese
 - `content/v1/soccer/pack.json` — featured pack data
 - `content/athletes/soccer/Q11571.json` — Ronaldo's full team spell data
 
-## Review note (agent07 main, 2026-12-14)
+## Review note (2026-12-14)
 
 Checked against the pack (`content/v1/soccer/pack.json`) and `docs/career_stats_931.md`. Fixed in review: Messi's QID is
 Q615 and Kane's Q969725 (the draft repeated Ronaldo's and Salah's); Ronaldo's pack-vs-infobox gap is +3 apps, not +2; the

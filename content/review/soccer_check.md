@@ -1,6 +1,6 @@
 # Soccer fact check (task 402)
 
-Checked by claude-sonnet (agent7) against the cached English Wikipedia articles and Wikidata entities. All 60 are `review.status = checked`, `reviewed = false`.
+Checked by claude-sonnet against the cached English Wikipedia articles and Wikidata entities. All 60 are `review.status = checked`, `reviewed = false`.
 
 ## Rules applied
 - Dropped present-tense club or role claims, subjective praise, trivia and duplicates. Running totals of goals or caps with no date were removed from the text (the quote keeps the number).
