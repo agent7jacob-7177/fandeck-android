@@ -22,11 +22,17 @@ import platform.Foundation.NSLog
 import platform.Foundation.dateWithTimeIntervalSinceNow
 
 /**
- * The daily background work on iOS (Android: ContentUpdateWorker and PinnedStatsWorker on
- * WorkManager): one BGAppRefreshTask at most once a day, as iOS allows few, which installs newer
- * packs and, while a pin has alerts on, checks the pinned athletes' stats. The Xcode app must list
- * [TASK_ID] under `BGTaskSchedulerPermittedIdentifiers`, enable the `fetch` background mode and
- * call [IosApp.registerBackgroundTasks] before it finishes launching.
+ * The daily background work on iOS (Android: ContentUpdateWorker, PinnedStatsWorker and
+ * StatsJsonWorker on WorkManager): one BGAppRefreshTask at most once a day, as iOS allows few,
+ * which installs newer packs and, while a pin has alerts on, checks the pinned athletes' stats.
+ *
+ * The stats.json file is also checked during this refresh. Because iOS decides when background
+ * work runs, an alert from stats.json can take up to a day to be delivered. The morning alert
+ * (after 08:00 local time) is delivered as a local notification scheduled for 08:00, ensuring
+ * that changes detected during quiet hours (22:00-08:00) are presented together in the morning.
+ *
+ * The Xcode app must list [TASK_ID] under `BGTaskSchedulerPermittedIdentifiers`, enable the
+ * `fetch` background mode and call [IosApp.registerBackgroundTasks] before it finishes launching.
  */
 object IosBackgroundRefresh {
     const val TASK_ID = "com.code7.fandeck.refresh"

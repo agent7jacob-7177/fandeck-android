@@ -378,6 +378,31 @@ Test ids are `Modifier.testTag` names in kebab case, prefixed by screen (`table-
 **Tablet/iPad:** nothing extra.
 **Covered by:** `TableMovedPinsViewModelTest`, `TableMovedPinsScreenTest`, `TableMovedPinsRotationTest`, `TableMovedPinsScreenshotTest`, `TablePlacesTest`, `TablePinsInSightTest`, `TablePutDownScreenTest`, `TableRandomActionsTest`, `FreePlacesTest`, `PinsInSightTest`. Flow: `.maestro/r17-moved-pins.yaml`; Android rotation: `scripts/moved-pins-rotate.sh`, run after the flow.
 
+### R18. Stats JSON: near-real-time alerts (full)
+
+**Data:** network. Requires `stats.json` to be served at `/fandeck/stats.json` on the app's website.
+
+1. Pin a soccer pack player with alerts on (e.g., a card from the featured or WC 2026 pack).
+2. Wait for the stats-json worker to run (about every 2 hours on Android; iOS decides when).
+3. The worker fetches `stats.json` with ETag; on `304` nothing changes. On `200` it parses the file, merges with pack data, and compares pinned players.
+4. Inject a change: update the player's `all_competitions.goals` in a local `stats.json` and serve it.
+5. The next worker run detects the change, updates the card, and posts a notification: "Player · career goals X → Y (league + international)".
+6. During quiet hours (22:00 to 08:00 local time): the worker updates the card and snapshot but does not post a notification. The morning check (after 08:00) delivers any accumulated changes.
+7. On iOS: the background refresh runs at the system's discretion (up to a day delay). Changes detected during quiet hours are presented in the morning.
+
+**Expected**
+- The first read from `stats.json` only saves a new snapshot, per pin, and alerts nothing.
+- Cards update with the merged data immediately (when the worker runs).
+- A notification is posted when stats change (goals, appearances) or a new club appears.
+- During quiet hours: no notification is posted, but the card and snapshot are updated.
+- On iOS: because background work is scheduled by the system, an alert can take up to a day. The morning notification (after 08:00) presents all changes from the night.
+- If `stats.json` fails to parse or returns an error: the app keeps the last good data, shows nothing, and retries at the next regular time.
+- A player missing from `stats.json` is never an alert; the app keeps the snapshot and shows the pack's numbers.
+
+**Platform:** Android: the worker runs on a 2-24 hour periodic schedule. iOS: the system decides when background work runs.
+**Tablet/iPad:** nothing extra.
+**Covered by:** `StatsJsonCheckTest` (when written), `StatsDiffTest`. No Maestro flow yet: the network dependency and injected file make it hard to automate.
+
 ## Smoke checklist
 
 | Id | Journey | Automated on every build today | Still by hand |
@@ -388,6 +413,7 @@ Test ids are `Modifier.testTag` names in kebab case, prefixed by screen (`table-
 | R4 | Offline search and cards | JVM tests | All on a device |
 | R5 | Pin (three states), keep, unpin | JVM tests | Maestro on Android; iOS by the reviewer |
 | R17 | Moved pins | JVM tests | Maestro on Android, plus the rotation script; iOS by the reviewer |
+| R18 | Stats JSON: near-real-time alerts | No (needs network + injected file) | By hand on a device |
 | R13-R16 | Picker, filter, one card per sport, Settings | JVM tests | Full run, Maestro (`full` tag, network) |
 
 Any crash in a smoke journey blocks the build.

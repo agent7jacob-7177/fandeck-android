@@ -16,6 +16,7 @@ import com.code7.fandeck.data.user.create
 import com.code7.fandeck.domain.table.WindowDp
 import com.code7.fandeck.work.ContentUpdateWorker
 import com.code7.fandeck.work.PinnedStatsSchedule
+import com.code7.fandeck.work.StatsJsonSchedule
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.launch
@@ -66,6 +67,12 @@ private class AndroidAppPlatform(
         val workManager = PinnedStatsSchedule.workManagerOrNull(context) ?: return
         // Keeps the daily stats check scheduled exactly while a pin has alerts on.
         scope.launch { PinnedStatsSchedule.follow(container.userRepository.pins, workManager) }
+        // Also schedule the stats-json worker for near-real-time alerts from the file.
+        scope.launch {
+            container.userRepository.pins.collect { pins ->
+                StatsJsonSchedule.follow({ pins }, workManager)
+            }
+        }
         ContentUpdateWorker.schedule(workManager)
     }
 }
