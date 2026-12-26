@@ -93,5 +93,14 @@ jobs:
       - name: Run pytest
         run: python -m pytest tools -q
 
+      - name: Set up Node
+        uses: actions/setup-node@v7
+        with:
+          node-version: '22'
+
+      - name: Stats worker tests
+        working-directory: tools/stats-worker
+        run: npm ci && npm run check && npm test
+
       - name: Bundled index matches the published index
         run: cmp content/v1/index.json app/src/main/assets/content/index.json
