@@ -1,7 +1,7 @@
 # stats.json (contract)
 
 The one file behind near-real-time alerts for soccer players in the packs. A Cloudflare Worker sweeps Wikipedia every 4 hours and serves it at
-`https://agent7jacob.com/fandeck/stats.json`; the app reads it, works out the card's totals and compares them with the pinned snapshot.
+`/fandeck/stats.json` on the app's website (the host of the privacy policy, `docs/play/listing.md`); the app reads it, works out the card's totals and compares them with the pinned snapshot.
 Soccer only. Other sports and players found by live search keep today's check on the phone. Nothing is published yet.
 
 Generator: `tools/content/stats_json.py` (`--check`, `--out FILE`, `--watch FILE`). Shared parser articles: `tools/content/fixtures/stats/`.
@@ -40,7 +40,7 @@ The card's big number (`CareerTotal.kt`) is `all_competitions` when it has all i
 So the file carries both, and the app treats them as **one unit** with the date inside it:
 
 1. For each athlete the app takes either the pack's club and national spells and `all_competitions`, or the file's. Never a mix.
-2. The file's entry is used when its `revid` is **higher** than the pack's `all_competitions.revid` (a pack without one counts as 0). Equal or lower: the pack, which may hold a reviewed correction.
+2. The file's entry is used when its `revid` is **higher** than the pack's. The pack's is the higher one of `all_competitions.revid` and `stats_revid`, 0 without either. Equal or lower: the pack, which may hold a reviewed correction.
 3. Youth spells, awards, text and photos always come from the pack.
 4. Card, pin snapshot and alert all read this merged athlete.
 
@@ -48,8 +48,8 @@ So the file carries both, and the app treats them as **one unit** with the date 
 
 `stats_json.py` implements the same merge and totals in Python, and `--check` fails if any player's card would differ between file and pack.
 
-Limit of rule 2: a pack stores a revision only in `all_competitions`. For a player without it, any file entry with a `revid` wins, also over a newer pack
-(10 of the 60 featured players have no block).
+`stats_revid` (athlete, optional) is the revision the running spells were last read from. The packs and `stats_json.py` do not have it yet: #2843 adds it.
+Until then a pack stores a revision only in `all_competitions`, and for a player without that block (10 of the 60 featured players) any file entry with a `revid` wins, also over a newer pack.
 
 ### Who is the source for what
 
@@ -83,7 +83,7 @@ Held when:
 - the career table has no readable total, fails `missing_seasons`, or is below the card's own goals (the block is then not updated; spells still can be);
 - a new open club row names a club whose article has no Wikidata item.
 
-Published only if the revision is at least **30 minutes** old; a younger one waits for the next sweep. A new club is a change of its own: the open spell gets `e`, the new one is added from the infobox row, its QID looked up from the row's link.
+Published only if the revision is at least **30 minutes** old; a younger one is looked at again when it is (section 6). A new club is a change of its own: the open spell gets `e`, the new one is added from the infobox row, its QID looked up from the row's link.
 
 ## 5. Measurements (2026-12-26)
 
@@ -136,10 +136,65 @@ Patching the file by line costs 1.6 ms (Node) for 185 changed players; parsing a
 The R2 pages do not say in words that a card is needed. Users report that the checkout asks for one
 ([Cloudflare Community](https://community.cloudflare.com/t/why-using-r2-free-tier-involves-giving-card-info/945179), seen in search results only, the page refused the fetch). Treat R2 as **needing a card**.
 
-### Plan for the watcher (input for #937)
+## 6. Decisions (#934, 2026-12-26)
 
-- One Cron Trigger every minute. Twice per sweep a run does the revision check (74 requests, at most 45 per run); other runs parse one queued article (1 request, plus 1 for a new club). 62 changes drain in about an hour, 188 in about 3 hours.
-- KV. One `state` value (queue, seen revisions, new lines) written by each run that parsed something; `stats.json` written once per sweep, only if a line changed, with its hash as ETag.
-  Writes on a day like Boxing Day: about 188 + 12 + 6, against 1,000. KV can serve the old file for about a minute after a write.
-- **KV, not R2**, for this one file: 1 MB against 25 MiB per value, far inside the free amounts, and no card.
-- The first check only records the current revisions: the base file already holds the packs' numbers.
+These replace the open choices of pull request 213. Limits quoted here were read on 2026-12-26.
+
+### Watcher
+
+1. **The sweep runs in one SQLite-backed Durable Object**, not in cron runs with their state in KV.
+   - KV is [eventually consistent](https://developers.cloudflare.com/kv/concepts/how-kv-works/): a run can read the state from before the previous run and lose its work. A Durable Object has one copy.
+   - The free plan includes Durable Objects with SQLite: 100,000 requests, 13,000 GB-s, 5 million rows read and 100,000 rows written a day ([pricing](https://developers.cloudflare.com/durable-objects/platform/pricing/)). One object awake all day uses 10,800 GB-s.
+   - Their [limits page](https://developers.cloudflare.com/durable-objects/platform/limits/) gives 30 seconds of CPU per invocation, alarms included, and names no lower value for the free plan. It also says the limits are those of any Worker, and there the free plan has 10 ms for requests and Cron Triggers. So **which one applies is not proven**: #939 measures it first.
+2. **Steps.** A Cron Trigger every 4 hours starts a sweep; the object's alarm does the rest, one step at a time, at most 45 outside requests per step. Changed articles are fetched several per request. `ARTICLES_PER_STEP` is a setting (start with 10), so the same code still works with 1 if the 10 ms limit applies after all.
+3. **An article that breaks a step** must not stop the sweep. The object notes the attempt before parsing; after 2 failed attempts the article is skipped until its next revision and listed in the status file.
+4. **Settling.** A revision younger than 30 minutes is looked at again when it is 30 minutes old. An article that keeps being edited is read after 2 hours at the latest; section 4 still guards it.
+5. **Limits stay 8 goals and 10 appearances** per step, the same as `refresh_totals.py`, so packs and file accept the same changes.
+6. **Transfers** as in section 4: the watcher closes the old spell and adds the new one.
+7. **Workers Paid (5 dollars a month) only on the owner's yes**, and only if #939 shows that the free plan does not carry the sweep.
+
+### Base file
+
+8. `pages.yml` builds `stats/base.json` and `stats/watch.json` with `stats_json.py` at each deployment and publishes them next to the packs (#2844). They are not committed.
+9. The object asks for both with their ETag at the start of a sweep. For each player it keeps its own entry only if its `revid` is higher than the base's; otherwise the base's entry counts. Players no longer in the base leave the file.
+10. **No list of pinned values.** A correction made by hand carries the revision it was read from (Courtois, 824). The watcher held that change, so its own entry has an older `revid` and the base wins.
+
+### Serving
+
+11. **KV holds the finished file**, written only when its bytes changed and at most every 30 minutes. No R2.
+12. Paths under `/fandeck/`: `stats.json`, `held.json` (player, old and new numbers, reason, revision) and `status.json` (last full sweep, changed, held, skipped, errors).
+13. The Worker answers through the [Cache API](https://developers.cloudflare.com/workers/runtime-apis/cache/), which handles `If-None-Match` itself, so most requests do not read KV. Headers: `Cache-Control: public, max-age=7200, s-maxage=600` and a strong `ETag` (hash of the bytes).
+14. The route fails **closed**: over the daily limit the phone gets an error, not the website's 404 page.
+
+### App
+
+15. **`max-age` is the time until the next check**, kept between 2 and 24 hours, 2 hours when it is missing. We can slow all phones down without an app update.
+16. Background checks run only while a soccer pack player is pinned with alerts on. Otherwise the app asks when it is opened, not more often than `max-age`. Each phone starts at a random offset within the interval.
+17. Any answer other than `200` or `304`, a body that does not parse, or an unknown `v`: keep the last good file, show nothing, try again at the next regular time.
+18. **What alerts:** a new club, and a rise of goals or appearances counted as `max(S, L) + C`. `S` is the sum of the senior club and national spells, `L` the block's league plus country, `C` its cups (total minus league minus country). Editors change infobox and career table at different times; this way one match is one alert. Without a block it is `S`. A number that goes down updates the card and the snapshot silently.
+19. One switch per card, as today. One notification per player and check.
+20. **Silent from 22:00 to 08:00 local time.** Cards update at once; the alert comes at 08:00, one per player with everything that changed in the night.
+21. **Awards keep today's daily Wikidata check**, for awards only: for soccer pack players its teams and numbers are ignored. Other sports and players from live search stay on the daily check as a whole.
+
+### Growth
+
+| | Free limit | Load | Reached at about |
+|---|---|---|---|
+| `stats.json` through the Worker | 100,000 requests a day, `304` included | up to 12 a day per phone | 8,300 phones, 16,600 with `max-age` 4 h |
+| Decks on GitHub Pages, today | 100 GB a month (soft) | 86 KB daily, up to 1.95 MB on Mondays: 10.6 MB a month | 9,400 phones |
+| Decks, featured weekly and all monthly | same | 2.2 MB a month | 44,000 phones |
+
+- **A Worker, not a static asset.** Static assets are free without a limit, but every new file would be a deployment, which needs a deploy key inside the sweep.
+- At **50,000 requests a day** raise `max-age` to 4 hours. If they reach 50,000 again, ask the owner about Workers Paid (10 million requests a month included).
+- **Packs stay daily for now**: installed versions of the app get their numbers only from there. Four weeks after both stores have the version that reads `stats.json`, `refresh_totals.py` runs weekly for the featured players and monthly with `--all`.
+- The decks stay on GitHub Pages.
+
+## 7. Notes per task
+
+Where a task's brief differs, this section counts.
+
+- **#937 (TypeScript reader).** Port `career_stats.parse_infobox`, `all_competitions.parse_career_stats`, `block`, `missing_seasons` and `club_spell`, which needs about 700 lines of Python read closely. Several modules of under 200 lines, each with its golden tests before the next. "Today" is a parameter, never the clock. All 14 fixtures must give exactly `expected`. Print the time per fixture; it is information, not a limit.
+- **#936 (sweep).** Decisions 1 to 4, 8, 9 and 11 to 14. Tests run the real Durable Object code with a fake network and clock (`@cloudflare/vitest-pool-workers`), including: a restart in the middle of a sweep, an article that always throws, a revision that is too young, an unchanged sweep that writes nothing to KV.
+- **#938 (holding, status).** Section 4, decisions 5, 6 and 12. Port `hold_reason`, `league_from_table` and the row matching of `refresh_spells`; the same cases as `test_refresh_totals.py`.
+- **#939 (live).** First the CPU limit: run the largest golden articles in the deployed object before the route exists. Then the storage: one Durable Object, one KV namespace, nothing with a payment card. #2843 and #2844 must be finished and the refreshed packs published before the first sweep. Alert on `status.json`: no full sweep for 12 hours.
+- **#940 (app).** Section 2, section 3 and decisions 15 to 21. The file gets its own background job; the existing daily job keeps its name and does awards, other sports and live search players, because installed apps have it scheduled with `KEEP`. Both write a pin's snapshot: update only their own part of it, in one transaction. Read `stats_revid` from the packs as optional. iOS decides when background work runs, so an alert can take a day there; the morning alert can be a local notification scheduled for 08:00.
