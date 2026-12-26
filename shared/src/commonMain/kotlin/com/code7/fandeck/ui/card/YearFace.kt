@@ -227,7 +227,7 @@ private fun National(
     val parts = mutableListOf(spellYears(spell))
     for (key in statKeys) {
         val value = spell.stats[key.key] ?: continue
-        parts += stringResource(Res.string.card_stat_inline, value, key.label.lowercase())
+        parts += stringResource(Res.string.card_stat_inline, value, statLabel(key.label, value).lowercase())
     }
     Column(Modifier.padding(top = 6.dp)) {
         OneLine(spell.teamName, 8.4.dp, CardColors.PaleInk, FontWeight.Black)
