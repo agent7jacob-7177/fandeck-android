@@ -1154,3 +1154,35 @@ def test_review_actor_allows_neutral_names(review):
     ath = _athlete_with_all_comp()
     ath["review"] = review
     assert v._validate_athlete(ath, "a.json") == []
+
+
+# ── stats_revid validation ─────────────────────────────────────────────────
+
+
+def test_stats_revid_accepted_as_integer():
+    """validate.py accepts stats_revid as an integer on an athlete."""
+    ath = _athlete_with_all_comp()
+    ath["stats_revid"] = 12345
+    assert v._validate_athlete(ath, "a.json") == []
+
+
+def test_stats_revid_rejected_as_string():
+    """validate.py rejects stats_revid as a string."""
+    ath = _athlete_with_all_comp()
+    ath["stats_revid"] = "12345"
+    problems = v._validate_athlete(ath, "a.json")
+    assert any("stats_revid" in p for p in problems)
+
+
+def test_stats_revid_rejected_as_boolean():
+    """validate.py rejects stats_revid as a boolean."""
+    ath = _athlete_with_all_comp()
+    ath["stats_revid"] = True
+    problems = v._validate_athlete(ath, "a.json")
+    assert any("stats_revid" in p for p in problems)
+
+
+def test_stats_revid_optional():
+    """validate.py does not require stats_revid."""
+    ath = _athlete_with_all_comp()
+    assert v._validate_athlete(ath, "a.json") == []

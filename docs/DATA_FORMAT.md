@@ -252,8 +252,9 @@ The shape of an extra pack file (4a), for a pack listed in `sport_packs`. `pack_
 | `review` | Review | pack only | |
 | `team` | string | extra packs: yes; otherwise no | The team this pack lists the athlete for, as a display name, e.g. "Argentina". In the World Cup 2026 pack, the national team's country name. The app's deck filter groups by it, exactly as written |
 | `squad_number` | integer | no | Shirt number in that team's squad, 1 to 99. Left out when not known |
-| `all_competitions` | AllCompetitions | no | Career totals across all club competitions plus senior international. Soccer only |
-| `plays` | string | no | Tennis only: `Right-handed` or `Left-handed`; the card shows it before the country |
+|| `all_competitions` | AllCompetitions | no | Career totals across all club competitions plus senior international. Soccer only |
+|| `stats_revid` | integer | no | The revision the running club and national spells were last read from. Set whenever refresh_totals.py reads and matches them, even when no number changed. `build_pack.py` carries the override entry's `revid` for featured players; for others, the draft's `stats_revid`. |
+|| `plays` | string | no | Tennis only: `Right-handed` or `Left-handed`; the card shows it before the country |
 | `career_stats` | array of CareerStats | no | Numbers by scope, for the five sports other than soccer (section 5b). Left out when there are none |
 
 **The sport of a card comes from the player list** (`content/lists/<sport>.csv`), never from Wikidata. A person can be an athlete in two sports on Wikidata (Patrick Mahomes) and is then one card in each list's sport, with that sport's `positions` and `career_stats` only.

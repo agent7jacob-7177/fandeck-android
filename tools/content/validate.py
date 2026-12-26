@@ -274,7 +274,13 @@ def _validate_athlete(athlete: dict, path: str | Path) -> list[str]:
     if "all_competitions" in athlete:
         problems.extend(_validate_all_competitions(athlete, path))
 
-    # career_stats (optional, non-soccer sports; DATA_FORMAT 5b)
+    # stats_revid (optional, DATA_FORMAT section 4: the revision the running spells were last read from)
+    if "stats_revid" in athlete:
+        revid = athlete["stats_revid"]
+        if isinstance(revid, bool) or not isinstance(revid, int):
+            problems.append(f"{path}: 'stats_revid' must be an integer")
+
+    # career_stats (optional, non-soccer sports; DATA_FORMAT section 5b)
     if "career_stats" in athlete:
         problems.extend(_validate_career_stats(athlete, path))
 

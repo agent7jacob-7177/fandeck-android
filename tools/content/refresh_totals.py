@@ -2,16 +2,21 @@
 """Refresh the all-competitions totals from English Wikipedia (tasks 1824, 1831).
 
 Usage:
-    python3 tools/content/refresh_totals.py [--all] [--dry-run] [--max-goals N] [--max-apps N] [--pages DIR]
+    python3 tools/content/refresh_totals.py [--all] [--dry-run] [--max-goals N] [--max-apps N]
+        [--first-reading] [--pages DIR]
 
 Without --all: the featured soccer players. With --all: every drafted soccer player of every pack.
 Reads each player's current article and updates, only when a number changed:
 - `all_competitions` in content/athletes/<dir>/<qid>.json (career table, all_competitions.py). A player
   without the block gets one when the table has the league and country split and no missing seasons;
-- for featured players, the running club and national spell in content/overrides/soccer.json (infobox).
+- for featured players, the running club and national spell in content/overrides/soccer.json (infobox);
+- for all drafted players with --all, the running club and national spell in the athlete file itself.
 
 A value that goes down, jumps by more than the limits or can't be read any more is held: the old one stays.
 Prints one line per change; HELD lines name the featured players, other players are only counted.
+--first-reading: the first reading of a spell that still has Wikidata's numbers may differ by more than
+the limits. Accepts such a rise once (only for spells whose stats_revid is 0 / not yet set from Wikipedia)
+and prints each one. A number that goes down stays held and is printed.
 --pages reads DIR/<qid>.json (fetch_many entries) instead of the network.
 Rebuild with build_pack.py (and rebuild_extras.py after --all) when anything changed.
 Exit code: 0 = no change, 10 = files changed, 1 = error. HELD lines can come with 0 or 10.
@@ -72,26 +77,38 @@ def league_from_table(row: dict, wikitext: str) -> dict | None:
     return table if near_all and nearer else None
 
 
-def refresh_spells(athlete: dict, entry: dict, wiki: dict, limits: tuple[int, int]) -> tuple[list[str], list[str]]:
-    """Update the override ops of the running club and national spell in `entry`. Returns (changes, held)."""
+def refresh_spells(athlete: dict, entry: dict, wiki: dict, limits: tuple[int, int],
+                   first_reading: bool = False, is_featured: bool = True) -> tuple[list[str], list[str]]:
+    """Update the override ops of the running club and national spell in `entry`. Returns (changes, held).
+
+    When `is_featured` is False, the spells are in `athlete["teams"]` directly and the entry is ignored.
+    `first_reading` accepts a rise beyond the limits once for spells that have never been read from Wikipedia.
+    """
     changes: list[str] = []
     held: list[str] = []
     box = cs.parse_infobox(wiki["wikitext"])
-    teams = apply_overrides(athlete, entry)["teams"]
+    teams = apply_overrides(athlete, entry)["teams"] if is_featured else athlete.get("teams", [])
     for kind, rows, update_key in (("club", box["clubs"], "club_update"), ("national", box["national"], "national_update")):
         row = running_row(rows)
         spells = [t for t in teams if t["kind"] == kind and not t.get("end")]
         if row is None or len(spells) != 1:
             continue
         spell = spells[0]
-        op = next((o for o in entry["teams"] if o["op"] == "update"
-                   and all(o["match"].get(k) == spell.get(k) for k in ("team_id", "kind", "start"))), None)
-        # The start year ties the infobox row to the spell: after a transfer they differ until the draft is redone.
-        if op is None or not row["years"].startswith((spell.get("start") or "?")[:4]):
-            continue
+        if is_featured:
+            op = next((o for o in entry["teams"] if o["op"] == "update"
+                       and all(o["match"].get(k) == spell.get(k) for k in ("team_id", "kind", "start"))), None)
+            # The start year ties the infobox row to the spell: after a transfer they differ until the draft is redone.
+            if op is None or not row["years"].startswith((spell.get("start") or "?")[:4]):
+                continue
+        else:
+            op = None  # not used; we edit the spell in-place below
+
         new = {"appearances": row["apps"], "goals": row["goals"]}
         old = spell["stats"]
         if new == old:
+            # No number changed: set stats_revid so the pack knows we read this revision.
+            if athlete.get("stats_revid") != wiki["revid"]:
+                athlete["stats_revid"] = wiki["revid"]
             continue
         label = f"{athlete['name']} {spell['team_name']}"
         reason = hold_reason(old, new, *limits)
@@ -107,12 +124,38 @@ def refresh_spells(athlete: dict, entry: dict, wiki: dict, limits: tuple[int, in
             note = (f"career table, league {table['apps']}/{table['goals']}: the infobox row {row['apps']}/{row['goals']} "
                     "counts all competitions; running spell, refresh_totals.py")
         if reason:
+            # first_reading: accept a rise once for spells never read from Wikipedia
+            if first_reading and not is_featured:
+                stats_revid = athlete.get("stats_revid", 0)
+                if stats_revid == 0:
+                    step = new.get("goals", 0) - old.get("goals", 0)
+                    step_apps = new.get("appearances", 0) - old.get("appearances", 0)
+                    if step > 0 or step_apps > 0:
+                        # Accept the rise once
+                        if is_featured:
+                            op["stats"] = new
+                            op["as_of"] = as_of or wiki["timestamp"][:10]
+                            op["note"] = note
+                        else:
+                            spell["stats"] = dict(old, **new)
+                        athlete["stats_revid"] = wiki["revid"]
+                        changes.append(
+                            f"{label}: first reading {old.get('goals')} -> {new['goals']} goals, "
+                            f"{old.get('appearances')} -> {new['appearances']} apps")
+                        continue
             held.append(f"{label}: {reason}")
             continue
-        op["stats"] = new
-        op["as_of"] = as_of or wiki["timestamp"][:10]
-        op["note"] = note
-        changes.append(f"{label}: {old.get('goals')} -> {new['goals']} goals, {old.get('appearances')} -> {new['appearances']} apps")
+        if is_featured:
+            assert op is not None
+            op["stats"] = new
+            op["as_of"] = as_of or wiki["timestamp"][:10]
+            op["note"] = note
+        else:
+            spell["stats"] = dict(old, **new)
+        athlete["stats_revid"] = wiki["revid"]
+        changes.append(
+            f"{label}: {old.get('goals')} -> {new['goals']} goals, "
+            f"{old.get('appearances')} -> {new['appearances']} apps")
     if changes:
         entry.update(revid=wiki["revid"], revision_date=wiki["timestamp"][:10], retrieved=datetime.date.today().isoformat())
     return changes, held
@@ -124,7 +167,8 @@ def _card_goals(athlete: dict) -> int:
                if t.get("kind") in ac.CARD_STAT_KINDS and ac.is_senior_team(t.get("team_name", "")))
 
 
-def refresh_total(athlete: dict, wiki: dict, limits: tuple[int, int], known_league: int = 0) -> tuple[list[str], list[str]]:
+def refresh_total(athlete: dict, wiki: dict, limits: tuple[int, int], known_league: int = 0,
+                  first_reading: bool = False) -> tuple[list[str], list[str]]:
     """Update or add athlete["all_competitions"] in place. Returns (changes, held).
 
     `known_league`: league matches on the reviewed card, 0 when there is none.
@@ -140,11 +184,28 @@ def refresh_total(athlete: dict, wiki: dict, limits: tuple[int, int], known_leag
         return [], [f"{name}: {problem}"] if old else []
     new = ac.block(parsed)
     if old and all(new.get(k) == old.get(k) for k in ac.NUMBER_KEYS):
+        # No number changed: set stats_revid so the pack knows we read this revision.
+        if athlete.get("stats_revid") != wiki["revid"]:
+            athlete["stats_revid"] = wiki["revid"]
         return [], []
     reason = hold_reason(old, new, *limits) if old else None
     if reason:
+        # first_reading: accept a rise once for athletes never read from Wikipedia
+        if first_reading:
+            stats_revid = athlete.get("stats_revid", 0)
+            if stats_revid == 0:
+                assert old is not None
+                step = new.get("goals", 0) - old.get("goals", 0)
+                step_apps = new.get("appearances", 0) - old.get("appearances", 0)
+                if step > 0 or step_apps > 0:
+                    athlete["all_competitions"] = new
+                    athlete["stats_revid"] = wiki["revid"]
+                    before = f"{old['goals']} goals, {old.get('appearances')} apps"
+                    return [f"{name}: first reading all competitions {before} -> {new['goals']} goals, "
+                            f"{new['appearances']} apps (as of {new['as_of']})"], []
         return [], [f"{name}: all competitions {reason}"]
     athlete["all_competitions"] = new
+    athlete["stats_revid"] = wiki["revid"]
     before = f"{old['goals']} goals, {old.get('appearances')} apps" if old else "none"
     return [f"{name}: all competitions {before} -> {new['goals']} goals, {new['appearances']} apps (as of {new['as_of']})"], []
 
@@ -182,6 +243,8 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--dry-run", action="store_true")
     parser.add_argument("--max-goals", type=int, default=MAX_GOALS)
     parser.add_argument("--max-apps", type=int, default=MAX_APPS)
+    parser.add_argument("--first-reading", action="store_true",
+                        help="accept a rise beyond limits once for spells never read from Wikipedia")
     parser.add_argument("--pages", type=Path, help="folder with saved articles instead of the network")
     args = parser.parse_args(argv)
     limits = (args.max_goals, args.max_apps)
@@ -199,14 +262,25 @@ def main(argv: list[str] | None = None) -> int:
         if wiki is None:
             continue
         featured = path.parent == ATHLETES
-        new, waiting = refresh_total(athlete, wiki, limits, reviewed.get(athlete["id"], 0) if featured else 0)
+        new, waiting = refresh_total(athlete, wiki, limits, reviewed.get(athlete["id"], 0) if featured else 0,
+                                     first_reading=args.first_reading)
         if new and not args.dry_run:
             write_json(path, athlete)
         entry = overrides["athletes"].get(athlete["id"]) if featured else None
         if entry:
-            spells, spells_held = refresh_spells(athlete, entry, wiki, limits)
+            spells, spells_held = refresh_spells(athlete, entry, wiki, limits,
+                                                 first_reading=args.first_reading, is_featured=True)
             spells_changed = spells_changed or bool(spells)
             new, waiting = new + spells, waiting + spells_held
+        elif args.all and not featured:
+            # Non-featured player: refresh running spells in the athlete file itself
+            spells, spells_held = refresh_spells(athlete, {}, wiki, limits,
+                                                 first_reading=args.first_reading, is_featured=False)
+            if spells or spells_held:
+                if not args.dry_run:
+                    write_json(path, athlete)
+                new += spells
+                waiting += spells_held
         changes += new
         if featured:
             held += waiting

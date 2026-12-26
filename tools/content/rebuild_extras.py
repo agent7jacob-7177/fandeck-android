@@ -23,7 +23,7 @@ from build_pack import ASSETS_DIR, INDEX_PATH, V1_DIR, _copy_to_assets, _load_js
 from overrides import apply_award_overrides, load_overrides  # noqa: E402
 
 ATHLETES = Path(__file__).resolve().parents[2] / "content" / "athletes"
-FIELDS = ("awards", "birth_place", "all_competitions")
+FIELDS = ("awards", "birth_place", "all_competitions", "stats_revid")
 
 
 def load_drafts(sport: str) -> dict[str, dict]:

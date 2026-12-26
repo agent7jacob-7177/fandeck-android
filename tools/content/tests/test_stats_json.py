@@ -119,3 +119,94 @@ def test_command_line(tmp_path):
                          capture_output=True, text=True)
     assert run.returncode == 0, run.stderr
     assert set(json.loads((tmp_path / "w.json").read_text())) == set(json.loads((tmp_path / "s.json").read_text())["players"])
+
+
+# ── stats_revid in record() and merge() ─────────────────────────────────────
+
+
+def test_record_carries_stats_revid():
+    """record() carries stats_revid from the athlete."""
+    athlete = {"id": "Q1", "teams": [
+        {"team_id": "Q2", "team_name": "Club", "kind": "club", "start": "2020", "loan": False,
+         "stats": {"goals": 10, "appearances": 50}}
+    ], "stats_revid": 123}
+    entry = sj.record(athlete)
+    assert entry["stats_revid"] == 123
+
+
+def test_record_no_stats_revid_when_unset():
+    """record() leaves out stats_revid when it is not set."""
+    athlete = {"id": "Q1", "teams": [
+        {"team_id": "Q2", "team_name": "Club", "kind": "club", "start": "2020", "loan": False,
+         "stats": {"goals": 10, "appearances": 50}}
+    ]}
+    entry = sj.record(athlete)
+    assert "stats_revid" not in entry
+
+
+def test_merge_uses_higher_of_all_competitions_revid_and_stats_revid():
+    """merge() uses the higher of all_competitions.revid and stats_revid for the pack's revid."""
+    # pack has all_competitions.revid=100, stats_revid=200 → pack revid = 200
+    athlete = {"id": "Q1", "teams": [
+        {"team_id": "Q2", "team_name": "Club", "kind": "club", "start": "2020", "loan": False,
+         "stats": {"goals": 10, "appearances": 50}}
+    ], "all_competitions": {"goals": 50, "appearances": 100, "as_of": "2026-01-01", "revid": 100},
+               "stats_revid": 200}
+    entry = {"revid": 150, "teams": [{"i": "Q3", "s": "2026", "a": 1, "g": 1}]}
+    merged = sj.merge(athlete, entry, {"Q3": "New club"})
+    # pack revid = max(100, 200) = 200 > 150 → pack wins
+    assert merged["teams"][-1]["team_name"] == "Club"  # file's teams are not carried
+    # Actually: pack wins, so the pack's athlete is returned unchanged
+    assert merged is athlete or merged["teams"][-1]["team_name"] == "Club"
+
+
+def test_merge_stats_revid_higher_than_all_competitions():
+    """When stats_revid > all_competitions.revid, stats_revid is used."""
+    athlete = {"id": "Q1", "teams": [
+        {"team_id": "Q2", "team_name": "Club", "kind": "club", "start": "2020", "loan": False,
+         "stats": {"goals": 10, "appearances": 50}}
+    ], "all_competitions": {"goals": 50, "appearances": 100, "as_of": "2026-01-01", "revid": 50},
+               "stats_revid": 200}
+    entry = {"revid": 100, "teams": [{"i": "Q3", "s": "2026", "a": 1, "g": 1}]}
+    merged = sj.merge(athlete, entry, {"Q3": "New club"})
+    # pack revid = max(50, 200) = 200 > 100 → pack wins
+    assert "teams" not in merged or merged["teams"][-1].get("team_name") == "Club"
+
+
+def test_merge_no_all_competitions_uses_stats_revid():
+    """When there is no all_competitions, stats_revid is used."""
+    athlete = {"id": "Q1", "teams": [
+        {"team_id": "Q2", "team_name": "Club", "kind": "club", "start": "2020", "loan": False,
+         "stats": {"goals": 10, "appearances": 50}}
+    ], "stats_revid": 300}
+    entry = {"revid": 200, "teams": [{"i": "Q3", "s": "2026", "a": 1, "g": 1}]}
+    merged = sj.merge(athlete, entry, {"Q3": "New club"})
+    # pack revid = max(0, 300) = 300 > 200 → pack wins
+    assert "teams" not in merged or merged["teams"][-1].get("team_name") == "Club"
+
+
+def test_merge_file_wins_when_higher():
+    """When the file's revid > pack's, the file's teams replace the pack's."""
+    athlete = {"id": "Q1", "teams": [
+        {"team_id": "Q2", "team_name": "Club", "kind": "club", "start": "2020", "loan": False,
+         "stats": {"goals": 10, "appearances": 50}}
+    ], "all_competitions": {"goals": 50, "appearances": 100, "as_of": "2026-01-01", "revid": 100},
+               "stats_revid": 50}
+    entry = {"revid": 200, "teams": [{"i": "Q3", "s": "2026", "a": 1, "g": 1}]}
+    merged = sj.merge(athlete, entry, {"Q3": "New club"})
+    # pack revid = max(100, 50) = 100 < 200 → file wins; file's teams replace pack's club/national teams
+    assert len(merged["teams"]) == 1
+    assert merged["teams"][0]["team_name"] == "New club"
+
+
+def test_merge_no_stats_revid_no_all_competitions():
+    """When neither all_competitions nor stats_revid exist, pack revid is 0."""
+    athlete = {"id": "Q1", "teams": [
+        {"team_id": "Q2", "team_name": "Club", "kind": "club", "start": "2020", "loan": False,
+         "stats": {"goals": 10, "appearances": 50}}
+    ]}
+    entry = {"revid": 1, "teams": [{"i": "Q3", "s": "2026", "a": 1, "g": 1}]}
+    merged = sj.merge(athlete, entry, {"Q3": "New club"})
+    # pack revid = max(0, 0) = 0 < 1 → file wins
+    assert len(merged["teams"]) == 1
+    assert merged["teams"][0]["team_name"] == "New club"

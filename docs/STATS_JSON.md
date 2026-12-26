@@ -48,8 +48,7 @@ So the file carries both, and the app treats them as **one unit** with the date 
 
 `stats_json.py` implements the same merge and totals in Python, and `--check` fails if any player's card would differ between file and pack.
 
-`stats_revid` (athlete, optional) is the revision the running spells were last read from. The packs and `stats_json.py` do not have it yet: #2843 adds it.
-Until then a pack stores a revision only in `all_competitions`, and for a player without that block (10 of the 60 featured players) any file entry with a `revid` wins, also over a newer pack.
+`stats_revid` (athlete, optional) is the revision the running spells were last read from. The packs carry it from the override entry's `revid` for featured players, and the draft's `stats_revid` for others. `stats_json.py` uses the higher one of `all_competitions.revid` and `stats_revid` for the pack's revid.
 
 ### Who is the source for what
 

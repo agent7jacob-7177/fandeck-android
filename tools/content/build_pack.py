@@ -460,6 +460,11 @@ def build_pack(sport: str, approve: bool = False) -> dict:
     overrides = load_overrides(sport, BASE / "content" / "overrides")
     approved_athletes = [apply_overrides(a, overrides.get(a["id"])) for a in approved_athletes]
     result["overridden"] = sum(1 for a in approved_athletes if a["id"] in overrides)
+    # stats_revid: for featured players, from the override entry's revid; for others, from the draft.
+    for ath in approved_athletes:
+        entry = overrides.get(ath["id"])
+        if entry and entry.get("revid"):
+            ath["stats_revid"] = entry["revid"]
     for name, lines in changes.items():
         print(f"Normalised {name}: " + "; ".join(lines))
     # The review page shows everything checked or approved; only approved athletes go in a pack
