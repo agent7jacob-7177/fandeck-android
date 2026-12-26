@@ -1,0 +1,42 @@
+appId: com.code7.fandeck
+---
+# env: NAME (a player of the bundled pack), QUERY (what to type: ASCII, finds that player first).
+# Searches, opens and closes the card, unless two were put down already or it is on the table.
+- runFlow:
+    when:
+      true: ${output.put < 2}
+    commands:
+      - runFlow:
+          when:
+            notVisible: ".*${NAME}, .*"
+          commands:
+            - tapOn:
+                id: "table-search-button"
+            - inputText: "${QUERY}"
+            - extendedWaitUntil:
+                visible:
+                  childOf:
+                    id: "search-result-0"
+                  text: ".*${NAME}.*"
+                timeout: 15000
+            - tapOn:
+                id: "search-result-0"
+            - extendedWaitUntil:
+                visible:
+                  id: "card-year-0"
+                timeout: 20000
+            - tapOn:
+                id: "card-close-button"
+            - extendedWaitUntil:
+                notVisible:
+                  id: "card-close-button"
+                timeout: 10000
+            # The table is there, with the card on it.
+            - extendedWaitUntil:
+                visible:
+                  id: "table-deck"
+                timeout: 10000
+            - assertNotVisible:
+                id: "search-field"
+            - assertVisible: ".*${NAME}, .*"
+            - evalScript: ${output.put = output.put + 1}

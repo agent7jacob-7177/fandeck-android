@@ -2,6 +2,7 @@ package com.code7.fandeck.ui.table
 
 import com.code7.fandeck.data.user.TableSpot
 import com.code7.fandeck.domain.table.LayoutConfig
+import com.code7.fandeck.domain.table.evenSlots
 import com.code7.fandeck.domain.table.layoutTable
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertTrue
@@ -330,5 +331,17 @@ class TableGeometryTest {
 
         assertTrue(clear.column to clear.row != free.column to free.row)
         assertTrue(clear.row < TableGeometry.rows(12, area))
+    }
+
+    @Test
+    fun `a given up place is counted in the places, also with more cards on the grid`() {
+        val area = TableArea(411f, 891f, columns = 4)
+        val givenUp = evenSlots(5, 4)[3]
+        val extra = TableSamples.cards(count = 1).single().copy(slot = givenUp.second * 4 + givenUp.first)
+
+        val box =
+            TableGeometry.landingBoxes(emptyList(), listOf(extra), 5L, area, count = 8, givenUp = listOf(3), places = 5)
+
+        assertTrue(box.single().column to box.single().row != givenUp)
     }
 }

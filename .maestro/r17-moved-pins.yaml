@@ -153,6 +153,72 @@ tags:
       id: "card-close-button"
     timeout: 10000
 
+# Two players who are not on the table: search, open the card, close it, which puts it down on the
+# table with its moved pins. Crashed before task 2783. The deal is random, so the first two of the
+# names below that are not on it are used.
+- evalScript: ${output.put = 0}
+- runFlow:
+    file: common/put-down-searched.yaml
+    env:
+      NAME: "Lionel Messi"
+      QUERY: "Messi"
+- runFlow:
+    file: common/put-down-searched.yaml
+    env:
+      NAME: "Harry Kane"
+      QUERY: "Kane"
+- runFlow:
+    file: common/put-down-searched.yaml
+    env:
+      NAME: "Mohamed Salah"
+      QUERY: "Salah"
+- runFlow:
+    file: common/put-down-searched.yaml
+    env:
+      NAME: "Sam Kerr"
+      QUERY: "Kerr"
+- runFlow:
+    file: common/put-down-searched.yaml
+    env:
+      NAME: "Kylian Mbappé"
+      QUERY: "Mbappe"
+- runFlow:
+    file: common/put-down-searched.yaml
+    env:
+      NAME: "Erling Haaland"
+      QUERY: "Haaland"
+- runFlow:
+    file: common/put-down-searched.yaml
+    env:
+      NAME: "Lucy Bronze"
+      QUERY: "Bronze"
+- runFlow:
+    file: common/put-down-searched.yaml
+    env:
+      NAME: "Thierry Henry"
+      QUERY: "Henry"
+- runFlow:
+    file: common/put-down-searched.yaml
+    env:
+      NAME: "Mia Hamm"
+      QUERY: "Hamm"
+- runFlow:
+    file: common/put-down-searched.yaml
+    env:
+      NAME: "Zinedine Zidane"
+      QUERY: "Zidane"
+- runFlow:
+    file: common/put-down-searched.yaml
+    env:
+      NAME: "Ada Hegerberg"
+      QUERY: "Hegerberg"
+- runFlow:
+    file: common/put-down-searched.yaml
+    env:
+      NAME: "Diego Maradona"
+      QUERY: "Maradona"
+- assertTrue: ${output.put == 2}
+
 # Restart: the pin is there, and a deal still has more cards than the limit.
 - stopApp
 - launchApp:

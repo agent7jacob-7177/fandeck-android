@@ -360,21 +360,23 @@ Test ids are `Modifier.testTag` names in kebab case, prefixed by screen (`table-
 1. Note how many cards a deal has. Pin four of them (the permission is asked once).
 2. Drag all four into the bottom left corner, on top of each other.
 3. Deal again. Tap the top card of the pile, then close it.
-4. Restart the app and deal again.
-5. Unpin the top card of the pile and close it. Tap it again, also after opening search and coming back.
-6. Deal again.
-7. (Android) Rotate with moved pins and rotate back.
+4. Search a player who is not on the table, open the card and close it. Do it for a second player.
+5. Restart the app and deal again.
+6. Unpin the top card of the pile and close it. Tap it again, also after opening search and coming back.
+7. Deal again.
+8. (Android) Rotate with moved pins and rotate back.
 
 **Expected**
 - After the pins are moved a deal has more cards than before, so more unpinned ones than the old limit less the pins.
 - No new card buries a moved pin: at least half of what shows of it from under other pins stays in view.
 - The top pinned card is still in the corner and opens. After the restart the pins are there and the deal still has more cards.
+- Each searched card lands on the table, the same size as the others, and the app does not crash (task 2783).
 - The unpinned card stays where it lies until the next deal, then it is gone from the corner.
 - Rotating loses no card and deals none.
 
 **Platform:** the same on both. The flow hides the "Dealt for you" banner first: with it the table holds fewer cards (16 instead of 20 on the API 35 phone), which would blur the count.
 **Tablet/iPad:** nothing extra.
-**Covered by:** `TableMovedPinsViewModelTest`, `TableMovedPinsScreenTest`, `TableMovedPinsRotationTest`, `TableMovedPinsScreenshotTest`, `TablePlacesTest`, `TablePinsInSightTest`, `FreePlacesTest`, `PinsInSightTest`. Flow: `.maestro/r17-moved-pins.yaml`; Android rotation: `scripts/moved-pins-rotate.sh`, run after the flow.
+**Covered by:** `TableMovedPinsViewModelTest`, `TableMovedPinsScreenTest`, `TableMovedPinsRotationTest`, `TableMovedPinsScreenshotTest`, `TablePlacesTest`, `TablePinsInSightTest`, `TablePutDownScreenTest`, `TableRandomActionsTest`, `FreePlacesTest`, `PinsInSightTest`. Flow: `.maestro/r17-moved-pins.yaml`; Android rotation: `scripts/moved-pins-rotate.sh`, run after the flow.
 
 ## Smoke checklist
 

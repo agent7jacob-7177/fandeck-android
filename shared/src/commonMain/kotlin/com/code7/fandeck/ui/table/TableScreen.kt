@@ -509,13 +509,15 @@ internal object TableGeometry {
         places: Int? = null,
     ): List<CardBox> {
         if (cards.isEmpty() || area.width <= 0f || area.height <= 0f) return emptyList()
+        val cardWidth = cardWidth(count, area)
+        // A card that rested on a larger table may lie off this one: it is laid out anew (task 2783).
+        val onTable = kept.filterValues { centredOn(it, cardWidth, area) }
         val cells =
             if (places == null) {
-                pinnedCells(cards, kept, area, count)
+                pinnedCells(cards, onTable, area, count)
             } else {
                 placedCells(cards, area, count, places)
             }
-        val cardWidth = cardWidth(count, area)
         val columnWidth = area.width / area.columns
         val placements: Map<Int, CardPlacement> =
             layoutTable(
@@ -530,7 +532,7 @@ internal object TableGeometry {
             ).associateBy { it.index }
         return cards.mapIndexed { index, card ->
             val placement = placements.getValue(index)
-            val rested = kept[card.athlete.key]?.takeIf { card.pinned }
+            val rested = onTable[card.athlete.key]?.takeIf { card.pinned }
             if (card.offGrid != null) {
                 offGridBox(card.offGrid, rested?.rotation ?: placement.rotation, cardWidth, area)
             } else {
@@ -548,6 +550,15 @@ internal object TableGeometry {
             }
         }
     }
+
+    /** Whether the middle of a card of [cardWidth] in [box] is on the table. */
+    private fun centredOn(
+        box: CardBox,
+        cardWidth: Float,
+        area: TableArea,
+    ): Boolean =
+        box.x + cardWidth / 2 in 0f..area.width &&
+            box.y + cardWidth * TableSpec.CARD_ASPECT / 2 in 0f..area.height
 
     /** The cells of the pinned cards that keep one, by card index; `layoutTable` fills the rest. */
     private fun pinnedCells(
@@ -643,7 +654,8 @@ internal object TableGeometry {
      * 7). `layoutTable` places each one with every other card held in its slot, so nothing moves.
      * A slot mostly under a moved pin ([covers]), or one the deal [givenUp] to keep such a pin in
      * sight (task 2565), is taken only when no other is free, and a moved pin put down lies at its
-     * spot (task 2518). [count] is the grid's size.
+     * spot (task 2518). [count] is the grid's size, and [places] the deal's places, which [givenUp]
+     * counts in. [count] is not the number of cards: moved pins take no place (task 2783).
      */
     fun landingBoxes(
         dealt: List<CardBox>,
@@ -653,6 +665,7 @@ internal object TableGeometry {
         count: Int = dealt.size + extras.size,
         covers: List<PlaceRect> = emptyList(),
         givenUp: List<Int> = emptyList(),
+        places: Int = count,
     ): List<CardBox> {
         if (extras.isEmpty() || area.width <= 0f || area.height <= 0f) return emptyList()
         val total = count
@@ -660,8 +673,8 @@ internal object TableGeometry {
         val columnWidth = area.width / area.columns
         val rows = rows(total, area)
         val boxes = dealt.toMutableList()
-        val grid = evenSlots(total, area.columns)
-        val covered = coveredCells(covers, total, area) + givenUp.mapNotNull { grid.getOrNull(it) }
+        val dealGrid = evenSlots(places, area.columns)
+        val covered = coveredCells(covers, total, area) + givenUp.map { dealGrid[it] }
         extras.forEach { card ->
             if (card.offGrid != null) {
                 boxes += offGridBox(card.offGrid, 0f, cardWidth, area)
@@ -672,9 +685,18 @@ internal object TableGeometry {
             val slot = if (clear.second < rows) clear else freeSlot(card.slot, taken, rows, area.columns)
             val index = boxes.size
             val held = boxes.mapIndexed { i, box -> i to (box.column to box.row) }.toMap() + (index to slot)
+            // Every card up to this one is laid out; `total` still sets the slot height, so the size.
             val placement =
-                layoutTable(total, area.width, area.height, seed, held, LayoutConfig(area.columns), area.bottom)
-                    .first { it.index == index }
+                layoutTable(
+                    maxOf(total, index + 1),
+                    area.width,
+                    area.height,
+                    seed,
+                    held,
+                    LayoutConfig(area.columns),
+                    area.bottom,
+                    places = total,
+                ).first { it.index == index }
             boxes +=
                 CardBox(
                     insideEdges(placement.x + (columnWidth - cardWidth) / 2, placement.rotation, cardWidth, area),
@@ -1309,11 +1331,7 @@ private fun DealtCards(
         }
     // Cards put down from the overlay since the deal, each in a free slot; the dealt cards stay put.
     val extras = state.cards.drop(state.dealtCount)
-    val landed =
-        remember(deal, extras.map { it.athlete.key }) {
-            val covers = movedPinRects(state, total, area)
-            TableGeometry.landingBoxes(deal.boxes, extras, state.seed, area, total, covers, state.givenUp)
-        }
+    val landed = remember(deal, extras.map { it.athlete.key }) { landedBoxes(state, deal.boxes, total, area) }
     val dealt = DealLayout(deal.boxes + landed, deal.stayed)
     state.cards.zip(dealt.boxes).forEach { (card, box) -> if (card.pinned) resting[card.athlete.key] = box }
     ReportTilts(resting, actions.grid.tilts)
@@ -1356,6 +1374,24 @@ private fun ReportTilts(
     val tilts = resting.mapValues { it.value.rotation }
     LaunchedEffect(tilts) { report(tilts) }
 }
+
+/** Where the cards put down since the deal lie, on a grid of [total] beside the [dealt] ones. */
+private fun landedBoxes(
+    state: TableUiState.Dealt,
+    dealt: List<CardBox>,
+    total: Int,
+    area: TableArea,
+): List<CardBox> =
+    TableGeometry.landingBoxes(
+        dealt,
+        state.cards.drop(state.dealtCount),
+        state.seed,
+        area,
+        total,
+        covers = movedPinRects(state, total, area),
+        givenUp = state.givenUp,
+        places = state.places ?: total,
+    )
 
 /** Where the pins that take no grid place lie now, on a grid of [count] (task 2518). */
 private fun movedPinRects(
