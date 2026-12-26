@@ -51,12 +51,12 @@ jobs:
           if [ -z "$files" ]; then
             run=true; why="no file list ($EVENT): run"
           elif [ "$MODE" = only-matching ]; then
-            if printf '%s\n' "$files" | grep -Eq "$PATTERN"; then run=true; why="relevant files changed"; else run=false; why="no relevant files changed"; fi
+            if grep -Eq "$PATTERN" <<< "$files"; then run=true; why="relevant files changed"; else run=false; why="no relevant files changed"; fi
           else
-            if printf '%s\n' "$files" | grep -Evq "$PATTERN"; then run=true; why="non-docs files changed"; else run=false; why="docs-only change"; fi
+            if grep -Evq "$PATTERN" <<< "$files"; then run=true; why="non-docs files changed"; else run=false; why="docs-only change"; fi
           fi
           echo "run=$run" >> "$GITHUB_OUTPUT"
-          { echo "### changes: run=$run ($why)"; echo '```'; printf '%s\n' "$files" | head -50; echo '```'; } >> "$GITHUB_STEP_SUMMARY"
+          { echo "### changes: run=$run ($why)"; echo '```'; head -50 <<< "$files"; echo '```'; } >> "$GITHUB_STEP_SUMMARY"
 
   instrumented:
     needs: changes
