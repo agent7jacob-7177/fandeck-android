@@ -1,6 +1,7 @@
 package com.code7.fandeck.ui.platform
 
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.DisposableEffect
 import androidx.compose.ui.ExperimentalComposeUiApi
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.LocalWindowInfo
@@ -31,6 +32,30 @@ actual val blurSupported: Boolean = true
 actual fun smallestScreenWidthDp(): Int {
     val size = LocalWindowInfo.current.containerSize
     return (min(size.width, size.height) / LocalDensity.current.density).roundToInt()
+}
+
+/**
+ * What the app shell's view controller shows in the status bar: it reads [light] and is told of a
+ * change through [onChange]. SwiftUI's own host does not ask a child for a style, so the shell is UIKit.
+ */
+object IosStatusBar {
+    var light: Boolean = false
+        private set
+
+    var onChange: (() -> Unit)? = null
+
+    internal fun show(light: Boolean) {
+        this.light = light
+        onChange?.invoke()
+    }
+}
+
+@Composable
+actual fun LightStatusBarContent() {
+    DisposableEffect(Unit) {
+        IosStatusBar.show(true)
+        onDispose { IosStatusBar.show(false) }
+    }
 }
 
 /** Bold for `<b>…</b>`; other tags are not used by the app's strings and are dropped. */

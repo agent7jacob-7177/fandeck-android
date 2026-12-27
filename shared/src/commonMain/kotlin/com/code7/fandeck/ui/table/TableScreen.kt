@@ -154,6 +154,7 @@ import com.code7.fandeck.ui.pin.PinHost
 import com.code7.fandeck.ui.pin.PinSource
 import com.code7.fandeck.ui.pin.PinState
 import com.code7.fandeck.ui.pin.pinActionLabel
+import com.code7.fandeck.ui.platform.LightStatusBarContent
 import com.code7.fandeck.ui.platform.blurSupported
 import com.code7.fandeck.ui.platform.boldHtml
 import com.code7.fandeck.ui.platform.smallestScreenWidthDp
@@ -906,7 +907,7 @@ private fun TableWithSheets(
     val spots = remember { mutableStateMapOf<String, CardSpot>() }
     var origin by remember { mutableStateOf<CardSpot?>(null) }
     val liftedId = liftedId(overlay)
-    SideEffect { viewModel.lifted = overlay != CardOverlayUiState.Closed }
+    OverTableEffects(viewModel, overlay, searching = search != null)
     val closingId = (overlay as? CardOverlayUiState.Open)?.takeIf { it.closing }?.athlete?.key
     var why by rememberSaveable { mutableStateOf(false) }
     InterestSheetHost(interestSheet(state).takeIf { why }, viewModel::resetInterests, { why = false }, reduceMotion) {
@@ -958,6 +959,19 @@ private fun TableWithSheets(
             }
         }
     }
+}
+
+/** Tells [viewModel] of a lifted card, and keeps the status bar readable over the card and over search. */
+@Composable
+private fun OverTableEffects(
+    viewModel: TableViewModel,
+    overlay: CardOverlayUiState,
+    searching: Boolean,
+) {
+    val lifted = overlay != CardOverlayUiState.Closed
+    SideEffect { viewModel.lifted = lifted }
+    // Both lie on a dark backdrop in either theme (task 2914).
+    if (searching || lifted) LightStatusBarContent()
 }
 
 /** [search], if it is open, over the table; [openCard] lifts a result from where it lay. */
