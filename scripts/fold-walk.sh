@@ -12,8 +12,8 @@
 #   GPU            the emulator's -gpu mode (default swiftshader_indirect)
 # Needs python3. The emulator is started without a window, and stopped at the end.
 #
-# A fold is the emulator's hinge sensor. Each change is read back: the device state and the display
-# that is on. Cards are known by the player's name. A card wholly under others is not in the UI dump,
+# A fold is the emulator's hinge sensor. Each change is read back: the device state, the display
+# that is on and the window manager's size. Cards are known by the player's name. A card wholly under others is not in the UI dump,
 # so it counts as missing.
 #
 # Exit: 0 all checks passed, 1 a check failed, 2 the emulator or a fold failed, 3 the first start
@@ -231,7 +231,8 @@ posture() {
     adb emu sensor set hinge-angle0 "$angle" >/dev/null || die 2 "the console refused hinge angle $angle"
     for i in $(seq 40); do
         got=$(displays | awk '$4 == "ON" { print $1, $2, $3 }')
-        if [ "$(sh_ cmd device_state print-state)" = "$state" ] && [ "$got" = "$want" ]; then
+        if [ "$(sh_ cmd device_state print-state)" = "$state" ] && [ "$got" = "$want" ] &&
+            [[ $(sh_ wm size) == *"Physical size: $(cut -d' ' -f2 <<<"$want")x$(cut -d' ' -f3 <<<"$want")"* ]]; then
             read -r DISPLAY_ID WIDTH HEIGHT <<<"$got"
             DENSITY=$(sh_ wm density | awk 'END { print $NF }')
             echo "  fold: hinge $angle -> device state $state, display ${WIDTH}x$HEIGHT on"
@@ -239,7 +240,7 @@ posture() {
         fi
         sleep 0.5
     done
-    die 2 "hinge $angle: device state $(sh_ cmd device_state print-state), display on '$got', wanted state $state and '$want'"
+    die 2 "hinge $angle: device state $(sh_ cmd device_state print-state), display on '$got', $(sh_ wm size | head -1), wanted state $state and '$want'"
 }
 
 # The dump of the current screen, retried: the app may be busy or between two windows.

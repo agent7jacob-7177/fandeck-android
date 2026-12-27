@@ -420,7 +420,7 @@ Android, on a foldable AVD with `hw.sensor.hinge=yes` (a book-style one, for exa
 scripts/fold-walk.sh <avd> [output folder]
 ```
 
-It builds the debug APK (or takes `APK=`), starts the emulator without a window, passes the first-start sport picker, and stops the emulator at the end. A fold is `adb emu sensor set hinge-angle0 <0|90|180>`, read back from `cmd device_state` and the size of the display that is on. `STEPS="2 4"` runs only those steps. It exits non-zero if any check fails. Run it under an emulator lease; a full run takes about 10 minutes.
+It builds the debug APK (or takes `APK=`), starts the emulator without a window, passes the first-start sport picker, and stops the emulator at the end. A fold is `adb emu sensor set hinge-angle0 <0|90|180>`, read back from `cmd device_state`, the display that is on and `wm size`. `STEPS="2 4"` runs only those steps. It exits non-zero if any check fails. Run it under an emulator lease; a full run takes about 10 minutes.
 
 Steps 1 to 3 use the AVD's own cover and also a flip phone's cover (`wm size 948x1048`, `wm density 320`: 474x524 dp).
 
