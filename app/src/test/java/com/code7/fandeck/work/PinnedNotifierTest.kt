@@ -57,6 +57,22 @@ class PinnedNotifierTest {
     )
 
     @Test
+    fun aRiseOfTheTotalsAndANewClubHaveTheirTexts() {
+        val changes =
+            listOf(
+                StatsChange.TeamAdded("Real Madrid CF"),
+                StatsChange.TotalChanged("appearances", 401, 402),
+                StatsChange.TotalChanged("goals", 97, 99),
+            )
+        notifier.post(pin("Q1", "A Player", "soccer"), changes)
+
+        val posted = shadowOf(notifications).allNotifications.single()
+        assertEquals("A Player has new numbers", title(posted))
+        assertEquals("New team: Real Madrid CF\n402 appearances (+1)\n99 goals (+2)", body(posted))
+        assertEquals("+2 goals", notifier.badge(changes))
+    }
+
+    @Test
     fun countKeyShowsDifferenceInLineAndBadge() {
         val changes = listOf(StatsChange.CareerStatChanged("Test", "runs", "9016", "9230"))
         notifier.post(pin("Q213854", "Virat Kohli", "cricket"), changes)

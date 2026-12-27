@@ -18,10 +18,13 @@ import com.code7.fandeck.ui.pin.PinState
 import com.code7.fandeck.ui.pin.PinStepper
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.delay
+import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.combine
+import kotlinx.coroutines.flow.emptyFlow
+import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
@@ -66,6 +69,8 @@ sealed interface CardOverlayUiState {
  * [dwellMillis] also records a dwell signal, once per opening.
  *
  * [loadAthlete] returns the athlete (featured pack first, then live) or null when it can't be had.
+ * When [newNumbers] emits, a new `stats.json` is merged into the packs, and an open pack card takes what
+ * [packAthlete] then has.
  */
 class CardOverlayViewModel(
     private val loadAthlete: suspend (String) -> Athlete?,
@@ -73,6 +78,8 @@ class CardOverlayViewModel(
     private val user: UserRepository,
     private val interests: InterestRepository,
     private val dwellMillis: Long = DWELL_MILLIS,
+    newNumbers: Flow<Unit> = emptyFlow(),
+    private val packAthlete: (String) -> Athlete? = { null },
 ) : ViewModel() {
     private val card = MutableStateFlow<CardOverlayUiState>(CardOverlayUiState.Closed)
     private var opening: Job? = null
@@ -93,6 +100,10 @@ class CardOverlayViewModel(
             }
         }.stateIn(viewModelScope, SharingStarted.Eagerly, CardOverlayUiState.Closed)
 
+    init {
+        viewModelScope.launch { newNumbers.collect { takeNewNumbers() } }
+    }
+
     /**
      * Lifts the card named by [id], a `CardKey` (a bare QID for soccer). Does nothing while another card is open.
      * [fromAlert] is true for a card opened from a tapped alert.
@@ -111,10 +122,8 @@ class CardOverlayViewModel(
                     return@launch
                 }
                 val config = sport(athlete.sport)
-                // Without teams (tennis) the titles are the career, so the rail names them; others count them.
-                val listAwards = athlete.teams.isEmpty() && config?.teamStatKeys?.isEmpty() == true
                 val entries = TimelineBuilder.build(athlete)
-                val rows = railRows(entries, listAwards)
+                val rows = railRows(entries, listAwards(athlete, config))
                 val marks = cardMarks(athlete, config, entries, rows, user.recordedChanges(athlete.id))
                 card.value =
                     CardOverlayUiState.Open(
@@ -136,6 +145,31 @@ class CardOverlayViewModel(
                 interests.record(athlete, Signal.OPEN)
             }
     }
+
+    // The card stays up and turned as it is; only what it shows is the new athlete's.
+    private suspend fun takeNewNumbers() {
+        // A card being lifted may have been read before the new file: it is taken again once it is up.
+        card.first { it !is CardOverlayUiState.Loading }
+        val current = card.value as? CardOverlayUiState.Open ?: return
+        val athlete = packAthlete(current.athlete.key)?.takeIf { it != current.athlete } ?: return
+        val entries = TimelineBuilder.build(athlete)
+        val rows = railRows(entries, listAwards(athlete, current.sport))
+        val marks = cardMarks(athlete, current.sport, entries, rows, user.recordedChanges(athlete.id))
+        card.update { shown ->
+            if (shown is CardOverlayUiState.Open && shown.athlete.key == athlete.key && !shown.closing) {
+                val year = shown.year?.takeIf { year -> rows.any { it.year == year } }
+                shown.copy(athlete = athlete, rows = rows, year = year, marks = marks)
+            } else {
+                shown
+            }
+        }
+    }
+
+    // Without teams (tennis) the titles are the career, so the rail names them; others count them.
+    private fun listAwards(
+        athlete: Athlete,
+        sport: SportConfig?,
+    ) = athlete.teams.isEmpty() && sport?.teamStatKeys?.isEmpty() == true
 
     /**
      * An alert for the card that is already up: shows what was recorded since it opened and lets

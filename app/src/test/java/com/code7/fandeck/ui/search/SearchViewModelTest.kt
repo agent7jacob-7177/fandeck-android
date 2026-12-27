@@ -1,6 +1,7 @@
 package com.code7.fandeck.ui.search
 
 import com.code7.fandeck.data.model.Athlete
+import com.code7.fandeck.data.model.TeamKind
 import com.code7.fandeck.data.wikidata.SearchHit
 import com.code7.fandeck.ui.RepositoryHarness
 import com.code7.fandeck.ui.until
@@ -180,6 +181,25 @@ class SearchViewModelTest {
             val results = vm.state.value.status as SearchUiState.Status.Results
             assertEquals(results.featuredIds, results.athletes.keys)
             assertEquals(harness.content.featured("Q615"), results.athletes["Q615"])
+        }
+
+    @Test
+    fun `result cards take the numbers of a new stats file`() =
+        test { vm ->
+            vm.onTermChange("Messi")
+            advanceTimeBy(400)
+            until { vm.state.value.status is SearchUiState.Status.Results }
+            val file =
+                """{"v":1,"teams":{"Q7156":"FC Barcelona"},"players":{""" +
+                    """"Q615":{"revid":9999999999,"teams":[{"i":"Q7156","s":"2004","a":1,"g":1}]}}}"""
+
+            assertTrue(harness.content.installStats(file, null))
+            runCurrent()
+
+            val results = vm.state.value.status as SearchUiState.Status.Results
+            val shown = results.athletes.getValue("Q615")
+            assertEquals(harness.content.featured("Q615"), shown)
+            assertEquals(listOf("Q7156"), shown.teams.filter { it.kind != TeamKind.YOUTH }.map { it.teamId })
         }
 
     @Test

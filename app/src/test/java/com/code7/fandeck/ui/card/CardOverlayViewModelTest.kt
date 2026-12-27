@@ -3,6 +3,7 @@ package com.code7.fandeck.ui.card
 import android.content.Context
 import androidx.room.Room
 import androidx.test.core.app.ApplicationProvider
+import com.code7.fandeck.data.model.AllCompetitions
 import com.code7.fandeck.data.model.Athlete
 import com.code7.fandeck.data.model.ContentIndex
 import com.code7.fandeck.data.user.FanDeckDatabase
@@ -16,6 +17,7 @@ import com.code7.fandeck.work.StatsChange
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.async
+import kotlinx.coroutines.flow.MutableSharedFlow
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.test.StandardTestDispatcher
 import kotlinx.coroutines.test.TestScope
@@ -60,6 +62,10 @@ class CardOverlayViewModelTest {
     private val messi: Athlete = json.decodeFromString(fixture("expected/athlete_Q615.json"))
     private val loads = mutableListOf<String>()
 
+    /** What the packs hold after a new `stats.json`, and the signal that there is one. */
+    private var merged: Athlete? = null
+    private val newNumbers = MutableSharedFlow<Unit>(extraBufferCapacity = 1)
+
     @Before
     fun setUp() = Dispatchers.setMain(dispatcher)
 
@@ -83,6 +89,8 @@ class CardOverlayViewModelTest {
                     sport = { id -> sports.firstOrNull { it.id == id } },
                     user = user,
                     interests = interests,
+                    newNumbers = newNumbers,
+                    packAthlete = { id -> merged?.takeIf { it.id == id } },
                 )
             }) { block(it) }
         }
@@ -119,6 +127,23 @@ class CardOverlayViewModelTest {
         now { interests.weights.first() }
             .firstOrNull { it.kind == InterestKind.SPORT && it.key == "soccer" }
             ?.weight
+
+    @Test
+    fun `an open card takes the athlete of a new stats file and stays on its year`() =
+        test { vm ->
+            vm.open(messi.id)
+            opened(vm)
+            vm.selectYear(2009)
+            waitFor { vm.open().year == 2009 }
+            val changed = messi.copy(allCompetitions = AllCompetitions(goals = 1000))
+
+            merged = changed
+            newNumbers.tryEmit(Unit)
+
+            waitFor { vm.open().athlete == changed }
+            assertEquals(2009, vm.open().year)
+            assertEquals(listOf(messi.id), loads)
+        }
 
     @Test
     fun `opening a card loads it with its rail, clears its badge and records an open`() =

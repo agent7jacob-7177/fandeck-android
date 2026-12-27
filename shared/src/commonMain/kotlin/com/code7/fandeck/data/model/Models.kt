@@ -277,6 +277,9 @@ data class Athlete(
     /** Career totals across all competitions, when the pack provides them. */
     @SerialName("all_competitions")
     val allCompetitions: AllCompetitions? = null,
+    /** The revision the running spells were last read from; packs do not carry it yet (docs/STATS_JSON.md). */
+    @SerialName("stats_revid")
+    val statsRevid: Long? = null,
     /** Numbers by scope for the five non-soccer sports (DATA_FORMAT section 5b). */
     @SerialName("career_stats")
     val careerStats: List<CareerStats> = emptyList(),

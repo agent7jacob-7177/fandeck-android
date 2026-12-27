@@ -44,7 +44,7 @@ internal class IosPinNotifier private constructor(
         val announced = changes.mapNotNull { change -> line(pin.sport, change)?.let { change to it } }
         if (announced.isEmpty()) return
         val title =
-            if (announced.any { it.first is StatsChange.StatsChanged || it.first is StatsChange.CareerStatChanged }) {
+            if (announced.any { it.first.isNumber() }) {
                 Res.string.pins_title_numbers
             } else {
                 Res.string.pins_title_update
@@ -99,6 +99,10 @@ internal class IosPinNotifier private constructor(
                 }
             }
 
+            is StatsChange.TotalChanged -> {
+                text(Res.string.pins_badge_stat, change.delta, label(change.key))
+            }
+
             is StatsChange.CareerStatChanged -> {
                 val info = CareerStatFormat.describe(sports, null, change)
                 info?.positiveDelta?.let {
@@ -110,6 +114,9 @@ internal class IosPinNotifier private constructor(
                 null
             }
         }
+
+    private fun StatsChange.isNumber() =
+        this is StatsChange.StatsChanged || this is StatsChange.CareerStatChanged || this is StatsChange.TotalChanged
 
     private fun label(key: String) = statLabels[key] ?: key
 
@@ -133,6 +140,10 @@ internal class IosPinNotifier private constructor(
                 } else {
                     text(Res.string.pins_line_award_year, change.award.name, year.toString())
                 }
+            }
+
+            is StatsChange.TotalChanged -> {
+                stat(StatValue(change.key, change.new, change.delta))
             }
 
             is StatsChange.CareerStatChanged -> {

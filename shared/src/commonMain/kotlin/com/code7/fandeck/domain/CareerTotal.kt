@@ -4,6 +4,7 @@ import com.code7.fandeck.data.model.AllCompetitions
 import com.code7.fandeck.data.model.Athlete
 import com.code7.fandeck.data.model.SportConfig
 import com.code7.fandeck.data.model.StatKey
+import com.code7.fandeck.data.model.TeamSpell
 
 /**
  * One big number of the card and what it is made of (task 1832).
@@ -29,16 +30,23 @@ private const val APPEARANCES = "appearances"
 fun careerTotals(
     athlete: Athlete,
     sport: SportConfig?,
+): List<CareerTotal> = careerTotals(athlete.teams, athlete.allCompetitions, sport)
+
+/** [careerTotals] of spells and a block that are not on an [Athlete], as a pin's snapshot keeps them. */
+fun careerTotals(
+    teams: List<TeamSpell>,
+    allCompetitions: AllCompetitions?,
+    sport: SportConfig?,
 ): List<CareerTotal> {
     val keys = sport?.cardStatKeys.orEmpty()
     val labels = sport?.teamStatKeys.orEmpty().associateBy { it.key }
     val all =
-        athlete.allCompetitions?.let { block ->
+        allCompetitions?.let { block ->
             keys.mapNotNull { key -> block.total(labels[key] ?: StatKey(key, key)) }.takeIf { it.size == keys.size }
         }
     val totals =
         all?.takeIf { it.isNotEmpty() }
-            ?: cardStats(athlete, sport).map { CareerTotal(it.key, it.career, it.club, null, it.country) }
+            ?: cardStats(teams, sport).map { CareerTotal(it.key, it.career, it.club, null, it.country) }
     return totals.sortedBy { it.key.key != GOALS }
 }
 
