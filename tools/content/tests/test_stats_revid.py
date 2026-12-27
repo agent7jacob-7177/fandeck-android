@@ -27,7 +27,7 @@ def _wiki(club=("122", "115"), national=None, years="2023–", revid=7):
 def _athlete(club=(121, 113), national=None, **extra):
     def spell(team_id, kind, start, numbers):
         stats = {k: v for k, v in zip(("appearances", "goals"), numbers) if v is not None}
-        return {"team_id": team_id, "team_name": f"Team {team_id}", "kind": kind, "start": start, "loan": False,
+        return {"team_id": team_id, "team_name": {"club": "New F.C.", "national": "Spain men's national football team"}[kind], "kind": kind, "start": start, "loan": False,
                 "stats": stats}
 
     teams = [spell("Q2", "club", "2023", club)]
@@ -53,6 +53,36 @@ def test_after_a_transfer_the_new_clubs_numbers_stay_off_the_old_spell(first):
     athlete = _athlete()
     assert rt.refresh_spells(athlete, None, _wiki(years="2026–"), LIMITS, first) == ([], [])
     assert athlete == _athlete()
+
+
+def test_a_move_within_the_same_year_keeps_the_new_teams_numbers_off_the_old_spell():
+    athlete = _athlete(stats_revid=3)
+    wiki = _wiki()
+    wiki["wikitext"] = wiki["wikitext"].replace("[[New FC]]", "[[Everton F.C.|Everton]]")
+    before = copy.deepcopy(athlete)
+    changes, held = rt.refresh_spells(athlete, None, wiki, LIMITS, True)
+    assert (changes, held) == ([], ["P New F.C.: the infobox row is Everton"])
+    assert athlete == before
+
+
+@pytest.mark.parametrize("kind, spell, team, link, same", [
+    ("club", "Crystal Palace F.C.", "Everton", "Everton F.C.", False),
+    ("club", "Royal Antwerp F.C.", "Sunderland", "Sunderland A.F.C.", False),
+    ("club", "Manchester City F.C.", "Hull City", "Hull City A.F.C.", False),
+    ("club", "Manchester City F.C.", "Manchester United", None, False),
+    ("club", "Real Madrid CF", "Atlético Madrid", None, False),
+    ("club", "Real Betis Balompié", "Betis", "Real Betis", True),
+    ("club", "N.E.C.", "NEC", "NEC Nijmegen", True),
+    ("club", "Red Bull New York", "New York Red Bulls", None, True),
+    ("club", "FK Crvena zvezda", "Red Star Belgrade", None, True),
+    ("national", "Costa Rica men's national football team", "Panama", None, False),
+    ("national", "Spain men's national football team", "Spain U21", None, False),
+    ("national", "Guinea men's national football team", "Guinea-Bissau", None, False),
+    ("national", "Canadian men's national soccer team", "Canada", None, True),
+    ("national", "Czechia men's national football team", "Czech Republic", None, True),
+])
+def test_same_team(kind, spell, team, link, same):
+    assert rt.same_team({"kind": kind, "team_name": spell}, {"team": team, "link": link}) is same
 
 
 @pytest.mark.parametrize("club", [("100", "120"), ("140", "110"), ("", "130"), ("200", "")])
@@ -175,7 +205,7 @@ def test_a_new_total_does_not_end_the_first_reading(tmp_path, monkeypatch):
 @pytest.mark.parametrize("args, printed", [([], False), (["--first-reading"], True)])
 def test_held_spells_outside_the_featured_pack_are_named_with_first_reading(tmp_path, monkeypatch, capsys, args, printed):
     _run(tmp_path, monkeypatch, _athlete(), _wiki(("100", "113")), None, *args)
-    assert ("HELD P Team Q2" in capsys.readouterr().out) is printed
+    assert ("HELD P New F.C." in capsys.readouterr().out) is printed
 
 
 def _pack_athlete(**extra):

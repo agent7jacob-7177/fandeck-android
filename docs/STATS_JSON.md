@@ -80,6 +80,7 @@ Held when:
 - `goals` or `appearances` go down, or can no longer be read;
 - they rise by more than **8 goals or 10 appearances** in one step (`MAX_GOALS`, `MAX_APPS`);
 - a spell or block gains goals without a new appearance;
+- the open infobox row names another team than the open spell (`same_team`), also when both start in the same year. Its numbers never go onto the old spell; a new club is handled as below;
 - the career table has no readable total, fails `missing_seasons`, or is below the card's own goals (the block is then not updated; spells still can be);
 - a new open club row names a club whose article has no Wikidata item.
 

@@ -18,6 +18,8 @@ athlete file, `revid` in the override entry), also when no number changed. That 
 goes down or can't be read stays held. It does not apply to `all_competitions`.
 A spell outside the override file is also held when its goals would lift the card's above `all_competitions`.
 
+A spell is held when the infobox row names another team.
+
 A value that goes down, jumps by more than the limits or can't be read any more is held: the old one stays.
 Prints one line per change; HELD lines name the featured players, other players are only counted.
 With --first-reading every held spell is named.
@@ -30,7 +32,9 @@ from __future__ import annotations
 import argparse
 import datetime
 import json
+import re
 import sys
+import unicodedata
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
@@ -44,6 +48,12 @@ OVERRIDES = ROOT / "content" / "overrides" / "soccer.json"
 PACK = OVERRIDES.parent.parent / "v1" / "soccer" / "pack.json"
 MAX_GOALS = 8
 MAX_APPS = 10
+# Words that do not tell one team from another, and names Wikidata and Wikipedia write differently.
+TEAM_WORDS = frozenset(
+    "ac afc as bc bk ca cd cf cfc club clube de del do fc ff fk fsv if la ld national football futbol calcio soccer rc sc "
+    "sco sd sk ssc sv team the tsg ud vfb vfl men mens women womens association".split())
+TEAM_ALIASES = {"canadian": "canada", "czechia": "czech republic", "crvena zvezda": "red star belgrade"}
+LETTERS = str.maketrans({"ø": "o", "Ø": "O", "ı": "i", "ł": "l", "Ł": "L", "đ": "d", "ß": "ss", "æ": "ae", "’": "'"})
 
 
 def hold_reason(old: dict, new: dict, max_goals: int, max_apps: int) -> str | None:
@@ -60,6 +70,28 @@ def hold_reason(old: dict, new: dict, max_goals: int, max_apps: int) -> str | No
             and new.get("appearances") == old.get("appearances") is not None):
         return f"goals {old['goals']} -> {new['goals']} without a new match"
     return None
+
+
+def _team_words(name: str) -> set[str]:
+    """The words that identify a team: "Crystal Palace F.C." -> {crystal, palace}."""
+    text = unicodedata.normalize("NFKD", name.translate(LETTERS)).encode("ascii", "ignore").decode().lower()
+    text = re.sub(r"\b(?:[a-z]\.){2,}", lambda m: m[0].replace(".", ""), text).replace("'s", "")
+    for alias, usual in TEAM_ALIASES.items():
+        text = re.sub(rf"\b{alias}\b", usual, text)
+    return {w[:-1] if len(w) > 4 and w.endswith("s") else w for w in re.findall(r"[a-z0-9]+", text) if w not in TEAM_WORDS}
+
+
+def same_team(spell: dict, row: dict) -> bool:
+    """The infobox row's team is the spell's. A move within one year gives both the same start year.
+
+    A club may be named shorter on one side (Betis, Real Betis Balompié); a national team may not, else
+    "Spain U21" is Spain. An unknown spelling is no match: the spell is held until someone looks.
+    """
+    team = _team_words(spell["team_name"])
+    names = [n for n in (_team_words(row["team"]), _team_words(row.get("link") or "")) if n]
+    if spell["kind"] == "national":
+        return team in names
+    return bool(team) and any(team <= n or n <= team for n in names)
 
 
 def running_row(rows: list[dict]) -> dict | None:
@@ -120,6 +152,9 @@ def refresh_spells(athlete: dict, entry: dict | None, wiki: dict, limits: tuple[
                 continue
         # The start year ties the infobox row to the spell: after a transfer they differ until the draft is redone.
         if not row["years"].startswith((spell.get("start") or "?")[:4]):
+            continue
+        if not same_team(spell, row):
+            held.append(f"{athlete['name']} {spell['team_name']}: the infobox row is {row['team']}")
             continue
         matched = True
         new = _numbers(row["apps"], row["goals"])
