@@ -167,11 +167,15 @@ import com.code7.fandeck.ui.theme.radialBrush
 import com.code7.fandeck.ui.theme.rememberReduceMotion
 import com.code7.fandeck.ui.theme.tableGradient
 import com.code7.fandeck.ui.theme.tableShadow
+import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
+import kotlinx.coroutines.withContext
 import org.jetbrains.compose.resources.StringResource
 import org.jetbrains.compose.resources.pluralStringResource
 import org.jetbrains.compose.resources.stringResource
+import kotlin.coroutines.CoroutineContext
+import kotlin.coroutines.EmptyCoroutineContext
 import kotlin.math.PI
 import kotlin.math.abs
 import kotlin.math.ceil
@@ -865,27 +869,30 @@ fun TableScreen(
     var deckOpen by rememberSaveable { mutableStateOf(false) }
     val decks by viewModel.decks.collectAsStateWithLifecycle()
     val deckDownload by viewModel.deckDownload.collectAsStateWithLifecycle()
-    DeckSheetHost(
-        options = decks.takeIf { deckOpen },
-        onChoose = { choice -> viewModel.chooseDeck(choice) { deckOpen = false } },
-        onDismiss = {
-            viewModel.cancelDeckDownload()
-            deckOpen = false
-        },
-        modifier = modifier,
-        downloadState = deckDownload,
-    ) {
-        TableWithSheets(
-            viewModel,
-            overlayViewModel,
-            onSearch,
-            reduceMotion,
-            search,
-            onSearchDone,
-            openDeck = { deckOpen = true }.takeIf { decks != null },
-            onAbout = onAbout,
-            onSettings = onSettings,
-        )
+    // In the app the search for free spots runs in the background (task 2979).
+    CompositionLocalProvider(LocalRoomContext provides Dispatchers.Default) {
+        DeckSheetHost(
+            options = decks.takeIf { deckOpen },
+            onChoose = { choice -> viewModel.chooseDeck(choice) { deckOpen = false } },
+            onDismiss = {
+                viewModel.cancelDeckDownload()
+                deckOpen = false
+            },
+            modifier = modifier,
+            downloadState = deckDownload,
+        ) {
+            TableWithSheets(
+                viewModel,
+                overlayViewModel,
+                onSearch,
+                reduceMotion,
+                search,
+                onSearchDone,
+                openDeck = { deckOpen = true }.takeIf { decks != null },
+                onAbout = onAbout,
+                onSettings = onSettings,
+            )
+        }
     }
 }
 
@@ -1588,29 +1595,43 @@ private fun rememberApart(
     // The window the deal was first laid out on: where the cards nobody moved were arranged.
     val window = listOf(drag.moved.window.width, drag.moved.window.height)
     val dealtHere = rememberSaveable(state.number) { window } == window
-    return remember(state.number, drag.area, drag.moved.window, drag.short, state.cards.map { it.athlete.key }) {
-        val spread = if (drag.short) spreadCovered(state.cards, boxes, drag.cardWidth, drag.area) else null
-        val spreadDrag = CardDrag(drag.cardWidth, drag.area, drag.moved, drag.short, spread.orEmpty())
-        val lying =
-            state.cards.zip(boxes).mapIndexed { index, (card, box) ->
-                val id = card.athlete.key
-                val here = drag.moved.isMovedHere(id)
-                val claim =
-                    when {
-                        here -> Claim.DRAGGED_HERE
-                        card.pinned && card.spot != null -> Claim.MOVED_PIN
-                        drag.moved.isMoved(id) -> Claim.MOVED
-                        else -> Claim.DEALT
-                    }
-                val shown = spreadDrag.frame(index, card, box).shown(id, drag.moved)
-                Lying(shown, drag.moved.z(id), claim, if (drag.moved.isMoved(id)) here else dealtHere)
-            }
-        // With nothing moved by hand, or all of it arranged on this window, the cards are as they should be.
-        val rearranged = lying.any { it.claim != Claim.DEALT } && lying.any { !it.here }
-        val moves = if (rearranged) makeRoom(lying, drag.cardWidth, drag.area) else emptyList()
-        List(lying.size) { moves.getOrNull(it) ?: spread?.getOrNull(it) }
+    val keys = listOf(state.number, drag.area, drag.moved.window, drag.short, state.cards.map { it.athlete.key })
+    val (spread, crowded) =
+        remember(keys) {
+            val spread = if (drag.short) spreadCovered(state.cards, boxes, drag.cardWidth, drag.area) else null
+            val spreadDrag = CardDrag(drag.cardWidth, drag.area, drag.moved, drag.short, spread.orEmpty())
+            val lying =
+                state.cards.zip(boxes).mapIndexed { index, (card, box) ->
+                    val id = card.athlete.key
+                    val here = drag.moved.isMovedHere(id)
+                    val claim =
+                        when {
+                            here -> Claim.DRAGGED_HERE
+                            card.pinned && card.spot != null -> Claim.MOVED_PIN
+                            drag.moved.isMoved(id) -> Claim.MOVED
+                            else -> Claim.DEALT
+                        }
+                    val shown = spreadDrag.frame(index, card, box).shown(id, drag.moved)
+                    Lying(shown, drag.moved.z(id), claim, if (drag.moved.isMoved(id)) here else dealtHere)
+                }
+            // With nothing moved by hand, or all of it arranged on this window, the cards are as they should be.
+            val rearranged = lying.any { it.claim != Claim.DEALT } && lying.any { !it.here }
+            spread to lying.takeIf { rearranged && !allStay(it, drag.cardWidth, drag.area) }
+        }
+    // Finding spots can take many frames: it is done off the composition, and the cards then move.
+    var moves by remember(keys) { mutableStateOf(emptyList<CardBox?>()) }
+    val context = LocalRoomContext.current
+    if (crowded != null) {
+        LaunchedEffect(keys) { moves = withContext(context) { makeRoom(crowded, drag.cardWidth, drag.area) } }
     }
+    return List(state.cards.size) { moves.getOrNull(it) ?: spread?.getOrNull(it) }
 }
+
+/**
+ * Where [makeRoom] searches. The app's table gives it a background dispatcher; left empty, in tests
+ * and previews, the search runs on the composition's own, which they wait for.
+ */
+internal val LocalRoomContext = staticCompositionLocalOf<CoroutineContext> { EmptyCoroutineContext }
 
 /** Tells the tilts the pins rest at, which the next deal is planned with (task 2565). */
 @Composable
