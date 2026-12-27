@@ -20,6 +20,7 @@ import androidx.compose.ui.unit.DpSize
 import androidx.compose.ui.unit.dp
 import com.code7.fandeck.domain.table.key
 import com.code7.fandeck.ui.theme.FanDeckTheme
+import kotlinx.coroutines.Dispatchers
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertTrue
 import org.junit.Rule
@@ -28,6 +29,8 @@ import org.junit.runner.RunWith
 import org.robolectric.RobolectricTestRunner
 import org.robolectric.annotation.Config
 import org.robolectric.annotation.GraphicsMode
+import kotlin.coroutines.CoroutineContext
+import kotlin.coroutines.EmptyCoroutineContext
 
 /** Task 2943: pins dragged on a foldable's inner screen hide no card on its tall cover. */
 @RunWith(RobolectricTestRunner::class)
@@ -56,6 +59,7 @@ class TableFoldPinsTest {
 
     private var state by mutableStateOf(TableUiState.Dealt(number = 1, seed = 7L, cards = cards, notice = null))
     private var window by mutableStateOf(inner)
+    private var roomContext: CoroutineContext = EmptyCoroutineContext
     private val restoration = StateRestorationTester(composeTestRule)
 
     @Test
@@ -94,6 +98,22 @@ class TableFoldPinsTest {
         assertEquals(open, all())
     }
 
+    /** In the app the search for free spots runs off the composition (task 2979): the cards follow. */
+    @Test
+    fun aSearchInTheBackgroundStillMovesTheCards() {
+        roomContext = Dispatchers.Default
+        dragPins()
+        val open = all()
+
+        fold(cover)
+
+        composeTestRule.waitUntil(TIMEOUT) { runCatching { assertAllShow() }.isSuccess }
+
+        fold(inner)
+
+        composeTestRule.waitUntil(TIMEOUT) { all() == open }
+    }
+
     @Test
     fun aCardBuriedByHandOnThisWindowStaysBuried() {
         dragPins()
@@ -110,7 +130,10 @@ class TableFoldPinsTest {
     /** Four pins dragged over the lower cards, about where the walk script drops them. */
     private fun dragPins() {
         restoration.setContent {
-            CompositionLocalProvider(LocalInspectionMode provides true) {
+            CompositionLocalProvider(
+                LocalInspectionMode provides true,
+                LocalRoomContext provides roomContext,
+            ) {
                 FanDeckTheme(darkTheme = false) {
                     Box(Modifier.requiredSize(window)) {
                         TableContent(state, {}, {}, {}, {}, reduceMotion = true, onKeepSpot = { id, spot ->
@@ -180,5 +203,9 @@ class TableFoldPinsTest {
             assertTrue("card $index shows ${free / 4}%: $card", free >= 100)
         }
         assertTrue(bounds.all { it.left >= 0.dp && it.top >= 0.dp && it.right <= window.width })
+    }
+
+    private companion object {
+        const val TIMEOUT = 10_000L
     }
 }
