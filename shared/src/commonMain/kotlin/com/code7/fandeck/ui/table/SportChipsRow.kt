@@ -15,6 +15,7 @@ import androidx.compose.ui.unit.dp
 import com.code7.fandeck.resources.Res
 import com.code7.fandeck.resources.table_sport_all
 import com.code7.fandeck.resources.table_sport_filter
+import com.code7.fandeck.ui.layout.fadeAtSideInsets
 import com.code7.fandeck.ui.theme.sportStyle
 import org.jetbrains.compose.resources.stringResource
 
@@ -29,11 +30,14 @@ internal fun SportChipsRow(
     modifier: Modifier = Modifier,
 ) {
     val filter = stringResource(Res.string.table_sport_filter)
+    val scroll = rememberScrollState()
     Row(
         modifier =
             modifier
                 .fillMaxWidth()
-                .horizontalScroll(rememberScrollState())
+                // The row shares its line with a side column's clock, so it stays beside it (task 2914).
+                .fadeAtSideInsets(scroll)
+                .horizontalScroll(scroll)
                 .selectableGroup()
                 .semantics { contentDescription = filter }
                 .padding(horizontal = 12.dp),
