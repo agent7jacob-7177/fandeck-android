@@ -23,8 +23,10 @@ internal object IosPinnedStats {
                         .orEmpty()
                 },
                 IosPinNotifier::create,
+                iosMorningAlerts(container),
                 container.contentRepository::packAthlete,
                 { container.settingsRepository.followedSports.first() },
+                { container.contentRepository.stats.value },
             ).run()
         }
 }

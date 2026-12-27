@@ -46,6 +46,25 @@ data class SnapshotUpdate(
     val new: PinSnapshot,
 )
 
+/** What a check found for a pin beside its new snapshot: what the alert and the card name, and the badge. */
+data class PinNews(
+    val changes: List<StatsChange>,
+    val badge: String,
+)
+
+/**
+ * An alert the user has not had yet (`pending_alert`). It is written with the snapshot that made it, so a
+ * killed process loses none; changes found before it is told are added to it.
+ */
+@Serializable
+data class PendingAlert(
+    @SerialName("changes")
+    val changes: List<StatsChange>,
+    /** The system itself holds a notification with exactly these changes for 08:00 (iOS). */
+    @SerialName("held")
+    val held: Boolean = false,
+)
+
 /** What the stats checks compare against. */
 @Serializable
 data class PinSnapshot(
@@ -93,6 +112,8 @@ data class Pin(
     val spot: TableSpot? = null,
     /** Announced changes the user has not looked at yet, oldest first. */
     val recordedChanges: List<RecordedChange> = emptyList(),
+    /** What the user still has to be told. */
+    val pending: PendingAlert? = null,
 )
 
 // One entry point per pin column, plus taking a pin out whole and putting it back (Undo).
@@ -137,7 +158,11 @@ class UserRepository(
     suspend fun takeOut(id: String): Favorite? = dao.takeOut(id)
 
     /** Puts a row from [takeOut] back. Returns false when [MAX_PINS] other cards are pinned now. */
-    suspend fun restore(row: Favorite): Boolean = dao.restore(row, MAX_PINS)
+    suspend fun restore(row: Favorite): Boolean {
+        // Whatever the system held for this pin was dropped with it.
+        val pending = decodePending(row.pendingAlert)?.copy(held = false)
+        return dao.restore(row.copy(pendingAlert = pending?.let(::encodePending)), MAX_PINS)
+    }
 
     /** A null [slot] frees the position. Does nothing when [id] is not pinned. */
     suspend fun setSlot(
@@ -164,14 +189,16 @@ class UserRepository(
 
     /**
      * Replaces only the numbers of [id]'s snapshot, reading and writing in one transaction, so a write of
-     * the awards at the same time is not lost. Null, changing nothing, when [id] is not pinned.
+     * the awards at the same time is not lost. Null, changing nothing, when [id] is not pinned. What [news]
+     * makes of the write is kept in the same transaction (see [updateSnapshot]).
      */
     suspend fun updateSnapshotNumbers(
         id: String,
         numbers: SnapshotNumbers,
+        news: (SnapshotUpdate) -> PinNews? = { null },
     ): SnapshotUpdate? =
-        updateSnapshot(id) {
-            it.copy(
+        updateSnapshot(id, news) {
+            (it ?: PinSnapshot()).copy(
                 teams = numbers.teams,
                 allCompetitions = numbers.allCompetitions,
                 careerStats = numbers.careerStats,
@@ -183,23 +210,85 @@ class UserRepository(
     suspend fun updateSnapshotAwards(
         id: String,
         awards: SnapshotAwards,
-    ): SnapshotUpdate? = updateSnapshot(id) { it.copy(awards = awards.awards, awardsVersion = awards.version) }
+        news: (SnapshotUpdate) -> PinNews? = { null },
+    ): SnapshotUpdate? =
+        updateSnapshot(id, news) {
+            (it ?: PinSnapshot()).copy(awards = awards.awards, awardsVersion = awards.version)
+        }
 
-    // A part of a snapshot that does not exist yet starts empty, with awards of no version: the first
-    // awards and the first numbers from the packs are then nothing new.
-    private suspend fun updateSnapshot(
+    /**
+     * Replaces [id]'s snapshot by what [change] makes of the stored one (null on the first), in one
+     * transaction; a null or unchanged result writes nothing. When the pin's alerts are on, what [news]
+     * makes of the write goes into the same transaction: the alert to tell, the card's marks and its badge.
+     * Null when nothing was written. [change] and [news] run inside the transaction and must not suspend.
+     *
+     * A part of a snapshot that does not exist yet starts empty, with awards of no version: the first
+     * awards and the first numbers from the packs are then nothing new.
+     */
+    suspend fun updateSnapshot(
         id: String,
-        change: (PinSnapshot) -> PinSnapshot,
+        news: (SnapshotUpdate) -> PinNews? = { null },
+        change: (PinSnapshot?) -> PinSnapshot?,
     ): SnapshotUpdate? {
         var update: SnapshotUpdate? = null
-        dao.replaceSnapshot(id) { stored ->
-            val old = stored?.let(::decodeSnapshot)
-            val new = change(old ?: PinSnapshot())
-            update = SnapshotUpdate(old, new)
-            json.encodeToString(PinSnapshot.serializer(), new)
+        dao.edit(id) { row ->
+            val old = row.snapshot?.let(::decodeSnapshot)
+            val new = change(old)
+            if (new == null || new == old) {
+                row
+            } else {
+                val written = SnapshotUpdate(old, new)
+                update = written
+                val kept = row.copy(snapshot = json.encodeToString(PinSnapshot.serializer(), new))
+                news(written)?.takeIf { row.notify }?.let { kept.with(it) } ?: kept
+            }
         }
         return update
     }
+
+    private fun Favorite.with(news: PinNews): Favorite {
+        val marks = RecordedChange.merge(decodeChanges(recordedChanges), RecordedChange.of(news.changes, now()))
+        val before = decodePending(pendingAlert)
+        val changes = StatsChange.merge(before?.changes.orEmpty(), news.changes)
+        val pending =
+            when {
+                news.changes.isEmpty() -> before
+                changes.isEmpty() -> null
+                else -> PendingAlert(changes)
+            }
+        return copy(
+            recordedChanges = encodeChanges(marks),
+            pendingAlert = pending?.let(::encodePending),
+            badge = news.badge.ifEmpty { badge },
+        )
+    }
+
+    /** The system holds [told] for 08:00; nothing happens when more has been added to it since. */
+    suspend fun holdAlert(
+        id: String,
+        told: PendingAlert,
+    ) = dao.edit(id) { row ->
+        val pending = decodePending(row.pendingAlert)
+        if (pending?.changes == told.changes) row.copy(pendingAlert = encodePending(told.copy(held = true))) else row
+    }
+
+    /** The user has had [told]; nothing happens when more has been added to it since. */
+    suspend fun alertTold(
+        id: String,
+        told: PendingAlert,
+    ) = dao.edit(id) { row ->
+        if (decodePending(row.pendingAlert)?.changes == told.changes) row.copy(pendingAlert = null) else row
+    }
+
+    private fun encodePending(pending: PendingAlert): String = json.encodeToString(PendingAlert.serializer(), pending)
+
+    // Unreadable changes count as none.
+    private fun decodePending(raw: String?): PendingAlert? =
+        try {
+            raw?.let { json.decodeFromString(PendingAlert.serializer(), it) }
+        } catch (_: SerializationException) {
+            null
+        }
 
     /** The changes recorded for [id] and not cleared yet; empty when [id] is not pinned. */
     suspend fun recordedChanges(id: String): List<RecordedChange> = decodeChanges(dao.recordedChanges(id))
@@ -256,6 +345,7 @@ class UserRepository(
             badge = badge,
             spot = if (spotX != null && spotY != null) TableSpot(spotX, spotY) else null,
             recordedChanges = decodeChanges(recordedChanges),
+            pending = decodePending(pendingAlert),
         )
 
     // An unreadable snapshot counts as none, so the next check saves a fresh one.

@@ -29,7 +29,7 @@ sealed interface StatsFetch {
     ) : StatsFetch
 }
 
-/** Downloads `stats.json` (docs/STATS_JSON.md sections 3 and 6). Nothing calls it on its own. */
+/** Downloads `stats.json` (docs/STATS_JSON.md sections 3 and 6); [com.code7.fandeck.work.NumbersCheck] decides when. */
 class StatsUpdater(
     private val client: WikimediaClient,
     private val content: ContentRepository,

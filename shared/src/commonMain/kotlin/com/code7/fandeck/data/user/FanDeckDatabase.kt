@@ -13,6 +13,7 @@ import androidx.room.Query
 import androidx.room.RoomDatabase
 import androidx.room.RoomDatabaseConstructor
 import androidx.room.Transaction
+import androidx.room.Update
 import androidx.room.migration.Migration
 import kotlinx.coroutines.flow.Flow
 
@@ -43,6 +44,9 @@ data class Favorite(
     /** JSON list of [RecordedChange] the user has not looked at yet; null when there are none. */
     @ColumnInfo(name = "recorded_changes")
     val recordedChanges: String? = null,
+    /** JSON of [PendingAlert]: what a check found and the user has not been told yet; null when nothing waits. */
+    @ColumnInfo(name = "pending_alert")
+    val pendingAlert: String? = null,
 )
 
 /** Queries on the pin columns of `favorites`. */
@@ -50,10 +54,14 @@ interface PinDao {
     @Query("SELECT COUNT(*) FROM favorites")
     suspend fun count(): Int
 
-    /** Turning notify on drops the old snapshot. SQLite reads `notify` here as it was before the update. */
+    /**
+     * Turning notify on drops the old snapshot, turning it off drops an alert still waiting. SQLite reads
+     * `notify` here as it was before the update.
+     */
     @Query(
         "UPDATE favorites SET name = :name, sport = :sport, " +
             "snapshot = CASE WHEN notify = 0 AND :notify = 1 THEN NULL ELSE snapshot END, " +
+            "pending_alert = CASE WHEN :notify = 0 THEN NULL ELSE pending_alert END, " +
             "notify = :notify WHERE athlete_id = :id",
     )
     suspend fun updatePin(
@@ -90,9 +98,6 @@ interface PinDao {
         id: String,
         changes: String?,
     )
-
-    @Query("SELECT snapshot FROM favorites WHERE athlete_id = :id")
-    suspend fun snapshot(id: String): String?
 
     @Query("UPDATE favorites SET snapshot = :snapshot WHERE athlete_id = :id")
     suspend fun setSnapshot(
@@ -155,13 +160,18 @@ interface UserDao : PinDao {
         if (isFavorite(id)) setRecordedChanges(id, merge(recordedChanges(id)))
     }
 
-    /** Replaces the snapshot of [id] by what [replace] makes of the stored one, in one step. */
+    @Update
+    suspend fun update(favorite: Favorite)
+
+    /** Replaces the row of pinned [id] by what [change] makes of the stored one, in one step. */
     @Transaction
-    suspend fun replaceSnapshot(
+    suspend fun edit(
         id: String,
-        replace: (String?) -> String,
+        change: (Favorite) -> Favorite,
     ) {
-        if (isFavorite(id)) setSnapshot(id, replace(snapshot(id)))
+        val row = find(id) ?: return
+        val new = change(row)
+        if (new != row) update(new)
     }
 
     /**
@@ -208,7 +218,7 @@ interface AthleteCacheDao {
 
 @Database(
     entities = [Favorite::class, CachedAthlete::class, Interest::class],
-    version = 4,
+    version = 5,
     exportSchema = true,
 )
 @ConstructedBy(FanDeckDatabaseConstructor::class)
@@ -250,6 +260,14 @@ abstract class FanDeckDatabase : RoomDatabase() {
                 3,
                 4,
                 "ALTER TABLE `favorites` ADD COLUMN `recorded_changes` TEXT",
+            )
+
+        /** Task 2863: an alert that waits for the morning, or for a process that was killed before posting it. */
+        val MIGRATION_4_5: Migration =
+            sqlMigration(
+                4,
+                5,
+                "ALTER TABLE `favorites` ADD COLUMN `pending_alert` TEXT",
             )
     }
 }

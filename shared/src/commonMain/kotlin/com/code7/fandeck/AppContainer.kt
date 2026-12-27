@@ -10,6 +10,7 @@ import com.code7.fandeck.data.content.ContentUpdater
 import com.code7.fandeck.data.currentTimeMillis
 import com.code7.fandeck.data.feed.BlueskyFeed
 import com.code7.fandeck.data.feed.YouTubeFeed
+import com.code7.fandeck.data.model.SportConfig
 import com.code7.fandeck.data.settings.SettingsRepository
 import com.code7.fandeck.data.stats.StatsUpdater
 import com.code7.fandeck.data.user.FanDeckDatabase
@@ -21,6 +22,9 @@ import com.code7.fandeck.data.wikidata.WikimediaClient
 import com.code7.fandeck.data.wikidata.WikipediaApi
 import com.code7.fandeck.data.wikidata.fanDeckUserAgent
 import com.code7.fandeck.domain.table.WindowDp
+import com.code7.fandeck.work.MorningAlerts
+import com.code7.fandeck.work.NumbersCheck
+import com.code7.fandeck.work.PinNotifier
 import io.ktor.client.engine.HttpClientEngine
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
@@ -151,6 +155,23 @@ class AppContainer(
             Dispatchers.IO,
         )
     }
+
+    /** The near-real-time check of soccer pack players, with the platform's notifier and 08:00 alerts. */
+    fun numbersCheck(
+        morning: MorningAlerts,
+        now: () -> Long = { currentTimeMillis() },
+        notifier: suspend (List<SportConfig>) -> PinNotifier,
+    ): NumbersCheck =
+        NumbersCheck(
+            userRepository,
+            statsUpdater,
+            contentRepository,
+            settingsRepository,
+            ready,
+            notifier,
+            morning,
+            now,
+        )
 
     /** The window in dp right now (the table's first deal is sized from it). */
     fun window(): WindowDp = platform.window()

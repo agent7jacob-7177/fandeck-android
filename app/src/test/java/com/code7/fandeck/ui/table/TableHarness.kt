@@ -150,7 +150,7 @@ internal class FakeUserDao : UserDao {
         changes: String?,
     ) = change(id) { it.copy(recordedChanges = changes) }
 
-    override suspend fun snapshot(id: String): String? = find(id)?.snapshot
+    override suspend fun update(favorite: Favorite) = change(favorite.athleteId) { favorite }
 
     override suspend fun setSnapshot(
         id: String,

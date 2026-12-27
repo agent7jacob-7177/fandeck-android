@@ -26,6 +26,7 @@ import com.code7.fandeck.work.IosBackgroundRefresh
 import com.code7.fandeck.work.IosNotifications
 import com.code7.fandeck.work.IosPinnedStats
 import com.code7.fandeck.work.PinnedBaseline
+import com.code7.fandeck.work.iosNumbersCheck
 import kotlinx.cinterop.ExperimentalForeignApi
 import kotlinx.cinterop.useContents
 import kotlinx.coroutines.CoroutineScope
@@ -39,9 +40,12 @@ import platform.Foundation.NSApplicationSupportDirectory
 import platform.Foundation.NSBundle
 import platform.Foundation.NSCachesDirectory
 import platform.Foundation.NSFileManager
+import platform.Foundation.NSNotificationCenter
+import platform.Foundation.NSOperationQueue
 import platform.Foundation.NSProcessInfo
 import platform.Foundation.NSSearchPathDirectory
 import platform.Foundation.NSUserDomainMask
+import platform.UIKit.UIApplicationDidBecomeActiveNotification
 import platform.UIKit.UIScreen
 import kotlin.math.min
 import kotlin.math.roundToInt
@@ -145,6 +149,20 @@ private class IosAppPlatform(
         // fetches newer and downloaded-only packs (World Cup 2026) itself, as Android does (task 872).
         scope.launch {
             LaunchContentUpdate.run(container.ready, container.online, container.contentUpdater::update)
+        }
+        // The near-real-time numbers, with the same check as the background refresh: on every start and
+        // every return to the foreground, a new pin's baseline, and an alert turned on brings the next
+        // refresh forward.
+        val check = iosNumbersCheck(container)
+        NSNotificationCenter.defaultCenter.addObserverForName(
+            UIApplicationDidBecomeActiveNotification,
+            `object` = null,
+            queue = NSOperationQueue.mainQueue,
+        ) { _ -> scope.launch { check.onOpen(container.online) } }
+        scope.launch { check.onOpen(container.online) }
+        scope.launch { check.followPins() }
+        scope.launch {
+            check.wanted.collect { if (it) IosBackgroundRefresh.scheduleWithin(check.untilDue()) }
         }
         // A new alert's baseline, as Android's one-off job takes it (task 1639).
         scope.launch {

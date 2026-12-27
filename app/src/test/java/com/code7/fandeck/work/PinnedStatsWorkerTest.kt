@@ -38,6 +38,8 @@ import org.junit.runner.RunWith
 import org.robolectric.RobolectricTestRunner
 import org.robolectric.Shadows.shadowOf
 import org.robolectric.annotation.Config
+import java.time.Instant
+import java.time.ZoneOffset
 
 @RunWith(RobolectricTestRunner::class)
 @Config(sdk = [35])
@@ -77,6 +79,8 @@ class PinnedStatsWorkerTest {
                 users,
                 WikidataApi(WikimediaClient(engine, "1.0", Dispatchers.IO), json),
                 packAthlete,
+                // By day, whenever the tests run: an alert at night waits for 08:00.
+                clock = LocalClock(now = { Instant.parse("2026-12-26T12:00:00Z") }, zone = { ZoneOffset.UTC }),
             ) { sports }
         val factory =
             object : WorkerFactory() {
