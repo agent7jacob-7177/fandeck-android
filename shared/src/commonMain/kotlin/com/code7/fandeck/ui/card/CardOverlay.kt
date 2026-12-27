@@ -19,16 +19,13 @@ import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
-import androidx.compose.foundation.layout.WindowInsets
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.offset
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.sizeIn
-import androidx.compose.foundation.layout.systemBars
 import androidx.compose.foundation.layout.width
-import androidx.compose.foundation.layout.windowInsetsPadding
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.CircularProgressIndicator
@@ -89,6 +86,7 @@ import com.code7.fandeck.resources.overlay_tap_year
 import com.code7.fandeck.ui.feedback.FeedbackEvent
 import com.code7.fandeck.ui.feedback.LocalCardFeedback
 import com.code7.fandeck.ui.layout.TabletWidth
+import com.code7.fandeck.ui.layout.safeAreaPadding
 import com.code7.fandeck.ui.layout.tabletArea
 import com.code7.fandeck.ui.pin.LocalPinControl
 import com.code7.fandeck.ui.pin.PinButton
@@ -156,7 +154,7 @@ internal object OverlaySpec {
     val NoteGap = 18.dp
     val RestTop = 88.dp
 
-    // `.rail` and the rows' entrance (agent07: rows start once the card has slid left).
+    // `.rail` and the rows' entrance (rows start once the card has slid left).
     val RailTop = 72.dp
     val RailEnd = 6.dp
     val RailBottom = 20.dp
@@ -185,7 +183,7 @@ internal object OverlaySpec {
     val StackUnder = 68.dp
 
     // Table blur and scrim (`.blurhold`, `.scrim`): in at .2s over .6s. The mockup clears them at
-    // 1.5s over .7s, so the table could not be used for 2.2s after a close (agent07, T12 review);
+    // 1.5s over .7s, so the table could not be used for 2.2s after a close (T12 review);
     // they clear from the moment the card lands (70% of the drop) over .5s, usable after 1.55s.
     val Blur = 6.dp
     const val DIM_DELAY_MILLIS = 200
@@ -560,7 +558,7 @@ private fun Lifted(
     BoxWithConstraints(
         Modifier
             .fillMaxSize()
-            .windowInsetsPadding(WindowInsets.systemBars)
+            .safeAreaPadding()
             // A tablet keeps the card and its rail together in the middle.
             .tabletArea(TabletWidth.Card, TabletWidth.CardHeight)
             .onGloballyPositioned { areaOrigin = it.positionInRoot() }
@@ -927,7 +925,7 @@ private fun Waiting(
     Box(
         Modifier
             .fillMaxSize()
-            .windowInsetsPadding(WindowInsets.systemBars)
+            .safeAreaPadding()
             .tabletArea(TabletWidth.Card, TabletWidth.CardHeight),
     ) {
         Row(Modifier.padding(start = OverlaySpec.BarSide, top = OverlaySpec.BarTop)) {
@@ -970,7 +968,7 @@ private fun LandedToast(
     val colors = MaterialTheme.colorScheme
     val shape = RoundedCornerShape(22.dp)
     Box(
-        Modifier.fillMaxSize().windowInsetsPadding(WindowInsets.systemBars),
+        Modifier.fillMaxSize().safeAreaPadding(),
         contentAlignment = Alignment.BottomCenter,
     ) {
         Text(

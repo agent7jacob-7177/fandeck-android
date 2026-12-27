@@ -20,10 +20,8 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.imePadding
-import androidx.compose.foundation.layout.navigationBarsPadding
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
-import androidx.compose.foundation.layout.statusBarsPadding
 import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.LazyListScope
@@ -114,6 +112,8 @@ import com.code7.fandeck.resources.search_unreviewed
 import com.code7.fandeck.resources.table_pick_up
 import com.code7.fandeck.resources.table_sport_filter
 import com.code7.fandeck.ui.card.CardSpot
+import com.code7.fandeck.ui.layout.safeBottomPadding
+import com.code7.fandeck.ui.layout.safeTopPadding
 import com.code7.fandeck.ui.pin.LocalPinControl
 import com.code7.fandeck.ui.pin.PinSource
 import com.code7.fandeck.ui.pin.pinActionLabel
@@ -237,9 +237,10 @@ fun SearchContent(
             Column(
                 Modifier
                     .align(Alignment.TopCenter)
+                    // Before the width cap: a wide window's side inset takes nothing from the rows.
+                    .safeTopPadding()
                     .widthIn(max = SearchSpec.MaxWidth)
                     .fillMaxSize()
-                    .statusBarsPadding()
                     .imePadding(),
             ) {
                 val showChips = state.status is SearchUiState.Status.Results && state.sports.size > 1
@@ -261,7 +262,7 @@ fun SearchContent(
                         ),
                 ) {
                     status(state.status, state.selectedSport, CardActions(onHitClick, onCardSpot, onCardHold))
-                    item { Box(Modifier.navigationBarsPadding()) }
+                    item { Box(Modifier.safeBottomPadding()) }
                 }
                 // Outside the list: in landscape the keyboard leaves it too little room to show a button.
                 if (state.status == SearchUiState.Status.Error) {
@@ -269,7 +270,7 @@ fun SearchContent(
                         onClick = onRetry,
                         modifier =
                             Modifier
-                                .navigationBarsPadding()
+                                .safeBottomPadding()
                                 .padding(start = 22.dp, bottom = 4.dp)
                                 .testTag("search-retry-button"),
                     ) { Text(stringResource(Res.string.search_retry)) }

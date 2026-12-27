@@ -4,7 +4,6 @@ import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxSize
-import androidx.compose.foundation.layout.navigationBarsPadding
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.MaterialTheme
@@ -52,6 +51,7 @@ import com.code7.fandeck.resources.pin_undo
 import com.code7.fandeck.resources.pin_unpinned
 import com.code7.fandeck.ui.feedback.FeedbackEvent
 import com.code7.fandeck.ui.feedback.LocalCardFeedback
+import com.code7.fandeck.ui.layout.safeBottomPadding
 import com.code7.fandeck.ui.layout.tabletWidth
 import com.code7.fandeck.ui.table.AlertsBlock
 import com.code7.fandeck.ui.table.PinAlerts
@@ -90,7 +90,7 @@ fun PinHost(
     Box(modifier.fillMaxSize()) {
         CompositionLocalProvider(LocalPinControl provides control) { content() }
         Column(
-            Modifier.align(Alignment.BottomCenter).navigationBarsPadding().tabletWidth(),
+            Modifier.align(Alignment.BottomCenter).safeBottomPadding().tabletWidth(),
             horizontalAlignment = Alignment.CenterHorizontally,
         ) {
             // A hold has no button to show the line under, so it lies above the snackbar.
