@@ -49,6 +49,7 @@ import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateMapOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.saveable.listSaver
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.runtime.staticCompositionLocalOf
@@ -586,6 +587,7 @@ internal object TableGeometry {
         kept: Map<String, CardBox>,
         count: Int = cards.size,
         places: Int? = null,
+        tilts: Map<String, Float> = emptyMap(),
     ): List<CardBox> {
         if (cards.isEmpty() || area.width <= 0f || area.height <= 0f) return emptyList()
         val cardWidth = cardWidth(count, area)
@@ -612,8 +614,9 @@ internal object TableGeometry {
         return cards.mapIndexed { index, card ->
             val placement = placements.getValue(index)
             val rested = onTable[card.athlete.key]?.takeIf { card.pinned }
+            val rotation = rested?.rotation ?: tilts[card.athlete.key]?.takeIf { card.pinned } ?: placement.rotation
             if (card.offGrid != null) {
-                offGridBox(card.offGrid, rested?.rotation ?: placement.rotation, cardWidth, area)
+                offGridBox(card.offGrid, rotation, cardWidth, area)
             } else {
                 // With places, a resting box counts only while it is the cell the card was given.
                 val stays =
@@ -622,9 +625,9 @@ internal object TableGeometry {
                     }
                 stays ?: run {
                     val left = placement.x + (columnWidth - cardWidth) / 2
-                    val x = insideEdges(left, placement.rotation, cardWidth, area)
+                    val x = insideEdges(left, rotation, cardWidth, area)
                     val y = rowTop(placement.y, placement.row, count, cardWidth, area)
-                    settled(CardBox(x, y, placement.rotation, placement.column, placement.row), cardWidth, area)
+                    settled(CardBox(x, y, rotation, placement.column, placement.row), cardWidth, area)
                 }
             }
         }
@@ -1530,7 +1533,9 @@ private fun DealtCards(
     LaunchedEffect(window) { actions.grid.window(window) }
     val area = TableArea(width, height, columns, bottom)
     // Pinned cards resting on the table: they stay put when the deck deals again.
+    // Their tilts also survive activity recreation on rotation, so edge-clamped pins do not shift.
     val resting = remember { mutableMapOf<String, CardBox>() }
+    val savedTilts = rememberSaveable(saver = TiltsSaver) { mutableMapOf<String, Float>() }
     val dealtCards = state.cards.take(state.dealtCount)
     // Laid out for every card on the grid: a card put down into a new row resizes the rest.
     val total = state.places?.let { maxOf(it, state.cards.count { c -> c.offGrid == null }) } ?: state.cards.size
@@ -1538,7 +1543,7 @@ private fun DealtCards(
         remember(state.number, area, TableGeometry.rows(total, area)) {
             val pinnedIds = dealtCards.filter { it.pinned }.mapTo(mutableSetOf()) { it.athlete.key }
             val kept = resting.filterKeys { it in pinnedIds }
-            val boxes = TableGeometry.boxes(dealtCards, state.seed, area, kept, total, state.places)
+            val boxes = TableGeometry.boxes(dealtCards, state.seed, area, kept, total, state.places, savedTilts)
             resting.clear()
             DealLayout(boxes, stayed = kept.keys)
         }
@@ -1546,7 +1551,7 @@ private fun DealtCards(
     val extras = state.cards.drop(state.dealtCount)
     val landed = remember(deal, extras.map { it.athlete.key }) { landedBoxes(state, deal.boxes, total, area) }
     val dealt = DealLayout(deal.boxes + landed, deal.stayed)
-    state.cards.zip(dealt.boxes).forEach { (card, box) -> if (card.pinned) resting[card.athlete.key] = box }
+    recordPinnedTilts(state.cards, dealt.boxes, resting, savedTilts)
     ReportTilts(resting, actions.grid.tilts)
     val unsaved = unsavedSlots(state.cards.zip(dealt.boxes), area)
     LaunchedEffect(state.number, unsaved) {
@@ -1737,6 +1742,36 @@ private data class DealLayout(
     val boxes: List<CardBox>,
     val stayed: Set<String>,
 )
+
+private fun recordPinnedTilts(
+    cards: List<TableCardUi>,
+    boxes: List<CardBox>,
+    resting: MutableMap<String, CardBox>,
+    savedTilts: MutableMap<String, Float>,
+) {
+    val pinnedIds = cards.filter { it.pinned }.mapTo(mutableSetOf()) { it.athlete.key }
+    savedTilts.keys.retainAll(pinnedIds)
+    cards.zip(boxes).forEach { (card, box) ->
+        if (card.pinned) {
+            resting[card.athlete.key] = box
+            savedTilts[card.athlete.key] = box.rotation
+        }
+    }
+}
+
+private val TiltsSaver =
+    listSaver<MutableMap<String, Float>, Any>(
+        save = { tilts -> tilts.entries.flatMap { (key, rotation) -> listOf(key, rotation) } },
+        restore = { saved ->
+            mutableMapOf<String, Float>().apply {
+                saved.chunked(2).forEach { pair ->
+                    val key = pair.getOrNull(0) as? String
+                    val rotation = pair.getOrNull(1) as? Float
+                    if (key != null && rotation != null) put(key, rotation)
+                }
+            }
+        },
+    )
 
 @Composable
 private fun CardList(
