@@ -45,7 +45,7 @@ jobs:
           BEFORE: ${{ github.event.before }}
           AFTER: ${{ github.sha }}
           # Same list as the old workflow-level `paths:` filter.
-          PATTERN: '^(shared/|iosApp/|app/src/main/assets/content/|gradle/|[^/]*\.gradle\.kts$|gradle\.properties$|gradlew$|scripts/ios-screenshots\.sh$|scripts/ios-duo-screenshots\.sh$|scripts/ios-sim\.sh$|scripts/appstore-flatten\.sh$|scripts/flatten-png\.swift$|\.github/workflows/ios\.yml$)'
+          PATTERN: '^(shared/|iosApp/|app/src/main/assets/content/|gradle/|[^/]*\.gradle\.kts$|gradle\.properties$|gradlew$|scripts/ios-screenshots\.sh$|scripts/ios-duo-screenshots\.sh$|scripts/third_party/hinge/|scripts/ios-sim\.sh$|scripts/appstore-flatten\.sh$|scripts/flatten-png\.swift$|\.github/workflows/ios\.yml$)'
           MODE: only-matching
         run: |
           set -euo pipefail
@@ -172,22 +172,16 @@ jobs:
             shared/build/test-results/**
           if-no-files-found: ignore
 
-      - name: iPhone Duo screenshots (push to main only)
-        # Flows run closed only (Maestro 2.13 taps wrongly on the open Duo).
-        # Captures table, card, search in closed and open states on both displays.
-        # Waits 20 s after each fold (simulator can show black screens up to 20 s).
-        # Settings screen is skipped: StartScreen.parse returns null for "settings".
+      - name: iPhone Duo screenshots
+        # Not on pull requests: folding and waiting takes minutes. Look at the pictures for controls under the clock.
         if: github.event_name != 'pull_request'
-        run: |
-          app=build/dd/Build/Products/Debug-iphonesimulator/iosApp.app
-          scripts/ios-duo-screenshots.sh "$app" build/ios-duo-screenshots
-          echo "Duo screenshots complete"
+        run: scripts/ios-duo-screenshots.sh build/dd/Build/Products/Debug-iphonesimulator/iosApp.app build/ios-duo-screenshots
 
-      - name: Upload Duo screenshots
-        if: always()
+      - name: Upload the iPhone Duo screenshots
+        if: ${{ !cancelled() && github.event_name != 'pull_request' }}
         uses: actions/upload-artifact@v7
         with:
           name: ios-duo-screenshots
           path: build/ios-duo-screenshots/**
-          retention-days: 14
-          if-no-files-found: warn
+          retention-days: 1
+          if-no-files-found: ignore
