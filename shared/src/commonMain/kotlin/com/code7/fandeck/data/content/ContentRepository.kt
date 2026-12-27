@@ -7,15 +7,17 @@ import com.code7.fandeck.data.model.Pack
 import com.code7.fandeck.data.model.PackRef
 import com.code7.fandeck.data.model.SportConfig
 import com.code7.fandeck.data.model.SportPackRef
+import com.code7.fandeck.data.stats.StatsFile
+import com.code7.fandeck.data.stats.StatsStore
 import kotlinx.coroutines.CoroutineDispatcher
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
+import kotlinx.coroutines.sync.Mutex
+import kotlinx.coroutines.sync.withLock
 import kotlinx.coroutines.withContext
 import kotlinx.io.IOException
-import kotlinx.io.buffered
 import kotlinx.io.files.Path
 import kotlinx.io.files.SystemFileSystem
-import kotlinx.io.writeString
 import kotlinx.serialization.SerializationException
 import kotlinx.serialization.json.Json
 
@@ -23,7 +25,10 @@ import kotlinx.serialization.json.Json
 private const val EXTRAS = "extra"
 
 /**
- * Manages loading, caching, and installing content index and packs, featured and extra.
+ * Manages loading, caching, and installing content index and packs, featured and extra, and `stats.json`.
+ *
+ * The athletes of [packs], [extraPacks] and [sportPacks] carry the numbers of the stored `stats.json`
+ * where those are newer (docs/STATS_JSON.md section 2), so no reader of pack athletes merges itself.
  */
 class ContentRepository(
     private val bundled: ContentSource,
@@ -34,18 +39,32 @@ class ContentRepository(
     private val _index = MutableStateFlow<ContentIndex?>(null)
     val index: StateFlow<ContentIndex?> = _index
 
-    private val _packs = MutableStateFlow<Map<String, Pack>>(emptyMap())
-    val packs: StateFlow<Map<String, Pack>> = _packs
+    private val featuredShelf = MergedPacks()
+    val packs: StateFlow<Map<String, Pack>> = featuredShelf.published
 
-    private val _extraPacks = MutableStateFlow<Map<String, Pack>>(emptyMap())
+    private val extraShelf = MergedPacks()
 
     /** The installed extra packs (DATA_FORMAT section 3, `extra_packs`), keyed by `pack_id`. */
-    val extraPacks: StateFlow<Map<String, Pack>> = _extraPacks
+    val extraPacks: StateFlow<Map<String, Pack>> = extraShelf.published
 
-    private val _sportPacks = MutableStateFlow<Map<String, Pack>>(emptyMap())
+    private val sportShelf = MergedPacks()
 
     /** The installed sport packs (DATA_FORMAT section 3, `sport_packs`), keyed by `pack_id`. */
-    val sportPacks: StateFlow<Map<String, Pack>> = _sportPacks
+    val sportPacks: StateFlow<Map<String, Pack>> = sportShelf.published
+
+    private val statsStore = StatsStore(cacheDir, json)
+
+    /** Held while the packs or the numbers change, so neither is merged against an old copy of the other. */
+    private val merging = Mutex()
+
+    private val _stats = MutableStateFlow<StatsFile?>(null)
+
+    /** The last good `stats.json`; it changes after the packs carry its numbers. Null without one. */
+    val stats: StateFlow<StatsFile?> = _stats
+
+    /** The `ETag` of [stats] as the server sent it, for `If-None-Match`; null without a stored file. */
+    var statsEtag: String? = null
+        private set
 
     /**
      * The sports the user follows; null (all of them) until the app sets it. A sport that is off has its
@@ -64,6 +83,13 @@ class ContentRepository(
                     ?: return@withContext
             _index.value = contentIndex
 
+            // The stored file first, so no pack is ever published without its numbers.
+            merging.withLock {
+                val stored = statsStore.read()
+                statsEtag = stored?.etag
+                _stats.value = stored?.file
+            }
+
             val packsMap = mutableMapOf<String, Pack>()
             for (packRef in contentIndex.packs) {
                 val pack = loadPack(packRef)
@@ -71,7 +97,7 @@ class ContentRepository(
                     packsMap[packRef.sport] = pack
                 }
             }
-            _packs.value = packsMap
+            merging.withLock { featuredShelf.replace(packsMap, _stats.value) }
 
             // Extra packs: the cached copy, or the bundled seed when the entry says there is one; the
             // higher version wins. One the index does not list is not loaded.
@@ -86,7 +112,7 @@ class ContentRepository(
                     .maxByOrNull { it.packVersion }
                     ?.let { extras[ref.packId] = it }
             }
-            _extraPacks.value = extras
+            merging.withLock { extraShelf.replace(extras, _stats.value) }
 
             // Sport packs are never bundled: only the cached copy, and only for entries the index lists.
             val sportMap = mutableMapOf<String, Pack>()
@@ -96,7 +122,27 @@ class ContentRepository(
                     ?.takeIf { it.fits(ref) }
                     ?.let { sportMap[ref.packId] = it }
             }
-            _sportPacks.value = sportMap
+            merging.withLock { sportShelf.replace(sportMap, _stats.value) }
+        }
+
+    /**
+     * Stores [body] as `stats.json` with its [etag] and merges it into every pack. Returns false, keeping
+     * the last good file and its `ETag`, when [body] does not parse, has an unknown `v` or cannot be written.
+     */
+    suspend fun installStats(
+        body: String,
+        etag: String?,
+    ): Boolean =
+        withContext(io) {
+            merging.withLock {
+                val stored = statsStore.write(body, etag) ?: return@withLock false
+                statsEtag = stored.etag
+                featuredShelf.remerge(stored.file)
+                extraShelf.remerge(stored.file)
+                sportShelf.remerge(stored.file)
+                _stats.value = stored.file
+                true
+            }
         }
 
     /**
@@ -136,16 +182,14 @@ class ContentRepository(
             if (parsed.sport != sport) return@withContext false
             if (parsed.athletes.isEmpty()) return@withContext false
 
-            val currentPack = _packs.value[sport]
+            val currentPack = packs.value[sport]
             if (currentPack != null && parsed.packVersion <= currentPack.packVersion) {
                 return@withContext false
             }
 
             if (!writeAtomically(Path(cacheDir, sport, "pack.json"), raw)) return@withContext false
 
-            val newPacks = _packs.value.toMutableMap()
-            newPacks[sport] = parsed
-            _packs.value = newPacks
+            merging.withLock { featuredShelf.put(sport, parsed, _stats.value) }
             return@withContext true
         }
 
@@ -161,10 +205,10 @@ class ContentRepository(
         withContext(io) {
             if (!ref.usable) return@withContext false
             val parsed = parseOrNull<Pack>(raw)?.takeIf { it.fits(ref) } ?: return@withContext false
-            val installed = _extraPacks.value[ref.packId]
+            val installed = extraPacks.value[ref.packId]
             if (installed != null && parsed.packVersion <= installed.packVersion) return@withContext false
             if (!writeAtomically(extraFile(cacheDir, ref), raw)) return@withContext false
-            _extraPacks.value += ref.packId to parsed
+            merging.withLock { extraShelf.put(ref.packId, parsed, _stats.value) }
             true
         }
 
@@ -180,10 +224,10 @@ class ContentRepository(
         withContext(io) {
             if (!ref.usable) return@withContext false
             val parsed = parseOrNull<Pack>(raw)?.takeIf { it.fits(ref) } ?: return@withContext false
-            val installed = _sportPacks.value[ref.packId]
+            val installed = sportPacks.value[ref.packId]
             if (installed != null && parsed.packVersion <= installed.packVersion) return@withContext false
             if (!writeAtomically(sportFile(cacheDir, ref), raw)) return@withContext false
-            _sportPacks.value += ref.packId to parsed
+            merging.withLock { sportShelf.put(ref.packId, parsed, _stats.value) }
             true
         }
 
@@ -191,7 +235,7 @@ class ContentRepository(
      * Find a featured athlete by id across all loaded packs.
      */
     fun featured(id: String): Athlete? =
-        (_packs.value.values + sportPacksInOrder()).firstNotNullOfOrNull { pack ->
+        (packs.value.values + sportPacksInOrder()).firstNotNullOfOrNull { pack ->
             pack.athletes.firstOrNull { it.id == id && follows(it.sport) }
         }
 
@@ -212,22 +256,6 @@ class ContentRepository(
             null
         } catch (_: IllegalArgumentException) {
             null
-        }
-
-    /** Writes the downloaded text as it came, so fields this version does not know are kept. */
-    private fun writeAtomically(
-        target: Path,
-        text: String,
-    ): Boolean =
-        try {
-            val parent = checkNotNull(target.parent)
-            SystemFileSystem.createDirectories(parent)
-            val tmp = Path(parent, target.name + ".tmp")
-            SystemFileSystem.sink(tmp).buffered().use { it.writeString(text) }
-            SystemFileSystem.atomicMove(tmp, target)
-            true
-        } catch (_: IOException) {
-            false
         }
 
     private suspend fun loadPack(packRef: PackRef): Pack? {

@@ -9,8 +9,9 @@ import kotlinx.serialization.Serializable
  * kept with its pin as JSON in `recorded_changes`. [foundAt] is when the check found it (the latest
  * time, for a number that changed again).
  *
- * A number is a team stat ([KIND_STAT]: [team] and [key]) or a career stat ([KIND_CAREER]: [scope]
- * and [key]); [old] and [new] are its values as text, and [old] is null when it was not known.
+ * A number is a team stat ([KIND_STAT]: [team] and [key]), a career stat ([KIND_CAREER]: [scope] and [key])
+ * or a soccer card's total ([KIND_TOTAL]: [key]); [old] and [new] are its values as text, and [old] is null
+ * when it was not known.
  * A new team ([KIND_TEAM]) has [team]; a new award ([KIND_AWARD]) has [name] and, when known, [year].
  */
 @Serializable
@@ -36,13 +37,14 @@ data class RecordedChange(
 ) {
     /** The number this change is about; changes of the same number merge. Null for a team or an award. */
     private val number: List<String?>? get() =
-        if (kind == KIND_STAT || kind == KIND_CAREER) listOf(kind, team, scope, key) else null
+        if (kind == KIND_STAT || kind == KIND_CAREER || kind == KIND_TOTAL) listOf(kind, team, scope, key) else null
 
     companion object {
         const val KIND_TEAM = "team"
         const val KIND_STAT = "stat"
         const val KIND_AWARD = "award"
         const val KIND_CAREER = "career"
+        const val KIND_TOTAL = "total"
 
         /** The changes in [changes] as they were found at [foundAt]. */
         fun of(
@@ -75,6 +77,18 @@ data class RecordedChange(
                                 foundAt,
                                 name = change.award.name,
                                 year = change.award.year?.year,
+                            ),
+                        )
+                    }
+
+                    is StatsChange.TotalChanged -> {
+                        listOf(
+                            RecordedChange(
+                                KIND_TOTAL,
+                                foundAt,
+                                key = change.key,
+                                old = change.old.toString(),
+                                new = change.new.toString(),
                             ),
                         )
                     }

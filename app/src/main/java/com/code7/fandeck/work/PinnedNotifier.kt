@@ -47,7 +47,7 @@ class PinnedNotifier(
         )
         val body = announced.joinToString("\n") { it.second }
         val title =
-            if (announced.any { it.first is StatsChange.StatsChanged || it.first is StatsChange.CareerStatChanged }) {
+            if (announced.any { it.first.isNumber() }) {
                 R.string.pins_title_numbers
             } else {
                 R.string.pins_title_update
@@ -100,6 +100,10 @@ class PinnedNotifier(
                 }
             }
 
+            is StatsChange.TotalChanged -> {
+                context.getString(R.string.pins_badge_stat, change.delta, label(change.key))
+            }
+
             is StatsChange.CareerStatChanged -> {
                 val info = CareerStatFormat.describe(sports, null, change)
                 info?.positiveDelta?.let {
@@ -111,6 +115,9 @@ class PinnedNotifier(
                 null
             }
         }
+
+    private fun StatsChange.isNumber() =
+        this is StatsChange.StatsChanged || this is StatsChange.CareerStatChanged || this is StatsChange.TotalChanged
 
     private fun label(key: String) = statLabels[key] ?: key
 
@@ -138,6 +145,10 @@ class PinnedNotifier(
                 } else {
                     context.getString(R.string.pins_line_award_year, change.award.name, year.toString())
                 }
+            }
+
+            is StatsChange.TotalChanged -> {
+                stat(StatValue(change.key, change.new, change.delta))
             }
 
             is StatsChange.CareerStatChanged -> {

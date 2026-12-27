@@ -5,6 +5,7 @@ import androidx.lifecycle.viewmodel.initializer
 import androidx.lifecycle.viewmodel.viewModelFactory
 import com.code7.fandeck.AppContainer
 import com.code7.fandeck.AppGraph
+import com.code7.fandeck.data.content.packAthlete
 import com.code7.fandeck.data.settings.DeckChoice
 import com.code7.fandeck.data.settings.SettingsRepository
 import com.code7.fandeck.domain.table.Dealer
@@ -13,7 +14,9 @@ import com.code7.fandeck.ui.card.CardOverlayViewModel
 import com.code7.fandeck.ui.search.SearchViewModel
 import com.code7.fandeck.ui.settings.SportsViewModel
 import com.code7.fandeck.ui.table.TableViewModel
+import kotlinx.coroutines.flow.drop
 import kotlinx.coroutines.flow.first
+import kotlinx.coroutines.flow.map
 
 /** Factories that take their dependencies from the application's [AppContainer]. */
 object AppViewModelFactory {
@@ -102,6 +105,11 @@ object AppViewModelFactory {
                     sport = container.contentRepository::sport,
                     user = container.userRepository,
                     interests = container.interestRepository,
+                    newNumbers =
+                        container.contentRepository.stats
+                            .drop(1)
+                            .map { },
+                    packAthlete = container.contentRepository::packAthlete,
                 )
             }
         }

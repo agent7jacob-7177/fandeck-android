@@ -91,6 +91,9 @@ interface PinDao {
         changes: String?,
     )
 
+    @Query("SELECT snapshot FROM favorites WHERE athlete_id = :id")
+    suspend fun snapshot(id: String): String?
+
     @Query("UPDATE favorites SET snapshot = :snapshot WHERE athlete_id = :id")
     suspend fun setSnapshot(
         id: String,
@@ -99,6 +102,7 @@ interface PinDao {
 }
 
 @Dao
+@Suppress("TooManyFunctions") // the queries and one-step writes of one table
 interface UserDao : PinDao {
     @Query("SELECT * FROM favorites ORDER BY added_at DESC")
     fun favorites(): Flow<List<Favorite>>
@@ -149,6 +153,15 @@ interface UserDao : PinDao {
         merge: (String?) -> String?,
     ) {
         if (isFavorite(id)) setRecordedChanges(id, merge(recordedChanges(id)))
+    }
+
+    /** Replaces the snapshot of [id] by what [replace] makes of the stored one, in one step. */
+    @Transaction
+    suspend fun replaceSnapshot(
+        id: String,
+        replace: (String?) -> String,
+    ) {
+        if (isFavorite(id)) setSnapshot(id, replace(snapshot(id)))
     }
 
     /**

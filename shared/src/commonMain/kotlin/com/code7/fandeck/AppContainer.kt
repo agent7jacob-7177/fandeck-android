@@ -11,6 +11,7 @@ import com.code7.fandeck.data.currentTimeMillis
 import com.code7.fandeck.data.feed.BlueskyFeed
 import com.code7.fandeck.data.feed.YouTubeFeed
 import com.code7.fandeck.data.settings.SettingsRepository
+import com.code7.fandeck.data.stats.StatsUpdater
 import com.code7.fandeck.data.user.FanDeckDatabase
 import com.code7.fandeck.data.user.InterestRepository
 import com.code7.fandeck.data.user.UserRepository
@@ -124,6 +125,9 @@ class AppContainer(
     val contentUpdater: ContentUpdater by lazy {
         ContentUpdater(wikimediaClient, contentRepository, json, followedSports = { contentRepository.followed.value })
     }
+
+    /** Fetches `stats.json`, the near-real-time numbers of soccer pack players (docs/STATS_JSON.md). */
+    val statsUpdater: StatsUpdater by lazy { StatsUpdater(wikimediaClient, contentRepository) }
 
     val wikidataApi: WikidataApi by lazy { WikidataApi(wikimediaClient, json) }
 

@@ -2,7 +2,9 @@ package com.code7.fandeck.work
 
 import com.code7.fandeck.data.model.Award
 import com.code7.fandeck.data.model.CareerStats
+import com.code7.fandeck.data.model.SportConfig
 import com.code7.fandeck.data.model.TeamSpell
+import com.code7.fandeck.data.user.NumbersSource
 import com.code7.fandeck.data.user.PinSnapshot
 
 /** One stat of a spell now; [delta] is null when the old snapshot had no value. */
@@ -34,27 +36,57 @@ sealed interface StatsChange {
         val old: String,
         val new: String,
     ) : StatsChange
+
+    /** A soccer card's total of goals or appearances went up ([NumbersAlert]). */
+    data class TotalChanged(
+        val key: String,
+        val old: Int,
+        val new: Int,
+    ) : StatsChange {
+        val delta: Int get() = new - old
+    }
 }
 
 /**
  * What is new in a snapshot. Pure.
  *
  * Only additions and new stat values count. Removed teams, awards and stats, and corrected dates, are
- * Wikidata housekeeping and are not reported.
+ * Wikidata housekeeping and are not reported. Numbers from two different sources are never compared.
  */
 object StatsDiff {
+    /** [sport] is soccer's config, needed to compare numbers from the packs ([NumbersAlert]). */
     fun diff(
         old: PinSnapshot,
         new: PinSnapshot,
+        sport: SportConfig? = null,
     ): List<StatsChange> {
         // A snapshot from older rules lacks teams/awards (e.g. mul labels or extra years) that are not news;
         // it only becomes the new baseline, while known-team stat updates and career stats still report.
         val sameVersion = old.awardsVersion == new.awardsVersion
         val awards = if (sameVersion) awardChanges(old.awards, new.awards) else emptyList()
-        return teamChanges(old.teams, new.teams, includeAdded = sameVersion) +
-            careerStatChanges(old.careerStats, new.careerStats) +
-            awards
+        return numberChanges(old, new, includeAddedTeams = sameVersion, sport) + awards
     }
+
+    private fun numberChanges(
+        old: PinSnapshot,
+        new: PinSnapshot,
+        includeAddedTeams: Boolean,
+        sport: SportConfig?,
+    ): List<StatsChange> =
+        when {
+            old.numbersFrom != new.numbersFrom -> {
+                emptyList()
+            }
+
+            new.numbersFrom == NumbersSource.PACK -> {
+                NumbersAlert.changes(old, new, sport) + careerStatChanges(old.careerStats, new.careerStats)
+            }
+
+            else -> {
+                teamChanges(old.teams, new.teams, includeAddedTeams) +
+                    careerStatChanges(old.careerStats, new.careerStats)
+            }
+        }
 
     private fun careerStatChanges(
         old: List<CareerStats>,

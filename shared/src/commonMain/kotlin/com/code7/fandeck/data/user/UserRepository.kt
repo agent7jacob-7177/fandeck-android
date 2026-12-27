@@ -1,6 +1,7 @@
 package com.code7.fandeck.data.user
 
 import com.code7.fandeck.data.currentTimeMillis
+import com.code7.fandeck.data.model.AllCompetitions
 import com.code7.fandeck.data.model.Athlete
 import com.code7.fandeck.data.model.Award
 import com.code7.fandeck.data.model.CareerStats
@@ -14,7 +15,38 @@ import kotlinx.serialization.SerializationException
 import kotlinx.serialization.builtins.ListSerializer
 import kotlinx.serialization.json.Json
 
-/** What the daily stats check compares against. */
+/** Where the numbers of a [PinSnapshot] (teams, `all_competitions`, career stats) were read from. */
+@Serializable
+enum class NumbersSource {
+    @SerialName("wikidata")
+    WIKIDATA,
+
+    /** The pack athlete with `stats.json` merged in (docs/STATS_JSON.md section 2). */
+    @SerialName("pack")
+    PACK,
+}
+
+/** The numbers of a snapshot, written by one job without touching the awards. */
+data class SnapshotNumbers(
+    val teams: List<TeamSpell>,
+    val allCompetitions: AllCompetitions?,
+    val careerStats: List<CareerStats>,
+    val from: NumbersSource,
+)
+
+/** The awards of a snapshot, written by one job without touching the numbers. */
+data class SnapshotAwards(
+    val awards: List<Award>,
+    val version: Int = PinSnapshot.AWARDS_VERSION,
+)
+
+/** A pin's snapshot before and after a write of one of its parts; [old] is null on the first. */
+data class SnapshotUpdate(
+    val old: PinSnapshot?,
+    val new: PinSnapshot,
+)
+
+/** What the stats checks compare against. */
 @Serializable
 data class PinSnapshot(
     @SerialName("teams")
@@ -26,8 +58,14 @@ data class PinSnapshot(
     val awardsVersion: Int = 1,
     @SerialName("career_stats")
     val careerStats: List<CareerStats> = emptyList(),
+    @SerialName("all_competitions")
+    val allCompetitions: AllCompetitions? = null,
+    /** Snapshots stored before this field are all from Wikidata. */
+    @SerialName("numbers_from")
+    val numbersFrom: NumbersSource = NumbersSource.WIKIDATA,
 ) {
-    val isEmpty: Boolean get() = teams.isEmpty() && awards.isEmpty() && careerStats.isEmpty()
+    val isEmpty: Boolean
+        get() = teams.isEmpty() && awards.isEmpty() && careerStats.isEmpty() && allCompetitions == null
 
     companion object {
         const val AWARDS_VERSION = 3
@@ -123,6 +161,45 @@ class UserRepository(
         id: String,
         snapshot: PinSnapshot,
     ) = dao.setSnapshot(id, json.encodeToString(PinSnapshot.serializer(), snapshot))
+
+    /**
+     * Replaces only the numbers of [id]'s snapshot, reading and writing in one transaction, so a write of
+     * the awards at the same time is not lost. Null, changing nothing, when [id] is not pinned.
+     */
+    suspend fun updateSnapshotNumbers(
+        id: String,
+        numbers: SnapshotNumbers,
+    ): SnapshotUpdate? =
+        updateSnapshot(id) {
+            it.copy(
+                teams = numbers.teams,
+                allCompetitions = numbers.allCompetitions,
+                careerStats = numbers.careerStats,
+                numbersFrom = numbers.from,
+            )
+        }
+
+    /** As [updateSnapshotNumbers], for the awards only. */
+    suspend fun updateSnapshotAwards(
+        id: String,
+        awards: SnapshotAwards,
+    ): SnapshotUpdate? = updateSnapshot(id) { it.copy(awards = awards.awards, awardsVersion = awards.version) }
+
+    // A part of a snapshot that does not exist yet starts empty, with awards of no version: the first
+    // awards and the first numbers from the packs are then nothing new.
+    private suspend fun updateSnapshot(
+        id: String,
+        change: (PinSnapshot) -> PinSnapshot,
+    ): SnapshotUpdate? {
+        var update: SnapshotUpdate? = null
+        dao.replaceSnapshot(id) { stored ->
+            val old = stored?.let(::decodeSnapshot)
+            val new = change(old ?: PinSnapshot())
+            update = SnapshotUpdate(old, new)
+            json.encodeToString(PinSnapshot.serializer(), new)
+        }
+        return update
+    }
 
     /** The changes recorded for [id] and not cleared yet; empty when [id] is not pinned. */
     suspend fun recordedChanges(id: String): List<RecordedChange> = decodeChanges(dao.recordedChanges(id))

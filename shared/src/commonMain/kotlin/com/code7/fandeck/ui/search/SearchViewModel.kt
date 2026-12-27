@@ -5,6 +5,7 @@ import androidx.lifecycle.viewModelScope
 import com.code7.fandeck.data.athlete.AthleteRepository
 import com.code7.fandeck.data.content.ContentRepository
 import com.code7.fandeck.data.content.athletes
+import com.code7.fandeck.data.content.packAthlete
 import com.code7.fandeck.data.model.Athlete
 import com.code7.fandeck.data.model.ContentIndex
 import com.code7.fandeck.data.settings.Sports
@@ -17,6 +18,7 @@ import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.combine
+import kotlinx.coroutines.flow.drop
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
@@ -88,6 +90,16 @@ class SearchViewModel(
                     }
                 }
             }
+            // The result cards show numbers too.
+            viewModelScope.launch { content.stats.drop(1).collect { takeNewNumbers(content) } }
+        }
+    }
+
+    private fun takeNewNumbers(content: ContentRepository) {
+        _state.update { current ->
+            val results = current.status as? SearchUiState.Status.Results ?: return@update current
+            val athletes = results.athletes.mapValues { (key, shown) -> content.packAthlete(key) ?: shown }
+            current.copy(status = results.copy(athletes = athletes))
         }
     }
 

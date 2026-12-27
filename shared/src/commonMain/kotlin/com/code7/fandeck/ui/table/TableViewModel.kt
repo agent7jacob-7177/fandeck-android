@@ -4,6 +4,7 @@ import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.code7.fandeck.data.content.ContentRepository
 import com.code7.fandeck.data.content.SportPackDownload
+import com.code7.fandeck.data.content.packAthlete
 import com.code7.fandeck.data.model.Athlete
 import com.code7.fandeck.data.model.Pack
 import com.code7.fandeck.data.settings.DeckChoice
@@ -32,6 +33,7 @@ import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.debounce
 import kotlinx.coroutines.flow.distinctUntilChanged
+import kotlinx.coroutines.flow.drop
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.flow.flowOf
 import kotlinx.coroutines.flow.map
@@ -461,7 +463,17 @@ class TableViewModel(
                 }
             }
         }
+        // A new stats.json changes numbers, not the deal: the cards on the table take them where they lie.
+        viewModelScope.launch {
+            content.stats.drop(1).collect {
+                dealing?.join()
+                table.update { if (it is Table.Dealt) Table.Dealt(it.deal.withNewNumbers()) else it }
+            }
+        }
     }
+
+    private fun Deal.withNewNumbers(): Deal =
+        copy(cards = cards.map { it.copy(athlete = content.packAthlete(it.athlete.key) ?: it.athlete) })
 
     private fun shouldRedealOnChange(
         followed: Set<String>,

@@ -72,24 +72,19 @@ fun cardMarks(
 ): CardMarks {
     if (changes.isEmpty()) return CardMarks.None
     val profiled = !sport?.cardProfiles.isNullOrEmpty()
-    val career =
-        changes
-            .filter { it.kind == RecordedChange.KIND_CAREER && it.scope != null && it.key != null && it.new != null }
-            .map { NumberChange(it.scope.orEmpty(), it.key.orEmpty(), it.old, it.new.orEmpty()) }
-    val stats =
-        changes
-            .filter { it.kind == RecordedChange.KIND_STAT && it.key != null && it.new != null }
-            .map { NumberChange(it.team.orEmpty(), it.key.orEmpty(), it.old, it.new.orEmpty()) }
+    val career = changes.numbers(RecordedChange.KIND_CAREER) { it.scope }
+    val stats = changes.numbers(RecordedChange.KIND_STAT) { it.team.orEmpty() }
+    val sums = changes.numbers(RecordedChange.KIND_TOTAL) { "" }
     val shownCareer = career.filter { athlete.hasCareerNumber(it) }
     val shownStats = stats.filter { athlete.hasTeamNumber(it) }
     val numbers = if (profiled) markedSportNumbers(athlete, sport, shownCareer) else emptyList()
-    val totals = if (profiled) emptyList() else markedTotals(careerTotals(athlete, sport), shownStats)
+    val totals = if (profiled) emptyList() else markedTotals(careerTotals(athlete, sport), shownStats, sums)
     val notes = mutableListOf<ChangeNote>()
     numbers.mapTo(notes) { ChangeNote.Number(it.value, it.label, it.rise) }
     totals.mapTo(notes) { ChangeNote.Number(it.value, it.label, it.rise) }
     val placed = numbers.flatMap { it.changes }.toSet() + totals.flatMap { it.changes }.toSet()
     val offCard = mutableListOf<ChangeNote>()
-    (career + stats).filter { it !in placed }.mapTo(offCard) { it.unplaced() }
+    (career + stats + sums).filter { it !in placed }.mapTo(offCard) { it.unplaced() }
     notes += offCard
     val years = rows.map { it.year }.toSet()
     val rowYears = mutableSetOf<Int>()
@@ -101,6 +96,18 @@ fun cardMarks(
     }
     return CardMarks(numbers, totals.map { MarkedTotal(it.key, it.rise) }, rowYears.sortedDescending(), notes, offCard)
 }
+
+/** The changes of numbers of [kind]; [scope] says where one is, and one without is left out. */
+private fun List<RecordedChange>.numbers(
+    kind: String,
+    scope: (RecordedChange) -> String?,
+): List<NumberChange> =
+    filter { it.kind == kind }.mapNotNull { change ->
+        val where = scope(change)
+        val key = change.key
+        val new = change.new
+        if (where != null && key != null && new != null) NumberChange(where, key, change.old, new) else null
+    }
 
 private fun Athlete.hasCareerNumber(change: NumberChange) =
     careerStats.any { it.scope == change.scope && it.stats[change.key] == change.new }
@@ -116,13 +123,18 @@ private class TotalHit(
     val changes: List<NumberChange>,
 )
 
-/** The totals of a soccer card that team stat [stats] touch, by key. */
+/**
+ * The totals of a soccer card that team stat [stats] touch, by key, and those a change of the total
+ * itself ([sums]) names with the value the card shows.
+ */
 private fun markedTotals(
     totals: List<CareerTotal>,
     stats: List<NumberChange>,
+    sums: List<NumberChange>,
 ): List<TotalHit> =
     totals.mapNotNull { total ->
-        val hits = stats.filter { it.key == total.key.key }
+        val own = sums.filter { it.key == total.key.key && it.new == total.total.toString() }
+        val hits = own.ifEmpty { stats.filter { it.key == total.key.key } }
         hits.takeIf { it.isNotEmpty() }?.let {
             TotalHit(
                 total.key.key,
