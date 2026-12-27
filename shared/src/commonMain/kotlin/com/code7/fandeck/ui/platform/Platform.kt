@@ -19,3 +19,10 @@ expect fun smallestScreenWidthDp(): Int
 
 /** [html] with its `<b>` runs bold, as Android's `AnnotatedString.fromHtml` reads them. */
 expect fun boldHtml(html: String): AnnotatedString
+
+/**
+ * While composed, the status bar draws its clock and icons light, for the dark backdrop of search
+ * and the lifted card in the light theme; after that, as before. Call it from one place at a time.
+ */
+@Composable
+expect fun LightStatusBarContent()
