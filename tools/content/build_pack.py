@@ -428,6 +428,12 @@ def normalise_athletes(sport: str, athletes: list[dict], write: bool = True) -> 
 # ---------------------------------------------------------------------------
 
 
+def with_stats_revid(athletes: list[dict], overrides: dict) -> list[dict]:
+    """The athletes with the override entry's revision, the one refresh_totals.py read the running spells from."""
+    return [dict(a, stats_revid=overrides[a["id"]]["revid"]) if overrides.get(a["id"], {}).get("revid") else a
+            for a in athletes]
+
+
 def build_pack(sport: str, approve: bool = False) -> dict:
     """Build a pack for the given sport.
 
@@ -460,6 +466,7 @@ def build_pack(sport: str, approve: bool = False) -> dict:
     overrides = load_overrides(sport, BASE / "content" / "overrides")
     approved_athletes = [apply_overrides(a, overrides.get(a["id"])) for a in approved_athletes]
     result["overridden"] = sum(1 for a in approved_athletes if a["id"] in overrides)
+    approved_athletes = with_stats_revid(approved_athletes, overrides)
     for name, lines in changes.items():
         print(f"Normalised {name}: " + "; ".join(lines))
     # The review page shows everything checked or approved; only approved athletes go in a pack

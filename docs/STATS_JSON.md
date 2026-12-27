@@ -48,15 +48,15 @@ So the file carries both, and the app treats them as **one unit** with the date 
 
 `stats_json.py` implements the same merge and totals in Python, and `--check` fails if any player's card would differ between file and pack.
 
-`stats_revid` (athlete, optional) is the revision the running spells were last read from. The packs and `stats_json.py` do not have it yet: #2843 adds it.
-Until then a pack stores a revision only in `all_competitions`, and for a player without that block (10 of the 60 featured players) any file entry with a `revid` wins, also over a newer pack.
+`stats_revid` (athlete, optional) is the revision the running spells were last read from (DATA_FORMAT section 5). The file has no key of that name: its `revid` is the higher one of the two.
+A pack published before the first refresh that writes it has a revision only in `all_competitions`, and for a player without that block any file entry with a `revid` wins, also over a newer pack.
 
 ### Who is the source for what
 
 | Data | Source |
 |---|---|
 | Who is in the file, identity, team QIDs, spell history, awards | The packs (Wikidata, `content/overrides/soccer.json`, review) |
-| Numbers in the packs | `refresh_totals.py`, daily: totals of featured players (all drafted players on Mondays), running spells of featured players |
+| Numbers in the packs | `refresh_totals.py`, daily: totals and running spells of featured players (of all drafted players on Mondays) |
 | Numbers in the file, first version | `stats_json.py`, a copy of the packs |
 | Numbers in the file, later | The watcher: the same parsers and the same limits, every 4 hours |
 | What the phone shows | Rule 2 above |
