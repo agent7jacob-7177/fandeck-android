@@ -53,6 +53,7 @@ import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.Job
+import kotlinx.coroutines.asCoroutineDispatcher
 import kotlinx.coroutines.cancel
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.runBlocking
@@ -65,6 +66,7 @@ import org.robolectric.Shadows.shadowOf
 import org.robolectric.android.controller.ActivityController
 import java.io.File
 import java.time.Duration
+import java.util.concurrent.Executor
 
 /** One screen of a foldable: its size in dp, its smallest width and its density. */
 data class Screen(
@@ -127,8 +129,16 @@ class ResizeHarness(
 ) {
     private val context = ApplicationProvider.getApplicationContext<Context>()
     val repositories = RepositoryHarness(UnconfinedTestDispatcher())
+
+    // Room on the calling thread, not its own threads: a write is done, and shown by the flows, once the
+    // main looper is idle. On its own threads [settle] could not wait for it, and a dropped card's spot could
+    // still be the one saved as the drag began (task 2932).
     private val db =
-        Room.inMemoryDatabaseBuilder(context, FanDeckDatabase::class.java).allowMainThreadQueries().build()
+        Room
+            .inMemoryDatabaseBuilder(context, FanDeckDatabase::class.java)
+            .allowMainThreadQueries()
+            .setQueryCoroutineContext(Executor(Runnable::run).asCoroutineDispatcher())
+            .build()
     val user = UserRepository(db.userDao())
     val interests = InterestRepository(db.interestDao(), io = Dispatchers.Unconfined)
     private val scope = CoroutineScope(Dispatchers.Unconfined + Job())

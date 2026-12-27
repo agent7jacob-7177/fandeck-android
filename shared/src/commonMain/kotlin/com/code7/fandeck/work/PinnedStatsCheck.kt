@@ -257,8 +257,10 @@ class PinnedStatsCheck(
     ) {
         // Which parts are written is decided on the snapshot as it is inside the write: the check of the
         // numbers may have written it since this one started.
-        users.updateSnapshot(pin.athleteId, { notifier.news(pin, it.old, it.new, soccer = null) }) { old ->
-            if (awardsOnly(pin, old)) awards(old, current) else whole(old, current)
+        alerts.keeping {
+            users.updateSnapshot(pin.athleteId, { notifier.news(pin, it.old, it.new, soccer = null) }) { old ->
+                if (awardsOnly(pin, old)) awards(old, current) else whole(old, current)
+            }
         }
     }
 

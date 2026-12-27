@@ -1,10 +1,10 @@
 {
   "schema_version": 1,
   "pack_id": "soccer-laliga",
-  "pack_version": 5,
+  "pack_version": 7,
   "sport": "soccer",
   "title": "La Liga",
-  "generated_at": "2026-12-26T00:06:45Z",
+  "generated_at": "2026-12-27T14:03:56Z",
   "licence": "CC BY-SA 4.0",
   "athletes": [
     {
@@ -622,7 +622,10 @@
           "kind": "club",
           "start": "2025-08-29",
           "loan": false,
-          "stats": {}
+          "stats": {
+            "appearances": 30,
+            "goals": 1
+          }
         }
       ],
       "awards": [],
@@ -687,7 +690,8 @@
         "as_of": "2026-05-23",
         "source_url": "https://en.wikipedia.org/wiki/Denis_Su%C3%A1rez#Career_statistics",
         "revid": 1385558528
-      }
+      },
+      "stats_revid": 1385558528
     },
     {
       "id": "Q103838851",
@@ -1128,8 +1132,8 @@
           "start": "2013",
           "loan": false,
           "stats": {
-            "appearances": 4,
-            "goals": 3
+            "appearances": 8,
+            "goals": 5
           }
         },
         {
@@ -1187,8 +1191,8 @@
           "start": "2025-08",
           "loan": false,
           "stats": {
-            "appearances": 12,
-            "goals": 2
+            "appearances": 27,
+            "goals": 4
           }
         }
       ],
@@ -1237,7 +1241,8 @@
         "as_of": "2026-12-01",
         "source_url": "https://en.wikipedia.org/wiki/Mariano_D%C3%ADaz#Career_statistics",
         "revid": 1392690548
-      }
+      },
+      "stats_revid": 1393415466
     },
     {
       "id": "Q21546191",
@@ -1390,7 +1395,10 @@
           "kind": "club",
           "start": "2025-07-24",
           "loan": false,
-          "stats": {}
+          "stats": {
+            "appearances": 34,
+            "goals": 0
+          }
         }
       ],
       "awards": [],
@@ -1420,7 +1428,8 @@
         "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
       },
       "team": "Alavés",
-      "squad_number": 10
+      "squad_number": 10,
+      "stats_revid": 1393010116
     },
     {
       "id": "Q7822898",
@@ -1926,8 +1935,8 @@
           "start": "2025-08-22",
           "loan": false,
           "stats": {
-            "appearances": 32,
-            "goals": 15
+            "appearances": 42,
+            "goals": 18
           }
         }
       ],
@@ -1969,7 +1978,8 @@
         "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
       },
       "team": "Alavés",
-      "squad_number": 15
+      "squad_number": 15,
+      "stats_revid": 1391928600
     },
     {
       "id": "Q116193470",
@@ -2215,7 +2225,10 @@
           "kind": "club",
           "start": "2025-07-02",
           "loan": false,
-          "stats": {}
+          "stats": {
+            "appearances": 44,
+            "goals": 0
+          }
         }
       ],
       "awards": [],
@@ -2278,7 +2291,8 @@
         "as_of": "2026-11-06",
         "source_url": "https://en.wikipedia.org/wiki/Jonny_Otto#Career_statistics",
         "revid": 1391187721
-      }
+      },
+      "stats_revid": 1391187721
     },
     {
       "id": "Q131295855",
@@ -2352,7 +2366,10 @@
           "kind": "club",
           "start": "2026",
           "loan": false,
-          "stats": {}
+          "stats": {
+            "appearances": 1,
+            "goals": 1
+          }
         },
         {
           "team_id": "Q1967477",
@@ -2400,7 +2417,8 @@
         "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
       },
       "team": "Alavés",
-      "squad_number": 18
+      "squad_number": 18,
+      "stats_revid": 1385064288
     },
     {
       "id": "Q112237324",
@@ -2756,7 +2774,10 @@
           "kind": "national",
           "start": "2026",
           "loan": false,
-          "stats": {}
+          "stats": {
+            "appearances": 1,
+            "goals": 0
+          }
         }
       ],
       "awards": [],
@@ -3439,7 +3460,7 @@
           "start": "2018",
           "loan": false,
           "stats": {
-            "appearances": 243,
+            "appearances": 254,
             "goals": 0
           }
         },
@@ -3450,7 +3471,7 @@
           "start": "2020-11-11",
           "loan": false,
           "stats": {
-            "appearances": 69,
+            "appearances": 71,
             "goals": 0
           }
         },
@@ -3507,7 +3528,8 @@
         "as_of": "2026-12-21",
         "source_url": "https://en.wikipedia.org/wiki/Unai_Sim%C3%B3n#Career_statistics",
         "revid": 1392745907
-      }
+      },
+      "stats_revid": 1392745907
     },
     {
       "id": "Q63368196",
@@ -3885,7 +3907,8 @@
         "as_of": "2026-12-13",
         "source_url": "https://en.wikipedia.org/wiki/Aitor_Paredes#Career_statistics",
         "revid": 1391324079
-      }
+      },
+      "stats_revid": 1391324079
     },
     {
       "id": "Q20492429",
@@ -4314,7 +4337,7 @@
           "start": "2020",
           "loan": false,
           "stats": {
-            "appearances": 262,
+            "appearances": 224,
             "goals": 36
           }
         },
@@ -4867,8 +4890,8 @@
           "start": "2021",
           "loan": false,
           "stats": {
-            "appearances": 163,
-            "goals": 23
+            "appearances": 173,
+            "goals": 26
           }
         },
         {
@@ -4890,8 +4913,8 @@
           "start": "2022-09-24",
           "loan": false,
           "stats": {
-            "appearances": 38,
-            "goals": 7
+            "appearances": 39,
+            "goals": 8
           }
         }
       ],
@@ -4933,7 +4956,8 @@
         "as_of": "2026-12-21",
         "source_url": "https://en.wikipedia.org/wiki/Nico_Williams#Career_statistics",
         "revid": 1392746477
-      }
+      },
+      "stats_revid": 1393337297
     },
     {
       "id": "Q22004701",
@@ -5370,7 +5394,7 @@
           "start": "2024",
           "loan": false,
           "stats": {
-            "appearances": 11,
+            "appearances": 6,
             "goals": 0
           }
         },
@@ -5641,8 +5665,8 @@
           "start": "2025",
           "loan": false,
           "stats": {
-            "appearances": 30,
-            "goals": 0
+            "appearances": 41,
+            "goals": 2
           }
         },
         {
@@ -5698,7 +5722,8 @@
         "as_of": "2026-12-21",
         "source_url": "https://en.wikipedia.org/wiki/Aymeric_Laporte#Career_statistics",
         "revid": 1392746008
-      }
+      },
+      "stats_revid": 1392746008
     },
     {
       "id": "Q107297831",
@@ -6602,7 +6627,7 @@
           "start": "2025",
           "loan": false,
           "stats": {
-            "appearances": 41,
+            "appearances": 34,
             "goals": 1
           }
         }
@@ -6790,7 +6815,8 @@
         "approved_by": "Opus spot check, task 830"
       },
       "team": "Athletic Bilbao",
-      "squad_number": 21
+      "squad_number": 21,
+      "stats_revid": 1386652625
     },
     {
       "id": "Q106644525",
@@ -7207,8 +7233,8 @@
           "start": "2025",
           "loan": false,
           "stats": {
-            "appearances": 44,
-            "goals": 8
+            "appearances": 47,
+            "goals": 9
           }
         }
       ],
@@ -7264,7 +7290,8 @@
         "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
       },
       "team": "Athletic Bilbao",
-      "squad_number": 23
+      "squad_number": 23,
+      "stats_revid": 1393182711
     },
     {
       "id": "Q112159292",
@@ -7652,7 +7679,7 @@
           "start": "2024",
           "loan": false,
           "stats": {
-            "appearances": 8,
+            "appearances": 15,
             "goals": 0
           }
         },
@@ -7714,7 +7741,8 @@
         "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
       },
       "team": "Athletic Bilbao",
-      "squad_number": 28
+      "squad_number": 28,
+      "stats_revid": 1385074885
     },
     {
       "id": "Q110395360",
@@ -8424,7 +8452,7 @@
           "start": "2019",
           "loan": false,
           "stats": {
-            "appearances": 2,
+            "appearances": 4,
             "goals": 0
           }
         },
@@ -8459,7 +8487,7 @@
           "start": "2025-06",
           "loan": false,
           "stats": {
-            "appearances": 5,
+            "appearances": 8,
             "goals": 0
           }
         }
@@ -8518,7 +8546,8 @@
         "as_of": "2026-06-06",
         "source_url": "https://en.wikipedia.org/wiki/Juan_Musso#Career_statistics",
         "revid": 1392623686
-      }
+      },
+      "stats_revid": 1392623686
     },
     {
       "id": "Q106778770",
@@ -8768,7 +8797,10 @@
           "kind": "national",
           "start": "2020",
           "loan": false,
-          "stats": {}
+          "stats": {
+            "appearances": 23,
+            "goals": 0
+          }
         },
         {
           "team_id": "Q8701",
@@ -8857,7 +8889,8 @@
         "as_of": "2026-12-20",
         "source_url": "https://en.wikipedia.org/wiki/Johnny_Cardoso#Career_statistics",
         "revid": 1392544218
-      }
+      },
+      "stats_revid": 1392544218
     },
     {
       "id": "Q276091",
@@ -8930,7 +8963,7 @@
           "start": "2009",
           "loan": false,
           "stats": {
-            "appearances": 527,
+            "appearances": 534,
             "goals": 40
           }
         },
@@ -9062,7 +9095,8 @@
         "as_of": "2026-12-20",
         "source_url": "https://en.wikipedia.org/wiki/Koke_(footballer,_born_1992)#Career_statistics",
         "revid": 1392544320
-      }
+      },
+      "stats_revid": 1392544320
     },
     {
       "id": "Q16174734",
@@ -9142,8 +9176,8 @@
           "start": "2019-03-22",
           "loan": false,
           "stats": {
-            "appearances": 29,
-            "goals": 10
+            "appearances": 55,
+            "goals": 11
           }
         },
         {
@@ -9213,8 +9247,8 @@
           "start": "2026-07",
           "loan": false,
           "stats": {
-            "appearances": 0,
-            "goals": 0
+            "appearances": 18,
+            "goals": 3
           }
         }
       ],
@@ -9283,7 +9317,8 @@
         "as_of": "2026-12-20",
         "source_url": "https://en.wikipedia.org/wiki/Lee_Kang-in#Career_statistics",
         "revid": 1392544522
-      }
+      },
+      "stats_revid": 1392823397
     },
     {
       "id": "Q114924158",
@@ -9546,7 +9581,7 @@
           "start": "2016",
           "loan": false,
           "stats": {
-            "appearances": 77,
+            "appearances": 78,
             "goals": 26
           }
         },
@@ -9641,7 +9676,7 @@
           "start": "2024",
           "loan": false,
           "stats": {
-            "appearances": 70,
+            "appearances": 75,
             "goals": 33
           }
         }
@@ -9706,7 +9741,8 @@
         "as_of": "2026-11-25",
         "source_url": "https://en.wikipedia.org/wiki/Alexander_S%C3%B8rloth#Career_statistics",
         "revid": 1388924759
-      }
+      },
+      "stats_revid": 1388924759
     },
     {
       "id": "Q97404267",
@@ -9881,8 +9917,8 @@
           "start": "2023-09-12",
           "loan": false,
           "stats": {
-            "appearances": 28,
-            "goals": 4
+            "appearances": 30,
+            "goals": 5
           }
         },
         {
@@ -9904,8 +9940,8 @@
           "start": "2025-07-02",
           "loan": false,
           "stats": {
-            "appearances": 35,
-            "goals": 6
+            "appearances": 43,
+            "goals": 9
           }
         }
       ],
@@ -9972,7 +10008,8 @@
         "as_of": "2026-12-09",
         "source_url": "https://en.wikipedia.org/wiki/%C3%81lex_Baena#Career_statistics",
         "revid": 1391104148
-      }
+      },
+      "stats_revid": 1391104148
     },
     {
       "id": "Q21484766",
@@ -10105,7 +10142,7 @@
           "start": "2022",
           "loan": false,
           "stats": {
-            "appearances": 43,
+            "appearances": 46,
             "goals": 11
           }
         },
@@ -10116,8 +10153,8 @@
           "start": "2026-02",
           "loan": false,
           "stats": {
-            "appearances": 12,
-            "goals": 4
+            "appearances": 23,
+            "goals": 5
           }
         }
       ],
@@ -10159,7 +10196,8 @@
         "as_of": "2026-11-13",
         "source_url": "https://en.wikipedia.org/wiki/Ademola_Lookman#Career_statistics",
         "revid": 1391568928
-      }
+      },
+      "stats_revid": 1391568928
     },
     {
       "id": "Q2058682",
@@ -10268,7 +10306,7 @@
           "start": "2012",
           "loan": false,
           "stats": {
-            "appearances": 88,
+            "appearances": 90,
             "goals": 0
           }
         },
@@ -10303,7 +10341,7 @@
           "start": "2014-07-17",
           "loan": false,
           "stats": {
-            "appearances": 407,
+            "appearances": 417,
             "goals": 0
           }
         }
@@ -10371,7 +10409,8 @@
         "as_of": "2026-12-20",
         "source_url": "https://en.wikipedia.org/wiki/Jan_Oblak#Career_statistics",
         "revid": 1392540759
-      }
+      },
+      "stats_revid": 1392540759
     },
     {
       "id": "Q21130285",
@@ -10444,8 +10483,8 @@
           "start": "2019",
           "loan": false,
           "stats": {
-            "appearances": 212,
-            "goals": 24
+            "appearances": 234,
+            "goals": 25
           }
         },
         {
@@ -10520,7 +10559,8 @@
         "as_of": "2026-12-20",
         "source_url": "https://en.wikipedia.org/wiki/Marcos_Llorente#Career_statistics",
         "revid": 1392543776
-      }
+      },
+      "stats_revid": 1393441095
     },
     {
       "id": "Q56085180",
@@ -10569,8 +10609,8 @@
           "start": "2018-09-09",
           "loan": false,
           "stats": {
-            "appearances": 82,
-            "goals": 42
+            "appearances": 87,
+            "goals": 45
           }
         },
         {
@@ -10657,7 +10697,8 @@
         "as_of": "2026-12-20",
         "source_url": "https://en.wikipedia.org/wiki/Jonathan_David#Career_statistics",
         "revid": 1392546532
-      }
+      },
+      "stats_revid": 1393073344
     },
     {
       "id": "Q116849701",
@@ -10815,7 +10856,10 @@
           "kind": "club",
           "start": "2025",
           "loan": false,
-          "stats": {}
+          "stats": {
+            "appearances": 48,
+            "goals": 1
+          }
         }
       ],
       "awards": [],
@@ -10872,7 +10916,8 @@
         "as_of": "2026-12-20",
         "source_url": "https://en.wikipedia.org/wiki/D%C3%A1vid_Hancko#Career_statistics",
         "revid": 1392543946
-      }
+      },
+      "stats_revid": 1392543946
     },
     {
       "id": "Q110220404",
@@ -11129,8 +11174,8 @@
           "start": "2021",
           "loan": false,
           "stats": {
-            "appearances": 61,
-            "goals": 16
+            "appearances": 64,
+            "goals": 19
           }
         },
         {
@@ -11164,8 +11209,8 @@
           "start": "2024",
           "loan": false,
           "stats": {
-            "appearances": 70,
-            "goals": 25
+            "appearances": 78,
+            "goals": 27
           }
         }
       ],
@@ -11215,7 +11260,8 @@
         "as_of": "2026-12-09",
         "source_url": "https://en.wikipedia.org/wiki/Juli%C3%A1n_Alvarez#Career_statistics",
         "revid": 1390886694
-      }
+      },
+      "stats_revid": 1393504955
     },
     {
       "id": "Q111672750",
@@ -11375,14 +11421,14 @@
       "squad_number": 20,
       "all_competitions": {
         "goals": 28,
-        "appearances": 199,
+        "appearances": 200,
         "league_goals": 19,
         "league_appearances": 133,
         "country_goals": 3,
-        "country_appearances": 17,
+        "country_appearances": 18,
         "as_of": "2026-12-20",
         "source_url": "https://en.wikipedia.org/wiki/Giuliano_Simeone#Career_statistics",
-        "revid": 1392544142
+        "revid": 1393229306
       }
     },
     {
@@ -11492,8 +11538,8 @@
           "start": "2021-06-03",
           "loan": false,
           "stats": {
-            "appearances": 56,
-            "goals": 4
+            "appearances": 61,
+            "goals": 5
           }
         },
         {
@@ -11527,8 +11573,8 @@
           "start": "2026-08",
           "loan": false,
           "stats": {
-            "appearances": 0,
-            "goals": 0
+            "appearances": 8,
+            "goals": 1
           }
         }
       ],
@@ -11581,15 +11627,16 @@
       "squad_number": 21,
       "all_competitions": {
         "goals": 26,
-        "appearances": 348,
+        "appearances": 349,
         "league_goals": 17,
         "league_appearances": 235,
         "country_goals": 5,
-        "country_appearances": 60,
+        "country_appearances": 61,
         "as_of": "2026-12-20",
         "source_url": "https://en.wikipedia.org/wiki/Cristian_Romero#Career_statistics",
-        "revid": 1392543865
-      }
+        "revid": 1393229793
+      },
+      "stats_revid": 1393229793
     },
     {
       "id": "Q921324",
@@ -11739,8 +11786,8 @@
           "start": "2026-07-01",
           "loan": false,
           "stats": {
-            "appearances": 0,
-            "goals": 0
+            "appearances": 17,
+            "goals": 8
           }
         }
       ],
@@ -11794,7 +11841,8 @@
         "as_of": "2026-12-20",
         "source_url": "https://en.wikipedia.org/wiki/%C3%81lex_Grimaldo#Career_statistics",
         "revid": 1392550169
-      }
+      },
+      "stats_revid": 1392550169
     },
     {
       "id": "Q55761514",
@@ -11868,7 +11916,7 @@
           "start": "2023",
           "loan": false,
           "stats": {
-            "appearances": 27,
+            "appearances": 33,
             "goals": 1
           }
         },
@@ -11891,7 +11939,7 @@
           "start": "2026",
           "loan": false,
           "stats": {
-            "appearances": 0,
+            "appearances": 13,
             "goals": 0
           }
         }
@@ -11951,7 +11999,8 @@
         "as_of": "2026-12-16",
         "source_url": "https://en.wikipedia.org/wiki/Morten_Hjulmand#Career_statistics",
         "revid": 1391946745
-      }
+      },
+      "stats_revid": 1391946745
     },
     {
       "id": "Q27469970",
@@ -12098,7 +12147,8 @@
         "as_of": "2026-12-20",
         "source_url": "https://en.wikipedia.org/wiki/Robin_Le_Normand#Career_statistics",
         "revid": 1392544846
-      }
+      },
+      "stats_revid": 1392544846
     },
     {
       "id": "Q134954030",
@@ -12360,7 +12410,7 @@
           "start": "2025",
           "loan": false,
           "stats": {
-            "appearances": 42,
+            "appearances": 47,
             "goals": 0
           }
         },
@@ -12455,7 +12505,8 @@
         "as_of": "2026-12-19",
         "source_url": "https://en.wikipedia.org/wiki/Joan_Garcia#Career_statistics",
         "revid": 1392450467
-      }
+      },
+      "stats_revid": 1393123160
     },
     {
       "id": "Q6298063",
@@ -12612,8 +12663,8 @@
           "start": "2016",
           "loan": false,
           "stats": {
-            "appearances": 64,
-            "goals": 12
+            "appearances": 78,
+            "goals": 14
           }
         },
         {
@@ -12707,8 +12758,8 @@
           "start": "2026-08-20",
           "loan": false,
           "stats": {
-            "appearances": 0,
-            "goals": 0
+            "appearances": 15,
+            "goals": 2
           }
         }
       ],
@@ -12771,7 +12822,8 @@
         "as_of": "2026-12-19",
         "source_url": "https://en.wikipedia.org/wiki/Jo%C3%A3o_Cancelo#Career_statistics",
         "revid": 1392550693
-      }
+      },
+      "stats_revid": 1393285868
     },
     {
       "id": "Q105681392",
@@ -12847,7 +12899,7 @@
           "start": "2021",
           "loan": false,
           "stats": {
-            "appearances": 117,
+            "appearances": 120,
             "goals": 1
           }
         },
@@ -12917,7 +12969,8 @@
         "as_of": "2026-12-15",
         "source_url": "https://en.wikipedia.org/wiki/Alejandro_Balde#Career_statistics",
         "revid": 1392173441
-      }
+      },
+      "stats_revid": 1392173441
     },
     {
       "id": "Q122175057",
@@ -13068,7 +13121,7 @@
           "start": "2023",
           "loan": false,
           "stats": {
-            "appearances": 94,
+            "appearances": 99,
             "goals": 1
           }
         },
@@ -13176,7 +13229,8 @@
         "as_of": "2026-12-19",
         "source_url": "https://en.wikipedia.org/wiki/Pau_Cubars%C3%AD#Career_statistics",
         "revid": 1392551432
-      }
+      },
+      "stats_revid": 1393387643
     },
     {
       "id": "Q108111889",
@@ -13261,8 +13315,8 @@
           "start": "2021-08",
           "loan": false,
           "stats": {
-            "appearances": 121,
-            "goals": 6
+            "appearances": 130,
+            "goals": 7
           }
         },
         {
@@ -13343,7 +13397,8 @@
         "as_of": "2026-12-19",
         "source_url": "https://en.wikipedia.org/wiki/Gavi_(footballer)#Career_statistics",
         "revid": 1392585365
-      }
+      },
+      "stats_revid": 1392585365
     },
     {
       "id": "Q117312887",
@@ -13431,8 +13486,8 @@
           "start": "2023",
           "loan": false,
           "stats": {
-            "appearances": 96,
-            "goals": 24
+            "appearances": 104,
+            "goals": 30
           }
         },
         {
@@ -13466,7 +13521,7 @@
           "start": "2024",
           "loan": false,
           "stats": {
-            "appearances": 10,
+            "appearances": 12,
             "goals": 0
           }
         }
@@ -13523,7 +13578,8 @@
         "as_of": "2026-12-19",
         "source_url": "https://en.wikipedia.org/wiki/Ferm%C3%ADn_L%C3%B3pez#Career_statistics",
         "revid": 1392451187
-      }
+      },
+      "stats_revid": 1392451187
     },
     {
       "id": "Q66606355",
@@ -13726,7 +13782,8 @@
         "as_of": "2026-12-19",
         "source_url": "https://en.wikipedia.org/wiki/Pedri#Career_statistics",
         "revid": 1392452216
-      }
+      },
+      "stats_revid": 1392452216
     },
     {
       "id": "Q19708656",
@@ -13834,8 +13891,8 @@
           "start": "2026",
           "loan": false,
           "stats": {
-            "appearances": 4,
-            "goals": 2
+            "appearances": 11,
+            "goals": 5
           }
         }
       ],
@@ -13904,7 +13961,8 @@
         "as_of": "2026-12-19",
         "source_url": "https://en.wikipedia.org/wiki/Gabriel_Jesus#Career_statistics",
         "revid": 1392765428
-      }
+      },
+      "stats_revid": 1392765428
     },
     {
       "id": "Q113704154",
@@ -14120,7 +14178,8 @@
         "as_of": "2026-12-02",
         "source_url": "https://en.wikipedia.org/wiki/Lamine_Yamal#Career_statistics",
         "revid": 1392555257
-      }
+      },
+      "stats_revid": 1393205865
     },
     {
       "id": "Q28861547",
@@ -14223,7 +14282,7 @@
           "start": "2021",
           "loan": false,
           "stats": {
-            "appearances": 43,
+            "appearances": 44,
             "goals": 12
           }
         },
@@ -14234,8 +14293,8 @@
           "start": "2022",
           "loan": false,
           "stats": {
-            "appearances": 129,
-            "goals": 56
+            "appearances": 139,
+            "goals": 68
           }
         }
       ],
@@ -14293,7 +14352,8 @@
         "as_of": "2026-12-19",
         "source_url": "https://en.wikipedia.org/wiki/Raphinha#Career_statistics",
         "revid": 1392444339
-      }
+      },
+      "stats_revid": 1393418210
     },
     {
       "id": "Q136221128",
@@ -14601,7 +14661,8 @@
         "as_of": "2026-09-16",
         "source_url": "https://en.wikipedia.org/wiki/Wojciech_Szcz%C4%99sny#Career_statistics",
         "revid": 1389992152
-      }
+      },
+      "stats_revid": 1389992152
     },
     {
       "id": "Q56424307",
@@ -14687,7 +14748,7 @@
           "start": "2021-09-05",
           "loan": false,
           "stats": {
-            "appearances": 11,
+            "appearances": 13,
             "goals": 1
           }
         },
@@ -14710,8 +14771,8 @@
           "start": "2026-07",
           "loan": false,
           "stats": {
-            "appearances": 1,
-            "goals": 1
+            "appearances": 18,
+            "goals": 3
           }
         }
       ],
@@ -14767,7 +14828,8 @@
         "as_of": "2026-12-19",
         "source_url": "https://en.wikipedia.org/wiki/Karim_Adeyemi#Career_statistics",
         "revid": 1392665849
-      }
+      },
+      "stats_revid": 1392665849
     },
     {
       "id": "Q16063229",
@@ -14851,7 +14913,7 @@
           "start": "2022",
           "loan": false,
           "stats": {
-            "appearances": 76,
+            "appearances": 80,
             "goals": 3
           }
         }
@@ -14916,7 +14978,8 @@
         "as_of": "2026-12-02",
         "source_url": "https://en.wikipedia.org/wiki/Andreas_Christensen#Career_statistics",
         "revid": 1391072209
-      }
+      },
+      "stats_revid": 1391072209
     },
     {
       "id": "Q20994118",
@@ -15153,7 +15216,8 @@
         "as_of": "2026-12-19",
         "source_url": "https://en.wikipedia.org/wiki/Rodri#Career_statistics",
         "revid": 1392451308
-      }
+      },
+      "stats_revid": 1392451308
     },
     {
       "id": "Q45179405",
@@ -15274,7 +15338,7 @@
           "start": "2024",
           "loan": false,
           "stats": {
-            "appearances": 28,
+            "appearances": 30,
             "goals": 7
           }
         },
@@ -15285,8 +15349,8 @@
           "start": "2026-07-01",
           "loan": false,
           "stats": {
-            "appearances": 7,
-            "goals": 1
+            "appearances": 17,
+            "goals": 3
           }
         }
       ],
@@ -15329,7 +15393,8 @@
         "as_of": "2026-12-19",
         "source_url": "https://en.wikipedia.org/wiki/Anthony_Gordon_(footballer)#Career_statistics",
         "revid": 1392451775
-      }
+      },
+      "stats_revid": 1392451775
     },
     {
       "id": "Q121943745",
@@ -15383,7 +15448,10 @@
           "kind": "club",
           "start": "2024",
           "loan": false,
-          "stats": {}
+          "stats": {
+            "appearances": 77,
+            "goals": 2
+          }
         },
         {
           "team_id": "Q1129595",
@@ -15440,7 +15508,8 @@
         "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
       },
       "team": "Barcelona",
-      "squad_number": 18
+      "squad_number": 18,
+      "stats_revid": 1392693386
     },
     {
       "id": "Q109659531",
@@ -15731,8 +15800,8 @@
           "start": "2024-08",
           "loan": false,
           "stats": {
-            "appearances": 66,
-            "goals": 17
+            "appearances": 73,
+            "goals": 19
           }
         }
       ],
@@ -15805,7 +15874,8 @@
         "as_of": "2026-12-19",
         "source_url": "https://en.wikipedia.org/wiki/Dani_Olmo#Career_statistics",
         "revid": 1392451468
-      }
+      },
+      "stats_revid": 1392451468
     },
     {
       "id": "Q19898898",
@@ -15902,7 +15972,7 @@
           "start": "2018",
           "loan": false,
           "stats": {
-            "appearances": 70,
+            "appearances": 71,
             "goals": 2
           }
         },
@@ -15913,7 +15983,7 @@
           "start": "2019",
           "loan": false,
           "stats": {
-            "appearances": 202,
+            "appearances": 207,
             "goals": 15
           }
         }
@@ -15974,7 +16044,8 @@
         "as_of": "2026-11-29",
         "source_url": "https://en.wikipedia.org/wiki/Frenkie_de_Jong#Career_statistics",
         "revid": 1392536833
-      }
+      },
+      "stats_revid": 1392536833
     },
     {
       "id": "Q121982284",
@@ -16183,7 +16254,7 @@
           "start": "2022-08-27",
           "loan": false,
           "stats": {
-            "appearances": 131,
+            "appearances": 138,
             "goals": 6
           }
         }
@@ -16256,7 +16327,8 @@
         "as_of": "2026-12-19",
         "source_url": "https://en.wikipedia.org/wiki/Jules_Kound%C3%A9#Career_statistics",
         "revid": 1392458281
-      }
+      },
+      "stats_revid": 1392458281
     },
     {
       "id": "Q59938996",
@@ -16328,8 +16400,8 @@
           "start": "2021",
           "loan": false,
           "stats": {
-            "appearances": 113,
-            "goals": 4
+            "appearances": 130,
+            "goals": 5
           }
         },
         {
@@ -16428,7 +16500,8 @@
         "as_of": "2026-12-19",
         "source_url": "https://en.wikipedia.org/wiki/Eric_Garcia_(footballer,_born_2001)#Career_statistics",
         "revid": 1392450943
-      }
+      },
+      "stats_revid": 1392450943
     },
     {
       "id": "Q18207229",
@@ -16537,7 +16610,7 @@
           "start": "2017",
           "loan": false,
           "stats": {
-            "appearances": 83,
+            "appearances": 85,
             "goals": 0
           }
         },
@@ -16584,7 +16657,7 @@
           "start": "2026-08",
           "loan": false,
           "stats": {
-            "appearances": 1,
+            "appearances": 2,
             "goals": 0
           }
         }
@@ -16656,7 +16729,8 @@
         "as_of": "2026-12-19",
         "source_url": "https://en.wikipedia.org/wiki/Dominik_Livakovi%C4%87#Career_statistics",
         "revid": 1392492740
-      }
+      },
+      "stats_revid": 1392492740
     },
     {
       "id": "Q125822693",
@@ -16696,7 +16770,10 @@
           "kind": "club",
           "start": "2026",
           "loan": false,
-          "stats": {}
+          "stats": {
+            "appearances": 9,
+            "goals": 0
+          }
         }
       ],
       "awards": [],
@@ -16734,7 +16811,8 @@
         "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
       },
       "team": "Barcelona",
-      "squad_number": 27
+      "squad_number": 27,
+      "stats_revid": 1392269466
     },
     {
       "id": "Q134513932",
@@ -16779,7 +16857,10 @@
           "kind": "national",
           "start": "2026",
           "loan": false,
-          "stats": {}
+          "stats": {
+            "appearances": 8,
+            "goals": 1
+          }
         },
         {
           "team_id": "Q10467",
@@ -16843,7 +16924,8 @@
         "as_of": "2026-09-29",
         "source_url": "https://en.wikipedia.org/wiki/Hamza_Abdelkarim#Career_statistics",
         "revid": 1392323249
-      }
+      },
+      "stats_revid": 1392323249
     },
     {
       "id": "Q57415806",
@@ -16952,7 +17034,7 @@
           "start": "2021-05",
           "loan": false,
           "stats": {
-            "appearances": 5,
+            "appearances": 14,
             "goals": 0
           }
         },
@@ -17030,7 +17112,8 @@
         "as_of": "2026-12-02",
         "source_url": "https://en.wikipedia.org/wiki/Altay_Bay%C4%B1nd%C4%B1r#Career_statistics",
         "revid": 1389661760
-      }
+      },
+      "stats_revid": 1389661760
     },
     {
       "id": "Q16633442",
@@ -17299,7 +17382,7 @@
           "start": "2024-08",
           "loan": false,
           "stats": {
-            "appearances": 69,
+            "appearances": 77,
             "goals": 4
           }
         }
@@ -17355,7 +17438,8 @@
         "as_of": "2026-12-20",
         "source_url": "https://en.wikipedia.org/wiki/Marcos_Alonso_(footballer,_born_1990)#Career_statistics",
         "revid": 1392545652
-      }
+      },
+      "stats_revid": 1392545652
     },
     {
       "id": "Q133310422",
@@ -17826,7 +17910,7 @@
           "start": "2025-08",
           "loan": false,
           "stats": {
-            "appearances": 35,
+            "appearances": 39,
             "goals": 14
           }
         }
@@ -17862,7 +17946,8 @@
         "approved_by": "Opus spot check, task 536"
       },
       "team": "Celta Vigo",
-      "squad_number": 7
+      "squad_number": 7,
+      "stats_revid": 1392226979
     },
     {
       "id": "Q124377511",
@@ -18166,7 +18251,7 @@
           "start": "2015",
           "loan": false,
           "stats": {
-            "appearances": 375,
+            "appearances": 382,
             "goals": 157
           }
         },
@@ -18243,7 +18328,8 @@
         "as_of": "2026-12-05",
         "source_url": "https://en.wikipedia.org/wiki/Iago_Aspas#Career_statistics",
         "revid": 1391119769
-      }
+      },
+      "stats_revid": 1391119769
     },
     {
       "id": "Q114906705",
@@ -18462,7 +18548,7 @@
           "start": "2025-06",
           "loan": false,
           "stats": {
-            "appearances": 45,
+            "appearances": 55,
             "goals": 0
           }
         }
@@ -18522,7 +18608,8 @@
         "as_of": "2026-12-20",
         "source_url": "https://en.wikipedia.org/wiki/Ionu%C8%9B_Radu#Career_statistics",
         "revid": 1392545291
-      }
+      },
+      "stats_revid": 1392545291
     },
     {
       "id": "Q20100549",
@@ -19041,7 +19128,10 @@
           "kind": "national",
           "start": "2024",
           "loan": false,
-          "stats": {}
+          "stats": {
+            "appearances": 3,
+            "goals": 0
+          }
         },
         {
           "team_id": "Q1136967",
@@ -19129,7 +19219,8 @@
         "as_of": "2026-12-20",
         "source_url": "https://en.wikipedia.org/wiki/Williot_Swedberg#Career_statistics",
         "revid": 1392545730
-      }
+      },
+      "stats_revid": 1392545730
     },
     {
       "id": "Q123352800",
@@ -20083,7 +20174,7 @@
           "start": "2025-07-04",
           "loan": false,
           "stats": {
-            "appearances": 0,
+            "appearances": 24,
             "goals": 0
           }
         },
@@ -20146,7 +20237,8 @@
         "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
       },
       "team": "Deportivo A Coruña",
-      "squad_number": 3
+      "squad_number": 3,
+      "stats_revid": 1382024586
     },
     {
       "id": "Q111253813",
@@ -20197,8 +20289,8 @@
           "start": "2025",
           "loan": false,
           "stats": {
-            "appearances": 0,
-            "goals": 0
+            "appearances": 28,
+            "goals": 1
           }
         },
         {
@@ -20244,7 +20336,8 @@
         "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
       },
       "team": "Deportivo A Coruña",
-      "squad_number": 4
+      "squad_number": 4,
+      "stats_revid": 1386440232
     },
     {
       "id": "Q116760254",
@@ -20759,8 +20852,8 @@
           "start": "2026-07",
           "loan": false,
           "stats": {
-            "appearances": 7,
-            "goals": 5
+            "appearances": 14,
+            "goals": 7
           }
         }
       ],
@@ -20832,7 +20925,8 @@
         "as_of": "2026-12-20",
         "source_url": "https://en.wikipedia.org/wiki/Pierre-Emerick_Aubameyang#Career_statistics",
         "revid": 1392610689
-      }
+      },
+      "stats_revid": 1392610689
     },
     {
       "id": "Q105227202",
@@ -21351,7 +21445,7 @@
           "start": "2023",
           "loan": false,
           "stats": {
-            "appearances": 76,
+            "appearances": 91,
             "goals": 17
           }
         },
@@ -21433,7 +21527,8 @@
         "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
       },
       "team": "Deportivo A Coruña",
-      "squad_number": 11
+      "squad_number": 11,
+      "stats_revid": 1384588100
     },
     {
       "id": "Q102155408",
@@ -21621,7 +21716,7 @@
           "start": "2026-07-03",
           "loan": false,
           "stats": {
-            "appearances": 0,
+            "appearances": 15,
             "goals": 0
           }
         }
@@ -21674,7 +21769,8 @@
         "as_of": "2026-12-05",
         "source_url": "https://en.wikipedia.org/wiki/Leo_Rom%C3%A1n#Career_statistics",
         "revid": 1390305420
-      }
+      },
+      "stats_revid": 1390305420
     },
     {
       "id": "Q66606360",
@@ -21833,7 +21929,7 @@
           "start": "2026",
           "loan": false,
           "stats": {
-            "appearances": 1,
+            "appearances": 16,
             "goals": 0
           }
         },
@@ -21879,7 +21975,8 @@
         "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
       },
       "team": "Deportivo A Coruña",
-      "squad_number": 14
+      "squad_number": 14,
+      "stats_revid": 1384820514
     },
     {
       "id": "Q38681528",
@@ -22059,7 +22156,7 @@
           "start": "2025",
           "loan": false,
           "stats": {
-            "appearances": 2,
+            "appearances": 40,
             "goals": 0
           }
         }
@@ -22100,7 +22197,8 @@
         "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
       },
       "team": "Deportivo A Coruña",
-      "squad_number": 15
+      "squad_number": 15,
+      "stats_revid": 1384610467
     },
     {
       "id": "Q120647639",
@@ -22687,7 +22785,7 @@
           "start": "2013",
           "loan": false,
           "stats": {
-            "appearances": 101,
+            "appearances": 102,
             "goals": 8
           }
         },
@@ -22758,7 +22856,8 @@
         "as_of": "2026-12-16",
         "source_url": "https://en.wikipedia.org/wiki/Jos%C3%A9_Mar%C3%ADa_Gim%C3%A9nez#Career_statistics",
         "revid": 1392348464
-      }
+      },
+      "stats_revid": 1392348464
     },
     {
       "id": "Q108369184",
@@ -22886,7 +22985,7 @@
           "start": "2026",
           "loan": false,
           "stats": {
-            "appearances": 0,
+            "appearances": 4,
             "goals": 0
           }
         }
@@ -22922,7 +23021,8 @@
         "approved_by": "Opus spot check, task 830"
       },
       "team": "Deportivo A Coruña",
-      "squad_number": 22
+      "squad_number": 22,
+      "stats_revid": 1382027451
     },
     {
       "id": "Q625018",
@@ -23048,8 +23148,8 @@
           "start": "2023",
           "loan": false,
           "stats": {
-            "appearances": 23,
-            "goals": 0
+            "appearances": 77,
+            "goals": 4
           }
         }
       ],
@@ -23083,7 +23183,8 @@
         "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
       },
       "team": "Deportivo A Coruña",
-      "squad_number": 23
+      "squad_number": 23,
+      "stats_revid": 1385603266
     },
     {
       "id": "Q15221199",
@@ -23618,7 +23719,8 @@
         "as_of": "2026-05-24",
         "source_url": "https://en.wikipedia.org/wiki/%C3%81lvaro_Fern%C3%A1ndez_(footballer,_born_1998)#Career_statistics",
         "revid": 1385174204
-      }
+      },
+      "stats_revid": 1392968617
     },
     {
       "id": "Q137432242",
@@ -24007,8 +24109,8 @@
           "start": "2023-06",
           "loan": false,
           "stats": {
-            "appearances": 6,
-            "goals": 0
+            "appearances": 24,
+            "goals": 1
           }
         },
         {
@@ -24018,8 +24120,8 @@
           "start": "2026",
           "loan": false,
           "stats": {
-            "appearances": 0,
-            "goals": 0
+            "appearances": 13,
+            "goals": 1
           }
         }
       ],
@@ -24072,7 +24174,8 @@
         "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
       },
       "team": "Elche",
-      "squad_number": 3
+      "squad_number": 3,
+      "stats_revid": 1391269209
     },
     {
       "id": "Q44079594",
@@ -24283,8 +24386,8 @@
           "start": "2025-08",
           "loan": false,
           "stats": {
-            "appearances": 2,
-            "goals": 0
+            "appearances": 11,
+            "goals": 1
           }
         }
       ],
@@ -24325,7 +24428,8 @@
         "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
       },
       "team": "Elche",
-      "squad_number": 5
+      "squad_number": 5,
+      "stats_revid": 1385563491
     },
     {
       "id": "Q3077818",
@@ -24779,7 +24883,10 @@
           "kind": "club",
           "start": "2026-08-14",
           "loan": false,
-          "stats": {}
+          "stats": {
+            "appearances": 0,
+            "goals": 0
+          }
         }
       ],
       "awards": [],
@@ -24815,7 +24922,8 @@
         "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
       },
       "team": "Elche",
-      "squad_number": 9
+      "squad_number": 9,
+      "stats_revid": 1390773667
     },
     {
       "id": "Q113028093",
@@ -27041,15 +27149,16 @@
       "squad_number": 3,
       "all_competitions": {
         "goals": 3,
-        "appearances": 121,
+        "appearances": 123,
         "league_goals": 2,
-        "league_appearances": 91,
+        "league_appearances": 93,
         "country_goals": 1,
         "country_appearances": 5,
-        "as_of": "2026-12-04",
+        "as_of": "2026-12-19",
         "source_url": "https://en.wikipedia.org/wiki/Quilindschy_Hartman#Career_statistics",
-        "revid": 1389897126
-      }
+        "revid": 1392822837
+      },
+      "stats_revid": 1392822837
     },
     {
       "id": "Q99514820",
@@ -27282,7 +27391,10 @@
           "kind": "club",
           "start": "2025",
           "loan": false,
-          "stats": {}
+          "stats": {
+            "appearances": 32,
+            "goals": 1
+          }
         }
       ],
       "awards": [],
@@ -27316,7 +27428,8 @@
         "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
       },
       "team": "Espanyol",
-      "squad_number": 5
+      "squad_number": 5,
+      "stats_revid": 1392848960
     },
     {
       "id": "Q2299030",
@@ -27485,8 +27598,8 @@
           "start": "2020",
           "loan": false,
           "stats": {
-            "appearances": 33,
-            "goals": 0
+            "appearances": 235,
+            "goals": 10
           }
         }
       ],
@@ -27522,7 +27635,8 @@
         "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
       },
       "team": "Espanyol",
-      "squad_number": 6
+      "squad_number": 6,
+      "stats_revid": 1384807501
     },
     {
       "id": "Q56198582",
@@ -27569,7 +27683,10 @@
           "kind": "club",
           "start": "2018",
           "loan": false,
-          "stats": {}
+          "stats": {
+            "appearances": 202,
+            "goals": 50
+          }
         },
         {
           "team_id": "Q10308",
@@ -27670,7 +27787,8 @@
         "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
       },
       "team": "Espanyol",
-      "squad_number": 7
+      "squad_number": 7,
+      "stats_revid": 1387168021
     },
     {
       "id": "Q29855603",
@@ -27726,7 +27844,10 @@
           "kind": "club",
           "start": "2022",
           "loan": false,
-          "stats": {}
+          "stats": {
+            "appearances": 104,
+            "goals": 4
+          }
         },
         {
           "team_id": "Q17228",
@@ -27784,7 +27905,8 @@
         "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
       },
       "team": "Espanyol",
-      "squad_number": 8
+      "squad_number": 8,
+      "stats_revid": 1385200342
     },
     {
       "id": "Q108120357",
@@ -27866,7 +27988,10 @@
           "kind": "club",
           "start": "2025-06",
           "loan": false,
-          "stats": {}
+          "stats": {
+            "appearances": 55,
+            "goals": 16
+          }
         }
       ],
       "awards": [],
@@ -27910,7 +28035,8 @@
         "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
       },
       "team": "Espanyol",
-      "squad_number": 9
+      "squad_number": 9,
+      "stats_revid": 1392848781
     },
     {
       "id": "Q52192222",
@@ -27975,7 +28101,10 @@
           "kind": "club",
           "start": "2019",
           "loan": false,
-          "stats": {}
+          "stats": {
+            "appearances": 119,
+            "goals": 2
+          }
         },
         {
           "team_id": "Q1129595",
@@ -28010,7 +28139,10 @@
           "kind": "national",
           "start": "2025",
           "loan": false,
-          "stats": {}
+          "stats": {
+            "appearances": 1,
+            "goals": 0
+          }
         }
       ],
       "awards": [],
@@ -28060,7 +28192,8 @@
         "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
       },
       "team": "Espanyol",
-      "squad_number": 10
+      "squad_number": 10,
+      "stats_revid": 1385592763
     },
     {
       "id": "Q19664487",
@@ -28178,7 +28311,10 @@
           "kind": "club",
           "start": "2023",
           "loan": false,
-          "stats": {}
+          "stats": {
+            "appearances": 91,
+            "goals": 14
+          }
         }
       ],
       "awards": [],
@@ -28225,7 +28361,8 @@
         "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
       },
       "team": "Espanyol",
-      "squad_number": 11
+      "squad_number": 11,
+      "stats_revid": 1385436858
     },
     {
       "id": "Q4162928",
@@ -28393,7 +28530,10 @@
           "kind": "club",
           "start": "2025",
           "loan": false,
-          "stats": {}
+          "stats": {
+            "appearances": 40,
+            "goals": 0
+          }
         }
       ],
       "awards": [],
@@ -28445,7 +28585,8 @@
         "as_of": "2026-10-27",
         "source_url": "https://en.wikipedia.org/wiki/Marko_Dmitrovi%C4%87#Career_statistics",
         "revid": 1391550808
-      }
+      },
+      "stats_revid": 1391550808
     },
     {
       "id": "Q37506695",
@@ -28838,7 +28979,8 @@
         "approved_by": "Opus spot check, task 830"
       },
       "team": "Espanyol",
-      "squad_number": 15
+      "squad_number": 15,
+      "stats_revid": 1393176888
     },
     {
       "id": "Q94685046",
@@ -28968,7 +29110,10 @@
           "kind": "club",
           "start": "2020",
           "loan": false,
-          "stats": {}
+          "stats": {
+            "appearances": 104,
+            "goals": 7
+          }
         },
         {
           "team_id": "Q11997",
@@ -28985,7 +29130,10 @@
           "kind": "national",
           "start": "2025",
           "loan": false,
-          "stats": {}
+          "stats": {
+            "appearances": 1,
+            "goals": 0
+          }
         }
       ],
       "awards": [],
@@ -29037,7 +29185,8 @@
         "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
       },
       "team": "Espanyol",
-      "squad_number": 17
+      "squad_number": 17,
+      "stats_revid": 1385574146
     },
     {
       "id": "Q135089855",
@@ -29074,7 +29223,10 @@
           "kind": "club",
           "start": "2025",
           "loan": false,
-          "stats": {}
+          "stats": {
+            "appearances": 1,
+            "goals": 0
+          }
         }
       ],
       "awards": [],
@@ -29130,7 +29282,8 @@
         "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
       },
       "team": "Espanyol",
-      "squad_number": 18
+      "squad_number": 18,
+      "stats_revid": 1384608345
     },
     {
       "id": "Q1748315",
@@ -29244,7 +29397,10 @@
           "kind": "club",
           "start": "2025",
           "loan": false,
-          "stats": {}
+          "stats": {
+            "appearances": 37,
+            "goals": 8
+          }
         }
       ],
       "awards": [],
@@ -29290,7 +29446,8 @@
         "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
       },
       "team": "Espanyol",
-      "squad_number": 19
+      "squad_number": 19,
+      "stats_revid": 1385227489
     },
     {
       "id": "Q120681423",
@@ -29467,7 +29624,10 @@
           "kind": "club",
           "start": "2025",
           "loan": false,
-          "stats": {}
+          "stats": {
+            "appearances": 2,
+            "goals": 0
+          }
         }
       ],
       "awards": [],
@@ -29540,7 +29700,8 @@
         "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
       },
       "team": "Espanyol",
-      "squad_number": 21
+      "squad_number": 21,
+      "stats_revid": 1385441676
     },
     {
       "id": "Q118136957",
@@ -29659,7 +29820,10 @@
           "kind": "club",
           "start": "2021",
           "loan": false,
-          "stats": {}
+          "stats": {
+            "appearances": 130,
+            "goals": 0
+          }
         },
         {
           "team_id": "Q3590714",
@@ -29739,7 +29903,8 @@
         "as_of": "2026-12-04",
         "source_url": "https://en.wikipedia.org/wiki/Omar_El_Hilali#Career_statistics",
         "revid": 1389644727
-      }
+      },
+      "stats_revid": 1389644727
     },
     {
       "id": "Q98754851",
@@ -29811,7 +29976,10 @@
           "kind": "club",
           "start": "2025",
           "loan": false,
-          "stats": {}
+          "stats": {
+            "appearances": 48,
+            "goals": 3
+          }
         }
       ],
       "awards": [],
@@ -29860,7 +30028,8 @@
         "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
       },
       "team": "Espanyol",
-      "squad_number": 24
+      "squad_number": 24,
+      "stats_revid": 1389643868
     },
     {
       "id": "Q125930120",
@@ -30003,7 +30172,10 @@
           "kind": "club",
           "start": "2025",
           "loan": false,
-          "stats": {}
+          "stats": {
+            "appearances": 13,
+            "goals": 0
+          }
         }
       ],
       "awards": [],
@@ -30053,7 +30225,8 @@
         "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
       },
       "team": "Espanyol",
-      "squad_number": 28
+      "squad_number": 28,
+      "stats_revid": 1388846407
     },
     {
       "id": "Q123335821",
@@ -30171,7 +30344,10 @@
           "kind": "national",
           "start": "2012",
           "loan": false,
-          "stats": {}
+          "stats": {
+            "appearances": 93,
+            "goals": 1
+          }
         },
         {
           "team_id": "Q10383",
@@ -30261,7 +30437,8 @@
         "as_of": "2026-06-09",
         "source_url": "https://en.wikipedia.org/wiki/Djen%C3%A9#Career_statistics",
         "revid": 1382665808
-      }
+      },
+      "stats_revid": 1382665808
     },
     {
       "id": "Q135206724",
@@ -30738,7 +30915,10 @@
           "kind": "club",
           "start": "2025-07-01",
           "loan": false,
-          "stats": {}
+          "stats": {
+            "appearances": 8,
+            "goals": 1
+          }
         }
       ],
       "awards": [],
@@ -30781,7 +30961,8 @@
         "approved_by": "Opus spot check, task 830"
       },
       "team": "Getafe",
-      "squad_number": 7
+      "squad_number": 7,
+      "stats_revid": 1391469572
     },
     {
       "id": "Q644989",
@@ -30866,7 +31047,7 @@
           "start": "2014",
           "loan": false,
           "stats": {
-            "appearances": 75,
+            "appearances": 79,
             "goals": 1
           }
         },
@@ -30937,7 +31118,7 @@
           "start": "2026-08-30",
           "loan": false,
           "stats": {
-            "appearances": 0,
+            "appearances": 13,
             "goals": 0
           }
         }
@@ -30988,7 +31169,8 @@
         "as_of": "2026-12-20",
         "source_url": "https://en.wikipedia.org/wiki/Nemanja_Gudelj#Career_statistics",
         "revid": 1392562083
-      }
+      },
+      "stats_revid": 1392562083
     },
     {
       "id": "Q18649709",
@@ -31133,7 +31315,7 @@
           "start": "2022-08",
           "loan": false,
           "stats": {
-            "appearances": 102,
+            "appearances": 108,
             "goals": 32
           }
         }
@@ -31193,7 +31375,8 @@
         "as_of": "2026-12-13",
         "source_url": "https://en.wikipedia.org/wiki/Borja_Mayoral#Career_statistics",
         "revid": 1391540055
-      }
+      },
+      "stats_revid": 1391540055
     },
     {
       "id": "Q108198513",
@@ -31372,7 +31555,10 @@
           "kind": "national",
           "start": "2024",
           "loan": false,
-          "stats": {}
+          "stats": {
+            "appearances": 2,
+            "goals": 0
+          }
         },
         {
           "team_id": "Q8806",
@@ -31430,7 +31616,8 @@
         "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
       },
       "team": "Getafe",
-      "squad_number": 11
+      "squad_number": 11,
+      "stats_revid": 1385593597
     },
     {
       "id": "Q22166596",
@@ -31651,7 +31838,7 @@
           "start": "2026-10-13",
           "loan": false,
           "stats": {
-            "appearances": 3,
+            "appearances": 4,
             "goals": 0
           }
         }
@@ -31713,7 +31900,8 @@
         "as_of": "2026-11-08",
         "source_url": "https://en.wikipedia.org/wiki/Dani_Carvajal#Career_statistics",
         "revid": 1389217061
-      }
+      },
+      "stats_revid": 1393106145
     },
     {
       "id": "Q116790173",
@@ -32067,7 +32255,10 @@
           "kind": "club",
           "start": "2025-07",
           "loan": false,
-          "stats": {}
+          "stats": {
+            "appearances": 28,
+            "goals": 1
+          }
         }
       ],
       "awards": [],
@@ -32119,7 +32310,8 @@
         "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
       },
       "team": "Getafe",
-      "squad_number": 17
+      "squad_number": 17,
+      "stats_revid": 1391187227
     },
     {
       "id": "Q125131571",
@@ -32424,8 +32616,8 @@
           "start": "2026-08",
           "loan": false,
           "stats": {
-            "appearances": 2,
-            "goals": 1
+            "appearances": 15,
+            "goals": 2
           }
         }
       ],
@@ -32478,7 +32670,8 @@
         "as_of": "2026-12-13",
         "source_url": "https://en.wikipedia.org/wiki/Enes_%C3%9Cnal#Career_statistics",
         "revid": 1391945370
-      }
+      },
+      "stats_revid": 1391945370
     },
     {
       "id": "Q101420267",
@@ -32740,7 +32933,10 @@
           "kind": "national",
           "start": "2015",
           "loan": false,
-          "stats": {}
+          "stats": {
+            "appearances": 49,
+            "goals": 1
+          }
         },
         {
           "team_id": "Q11945",
@@ -32838,7 +33034,10 @@
           "kind": "club",
           "start": "2026-08-13",
           "loan": false,
-          "stats": {}
+          "stats": {
+            "appearances": 0,
+            "goals": 0
+          }
         }
       ],
       "awards": [],
@@ -32899,7 +33098,8 @@
         "as_of": "2026-07-07",
         "source_url": "https://en.wikipedia.org/wiki/Johan_Mojica#Career_statistics",
         "revid": 1388905496
-      }
+      },
+      "stats_revid": 1388905496
     },
     {
       "id": "Q26838752",
@@ -33331,7 +33531,10 @@
           "kind": "club",
           "start": "2026-07-16",
           "loan": false,
-          "stats": {}
+          "stats": {
+            "appearances": 13,
+            "goals": 0
+          }
         }
       ],
       "awards": [],
@@ -33387,7 +33590,8 @@
         "as_of": "2026-07-02",
         "source_url": "https://en.wikipedia.org/wiki/A%C3%AFssa_Mandi#Career_statistics",
         "revid": 1392195987
-      }
+      },
+      "stats_revid": 1392195987
     },
     {
       "id": "Q135583601",
@@ -33590,7 +33794,8 @@
           "stats": {
             "appearances": 1,
             "goals": 0
-          }
+          },
+          "end": "2024"
         }
       ],
       "awards": [],
@@ -34168,7 +34373,8 @@
         "as_of": "2026-12-12",
         "source_url": "https://en.wikipedia.org/wiki/Petar_Ratkov#Career_statistics",
         "revid": 1391931227
-      }
+      },
+      "stats_revid": 1391931227
     },
     {
       "id": "Q131301989",
@@ -34496,7 +34702,8 @@
         "as_of": "2026-10-12",
         "source_url": "https://en.wikipedia.org/wiki/Mathew_Ryan#Career_statistics",
         "revid": 1391067849
-      }
+      },
+      "stats_revid": 1393371740
     },
     {
       "id": "Q125564706",
@@ -35110,7 +35317,10 @@
           "kind": "club",
           "start": "2025",
           "loan": false,
-          "stats": {}
+          "stats": {
+            "appearances": 37,
+            "goals": 1
+          }
         }
       ],
       "awards": [],
@@ -35145,7 +35355,8 @@
         "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
       },
       "team": "Levante",
-      "squad_number": 22
+      "squad_number": 22,
+      "stats_revid": 1384599455
     },
     {
       "id": "Q78515852",
@@ -37389,7 +37600,10 @@
           "kind": "club",
           "start": "2026",
           "loan": false,
-          "stats": {}
+          "stats": {
+            "appearances": 0,
+            "goals": 0
+          }
         }
       ],
       "awards": [],
@@ -37451,7 +37665,8 @@
         "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
       },
       "team": "Málaga",
-      "squad_number": 20
+      "squad_number": 20,
+      "stats_revid": 1385205570
     },
     {
       "id": "Q117847874",
@@ -38223,7 +38438,18 @@
         "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
       },
       "team": "Málaga",
-      "squad_number": 39
+      "squad_number": 39,
+      "all_competitions": {
+        "goals": 0,
+        "appearances": 28,
+        "league_goals": 0,
+        "league_appearances": 18,
+        "country_goals": 0,
+        "country_appearances": 3,
+        "as_of": "2026-12-15",
+        "source_url": "https://en.wikipedia.org/wiki/Adam_Aznou#Career_statistics",
+        "revid": 1393274897
+      }
     },
     {
       "id": "Q24279005",
@@ -38331,7 +38557,7 @@
           "start": "2017",
           "loan": false,
           "stats": {
-            "appearances": 267,
+            "appearances": 258,
             "goals": 0
           }
         }
@@ -38630,8 +38856,8 @@
           "start": "2020",
           "loan": false,
           "stats": {
-            "appearances": 123,
-            "goals": 3
+            "appearances": 188,
+            "goals": 6
           }
         }
       ],
@@ -38677,7 +38903,8 @@
         "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
       },
       "team": "Osasuna",
-      "squad_number": 6
+      "squad_number": 6,
+      "stats_revid": 1385422829
     },
     {
       "id": "Q66528894",
@@ -40182,8 +40409,8 @@
           "start": "2020",
           "loan": false,
           "stats": {
-            "appearances": 30,
-            "goals": 4
+            "appearances": 44,
+            "goals": 7
           }
         },
         {
@@ -40193,8 +40420,8 @@
           "start": "2021",
           "loan": false,
           "stats": {
-            "appearances": 125,
-            "goals": 51
+            "appearances": 182,
+            "goals": 81
           }
         }
       ],
@@ -40250,7 +40477,8 @@
         "as_of": "2026-11-29",
         "source_url": "https://en.wikipedia.org/wiki/Ante_Budimir#Career_statistics",
         "revid": 1391551266
-      }
+      },
+      "stats_revid": 1391551266
     },
     {
       "id": "Q97573236",
@@ -40660,7 +40888,8 @@
         "as_of": "2026-08-29",
         "source_url": "https://en.wikipedia.org/wiki/Romain_Del_Castillo#Career_statistics",
         "revid": 1385261558
-      }
+      },
+      "stats_revid": 1385261558
     },
     {
       "id": "Q113154245",
@@ -40982,7 +41211,10 @@
           "kind": "club",
           "start": "2023",
           "loan": false,
-          "stats": {}
+          "stats": {
+            "appearances": 100,
+            "goals": 5
+          }
         }
       ],
       "awards": [],
@@ -41030,7 +41262,8 @@
         "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
       },
       "team": "Osasuna",
-      "squad_number": 24
+      "squad_number": 24,
+      "stats_revid": 1385360799
     },
     {
       "id": "Q123680744",
@@ -41748,7 +41981,7 @@
           "start": "2026-09-01",
           "loan": false,
           "stats": {
-            "appearances": 0,
+            "appearances": 8,
             "goals": 0
           }
         },
@@ -41817,7 +42050,8 @@
         "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
       },
       "team": "Racing Santander",
-      "squad_number": 3
+      "squad_number": 3,
+      "stats_revid": 1390048547
     },
     {
       "id": "Q83685262",
@@ -43295,7 +43529,8 @@
         "approved_by": "Opus spot check, task 830"
       },
       "team": "Racing Santander",
-      "squad_number": 15
+      "squad_number": 15,
+      "stats_revid": 1388412283
     },
     {
       "id": "Q114060630",
@@ -43410,7 +43645,10 @@
           "kind": "club",
           "start": "2024",
           "loan": false,
-          "stats": {}
+          "stats": {
+            "appearances": 35,
+            "goals": 0
+          }
         }
       ],
       "awards": [],
@@ -43457,7 +43695,8 @@
         "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
       },
       "team": "Racing Santander",
-      "squad_number": 17
+      "squad_number": 17,
+      "stats_revid": 1385044632
     },
     {
       "id": "Q113997693",
@@ -43833,8 +44072,8 @@
           "start": "2026-06-22",
           "loan": false,
           "stats": {
-            "appearances": 0,
-            "goals": 0
+            "appearances": 15,
+            "goals": 3
           }
         }
       ],
@@ -43900,7 +44139,8 @@
         "as_of": "2026-12-05",
         "source_url": "https://en.wikipedia.org/wiki/Sergio_Canales#Career_statistics",
         "revid": 1389844629
-      }
+      },
+      "stats_revid": 1389844629
     },
     {
       "id": "Q130301496",
@@ -44599,8 +44839,8 @@
           "start": "2023-08",
           "loan": false,
           "stats": {
-            "appearances": 82,
-            "goals": 2
+            "appearances": 96,
+            "goals": 3
           }
         }
       ],
@@ -44677,7 +44917,8 @@
         "as_of": "2026-12-20",
         "source_url": "https://en.wikipedia.org/wiki/Andrei_Ra%C8%9Biu#Career_statistics",
         "revid": 1392530399
-      }
+      },
+      "stats_revid": 1392530399
     },
     {
       "id": "Q37282560",
@@ -44742,7 +44983,10 @@
           "kind": "national",
           "start": "2019-10",
           "loan": false,
-          "stats": {}
+          "stats": {
+            "appearances": 27,
+            "goals": 0
+          }
         },
         {
           "team_id": "Q2739",
@@ -44842,7 +45086,8 @@
         "as_of": "2026-12-21",
         "source_url": "https://en.wikipedia.org/wiki/Marash_Kumbulla#Career_statistics",
         "revid": 1392751180
-      }
+      },
+      "stats_revid": 1393156743
     },
     {
       "id": "Q38953857",
@@ -45092,7 +45337,10 @@
           "kind": "club",
           "start": "2025-07-07",
           "loan": false,
-          "stats": {}
+          "stats": {
+            "appearances": 10,
+            "goals": 0
+          }
         }
       ],
       "awards": [],
@@ -45162,7 +45410,8 @@
         "as_of": "2026-04-16",
         "source_url": "https://en.wikipedia.org/wiki/Luiz_Felipe_(footballer,_born_March_1997)#Career_statistics",
         "revid": 1385054050
-      }
+      },
+      "stats_revid": 1385054050
     },
     {
       "id": "Q67089591",
@@ -45815,8 +46064,8 @@
           "start": "2023-08",
           "loan": false,
           "stats": {
-            "appearances": 31,
-            "goals": 3
+            "appearances": 92,
+            "goals": 18
           }
         }
       ],
@@ -45875,7 +46124,8 @@
         "as_of": "2026-12-20",
         "source_url": "https://en.wikipedia.org/wiki/Sergio_Camello#Career_statistics",
         "revid": 1392530860
-      }
+      },
+      "stats_revid": 1392530860
     },
     {
       "id": "Q65160117",
@@ -47833,7 +48083,7 @@
           "start": "2023-07",
           "loan": false,
           "stats": {
-            "appearances": 62,
+            "appearances": 75,
             "goals": 2
           }
         }
@@ -47886,7 +48136,8 @@
         "as_of": "2026-12-21",
         "source_url": "https://en.wikipedia.org/wiki/H%C3%A9ctor_Beller%C3%ADn#Career_statistics",
         "revid": 1392746909
-      }
+      },
+      "stats_revid": 1392746909
     },
     {
       "id": "Q13382434",
@@ -48043,7 +48294,7 @@
           "start": "2024",
           "loan": false,
           "stats": {
-            "appearances": 49,
+            "appearances": 53,
             "goals": 3
           }
         }
@@ -48103,7 +48354,8 @@
         "as_of": "2026-10-25",
         "source_url": "https://en.wikipedia.org/wiki/Diego_Llorente#Career_statistics",
         "revid": 1390279707
-      }
+      },
+      "stats_revid": 1390279707
     },
     {
       "id": "Q99738875",
@@ -48199,7 +48451,7 @@
           "start": "2025-06-09",
           "loan": false,
           "stats": {
-            "appearances": 43,
+            "appearances": 46,
             "goals": 1
           }
         }
@@ -48244,7 +48496,8 @@
         "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
       },
       "team": "Real Betis",
-      "squad_number": 4
+      "squad_number": 4,
+      "stats_revid": 1391716834
     },
     {
       "id": "Q310625",
@@ -48431,8 +48684,8 @@
           "start": "2023-07",
           "loan": false,
           "stats": {
-            "appearances": 58,
-            "goals": 3
+            "appearances": 61,
+            "goals": 6
           }
         }
       ],
@@ -48503,7 +48756,8 @@
         "as_of": "2026-11-08",
         "source_url": "https://en.wikipedia.org/wiki/Marc_Bartra#Career_statistics",
         "revid": 1390908740
-      }
+      },
+      "stats_revid": 1390908740
     },
     {
       "id": "Q111070073",
@@ -48701,8 +48955,8 @@
           "start": "2025-09-01",
           "loan": false,
           "stats": {
-            "appearances": 31,
-            "goals": 8
+            "appearances": 46,
+            "goals": 9
           }
         }
       ],
@@ -48758,7 +49012,8 @@
         "as_of": "2026-12-09",
         "source_url": "https://en.wikipedia.org/wiki/Antony_(footballer,_born_2000)#Career_statistics",
         "revid": 1392399462
-      }
+      },
+      "stats_revid": 1392399462
     },
     {
       "id": "Q21027331",
@@ -49180,8 +49435,8 @@
           "start": "2023",
           "loan": false,
           "stats": {
-            "appearances": 4,
-            "goals": 0
+            "appearances": 101,
+            "goals": 18
           }
         }
       ],
@@ -49239,7 +49494,8 @@
         "as_of": "2026-12-21",
         "source_url": "https://en.wikipedia.org/wiki/Abde_Ezzalzouli#Career_statistics",
         "revid": 1392747257
-      }
+      },
+      "stats_revid": 1392747257
     },
     {
       "id": "Q98872225",
@@ -49329,7 +49585,7 @@
           "start": "2026-07-08",
           "loan": false,
           "stats": {
-            "appearances": 0,
+            "appearances": 15,
             "goals": 0
           }
         }
@@ -49387,7 +49643,8 @@
         "as_of": "2026-12-21",
         "source_url": "https://en.wikipedia.org/wiki/Fran_Garc%C3%ADa_(footballer,_born_1999)#Career_statistics",
         "revid": 1392747431
-      }
+      },
+      "stats_revid": 1392747431
     },
     {
       "id": "Q131905954",
@@ -49713,7 +49970,7 @@
           "start": "2024",
           "loan": false,
           "stats": {
-            "appearances": 3,
+            "appearances": 10,
             "goals": 0
           }
         }
@@ -49762,7 +50019,8 @@
         "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
       },
       "team": "Real Betis",
-      "squad_number": 14
+      "squad_number": 14,
+      "stats_revid": 1385404075
     },
     {
       "id": "Q98092491",
@@ -50253,8 +50511,8 @@
           "start": "2019",
           "loan": false,
           "stats": {
-            "appearances": 37,
-            "goals": 11
+            "appearances": 43,
+            "goals": 17
           }
         },
         {
@@ -50336,8 +50594,8 @@
           "start": "2026-08",
           "loan": false,
           "stats": {
-            "appearances": 0,
-            "goals": 0
+            "appearances": 14,
+            "goals": 2
           }
         }
       ],
@@ -50400,7 +50658,8 @@
         "as_of": "2026-12-21",
         "source_url": "https://en.wikipedia.org/wiki/Troy_Parrott#Career_statistics",
         "revid": 1392747587
-      }
+      },
+      "stats_revid": 1393158257
     },
     {
       "id": "Q20743436",
@@ -50486,8 +50745,8 @@
           "start": "2017",
           "loan": false,
           "stats": {
-            "appearances": 57,
-            "goals": 3
+            "appearances": 69,
+            "goals": 5
           }
         },
         {
@@ -50569,8 +50828,8 @@
           "start": "2024-08-30",
           "loan": false,
           "stats": {
-            "appearances": 16,
-            "goals": 7
+            "appearances": 52,
+            "goals": 10
           }
         }
       ],
@@ -50627,15 +50886,16 @@
       "squad_number": 20,
       "all_competitions": {
         "goals": 56,
-        "appearances": 451,
+        "appearances": 452,
         "league_goals": 32,
         "league_appearances": 273,
         "country_goals": 5,
-        "country_appearances": 68,
+        "country_appearances": 69,
         "as_of": "2026-11-12",
         "source_url": "https://en.wikipedia.org/wiki/Giovani_Lo_Celso#Career_statistics",
-        "revid": 1390910409
-      }
+        "revid": 1393230077
+      },
+      "stats_revid": 1393230077
     },
     {
       "id": "Q26708753",
@@ -50701,7 +50961,7 @@
           "start": "2016",
           "loan": false,
           "stats": {
-            "appearances": 1,
+            "appearances": 2,
             "goals": 0
           }
         },
@@ -50783,7 +51043,8 @@
         "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
       },
       "team": "Real Betis",
-      "squad_number": 21
+      "squad_number": 21,
+      "stats_revid": 1390280531
     },
     {
       "id": "Q80892",
@@ -50976,8 +51237,8 @@
           "start": "2023",
           "loan": false,
           "stats": {
-            "appearances": 68,
-            "goals": 21
+            "appearances": 75,
+            "goals": 22
           }
         }
       ],
@@ -51040,7 +51301,8 @@
         "as_of": "2026-12-21",
         "source_url": "https://en.wikipedia.org/wiki/Isco#Career_statistics",
         "revid": 1392747150
-      }
+      },
+      "stats_revid": 1392747150
     },
     {
       "id": "Q48568974",
@@ -51227,8 +51489,8 @@
           "start": "2017",
           "loan": false,
           "stats": {
-            "appearances": 215,
-            "goals": 15
+            "appearances": 150,
+            "goals": 9
           }
         },
         {
@@ -51432,7 +51694,7 @@
           "start": "2026-09-01",
           "loan": false,
           "stats": {
-            "appearances": 0,
+            "appearances": 9,
             "goals": 0
           }
         }
@@ -51492,7 +51754,8 @@
         "as_of": "2026-12-09",
         "source_url": "https://en.wikipedia.org/wiki/Dani_Ceballos#Career_statistics",
         "revid": 1390916078
-      }
+      },
+      "stats_revid": 1390916078
     },
     {
       "id": "Q73360",
@@ -51658,15 +51921,16 @@
       "squad_number": 1,
       "all_competitions": {
         "goals": 0,
-        "appearances": 827,
+        "appearances": 824,
         "league_goals": 0,
         "league_appearances": 527,
         "country_goals": 0,
         "country_appearances": 115,
         "as_of": "2026-12-20",
         "source_url": "https://en.wikipedia.org/wiki/Thibaut_Courtois#Career_statistics",
-        "revid": 1392660946
-      }
+        "revid": 1393153938
+      },
+      "stats_revid": 1393153938
     },
     {
       "id": "Q122583363",
@@ -51727,7 +51991,7 @@
           "start": "2024",
           "loan": false,
           "stats": {
-            "appearances": 43,
+            "appearances": 46,
             "goals": 2
           }
         }
@@ -51780,7 +52044,8 @@
         "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
       },
       "team": "Real Madrid",
-      "squad_number": 2
+      "squad_number": 2,
+      "stats_revid": 1382977109
     },
     {
       "id": "Q29950055",
@@ -51864,7 +52129,7 @@
           "start": "2019",
           "loan": false,
           "stats": {
-            "appearances": 134,
+            "appearances": 136,
             "goals": 10
           }
         }
@@ -51923,7 +52188,8 @@
         "as_of": "2026-12-17",
         "source_url": "https://en.wikipedia.org/wiki/%C3%89der_Milit%C3%A3o#Career_statistics",
         "revid": 1392130301
-      }
+      },
+      "stats_revid": 1392130301
     },
     {
       "id": "Q112184628",
@@ -52086,7 +52352,7 @@
           "start": "2025",
           "loan": false,
           "stats": {
-            "appearances": 6,
+            "appearances": 10,
             "goals": 0
           }
         },
@@ -52142,7 +52408,8 @@
         "as_of": "2026-12-13",
         "source_url": "https://en.wikipedia.org/wiki/Dean_Huijsen#Career_statistics",
         "revid": 1391361832
-      }
+      },
+      "stats_revid": 1391361832
     },
     {
       "id": "Q66241169",
@@ -52320,7 +52587,8 @@
         "as_of": "2026-12-20",
         "source_url": "https://en.wikipedia.org/wiki/Jude_Bellingham#Career_statistics",
         "revid": 1392576980
-      }
+      },
+      "stats_revid": 1393149888
     },
     {
       "id": "Q62960177",
@@ -52393,7 +52661,7 @@
           "start": "2020",
           "loan": false,
           "stats": {
-            "appearances": 29,
+            "appearances": 35,
             "goals": 2
           }
         },
@@ -52404,8 +52672,8 @@
           "start": "2021",
           "loan": false,
           "stats": {
-            "appearances": 145,
-            "goals": 4
+            "appearances": 158,
+            "goals": 5
           }
         }
       ],
@@ -52461,7 +52729,8 @@
         "as_of": "2026-12-20",
         "source_url": "https://en.wikipedia.org/wiki/Eduardo_Camavinga#Career_statistics",
         "revid": 1392579726
-      }
+      },
+      "stats_revid": 1392579726
     },
     {
       "id": "Q28973866",
@@ -52634,7 +52903,8 @@
         "as_of": "2026-12-20",
         "source_url": "https://en.wikipedia.org/wiki/Vin%C3%ADcius_J%C3%BAnior#Career_statistics",
         "revid": 1392661104
-      }
+      },
+      "stats_revid": 1393135189
     },
     {
       "id": "Q19509544",
@@ -52744,8 +53014,8 @@
           "start": "2017-08-01",
           "loan": false,
           "stats": {
-            "appearances": 76,
-            "goals": 9
+            "appearances": 78,
+            "goals": 10
           }
         },
         {
@@ -52831,7 +53101,8 @@
         "as_of": "2026-12-20",
         "source_url": "https://en.wikipedia.org/wiki/Federico_Valverde#Career_statistics",
         "revid": 1392579598
-      }
+      },
+      "stats_revid": 1393140572
     },
     {
       "id": "Q110644260",
@@ -52914,7 +53185,7 @@
           "start": "2024-07",
           "loan": false,
           "stats": {
-            "appearances": 22,
+            "appearances": 30,
             "goals": 1
           }
         },
@@ -52976,7 +53247,8 @@
         "as_of": "2026-12-20",
         "source_url": "https://en.wikipedia.org/wiki/Endrick#Career_statistics",
         "revid": 1392579902
-      }
+      },
+      "stats_revid": 1392579902
     },
     {
       "id": "Q21621995",
@@ -53186,7 +53458,8 @@
         "as_of": "2026-12-20",
         "source_url": "https://en.wikipedia.org/wiki/Kylian_Mbapp%C3%A9#Career_statistics",
         "revid": 1392576842
-      }
+      },
+      "stats_revid": 1392806510
     },
     {
       "id": "Q42728914",
@@ -53234,7 +53507,7 @@
           "start": "2019",
           "loan": false,
           "stats": {
-            "appearances": 67,
+            "appearances": 191,
             "goals": 33
           }
         },
@@ -53295,7 +53568,8 @@
         "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
       },
       "team": "Real Madrid",
-      "squad_number": 11
+      "squad_number": 11,
+      "stats_revid": 1390062346
     },
     {
       "id": "Q27569376",
@@ -53405,7 +53679,7 @@
           "start": "2018",
           "loan": false,
           "stats": {
-            "appearances": 36,
+            "appearances": 37,
             "goals": 4
           }
         },
@@ -53416,7 +53690,7 @@
           "start": "2025",
           "loan": false,
           "stats": {
-            "appearances": 26,
+            "appearances": 30,
             "goals": 0
           }
         }
@@ -53482,7 +53756,8 @@
         "as_of": "2026-12-20",
         "source_url": "https://en.wikipedia.org/wiki/Trent_Alexander-Arnold#Career_statistics",
         "revid": 1392579869
-      }
+      },
+      "stats_revid": 1392579869
     },
     {
       "id": "Q27342447",
@@ -53543,7 +53818,7 @@
           "start": "2018",
           "loan": false,
           "stats": {
-            "appearances": 9,
+            "appearances": 16,
             "goals": 0
           }
         },
@@ -53554,7 +53829,7 @@
           "start": "2018-06-19",
           "loan": false,
           "stats": {
-            "appearances": 18,
+            "appearances": 44,
             "goals": 0
           }
         },
@@ -53674,7 +53949,8 @@
         "as_of": "2026-12-17",
         "source_url": "https://en.wikipedia.org/wiki/Andriy_Lunin#Career_statistics",
         "revid": 1392143096
-      }
+      },
+      "stats_revid": 1392143096
     },
     {
       "id": "Q46951844",
@@ -53818,7 +54094,7 @@
           "start": "2022",
           "loan": false,
           "stats": {
-            "appearances": 129,
+            "appearances": 137,
             "goals": 4
           }
         }
@@ -53862,7 +54138,8 @@
         "as_of": "2026-12-20",
         "source_url": "https://en.wikipedia.org/wiki/Aur%C3%A9lien_Tchouam%C3%A9ni#Career_statistics",
         "revid": 1392579754
-      }
+      },
+      "stats_revid": 1392579754
     },
     {
       "id": "Q108159340",
@@ -53934,8 +54211,8 @@
           "start": "2023-07",
           "loan": false,
           "stats": {
-            "appearances": 85,
-            "goals": 16
+            "appearances": 89,
+            "goals": 18
           }
         }
       ],
@@ -54017,7 +54294,8 @@
         "as_of": "2026-12-20",
         "source_url": "https://en.wikipedia.org/wiki/Arda_G%C3%BCler#Career_statistics",
         "revid": 1392662547
-      }
+      },
+      "stats_revid": 1392971553
     },
     {
       "id": "Q30301454",
@@ -54162,7 +54440,7 @@
           "start": "2022",
           "loan": false,
           "stats": {
-            "appearances": 30,
+            "appearances": 31,
             "goals": 0
           }
         },
@@ -54173,7 +54451,7 @@
           "start": "2026",
           "loan": false,
           "stats": {
-            "appearances": 2,
+            "appearances": 13,
             "goals": 0
           }
         }
@@ -54227,7 +54505,8 @@
         "as_of": "2026-12-20",
         "source_url": "https://en.wikipedia.org/wiki/Ibrahima_Konat%C3%A9#Career_statistics",
         "revid": 1392579555
-      }
+      },
+      "stats_revid": 1392579555
     },
     {
       "id": "Q22082505",
@@ -54429,7 +54708,7 @@
           "start": "2021",
           "loan": false,
           "stats": {
-            "appearances": 35,
+            "appearances": 37,
             "goals": 1
           }
         },
@@ -54452,7 +54731,7 @@
           "start": "2026-06-15",
           "loan": false,
           "stats": {
-            "appearances": 8,
+            "appearances": 17,
             "goals": 0
           }
         }
@@ -54510,7 +54789,8 @@
         "as_of": "2026-12-20",
         "source_url": "https://en.wikipedia.org/wiki/Marc_Cucurella#Career_statistics",
         "revid": 1392579525
-      }
+      },
+      "stats_revid": 1392579525
     },
     {
       "id": "Q110001765",
@@ -54906,8 +55186,8 @@
           "start": "2015",
           "loan": false,
           "stats": {
-            "appearances": 115,
-            "goals": 14
+            "appearances": 116,
+            "goals": 15
           }
         },
         {
@@ -54929,7 +55209,7 @@
           "start": "2026-06",
           "loan": false,
           "stats": {
-            "appearances": 9,
+            "appearances": 15,
             "goals": 1
           }
         }
@@ -54993,7 +55273,8 @@
         "as_of": "2026-12-20",
         "source_url": "https://en.wikipedia.org/wiki/Bernardo_Silva#Career_statistics",
         "revid": 1392579791
-      }
+      },
+      "stats_revid": 1393075543
     },
     {
       "id": "Q26973015",
@@ -55078,7 +55359,7 @@
           "start": "2019",
           "loan": false,
           "stats": {
-            "appearances": 110,
+            "appearances": 115,
             "goals": 14
           }
         },
@@ -55113,7 +55394,7 @@
           "start": "2024",
           "loan": false,
           "stats": {
-            "appearances": 34,
+            "appearances": 36,
             "goals": 15
           }
         }
@@ -55170,7 +55451,8 @@
         "as_of": "2026-12-17",
         "source_url": "https://en.wikipedia.org/wiki/Brahim_D%C3%ADaz#Career_statistics",
         "revid": 1392169341
-      }
+      },
+      "stats_revid": 1393397220
     },
     {
       "id": "Q96755",
@@ -55328,8 +55610,8 @@
           "start": "2022",
           "loan": false,
           "stats": {
-            "appearances": 117,
-            "goals": 4
+            "appearances": 121,
+            "goals": 5
           }
         }
       ],
@@ -55403,7 +55685,8 @@
         "as_of": "2026-12-20",
         "source_url": "https://en.wikipedia.org/wiki/Antonio_R%C3%BCdiger#Career_statistics",
         "revid": 1392579485
-      }
+      },
+      "stats_revid": 1393436590
     },
     {
       "id": "Q23884186",
@@ -55475,7 +55758,7 @@
           "start": "2019",
           "loan": false,
           "stats": {
-            "appearances": 133,
+            "appearances": 134,
             "goals": 4
           }
         }
@@ -55547,7 +55830,8 @@
         "as_of": "2026-12-13",
         "source_url": "https://en.wikipedia.org/wiki/Ferland_Mendy#Career_statistics",
         "revid": 1391362285
-      }
+      },
+      "stats_revid": 1391362285
     },
     {
       "id": "Q19882816",
@@ -55632,7 +55916,7 @@
           "start": "2018",
           "loan": false,
           "stats": {
-            "appearances": 71,
+            "appearances": 82,
             "goals": 11
           }
         },
@@ -55667,7 +55951,7 @@
           "start": "2026-07",
           "loan": false,
           "stats": {
-            "appearances": 0,
+            "appearances": 11,
             "goals": 0
           }
         }
@@ -55722,7 +56006,8 @@
         "as_of": "2026-12-20",
         "source_url": "https://en.wikipedia.org/wiki/Denzel_Dumfries#Career_statistics",
         "revid": 1392579946
-      }
+      },
+      "stats_revid": 1392579946
     },
     {
       "id": "Q133698867",
@@ -56085,7 +56370,7 @@
           "start": "2019",
           "loan": false,
           "stats": {
-            "appearances": 309,
+            "appearances": 263,
             "goals": 0
           }
         },
@@ -56274,8 +56559,8 @@
           "start": "2023",
           "loan": false,
           "stats": {
-            "appearances": 1,
-            "goals": 0
+            "appearances": 24,
+            "goals": 1
           }
         },
         {
@@ -56334,7 +56619,8 @@
         "as_of": "2026-10-25",
         "source_url": "https://en.wikipedia.org/wiki/Jon_Aramburu#Career_statistics",
         "revid": 1385221861
-      }
+      },
+      "stats_revid": 1385221861
     },
     {
       "id": "Q60466652",
@@ -56861,8 +57147,8 @@
           "start": "2024",
           "loan": false,
           "stats": {
-            "appearances": 50,
-            "goals": 2
+            "appearances": 55,
+            "goals": 3
           }
         },
         {
@@ -56976,7 +57262,8 @@
         "as_of": "2026-12-19",
         "source_url": "https://en.wikipedia.org/wiki/Jon_Mart%C3%ADn#Career_statistics",
         "revid": 1392452714
-      }
+      },
+      "stats_revid": 1392452714
     },
     {
       "id": "Q59823403",
@@ -57100,7 +57387,10 @@
           "kind": "national",
           "start": "2026",
           "loan": false,
-          "stats": {}
+          "stats": {
+            "appearances": 1,
+            "goals": 0
+          }
         }
       ],
       "awards": [],
@@ -57177,7 +57467,8 @@
         "as_of": "2026-10-25",
         "source_url": "https://en.wikipedia.org/wiki/Ander_Barrenetxea_(footballer)#Career_statistics",
         "revid": 1384895250
-      }
+      },
+      "stats_revid": 1384895250
     },
     {
       "id": "Q106930407",
@@ -57505,7 +57796,10 @@
           "kind": "club",
           "start": "2024-08-30",
           "loan": false,
-          "stats": {}
+          "stats": {
+            "appearances": 58,
+            "goals": 16
+          }
         }
       ],
       "awards": [],
@@ -57558,7 +57852,8 @@
         "as_of": "2026-12-19",
         "source_url": "https://en.wikipedia.org/wiki/Orri_%C3%93skarsson#Career_statistics",
         "revid": 1392456341
-      }
+      },
+      "stats_revid": 1392456341
     },
     {
       "id": "Q21195147",
@@ -57625,8 +57920,8 @@
           "start": "2015",
           "loan": false,
           "stats": {
-            "appearances": 357,
-            "goals": 100
+            "appearances": 366,
+            "goals": 104
           }
         },
         {
@@ -57660,8 +57955,8 @@
           "start": "2016",
           "loan": false,
           "stats": {
-            "appearances": 64,
-            "goals": 31
+            "appearances": 65,
+            "goals": 32
           }
         },
         {
@@ -57766,7 +58061,8 @@
         "as_of": "2026-12-19",
         "source_url": "https://en.wikipedia.org/wiki/Mikel_Oyarzabal#Career_statistics",
         "revid": 1392456217
-      }
+      },
+      "stats_revid": 1393175108
     },
     {
       "id": "Q16729477",
@@ -57970,7 +58266,10 @@
           "kind": "club",
           "start": "2025-08-04",
           "loan": false,
-          "stats": {}
+          "stats": {
+            "appearances": 48,
+            "goals": 11
+          }
         }
       ],
       "awards": [],
@@ -58035,7 +58334,8 @@
         "as_of": "2026-12-19",
         "source_url": "https://en.wikipedia.org/wiki/Gon%C3%A7alo_Guedes#Career_statistics",
         "revid": 1392455993
-      }
+      },
+      "stats_revid": 1392455993
     },
     {
       "id": "Q131309598",
@@ -58462,7 +58762,8 @@
         "as_of": "2026-12-19",
         "source_url": "https://en.wikipedia.org/wiki/Takefusa_Kubo#Career_statistics",
         "revid": 1392456111
-      }
+      },
+      "stats_revid": 1392456111
     },
     {
       "id": "Q110652731",
@@ -58544,8 +58845,8 @@
           "start": "2022",
           "loan": false,
           "stats": {
-            "appearances": 95,
-            "goals": 3
+            "appearances": 67,
+            "goals": 1
           }
         }
       ],
@@ -58909,8 +59210,8 @@
           "start": "2024",
           "loan": false,
           "stats": {
-            "appearances": 92,
-            "goals": 5
+            "appearances": 82,
+            "goals": 2
           }
         }
       ],
@@ -59066,7 +59367,10 @@
           "kind": "club",
           "start": "2025-09-01",
           "loan": false,
-          "stats": {}
+          "stats": {
+            "appearances": 48,
+            "goals": 6
+          }
         }
       ],
       "awards": [],
@@ -59134,7 +59438,8 @@
         "as_of": "2026-12-13",
         "source_url": "https://en.wikipedia.org/wiki/Carlos_Soler#Career_statistics",
         "revid": 1391517524
-      }
+      },
+      "stats_revid": 1391517524
     },
     {
       "id": "Q108187024",
@@ -59207,7 +59512,7 @@
           "start": "2025",
           "loan": false,
           "stats": {
-            "appearances": 8,
+            "appearances": 9,
             "goals": 0
           }
         },
@@ -59300,7 +59605,8 @@
         "as_of": "2026-12-19",
         "source_url": "https://en.wikipedia.org/wiki/Mamadou_Sarr#Career_statistics",
         "revid": 1392684668
-      }
+      },
+      "stats_revid": 1392684668
     },
     {
       "id": "Q19948076",
@@ -59495,7 +59801,8 @@
         "as_of": "2026-02-21",
         "source_url": "https://en.wikipedia.org/wiki/%C3%81lvaro_Odriozola#Career_statistics",
         "revid": 1390049232
-      }
+      },
+      "stats_revid": 1390049232
     },
     {
       "id": "Q20994432",
@@ -59544,7 +59851,7 @@
           "start": "2016",
           "loan": false,
           "stats": {
-            "appearances": 40,
+            "appearances": 47,
             "goals": 3
           }
         },
@@ -59651,8 +59958,8 @@
           "start": "2025",
           "loan": false,
           "stats": {
-            "appearances": 2,
-            "goals": 0
+            "appearances": 19,
+            "goals": 1
           }
         }
       ],
@@ -59697,7 +60004,8 @@
         "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
       },
       "team": "Real Sociedad",
-      "squad_number": 21
+      "squad_number": 21,
+      "stats_revid": 1392275725
     },
     {
       "id": "Q118876190",
@@ -60235,7 +60543,7 @@
           "start": "2018",
           "loan": false,
           "stats": {
-            "appearances": 42,
+            "appearances": 53,
             "goals": 0
           }
         },
@@ -60320,7 +60628,8 @@
         "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
       },
       "team": "Sevilla",
-      "squad_number": 1
+      "squad_number": 1,
+      "stats_revid": 1392391817
     },
     {
       "id": "Q104602884",
@@ -60910,7 +61219,7 @@
           "start": "2023-09",
           "loan": false,
           "stats": {
-            "appearances": 24,
+            "appearances": 31,
             "goals": 4
           }
         },
@@ -60933,8 +61242,8 @@
           "start": "2026-08",
           "loan": false,
           "stats": {
-            "appearances": 0,
-            "goals": 0
+            "appearances": 12,
+            "goals": 1
           }
         }
       ],
@@ -60980,7 +61289,8 @@
         "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
       },
       "team": "Sevilla",
-      "squad_number": 8
+      "squad_number": 8,
+      "stats_revid": 1393183463
     },
     {
       "id": "Q115181709",
@@ -61224,7 +61534,7 @@
           "start": "2019",
           "loan": false,
           "stats": {
-            "appearances": 66,
+            "appearances": 67,
             "goals": 13
           }
         },
@@ -61247,8 +61557,8 @@
           "start": "2025",
           "loan": false,
           "stats": {
-            "appearances": 35,
-            "goals": 5
+            "appearances": 45,
+            "goals": 9
           }
         }
       ],
@@ -61307,7 +61617,8 @@
         "as_of": "2026-12-19",
         "source_url": "https://en.wikipedia.org/wiki/Rub%C3%A9n_Vargas#Career_statistics",
         "revid": 1392392131
-      }
+      },
+      "stats_revid": 1392392131
     },
     {
       "id": "Q106860345",
@@ -62558,7 +62869,10 @@
           "kind": "club",
           "start": "2022",
           "loan": false,
-          "stats": {}
+          "stats": {
+            "appearances": 37,
+            "goals": 0
+          }
         }
       ],
       "awards": [],
@@ -62616,7 +62930,8 @@
         "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
       },
       "team": "Sevilla",
-      "squad_number": 23
+      "squad_number": 23,
+      "stats_revid": 1384608103
     },
     {
       "id": "Q56282611",
@@ -62980,7 +63295,7 @@
           "start": "2015",
           "loan": false,
           "stats": {
-            "appearances": 70,
+            "appearances": 96,
             "goals": 0
           }
         },
@@ -63027,7 +63342,7 @@
           "start": "2024",
           "loan": false,
           "stats": {
-            "appearances": 0,
+            "appearances": 39,
             "goals": 0
           }
         }
@@ -63100,7 +63415,8 @@
         "as_of": "2026-12-06",
         "source_url": "https://en.wikipedia.org/wiki/Stole_Dimitrievski#Career_statistics",
         "revid": 1390306703
-      }
+      },
+      "stats_revid": 1390306703
     },
     {
       "id": "Q18224850",
@@ -63193,7 +63509,10 @@
           "kind": "club",
           "start": "2026-01-26",
           "loan": false,
-          "stats": {}
+          "stats": {
+            "appearances": 16,
+            "goals": 4
+          }
         },
         {
           "team_id": "Q79800",
@@ -63252,7 +63571,8 @@
         "as_of": "2026-05-23",
         "source_url": "https://en.wikipedia.org/wiki/Guido_Rodr%C3%ADguez#Career_statistics",
         "revid": 1386482057
-      }
+      },
+      "stats_revid": 1386482057
     },
     {
       "id": "Q107585778",
@@ -63735,7 +64055,7 @@
           "start": "2022",
           "loan": false,
           "stats": {
-            "appearances": 7,
+            "appearances": 12,
             "goals": 1
           }
         },
@@ -63789,7 +64109,8 @@
         "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
       },
       "team": "Valencia",
-      "squad_number": 6
+      "squad_number": 6,
+      "stats_revid": 1392553581
     },
     {
       "id": "Q22001795",
@@ -63946,7 +64267,7 @@
           "start": "2025-08",
           "loan": false,
           "stats": {
-            "appearances": 30,
+            "appearances": 42,
             "goals": 3
           }
         }
@@ -64009,7 +64330,8 @@
         "as_of": "2026-10-10",
         "source_url": "https://en.wikipedia.org/wiki/Arnaut_Danjuma#Career_statistics",
         "revid": 1385919094
-      }
+      },
+      "stats_revid": 1385919094
     },
     {
       "id": "Q110603901",
@@ -64670,7 +64992,7 @@
           "start": "2012-10-30",
           "loan": false,
           "stats": {
-            "appearances": 344,
+            "appearances": 355,
             "goals": 9
           }
         },
@@ -64803,7 +65125,8 @@
         "as_of": "2026-12-06",
         "source_url": "https://en.wikipedia.org/wiki/Jos%C3%A9_Gay%C3%A0#Career_statistics",
         "revid": 1391918375
-      }
+      },
+      "stats_revid": 1391918375
     },
     {
       "id": "Q22958979",
@@ -66570,7 +66893,7 @@
           "start": "2025-05",
           "loan": false,
           "stats": {
-            "appearances": 22,
+            "appearances": 28,
             "goals": 3
           }
         },
@@ -66581,8 +66904,8 @@
           "start": "2026",
           "loan": false,
           "stats": {
-            "appearances": 4,
-            "goals": 0
+            "appearances": 25,
+            "goals": 1
           }
         }
       ],
@@ -66633,7 +66956,8 @@
         "as_of": "2026-12-19",
         "source_url": "https://en.wikipedia.org/wiki/Alex_Freeman#Career_statistics",
         "revid": 1392463359
-      }
+      },
+      "stats_revid": 1392463359
     },
     {
       "id": "Q137925729",
@@ -66880,8 +67204,8 @@
           "start": "2018",
           "loan": false,
           "stats": {
-            "appearances": 212,
-            "goals": 89
+            "appearances": 224,
+            "goals": 90
           }
         },
         {
@@ -66961,7 +67285,8 @@
         "as_of": "2026-12-19",
         "source_url": "https://en.wikipedia.org/wiki/Gerard_Moreno#Career_statistics",
         "revid": 1392427546
-      }
+      },
+      "stats_revid": 1392427546
     },
     {
       "id": "Q29841260",
@@ -67045,7 +67370,7 @@
           "start": "2021",
           "loan": false,
           "stats": {
-            "appearances": 93,
+            "appearances": 98,
             "goals": 4
           }
         }
@@ -67099,7 +67424,8 @@
         "as_of": "2026-10-17",
         "source_url": "https://en.wikipedia.org/wiki/Juan_Foyth#Career_statistics",
         "revid": 1389711832
-      }
+      },
+      "stats_revid": 1389711832
     },
     {
       "id": "Q78541955",
@@ -67172,7 +67498,7 @@
           "start": "2021",
           "loan": false,
           "stats": {
-            "appearances": 47,
+            "appearances": 49,
             "goals": 23
           }
         },
@@ -67231,8 +67557,8 @@
           "start": "2025",
           "loan": false,
           "stats": {
-            "appearances": 40,
-            "goals": 15
+            "appearances": 49,
+            "goals": 21
           }
         }
       ],
@@ -67281,7 +67607,8 @@
         "approved_by": "Opus spot check, task 830"
       },
       "team": "Villarreal",
-      "squad_number": 9
+      "squad_number": 9,
+      "stats_revid": 1393128804
     },
     {
       "id": "Q108108918",
@@ -67466,8 +67793,8 @@
           "start": "2023",
           "loan": false,
           "stats": {
-            "appearances": 12,
-            "goals": 0
+            "appearances": 59,
+            "goals": 3
           }
         },
         {
@@ -67541,7 +67868,8 @@
         "as_of": "2026-10-17",
         "source_url": "https://en.wikipedia.org/wiki/Ilias_Akhomach#Career_statistics",
         "revid": 1387831017
-      }
+      },
+      "stats_revid": 1387831017
     },
     {
       "id": "Q116700351",
@@ -68046,8 +68374,8 @@
           "start": "2021-06-06",
           "loan": false,
           "stats": {
-            "appearances": 61,
-            "goals": 8
+            "appearances": 69,
+            "goals": 9
           }
         },
         {
@@ -68160,7 +68488,8 @@
         "as_of": "2026-12-08",
         "source_url": "https://en.wikipedia.org/wiki/Tajon_Buchanan#Career_statistics",
         "revid": 1391568329
-      }
+      },
+      "stats_revid": 1391568329
     },
     {
       "id": "Q45935395",
@@ -68333,8 +68662,8 @@
           "start": "2016",
           "loan": false,
           "stats": {
-            "appearances": 37,
-            "goals": 10
+            "appearances": 64,
+            "goals": 14
           }
         },
         {
@@ -68392,8 +68721,8 @@
           "start": "2024",
           "loan": false,
           "stats": {
-            "appearances": 0,
-            "goals": 0
+            "appearances": 75,
+            "goals": 14
           }
         }
       ],
@@ -68441,7 +68770,8 @@
         "as_of": "2026-12-19",
         "source_url": "https://en.wikipedia.org/wiki/Nicolas_P%C3%A9p%C3%A9#Career_statistics",
         "revid": 1392476497
-      }
+      },
+      "stats_revid": 1392476497
     },
     {
       "id": "Q113653321",
@@ -68648,8 +68978,8 @@
           "start": "2024-06-09",
           "loan": false,
           "stats": {
-            "appearances": 29,
-            "goals": 2
+            "appearances": 33,
+            "goals": 5
           }
         },
         {
@@ -68659,8 +68989,8 @@
           "start": "2025-08-29",
           "loan": false,
           "stats": {
-            "appearances": 27,
-            "goals": 2
+            "appearances": 35,
+            "goals": 3
           }
         }
       ],
@@ -68702,7 +69032,8 @@
         "as_of": "2026-11-25",
         "source_url": "https://en.wikipedia.org/wiki/Tani_Oluwaseyi#Career_statistics",
         "revid": 1388382018
-      }
+      },
+      "stats_revid": 1388382018
     },
     {
       "id": "Q15427728",
@@ -68823,8 +69154,8 @@
           "start": "2024",
           "loan": false,
           "stats": {
-            "appearances": 55,
-            "goals": 24
+            "appearances": 70,
+            "goals": 26
           }
         },
         {
@@ -68878,7 +69209,8 @@
         "as_of": "2026-12-08",
         "source_url": "https://en.wikipedia.org/wiki/Ayoze_P%C3%A9rez#Career_statistics",
         "revid": 1390471060
-      }
+      },
+      "stats_revid": 1390471060
     },
     {
       "id": "Q64747242",
@@ -68931,7 +69263,10 @@
           "kind": "club",
           "start": "2024",
           "loan": false,
-          "stats": {}
+          "stats": {
+            "appearances": 71,
+            "goals": 2
+          }
         }
       ],
       "awards": [],
@@ -68972,7 +69307,8 @@
         "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
       },
       "team": "Villarreal",
-      "squad_number": 23
+      "squad_number": 23,
+      "stats_revid": 1385597740
     },
     {
       "id": "Q116908746",
@@ -69021,7 +69357,7 @@
           "start": "2024-09-07",
           "loan": false,
           "stats": {
-            "appearances": 18,
+            "appearances": 23,
             "goals": 3
           }
         },
@@ -69044,7 +69380,7 @@
           "start": "2026-08",
           "loan": false,
           "stats": {
-            "appearances": 0,
+            "appearances": 7,
             "goals": 0
           }
         }
@@ -69091,7 +69427,8 @@
         "as_of": "2026-11-16",
         "source_url": "https://en.wikipedia.org/wiki/Nathan_Saliba#Career_statistics",
         "revid": 1387542628
-      }
+      },
+      "stats_revid": 1387542628
     },
     {
       "id": "Q357507",
@@ -69284,7 +69621,7 @@
           "start": "2026-08-03",
           "loan": false,
           "stats": {
-            "appearances": 2,
+            "appearances": 9,
             "goals": 0
           }
         }
@@ -69351,7 +69688,8 @@
         "as_of": "2026-11-22",
         "source_url": "https://en.wikipedia.org/wiki/P%C3%A9ter_Gul%C3%A1csi#Career_statistics",
         "revid": 1390934004
-      }
+      },
+      "stats_revid": 1390934004
     }
   ]
 }

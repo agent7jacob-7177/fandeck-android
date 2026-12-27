@@ -1224,6 +1224,8 @@ private data class TopRoom(
     val bannerFits: Boolean,
     /** A window so low that the banner and the note give way, and covered pins are spread. */
     val short: Boolean,
+    /** The window the table is on, in dp. */
+    val window: Size,
 )
 
 /** On a short window the banner gives way before the cards do (task 2882). */
@@ -1246,7 +1248,7 @@ private fun BoxWithConstraintsScope.topRoom(
     val fontScale = LocalDensity.current.fontScale
     val under = (height - chipsClear - bannerRoom).value
     val fits = !banner || !short || TableGeometry.readable(need, width.value, under, fontScale)
-    return TopRoom(chipsClear + if (fits) bannerRoom else 0.dp, fits, short)
+    return TopRoom(chipsClear + if (fits) bannerRoom else 0.dp, fits, short, Size(maxWidth.value, maxHeight.value))
 }
 
 /** The felt under the top bar, the chips and the banner: the dealt cards and the deck. */
@@ -1273,7 +1275,7 @@ private fun TableBody(
             }
 
             is TableUiState.Dealt -> {
-                DealtTable(state, TableSize(width, height, room.short), reduceMotion, actions)
+                DealtTable(state, TableSize(width, height, room.short, room.window), reduceMotion, actions)
             }
         }
     }
@@ -1413,6 +1415,7 @@ private data class TableSize(
     val width: Float,
     val height: Float,
     val short: Boolean,
+    val window: Size,
 )
 
 private class TableActions(
@@ -1562,29 +1565,52 @@ private fun DealtCards(
             animate = !reduceMotion && fresh,
         )
     val moved = rememberMovedCards(state.number)
+    moved.window = size.window
     KeepDroppedSpots(state.cards.zip(dealt.boxes), CardDrag(cardWidth, area, moved), actions.grid.keepSpot)
-    val spread = rememberSpread(state, dealt.boxes, cardWidth, area, short)
-    val drag = CardDrag(cardWidth, area, moved, short, spread)
+    val apart = rememberApart(state, dealt.boxes, CardDrag(cardWidth, area, moved, short))
+    val drag = CardDrag(cardWidth, area, moved, short, apart)
     CardList(state, dealt.boxes, flights, drag, deckLeft to deckTop, actions, reduceMotion)
     val settle = if (flights.isEmpty()) 0L else (flights.size - 1L) * TableSpec.STAGGER_MILLIS + TableSpec.DEAL_MILLIS
     Notice(state, settle, actions.dismissNotice)
 }
 
 /**
- * Where the cards lie on a [short] window while pins cover each other (task 2882); else null.
- * Worked out once for a table and its cards, so a card dropped by hand moves no other.
+ * Where cards lie instead of where they were dealt or left: spread on a short window while pins
+ * cover each other (task 2882), and out of the way of cards moved on another window (task 2943).
+ * Worked out once for a window, a table and its cards, so a card dropped by hand moves no other.
  */
 @Composable
-private fun rememberSpread(
+private fun rememberApart(
     state: TableUiState.Dealt,
     boxes: List<CardBox>,
-    cardWidth: Float,
-    area: TableArea,
-    short: Boolean,
-): List<CardBox>? =
-    remember(state.number, area, short, state.cards.map { it.athlete.key }) {
-        if (short) spreadCovered(state.cards, boxes, cardWidth, area) else null
+    drag: CardDrag,
+): List<CardBox?> {
+    // The window the deal was first laid out on: where the cards nobody moved were arranged.
+    val window = listOf(drag.moved.window.width, drag.moved.window.height)
+    val dealtHere = rememberSaveable(state.number) { window } == window
+    return remember(state.number, drag.area, drag.moved.window, drag.short, state.cards.map { it.athlete.key }) {
+        val spread = if (drag.short) spreadCovered(state.cards, boxes, drag.cardWidth, drag.area) else null
+        val spreadDrag = CardDrag(drag.cardWidth, drag.area, drag.moved, drag.short, spread.orEmpty())
+        val lying =
+            state.cards.zip(boxes).mapIndexed { index, (card, box) ->
+                val id = card.athlete.key
+                val here = drag.moved.isMovedHere(id)
+                val claim =
+                    when {
+                        here -> Claim.DRAGGED_HERE
+                        card.pinned && card.spot != null -> Claim.MOVED_PIN
+                        drag.moved.isMoved(id) -> Claim.MOVED
+                        else -> Claim.DEALT
+                    }
+                val shown = spreadDrag.frame(index, card, box).shown(id, drag.moved)
+                Lying(shown, drag.moved.z(id), claim, if (drag.moved.isMoved(id)) here else dealtHere)
+            }
+        // With nothing moved by hand, or all of it arranged on this window, the cards are as they should be.
+        val rearranged = lying.any { it.claim != Claim.DEALT } && lying.any { !it.here }
+        val moves = if (rearranged) makeRoom(lying, drag.cardWidth, drag.area) else emptyList()
+        List(lying.size) { moves.getOrNull(it) ?: spread?.getOrNull(it) }
     }
+}
 
 /** Tells the tilts the pins rest at, which the next deal is planned with (task 2565). */
 @Composable
@@ -1666,21 +1692,23 @@ private class CardDrag(
     val area: TableArea,
     val moved: MovedCards,
     val short: Boolean = false,
-    /** Where cards lie instead while pins cover each other; nothing of it is saved. */
-    val spread: List<CardBox>? = null,
+    /** Where cards lie instead, by index, where they would hide each other; nothing of it is saved. */
+    val apart: List<CardBox?> = emptyList(),
 ) {
     /**
-     * Card [index] lies where it was dragged on this table, else spread, else at a pin's saved spot,
-     * else in [dealt]. On a [short] window a drag made on the larger one gives way to the last three.
+     * Card [index] lies where it was dragged on this table, else out of the way, else at a pin's saved
+     * spot, else in [dealt]. On a [short] window, and for a pin after the window changed, a drag made
+     * on the other table gives way to the last three.
      */
     fun frame(
         index: Int,
         card: TableCardUi,
         dealt: CardBox,
     ): DragFrame {
-        val apart = spread?.getOrNull(index)
-        val saved = card.spot.takeIf { card.pinned && apart == null }
-        return DragFrame(apart ?: dealt, cardWidth, area, saved, refit = apart != null || (short && saved != null))
+        val instead = apart.getOrNull(index)
+        val saved = card.spot.takeIf { card.pinned && instead == null }
+        val refit = instead != null || (saved != null && (short || !moved.isMovedHere(card.athlete.key)))
+        return DragFrame(instead ?: dealt, cardWidth, area, saved, refit)
     }
 }
 

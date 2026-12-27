@@ -3,7 +3,7 @@
 Critical user journeys to check on Android and iOS. Written for release 1.1 (six sports, the one-button pin).
 
 - **Smoke** (R1, R2, R3, R4, R5, R17): run on every build, on one Android phone and one iPhone.
-- **Full** (all of R1-R18): run before a release, on the four devices below. R13-R16 are Maestro flows tagged `full` (not `smoke`): R13, R14 and R15 need the network, because the star packs of the five new sports are downloaded, not bundled.
+- **Full** (all of R1-R19): run before a release, on the four devices below. R13-R16 are Maestro flows tagged `full` (not `smoke`): R13, R14 and R15 need the network, because the star packs of the five new sports are downloaded, not bundled.
 
 Smoke uses bundled data only, so a network fault at Wikimedia or GitHub Pages can't fail a build. To keep it so, the smoke flows switch the five new sports off in the first-start picker (`common/launch-clean.yaml`), which leaves the bundled soccer deck.
 
@@ -410,6 +410,39 @@ It runs these steps, which can also be done by hand:
 **Tablet/iPad:** nothing extra.
 **Covered by:** `StatsCheckWorkerTest`, `StatsCheckScheduleTest`, `PinAlertsTest`, `StatsChangeMergeTest`, `MigrationTest`. Nothing covers the iOS code. Flows: `.maestro/r18/`.
 
+### R19. Foldables: fold and unfold under the running app (full)
+
+**Data:** bundled soccer only (the script switches the other five sports off and turns airplane mode on).
+
+Android, on a foldable AVD with `hw.sensor.hinge=yes` (a book-style one, for example Pixel 9 Pro Fold), with `python3`:
+
+```
+scripts/fold-walk.sh <avd> [output folder]
+```
+
+It builds the debug APK (or takes `APK=`), starts the emulator without a window, passes the first-start sport picker, and stops the emulator at the end. A fold is `adb emu sensor set hinge-angle0 <0|90|180>`, read back from `cmd device_state`, the display that is on and `wm size`. `STEPS="2 4"` runs only those steps. It exits non-zero if any check fails. Run it under an emulator lease; a full run takes about 10 minutes.
+
+Steps 1 to 3 use the AVD's own cover and also a flip phone's cover (`wm size 948x1048`, `wm density 320`: 474x524 dp).
+
+1. **Table:** inner, cover, inner: the same cards on each, none cut off by the screen edge or less than a quarter showing; back on the inner screen every card is where it was.
+2. **Open card with a year selected:** the same card and year after folding and after unfolding.
+3. **Moved pins:** four cards pinned by a hold and dragged by hand, folded in the same deal: every card on the cover, at least a quarter of each showing, the four still pinned; back on the inner screen every card is exactly where it was, with no shift.
+4. **Search** (flip cover only): a typed term and the keyboard open; the term and the first result are whole above the keyboard, after folding and unfolding, twice; a result opens on the cover and on the inner screen.
+5. **Half-folded** (90 degrees), from open and from shut: the same cards in the same places, the deck, search and menu there, a card opens.
+6. **Five quick fold and unfold changes:** the same process, the same cards in the same places (no new deal).
+
+No crash of the app in the whole walk.
+
+The launcher's taskbar draws the inner screen's navigation bar, and after unfolding from the flip phone's cover it sometimes keeps the cover's lower bar (24 dp for 32 dp). The app then lays the table out for a taller window, rightly. The script waits after taking the override off, checks the bar before each dump of the inner screen, and restarts the launcher (printed) if it is stale (task 2943).
+
+iPhone Duo: `scripts/ios-duo-screenshots.sh` (runs on pushes to main) takes table, open card and search, closed, open and closed again, and fails on a crash or a display that stays black. The pictures are judged by eye.
+
+**Expected:** all of the above. Not checked by the script: the pick-up sound, touches near the cover cameras, a real device, TalkBack.
+
+**Tablet/iPad:** nothing extra.
+
+**Covered by:** `TableSmallWindowTest`, `TableFoldPinsTest` (moved pins on a tall cover) and the foldable screenshot tests (JVM), `scripts/fold-walk.sh` (Android). No Maestro flow covers foldables.
+
 ## Smoke checklist
 
 | Id | Journey | Automated on every build today | Still by hand |
@@ -422,6 +455,7 @@ It runs these steps, which can also be done by hand:
 | R17 | Moved pins | JVM tests | Maestro on Android, plus the rotation script; iOS by the reviewer |
 | R13-R16 | Picker, filter, one card per sport, Settings | JVM tests | Full run, Maestro (`full` tag, network) |
 | R18 | Near-real-time alerts | JVM tests | Full run, `scripts/r18-stats-alert.sh` on Android; iOS by the reviewer |
+| R19 | Foldables | JVM tests (small window) | Full run, `scripts/fold-walk.sh` on a foldable AVD; iOS Duo by the reviewer, from the pictures |
 
 Any crash in a smoke journey blocks the build.
 
