@@ -22,6 +22,10 @@ import com.code7.fandeck.domain.isSeniorTeam
  * block's league plus country, `C` its cups. Editors change infobox (`S`) and career table (`L`, `C`) at
  * different times; this way one match is one rise. Without a block it is `S`. A total that goes down is
  * no change.
+ *
+ * That total only finds the rise. Some players' spells add up to more than league plus country for good
+ * (Iñaki Williams: 89 matches), so the change names the card's own number: the one it shows, or its last
+ * one plus the rise while the block is behind the infobox.
  */
 object NumbersAlert {
     private const val GOALS = "goals"
@@ -81,6 +85,12 @@ object NumbersAlert {
         sport: SportConfig?,
     ): Boolean = careerTotals(snapshot.teams, snapshot.allCompetitions, sport).any { it.cups != null }
 
+    private fun cardTotals(
+        snapshot: PinSnapshot,
+        sport: SportConfig?,
+    ): Map<String, Int> =
+        careerTotals(snapshot.teams, snapshot.allCompetitions, sport).associate { it.key.key to it.total }
+
     private fun rises(
         old: PinSnapshot,
         new: PinSnapshot,
@@ -91,27 +101,34 @@ object NumbersAlert {
         val withBlock = hasBlock(old, sport) == hasBlock(new, sport)
         val before = totals(old, sport, withBlock)
         val after = totals(new, sport, withBlock)
-        val now = totals(new, sport)
+        val cardBefore = cardTotals(old, sport)
+        val cardNow = cardTotals(new, sport)
         val rises =
             after.mapNotNull { (key, value) ->
                 val rise = value - (before[key] ?: return@mapNotNull null)
-                val total = now[key] ?: value
+                val shown = cardNow[key] ?: value
+                val total = if (withBlock) maxOf(shown, (cardBefore[key] ?: 0) + rise) else shown
                 if (rise > 0) StatsChange.TotalChanged(key, total - rise, total) else null
             }
         // The badge names the last number that rose, so goals go last.
         return rises.sortedBy { it.key == GOALS }
     }
 
-    /** A club with a running spell it did not have: a first spell there, or one more. */
+    /**
+     * A club with one more spell and one more running spell than before: a first spell there, or a return.
+     * A loan made permanent, a finished spell added to the history and a spell opened again are none.
+     */
     private fun newClubs(
         old: List<TeamSpell>,
         new: List<TeamSpell>,
     ): List<StatsChange> {
-        val before = clubs(old).groupingBy { it.teamId }.eachCount()
+        val before = clubs(old).groupBy { it.teamId }
         return clubs(new)
             .groupBy { it.teamId }
-            .filter { (id, spells) -> spells.size > (before[id] ?: 0) && spells.any { it.end == null } }
-            .map { (_, spells) -> StatsChange.TeamAdded(spells.last().teamName) }
+            .filter { (id, spells) ->
+                val known = before[id].orEmpty()
+                spells.size > known.size && spells.count { it.end == null } > known.count { it.end == null }
+            }.map { (_, spells) -> StatsChange.TeamAdded(spells.last().teamName) }
     }
 
     private fun clubs(teams: List<TeamSpell>) = teams.filter { it.kind == TeamKind.CLUB && isSeniorTeam(it.teamName) }

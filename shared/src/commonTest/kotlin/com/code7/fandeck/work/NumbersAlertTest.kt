@@ -175,7 +175,20 @@ class NumbersAlertTest {
         assertEquals(emptyList(), changes(level, without))
         val played = changes(without, level.infobox(1))
         assertEquals(listOf(1, 1), played.map { (it as StatsChange.TotalChanged).delta })
-        assertEquals(totalOf(level.infobox(1), "goals"), (played.last() as StatsChange.TotalChanged).new)
+        assertEquals(goals, (played.last() as StatsChange.TotalChanged).new)
+    }
+
+    @Test
+    fun aPlayerWhoseSpellsAddUpToMoreThanTheTableIsAlertedWithTheCardsNumber() {
+        // As Iñaki Williams: the infobox counts matches the career table does not have.
+        val ahead = level.infobox(40)
+        val apps = card.getValue("appearances")
+
+        assertEquals(goals + 40, totalOf(ahead, "goals"))
+        assertEquals(rise(apps, goals), changes(ahead, ahead.infobox(1)))
+        val cup = ahead.copy(allCompetitions = block.copy(goals = goals + 1, appearances = apps + 1))
+        assertEquals(rise(apps, goals), changes(ahead, cup))
+        assertEquals(emptyList(), changes(ahead, ahead.table(1)))
     }
 
     private fun spell(
@@ -213,6 +226,17 @@ class NumbersAlertTest {
             emptyList(),
             changes(level, level.copy(teams = level.teams + spell("Q1", "Old Club", "2010", "2011"))),
         )
+    }
+
+    @Test
+    fun aLoanMadePermanentOrAnOlderSpellAtTheCurrentClubIsNoNewClub() {
+        val running = level.teams.last { it.kind == TeamKind.CLUB && it.end == null }
+        val permanent = level.closed()
+        val stayed = permanent.copy(teams = permanent.teams + spell(running.teamId, running.teamName, "2027"))
+        val earlier = level.copy(teams = level.teams + spell(running.teamId, running.teamName, "2010", "2011"))
+
+        assertEquals(emptyList(), changes(level, stayed))
+        assertEquals(emptyList(), changes(level, earlier))
     }
 
     @Test
