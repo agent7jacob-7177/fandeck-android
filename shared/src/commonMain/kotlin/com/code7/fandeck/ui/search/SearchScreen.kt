@@ -18,6 +18,7 @@ import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.WindowInsetsSides
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
@@ -77,6 +78,7 @@ import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.layout.onGloballyPositioned
 import androidx.compose.ui.layout.positionInRoot
 import androidx.compose.ui.platform.LocalFocusManager
+import androidx.compose.ui.platform.LocalLayoutDirection
 import androidx.compose.ui.platform.LocalViewConfiguration
 import androidx.compose.ui.platform.ViewConfiguration
 import androidx.compose.ui.platform.testTag
@@ -118,8 +120,12 @@ import com.code7.fandeck.resources.search_unreviewed
 import com.code7.fandeck.resources.table_pick_up
 import com.code7.fandeck.resources.table_sport_filter
 import com.code7.fandeck.ui.card.CardSpot
+import com.code7.fandeck.ui.layout.fadeAtSideInsets
+import com.code7.fandeck.ui.layout.safeAreaPadding
 import com.code7.fandeck.ui.layout.safeBottomPadding
-import com.code7.fandeck.ui.layout.safeTopPadding
+import com.code7.fandeck.ui.layout.safeSidePadding
+import com.code7.fandeck.ui.layout.safeSideValues
+import com.code7.fandeck.ui.layout.safeSideWidth
 import com.code7.fandeck.ui.pin.LocalPinControl
 import com.code7.fandeck.ui.pin.PinSource
 import com.code7.fandeck.ui.pin.pinActionLabel
@@ -249,13 +255,15 @@ fun SearchContent(
                 .pointerInput(Unit) { detectTapGestures {} }
                 .semantics { paneTitle = title },
         ) {
-            // On a tablet the bar and rows keep a phone's reading width, in the middle.
+            // On a tablet the bar and rows keep a phone's reading width, in the middle. The side insets
+            // are padded by each part, not here, so that a row of cards can run to the screen edge.
+            val sideWidth = safeSideWidth()
             BoxWithConstraints(
                 Modifier
                     .align(Alignment.TopCenter)
-                    // Before the width cap: a wide window's side inset takes nothing from the rows.
-                    .safeTopPadding()
-                    .widthIn(max = SearchSpec.MaxWidth)
+                    .safeAreaPadding(WindowInsetsSides.Top)
+                    // The insets on top of the cap: a wide window's side inset takes nothing from the rows.
+                    .widthIn(max = SearchSpec.MaxWidth + sideWidth)
                     .fillMaxSize()
                     .imePadding(),
             ) {
@@ -275,6 +283,8 @@ fun SearchContent(
                         actions = CardActions(onHitClick, onCardSpot, onCardHold),
                         // In a compact layout the chips are the list's first item, and scroll away.
                         chips = chips.takeIf { showChips && compact },
+                        // The chips hold the line under the bar, which a side column's clock reaches into.
+                        cardsUnderChips = showChips && !compact,
                         compact = compact,
                         height = available,
                         topPadding =
@@ -312,6 +322,7 @@ private fun SearchResults(
     state: SearchUiState,
     actions: CardActions,
     chips: (@Composable () -> Unit)?,
+    cardsUnderChips: Boolean,
     compact: Boolean,
     height: Dp,
     topPadding: Dp,
@@ -334,7 +345,7 @@ private fun SearchResults(
         contentPadding = PaddingValues(top = topPadding, bottom = SearchSpec.ListBottomPadding),
     ) {
         if (chips != null) item { chips() }
-        status(status, state.selectedSport, actions, compact)
+        status(status, state.selectedSport, actions, Layout(compact, cardsUnderChips))
         item { Box(Modifier.safeBottomPadding()) }
     }
 }
@@ -397,6 +408,7 @@ private fun SearchBar(
     val field = rememberSearchField(term, onTermChange)
     Row(
         Modifier
+            .safeSidePadding()
             .padding(start = 10.dp, top = top, end = 10.dp)
             .fillMaxWidth()
             .height(height)
@@ -468,11 +480,20 @@ private class CardActions(
     val hold: (Athlete) -> Unit,
 )
 
+/**
+ * How the results lie: [compact] under a low window, and [cardsUnderChips] when the row of featured
+ * cards lies below the sport chips, so below a side column's clock too.
+ */
+private class Layout(
+    val compact: Boolean,
+    val cardsUnderChips: Boolean,
+)
+
 private fun LazyListScope.status(
     status: SearchUiState.Status,
     selectedSport: String?,
     actions: CardActions,
-    compact: Boolean,
+    layout: Layout,
 ) {
     when (status) {
         SearchUiState.Status.Idle -> {
@@ -482,7 +503,7 @@ private fun LazyListScope.status(
         SearchUiState.Status.Loading -> {
             item {
                 Row(
-                    Modifier.padding(horizontal = 22.dp, vertical = 8.dp),
+                    Modifier.safeSidePadding().padding(horizontal = 22.dp, vertical = 8.dp),
                     verticalAlignment = Alignment.CenterVertically,
                     horizontalArrangement = Arrangement.spacedBy(16.dp),
                 ) {
@@ -505,7 +526,7 @@ private fun LazyListScope.status(
         }
 
         is SearchUiState.Status.Results -> {
-            results(status, selectedSport, actions, compact)
+            results(status, selectedSport, actions, layout)
         }
     }
 }
@@ -513,17 +534,23 @@ private fun LazyListScope.status(
 @Composable
 private fun Message(
     text: StringResource,
-    modifier: Modifier = Modifier.padding(horizontal = 22.dp, vertical = 8.dp),
+    modifier: Modifier = Modifier,
 ) {
-    Text(stringResource(text), modifier, style = SearchText.Message, color = MaterialTheme.colorScheme.onBackground)
+    Text(
+        stringResource(text),
+        modifier.safeSidePadding().padding(horizontal = 22.dp, vertical = 8.dp),
+        style = SearchText.Message,
+        color = MaterialTheme.colorScheme.onBackground,
+    )
 }
 
 private fun LazyListScope.results(
     status: SearchUiState.Status.Results,
     selectedSport: String?,
     actions: CardActions,
-    compact: Boolean,
+    layout: Layout,
 ) {
+    val compact = layout.compact
     val filtered = status.filteredHits(selectedSport)
     val featured = filtered.filter { it.pack && it.key in status.featuredIds }
     val live = filtered.filterNot { it.pack && it.key in status.featuredIds }
@@ -533,7 +560,7 @@ private fun LazyListScope.results(
     // Compact: the offline note stands over the first result; under the last one it would be out of view.
     val noteOnTop = status.offline && compact && filtered.isNotEmpty()
     if (featured.isNotEmpty()) {
-        featuredResults(featured, status, actions, compact, note = noteOnTop)
+        featuredResults(featured, status, actions, layout, note = noteOnTop)
     }
     if (live.isNotEmpty()) {
         liveResults(live, actions, note = noteOnTop && featured.isEmpty())
@@ -546,17 +573,17 @@ private fun LazyListScope.featuredResults(
     featured: List<SearchHit>,
     status: SearchUiState.Status.Results,
     actions: CardActions,
-    compact: Boolean,
+    layout: Layout,
     note: Boolean,
 ) {
     item { SectionLabel(stringResource(Res.string.search_featured, featured.size)) }
     if (note) item { Message(Res.string.search_offline) }
-    if (compact) {
+    if (layout.compact) {
         itemsIndexed(featured, key = { _, hit -> hit.key }) { index, hit ->
-            FeaturedRow(status.athlete(hit), actions, Modifier.testTag("search-result-$index"))
+            FeaturedRow(status.athlete(hit), actions, Modifier.safeSidePadding().testTag("search-result-$index"))
         }
     } else {
-        item { FeaturedCards(featured, status, actions) }
+        item { FeaturedCards(featured, status, actions, toEdge = layout.cardsUnderChips) }
     }
 }
 
@@ -568,7 +595,7 @@ private fun LazyListScope.liveResults(
     item { SectionLabel(stringResource(Res.string.search_live)) }
     if (note) item { Message(Res.string.search_offline) }
     itemsIndexed(live, key = { _, hit -> "${hit.pack}:${hit.key}" }) { index, hit ->
-        HitRow(hit, actions.open, Modifier.testTag("search-live-result-$index"))
+        HitRow(hit, actions.open, Modifier.safeSidePadding().testTag("search-live-result-$index"))
     }
 }
 
@@ -577,15 +604,31 @@ private fun SearchUiState.Status.Results.athlete(hit: SearchHit): Athlete =
     // A featured hit is a reviewed pack athlete, so a stand-in carries no "Unreviewed" tag.
     athletes[hit.key] ?: hit.toAthlete().copy(reviewed = true)
 
-/** `.fan`: the cards lie tilted, as dealt, at a fixed size (not stretched to the screen). */
+/**
+ * `.fan`: the cards lie tilted, as dealt, at a fixed size (not stretched to the screen). With
+ * [toEdge] the row runs under the side insets, and its content padding lets the last card be
+ * scrolled clear of them. Else it shares a line with a side column's clock: it stays beside the
+ * inset and fades there.
+ */
 @Composable
 private fun FeaturedCards(
     featured: List<SearchHit>,
     status: SearchUiState.Status.Results,
     actions: CardActions,
+    toEdge: Boolean,
 ) {
+    val row = rememberLazyListState()
+    val sides = safeSideValues()
+    val direction = LocalLayoutDirection.current
+    val left = if (toEdge) sides.calculateLeftPadding(direction) else 0.dp
+    val right = if (toEdge) sides.calculateRightPadding(direction) else 0.dp
     LazyRow(
-        contentPadding = PaddingValues(horizontal = 32.dp, vertical = 18.dp),
+        modifier =
+            (if (toEdge) Modifier else Modifier.safeSidePadding().fadeAtSideInsets(row))
+                .testTag("search-featured-cards"),
+        state = row,
+        contentPadding =
+            PaddingValues.Absolute(left = 32.dp + left, top = 18.dp, right = 32.dp + right, bottom = 18.dp),
         horizontalArrangement = Arrangement.spacedBy(22.dp),
     ) {
         itemsIndexed(featured, key = { _, hit -> hit.key }) { index, hit ->
@@ -602,7 +645,7 @@ private fun SectionLabel(text: String) {
         text = text.uppercase(),
         // TalkBack reads the words, not the capitals letter by letter.
         modifier =
-            Modifier.padding(horizontal = 22.dp, vertical = 6.dp).semantics {
+            Modifier.safeSidePadding().padding(horizontal = 22.dp, vertical = 6.dp).semantics {
                 heading()
                 contentDescription = text
             },
@@ -730,6 +773,8 @@ private fun SportChips(
             Modifier
                 .fillMaxWidth()
                 .padding(top = SearchSpec.ChipRowTopPadding)
+                .safeSidePadding()
+                .fadeAtSideInsets(scroll)
                 .horizontalScroll(scroll)
                 .selectableGroup()
                 .semantics { contentDescription = filter }

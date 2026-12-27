@@ -1,7 +1,7 @@
 # iosApp
 
-The iOS shell around `:shared` (ADR 0002 in the Tech Updates repo): a SwiftUI `@main` app that hosts
-`MainViewController()` full-screen. Bundle id `com.code7.fandeck`, display name FanDeck, iOS 18.0.
+The iOS shell around `:shared` (ADR 0002 in the Tech Updates repo): a UIKit app whose root view controller
+hosts `MainViewController()` full-screen and has the status bar style the shared code asks for. Bundle id `com.code7.fandeck`, display name FanDeck, iOS 18.0.
 
 `project.yml` is the source of truth; `iosApp.xcodeproj` is generated and not committed.
 
