@@ -9,7 +9,8 @@
 #   NEAR    how far, in pixels, a card may lie from where it was (default 4)
 # Needs python3. A card is known by its tag (table-card-N) and spoken name. A card that lies wholly
 # under others is not in the UI dump. So after rotating back:
-#   - every card seen before is there, under the same name, within NEAR pixels of its place;
+#   - every card seen before is there, under the same name, within NEAR pixels of its place (a side
+#     that a neighbour's face covers may be trimmed: the dump cuts the box there);
 #   - a card only seen after was covered before: its player must not be on the table already;
 #   - a card that showed less than SLIVER percent before may be covered now. That is reported.
 # In landscape a tag may be missing; a tag seen before must not carry another card.
@@ -40,6 +41,38 @@ def cards(path):
             box = [int(v) for v in re.findall(r"-?\d+", n.get("bounds"))]
             out.append((int(tag[1]), next((w for w in words if "," in w), "?"), box))
     return out
+
+def faces(path):
+    """The boxes of everything inside each card, by tag: the card as drawn, turned by its tilt."""
+    out = {}
+    for n in ET.parse(path).getroot().iter("node"):
+        tag = re.fullmatch(r"table-card-(\d+)", n.get("resource-id", ""))
+        if tag:
+            out[int(tag[1])] = [[int(v) for v in re.findall(r"-?\d+", m.get("bounds"))] for m in n.iter("node") if m is not n]
+    return out
+
+def stayed(tag, was, now, was_faces, now_faces, near):
+    """
+    Whether the card is where it was. The dump trims a card's box where another card covers a whole
+    side of it, and how far a tilted neighbour reaches changes with its tilt. So one edge may differ
+    if the opposite one did not move and, in the dump with the smaller box, another card ends on it.
+    """
+    for edge in range(4):
+        if abs(was[edge] - now[edge]) <= near:
+            continue
+        opposite = (edge + 2) % 4
+        if abs(was[opposite] - now[opposite]) > near:
+            return False
+        inward = 1 if edge < 2 else -1
+        small, others = (was, was_faces) if (was[edge] - now[edge]) * inward > 0 else (now, now_faces)
+        low, high = (1, 3) if edge % 2 == 0 else (0, 2)
+        if not any(
+            abs(f[opposite] - small[edge]) <= near and f[low] <= small[low] + near and f[high] >= small[high] - near
+            for other, boxes in others.items() if other != tag
+            for f in boxes
+        ):
+            return False
+    return True
 
 def shares(found):
     """The part of each card that shows, as in fold-walk.sh: by tag."""
@@ -79,6 +112,7 @@ else:
     sliver, near = float(sys.argv[4]), int(sys.argv[5])
     after = {tag: (name, box) for tag, name, box in now}
     showed = shares(before)
+    was_faces, now_faces = faces(sys.argv[2]), faces(sys.argv[3])
     found = []
     for tag, name, box in before:
         if tag not in after:
@@ -88,7 +122,7 @@ else:
                 found.append(f"{player(name)} (tag {tag}) is lost: it showed {showed[tag]:.0f}% before")
         elif after[tag][0] != name:
             found.append(f"tag {tag} carried {name!r}, now {after[tag][0]!r} (a new deal?)")
-        elif max(abs(a - b) for a, b in zip(box, after[tag][1])) > near:
+        elif not stayed(tag, box, after[tag][1], was_faces, now_faces, near):
             found.append(f"{player(name)} (tag {tag}) moved: {box} to {after[tag][1]}")
     seen = {tag for tag, _, _ in before}
     for tag, name, _ in now:
