@@ -1548,7 +1548,8 @@ private fun DealtCards(
         )
     val moved = rememberMovedCards(state.number)
     KeepDroppedSpots(state.cards.zip(dealt.boxes), CardDrag(cardWidth, area, moved), actions.grid.keepSpot)
-    val drag = CardDrag(cardWidth, area, moved, rememberSpread(state, dealt.boxes, cardWidth, area, short))
+    val spread = rememberSpread(state, dealt.boxes, cardWidth, area, short)
+    val drag = CardDrag(cardWidth, area, moved, short, spread)
     CardList(state, dealt.boxes, flights, drag, deckLeft to deckTop, actions, reduceMotion)
     val settle = if (flights.isEmpty()) 0L else (flights.size - 1L) * TableSpec.STAGGER_MILLIS + TableSpec.DEAL_MILLIS
     Notice(state, settle, actions.dismissNotice)
@@ -1649,17 +1650,22 @@ private class CardDrag(
     val cardWidth: Float,
     val area: TableArea,
     val moved: MovedCards,
+    val short: Boolean = false,
     /** Where cards lie instead while pins cover each other; nothing of it is saved. */
     val spread: List<CardBox>? = null,
 ) {
-    /** Card [index] lies spread, else moved by hand, else at a pin's saved spot, else in [dealt]. */
+    /**
+     * Card [index] lies where it was dragged on this table, else spread, else at a pin's saved spot,
+     * else in [dealt]. On a [short] window a drag made on the larger one gives way to the last three.
+     */
     fun frame(
         index: Int,
         card: TableCardUi,
         dealt: CardBox,
     ): DragFrame {
         val apart = spread?.getOrNull(index)
-        return DragFrame(apart ?: dealt, cardWidth, area, card.spot.takeIf { card.pinned && apart == null })
+        val saved = card.spot.takeIf { card.pinned && apart == null }
+        return DragFrame(apart ?: dealt, cardWidth, area, saved, refit = apart != null || (short && saved != null))
     }
 }
 

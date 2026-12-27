@@ -1,14 +1,25 @@
 package com.code7.fandeck.ui.table
 
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.requiredSize
 import androidx.compose.runtime.CompositionLocalProvider
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.setValue
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.platform.LocalInspectionMode
 import androidx.compose.ui.test.getUnclippedBoundsInRoot
 import androidx.compose.ui.test.junit4.v2.createComposeRule
 import androidx.compose.ui.test.onNodeWithTag
+import androidx.compose.ui.test.performTouchInput
+import androidx.compose.ui.test.swipe
 import androidx.compose.ui.unit.DpRect
+import androidx.compose.ui.unit.DpSize
 import androidx.compose.ui.unit.dp
 import com.code7.fandeck.data.settings.Sports
 import com.code7.fandeck.data.user.TableSpot
+import com.code7.fandeck.domain.table.key
 import com.code7.fandeck.ui.settings.SportPicker
 import com.code7.fandeck.ui.theme.FanDeckTheme
 import org.junit.Assert.assertEquals
@@ -61,7 +72,7 @@ class TableSmallWindowTest {
     }
 
     @Test
-    fun aDealOfSixOnTheSmallestCover() {
+    fun aFirstDealOnTheSmallestCover() {
         val count = TableGeometry.capacity(316f, 349f, baseline)
         show(deal(TableSamples.cards(count = count)))
         assertCardsReadable(count, 349)
@@ -118,10 +129,58 @@ class TableSmallWindowTest {
             TableSamples.cards(count = 12, pinned = TableSamples.cards(count = 12).map { it.athlete.id }.toSet())
         val piled = cards.mapIndexed { i, card -> card.copy(spot = TableSpot(0.4f + i % 4 * 0.05f, 0.5f)) }
         show(deal(piled, notice = null))
-        val bounds = (0 until piled.size).map(::bounds)
-        bounds.forEachIndexed { i, first ->
-            bounds.drop(i + 1).forEach { second -> assertTrue("$first $second", first.apart(second)) }
+        assertAllApart(piled.size)
+    }
+
+    @Test
+    @Config(qualifiers = "sw750dp-w750dp-h832dp-xhdpi")
+    fun pinsDraggedOnTheInnerScreenAreSpreadOnTheCover() {
+        val ids = TableSamples.cards(count = 12).map { it.athlete.id }.toSet()
+        var state by mutableStateOf(deal(TableSamples.cards(count = 12, pinned = ids), notice = null))
+        var window by mutableStateOf(DpSize(750.dp, 832.dp))
+        var saves = 0
+        composeTestRule.setContent {
+            CompositionLocalProvider(LocalInspectionMode provides true) {
+                FanDeckTheme(darkTheme = false) {
+                    Box(Modifier.requiredSize(window)) {
+                        TableContent(state, {}, {}, {}, {}, reduceMotion = true, onKeepSpot = { id, spot ->
+                            saves++
+                            state =
+                                state.copy(
+                                    cards = state.cards.map { if (it.athlete.key == id) it.copy(spot = spot) else it },
+                                )
+                        })
+                    }
+                }
+            }
         }
+        composeTestRule.waitForIdle()
+        // Three cards of the first row, dropped side by side at the right edge.
+        repeat(3) { i ->
+            val from = bounds(i)
+            composeTestRule.onNodeWithTag("table-card-$i").performTouchInput {
+                val by = Offset((640 - 70 * i).dp.toPx() - from.left.toPx(), 400.dp.toPx() - from.top.toPx())
+                swipe(center, center + by, 300L)
+            }
+            composeTestRule.waitForIdle()
+        }
+        val open = (0 until 3).map(::bounds)
+        val spots = state.cards.map { it.spot }
+        assertEquals(3, spots.count { it != null })
+        val saved = saves
+
+        window = DpSize(474.dp, 524.dp)
+        composeTestRule.waitForIdle()
+
+        assertAllApart(state.cards.size)
+        assertEquals(spots, state.cards.map { it.spot })
+
+        window = DpSize(750.dp, 832.dp)
+        composeTestRule.waitForIdle()
+
+        // Unfolded again, each lies where it was dropped.
+        assertEquals(open, (0 until 3).map(::bounds))
+        assertEquals(saved, saves)
     }
 
     @Test
@@ -144,6 +203,13 @@ class TableSmallWindowTest {
         val boxes = TableGeometry.boxes(apart, 1L, area, emptyMap())
 
         assertNull(spreadCovered(apart, boxes, 70f, area))
+    }
+
+    private fun assertAllApart(count: Int) {
+        val bounds = (0 until count).map(::bounds)
+        bounds.forEachIndexed { i, first ->
+            bounds.drop(i + 1).forEach { second -> assertTrue("$first $second", first.apart(second)) }
+        }
     }
 
     private fun DpRect.apart(other: DpRect) =
