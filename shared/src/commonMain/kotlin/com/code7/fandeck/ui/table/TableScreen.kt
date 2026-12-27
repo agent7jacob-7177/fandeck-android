@@ -1577,8 +1577,7 @@ private fun DealtCards(
 /**
  * Where cards lie instead of where they were dealt or left: spread on a short window while pins
  * cover each other (task 2882), and out of the way of cards moved on another window (task 2943).
- * Worked out once for a window, a table and
- * its cards, so a card dropped by hand moves no other.
+ * Worked out once for a window, a table and its cards, so a card dropped by hand moves no other.
  */
 @Composable
 private fun rememberApart(
