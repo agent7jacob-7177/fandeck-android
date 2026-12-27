@@ -6,7 +6,9 @@ Usage:
 
 For every athlete of every extra pack in index.json: `awards` (with content/overrides/<sport>.json applied),
 `birth_place` and `all_competitions` are taken from the draft. A player who is also in the sport's featured pack
-gets that pack's `teams`: its spells are corrected and refreshed daily, the extra packs' are Wikidata's (task 2283).
+gets that pack's `teams` and `stats_revid`: its spells are corrected and refreshed daily, the extra packs' are
+Wikidata's (task 2283). Every other soccer player gets the draft's numbers of the running spells, and its
+`stats_revid`. A changed `stats_revid` alone is no change.
 Nothing else changes, so the reviewed text and the pack's own `team` and `squad_number` stay. A pack with a change gets the next pack_version.
 """
 from __future__ import annotations
@@ -35,19 +37,42 @@ def load_drafts(sport: str) -> dict[str, dict]:
     return drafts
 
 
-def featured_teams(index: dict, sport: str) -> dict[str, list[dict]]:
-    """{qid: teams} of the sport's published featured pack."""
+def featured_athletes(index: dict, sport: str) -> dict[str, dict]:
+    """{qid: athlete} of the sport's published featured pack."""
     paths = [V1_DIR / ref["path"] for ref in index.get("packs", []) if ref["sport"] == sport]
-    return {a["id"]: a["teams"] for path in paths for a in _load_json(path)["athletes"]}
+    return {a["id"]: a for path in paths for a in _load_json(path)["athletes"]}
 
 
-def update_athlete(athlete: dict, draft: dict, entry: dict | None, teams: list[dict] | None = None) -> bool:
-    """Copy FIELDS from the draft, and the featured pack's `teams` when given; True when something changed."""
+def running_spells(teams: list[dict], draft_teams: list[dict]) -> list[dict]:
+    """A copy of `teams` with the draft's numbers on the running club and national spells."""
+    def key(t: dict) -> tuple:
+        return t.get("team_id"), t.get("kind"), t.get("start")
+
+    drafted = {key(t): t.get("stats") for t in draft_teams
+               if t.get("kind") in ("club", "national") and not t.get("end")}
+    out = copy.deepcopy(teams)
+    for team in out:
+        if not team.get("end") and drafted.get(key(team)) is not None:
+            team["stats"] = dict(drafted[key(team)])
+    return out
+
+
+def update_athlete(athlete: dict, draft: dict, entry: dict | None, teams: list[dict] | None = None,
+                   featured_revid: int | None = None) -> bool:
+    """Copy FIELDS and the running spells' numbers from the draft, or the featured pack's `teams` when given.
+
+    True when something other than `stats_revid` changed.
+    """
     source = dict(draft, awards=apply_award_overrides(draft.get("awards") or [], entry))
     changed = False
+    revid = featured_revid
+    if teams is None and athlete.get("sport") == "soccer":
+        teams, revid = running_spells(athlete.get("teams", []), draft.get("teams", [])), draft.get("stats_revid")
     if teams is not None and athlete.get("teams") != teams:
         athlete["teams"] = copy.deepcopy(teams)
         changed = True
+    if revid:
+        athlete["stats_revid"] = revid
     for field in FIELDS:
         value = source.get(field)
         if value is not None and athlete.get(field) != value:
@@ -73,11 +98,12 @@ def main(argv: list[str] | None = None) -> int:
         if sport not in drafts:
             drafts[sport] = load_drafts(sport)
         overrides = load_overrides(sport)
-        teams = featured_teams(index, sport)
+        featured = featured_athletes(index, sport)
         path = V1_DIR / ref["path"]
         pack = _load_json(path)
         changed = sum(
-            update_athlete(a, drafts[sport][a["id"]], overrides.get(a["id"]), teams.get(a["id"]))
+            update_athlete(a, drafts[sport][a["id"]], overrides.get(a["id"]), featured.get(a["id"], {}).get("teams"),
+                           featured.get(a["id"], {}).get("stats_revid"))
             for a in pack["athletes"] if a["id"] in drafts[sport]
         )
         totals = sum("all_competitions" in a for a in pack["athletes"])
