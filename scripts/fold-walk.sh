@@ -434,6 +434,11 @@ cleanup() {
             sleep 1
         done
         kill "$emulator_pid" 2>/dev/null
+        # adb lists it a little longer, and a walk started now would find it running.
+        for _ in $(seq 30); do
+            [[ $(adb devices) == *"$ANDROID_SERIAL"$'\t'* ]] || break
+            sleep 1
+        done
         echo "emulator stopped"
     fi
     rm -rf "$work"
