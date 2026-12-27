@@ -1,11 +1,17 @@
 package com.code7.fandeck.ui.card
 
 import android.Manifest
+import android.app.Activity
 import android.app.Application
 import android.content.Context
 import android.graphics.Bitmap
+import android.view.View
 import androidx.compose.runtime.CompositionLocalProvider
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.platform.LocalInspectionMode
+import androidx.compose.ui.platform.LocalView
 import androidx.compose.ui.semantics.SemanticsActions
 import androidx.compose.ui.test.SemanticsMatcher
 import androidx.compose.ui.test.assertHeightIsAtLeast
@@ -18,6 +24,7 @@ import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performSemanticsAction
 import androidx.compose.ui.unit.dp
+import androidx.core.view.WindowCompat
 import androidx.lifecycle.ViewModelProvider
 import androidx.lifecycle.ViewModelStore
 import androidx.lifecycle.viewmodel.initializer
@@ -83,6 +90,10 @@ class CardOverlayTest {
     // Owns the ViewModels, so tearDown can cancel their database collectors before the database closes.
     private val viewModels = ViewModelStore()
 
+    // Search over the table, as the app's nav host sets and clears it.
+    private var searching by mutableStateOf(false)
+    private lateinit var view: View
+
     @Before
     fun setUp() {
         // Granted, so a first step goes straight to alerts; the permission's own tests are PinHostTest.
@@ -119,7 +130,15 @@ class CardOverlayTest {
                 LocalAsyncImagePreviewHandler provides AsyncImagePreviewHandler { image },
             ) {
                 FanDeckTheme(darkTheme = true) {
-                    TableScreen(viewModel = table, overlayViewModel = overlay, onSearch = {}, reduceMotion = false)
+                    view = LocalView.current
+                    TableScreen(
+                        viewModel = table,
+                        overlayViewModel = overlay,
+                        onSearch = {},
+                        reduceMotion = false,
+                        search = if (searching) ({ _ -> }) else null,
+                        onSearchDone = { searching = false },
+                    )
                 }
             }
         }
@@ -201,6 +220,40 @@ class CardOverlayTest {
         composeTestRule.onNode(tableCard("Lionel Messi")).assertExists()
         composeTestRule.onNodeWithText("Lionel Messi is back on the table").assertExists()
         assertTrue(runBlocking { interests.weights.first() }.isNotEmpty())
+    }
+
+    @Test
+    fun theStatusBarHasLightIconsOnSearchAndTheCardAndDarkOnesBackOnTheTable() {
+        waitForTable(3)
+        val bars =
+            composeTestRule.runOnIdle {
+                WindowCompat.getInsetsController((view.context as Activity).window, view)
+            }
+        // As enableEdgeToEdge leaves it in the light theme: "light status bars", so dark icons.
+        composeTestRule.runOnIdle { bars.isAppearanceLightStatusBars = true }
+        val darkIcons = { composeTestRule.runOnIdle { bars.isAppearanceLightStatusBars } }
+
+        composeTestRule.runOnIdle { searching = true }
+        assertFalse(darkIcons())
+        composeTestRule.runOnIdle { searching = false }
+        assertTrue(darkIcons())
+
+        composeTestRule.onNode(tableCard("Lionel Messi")).performClick()
+        waitForText("Tap a year to turn the card to it")
+        assertFalse(darkIcons())
+        composeTestRule.onNodeWithContentDescription("Close card").performClick()
+        waitFor { overlay.state.value == CardOverlayUiState.Closed }
+        assertTrue(darkIcons())
+
+        // A card from search: closing it closes search too, and the table is back.
+        composeTestRule.runOnIdle { searching = true }
+        composeTestRule.runOnIdle { overlay.open("Q36159") }
+        waitForText("Tap a year to turn the card to it")
+        assertFalse(darkIcons())
+        composeTestRule.onNodeWithContentDescription("Close card").performClick()
+        waitFor { overlay.state.value == CardOverlayUiState.Closed }
+        assertFalse(searching)
+        assertTrue(darkIcons())
     }
 
     @Test
