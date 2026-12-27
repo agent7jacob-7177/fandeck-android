@@ -42,6 +42,9 @@ interface MorningAlerts {
  * is night, one notification per player. An alert is cleared only after it was posted, so a process
  * killed in between posts it again (the same notification) instead of losing it.
  *
+ * The checks write what they find through [keeping], so no alert grows between being posted and being
+ * marked as told: it would stay waiting whole, and the next one would name the posted changes again.
+ *
  * @param notifier only asked when there is something to post: its texts need the loaded content.
  */
 class PinAlerts(
@@ -51,9 +54,12 @@ class PinAlerts(
     private val notifier: suspend () -> PinNotifier,
 ) {
     private companion object {
-        /** Jobs, the app's start and its screens may all ask at once; each alert is told once. */
+        /** Jobs, the app's start and its screens may all ask or write at once; each change is told once. */
         val telling = Mutex()
     }
+
+    /** Runs [write], which may add to a pin's alert, while nothing is being told. */
+    suspend fun <T> keeping(write: suspend () -> T): T = telling.withLock { write() }
 
     suspend fun deliver() =
         telling.withLock {
