@@ -124,7 +124,7 @@ elif cmd == "card":  # file name: the card's box and whether it is pinned
             print(*c[1], int(c[2]))
             sys.exit(0)
     sys.exit(1)
-elif cmd == "onscreen":  # before now width height least: every card of before is on the screen in now
+elif cmd == "onscreen":  # before now width height least [prior]: every card of before is on the screen in now
     before, now = cards(args[0]), cards(args[1])
     w, h, wanted = int(args[2]), int(args[3]), float(args[4])
     found = []
@@ -136,14 +136,14 @@ elif cmd == "onscreen":  # before now width height least: every card of before i
         problems(found)
     full_w = max(c[1][2] - c[1][0] for c in now)
     full_h = max(c[1][3] - c[1][1] for c in now)
-    showing, earlier = shares(now), shares(before)
+    showing, earlier = shares(now), shares(cards(args[5]) if len(args) > 5 else before)
     for name, b, _, _ in now:
         short_w, short_h = b[2] - b[0] < .95 * full_w, b[3] - b[1] < .95 * full_h
         if b[0] < 0 or b[1] < 0 or b[2] > w or b[3] > h or short_w and (b[0] == 0 or b[2] == w) or short_h and (b[1] == 0 or b[3] == h):
             found.append(f"{name} is cut off by the screen edge: {b} on {w}x{h}")
         if showing[name] < wanted:
-            was = f"{earlier[name]:.0%}" if name in earlier else "not there"
-            found.append(f"{name} is under other cards: {showing[name]:.0%} of it shows (on the first screen: {was})")
+            was = f"{earlier[name]:.0%}" if name in earlier else "none of it"
+            found.append(f"{name} is under other cards: {showing[name]:.0%} of it shows (before the fold: {was})")
     least = min((v, k) for k, v in showing.items())
     print(f"      {len(now)} cards on {w}x{h}; least visible: {least[1]} {least[0]:.0%}")
     problems(found)
@@ -340,8 +340,8 @@ to_table() {
 
 # Are the two dumps' tables the same and on screen? A card may not show less than the given part of
 # itself (default a quarter); 0 where the cards lie as on the flat screen, which samespots proves.
-check_cards() { # label before now [least]
-    if ui onscreen "$2" "$3" "$WIDTH" "$HEIGHT" "${4:-0.25}"; then pass "$1: the same cards, all on screen"; else fail "$1: cards"; fi
+check_cards() { # label before now [least] [the screen just before, where that is not "before"]
+    if ui onscreen "$2" "$3" "$WIDTH" "$HEIGHT" "${4:-0.25}" ${5:+"$5"}; then pass "$1: the same cards, all on screen"; else fail "$1: cards"; fi
 }
 check_spots() { # label before now
     if ui samespots "$2" "$3"; then pass "$1: every card where it was"; else fail "$1: cards moved"; fi
@@ -520,6 +520,8 @@ if [[ " $STEPS " == *" 3 "* ]]; then
     open_to 180
     to_table
     dump "$work/t.xml"
+    dealt=$OUT/3-dealt.xml # a drop may bury a card whole: the names are taken before the drags
+    dump "$dealt"
     pins=()
     for i in 0 1 2 3; do pins+=("$(ui name "$work/t.xml" "table-card-$i")"); done
     for name in "${pins[@]}"; do
@@ -564,7 +566,7 @@ if [[ " $STEPS " == *" 3 "* ]]; then
     for kind in native small; do
         cover $kind
         state "3-$kind-cover"
-        check_cards "3 $kind, folded" "$moved" "$UI"
+        check_cards "3 $kind, folded" "$dealt" "$UI" 0.25 "$moved"
         for name in "${pins[@]}"; do
             spot=$(ui card "$UI" "$name") && [ "${spot##* }" = 1 ] || fail "3 $kind, folded: $name is not there as a pin"
         done
