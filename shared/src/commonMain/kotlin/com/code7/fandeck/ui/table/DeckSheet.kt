@@ -11,18 +11,13 @@ import androidx.compose.foundation.layout.ColumnScope
 import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
-import androidx.compose.foundation.layout.WindowInsets
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.heightIn
-import androidx.compose.foundation.layout.navigationBarsPadding
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
-import androidx.compose.foundation.layout.statusBarsPadding
-import androidx.compose.foundation.layout.systemBars
 import androidx.compose.foundation.layout.widthIn
-import androidx.compose.foundation.layout.windowInsetsPadding
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.selection.selectable
 import androidx.compose.foundation.shape.CircleShape
@@ -100,6 +95,9 @@ import com.code7.fandeck.resources.deck_soccer_stars
 import com.code7.fandeck.resources.deck_team_label
 import com.code7.fandeck.ui.feedback.FeedbackEvent
 import com.code7.fandeck.ui.feedback.LocalCardFeedback
+import com.code7.fandeck.ui.layout.safeAreaPadding
+import com.code7.fandeck.ui.layout.safeBottomPadding
+import com.code7.fandeck.ui.layout.safeTopPadding
 import com.code7.fandeck.ui.layout.tabletWidth
 import com.code7.fandeck.ui.platform.BackHandler
 import com.code7.fandeck.ui.theme.TableTokens
@@ -145,7 +143,7 @@ fun DeckSheetHost(
                         onDismiss()
                     }
                 },
-                modifier = Modifier.align(Alignment.BottomCenter).statusBarsPadding().tabletWidth(),
+                modifier = Modifier.align(Alignment.BottomCenter).safeTopPadding().tabletWidth(),
             )
         }
     }
@@ -194,7 +192,7 @@ internal fun DeckSheet(
                 RoundedCornerShape(topStart = DeckSpec.SheetCorner, topEnd = DeckSpec.SheetCorner),
             ).pointerInput(Unit) { detectTapGestures {} }
             .semantics { paneTitle = title }
-            .navigationBarsPadding()
+            .safeBottomPadding()
             .padding(start = 20.dp, top = 10.dp, end = 20.dp, bottom = 26.dp),
     ) {
         // The choices scroll (48 teams on a small phone); Deal stays in view under them.
@@ -502,7 +500,7 @@ internal fun DeckNote(
     // A share of the width beside the deck, so the note never reaches it; long names wrap.
     Box(
         modifier
-            .windowInsetsPadding(WindowInsets.systemBars)
+            .safeAreaPadding()
             .fillMaxWidth(DeckSpec.NOTE_WIDTH)
             .padding(end = 8.dp, bottom = 4.dp),
         contentAlignment = Alignment.BottomEnd,

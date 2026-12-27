@@ -17,16 +17,12 @@ import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
-import androidx.compose.foundation.layout.WindowInsets
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.offset
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
-import androidx.compose.foundation.layout.statusBarsPadding
-import androidx.compose.foundation.layout.systemBars
-import androidx.compose.foundation.layout.windowInsetsPadding
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.DropdownMenu
@@ -141,6 +137,8 @@ import com.code7.fandeck.ui.card.CardOverlayViewModel
 import com.code7.fandeck.ui.card.CardSpot
 import com.code7.fandeck.ui.feedback.FeedbackEvent
 import com.code7.fandeck.ui.feedback.LocalCardFeedback
+import com.code7.fandeck.ui.layout.safeAreaPadding
+import com.code7.fandeck.ui.layout.safeTopPadding
 import com.code7.fandeck.ui.layout.tabletWidth
 import com.code7.fandeck.ui.pin.LocalPinControl
 import com.code7.fandeck.ui.pin.PinControl
@@ -206,7 +204,7 @@ internal object TableSpec {
      * A deal grows past the device's baseline (10 cards on phones, 16 on tablets) only while every
      * card stays at least this wide (dp; grown by a large font scale), so a bigger window holds more
      * cards rather than bigger ones (task 554). 90dp lets a tall 411dp phone fill its empty rows
-     * (Jacob asked for more cards on his own phone); cards keep their four-column size there.
+     * (more cards on such a phone was asked for); cards keep their four-column size there.
      */
     const val ROOMY_CARD_WIDTH = 90f
 
@@ -1084,7 +1082,7 @@ private fun TableLayers(
     Box(modifier = modifier.fillMaxSize()) {
         TableSurface(TableTokens.surface(darkTheme), Modifier.fillMaxSize())
         BoxWithConstraints(
-            Modifier.fillMaxSize().windowInsetsPadding(WindowInsets.systemBars).padding(top = bannerClear),
+            Modifier.fillMaxSize().safeAreaPadding().padding(top = bannerClear),
         ) {
             val width = maxWidth.value
             val height = maxHeight.value
@@ -1146,7 +1144,7 @@ private fun OfflineNote(modifier: Modifier = Modifier) {
         text = stringResource(Res.string.table_offline),
         modifier =
             modifier
-                .windowInsetsPadding(WindowInsets.systemBars)
+                .safeAreaPadding()
                 .padding(start = 12.dp, bottom = 12.dp)
                 .background(colors.surface.copy(alpha = TableSpec.NOTICE_FILL), CircleShape)
                 .border(1.dp, colors.onSurface.copy(alpha = TableSpec.BUTTON_LINE_DARK), CircleShape)
@@ -1194,7 +1192,7 @@ private fun TableBars(
             modifier =
                 Modifier
                     .semantics { traversalIndex = TableSpec.BANNER_ORDER }
-                    .statusBarsPadding()
+                    .safeTopPadding()
                     .padding(start = 12.dp, top = TableSpec.TOP_BAR.dp + chipsClear, end = 12.dp)
                     .tabletWidth()
                     .onSizeChanged { onBannerHeight(with(density) { it.height.toDp().value }) },
@@ -1205,7 +1203,7 @@ private fun TableBars(
             chips,
             onSportChoose,
             Modifier
-                .statusBarsPadding()
+                .safeTopPadding()
                 .padding(top = TableSpec.TOP_BAR.dp)
                 .onSizeChanged { onChipsHeight(with(density) { it.height.toDp().value }) }
                 .semantics {
@@ -1741,7 +1739,7 @@ private fun TopBar(
     val colors = MaterialTheme.colorScheme
     val dark = colors.background.luminance() < TableSpec.DARK_LUMINANCE
     val fade = Brush.verticalGradient(listOf(colors.background.copy(alpha = TableSpec.HEADER_ALPHA), Color.Transparent))
-    Box(modifier.background(fade).statusBarsPadding()) {
+    Box(modifier.background(fade).safeTopPadding()) {
         Row(
             modifier = Modifier.fillMaxWidth().height(TableSpec.TOP_BAR.dp).padding(start = 20.dp, end = 4.dp),
             verticalAlignment = Alignment.CenterVertically,

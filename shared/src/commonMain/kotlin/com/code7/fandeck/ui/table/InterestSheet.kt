@@ -21,10 +21,8 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.heightIn
-import androidx.compose.foundation.layout.navigationBarsPadding
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
-import androidx.compose.foundation.layout.statusBarsPadding
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.CircleShape
@@ -90,6 +88,8 @@ import com.code7.fandeck.resources.interest_sheet_close
 import com.code7.fandeck.resources.interest_sheet_done
 import com.code7.fandeck.resources.interest_sheet_subtitle
 import com.code7.fandeck.resources.interest_sheet_title
+import com.code7.fandeck.ui.layout.safeBottomPadding
+import com.code7.fandeck.ui.layout.safeTopPadding
 import com.code7.fandeck.ui.layout.tabletWidth
 import com.code7.fandeck.ui.platform.BackHandler
 import com.code7.fandeck.ui.theme.TableTokens
@@ -361,7 +361,7 @@ fun InterestSheetHost(
                 },
                 onDone = onDismiss,
                 reduceMotion = reduceMotion,
-                modifier = Modifier.align(Alignment.BottomCenter).statusBarsPadding().tabletWidth(),
+                modifier = Modifier.align(Alignment.BottomCenter).safeTopPadding().tabletWidth(),
             )
         }
     }
@@ -404,7 +404,7 @@ private fun InterestSheet(
             // Taps on the sheet's own background must not reach the scrim.
             .pointerInput(Unit) { detectTapGestures {} }
             .semantics { paneTitle = title }
-            .navigationBarsPadding()
+            .safeBottomPadding()
             .verticalScroll(rememberScrollState())
             .padding(start = 20.dp, top = 10.dp, end = 20.dp, bottom = 26.dp),
     ) {
