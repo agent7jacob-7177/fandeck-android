@@ -3,7 +3,7 @@
 Critical user journeys to check on Android and iOS. Written for release 1.1 (six sports, the one-button pin).
 
 - **Smoke** (R1, R2, R3, R4, R5, R17): run on every build, on one Android phone and one iPhone.
-- **Full** (all of R1-R18): run before a release, on the four devices below. R13-R16 are Maestro flows tagged `full` (not `smoke`): R13, R14 and R15 need the network, because the star packs of the five new sports are downloaded, not bundled.
+- **Full** (all of R1-R19): run before a release, on the four devices below. R13-R16 are Maestro flows tagged `full` (not `smoke`): R13, R14 and R15 need the network, because the star packs of the five new sports are downloaded, not bundled.
 
 Smoke uses bundled data only, so a network fault at Wikimedia or GitHub Pages can't fail a build. To keep it so, the smoke flows switch the five new sports off in the first-start picker (`common/launch-clean.yaml`), which leaves the bundled soccer deck.
 
@@ -410,6 +410,48 @@ It runs these steps, which can also be done by hand:
 **Tablet/iPad:** nothing extra.
 **Covered by:** `StatsCheckWorkerTest`, `StatsCheckScheduleTest`, `PinAlertsTest`, `StatsChangeMergeTest`, `MigrationTest`. Nothing covers the iOS code. Flows: `.maestro/r18/`.
 
+### R19. Foldables: inner, cover, and partial-fold journeys (full)
+
+**Data:** bundled only. Android: a foldable AVD (pixel_9_pro_fold) with `hw.sensor.hinge=yes`. iOS: iPhone Duo simulator with hinge_helper.
+
+Android, on a foldable AVD:
+
+```
+scripts/fold-walk.sh
+```
+
+It runs these steps, which can also be done by hand:
+
+1. **Inner → cover → inner:** unfold (hinge 180°), verify the table and cards; fold to cover (0°), verify the table survives; unfold back, verify the table and cards are intact.
+2. **Open card on inner, then fold:** tap a card to open it, verify the card overlay, pin button, and year faces; fold to cover while open, verify the card remains; unfold back, verify the card is still open and usable; close the card.
+3. **Partial folds (Fold inner):** hinge at 120° and 60°, verify the table shows cards at each angle; return to 180°.
+4. **Moved pins survive fold/unfold:** pin 4 cards, fold to cover and back, verify all pins remain.
+5. **Search with keyboard at 474×524 dp:** set `wm size 948x1048; wm density 2.0`, tap `table-search-button`, type a term, verify results appear with the keyboard open; fold/unfold while search is open, verify search survives.
+6. **Five quick fold/unfold changes:** fold and unfold 5 times rapidly; verify no crash, no stuck card, no new deal.
+
+iPhone Duo (iOS):
+
+```
+scripts/ios-duo-screenshots.sh   # runs on pushes to main; check the pictures
+```
+
+The existing Duo flow opens the table, opens a card, opens search, folds, and unfolds again. Add the following checks to its pictures:
+- The clock/Wi-Fi column at the right does not cover the menu button or search (Bug A from task 2884 probe).
+- The cover screen shows the table with readable cards.
+- Folding and unfolding does not crash and the display does not stay black.
+
+**Expected**
+- The table, cards, pins, open card, year faces, and search survive every fold/unfold transition.
+- No crash, no stuck card, no new deal, no second pick-up sound caused by the fold change.
+- At 474×524 dp the search button (`table-search-button`) is reachable and results are readable.
+- Pinned card positions are preserved across folds.
+
+**Platform:** Android uses the emulator's hinge sensor via QEMU monitor (`hinge_angle <0-180>`). iOS uses hinge_helper to simulate the Duo's closed/open states.
+
+**Tablet/iPad:** nothing extra.
+
+**Covered by:** `TableSmallWindowTest` (JVM tests for small windows), `scripts/fold-walk.sh` (Android foldable AVD), `scripts/ios-duo-screenshots.sh` (iPhone Duo). No Maestro flow covers foldables yet.
+
 ## Smoke checklist
 
 | Id | Journey | Automated on every build today | Still by hand |
@@ -422,6 +464,7 @@ It runs these steps, which can also be done by hand:
 | R17 | Moved pins | JVM tests | Maestro on Android, plus the rotation script; iOS by the reviewer |
 | R13-R16 | Picker, filter, one card per sport, Settings | JVM tests | Full run, Maestro (`full` tag, network) |
 | R18 | Near-real-time alerts | JVM tests | Full run, `scripts/r18-stats-alert.sh` on Android; iOS by the reviewer |
+| R19 | Foldables | JVM tests (small window) | `scripts/fold-walk.sh` on foldable AVD; iOS Duo: `scripts/ios-duo-screenshots.sh` |
 
 Any crash in a smoke journey blocks the build.
 
