@@ -1,10 +1,16 @@
 package com.code7.fandeck.ui
 
 import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.size
+import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
+import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalInspectionMode
+import androidx.compose.ui.test.getUnclippedBoundsInRoot
 import androidx.compose.ui.test.junit4.v2.createComposeRule
+import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.onRoot
+import androidx.compose.ui.unit.dp
 import coil3.annotation.ExperimentalCoilApi
 import coil3.asImage
 import coil3.compose.AsyncImagePreviewHandler
@@ -16,6 +22,7 @@ import com.code7.fandeck.data.user.InterestKind
 import com.code7.fandeck.data.wikidata.SearchHit
 import com.code7.fandeck.domain.TimelineBuilder
 import com.code7.fandeck.domain.railRows
+import com.code7.fandeck.domain.table.key
 import com.code7.fandeck.ui.card.CardOverlay
 import com.code7.fandeck.ui.card.CardOverlayActions
 import com.code7.fandeck.ui.card.CardOverlayUiState
@@ -31,6 +38,7 @@ import com.code7.fandeck.ui.table.TableUiState
 import com.code7.fandeck.ui.theme.FanDeckTheme
 import com.github.takahirom.roborazzi.captureRoboImage
 import kotlinx.serialization.json.Json
+import org.junit.Assert.assertTrue
 import org.junit.Rule
 import org.junit.Test
 import org.junit.runner.RunWith
@@ -41,7 +49,7 @@ import org.robolectric.annotation.GraphicsMode
 /**
  * Task 2883: Roborazzi goldens for foldable screen sizes.
  * Screenshots of the table, a new personal deal, an open card with a
- * career year, search results, and the sports picker at five dp sizes.
+ * career year, search results, and the sports picker at six dp sizes.
  */
 @RunWith(RobolectricTestRunner::class)
 @GraphicsMode(GraphicsMode.Mode.NATIVE)
@@ -94,12 +102,9 @@ class FoldableScreenSizesScreenshotTest {
             forYou = 8,
         )
 
-    /** Render the table at one dp size. */
+    /** Shows [content] in the dark theme with the sample photo, the clock held. */
     @OptIn(ExperimentalCoilApi::class)
-    private fun tableGolden(
-        name: String,
-        state: TableUiState,
-    ) {
+    private fun show(content: @Composable () -> Unit) {
         val image = TableSamples.photo().asImage()
         composeTestRule.mainClock.autoAdvance = false
         composeTestRule.setContent {
@@ -107,20 +112,33 @@ class FoldableScreenSizesScreenshotTest {
                 LocalInspectionMode provides true,
                 LocalAsyncImagePreviewHandler provides AsyncImagePreviewHandler { image },
             ) {
-                FanDeckTheme(darkTheme = true) {
-                    TableContent(
-                        state = state,
-                        onSearch = {},
-                        onDealAgain = {},
-                        onCardClick = {},
-                        onDismissNotice = {},
-                        reduceMotion = true,
-                    )
-                }
+                FanDeckTheme(darkTheme = true, content = content)
             }
         }
-        composeTestRule.mainClock.advanceTimeBy(6_000L)
+    }
+
+    private fun capture(name: String) =
         composeTestRule.onRoot().captureRoboImage("src/test/screenshots/foldable_$name.png")
+
+    @Composable
+    private fun Table(state: TableUiState) {
+        TableContent(
+            state = state,
+            onSearch = {},
+            onDealAgain = {},
+            onCardClick = {},
+            onDismissNotice = {},
+            reduceMotion = true,
+        )
+    }
+
+    private fun tableGolden(
+        name: String,
+        state: TableUiState,
+    ) {
+        show { Table(state) }
+        composeTestRule.mainClock.advanceTimeBy(6_000L)
+        capture(name)
     }
 
     @Test
@@ -164,47 +182,24 @@ class FoldableScreenSizesScreenshotTest {
     fun personalDealAt951x669() = tableGolden("personal_deal_951x669", personalisedDeal)
 
     /** Render an open card at one dp size. */
-    @OptIn(ExperimentalCoilApi::class)
     private fun openCardGolden(
         name: String,
         year: Int?,
     ) {
-        val image = TableSamples.photo().asImage()
         val rows = railRows(TimelineBuilder.build(messi))
-        composeTestRule.mainClock.autoAdvance = false
-        composeTestRule.setContent {
-            CompositionLocalProvider(
-                LocalInspectionMode provides true,
-                LocalAsyncImagePreviewHandler provides AsyncImagePreviewHandler { image },
-            ) {
-                FanDeckTheme(darkTheme = true) {
-                    val overlayState =
-                        CardOverlayUiState.Open(
-                            athlete = messi,
-                            sport = sports.first { it.id == messi.sport },
-                            rows = rows,
-                            year = year,
-                            pin = PinState.OFF,
-                        )
-                    val actions =
-                        CardOverlayActions(
-                            selectYear = {},
-                            backToToday = {},
-                            close = {},
-                            pin = {},
-                            dropped = {},
-                        )
-                    CardOverlay(
-                        state = overlayState,
-                        actions = actions,
-                        reduceMotion = true,
-                        table = { _ -> Unit },
-                    )
-                }
-            }
-        }
+        val sport = sports.first { it.id == messi.sport }
+        val state =
+            CardOverlayUiState.Open(
+                athlete = messi,
+                sport = sport,
+                rows = rows,
+                year = year,
+                pin = PinState.OFF,
+            )
+        val actions = CardOverlayActions(selectYear = {}, backToToday = {}, close = {}, pin = {}, dropped = {})
+        show { CardOverlay(state = state, actions = actions, reduceMotion = true, table = { _ -> Unit }) }
         composeTestRule.mainClock.advanceTimeBy(3_000L)
-        composeTestRule.onRoot().captureRoboImage("src/test/screenshots/foldable_$name.png")
+        capture(name)
     }
 
     @Test
@@ -248,63 +243,22 @@ class FoldableScreenSizesScreenshotTest {
     fun openCardAt951x669_year2009() = openCardGolden("open_card_951x669_2009", 2009)
 
     /** Render search results at one dp size. */
-    @OptIn(ExperimentalCoilApi::class)
     private fun searchGolden(name: String) {
         val hits =
             listOf(
-                SearchHit(
-                    "Q1",
-                    "First Athlete",
-                    "a footballer",
-                    sport = "soccer",
-                ),
+                SearchHit("Q1", "First Athlete", "a footballer", sport = "soccer"),
                 SearchHit("Q2", "Second Athlete", null),
-                SearchHit(
-                    "Q3",
-                    "Third Athlete",
-                    "a cricketer",
-                    sport = "cricket",
-                ),
+                SearchHit("Q3", "Third Athlete", "a cricketer", sport = "cricket"),
             )
-        val image = TableSamples.photo().asImage()
-        composeTestRule.mainClock.autoAdvance = false
-        composeTestRule.setContent {
-            CompositionLocalProvider(
-                LocalInspectionMode provides true,
-                LocalAsyncImagePreviewHandler provides AsyncImagePreviewHandler { image },
-            ) {
-                FanDeckTheme(darkTheme = true) {
-                    Box {
-                        TableContent(
-                            state = defaultDeal,
-                            onSearch = {},
-                            onDealAgain = {},
-                            onCardClick = {},
-                            onDismissNotice = {},
-                            reduceMotion = true,
-                        )
-                        SearchContent(
-                            state =
-                                SearchUiState(
-                                    term = "ath",
-                                    selectedSport = null,
-                                    status =
-                                        SearchUiState.Status.Results(
-                                            hits = hits,
-                                            featuredIds = emptySet(),
-                                            athletes = emptyMap(),
-                                        ),
-                                ),
-                            onTermChange = {},
-                            onRetry = {},
-                            onHitClick = {},
-                            onClose = {},
-                        )
-                    }
-                }
+        val results = SearchUiState.Status.Results(hits = hits, featuredIds = emptySet(), athletes = emptyMap())
+        val state = SearchUiState(term = "ath", selectedSport = null, status = results)
+        show {
+            Box {
+                Table(defaultDeal)
+                SearchContent(state = state, onTermChange = {}, onRetry = {}, onHitClick = {}, onClose = {})
             }
         }
-        composeTestRule.onRoot().captureRoboImage("src/test/screenshots/foldable_$name.png")
+        capture(name)
     }
 
     @Test
@@ -328,21 +282,9 @@ class FoldableScreenSizesScreenshotTest {
     fun searchAt951x669() = searchGolden("search_951x669")
 
     /** Render the sports picker at one dp size. */
-    @OptIn(ExperimentalCoilApi::class)
     private fun pickerGolden(name: String) {
-        val image = TableSamples.photo().asImage()
-        composeTestRule.mainClock.autoAdvance = false
-        composeTestRule.setContent {
-            CompositionLocalProvider(
-                LocalInspectionMode provides true,
-                LocalAsyncImagePreviewHandler provides AsyncImagePreviewHandler { image },
-            ) {
-                FanDeckTheme(darkTheme = true) {
-                    SportPicker(Sports.ALL.toSet(), {}, {})
-                }
-            }
-        }
-        composeTestRule.onRoot().captureRoboImage("src/test/screenshots/foldable_$name.png")
+        show { SportPicker(Sports.ALL.toSet(), {}, {}) }
+        capture(name)
     }
 
     @Test
@@ -364,4 +306,65 @@ class FoldableScreenSizesScreenshotTest {
     @Test
     @Config(qualifiers = "w951dp-h669dp-land-xhdpi")
     fun pickerAt951x669() = pickerGolden("picker_951x669")
+
+    @Test
+    @Config(qualifiers = "w750dp-h832dp-xhdpi")
+    fun tableAt750x832() = tableGolden("table_750x832", defaultDeal)
+
+    @Test
+    @Config(qualifiers = "w750dp-h832dp-xhdpi")
+    fun personalDealAt750x832() = tableGolden("personal_deal_750x832", personalisedDeal)
+
+    @Test
+    @Config(qualifiers = "w750dp-h832dp-xhdpi")
+    fun openCardAt750x832_front() = openCardGolden("open_card_750x832_front", null)
+
+    @Test
+    @Config(qualifiers = "w750dp-h832dp-xhdpi")
+    fun openCardAt750x832_year2009() = openCardGolden("open_card_750x832_2009", 2009)
+
+    @Test
+    @Config(qualifiers = "w750dp-h832dp-xhdpi")
+    fun searchAt750x832() = searchGolden("search_750x832")
+
+    @Test
+    @Config(qualifiers = "w750dp-h832dp-xhdpi")
+    fun pickerAt750x832() = pickerGolden("picker_750x832")
+
+    /** The cover screen above the keyboard (task 2889), with large text. */
+    private fun compactSearchGolden(name: String) {
+        val athlete =
+            Athlete(id = "Q1", name = "First Athlete", sport = "cricket", countries = listOf("India"), reviewed = true)
+        val hit = SearchHit(athlete.id, athlete.name, null, sport = athlete.sport, pack = true)
+        val results = SearchUiState.Status.Results(listOf(hit), setOf(hit.key), mapOf(hit.key to athlete))
+        show {
+            SearchContent(
+                SearchUiState("ath", results),
+                {},
+                {},
+                {},
+                Modifier.size(474.dp, COMPACT_HEIGHT),
+                focus = true,
+            )
+        }
+        composeTestRule.mainClock.autoAdvance = true
+        composeTestRule.waitForIdle()
+        listOf("First Athlete", "CRICKET", "India").forEach {
+            val bounds = composeTestRule.onNodeWithText(it, useUnmergedTree = true).getUnclippedBoundsInRoot()
+            assertTrue("$it $bounds", bounds.top >= 0.dp && bounds.bottom <= COMPACT_HEIGHT && bounds.right <= 474.dp)
+        }
+        composeTestRule.onRoot().captureRoboImage("src/test/screenshots/foldable_$name.png")
+    }
+
+    @Test
+    @Config(qualifiers = "w474dp-h524dp-xhdpi", fontScale = 1.3f)
+    fun compactSearchWithLargeText() = compactSearchGolden("search_compact_474x165_font13")
+
+    @Test
+    @Config(qualifiers = "w474dp-h524dp-xhdpi", fontScale = 2f)
+    fun compactSearchWithLargestText() = compactSearchGolden("search_compact_474x165_font2")
+
+    private companion object {
+        val COMPACT_HEIGHT = 165.dp
+    }
 }

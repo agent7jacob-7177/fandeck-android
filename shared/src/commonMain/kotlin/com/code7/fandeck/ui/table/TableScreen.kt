@@ -1445,7 +1445,8 @@ private fun DealtTable(
     reduceMotion: Boolean,
     actions: TableActions,
 ) {
-    val note = remember(state.number) { state.notice }
+    // Saved: a fold recreates the activity, maybe after the note was put away (task 2883).
+    val note = rememberSaveable(state.number) { mutableStateOf(state.notice) }.value
     val fontScale = LocalDensity.current.fontScale
     SubcomposeLayout { constraints ->
         val loose = constraints.copy(minWidth = 0, minHeight = 0)

@@ -19,18 +19,6 @@ naming:
   TopLevelPropertyNaming:
     active: true
     constantPattern: '[A-Z][A-Za-z0-9]*'
-  FunctionParameterNaming:
-    active: true
-    excludes:
-      - '**/test/**'
-      - '**/androidTest/**'
-      - '**/commonTest/**'
-      - '**/jvmTest/**'
-      - '**/androidUnitTest/**'
-      - '**/androidInstrumentedTest/**'
-      - '**/androidHostTest/**'
-      - '**/jsTest/**'
-      - '**/iosTest/**'
 
 style:
   MagicNumber:
@@ -53,18 +41,6 @@ complexity:
   TooManyFunctions:
     active: true
     # detekt's default test-source excludes plus the KMP host-test source set of :shared.
-    excludes:
-      - '**/test/**'
-      - '**/androidTest/**'
-      - '**/commonTest/**'
-      - '**/jvmTest/**'
-      - '**/androidUnitTest/**'
-      - '**/androidInstrumentedTest/**'
-      - '**/androidHostTest/**'
-      - '**/jsTest/**'
-      - '**/iosTest/**'
-  LongMethod:
-    active: true
     excludes:
       - '**/test/**'
       - '**/androidTest/**'
