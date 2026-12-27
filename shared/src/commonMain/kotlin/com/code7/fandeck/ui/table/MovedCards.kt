@@ -39,6 +39,9 @@ internal class MovedCards {
     private val spots = mutableStateMapOf<String, Dropped>()
     private val raised = mutableStateListOf<String>()
 
+    /** The size of the window the table is on now, noted with each drop. */
+    var window: Size = Size.Zero
+
     /**
      * Where card [id] lies: where it was dragged to in this deal, else where it was [saved] (a
      * pinned card's last drop), else its [box] from the deal; kept inside the table.
@@ -66,6 +69,9 @@ internal class MovedCards {
         area: TableArea,
     ): Boolean = spots[id]?.table == Size(area.width, area.height)
 
+    /** Whether card [id] was last dragged on the window of this size, not before a fold or a rotation. */
+    fun isMovedHere(id: String): Boolean = spots[id]?.window == window
+
     /** Puts card [id] on top of every other card. */
     fun raise(id: String) {
         raised.remove(id)
@@ -79,7 +85,7 @@ internal class MovedCards {
         y: Float,
         area: TableArea,
     ) {
-        spots[id] = Dropped(Offset(x, y), Size(area.width, area.height))
+        spots[id] = Dropped(Offset(x, y), Size(area.width, area.height), window)
     }
 
     /**
@@ -91,13 +97,18 @@ internal class MovedCards {
     companion object {
         private const val Z_STEP = 2f
 
-        /** Saved as `[id, x, y, table width, table height]` per moved card, in the order they were raised. */
+        /**
+         * Saved as `[id, x, y, table width, table height, window width, window height]` per moved
+         * card, in the order they were raised.
+         */
         val Saver =
             listSaver<MovedCards, Any>(
                 save = { moved ->
                     val order = moved.raised + moved.spots.keys.filter { it !in moved.raised }
                     order.flatMap { id ->
-                        moved.spots.getValue(id).let { listOf(id, it.at.x, it.at.y, it.table.width, it.table.height) }
+                        moved.spots.getValue(id).let { (at, table, window) ->
+                            listOf(id, at.x, at.y, table.width, table.height, window.width, window.height)
+                        }
                     }
                 },
                 restore = { saved ->
@@ -107,20 +118,27 @@ internal class MovedCards {
                             val id = fields.first() as? String
                             val numbers = fields.filterIsInstance<Float>()
                             if (id != null && numbers.size == SAVED_FIELDS - 1) {
-                                spots[id] = Dropped(Offset(numbers[0], numbers[1]), Size(numbers[2], numbers[3]))
+                                val (at, table, window) = numbers.chunked(2)
+                                spots[id] =
+                                    Dropped(
+                                        Offset(at.first(), at.last()),
+                                        Size(table.first(), table.last()),
+                                        Size(window.first(), window.last()),
+                                    )
                                 raise(id)
                             }
                         }
                     }
                 },
             )
-        private const val SAVED_FIELDS = 5
+        private const val SAVED_FIELDS = 7
     }
 
-    /** Where a card was let go, and the size of the table it was dragged on. */
+    /** Where a card was let go, and the size of the table and window it was dragged on. */
     private data class Dropped(
         val at: Offset,
         val table: Size,
+        val window: Size,
     )
 }
 

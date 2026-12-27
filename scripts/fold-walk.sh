@@ -16,6 +16,11 @@
 # that is on and the window manager's size. Cards are known by the player's name. A card wholly under others is not in the UI dump,
 # so it counts as missing.
 #
+# The launcher's taskbar draws the inner screen's navigation bar. After an unfold from a cover with a
+# size override it sometimes keeps the cover's lower bar (24 dp for 32 dp) until the next fold, and
+# the app then rightly lays the table out for a taller window (task 2943). So the override is taken
+# off with time to settle, and each dump of the inner screen waits for the bar it had at the start.
+#
 # Exit: 0 all checks passed, 1 a check failed, 2 the emulator or a fold failed, 3 the first start
 # failed, 4 the build failed.
 set -uo pipefail
@@ -147,7 +152,7 @@ elif cmd == "onscreen":  # before now width height least [prior]: every card of 
     least = min((v, k) for k, v in showing.items())
     print(f"      {len(now)} cards on {w}x{h}; least visible: {least[1]} {least[0]:.0%}")
     problems(found)
-elif cmd == "samespots":  # before now: each card where it was, but for one vertical shift of all
+elif cmd == "samespots":  # before now: each card exactly where it was
     before = {c[0]: c for c in cards(args[0])}
     now = {c[0]: c for c in cards(args[1])}
     found = []
@@ -156,14 +161,11 @@ elif cmd == "samespots":  # before now: each card where it was, but for one vert
     shared = sorted(set(before) & set(now))
     if not shared:
         problems(found + ["no card to compare"])
-    shifts = sorted(now[n][1][1] - before[n][1][1] for n in shared)
-    shift = shifts[len(shifts) // 2]
     for n in shared:
         a, b = before[n][1], now[n][1]
-        moved = [b[0] - a[0], b[1] - a[1] - shift, (b[2] - b[0]) - (a[2] - a[0]), (b[3] - b[1]) - (a[3] - a[1])]
-        if max(map(abs, moved)) > 3 or before[n][2] != now[n][2]:
+        if a != b or before[n][2] != now[n][2]:
             found.append(f"{n}: was {a} pinned={before[n][2]}, now {b} pinned={now[n][2]}")
-    print(f"      vertical shift of the whole table: {shift} px")
+    print(f"      largest vertical move: {max(abs(now[n][1][1] - before[n][1][1]) for n in shared)} px")
     problems(found)
 elif cmd == "opencard":  # file name: the open card is this player's
     path, name = args
@@ -243,6 +245,37 @@ posture() {
     die 2 "hinge $angle: device state $(sh_ cmd device_state print-state), display on '$got', $(sh_ wm size | head -1), wanted state $state and '$want'"
 }
 
+# The height of the navigation bar on the display that is on, in pixels.
+bar() {
+    sh_ dumpsys window | grep -m1 -oE 'type=navigationBars frame=\[[0-9,]+\]\[[0-9,]+\]' |
+        sed -E 's/.*\[[0-9]+,([0-9]+)\]\[[0-9]+,([0-9]+)\]/\1 \2/' | awk '{ print $2 - $1 }'
+}
+
+wait_bar() { # seconds
+    local i
+    for i in $(seq "$1"); do
+        [ "$(bar)" = "$INNER_BAR" ] && return 0
+        sleep 1
+    done
+    return 1
+}
+
+restart_launcher() {
+    local home
+    home=$(sh_ cmd package resolve-activity --brief -a android.intent.action.MAIN -c android.intent.category.HOME | tail -1)
+    sh_ am force-stop "${home%%/*}"
+    sleep 3
+}
+
+# The inner screen's navigation bar as at the start: see the top of this file.
+own_bar() {
+    [ "$WIDTH $HEIGHT" = "${INNER#* }" ] || return 0
+    wait_bar 5 && return 0
+    echo "  (the taskbar kept a $(bar) px bar for $INNER_BAR px: restarting the launcher)"
+    restart_launcher
+    wait_bar 20 || fail "the inner navigation bar stays $(bar) px, not $INNER_BAR px"
+}
+
 # The dump of the current screen, retried: the app may be busy or between two windows.
 dump() {
     local i
@@ -277,6 +310,7 @@ front() { [[ $(sh_ dumpsys activity activities | grep 'topResumedActivity') == *
 # state NAME: settle, keep the dump and a picture of the display that is on. Sets UI.
 state() {
     UI=$OUT/$1.xml
+    own_bar
     settle "$UI" || fail "$1: the screen never settled at ${WIDTH}x$HEIGHT"
     adb exec-out screencap -d "$DISPLAY_ID" -p </dev/null >"$OUT/$1.png"
     front || fail "$1: FanDeck is not in front"
@@ -296,8 +330,12 @@ cover() {
 
 # open_to ANGLE: an override belongs to the display it was set on, so take it off before leaving.
 open_to() {
+    local override
+    override=$(sh_ wm size)
     sh_ wm size reset
     sh_ wm density reset
+    # Unfolding while the taskbar still follows the reset is what leaves its bar behind.
+    [[ $override != *"Override size"* ]] || sleep 5
     posture "$1"
 }
 
@@ -396,6 +434,11 @@ cleanup() {
             sleep 1
         done
         kill "$emulator_pid" 2>/dev/null
+        # adb lists it a little longer, and a walk started now would find it running.
+        for _ in $(seq 30); do
+            [[ $(adb devices) == *"$ANDROID_SERIAL"$'\t'* ]] || break
+            sleep 1
+        done
         echo "emulator stopped"
     fi
     rm -rf "$work"
@@ -451,6 +494,10 @@ sh_ svc power stayon true
 # Take off overrides an interrupted run may have left, on both displays.
 posture 0
 open_to 180
+restart_launcher # a taskbar made for this screen, to measure its bar
+INNER_BAR=$(bar)
+[ "${INNER_BAR:-0}" -gt 0 ] || die 2 "no navigation bar on the inner screen"
+echo "inner navigation bar: $INNER_BAR px"
 
 adb uninstall $PKG </dev/null >/dev/null 2>&1
 adb install -r "$APK" </dev/null >"$work/install" 2>&1 || die 3 "install: $(tail -2 "$work/install")"

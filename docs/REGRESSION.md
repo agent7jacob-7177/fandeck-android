@@ -426,12 +426,14 @@ Steps 1 to 3 use the AVD's own cover and also a flip phone's cover (`wm size 948
 
 1. **Table:** inner, cover, inner: the same cards on each, none cut off by the screen edge or less than a quarter showing; back on the inner screen every card is where it was.
 2. **Open card with a year selected:** the same card and year after folding and after unfolding.
-3. **Moved pins:** four cards pinned by a hold and dragged by hand, folded in the same deal: every card on the cover, at least a quarter of each showing, the four still pinned; back on the inner screen every card is where it was (one vertical shift of the whole table is allowed and printed).
+3. **Moved pins:** four cards pinned by a hold and dragged by hand, folded in the same deal: every card on the cover, at least a quarter of each showing, the four still pinned; back on the inner screen every card is exactly where it was, with no shift.
 4. **Search** (flip cover only): a typed term and the keyboard open; the term and the first result are whole above the keyboard, after folding and unfolding, twice; a result opens on the cover and on the inner screen.
 5. **Half-folded** (90 degrees), from open and from shut: the same cards in the same places, the deck, search and menu there, a card opens.
 6. **Five quick fold and unfold changes:** the same process, the same cards in the same places (no new deal).
 
 No crash of the app in the whole walk.
+
+The launcher's taskbar draws the inner screen's navigation bar, and after unfolding from the flip phone's cover it sometimes keeps the cover's lower bar (24 dp for 32 dp). The app then lays the table out for a taller window, rightly. The script waits after taking the override off, checks the bar before each dump of the inner screen, and restarts the launcher (printed) if it is stale (task 2943).
 
 iPhone Duo: `scripts/ios-duo-screenshots.sh` (runs on pushes to main) takes table, open card and search, closed, open and closed again, and fails on a crash or a display that stays black. The pictures are judged by eye.
 
@@ -439,7 +441,7 @@ iPhone Duo: `scripts/ios-duo-screenshots.sh` (runs on pushes to main) takes tabl
 
 **Tablet/iPad:** nothing extra.
 
-**Covered by:** `TableSmallWindowTest` and the foldable screenshot tests (JVM), `scripts/fold-walk.sh` (Android). No Maestro flow covers foldables.
+**Covered by:** `TableSmallWindowTest`, `TableFoldPinsTest` (moved pins on a tall cover) and the foldable screenshot tests (JVM), `scripts/fold-walk.sh` (Android). No Maestro flow covers foldables.
 
 ## Smoke checklist
 
