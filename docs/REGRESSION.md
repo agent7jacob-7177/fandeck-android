@@ -3,7 +3,7 @@
 Critical user journeys to check on Android and iOS. Written for release 1.1 (six sports, the one-button pin).
 
 - **Smoke** (R1, R2, R3, R4, R5, R17): run on every build, on one Android phone and one iPhone.
-- **Full** (all of R1-R17): run before a release, on the four devices below. R13-R16 are Maestro flows tagged `full` (not `smoke`): R13, R14 and R15 need the network, because the star packs of the five new sports are downloaded, not bundled.
+- **Full** (all of R1-R18): run before a release, on the four devices below. R13-R16 are Maestro flows tagged `full` (not `smoke`): R13, R14 and R15 need the network, because the star packs of the five new sports are downloaded, not bundled.
 
 Smoke uses bundled data only, so a network fault at Wikimedia or GitHub Pages can't fail a build. To keep it so, the smoke flows switch the five new sports off in the first-start picker (`common/launch-clean.yaml`), which leaves the bundled soccer deck.
 
@@ -238,7 +238,7 @@ Test ids are `Modifier.testTag` names in kebab case, prefixed by screen (`table-
 - Blocked in settings: the sheet says so and "Open notification settings" works.
 - Tapping an alert opens the app with that card lifted. "Open card" does the same; "Unpin" removes the pin and does not open the app.
 
-**Platform:** Android asks for the permission on API 33 and later only, and has a "Pinned cards" channel. iOS asks the first time, and the system chooses when the daily check runs.
+**Platform:** Android asks for the permission on API 33 and later only, and has a "Pinned cards" channel. iOS asks the first time, and the system chooses when the background check runs. No alert sounds from 22:00 to 08:00 (R18).
 **Tablet/iPad:** nothing extra.
 **Covered by:** `PinHostTest`, `PinnedStatsWorkerTest`, `PinnedStatsScheduleTest`, `StatsDiffTest`, `MainActivityTest`, `NavHostTest` (linked card). Nothing covers the iOS notification code.
 
@@ -378,6 +378,37 @@ Test ids are `Modifier.testTag` names in kebab case, prefixed by screen (`table-
 **Tablet/iPad:** nothing extra.
 **Covered by:** `TableMovedPinsViewModelTest`, `TableMovedPinsScreenTest`, `TableMovedPinsRotationTest`, `TableMovedPinsScreenshotTest`, `TablePlacesTest`, `TablePinsInSightTest`, `TablePutDownScreenTest`, `TableRandomActionsTest`, `FreePlacesTest`, `PinsInSightTest`. Flow: `.maestro/r17-moved-pins.yaml`; Android rotation: `scripts/moved-pins-rotate.sh`, run after the flow.
 
+### R18. Near-real-time alerts for soccer pack players (full)
+
+**Data:** a test `stats.json` built from the bundled soccer pack; offline. Debug build only (see below).
+
+Android, on one booted emulator or device with the debug APK installed:
+
+```
+scripts/r18-stats-alert.sh
+```
+
+It runs these steps, which can also be done by hand:
+
+1. Airplane mode on. `maestro test .maestro/r18/pin.yaml`: clean install state, soccer only, hold a table card, allow notifications.
+2. `adb shell dumpsys jobscheduler` lists a job of the app.
+3. `python3 scripts/r18_stats_file.py 1 stats.cache` (the pack's numbers as a newer file), then put it in place with the app stopped:
+   `adb shell am force-stop com.code7.fandeck; adb push stats.cache /data/local/tmp/fandeck-stats; adb shell run-as com.code7.fandeck mkdir -p files/content; adb shell run-as com.code7.fandeck cp /data/local/tmp/fandeck-stats files/content/stats.cache`
+4. Open the app and wait 15 s: it saves the pin's numbers and says nothing.
+5. The same with step `2` of the builder (one more goal and appearance for every player), then `maestro test .maestro/r18/alert.yaml`.
+
+**Expected**
+- The pinned card's badge says "+1 goals".
+- Between 08:00 and 22:00 on the device the notification "<name> has new numbers" is in the shade. By night there is none; it comes at 08:00 (Android may delay it a little while the phone sleeps).
+- One notification per player, also when more changed in one night.
+
+**Release builds** hold no test code and have no way in: step 3 needs `adb shell run-as`, which Android refuses for an app that is not debuggable. The script stops at once on a release build.
+
+**By hand, when the change touches it:** with a phone left in the night, the 08:00 notification; a time zone change in the night; unpinning in the night (no alert).
+**Platform:** iOS has no flow: a test file cannot be put into an installed app from Maestro, and iOS chooses when the background refresh runs, so an alert can take a day. On a device with a real change, check the notification after a background refresh, the 08:00 one, and that it goes when the card is unpinned in the night.
+**Tablet/iPad:** nothing extra.
+**Covered by:** `StatsCheckWorkerTest`, `StatsCheckScheduleTest`, `PinAlertsTest`, `StatsChangeMergeTest`, `MigrationTest`. Nothing covers the iOS code. Flows: `.maestro/r18/`.
+
 ## Smoke checklist
 
 | Id | Journey | Automated on every build today | Still by hand |
@@ -389,6 +420,7 @@ Test ids are `Modifier.testTag` names in kebab case, prefixed by screen (`table-
 | R5 | Pin (three states), keep, unpin | JVM tests | Maestro on Android; iOS by the reviewer |
 | R17 | Moved pins | JVM tests | Maestro on Android, plus the rotation script; iOS by the reviewer |
 | R13-R16 | Picker, filter, one card per sport, Settings | JVM tests | Full run, Maestro (`full` tag, network) |
+| R18 | Near-real-time alerts | JVM tests | Full run, `scripts/r18-stats-alert.sh` on Android; iOS by the reviewer |
 
 Any crash in a smoke journey blocks the build.
 

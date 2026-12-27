@@ -4,6 +4,7 @@ import androidx.datastore.core.DataStore
 import androidx.datastore.preferences.core.Preferences
 import androidx.datastore.preferences.core.booleanPreferencesKey
 import androidx.datastore.preferences.core.edit
+import androidx.datastore.preferences.core.longPreferencesKey
 import androidx.datastore.preferences.core.stringPreferencesKey
 import androidx.datastore.preferences.core.stringSetPreferencesKey
 import kotlinx.coroutines.flow.Flow
@@ -58,6 +59,8 @@ class SettingsRepository(
         private val TABLE_KEY = stringPreferencesKey("measured_table")
         private val SOUNDS_KEY = booleanPreferencesKey("feedback_sounds")
         private val VIBRATION_KEY = booleanPreferencesKey("feedback_vibration")
+        private val STATS_DUE_KEY = longPreferencesKey("stats_due_at")
+        private val DAILY_DONE_KEY = longPreferencesKey("daily_done_at")
 
         /** The seen list's key for [deck] (task 556): `seen/featured`, `seen/<pack>` or `seen/<pack>/<team>`. */
         internal fun seenKey(deck: DeckChoice): Preferences.Key<Set<String>> =
@@ -207,5 +210,22 @@ class SettingsRepository(
 
     suspend fun setVibrationOn(on: Boolean) {
         dataStore.edit { preferences -> preferences[VIBRATION_KEY] = on }
+    }
+
+    /** When `stats.json` may be asked for again (wall clock, ms), by the last answer's `max-age`; 0 before one. */
+    val statsDueAt: Flow<Long> =
+        dataStore.data
+            .map { preferences -> preferences[STATS_DUE_KEY] ?: 0L }
+            .onEmpty { emit(0L) }
+
+    suspend fun setStatsDueAt(millis: Long) {
+        dataStore.edit { preferences -> preferences[STATS_DUE_KEY] = millis }
+    }
+
+    /** When iOS's background refresh last did its daily work (wall clock, ms); 0 before it did. */
+    suspend fun dailyDoneAt(): Long = dataStore.data.first()[DAILY_DONE_KEY] ?: 0L
+
+    suspend fun setDailyDoneAt(millis: Long) {
+        dataStore.edit { preferences -> preferences[DAILY_DONE_KEY] = millis }
     }
 }
