@@ -15,14 +15,20 @@ import androidx.compose.foundation.interaction.MutableInteractionSource
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.BoxWithConstraints
+import androidx.compose.foundation.layout.BoxWithConstraintsScope
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.WindowInsets
+import androidx.compose.foundation.layout.asPaddingValues
+import androidx.compose.foundation.layout.displayCutout
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.offset
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.systemBars
+import androidx.compose.foundation.layout.union
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.DropdownMenu
@@ -63,10 +69,12 @@ import androidx.compose.ui.graphics.luminance
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.graphics.vector.PathParser
 import androidx.compose.ui.layout.SubcomposeLayout
+import androidx.compose.ui.layout.layout
 import androidx.compose.ui.layout.onGloballyPositioned
 import androidx.compose.ui.layout.onSizeChanged
 import androidx.compose.ui.layout.positionInRoot
 import androidx.compose.ui.platform.LocalDensity
+import androidx.compose.ui.platform.LocalLayoutDirection
 import androidx.compose.ui.platform.LocalViewConfiguration
 import androidx.compose.ui.platform.ViewConfiguration
 import androidx.compose.ui.platform.testTag
@@ -217,6 +225,21 @@ internal object TableSpec {
 
     const val TOP_BAR = 52
 
+    /** The narrowest card that is still readable (dp): about 48 by 67 (task 2882). */
+    const val READABLE_CARD_WIDTH = 48f
+
+    /** Cards narrower than this (dp) have no room to spare: their tilt is kept off the bars too. */
+    const val COMPACT_CARD_WIDTH = 64f
+
+    /** A table lower than this (dp, within the bars) spreads pins that cover each other (task 2882). */
+    const val SHORT_TABLE = 540f
+
+    /**
+     * A table lower than this (dp, under the banner) keeps its cards readable with more columns and
+     * overlapping rows, and deals fewer. Phones stay above it.
+     */
+    const val LOW_TABLE = 400f
+
     /** The sport chips row's height in dp: 48 for the touch targets, and the gap to the cards. */
     const val SPORT_CHIPS = 52
     const val DEAL_MILLIS = 850
@@ -316,8 +339,35 @@ internal data class TableArea(
 
 /** Where the dealt cards go, and how they move as they are dealt. */
 internal object TableGeometry {
-    /** Card width for [count] cards, from the slot height `layoutTable` uses and the column width. */
+    /**
+     * Card width for [count] cards. Cards are never made narrower than
+     * [TableSpec.READABLE_CARD_WIDTH] while one row has the height for it: a table too low for all
+     * of them overlaps its rows instead (task 2882).
+     */
     fun cardWidth(
+        count: Int,
+        area: TableArea,
+    ): Float {
+        val oneRow = (area.height - TableSpec.TOP_CLEAR - area.bottom) / TableSpec.CARD_ASPECT
+        val readable = if (area.height < TableSpec.LOW_TABLE) TableSpec.READABLE_CARD_WIDTH else 1f
+        val floor = minOf(readable, area.width / area.columns - TableSpec.JITTER, oneRow)
+        return maxOf(fittedWidth(count, area), floor).coerceAtLeast(1f)
+    }
+
+    /** Whether [count] cards lie at a readable size on the table, no row over another. */
+    fun readable(
+        count: Int,
+        width: Float,
+        height: Float,
+        fontScale: Float = 1f,
+        bottom: Float = TableSpec.DECK_STRIP,
+    ): Boolean {
+        val columns = columns(width, height, count, fontScale, bottom)
+        return fittedWidth(count, TableArea(width, height, columns, bottom)) >= TableSpec.READABLE_CARD_WIDTH
+    }
+
+    /** The width at which [count] cards fit: from the slot height `layoutTable` uses and the column width. */
+    private fun fittedWidth(
         count: Int,
         area: TableArea,
     ): Float {
@@ -327,7 +377,7 @@ internal object TableGeometry {
         // Neighbours jittered towards each other may overlap by up to one jitter (12dp, about 14%
         // of a phone card), as rows may by the overlap margin.
         val byWidth = area.width / area.columns - TableSpec.JITTER
-        return minOf(byHeight, byWidth, TableSpec.MAX_CARD_WIDTH).coerceAtLeast(1f)
+        return minOf(byHeight, byWidth, TableSpec.MAX_CARD_WIDTH)
     }
 
     /**
@@ -335,7 +385,8 @@ internal object TableGeometry {
      * phone constant (task 419): as many as keep each card at least [TableSpec.MIN_CARD_WIDTH]
      * (grown by a large [fontScale]) wide, but no fewer than three. From four up, the count that
      * gives the biggest cards wins, the fewest columns on a tie: four on a phone, more on a
-     * landscape tablet, where four would leave small cards and wide gaps.
+     * landscape tablet, where four would leave small cards and wide gaps. A table too low to show
+     * them readably on those takes more, narrower columns (task 2882).
      */
     fun columns(
         width: Float,
@@ -343,6 +394,21 @@ internal object TableGeometry {
         count: Int,
         fontScale: Float = 1f,
         bottom: Float = TableSpec.DECK_STRIP,
+    ): Int {
+        val roomy = roomyColumns(width, height, count, fontScale, bottom)
+        val most = (width / (TableSpec.READABLE_CARD_WIDTH + TableSpec.JITTER)).toInt()
+        val fitted = { columns: Int -> fittedWidth(count, TableArea(width, height, columns, bottom)) }
+        val enough = height >= TableSpec.LOW_TABLE || fitted(roomy) >= TableSpec.READABLE_CARD_WIDTH
+        if (enough || most <= roomy) return roomy
+        return (roomy..most).maxBy(fitted)
+    }
+
+    private fun roomyColumns(
+        width: Float,
+        height: Float,
+        count: Int,
+        fontScale: Float,
+        bottom: Float,
     ): Int {
         val minCard = TableSpec.MIN_CARD_WIDTH * fontScale.coerceAtLeast(1f)
         val fit = (width / (minCard + TableSpec.JITTER)).toInt()
@@ -353,7 +419,9 @@ internal object TableGeometry {
     /**
      * How many cards to deal on a [width] by [height] table (task 554): the most, up to
      * [TableSpec.MAX_CARDS], that keep every card at least [TableSpec.ROOMY_CARD_WIDTH] wide (grown
-     * by a large [fontScale]) on the columns [columns] picks for them; never fewer than [baseline].
+     * by a large [fontScale]) on the columns [columns] picks for them; never fewer than [baseline],
+     * except on a table too low to show [baseline] cards readably, which holds as many as it can
+     * (task 2882).
      * Sizes are dp, from the window, never raw pixels.
      */
     fun capacity(
@@ -364,12 +432,17 @@ internal object TableGeometry {
         bottom: Float = TableSpec.DECK_STRIP,
     ): Int {
         if (width <= 0f || height <= 0f) return baseline
+        val low = height < TableSpec.LOW_TABLE && !readable(baseline, width, height, fontScale, bottom)
         val roomy = TableSpec.ROOMY_CARD_WIDTH * fontScale.coerceAtLeast(1f)
-        return ((baseline + 1)..TableSpec.MAX_CARDS)
-            .takeWhile { count ->
-                val columns = columns(width, height, count, fontScale, bottom)
-                cardWidth(count, TableArea(width, height, columns, bottom)) >= roomy
-            }.lastOrNull() ?: baseline
+        return if (low) {
+            (baseline - 1 downTo 1).firstOrNull { readable(it, width, height, fontScale, bottom) } ?: 1
+        } else {
+            ((baseline + 1)..TableSpec.MAX_CARDS)
+                .takeWhile { count ->
+                    val columns = columns(width, height, count, fontScale, bottom)
+                    cardWidth(count, TableArea(width, height, columns, bottom)) >= roomy
+                }.lastOrNull() ?: baseline
+        }
     }
 
     /**
@@ -388,6 +461,9 @@ internal object TableGeometry {
         val rows = rows(count, area)
         val usable = area.height - TableSpec.TOP_CLEAR - area.bottom
         val slot = usable / rows
+        val cardHeight = cardWidth * TableSpec.CARD_ASPECT
+        // Rows too many for the height lie over each other, the last one still above the deck.
+        if (cardHeight > slot && rows > 1) return TableSpec.TOP_CLEAR + row * (usable - cardHeight) / (rows - 1)
         val pitch = minOf(slot, cardWidth * TableSpec.CARD_ASPECT * TableSpec.ROW_PITCH)
         val top = (usable - rows * pitch + (pitch - cardWidth * TableSpec.CARD_ASPECT * TableSpec.OVERLAP_MARGIN)) / 2
         val jitter = y - (TableSpec.TOP_CLEAR + row * slot)
@@ -543,10 +619,21 @@ internal object TableGeometry {
                     val left = placement.x + (columnWidth - cardWidth) / 2
                     val x = insideEdges(left, placement.rotation, cardWidth, area)
                     val y = rowTop(placement.y, placement.row, count, cardWidth, area)
-                    CardBox(x, y, placement.rotation, placement.column, placement.row)
+                    settled(CardBox(x, y, placement.rotation, placement.column, placement.row), cardWidth, area)
                 }
             }
         }
+    }
+
+    /** [box], kept off the bars and the deck when its card is too small to lose any of itself there. */
+    private fun settled(
+        box: CardBox,
+        cardWidth: Float,
+        area: TableArea,
+    ): CardBox {
+        if (cardWidth >= TableSpec.COMPACT_CARD_WIDTH) return box
+        val (x, y) = keepInside(box.x, box.y, box.rotation, cardWidth, area)
+        return box.copy(x = x, y = y)
     }
 
     /** Whether the middle of a card of [cardWidth] in [box] is on the table. */
@@ -695,7 +782,7 @@ internal object TableGeometry {
                     area.bottom,
                     places = total,
                 ).first { it.index == index }
-            boxes +=
+            val box =
                 CardBox(
                     insideEdges(placement.x + (columnWidth - cardWidth) / 2, placement.rotation, cardWidth, area),
                     rowTop(placement.y, placement.row, total, cardWidth, area),
@@ -703,6 +790,7 @@ internal object TableGeometry {
                     slot.first,
                     slot.second,
                 )
+            boxes += settled(box, cardWidth, area)
         }
         return boxes.drop(dealt.size)
     }
@@ -856,6 +944,7 @@ private fun TableWithSheets(
                     onSportChoose = viewModel::chooseSport,
                     onColumns = { viewModel.columns = it },
                     onCapacity = { viewModel.cardCount = it },
+                    onChipsCapacity = { viewModel.chipsCardCount = it },
                     onTableWindow = { viewModel.tableWindow = it },
                     onPinTilts = { viewModel.pinTilts = it },
                     interestActions = interestActions(viewModel, openDeck, onAbout, onSettings) { why = true },
@@ -1027,6 +1116,7 @@ fun TableContent(
     onSportChoose: (String?) -> Unit = {},
     onTableWindow: (TableWindow) -> Unit = {},
     onPinTilts: (Map<String, Float>) -> Unit = {},
+    onChipsCapacity: (Int?) -> Unit = {},
 ) {
     val tilt = rememberTableTilt(enabled = overlay.drift && !reduceMotion)
     val feedback = LocalCardFeedback.current
@@ -1042,7 +1132,14 @@ fun TableContent(
                 onCardClick,
                 onCardHold,
                 onDismissNotice,
-                GridLink(onKeepSlot, onColumns, onCapacity, onKeepSpot, onTableWindow, onPinTilts),
+                GridLink(
+                    onKeepSlot,
+                    onColumns,
+                    CapacityLink(onCapacity, onChipsCapacity),
+                    onKeepSpot,
+                    onTableWindow,
+                    onPinTilts,
+                ),
                 overlay,
             ),
             onSearch,
@@ -1078,36 +1175,10 @@ private fun TableLayers(
     val chips = dealt?.sportChips
     // The chips take room under the top bar, above the banner, and stay (like the banner) under the overlay.
     val chipsClear = if (chips != null) maxOf(TableSpec.SPORT_CHIPS.toFloat(), chipsHeight).dp else 0.dp
-    val bannerClear = (if (banner) (bannerHeight + TableSpec.BANNER_GAP).dp else 0.dp) + chipsClear
-    Box(modifier = modifier.fillMaxSize()) {
+    BoxWithConstraints(modifier = modifier.fillMaxSize()) {
+        val room = topRoom(dealt, chipsClear, bannerHeight)
         TableSurface(TableTokens.surface(darkTheme), Modifier.fillMaxSize())
-        BoxWithConstraints(
-            Modifier.fillMaxSize().safeAreaPadding().padding(top = bannerClear),
-        ) {
-            val width = maxWidth.value
-            val height = maxHeight.value
-            // How many cards the next deal holds, from the window in dp (task 554).
-            val baseline = TableViewModel.cardCount(smallestScreenWidthDp())
-            val fontScale = LocalDensity.current.fontScale
-            val capacity =
-                remember(width, height, baseline, fontScale) {
-                    TableGeometry.capacity(width, height, baseline, fontScale)
-                }
-            LaunchedEffect(capacity) { actions.grid.capacity(capacity) }
-            when (state) {
-                TableUiState.Loading -> {
-                    Unit
-                }
-
-                TableUiState.Empty -> {
-                    EmptyTable(Modifier.align(Alignment.Center))
-                }
-
-                is TableUiState.Dealt -> {
-                    DealtTable(state = state, size = width to height, reduceMotion = reduceMotion, actions = actions)
-                }
-            }
-        }
+        TableBody(state, room, reduceMotion, actions)
         if (offline && overlay.topBar) OfflineNote(Modifier.align(Alignment.BottomStart))
         val deckLabel = dealt?.deck
         if (deckLabel != null && overlay.topBar) {
@@ -1119,6 +1190,7 @@ private fun TableLayers(
             val menu = OverflowState(canReset = learned, canShowBanner = learned && hidden)
             TableBars(
                 dealt?.takeIf { banner },
+                room.bannerFits,
                 menu,
                 onSearch,
                 interestActions,
@@ -1130,6 +1202,96 @@ private fun TableLayers(
             )
         }
     }
+}
+
+/** What lies over the cards: the chips, and the banner unless it gives way. */
+private data class TopRoom(
+    val clear: Dp,
+    val bannerFits: Boolean,
+    /** A window so low that the banner and the note give way, and covered pins are spread. */
+    val short: Boolean,
+)
+
+/** On a short window the banner gives way before the cards do (task 2882). */
+@Composable
+private fun BoxWithConstraintsScope.topRoom(
+    dealt: TableUiState.Dealt?,
+    chipsClear: Dp,
+    bannerHeight: Float,
+): TopRoom {
+    val insets = WindowInsets.systemBars.union(WindowInsets.displayCutout).asPaddingValues()
+    val direction = LocalLayoutDirection.current
+    // The table within the bars, with no chips and no banner.
+    val height = maxHeight - insets.calculateTopPadding() - insets.calculateBottomPadding()
+    val width = maxWidth - insets.calculateLeftPadding(direction) - insets.calculateRightPadding(direction)
+    val banner = dealt?.banner == true
+    val bannerRoom = if (banner) (bannerHeight + TableSpec.BANNER_GAP).dp else 0.dp
+    val short = height.value < TableSpec.SHORT_TABLE
+    val need =
+        maxOf(TableViewModel.cardCount(smallestScreenWidthDp()), dealt?.let { it.places ?: it.dealtCount } ?: 0)
+    val fontScale = LocalDensity.current.fontScale
+    val under = (height - chipsClear - bannerRoom).value
+    val fits = !banner || !short || TableGeometry.readable(need, width.value, under, fontScale)
+    return TopRoom(chipsClear + if (fits) bannerRoom else 0.dp, fits, short)
+}
+
+/** The felt under the top bar, the chips and the banner: the dealt cards and the deck. */
+@Composable
+private fun TableBody(
+    state: TableUiState,
+    room: TopRoom,
+    reduceMotion: Boolean,
+    actions: TableActions,
+) {
+    BoxWithConstraints(
+        Modifier.fillMaxSize().safeAreaPadding().padding(top = room.clear),
+    ) {
+        val width = maxWidth.value
+        val height = maxHeight.value
+        ReportCapacity(state, room.short, width, height, actions.grid)
+        when (state) {
+            TableUiState.Loading -> {
+                Unit
+            }
+
+            TableUiState.Empty -> {
+                EmptyTable(Modifier.align(Alignment.Center))
+            }
+
+            is TableUiState.Dealt -> {
+                DealtTable(state, TableSize(width, height, room.short), reduceMotion, actions)
+            }
+        }
+    }
+}
+
+/**
+ * Tells how many cards the next deal holds, from the window in dp (task 554). A short window has
+ * room for fewer under the sport chips, which may only come with the next deal (task 2882), so it
+ * tells both numbers.
+ */
+@Composable
+private fun ReportCapacity(
+    state: TableUiState,
+    short: Boolean,
+    width: Float,
+    height: Float,
+    grid: GridLink,
+) {
+    val baseline = TableViewModel.cardCount(smallestScreenWidthDp())
+    val fontScale = LocalDensity.current.fontScale
+    val shown = if ((state as? TableUiState.Dealt)?.sportChips != null) TableSpec.SPORT_CHIPS else 0
+    val capacity =
+        remember(width, height, shown, short, baseline, fontScale) {
+            TableGeometry.capacity(width, if (short) height + shown else height, baseline, fontScale)
+        }
+    val under =
+        remember(width, height, shown, short, baseline, fontScale) {
+            val chipped = height + shown - TableSpec.SPORT_CHIPS
+            if (short) TableGeometry.capacity(width, chipped, baseline, fontScale) else null
+        }
+    LaunchedEffect(capacity) { grid.capacity.plain(capacity) }
+    LaunchedEffect(under) { grid.capacity.underChips(under) }
 }
 
 /**
@@ -1173,6 +1335,7 @@ private data class OverflowState(
 @Composable
 private fun TableBars(
     forYou: TableUiState.Dealt?,
+    bannerShown: Boolean,
     menu: OverflowState,
     onSearch: () -> Unit,
     interestActions: TableInterestActions,
@@ -1191,6 +1354,8 @@ private fun TableBars(
             onHide = interestActions.hide,
             modifier =
                 Modifier
+                    // Measured even while it gives way, to know when there is room for it again.
+                    .placedIf(bannerShown)
                     .semantics { traversalIndex = TableSpec.BANNER_ORDER }
                     .safeTopPadding()
                     .padding(start = 12.dp, top = TableSpec.TOP_BAR.dp + chipsClear, end = 12.dp)
@@ -1223,6 +1388,19 @@ private fun TableBars(
     )
 }
 
+private fun Modifier.placedIf(placed: Boolean): Modifier =
+    layout { measurable, constraints ->
+        val content = measurable.measure(constraints)
+        layout(content.width, content.height) { if (placed) content.place(0, 0) }
+    }
+
+/** The table area in dp; [short] is a window so low that pins may have to be spread (task 2882). */
+private data class TableSize(
+    val width: Float,
+    val height: Float,
+    val short: Boolean,
+)
+
 private class TableActions(
     val dealAgain: () -> Unit,
     val cardClick: (String) -> Unit,
@@ -1232,6 +1410,12 @@ private class TableActions(
     val overlay: TableOverlayLink,
 )
 
+/** The cards the window holds, and under the sport chips on a short one (else null). */
+private class CapacityLink(
+    val plain: (Int) -> Unit,
+    val underChips: (Int?) -> Unit,
+)
+
 /**
  * What the table tells its ViewModel about the grid: a pinned card's slot, the column count, and
  * how many cards the window holds (task 554).
@@ -1239,7 +1423,7 @@ private class TableActions(
 private class GridLink(
     val keepSlot: (String, Int) -> Unit,
     val columns: (Int) -> Unit,
-    val capacity: (Int) -> Unit,
+    val capacity: CapacityLink,
     val keepSpot: (String, TableSpot) -> Unit,
     val window: (TableWindow) -> Unit,
     val tilts: (Map<String, Float>) -> Unit,
@@ -1257,11 +1441,12 @@ private enum class NoteSlot { MEASURE, TABLE }
 @Composable
 private fun DealtTable(
     state: TableUiState.Dealt,
-    size: Pair<Float, Float>,
+    size: TableSize,
     reduceMotion: Boolean,
     actions: TableActions,
 ) {
     val note = remember(state.number) { state.notice }
+    val fontScale = LocalDensity.current.fontScale
     SubcomposeLayout { constraints ->
         val loose = constraints.copy(minWidth = 0, minHeight = 0)
         val noteHeight =
@@ -1275,12 +1460,17 @@ private fun DealtTable(
                     }.maxOfOrNull { it.measure(loose).height }
                 }?.toDp()
                 ?.value ?: 0f
-        val bottom =
+        val noted =
             note?.let { maxOf(TableSpec.DECK_STRIP, noteBottom(it) + noteHeight + TableSpec.NOTE_GAP) }
                 ?: TableSpec.DECK_STRIP
+        // The note gives way before the cards do (task 2882).
+        val count = state.places ?: state.dealtCount
+        val room = !size.short || TableGeometry.readable(count, size.width, size.height, fontScale, noted)
+        val bottom = if (room) noted else TableSpec.DECK_STRIP
+        val shown = if (room) state else state.copy(notice = null)
         val table =
             subcompose(NoteSlot.TABLE) {
-                Box(Modifier.fillMaxSize()) { DealtCards(state, size, bottom, reduceMotion, actions) }
+                Box(Modifier.fillMaxSize()) { DealtCards(shown, size, bottom, reduceMotion, actions) }
             }.map { it.measure(constraints) }
         layout(constraints.maxWidth, constraints.maxHeight) { table.forEach { it.place(0, 0) } }
     }
@@ -1296,12 +1486,12 @@ private fun noteBottom(notice: TableNotice): Float =
 @Composable
 private fun DealtCards(
     state: TableUiState.Dealt,
-    size: Pair<Float, Float>,
+    size: TableSize,
     bottom: Float,
     reduceMotion: Boolean,
     actions: TableActions,
 ) {
-    val (width, height) = size
+    val (width, height, short) = size
     // Sized from the window (task 419). Chosen for the deal, so a card put down never reflows the grid.
     val fontScale = LocalDensity.current.fontScale
     // With places (task 2518) they, not the number of cards, set the columns, rows and card size.
@@ -1358,10 +1548,27 @@ private fun DealtCards(
         )
     val moved = rememberMovedCards(state.number)
     KeepDroppedSpots(state.cards.zip(dealt.boxes), CardDrag(cardWidth, area, moved), actions.grid.keepSpot)
-    CardList(state, dealt.boxes, flights, CardDrag(cardWidth, area, moved), deckLeft to deckTop, actions, reduceMotion)
+    val drag = CardDrag(cardWidth, area, moved, rememberSpread(state, dealt.boxes, cardWidth, area, short))
+    CardList(state, dealt.boxes, flights, drag, deckLeft to deckTop, actions, reduceMotion)
     val settle = if (flights.isEmpty()) 0L else (flights.size - 1L) * TableSpec.STAGGER_MILLIS + TableSpec.DEAL_MILLIS
     Notice(state, settle, actions.dismissNotice)
 }
+
+/**
+ * Where the cards lie on a [short] window while pins cover each other (task 2882); else null.
+ * Worked out once for a table and its cards, so a card dropped by hand moves no other.
+ */
+@Composable
+private fun rememberSpread(
+    state: TableUiState.Dealt,
+    boxes: List<CardBox>,
+    cardWidth: Float,
+    area: TableArea,
+    short: Boolean,
+): List<CardBox>? =
+    remember(state.number, area, short, state.cards.map { it.athlete.key }) {
+        if (short) spreadCovered(state.cards, boxes, cardWidth, area) else null
+    }
 
 /** Tells the tilts the pins rest at, which the next deal is planned with (task 2565). */
 @Composable
@@ -1442,7 +1649,19 @@ private class CardDrag(
     val cardWidth: Float,
     val area: TableArea,
     val moved: MovedCards,
-)
+    /** Where cards lie instead while pins cover each other; nothing of it is saved. */
+    val spread: List<CardBox>? = null,
+) {
+    /** Card [index] lies spread, else moved by hand, else at a pin's saved spot, else in [dealt]. */
+    fun frame(
+        index: Int,
+        card: TableCardUi,
+        dealt: CardBox,
+    ): DragFrame {
+        val apart = spread?.getOrNull(index)
+        return DragFrame(apart ?: dealt, cardWidth, area, card.spot.takeIf { card.pinned && apart == null })
+    }
+}
 
 private data class DealLayout(
     val boxes: List<CardBox>,
@@ -1491,7 +1710,7 @@ private fun CardList(
                 val presses = remember { MutableInteractionSource() }
                 val id = card.athlete.key
                 // A pinned card lies where it was last dropped, in this deal or an earlier one (task 555).
-                val frame = DragFrame(dealtBox, drag.cardWidth, drag.area, card.spot.takeIf { card.pinned })
+                val frame = drag.frame(index, card, dealtBox)
                 val box = frame.shown(id, drag.moved)
                 CompositionLocalProvider(LocalViewConfiguration provides holding) {
                     FlyingCard(

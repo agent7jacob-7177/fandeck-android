@@ -84,6 +84,9 @@ import org.jetbrains.compose.resources.stringResource
 
 private object TileSpec {
     const val ASPECT = 1.2f
+
+    /** Below this height (dp) the picker tightens up, so a full row of tiles shows (task 2882). */
+    const val SHORT_PICKER = 440
 }
 
 private val TileShape = RoundedCornerShape(20.dp)
@@ -99,57 +102,72 @@ fun SportPicker(
     onStart: () -> Unit,
     modifier: Modifier = Modifier,
 ) {
-    Column(
+    BoxWithConstraints(
         modifier
             .fillMaxSize()
             .background(MaterialTheme.colorScheme.background)
             .safeAreaPadding()
             .testTag("sport-picker"),
     ) {
-        Column(
-            Modifier
-                .weight(1f)
-                .verticalScroll(rememberScrollState())
-                .tabletWidth()
-                .padding(horizontal = 20.dp, vertical = 24.dp),
-            verticalArrangement = Arrangement.spacedBy(12.dp),
-        ) {
-            Text(
-                text = stringResource(Res.string.sports_picker_title),
-                modifier = Modifier.semantics { heading() },
-                style = MaterialTheme.typography.headlineMedium,
-                fontWeight = FontWeight.Bold,
-                color = MaterialTheme.colorScheme.onBackground,
-            )
-            Text(
-                text = stringResource(Res.string.sports_picker_body),
-                style = MaterialTheme.typography.bodyLarge,
-                color = MaterialTheme.colorScheme.onSurfaceVariant,
-            )
-            SportTiles(selected, onToggle)
-        }
-        Button(
-            onClick = onStart,
-            modifier =
+        val short = maxHeight < TileSpec.SHORT_PICKER.dp
+        Column(Modifier.fillMaxSize()) {
+            Column(
                 Modifier
+                    .weight(1f)
+                    .verticalScroll(rememberScrollState())
                     .tabletWidth()
-                    .fillMaxWidth()
-                    .padding(horizontal = 20.dp, vertical = 16.dp)
-                    .heightIn(min = 56.dp)
-                    .testTag("sport-picker-start"),
-        ) {
-            Text(
-                text =
-                    if (selected.size == 1) {
-                        stringResource(Res.string.sports_picker_start_one)
-                    } else {
-                        stringResource(Res.string.sports_picker_start_many, selected.size)
-                    },
-                style = MaterialTheme.typography.titleMedium,
-                fontWeight = FontWeight.Bold,
-            )
+                    .padding(horizontal = 20.dp, vertical = if (short) 8.dp else 24.dp),
+                verticalArrangement = Arrangement.spacedBy(if (short) 4.dp else 12.dp),
+            ) {
+                Text(
+                    text = stringResource(Res.string.sports_picker_title),
+                    modifier = Modifier.semantics { heading() },
+                    style =
+                        if (short) {
+                            MaterialTheme.typography.titleLarge
+                        } else {
+                            MaterialTheme.typography.headlineMedium
+                        },
+                    fontWeight = FontWeight.Bold,
+                    color = MaterialTheme.colorScheme.onBackground,
+                )
+                // On a short screen the explanation follows the tiles.
+                if (!short) PickerBody()
+                SportTiles(selected, onToggle, short)
+                if (short) PickerBody()
+            }
+            Button(
+                onClick = onStart,
+                modifier =
+                    Modifier
+                        .tabletWidth()
+                        .fillMaxWidth()
+                        .padding(horizontal = 20.dp, vertical = if (short) 4.dp else 16.dp)
+                        .heightIn(min = if (short) 48.dp else 56.dp)
+                        .testTag("sport-picker-start"),
+            ) {
+                Text(
+                    text =
+                        if (selected.size == 1) {
+                            stringResource(Res.string.sports_picker_start_one)
+                        } else {
+                            stringResource(Res.string.sports_picker_start_many, selected.size)
+                        },
+                    style = MaterialTheme.typography.titleMedium,
+                    fontWeight = FontWeight.Bold,
+                )
+            }
         }
     }
+}
+
+@Composable
+private fun PickerBody() {
+    Text(
+        text = stringResource(Res.string.sports_picker_body),
+        style = MaterialTheme.typography.bodyLarge,
+        color = MaterialTheme.colorScheme.onSurfaceVariant,
+    )
 }
 
 /** Screen 2's one-time notice for an existing user: where to switch sports off. Lies at the bottom. */
@@ -318,9 +336,10 @@ private fun SwitchRow(
 private fun SportTiles(
     selected: Set<String>,
     onToggle: (String) -> Unit,
+    short: Boolean = false,
 ) {
     BoxWithConstraints(Modifier.padding(top = 8.dp)) {
-        val tileMinHeight = ((maxWidth - 12.dp) / 2) / TileSpec.ASPECT
+        val tileMinHeight = if (short) 0.dp else ((maxWidth - 12.dp) / 2) / TileSpec.ASPECT
         Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
             Sports.ALL.chunked(2).forEach { row ->
                 Row(Modifier.height(IntrinsicSize.Min), horizontalArrangement = Arrangement.spacedBy(12.dp)) {
@@ -336,6 +355,7 @@ private fun SportTiles(
                                 .weight(1f)
                                 .fillMaxHeight()
                                 .heightIn(min = tileMinHeight),
+                            short,
                         )
                     }
                 }
@@ -351,6 +371,7 @@ private fun SportTile(
     enabled: Boolean,
     onToggle: (String) -> Unit,
     modifier: Modifier = Modifier,
+    short: Boolean = false,
 ) {
     val style = sportStyle(id) ?: return
     val state = stringResource(if (on) Res.string.sports_state_on else Res.string.sports_state_off)
@@ -372,13 +393,16 @@ private fun SportTile(
         contentColor = foreground,
         border = BorderStroke(2.dp, if (on) Color.White.copy(alpha = 0.7f) else style.accent),
     ) {
-        Column(Modifier.fillMaxSize().padding(16.dp), verticalArrangement = Arrangement.SpaceBetween) {
+        Column(
+            Modifier.fillMaxSize().padding(if (short) 10.dp else 16.dp),
+            verticalArrangement = Arrangement.SpaceBetween,
+        ) {
             Row(
                 Modifier.fillMaxWidth(),
                 horizontalArrangement = Arrangement.SpaceBetween,
                 verticalAlignment = Alignment.Top,
             ) {
-                Icon(style.icon, null, Modifier.size(44.dp))
+                Icon(style.icon, null, Modifier.size(if (short) 28.dp else 44.dp))
                 if (on) {
                     Box(
                         Modifier
@@ -390,7 +414,7 @@ private fun SportTile(
                     }
                 }
             }
-            Spacer(Modifier.height(8.dp))
+            Spacer(Modifier.height(if (short) 4.dp else 8.dp))
             Text(
                 text = stringResource(style.longName),
                 style = MaterialTheme.typography.titleMedium,
