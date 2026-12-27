@@ -36,6 +36,7 @@ What runs on a real device or simulator today:
 
 - Android: `app/src/androidTest/.../SmokeTest.kt` (the table appears), on API 26, 30 and 35 (`instrumented.yml`).
 - iOS: `shared/src/iosTest/.../IosPlatformTest.kt` (database, settings, bundled content, date format, bold text), and `scripts/ios-screenshots.sh` (opens table, card, empty search and a search on an iPhone, and fails on a crash). It does not tap anything, and it does not run on iPad.
+- iPhone Duo: `scripts/ios-duo-screenshots.sh` opens table, card and search closed, unfolds and folds again, and fails on a crash or a display that stays black. It runs on pushes to main; look at its pictures for controls under the clock.
 
 ## Running the regression flows
 
