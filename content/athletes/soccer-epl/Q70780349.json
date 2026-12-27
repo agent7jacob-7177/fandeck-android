@@ -44,7 +44,10 @@
       "kind": "club",
       "start": "2020",
       "loan": false,
-      "stats": {}
+      "stats": {
+        "appearances": 100,
+        "goals": 5
+      }
     },
     {
       "team_id": "Q19446",
@@ -108,7 +111,10 @@
       "kind": "national",
       "start": "2024",
       "loan": false,
-      "stats": {}
+      "stats": {
+        "appearances": 3,
+        "goals": 0
+      }
     }
   ],
   "awards": [],
@@ -211,5 +217,6 @@
     "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
   },
   "team": "Everton",
-  "squad_number": 4
+  "squad_number": 4,
+  "stats_revid": 1392672233
 }

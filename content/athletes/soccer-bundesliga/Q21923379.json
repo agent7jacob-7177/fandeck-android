@@ -125,7 +125,10 @@
       "kind": "club",
       "start": "2025-07-01",
       "loan": false,
-      "stats": {}
+      "stats": {
+        "appearances": 0,
+        "goals": 0
+      }
     }
   ],
   "awards": [],
@@ -231,5 +234,6 @@
     "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
   },
   "team": "Borussia Dortmund",
-  "squad_number": 30
+  "squad_number": 30,
+  "stats_revid": 1386776533
 }
