@@ -21,15 +21,20 @@ import com.code7.fandeck.resources.pins_title_numbers
 import com.code7.fandeck.resources.pins_title_update
 import org.jetbrains.compose.resources.StringResource
 import org.jetbrains.compose.resources.getString
+import platform.Foundation.NSDateComponents
+import platform.UserNotifications.UNCalendarNotificationTrigger
 import platform.UserNotifications.UNMutableNotificationContent
 import platform.UserNotifications.UNNotificationRequest
 import platform.UserNotifications.UNNotificationSound
 import platform.UserNotifications.UNUserNotificationCenter
+import kotlin.coroutines.resume
+import kotlin.coroutines.suspendCoroutine
 
 /**
  * The "Pinned cards" alert on iOS, one per athlete (a new one replaces the last), with the same
  * texts as Android's notifier. A tap opens the card; the Unpin action unpins it ([IosNotifications]).
  */
+@Suppress("TooManyFunctions") // one small function per kind of change, as Android's
 internal class IosPinNotifier private constructor(
     private val sports: List<SportConfig>,
     private val texts: Map<StringResource, String>,
@@ -41,34 +46,62 @@ internal class IosPinNotifier private constructor(
         pin: Pin,
         changes: List<StatsChange>,
     ) {
-        val announced = changes.mapNotNull { change -> line(pin.sport, change)?.let { change to it } }
-        if (announced.isEmpty()) return
-        val title =
-            if (announced.any { it.first.isNumber() }) {
-                Res.string.pins_title_numbers
-            } else {
-                Res.string.pins_title_update
-            }
-        val content =
-            UNMutableNotificationContent().apply {
-                setTitle(text(title, pin.name))
-                setBody(announced.joinToString("\n") { it.second })
-                setSound(UNNotificationSound.defaultSound)
-                setCategoryIdentifier(IosNotifications.CATEGORY_PIN)
-                setThreadIdentifier(IosNotifications.CATEGORY_PIN)
-                setUserInfo(
-                    mapOf<Any?, Any>(
-                        IosNotifications.KEY_ATHLETE_ID to pin.athleteId,
-                        IosNotifications.KEY_SPORT to pin.sport,
-                    ),
-                )
-            }
+        val content = content(pin, changes) ?: return
         val request = UNNotificationRequest.requestWithIdentifier(pin.athleteId, content, trigger = null)
         // Without permission iOS drops the request; the badge on the card is still set.
         UNUserNotificationCenter.currentNotificationCenter().addNotificationRequest(
             request,
             withCompletionHandler = null,
         )
+    }
+
+    /**
+     * Has iOS show [post]'s notification at the next 08:00 local time, in place of one already waiting for
+     * [pin]. False when iOS did not take it (no permission, or nothing to name).
+     */
+    suspend fun atMorning(
+        pin: Pin,
+        changes: List<StatsChange>,
+    ): Boolean {
+        val content = content(pin, changes) ?: return false
+        val morning = NSDateComponents()
+        morning.hour = QuietHours.END_HOUR.toLong()
+        morning.minute = 0
+        val trigger = UNCalendarNotificationTrigger.triggerWithDateMatchingComponents(morning, repeats = false)
+        val request = UNNotificationRequest.requestWithIdentifier(pin.athleteId, content, trigger)
+        return suspendCoroutine { continuation ->
+            UNUserNotificationCenter.currentNotificationCenter().addNotificationRequest(request) { error ->
+                continuation.resume(error == null)
+            }
+        }
+    }
+
+    /** The alert for [changes], or null when it names none of them. */
+    private fun content(
+        pin: Pin,
+        changes: List<StatsChange>,
+    ): UNMutableNotificationContent? {
+        val announced = changes.mapNotNull { change -> line(pin.sport, change)?.let { change to it } }
+        if (announced.isEmpty()) return null
+        val title =
+            if (announced.any { it.first.isNumber() }) {
+                Res.string.pins_title_numbers
+            } else {
+                Res.string.pins_title_update
+            }
+        return UNMutableNotificationContent().apply {
+            setTitle(text(title, pin.name))
+            setBody(announced.joinToString("\n") { it.second })
+            setSound(UNNotificationSound.defaultSound)
+            setCategoryIdentifier(IosNotifications.CATEGORY_PIN)
+            setThreadIdentifier(IosNotifications.CATEGORY_PIN)
+            setUserInfo(
+                mapOf<Any?, Any>(
+                    IosNotifications.KEY_ATHLETE_ID to pin.athleteId,
+                    IosNotifications.KEY_SPORT to pin.sport,
+                ),
+            )
+        }
     }
 
     override fun announces(

@@ -199,9 +199,22 @@ Where a task's brief differs, this section counts.
 - **#938 (holding, status).** Section 4, decisions 5, 6 and 12. Port `hold_reason`, `league_from_table` and the row matching of `refresh_spells`; the same cases as `test_refresh_totals.py`.
 - **#939 (live).** First the CPU limit: run the largest golden articles in the deployed object before the route exists. Then the storage: one Durable Object, one KV namespace, nothing with a payment card. #2843 and #2844 must be finished and the refreshed packs published before the first sweep. Alert on `status.json`: no full sweep for 12 hours.
 - **#940 (app).** Section 2, section 3 and decisions 15 to 21. The file gets its own background job; the existing daily job keeps its name and does awards, other sports and live search players, because installed apps have it scheduled with `KEEP`. Both write a pin's snapshot: update only their own part of it, in one transaction. Read `stats_revid` from the packs as optional. iOS decides when background work runs, so an alert can take a day there; the morning alert can be a local notification scheduled for 08:00.
-- **#2863 (background checks and notifications).** #2862 built the fetch, store, merge, alert rule and snapshot parts; nothing calls them yet.
-  - The check: `AppContainer.statsUpdater.fetch()`, then per pin `NumbersAlert.reading(athlete, file)` (null: leave the pin alone), `UserRepository.updateSnapshotNumbers()` and `StatsDiff.diff(update.old, update.new, soccerConfig)`. A null `old` alerts nothing. Without the soccer config no rise is found. `nextCheck` of the result is the time until the next fetch, also after a failure.
-  - The daily check (`PinnedStatsCheck`) still compares and writes the whole snapshot of soccer pack players with `setSnapshot`. It must write awards only for them (`updateSnapshotAwards`), or Wikidata's numbers replace the file's.
-  - A killed process between `updateSnapshotNumbers()` and the notification loses that alert: keep what is to be told before or together with the new snapshot.
-  - `StatsChange.TotalChanged` carries the card's own number. A cup match entered between the infobox edit and the career table edit gives a second alert with the same total; that is accepted.
-  - Not tried yet: a real download, any run on an iPhone or iPad, merge time on a phone (8 ms on a desktop for all packs).
+- **#2863 (background checks and notifications).** Built; section 8.
+
+## 8. On the phone (#2863)
+
+One shared check (`NumbersCheck`): fetch, compare every pin of a soccer pack player that has alerts on, keep what is new with the pin, tell it.
+
+| When | Android | iOS |
+|---|---|---|
+| In the background, only while such a pin exists and soccer is followed | Chain of one-off jobs `stats-check` (network needed): the first at a random offset within 2 hours, each next one `max-age` after the last | The one `BGAppRefreshTask`, asked for after `max-age` |
+| On opening the app, with or without pins | At most once per `max-age` | Same |
+| A new pin | Takes the stored file's numbers at once as its baseline | Same |
+| Night (22:00 to 08:00, the device's clock and zone) | A one-off job `pinned-alerts-morning` for 08:00 | A local notification with a calendar trigger for 08:00, replaced when more changes come |
+
+- **iOS decides when a background refresh runs.** `max-age` is only the earliest time; how often the app is used decides the rest. **An alert on iOS can take a day**, or wait until the app is opened.
+- Android may delay a job while the phone sleeps, so an alert, also the 08:00 one, can come later than planned.
+- **Nothing is lost on the way.** An alert is written with the snapshot that made it (`favorites.pending_alert`, database version 5) and cleared only after it was posted. A process killed in between posts it again, as the same notification.
+- **The daily check** (`pinned-stats`) does the awards of soccer pack players. It leaves their teams and numbers alone once a stored file lists them or their snapshot holds numbers from the packs; before that it compares them with Wikidata as it did.
+- A failed download, a file that does not parse or an unknown `v` leaves the stored file in use.
+- Not tried: a real download from the published address, anything on an iPhone or iPad.

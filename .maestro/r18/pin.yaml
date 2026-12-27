@@ -1,0 +1,21 @@
+appId: com.code7.fandeck
+name: R18 part 1, pin a soccer card with alerts
+tags:
+  - r18
+---
+# Run by scripts/r18-stats-alert.sh, offline, so no downloaded file gets in the way of the test file.
+- runFlow: ../common/launch-clean.yaml
+- longPressOn:
+    id: "table-card-0"
+# Android before 13 has no prompt: run there with -e PERMISSION_PROMPT=none.
+- runFlow:
+    when:
+      true: ${typeof PERMISSION_PROMPT === 'undefined'}
+    commands:
+      - extendedWaitUntil:
+          visible: "Allow"
+          timeout: 20000
+      - tapOn: "Allow"
+- extendedWaitUntil:
+    visible: ".*, pinned, alerts on.*"
+    timeout: 20000

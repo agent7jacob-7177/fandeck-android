@@ -6,8 +6,11 @@ import com.code7.fandeck.data.model.SportConfig
 import com.code7.fandeck.data.model.TeamSpell
 import com.code7.fandeck.data.user.NumbersSource
 import com.code7.fandeck.data.user.PinSnapshot
+import kotlinx.serialization.SerialName
+import kotlinx.serialization.Serializable
 
 /** One stat of a spell now; [delta] is null when the old snapshot had no value. */
+@Serializable
 data class StatValue(
     val key: String,
     val value: Int,
@@ -16,20 +19,30 @@ data class StatValue(
     val changed: Boolean get() = delta != 0
 }
 
+/** One thing that is new for a pin. Serializable: an alert that has to wait is kept with its pin. */
+@Serializable
 sealed interface StatsChange {
+    @Serializable
+    @SerialName("team")
     data class TeamAdded(
         val teamName: String,
     ) : StatsChange
 
+    @Serializable
+    @SerialName("stats")
     data class StatsChanged(
         val teamName: String,
         val stats: List<StatValue>,
     ) : StatsChange
 
+    @Serializable
+    @SerialName("award")
     data class AwardAdded(
         val award: Award,
     ) : StatsChange
 
+    @Serializable
+    @SerialName("career")
     data class CareerStatChanged(
         val scope: String,
         val key: String,
@@ -38,12 +51,81 @@ sealed interface StatsChange {
     ) : StatsChange
 
     /** A soccer card's total of goals or appearances went up ([NumbersAlert]). */
+    @Serializable
+    @SerialName("total")
     data class TotalChanged(
         val key: String,
         val old: Int,
         val new: Int,
     ) : StatsChange {
         val delta: Int get() = new - old
+    }
+
+    companion object {
+        /**
+         * [added] on top of [kept], for one alert that names both: a number that changed again keeps its
+         * oldest old value and its newest new one, and is dropped when it is back where it was. A team or
+         * an award already there is not named twice.
+         */
+        fun merge(
+            kept: List<StatsChange>,
+            added: List<StatsChange>,
+        ): List<StatsChange> {
+            val result = kept.toMutableList()
+            for (change in added) {
+                val at = result.indexOfFirst { it.about == change.about }
+                if (at < 0) {
+                    result += change
+                } else {
+                    val merged = result[at].then(change)
+                    if (merged == null) result.removeAt(at) else result[at] = merged
+                }
+            }
+            return result
+        }
+
+        // What a change is about: two changes of the same thing are one in an alert.
+        private val StatsChange.about: Any
+            get() =
+                when (this) {
+                    is TeamAdded, is AwardAdded -> this
+                    is StatsChanged -> "stats" to teamName
+                    is CareerStatChanged -> Triple("career", scope, key)
+                    is TotalChanged -> "total" to key
+                }
+
+        private fun StatsChange.then(later: StatsChange): StatsChange? =
+            when {
+                this is TotalChanged && later is TotalChanged -> {
+                    copy(new = later.new).takeIf { it.new != it.old }
+                }
+
+                this is CareerStatChanged && later is CareerStatChanged -> {
+                    copy(new = later.new).takeIf { it.new != it.old }
+                }
+
+                this is StatsChanged && later is StatsChanged -> {
+                    copy(stats = sum(stats, later.stats)).takeIf { merged -> merged.stats.any { it.changed } }
+                }
+
+                else -> {
+                    this
+                }
+            }
+
+        private fun sum(
+            earlier: List<StatValue>,
+            later: List<StatValue>,
+        ): List<StatValue> {
+            val before = earlier.associateBy { it.key }
+            val after =
+                later.map { stat ->
+                    val was = before[stat.key] ?: return@map stat
+                    val delta = if (was.delta == null || stat.delta == null) null else was.delta + stat.delta
+                    stat.copy(delta = delta)
+                }
+            return after + earlier.filter { old -> later.none { it.key == old.key } }
+        }
     }
 }
 

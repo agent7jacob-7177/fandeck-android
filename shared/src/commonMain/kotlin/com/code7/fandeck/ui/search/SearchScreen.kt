@@ -3,6 +3,7 @@
 package com.code7.fandeck.ui.search
 
 import androidx.compose.foundation.LocalIndication
+import androidx.compose.foundation.ScrollState
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
@@ -12,7 +13,9 @@ import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.interaction.MutableInteractionSource
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxSize
@@ -25,9 +28,11 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.LazyListScope
+import androidx.compose.foundation.lazy.LazyListState
 import androidx.compose.foundation.lazy.LazyRow
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.lazy.itemsIndexed
+import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.selection.selectable
 import androidx.compose.foundation.selection.selectableGroup
@@ -87,6 +92,7 @@ import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.text.style.TextOverflow
+import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.em
 import androidx.compose.ui.unit.sp
@@ -164,6 +170,16 @@ private object SearchSpec {
     val BadgeVerticalPadding = 2.dp
     val BadgeIconGap = 4.dp
     val BadgeIconSize = 11.dp
+
+    /**
+     * Below this height, left under the status bar and above the keyboard, the search is compact: the
+     * least the normal layout needs to show one whole featured card (bar 60, chips 52, label and
+     * padding 49, card 178).
+     */
+    val CompactBelow = 340.dp
+    val BarTopPadding = 8.dp
+    val CompactBarHeight = 48.dp
+    val CompactBarTopPadding = 4.dp
 }
 
 /**
@@ -234,7 +250,7 @@ fun SearchContent(
                 .semantics { paneTitle = title },
         ) {
             // On a tablet the bar and rows keep a phone's reading width, in the middle.
-            Column(
+            BoxWithConstraints(
                 Modifier
                     .align(Alignment.TopCenter)
                     // Before the width cap: a wide window's side inset takes nothing from the rows.
@@ -243,40 +259,83 @@ fun SearchContent(
                     .fillMaxSize()
                     .imePadding(),
             ) {
-                val showChips = state.status is SearchUiState.Status.Results && state.sports.size > 1
-                SearchBar(state.term, onTermChange, onClose, focus)
-                if (showChips) {
-                    SportChips(
-                        sports = state.sports,
-                        selectedSport = state.selectedSport,
-                        onSelect = onSportSelect,
+                val available = maxHeight
+                val compact = available < SearchSpec.CompactBelow
+                Column(Modifier.fillMaxSize()) {
+                    val showChips = state.status is SearchUiState.Status.Results && state.sports.size > 1
+                    val chipScroll = rememberScrollState()
+                    val chips: @Composable () -> Unit = {
+                        SportChips(state.sports, state.selectedSport, onSportSelect, chipScroll)
+                    }
+                    // Its place in the tree is the same in both layouts, so the field keeps text and focus.
+                    SearchBar(state.term, onTermChange, onClose, focus, compact)
+                    if (showChips && !compact) chips()
+                    SearchResults(
+                        state = state,
+                        actions = CardActions(onHitClick, onCardSpot, onCardHold),
+                        // In a compact layout the chips are the list's first item, and scroll away.
+                        chips = chips.takeIf { showChips && compact },
+                        compact = compact,
+                        height = available,
+                        topPadding =
+                            when {
+                                compact -> 0.dp
+                                showChips -> SearchSpec.ChipRowListTopPadding
+                                else -> SearchSpec.ListTopPadding
+                            },
+                        // Only as tall as its content, so Retry follows it, or stays above the keyboard.
+                        modifier = Modifier.fillMaxWidth().weight(1f, fill = false),
                     )
-                }
-                LazyColumn(
-                    // Only as tall as its content, so Retry follows it, or stays above the keyboard.
-                    modifier = Modifier.fillMaxWidth().weight(1f, fill = false).testTag("search-results-list"),
-                    contentPadding =
-                        PaddingValues(
-                            top = if (showChips) SearchSpec.ChipRowListTopPadding else SearchSpec.ListTopPadding,
-                            bottom = SearchSpec.ListBottomPadding,
-                        ),
-                ) {
-                    status(state.status, state.selectedSport, CardActions(onHitClick, onCardSpot, onCardHold))
-                    item { Box(Modifier.safeBottomPadding()) }
-                }
-                // Outside the list: in landscape the keyboard leaves it too little room to show a button.
-                if (state.status == SearchUiState.Status.Error) {
-                    Button(
-                        onClick = onRetry,
-                        modifier =
-                            Modifier
-                                .safeBottomPadding()
-                                .padding(start = 22.dp, bottom = 4.dp)
-                                .testTag("search-retry-button"),
-                    ) { Text(stringResource(Res.string.search_retry)) }
+                    // Outside the list: in landscape the keyboard leaves it too little room to show a button.
+                    if (state.status == SearchUiState.Status.Error) {
+                        Button(
+                            onClick = onRetry,
+                            modifier =
+                                Modifier
+                                    .safeBottomPadding()
+                                    .padding(start = 22.dp, bottom = 4.dp)
+                                    .testTag("search-retry-button"),
+                        ) { Text(stringResource(Res.string.search_retry)) }
+                    }
                 }
             }
         }
+    }
+}
+
+/**
+ * The scrolling part under the bar. The compact list opens on its first result, with [chips] and the
+ * section label above it, out of view; it has its own scroll position, so the normal one is left alone.
+ */
+@Composable
+private fun SearchResults(
+    state: SearchUiState,
+    actions: CardActions,
+    chips: (@Composable () -> Unit)?,
+    compact: Boolean,
+    height: Dp,
+    topPadding: Dp,
+    modifier: Modifier = Modifier,
+) {
+    val normalList = rememberLazyListState()
+    val compactList = rememberLazyListState()
+    val list: LazyListState = if (compact) compactList else normalList
+    val status = state.status
+    val hasHits = status is SearchUiState.Status.Results && status.filteredHits(state.selectedSport).isNotEmpty()
+    // Past the chips, if any, and the section label.
+    val firstResult = if (hasHits) (if (chips != null) 2 else 1) else 0
+    // The height is a key because the keyboard slides up: the first frames leave nothing to scroll.
+    LaunchedEffect(compact, height, status, state.selectedSport) {
+        if (compact) compactList.scrollToItem(firstResult)
+    }
+    LazyColumn(
+        modifier = modifier.testTag("search-results-list"),
+        state = list,
+        contentPadding = PaddingValues(top = topPadding, bottom = SearchSpec.ListBottomPadding),
+    ) {
+        if (chips != null) item { chips() }
+        status(status, state.selectedSport, actions, compact)
+        item { Box(Modifier.safeBottomPadding()) }
     }
 }
 
@@ -329,15 +388,18 @@ private fun SearchBar(
     onTermChange: (String) -> Unit,
     onClose: () -> Unit,
     focus: Boolean,
+    compact: Boolean,
 ) {
     val colors = MaterialTheme.colorScheme
-    val shape = RoundedCornerShape(SearchSpec.BarHeight / 2)
+    val height = if (compact) SearchSpec.CompactBarHeight else SearchSpec.BarHeight
+    val top = if (compact) SearchSpec.CompactBarTopPadding else SearchSpec.BarTopPadding
+    val shape = RoundedCornerShape(height / 2)
     val field = rememberSearchField(term, onTermChange)
     Row(
         Modifier
-            .padding(start = 10.dp, top = 8.dp, end = 10.dp)
+            .padding(start = 10.dp, top = top, end = 10.dp)
             .fillMaxWidth()
-            .height(SearchSpec.BarHeight)
+            .height(height)
             .background(colors.onBackground.copy(alpha = SearchSpec.BAR_FILL).compositeOver(colors.background), shape)
             .border(1.5.dp, colors.primary, shape)
             .padding(horizontal = 4.dp),
@@ -410,6 +472,7 @@ private fun LazyListScope.status(
     status: SearchUiState.Status,
     selectedSport: String?,
     actions: CardActions,
+    compact: Boolean,
 ) {
     when (status) {
         SearchUiState.Status.Idle -> {
@@ -442,7 +505,7 @@ private fun LazyListScope.status(
         }
 
         is SearchUiState.Status.Results -> {
-            results(status, selectedSport, actions)
+            results(status, selectedSport, actions, compact)
         }
     }
 }
@@ -459,6 +522,7 @@ private fun LazyListScope.results(
     status: SearchUiState.Status.Results,
     selectedSport: String?,
     actions: CardActions,
+    compact: Boolean,
 ) {
     val filtered = status.filteredHits(selectedSport)
     val featured = filtered.filter { it.pack && it.key in status.featuredIds }
@@ -466,35 +530,69 @@ private fun LazyListScope.results(
     if (featured.isEmpty() && live.isEmpty()) {
         item { Message(Res.string.search_empty) }
     }
+    // Compact: the offline note stands over the first result; under the last one it would be out of view.
+    val noteOnTop = status.offline && compact && filtered.isNotEmpty()
     if (featured.isNotEmpty()) {
-        item { SectionLabel(stringResource(Res.string.search_featured, featured.size)) }
-        item {
-            // `.fan`: the cards lie tilted, as dealt, at a fixed size (not stretched to the screen).
-            LazyRow(
-                contentPadding = PaddingValues(horizontal = 32.dp, vertical = 18.dp),
-                horizontalArrangement = Arrangement.spacedBy(22.dp),
-            ) {
-                itemsIndexed(featured, key = { _, hit -> hit.key }) { index, hit ->
-                    // The pack athlete, so the card shows what the table's card shows.
-                    val tilt = if (index % 2 == 0) SearchSpec.TILT_LEFT else SearchSpec.TILT_RIGHT
-                    // A featured hit is a reviewed pack athlete, so a stand-in card carries no "Unreviewed" tag.
-                    ResultCard(
-                        status.athletes[hit.key] ?: hit.toAthlete().copy(reviewed = true),
-                        tilt,
-                        actions,
-                        Modifier.testTag("search-result-$index"),
-                    )
-                }
-            }
-        }
+        featuredResults(featured, status, actions, compact, note = noteOnTop)
     }
     if (live.isNotEmpty()) {
-        item { SectionLabel(stringResource(Res.string.search_live)) }
-        itemsIndexed(live, key = { _, hit -> "${hit.pack}:${hit.key}" }) { index, hit ->
-            HitRow(hit, actions.open, Modifier.testTag("search-live-result-$index"))
+        liveResults(live, actions, note = noteOnTop && featured.isEmpty())
+    }
+    if (status.offline && !noteOnTop) item { Message(Res.string.search_offline) }
+}
+
+/** The featured section: its label, then the cards, or rows in the [compact] layout. */
+private fun LazyListScope.featuredResults(
+    featured: List<SearchHit>,
+    status: SearchUiState.Status.Results,
+    actions: CardActions,
+    compact: Boolean,
+    note: Boolean,
+) {
+    item { SectionLabel(stringResource(Res.string.search_featured, featured.size)) }
+    if (note) item { Message(Res.string.search_offline) }
+    if (compact) {
+        itemsIndexed(featured, key = { _, hit -> hit.key }) { index, hit ->
+            FeaturedRow(status.athlete(hit), actions, Modifier.testTag("search-result-$index"))
+        }
+    } else {
+        item { FeaturedCards(featured, status, actions) }
+    }
+}
+
+private fun LazyListScope.liveResults(
+    live: List<SearchHit>,
+    actions: CardActions,
+    note: Boolean,
+) {
+    item { SectionLabel(stringResource(Res.string.search_live)) }
+    if (note) item { Message(Res.string.search_offline) }
+    itemsIndexed(live, key = { _, hit -> "${hit.pack}:${hit.key}" }) { index, hit ->
+        HitRow(hit, actions.open, Modifier.testTag("search-live-result-$index"))
+    }
+}
+
+/** The pack athlete of a featured [hit], so its card or row shows what the table's card shows. */
+private fun SearchUiState.Status.Results.athlete(hit: SearchHit): Athlete =
+    // A featured hit is a reviewed pack athlete, so a stand-in carries no "Unreviewed" tag.
+    athletes[hit.key] ?: hit.toAthlete().copy(reviewed = true)
+
+/** `.fan`: the cards lie tilted, as dealt, at a fixed size (not stretched to the screen). */
+@Composable
+private fun FeaturedCards(
+    featured: List<SearchHit>,
+    status: SearchUiState.Status.Results,
+    actions: CardActions,
+) {
+    LazyRow(
+        contentPadding = PaddingValues(horizontal = 32.dp, vertical = 18.dp),
+        horizontalArrangement = Arrangement.spacedBy(22.dp),
+    ) {
+        itemsIndexed(featured, key = { _, hit -> hit.key }) { index, hit ->
+            val tilt = if (index % 2 == 0) SearchSpec.TILT_LEFT else SearchSpec.TILT_RIGHT
+            ResultCard(status.athlete(hit), tilt, actions, Modifier.testTag("search-result-$index"))
         }
     }
-    if (status.offline) item { Message(Res.string.search_offline) }
 }
 
 /** `.sl`: a small mint label in capitals. */
@@ -522,6 +620,73 @@ private fun ResultCard(
     modifier: Modifier = Modifier,
 ) {
     var spot by remember { mutableStateOf<CardSpot?>(null) }
+    val open = {
+        spot?.let(actions.spot)
+        actions.open(athlete.key)
+    }
+    HoldToPin(athlete, actions.hold, open) { gestures ->
+        Box(
+            modifier =
+                modifier
+                    .rotate(tilt)
+                    .onGloballyPositioned {
+                        spot = CardSpot(Rect(it.positionInRoot(), it.size.toSize()), rotation = tilt)
+                    }.then(gestures),
+        ) {
+            TableCard(athlete = athlete, width = SearchSpec.CardWidth)
+        }
+    }
+}
+
+/**
+ * A featured hit in the compact layout: name, sport and country on one line, which wraps only when
+ * they do not fit. It taps and holds as its card does.
+ */
+@Composable
+private fun FeaturedRow(
+    athlete: Athlete,
+    actions: CardActions,
+    modifier: Modifier = Modifier,
+) {
+    val colors = MaterialTheme.colorScheme
+    val shape = RoundedCornerShape(SearchSpec.RowCorner)
+    HoldToPin(athlete, actions.hold, { actions.open(athlete.key) }) { gestures ->
+        FlowRow(
+            modifier =
+                modifier
+                    .padding(horizontal = SearchSpec.RowOuterHorizontal, vertical = SearchSpec.RowOuterVertical)
+                    .fillMaxWidth()
+                    .heightIn(min = SearchSpec.Touch)
+                    .background(colors.onBackground.copy(alpha = SearchSpec.ROW_FILL), shape)
+                    .then(gestures)
+                    .padding(horizontal = SearchSpec.RowInnerHorizontal, vertical = SearchSpec.RowInnerVertical),
+            horizontalArrangement = Arrangement.spacedBy(SearchSpec.RowGap),
+            verticalArrangement = Arrangement.Center,
+            itemVerticalAlignment = Alignment.CenterVertically,
+        ) {
+            Text(
+                athlete.name,
+                style = SearchText.Name,
+                color = colors.onBackground,
+                maxLines = 1,
+                overflow = TextOverflow.Ellipsis,
+            )
+            sportStyle(athlete.sport)?.let { HitSportBadge(it) }
+            athlete.countries.firstOrNull()?.let {
+                Text(it, style = SearchText.Description, color = colors.onSurfaceVariant, maxLines = 1)
+            }
+        }
+    }
+}
+
+/** The gestures of a featured hit: [content] puts its modifier on what is tapped or held. */
+@Composable
+private fun HoldToPin(
+    athlete: Athlete,
+    onHold: (Athlete) -> Unit,
+    onOpen: () -> Unit,
+    content: @Composable (Modifier) -> Unit,
+) {
     val presses = remember { MutableInteractionSource() }
     val system = LocalViewConfiguration.current
     val holding =
@@ -531,26 +696,18 @@ private fun ResultCard(
             }
         }
     CompositionLocalProvider(LocalViewConfiguration provides holding) {
-        Box(
-            modifier =
-                modifier
-                    .rotate(tilt)
-                    .onGloballyPositioned {
-                        spot = CardSpot(Rect(it.positionInRoot(), it.size.toSize()), rotation = tilt)
-                    }.holdRing(presses, rememberReduceMotion())
-                    .combinedClickable(
-                        interactionSource = presses,
-                        indication = LocalIndication.current,
-                        onClickLabel = stringResource(Res.string.table_pick_up),
-                        onLongClickLabel = pinActionLabel(LocalPinControl.current.stateOf(athlete.key)),
-                        onLongClick = { actions.hold(athlete) },
-                    ) {
-                        spot?.let(actions.spot)
-                        actions.open(athlete.key)
-                    },
-        ) {
-            TableCard(athlete = athlete, width = SearchSpec.CardWidth)
-        }
+        content(
+            Modifier
+                .holdRing(presses, rememberReduceMotion())
+                .combinedClickable(
+                    interactionSource = presses,
+                    indication = LocalIndication.current,
+                    onClickLabel = stringResource(Res.string.table_pick_up),
+                    onLongClickLabel = pinActionLabel(LocalPinControl.current.stateOf(athlete.key)),
+                    onLongClick = { onHold(athlete) },
+                    onClick = onOpen,
+                ),
+        )
     }
 }
 
@@ -564,6 +721,7 @@ private fun SportChips(
     sports: List<String>,
     selectedSport: String?,
     onSelect: (String?) -> Unit,
+    scroll: ScrollState,
 ) {
     val all = stringResource(Res.string.search_all_sports)
     val filter = stringResource(Res.string.table_sport_filter)
@@ -572,7 +730,7 @@ private fun SportChips(
             Modifier
                 .fillMaxWidth()
                 .padding(top = SearchSpec.ChipRowTopPadding)
-                .horizontalScroll(rememberScrollState())
+                .horizontalScroll(scroll)
                 .selectableGroup()
                 .semantics { contentDescription = filter }
                 .padding(horizontal = SearchSpec.ChipRowHorizontalPadding)

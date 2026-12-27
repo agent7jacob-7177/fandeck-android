@@ -9,6 +9,7 @@ import androidx.test.platform.app.InstrumentationRegistry
 import com.code7.fandeck.data.user.FanDeckDatabase.Companion.MIGRATION_1_2
 import com.code7.fandeck.data.user.FanDeckDatabase.Companion.MIGRATION_2_3
 import com.code7.fandeck.data.user.FanDeckDatabase.Companion.MIGRATION_3_4
+import com.code7.fandeck.data.user.FanDeckDatabase.Companion.MIGRATION_4_5
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.test.runTest
 import org.junit.Assert.assertEquals
@@ -65,7 +66,7 @@ class MigrationTest {
             val db =
                 Room
                     .databaseBuilder(context, FanDeckDatabase::class.java, NAME)
-                    .addMigrations(MIGRATION_1_2, MIGRATION_2_3, MIGRATION_3_4)
+                    .addMigrations(MIGRATION_1_2, MIGRATION_2_3, MIGRATION_3_4, MIGRATION_4_5)
                     .allowMainThreadQueries()
                     .build()
             try {
@@ -100,7 +101,7 @@ class MigrationTest {
             val db =
                 Room
                     .databaseBuilder(context, FanDeckDatabase::class.java, NAME)
-                    .addMigrations(MIGRATION_1_2, MIGRATION_2_3, MIGRATION_3_4)
+                    .addMigrations(MIGRATION_1_2, MIGRATION_2_3, MIGRATION_3_4, MIGRATION_4_5)
                     .allowMainThreadQueries()
                     .build()
             try {
@@ -138,7 +139,7 @@ class MigrationTest {
             val db =
                 Room
                     .databaseBuilder(context, FanDeckDatabase::class.java, NAME)
-                    .addMigrations(MIGRATION_1_2, MIGRATION_2_3, MIGRATION_3_4)
+                    .addMigrations(MIGRATION_1_2, MIGRATION_2_3, MIGRATION_3_4, MIGRATION_4_5)
                     .allowMainThreadQueries()
                     .build()
             try {
@@ -164,6 +165,50 @@ class MigrationTest {
                 assertEquals(listOf<String?>(null, null), pins.map { it.recordedChanges })
                 db.userDao().setRecordedChanges("Q615", "[]")
                 assertEquals("[]", db.userDao().recordedChanges("Q615"))
+            } finally {
+                db.close()
+            }
+        }
+
+    @Test
+    fun migrationFrom4To5KeepsEveryPinAndStartsWithNoAlertWaiting() =
+        runTest {
+            helper.createDatabase(NAME, 4).use { db ->
+                db.execSQL(
+                    "INSERT INTO favorites (athlete_id, name, sport, added_at, notify, snapshot, slot, badge, " +
+                        "spot_x, spot_y, recorded_changes) VALUES " +
+                        "('Q615', 'Lionel Messi', 'soccer', 42, 1, '{}', 5, '+1 goal', 0.25, 0.75, '[]')",
+                )
+            }
+
+            // Validates the migrated tables against 5.json.
+            helper.runMigrationsAndValidate(NAME, 5, true, MIGRATION_4_5).close()
+
+            val context = ApplicationProvider.getApplicationContext<Context>()
+            val db =
+                Room
+                    .databaseBuilder(context, FanDeckDatabase::class.java, NAME)
+                    .addMigrations(MIGRATION_1_2, MIGRATION_2_3, MIGRATION_3_4, MIGRATION_4_5)
+                    .allowMainThreadQueries()
+                    .build()
+            try {
+                val pinned =
+                    Favorite(
+                        "Q615",
+                        "Lionel Messi",
+                        "soccer",
+                        42,
+                        notify = true,
+                        snapshot = "{}",
+                        slot = 5,
+                        badge = "+1 goal",
+                        spotX = 0.25f,
+                        spotY = 0.75f,
+                        recordedChanges = "[]",
+                    )
+                assertEquals(listOf(pinned), db.userDao().favorites().first())
+                db.userDao().update(pinned.copy(pendingAlert = "{}"))
+                assertEquals("{}", db.userDao().find("Q615")?.pendingAlert)
             } finally {
                 db.close()
             }

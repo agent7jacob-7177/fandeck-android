@@ -78,6 +78,8 @@ internal object IosNotifications {
                 MainScope().launch {
                     try {
                         AppGraph.container.userRepository.unpin(link.athleteId)
+                        // Takes back an alert iOS may hold for 08:00, before iOS suspends the app again.
+                        iosNumbersCheck(AppGraph.container).deliver()
                     } finally {
                         done()
                     }

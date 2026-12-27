@@ -70,7 +70,15 @@ class PinnedStatsCheckTest {
                 respond(if (props == "labels") labelsJson else entityJson)
             }
         val api = WikidataApi(WikimediaClient(engine, "1.0", Dispatchers.IO), json)
-        return PinnedStatsCheck(users, api, { sports }, { notifier }, packAthlete ?: { null }, { followed })
+        return PinnedStatsCheck(
+            users,
+            api,
+            { sports },
+            { notifier },
+            FakeMorning(),
+            packAthlete ?: { null },
+            { followed },
+        )
     }
 
     private class FakeNotifier(

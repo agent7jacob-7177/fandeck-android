@@ -3,6 +3,8 @@ package com.code7.fandeck.work
 import com.code7.fandeck.data.model.Athlete
 import com.code7.fandeck.data.model.SportConfig
 import com.code7.fandeck.data.settings.Sports
+import com.code7.fandeck.data.stats.StatsFile
+import com.code7.fandeck.data.user.NumbersSource
 import com.code7.fandeck.data.user.Pin
 import com.code7.fandeck.data.user.PinSnapshot
 import com.code7.fandeck.data.user.UserRepository
@@ -178,25 +180,28 @@ object CareerStatFormat {
  * The daily check of pinned athletes with alerts on, run by WorkManager on Android and by a
  * background refresh task on iOS. The first check of a pin only saves its snapshot.
  *
+ * For soccer pack players it writes the awards only: their numbers come from the packs and `stats.json`
+ * ([NumbersCheck]). Until a `stats.json` that lists a player has been stored, and their snapshot holds
+ * numbers from the packs, it compares that player's teams and numbers from Wikidata as before.
+ *
  * @param sports suspends until the content index is loaded.
  * @param notifier the platform's notifier for the sports' stat labels.
  * @param packAthlete returns the installed pack athlete (used for `career_stats`, which Wikidata lacks).
  * @param followed the sports the user follows; pins of other sports are not checked.
+ * @param statsFile the stored `stats.json`.
+ * @param morning what keeps an alert until 08:00 when it is night.
  */
 class PinnedStatsCheck(
     private val users: UserRepository,
     private val wikidata: WikidataApi,
     private val sports: suspend () -> List<SportConfig>,
     private val notifier: suspend (List<SportConfig>) -> PinNotifier,
-    private val packAthlete: (String) -> Athlete?,
+    private val morning: MorningAlerts,
+    private val packAthlete: (String) -> Athlete? = { null },
     private val followed: suspend () -> Set<String> = { Sports.ALL.toSet() },
+    private val statsFile: () -> StatsFile? = { null },
 ) {
-    constructor(
-        users: UserRepository,
-        wikidata: WikidataApi,
-        sports: suspend () -> List<SportConfig>,
-        notifier: suspend (List<SportConfig>) -> PinNotifier,
-    ) : this(users, wikidata, sports, notifier, { null })
+    private val alerts = PinAlerts(users, morning, followed) { notifier(sports()) }
 
     /** Runs the check; false when it has to be tried again (the request failed). */
     suspend fun run(): Boolean {
@@ -207,10 +212,12 @@ class PinnedStatsCheck(
     }
 
     private suspend fun apply(current: Map<String, PinSnapshot>) {
+        alerts.deliver()
         // Read the pins again: one may have been removed or re-enabled while the request ran.
         val pins = watched()
         val notifier = notifier(sports())
         current.forEach { (id, snapshot) -> pins[id]?.let { check(it, snapshot, notifier) } }
+        alerts.deliver()
     }
 
     // A pin of a sport that is switched off is not checked; it is again when the sport is on.
@@ -248,27 +255,58 @@ class PinnedStatsCheck(
         current: PinSnapshot,
         notifier: PinNotifier,
     ) {
-        val old = pin.snapshot
-        // A career that is suddenly empty is a broken item; keep what was known.
-        if (old != null && current.isEmpty) return
-        // When Wikidata returns no teams/awards while the pack still supplies career_stats, keep the old teams/awards.
-        val next =
-            if (old != null && current.teams.isEmpty() && current.awards.isEmpty()) {
-                // The version stays too: the next full answer is still compared by the rules of the old one.
-                current.copy(teams = old.teams, awards = old.awards, awardsVersion = old.awardsVersion)
-            } else {
+        // Which parts are written is decided on the snapshot as it is inside the write: the check of the
+        // numbers may have written it since this one started.
+        users.updateSnapshot(pin.athleteId, { notifier.news(pin, it.old, it.new, soccer = null) }) { old ->
+            if (awardsOnly(pin, old)) awards(old, current) else whole(old, current)
+        }
+    }
+
+    // A snapshot with numbers from the packs never goes back to Wikidata's, whatever became of the file.
+    private fun awardsOnly(
+        pin: Pin,
+        old: PinSnapshot?,
+    ): Boolean =
+        pin.sport == Sports.SOCCER &&
+            (old?.numbersFrom == NumbersSource.PACK || listed(packAthlete(pin.athleteId)))
+
+    private fun listed(athlete: Athlete?): Boolean =
+        athlete?.sport == Sports.SOCCER && statsFile()?.players?.containsKey(athlete.id) == true
+
+    // Null writes nothing. An answer without teams and awards is a broken item; keep what was known.
+    private fun awards(
+        old: PinSnapshot?,
+        current: PinSnapshot,
+    ): PinSnapshot? =
+        if (old != null && current.teams.isEmpty() && current.awards.isEmpty()) {
+            null
+        } else {
+            (old ?: PinSnapshot()).copy(awards = current.awards, awardsVersion = current.awardsVersion)
+        }
+
+    private fun whole(
+        old: PinSnapshot?,
+        current: PinSnapshot,
+    ): PinSnapshot? =
+        when {
+            old == null -> {
                 current
             }
-        if (old == next) return
-        if (old != null) {
-            val changes = StatsDiff.diff(old, next)
-            if (changes.isNotEmpty()) {
-                notifier.post(pin, changes)
-                users.recordChanges(pin.athleteId, changes.filter { notifier.announces(pin, it) })
-                val badge = notifier.badge(changes)
-                if (badge.isNotEmpty()) users.setBadge(pin.athleteId, badge)
+
+            // A career that is suddenly empty is a broken item; keep what was known.
+            current.isEmpty -> {
+                null
+            }
+
+            // When Wikidata returns no teams/awards while the pack still supplies career_stats, keep the old
+            // teams/awards. The version stays too: the next full answer is still compared by the rules of
+            // the old one.
+            current.teams.isEmpty() && current.awards.isEmpty() -> {
+                current.copy(teams = old.teams, awards = old.awards, awardsVersion = old.awardsVersion)
+            }
+
+            else -> {
+                current
             }
         }
-        users.setSnapshot(pin.athleteId, next)
-    }
 }

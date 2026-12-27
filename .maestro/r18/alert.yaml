@@ -1,0 +1,29 @@
+appId: com.code7.fandeck
+name: R18 part 2, a rise in stats.json reaches the card and the notification shade
+tags:
+  - r18
+---
+# Run by scripts/r18-stats-alert.sh after it has put the second test file in place.
+- launchApp:
+    stopApp: true
+# The card's badge is part of its spoken name.
+- extendedWaitUntil:
+    visible: ".*, pinned, alerts on.*\\+1 goals.*"
+    timeout: 60000
+# By night (22:00 to 08:00 on the device) nothing may sound; the script passes NIGHT=yes then.
+- swipe:
+    start: "50%,0%"
+    end: "50%,90%"
+- runFlow:
+    when:
+      true: ${NIGHT != 'yes'}
+    commands:
+      - extendedWaitUntil:
+          visible: ".* has new numbers"
+          timeout: 20000
+- runFlow:
+    when:
+      true: ${NIGHT == 'yes'}
+    commands:
+      - assertNotVisible: ".* has new numbers"
+- back
