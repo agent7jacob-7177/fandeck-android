@@ -52,7 +52,8 @@ MAX_APPS = 10
 TEAM_WORDS = frozenset(
     "ac afc as bc bk ca cd cf cfc club clube de del do fc ff fk fsv if la ld national football futbol calcio soccer rc sc "
     "sco sd sk ssc sv team the tsg ud vfb vfl men mens women womens association".split())
-TEAM_ALIASES = {"canadian": "canada", "czechia": "czech republic", "crvena zvezda": "red star belgrade"}
+TEAM_ALIASES = {"canadian": "canada", "czechia": "czech republic", "crvena zvezda": "red star belgrade",
+                "buxoro": "bukhara", "viciebsk": "vitebsk", "al-nasser": "al-nasr"}
 LETTERS = str.maketrans({"ø": "o", "Ø": "O", "ı": "i", "ł": "l", "Ł": "L", "đ": "d", "ß": "ss", "æ": "ae", "’": "'"})
 
 
