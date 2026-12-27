@@ -156,7 +156,9 @@ class NumbersCheck(
         watched.forEach { pin ->
             val athlete = content.packAthlete(pin.athleteId) ?: return@forEach
             val numbers = NumbersAlert.reading(athlete, file) ?: return@forEach
-            users.updateSnapshotNumbers(pin.athleteId, numbers) { notifier.news(pin, it.old, it.new, soccer) }
+            alerts.keeping {
+                users.updateSnapshotNumbers(pin.athleteId, numbers) { notifier.news(pin, it.old, it.new, soccer) }
+            }
         }
         alerts.deliver()
     }
