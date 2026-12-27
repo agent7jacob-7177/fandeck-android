@@ -16,10 +16,8 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.heightIn
-import androidx.compose.foundation.layout.navigationBarsPadding
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
-import androidx.compose.foundation.layout.statusBarsPadding
 import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.selection.toggleable
@@ -77,6 +75,9 @@ import com.code7.fandeck.resources.sports_state_off
 import com.code7.fandeck.resources.sports_state_on
 import com.code7.fandeck.ui.feedback.FeedbackEvent
 import com.code7.fandeck.ui.feedback.LocalCardFeedback
+import com.code7.fandeck.ui.layout.safeAreaPadding
+import com.code7.fandeck.ui.layout.safeBottomPadding
+import com.code7.fandeck.ui.layout.safeTopPadding
 import com.code7.fandeck.ui.layout.tabletWidth
 import com.code7.fandeck.ui.theme.sportStyle
 import org.jetbrains.compose.resources.stringResource
@@ -102,8 +103,7 @@ fun SportPicker(
         modifier
             .fillMaxSize()
             .background(MaterialTheme.colorScheme.background)
-            .statusBarsPadding()
-            .navigationBarsPadding()
+            .safeAreaPadding()
             .testTag("sport-picker"),
     ) {
         Column(
@@ -159,7 +159,7 @@ fun SportsNotice(
     onGotIt: () -> Unit,
     modifier: Modifier = Modifier,
 ) {
-    Box(modifier.fillMaxSize().navigationBarsPadding().padding(16.dp), contentAlignment = Alignment.BottomCenter) {
+    Box(modifier.fillMaxSize().safeBottomPadding().padding(16.dp), contentAlignment = Alignment.BottomCenter) {
         Surface(
             modifier = Modifier.tabletWidth().fillMaxWidth().testTag("sports-notice"),
             shape = RoundedCornerShape(24.dp),
@@ -205,7 +205,7 @@ fun SportsSettingsScreen(
     onVibrationChange: (Boolean) -> Unit = {},
 ) {
     PlaySelectWhenSoundsComeOn(soundsOn)
-    Column(modifier.fillMaxSize().background(MaterialTheme.colorScheme.background).statusBarsPadding()) {
+    Column(modifier.fillMaxSize().background(MaterialTheme.colorScheme.background).safeTopPadding()) {
         Row(Modifier.fillMaxWidth().tabletWidth(), verticalAlignment = Alignment.CenterVertically) {
             val back = stringResource(Res.string.about_back)
             Box(
@@ -232,7 +232,7 @@ fun SportsSettingsScreen(
                 .verticalScroll(rememberScrollState())
                 .tabletWidth()
                 .padding(start = 20.dp, end = 20.dp, bottom = 24.dp)
-                .navigationBarsPadding(),
+                .safeBottomPadding(),
             verticalArrangement = Arrangement.spacedBy(12.dp),
         ) {
             Text(

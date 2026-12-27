@@ -9,10 +9,8 @@ import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.heightIn
-import androidx.compose.foundation.layout.navigationBarsPadding
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
-import androidx.compose.foundation.layout.statusBarsPadding
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.Icon
@@ -62,6 +60,8 @@ import com.code7.fandeck.resources.about_wikipedia_link
 import com.code7.fandeck.resources.about_wikipedia_name
 import com.code7.fandeck.resources.app_name
 import com.code7.fandeck.ui.card.openSafely
+import com.code7.fandeck.ui.layout.safeBottomPadding
+import com.code7.fandeck.ui.layout.safeTopPadding
 import com.code7.fandeck.ui.layout.tabletWidth
 import org.jetbrains.compose.resources.stringResource
 
@@ -76,7 +76,7 @@ fun AboutScreen(
     onBack: () -> Unit,
     modifier: Modifier = Modifier,
 ) {
-    Column(modifier.fillMaxSize().background(MaterialTheme.colorScheme.background).statusBarsPadding()) {
+    Column(modifier.fillMaxSize().background(MaterialTheme.colorScheme.background).safeTopPadding()) {
         Row(Modifier.fillMaxWidth().tabletWidth(), verticalAlignment = Alignment.CenterVertically) {
             val back = stringResource(Res.string.about_back)
             Box(
@@ -103,7 +103,7 @@ fun AboutScreen(
                 .verticalScroll(rememberScrollState())
                 .tabletWidth()
                 .padding(horizontal = 20.dp)
-                .navigationBarsPadding(),
+                .safeBottomPadding(),
             verticalArrangement = Arrangement.spacedBy(12.dp),
         ) {
             Header(versionName)
