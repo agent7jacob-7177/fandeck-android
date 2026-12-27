@@ -274,6 +274,9 @@ def _validate_athlete(athlete: dict, path: str | Path) -> list[str]:
     if "all_competitions" in athlete:
         problems.extend(_validate_all_competitions(athlete, path))
 
+    if "stats_revid" in athlete and not _is_positive_int(athlete["stats_revid"]):
+        problems.append(f"{path}: 'stats_revid' must be a positive integer")
+
     # career_stats (optional, non-soccer sports; DATA_FORMAT 5b)
     if "career_stats" in athlete:
         problems.extend(_validate_career_stats(athlete, path))

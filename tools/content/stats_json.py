@@ -66,12 +66,17 @@ def _spell(team: dict) -> dict:
     return out
 
 
+def pack_revid(athlete: dict) -> int:
+    """The newest revision the pack's numbers were read from, 0 without one."""
+    return max((athlete.get("all_competitions") or {}).get("revid") or 0, athlete.get("stats_revid") or 0)
+
+
 def record(athlete: dict) -> dict:
     """One player's entry: club and senior national spells (not youth), and the all-competitions block."""
     out: dict = {}
     block = athlete.get("all_competitions")
-    if block and block.get("revid"):
-        out["revid"] = block["revid"]
+    if pack_revid(athlete):
+        out["revid"] = pack_revid(athlete)
     spells = [_spell(t) for t in athlete.get("teams", []) if t["kind"] in ("club", "national")]
     if spells:
         out["teams"] = spells
@@ -113,10 +118,10 @@ def watch_list(athletes: dict[str, dict]) -> dict[str, str]:
 def merge(athlete: dict, entry: dict | None, names: dict[str, str]) -> dict:
     """The athlete the phone shows and compares: the pack's, or with the file's numbers when those are newer.
 
-    The file wins only when its revid is higher than the pack's (a pack without one counts as 0). Numbers, spells
-    and their date always come from one side.
+    The file wins only when its revid is higher than the pack's: the higher one of `all_competitions.revid` and
+    `stats_revid`, 0 without either. Numbers, spells and their date always come from one side.
     """
-    if not entry or entry.get("revid", 0) <= (athlete.get("all_competitions") or {}).get("revid", 0):
+    if not entry or entry.get("revid", 0) <= pack_revid(athlete):
         return athlete
     spells = [t for t in athlete.get("teams", []) if t["kind"] not in ("club", "national")]
     for s in entry.get("teams", []):
