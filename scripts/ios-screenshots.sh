@@ -35,9 +35,6 @@ xcrun simctl bootstatus "$UDID" -b >/dev/null
 xcrun simctl spawn "$UDID" defaults write com.apple.keyboard.preferences DidShowContinuousPathIntroduction -bool true
 xcrun simctl status_bar "$UDID" override --time "9:41" --batteryState charged --batteryLevel 100 \
   --cellularBars 4 --wifiBars 3 || true
-# Fresh install every run: the simulator is reused, so remove the last run's app and its data first.
-xcrun simctl uninstall "$UDID" "$BUNDLE_ID" >/dev/null 2>&1 || true
-xcrun simctl install "$UDID" "$APP"
 
 # A bundled athlete (app/src/main/assets/content/soccer/pack.json) for the lifted card.
 CARD_ID="${CARD_ID:-Q11571}"
@@ -57,7 +54,7 @@ shot() { # name, route
 }
 
 # First a start that is not kept: it downloads the other sports' packs, so the table shows all six.
-xcrun simctl launch "$UDID" "$BUNDLE_ID" -screen table >/dev/null
+ios_sim_install "$UDID" "$APP" "$BUNDLE_ID" -screen table
 sleep "${PACK_WAIT:-40}"
 shot table table
 shot card "card/$CARD_ID"

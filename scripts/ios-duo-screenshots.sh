@@ -42,8 +42,6 @@ echo "Simulator: iPhone Duo ($UDID)"
 xcrun simctl boot "$UDID"
 xcrun simctl bootstatus "$UDID" -b >/dev/null
 xcrun simctl spawn "$UDID" defaults write com.apple.keyboard.preferences DidShowContinuousPathIntroduction -bool true
-xcrun simctl uninstall "$UDID" "$BUNDLE_ID" >/dev/null 2>&1 || true
-xcrun simctl install "$UDID" "$APP"
 
 fold() { # degrees: 0 closed, 180 open; fails when the simulator does not report the angle back
   xcrun simctl spawn "$UDID" "$TMP/hinge_helper" set "$1" 10 || { echo "FAIL: the simulator did not fold to $1"; exit 1; }
@@ -80,7 +78,7 @@ shot() { # name, display in use: primary (closed) or primary-1 (open); the other
 STARTED="$(date '+%Y-%m-%d %H:%M:%S')"
 fold 0
 # A start that is not kept: it downloads the other sports' packs.
-xcrun simctl launch "$UDID" "$BUNDLE_ID" -screen table >/dev/null
+ios_sim_install "$UDID" "$APP" "$BUNDLE_ID" -screen table
 sleep "${PACK_WAIT:-40}"
 for route in table "card/${CARD_ID:-Q11571}" search/Ronaldo; do
   name="${route%%/*}"
