@@ -410,47 +410,36 @@ It runs these steps, which can also be done by hand:
 **Tablet/iPad:** nothing extra.
 **Covered by:** `StatsCheckWorkerTest`, `StatsCheckScheduleTest`, `PinAlertsTest`, `StatsChangeMergeTest`, `MigrationTest`. Nothing covers the iOS code. Flows: `.maestro/r18/`.
 
-### R19. Foldables: inner, cover, and partial-fold journeys (full)
+### R19. Foldables: fold and unfold under the running app (full)
 
-**Data:** bundled only. Android: a foldable AVD (pixel_9_pro_fold) with `hw.sensor.hinge=yes`. iOS: iPhone Duo simulator with hinge_helper.
+**Data:** bundled soccer only (the script switches the other five sports off and turns airplane mode on).
 
-Android, on a foldable AVD:
-
-```
-scripts/fold-walk.sh
-```
-
-It runs these steps, which can also be done by hand:
-
-1. **Inner → cover → inner:** unfold (hinge 180°), verify the table and cards; fold to cover (0°), verify the table survives; unfold back, verify the table and cards are intact.
-2. **Open card on inner, then fold:** tap a card to open it, verify the card overlay, pin button, and year faces; fold to cover while open, verify the card remains; unfold back, verify the card is still open and usable; close the card.
-3. **Partial folds (Fold inner):** hinge at 120° and 60°, verify the table shows cards at each angle; return to 180°.
-4. **Moved pins survive fold/unfold:** pin 4 cards, fold to cover and back, verify all pins remain.
-5. **Search with keyboard at 474×524 dp:** set `wm size 948x1048; wm density 2.0`, tap `table-search-button`, type a term, verify results appear with the keyboard open; fold/unfold while search is open, verify search survives.
-6. **Five quick fold/unfold changes:** fold and unfold 5 times rapidly; verify no crash, no stuck card, no new deal.
-
-iPhone Duo (iOS):
+Android, on a foldable AVD with `hw.sensor.hinge=yes` (a book-style one, for example Pixel 9 Pro Fold), with `python3`:
 
 ```
-scripts/ios-duo-screenshots.sh   # runs on pushes to main; check the pictures
+scripts/fold-walk.sh <avd> [output folder]
 ```
 
-The existing Duo flow opens the table, opens a card, opens search, folds, and unfolds again. Add the following checks to its pictures:
-- The clock/Wi-Fi column at the right does not cover the menu button or search (Bug A from task 2884 probe).
-- The cover screen shows the table with readable cards.
-- Folding and unfolding does not crash and the display does not stay black.
+It builds the debug APK (or takes `APK=`), starts the emulator without a window, passes the first-start sport picker, and stops the emulator at the end. A fold is `adb emu sensor set hinge-angle0 <0|90|180>`, read back from `cmd device_state` and the size of the display that is on. `STEPS="2 4"` runs only those steps. It exits non-zero if any check fails. Run it under an emulator lease; a full run takes about 10 minutes.
 
-**Expected**
-- The table, cards, pins, open card, year faces, and search survive every fold/unfold transition.
-- No crash, no stuck card, no new deal, no second pick-up sound caused by the fold change.
-- At 474×524 dp the search button (`table-search-button`) is reachable and results are readable.
-- Pinned card positions are preserved across folds.
+Steps 1 to 3 use the AVD's own cover and also a flip phone's cover (`wm size 948x1048`, `wm density 320`: 474x524 dp).
 
-**Platform:** Android uses the emulator's hinge sensor via QEMU monitor (`hinge_angle <0-180>`). iOS uses hinge_helper to simulate the Duo's closed/open states.
+1. **Table:** inner, cover, inner: the same cards on each, none cut off by the screen edge or less than a quarter showing; back on the inner screen every card is where it was.
+2. **Open card with a year selected:** the same card and year after folding and after unfolding.
+3. **Moved pins:** four cards pinned by a hold and dragged by hand, folded in the same deal: every card on the cover, at least a quarter of each showing, the four still pinned; back on the inner screen every card is where it was (one vertical shift of the whole table is allowed and printed).
+4. **Search** (flip cover only): a typed term and the keyboard open; the term and the first result are whole above the keyboard, after folding and unfolding, twice; a result opens on the cover and on the inner screen.
+5. **Half-folded** (90 degrees), from open and from shut: the same cards in the same places, the deck, search and menu there, a card opens.
+6. **Five quick fold and unfold changes:** the same process, the same cards in the same places (no new deal).
+
+No crash of the app in the whole walk.
+
+iPhone Duo: `scripts/ios-duo-screenshots.sh` (runs on pushes to main) takes table, open card and search, closed, open and closed again, and fails on a crash or a display that stays black. The pictures are judged by eye.
+
+**Expected:** all of the above. Not checked by the script: the pick-up sound, touches near the cover cameras, a real device, TalkBack.
 
 **Tablet/iPad:** nothing extra.
 
-**Covered by:** `TableSmallWindowTest` (JVM tests for small windows), `scripts/fold-walk.sh` (Android foldable AVD), `scripts/ios-duo-screenshots.sh` (iPhone Duo). No Maestro flow covers foldables yet.
+**Covered by:** `TableSmallWindowTest` and the foldable screenshot tests (JVM), `scripts/fold-walk.sh` (Android). No Maestro flow covers foldables.
 
 ## Smoke checklist
 
@@ -464,7 +453,7 @@ The existing Duo flow opens the table, opens a card, opens search, folds, and un
 | R17 | Moved pins | JVM tests | Maestro on Android, plus the rotation script; iOS by the reviewer |
 | R13-R16 | Picker, filter, one card per sport, Settings | JVM tests | Full run, Maestro (`full` tag, network) |
 | R18 | Near-real-time alerts | JVM tests | Full run, `scripts/r18-stats-alert.sh` on Android; iOS by the reviewer |
-| R19 | Foldables | JVM tests (small window) | `scripts/fold-walk.sh` on foldable AVD; iOS Duo: `scripts/ios-duo-screenshots.sh` |
+| R19 | Foldables | JVM tests (small window) | Full run, `scripts/fold-walk.sh` on a foldable AVD; iOS Duo by the reviewer, from the pictures |
 
 Any crash in a smoke journey blocks the build.
 
