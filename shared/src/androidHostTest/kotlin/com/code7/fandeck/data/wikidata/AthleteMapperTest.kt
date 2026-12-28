@@ -227,7 +227,23 @@ class AthleteMapperTest {
         assertEquals(TeamKind.YOUTH, AthleteMapper.teamKind("Spain U21"))
         assertEquals(TeamKind.NATIONAL, AthleteMapper.teamKind("India national cricket team"))
         assertEquals(TeamKind.CLUB, AthleteMapper.teamKind("FC Barcelona"))
+        assertEquals(TeamKind.CLUB, AthleteMapper.teamKind("FC Barcelona B"))
         assertEquals(TeamKind.CLUB, AthleteMapper.teamKind("Nationals Park Rangers"))
+
+        // Non-senior national sides
+        assertEquals(TeamKind.YOUTH, AthleteMapper.teamKind("Scotland B national football team"))
+        assertEquals(TeamKind.YOUTH, AthleteMapper.teamKind("Ghana A' national football team"))
+        assertEquals(TeamKind.YOUTH, AthleteMapper.teamKind("Ghana A’ national football team"))
+        assertEquals(TeamKind.YOUTH, AthleteMapper.teamKind("Turkey A2 national football team"))
+        assertEquals(TeamKind.YOUTH, AthleteMapper.teamKind("England national association football C team"))
+        assertEquals(TeamKind.YOUTH, AthleteMapper.teamKind("Germany national football B team"))
+
+        // Senior national sides that must stay national
+        assertEquals(TeamKind.NATIONAL, AthleteMapper.teamKind("Brazil men's national football team"))
+        assertEquals(TeamKind.NATIONAL, AthleteMapper.teamKind("Algeria men's national football team"))
+        assertEquals(TeamKind.NATIONAL, AthleteMapper.teamKind("Czech Republic national football team"))
+        assertEquals(TeamKind.NATIONAL, AthleteMapper.teamKind("Costa Rica national football team"))
+        assertEquals(TeamKind.NATIONAL, AthleteMapper.teamKind("Argentina national football team"))
     }
 
     @Test

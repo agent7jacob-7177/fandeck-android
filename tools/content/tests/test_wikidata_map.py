@@ -77,7 +77,23 @@ def test_team_kind_from_label():
     assert wm.team_kind("Spain U21") == "youth"
     assert wm.team_kind("India national cricket team") == "national"
     assert wm.team_kind("FC Barcelona") == "club"
+    assert wm.team_kind("FC Barcelona B") == "club"
     assert wm.team_kind("Nationals Park Rangers") == "club"
+
+    # Non-senior national sides
+    assert wm.team_kind("Scotland B national football team") == "youth"
+    assert wm.team_kind("Ghana A' national football team") == "youth"
+    assert wm.team_kind("Ghana A’ national football team") == "youth"
+    assert wm.team_kind("Turkey A2 national football team") == "youth"
+    assert wm.team_kind("England national association football C team") == "youth"
+    assert wm.team_kind("Germany national football B team") == "youth"
+
+    # Senior national sides that must stay national
+    assert wm.team_kind("Brazil men's national football team") == "national"
+    assert wm.team_kind("Algeria men's national football team") == "national"
+    assert wm.team_kind("Czech Republic national football team") == "national"
+    assert wm.team_kind("Costa Rica national football team") == "national"
+    assert wm.team_kind("Argentina national football team") == "national"
 
 
 def test_deprecated_and_novalue_statements_are_ignored():
