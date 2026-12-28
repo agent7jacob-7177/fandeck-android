@@ -1,0 +1,62 @@
+appId: com.code7.fandeck
+name: R6 Deal again and move cards
+tags:
+  - full
+---
+- runFlow: common/launch-clean.yaml
+# Record the first card of the initial deal (bundled soccer deck has 60 athletes).
+- copyTextFrom:
+    childOf:
+      id: "table-card-0"
+    text: ".*, .*"
+- evalScript: ${output.first0 = maestro.copiedText.split(',')[0]}
+
+# Tap the deck: unseen athletes come first, so the first card does not repeat right away.
+- tapOn:
+    id: "table-deck"
+- runFlow: common/deal-settled.yaml
+- assertVisible:
+    id: "table-card-0"
+- assertNotVisible: "${output.first0}.*, Soccer.*"
+
+# Deal once more.
+- tapOn:
+    id: "table-deck"
+- runFlow: common/deal-settled.yaml
+- assertVisible:
+    id: "table-card-9"
+
+# Drag an unpinned card, including toward/past the table edge.
+- copyTextFrom:
+    childOf:
+      id: "table-card-0"
+    text: ".*, .*"
+- evalScript: ${output.dragged = maestro.copiedText.split(',')[0]}
+- swipe:
+    from:
+      id: "table-card-0"
+    direction: UP
+- swipe:
+    from:
+      text: "${output.dragged}.*, Soccer.*"
+    direction: LEFT
+# Dragging must not pick the card up.
+- assertNotVisible:
+    id: "card-close-button"
+# The card stayed inside the table, is on top, and can still be tapped open and closed.
+- tapOn: "${output.dragged}.*, Soccer.*"
+- extendedWaitUntil:
+    visible:
+      id: "card-close-button"
+    timeout: 10000
+- tapOn:
+    id: "card-close-button"
+- runFlow: common/card-is-down.yaml
+
+# Dealing again replaces the unpinned card (it does not keep its dragged spot).
+- tapOn:
+    id: "table-deck"
+- runFlow: common/deal-settled.yaml
+- assertVisible:
+    id: "table-card-9"
+- assertNotVisible: "${output.dragged}.*, Soccer.*"

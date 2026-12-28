@@ -1,0 +1,83 @@
+appId: com.code7.fandeck
+name: R8 Download a pack and play its deck
+tags:
+  - full
+onFlowComplete:
+  - runFlow: common/go-online.yaml
+---
+- runFlow: common/launch-clean-all.yaml
+- runFlow: common/wait-chips.yaml
+
+# Open Choose deck -> Soccer -> World Cup 2026 and deal it (downloads the pack on first deal).
+- tapOn:
+    id: "table-overflow-button"
+- tapOn: "Choose deck"
+- extendedWaitUntil:
+    visible: "Choose a deck"
+    timeout: 10000
+- scrollUntilVisible:
+    element:
+      id: "deck-group-soccer"
+- tapOn:
+    id: "deck-group-soccer"
+- scrollUntilVisible:
+    element:
+      id: "deck-option-soccer-wc2026"
+- tapOn:
+    id: "deck-option-soccer-wc2026"
+- tapOn:
+    id: "deck-done-button"
+- extendedWaitUntil:
+    visible:
+      id: "table-deck-note"
+    timeout: 120000
+- runFlow: common/deal-settled.yaml
+- assertVisible: ".*, Soccer.*"
+
+# Pick one team from World Cup 2026 via the deck note.
+- tapOn:
+    id: "table-deck-note"
+- extendedWaitUntil:
+    visible:
+      id: "deck-team-1"
+    timeout: 10000
+- tapOn:
+    id: "deck-team-1"
+- tapOn:
+    id: "deck-done-button"
+- extendedWaitUntil:
+    notVisible: "Choose a deck"
+    timeout: 30000
+- runFlow: common/deal-settled.yaml
+- assertVisible:
+    id: "table-deck-note"
+- assertVisible: ".*, Soccer.*"
+
+# Restart offline: the deck choice and cards survive.
+- runFlow: common/go-offline.yaml
+- stopApp
+- launchApp:
+    stopApp: true
+- extendedWaitUntil:
+    visible:
+      id: "table-card-0"
+    timeout: 30000
+- runFlow: common/deal-settled.yaml
+- assertVisible:
+    id: "table-deck-note"
+- assertVisible: ".*, Soccer.*"
+
+# Switch back to the default deck ("All star players" / "Featured").
+- tapOn:
+    id: "table-deck-note"
+- extendedWaitUntil:
+    visible:
+      id: "deck-option-0"
+    timeout: 10000
+- tapOn:
+    id: "deck-option-0"
+- tapOn:
+    id: "deck-done-button"
+- runFlow: common/deal-settled.yaml
+- assertNotVisible:
+    id: "table-deck-note"
