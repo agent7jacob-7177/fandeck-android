@@ -5,11 +5,11 @@
 | | Players |
 |---|---|
 | Soccer players in the packs, article read | 3681 |
-| Corrected | 609 |
-| Left alone | 1324 |
+| Corrected | 613 |
+| Left alone | 1320 |
 | Not examined: club open in the pack, no open senior row in the infobox | 49 |
 
-1579 spells added, 739 old spells given an end or a start. A second run changes nothing.
+1453 spells added, 748 old spells given an end or a start. A second run changes nothing.
 
 ## 20 random corrected players (seed 3071)
 
@@ -365,7 +365,6 @@ Spells are `years club appearances/goals`; `→` is a loan, `-` is not in the pa
 | Cristian Rivero | Q99539115 | the pack has no senior club at all: a missing career, not an out-of-date club |
 | Cristian Volpato | Q109924046 | Roma 2021–2023: two open spells of the pack fit this one row |
 | Cyriaque Irié | Q133808438 | the pack has no senior club at all: a missing career, not an out-of-date club |
-| Cédric Kipré | Q33129919 | → Charleroi (loan): its item Q19585 is named Royal Charleroi S.C., which the watcher would not match |
 | César Huerta | Q50820392 | → Tapatío (loan): its item Q920604 is named C.D. Guadalajara Reserves and Academy, which the watcher would not match |
 | César Samudio | Q114216100 | open spell Costa del Este F.C.: 2 of 2 infobox rows of the club fit (the pack's spell has no start) |
 | César Tárrega | Q110268348 | the pack has no senior club at all: a missing career, not an out-of-date club |
@@ -378,7 +377,7 @@ Spells are `years club appearances/goals`; `→` is a loan, `-` is not in the pa
 | Dani Lorenzo | Q109943647 | the pack has no senior club at all: a missing career, not an out-of-date club |
 | Dani Martínez | Q139785191 | the pack has no senior club at all: a missing career, not an out-of-date club |
 | Dani Requena | Q118903035 | 2 open club rows: Villarreal, → Levante (loan) |
-| Daniel Armando Ríos | Q22162748 | → Coras (loan): its item Q1191700 is named Coras de Tepic, which the watcher would not match |
+| Daniel Armando Ríos | Q22162748 | Nashville SC 2019–2022: the pack has 2020-2021 |
 | Daniel Ballard | Q56588154 | open spell Arsenal F.C.: 0 of 1 infobox rows of the club fit starting 2018 |
 | Daniel Elfadli | Q114413857 | 2 open club rows: Hamburger SV, → LASK (loan) |
 | Daniel James | Q30689579 | Leeds United 2021–: the pack's spell has other years |
@@ -809,7 +808,6 @@ Spells are `years club appearances/goals`; `→` is a loan, `-` is not in the pa
 | Kevin | Q110056642 | the pack has no senior club at all: a missing career, not an out-of-date club |
 | Khayal Aliyev | Q127417992 | the pack has no senior club at all: a missing career, not an out-of-date club |
 | Khulumani Ndamane | Q137299823 | the pack has no senior club at all: a missing career, not an out-of-date club |
-| Kieran Tierney | Q19888012 | a new spell and one of the pack are one club under two Wikidata items |
 | Kike Barja | Q32236556 | open spell Basque Country regional football team: 0 of 0 infobox rows of the club fit starting 2025 |
 | Kike Salass | Q113894431 | the pack has no senior club at all: a missing career, not an out-of-date club |
 | Kiliann Sildillia | Q108077699 | the pack has no senior club at all: a missing career, not an out-of-date club |
@@ -905,7 +903,6 @@ Spells are `years club appearances/goals`; `→` is a loan, `-` is not in the pa
 | Manuel Ángel | Q119454675 | the pack has no senior club at all: a missing career, not an out-of-date club |
 | Marc Pubill | Q110220404 | open spell CE Manresa: 0 of 0 infobox rows of the club fit (the pack's spell has no start) |
 | Marc Santos | Q141106447 | the pack has no senior club at all: a missing career, not an out-of-date club |
-| Marcelo Saracchi | Q20994301 | a new spell and one of the pack are one club under two Wikidata items |
 | Marco Grüll | Q61869848 | career total does not fit: table has 242 league matches, infobox 390 |
 | Marcus Ingvartsen | Q16514253 | career total does not fit: table has 263 league matches, infobox 288 |
 | Maren Haile-Selassie | Q35020759 | → Chicago Fire (loan) 2023: the pack's spell has other years |
@@ -1359,7 +1356,6 @@ Spells are `years club appearances/goals`; `→` is a loan, `-` is not in the pa
 | Valentín Gómez | Q111914282 | the pack has no senior club at all: a missing career, not an out-of-date club |
 | Van Parker | Q141198263 | 2 open club rows: Real Salt Lake, Real Monarchs |
 | Vanja Drkušić | Q94685046 | 2 open club rows: Zenit Saint Petersburg, → Espanyol (loan) |
-| Vanja Milinković-Savić | Q17517223 | → SPAL (loan): its item Q13385 is named Ars et Labor Ferrara Calcio, which the watcher would not match |
 | Vasco Sousa | Q108033782 | the pack has no senior club at all: a missing career, not an out-of-date club |
 | Veljko Milosavljević | Q123150301 | the pack has no senior club at all: a missing career, not an out-of-date club |
 | Veljko Simić | Q18358589 | career total does not fit: table has 228 league matches, infobox 304 |

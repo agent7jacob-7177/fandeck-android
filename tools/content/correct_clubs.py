@@ -140,7 +140,7 @@ def plan(athlete: dict, box: dict, year: int, items: dict, names: dict, labels: 
 
     add, seen = [], []
     for row in rows:
-        if row["n"] <= min(anchors) or row["n"] > current["n"]:
+        if row["n"] <= min(anchors) or row["n"] > current["n"] or row["n"] in anchors:  # an anchor is a closed spell
             continue
         span = years(row)
         if span is None:
