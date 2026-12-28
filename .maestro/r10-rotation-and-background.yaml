@@ -1,0 +1,96 @@
+appId: com.code7.fandeck
+name: R10 Rotation, window size and background
+tags:
+  - full
+onFlowComplete:
+  - setOrientation: PORTRAIT
+---
+- runFlow: common/launch-clean.yaml
+- copyTextFrom:
+    childOf:
+      id: "table-card-0"
+    text: ".*, .*"
+- evalScript: ${output.card0 = maestro.copiedText.split(',')[0]}
+
+# 1. Rotate on the table: the same deal survives.
+- setOrientation: LANDSCAPE_LEFT
+- waitForAnimationToEnd:
+    timeout: 5000
+- assertVisible: "${output.card0}.*, Soccer.*"
+- assertVisible:
+    id: "table-deck"
+- setOrientation: PORTRAIT
+- waitForAnimationToEnd:
+    timeout: 5000
+- assertVisible: "${output.card0}.*, Soccer.*"
+
+# 2. Rotate with a card lifted on a year face.
+- tapOn:
+    id: "table-card-0"
+- extendedWaitUntil:
+    visible:
+      id: "card-year-1"
+    timeout: 10000
+- scrollUntilVisible:
+    element:
+      id: "card-year-1"
+    direction: DOWN
+- tapOn:
+    id: "card-year-1"
+- extendedWaitUntil:
+    visible:
+      id: "card-back-to-today-button"
+    timeout: 10000
+- setOrientation: LANDSCAPE_LEFT
+- waitForAnimationToEnd:
+    timeout: 5000
+- assertVisible:
+    id: "card-close-button"
+- assertVisible:
+    id: "card-year-1"
+- assertNotVisible: "Tap a year to turn the card to it"
+- setOrientation: PORTRAIT
+- waitForAnimationToEnd:
+    timeout: 5000
+- assertVisible:
+    id: "card-back-to-today-button"
+- tapOn:
+    id: "card-close-button"
+- runFlow: common/card-is-down.yaml
+
+# 3. Rotate with search open and a typed query.
+- tapOn:
+    id: "table-search-button"
+- inputText: "messi"
+- extendedWaitUntil:
+    visible:
+      id: "search-result-0"
+    timeout: 15000
+- setOrientation: LANDSCAPE_LEFT
+- waitForAnimationToEnd:
+    timeout: 5000
+- assertVisible:
+    id: "search-field"
+- assertVisible:
+    id: "search-result-0"
+- setOrientation: PORTRAIT
+- waitForAnimationToEnd:
+    timeout: 5000
+- tapOn:
+    id: "search-back-button"
+- assertNotVisible:
+    id: "search-field"
+
+# 4. Background the app and return: the same deal is still on the table.
+- runFlow:
+    when:
+      platform: Android
+    commands:
+      - pressKey: HOME
+- launchApp:
+    stopApp: false
+- extendedWaitUntil:
+    visible: "${output.card0}.*, Soccer.*"
+    timeout: 15000
+- assertVisible:
+    id: "table-deck"

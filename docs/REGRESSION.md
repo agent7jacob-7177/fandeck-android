@@ -3,7 +3,7 @@
 Critical user journeys to check on Android and iOS. Written for release 1.1 (six sports, the one-button pin).
 
 - **Smoke** (R1, R2, R3, R4, R5, R17): run on every build, on one Android phone and one iPhone.
-- **Full** (all of R1-R19): run before a release, on the four devices below. R13-R16 are Maestro flows tagged `full` (not `smoke`): R13, R14 and R15 need the network, because the star packs of the five new sports are downloaded, not bundled.
+- **Full** (all of R1-R19): run before a release, on the four devices below. R6-R10 and R13-R16 are Maestro flows tagged `full` (not `smoke`): R8, R13, R14 and R15 need the network, because the star and World Cup 2026 packs are downloaded, not bundled.
 
 Smoke uses bundled data only, so a network fault at Wikimedia or GitHub Pages can't fail a build. To keep it so, the smoke flows switch the five new sports off in the first-start picker (`common/launch-clean.yaml`), which leaves the bundled soccer deck.
 
@@ -40,7 +40,7 @@ What runs on a real device or simulator today:
 
 ## Running the regression flows
 
-The smoke journeys (R1-R5 and R17) and the full-run journeys R13-R16 are [Maestro](https://maestro.mobile.dev) 2.13 flows in `.maestro/`, one set of YAML for Android and iOS. Install Maestro once with `curl -fsSL https://get.maestro.mobile.dev | bash`. The flows clear the app's data.
+The smoke journeys (R1-R5 and R17) and the full-run journeys R6-R10 and R13-R16 are [Maestro](https://maestro.mobile.dev) 2.13 flows in `.maestro/`, one set of YAML for Android and iOS. Install Maestro once with `curl -fsSL https://get.maestro.mobile.dev | bash`. The flows clear the app's data.
 
 Android (a booted emulator or device):
 
@@ -48,7 +48,7 @@ Android (a booted emulator or device):
 ./gradlew assembleDebug
 adb install -r app/build/outputs/apk/debug/*.apk
 maestro test --include-tags smoke .maestro/    # R1-R5 and R17, bundled data only
-maestro test --include-tags full .maestro/     # R13-R16, needs the network (several minutes each)
+maestro test --include-tags full .maestro/     # R6-R10 and R13-R16; R8 and R13-R15 need the network
 ```
 
 The tablet is the AVD `tu_tablet35` (2560 x 1600). Reset any leftover `adb shell wm size` / `wm density` override before a run: a landscape phone size left on it makes the window 337 dp high, and the keyboard then covers the results.
@@ -65,7 +65,10 @@ maestro test .maestro/
 What the flows do not check:
 
 - iOS runs online (a flow cannot switch the simulator's network off), so R1 and R4's offline messages are only checked on Android.
-- R5: the dropped card is only checked to be in reach; what a deal does with it is R17. The "Pinned · alerts on/off" line is checked only under the open card's button: it shows for 2 s, which is shorter than a Maestro hold. Holding a search result, the permission "Don't allow" and "blocked in system settings" paths, and the 20-pin limit are by hand.
+- R5: the dropped card is only checked to be in reach; what a deal does with it is R17. The "Pinned · alerts on/off" line is checked only under the open card's button: it shows for 2 s, which is shorter than a Maestro hold. Holding a search result, the "blocked in system settings" path and the 20-pin limit are by hand ("Don't allow" is R9).
+- R6: that no athlete repeats until the whole deck was shown is checked only for the first card of the first two deals (the rule itself is in `DealerTest`).
+- R8: that a team's deck holds that team only, and the "Unreviewed" tags, are not checked (`DecksTest`, `TableDeckViewModelTest`).
+- R6-R10 have run on an Android phone and tablet, not yet on iOS.
 - R13-R16 do not check the one-time notice for an existing user (it needs an upgrade, see R12), the values on the cards (they change daily; only the labels), photos, sounds or vibration (R16 checks the switches only), or league packs.
 - R14: the search filter is checked with the term "ar" (it is in star players' names of all six sports); a change of the packs may need another term.
 - Layout points: blur, clipping, keyboard cover, card counts above ten.
@@ -166,7 +169,7 @@ Test ids are `Modifier.testTag` names in kebab case, prefixed by screen (`table-
 - After the new deal and after the restart the pinned card is on the table with its alerts state.
 - Unpinning shows "Unpinned" with Undo; Undo restores the pin and its state.
 
-**Also check by hand:** holding a search result; refusing the permission ("Pinned without alerts", snackbar "Settings"); notifications blocked in system settings; the 21st pin is refused ("You can pin up to 20 cards"); the dropped card's position after the deal and restart.
+**Also check by hand:** holding a search result; the snackbar "Settings" after refusing the permission (the refusal itself is R9); notifications blocked in system settings; the 21st pin is refused ("You can pin up to 20 cards"); the dropped card's position after the deal and restart.
 **Platform:** the permission dialog is Android 13+ and iOS. The flow taps the button "Allow" on both. On older Android (the API 26 smoke run) there is no dialog: run R5 and R17 with `maestro test -e PERMISSION_PROMPT=none`.
 **Tablet/iPad:** nothing extra. Rotate after dropping a card: it stays on the same part of the table, fully visible.
 **Covered by:** `PinStepperTest`, `PinHostTest`, `PinButtonScreenshotTest`, `CardOverlayTest`, `TableSpotTest`, `UserRepositoryTest`, `TableViewModelTest`.
@@ -185,7 +188,8 @@ Test ids are `Modifier.testTag` names in kebab case, prefixed by screen (`table-
 
 **Platform:** the same on both. Cards drift slightly when the device tilts (motion sensor, device only).
 **Tablet/iPad:** cards fill the window without large empty bands, and none is clipped.
-**Covered by:** `DealerTest`, `TableLayoutTest`, `TableGeometryTest`, `TableScreenTest`, `TableDragScreenshotTest`, `TableTiltTest`.
+**Covered by:** `DealerTest`, `TableLayoutTest`, `TableGeometryTest`, `TableScreenTest`, `TableDragScreenshotTest`, `TableTiltTest`. Flow: `.maestro/r6-deal-and-move.yaml`.
+**Still by hand:** flight animation smoothness, reduce motion (R11), tilt drift on a physical device, and checking tablet card spacing for large empty bands or clipping.
 
 ### R7. Interests: personalised deal, explanation, reset
 
@@ -203,7 +207,8 @@ Test ids are `Modifier.testTag` names in kebab case, prefixed by screen (`table-
 
 **Platform:** the same on both.
 **Tablet/iPad:** banner and sheet are centred; the banner covers no card.
-**Covered by:** `InterestSheetTest`, `InterestScoreTest`, `InterestRepositoryTest`, `DealerTest`, `InterestSheetScreenshotTest`.
+**Covered by:** `InterestSheetTest`, `InterestScoreTest`, `InterestRepositoryTest`, `DealerTest`, `InterestSheetScreenshotTest`. Flow: `.maestro/r7-interests.yaml`.
+**Still by hand:** checking that most dealt cards match the learned position or team, and on tablet that the banner and sheet are centred without covering any card.
 
 ### R8. Download a pack and play its deck
 
@@ -222,7 +227,8 @@ Test ids are `Modifier.testTag` names in kebab case, prefixed by screen (`table-
 
 **Platform:** the first download differs, see step 1.
 **Tablet/iPad:** the deck sheet is centred in both orientations.
-**Covered by:** `ContentUpdaterTest`, `ExtraPacksTest`, `LeaguePacksTest`, `DecksTest`, `DeckSheetTest`, `TableDeckViewModelTest`, `DeckScreenshotTest`. No test runs the scheduled update itself.
+**Covered by:** `ContentUpdaterTest`, `ExtraPacksTest`, `LeaguePacksTest`, `DecksTest`, `DeckSheetTest`, `TableDeckViewModelTest`, `DeckScreenshotTest`. Flow: `.maestro/r8-download-pack.yaml`. No test runs the scheduled update itself.
+**Still by hand:** failed or partial download leaving previous content working, duplicate athlete deduplication across packs, and iOS background-refresh first download.
 
 ### R9. Pinned-card alerts and notification actions
 
@@ -241,7 +247,8 @@ Test ids are `Modifier.testTag` names in kebab case, prefixed by screen (`table-
 
 **Platform:** Android asks for the permission on API 33 and later only, and has a "Pinned cards" channel. iOS asks the first time, and the system chooses when the background check runs. No alert sounds from 22:00 to 08:00 (R18).
 **Tablet/iPad:** nothing extra.
-**Covered by:** `PinHostTest`, `PinnedStatsWorkerTest`, `PinnedStatsScheduleTest`, `StatsDiffTest`, `MainActivityTest`, `NavHostTest` (linked card). Nothing covers the iOS notification code.
+**Covered by:** `PinHostTest`, `PinnedStatsWorkerTest`, `PinnedStatsScheduleTest`, `StatsDiffTest`, `MainActivityTest`, `NavHostTest` (linked card). Flow: `.maestro/r9-pin-permission-denied.yaml` (the permission-denied path; allow is covered by R5). Nothing covers the iOS notification code.
+**Still by hand:** turning notifications off in system settings ("Settings" snackbar / "Open notification settings"), a real Wikidata change alert (covered on Android debug builds by R18 `scripts/r18-stats-alert.sh`), tapping the alert or "Unpin" from the shade with the app closed, 22:00-08:00 quiet hours, and iOS notifications.
 
 ### R10. Rotation, window size and tablet layout
 
@@ -257,7 +264,8 @@ Test ids are `Modifier.testTag` names in kebab case, prefixed by screen (`table-
 
 **Platform:** iPad supports all four orientations; iPhone has no upside-down.
 **Tablet/iPad:** this journey matters most here. Also run it on a phone in landscape.
-**Covered by:** `TabletScreenshotTest`, `TableScreenshotTest` (tablet cases), `TableGeometryTest`, `TableSpotTest`. No test rotates or resizes a running app.
+**Covered by:** `TabletScreenshotTest`, `TableScreenshotTest` (tablet cases), `TableGeometryTest`, `TableSpotTest`. Flow: `.maestro/r10-rotation-and-background.yaml`. No test resizes a running app.
+**Still by hand:** rotating with the "Unpinned" snackbar showing, Android split screen and iPad Split View / Stage Manager resizing (and verifying the new card count applies on the next deal), and checking by eye that nothing is cut off or off screen.
 
 ### R11. Accessibility and appearance
 
@@ -276,7 +284,8 @@ Test ids are `Modifier.testTag` names in kebab case, prefixed by screen (`table-
 
 **Platform:** screen reader behaviour must be checked on iOS by hand; the semantics tests are Android only.
 **Tablet/iPad:** nothing extra.
-**Covered by:** `CardOverlayA11yScreenshotTest`, `TableA11yScreenshotTest`, `SearchA11yScreenshotTest`, `SheetsA11yScreenshotTest`, `LargeTextScreenshotTest`, `ContrastTest`, `MotionTest`.
+**Covered by:** `CardOverlayA11yScreenshotTest`, `TableA11yScreenshotTest`, `SearchA11yScreenshotTest`, `SheetsA11yScreenshotTest`, `LargeTextScreenshotTest`, `ContrastTest`, `MotionTest`. No Maestro flow (system-level accessibility and theme settings).
+**Still by hand:** all four steps on a device (largest font size, TalkBack / VoiceOver navigation, reduce motion / remove animations, and light / dark theme switching).
 
 ### R12. Upgrade keeps the user's data
 
@@ -291,7 +300,8 @@ Test ids are `Modifier.testTag` names in kebab case, prefixed by screen (`table-
 
 **Platform:** Android: `adb install -r`. iOS: `xcrun simctl install` over the existing app, or a TestFlight update.
 **Tablet/iPad:** nothing extra.
-**Covered by:** `MigrationTest` (database 1 to 3), `SettingsRepositoryTest`, `ContentRepositoryTest`.
+**Covered by:** `MigrationTest` (database 1 to 3), `SettingsRepositoryTest`, `ContentRepositoryTest`. No Maestro flow (a store or `adb install -r` / `xcrun simctl install` upgrade over an earlier build cannot be run from a single-APK flow).
+**Still by hand:** all steps on a device or simulator using the previous release build followed by the new build.
 
 ### R13. Sports picker and Settings (full)
 
@@ -452,6 +462,8 @@ iPhone Duo: `scripts/ios-duo-screenshots.sh` (runs on pushes to main) takes tabl
 | R3 | Search and open | JVM tests. iOS: search screenshot | Taps on a device |
 | R4 | Offline search and cards | JVM tests | All on a device |
 | R5 | Pin (three states), keep, unpin | JVM tests | Maestro on Android; iOS by the reviewer |
+| R6-R10 | Deal/move, interests, pack download, permission denied, rotation/background | JVM tests | Full run, Maestro (`full` tag; R8 needs network) + manual checks noted per journey |
+| R11-R12 | Accessibility/appearance, store/build upgrade | JVM tests (a11y, screenshots, migrations) | All by hand on device/simulator |
 | R17 | Moved pins | JVM tests | Maestro on Android, plus the rotation script; iOS by the reviewer |
 | R13-R16 | Picker, filter, one card per sport, Settings | JVM tests | Full run, Maestro (`full` tag, network) |
 | R18 | Near-real-time alerts | JVM tests | Full run, `scripts/r18-stats-alert.sh` on Android; iOS by the reviewer |
