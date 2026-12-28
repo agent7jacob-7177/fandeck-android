@@ -101,6 +101,27 @@ describe("a transfer", () => {
     expect(held(read(old, box("Sample")))).toBe("new club Sample: no Wikidata item");
   });
 
+  // John Egan, whose open spell in the file ended in 2016: two clubs lie between it and the open row.
+  const later = (between: string) => `{{Infobox football biography
+| years1 = 2023–2024 | clubs1 = [[Old FC]] | caps1 = 60 | goals1 = 9
+| years2 = 2024–2026 | clubs2 = ${between} | caps2 = 30 | goals2 = 3
+| years3 = 2026– | clubs3 = [[Real Sample|Sample]] | caps3 = 2 | goals3 = 1
+}}`;
+
+  it("is held, without a lookup, when a club in between is not in the file", () => {
+    const text = later("[[Middle Town F.C.|Middle Town]]");
+    expect(newClubLink(old.teams!, text, 2026, NAMES)).toBeNull();
+    expect(held(read(old, text))).toBe("new club Sample: Middle Town (2024–2026) before it is not in the file");
+  });
+
+  it("is taken when the row in between is a loan, a reserve side or already in the file", () => {
+    const known: Entry = { revid: 6, teams: [...old.teams!, { i: "Q2", s: "2024", e: "2026", a: 30, g: 3 }] };
+    for (const [entry, between] of [[old, "→ [[Middle Town F.C.]] (loan)"], [old, "[[Old FC B]]"], [known, "[[New FC]]"]] as const) {
+      expect(published(read(entry, later(between), club))?.teams?.slice(0, 2)).toEqual(
+        [{ i: "Q1", s: "2023", e: "2024", a: 55, g: 8 }, { i: "Q50", s: "2026", a: 2, g: 1 }]);
+    }
+  });
+
   it("is none when the link leads to the old club", () => {
     expect(held(read(old, wikitext, { id: "Q1", title: "Old FC" }))).toBe("Old FC: the infobox row is Sample 2/1");
   });

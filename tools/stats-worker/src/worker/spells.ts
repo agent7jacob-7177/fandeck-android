@@ -3,6 +3,7 @@
 
 import { clubSpell, type ClubSpell } from "../career";
 import { parseInfobox, type ClubEntry, type InfoboxResult } from "../infobox";
+import { isSeniorTeam } from "../teams";
 import type { Spell } from "./entry";
 import { holdReason, MAX_APPS, sameTeam, type Numbers } from "./rules";
 
@@ -38,14 +39,20 @@ function runningSpell(spells: Spell[], national: boolean): number {
 }
 
 /**
- * The end year of the old club, when the running row is a new club: it does not start before the old spell, and
+ * The closed row of the old club, when the running row is a new club: it does not start before the old spell, and
  * an earlier row of the old club is closed. Without that, another name is more likely an unknown spelling.
  */
-function leftIn(box: InfoboxResult, row: ClubEntry, spell: Spell, name: string): string | null {
+function leftRow(box: InfoboxResult, row: ClubEntry, spell: Spell, name: string): ClubEntry | null {
   const start = spell.s!.slice(0, 4);
   if (parseInt(row.years, 10) < Number(start)) return null;
-  const closed = box.clubs.find((c) => c.n < row.n && !isOpen(c) && c.years.startsWith(start) && sameTeam(name, false, c));
-  return closed ? /(\d{4})\s*$/.exec(closed.years)?.[1] ?? null : null;
+  return box.clubs.find((c) => c.n < row.n && /\d{4}\s*$/.test(c.years) && c.years.startsWith(start) && sameTeam(name, false, c)) ?? null;
+}
+
+/** A club between the old and the new one that the file does not have: the card would jump over it. */
+function skippedClub(box: InfoboxResult, from: ClubEntry, to: ClubEntry, spells: Spell[], names: Record<string, string>): ClubEntry | null {
+  const known = (c: ClubEntry) => spells.some((spell) =>
+    spell.n !== 1 && spell.s !== undefined && c.years.startsWith(spell.s.slice(0, 4)) && sameTeam(names[spell.i] ?? "", false, c));
+  return box.clubs.find((c) => c.n > from.n && c.n < to.n && !c.loan && isSeniorTeam(c.team) && isSeniorTeam(c.link ?? "") && !known(c)) ?? null;
 }
 
 /** The link of a new club's row, which has to be looked up before the spells can be worked out. */
@@ -55,7 +62,9 @@ export function newClubLink(spells: Spell[], wikitext: string, year: number, nam
   const i = runningSpell(spells, false);
   if (row === null || i < 0) return null;
   const name = names[spells[i].i] ?? "";
-  return !sameTeam(name, false, row) && leftIn(box, row, spells[i], name) !== null ? row.link : null;
+  if (sameTeam(name, false, row)) return null;
+  const left = leftRow(box, row, spells[i], name);
+  return left !== null && skippedClub(box, left, row, spells, names) === null ? row.link : null;
 }
 
 /**
@@ -100,13 +109,15 @@ export function refreshSpells(
         continue;
       }
       const clubRow = row as ClubEntry;
-      const end = leftIn(box, clubRow, spell, name);
-      if (end === null || club?.id === spell.i) hold(other);
+      const left = leftRow(box, clubRow, spell, name);
+      const skipped = left && skippedClub(box, left, clubRow, old, names);
+      if (left === null || club?.id === spell.i) hold(other);
+      else if (skipped) hold(`new club ${row.team}: ${skipped.team} (${skipped.years}) before it is not in the file`);
       else if (!club?.id) hold(`new club ${row.team}: no Wikidata item`);
       else {
         // The new row's numbers never go onto the old spell, which only gets its end.
         const next = spellOf({ i: club.id, s: /^\d{4}/.exec(row.years)?.[0], l: clubRow.loan ? 1 : undefined }, row.apps, row.goals);
-        transfer = { at: i, spells: [spellOf({ ...spell, e: end }, spell.a, spell.g), next] };
+        transfer = { at: i, spells: [spellOf({ ...spell, e: /(\d{4})\s*$/.exec(left.years)![1] }, spell.a, spell.g), next] };
         // The title, unless the next reading would not know the row by it.
         if (!names[club.id]) out.added[club.id] = sameTeam(club.title, false, row) ? club.title : row.team;
       }

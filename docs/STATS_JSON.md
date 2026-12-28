@@ -82,7 +82,8 @@ Held when:
 - a spell or block gains goals without a new appearance;
 - the open infobox row names another team than the open spell (`same_team`), also when both start in the same year. Its numbers never go onto the old spell; a new club is handled as below;
 - the career table has no readable total, fails `missing_seasons`, or is below the card's own goals (the block is then not updated; spells still can be);
-- a new open club row names a club whose article has no Wikidata item.
+- a new open club row names a club whose article has no Wikidata item;
+- a club between the old and the new one is not in the file (loans and reserve sides do not count). The card would jump over it; the base file is corrected instead (decision 10).
 
 It counts as a new club only when an earlier row of the old club, with the spell's start year, is closed and the open row does not start before it. The old spell's end is that row's last year. Otherwise the other name may be an unknown spelling, and the entry is held. The limits compare with numbers the file already has, so a new spell has none to jump from.
 
