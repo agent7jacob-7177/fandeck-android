@@ -68,7 +68,7 @@ What the flows do not check:
 - R5: the dropped card is only checked to be in reach; what a deal does with it is R17. The "Pinned · alerts on/off" line is checked only under the open card's button: it shows for 2 s, which is shorter than a Maestro hold. Holding a search result, the "blocked in system settings" path and the 20-pin limit are by hand ("Don't allow" is R9).
 - R6: that no athlete repeats until the whole deck was shown is checked only for the first card of the first two deals (the rule itself is in `DealerTest`).
 - R8: that a team's deck holds that team only, and the "Unreviewed" tags, are not checked (`DecksTest`, `TableDeckViewModelTest`).
-- R6-R10 have run on an Android phone and tablet, not yet on iOS.
+- R6-R10 have run on an Android phone and tablet, and on the iOS 27.3 simulators iPhone 18 Pro and iPad Pro 13-inch (M5), twice in a row on each; R17 the same on those two simulators. On iOS, R8 restarts online (so it shows that the deck choice survives a restart, not that it works offline), and R10 goes to the background by opening iOS Settings. R10's iOS step and R17's drags into the corner were changed for this and have not been re-run on Android.
 - R13-R16 do not check the one-time notice for an existing user (it needs an upgrade, see R12), the values on the cards (they change daily; only the labels), photos, sounds or vibration (R16 checks the switches only), or league packs.
 - R14: the search filter is checked with the term "ar" (it is in star players' names of all six sports); a change of the packs may need another term.
 - Layout points: blur, clipping, keyboard cover, card counts above ten.
