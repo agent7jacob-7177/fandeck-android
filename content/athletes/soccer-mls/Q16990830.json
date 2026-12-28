@@ -27,6 +27,54 @@
   },
   "teams": [
     {
+      "team_id": "Q221602",
+      "team_name": "AIK Fotboll",
+      "kind": "club",
+      "loan": false,
+      "stats": {
+        "appearances": 4,
+        "goals": 0
+      },
+      "start": "2017",
+      "end": "2018"
+    },
+    {
+      "team_id": "Q212490",
+      "team_name": "Tromsø IL",
+      "kind": "club",
+      "start": "2018",
+      "loan": true,
+      "stats": {
+        "appearances": 17,
+        "goals": 2
+      },
+      "end": "2018"
+    },
+    {
+      "team_id": "Q212490",
+      "team_name": "Tromsø IL",
+      "kind": "club",
+      "start": "2018",
+      "loan": false,
+      "stats": {
+        "appearances": 38,
+        "goals": 6
+      },
+      "end": "2019"
+    },
+    {
+      "team_id": "Q205685",
+      "team_name": "SK Brann",
+      "kind": "club",
+      "start": "2020",
+      "loan": false,
+      "stats": {
+        "appearances": 57,
+        "goals": 12
+      },
+      "end": "2021"
+    },
+    {
       "team_id": "Q16844931",
       "team_name": "Inter Miami CF",
       "kind": "club",
@@ -41,20 +89,17 @@
       "kind": "club",
       "start": "2025",
       "loan": false,
-      "stats": {}
+      "stats": {
+        "appearances": 19,
+        "goals": 1
+      },
+      "end": "2026"
     },
     {
       "team_id": "Q204357",
       "team_name": "LA Galaxy",
       "kind": "club",
       "start": "2026",
-      "loan": false,
-      "stats": {}
-    },
-    {
-      "team_id": "Q221602",
-      "team_name": "AIK Fotboll",
-      "kind": "club",
       "loan": false,
       "stats": {}
     }
@@ -182,5 +227,6 @@
     "as_of": "2026-11-07",
     "source_url": "https://en.wikipedia.org/wiki/Robert_Taylor_(footballer,_born_1994)#Career_statistics",
     "revid": 1386946421
-  }
+  },
+  "stats_revid": 1386946421
 }

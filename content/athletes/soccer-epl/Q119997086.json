@@ -31,14 +31,23 @@
       "team_name": "Tromsø IL",
       "kind": "club",
       "loan": false,
-      "stats": {}
+      "stats": {
+        "appearances": 89,
+        "goals": 12
+      },
+      "start": "2023",
+      "end": "2026"
     },
     {
       "team_id": "Q19477",
       "team_name": "Hull City A.F.C.",
       "kind": "club",
       "loan": false,
-      "stats": {}
+      "stats": {
+        "appearances": 5,
+        "goals": 0
+      },
+      "start": "2026"
     },
     {
       "team_id": "Q3873500",
@@ -182,5 +191,6 @@
     "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
   },
   "team": "Hull City",
-  "squad_number": 14
+  "squad_number": 14,
+  "stats_revid": 1393560739
 }

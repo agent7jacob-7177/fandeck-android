@@ -73,7 +73,46 @@
       "kind": "club",
       "start": "2015",
       "loan": false,
-      "stats": {}
+      "stats": {
+        "appearances": 71,
+        "goals": 7
+      },
+      "end": "2019"
+    },
+    {
+      "team_id": "Q770740",
+      "team_name": "SD Eibar",
+      "kind": "club",
+      "start": "2018",
+      "loan": true,
+      "stats": {
+        "appearances": 10,
+        "goals": 0
+      },
+      "end": "2019"
+    },
+    {
+      "team_id": "Q770740",
+      "team_name": "SD Eibar",
+      "kind": "club",
+      "start": "2019",
+      "loan": false,
+      "stats": {
+        "appearances": 44,
+        "goals": 3
+      },
+      "end": "2021"
+    },
+    {
+      "team_id": "Q10512",
+      "team_name": "Elche CF",
+      "kind": "club",
+      "start": "2021",
+      "loan": false,
+      "stats": {
+        "appearances": 146,
+        "goals": 5
+      }
     }
   ],
   "awards": [],
@@ -186,5 +225,6 @@
     "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
   },
   "team": "Elche",
-  "squad_number": 6
+  "squad_number": 6,
+  "stats_revid": 1385255631
 }

@@ -31,21 +31,35 @@
       "team_name": "Hull City A.F.C.",
       "kind": "club",
       "loan": false,
-      "stats": {}
+      "stats": {
+        "appearances": 110,
+        "goals": 27
+      },
+      "start": "2019",
+      "end": "2022"
     },
     {
       "team_id": "Q896965",
       "team_name": "Bradford (Park Avenue) A.F.C.",
       "kind": "club",
-      "loan": false,
-      "stats": {}
+      "loan": true,
+      "stats": {
+        "appearances": 5,
+        "goals": 0
+      },
+      "start": "2019",
+      "end": "2019"
     },
     {
       "team_id": "Q19571",
       "team_name": "Brentford F.C.",
       "kind": "club",
       "loan": false,
-      "stats": {}
+      "stats": {
+        "appearances": 129,
+        "goals": 12
+      },
+      "start": "2022"
     }
   ],
   "awards": [],
@@ -161,5 +175,6 @@
     "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
   },
   "team": "Brentford",
-  "squad_number": 23
+  "squad_number": 23,
+  "stats_revid": 1391436325
 }

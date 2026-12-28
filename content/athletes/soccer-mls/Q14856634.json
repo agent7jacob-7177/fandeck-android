@@ -76,24 +76,46 @@
       "stats": {}
     },
     {
-      "team_id": "Q1031200",
-      "team_name": "Portland Timbers",
-      "kind": "club",
-      "start": "2026",
-      "loan": false,
-      "stats": {}
-    },
-    {
       "team_id": "Q6601875",
       "team_name": "Fenerbahçe Istanbul",
       "kind": "club",
-      "loan": false,
-      "stats": {}
+      "loan": true,
+      "stats": {
+        "appearances": 16,
+        "goals": 4
+      },
+      "start": "2017",
+      "end": "2018"
     },
     {
       "team_id": "Q768253",
       "team_name": "Club de Fútbol Monterrey",
       "kind": "club",
+      "loan": false,
+      "stats": {
+        "appearances": 77,
+        "goals": 15
+      },
+      "start": "2019",
+      "end": "2022"
+    },
+    {
+      "team_id": "Q732002",
+      "team_name": "Royal Antwerp F.C.",
+      "kind": "club",
+      "start": "2022",
+      "loan": false,
+      "stats": {
+        "appearances": 139,
+        "goals": 50
+      },
+      "end": "2026"
+    },
+    {
+      "team_id": "Q1031200",
+      "team_name": "Portland Timbers",
+      "kind": "club",
+      "start": "2026",
       "loan": false,
       "stats": {}
     }
@@ -218,5 +240,6 @@
     "as_of": "2026-11-28",
     "source_url": "https://en.wikipedia.org/wiki/Vincent_Janssen#Career_statistics",
     "revid": 1389719396
-  }
+  },
+  "stats_revid": 1389719396
 }

@@ -20,24 +20,70 @@
   },
   "teams": [
     {
-      "team_id": "Q329812",
-      "team_name": "Sporting Kansas City",
-      "kind": "club",
-      "start": "2026",
-      "loan": false,
-      "stats": {}
-    },
-    {
       "team_id": "Q211177",
       "team_name": "Viking FK",
       "kind": "club",
       "loan": false,
-      "stats": {}
+      "stats": {
+        "appearances": 2,
+        "goals": 0
+      },
+      "start": "2019",
+      "end": "2019"
+    },
+    {
+      "team_id": "Q2705645",
+      "team_name": "Tromsdalen UIL",
+      "kind": "club",
+      "start": "2019",
+      "loan": true,
+      "stats": {
+        "appearances": 22,
+        "goals": 1
+      },
+      "end": "2019"
+    },
+    {
+      "team_id": "Q630890",
+      "team_name": "Raufoss IL",
+      "kind": "club",
+      "start": "2020",
+      "loan": false,
+      "stats": {
+        "appearances": 29,
+        "goals": 0
+      },
+      "end": "2020"
+    },
+    {
+      "team_id": "Q729560",
+      "team_name": "Randers FC",
+      "kind": "club",
+      "start": "2021",
+      "loan": false,
+      "stats": {
+        "appearances": 79,
+        "goals": 4
+      },
+      "end": "2023"
     },
     {
       "team_id": "Q204881",
       "team_name": "Malmö FF",
       "kind": "club",
+      "loan": false,
+      "stats": {
+        "appearances": 63,
+        "goals": 5
+      },
+      "start": "2023",
+      "end": "2026"
+    },
+    {
+      "team_id": "Q329812",
+      "team_name": "Sporting Kansas City",
+      "kind": "club",
+      "start": "2026",
       "loan": false,
       "stats": {}
     }
@@ -157,5 +203,6 @@
     "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
   },
   "team": "Sporting Kansas City",
-  "squad_number": 4
+  "squad_number": 4,
+  "stats_revid": 1385419036
 }

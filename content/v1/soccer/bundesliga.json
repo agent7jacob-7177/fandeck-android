@@ -204,7 +204,71 @@
           "team_name": "AS Monaco FC",
           "kind": "club",
           "loan": false,
-          "stats": {}
+          "stats": {
+            "appearances": 3,
+            "goals": 0
+          },
+          "start": "2018",
+          "end": "2019"
+        },
+        {
+          "team_id": "Q19456",
+          "team_name": "Bristol City F.C.",
+          "kind": "club",
+          "start": "2019",
+          "loan": false,
+          "stats": {
+            "appearances": 99,
+            "goals": 0
+          },
+          "end": "2023"
+        },
+        {
+          "team_id": "Q182876",
+          "team_name": "AJ Auxerre",
+          "kind": "club",
+          "start": "2023",
+          "loan": true,
+          "stats": {
+            "appearances": 14,
+            "goals": 0
+          },
+          "end": "2023"
+        },
+        {
+          "team_id": "Q19458",
+          "team_name": "Burnley F.C.",
+          "kind": "club",
+          "start": "2023",
+          "loan": false,
+          "stats": {
+            "appearances": 11,
+            "goals": 0
+          },
+          "end": "2025"
+        },
+        {
+          "team_id": "Q182876",
+          "team_name": "AJ Auxerre",
+          "kind": "club",
+          "start": "2025",
+          "loan": true,
+          "stats": {
+            "appearances": 17,
+            "goals": 0
+          },
+          "end": "2025"
+        },
+        {
+          "team_id": "Q15755",
+          "team_name": "FC Augsburg",
+          "kind": "club",
+          "start": "2025",
+          "loan": false,
+          "stats": {
+            "appearances": 44,
+            "goals": 3
+          }
         }
       ],
       "awards": [],
@@ -259,7 +323,8 @@
         "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
       },
       "team": "FC Augsburg",
-      "squad_number": 4
+      "squad_number": 4,
+      "stats_revid": 1393072768
     },
     {
       "id": "Q74048217",
@@ -1819,8 +1884,32 @@
           "start": "2019",
           "loan": false,
           "stats": {
-            "appearances": 22,
-            "goals": 1
+            "appearances": 82,
+            "goals": 5
+          },
+          "end": "2024"
+        },
+        {
+          "team_id": "Q191843",
+          "team_name": "R.C. Lens",
+          "kind": "club",
+          "start": "2022",
+          "loan": true,
+          "stats": {
+            "appearances": 20,
+            "goals": 5
+          },
+          "end": "2023"
+        },
+        {
+          "team_id": "Q15755",
+          "team_name": "FC Augsburg",
+          "kind": "club",
+          "start": "2024",
+          "loan": false,
+          "stats": {
+            "appearances": 67,
+            "goals": 15
           }
         }
       ],
@@ -1875,7 +1964,8 @@
         "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
       },
       "team": "FC Augsburg",
-      "squad_number": 20
+      "squad_number": 20,
+      "stats_revid": 1393074422
     },
     {
       "id": "Q114288689",
@@ -3096,7 +3186,71 @@
           "team_name": "VfL Wolfsburg",
           "kind": "club",
           "loan": false,
-          "stats": {}
+          "stats": {
+            "appearances": 30,
+            "goals": 1
+          },
+          "start": "2017",
+          "end": "2020"
+        },
+        {
+          "team_id": "Q15755",
+          "team_name": "FC Augsburg",
+          "kind": "club",
+          "start": "2019",
+          "loan": true,
+          "stats": {
+            "appearances": 26,
+            "goals": 0
+          },
+          "end": "2020"
+        },
+        {
+          "team_id": "Q15755",
+          "team_name": "FC Augsburg",
+          "kind": "club",
+          "start": "2020",
+          "loan": false,
+          "stats": {
+            "appearances": 94,
+            "goals": 3
+          },
+          "end": "2025"
+        },
+        {
+          "team_id": "Q172567",
+          "team_name": "Beşiktaş J.K.",
+          "kind": "club",
+          "start": "2024",
+          "loan": true,
+          "stats": {
+            "appearances": 26,
+            "goals": 0
+          },
+          "end": "2025"
+        },
+        {
+          "team_id": "Q172567",
+          "team_name": "Beşiktaş J.K.",
+          "kind": "club",
+          "start": "2025",
+          "loan": false,
+          "stats": {
+            "appearances": 15,
+            "goals": 0
+          },
+          "end": "2026"
+        },
+        {
+          "team_id": "Q141971",
+          "team_name": "1. FC Union Berlin",
+          "kind": "club",
+          "start": "2026",
+          "loan": false,
+          "stats": {
+            "appearances": 6,
+            "goals": 0
+          }
         },
         {
           "team_id": "Q314851",
@@ -3136,7 +3290,8 @@
         "approved_by": "Opus spot check, task 830"
       },
       "team": "Union Berlin",
-      "squad_number": 2
+      "squad_number": 2,
+      "stats_revid": 1385030776
     },
     {
       "id": "Q115103823",
@@ -3491,6 +3646,18 @@
           "stats": {}
         },
         {
+          "team_id": "Q702455",
+          "team_name": "RB Leipzig",
+          "kind": "club",
+          "loan": false,
+          "stats": {
+            "appearances": 25,
+            "goals": 1
+          },
+          "start": "2016",
+          "end": "2017"
+        },
+        {
           "team_id": "Q34044",
           "team_name": "Scotland men's national football team",
           "kind": "national",
@@ -3499,16 +3666,116 @@
           "stats": {}
         },
         {
+          "team_id": "Q18744",
+          "team_name": "West Bromwich Albion F.C.",
+          "kind": "club",
+          "start": "2017",
+          "loan": false,
+          "stats": {
+            "appearances": 20,
+            "goals": 0
+          },
+          "end": "2020"
+        },
+        {
+          "team_id": "Q19593",
+          "team_name": "Celtic F.C.",
+          "kind": "club",
+          "start": "2019",
+          "loan": true,
+          "stats": {
+            "appearances": 14,
+            "goals": 4
+          },
+          "end": "2019"
+        },
+        {
+          "team_id": "Q223620",
+          "team_name": "Deportivo Alavés",
+          "kind": "club",
+          "start": "2019",
+          "loan": true,
+          "stats": {
+            "appearances": 31,
+            "goals": 1
+          },
+          "end": "2020"
+        },
+        {
+          "team_id": "Q19607",
+          "team_name": "Sheffield United F.C.",
+          "kind": "club",
+          "start": "2020",
+          "loan": false,
+          "stats": {
+            "appearances": 28,
+            "goals": 1
+          },
+          "end": "2022"
+        },
+        {
+          "team_id": "Q19487",
+          "team_name": "Millwall F.C.",
+          "kind": "club",
+          "start": "2022",
+          "loan": true,
+          "stats": {
+            "appearances": 14,
+            "goals": 2
+          },
+          "end": "2022"
+        },
+        {
+          "team_id": "Q51976",
+          "team_name": "SV Werder Bremen",
+          "kind": "club",
+          "start": "2022",
+          "loan": false,
+          "stats": {
+            "appearances": 41,
+            "goals": 7
+          },
+          "end": "2025"
+        },
+        {
+          "team_id": "Q19487",
+          "team_name": "Millwall F.C.",
+          "kind": "club",
+          "start": "2023",
+          "loan": true,
+          "stats": {
+            "appearances": 17,
+            "goals": 2
+          },
+          "end": "2023"
+        },
+        {
+          "team_id": "Q19444",
+          "team_name": "Birmingham City F.C.",
+          "kind": "club",
+          "start": "2023",
+          "loan": true,
+          "stats": {
+            "appearances": 21,
+            "goals": 0
+          },
+          "end": "2024"
+        },
+        {
+          "team_id": "Q141971",
+          "team_name": "1. FC Union Berlin",
+          "kind": "club",
+          "start": "2025",
+          "loan": false,
+          "stats": {
+            "appearances": 38,
+            "goals": 6
+          }
+        },
+        {
           "team_id": "Q1812121",
           "team_name": "Scotland national under-21 football team",
           "kind": "youth",
-          "loan": false,
-          "stats": {}
-        },
-        {
-          "team_id": "Q702455",
-          "team_name": "RB Leipzig",
-          "kind": "club",
           "loan": false,
           "stats": {}
         }
@@ -3578,7 +3845,8 @@
         "as_of": "2026-12-20",
         "source_url": "https://en.wikipedia.org/wiki/Oliver_Burke#Career_statistics",
         "revid": 1393265295
-      }
+      },
+      "stats_revid": 1393265295
     },
     {
       "id": "Q86312",
@@ -3729,6 +3997,17 @@
           "stats": {}
         },
         {
+          "team_id": "Q141971",
+          "team_name": "1. FC Union Berlin",
+          "kind": "club",
+          "start": "2021",
+          "loan": false,
+          "stats": {
+            "appearances": 159,
+            "goals": 8
+          }
+        },
+        {
           "team_id": "Q27971",
           "team_name": "Tunisia men's national football team",
           "kind": "national",
@@ -3810,7 +4089,8 @@
         "as_of": "2026-11-21",
         "source_url": "https://en.wikipedia.org/wiki/Rani_Khedira#Career_statistics",
         "revid": 1393265825
-      }
+      },
+      "stats_revid": 1393265825
     },
     {
       "id": "Q121243464",
@@ -3922,19 +4202,63 @@
       },
       "teams": [
         {
+          "team_id": "Q15789",
+          "team_name": "FC Bayern Munich",
+          "kind": "club",
+          "loan": false,
+          "stats": {
+            "appearances": 1,
+            "goals": 0
+          },
+          "start": "2018",
+          "end": "2019"
+        },
+        {
           "team_id": "Q106394",
           "team_name": "SC Freiburg",
           "kind": "club",
           "start": "2019-07-01",
           "loan": false,
-          "stats": {}
+          "stats": {
+            "appearances": 84,
+            "goals": 10
+          },
+          "end": "2023"
         },
         {
-          "team_id": "Q15789",
-          "team_name": "FC Bayern Munich",
+          "team_id": "Q4512",
+          "team_name": "VfB Stuttgart",
           "kind": "club",
+          "start": "2023",
           "loan": false,
-          "stats": {}
+          "stats": {
+            "appearances": 26,
+            "goals": 2
+          },
+          "end": "2025"
+        },
+        {
+          "team_id": "Q141971",
+          "team_name": "1. FC Union Berlin",
+          "kind": "club",
+          "start": "2024",
+          "loan": true,
+          "stats": {
+            "appearances": 23,
+            "goals": 3
+          },
+          "end": "2025"
+        },
+        {
+          "team_id": "Q141971",
+          "team_name": "1. FC Union Berlin",
+          "kind": "club",
+          "start": "2025",
+          "loan": false,
+          "stats": {
+            "appearances": 42,
+            "goals": 4
+          }
         },
         {
           "team_id": "Q994701",
@@ -4015,7 +4339,8 @@
         "as_of": "2026-12-21",
         "source_url": "https://en.wikipedia.org/wiki/Jeong_Woo-yeong#Career_statistics",
         "revid": 1392637462
-      }
+      },
+      "stats_revid": 1392637462
     },
     {
       "id": "Q56249797",
@@ -4680,7 +5005,22 @@
           "kind": "club",
           "start": "2016",
           "loan": false,
-          "stats": {}
+          "stats": {
+            "appearances": 158,
+            "goals": 12
+          },
+          "end": "2022"
+        },
+        {
+          "team_id": "Q141971",
+          "team_name": "1. FC Union Berlin",
+          "kind": "club",
+          "start": "2022",
+          "loan": false,
+          "stats": {
+            "appearances": 122,
+            "goals": 9
+          }
         }
       ],
       "awards": [],
@@ -4724,7 +5064,8 @@
         "as_of": "2026-12-20",
         "source_url": "https://en.wikipedia.org/wiki/Janik_Haberer#Career_statistics",
         "revid": 1393265222
-      }
+      },
+      "stats_revid": 1393265222
     },
     {
       "id": "Q27469951",
@@ -4916,7 +5257,35 @@
           "team_name": "1. FC Heidenheim 1846",
           "kind": "club",
           "loan": false,
-          "stats": {}
+          "stats": {
+            "appearances": 62,
+            "goals": 4
+          },
+          "start": "2015",
+          "end": "2019"
+        },
+        {
+          "team_id": "Q479351",
+          "team_name": "SV Darmstadt 98",
+          "kind": "club",
+          "start": "2019",
+          "loan": false,
+          "stats": {
+            "appearances": 76,
+            "goals": 12
+          },
+          "end": "2022"
+        },
+        {
+          "team_id": "Q141971",
+          "team_name": "1. FC Union Berlin",
+          "kind": "club",
+          "start": "2022",
+          "loan": false,
+          "stats": {
+            "appearances": 71,
+            "goals": 2
+          }
         }
       ],
       "awards": [],
@@ -4976,7 +5345,8 @@
         "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
       },
       "team": "Union Berlin",
-      "squad_number": 21
+      "squad_number": 21,
+      "stats_revid": 1393265290
     },
     {
       "id": "Q97924313",
@@ -5268,14 +5638,58 @@
           "kind": "club",
           "start": "2015",
           "loan": false,
-          "stats": {}
+          "stats": {
+            "appearances": 12,
+            "goals": 0
+          },
+          "end": "2016"
+        },
+        {
+          "team_id": "Q855199",
+          "team_name": "CD Atlético Baleares",
+          "kind": "club",
+          "start": "2016",
+          "loan": false,
+          "stats": {
+            "appearances": 59,
+            "goals": 0
+          },
+          "end": "2019"
         },
         {
           "team_id": "Q479351",
           "team_name": "SV Darmstadt 98",
           "kind": "club",
           "loan": false,
-          "stats": {}
+          "stats": {
+            "appearances": 3,
+            "goals": 0
+          },
+          "start": "2019",
+          "end": "2021"
+        },
+        {
+          "team_id": "Q15786",
+          "team_name": "1. FC Nürnberg",
+          "kind": "club",
+          "start": "2021",
+          "loan": false,
+          "stats": {
+            "appearances": 23,
+            "goals": 0
+          },
+          "end": "2024"
+        },
+        {
+          "team_id": "Q141971",
+          "team_name": "1. FC Union Berlin",
+          "kind": "club",
+          "start": "2024",
+          "loan": false,
+          "stats": {
+            "appearances": 4,
+            "goals": 0
+          }
         }
       ],
       "awards": [],
@@ -5307,7 +5721,8 @@
         "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
       },
       "team": "Union Berlin",
-      "squad_number": 25
+      "squad_number": 25,
+      "stats_revid": 1385019813
     },
     {
       "id": "Q106096063",
@@ -5669,7 +6084,47 @@
           "team_name": "Servette FC",
           "kind": "club",
           "loan": false,
-          "stats": {}
+          "stats": {
+            "appearances": 135,
+            "goals": 17
+          },
+          "start": "2017",
+          "end": "2022"
+        },
+        {
+          "team_id": "Q190526",
+          "team_name": "BSC Young Boys",
+          "kind": "club",
+          "start": "2022",
+          "loan": false,
+          "stats": {
+            "appearances": 63,
+            "goals": 7
+          },
+          "end": "2026"
+        },
+        {
+          "team_id": "Q464775",
+          "team_name": "FC Thun",
+          "kind": "club",
+          "start": "2025",
+          "loan": true,
+          "stats": {
+            "appearances": 30,
+            "goals": 6
+          },
+          "end": "2026"
+        },
+        {
+          "team_id": "Q141971",
+          "team_name": "1. FC Union Berlin",
+          "kind": "club",
+          "start": "2026",
+          "loan": false,
+          "stats": {
+            "appearances": 7,
+            "goals": 0
+          }
         }
       ],
       "awards": [],
@@ -5739,7 +6194,8 @@
         "as_of": "2026-12-05",
         "source_url": "https://en.wikipedia.org/wiki/Kastriot_Imeri#Career_statistics",
         "revid": 1393265631
-      }
+      },
+      "stats_revid": 1393265631
     },
     {
       "id": "Q104418651",
@@ -5914,7 +6370,58 @@
           "kind": "club",
           "start": "2019-08-31",
           "loan": false,
-          "stats": {}
+          "stats": {
+            "appearances": 35,
+            "goals": 0
+          },
+          "end": "2021"
+        },
+        {
+          "team_id": "Q190916",
+          "team_name": "Club Brugge K.V.",
+          "kind": "club",
+          "start": "2021",
+          "loan": false,
+          "stats": {
+            "appearances": 33,
+            "goals": 0
+          },
+          "end": "2022"
+        },
+        {
+          "team_id": "Q22707",
+          "team_name": "TSG 1899 Hoffenheim",
+          "kind": "club",
+          "start": "2022",
+          "loan": false,
+          "stats": {
+            "appearances": 52,
+            "goals": 1
+          },
+          "end": "2026"
+        },
+        {
+          "team_id": "Q141971",
+          "team_name": "1. FC Union Berlin",
+          "kind": "club",
+          "start": "2025",
+          "loan": true,
+          "stats": {
+            "appearances": 13,
+            "goals": 1
+          },
+          "end": "2026"
+        },
+        {
+          "team_id": "Q141971",
+          "team_name": "1. FC Union Berlin",
+          "kind": "club",
+          "start": "2026",
+          "loan": false,
+          "stats": {
+            "appearances": 0,
+            "goals": 0
+          }
         }
       ],
       "awards": [],
@@ -5965,7 +6472,8 @@
         "approved_by": "Opus spot check, task 830"
       },
       "team": "Union Berlin",
-      "squad_number": 34
+      "squad_number": 34,
+      "stats_revid": 1384935149
     },
     {
       "id": "Q139185338",
@@ -6490,7 +6998,23 @@
           "team_name": "Arminia Bielefeld",
           "kind": "club",
           "loan": false,
-          "stats": {}
+          "stats": {
+            "appearances": 96,
+            "goals": 1
+          },
+          "start": "2019",
+          "end": "2022"
+        },
+        {
+          "team_id": "Q51976",
+          "team_name": "SV Werder Bremen",
+          "kind": "club",
+          "start": "2022",
+          "loan": false,
+          "stats": {
+            "appearances": 92,
+            "goals": 2
+          }
         }
       ],
       "awards": [],
@@ -6529,7 +7053,8 @@
         "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
       },
       "team": "Werder Bremen",
-      "squad_number": 5
+      "squad_number": 5,
+      "stats_revid": 1392337288
     },
     {
       "id": "Q24901052",
@@ -6557,7 +7082,35 @@
           "team_name": "Aarhus Gymnastikforening",
           "kind": "club",
           "loan": false,
-          "stats": {}
+          "stats": {
+            "appearances": 86,
+            "goals": 10
+          },
+          "start": "2016",
+          "end": "2019"
+        },
+        {
+          "team_id": "Q188430",
+          "team_name": "F.C. Copenhagen",
+          "kind": "club",
+          "start": "2019",
+          "loan": false,
+          "stats": {
+            "appearances": 76,
+            "goals": 15
+          },
+          "end": "2022"
+        },
+        {
+          "team_id": "Q51976",
+          "team_name": "SV Werder Bremen",
+          "kind": "club",
+          "start": "2022",
+          "loan": false,
+          "stats": {
+            "appearances": 119,
+            "goals": 26
+          }
         },
         {
           "team_id": "Q1270152",
@@ -6626,7 +7179,8 @@
         "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
       },
       "team": "Werder Bremen",
-      "squad_number": 6
+      "squad_number": 6,
+      "stats_revid": 1384913246
     },
     {
       "id": "Q694852",
@@ -7516,7 +8070,22 @@
           "kind": "club",
           "start": "2025-07-01",
           "loan": false,
-          "stats": {}
+          "stats": {
+            "appearances": 7,
+            "goals": 0
+          },
+          "end": "2026"
+        },
+        {
+          "team_id": "Q51976",
+          "team_name": "SV Werder Bremen",
+          "kind": "club",
+          "start": "2026",
+          "loan": false,
+          "stats": {
+            "appearances": 14,
+            "goals": 2
+          }
         }
       ],
       "awards": [],
@@ -7568,7 +8137,8 @@
         "approved_by": "Opus spot check, task 830"
       },
       "team": "Werder Bremen",
-      "squad_number": 15
+      "squad_number": 15,
+      "stats_revid": 1392337587
     },
     {
       "id": "Q64433049",
@@ -8107,7 +8677,59 @@
           "team_name": "Viktoria Aschaffenburg",
           "kind": "club",
           "loan": false,
-          "stats": {}
+          "stats": {
+            "appearances": 1,
+            "goals": 0
+          },
+          "start": "2008",
+          "end": "2009"
+        },
+        {
+          "team_id": "Q170134",
+          "team_name": "SV Waldhof Mannheim",
+          "kind": "club",
+          "start": "2010",
+          "loan": false,
+          "stats": {
+            "appearances": 36,
+            "goals": 0
+          },
+          "end": "2011"
+        },
+        {
+          "team_id": "Q310621",
+          "team_name": "SV Wehen Wiesbaden",
+          "kind": "club",
+          "start": "2011",
+          "loan": false,
+          "stats": {
+            "appearances": 210,
+            "goals": 0
+          },
+          "end": "2019"
+        },
+        {
+          "team_id": "Q142005",
+          "team_name": "F.C. Hansa Rostock",
+          "kind": "club",
+          "start": "2019",
+          "loan": false,
+          "stats": {
+            "appearances": 177,
+            "goals": 0
+          },
+          "end": "2024"
+        },
+        {
+          "team_id": "Q51976",
+          "team_name": "SV Werder Bremen",
+          "kind": "club",
+          "start": "2024",
+          "loan": false,
+          "stats": {
+            "appearances": 0,
+            "goals": 0
+          }
         }
       ],
       "awards": [],
@@ -8153,7 +8775,8 @@
         "approved_by": "Opus spot check, task 830"
       },
       "team": "Werder Bremen",
-      "squad_number": 25
+      "squad_number": 25,
+      "stats_revid": 1385058331
     },
     {
       "id": "Q22965497",
@@ -9599,6 +10222,17 @@
           }
         },
         {
+          "team_id": "Q41420",
+          "team_name": "Borussia Dortmund",
+          "kind": "club",
+          "start": "2024",
+          "loan": false,
+          "stats": {
+            "appearances": 71,
+            "goals": 4
+          }
+        },
+        {
           "team_id": "Q314851",
           "team_name": "Germany national under-21 football team",
           "kind": "youth",
@@ -10245,7 +10879,24 @@
           "team_name": "Manchester City F.C.",
           "kind": "club",
           "loan": false,
-          "stats": {}
+          "stats": {
+            "appearances": 0,
+            "goals": 0
+          },
+          "start": "2019",
+          "end": "2021"
+        },
+        {
+          "team_id": "Q101859",
+          "team_name": "VfL Wolfsburg",
+          "kind": "club",
+          "start": "2021",
+          "loan": false,
+          "stats": {
+            "appearances": 46,
+            "goals": 3
+          },
+          "end": "2023"
         },
         {
           "team_id": "Q43310",
@@ -10261,6 +10912,17 @@
           "as_of": "2026-11-13",
           "source_url": "https://en.wikipedia.org/wiki/Felix_Nmecha",
           "revid": 1393123889
+        },
+        {
+          "team_id": "Q41420",
+          "team_name": "Borussia Dortmund",
+          "kind": "club",
+          "start": "2023",
+          "loan": false,
+          "stats": {
+            "appearances": 88,
+            "goals": 14
+          }
         }
       ],
       "awards": [],
@@ -11031,15 +11693,31 @@
       },
       "teams": [
         {
-          "team_id": "Q113884742",
-          "team_name": "Jong Genk",
-          "kind": "club",
-          "loan": false,
-          "stats": {}
-        },
-        {
           "team_id": "Q216032",
           "team_name": "K.R.C. Genk",
+          "kind": "club",
+          "loan": false,
+          "stats": {
+            "appearances": 72,
+            "goals": 3
+          },
+          "start": "2024",
+          "end": "2026"
+        },
+        {
+          "team_id": "Q41420",
+          "team_name": "Borussia Dortmund",
+          "kind": "club",
+          "start": "2026",
+          "loan": false,
+          "stats": {
+            "appearances": 10,
+            "goals": 0
+          }
+        },
+        {
+          "team_id": "Q113884742",
+          "team_name": "Jong Genk",
           "kind": "club",
           "loan": false,
           "stats": {}
@@ -11141,7 +11819,8 @@
         "as_of": "2026-12-19",
         "source_url": "https://en.wikipedia.org/wiki/Konstantinos_Karetsas#Career_statistics",
         "revid": 1393122965
-      }
+      },
+      "stats_revid": 1393122965
     },
     {
       "id": "Q472300",
@@ -12618,7 +13297,35 @@
           "team_name": "VfB Stuttgart",
           "kind": "club",
           "loan": false,
-          "stats": {}
+          "stats": {
+            "appearances": 0,
+            "goals": 0
+          },
+          "start": "2017",
+          "end": "2019"
+        },
+        {
+          "team_id": "Q265570",
+          "team_name": "SSV Jahn Regensburg",
+          "kind": "club",
+          "start": "2019",
+          "loan": false,
+          "stats": {
+            "appearances": 94,
+            "goals": 0
+          },
+          "end": "2022"
+        },
+        {
+          "team_id": "Q41420",
+          "team_name": "Borussia Dortmund",
+          "kind": "club",
+          "start": "2022",
+          "loan": false,
+          "stats": {
+            "appearances": 19,
+            "goals": 0
+          }
         }
       ],
       "awards": [],
@@ -12663,7 +13370,8 @@
         "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
       },
       "team": "Borussia Dortmund",
-      "squad_number": 33
+      "squad_number": 33,
+      "stats_revid": 1392822719
     },
     {
       "id": "Q134086937",
@@ -13980,7 +14688,71 @@
           "team_name": "Zagłębie Lubin",
           "kind": "club",
           "loan": false,
-          "stats": {}
+          "stats": {
+            "appearances": 88,
+            "goals": 4
+          },
+          "start": "2018",
+          "end": "2022"
+        },
+        {
+          "team_id": "Q191843",
+          "team_name": "R.C. Lens",
+          "kind": "club",
+          "start": "2022",
+          "loan": false,
+          "stats": {
+            "appearances": 10,
+            "goals": 0
+          },
+          "end": "2024"
+        },
+        {
+          "team_id": "Q51974",
+          "team_name": "Hamburger SV",
+          "kind": "club",
+          "start": "2023",
+          "loan": true,
+          "stats": {
+            "appearances": 17,
+            "goals": 2
+          },
+          "end": "2024"
+        },
+        {
+          "team_id": "Q51974",
+          "team_name": "Hamburger SV",
+          "kind": "club",
+          "start": "2024",
+          "loan": false,
+          "stats": {
+            "appearances": 17,
+            "goals": 1
+          },
+          "end": "2026"
+        },
+        {
+          "team_id": "Q692691",
+          "team_name": "SV Elversberg",
+          "kind": "club",
+          "start": "2025",
+          "loan": true,
+          "stats": {
+            "appearances": 34,
+            "goals": 1
+          },
+          "end": "2026"
+        },
+        {
+          "team_id": "Q692691",
+          "team_name": "SV Elversberg",
+          "kind": "club",
+          "start": "2026",
+          "loan": false,
+          "stats": {
+            "appearances": 14,
+            "goals": 0
+          }
         }
       ],
       "awards": [],
@@ -14045,7 +14817,8 @@
         "as_of": "2026-12-19",
         "source_url": "https://en.wikipedia.org/wiki/%C5%81ukasz_Por%C4%99ba#Career_statistics",
         "revid": 1393116345
-      }
+      },
+      "stats_revid": 1393116345
     },
     {
       "id": "Q124757622",
@@ -14346,8 +15119,96 @@
           "team_id": "Q160530",
           "team_name": "VfL Osnabrück",
           "kind": "club",
+          "loan": true,
+          "stats": {
+            "appearances": 21,
+            "goals": 2
+          },
+          "start": "2018",
+          "end": "2019"
+        },
+        {
+          "team_id": "Q535785",
+          "team_name": "Würzburger Kickers",
+          "kind": "club",
+          "start": "2019",
           "loan": false,
-          "stats": {}
+          "stats": {
+            "appearances": 36,
+            "goals": 15
+          },
+          "end": "2020"
+        },
+        {
+          "team_id": "Q618520",
+          "team_name": "FC Midtjylland",
+          "kind": "club",
+          "start": "2020",
+          "loan": false,
+          "stats": {
+            "appearances": 11,
+            "goals": 1
+          },
+          "end": "2022"
+        },
+        {
+          "team_id": "Q479351",
+          "team_name": "SV Darmstadt 98",
+          "kind": "club",
+          "start": "2021",
+          "loan": true,
+          "stats": {
+            "appearances": 32,
+            "goals": 17
+          },
+          "end": "2022"
+        },
+        {
+          "team_id": "Q4512",
+          "team_name": "VfB Stuttgart",
+          "kind": "club",
+          "start": "2022",
+          "loan": false,
+          "stats": {
+            "appearances": 19,
+            "goals": 0
+          },
+          "end": "2025"
+        },
+        {
+          "team_id": "Q479351",
+          "team_name": "SV Darmstadt 98",
+          "kind": "club",
+          "start": "2023",
+          "loan": true,
+          "stats": {
+            "appearances": 24,
+            "goals": 1
+          },
+          "end": "2024"
+        },
+        {
+          "team_id": "Q105853",
+          "team_name": "Karlsruher SC",
+          "kind": "club",
+          "start": "2024",
+          "loan": true,
+          "stats": {
+            "appearances": 16,
+            "goals": 0
+          },
+          "end": "2025"
+        },
+        {
+          "team_id": "Q692691",
+          "team_name": "SV Elversberg",
+          "kind": "club",
+          "start": "2025",
+          "loan": false,
+          "stats": {
+            "appearances": 2,
+            "goals": 0
+          }
         }
       ],
       "awards": [],
@@ -14410,7 +15271,8 @@
         "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
       },
       "team": "SV Elversberg",
-      "squad_number": 16
+      "squad_number": 16,
+      "stats_revid": 1385233454
     },
     {
       "id": "Q130390911",
@@ -14730,7 +15592,46 @@
           "kind": "club",
           "start": "2013",
           "loan": false,
-          "stats": {}
+          "stats": {
+            "appearances": 116,
+            "goals": 18
+          },
+          "end": "2017"
+        },
+        {
+          "team_id": "Q692586",
+          "team_name": "VfR Aalen",
+          "kind": "club",
+          "start": "2017",
+          "loan": false,
+          "stats": {
+            "appearances": 71,
+            "goals": 13
+          },
+          "end": "2019"
+        },
+        {
+          "team_id": "Q316865",
+          "team_name": "SC Preußen Münster",
+          "kind": "club",
+          "start": "2019",
+          "loan": false,
+          "stats": {
+            "appearances": 33,
+            "goals": 5
+          },
+          "end": "2020"
+        },
+        {
+          "team_id": "Q692691",
+          "team_name": "SV Elversberg",
+          "kind": "club",
+          "start": "2020",
+          "loan": false,
+          "stats": {
+            "appearances": 186,
+            "goals": 55
+          }
         }
       ],
       "awards": [],
@@ -14766,7 +15667,8 @@
         "approved_by": "Opus spot check, task 830"
       },
       "team": "SV Elversberg",
-      "squad_number": 24
+      "squad_number": 24,
+      "stats_revid": 1393117822
     },
     {
       "id": "Q106938641",
@@ -15024,7 +15926,58 @@
           "kind": "club",
           "start": "2015",
           "loan": false,
-          "stats": {}
+          "stats": {
+            "appearances": 60,
+            "goals": 0
+          },
+          "end": "2018"
+        },
+        {
+          "team_id": "Q141931",
+          "team_name": "Dynamo Dresden",
+          "kind": "club",
+          "start": "2018",
+          "loan": false,
+          "stats": {
+            "appearances": 1,
+            "goals": 0
+          },
+          "end": "2020"
+        },
+        {
+          "team_id": "Q310621",
+          "team_name": "SV Wehen Wiesbaden",
+          "kind": "club",
+          "start": "2020",
+          "loan": false,
+          "stats": {
+            "appearances": 38,
+            "goals": 0
+          },
+          "end": "2022"
+        },
+        {
+          "team_id": "Q155730",
+          "team_name": "1. FC Magdeburg",
+          "kind": "club",
+          "start": "2022",
+          "loan": false,
+          "stats": {
+            "appearances": 3,
+            "goals": 0
+          },
+          "end": "2023"
+        },
+        {
+          "team_id": "Q692691",
+          "team_name": "SV Elversberg",
+          "kind": "club",
+          "start": "2023",
+          "loan": false,
+          "stats": {
+            "appearances": 1,
+            "goals": 0
+          }
         }
       ],
       "awards": [],
@@ -15075,7 +16028,8 @@
         "approved_by": "Opus spot check, task 830"
       },
       "team": "SV Elversberg",
-      "squad_number": 28
+      "squad_number": 28,
+      "stats_revid": 1385600552
     },
     {
       "id": "Q99244389",
@@ -15309,7 +16263,59 @@
           "team_name": "FC Carl Zeiss Jena",
           "kind": "club",
           "loan": false,
-          "stats": {}
+          "stats": {
+            "appearances": 27,
+            "goals": 3
+          },
+          "start": "2019",
+          "end": "2020"
+        },
+        {
+          "team_id": "Q51974",
+          "team_name": "Hamburger SV",
+          "kind": "club",
+          "start": "2021",
+          "loan": false,
+          "stats": {
+            "appearances": 14,
+            "goals": 0
+          },
+          "end": "2023"
+        },
+        {
+          "team_id": "Q160532",
+          "team_name": "SC Paderborn 07",
+          "kind": "club",
+          "start": "2022",
+          "loan": true,
+          "stats": {
+            "appearances": 24,
+            "goals": 3
+          },
+          "end": "2023"
+        },
+        {
+          "team_id": "Q160532",
+          "team_name": "SC Paderborn 07",
+          "kind": "club",
+          "start": "2023",
+          "loan": false,
+          "stats": {
+            "appearances": 4,
+            "goals": 0
+          },
+          "end": "2024"
+        },
+        {
+          "team_id": "Q692691",
+          "team_name": "SV Elversberg",
+          "kind": "club",
+          "start": "2024",
+          "loan": false,
+          "stats": {
+            "appearances": 70,
+            "goals": 4
+          }
         }
       ],
       "awards": [],
@@ -15359,7 +16365,8 @@
         "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
       },
       "team": "SV Elversberg",
-      "squad_number": 31
+      "squad_number": 31,
+      "stats_revid": 1393116184
     },
     {
       "id": "Q116725515",
@@ -16348,7 +17355,23 @@
           "team_name": "F.C. Copenhagen",
           "kind": "club",
           "loan": false,
-          "stats": {}
+          "stats": {
+            "appearances": 11,
+            "goals": 0
+          },
+          "start": "2023",
+          "end": "2024"
+        },
+        {
+          "team_id": "Q38245",
+          "team_name": "Eintracht Frankfurt",
+          "kind": "club",
+          "start": "2024",
+          "loan": false,
+          "stats": {
+            "appearances": 48,
+            "goals": 2
+          }
         }
       ],
       "awards": [],
@@ -16396,7 +17419,8 @@
         "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
       },
       "team": "Eintracht Frankfurt",
-      "squad_number": 6
+      "squad_number": 6,
+      "stats_revid": 1392935437
     },
     {
       "id": "Q104035264",
@@ -16817,31 +17841,46 @@
       },
       "teams": [
         {
-          "team_id": "Q1309485",
-          "team_name": "Eintracht Frankfurt",
-          "kind": "club",
-          "start": "2026",
-          "loan": false,
-          "stats": {}
-        },
-        {
           "team_id": "Q16344",
           "team_name": "A.C. Perugia Calcio",
           "kind": "club",
           "loan": false,
-          "stats": {}
+          "stats": {
+            "appearances": 1,
+            "goals": 0
+          },
+          "start": "2023",
+          "end": "2023"
         },
         {
           "team_id": "Q21175456",
           "team_name": "FC Gießen",
           "kind": "club",
           "loan": false,
-          "stats": {}
+          "stats": {
+            "appearances": 19,
+            "goals": 6
+          },
+          "start": "2024",
+          "end": "2024"
         },
         {
           "team_id": "Q692691",
           "team_name": "SV Elversberg",
           "kind": "club",
+          "loan": false,
+          "stats": {
+            "appearances": 21,
+            "goals": 12
+          },
+          "start": "2025",
+          "end": "2025"
+        },
+        {
+          "team_id": "Q1309485",
+          "team_name": "Eintracht Frankfurt",
+          "kind": "club",
+          "start": "2026",
           "loan": false,
           "stats": {}
         }
@@ -16922,7 +17961,8 @@
         "as_of": "2026-12-19",
         "source_url": "https://en.wikipedia.org/wiki/Younes_Ebnoutalib#Career_statistics",
         "revid": 1392933662
-      }
+      },
+      "stats_revid": 1392933662
     },
     {
       "id": "Q112570858",
@@ -17477,7 +18517,23 @@
           "team_name": "Club Brugge K.V.",
           "kind": "club",
           "loan": false,
-          "stats": {}
+          "stats": {
+            "appearances": 125,
+            "goals": 5
+          },
+          "start": "2022",
+          "end": "2026"
+        },
+        {
+          "team_id": "Q38245",
+          "team_name": "Eintracht Frankfurt",
+          "kind": "club",
+          "start": "2026",
+          "loan": false,
+          "stats": {
+            "appearances": 14,
+            "goals": 1
+          }
         }
       ],
       "awards": [],
@@ -17555,7 +18611,8 @@
         "as_of": "2026-12-19",
         "source_url": "https://en.wikipedia.org/wiki/Raphael_Onyedika#Career_statistics",
         "revid": 1392932004
-      }
+      },
+      "stats_revid": 1392932004
     },
     {
       "id": "Q125044295",
@@ -17584,14 +18641,22 @@
           "kind": "club",
           "start": "2024-03-22",
           "loan": false,
-          "stats": {}
+          "stats": {
+            "appearances": 42,
+            "goals": 1
+          },
+          "end": "2026"
         },
         {
           "team_id": "Q97905908",
           "team_name": "Eintracht Frankfurt",
           "kind": "club",
           "loan": false,
-          "stats": {}
+          "stats": {
+            "appearances": 9,
+            "goals": 0
+          },
+          "start": "2026"
         }
       ],
       "awards": [],
@@ -17640,7 +18705,8 @@
         "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
       },
       "team": "Eintracht Frankfurt",
-      "squad_number": 26
+      "squad_number": 26,
+      "stats_revid": 1392934096
     },
     {
       "id": "Q104454",
@@ -17996,14 +19062,23 @@
           "team_name": "IF Brommapojkarna",
           "kind": "club",
           "loan": false,
-          "stats": {}
+          "stats": {
+            "appearances": 20,
+            "goals": 1
+          },
+          "start": "2025",
+          "end": "2025"
         },
         {
           "team_id": "Q38245",
           "team_name": "Eintracht Frankfurt",
           "kind": "club",
           "loan": false,
-          "stats": {}
+          "stats": {
+            "appearances": 9,
+            "goals": 0
+          },
+          "start": "2026"
         }
       ],
       "awards": [],
@@ -18060,7 +19135,8 @@
         "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
       },
       "team": "Eintracht Frankfurt",
-      "squad_number": 31
+      "squad_number": 31,
+      "stats_revid": 1392936797
     },
     {
       "id": "Q15285035",
@@ -18131,7 +19207,23 @@
           "team_name": "VfB Stuttgart",
           "kind": "club",
           "loan": false,
-          "stats": {}
+          "stats": {
+            "appearances": 0,
+            "goals": 0
+          },
+          "start": "2016",
+          "end": "2021"
+        },
+        {
+          "team_id": "Q38245",
+          "team_name": "Eintracht Frankfurt",
+          "kind": "club",
+          "start": "2021",
+          "loan": false,
+          "stats": {
+            "appearances": 3,
+            "goals": 0
+          }
         }
       ],
       "awards": [],
@@ -18192,7 +19284,8 @@
         "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
       },
       "team": "Eintracht Frankfurt",
-      "squad_number": 33
+      "squad_number": 33,
+      "stats_revid": 1384913237
     },
     {
       "id": "Q106367360",
@@ -19090,6 +20183,18 @@
           }
         },
         {
+          "team_id": "Q38245",
+          "team_name": "Eintracht Frankfurt",
+          "kind": "club",
+          "loan": false,
+          "stats": {
+            "appearances": 10,
+            "goals": 0
+          },
+          "start": "2012",
+          "end": "2013"
+        },
+        {
           "team_id": "Q702455",
           "team_name": "RB Leipzig",
           "kind": "club",
@@ -19099,19 +20204,63 @@
           "stats": {}
         },
         {
+          "team_id": "Q170117",
+          "team_name": "FC Ingolstadt 04",
+          "kind": "club",
+          "start": "2016",
+          "loan": true,
+          "stats": {
+            "appearances": 16,
+            "goals": 1
+          },
+          "end": "2017"
+        },
+        {
+          "team_id": "Q211906",
+          "team_name": "Brøndby IF",
+          "kind": "club",
+          "start": "2017",
+          "loan": true,
+          "stats": {
+            "appearances": 29,
+            "goals": 1
+          },
+          "end": "2018"
+        },
+        {
           "team_id": "Q211906",
           "team_name": "Brøndby IF",
           "kind": "club",
           "start": "2018-07-01",
           "loan": false,
-          "stats": {}
+          "stats": {
+            "appearances": 94,
+            "goals": 3
+          },
+          "end": "2021"
         },
         {
-          "team_id": "Q38245",
-          "team_name": "Eintracht Frankfurt",
+          "team_id": "Q51976",
+          "team_name": "SV Werder Bremen",
           "kind": "club",
+          "start": "2021",
           "loan": false,
-          "stats": {}
+          "stats": {
+            "appearances": 123,
+            "goals": 5
+          },
+          "end": "2025"
+        },
+        {
+          "team_id": "Q106394",
+          "team_name": "SC Freiburg",
+          "kind": "club",
+          "start": "2025",
+          "loan": false,
+          "stats": {
+            "appearances": 12,
+            "goals": 0
+          }
         }
       ],
       "awards": [],
@@ -19166,7 +20315,8 @@
         "as_of": "2026-05-10",
         "source_url": "https://en.wikipedia.org/wiki/Anthony_Jung#Career_statistics",
         "revid": 1385015806
-      }
+      },
+      "stats_revid": 1385015806
     },
     {
       "id": "Q66432974",
@@ -19194,7 +20344,23 @@
           "team_name": "VfL Bochum",
           "kind": "club",
           "loan": false,
-          "stats": {}
+          "stats": {
+            "appearances": 60,
+            "goals": 2
+          },
+          "start": "2021",
+          "end": "2024"
+        },
+        {
+          "team_id": "Q106394",
+          "team_name": "SC Freiburg",
+          "kind": "club",
+          "start": "2024",
+          "loan": false,
+          "stats": {
+            "appearances": 53,
+            "goals": 2
+          }
         }
       ],
       "awards": [],
@@ -19236,7 +20402,8 @@
         "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
       },
       "team": "SC Freiburg",
-      "squad_number": 6
+      "squad_number": 6,
+      "stats_revid": 1393129622
     },
     {
       "id": "Q113532157",
@@ -19575,6 +20742,29 @@
           "start": "2014",
           "loan": false,
           "stats": {}
+        },
+        {
+          "team_id": "Q639525",
+          "team_name": "SV Sandhausen",
+          "kind": "club",
+          "start": "2016",
+          "loan": false,
+          "stats": {
+            "appearances": 48,
+            "goals": 13
+          },
+          "end": "2018"
+        },
+        {
+          "team_id": "Q106394",
+          "team_name": "SC Freiburg",
+          "kind": "club",
+          "start": "2018",
+          "loan": false,
+          "stats": {
+            "appearances": 277,
+            "goals": 45
+          }
         }
       ],
       "awards": [],
@@ -19618,7 +20808,8 @@
         "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
       },
       "team": "SC Freiburg",
-      "squad_number": 9
+      "squad_number": 9,
+      "stats_revid": 1393127021
     },
     {
       "id": "Q85884126",
@@ -19653,7 +20844,36 @@
           "team_name": "Shimizu S-Pulse",
           "kind": "club",
           "loan": false,
-          "stats": {}
+          "stats": {
+            "appearances": 86,
+            "goals": 6
+          },
+          "start": "2020",
+          "end": "2023"
+        },
+        {
+          "team_id": "Q126334",
+          "team_name": "RC Strasbourg Alsace",
+          "kind": "club",
+          "start": "2023",
+          "loan": true,
+          "stats": {
+            "appearances": 3,
+            "goals": 1
+          },
+          "end": "2023"
+        },
+        {
+          "team_id": "Q211906",
+          "team_name": "Brøndby IF",
+          "kind": "club",
+          "start": "2023",
+          "loan": false,
+          "stats": {
+            "appearances": 58,
+            "goals": 21
+          },
+          "end": "2025"
         },
         {
           "team_id": "Q170566",
@@ -19669,6 +20889,17 @@
           "as_of": "2026-11-17",
           "source_url": "https://en.wikipedia.org/wiki/Yuito_Suzuki",
           "revid": 1393126722
+        },
+        {
+          "team_id": "Q106394",
+          "team_name": "SC Freiburg",
+          "kind": "club",
+          "start": "2025",
+          "loan": false,
+          "stats": {
+            "appearances": 37,
+            "goals": 11
+          }
         }
       ],
       "awards": [],
@@ -20163,7 +21394,59 @@
           "team_name": "Tokyo Verdy",
           "kind": "club",
           "loan": false,
-          "stats": {}
+          "stats": {
+            "appearances": 104,
+            "goals": 3
+          },
+          "start": "2019",
+          "end": "2022"
+        },
+        {
+          "team_id": "Q738423",
+          "team_name": "Gamba Osaka",
+          "kind": "club",
+          "start": "2022",
+          "loan": false,
+          "stats": {
+            "appearances": 13,
+            "goals": 0
+          },
+          "end": "2024"
+        },
+        {
+          "team_id": "Q138248",
+          "team_name": "Sint-Truidense V.V.",
+          "kind": "club",
+          "start": "2023",
+          "loan": true,
+          "stats": {
+            "appearances": 33,
+            "goals": 0
+          },
+          "end": "2024"
+        },
+        {
+          "team_id": "Q138248",
+          "team_name": "Sint-Truidense V.V.",
+          "kind": "club",
+          "start": "2024",
+          "loan": false,
+          "stats": {
+            "appearances": 59,
+            "goals": 5
+          },
+          "end": "2026"
+        },
+        {
+          "team_id": "Q106394",
+          "team_name": "SC Freiburg",
+          "kind": "club",
+          "start": "2026",
+          "loan": false,
+          "stats": {
+            "appearances": 3,
+            "goals": 0
+          }
         }
       ],
       "awards": [],
@@ -20204,7 +21487,8 @@
         "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
       },
       "team": "SC Freiburg",
-      "squad_number": 20
+      "squad_number": 20,
+      "stats_revid": 1393128557
     },
     {
       "id": "Q24061542",
@@ -20418,9 +21702,10 @@
           "start": "2018",
           "loan": false,
           "stats": {
-            "appearances": 34,
-            "goals": 3
-          }
+            "appearances": 76,
+            "goals": 9
+          },
+          "end": "2022"
         },
         {
           "team_id": "Q316497",
@@ -20443,6 +21728,29 @@
           "stats": {
             "appearances": 40,
             "goals": 3
+          }
+        },
+        {
+          "team_id": "Q160532",
+          "team_name": "SC Paderborn 07",
+          "kind": "club",
+          "start": "2022",
+          "loan": false,
+          "stats": {
+            "appearances": 65,
+            "goals": 23
+          },
+          "end": "2024"
+        },
+        {
+          "team_id": "Q106394",
+          "team_name": "SC Freiburg",
+          "kind": "club",
+          "start": "2024",
+          "loan": false,
+          "stats": {
+            "appearances": 19,
+            "goals": 0
           }
         }
       ],
@@ -20552,7 +21860,11 @@
           "kind": "club",
           "start": "2015",
           "loan": false,
-          "stats": {}
+          "stats": {
+            "appearances": 7,
+            "goals": 0
+          },
+          "end": "2019"
         },
         {
           "team_id": "Q314851",
@@ -20561,6 +21873,41 @@
           "start": "2015",
           "loan": false,
           "stats": {}
+        },
+        {
+          "team_id": "Q209895",
+          "team_name": "Sparta Rotterdam",
+          "kind": "club",
+          "start": "2018",
+          "loan": true,
+          "stats": {
+            "appearances": 14,
+            "goals": 0
+          },
+          "end": "2018"
+        },
+        {
+          "team_id": "Q160532",
+          "team_name": "SC Paderborn 07",
+          "kind": "club",
+          "start": "2019",
+          "loan": false,
+          "stats": {
+            "appearances": 86,
+            "goals": 0
+          },
+          "end": "2024"
+        },
+        {
+          "team_id": "Q106394",
+          "team_name": "SC Freiburg",
+          "kind": "club",
+          "start": "2024",
+          "loan": false,
+          "stats": {
+            "appearances": 0,
+            "goals": 0
+          }
         }
       ],
       "awards": [],
@@ -20611,7 +21958,8 @@
         "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
       },
       "team": "SC Freiburg",
-      "squad_number": 24
+      "squad_number": 24,
+      "stats_revid": 1384598542
     },
     {
       "id": "Q123510066",
@@ -22185,6 +23533,18 @@
           "stats": {}
         },
         {
+          "team_id": "Q132885",
+          "team_name": "Olympique de Marseille",
+          "kind": "club",
+          "loan": false,
+          "stats": {
+            "appearances": 40,
+            "goals": 1
+          },
+          "start": "2023",
+          "end": "2026"
+        },
+        {
           "team_id": "Q2686567",
           "team_name": "Morocco national under-21 football team",
           "kind": "youth",
@@ -22193,17 +23553,21 @@
           "stats": {}
         },
         {
+          "team_id": "Q51974",
+          "team_name": "Hamburger SV",
+          "kind": "club",
+          "start": "2026",
+          "loan": false,
+          "stats": {
+            "appearances": 4,
+            "goals": 0
+          }
+        },
+        {
           "team_id": "Q3590033",
           "team_name": "France national under-16 association football team",
           "kind": "youth",
           "end": "2019",
-          "loan": false,
-          "stats": {}
-        },
-        {
-          "team_id": "Q132885",
-          "team_name": "Olympique de Marseille",
-          "kind": "club",
           "loan": false,
           "stats": {}
         }
@@ -22254,7 +23618,8 @@
         "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
       },
       "team": "Hamburger SV",
-      "squad_number": 4
+      "squad_number": 4,
+      "stats_revid": 1382815224
     },
     {
       "id": "Q110243714",
@@ -22541,9 +23906,10 @@
           "start": "2023-09-05",
           "loan": false,
           "stats": {
-            "appearances": 20,
-            "goals": 0
-          }
+            "appearances": 98,
+            "goals": 14
+          },
+          "end": "2026"
         },
         {
           "team_id": "Q207337",
@@ -22559,6 +23925,17 @@
           "as_of": "2026-10-05",
           "source_url": "https://en.wikipedia.org/wiki/Zakaria_El_Ouahdi",
           "revid": 1393366026
+        },
+        {
+          "team_id": "Q51974",
+          "team_name": "Hamburger SV",
+          "kind": "club",
+          "start": "2026",
+          "loan": false,
+          "stats": {
+            "appearances": 12,
+            "goals": 0
+          }
         }
       ],
       "awards": [],
@@ -24088,17 +25465,6 @@
           }
         },
         {
-          "team_id": "Q920263",
-          "team_name": "Hertha BSC II",
-          "kind": "club",
-          "start": "2015",
-          "loan": false,
-          "stats": {
-            "appearances": 32,
-            "goals": 2
-          }
-        },
-        {
           "team_id": "Q324854",
           "team_name": "Germany national under-19 football team",
           "kind": "youth",
@@ -24108,6 +25474,17 @@
           "stats": {
             "appearances": 6,
             "goals": 0
+          }
+        },
+        {
+          "team_id": "Q920263",
+          "team_name": "Hertha BSC II",
+          "kind": "club",
+          "start": "2015",
+          "loan": false,
+          "stats": {
+            "appearances": 32,
+            "goals": 2
           }
         },
         {
@@ -24128,8 +25505,44 @@
           "start": "2016-12-19",
           "loan": false,
           "stats": {
-            "appearances": 7,
-            "goals": 1
+            "appearances": 73,
+            "goals": 5
+          },
+          "end": "2022"
+        },
+        {
+          "team_id": "Q18232",
+          "team_name": "KAA Gent",
+          "kind": "club",
+          "start": "2022",
+          "loan": true,
+          "stats": {
+            "appearances": 8,
+            "goals": 0
+          },
+          "end": "2022"
+        },
+        {
+          "team_id": "Q18232",
+          "team_name": "KAA Gent",
+          "kind": "club",
+          "start": "2022",
+          "loan": false,
+          "stats": {
+            "appearances": 100,
+            "goals": 4
+          },
+          "end": "2025"
+        },
+        {
+          "team_id": "Q51974",
+          "team_name": "Hamburger SV",
+          "kind": "club",
+          "start": "2025",
+          "loan": false,
+          "stats": {
+            "appearances": 31,
+            "goals": 0
           }
         },
         {
@@ -24211,7 +25624,8 @@
         "as_of": "2026-12-19",
         "source_url": "https://en.wikipedia.org/wiki/Jordan_Torunarigha#Career_statistics",
         "revid": 1393366174
-      }
+      },
+      "stats_revid": 1393366174
     },
     {
       "id": "Q60842498",
@@ -24864,14 +26278,23 @@
           "team_name": "Lillestrøm SK",
           "kind": "club",
           "loan": false,
-          "stats": {}
+          "stats": {
+            "appearances": 11,
+            "goals": 1
+          },
+          "start": "2024",
+          "end": "2025"
         },
         {
           "team_id": "Q51974",
           "team_name": "Hamburger SV",
           "kind": "club",
           "loan": false,
-          "stats": {}
+          "stats": {
+            "appearances": 22,
+            "goals": 0
+          },
+          "start": "2025"
         },
         {
           "team_id": "Q5644342",
@@ -24955,7 +26378,8 @@
         "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
       },
       "team": "Hamburger SV",
-      "squad_number": 38
+      "squad_number": 38,
+      "stats_revid": 1393367035
     },
     {
       "id": "Q129116",
@@ -26322,7 +27746,11 @@
           "kind": "club",
           "start": "2016",
           "loan": false,
-          "stats": {}
+          "stats": {
+            "appearances": 16,
+            "goals": 1
+          },
+          "end": "2016"
         },
         {
           "team_id": "Q1387293",
@@ -26330,7 +27758,11 @@
           "kind": "club",
           "start": "2016",
           "loan": false,
-          "stats": {}
+          "stats": {
+            "appearances": 1,
+            "goals": 0
+          },
+          "end": "2016"
         },
         {
           "team_id": "Q702455",
@@ -26338,7 +27770,70 @@
           "kind": "club",
           "start": "2016-08-28",
           "loan": false,
-          "stats": {}
+          "stats": {
+            "appearances": 40,
+            "goals": 1
+          },
+          "end": "2018"
+        },
+        {
+          "team_id": "Q19453",
+          "team_name": "Brighton & Hove Albion F.C.",
+          "kind": "club",
+          "start": "2018",
+          "loan": false,
+          "stats": {
+            "appearances": 39,
+            "goals": 0
+          },
+          "end": "2021"
+        },
+        {
+          "team_id": "Q994811",
+          "team_name": "FC Red Bull Salzburg",
+          "kind": "club",
+          "start": "2021",
+          "loan": true,
+          "stats": {
+            "appearances": 14,
+            "goals": 1
+          },
+          "end": "2021"
+        },
+        {
+          "team_id": "Q994811",
+          "team_name": "FC Red Bull Salzburg",
+          "kind": "club",
+          "start": "2021",
+          "loan": false,
+          "stats": {
+            "appearances": 37,
+            "goals": 0
+          },
+          "end": "2023"
+        },
+        {
+          "team_id": "Q105861",
+          "team_name": "VfL Bochum",
+          "kind": "club",
+          "start": "2023",
+          "loan": false,
+          "stats": {
+            "appearances": 54,
+            "goals": 1
+          },
+          "end": "2025"
+        },
+        {
+          "team_id": "Q22707",
+          "team_name": "TSG 1899 Hoffenheim",
+          "kind": "club",
+          "start": "2025",
+          "loan": false,
+          "stats": {
+            "appearances": 35,
+            "goals": 0
+          }
         }
       ],
       "awards": [],
@@ -26395,7 +27890,8 @@
         "as_of": "2026-12-05",
         "source_url": "https://en.wikipedia.org/wiki/Bernardo_(footballer,_born_1995)#Career_statistics",
         "revid": 1393360881
-      }
+      },
+      "stats_revid": 1393360881
     },
     {
       "id": "Q112970825",
@@ -26430,7 +27926,59 @@
           "team_name": "Aarhus Gymnastikforening",
           "kind": "club",
           "loan": false,
-          "stats": {}
+          "stats": {
+            "appearances": 9,
+            "goals": 0
+          },
+          "start": "2022",
+          "end": "2023"
+        },
+        {
+          "team_id": "Q994811",
+          "team_name": "FC Red Bull Salzburg",
+          "kind": "club",
+          "start": "2023",
+          "loan": false,
+          "stats": {
+            "appearances": 33,
+            "goals": 2
+          },
+          "end": "2026"
+        },
+        {
+          "team_id": "Q1387293",
+          "team_name": "FC Liefering",
+          "kind": "club",
+          "start": "2023",
+          "loan": true,
+          "stats": {
+            "appearances": 22,
+            "goals": 6
+          },
+          "end": "2024"
+        },
+        {
+          "team_id": "Q101859",
+          "team_name": "VfL Wolfsburg",
+          "kind": "club",
+          "start": "2025",
+          "loan": true,
+          "stats": {
+            "appearances": 27,
+            "goals": 2
+          },
+          "end": "2026"
+        },
+        {
+          "team_id": "Q22707",
+          "team_name": "TSG 1899 Hoffenheim",
+          "kind": "club",
+          "start": "2026",
+          "loan": false,
+          "stats": {
+            "appearances": 14,
+            "goals": 5
+          }
         }
       ],
       "awards": [],
@@ -26503,7 +28051,8 @@
         "as_of": "2026-12-20",
         "source_url": "https://en.wikipedia.org/wiki/Adam_Daghim#Career_statistics",
         "revid": 1393357782
-      }
+      },
+      "stats_revid": 1393357782
     },
     {
       "id": "Q60050172",
@@ -26841,7 +28390,71 @@
           "team_name": "Feyenoord Rotterdam",
           "kind": "club",
           "loan": false,
-          "stats": {}
+          "stats": {
+            "appearances": 9,
+            "goals": 0
+          },
+          "start": "2018",
+          "end": "2021"
+        },
+        {
+          "team_id": "Q370712",
+          "team_name": "Excelsior Rotterdam",
+          "kind": "club",
+          "start": "2020",
+          "loan": true,
+          "stats": {
+            "appearances": 7,
+            "goals": 0
+          },
+          "end": "2020"
+        },
+        {
+          "team_id": "Q209895",
+          "team_name": "Sparta Rotterdam",
+          "kind": "club",
+          "start": "2020",
+          "loan": true,
+          "stats": {
+            "appearances": 18,
+            "goals": 2
+          },
+          "end": "2021"
+        },
+        {
+          "team_id": "Q189671",
+          "team_name": "FC Basel",
+          "kind": "club",
+          "start": "2021",
+          "loan": false,
+          "stats": {
+            "appearances": 59,
+            "goals": 4
+          },
+          "end": "2023"
+        },
+        {
+          "team_id": "Q18736",
+          "team_name": "Stoke City F.C.",
+          "kind": "club",
+          "start": "2023",
+          "loan": false,
+          "stats": {
+            "appearances": 78,
+            "goals": 4
+          },
+          "end": "2025"
+        },
+        {
+          "team_id": "Q22707",
+          "team_name": "TSG 1899 Hoffenheim",
+          "kind": "club",
+          "start": "2025",
+          "loan": false,
+          "stats": {
+            "appearances": 40,
+            "goals": 4
+          }
         }
       ],
       "awards": [],
@@ -26894,7 +28507,8 @@
         "approved_by": "Opus spot check, task 830"
       },
       "team": "TSG Hoffenheim",
-      "squad_number": 18
+      "squad_number": 18,
+      "stats_revid": 1393360379
     },
     {
       "id": "Q96678433",
@@ -26929,7 +28543,35 @@
           "team_name": "1. FC Köln",
           "kind": "club",
           "loan": false,
-          "stats": {}
+          "stats": {
+            "appearances": 51,
+            "goals": 12
+          },
+          "start": "2020",
+          "end": "2025"
+        },
+        {
+          "team_id": "Q153539",
+          "team_name": "SpVgg Greuther Fürth",
+          "kind": "club",
+          "start": "2023",
+          "loan": true,
+          "stats": {
+            "appearances": 32,
+            "goals": 6
+          },
+          "end": "2024"
+        },
+        {
+          "team_id": "Q22707",
+          "team_name": "TSG 1899 Hoffenheim",
+          "kind": "club",
+          "start": "2025",
+          "loan": false,
+          "stats": {
+            "appearances": 41,
+            "goals": 10
+          }
         }
       ],
       "awards": [],
@@ -26974,7 +28616,8 @@
         "approved_by": "Opus spot check, task 830"
       },
       "team": "TSG Hoffenheim",
-      "squad_number": 19
+      "squad_number": 19,
+      "stats_revid": 1393359770
     },
     {
       "id": "Q123409527",
@@ -27175,7 +28818,24 @@
           "team_name": "FC Liefering",
           "kind": "club",
           "loan": false,
-          "stats": {}
+          "stats": {
+            "appearances": 59,
+            "goals": 12
+          },
+          "start": "2018",
+          "end": "2021"
+        },
+        {
+          "team_id": "Q124007617",
+          "team_name": "SK Sturm Graz",
+          "kind": "club",
+          "start": "2021",
+          "loan": false,
+          "stats": {
+            "appearances": 90,
+            "goals": 10
+          },
+          "end": "2024"
         },
         {
           "team_id": "Q163534",
@@ -27191,6 +28851,17 @@
           "as_of": "2026-10-04",
           "source_url": "https://en.wikipedia.org/wiki/Alexander_Prass",
           "revid": 1393359760
+        },
+        {
+          "team_id": "Q22707",
+          "team_name": "TSG 1899 Hoffenheim",
+          "kind": "club",
+          "start": "2024",
+          "loan": false,
+          "stats": {
+            "appearances": 64,
+            "goals": 5
+          }
         }
       ],
       "awards": [],
@@ -27523,6 +29194,18 @@
       },
       "teams": [
         {
+          "team_id": "Q16932",
+          "team_name": "Kashima Antlers",
+          "kind": "club",
+          "loan": false,
+          "stats": {
+            "appearances": 87,
+            "goals": 8
+          },
+          "start": "2016",
+          "end": "2023"
+        },
+        {
           "team_id": "Q196160",
           "team_name": "Royale Union Saint-Gilloise",
           "kind": "club",
@@ -27545,13 +29228,6 @@
           "team_name": "TSG 1899 Hoffenheim",
           "kind": "club",
           "start": "2025-07-01",
-          "loan": false,
-          "stats": {}
-        },
-        {
-          "team_id": "Q16932",
-          "team_name": "Kashima Antlers",
-          "kind": "club",
           "loan": false,
           "stats": {}
         }
@@ -27609,7 +29285,8 @@
         "as_of": "2026-12-20",
         "source_url": "https://en.wikipedia.org/wiki/K%C5%8Dki_Machida#Career_statistics",
         "revid": 1393356946
-      }
+      },
+      "stats_revid": 1393356946
     },
     {
       "id": "Q135678341",
@@ -28448,7 +30125,23 @@
           "team_name": "Hannover 96",
           "kind": "club",
           "loan": false,
-          "stats": {}
+          "stats": {
+            "appearances": 37,
+            "goals": 3
+          },
+          "start": "2016",
+          "end": "2021"
+        },
+        {
+          "team_id": "Q104770",
+          "team_name": "1. FC Köln",
+          "kind": "club",
+          "start": "2021",
+          "loan": false,
+          "stats": {
+            "appearances": 117,
+            "goals": 7
+          }
         }
       ],
       "awards": [],
@@ -28487,7 +30180,8 @@
         "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
       },
       "team": "1. FC Köln",
-      "squad_number": 4
+      "squad_number": 4,
+      "stats_revid": 1384825597
     },
     {
       "id": "Q61680475",
@@ -28845,7 +30539,11 @@
           "kind": "club",
           "start": "2014",
           "loan": false,
-          "stats": {}
+          "stats": {
+            "appearances": 15,
+            "goals": 0
+          },
+          "end": "2016"
         },
         {
           "team_id": "Q2016992",
@@ -28854,6 +30552,77 @@
           "start": "2014",
           "loan": false,
           "stats": {}
+        },
+        {
+          "team_id": "Q51974",
+          "team_name": "Hamburger SV",
+          "kind": "club",
+          "start": "2016",
+          "loan": false,
+          "stats": {
+            "appearances": 35,
+            "goals": 2
+          },
+          "end": "2018"
+        },
+        {
+          "team_id": "Q106394",
+          "team_name": "SC Freiburg",
+          "kind": "club",
+          "start": "2018",
+          "loan": false,
+          "stats": {
+            "appearances": 53,
+            "goals": 16
+          },
+          "end": "2020"
+        },
+        {
+          "team_id": "Q131499",
+          "team_name": "S.L. Benfica",
+          "kind": "club",
+          "start": "2020",
+          "loan": false,
+          "stats": {
+            "appearances": 29,
+            "goals": 9
+          },
+          "end": "2021"
+        },
+        {
+          "team_id": "Q101859",
+          "team_name": "VfL Wolfsburg",
+          "kind": "club",
+          "start": "2021",
+          "loan": false,
+          "stats": {
+            "appearances": 32,
+            "goals": 5
+          },
+          "end": "2024"
+        },
+        {
+          "team_id": "Q104770",
+          "team_name": "1. FC Köln",
+          "kind": "club",
+          "start": "2023",
+          "loan": true,
+          "stats": {
+            "appearances": 22,
+            "goals": 3
+          },
+          "end": "2024"
+        },
+        {
+          "team_id": "Q104770",
+          "team_name": "1. FC Köln",
+          "kind": "club",
+          "start": "2024",
+          "loan": false,
+          "stats": {
+            "appearances": 60,
+            "goals": 13
+          }
         },
         {
           "team_id": "Q314851",
@@ -28925,7 +30694,8 @@
         "as_of": "2026-12-05",
         "source_url": "https://en.wikipedia.org/wiki/Luca_Waldschmidt#Career_statistics",
         "revid": 1392951402
-      }
+      },
+      "stats_revid": 1392951402
     },
     {
       "id": "Q73404602",
@@ -28953,14 +30723,59 @@
           "team_name": "IFK Norrköping",
           "kind": "club",
           "loan": false,
-          "stats": {}
+          "stats": {
+            "appearances": 44,
+            "goals": 5
+          },
+          "start": "2019",
+          "end": "2021"
         },
         {
           "team_id": "Q188430",
           "team_name": "F.C. Copenhagen",
           "kind": "club",
           "loan": false,
-          "stats": {}
+          "stats": {
+            "appearances": 40,
+            "goals": 5
+          },
+          "start": "2021",
+          "end": "2024"
+        },
+        {
+          "team_id": "Q151747",
+          "team_name": "Fortuna Düsseldorf",
+          "kind": "club",
+          "start": "2023",
+          "loan": true,
+          "stats": {
+            "appearances": 29,
+            "goals": 4
+          },
+          "end": "2024"
+        },
+        {
+          "team_id": "Q151747",
+          "team_name": "Fortuna Düsseldorf",
+          "kind": "club",
+          "start": "2024",
+          "loan": false,
+          "stats": {
+            "appearances": 32,
+            "goals": 11
+          },
+          "end": "2025"
+        },
+        {
+          "team_id": "Q104770",
+          "team_name": "1. FC Köln",
+          "kind": "club",
+          "start": "2025",
+          "loan": false,
+          "stats": {
+            "appearances": 45,
+            "goals": 2
+          }
         }
       ],
       "awards": [],
@@ -29022,7 +30837,8 @@
         "as_of": "2026-12-19",
         "source_url": "https://en.wikipedia.org/wiki/%C3%8Dsak_J%C3%B3hannesson#Career_statistics",
         "revid": 1392950000
-      }
+      },
+      "stats_revid": 1392950000
     },
     {
       "id": "Q29441774",
@@ -29343,7 +31159,36 @@
           "team_name": "FC Red Bull Salzburg",
           "kind": "club",
           "loan": false,
-          "stats": {}
+          "stats": {
+            "appearances": 0,
+            "goals": 0
+          },
+          "start": "2017",
+          "end": "2022"
+        },
+        {
+          "team_id": "Q124007617",
+          "team_name": "SK Sturm Graz",
+          "kind": "club",
+          "start": "2019",
+          "loan": true,
+          "stats": {
+            "appearances": 15,
+            "goals": 0
+          },
+          "end": "2019"
+        },
+        {
+          "team_id": "Q376635",
+          "team_name": "S.V. Zulte Waregem",
+          "kind": "club",
+          "start": "2019",
+          "loan": true,
+          "stats": {
+            "appearances": 19,
+            "goals": 0
+          },
+          "end": "2020"
         },
         {
           "team_id": "Q172014",
@@ -29359,6 +31204,53 @@
           "as_of": "2026-09-29",
           "source_url": "https://en.wikipedia.org/wiki/Gideon_Mensah_(footballer,_born_1998)",
           "revid": 1392951004
+        },
+        {
+          "team_id": "Q223450",
+          "team_name": "Vitória S.C.",
+          "kind": "club",
+          "start": "2020",
+          "loan": true,
+          "stats": {
+            "appearances": 13,
+            "goals": 0
+          },
+          "end": "2021"
+        },
+        {
+          "team_id": "Q172476",
+          "team_name": "FC Girondins de Bordeaux",
+          "kind": "club",
+          "start": "2021",
+          "loan": true,
+          "stats": {
+            "appearances": 23,
+            "goals": 0
+          },
+          "end": "2022"
+        },
+        {
+          "team_id": "Q182876",
+          "team_name": "AJ Auxerre",
+          "kind": "club",
+          "start": "2022",
+          "loan": false,
+          "stats": {
+            "appearances": 111,
+            "goals": 0
+          },
+          "end": "2026"
+        },
+        {
+          "team_id": "Q104770",
+          "team_name": "1. FC Köln",
+          "kind": "club",
+          "start": "2026",
+          "loan": false,
+          "stats": {
+            "appearances": 6,
+            "goals": 0
+          }
         }
       ],
       "awards": [],
@@ -29459,14 +31351,23 @@
           "team_name": "RTS Widzew Łódź",
           "kind": "club",
           "loan": false,
-          "stats": {}
+          "stats": {
+            "appearances": 50,
+            "goals": 14
+          },
+          "start": "2023",
+          "end": "2025"
         },
         {
           "team_id": "Q104770",
           "team_name": "1. FC Köln",
           "kind": "club",
           "loan": false,
-          "stats": {}
+          "stats": {
+            "appearances": 10,
+            "goals": 1
+          },
+          "start": "2025"
         }
       ],
       "awards": [],
@@ -29493,7 +31394,8 @@
         "approved_by": "Opus spot check, task 830"
       },
       "team": "1. FC Köln",
-      "squad_number": 15
+      "squad_number": 15,
+      "stats_revid": 1385215467
     },
     {
       "id": "Q42303279",
@@ -29528,7 +31430,59 @@
           "team_name": "Sint-Truidense V.V.",
           "kind": "club",
           "loan": false,
-          "stats": {}
+          "stats": {
+            "appearances": 1,
+            "goals": 0
+          },
+          "start": "2015",
+          "end": "2017"
+        },
+        {
+          "team_id": "Q1423718",
+          "team_name": "K.A.S. Eupen",
+          "kind": "club",
+          "start": "2017",
+          "loan": false,
+          "stats": {
+            "appearances": 36,
+            "goals": 2
+          },
+          "end": "2019"
+        },
+        {
+          "team_id": "Q18232",
+          "team_name": "KAA Gent",
+          "kind": "club",
+          "start": "2019",
+          "loan": false,
+          "stats": {
+            "appearances": 125,
+            "goals": 14
+          },
+          "end": "2023"
+        },
+        {
+          "team_id": "Q196160",
+          "team_name": "Royale Union Saint-Gilloise",
+          "kind": "club",
+          "start": "2023",
+          "loan": false,
+          "stats": {
+            "appearances": 61,
+            "goals": 6
+          },
+          "end": "2025"
+        },
+        {
+          "team_id": "Q104770",
+          "team_name": "1. FC Köln",
+          "kind": "club",
+          "start": "2025",
+          "loan": false,
+          "stats": {
+            "appearances": 22,
+            "goals": 1
+          }
         }
       ],
       "awards": [],
@@ -29572,7 +31526,8 @@
         "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
       },
       "team": "1. FC Köln",
-      "squad_number": 17
+      "squad_number": 17,
+      "stats_revid": 1392952479
     },
     {
       "id": "Q125723955",
@@ -30392,21 +32347,59 @@
           "team_name": "Sola FK",
           "kind": "club",
           "loan": false,
-          "stats": {}
+          "stats": {
+            "appearances": 65,
+            "goals": 18
+          },
+          "start": "2016",
+          "end": "2019"
         },
         {
           "team_id": "Q211177",
           "team_name": "Viking FK",
           "kind": "club",
           "loan": false,
-          "stats": {}
+          "stats": {
+            "appearances": 59,
+            "goals": 9
+          },
+          "start": "2020",
+          "end": "2022"
+        },
+        {
+          "team_id": "Q1415807",
+          "team_name": "Mjøndalen IF Fotball",
+          "kind": "club",
+          "start": "2021",
+          "loan": true,
+          "stats": {
+            "appearances": 4,
+            "goals": 0
+          },
+          "end": "2021"
         },
         {
           "team_id": "Q211906",
           "team_name": "Brøndby IF",
           "kind": "club",
           "loan": false,
-          "stats": {}
+          "stats": {
+            "appearances": 61,
+            "goals": 3
+          },
+          "start": "2022",
+          "end": "2025"
+        },
+        {
+          "team_id": "Q104770",
+          "team_name": "1. FC Köln",
+          "kind": "club",
+          "start": "2025",
+          "loan": false,
+          "stats": {
+            "appearances": 42,
+            "goals": 1
+          }
         }
       ],
       "awards": [],
@@ -30468,7 +32461,8 @@
         "as_of": "2026-12-19",
         "source_url": "https://en.wikipedia.org/wiki/Sebastian_Sebulonsen#Career_statistics",
         "revid": 1392948262
-      }
+      },
+      "stats_revid": 1392948262
     },
     {
       "id": "Q78494289",
@@ -30580,7 +32574,71 @@
           "team_name": "1. FC Magdeburg",
           "kind": "club",
           "loan": false,
-          "stats": {}
+          "stats": {
+            "appearances": 32,
+            "goals": 4
+          },
+          "start": "2018",
+          "end": "2020"
+        },
+        {
+          "team_id": "Q141971",
+          "team_name": "1. FC Union Berlin",
+          "kind": "club",
+          "start": "2019",
+          "loan": true,
+          "stats": {
+            "appearances": 32,
+            "goals": 7
+          },
+          "end": "2020"
+        },
+        {
+          "team_id": "Q141971",
+          "team_name": "1. FC Union Berlin",
+          "kind": "club",
+          "start": "2020",
+          "loan": false,
+          "stats": {
+            "appearances": 26,
+            "goals": 1
+          },
+          "end": "2021"
+        },
+        {
+          "team_id": "Q32494",
+          "team_name": "Schalke 04",
+          "kind": "club",
+          "start": "2021",
+          "loan": false,
+          "stats": {
+            "appearances": 65,
+            "goals": 21
+          },
+          "end": "2023"
+        },
+        {
+          "team_id": "Q22707",
+          "team_name": "TSG 1899 Hoffenheim",
+          "kind": "club",
+          "start": "2023",
+          "loan": false,
+          "stats": {
+            "appearances": 55,
+            "goals": 8
+          },
+          "end": "2025"
+        },
+        {
+          "team_id": "Q104770",
+          "team_name": "1. FC Köln",
+          "kind": "club",
+          "start": "2025",
+          "loan": false,
+          "stats": {
+            "appearances": 45,
+            "goals": 8
+          }
         }
       ],
       "awards": [],
@@ -30640,7 +32698,8 @@
         "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
       },
       "team": "1. FC Köln",
-      "squad_number": 30
+      "squad_number": 30,
+      "stats_revid": 1392950908
     },
     {
       "id": "Q134612058",
@@ -30732,7 +32791,35 @@
           "team_name": "PEC Zwolle",
           "kind": "club",
           "loan": false,
-          "stats": {}
+          "stats": {
+            "appearances": 28,
+            "goals": 0
+          },
+          "start": "2021",
+          "end": "2023"
+        },
+        {
+          "team_id": "Q18661",
+          "team_name": "Middlesbrough F.C.",
+          "kind": "club",
+          "start": "2023",
+          "loan": false,
+          "stats": {
+            "appearances": 61,
+            "goals": 1
+          },
+          "end": "2025"
+        },
+        {
+          "team_id": "Q104770",
+          "team_name": "1. FC Köln",
+          "kind": "club",
+          "start": "2025",
+          "loan": false,
+          "stats": {
+            "appearances": 14,
+            "goals": 0
+          }
         }
       ],
       "awards": [],
@@ -30790,7 +32877,8 @@
         "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
       },
       "team": "1. FC Köln",
-      "squad_number": 33
+      "squad_number": 33,
+      "stats_revid": 1384615102
     },
     {
       "id": "Q50746984",
@@ -30818,7 +32906,23 @@
           "team_name": "Hannover 96",
           "kind": "club",
           "loan": false,
-          "stats": {}
+          "stats": {
+            "appearances": 91,
+            "goals": 11
+          },
+          "start": "2018",
+          "end": "2022"
+        },
+        {
+          "team_id": "Q104770",
+          "team_name": "1. FC Köln",
+          "kind": "club",
+          "start": "2022",
+          "loan": false,
+          "stats": {
+            "appearances": 129,
+            "goals": 10
+          }
         }
       ],
       "awards": [],
@@ -30846,7 +32950,8 @@
         "approved_by": "Opus spot check, task 830"
       },
       "team": "1. FC Köln",
-      "squad_number": 37
+      "squad_number": 37,
+      "stats_revid": 1392950996
     },
     {
       "id": "Q869214",
@@ -31453,8 +33558,32 @@
           "start": "2021",
           "loan": false,
           "stats": {
-            "appearances": 8,
-            "goals": 0
+            "appearances": 51,
+            "goals": 5
+          },
+          "end": "2023"
+        },
+        {
+          "team_id": "Q916199",
+          "team_name": "Oud-Heverlee Leuven",
+          "kind": "club",
+          "start": "2023",
+          "loan": false,
+          "stats": {
+            "appearances": 71,
+            "goals": 4
+          },
+          "end": "2025"
+        },
+        {
+          "team_id": "Q702455",
+          "team_name": "RB Leipzig",
+          "kind": "club",
+          "start": "2025",
+          "loan": false,
+          "stats": {
+            "appearances": 37,
+            "goals": 2
           }
         }
       ],
@@ -31510,7 +33639,8 @@
         "as_of": "2026-10-31",
         "source_url": "https://en.wikipedia.org/wiki/Ezechiel_Banzuzi#Career_statistics",
         "revid": 1385029279
-      }
+      },
+      "stats_revid": 1393119431
     },
     {
       "id": "Q107357509",
@@ -31705,8 +33835,20 @@
           "start": "2023-07-01",
           "loan": false,
           "stats": {
-            "appearances": 11,
-            "goals": 1
+            "appearances": 17,
+            "goals": 3
+          },
+          "end": "2024"
+        },
+        {
+          "team_id": "Q702455",
+          "team_name": "RB Leipzig",
+          "kind": "club",
+          "start": "2024",
+          "loan": false,
+          "stats": {
+            "appearances": 23,
+            "goals": 4
           }
         },
         {
@@ -31789,7 +33931,8 @@
         "as_of": "2026-09-13",
         "source_url": "https://en.wikipedia.org/wiki/Assan_Ou%C3%A9draogo#Career_statistics",
         "revid": 1391944740
-      }
+      },
+      "stats_revid": 1391944740
     },
     {
       "id": "Q118472572",
@@ -32670,7 +34813,35 @@
           "team_name": "1. FSV Mainz 05",
           "kind": "club",
           "loan": false,
-          "stats": {}
+          "stats": {
+            "appearances": 50,
+            "goals": 3
+          },
+          "start": "2018",
+          "end": "2020"
+        },
+        {
+          "team_id": "Q101859",
+          "team_name": "VfL Wolfsburg",
+          "kind": "club",
+          "start": "2020",
+          "loan": false,
+          "stats": {
+            "appearances": 147,
+            "goals": 17
+          },
+          "end": "2025"
+        },
+        {
+          "team_id": "Q702455",
+          "team_name": "RB Leipzig",
+          "kind": "club",
+          "start": "2025",
+          "loan": false,
+          "stats": {
+            "appearances": 61,
+            "goals": 7
+          }
         },
         {
           "team_id": "Q314851",
@@ -32743,7 +34914,8 @@
         "as_of": "2026-12-12",
         "source_url": "https://en.wikipedia.org/wiki/Ridle_Baku#Career_statistics",
         "revid": 1393120851
-      }
+      },
+      "stats_revid": 1393120851
     },
     {
       "id": "Q98248124",
@@ -33155,7 +35327,22 @@
           "kind": "club",
           "start": "2021",
           "loan": false,
-          "stats": {}
+          "stats": {
+            "appearances": 58,
+            "goals": 4
+          },
+          "end": "2023"
+        },
+        {
+          "team_id": "Q702455",
+          "team_name": "RB Leipzig",
+          "kind": "club",
+          "start": "2023",
+          "loan": false,
+          "stats": {
+            "appearances": 90,
+            "goals": 2
+          }
         }
       ],
       "awards": [
@@ -33235,7 +35422,8 @@
         "as_of": "2026-12-19",
         "source_url": "https://en.wikipedia.org/wiki/Castello_Lukeba#Career_statistics",
         "revid": 1393119433
-      }
+      },
+      "stats_revid": 1393119433
     },
     {
       "id": "Q18223974",
@@ -33263,7 +35451,59 @@
           "team_name": "FC Bayern Munich",
           "kind": "club",
           "loan": false,
-          "stats": {}
+          "stats": {
+            "appearances": 0,
+            "goals": 0
+          },
+          "start": "2014",
+          "end": "2015"
+        },
+        {
+          "team_id": "Q153539",
+          "team_name": "SpVgg Greuther Fürth",
+          "kind": "club",
+          "loan": false,
+          "stats": {
+            "appearances": 0,
+            "goals": 0
+          },
+          "start": "2015",
+          "end": "2016"
+        },
+        {
+          "team_id": "Q155730",
+          "team_name": "1. FC Magdeburg",
+          "kind": "club",
+          "loan": false,
+          "stats": {
+            "appearances": 21,
+            "goals": 0
+          },
+          "start": "2016",
+          "end": "2017"
+        },
+        {
+          "team_id": "Q160532",
+          "team_name": "SC Paderborn 07",
+          "kind": "club",
+          "loan": false,
+          "stats": {
+            "appearances": 134,
+            "goals": 0
+          },
+          "start": "2017",
+          "end": "2023"
+        },
+        {
+          "team_id": "Q702455",
+          "team_name": "RB Leipzig",
+          "kind": "club",
+          "start": "2023",
+          "loan": false,
+          "stats": {
+            "appearances": 0,
+            "goals": 0
+          }
         },
         {
           "team_id": "Q994701",
@@ -33273,29 +35513,8 @@
           "stats": {}
         },
         {
-          "team_id": "Q153539",
-          "team_name": "SpVgg Greuther Fürth",
-          "kind": "club",
-          "loan": false,
-          "stats": {}
-        },
-        {
           "team_id": "Q7572134",
           "team_name": "SpVgg Greuther Fürth II",
-          "kind": "club",
-          "loan": false,
-          "stats": {}
-        },
-        {
-          "team_id": "Q155730",
-          "team_name": "1. FC Magdeburg",
-          "kind": "club",
-          "loan": false,
-          "stats": {}
-        },
-        {
-          "team_id": "Q160532",
-          "team_name": "SC Paderborn 07",
           "kind": "club",
           "loan": false,
           "stats": {}
@@ -33346,7 +35565,8 @@
         "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
       },
       "team": "RB Leipzig",
-      "squad_number": 25
+      "squad_number": 25,
+      "stats_revid": 1393382957
     },
     {
       "id": "Q60791064",
@@ -33381,7 +35601,23 @@
           "team_name": "K.R.C. Genk",
           "kind": "club",
           "loan": false,
-          "stats": {}
+          "stats": {
+            "appearances": 139,
+            "goals": 0
+          },
+          "start": "2019",
+          "end": "2024"
+        },
+        {
+          "team_id": "Q702455",
+          "team_name": "RB Leipzig",
+          "kind": "club",
+          "start": "2024",
+          "loan": false,
+          "stats": {
+            "appearances": 30,
+            "goals": 0
+          }
         }
       ],
       "awards": [],
@@ -33440,7 +35676,8 @@
         "as_of": "2026-12-19",
         "source_url": "https://en.wikipedia.org/wiki/Maarten_Vandevoordt#Career_statistics",
         "revid": 1393118515
-      }
+      },
+      "stats_revid": 1393118515
     },
     {
       "id": "Q118611120",
@@ -35032,7 +37269,58 @@
           "kind": "club",
           "start": "2021-07-05",
           "loan": false,
-          "stats": {}
+          "stats": {
+            "appearances": 15,
+            "goals": 0
+          },
+          "end": "2023"
+        },
+        {
+          "team_id": "Q19490",
+          "team_name": "Nottingham Forest F.C.",
+          "kind": "club",
+          "start": "2022",
+          "loan": true,
+          "stats": {
+            "appearances": 0,
+            "goals": 0
+          },
+          "end": "2023"
+        },
+        {
+          "team_id": "Q10329",
+          "team_name": "Sevilla FC",
+          "kind": "club",
+          "start": "2023",
+          "loan": true,
+          "stats": {
+            "appearances": 19,
+            "goals": 1
+          },
+          "end": "2023"
+        },
+        {
+          "team_id": "Q10329",
+          "team_name": "Sevilla FC",
+          "kind": "club",
+          "start": "2023",
+          "loan": false,
+          "stats": {
+            "appearances": 60,
+            "goals": 1
+          },
+          "end": "2025"
+        },
+        {
+          "team_id": "Q104761",
+          "team_name": "Bayer 04 Leverkusen",
+          "kind": "club",
+          "start": "2025",
+          "loan": false,
+          "stats": {
+            "appearances": 30,
+            "goals": 0
+          }
         }
       ],
       "awards": [
@@ -35115,7 +37403,8 @@
         "as_of": "2026-12-13",
         "source_url": "https://en.wikipedia.org/wiki/Lo%C3%AFc_Bad%C3%A9#Career_statistics",
         "revid": 1392828086
-      }
+      },
+      "stats_revid": 1392828086
     },
     {
       "id": "Q83750159",
@@ -36014,14 +38303,59 @@
           "team_name": "Lille OSC",
           "kind": "club",
           "loan": false,
-          "stats": {}
+          "stats": {
+            "appearances": 11,
+            "goals": 1
+          },
+          "start": "2016",
+          "end": "2018"
+        },
+        {
+          "team_id": "Q126334",
+          "team_name": "RC Strasbourg Alsace",
+          "kind": "club",
+          "start": "2017",
+          "loan": true,
+          "stats": {
+            "appearances": 25,
+            "goals": 3
+          },
+          "end": "2018"
         },
         {
           "team_id": "Q704",
           "team_name": "Olympique Lyonnais",
           "kind": "club",
           "loan": false,
-          "stats": {}
+          "stats": {
+            "appearances": 55,
+            "goals": 10
+          },
+          "start": "2018",
+          "end": "2020"
+        },
+        {
+          "team_id": "Q19509",
+          "team_name": "Stade Rennais F.C.",
+          "kind": "club",
+          "start": "2020",
+          "loan": false,
+          "stats": {
+            "appearances": 111,
+            "goals": 46
+          },
+          "end": "2024"
+        },
+        {
+          "team_id": "Q104761",
+          "team_name": "Bayer 04 Leverkusen",
+          "kind": "club",
+          "start": "2024",
+          "loan": false,
+          "stats": {
+            "appearances": 35,
+            "goals": 6
+          }
         },
         {
           "team_id": "Q1277549",
@@ -36087,7 +38421,8 @@
         "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
       },
       "team": "Bayer Leverkusen",
-      "squad_number": 11
+      "squad_number": 11,
+      "stats_revid": 1385426989
     },
     {
       "id": "Q56433997",
@@ -37337,14 +39672,35 @@
           "team_name": "Southampton F.C.",
           "kind": "club",
           "loan": false,
-          "stats": {}
+          "stats": {
+            "appearances": 36,
+            "goals": 2
+          },
+          "start": "2020",
+          "end": "2023"
+        },
+        {
+          "team_id": "Q19458",
+          "team_name": "Burnley F.C.",
+          "kind": "club",
+          "start": "2022",
+          "loan": true,
+          "stats": {
+            "appearances": 39,
+            "goals": 17
+          },
+          "end": "2023"
         },
         {
           "team_id": "Q104761",
           "team_name": "Bayer 04 Leverkusen",
           "kind": "club",
           "loan": false,
-          "stats": {}
+          "stats": {
+            "appearances": 76,
+            "goals": 9
+          },
+          "start": "2023"
         }
       ],
       "awards": [],
@@ -37400,7 +39756,8 @@
         "as_of": "2026-12-19",
         "source_url": "https://en.wikipedia.org/wiki/Nathan_Tella#Career_statistics",
         "revid": 1392827808
-      }
+      },
+      "stats_revid": 1392827808
     },
     {
       "id": "Q19968626",
@@ -37695,7 +40052,11 @@
           "kind": "club",
           "start": "2011",
           "loan": false,
-          "stats": {}
+          "stats": {
+            "appearances": 0,
+            "goals": 0
+          },
+          "end": "2018"
         },
         {
           "team_id": "Q141931",
@@ -37703,14 +40064,70 @@
           "kind": "club",
           "start": "2015",
           "loan": true,
-          "stats": {}
+          "stats": {
+            "appearances": 30,
+            "goals": 0
+          },
+          "end": "2016"
+        },
+        {
+          "team_id": "Q142005",
+          "team_name": "F.C. Hansa Rostock",
+          "kind": "club",
+          "start": "2017",
+          "loan": true,
+          "stats": {
+            "appearances": 34,
+            "goals": 0
+          },
+          "end": "2018"
         },
         {
           "team_id": "Q11961",
           "team_name": "Heracles Almelo",
           "kind": "club",
           "loan": false,
-          "stats": {}
+          "stats": {
+            "appearances": 107,
+            "goals": 0
+          },
+          "start": "2018",
+          "end": "2022"
+        },
+        {
+          "team_id": "Q702455",
+          "team_name": "RB Leipzig",
+          "kind": "club",
+          "start": "2022",
+          "loan": false,
+          "stats": {
+            "appearances": 47,
+            "goals": 0
+          },
+          "end": "2025"
+        },
+        {
+          "team_id": "Q994811",
+          "team_name": "FC Red Bull Salzburg",
+          "kind": "club",
+          "start": "2024",
+          "loan": true,
+          "stats": {
+            "appearances": 11,
+            "goals": 0
+          },
+          "end": "2025"
+        },
+        {
+          "team_id": "Q104761",
+          "team_name": "Bayer 04 Leverkusen",
+          "kind": "club",
+          "start": "2025",
+          "loan": false,
+          "stats": {
+            "appearances": 11,
+            "goals": 0
+          }
         }
       ],
       "awards": [],
@@ -37774,7 +40191,8 @@
         "approved_by": "Opus spot check, task 830"
       },
       "team": "Bayer Leverkusen",
-      "squad_number": 28
+      "squad_number": 28,
+      "stats_revid": 1392828822
     },
     {
       "id": "Q113506942",
@@ -38304,7 +40722,58 @@
           "kind": "club",
           "start": "2020-08-04",
           "loan": false,
-          "stats": {}
+          "stats": {
+            "appearances": 51,
+            "goals": 0
+          },
+          "end": "2023"
+        },
+        {
+          "team_id": "Q32494",
+          "team_name": "Schalke 04",
+          "kind": "club",
+          "start": "2022",
+          "loan": true,
+          "stats": {
+            "appearances": 23,
+            "goals": 0
+          },
+          "end": "2023"
+        },
+        {
+          "team_id": "Q141971",
+          "team_name": "1. FC Union Berlin",
+          "kind": "club",
+          "start": "2023",
+          "loan": false,
+          "stats": {
+            "appearances": 7,
+            "goals": 0
+          },
+          "end": "2025"
+        },
+        {
+          "team_id": "Q202093",
+          "team_name": "Heart of Midlothian F.C.",
+          "kind": "club",
+          "start": "2025",
+          "loan": false,
+          "stats": {
+            "appearances": 32,
+            "goals": 0
+          },
+          "end": "2026"
+        },
+        {
+          "team_id": "Q105254",
+          "team_name": "1. FSV Mainz 05",
+          "kind": "club",
+          "start": "2026",
+          "loan": false,
+          "stats": {
+            "appearances": 5,
+            "goals": 0
+          }
         }
       ],
       "awards": [],
@@ -38354,7 +40823,8 @@
         "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
       },
       "team": "Mainz 05",
-      "squad_number": 1
+      "squad_number": 1,
+      "stats_revid": 1385172644
     },
     {
       "id": "Q11634138",
@@ -39606,7 +42076,34 @@
           "kind": "club",
           "start": "2020-07-01",
           "loan": false,
-          "stats": {}
+          "stats": {
+            "appearances": 69,
+            "goals": 12
+          },
+          "end": "2022"
+        },
+        {
+          "team_id": "Q51974",
+          "team_name": "Hamburger SV",
+          "kind": "club",
+          "start": "2022",
+          "loan": false,
+          "stats": {
+            "appearances": 125,
+            "goals": 29
+          },
+          "end": "2026"
+        },
+        {
+          "team_id": "Q105254",
+          "team_name": "1. FSV Mainz 05",
+          "kind": "club",
+          "start": "2026",
+          "loan": false,
+          "stats": {
+            "appearances": 14,
+            "goals": 3
+          }
         }
       ],
       "awards": [],
@@ -39672,7 +42169,8 @@
         "as_of": "2026-12-19",
         "source_url": "https://en.wikipedia.org/wiki/Ransford-Yeboah_K%C3%B6nigsd%C3%B6rffer#Career_statistics",
         "revid": 1392945462
-      }
+      },
+      "stats_revid": 1392945462
     },
     {
       "id": "Q51217743",
@@ -39786,7 +42284,11 @@
           "kind": "club",
           "start": "2022",
           "loan": false,
-          "stats": {}
+          "stats": {
+            "appearances": 73,
+            "goals": 1
+          },
+          "end": "2025"
         },
         {
           "team_id": "Q164134",
@@ -39796,6 +42298,17 @@
           "loan": false,
           "stats": {
             "appearances": 2,
+            "goals": 0
+          }
+        },
+        {
+          "team_id": "Q105254",
+          "team_name": "1. FSV Mainz 05",
+          "kind": "club",
+          "start": "2025",
+          "loan": false,
+          "stats": {
+            "appearances": 32,
             "goals": 0
           }
         }
@@ -40139,19 +42652,28 @@
           "team_name": "RC Strasbourg Alsace",
           "kind": "club",
           "loan": false,
-          "stats": {}
-        },
-        {
-          "team_id": "Q1277549",
-          "team_name": "France national under-21 association football team",
-          "kind": "youth",
-          "loan": false,
-          "stats": {}
+          "stats": {
+            "appearances": 108,
+            "goals": 2
+          },
+          "start": "2016",
+          "end": "2022"
         },
         {
           "team_id": "Q105254",
           "team_name": "1. FSV Mainz 05",
           "kind": "club",
+          "loan": false,
+          "stats": {
+            "appearances": 118,
+            "goals": 9
+          },
+          "start": "2022"
+        },
+        {
+          "team_id": "Q1277549",
+          "team_name": "France national under-21 association football team",
+          "kind": "youth",
           "loan": false,
           "stats": {}
         }
@@ -40193,7 +42715,8 @@
         "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
       },
       "team": "Mainz 05",
-      "squad_number": 19
+      "squad_number": 19,
+      "stats_revid": 1392944899
     },
     {
       "id": "Q123240891",
@@ -40610,9 +43133,10 @@
           "start": "2019",
           "loan": false,
           "stats": {
-            "appearances": 95,
+            "appearances": 104,
             "goals": 18
-          }
+          },
+          "end": "2024"
         },
         {
           "team_id": "Q327769",
@@ -40623,6 +43147,53 @@
           "stats": {
             "appearances": 23,
             "goals": 5
+          }
+        },
+        {
+          "team_id": "Q10315",
+          "team_name": "Real Sociedad",
+          "kind": "club",
+          "start": "2024",
+          "loan": false,
+          "stats": {
+            "appearances": 37,
+            "goals": 4
+          },
+          "end": "2025"
+        },
+        {
+          "team_id": "Q10286",
+          "team_name": "Club Atlético Osasuna",
+          "kind": "club",
+          "start": "2025",
+          "loan": false,
+          "stats": {
+            "appearances": 9,
+            "goals": 0
+          },
+          "end": "2026"
+        },
+        {
+          "team_id": "Q105254",
+          "team_name": "1. FSV Mainz 05",
+          "kind": "club",
+          "start": "2026",
+          "loan": true,
+          "stats": {
+            "appearances": 13,
+            "goals": 3
+          },
+          "end": "2026"
+        },
+        {
+          "team_id": "Q105254",
+          "team_name": "1. FSV Mainz 05",
+          "kind": "club",
+          "start": "2026",
+          "loan": false,
+          "stats": {
+            "appearances": 14,
+            "goals": 2
           }
         }
       ],
@@ -40811,21 +43382,47 @@
           "team_name": "Paris FC",
           "kind": "club",
           "loan": false,
-          "stats": {}
+          "stats": {
+            "appearances": 34,
+            "goals": 11
+          },
+          "start": "2018",
+          "end": "2019"
         },
         {
           "team_id": "Q4512",
           "team_name": "VfB Stuttgart",
           "kind": "club",
           "loan": false,
-          "stats": {}
+          "stats": {
+            "appearances": 120,
+            "goals": 28
+          },
+          "start": "2019",
+          "end": "2026"
         },
         {
           "team_id": "Q173009",
           "team_name": "FK Crvena zvezda",
           "kind": "club",
+          "loan": true,
+          "stats": {
+            "appearances": 16,
+            "goals": 5
+          },
+          "start": "2024",
+          "end": "2025"
+        },
+        {
+          "team_id": "Q105254",
+          "team_name": "1. FSV Mainz 05",
+          "kind": "club",
+          "start": "2026",
           "loan": false,
-          "stats": {}
+          "stats": {
+            "appearances": 8,
+            "goals": 1
+          }
         }
       ],
       "awards": [],
@@ -40889,7 +43486,8 @@
         "as_of": "2026-03-12",
         "source_url": "https://en.wikipedia.org/wiki/Silas_Katompa_Mvumpa#Career_statistics",
         "revid": 1388993851
-      }
+      },
+      "stats_revid": 1388993851
     },
     {
       "id": "Q18027449",
@@ -41314,7 +43912,23 @@
           "kind": "club",
           "start": "2015",
           "loan": false,
-          "stats": {}
+          "stats": {
+            "appearances": 57,
+            "goals": 2
+          },
+          "end": "2017"
+        },
+        {
+          "team_id": "Q104761",
+          "team_name": "Bayer 04 Leverkusen",
+          "kind": "club",
+          "start": "2017",
+          "loan": false,
+          "stats": {
+            "appearances": 46,
+            "goals": 1
+          },
+          "end": "2019"
         },
         {
           "team_id": "Q38245",
@@ -41322,7 +43936,34 @@
           "kind": "club",
           "start": "2019-07-03",
           "loan": false,
-          "stats": {}
+          "stats": {
+            "appearances": 33,
+            "goals": 0
+          },
+          "end": "2022"
+        },
+        {
+          "team_id": "Q105254",
+          "team_name": "1. FSV Mainz 05",
+          "kind": "club",
+          "start": "2021",
+          "loan": true,
+          "stats": {
+            "appearances": 39,
+            "goals": 1
+          },
+          "end": "2022"
+        },
+        {
+          "team_id": "Q105254",
+          "team_name": "1. FSV Mainz 05",
+          "kind": "club",
+          "start": "2022",
+          "loan": false,
+          "stats": {
+            "appearances": 119,
+            "goals": 7
+          }
         }
       ],
       "awards": [],
@@ -41377,7 +44018,8 @@
         "approved_by": "Opus spot check, task 830"
       },
       "team": "Mainz 05",
-      "squad_number": 31
+      "squad_number": 31,
+      "stats_revid": 1389736055
     },
     {
       "id": "Q136540101",
@@ -41733,7 +44375,11 @@
           "kind": "club",
           "start": "2015",
           "loan": false,
-          "stats": {}
+          "stats": {
+            "appearances": 7,
+            "goals": 0
+          },
+          "end": "2017"
         },
         {
           "team_id": "Q5380023",
@@ -41741,28 +44387,130 @@
           "kind": "club",
           "start": "2016",
           "loan": true,
-          "stats": {}
+          "stats": {
+            "appearances": 14,
+            "goals": 6
+          },
+          "end": "2016"
         },
         {
           "team_id": "Q271349",
           "team_name": "Åtvidabergs FF",
           "kind": "club",
           "loan": false,
-          "stats": {}
+          "stats": {
+            "appearances": 22,
+            "goals": 5
+          },
+          "start": "2017",
+          "end": "2017"
+        },
+        {
+          "team_id": "Q737947",
+          "team_name": "IK Start",
+          "kind": "club",
+          "start": "2018",
+          "loan": false,
+          "stats": {
+            "appearances": 0,
+            "goals": 0
+          },
+          "end": "2020"
+        },
+        {
+          "team_id": "Q5426192",
+          "team_name": "FK Jerv",
+          "kind": "club",
+          "start": "2018",
+          "loan": true,
+          "stats": {
+            "appearances": 11,
+            "goals": 0
+          },
+          "end": "2018"
+        },
+        {
+          "team_id": "Q1130961",
+          "team_name": "Hamarkameratene",
+          "kind": "club",
+          "start": "2018",
+          "loan": true,
+          "stats": {
+            "appearances": 5,
+            "goals": 0
+          },
+          "end": "2018"
+        },
+        {
+          "team_id": "Q754339",
+          "team_name": "IF Brommapojkarna",
+          "kind": "club",
+          "loan": true,
+          "stats": {
+            "appearances": 18,
+            "goals": 3
+          },
+          "start": "2019",
+          "end": "2019"
         },
         {
           "team_id": "Q603333",
           "team_name": "Gefle IF",
           "kind": "club",
           "loan": false,
-          "stats": {}
+          "stats": {
+            "appearances": 37,
+            "goals": 22
+          },
+          "start": "2020",
+          "end": "2021"
         },
         {
-          "team_id": "Q754339",
-          "team_name": "IF Brommapojkarna",
+          "team_id": "Q749589",
+          "team_name": "Go Ahead Eagles",
           "kind": "club",
+          "start": "2021",
           "loan": false,
-          "stats": {}
+          "stats": {
+            "appearances": 65,
+            "goals": 11
+          },
+          "end": "2023"
+        },
+        {
+          "team_id": "Q24680",
+          "team_name": "FC Utrecht",
+          "kind": "club",
+          "start": "2023",
+          "loan": false,
+          "stats": {
+            "appearances": 20,
+            "goals": 4
+          },
+          "end": "2024"
+        },
+        {
+          "team_id": "Q479351",
+          "team_name": "SV Darmstadt 98",
+          "kind": "club",
+          "start": "2024",
+          "loan": false,
+          "stats": {
+            "appearances": 58,
+            "goals": 31
+          },
+          "end": "2026"
+        },
+        {
+          "team_id": "Q101959",
+          "team_name": "Borussia Mönchengladbach",
+          "kind": "club",
+          "start": "2026",
+          "loan": false,
+          "stats": {
+            "appearances": 11,
+            "goals": 1
+          }
         }
       ],
       "awards": [],
@@ -41833,7 +44581,8 @@
         "as_of": "2026-12-20",
         "source_url": "https://en.wikipedia.org/wiki/Isac_Lidberg#Career_statistics",
         "revid": 1393363973
-      }
+      },
+      "stats_revid": 1393363973
     },
     {
       "id": "Q17602824",
@@ -41911,7 +44660,22 @@
           "kind": "club",
           "start": "2021-07-05",
           "loan": false,
-          "stats": {}
+          "stats": {
+            "appearances": 105,
+            "goals": 12
+          },
+          "end": "2025"
+        },
+        {
+          "team_id": "Q101959",
+          "team_name": "Borussia Mönchengladbach",
+          "kind": "club",
+          "start": "2025",
+          "loan": false,
+          "stats": {
+            "appearances": 42,
+            "goals": 6
+          }
         }
       ],
       "awards": [],
@@ -41977,7 +44741,8 @@
         "as_of": "2026-12-20",
         "source_url": "https://en.wikipedia.org/wiki/Kevin_Diks#Career_statistics",
         "revid": 1392563886
-      }
+      },
+      "stats_revid": 1392563886
     },
     {
       "id": "Q140466945",
@@ -42608,7 +45373,11 @@
           "kind": "club",
           "start": "2013",
           "loan": false,
-          "stats": {}
+          "stats": {
+            "appearances": 19,
+            "goals": 0
+          },
+          "end": "2017"
         },
         {
           "team_id": "Q1450557",
@@ -42630,6 +45399,77 @@
           "end": "2014",
           "loan": false,
           "stats": {}
+        },
+        {
+          "team_id": "Q19512",
+          "team_name": "FC Sochaux-Montbéliard",
+          "kind": "club",
+          "start": "2016",
+          "loan": true,
+          "stats": {
+            "appearances": 23,
+            "goals": 0
+          },
+          "end": "2017"
+        },
+        {
+          "team_id": "Q870182",
+          "team_name": "Clermont Foot 63",
+          "kind": "club",
+          "start": "2017",
+          "loan": false,
+          "stats": {
+            "appearances": 35,
+            "goals": 3
+          },
+          "end": "2018"
+        },
+        {
+          "team_id": "Q19521",
+          "team_name": "AS Saint-Étienne",
+          "kind": "club",
+          "start": "2018",
+          "loan": false,
+          "stats": {
+            "appearances": 12,
+            "goals": 0
+          },
+          "end": "2020"
+        },
+        {
+          "team_id": "Q870182",
+          "team_name": "Clermont Foot 63",
+          "kind": "club",
+          "start": "2018",
+          "loan": true,
+          "stats": {
+            "appearances": 35,
+            "goals": 4
+          },
+          "end": "2019"
+        },
+        {
+          "team_id": "Q218372",
+          "team_name": "Stade Brestois 29",
+          "kind": "club",
+          "start": "2020",
+          "loan": false,
+          "stats": {
+            "appearances": 103,
+            "goals": 25
+          },
+          "end": "2023"
+        },
+        {
+          "team_id": "Q101959",
+          "team_name": "Borussia Mönchengladbach",
+          "kind": "club",
+          "start": "2023",
+          "loan": false,
+          "stats": {
+            "appearances": 89,
+            "goals": 11
+          }
         }
       ],
       "awards": [],
@@ -42681,7 +45521,8 @@
         "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
       },
       "team": "Borussia Mönchengladbach",
-      "squad_number": 9
+      "squad_number": 9,
+      "stats_revid": 1393363355
     },
     {
       "id": "Q27651401",
@@ -43249,7 +46090,11 @@
           "kind": "club",
           "start": "2018-07-01",
           "loan": false,
-          "stats": {}
+          "stats": {
+            "appearances": 81,
+            "goals": 4
+          },
+          "end": "2024"
         },
         {
           "team_id": "Q666010",
@@ -43257,7 +46102,22 @@
           "kind": "club",
           "start": "2020-08-21",
           "loan": true,
-          "stats": {}
+          "stats": {
+            "appearances": 35,
+            "goals": 2
+          },
+          "end": "2021"
+        },
+        {
+          "team_id": "Q101959",
+          "team_name": "Borussia Mönchengladbach",
+          "kind": "club",
+          "start": "2024",
+          "loan": false,
+          "stats": {
+            "appearances": 70,
+            "goals": 3
+          }
         }
       ],
       "awards": [],
@@ -43301,7 +46161,8 @@
         "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
       },
       "team": "Borussia Mönchengladbach",
-      "squad_number": 16
+      "squad_number": 16,
+      "stats_revid": 1393364220
     },
     {
       "id": "Q98829565",
@@ -44156,7 +47017,47 @@
           "team_name": "TSG 1899 Hoffenheim",
           "kind": "club",
           "loan": false,
-          "stats": {}
+          "stats": {
+            "appearances": 3,
+            "goals": 1
+          },
+          "start": "2017",
+          "end": "2019"
+        },
+        {
+          "team_id": "Q15786",
+          "team_name": "1. FC Nürnberg",
+          "kind": "club",
+          "start": "2019",
+          "loan": false,
+          "stats": {
+            "appearances": 55,
+            "goals": 14
+          },
+          "end": "2021"
+        },
+        {
+          "team_id": "Q105844",
+          "team_name": "Arminia Bielefeld",
+          "kind": "club",
+          "start": "2021",
+          "loan": false,
+          "stats": {
+            "appearances": 63,
+            "goals": 10
+          },
+          "end": "2023"
+        },
+        {
+          "team_id": "Q101959",
+          "team_name": "Borussia Mönchengladbach",
+          "kind": "club",
+          "start": "2023",
+          "loan": false,
+          "stats": {
+            "appearances": 81,
+            "goals": 15
+          }
         }
       ],
       "awards": [],
@@ -44218,7 +47119,8 @@
         "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
       },
       "team": "Borussia Mönchengladbach",
-      "squad_number": 25
+      "squad_number": 25,
+      "stats_revid": 1393363895
     },
     {
       "id": "Q118108336",
@@ -44669,7 +47571,46 @@
           "kind": "club",
           "start": "2016",
           "loan": false,
-          "stats": {}
+          "stats": {
+            "appearances": 52,
+            "goals": 0
+          },
+          "end": "2017"
+        },
+        {
+          "team_id": "Q157463",
+          "team_name": "1. FC Saarbrücken",
+          "kind": "club",
+          "start": "2017",
+          "loan": false,
+          "stats": {
+            "appearances": 204,
+            "goals": 0
+          },
+          "end": "2023"
+        },
+        {
+          "team_id": "Q105254",
+          "team_name": "1. FSV Mainz 05",
+          "kind": "club",
+          "start": "2023",
+          "loan": false,
+          "stats": {
+            "appearances": 25,
+            "goals": 0
+          },
+          "end": "2026"
+        },
+        {
+          "team_id": "Q101959",
+          "team_name": "Borussia Mönchengladbach",
+          "kind": "club",
+          "start": "2026",
+          "loan": false,
+          "stats": {
+            "appearances": 7,
+            "goals": 0
+          }
         }
       ],
       "awards": [],
@@ -44713,7 +47654,8 @@
         "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
       },
       "team": "Borussia Mönchengladbach",
-      "squad_number": 33
+      "squad_number": 33,
+      "stats_revid": 1393361977
     },
     {
       "id": "Q141321232",
@@ -47885,7 +50827,11 @@
           "kind": "club",
           "start": "2021-07-26",
           "loan": false,
-          "stats": {}
+          "stats": {
+            "appearances": 63,
+            "goals": 2
+          },
+          "end": "2024"
         },
         {
           "team_id": "Q15789",
@@ -47938,7 +50884,8 @@
         "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
       },
       "team": "Bayern Munich",
-      "squad_number": 23
+      "squad_number": 23,
+      "stats_revid": 1391335661
     },
     {
       "id": "Q60340",
@@ -49131,7 +52078,46 @@
           "kind": "club",
           "start": "2019",
           "loan": false,
-          "stats": {}
+          "stats": {
+            "appearances": 9,
+            "goals": 0
+          },
+          "end": "2021"
+        },
+        {
+          "team_id": "Q38245",
+          "team_name": "Eintracht Frankfurt",
+          "kind": "club",
+          "start": "2020",
+          "loan": true,
+          "stats": {
+            "appearances": 0,
+            "goals": 0
+          },
+          "end": "2021"
+        },
+        {
+          "team_id": "Q219233",
+          "team_name": "SBV Vitesse",
+          "kind": "club",
+          "start": "2021",
+          "loan": false,
+          "stats": {
+            "appearances": 21,
+            "goals": 0
+          },
+          "end": "2024"
+        },
+        {
+          "team_id": "Q160532",
+          "team_name": "SC Paderborn 07",
+          "kind": "club",
+          "start": "2024",
+          "loan": false,
+          "stats": {
+            "appearances": 12,
+            "goals": 0
+          }
         },
         {
           "team_id": "Q314851",
@@ -49192,7 +52178,8 @@
         "as_of": "2026-10-28",
         "source_url": "https://en.wikipedia.org/wiki/Markus_Schubert#Career_statistics",
         "revid": 1384812886
-      }
+      },
+      "stats_revid": 1384812886
     },
     {
       "id": "Q139990258",
@@ -49549,7 +52536,71 @@
           "team_name": "VfL Bochum",
           "kind": "club",
           "loan": false,
-          "stats": {}
+          "stats": {
+            "appearances": 4,
+            "goals": 0
+          },
+          "start": "2015",
+          "end": "2019"
+        },
+        {
+          "team_id": "Q265570",
+          "team_name": "SSV Jahn Regensburg",
+          "kind": "club",
+          "start": "2019",
+          "loan": false,
+          "stats": {
+            "appearances": 5,
+            "goals": 1
+          },
+          "end": "2022"
+        },
+        {
+          "team_id": "Q666010",
+          "team_name": "SC Verl",
+          "kind": "club",
+          "start": "2021",
+          "loan": true,
+          "stats": {
+            "appearances": 31,
+            "goals": 0
+          },
+          "end": "2022"
+        },
+        {
+          "team_id": "Q666010",
+          "team_name": "SC Verl",
+          "kind": "club",
+          "start": "2022",
+          "loan": false,
+          "stats": {
+            "appearances": 97,
+            "goals": 5
+          },
+          "end": "2025"
+        },
+        {
+          "team_id": "Q15786",
+          "team_name": "1. FC Nürnberg",
+          "kind": "club",
+          "start": "2025",
+          "loan": false,
+          "stats": {
+            "appearances": 20,
+            "goals": 1
+          },
+          "end": "2026"
+        },
+        {
+          "team_id": "Q160532",
+          "team_name": "SC Paderborn 07",
+          "kind": "club",
+          "start": "2026",
+          "loan": false,
+          "stats": {
+            "appearances": 11,
+            "goals": 0
+          }
         }
       ],
       "awards": [],
@@ -49578,7 +52629,8 @@
         "approved_by": "Opus spot check, task 830"
       },
       "team": "SC Paderborn",
-      "squad_number": 6
+      "squad_number": 6,
+      "stats_revid": 1393112572
     },
     {
       "id": "Q65683252",
@@ -50315,7 +53367,83 @@
           "team_name": "FC Bayern Munich",
           "kind": "club",
           "loan": false,
-          "stats": {}
+          "stats": {
+            "appearances": 0,
+            "goals": 0
+          },
+          "start": "2017",
+          "end": "2018"
+        },
+        {
+          "team_id": "Q15755",
+          "team_name": "FC Augsburg",
+          "kind": "club",
+          "start": "2018",
+          "loan": false,
+          "stats": {
+            "appearances": 6,
+            "goals": 1
+          },
+          "end": "2023"
+        },
+        {
+          "team_id": "Q8466",
+          "team_name": "1. FC Kaiserslautern",
+          "kind": "club",
+          "start": "2021",
+          "loan": true,
+          "stats": {
+            "appearances": 11,
+            "goals": 1
+          },
+          "end": "2021"
+        },
+        {
+          "team_id": "Q8466",
+          "team_name": "1. FC Kaiserslautern",
+          "kind": "club",
+          "start": "2021",
+          "loan": true,
+          "stats": {
+            "appearances": 23,
+            "goals": 2
+          },
+          "end": "2022"
+        },
+        {
+          "team_id": "Q155218",
+          "team_name": "Rot-Weiss Essen",
+          "kind": "club",
+          "start": "2022",
+          "loan": true,
+          "stats": {
+            "appearances": 20,
+            "goals": 2
+          },
+          "end": "2023"
+        },
+        {
+          "team_id": "Q155218",
+          "team_name": "Rot-Weiss Essen",
+          "kind": "club",
+          "start": "2023",
+          "loan": false,
+          "stats": {
+            "appearances": 31,
+            "goals": 1
+          },
+          "end": "2024"
+        },
+        {
+          "team_id": "Q160532",
+          "team_name": "SC Paderborn 07",
+          "kind": "club",
+          "start": "2024",
+          "loan": false,
+          "stats": {
+            "appearances": 70,
+            "goals": 5
+          }
         }
       ],
       "awards": [],
@@ -50364,7 +53492,8 @@
         "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
       },
       "team": "SC Paderborn",
-      "squad_number": 20
+      "squad_number": 20,
+      "stats_revid": 1393111802
     },
     {
       "id": "Q123999664",
@@ -50529,7 +53658,59 @@
           "team_name": "FC Bayern Munich",
           "kind": "club",
           "loan": false,
-          "stats": {}
+          "stats": {
+            "appearances": 0,
+            "goals": 0
+          },
+          "start": "2016",
+          "end": "2018"
+        },
+        {
+          "team_id": "Q124007617",
+          "team_name": "SK Sturm Graz",
+          "kind": "club",
+          "start": "2018",
+          "loan": false,
+          "stats": {
+            "appearances": 4,
+            "goals": 0
+          },
+          "end": "2019"
+        },
+        {
+          "team_id": "Q155186",
+          "team_name": "FC Carl Zeiss Jena",
+          "kind": "club",
+          "start": "2019",
+          "loan": false,
+          "stats": {
+            "appearances": 30,
+            "goals": 1
+          },
+          "end": "2020"
+        },
+        {
+          "team_id": "Q155730",
+          "team_name": "1. FC Magdeburg",
+          "kind": "club",
+          "start": "2020",
+          "loan": false,
+          "stats": {
+            "appearances": 71,
+            "goals": 7
+          },
+          "end": "2022"
+        },
+        {
+          "team_id": "Q160532",
+          "team_name": "SC Paderborn 07",
+          "kind": "club",
+          "start": "2022",
+          "loan": false,
+          "stats": {
+            "appearances": 136,
+            "goals": 16
+          }
         }
       ],
       "awards": [],
@@ -50596,7 +53777,8 @@
         "as_of": "2026-12-19",
         "source_url": "https://en.wikipedia.org/wiki/Raphael_Obermair#Career_statistics",
         "revid": 1393112573
-      }
+      },
+      "stats_revid": 1393112573
     },
     {
       "id": "Q140696853",
@@ -50762,7 +53944,23 @@
           "team_name": "VfL Osnabrück",
           "kind": "club",
           "loan": false,
-          "stats": {}
+          "stats": {
+            "appearances": 66,
+            "goals": 11
+          },
+          "start": "2017",
+          "end": "2022"
+        },
+        {
+          "team_id": "Q160532",
+          "team_name": "SC Paderborn 07",
+          "kind": "club",
+          "start": "2022",
+          "loan": false,
+          "stats": {
+            "appearances": 82,
+            "goals": 10
+          }
         }
       ],
       "awards": [],
@@ -50800,7 +53998,8 @@
         "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
       },
       "team": "SC Paderborn",
-      "squad_number": 26
+      "squad_number": 26,
+      "stats_revid": 1384315205
     },
     {
       "id": "Q24061870",
@@ -51117,7 +54316,35 @@
           "team_name": "SV Lippstadt 08",
           "kind": "club",
           "loan": false,
-          "stats": {}
+          "stats": {
+            "appearances": 44,
+            "goals": 3
+          },
+          "start": "2018",
+          "end": "2019"
+        },
+        {
+          "team_id": "Q316865",
+          "team_name": "SC Preußen Münster",
+          "kind": "club",
+          "start": "2019",
+          "loan": false,
+          "stats": {
+            "appearances": 71,
+            "goals": 5
+          },
+          "end": "2022"
+        },
+        {
+          "team_id": "Q160532",
+          "team_name": "SC Paderborn 07",
+          "kind": "club",
+          "start": "2022",
+          "loan": false,
+          "stats": {
+            "appearances": 89,
+            "goals": 2
+          }
         }
       ],
       "awards": [],
@@ -51156,7 +54383,8 @@
         "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
       },
       "team": "SC Paderborn",
-      "squad_number": 33
+      "squad_number": 33,
+      "stats_revid": 1385583066
     },
     {
       "id": "Q123651623",
@@ -51256,9 +54484,10 @@
           "start": "2022",
           "loan": false,
           "stats": {
-            "appearances": 4,
+            "appearances": 8,
             "goals": 0
-          }
+          },
+          "end": "2025"
         },
         {
           "team_id": "Q219233",
@@ -51279,8 +54508,44 @@
           "start": "2023",
           "loan": true,
           "stats": {
-            "appearances": 18,
-            "goals": 4
+            "appearances": 27,
+            "goals": 7
+          },
+          "end": "2024"
+        },
+        {
+          "team_id": "Q105254",
+          "team_name": "1. FSV Mainz 05",
+          "kind": "club",
+          "start": "2024",
+          "loan": true,
+          "stats": {
+            "appearances": 1,
+            "goals": 0
+          },
+          "end": "2025"
+        },
+        {
+          "team_id": "Q172803",
+          "team_name": "GNK Dinamo Zagreb",
+          "kind": "club",
+          "start": "2025",
+          "loan": false,
+          "stats": {
+            "appearances": 28,
+            "goals": 7
+          },
+          "end": "2026"
+        },
+        {
+          "team_id": "Q160532",
+          "team_name": "SC Paderborn 07",
+          "kind": "club",
+          "start": "2026",
+          "loan": false,
+          "stats": {
+            "appearances": 13,
+            "goals": 1
           }
         },
         {
@@ -51374,7 +54639,8 @@
         "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
       },
       "team": "SC Paderborn",
-      "squad_number": 40
+      "squad_number": 40,
+      "stats_revid": 1393113260
     },
     {
       "id": "Q339252",
@@ -51743,7 +55009,59 @@
           "team_name": "Rot-Weiss Essen",
           "kind": "club",
           "loan": false,
-          "stats": {}
+          "stats": {
+            "appearances": 74,
+            "goals": 5
+          },
+          "start": "2016",
+          "end": "2019"
+        },
+        {
+          "team_id": "Q32494",
+          "team_name": "Schalke 04",
+          "kind": "club",
+          "start": "2019",
+          "loan": false,
+          "stats": {
+            "appearances": 35,
+            "goals": 0
+          },
+          "end": "2022"
+        },
+        {
+          "team_id": "Q142005",
+          "team_name": "F.C. Hansa Rostock",
+          "kind": "club",
+          "start": "2022",
+          "loan": true,
+          "stats": {
+            "appearances": 14,
+            "goals": 0
+          },
+          "end": "2022"
+        },
+        {
+          "team_id": "Q157828",
+          "team_name": "Holstein Kiel",
+          "kind": "club",
+          "start": "2022",
+          "loan": false,
+          "stats": {
+            "appearances": 82,
+            "goals": 10
+          },
+          "end": "2025"
+        },
+        {
+          "team_id": "Q32494",
+          "team_name": "Schalke 04",
+          "kind": "club",
+          "start": "2025",
+          "loan": false,
+          "stats": {
+            "appearances": 35,
+            "goals": 0
+          }
         }
       ],
       "awards": [],
@@ -51797,7 +55115,8 @@
         "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
       },
       "team": "Schalke 04",
-      "squad_number": 5
+      "squad_number": 5,
+      "stats_revid": 1391512503
     },
     {
       "id": "Q97344688",
@@ -52323,7 +55642,71 @@
           "team_name": "AS Monaco FC",
           "kind": "club",
           "loan": false,
-          "stats": {}
+          "stats": {
+            "appearances": 24,
+            "goals": 2
+          },
+          "start": "2018",
+          "end": "2020"
+        },
+        {
+          "team_id": "Q24680",
+          "team_name": "FC Utrecht",
+          "kind": "club",
+          "start": "2020",
+          "loan": false,
+          "stats": {
+            "appearances": 57,
+            "goals": 7
+          },
+          "end": "2023"
+        },
+        {
+          "team_id": "Q193377",
+          "team_name": "Stade Malherbe Caen",
+          "kind": "club",
+          "start": "2023",
+          "loan": false,
+          "stats": {
+            "appearances": 13,
+            "goals": 0
+          },
+          "end": "2024"
+        },
+        {
+          "team_id": "Q288419",
+          "team_name": "Foot club de Pau",
+          "kind": "club",
+          "start": "2023",
+          "loan": true,
+          "stats": {
+            "appearances": 35,
+            "goals": 15
+          },
+          "end": "2024"
+        },
+        {
+          "team_id": "Q288419",
+          "team_name": "Foot club de Pau",
+          "kind": "club",
+          "start": "2024",
+          "loan": false,
+          "stats": {
+            "appearances": 0,
+            "goals": 0
+          },
+          "end": "2024"
+        },
+        {
+          "team_id": "Q32494",
+          "team_name": "Schalke 04",
+          "kind": "club",
+          "start": "2024",
+          "loan": false,
+          "stats": {
+            "appearances": 65,
+            "goals": 24
+          }
         },
         {
           "team_id": "Q1344163",
@@ -52398,7 +55781,8 @@
         "as_of": "2026-12-11",
         "source_url": "https://en.wikipedia.org/wiki/Moussa_Sylla_(footballer,_born_1999)#Career_statistics",
         "revid": 1391510792
-      }
+      },
+      "stats_revid": 1391510792
     },
     {
       "id": "Q153786",
@@ -52719,7 +56103,47 @@
           "team_name": "FC Sochaux-Montbéliard",
           "kind": "club",
           "loan": false,
-          "stats": {}
+          "stats": {
+            "appearances": 58,
+            "goals": 13
+          },
+          "start": "2017",
+          "end": "2021"
+        },
+        {
+          "team_id": "Q3496208",
+          "team_name": "SO Cholet",
+          "kind": "club",
+          "start": "2018",
+          "loan": true,
+          "stats": {
+            "appearances": 16,
+            "goals": 0
+          },
+          "end": "2019"
+        },
+        {
+          "team_id": "Q105844",
+          "team_name": "Arminia Bielefeld",
+          "kind": "club",
+          "start": "2021",
+          "loan": false,
+          "stats": {
+            "appearances": 55,
+            "goals": 9
+          },
+          "end": "2023"
+        },
+        {
+          "team_id": "Q32494",
+          "team_name": "Schalke 04",
+          "kind": "club",
+          "start": "2023",
+          "loan": false,
+          "stats": {
+            "appearances": 46,
+            "goals": 6
+          }
         }
       ],
       "awards": [],
@@ -52790,7 +56214,8 @@
         "as_of": "2026-10-31",
         "source_url": "https://en.wikipedia.org/wiki/Bryan_Lasme#Career_statistics",
         "revid": 1385182823
-      }
+      },
+      "stats_revid": 1385182823
     },
     {
       "id": "Q77670479",
@@ -52818,35 +56243,59 @@
           "team_name": "Shonan Bellmare",
           "kind": "club",
           "loan": false,
-          "stats": {}
+          "stats": {
+            "appearances": 114,
+            "goals": 7
+          },
+          "start": "2020",
+          "end": "2024"
         },
         {
           "team_id": "Q618620",
           "team_name": "K.V. Kortrijk",
           "kind": "club",
-          "loan": false,
-          "stats": {}
+          "loan": true,
+          "stats": {
+            "appearances": 15,
+            "goals": 0
+          },
+          "start": "2022",
+          "end": "2023"
         },
         {
           "team_id": "Q630279",
           "team_name": "Sanfrecce Hiroshima",
           "kind": "club",
           "loan": false,
-          "stats": {}
+          "stats": {
+            "appearances": 28,
+            "goals": 1
+          },
+          "start": "2025",
+          "end": "2025"
         },
         {
           "team_id": "Q151747",
           "team_name": "Fortuna Düsseldorf",
           "kind": "club",
           "loan": false,
-          "stats": {}
+          "stats": {
+            "appearances": 13,
+            "goals": 0
+          },
+          "start": "2026",
+          "end": "2026"
         },
         {
           "team_id": "Q32494",
           "team_name": "Schalke 04",
           "kind": "club",
           "loan": false,
-          "stats": {}
+          "stats": {
+            "appearances": 11,
+            "goals": 0
+          },
+          "start": "2026"
         }
       ],
       "awards": [],
@@ -52904,7 +56353,8 @@
         "as_of": "2026-12-20",
         "source_url": "https://en.wikipedia.org/wiki/Satoshi_Tanaka#Career_statistics",
         "revid": 1392707411
-      }
+      },
+      "stats_revid": 1392707411
     },
     {
       "id": "Q40785106",
@@ -53087,7 +56537,11 @@
           "kind": "club",
           "start": "2020-07",
           "loan": false,
-          "stats": {}
+          "stats": {
+            "appearances": 107,
+            "goals": 4
+          },
+          "end": "2024"
         },
         {
           "team_id": "Q678582",
@@ -53099,6 +56553,17 @@
           "stats": {
             "appearances": 6,
             "goals": 0
+          }
+        },
+        {
+          "team_id": "Q32494",
+          "team_name": "Schalke 04",
+          "kind": "club",
+          "start": "2024",
+          "loan": false,
+          "stats": {
+            "appearances": 43,
+            "goals": 2
           }
         }
       ],
@@ -53154,7 +56619,8 @@
         "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
       },
       "team": "Schalke 04",
-      "squad_number": 17
+      "squad_number": 17,
+      "stats_revid": 1391512918
     },
     {
       "id": "Q15901932",
@@ -53302,6 +56768,29 @@
             "appearances": 72,
             "goals": 16
           }
+        },
+        {
+          "team_id": "Q172567",
+          "team_name": "Beşiktaş J.K.",
+          "kind": "club",
+          "start": "2021",
+          "loan": false,
+          "stats": {
+            "appearances": 27,
+            "goals": 2
+          },
+          "end": "2022"
+        },
+        {
+          "team_id": "Q32494",
+          "team_name": "Schalke 04",
+          "kind": "club",
+          "start": "2022",
+          "loan": false,
+          "stats": {
+            "appearances": 122,
+            "goals": 42
+          }
         }
       ],
       "awards": [],
@@ -53356,7 +56845,8 @@
         "as_of": "2026-12-11",
         "source_url": "https://en.wikipedia.org/wiki/Kenan_Karaman#Career_statistics",
         "revid": 1391511598
-      }
+      },
+      "stats_revid": 1391511598
     },
     {
       "id": "Q58170823",
@@ -53912,6 +57402,17 @@
           "stats": {}
         },
         {
+          "team_id": "Q32494",
+          "team_name": "Schalke 04",
+          "kind": "club",
+          "start": "2026",
+          "loan": false,
+          "stats": {
+            "appearances": 26,
+            "goals": 5
+          }
+        },
+        {
           "team_id": "Q1450568",
           "team_name": "France national under-17 association football team",
           "kind": "youth",
@@ -53963,7 +57464,8 @@
         "as_of": "2026-12-06",
         "source_url": "https://en.wikipedia.org/wiki/Adil_Aouchiche#Career_statistics",
         "revid": 1390091918
-      }
+      },
+      "stats_revid": 1390091918
     },
     {
       "id": "Q27957334",
@@ -54290,8 +57792,60 @@
           "team_id": "Q503317",
           "team_name": "Dijon FCO",
           "kind": "club",
+          "loan": true,
+          "stats": {
+            "appearances": 30,
+            "goals": 1
+          },
+          "start": "2020",
+          "end": "2021"
+        },
+        {
+          "team_id": "Q38245",
+          "team_name": "Eintracht Frankfurt",
+          "kind": "club",
+          "start": "2022",
+          "loan": true,
+          "stats": {
+            "appearances": 19,
+            "goals": 3
+          },
+          "end": "2023"
+        },
+        {
+          "team_id": "Q38245",
+          "team_name": "Eintracht Frankfurt",
+          "kind": "club",
+          "start": "2023",
           "loan": false,
-          "stats": {}
+          "stats": {
+            "appearances": 38,
+            "goals": 5
+          },
+          "end": "2026"
+        },
+        {
+          "team_id": "Q218372",
+          "team_name": "Stade Brestois 29",
+          "kind": "club",
+          "start": "2025",
+          "loan": true,
+          "stats": {
+            "appearances": 27,
+            "goals": 5
+          },
+          "end": "2026"
+        },
+        {
+          "team_id": "Q32494",
+          "team_name": "Schalke 04",
+          "kind": "club",
+          "start": "2026",
+          "loan": false,
+          "stats": {
+            "appearances": 8,
+            "goals": 0
+          }
         }
       ],
       "awards": [],
@@ -54351,7 +57905,8 @@
         "as_of": "2026-11-08",
         "source_url": "https://en.wikipedia.org/wiki/Junior_Dina_Ebimbe#Career_statistics",
         "revid": 1386246433
-      }
+      },
+      "stats_revid": 1386246433
     },
     {
       "id": "Q135554272",
@@ -55158,7 +58713,22 @@
           "kind": "club",
           "start": "2018-07-01",
           "loan": false,
-          "stats": {}
+          "stats": {
+            "appearances": 64,
+            "goals": 5
+          },
+          "end": "2022"
+        },
+        {
+          "team_id": "Q4512",
+          "team_name": "VfB Stuttgart",
+          "kind": "club",
+          "start": "2022",
+          "loan": false,
+          "stats": {
+            "appearances": 103,
+            "goals": 9
+          }
         },
         {
           "team_id": "Q319699",
@@ -55252,7 +58822,8 @@
         "as_of": "2026-12-09",
         "source_url": "https://en.wikipedia.org/wiki/Josha_Vagnoman#Career_statistics",
         "revid": 1393222077
-      }
+      },
+      "stats_revid": 1393222077
     },
     {
       "id": "Q68676722",
@@ -55619,7 +59190,47 @@
           "team_name": "Sporting CP",
           "kind": "club",
           "loan": false,
-          "stats": {}
+          "stats": {
+            "appearances": 48,
+            "goals": 3
+          },
+          "start": "2020",
+          "end": "2023"
+        },
+        {
+          "team_id": "Q4512",
+          "team_name": "VfB Stuttgart",
+          "kind": "club",
+          "start": "2022",
+          "loan": true,
+          "stats": {
+            "appearances": 41,
+            "goals": 7
+          },
+          "end": "2023"
+        },
+        {
+          "team_id": "Q101859",
+          "team_name": "VfL Wolfsburg",
+          "kind": "club",
+          "start": "2023",
+          "loan": false,
+          "stats": {
+            "appearances": 58,
+            "goals": 7
+          },
+          "end": "2025"
+        },
+        {
+          "team_id": "Q4512",
+          "team_name": "VfB Stuttgart",
+          "kind": "club",
+          "start": "2025",
+          "loan": false,
+          "stats": {
+            "appearances": 34,
+            "goals": 5
+          }
         }
       ],
       "awards": [],
@@ -55678,7 +59289,8 @@
         "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
       },
       "team": "VfB Stuttgart",
-      "squad_number": 8
+      "squad_number": 8,
+      "stats_revid": 1393216876
     },
     {
       "id": "Q47067481",
@@ -56568,7 +60180,36 @@
           "team_name": "SpVgg Greuther Fürth",
           "kind": "club",
           "loan": false,
-          "stats": {}
+          "stats": {
+            "appearances": 79,
+            "goals": 9
+          },
+          "start": "2019",
+          "end": "2022"
+        },
+        {
+          "team_id": "Q141971",
+          "team_name": "1. FC Union Berlin",
+          "kind": "club",
+          "start": "2022",
+          "loan": false,
+          "stats": {
+            "appearances": 16,
+            "goals": 1
+          },
+          "end": "2024"
+        },
+        {
+          "team_id": "Q4512",
+          "team_name": "VfB Stuttgart",
+          "kind": "club",
+          "start": "2023",
+          "loan": true,
+          "stats": {
+            "appearances": 34,
+            "goals": 4
+          },
+          "end": "2024"
         },
         {
           "team_id": "Q43310",
@@ -56584,6 +60225,17 @@
           "as_of": "2026-06-20",
           "source_url": "https://en.wikipedia.org/wiki/Jamie_Leweling",
           "revid": 1393219363
+        },
+        {
+          "team_id": "Q4512",
+          "team_name": "VfB Stuttgart",
+          "kind": "club",
+          "start": "2024",
+          "loan": false,
+          "stats": {
+            "appearances": 73,
+            "goals": 10
+          }
         }
       ],
       "awards": [],
@@ -56681,8 +60333,32 @@
           "start": "2019",
           "loan": false,
           "stats": {
-            "appearances": 32,
-            "goals": 0
+            "appearances": 139,
+            "goals": 1
+          },
+          "end": "2024"
+        },
+        {
+          "team_id": "Q4512",
+          "team_name": "VfB Stuttgart",
+          "kind": "club",
+          "start": "2023",
+          "loan": true,
+          "stats": {
+            "appearances": 15,
+            "goals": 1
+          },
+          "end": "2024"
+        },
+        {
+          "team_id": "Q4512",
+          "team_name": "VfB Stuttgart",
+          "kind": "club",
+          "start": "2024",
+          "loan": false,
+          "stats": {
+            "appearances": 14,
+            "goals": 1
           }
         }
       ],
@@ -56762,7 +60438,8 @@
         "as_of": "2026-08-28",
         "source_url": "https://en.wikipedia.org/wiki/Leonidas_Stergiou#Career_statistics",
         "revid": 1385420276
-      }
+      },
+      "stats_revid": 1385420276
     },
     {
       "id": "Q20436216",
@@ -57039,7 +60716,23 @@
           "team_name": "Borussia Dortmund",
           "kind": "club",
           "loan": false,
-          "stats": {}
+          "stats": {
+            "appearances": 67,
+            "goals": 4
+          },
+          "start": "2017",
+          "end": "2022"
+        },
+        {
+          "team_id": "Q4512",
+          "team_name": "VfB Stuttgart",
+          "kind": "club",
+          "start": "2022",
+          "loan": false,
+          "stats": {
+            "appearances": 43,
+            "goals": 1
+          }
         },
         {
           "team_id": "Q1344163",
@@ -57108,7 +60801,8 @@
         "approved_by": "Opus spot check, task 830"
       },
       "team": "VfB Stuttgart",
-      "squad_number": 23
+      "squad_number": 23,
+      "stats_revid": 1393219918
     },
     {
       "id": "Q39082971",
@@ -57466,7 +61160,23 @@
           "team_name": "1. FC Köln",
           "kind": "club",
           "loan": false,
-          "stats": {}
+          "stats": {
+            "appearances": 2,
+            "goals": 0
+          },
+          "start": "2017",
+          "end": "2019"
+        },
+        {
+          "team_id": "Q4512",
+          "team_name": "VfB Stuttgart",
+          "kind": "club",
+          "start": "2019",
+          "loan": false,
+          "stats": {
+            "appearances": 53,
+            "goals": 4
+          }
         }
       ],
       "awards": [],
@@ -57533,7 +61243,8 @@
         "as_of": "2026-12-12",
         "source_url": "https://en.wikipedia.org/wiki/Nikolas_Nartey#Career_statistics",
         "revid": 1393220912
-      }
+      },
+      "stats_revid": 1393220912
     },
     {
       "id": "Q118859259",

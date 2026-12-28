@@ -88,7 +88,11 @@
       "kind": "club",
       "start": "2016",
       "loan": false,
-      "stats": {}
+      "stats": {
+        "appearances": 45,
+        "goals": 2
+      },
+      "end": "2017"
     },
     {
       "team_id": "Q632511",
@@ -98,6 +102,18 @@
       "end": "2019",
       "loan": false,
       "stats": {}
+    },
+    {
+      "team_id": "Q129673",
+      "team_name": "Ulsan HD FC",
+      "kind": "club",
+      "start": "2020",
+      "loan": false,
+      "stats": {
+        "appearances": 112,
+        "goals": 1
+      },
+      "end": "2024"
     },
     {
       "team_id": "Q632511",
@@ -209,5 +225,6 @@
     "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
   },
   "team": "Seattle Sounders FC",
-  "squad_number": 20
+  "squad_number": 20,
+  "stats_revid": 1384604020
 }

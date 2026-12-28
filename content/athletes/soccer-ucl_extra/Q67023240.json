@@ -31,7 +31,59 @@
       "team_name": "FC Groningen",
       "kind": "club",
       "loan": false,
-      "stats": {}
+      "stats": {
+        "appearances": 112,
+        "goals": 24
+      },
+      "start": "2019",
+      "end": "2026"
+    },
+    {
+      "team_id": "Q875169",
+      "team_name": "FC Den Bosch",
+      "kind": "club",
+      "start": "2020",
+      "loan": true,
+      "stats": {
+        "appearances": 27,
+        "goals": 10
+      },
+      "end": "2021"
+    },
+    {
+      "team_id": "Q24719",
+      "team_name": "Roda JC Kerkrade",
+      "kind": "club",
+      "start": "2022",
+      "loan": true,
+      "stats": {
+        "appearances": 31,
+        "goals": 5
+      },
+      "end": "2023"
+    },
+    {
+      "team_id": "Q1061627",
+      "team_name": "FC Emmen",
+      "kind": "club",
+      "start": "2025",
+      "loan": true,
+      "stats": {
+        "appearances": 35,
+        "goals": 24
+      },
+      "end": "2026"
+    },
+    {
+      "team_id": "Q211177",
+      "team_name": "Viking FK",
+      "kind": "club",
+      "start": "2026",
+      "loan": false,
+      "stats": {
+        "appearances": 8,
+        "goals": 0
+      }
     }
   ],
   "awards": [],
@@ -134,5 +186,6 @@
     "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
   },
   "team": "Viking",
-  "squad_number": 11
+  "squad_number": 11,
+  "stats_revid": 1392137521
 }

@@ -32,21 +32,47 @@
       "team_name": "Paris FC",
       "kind": "club",
       "loan": false,
-      "stats": {}
+      "stats": {
+        "appearances": 34,
+        "goals": 11
+      },
+      "start": "2018",
+      "end": "2019"
     },
     {
       "team_id": "Q4512",
       "team_name": "VfB Stuttgart",
       "kind": "club",
       "loan": false,
-      "stats": {}
+      "stats": {
+        "appearances": 120,
+        "goals": 28
+      },
+      "start": "2019",
+      "end": "2026"
     },
     {
       "team_id": "Q173009",
       "team_name": "FK Crvena zvezda",
       "kind": "club",
+      "loan": true,
+      "stats": {
+        "appearances": 16,
+        "goals": 5
+      },
+      "start": "2024",
+      "end": "2025"
+    },
+    {
+      "team_id": "Q105254",
+      "team_name": "1. FSV Mainz 05",
+      "kind": "club",
+      "start": "2026",
       "loan": false,
-      "stats": {}
+      "stats": {
+        "appearances": 8,
+        "goals": 1
+      }
     }
   ],
   "awards": [],
@@ -169,5 +195,6 @@
     "as_of": "2026-03-12",
     "source_url": "https://en.wikipedia.org/wiki/Silas_Katompa_Mvumpa#Career_statistics",
     "revid": 1388993851
-  }
+  },
+  "stats_revid": 1388993851
 }

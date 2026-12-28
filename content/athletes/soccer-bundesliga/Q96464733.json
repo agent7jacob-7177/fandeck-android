@@ -32,14 +32,35 @@
       "team_name": "Southampton F.C.",
       "kind": "club",
       "loan": false,
-      "stats": {}
+      "stats": {
+        "appearances": 36,
+        "goals": 2
+      },
+      "start": "2020",
+      "end": "2023"
+    },
+    {
+      "team_id": "Q19458",
+      "team_name": "Burnley F.C.",
+      "kind": "club",
+      "start": "2022",
+      "loan": true,
+      "stats": {
+        "appearances": 39,
+        "goals": 17
+      },
+      "end": "2023"
     },
     {
       "team_id": "Q104761",
       "team_name": "Bayer 04 Leverkusen",
       "kind": "club",
       "loan": false,
-      "stats": {}
+      "stats": {
+        "appearances": 76,
+        "goals": 9
+      },
+      "start": "2023"
     }
   ],
   "awards": [],
@@ -158,5 +179,6 @@
     "as_of": "2026-12-19",
     "source_url": "https://en.wikipedia.org/wiki/Nathan_Tella#Career_statistics",
     "revid": 1392827808
-  }
+  },
+  "stats_revid": 1392827808
 }

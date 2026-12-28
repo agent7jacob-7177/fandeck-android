@@ -31,7 +31,35 @@
       "team_name": "1. FC Köln",
       "kind": "club",
       "loan": false,
-      "stats": {}
+      "stats": {
+        "appearances": 51,
+        "goals": 12
+      },
+      "start": "2020",
+      "end": "2025"
+    },
+    {
+      "team_id": "Q153539",
+      "team_name": "SpVgg Greuther Fürth",
+      "kind": "club",
+      "start": "2023",
+      "loan": true,
+      "stats": {
+        "appearances": 32,
+        "goals": 6
+      },
+      "end": "2024"
+    },
+    {
+      "team_id": "Q22707",
+      "team_name": "TSG 1899 Hoffenheim",
+      "kind": "club",
+      "start": "2025",
+      "loan": false,
+      "stats": {
+        "appearances": 41,
+        "goals": 10
+      }
     }
   ],
   "awards": [],
@@ -131,5 +159,6 @@
     "approved_by": "Opus spot check, task 830"
   },
   "team": "TSG Hoffenheim",
-  "squad_number": 19
+  "squad_number": 19,
+  "stats_revid": 1393359770
 }

@@ -24,19 +24,28 @@
       "team_name": "RC Strasbourg Alsace",
       "kind": "club",
       "loan": false,
-      "stats": {}
-    },
-    {
-      "team_id": "Q1277549",
-      "team_name": "France national under-21 association football team",
-      "kind": "youth",
-      "loan": false,
-      "stats": {}
+      "stats": {
+        "appearances": 108,
+        "goals": 2
+      },
+      "start": "2016",
+      "end": "2022"
     },
     {
       "team_id": "Q105254",
       "team_name": "1. FSV Mainz 05",
       "kind": "club",
+      "loan": false,
+      "stats": {
+        "appearances": 118,
+        "goals": 9
+      },
+      "start": "2022"
+    },
+    {
+      "team_id": "Q1277549",
+      "team_name": "France national under-21 association football team",
+      "kind": "youth",
       "loan": false,
       "stats": {}
     }
@@ -110,5 +119,6 @@
     "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
   },
   "team": "Mainz 05",
-  "squad_number": 19
+  "squad_number": 19,
+  "stats_revid": 1392944899
 }

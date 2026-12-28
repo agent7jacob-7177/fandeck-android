@@ -31,8 +31,24 @@
       "team_name": "Seattle Sounders FC",
       "kind": "club",
       "start": "2024",
+      "loan": true,
+      "stats": {
+        "appearances": 10,
+        "goals": 1
+      },
+      "end": "2024"
+    },
+    {
+      "team_id": "Q632511",
+      "team_name": "Seattle Sounders FC",
+      "kind": "club",
+      "start": "2025",
       "loan": false,
-      "stats": {}
+      "stats": {
+        "appearances": 21,
+        "goals": 1
+      },
+      "end": "2026"
     },
     {
       "team_id": "Q642408",
@@ -145,5 +161,6 @@
     "approved_by": "Opus spot check, task 830"
   },
   "team": "Colorado Rapids",
-  "squad_number": 93
+  "squad_number": 93,
+  "stats_revid": 1392390681
 }

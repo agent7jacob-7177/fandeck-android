@@ -27,25 +27,70 @@
   },
   "teams": [
     {
+      "team_id": "Q754307",
+      "team_name": "FC Zorya Luhansk",
+      "kind": "club",
+      "loan": false,
+      "stats": {
+        "appearances": 53,
+        "goals": 0
+      },
+      "start": "2017",
+      "end": "2020"
+    },
+    {
+      "team_id": "Q392310",
+      "team_name": "LASK Linz",
+      "kind": "club",
+      "start": "2020",
+      "loan": false,
+      "stats": {
+        "appearances": 5,
+        "goals": 0
+      },
+      "end": "2022"
+    },
+    {
+      "team_id": "Q738876",
+      "team_name": "NK Osijek",
+      "kind": "club",
+      "start": "2021",
+      "loan": true,
+      "stats": {
+        "appearances": 21,
+        "goals": 0
+      },
+      "end": "2021"
+    },
+    {
+      "team_id": "Q738876",
+      "team_name": "NK Osijek",
+      "kind": "club",
+      "start": "2022",
+      "loan": false,
+      "stats": {
+        "appearances": 31,
+        "goals": 0
+      },
+      "end": "2023"
+    },
+    {
       "team_id": "Q457163",
       "team_name": "Columbus Crew",
       "kind": "club",
       "start": "2023",
       "loan": false,
-      "stats": {}
+      "stats": {
+        "appearances": 64,
+        "goals": 1
+      },
+      "end": "2026"
     },
     {
       "team_id": "Q18380286",
       "team_name": "Los Angeles FC",
       "kind": "club",
       "start": "2026",
-      "loan": false,
-      "stats": {}
-    },
-    {
-      "team_id": "Q754307",
-      "team_name": "FC Zorya Luhansk",
-      "kind": "club",
       "loan": false,
       "stats": {}
     }
@@ -168,5 +213,6 @@
     "as_of": "2026-07-14",
     "source_url": "https://en.wikipedia.org/wiki/Yevhen_Cheberko#Career_statistics",
     "revid": 1387030666
-  }
+  },
+  "stats_revid": 1387030666
 }

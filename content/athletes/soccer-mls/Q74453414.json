@@ -27,17 +27,58 @@
   },
   "teams": [
     {
+      "team_id": "Q1424072",
+      "team_name": "Independiente Santa Fe",
+      "kind": "club",
+      "loan": false,
+      "stats": {
+        "appearances": 4,
+        "goals": 0
+      },
+      "start": "2019",
+      "end": "2019"
+    },
+    {
+      "team_id": "Q3293573",
+      "team_name": "Barranquilla F.C.",
+      "kind": "club",
+      "start": "2020",
+      "loan": false,
+      "stats": {
+        "appearances": 1,
+        "goals": 0
+      },
+      "end": "2020"
+    },
+    {
+      "team_id": "Q96679395",
+      "team_name": "Pumas Tabasco",
+      "kind": "club",
+      "start": "2020",
+      "loan": false,
+      "stats": {
+        "appearances": 13,
+        "goals": 0
+      },
+      "end": "2021"
+    },
+    {
+      "team_id": "Q1143000",
+      "team_name": "Pumas UNAM",
+      "kind": "club",
+      "start": "2022",
+      "loan": false,
+      "stats": {
+        "appearances": 86,
+        "goals": 3
+      },
+      "end": "2026"
+    },
+    {
       "team_id": "Q1031200",
       "team_name": "Portland Timbers",
       "kind": "club",
       "start": "2026",
-      "loan": false,
-      "stats": {}
-    },
-    {
-      "team_id": "Q1424072",
-      "team_name": "Independiente Santa Fe",
-      "kind": "club",
       "loan": false,
       "stats": {}
     }
@@ -88,5 +129,6 @@
     "approved_by": "Opus spot check, task 830"
   },
   "team": "Portland Timbers",
-  "squad_number": 30
+  "squad_number": 30,
+  "stats_revid": 1385669609
 }

@@ -31,14 +31,23 @@
       "team_name": "Lillestrøm SK",
       "kind": "club",
       "loan": false,
-      "stats": {}
+      "stats": {
+        "appearances": 11,
+        "goals": 1
+      },
+      "start": "2024",
+      "end": "2025"
     },
     {
       "team_id": "Q51974",
       "team_name": "Hamburger SV",
       "kind": "club",
       "loan": false,
-      "stats": {}
+      "stats": {
+        "appearances": 22,
+        "goals": 0
+      },
+      "start": "2025"
     },
     {
       "team_id": "Q5644342",
@@ -176,5 +185,6 @@
     "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
   },
   "team": "Hamburger SV",
-  "squad_number": 38
+  "squad_number": 38,
+  "stats_revid": 1393367035
 }

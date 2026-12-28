@@ -24,7 +24,47 @@
       "team_name": "TSG 1899 Hoffenheim",
       "kind": "club",
       "loan": false,
-      "stats": {}
+      "stats": {
+        "appearances": 3,
+        "goals": 1
+      },
+      "start": "2017",
+      "end": "2019"
+    },
+    {
+      "team_id": "Q15786",
+      "team_name": "1. FC Nürnberg",
+      "kind": "club",
+      "start": "2019",
+      "loan": false,
+      "stats": {
+        "appearances": 55,
+        "goals": 14
+      },
+      "end": "2021"
+    },
+    {
+      "team_id": "Q105844",
+      "team_name": "Arminia Bielefeld",
+      "kind": "club",
+      "start": "2021",
+      "loan": false,
+      "stats": {
+        "appearances": 63,
+        "goals": 10
+      },
+      "end": "2023"
+    },
+    {
+      "team_id": "Q101959",
+      "team_name": "Borussia Mönchengladbach",
+      "kind": "club",
+      "start": "2023",
+      "loan": false,
+      "stats": {
+        "appearances": 81,
+        "goals": 15
+      }
     }
   ],
   "awards": [],
@@ -138,5 +178,6 @@
     "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
   },
   "team": "Borussia Mönchengladbach",
-  "squad_number": 25
+  "squad_number": 25,
+  "stats_revid": 1393363895
 }

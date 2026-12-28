@@ -96,6 +96,18 @@
       }
     },
     {
+      "team_id": "Q56063633",
+      "team_name": "Loudoun United FC",
+      "kind": "club",
+      "loan": true,
+      "stats": {
+        "appearances": 16,
+        "goals": 0
+      },
+      "start": "2019",
+      "end": "2020"
+    },
+    {
       "team_id": "Q238593",
       "team_name": "D.C. United",
       "kind": "club",
@@ -118,13 +130,6 @@
       "team_name": "San Jose Earthquakes",
       "kind": "club",
       "start": "2025",
-      "loan": false,
-      "stats": {}
-    },
-    {
-      "team_id": "Q56063633",
-      "team_name": "Loudoun United FC",
-      "kind": "club",
       "loan": false,
       "stats": {}
     }
@@ -241,5 +246,6 @@
     "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
   },
   "team": "San Jose Earthquakes",
-  "squad_number": 36
+  "squad_number": 36,
+  "stats_revid": 1391315526
 }

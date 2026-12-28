@@ -4806,19 +4806,99 @@
       },
       "teams": [
         {
+          "team_id": "Q50602",
+          "team_name": "Manchester City F.C.",
+          "kind": "club",
+          "loan": false,
+          "stats": {
+            "appearances": 0,
+            "goals": 0
+          },
+          "start": "2019",
+          "end": "2024"
+        },
+        {
+          "team_id": "Q19446",
+          "team_name": "Blackburn Rovers F.C.",
+          "kind": "club",
+          "start": "2021",
+          "loan": true,
+          "stats": {
+            "appearances": 19,
+            "goals": 0
+          },
+          "end": "2021"
+        },
+        {
           "team_id": "Q187528",
           "team_name": "R.S.C. Anderlecht",
           "kind": "club",
           "start": "2021-07-01",
           "loan": true,
-          "stats": {}
+          "stats": {
+            "appearances": 16,
+            "goals": 0
+          },
+          "end": "2022"
         },
         {
-          "team_id": "Q50602",
-          "team_name": "Manchester City F.C.",
+          "team_id": "Q18736",
+          "team_name": "Stoke City F.C.",
           "kind": "club",
+          "start": "2022",
+          "loan": true,
+          "stats": {
+            "appearances": 22,
+            "goals": 0
+          },
+          "end": "2022"
+        },
+        {
+          "team_id": "Q19458",
+          "team_name": "Burnley F.C.",
+          "kind": "club",
+          "start": "2022",
+          "loan": true,
+          "stats": {
+            "appearances": 32,
+            "goals": 1
+          },
+          "end": "2023"
+        },
+        {
+          "team_id": "Q18732",
+          "team_name": "Southampton F.C.",
+          "kind": "club",
+          "start": "2023",
+          "loan": true,
+          "stats": {
+            "appearances": 40,
+            "goals": 2
+          },
+          "end": "2024"
+        },
+        {
+          "team_id": "Q18732",
+          "team_name": "Southampton F.C.",
+          "kind": "club",
+          "start": "2024",
           "loan": false,
-          "stats": {}
+          "stats": {
+            "appearances": 76,
+            "goals": 8
+          },
+          "end": "2026"
+        },
+        {
+          "team_id": "Q18711",
+          "team_name": "Aston Villa F.C.",
+          "kind": "club",
+          "start": "2026",
+          "loan": false,
+          "stats": {
+            "appearances": 8,
+            "goals": 0
+          }
         },
         {
           "team_id": "Q47762",
@@ -4887,7 +4967,8 @@
         "as_of": "2026-12-26",
         "source_url": "https://en.wikipedia.org/wiki/Taylor_Harwood-Bellis#Career_statistics",
         "revid": 1393431876
-      }
+      },
+      "stats_revid": 1393431876
     },
     {
       "id": "Q16235643",
@@ -5453,7 +5534,23 @@
           "team_name": "Olympique de Marseille",
           "kind": "club",
           "loan": false,
-          "stats": {}
+          "stats": {
+            "appearances": 130,
+            "goals": 3
+          },
+          "start": "2016",
+          "end": "2022"
+        },
+        {
+          "team_id": "Q18711",
+          "team_name": "Aston Villa F.C.",
+          "kind": "club",
+          "start": "2022",
+          "loan": false,
+          "stats": {
+            "appearances": 104,
+            "goals": 2
+          }
         },
         {
           "team_id": "Q1344163",
@@ -5523,7 +5620,8 @@
         "as_of": "2026-12-26",
         "source_url": "https://en.wikipedia.org/wiki/Boubacar_Kamara#Career_statistics",
         "revid": 1393432288
-      }
+      },
+      "stats_revid": 1393432288
     },
     {
       "id": "Q18637343",
@@ -8450,6 +8548,30 @@
       },
       "teams": [
         {
+          "team_id": "Q213161",
+          "team_name": "FK Čukarički",
+          "kind": "club",
+          "loan": false,
+          "stats": {
+            "appearances": 78,
+            "goals": 0
+          },
+          "start": "2018",
+          "end": "2022"
+        },
+        {
+          "team_id": "Q31181880",
+          "team_name": "FK IMT",
+          "kind": "club",
+          "start": "2018",
+          "loan": true,
+          "stats": {
+            "appearances": 7,
+            "goals": 0
+          },
+          "end": "2019"
+        },
+        {
           "team_id": "Q309095",
           "team_name": "New England Revolution",
           "kind": "club",
@@ -8459,11 +8581,39 @@
           "stats": {}
         },
         {
-          "team_id": "Q213161",
-          "team_name": "FK Čukarički",
+          "team_id": "Q9616",
+          "team_name": "Chelsea F.C.",
           "kind": "club",
+          "start": "2023",
           "loan": false,
-          "stats": {}
+          "stats": {
+            "appearances": 23,
+            "goals": 0
+          },
+          "end": "2025"
+        },
+        {
+          "team_id": "Q126334",
+          "team_name": "RC Strasbourg Alsace",
+          "kind": "club",
+          "start": "2024",
+          "loan": true,
+          "stats": {
+            "appearances": 31,
+            "goals": 0
+          },
+          "end": "2025"
+        },
+        {
+          "team_id": "Q19568",
+          "team_name": "AFC Bournemouth",
+          "kind": "club",
+          "start": "2025",
+          "loan": false,
+          "stats": {
+            "appearances": 52,
+            "goals": 0
+          }
         }
       ],
       "awards": [],
@@ -8529,7 +8679,8 @@
         "as_of": "2026-12-05",
         "source_url": "https://en.wikipedia.org/wiki/%C4%90or%C4%91e_Petrovi%C4%87_(footballer)#Career_statistics",
         "revid": 1391543441
-      }
+      },
+      "stats_revid": 1391543441
     },
     {
       "id": "Q57242266",
@@ -9041,7 +9192,23 @@
           "team_name": "Fleetwood Town F.C.",
           "kind": "club",
           "loan": false,
-          "stats": {}
+          "stats": {
+            "appearances": 43,
+            "goals": 1
+          },
+          "start": "2018",
+          "end": "2022"
+        },
+        {
+          "team_id": "Q19568",
+          "team_name": "AFC Bournemouth",
+          "kind": "club",
+          "start": "2022",
+          "loan": false,
+          "stats": {
+            "appearances": 62,
+            "goals": 1
+          }
         }
       ],
       "awards": [],
@@ -9096,7 +9263,8 @@
         "approved_by": "Opus spot check, task 830"
       },
       "team": "Bournemouth",
-      "squad_number": 5
+      "squad_number": 5,
+      "stats_revid": 1393403394
     },
     {
       "id": "Q121142176",
@@ -9569,7 +9737,11 @@
           "kind": "club",
           "start": "2015",
           "loan": false,
-          "stats": {}
+          "stats": {
+            "appearances": 95,
+            "goals": 27
+          },
+          "end": "2021"
         },
         {
           "team_id": "Q309059",
@@ -9615,6 +9787,17 @@
           "end": "2018-05-14",
           "loan": true,
           "stats": {}
+        },
+        {
+          "team_id": "Q19568",
+          "team_name": "AFC Bournemouth",
+          "kind": "club",
+          "start": "2021",
+          "loan": false,
+          "stats": {
+            "appearances": 171,
+            "goals": 8
+          }
         }
       ],
       "awards": [],
@@ -9964,17 +10147,22 @@
           }
         },
         {
+          "team_id": "Q1128631",
+          "team_name": "Leeds United F.C.",
+          "kind": "club",
+          "loan": false,
+          "stats": {
+            "appearances": 24,
+            "goals": 0
+          },
+          "start": "2022",
+          "end": "2023"
+        },
+        {
           "team_id": "Q19568",
           "team_name": "AFC Bournemouth",
           "kind": "club",
           "start": "2023",
-          "loan": false,
-          "stats": {}
-        },
-        {
-          "team_id": "Q1128631",
-          "team_name": "Leeds United F.C.",
-          "kind": "club",
           "loan": false,
           "stats": {}
         }
@@ -10416,7 +10604,35 @@
           "team_name": "Middlesbrough F.C.",
           "kind": "club",
           "loan": false,
-          "stats": {}
+          "stats": {
+            "appearances": 135,
+            "goals": 18
+          },
+          "start": "2017",
+          "end": "2022"
+        },
+        {
+          "team_id": "Q248188",
+          "team_name": "Milton Keynes Dons F.C.",
+          "kind": "club",
+          "start": "2018",
+          "loan": true,
+          "stats": {
+            "appearances": 7,
+            "goals": 0
+          },
+          "end": "2018"
+        },
+        {
+          "team_id": "Q19568",
+          "team_name": "AFC Bournemouth",
+          "kind": "club",
+          "start": "2022",
+          "loan": false,
+          "stats": {
+            "appearances": 132,
+            "goals": 24
+          }
         }
       ],
       "awards": [],
@@ -10463,7 +10679,8 @@
         "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
       },
       "team": "Bournemouth",
-      "squad_number": 16
+      "squad_number": 16,
+      "stats_revid": 1392773024
     },
     {
       "id": "Q348813",
@@ -10771,7 +10988,22 @@
           "kind": "club",
           "start": "2022",
           "loan": false,
-          "stats": {}
+          "stats": {
+            "appearances": 85,
+            "goals": 12
+          },
+          "end": "2025"
+        },
+        {
+          "team_id": "Q19568",
+          "team_name": "AFC Bournemouth",
+          "kind": "club",
+          "start": "2025",
+          "loan": false,
+          "stats": {
+            "appearances": 23,
+            "goals": 1
+          }
         }
       ],
       "awards": [],
@@ -10838,7 +11070,8 @@
         "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
       },
       "team": "Bournemouth",
-      "squad_number": 18
+      "squad_number": 18,
+      "stats_revid": 1392043546
     },
     {
       "id": "Q26934107",
@@ -10883,21 +11116,11 @@
           "kind": "club",
           "start": "2018",
           "loan": false,
-          "stats": {}
-        },
-        {
-          "team_id": "Q1811026",
-          "team_name": "Netherlands national under-21 football team",
-          "kind": "youth",
-          "loan": false,
-          "stats": {}
-        },
-        {
-          "team_id": "Q702455",
-          "team_name": "RB Leipzig",
-          "kind": "club",
-          "loan": false,
-          "stats": {}
+          "stats": {
+            "appearances": 53,
+            "goals": 5
+          },
+          "end": "2023"
         },
         {
           "team_id": "Q47050",
@@ -10913,6 +11136,60 @@
           "as_of": "2026-11-16",
           "source_url": "https://en.wikipedia.org/wiki/Justin_Kluivert",
           "revid": 1389042758
+        },
+        {
+          "team_id": "Q702455",
+          "team_name": "RB Leipzig",
+          "kind": "club",
+          "loan": true,
+          "stats": {
+            "appearances": 19,
+            "goals": 3
+          },
+          "start": "2020",
+          "end": "2021"
+        },
+        {
+          "team_id": "Q185163",
+          "team_name": "OGC Nice",
+          "kind": "club",
+          "start": "2021",
+          "loan": true,
+          "stats": {
+            "appearances": 27,
+            "goals": 4
+          },
+          "end": "2022"
+        },
+        {
+          "team_id": "Q10333",
+          "team_name": "Valencia CF",
+          "kind": "club",
+          "start": "2022",
+          "loan": true,
+          "stats": {
+            "appearances": 26,
+            "goals": 6
+          },
+          "end": "2023"
+        },
+        {
+          "team_id": "Q19568",
+          "team_name": "AFC Bournemouth",
+          "kind": "club",
+          "start": "2023",
+          "loan": false,
+          "stats": {
+            "appearances": 96,
+            "goals": 24
+          }
+        },
+        {
+          "team_id": "Q1811026",
+          "team_name": "Netherlands national under-21 football team",
+          "kind": "youth",
+          "loan": false,
+          "stats": {}
         }
       ],
       "awards": [],
@@ -11235,7 +11512,11 @@
           "kind": "club",
           "start": "2021",
           "loan": false,
-          "stats": {}
+          "stats": {
+            "appearances": 94,
+            "goals": 14
+          },
+          "end": "2025"
         },
         {
           "team_id": "Q1277549",
@@ -11246,6 +11527,17 @@
           "stats": {
             "appearances": 8,
             "goals": 3
+          }
+        },
+        {
+          "team_id": "Q19568",
+          "team_name": "AFC Bournemouth",
+          "kind": "club",
+          "start": "2025",
+          "loan": false,
+          "stats": {
+            "appearances": 38,
+            "goals": 4
           }
         }
       ],
@@ -11319,7 +11611,8 @@
         "as_of": "2026-12-16",
         "source_url": "https://en.wikipedia.org/wiki/Amine_Adli#Career_statistics",
         "revid": 1391949557
-      }
+      },
+      "stats_revid": 1391949557
     },
     {
       "id": "Q117774884",
@@ -11705,7 +11998,23 @@
           "team_name": "Norwich City F.C.",
           "kind": "club",
           "loan": false,
-          "stats": {}
+          "stats": {
+            "appearances": 201,
+            "goals": 5
+          },
+          "start": "2018",
+          "end": "2023"
+        },
+        {
+          "team_id": "Q19568",
+          "team_name": "AFC Bournemouth",
+          "kind": "club",
+          "start": "2023",
+          "loan": false,
+          "stats": {
+            "appearances": 23,
+            "goals": 0
+          }
         }
       ],
       "awards": [],
@@ -11740,7 +12049,8 @@
         "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
       },
       "team": "Bournemouth",
-      "squad_number": 28
+      "squad_number": 28,
+      "stats_revid": 1385241625
     },
     {
       "id": "Q106766809",
@@ -12002,7 +12312,12 @@
           "team_name": "CR Vasco da Gama",
           "kind": "club",
           "loan": false,
-          "stats": {}
+          "stats": {
+            "appearances": 74,
+            "goals": 19
+          },
+          "start": "2023",
+          "end": "2026"
         },
         {
           "team_id": "Q83459",
@@ -12018,6 +12333,17 @@
           "as_of": "2026-11-17",
           "source_url": "https://en.wikipedia.org/wiki/Rayan_(footballer,_born_2006)",
           "revid": 1388293956
+        },
+        {
+          "team_id": "Q19568",
+          "team_name": "AFC Bournemouth",
+          "kind": "club",
+          "start": "2026",
+          "loan": false,
+          "stats": {
+            "appearances": 26,
+            "goals": 6
+          }
         }
       ],
       "awards": [],
@@ -12355,7 +12681,23 @@
           "kind": "club",
           "start": "2019",
           "loan": false,
-          "stats": {}
+          "stats": {
+            "appearances": 24,
+            "goals": 1
+          },
+          "end": "2020"
+        },
+        {
+          "team_id": "Q1893",
+          "team_name": "Bologna F.C. 1909",
+          "kind": "club",
+          "start": "2020",
+          "loan": false,
+          "stats": {
+            "appearances": 47,
+            "goals": 5
+          },
+          "end": "2022"
         },
         {
           "team_id": "Q34044",
@@ -12371,6 +12713,17 @@
           "as_of": "2026-11-16",
           "source_url": "https://en.wikipedia.org/wiki/Aaron_Hickey",
           "revid": 1391511854
+        },
+        {
+          "team_id": "Q19571",
+          "team_name": "Brentford F.C.",
+          "kind": "club",
+          "start": "2022",
+          "loan": false,
+          "stats": {
+            "appearances": 66,
+            "goals": 0
+          }
         }
       ],
       "awards": [],
@@ -12593,7 +12946,59 @@
           "team_name": "Liverpool F.C.",
           "kind": "club",
           "loan": false,
-          "stats": {}
+          "stats": {
+            "appearances": 0,
+            "goals": 0
+          },
+          "start": "2019",
+          "end": "2024"
+        },
+        {
+          "team_id": "Q19612",
+          "team_name": "Preston North End F.C.",
+          "kind": "club",
+          "start": "2020",
+          "loan": true,
+          "stats": {
+            "appearances": 61,
+            "goals": 1
+          },
+          "end": "2022"
+        },
+        {
+          "team_id": "Q32494",
+          "team_name": "Schalke 04",
+          "kind": "club",
+          "start": "2022",
+          "loan": true,
+          "stats": {
+            "appearances": 9,
+            "goals": 1
+          },
+          "end": "2023"
+        },
+        {
+          "team_id": "Q105254",
+          "team_name": "1. FSV Mainz 05",
+          "kind": "club",
+          "start": "2023",
+          "loan": true,
+          "stats": {
+            "appearances": 33,
+            "goals": 3
+          },
+          "end": "2024"
+        },
+        {
+          "team_id": "Q19571",
+          "team_name": "Brentford F.C.",
+          "kind": "club",
+          "start": "2024",
+          "loan": false,
+          "stats": {
+            "appearances": 63,
+            "goals": 0
+          }
         }
       ],
       "awards": [],
@@ -12658,7 +13063,8 @@
         "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
       },
       "team": "Brentford",
-      "squad_number": 4
+      "squad_number": 4,
+      "stats_revid": 1390273708
     },
     {
       "id": "Q97630957",
@@ -12693,14 +13099,23 @@
           "team_name": "SC Dnipro-1",
           "kind": "club",
           "loan": false,
-          "stats": {}
+          "stats": {
+            "appearances": 18,
+            "goals": 0
+          },
+          "start": "2020",
+          "end": "2022"
         },
         {
           "team_id": "Q19571",
           "team_name": "Brentford F.C.",
           "kind": "club",
           "loan": false,
-          "stats": {}
+          "stats": {
+            "appearances": 101,
+            "goals": 2
+          },
+          "start": "2022"
         }
       ],
       "awards": [],
@@ -12763,7 +13178,8 @@
         "as_of": "2026-11-17",
         "source_url": "https://en.wikipedia.org/wiki/Yehor_Yarmolyuk#Career_statistics",
         "revid": 1386440001
-      }
+      },
+      "stats_revid": 1386440001
     },
     {
       "id": "Q103845834",
@@ -13277,7 +13693,23 @@
           "team_name": "AFC Bournemouth",
           "kind": "club",
           "loan": false,
-          "stats": {}
+          "stats": {
+            "appearances": 81,
+            "goals": 9
+          },
+          "start": "2023",
+          "end": "2025"
+        },
+        {
+          "team_id": "Q19571",
+          "team_name": "Brentford F.C.",
+          "kind": "club",
+          "start": "2025",
+          "loan": false,
+          "stats": {
+            "appearances": 48,
+            "goals": 10
+          }
         }
       ],
       "awards": [],
@@ -13341,7 +13773,8 @@
         "as_of": "2026-12-19",
         "source_url": "https://en.wikipedia.org/wiki/Dango_Ouattara#Career_statistics",
         "revid": 1392512204
-      }
+      },
+      "stats_revid": 1393689576
     },
     {
       "id": "Q107863326",
@@ -13735,7 +14168,8 @@
           "stats": {
             "appearances": 13,
             "goals": 2
-          }
+          },
+          "end": "2024"
         },
         {
           "team_id": "Q1630430",
@@ -13767,8 +14201,20 @@
           "start": "2024",
           "loan": true,
           "stats": {
-            "appearances": 11,
-            "goals": 4
+            "appearances": 20,
+            "goals": 9
+          },
+          "end": "2024"
+        },
+        {
+          "team_id": "Q19571",
+          "team_name": "Brentford F.C.",
+          "kind": "club",
+          "start": "2024",
+          "loan": false,
+          "stats": {
+            "appearances": 27,
+            "goals": 5
           }
         }
       ],
@@ -13812,7 +14258,8 @@
         "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
       },
       "team": "Brentford",
-      "squad_number": 14
+      "squad_number": 14,
+      "stats_revid": 1390154363
     },
     {
       "id": "Q108067127",
@@ -13847,7 +14294,23 @@
           "team_name": "Feyenoord Rotterdam",
           "kind": "club",
           "loan": false,
-          "stats": {}
+          "stats": {
+            "appearances": 40,
+            "goals": 4
+          },
+          "start": "2021",
+          "end": "2025"
+        },
+        {
+          "team_id": "Q19571",
+          "team_name": "Brentford F.C.",
+          "kind": "club",
+          "start": "2025",
+          "loan": false,
+          "stats": {
+            "appearances": 1,
+            "goals": 0
+          }
         }
       ],
       "awards": [],
@@ -13899,7 +14362,8 @@
         "approved_by": "Opus spot check, task 830"
       },
       "team": "Brentford",
-      "squad_number": 17
+      "squad_number": 17,
+      "stats_revid": 1388064652
     },
     {
       "id": "Q99296828",
@@ -14167,8 +14631,13 @@
           "team_id": "Q210961",
           "team_name": "Kilmarnock F.C.",
           "kind": "club",
-          "loan": false,
-          "stats": {}
+          "loan": true,
+          "stats": {
+            "appearances": 16,
+            "goals": 0
+          },
+          "start": "2017",
+          "end": "2017"
         },
         {
           "team_id": "Q184387",
@@ -14184,6 +14653,17 @@
           "as_of": "2026-11-17",
           "source_url": "https://en.wikipedia.org/wiki/Kristoffer_Ajer",
           "revid": 1393423890
+        },
+        {
+          "team_id": "Q19571",
+          "team_name": "Brentford F.C.",
+          "kind": "club",
+          "start": "2021",
+          "loan": false,
+          "stats": {
+            "appearances": 128,
+            "goals": 5
+          }
         }
       ],
       "awards": [],
@@ -14291,7 +14771,35 @@
           "team_name": "Burnley F.C.",
           "kind": "club",
           "loan": false,
-          "stats": {}
+          "stats": {
+            "appearances": 19,
+            "goals": 2
+          },
+          "start": "2021",
+          "end": "2022"
+        },
+        {
+          "team_id": "Q19500",
+          "team_name": "Wolverhampton Wanderers F.C.",
+          "kind": "club",
+          "start": "2022",
+          "loan": false,
+          "stats": {
+            "appearances": 26,
+            "goals": 0
+          },
+          "end": "2023"
+        },
+        {
+          "team_id": "Q19571",
+          "team_name": "Brentford F.C.",
+          "kind": "club",
+          "start": "2023",
+          "loan": false,
+          "stats": {
+            "appearances": 109,
+            "goals": 4
+          }
         },
         {
           "team_id": "Q1672798",
@@ -14371,7 +14879,8 @@
         "as_of": "2026-11-14",
         "source_url": "https://en.wikipedia.org/wiki/Nathan_Collins#Career_statistics",
         "revid": 1385711601
-      }
+      },
+      "stats_revid": 1385711601
     },
     {
       "id": "Q62269289",
@@ -14406,21 +14915,35 @@
           "team_name": "Hull City A.F.C.",
           "kind": "club",
           "loan": false,
-          "stats": {}
+          "stats": {
+            "appearances": 110,
+            "goals": 27
+          },
+          "start": "2019",
+          "end": "2022"
         },
         {
           "team_id": "Q896965",
           "team_name": "Bradford (Park Avenue) A.F.C.",
           "kind": "club",
-          "loan": false,
-          "stats": {}
+          "loan": true,
+          "stats": {
+            "appearances": 5,
+            "goals": 0
+          },
+          "start": "2019",
+          "end": "2019"
         },
         {
           "team_id": "Q19571",
           "team_name": "Brentford F.C.",
           "kind": "club",
           "loan": false,
-          "stats": {}
+          "stats": {
+            "appearances": 129,
+            "goals": 12
+          },
+          "start": "2022"
         }
       ],
       "awards": [],
@@ -14486,7 +15009,8 @@
         "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
       },
       "team": "Brentford",
-      "squad_number": 23
+      "squad_number": 23,
+      "stats_revid": 1391436325
     },
     {
       "id": "Q45034698",
@@ -14521,14 +15045,35 @@
           "team_name": "FC Nordsjælland",
           "kind": "club",
           "loan": false,
-          "stats": {}
+          "stats": {
+            "appearances": 84,
+            "goals": 13
+          },
+          "start": "2017",
+          "end": "2020"
+        },
+        {
+          "team_id": "Q1457",
+          "team_name": "U.C. Sampdoria",
+          "kind": "club",
+          "start": "2020",
+          "loan": false,
+          "stats": {
+            "appearances": 46,
+            "goals": 2
+          },
+          "end": "2022"
         },
         {
           "team_id": "Q19571",
           "team_name": "Brentford F.C.",
           "kind": "club",
           "loan": false,
-          "stats": {}
+          "stats": {
+            "appearances": 128,
+            "goals": 6
+          },
+          "start": "2022"
         }
       ],
       "awards": [],
@@ -14600,7 +15145,8 @@
         "as_of": "2026-11-17",
         "source_url": "https://en.wikipedia.org/wiki/Mikkel_Damsgaard#Career_statistics",
         "revid": 1386315712
-      }
+      },
+      "stats_revid": 1386315712
     },
     {
       "id": "Q123479947",
@@ -15899,7 +16445,22 @@
           "kind": "club",
           "start": "2024",
           "loan": false,
-          "stats": {}
+          "stats": {
+            "appearances": 73,
+            "goals": 6
+          },
+          "end": "2026"
+        },
+        {
+          "team_id": "Q19453",
+          "team_name": "Brighton & Hove Albion F.C.",
+          "kind": "club",
+          "start": "2026",
+          "loan": false,
+          "stats": {
+            "appearances": 7,
+            "goals": 1
+          }
         }
       ],
       "awards": [],
@@ -17493,6 +18054,17 @@
           "end": "2025-07-01",
           "loan": false,
           "stats": {}
+        },
+        {
+          "team_id": "Q19453",
+          "team_name": "Brighton & Hove Albion F.C.",
+          "kind": "club",
+          "start": "2025",
+          "loan": false,
+          "stats": {
+            "appearances": 38,
+            "goals": 7
+          }
         }
       ],
       "awards": [],
@@ -17540,7 +18112,8 @@
         "as_of": "2026-12-26",
         "source_url": "https://en.wikipedia.org/wiki/Charalampos_Kostoulas#Career_statistics",
         "revid": 1393535210
-      }
+      },
+      "stats_revid": 1393535210
     },
     {
       "id": "Q85038325",
@@ -17579,6 +18152,17 @@
           "end": "2026-07-01",
           "loan": false,
           "stats": {}
+        },
+        {
+          "team_id": "Q19453",
+          "team_name": "Brighton & Hove Albion F.C.",
+          "kind": "club",
+          "start": "2026",
+          "loan": false,
+          "stats": {
+            "appearances": 15,
+            "goals": 0
+          }
         }
       ],
       "awards": [],
@@ -17616,7 +18200,8 @@
         "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
       },
       "team": "Brighton & Hove Albion",
-      "squad_number": 20
+      "squad_number": 20,
+      "stats_revid": 1393553191
     },
     {
       "id": "Q19968607",
@@ -17664,7 +18249,11 @@
           "kind": "club",
           "start": "2015",
           "loan": false,
-          "stats": {}
+          "stats": {
+            "appearances": 27,
+            "goals": 1
+          },
+          "end": "2019"
         },
         {
           "team_id": "Q1450557",
@@ -17685,6 +18274,41 @@
           "start": "2015",
           "loan": false,
           "stats": {}
+        },
+        {
+          "team_id": "Q730809",
+          "team_name": "Nîmes Olympique",
+          "kind": "club",
+          "start": "2017",
+          "loan": true,
+          "stats": {
+            "appearances": 28,
+            "goals": 0
+          },
+          "end": "2018"
+        },
+        {
+          "team_id": "Q11938",
+          "team_name": "PSV Eindhoven",
+          "kind": "club",
+          "start": "2019",
+          "loan": false,
+          "stats": {
+            "appearances": 140,
+            "goals": 11
+          },
+          "end": "2025"
+        },
+        {
+          "team_id": "Q19453",
+          "team_name": "Brighton & Hove Albion F.C.",
+          "kind": "club",
+          "start": "2025",
+          "loan": false,
+          "stats": {
+            "appearances": 27,
+            "goals": 0
+          }
         },
         {
           "team_id": "Q1277549",
@@ -17750,7 +18374,8 @@
         "approved_by": "Opus spot check, task 830"
       },
       "team": "Brighton & Hove Albion",
-      "squad_number": 21
+      "squad_number": 21,
+      "stats_revid": 1393551262
     },
     {
       "id": "Q509809",
@@ -19161,7 +19786,23 @@
           "team_name": "IFK Göteborg",
           "kind": "club",
           "loan": false,
-          "stats": {}
+          "stats": {
+            "appearances": 11,
+            "goals": 1
+          },
+          "start": "2024",
+          "end": "2024"
+        },
+        {
+          "team_id": "Q19453",
+          "team_name": "Brighton & Hove Albion F.C.",
+          "kind": "club",
+          "start": "2024",
+          "loan": false,
+          "stats": {
+            "appearances": 10,
+            "goals": 2
+          }
         }
       ],
       "awards": [],
@@ -19232,7 +19873,8 @@
         "as_of": "2026-11-17",
         "source_url": "https://en.wikipedia.org/wiki/Malick_Yalcouy%C3%A9#Career_statistics",
         "revid": 1386401493
-      }
+      },
+      "stats_revid": 1386401493
     },
     {
       "id": "Q135491767",
@@ -19259,7 +19901,23 @@
           "team_name": "AIK Fotboll",
           "kind": "club",
           "loan": false,
-          "stats": {}
+          "stats": {
+            "appearances": 13,
+            "goals": 2
+          },
+          "start": "2025",
+          "end": "2026"
+        },
+        {
+          "team_id": "Q19453",
+          "team_name": "Brighton & Hove Albion F.C.",
+          "kind": "club",
+          "start": "2026",
+          "loan": false,
+          "stats": {
+            "appearances": 1,
+            "goals": 0
+          }
         }
       ],
       "awards": [],
@@ -19328,7 +19986,8 @@
         "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
       },
       "team": "Brighton & Hove Albion",
-      "squad_number": 36
+      "squad_number": 36,
+      "stats_revid": 1381889019
     },
     {
       "id": "Q98925668",
@@ -23791,14 +24450,23 @@
           "team_name": "Sociedade Esportiva Palmeiras",
           "kind": "club",
           "loan": false,
-          "stats": {}
+          "stats": {
+            "appearances": 62,
+            "goals": 18
+          },
+          "start": "2023",
+          "end": "2025"
         },
         {
           "team_id": "Q9616",
           "team_name": "Chelsea F.C.",
           "kind": "club",
           "loan": false,
-          "stats": {}
+          "stats": {
+            "appearances": 35,
+            "goals": 4
+          },
+          "start": "2025"
         },
         {
           "team_id": "Q2402747",
@@ -23880,7 +24548,8 @@
         "as_of": "2026-12-21",
         "source_url": "https://en.wikipedia.org/wiki/Est%C3%AAv%C3%A3o_(footballer,_born_2007)#Career_statistics",
         "revid": 1392765817
-      }
+      },
+      "stats_revid": 1393696723
     },
     {
       "id": "Q86218147",
@@ -24222,7 +24891,47 @@
           "team_name": "Forest Green Rovers F.C.",
           "kind": "club",
           "loan": false,
-          "stats": {}
+          "stats": {
+            "appearances": 37,
+            "goals": 3
+          },
+          "start": "2016",
+          "end": "2017"
+        },
+        {
+          "team_id": "Q19442",
+          "team_name": "Barnsley F.C.",
+          "kind": "club",
+          "start": "2017",
+          "loan": false,
+          "stats": {
+            "appearances": 58,
+            "goals": 3
+          },
+          "end": "2019"
+        },
+        {
+          "team_id": "Q19571",
+          "team_name": "Brentford F.C.",
+          "kind": "club",
+          "start": "2019",
+          "loan": false,
+          "stats": {
+            "appearances": 192,
+            "goals": 11
+          },
+          "end": "2026"
+        },
+        {
+          "team_id": "Q19580",
+          "team_name": "Coventry City F.C.",
+          "kind": "club",
+          "start": "2026",
+          "loan": false,
+          "stats": {
+            "appearances": 11,
+            "goals": 0
+          }
         }
       ],
       "awards": [],
@@ -24298,7 +25007,8 @@
         "as_of": "2026-11-28",
         "source_url": "https://en.wikipedia.org/wiki/Ethan_Pinnock#Career_statistics",
         "revid": 1390703610
-      }
+      },
+      "stats_revid": 1390703610
     },
     {
       "id": "Q21572868",
@@ -24333,7 +25043,71 @@
           "team_name": "Chelsea F.C.",
           "kind": "club",
           "loan": false,
-          "stats": {}
+          "stats": {
+            "appearances": 0,
+            "goals": 0
+          },
+          "start": "2016",
+          "end": "2019"
+        },
+        {
+          "team_id": "Q19462",
+          "team_name": "Charlton Athletic F.C.",
+          "kind": "club",
+          "start": "2017",
+          "loan": true,
+          "stats": {
+            "appearances": 10,
+            "goals": 0
+          },
+          "end": "2017"
+        },
+        {
+          "team_id": "Q19462",
+          "team_name": "Charlton Athletic F.C.",
+          "kind": "club",
+          "start": "2017",
+          "loan": true,
+          "stats": {
+            "appearances": 38,
+            "goals": 0
+          },
+          "end": "2018"
+        },
+        {
+          "team_id": "Q19456",
+          "team_name": "Bristol City F.C.",
+          "kind": "club",
+          "start": "2018",
+          "loan": true,
+          "stats": {
+            "appearances": 28,
+            "goals": 0
+          },
+          "end": "2019"
+        },
+        {
+          "team_id": "Q19456",
+          "team_name": "Bristol City F.C.",
+          "kind": "club",
+          "start": "2019",
+          "loan": false,
+          "stats": {
+            "appearances": 105,
+            "goals": 2
+          },
+          "end": "2023"
+        },
+        {
+          "team_id": "Q19580",
+          "team_name": "Coventry City F.C.",
+          "kind": "club",
+          "start": "2023",
+          "loan": false,
+          "stats": {
+            "appearances": 117,
+            "goals": 1
+          }
         },
         {
           "team_id": "Q204238",
@@ -24407,7 +25181,8 @@
         "as_of": "2026-11-28",
         "source_url": "https://en.wikipedia.org/wiki/Jay_Dasilva#Career_statistics",
         "revid": 1392387408
-      }
+      },
+      "stats_revid": 1393347354
     },
     {
       "id": "Q97059250",
@@ -24647,7 +25422,11 @@
           "kind": "club",
           "start": "2015",
           "loan": false,
-          "stats": {}
+          "stats": {
+            "appearances": 305,
+            "goals": 10
+          },
+          "end": "2025"
         },
         {
           "team_id": "Q19446",
@@ -24655,7 +25434,46 @@
           "kind": "club",
           "start": "2016",
           "loan": true,
-          "stats": {}
+          "stats": {
+            "appearances": 13,
+            "goals": 0
+          },
+          "end": "2016"
+        },
+        {
+          "team_id": "Q1128631",
+          "team_name": "Leeds United F.C.",
+          "kind": "club",
+          "start": "2016",
+          "loan": true,
+          "stats": {
+            "appearances": 7,
+            "goals": 0
+          },
+          "end": "2017"
+        },
+        {
+          "team_id": "Q48945",
+          "team_name": "Northampton Town F.C.",
+          "kind": "club",
+          "start": "2017",
+          "loan": true,
+          "stats": {
+            "appearances": 44,
+            "goals": 4
+          },
+          "end": "2018"
+        },
+        {
+          "team_id": "Q19580",
+          "team_name": "Coventry City F.C.",
+          "kind": "club",
+          "start": "2025",
+          "loan": false,
+          "stats": {
+            "appearances": 69,
+            "goals": 4
+          }
         }
       ],
       "awards": [],
@@ -24707,7 +25525,8 @@
         "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
       },
       "team": "Coventry City",
-      "squad_number": 6
+      "squad_number": 6,
+      "stats_revid": 1390703675
     },
     {
       "id": "Q62085112",
@@ -25051,7 +25870,47 @@
           "team_name": "Barnet F.C.",
           "kind": "club",
           "loan": false,
-          "stats": {}
+          "stats": {
+            "appearances": 163,
+            "goals": 19
+          },
+          "start": "2016",
+          "end": "2022"
+        },
+        {
+          "team_id": "Q6400810",
+          "team_name": "Metropolitan Police F.C.",
+          "kind": "club",
+          "start": "2016",
+          "loan": true,
+          "stats": {
+            "appearances": 4,
+            "goals": 0
+          },
+          "end": "2016"
+        },
+        {
+          "team_id": "Q19495",
+          "team_name": "Peterborough United F.C.",
+          "kind": "club",
+          "start": "2022",
+          "loan": false,
+          "stats": {
+            "appearances": 66,
+            "goals": 19
+          },
+          "end": "2024"
+        },
+        {
+          "team_id": "Q19580",
+          "team_name": "Coventry City F.C.",
+          "kind": "club",
+          "start": "2024",
+          "loan": false,
+          "stats": {
+            "appearances": 83,
+            "goals": 16
+          }
         }
       ],
       "awards": [],
@@ -25113,7 +25972,8 @@
         "as_of": "2026-10-24",
         "source_url": "https://en.wikipedia.org/wiki/Ephron_Mason-Clark#Career_statistics",
         "revid": 1393557820
-      }
+      },
+      "stats_revid": 1393692476
     },
     {
       "id": "Q19787021",
@@ -25540,7 +26400,11 @@
           "kind": "club",
           "start": "2014",
           "loan": false,
-          "stats": {}
+          "stats": {
+            "appearances": 4,
+            "goals": 0
+          },
+          "end": "2018"
         },
         {
           "team_id": "Q48851",
@@ -25552,6 +26416,65 @@
           "stats": {
             "appearances": 8,
             "goals": 0
+          }
+        },
+        {
+          "team_id": "Q48949",
+          "team_name": "Rochdale A.F.C.",
+          "kind": "club",
+          "start": "2017",
+          "loan": true,
+          "stats": {
+            "appearances": 8,
+            "goals": 0
+          },
+          "end": "2017"
+        },
+        {
+          "team_id": "Q19601",
+          "team_name": "Oldham Athletic A.F.C.",
+          "kind": "club",
+          "start": "2017",
+          "loan": true,
+          "stats": {
+            "appearances": 7,
+            "goals": 0
+          },
+          "end": "2018"
+        },
+        {
+          "team_id": "Q18505",
+          "team_name": "AFC Telford United",
+          "kind": "club",
+          "start": "2018",
+          "loan": true,
+          "stats": {
+            "appearances": 17,
+            "goals": 0
+          },
+          "end": "2018"
+        },
+        {
+          "team_id": "Q48879",
+          "team_name": "Bradford City A.F.C.",
+          "kind": "club",
+          "start": "2018",
+          "loan": false,
+          "stats": {
+            "appearances": 6,
+            "goals": 0
+          },
+          "end": "2019"
+        },
+        {
+          "team_id": "Q19580",
+          "team_name": "Coventry City F.C.",
+          "kind": "club",
+          "start": "2019",
+          "loan": false,
+          "stats": {
+            "appearances": 97,
+            "goals": 1
           }
         }
       ],
@@ -25597,7 +26520,8 @@
         "approved_by": "Opus spot check, task 830"
       },
       "team": "Coventry City",
-      "squad_number": 13
+      "squad_number": 13,
+      "stats_revid": 1387166757
     },
     {
       "id": "Q20932574",
@@ -25890,14 +26814,59 @@
           "team_name": "FC Midtjylland",
           "kind": "club",
           "loan": false,
-          "stats": {}
+          "stats": {
+            "appearances": 95,
+            "goals": 14
+          },
+          "start": "2017",
+          "end": "2021"
         },
         {
           "team_id": "Q19571",
           "team_name": "Brentford F.C.",
           "kind": "club",
           "loan": false,
-          "stats": {}
+          "stats": {
+            "appearances": 75,
+            "goals": 1
+          },
+          "start": "2021",
+          "end": "2026"
+        },
+        {
+          "team_id": "Q15755",
+          "team_name": "FC Augsburg",
+          "kind": "club",
+          "start": "2024",
+          "loan": true,
+          "stats": {
+            "appearances": 31,
+            "goals": 0
+          },
+          "end": "2025"
+        },
+        {
+          "team_id": "Q19580",
+          "team_name": "Coventry City F.C.",
+          "kind": "club",
+          "start": "2026",
+          "loan": true,
+          "stats": {
+            "appearances": 14,
+            "goals": 1
+          },
+          "end": "2026"
+        },
+        {
+          "team_id": "Q19580",
+          "team_name": "Coventry City F.C.",
+          "kind": "club",
+          "start": "2026",
+          "loan": false,
+          "stats": {
+            "appearances": 6,
+            "goals": 0
+          }
         }
       ],
       "awards": [],
@@ -25958,7 +26927,8 @@
         "as_of": "2026-11-28",
         "source_url": "https://en.wikipedia.org/wiki/Frank_Onyeka#Career_statistics",
         "revid": 1390133341
-      }
+      },
+      "stats_revid": 1390133341
     },
     {
       "id": "Q108703725",
@@ -26170,16 +27140,92 @@
       },
       "teams": [
         {
-          "team_id": "Q2358861",
-          "team_name": "England national under-19 association football team",
-          "kind": "youth",
-          "loan": false,
-          "stats": {}
-        },
-        {
           "team_id": "Q18711",
           "team_name": "Aston Villa F.C.",
           "kind": "club",
+          "loan": false,
+          "stats": {
+            "appearances": 3,
+            "goals": 0
+          },
+          "start": "2021",
+          "end": "2025"
+        },
+        {
+          "team_id": "Q19634",
+          "team_name": "Swindon Town F.C.",
+          "kind": "club",
+          "start": "2021",
+          "loan": true,
+          "stats": {
+            "appearances": 18,
+            "goals": 0
+          },
+          "end": "2022"
+        },
+        {
+          "team_id": "Q248188",
+          "team_name": "Milton Keynes Dons F.C.",
+          "kind": "club",
+          "start": "2022",
+          "loan": true,
+          "stats": {
+            "appearances": 15,
+            "goals": 1
+          },
+          "end": "2022"
+        },
+        {
+          "team_id": "Q19473",
+          "team_name": "Huddersfield Town A.F.C.",
+          "kind": "club",
+          "start": "2022",
+          "loan": true,
+          "stats": {
+            "appearances": 14,
+            "goals": 1
+          },
+          "end": "2023"
+        },
+        {
+          "team_id": "Q48947",
+          "team_name": "Plymouth Argyle F.C.",
+          "kind": "club",
+          "start": "2023",
+          "loan": true,
+          "stats": {
+            "appearances": 24,
+            "goals": 0
+          },
+          "end": "2024"
+        },
+        {
+          "team_id": "Q19612",
+          "team_name": "Preston North End F.C.",
+          "kind": "club",
+          "start": "2024",
+          "loan": true,
+          "stats": {
+            "appearances": 44,
+            "goals": 2
+          },
+          "end": "2025"
+        },
+        {
+          "team_id": "Q19580",
+          "team_name": "Coventry City F.C.",
+          "kind": "club",
+          "start": "2025",
+          "loan": false,
+          "stats": {
+            "appearances": 23,
+            "goals": 2
+          }
+        },
+        {
+          "team_id": "Q2358861",
+          "team_name": "England national under-19 association football team",
+          "kind": "youth",
           "loan": false,
           "stats": {}
         }
@@ -26231,7 +27277,8 @@
         "approved_by": "Opus spot check, task 830"
       },
       "team": "Coventry City",
-      "squad_number": 20
+      "squad_number": 20,
+      "stats_revid": 1382926134
     },
     {
       "id": "Q1678818",
@@ -26351,7 +27398,23 @@
           "kind": "club",
           "start": "2013",
           "loan": false,
-          "stats": {}
+          "stats": {
+            "appearances": 126,
+            "goals": 3
+          },
+          "end": "2016"
+        },
+        {
+          "team_id": "Q18723",
+          "team_name": "Queens Park Rangers F.C.",
+          "kind": "club",
+          "loan": false,
+          "stats": {
+            "appearances": 122,
+            "goals": 2
+          },
+          "start": "2016",
+          "end": "2019"
         },
         {
           "team_id": "Q18659",
@@ -26359,14 +27422,22 @@
           "kind": "club",
           "start": "2019-07-02",
           "loan": false,
-          "stats": {}
+          "stats": {
+            "appearances": 92,
+            "goals": 3
+          },
+          "end": "2022"
         },
         {
-          "team_id": "Q18723",
-          "team_name": "Queens Park Rangers F.C.",
+          "team_id": "Q19580",
+          "team_name": "Coventry City F.C.",
           "kind": "club",
+          "start": "2022",
           "loan": false,
-          "stats": {}
+          "stats": {
+            "appearances": 134,
+            "goals": 3
+          }
         }
       ],
       "awards": [],
@@ -26416,7 +27487,8 @@
         "approved_by": "Opus spot check, task 830"
       },
       "team": "Coventry City",
-      "squad_number": 21
+      "squad_number": 21,
+      "stats_revid": 1386703048
     },
     {
       "id": "Q30729099",
@@ -26643,7 +27715,72 @@
           "team_name": "Milton Keynes Dons F.C.",
           "kind": "club",
           "loan": false,
-          "stats": {}
+          "stats": {
+            "appearances": 22,
+            "goals": 0
+          },
+          "start": "2016",
+          "end": "2019"
+        },
+        {
+          "team_id": "Q2454929",
+          "team_name": "Sutton United F.C.",
+          "kind": "club",
+          "start": "2018",
+          "loan": true,
+          "stats": {
+            "appearances": 8,
+            "goals": 0
+          },
+          "end": "2019"
+        },
+        {
+          "team_id": "Q5213276",
+          "team_name": "Oxford City F.C.",
+          "kind": "club",
+          "start": "2019",
+          "loan": true,
+          "stats": {
+            "appearances": 15,
+            "goals": 3
+          },
+          "end": "2019"
+        },
+        {
+          "team_id": "Q18511",
+          "team_name": "Ebbsfleet United F.C.",
+          "kind": "club",
+          "start": "2019",
+          "loan": false,
+          "stats": {
+            "appearances": 3,
+            "goals": 0
+          },
+          "end": "2019"
+        },
+        {
+          "team_id": "Q18460",
+          "team_name": "Salford City F.C.",
+          "kind": "club",
+          "start": "2019",
+          "loan": false,
+          "stats": {
+            "appearances": 107,
+            "goals": 26
+          },
+          "end": "2022"
+        },
+        {
+          "team_id": "Q18744",
+          "team_name": "West Bromwich Albion F.C.",
+          "kind": "club",
+          "start": "2022",
+          "loan": false,
+          "stats": {
+            "appearances": 72,
+            "goals": 18
+          },
+          "end": "2024"
         },
         {
           "team_id": "Q172014",
@@ -26659,6 +27796,17 @@
           "as_of": "2026-09-29",
           "source_url": "https://en.wikipedia.org/wiki/Brandon_Thomas-Asante",
           "revid": 1390703710
+        },
+        {
+          "team_id": "Q19580",
+          "team_name": "Coventry City F.C.",
+          "kind": "club",
+          "start": "2024",
+          "loan": false,
+          "stats": {
+            "appearances": 81,
+            "goals": 19
+          }
         }
       ],
       "awards": [],
@@ -26932,7 +28080,22 @@
           "kind": "club",
           "start": "2023",
           "loan": false,
-          "stats": {}
+          "stats": {
+            "appearances": 13,
+            "goals": 0
+          },
+          "end": "2026"
+        },
+        {
+          "team_id": "Q19580",
+          "team_name": "Coventry City F.C.",
+          "kind": "club",
+          "start": "2026",
+          "loan": false,
+          "stats": {
+            "appearances": 0,
+            "goals": 0
+          }
         }
       ],
       "awards": [],
@@ -26978,7 +28141,8 @@
         "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
       },
       "team": "Coventry City",
-      "squad_number": 25
+      "squad_number": 25,
+      "stats_revid": 1387164800
     },
     {
       "id": "Q35554570",
@@ -27013,7 +28177,47 @@
           "team_name": "Ipswich Town F.C.",
           "kind": "club",
           "loan": false,
-          "stats": {}
+          "stats": {
+            "appearances": 187,
+            "goals": 5
+          },
+          "start": "2017",
+          "end": "2025"
+        },
+        {
+          "team_id": "Q1584552",
+          "team_name": "Bromley F.C.",
+          "kind": "club",
+          "start": "2017",
+          "loan": true,
+          "stats": {
+            "appearances": 20,
+            "goals": 1
+          },
+          "end": "2018"
+        },
+        {
+          "team_id": "Q19634",
+          "team_name": "Swindon Town F.C.",
+          "kind": "club",
+          "start": "2018",
+          "loan": true,
+          "stats": {
+            "appearances": 32,
+            "goals": 2
+          },
+          "end": "2019"
+        },
+        {
+          "team_id": "Q19580",
+          "team_name": "Coventry City F.C.",
+          "kind": "club",
+          "start": "2025",
+          "loan": false,
+          "stats": {
+            "appearances": 17,
+            "goals": 0
+          }
         }
       ],
       "awards": [],
@@ -27060,7 +28264,8 @@
         "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
       },
       "team": "Coventry City",
-      "squad_number": 26
+      "squad_number": 26,
+      "stats_revid": 1385054484
     },
     {
       "id": "Q66124842",
@@ -27088,7 +28293,47 @@
           "team_name": "ADO Den Haag",
           "kind": "club",
           "loan": false,
-          "stats": {}
+          "stats": {
+            "appearances": 45,
+            "goals": 1
+          },
+          "start": "2019",
+          "end": "2021"
+        },
+        {
+          "team_id": "Q875120",
+          "team_name": "SC Cambuur",
+          "kind": "club",
+          "start": "2020",
+          "loan": true,
+          "stats": {
+            "appearances": 2,
+            "goals": 0
+          },
+          "end": "2020"
+        },
+        {
+          "team_id": "Q200321",
+          "team_name": "SC Heerenveen",
+          "kind": "club",
+          "start": "2021",
+          "loan": false,
+          "stats": {
+            "appearances": 67,
+            "goals": 7
+          },
+          "end": "2023"
+        },
+        {
+          "team_id": "Q19580",
+          "team_name": "Coventry City F.C.",
+          "kind": "club",
+          "start": "2023",
+          "loan": false,
+          "stats": {
+            "appearances": 139,
+            "goals": 4
+          }
         }
       ],
       "awards": [],
@@ -27147,7 +28392,8 @@
         "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
       },
       "team": "Coventry City",
-      "squad_number": 27
+      "squad_number": 27,
+      "stats_revid": 1391377306
     },
     {
       "id": "Q58754102",
@@ -27352,7 +28598,11 @@
           "kind": "club",
           "start": "2019-07-01",
           "loan": false,
-          "stats": {}
+          "stats": {
+            "appearances": 18,
+            "goals": 1
+          },
+          "end": "2022"
         },
         {
           "team_id": "Q219233",
@@ -27360,7 +28610,46 @@
           "kind": "club",
           "start": "2021-07-22",
           "loan": true,
-          "stats": {}
+          "stats": {
+            "appearances": 17,
+            "goals": 2
+          },
+          "end": "2022"
+        },
+        {
+          "team_id": "Q364698",
+          "team_name": "Cercle Brugge K.S.V.",
+          "kind": "club",
+          "start": "2022",
+          "loan": false,
+          "stats": {
+            "appearances": 49,
+            "goals": 3
+          },
+          "end": "2024"
+        },
+        {
+          "team_id": "Q19518",
+          "team_name": "Toulouse FC",
+          "kind": "club",
+          "start": "2024",
+          "loan": false,
+          "stats": {
+            "appearances": 81,
+            "goals": 16
+          },
+          "end": "2026"
+        },
+        {
+          "team_id": "Q19580",
+          "team_name": "Coventry City F.C.",
+          "kind": "club",
+          "start": "2026",
+          "loan": false,
+          "stats": {
+            "appearances": 2,
+            "goals": 1
+          }
         }
       ],
       "awards": [],
@@ -27418,7 +28707,8 @@
         "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
       },
       "team": "Coventry City",
-      "squad_number": 34
+      "squad_number": 34,
+      "stats_revid": 1390963385
     },
     {
       "id": "Q27995477",
@@ -27453,7 +28743,71 @@
           "team_name": "Feyenoord Rotterdam",
           "kind": "club",
           "loan": false,
-          "stats": {}
+          "stats": {
+            "appearances": 2,
+            "goals": 0
+          },
+          "start": "2016",
+          "end": "2018"
+        },
+        {
+          "team_id": "Q1045811",
+          "team_name": "FC Dordrecht",
+          "kind": "club",
+          "start": "2017",
+          "loan": true,
+          "stats": {
+            "appearances": 34,
+            "goals": 3
+          },
+          "end": "2018"
+        },
+        {
+          "team_id": "Q269151",
+          "team_name": "PEC Zwolle",
+          "kind": "club",
+          "start": "2018",
+          "loan": false,
+          "stats": {
+            "appearances": 48,
+            "goals": 4
+          },
+          "end": "2020"
+        },
+        {
+          "team_id": "Q19580",
+          "team_name": "Coventry City F.C.",
+          "kind": "club",
+          "start": "2020",
+          "loan": false,
+          "stats": {
+            "appearances": 123,
+            "goals": 17
+          },
+          "end": "2023"
+        },
+        {
+          "team_id": "Q19607",
+          "team_name": "Sheffield United F.C.",
+          "kind": "club",
+          "start": "2023",
+          "loan": false,
+          "stats": {
+            "appearances": 114,
+            "goals": 18
+          },
+          "end": "2026"
+        },
+        {
+          "team_id": "Q19580",
+          "team_name": "Coventry City F.C.",
+          "kind": "club",
+          "start": "2026",
+          "loan": false,
+          "stats": {
+            "appearances": 4,
+            "goals": 0
+          }
         }
       ],
       "awards": [],
@@ -27508,7 +28862,8 @@
         "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
       },
       "team": "Coventry City",
-      "squad_number": 38
+      "squad_number": 38,
+      "stats_revid": 1390703815
     },
     {
       "id": "Q124219755",
@@ -29102,7 +30457,22 @@
           "kind": "club",
           "start": "2022",
           "loan": false,
-          "stats": {}
+          "stats": {
+            "appearances": 114,
+            "goals": 14
+          },
+          "end": "2026"
+        },
+        {
+          "team_id": "Q19467",
+          "team_name": "Crystal Palace F.C.",
+          "kind": "club",
+          "start": "2026",
+          "loan": false,
+          "stats": {
+            "appearances": 12,
+            "goals": 0
+          }
         }
       ],
       "awards": [],
@@ -29162,7 +30532,8 @@
         "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
       },
       "team": "Crystal Palace",
-      "squad_number": 11
+      "squad_number": 11,
+      "stats_revid": 1393135349
     },
     {
       "id": "Q123090257",
@@ -29799,7 +31170,11 @@
           "kind": "club",
           "start": "2011",
           "loan": false,
-          "stats": {}
+          "stats": {
+            "appearances": 165,
+            "goals": 9
+          },
+          "end": "2017"
         },
         {
           "team_id": "Q2752922",
@@ -29820,6 +31195,29 @@
           "start": "2012",
           "loan": false,
           "stats": {}
+        },
+        {
+          "team_id": "Q2714",
+          "team_name": "Watford F.C.",
+          "kind": "club",
+          "start": "2017",
+          "loan": false,
+          "stats": {
+            "appearances": 107,
+            "goals": 7
+          },
+          "end": "2021"
+        },
+        {
+          "team_id": "Q19467",
+          "team_name": "Crystal Palace F.C.",
+          "kind": "club",
+          "start": "2021",
+          "loan": false,
+          "stats": {
+            "appearances": 142,
+            "goals": 1
+          }
         }
       ],
       "awards": [],
@@ -29886,7 +31284,8 @@
         "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
       },
       "team": "Crystal Palace",
-      "squad_number": 19
+      "squad_number": 19,
+      "stats_revid": 1391958170
     },
     {
       "id": "Q113488911",
@@ -30214,22 +31613,6 @@
       },
       "teams": [
         {
-          "team_id": "Q8749",
-          "team_name": "RC Celta de Vigo",
-          "kind": "club",
-          "start": "2022",
-          "loan": false,
-          "stats": {}
-        },
-        {
-          "team_id": "Q19500",
-          "team_name": "Wolverhampton Wanderers F.C.",
-          "kind": "club",
-          "start": "2024",
-          "loan": true,
-          "stats": {}
-        },
-        {
           "team_id": "Q184387",
           "team_name": "Norway men's national association football team",
           "kind": "national",
@@ -30243,6 +31626,53 @@
           "as_of": "2026-10-05",
           "source_url": "https://en.wikipedia.org/wiki/J%C3%B8rgen_Strand_Larsen",
           "revid": 1391962611
+        },
+        {
+          "team_id": "Q8749",
+          "team_name": "RC Celta de Vigo",
+          "kind": "club",
+          "start": "2022",
+          "loan": false,
+          "stats": {
+            "appearances": 69,
+            "goals": 17
+          },
+          "end": "2025"
+        },
+        {
+          "team_id": "Q19500",
+          "team_name": "Wolverhampton Wanderers F.C.",
+          "kind": "club",
+          "start": "2024",
+          "loan": true,
+          "stats": {
+            "appearances": 35,
+            "goals": 14
+          },
+          "end": "2025"
+        },
+        {
+          "team_id": "Q19500",
+          "team_name": "Wolverhampton Wanderers F.C.",
+          "kind": "club",
+          "start": "2025",
+          "loan": false,
+          "stats": {
+            "appearances": 22,
+            "goals": 1
+          },
+          "end": "2026"
+        },
+        {
+          "team_id": "Q19467",
+          "team_name": "Crystal Palace F.C.",
+          "kind": "club",
+          "start": "2026",
+          "loan": false,
+          "stats": {
+            "appearances": 26,
+            "goals": 6
+          }
         }
       ],
       "awards": [],
@@ -30952,7 +32382,23 @@
           "team_name": "R.C. Lens",
           "kind": "club",
           "loan": false,
-          "stats": {}
+          "stats": {
+            "appearances": 115,
+            "goals": 6
+          },
+          "start": "2018",
+          "end": "2022"
+        },
+        {
+          "team_id": "Q19467",
+          "team_name": "Crystal Palace F.C.",
+          "kind": "club",
+          "start": "2022",
+          "loan": false,
+          "stats": {
+            "appearances": 58,
+            "goals": 0
+          }
         },
         {
           "team_id": "Q211733",
@@ -31035,7 +32481,8 @@
         "as_of": "2026-10-28",
         "source_url": "https://en.wikipedia.org/wiki/Cheick_Doucour%C3%A9#Career_statistics",
         "revid": 1391125035
-      }
+      },
+      "stats_revid": 1391125035
     },
     {
       "id": "Q98593672",
@@ -31406,7 +32853,23 @@
           "kind": "club",
           "start": "2014",
           "loan": false,
-          "stats": {}
+          "stats": {
+            "appearances": 0,
+            "goals": 0
+          },
+          "end": "2019"
+        },
+        {
+          "team_id": "Q48929",
+          "team_name": "Burton Albion F.C.",
+          "kind": "club",
+          "start": "2014",
+          "loan": true,
+          "stats": {
+            "appearances": 0,
+            "goals": 0
+          },
+          "end": "2014"
         },
         {
           "team_id": "Q48929",
@@ -31429,6 +32892,89 @@
           "loan": true,
           "stats": {
             "appearances": 8,
+            "goals": 0
+          }
+        },
+        {
+          "team_id": "Q498473",
+          "team_name": "Hamilton Academical F.C.",
+          "kind": "club",
+          "start": "2016",
+          "loan": true,
+          "stats": {
+            "appearances": 17,
+            "goals": 0
+          },
+          "end": "2017"
+        },
+        {
+          "team_id": "Q48947",
+          "team_name": "Plymouth Argyle F.C.",
+          "kind": "club",
+          "start": "2017",
+          "loan": true,
+          "stats": {
+            "appearances": 6,
+            "goals": 0
+          },
+          "end": "2017"
+        },
+        {
+          "team_id": "Q48947",
+          "team_name": "Plymouth Argyle F.C.",
+          "kind": "club",
+          "start": "2017",
+          "loan": true,
+          "stats": {
+            "appearances": 20,
+            "goals": 0
+          },
+          "end": "2018"
+        },
+        {
+          "team_id": "Q19451",
+          "team_name": "Bolton Wanderers F.C.",
+          "kind": "club",
+          "start": "2018",
+          "loan": true,
+          "stats": {
+            "appearances": 3,
+            "goals": 0
+          },
+          "end": "2019"
+        },
+        {
+          "team_id": "Q19451",
+          "team_name": "Bolton Wanderers F.C.",
+          "kind": "club",
+          "start": "2019",
+          "loan": false,
+          "stats": {
+            "appearances": 48,
+            "goals": 0
+          },
+          "end": "2020"
+        },
+        {
+          "team_id": "Q18739",
+          "team_name": "Sunderland A.F.C.",
+          "kind": "club",
+          "start": "2020",
+          "loan": false,
+          "stats": {
+            "appearances": 6,
+            "goals": 0
+          },
+          "end": "2021"
+        },
+        {
+          "team_id": "Q19467",
+          "team_name": "Crystal Palace F.C.",
+          "kind": "club",
+          "start": "2021",
+          "loan": false,
+          "stats": {
+            "appearances": 1,
             "goals": 0
           }
         }
@@ -31462,7 +33008,8 @@
         "approved_by": "Opus spot check, task 830"
       },
       "team": "Crystal Palace",
-      "squad_number": 31
+      "squad_number": 31,
+      "stats_revid": 1385892487
     },
     {
       "id": "Q21621029",
@@ -31738,7 +33285,31 @@
           "start": "2016",
           "loan": false,
           "stats": {
-            "appearances": 0,
+            "appearances": 167,
+            "goals": 0
+          },
+          "end": "2022"
+        },
+        {
+          "team_id": "Q11938",
+          "team_name": "PSV Eindhoven",
+          "kind": "club",
+          "start": "2022",
+          "loan": false,
+          "stats": {
+            "appearances": 97,
+            "goals": 0
+          },
+          "end": "2025"
+        },
+        {
+          "team_id": "Q19467",
+          "team_name": "Crystal Palace F.C.",
+          "kind": "club",
+          "start": "2025",
+          "loan": false,
+          "stats": {
+            "appearances": 6,
             "goals": 0
           }
         }
@@ -31794,7 +33365,8 @@
         "as_of": "2026-10-25",
         "source_url": "https://en.wikipedia.org/wiki/Walter_Ben%C3%ADtez_(footballer)#Career_statistics",
         "revid": 1385098074
-      }
+      },
+      "stats_revid": 1385098074
     },
     {
       "id": "Q13014035",
@@ -33457,7 +35029,22 @@
           "kind": "club",
           "start": "2023",
           "loan": false,
-          "stats": {}
+          "stats": {
+            "appearances": 27,
+            "goals": 4
+          },
+          "end": "2024"
+        },
+        {
+          "team_id": "Q5794",
+          "team_name": "Everton F.C.",
+          "kind": "club",
+          "start": "2024",
+          "loan": false,
+          "stats": {
+            "appearances": 68,
+            "goals": 4
+          }
         }
       ],
       "awards": [],
@@ -33511,7 +35098,8 @@
         "as_of": "2026-12-26",
         "source_url": "https://en.wikipedia.org/wiki/Jake_O'Brien_(footballer)#Career_statistics",
         "revid": 1393403449
-      }
+      },
+      "stats_revid": 1393403449
     },
     {
       "id": "Q37875995",
@@ -34100,14 +35688,6 @@
           }
         },
         {
-          "team_id": "Q1270152",
-          "team_name": "Denmark national under-21 football team",
-          "kind": "youth",
-          "start": "2013",
-          "loan": false,
-          "stats": {}
-        },
-        {
           "team_id": "Q3873544",
           "team_name": "Denmark national under-20 association football team",
           "kind": "youth",
@@ -34120,11 +35700,59 @@
           }
         },
         {
+          "team_id": "Q1270152",
+          "team_name": "Denmark national under-21 football team",
+          "kind": "youth",
+          "start": "2013",
+          "loan": false,
+          "stats": {}
+        },
+        {
           "team_id": "Q2052",
           "team_name": "ACF Fiorentina",
           "kind": "club",
           "loan": false,
-          "stats": {}
+          "stats": {
+            "appearances": 6,
+            "goals": 0
+          },
+          "start": "2018",
+          "end": "2019"
+        },
+        {
+          "team_id": "Q19571",
+          "team_name": "Brentford F.C.",
+          "kind": "club",
+          "start": "2019",
+          "loan": false,
+          "stats": {
+            "appearances": 181,
+            "goals": 11
+          },
+          "end": "2025"
+        },
+        {
+          "team_id": "Q9617",
+          "team_name": "Arsenal F.C.",
+          "kind": "club",
+          "start": "2025",
+          "loan": false,
+          "stats": {
+            "appearances": 7,
+            "goals": 0
+          },
+          "end": "2026"
+        },
+        {
+          "team_id": "Q5794",
+          "team_name": "Everton F.C.",
+          "kind": "club",
+          "start": "2026",
+          "loan": false,
+          "stats": {
+            "appearances": 2,
+            "goals": 0
+          }
         }
       ],
       "awards": [],
@@ -34185,7 +35813,8 @@
         "as_of": "2026-11-23",
         "source_url": "https://en.wikipedia.org/wiki/Christian_N%C3%B8rgaard#Career_statistics",
         "revid": 1387541692
-      }
+      },
+      "stats_revid": 1387541692
     },
     {
       "id": "Q88130791",
@@ -34220,21 +35849,71 @@
           "team_name": "Racing Club",
           "kind": "club",
           "loan": false,
-          "stats": {}
+          "stats": {
+            "appearances": 38,
+            "goals": 4
+          },
+          "start": "2020",
+          "end": "2023"
         },
         {
           "team_id": "Q18732",
           "team_name": "Southampton F.C.",
           "kind": "club",
           "loan": false,
-          "stats": {}
+          "stats": {
+            "appearances": 42,
+            "goals": 7
+          },
+          "start": "2023",
+          "end": "2024"
         },
         {
           "team_id": "Q1422",
           "team_name": "Juventus FC",
           "kind": "club",
+          "loan": true,
+          "stats": {
+            "appearances": 10,
+            "goals": 0
+          },
+          "start": "2024",
+          "end": "2024"
+        },
+        {
+          "team_id": "Q17479",
+          "team_name": "Clube de Regatas do Flamengo",
+          "kind": "club",
+          "start": "2024",
           "loan": false,
-          "stats": {}
+          "stats": {
+            "appearances": 15,
+            "goals": 3
+          },
+          "end": "2025"
+        },
+        {
+          "team_id": "Q5794",
+          "team_name": "Everton F.C.",
+          "kind": "club",
+          "start": "2025",
+          "loan": true,
+          "stats": {
+            "appearances": 15,
+            "goals": 2
+          },
+          "end": "2025"
+        },
+        {
+          "team_id": "Q5794",
+          "team_name": "Everton F.C.",
+          "kind": "club",
+          "start": "2025",
+          "loan": false,
+          "stats": {
+            "appearances": 29,
+            "goals": 0
+          }
         }
       ],
       "awards": [],
@@ -34293,7 +35972,8 @@
         "as_of": "2026-10-29",
         "source_url": "https://en.wikipedia.org/wiki/Charly_Alcaraz#Career_statistics",
         "revid": 1391464903
-      }
+      },
+      "stats_revid": 1393618801
     },
     {
       "id": "Q104764328",
@@ -34402,8 +36082,84 @@
           "team_id": "Q9426",
           "team_name": "Stevenage F.C.",
           "kind": "club",
+          "loan": true,
+          "stats": {
+            "appearances": 18,
+            "goals": 0
+          },
+          "start": "2018",
+          "end": "2018"
+        },
+        {
+          "team_id": "Q48851",
+          "team_name": "AFC Wimbledon",
+          "kind": "club",
+          "start": "2018",
+          "loan": true,
+          "stats": {
+            "appearances": 12,
+            "goals": 0
+          },
+          "end": "2018"
+        },
+        {
+          "team_id": "Q18523",
+          "team_name": "Newport County A.F.C.",
+          "kind": "club",
+          "start": "2019",
           "loan": false,
-          "stats": {}
+          "stats": {
+            "appearances": 40,
+            "goals": 1
+          },
+          "end": "2021"
+        },
+        {
+          "team_id": "Q18460",
+          "team_name": "Salford City F.C.",
+          "kind": "club",
+          "start": "2021",
+          "loan": false,
+          "stats": {
+            "appearances": 57,
+            "goals": 0
+          },
+          "end": "2023"
+        },
+        {
+          "team_id": "Q48945",
+          "team_name": "Northampton Town F.C.",
+          "kind": "club",
+          "start": "2023",
+          "loan": false,
+          "stats": {
+            "appearances": 8,
+            "goals": 0
+          },
+          "end": "2023"
+        },
+        {
+          "team_id": "Q19500",
+          "team_name": "Wolverhampton Wanderers F.C.",
+          "kind": "club",
+          "start": "2023",
+          "loan": false,
+          "stats": {
+            "appearances": 1,
+            "goals": 0
+          },
+          "end": "2025"
+        },
+        {
+          "team_id": "Q5794",
+          "team_name": "Everton F.C.",
+          "kind": "club",
+          "start": "2025",
+          "loan": false,
+          "stats": {
+            "appearances": 0,
+            "goals": 0
+          }
         }
       ],
       "awards": [],
@@ -34467,7 +36223,8 @@
         "as_of": "2025-05-25",
         "source_url": "https://en.wikipedia.org/wiki/Tom_King_(footballer,_born_1995)#Career_statistics",
         "revid": 1387081485
-      }
+      },
+      "stats_revid": 1393079208
     },
     {
       "id": "Q99752352",
@@ -34983,19 +36740,19 @@
           }
         },
         {
-          "team_id": "Q514714",
-          "team_name": "Netherlands national under-19 football team",
-          "kind": "youth",
-          "start": "2014",
-          "loan": false,
-          "stats": {}
-        },
-        {
           "team_id": "Q81888",
           "team_name": "AFC Ajax",
           "kind": "club",
           "start": "2014",
           "end": "2017-07-10",
+          "loan": false,
+          "stats": {}
+        },
+        {
+          "team_id": "Q514714",
+          "team_name": "Netherlands national under-19 football team",
+          "kind": "youth",
+          "start": "2014",
           "loan": false,
           "stats": {}
         },
@@ -35020,7 +36777,23 @@
           "team_name": "Olympique Lyonnais",
           "kind": "club",
           "loan": false,
-          "stats": {}
+          "stats": {
+            "appearances": 54,
+            "goals": 1
+          },
+          "start": "2017",
+          "end": "2020"
+        },
+        {
+          "team_id": "Q18708",
+          "team_name": "Fulham F.C.",
+          "kind": "club",
+          "start": "2020",
+          "loan": false,
+          "stats": {
+            "appearances": 140,
+            "goals": 6
+          }
         }
       ],
       "awards": [],
@@ -35088,7 +36861,8 @@
         "as_of": "2026-12-06",
         "source_url": "https://en.wikipedia.org/wiki/Kenny_Tete#Career_statistics",
         "revid": 1389936481
-      }
+      },
+      "stats_revid": 1389936481
     },
     {
       "id": "Q97059010",
@@ -35487,7 +37261,59 @@
           "team_name": "U.C. Sampdoria",
           "kind": "club",
           "loan": false,
-          "stats": {}
+          "stats": {
+            "appearances": 39,
+            "goals": 0
+          },
+          "start": "2017",
+          "end": "2019"
+        },
+        {
+          "team_id": "Q704",
+          "team_name": "Olympique Lyonnais",
+          "kind": "club",
+          "start": "2019",
+          "loan": false,
+          "stats": {
+            "appearances": 21,
+            "goals": 1
+          },
+          "end": "2021"
+        },
+        {
+          "team_id": "Q18708",
+          "team_name": "Fulham F.C.",
+          "kind": "club",
+          "start": "2020",
+          "loan": true,
+          "stats": {
+            "appearances": 31,
+            "goals": 1
+          },
+          "end": "2021"
+        },
+        {
+          "team_id": "Q19467",
+          "team_name": "Crystal Palace F.C.",
+          "kind": "club",
+          "start": "2021",
+          "loan": false,
+          "stats": {
+            "appearances": 104,
+            "goals": 3
+          },
+          "end": "2024"
+        },
+        {
+          "team_id": "Q18708",
+          "team_name": "Fulham F.C.",
+          "kind": "club",
+          "start": "2024",
+          "loan": false,
+          "stats": {
+            "appearances": 65,
+            "goals": 0
+          }
         }
       ],
       "awards": [],
@@ -35548,7 +37374,8 @@
         "as_of": "2026-11-17",
         "source_url": "https://en.wikipedia.org/wiki/Joachim_Andersen_(footballer)#Career_statistics",
         "revid": 1392434679
-      }
+      },
+      "stats_revid": 1392434679
     },
     {
       "id": "Q15054978",
@@ -37599,7 +39426,58 @@
           "kind": "club",
           "start": "2019-07-15",
           "loan": false,
-          "stats": {}
+          "stats": {
+            "appearances": 56,
+            "goals": 0
+          },
+          "end": "2023"
+        },
+        {
+          "team_id": "Q8701",
+          "team_name": "Atlético Madrid",
+          "kind": "club",
+          "start": "2021",
+          "loan": true,
+          "stats": {
+            "appearances": 0,
+            "goals": 0
+          },
+          "end": "2022"
+        },
+        {
+          "team_id": "Q8780",
+          "team_name": "RCD Espanyol de Barcelona",
+          "kind": "club",
+          "start": "2022",
+          "loan": true,
+          "stats": {
+            "appearances": 10,
+            "goals": 0
+          },
+          "end": "2023"
+        },
+        {
+          "team_id": "Q19513",
+          "team_name": "Montpellier Hérault Sport Club",
+          "kind": "club",
+          "start": "2023",
+          "loan": false,
+          "stats": {
+            "appearances": 79,
+            "goals": 0
+          },
+          "end": "2025"
+        },
+        {
+          "team_id": "Q18708",
+          "team_name": "Fulham F.C.",
+          "kind": "club",
+          "start": "2025",
+          "loan": false,
+          "stats": {
+            "appearances": 0,
+            "goals": 0
+          }
         }
       ],
       "awards": [],
@@ -37653,7 +39531,8 @@
         "approved_by": "Opus spot check, task 830"
       },
       "team": "Fulham",
-      "squad_number": 23
+      "squad_number": 23,
+      "stats_revid": 1385233708
     },
     {
       "id": "Q131518757",
@@ -38482,7 +40361,11 @@
           "kind": "club",
           "start": "2014",
           "loan": false,
-          "stats": {}
+          "stats": {
+            "appearances": 15,
+            "goals": 0
+          },
+          "end": "2020"
         },
         {
           "team_id": "Q2219286",
@@ -38494,6 +40377,41 @@
           "stats": {
             "appearances": 2,
             "goals": 0
+          }
+        },
+        {
+          "team_id": "Q48941",
+          "team_name": "Fleetwood Town F.C.",
+          "kind": "club",
+          "start": "2017",
+          "loan": true,
+          "stats": {
+            "appearances": 105,
+            "goals": 0
+          },
+          "end": "2019"
+        },
+        {
+          "team_id": "Q48941",
+          "team_name": "Fleetwood Town F.C.",
+          "kind": "club",
+          "start": "2020",
+          "loan": false,
+          "stats": {
+            "appearances": 12,
+            "goals": 1
+          },
+          "end": "2020"
+        },
+        {
+          "team_id": "Q19477",
+          "team_name": "Hull City A.F.C.",
+          "kind": "club",
+          "start": "2020",
+          "loan": false,
+          "stats": {
+            "appearances": 227,
+            "goals": 3
           }
         }
       ],
@@ -38555,7 +40473,8 @@
         "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
       },
       "team": "Hull City",
-      "squad_number": 2
+      "squad_number": 2,
+      "stats_revid": 1391836321
     },
     {
       "id": "Q59914064",
@@ -38590,7 +40509,143 @@
           "team_name": "Wolverhampton Wanderers F.C.",
           "kind": "club",
           "loan": false,
-          "stats": {}
+          "stats": {
+            "appearances": 0,
+            "goals": 0
+          },
+          "start": "2018",
+          "end": "2023"
+        },
+        {
+          "team_id": "Q18505",
+          "team_name": "AFC Telford United",
+          "kind": "club",
+          "start": "2018",
+          "loan": true,
+          "stats": {
+            "appearances": 9,
+            "goals": 2
+          },
+          "end": "2018"
+        },
+        {
+          "team_id": "Q19626",
+          "team_name": "Shrewsbury Town F.C.",
+          "kind": "club",
+          "start": "2019",
+          "loan": true,
+          "stats": {
+            "appearances": 19,
+            "goals": 1
+          },
+          "end": "2020"
+        },
+        {
+          "team_id": "Q19580",
+          "team_name": "Coventry City F.C.",
+          "kind": "club",
+          "start": "2020",
+          "loan": true,
+          "stats": {
+            "appearances": 1,
+            "goals": 0
+          },
+          "end": "2020"
+        },
+        {
+          "team_id": "Q19580",
+          "team_name": "Coventry City F.C.",
+          "kind": "club",
+          "start": "2020",
+          "loan": true,
+          "stats": {
+            "appearances": 19,
+            "goals": 0
+          },
+          "end": "2021"
+        },
+        {
+          "team_id": "Q48950",
+          "team_name": "Rotherham United F.C.",
+          "kind": "club",
+          "start": "2021",
+          "loan": true,
+          "stats": {
+            "appearances": 23,
+            "goals": 2
+          },
+          "end": "2021"
+        },
+        {
+          "team_id": "Q18662",
+          "team_name": "Cardiff City F.C.",
+          "kind": "club",
+          "start": "2021",
+          "loan": true,
+          "stats": {
+            "appearances": 21,
+            "goals": 0
+          },
+          "end": "2022"
+        },
+        {
+          "team_id": "Q19446",
+          "team_name": "Blackburn Rovers F.C.",
+          "kind": "club",
+          "start": "2022",
+          "loan": true,
+          "stats": {
+            "appearances": 11,
+            "goals": 0
+          },
+          "end": "2022"
+        },
+        {
+          "team_id": "Q18661",
+          "team_name": "Middlesbrough F.C.",
+          "kind": "club",
+          "start": "2022",
+          "loan": true,
+          "stats": {
+            "appearances": 45,
+            "goals": 0
+          },
+          "end": "2023"
+        },
+        {
+          "team_id": "Q18520",
+          "team_name": "Luton Town F.C.",
+          "kind": "club",
+          "start": "2023",
+          "loan": false,
+          "stats": {
+            "appearances": 11,
+            "goals": 0
+          },
+          "end": "2024"
+        },
+        {
+          "team_id": "Q19477",
+          "team_name": "Hull City A.F.C.",
+          "kind": "club",
+          "start": "2024",
+          "loan": true,
+          "stats": {
+            "appearances": 17,
+            "goals": 0
+          },
+          "end": "2024"
+        },
+        {
+          "team_id": "Q19477",
+          "team_name": "Hull City A.F.C.",
+          "kind": "club",
+          "start": "2024",
+          "loan": false,
+          "stats": {
+            "appearances": 54,
+            "goals": 0
+          }
         }
       ],
       "awards": [],
@@ -38623,7 +40678,8 @@
         "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
       },
       "team": "Hull City",
-      "squad_number": 3
+      "squad_number": 3,
+      "stats_revid": 1384939762
     },
     {
       "id": "Q116413058",
@@ -38986,7 +41042,22 @@
           "kind": "club",
           "start": "2019-07-20",
           "loan": false,
-          "stats": {}
+          "stats": {
+            "appearances": 170,
+            "goals": 12
+          },
+          "end": "2025"
+        },
+        {
+          "team_id": "Q19477",
+          "team_name": "Hull City A.F.C.",
+          "kind": "club",
+          "start": "2025",
+          "loan": false,
+          "stats": {
+            "appearances": 23,
+            "goals": 2
+          }
         },
         {
           "team_id": "Q181930",
@@ -39044,7 +41115,8 @@
         "as_of": "2026-11-17",
         "source_url": "https://en.wikipedia.org/wiki/Semi_Ajayi#Career_statistics",
         "revid": 1386257098
-      }
+      },
+      "stats_revid": 1393153942
     },
     {
       "id": "Q105482087",
@@ -39172,7 +41244,35 @@
           "team_name": "AS Monaco FC",
           "kind": "club",
           "loan": false,
-          "stats": {}
+          "stats": {
+            "appearances": 60,
+            "goals": 2
+          },
+          "start": "2020",
+          "end": "2025"
+        },
+        {
+          "team_id": "Q732002",
+          "team_name": "Royal Antwerp F.C.",
+          "kind": "club",
+          "start": "2024",
+          "loan": true,
+          "stats": {
+            "appearances": 10,
+            "goals": 1
+          },
+          "end": "2024"
+        },
+        {
+          "team_id": "Q19477",
+          "team_name": "Hull City A.F.C.",
+          "kind": "club",
+          "start": "2025",
+          "loan": false,
+          "stats": {
+            "appearances": 7,
+            "goals": 1
+          }
         }
       ],
       "awards": [],
@@ -39228,7 +41328,8 @@
         "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
       },
       "team": "Hull City",
-      "squad_number": 8
+      "squad_number": 8,
+      "stats_revid": 1385390466
     },
     {
       "id": "Q16239659",
@@ -39288,7 +41389,11 @@
           "kind": "club",
           "start": "2015",
           "loan": false,
-          "stats": {}
+          "stats": {
+            "appearances": 58,
+            "goals": 22
+          },
+          "end": "2019"
         },
         {
           "team_id": "Q2041933",
@@ -39328,14 +41433,58 @@
           "kind": "club",
           "start": "2016",
           "loan": true,
-          "stats": {}
+          "stats": {
+            "appearances": 5,
+            "goals": 0
+          },
+          "end": "2016"
+        },
+        {
+          "team_id": "Q19442",
+          "team_name": "Barnsley F.C.",
+          "kind": "club",
+          "start": "2018",
+          "loan": true,
+          "stats": {
+            "appearances": 17,
+            "goals": 9
+          },
+          "end": "2018"
         },
         {
           "team_id": "Q19607",
           "team_name": "Sheffield United F.C.",
           "kind": "club",
           "loan": false,
-          "stats": {}
+          "stats": {
+            "appearances": 146,
+            "goals": 26
+          },
+          "start": "2019",
+          "end": "2024"
+        },
+        {
+          "team_id": "Q11979",
+          "team_name": "UD Las Palmas",
+          "kind": "club",
+          "start": "2024",
+          "loan": false,
+          "stats": {
+            "appearances": 34,
+            "goals": 3
+          },
+          "end": "2025"
+        },
+        {
+          "team_id": "Q19477",
+          "team_name": "Hull City A.F.C.",
+          "kind": "club",
+          "start": "2025",
+          "loan": false,
+          "stats": {
+            "appearances": 51,
+            "goals": 24
+          }
         }
       ],
       "awards": [],
@@ -39386,7 +41535,8 @@
         "as_of": "2026-12-14",
         "source_url": "https://en.wikipedia.org/wiki/Oli_McBurnie#Career_statistics",
         "revid": 1391534370
-      }
+      },
+      "stats_revid": 1393061511
     },
     {
       "id": "Q107294602",
@@ -39494,7 +41644,71 @@
           "team_name": "Wigan Athletic F.C.",
           "kind": "club",
           "loan": false,
-          "stats": {}
+          "stats": {
+            "appearances": 19,
+            "goals": 1
+          },
+          "start": "2018",
+          "end": "2020"
+        },
+        {
+          "team_id": "Q1128631",
+          "team_name": "Leeds United F.C.",
+          "kind": "club",
+          "start": "2020",
+          "loan": false,
+          "stats": {
+            "appearances": 47,
+            "goals": 2
+          },
+          "end": "2026"
+        },
+        {
+          "team_id": "Q18739",
+          "team_name": "Sunderland A.F.C.",
+          "kind": "club",
+          "start": "2023",
+          "loan": true,
+          "stats": {
+            "appearances": 18,
+            "goals": 3
+          },
+          "end": "2023"
+        },
+        {
+          "team_id": "Q19477",
+          "team_name": "Hull City A.F.C.",
+          "kind": "club",
+          "start": "2025",
+          "loan": true,
+          "stats": {
+            "appearances": 20,
+            "goals": 5
+          },
+          "end": "2025"
+        },
+        {
+          "team_id": "Q19477",
+          "team_name": "Hull City A.F.C.",
+          "kind": "club",
+          "start": "2025",
+          "loan": true,
+          "stats": {
+            "appearances": 39,
+            "goals": 14
+          },
+          "end": "2026"
+        },
+        {
+          "team_id": "Q19477",
+          "team_name": "Hull City A.F.C.",
+          "kind": "club",
+          "start": "2026",
+          "loan": false,
+          "stats": {
+            "appearances": 2,
+            "goals": 1
+          }
         }
       ],
       "awards": [],
@@ -39556,7 +41770,8 @@
         "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
       },
       "team": "Hull City",
-      "squad_number": 11
+      "squad_number": 11,
+      "stats_revid": 1393421496
     },
     {
       "id": "Q17496506",
@@ -39591,7 +41806,95 @@
           "team_name": "Charlton Athletic F.C.",
           "kind": "club",
           "loan": false,
-          "stats": {}
+          "stats": {
+            "appearances": 102,
+            "goals": 0
+          },
+          "start": "2013",
+          "end": "2020"
+        },
+        {
+          "team_id": "Q6417617",
+          "team_name": "Whitehawk F.C.",
+          "kind": "club",
+          "start": "2013",
+          "loan": true,
+          "stats": {
+            "appearances": 4,
+            "goals": 0
+          },
+          "end": "2013"
+        },
+        {
+          "team_id": "Q2662902",
+          "team_name": "Bishop's Stortford F.C.",
+          "kind": "club",
+          "start": "2015",
+          "loan": true,
+          "stats": {
+            "appearances": 4,
+            "goals": 0
+          },
+          "end": "2015"
+        },
+        {
+          "team_id": "Q48932",
+          "team_name": "Cheltenham Town F.C.",
+          "kind": "club",
+          "start": "2015",
+          "loan": true,
+          "stats": {
+            "appearances": 37,
+            "goals": 0
+          },
+          "end": "2016"
+        },
+        {
+          "team_id": "Q18662",
+          "team_name": "Cardiff City F.C.",
+          "kind": "club",
+          "start": "2020",
+          "loan": false,
+          "stats": {
+            "appearances": 36,
+            "goals": 0
+          },
+          "end": "2023"
+        },
+        {
+          "team_id": "Q370206",
+          "team_name": "KV Oostende",
+          "kind": "club",
+          "start": "2022",
+          "loan": true,
+          "stats": {
+            "appearances": 14,
+            "goals": 0
+          },
+          "end": "2023"
+        },
+        {
+          "team_id": "Q48950",
+          "team_name": "Rotherham United F.C.",
+          "kind": "club",
+          "start": "2023",
+          "loan": false,
+          "stats": {
+            "appearances": 39,
+            "goals": 0
+          },
+          "end": "2025"
+        },
+        {
+          "team_id": "Q19477",
+          "team_name": "Hull City A.F.C.",
+          "kind": "club",
+          "start": "2025",
+          "loan": false,
+          "stats": {
+            "appearances": 1,
+            "goals": 0
+          }
         }
       ],
       "awards": [],
@@ -39656,7 +41959,8 @@
         "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
       },
       "team": "Hull City",
-      "squad_number": 12
+      "squad_number": 12,
+      "stats_revid": 1385106638
     },
     {
       "id": "Q119997086",
@@ -39691,14 +41995,23 @@
           "team_name": "Tromsø IL",
           "kind": "club",
           "loan": false,
-          "stats": {}
+          "stats": {
+            "appearances": 89,
+            "goals": 12
+          },
+          "start": "2023",
+          "end": "2026"
         },
         {
           "team_id": "Q19477",
           "team_name": "Hull City A.F.C.",
           "kind": "club",
           "loan": false,
-          "stats": {}
+          "stats": {
+            "appearances": 5,
+            "goals": 0
+          },
+          "start": "2026"
         },
         {
           "team_id": "Q3873500",
@@ -39781,7 +42094,8 @@
         "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
       },
       "team": "Hull City",
-      "squad_number": 14
+      "squad_number": 14,
+      "stats_revid": 1393560739
     },
     {
       "id": "Q150332",
@@ -39901,7 +42215,58 @@
           "kind": "club",
           "start": "2014",
           "loan": false,
-          "stats": {}
+          "stats": {
+            "appearances": 81,
+            "goals": 10
+          },
+          "end": "2016"
+        },
+        {
+          "team_id": "Q19571",
+          "team_name": "Brentford F.C.",
+          "kind": "club",
+          "start": "2016",
+          "loan": false,
+          "stats": {
+            "appearances": 67,
+            "goals": 6
+          },
+          "end": "2018"
+        },
+        {
+          "team_id": "Q19607",
+          "team_name": "Sheffield United F.C.",
+          "kind": "club",
+          "start": "2018",
+          "loan": false,
+          "stats": {
+            "appearances": 208,
+            "goals": 7
+          },
+          "end": "2024"
+        },
+        {
+          "team_id": "Q19458",
+          "team_name": "Burnley F.C.",
+          "kind": "club",
+          "start": "2024",
+          "loan": false,
+          "stats": {
+            "appearances": 7,
+            "goals": 0
+          },
+          "end": "2025"
+        },
+        {
+          "team_id": "Q19477",
+          "team_name": "Hull City A.F.C.",
+          "kind": "club",
+          "start": "2025",
+          "loan": false,
+          "stats": {
+            "appearances": 68,
+            "goals": 4
+          }
         },
         {
           "team_id": "Q3590338",
@@ -39970,7 +42335,8 @@
         "as_of": "2026-12-26",
         "source_url": "https://en.wikipedia.org/wiki/John_Egan_(footballer,_born_1992)#Career_statistics",
         "revid": 1393449823
-      }
+      },
+      "stats_revid": 1393536585
     },
     {
       "id": "Q18142105",
@@ -40359,6 +42725,17 @@
           "end": "2026-08-05",
           "loan": false,
           "stats": {}
+        },
+        {
+          "team_id": "Q19477",
+          "team_name": "Hull City A.F.C.",
+          "kind": "club",
+          "start": "2026",
+          "loan": false,
+          "stats": {
+            "appearances": 14,
+            "goals": 0
+          }
         }
       ],
       "awards": [],
@@ -40430,7 +42807,8 @@
         "as_of": "2026-12-07",
         "source_url": "https://en.wikipedia.org/wiki/Konstantinos_Tzolakis#Career_statistics",
         "revid": 1392268403
-      }
+      },
+      "stats_revid": 1392268403
     },
     {
       "id": "Q113467730",
@@ -41024,7 +43402,47 @@
           "team_name": "Leeds United F.C.",
           "kind": "club",
           "loan": false,
-          "stats": {}
+          "stats": {
+            "appearances": 2,
+            "goals": 0
+          },
+          "start": "2022",
+          "end": "2025"
+        },
+        {
+          "team_id": "Q48947",
+          "team_name": "Plymouth Argyle F.C.",
+          "kind": "club",
+          "start": "2024",
+          "loan": true,
+          "stats": {
+            "appearances": 10,
+            "goals": 0
+          },
+          "end": "2024"
+        },
+        {
+          "team_id": "Q48947",
+          "team_name": "Plymouth Argyle F.C.",
+          "kind": "club",
+          "start": "2024",
+          "loan": true,
+          "stats": {
+            "appearances": 43,
+            "goals": 1
+          },
+          "end": "2025"
+        },
+        {
+          "team_id": "Q19477",
+          "team_name": "Hull City A.F.C.",
+          "kind": "club",
+          "start": "2025",
+          "loan": false,
+          "stats": {
+            "appearances": 20,
+            "goals": 2
+          }
         }
       ],
       "awards": [],
@@ -41083,7 +43501,8 @@
         "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
       },
       "team": "Hull City",
-      "squad_number": 24
+      "squad_number": 24,
+      "stats_revid": 1392982102
     },
     {
       "id": "Q17496496",
@@ -41311,7 +43730,11 @@
           "kind": "club",
           "start": "2014",
           "loan": false,
-          "stats": {}
+          "stats": {
+            "appearances": 2,
+            "goals": 0
+          },
+          "end": "2020"
         },
         {
           "team_id": "Q1049171",
@@ -41320,6 +43743,101 @@
           "start": "2014",
           "loan": false,
           "stats": {}
+        },
+        {
+          "team_id": "Q19490",
+          "team_name": "Nottingham Forest F.C.",
+          "kind": "club",
+          "start": "2017",
+          "loan": true,
+          "stats": {
+            "appearances": 38,
+            "goals": 9
+          },
+          "end": "2018"
+        },
+        {
+          "team_id": "Q19607",
+          "team_name": "Sheffield United F.C.",
+          "kind": "club",
+          "start": "2019",
+          "loan": true,
+          "stats": {
+            "appearances": 16,
+            "goals": 2
+          },
+          "end": "2019"
+        },
+        {
+          "team_id": "Q19470",
+          "team_name": "Derby County F.C.",
+          "kind": "club",
+          "start": "2019",
+          "loan": true,
+          "stats": {
+            "appearances": 10,
+            "goals": 0
+          },
+          "end": "2020"
+        },
+        {
+          "team_id": "Q18750",
+          "team_name": "Wigan Athletic F.C.",
+          "kind": "club",
+          "start": "2020",
+          "loan": true,
+          "stats": {
+            "appearances": 12,
+            "goals": 5
+          },
+          "end": "2020"
+        },
+        {
+          "team_id": "Q18721",
+          "team_name": "Norwich City F.C.",
+          "kind": "club",
+          "start": "2020",
+          "loan": false,
+          "stats": {
+            "appearances": 67,
+            "goals": 11
+          },
+          "end": "2023"
+        },
+        {
+          "team_id": "Q19597",
+          "team_name": "Rangers F.C.",
+          "kind": "club",
+          "start": "2023",
+          "loan": false,
+          "stats": {
+            "appearances": 26,
+            "goals": 2
+          },
+          "end": "2026"
+        },
+        {
+          "team_id": "Q19444",
+          "team_name": "Birmingham City F.C.",
+          "kind": "club",
+          "start": "2025",
+          "loan": true,
+          "stats": {
+            "appearances": 19,
+            "goals": 5
+          },
+          "end": "2025"
+        },
+        {
+          "team_id": "Q19477",
+          "team_name": "Hull City A.F.C.",
+          "kind": "club",
+          "start": "2026",
+          "loan": false,
+          "stats": {
+            "appearances": 13,
+            "goals": 1
+          }
         },
         {
           "team_id": "Q1049176",
@@ -41384,7 +43902,8 @@
         "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
       },
       "team": "Hull City",
-      "squad_number": 26
+      "squad_number": 26,
+      "stats_revid": 1385578172
     },
     {
       "id": "Q48545157",
@@ -41661,7 +44180,70 @@
           "kind": "club",
           "start": "2020-07-01",
           "loan": false,
-          "stats": {}
+          "stats": {
+            "appearances": 61,
+            "goals": 1
+          },
+          "end": "2022"
+        },
+        {
+          "team_id": "Q994811",
+          "team_name": "FC Red Bull Salzburg",
+          "kind": "club",
+          "start": "2022",
+          "loan": false,
+          "stats": {
+            "appearances": 65,
+            "goals": 0
+          },
+          "end": "2026"
+        },
+        {
+          "team_id": "Q1387293",
+          "team_name": "FC Liefering",
+          "kind": "club",
+          "start": "2022",
+          "loan": true,
+          "stats": {
+            "appearances": 1,
+            "goals": 0
+          },
+          "end": "2022"
+        },
+        {
+          "team_id": "Q2739",
+          "team_name": "AS Roma",
+          "kind": "club",
+          "start": "2025",
+          "loan": true,
+          "stats": {
+            "appearances": 6,
+            "goals": 0
+          },
+          "end": "2025"
+        },
+        {
+          "team_id": "Q328658",
+          "team_name": "Le Havre AC",
+          "kind": "club",
+          "start": "2026",
+          "loan": true,
+          "stats": {
+            "appearances": 15,
+            "goals": 0
+          },
+          "end": "2026"
+        },
+        {
+          "team_id": "Q19477",
+          "team_name": "Hull City A.F.C.",
+          "kind": "club",
+          "start": "2026",
+          "loan": false,
+          "stats": {
+            "appearances": 8,
+            "goals": 1
+          }
         }
       ],
       "awards": [],
@@ -41713,7 +44295,8 @@
         "approved_by": "Opus spot check, task 830"
       },
       "team": "Hull City",
-      "squad_number": 29
+      "squad_number": 29,
+      "stats_revid": 1389910579
     },
     {
       "id": "Q116053269",
@@ -42697,17 +45280,34 @@
       },
       "teams": [
         {
+          "team_id": "Q1128631",
+          "team_name": "Leeds United F.C.",
+          "kind": "club",
+          "loan": false,
+          "stats": {
+            "appearances": 9,
+            "goals": 0
+          },
+          "start": "2018",
+          "end": "2022"
+        },
+        {
+          "team_id": "Q19568",
+          "team_name": "AFC Bournemouth",
+          "kind": "club",
+          "start": "2021",
+          "loan": true,
+          "stats": {
+            "appearances": 12,
+            "goals": 0
+          },
+          "end": "2022"
+        },
+        {
           "team_id": "Q9653",
           "team_name": "Ipswich Town F.C.",
           "kind": "club",
           "start": "2022-07-25",
-          "loan": false,
-          "stats": {}
-        },
-        {
-          "team_id": "Q1128631",
-          "team_name": "Leeds United F.C.",
-          "kind": "club",
           "loan": false,
           "stats": {}
         }
@@ -42756,7 +45356,8 @@
         "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
       },
       "team": "Ipswich Town",
-      "squad_number": 3
+      "squad_number": 3,
+      "stats_revid": 1388701015
     },
     {
       "id": "Q33129919",
@@ -42827,7 +45428,11 @@
           "kind": "club",
           "start": "2020-09-04",
           "loan": false,
-          "stats": {}
+          "stats": {
+            "appearances": 59,
+            "goals": 3
+          },
+          "end": "2024"
         },
         {
           "team_id": "Q19585",
@@ -42835,7 +45440,58 @@
           "kind": "club",
           "start": "2021-02-01",
           "loan": true,
-          "stats": {}
+          "stats": {
+            "appearances": 5,
+            "goals": 0
+          },
+          "end": "2021"
+        },
+        {
+          "team_id": "Q18662",
+          "team_name": "Cardiff City F.C.",
+          "kind": "club",
+          "start": "2022",
+          "loan": true,
+          "stats": {
+            "appearances": 42,
+            "goals": 3
+          },
+          "end": "2023"
+        },
+        {
+          "team_id": "Q208228",
+          "team_name": "Stade de Reims",
+          "kind": "club",
+          "start": "2024",
+          "loan": false,
+          "stats": {
+            "appearances": 28,
+            "goals": 0
+          },
+          "end": "2026"
+        },
+        {
+          "team_id": "Q9653",
+          "team_name": "Ipswich Town F.C.",
+          "kind": "club",
+          "start": "2025",
+          "loan": true,
+          "stats": {
+            "appearances": 32,
+            "goals": 3
+          },
+          "end": "2026"
+        },
+        {
+          "team_id": "Q9653",
+          "team_name": "Ipswich Town F.C.",
+          "kind": "club",
+          "start": "2026",
+          "loan": false,
+          "stats": {
+            "appearances": 0,
+            "goals": 0
+          }
         }
       ],
       "awards": [],
@@ -42879,7 +45535,8 @@
         "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
       },
       "team": "Ipswich Town",
-      "squad_number": 4
+      "squad_number": 4,
+      "stats_revid": 1385553789
     },
     {
       "id": "Q27908084",
@@ -42914,7 +45571,71 @@
           "team_name": "AFC Ajax",
           "kind": "club",
           "loan": false,
-          "stats": {}
+          "stats": {
+            "appearances": 1,
+            "goals": 0
+          },
+          "start": "2018",
+          "end": "2019"
+        },
+        {
+          "team_id": "Q221927",
+          "team_name": "De Graafschap",
+          "kind": "club",
+          "start": "2019",
+          "loan": true,
+          "stats": {
+            "appearances": 16,
+            "goals": 0
+          },
+          "end": "2019"
+        },
+        {
+          "team_id": "Q24711",
+          "team_name": "FC Groningen",
+          "kind": "club",
+          "start": "2019",
+          "loan": false,
+          "stats": {
+            "appearances": 48,
+            "goals": 0
+          },
+          "end": "2021"
+        },
+        {
+          "team_id": "Q208228",
+          "team_name": "Stade de Reims",
+          "kind": "club",
+          "start": "2021",
+          "loan": false,
+          "stats": {
+            "appearances": 75,
+            "goals": 2
+          },
+          "end": "2024"
+        },
+        {
+          "team_id": "Q19509",
+          "team_name": "Stade Rennais F.C.",
+          "kind": "club",
+          "start": "2024",
+          "loan": false,
+          "stats": {
+            "appearances": 41,
+            "goals": 1
+          },
+          "end": "2025"
+        },
+        {
+          "team_id": "Q9653",
+          "team_name": "Ipswich Town F.C.",
+          "kind": "club",
+          "start": "2025",
+          "loan": false,
+          "stats": {
+            "appearances": 45,
+            "goals": 1
+          }
         }
       ],
       "awards": [],
@@ -42977,7 +45698,8 @@
         "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
       },
       "team": "Ipswich Town",
-      "squad_number": 5
+      "squad_number": 5,
+      "stats_revid": 1386836497
     },
     {
       "id": "Q21621180",
@@ -43919,7 +46641,11 @@
           "kind": "club",
           "start": "2023",
           "loan": false,
-          "stats": {}
+          "stats": {
+            "appearances": 32,
+            "goals": 12
+          },
+          "end": "2024"
         },
         {
           "team_id": "Q204238",
@@ -43928,6 +46654,29 @@
           "start": "2023",
           "loan": false,
           "stats": {}
+        },
+        {
+          "team_id": "Q18711",
+          "team_name": "Aston Villa F.C.",
+          "kind": "club",
+          "start": "2024",
+          "loan": false,
+          "stats": {
+            "appearances": 11,
+            "goals": 0
+          },
+          "end": "2025"
+        },
+        {
+          "team_id": "Q9653",
+          "team_name": "Ipswich Town F.C.",
+          "kind": "club",
+          "start": "2025",
+          "loan": false,
+          "stats": {
+            "appearances": 46,
+            "goals": 14
+          }
         }
       ],
       "awards": [],
@@ -43969,7 +46718,8 @@
         "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
       },
       "team": "Ipswich Town",
-      "squad_number": 11
+      "squad_number": 11,
+      "stats_revid": 1389630001
     },
     {
       "id": "Q26924424",
@@ -44004,7 +46754,71 @@
           "team_name": "S.L. Benfica",
           "kind": "club",
           "loan": false,
-          "stats": {}
+          "stats": {
+            "appearances": 113,
+            "goals": 3
+          },
+          "start": "2019",
+          "end": "2026"
+        },
+        {
+          "team_id": "Q180305",
+          "team_name": "AS Monaco FC",
+          "kind": "club",
+          "start": "2020",
+          "loan": true,
+          "stats": {
+            "appearances": 9,
+            "goals": 0
+          },
+          "end": "2021"
+        },
+        {
+          "team_id": "Q8806",
+          "team_name": "Getafe CF",
+          "kind": "club",
+          "start": "2021",
+          "loan": true,
+          "stats": {
+            "appearances": 22,
+            "goals": 0
+          },
+          "end": "2022"
+        },
+        {
+          "team_id": "Q19458",
+          "team_name": "Burnley F.C.",
+          "kind": "club",
+          "start": "2025",
+          "loan": true,
+          "stats": {
+            "appearances": 31,
+            "goals": 0
+          },
+          "end": "2026"
+        },
+        {
+          "team_id": "Q19458",
+          "team_name": "Burnley F.C.",
+          "kind": "club",
+          "start": "2026",
+          "loan": false,
+          "stats": {
+            "appearances": 0,
+            "goals": 0
+          },
+          "end": "2026"
+        },
+        {
+          "team_id": "Q9653",
+          "team_name": "Ipswich Town F.C.",
+          "kind": "club",
+          "start": "2026",
+          "loan": false,
+          "stats": {
+            "appearances": 11,
+            "goals": 2
+          }
         }
       ],
       "awards": [],
@@ -44066,7 +46880,8 @@
         "as_of": "2026-12-05",
         "source_url": "https://en.wikipedia.org/wiki/Florentino_Lu%C3%ADs#Career_statistics",
         "revid": 1389911568
-      }
+      },
+      "stats_revid": 1389911568
     },
     {
       "id": "Q27915090",
@@ -44101,7 +46916,47 @@
           "team_name": "Barnet F.C.",
           "kind": "club",
           "loan": false,
-          "stats": {}
+          "stats": {
+            "appearances": 106,
+            "goals": 13
+          },
+          "start": "2013",
+          "end": "2020"
+        },
+        {
+          "team_id": "Q2307965",
+          "team_name": "Hampton & Richmond Borough F.C.",
+          "kind": "club",
+          "start": "2016",
+          "loan": true,
+          "stats": {
+            "appearances": 6,
+            "goals": 0
+          },
+          "end": "2016"
+        },
+        {
+          "team_id": "Q19495",
+          "team_name": "Peterborough United F.C.",
+          "kind": "club",
+          "start": "2020",
+          "loan": false,
+          "stats": {
+            "appearances": 125,
+            "goals": 17
+          },
+          "end": "2023"
+        },
+        {
+          "team_id": "Q9653",
+          "team_name": "Ipswich Town F.C.",
+          "kind": "club",
+          "start": "2023",
+          "loan": false,
+          "stats": {
+            "appearances": 104,
+            "goals": 5
+          }
         }
       ],
       "awards": [],
@@ -44180,7 +47035,8 @@
         "as_of": "2026-05-02",
         "source_url": "https://en.wikipedia.org/wiki/Jack_Taylor_(footballer,_born_1998)#Career_statistics",
         "revid": 1385406423
-      }
+      },
+      "stats_revid": 1385406423
     },
     {
       "id": "Q117089936",
@@ -44560,7 +47416,35 @@
           "team_name": "Hull City A.F.C.",
           "kind": "club",
           "loan": false,
-          "stats": {}
+          "stats": {
+            "appearances": 172,
+            "goals": 6
+          },
+          "start": "2019",
+          "end": "2024"
+        },
+        {
+          "team_id": "Q48932",
+          "team_name": "Cheltenham Town F.C.",
+          "kind": "club",
+          "start": "2019",
+          "loan": true,
+          "stats": {
+            "appearances": 29,
+            "goals": 0
+          },
+          "end": "2020"
+        },
+        {
+          "team_id": "Q9653",
+          "team_name": "Ipswich Town F.C.",
+          "kind": "club",
+          "start": "2024",
+          "loan": false,
+          "stats": {
+            "appearances": 49,
+            "goals": 2
+          }
         }
       ],
       "awards": [],
@@ -44623,7 +47507,8 @@
         "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
       },
       "team": "Ipswich Town",
-      "squad_number": 24
+      "squad_number": 24,
+      "stats_revid": 1385571486
     },
     {
       "id": "Q19345715",
@@ -45137,14 +48022,70 @@
           "kind": "club",
           "start": "2013",
           "loan": false,
-          "stats": {}
+          "stats": {
+            "appearances": 134,
+            "goals": 0
+          },
+          "end": "2016"
         },
         {
           "team_id": "Q18708",
           "team_name": "Fulham F.C.",
           "kind": "club",
           "loan": false,
-          "stats": {}
+          "stats": {
+            "appearances": 60,
+            "goals": 0
+          },
+          "start": "2016",
+          "end": "2018"
+        },
+        {
+          "team_id": "Q19453",
+          "team_name": "Brighton & Hove Albion F.C.",
+          "kind": "club",
+          "start": "2018",
+          "loan": false,
+          "stats": {
+            "appearances": 4,
+            "goals": 0
+          },
+          "end": "2020"
+        },
+        {
+          "team_id": "Q18744",
+          "team_name": "West Bromwich Albion F.C.",
+          "kind": "club",
+          "start": "2020",
+          "loan": false,
+          "stats": {
+            "appearances": 24,
+            "goals": 0
+          },
+          "end": "2023"
+        },
+        {
+          "team_id": "Q18729",
+          "team_name": "Reading F.C.",
+          "kind": "club",
+          "start": "2023",
+          "loan": false,
+          "stats": {
+            "appearances": 42,
+            "goals": 0
+          },
+          "end": "2025"
+        },
+        {
+          "team_id": "Q9653",
+          "team_name": "Ipswich Town F.C.",
+          "kind": "club",
+          "start": "2025",
+          "loan": false,
+          "stats": {
+            "appearances": 0,
+            "goals": 0
+          }
         }
       ],
       "awards": [],
@@ -45193,7 +48134,8 @@
         "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
       },
       "team": "Ipswich Town",
-      "squad_number": 27
+      "squad_number": 27,
+      "stats_revid": 1392937313
     },
     {
       "id": "Q18387424",
@@ -45650,21 +48592,35 @@
           "team_name": "Club Deportivo Universidad Católica",
           "kind": "club",
           "loan": false,
-          "stats": {}
+          "stats": {
+            "appearances": 64,
+            "goals": 8
+          },
+          "start": "2020",
+          "end": "2022"
         },
         {
           "team_id": "Q18721",
           "team_name": "Norwich City F.C.",
           "kind": "club",
           "loan": false,
-          "stats": {}
+          "stats": {
+            "appearances": 107,
+            "goals": 11
+          },
+          "start": "2022",
+          "end": "2025"
         },
         {
           "team_id": "Q9653",
           "team_name": "Ipswich Town F.C.",
           "kind": "club",
           "loan": false,
-          "stats": {}
+          "stats": {
+            "appearances": 38,
+            "goals": 3
+          },
+          "start": "2025"
         }
       ],
       "awards": [],
@@ -45739,7 +48695,8 @@
         "as_of": "2026-09-26",
         "source_url": "https://en.wikipedia.org/wiki/Marcelino_N%C3%BA%C3%B1ez#Career_statistics",
         "revid": 1389991414
-      }
+      },
+      "stats_revid": 1389991414
     },
     {
       "id": "Q101310788",
@@ -45928,7 +48885,107 @@
           "team_name": "FC Emmen",
           "kind": "club",
           "loan": false,
-          "stats": {}
+          "stats": {
+            "appearances": 35,
+            "goals": 0
+          },
+          "start": "2016",
+          "end": "2019"
+        },
+        {
+          "team_id": "Q81888",
+          "team_name": "AFC Ajax",
+          "kind": "club",
+          "start": "2019",
+          "loan": false,
+          "stats": {
+            "appearances": 2,
+            "goals": 0
+          },
+          "end": "2021"
+        },
+        {
+          "team_id": "Q19453",
+          "team_name": "Brighton & Hove Albion F.C.",
+          "kind": "club",
+          "start": "2021",
+          "loan": false,
+          "stats": {
+            "appearances": 0,
+            "goals": 0
+          },
+          "end": "2025"
+        },
+        {
+          "team_id": "Q370206",
+          "team_name": "KV Oostende",
+          "kind": "club",
+          "start": "2022",
+          "loan": true,
+          "stats": {
+            "appearances": 7,
+            "goals": 0
+          },
+          "end": "2022"
+        },
+        {
+          "team_id": "Q219233",
+          "team_name": "SBV Vitesse",
+          "kind": "club",
+          "start": "2022",
+          "loan": true,
+          "stats": {
+            "appearances": 26,
+            "goals": 0
+          },
+          "end": "2023"
+        },
+        {
+          "team_id": "Q124007617",
+          "team_name": "SK Sturm Graz",
+          "kind": "club",
+          "start": "2023",
+          "loan": true,
+          "stats": {
+            "appearances": 16,
+            "goals": 0
+          },
+          "end": "2024"
+        },
+        {
+          "team_id": "Q124007617",
+          "team_name": "SK Sturm Graz",
+          "kind": "club",
+          "start": "2024",
+          "loan": true,
+          "stats": {
+            "appearances": 30,
+            "goals": 0
+          },
+          "end": "2025"
+        },
+        {
+          "team_id": "Q196160",
+          "team_name": "Royale Union Saint-Gilloise",
+          "kind": "club",
+          "start": "2025",
+          "loan": false,
+          "stats": {
+            "appearances": 32,
+            "goals": 0
+          },
+          "end": "2026"
+        },
+        {
+          "team_id": "Q9653",
+          "team_name": "Ipswich Town F.C.",
+          "kind": "club",
+          "start": "2026",
+          "loan": false,
+          "stats": {
+            "appearances": 4,
+            "goals": 0
+          }
         }
       ],
       "awards": [],
@@ -45987,7 +49044,8 @@
         "approved_by": "Opus spot check, task 830"
       },
       "team": "Ipswich Town",
-      "squad_number": 37
+      "squad_number": 37,
+      "stats_revid": 1385417280
     },
     {
       "id": "Q27990906",
@@ -46290,7 +49348,70 @@
           "kind": "club",
           "start": "2019-07-01",
           "loan": true,
-          "stats": {}
+          "stats": {
+            "appearances": 1,
+            "goals": 0
+          },
+          "end": "2019"
+        },
+        {
+          "team_id": "Q18723",
+          "team_name": "Queens Park Rangers F.C.",
+          "kind": "club",
+          "start": "2020",
+          "loan": true,
+          "stats": {
+            "appearances": 6,
+            "goals": 0
+          },
+          "end": "2020"
+        },
+        {
+          "team_id": "Q18736",
+          "team_name": "Stoke City F.C.",
+          "kind": "club",
+          "start": "2021",
+          "loan": true,
+          "stats": {
+            "appearances": 14,
+            "goals": 0
+          },
+          "end": "2021"
+        },
+        {
+          "team_id": "Q18739",
+          "team_name": "Sunderland A.F.C.",
+          "kind": "club",
+          "start": "2022",
+          "loan": true,
+          "stats": {
+            "appearances": 17,
+            "goals": 1
+          },
+          "end": "2022"
+        },
+        {
+          "team_id": "Q18739",
+          "team_name": "Sunderland A.F.C.",
+          "kind": "club",
+          "start": "2022",
+          "loan": false,
+          "stats": {
+            "appearances": 87,
+            "goals": 25
+          },
+          "end": "2024"
+        },
+        {
+          "team_id": "Q9653",
+          "team_name": "Ipswich Town F.C.",
+          "kind": "club",
+          "start": "2024",
+          "loan": false,
+          "stats": {
+            "appearances": 87,
+            "goals": 18
+          }
         }
       ],
       "awards": [],
@@ -46351,7 +49472,8 @@
         "approved_by": "Opus spot check, task 830"
       },
       "team": "Ipswich Town",
-      "squad_number": 47
+      "squad_number": 47,
+      "stats_revid": 1392007193
     },
     {
       "id": "Q107985608",
@@ -46508,9 +49630,10 @@
           "start": "2025-07",
           "loan": false,
           "stats": {
-            "appearances": 0,
+            "appearances": 4,
             "goals": 0
-          }
+          },
+          "end": "2026"
         },
         {
           "team_id": "Q47762",
@@ -46526,6 +49649,17 @@
           "as_of": "2026-11-15",
           "source_url": "https://en.wikipedia.org/wiki/James_Trafford",
           "revid": 1393390140
+        },
+        {
+          "team_id": "Q1128631",
+          "team_name": "Leeds United F.C.",
+          "kind": "club",
+          "start": "2026",
+          "loan": false,
+          "stats": {
+            "appearances": 17,
+            "goals": 0
+          }
         }
       ],
       "awards": [],
@@ -46613,7 +49747,35 @@
           "team_name": "Derby County F.C.",
           "kind": "club",
           "loan": false,
-          "stats": {}
+          "stats": {
+            "appearances": 77,
+            "goals": 3
+          },
+          "start": "2018",
+          "end": "2020"
+        },
+        {
+          "team_id": "Q19607",
+          "team_name": "Sheffield United F.C.",
+          "kind": "club",
+          "start": "2020",
+          "loan": false,
+          "stats": {
+            "appearances": 88,
+            "goals": 10
+          },
+          "end": "2024"
+        },
+        {
+          "team_id": "Q1128631",
+          "team_name": "Leeds United F.C.",
+          "kind": "club",
+          "start": "2024",
+          "loan": false,
+          "stats": {
+            "appearances": 93,
+            "goals": 8
+          }
         }
       ],
       "awards": [],
@@ -46673,7 +49835,8 @@
         "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
       },
       "team": "Leeds United",
-      "squad_number": 2
+      "squad_number": 2,
+      "stats_revid": 1392444861
     },
     {
       "id": "Q29318963",
@@ -46707,7 +49870,36 @@
           "team_name": "Halmstads BK",
           "kind": "club",
           "loan": false,
-          "stats": {}
+          "stats": {
+            "appearances": 80,
+            "goals": 14
+          },
+          "start": "2016",
+          "end": "2019"
+        },
+        {
+          "team_id": "Q24711",
+          "team_name": "FC Groningen",
+          "kind": "club",
+          "start": "2019",
+          "loan": false,
+          "stats": {
+            "appearances": 37,
+            "goals": 2
+          },
+          "end": "2021"
+        },
+        {
+          "team_id": "Q19516",
+          "team_name": "Lille OSC",
+          "kind": "club",
+          "start": "2021",
+          "loan": false,
+          "stats": {
+            "appearances": 103,
+            "goals": 4
+          },
+          "end": "2025"
         },
         {
           "team_id": "Q160826",
@@ -46723,6 +49915,17 @@
           "as_of": "2026-11-14",
           "source_url": "https://en.wikipedia.org/wiki/Gabriel_Gudmundsson",
           "revid": 1391235478
+        },
+        {
+          "team_id": "Q1128631",
+          "team_name": "Leeds United F.C.",
+          "kind": "club",
+          "start": "2025",
+          "loan": false,
+          "stats": {
+            "appearances": 33,
+            "goals": 0
+          }
         }
       ],
       "awards": [],
@@ -46802,7 +50005,7 @@
         "source_url": "https://en.wikipedia.org/wiki/Gabriel_Gudmundsson#Career_statistics",
         "revid": 1391235478
       },
-      "stats_revid": 1391235478
+      "stats_revid": 1393697230
     },
     {
       "id": "Q26250324",
@@ -48140,19 +51343,87 @@
       },
       "teams": [
         {
-          "team_id": "Q187528",
-          "team_name": "R.S.C. Anderlecht",
+          "team_id": "Q50602",
+          "team_name": "Manchester City F.C.",
           "kind": "club",
-          "start": "2020-08-20",
-          "loan": true,
-          "stats": {}
+          "loan": false,
+          "stats": {
+            "appearances": 2,
+            "goals": 0
+          },
+          "start": "2017",
+          "end": "2021"
         },
         {
           "team_id": "Q19612",
           "team_name": "Preston North End F.C.",
           "kind": "club",
+          "loan": true,
+          "stats": {
+            "appearances": 41,
+            "goals": 3
+          },
+          "start": "2018",
+          "end": "2019"
+        },
+        {
+          "team_id": "Q101859",
+          "team_name": "VfL Wolfsburg",
+          "kind": "club",
+          "start": "2019",
+          "loan": true,
+          "stats": {
+            "appearances": 6,
+            "goals": 0
+          },
+          "end": "2020"
+        },
+        {
+          "team_id": "Q18661",
+          "team_name": "Middlesbrough F.C.",
+          "kind": "club",
+          "start": "2020",
+          "loan": true,
+          "stats": {
+            "appearances": 11,
+            "goals": 0
+          },
+          "end": "2020"
+        },
+        {
+          "team_id": "Q187528",
+          "team_name": "R.S.C. Anderlecht",
+          "kind": "club",
+          "start": "2020-08-20",
+          "loan": true,
+          "stats": {
+            "appearances": 37,
+            "goals": 18
+          },
+          "end": "2021"
+        },
+        {
+          "team_id": "Q101859",
+          "team_name": "VfL Wolfsburg",
+          "kind": "club",
+          "start": "2021",
           "loan": false,
-          "stats": {}
+          "stats": {
+            "appearances": 63,
+            "goals": 16
+          },
+          "end": "2025"
+        },
+        {
+          "team_id": "Q1128631",
+          "team_name": "Leeds United F.C.",
+          "kind": "club",
+          "start": "2025",
+          "loan": false,
+          "stats": {
+            "appearances": 31,
+            "goals": 6
+          }
         },
         {
           "team_id": "Q314851",
@@ -48200,13 +51471,6 @@
           "team_id": "Q4201740",
           "team_name": "England national under-16 association football team",
           "kind": "youth",
-          "loan": false,
-          "stats": {}
-        },
-        {
-          "team_id": "Q50602",
-          "team_name": "Manchester City F.C.",
-          "kind": "club",
           "loan": false,
           "stats": {}
         }
@@ -48262,7 +51526,8 @@
         "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
       },
       "team": "Leeds United",
-      "squad_number": 14
+      "squad_number": 14,
+      "stats_revid": 1391222977
     },
     {
       "id": "Q47088780",
@@ -48485,7 +51750,11 @@
           "kind": "club",
           "start": "2015",
           "loan": false,
-          "stats": {}
+          "stats": {
+            "appearances": 74,
+            "goals": 0
+          },
+          "end": "2025"
         },
         {
           "team_id": "Q4107588",
@@ -48494,6 +51763,53 @@
           "start": "2015",
           "loan": false,
           "stats": {}
+        },
+        {
+          "team_id": "Q699184",
+          "team_name": "SK Austria Klagenfurt",
+          "kind": "club",
+          "start": "2019",
+          "loan": true,
+          "stats": {
+            "appearances": 14,
+            "goals": 0
+          },
+          "end": "2019"
+        },
+        {
+          "team_id": "Q269151",
+          "team_name": "PEC Zwolle",
+          "kind": "club",
+          "start": "2019",
+          "loan": true,
+          "stats": {
+            "appearances": 32,
+            "goals": 0
+          },
+          "end": "2021"
+        },
+        {
+          "team_id": "Q38245",
+          "team_name": "Eintracht Frankfurt",
+          "kind": "club",
+          "start": "2025",
+          "loan": false,
+          "stats": {
+            "appearances": 22,
+            "goals": 0
+          },
+          "end": "2026"
+        },
+        {
+          "team_id": "Q1128631",
+          "team_name": "Leeds United F.C.",
+          "kind": "club",
+          "start": "2026",
+          "loan": false,
+          "stats": {
+            "appearances": 0,
+            "goals": 0
+          }
         }
       ],
       "awards": [],
@@ -48536,7 +51852,8 @@
         "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
       },
       "team": "Leeds United",
-      "squad_number": 16
+      "squad_number": 16,
+      "stats_revid": 1384610294
     },
     {
       "id": "Q66712655",
@@ -48750,7 +52067,12 @@
           "team_name": "FC Basel",
           "kind": "club",
           "loan": false,
-          "stats": {}
+          "stats": {
+            "appearances": 39,
+            "goals": 3
+          },
+          "start": "2018",
+          "end": "2020"
         },
         {
           "team_id": "Q165141",
@@ -48767,6 +52089,53 @@
           "as_of": null,
           "source_url": "https://en.wikipedia.org/wiki/Noah_Okafor",
           "revid": 1387109056
+        },
+        {
+          "team_id": "Q994811",
+          "team_name": "FC Red Bull Salzburg",
+          "kind": "club",
+          "start": "2020",
+          "loan": false,
+          "stats": {
+            "appearances": 71,
+            "goals": 25
+          },
+          "end": "2023"
+        },
+        {
+          "team_id": "Q1543",
+          "team_name": "AC Milan",
+          "kind": "club",
+          "start": "2023",
+          "loan": false,
+          "stats": {
+            "appearances": 39,
+            "goals": 7
+          },
+          "end": "2025"
+        },
+        {
+          "team_id": "Q2641",
+          "team_name": "SSC Napoli",
+          "kind": "club",
+          "start": "2025",
+          "loan": true,
+          "stats": {
+            "appearances": 4,
+            "goals": 0
+          },
+          "end": "2025"
+        },
+        {
+          "team_id": "Q1128631",
+          "team_name": "Leeds United F.C.",
+          "kind": "club",
+          "start": "2025",
+          "loan": false,
+          "stats": {
+            "appearances": 38,
+            "goals": 12
+          }
         }
       ],
       "awards": [],
@@ -48834,7 +52203,8 @@
         "as_of": "2026-11-21",
         "source_url": "https://en.wikipedia.org/wiki/Noah_Okafor#Career_statistics",
         "revid": 1387109056
-      }
+      },
+      "stats_revid": 1387109056
     },
     {
       "id": "Q4716779",
@@ -48917,7 +52287,70 @@
           "kind": "club",
           "start": "2016",
           "loan": false,
-          "stats": {}
+          "stats": {
+            "appearances": 0,
+            "goals": 0
+          },
+          "end": "2016"
+        },
+        {
+          "team_id": "Q48941",
+          "team_name": "Fleetwood Town F.C.",
+          "kind": "club",
+          "start": "2016",
+          "loan": false,
+          "stats": {
+            "appearances": 209,
+            "goals": 0
+          },
+          "end": "2023"
+        },
+        {
+          "team_id": "Q19592",
+          "team_name": "Hartlepool United F.C.",
+          "kind": "club",
+          "start": "2022",
+          "loan": true,
+          "stats": {
+            "appearances": 0,
+            "goals": 0
+          },
+          "end": "2022"
+        },
+        {
+          "team_id": "Q18460",
+          "team_name": "Salford City F.C.",
+          "kind": "club",
+          "start": "2023",
+          "loan": true,
+          "stats": {
+            "appearances": 23,
+            "goals": 0
+          },
+          "end": "2023"
+        },
+        {
+          "team_id": "Q18460",
+          "team_name": "Salford City F.C.",
+          "kind": "club",
+          "start": "2023",
+          "loan": false,
+          "stats": {
+            "appearances": 46,
+            "goals": 0
+          },
+          "end": "2024"
+        },
+        {
+          "team_id": "Q1128631",
+          "team_name": "Leeds United F.C.",
+          "kind": "club",
+          "start": "2024",
+          "loan": false,
+          "stats": {
+            "appearances": 0,
+            "goals": 0
+          }
         }
       ],
       "awards": [],
@@ -48959,7 +52392,8 @@
         "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
       },
       "team": "Leeds United",
-      "squad_number": 21
+      "squad_number": 21,
+      "stats_revid": 1391215950
     },
     {
       "id": "Q27920148",
@@ -52973,9 +56407,10 @@
           "start": "2014",
           "loan": false,
           "stats": {
-            "appearances": 0,
+            "appearances": 4,
             "goals": 0
-          }
+          },
+          "end": "2022"
         },
         {
           "team_id": "Q19592",
@@ -53030,6 +56465,65 @@
           "loan": true,
           "stats": {
             "appearances": 12,
+            "goals": 0
+          }
+        },
+        {
+          "team_id": "Q187326",
+          "team_name": "Aberdeen F.C.",
+          "kind": "club",
+          "start": "2018",
+          "loan": true,
+          "stats": {
+            "appearances": 5,
+            "goals": 0
+          },
+          "end": "2018"
+        },
+        {
+          "team_id": "Q18659",
+          "team_name": "Swansea City A.F.C.",
+          "kind": "club",
+          "start": "2019",
+          "loan": true,
+          "stats": {
+            "appearances": 88,
+            "goals": 0
+          },
+          "end": "2021"
+        },
+        {
+          "team_id": "Q19568",
+          "team_name": "AFC Bournemouth",
+          "kind": "club",
+          "start": "2022",
+          "loan": true,
+          "stats": {
+            "appearances": 0,
+            "goals": 0
+          },
+          "end": "2022"
+        },
+        {
+          "team_id": "Q19612",
+          "team_name": "Preston North End F.C.",
+          "kind": "club",
+          "start": "2022",
+          "loan": false,
+          "stats": {
+            "appearances": 127,
+            "goals": 0
+          },
+          "end": "2025"
+        },
+        {
+          "team_id": "Q1130849",
+          "team_name": "Liverpool F.C.",
+          "kind": "club",
+          "start": "2025",
+          "loan": false,
+          "stats": {
+            "appearances": 3,
             "goals": 0
           }
         },
@@ -53092,7 +56586,8 @@
         "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
       },
       "team": "Liverpool",
-      "squad_number": 28
+      "squad_number": 28,
+      "stats_revid": 1382842635
     },
     {
       "id": "Q99670930",
@@ -56399,7 +59894,22 @@
           "kind": "club",
           "start": "2021",
           "loan": false,
-          "stats": {}
+          "stats": {
+            "appearances": 0,
+            "goals": 0
+          },
+          "end": "2025"
+        },
+        {
+          "team_id": "Q50602",
+          "team_name": "Manchester City F.C.",
+          "kind": "club",
+          "start": "2025",
+          "loan": false,
+          "stats": {
+            "appearances": 0,
+            "goals": 0
+          }
         }
       ],
       "awards": [],
@@ -56443,7 +59953,8 @@
         "approved_by": "Opus spot check, task 830"
       },
       "team": "Manchester City",
-      "squad_number": 13
+      "squad_number": 13,
+      "stats_revid": 1384957685
     },
     {
       "id": "Q96105248",
@@ -58948,19 +62459,16 @@
       },
       "teams": [
         {
-          "team_id": "Q18656",
-          "team_name": "Manchester United F.C.",
-          "kind": "club",
-          "start": "2024",
-          "loan": false,
-          "stats": {}
-        },
-        {
           "team_id": "Q81888",
           "team_name": "AFC Ajax",
           "kind": "club",
           "loan": false,
-          "stats": {}
+          "stats": {
+            "appearances": 93,
+            "goals": 6
+          },
+          "start": "2017",
+          "end": "2022"
         },
         {
           "team_id": "Q207337",
@@ -58976,6 +62484,26 @@
           "as_of": "2026-11-20",
           "source_url": "https://en.wikipedia.org/wiki/Noussair_Mazraoui",
           "revid": 1393608912
+        },
+        {
+          "team_id": "Q15789",
+          "team_name": "FC Bayern Munich",
+          "kind": "club",
+          "start": "2022",
+          "loan": false,
+          "stats": {
+            "appearances": 38,
+            "goals": 1
+          },
+          "end": "2024"
+        },
+        {
+          "team_id": "Q18656",
+          "team_name": "Manchester United F.C.",
+          "kind": "club",
+          "start": "2024",
+          "loan": false,
+          "stats": {}
         }
       ],
       "awards": [
@@ -60694,7 +64222,22 @@
           "kind": "club",
           "start": "2023",
           "loan": false,
-          "stats": {}
+          "stats": {
+            "appearances": 31,
+            "goals": 0
+          },
+          "end": "2026"
+        },
+        {
+          "team_id": "Q18656",
+          "team_name": "Manchester United F.C.",
+          "kind": "club",
+          "start": "2026",
+          "loan": false,
+          "stats": {
+            "appearances": 0,
+            "goals": 0
+          }
         }
       ],
       "awards": [],
@@ -60749,7 +64292,8 @@
         "as_of": "2026-11-14",
         "source_url": "https://en.wikipedia.org/wiki/Karl_Darlow#Career_statistics",
         "revid": 1392252728
-      }
+      },
+      "stats_revid": 1392252728
     },
     {
       "id": "Q121903982",
@@ -64395,6 +67939,18 @@
       },
       "teams": [
         {
+          "team_id": "Q180305",
+          "team_name": "AS Monaco FC",
+          "kind": "club",
+          "loan": false,
+          "stats": {
+            "appearances": 18,
+            "goals": 0
+          },
+          "start": "2025",
+          "end": "2026"
+        },
+        {
           "team_id": "Q18716",
           "team_name": "Newcastle United F.C.",
           "kind": "club",
@@ -64404,13 +67960,6 @@
             "appearances": 0,
             "goals": 0
           }
-        },
-        {
-          "team_id": "Q180305",
-          "team_name": "AS Monaco FC",
-          "kind": "club",
-          "loan": false,
-          "stats": {}
         }
       ],
       "awards": [],
@@ -64452,7 +68001,8 @@
         "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
       },
       "team": "Newcastle United",
-      "squad_number": 8
+      "squad_number": 8,
+      "stats_revid": 1392467539
     },
     {
       "id": "Q28101965",
@@ -70378,7 +73928,23 @@
           "team_name": "Juventus FC",
           "kind": "club",
           "loan": false,
-          "stats": {}
+          "stats": {
+            "appearances": 28,
+            "goals": 2
+          },
+          "start": "2024",
+          "end": "2025"
+        },
+        {
+          "team_id": "Q19490",
+          "team_name": "Nottingham Forest F.C.",
+          "kind": "club",
+          "start": "2025",
+          "loan": false,
+          "stats": {
+            "appearances": 14,
+            "goals": 2
+          }
         }
       ],
       "awards": [],
@@ -70440,7 +74006,8 @@
         "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
       },
       "team": "Nottingham Forest",
-      "squad_number": 37
+      "squad_number": 37,
+      "stats_revid": 1385069772
     },
     {
       "id": "Q28868192",
@@ -70908,7 +74475,11 @@
           "kind": "club",
           "start": "2023-01-01",
           "loan": false,
-          "stats": {}
+          "stats": {
+            "appearances": 35,
+            "goals": 4
+          },
+          "end": "2025"
         },
         {
           "team_id": "Q207337",
@@ -70924,6 +74495,17 @@
           "as_of": "2026-07-09",
           "source_url": "https://en.wikipedia.org/wiki/Chemsdine_Talbi",
           "revid": 1391995787
+        },
+        {
+          "team_id": "Q18739",
+          "team_name": "Sunderland A.F.C.",
+          "kind": "club",
+          "start": "2025",
+          "loan": false,
+          "stats": {
+            "appearances": 37,
+            "goals": 4
+          }
         }
       ],
       "awards": [],
@@ -71044,7 +74626,11 @@
           "kind": "club",
           "start": "2014",
           "loan": false,
-          "stats": {}
+          "stats": {
+            "appearances": 381,
+            "goals": 43
+          },
+          "end": "2024"
         },
         {
           "team_id": "Q1672798",
@@ -71053,6 +74639,17 @@
           "start": "2014",
           "loan": false,
           "stats": {}
+        },
+        {
+          "team_id": "Q18739",
+          "team_name": "Sunderland A.F.C.",
+          "kind": "club",
+          "start": "2024",
+          "loan": false,
+          "stats": {
+            "appearances": 22,
+            "goals": 1
+          }
         }
       ],
       "awards": [],
@@ -71115,7 +74712,8 @@
         "as_of": "2026-10-28",
         "source_url": "https://en.wikipedia.org/wiki/Alan_Browne_(footballer)#Career_statistics",
         "revid": 1391215755
-      }
+      },
+      "stats_revid": 1391215755
     },
     {
       "id": "Q57456997",
@@ -71747,7 +75345,22 @@
           "kind": "club",
           "start": "2015",
           "loan": false,
-          "stats": {}
+          "stats": {
+            "appearances": 101,
+            "goals": 15
+          },
+          "end": "2018"
+        },
+        {
+          "team_id": "Q18739",
+          "team_name": "Sunderland A.F.C.",
+          "kind": "club",
+          "start": "2018",
+          "loan": false,
+          "stats": {
+            "appearances": 286,
+            "goals": 22
+          }
         }
       ],
       "awards": [],
@@ -71797,7 +75410,8 @@
         "approved_by": "Opus spot check, task 830"
       },
       "team": "Sunderland",
-      "squad_number": 13
+      "squad_number": 13,
+      "stats_revid": 1392108188
     },
     {
       "id": "Q121032499",
@@ -71930,8 +75544,25 @@
           "team_id": "Q18640",
           "team_name": "Club de Gimnasia y Esgrima La Plata",
           "kind": "club",
+          "loan": true,
+          "stats": {
+            "appearances": 22,
+            "goals": 1
+          },
+          "start": "2017",
+          "end": "2018"
+        },
+        {
+          "team_id": "Q327172",
+          "team_name": "Club Atlético Huracán",
+          "kind": "club",
+          "start": "2018",
           "loan": false,
-          "stats": {}
+          "stats": {
+            "appearances": 8,
+            "goals": 1
+          },
+          "end": "2019"
         },
         {
           "team_id": "Q172020",
@@ -71947,6 +75578,77 @@
           "as_of": "2026-11-17",
           "source_url": "https://en.wikipedia.org/wiki/Omar_Alderete",
           "revid": 1393232522
+        },
+        {
+          "team_id": "Q189671",
+          "team_name": "FC Basel",
+          "kind": "club",
+          "start": "2019",
+          "loan": false,
+          "stats": {
+            "appearances": 31,
+            "goals": 2
+          },
+          "end": "2020"
+        },
+        {
+          "team_id": "Q102720",
+          "team_name": "Hertha BSC",
+          "kind": "club",
+          "start": "2020",
+          "loan": false,
+          "stats": {
+            "appearances": 17,
+            "goals": 0
+          },
+          "end": "2023"
+        },
+        {
+          "team_id": "Q10333",
+          "team_name": "Valencia CF",
+          "kind": "club",
+          "start": "2021",
+          "loan": true,
+          "stats": {
+            "appearances": 29,
+            "goals": 2
+          },
+          "end": "2022"
+        },
+        {
+          "team_id": "Q8806",
+          "team_name": "Getafe CF",
+          "kind": "club",
+          "start": "2022",
+          "loan": true,
+          "stats": {
+            "appearances": 25,
+            "goals": 1
+          },
+          "end": "2023"
+        },
+        {
+          "team_id": "Q8806",
+          "team_name": "Getafe CF",
+          "kind": "club",
+          "start": "2023",
+          "loan": false,
+          "stats": {
+            "appearances": 65,
+            "goals": 1
+          },
+          "end": "2025"
+        },
+        {
+          "team_id": "Q18739",
+          "team_name": "Sunderland A.F.C.",
+          "kind": "club",
+          "start": "2025",
+          "loan": false,
+          "stats": {
+            "appearances": 37,
+            "goals": 1
+          }
         }
       ],
       "awards": [],
@@ -72049,8 +75751,84 @@
           "team_id": "Q290860",
           "team_name": "AD Fafe",
           "kind": "club",
+          "loan": true,
+          "stats": {
+            "appearances": 16,
+            "goals": 1
+          },
+          "start": "2017",
+          "end": "2017"
+        },
+        {
+          "team_id": "Q1891367",
+          "team_name": "S.C. Covilhã",
+          "kind": "club",
+          "start": "2017",
+          "loan": true,
+          "stats": {
+            "appearances": 30,
+            "goals": 4
+          },
+          "end": "2018"
+        },
+        {
+          "team_id": "Q59212899",
+          "team_name": "B-SAD",
+          "kind": "club",
+          "start": "2018",
           "loan": false,
-          "stats": {}
+          "stats": {
+            "appearances": 16,
+            "goals": 0
+          },
+          "end": "2019"
+        },
+        {
+          "team_id": "Q19516",
+          "team_name": "Lille OSC",
+          "kind": "club",
+          "start": "2019",
+          "loan": true,
+          "stats": {
+            "appearances": 3,
+            "goals": 0
+          },
+          "end": "2019"
+        },
+        {
+          "team_id": "Q19516",
+          "team_name": "Lille OSC",
+          "kind": "club",
+          "start": "2019",
+          "loan": false,
+          "stats": {
+            "appearances": 63,
+            "goals": 1
+          },
+          "end": "2022"
+        },
+        {
+          "team_id": "Q8701",
+          "team_name": "Atlético Madrid",
+          "kind": "club",
+          "start": "2022",
+          "loan": false,
+          "stats": {
+            "appearances": 74,
+            "goals": 2
+          },
+          "end": "2025"
+        },
+        {
+          "team_id": "Q18739",
+          "team_name": "Sunderland A.F.C.",
+          "kind": "club",
+          "start": "2025",
+          "loan": false,
+          "stats": {
+            "appearances": 41,
+            "goals": 0
+          }
         }
       ],
       "awards": [],
@@ -72123,7 +75901,8 @@
         "as_of": "2026-12-26",
         "source_url": "https://en.wikipedia.org/wiki/Reinildo_Mandava#Career_statistics",
         "revid": 1393403459
-      }
+      },
+      "stats_revid": 1393403459
     },
     {
       "id": "Q58484930",
@@ -72159,7 +75938,11 @@
           "kind": "club",
           "start": "2018",
           "loan": false,
-          "stats": {}
+          "stats": {
+            "appearances": 5,
+            "goals": 0
+          },
+          "end": "2022"
         },
         {
           "team_id": "Q760736",
@@ -72169,6 +75952,77 @@
           "end": "2020",
           "loan": true,
           "stats": {}
+        },
+        {
+          "team_id": "Q48755796",
+          "team_name": "FC Bastia-Borgo",
+          "kind": "club",
+          "start": "2020",
+          "loan": true,
+          "stats": {
+            "appearances": 29,
+            "goals": 15
+          },
+          "end": "2021"
+        },
+        {
+          "team_id": "Q29115",
+          "team_name": "FC Lokomotiv Moscow",
+          "kind": "club",
+          "start": "2022",
+          "loan": false,
+          "stats": {
+            "appearances": 35,
+            "goals": 16
+          },
+          "end": "2024"
+        },
+        {
+          "team_id": "Q29108",
+          "team_name": "FC Zenit Saint Petersburg",
+          "kind": "club",
+          "start": "2023",
+          "loan": true,
+          "stats": {
+            "appearances": 14,
+            "goals": 2
+          },
+          "end": "2024"
+        },
+        {
+          "team_id": "Q29108",
+          "team_name": "FC Zenit Saint Petersburg",
+          "kind": "club",
+          "start": "2024",
+          "loan": false,
+          "stats": {
+            "appearances": 3,
+            "goals": 1
+          },
+          "end": "2025"
+        },
+        {
+          "team_id": "Q18739",
+          "team_name": "Sunderland A.F.C.",
+          "kind": "club",
+          "start": "2024",
+          "loan": true,
+          "stats": {
+            "appearances": 26,
+            "goals": 9
+          },
+          "end": "2025"
+        },
+        {
+          "team_id": "Q18739",
+          "team_name": "Sunderland A.F.C.",
+          "kind": "club",
+          "start": "2025",
+          "loan": false,
+          "stats": {
+            "appearances": 62,
+            "goals": 12
+          }
         },
         {
           "team_id": "Q236006",
@@ -72638,7 +76492,11 @@
           "kind": "club",
           "start": "2013",
           "loan": false,
-          "stats": {}
+          "stats": {
+            "appearances": 17,
+            "goals": 0
+          },
+          "end": "2016"
         },
         {
           "team_id": "Q19456",
@@ -72649,6 +76507,41 @@
           "loan": true,
           "stats": {
             "appearances": 11,
+            "goals": 0
+          }
+        },
+        {
+          "team_id": "Q19607",
+          "team_name": "Sheffield United F.C.",
+          "kind": "club",
+          "start": "2016",
+          "loan": false,
+          "stats": {
+            "appearances": 63,
+            "goals": 0
+          },
+          "end": "2021"
+        },
+        {
+          "team_id": "Q19580",
+          "team_name": "Coventry City F.C.",
+          "kind": "club",
+          "start": "2021",
+          "loan": false,
+          "stats": {
+            "appearances": 44,
+            "goals": 0
+          },
+          "end": "2024"
+        },
+        {
+          "team_id": "Q18739",
+          "team_name": "Sunderland A.F.C.",
+          "kind": "club",
+          "start": "2024",
+          "loan": false,
+          "stats": {
+            "appearances": 4,
             "goals": 0
           }
         }
@@ -72703,7 +76596,8 @@
         "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
       },
       "team": "Sunderland",
-      "squad_number": 21
+      "squad_number": 21,
+      "stats_revid": 1392505192
     },
     {
       "id": "Q122789696",
@@ -72872,7 +76766,11 @@
           "kind": "club",
           "start": "2023-07-27",
           "loan": false,
-          "stats": {}
+          "stats": {
+            "appearances": 76,
+            "goals": 1
+          },
+          "end": "2025"
         },
         {
           "team_id": "Q270080",
@@ -72888,6 +76786,17 @@
           "as_of": "2026-11-17",
           "source_url": "https://en.wikipedia.org/wiki/Noah_Sadiki",
           "revid": 1393449843
+        },
+        {
+          "team_id": "Q18739",
+          "team_name": "Sunderland A.F.C.",
+          "kind": "club",
+          "start": "2025",
+          "loan": false,
+          "stats": {
+            "appearances": 49,
+            "goals": 1
+          }
         }
       ],
       "awards": [],
@@ -72944,7 +76853,8 @@
         "as_of": "2026-12-26",
         "source_url": "https://en.wikipedia.org/wiki/Noah_Sadiki#Career_statistics",
         "revid": 1393449843
-      }
+      },
+      "stats_revid": 1393449843
     },
     {
       "id": "Q64009974",
@@ -72980,7 +76890,58 @@
           "kind": "club",
           "start": "2019-07-01",
           "loan": false,
-          "stats": {}
+          "stats": {
+            "appearances": 135,
+            "goals": 7
+          },
+          "end": "2023"
+        },
+        {
+          "team_id": "Q19509",
+          "team_name": "Stade Rennais F.C.",
+          "kind": "club",
+          "start": "2023",
+          "loan": false,
+          "stats": {
+            "appearances": 25,
+            "goals": 0
+          },
+          "end": "2024"
+        },
+        {
+          "team_id": "Q2739",
+          "team_name": "AS Roma",
+          "kind": "club",
+          "start": "2024",
+          "loan": false,
+          "stats": {
+            "appearances": 6,
+            "goals": 0
+          },
+          "end": "2025"
+        },
+        {
+          "team_id": "Q18739",
+          "team_name": "Sunderland A.F.C.",
+          "kind": "club",
+          "start": "2025",
+          "loan": true,
+          "stats": {
+            "appearances": 15,
+            "goals": 1
+          },
+          "end": "2025"
+        },
+        {
+          "team_id": "Q18739",
+          "team_name": "Sunderland A.F.C.",
+          "kind": "club",
+          "start": "2025",
+          "loan": false,
+          "stats": {
+            "appearances": 48,
+            "goals": 8
+          }
         },
         {
           "team_id": "Q1344163",
@@ -73038,7 +76999,8 @@
         "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
       },
       "team": "Sunderland",
-      "squad_number": 28
+      "squad_number": 28,
+      "stats_revid": 1391997507
     },
     {
       "id": "Q140986989",
@@ -74482,6 +78444,42 @@
       },
       "teams": [
         {
+          "team_id": "Q218282",
+          "team_name": "San Lorenzo de Almagro",
+          "kind": "club",
+          "loan": false,
+          "stats": {
+            "appearances": 51,
+            "goals": 1
+          },
+          "start": "2016",
+          "end": "2019"
+        },
+        {
+          "team_id": "Q134241",
+          "team_name": "Feyenoord Rotterdam",
+          "kind": "club",
+          "start": "2019",
+          "loan": false,
+          "stats": {
+            "appearances": 82,
+            "goals": 6
+          },
+          "end": "2022"
+        },
+        {
+          "team_id": "Q19568",
+          "team_name": "AFC Bournemouth",
+          "kind": "club",
+          "start": "2022",
+          "loan": false,
+          "stats": {
+            "appearances": 116,
+            "goals": 6
+          },
+          "end": "2026"
+        },
+        {
           "team_id": "Q79800",
           "team_name": "Argentina national football team",
           "kind": "national",
@@ -74501,13 +78499,6 @@
           "team_name": "Tottenham Hotspur F.C.",
           "kind": "club",
           "start": "2026-07",
-          "loan": false,
-          "stats": {}
-        },
-        {
-          "team_id": "Q218282",
-          "team_name": "San Lorenzo de Almagro",
-          "kind": "club",
           "loan": false,
           "stats": {}
         }
@@ -74585,7 +78576,7 @@
         "source_url": "https://en.wikipedia.org/wiki/Marcos_Senesi#Career_statistics",
         "revid": 1389468712
       },
-      "stats_revid": 1389468712
+      "stats_revid": 1393701180
     },
     {
       "id": "Q66828825",

@@ -27,17 +27,34 @@
   },
   "teams": [
     {
+      "team_id": "Q215163",
+      "team_name": "Club Atlético Vélez Sarsfield",
+      "kind": "club",
+      "loan": false,
+      "stats": {
+        "appearances": 72,
+        "goals": 0
+      },
+      "start": "2018",
+      "end": "2022"
+    },
+    {
+      "team_id": "Q221882",
+      "team_name": "Newell's Old Boys",
+      "kind": "club",
+      "start": "2023",
+      "loan": false,
+      "stats": {
+        "appearances": 38,
+        "goals": 0
+      },
+      "end": "2025"
+    },
+    {
       "team_id": "Q16836317",
       "team_name": "Atlanta United FC",
       "kind": "club",
       "start": "2026",
-      "loan": false,
-      "stats": {}
-    },
-    {
-      "team_id": "Q215163",
-      "team_name": "Club Atlético Vélez Sarsfield",
-      "kind": "club",
       "loan": false,
       "stats": {}
     }
@@ -143,5 +160,6 @@
     "approved_by": "Opus spot check, task 830"
   },
   "team": "Atlanta United FC",
-  "squad_number": 1
+  "squad_number": 1,
+  "stats_revid": 1392548951
 }

@@ -44,7 +44,35 @@
       "kind": "club",
       "start": "2014",
       "loan": false,
-      "stats": {}
+      "stats": {
+        "appearances": 38,
+        "goals": 3
+      },
+      "end": "2016"
+    },
+    {
+      "team_id": "Q211912",
+      "team_name": "Odense Boldklub",
+      "kind": "club",
+      "start": "2016",
+      "loan": false,
+      "stats": {
+        "appearances": 210,
+        "goals": 8
+      },
+      "end": "2023"
+    },
+    {
+      "team_id": "Q210025",
+      "team_name": "FC Nordsjælland",
+      "kind": "club",
+      "start": "2023",
+      "loan": false,
+      "stats": {
+        "appearances": 47,
+        "goals": 5
+      },
+      "end": "2024"
     },
     {
       "team_id": "Q118945347",
@@ -156,5 +184,6 @@
     "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
   },
   "team": "San Diego FC",
-  "squad_number": 6
+  "squad_number": 6,
+  "stats_revid": 1385042338
 }

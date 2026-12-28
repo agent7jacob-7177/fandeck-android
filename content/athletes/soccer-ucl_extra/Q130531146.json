@@ -30,14 +30,23 @@
       "team_name": "FK Vidar",
       "kind": "club",
       "loan": false,
-      "stats": {}
+      "stats": {
+        "appearances": 48,
+        "goals": 9
+      },
+      "start": "2021",
+      "end": "2023"
     },
     {
       "team_id": "Q211177",
       "team_name": "Viking FK",
       "kind": "club",
       "loan": false,
-      "stats": {}
+      "stats": {
+        "appearances": 39,
+        "goals": 2
+      },
+      "start": "2024"
     },
     {
       "team_id": "Q3873545",
@@ -143,5 +152,6 @@
     "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
   },
   "team": "Viking",
-  "squad_number": 33
+  "squad_number": 33,
+  "stats_revid": 1392138604
 }

@@ -36,17 +36,22 @@
       "stats": {}
     },
     {
+      "team_id": "Q633521",
+      "team_name": "FC Lugano",
+      "kind": "club",
+      "loan": true,
+      "stats": {
+        "appearances": 1,
+        "goals": 0
+      },
+      "start": "2024",
+      "end": "2024"
+    },
+    {
       "team_id": "Q329812",
       "team_name": "Sporting Kansas City",
       "kind": "club",
       "start": "2026",
-      "loan": false,
-      "stats": {}
-    },
-    {
-      "team_id": "Q633521",
-      "team_name": "FC Lugano",
-      "kind": "club",
       "loan": false,
       "stats": {}
     },
@@ -152,5 +157,6 @@
     "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
   },
   "team": "Sporting Kansas City",
-  "squad_number": 13
+  "squad_number": 13,
+  "stats_revid": 1382904291
 }

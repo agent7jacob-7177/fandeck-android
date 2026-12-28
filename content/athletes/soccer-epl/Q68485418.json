@@ -27,19 +27,99 @@
   },
   "teams": [
     {
+      "team_id": "Q50602",
+      "team_name": "Manchester City F.C.",
+      "kind": "club",
+      "loan": false,
+      "stats": {
+        "appearances": 0,
+        "goals": 0
+      },
+      "start": "2019",
+      "end": "2024"
+    },
+    {
+      "team_id": "Q19446",
+      "team_name": "Blackburn Rovers F.C.",
+      "kind": "club",
+      "start": "2021",
+      "loan": true,
+      "stats": {
+        "appearances": 19,
+        "goals": 0
+      },
+      "end": "2021"
+    },
+    {
       "team_id": "Q187528",
       "team_name": "R.S.C. Anderlecht",
       "kind": "club",
       "start": "2021-07-01",
       "loan": true,
-      "stats": {}
+      "stats": {
+        "appearances": 16,
+        "goals": 0
+      },
+      "end": "2022"
     },
     {
-      "team_id": "Q50602",
-      "team_name": "Manchester City F.C.",
+      "team_id": "Q18736",
+      "team_name": "Stoke City F.C.",
       "kind": "club",
+      "start": "2022",
+      "loan": true,
+      "stats": {
+        "appearances": 22,
+        "goals": 0
+      },
+      "end": "2022"
+    },
+    {
+      "team_id": "Q19458",
+      "team_name": "Burnley F.C.",
+      "kind": "club",
+      "start": "2022",
+      "loan": true,
+      "stats": {
+        "appearances": 32,
+        "goals": 1
+      },
+      "end": "2023"
+    },
+    {
+      "team_id": "Q18732",
+      "team_name": "Southampton F.C.",
+      "kind": "club",
+      "start": "2023",
+      "loan": true,
+      "stats": {
+        "appearances": 40,
+        "goals": 2
+      },
+      "end": "2024"
+    },
+    {
+      "team_id": "Q18732",
+      "team_name": "Southampton F.C.",
+      "kind": "club",
+      "start": "2024",
       "loan": false,
-      "stats": {}
+      "stats": {
+        "appearances": 76,
+        "goals": 8
+      },
+      "end": "2026"
+    },
+    {
+      "team_id": "Q18711",
+      "team_name": "Aston Villa F.C.",
+      "kind": "club",
+      "start": "2026",
+      "loan": false,
+      "stats": {
+        "appearances": 8,
+        "goals": 0
+      }
     },
     {
       "team_id": "Q47762",
@@ -167,5 +247,6 @@
     "as_of": "2026-12-26",
     "source_url": "https://en.wikipedia.org/wiki/Taylor_Harwood-Bellis#Career_statistics",
     "revid": 1393431876
-  }
+  },
+  "stats_revid": 1393431876
 }

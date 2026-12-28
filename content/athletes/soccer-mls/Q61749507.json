@@ -27,25 +27,34 @@
   },
   "teams": [
     {
+      "team_id": "Q80845",
+      "team_name": "S.C. Internacional",
+      "kind": "club",
+      "loan": false,
+      "stats": {
+        "appearances": 68,
+        "goals": 0
+      },
+      "start": "2017",
+      "end": "2022"
+    },
+    {
       "team_id": "Q575370",
       "team_name": "San Jose Earthquakes",
       "kind": "club",
       "start": "2023",
       "loan": false,
-      "stats": {}
+      "stats": {
+        "appearances": 78,
+        "goals": 0
+      },
+      "end": "2026"
     },
     {
       "team_id": "Q642291",
       "team_name": "FC Dallas",
       "kind": "club",
       "start": "2026",
-      "loan": false,
-      "stats": {}
-    },
-    {
-      "team_id": "Q80845",
-      "team_name": "S.C. Internacional",
-      "kind": "club",
       "loan": false,
       "stats": {}
     }
@@ -136,5 +145,6 @@
     "approved_by": "Opus spot check, task 830"
   },
   "team": "FC Dallas",
-  "squad_number": 42
+  "squad_number": 42,
+  "stats_revid": 1384587273
 }

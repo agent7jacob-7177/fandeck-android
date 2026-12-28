@@ -24,7 +24,23 @@
       "team_name": "Odds BK",
       "kind": "club",
       "loan": false,
-      "stats": {}
+      "stats": {
+        "appearances": 101,
+        "goals": 2
+      },
+      "start": "2018",
+      "end": "2022"
+    },
+    {
+      "team_id": "Q478167",
+      "team_name": "FK Bodø/Glimt",
+      "kind": "club",
+      "start": "2023",
+      "loan": false,
+      "stats": {
+        "appearances": 110,
+        "goals": 8
+      }
     }
   ],
   "awards": [],
@@ -89,5 +105,6 @@
     "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
   },
   "team": "Bodø/Glimt",
-  "squad_number": 4
+  "squad_number": 4,
+  "stats_revid": 1391335775
 }

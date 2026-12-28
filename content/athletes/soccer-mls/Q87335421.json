@@ -35,24 +35,34 @@
       "stats": {}
     },
     {
-      "team_id": "Q642291",
-      "team_name": "FC Dallas",
-      "kind": "club",
-      "start": "2026",
-      "loan": false,
-      "stats": {}
-    },
-    {
       "team_id": "Q167615",
       "team_name": "CF Montréal",
       "kind": "club",
       "loan": false,
-      "stats": {}
+      "stats": {
+        "appearances": 89,
+        "goals": 0
+      },
+      "start": "2020",
+      "end": "2025"
     },
     {
       "team_id": "Q55075000",
       "team_name": "Valour FC",
       "kind": "club",
+      "loan": true,
+      "stats": {
+        "appearances": 43,
+        "goals": 0
+      },
+      "start": "2021",
+      "end": "2022"
+    },
+    {
+      "team_id": "Q642291",
+      "team_name": "FC Dallas",
+      "kind": "club",
+      "start": "2026",
       "loan": false,
       "stats": {}
     }
@@ -159,5 +169,6 @@
     "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
   },
   "team": "FC Dallas",
-  "squad_number": 40
+  "squad_number": 40,
+  "stats_revid": 1383064338
 }

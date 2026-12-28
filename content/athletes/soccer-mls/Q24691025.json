@@ -20,17 +20,46 @@
   },
   "teams": [
     {
+      "team_id": "Q1457",
+      "team_name": "U.C. Sampdoria",
+      "kind": "club",
+      "loan": false,
+      "stats": {
+        "appearances": 102,
+        "goals": 0
+      },
+      "start": "2018",
+      "end": "2025"
+    },
+    {
+      "team_id": "Q8639",
+      "team_name": "Hellas Verona FC",
+      "kind": "club",
+      "start": "2020",
+      "loan": true,
+      "stats": {
+        "appearances": 4,
+        "goals": 0
+      },
+      "end": "2021"
+    },
+    {
+      "team_id": "Q2768",
+      "team_name": "Torino FC",
+      "kind": "club",
+      "start": "2023",
+      "loan": true,
+      "stats": {
+        "appearances": 2,
+        "goals": 0
+      },
+      "end": "2023"
+    },
+    {
       "team_id": "Q575370",
       "team_name": "San Jose Earthquakes",
       "kind": "club",
       "start": "2025",
-      "loan": false,
-      "stats": {}
-    },
-    {
-      "team_id": "Q1457",
-      "team_name": "U.C. Sampdoria",
-      "kind": "club",
       "loan": false,
       "stats": {}
     }
@@ -141,5 +170,6 @@
     "approved_by": "Opus spot check, task 830"
   },
   "team": "San Jose Earthquakes",
-  "squad_number": 14
+  "squad_number": 14,
+  "stats_revid": 1387878536
 }

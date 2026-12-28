@@ -23,8 +23,60 @@
       "team_id": "Q2054565",
       "team_name": "UD San Sebastián de los Reyes",
       "kind": "club",
+      "loan": true,
+      "stats": {
+        "appearances": 33,
+        "goals": 5
+      },
+      "start": "2018",
+      "end": "2019"
+    },
+    {
+      "team_id": "Q8823",
+      "team_name": "Levante UD",
+      "kind": "club",
+      "start": "2019",
       "loan": false,
-      "stats": {}
+      "stats": {
+        "appearances": 154,
+        "goals": 12
+      },
+      "end": "2026"
+    },
+    {
+      "team_id": "Q11997",
+      "team_name": "CD Mirandés",
+      "kind": "club",
+      "start": "2020",
+      "loan": true,
+      "stats": {
+        "appearances": 37,
+        "goals": 3
+      },
+      "end": "2021"
+    },
+    {
+      "team_id": "Q11971",
+      "team_name": "Sociedad Deportiva Huesca",
+      "kind": "club",
+      "start": "2022",
+      "loan": true,
+      "stats": {
+        "appearances": 17,
+        "goals": 1
+      },
+      "end": "2022"
+    },
+    {
+      "team_id": "Q8857",
+      "team_name": "Málaga CF",
+      "kind": "club",
+      "start": "2026",
+      "loan": false,
+      "stats": {
+        "appearances": 0,
+        "goals": 0
+      }
     }
   ],
   "awards": [],
@@ -124,5 +176,6 @@
     "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
   },
   "team": "Málaga",
-  "squad_number": 18
+  "squad_number": 18,
+  "stats_revid": 1385073071
 }
