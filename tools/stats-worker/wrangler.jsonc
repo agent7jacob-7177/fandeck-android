@@ -4,6 +4,10 @@
   "main": "src/worker/index.ts",
   "compatibility_date": "2026-08-01",
   "triggers": { "crons": ["0 */4 * * *"] },
+  // No log of who asks (decision 14): invocation logs can hold IP addresses, and nothing is exported.
+  // The code writes no logs either, so none are stored; errors are in status.json.
+  "observability": { "logs": { "enabled": false, "invocation_logs": false } },
+  "logpush": false,
   "durable_objects": { "bindings": [{ "name": "WATCHER", "class_name": "Watcher" }] },
   "migrations": [{ "tag": "v1", "new_sqlite_classes": ["Watcher"] }],
   "kv_namespaces": [{ "binding": "FILES", "id": "<KV_NAMESPACE_ID>" }],

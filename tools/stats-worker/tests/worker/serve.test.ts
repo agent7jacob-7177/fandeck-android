@@ -1,6 +1,7 @@
 import { createExecutionContext, waitOnExecutionContext } from "cloudflare:test";
 import { env } from "cloudflare:workers";
 import { beforeEach, describe, expect, it } from "vitest";
+import config from "../../wrangler.jsonc?raw";
 import worker from "../../src/worker/index";
 import { sha256 } from "../../src/worker/publish";
 import { edit, fresh, net, sweep } from "./fakes";
@@ -48,6 +49,12 @@ describe("serving", () => {
     expect(held).toMatchObject({ held: [{ player: "Q1", old: { revid: 100 }, new: { revid: 200 } }] });
     const status = await (await get("reports", "/fandeck/status.json")).json();
     expect(status).toMatchObject({ held: 1, changed: 0 });
+  });
+
+  it("is configured to keep no log of who asks", () => {
+    const settings = JSON.parse(config.replace(/^\s*\/\/.*$/gm, ""));
+    expect(settings.observability.logs).toEqual({ enabled: false, invocation_logs: false });
+    expect(settings.logpush).toBe(false);
   });
 
   it("knows no other path and only reads", async () => {
