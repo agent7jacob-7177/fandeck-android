@@ -1,0 +1,21 @@
+// The stats watcher (docs/STATS_JSON.md). <...> are placeholders, filled in when it goes live (#939).
+{
+  "name": "fandeck-stats",
+  "main": "src/worker/index.ts",
+  "compatibility_date": "2026-08-01",
+  "triggers": { "crons": ["0 */4 * * *"] },
+  // No log of who asks (decision 14): invocation logs can hold IP addresses, and nothing is exported.
+  // The code writes no logs either, so none are stored; errors are in status.json.
+  "observability": { "logs": { "enabled": false, "invocation_logs": false } },
+  "logpush": false,
+  "durable_objects": { "bindings": [{ "name": "WATCHER", "class_name": "Watcher" }] },
+  "migrations": [{ "tag": "v1", "new_sqlite_classes": ["Watcher"] }],
+  "kv_namespaces": [{ "binding": "FILES", "id": "<KV_NAMESPACE_ID>" }],
+  "vars": {
+    "ARTICLES_PER_STEP": "10",
+    "APP_VERSION": "1.1.1",
+    "BASE_URL": "https://agent7jacob-7177.github.io/fandeck-android/content/v1/stats/"
+  }
+  // Route, to add in #939: { "pattern": "<HOST>/fandeck/*", "zone_name": "<ZONE>" }.
+  // Its "request limit failure mode" must be "Fail closed" (decision 14); that is set on the route, not here.
+}

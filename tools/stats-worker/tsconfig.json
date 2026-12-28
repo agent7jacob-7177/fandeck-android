@@ -14,5 +14,9 @@
   "include": [
     "src",
     "tests"
+  ],
+  "exclude": [
+    "src/worker",
+    "tests/worker"
   ]
 }
