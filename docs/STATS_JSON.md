@@ -84,6 +84,8 @@ Held when:
 - the career table has no readable total, fails `missing_seasons`, or is below the card's own goals (the block is then not updated; spells still can be);
 - a new open club row names a club whose article has no Wikidata item.
 
+It counts as a new club only when an earlier row of the old club, with the spell's start year, is closed and the open row does not start before it. The old spell's end is that row's last year. Otherwise the other name may be an unknown spelling, and the entry is held. The limits compare with numbers the file already has, so a new spell has none to jump from.
+
 Published only if the revision is at least **30 minutes** old; a younger one is looked at again when it is (section 6). A new club is a change of its own: the open spell gets `e`, the new one is added from the infobox row, its QID looked up from the row's link.
 
 ## 5. Measurements (2026-12-26)

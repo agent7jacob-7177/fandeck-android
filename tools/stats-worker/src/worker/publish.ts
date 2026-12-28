@@ -11,12 +11,25 @@ export async function sha256(text: string): Promise<string> {
   return Array.from(new Uint8Array(digest), (byte) => byte.toString(16).padStart(2, "0")).join("");
 }
 
+/** The base's header line, with the names of the clubs that only the watcher's own lines have (ids sorted). */
+function headerLine(store: Store, used: Set<string>): string {
+  const header = store.get<string>("header")!;
+  if (used.size === 0) return header;
+  const { teams } = JSON.parse(`${header}}}`) as { teams: Record<string, string> };
+  const all = store.teams();
+  const missing = [...used].filter((qid) => !(qid in teams) && qid in all);
+  if (missing.length === 0) return header;
+  const ids = [...Object.keys(teams), ...missing].sort();
+  return `{"v":1,"teams":${JSON.stringify(Object.fromEntries(ids.map((id) => [id, all[id]])))},"players":{`;
+}
+
 /** The layout of stats_json.py's dumps(): one player per line, in the order of the ids. */
 export function assemble(store: Store): string {
-  const lines = store.rows<{ qid: string; entry: string }>(
-    "SELECT qid, COALESCE(own, base) AS entry FROM player ORDER BY qid");
+  const lines = store.rows<{ qid: string; entry: string; mine: number }>(
+    "SELECT qid, COALESCE(own, base) AS entry, own IS NOT NULL AS mine FROM player ORDER BY qid");
+  const used = new Set(lines.filter((l) => l.mine).flatMap((l) => [...l.entry.matchAll(/"i":"(Q\d+)"/g)].map((m) => m[1])));
   const players = lines.map(({ qid, entry }) => `"${qid}":${entry}`).join(",\n");
-  return `${store.get<string>("header")}\n${players}\n}}\n`;
+  return `${headerLine(store, used)}\n${players}\n}}\n`;
 }
 
 /** Writes the file when it is due. Returns when to try again if a change has to wait, else null. */

@@ -43,6 +43,7 @@ export class Store {
       CREATE TABLE IF NOT EXISTS todo (
         qid TEXT PRIMARY KEY, revid INTEGER NOT NULL, since INTEGER NOT NULL, due INTEGER NOT NULL,
         attempts INTEGER NOT NULL DEFAULT 0) WITHOUT ROWID;
+      CREATE TABLE IF NOT EXISTS team (qid TEXT PRIMARY KEY, name TEXT NOT NULL) WITHOUT ROWID;
       CREATE TABLE IF NOT EXISTS held (qid TEXT PRIMARY KEY, revid INTEGER NOT NULL, report TEXT NOT NULL) WITHOUT ROWID;
     `);
   }
@@ -58,6 +59,13 @@ export class Store {
 
   set(key: string, value: unknown): void {
     this.sql.exec("INSERT OR REPLACE INTO meta (key, value) VALUES (?, ?)", key, JSON.stringify(value));
+  }
+
+  /** {team QID: name}: the base's, and those of clubs a transfer brought. The one line besides a player's that is parsed. */
+  teams(): Record<string, string> {
+    const added = this.rows<{ qid: string; name: string }>("SELECT qid, name FROM team").map((t) => [t.qid, t.name]);
+    const base = JSON.parse(`${this.get<string>("header")}}}`) as { teams: Record<string, string> };
+    return { ...Object.fromEntries(added), ...base.teams };
   }
 
   state(): State {

@@ -243,3 +243,48 @@ export const RESERVES = `==Career statistics==
 !colspan="2"|Total||3||2
 |}
 `;
+
+export const INFOBOX = `{{Infobox football biography
+| years1 = 2003-2004 | clubs1 = [[Old FC]] | caps1 = 5 | goals1 = 1
+| years2 = 2023– | clubs2 = [[New FC]] | caps2 = %s | goals2 = %s
+| club_update = 20 December 2026
+}}
+`;
+
+export const TABLE_WIKITEXT = `{{Infobox football biography
+| years1 = 2015–2018 | clubs1 = [[Old FC]] | caps1 = 48 | goals1 = 22
+| years2 = 2018– | clubs2 = [[New FC]] | caps2 = %s | goals2 = %s
+| club_update = 18 December 2026
+}}
+==Career statistics==
+===Club===
+{{updated|22 December 2026}}
+{| class="wikitable"
+!rowspan="2"|Club!!rowspan="2"|Season!!colspan="3"|League!!colspan="2"|Cup!!colspan="2"|Total
+|-
+!Division!!Apps!!Goals!!Apps!!Goals!!Apps!!Goals
+|-
+|rowspan="2"|[[Old FC]]
+|2015
+|Liga
+|48||22||14||5||62||27
+|-
+!colspan="2"|Total
+!48!!22!!14!!5!!62!!27
+|-
+|rowspan="3"|[[New FC]]
+|2018
+|Serie A
+|267||132||111||46||378||178
+|-
+|2026
+|Serie A
+|10||7||4||0||14||7
+|-
+!colspan="2"|Total
+!277!!139!!115!!46!!392!!185
+|-
+!colspan="3"|Career total
+!325!!161!!129!!51!!454!!212
+|}
+`;
