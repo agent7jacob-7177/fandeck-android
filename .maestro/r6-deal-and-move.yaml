@@ -26,7 +26,10 @@ tags:
 - assertVisible:
     id: "table-card-9"
 
-# Drag an unpinned card, including toward/past the table edge.
+# Drag an unpinned card: down from its place in the top row, then by position into the bottom left
+# corner and past the table edge. The app keeps the card above the deck, so 75% down is on the card on a
+# phone and a tablet. (A swipe LEFT from a card at the left edge ends after a few pixels, which the app
+# can take for a tap.)
 - copyTextFrom:
     childOf:
       id: "table-card-0"
@@ -35,25 +38,28 @@ tags:
 - swipe:
     from:
       id: "table-card-0"
-    direction: UP
+    direction: DOWN
 - swipe:
-    from:
-      text: "${output.dragged}.*, Soccer.*"
-    direction: LEFT
+    start: "7%,75%"
+    end: "1%,99%"
 # Dragging must not pick the card up.
 - assertNotVisible:
     id: "card-close-button"
-# The card stayed inside the table, is on top, and can still be tapped open and closed.
-- tapOn: "${output.dragged}.*, Soccer.*"
+# It stayed where it was dropped, inside the table and on top: a tap there opens it.
+- tapOn:
+    point: "5%,75%"
 - extendedWaitUntil:
     visible:
       id: "card-close-button"
     timeout: 10000
+- assertVisible: ".*${output.dragged}.*"
 - tapOn:
     id: "card-close-button"
 - runFlow: common/card-is-down.yaml
 
-# Dealing again replaces the unpinned card (it does not keep its dragged spot).
+# Dealing again replaces the unpinned card (it does not keep its dragged spot). By name, so it needs a
+# fourth deal without repeats from the 60 cards: true for 10 to 15 cards a deal and for 20 to 30 (20 on
+# the API 35 phone, 24 on the tablet), not for 16 to 19.
 - tapOn:
     id: "table-deck"
 - runFlow: common/deal-settled.yaml
