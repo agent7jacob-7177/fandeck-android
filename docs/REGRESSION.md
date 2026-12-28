@@ -68,7 +68,7 @@ What the flows do not check:
 - R5: the dropped card is only checked to be in reach; what a deal does with it is R17. The "Pinned · alerts on/off" line is checked only under the open card's button: it shows for 2 s, which is shorter than a Maestro hold. Holding a search result, the "blocked in system settings" path and the 20-pin limit are by hand ("Don't allow" is R9).
 - R6: that no athlete repeats until the whole deck was shown is checked only for the first card of the first two deals (the rule itself is in `DealerTest`).
 - R8: that a team's deck holds that team only, and the "Unreviewed" tags, are not checked (`DecksTest`, `TableDeckViewModelTest`).
-- R6-R10 have run on an Android phone and tablet, and on the iOS 27.3 simulators iPhone 18 Pro and iPad Pro 13-inch (M5), twice in a row on each; R17 the same on those two simulators. On iOS, R8 restarts online (so it shows that the deck choice survives a restart, not that it works offline), and R10 goes to the background by opening iOS Settings. R10's iOS step and R17's drags into the corner were changed for this and have not been re-run on Android.
+- R6-R10 have run on an Android phone and tablet, and on the iOS 27.3 simulators iPhone 18 Pro and iPad Pro 13-inch (M5), twice in a row on each; R17 the same on those two simulators. On iOS, R8 restarts online (so it shows that the deck choice survives a restart, not that it works offline), and R10 goes to the background by opening iOS Settings. R10's iOS step and R17's drags into the corner were changed for this; both then passed twice in a row on an API 35 phone and tablet emulator as well (2026-12-28).
 - R13-R16 do not check the one-time notice for an existing user (it needs an upgrade, see R12), the values on the cards (they change daily; only the labels), photos, sounds or vibration (R16 checks the switches only), or league packs.
 - R14: the search filter is checked with the term "ar" (it is in star players' names of all six sports); a change of the packs may need another term.
 - Layout points: blur, clipping, keyboard cover, card counts above ten.
@@ -214,7 +214,7 @@ Test ids are `Modifier.testTag` names in kebab case, prefixed by screen (`table-
 
 **Data:** network once, then offline.
 
-1. Clean install, online. Wait for the content update. Android: WorkManager runs it soon after the first start. iOS: it runs only from a background refresh that the system schedules (see Notes).
+1. Clean install, online. Wait for the content update. Android: WorkManager runs it soon after the first start. iOS: the sports picker's Start runs it on a clean install; later updates wait for a background refresh that the system schedules (see Notes).
 2. Overflow > "Choose deck" > World Cup 2026 > one team > "Deal".
 3. Restart offline.
 4. Choose "Featured" again.
@@ -479,7 +479,7 @@ The JVM tests and screenshot check run in CI (`ci.yml`) with:
 
 ## Notes and gaps
 
-- **iOS first pack download (R8).** Android schedules the content update at start. iOS only submits a background refresh with an earliest start a day later, so a new iPhone install has no extra packs, and so no "Choose deck", until iOS runs it. This is from reading `IosBackgroundRefresh.kt`; it has not been tried on a device. Confirm whether it is intended.
+- **iOS first pack download (R8).** On a new install the sports picker's Start downloads the packs on both platforms (`SportsViewModel.confirmPicked`); R8 found World Cup 2026 right after it on an iPhone and an iPad simulator. Later updates differ: Android schedules them at start, iOS only submits a background refresh with an earliest start a day later.
 - **League and Champions League packs** (`docs/LEAGUE_PACKS.md`) are supported by the app but are not in the published index yet. When they are, add them to R8.
 - **Not in the app, so no journey:** videos, social links, share (hidden by a flag), a favourites screen, a settings screen. PLAN.md still lists some of them.
 - **The Maestro flows are not part of CI yet.** They are run by hand (see above); CI's only device test checks that the table appears.
