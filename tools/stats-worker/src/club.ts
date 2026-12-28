@@ -6,7 +6,7 @@ import { extractAsOfDates, latestDate } from "./dates";
 import { extractLink } from "./infobox";
 import { appsGoals, hasStateLeague, label, leaguePair, parseRows, rowSpan, trailingColumns, type Row } from "./rows";
 import { careerStatisticsSection, careerTexts, extractTables } from "./sections";
-import { isSeniorTeam } from "./teams";
+import { isSeniorTeam, LOAN_MARKS } from "./teams";
 
 const CAREER_TOTAL_LABELS = ["career total", "career totals", "total career"];
 
@@ -83,7 +83,7 @@ export function parseClubTables(tables: string[]): ClubTotal | null {
 /**
  * The career table's "Total" row of `club` (its article title): league and all-competitions numbers. Null unless
  * the club has exactly one block of season rows with a readable total. Two spells at one club are two blocks, so
- * they give null as well.
+ * they give null as well, also when the table links only one of them.
  */
 export function clubSpell(wikitext: string, club: string): ClubSpell | null {
   const texts = careerTexts(careerStatisticsSection(wikitext) ?? "").club;
@@ -92,7 +92,10 @@ export function clubSpell(wikitext: string, club: string): ClubSpell | null {
     const rows = parseRows(table);
     const trailing = trailingColumns(rows);
     if (trailing === null) continue;
-    const starts = rows.flatMap((row, i) => (extractLink(row.cells[0].content) === club ? [i] : []));
+    const links = rows.map((row) => extractLink(row.cells[0].content));
+    const labels = rows.map((row) => cleanCell(row.cells[0].content).replace(LOAN_MARKS, "").toLowerCase());
+    const named = new Set(labels.filter((_, i) => links[i] === club));
+    const starts = rows.flatMap((_, i) => (links[i] === club || (links[i] === null && named.has(labels[i])) ? [i] : []));
     if (starts.length !== 1) return null;
     const span = rowSpan(rows[starts[0]].cells[0]) ?? 0;
     const total = rows.slice(starts[0], starts[0] + span).find((r) => label(r.cells[0]) === "total")?.cells;

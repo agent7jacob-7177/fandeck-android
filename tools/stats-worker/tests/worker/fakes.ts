@@ -23,6 +23,8 @@ export const net = {
   watch: {} as Record<string, string>,
   version: 1,
   articles: new Map<string, Fake>(),
+  /** Wikidata items by article title. */
+  items: new Map<string, string>(),
   /** Answers to give before the normal ones, by URL. */
   failures: [] as { match: string; response: () => Response }[],
   log: [] as { url: string; titles: string[]; content: boolean; agent: string | null }[],
@@ -60,6 +62,7 @@ export async function fresh(): Promise<void> {
   clock.sleep = async (ms) => void slept.push(ms);
   slept.length = 0;
   net.articles.clear();
+  net.items.clear();
   net.failures.length = 0;
   net.log.length = 0;
   setBase({ Q1: entry(100, 10, 2), Q2: entry(100, 10, 2), Q3: entry(100, 10, 2) });
@@ -67,7 +70,7 @@ export async function fresh(): Promise<void> {
   vi.spyOn(globalThis, "fetch").mockImplementation(fakeFetch);
 }
 
-async function fakeFetch(input: RequestInfo | URL, init?: RequestInit): Promise<Response> {
+export async function fakeFetch(input: RequestInfo | URL, init?: RequestInit): Promise<Response> {
   const url = String(input);
   const headers = new Headers(init?.headers);
   const params = new URLSearchParams(typeof init?.body === "string" ? init.body : "");
@@ -81,6 +84,10 @@ async function fakeFetch(input: RequestInfo | URL, init?: RequestInit): Promise<
     if (headers.get("If-None-Match") === etag) return new Response(null, { status: 304 });
     const body = url.endsWith("base.json") ? net.base : JSON.stringify(net.watch);
     return new Response(body, { headers: { ETag: etag } });
+  }
+  if (params.get("prop") === "pageprops") {
+    const found = titles.map((title) => ({ title, pageprops: { wikibase_item: net.items.get(title) } }));
+    return Response.json({ query: { pages: found } });
   }
   const pages = titles.map((title) => {
     const article = net.articles.get(title);

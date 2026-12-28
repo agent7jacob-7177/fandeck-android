@@ -23,6 +23,7 @@ export interface Page {
   title: string;
   missing?: boolean;
   revisions?: Revision[];
+  pageprops?: { wikibase_item?: string };
 }
 
 interface Step {

@@ -26,4 +26,10 @@ describe("clubSpell", () => {
   ])("gives null for %s at %s", (name, club) => {
     expect(clubSpell(wikitext(name), club)).toBeNull();
   });
+
+  // A second spell the table does not link is still a second spell.
+  it.each([["neymar", "Santos FC"], ["gianluigi_buffon", "Juventus FC"], ["gianluigi_buffon", "Parma Calcio 1913"]])(
+    "gives null for the two spells of %s at %s", (name, club) => {
+      expect(clubSpell(wikitext(name), club)).toBeNull();
+    });
 });

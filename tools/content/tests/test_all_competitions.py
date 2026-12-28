@@ -5,6 +5,8 @@ import json
 import sys
 from pathlib import Path
 
+import pytest
+
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 import all_competitions as ac  # noqa: E402
 
@@ -315,3 +317,10 @@ def test_card_goals_counts_club_and_national_only(tmp_path):
     pack_path = tmp_path / "pack.json"
     pack_path.write_text(json.dumps({"athletes": [ath]}), encoding="utf-8")
     assert [a["id"] for a in ac.select_athletes(json.loads(pack_path.read_text()), top=1)] == ["Q1"]
+
+
+@pytest.mark.parametrize("name, club", [("neymar", "Santos FC"), ("gianluigi_buffon", "Juventus FC"),
+                                        ("gianluigi_buffon", "Parma Calcio 1913")])
+def test_club_spell_gives_none_when_the_second_spell_at_the_club_is_not_linked(name, club):
+    path = Path(__file__).resolve().parents[1] / "fixtures" / "stats" / f"{name}.json"
+    assert ac.club_spell(json.loads(path.read_text(encoding="utf-8"))["wikitext"], club) is None

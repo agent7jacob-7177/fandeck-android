@@ -33,6 +33,7 @@ NOT_COUNTRY_RE = re.compile(
     r"|^(catalonia|basque country|galicia|andalusia|brittany|corsica|occitania|canary islands|community of madrid)\b",
     re.IGNORECASE)
 CARD_STAT_KINDS = {"club", "national"}
+LOAN_MARKS = re.compile(r"^→\s*|\s*\(loan\)$")  # how Wikipedia tables mark a loan
 CAREER_TOTAL_LABELS = {"career total", "career totals", "total career"}
 
 
@@ -414,7 +415,8 @@ def club_spell(wikitext: str, club: str) -> dict | None:
     """The career table's "Total" row of `club` (its article title): league and all-competitions numbers.
 
     {"apps", "goals", "all_apps", "all_goals", "as_of"}; None unless the club has exactly one block of season
-    rows with a readable total. Two spells at one club are two blocks, so they give None as well.
+    rows with a readable total. Two spells at one club are two blocks, so they give None as well, also when
+    the table links only one of them.
     """
     section = _career_statistics_section(wikitext) or ""
     texts = [body for heading, body in _split_subsections(section) if heading in ("club", "club career", "club statistics")]
@@ -424,7 +426,10 @@ def club_spell(wikitext: str, club: str) -> dict | None:
         trailing = _header_trailing_non_stat_cols(rows)
         if trailing is None:
             continue
-        blocks = [i for i, row in enumerate(rows) if cs._link(row["cells"][0]["content"]) == club]
+        links = [cs._link(row["cells"][0]["content"]) for row in rows]
+        labels = [LOAN_MARKS.sub("", _clean_cell(row["cells"][0]["content"])).lower() for row in rows]
+        named = {labels[i] for i, link in enumerate(links) if link == club}
+        blocks = [i for i, link in enumerate(links) if link == club or (link is None and labels[i] in named)]
         if len(blocks) != 1:
             return None
         span = re.search(r"rowspan\s*=\s*\"?(\d+)", rows[blocks[0]]["cells"][0]["attrs"], re.I)

@@ -1,11 +1,11 @@
 import { createScheduledController, evictDurableObject, runInDurableObject } from "cloudflare:test";
 import { env } from "cloudflare:workers";
-import { beforeEach, describe, expect, it } from "vitest";
+import { beforeEach, describe, expect, it, vi } from "vitest";
 import semenyo from "../../../content/fixtures/stats/antoine_semenyo.json";
 import { MINUTE } from "../../src/worker/clock";
 import worker from "../../src/worker/index";
 import {
-  alarmAt, ago, baseFile, drive, edit, entry, fresh, held, HOUR, net, read, setBase, slept, START, status, step,
+  alarmAt, ago, baseFile, drive, edit, entry, fakeFetch, fresh, held, HOUR, net, read, setBase, slept, START, status, step,
   stored, stub, sweep, time,
 } from "./fakes";
 
@@ -192,7 +192,7 @@ describe("numbers", () => {
     edit("P1", 200, 9, 3);
     await sweep();
     expect(await line("Q1")).toBe(`"Q1":${entry(100, 10, 2)}`);
-    expect(await held()).toMatchObject([{ player: "Q1", revid: 200, reason: "Q100 appearances 10 -> 9" }]);
+    expect(await held()).toMatchObject([{ player: "Q1", revid: 200, reason: "Test FC: appearances 10 -> 9" }]);
     expect((await status()).held).toBe(1);
     time.now += 4 * HOUR;
     await sweep();
@@ -240,5 +240,48 @@ describe("a server that asks to wait", () => {
     expect(await alarmAt()).toBe(time.now + 600_000);
     await drive();
     expect((await status()).last_full_sweep).not.toBeNull();
+  });
+});
+
+describe("holding and transfers", () => {
+  const moved = `{{Infobox football biography
+| years1 = 2023–2030 | clubs1 = [[Test FC]] | caps1 = 10 | goals1 = 2
+| years2 = 2030– | clubs2 = [[Real Sample|Sample]] | caps2 = 1 | goals2 = 0
+}}`;
+
+  it("holds one player, moves another and leaves the third", async () => {
+    edit("P1", 200, 40, 30);
+    net.articles.set("P2", { revid: 200, timestamp: ago(HOUR), wikitext: moved });
+    net.items.set("Real Sample", "Q50");
+    await sweep();
+    const q2 = `{"revid":200,"teams":[{"i":"Q100","s":"2023","e":"2030","a":10,"g":2},{"i":"Q50","s":"2030","a":1,"g":0}]}`;
+    const file = baseFile({ Q1: entry(100, 10, 2), Q2: q2, Q3: entry(100, 10, 2) })
+      .replace('"Q100":"Test FC"', '"Q100":"Test FC","Q50":"Real Sample"');
+    expect(await stored()).toBe(file);
+    expect(await held()).toEqual([{
+      player: "Q1", revid: 200, reason: "Test FC: goals 2 -> 30",
+      old: JSON.parse(entry(100, 10, 2)), new: JSON.parse(entry(200, 40, 30)),
+    }]);
+    expect(await status()).toMatchObject({ changed: 1, held: 1, skipped: [], errors: [] });
+
+    // The new club's name is in the file's header, so the next reading of the player knows it.
+    time.now += 4 * HOUR;
+    net.articles.set("P2", { revid: 300, timestamp: ago(HOUR), wikitext: moved.replace("caps2 = 1", "caps2 = 2") });
+    await sweep();
+    expect(await line("Q2")).toBe(`"Q2":${q2.replace("200", "300").replace('"a":1,', '"a":2,')}`);
+    expect((await status()).held).toBe(1);
+  });
+
+  it("does not count a failed lookup against the article", async () => {
+    net.articles.set("P2", { revid: 200, timestamp: ago(HOUR), wikitext: moved });
+    net.items.set("Real Sample", "Q50");
+    let failed = 0;
+    vi.mocked(fetch).mockImplementation(async (input, init) =>
+      String(init?.body).includes("pageprops") && failed++ < 3 ? new Response("", { status: 500 }) : fakeFetch(input, init));
+    await stub().startSweep();
+    await drive();
+    expect(failed).toBeGreaterThan(2);
+    expect(await line("Q2")).toContain('"i":"Q50"');
+    expect((await status()).skipped).toEqual([]);
   });
 });

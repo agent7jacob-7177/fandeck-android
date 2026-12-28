@@ -29,7 +29,7 @@ const NOT_SENIOR = new RegExp(
   "u",
 );
 const SENIOR_CLUBS = ["Willem II"]; // first teams whose name looks like a reserve side's
-const LOAN_MARKS = new RegExp(`^→${SPACE}*|${SPACE}*\\(loan\\)$`, "gu"); // how Wikipedia tables mark a loan
+export const LOAN_MARKS = new RegExp(`^→${SPACE}*|${SPACE}*\\(loan\\)$`, "gu"); // how Wikipedia tables mark a loan
 
 /** False for a reserve, club youth or Olympic team, whose matches no career total counts. */
 export function isSeniorTeam(name: string): boolean {
