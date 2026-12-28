@@ -85,6 +85,29 @@ class SearchScreenshotTest {
             featuredIds = setOf("Q1"),
         )
 
+    /** Task 2889: the 165 dp a flip phone's cover screen leaves above the keyboard. */
+    @Test
+    @Config(qualifiers = "w474dp-h165dp-xhdpi")
+    fun resultsCompactLight() =
+        render(
+            name = "search_results_compact_light",
+            darkTheme = false,
+            fontScale = 1f,
+            featuredIds = setOf("Q1", "Q2"),
+            athletes = compactAthletes,
+        )
+
+    @Test
+    @Config(qualifiers = "w474dp-h165dp-xhdpi")
+    fun resultsCompactDark() =
+        render(
+            name = "search_results_compact_dark",
+            darkTheme = true,
+            fontScale = 1f,
+            featuredIds = setOf("Q1", "Q2"),
+            athletes = compactAthletes,
+        )
+
     @Test
     fun resultsFilteredToCricket() =
         render(
@@ -95,6 +118,19 @@ class SearchScreenshotTest {
             selectedSport = "cricket",
         )
 
+    private val compactAthletes =
+        mapOf(
+            "Q1" to compactAthlete("Q1", "First Athlete", "soccer", "Argentina"),
+            "Q2" to compactAthlete("Q2", "Second Athlete", "tennis", "Poland"),
+        )
+
+    private fun compactAthlete(
+        id: String,
+        name: String,
+        sport: String,
+        country: String,
+    ) = Athlete(id = id, name = name, sport = sport, countries = listOf(country), reviewed = true)
+
     @OptIn(ExperimentalCoilApi::class)
     private fun render(
         name: String,
@@ -102,6 +138,7 @@ class SearchScreenshotTest {
         fontScale: Float,
         featuredIds: Set<String>,
         selectedSport: String? = null,
+        athletes: Map<String, Athlete> = emptyMap(),
     ) {
         val hits =
             listOf(
@@ -123,7 +160,7 @@ class SearchScreenshotTest {
                             SearchUiState(
                                 term = "ath",
                                 selectedSport = selectedSport,
-                                status = SearchUiState.Status.Results(hits, featuredIds),
+                                status = SearchUiState.Status.Results(hits, featuredIds, athletes),
                             ),
                             {},
                             {},

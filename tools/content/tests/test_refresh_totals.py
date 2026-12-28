@@ -86,6 +86,12 @@ def test_first_teams(name):
     assert is_senior_team(name)
 
 
+@pytest.mark.parametrize("team, row", [("FK Buxoro", "Bukhara"), ("FC Maxline Viciebsk", "Maxline Vitebsk"),
+                                       ("Al-Nasser SC", "Al-Nasr (LBY)")])
+def test_club_spellings_of_wikidata_and_wikipedia(team, row):
+    assert rt.same_team({"kind": "club", "team_name": team}, {"team": row})
+
+
 @pytest.mark.parametrize("goals, apps, held", [
     (991, 1352, False), (989, 1352, False), (988, 1352, True), (998, 1353, True), (990, 1351, True),
     (990, None, True), (989, 1362, True)])

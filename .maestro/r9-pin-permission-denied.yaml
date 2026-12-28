@@ -1,0 +1,43 @@
+appId: com.code7.fandeck
+name: "R9 Pinned-card alerts: permission denied"
+tags:
+  - full
+---
+- runFlow: common/launch-clean.yaml
+- copyTextFrom:
+    childOf:
+      id: "table-card-0"
+    text: ".*, .*"
+- evalScript: ${output.name = maestro.copiedText.split(',')[0]}
+
+# Hold to pin, then refuse the notification permission prompt (Android 13+ / iOS).
+- longPressOn:
+    id: "table-card-0"
+- runFlow:
+    when:
+      true: ${typeof PERMISSION_PROMPT === 'undefined'}
+    commands:
+      - extendedWaitUntil:
+          visible: "Don.*t [Aa]llow"
+          timeout: 20000
+      - tapOn: "Don.*t [Aa]llow"
+
+# The card is still pinned, with alerts off, and Android shows why.
+- extendedWaitUntil:
+    visible: "${output.name}.*, pinned"
+    timeout: 20000
+- assertNotVisible: "${output.name}.*, alerts on.*"
+- runFlow:
+    when:
+      platform: Android
+    commands:
+      - assertVisible: "Pinned without alerts. FanDeck may not send notifications."
+
+# Open the card: the pin button shows alerts off.
+- tapOn: "${output.name}.*, pinned"
+- extendedWaitUntil:
+    visible: "Pinned, alerts off. Unpin"
+    timeout: 15000
+- tapOn:
+    id: "card-close-button"
+- runFlow: common/card-is-down.yaml

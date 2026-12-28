@@ -5,14 +5,18 @@ import com.code7.fandeck.data.content.packAthlete
 import com.code7.fandeck.data.user.NumbersSource
 import com.code7.fandeck.data.user.Pin
 import com.code7.fandeck.data.user.PinNews
+import com.code7.fandeck.data.user.PinSnapshot
 import com.code7.fandeck.work.StatsWorld.Companion.MESSI
 import com.code7.fandeck.work.StatsWorld.Companion.OTHER
 import io.ktor.http.HttpStatusCode
+import kotlinx.coroutines.CompletableDeferred
 import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.flow.flowOf
 import kotlinx.coroutines.joinAll
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.runBlocking
+import kotlinx.coroutines.withTimeoutOrNull
 import org.junit.After
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertNotNull
@@ -26,6 +30,7 @@ import org.robolectric.annotation.Config
 import java.time.LocalDateTime
 import java.time.ZoneId
 import kotlin.time.Duration.Companion.hours
+import kotlin.time.Duration.Companion.seconds
 
 /** The near-real-time job end to end: what it tells, and what the two jobs leave of one snapshot. */
 @RunWith(RobolectricTestRunner::class)
@@ -56,6 +61,8 @@ class StatsCheckWorkerTest {
     private fun delayOfNext(name: String): Long = world.waitingJobs(name).single().initialDelayMillis
 
     private class Counting : PinNotifier {
+        /** Runs while an alert is being posted. */
+        var whilePosting: () -> Unit = {}
         val posted = mutableListOf<List<StatsChange>>()
 
         override fun post(
@@ -63,6 +70,7 @@ class StatsCheckWorkerTest {
             changes: List<StatsChange>,
         ) {
             synchronized(posted) { posted += changes }
+            whilePosting()
         }
 
         override fun badge(changes: List<StatsChange>) = "news"
@@ -165,7 +173,14 @@ class StatsCheckWorkerTest {
 
     // ── Two jobs, one snapshot ──
 
-    private fun bothJobs(run: (numbers: suspend () -> Unit, daily: suspend () -> Unit) -> Unit) {
+    /** [beforeNumbers] and [beforeDaily] run when that job asks for its notifier, as it does before writing. */
+    private fun bothJobs(
+        notifier: Counting = Counting(),
+        posts: IntRange = 2..2,
+        beforeNumbers: suspend () -> Unit = {},
+        beforeDaily: suspend () -> Unit = {},
+        run: (numbers: suspend () -> Unit, daily: suspend () -> Unit) -> Unit,
+    ) {
         baseline()
         world.daily()
         val saved = world.pinned().snapshot!!
@@ -175,9 +190,12 @@ class StatsCheckWorkerTest {
             world.container.userRepository.setSnapshot(MESSI, saved.copy(awards = saved.awards.drop(1)))
         }
         world.serve(Numbers(revid = 11, goals = 101, apps = 201))
-        val notifier = Counting()
         val morning = AndroidMorningAlerts(world.clock) {}
-        val check = world.container.numbersCheck(morning, world.clock::millis) { notifier }
+        val check =
+            world.container.numbersCheck(morning, world.clock::millis) {
+                beforeNumbers()
+                notifier
+            }
         val daily =
             PinnedStatsCheck(
                 world.container.userRepository,
@@ -186,7 +204,10 @@ class StatsCheckWorkerTest {
                     world.container.contentRepository.index.value!!
                         .sports
                 },
-                { notifier },
+                {
+                    beforeDaily()
+                    notifier
+                },
                 morning,
                 world.container.contentRepository::packAthlete,
                 statsFile = { world.container.contentRepository.stats.value },
@@ -194,7 +215,7 @@ class StatsCheckWorkerTest {
 
         run({ check.run() }, { daily.run() })
 
-        assertEquals(2, notifier.posted.size)
+        assertTrue("${notifier.posted.size} alerts", notifier.posted.size in posts)
         val told = notifier.posted.flatten()
         assertEquals(1, told.count { it is StatsChange.AwardAdded })
         assertEquals(
@@ -233,11 +254,59 @@ class StatsCheckWorkerTest {
 
     @Test
     fun bothChecksAtTheSameTime() =
-        bothJobs { numbers, daily ->
+        // One alert when both wrote before either told, else two; every change is told once either way.
+        bothJobs(posts = 1..2) { numbers, daily ->
             runBlocking(Dispatchers.IO) {
                 List(8) { listOf(launch { numbers() }, launch { daily() }) }.flatten().joinAll()
             }
         }
+
+    @Test
+    fun anAwardFoundWhileTheNumbersAreToldDoesNotTellThemAgain() =
+        foundWhileTelling(numbersFirst = true) { it.awards.size > 1 }
+
+    @Test
+    fun numbersFoundWhileAnAwardIsToldDoNotTellItAgain() =
+        foundWhileTelling(numbersFirst = false) { it.teams.single().stats["goals"] == 101 }
+
+    /**
+     * One job is about to write when the other posts its alert. The post lasts until that write has landed,
+     * or for two seconds when the write has to wait for the post to be over.
+     */
+    private fun foundWhileTelling(
+        numbersFirst: Boolean,
+        written: (PinSnapshot) -> Boolean,
+    ) {
+        val notifier = Counting()
+        val aboutToWrite = CompletableDeferred<Unit>()
+        val posting = CompletableDeferred<Unit>()
+        val waitForThePost: suspend () -> Unit = {
+            aboutToWrite.complete(Unit)
+            posting.await()
+        }
+        bothJobs(
+            notifier = notifier,
+            beforeNumbers = if (numbersFirst) ({}) else waitForThePost,
+            beforeDaily = if (numbersFirst) waitForThePost else ({}),
+        ) { numbers, daily ->
+            notifier.whilePosting = {
+                if (posting.complete(Unit)) {
+                    runBlocking {
+                        withTimeoutOrNull(2.seconds) {
+                            world.container.userRepository.pins
+                                .first { pins -> written(pins.single().snapshot!!) }
+                        }
+                    }
+                }
+            }
+            runBlocking(Dispatchers.IO) {
+                val second = launch { if (numbersFirst) daily() else numbers() }
+                aboutToWrite.await()
+                if (numbersFirst) numbers() else daily()
+                second.join()
+            }
+        }
+    }
 
     // ── Quiet hours ──
 

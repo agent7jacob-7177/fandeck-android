@@ -8,8 +8,8 @@
 # once and the runner's older one for that device type is deleted.
 #
 #   UDID="$(ios_sim_reuse <prefix> "<device type>")"   # shut down and ready to boot
+#   ios_sim_install "$UDID" <app> <bundle id> [launch arguments]   # after booting: fresh install and first launch
 #   ios_sim_release "$UDID"                             # in the EXIT trap: shut down, keep the device
-# After booting, uninstall the app before installing it, so no data carries over from the last run.
 
 ios_sim_reuse() {
   local prefix="$1" type="$2" owner rt runtime version name found udid state
@@ -60,6 +60,28 @@ if hit:
     echo "ios-sim: created $name ($udid); its first boot downloads the simulator's assets once" >&2
   fi
   echo "$udid"
+}
+
+# Removes the last run's app and its data, installs the app and launches it once. A simulator on its very first
+# boot can take the install and still answer the launch with "Unknown application display identifier", so a
+# failed launch waits and installs again, for at most LAUNCH_WAIT seconds (default 180). Only for the first
+# launch: a later one that fails is a fault of the app.
+ios_sim_install() {
+  local udid="$1" app="$2" bundle="$3" until=$((SECONDS + ${LAUNCH_WAIT:-180})) out
+  shift 3
+  while :; do
+    xcrun simctl uninstall "$udid" "$bundle" >/dev/null 2>&1 || true
+    if out="$(xcrun simctl install "$udid" "$app" 2>&1 && xcrun simctl launch "$udid" "$bundle" "$@" 2>&1)"; then
+      return 0
+    fi
+    if [ "$SECONDS" -ge "$until" ]; then
+      echo "$out" >&2
+      echo "FAIL: $bundle did not install and launch" >&2
+      return 1
+    fi
+    echo "ios-sim: the first launch failed, installing again: $(tail -n 1 <<<"$out")" >&2
+    sleep 10
+  done
 }
 
 ios_sim_release() {

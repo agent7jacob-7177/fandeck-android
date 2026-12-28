@@ -330,6 +330,9 @@ class TableViewModel(
             if (value > 0) field = value
         }
 
+    /** [cardCount] for a deal under the sport chips, where a short window holds fewer (task 2882). */
+    var chipsCardCount: Int? = null
+
     /** The table as last measured; like [cardCount], a new one takes effect at the next deal. */
     var tableWindow: TableWindow? = tableWindow
         set(value) {
@@ -641,7 +644,7 @@ class TableViewModel(
                 else -> null
             }
         val seed = random.nextLong()
-        val hand = dealCards(pool, followed, used, weights, Look(notice, seed))
+        val hand = dealCards(pool, followed, used, weights, Look(notice, seed, limit(chips)))
         table.value =
             Table.Dealt(
                 Deal(
@@ -659,10 +662,13 @@ class TableViewModel(
             )
     }
 
+    private fun limit(chips: SportChips?): Int = chips?.let { chipsCardCount } ?: cardCount
+
     /** What a deal shows besides its cards, and so what they are planned with. */
     private data class Look(
         val notice: TableNotice?,
         val seed: Long,
+        val limit: Int,
     )
 
     /** A deal's [cards], its limit, and how they lie on places; see [Deal]. */
@@ -699,7 +705,8 @@ class TableViewModel(
         val onTable = (fetched.keys + pool.map { it.key }.filter { it in pins }).mapNotNull { pinned[it] }
         // Only moved pins change the deal; until one is, every pin takes one of the `size` places.
         val planned = if (onTable.any { it.spot != null }) planTable(look.notice) else null
-        val size = planned?.second ?: cardCount
+        // A low window deals fewer cards (task 2882), but still every pin a phone's deal would.
+        val size = maxOf(planned?.second ?: look.limit, minOf(onTable.size, PHONE_CARDS))
         val plan = planned?.let { placePlan(size, it.first, onTable, look.seed, pinTilts) }
         val leftOut = plan?.leftOut.orEmpty()
         val outside = fetched.filterKeys { it !in leftOut }.values

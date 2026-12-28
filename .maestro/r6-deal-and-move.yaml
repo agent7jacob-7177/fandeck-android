@@ -1,0 +1,68 @@
+appId: com.code7.fandeck
+name: R6 Deal again and move cards
+tags:
+  - full
+---
+- runFlow: common/launch-clean.yaml
+# Record the first card of the initial deal (bundled soccer deck has 60 athletes).
+- copyTextFrom:
+    childOf:
+      id: "table-card-0"
+    text: ".*, .*"
+- evalScript: ${output.first0 = maestro.copiedText.split(',')[0]}
+
+# Tap the deck: unseen athletes come first, so the first card does not repeat right away.
+- tapOn:
+    id: "table-deck"
+- runFlow: common/deal-settled.yaml
+- assertVisible:
+    id: "table-card-0"
+- assertNotVisible: "${output.first0}.*, Soccer.*"
+
+# Deal once more.
+- tapOn:
+    id: "table-deck"
+- runFlow: common/deal-settled.yaml
+- assertVisible:
+    id: "table-card-9"
+
+# Drag an unpinned card: down from its place in the top row, then by position into the bottom left
+# corner and past the table edge. The app keeps the card above the deck, so 75% down is on the card on a
+# phone and a tablet. (A swipe LEFT from a card at the left edge ends after a few pixels, which the app
+# can take for a tap.)
+- copyTextFrom:
+    childOf:
+      id: "table-card-0"
+    text: ".*, .*"
+- evalScript: ${output.dragged = maestro.copiedText.split(',')[0]}
+- swipe:
+    from:
+      id: "table-card-0"
+    direction: DOWN
+- swipe:
+    start: "7%,75%"
+    end: "1%,99%"
+# Dragging must not pick the card up.
+- assertNotVisible:
+    id: "card-close-button"
+# It stayed where it was dropped, inside the table and on top: a tap there opens it.
+- tapOn:
+    point: "5%,75%"
+- extendedWaitUntil:
+    visible:
+      id: "card-close-button"
+    timeout: 10000
+- assertVisible: ".*${output.dragged}.*"
+- tapOn:
+    id: "card-close-button"
+- runFlow: common/card-is-down.yaml
+
+# Dealing again replaces the unpinned card (it does not keep its dragged spot). By name, so it needs a
+# fourth deal without repeats from the 60 cards: true for 10 to 15 cards a deal and for 20 to 30 (20 on
+# the API 35 phone, 24 on the tablet), not for 16 to 19.
+- tapOn:
+    id: "table-deck"
+- runFlow: common/deal-settled.yaml
+- assertVisible:
+    id: "table-card-9"
+- assertNotVisible: "${output.dragged}.*, Soccer.*"

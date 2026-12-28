@@ -26,16 +26,24 @@
   },
   "teams": [
     {
-      "team_id": "Q1156579",
-      "team_name": "Erbil SC",
-      "kind": "club",
-      "loan": false,
-      "stats": {}
-    },
-    {
       "team_id": "Q186243",
       "team_name": "Iraq men's national football team",
       "kind": "national",
+      "loan": false,
+      "stats": {
+        "appearances": 17,
+        "goals": 1
+      },
+      "start": "2024",
+      "source": "infobox",
+      "as_of": "2026-07-27",
+      "source_url": "https://en.wikipedia.org/wiki/Akam_Hashim",
+      "revid": 1387400971
+    },
+    {
+      "team_id": "Q1156579",
+      "team_name": "Erbil SC",
+      "kind": "club",
       "loan": false,
       "stats": {}
     }
@@ -114,5 +122,6 @@
     "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
   },
   "team": "Iraq",
-  "squad_number": 5
+  "squad_number": 5,
+  "stats_revid": 1387400971
 }

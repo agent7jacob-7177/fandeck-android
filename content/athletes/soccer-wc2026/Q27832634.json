@@ -27,16 +27,24 @@
   },
   "teams": [
     {
-      "team_id": "Q19518",
-      "team_name": "Toulouse FC",
-      "kind": "club",
-      "loan": false,
-      "stats": {}
-    },
-    {
       "team_id": "Q175145",
       "team_name": "Ivory Coast men's national football team",
       "kind": "national",
+      "loan": false,
+      "stats": {
+        "appearances": 65,
+        "goals": 12
+      },
+      "start": "2015",
+      "source": "infobox",
+      "as_of": "2026-11-17",
+      "source_url": "https://en.wikipedia.org/wiki/Ibrahim_Sangar%C3%A9_(Ivorian_footballer)",
+      "revid": 1390934041
+    },
+    {
+      "team_id": "Q19518",
+      "team_name": "Toulouse FC",
+      "kind": "club",
       "loan": false,
       "stats": {}
     },
@@ -172,5 +180,6 @@
     "as_of": "2026-11-17",
     "source_url": "https://en.wikipedia.org/wiki/Ibrahim_Sangar%C3%A9_(Ivorian_footballer)#Career_statistics",
     "revid": 1390934041
-  }
+  },
+  "stats_revid": 1390934041
 }

@@ -1,0 +1,112 @@
+appId: com.code7.fandeck
+name: "R7 Interests: personalised deal, explanation, reset"
+tags:
+  - full
+---
+- runFlow: common/launch-clean.yaml
+
+# Open three cards, keeping each up for more than 5 s, and pin the first one.
+- tapOn:
+    id: "table-card-0"
+- extendedWaitUntil:
+    visible:
+      id: "card-pin-button"
+    timeout: 10000
+- tapOn:
+    id: "card-pin-button"
+- runFlow:
+    when:
+      true: ${typeof PERMISSION_PROMPT === 'undefined'}
+    commands:
+      - extendedWaitUntil:
+          visible: "Allow"
+          timeout: 20000
+      - tapOn: "Allow"
+- extendedWaitUntil:
+    visible: "never-shown-just-waiting"
+    timeout: 6000
+    optional: true
+- tapOn:
+    id: "card-close-button"
+- runFlow: common/card-is-down.yaml
+
+- tapOn:
+    id: "table-card-1"
+- extendedWaitUntil:
+    visible:
+      id: "card-close-button"
+    timeout: 10000
+- extendedWaitUntil:
+    visible: "never-shown-just-waiting"
+    timeout: 6000
+    optional: true
+- tapOn:
+    id: "card-close-button"
+- runFlow: common/card-is-down.yaml
+
+- tapOn:
+    id: "table-card-2"
+- extendedWaitUntil:
+    visible:
+      id: "card-close-button"
+    timeout: 10000
+- extendedWaitUntil:
+    visible: "never-shown-just-waiting"
+    timeout: 6000
+    optional: true
+- tapOn:
+    id: "card-close-button"
+- runFlow: common/card-is-down.yaml
+
+# Deal again: the "Dealt for you" banner and wildcard tags appear.
+- tapOn:
+    id: "table-deck"
+- runFlow: common/deal-settled.yaml
+- assertVisible: "Dealt for you"
+- assertVisible: "Why these?"
+- assertVisible: ".*, wildcard.*"
+
+# Open "Why these?", check the explanation sheet, and close it.
+- tapOn: "Why these?"
+- extendedWaitUntil:
+    visible: "Why these cards?"
+    timeout: 10000
+- assertVisible: "Each deal"
+- assertVisible: "Reset interests"
+- tapOn: "Done"
+- extendedWaitUntil:
+    notVisible: "Why these cards?"
+    timeout: 10000
+
+# Hide the banner and verify the choice survives a force-stop restart.
+- tapOn:
+    id: "interest-banner-hide-button"
+- assertNotVisible: "Dealt for you"
+- stopApp
+- launchApp:
+    stopApp: true
+- extendedWaitUntil:
+    visible:
+      id: "table-card-0"
+    timeout: 30000
+- runFlow: common/deal-settled.yaml
+- assertNotVisible: "Dealt for you"
+
+# Bring the banner back from the overflow menu.
+- tapOn:
+    id: "table-overflow-button"
+- tapOn: "Show Dealt for you"
+- extendedWaitUntil:
+    visible: "Dealt for you"
+    timeout: 10000
+
+# Reset interests and deal again: no banner, no wildcards, but pins stay.
+- tapOn:
+    id: "table-overflow-button"
+- tapOn: "Reset interests"
+- tapOn:
+    id: "table-deck"
+- runFlow: common/deal-settled.yaml
+- assertNotVisible: "Dealt for you"
+- assertNotVisible: ".*, wildcard.*"
+- assertVisible: ".*, pinned, alerts on.*"

@@ -20,12 +20,30 @@
   },
   "teams": [
     {
+      "team_id": "Q170327",
+      "team_name": "South Africa men's national association football team",
+      "kind": "national",
+      "start": "2025",
+      "loan": false,
+      "stats": {
+        "appearances": 15,
+        "goals": 1
+      },
+      "source": "infobox",
+      "as_of": "2026-06-29",
+      "source_url": "https://en.wikipedia.org/wiki/Mbekezeli_Mbokazi",
+      "revid": 1392938167
+    },
+    {
       "team_id": "Q308683",
       "team_name": "Chicago Fire FC",
       "kind": "club",
       "start": "2026",
       "loan": false,
-      "stats": {}
+      "stats": {
+        "appearances": 20,
+        "goals": 0
+      }
     }
   ],
   "awards": [],
@@ -149,5 +167,6 @@
     "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
   },
   "team": "South Africa",
-  "squad_number": 14
+  "squad_number": 14,
+  "stats_revid": 1392938167
 }

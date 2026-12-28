@@ -44,7 +44,10 @@
       "kind": "club",
       "start": "2015",
       "loan": false,
-      "stats": {}
+      "stats": {
+        "appearances": 333,
+        "goals": 42
+      }
     },
     {
       "team_id": "Q18378129",
@@ -76,7 +79,10 @@
       "kind": "national",
       "start": "2017",
       "loan": false,
-      "stats": {}
+      "stats": {
+        "appearances": 47,
+        "goals": 0
+      }
     }
   ],
   "awards": [],
@@ -191,5 +197,6 @@
     "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
   },
   "team": "United States",
-  "squad_number": 15
+  "squad_number": 15,
+  "stats_revid": 1391919171
 }

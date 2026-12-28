@@ -27,16 +27,24 @@
   },
   "teams": [
     {
-      "team_id": "Q630279",
-      "team_name": "Sanfrecce Hiroshima",
-      "kind": "club",
-      "loan": false,
-      "stats": {}
-    },
-    {
       "team_id": "Q170566",
       "team_name": "Japan men's national football team",
       "kind": "national",
+      "loan": false,
+      "stats": {
+        "appearances": 11,
+        "goals": 0
+      },
+      "start": "2019",
+      "source": "infobox",
+      "as_of": "2025-09-09",
+      "source_url": "https://en.wikipedia.org/wiki/Keisuke_%C5%8Csako",
+      "revid": 1388769349
+    },
+    {
+      "team_id": "Q630279",
+      "team_name": "Sanfrecce Hiroshima",
+      "kind": "club",
       "loan": false,
       "stats": {}
     }
@@ -148,5 +156,6 @@
     "as_of": "2026-05-17",
     "source_url": "https://en.wikipedia.org/wiki/Keisuke_%C5%8Csako#Career_statistics",
     "revid": 1388769349
-  }
+  },
+  "stats_revid": 1388769349
 }
