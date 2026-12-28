@@ -237,6 +237,8 @@ class AthleteMapperTest {
         assertEquals(TeamKind.YOUTH, AthleteMapper.teamKind("Turkey A2 national football team"))
         assertEquals(TeamKind.YOUTH, AthleteMapper.teamKind("England national association football C team"))
         assertEquals(TeamKind.YOUTH, AthleteMapper.teamKind("Germany national football B team"))
+        assertEquals(TeamKind.YOUTH, AthleteMapper.teamKind("Turkey national youth football team"))
+        assertEquals(TeamKind.YOUTH, AthleteMapper.teamKind("Denmark League XI national football team"))
 
         // Senior national sides that must stay national
         assertEquals(TeamKind.NATIONAL, AthleteMapper.teamKind("Brazil men's national football team"))

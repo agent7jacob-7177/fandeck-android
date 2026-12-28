@@ -22,7 +22,7 @@ LINK_PROPS = {
 LABEL_PROPS = ("P19", "P27", "P1532", "P413", "P54", "P166")
 YOUTH = re.compile(r"under-\d+|\bU-?\d{2}\b", re.IGNORECASE)
 NATIONAL = re.compile(r"\bnational\b", re.IGNORECASE)
-NON_SENIOR_NATIONAL = re.compile(r"\b(?:B|C|A2)\b|\bA['’](?!\w)")
+NON_SENIOR_NATIONAL = re.compile(r"\b(?:B|C|A2|youth|League XI)\b|\bA['’](?!\w)")
 METRE, CENTIMETRE = "Q11573", "Q174728"
 
 

@@ -43,7 +43,7 @@ object AthleteMapper {
 
     private val youth = Regex("""under-\d+|\bU-?\d{2}\b""", RegexOption.IGNORE_CASE)
     private val national = Regex("""\bnational\b""", RegexOption.IGNORE_CASE)
-    private val nonSeniorNational = Regex("""\b(?:B|C|A2)\b|\bA['’](?!\w)""")
+    private val nonSeniorNational = Regex("""\b(?:B|C|A2|youth|League XI)\b|\bA['’](?!\w)""")
     private val allowedLicence =
         Regex(
             """^(CC BY(-SA)? \d(\.\d)?( [a-z-]+)?|CC0( \d\.\d)?|Public domain|PD.*)$""",

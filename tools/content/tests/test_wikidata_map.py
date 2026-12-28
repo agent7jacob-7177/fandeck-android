@@ -87,6 +87,8 @@ def test_team_kind_from_label():
     assert wm.team_kind("Turkey A2 national football team") == "youth"
     assert wm.team_kind("England national association football C team") == "youth"
     assert wm.team_kind("Germany national football B team") == "youth"
+    assert wm.team_kind("Turkey national youth football team") == "youth"
+    assert wm.team_kind("Denmark League XI national football team") == "youth"
 
     # Senior national sides that must stay national
     assert wm.team_kind("Brazil men's national football team") == "national"
