@@ -25,7 +25,11 @@
       "kind": "club",
       "start": "2018-07-01",
       "loan": false,
-      "stats": {}
+      "stats": {
+        "appearances": 81,
+        "goals": 4
+      },
+      "end": "2024"
     },
     {
       "team_id": "Q666010",
@@ -33,7 +37,22 @@
       "kind": "club",
       "start": "2020-08-21",
       "loan": true,
-      "stats": {}
+      "stats": {
+        "appearances": 35,
+        "goals": 2
+      },
+      "end": "2021"
+    },
+    {
+      "team_id": "Q101959",
+      "team_name": "Borussia Mönchengladbach",
+      "kind": "club",
+      "start": "2024",
+      "loan": false,
+      "stats": {
+        "appearances": 70,
+        "goals": 3
+      }
     }
   ],
   "awards": [],
@@ -115,5 +134,6 @@
     "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
   },
   "team": "Borussia Mönchengladbach",
-  "squad_number": 16
+  "squad_number": 16,
+  "stats_revid": 1393364220
 }

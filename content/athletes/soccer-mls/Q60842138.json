@@ -26,17 +26,46 @@
   },
   "teams": [
     {
+      "team_id": "Q214940",
+      "team_name": "Estudiantes de La Plata",
+      "kind": "club",
+      "loan": false,
+      "stats": {
+        "appearances": 17,
+        "goals": 1
+      },
+      "start": "2019",
+      "end": "2022"
+    },
+    {
+      "team_id": "Q80897",
+      "team_name": "Club Atlético Colón",
+      "kind": "club",
+      "start": "2021",
+      "loan": true,
+      "stats": {
+        "appearances": 29,
+        "goals": 0
+      },
+      "end": "2021"
+    },
+    {
+      "team_id": "Q276533",
+      "team_name": "Racing Club",
+      "kind": "club",
+      "start": "2022",
+      "loan": false,
+      "stats": {
+        "appearances": 110,
+        "goals": 10
+      },
+      "end": "2025"
+    },
+    {
       "team_id": "Q16844931",
       "team_name": "Inter Miami CF",
       "kind": "club",
       "start": "2026",
-      "loan": false,
-      "stats": {}
-    },
-    {
-      "team_id": "Q214940",
-      "team_name": "Estudiantes de La Plata",
-      "kind": "club",
       "loan": false,
       "stats": {}
     }
@@ -137,5 +166,6 @@
     "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
   },
   "team": "Inter Miami CF",
-  "squad_number": 4
+  "squad_number": 4,
+  "stats_revid": 1384905852
 }

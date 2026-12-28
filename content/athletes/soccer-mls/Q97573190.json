@@ -20,17 +20,22 @@
   },
   "teams": [
     {
+      "team_id": "Q21071146",
+      "team_name": "Reno 1868 FC",
+      "kind": "club",
+      "loan": false,
+      "stats": {
+        "appearances": 12,
+        "goals": 2
+      },
+      "start": "2020",
+      "end": "2020"
+    },
+    {
       "team_id": "Q575370",
       "team_name": "San Jose Earthquakes",
       "kind": "club",
       "start": "2021",
-      "loan": false,
-      "stats": {}
-    },
-    {
-      "team_id": "Q21071146",
-      "team_name": "Reno 1868 FC",
-      "kind": "club",
       "loan": false,
       "stats": {}
     },
@@ -141,5 +146,6 @@
     "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
   },
   "team": "San Jose Earthquakes",
-  "squad_number": 28
+  "squad_number": 28,
+  "stats_revid": 1391307174
 }

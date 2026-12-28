@@ -31,14 +31,35 @@
       "team_name": "VfL Bochum",
       "kind": "club",
       "loan": false,
-      "stats": {}
+      "stats": {
+        "appearances": 0,
+        "goals": 0
+      },
+      "start": "2022",
+      "end": "2022"
     },
     {
       "team_id": "Q102720",
       "team_name": "Hertha BSC",
       "kind": "club",
       "loan": false,
-      "stats": {}
+      "stats": {
+        "appearances": 88,
+        "goals": 0
+      },
+      "start": "2023",
+      "end": "2026"
+    },
+    {
+      "team_id": "Q134241",
+      "team_name": "Feyenoord Rotterdam",
+      "kind": "club",
+      "start": "2026",
+      "loan": false,
+      "stats": {
+        "appearances": 11,
+        "goals": 0
+      }
     }
   ],
   "awards": [],
@@ -143,5 +164,6 @@
     "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
   },
   "team": "Feyenoord",
-  "squad_number": 1
+  "squad_number": 1,
+  "stats_revid": 1385509093
 }

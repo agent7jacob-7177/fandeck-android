@@ -27,17 +27,46 @@
   },
   "teams": [
     {
+      "team_id": "Q217233",
+      "team_name": "Stabæk Fotball",
+      "kind": "club",
+      "loan": false,
+      "stats": {
+        "appearances": 111,
+        "goals": 7
+      },
+      "start": "2016",
+      "end": "2020"
+    },
+    {
+      "team_id": "Q18232",
+      "team_name": "KAA Gent",
+      "kind": "club",
+      "start": "2020",
+      "loan": false,
+      "stats": {
+        "appearances": 66,
+        "goals": 2
+      },
+      "end": "2023"
+    },
+    {
+      "team_id": "Q105254",
+      "team_name": "1. FSV Mainz 05",
+      "kind": "club",
+      "start": "2023",
+      "loan": false,
+      "stats": {
+        "appearances": 67,
+        "goals": 3
+      },
+      "end": "2026"
+    },
+    {
       "team_id": "Q308683",
       "team_name": "Chicago Fire FC",
       "kind": "club",
       "start": "2026",
-      "loan": false,
-      "stats": {}
-    },
-    {
-      "team_id": "Q217233",
-      "team_name": "Stabæk Fotball",
-      "kind": "club",
       "loan": false,
       "stats": {}
     },
@@ -161,5 +190,6 @@
     "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
   },
   "team": "Chicago Fire FC",
-  "squad_number": 21
+  "squad_number": 21,
+  "stats_revid": 1386326012
 }

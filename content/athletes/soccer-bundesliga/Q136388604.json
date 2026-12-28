@@ -20,31 +20,46 @@
   },
   "teams": [
     {
-      "team_id": "Q1309485",
-      "team_name": "Eintracht Frankfurt",
-      "kind": "club",
-      "start": "2026",
-      "loan": false,
-      "stats": {}
-    },
-    {
       "team_id": "Q16344",
       "team_name": "A.C. Perugia Calcio",
       "kind": "club",
       "loan": false,
-      "stats": {}
+      "stats": {
+        "appearances": 1,
+        "goals": 0
+      },
+      "start": "2023",
+      "end": "2023"
     },
     {
       "team_id": "Q21175456",
       "team_name": "FC Gießen",
       "kind": "club",
       "loan": false,
-      "stats": {}
+      "stats": {
+        "appearances": 19,
+        "goals": 6
+      },
+      "start": "2024",
+      "end": "2024"
     },
     {
       "team_id": "Q692691",
       "team_name": "SV Elversberg",
       "kind": "club",
+      "loan": false,
+      "stats": {
+        "appearances": 21,
+        "goals": 12
+      },
+      "start": "2025",
+      "end": "2025"
+    },
+    {
+      "team_id": "Q1309485",
+      "team_name": "Eintracht Frankfurt",
+      "kind": "club",
+      "start": "2026",
       "loan": false,
       "stats": {}
     }
@@ -180,5 +195,6 @@
     "as_of": "2026-12-19",
     "source_url": "https://en.wikipedia.org/wiki/Younes_Ebnoutalib#Career_statistics",
     "revid": 1392933662
-  }
+  },
+  "stats_revid": 1392933662
 }

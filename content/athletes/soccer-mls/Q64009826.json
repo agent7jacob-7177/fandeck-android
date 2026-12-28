@@ -27,17 +27,46 @@
   },
   "teams": [
     {
+      "team_id": "Q201360",
+      "team_name": "Grasshopper Club Zürich",
+      "kind": "club",
+      "loan": false,
+      "stats": {
+        "appearances": 66,
+        "goals": 3
+      },
+      "start": "2018",
+      "end": "2022"
+    },
+    {
+      "team_id": "Q867921",
+      "team_name": "Livingston F.C.",
+      "kind": "club",
+      "start": "2021",
+      "loan": true,
+      "stats": {
+        "appearances": 4,
+        "goals": 0
+      },
+      "end": "2021"
+    },
+    {
+      "team_id": "Q193377",
+      "team_name": "Stade Malherbe Caen",
+      "kind": "club",
+      "start": "2022",
+      "loan": false,
+      "stats": {
+        "appearances": 47,
+        "goals": 2
+      },
+      "end": "2024"
+    },
+    {
       "team_id": "Q78944434",
       "team_name": "Charlotte FC",
       "kind": "club",
       "start": "2024",
-      "loan": false,
-      "stats": {}
-    },
-    {
-      "team_id": "Q201360",
-      "team_name": "Grasshopper Club Zürich",
-      "kind": "club",
       "loan": false,
       "stats": {}
     }
@@ -129,5 +158,6 @@
     "approved_by": "Opus spot check, task 830"
   },
   "team": "Charlotte FC",
-  "squad_number": 28
+  "squad_number": 28,
+  "stats_revid": 1385890195
 }

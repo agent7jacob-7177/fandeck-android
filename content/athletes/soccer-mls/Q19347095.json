@@ -26,17 +26,70 @@
   },
   "teams": [
     {
+      "team_id": "Q218282",
+      "team_name": "San Lorenzo de Almagro",
+      "kind": "club",
+      "loan": false,
+      "stats": {
+        "appearances": 7,
+        "goals": 0
+      },
+      "start": "2016",
+      "end": "2019"
+    },
+    {
+      "team_id": "Q1773830",
+      "team_name": "Club Atlético Patronato",
+      "kind": "club",
+      "start": "2019",
+      "loan": true,
+      "stats": {
+        "appearances": 10,
+        "goals": 3
+      },
+      "end": "2019"
+    },
+    {
+      "team_id": "Q13408349",
+      "team_name": "Atletico de San Luis",
+      "kind": "club",
+      "start": "2019",
+      "loan": false,
+      "stats": {
+        "appearances": 90,
+        "goals": 31
+      },
+      "end": "2022"
+    },
+    {
+      "team_id": "Q8701",
+      "team_name": "Atlético Madrid",
+      "kind": "club",
+      "start": "2022",
+      "loan": false,
+      "stats": {
+        "appearances": 0,
+        "goals": 0
+      },
+      "end": "2022"
+    },
+    {
+      "team_id": "Q768253",
+      "team_name": "Club de Fútbol Monterrey",
+      "kind": "club",
+      "start": "2022",
+      "loan": false,
+      "stats": {
+        "appearances": 114,
+        "goals": 50
+      },
+      "end": "2026"
+    },
+    {
       "team_id": "Q16844931",
       "team_name": "Inter Miami CF",
       "kind": "club",
       "start": "2026",
-      "loan": false,
-      "stats": {}
-    },
-    {
-      "team_id": "Q218282",
-      "team_name": "San Lorenzo de Almagro",
-      "kind": "club",
       "loan": false,
       "stats": {}
     }
@@ -151,5 +204,6 @@
     "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
   },
   "team": "Inter Miami CF",
-  "squad_number": 19
+  "squad_number": 19,
+  "stats_revid": 1385208634
 }

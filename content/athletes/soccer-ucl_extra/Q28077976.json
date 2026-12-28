@@ -27,17 +27,46 @@
   },
   "teams": [
     {
+      "team_id": "Q328658",
+      "team_name": "Le Havre AC",
+      "kind": "club",
+      "loan": false,
+      "stats": {
+        "appearances": 59,
+        "goals": 6
+      },
+      "start": "2016",
+      "end": "2019"
+    },
+    {
+      "team_id": "Q19521",
+      "team_name": "AS Saint-Étienne",
+      "kind": "club",
+      "start": "2019",
+      "loan": false,
+      "stats": {
+        "appearances": 61,
+        "goals": 3
+      },
+      "end": "2022"
+    },
+    {
+      "team_id": "Q18661",
+      "team_name": "Middlesbrough F.C.",
+      "kind": "club",
+      "start": "2020",
+      "loan": true,
+      "stats": {
+        "appearances": 8,
+        "goals": 0
+      },
+      "end": "2020"
+    },
+    {
       "team_id": "Q201584",
       "team_name": "AEK Athens F.C.",
       "kind": "club",
       "start": "2022-08-18",
-      "loan": false,
-      "stats": {}
-    },
-    {
-      "team_id": "Q328658",
-      "team_name": "Le Havre AC",
-      "kind": "club",
       "loan": false,
       "stats": {}
     }
@@ -136,5 +165,6 @@
     "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
   },
   "team": "AEK Athens",
-  "squad_number": 2
+  "squad_number": 2,
+  "stats_revid": 1393032757
 }

@@ -23,25 +23,39 @@
       "team_name": "UD Barbastro",
       "kind": "club",
       "loan": false,
-      "stats": {}
+      "stats": {
+        "appearances": 1,
+        "goals": 0
+      },
+      "start": "2021",
+      "end": "2021"
     },
     {
       "team_id": "Q1839745",
       "team_name": "Club San Ignacio",
       "kind": "club",
       "loan": false,
-      "stats": {}
-    },
-    {
-      "team_id": "Q5260721",
-      "team_name": "Deportivo Alavés B",
-      "kind": "club",
-      "loan": false,
-      "stats": {}
+      "stats": {
+        "appearances": 36,
+        "goals": 1
+      },
+      "start": "2021",
+      "end": "2022"
     },
     {
       "team_id": "Q223620",
       "team_name": "Deportivo Alavés",
+      "kind": "club",
+      "loan": false,
+      "stats": {
+        "appearances": 0,
+        "goals": 0
+      },
+      "start": "2023"
+    },
+    {
+      "team_id": "Q5260721",
+      "team_name": "Deportivo Alavés B",
       "kind": "club",
       "loan": false,
       "stats": {}
@@ -139,5 +153,6 @@
     "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
   },
   "team": "Alavés",
-  "squad_number": 24
+  "squad_number": 24,
+  "stats_revid": 1385267149
 }

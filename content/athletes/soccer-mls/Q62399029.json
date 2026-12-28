@@ -20,17 +20,58 @@
   },
   "teams": [
     {
+      "team_id": "Q188277",
+      "team_name": "Cruzeiro E.C.",
+      "kind": "club",
+      "loan": false,
+      "stats": {
+        "appearances": 57,
+        "goals": 1
+      },
+      "start": "2020",
+      "end": "2022"
+    },
+    {
+      "team_id": "Q1133475",
+      "team_name": "Guarani Futebol Clube",
+      "kind": "club",
+      "start": "2022",
+      "loan": true,
+      "stats": {
+        "appearances": 24,
+        "goals": 3
+      },
+      "end": "2022"
+    },
+    {
+      "team_id": "Q1387855",
+      "team_name": "F.C. Vizela",
+      "kind": "club",
+      "start": "2022",
+      "loan": false,
+      "stats": {
+        "appearances": 48,
+        "goals": 4
+      },
+      "end": "2024"
+    },
+    {
+      "team_id": "Q740637",
+      "team_name": "C.D. Santa Clara",
+      "kind": "club",
+      "start": "2024",
+      "loan": false,
+      "stats": {
+        "appearances": 38,
+        "goals": 0
+      },
+      "end": "2026"
+    },
+    {
       "team_id": "Q327238",
       "team_name": "Toronto FC",
       "kind": "club",
       "start": "2026",
-      "loan": false,
-      "stats": {}
-    },
-    {
-      "team_id": "Q188277",
-      "team_name": "Cruzeiro E.C.",
-      "kind": "club",
       "loan": false,
       "stats": {}
     }
@@ -144,5 +185,6 @@
     "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
   },
   "team": "Toronto FC",
-  "squad_number": 3
+  "squad_number": 3,
+  "stats_revid": 1391018327
 }

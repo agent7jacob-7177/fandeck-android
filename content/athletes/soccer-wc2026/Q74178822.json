@@ -28,6 +28,30 @@
   },
   "teams": [
     {
+      "team_id": "Q104770",
+      "team_name": "1. FC Köln",
+      "kind": "club",
+      "loan": false,
+      "stats": {
+        "appearances": 43,
+        "goals": 3
+      },
+      "start": "2019",
+      "end": "2021"
+    },
+    {
+      "team_id": "Q180305",
+      "team_name": "AS Monaco FC",
+      "kind": "club",
+      "loan": false,
+      "stats": {
+        "appearances": 84,
+        "goals": 1
+      },
+      "start": "2021",
+      "end": "2025"
+    },
+    {
       "team_id": "Q207441",
       "team_name": "Senegal men's national association football team",
       "kind": "national",
@@ -44,18 +68,27 @@
       "revid": 1391189670
     },
     {
-      "team_id": "Q104770",
-      "team_name": "1. FC Köln",
+      "team_id": "Q495299",
+      "team_name": "Galatasaray S.K.",
       "kind": "club",
-      "loan": false,
-      "stats": {}
+      "start": "2024",
+      "loan": true,
+      "stats": {
+        "appearances": 17,
+        "goals": 0
+      },
+      "end": "2025"
     },
     {
-      "team_id": "Q180305",
-      "team_name": "AS Monaco FC",
+      "team_id": "Q495299",
+      "team_name": "Galatasaray S.K.",
       "kind": "club",
+      "start": "2025",
       "loan": false,
-      "stats": {}
+      "stats": {
+        "appearances": 25,
+        "goals": 0
+      }
     }
   ],
   "awards": [],
@@ -184,5 +217,6 @@
     "as_of": "2026-05-17",
     "source_url": "https://en.wikipedia.org/wiki/Ismail_Jakobs#Career_statistics",
     "revid": 1391189670
-  }
+  },
+  "stats_revid": 1391189670
 }

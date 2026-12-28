@@ -20,17 +20,58 @@
   },
   "teams": [
     {
+      "team_id": "Q318307",
+      "team_name": "Club Atlético Rosario Central",
+      "kind": "club",
+      "loan": false,
+      "stats": {
+        "appearances": 45,
+        "goals": 1
+      },
+      "start": "2016",
+      "end": "2022"
+    },
+    {
+      "team_id": "Q1387105",
+      "team_name": "FC Famalicão",
+      "kind": "club",
+      "start": "2020",
+      "loan": true,
+      "stats": {
+        "appearances": 15,
+        "goals": 0
+      },
+      "end": "2021"
+    },
+    {
+      "team_id": "Q757470",
+      "team_name": "Atlético Tucumán",
+      "kind": "club",
+      "start": "2021",
+      "loan": true,
+      "stats": {
+        "appearances": 53,
+        "goals": 2
+      },
+      "end": "2022"
+    },
+    {
+      "team_id": "Q757470",
+      "team_name": "Atlético Tucumán",
+      "kind": "club",
+      "start": "2023",
+      "loan": false,
+      "stats": {
+        "appearances": 59,
+        "goals": 2
+      },
+      "end": "2024"
+    },
+    {
       "team_id": "Q19828435",
       "team_name": "Minnesota United FC",
       "kind": "club",
       "start": "2024",
-      "loan": false,
-      "stats": {}
-    },
-    {
-      "team_id": "Q318307",
-      "team_name": "Club Atlético Rosario Central",
-      "kind": "club",
       "loan": false,
       "stats": {}
     }
@@ -132,5 +173,6 @@
     "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
   },
   "team": "Minnesota United FC",
-  "squad_number": 26
+  "squad_number": 26,
+  "stats_revid": 1385221039
 }

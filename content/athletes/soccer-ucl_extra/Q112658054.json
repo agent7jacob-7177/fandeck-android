@@ -24,7 +24,59 @@
       "team_name": "AC Milan",
       "kind": "club",
       "loan": false,
-      "stats": {}
+      "stats": {
+        "appearances": 0,
+        "goals": 0
+      },
+      "start": "2023",
+      "end": "2025"
+    },
+    {
+      "team_id": "Q19498",
+      "team_name": "Sheffield Wednesday F.C.",
+      "kind": "club",
+      "start": "2023",
+      "loan": true,
+      "stats": {
+        "appearances": 9,
+        "goals": 0
+      },
+      "end": "2024"
+    },
+    {
+      "team_id": "Q6630",
+      "team_name": "Ascoli Calcio 1898 FC",
+      "kind": "club",
+      "start": "2024",
+      "loan": true,
+      "stats": {
+        "appearances": 10,
+        "goals": 0
+      },
+      "end": "2024"
+    },
+    {
+      "team_id": "Q6703",
+      "team_name": "Empoli FC",
+      "kind": "club",
+      "start": "2024",
+      "loan": true,
+      "stats": {
+        "appearances": 32,
+        "goals": 0
+      },
+      "end": "2025"
+    },
+    {
+      "team_id": "Q2739",
+      "team_name": "AS Roma",
+      "kind": "club",
+      "start": "2025",
+      "loan": false,
+      "stats": {
+        "appearances": 1,
+        "goals": 0
+      }
     }
   ],
   "awards": [],
@@ -139,5 +191,6 @@
     "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
   },
   "team": "Roma",
-  "squad_number": 32
+  "squad_number": 32,
+  "stats_revid": 1389359023
 }

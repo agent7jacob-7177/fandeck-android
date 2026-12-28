@@ -80,14 +80,6 @@
       }
     },
     {
-      "team_id": "Q2446294",
-      "team_name": "Norway national under-21 association football team",
-      "kind": "youth",
-      "start": "2015",
-      "loan": false,
-      "stats": {}
-    },
-    {
       "team_id": "Q3873528",
       "team_name": "Norway national under-19 association football team",
       "kind": "youth",
@@ -98,6 +90,14 @@
         "appearances": 5,
         "goals": 0
       }
+    },
+    {
+      "team_id": "Q2446294",
+      "team_name": "Norway national under-21 association football team",
+      "kind": "youth",
+      "start": "2015",
+      "loan": false,
+      "stats": {}
     },
     {
       "team_id": "Q19453",
@@ -132,7 +132,22 @@
       "kind": "club",
       "start": "2020-09-11",
       "loan": false,
-      "stats": {}
+      "stats": {
+        "appearances": 158,
+        "goals": 26
+      },
+      "end": "2026"
+    },
+    {
+      "team_id": "Q211177",
+      "team_name": "Viking FK",
+      "kind": "club",
+      "start": "2026",
+      "loan": false,
+      "stats": {
+        "appearances": 12,
+        "goals": 3
+      }
     }
   ],
   "awards": [],
@@ -224,5 +239,6 @@
     "approved_by": "Opus spot check, task 830"
   },
   "team": "Viking",
-  "squad_number": 16
+  "squad_number": 16,
+  "stats_revid": 1391935692
 }

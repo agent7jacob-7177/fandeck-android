@@ -24,7 +24,35 @@
       "team_name": "SV Lippstadt 08",
       "kind": "club",
       "loan": false,
-      "stats": {}
+      "stats": {
+        "appearances": 44,
+        "goals": 3
+      },
+      "start": "2018",
+      "end": "2019"
+    },
+    {
+      "team_id": "Q316865",
+      "team_name": "SC Preußen Münster",
+      "kind": "club",
+      "start": "2019",
+      "loan": false,
+      "stats": {
+        "appearances": 71,
+        "goals": 5
+      },
+      "end": "2022"
+    },
+    {
+      "team_id": "Q160532",
+      "team_name": "SC Paderborn 07",
+      "kind": "club",
+      "start": "2022",
+      "loan": false,
+      "stats": {
+        "appearances": 89,
+        "goals": 2
+      }
     }
   ],
   "awards": [],
@@ -108,5 +136,6 @@
     "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
   },
   "team": "SC Paderborn",
-  "squad_number": 33
+  "squad_number": 33,
+  "stats_revid": 1385583066
 }

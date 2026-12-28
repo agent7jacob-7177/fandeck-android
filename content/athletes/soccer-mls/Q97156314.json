@@ -27,6 +27,18 @@
   },
   "teams": [
     {
+      "team_id": "Q18157619",
+      "team_name": "Real Monarchs",
+      "kind": "club",
+      "loan": false,
+      "stats": {
+        "appearances": 53,
+        "goals": 5
+      },
+      "start": "2020",
+      "end": "2025"
+    },
+    {
       "team_id": "Q391353",
       "team_name": "Real Salt Lake",
       "kind": "club",
@@ -40,13 +52,6 @@
       "team_name": "CF Montréal",
       "kind": "club",
       "start": "2025",
-      "loan": false,
-      "stats": {}
-    },
-    {
-      "team_id": "Q18157619",
-      "team_name": "Real Monarchs",
-      "kind": "club",
       "loan": false,
       "stats": {}
     }
@@ -165,5 +170,6 @@
     "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
   },
   "team": "CF Montréal",
-  "squad_number": 19
+  "squad_number": 19,
+  "stats_revid": 1382026649
 }

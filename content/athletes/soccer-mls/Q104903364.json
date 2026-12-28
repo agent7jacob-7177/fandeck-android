@@ -27,17 +27,46 @@
   },
   "teams": [
     {
+      "team_id": "Q221602",
+      "team_name": "AIK Fotboll",
+      "kind": "club",
+      "loan": false,
+      "stats": {
+        "appearances": 49,
+        "goals": 12
+      },
+      "start": "2023",
+      "end": "2024"
+    },
+    {
+      "team_id": "Q2798",
+      "team_name": "Udinese Calcio",
+      "kind": "club",
+      "start": "2024",
+      "loan": false,
+      "stats": {
+        "appearances": 23,
+        "goals": 0
+      },
+      "end": "2026"
+    },
+    {
+      "team_id": "Q2674",
+      "team_name": "Palermo F.C.",
+      "kind": "club",
+      "start": "2026",
+      "loan": true,
+      "stats": {
+        "appearances": 8,
+        "goals": 0
+      },
+      "end": "2026"
+    },
+    {
       "team_id": "Q196107",
       "team_name": "Vancouver Whitecaps FC",
       "kind": "club",
       "start": "2026",
-      "loan": false,
-      "stats": {}
-    },
-    {
-      "team_id": "Q221602",
-      "team_name": "AIK Fotboll",
-      "kind": "club",
       "loan": false,
       "stats": {}
     }
@@ -158,5 +187,6 @@
     "as_of": "2026-10-06",
     "source_url": "https://en.wikipedia.org/wiki/Rui_Modesto#Career_statistics",
     "revid": 1392573209
-  }
+  },
+  "stats_revid": 1392573209
 }

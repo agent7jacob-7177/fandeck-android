@@ -25,14 +25,22 @@
       "kind": "club",
       "start": "2024-03-22",
       "loan": false,
-      "stats": {}
+      "stats": {
+        "appearances": 42,
+        "goals": 1
+      },
+      "end": "2026"
     },
     {
       "team_id": "Q97905908",
       "team_name": "Eintracht Frankfurt",
       "kind": "club",
       "loan": false,
-      "stats": {}
+      "stats": {
+        "appearances": 9,
+        "goals": 0
+      },
+      "start": "2026"
     }
   ],
   "awards": [],
@@ -135,5 +143,6 @@
     "checked_by": "machine check (check_extra.py) after quote match + local-model support check"
   },
   "team": "Eintracht Frankfurt",
-  "squad_number": 26
+  "squad_number": 26,
+  "stats_revid": 1392934096
 }

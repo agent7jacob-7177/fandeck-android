@@ -63,19 +63,19 @@
       }
     },
     {
-      "team_id": "Q6587944",
-      "team_name": "Iran national under-20 football team",
-      "kind": "youth",
-      "start": "2014",
-      "loan": false,
-      "stats": {}
-    },
-    {
       "team_id": "Q8701",
       "team_name": "Atlético Madrid",
       "kind": "club",
       "start": "2014",
       "end": "2015",
+      "loan": false,
+      "stats": {}
+    },
+    {
+      "team_id": "Q6587944",
+      "team_name": "Iran national under-20 football team",
+      "kind": "youth",
+      "start": "2014",
       "loan": false,
       "stats": {}
     },
@@ -105,7 +105,11 @@
       "kind": "club",
       "start": "2017",
       "loan": true,
-      "stats": {}
+      "stats": {
+        "appearances": 11,
+        "goals": 0
+      },
+      "end": "2017"
     },
     {
       "team_id": "Q274642",
