@@ -83,8 +83,13 @@ def _numbers(row: dict) -> dict:
     return {"appearances": row["apps"], "goals": row["goals"]}
 
 
+def _loan(spell: dict, row: dict) -> bool:
+    """Wikidata often has no word about a loan; the infobox row marks it."""
+    return bool(spell.get("loan") or row["loan"])
+
+
 def plan(athlete: dict, box: dict, year: int, items: dict, names: dict, labels: dict) -> dict:
-    """{"close": [(old spell, start, end, stats)], "add": [spell]} for a player who differs().
+    """{"close": [(old spell, start, end, stats, loan)], "add": [spell]} for a player who differs().
 
     An old spell without a start takes the row's, when its club has exactly one row and no other spell that year.
     """
@@ -116,7 +121,9 @@ def plan(athlete: dict, box: dict, year: int, items: dict, names: dict, labels: 
         stats = _numbers(row)
         if rt.lowered(spell.get("stats") or {}, stats):
             raise LeftAlone(f"{spell['team_name']}: the row has {stats}, fewer than the pack's {spell.get('stats')}")
-        close.append((copy.deepcopy(spell), spell.get("start") or start, end, stats))
+        if row["n"] in anchors:
+            raise LeftAlone(f"{row['team']} {row['years']}: two open spells of the pack fit this one row")
+        close.append((copy.deepcopy(spell), spell.get("start") or start, end, stats, _loan(spell, row)))
         anchors.append(row["n"])
 
     if not open_spells(athlete):
@@ -151,7 +158,7 @@ def plan(athlete: dict, box: dict, year: int, items: dict, names: dict, labels: 
             stats = _numbers(row)
             if rt.lowered(old.get("stats") or {}, stats):
                 raise LeftAlone(f"{row['team']}: the row has {stats}, fewer than the pack's {old.get('stats')}")
-            close.append((copy.deepcopy(old), start, old.get("end") or end, stats))
+            close.append((copy.deepcopy(old), start, old.get("end") or end, stats, _loan(old, row)))
             continue
         had = [t for t in same if _span(t) == (start, end or "") and t not in seen]
         if had:
@@ -192,9 +199,9 @@ def apply_plan(athlete: dict, change: dict) -> dict:
     """A copy with the plan applied to whatever of it is still missing."""
     out = copy.deepcopy(athlete)
     teams = out["teams"]
-    for old, start, end, stats in change["close"]:
+    for old, start, end, stats, loan in change["close"]:
         for t in [t for t in teams if _key(t) == _key(old) and (not t.get("start") or not t.get("end"))]:
-            t.update(start=start, stats=dict(stats))
+            t.update(start=start, stats=dict(stats), loan=loan)
             if end:
                 t["end"] = end
     for spell in change["add"]:
@@ -260,15 +267,15 @@ def override_entry(entry: dict | None, athlete: dict, change: dict, wiki: dict) 
                                               "end": None},
                     "stats": spell["stats"], **base, "note": "running spell (correct_clubs.py)"})
 
-    for old, start, end, stats in change["close"]:
+    for old, start, end, stats, loan in change["close"]:
         match = {k: old.get(k) for k in ("team_id", "kind", "start", "end")}
         note = "start, end and numbers from the infobox row (correct_clubs.py)"
         if end:
-            fields = {k: v for k, v in (("start", start), ("end", end)) if v != old.get(k)}
+            fields = {k: v for k, v in (("start", start), ("end", end), ("loan", loan)) if v != old.get(k)}
             ops.append({"op": "update", "match": match, "fields": fields, "stats": stats, **base, "note": note})
         else:
             # A running spell that gets its start: replaced, as validate_overrides() does not follow a changed start.
-            spell = {**old, "start": start, "stats": stats}
+            spell = {**old, "start": start, "stats": stats, "loan": loan}
             ops += [{"op": "remove", "match": match, **base, "note": note},
                     {"op": "add", "team": spell, **base, "note": note}]
             running(spell)

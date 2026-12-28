@@ -5,11 +5,11 @@
 | | Players |
 |---|---|
 | Soccer players in the packs, article read | 3681 |
-| Corrected | 611 |
-| Left alone | 1322 |
+| Corrected | 609 |
+| Left alone | 1324 |
 | Not examined: club open in the pack, no open senior row in the infobox | 49 |
 
-1581 spells added, 743 old spells given an end or a start. A second run changes nothing.
+1579 spells added, 739 old spells given an end or a start. A second run changes nothing.
 
 ## 20 random corrected players (seed 3071)
 
@@ -42,7 +42,7 @@ Spells are `years club appearances/goals`; `→` is a loan, `-` is not in the pa
 
 **Kevin Yakob** (Q58339004)
 - before: ?– BK Häcken -/-; ?– IFK Göteborg -/-; ?– Utsiktens BK -/-
-- after: 2018–2020 BK Häcken 3/1; 2020–2020 Utsiktens BK 9/3; 2021–2022 IFK Göteborg 38/6; 2022– Aarhus Gymnastikforening 50/7
+- after: 2018–2020 BK Häcken 3/1; 2020–2020 →Utsiktens BK 9/3; 2021–2022 IFK Göteborg 38/6; 2022– Aarhus Gymnastikforening 50/7
 - infobox: 2018–2020 BK Häcken 3/1; 2020 → Utsiktens BK (loan) 9/3; 2021–2022 IFK Göteborg 38/6; 2022– AGF 50/7
 
 **Sherel Floranus** (Q20972384)
@@ -194,6 +194,7 @@ Spells are `years club appearances/goals`; `→` is a loan, `-` is not in the pa
 | Alex Tóth | Q125570083 | the pack has no senior club at all: a missing career, not an out-of-date club |
 | Alexander Aravena | Q81840306 | open spell Portland Timbers: its row is not an earlier, finished one |
 | Alexander Bernhardsson | Q76591341 | career total does not fit: table has 186 league matches, infobox 210 |
+| Alexander Schlager | Q20745286 | → SV Grödig (loan) 2015–2016: two open spells of the pack fit this one row |
 | Alexandr Sojka | Q131432595 | the pack has no senior club at all: a missing career, not an out-of-date club |
 | Alexandre Alemão | Q47464997 | row 2019 → (loan): no link with a Wikidata item |
 | Alexandre Pierre | Q112623666 | the pack has no senior club at all: a missing career, not an out-of-date club |
@@ -362,7 +363,7 @@ Spells are `years club appearances/goals`; `→` is a loan, `-` is not in the pa
 | Costantino Favasuli | Q130295509 | 2 open club rows: Catanzaro, → Napoli (loan) |
 | Cristian Espinoza | Q17628109 | open spell Reno 1868 FC: 0 of 0 infobox rows of the club fit (the pack's spell has no start) |
 | Cristian Rivero | Q99539115 | the pack has no senior club at all: a missing career, not an out-of-date club |
-| Cristian Volpato | Q109924046 | card goals would be 12, all competitions 11 |
+| Cristian Volpato | Q109924046 | Roma 2021–2023: two open spells of the pack fit this one row |
 | Cyriaque Irié | Q133808438 | the pack has no senior club at all: a missing career, not an out-of-date club |
 | Cédric Kipré | Q33129919 | → Charleroi (loan): its item Q19585 is named Royal Charleroi S.C., which the watcher would not match |
 | César Huerta | Q50820392 | → Tapatío (loan): its item Q920604 is named C.D. Guadalajara Reserves and Academy, which the watcher would not match |
@@ -799,13 +800,13 @@ Spells are `years club appearances/goals`; `→` is a loan, `-` is not in the pa
 | Kento Shiogai | Q127388493 | career total does not fit: table has 67 league matches, infobox 61 |
 | Kenyel Michel | Q136932262 | the pack has no senior club at all: a missing career, not an out-of-date club |
 | Kepa Arrizabalaga | Q3195361 | open spell Basque Country regional football team: 0 of 0 infobox rows of the club fit starting 2026 |
-| Kevin | Q110056642 | the pack has no senior club at all: a missing career, not an out-of-date club |
 | Kevin Castaño | Q117289166 | 2 open club rows: River Plate, → Atlético Mineiro (loan) |
 | Kevin Felida | Q46709013 | open spell FC Den Bosch: 2 of 2 infobox rows of the club fit (the pack's spell has no start) |
 | Kevin Lomónaco | Q71734964 | the pack has no senior club at all: a missing career, not an out-of-date club |
 | Kevin Müller | Q1740225 | open spell VfB Stuttgart: 0 of 0 infobox rows of the club fit (the pack's spell has no start) |
 | Kevin Schade | Q103845834 | the pack has no senior club at all: a missing career, not an out-of-date club |
 | Kevin Stöger | Q86523 | open spell SV Ried: 0 of 0 infobox rows of the club fit (the pack's spell has no start) |
+| Kevin | Q110056642 | the pack has no senior club at all: a missing career, not an out-of-date club |
 | Khayal Aliyev | Q127417992 | the pack has no senior club at all: a missing career, not an out-of-date club |
 | Khulumani Ndamane | Q137299823 | the pack has no senior club at all: a missing career, not an out-of-date club |
 | Kieran Tierney | Q19888012 | a new spell and one of the pack are one club under two Wikidata items |
@@ -916,8 +917,8 @@ Spells are `years club appearances/goals`; `→` is a loan, `-` is not in the pa
 | Mark Travers | Q59913688 | open spell Shamrock Rovers F.C.: 0 of 0 infobox rows of the club fit (the pack's spell has no start) |
 | Marko Farji | Q126373302 | the pack has no senior club at all: a missing career, not an out-of-date club |
 | Marko Stamenic | Q102257634 | career total does not fit: table has 126 league matches, infobox 171 |
-| Marlon | Q17318574 | open spell FC Barcelona: 2 of 2 infobox rows of the club fit (the pack's spell has no start) |
 | Marlon Gomes | Q115729920 | the pack has no senior club at all: a missing career, not an out-of-date club |
+| Marlon | Q17318574 | open spell FC Barcelona: 2 of 2 infobox rows of the club fit (the pack's spell has no start) |
 | Maroan Sannadi | Q123439972 | open spell Lakua Kirol Elkartea: 0 of 0 infobox rows of the club fit starting 2007 |
 | Martim Neto | Q106475413 | the pack has no senior club at all: a missing career, not an out-of-date club |
 | Martin Adeline | Q110243714 | the pack has no senior club at all: a missing career, not an out-of-date club |
@@ -1031,6 +1032,7 @@ Spells are `years club appearances/goals`; `→` is a loan, `-` is not in the pa
 | Nathan Patterson | Q83264648 | career total does not fit: table has 63 league matches, infobox 70 |
 | Nathanaël Mbuku | Q66363768 | 2 open club rows: Augsburg, → Sint-Truiden (loan) |
 | Nathaniel Brown | Q122351097 | the pack has no senior club at all: a missing career, not an out-of-date club |
+| Nazar Domchak | Q136000514 | Karpaty Lviv 2025–2026: two open spells of the pack fit this one row |
 | Naël Kane | Q134549889 | the pack has no senior club at all: a missing career, not an out-of-date club |
 | Nediljko Labrović | Q99482523 | the pack has no senior club at all: a missing career, not an out-of-date club |
 | Nehuén Benedetti | Q124733549 | New York Red Bulls 2026–: the pack has 2025- |

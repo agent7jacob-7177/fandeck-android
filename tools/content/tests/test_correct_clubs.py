@@ -66,7 +66,24 @@ def test_an_undated_current_spell_is_dated_not_doubled():
     assert view(after)[2] == ("Q3", "2024", None, False, 40)
 
 
+def test_a_loan_row_marks_the_packs_spell_as_a_loan():
+    rows = [ROWS[0], ROWS[1], ("2018–2019", "→ [[Hull City A.F.C.|Hull City]] (loan)", 10, 0),
+            ("2024–", "[[Leeds United F.C.|Leeds United]]", 40, 2)]
+    player = athlete(spell("Q1", "Gillingham F.C.", "2014", "2016"), spell("Q2", "Brentford F.C.", "2016"),
+                     spell("Q3", "Hull City A.F.C."))
+    wiki = {"wikitext": wikitext(*rows), "revid": 7, "timestamp": "2026-12-28T00:00:00Z"}
+    items = {**CLUBS, "Leeds United F.C.": "Q4"}
+    names = {i: n for n, i in items.items()}
+    change = cc.correct(player, wiki, items, names, {})
+    after = cc.apply_plan(player, change)["teams"]
+    assert [(t["team_id"], t["loan"]) for t in after] == [("Q1", False), ("Q2", False), ("Q3", True), ("Q4", False)]
+    built = cc.apply_overrides(player, cc.override_entry(None, player, change, wiki))["teams"]
+    assert sorted(view(built), key=str) == sorted(view(after), key=str)
+
+
 @pytest.mark.parametrize("player, rows, reason", [
+    (athlete(spell("Q1", "Gillingham F.C.", "2014"), dict(spell("Q1", "Gillingham F.C.", "2014"), loan=True)), ROWS,
+     "two open spells of the pack fit this one row"),
     (athlete(spell("Q1", "Gillingham F.C.", "2013")), ROWS, "0 of 1 infobox rows"),
     (athlete(spell("Q1", "Gillingham F.C.")), [ROWS[0], ("2017–2018", ROWS[0][1], 3, 0), ROWS[3]], "2 of 2"),
     (athlete(spell("Q1", "Gillingham F.C.", "2014")), [ROWS[0], ("2016–2024", ROWS[1][1], "?", 5), ROWS[3]],
