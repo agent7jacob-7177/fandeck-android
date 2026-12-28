@@ -329,7 +329,7 @@ def fill_wc2026_national(drafts_dir: Path | None = None, dry_run: bool = False) 
             continue
 
         start, end = _parse_years(row["years"])
-        if row["apps"] is None:
+        if row["apps"] is None or row["goals"] is None:
             if not matching_existing:
                 spell: dict = {"team_id": tid, "team_name": tname, "kind": "national"}
                 if start:
@@ -349,8 +349,7 @@ def fill_wc2026_national(drafts_dir: Path | None = None, dry_run: bool = False) 
             })
             continue
 
-        goals = row["goals"] if row["goals"] is not None else 0
-        stats = {"appearances": row["apps"], "goals": goals}
+        stats = {"appearances": row["apps"], "goals": row["goals"]}
         action = "updated" if matching_existing else "added"
         if matching_existing:
             target = matching_existing[0]
