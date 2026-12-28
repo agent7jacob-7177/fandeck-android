@@ -87,6 +87,16 @@ onFlowComplete:
       platform: Android
     commands:
       - pressKey: HOME
+# iOS has no Home key in Maestro: bringing Settings to the front sends the app to the background.
+- runFlow:
+    when:
+      platform: iOS
+    commands:
+      - launchApp:
+          appId: com.apple.Preferences
+          stopApp: false
+      - assertNotVisible:
+          id: "table-deck"
 - launchApp:
     stopApp: false
 - extendedWaitUntil:

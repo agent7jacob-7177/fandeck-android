@@ -66,52 +66,52 @@ tags:
       id: "table-card-3"
     text: ".*, pinned, alerts on"
 
-# Each pinned card: down, left, then by position into the bottom left corner, on top of the last one.
-# The point 7%,80% lies on a card left there by the first two swipes, on a phone and a tablet.
+# Each pinned card goes down, to the bottom row, in the column where it was. Then every column of that row
+# is swiped by position into the bottom left corner, which takes the pins with it. An unpinned card that
+# comes along does not matter: the next deal replaces it. The seven points are closer together than a
+# card is wide, on a phone and a tablet, and there are two rounds in case two pins share a column.
+# (No swipe LEFT from a card: on iOS it stops at a different place each time, and from a card already at
+# the left edge it ends after a few pixels, which the app can take for a tap.)
 - swipe:
     from:
       id: "table-card-0"
     direction: DOWN
 - swipe:
     from:
-      id: "table-card-0"
-    direction: LEFT
-- swipe:
-    start: "7%,80%"
-    end: "1%,99%"
-- swipe:
-    from:
       id: "table-card-1"
     direction: DOWN
-- swipe:
-    from:
-      id: "table-card-1"
-    direction: LEFT
-- swipe:
-    start: "7%,80%"
-    end: "1%,99%"
 - swipe:
     from:
       id: "table-card-2"
     direction: DOWN
 - swipe:
     from:
-      id: "table-card-2"
-    direction: LEFT
-- swipe:
-    start: "7%,80%"
-    end: "1%,99%"
-- swipe:
-    from:
       id: "table-card-3"
     direction: DOWN
-- swipe:
-    from:
-      id: "table-card-3"
-    direction: LEFT
-- swipe:
-    start: "7%,80%"
-    end: "1%,99%"
+- repeat:
+    times: 2
+    commands:
+      - swipe:
+          start: "92%,80%"
+          end: "1%,99%"
+      - swipe:
+          start: "78%,80%"
+          end: "1%,99%"
+      - swipe:
+          start: "64%,80%"
+          end: "1%,99%"
+      - swipe:
+          start: "50%,80%"
+          end: "1%,99%"
+      - swipe:
+          start: "36%,80%"
+          end: "1%,99%"
+      - swipe:
+          start: "22%,80%"
+          end: "1%,99%"
+      - swipe:
+          start: "8%,80%"
+          end: "1%,99%"
 
 # The new deal has more cards than the limit, so more unpinned ones than before (limit less four).
 # Fails before task 2518, where a deal never had more than the limit.
