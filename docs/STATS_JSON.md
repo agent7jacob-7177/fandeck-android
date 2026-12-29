@@ -2,7 +2,7 @@
 
 The one file behind near-real-time alerts for soccer players in the packs. A Cloudflare Worker sweeps Wikipedia every 4 hours and serves it at
 `/fandeck/stats.json` on the app's website (the host of the privacy policy, `docs/play/listing.md`); the app reads it, works out the card's totals and compares them with the pinned snapshot.
-Soccer only. Other sports and players found by live search keep today's check on the phone. Nothing is published yet.
+Soccer only. Other sports and players found by live search keep today's check on the phone. The file is live since 2026-12-29 (UTC), section 9; no released version of the app reads it yet.
 
 Generator: `tools/content/stats_json.py` (`--check`, `--out FILE`, `--watch FILE`). Shared parser articles: `tools/content/fixtures/stats/`.
 
@@ -149,7 +149,7 @@ These replace the open choices of pull request 213. Limits quoted here were read
 1. **The sweep runs in one SQLite-backed Durable Object**, not in cron runs with their state in KV.
    - KV is [eventually consistent](https://developers.cloudflare.com/kv/concepts/how-kv-works/): a run can read the state from before the previous run and lose its work. A Durable Object has one copy.
    - The free plan includes Durable Objects with SQLite: 100,000 requests, 13,000 GB-s, 5 million rows read and 100,000 rows written a day ([pricing](https://developers.cloudflare.com/durable-objects/platform/pricing/)). One object awake all day uses 10,800 GB-s.
-   - Their [limits page](https://developers.cloudflare.com/durable-objects/platform/limits/) gives 30 seconds of CPU per invocation, alarms included, and names no lower value for the free plan. It also says the limits are those of any Worker, and there the free plan has 10 ms for requests and Cron Triggers. So **which one applies is not proven**: #939 measures it first.
+   - Their [limits page](https://developers.cloudflare.com/durable-objects/platform/limits/) gives 30 seconds of CPU per invocation, alarms included, and names no lower value for the free plan. It also says the limits are those of any Worker, and there the free plan has 10 ms for requests and Cron Triggers. Measured in #939: an alarm has the 30 seconds, also on the free plan (section 9).
 2. **Steps.** A Cron Trigger every 4 hours starts a sweep; the object's alarm does the rest, one step at a time, at most 45 outside requests per step. Changed articles are fetched several per request. `ARTICLES_PER_STEP` is a setting (start with 10), so the same code still works with 1 if the 10 ms limit applies after all.
 3. **An article that breaks a step** must not stop the sweep. The object notes the attempt before parsing; after 2 failed attempts the article is skipped until its next revision and listed in the status file.
 4. **Settling.** A revision younger than 30 minutes is looked at again when it is 30 minutes old. An article that keeps being edited is read after 2 hours at the latest; section 4 still guards it.
@@ -222,3 +222,21 @@ One shared check (`NumbersCheck`): fetch, compare every pin of a soccer pack pla
 - **The daily check** (`pinned-stats`) does the awards of soccer pack players. It leaves their teams and numbers alone once a stored file lists them or their snapshot holds numbers from the packs; before that it compares them with Wikidata as it did.
 - A failed download, a file that does not parse or an unknown `v` leaves the stored file in use.
 - Not tried: a real download from the published address, anything on an iPhone or iPad.
+
+## 9. Live (#939, measured 2026-12-28 and 29)
+
+**Deploy:** `tools/stats-worker/deploy.sh` (`--dry-run` builds only). Host, zone and KV id come from the environment and are not in this repository. The script refuses to deploy with request logs switched on.
+**Way back:** delete the route `/fandeck/*` in the zone. The website then answers these paths with its 404 page, and the app keeps its last good file (decision 17).
+
+| What | Measured |
+|---|---|
+| CPU of one alarm on the free plan | A throwaway object parsed the full articles of Messi, Ronaldo and Neymar 512 times each in one alarm, about 4 seconds of CPU on a desktop, without being stopped. The 10 ms limit does not apply to alarms |
+| `stats.json` | 1,181,763 bytes, 248,737 with zstd, 3,681 players |
+| `If-None-Match` | `304` for the strong and the weak form of the tag |
+| Against the packs | 20 random players of all seven packs: spells and totals equal |
+| First full sweep (every article newer than the base) | 04:00 to 04:31 UTC: 120 calls without an error, 206 outside requests, about 6.3 s of CPU, 298,000 rows read and 12,300 written (free: 5 million and 100,000 a day) |
+| Its result | 51 players changed (7 with another or a filled-in club), no number went down, 64 held, none skipped. 7 of 8 changed players looked up by hand show the infobox's numbers |
+| The eighth | Diogo Costa: our club spell starts in 2021, the infobox row in 2019, so the spell's games stay as they are (section 4). His total, which the card shows, is current |
+| Request logs | Off: no observability setting, no Logpush and no tail consumer on the deployed Worker. The stored logs themselves were not queried: the deploy token may not read them |
+
+Durable Objects need a `workers.dev` name on the account, so one exists; the Worker's own address there is switched off.
