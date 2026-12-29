@@ -31,7 +31,7 @@ soccer,football,cricket,basketball,tennis,baseball,athlete,player,stats,trivia,t
 ```
 No league, club or player names in the keywords (trademarks and people's names; guideline 2.3.7). The description names leagues only in the not-affiliated sentence, as the Play listing does.
 
-### Description (2920/4000)
+### Description (2992/4000)
 ```
 FanDeck turns sports stars into cards. Search for an athlete and pick up their card to see who they are, their numbers, and a timeline of their career.
 
@@ -53,7 +53,7 @@ WORKS OFFLINE
 A set of reviewed soccer cards is built into the app. The cards of the other sports are downloaded, and photos you have already seen are saved on your device. Offline, those cards and your pinned cards still work, and the table tells you that you are offline. Looking up other athletes, fetching new photos and content updates need a connection.
 
 NO ACCOUNT, NO ADS, NO TRACKING
-There is no sign-in and there are no ads. FanDeck has no analytics or crash-reporting service. What you pin and open stays on your device. When you search for an athlete who is not in the built-in set, the name you typed is sent to Wikidata to find them; see the privacy policy for details.
+There is no sign-in and there are no ads. FanDeck has no analytics or crash-reporting service. Your pins and settings stay on your phone; to check for news, the app looks up athletes with alerts on at Wikidata. When you search for an athlete who is not in the built-in set, the name you typed is sent to Wikidata to find them; see the privacy policy for details.
 
 WHERE THE INFORMATION COMES FROM
 Facts come from Wikidata (CC0). Photos come from Wikimedia Commons, each under its own licence (for example CC BY or CC BY-SA); every photo shows its author and licence on the card. Featured cards went through a review before publishing; live results are marked unreviewed. Either can be wrong or out of date because the source data can be.
