@@ -235,7 +235,7 @@ One shared check (`NumbersCheck`): fetch, compare every pin of a soccer pack pla
 | `If-None-Match` | `304` for the strong and the weak form of the tag |
 | Against the packs | 20 random players of all seven packs: spells and totals equal |
 | First full sweep (every article newer than the base) | 04:00 to 04:31 UTC: 120 calls without an error, 206 outside requests, about 6.3 s of CPU, 298,000 rows read and 12,300 written (free: 5 million and 100,000 a day) |
-| Its result | 51 players changed (7 with another or a filled-in club), no number went down, 64 held, none skipped. 7 of 8 changed players looked up by hand show the infobox's numbers |
+| Its result | 51 players changed (7 with another or a filled-in club), no number went down, 64 held, none skipped. 7 of 8 changed players compared with their articles show the infobox's numbers |
 | The eighth | Diogo Costa: our club spell starts in 2021, the infobox row in 2019, so the spell's games stay as they are (section 4). His total, which the card shows, is current |
 | Request logs | Off: no observability setting, no Logpush and no tail consumer on the deployed Worker. The stored logs themselves were not queried: the deploy token may not read them |
 
