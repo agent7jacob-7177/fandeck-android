@@ -352,7 +352,7 @@ LIMITS: dict[str, dict[str, float | tuple[int, int]]] = {
 }
 # A bowling average has no fixed limit: with 1 wicket, 8 more runs move it by 8. The runs conceded behind it
 # (average x wickets) may not drop, and may rise by at most this much per new match (at least one match's worth).
-# Each is just above the most a bowler has conceded in one match (Test 374, ODI 113, T20I under 100).
+# Each is just above the most a bowler has conceded in one match (Test 374, ODI 115, T20I under 100).
 RUNS_PER_MATCH = {"Test": 400, "ODI": 120, "T20I": 100}
 # Keys that move freely or are not compared by size: only their disappearance is held.
 FREE = {"current_ranking"}
