@@ -12,7 +12,8 @@ in `problems`; nothing is guessed.
 `refresh` (the daily refresh of the five sports) rereads every drafted athlete of content/athletes/<sport>/
 and updates `career_stats` only where a block changed. A block is HELD, and keeps its last good values, as_of,
 through, source_url and revid, when a stat disappears (or its whole scope), a count or a win-loss side drops,
-a best ranking gets worse, or a value jumps by more than the limit of its key (LIMITS). Prints one line per
+a best ranking gets worse, or a value jumps by more than the limit of its key (LIMITS). A cricket bowling average
+is judged by the runs conceded behind it (RUNS_PER_MATCH), and an explicit dash for wickets confirms a kept 0. Prints one line per
 change and one HELD line per held block. --pages reads DIR/<qid>.json (fetch_many entries) instead of the
 network. Exit code: 0 = no change, 10 = files changed, 1 = error. Rebuild the packs when anything changed.
 """
@@ -113,13 +114,15 @@ def _block(scope: str, stats: dict[str, str | None], as_of: str | None = None, t
     return out
 
 
+CRICKET_SCOPES = {"TEST": "Test", "TESTS": "Test", "ODI": "ODI", "ODIS": "ODI", "T20I": "T20I", "T20IS": "T20I"}
+
+
 def cricket(p: dict[str, str], problems: list[str]) -> list[dict | None]:
     blocks = []
     as_of = date(p.get("date"))
     for i in range(1, 7):
         head = plain(p.get(f"column{i}")).replace(" ", "").upper()
-        scope = {"TEST": "Test", "TESTS": "Test", "ODI": "ODI", "ODIS": "ODI", "T20I": "T20I", "T20IS": "T20I"}.get(
-            head.removeprefix("W"))
+        scope = CRICKET_SCOPES.get(head.removeprefix("W"))
         if not scope:
             continue
         hundreds = re.match(r"\d+(?=\s*/)", plain(p.get(f"100s/50s{i}") or p.get(f"100s_50s{i}")))
@@ -137,6 +140,18 @@ def cricket(p: dict[str, str], problems: list[str]) -> list[dict | None]:
         if scope not in have and plain(p.get(f"{scope.lower()}_debut_year") or p.get(f"{scope.lower()}debutyear")):
             problems.append(f"{scope}: played, but the infobox has no numbers for it")
     return blocks
+
+
+def dashed_wickets(wikitext: str) -> set[str]:
+    """Cricket scopes whose wickets field is an explicit dash: the player has not bowled there."""
+    p = infobox("cricket", wikitext) or {}
+    found = set()
+    for i in range(1, 7):
+        head = plain(p.get(f"column{i}")).replace(" ", "").upper().removeprefix("W")
+        scope = CRICKET_SCOPES.get(head)
+        if scope and plain(p.get(f"wickets{i}")) in ("–", "—", "−", "-"):
+            found.add(scope)
+    return found
 
 
 def tennis(p: dict[str, str], problems: list[str]) -> list[dict | None]:
@@ -323,7 +338,7 @@ def read(sport: str, wikitext: str) -> tuple[list[dict], list[str]]:
 # may move either way by at most the limit; win_loss is (wins, losses), each may only grow by its limit.
 LIMITS: dict[str, dict[str, float | tuple[int, int]]] = {
     "cricket": {"matches": 30, "runs": 1500, "hundreds": 8, "batting_average": 5, "wickets": 100,
-                "bowling_average": 5, "five_wicket_hauls": 6},
+                "five_wicket_hauls": 6},
     "basketball": {"games": 90, "points_per_game": 3, "rebounds_per_game": 2, "assists_per_game": 2},
     "tennis": {"australian_open_titles": 2, "french_open_titles": 2, "wimbledon_titles": 2, "us_open_titles": 2,
                "singles_titles": 6, "win_loss": (80, 40), "best_ranking": 0},
@@ -335,6 +350,10 @@ LIMITS: dict[str, dict[str, float | tuple[int, int]]] = {
                           "receiving_touchdowns": 25, "receptions": 200, "tackles": 250, "sacks": 30,
                           "interceptions": 15, "forced_fumbles": 12},
 }
+# A bowling average has no fixed limit: with 1 wicket, 8 more runs move it by 8. The runs conceded behind it
+# (average x wickets) may not drop, and may rise by at most this much per new match (at least one match's worth).
+# Each is just above the most a bowler has conceded in one match (Test 374, ODI 115, T20I under 100).
+RUNS_PER_MATCH = {"Test": 400, "ODI": 120, "T20I": 100}
 # Keys that move freely or are not compared by size: only their disappearance is held.
 FREE = {"current_ranking"}
 
@@ -359,6 +378,28 @@ def _jump_reason(sport: str, key: str, old: str, new: str) -> str | None:
     return f"{key} {old} -> {new}" if not 0 <= n - o <= limit else None
 
 
+def _rounding(average: str, wickets: int) -> float:
+    """How far the runs conceded may be off because the average is rounded to the decimals shown."""
+    return wickets * 0.5 * 10 ** -len(average.partition(".")[2])
+
+
+def _bowling_reason(scope: str, old: dict[str, str], new: dict[str, str]) -> str | None:
+    """Why the new bowling average must not replace the old one, judged by the runs conceded."""
+    a, b = old["bowling_average"], new["bowling_average"]
+    changed = f"bowling_average {a} -> {b}"
+    if (a, old.get("wickets")) == (b, new.get("wickets")):
+        return None
+    if "wickets" not in old or "wickets" not in new:
+        return f"{changed} without wickets to check it" if a != b else None
+    old_wickets, new_wickets = int(old["wickets"]), int(new["wickets"])
+    slack = _rounding(a, old_wickets) + _rounding(b, new_wickets) + 1e-9
+    rise = float(b) * new_wickets - float(a) * old_wickets
+    matches = int(new.get("matches", 0)) - int(old.get("matches", 0))
+    if -slack <= rise <= RUNS_PER_MATCH[scope] * max(1, matches) + slack:
+        return None
+    return f"{changed} (runs conceded {float(a) * old_wickets:.0f} -> {float(b) * new_wickets:.0f})"
+
+
 def hold_reason(sport: str, old: dict, new: dict | None) -> str | None:
     """Why block `new` must not replace block `old` (both career_stats blocks of one scope), or None."""
     if new is None:
@@ -366,16 +407,22 @@ def hold_reason(sport: str, old: dict, new: dict | None) -> str | None:
     for key, value in old["stats"].items():
         if key not in new["stats"]:
             return f"{key} can't be read (was {value})"
-        if reason := _jump_reason(sport, key, value, new["stats"][key]):
+        if sport == "cricket" and key == "bowling_average":
+            reason = _bowling_reason(old["scope"], old["stats"], new["stats"])
+        else:
+            reason = _jump_reason(sport, key, value, new["stats"][key])
+        if reason:
             return reason
     return None
 
 
-def refresh_blocks(athlete: dict, blocks: list[dict], wiki: dict, url: str) -> tuple[list[str], list[str]]:
+def refresh_blocks(athlete: dict, blocks: list[dict], wiki: dict, url: str,
+                   dashed: set[str] = frozenset()) -> tuple[list[str], list[str]]:
     """Update athlete["career_stats"] in place from the freshly read `blocks`. Returns (changes, held).
 
     An athlete with no block yet gets the blocks as read; the validator checks them. A held block keeps
-    everything it had, so values, as_of and revid always belong together.
+    everything it had, so values, as_of and revid always belong together. `dashed` are the scopes of
+    dashed_wickets(): there a kept "0" for wickets stays 0 instead of counting as unreadable.
     """
     sport, name = athlete["sport"], athlete["name"]
     old = athlete.get("career_stats") or []
@@ -385,6 +432,9 @@ def refresh_blocks(athlete: dict, blocks: list[dict], wiki: dict, url: str) -> t
     result: list[dict] = []
     for block in old:
         new = fresh.pop(block["scope"], None)
+        if new and block["scope"] in dashed and block["stats"].get("wickets") == "0" and "wickets" not in new["stats"]:
+            stats = new["stats"] | {"wickets": "0"}
+            new = {**new, "stats": {k: stats[k] for k in [*block["stats"], *stats] if k in stats}}
         reason = hold_reason(sport, block, new)
         if reason:
             held.append(f"{name} {block['scope']}: {reason}")
@@ -432,7 +482,8 @@ def refresh(args: argparse.Namespace) -> int:
             continue
         blocks, problems = read(athlete["sport"], wiki["wikitext"])
         url = "https://en.wikipedia.org/wiki/" + urllib.parse.quote(wiki["title"].replace(" ", "_"))
-        new, waiting = refresh_blocks(athlete, blocks, wiki, url)
+        dashed = dashed_wickets(wiki["wikitext"]) if athlete["sport"] == "cricket" else set()
+        new, waiting = refresh_blocks(athlete, blocks, wiki, url, dashed)
         if not blocks and athlete.get("career_stats"):
             waiting = [f"{athlete['name']}: {'; '.join(problems)}"]
         if new and not args.dry_run:
