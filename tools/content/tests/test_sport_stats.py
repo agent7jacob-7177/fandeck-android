@@ -141,6 +141,60 @@ def test_jump_rules_per_kind():
     assert j("american_football", "sacks", "130.5", "135") is None
 
 
+def _bowled(wickets, average, matches="42", **extra):
+    return {"matches": matches, "wickets": wickets, "bowling_average": average, **extra}
+
+
+@pytest.mark.parametrize("old, new", [
+    (_bowled("1", "127.00"), _bowled("1", "135.00", "43")),        # 8 more runs, 1 wicket (Harry Brook)
+    (_bowled("1", "135.00"), _bowled("2", "67.50")),               # a second wicket, no runs: the average halves
+    (_bowled("3", "33.33"), _bowled("6", "16.67")),                # runs 99.99 -> 100.02: rounding only
+    (_bowled("3", "33.67"), _bowled("6", "16.83")),                # runs 101.01 -> 100.98: rounding only
+    (_bowled("1", "127.00"), _bowled("1", "527.00")),              # the whole of one match's allowance
+    (_bowled("1", "127.00"), _bowled("1", "927.00", "44")),        # two matches, twice the allowance
+])
+def test_bowling_average_takes_plausible_runs(old, new):
+    a = _athlete(**old)
+    changes, held = ss.refresh_blocks(a, _fresh(**new), WIKI, "url")
+    assert len(changes) == 1 and not held
+
+
+@pytest.mark.parametrize("old, new", [
+    (_bowled("1", "127.00"), _bowled("1", "528.00")),              # too many runs for one match
+    (_bowled("200", "19.50"), _bowled("200", "25.00", "43")),      # 1100 runs in one match
+    (_bowled("1", "127.00"), _bowled("1", "119.00", "43")),        # runs conceded go down
+    (_bowled("2", "63.50"), _bowled("3", "33.00", "43")),          # down although a wicket was added
+])
+def test_bowling_average_holds_implausible_runs(old, new):
+    a = _athlete(**old)
+    changes, held = ss.refresh_blocks(a, _fresh(**new), WIKI, "url")
+    assert not changes and held[0].startswith("A Test: bowling_average ")
+
+
+def _box(wickets):
+    field = "" if wickets is None else f"| wickets1 = {wickets}\n"
+    return "{{Infobox cricketer\n| column1 = [[Women's Test cricket|WTest]]\n| matches1 = 5\n" + field + "}}"
+
+
+def _dash_refresh(ours, wickets):
+    a = _athlete(matches="4", wickets=ours)
+    box = _box(wickets)
+    return a, ss.refresh_blocks(a, ss.read("cricket", box)[0], WIKI, "url", ss.dashed_wickets(box))
+
+
+@pytest.mark.parametrize("dash", ["–", "—", "-", "&ndash;"])
+def test_dash_keeps_zero_wickets(dash):
+    a, (changes, held) = _dash_refresh("0", dash)
+    assert len(changes) == 1 and not held
+    assert a["career_stats"][0]["stats"] == {"matches": "5", "wickets": "0"}
+
+
+@pytest.mark.parametrize("ours, wickets", [("2", "–"), ("0", None), ("0", ""), ("0", "?")])
+def test_wickets_still_held(ours, wickets):
+    _, (changes, held) = _dash_refresh(ours, wickets)
+    assert not changes and held == [f"A Test: wickets can't be read (was {ours})"]
+
+
 def test_refresh_command_writes_and_holds(tmp_path, capsys):
     page = PAGES["Virat Kohli"]
     root, pages = tmp_path / "athletes", tmp_path / "pages"
