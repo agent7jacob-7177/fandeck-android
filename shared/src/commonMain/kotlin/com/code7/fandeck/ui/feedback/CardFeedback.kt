@@ -12,6 +12,24 @@ import kotlin.time.TimeSource
 /** Sound and vibration for what the user does. Screens call it, ViewModels never do. */
 interface CardFeedback {
     fun play(event: FeedbackEvent)
+
+    /** Whether the app has the signature sound [id] (CARD_FEEL section 5). */
+    fun hasSignature(id: String): Boolean = false
+
+    /** Whether a signature would be heard: "Sounds" is on and the phone is not on silent or vibrate. */
+    fun signatureAudible(): Boolean = false
+
+    /** Whether a screen reader is on. */
+    fun screenReaderOn(): Boolean = false
+
+    /** Loads the signature [id] ahead of its start, so that it is ready in time. */
+    fun prepareSignature(id: String) = Unit
+
+    /** Plays the signature [id] from its start, if "Sounds" is on. Never two at once. */
+    fun playSignature(id: String) = Unit
+
+    /** Fades out the signature that plays, and drops one that is still loading. */
+    fun stopSignature() = Unit
 }
 
 /** Does nothing: the default, for tests and previews. */
@@ -27,6 +45,20 @@ interface FeedbackOutput {
     fun playSound(file: String)
 
     fun vibrate(vibration: Vibration)
+
+    /** Loads the signature [id] (one of [SignatureSounds.ids]) off the main thread. */
+    fun prepareSignature(id: String) = Unit
+
+    /** Plays the signature [id], loading it first if needed. */
+    fun playSignature(id: String) = Unit
+
+    /** Fades out the signature and drops one still loading. */
+    fun stopSignature() = Unit
+
+    /** True when the platform knows the phone is on silent or vibrate. */
+    fun isSilent(): Boolean = false
+
+    fun screenReaderOn(): Boolean = false
 
     /** Frees the players; called when the app's root leaves the composition. */
     fun release()
@@ -83,6 +115,22 @@ class SwitchedCardFeedback(
         if (sound) output.playSound(event.soundFile)
         if (vibration) output.vibrate(event.vibration)
     }
+
+    override fun hasSignature(id: String) = id in SignatureSounds.ids
+
+    override fun signatureAudible() = soundsOn() && !output.isSilent()
+
+    override fun screenReaderOn() = output.screenReaderOn()
+
+    override fun prepareSignature(id: String) {
+        if (soundsOn() && hasSignature(id)) output.prepareSignature(id)
+    }
+
+    override fun playSignature(id: String) {
+        if (soundsOn() && hasSignature(id)) output.playSignature(id)
+    }
+
+    override fun stopSignature() = output.stopSignature()
 }
 
 /** The platform's [FeedbackOutput], or null when it has none; released with the composition. */

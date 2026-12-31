@@ -371,6 +371,8 @@ internal fun dropAlpha(t: Float): Float {
  * year turns the card; closing turns it back and drops it onto [target], its spot on the table.
  * With [reduceMotion] the card and the dim fade in and out instead.
  *
+ * [signatureSound] is the open athlete's signature, null for a player without one (CARD_FEEL section 5).
+ *
  * [table] is told whether it is covered, so it can hide its top bar and keep TalkBack off it.
  */
 @Composable
@@ -382,6 +384,7 @@ fun CardOverlay(
     target: CardSpot? = null,
     reduceMotion: Boolean = rememberReduceMotion(),
     shareEnabled: Boolean = CardOverlayViewModel.SHARE_ENABLED,
+    signatureSound: String? = null,
     table: @Composable (covered: Boolean) -> Unit,
 ) {
     val open = state !is CardOverlayUiState.Closed
@@ -429,6 +432,7 @@ fun CardOverlay(
                 }
 
                 is CardOverlayUiState.Open -> {
+                    SignatureSoundEffects(state, signatureSound)
                     Lifted(state, currentActions, Placement(origin, target), reduceMotion, shareEnabled)
                 }
             }

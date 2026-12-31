@@ -6,6 +6,7 @@ import android.media.AudioManager
 import android.media.SoundPool
 import android.view.HapticFeedbackConstants
 import android.view.View
+import android.view.accessibility.AccessibilityManager
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
@@ -13,6 +14,7 @@ import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalView
 import com.code7.fandeck.resources.Res
 import kotlinx.coroutines.CancellationException
+import kotlinx.coroutines.CompletableDeferred
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.delay
@@ -43,17 +45,7 @@ internal class RingerGatedSounds(
 internal class SoundPoolBank(
     private val cacheDir: File,
 ) : SoundBank {
-    private val pool: SoundPool =
-        SoundPool
-            .Builder()
-            .setMaxStreams(MAX_STREAMS)
-            .setAudioAttributes(
-                AudioAttributes
-                    .Builder()
-                    .setUsage(AudioAttributes.USAGE_ASSISTANCE_SONIFICATION)
-                    .setContentType(AudioAttributes.CONTENT_TYPE_SONIFICATION)
-                    .build(),
-            ).build()
+    private val pool: SoundPool = sonificationPool(MAX_STREAMS)
     private val ids = ConcurrentHashMap<String, Int>()
     private val loaded = ConcurrentHashMap.newKeySet<Int>()
 
@@ -91,14 +83,87 @@ internal class SoundPoolBank(
     }
 }
 
+/**
+ * The signatures, in a [SoundPool] of one stream of their own, so the short sounds never cut one off.
+ * A sound is read and decoded when it is first played.
+ */
+internal class SoundPoolVoice(
+    private val cacheDir: File,
+) : SignatureVoice {
+    private val pool: SoundPool = sonificationPool(streams = 1)
+    private val ids = mutableMapOf<String, Int>()
+    private val waiting = ConcurrentHashMap<Int, CompletableDeferred<Boolean>>()
+
+    init {
+        pool.setOnLoadCompleteListener { _, id, status ->
+            waiting.getOrPut(id) { CompletableDeferred() }.complete(status == 0)
+        }
+    }
+
+    override suspend fun load(id: String): Boolean {
+        val sample =
+            ids[id] ?: withContext(Dispatchers.IO) {
+                val dir = File(cacheDir, "feedback-sounds").apply { mkdirs() }
+                val file = File(dir, SignatureSounds.file(id))
+                file.writeBytes(Res.readBytes("${SignatureSounds.DIR}/${file.name}"))
+                pool.load(file.path, 1)
+            }.also { ids[id] = it }
+        return waiting.getOrPut(sample) { CompletableDeferred() }.await()
+    }
+
+    override fun start(id: String): SignatureStream? {
+        val stream = ids[id]?.let { pool.play(it, 1f, 1f, 1, 0, 1f) } ?: 0
+        // SoundPool takes calls from any thread, and ignores them for a stream that has ended or is 0.
+        return object : SignatureStream {
+            override fun setLevel(level: Float) = pool.setVolume(stream, level, level)
+
+            override fun stop() = pool.stop(stream)
+        }
+    }
+
+    fun release() = pool.release()
+}
+
+private fun sonificationPool(streams: Int): SoundPool =
+    SoundPool
+        .Builder()
+        .setMaxStreams(streams)
+        .setAudioAttributes(
+            AudioAttributes
+                .Builder()
+                .setUsage(AudioAttributes.USAGE_ASSISTANCE_SONIFICATION)
+                .setContentType(AudioAttributes.CONTENT_TYPE_SONIFICATION)
+                .build(),
+        ).build()
+
+/** The signatures' player and what the phone says about playing them. */
+internal class AndroidSignatures(
+    val player: SignaturePlayer,
+    val silent: () -> Boolean,
+    val screenReader: () -> Boolean,
+)
+
 /** Sound through [sounds], vibration through the view's haptic effects (which follow the system's touch feedback). */
 internal class AndroidFeedbackOutput(
     private val sounds: SoundBank,
     private val view: View,
     private val scope: CoroutineScope,
+    private val signatures: AndroidSignatures,
     private val onRelease: () -> Unit,
 ) : FeedbackOutput {
     override fun playSound(file: String) = sounds.play(file)
+
+    override fun prepareSignature(id: String) = signatures.player.prepare(id)
+
+    override fun playSignature(id: String) {
+        if (!isSilent()) signatures.player.play(id)
+    }
+
+    override fun stopSignature() = signatures.player.stop()
+
+    override fun isSilent() = signatures.silent()
+
+    override fun screenReaderOn() = signatures.screenReader()
 
     override fun vibrate(vibration: Vibration) {
         val kind = if (vibration.soft) HapticFeedbackConstants.VIRTUAL_KEY else HapticFeedbackConstants.CLOCK_TICK
@@ -128,8 +193,25 @@ internal actual fun rememberFeedbackOutput(): FeedbackOutput? {
     return remember(context) {
         val bank = SoundPoolBank(context.cacheDir)
         val audio = context.getSystemService(Context.AUDIO_SERVICE) as? AudioManager
-        val gated = RingerGatedSounds(bank) { audio?.ringerMode ?: AudioManager.RINGER_MODE_SILENT }
+        val ringerMode = { audio?.ringerMode ?: AudioManager.RINGER_MODE_SILENT }
+        val voice = SoundPoolVoice(context.cacheDir)
+        val accessibility = context.getSystemService(Context.ACCESSIBILITY_SERVICE) as? AccessibilityManager
+        val signatures =
+            AndroidSignatures(
+                player = SignaturePlayer(voice, scope, fadeContext = Dispatchers.Default),
+                silent = { ringerMode() != AudioManager.RINGER_MODE_NORMAL },
+                screenReader = { accessibility?.isTouchExplorationEnabled == true },
+            )
         scope.launch { bank.load() }
-        AndroidFeedbackOutput(gated, view, scope) { bank.release() }
+        AndroidFeedbackOutput(
+            sounds = RingerGatedSounds(bank, ringerMode),
+            view = view,
+            scope = scope,
+            signatures = signatures,
+        ) {
+            bank.release()
+            signatures.player.silence()
+            voice.release()
+        }
     }
 }
