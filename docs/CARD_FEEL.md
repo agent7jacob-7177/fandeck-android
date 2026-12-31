@@ -1,6 +1,6 @@
 # Card feel: sounds, vibration, one-button pin, alerts that land on the card
 
-Approved by Jacob on 2026-12-23 for release 1.1. Demo: `docs/design/card-feel/demo.html` (level "Deeper").
+Approved on 2026-12-23 for release 1.1. Demo: `docs/design/card-feel/demo.html` (level "Deeper").
 Applies to all six sports, on Android and iOS. Code lives in `shared/` unless a platform API needs otherwise.
 
 ## 1. Feedback (sound and vibration)
@@ -22,7 +22,7 @@ provided by a CompositionLocal whose default does nothing (tests, previews). Vie
 | `ALERT_LANDED` | alert.wav | two light ticks | a card opened from an alert shows its highlight |
 
 Rules:
-- The files are in `shared/src/commonMain/composeResources/files/sounds/` and are played at their own level: they are quiet on purpose. No other sounds, no change of pitch.
+- The files are in `shared/src/commonMain/composeResources/files/sounds/` and are played at their own level: they are quiet on purpose. No other sounds than these and the signature sounds of section 5, no change of pitch.
 - Settings has two switches, "Sounds" and "Vibration", both on by default, stored in `SettingsRepository`.
 - Only what the user does makes feedback. The automatic first deal after a start is silent.
 - Rate limits: `YEAR_TICK` at most every 60 ms; the same event not twice within 40 ms. A missing or late sound is dropped, never queued.
@@ -60,3 +60,31 @@ States: `OFF` -> `ALERTS` -> `QUIET` -> `OFF`. Every pin control steps to the ne
 ## 4. Who may change what
 
 Screens of soccer cards change only as written here. Goldens change only where the pin control, the bell or a mark is visible. No new dependencies.
+
+## 5. Signature moments
+
+Approved from the demo video on 2026-12-31. Sources: `docs/design/signature-moments/`. Data: `signature` in `docs/DATA_FORMAT.md`, section 5.
+A player known for a shout, a phrase or a gesture has a `signature`. A player without one has exactly today's card.
+
+**Sound**
+- Files in `files/sounds/signature/<sound>.wav`: mono, 24 kHz, 16 bit, at most 2.6 s, played at their own level. All are synthesised here. Never a recording, a player's voice, a cloned or an imitated voice; a shout is always a crowd.
+- It starts 320 ms after `PICK_UP`, which still plays. One vibration only: the one of `PICK_UP`.
+- By itself it plays once per athlete and app process (kept in memory, not stored). Turning the screen does not play it again. Only a card the user opened plays it.
+- It never starts by itself when the card was opened from an alert, when the card shows marks (section 3), or while a screen reader is on.
+- Tapping the signature line plays it again, always. A tap while it plays starts it over; two never overlap.
+- It fades out within 120 ms when the card starts to close or the app leaves the screen.
+- The "Sounds" switch, silent mode and the audio rules of section 1 apply. A sound id the app does not have: the line shows without the speaker icon and does nothing on tap. Loading is off the main thread and on demand; a sound not ready within 250 ms of its start is dropped.
+
+**Line and motion** (sizes for the 411 dp wide phone; times from the lift)
+- Under the lifted card, 1.42 times its resting size and centred on the screen, the words come in with the sound. While the card slides left (`SLIDE_MILLIS`, `SlideEasing`) they move and shrink to their place under the resting card, centred on it, 13 dp below its edge.
+- At rest: a speaker icon with "SIGNATURE" (10.5 sp, black weight, `FoilBright`), the words (32 sp, black weight, `FoilBright`, one line, smaller if they don't fit), the explanation (12.5 sp, regular). The label and explanation fade in at 2.1 s and 2.2 s over 400 ms. The hint "Tap a year..." sits below them.
+- `style` picks how the words come in:
+  - `shout`: letter by letter, 55 ms apart, from 1.9 times their size, then a wave of 3.5 dp that dies away in 1.5 s; the card trembles by 1 dp.
+  - `soft`: letters sink in from 10 dp above over 700 ms, the second word 860 ms later; the card rocks by 2.2 degrees.
+  - `stomp`: one word or syllable group on each beat, at 420, 720 and 1020 ms after the sound starts; the card dips by 6 dp on each.
+- A replay makes the words swell by 10% once.
+- When the sound does not play by itself (second opening, switch off, silent mode), the resting line fades in with the hint, without the entrance and without card movement.
+- Reduced motion: the resting line fades in; no entrance, no card movement. The sound still plays.
+- A news line (section 3) takes the signature's place. On a year face the line is hidden, and "Back to today" stands where it does today.
+- Too little height (cover screens, landscape, font scale 2): first the hint goes, then the explanation, then the whole signature. It never covers the card, the timeline or a button.
+- Screen reader: one element that reads the words and the explanation after "Signature", with the click label "Play signature sound" when there is a sound. The entrance is not announced.

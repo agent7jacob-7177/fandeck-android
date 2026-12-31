@@ -1,0 +1,63 @@
+<!doctype html><meta charset=utf-8><style>
+@font-face{font-family:L;src:url(fonts/lato_black.ttf);font-weight:900}@font-face{font-family:L;src:url(fonts/lato_regular.ttf);font-weight:400}
+*{box-sizing:border-box}body{margin:0;width:1080px;height:1920px;background:radial-gradient(circle at 50% 0,#1c3a2b,#0a110d 70%);font-family:L;color:#fff;overflow:hidden;position:relative}
+#cap{position:absolute;top:58px;left:40px;right:40px;text-align:center}#cap b{display:block;font-weight:900;font-size:54px}#cap span{display:block;font-size:35px;color:#d7e2db;margin-top:14px;line-height:1.25}
+#ph{position:absolute;left:177px;top:252px;width:726px;height:1613px;border-radius:52px;overflow:hidden;box-shadow:0 0 0 9px #050806,0 0 0 11px #3b4a42,0 30px 70px #000a}
+#p{position:absolute;left:0;top:0;width:1080px;height:2400px;transform-origin:0 0;transform:scale(.6722)}#p>*{position:absolute}
+.full{left:0;top:0;width:1080px;height:2400px}#card{width:678px;height:961px;left:0;top:0;transform-origin:50% 50%}
+#sig{left:21px;width:678px;text-align:center;top:0;transform-origin:50% 50%}
+#lab{font-size:27px;letter-spacing:5px;color:#ffb86a;font-weight:900;display:flex;gap:14px;justify-content:center;align-items:center;height:40px}
+#word{font-weight:900;font-size:84px;line-height:100px;color:#ffb86a;white-space:nowrap}#word i{font-style:normal;display:inline-block}
+#why{font-size:33px;line-height:42px;color:#e6ece8;white-space:nowrap}
+#fin{width:120px;height:120px;border-radius:50%;background:#ffffff55;border:5px solid #ffffffcc;left:-60px;top:-60px}
+#foot{position:absolute;bottom:14px;left:0;right:0;text-align:center;font-size:23px;color:#a9b8b0}
+</style><div id=cap><b></b><span></span></div><div id=ph><div id=p>
+<img class=full id=table src=img/table.png><img class=full id=gap><img class=full id=blur><img id=bar style="left:0;top:128px"><div id=railw style="left:704px;top:290px;width:376px;height:2110px"><img id=rail></div>
+<img id=hint style="left:21px"><img id=card><div id=sig><div id=lab><svg width=34 height=34 viewBox="0 0 24 24" fill="none" stroke="#ffb86a" stroke-width="2.2" stroke-linecap=round><path fill="#ffb86a" d="M4 9.5v5h3.5L12 18.5v-13L7.500 9.500z"/><path d="M15.500 9a4 4 0 0 1 0 6M18 6.500a8 8 0 0 1 0 11"/></svg>SIGNATURE</div><div id=word></div><div id=why></div></div><div id=fin></div></div></div><div id=foot>Real app screens, animated. All sounds are our own, not the players' voices.</div>
+<script>
+const $=i=>document.getElementById(i),cl=(x,a=0,b=1)=>Math.max(a,Math.min(b,x)),mix=(a,b,t)=>a+(b-a)*t;
+function bz(a,b,c,d){return x=>{x=cl(x);let l=0,h=1,t=x;for(let i=0;i<30;i++){t=(l+h)/2;const X=3*(1-t)*(1-t)*t*a+3*(1-t)*t*t*c+t*t*t;X<x?l=t:h=t}return 3*(1-t)*(1-t)*t*b+3*(1-t)*t*t*d+t*t*t}}
+const LE=bz(.2,.75,.2,1),SE=bz(.3,.8,.3,1),DE=bz(.5,0,.6,1),EO=bz(.2,.7,.2,1);
+const SP=__SPOTS__;
+const P={ronaldo:{w:'SIUUU!',y:'His shout after a goal, since 2013',s:'siuuu'},curry:{w:'Night night',y:'Hands to his cheek after a big three',s:'night'},james:{w:'The Silencer',y:'He stomps, then hushes the crowd',s:'silencer'}};
+const SC=[{k:'ronaldo',t:2.6,h:5.9,c:['Cristiano Ronaldo','A real shout: the crowd calls it out']},{k:'curry',t:12.1,h:5.6,c:['Stephen Curry','A silent gesture: soft bedtime notes']},{k:'james',t:21.3,h:5.6,c:['LeBron James','A silent gesture: three stomps, then the crowd goes quiet']},{k:'ronaldo',t:30.5,h:7.0,again:1,rp:4.1,c:['Open Ronaldo again','No sound the second time. Tap the line to hear it.']}];
+const END=43.2,SD=.32;
+const EV=[];for(const s of SC){EV.push([s.t,'app_pick']);if(!s.again)EV.push([s.t+SD,P[s.k].s]);else EV.push([s.t+s.rp,P[s.k].s]);EV.push([s.t+s.h+1.05,'app_down'])}window.EV=EV;window.END=END;
+const LIFT={x:540,y:1222,s:1.45},REST={x:360,y:840.5,s:1.2536};
+function letters(w){return [...w].map(c=>`<i>${c==' '?'&nbsp;':c}</i>`).join('')}
+let cur='';
+window.draw=t=>{
+ let c=['Signature moments','A demo with sound: turn it on'],s=null;for(const q of SC){if(t>=q.t-.9&&t<q.t+q.h+1.7){s=q;c=q.c}}
+ if(t>=SC[3].t+SC[3].h+1.7)c=['Everyone else','No known signature: the card opens as it does today'];
+ $('cap').children[0].textContent=c[0];$('cap').children[1].textContent=c[1];
+ const f=$('fin');f.style.opacity=0;const tap=(x,y,at)=>{const u=t-at;if(u>-.55&&u<.4){f.style.opacity=u<0?cl((u+.55)/.25):cl(1-u/.4);f.style.transform=`translate(${x}px,${y}px) scale(${u<-.08?1.15:.82})`}};
+ const on=s&&t>=s.t;for(const i of['gap','blur','bar','railw','hint','card','sig'])$(i).style.display=on?'block':'none';
+ if(s){const o=SP[s.k];tap(o.cx,o.cy,s.t);if(s.rp)tap(360,1490,s.t+s.rp);if(!on)tap(540,2600,-9)}
+ if(!on)return;
+ const u=t-s.t,d=u-s.h,o=SP[s.k],p=P[s.k],A={x:o.cx,y:o.cy,s:o.w/540.75,r:SGN[s.k]*o.rot},key=s.k+s.t;
+ if(cur!=key){cur=key;for(const i of['gap','blur','bar','rail','hint','card'])$(i).src=`img/${i}_${s.k}.png`;$('word').innerHTML=letters(p.w);$('why').textContent=p.y}
+ let q;if(d>=0){const e=DE(d/1.05);q={x:mix(REST.x,A.x,e),y:mix(REST.y,A.y,e),s:mix(REST.s,A.s,e),r:mix(0,A.r,e)}}
+ else if(u<1.6){const e=LE(u/1.6);q={x:mix(A.x,LIFT.x,e),y:mix(A.y,LIFT.y,e),s:mix(A.s,LIFT.s,e),r:mix(A.r,0,e)}}
+ else{const e=SE((u-1.6)/1);q={x:mix(LIFT.x,REST.x,e),y:mix(LIFT.y,REST.y,e),s:mix(LIFT.s,REST.s,e),r:0}}
+ let jx=0,jy=0,js=0;const v=s.again?-9:u-SD;
+ if(s.k=='james')for(const a of[.42,.72,1.02]){const z=v-a;if(z>=0&&z<.26){jy+=16*Math.exp(-z*13)*Math.cos(z*42);js+=.012*Math.exp(-z*13)}}
+ if(s.k=='ronaldo'&&v>.1&&v<1.2)jx+=2.4*Math.sin(v*62)*cl((v-.1)/.2)*cl((1.2-v)/.5);
+ if(s.k=='curry'&&v>0)q.r+=2.2*Math.sin(cl(v/2.1)*Math.PI*2)*(1-cl((v-1.2)/.9))*(d<0?1:0);
+ const L=d>=0?mix(22,4,DE(d/1.05)):u<1.6?mix(4,30,LE(u/1.6)):mix(30,22,SE((u-1.6)));
+ const K=$('card');K.style.transform=`translate(${q.x-339+jx}px,${q.y-480.5+jy}px) rotate(${q.r}deg) scale(${q.s/1.2536+js})`;K.style.filter=`drop-shadow(0 ${L*1.6}px ${L*1.5}px rgba(0,0,0,.55))`;
+ K.style.opacity=d>=1.05?1-DE((d-1.05)/.18):1;$('gap').style.opacity=d>=1.05?1-cl((d-1.05)/.05):1;
+ const dim=EO(cl((u-.2)/.6))*(d>1.05?1-cl((d-1.05)/.5):1);$('blur').style.opacity=dim;$('bar').style.opacity=cl(u/.25)*(d>0?1-cl(d/.2):1);
+ const out=d>0?1-cl(d/.2):1,rr=cl((u-2.3)/.9);$('railw').style.opacity=cl((u-2.3)/.3)*out;const m=`linear-gradient(#000 ${rr*130-30}%,transparent ${rr*130}%)`;$('railw').style.webkitMaskImage=m;
+ $('hint').style.top='1590px';$('hint').style.opacity=cl((u-2.6)/.5)*out;
+ // the line: big under the lifted card while the sound plays, then under the resting card
+ const G=$('sig'),X=[...$('word').children];const e=s.again?1:SE((u-1.6)/1);
+ G.style.transform=`translate(${mix(180,0,e)}px,${mix(1850,1356,e)}px) scale(${mix(1.42,1,e)})`;G.style.opacity=(s.again?cl((u-2.6)/.5):1)*out;
+ $('lab').style.opacity=s.again?1:cl((u-2.1)/.4);$('why').style.opacity=s.again?1:cl((u-2.2)/.4);
+ X.forEach((x,i)=>{let a=1,y=0,sx=1,sy=1;if(!s.again){if(s.k=='ronaldo'){const z=v-i*.055;a=cl(z/.08);const b=cl(z/.35);sy=sx=mix(1.9,1,EO(b));if(i>=2&&i<5)y=-9*Math.sin(v*11-i*.9)*cl((1.5-v)/.8)*cl(v/.3)}
+   else if(s.k=='curry'){const st=i<6?0:.86;const z=v-st-(i%6)*.05;a=cl(z/.4);y=mix(-26,0,EO(cl(z/.7)))}
+   else{const st=i<4?.42:i<7?.72:1.02;const z=v-st;a=z>=0?1:0;sx=sy=mix(1.5,1,EO(cl(z/.16)))}}
+   x.style.opacity=a;x.style.transform=`translateY(${y}px) scale(${sx},${sy})`});
+ if(s.rp){const z=u-s.rp;if(z>0&&z<1.7){const b=1+.10*Math.sin(cl(z/.5)*Math.PI);G.style.transform+=` scale(${b})`;X.forEach((x,i)=>{if(i>=2&&i<5)x.style.transform=`translateY(${-9*Math.sin(z*11-i*.9)*cl((1.6-z)/.8)}px)`})}}
+}
+const SGN={ronaldo:1,curry:1,james:-1};window.SGN=SGN;
+</script>

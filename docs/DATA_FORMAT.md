@@ -256,10 +256,29 @@ The shape of an extra pack file (4a), for a pack listed in `sport_packs`. `pack_
 | `stats_revid` | integer | no | Soccer only. The Wikipedia revision the running club and national spells were last read from (`tools/content/refresh_totals.py`); for featured players the override entry's `revid` (section 5a) |
 | `plays` | string | no | Tennis only: `Right-handed` or `Left-handed`; the card shows it before the country |
 | `career_stats` | array of CareerStats | no | Numbers by scope, for the five sports other than soccer (section 5b). Left out when there are none |
+| `signature` | Signature | no | Pack only. What the player is known for: a shout, a phrase or a gesture (`docs/CARD_FEEL.md`, section 5). Left out when there is none with a reliable source |
 
 **The sport of a card comes from the player list** (`content/lists/<sport>.csv`), never from Wikidata. A person can be an athlete in two sports on Wikidata (Patrick Mahomes) and is then one card in each list's sport, with that sport's `positions` and `career_stats` only.
 
 **Text**: `{"text": "...", "source_url": "https://en.wikipedia.org/wiki/...", "licence": "CC BY-SA 4.0"}`
+
+**Signature**
+
+```json
+{
+  "words": "SIUUU!",
+  "note": "His shout after a goal, since 2013",
+  "style": "shout",
+  "sound": "crowd_siuuu",
+  "source_url": "https://example.org/article"
+}
+```
+
+- `words` (1 to 16 characters), `note` (1 to 40 characters, one line, no full stop), `style` (`shout`, `soft`, `stomp`) and `source_url` are required. An unknown `style` is shown as `soft`.
+- `sound` is optional: the name of a file in `files/sounds/signature/`, without `.wav` (lower case letters, digits and `_`). An app that lacks the file shows the line without sound.
+- `source_url` is https, names the signature as the player's own habit (a one-off does not count), and also stands in the athlete's `sources`.
+- The same player carries the same `signature` in every pack. The list it comes from is `content/signatures/<sport>.csv`.
+- An invalid `signature` is dropped by the app, never the athlete or the pack.
 
 **Photo**
 
