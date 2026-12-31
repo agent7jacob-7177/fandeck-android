@@ -108,6 +108,7 @@ internal class IosFeedbackOutput(
 /** The signatures: one prepared player per sound, made when it is first played. */
 private class IosSignatureVoice : SignatureVoice {
     private val players = mutableMapOf<String, AVAudioPlayer>()
+
     override suspend fun load(id: String): Boolean {
         if (id !in players) {
             val path = "${SignatureSounds.DIR}/${SignatureSounds.file(id)}"

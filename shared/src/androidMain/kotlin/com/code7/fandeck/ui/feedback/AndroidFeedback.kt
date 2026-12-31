@@ -93,6 +93,7 @@ internal class SoundPoolVoice(
     private val pool: SoundPool = sonificationPool(streams = 1)
     private val ids = mutableMapOf<String, Int>()
     private val waiting = ConcurrentHashMap<Int, CompletableDeferred<Boolean>>()
+
     init {
         pool.setOnLoadCompleteListener { _, id, status ->
             waiting.getOrPut(id) { CompletableDeferred() }.complete(status == 0)
@@ -111,10 +112,8 @@ internal class SoundPoolVoice(
     }
 
     override fun start(id: String): SignatureStream? {
-        val sample = ids[id] ?: return null
-        val stream = pool.play(sample, 1f, 1f, 1, 0, 1f)
-        if (stream == 0) return null
-        // SoundPool takes calls from any thread, and ignores them for a stream that has ended.
+        val stream = ids[id]?.let { pool.play(it, 1f, 1f, 1, 0, 1f) } ?: 0
+        // SoundPool takes calls from any thread, and ignores them for a stream that has ended or is 0.
         return object : SignatureStream {
             override fun setLevel(level: Float) = pool.setVolume(stream, level, level)
 
