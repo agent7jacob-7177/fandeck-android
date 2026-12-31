@@ -101,11 +101,11 @@ Sharing: Wikimedia is a third party the developer does not control, not a servic
 
 | Question | Answer | Basis |
 |---|---|---|
-| Does your app collect or share any of the required user data types? | **Yes** | Search text and athlete IDs go to Wikimedia (section 1) |
-| Is all of the user data collected by your app encrypted in transit? | **Yes** | All hosts are `https://` |
+| Does your app collect or share any of the required user data types? | **Yes** | Search text and athlete IDs go to Wikimedia (section 1). Unchanged by the new website download. Because of the search text and athlete IDs sent to Wikidata |
+| Is all of the user data collected by your app encrypted in transit? | **Yes** | All hosts are `https://`. New website download: https only |
 | Which of the following methods of account creation does your app support? | **My app does not allow users to create an account** | No accounts |
 | Do you provide a way for users to request that their data is deleted? | **No** (nothing is stored by the developer; local data is deleted by clearing app storage or uninstalling; the "Reset interests" button clears learned interests). UNVERIFIED: Play may expect a deletion route when data is "collected"; the policy gives an email contact for any request | No developer-held data |
-| Location (approximate, precise) | Not collected | No location permission or code |
+| Location (approximate, precise) | Not collected | No location permission or code. New website download: The IP address is not used to work out a place |
 | Personal info (name, email, user IDs, address, phone, race, political, sexual orientation, other) | Not collected | No accounts or forms |
 | Financial info | Not collected | No payments |
 | Health and fitness | Not collected | None |
@@ -115,14 +115,16 @@ Sharing: Wikimedia is a third party the developer does not control, not a servic
 | Files and docs | Not collected | None |
 | Calendar | Not collected | None |
 | Contacts | Not collected | None |
-| **App activity > In-app search history** | **Collected: Yes. Shared: No.** Processed ephemerally: No (Wikimedia may log it). Required or optional: **optional** (built-in set search sends nothing). Purposes: **App functionality** | Typed term to `www.wikidata.org` |
-| **App activity > App interactions** | **Collected: Yes. Shared: No.** Optional (opening a built-in card or deciding not to pin sends nothing). Purposes: **App functionality** | Athlete IDs (pinned-alert check, live cards) |
+| **App activity > In-app search history** | **Collected: Yes. Shared: No.** Processed ephemerally: No (Wikimedia may log it). Required or optional: **optional** (built-in set search sends nothing). Purposes: **App functionality** | Typed term to `www.wikidata.org`. New website download: Not part of the new request |
+| **App activity > App interactions** | **Collected: Yes. Shared: No.** Optional (opening a built-in card or deciding not to pin sends nothing). Purposes: **App functionality** | Athlete IDs (pinned-alert check, live cards). New website download: The new request does not name an athlete. The daily awards check still sends pinned IDs to Wikidata |
 | App activity > Other user-generated content, other actions | Not collected | None |
 | Web browsing > Web browsing history | Not collected | No WebView; links open the system browser |
 | App info and performance (crash logs, diagnostics, other) | Not collected | No crash/analytics SDK |
-| Device or other IDs | Not collected | App reads no IDs (see IP note above) |
+| Device or other IDs | Not collected | App reads no IDs (see IP note above). New website download: The request has none |
 | Data used for advertising or marketing? | No | No ads |
 | Data used for analytics, personalisation, fraud prevention? | None. Learned interests ("Dealt for you") are personalisation but stay on the device, so are not disclosed | |
+
+New website download (one file with soccer player numbers): no answer changes. Google's rule: IP addresses are declared by how they are used, for example when they give a location (Play Console help, answer 10787469, read 2026-12-26). We do not use them.
 
 Other declarations to make in the Console:
 - Ads: **No ads**.
