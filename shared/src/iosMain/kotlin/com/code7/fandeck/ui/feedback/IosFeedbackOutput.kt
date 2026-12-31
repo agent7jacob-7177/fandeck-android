@@ -18,6 +18,7 @@ import platform.AVFAudio.AVAudioSession
 import platform.AVFAudio.AVAudioSessionCategoryAmbient
 import platform.Foundation.NSData
 import platform.Foundation.create
+import platform.UIKit.UIAccessibilityIsVoiceOverRunning
 import platform.UIKit.UIDevice
 import platform.UIKit.UIImpactFeedbackGenerator
 import platform.UIKit.UIImpactFeedbackStyle
@@ -36,9 +37,22 @@ internal class IosFeedbackOutput(
     private val soft = UIImpactFeedbackGenerator(UIImpactFeedbackStyle.UIImpactFeedbackStyleSoft)
     private val hasHaptics = UIDevice.currentDevice.userInterfaceIdiom != UIUserInterfaceIdiomPad
 
+    private val voice = IosSignatureVoice()
+    private val signatures = SignaturePlayer(voice, scope)
+
     init {
         scope.launch { load() }
     }
+
+    // iOS does not tell an app where the silent switch is: the ambient session follows it, and
+    // [isSilent] stays false.
+    override fun prepareSignature(id: String) = signatures.prepare(id)
+
+    override fun playSignature(id: String) = signatures.play(id)
+
+    override fun stopSignature() = signatures.stop()
+
+    override fun screenReaderOn() = UIAccessibilityIsVoiceOverRunning()
 
     /** Off the main thread: each prepared player waits for the audio session (about 45 ms on the simulator). */
     private suspend fun load() {
@@ -58,11 +72,7 @@ internal class IosFeedbackOutput(
         }
     }
 
-    private suspend fun prepare(name: String): AVAudioPlayer? {
-        val bytes = Res.readBytes("${FeedbackEvent.SOUND_DIR}/$name")
-        val data = bytes.usePinned { NSData.create(bytes = it.addressOf(0), length = bytes.size.toULong()) }
-        return AVAudioPlayer(data = data, error = null)?.also { it.prepareToPlay() }
-    }
+    private suspend fun prepare(name: String): AVAudioPlayer? = preparedPlayer("${FeedbackEvent.SOUND_DIR}/$name")
 
     override fun playSound(file: String) {
         val player = players[file] ?: return
@@ -87,11 +97,45 @@ internal class IosFeedbackOutput(
     override fun release() {
         players.values.forEach { it.stop() }
         players.clear()
+        signatures.silence()
     }
 
     private companion object {
         const val TICK_GAP_MILLIS = 45L
     }
+}
+
+/** The signatures: one prepared player per sound, made when it is first played. */
+private class IosSignatureVoice : SignatureVoice {
+    private val players = mutableMapOf<String, AVAudioPlayer>()
+    override suspend fun load(id: String): Boolean {
+        if (id !in players) {
+            val path = "${SignatureSounds.DIR}/${SignatureSounds.file(id)}"
+            withContext(Dispatchers.Default) { preparedPlayer(path) }?.let { players[id] = it }
+        }
+        return id in players
+    }
+
+    override fun start(id: String): SignatureStream? {
+        val player = players[id] ?: return null
+        player.currentTime = 0.0
+        player.volume = 1f
+        player.play()
+        return object : SignatureStream {
+            override fun setLevel(level: Float) {
+                player.volume = level
+            }
+
+            override fun stop() = player.stop()
+        }
+    }
+}
+
+@OptIn(ExperimentalForeignApi::class)
+private suspend fun preparedPlayer(path: String): AVAudioPlayer? {
+    val bytes = Res.readBytes(path)
+    val data = bytes.usePinned { NSData.create(bytes = it.addressOf(0), length = bytes.size.toULong()) }
+    return AVAudioPlayer(data = data, error = null)?.also { it.prepareToPlay() }
 }
 
 @Composable

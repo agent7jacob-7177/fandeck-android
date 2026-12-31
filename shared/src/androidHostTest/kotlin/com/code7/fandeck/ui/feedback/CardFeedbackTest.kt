@@ -4,6 +4,7 @@ import android.media.AudioManager
 import java.io.File
 import kotlin.test.Test
 import kotlin.test.assertEquals
+import kotlin.test.assertFalse
 import kotlin.test.assertTrue
 
 class CardFeedbackTest {
@@ -18,6 +19,15 @@ class CardFeedbackTest {
         override fun vibrate(vibration: Vibration) {
             vibrations += vibration
         }
+
+        val signatures = mutableListOf<String>()
+        var silent = false
+
+        override fun playSignature(id: String) {
+            signatures += id
+        }
+
+        override fun isSilent() = silent
 
         override fun release() = Unit
     }
@@ -84,6 +94,24 @@ class CardFeedbackTest {
         feedback.play(FeedbackEvent.DEAL)
         assertEquals(emptyList(), out.sounds)
         assertEquals(emptyList(), out.vibrations)
+    }
+
+    @Test
+    fun signaturesObeyTheSwitchAndTheAppsListAndAreNotRateLimited() {
+        feedback.playSignature("stomps_hush")
+        feedback.playSignature("stomps_hush")
+        feedback.playSignature("missing")
+        assertTrue(feedback.signatureAudible())
+        sounds = false
+        assertFalse(feedback.signatureAudible())
+        feedback.playSignature("stomps_hush")
+        assertEquals(listOf("stomps_hush", "stomps_hush"), out.signatures)
+    }
+
+    @Test
+    fun aSilentPhoneMakesASignatureInaudible() {
+        out.silent = true
+        assertFalse(feedback.signatureAudible())
     }
 
     @Test
