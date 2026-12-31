@@ -283,6 +283,10 @@ data class Athlete(
     /** Numbers by scope for the five non-soccer sports (DATA_FORMAT section 5b). */
     @SerialName("career_stats")
     val careerStats: List<CareerStats> = emptyList(),
+    /** What the player is known for; null when there is none or the pack's is invalid (DATA_FORMAT "Signature"). */
+    @SerialName("signature")
+    @Serializable(with = SignatureOrNull::class)
+    val signature: Signature? = null,
 )
 
 /** Career totals across all club competitions plus senior international (DATA_FORMAT section 5). */

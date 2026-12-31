@@ -19,6 +19,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(Path(__file__).resolve().parent))
+import signatures  # noqa: E402
 from overrides import apply_overrides, load_overrides, validate_overrides  # noqa: E402
 from wikidata_map import (  # noqa: E402
     is_senior_team,
@@ -131,6 +132,15 @@ def _validate_athlete(athlete: dict, path: str | Path) -> list[str]:
         number = athlete["squad_number"]
         if isinstance(number, bool) or not isinstance(number, int) or not 1 <= number <= 99:
             problems.append(f"{path}: 'squad_number' must be an integer from 1 to 99")
+
+    # signature (DATA_FORMAT "Signature"); null or left out means none
+    signature = athlete.get("signature")
+    if signature is not None:
+        problems.extend(f"{path}: {p}" for p in signatures.problems(signature))
+        url = signature.get("source_url") if isinstance(signature, dict) else None
+        sources = athlete.get("sources")
+        if isinstance(url, str) and (not isinstance(sources, list) or url not in sources):
+            problems.append(f"{path}: signature.source_url '{url}' not in sources")
 
     # height_cm
     if "height_cm" in athlete:
@@ -1145,6 +1155,34 @@ def _override_pack_problems(sport: str, drafts: dict[str, dict]) -> list[str]:
     return problems
 
 
+def _signature_problems(v1_dir: Path) -> list[str]:
+    """Wrong approved rows of content/signatures/, and a player whose signature differs between listed packs."""
+    problems: list[str] = []
+    for file in sorted((v1_dir.parent / "signatures").glob("*.csv")):
+        try:
+            signatures.load(file.stem, file.parent)
+        except ValueError as exc:
+            problems.append(f"content/signatures: {exc}")
+    try:
+        index = json.loads((v1_dir / "index.json").read_text(encoding="utf-8"))
+        entries = signatures.listed_packs(index)
+    except (OSError, ValueError, KeyError, TypeError, AttributeError):
+        return problems  # _validate_index reports a broken index
+    seen: dict[tuple, tuple] = {}
+    for entry in entries:
+        try:
+            athletes = json.loads((v1_dir / entry["path"]).read_text(encoding="utf-8"))["athletes"]
+            players = [((a.get("sport"), a.get("id")), a.get("signature")) for a in athletes]
+        except (OSError, ValueError, KeyError, TypeError, AttributeError):
+            continue  # reported by the pack checks
+        for key, signature in players:
+            first, path = seen.setdefault(key, (signature, entry["path"]))
+            if first != signature:
+                problems.append(f"content/v1/{entry['path']}: {key[1]} signature differs from the one in {path}; "
+                                "run tools/content/signatures.py")
+    return problems
+
+
 def validate_all() -> list[str]:
     """Walk all athlete and pack files; return a list of problems."""
     problems: list[str] = []
@@ -1203,6 +1241,7 @@ def validate_all() -> list[str]:
                 problems.append(f"{index_file.relative_to(ROOT)}: invalid JSON – {exc}")
             else:
                 problems.extend(_validate_index(index, index_file.relative_to(ROOT), v1_dir))
+        problems.extend(_signature_problems(v1_dir))
 
     return problems
 

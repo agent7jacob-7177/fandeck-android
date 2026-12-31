@@ -9,6 +9,7 @@ For every athlete of every extra pack in index.json: `awards` (with content/over
 gets that pack's `teams` and `stats_revid`: its spells are corrected and refreshed daily, the extra packs' are
 Wikidata's (task 2283). Every other soccer player gets the draft's numbers of the running spells, and its
 `stats_revid`. A changed `stats_revid` alone is no change.
+Then every listed pack gets the signatures of content/signatures/ (signatures.py).
 Nothing else changes, so the reviewed text and the pack's own `team` and `squad_number` stay. A pack with a change gets the next pack_version.
 """
 from __future__ import annotations
@@ -21,6 +22,7 @@ from datetime import datetime, timezone
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
+import signatures  # noqa: E402
 from build_pack import ASSETS_DIR, INDEX_PATH, V1_DIR, _copy_to_assets, _load_json, _write_json  # noqa: E402
 from overrides import apply_award_overrides, load_overrides  # noqa: E402
 
@@ -163,6 +165,9 @@ def main(argv: list[str] | None = None) -> int:
     if any_change and not args.dry_run:
         _write_json(INDEX_PATH, index)
         _copy_to_assets(INDEX_PATH, ASSETS_DIR / "index.json")
+    # The same player's signature goes into the other packs, sport packs included.
+    for path in signatures.sync(V1_DIR, ASSETS_DIR, V1_DIR.parent / "signatures", dry_run=args.dry_run):
+        print(f"{path}: signatures changed")
     return 0
 
 
