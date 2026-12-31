@@ -3,6 +3,7 @@ package com.code7.fandeck.data.content
 import com.code7.fandeck.data.englishCollator
 import com.code7.fandeck.data.model.Athlete
 import com.code7.fandeck.data.model.Pack
+import com.code7.fandeck.data.model.Signature
 import com.code7.fandeck.domain.table.CardKey
 
 /**
@@ -24,8 +25,9 @@ object PackMerge {
             .forEach { merged.getOrPut(it.id) { it } }
         val bySport = LinkedHashMap<Pair<String, String>, Athlete>()
         sportPacks.flatMap { it.athletes }.forEach { bySport.getOrPut(it.sport to it.id) { it } }
+        val signatures = signatures(featured + byPackId(extras) + sportPacks)
         // The same QID in two sports stays two cards; a soccer card above is never replaced.
-        return merged.values.toList() + bySport.values
+        return (merged.values.toList() + bySport.values).map { it.signed(signatures) }
     }
 
     /**
@@ -42,10 +44,12 @@ object PackMerge {
         val id = CardKey.idOf(key)
         val sport = CardKey.sportOf(key)
         val packs = featured + byPackId(extras) + sportPacks
-        return packs.firstNotNullOfOrNull { pack -> pack.athletes.firstOrNull { it.id == id && it.sport == sport } }
-            ?: packs
-                .takeIf { CardKey.SEPARATOR !in key }
-                ?.firstNotNullOfOrNull { pack -> pack.athletes.firstOrNull { it.id == id } }
+        val shown =
+            packs.firstNotNullOfOrNull { pack -> pack.athletes.firstOrNull { it.id == id && it.sport == sport } }
+                ?: packs
+                    .takeIf { CardKey.SEPARATOR !in key }
+                    ?.firstNotNullOfOrNull { pack -> pack.athletes.firstOrNull { it.id == id } }
+        return shown?.signed(signatures(packs))
     }
 
     /**
@@ -58,11 +62,27 @@ object PackMerge {
         featured: Collection<Pack>,
     ): List<Athlete> {
         val featuredById = featured.flatMap { it.athletes }.associateBy { it.id }
+        val signatures = signatures(featured + pack)
         return pack.athletes
             .filter { team == null || it.team == team }
             .distinctBy { it.id }
-            .map { featuredById[it.id] ?: it }
+            .map { (featuredById[it.id] ?: it).signed(signatures) }
     }
+
+    /** The signature of each player of [packs], by sport and QID; the earliest pack that has one wins. */
+    private fun signatures(packs: Collection<Pack>): Map<Pair<String, String>, Signature> {
+        val found = HashMap<Pair<String, String>, Signature>()
+        packs.forEach { pack ->
+            pack.athletes.forEach { athlete ->
+                athlete.signature?.let { found.getOrPut(athlete.sport to athlete.id) { it } }
+            }
+        }
+        return found
+    }
+
+    /** This copy of the player, with the signature another copy carries when it has none of its own. */
+    private fun Athlete.signed(signatures: Map<Pair<String, String>, Signature>): Athlete =
+        if (signature != null) this else signatures[sport to id]?.let { copy(signature = it) } ?: this
 
     /** The teams of [pack], each once, in alphabetical order; athletes with no team are left out. */
     fun teams(pack: Pack): List<String> =
