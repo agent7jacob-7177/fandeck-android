@@ -13,6 +13,7 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.platform.LocalInspectionMode
 import androidx.compose.ui.semantics.SemanticsActions
 import androidx.compose.ui.semantics.SemanticsProperties
+import androidx.compose.ui.test.assertContentDescriptionEquals
 import androidx.compose.ui.test.hasClickAction
 import androidx.compose.ui.test.hasContentDescription
 import androidx.compose.ui.test.hasSetTextAction
@@ -20,6 +21,7 @@ import androidx.compose.ui.test.hasText
 import androidx.compose.ui.test.junit4.v2.createComposeRule
 import androidx.compose.ui.test.onAllNodesWithTag
 import androidx.compose.ui.test.onFirst
+import androidx.compose.ui.test.onNodeWithTag
 import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performSemanticsAction
 import androidx.compose.ui.test.performTextInput
@@ -27,11 +29,14 @@ import androidx.lifecycle.viewmodel.initializer
 import androidx.lifecycle.viewmodel.viewModelFactory
 import androidx.room.Room
 import androidx.test.core.app.ApplicationProvider
+import com.code7.fandeck.data.model.Signature
+import com.code7.fandeck.data.model.SignatureStyle
 import com.code7.fandeck.data.user.FanDeckDatabase
 import com.code7.fandeck.data.user.InterestRepository
 import com.code7.fandeck.data.user.UserRepository
 import com.code7.fandeck.domain.JavaRandom
 import com.code7.fandeck.domain.table.Dealer
+import com.code7.fandeck.domain.table.key
 import com.code7.fandeck.ui.RepositoryHarness
 import com.code7.fandeck.ui.card.CardOverlayUiState
 import com.code7.fandeck.ui.card.CardOverlayViewModel
@@ -65,9 +70,18 @@ import java.time.Duration
 /** The real nav host over the fixture pack and recorded responses. Nothing uses the network. */
 private class RecordingFeedback : CardFeedback {
     val events = mutableListOf<FeedbackEvent>()
+    val signatures = mutableListOf<String>()
 
     override fun play(event: FeedbackEvent) {
         events += event
+    }
+
+    override fun hasSignature(id: String) = true
+
+    override fun signatureAudible() = true
+
+    override fun playSignature(id: String) {
+        signatures += id
     }
 }
 
@@ -87,6 +101,9 @@ class NavHostTest {
     private val ready = MutableStateFlow(true)
     private var linked by mutableStateOf<CardLink?>(null)
     private lateinit var table: TableViewModel
+
+    /** Given to every athlete the overlay loads; no pack has one yet. */
+    private var signature: Signature? = null
     private lateinit var overlay: CardOverlayViewModel
     private lateinit var search: SearchViewModel
     private var back: OnBackPressedDispatcher? = null
@@ -124,7 +141,7 @@ class NavHostTest {
                     viewModelFactory {
                         initializer {
                             CardOverlayViewModel(
-                                loadAthlete = { harness.repository.athlete(it).getOrNull() },
+                                loadAthlete = ::load,
                                 sport = harness.content::sport,
                                 user = user,
                                 interests = interests,
@@ -146,6 +163,12 @@ class NavHostTest {
             }
         }
     }
+
+    private suspend fun load(id: String) =
+        harness.repository
+            .athlete(id)
+            .getOrNull()
+            ?.copy(signature = signature)
 
     /** Idles compose and the main looper (search debounces on it) until [condition] holds. */
     private fun waitFor(condition: () -> Boolean) {
@@ -174,6 +197,21 @@ class NavHostTest {
     private fun close() {
         rule.onNode(hasContentDescription("Close card")).performClick()
         waitFor { overlay.state.value == CardOverlayUiState.Closed }
+    }
+
+    @Test
+    fun theOpenAthletesSignatureReachesTheLineAndTheSound() {
+        signature = Signature("HEY NOW!", "Their shout", SignatureStyle.SHOUT, "crowd_siuuu", "https://example.org/a")
+        show()
+        waitFor { cards().size == 3 }
+
+        rule.runOnIdle { overlay.open(cards().first().athlete.key) }
+
+        waitFor { feedback.signatures == listOf("crowd_siuuu") }
+        val line = rule.onNodeWithTag("card-signature-line")
+        line.assertContentDescriptionEquals("Signature: HEY NOW!, Their shout")
+        line.performClick()
+        waitFor { feedback.signatures.size == 2 }
     }
 
     @Test

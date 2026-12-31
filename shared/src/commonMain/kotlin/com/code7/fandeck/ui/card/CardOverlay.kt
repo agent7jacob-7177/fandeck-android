@@ -74,6 +74,7 @@ import androidx.compose.ui.unit.DpOffset
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.compose.ui.util.lerp
+import com.code7.fandeck.data.model.Signature
 import com.code7.fandeck.domain.table.key
 import com.code7.fandeck.resources.Res
 import com.code7.fandeck.resources.overlay_back_on_table
@@ -371,7 +372,8 @@ internal fun dropAlpha(t: Float): Float {
  * year turns the card; closing turns it back and drops it onto [target], its spot on the table.
  * With [reduceMotion] the card and the dim fade in and out instead.
  *
- * [signatureSound] is the open athlete's signature, null for a player without one (CARD_FEEL section 5).
+ * [signature] is the open athlete's, null for a player without one (CARD_FEEL section 5): its line lies
+ * under the card and its sound plays.
  *
  * [table] is told whether it is covered, so it can hide its top bar and keep TalkBack off it.
  */
@@ -384,7 +386,7 @@ fun CardOverlay(
     target: CardSpot? = null,
     reduceMotion: Boolean = rememberReduceMotion(),
     shareEnabled: Boolean = CardOverlayViewModel.SHARE_ENABLED,
-    signatureSound: String? = null,
+    signature: Signature? = null,
     table: @Composable (covered: Boolean) -> Unit,
 ) {
     val open = state !is CardOverlayUiState.Closed
@@ -432,8 +434,11 @@ fun CardOverlay(
                 }
 
                 is CardOverlayUiState.Open -> {
-                    SignatureSoundEffects(state, signatureSound)
-                    Lifted(state, currentActions, Placement(origin, target), reduceMotion, shareEnabled)
+                    val line = rememberSignatureLine(state.athlete.key)
+                    SignatureSoundEffects(state, signature?.sound, line.moment) { line.entrance = true }
+                    val placement = Placement(origin, target)
+                    val shown = signature?.let { it to line }
+                    Lifted(state, currentActions, placement, reduceMotion, shareEnabled, shown)
                 }
             }
             LandedToast(landedName, onDone = { landedName = null })
@@ -522,6 +527,14 @@ private class CardMotion(
         }
     }
 
+    /** How far the card has slid from the middle to its resting place. */
+    fun slid(): Float =
+        when (stage) {
+            Stage.LIFT -> 0f
+            Stage.SLIDE -> time.value
+            Stage.REST, Stage.DROP -> 1f
+        }
+
     fun elevation(): Dp {
         val t = time.value
         return when (stage) {
@@ -557,6 +570,7 @@ private fun Lifted(
     placement: Placement,
     reduceMotion: Boolean,
     shareEnabled: Boolean,
+    signature: Pair<Signature, SignatureLineState>?,
 ) {
     var areaOrigin by remember { mutableStateOf(Offset.Zero) }
     BoxWithConstraints(
@@ -580,20 +594,16 @@ private fun Lifted(
                 layout.cardScale,
             )
         val motion = remember(state.athlete.key) { CardMotion(if (reduceMotion) Stage.REST else Stage.LIFT) }
-        val feedback = LocalCardFeedback.current
-        var previousYear by remember(state.athlete.key) { mutableStateOf(state.year) }
-        LaunchedEffect(state.athlete.key, state.year) {
-            if (state.year != previousYear) {
-                previousYear = state.year
-                feedback.play(FeedbackEvent.TURN)
-            }
-        }
+        TurnFeedback(state)
         val origin = placement.origin?.let { geometry.pose(it, areaOrigin) } ?: geometry.fromSearch
         val target = placement.target?.let { geometry.pose(it, areaOrigin) }
         CardMotionEffects(motion, state, reduceMotion) { motion.pose(geometry, origin, target) }
 
         val resting = motion.stage == Stage.REST && !state.closing
-        LiftedCard(state, motion, reduceMotion, hasTarget = target != null) { motion.pose(geometry, origin, target) }
+        val shown = shownSignature(signature, state, layout, geometry, maxHeight, reduceMotion)
+        LiftedCard(state, motion, reduceMotion, hasTarget = target != null, shown?.takeIf { it.movesCard }) {
+            motion.pose(geometry, origin, target)
+        }
         if (!state.closing && motion.stage >= Stage.SLIDE) {
             CareerRail(
                 rows = state.rows,
@@ -614,8 +624,72 @@ private fun Lifted(
                 modifier = Modifier.semantics { traversalIndex = 0f },
             )
         }
-        UnderCard(state, visible = resting, layout = layout, onBackToToday = actions.backToToday)
+        shown?.let { SignatureLine(it, state, resting, progress = motion::slid) }
+        UnderCard(state, visible = resting, layout = layout, place = shown?.place, actions.backToToday)
     }
+}
+
+/** The line to draw, or null: what is new and not on the card takes its place (CARD_FEEL section 3). */
+@Composable
+private fun shownSignature(
+    signature: Pair<Signature, SignatureLineState>?,
+    state: CardOverlayUiState.Open,
+    layout: RestLayout,
+    geometry: OverlayGeometry,
+    height: Dp,
+    reduceMotion: Boolean,
+): ShownSignature? {
+    if (signature == null || notesLine(state.marks.offCard) != null) return null
+    val place = signaturePlace(layout, geometry, height, largeText(), reduceMotion)
+    return ShownSignature(signature.first, signature.second, place)
+}
+
+/** Plays `TURN` as the card turns to a year's face or back. */
+@Composable
+private fun TurnFeedback(state: CardOverlayUiState.Open) {
+    val feedback = LocalCardFeedback.current
+    var previousYear by remember(state.athlete.key) { mutableStateOf(state.year) }
+    LaunchedEffect(state.athlete.key, state.year) {
+        if (state.year != previousYear) {
+            previousYear = state.year
+            feedback.play(FeedbackEvent.TURN)
+        }
+    }
+}
+
+/**
+ * The signature line's places: under the resting card, and, for the entrance, under the lifted one.
+ * The stacked layout has only the gap above the rail; otherwise the room is what is left of [height].
+ */
+@Composable
+private fun signaturePlace(
+    layout: RestLayout,
+    geometry: OverlayGeometry,
+    height: Dp,
+    stacked: Boolean,
+    reduceMotion: Boolean,
+): SignaturePlace {
+    val density = LocalDensity.current.density
+    val heights = signatureHeights()
+    val width = BigCardSize.Width * layout.cardScale
+    val restBottom = layout.card.y + BigCardSize.Height * layout.cardScale
+    val top = restBottom + SignatureLineSpec.Gap
+    val aboveRail = OverlaySpec.StackGap + OverlaySpec.StackUnder - SignatureLineSpec.Gap
+    val free = if (stacked) minOf(height - top, aboveRail) else height - top
+    val lift = geometry.lift
+    val liftBottom = (lift.y / density).dp + BigCardSize.Height * (lift.scale / 2)
+    val bigFit = (height - liftBottom - SignatureLineSpec.Gap) / heights.short
+    val bigScale =
+        minOf(SignatureLineSpec.BIG_SCALE, bigFit, (geometry.width / density).dp / width)
+            .takeIf { !reduceMotion && it >= SignatureLineSpec.MIN_BIG_SCALE }
+    val middle = (geometry.width / density / 2).dp
+    return SignaturePlace(
+        rest = DpOffset(layout.card.x, top),
+        width = width,
+        room = heights.room(free),
+        bigScale = bigScale,
+        bigShift = DpOffset(middle - layout.card.x - width / 2, liftBottom - restBottom),
+    )
 }
 
 private fun railModifier(padding: PaddingValues) =
@@ -700,8 +774,10 @@ private fun LiftedCard(
     motion: CardMotion,
     reduceMotion: Boolean,
     hasTarget: Boolean,
+    movedBy: ShownSignature?,
     pose: () -> Pose,
 ) {
+    val beats = movedBy?.signature?.let { SignatureParts.of(it.words, it.style).size } ?: 0
     BigCard(
         athlete = state.athlete,
         sport = state.sport,
@@ -719,6 +795,15 @@ private fun LiftedCard(
                     scaleX = p.scale
                     scaleY = p.scale
                     rotationZ = p.rotation
+                    if (movedBy != null && motion.stage != Stage.DROP) {
+                        val style = movedBy.signature.style
+                        val nudge = SignatureCardMotion.nudge(style, movedBy.line.seconds, beats)
+                        translationX += nudge.dx.dp.toPx()
+                        translationY += nudge.dy.dp.toPx()
+                        rotationZ += nudge.rotation
+                        scaleX += nudge.grow
+                        scaleY += nudge.grow
+                    }
                     alpha =
                         when {
                             motion.stage != Stage.DROP -> motion.fade.value
@@ -822,18 +907,23 @@ private fun UnderCard(
     state: CardOverlayUiState.Open,
     visible: Boolean,
     layout: RestLayout,
+    place: SignaturePlace?,
     onBackToToday: () -> Unit,
 ) {
     val year = state.year
     val offCard = notesLine(state.marks.offCard)
+    // With a signature line the hint sits below it, and is the first to go when there is no room.
+    val line = place?.takeIf { it.room != SignatureRoom.NONE }
+    val heights = signatureHeights()
+    val noteY = line?.let { it.rest.y + heights.full + SignatureLineSpec.HintGap } ?: layout.note.y
     val fade = tween<Float>(OverlaySpec.NOTE_FADE_MILLIS)
     AnimatedVisibility(
-        visible = visible && year == null,
+        visible = visible && year == null && (line == null || line.room == SignatureRoom.ALL),
         enter = fadeIn(fade),
         exit = fadeOut(fade),
         modifier =
             Modifier
-                .offset(layout.note.x, layout.note.y)
+                .offset(layout.note.x, noteY)
                 .width(BigCardSize.Width * layout.cardScale)
                 .semantics { traversalIndex = OverlaySpec.NOTE_ORDER },
     ) {
@@ -848,7 +938,7 @@ private fun UnderCard(
                     fontFamily = TableTokens.CardFont,
                     fontWeight = FontWeight.Bold,
                     fontSize = 11.sp,
-                    lineHeight = 15.4.sp,
+                    lineHeight = HintLineHeight,
                 ),
             color = MaterialTheme.colorScheme.onSurfaceVariant,
             textAlign = TextAlign.Center,

@@ -14,6 +14,8 @@ import androidx.lifecycle.LifecycleOwner
 import androidx.lifecycle.LifecycleRegistry
 import androidx.lifecycle.compose.LocalLifecycleOwner
 import com.code7.fandeck.data.model.Athlete
+import com.code7.fandeck.data.model.Signature
+import com.code7.fandeck.data.model.SignatureStyle
 import com.code7.fandeck.ui.feedback.CardFeedback
 import com.code7.fandeck.ui.feedback.FeedbackEvent
 import com.code7.fandeck.ui.feedback.LocalCardFeedback
@@ -74,6 +76,9 @@ class CardOverlaySignatureTest {
             pin = PinState.OFF,
         )
 
+    private fun signature(sound: String) =
+        Signature("HEY NOW!", "Their shout", SignatureStyle.SHOUT, sound, "https://example.org/a")
+
     @Composable
     private fun Overlay(sound: String?) {
         FanDeckTheme {
@@ -82,7 +87,7 @@ class CardOverlaySignatureTest {
                     state = state,
                     actions = CardOverlayActions({}, {}, {}, {}, {}),
                     reduceMotion = false,
-                    signatureSound = sound,
+                    signature = sound?.let(::signature),
                 ) { Box(Modifier) }
             }
         }
