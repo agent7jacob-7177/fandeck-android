@@ -73,6 +73,7 @@ REVIEW_DIR = BASE / "content" / "review"
 VALIDATE_PATH = Path(__file__).resolve().parent / "validate.py"
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
+import signatures  # noqa: E402
 from overrides import apply_overrides, load_overrides  # noqa: E402
 from wikidata_map import normalise_for_pack  # noqa: E402
 
@@ -139,6 +140,16 @@ def _copy_to_assets(src: Path, dst: Path) -> None:
     """Copy a file to the assets directory, preserving directory structure."""
     dst.parent.mkdir(parents=True, exist_ok=True)
     dst.write_text(src.read_text(encoding="utf-8"), encoding="utf-8")
+
+
+def _signatures_dir() -> Path:
+    return BASE / "content" / "signatures"
+
+
+def _sync_signatures() -> None:
+    """Give every listed pack the signatures of this build, so one player carries the same in all of them."""
+    for path in signatures.sync(V1_DIR, ASSETS_DIR, _signatures_dir()):
+        print(f"Signatures written into {path}")
 
 
 def _run_validate() -> bool:
@@ -467,6 +478,7 @@ def build_pack(sport: str, approve: bool = False) -> dict:
     approved_athletes = [apply_overrides(a, overrides.get(a["id"])) for a in approved_athletes]
     result["overridden"] = sum(1 for a in approved_athletes if a["id"] in overrides)
     approved_athletes = with_stats_revid(approved_athletes, overrides)
+    approved_athletes = signatures.apply(approved_athletes, sport, _signatures_dir())
     for name, lines in changes.items():
         print(f"Normalised {name}: " + "; ".join(lines))
     # The review page shows everything checked or approved; only approved athletes go in a pack
@@ -520,6 +532,7 @@ def build_pack(sport: str, approve: bool = False) -> dict:
 
     result["pack_version"] = new_version
     result["copy_success"] = True
+    _sync_signatures()
 
     # Run validate
     if _run_validate():
@@ -579,6 +592,8 @@ def register_extra_pack(path: str, pack_id: str, title: str) -> dict:
     _write_json(INDEX_PATH, index)
     _copy_to_assets(INDEX_PATH, ASSETS_DIR / "index.json")
     print(f"Listed {path} as {pack_id} version {version} ({len(athletes)} athletes)")
+    _sync_signatures()
+    version = next(r["pack_version"] for r in _load_json(INDEX_PATH)["extra_packs"] if r["pack_id"] == pack_id)
     return {"pack_id": pack_id, "pack_version": version, "count": len(athletes), "validate_ok": _run_validate()}
 
 
@@ -624,6 +639,7 @@ def build_sport_pack(sport: str, pack_id: str, title: str, featured: bool = Fals
         raise ValueError(f"{len(blocked)} player(s) of the list are not approved, nothing written: " + "; ".join(blocked))
     if not athletes:
         raise ValueError("the list is empty")
+    athletes = signatures.apply(athletes, sport, _signatures_dir())
 
     index = _load_json(INDEX_PATH)
     if sport not in {s.get("id") for s in index.get("sports", [])}:
@@ -666,6 +682,8 @@ def build_sport_pack(sport: str, pack_id: str, title: str, featured: bool = Fals
     _write_json(INDEX_PATH, index)
     _copy_to_assets(INDEX_PATH, ASSETS_DIR / "index.json")  # only the index: sport packs are never bundled
     print(f"Wrote {pack_path} ({len(athletes)} athletes); listed {pack_id} version {version}")
+    _sync_signatures()
+    version = next(r["pack_version"] for r in _load_json(INDEX_PATH)["sport_packs"] if r["pack_id"] == pack_id)
     return {"pack_id": pack_id, "pack_version": version, "count": len(athletes), "path": path,
             "validate_ok": _run_validate()}
 
@@ -767,6 +785,7 @@ def build_extra_pack(
         if strip_evidence and isinstance(ath.get("review"), dict):
             ath = dict(ath, review={k: v for k, v in ath["review"].items() if k != "evidence"})
         out.append(ath)
+    out = signatures.apply(out, sport, _signatures_dir())
     pack = {
         "schema_version": 1,
         "pack_id": pack_id,
