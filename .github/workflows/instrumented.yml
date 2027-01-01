@@ -125,6 +125,7 @@ jobs:
         run: |
           case $JOB in
             api26) echo "api=26" ; echo "profile=pixel_6" ; echo "run=api26" ;;
+            crash26) echo "api=26" ; echo "profile=pixel_6" ; echo "run=crash26" ;;
             *-tablet) echo "api=35" ; echo "profile=pixel_tablet" ; echo "run=${JOB%-tablet}" ;;
             *) echo "api=35" ; echo "profile=pixel_6" ; echo "run=${JOB%-phone}" ;;
           esac >> "$GITHUB_OUTPUT"

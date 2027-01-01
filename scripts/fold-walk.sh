@@ -495,7 +495,12 @@ sh_ svc power stayon true
 posture 0
 open_to 180
 restart_launcher # a taskbar made for this screen, to measure its bar
-INNER_BAR=$(bar)
+# A slow host needs more than the launcher restart's 3 s to draw its taskbar again.
+for _ in $(seq 60); do
+    INNER_BAR=$(bar)
+    [ "${INNER_BAR:-0}" -gt 0 ] && break
+    sleep 2
+done
 [ "${INNER_BAR:-0}" -gt 0 ] || die 2 "no navigation bar on the inner screen"
 echo "inner navigation bar: $INNER_BAR px"
 

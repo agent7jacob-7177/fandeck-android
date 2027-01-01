@@ -481,9 +481,10 @@ def records():
 
 
 def pin_from_search(name, alerts=True):
-    n = search(name)
-    hold(*centre(n))
-    time.sleep(2)
+    search(name)
+    time.sleep(3)
+    hold(*centre(by_id(dump(), "search-result-0")))
+    time.sleep(3)
     allow = by_text(dump(), "Allow")
     if allow is not None:
         tap(allow)
@@ -696,7 +697,9 @@ def pinned_cards():
 
 def force_jobs():
     text = sh("dumpsys", "jobscheduler")
-    ids = sorted(set(re.findall(rf"JOB (?:@[\w.]+@ )?#?u0a\d+/(\d+):.*{PKG}", text)))
+    with open(f"{OUT}/jobscheduler.txt", "w") as f:
+        f.write(text)
+    ids = sorted(set(re.findall(rf"JOB (?:@[\w.]+@ ?)?#?u0a\d+/(\d+):[^\n]*{PKG}", text)))
     for i in ids:
         if SDK >= 34:
             log(sh("cmd", "jobscheduler", "run", "-f", "-n", "androidx.work.systemjobscheduler", PKG, i).strip())
@@ -863,6 +866,164 @@ def unpin_from_shade():
     sh("cmd", "connectivity", "airplane-mode", "disable")
 
 
+
+# ── second run: the first opening, with a positive control ──
+SECOND = "Mohammed Siraj"  # cricket, the same sound as Ronaldo: loaded, but not yet heard for this player
+
+
+def device_tap(x, y):
+    return sh(f"date '+%m-%d %H:%M:%S.%N'; input tap {x} {y}").strip().splitlines()[0]
+
+
+def timeline(label, start):
+    """The app's decoder and player lines and the 24 kHz track history from the tap on."""
+    p = pid()
+    lines = [x for x in adb("logcat", "-d", "-v", "threadtime").splitlines()
+             if x[:18] >= start[:18] and f" {p} " in x and re.search(r"CCodec  : allocate|SoundPool|AudioTrack|Skipped", x)]
+    history = [x.strip() for x in sh("dumpsys", "media.audio_flinger").splitlines()
+               if re.search(r"AT::add", x) and "24000" in x and x.strip()[:18] >= start[:18]]
+    with open(f"{OUT}/{label}-timeline.txt", "w") as f:
+        f.write(f"tap {start}\n" + "\n".join(lines) + "\nflinger:\n" + "\n".join(history) + "\n")
+    codec = next((x[:18] for x in lines if "allocate" in x), None)
+    return f"tap {start[6:18]} decoder {codec and codec[6:]} track {history[0][6:18] if history else None}"
+
+
+def open_timed(label, node):
+    x, y = centre(node)
+    start = []
+    a, mark = listen(label, lambda: start.append(device_tap(x, y)), 5)
+    return bool(a.active(after=mark)), timeline(label, start[0])
+
+
+def load_then(label):
+    """A process in which the crowd sound is loaded and the second player has not been heard."""
+    restart()
+    tap(search("Cristiano Ronaldo"))
+    time.sleep(7)
+    close_card()
+
+
+def firstopen():
+    def trials():
+        for i in range(1, 5):
+            def one(i=i):
+                restart()
+                sound, times = open_timed(f"cold{i}", search("Cristiano Ronaldo"))
+                result(f"first open, sound not yet loaded, from search, try {i}", None, f"sounded={sound}; {times}")
+                close_card()
+                sound, times = open_timed(f"warm{i}", search(SECOND))
+                result(f"first open of another player, sound already loaded, try {i}", None, f"sounded={sound}; {times}")
+                close_card()
+
+            step(f"try {i}", one)
+
+    def table():
+        pin_from_search("Cristiano Ronaldo", alerts=True)
+        for i in range(1, 4):
+            restart()
+            sound, times = open_timed(f"table{i}", table_card("Cristiano Ronaldo"))
+            result(f"first open from the table, sound not yet loaded, try {i}", None, f"sounded={sound}; {times}")
+            close_card()
+
+    def gated(label, want, set_up, undo=lambda: None):
+        def run():
+            load_then(label)
+            set_up()
+            try:
+                sound, times = open_timed(label, search(SECOND))
+                line = sig(dump(label))
+                shot(label)
+                result(f"{label}: by itself {'plays' if want else 'silent'} (sound already loaded)", sound == want,
+                       f"sounded={sound} line={line is not None}")
+                close_card()
+            finally:
+                undo()
+
+        step(label, run)
+
+    def ringer_to(mode):
+        return lambda: sh("cmd", "audio", "set-ringer-mode", mode)
+
+    def sounds_off():
+        tap_id("table-overflow-button")
+        tap(wait(lambda ns: by_text(ns, "Sports"), 15, "Sports menu"))
+        for _ in range(6):
+            if by_id(dump(), "settings-sounds") is not None:
+                break
+            swipe_up()
+        tap_id("settings-sounds")
+        time.sleep(1)
+        tap_id("settings-back-button")
+        time.sleep(2)
+
+    def alert_intent():
+        load_then("alert")
+        a, mark = listen("alert-loaded", lambda: extras_open("Q23761458", "cricket"), 7)
+        line = sig(dump("alert-loaded"))
+        result("alert intent while running: silent (sound already loaded)", not a.active(after=mark) and line is not None,
+               f"sounded={bool(a.active(after=mark))} line={line is not None}")
+        close_card()
+
+    def reader():
+        adb("install", "-r", f"{APKS}/tone.apk")
+        load_then("reader")
+        # Where the card and the line lie, found before the reader is on: a dump switches it off.
+        node = search(SECOND)
+        x, y = centre(node)
+        sh("settings", "put", "secure", "enabled_accessibility_services", "check.tone/check.tone.Explore")
+        sh("settings", "put", "secure", "accessibility_enabled", "1")
+        time.sleep(3)
+        on = re.findall(r"touchExplorationEnabled=\w+", sh("dumpsys", "accessibility"))
+        a, mark = listen("reader-loaded", lambda: tap_xy(x, y), 5)
+        shot("reader-loaded")
+        quiet = not a.active(after=mark)
+        line = sig(dump("reader-loaded"))
+        result("screen reader on: silent by itself (sound already loaded)", quiet and line is not None and "touchExplorationEnabled=true" in on,
+               f"quiet={quiet} line={line is not None} {on} label={line.get('content-desc') if line is not None else None!r}")
+
+    def reader_end():
+        sh("settings", "put", "secure", "accessibility_enabled", "0")
+        sh("settings", "delete", "secure", "enabled_accessibility_services")
+
+    trials()
+    gated("control-normal", True, lambda: None)
+    gated("silent-mode", False, ringer_to("SILENT"), ringer_to("NORMAL"))
+    gated("vibrate-mode", False, ringer_to("VIBRATE"), ringer_to("NORMAL"))
+    gated("sounds-off", False, sounds_off)
+    step("reset", fresh)
+    step("alert", alert_intent)
+    step("reader", reader)
+    reader_end()
+    step("reset", fresh)
+    step("table", table)
+
+
+def crash26():
+    for apk in ("old-debug.apk", "cand-debug.apk", "cand-release.apk"):
+        sh("pm", "uninstall", PKG)
+        install(apk)
+        total, runs = 0, 8
+        for i in range(runs):
+            adb("logcat", "-c")
+            try:
+                fresh()
+                time.sleep(20)
+                stop()
+                launch()
+                time.sleep(20)
+            except Exception as e:  # noqa: BLE001
+                log(f"{apk} round {i}: {e}")
+            text = adb("logcat", "-d", "-b", "crash")
+            n = text.count("Fatal signal") + text.count("FATAL EXCEPTION")
+            if n:
+                with open(f"{OUT}/crash-{apk}-{i}.txt", "w") as f:
+                    f.write(adb("logcat", "-d", "-v", "threadtime"))
+                shot(f"crash-{apk}-{i}")
+            total += n
+            stop()
+        result(f"API {SDK} {apk}: crashes in {runs} rounds of first start and restart", None, str(total))
+
+
 adb("logcat", "-c")
 if SUITE == "sig":
     install("cand-debug.apk")
@@ -895,6 +1056,18 @@ elif SUITE == "covers":
     install("cand-debug.apk")
     step("fresh", fresh)
     step("covers", covers)
+elif SUITE == "firstopen":
+    adb("logcat", "-G", "16M")
+    install("cand-debug.apk")
+    step("fresh", fresh)
+    step("firstopen", firstopen)
+    step("fresh", fresh)
+    step("real alert", alert_notification)
+elif SUITE == "crash26":
+    crash26()
+elif SUITE == "update2":
+    update("debug")
+    update("release")
 elif SUITE == "update":
     update("debug")
     update("release")
