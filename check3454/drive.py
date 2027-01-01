@@ -699,7 +699,7 @@ def force_jobs():
     text = sh("dumpsys", "jobscheduler")
     with open(f"{OUT}/jobscheduler.txt", "w") as f:
         f.write(text)
-    ids = sorted(set(re.findall(rf"JOB (?:@[\w.]+@ ?)?#?u0a\d+/(\d+):[^\n]*{PKG}", text)))
+    ids = sorted(set(re.findall(rf"JOB [\w.]*:?#?u0a\d+/(\d+):[^\n]*{PKG}", text)))
     for i in ids:
         if SDK >= 34:
             log(sh("cmd", "jobscheduler", "run", "-f", "-n", "androidx.work.systemjobscheduler", PKG, i).strip())
