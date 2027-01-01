@@ -916,7 +916,6 @@ private fun TableWithSheets(
     val overlay by overlayViewModel.state.collectAsStateWithLifecycle()
     val spots = remember { mutableStateMapOf<String, CardSpot>() }
     var origin by remember { mutableStateOf<CardSpot?>(null) }
-    val liftedId = liftedId(overlay)
     OverTableEffects(viewModel, overlay, searching = search != null)
     val closingId = (overlay as? CardOverlayUiState.Open)?.takeIf { it.closing }?.athlete?.key
     var why by rememberSaveable { mutableStateOf(false) }
@@ -933,6 +932,7 @@ private fun TableWithSheets(
                     ) { origin = null },
                 origin = origin,
                 target = closingId?.let { spots[it] },
+                signature = (overlay as? CardOverlayUiState.Open)?.athlete?.signature,
                 reduceMotion = reduceMotion,
             ) { covered ->
                 val inView = !covered && search == null // the top bar shows and the cards drift (task 422)
@@ -960,7 +960,7 @@ private fun TableWithSheets(
                     onPinTilts = { viewModel.pinTilts = it },
                     interestActions = interestActions(viewModel, openDeck, onAbout, onSettings) { why = true },
                     reduceMotion = reduceMotion,
-                    overlay = TableOverlayLink(inView, liftedId, drift = inView) { id, spot -> spots[id] = spot },
+                    overlay = tableLink(inView, overlay, spots),
                 )
                 SearchOverTable(search, covered) { id, spot ->
                     origin = spot
@@ -1021,6 +1021,13 @@ private fun interestActions(
     about = about,
     settings = settings,
 )
+
+/** What the table is told of the overlay; it reports where its cards lie into [spots]. */
+private fun tableLink(
+    inView: Boolean,
+    overlay: CardOverlayUiState,
+    spots: MutableMap<String, CardSpot>,
+) = TableOverlayLink(inView, liftedId(overlay), drift = inView) { id, spot -> spots[id] = spot }
 
 /** The card that is up off the table, and so drawn there as a gap; null when none is. */
 private fun liftedId(overlay: CardOverlayUiState): String? =
