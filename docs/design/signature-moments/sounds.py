@@ -248,6 +248,6 @@ def guitar_strum():
         for k,f in enumerate((82.4,123.5,164.8,207.7,246.9,329.6)): x=add(x,pluck(f,1.9),at0+.028*k,v*(1-.07*k))
     ship('guitar_strum',lp(hall(x,.9,.22,3000),4000),fade=.5)
 
-for make in(crowd_vamos,crowd_come_on,crowd_lets_go,crowd_omaha,crowd_here_we_go,crowd_jazda,crowd_chum_jetze,crowd_roar,cheer_thump,
-            drum_groove,leap_land,airy_whoosh,bowl_ring,wood_taps,count_chimes,warm_swell,kiss_sparkle,camera_click,pot_bubble,guitar_strum):
+# The crowds (crowd_* , cheer_thump, leap_land) in the app come from crowds.py, which uses the helpers and words above.
+for make in(drum_groove,airy_whoosh,bowl_ring,wood_taps,count_chimes,warm_swell,kiss_sparkle,camera_click,pot_bubble,guitar_strum):
     make()
