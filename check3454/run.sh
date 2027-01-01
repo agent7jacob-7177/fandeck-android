@@ -33,6 +33,9 @@ api26)
     ;;
 flows)
     adb install -r "$apks/cand-debug.apk"
+    adb shell monkey -p com.code7.fandeck -c android.intent.category.LAUNCHER 1
+    sleep 40
+    adb exec-out screencap -p >"$out/first-launch.png"
     for f in .maestro/r*.yaml; do
         n=$(basename "$f" .yaml)
         flow "$n" "$f"
@@ -53,4 +56,6 @@ flows)
     ;;
 esac
 cat "$out/results.tsv" 2>/dev/null
+# Artifact paths may not hold a colon or the like (Maestro names folders after the flow).
+find "$out" -depth -name '*[:"<>|*?]*' | while IFS= read -r f; do mv "$f" "$(dirname "$f")/$(basename "$f" | tr ':"<>|*?' '-')"; done
 exit 0

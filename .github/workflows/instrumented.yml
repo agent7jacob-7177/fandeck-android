@@ -40,6 +40,15 @@ jobs:
           cat c.tmp check3454/fold-hw.ini > "$c"
           export ANDROID_AVD_HOME=$(dirname "$(dirname "$c")")
           mkdir -p out
+          # One boot before the walk, so that the launcher has set itself up.
+          $ANDROID_HOME/emulator/emulator -avd fold -port 5590 -no-window -no-audio -no-snapshot -no-boot-anim -gpu swiftshader_indirect > out/preboot.log 2>&1 &
+          a=$ANDROID_HOME/platform-tools/adb
+          timeout 300 $a -s emulator-5590 wait-for-device
+          until [ "$($a -s emulator-5590 shell getprop sys.boot_completed | tr -d '\r')" = 1 ]; do sleep 5; done
+          sleep 120
+          $a -s emulator-5590 shell dumpsys window | grep -iE 'navigationBars|Taskbar' > out/preboot-bars.txt || true
+          $a -s emulator-5590 exec-out screencap -p > out/preboot.png || true
+          $a -s emulator-5590 emu kill; sleep 20
           ./gradlew --no-daemon -q :app:assembleDebug
           APK=$PWD/app/build/outputs/apk/debug/app-debug.apk bash scripts/fold-walk.sh fold "$PWD/out" 2>&1 | tee out/fold-walk.log
       - uses: actions/upload-artifact@v7
