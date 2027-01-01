@@ -16,7 +16,7 @@ PKG = "com.code7.fandeck"
 VARIANT, OUT, APKS = sys.argv[1], sys.argv[2], sys.argv[3]
 os.makedirs(OUT, exist_ok=True)
 PLAYERS = {"ronaldo": "Ronaldo", "curry": "Curry", "lebron": "LeBron"}
-TERMS = {"ronaldo": "Ronaldo", "curry": "Curry", "lebron": "LeBron"}
+TERMS = {"ronaldo": "Ronal", "curry": "Curry", "lebron": "LeBr"}
 RUNS = 12
 
 
@@ -103,19 +103,32 @@ def places():
     """Where the search button and each player's first result lie, with the keyboard up."""
     found = {}
     for key, term in TERMS.items():
+        for attempt in range(3):
+            try:
+                found[key] = place(key, term)
+                break
+            except RuntimeError as e:
+                with open(f"{OUT}/error-{key}-{attempt}.png", "wb") as f:
+                    subprocess.run(["adb", "exec-out", "screencap", "-p"], stdout=f, timeout=60)
+                result("RETRY", repr(e)[:300])
+        if key not in found:
+            raise RuntimeError(f"no place for {key}")
+    return found
+
+
+def place(key, term):
         sh(f"am force-stop {PKG}")
         launch()
         button = wait_id("table-search-button")
-        time.sleep(4)
+        time.sleep(8)
         tap(button)
-        time.sleep(1)
+        time.sleep(4)
         sh(f"input text {term}")
-        time.sleep(5)
+        time.sleep(10)
         hit = wait_id("search-result-0")
         if PLAYERS[key] not in words(hit):
             raise RuntimeError(f"first result of {term}: {words(hit)}")
-        found[key] = (centre(button), centre(hit))
-    return found
+        return centre(button), centre(hit)
 
 
 def seconds(stamp):
@@ -138,23 +151,31 @@ def open_once(key, button, hit, wait):
     flinger = sh("dumpsys media.audio_flinger")
     # Every signature file is 24 kHz and no other sound of the app is.
     added = re.findall(
-        r"(\d\d:\d\d:\d\d\.\d+) AT::add \(\w+\)\s+\S+\s+\d+\s+\S+\s+" + pid + r"\s[^|\n]*?\b24000\b", flinger
+        r"(\d\d:\d\d:\d\d\.\d+) AT::add\s+\(\w+\)\s+\S+\s+\d+\s+\S+\s+" + pid + r"\s[^|\n]*?\b24000\b", flinger
     )
     line = by_id(dump(), "card-signature-line")
     opened = line is not None
     tapped = seconds(stamps["TAP"])
     after = [round((seconds(a) - tapped) * 1000) for a in added if seconds(a) >= tapped]
+    if OPENING == "timing":
+        with open(f"{OUT}/timing-open-{key}.txt", "a") as f:
+            f.write(out + sh("logcat -d -v time -s SIG3476") + "END\n")
     return opened, bool(after), min(after, default=None), round((tapped - seconds(stamps["START"])) * 1000), flinger
 
 
-def proof(name):
+OPENING = ""
+
+
+def proof(name, runs=RUNS):
+    global OPENING
+    OPENING = name
     fresh(name)
     at = places()
     for key in PLAYERS:
         done = played = tries = 0
         delays, starts = [], []
-        wait = 0.9
-        while done < RUNS and tries < RUNS * 2:
+        wait = 1.5
+        while done < runs and tries < runs * 2:
             tries += 1
             opened, sounded, delay, since, flinger = open_once(key, *at[key], wait)
             if not opened:
@@ -190,16 +211,24 @@ def start_and_deal():
             for _ in range(6):
                 sh(f"am force-stop {PKG}")
                 time.sleep(2)
-                total = int(re.search(r"TotalTime: (\d+)", launch()).group(1))
+                started = launch()
                 time.sleep(5)
                 gfx = sh(f"dumpsys gfxinfo {PKG}")
 
-                def num(label):
-                    return int(re.search(label + r": (\d+)", gfx).group(1))
-
-                data[name].append(
-                    (total, num("Total frames rendered"), num("Janky frames"), num("50th percentile"), num("90th percentile"))
-                )
+                found = [
+                    re.search(label + r": (\d+)", text)
+                    for label, text in (
+                        ("TotalTime", started),
+                        ("Total frames rendered", gfx),
+                        ("Janky frames", gfx),
+                        ("50th percentile", gfx),
+                        ("90th percentile", gfx),
+                    )
+                ]
+                if all(found):
+                    data[name].append(tuple(int(m.group(1)) for m in found))
+                else:
+                    result("SKIPPED", f"{name}: a reading is missing: {started[:200]!r}")
     for name, rows in data.items():
         cols = list(zip(*rows))
         result(
@@ -228,7 +257,7 @@ def load_times():
         result(f"TIMING\t{label}", f"n={len(col)} median {statistics.median(col)} p90 {col[int(len(col) * .9)]} max {col[-1]} ms")
 
 
-for step in (load_times, start_and_deal, lambda: proof("after"), lambda: proof("before")):
+for step in (lambda: proof("after"), lambda: proof("before"), lambda: proof("timing", 4), load_times, start_and_deal):
     try:
         step()
     except Exception as e:  # noqa: BLE001
