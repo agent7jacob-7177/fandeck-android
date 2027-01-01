@@ -1,0 +1,34 @@
+diff --git a/shared/src/androidMain/kotlin/com/code7/fandeck/ui/feedback/AndroidFeedback.kt b/shared/src/androidMain/kotlin/com/code7/fandeck/ui/feedback/AndroidFeedback.kt
+index b3ac58a2..16ccf9e2 100644
+--- a/shared/src/androidMain/kotlin/com/code7/fandeck/ui/feedback/AndroidFeedback.kt
++++ b/shared/src/androidMain/kotlin/com/code7/fandeck/ui/feedback/AndroidFeedback.kt
+@@ -105,17 +105,28 @@ internal class SoundPoolVoice(
+     }
+ 
+     override suspend fun load(id: String): Boolean {
++        val t0 = android.os.SystemClock.uptimeMillis()
++        var tRead = t0
++        var tWritten = t0
++        var tIo = t0
++        android.util.Log.i("SIG3476", "ask $id")
+         val sample =
+             ids[id] ?: withContext(Dispatchers.IO) {
+                 val dir = File(cacheDir, "feedback-sounds").apply { mkdirs() }
+                 val file = File(dir, SignatureSounds.file(id))
+-                file.writeBytes(Res.readBytes("${SignatureSounds.DIR}/${file.name}"))
++                tIo = android.os.SystemClock.uptimeMillis()
++                val bytes = Res.readBytes("${SignatureSounds.DIR}/${file.name}")
++                tRead = android.os.SystemClock.uptimeMillis()
++                file.writeBytes(bytes)
++                tWritten = android.os.SystemClock.uptimeMillis()
+                 synchronized(lock) { if (released) 0 else pool.load(file.path, 1) }
+             }
+         if (sample == 0) return false
+         ids[id] = sample
+         val loaded = waiting.getOrPut(sample) { CompletableDeferred() }.await()
+         if (!loaded) ids.remove(id)
++        val t1 = android.os.SystemClock.uptimeMillis()
++        android.util.Log.i("SIG3476", "loaded $id dispatch=${tIo - t0} read=${tRead - tIo} write=${tWritten - tRead} decode=${t1 - tWritten} total=${t1 - t0}")
+         return loaded
+     }
+ 
