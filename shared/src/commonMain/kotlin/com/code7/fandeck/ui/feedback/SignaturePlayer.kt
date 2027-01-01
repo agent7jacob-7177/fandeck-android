@@ -142,7 +142,7 @@ internal class SignaturePlayer(
         }
 
     companion object {
-        const val READY_MILLIS = 250L
+        const val READY_MILLIS = 350L
 
         /** The fade takes 100 ms, inside the 120 the contract allows even when a step runs late. */
         const val FADE_STEPS = 5

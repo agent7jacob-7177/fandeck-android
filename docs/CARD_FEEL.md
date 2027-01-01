@@ -74,7 +74,7 @@ A player known for a shout, a phrase or a gesture has a `signature`. A player wi
 - Tapping the signature line plays it again, always. A tap while it plays starts it over; two never overlap.
 - It fades out within 120 ms when the card starts to close or the app leaves the screen.
 - The "Sounds" switch, silent mode and the audio rules of section 1 apply. A sound id the app does not have: the line shows without the speaker icon and does nothing on tap.
-- Loading is off the main thread. A sound not ready within 250 ms of its start is dropped, and is ready the next time. One that cannot be loaded is tried again when next asked for.
+- Loading is off the main thread. A sound not ready within 350 ms of its start is dropped, and is ready the next time. One that cannot be loaded is tried again when next asked for.
 - Android loads all the sounds ahead, one after the other, so that a first opening is heard. It starts once the short sounds are handed over and the first deal has landed (or search shows results), and never with "Sounds" off. The sounds of the search results on screen and of the cards on the table go first; a sound asked for by a lift or a tap does not wait for its turn. They are released with the other sounds.
 - iOS loads a sound when its card is first lifted.
 

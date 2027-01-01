@@ -68,13 +68,13 @@ class SignaturePlayerTest {
     @Test
     fun aSoundNotReadyInTimeIsDroppedAndReadyTheNextTime() =
         test { voice, player ->
-            voice.loadMillis = 300
+            voice.loadMillis = 400
             player.play("a")
             advanceUntilIdle()
             assertEquals(emptyList(), voice.starts())
             player.play("a")
             advanceUntilIdle()
-            assertEquals(listOf("start a @300"), voice.starts())
+            assertEquals(listOf("start a @400"), voice.starts())
             assertEquals(1, voice.loads)
         }
 
