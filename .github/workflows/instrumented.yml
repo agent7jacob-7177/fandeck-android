@@ -1,113 +1,98 @@
+# Temporary: the release check of task 3454, on a branch that is not merged.
 name: instrumented
 
 on:
-  pull_request:
-  push:
-    branches: [main]
   workflow_dispatch:
+    inputs:
+      jobs:
+        description: JSON list of jobs
+        default: '["api26","flows-phone","flows-tablet","sig-phone","sig-tablet","release-phone","covers-phone","update-phone"]'
 
-concurrency:
-  group: instrumented-${{ github.ref }}
-  cancel-in-progress: true
+permissions:
+  contents: read
 
 jobs:
-  # Task 874: path filtering happens here, not in `on:`. A workflow skipped by `paths:` never reports its
-  # checks, so a required check would wait forever; a job skipped by `if:` reports "skipped", which counts
-  # as passed. Pushes to main use the compare API; workflow_dispatch always runs.
-  changes:
-    name: changes
-    runs-on: ubuntu-latest
-    timeout-minutes: 5
-    permissions:
-      contents: read
-      pull-requests: read
-    outputs:
-      run: ${{ steps.diff.outputs.run }}
-    steps:
-      - name: Is this more than a docs-only change?
-        id: diff
-        env:
-          GH_TOKEN: ${{ github.token }}
-          REPO: ${{ github.repository }}
-          EVENT: ${{ github.event_name }}
-          PR: ${{ github.event.pull_request.number }}
-          BEFORE: ${{ github.event.before }}
-          AFTER: ${{ github.sha }}
-          # Files that never need the emulator: docs/, Markdown, LICENSE. Anything else runs it.
-          PATTERN: '^docs/|\.md$|^LICENSE'
-          MODE: skip-docs-only
-        run: |
-          set -euo pipefail
-          files=""
-          case "$EVENT" in
-            pull_request) files=$(gh api --paginate "repos/$REPO/pulls/$PR/files" --jq '.[].filename') ;;
-            push)
-              if [ -n "$BEFORE" ] && [ "$BEFORE" != 0000000000000000000000000000000000000000 ]; then
-                files=$(gh api "repos/$REPO/compare/$BEFORE...$AFTER" --jq '.files[].filename')
-                # the compare API lists at most 300 files: treat a bigger push as relevant
-                [ "$(printf '%s\n' "$files" | grep -c .)" -lt 300 ] || files=""
-              fi ;;
-          esac
-          if [ -z "$files" ]; then
-            run=true; why="no file list ($EVENT): run"
-          elif [ "$MODE" = only-matching ]; then
-            if grep -Eq "$PATTERN" <<< "$files"; then run=true; why="relevant files changed"; else run=false; why="no relevant files changed"; fi
-          else
-            if grep -Evq "$PATTERN" <<< "$files"; then run=true; why="non-docs files changed"; else run=false; why="docs-only change"; fi
-          fi
-          echo "run=$run" >> "$GITHUB_OUTPUT"
-          { echo "### changes: run=$run ($why)"; echo '```'; head -50 <<< "$files"; echo '```'; } >> "$GITHUB_STEP_SUMMARY"
-
-  instrumented:
-    needs: changes
-    if: needs.changes.outputs.run == 'true'
+  build:
     runs-on: ubuntu-latest
     timeout-minutes: 45
-    strategy:
-      fail-fast: false
-      matrix:
-        api-level: [26, 30, 35]
     steps:
       - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
       - uses: actions/setup-java@v6
         with:
           distribution: temurin
           java-version: 21
       - uses: gradle/actions/setup-gradle@v5
+      - name: Candidate (the tested commit) and 0.1.10, debug and minified release, one debug key
+        run: |
+          set -euo pipefail
+          mkdir apks
+          keytool -genkeypair -keystore "$RUNNER_TEMP/d.p12" -storetype pkcs12 -storepass android -keypass android \
+            -alias androiddebugkey -keyalg RSA -validity 30 -dname CN=check
+          export ANDROID_UPLOAD_KEYSTORE="$RUNNER_TEMP/d.p12" ANDROID_UPLOAD_KEYSTORE_PASSWORD=android \
+            ANDROID_UPLOAD_KEY_ALIAS=androiddebugkey ANDROID_UPLOAD_KEY_PASSWORD=android
+          mkdir -p ~/.android && cp "$RUNNER_TEMP/d.p12" ~/.android/debug.keystore
+          git worktree add ../cand 8c71e972
+          git worktree add ../old a05bf0d9
+          for pair in cand:111 old:110; do
+            dir=${pair%:*}
+            (cd ../$dir && ANDROID_VERSION_CODE=${pair#*:} ./gradlew --no-daemon :app:assembleDebug :app:assembleRelease)
+            cp ../$dir/app/build/outputs/apk/debug/app-debug.apk apks/$dir-debug.apk
+            cp ../$dir/app/build/outputs/apk/release/app-release.apk apks/$dir-release.apk
+          done
+          bash check3454/helper/build.sh apks/tone.apk "$RUNNER_TEMP/d.p12"
+          cp ../cand/app/build/outputs/mapping/release/mapping.txt apks/mapping.txt
+      - uses: actions/upload-artifact@v7
+        with:
+          name: apks
+          path: apks
+          retention-days: 7
+
+  check:
+    needs: build
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    strategy:
+      fail-fast: false
+      matrix:
+        job: ${{ fromJSON(inputs.jobs) }}
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/download-artifact@v8
+        with:
+          name: apks
+          path: apks
       - name: Enable KVM
         run: |
           echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
           sudo udevadm control --reload-rules
           sudo udevadm trigger --name-match=kvm
-      - name: Smoke tests on API ${{ matrix.api-level }}
-        uses: reactivecircus/android-emulator-runner@v2
+      - name: Maestro
+        run: |
+          curl -fsSL https://get.maestro.mobile.dev | MAESTRO_VERSION=2.13.0 bash
+      - name: Device
+        id: dev
+        env:
+          JOB: ${{ matrix.job }}
+        run: |
+          case $JOB in
+            api26) echo "api=26" ; echo "profile=pixel_6" ; echo "run=api26" ;;
+            *-tablet) echo "api=35" ; echo "profile=pixel_tablet" ; echo "run=${JOB%-tablet}" ;;
+            *) echo "api=35" ; echo "profile=pixel_6" ; echo "run=${JOB%-phone}" ;;
+          esac >> "$GITHUB_OUTPUT"
+      - uses: reactivecircus/android-emulator-runner@v2
         with:
-          api-level: ${{ matrix.api-level }}
+          api-level: ${{ steps.dev.outputs.api }}
           target: google_apis
           arch: x86_64
-          disable-animations: true
-          script: ./gradlew connectedDebugAndroidTest --no-daemon
-      - name: Upload reports
-        if: failure()
-        uses: actions/upload-artifact@v7
+          profile: ${{ steps.dev.outputs.profile }}
+          ram-size: 4096M
+          disk-size: 6000M
+          script: bash check3454/run.sh ${{ steps.dev.outputs.run }}
+      - uses: actions/upload-artifact@v7
+        if: always()
         with:
-          name: android-tests-api-${{ matrix.api-level }}
-          path: app/build/reports/androidTests
-
-  # One stable check name for branch protection (task 874/875): a skipped matrix job reports a single
-  # "instrumented" check instead of one per API level, so the required check is this gate. It passes when the
-  # matrix passed or was skipped as a docs-only change, and fails otherwise.
-  emulator:
-    name: emulator
-    needs: [changes, instrumented]
-    if: ${{ !cancelled() }}
-    runs-on: ubuntu-latest
-    timeout-minutes: 5
-    steps:
-      - name: Emulator matrix passed or was skipped
-        env:
-          CHANGES: ${{ needs.changes.result }}
-          RESULT: ${{ needs.instrumented.result }}
-        run: |
-          echo "changes=$CHANGES instrumented=$RESULT"
-          [ "$CHANGES" = success ] && { [ "$RESULT" = success ] || [ "$RESULT" = skipped ]; }
+          name: out-${{ matrix.job }}
+          path: out
+          retention-days: 7
