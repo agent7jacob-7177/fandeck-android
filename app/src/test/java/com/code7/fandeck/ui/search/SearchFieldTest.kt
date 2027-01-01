@@ -4,6 +4,8 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.semantics.SemanticsProperties
+import androidx.compose.ui.test.assertIsFocused
+import androidx.compose.ui.test.assertIsNotFocused
 import androidx.compose.ui.test.junit4.StateRestorationTester
 import androidx.compose.ui.test.junit4.v2.createComposeRule
 import androidx.compose.ui.test.onNodeWithTag
@@ -139,5 +141,20 @@ class SearchFieldTest {
         rule.waitForIdle()
         assertField("messi")
         assertEquals(listOf("messi"), reported)
+    }
+
+    /** A refocused field brings the keyboard back up over the lifted card (task 3477). */
+    @Test
+    @Config(sdk = [26])
+    fun `on Android 8 the field does not take the focus back under a lifted card`() {
+        var focus by mutableStateOf(true)
+        rule.setContent { FanDeckTheme { SearchContent(SearchUiState(""), {}, {}, {}, focus = focus) } }
+        rule.waitForIdle()
+        rule.onNodeWithTag("search-field").assertIsFocused()
+
+        focus = false
+        rule.waitForIdle()
+
+        rule.onNodeWithTag("search-field").assertIsNotFocused()
     }
 }

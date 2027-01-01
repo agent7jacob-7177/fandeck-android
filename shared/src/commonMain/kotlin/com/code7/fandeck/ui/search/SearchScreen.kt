@@ -64,6 +64,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.rotate
 import androidx.compose.ui.focus.FocusRequester
+import androidx.compose.ui.focus.focusProperties
 import androidx.compose.ui.focus.focusRequester
 import androidx.compose.ui.focus.onFocusChanged
 import androidx.compose.ui.geometry.Rect
@@ -366,7 +367,11 @@ private fun Modifier.takesFocus(focus: Boolean): Modifier {
             manager.clearFocus()
         }
     }
-    return focusRequester(requester).onFocusChanged { focused = it.isFocused }
+    // Before Android 9 a cleared focus goes straight back to the first view that takes it, which is
+    // this field, and the keyboard comes up again (task 3477): so it takes none without [focus].
+    return focusProperties { canFocus = focus }
+        .focusRequester(requester)
+        .onFocusChanged { focused = it.isFocused }
 }
 
 /**

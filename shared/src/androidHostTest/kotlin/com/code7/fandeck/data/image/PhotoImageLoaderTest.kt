@@ -5,6 +5,7 @@ import androidx.test.core.app.ApplicationProvider
 import coil3.request.ErrorResult
 import coil3.request.ImageRequest
 import coil3.request.SuccessResult
+import coil3.request.allowHardware
 import com.code7.fandeck.data.wikidata.fanDeckUserAgent
 import kotlinx.coroutines.test.runTest
 import mockwebserver3.MockResponse
@@ -12,6 +13,7 @@ import mockwebserver3.MockWebServer
 import okio.Buffer
 import org.junit.After
 import org.junit.Assert.assertEquals
+import org.junit.Assert.assertFalse
 import org.junit.Assert.assertTrue
 import org.junit.Before
 import org.junit.Rule
@@ -75,10 +77,38 @@ class PhotoImageLoaderTest {
             assertTrue(result is ErrorResult)
         }
 
+    /**
+     * Android 8.0 dies in native code when a hardware bitmap cannot be allocated (task 3477). The
+     * request's setting is checked: Robolectric decodes into a software bitmap either way.
+     */
+    @Test
+    @Config(sdk = [26])
+    fun onAndroid80NoRequestAsksForAHardwareBitmap() =
+        runTest {
+            assertFalse(photoResult().request.allowHardware)
+        }
+
+    @Test
+    @Config(sdk = [27])
+    fun onNewerAndroidRequestsStillAllowHardwareBitmaps() =
+        runTest {
+            assertTrue(photoResult().request.allowHardware)
+        }
+
+    @Test
+    fun onlyAndroid80GoesWithoutHardwareBitmaps() {
+        assertEquals(listOf(26), (26..37).filterNot(::hardwareBitmapsAreSafe))
+    }
+
     @Test
     fun theClientKeepsAtMostThreeRequestsPerHost() {
         val client = photoOkHttpClient()
         assertEquals(PhotoImageLoader.MAX_REQUESTS_PER_HOST, client.dispatcher.maxRequestsPerHost)
+    }
+
+    private suspend fun photoResult(): SuccessResult {
+        server.enqueue(MockResponse.Builder().body(Buffer().write(png())).build())
+        return execute(server.url("/thumb/messi.jpg").toString(), folder.newFolder()) as SuccessResult
     }
 
     private suspend fun execute(
