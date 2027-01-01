@@ -296,6 +296,7 @@ Test ids are `Modifier.testTag` names in kebab case, prefixed by screen (`table-
 
 **Expected**
 - No crash. Pins, positions, interests, the banner choice and the deck are as before.
+- "Positions" means a moved pin's spot as a share of the table, and for a pin never moved its grid place, not screen pixels. While the "Dealt for you" banner shows, the table is shorter, so the cards lie lower and closer; hiding it puts a moved pin back. Each deal also jitters and tilts a never-moved pin within its place. A plain restart does the same, so compare with the banner hidden.
 - A newer bundled pack replaces an older downloaded one; a newer downloaded one is kept.
 
 **Platform:** Android: `adb install -r`. iOS: `xcrun simctl install` over the existing app, or a TestFlight update.
@@ -387,7 +388,7 @@ Test ids are `Modifier.testTag` names in kebab case, prefixed by screen (`table-
 
 **Platform:** the same on both. The flow hides the "Dealt for you" banner first: with it the table holds fewer cards (16 instead of 20 on the API 35 phone), which would blur the count.
 **Tablet/iPad:** nothing extra.
-**Covered by:** `TableMovedPinsViewModelTest`, `TableMovedPinsScreenTest`, `TableMovedPinsRotationTest`, `TableMovedPinsScreenshotTest`, `TablePlacesTest`, `TablePinsInSightTest`, `TablePutDownScreenTest`, `TableRandomActionsTest`, `FreePlacesTest`, `PinsInSightTest`. Flow: `.maestro/r17-moved-pins.yaml`; Android rotation: `scripts/moved-pins-rotate.sh`, run after the flow. It compares by card: a card that was wholly covered before may show afterwards, and one that showed under 15 % may be covered (reported). `--compare BEFORE.xml AFTER.xml` checks two saved dumps.
+**Covered by:** `TableMovedPinsViewModelTest`, `TableMovedPinsScreenTest`, `TableMovedPinsRotationTest`, `TableMovedPinsScreenshotTest`, `TablePlacesTest`, `TablePinsInSightTest`, `TablePutDownScreenTest`, `TablePutDownCoveredPinTest`, `TableRandomActionsTest`, `FreePlacesTest`, `PinsInSightTest`. Flow: `.maestro/r17-moved-pins.yaml`; Android rotation: `scripts/moved-pins-rotate.sh`, run after the flow. It compares by card: a card that was wholly covered before may show afterwards, and one that showed under 15 % may be covered (reported). `--compare BEFORE.xml AFTER.xml` checks two saved dumps.
 
 ### R18. Near-real-time alerts for soccer pack players (full)
 
