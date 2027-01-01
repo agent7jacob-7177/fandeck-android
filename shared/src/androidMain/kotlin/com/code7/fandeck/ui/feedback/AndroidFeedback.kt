@@ -85,7 +85,7 @@ internal class SoundPoolBank(
 
 /**
  * The signatures, in a [SoundPool] of one stream of their own, so the short sounds never cut one off.
- * A sound is read and decoded when it is first played.
+ * A sound is read and decoded ahead of its use by [SignaturePlayer]'s queue, or when first asked for.
  */
 internal class SoundPoolVoice(
     private val cacheDir: File,
@@ -93,6 +93,10 @@ internal class SoundPoolVoice(
     private val pool: SoundPool = sonificationPool(streams = 1)
     private val ids = mutableMapOf<String, Int>()
     private val waiting = ConcurrentHashMap<Int, CompletableDeferred<Boolean>>()
+
+    // A load still on its way must not reach a released pool.
+    private val lock = Any()
+    private var released = false
 
     init {
         pool.setOnLoadCompleteListener { _, id, status ->
@@ -106,9 +110,13 @@ internal class SoundPoolVoice(
                 val dir = File(cacheDir, "feedback-sounds").apply { mkdirs() }
                 val file = File(dir, SignatureSounds.file(id))
                 file.writeBytes(Res.readBytes("${SignatureSounds.DIR}/${file.name}"))
-                pool.load(file.path, 1)
-            }.also { ids[id] = it }
-        return waiting.getOrPut(sample) { CompletableDeferred() }.await()
+                synchronized(lock) { if (released) 0 else pool.load(file.path, 1) }
+            }
+        if (sample == 0) return false
+        ids[id] = sample
+        val loaded = waiting.getOrPut(sample) { CompletableDeferred() }.await()
+        if (!loaded) ids.remove(id)
+        return loaded
     }
 
     override fun start(id: String): SignatureStream? {
@@ -121,7 +129,11 @@ internal class SoundPoolVoice(
         }
     }
 
-    fun release() = pool.release()
+    fun release() =
+        synchronized(lock) {
+            released = true
+            pool.release()
+        }
 }
 
 private fun sonificationPool(streams: Int): SoundPool =
@@ -154,6 +166,8 @@ internal class AndroidFeedbackOutput(
     override fun playSound(file: String) = sounds.play(file)
 
     override fun prepareSignature(id: String) = signatures.player.prepare(id)
+
+    override fun preloadSignatures(first: List<String>) = signatures.player.preload(first)
 
     override fun playSignature(id: String) {
         if (!isSilent()) signatures.player.play(id)
@@ -196,13 +210,21 @@ internal actual fun rememberFeedbackOutput(): FeedbackOutput? {
         val ringerMode = { audio?.ringerMode ?: AudioManager.RINGER_MODE_SILENT }
         val voice = SoundPoolVoice(context.cacheDir)
         val accessibility = context.getSystemService(Context.ACCESSIBILITY_SERVICE) as? AccessibilityManager
+        // The short sounds go first.
+        val clicks = scope.launch { bank.load() }
         val signatures =
             AndroidSignatures(
-                player = SignaturePlayer(voice, scope, fadeContext = Dispatchers.Default),
+                player =
+                    SignaturePlayer(
+                        voice,
+                        scope,
+                        fadeContext = Dispatchers.Default,
+                        all = SignatureSounds.ids,
+                        after = { clicks.join() },
+                    ),
                 silent = { ringerMode() != AudioManager.RINGER_MODE_NORMAL },
                 screenReader = { accessibility?.isTouchExplorationEnabled == true },
             )
-        scope.launch { bank.load() }
         AndroidFeedbackOutput(
             sounds = RingerGatedSounds(bank, ringerMode),
             view = view,
@@ -210,7 +232,7 @@ internal actual fun rememberFeedbackOutput(): FeedbackOutput? {
             signatures = signatures,
         ) {
             bank.release()
-            signatures.player.silence()
+            signatures.player.release()
             voice.release()
         }
     }
