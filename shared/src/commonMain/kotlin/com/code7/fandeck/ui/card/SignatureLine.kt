@@ -72,7 +72,7 @@ import org.jetbrains.compose.resources.stringResource
 internal object SignatureLineSpec {
     /** Below the card's edge, lifted and resting. */
     val Gap = 13.dp
-    val HintGap = 20.dp
+    val HintGap = 25.dp
 
     /** Under the lifted card the line is this much larger. */
     const val BIG_SCALE = 1.42f
