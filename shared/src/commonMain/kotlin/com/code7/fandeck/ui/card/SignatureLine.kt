@@ -168,7 +168,11 @@ internal class SignatureLineState(
 @Composable
 internal fun rememberSignatureLine(athleteKey: String): SignatureLineState {
     val feedback = LocalCardFeedback.current
-    return remember(feedback, athleteKey) { SignatureLineState(SignatureMoment(feedback)) }
+    val line = remember(feedback, athleteKey) { SignatureLineState(SignatureMoment(feedback)) }
+    // Runs with the sound even where the line has no room, so that it does not come in late, without
+    // its sound, when the window gets larger.
+    if (line.entrance) LaunchedEffect(line) { line.runEntrance() }
+    return line
 }
 
 @Composable
@@ -224,7 +228,6 @@ internal fun SignatureLine(
     val place = shown.place
     if (place.room == SignatureRoom.NONE) return
     val entering = line.entrance && place.bigScale != null
-    if (entering) LaunchedEffect(line) { line.runEntrance() }
     LaunchedEffect(line, line.replays) { if (line.replays > 0 && place.swells) line.runSwell() }
     val fade = tween<Float>(if (closing) SignatureLineSpec.CLOSE_FADE_MILLIS else OverlaySpec.NOTE_FADE_MILLIS)
     AnimatedVisibility(

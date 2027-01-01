@@ -1,6 +1,7 @@
 package com.code7.fandeck.ui.card
 
 import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.requiredSize
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -12,12 +13,14 @@ import androidx.compose.ui.test.SemanticsNodeInteraction
 import androidx.compose.ui.test.assertHasClickAction
 import androidx.compose.ui.test.assertHasNoClickAction
 import androidx.compose.ui.test.getBoundsInRoot
+import androidx.compose.ui.test.hasContentDescription
 import androidx.compose.ui.test.junit4.v2.createComposeRule
 import androidx.compose.ui.test.onAllNodesWithTag
+import androidx.compose.ui.test.onFirst
 import androidx.compose.ui.test.onNodeWithTag
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
-import androidx.compose.ui.unit.center
+import androidx.compose.ui.unit.DpSize
 import androidx.compose.ui.unit.dp
 import com.code7.fandeck.domain.CardMarks
 import com.code7.fandeck.domain.ChangeNote
@@ -43,6 +46,7 @@ class SignatureLineTest {
 
     private val fake = SignatureFeedback()
     private var state by mutableStateOf<CardOverlayUiState>(CardOverlayUiState.Closed)
+    private var window by mutableStateOf<DpSize?>(null)
 
     private fun show(
         open: CardOverlayUiState.Open,
@@ -53,12 +57,14 @@ class SignatureLineTest {
         rule.setContent {
             CompositionLocalProvider(LocalCardFeedback provides fake) {
                 FanDeckTheme {
-                    CardOverlay(
-                        state = state,
-                        actions = CardOverlayActions({}, {}, {}, {}, {}),
-                        reduceMotion = reduceMotion,
-                        signature = (state as? CardOverlayUiState.Open)?.athlete?.signature,
-                    ) { Box(Modifier) }
+                    Box(window?.let { Modifier.requiredSize(it) } ?: Modifier) {
+                        CardOverlay(
+                            state = state,
+                            actions = CardOverlayActions({}, {}, {}, {}, {}),
+                            reduceMotion = reduceMotion,
+                            signature = (state as? CardOverlayUiState.Open)?.athlete?.signature,
+                        ) { Box(Modifier) }
+                    }
                 }
             }
         }
@@ -214,6 +220,25 @@ class SignatureLineTest {
         show(SignatureFixture.open(SignatureFixture.shout, id = "line-land"), reduceMotion = true)
         at(1_000)
         assertEquals(0, lines())
+    }
+
+    @Test
+    @Config(qualifiers = "w891dp-h891dp")
+    fun aWindowThatGrowsAfterTheSoundShowsTheLineAtRest() {
+        window = DpSize(891.dp, 411.dp)
+        show(SignatureFixture.open(SignatureFixture.soft, id = "line-grows"))
+        at(4_000)
+        assertEquals(0, lines())
+        assertEquals(listOf("PICK_UP", "play crowd_siuuu"), fake.calls)
+        rule.runOnIdle { window = DpSize(411.dp, 891.dp) }
+        rule.mainClock.advanceTimeByFrame()
+        rule.waitForIdle()
+        at(525) // Where the card would rock the most.
+        val card = rule.onAllNodes(hasContentDescription("Rowan Vale", substring = true)).onFirst()
+        val soon = card.fetchSemanticsNode().boundsInRoot
+        line().assertExists()
+        at(3_000)
+        assertEquals(card.fetchSemanticsNode().boundsInRoot, soon)
     }
 
     @Test
