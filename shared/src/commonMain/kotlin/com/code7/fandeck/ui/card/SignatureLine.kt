@@ -24,7 +24,6 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.Stable
 import androidx.compose.runtime.getValue
-import androidx.compose.runtime.mutableFloatStateOf
 import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
@@ -141,8 +140,8 @@ internal class SignatureLineState(
     /** Seconds since the last tap. */
     val sinceTap: Float get() = replayClock.value
 
-    /** How far the line has got from under the lifted card (0) to under the resting one (1). */
-    var travelled by mutableFloatStateOf(0f)
+    /** How far the line has got from under the lifted card (0) to under the resting one (1); used when drawn. */
+    var travelled = 0f
 
     fun replay(soundId: String) {
         moment.replay(soundId)
@@ -186,6 +185,7 @@ internal fun signatureHeights(): SignatureHeights =
 /**
  * Where the line goes. At rest its top left corner is at [rest] and it is [width] wide. An entrance
  * starts centred [bigShift] away from there, [bigScale] times as large; null when there is no entrance.
+ * [swells] is false with reduced motion, where a tap moves nothing.
  */
 internal data class SignaturePlace(
     val rest: DpOffset,
@@ -193,6 +193,7 @@ internal data class SignaturePlace(
     val room: SignatureRoom,
     val bigScale: Float?,
     val bigShift: DpOffset,
+    val swells: Boolean,
 )
 
 /** The open card's signature, its state and where its line goes. */
@@ -224,7 +225,7 @@ internal fun SignatureLine(
     if (place.room == SignatureRoom.NONE) return
     val entering = line.entrance && place.bigScale != null
     if (entering) LaunchedEffect(line) { line.runEntrance() }
-    LaunchedEffect(line, line.replays) { if (line.replays > 0 && place.bigScale != null) line.runSwell() }
+    LaunchedEffect(line, line.replays) { if (line.replays > 0 && place.swells) line.runSwell() }
     val fade = tween<Float>(if (closing) SignatureLineSpec.CLOSE_FADE_MILLIS else OverlaySpec.NOTE_FADE_MILLIS)
     AnimatedVisibility(
         visible = visible && (resting || entering),

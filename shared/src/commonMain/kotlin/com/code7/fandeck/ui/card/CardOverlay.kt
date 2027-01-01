@@ -689,6 +689,7 @@ private fun signaturePlace(
         room = heights.room(free),
         bigScale = bigScale,
         bigShift = DpOffset(middle - layout.card.x - width / 2, liftBottom - restBottom),
+        swells = !reduceMotion,
     )
 }
 

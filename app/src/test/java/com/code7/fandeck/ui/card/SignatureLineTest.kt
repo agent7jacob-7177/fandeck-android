@@ -129,6 +129,18 @@ class SignatureLineTest {
     }
 
     @Test
+    @Config(qualifiers = "w474dp-h524dp")
+    fun aTapSwellsTheLineAlsoWhereThereIsNoRoomForAnEntrance() {
+        fake.audible = false
+        show(SignatureFixture.open(SignatureFixture.soft, id = "line-swell"))
+        at(3_500)
+        val still = line().fetchSemanticsNode().boundsInRoot.width
+        line().performClick()
+        at(250)
+        assertTrue(line().fetchSemanticsNode().boundsInRoot.width > still * 1.05f)
+    }
+
+    @Test
     fun aScreenReaderGetsOneElementWithTheWordsAndTheExplanation() {
         show(SignatureFixture.open(SignatureFixture.shout, id = "line-reader"), reduceMotion = true)
         at(1_000)
