@@ -498,12 +498,32 @@ def pin_from_search(name, alerts=True):
     wait_id("table-card-0")
 
 
+def hold_result():
+    for offline in (False, True):
+        for i in range(1, 4):
+            def run(offline=offline, i=i):
+                sh("cmd", "connectivity", "airplane-mode", "disable")
+                fresh(soccer_only=True)
+                if offline:
+                    sh("cmd", "connectivity", "airplane-mode", "enable")
+                    restart()
+                label = f"hold a search result, {'offline' if offline else 'online'}, try {i}"
+                pin_from_search("Cristiano Ronaldo")
+                shot(f"hold-{offline}-{i}")
+                card = table_card("Cristiano Ronaldo")
+                result(label, card is not None and any("pinned" in w for w in words(card)), f"on table: {words(card) if card is not None else None}")
+
+            step(f"hold {offline} {i}", run)
+    sh("cmd", "connectivity", "airplane-mode", "disable")
+
+
 def alert_notification():
     def run():
         fresh(soccer_only=True)
-        sh("cmd", "connectivity", "airplane-mode", "enable")
         restart()
         pin_from_search("Cristiano Ronaldo")
+        sh("cmd", "connectivity", "airplane-mode", "enable")
+        restart()
         result("hold on a search result pins with alerts", table_card("Cristiano Ronaldo") is not None
                and any("alerts on" in w for w in words(table_card("Cristiano Ronaldo"))),
                str(words(table_card("Cristiano Ronaldo"))))
@@ -1086,6 +1106,9 @@ elif SUITE == "firstopen":
 elif SUITE == "crash26":
     keyboard26()
     crash26()
+elif SUITE == "alerttap":
+    step("real alert", alert_notification)
+    hold_result()
 elif SUITE == "update2":
     update("debug")
     update("release")
