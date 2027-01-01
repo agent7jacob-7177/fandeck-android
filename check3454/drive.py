@@ -998,6 +998,23 @@ def firstopen():
     step("table", table)
 
 
+def keyboard26():
+    for apk in ("old-debug.apk", "cand-debug.apk"):
+        def run(apk=apk):
+            sh("pm", "uninstall", PKG)
+            install(apk)
+            fresh(soccer_only=True)
+            for i, name in enumerate(("Lionel Messi", "Cristiano Ronaldo", "Lionel Messi")):
+                tap(search(name))
+                time.sleep(8)
+                shot(f"keyboard-{apk}-{i}")
+                shown = "mInputShown=true" in sh("dumpsys", "input_method")
+                result(f"API {SDK} {apk}: keyboard gone after a card is lifted from search, try {i + 1} ({name})", not shown, f"keyboard shown={shown}")
+                close_card()
+
+        step(f"keyboard {apk}", run)
+
+
 def crash26():
     for apk in ("old-debug.apk", "cand-debug.apk", "cand-release.apk"):
         sh("pm", "uninstall", PKG)
@@ -1024,6 +1041,9 @@ def crash26():
         result(f"API {SDK} {apk}: crashes in {runs} rounds of first start and restart", None, str(total))
 
 
+# Animations as on a user's phone (the emulator action turns them off unless told not to).
+for k in ("animator_duration_scale", "transition_animation_scale", "window_animation_scale"):
+    sh("settings", "put", "global", k, "1")
 adb("logcat", "-c")
 if SUITE == "sig":
     install("cand-debug.apk")
@@ -1064,6 +1084,7 @@ elif SUITE == "firstopen":
     step("fresh", fresh)
     step("real alert", alert_notification)
 elif SUITE == "crash26":
+    keyboard26()
     crash26()
 elif SUITE == "update2":
     update("debug")
