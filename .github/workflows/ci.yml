@@ -93,6 +93,10 @@ jobs:
       - name: Run pytest
         run: python -m pytest tools -q
 
+      # Reports only: the daily numbers change the packs, and the app passes over an outdated question.
+      - name: Report outdated quiz questions
+        run: python tools/content/quiz.py check
+
       - name: Set up Node
         uses: actions/setup-node@v7
         with:
