@@ -295,7 +295,8 @@ class Sport:
                 if len({fair[c][0] for c in known}) >= 2:
                     break
             candidates: dict[str, str] = {}
-            for other in sorted(known, key=lambda c: (-fair[c][1], _pick(qid, [c, ""], 2).index(c), c))[:12]:
+            # Among equally known clubs the question decides, not the id.
+            for other in sorted(_pick(qid, known, len(known)), key=lambda c: -fair[c][1])[:12]:
                 if fair[other][0] not in candidates.values():
                     candidates[other] = fair[other][0]
             if len(candidates) < 2:
