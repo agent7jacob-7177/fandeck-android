@@ -23,6 +23,12 @@ class CardFeedbackTest {
         val signatures = mutableListOf<String>()
         var silent = false
 
+        val preloads = mutableListOf<List<String>>()
+
+        override fun preloadSignatures(first: List<String>) {
+            preloads += first
+        }
+
         override fun playSignature(id: String) {
             signatures += id
         }
@@ -106,6 +112,18 @@ class CardFeedbackTest {
         assertFalse(feedback.signatureAudible())
         feedback.playSignature("stomps_hush")
         assertEquals(listOf("stomps_hush", "stomps_hush"), out.signatures)
+    }
+
+    @Test
+    fun signaturesInViewStartThePreloadOnlyWithSoundsOn() {
+        val out = Recorder()
+        var sounds = false
+        val feedback = SwitchedCardFeedback(out, FeedbackRateLimits { 0 }, { sounds }, { true })
+        feedback.signaturesInView(listOf("stomps_hush"))
+        sounds = true
+        feedback.signaturesInView(listOf("stomps_hush", "not_in_the_app"))
+        feedback.signaturesInView(emptyList())
+        assertEquals(listOf(listOf("stomps_hush"), emptyList()), out.preloads)
     }
 
     @Test

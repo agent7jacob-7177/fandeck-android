@@ -1590,7 +1590,26 @@ private fun DealtCards(
     val drag = CardDrag(cardWidth, area, moved, short, apart)
     CardList(state, dealt.boxes, flights, drag, deckLeft to deckTop, actions, reduceMotion)
     val settle = if (flights.isEmpty()) 0L else (flights.size - 1L) * TableSpec.STAGGER_MILLIS + TableSpec.DEAL_MILLIS
-    Notice(state, settle, actions.dismissNotice)
+    AfterDeal(state, settle, actions.dismissNotice)
+}
+
+/**
+ * What waits for the deal to land ([settle] ms): the deal's note, and the loading of the signature
+ * sounds, those of the cards on the table first.
+ */
+@Composable
+private fun AfterDeal(
+    state: TableUiState.Dealt,
+    settle: Long,
+    onDismissNotice: () -> Unit,
+) {
+    Notice(state, settle, onDismissNotice)
+    val feedback = LocalCardFeedback.current
+    val sounds = state.cards.mapNotNull { it.athlete.signature?.sound }
+    LaunchedEffect(feedback, state.number, sounds) {
+        delay(settle)
+        feedback.signaturesInView(sounds)
+    }
 }
 
 /**

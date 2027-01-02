@@ -25,6 +25,12 @@ interface CardFeedback {
     /** Loads the signature [id] ahead of its start, so that it is ready in time. */
     fun prepareSignature(id: String) = Unit
 
+    /**
+     * The signatures [ids] are on screen: on the table or among the search results. Loads them first and
+     * then all others, in the background. The first call, once the first deal has landed, starts that.
+     */
+    fun signaturesInView(ids: List<String>) = Unit
+
     /** Plays the signature [id] from its start, if "Sounds" is on. Never two at once. */
     fun playSignature(id: String) = Unit
 
@@ -48,6 +54,9 @@ interface FeedbackOutput {
 
     /** Loads the signature [id] (one of [SignatureSounds.ids]) off the main thread. */
     fun prepareSignature(id: String) = Unit
+
+    /** Loads [first], then all other signatures, one after the other in the background. */
+    fun preloadSignatures(first: List<String>) = Unit
 
     /** Plays the signature [id], loading it first if needed. */
     fun playSignature(id: String) = Unit
@@ -124,6 +133,10 @@ class SwitchedCardFeedback(
 
     override fun prepareSignature(id: String) {
         if (soundsOn() && hasSignature(id)) output.prepareSignature(id)
+    }
+
+    override fun signaturesInView(ids: List<String>) {
+        if (soundsOn()) output.preloadSignatures(ids.filter(::hasSignature))
     }
 
     override fun playSignature(id: String) {
