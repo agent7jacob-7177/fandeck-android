@@ -121,6 +121,7 @@ import com.code7.fandeck.resources.search_unreviewed
 import com.code7.fandeck.resources.table_pick_up
 import com.code7.fandeck.resources.table_sport_filter
 import com.code7.fandeck.ui.card.CardSpot
+import com.code7.fandeck.ui.feedback.LocalCardFeedback
 import com.code7.fandeck.ui.layout.fadeAtSideInsets
 import com.code7.fandeck.ui.layout.safeAreaPadding
 import com.code7.fandeck.ui.layout.safeBottomPadding
@@ -210,6 +211,7 @@ fun SearchScreen(
     var spot by remember { mutableStateOf<CardSpot?>(null) }
     val pins = LocalPinControl.current
     BackHandler(enabled = !covered, onBack = onClose)
+    PreloadSignatures(state)
     SearchContent(
         state = state,
         onTermChange = viewModel::onTermChange,
@@ -312,6 +314,18 @@ fun SearchContent(
             }
         }
     }
+}
+
+/** The signatures of the results shown load before the others. */
+@Composable
+private fun PreloadSignatures(state: SearchUiState) {
+    val results = state.status as? SearchUiState.Status.Results ?: return
+    val feedback = LocalCardFeedback.current
+    val sounds =
+        results.athletes.values
+            .filter { state.selectedSport == null || it.sport == state.selectedSport }
+            .mapNotNull { it.signature?.sound }
+    LaunchedEffect(feedback, sounds) { feedback.signaturesInView(sounds) }
 }
 
 /**
