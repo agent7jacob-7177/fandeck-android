@@ -34,12 +34,16 @@ object PhotoImageLoader {
         userAgent: String,
     ): HttpClient = HttpClient(engine) { install(UserAgent) { agent = userAgent } }
 
-    /** Builds the loader, its disk cache in [DISK_CACHE_DIR] under [cacheDir]. */
+    /**
+     * Builds the loader, its disk cache in [DISK_CACHE_DIR] under [cacheDir]; [configure] sets what
+     * one platform needs on top.
+     */
     fun build(
         context: PlatformContext,
         userAgent: String,
         cacheDir: Path,
         engine: HttpClientEngine = photoHttpEngine(),
+        configure: ImageLoader.Builder.() -> Unit = {},
     ): ImageLoader {
         val client = httpClient(engine, userAgent)
         return ImageLoader
@@ -51,7 +55,8 @@ object PhotoImageLoader {
                     .directory(cacheDir / DISK_CACHE_DIR)
                     .maxSizeBytes(DISK_CACHE_BYTES)
                     .build()
-            }.build()
+            }.apply(configure)
+            .build()
     }
 }
 

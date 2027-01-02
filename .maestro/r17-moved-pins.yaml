@@ -66,6 +66,20 @@ tags:
       id: "table-card-3"
     text: ".*, pinned, alerts on"
 
+# The pins' names, read while all four are in sight: on the pile a screen reader, and so the flow, is not
+# given a card that the one over it hides.
+- evalScript: ${output.pins = '|'}
+- evalScript: ${output.pin = 0}
+- repeat:
+    times: 4
+    commands:
+      - copyTextFrom:
+          childOf:
+            id: "table-card-${output.pin}"
+          text: ".*, pinned, alerts on"
+      - evalScript: ${output.pins = output.pins + maestro.copiedText.split(',')[0] + '|'}
+      - evalScript: ${output.pin = output.pin + 1}
+
 # Each pinned card goes down, to the bottom row, in the column where it was. Then every column of that row
 # is swiped by position into the bottom left corner, which takes the pins with it. An unpinned card that
 # comes along does not matter: the next deal replaces it. The seven points are closer together than a
@@ -155,7 +169,8 @@ tags:
 
 # Two players who are not on the table: search, open the card, close it, which puts it down on the
 # table with its moved pins. Crashed before task 2783. The deal is random, so the first two of the
-# names below that are not on it are used.
+# names below that are not on it and not pinned are used: a pin under the pile is on the table unseen, and
+# putting it down leaves it there (task 3478).
 - evalScript: ${output.put = 0}
 - runFlow:
     file: common/put-down-searched.yaml

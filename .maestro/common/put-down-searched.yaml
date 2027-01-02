@@ -2,9 +2,10 @@ appId: com.code7.fandeck
 ---
 # env: NAME (a player of the bundled pack), QUERY (what to type: ASCII, finds that player first).
 # Searches, opens and closes the card, unless two were put down already or it is on the table.
+# output.pins holds the pinned names as |name|name|: they are on the table even where they cannot be seen.
 - runFlow:
     when:
-      true: ${output.put < 2}
+      true: ${output.put < 2 && output.pins.indexOf('|' + NAME + '|') < 0}
     commands:
       - runFlow:
           when:
