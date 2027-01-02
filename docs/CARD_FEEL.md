@@ -22,6 +22,7 @@ provided by a CompositionLocal whose default does nothing (tests, previews). Vie
 | `ALERT_LANDED` | alert.wav | two light ticks | a card opened from an alert shows its highlight |
 
 Rules:
+- The daily quiz uses these same events and no others (section 6).
 - The files are in `shared/src/commonMain/composeResources/files/sounds/` and are played at their own level: they are quiet on purpose. No other sounds than these and the signature sounds of section 5, no change of pitch.
 - Settings has two switches, "Sounds" and "Vibration", both on by default, stored in `SettingsRepository`.
 - Only what the user does makes feedback. The automatic first deal after a start is silent.
@@ -61,6 +62,13 @@ States: `OFF` -> `ALERTS` -> `QUIET` -> `OFF`. Every pin control steps to the ne
 
 Screens of soccer cards change only as written here. Goldens change only where the pin control, the bell or a mark is visible. No new dependencies.
 
+**Exception: the daily quiz** (`docs/QUIZ.md`, design `docs/design/quiz/play-your-cards.html`). It may add:
+- its own screens (`ui/quiz/`), with their own goldens;
+- on the table, the play badge on the leading pin and the note "Play your cards". Goldens of the table change only where one of them is visible;
+- in Settings, the switch "Daily quiz". Goldens of Settings change only there.
+
+The live card, its front, year faces, timeline, signature and pin control do not change for the quiz, in any sport. With "Daily quiz" off, or with no round to play, the table is pixel for pixel the one without the quiz.
+
 ## 5. Signature moments
 
 Approved from the demo video on 2026-12-31. Sources: `docs/design/signature-moments/`. Data: `signature` in `docs/DATA_FORMAT.md`, section 5.
@@ -91,3 +99,27 @@ A player known for a shout, a phrase or a gesture has a `signature`. A player wi
 - A news line (section 3) takes the signature's place. On a year face the line is hidden, and "Back to today" stands where it does today.
 - Too little height (cover screens, landscape, font scale 2): first the hint goes, then the explanation, then the whole signature. It never covers the card, the timeline or a button.
 - Screen reader: one element that reads the words and the explanation after "Signature", with the click label "Play signature sound" when there is a sound. The entrance is not announced.
+
+## 6. The daily quiz
+
+Rules: `docs/QUIZ.md`. No new sound, vibration or `FeedbackEvent`. Everything in section 1 applies: the switches, silent mode, the rate limits, and that only what the user does makes feedback.
+
+| Moment | Event |
+|---|---|
+| The badge or the note is tapped and the first card comes up | `PICK_UP` |
+| An answer is tapped and the blank is filled, or the guest's card turns over | `TURN` |
+| The slider passes a step, by drag or by minus and plus | `YEAR_TICK` |
+| The guess is locked in and the number appears | `TURN` |
+| "Next card" | `PICK_UP` |
+| The guest is pinned, set to quiet, or unpinned | `PIN_ALERTS`, `PIN_QUIET`, `UNPIN` |
+| A card is tapped for tomorrow | `SELECT` |
+| The quiz closes: "Finish", "Back to my table", the close button, back | `PUT_DOWN` |
+| The switch "Daily quiz" in Settings | `SELECT` |
+
+- One event per tap. **A right and a wrong answer feel and sound the same**: the difference is in the text and the colour, never in the colour alone.
+- "Finish" that leads to "Who leads tomorrow?" is a next card (`PICK_UP`), not a close.
+- Never in the quiz: `DEAL`, `ALERT_LANDED` and the signature sounds (section 5), also not for a player who has a signature.
+- The badge and the note appear and go without feedback. So does a question that is left out.
+- Moving the slider with a screen reader's own gesture changes the value, so it ticks; moving the focus does not.
+- The guest's pin button is the pin control of section 2, with its states, texts, permission question and full-table message.
+- Reduced motion: the answer fades in, the guest's card does not turn, and the event still plays.
