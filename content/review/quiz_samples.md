@@ -1,6 +1,6 @@
 # Daily quiz: 30 sample questions
 
-30 good examples after the second read (`content/review/quiz_second_read.md`), 6 per sport (2 `club_blank`, 2 `award_year_blank`, 2 `guest`), shown as the user sees them.
+30 good examples after the senior-career check (`docs/QUIZ.md`), 6 per sport (2 `club_blank`, 2 `award_year_blank`, 2 `guest`), shown as the user sees them.
 
 ## soccer
 
@@ -10,11 +10,11 @@
    - Vancouver Whitecaps
    - Source: https://en.wikipedia.org/wiki/Birgit_Prinz
 
-2. **[club_blank]** Which first team did Aitana Bonmatí join in 2010?
-   - CF Cubelles **(right)**
-   - FC Gold Pride
-   - Stabæk Fotball Kvinner
-   - Source: https://en.wikipedia.org/wiki/Aitana_Bonmat%C3%AD
+2. **[club_blank]** Which first team did Jude Bellingham join in 2019?
+   - Birmingham City F.C. **(right)**
+   - Inter Milan
+   - Chelsea F.C.
+   - Source: https://en.wikipedia.org/wiki/Jude_Bellingham
 
 3. **[award_year_blank]** In which of these years did Birgit Prinz win this award: World Cup Golden Ball?
    - 2003 **(right)**
@@ -37,7 +37,7 @@
 6. **[guest]** Who is this guest? This player was with Ronaldinho at FC Barcelona.
    - Xavi Hernández **(right)**
    - Paolo Maldini
-   - Rodri
+   - Didier Drogba
    - Source: https://en.wikipedia.org/wiki/Ronaldinho
 
 ## cricket

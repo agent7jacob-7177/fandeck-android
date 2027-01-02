@@ -316,3 +316,126 @@ def test_every_listed_side_is_m_or_w():
     assert {side for sides in LISTS["sides"].values() for side in sides.values()} == {"m", "w"}
     assert all(entry.get("source", "").startswith("https://")
                for entries in LISTS["clubs"].values() for entry in entries if "names" in entry)
+
+
+def test_youth_club_blanks_dropped_and_senior_debuts_kept(built):
+    assert blank_years(built, "soccer", "Cristiano Ronaldo") == [2002, 2009, 2018, 2023]
+    assert 1969 not in blank_years(built, "soccer", "Maradona")
+    assert 1992 in blank_years(built, "soccer", "Maradona")
+    assert 2016 in blank_years(built, "soccer", "Haaland")
+    assert 2019 in blank_years(built, "soccer", "Bellingham")
+
+    # Even with plenty of clubs present in 1969 and 2001-2026, Maradona 1969 and Putellas 2001/2006 are dropped.
+    packed = pack("soccer")
+    for side, cid, name in (("m", "Q900001", "Club M1"), ("m", "Q900002", "Club M2"),
+                            ("w", "Q900003", "Club W1"), ("w", "Q900004", "Club W2")):
+        packed["athletes"].append({
+            "id": f"Q{cid[1:]}", "name": name, "sport": "soccer",
+            "teams": [{"team_id": cid, "team_name": name, "kind": "club", "start": "1960", "end": "2027", "loan": False}],
+            "awards": [],
+        })
+    lists = copy.deepcopy(LISTS)
+    lists["sides"]["soccer"].update({"Q900001": "m", "Q900002": "m", "Q900003": "w", "Q900004": "w"})
+    state, data = build("soccer", lists, packed)
+    qids = {q["id"] for q in data["questions"]}
+    assert "soccer-Q17515-club-1969-Q220621" not in qids
+    assert sorted(q["year"] for q in data["questions"]
+                  if q["player"] == "Q4721366" and q["type"] == "club_blank") == [2011, 2026]
+    dropped = {qid: why for qid, why in state.dropped}
+    assert "rejected in review" in dropped["soccer-Q17515-club-1969-Q220621"]
+    assert "rejected in review" in dropped["soccer-Q4721366-club-2006-Q592748"]
+
+
+def test_hayley_matthews_barbados_national_team_not_asked_as_club(built):
+    assert clubs("cricket").by_id["Q106797855"]["senior"] is False
+    assert 2010 not in blank_years(built, "cricket", "Hayley Matthews")
+
+
+def test_parse_senior_rows_skips_youth_and_reserve_rows():
+    wt = """{{Infobox football biography
+| youth_years1 = 2006–2008
+| youth_clubs1 = [[RCD Espanyol (women)|Espanyol]]
+| years1 = 2008–2010
+| clubs1 = [[RCD Espanyol (women)|Espanyol B]]
+| years2 = 2010–2011
+| clubs2 = [[RCD Espanyol (women)|Espanyol]]
+| years3 = 2019
+| clubs3 = → [[FC Barcelona Femení|Barcelona]] (loan)
+| years4 = 2020–
+| clubs4 = [[FC Barcelona|Barcelona]]
+}}"""
+    rows = quiz.parse_senior_rows(wt)
+    assert rows == [
+        {"start": 2010, "end": 2011, "team": "Espanyol", "link": "RCD Espanyol (women)"},
+        {"start": 2019, "end": 2019, "team": "Barcelona", "link": "FC Barcelona Femení"},
+        {"start": 2020, "end": quiz.OPEN, "team": "Barcelona", "link": "FC Barcelona"},
+    ]
+
+
+def test_check_fails_on_soccer_club_blank_without_matching_senior_row(tmp_path, built, monkeypatch):
+    quiz_dir, v1 = write_repo(tmp_path, built)
+    soccer_path = quiz_dir / "soccer.json"
+    data = json.loads(soccer_path.read_text(encoding="utf-8"))
+    data["questions"].append({
+        "id": "soccer-Q11571-club-1992-Q3434146",
+        "type": "club_blank",
+        "player": "Q11571",
+        "year": 1992,
+        "answer": {"club": "Q3434146", "name": "CF Andorinha"},
+        "wrong": [{"club": "Q8682", "name": "Real Madrid"}, {"club": "Q7156", "name": "FC Barcelona"}],
+        "reveal": None,
+    })
+    soccer_path.write_text(quiz.dump(data), encoding="utf-8")
+    broken, _ = quiz.check(quiz_dir, v1)
+    assert any("soccer-Q11571-club-1992-Q3434146: no matching senior row" in b for b in broken)
+    monkeypatch.setattr(quiz, "QUIZ_DIR", quiz_dir)
+    monkeypatch.setattr(quiz, "V1_DIR", v1)
+    assert quiz.main(["check"]) == 1
+
+
+def test_check_lists_club_blanks_at_age_16_or_younger(tmp_path, built, monkeypatch, capsys):
+    def with_births(sport, packed):
+        if sport == "soccer":
+            player(sport, "Haaland", packed)["birth_date"] = "2000-07-21"
+            player(sport, "Bellingham", packed)["birth_date"] = "2003-06-29"
+
+    quiz_dir, v1 = write_repo(tmp_path, built, with_births)
+    young = quiz.young_club_blanks(quiz_dir, v1)
+    assert any("Q28967995-club-2016-Q995313" in line and "age 16" in line for line in young)
+    assert any("Q66241169-club-2019-Q19444" in line and "age 16" in line for line in young)
+    monkeypatch.setattr(quiz, "QUIZ_DIR", quiz_dir)
+    monkeypatch.setattr(quiz, "V1_DIR", v1)
+    assert quiz.main(["check"]) == 0
+    out = capsys.readouterr().out
+    assert "club blanks at age 16 or younger" in out
+    assert "Erling Haaland age 16 in 2016" in out
+    assert "Jude Bellingham age 16 in 2019" in out
+
+
+def test_check_flags_and_fails_on_national_team_asked_as_club(tmp_path, built):
+    quiz_dir, v1 = write_repo(tmp_path, built)
+    cricket_path = quiz_dir / "cricket.json"
+    data = json.loads(cricket_path.read_text(encoding="utf-8"))
+    data["clubs"] = [c for c in data["clubs"] if c["club"] != "Q106797855"]
+    data["questions"].append({
+        "id": "cricket-Q21621458-club-2010-Q106797855",
+        "type": "club_blank",
+        "player": "Q21621458",
+        "year": 2010,
+        "answer": {"club": "Q106797855", "name": "Barbados women's national cricket team"},
+        "wrong": [{"club": "Q1378539", "name": "Mumbai cricket team"}, {"club": "Q3177444", "name": "Yorkshire County Cricket Club"}],
+        "reveal": None,
+    })
+    cricket_path.write_text(quiz.dump(data), encoding="utf-8")
+    broken, stale = quiz.check(quiz_dir, v1)
+    assert any("national team asked as a club" in b for b in broken)
+    assert any("Q106797855" in s and "national team" in s for s in stale)
+
+
+def test_check_never_goes_online_by_itself(monkeypatch):
+    def offline(*args, **kwargs):
+        raise AssertionError("the check went online")
+
+    monkeypatch.setattr(quiz.cs, "fetch_cached", offline)
+    new = {"id": "Q999999", "name": "New Player", "sources": ["https://en.wikipedia.org/wiki/New_Player"]}
+    assert "Q999999" not in quiz.load_soccer_senior({"Q999999": new})

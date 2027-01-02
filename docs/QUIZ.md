@@ -232,6 +232,7 @@ A spell without a `start` is not in the list. Its club still counts as one the p
 - **The club is in no other row.** The answer must not stand in the career list. LeBron James 2014 (Cleveland) is not asked, because Cleveland also stands at 2003. 2010, 2018 and 2026 may be.
 - **The name as it was then, or no question.** Durant 2007 is stored as Oklahoma City Thunder; with the `names` entry the row and the answer are "Seattle SuperSonics". Kohli 2008 is stored as Royal Challengers Bengaluru and was Royal Challengers Bangalore until 2023. The script's list names a source for each. A renamed club without a checked name is dropped.
 - **Clubs are compared by id after `same_as`, never by name.** VfL Wolfsburg is two ids, the men's club (`Q101859`, De Bruyne) and the women's (`Q285131`, Oberdorf). They are two clubs.
+- **Senior career only.** Only a senior spell whose club and start year match the source's senior career may be asked (no youth or reserve spell, and no national team).
 
 ### 2.3 Award year
 

@@ -21,11 +21,14 @@ from collections import Counter
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
+import career_stats as cs  # noqa: E402
+import refresh_totals as rt  # noqa: E402
 from wikidata_map import is_senior_team  # noqa: E402
 
 ROOT = Path(__file__).resolve().parents[2]
 V1_DIR = ROOT / "content" / "v1"
 QUIZ_DIR = ROOT / "content" / "quiz"
+SENIOR_LIST = QUIZ_DIR / "lists" / "soccer_senior.json"
 REPORT = ROOT / "content" / "review" / "quiz_report.md"
 SPORTS = ("soccer", "cricket", "basketball", "baseball", "american_football")
 SCHEMA_VERSION = 1
@@ -42,6 +45,8 @@ COLLEGE = re.compile(
     r"\b(men's|women's) (basketball|soccer)$|(?<!Rugby) (baseball|football)$|High School|"
     r"(Crimson Tide|Wildcats|Bulldogs|Tigers|Bears|Cougars) (basketball|baseball|football)$"
 )
+NATIONAL_TEAM = re.compile(r"\bnational\b", re.IGNORECASE)
+INFOBOX_YEARS = re.compile(r"^(\d{4})(?:\s*[–-]\s*(\d{4}|present)?)?$", re.IGNORECASE)
 
 
 def _load(path: Path):
@@ -541,8 +546,114 @@ def unusable(data: dict, sport: str) -> list[str]:
     return problems
 
 
-def check(quiz_dir: Path = QUIZ_DIR, v1: Path = V1_DIR) -> tuple[list[str], list[str]]:
+def parse_senior_rows(wikitext: str) -> list[dict]:
+    """Senior career club rows from a Wikipedia football infobox."""
+    rows = []
+    for row in cs.parse_infobox(wikitext)["clubs"]:
+        team = re.sub(r"^→\s*|\s*\(loan\)$", "", row["team"].strip())
+        link = row["link"] or ""
+        if not (is_senior_team(team) and is_senior_team(link)):
+            continue
+        match = INFOBOX_YEARS.match(row["years"].strip())
+        if not match:
+            continue
+        end_raw = match.group(2)
+        if (end_raw is None and ("–" in row["years"] or "-" in row["years"])) or (end_raw or "").lower() == "present":
+            end = OPEN
+        else:
+            end = int(end_raw) if end_raw else int(match.group(1))
+        rows.append({"start": int(match.group(1)), "end": end, "team": team, "link": link})
+    return rows
+
+
+def matches_senior_row(question: dict, player: dict, clubs: Clubs, rows: list[dict]) -> bool:
+    """True when a soccer club blank matches an infobox senior row on club and start year."""
+    answer = question["answer"]
+    names = ([answer["name"]]
+             + [t["team_name"] for t in player.get("teams", []) if clubs.canonical(t["team_id"]) == answer["club"]]
+             + clubs.every_name(answer["club"]))
+    return any(
+        row["start"] == question["year"]
+        and any(rt.same_team({"team_name": name, "kind": "club"}, row) for name in names)
+        for row in rows
+    )
+
+
+def _wiki_title(player: dict) -> str | None:
+    for url in player.get("sources", []):
+        if "en.wikipedia.org/wiki/" in url:
+            return cs.title_from_url(url)
+    return None
+
+
+def build_soccer_senior(v1: Path | None = None, fetch: bool = True) -> dict[str, list[dict]]:
+    """Parse Wikipedia infobox senior rows for every player in the soccer featured pack."""
+    pack = _load(pack_path(v1 or V1_DIR, "soccer"))
+    titles = {a["id"]: _wiki_title(a) for a in pack["athletes"]}
+    wanted = [t for t in titles.values() if t]
+    pages = cs.fetch_cached(wanted, sleep=0.5) if fetch else {
+        t: _load(cs.cache_path(t)) for t in wanted if cs.cache_path(t).exists()
+    }
+    return {
+        pid: parse_senior_rows(pages[title]["wikitext"])
+        for pid, title in sorted(titles.items())
+        if title and title in pages
+    }
+
+
+def load_soccer_senior(players: dict[str, dict], fetch: bool = False,
+                       pages_dir: Path | None = None) -> dict[str, list[dict]]:
+    """Senior rows for soccer players from pages_dir, the reviewed snapshot, or (only with `fetch`) Wikipedia."""
+    if pages_dir is not None:
+        out = {}
+        for pid, player in players.items():
+            title = _wiki_title(player)
+            candidates = [pages_dir / f"{pid}.json"] + ([pages_dir / cs.cache_path(title).name] if title else [])
+            path = next((p for p in candidates if p.exists()), None)
+            if path is not None:
+                out[pid] = parse_senior_rows(_load(path)["wikitext"])
+        return out
+    out = dict(_load(SENIOR_LIST)) if SENIOR_LIST.exists() and not fetch else {}
+    if fetch:
+        titles = {p["id"]: _wiki_title(p) for p in players.values()}
+        wanted = [t for t in titles.values() if t]
+        if wanted:
+            pages = cs.fetch_cached(wanted, sleep=0.5)
+            for pid, title in titles.items():
+                if title and title in pages:
+                    out[pid] = parse_senior_rows(pages[title]["wikitext"])
+    return out
+
+
+def young_club_blanks(quiz_dir: Path | None = None, v1: Path | None = None, max_age: int = 16) -> list[str]:
+    """Every club blank where the player was `max_age` or younger in the question's year."""
+    quiz_dir, v1 = quiz_dir or QUIZ_DIR, v1 or V1_DIR
+    out = []
+    for sport in SPORTS:
+        path = quiz_dir / f"{sport}.json"
+        try:
+            data = _load(path)
+            players = {a["id"]: a for a in _load(pack_path(v1, sport))["athletes"]}
+        except (OSError, ValueError, KeyError):
+            continue
+        for question in data.get("questions", []):
+            if question.get("type") != "club_blank":
+                continue
+            player = players.get(question.get("player"))
+            byear = _year((player or {}).get("birth_date"))
+            if byear is None:
+                continue
+            age = question["year"] - byear
+            if age <= max_age:
+                out.append(f"{question['id']}: {player['name']} age {age} in {question['year']} ({question['answer']['name']})")
+    return out
+
+
+def check(quiz_dir: Path | None = None, v1: Path | None = None,
+          senior_rows: dict[str, list[dict]] | None = None,
+          pages_dir: Path | None = None, fetch: bool = False) -> tuple[list[str], list[str]]:
     """(problems of the files, outdated questions and unreviewed teams)."""
+    quiz_dir, v1 = quiz_dir or QUIZ_DIR, v1 or V1_DIR
     broken, stale = [], []
     for sport in SPORTS:
         path = quiz_dir / f"{sport}.json"
@@ -555,6 +666,9 @@ def check(quiz_dir: Path = QUIZ_DIR, v1: Path = V1_DIR) -> tuple[list[str], list
         pack = _load(pack_path(v1, sport))
         players = {a["id"]: a for a in pack["athletes"]}
         clubs = Clubs(data.get("clubs", []))
+        senior = (senior_rows if senior_rows is not None
+                  else load_soccer_senior(players, fetch=fetch, pages_dir=pages_dir)) if sport == "soccer" else {}
+        nat_ids = {t["team_id"] for a in players.values() for t in a["teams"] if t.get("kind") == "national"}
         for question in data.get("questions", []):
             try:
                 reason = outdated(question, players, clubs)
@@ -562,6 +676,15 @@ def check(quiz_dir: Path = QUIZ_DIR, v1: Path = V1_DIR) -> tuple[list[str], list
                 reason = f"field {error} is missing"
             if reason:
                 stale.append(f"{question['id']}: {reason}")
+            if question.get("type") == "club_blank":
+                answer = question.get("answer", {})
+                if answer.get("club") in nat_ids or NATIONAL_TEAM.search(answer.get("name", "")):
+                    broken.append(f"{question['id']}: national team asked as a club")
+                if sport == "soccer" and question.get("player") in players:
+                    rows = senior.get(question["player"])
+                    if rows is None or not matches_senior_row(question, players[question["player"]], clubs, rows):
+                        broken.append(f"{question['id']}: no matching senior row in Wikipedia infobox "
+                                      "(lists/soccer_senior.json, made by `quiz.py senior`)")
             reveal = question.get("reveal")
             if reveal and question["player"] in players:
                 answered = question["answer"].get("player")
@@ -573,6 +696,9 @@ def check(quiz_dir: Path = QUIZ_DIR, v1: Path = V1_DIR) -> tuple[list[str], list
         stale += [f"{sport}: {club} {name!r} looks like a college or school team and is not on the list"
                   for club, name in sorted(teams.items())
                   if COLLEGE.search(name) and clubs.by_id.get(club, {}).get("senior", True)]
+        stale += [f"{sport}: {club} {name!r} looks like a national team and is not on the list"
+                  for club, name in sorted(teams.items())
+                  if (NATIONAL_TEAM.search(name) or club in nat_ids) and clubs.by_id.get(club, {}).get("senior", True)]
     return broken, stale
 
 
@@ -644,6 +770,9 @@ def main(argv: list[str] | None = None) -> int:
     build_cmd.add_argument("--today", type=datetime.date.fromisoformat, default=datetime.date.today())
     check_cmd = sub.add_parser("check")
     check_cmd.add_argument("--strict", action="store_true", help="exit 1 when a question is outdated")
+    check_cmd.add_argument("--pages", type=Path, help="directory of cached Wikipedia article JSONs")
+    check_cmd.add_argument("--fetch", action="store_true", help="refresh soccer senior rows from Wikipedia")
+    sub.add_parser("senior", help="record Wikipedia infobox senior rows for soccer players")
     args = parser.parse_args(argv)
     if args.command == "build":
         results = build(V1_DIR, load_lists(), args.today)
@@ -655,11 +784,21 @@ def main(argv: list[str] | None = None) -> int:
         REPORT.write_text(report(results, args.today), encoding="utf-8")
         print("\n".join(broken))
         return 1 if broken else 0
-    broken, stale = check()
+    if args.command == "senior":
+        SENIOR_LIST.write_text(json.dumps(build_soccer_senior(), indent=1, ensure_ascii=False) + "\n", encoding="utf-8")
+        print(f"wrote {SENIOR_LIST}")
+        return 0
+    broken, stale = (check() if args.pages is None and not args.fetch
+                     else check(pages_dir=args.pages, fetch=args.fetch))
     for line in broken:
         print(f"::error::quiz: {line}")
     for line in stale:
         print(f"::warning::quiz: {line}")
+    young = young_club_blanks()
+    if young:
+        print(f"quiz review: {len(young)} club blanks at age 16 or younger")
+        for line in young:
+            print(f"  {line}")
     print(f"quiz check: {len(broken)} problems in the files, {len(stale)} outdated or unreviewed")
     return 1 if broken or (args.strict and stale) else 0
 
