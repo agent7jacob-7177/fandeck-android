@@ -60,11 +60,11 @@
    - 2024
    - Source: https://en.wikipedia.org/wiki/Virat_Kohli
 
-10. **[award_year_blank]** In which of these years did Jos Buttler win this award: Wisden Cricketer of the Year?
-   - 2014
-   - 2017
-   - 2019 **(right)**
-   - Source: https://en.wikipedia.org/wiki/Jos_Buttler
+10. **[award_year_blank]** In which of these years did Ashleigh Gardner win this award: Wisden Cricketer of the Year?
+   - 2022
+   - 2024 **(right)**
+   - 2026
+   - Source: https://en.wikipedia.org/wiki/Ashleigh_Gardner
 
 11. **[guest]** Who is this guest? This player was with Vaibhav Sooryavanshi at Rajasthan Royals.
    - Ravindra Jadeja **(right)**
