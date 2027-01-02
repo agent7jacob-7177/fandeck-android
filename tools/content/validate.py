@@ -20,7 +20,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import signatures  # noqa: E402
-from overrides import apply_overrides, load_overrides, validate_overrides  # noqa: E402
+from overrides import apply_award_overrides, apply_overrides, load_overrides, validate_overrides  # noqa: E402
 from wikidata_map import (  # noqa: E402
     is_senior_team,
     ARCHAIC_POSITIONS,
@@ -1132,7 +1132,7 @@ def _override_pack_problems(sport: str, drafts: dict[str, dict]) -> list[str]:
     """The pack's `teams` and `awards` must equal the normalised draft plus its overrides, so a hand edit of pack.json is caught."""
     pack_file = ROOT / "content" / "v1" / sport / "pack.json"
     if not pack_file.exists():
-        return []
+        return _override_sport_pack_problems(sport, drafts)
     try:
         pack = json.loads(pack_file.read_text(encoding="utf-8"))
     except json.JSONDecodeError:
@@ -1152,6 +1152,26 @@ def _override_pack_problems(sport: str, drafts: dict[str, dict]) -> list[str]:
         for field in ("teams", "awards"):
             if expected.get(field) != ath.get(field):
                 problems.append(f"content/v1/{sport}/pack.json: {ath['id']} {field} differ from draft + overrides; rebuild with build_pack.py")
+    return problems
+
+
+def _override_sport_pack_problems(sport: str, drafts: dict[str, dict]) -> list[str]:
+    """A sport pack's `awards` must equal the draft's plus the override's award ops."""
+    pack_file = ROOT / "content" / "v1" / sport / "stars.json"
+    try:
+        athletes = json.loads(pack_file.read_text(encoding="utf-8"))["athletes"]
+    except (OSError, ValueError, KeyError):
+        return []  # no sport pack, or the pack checks report it
+    overrides = load_overrides(sport, ROOT / "content" / "overrides")
+    problems = []
+    for ath in athletes:
+        entry = overrides.get(ath.get("id"))
+        draft = drafts.get(ath.get("id"))
+        if not entry or not entry.get("awards") or draft is None:
+            continue
+        if apply_award_overrides(draft.get("awards") or [], entry) != ath.get("awards"):
+            problems.append(f"content/v1/{sport}/stars.json: {ath['id']} awards differ from draft + overrides; "
+                            "rebuild with build_pack.py --build-sport-pack")
     return problems
 
 

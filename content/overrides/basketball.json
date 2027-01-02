@@ -1,0 +1,22 @@
+{
+  "schema_version": 1,
+  "sport": "basketball",
+  "task": 3578,
+  "description": "Award fixes applied by build_pack.py --build-sport-pack (DATA_FORMAT section 5a).",
+  "athletes": {
+    "Q926248": {
+      "name": "Kawhi Leonard",
+      "awards": [
+        {
+          "op": "remove",
+          "name": "NBA Most Improved Player Award",
+          "years": [
+            "2012"
+          ],
+          "source_url": "https://en.wikipedia.org/wiki/NBA_Most_Improved_Player",
+          "note": "never won it; Ryan Anderson won in 2011-12"
+        }
+      ]
+    }
+  }
+}

@@ -39,7 +39,8 @@ approved (or has no draft) stops the build with his name, and nothing is written
 `sport_packs` entry in content/v1/index.json (`pack_version` only goes up; count, path, title, featured) and
 copies only index.json to the app's assets: sport packs are never bundled. `packs`, `extra_packs`,
 `club_decks` and every soccer file stay as they are, and soccer is refused. Soccer's normalisation rules and
-curated overrides are not applied: award names, positions and career_stats go out exactly as in the draft.
+team overrides are not applied: positions and career_stats go out exactly as in the draft. The award ops of
+content/overrides/<sport>.json are applied.
 It ends by running validate.py; the exit code is not 0 when that fails.
 
 `--register-club-deck` lists a deck that is a view over the extra packs by club (DATA_FORMAT section 3,
@@ -74,7 +75,7 @@ VALIDATE_PATH = Path(__file__).resolve().parent / "validate.py"
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import signatures  # noqa: E402
-from overrides import apply_overrides, load_overrides  # noqa: E402
+from overrides import apply_award_overrides, apply_overrides, load_overrides  # noqa: E402
 from wikidata_map import normalise_for_pack  # noqa: E402
 
 
@@ -639,6 +640,10 @@ def build_sport_pack(sport: str, pack_id: str, title: str, featured: bool = Fals
         raise ValueError(f"{len(blocked)} player(s) of the list are not approved, nothing written: " + "; ".join(blocked))
     if not athletes:
         raise ValueError("the list is empty")
+    # Award fixes only, on a copy: the drafts keep what sport_stats.py read.
+    overrides = load_overrides(sport, BASE / "content" / "overrides")
+    athletes = [dict(a, awards=apply_award_overrides(a.get("awards") or [], overrides[a["id"]]))
+                if overrides.get(a["id"], {}).get("awards") else a for a in athletes]
     athletes = signatures.apply(athletes, sport, _signatures_dir())
 
     index = _load_json(INDEX_PATH)
