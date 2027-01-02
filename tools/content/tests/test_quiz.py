@@ -1,0 +1,318 @@
+"""quiz.py against the contract's test cases (docs/QUIZ.md section 7), on a recorded copy of the packs.
+
+The committed question files are checked for their own shape only, never against the live packs: the daily
+numbers change those, and that must not fail a pull request.
+"""
+import copy
+import datetime
+import json
+import sys
+from pathlib import Path
+
+import pytest
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+import quiz  # noqa: E402
+
+FIXTURES = Path(__file__).parent / "fixtures" / "quiz"
+TODAY = datetime.date(2027, 1, 1)
+LISTS = quiz.load_lists()
+
+
+def pack(sport):
+    return json.loads((FIXTURES / f"{sport}.json").read_text(encoding="utf-8"))
+
+
+def build(sport, lists=LISTS, packed=None):
+    state = quiz.Sport(sport, packed or pack(sport), lists, TODAY)
+    return state, state.build()
+
+
+@pytest.fixture(scope="module")
+def built():
+    return {sport: build(sport) for sport in quiz.SPORTS}
+
+
+def player(sport, name, packed=None):
+    return next(a for a in (packed or pack(sport))["athletes"] if name in a["name"])
+
+
+def clubs(sport):
+    return quiz.Clubs(LISTS["clubs"][sport])
+
+
+def rows(sport, name):
+    return [(r["year"], r["name"]) for r in quiz.moves(player(sport, name), clubs(sport))]
+
+
+def questions(built, sport, name, kind):
+    pid = player(sport, name)["id"]
+    return [q for q in built[sport][1]["questions"] if q["player"] == pid and q["type"] == kind]
+
+
+def blank_years(built, sport, name):
+    return [q["year"] for q in sorted(questions(built, sport, name, "club_blank"), key=lambda q: q["year"])]
+
+
+def award(built, sport, name, group):
+    return [q for q in questions(built, sport, name, "award_year_blank") if q["award"]["group"] == group]
+
+
+def teammates(sport, a, b):
+    return sorted((club, spans[0]) for club, spans in
+                  quiz.together(player(sport, a), player(sport, b), clubs(sport)).items())
+
+
+# ── moves (D1 to D6) ────────────────────────────────────────────────────────
+
+
+def test_a_return_is_its_own_move():
+    assert rows("basketball", "LeBron") == [
+        (2003, "Cleveland Cavaliers"), (2010, "Miami Heat"), (2014, "Cleveland Cavaliers"),
+        (2018, "Los Angeles Lakers"), (2026, "Philadelphia 76ers")]
+
+
+def test_spells_that_follow_each_other_are_one():
+    assert [y for y, _ in rows("soccer", "Salah")] == [2010, 2012, 2014, 2015, 2015, 2017, 2026]
+    assert [y for y, _ in rows("soccer", "Mbapp")] == [2015, 2017, 2024]
+
+
+def test_two_clubs_in_a_year_are_not_joined():
+    assert rows("baseball", "Verlander") == [
+        (2005, "Detroit Tigers"), (2017, "Houston Astros"), (2023, "Houston Astros"), (2023, "New York Mets"),
+        (2025, "San Francisco Giants"), (2026, "Detroit Tigers")]
+
+
+def test_youth_and_college_teams_are_left_out():
+    assert rows("soccer", "Yamal") == [(2023, "FC Barcelona")]
+    assert "Texas" not in " ".join(name for _, name in rows("basketball", "Durant"))
+
+
+def test_durant_2007_was_seattle(built):
+    assert rows("basketball", "Durant")[0] == (2007, "Seattle SuperSonics")
+    asked = next(q for q in questions(built, "basketball", "Durant", "club_blank") if q["year"] == 2007)
+    assert asked["answer"] == {"club": "Q180950", "name": "Seattle SuperSonics"}
+    assert "Oklahoma City Thunder" not in [w["name"] for w in asked["wrong"]]
+
+
+def test_kohli_joined_bangalore_not_bengaluru(built):
+    asked = next(q for q in questions(built, "cricket", "Kohli", "club_blank") if q["year"] == 2008)
+    assert asked["answer"] == {"club": "Q1156897", "name": "Royal Challengers Bangalore"}
+
+
+def test_one_club_under_two_ids_is_one_club():
+    sport = clubs("baseball")
+    assert sport.canonical("Q131926583") == "Q504339"
+    assert sport.name("Q131926583", 2013, "Oakland Athletics") == "Oakland Athletics"
+
+
+# ── blanks (D7 to D16) ──────────────────────────────────────────────────────
+
+
+def test_club_blanks(built):
+    assert blank_years(built, "basketball", "LeBron") == [2010, 2018, 2026]
+    assert blank_years(built, "soccer", "Courtois") == [2009, 2018]  # 2011: Atlético (loan) and Chelsea
+    assert blank_years(built, "baseball", "Verlander") == [2025]
+    assert blank_years(built, "soccer", "Yamal") == []
+    assert blank_years(built, "cricket", "Suryakumar") == [2009, 2010]  # 2014: the photo credit names the club
+
+
+def test_the_photo_credit_is_the_reason_for_suryakumar(built):
+    pid = player("cricket", "Suryakumar")["id"]
+    assert (f"cricket-{pid}-club-2014-Q1156894", "club: the photo credit names the answer") in built["cricket"][0].dropped
+
+
+def test_a_wrong_club_was_never_the_players(built):
+    for sport, (state, data) in built.items():
+        for q in (q for q in data["questions"] if q["type"] == "club_blank"):
+            had = quiz.all_clubs(state.players[q["player"]], state.clubs)
+            assert not had & {w["club"] for w in q["wrong"]}, q["id"]
+
+
+def test_ballon_dor_is_one_award_for_messi(built):
+    asked = award(built, "soccer", "Messi", "ballon_dor")
+    assert sorted(q["answer"]["year"] for q in asked) == [2009, 2010, 2011, 2012, 2015, 2019, 2021, 2023]
+    wrong = {w["year"] for q in asked for w in q["wrong"]}
+    assert wrong <= {2004, 2005, 2006, 2007, 2017, 2025, 2026}
+
+
+def test_ohtani_and_judge_won_the_same_award(built):
+    ohtani, judge = award(built, "baseball", "Ohtani", "mvp"), award(built, "baseball", "Judge", "mvp")
+    assert sorted(q["answer"]["year"] for q in ohtani) == [2016, 2021, 2023, 2024, 2025]
+    assert sorted(q["answer"]["year"] for q in judge) == [2022, 2024, 2025]
+    assert ohtani[0]["award"] == judge[0]["award"]
+    assert {"Major League Baseball Most Valuable Player", "American League Most Valuable Player",
+            "National League Most Valuable Player"} <= set(judge[0]["award"]["names"])
+    assert {w["year"] for q in judge for w in q["wrong"]} <= set(range(2016, 2021))
+
+
+def test_two_wins_in_a_year_are_not_asked():
+    lists = copy.deepcopy(LISTS)
+    lists["awards"]["soccer"] = [{"group": "month", "title": "La Liga Player of the Month",
+                                  "names": ["La Liga Player of the Month"]}]
+    state, data = build("soccer", lists)
+    yamal = player("soccer", "Yamal")["id"]
+    assert f"soccer-{yamal}-award-month-2025" not in [q["id"] for q in data["questions"]]
+    assert (f"soccer-{yamal}-award-month-2025", "award: two wins in that year") in state.dropped
+
+
+def test_a_win_without_a_year_drops_the_award(built):
+    haaland = player("soccer", "Haaland")["id"]
+    assert award(built, "soccer", "Haaland", "golden_boy") == []
+    assert (f"soccer-{haaland}-award-golden_boy", "award: a win without a year") in built["soccer"][0].dropped
+
+
+def test_the_right_year_is_first_middle_and_last(built):
+    places = [sorted([q["answer"]["year"]] + [w["year"] for w in q["wrong"]]).index(q["answer"]["year"])
+              for _, data in built.values() for q in data["questions"] if q["type"] == "award_year_blank"]
+    assert min(places.count(p) for p in (0, 1, 2)) > len(places) / 5
+
+
+def test_a_world_cup_award_is_asked_among_world_cup_years(built):
+    asked = award(built, "soccer", "Messi", "world_cup_golden_ball")
+    assert sorted(q["answer"]["year"] for q in asked) == [2014, 2022]
+    assert {w["year"] for q in asked for w in q["wrong"]} <= {2006, 2010, 2018, 2026}
+
+
+def test_an_award_the_cards_hold_only_partly_is_not_asked_or_is_flagged(built):
+    # Messi also won Argentina's award in 2022, 2023 and 2026, which his card does not say.
+    assert award(built, "soccer", "Messi", "argentina_footballer") == []
+    for sport in ("soccer", "cricket"):
+        state, data = built[sport]
+        assert all(q["id"] in state.flags for q in data["questions"] if q["type"] == "award_year_blank")
+
+
+def test_only_cricket_clubs_are_cricket_clubs():
+    listed = clubs("cricket").by_id
+    assert [listed[c]["senior"] for c in ("Q1321565", "Q15668112", "Q2936203")] == [False] * 3
+
+
+def test_a_reviewer_can_reject_a_question():
+    lists = copy.deepcopy(LISTS)
+    rejected = f"basketball-{player('basketball', 'LeBron')['id']}-club-2010-Q169138"
+    lists["dropped"] = {"questions": {rejected: "the shirt shows it"}}
+    state, data = build("basketball", lists)
+    assert rejected not in [q["id"] for q in data["questions"]]
+    assert (rejected, "rejected in review: the shirt shows it") in state.dropped
+
+
+# ── teammates (D17 to D24) ──────────────────────────────────────────────────
+
+
+@pytest.mark.parametrize("sport, a, b, expected", [
+    ("soccer", "Haaland", "Bellingham", [("Q41420", (2020, 2022))]),
+    ("soccer", "Zidane", "Buffon", []),  # Zidane left Juventus the year Buffon came
+    ("soccer", "Courtois", "De Bruyne", [("Q216032", (2009, 2011))]),  # not Chelsea: both were out on loan
+    ("soccer", "Courtois", "Salah", [("Q9616", (2014, 2015))]),
+    ("american_football", "Mahomes", "Kelce", [("Q223522", (2017, quiz.OPEN))]),
+    ("cricket", "Kohli", "Mandhana", []),
+    ("basketball", "Durant", "Harden", [("Q180950", (2009, 2012)), ("Q572134", (2021, 2022))]),
+])
+def test_together(sport, a, b, expected):
+    assert teammates(sport, a, b) == expected
+
+
+def test_no_guest_question_across_mens_and_womens_sides(built):
+    sides = LISTS["sides"]["cricket"]
+    for q in (q for q in built["cricket"][1]["questions"] if q["type"] == "guest"):
+        assert len({sides[p] for p in [q["player"]] + [c["player"] for c in [q["answer"]] + q["wrong"]]}) == 1, q["id"]
+
+
+def test_buttler_and_mandhana_shared_a_club_id_but_not_a_side(built):
+    buttler, mandhana = player("cricket", "Buttler")["id"], player("cricket", "Mandhana")["id"]
+    assert (f"cricket-{buttler}-guest-{mandhana}-Q85783571", "guest: men's and women's sides") in built["cricket"][0].dropped
+
+
+def test_a_wrong_guest_was_not_there_with_the_pin(built):
+    for sport, (state, data) in built.items():
+        for q in (q for q in data["questions"] if q["type"] == "guest"):
+            pin = state.players[q["player"]]
+            for wrong in q["wrong"]:
+                spans = quiz.together(pin, state.players[wrong["player"]], state.clubs)
+                assert q["club"]["club"] not in spans, q["id"]
+
+
+# ── the files, the phone's check ────────────────────────────────────────────
+
+
+def test_no_answer_stands_in_the_photo_credit(built):
+    for sport, (state, data) in built.items():
+        for q in data["questions"]:
+            credit = (state.players[q["player"]].get("photo") or {}).get("credit") or ""
+            name = q["answer"].get("name")
+            assert not (name and quiz.contains_name(credit, name)), q["id"]
+
+
+def test_built_questions_pass_the_phone_check_and_the_format(built):
+    for sport, (state, data) in built.items():
+        assert quiz.unusable(data, sport) == []
+        assert json.loads(quiz.dump(data)) == data
+        reader = quiz.Clubs(data["clubs"])  # the app has only what the file carries
+        assert [q["id"] for q in data["questions"] if quiz.outdated(q, state.players, reader)] == []
+
+
+def lebron_2010(built):
+    return next(q for q in questions(built, "basketball", "LeBron", "club_blank") if q["year"] == 2010)
+
+
+@pytest.mark.parametrize("spell, passed_over", [
+    ({"team_id": "Q131371", "team_name": "Boston Celtics", "start": "2027"}, True),  # a wrong choice became true
+    ({"team_id": "Q169138", "team_name": "Miami Heat", "start": "2027"}, True),  # a return
+    ({"team_id": "Q128109", "team_name": "Chicago Bulls", "start": "2010"}, True),  # a second move in 2010
+    ({"team_id": "Q128109", "team_name": "Chicago Bulls", "start": "2027"}, False),
+])
+def test_a_changed_card(built, spell, passed_over):
+    question = lebron_2010(built)
+    question["wrong"] = [{"club": "Q131371", "name": "Boston Celtics"}, {"club": "Q159729", "name": "Spurs"}]
+    packed = pack("basketball")
+    player("basketball", "LeBron", packed)["teams"].append({"kind": "club", "loan": False, **spell})
+    players = {a["id"]: a for a in packed["athletes"]}
+    assert bool(quiz.outdated(question, players, clubs("basketball"))) is passed_over
+
+
+def write_repo(tmp_path, built, change=None):
+    quiz_dir, v1 = tmp_path / "quiz", tmp_path / "v1"
+    quiz_dir.mkdir()
+    for sport, (_, data) in built.items():
+        (quiz_dir / f"{sport}.json").write_text(quiz.dump(data), encoding="utf-8")
+        path = quiz.pack_path(v1, sport)
+        path.parent.mkdir(parents=True)
+        packed = pack(sport)
+        if change:
+            change(sport, packed)
+        path.write_text(json.dumps(packed), encoding="utf-8")
+    return quiz_dir, v1
+
+
+def test_check_reports_an_outdated_question_and_still_succeeds(tmp_path, built, monkeypatch, capsys):
+    def transfer(sport, packed):
+        if sport == "basketball":
+            player(sport, "LeBron", packed)["teams"].append(
+                {"team_id": "Q169138", "team_name": "Miami Heat", "kind": "club", "start": "2027", "loan": False})
+
+    quiz_dir, v1 = write_repo(tmp_path, built, transfer)
+    check = quiz.check
+    monkeypatch.setattr(quiz, "check", lambda: check(quiz_dir, v1))
+    assert quiz.main(["check"]) == 0
+    assert "::warning::quiz: basketball-Q36159-club-2010-Q169138" in capsys.readouterr().out
+    assert quiz.main(["check", "--strict"]) == 1
+
+
+def test_check_fails_on_a_file_that_cannot_be_read(tmp_path, built):
+    quiz_dir, v1 = write_repo(tmp_path, built)
+    assert quiz.check(quiz_dir, v1) == ([], [])
+    (quiz_dir / "cricket.json").write_text("{", encoding="utf-8")
+    assert quiz.check(quiz_dir, v1)[0]
+
+
+@pytest.mark.parametrize("sport", quiz.SPORTS)
+def test_the_committed_file_can_be_used(sport):
+    data = json.loads((quiz.QUIZ_DIR / f"{sport}.json").read_text(encoding="utf-8"))
+    assert data["questions"]
+    assert quiz.unusable(data, sport) == []
+
+
+def test_every_listed_side_is_m_or_w():
+    assert {side for sides in LISTS["sides"].values() for side in sides.values()} == {"m", "w"}
+    assert all(entry.get("source", "").startswith("https://")
+               for entries in LISTS["clubs"].values() for entry in entries if "names" in entry)
