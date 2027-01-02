@@ -414,7 +414,7 @@ def test_draft_data_goes_out_exactly_as_drafted(pack_env, monkeypatch):
     def boom(*a, **k):
         raise AssertionError("soccer's normalisation and overrides must not run for a sport pack")
 
-    for name in ("normalise_athletes", "normalise_for_pack", "apply_overrides", "load_overrides"):
+    for name in ("normalise_athletes", "normalise_for_pack", "apply_overrides"):
         monkeypatch.setattr(bp, name, boom)
     _build(pack_env)
     pack = json.loads((pack_env["v1"] / "cricket" / "stars.json").read_text(encoding="utf-8"))
@@ -424,6 +424,26 @@ def test_draft_data_goes_out_exactly_as_drafted(pack_env, monkeypatch):
         assert a["positions"] == draft["positions"] == ["opening batter"]  # no group added, nothing rewritten
         assert a["career_stats"] == draft["career_stats"]
         assert {k: v_ for k, v_ in a.items() if k != "review"} == {k: v_ for k, v_ in draft.items() if k != "review"}
+
+
+def test_award_overrides_survive_a_rebuild_and_a_hand_edit_is_caught(pack_env):
+    directory = pack_env["content"] / "overrides"
+    directory.mkdir()
+    remove = {"op": "remove", "name": "Padma Shri", "years": ["2017"], "source_url": "https://example.org", "note": "n"}
+    (directory / "cricket.json").write_text(json.dumps(
+        {"schema_version": 1, "athletes": {"Q1": {"awards": [remove]}}}), encoding="utf-8")
+    draft = pack_env["content"] / "athletes" / "cricket" / "Q1.json"
+    before = draft.read_text(encoding="utf-8")
+    path = pack_env["v1"] / "cricket" / "stars.json"
+    for _ in range(2):
+        assert _build(pack_env)["validate_ok"]
+        awards = {a["id"]: a["awards"] for a in json.loads(path.read_text(encoding="utf-8"))["athletes"]}
+        assert awards["Q1"] == [] and awards["Q2"] == [{"name": "Padma Shri", "year": "2017"}]
+    assert draft.read_text(encoding="utf-8") == before
+    pack = json.loads(path.read_text(encoding="utf-8"))
+    next(a for a in pack["athletes"] if a["id"] == "Q1")["awards"] = [{"name": "Padma Shri", "year": "2017"}]
+    path.write_text(json.dumps(pack), encoding="utf-8")
+    assert any("Q1 awards differ from draft + overrides" in p for p in v.validate_all())
 
 
 def test_tennis_pack_and_custom_list(pack_env):
