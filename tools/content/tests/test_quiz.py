@@ -168,6 +168,25 @@ def test_the_right_year_is_first_middle_and_last(built):
     assert min(places.count(p) for p in (0, 1, 2)) > len(places) / 5
 
 
+def test_a_world_cup_award_is_asked_among_world_cup_years(built):
+    asked = award(built, "soccer", "Messi", "world_cup_golden_ball")
+    assert sorted(q["answer"]["year"] for q in asked) == [2014, 2022]
+    assert {w["year"] for q in asked for w in q["wrong"]} <= {2006, 2010, 2018, 2026}
+
+
+def test_an_award_the_cards_hold_only_partly_is_not_asked_or_is_flagged(built):
+    # Messi also won Argentina's award in 2022, 2023 and 2026, which his card does not say.
+    assert award(built, "soccer", "Messi", "argentina_footballer") == []
+    for sport in ("soccer", "cricket"):
+        state, data = built[sport]
+        assert all(q["id"] in state.flags for q in data["questions"] if q["type"] == "award_year_blank")
+
+
+def test_only_cricket_clubs_are_cricket_clubs():
+    listed = clubs("cricket").by_id
+    assert [listed[c]["senior"] for c in ("Q1321565", "Q15668112", "Q2936203")] == [False] * 3
+
+
 def test_a_reviewer_can_reject_a_question():
     lists = copy.deepcopy(LISTS)
     rejected = f"basketball-{player('basketball', 'LeBron')['id']}-club-2010-Q169138"

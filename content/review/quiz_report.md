@@ -6,11 +6,11 @@ Made on 2027-01-01 by `python3 tools/content/quiz.py build`. Rules: `docs/QUIZ.m
 
 | Sport | Pack | Club blanks | Award years | Guests | Total | Players with a question | With a club blank | With an award year | With a guest | Flagged | Dropped |
 |---|---|---|---|---|---|---|---|---|---|---|---|
-| soccer | 21 | 210 | 302 | 144 | 656 | 60 of 60 | 53 | 43 | 47 | 6 | 441 |
-| cricket | 5 | 245 | 25 | 414 | 684 | 60 of 60 | 58 | 22 | 56 | 37 | 1236 |
-| basketball | 5 | 113 | 419 | 156 | 688 | 58 of 60 | 38 | 50 | 53 | 113 | 393 |
+| soccer | 21 | 210 | 280 | 144 | 634 | 60 of 60 | 53 | 42 | 47 | 286 | 447 |
+| cricket | 5 | 242 | 24 | 414 | 680 | 60 of 60 | 58 | 22 | 56 | 61 | 1236 |
+| basketball | 5 | 113 | 418 | 156 | 687 | 58 of 60 | 38 | 50 | 53 | 113 | 394 |
 | baseball | 3 | 96 | 530 | 242 | 868 | 58 of 60 | 38 | 56 | 47 | 202 | 639 |
-| american_football | 5 | 56 | 256 | 133 | 445 | 53 of 60 | 24 | 39 | 45 | 121 | 285 |
+| american_football | 5 | 56 | 255 | 133 | 444 | 53 of 60 | 24 | 39 | 45 | 121 | 286 |
 
 ## soccer
 
@@ -18,6 +18,166 @@ Players without any question: none.
 
 ### Flagged
 
+
+**African Footballer of the Year: the card may not list every win, check the answer and the wrong years** (2)
+
+`Q1354960-award-african_footballer-2017` (Mohamed Salah), `Q1354960-award-african_footballer-2018` (Mohamed Salah)
+
+**African Women Footballer of the Year: the card may not list every win, check the answer and the wrong years** (5)
+
+`Q17747951-award-african_woman_footballer-2014` (Asisat Oshoala), `Q17747951-award-african_woman_footballer-2016` (Asisat Oshoala), `Q17747951-award-african_woman_footballer-2017` (Asisat Oshoala), `Q17747951-award-african_woman_footballer-2019` (Asisat Oshoala), `Q17747951-award-african_woman_footballer-2022` (Asisat Oshoala)
+
+**BBC Women's Footballer of the Year: the card may not list every win, check the answer and the wrong years** (3)
+
+`Q129118-award-bbc_women_footballer-2017` (Ada Hegerberg), `Q6698219-award-bbc_women_footballer-2018` (Lucy Bronze), `Q6698219-award-bbc_women_footballer-2020` (Lucy Bronze)
+
+**Ballon d'Or: the card may not list every win, check the answer and the wrong years** (32)
+
+`Q11571-award-ballon_dor-2008` (Cristiano Ronaldo), `Q11571-award-ballon_dor-2013` (Cristiano Ronaldo), `Q11571-award-ballon_dor-2014` (Cristiano Ronaldo), `Q11571-award-ballon_dor-2016` (Cristiano Ronaldo), `Q11571-award-ballon_dor-2017` (Cristiano Ronaldo), `Q129118-award-ballon_dor-2018` (Ada Hegerberg), `Q17163-award-ballon_dor-1971` (Johan Cruyff), `Q17163-award-ballon_dor-1973` (Johan Cruyff), `Q17163-award-ballon_dor-1974` (Johan Cruyff), `Q173139-award-ballon_dor-1995` (George Weah), `Q1835-award-ballon_dor-1998` (Zinedine Zidane), `Q20994118-award-ballon_dor-2024` (Rodri), `Q27995553-award-ballon_dor-2023` (Aitana Bonmatí), `Q27995553-award-ballon_dor-2024` (Aitana Bonmatí), `Q27995553-award-ballon_dor-2025` (Aitana Bonmatí), `Q39444-award-ballon_dor-2005` (Ronaldinho), `Q4457-award-ballon_dor-1972` (Franz Beckenbauer), `Q4457-award-ballon_dor-1976` (Franz Beckenbauer), `Q4721366-award-ballon_dor-2021` (Alexia Putellas), `Q4721366-award-ballon_dor-2022` (Alexia Putellas), `Q4721366-award-ballon_dor-2026` (Alexia Putellas), `Q529207-award-ballon_dor-1997` (Ronaldo), `Q529207-award-ballon_dor-2002` (Ronaldo), `Q615-award-ballon_dor-2009` (Lionel Messi), `Q615-award-ballon_dor-2010` (Lionel Messi), `Q615-award-ballon_dor-2011` (Lionel Messi), `Q615-award-ballon_dor-2012` (Lionel Messi), `Q615-award-ballon_dor-2015` (Lionel Messi), `Q615-award-ballon_dor-2019` (Lionel Messi), `Q615-award-ballon_dor-2021` (Lionel Messi), `Q615-award-ballon_dor-2023` (Lionel Messi), `Q969725-award-ballon_dor-2026` (Harry Kane)
+
+**Best European Goalkeeper: the card may not list every win, check the answer and the wrong years** (3)
+
+`Q68060-award-european_goalkeeper-2003` (Gianluigi Buffon), `Q68060-award-european_goalkeeper-2016` (Gianluigi Buffon), `Q68060-award-european_goalkeeper-2017` (Gianluigi Buffon)
+
+**Bravo Award: the card may not list every win, check the answer and the wrong years** (6)
+
+`Q11571-award-bravo-2004` (Cristiano Ronaldo), `Q483027-award-bravo-1989` (Paolo Maldini), `Q529207-award-bravo-1997` (Ronaldo), `Q529207-award-bravo-1998` (Ronaldo), `Q615-award-bravo-2007` (Lionel Messi), `Q68060-award-bravo-1999` (Gianluigi Buffon)
+
+**Capocannoniere: the card may not list every win, check the answer and the wrong years** (5)
+
+`Q11571-award-capocannoniere-2021` (Cristiano Ronaldo), `Q17515-award-capocannoniere-1988` (Diego Maradona), `Q21484126-award-capocannoniere-2024` (Lautaro Martínez), `Q21484126-award-capocannoniere-2026` (Lautaro Martínez), `Q25253293-award-capocannoniere-2023` (Victor Osimhen)
+
+**Don Balón Award: the card may not list every win, check the answer and the wrong years** (5)
+
+`Q17163-award-don_balon-1977` (Johan Cruyff), `Q17163-award-don_balon-1978` (Johan Cruyff), `Q615-award-don_balon-2007` (Lionel Messi), `Q615-award-don_balon-2009` (Lionel Messi), `Q615-award-don_balon-2010` (Lionel Messi)
+
+**Dutch Footballer of the Year: the card may not list every win, check the answer and the wrong years** (3)
+
+`Q17163-award-dutch_footballer-1968` (Johan Cruyff), `Q17163-award-dutch_footballer-1972` (Johan Cruyff), `Q17163-award-dutch_footballer-1984` (Johan Cruyff)
+
+**El País King of European Soccer: the card may not list every win, check the answer and the wrong years** (4)
+
+`Q615-award-el_pais_europe-2009` (Lionel Messi), `Q615-award-el_pais_europe-2010` (Lionel Messi), `Q615-award-el_pais_europe-2011` (Lionel Messi), `Q615-award-el_pais_europe-2012` (Lionel Messi)
+
+**European Golden Shoe: the card may not list every win, check the answer and the wrong years** (17)
+
+`Q11571-award-golden_shoe-2008` (Cristiano Ronaldo), `Q11571-award-golden_shoe-2011` (Cristiano Ronaldo), `Q11571-award-golden_shoe-2014` (Cristiano Ronaldo), `Q11571-award-golden_shoe-2015` (Cristiano Ronaldo), `Q21621995-award-golden_shoe-2025` (Kylian Mbappé), `Q28967995-award-golden_shoe-2023` (Erling Haaland), `Q45901-award-golden_shoe-2004` (Thierry Henry), `Q45901-award-golden_shoe-2005` (Thierry Henry), `Q529207-award-golden_shoe-1997` (Ronaldo), `Q615-award-golden_shoe-2010` (Lionel Messi), `Q615-award-golden_shoe-2012` (Lionel Messi), `Q615-award-golden_shoe-2013` (Lionel Messi), `Q615-award-golden_shoe-2017` (Lionel Messi), `Q615-award-golden_shoe-2018` (Lionel Messi), `Q615-award-golden_shoe-2019` (Lionel Messi), `Q969725-award-golden_shoe-2024` (Harry Kane), `Q969725-award-golden_shoe-2026` (Harry Kane)
+
+**FIFA Puskás Award: the card may not list every win, check the answer and the wrong years** (3)
+
+`Q11571-award-puskas-2009` (Cristiano Ronaldo), `Q1354960-award-puskas-2018` (Mohamed Salah), `Q439722-award-puskas-2020` (Son Heung-min)
+
+**FIFA World Player of the Year: the card may not list every win, check the answer and the wrong years** (23)
+
+`Q109868-award-fifa_world_player-2003` (Birgit Prinz), `Q109868-award-fifa_world_player-2004` (Birgit Prinz), `Q109868-award-fifa_world_player-2005` (Birgit Prinz), `Q11571-award-fifa_world_player-2008` (Cristiano Ronaldo), `Q173139-award-fifa_world_player-1995` (George Weah), `Q1835-award-fifa_world_player-1998` (Zinedine Zidane), `Q1835-award-fifa_world_player-2000` (Zinedine Zidane), `Q1835-award-fifa_world_player-2003` (Zinedine Zidane), `Q222086-award-fifa_world_player-2001` (Mia Hamm), `Q222086-award-fifa_world_player-2002` (Mia Hamm), `Q228616-award-fifa_world_player-2006` (Marta), `Q228616-award-fifa_world_player-2007` (Marta), `Q228616-award-fifa_world_player-2008` (Marta), `Q228616-award-fifa_world_player-2009` (Marta), `Q228616-award-fifa_world_player-2010` (Marta), `Q230865-award-fifa_world_player-2011` (Homare Sawa), `Q233112-award-fifa_world_player-2012` (Abby Wambach), `Q39444-award-fifa_world_player-2004` (Ronaldinho), `Q39444-award-fifa_world_player-2005` (Ronaldinho), `Q529207-award-fifa_world_player-1996` (Ronaldo), `Q529207-award-fifa_world_player-1997` (Ronaldo), `Q529207-award-fifa_world_player-2002` (Ronaldo), `Q615-award-fifa_world_player-2009` (Lionel Messi)
+
+**FWA Footballer of the Year: the card may not list every win, check the answer and the wrong years** (9)
+
+`Q11571-award-fwa-2007` (Cristiano Ronaldo), `Q11571-award-fwa-2008` (Cristiano Ronaldo), `Q1354960-award-fwa-2018` (Mohamed Salah), `Q1354960-award-fwa-2022` (Mohamed Salah), `Q1354960-award-fwa-2025` (Mohamed Salah), `Q28967995-award-fwa-2023` (Erling Haaland), `Q45901-award-fwa-2003` (Thierry Henry), `Q45901-award-fwa-2004` (Thierry Henry), `Q45901-award-fwa-2006` (Thierry Henry)
+
+**German Footballer of the Year: the card may not list every win, check the answer and the wrong years** (4)
+
+`Q4457-award-german_footballer-1966` (Franz Beckenbauer), `Q4457-award-german_footballer-1968` (Franz Beckenbauer), `Q4457-award-german_footballer-1974` (Franz Beckenbauer), `Q4457-award-german_footballer-1976` (Franz Beckenbauer)
+
+**Golden Boy: the card may not list every win, check the answer and the wrong years** (2)
+
+`Q21621995-award-golden_boy-2017` (Kylian Mbappé), `Q615-award-golden_boy-2005` (Lionel Messi)
+
+**Golden Foot: the card may not list every win, check the answer and the wrong years** (3)
+
+`Q48892-award-golden_foot-2013` (Didier Drogba), `Q529207-award-golden_foot-2006` (Ronaldo), `Q68060-award-golden_foot-2016` (Gianluigi Buffon)
+
+**Laureus Sportsman of the Year: the card may not list every win, check the answer and the wrong years** (2)
+
+`Q615-award-laureus_sportsman-2020` (Lionel Messi), `Q615-award-laureus_sportsman-2023` (Lionel Messi)
+
+**Laureus Sportswoman of the Year: the card may not list every win, check the answer and the wrong years** (1)
+
+`Q27995553-award-laureus_sportswoman-2024` (Aitana Bonmatí)
+
+**National Women's Soccer League Golden Boot: the card may not list every win, check the answer and the wrong years** (3)
+
+`Q919634-award-nwsl_golden_boot-2017` (Sam Kerr), `Q919634-award-nwsl_golden_boot-2018` (Sam Kerr), `Q919634-award-nwsl_golden_boot-2019` (Sam Kerr)
+
+**National Women's Soccer League MVP: the card may not list every win, check the answer and the wrong years** (3)
+
+`Q29074804-award-nwsl_mvp-2022` (Sophia Wilson), `Q919634-award-nwsl_mvp-2017` (Sam Kerr), `Q919634-award-nwsl_mvp-2019` (Sam Kerr)
+
+**National Women's Soccer League Rookie of the Year: the card may not list every win, check the answer and the wrong years** (1)
+
+`Q97760769-award-nwsl_rookie-2021` (Trinity Rodman)
+
+**Onze d'Or: the card may not list every win, check the answer and the wrong years** (6)
+
+`Q11571-award-onze_dor-2008` (Cristiano Ronaldo), `Q1354960-award-onze_dor-2018` (Mohamed Salah), `Q615-award-onze_dor-2009` (Lionel Messi), `Q615-award-onze_dor-2011` (Lionel Messi), `Q615-award-onze_dor-2012` (Lionel Messi), `Q615-award-onze_dor-2018` (Lionel Messi)
+
+**PFA Players' Player of the Year: the card may not list every win, check the answer and the wrong years** (11)
+
+`Q11571-award-pfa_players-2007` (Cristiano Ronaldo), `Q11571-award-pfa_players-2008` (Cristiano Ronaldo), `Q133903-award-pfa_players-2019` (Virgil van Dijk), `Q1354960-award-pfa_players-2018` (Mohamed Salah), `Q1354960-award-pfa_players-2022` (Mohamed Salah), `Q1354960-award-pfa_players-2025` (Mohamed Salah), `Q28967995-award-pfa_players-2023` (Erling Haaland), `Q357984-award-pfa_players-2020` (Kevin De Bruyne), `Q357984-award-pfa_players-2021` (Kevin De Bruyne), `Q45901-award-pfa_players-2003` (Thierry Henry), `Q45901-award-pfa_players-2004` (Thierry Henry)
+
+**PFA Young Player of the Year: the card may not list every win, check the answer and the wrong years** (3)
+
+`Q11571-award-pfa_young-2007` (Cristiano Ronaldo), `Q59306386-award-pfa_young-2023` (Bukayo Saka), `Q969725-award-pfa_young-2015` (Harry Kane)
+
+**Pichichi Trophy: the card may not list every win, check the answer and the wrong years** (16)
+
+`Q11571-award-pichichi-2011` (Cristiano Ronaldo), `Q11571-award-pichichi-2014` (Cristiano Ronaldo), `Q11571-award-pichichi-2015` (Cristiano Ronaldo), `Q17747951-award-pichichi-2022` (Asisat Oshoala), `Q21621995-award-pichichi-2025` (Kylian Mbappé), `Q21621995-award-pichichi-2026` (Kylian Mbappé), `Q529207-award-pichichi-1997` (Ronaldo), `Q529207-award-pichichi-2004` (Ronaldo), `Q615-award-pichichi-2010` (Lionel Messi), `Q615-award-pichichi-2012` (Lionel Messi), `Q615-award-pichichi-2013` (Lionel Messi), `Q615-award-pichichi-2017` (Lionel Messi), `Q615-award-pichichi-2018` (Lionel Messi), `Q615-award-pichichi-2019` (Lionel Messi), `Q615-award-pichichi-2020` (Lionel Messi), `Q615-award-pichichi-2021` (Lionel Messi)
+
+**Premier League Golden Boot: the card may not list every win, check the answer and the wrong years** (18)
+
+`Q11571-award-premier_league_golden_boot-2008` (Cristiano Ronaldo), `Q1354960-award-premier_league_golden_boot-2018` (Mohamed Salah), `Q1354960-award-premier_league_golden_boot-2019` (Mohamed Salah), `Q1354960-award-premier_league_golden_boot-2022` (Mohamed Salah), `Q1354960-award-premier_league_golden_boot-2025` (Mohamed Salah), `Q28967995-award-premier_league_golden_boot-2023` (Erling Haaland), `Q28967995-award-premier_league_golden_boot-2024` (Erling Haaland), `Q28967995-award-premier_league_golden_boot-2026` (Erling Haaland), `Q439722-award-premier_league_golden_boot-2022` (Son Heung-min), `Q45901-award-premier_league_golden_boot-2002` (Thierry Henry), `Q45901-award-premier_league_golden_boot-2004` (Thierry Henry), `Q45901-award-premier_league_golden_boot-2005` (Thierry Henry), `Q45901-award-premier_league_golden_boot-2006` (Thierry Henry), `Q48892-award-premier_league_golden_boot-2007` (Didier Drogba), `Q48892-award-premier_league_golden_boot-2010` (Didier Drogba), `Q969725-award-premier_league_golden_boot-2016` (Harry Kane), `Q969725-award-premier_league_golden_boot-2017` (Harry Kane), `Q969725-award-premier_league_golden_boot-2021` (Harry Kane)
+
+**Premier League Golden Glove: the card may not list every win, check the answer and the wrong years** (1)
+
+`Q73360-award-premier_league_golden_glove-2017` (Thibaut Courtois)
+
+**Premier League Player of the Season: the card may not list every win, check the answer and the wrong years** (10)
+
+`Q11571-award-premier_league_season-2007` (Cristiano Ronaldo), `Q11571-award-premier_league_season-2008` (Cristiano Ronaldo), `Q133903-award-premier_league_season-2019` (Virgil van Dijk), `Q1354960-award-premier_league_season-2018` (Mohamed Salah), `Q1354960-award-premier_league_season-2025` (Mohamed Salah), `Q28967995-award-premier_league_season-2023` (Erling Haaland), `Q357984-award-premier_league_season-2020` (Kevin De Bruyne), `Q357984-award-premier_league_season-2022` (Kevin De Bruyne), `Q45901-award-premier_league_season-2004` (Thierry Henry), `Q45901-award-premier_league_season-2006` (Thierry Henry)
+
+**Serie A Goalkeeper of the Year: the card may not list every win, check the answer and the wrong years** (12)
+
+`Q68060-award-serie_a_goalkeeper-1999` (Gianluigi Buffon), `Q68060-award-serie_a_goalkeeper-2001` (Gianluigi Buffon), `Q68060-award-serie_a_goalkeeper-2002` (Gianluigi Buffon), `Q68060-award-serie_a_goalkeeper-2003` (Gianluigi Buffon), `Q68060-award-serie_a_goalkeeper-2005` (Gianluigi Buffon), `Q68060-award-serie_a_goalkeeper-2006` (Gianluigi Buffon), `Q68060-award-serie_a_goalkeeper-2008` (Gianluigi Buffon), `Q68060-award-serie_a_goalkeeper-2012` (Gianluigi Buffon), `Q68060-award-serie_a_goalkeeper-2014` (Gianluigi Buffon), `Q68060-award-serie_a_goalkeeper-2015` (Gianluigi Buffon), `Q68060-award-serie_a_goalkeeper-2016` (Gianluigi Buffon), `Q68060-award-serie_a_goalkeeper-2017` (Gianluigi Buffon)
+
+**South American Footballer of the Year: the card may not list every win, check the answer and the wrong years** (2)
+
+`Q12897-award-south_american_footballer-1973` (Pelé), `Q39444-award-south_american_footballer-2013` (Ronaldinho)
+
+**The Best FIFA Goalkeeper: the card may not list every win, check the answer and the wrong years** (2)
+
+`Q18237361-award-fifa_best_goalkeeper-2019` (Alisson Becker), `Q73360-award-fifa_best_goalkeeper-2018` (Thibaut Courtois)
+
+**The Best FIFA Men's Player: the card may not list every win, check the answer and the wrong years** (6)
+
+`Q11571-award-fifa_best_men-2016` (Cristiano Ronaldo), `Q11571-award-fifa_best_men-2017` (Cristiano Ronaldo), `Q28973866-award-fifa_best_men-2024` (Vinícius Júnior), `Q615-award-fifa_best_men-2019` (Lionel Messi), `Q615-award-fifa_best_men-2022` (Lionel Messi), `Q615-award-fifa_best_men-2023` (Lionel Messi)
+
+**The Best FIFA Women's Player: the card may not list every win, check the answer and the wrong years** (7)
+
+`Q228616-award-fifa_best_women-2018` (Marta), `Q27995553-award-fifa_best_women-2023` (Aitana Bonmatí), `Q27995553-award-fifa_best_women-2024` (Aitana Bonmatí), `Q27995553-award-fifa_best_women-2025` (Aitana Bonmatí), `Q4721366-award-fifa_best_women-2021` (Alexia Putellas), `Q4721366-award-fifa_best_women-2022` (Alexia Putellas), `Q6698219-award-fifa_best_women-2020` (Lucy Bronze)
+
+**Trofeo Alfredo Di Stéfano: the card may not list every win, check the answer and the wrong years** (7)
+
+`Q615-award-di_stefano-2009` (Lionel Messi), `Q615-award-di_stefano-2010` (Lionel Messi), `Q615-award-di_stefano-2011` (Lionel Messi), `Q615-award-di_stefano-2015` (Lionel Messi), `Q615-award-di_stefano-2017` (Lionel Messi), `Q615-award-di_stefano-2018` (Lionel Messi), `Q615-award-di_stefano-2019` (Lionel Messi)
+
+**Trofeo EFE: the card may not list every win, check the answer and the wrong years** (5)
+
+`Q615-award-trofeo_efe-2007` (Lionel Messi), `Q615-award-trofeo_efe-2009` (Lionel Messi), `Q615-award-trofeo_efe-2010` (Lionel Messi), `Q615-award-trofeo_efe-2011` (Lionel Messi), `Q615-award-trofeo_efe-2012` (Lionel Messi)
+
+**UEFA Men's Player of the Year: the card may not list every win, check the answer and the wrong years** (14)
+
+`Q11571-award-uefa_men-2008` (Cristiano Ronaldo), `Q11571-award-uefa_men-2014` (Cristiano Ronaldo), `Q11571-award-uefa_men-2016` (Cristiano Ronaldo), `Q11571-award-uefa_men-2017` (Cristiano Ronaldo), `Q133903-award-uefa_men-2019` (Virgil van Dijk), `Q1835-award-uefa_men-2002` (Zinedine Zidane), `Q28967995-award-uefa_men-2023` (Erling Haaland), `Q39444-award-uefa_men-2006` (Ronaldinho), `Q43729-award-uefa_men-2012` (Andrés Iniesta), `Q529207-award-uefa_men-1998` (Ronaldo), `Q615-award-uefa_men-2009` (Lionel Messi), `Q615-award-uefa_men-2011` (Lionel Messi), `Q615-award-uefa_men-2015` (Lionel Messi), `Q68060-award-uefa_men-2003` (Gianluigi Buffon)
+
+**UEFA Women's Player of the Year: the card may not list every win, check the answer and the wrong years** (5)
+
+`Q129118-award-uefa_women-2016` (Ada Hegerberg), `Q27995553-award-uefa_women-2023` (Aitana Bonmatí), `Q4721366-award-uefa_women-2021` (Alexia Putellas), `Q4721366-award-uefa_women-2022` (Alexia Putellas), `Q6698219-award-uefa_women-2019` (Lucy Bronze)
+
+**World Cup Golden Ball: the card may not list every win, check the answer and the wrong years** (11)
+
+`Q109868-award-world_cup_golden_ball-2003` (Birgit Prinz), `Q12897-award-world_cup_golden_ball-1970` (Pelé), `Q17515-award-world_cup_golden_ball-1986` (Diego Maradona), `Q1835-award-world_cup_golden_ball-2006` (Zinedine Zidane), `Q20994118-award-world_cup_golden_ball-2026` (Rodri), `Q228616-award-world_cup_golden_ball-2007` (Marta), `Q230865-award-world_cup_golden_ball-2011` (Homare Sawa), `Q27995553-award-world_cup_golden_ball-2023` (Aitana Bonmatí), `Q529207-award-world_cup_golden_ball-1998` (Ronaldo), `Q615-award-world_cup_golden_ball-2014` (Lionel Messi), `Q615-award-world_cup_golden_ball-2022` (Lionel Messi)
+
+**World Cup Golden Boot: the card may not list every win, check the answer and the wrong years** (5)
+
+`Q109868-award-world_cup_golden_boot-2003` (Birgit Prinz), `Q228616-award-world_cup_golden_boot-2007` (Marta), `Q230865-award-world_cup_golden_boot-2011` (Homare Sawa), `Q529207-award-world_cup_golden_boot-2002` (Ronaldo), `Q969725-award-world_cup_golden_boot-2018` (Harry Kane)
 
 **renamed club, asked as "Chicago Red Stars" in 2018** (1)
 
@@ -51,9 +211,9 @@ A candidate without a year stands for the whole award of that player.
 
 `Q21621995-award-kopa`, `Q28967995-award-golden_boy`, `Q28967995-award-onze_dor`, `Q66241169-award-kopa`, `Q66606355-award-kopa`
 
-**award: fewer than two wrong years** (3)
+**award: fewer than two wrong years** (5)
 
-`Q113704154-award-kopa-2024`, `Q113704154-award-kopa-2025`, `Q113704154-award-kopa-2026`
+`Q113704154-award-kopa-2024`, `Q113704154-award-kopa-2025`, `Q113704154-award-kopa-2026`, `Q21621995-award-world_cup_golden_boot-2022`, `Q21621995-award-world_cup_golden_boot-2026`
 
 **club: fewer than two wrong clubs existed then** (7)
 
@@ -79,12 +239,36 @@ A candidate without a year stands for the whole award of that player.
 
 `Q113704154-guest-Q17163-Q7156`, `Q113704154-guest-Q17500-Q7156`, `Q113704154-guest-Q17515-Q7156`, `Q113704154-guest-Q39444-Q7156`, `Q113704154-guest-Q43729-Q7156`, `Q113704154-guest-Q45901-Q7156`, `Q113704154-guest-Q529207-Q7156`, `Q113704154-guest-Q615-Q7156`, `Q11571-guest-Q1835-Q1422`, `Q11571-guest-Q1835-Q8682`, `Q11571-guest-Q21621995-Q8682`, `Q11571-guest-Q27067753-Q8682`, `Q11571-guest-Q28973866-Q8682`, `Q11571-guest-Q45901-Q1422`, `Q11571-guest-Q529207-Q8682`, `Q11571-guest-Q66241169-Q8682`, `Q11571-guest-Q73360-Q8682`, `Q12897-guest-Q4457-Q646135`, `Q129118-guest-Q5045087-Q1368012`, `Q1354960-guest-Q173139-Q9616`, `Q1354960-guest-Q22279773-Q9616`, `Q1354960-guest-Q357984-Q9616`, `Q17163-guest-Q113704154-Q7156`, `Q17163-guest-Q17500-Q7156`, `Q17163-guest-Q17515-Q7156`, `Q17163-guest-Q20994118-Q7156`, `Q17163-guest-Q39444-Q7156`, `Q17163-guest-Q43729-Q7156`, `Q17163-guest-Q45901-Q7156`, `Q17163-guest-Q529207-Q7156`, `Q17163-guest-Q56877051-Q81888`, `Q17163-guest-Q615-Q7156`, `Q17163-guest-Q66606355-Q7156`, `Q173139-guest-Q1354960-Q9616`, `Q173139-guest-Q20994118-Q50602`, `Q173139-guest-Q21621995-Q180305`, `Q173139-guest-Q21621995-Q483020`, `Q173139-guest-Q22279773-Q1543`, `Q173139-guest-Q22279773-Q9616`, `Q173139-guest-Q26932598-Q483020`, `Q173139-guest-Q28967995-Q50602`, `Q173139-guest-Q357984-Q50602`, `Q173139-guest-Q357984-Q9616`, `Q173139-guest-Q39444-Q1543`, `Q173139-guest-Q39444-Q483020`, `Q173139-guest-Q45901-Q180305`, `Q173139-guest-Q48892-Q132885`, `Q173139-guest-Q48892-Q9616`, `Q173139-guest-Q529207-Q1543`, `Q173139-guest-Q615-Q483020`, `Q173139-guest-Q68060-Q483020`, `Q173139-guest-Q73360-Q9616`, `Q17500-guest-Q113704154-Q7156`, `Q17500-guest-Q17163-Q7156`, `Q17500-guest-Q17515-Q7156`, `Q17500-guest-Q20994118-Q7156`, `Q17500-guest-Q529207-Q7156`, `Q17500-guest-Q66606355-Q7156`, `Q17515-guest-Q113704154-Q7156`, `Q17515-guest-Q17163-Q7156`, `Q17515-guest-Q17500-Q7156`, `Q17515-guest-Q20994118-Q7156`, `Q17515-guest-Q25253293-Q2641`, `Q17515-guest-Q357984-Q2641`, `Q17515-guest-Q39444-Q7156`, `Q17515-guest-Q43729-Q7156`, `Q17515-guest-Q45901-Q7156`, `Q17515-guest-Q529207-Q7156`, `Q17515-guest-Q615-Q7156`, `Q17515-guest-Q66606355-Q7156`, `Q17747951-guest-Q6698219-Q588085`, `Q1835-guest-Q11571-Q1422`, `Q1835-guest-Q11571-Q8682`, `Q1835-guest-Q21621995-Q8682`, `Q1835-guest-Q26932598-Q8682`, `Q1835-guest-Q27067753-Q8682`, `Q1835-guest-Q28973866-Q8682`, `Q1835-guest-Q45901-Q1422`, `Q1835-guest-Q66241169-Q8682`, `Q1835-guest-Q68060-Q1422`, `Q1835-guest-Q73360-Q8682`, `Q20994118-guest-Q17163-Q7156`, `Q20994118-guest-Q173139-Q50602`, `Q20994118-guest-Q17500-Q7156`, `Q20994118-guest-Q17515-Q7156`, `Q20994118-guest-Q27067753-Q12297`, `Q20994118-guest-Q39444-Q7156`, `Q20994118-guest-Q43729-Q7156`, `Q20994118-guest-Q45901-Q7156`, `Q20994118-guest-Q529207-Q7156`, `Q20994118-guest-Q615-Q7156`, `Q20994118-guest-Q73360-Q8701`, `Q21484126-guest-Q529207-Q631`, `Q21621995-guest-Q11571-Q8682`, `Q21621995-guest-Q173139-Q180305`, `Q21621995-guest-Q173139-Q483020`, `Q21621995-guest-Q1835-Q8682`, `Q21621995-guest-Q26932598-Q8682`, `Q21621995-guest-Q27067753-Q8682`, `Q21621995-guest-Q39444-Q483020`, `Q21621995-guest-Q45901-Q180305`, `Q21621995-guest-Q529207-Q8682`, `Q222086-guest-Q230865-Q2151803`, `Q22279773-guest-Q1354960-Q9616`, `Q22279773-guest-Q173139-Q1543`, `Q22279773-guest-Q173139-Q9616`, `Q22279773-guest-Q28967995-Q41420`, `Q22279773-guest-Q357984-Q9616`, `Q22279773-guest-Q39444-Q1543`, `Q22279773-guest-Q483027-Q1543`, `Q22279773-guest-Q48892-Q9616`, `Q22279773-guest-Q529207-Q1543`, `Q22279773-guest-Q66241169-Q41420`, `Q22279773-guest-Q73360-Q9616`, `Q228616-guest-Q233112-Q2117747`, `Q228616-guest-Q262802-Q2117747`, `Q228616-guest-Q262802-Q612387`, `Q228616-guest-Q5045087-Q2000203`, `Q228616-guest-Q919634-Q2117747`, `Q230865-guest-Q222086-Q2151803`, `Q233112-guest-Q228616-Q2117747`, `Q233112-guest-Q262802-Q2117747`, `Q24150891-guest-Q56928666-Q285131`, `Q25253293-guest-Q17515-Q2641`, `Q25253293-guest-Q357984-Q101859`, `Q25253293-guest-Q357984-Q2641`, `Q25253293-guest-Q48892-Q495299`, `Q262802-guest-Q228616-Q2117747`, `Q262802-guest-Q228616-Q612387`, `Q262802-guest-Q233112-Q2117747`, `Q262802-guest-Q919634-Q2117747`, `Q26932598-guest-Q173139-Q483020`, `Q26932598-guest-Q1835-Q8682`, `Q26932598-guest-Q21621995-Q8682`, `Q26932598-guest-Q27067753-Q8682`, `Q26932598-guest-Q28967995-Q41420`, `Q26932598-guest-Q28973866-Q8682`, `Q26932598-guest-Q39444-Q483020`, `Q26932598-guest-Q529207-Q631`, `Q26932598-guest-Q529207-Q8682`, `Q26932598-guest-Q66241169-Q41420`, `Q26932598-guest-Q66241169-Q8682`, `Q26932598-guest-Q68060-Q483020`, `Q26932598-guest-Q73360-Q8682`, `Q27067753-guest-Q11571-Q8682`, `Q27067753-guest-Q1835-Q8682`, `Q27067753-guest-Q20994118-Q12297`, `Q27067753-guest-Q21621995-Q8682`, `Q27067753-guest-Q26932598-Q8682`, `Q27067753-guest-Q28973866-Q8682`, `Q27067753-guest-Q529207-Q8682`, `Q27067753-guest-Q66241169-Q8682`, `Q27067753-guest-Q73360-Q8682`, `Q27995553-guest-Q6698219-Q7156`, `Q28967995-guest-Q173139-Q50602`, `Q28967995-guest-Q22279773-Q41420`, `Q28967995-guest-Q26932598-Q41420`, `Q28973866-guest-Q11571-Q8682`, `Q28973866-guest-Q1835-Q8682`, `Q28973866-guest-Q26932598-Q8682`, `Q28973866-guest-Q27067753-Q8682`, `Q28973866-guest-Q39444-Q17479`, `Q28973866-guest-Q529207-Q8682`, `Q357984-guest-Q1354960-Q9616`, `Q357984-guest-Q173139-Q50602`, `Q357984-guest-Q173139-Q9616`, `Q357984-guest-Q17515-Q2641`, `Q357984-guest-Q22279773-Q9616`, `Q357984-guest-Q25253293-Q101859`, `Q357984-guest-Q25253293-Q2641`, `Q357984-guest-Q48892-Q9616`, `Q357984-guest-Q73360-Q9616`, `Q39444-guest-Q113704154-Q7156`, `Q39444-guest-Q17163-Q7156`, `Q39444-guest-Q173139-Q1543`, `Q39444-guest-Q173139-Q483020`, `Q39444-guest-Q17515-Q7156`, `Q39444-guest-Q20994118-Q7156`, `Q39444-guest-Q21621995-Q483020`, `Q39444-guest-Q22279773-Q1543`, `Q39444-guest-Q26932598-Q483020`, `Q39444-guest-Q28973866-Q17479`, `Q39444-guest-Q529207-Q1543`, `Q39444-guest-Q529207-Q7156`, `Q39444-guest-Q615-Q483020`, `Q39444-guest-Q66606355-Q7156`, `Q39444-guest-Q68060-Q483020`, `Q43729-guest-Q113704154-Q7156`, `Q43729-guest-Q17163-Q7156`, `Q43729-guest-Q17515-Q7156`, `Q43729-guest-Q20994118-Q7156`, `Q43729-guest-Q529207-Q7156`, `Q43729-guest-Q66606355-Q7156`, `Q439722-guest-Q4457-Q51974`, `Q439722-guest-Q56877051-Q18741`, `Q439722-guest-Q94699949-Q104761`, `Q4457-guest-Q12897-Q646135`, `Q4457-guest-Q439722-Q51974`, `Q4457-guest-Q96072055-Q15789`, `Q4457-guest-Q969725-Q15789`, `Q45901-guest-Q113704154-Q7156`, `Q45901-guest-Q11571-Q1422`, `Q45901-guest-Q17163-Q7156`, `Q45901-guest-Q173139-Q180305`, `Q45901-guest-Q17515-Q7156`, `Q45901-guest-Q1835-Q1422`, `Q45901-guest-Q20994118-Q7156`, `Q45901-guest-Q21621995-Q180305`, `Q45901-guest-Q529207-Q7156`, `Q45901-guest-Q59306386-Q9617`, `Q45901-guest-Q66606355-Q7156`, `Q45901-guest-Q68060-Q1422`, `Q483027-guest-Q22279773-Q1543`, `Q48892-guest-Q173139-Q132885`, `Q48892-guest-Q173139-Q9616`, `Q48892-guest-Q22279773-Q9616`, `Q48892-guest-Q25253293-Q495299`, `Q48892-guest-Q357984-Q9616`, `Q5045087-guest-Q129118-Q1368012`, `Q5045087-guest-Q228616-Q2000203`, `Q5045087-guest-Q56928666-Q285131`, `Q529207-guest-Q113704154-Q7156`, `Q529207-guest-Q11571-Q8682`, `Q529207-guest-Q17163-Q7156`, `Q529207-guest-Q173139-Q1543`, `Q529207-guest-Q17500-Q7156`, `Q529207-guest-Q17515-Q7156`, `Q529207-guest-Q20994118-Q7156`, `Q529207-guest-Q21484126-Q631`, `Q529207-guest-Q21621995-Q8682`, `Q529207-guest-Q22279773-Q1543`, `Q529207-guest-Q26932598-Q631`, `Q529207-guest-Q26932598-Q8682`, `Q529207-guest-Q27067753-Q8682`, `Q529207-guest-Q28973866-Q8682`, `Q529207-guest-Q39444-Q1543`, `Q529207-guest-Q39444-Q7156`, `Q529207-guest-Q43729-Q7156`, `Q529207-guest-Q45901-Q7156`, `Q529207-guest-Q615-Q7156`, `Q529207-guest-Q66241169-Q8682`, `Q529207-guest-Q66606355-Q7156`, `Q529207-guest-Q73360-Q8682`, `Q56877051-guest-Q17163-Q81888`, `Q56877051-guest-Q439722-Q18741`, `Q56877051-guest-Q969725-Q18741`, `Q56928666-guest-Q24150891-Q285131`, `Q56928666-guest-Q5045087-Q285131`, `Q59306386-guest-Q45901-Q9617`, `Q615-guest-Q113704154-Q7156`, `Q615-guest-Q17163-Q7156`, `Q615-guest-Q173139-Q483020`, `Q615-guest-Q17515-Q7156`, `Q615-guest-Q20994118-Q7156`, `Q615-guest-Q39444-Q483020`, `Q615-guest-Q529207-Q7156`, `Q615-guest-Q68060-Q483020`, `Q61762234-guest-Q6698219-Q1276685`, `Q66241169-guest-Q11571-Q8682`, `Q66241169-guest-Q1835-Q8682`, `Q66241169-guest-Q22279773-Q41420`, `Q66241169-guest-Q26932598-Q41420`, `Q66241169-guest-Q26932598-Q8682`, `Q66241169-guest-Q27067753-Q8682`, `Q66241169-guest-Q529207-Q8682`, `Q66606355-guest-Q17163-Q7156`, `Q66606355-guest-Q17500-Q7156`, `Q66606355-guest-Q17515-Q7156`, `Q66606355-guest-Q39444-Q7156`, `Q66606355-guest-Q43729-Q7156`, `Q66606355-guest-Q45901-Q7156`, `Q66606355-guest-Q529207-Q7156`, `Q6698219-guest-Q17747951-Q588085`, `Q6698219-guest-Q27995553-Q7156`, `Q6698219-guest-Q61762234-Q1276685`, `Q68060-guest-Q173139-Q483020`, `Q68060-guest-Q1835-Q1422`, `Q68060-guest-Q26932598-Q483020`, `Q68060-guest-Q39444-Q483020`, `Q68060-guest-Q45901-Q1422`, `Q68060-guest-Q615-Q483020`, `Q73360-guest-Q11571-Q8682`, `Q73360-guest-Q173139-Q9616`, `Q73360-guest-Q1835-Q8682`, `Q73360-guest-Q20994118-Q8701`, `Q73360-guest-Q22279773-Q9616`, `Q73360-guest-Q26932598-Q8682`, `Q73360-guest-Q27067753-Q8682`, `Q73360-guest-Q357984-Q9616`, `Q73360-guest-Q529207-Q8682`, `Q919634-guest-Q228616-Q2117747`, `Q919634-guest-Q262802-Q2117747`, `Q94699949-guest-Q439722-Q104761`, `Q96072055-guest-Q4457-Q15789`, `Q969725-guest-Q4457-Q15789`, `Q969725-guest-Q56877051-Q18741`
 
+**rejected in review: 2011 is the 2011-12 award here, but 2010-11, Messi's, on other cards (https://en.wikipedia.org/wiki/Trofeo_Alfredo_Di_St%C3%A9fano)** (1)
+
+`Q11571-award-di_stefano-2011`
+
+**rejected in review: he won it in 2015 (https://en.wikipedia.org/wiki/Footballer_of_the_Year_(Germany))** (1)
+
+`Q357984-award-german_footballer-2014`
+
+**rejected in review: he won it in 2023 (https://en.wikipedia.org/wiki/African_Footballer_of_the_Year)** (1)
+
+`Q25253293-award-african_footballer-2022`
+
+**rejected in review: there was no World Cup in 2017, and he never won it (https://en.wikipedia.org/wiki/FIFA_World_Cup_awards)** (1)
+
+`Q68060-award-world_cup_golden_ball-2017`
+
 ## cricket
 
 Players without any question: none.
 
 ### Flagged
 
+
+**ICC Women's Cricketer of the Year: the card may not list every win, check the answer and the wrong years** (2)
+
+`Q16225429-award-icc_women_cricketer-2022` (Nat Sciver-Brunt), `Q16225429-award-icc_women_cricketer-2023` (Nat Sciver-Brunt)
+
+**Wisden Cricketer of the Year: the card may not list every win, check the answer and the wrong years** (22)
+
+`Q16225429-award-wisden_five-2018` (Nat Sciver-Brunt), `Q16227998-award-wisden_five-2022` (Jasprit Bumrah), `Q213854-award-wisden_five-2019` (Virat Kohli), `Q25339050-award-wisden_five-2025` (Sophie Ecclestone), `Q25714029-award-wisden_five-2020` (Jofra Archer), `Q27914997-award-wisden_five-2024` (Harry Brook), `Q28542240-award-wisden_five-2024` (Ashleigh Gardner), `Q313591-award-wisden_five-1931` (Don Bradman), `Q3180174-award-wisden_five-2014` (Joe Root), `Q3520045-award-wisden_five-2022` (Rohit Sharma), `Q3525920-award-wisden_five-2023` (Harmanpreet Kaur), `Q4886521-award-wisden_five-2016` (Ben Stokes), `Q555240-award-wisden_five-1994` (Shane Warne), `Q600090-award-wisden_five-2020` (Ellyse Perry), `Q6279104-award-wisden_five-2019` (Jos Buttler), `Q6881406-award-wisden_five-2024` (Mitchell Starc), `Q7143348-award-wisden_five-2020` (Pat Cummins), `Q738016-award-wisden_five-1977` (Viv Richards), `Q7613970-award-wisden_five-2016` (Steve Smith), `Q9488-award-wisden_five-1997` (Sachin Tendulkar), `Q981485-award-wisden_five-1964` (Garfield Sobers), `Q982801-award-wisden_five-1993` (Wasim Akram)
 
 **renamed club, asked as "Delhi Daredevils" in 2014** (1)
 
@@ -265,9 +449,9 @@ A candidate without a year stands for the whole award of that player.
 
 `Q2925780-award-wnba_defensive`
 
-**award: fewer than two wrong years** (23)
+**award: fewer than two wrong years** (24)
 
-`Q106298476-award-wnba_assists-2024`, `Q106298476-award-wnba_commissioners_cup-2025`, `Q106298476-award-wnba_rookie-2024`, `Q111698612-award-unrivaled_champion-2025`, `Q111698612-award-wnba_defensive-2026`, `Q111698612-award-wnba_rebounding-2024`, `Q111698612-award-wnba_rebounding-2025`, `Q111698612-award-wnba_rebounding-2026`, `Q115492038-award-nba_rookie-2026`, `Q116407174-award-nba_rookie-2025`, `Q21623331-award-wnba_blocks-2020`, `Q21623331-award-wnba_blocks-2022`, `Q21623331-award-wnba_blocks-2023`, `Q21623331-award-wnba_blocks-2024`, `Q21623331-award-wnba_blocks-2025`, `Q21623331-award-wnba_blocks-2026`, `Q21623331-award-wnba_mvp-2020`, `Q21623331-award-wnba_mvp-2022`, `Q21623331-award-wnba_mvp-2024`, `Q21623331-award-wnba_mvp-2025`, `Q21623331-award-wnba_mvp-2026`, `Q67202319-award-wnba_rookie-2025`, `Q88598610-award-wnba_commissioners_cup-2025`
+`Q106298476-award-wnba_assists-2024`, `Q106298476-award-wnba_commissioners_cup-2025`, `Q106298476-award-wnba_rookie-2024`, `Q111698612-award-unrivaled_champion-2025`, `Q111698612-award-wnba_defensive-2026`, `Q111698612-award-wnba_rebounding-2024`, `Q111698612-award-wnba_rebounding-2025`, `Q111698612-award-wnba_rebounding-2026`, `Q115492038-award-nba_rookie-2026`, `Q116407174-award-nba_rookie-2025`, `Q21623331-award-wnba_blocks-2020`, `Q21623331-award-wnba_blocks-2022`, `Q21623331-award-wnba_blocks-2023`, `Q21623331-award-wnba_blocks-2024`, `Q21623331-award-wnba_blocks-2025`, `Q21623331-award-wnba_blocks-2026`, `Q21623331-award-wnba_mvp-2020`, `Q21623331-award-wnba_mvp-2022`, `Q21623331-award-wnba_mvp-2024`, `Q21623331-award-wnba_mvp-2025`, `Q21623331-award-wnba_mvp-2026`, `Q2654539-award-fiba_women_world_cup_mvp-2026`, `Q67202319-award-wnba_rookie-2025`, `Q88598610-award-wnba_commissioners_cup-2025`
 
 **award: two wins in that year** (18)
 
@@ -486,3 +670,7 @@ A candidate without a year stands for the whole award of that player.
 **guest: no shared years (changeover year, loan or different times)** (226)
 
 `Q100193610-guest-Q809097-Q271880`, `Q100193610-guest-Q889130-Q271880`, `Q104531137-guest-Q954184-Q272059`, `Q106993197-guest-Q21620839-Q190618`, `Q108576604-guest-Q505423-Q221878`, `Q108602387-guest-Q16235552-Q221878`, `Q108602387-guest-Q27049069-Q221878`, `Q108602387-guest-Q348011-Q223522`, `Q108602387-guest-Q505423-Q221878`, `Q113363657-guest-Q1334384-Q193390`, `Q113363657-guest-Q313381-Q193390`, `Q113363657-guest-Q462925-Q193390`, `Q115492436-guest-Q14950655-Q337377`, `Q123411920-guest-Q16149402-Q324523`, `Q123411920-guest-Q462925-Q324523`, `Q123411920-guest-Q505423-Q324523`, `Q123653630-guest-Q21620839-Q190618`, `Q1334384-guest-Q113363657-Q193390`, `Q1334384-guest-Q14950655-Q320476`, `Q1334384-guest-Q45189411-Q193390`, `Q1334384-guest-Q462925-Q193390`, `Q14950655-guest-Q115492436-Q337377`, `Q14950655-guest-Q1334384-Q320476`, `Q14950655-guest-Q15267489-Q337377`, `Q14950655-guest-Q16149402-Q337377`, `Q14950655-guest-Q16235552-Q337377`, `Q14950655-guest-Q18207047-Q337377`, `Q14950655-guest-Q21621996-Q330120`, `Q14950655-guest-Q27049069-Q330120`, `Q14950655-guest-Q313381-Q320476`, `Q14950655-guest-Q79416176-Q330120`, `Q14950655-guest-Q889130-Q337377`, `Q14951064-guest-Q27049069-Q337758`, `Q14951064-guest-Q348011-Q337758`, `Q14951064-guest-Q462925-Q337758`, `Q14951064-guest-Q505423-Q337758`, `Q14951064-guest-Q954184-Q337758`, `Q15267489-guest-Q14950655-Q337377`, `Q16149402-guest-Q123411920-Q324523`, `Q16149402-guest-Q14950655-Q337377`, `Q16149402-guest-Q16235552-Q337377`, `Q16149402-guest-Q27049069-Q219602`, `Q16149402-guest-Q302581-Q219602`, `Q16149402-guest-Q462925-Q324523`, `Q16149402-guest-Q46351183-Q213837`, `Q16149402-guest-Q505423-Q324523`, `Q16235552-guest-Q108602387-Q221878`, `Q16235552-guest-Q14950655-Q337377`, `Q16235552-guest-Q16149402-Q337377`, `Q16235552-guest-Q18207047-Q337377`, `Q16235552-guest-Q505423-Q221878`, `Q16235552-guest-Q53038696-Q221878`, `Q16235747-guest-Q954184-Q204862`, `Q16729768-guest-Q462925-Q320484`, `Q16729768-guest-Q954184-Q276539`, `Q18207047-guest-Q14950655-Q337377`, `Q18207047-guest-Q16235552-Q337377`, `Q19667998-guest-Q348011-Q223522`, `Q21620839-guest-Q106993197-Q190618`, `Q21620839-guest-Q123653630-Q190618`, `Q21621996-guest-Q14950655-Q330120`, `Q21621996-guest-Q27049069-Q337758`, `Q21621996-guest-Q348011-Q337758`, `Q21621996-guest-Q462925-Q337758`, `Q21621996-guest-Q505423-Q337758`, `Q21621996-guest-Q79416176-Q330120`, `Q21621996-guest-Q954184-Q337758`, `Q24809702-guest-Q954184-Q276539`, `Q27049069-guest-Q108602387-Q221878`, `Q27049069-guest-Q14950655-Q330120`, `Q27049069-guest-Q14951064-Q337758`, `Q27049069-guest-Q16149402-Q219602`, `Q27049069-guest-Q21621996-Q337758`, `Q27049069-guest-Q29558759-Q337758`, `Q27049069-guest-Q302581-Q219602`, `Q27049069-guest-Q348011-Q337758`, `Q27049069-guest-Q42165049-Q337758`, `Q27049069-guest-Q462925-Q221150`, `Q27049069-guest-Q462925-Q337758`, `Q27049069-guest-Q505423-Q221878`, `Q27049069-guest-Q505423-Q337758`, `Q27049069-guest-Q53038696-Q221878`, `Q27049069-guest-Q69807017-Q221150`, `Q27049069-guest-Q71605297-Q337758`, `Q27049069-guest-Q79416176-Q330120`, `Q27049069-guest-Q944845-Q337758`, `Q27049069-guest-Q954184-Q337758`, `Q27734163-guest-Q38952-Q272220`, `Q29558759-guest-Q27049069-Q337758`, `Q29558759-guest-Q348011-Q337758`, `Q29558759-guest-Q462925-Q337758`, `Q29558759-guest-Q505423-Q337758`, `Q29558759-guest-Q954184-Q337758`, `Q302581-guest-Q16149402-Q219602`, `Q302581-guest-Q27049069-Q219602`, `Q302581-guest-Q46351183-Q213837`, `Q313381-guest-Q113363657-Q193390`, `Q313381-guest-Q14950655-Q320476`, `Q313381-guest-Q45189411-Q193390`, `Q348011-guest-Q108602387-Q223522`, `Q348011-guest-Q14951064-Q337758`, `Q348011-guest-Q19667998-Q223522`, `Q348011-guest-Q21621996-Q337758`, `Q348011-guest-Q27049069-Q337758`, `Q348011-guest-Q29558759-Q337758`, `Q348011-guest-Q42165049-Q337758`, `Q348011-guest-Q462925-Q337758`, `Q348011-guest-Q71605297-Q337758`, `Q348011-guest-Q7836292-Q223522`, `Q348011-guest-Q944845-Q337758`, `Q348011-guest-Q954184-Q337758`, `Q38952-guest-Q27734163-Q272220`, `Q38952-guest-Q90415917-Q172435`, `Q42165049-guest-Q27049069-Q337758`, `Q42165049-guest-Q348011-Q337758`, `Q42165049-guest-Q462925-Q337758`, `Q42165049-guest-Q505423-Q337758`, `Q42165049-guest-Q954184-Q337758`, `Q45189411-guest-Q1334384-Q193390`, `Q45189411-guest-Q313381-Q193390`, `Q45189411-guest-Q462925-Q193390`, `Q45189411-guest-Q462925-Q320484`, `Q462925-guest-Q113363657-Q193390`, `Q462925-guest-Q123411920-Q324523`, `Q462925-guest-Q1334384-Q193390`, `Q462925-guest-Q14951064-Q337758`, `Q462925-guest-Q16149402-Q324523`, `Q462925-guest-Q16729768-Q320484`, `Q462925-guest-Q21621996-Q337758`, `Q462925-guest-Q27049069-Q221150`, `Q462925-guest-Q27049069-Q337758`, `Q462925-guest-Q29558759-Q337758`, `Q462925-guest-Q348011-Q337758`, `Q462925-guest-Q42165049-Q337758`, `Q462925-guest-Q45189411-Q193390`, `Q462925-guest-Q45189411-Q320484`, `Q462925-guest-Q505423-Q324523`, `Q462925-guest-Q505423-Q337758`, `Q462925-guest-Q63350170-Q324523`, `Q462925-guest-Q69807017-Q221150`, `Q462925-guest-Q71605297-Q337758`, `Q462925-guest-Q944845-Q337758`, `Q462925-guest-Q954184-Q337758`, `Q46351183-guest-Q16149402-Q213837`, `Q46351183-guest-Q302581-Q213837`, `Q46351183-guest-Q954184-Q204862`, `Q505423-guest-Q108576604-Q221878`, `Q505423-guest-Q108602387-Q221878`, `Q505423-guest-Q123411920-Q324523`, `Q505423-guest-Q14951064-Q337758`, `Q505423-guest-Q16149402-Q324523`, `Q505423-guest-Q16235552-Q221878`, `Q505423-guest-Q21621996-Q337758`, `Q505423-guest-Q27049069-Q221878`, `Q505423-guest-Q27049069-Q337758`, `Q505423-guest-Q29558759-Q337758`, `Q505423-guest-Q42165049-Q337758`, `Q505423-guest-Q462925-Q324523`, `Q505423-guest-Q462925-Q337758`, `Q505423-guest-Q53038696-Q221878`, `Q505423-guest-Q63350170-Q324523`, `Q505423-guest-Q71605297-Q337758`, `Q505423-guest-Q944845-Q337758`, `Q505423-guest-Q954184-Q337758`, `Q53038696-guest-Q16235552-Q221878`, `Q53038696-guest-Q27049069-Q221878`, `Q53038696-guest-Q505423-Q221878`, `Q56651156-guest-Q809097-Q271880`, `Q56651156-guest-Q889130-Q271880`, `Q57313601-guest-Q954184-Q204862`, `Q63350170-guest-Q462925-Q324523`, `Q63350170-guest-Q505423-Q324523`, `Q64010450-guest-Q7539-Q223507`, `Q66825384-guest-Q944845-Q212654`, `Q66825384-guest-Q954184-Q212654`, `Q69807017-guest-Q27049069-Q221150`, `Q69807017-guest-Q462925-Q221150`, `Q71605297-guest-Q27049069-Q337758`, `Q71605297-guest-Q348011-Q337758`, `Q71605297-guest-Q462925-Q337758`, `Q71605297-guest-Q505423-Q337758`, `Q71605297-guest-Q954184-Q337758`, `Q73966581-guest-Q7539-Q223507`, `Q7539-guest-Q64010450-Q223507`, `Q7539-guest-Q73966581-Q223507`, `Q7836292-guest-Q348011-Q223522`, `Q79416176-guest-Q14950655-Q330120`, `Q79416176-guest-Q21621996-Q330120`, `Q79416176-guest-Q27049069-Q330120`, `Q809097-guest-Q100193610-Q271880`, `Q809097-guest-Q56651156-Q271880`, `Q809097-guest-Q889130-Q271880`, `Q809097-guest-Q99707767-Q271880`, `Q889130-guest-Q100193610-Q271880`, `Q889130-guest-Q14950655-Q337377`, `Q889130-guest-Q56651156-Q271880`, `Q889130-guest-Q809097-Q271880`, `Q889130-guest-Q99707767-Q271880`, `Q90415917-guest-Q38952-Q172435`, `Q944845-guest-Q27049069-Q337758`, `Q944845-guest-Q348011-Q337758`, `Q944845-guest-Q462925-Q337758`, `Q944845-guest-Q505423-Q337758`, `Q944845-guest-Q66825384-Q212654`, `Q944845-guest-Q954184-Q212654`, `Q944845-guest-Q954184-Q337758`, `Q954184-guest-Q104531137-Q272059`, `Q954184-guest-Q14951064-Q337758`, `Q954184-guest-Q16235747-Q204862`, `Q954184-guest-Q16729768-Q276539`, `Q954184-guest-Q21621996-Q337758`, `Q954184-guest-Q24809702-Q276539`, `Q954184-guest-Q27049069-Q337758`, `Q954184-guest-Q29558759-Q337758`, `Q954184-guest-Q348011-Q337758`, `Q954184-guest-Q42165049-Q337758`, `Q954184-guest-Q462925-Q337758`, `Q954184-guest-Q46351183-Q204862`, `Q954184-guest-Q505423-Q337758`, `Q954184-guest-Q57313601-Q204862`, `Q954184-guest-Q66825384-Q212654`, `Q954184-guest-Q71605297-Q337758`, `Q954184-guest-Q944845-Q212654`, `Q954184-guest-Q944845-Q337758`, `Q99707767-guest-Q809097-Q271880`, `Q99707767-guest-Q889130-Q271880`
+
+**rejected in review: the writers' association award; the league's best known MVP award went to John Elway that year** (1)
+
+`Q505423-award-nfl_mvp-1987`

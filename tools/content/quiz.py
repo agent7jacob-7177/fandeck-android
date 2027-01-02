@@ -91,9 +91,6 @@ class Clubs:
     def plays_together(self, club: str) -> bool:
         return self.by_id.get(club, {}).get("guest", True)
 
-    def wrong_choice(self, club: str) -> bool:
-        return self.by_id.get(club, {}).get("wrong", True)
-
     def name(self, club: str, year: int, card_name: str) -> str:
         """The name as it was then, looked up by the id before same_as (QUIZ.md section 1)."""
         for entry in self.by_id.get(club, {}).get("names", []):
@@ -257,7 +254,7 @@ class Sport:
             for s in spells:
                 listed = self.clubs.by_id.get(s["raw"], {}).get("years")
                 shown = s["from"] <= year <= s["to"] or (listed and listed[0] <= year <= listed[1])
-                if shown and self.clubs.wrong_choice(s["club"]):
+                if shown:
                     found.setdefault(s["club"], Counter())[self.clubs.name(s["raw"], year, s["card_name"])] += 1
         return {club: (min(names, key=lambda n: (-names[n], n)), players[club]) for club, names in found.items()}
 
@@ -348,6 +345,8 @@ class Sport:
                 continue
             last = self.today.year - 1
             free = [y for y in range(rows[0]["year"], last + 1) if all(abs(y - won) >= 2 for won in years)]
+            if "held" in group:  # a World Cup award: a year without a World Cup gives itself away
+                free = [y for y in free if y in group["held"].get(self.sides[pid], [])]
             # Years after the career give themselves away; they are used only when the career has too few.
             end = max([min(r["to"], last) for r in rows] + years)
             during = [y for y in free if y <= end]
