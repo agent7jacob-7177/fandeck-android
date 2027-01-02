@@ -603,7 +603,7 @@ def build_soccer_senior(v1: Path | None = None, fetch: bool = True) -> dict[str,
 
 def load_soccer_senior(players: dict[str, dict], fetch: bool = False,
                        pages_dir: Path | None = None) -> dict[str, list[dict]]:
-    """Senior rows for soccer players from pages_dir, the reviewed snapshot, or Wikipedia cache/API."""
+    """Senior rows for soccer players from pages_dir, the reviewed snapshot, or (only with `fetch`) Wikipedia."""
     if pages_dir is not None:
         out = {}
         for pid, player in players.items():
@@ -614,9 +614,8 @@ def load_soccer_senior(players: dict[str, dict], fetch: bool = False,
                 out[pid] = parse_senior_rows(_load(path)["wikitext"])
         return out
     out = dict(_load(SENIOR_LIST)) if SENIOR_LIST.exists() and not fetch else {}
-    missing = [player for pid, player in players.items() if pid not in out or fetch]
-    if missing:
-        titles = {p["id"]: _wiki_title(p) for p in missing}
+    if fetch:
+        titles = {p["id"]: _wiki_title(p) for p in players.values()}
         wanted = [t for t in titles.values() if t]
         if wanted:
             pages = cs.fetch_cached(wanted, sleep=0.5)
@@ -684,7 +683,8 @@ def check(quiz_dir: Path | None = None, v1: Path | None = None,
                 if sport == "soccer" and question.get("player") in players:
                     rows = senior.get(question["player"])
                     if rows is None or not matches_senior_row(question, players[question["player"]], clubs, rows):
-                        broken.append(f"{question['id']}: no matching senior row in Wikipedia infobox")
+                        broken.append(f"{question['id']}: no matching senior row in Wikipedia infobox "
+                                      "(lists/soccer_senior.json, made by `quiz.py senior`)")
             reveal = question.get("reveal")
             if reveal and question["player"] in players:
                 answered = question["answer"].get("player")

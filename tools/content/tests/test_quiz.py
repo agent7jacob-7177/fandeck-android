@@ -430,3 +430,12 @@ def test_check_flags_and_fails_on_national_team_asked_as_club(tmp_path, built):
     broken, stale = quiz.check(quiz_dir, v1)
     assert any("national team asked as a club" in b for b in broken)
     assert any("Q106797855" in s and "national team" in s for s in stale)
+
+
+def test_check_never_goes_online_by_itself(monkeypatch):
+    def offline(*args, **kwargs):
+        raise AssertionError("the check went online")
+
+    monkeypatch.setattr(quiz.cs, "fetch_cached", offline)
+    new = {"id": "Q999999", "name": "New Player", "sources": ["https://en.wikipedia.org/wiki/New_Player"]}
+    assert "Q999999" not in quiz.load_soccer_senior({"Q999999": new})
