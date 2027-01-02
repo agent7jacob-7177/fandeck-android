@@ -2,6 +2,8 @@
 
 Idea only, not chosen yet. Nothing here is built into the app.
 
+**Recommended version: `play-your-cards.html`** (`build2.py`, `shoot2.py`, `board-3-play-your-cards.jpg`), revised after design reviews by Gemini and GPT: three questions on the real cards, no stars or reminders. The files below are version 1. Its contract question breaks the no-money rule and must not be built.
+
 - `fandeck-quiz-prototype.html`: clickable, one file. `?shot=1&screen=NAME` shows one fixed screen.
 - `board-1-daily-quiz.jpg`, `board-2-come-back.jpg`: every screen.
 - `build.py` makes the page, `shoot.py` the stills and a click-through test.
