@@ -35,7 +35,7 @@ These are candidates from a quick count; the rules below will drop some. So in t
 - One right answer. A blank is used only if that year has one senior club move or one win of that award. Spells at the same club that follow each other count as one; a return to an old club is its own move. Youth, reserve and college teams are left out by a reviewed list, because the data marks some of them as clubs.
 - **Club names as they were then.** Durant's 2007 move is stored as Oklahoma City Thunder but was Seattle: such cases are corrected by hand or dropped. Clubs are compared by id, not by name.
 - **Awards under several names are one award.** Examples: Ballon d'Or and FIFA Ballon d'Or; Major League Baseball MVP and American League MVP. Otherwise a right answer could be offered as a wrong choice. This version never asks "how many".
-- **A guest really was a teammate:** same club id, more than a shared changeover year, same men's or women's side. Zidane left Juventus in 2001 and Buffon came in 2001: not teammates.
+- **A guest really was a teammate:** same club id, more than a shared changeover year, same men's or women's side. Zidane left Juventus in 2001 and Buffon came in 2001: not teammates. A player out on loan counts only for the club he played at: Courtois belonged to Chelsea from 2011 but played for Atlético Madrid until 2014.
 - Wrong choices come from the same sport, and the player never had them.
 - No money, family, religion, injury or negative question. No invented facts. The reveal adds one checked line, or nothing.
 - A missed question comes back after at least three days. A right one is not repeated until the player's others were used.
@@ -44,7 +44,7 @@ These are candidates from a quick count; the rules below will drop some. So in t
 ## How it fits the app
 - **Its own quiz card, not the live one.** The live card would give answers away: its front shows the current club, and the timeline texts name clubs. The quiz card looks the same (photo, name, frame) with a still career list and one blank. It has no year taps, no signature sound and no "new" marks, and it does not clear alert badges or change what is dealt.
 - The answer is not in the screen reader text before the user has answered.
-- **Shared code** (`shared/`, Android and iOS): `domain/quiz/` picks the round (pure, tested), `ui/quiz/` draws it. History and tomorrow's card are stored on the device (database version 5 to 6, with a migration and its test).
+- **Shared code** (`shared/`, Android and iOS): `domain/quiz/` picks the round (pure, tested), `ui/quiz/` draws it. History and tomorrow's card are kept with the app's settings on the device, so the pins database is not touched.
 - **The table:** a play badge on today's leading pin and one note, "Play your cards". Both go away for the day after the round. Dragging, tapping and pinning stay as they are.
 - **Feel:** only the sounds and vibrations already approved. `docs/CARD_FEEL.md` is updated, because it limits screen changes.
 - **Access:** minus and plus buttons beside the slider; screen reader, text size 2, reduced motion, tablet, and the Z Flip cover screen.
@@ -59,22 +59,21 @@ These are candidates from a quick count; the rules below will drop some. So in t
 | 2 | Script that builds and checks the questions, with the award, club-name and team lists; a check that reports outdated questions without blocking the daily numbers | M | 1 | Sonnet |
 | 3 | Second agent reads a sample per sport and every flagged question | S | 2 | GPT |
 | 4 | **Owner:** look at 30 sample questions | XS | 3 | |
-| 5 | Shared code: read the questions, choose the round, fix the numbers, drop outdated ones | M | 1 | Sonnet |
-| 6 | Database: history, tomorrow's card, migration with test | S | 1 | Sonnet |
-| 7 | The quiz card: still career list with a blank, nothing given away | M | 5 | Opus |
-| 8 | Answer buttons and the reveal | S | 6, 7 | Sonnet |
-| 9 | Closest number, and the guest card with "Pin" | M | 8 | Sonnet |
-| 10 | Play badge, note, tomorrow's card, Settings switch | M | 9 | Opus |
-| 11 | Compare with the mockups; tablet, foldables, large text, dark | S | 10 | Sonnet |
-| 12 | Full regression on Android, with new quiz flows and the update from the store version | M | 4, 11 | Sonnet |
-| 13 | Full regression on iPhone and iPad | M | 4, 11 | Sonnet |
-| 14 | Test builds | S | 12, 13 | Opus |
-| 15 | **Owner:** try it and say yes or no to the release | XS | 14 | |
-| 16 | Store texts and release | S | 15 | Opus |
-| 17 | **Owner:** name about eight people who already use the app | XS | 15 | |
-| 18 | One week after release: collect their answers, recommend the next step | S | 16, 17 | Opus |
+| 5 | Shared code: read the questions, choose the round, fix the numbers, drop outdated ones, keep the history | M | 1, earlier release | Sonnet |
+| 6 | The quiz card: still career list with a blank, nothing given away | M | 5 | Opus |
+| 7 | Answer buttons and the reveal | S | 6 | Sonnet |
+| 8 | Closest number, and the guest card with "Pin" | M | 7 | Sonnet |
+| 9 | Play badge, note, tomorrow's card, Settings switch | M | 8 | Opus |
+| 10 | Compare with the mockups; tablet, foldables, large text, dark | S | 9 | Sonnet |
+| 11 | Full regression on Android, with new quiz flows and the update from the store version | M | 4, 10 | Sonnet |
+| 12 | Full regression on iPhone and iPad | M | 4, 10 | Sonnet |
+| 13 | Test builds | S | 11, 12 | Opus |
+| 14 | **Owner:** try it and say yes or no to the release | XS | 13 | |
+| 15 | Store texts and release | S | 14 | Opus |
+| 16 | **Owner:** name about eight people who already use the app | XS | 14 | |
+| 17 | One week after release: collect their answers, recommend the next step | S | 15, 16 | Opus |
 
-Tasks 7 to 10 change the same screens, so they run one after another. Content (2 to 4) and code (5, 6) run side by side. Every pull request is reviewed by another agent.
+Tasks 6 to 9 change the same screens, so they run one after another. Content (2 to 4) and code (5) run side by side. Every pull request is reviewed by another agent.
 
 **Order of releases:** signature moments and faster alerts go out first. Quiz code is merged to main only after that release is cut, so it cannot slip into it.
 
@@ -97,4 +96,4 @@ This is a small check, not proof. The pass mark is our own.
 No new service, no server, no paid data. Work runs on the existing subscriptions.
 
 ## Reviews of this plan
-First version reviewed on 2027-01-01 by Claude Sonnet (against the code) and GPT (question rules): both "approve with changes". Taken over: a separate quiz card, questions inside the app instead of a new published file, stricter name, award and teammate rules, tennis later, smaller screen tasks. Not taken over: dropping "tomorrow's card", because it is the one reason to come back that this version has.
+The first version was reviewed on 2027-01-01 by Claude Sonnet and Gemini (against the code) and GPT (question rules). All three: "approve with changes". Taken over: a separate quiz card, questions inside the app instead of a new published file, history without a database change, stricter name, award, loan and teammate rules, tennis later, smaller screen tasks. Not taken over: dropping "tomorrow's card", which Claude and Gemini suggested. It is small, and it is the one reason to come back that this version has.
