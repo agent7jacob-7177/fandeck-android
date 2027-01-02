@@ -1,6 +1,6 @@
 # Play your cards: build plan
 
-Status: waiting for approval. Design: `docs/design/quiz/play-your-cards.html` and `board-3-play-your-cards.jpg`. Decided on 2027-01-01: build this version; stars and foil wait until after the test.
+Status: approved on 2027-01-01. Design: `docs/design/quiz/play-your-cards.html` and `board-3-play-your-cards.jpg`. Decided on 2027-01-01: build this version; stars and foil wait until after the test.
 
 ## What the user gets
 Three short questions a day on the real cards, offline, without an account. The first answered question counts as played.
